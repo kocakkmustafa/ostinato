@@ -13,7 +13,6 @@ import 'package:ostinato/app/practice/loop/practice_progress_store.dart';
 import 'package:ostinato/app/practice/loop/v1_course_catalog.dart';
 import 'package:ostinato/app/practice/loop/v1_course_copy.dart';
 import 'package:ostinato/app/practice/loop/v1_lesson_reader_screen.dart';
-import 'package:ostinato/app/voice/voice_copy.dart';
 
 import 'support/localized_widget_ready.dart';
 
@@ -130,22 +129,52 @@ void main() {
         l,
   ];
 
-  // O2-155: sung on the voice screen, so the banner speaks of that screen.
-  const sung = {
-    'voc-s2-m08-06',
-    'voc-s2-m09-10',
-    'voc-s3-m12-07',
-    'voc-s3-m13-09',
+  // O2-158: the questions of these voice lessons exist now, so they left the
+  // two sets above (13 and 13 before). Their task, with the number of its
+  // questions, is what the screen asks.
+  const opened = {
+    'voc-s1-m01-01': 'Answer 8 situation questions.',
+    'voc-s1-m01-07': 'Answer 5 questions.',
+    'voc-s2-m06-01': 'Six questions.',
+    'voc-s3-m11-01': 'Answer 5 questions.',
+    'voc-s4-m15-01': 'Answer 8 questions.',
+    'voc-s4-m17-01': 'Answer 5 questions.',
+    'voc-s2-m08-06': 'Part 1: 8 questions.',
+    'voc-s2-m09-10': 'answer 5 map questions on screen.',
+    'voc-s3-m11-11': 'Part 1: answer 5 questions.',
+    'voc-s3-m12-07': 'Part 1: 4 questions.',
+    'voc-s3-m13-09': 'Part 1: 4 questions.',
+    'voc-s4-m19-01': 'Part 1: answer 5 questions.',
   };
+  const counts = {'Six': 6, '8': 8, '5': 5, '4': 4};
 
-  test('closed-drill lesson sets are pinned (13 D-only, 13 mixed)', () {
-    expect(onlyDClosed, hasLength(13));
-    expect(mixedClosed, hasLength(13));
-    expect(mixedClosed.map((l) => l.id), containsAll(sung));
+  test('closed-drill lesson sets are pinned (7 D-only, 7 mixed)', () {
+    expect(onlyDClosed, hasLength(7));
+    expect(mixedClosed, hasLength(7));
+    expect([
+      for (final l in [...onlyDClosed, ...mixedClosed])
+        if (l.lesson.course == 'voc') l.id,
+    ], isEmpty);
+  });
+
+  testWidgets('the 12 opened voice lessons: task shown, its number is right, '
+      'no closed-drill note', (tester) async {
+    for (final MapEntry(key: id, value: says) in opened.entries) {
+      final lesson = all.firstWhere((l) => l.id == id);
+      expect(lesson.drillReady, isTrue, reason: id);
+      final practice = lesson.lesson.practice;
+      expect(practice.task.en, contains(says), reason: id);
+      final number = RegExp(r'Six|(?<!Part )\b[458]\b').firstMatch(says)![0]!;
+      expect(practice.anyDrill!.count, counts[number], reason: id);
+      await _open(tester, lesson);
+      expect(find.text(practice.task.en), findsOneWidget, reason: id);
+      expect(find.text(_closedNote), findsNothing, reason: id);
+      expect(_banner(tester), isNot(V1CourseCopy.bannerDrill.$1), reason: id);
+    }
   });
 
   testWidgets(
-    'all 13 closed-drill D-only lessons: no task, no task self-check',
+    'all 7 closed-drill D-only lessons: no task, no task self-check',
     (tester) async {
       for (final lesson in onlyDClosed) {
         await _open(tester, lesson);
@@ -176,7 +205,7 @@ void main() {
     },
   );
 
-  testWidgets('all 13 closed-drill mixed lessons: playing task kept, '
+  testWidgets('all 7 closed-drill mixed lessons: playing task kept, '
       'screen-question part flagged as unavailable', (tester) async {
     for (final lesson in mixedClosed) {
       await _open(tester, lesson);
@@ -192,13 +221,7 @@ void main() {
         reason: reason,
       );
       expect(find.text(_closedNote), findsOneWidget, reason: reason);
-      expect(
-        _banner(tester),
-        sung.contains(lesson.id)
-            ? VoiceCopy.banner.$1
-            : V1CourseCopy.bannerDrill.$1,
-        reason: reason,
-      );
+      expect(_banner(tester), V1CourseCopy.bannerDrill.$1, reason: reason);
     }
   });
 

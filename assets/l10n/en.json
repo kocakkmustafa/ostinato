@@ -6181,7 +6181,7 @@
 "49845e9a171eefbd":"Sing a slow major scale up and back down on “ah” or “oo”. Don't hide the change; sing naturally and lightly. A breath is always allowed and never fails the task.",
 "0e8ce0ac4dfc3a48":"I spoke the rhythm before I sang it.",
 "0eb25ab1b35d8874":"Make small corrections. Think the note a touch higher or lower; do not sing louder to go up.",
-"0ebbeb3ec71669a7":"Different answer: “sing on” chosen for growing effort.",
+"3ab44d5b9b11376f":"Different answer: “sing on” chosen for growing effort.",
 "0ee5666d62d14d58":"Hear 5 in your head first, then glide all the way up to it.",
 "0f08c2d9e9fd1efe":"Correct, but the stressed word is less than 3 dB above the rest.",
 "0f0e0a7c764843a5":"Sing only the first and last phrases, which both end on do.",
@@ -7942,7 +7942,7 @@
 "96b79194cdc96109":"This checkpoint brings the module together: the triad, the leap to the top do and the way back down.",
 "96bfbde7ab013c71":"Sings an eight-bar melody in Turkish folk style in a personal key at ♩=72, with clear eighths and a clean ♭2.",
 "96c9f2b3ecf592b5":"The sixteen bars in your comfortable range, soft synthesized voice, at ♩=90 and ♩=60, over an original simple chord accompaniment (I, IV, V) with a soft beat. Headphones recommended.",
-"96772f1e21d0a202":"Part 1: 8 questions. A spot in a line is highlighted; choose “breathe here” or “keep singing”. Part 2: read the eight-bar line in the explanation and choose where you will breathe. Sing it on “loo”, breathing at your places and anywhere else you need to. Sing in your own octave.",
+"94a610ff12201fa9":"Part 1: 8 questions. A spot in a line is highlighted; choose “breathe here” or “keep singing”. Part 2: read the eight-bar line in the explanation and choose where you will breathe. Sing it on “loo”, breathing at your places and anywhere else you need to. Sing in your own octave.",
 "970715d03375d9df":"An original twelve-bar backing on I, IV and V in your key at ♩=70 and ♩=55 with a one-bar count-in, and the melody on a soft synthesized voice. Headphones recommended.",
 "9717e4e2e759fa31":"A fourth and a fifth fill one octave together: do to fa is a fourth, fa to the top do is a fifth.",
 "971c5a1afa9a1dba":"Correct, but sol in bar 2 is louder than la.",
@@ -8363,7 +8363,7 @@
 "b7ad5353bbd7bac6":"Bar 5 brings the words 'I am here now' (mi-mi-fa-mi). Bar 6 is a full bar of rest. Bar 7: 'Take a small pause' (mi-fa-mi-re). Bar 8 ends on do with 'mm'.",
 "b7d5507f1fb40777":"The octave arpeggio climbs do, mi and sol to the top do and comes back: 1-3-5-8-5-3-1. The top do is the same note one octave higher.",
 "b7e2956498ea5ad5":"1-5-1 on “oo” in your range, with sol near your break; slow and moderate.",
-"b7e2cd46f7db5a6a":"Different answer: “pause and rest” chosen for a hoarse voice.",
+"15349d64980af0d3":"Different answer: “pause and rest” chosen for a hoarse voice.",
 "b7ea5e5fd285b486":"The major mi or ti crept in. Sing the minor pentatonic once over the backing, then start again.",
 "b817f1289524a7b6":"Speak each sentence at an easy volume first, then sing it on do.",
 "b82f4439ff670607":"Sing the whole lesson on 'ah' only; add the words on another day.",
@@ -12207,6 +12207,8 @@
 "9efc9d0cfc7bca82":"Listen to the sample, then sing the piece on \"la\" at its tempo.",
 "b2d5e3f1c04f1f9c":"Sing one chorus of twelve bars of your own with only these notes. A self-check: the app does not judge your notes. Tap \"I am done\" at the end.",
 "cc87354c3c327c52":"Sing about eight bars of your own with only these notes. A self-check: the app does not judge your notes. Tap \"I am done\" at the end.",
-"e276c08ff8afca37":"Listen to the sample, then sing the vocalise on \"ah\" at its tempo."
+"e276c08ff8afca37":"Listen to the sample, then sing the vocalise on \"ah\" at its tempo.",
+"67f348d40b5acc75":"Major pentatonic scale",
+"dd6ad87ab2f9ed31":"Minor pentatonic scale"
 }
 }

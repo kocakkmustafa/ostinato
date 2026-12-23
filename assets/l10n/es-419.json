@@ -2630,8 +2630,6 @@
 "fabe5ae8a6986788":"Arpegio",
 "fd024e13c4ef89a4":"Iniciar el acompañamiento y cantar",
 "fec68e407b51f497":"Una pieza",
-"5dbcff07cc51a2fd":"Pentatónica mayor",
-"6e750949ace67acd":"Pentatónica menor",
 "0389d3bcfee6f695":"Una línea nueva de ocho compases. Escúchala y luego cántala con “la”.",
 "65ad5a3289067f74":"Una línea nueva de ocho compases con carreras, con “a”. Empieza despacio; con un tempo más lento también puedes aprobar.",
 "7744535dcd2527b7":"Una línea nueva de ocho compases, cantada con “la”. Canta p suave y f un poco más fuerte; tú juzgas el volumen de oído.",
@@ -2640,6 +2638,8 @@
 "9efc9d0cfc7bca82":"Escucha el ejemplo y luego canta la pieza con “la” a su tempo.",
 "b2d5e3f1c04f1f9c":"Canta una vuelta de doce compases inventada por ti, solo con estas notas. Es una autoevaluación: la app no juzga tus notas. Al final, toca “Terminé”.",
 "cc87354c3c327c52":"Canta unos ocho compases inventados por ti, solo con estas notas. Es una autoevaluación: la app no juzga tus notas. Al final, toca “Terminé”.",
-"e276c08ff8afca37":"Escucha el ejemplo y luego canta la vocalización con “a” a su tempo."
+"e276c08ff8afca37":"Escucha el ejemplo y luego canta la vocalización con “a” a su tempo.",
+"67f348d40b5acc75":"Escala pentatónica mayor",
+"dd6ad87ab2f9ed31":"Escala pentatónica menor"
 }
 }

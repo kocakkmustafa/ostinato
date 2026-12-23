@@ -153,13 +153,13 @@
     },
     {
       "id": "majorPentatonic",
-      "en": "Major pentatonic",
-      "tr": "Majör pentatonik"
+      "en": "Major pentatonic scale",
+      "tr": "Majör pentatonik dizi"
     },
     {
       "id": "minorPentatonic",
-      "en": "Minor pentatonic",
-      "tr": "Minör pentatonik"
+      "en": "Minor pentatonic scale",
+      "tr": "Minör pentatonik dizi"
     },
     {
       "id": "improvisation",

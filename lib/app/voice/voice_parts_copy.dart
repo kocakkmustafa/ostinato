@@ -82,12 +82,12 @@ abstract final class VoicePartsCopy {
   );
   static const UiCopy pentatonic = ('Pentatonic scale', 'Pentatonik dizi');
   static const UiCopy majorPentatonic = (
-    'Major pentatonic',
-    'Majör pentatonik',
+    'Major pentatonic scale',
+    'Majör pentatonik dizi',
   );
   static const UiCopy minorPentatonic = (
-    'Minor pentatonic',
-    'Minör pentatonik',
+    'Minor pentatonic scale',
+    'Minör pentatonik dizi',
   );
   static const UiCopy improvisation = ('Improvisation', 'Doğaçlama');
   static const UiCopy melisma = ('Runs', 'Hızlı geçişler');

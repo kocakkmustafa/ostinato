@@ -2614,7 +2614,7 @@
 "9ca08faaa19c245c":"Questa parte è ancora aperta. Cantala di nuovo con calma, oppure fai prima un'altra parte.",
 "a24119661c7b2f06":"Lettura cantata",
 "a44383593fc87209":"Una nuova melodia",
-"a7513b2218f685b4":"Click",
+"a7513b2218f685b4":"Clic",
 "a822e52367a73d51":"Apri questa parte",
 "b6cceb1d69b8f455":"Prima 1-5-1 quattro volte, poi una melodia di otto battute. Canta leggero dove la voce cambia.",
 "c37d9695ed13e0d7":"Un vocalizzo",
@@ -2630,8 +2630,6 @@
 "fabe5ae8a6986788":"Arpeggio",
 "fd024e13c4ef89a4":"Avvia l'accompagnamento e canta",
 "fec68e407b51f497":"Un brano",
-"5dbcff07cc51a2fd":"Pentatonica maggiore",
-"6e750949ace67acd":"Pentatonica minore",
 "0389d3bcfee6f695":"Una nuova linea di otto battute. Ascoltala, poi cantala su “la”.",
 "65ad5a3289067f74":"Una nuova linea di otto battute con volate, su “ah”. Inizia lentamente; anche con un tempo più lento puoi superare la parte.",
 "7744535dcd2527b7":"Una nuova linea di otto battute, cantata su “la”. Canta p piano e f un po' più forte; il volume lo giudichi tu a orecchio.",
@@ -2640,6 +2638,8 @@
 "9efc9d0cfc7bca82":"Ascolta l'esempio, poi canta il brano su “la” al suo tempo.",
 "b2d5e3f1c04f1f9c":"Canta un chorus di dodici battute inventato da te, solo con queste note. È un'autoverifica: l'app non giudica le tue note. Alla fine tocca “Ho finito”.",
 "cc87354c3c327c52":"Canta circa otto battute inventate da te, solo con queste note. È un'autoverifica: l'app non giudica le tue note. Alla fine tocca “Ho finito”.",
-"e276c08ff8afca37":"Ascolta l'esempio, poi canta il vocalizzo su “ah” al suo tempo."
+"e276c08ff8afca37":"Ascolta l'esempio, poi canta il vocalizzo su “ah” al suo tempo.",
+"67f348d40b5acc75":"Scala pentatonica maggiore",
+"dd6ad87ab2f9ed31":"Scala pentatonica minore"
 }
 }

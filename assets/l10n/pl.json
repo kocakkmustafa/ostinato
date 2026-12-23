@@ -2644,8 +2644,6 @@
 "fabe5ae8a6986788":"Arpeggio",
 "fd024e13c4ef89a4":"Włącz akompaniament i śpiewaj",
 "fec68e407b51f497":"Utwór",
-"5dbcff07cc51a2fd":"Pentatonika durowa",
-"6e750949ace67acd":"Pentatonika molowa",
 "0389d3bcfee6f695":"Nowa linia na osiem taktów. Posłuchaj jej, potem zaśpiewaj ją na „la”.",
 "65ad5a3289067f74":"Nowa linia na osiem taktów z biegami, na „ah”. Zacznij powoli; wolniejsze tempo też się zalicza.",
 "7744535dcd2527b7":"Nowa linia na osiem taktów, śpiewana na „la”. Śpiewaj p cicho, a f trochę mocniej; głośność oceniasz ze słuchu.",
@@ -2654,6 +2652,8 @@
 "9efc9d0cfc7bca82":"Posłuchaj przykładu, potem zaśpiewaj utwór na „la” w jego tempie.",
 "b2d5e3f1c04f1f9c":"Zaśpiewaj jeden własny chorus na dwanaście taktów, używając tylko tych dźwięków. To samokontrola: aplikacja nie ocenia twoich dźwięków. Na końcu stuknij „Gotowe”.",
 "cc87354c3c327c52":"Zaśpiewaj około ośmiu własnych taktów, używając tylko tych dźwięków. To samokontrola: aplikacja nie ocenia twoich dźwięków. Na końcu stuknij „Gotowe”.",
-"e276c08ff8afca37":"Posłuchaj przykładu, potem zaśpiewaj wokalizę na „ah” w jej tempie."
+"e276c08ff8afca37":"Posłuchaj przykładu, potem zaśpiewaj wokalizę na „ah” w jej tempie.",
+"67f348d40b5acc75":"Gama pentatoniczna durowa",
+"dd6ad87ab2f9ed31":"Gama pentatoniczna molowa"
 }
 }

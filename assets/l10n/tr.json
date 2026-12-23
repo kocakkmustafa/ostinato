@@ -6181,7 +6181,7 @@
 "49845e9a171eefbd":"“A” ya da “u” ile yavaş bir majör gam çık ve geri in. Değişimi saklamaya çalışma; doğal ve hafif söyle. Nefes almak her zaman serbesttir ve görevi asla bozmaz.",
 "0e8ce0ac4dfc3a48":"Ritmi söylemeden önce konuştum.",
 "0eb25ab1b35d8874":"Küçük düzeltmeler yap. Notayı biraz daha yukarıda ya da aşağıda düşün; yukarı çıkmak için sesini gürleştirme.",
-"0ebbeb3ec71669a7":"Farklı cevap: artan zorlanma için “devam” seçildi.",
+"3ab44d5b9b11376f":"Farklı cevap: artan zorlanma için “söylemeye devam et” seçildi.",
 "0ee5666d62d14d58":"Önce 5'i içinden duy, sonra ona kadar sonuna dek kay.",
 "0f08c2d9e9fd1efe":"Doğru, ama vurgulu sözcük kalanından 3 dB'den az yüksek.",
 "0f0e0a7c764843a5":"Yalnız ikisi de do'da biten ilk ve son cümleyi söyle.",
@@ -7942,7 +7942,7 @@
 "96b79194cdc96109":"Bu geçiş modülü birleştirir: üçlü, üst do'ya atlama ve geri iniş.",
 "96bfbde7ab013c71":"Türk halk ezgisi tarzında sekiz ölçülük bir ezgiyi kişisel tonda ♩=72'de, net sekizlikler ve temiz bir ♭2 ile söyler.",
 "96c9f2b3ecf592b5":"On altı ölçü rahat menzilinde, yumuşak sentez ses, ♩=90 ve ♩=60; özgün basit akor eşliği (I, IV, V) ve hafif vuruşla. Kulaklık önerilir.",
-"96772f1e21d0a202":"1. bölüm: 8 soru. Dizide bir yer işaretlenir; “burada nefes al” ya da “söylemeye devam et” seç. 2. bölüm: anlatımdaki sekiz ölçülük diziyi oku ve nerede nefes alacağını seç. “lu” ile söyle; seçtiğin yerlerde ve ihtiyaç duyduğun her yerde nefes al. Kendi oktavında söyle.",
+"94a610ff12201fa9":"1. bölüm: 8 soru. Dizide bir yer işaretlenir; “burada nefes al” ya da “nefes almadan devam et” seç. 2. bölüm: anlatımdaki sekiz ölçülük diziyi oku ve nerede nefes alacağını seç. “lu” ile söyle; seçtiğin yerlerde ve ihtiyaç duyduğun her yerde nefes al. Kendi oktavında söyle.",
 "970715d03375d9df":"Kişisel tonunda I, IV ve V üstünde özgün 12 ölçülük eşlik, bir ölçü sayma girişiyle ♩=70 ve ♩=55; ezgi yumuşak sentez sesle. Kulaklık önerilir.",
 "9717e4e2e759fa31":"Dörtlü ve beşli birlikte bir oktavı doldurur: do'dan fa'ya dörtlü, fa'dan üst do'ya beşlidir.",
 "971c5a1afa9a1dba":"Doğru, ama 2. ölçüdeki sol, la'dan daha gür.",
@@ -8363,7 +8363,7 @@
 "b7ad5353bbd7bac6":"5. ölçüde 'Ben bu-ra-da' sözleri gelir (mi-mi-fa-mi). 6. ölçü tam ölçü sustur. 7. ölçü: 'Bir a-ra ver' (mi-fa-mi-re). 8. ölçü 'mm' ile do'da biter.",
 "b7d5507f1fb40777":"Oktav arpeji do, mi ve sol üzerinden üst do'ya çıkar ve geri döner: 1-3-5-8-5-3-1. Üst do, aynı notanın bir oktav yukarısıdır.",
 "b7e2956498ea5ad5":"Rahat menzilinde, sol geçiş bölgenin yakınında, “u” ile 1-5-1; yavaş ve orta hızda.",
-"b7e2cd46f7db5a6a":"Farklı cevap: kısık ses için “ara ver” seçildi.",
+"15349d64980af0d3":"Farklı cevap: kısık ses için “ara ver ve dinlen” seçildi.",
 "b7ea5e5fd285b486":"Majör mi ya da si karışmış. Eşlik üstünde minör pentatoniği bir kez söyle, sonra yeniden başla.",
 "b817f1289524a7b6":"Her cümleyi önce rahat bir sesle konuş, sonra do'da söyle.",
 "b82f4439ff670607":"Bütün dersi yalnız 'a' ile söyle; sözleri başka bir gün ekle.",
@@ -12207,6 +12207,8 @@
 "9efc9d0cfc7bca82":"Örneği dinle, sonra parçayı kendi temposunda \"la\" ile söyle.",
 "b2d5e3f1c04f1f9c":"Yalnızca bu notalarla kendi ezginden on iki ölçülük bir bölüm söyle. Kendi değerlendirmendir: uygulama notalarını yargılamaz. Bitince \"Bitirdim\"e dokun.",
 "cc87354c3c327c52":"Yalnızca bu notalarla kendi ezginden sekiz ölçü kadar söyle. Kendi değerlendirmendir: uygulama notalarını yargılamaz. Bitince \"Bitirdim\"e dokun.",
-"e276c08ff8afca37":"Örneği dinle, sonra vokalizi kendi temposunda \"a\" ile söyle."
+"e276c08ff8afca37":"Örneği dinle, sonra vokalizi kendi temposunda \"a\" ile söyle.",
+"67f348d40b5acc75":"Majör pentatonik dizi",
+"dd6ad87ab2f9ed31":"Minör pentatonik dizi"
 }
 }

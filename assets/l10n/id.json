@@ -2623,8 +2623,6 @@
 "fabe5ae8a6986788":"Arpeggio",
 "fd024e13c4ef89a4":"Mulai iringan dan bernyanyi",
 "fec68e407b51f497":"Sebuah karya",
-"5dbcff07cc51a2fd":"Pentatonik mayor",
-"6e750949ace67acd":"Pentatonik minor",
 "0389d3bcfee6f695":"Baris baru delapan birama. Dengarkan, lalu nyanyikan dengan “la”.",
 "65ad5a3289067f74":"Baris baru delapan birama dengan lari nada, pada “ah”. Mulailah dengan lambat; tempo yang lebih lambat juga lulus.",
 "7744535dcd2527b7":"Baris baru delapan birama, dinyanyikan dengan “la”. Nyanyikan p dengan lembut dan f sedikit lebih kuat; kamu menilai keras lembutnya dengan telinga.",
@@ -2633,6 +2631,8 @@
 "9efc9d0cfc7bca82":"Dengarkan contoh, lalu nyanyikan karya itu dengan “la” pada temponya.",
 "b2d5e3f1c04f1f9c":"Nyanyikan satu chorus dua belas birama ciptaanmu sendiri hanya dengan nada-nada ini. Ini cek mandiri: aplikasi tidak menilai nadamu. Ketuk “Saya selesai” di akhir.",
 "cc87354c3c327c52":"Nyanyikan sekitar delapan birama ciptaanmu sendiri hanya dengan nada-nada ini. Ini cek mandiri: aplikasi tidak menilai nadamu. Ketuk “Saya selesai” di akhir.",
-"e276c08ff8afca37":"Dengarkan contoh, lalu nyanyikan vokalise pada “ah” sesuai temponya."
+"e276c08ff8afca37":"Dengarkan contoh, lalu nyanyikan vokalise pada “ah” sesuai temponya.",
+"67f348d40b5acc75":"Tangga nada pentatonik mayor",
+"dd6ad87ab2f9ed31":"Tangga nada pentatonik minor"
 }
 }

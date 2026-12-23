@@ -1,12 +1,15 @@
 // O2-158: the on-screen questions of the voice course, on the real Rust round
 // and verdict. A wrong answer that is less careful than the right one never
 // passes a round, whatever the score.
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart'
     show ExternalLibrary;
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ostinato/app/app_message_ids.dart';
+import 'package:ostinato/app/app_translation_catalog.dart';
 import 'package:ostinato/app/curriculum/v1_lesson.dart';
 import 'package:ostinato/app/practice/loop/practice_progress_store.dart';
 import 'package:ostinato/app/practice/loop/v1_course_catalog.dart';
@@ -135,6 +138,59 @@ void main() {
       }
     });
   }
+
+  test('a lesson text quotes the answer buttons as they are written', () {
+    Map<String, dynamic> messages(String tag) => {
+      for (final suffix in ['', '.voc'])
+        if (File('assets/l10n/$tag$suffix.json').existsSync())
+          ...(jsonDecode(
+                File('assets/l10n/$tag$suffix.json').readAsStringSync(),
+              )['messages']
+              as Map<String, dynamic>),
+    };
+    final buttons = {
+      for (final o in VoiceDrillCopy.options.values) o.$1.toLowerCase(): o,
+    };
+    final quoted = RegExp('“([^”]+)”');
+    final wrong = <String>[];
+    var found = 0;
+    void walk(Object? node, void Function(String en, String tr) see) {
+      if (node case {'en': final String en, 'tr': final String tr}) {
+        see(en, tr);
+      } else if (node is Map) {
+        for (final v in node.values) {
+          walk(v, see);
+        }
+      } else if (node is List) {
+        for (final v in node) {
+          walk(v, see);
+        }
+      }
+    }
+
+    final catalogs = {for (final t in supportedLanguageTags) t: messages(t)};
+    for (final lesson in _lessons) {
+      final json = jsonDecode(
+        File('content/v1/voc/${lesson.id}.json').readAsStringSync(),
+      );
+      walk(json, (en, tr) {
+        for (final m in quoted.allMatches(en)) {
+          final button = buttons[m[1]!.toLowerCase()];
+          if (button == null) continue;
+          found++;
+          for (final MapEntry(key: tag, value: words) in catalogs.entries) {
+            final text = words[appMessageIds[(en, tr)]] as String;
+            final label = words[appMessageIds[button]] as String;
+            if (!text.toLowerCase().contains(label.toLowerCase())) {
+              wrong.add('$tag ${lesson.id}: "$label" not in "$text"');
+            }
+          }
+        }
+      });
+    }
+    expect(found, greaterThan(8));
+    expect(wrong, isEmpty);
+  });
 
   testWidgets('one less careful answer fails the round and is explained', (
     t,

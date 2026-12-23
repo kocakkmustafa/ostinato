@@ -2630,8 +2630,6 @@
 "fabe5ae8a6986788":"Arpejo",
 "fd024e13c4ef89a4":"Iniciar o acompanhamento e cantar",
 "fec68e407b51f497":"Uma peça",
-"5dbcff07cc51a2fd":"Pentatônica maior",
-"6e750949ace67acd":"Pentatônica menor",
 "0389d3bcfee6f695":"Uma nova linha de oito compassos. Ouça-a e depois cante-a com “la”.",
 "65ad5a3289067f74":"Uma nova linha de oito compassos com corridas, em “a”. Comece devagar; um andamento mais lento também é aprovado.",
 "7744535dcd2527b7":"Uma nova linha de oito compassos, cantada com “la”. Cante p suave e f um pouco mais forte; você avalia o volume de ouvido.",
@@ -2640,6 +2638,8 @@
 "9efc9d0cfc7bca82":"Ouça o exemplo e depois cante a peça com “la” no andamento dela.",
 "b2d5e3f1c04f1f9c":"Cante uma volta de doze compassos criada por você, só com estas notas. É uma autoavaliação: o app não julga as suas notas. No final, toque em “Terminei”.",
 "cc87354c3c327c52":"Cante cerca de oito compassos criados por você, só com estas notas. É uma autoavaliação: o app não julga as suas notas. No final, toque em “Terminei”.",
-"e276c08ff8afca37":"Ouça o exemplo e depois cante o vocalize em “a” no andamento dele."
+"e276c08ff8afca37":"Ouça o exemplo e depois cante o vocalize em “a” no andamento dele.",
+"67f348d40b5acc75":"Escala pentatônica maior",
+"dd6ad87ab2f9ed31":"Escala pentatônica menor"
 }
 }

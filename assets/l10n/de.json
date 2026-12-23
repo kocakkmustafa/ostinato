@@ -2630,8 +2630,6 @@
 "fabe5ae8a6986788":"Arpeggio",
 "fd024e13c4ef89a4":"Die Begleitung starten und singen",
 "fec68e407b51f497":"Ein Stück",
-"5dbcff07cc51a2fd":"Dur-Pentatonik",
-"6e750949ace67acd":"Moll-Pentatonik",
 "0389d3bcfee6f695":"Eine neue Zeile über acht Takte. Höre sie dir an und singe sie dann auf „la“.",
 "65ad5a3289067f74":"Eine neue Zeile über acht Takte mit Läufen, auf „a“. Beginne langsam; auch mit einem langsameren Tempo kannst du bestehen.",
 "7744535dcd2527b7":"Eine neue Zeile über acht Takte, auf „la“ gesungen. Singe p leise und f etwas stärker; die Lautstärke beurteilst du selbst nach Gehör.",
@@ -2640,6 +2638,8 @@
 "9efc9d0cfc7bca82":"Höre dir das Beispiel an und singe dann das Stück auf „la“ in seinem Tempo.",
 "b2d5e3f1c04f1f9c":"Singe einen eigenen Chorus von zwölf Takten nur mit diesen Noten. Eine Selbstkontrolle: Die App beurteilt deine Noten nicht. Tippe am Ende auf „Ich bin fertig“.",
 "cc87354c3c327c52":"Singe etwa acht eigene Takte nur mit diesen Noten. Eine Selbstkontrolle: Die App beurteilt deine Noten nicht. Tippe am Ende auf „Ich bin fertig“.",
-"e276c08ff8afca37":"Höre dir das Beispiel an und singe dann die Vokalise auf „a“ in ihrem Tempo."
+"e276c08ff8afca37":"Höre dir das Beispiel an und singe dann die Vokalise auf „a“ in ihrem Tempo.",
+"67f348d40b5acc75":"Dur-Pentatonik",
+"dd6ad87ab2f9ed31":"Moll-Pentatonik"
 }
 }
