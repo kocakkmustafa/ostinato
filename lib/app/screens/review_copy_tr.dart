@@ -48,10 +48,11 @@ abstract final class ReviewCopyTr {
           'sıfır puan olarak da değerlendirilmez.',
     ),
     'gap.scope': _Reviewed(
-      'Anything outside what this lesson measures — trunk alignment only; '
-          'no other joint carries a verdict here.',
-      'Bu dersin ölçüm kapsamı dışındaki alanlar. Burada yalnız gövde hizası '
-          'değerlendirilir; diğer eklemler için hüküm verilmez.',
+      'Anything outside what this lesson watches. The camera only looks '
+          'for a lean from your first position and judges nothing else.',
+      'Bu dersin baktığı şeyin dışında kalan her şey. Kamera yalnız ilk '
+          'oturuşuna göre eğilip eğilmediğine bakar; başka hiçbir şeyi '
+          'değerlendirmez.',
     ),
     'gap.footer': _Reviewed(
       'This half is not a disclaimer. These are not all the same kind of '

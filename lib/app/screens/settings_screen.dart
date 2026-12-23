@@ -60,6 +60,7 @@ class SettingsScreen extends StatelessWidget {
     this.ownRecordingPreference,
     this.practiceDisplay,
     this.resetProgress,
+    this.deleteCameraSummaries,
     this.crashReportRowVisible = ostinatoCrashReportSenderConfigured,
     this.crashReportChoice,
     this.crashReportRestricted,
@@ -69,6 +70,9 @@ class SettingsScreen extends StatelessWidget {
   /// self-checks on this device. Defaults to the two device stores; tests
   /// inject a fake.
   final Future<void> Function(String? accountUserId)? resetProgress;
+
+  /// Tests only; the app deletes this account's [SessionStore].
+  final Future<void> Function(String? accountUserId)? deleteCameraSummaries;
 
   /// FK2 setting store; defaults to the device file.
   final OwnRecordingPreference? ownRecordingPreference;
@@ -187,11 +191,9 @@ class SettingsScreen extends StatelessWidget {
               ],
               // O2-078: what the camera does and what it leaves behind, each
               // checked against the code: it opens on a tap in a lesson; only
-              // `sessions.jsonl` is written; the reset below removes it.
-              _SettingsCard(
-                title: localized(context, 'Camera', 'Kamera'),
-                body: uiText(context, SettingsCopy.cameraBody),
-              ),
+              // `sessions.jsonl` is written; the button and the reset below
+              // remove it.
+              CameraSettingCard(deleteSummaries: deleteCameraSummaries),
               const SizedBox(height: OstinatoSpace.mdPlus),
               _SettingsCard(
                 title: uiText(context, V1HomeCopy.micTitle),
@@ -480,6 +482,64 @@ class OwnRecordingSettingCardState extends State<OwnRecordingSettingCard> {
   }
 }
 
+/// O2-078: what the camera does, and the learner's own way to delete the
+/// summaries it left, without losing lesson progress.
+class CameraSettingCard extends StatelessWidget {
+  const CameraSettingCard({super.key, this.deleteSummaries});
+
+  final Future<void> Function(String? accountUserId)? deleteSummaries;
+
+  Future<void> _ask(BuildContext context) async {
+    final messenger = ScaffoldMessenger.maybeOf(context);
+    final accountUserId = AccountScope.maybeOf(context)?.currentUserId;
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialog) => AlertDialog(
+        scrollable: true,
+        title: Text(uiText(dialog, SettingsCopy.cameraDelete)),
+        content: Text(
+          uiText(dialog, SettingsCopy.cameraDeleteBody),
+          key: const Key('camera-delete-body'),
+        ),
+        actions: <Widget>[
+          TextButton(
+            key: const Key('camera-delete-cancel'),
+            autofocus: true,
+            onPressed: () => Navigator.of(dialog).pop(false),
+            child: Text(uiText(dialog, SettingsCopy.progressResetCancel)),
+          ),
+          TextButton(
+            key: const Key('camera-delete-confirm'),
+            onPressed: () => Navigator.of(dialog).pop(true),
+            child: Text(uiText(dialog, SettingsCopy.cameraDelete)),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true || !context.mounted) return;
+    UiCopy result = SettingsCopy.cameraDeleteDone;
+    try {
+      await (deleteSummaries?.call(accountUserId) ??
+          SessionStore(accountUserId: accountUserId).reset());
+    } on Object {
+      result = SettingsCopy.cameraDeleteFailed;
+    }
+    if (!context.mounted) return;
+    messenger?.showSnackBar(SnackBar(content: Text(uiText(context, result))));
+  }
+
+  @override
+  Widget build(BuildContext context) => _SettingsCard(
+    title: localized(context, 'Camera', 'Kamera'),
+    body: uiText(context, SettingsCopy.cameraBody),
+    action: OutlinedButton(
+      key: const Key('settings-camera-delete'),
+      onPressed: () => _ask(context),
+      child: Text(uiText(context, SettingsCopy.cameraDelete)),
+    ),
+  );
+}
+
 /// OST-131: reset of lesson progress and self-checks on this device, behind a
 /// confirmation that says plainly it cannot be undone. Damaged-file copies
 /// (`.corrupt-*`) are not touched here.
@@ -708,9 +768,10 @@ class PracticeDisplaySettingCard extends StatelessWidget {
 }
 
 class _SettingsCard extends StatelessWidget {
-  const _SettingsCard({required this.title, required this.body});
+  const _SettingsCard({required this.title, required this.body, this.action});
   final String title;
   final String body;
+  final Widget? action;
 
   @override
   Widget build(BuildContext context) => Container(
@@ -733,6 +794,10 @@ class _SettingsCard extends StatelessWidget {
             color: OstinatoPalette.of(context).textBody,
           ),
         ),
+        if (action case final Widget action) ...<Widget>[
+          const SizedBox(height: OstinatoSpace.smPlus),
+          action,
+        ],
       ],
     ),
   );

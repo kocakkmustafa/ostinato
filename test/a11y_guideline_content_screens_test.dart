@@ -210,7 +210,7 @@ void main() {
                 title: 'A comfortable sitting position',
                 holdSeconds: 60,
                 lessonId: kSittingLessonId,
-                source: src,
+                source: () => src,
                 contract: Future.value(ctx.repo.contractOrNull('guitar')!),
               ),
             ),

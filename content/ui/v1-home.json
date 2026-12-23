@@ -33,8 +33,8 @@
     },
     {
       "id": "cameraBody",
-      "en": "The camera is optional. In a few guitar lessons it works as a mirror for your hands; in the sitting lesson it can give one hint when you lean away from how you first sat. We ask for permission when you start it there. The image is processed on this device. Every lesson can also be done without the camera.",
-      "tr": "Kamera isteğe bağlıdır. Birkaç gitar dersinde ellerin için ayna olur; oturuş dersinde, ilk oturuşuna göre eğildiğinde tek bir ipucu verebilir. İzni, onu orada başlatınca isteriz. Görüntü bu cihazda işlenir. Her ders kamerasız da yapılabilir."
+      "en": "The camera is optional. In a few guitar lessons it works as a mirror for your hands; in the sitting lesson it can give a hint when you lean away from how you first sat. We ask for permission when you start it there. The image is processed on this device. Every lesson can also be done without the camera.",
+      "tr": "Kamera isteğe bağlıdır. Birkaç gitar dersinde ellerin için ayna olur; oturuş dersinde, ilk oturuşuna göre eğildiğinde ipucu verebilir. İzni, kamerayı orada başlattığında isteriz. Görüntü bu cihazda işlenir. Her ders kamerasız da yapılabilir."
     },
     {
       "id": "progressTitle",

@@ -390,11 +390,11 @@ void main() {
     expect(words[_Where.stage], words[_Where.plain]);
   });
 
-  testWidgets('stage with the real flag: no card', (t) async {
+  testWidgets('stage as the app builds it: the card is there', (t) async {
     final rig = Rig05f();
     await boot05f(t, stage05f(rig, V1CourseCatalog([_lesson()])));
     expect(find.byType(PracticeMirrorCard), findsOneWidget);
-    expect(_card, findsNothing);
+    expect(_card, findsOneWidget);
     await dispose05f(t, rig);
   });
 

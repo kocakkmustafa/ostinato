@@ -30,7 +30,7 @@ Amaç: yeni ekranları (bayrakları) açmanın ön şartı olan gerçek cihaz ka
 
 ## Gün öncesi karar gerektirenler (ayrıntı ilgili belgede)
 
-- **K1, bayraklar:** kapandı. Sahne, azalan rehberler ve ilk üç dakika üründedir; cihaz günü define'ı kalmadı ([`PROFIL-DERLEME.md`](PROFIL-DERLEME.md) §4). `ostinatoListenTryFixRepeatOpen` ve kamera kapalıdır.
+- **K1, bayraklar:** kapandı. Sahne, azalan rehberler ve ilk üç dakika üründedir; cihaz günü define'ı kalmadı ([`PROFIL-DERLEME.md`](PROFIL-DERLEME.md) §4). `ostinatoListenTryFixRepeatOpen` kapalıdır; yedi gitar dersinin kamera bölümü açık ve isteğe bağlıdır (O2-078).
 - **K2, imza/hesap adımları** [`PROFIL-DERLEME.md`](PROFIL-DERLEME.md) §5'te kimin yapacağıyla işaretlidir.
 
 ## Kapsam dışı

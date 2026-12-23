@@ -156,7 +156,7 @@ void main() {
         title: 'Sitting',
         holdSeconds: 60,
         lessonId: kSittingLessonId,
-        source: live,
+        source: () => live,
         contract: Future.value(repo.contractOrNull('guitar')!),
       )));
       await drain(tester);
@@ -210,7 +210,7 @@ void main() {
         title: 'Sitting',
         holdSeconds: 60,
         lessonId: kSittingLessonId,
-        source: fresh,
+        source: () => fresh,
         contract: Future.value(repo.contractOrNull('guitar')!),
       ))));
       await drain(tester);

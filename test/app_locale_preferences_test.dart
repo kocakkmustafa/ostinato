@@ -288,7 +288,7 @@ void main() {
   });
 
   test('all six plural IDs select categories and preserve source fallback', () {
-    expect(appMessagePluralSources.length, 6);
+    expect(appMessagePluralSources.length, 5);
     final countNames = <String, String>{
       'd1dd39c6c2708a07': 'v2',
       'bf71276795357a3e': 'v0',
@@ -488,8 +488,9 @@ void main() {
     // O2-095/O2-096: 389 new texts, 318 replaced ones out, 5 more pruned after
     // the test repair: 12019 + 66 = 12085. With main (O2-155) three voice texts
     // are left without a user, taken out: 12082.
-    // O2-078: 19 new texts, 41 of the removed screens out: 12082 - 22 = 12060.
-    expect(appMessageIds, hasLength(12060));
+    // O2-078: 19 new texts, 49 of the removed screens out, 4 more for
+    // deleting the camera summaries: 12082 + 23 - 49 = 12056.
+    expect(appMessageIds, hasLength(12056));
     final ids = appMessageIds.values.toSet();
     for (final locale in ostinatoSupportedLocales) {
       final tag = canonicalLanguageTag(locale);

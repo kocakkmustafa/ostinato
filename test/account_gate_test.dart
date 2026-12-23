@@ -5,6 +5,7 @@ import 'package:ostinato/app/onboarding_store.dart';
 import 'package:ostinato/app/stage/stage_home_screen.dart';
 import 'package:ostinato/main.dart';
 
+import 'support/slow_disk.dart';
 import 'support/stage_root.dart';
 
 void main() {
@@ -79,10 +80,8 @@ void main() {
         ),
       ),
     );
-    await tester.runAsync(() async {
-      await Future<void>.delayed(const Duration(milliseconds: 30));
-    });
-    await settleStageRoot(tester);
+    // The question may cover the stage before the stage has loaded.
+    await waitFor(tester, find.text('AGE_QUESTION'), what: 'the question');
     await tester.pump(const Duration(milliseconds: 400));
     expect(find.text('AGE_QUESTION'), findsOneWidget);
     tester.state<NavigatorState>(find.byType(Navigator)).pop();

@@ -183,7 +183,8 @@ class SessionStore {
     return null;
   });
 
-  /// O2-078: "Reset lesson progress" removes the summaries of this account.
+  /// O2-078: removes the summaries of this account: by hand in Settings, and
+  /// with "Reset lesson progress".
   Future<void> reset() => _operations.run((directory) async {
     final f = File('${directory.path}/sessions.jsonl');
     if (await f.exists()) await f.delete();

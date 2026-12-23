@@ -168,18 +168,18 @@ void main() {
         expect(
           find.textContaining(
             language == 'tr'
-                ? 'canlı kamera duruş pratiği kapalıdır'
-                : 'Live camera posture practice is closed',
+                ? 'canlı kamera duruş pratiği'
+                : 'Live camera posture practice',
           ),
-          findsOneWidget,
+          findsNothing,
         );
         expect(
           find.textContaining(
             language == 'tr'
-                ? 'Ham video bu cihazda saklanmaz ve cihazdan çıkmaz'
-                : 'Raw video is never stored on this device',
+                ? 'Ham video'
+                : 'Raw video',
           ),
-          findsOneWidget,
+          findsNothing,
         );
         expect(tester.takeException(), isNull);
       },

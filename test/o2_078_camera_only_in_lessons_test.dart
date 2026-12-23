@@ -10,9 +10,12 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ostinato/app/practice/camera/camera_lesson.dart';
 import 'package:ostinato/app/practice/camera/mirror_camera.dart';
 import 'package:ostinato/app/practice/camera/mirror_hold_screen.dart';
+import 'package:ostinato/app/practice/loop/practice_outcome.dart';
 import 'package:ostinato/app/practice/loop/practice_progress_store.dart';
 import 'package:ostinato/app/practice/loop/v1_course_catalog.dart';
 import 'package:ostinato/app/practice/loop/v1_lesson_reader_screen.dart';
+import 'package:ostinato/app/practice/loop/v1_practice_list_screen.dart';
+import 'package:ostinato/app/practice/setup/setup_profile_store.dart';
 import 'package:ostinato_posture/ostinato_posture.dart' show SurfaceState;
 
 import 'support/practice_host.dart';
@@ -27,6 +30,17 @@ final class _NoChecks implements V1LessonChecks {
     V1CheckEvidence evidence, {
     DateTime? at,
   }) async => throw UnimplementedError();
+}
+
+final class _NoProgress implements V1PracticeProgress {
+  @override
+  Future<Map<String, V1PracticeRecord>> load() async => const {};
+  @override
+  Future<V1PracticeRecord> recordRun(
+    String lessonId,
+    PracticeRunSummary summary, {
+    DateTime? at,
+  }) => throw UnimplementedError();
 }
 
 final class _Mirror implements MirrorCamera {
@@ -98,6 +112,68 @@ void main() {
       'v1-reader-camera',
     ]) {
       expect(find.byKey(Key(key)), findsNothing, reason: key);
+    }
+  });
+
+  for (final (id, opens) in const [
+    ('gtr-s1-m01-02', true),
+    ('gtr-s2-m06-01', false),
+  ]) {
+    testWidgets(
+      'a link to $id ${opens ? 'opens it' : 'stays on the list: '
+                'the lesson is locked'}',
+      (tester) async {
+        tester.view.physicalSize = const Size(1200, 6000);
+        tester.view.devicePixelRatio = 1;
+        addTearDown(tester.view.reset);
+        await tester.pumpWidget(
+          practiceHost(
+            V1PracticeListScreen(
+              openLessonId: id,
+              catalog: Future.value(gtr),
+              progressFactory: (_) => _NoProgress(),
+              checksFactory: (_) => _NoChecks(),
+              setupStore: MemorySetupProfileStore(),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+        expect(
+          find.byType(V1LessonReaderScreen),
+          opens ? findsOneWidget : findsNothing,
+        );
+      },
+    );
+  }
+
+  test('no text says a camera picture is not kept or does not leave', () {
+    final claim = {
+      'en': RegExp(
+        r'(raw )?(video|camera images?|the image)[^.]*'
+        r'(never leaves|not leave|stays on|(not|never) (saved|stored|recorded|uploaded|sent))',
+        caseSensitive: false,
+      ),
+      'tr': RegExp(
+        r'(video|kamera görüntüsü|görüntü)[^.]*'
+        r'(çıkmaz|kaydedilmez|saklanmaz|gönderilmez|yüklenmez|kalır)',
+        caseSensitive: false,
+      ),
+    };
+    // One id holds a sentence in all 14 languages, so the two sources cover
+    // the translations too.
+    for (final MapEntry(key: tag, value: pattern) in claim.entries) {
+      final messages =
+          (jsonDecode(File('assets/l10n/$tag.json').readAsStringSync())
+                  as Map<String, dynamic>)['messages']
+              as Map<String, dynamic>;
+      expect(
+        [
+          for (final v in messages.values)
+            if (v is String && pattern.hasMatch(v)) v,
+        ],
+        isEmpty,
+        reason: tag,
+      );
     }
   });
 

@@ -11,7 +11,7 @@ import 'camera_lesson_copy.dart';
 /// wrists: the hand lesson gets a mirror (founder 2026-11-04), the live
 /// front-camera image with no hint at all.
 enum CameraPart {
-  /// One hint from [LeanHintRule] against the learner's own first position;
+  /// A hint from [LeanHintRule] against the learner's own first position;
   /// no score.
   trunkHint,
 

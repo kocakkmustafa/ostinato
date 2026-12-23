@@ -20,7 +20,6 @@ import 'package:ostinato/app/practice/camera/camera_lesson.dart';
 import 'package:ostinato/app/practice/camera/camera_lesson_copy.dart';
 import 'package:ostinato/app/practice/loop/practice_progress_store.dart';
 import 'package:ostinato/app/practice/loop/v1_course_catalog.dart';
-import 'package:ostinato/app/practice/loop/v1_course_copy.dart';
 import 'package:ostinato/app/practice/loop/v1_lesson_reader_screen.dart';
 import 'package:ostinato/app/practice/loop/v1_practice_list_screen.dart';
 import 'package:ostinato/app/practice/loop/practice_outcome.dart';
@@ -120,6 +119,34 @@ void _tall(WidgetTester tester) {
   addTearDown(tester.view.reset);
 }
 
+void _toBackground(WidgetTester tester) {
+  for (final s in const [
+    AppLifecycleState.inactive,
+    AppLifecycleState.hidden,
+    AppLifecycleState.paused,
+  ]) {
+    tester.binding.handleAppLifecycleStateChanged(s);
+  }
+}
+
+void _toForeground(WidgetTester tester) {
+  for (final s in const [
+    AppLifecycleState.hidden,
+    AppLifecycleState.inactive,
+    AppLifecycleState.resumed,
+  ]) {
+    tester.binding.handleAppLifecycleStateChanged(s);
+  }
+}
+
+final class _UnreadableSessions extends SessionStore {
+  final saved = <PersistedSession>[];
+  @override
+  Future<PersistedSession?> lastSession() async => throw StateError('disk');
+  @override
+  Future<void> save(PersistedSession session) async => saved.add(session);
+}
+
 /// Every call on the camera and permission channels; a closed flag means
 /// none at all, not "none that succeeded".
 List<String> _watchCameraChannels() {
@@ -168,7 +195,7 @@ void main() {
           title: 'A comfortable sitting position',
           holdSeconds: seconds,
           lessonId: 'gtr-s1-m01-02',
-          source: source,
+          source: () => source,
           contract: Future.value(guitar),
           // A hold that runs out saves its summary (OST-074): never into the
           // real store from a test.
@@ -212,7 +239,7 @@ void main() {
     });
 
     for (final id in const [_sitting, _hand]) {
-      testWidgets('reader $id: banner and checklist, no camera, no channel', (
+      testWidgets('reader $id: done with the checklist alone, camera never asked', (
         tester,
       ) async {
         _tall(tester);
@@ -224,10 +251,8 @@ void main() {
         );
         await tester.pumpAndSettle();
 
-        expect(find.text(V1CourseCopy.bannerCamera.$1), findsOneWidget);
-        expect(find.byKey(const Key('v1-reader-camera')), findsNothing);
-        expect(find.byKey(const Key('v1-reader-mirror')), findsNothing);
-        expect(find.byKey(const Key('v1-reader-drill')), findsNothing);
+        final part = id == _sitting ? 'v1-reader-camera' : 'v1-reader-mirror';
+        expect(find.byKey(Key(part)), findsOneWidget);
         for (final item in l.lesson.selfCheck) {
           expect(find.text(item.en), findsOneWidget);
         }
@@ -541,6 +566,135 @@ void main() {
       expect(find.textContaining('band'), findsNothing);
     });
 
+    testWidgets('a first refusal: says so, not asked again on return', (
+      tester,
+    ) async {
+      final source = _ScriptSource();
+      await tester.pumpWidget(hold(source));
+      await tester.pumpAndSettle();
+      source.emit(const PermissionDeniedRetriable());
+      await tester.pump();
+      expect(find.text(CameraLessonCopy.denied.$1), findsOneWidget);
+      expect(find.byKey(const Key('camera-hold-settings')), findsNothing);
+      _toBackground(tester);
+      _toForeground(tester);
+      await tester.pumpAndSettle();
+      expect(find.text(CameraLessonCopy.denied.$1), findsOneWidget);
+      expect(source.starts, 1);
+    });
+
+    testWidgets('in the background the camera is let go and time stands still; '
+        'back in the app it opens again', (tester) async {
+      final made = <_ScriptSource>[];
+      await tester.pumpWidget(
+        practiceHost(
+          CameraHoldScreen(
+            title: 'Sitting',
+            holdSeconds: 60,
+            lessonId: _sitting,
+            source: () {
+              made.add(_ScriptSource());
+              return made.last;
+            },
+            contract: Future.value(guitar),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      made.single.hold(3, 3);
+      await tester.pump(const Duration(seconds: 10));
+      expect(find.text('50 s left'), findsOneWidget);
+
+      _toBackground(tester);
+      await tester.pump(const Duration(seconds: 90));
+      expect(made.single.stops, 1);
+      expect(find.byType(CameraHoldScreen), findsOneWidget);
+
+      _toForeground(tester);
+      await tester.pumpAndSettle();
+      expect(made, hasLength(2), reason: 'a new camera');
+      expect(made.last.starts, 1);
+      expect(find.text('50 s left'), findsOneWidget);
+      expect(find.text(CameraLessonCopy.starting.$1), findsOneWidget);
+      await tester.pump(const Duration(seconds: 5));
+      expect(
+        find.text('50 s left'),
+        findsOneWidget,
+        reason: 'no picture yet, so no time either',
+      );
+      made.first.push(3); // a late frame of the closed camera
+      await tester.pump();
+      expect(find.text(CameraLessonCopy.starting.$1), findsOneWidget);
+      made.last.push(3);
+      await tester.pump(const Duration(seconds: 1));
+      expect(find.text('49 s left'), findsOneWidget);
+      expect(made.first.stops, 1);
+      expect(made.last.stops, 0);
+    });
+
+    testWidgets('going back as the time ends does not open a summary', (
+      tester,
+    ) async {
+      final source = _ScriptSource();
+      await tester.pumpWidget(practiceHost(const Text('lesson page')));
+      final navigator = tester.state<NavigatorState>(find.byType(Navigator));
+      unawaited(
+        navigator.push<void>(
+          MaterialPageRoute(
+            builder: (_) => CameraHoldScreen(
+              title: 'Sitting',
+              holdSeconds: 2,
+              lessonId: _sitting,
+              source: () => source,
+              contract: Future.value(guitar),
+              sessionStore: (_) => throw StateError('nothing may be saved'),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      source.push(3);
+      await tester.pump(const Duration(milliseconds: 1950));
+      await tester.tap(find.byKey(const Key('camera-hold-back')));
+      await tester.pump(); // the page starts to slide away
+      expect(find.byType(CameraHoldScreen), findsOneWidget);
+      await tester.pump(const Duration(milliseconds: 100)); // time is up
+      await tester.pumpAndSettle();
+      expect(find.byType(CameraHoldScreen), findsNothing);
+      expect(find.byType(ReviewScreenRoute), findsNothing);
+      expect(find.text('lesson page'), findsOneWidget);
+      expect(source.stops, 1);
+    });
+
+    testWidgets('an unreadable earlier summary does not stop the new one', (
+      tester,
+    ) async {
+      final store = _UnreadableSessions();
+      final source = _ScriptSource();
+      await tester.pumpWidget(
+        practiceHost(
+          CameraHoldScreen(
+            title: 'Sitting',
+            holdSeconds: 1,
+            lessonId: _sitting,
+            source: () => source,
+            contract: Future.value(guitar),
+            sessionStore: (_) => store,
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      source.push(3);
+      await tester.pump(const Duration(seconds: 1));
+      await tester.pumpAndSettle();
+      expect(store.saved.single.lessonId, _sitting);
+      expect(find.byType(ReviewScreenRoute), findsOneWidget);
+      expect(
+        find.byKey(const Key('review-last-session-error')),
+        findsOneWidget,
+      );
+    });
+
     testWidgets('leaving mid-hold stops the camera', (tester) async {
       final source = _ScriptSource();
       await tester.pumpWidget(
@@ -553,7 +707,7 @@ void main() {
                     title: 'Sitting',
                     holdSeconds: 60,
                     lessonId: 'gtr-s1-m01-02',
-                    source: source,
+                    source: () => source,
                     contract: Future.value(guitar),
                   ),
                 ),

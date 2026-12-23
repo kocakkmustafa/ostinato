@@ -783,7 +783,8 @@ void main() {
       await t.pump(const Duration(milliseconds: 400));
       noteHost(t, '23b hold → summary', 'ReviewScreenRoute');
       requireSubstance(t, 'Review', 'A comfortable sitting position');
-      await t.pageBack();
+      final done = find.text('Done');
+      if (await reveal(t, done)) await tapIfPossible(t, done);
       await t.pump(const Duration(milliseconds: 400));
     }
 

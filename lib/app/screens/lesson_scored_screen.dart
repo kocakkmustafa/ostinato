@@ -188,8 +188,8 @@ class LessonScoredScreenRoute extends StatelessWidget {
                       Text(
                         localized(
                           context,
-                          'In the sitting lesson you set up your own position. The camera can give one hint there; you can also do the lesson without it.',
-                          'Oturuş dersinde kendi oturuşunu kurarsın. Kamera orada tek bir ipucu verebilir; dersi kamerasız da yapabilirsin.',
+                          'In the sitting lesson you set up your own position. The camera can give a hint there; you can also do the lesson without it.',
+                          'Oturuş dersinde kendi oturuşunu kurarsın. Kamera orada ipucu verebilir; dersi kamerasız da yapabilirsin.',
                         ),
                         style: hankenText(
                           size: OstinatoType.smallPlus,

@@ -42,8 +42,29 @@ abstract final class SettingsCopy {
   );
 
   static const UiCopy cameraBody = (
-    'The camera is optional and opens only when you start it in a guitar lesson. The image is processed on this device. After the sitting lesson a short summary is saved on this phone and is not synced: the date, the length and counts of the readings. “Reset lesson progress” removes these summaries.',
-    'Kamera isteğe bağlıdır; yalnız bir gitar dersinde sen başlatınca açılır. Görüntü bu cihazda işlenir. Oturuş dersinden sonra kısa bir özet bu telefona kaydedilir ve eşitlenmez: tarihi, süresi ve okuma sayıları. “Ders ilerlemesini sıfırla” bu özetleri siler.',
+    'The camera is optional and opens only when you start it in a guitar lesson. The image is processed on this device. When the camera part of the sitting lesson runs to its end, a short summary is saved on this phone and is not synced: the date, the length and counts of the readings. You can delete these summaries here; “Reset lesson progress” removes them too.',
+    'Kamera isteğe bağlıdır; yalnız bir gitar dersinde sen başlatınca açılır. Görüntü bu cihazda işlenir. Oturuş dersinin kamera bölümü sonuna kadar çalışınca kısa bir özet bu telefona kaydedilir ve eşitlenmez: tarihi, süresi ve okuma sayıları. Bu özetleri buradan silebilirsin; “Ders ilerlemesini sıfırla” da siler.',
+  );
+
+  /// O2-078: the learner deletes only the camera summaries.
+  static const UiCopy cameraDelete = (
+    'Delete camera summaries',
+    'Kamera özetlerini sil',
+  );
+
+  static const UiCopy cameraDeleteBody = (
+    'Deletes the saved camera summaries of the sitting lesson from this phone. Your lesson progress stays. This cannot be undone.',
+    'Oturuş dersinin kayıtlı kamera özetlerini bu telefondan siler. Ders ilerlemen kalır. Bu işlem geri alınamaz.',
+  );
+
+  static const UiCopy cameraDeleteDone = (
+    'Camera summaries deleted.',
+    'Kamera özetleri silindi.',
+  );
+
+  static const UiCopy cameraDeleteFailed = (
+    'Camera summaries could not be deleted. Try again.',
+    'Kamera özetleri silinemedi. Tekrar dene.',
   );
 
   static const UiCopy progressResetConfirm = (

@@ -132,8 +132,8 @@ class ReviewScreenRoute extends StatelessWidget {
       ReviewCopyTr.text(
         context,
         'gap.scope',
-        'Anything outside what this lesson measures — trunk alignment only; '
-            'no other joint carries a verdict here.',
+        'Anything outside what this lesson watches. The camera only looks '
+            'for a lean from your first position and judges nothing else.',
       ),
       // Son kalem ÇALGIYA ÖZEL ve VERİDEN gelir (DESIGN-AHEAD-OF-CODE §2.1'in
       // eksik maddesi). Burada elle yazılsaydı üç çalgı için üç `if` olurdu

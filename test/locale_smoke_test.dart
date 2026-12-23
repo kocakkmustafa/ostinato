@@ -241,7 +241,7 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('Turkish scored lesson explains the measurement and next step', (
+  testWidgets('Turkish posture page explains itself and leads to the lesson', (
     tester,
   ) async {
     final discipline = repo.disciplines.firstWhere((d) => d.id == 'guitar');
@@ -264,12 +264,12 @@ void main() {
         ),
       ),
     );
-    expect(find.text('NEYİ HEDEFLEMELİ'), findsOneWidget);
+    expect(find.text('BU SAYFA HAKKINDA'), findsOneWidget);
     expect(find.textContaining('gitar eğitmeni'), findsOneWidget);
-    // The camera is closed, so no setup check is announced (O2-095).
-    expect(find.text('BAŞLAMADAN ÖNCE'), findsNothing);
-    expect(find.text('Kurulum denetimini başlat'), findsOneWidget);
-    expect(find.text('What you’re measured against'), findsNothing);
+    expect(find.textContaining('burada hiçbir şey ölçülmez'), findsOneWidget);
+    expect(find.text('Oturuş dersini aç'), findsOneWidget);
+    expect(find.text('Kurulum denetimini başlat'), findsNothing);
+    expect(find.text('Open the sitting lesson'), findsNothing);
   });
 
   test(

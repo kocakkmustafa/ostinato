@@ -1,3 +1,3 @@
-"NSCameraUsageDescription" = "Kamera birkaç derste ayna gibi çalışır; ellerini görürsün. Oturuş dersinde, gövden ilk oturuşuna göre eğildiğinde tek bir ipucu verebilir. Görüntü bu cihazda işlenir.";
+"NSCameraUsageDescription" = "Kamera birkaç derste ayna gibi çalışır; ellerini görürsün. Oturuş dersinde, gövden ilk oturuşuna göre eğildiğinde ipucu verebilir. Görüntü bu cihazda işlenir.";
 "NSMicrophoneUsageDescription" = "Mikrofon erişimi, pratik ve akort sırasında çaldığın notaları ve alkışladığın ritimleri duymak içindir. Ses bu cihazda işlenir; yüklenmez. Kendi kaydını dinlemeyi açarsan kayıt yalnız bu cihazın geçici alanında tutulur; dersten ya da uygulamadan çıkınca, uygulama beklenmedik biçimde kapanırsa ise bir sonraki açılışta silinir.";
 "NSBluetoothAlwaysUsageDescription" = "Bluetooth yalnız müzik klavyeni bulup bağlamak için, sen bağlamak üzere dokunduktan sonra kullanılır.";

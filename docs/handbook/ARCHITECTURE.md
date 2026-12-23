@@ -73,11 +73,11 @@ The boundary test forbids packages from importing the app or each other and from
 
 ### 2.2 Camera frames (seven guitar lessons, always optional)
 
-1. There is no camera flag and no free live camera practice any more (O2-078). The lessons are listed in `practice/camera/camera_lesson.dart`: the sitting lesson (one hint), the hand lesson (mirror) and five mirror rehearsals.
+1. There is no camera flag and no free live camera practice any more (O2-078). The lessons are listed in `practice/camera/camera_lesson.dart`: the sitting lesson (a hint), the hand lesson (mirror) and five mirror rehearsals.
 2. The camera opens only on a tap in the lesson; the permission is asked at that moment. Without it the learner ticks the checklist.
 3. Frames are read on the device: `camera_session.dart` owns the camera through `motion_camera`; `camera_pose_source.dart` feeds the pose model file `assets/models/pose_landmarker_full.v1.task` and `packages/ostinato_posture` decides on the result. The mirror uses the `camera` plugin for a live preview only (the sitting lesson also lists the lenses through it, only to see whether a camera exists, before it asks for permission) (`pubspec.yaml` comment above `camera: 0.12.2`).
-4. Only the sitting lesson saves something: a seven-field summary in `sessions.jsonl` (`session_store.dart`), on the phone, not synced. "Reset lesson progress" removes it.
-5. The README promise "raw video does not leave the device" is at `README.md:7` and `CLAUDE.md:10`. It is a statement, not a measured result: the camera network capture is not done (`docs/device-day/SEC-OST-01-YAKALAMA.md`, not verified).
+4. Only the sitting lesson saves something: a seven-field summary in `sessions.jsonl` (`session_store.dart`), on the phone, not synced. Settings removes it: "Delete camera summaries" alone, "Reset lesson progress" with the rest.
+5. "Raw video stays on the device" is a design rule (`CLAUDE.md:10`), not a measured result, so no public text says it: the camera network capture is not done (`docs/device-day/SEC-OST-01-YAKALAMA.md`, not verified).
 6. The Android source manifest declares `CAMERA`; both camera features are optional. The CI check on the merged release manifest (`tools/verify_merged_manifest_no_camera.py`) still has the older allow-list without `CAMERA`; it is a gate file and is changed separately.
 
 ### 2.3 Purchase and entitlement verification
@@ -153,12 +153,12 @@ File `lib/app/ostinato_release_policy.dart` at this main. A "device-day define" 
 | `ostinatoPaidFeaturesAvailable` | 6 | `true` | Subscriptions: account page, paid-access gate, membership page, purchase listener |
 | `ostinatoOpenInstruments` | 14 | `{'guitar'}` | Which instrument courses open; voice and piano show a "coming soon" page |
 | `ostinatoEarTrainingOpen` | 21 | `true` | Ear-training course |
-| `ostinatoListenTryFixRepeatOpen` | 42 | `false` | Listen, try, fix, repeat loop in the practice result |
-| `ostinatoTeenPurchasePolicy` | 66 | `storeFamilyControls` | 13-17 accounts waiting for consent see offers; the store family controls decide the purchase |
-| `ostinatoProgressSyncAvailable` | 73 | `false` | Lesson progress between two phones; while false there is no card, no state file and no network call |
-| `ostinatoParentalConsentEnabled` | 114 | `false` | Under-13 parental consent flow; while false the under-13 result is the permanent age block |
+| `ostinatoListenTryFixRepeatOpen` | 31 | `false` | Listen, try, fix, repeat loop in the practice result |
+| `ostinatoTeenPurchasePolicy` | 39 | `storeFamilyControls` | 13-17 accounts waiting for consent see offers; the store family controls decide the purchase |
+| `ostinatoProgressSyncAvailable` | 46 | `false` | Lesson progress between two phones; while false there is no card, no state file and no network call |
+| `ostinatoParentalConsentEnabled` | 57 | `false` | Under-13 parental consent flow; while false the under-13 result is the permanent age block |
 
-The stage (root), the fading guides and the first three minutes have no switch any more (O2-072, O2-073, O2-074). Closed: 5, all literal `false`. Open: 2 (`ostinatoPaidFeaturesAvailable`, `ostinatoEarTrainingOpen`); two more are values, not switches. Comment drift: the ear-training comment still says "48 lessons + 2 level tests" (`:17`) while the tree counts 65 + 2 (`python3 tool/count_lessons.py`), and the camera comment says "two guitar setup lessons" (`:26-32`).
+The stage (root), the fading guides and the first three minutes have no switch any more (O2-072, O2-073, O2-074). Closed: 7, all literal `false` (the table above and `ostinatoAgeQuestionAtOpening`, `ostinatoMidiKeyboardAvailable`, `ostinatoMidiBluetoothAvailable`, `ostinatoCrashReportSenderConfigured`). Open: 2 (`ostinatoPaidFeaturesAvailable`, `ostinatoEarTrainingOpen`); two more are values, not switches. Comment drift: the ear-training comment still says "48 lessons + 2 level tests" (`:17`) while the tree counts 65 + 2 (`python3 tool/count_lessons.py`).
 
 ## 5. Known gaps in this map
 

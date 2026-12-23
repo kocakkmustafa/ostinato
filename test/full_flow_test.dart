@@ -1,3 +1,6 @@
+import 'dart:io';
+
+import 'package:flutter/services.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ostinato/app/content.dart';
@@ -50,6 +53,18 @@ void main() {
   setUp(() {
     final TestWidgetsFlutterBinding b =
         TestWidgetsFlutterBinding.ensureInitialized();
+    final Directory dir = Directory.systemTemp.createTempSync('full_flow_');
+    const MethodChannel paths = MethodChannel(
+      'plugins.flutter.io/path_provider',
+    );
+    b.defaultBinaryMessenger.setMockMethodCallHandler(
+      paths,
+      (MethodCall call) async => dir.path,
+    );
+    addTearDown(() {
+      b.defaultBinaryMessenger.setMockMethodCallHandler(paths, null);
+      dir.deleteSync(recursive: true);
+    });
     b.platformDispatcher.views.first.physicalSize = const Size(375, 812);
     b.platformDispatcher.views.first.devicePixelRatio = 1.0;
     addTearDown(b.platformDispatcher.views.first.resetPhysicalSize);
