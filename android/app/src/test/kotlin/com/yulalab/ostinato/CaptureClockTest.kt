@@ -81,8 +81,53 @@ class CaptureClockTest {
   @Test fun aReaderTooFarBehindHasLostSound() {
     val late = List(70) { maxOf(0, it - 14) * 215_000L }
     val steps = steps(startsWithoutLoss(late))
-    assertTrue("$steps", steps.any { it > 1_000_000 })
     assertTrue("$steps", steps.take(18).all { abs(it) <= 2_000 })
+    // Seen as soon as more is unread than the buffer holds, and only what is certainly lost.
+    assertTrue("$steps", steps.take(20).any { it > 20_000 })
+    assertEquals((late.last() + us(block.toLong()) - 1_000_000).toDouble(), steps.sum().toDouble(), 20_000.0)
+  }
+
+  /** A stall of 1.1 s loses 100 ms; then the reader keeps pace, always 300 ms behind. The buffer is
+   * never found empty again, and the loss must still show at once. */
+  @Test fun aLossShowsAlthoughTheReaderStaysBehind() {
+    val clock = CaptureClock(rate, 0)
+    val late = List(20) { 0L } + List(9) { 1_100_000L - us((it + 1L) * block) } + List(200) { 400_000L }
+    val steps = steps(late.mapIndexed { i, l ->
+      if (i < 20) clock.emptyAt(block, 1_000_000 + us((i + 1L) * block))
+      i to clock.startUs(block, 1_000_000 + us((i + 1L) * block) + l)!!
+    })
+    val holes = steps.withIndex().filter { abs(it.value) > 20_000 }
+    assertEquals("$holes", 1, holes.size)
+    assertEquals("$holes", 19, holes.single().index)
+    assertEquals(100_000.0, steps.sum().toDouble(), 2_000.0)
+  }
+
+  /** The reader is behind, and once it was put aside just after it had found the buffer empty. */
+  @Test fun oneEmptyMomentSeenLateIsNoLoss() {
+    val clock = CaptureClock(rate, 0)
+    val steps = steps(List(60) { i ->
+      val behind = i in 20..36
+      val end = 1_000_000 + us((i + 1L) * block)
+      if (!behind) clock.emptyAt(block, end)
+      if (i == 26) clock.emptyAt(100, 1_000_000 + us(i.toLong() * block + 100) + 40_000)
+      i to clock.startUs(block, end + if (behind) 150_000 else 0)!!
+    })
+    assertTrue("$steps", steps.all { abs(it) <= 2_000 })
+  }
+
+  /** The recording starts with a reader that is behind and keeps pace: no place is known yet. */
+  @Test fun theClockWaitsForTheFirstEmptyMoment() {
+    val clock = CaptureClock(rate, CaptureClock.SETTLE_MS)
+    val starts = List(40) { i ->
+      val end = 1_000_000 + us((i + 1L) * block)
+      if (i >= 15) clock.emptyAt(block, end)
+      clock.startUs(block, end + if (i < 15) 200_000 else 0)
+    }
+    assertTrue(starts.take(15).all { it == null })
+    val off = starts.withIndex().filter { it.value != null }
+      .map { (i, start) -> start!! - 1_000_000 - us(i.toLong() * block) }
+    assertTrue("${off.size}", off.size >= 18)
+    assertTrue("$off", off.all { it in -2_000..2_000 })
   }
 
   @Test fun theClockDoesNotSettleWhileSoundIsWaiting() {

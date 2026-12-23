@@ -458,6 +458,36 @@ class PracticeDuplexCaptureTest {
     assertTrue(reasons.isEmpty())
   }
 
+  /** First what waits, then the rest: only a buffer that was not full of waiting sound was empty. */
+  @Test fun recorderPortSaysWhenNoSoundWaits() {
+    val waits = AudioRecord.READ_NON_BLOCKING; val blocks = AudioRecord.READ_BLOCKING
+    fun read(waiting: Int, rest: Int, stopped: Boolean = false): Triple<Int, List<Int>, AudioRecord> {
+      val record = Mockito.mock(AudioRecord::class.java)
+      val buffer = ShortArray(4096)
+      Mockito.`when`(record.bufferSizeInFrames).thenReturn(48_000)
+      Mockito.`when`(record.read(buffer, 0, 4096, waits)).thenReturn(waiting)
+      Mockito.`when`(record.read(buffer, 1000, 3096, blocks)).thenReturn(rest)
+      val port = AndroidRecorderPort(record, sdkInt = 28)
+      assertEquals(48_000, port.bufferFrames)
+      if (stopped) port.stop()
+      val empty = mutableListOf<Int>()
+      return Triple(port.read(buffer) { empty.add(it) }, empty, record)
+    }
+    val (count, empty, _) = read(waiting = 1000, rest = 3096)
+    assertEquals(4096, count)
+    assertEquals(listOf(1000), empty)
+    val (full, none, _) = read(waiting = 4096, rest = 0)
+    assertEquals(4096, full)
+    assertTrue(none.isEmpty())
+    assertEquals(-6, read(waiting = 1000, rest = -6).first)
+    assertEquals(-3, read(waiting = -3, rest = 0).first)
+    // After a stop nothing more comes: no read that waits for it.
+    val (left, _, record) = read(waiting = 1000, rest = 3096, stopped = true)
+    assertEquals(1000, left)
+    Mockito.verify(record, Mockito.never())
+      .read(Mockito.any() ?: ShortArray(0), Mockito.anyInt(), Mockito.anyInt(), Mockito.eq(blocks))
+  }
+
   @Test fun recorderPortSurvivesAFailingAudioService() {
     val record = Mockito.mock(AudioRecord::class.java)
     Mockito.doThrow(IllegalStateException("gone")).`when`(record)
