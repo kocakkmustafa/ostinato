@@ -176,7 +176,7 @@ abstract final class VoiceDrillCopy {
     ),
     'light_high_sound': (
       'The sound feels lighter and higher.',
-      'Ses daha hafif ve daha yüksek geliyor.',
+      'Ses daha hafif ve daha tiz geliyor.',
     ),
     'few_notes_where_the_voice_flips': (
       'There are a few notes where the voice suddenly flips. What are they called?',

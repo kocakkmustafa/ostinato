@@ -239,9 +239,15 @@ void main() {
         }
       }
     }
+    // Vaccai prints "Co- nlie- ve" and "Pre- ssoa- lmo- rir"; the verse is
+    // read as words, with the same letters.
+    final scale = VoiceWords.of('voc-s3-m14-09')!;
+    expect(scale.verse, startsWith('Manca sollecita\nPiù dell’usato,\n'));
+    expect(scale.verse, contains('\nCon lieve fiato,\n'));
+    expect(scale.verse, endsWith('\npresso al morir.'));
     expect(
-      VoiceWords.of('voc-s3-m14-09')!.verse,
-      startsWith('Manca sollecita'),
+      scale.notes.map((s) => s.text.replaceAll('‿', '')).join(),
+      scale.verse.replaceAll(RegExp(r'\s'), ''),
     );
     expect(
       VoiceWords.of('voc-s4-m19-06')!.verse,

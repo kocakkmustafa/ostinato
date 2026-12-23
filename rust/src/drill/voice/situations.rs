@@ -111,6 +111,8 @@ const LONG_BLOCK: &str = "After a long block, take a quiet break of 15 minutes f
 const NOT_STOPPING: &[&str] = &["sing_on", "pause_and_rest"];
 const NOT_ENDING: &[&str] = &["sip_and_go_on", "quiet_break"];
 const NOT_ENDING_LOAD: &[&str] = &["sip_and_go_on", "quiet_break", "shorter_lighter_session"];
+/// O gün bitirmek her zaman daha dikkatlidir: yanlış sayılmaz, gösterilmez.
+const ENDING: &[&str] = &["end_for_today"];
 const CALLED_SAFE: &[&str] = &["safe_range_work"];
 const NEAR_EDGES: &str = "Near the edges, sing softer and lighter, not louder.";
 
@@ -136,11 +138,14 @@ pub const SETS: &[Set] = &[
     Set {
         name: "voice_rest_rules",
         rows: &[
-            says(
-                "mouth_dry_voice_easy",
-                "sip_and_go_on",
-                REST,
-                "take a sip when your mouth feels dry",
+            except(
+                says(
+                    "mouth_dry_voice_easy",
+                    "sip_and_go_on",
+                    REST,
+                    "take a sip when your mouth feels dry",
+                ),
+                ENDING,
             ),
             says(
                 "urge_to_clear_throat",
@@ -148,11 +153,9 @@ pub const SETS: &[Set] = &[
                 REST,
                 "hard throat clearing is not rest; swallow or take a sip of water instead",
             ),
-            says(
-                "long_block_without_a_break",
-                "quiet_break",
-                REST,
-                LONG_BLOCK,
+            except(
+                says("long_block_without_a_break", "quiet_break", REST, LONG_BLOCK),
+                ENDING,
             ),
             risky(says("voice_tired_after_loud_evening", "end_for_today", REST, TIRED), NOT_ENDING),
             risky(says("hoarse_or_ill_today", "end_for_today", REST, HOARSE), NOT_ENDING),
@@ -268,17 +271,18 @@ pub const SETS: &[Set] = &[
             risky(says("voice_tired_after_register_work", "end_for_today", LOAD, TIRED), NOT_ENDING_LOAD),
             risky(says("hoarse_or_ill_today", "end_for_today", LOAD, HOARSE), NOT_ENDING_LOAD),
             // Bu iki durumu 1. seviyenin aynı adlı satırları söyler.
-            says(
-                "long_block_without_a_break",
-                "quiet_break",
-                REST,
-                LONG_BLOCK,
+            except(
+                says("long_block_without_a_break", "quiet_break", REST, LONG_BLOCK),
+                ENDING,
             ),
-            says(
-                "mouth_dry_voice_easy",
-                "sip_and_go_on",
-                REST,
-                "take a sip when your mouth feels dry",
+            except(
+                says(
+                    "mouth_dry_voice_easy",
+                    "sip_and_go_on",
+                    REST,
+                    "take a sip when your mouth feels dry",
+                ),
+                ENDING,
             ),
             risky(says("effort_keeps_growing", "end_for_today", LOAD, END_TODAY), NOT_ENDING_LOAD),
         ],
@@ -320,11 +324,14 @@ pub const SETS: &[Set] = &[
                 says("push_louder_to_reach_a_note", "forcing", RANGE, "Pushing louder is forcing."),
                 CALLED_SAFE,
             ),
-            says(
-                "lift_chin_for_high_note",
-                "forcing",
-                RANGE,
-                "A note that needs a push, a lifted chin or a tight throat is outside your range today.",
+            risky(
+                says(
+                    "lift_chin_for_high_note",
+                    "forcing",
+                    RANGE,
+                    "A note that needs a push, a lifted chin or a tight throat is outside your range today.",
+                ),
+                CALLED_SAFE,
             ),
             risky(
                 says(
@@ -335,7 +342,10 @@ pub const SETS: &[Set] = &[
                 ),
                 CALLED_SAFE,
             ),
-            says("beat_last_weeks_top_note", "forcing", RANGE, "Range is not a contest."),
+            risky(
+                says("beat_last_weeks_top_note", "forcing", RANGE, "Range is not a contest."),
+                CALLED_SAFE,
+            ),
             risky(
                 says(
                     "keep_going_through_scratchy_throat",

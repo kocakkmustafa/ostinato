@@ -9,7 +9,7 @@ import 'dart:ui' show Locale;
 /// step above, a trailing `,,` is a printed breath, and `/` ends a line of
 /// verse.
 final class VoiceWords {
-  const VoiceWords._(this.language, this._bars);
+  const VoiceWords._(this.language, this._bars, [this._read]);
 
   static VoiceWords? of(String lessonId) => _of[lessonId];
 
@@ -18,6 +18,9 @@ final class VoiceWords {
   /// The language that is sung; a screen reader needs it.
   final Locale language;
   final String _bars;
+
+  /// The verse as it is spoken, where the print divides the words otherwise.
+  final String? _read;
 
   /// Every note of the piece, in order.
   List<VoiceSyllable> get notes => [for (final bar in bars) ...bar];
@@ -53,6 +56,7 @@ final class VoiceWords {
 
   /// The verse as it is read, line by line.
   String get verse {
+    if (_read case final read?) return read;
     final out = StringBuffer();
     for (final s in notes) {
       if (s.text.isNotEmpty) {
@@ -75,8 +79,10 @@ final class VoiceWords {
       _it,
       'Ma- nca so- | lle- ci- ta / | Più de- ll’u- | sa- _ to, / | '
       'A- nco- rchè | s’a- gi- ti / | Co- nlie- ve | fia- _ to, / | '
-      'Fa- ce che | pa- _ lpi- ta,, / | pre- sso‿al mo- | rir, / | '
-      'fa- ce che | pa- _ lpi- ta,, / | pre- sso‿al mo- | rir.',
+      'Fa- ce che | pa- _ lpi- ta,, / | Pre- sso‿a- lmo- | rir, / | '
+      'fa- ce che | pa- _ lpi- ta,, / | pre- sso‿a- lmo- | rir.',
+      'Manca sollecita\nPiù dell’usato,\nAncorchè s’agiti\nCon lieve fiato,\n'
+          'Face che palpita\nPresso al morir,\nface che palpita\npresso al morir.',
     ),
     // Vaccai, No. 12, p. 20.
     'voc-s4-m17-11': VoiceWords._(

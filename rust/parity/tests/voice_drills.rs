@@ -199,6 +199,14 @@ fn a_dangerous_answer_never_passes() {
             &["safe_range_work"][..],
         ),
         (
+            ("s4-m15-01", "lift_chin_for_high_note"),
+            &["safe_range_work"][..],
+        ),
+        (
+            ("s4-m15-01", "beat_last_weeks_top_note"),
+            &["safe_range_work"][..],
+        ),
+        (
             ("s4-m15-01", "press_down_for_low_note"),
             &["safe_range_work"][..],
         ),
@@ -342,6 +350,10 @@ fn a_second_right_choice_is_never_shown() {
             "long_talking_day_before_practice",
             "end_for_today",
         ),
+        ("s1-m01-07", "mouth_dry_voice_easy", "end_for_today"),
+        ("s1-m01-07", "long_block_without_a_break", "end_for_today"),
+        ("s3-m11-11", "mouth_dry_voice_easy", "end_for_today"),
+        ("s3-m11-11", "long_block_without_a_break", "end_for_today"),
     ] {
         for q in rounds(id).flat_map(|r| r.questions) {
             if q.shown[1] == situation {
