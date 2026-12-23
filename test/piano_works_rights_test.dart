@@ -123,6 +123,8 @@ void main() {
           ? 'test in parts'
           : practice.containsKey('hands')
           ? 'line played on the keys'
+          : practice.containsKey('line')
+          ? 'new lines, one after another'
           : practice.containsKey('drill')
           ? 'questions on the screen'
           : practice.containsKey('sequence')
@@ -131,17 +133,24 @@ void main() {
       (groups[group] ??= []).add(id.substring(4));
     }
     expect(groups['line played on the keys'], hasLength(136));
-    expect(groups['test in parts'], hasLength(3));
+    expect(
+      groups['test in parts'],
+      unorderedEquals([
+        's1-test',
+        's2-test',
+        's3-test',
+        // Two checkpoints, each one new line.
+        's2-m09-11',
+        's3-m13-12',
+      ]),
+    );
     expect(groups['questions on the screen'], hasLength(5));
     expect(groups['three single notes heard'], ['s1-m01-06']);
     expect(groups['camera'], unorderedEquals(['s1-m01-01', 's1-m01-02']));
     expect(groups['noEngine'], unorderedEquals(['s1-m01-08', 's2-m09-10']));
-    // Their texts ask for a new line at every try; the app writes none yet, so
-    // the person ticks them off, or they stay unjudged.
     expect(
-      groups['selfCheck'],
+      groups['new lines, one after another'],
       unorderedEquals([
-        's1-m01-04',
         's1-m04-09',
         's2-m09-03',
         's2-m09-04',
@@ -151,11 +160,9 @@ void main() {
         's3-m13-11',
       ]),
     );
-    expect(
-      groups['held'],
-      unorderedEquals(['s2-m09-11', 's3-m13-12', 's3-m14-16']),
-    );
-    expect(groups, hasLength(8));
+    expect(groups['selfCheck'], ['s1-m01-04']);
+    expect(groups['held'], ['s3-m14-16']);
+    expect(groups, hasLength(9));
   });
 
   test('the pieces of the repertoire module are all in the pool', () {

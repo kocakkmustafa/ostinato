@@ -907,7 +907,11 @@ class _PianoTaskScreenState extends State<PianoTaskScreen>
       if (_tried != null && (_keys?.nothingPlayed ?? false)) {
         return [
           _p(
-            _t(PianoCopy.testNotCounted),
+            _t(
+              widget.test == null
+                  ? PianoCopy.readingNotCounted
+                  : PianoCopy.testNotCounted,
+            ),
             key: const Key('piano-failure'),
             live: true,
           ),

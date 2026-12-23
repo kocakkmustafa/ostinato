@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
+import 'package:flutter/foundation.dart' show Key;
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart'
     show ExternalLibrary;
 import 'package:flutter_test/flutter_test.dart';
@@ -68,7 +69,10 @@ final class PianoRig {
     bool bluetooth = true,
     List<String> outputs = const ['Speaker'],
     this.test,
-  }) : task = PianoTask.of(lesson)!,
+    this.reading,
+    this.key,
+    PianoTask? task,
+  }) : task = task ?? PianoTask.of(lesson)!,
        offered = keyboard,
        phone = MidiScreenRig(bluetooth: bluetooth, outputs: outputs);
 
@@ -77,6 +81,10 @@ final class PianoRig {
 
   /// The page as one try at a part of a level test.
   final PianoTestTry? test;
+
+  /// The page as one of several new lines.
+  final PianoReading? reading;
+  final Key? key;
   final MidiScreenRig phone;
 
   static const anchorUs = 500000;
@@ -91,7 +99,9 @@ final class PianoRig {
   AudioInputController createAudio() => audio = phone.createAudio();
 
   late final PianoTaskScreen screen = PianoTaskScreen(
+    key: key,
     task: task,
+    reading: reading,
     keyboard: offered ? phone.keyboard : null,
     bluetooth: offered ? phone.bluetooth : null,
     store: phone.store,
