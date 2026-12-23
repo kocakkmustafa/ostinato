@@ -433,8 +433,9 @@ Json _denominators(Json? cell, Map<String, int>? planned) {
 
   final onset = coverage['onset_kayit'] as Map?;
   final onsets = (cell?['onset'] as Map?)?['referans'] as int? ?? 0;
-  if (planned != null && onsets > planned['onsets']!) {
-    throw StateError('onsets: $onsets, only ${planned['onsets']} planned');
+  final plannedOnsets = planned?['onsets'];
+  if (plannedOnsets != null && onsets > plannedOnsets) {
+    throw StateError('onsets: $onsets, only $plannedOnsets planned');
   }
   return {
     'notes': row('nota', 'notes'),

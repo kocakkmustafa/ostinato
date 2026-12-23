@@ -395,6 +395,13 @@ void main() {
       }
     });
 
+    testWidgets('O2-070: a heard share under the bar never reads as the bar', (
+      t,
+    ) async {
+      await show(t, [_rec(heard: 39 / 49, acc: .5)]);
+      expect(_texts(_row(_id)), allOf(contains('79%'), contains('–')));
+    });
+
     testWidgets('a run without any note: a dash, no highs note', (t) async {
       await show(t, [_rec()]);
       expect(_texts(_row(_id)).where((s) => s == '–'), hasLength(2));

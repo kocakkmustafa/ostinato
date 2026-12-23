@@ -429,7 +429,8 @@ class _PathLayerState extends State<PathLayer> {
   }
 
   String _pct(double? v) => v == null ? '–' : '${ShownBest.percent(v)}%';
-  String _heardPct(double v) => '${ShownBest.heardPercent(v)}%';
+  String _heardPct(double? v) =>
+      v == null ? '–' : '${ShownBest.heardPercent(v)}%';
 
   /// Text scaled above 1.3x (the largest size the columns are made for).
   static bool _largeText(BuildContext context) =>
@@ -450,7 +451,7 @@ class _PathLayerState extends State<PathLayer> {
     double? accuracy,
     Color muted,
   ) {
-    Widget pair(String label, String key, double? v) => Column(
+    Widget pair(String label, String key, String value) => Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
@@ -459,7 +460,7 @@ class _PathLayerState extends State<PathLayer> {
           style: monoText(size: OstinatoType.caption, color: muted),
         ),
         Text(
-          _pct(v),
+          value,
           key: Key(key),
           style: hankenText(size: OstinatoType.body),
         ),
@@ -485,12 +486,12 @@ class _PathLayerState extends State<PathLayer> {
                     pair(
                       heardLabel,
                       'stage-history-heard-${r.lessonId}',
-                      heard,
+                      _heardPct(heard),
                     ),
                     pair(
                       accuracyLabel,
                       'stage-history-accuracy-${r.lessonId}',
-                      accuracy,
+                      _pct(accuracy),
                     ),
                   ],
                 ),

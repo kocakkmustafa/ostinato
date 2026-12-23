@@ -1452,7 +1452,10 @@ class _StageHomeScreenState extends State<StageHomeScreen>
   /// there: closing it first would throw the focus back to the covered stage.
   /// On the way back the focus is on the layer's handle and the progress is
   /// read again.
-  Future<void> _openAbove(WidgetBuilder page) async {
+  Future<void> _openAbove(
+    WidgetBuilder page, {
+    bool withSettings = false,
+  }) async {
     final closed = Navigator.of(
       context,
     ).push<void>(MaterialPageRoute<void>(builder: page));
@@ -1466,7 +1469,8 @@ class _StageHomeScreenState extends State<StageHomeScreen>
     if (left != null && !_layers.isOpen && !_busy) {
       _handleFocus[left]!.requestFocus();
     }
-    await _refresh();
+    if (withSettings) await _rereadGhost();
+    if (mounted) await _refresh();
   }
 
   ContentRepositoryScope? _library() =>
@@ -1479,8 +1483,8 @@ class _StageHomeScreenState extends State<StageHomeScreen>
     if (content == null || _busy) return;
     await _openAbove(
       (_) => LibraryScreen(repo: content.repo, cueText: content.cueText),
+      withSettings: true,
     );
-    await _rereadGhost();
   }
 
   Discipline? _guitar() => _library()?.repo.disciplines
