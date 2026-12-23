@@ -101,8 +101,8 @@ pub(crate) fn best_pattern(answers: &[&str]) -> usize {
 }
 
 /// `rows`tan `count` satır. Satır sayısı `count`tan çoksa hiçbiri iki kez
-/// sorulmaz (eşitse sorulabilir: son soru elenerek bulunmasın); art arda aynısı
-/// gelmez. Dört soru ve üstünde düzenli cevaplar (`best_pattern`) en çok dörtte
+/// sorulmaz (eşitse sorulabilir: son soru elenerek bulunmasın; birkaç satırlı
+/// cevapta da sorulabilir: önce cevap seçilir); art arda aynısı gelmez. Dört soru ve üstünde düzenli cevaplar (`best_pattern`) en çok dörtte
 /// üçünü tutturur, yani hiçbir dersi geçirmez (yol haritası, YENİ-54).
 ///
 /// # Errors

@@ -15,8 +15,8 @@
       "tr": "Başlangıç notasını çek, sonra hedef perdeye kay. Baskıyı yol boyunca aynı tut; baskı düşerse nota söner."
     },
     {
-      "en": "Stop just behind the target fret. The app checks the start note and the target note.",
-      "tr": "Hedef perdenin hemen arkasında dur. Uygulama başlangıç ve hedef notayı kontrol eder."
+      "en": "Stop just behind the target fret. Listen to the start note and the target note.",
+      "tr": "Hedef perdenin hemen arkasında dur. Başlangıç ve hedef notayı dinle."
     },
     {
       "en": "Slides go up or down. A downward slide needs the same pressure; do not lift on the way.",
@@ -50,7 +50,7 @@
   "selfCheck": [
     { "en": "The string kept sounding all the way to the target.", "tr": "Tel hedefe kadar çalmayı sürdürdü." },
     { "en": "I stopped right behind the target fret.", "tr": "Hedef perdenin hemen arkasında durdum." },
-    { "en": "My line matched the reference at the slow tempo.", "tr": "Dizim yavaş tempoda referansla aynıydı." }
+    { "en": "My line stayed even and clear at the slow tempo.", "tr": "Çaldığım dizi yavaş tempoda eşit ve net kaldı." }
   ],
   "commonErrors": [
     {

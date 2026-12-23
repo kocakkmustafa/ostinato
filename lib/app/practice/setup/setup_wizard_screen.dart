@@ -15,6 +15,7 @@ import '../../tuner/tunings.dart';
 import '../practice_audio_input.dart';
 import 'audio_environment.dart';
 import 'latency_calibration.dart';
+import 'mic_failure_text.dart';
 import 'setup_audio_controller.dart';
 import 'setup_profile_store.dart';
 
@@ -249,8 +250,8 @@ class _SetupWizardScreenState extends State<SetupWizardScreen> {
               Text(
                 localized(
                   context,
-                  'Audio stays in memory on this device; nothing is recorded or sent.',
-                  'Ses yalnız bu cihazın belleğinde kalır; kaydedilmez, gönderilmez.',
+                  'Audio is held only briefly in working memory while the app listens; nothing is recorded or sent.',
+                  'Ses yalnız uygulama dinlerken kısa süre çalışma belleğinde tutulur; kaydedilmez, gönderilmez.',
                 ),
                 style: hankenText(
                   size: OstinatoType.caption,
@@ -560,11 +561,7 @@ class _SetupWizardScreenState extends State<SetupWizardScreen> {
       'I couldn’t tell which output this is, so the latency was not kept.',
       'Bu çıkışı tanıyamadım; gecikme kaydedilmedi.',
     ),
-    _ => localized(
-      context,
-      'The microphone stopped (the input changed or another app took it). Start again.',
-      'Mikrofon durdu (giriş değişti ya da başka bir uygulama aldı). Yeniden başlat.',
-    ),
+    _ => micFailureText(context, code),
   };
 
   Widget _latency(BuildContext context) {

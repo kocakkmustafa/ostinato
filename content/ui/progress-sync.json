@@ -9,7 +9,7 @@
     {
       "id": "body",
       "en": "Keeps your lesson progress the same on every phone where you sign in to this account and turn this on. Your lesson results, self-checks and test parts are then also stored in your Yula Lab account. Sound and video are never part of it.",
-      "tr": "Bu hesapla giriş yapıp bunu açtığın her telefonda ders ilerlemeni aynı tutar. Ders sonuçların, öz denetimlerin ve test bölümlerin o zaman Yula Lab hesabında da saklanır. Ses ve video buna hiçbir zaman dahil değildir."
+      "tr": "Bu hesapla giriş yapıp bunu açtığın her telefonda ders ilerlemeni aynı tutar. Ders sonuçların, öz-kontrollerin ve test bölümlerin o zaman Yula Lab hesabında da saklanır. Ses ve video buna hiçbir zaman dahil değildir."
     },
     {
       "id": "off",
@@ -118,8 +118,8 @@
     },
     {
       "id": "olderDrop",
-      "en": "Delete them here",
-      "tr": "Buradan sil"
+      "en": "Delete them from this phone",
+      "tr": "Bu telefondan sil"
     },
     {
       "id": "olderDropConfirm",
@@ -144,12 +144,12 @@
     {
       "id": "resetEverywhereBody",
       "en": "Deletes your lesson progress, self-checks and passed test parts from this phone, from your account and from your other phones that sync. This cannot be undone. Your account itself stays.",
-      "tr": "Ders ilerlemeni, öz denetimlerini ve geçtiğin test bölümlerini bu telefondan, hesabından ve eşitlenen diğer telefonlarından siler. Bu işlem geri alınamaz. Hesabının kendisi kalır."
+      "tr": "Ders ilerlemeni, öz-kontrollerini ve geçtiğin test bölümlerini bu telefondan, hesabından ve eşitlenen diğer telefonlarından siler. Bu işlem geri alınamaz. Hesabının kendisi kalır."
     },
     {
       "id": "resetAnswerBody",
       "en": "Deletes the lesson progress, self-checks and passed test parts in your account, also from your other phones that sync. What you practised on this phone after the reset stays. This cannot be undone. Your account itself stays.",
-      "tr": "Hesabındaki ders ilerlemesini, öz denetimleri ve geçilen test bölümlerini siler; eşitlenen diğer telefonlarından da. Sıfırlamadan sonra bu telefonda çalıştıkların kalır. Bu işlem geri alınamaz. Hesabının kendisi kalır."
+      "tr": "Hesabındaki ders ilerlemesini, öz-kontrolleri ve geçilen test bölümlerini siler; eşitlenen diğer telefonlarından da. Sıfırlamadan sonra bu telefonda çalıştıkların kalır. Bu işlem geri alınamaz. Hesabının kendisi kalır."
     },
     {
       "id": "guestOffer",

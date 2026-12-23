@@ -140,6 +140,11 @@ fn lesson_json(l: &V1Lesson) -> Value {
                 "items",
                 (!s.items.is_empty()).then(|| texts(&s.items)),
             );
+            put(
+                &mut out,
+                "goBack",
+                (!s.go_back.is_empty()).then(|| json!(s.go_back)),
+            );
             out
         })
         .collect();
@@ -180,6 +185,17 @@ fn lesson_json(l: &V1Lesson) -> Value {
         out
     });
     put(&mut practice, "hands", hands);
+    put(
+        &mut practice,
+        "goBack",
+        (!p.go_back.is_empty()).then(|| json!(p.go_back)),
+    );
+    let without_camera = p.without_camera.as_ref().map(|w| {
+        let mut out = json!({"hide": w.hide, "task": text(&w.task)});
+        put(&mut out, "goal", w.goal.as_ref().map(text));
+        out
+    });
+    put(&mut practice, "withoutCamera", without_camera);
     let mut audio = json!({"kinds": l.reference_audio.kinds});
     put(
         &mut audio,
@@ -228,6 +244,12 @@ fn with_defaults(source: &Value) -> Value {
     }
     let practice = all["practice"].as_object_mut().unwrap();
     tidy(practice);
+    if let Some(page) = practice
+        .get_mut("withoutCamera")
+        .and_then(Value::as_object_mut)
+    {
+        page.retain(|_, v| !v.is_null());
+    }
     let sections = practice.get_mut("sections").and_then(Value::as_array_mut);
     for section in sections.into_iter().flatten() {
         let section = section.as_object_mut().unwrap();

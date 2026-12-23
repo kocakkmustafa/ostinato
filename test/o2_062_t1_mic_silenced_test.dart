@@ -193,7 +193,7 @@ void main() {
     await tester.runAsync(channel.inner.dispose);
   });
 
-  testWidgets('room step: says another app took it, keeps no room value', (
+  testWidgets('room step: says the microphone stopped, keeps no room value', (
     tester,
   ) async {
     _tall(tester);
@@ -222,8 +222,7 @@ void main() {
     await _loseMicrophone(tester, channel);
     expect(
       _text(tester, 'setup-room-status'),
-      'The microphone stopped (the input changed or another app took it). '
-      'Start again.',
+      'The microphone could not be opened, or it stopped. Try again.',
     );
     expect(store.profile.room, isNull);
     expect(store.profile.roomStep, isNull);

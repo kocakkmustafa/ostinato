@@ -26,6 +26,7 @@ import 'package:ostinato/app/practice/loop/practice_progress_store.dart';
 import 'package:ostinato/app/practice/loop/v1_course_catalog.dart';
 import 'package:ostinato/app/practice/loop/v1_course_copy.dart';
 import 'package:ostinato/app/practice/loop/v1_lesson_reader_screen.dart';
+import 'package:ostinato/app/practice/loop/way_back.dart';
 import 'package:ostinato/src/rust/api.dart';
 import 'package:ostinato/src/rust/frb_generated.dart';
 
@@ -103,7 +104,7 @@ Future<void> _open(WidgetTester tester, String id, {int seed = 5}) async {
         drill: _drill(id),
         title: _lesson(id).title.en,
         seed: seed,
-        partOnly: id == _ear,
+        passNote: id == _ear ? DrillPassNote.testPart : DrillPassNote.lesson,
       ),
     ),
   );
@@ -318,7 +319,7 @@ void main() {
         expect(_text(tester, 'drill-score'), startsWith('$n of $n '));
         expect(
           _text(tester, 'drill-verdict'),
-          id == _ear ? DrillCopy.partPassed.$1 : DrillCopy.passed.$1,
+          id == _ear ? DrillCopy.passedPart.$1 : DrillCopy.passed.$1,
         );
       });
 
@@ -604,7 +605,11 @@ void main() {
   });
 
   group('lesson page', () {
-    Future<_Checks> read(WidgetTester tester, String id) async {
+    Future<_Checks> read(
+      WidgetTester tester,
+      String id, {
+      WayBack? wayBack,
+    }) async {
       _view(tester, const Size(800, 4000));
       final checks = _Checks();
       await tester.pumpWidget(
@@ -613,6 +618,7 @@ void main() {
             key: UniqueKey(),
             lesson: catalog.lesson(id)!,
             checks: checks,
+            wayBack: wayBack,
           ),
         ),
       );
@@ -642,6 +648,14 @@ void main() {
           await _answer(tester, right: true);
           await _tap(tester, 'drill-next');
         }
+        // The result says what is saved: nothing for one part of a test, and
+        // the strumming of the chart lesson is not measured (O2-096).
+        final note = switch (id) {
+          _ear => DrillPassNote.testPart,
+          _chart => DrillPassNote.playing,
+          _ => DrillPassNote.lesson,
+        };
+        expect(_text(tester, 'drill-verdict'), note.copy.$1);
         await _tap(tester, 'drill-back');
         if (id == _ear) {
           // One part of the test: the test stays held, no check is saved.
@@ -649,6 +663,7 @@ void main() {
           expect(find.text(V1CourseCopy.bannerHeld.$1), findsOneWidget);
         } else {
           expect(checks.checks[id]!.evidence, V1CheckEvidence.drillPass);
+          expect(_text(tester, 'v1-reader-status'), note.saved.$1);
         }
       });
 
@@ -667,6 +682,28 @@ void main() {
         expect(find.text(banner.$1), findsOneWidget);
       });
     }
+
+    testWidgets('the ear part does not take the way back from the whole test, '
+        'and does not name the lessons of the other parts', (tester) async {
+      final back = catalog.lesson(_ear)!.lesson.practice.goBack;
+      await read(
+        tester,
+        _ear,
+        wayBack: WayBack(
+          state: V1CourseState(catalog, const {}, const {}),
+          onOpen: (_) {},
+        ),
+      );
+      expect(back, isNotEmpty);
+      expect(find.byKey(const Key('way-back')), findsOneWidget);
+      await _tap(tester, 'v1-reader-drill');
+      while (!_session(tester).finished) {
+        await _answer(tester, right: false);
+        await _tap(tester, 'drill-next');
+      }
+      expect(_text(tester, 'drill-verdict'), DrillCopy.notYet.$1);
+      expect(find.byKey(const Key('way-back')), findsNothing);
+    });
   });
 
   testWidgets('drill screen: waits for the bridge, then asks', (tester) async {

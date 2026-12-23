@@ -622,7 +622,11 @@ void main() {
       expect(find.text('Passed at the opening tempo'), findsNothing);
       expect(find.text('Completed at the target tempo'), findsOneWidget);
       expect(find.text('On time ≥ 75% (within ±90 ms)'), findsOneWidget);
-      expect(find.text('The next lesson is open.'), findsOneWidget);
+      expect(
+        find.text('The next module is open.'),
+        findsNothing,
+        reason: 'the screen was not told that this pass opens a module',
+      );
       final record = (await progress.load())['gtr-s1-m03-01']!;
       expect(record.passed, isTrue);
       expect(record.completed, isTrue);
