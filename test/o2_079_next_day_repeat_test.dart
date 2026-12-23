@@ -598,7 +598,19 @@ void main() {
       await tap(t, 'repeat-practise');
       expect(find.byKey(const Key('practice-task')), findsOneWidget);
       for (var i = 1; i <= 2; i++) {
-        final c = rig.controller!
+        final c = rig.controller!;
+        if (i == 2) {
+          // After a pause a new run says "starting" while the notes of the
+          // last one are still there: that is no second try.
+          expect(c.outcomes, isNotEmpty);
+          c.phase = PracticePhase.starting;
+          // ignore: invalid_use_of_protected_member, invalid_use_of_visible_for_testing_member
+          c.notifyListeners();
+          await settle(t);
+          expect(c.phase, PracticePhase.starting);
+          expect(store.state.repeats.item!.tries, hasLength(1));
+        }
+        c
           ..phase = PracticePhase.running
           ..outcomes.clear()
           ..outcomes.addAll(played([_c]).outcomes);

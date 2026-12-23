@@ -26,25 +26,35 @@ const List<String> kEngineFiles = [
 /// How this tool feeds the engine and counts its answers: another way of
 /// measuring gives other numbers, so the recordings are measured again.
 const List<String> kMeasuringFiles = [
+  'tool/audio_fixture_io.dart',
   'tool/ost009/aggregate.dart',
   'tool/ost009/engine.dart',
   'tool/ost009/evaluate.dart',
+  'tool/ost009/manifest.dart',
   'tool/ost009/metrics.dart',
+  'tool/ost009/ost009_run_test.dart',
+  'tool/ost009/run.dart',
 ];
 
 /// Imported by the files above without a say in any answer. A new import has
 /// to be put into one of the lists (`test/ost009_verdict_test.dart`).
 const List<String> kNoAnswerFiles = [
   // The microphone itself: a measured sound comes from a file.
+  'lib/app/audio/audio_capture_channel.dart',
   'lib/app/audio/audio_input_controller.dart',
+  'lib/app/audio/practice_audio_root.dart',
   // Where the app finds its settings file; the file itself is counted.
   'lib/app/inference_manifest.dart',
   // Chooses words after the answer; the judge only takes the reason's name.
   'lib/app/practice/loop/hearing_hint.dart',
   'lib/app/tuner/tuner_copy.dart',
   'lib/app/ui_copy.dart',
-  // Reads the list of recordings.
-  'tool/ost009/manifest.dart',
+  // This list, and the check sums of files.
+  'tool/ost009/engine_identity.dart',
+  'tool/ost009/sha256.dart',
+  // The other mode of the run (K6), and the page for people.
+  'tool/ost009/gate_replay.dart',
+  'tool/ost009/report.dart',
 ];
 
 /// The analysis package; its made-up test sounds do not answer anything.

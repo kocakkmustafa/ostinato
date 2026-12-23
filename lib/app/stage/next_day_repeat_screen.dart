@@ -429,7 +429,8 @@ class _RepeatRunState extends State<_RepeatRun> {
     if (c == null) return;
     // "Try again" on the result page starts another first pass.
     if (!c.running) _stopped = false;
-    if (_stopped || !c.running) return;
+    // While a run is starting the notes of the last one are still there.
+    if (_stopped || c.phase != PracticePhase.running) return;
     final notes = widget.host.score.events
         .where((e) => e.bar == widget.item.bar)
         .length;

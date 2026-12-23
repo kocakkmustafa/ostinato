@@ -432,6 +432,10 @@ Json _denominators(Json? cell, Map<String, int>? planned) {
   }
 
   final onset = coverage['onset_kayit'] as Map?;
+  final onsets = (cell?['onset'] as Map?)?['referans'] as int? ?? 0;
+  if (planned != null && onsets > planned['onsets']!) {
+    throw StateError('onsets: $onsets, only ${planned['onsets']} planned');
+  }
   return {
     'notes': row('nota', 'notes'),
     'tuning': row('akort', 'tuning'),
@@ -516,8 +520,12 @@ List<Json> _suggested(Map<String, List<Json>> accuracyCells) {
     for (final MapEntry(:key, :value) in accuracyCells.entries) {
       final r = value.firstWhere((r) => r['id'] == c.id);
       final state = r['state'];
+      // Plan section 6 leaves out fewer than 30 notes. N4 also asks for one
+      // more take below 73, and that never hides a worse cell.
+      final counts =
+          c.id == 'N4' && (r['n'] as int? ?? 0) >= kMinRateDenominator;
       if (state == CriterionState.notMeasured.name ||
-          state == CriterionState.insufficient.name) {
+          state == CriterionState.insufficient.name && !counts) {
         continue;
       }
       final x = r[c.atLeast ? 'lower95' : 'upper95'] as double?;
@@ -561,6 +569,14 @@ ListeningEvidence evidenceOf(List<Json> runs, {required String engine}) {
   return ListeningEvidence(ana1: of('C1'), ana2: of('C2'));
 }
 
+/// The classes of pre-registration section 2 a slot can hold. A fixed word,
+/// because the page prints it: a phone's own name often holds a person's.
+const Map<String, List<String>> kPhoneClasses = {
+  'C1': ['current iPhone', 'old iPhone'],
+  'C2': ['mid-range Android', 'low-end Android'],
+  'C3': ['mid-range Android', 'low-end Android'],
+};
+
 /// Which phone it was (pre-registration section 2), or null.
 String? _phoneClass(Json run, String device) =>
     (run['telefon'] as Map?)?[device] as String?;
@@ -569,6 +585,7 @@ List<Json> _cellsOf(Json run) => (run['hucreler']! as List).cast<Json>();
 
 Map<String, Json> _phoneCells(List<Json> runs, String engine) {
   final out = <String, Json>{};
+  final heardIn = <String, (Json, String)>{};
   for (final run in runs) {
     if (run['schema'] != kRunSchema) {
       throw FormatException('unknown run schema ${run['schema']}');
@@ -579,8 +596,12 @@ Map<String, Json> _phoneCells(List<Json> runs, String engine) {
       if (!_isPhone(device)) continue;
       final id = _cellId(device, cell['enstruman'], cell['ortam']);
       // The name of a cell alone does not make its sounds a phone's.
-      if (_phoneClass(run, device) == null) {
-        throw StateError('$id: the run does not say which phone $device is');
+      if (kPhoneClasses.containsKey(device) &&
+          !kPhoneClasses[device]!.contains(_phoneClass(run, device))) {
+        throw StateError(
+          '$id: OST009_PHONES has to say which phone $device is: '
+          '${kPhoneClasses[device]!.join(' or ')}',
+        );
       }
       final coverage = cell['kapsam'];
       if (coverage is! Map) throw StateError('$id: no denominators');
@@ -592,6 +613,19 @@ Map<String, Json> _phoneCells(List<Json> runs, String engine) {
       }
       if (cell['yinelenen'] != 0) {
         throw StateError('$id: the same note of the same file twice');
+      }
+      final sounds = cell['ses'];
+      if (sounds is! List || sounds.isEmpty) {
+        throw StateError('$id: the run does not say which files it heard');
+      }
+      for (final sound in sounds.cast<String>()) {
+        final (firstRun, firstDevice) = heardIn.putIfAbsent(
+          sound,
+          () => (run, device),
+        );
+        if (!identical(firstRun, run) || firstDevice != device) {
+          throw StateError('$id: a file that already spoke for $firstDevice');
+        }
       }
       if (out.containsKey(id)) {
         throw StateError('$id twice: cells are never pooled');

@@ -429,6 +429,7 @@ class _PathLayerState extends State<PathLayer> {
   }
 
   String _pct(double? v) => v == null ? '–' : '${ShownBest.percent(v)}%';
+  String _heardPct(double v) => '${ShownBest.heardPercent(v)}%';
 
   /// Text scaled above 1.3x (the largest size the columns are made for).
   static bool _largeText(BuildContext context) =>
@@ -672,8 +673,8 @@ class _PathLayerState extends State<PathLayer> {
                     SizedBox(
                       width: 76,
                       child: Text(
-                        _pct(best.heard),
-                        semanticsLabel: '$heard: ${_pct(best.heard)}',
+                        _heardPct(best.heard),
+                        semanticsLabel: '$heard: ${_heardPct(best.heard)}',
                         key: Key('stage-history-heard-${r.lessonId}'),
                         textAlign: TextAlign.end,
                         style: hankenText(size: OstinatoType.body),

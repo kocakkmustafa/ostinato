@@ -44,6 +44,7 @@ Json _cell(
   'kaynak': 'recorded',
   'lisans': ['own'],
   'yinelenen': 0,
+  'ses': ['$device-$instrument-$room'],
   'kapsam': {
     'nota': {
       'manifest': notes + skipped,
@@ -98,7 +99,7 @@ Json _cell(
   },
   'onset': {
     'kayit': 72,
-    'referans': 144,
+    'referans': instrument == 'GTR' && room == 'O2' ? 144 : 48,
     'eslesen': 140,
     'kacan': 4,
     'fazla': 2,
@@ -119,7 +120,11 @@ Json _run(List<Json> cells, {String engine = _engine}) => {
   'schema': kRunSchema,
   'ad': 'hand-made',
   'motor': engine,
-  'telefon': {'C1': 'old iPhone', 'C2': 'mid-range Android', 'C3': 'other'},
+  'telefon': {
+    'C1': 'old iPhone',
+    'C2': 'mid-range Android',
+    'C3': 'low-end Android',
+  },
   'hucreler': cells,
 };
 
@@ -182,7 +187,9 @@ void main() {
 
     test('more events than planned is an error, not a better number', () {
       expect(
-        () => _verdict([_cell('C1', 'GTR', 'O1', notes: 33, tuning: 54)]),
+        () => _verdict([
+          _cell('C1', 'GTR', 'O1', notes: 33, correct: 28, tuning: 54),
+        ]),
         throwsStateError,
       );
     });
@@ -280,9 +287,65 @@ void main() {
         (coverage('secilmedi'), 'only a part was measured'),
         ({'yinelenen': 1}, 'the same note twice'),
         ({'kapsam': null}, 'no denominators'),
+        ({'ses': null}, 'no files named'),
+        (
+          {
+            'kapsam': {
+              ...cell()['kapsam']! as Map,
+              'onset_kayit': {'manifest': 3, 'olculen': 2, 'hatali': 1},
+            },
+          },
+          'one block without its onsets',
+        ),
+        (
+          {
+            'onset': {...cell()['onset']! as Map, 'referans': 145},
+          },
+          'a rhythm block counted twice',
+        ),
       ]) {
         expect(() => _verdict([cell(more)]), throwsStateError, reason: why);
       }
+    });
+
+    test('one file never speaks for two phones or in two runs', () {
+      final one = _cell('C1', 'GTR', 'O2');
+      final copy = {..._cell('C2', 'GTR', 'O2'), 'ses': one['ses']};
+      expect(() => _verdict([one, copy]), throwsStateError);
+      final later = {..._cell('C1', 'GTR', 'O1'), 'ses': one['ses']};
+      expect(
+        () => buildVerdict([
+          _run([one]),
+          _run([later]),
+        ], engine: _engine),
+        throwsStateError,
+      );
+    });
+
+    test('a phone is one of the planned classes, never a free text', () {
+      for (final phone in ['', 'C1', "somebody's iPhone", 'low-end Android']) {
+        expect(
+          () => buildVerdict([
+            {
+              ..._run([_cell('C1', 'GTR', 'O2')]),
+              'telefon': {'C1': phone},
+            },
+          ], engine: _engine),
+          throwsStateError,
+          reason: phone,
+        );
+      }
+    });
+
+    test('a main cell short of 73 notes still counts as the worst cell', () {
+      final v = _verdict([
+        _cell('C1', 'GTR', 'O2', notes: 72, correct: 60, wrongAccepts: 5),
+        _cell('C2', 'GTR', 'O1', notes: 32, correct: 28, tuning: 54),
+      ]);
+      final n4 = (v['suggestedLimits']! as List).cast<Json>().firstWhere(
+        (l) => l['id'] == 'N4',
+      );
+      expect(n4['fromCell'], 'C1·GTR·O2');
     });
 
     test('a count changed by hand no longer fits its limits', () {
@@ -316,7 +379,7 @@ void main() {
       final page = renderVerdict(_verdict([_cell('C1', 'GTR', 'O2')]));
       expect(page, contains('old iPhone; sessions: not stated'));
       expect(page, contains('| C1·GTR·O2 | ANA-1 | enoughData |'));
-      expect(page, isNot(contains('supported')));
+      expect(page, isNot(contains('| supported |')));
     });
 
     test('a class of the tuner is counted in its own blocks', () {
@@ -542,8 +605,7 @@ void main() {
         }
       }
 
-      walk('tool/ost009/engine.dart');
-      walk('tool/ost009/evaluate.dart');
+      walk('tool/ost009/ost009_run_test.dart');
       final counted = engineFiles().toSet();
       expect(
         seen.where((f) => !counted.contains(f) && !f.contains('/fixture/')),

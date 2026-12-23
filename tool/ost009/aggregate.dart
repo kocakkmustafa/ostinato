@@ -249,21 +249,27 @@ Map<String, Object?> _onsetBlock(List<OnsetCounts> perRec) {
 
 const _notSampled = 'secilmedi';
 
-/// O2-068: aynı dosyanın (SHA-256) aynı anındaki aynı hedef iki kez girilmişse
-/// tek notadır; fazlası sayılır, kararda reddedilir (`verdict.dart`).
-int _repeated(Iterable<ManifestRecording> recs) {
-  final seen = <(String, EventType, double, int?)>{};
-  var repeated = 0;
-  for (final r in recs) {
+/// O2-068: aynı dosyanın (SHA-256) aynı anındaki aynı hedef koşuda iki kez
+/// girilmişse (aynı ya da başka hücrede) sayılır; kararda reddedilir
+/// (`verdict.dart`).
+int _repeated(
+  Iterable<ManifestRecording> cell,
+  Iterable<ManifestRecording> run,
+) {
+  (String, EventType, double, int?) key(ManifestRecording r, ManifestEvent e) =>
+      (r.sha256.toLowerCase(), e.type, e.refOnsetMs!, e.targetMidi);
+  final times = <(String, EventType, double, int?), int>{};
+  for (final r in run) {
     for (final e in r.events) {
-      final at = e.refOnsetMs;
-      if (at == null || e.type == EventType.rhythm) continue;
-      if (!seen.add((r.sha256.toLowerCase(), e.type, at, e.targetMidi))) {
-        repeated++;
-      }
+      if (e.refOnsetMs == null) continue;
+      times.update(key(r, e), (n) => n + 1, ifAbsent: () => 1);
     }
   }
-  return repeated;
+  return [
+    for (final r in cell)
+      for (final e in r.events)
+        if (e.refOnsetMs != null && times[key(r, e)]! > 1) e,
+  ].length;
 }
 
 /// O2-068: hücrenin TAM paydası. Manifestteki her olay tam bir satırdadır:
@@ -317,6 +323,7 @@ Map<String, Object?> _coverage(
       'onset_kayit': {
         'manifest': withOnsets.length,
         'olculen': withOnsets.where((r) => out.onsets.containsKey(r.id)).length,
+        'hatali': withOnsets.where((r) => !out.onsets.containsKey(r.id)).length,
       },
   };
 }
@@ -412,7 +419,13 @@ Map<String, Object?> aggregate(EvalOutput out, {required String label}) {
       ),
       'yinelenen': _repeated(
         out.recordings.values.where((r) => keyOf(r.id) == k),
+        out.recordings.values,
       ),
+      // Aynı ses iki telefonun ya da iki koşunun yerine geçemez.
+      'ses': {
+        for (final r in out.recordings.values)
+          if (keyOf(r.id) == k) r.sha256.toLowerCase().substring(0, 16),
+      }.toList()..sort(),
       if (not.isNotEmpty) 'baslangic': _startLosses(not, out),
       // Akort (harici cihaz referanslı) ve R tonu (bilinen frekans) AYRI satır.
       if (tun.any((r) => r.type == EventType.tuning))

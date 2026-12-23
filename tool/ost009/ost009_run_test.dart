@@ -166,7 +166,7 @@ void main() {
       if (phones.isNotEmpty)
         'telefon': {
           for (final p in phones.split(';'))
-            p.split('=').first.trim(): p.split('=').last.trim(),
+            p.split('=').first.trim(): p.split('=').skip(1).join('=').trim(),
         },
       if (sessions.isNotEmpty) 'oturum': int.parse(sessions),
     };

@@ -420,6 +420,14 @@ class _StageHomeScreenState extends State<StageHomeScreen>
     });
   }
 
+  /// Settings were within reach: "Reset lesson progress" also clears the bar
+  /// that comes back.
+  Future<void> _rereadGhost() async {
+    if (_ghostStore case final store? when mounted) {
+      await _readGhost(store, _ghostEpoch);
+    }
+  }
+
   bool _isRhythmOnly(String lessonId) {
     final catalog = _ghostCatalog;
     if (catalog == null) return false;
@@ -1243,10 +1251,7 @@ class _StageHomeScreenState extends State<StageHomeScreen>
               MaterialPageRoute<void>(builder: (_) => const SettingsScreen()),
             ))(context);
         await _recheckFiles();
-        // "Reset lesson progress" also clears the bar that comes back.
-        if (_ghostStore case final store? when mounted) {
-          await _readGhost(store, _ghostEpoch);
-        }
+        await _rereadGhost();
         if (mounted) await _refresh();
       },
       openAccount: accountOpen == null
@@ -1475,6 +1480,7 @@ class _StageHomeScreenState extends State<StageHomeScreen>
     await _openAbove(
       (_) => LibraryScreen(repo: content.repo, cueText: content.cueText),
     );
+    await _rereadGhost();
   }
 
   Discipline? _guitar() => _library()?.repo.disciplines

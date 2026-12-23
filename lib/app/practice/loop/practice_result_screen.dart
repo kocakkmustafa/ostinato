@@ -20,6 +20,7 @@ import 'practice_score.dart';
 import 'practice_tempo_ladder.dart';
 import 'practice_visual_theme.dart';
 import 'result_layer_copy.dart';
+import 'shown_best.dart';
 import 'tempo_ladder_copy.dart';
 
 /// What the learner chose on the result screen.
@@ -176,7 +177,9 @@ class PracticeResultScreen extends StatelessWidget {
                       // Under the bar it never rounds up to the bar.
                       appPercent(
                         context,
-                        _withheld ? (s.heard * 100).floor() / 100 : s.heard,
+                        _withheld
+                            ? ShownBest.heardPercent(s.heard) / 100
+                            : s.heard,
                       ),
                       key: const Key('result-heard'),
                     ),

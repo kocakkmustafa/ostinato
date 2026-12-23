@@ -16,6 +16,7 @@ Amaç: yeni ekranları (bayrakları) açmanın ön şartı olan gerçek cihaz ka
 | [`CORPUS-PROTOKOL.md`](CORPUS-PROTOKOL.md) | QA-OST-01 | Gerçek kayıt corpus'u, adlandırma, rapor şablonu, kuru koşu kanıtı |
 | [`OST-026-ANALIZ-PLANI.md`](OST-026-ANALIZ-PLANI.md) | OST-026 | Ses ölçümünün analiz planı: ölçüt, payda, GA, B3 kapısı |
 | [`OST-009-026-ON-KAYIT.md`](OST-009-026-ON-KAYIT.md) | O2-061 | Veri öncesi ön kayıt: plan ve protokol SHA-256 ile donduruldu, olumsuz örnek setleri, haklar ve silme; `test/ost009_plan_pin_test.dart` sabitler |
+| [`verdict/OST-009-VERDICT.md`](verdict/OST-009-VERDICT.md) | O2-068 | Sürümün ölçüm hükmü: tam paydalar, güven sınırları, destek listesi, başlangıç kayıpları; `verdict/runs/` içindeki sayılardan üretilir (`flutter test tool/ost009/ost009_verdict_test.dart`), elle düzenlenmez; gerçek telefonun göstermediği "not measured" kalır |
 | [`PROFIL-DERLEME.md`](PROFIL-DERLEME.md) | ön hazırlık 4 | iPhone profil kurulumu, Android profil APK, ENGEL listesi; §6 cihaz günü iki derleme (bayraklar kapalı/açık), donma notu |
 
 ## Gün akışı (≈2,5 saat; 2-3 cihaz için, 5 cihazda ≈3 saat)

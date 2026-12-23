@@ -563,7 +563,7 @@ void main() {
       await _showResult(t, _summary([_c, _c, _c, _c, _c, _c, _u, _u]));
       expect(
         t.widget<Text>(find.byKey(const Key('result-accuracy'))).data,
-        'Not measured',
+        ResultLayerCopy.notMeasured.$2,
       );
       expect(
         t.widget<Text>(find.byKey(const Key('result-heard'))).data,

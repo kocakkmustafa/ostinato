@@ -189,6 +189,13 @@ void main() {
     expect(r.withRun(summary(_low), _day).bests.single.correct, 4);
   });
 
+  test('a heard share under the bar never rounds up to the bar', () {
+    expect(ShownBest.heardPercent(39 / 49), 79, reason: '79.6 %');
+    expect(ShownBest.heardPercent(29 / 50), 58, reason: 'not 57.99');
+    expect(ShownBest.heardPercent(.8), 80);
+    expect(ShownBest.heardPercent(.996), 100);
+  });
+
   test('an old accuracy without one well heard run is not shown', () {
     ShownHighs highs(double heard) =>
         ShownBest.of(

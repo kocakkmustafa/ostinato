@@ -385,14 +385,22 @@ void main() {
         findsOneWidget,
       );
       expect(find.text('Kurulumu kontrol et'), findsOneWidget);
-      expect(find.textContaining('duydum'), findsOneWidget);
-      final texts = tester
-          .widgetList<Text>(find.byType(Text))
-          .map((t) => (t.data ?? '').toLowerCase());
-      for (final t in texts) {
-        expect(t, isNot(contains('yanlış')));
-        expect(t, isNot(contains('wrong')));
+      void neverWrong() {
+        final texts = tester
+            .widgetList<Text>(find.byType(Text))
+            .map((t) => (t.data ?? '').toLowerCase());
+        for (final t in texts) {
+          expect(t, isNot(contains('yanlış')));
+          expect(t, isNot(contains('wrong')));
+        }
       }
+
+      // O2-070: 6 of 8 heard is too little to say which note was another one.
+      expect(find.textContaining('duydum'), findsNothing);
+      neverWrong();
+      await show(tester, summary([c, d, u, c, c, c, c, c]), locale: 'tr');
+      expect(find.textContaining('duydum'), findsOneWidget);
+      neverWrong();
     });
 
     testWidgets('error map: tapping a bar loops it', (tester) async {

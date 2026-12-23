@@ -39,6 +39,10 @@ sealed class ShownBest {
   /// A share as every screen shows it, in whole percent.
   static int percent(double share) => (share * 100).round();
 
+  /// A heard share. Under the bar it never rounds up to the bar (O2-070).
+  static int heardPercent(double share) =>
+      _hardlyHeard(share) ? (share * 100 + 1e-9).floor() : percent(share);
+
   /// Null when no note could be decided, or when too little was heard to say
   /// anything about the playing (O2-070).
   static double? _accuracy(BestAttempt a) =>
