@@ -60,6 +60,9 @@ abstract final class OstinatoColors {
     Color(0xFFC4EADB),
   ];
 
+  /// Text, frame and figure on [cameraScene].
+  static const Color cameraInk = Color(0xFFFFFFFF);
+
   /// Camera set-up scene backdrop (dark in both themes).
   static const List<Color> cameraScene = <Color>[
     Color(0xFF3A3348),
