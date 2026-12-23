@@ -47,6 +47,9 @@ PRIVACY='^(stat|fstat|lstat|fstatat|stat64|fstat64|lstat64|stat\$INODE64|fstat\$
 # NDK'ye duyarlı: CI runner'ı (ANDROID_NDK_HOME = r27.3.13750724; hook onu kullanır)
 # ek olarak __cxa_atexit, __register_atfork (üç ABI) ve getpid (arm64-v8a) içe aktarır;
 # yerel NDK 30 derlemesi bunları içe aktarmaz. Hepsi bionic libc'dir (ağ değil).
+# O2-145 (2026-12-23): cos exp2 log sin (iki listede de) — çalma yargıcı artık Dart'tan
+# çağrılıyor; bağlayıcının önce attığı FFT, pencere, YIN ve filtre hesabı ikilide kalıyor.
+# Yalnız libm matematiği: dosya, saat ya da ağ yok.
 ALLOWED_ELF='
 __cxa_atexit
 __cxa_finalize
@@ -58,8 +61,10 @@ abort
 calloc
 clock_gettime
 close
+cos
 dl_iterate_phdr
 dl_unwind_find_exidx
+exp2
 fflush
 fprintf
 free
@@ -70,6 +75,7 @@ getenv
 getrandom
 gettid
 hypot
+log
 lseek64
 malloc
 memcmp
@@ -102,6 +108,7 @@ realloc
 realpath
 sched_getaffinity
 sched_yield
+sin
 sincos
 stat
 strcmp
@@ -146,6 +153,7 @@ CCRandomGenerateBytes
 clock_gettime
 close
 closedir
+cos
 dirfd
 dispatch_release
 dispatch_semaphore_create
@@ -153,11 +161,13 @@ dispatch_semaphore_signal
 dispatch_semaphore_wait
 dispatch_time
 dyld_stub_binder
+exp2
 free
 fstat
 getcwd
 getenv
 hypot
+log
 malloc
 memcmp
 memcpy
@@ -194,6 +204,7 @@ puts
 readdir
 realloc
 sched_yield
+sin
 strcmp
 strerror_r
 strlen

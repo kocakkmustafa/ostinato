@@ -4,6 +4,8 @@
 
 **Kurs varsayılanları:** Güvenlik `Ç, V1` · Referans `S` (vokal sentez ya da yumuşak ton, kullanıcı seçer) · Geçiş ölçütü: seviye varsayılanı, zamanlama penceresi +30 ms (`00-ders-format-sozlesmesi.md` §6.2).
 
+**Ölçülen ve ölçülmeyen (O2-156):** Tablolardaki "dB", "IQR" ve "kulaklık" ölçütleri yazarın ilk taslağıdır; uygulama gürlük ve yayılım ölçmez, kulaklıkla dinlemez ve derslerde bunu söylemez. Geçerli liste: `VOICE-CLAIMS.md`.
+
 **Kişisel ton kuralı:** Diziler **derece** ile yazılır (`1-2-3-2-1`; 1 = do). Uygulama başlangıç perdesini kullanıcının rahat menzilinden seçer (`voc-s1-m03-02`). Perde karşılaştırması **oktav katlanmış** yapılır. Kullanıcı tek bir notayı rahat bulmazsa atlar; bütün bir cümle fazla tizse cümle atlanır ya da tümüyle bir oktav pes söylenir (O2-155). Bu "farklı nota" sayılmaz. Gürlük farkları (dB) ve çizgideki atlamalar yalnız ipucudur, geçişi bozmaz. Ses tipi sınıflandırması (soprano/tenor…) yapılmaz.
 
 **Kulaklık:** Eşlik (`SE`) ya da dron (`DR`) hoparlörden çalarken mikrofon sızıntısı olur. Bu derslerde kulaklık önerilir; `M18` armoni modülünde kulaklık yoksa ölçüm Ö'ye düşer.
@@ -37,7 +39,7 @@
 | voc-s1-m02-03 | Match one note (±50 cents) / Tek nota eşleştir (±50 cent) | Duyduğu notayı kendi oktavında söyler | 6 nota, her biri 2 sn · ≥5/6 ≤50 c | M! | A5 | DR | V: f.sustained_note |
 | voc-s1-m02-04 | Matching in your own octave / Kendi oktavında eşleştirmek | Oktav farkını tanır, kendi oktavında söyler | 6 nota farklı oktavda çalınır · ≤50 c (katlanmış) | M | A5 | — | — |
 | voc-s1-m02-05 | Same or different? / Aynı mı farklı mı | İki sesin aynı olup olmadığını ayırır | D: 10 çift | D | A0 | — | — |
-| voc-s1-m02-06 | Reading the pitch meter / Perde göstergesini okumak | "Biraz yukarı/aşağı" geri bildirimine göre düzeltir | 6 nota, ilk denemeden sonra sapma azalır | M | A5 | — | — |
+| voc-s1-m02-06 | Reading the pitch line / Perde çizgisini okumak | "Biraz yukarı/aşağı" geri bildirimine göre düzeltir | 6 nota, ilk denemeden sonra sapma azalır | M | A5 | — | — |
 | voc-s1-m02-07 | Sliding into the target / Hedefe kayarak yerleşmek | Aşağıdan kayarak hedefe yerleşir | 6 nota, yerleşme ≤500 ms | M | A5 | — | — |
 | voc-s1-m02-08 | Match one note (±35 cents) / Tek nota eşleştir (±35 cent) | Eşleştirmeyi daraltır | 8 nota · ≥6/8 ≤35 c | M | A5 | — | — |
 | voc-s1-m02-09 | Hold a steady note / Kararlı nota tutmak | Notayı 2 sn kararlı tutar | 4 nota, IQR ≤40 c | M | A5 | —, V4 | V: f.sustained_note |
@@ -55,7 +57,7 @@
 | voc-s1-m03-04 | The full major scale, slowly / Tam majör gam, yavaş | Bir oktav gamı söyler (menzil izin vermezse 6 nota) | 1→8→1 · ♩=50→60 | M | A3+A5 | KL, V2 | — |
 | voc-s1-m03-05 | Major scale at 70 / ♩=70'te majör gam | Gamı tempoda söyler | 1→8→1 · ♩=60→70 | M | A3+A5 | KL, V2 | — |
 | voc-s1-m03-06 | Singing by numbers / Derecelerle söylemek | Derece adlarıyla dizi söyler | 1-3-2-4-3-5-4-2-1 | M | A5 | — | — |
-| voc-s1-m03-07 | Descending first / Önce iniş | İnerek gam söyler | 5-4-3-2-1, 8-7-6-5 | M | A5 | — | — |
+| voc-s1-m03-07 | Descending first / Önce iniş | İnerek gam söyler | 5-4-3-2-1, 8-7-6-5 | M | A5 | V2 | — |
 | voc-s1-m03-08 | Light detached steps / Hafif kesik basamaklar | Kısa ve hafif notalarla basamak söyler | 1-2-3-4-5 kesik · ♩=60 | M | A3+A5 | KL | — |
 | voc-s1-m03-09 | Warm-up routine 2 / Isınma rutini 2 | Gamlı ısınmayı uygular | Trill + 1-5 kaydırma + 5 notalık gam | M | A5 | — | — |
 | voc-s1-m03-10 | Scale checkpoint / Gam geçişi | Majör gamı tempoda söyler | 1→8→1 · ♩=70 · geçiş | M! | A3+A5 | KL, V2 | — |
@@ -69,7 +71,7 @@
 | voc-s1-m04-03 | Open a vowel without forcing / Ünlüyü zorlamadan aç | Tek perdede ünlü değiştirir | a-e-i-o-u tek perdede, perde ≤40 c | M | A5 | — | R: vocal-10 |
 | voc-s1-m04-04 | Clear original words / Açık özgün sözler | Özgün sözleri ritimde söyler | Özgün 4 ölçü · ♩=60 | M | A3+A5 | — | R: vocal-11 |
 | voc-s1-m04-05 | Singing with the metronome / Metronomla söylemek | Metronoma göre ezgi söyler | Özgün 4 ölçü · ♩=70 | M | A3+A5 | KL | — |
-| voc-s1-m04-06 | Folk melody: Frère Jacques / Halk ezgisi: Frère Jacques | Geleneksel ezgiyi söyler | İlk 8 ölçü, kişisel ton · ♩=80 | M | A3+A5 | SE | — |
+| voc-s1-m04-06 | Folk melody: Frère Jacques / Halk ezgisi: Frère Jacques | Geleneksel ezgiyi söyler | İlk 8 ölçü, kişisel ton · ♩=80 | M | A3+A5 | SE, V2 | — |
 | voc-s1-m04-07 | Folk melody: "Ah! vous dirai-je, maman" / Halk ezgisi: "Ah! vous dirai-je, maman" | Geleneksel ezgiyi söyler | 12 ölçü, kişisel ton · ♩=80 | M | A3+A5 | SE | — |
 | voc-s1-m04-08 | The original eight-bar study / Özgün sekiz ölçülük etüt | Ritim, perde ve sözü birleştirir | Özgün 8 ölçü · ♩=70 · geçiş | M! | A3+A5 | SE | R: vocal-14 |
 
@@ -77,7 +79,7 @@
 
 | id | Başlık (EN / TR) | Hedef | Ölçülen pratik | Ölçüm | Motor | Ref/Güv | Mevcut |
 |---|---|---|---|---|---|---|---|
-| voc-s1-test | Level 1 test / Seviye 1 testi | S1 becerilerini gösterir | `50-…` §2.2 | M! | A3+A5 | SE | — |
+| voc-s1-test | Level 1 test / Seviye 1 testi | S1 becerilerini gösterir | `50-…` §2.2 | M! | A3+A5 | SE, V2 | — |
 
 ---
 
@@ -93,7 +95,7 @@
 | voc-s2-m05-04 | Arpeggio on vowels / Ünlülerle arpej | Arpeji "a" ve "o" ile söyler | 1-3-5-3-1 ×2 ünlü | M | A5 | — | — |
 | voc-s2-m05-05 | Legato arpeggio / Bağlı arpej | Notalar arası boşluksuz söyler | 1-3-5-3-1, notalar arası enerji kesintisi yok | M | A3+A5 | V4 | — |
 | voc-s2-m05-06 | Light detached arpeggio / Hafif kesik arpej | Arpeji kısa notalarla söyler | ♩=70 | M | A3+A5 | KL | — |
-| voc-s2-m05-07 | Arpeggio from the top / Tepeden arpej | 5-3-1 ve 8-5-3-1 iner | ×4 | M | A5 | — | — |
+| voc-s2-m05-07 | Arpeggio from the top / Tepeden arpej | 5-3-1 ve 8-5-3-1 iner | ×4 | M | A5 | V2 | — |
 | voc-s2-m05-08 | Arpeggio plus scale / Arpej ve gam | Arpej ve gam parçalarını birleştirir | 1-3-5-4-3-2-1 · ♩=70 | M | A3+A5 | KL | — |
 | voc-s2-m05-09 | Warm-up routine 3 / Isınma rutini 3 | Arpejli ısınmayı uygular | Trill + arpej + gam | M | A5 | — | — |
 | voc-s2-m05-10 | Arpeggio checkpoint / Arpej geçişi | Arpeji tempoda doğru söyler | 1-3-5-8-5-3-1 · ♩=80 · geçiş | M! | A3+A5 | KL, V2 | — |
@@ -160,20 +162,20 @@ Ek güvenlik: tüm modül **V3**.
 | voc-s2-m09-05 | Direction of three notes / Üç notanın yönü | Konturu kulaktan seçer | D: 10 soru | D | A0 | — | — |
 | voc-s2-m09-06 | Echo in your own key / Kendi tonunda yankıla | Duyduğu ezgiyi kendi tonuna taşıyarak söyler | 4 ezgi, aralıklar ≤40 c | M | A5 | — | — |
 | voc-s2-m09-07 | Au clair de la lune / Au clair de la lune | Geleneksel ezgiyi söyler | 8 ölçü · ♩=80 | M | A3+A5 | SE | — |
-| voc-s2-m09-08 | Ode to Joy theme / Neşeye Övgü teması | Beethoven temasını söyler | 16 ölçü · ♩=90 | M | A3+A5 | SE | — |
+| voc-s2-m09-08 | Ode to Joy theme / Neşeye Övgü teması | Beethoven temasını söyler | 16 ölçü · ♩=90 | M | A3+A5 | SE, V2 | — |
 | voc-s2-m09-09 | Hänschen klein (Lightly Row) / Hänschen klein | Geleneksel ezgiyi söyler | 16 ölçü · ♩=90 | M | A3+A5 | SE | — |
 | voc-s2-m09-10 | Map a short melody / Kısa bir ezgiyi haritala | Kamu malı listeden bir ezgiyi bölümlere ayırıp öğrenir | D: cümleleri işaretle + ilk cümleyi söyle | D+M | A3+A5 | SE | V: vocal-20 |
 | voc-s2-m09-11 | Your own warm-up and stop signals / Kendi ısınman ve durma sinyallerin | Kendi ısınma sırasını kurar | Ö: rutini seç + uygula (ölçülen 3 parça) | M+Ö | A5 | — | R: vocal-19 |
 | voc-s2-m09-12 | Your own practice cycle / Kendi çalışma döngün | Haftalık kısa döngü planlar | Ö: plan kontrol listesi | Ö | A0 | — | V: vocal-21 |
 | voc-s2-m09-13 | One issue, same task / Tek sorun, aynı görev | Nota sonuçlarından tek sorunu seçip aynı görevi tekrar ölçer | 4 ölçü ×2, ikinci denemede sapma azalır | M | A5 | — | V: vocal-15 |
 | voc-s2-m09-14 | Original sixteen-bar study / Özgün on altı ölçülük etüt | Uzun ezgiyi ezberden söyler | Özgün 16 ölçü · ♩=76 | M | A3+A5 | SE | — |
-| voc-s2-m09-15 | Melodic-memory checkpoint / Ezgi hafızası geçişi | Yankı ve repertuvarı birleştirir | 3 yankı + bir ezgi (16 ölçü) · geçiş | M! | A3+A5 | SE | — |
+| voc-s2-m09-15 | Melodic-memory checkpoint / Ezgi hafızası geçişi | Yankı ve repertuvarı birleştirir | 3 yankı + bir ezgi (16 ölçü) · geçiş | M! | A3+A5 | SE, V2 | — |
 
 ### S2 seviye testi
 
 | id | Başlık (EN / TR) | Hedef | Ölçülen pratik | Ölçüm | Motor | Ref/Güv | Mevcut |
 |---|---|---|---|---|---|---|---|
-| voc-s2-test | Level 2 test / Seviye 2 testi | S2 becerilerini gösterir | `50-…` §2.2 | M! | A3+A5 | SE | V: vocal-22 |
+| voc-s2-test | Level 2 test / Seviye 2 testi | S2 becerilerini gösterir | `50-…` §2.2 | M! | A3+A5 | SE, V2, V3 | V: vocal-22 |
 
 ---
 
@@ -212,7 +214,7 @@ Ek güvenlik: tüm modül **V2**.
 | voc-s3-m11-08 | Volume near the break / Geçiş yakınında gürlük | Geçiş bölgesinde gürlüğü azaltarak kontrol eder | 3 nota p, perde ≤35 c | M | A3+A5 | V2, V3 | — |
 | voc-s3-m11-09 | Finding your break notes / Geçiş notalarını bulmak | Perde atlamasını gözleyip kendi geçiş bölgesini işaretler | Yavaş gam, atlama yeri kaydedilir (yalnız nota adı) | M | A5 | V2, V4 | — |
 | voc-s3-m11-10 | Register warm-up / Register ısınması | Geçişli ısınmayı uygular | Trill + oktav kaydırma + 1-5-1 | M | A5 | V2 | — |
-| voc-s3-m11-11 | Vocal load and recovery / Ses yükü ve toparlanma | Günlük ses yükünü planlar | D: 5 soru + Ö plan | D+Ö | A0 | V1 | — |
+| voc-s3-m11-11 | Vocal load and recovery / Ses yükü ve toparlanma | Günlük ses yükünü planlar | D: 5 soru + Ö plan | D+Ö | A0 | V2 | — |
 | voc-s3-m11-12 | Register checkpoint / Register geçişi kontrolü | Geçiş bölgesinden ezgiyle geçer | Özgün 8 ölçü · ♩=70 · geçiş | M! | A3+A5 | SE, V2 | — |
 
 ### M12 Minör gam ve aralıklar / Minor scale and intervals (12)
@@ -225,12 +227,12 @@ Ek güvenlik: tüm modül **V2**.
 | voc-s3-m12-04 | Minor third in context / Bağlamda küçük üçlü | Minör tonda küçük üçlüyü söyler | 8 görev | M | A5 | — | — |
 | voc-s3-m12-05 | Perfect fourth in minor / Minörde tam dörtlü | 5→1 dörtlüsünü minörde söyler | 6 görev | M | A5 | — | — |
 | voc-s3-m12-06 | Major sixth / Büyük altılı | Büyük altılıyı söyler | 6 görev | M | A5 | V2 | — |
-| voc-s3-m12-07 | Relative major and minor / Paralel majör ve minör | Aynı notalardan majör ve minör tonu bulur | D: 4 soru + iki gamı ardışık söyle | D+M | A5 | — | — |
+| voc-s3-m12-07 | Relative major and minor / Paralel majör ve minör | Aynı notalardan majör ve minör tonu bulur | D: 4 soru + iki gamı ardışık söyle | D+M | A5 | V2 | — |
 | voc-s3-m12-08 | An original minor melody / Özgün minör ezgi | Minör ezgiyi söyler | Özgün 8 ölçü · ♩=70 | M | A3+A5 | SE | — |
-| voc-s3-m12-09 | Greensleeves / Greensleeves | Geleneksel ezgiyi söyler | 16 ölçü · ♩.=50 | M | A3+A5 | SE | — |
-| voc-s3-m12-10 | God Rest You Merry, Gentlemen / God Rest You Merry, Gentlemen | Doğal minör geleneksel noel ezgisini söyler | Anacrusis + 19 ölçü · ♩=80 (yalnız ezgi; Bramley & Stainer 1871, kamu malı) | M | A3+A5 | SE | — |
+| voc-s3-m12-09 | Greensleeves / Greensleeves | Geleneksel ezgiyi söyler | 16 ölçü · ♩.=50 | M | A3+A5 | SE, V2 | — |
+| voc-s3-m12-10 | God Rest You Merry, Gentlemen / God Rest You Merry, Gentlemen | Doğal minör geleneksel noel ezgisini söyler | Anacrusis + 19 ölçü · ♩=80 (yalnız ezgi; Bramley & Stainer 1871, kamu malı) | M | A3+A5 | SE, V2 | — |
 | voc-s3-m12-11 | Interval chains in minor / Minörde aralık zincirleri | Minörde zinciri tempoda söyler | 1-♭3-2-4-♭3-5 · ♩=70 | M | A3+A5 | KL | — |
-| voc-s3-m12-12 | Minor checkpoint / Minör geçişi | Minör gam, arpej ve ezgiyi birleştirir | Gam + arpej + özgün 8 ölçü · ♩=76 · geçiş | M! | A3+A5 | SE | — |
+| voc-s3-m12-12 | Minor checkpoint / Minör geçişi | Minör gam, arpej ve ezgiyi birleştirir | Gam + arpej + özgün 8 ölçü · ♩=76 · geçiş | M! | A3+A5 | SE, V2 | — |
 
 ### M13 Deşifre I / Sight-singing I (11)
 
@@ -246,7 +248,7 @@ Ek güvenlik: tüm modül **V2**.
 | voc-s3-m13-08 | Leaps of a fourth and fifth / Dörtlü ve beşli atlamalar | Atlamaları porteden söyler | 4 ölçü | M | A5 | — | — |
 | voc-s3-m13-09 | Solfège or numbers / Solfej mi derece mi | İki sistemden birini seçip tutarlı kullanır | D: 4 soru + 4 ölçü | D+M | A5 | — | — |
 | voc-s3-m13-10 | Unseen four-bar studies / Görülmemiş dört ölçülük etütler | Görülmemiş kısa satırları okur | 6 görülmemiş 4 ölçü · ♩=70 | M | A3+A5 | KL | — |
-| voc-s3-m13-11 | Sight-singing checkpoint / Deşifre geçişi | Görülmemiş 8 ölçüyü okur | C/G/F, bir oktav · ♩=70 · geçiş | M! | A3+A5 | KL | — |
+| voc-s3-m13-11 | Sight-singing checkpoint / Deşifre geçişi | Görülmemiş 8 ölçüyü okur | C/G/F, bir oktav · ♩=70 · geçiş | M! | A3+A5 | KL, V2 | — |
 
 ### M14 Legato ve staccato / Legato and staccato (12)
 
@@ -259,17 +261,17 @@ Ek güvenlik: tüm modül **V2**.
 | voc-s3-m14-05 | Portamento or clean change / Kaydırma mı temiz geçiş mi | Kaydırmayı bilerek seçer | 4 aralık ×2 (kayarak / temiz) | M | A5 | — | — |
 | voc-s3-m14-06 | First agility / İlk çeviklik | 5 notalık gamı sekizlikle söyler | 1-5-1 · ♩=60→80 sekizlik | M | A3+A5 | KL, V5 | — |
 | voc-s3-m14-07 | Clear repeated notes / Temiz tekrar notaları | Aynı perdeyi ayrı ayrı söyler | 4×4 tekrar · ♩=70 | M | A3+A5 | KL | — |
-| voc-s3-m14-08 | Concone: a first lesson / Concone: ilk ders | Concone Op. 9'dan seçilmiş bir dersi söyler | Seçme 8–16 ölçü (kamu malı) · ♩=72 | M | A3+A5 | SE | — |
-| voc-s3-m14-09 | Vaccai: the scale lesson / Vaccai: gam dersi | Vaccai'nin gam dersini söyler | Seçme (kamu malı), kişisel ton · ♩=72 | M | A3+A5 | SE | — |
+| voc-s3-m14-08 | Concone: a first lesson / Concone: ilk ders | Concone Op. 9'dan seçilmiş bir dersi söyler | Seçme 8–16 ölçü (kamu malı) · ♩=72 | M | A3+A5 | SE, V2 | — |
+| voc-s3-m14-09 | Vaccai: the scale lesson / Vaccai: gam dersi | Vaccai'nin gam dersini söyler | Seçme (kamu malı), kişisel ton · ♩=72 | M | A3+A5 | SE, V2 | — |
 | voc-s3-m14-10 | Phrase endings / Cümle sonları | Cümle sonunu yumuşak bitirir | 4 cümle, son nota perde ≤35 c | M | A3+A5 | — | — |
-| voc-s3-m14-11 | An articulation study / Artikülasyon etüdü | Artikülasyon işaretlerini uygular | Özgün 8 ölçü · ♩=76 | M | A3+A5 | SE | — |
-| voc-s3-m14-12 | Articulation checkpoint / Artikülasyon geçişi | Bağlı, kesik ve vurguyu tek parçada söyler | Özgün 16 ölçü · ♩=80 · geçiş | M! | A3+A5 | SE | — |
+| voc-s3-m14-11 | An articulation study / Artikülasyon etüdü | Artikülasyon işaretlerini uygular | Özgün 8 ölçü · ♩=76 | M | A3+A5 | SE, V3 | — |
+| voc-s3-m14-12 | Articulation checkpoint / Artikülasyon geçişi | Bağlı, kesik ve vurguyu tek parçada söyler | Özgün 16 ölçü · ♩=80 · geçiş | M! | A3+A5 | SE, V3 | — |
 
 ### S3 seviye testi
 
 | id | Başlık (EN / TR) | Hedef | Ölçülen pratik | Ölçüm | Motor | Ref/Güv | Mevcut |
 |---|---|---|---|---|---|---|---|
-| voc-s3-test | Level 3 test / Seviye 3 testi | S3 becerilerini gösterir | `50-…` §2.2 | M! | A3+A5 | SE | — |
+| voc-s3-test | Level 3 test / Seviye 3 testi | S3 becerilerini gösterir | `50-…` §2.2 | M! | A3+A5 | SE, V2, V3 | — |
 
 ---
 
@@ -293,27 +295,27 @@ Ek güvenlik: tüm modül **V2**.
 | voc-s4-m15-10 | The nine-note scale / Dokuz notalık gam | 1'den 9'a gam söyler | 1→9→1 · ♩=70 | M | A3+A5 | KL, V2, V4 | — |
 | voc-s4-m15-11 | Soft dynamics at the edges / Kenarlarda hafif dinamik | Menzil kenarlarında yalnız hafif söyler | 3 nota p, perde ≤35 c | M | A3+A5 | V2, V3 | — |
 | voc-s4-m15-12 | Long tones in the middle / Orta bölgede uzun notalar | 4–6 sn kararlı ton tutar | 4 nota, IQR ≤25 c | M | A5 | V2, V4 | — |
-| voc-s4-m15-13 | Fatigue signs and cool-down / Yorgunluk işaretleri ve soğuma | Soğuma rutinini uygular | Ö kontrol listesi + hafif hum | M+Ö | A5 | V1 | — |
+| voc-s4-m15-13 | Fatigue signs and cool-down / Yorgunluk işaretleri ve soğuma | Soğuma rutinini uygular | Ö kontrol listesi + hafif hum | M+Ö | A5 | V2 | — |
 | voc-s4-m15-14 | Range checkpoint / Menzil geçişi | Rahat menzilde gam ve arpeji bağlar | 1-3-5-8-9-8-5-3-1 · ♩=76 · geçiş | M! | A3+A5 | KL, V2 | — |
 
 ### M16 Pentatonik ve blues gamı / Pentatonic and blues scales (14)
 
 | id | Başlık (EN / TR) | Hedef | Ölçülen pratik | Ölçüm | Motor | Ref/Güv | Mevcut |
 |---|---|---|---|---|---|---|---|
-| voc-s4-m16-01 | Major pentatonic / Majör pentatonik | Majör pentatoniği söyler | 1-2-3-5-6-8 çıkış-iniş · ♩=70 | M | A3+A5 | KL | — |
-| voc-s4-m16-02 | Major pentatonic patterns / Majör pentatonik kalıplar | Pentatonik kalıpları söyler | 3 kalıp · ♩=70 | M | A3+A5 | KL | — |
-| voc-s4-m16-03 | Minor pentatonic / Minör pentatonik | Minör pentatoniği söyler | 1-♭3-4-5-♭7-8 · ♩=70 | M | A3+A5 | KL | — |
-| voc-s4-m16-04 | Minor pentatonic patterns / Minör pentatonik kalıplar | Kalıpları söyler | 3 kalıp · ♩=70 | M | A3+A5 | KL | — |
-| voc-s4-m16-05 | The blues scale / Blues gamı | ♭5'li blues gamını söyler | 1-♭3-4-♭5-5-♭7-8 · ♩=60 | M | A3+A5 | KL | — |
+| voc-s4-m16-01 | Major pentatonic / Majör pentatonik | Majör pentatoniği söyler | 1-2-3-5-6-8 çıkış-iniş · ♩=70 | M | A3+A5 | KL, V2 | — |
+| voc-s4-m16-02 | Major pentatonic patterns / Majör pentatonik kalıplar | Pentatonik kalıpları söyler | 3 kalıp · ♩=70 | M | A3+A5 | KL, V2 | — |
+| voc-s4-m16-03 | Minor pentatonic / Minör pentatonik | Minör pentatoniği söyler | 1-♭3-4-5-♭7-8 · ♩=70 | M | A3+A5 | KL, V2 | — |
+| voc-s4-m16-04 | Minor pentatonic patterns / Minör pentatonik kalıplar | Kalıpları söyler | 3 kalıp · ♩=70 | M | A3+A5 | KL, V2 | — |
+| voc-s4-m16-05 | The blues scale / Blues gamı | ♭5'li blues gamını söyler | 1-♭3-4-♭5-5-♭7-8 · ♩=60 | M | A3+A5 | KL, V2 | — |
 | voc-s4-m16-06 | Blue notes / Blues perdeleri | ♭3'e kasıtlı yaklaşmayı kontrol eder | 4 figür, kontur ölçülür (hedef perde yok) | M | A5 | V5 | — |
 | voc-s4-m16-07 | Pentatonic call and response / Pentatonik soru-cevap | Eşliğe cevap cümlesi söyler | 4 cevap, havuz ≥%90 | M | A3+A5 | SE | — |
 | voc-s4-m16-08 | Short improvised phrases / Kısa doğaçlama cümleler | Havuzda kendi cümlesini kurar | 4 cümle, havuz ≥%90 | M | A5 | SE | — |
 | voc-s4-m16-09 | Swing eighths / Swing sekizlikler | Swing'li sekizlik söyler | 2 ölçü, oran %60–70 · ♩=80 | M | A3 | KL | — |
 | voc-s4-m16-10 | Twelve-bar blues for singers / Şarkıcılar için 12-bar blues | 12 ölçülük formu sayıp girer | D: 3 soru + 12 ölçü özgün ezgi | D+M | A3+A5 | SE | — |
-| voc-s4-m16-11 | An original blues melody / Özgün blues ezgisi | Blues ezgisini söyler | Özgün 12 ölçü · ♩=80 | M | A3+A5 | SE | — |
-| voc-s4-m16-12 | Amazing Grace (pentatonic) / Amazing Grace (pentatonik) | Pentatonik geleneksel ezgiyi söyler | Anacrusis + 14 ölçü, kişisel ton · ♩=80 (Southern Harmony 1847) | M | A3+A5 | SE | — |
+| voc-s4-m16-11 | An original blues melody / Özgün blues ezgisi | Blues ezgisini söyler | Özgün 12 ölçü · ♩=80 | M | A3+A5 | SE, V2 | — |
+| voc-s4-m16-12 | Amazing Grace (pentatonic) / Amazing Grace (pentatonik) | Pentatonik geleneksel ezgiyi söyler | Anacrusis + 14 ölçü, kişisel ton · ♩=80 (Southern Harmony 1847) | M | A3+A5 | SE, V2 | — |
 | voc-s4-m16-13 | Improvising over twelve bars / On iki ölçüde doğaçlama | Form boyunca doğaçlar | 12 ölçü, havuz ≥%90 | M | A3+A5 | SE | — |
-| voc-s4-m16-14 | Pentatonic checkpoint / Pentatonik geçişi | Gam, kalıp ve doğaçlamayı birleştirir | 2 gam + 12 ölçü · ♩=80 · geçiş | M! | A3+A5 | SE | — |
+| voc-s4-m16-14 | Pentatonic checkpoint / Pentatonik geçişi | Gam, kalıp ve doğaçlamayı birleştirir | 2 gam + 12 ölçü · ♩=80 · geçiş | M! | A3+A5 | SE, V2 | — |
 
 ### M17 Melisma ve scoop / Melisma and scoop (14)
 
@@ -321,7 +323,7 @@ Ek güvenlik: tüm modül **V5**.
 
 | id | Başlık (EN / TR) | Hedef | Ölçülen pratik | Ölçüm | Motor | Ref/Güv | Mevcut |
 |---|---|---|---|---|---|---|---|
-| voc-s4-m17-01 | What is melisma? / Melisma nedir? | Tek hecede çok nota fikrini tanır | D: 5 soru | D | A0 | — | — |
+| voc-s4-m17-01 | What is melisma? / Melisma nedir? | Tek hecede çok nota fikrini tanır | D: 5 soru | D | A0 | V5 | — |
 | voc-s4-m17-02 | Two-note slurs / İki notalı bağlar | Tek hecede iki notayı bağlar | 8 bağ | M | A5 | V2, V5 | — |
 | voc-s4-m17-03 | Three-note turns / Üç notalı dönüşler | 1-2-1 ve 3-2-1 dönüşlerini söyler | 8 dönüş | M | A5 | V2, V5 | — |
 | voc-s4-m17-04 | Five-note runs, slow / Beş notalı koşular, yavaş | 5 notalık koşuyu söyler | 1-2-3-4-5-4-3-2-1 · ♩=60 sekizlik | M | A3+A5 | KL, V2, V5 | — |
@@ -351,11 +353,11 @@ Kulaklık önerilir; kulaklık yoksa `SE`/`DR` dersleri Ö'ye düşer (referans 
 | voc-s4-m18-07 | Fifths and open sound / Beşliler ve açık ses | Beşli armoniyi söyler | Özgün 4 ölçü · ♩=70 | M | A3+A5 | SE | — |
 | voc-s4-m18-08 | Contrary motion / Zıt hareket | Ezgiye zıt yönde hareket eder | Özgün 4 ölçü · ♩=70 | M | A3+A5 | SE | — |
 | voc-s4-m18-09 | Holding your part / Kendi partini korumak | Ezgi çalarken kendi partisini sürdürür | Özgün 8 ölçü · ♩=70 | M | A3+A5 | SE | — |
-| voc-s4-m18-10 | Round: Frère Jacques / Kanon: Frère Jacques | Kanonda ikinci girişi yapar | 2 sesli kanon · ♩=90 | M | A3+A5 | SE | — |
-| voc-s4-m18-11 | Round: Row, Row, Row Your Boat / Kanon: Row, Row, Row Your Boat | İkinci kanonu söyler | 2 sesli kanon · ♩.=50 | M | A3+A5 | SE | — |
+| voc-s4-m18-10 | Round: Frère Jacques / Kanon: Frère Jacques | Kanonda ikinci girişi yapar | 2 sesli kanon · ♩=90 | M | A3+A5 | SE, V2 | — |
+| voc-s4-m18-11 | Round: Row, Row, Row Your Boat / Kanon: Row, Row, Row Your Boat | İkinci kanonu söyler | 2 sesli kanon · ♩.=50 | M | A3+A5 | SE, V2 | — |
 | voc-s4-m18-12 | Backing "oohs" / Arka vokal "u"ları | Uzun arka vokal notalarını tutar | Özgün 8 ölçü, IQR ≤25 c | M | A5 | SE | — |
 | voc-s4-m18-13 | An original two-part study / Özgün iki sesli etüt | Alt partiyi okuyup söyler | Özgün 8 ölçü · ♩=70 | M | A3+A5 | SE | — |
-| voc-s4-m18-14 | Chord tones / Akor sesleri | Çalınan akorun kök, 3'lü ve 5'lisini söyler | 8 akor × 3 görev | M | A5 | SE | — |
+| voc-s4-m18-14 | Chord tones / Akor sesleri | Çalınan akorun kök, 3'lü ve 5'lisini söyler | 8 akor × 3 görev | M | A5 | SE, V2 | — |
 | voc-s4-m18-15 | Tuning to a chord / Akora göre akort | Akor içinde perdeyi ince ayarlar (kavram + Ö) | 3'lüyü 4 sn tut + Ö dinleme | M+Ö | A5 | SE | — |
 | voc-s4-m18-16 | Harmony checkpoint / Armoni geçişi | İki sesli etütte partisini korur | Özgün 16 ölçü · ♩=76 · geçiş | M! | A3+A5 | SE | — |
 
@@ -366,32 +368,32 @@ Tüm parçalar kişisel tona taşınır; kaynak ve lisans notları `60-kamu-mali
 | id | Başlık (EN / TR) | Hedef | Ölçülen pratik | Ölçüm | Motor | Ref/Güv | Mevcut |
 |---|---|---|---|---|---|---|---|
 | voc-s4-m19-01 | How to learn a song / Bir şarkı nasıl öğrenilir | Harita, cümle ve nefes adımlarını uygular | D: 5 soru + Ö plan | D+Ö | A0 | — | — |
-| voc-s4-m19-02 | Shenandoah / Shenandoah | Geniş nefesli geleneksel ezgiyi söyler | Anacrusis + 10 ölçü · ♩=66 | M | A3+A5 | SE, V4 | — |
+| voc-s4-m19-02 | Shenandoah / Shenandoah | Geniş nefesli geleneksel ezgiyi söyler | Anacrusis + 10 ölçü · ♩=66 | M | A3+A5 | SE, V2, V4 | — |
 | voc-s4-m19-03 | Londonderry Air / Londonderry Air | Geniş aralıklı ezgiyi söyler | 16 ölçü · ♩=66 | M | A3+A5 | SE, V2 | — |
-| voc-s4-m19-04 | The Water Is Wide / The Water Is Wide | Geleneksel ezgiyi söyler | 16 ölçü · ♩=72 | M | A3+A5 | SE | — |
-| voc-s4-m19-05 | Early One Morning / Early One Morning | Geleneksel ezgiyi söyler | 16 ölçü · ♩=80 | M | A3+A5 | SE | — |
-| voc-s4-m19-06 | Brahms: Wiegenlied / Brahms: Ninni | Brahms'ın ninnisini söyler | Op. 49 No. 4 · ♩.=50 | M | A3+A5 | SE | — |
-| voc-s4-m19-07 | Schubert: Heidenröslein / Schubert: Heidenröslein | Almanca lied söyler | D 257, 1. kıta · ♩=76 | M | A3+A5 | SE | — |
-| voc-s4-m19-08 | Mozart: Komm, lieber Mai / Mozart: Komm, lieber Mai | Mozart'ın şarkısını söyler | KV 596, 1. kıta · ♩.=56 | M | A3+A5 | SE | — |
-| voc-s4-m19-09 | Caro mio ben / Caro mio ben | İtalyanca 18. yy aryasını söyler | İlk bölüm · ♩=60 | M | A3+A5 | SE | — |
-| voc-s4-m19-10 | Concone Op. 9: lesson A / Concone Op. 9: ders A | Bir Concone dersini baştan sona söyler | Seçme ders · ♩=72 | M | A3+A5 | SE | — |
-| voc-s4-m19-11 | Concone Op. 9: lesson B / Concone Op. 9: ders B | İkinci Concone dersini söyler | Seçme ders · ♩=72 | M | A3+A5 | SE | — |
-| voc-s4-m19-12 | Vaccai: an interval lesson / Vaccai: aralık dersi | Vaccai'nin aralık dersini söyler | Seçme · ♩=72 | M | A3+A5 | SE | — |
-| voc-s4-m19-13 | Vaccai: a legato lesson / Vaccai: legato dersi | Vaccai'nin legato dersini söyler | Seçme · ♩=66 | M | A3+A5 | SE | — |
-| voc-s4-m19-14 | An easy vocalise / Kolay bir vokaliz | Özgün, kolay bir vokalizi söyler | Özgün 16 ölçü · ♩=72 | M | A3+A5 | SE | — |
+| voc-s4-m19-04 | The Water Is Wide / The Water Is Wide | Geleneksel ezgiyi söyler | 16 ölçü · ♩=72 | M | A3+A5 | SE, V2 | — |
+| voc-s4-m19-05 | Early One Morning / Early One Morning | Geleneksel ezgiyi söyler | 16 ölçü · ♩=80 | M | A3+A5 | SE, V2 | — |
+| voc-s4-m19-06 | Brahms: Wiegenlied / Brahms: Ninni | Brahms'ın ninnisini söyler | Op. 49 No. 4 · ♩.=50 | M | A3+A5 | SE, V2 | — |
+| voc-s4-m19-07 | Schubert: Heidenröslein / Schubert: Heidenröslein | Almanca lied söyler | D 257, 1. kıta · ♩=76 | M | A3+A5 | SE, V2 | — |
+| voc-s4-m19-08 | Mozart: Komm, lieber Mai / Mozart: Komm, lieber Mai | Mozart'ın şarkısını söyler | KV 596, 1. kıta · ♩.=56 | M | A3+A5 | SE, V2 | — |
+| voc-s4-m19-09 | Caro mio ben / Caro mio ben | İtalyanca 18. yy aryasını söyler | İlk bölüm · ♩=60 | M | A3+A5 | SE, V2 | — |
+| voc-s4-m19-10 | Concone Op. 9: lesson A / Concone Op. 9: ders A | Bir Concone dersini baştan sona söyler | Seçme ders · ♩=72 | M | A3+A5 | SE, V2 | — |
+| voc-s4-m19-11 | Concone Op. 9: lesson B / Concone Op. 9: ders B | İkinci Concone dersini söyler | Seçme ders · ♩=72 | M | A3+A5 | SE, V2, V3 | — |
+| voc-s4-m19-12 | Vaccai: an interval lesson / Vaccai: aralık dersi | Vaccai'nin aralık dersini söyler | Seçme · ♩=72 | M | A3+A5 | SE, V2 | — |
+| voc-s4-m19-13 | Vaccai: a legato lesson / Vaccai: legato dersi | Vaccai'nin legato dersini söyler | Seçme · ♩=66 | M | A3+A5 | SE, V2 | — |
+| voc-s4-m19-14 | An easy vocalise / Kolay bir vokaliz | Özgün, kolay bir vokalizi söyler | Özgün 16 ölçü · ♩=72 | M | A3+A5 | SE, V2 | — |
 | voc-s4-m19-15 | A study in Turkish folk style / Türk halk ezgisi tarzında bir etüt | Halk ezgisi tarzında özgün etüdü söyler | Özgün 8 ölçü · ♩=72 | M | A3+A5 | SE | — |
-| voc-s4-m19-16 | A quick, bright tune / Hızlı, parlak bir ezgi | Hızlı, özgün bir ezgiyi söyler | Özgün 16 ölçü · ♩=100 | M | A3+A5 | SE | — |
-| voc-s4-m19-17 | Sakura Sakura / Sakura Sakura | Japon geleneksel ezgisini söyler | 14 ölçü · ♩=66 | M | A3+A5 | SE | — |
+| voc-s4-m19-16 | A quick, bright tune / Hızlı, parlak bir ezgi | Hızlı, özgün bir ezgiyi söyler | Özgün 16 ölçü · ♩=100 | M | A3+A5 | SE, V2 | — |
+| voc-s4-m19-17 | Sakura Sakura / Sakura Sakura | Japon geleneksel ezgisini söyler | 14 ölçü · ♩=66 | M | A3+A5 | SE, V2 | — |
 | voc-s4-m19-18 | Performing: stance, distance, eye line / Performans: duruş, mesafe, bakış | Performans hazırlığını uygular | Ö kontrol listesi | Ö | A0 | — | — |
-| voc-s4-m19-19 | Memory and run-through / Ezber ve baştan sona | Bir parçayı ezberden kesintisiz söyler | Seçilen parça, kesinti yok | M | A3+A5 | SE | — |
-| voc-s4-m19-20 | Your program / Programın | İki parçalık program seçip söyler | 2 parça ardışık | M | A3+A5 | SE | — |
-| voc-s4-m19-21 | Repertoire checkpoint / Repertuvar geçişi | Bir halk ezgisi ve bir vokalizi söyler | 2 parça · geçiş | M! | A3+A5 | SE | — |
+| voc-s4-m19-19 | Memory and run-through / Ezber ve baştan sona | Bir parçayı ezberden kesintisiz söyler | Seçilen parça, kesinti yok | M | A3+A5 | SE, V2 | — |
+| voc-s4-m19-20 | Your program / Programın | İki parçalık program seçip söyler | 2 parça ardışık | M | A3+A5 | SE, V2 | — |
+| voc-s4-m19-21 | Repertoire checkpoint / Repertuvar geçişi | Bir halk ezgisi ve bir vokalizi söyler | 2 parça · geçiş | M! | A3+A5 | SE, V2 | — |
 
 ### S4 seviye testi
 
 | id | Başlık (EN / TR) | Hedef | Ölçülen pratik | Ölçüm | Motor | Ref/Güv | Mevcut |
 |---|---|---|---|---|---|---|---|
-| voc-s4-test | Level 4 test / Seviye 4 testi | S4 becerilerini gösterir | `50-…` §2.2 | M! | A3+A5 | SE | — |
+| voc-s4-test | Level 4 test / Seviye 4 testi | S4 becerilerini gösterir | `50-…` §2.2 | M! | A3+A5 | SE, V2, V4, V5 | — |
 
 ---
 

@@ -26,8 +26,8 @@
       "tr": "Sesinin küçük ve rahat bir bölümünde çalış. Bu ders ne kadar yükseğe ya da alçağa çıkabildiğini sınamaz."
     },
     {
-      "en": "For the hums, the microphone reads only the direction of the move, not an exact note.",
-      "tr": "Mırıldanmalarda mikrofon yalnız hareketin yönünü okur, tam notayı değil."
+      "en": "For the hums, the screen draws your pitch as a line; no exact note is checked.",
+      "tr": "Mırıldanmalarda ekran perdeni bir çizgi olarak çizer; tam nota denetlenmez."
     }
   ],
   "referenceAudio": {
