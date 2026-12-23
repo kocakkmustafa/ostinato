@@ -74,7 +74,7 @@ class PracticeMicStrip extends StatelessWidget {
     }
 
     final meter = SizedBox(
-      width: 46,
+      width: OstinatoSize.levelMeter,
       height: OstinatoSpace.lg,
       child: CustomPaint(
         painter: PracticeLevelBars(
@@ -144,8 +144,8 @@ class PracticeMicStrip extends StatelessWidget {
                   textDirection: TextDirection.ltr,
                   child: Wrap(
                     key: const Key('practice-counts'),
-                    spacing: 8,
-                    runSpacing: 4,
+                    spacing: OstinatoSpace.sm,
+                    runSpacing: OstinatoSpace.xs,
                     children: [
                       for (final (m, name) in counters)
                         count(m, name, first: true),
@@ -207,7 +207,7 @@ class PracticeLevelBars extends CustomPainter {
       canvas.drawRRect(
         RRect.fromRectAndRadius(
           Rect.fromLTWH(i * w * 1.6, size.height - h, w, h),
-          const Radius.circular(1.5),
+          const Radius.circular(OstinatoRadius.hair),
         ),
         Paint()..color = on ? color : color.withValues(alpha: .18),
       );

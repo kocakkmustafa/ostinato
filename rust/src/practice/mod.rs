@@ -31,6 +31,7 @@ pub use outcome::{
     PracticeRunSummary, RunParams, TempoGate,
 };
 pub use rhythm::{median_of, Judgement, NoteOutcome, OnsetTimingReference, RhythmTiming};
+pub(crate) use score::is_js_ws;
 pub use score::{
     bar_range, guitar_tab_position, midi_name, EventKind, GuitarTabPosition, PracticeEvent,
     PracticeScore, ScoreError, STANDARD_TUNING_MIDI,
