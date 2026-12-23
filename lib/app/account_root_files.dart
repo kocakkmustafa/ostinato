@@ -11,9 +11,9 @@ import 'parental_consent/consent_token_store.dart';
 // minimal marker `{"schemaVersion":1,"blocked":true}` (no date, year, age or
 // account id) that [AgeGateStore.read] already understands, so a restricted
 // user is still restricted afterwards. An under-13 answer that waits for a
-// parent (O2-057) stays too, reduced to the bare fact without its day: sign-up
-// does not become an ordinary one because an account was deleted. Device settings and the guest root are
-// not touched. Nothing here goes to the server or the Keychain.
+// parent (O2-057) stays too, with its month only: sign-up does not become an
+// ordinary one because an account was deleted. Device settings and the guest
+// root are not touched. Nothing here goes to the server or the Keychain.
 //
 // Fail-closed (H-28 add-on A): if the marker cannot be written the deletion is
 // still complete, the old age gate file stays exactly as it was, a refusal

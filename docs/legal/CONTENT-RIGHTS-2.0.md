@@ -1,7 +1,7 @@
 # Content source record for 2.0
 
-This record covers the sources of six works in the guitar course, the two study pools of one level test, the pose model and the translations.
-Country scope and store artwork are recorded separately.
+This record covers the sources of six works in the guitar course, the two study pools of one level test, the pose model, the translations, the app icon and the Play feature graphic.
+Country scope is recorded separately.
 
 Written 2026-12-22 against `main` `83c9bd63`; web sources were read on that date. This is **not legal advice**, and no lawyer has checked it. It names sources and compares notes. It draws no conclusion about rights.
 
@@ -15,7 +15,7 @@ Updated the same day after the lesson corrections (O2-093 part b): the lessons a
 |---|---|---|
 | Giuliani, Op. 1 | `gtr-s3-m12-07`, `gtr-s4-m19a-11` | Vienna, Artaria, plate 2246, second edition |
 | Carulli, Op. 241 No. 20 | `gtr-s3-m12-11` | Paris, Launer, plate 2250 |
-| Sor, Op. 60 Lesson 1 | `gtr-s4-m19a-13` | Berlin, Verlag Gitarrefreund, plate S.10217 |
+| Sor, Op. 60 Lesson 1 | `gtr-s4-m19a-13` | Berlin, Verlag Gitarrefreund, plate S.10217; Paris, chez l'auteur, IMSLP 836891 |
 | Carcassi, Op. 59 Andantino | `gtr-s4-m19a-17` | Mainz, B. Schott's Söhne, plate 4556 |
 | Greensleeves | `gtr-s4-m19a-12` | Chappell, London, 1855 |
 | Scarborough Fair | `gtr-s4-m19a-16` | Kidson, Oxford, 1891 |
@@ -49,7 +49,11 @@ Updated the same day after the lesson corrections (O2-093 part b): the lessons a
 - Fernando Sor, 1778–1839.
 - Source: Berlin, Verlag Gitarrefreund, ca. 1924, plate S.10217, no editor named. [Scan](https://archive.org/details/b50313538).
 - Compared by eye: the melody of all 16 bars matches this print. The printed fingering is not copied.
-- Not compared with the Paris first edition, which [IMSLP](https://imslp.org/wiki/Introduction_%C3%A0_l%27%C3%A9tude_de_la_guitare,_Op.60_(Sor,_Fernando)) lists.
+- Also compared, 2026-12-23, with the Paris print: IMSLP 836891, 19 pages, 545798 bytes, sha256 `a0106d27fbcce9995186181043d0ae5881b8c4805852813d5e063d07a3a822a4` ([IMSLP](https://imslp.org/wiki/Introduction_%C3%A0_l%27%C3%A9tude_de_la_guitare,_Op.60_(Sor,_Fernando))). The title page reads "Introduction à l'Étude de la Guitare en vingt cinq leçons progressives", "Œuvre 60", "A Paris, chez l'Auteur" and also "chez Pacini". It has no date; 1837 is IMSLP's statement. IMSLP marks the scan Public Domain. The scan is not in this repository.
+- Lesson 1 is on printed page 2. Two readings of the page were written down separately, the first before the lesson data was opened, and they agree on every note. All 16 bars then match the lesson in pitch (the guitar sounds an octave below the written note), length and order; there is no up-beat and no tie. Our own comparison, no outside person took part.
+- Differences the lesson states: both halves are played once (the print repeats each), and the measured run plays only the top note of the chords on beat 2 of bars 8 and 16. The lesson text gives string and fret for the full chords, which are the printed ones: D, G, B and G, C, E.
+- The print gives left-hand finger numbers and no tempo. The lesson gives no left-hand finger numbers; its tempo is Ostinato's.
+- Cannot be read with certainty: the value of the damaged rest on beat 4 of bar 8. A quarter rest is what fills the bar, and the lesson has one. Four damaged finger digits (bar 7 beat 4, bar 14 beat 1, bar 15 beat 3, bar 16 beat 1) look like 3; the lesson does not use them.
 
 ### Carcassi, Op. 59, Andantino in C
 
@@ -91,3 +95,19 @@ Updated the same day after the lesson corrections (O2-093 part b): the lessons a
 ## Translations
 
 [The exception record](../l10n/NATIVE-REVIEW-EXCEPTION.md) says that the 12 languages other than English and Turkish were translated in-house. It records no native review for any of them.
+
+What the commit record says, read on 2026-12-23 at `a9064d32` for `assets/l10n` (plain `git log`, without `--full-history`):
+
+- 302 commits, 248 of them name Claude as co-author. 50 of the other 54 are merges.
+- Four commits with their own changes name no tool: `fbc9f8b1` and `e7036320` (2026-10-20), `c716a9d9` (2026-10-21) and `5d53988d` (2026-12-22).
+- The last one says that it put back lines lost in a merge.
+- The first three brought in the first catalogs and most of their first text. Their messages name no tool, no translator and no outside source. The title of `e7036320` says "reviewed"; it does not say who reviewed or how. The in-house statement above covers the 12 translated languages, not the English and Turkish text. Which tool was used is **unknown**.
+
+## App icon and Play feature graphic
+
+| Picture | Source | Record |
+|---|---|---|
+| App icon | design made with ChatGPT / gpt-image on 2026-09-23, by the content credentials of its reference file; prompt, account and plan unknown | [icon record](../design/icon/approved-2026-10-16/README.md) |
+| Play feature graphic for 2.0 | drawn on 2026-12-23 by our own script from the app's code, colours and fonts; no image model | [picture record](../store/feature-graphics/README.md) |
+
+The earlier feature graphic had no recorded tool or author and is no longer in the store folder.

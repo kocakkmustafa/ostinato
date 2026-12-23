@@ -167,6 +167,7 @@ final class AccountDeleteTransport {
       );
     }
     if (request.url.path.endsWith('/motion_profiles')) return _json(<Object>[]);
+    // Core 5832031 account page age read: a declared adult without consent row.
     if (request.method == 'GET' &&
         request.url.path.endsWith('/motion_age_declarations')) {
       ageReads++;

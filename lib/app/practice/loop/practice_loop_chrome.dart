@@ -20,6 +20,18 @@ import 'practice_session_controller.dart';
 import 'reference_listen.dart';
 import 'reference_listen_bar.dart';
 
+/// Space round the scrolling body of the practice screen.
+const EdgeInsets practiceBodyPadding = EdgeInsets.fromLTRB(
+  OstinatoSpace.lg,
+  OstinatoSpace.smPlus,
+  OstinatoSpace.lg,
+  OstinatoSpace.lg,
+);
+
+/// Height of that body when its content is shorter than [viewport].
+double practiceBodyMinHeight(double viewport) =>
+    (viewport - practiceBodyPadding.vertical).clamp(0.0, double.infinity);
+
 /// The safety / privacy line above Play. Text and meaning unchanged.
 class PracticeSafetyLine extends StatelessWidget {
   const PracticeSafetyLine({super.key, required this.c});
@@ -162,9 +174,14 @@ class PracticeTopBar extends StatelessWidget {
 
 /// OST-159: Continue / Start over after a background pause.
 class PracticePausedCard extends StatelessWidget {
-  const PracticePausedCard({super.key, required this.onAfterPause});
+  const PracticePausedCard({
+    super.key,
+    required this.onAfterPause,
+    this.focusNode,
+  });
 
   final void Function(bool restart) onAfterPause;
+  final FocusNode? focusNode;
 
   @override
   Widget build(BuildContext context) {
@@ -182,6 +199,7 @@ class PracticePausedCard extends StatelessWidget {
         const SizedBox(height: OstinatoSpace.md),
         FilledButton.icon(
           key: const Key('practice-resume'),
+          focusNode: focusNode,
           // OST-173: the card replaces the stop button, so focus would be lost;
           // the primary action takes it when the card opens (presentation only).
           autofocus: true,
@@ -208,7 +226,7 @@ class PracticePausedCard extends StatelessWidget {
 }
 
 /// The one primary action: Start, Stop, the paused card or the busy row.
-class PracticePrimary extends StatelessWidget {
+class PracticePrimary extends StatefulWidget {
   const PracticePrimary({
     super.key,
     required this.c,
@@ -235,18 +253,79 @@ class PracticePrimary extends StatelessWidget {
   final void Function(bool restart) onAfterPause;
 
   @override
+  State<PracticePrimary> createState() => _PracticePrimaryState();
+}
+
+class _PracticePrimaryState extends State<PracticePrimary> {
+  /// O2-073: Start, Stop and Continue replace each other. Whoever had the
+  /// focus on one of them (keyboard, switch, screen reader) stays on the one
+  /// that takes its place instead of being sent somewhere else on the screen.
+  final FocusNode _area = FocusNode(
+    canRequestFocus: false,
+    skipTraversal: true,
+  );
+  final FocusNode _button = FocusNode();
+  PracticePhase? _shown;
+  bool _keepFocus = false;
+
+  @override
+  void dispose() {
+    _area.dispose();
+    _button.dispose();
+    super.dispose();
+  }
+
+  void _followFocus(PracticePhase phase) {
+    if (_shown != phase) {
+      _keepFocus = _keepFocus || _area.hasFocus;
+      _shown = phase;
+    }
+    if (!_keepFocus || phase == PracticePhase.starting) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted || !_keepFocus || _button.context == null) return;
+      _keepFocus = false;
+      if (ModalRoute.of(context)?.isCurrent ?? true) _button.requestFocus();
+    });
+  }
+
+  @override
   Widget build(BuildContext context) {
+    _followFocus(widget.c.phase);
+    return Focus(
+      focusNode: _area,
+      canRequestFocus: false,
+      skipTraversal: true,
+      includeSemantics: false,
+      child: _control(context),
+    );
+  }
+
+  Widget _control(BuildContext context) {
+    final PracticePrimary(
+      :c,
+      :score,
+      :guides,
+      :listen,
+      :stageMode,
+      :startDisabled,
+      :referenceEnabled,
+      :onStart,
+      :onAfterPause,
+    ) = widget;
     final phase = c.phase;
     if (phase == PracticePhase.paused) {
-      return PracticePausedCard(onAfterPause: onAfterPause);
+      return PracticePausedCard(
+        onAfterPause: onAfterPause,
+        focusNode: _button,
+      );
     }
     if (phase == PracticePhase.starting) {
       return Row(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           const SizedBox(
-            width: 18,
-            height: 18,
+            width: OstinatoSize.icon,
+            height: OstinatoSize.icon,
             child: OstinatoBusy(strokeWidth: 2),
           ),
           const SizedBox(width: OstinatoSpace.smPlus),
@@ -263,14 +342,18 @@ class PracticePrimary extends StatelessWidget {
       );
     }
     if (phase == PracticePhase.running) {
-      return FilledButton.icon(
-        key: const Key('practice-stop'),
-        onPressed: () => unawaited(c.stop()),
-        icon: const Icon(Icons.stop),
-        label: Text(
-          c.loopBars != null
-              ? localized(context, 'Finish', 'Bitir')
-              : localized(context, 'Stop', 'Durdur'),
+      return FocusRing(
+        borderRadius: OstinatoRadius.all(OstinatoRadius.pill),
+        child: FilledButton.icon(
+          key: const Key('practice-stop'),
+          focusNode: _button,
+          onPressed: () => unawaited(c.stop()),
+          icon: const Icon(Icons.stop),
+          label: Text(
+            c.loopBars != null
+                ? localized(context, 'Finish', 'Bitir')
+                : localized(context, 'Stop', 'Durdur'),
+          ),
         ),
       );
     }
@@ -294,6 +377,7 @@ class PracticePrimary extends StatelessWidget {
           borderRadius: OstinatoRadius.all(OstinatoRadius.pill),
           child: FilledButton.icon(
             key: const Key('practice-start'),
+            focusNode: _button,
             onPressed: startDisabled ? null : onStart,
             icon: const Icon(Icons.play_arrow),
             label: Text(

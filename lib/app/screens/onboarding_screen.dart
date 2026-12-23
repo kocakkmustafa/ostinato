@@ -54,16 +54,11 @@ class OnboardingScreen extends StatefulWidget {
     required this.repo,
     required this.store,
     required this.onFinished,
-    this.stageHomeOpen = false,
   });
 
   final ContentRepository repo;
   final OnboardingStore store;
   final VoidCallback onFinished;
-
-  /// The stage home is the root after the welcome (OST-167): the last button
-  /// must not name a library that is not there.
-  final bool stageHomeOpen;
 
   @override
   State<OnboardingScreen> createState() => _OnboardingScreenState();
@@ -105,13 +100,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 ),
                 child: PrimaryButton(
                   key: const Key('onboarding-primary'),
-                  label: widget.stageHomeOpen
-                      ? localized(context, 'Start', 'Başlat')
-                      : localized(
-                          context,
-                          'Open the library',
-                          'Kütüphaneyi aç',
-                        ),
+                  // The stage is the root after the welcome (OST-167): the
+                  // button never names a library that does not open.
+                  label: localized(context, 'Start', 'Başlat'),
                   onPressed: _finish,
                 ),
               ),
@@ -135,20 +126,22 @@ class _Step extends StatelessWidget {
   final List<Widget> children;
   final Widget? top;
 
+  static const EdgeInsets _padding = EdgeInsets.fromLTRB(
+    OstinatoSpace.xlMinus,
+    OstinatoSpace.lgPlus,
+    OstinatoSpace.xlMinus,
+    OstinatoSpace.xlPlus,
+  );
+
   @override
   Widget build(BuildContext context) => LayoutBuilder(
     builder: (BuildContext ctx, BoxConstraints c) => SingleChildScrollView(
-      padding: const EdgeInsets.fromLTRB(
-        OstinatoSpace.xlMinus,
-        OstinatoSpace.lgPlus,
-        OstinatoSpace.xlMinus,
-        OstinatoSpace.xlPlus,
-      ),
+      padding: _padding,
       // Kısa adımda içerik dikeyde ortalanır, uzun adımda normal akar
       // (ekran kanıtı O-046: adım 1-2'de kartla düğme arasında ~200px ölü
       // boşluk vardı, adım 3'te ise taşma — aynı ekranda iki zıt kusur).
       child: ConstrainedBox(
-        constraints: BoxConstraints(minHeight: c.maxHeight - 46),
+        constraints: BoxConstraints(minHeight: c.maxHeight - _padding.vertical),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -169,8 +162,8 @@ class _WelcomeStep extends StatelessWidget {
   Widget build(BuildContext context) => _Step(
     top: Center(
       child: SizedBox(
-        width: 150,
-        height: 178,
+        width: OstinatoSize.figureSmallWidth,
+        height: OstinatoSize.figureSmallHeight,
         // Karşılamanın görseli bir ikon DEĞİL, ürünün asıl iddiası:
         // arkadaki kama eğitmen BANDI, kesik çizgi bir konum. "Bant,
         // nokta değil" cümlesi burada çiziliyor. Açılar temsilîdir ve
@@ -198,7 +191,11 @@ class _WelcomeStep extends StatelessWidget {
       Text(
         uiText(context, V1HomeCopy.welcomeTitle),
         key: const Key('onboarding-welcome-title'),
-        style: hankenText(size: 30, weight: FontWeight.w600, height: 1.1),
+        style: hankenText(
+          size: OstinatoType.display,
+          weight: FontWeight.w600,
+          height: 1.1,
+        ),
       ),
       const SizedBox(height: OstinatoSpace.md),
       Text(
@@ -211,7 +208,7 @@ class _WelcomeStep extends StatelessWidget {
       ),
       const SizedBox(height: OstinatoSpace.mdPlus),
       GlassCard(
-        borderRadius: 18,
+        borderRadius: OstinatoRadius.lgPlus,
         padding: const EdgeInsets.symmetric(
           horizontal: OstinatoSpace.lg,
           vertical: OstinatoSpace.mdPlus,

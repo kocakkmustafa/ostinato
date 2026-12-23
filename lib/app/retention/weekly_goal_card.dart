@@ -145,8 +145,8 @@ class _WeeklyGoalCardState extends State<WeeklyGoalCard> {
               ),
               const SizedBox(height: OstinatoSpace.md),
               Wrap(
-                spacing: 8,
-                runSpacing: 8,
+                spacing: OstinatoSpace.sm,
+                runSpacing: OstinatoSpace.sm,
                 children: [
                   for (
                     var n = rules.minSessionsPerWeek;
@@ -165,7 +165,7 @@ class _WeeklyGoalCardState extends State<WeeklyGoalCard> {
               // data has a live voice course (2.0 ships guitar only). The
               // recording path and strings stay for 2.x.
               if (voiceCourseLive) ...[
-                const Divider(height: 28),
+                const Divider(height: OstinatoSpace.xlPlus),
                 OutlinedButton.icon(
                   key: const Key('weekly-goal-voice-rest'),
                   icon: const Icon(Icons.bedtime_outlined),
@@ -205,7 +205,7 @@ class _WeeklyGoalCardState extends State<WeeklyGoalCard> {
       padding: const EdgeInsets.only(top: OstinatoSpace.smPlus),
       child: GlassCard(
         key: const Key('weekly-goal-card'),
-        borderRadius: 18,
+        borderRadius: OstinatoRadius.lgPlus,
         padding: const EdgeInsets.fromLTRB(
           OstinatoSpace.lgPlus,
           OstinatoSpace.mdPlus,
@@ -298,7 +298,7 @@ class _WeeklyGoalCardState extends State<WeeklyGoalCard> {
               ),
             ),
             Wrap(
-              spacing: 4,
+              spacing: OstinatoSpace.xs,
               children: [
                 TextButton(
                   key: const Key('weekly-goal-off-app'),

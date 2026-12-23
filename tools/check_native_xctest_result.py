@@ -27,7 +27,7 @@ import check_integration_result as handover  # noqa: E402 - ortak meta, gizlilik
 EXIT_AWAITING_EVIDENCE = 3  # KANIT BEKLİYOR: asla geçti değil (OST-211 kalıbı)
 DEFAULT_EVIDENCE_ROOT = Path(__file__).resolve().parent.parent / "docs" / "evidence" / "xctest"
 SUMMARY_FILE, TESTS_FILE, META_FILE = "summary.json", "tests.json", handover.META_FILE
-# ios/RunnerTests/RunnerTests.swift içindeki her XCTest; yeni test buraya eklenmeden öz-test kırmızıdır.
+# ios/RunnerTests içindeki her XCTest; yeni test buraya eklenmeden öz-test kırmızıdır.
 _TESTS_BY_CLASS = (
     ("RunnerTests", (
         "testHungStartFencesStopAndLateCompletionRequiresExplicitRetry",
@@ -79,6 +79,18 @@ _TESTS_BY_CLASS = (
         "testRecordOnlyStartKeepsLegacyChunkAndRefusesCue",
         "testDuplexStartReportsOverlapAndPlaysValidatedCues",
         "testDuplexOnRecordOnlyHardwareFailsClosed",
+    )),
+    ("MidiInputTests", (
+        "testNotesArriveInOrderWithTheirOwnTime",
+        "testPulledSourceIsLostAndTheNextOneIsNew",
+        "testRefusedSourceIsLostAndARefusingSystemIsAnError",
+        "testBackgroundClosesAndReturnConnectsAgain",
+        "testListeningWhileHiddenWaitsForTheReturn",
+        "testClockComesFourTimesASecondAtMostAndHidesNoNote",
+        "testCancelEndsEverything",
+        "testWhichSourcesAreKeyboards",
+        "testRealSystemOpensClosesAndOpensAgain",
+        "testOnlyKeyMessagesAreKept",
     )),
 )
 EXPECTED_TESTS = tuple(f"RunnerTests/{owner}/{test}" for owner, tests in _TESTS_BY_CLASS for test in tests)

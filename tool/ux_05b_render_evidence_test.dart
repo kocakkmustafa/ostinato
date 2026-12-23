@@ -25,14 +25,13 @@ import 'package:ostinato/app/content.dart';
 import 'package:ostinato/app/cue_text.dart';
 import 'package:ostinato/app/curriculum/v1_lesson.dart';
 import 'package:ostinato/app/design/app_scope.dart';
-import 'package:ostinato/app/onboarding_store.dart';
+import 'package:ostinato/app/screens/library_screen.dart';
 import 'package:ostinato/app/practice/loop/practice_judge.dart';
 import 'package:ostinato/app/practice/loop/practice_outcome.dart';
 import 'package:ostinato/app/practice/loop/practice_progress_store.dart';
 import 'package:ostinato/app/practice/loop/practice_session_controller.dart';
 import 'package:ostinato/app/practice/loop/v1_course_catalog.dart';
 import 'package:ostinato/app/stage/stage_home_screen.dart';
-import 'package:ostinato/main.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 import '../test/support/localized_widget_ready.dart';
@@ -320,13 +319,8 @@ void main() {
                   Expanded(child: child!),
                 ],
               ),
-              home: OstinatoHome(
-                repo: repo,
-                cueText: cue,
-                store: InMemoryOnboardingStore(),
-                alreadyOnboarded: true,
-                stageHomeOpen: false,
-              ),
+              // O2-072: the old root is a page of its own now.
+              home: LibraryScreen(repo: repo, cueText: cue),
             ),
           ),
         ),

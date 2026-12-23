@@ -6,6 +6,8 @@ import 'package:ostinato/app/practice/loop/v1_lesson_reader_screen.dart';
 import 'package:ostinato/app/practice/loop/v1_practice_list_screen.dart';
 import 'package:ostinato/app/screens/library_screen.dart';
 import 'package:ostinato/app/screens/onboarding_screen.dart';
+import 'package:ostinato/app/stage/stage_home_screen.dart';
+import 'package:ostinato/app/stage/stage_intro_screen.dart';
 import 'package:ostinato/main.dart' as production;
 
 /// O2-100 (YENİ-34): the first user journey through the production `main()`:
@@ -57,20 +59,42 @@ void main({Future<void> Function() boot = production.main}) {
     }
 
     final welcome = find.byType(OnboardingScreen);
+    final changed = find.byType(StageIntroScreen);
+    final stage = find.byType(StageHomeScreen);
     final library = find.byType(LibraryScreen);
     await boot();
     await _until(
       tester,
-      () => _shows(welcome) || _shows(library),
-      'main() must reach the welcome page or the library',
+      () => _shows(welcome) || _shows(changed) || _shows(stage),
+      'main() must reach the welcome page or the stage',
     );
     if (_shows(welcome)) {
       await tap(
         find.byKey(const Key('onboarding-primary')),
         'the welcome button can be tapped',
       );
-      await _until(tester, () => _shows(library), 'welcome opens the library');
+      final skip = find.byKey(const Key('fm-skip'));
+      await _until(tester, () => _shows(skip), 'the first minutes follow once');
+      await tap(skip, 'the first minutes can be skipped');
+    } else if (_shows(changed)) {
+      await tap(
+        find.byKey(const Key('stage-intro-done')),
+        '"Home has changed" can be closed',
+      );
     }
+    await _until(tester, () => _shows(stage), 'the stage opens');
+
+    // The library is one of the stage's ways: "Another practice", then "Open
+    // the library".
+    await tap(
+      find.byKey(const Key('stage-handle-other')),
+      '"Another practice" can be tapped',
+    );
+    await tap(
+      find.byKey(const Key('stage-library-entry')),
+      '"Open the library" can be tapped',
+    );
+    await _until(tester, () => _shows(library), 'the library opens');
 
     await tap(
       find.byKey(const Key('guitar-card-measured')),

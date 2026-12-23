@@ -355,7 +355,7 @@ void main() {
       screen(
         'ilk-uc-dakika',
         (t) async => FirstThreeMinutesScreen(
-          onOpenLibrary: () {},
+          onDone: () {},
           portBuilder: (_) => null,
           nowUs: () => 0,
         ),

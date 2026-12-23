@@ -64,17 +64,9 @@ Kimlikler Core kodundan türetildi. Mağaza panelindeki varlıkları, durumları
 - **Hesap silme mağaza aboneliğini iptal etmez.** Silme iletişim kutusu ve review notu bunu söyler.
 - **Bilinmeyen sonuç erişim vermez:** zaman aşımı, ağ hatası veya doğrulanamayan yanıtta erişim kapalı kalır ve "üyelik doğrulanamadı" gösterilir.
 
-## 4. EN App Review notes (draft; replaces the "sales disabled" paragraph in RELEASE-REVIEW.md)
+## 4. EN App Review notes
 
-> Ostinato offers optional auto-renewable subscriptions: "Ostinato" (this app only; USD 11.99 per month or 69.99 per year) and "Motion+" (all five Motion apps by Yula Lab; USD 19.99 per month or 129.99 per year). Level 1 of the guitar course (48 lessons and a level test) and level 1 of the ear training course (33 lessons and a level test) are free without an account. Later levels need a subscription. Lesson titles and progress records always stay visible. To see the paywall, open the guitar course, open "Module 5" under "Level 2" and tap "One-minute changes: the method", or open the ear training course, open "Module 5" under "Level 2" and tap "Steps in the major scale". Both lessons are marked "Membership"; the module may still show as locked, but the tap opens the membership page.
->
-> To view the subscription options, open Settings > Account, sign in, and tap "Membership options". Prices and periods come from the App Store. The auto-renewal terms, Terms of Use (https://yulalab.com/terms) and Privacy Policy (https://yulalab.com/privacy/motion) are shown on the same screen. "Restore purchases" is available on that screen. Cancellation is done in the App Store subscription settings, which the app opens from "Manage subscription". Purchases are verified on our server before access is granted. Deleting the Motion account does not cancel a store subscription; the deletion dialog says so.
->
-> Accounts require age 13 or older. The age screen asks only month and year, with no preselected value. Where the App Store shares an age range (Declared Age Range), it can only tighten this check: an under-13 range blocks sign-up, and a declared age above the shared range must be corrected. If the user is under 13, account sign-up is blocked on that device. Users under their country's digital-consent age get a restricted account until a parent or guardian approves by email; a restricted account can still see the subscription offers, and purchases by users under 18 are subject to the App Store's family controls (Ask to Buy); account features stay limited until approval, and users under 13 cannot purchase. On-device practice remains available without an account.
->
-> Live camera posture practice and scoring are disabled in this release, also for subscribers.
->
-> Demo account: [entered privately in App Store Connect; not stored in the repository].
+Tek yer: [RELEASE-REVIEW.md](RELEASE-REVIEW.md), "EN reviewer notes: App Review note for 2.0". Burada duran eski metin (Motion+ satışı, sabit fiyatlar, yalnız girişle açılan üyelik sayfası) bugünkü uygulamaya uymuyordu ve 2026-12-23'te kaldırıldı.
 
 ## 5. Sandbox kabul planı
 
@@ -97,7 +89,7 @@ Kimlikler Core kodundan türetildi. Mağaza panelindeki varlıkları, durumları
 
 | # | Senaryo | Beklenen |
 |---|---|---|
-| S1 | Oturumsuz kullanıcı ücretli içeriğe dokunur | Hesap sayfası açılır; satın alma oturumsuz başlamaz |
+| S1 | Oturumsuz kullanıcı ücretli içeriğe dokunur | Üyelik sayfası açılır; giriş "Choose" ya da "Restore purchases" seçilince istenir, satın alma oturumsuz başlamaz |
 | S2 | A hesabı Ostinato aylık satın alır | Sunucu doğrular → `active=true`; ücretli içerik açılır; hesap sayfası "bu app'te üyelik aktif" |
 | S3 | A hesabı Ostinato yıllık'a yükseltir | Mağaza grubu yükseltmeyi yönetir; tek aktif hak kaydı |
 | S4 | B hesabı Motion+ aylık satın alır | Ostinato açılır; diğer bir Motion app'te `anyActive`/Motion+ görünür (aile çapraz kontrolü) |
@@ -121,7 +113,7 @@ Kimlikler Core kodundan türetildi. Mağaza panelindeki varlıkları, durumları
 ### 5.3 Açık kararlar ve girdiler
 
 - **ASC/Play'de SKU, fiyat ve 14 günlük deneme teklifinin gerçekten var olduğu** konsol erişimi gerektirir; kullanıcı girdisidir. `consoleExistenceVerified: false`.
-- **Reşit olmayanların satın alması (OST-K1, kurucu kararı 2026-10-25):** 13–17 yaş hesapların satın alması mağaza aile kontrollerine (Ask to Buy, Play ebeveyn onayı) bırakılır. Core R4 (`0d29d1b`, CORE-12) bunu app başına parametreyle verir; Ostinato `lib/app/ostinato_release_policy.dart` `ostinatoTeenPurchasePolicy = storeFamilyControls` seçer ve hesap sayfası, ücretli ders kapısı ve kamera kapısı bu değeri Core'a geçirir (`test/teen_purchase_policy_test.dart`). Hesap özellikleri veli onayına kadar kapalı kalır, 13 yaş altı satın alamaz; Ostinato Core davranışını aşan yol açmaz. Onaylanmayan genç hesabı Core'da 30 gün sonra silinir; mağaza aboneliği bununla iptal olmaz ve yeni/onaylı hesapta geri yüklenir (Core R4 kırıcı/dikkat 4).
+- **Reşit olmayanların satın alması (OST-K1, kurucu kararı 2026-10-25):** 13–17 yaş hesapların satın alması mağaza aile kontrollerine (Ask to Buy, Play ebeveyn onayı) bırakılır. Core R4 (`0d29d1b`, CORE-12) bunu app başına parametreyle verir; Ostinato `lib/app/ostinato_release_policy.dart` `ostinatoTeenPurchasePolicy = storeFamilyControls` seçer ve hesap sayfası, ücretli ders kapısı ve kamera kapısı bu değeri Core'a geçirir (`test/teen_purchase_policy_test.dart`). Hesap özellikleri veli onayına kadar kapalı kalır, 13 yaş altı satın alamaz; Ostinato Core davranışını aşan yol açmaz. Düzeltme 2026-12-23: onay bekleyen genç hesabı kapalı kalır; Core main'de onu kendiliğinden silen çalışan bir kural yoktur (O2-054, Core `docs/compliance/YAS-VELI-VE-SAKLAMA.md`). Hesap silinirse mağaza aboneliği bununla iptal olmaz. Silinmiş hesabın aboneliğinin yeni hesaba geçişi sürüme bağlıdır: **2.0'dan itibaren** yalnız kullanıcı "Restore purchases" düğmesine basınca (O2-052, `lib/app/membership_purchase_hub.dart` `_answersRestore`); **1.0.3 ve öncesi** eski davranışını korur: mağazanın kendiliğinden ilettiği işlem de geçişi başlatabilir. Koddan okundu, canlı sunucuda denenmedi.
 - **Paywall A sayıları (OST-K2, kurucu kararı 2026-10-25):** gitar 12/60, piyano 8/25, vokal 8/22, ukulele 8/24, bas 8/24 — Core `isLessonUnlocked(..., freeLessonLimit:)` override ile birebir; Core formülüne (gitar 20, piyano 9) geçilmez.
 - **Storefront ülkesi:** kapandı. Core `30a2cb2`'den (R1 ve sonrası) beri hesap sayfası `countryCode` verilmeyince kayıt/yaş onayında mağaza ülkesini okur (3 sn sınır; hata → cihaz bölgesi; bölge yoksa 16 eşiği). Ostinato ek kablolama yapmaz.
 - Sandbox tester (Apple), lisans test kullanıcıları (Play), function secret'ları ve internal testing upload onayı kullanıcıdan gelir.

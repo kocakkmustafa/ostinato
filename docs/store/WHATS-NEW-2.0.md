@@ -178,7 +178,7 @@ Counts below are file counts under `content/v1/<course>/`, test files (`*-test.j
 - Large-text layout, keyboard navigation, reduce-motion, contrast work: the inventory lists accessibility as covered by widget tests only, and absence in 1.0.2 was not proven.
 - Clearer error and account messages: no single string pair was proven absent in 1.0.2.
 - Per-note marking, ear drills, clapping, level tests, tuner, setup wizard, streak and weekly goal, left-handed and colour-blind display: already in the live 1.0.2 text.
-- Everything closed by a flag (camera, stage home, first three minutes, ghost screen, listen-try-fix-repeat, voice and piano, sync, crash reporting, parental consent). No "coming soon".
+- Everything closed by a flag (camera, listen-try-fix-repeat, voice and piano, sync, crash reporting, parental consent). No "coming soon".
 
 ## Claims in the two descriptions: evidence on main
 
@@ -190,7 +190,7 @@ These are the descriptions' claims, not news. Rows are those of Table B in `docs
 | 2 | "Couldn't hear" is its own result | `assets/l10n/en.json`: "Accuracy counts only the notes I could decide; \"couldn't hear\" is reported apart." |
 | 3 | Checkpoint per module; unmeasurable lessons end in a self-check labelled self-reported | `assets/l10n/en.json`: "This checkpoint opens the next module.", "Progress is marked as self-reported." |
 | 4 | Tempo ladder and "Wait for me" | `assets/l10n/en.json`: "The tempo ladder", "Wait for me: On" |
-| 5 | Streak and weekly goal count measured practice; results are saved on this phone and not synced between devices | Row "Weekly goal and weekly streak (local)" (open); `PRIVACY-DECLARATIONS-2.0.md` table 1 rows 9 and 10; flag `ostinatoProgressSyncAvailable` false. The declarations do not verify OS backup, so the text does not say results never leave the phone. |
+| 5 | The weekly goal counts the days of practice, the streak the weeks that reach it; results are saved on this phone and not synced between devices | Row "Weekly goal and weekly streak (local)" (open); `PRIVACY-DECLARATIONS-2.0.md` table 1 rows 9 and 10; flag `ostinatoProgressSyncAvailable` false. The declarations do not verify OS backup, so the text does not say results never leave the phone. |
 | 6 | Totals and per-course lesson and test counts | `python3 tool/count_lessons.py` (guitar 268 + 5, ear 69 + 2, total 337 + 7 at this main); gate `tools/validate_store_listing_counts.py` |
 | 7 | Level tests go part by part | Row "Level tests (part by part)" (open); `assets/l10n/en.json` "retake only that part" |
 | 8 | Ear drills on intervals, chords, scales, rhythm, melody; clapping lessons | Row "Ear course" (open); `ostinatoEarTrainingOpen` true; clapping measurement on a phone is "device" in the inventory: not verified on a device |

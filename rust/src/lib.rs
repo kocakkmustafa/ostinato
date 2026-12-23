@@ -30,6 +30,9 @@ pub mod drill;
 // OST-068 R6 (O2-140): v1 ders dosyasını okuma: Dart'a AÇILMAZ.
 pub mod lesson;
 
+// OST-068 R6 (O2-142): katalog, açılma durumu, bölüm bölüm sınav: Dart'a AÇILMAZ.
+pub mod level;
+
 // OST-067 R5 (O2-138): örnek ses üretimi: Dart'a AÇILMAZ.
 pub mod sound;
 
