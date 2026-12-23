@@ -2468,6 +2468,46 @@ final class PracticeDuplexSessionTests: XCTestCase {
     XCTAssertEqual(hardware.cues.count, 1)
   }
 
+  func testShortStallOfTheMainThreadKeepsEveryBuffer() {
+    let backlog = CaptureBacklog()
+    for buffer in 1...10 { XCTAssertTrue(backlog.take(), "buffer \(buffer) of a one second stall") }
+  }
+
+  func testWaitingBuffersStayBoundedAndAreFreedOneByOne() {
+    let backlog = CaptureBacklog()
+    var kept = 0
+    while kept <= 64, backlog.take() { kept += 1 }
+    XCTAssertEqual(kept, CaptureBacklog.limit)
+    XCTAssertLessThanOrEqual(CaptureBacklog.limit, 64)
+    backlog.give()
+    XCTAssertTrue(backlog.take())
+    XCTAssertFalse(backlog.take())
+  }
+
+  func testRemovedDeviceStillEndsADuplexCapture() {
+    let hardware = FakeDuplexHardware()
+    var reasons: [String] = []
+    let (coordinator, _) = running(hardware, mode: "playAndRecord") { event in
+      if let map = event as? [String: Any], map["type"] as? String == "interrupted" {
+        reasons.append(map["reason"] as? String ?? "")
+      }
+    }
+    onMain {
+      NotificationCenter.default.post(name: AVAudioSession.routeChangeNotification,
+        object: nil, userInfo: [AVAudioSessionRouteChangeReasonKey:
+          AVAudioSession.RouteChangeReason.oldDeviceUnavailable.rawValue])
+    }
+    let closed = expectation(description: "capture closed")
+    func poll() {
+      if coordinator.closeState()["phase"] as? String == "clear" { closed.fulfill() }
+      else { DispatchQueue.main.asyncAfter(deadline: .now() + 0.01, execute: poll) }
+    }
+    onMain(poll)
+    wait(for: [closed], timeout: 2)
+    XCTAssertEqual(reasons, ["input_changed"])
+    XCTAssertEqual(hardware.stopCalls, 1)
+  }
+
   func testDuplexOnRecordOnlyHardwareFailsClosed() {
     let coordinator = AudioCaptureCoordinator(hardware: FakeCaptureHardware(), deadline: 1,
                                               canCapture: { true })
