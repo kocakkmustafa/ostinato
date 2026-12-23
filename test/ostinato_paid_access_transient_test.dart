@@ -73,6 +73,13 @@ class _Rig {
   }
 
   Future<bool> access() => ostinatoHasPaidAccess(account, salesAvailable: true);
+
+  /// O2-059: neither yes nor no; nothing paid opens.
+  Future<void> expectNotChecked({String? reason}) => expectLater(
+    access(),
+    throwsA(isA<MembershipNotChecked>()),
+    reason: reason,
+  );
 }
 
 class _Time {
@@ -95,10 +102,10 @@ void main() {
     expect(rig.calls, 2, reason: 'the server was asked again and said 429');
   });
 
-  test('429 with no earlier confirmed answer is false', () async {
+  test('429 with no earlier confirmed answer: could not be checked', () async {
     final rig = await _Rig.make();
     rig.status = 429;
-    expect(await rig.access(), isFalse);
+    await rig.expectNotChecked();
   });
 
   test('a real "not active" is false and forgets the member', () async {
@@ -111,7 +118,7 @@ void main() {
     rig
       ..status = 429
       ..body = {};
-    expect(await rig.access(), isFalse);
+    await rig.expectNotChecked();
   });
 
   test('another user never inherits; sign-out clears', () async {
@@ -120,44 +127,52 @@ void main() {
     await rig.client.auth.setInitialSession(_session(_b));
     rig.time.advance(const Duration(minutes: 11));
     rig.status = 429;
-    expect(await rig.access(), isFalse);
+    await rig.expectNotChecked();
     await rig.client.auth.setInitialSession(_session(_a));
     await rig.cache.clear(); // what core does on sign-out
-    expect(await rig.access(), isFalse);
+    await rig.expectNotChecked();
   });
 
-  test('after the grace period a transient failure is false', () async {
-    final rig = await _Rig.make();
-    expect(await rig.access(), isTrue);
-    rig.status = 503;
-    rig.time.advance(motionMembershipOfflineGrace - const Duration(minutes: 1));
-    expect(await rig.access(), isTrue);
-    rig.time.advance(const Duration(minutes: 2));
-    expect(await rig.access(), isFalse);
-  });
+  test(
+    'after the grace period a transient failure: could not be checked',
+    () async {
+      final rig = await _Rig.make();
+      expect(await rig.access(), isTrue);
+      rig.status = 503;
+      rig.time.advance(
+        motionMembershipOfflineGrace - const Duration(minutes: 1),
+      );
+      expect(await rig.access(), isTrue);
+      rig.time.advance(const Duration(minutes: 2));
+      await rig.expectNotChecked();
+    },
+  );
 
-  test('a definite 401/403 is false even for a known member', () async {
+  test('a definite 401/403 never opens, even for a known member', () async {
     for (final status in [401, 403]) {
       final rig = await _Rig.make();
       expect(await rig.access(), isTrue);
       rig.time.advance(const Duration(minutes: 11));
       rig.status = status;
-      expect(await rig.access(), isFalse, reason: 'HTTP $status');
+      await rig.expectNotChecked(reason: 'HTTP $status');
     }
   });
 
-  test('a device clock moved back before the kept answer is false', () async {
-    final rig = await _Rig.make();
-    expect(await rig.access(), isTrue);
-    // One minute back, far inside the 7-day grace: only the "kept answer is
-    // from the future of this clock" bound can refuse here, not the age bound.
-    rig.time.rewind(const Duration(minutes: 1));
-    rig
-      ..status = 429
-      ..body = {'error': 'rate_limited'};
-    expect(await rig.access(), isFalse);
-    expect(rig.calls, 2, reason: 'the server was asked again and said 429');
-  });
+  test(
+    'a device clock moved back before the kept answer: not checked',
+    () async {
+      final rig = await _Rig.make();
+      expect(await rig.access(), isTrue);
+      // One minute back, far inside the 7-day grace: only the "kept answer is
+      // from the future of this clock" bound can refuse here, not the age bound.
+      rig.time.rewind(const Duration(minutes: 1));
+      rig
+        ..status = 429
+        ..body = {'error': 'rate_limited'};
+      await rig.expectNotChecked();
+      expect(rig.calls, 2, reason: 'the server was asked again and said 429');
+    },
+  );
 
   group('other outages keep a confirmed member', () {
     final outages = <String, void Function(_Rig)>{

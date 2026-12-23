@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:motion_account/motion_account.dart';
 import 'package:motion_entitlements/motion_entitlements.dart';
+import 'package:supabase_flutter/supabase_flutter.dart' show FunctionException;
 
 /// What the app root's purchase listener decided about one store update.
 /// [verified] is non-null only for a purchase or restore the server accepted;
@@ -14,6 +15,9 @@ class MembershipPurchaseOutcome {
     this.failed,
     this.conflict = false,
     this.restoreRequired = false,
+    this.ageRequired = false,
+    this.ended = false,
+    this.unasked = false,
   });
 
   final StorePurchaseUpdate update;
@@ -28,6 +32,68 @@ class MembershipPurchaseOutcome {
   /// person presses "Restore purchases". The store event stays
   /// unacknowledged; no access.
   final bool restoreRequired;
+
+  /// O2-059: the account has no stated age yet. The purchase is kept and sent
+  /// again after the age is stated; no access until then.
+  final bool ageRequired;
+
+  /// O2-059: the server gave its last word and this phone sees no right in it:
+  /// the purchase is over (expired, refunded, canceled while it waited), or the
+  /// phone's clock is behind. It opens nothing by itself; the page asks the
+  /// server what the account has now.
+  final bool ended;
+
+  /// The hub asked the store by itself ([MembershipPurchaseHub.catchUp]);
+  /// nobody waits for this answer.
+  final bool unasked;
+}
+
+/// Keeps what the server answered for one purchase: the coordinator gives null
+/// both for "it is over" and for "not verified".
+class _Answer implements ServerAdapter {
+  _Answer(this._server);
+
+  /// Longer than any sound answer. The purchase is kept and sent again.
+  static const _limit = Duration(seconds: 30);
+
+  final ServerAdapter _server;
+  EntitlementStatus? status;
+
+  @override
+  Future<EntitlementStatus?> verify(StorePurchaseEvidence evidence) async =>
+      status = await _server.verify(evidence).timeout(_limit);
+}
+
+/// The store as the coordinator sees it. It asks to finish a purchase only
+/// after the server's last word, so [asked] says that the server settled it.
+class _Finish implements PurchaseAdapter {
+  _Finish(this._store);
+
+  /// A store plugin may never answer; nothing may wait for it for ever.
+  static const _limit = Duration(seconds: 30);
+
+  final PurchaseAdapter _store;
+  bool asked = false;
+
+  @override
+  Stream<StorePurchaseUpdate> get updates => _store.updates;
+
+  @override
+  Future<List<StoreProductRef>> fetchProducts(List<String> productIds) =>
+      _store.fetchProducts(productIds);
+
+  @override
+  Future<void> startPurchase(StoreProductRef offer) =>
+      _store.startPurchase(offer);
+
+  @override
+  Future<void> restore() => _store.restore();
+
+  @override
+  Future<void> complete(StorePurchaseUpdate update) {
+    asked = true;
+    return _store.complete(update).timeout(_limit);
+  }
 }
 
 /// OST-119 (b): the one purchase listener of the app, owned by the account
@@ -40,27 +106,71 @@ class MembershipPurchaseHub {
     required this.account,
     required this.store,
     required ServerAdapter server,
+    this.purchaseCheck,
+    this.asksStoreForUnfinished = false,
+    this.onOpened,
     DateTime Function()? now,
-  }) : _coordinator = PurchaseCoordinator(
-         appId: account.app.name,
-         // The signed-in account right now. A token refresh changes the
-         // Session object, never the user, so compare ids only.
-         currentUserId: () => account.currentUser?.id ?? '',
-         store: store,
-         server: server,
-         cache: InMemoryEntitlementCache(),
-         now: now ?? DateTime.now,
-       ),
+  }) : _server = server,
        _now = now ?? DateTime.now;
 
   /// How long after [restore] ended a restored purchase still answers it: the
   /// stores hand the events over a moment after the call returns.
   static const restoreAnswerWindow = Duration(minutes: 2);
 
+  /// [catchUp] on a return to the app asks the store at most this often.
+  static const catchUpPause = Duration(minutes: 5);
+
   final MotionAccountClient account;
   final PurchaseAdapter store;
-  final PurchaseCoordinator _coordinator;
+
+  /// Asked before a payment (O2-046). Null only in tests: every account may
+  /// buy then, and the server still decides after the payment.
+  final NewPurchaseCheck? purchaseCheck;
+
+  /// Google Play hands a purchase that finished while the app was closed over
+  /// only when asked, and pays one that nobody acknowledged back after three
+  /// days. The App Store hands it over by itself, so there it stays false.
+  final bool asksStoreForUnfinished;
+
+  final ServerAdapter _server;
+  final EntitlementCache _cache = InMemoryEntitlementCache();
   final DateTime Function() _now;
+
+  /// Purchases the server has not settled, per account ('' = signed out),
+  /// newest event of each purchase, from the moment the store hands one over.
+  /// The store still holds them as unfinished, so after a restart they come
+  /// from there.
+  final Map<String, Map<String, StorePurchaseUpdate>> _kept = {};
+
+  /// The kept ones that wait for a stated age.
+  final Map<String, Set<String>> _waitForAge = {};
+
+  /// Accounts with a purchase that waits for approval in the store.
+  final Set<String> _pendingFor = {};
+
+  /// Those the store named since it was asked last.
+  final Set<String> _namedWaiting = {};
+
+  /// Settled by the server, but the store did not take the "finished": told
+  /// again by [catchUp]. Nothing is open for the person.
+  final Map<String, Map<String, StorePurchaseUpdate>> _unfinished = {};
+
+  /// Purchases that belong to another account, with the accounts that heard
+  /// it: sent once more when the next account signs in.
+  final Map<String, ({StorePurchaseUpdate update, Set<String> heard})>
+  _elsewhere = {};
+
+  /// Checks that are running now, by account and purchase.
+  final Map<(String, String), Future<void>> _running = {};
+
+  ({String? userId, Future<void> done})? _sending;
+  int _personWaits = 0;
+  bool _askingStore = false;
+  bool _askStoreAgain = false;
+  final Map<String, DateTime> _storeAskedAt = {};
+
+  /// A purchase opened a membership, page open or not (O2-059).
+  final void Function()? onOpened;
 
   /// The account that pressed "Restore purchases" and until when a restored
   /// purchase answers it; no end while the store call is running.
@@ -82,6 +192,164 @@ class MembershipPurchaseHub {
   bool get restoreRequired =>
       _restoreRequiredFor != null &&
       _restoreRequiredFor == account.currentUser?.id;
+
+  /// A purchase of the signed-in account waits for a stated age.
+  bool get ageRequired =>
+      _waitForAge[account.currentUser?.id]?.isNotEmpty ?? false;
+
+  /// A purchase of the signed-in account waits for approval in the store (a
+  /// parent, or a slow way to pay).
+  bool get purchasePending => _pendingFor.contains(account.currentUser?.id);
+
+  /// The signed-in account paid for something the server has not settled, a
+  /// check that is running included: no second payment may start.
+  bool get hasUnsettled => _kept[account.currentUser?.id]?.isNotEmpty ?? false;
+
+  /// Asked right before the payment. Nothing is bought on any answer but
+  /// `allowed`.
+  Future<NewPurchasePermission> mayPurchase() async {
+    try {
+      return await purchaseCheck?.newPurchasePermission() ??
+          NewPurchasePermission.allowed;
+    } on Object {
+      return NewPurchasePermission.unknown;
+    }
+  }
+
+  /// Sends the unsettled purchases of the signed-in account (and those that
+  /// arrived while nobody was signed in) again, and waits for checks that are
+  /// running. Never a payment: the store has already taken it. A call joins
+  /// the one that is running, unless something changed since ([again]: the age
+  /// was stated). [person]: somebody waits for the answer.
+  Future<void> sendKept({bool again = false, bool person = false}) async {
+    if (person) _personWaits++;
+    try {
+      final userId = account.currentUser?.id;
+      final before = _sending;
+      if (before != null && !again && before.userId == userId) {
+        return await before.done;
+      }
+      final run = (userId: userId, done: _sendAfter(before?.done));
+      _sending = run;
+      await run.done;
+      if (identical(_sending, run)) _sending = null;
+    } finally {
+      if (person) _personWaits--;
+    }
+  }
+
+  Future<void> _sendAfter(Future<void>? before) async {
+    if (before != null) await before;
+    await _sendKept();
+  }
+
+  Future<void> _sendKept() async {
+    final userId = account.currentUser?.id;
+    if (userId == null) return;
+    final guests = _kept.remove('');
+    if (guests != null) (_kept[userId] ??= {}).addAll(guests);
+    for (final key in [...?_kept[userId]?.keys]) {
+      if (_disposed || account.currentUser?.id != userId) return;
+      final running = _running[(userId, key)];
+      if (running != null) {
+        await running;
+        // Its answer is new; only a missing age may be stated by now.
+        if (!(_waitForAge[userId]?.contains(key) ?? false)) continue;
+        if (_disposed || account.currentUser?.id != userId) return;
+      }
+      if (_kept[userId]?[key] case final update?) await _handle(update);
+    }
+  }
+
+  /// Tells the store again what it did not take, and offers a purchase of
+  /// another account to the account that signed in since.
+  Future<void> _sendRest() async {
+    final userId = account.currentUser?.id;
+    if (userId == null) return;
+    bool here() => !_disposed && account.currentUser?.id == userId;
+    for (final key in [...?_unfinished[userId]?.keys]) {
+      if (!here()) return;
+      if (_unfinished[userId]?.remove(key) case final update?) {
+        await _handle(update);
+      }
+    }
+    for (final other in [..._elsewhere.values]) {
+      if (!here()) return;
+      if (other.heard.add(userId)) await _handle(other.update);
+    }
+  }
+
+  /// At launch, after a sign-in ([force]) and on every return to the app:
+  /// sends the kept purchases again and, where the store has to be asked
+  /// ([asksStoreForUnfinished]), asks it for a purchase that was approved while
+  /// the app was closed. This is not "Restore purchases": nothing moves from
+  /// a deleted account by it.
+  Future<void> catchUp({bool force = false}) async {
+    if (_disposed) return;
+    await sendKept();
+    await _sendRest();
+    if (!asksStoreForUnfinished || _disposed) return;
+    if (_askingStore) {
+      // Another account may have signed in since: ask once more after it.
+      _askStoreAgain |= force;
+      return;
+    }
+    _askingStore = true;
+    try {
+      var forced = force;
+      do {
+        _askStoreAgain = false;
+        await _askStore(force: forced);
+        forced = true;
+      } while (_askStoreAgain && !_disposed);
+    } finally {
+      _askingStore = false;
+    }
+  }
+
+  Future<void> _askStore({required bool force}) async {
+    final userId = account.currentUser?.id;
+    if (userId == null) return;
+    final waits = _pendingFor.contains(userId);
+    if (!force && !waits) {
+      final last = _storeAskedAt[userId];
+      if (last != null && _now().difference(last) < catchUpPause) return;
+      // A remembered member most likely has nothing unfinished. The answer may
+      // be days old, so the launch and a sign-in ask all the same.
+      try {
+        if ((await account.cachedMembershipStatus())?.active ?? false) return;
+      } on Object {
+        // Not readable: ask.
+      }
+      if (_disposed || account.currentUser?.id != userId) return;
+    }
+    _storeAskedAt[userId] = _now();
+    _namedWaiting.remove(userId);
+    try {
+      await store.restore().timeout(_Finish._limit);
+    } on Object {
+      // The store is not there now: the next return to the app asks again.
+      _storeAskedAt.remove(userId);
+      return;
+    }
+    // Its events are on their way when the call returns: let them pass (a late
+    // one only sets the mark again). The store names a purchase that still
+    // waits; one that was refused is simply gone.
+    for (var turn = 0; turn < 10; turn++) {
+      await null;
+    }
+    if (waits &&
+        !_namedWaiting.contains(userId) &&
+        _pendingFor.remove(userId)) {
+      if (account.currentUser?.id != userId) return;
+      // An open page looks at [purchasePending] again.
+      _emit(
+        const MembershipPurchaseOutcome(
+          StorePurchaseUpdate(kind: StorePurchaseKind.pending, localHandle: ''),
+        ),
+      );
+    }
+  }
 
   /// Starts the single store listener. Calling it again does nothing.
   void start() {
@@ -125,41 +393,177 @@ class MembershipPurchaseHub {
     return until == null || !_now().isAfter(until);
   }
 
+  /// The same purchase comes again with another local handle.
+  static String _keyOf(StorePurchaseUpdate update) =>
+      update.evidence?.transactionId ??
+      update.evidence?.verificationData ??
+      update.localHandle;
+
+  /// Nothing more to ask the server about this purchase.
+  void _forget(String owner, String key) {
+    _kept[owner]?.remove(key);
+    _waitForAge[owner]?.remove(key);
+  }
+
+  /// The server gave a last word on this purchase.
+  void _settled(String owner, StorePurchaseUpdate update) {
+    _forget(owner, _keyOf(update));
+    _elsewhere.remove(_keyOf(update));
+    if (_restoreRequiredFor == owner) _restoreRequiredFor = null;
+  }
+
+  /// The server looked and said no; sending the same proof again changes
+  /// nothing. Everything else (no connection, a server fault, a session that
+  /// is renewed) is not an answer.
+  static bool _isRefusal(Object error) =>
+      error is FunctionException &&
+      const {400, 403, 404, 422}.contains(error.status);
+
   Future<void> _handle(StorePurchaseUpdate update) async {
+    final userId = account.currentUser?.id;
+    final owner = userId ?? '';
     if (update.kind != StorePurchaseKind.purchased &&
         update.kind != StorePurchaseKind.restored) {
+      if (update.kind == StorePurchaseKind.pending && userId != null) {
+        _pendingFor.add(userId);
+        _namedWaiting.add(userId);
+      }
       _emit(MembershipPurchaseOutcome(update));
       return;
     }
-    final userId = account.currentUser?.id;
+    // One check at a time for one purchase, so a late answer never stands
+    // against a newer one.
+    final key = _keyOf(update);
+    final before = _running[(owner, key)];
+    final check = before == null
+        ? _check(update, userId, owner, key)
+        : before.then((_) => _check(update, userId, owner, key));
+    _running[(owner, key)] = check;
+    await check;
+    if (identical(_running[(owner, key)], check)) {
+      _running.remove((owner, key));
+    }
+  }
+
+  Future<void> _check(
+    StorePurchaseUpdate update,
+    String? userId,
+    String owner,
+    String key,
+  ) async {
+    // Counts as unsettled before anything is awaited: while the server thinks,
+    // the page must not start a second payment.
+    (_kept[owner] ??= {})[key] = update;
+    final asked = _answersRestore(update);
+    bool unasked() =>
+        asksStoreForUnfinished &&
+        update.kind == StorePurchaseKind.restored &&
+        !asked &&
+        _personWaits == 0;
+    // Another account's purchase is nothing to say to this one.
+    void say(MembershipPurchaseOutcome outcome) {
+      if (account.currentUser?.id == userId) _emit(outcome);
+    }
+
+    final answer = _Answer(_server);
+    final finish = _Finish(store);
+    final coordinator = PurchaseCoordinator(
+      appId: account.app.name,
+      // The signed-in account right now. A token refresh changes the
+      // Session object, never the user, so compare ids only.
+      currentUserId: () => account.currentUser?.id ?? '',
+      store: finish,
+      server: answer,
+      cache: _cache,
+      now: _now,
+    );
+    EntitlementStatus? result;
     try {
-      final result = await _coordinator.verifyAndComplete(
+      result = await coordinator.verifyAndComplete(
         update,
-        restoreRequested: _answersRestore(update),
+        restoreRequested: asked,
       );
-      // The server verified a purchase or restore: whatever the membership
-      // cache remembered is out of date, so the next read asks the server.
-      if (result != null) account.invalidateMembershipCache();
-      // Any answer, also "it has ended", settles the request.
-      if (_restoreRequiredFor == userId) _restoreRequiredFor = null;
-      _emit(MembershipPurchaseOutcome(update, verified: result));
     } on MotionPurchaseAccountConflict {
       // OST-189: the purchase belongs to another account. Not a generic
       // failure, never access; nothing is cached. The cache is still dropped
       // so a remembered answer cannot outlive the check.
       account.invalidateMembershipCache();
-      if (_restoreRequiredFor == userId) _restoreRequiredFor = null;
-      _emit(MembershipPurchaseOutcome(update, conflict: true));
+      final heard = _elsewhere[key]?.heard ?? <String>{};
+      _settled(owner, update);
+      _elsewhere[key] = (update: update, heard: heard..add(owner));
+      say(
+        MembershipPurchaseOutcome(update, conflict: true, unasked: unasked()),
+      );
+      return;
     } on MotionPurchaseRestoreRequired {
-      _restoreRequiredFor = userId;
       account.invalidateMembershipCache();
-      _emit(MembershipPurchaseOutcome(update, restoreRequired: true));
-    } catch (_) {
+      _settled(owner, update);
+      _restoreRequiredFor = userId;
+      say(
+        MembershipPurchaseOutcome(
+          update,
+          restoreRequired: true,
+          unasked: unasked(),
+        ),
+      );
+      return;
+    } on MotionPurchaseAgeRequired {
+      account.invalidateMembershipCache();
+      (_waitForAge[owner] ??= {}).add(key);
+      _pendingFor.remove(owner);
+      say(
+        MembershipPurchaseOutcome(
+          update,
+          ageRequired: true,
+          unasked: unasked(),
+        ),
+      );
+      return;
+    } on Object catch (error) {
       // The store may have charged and the server may have recorded it even
       // though the check failed here: a remembered "no" must not outlive that.
       account.invalidateMembershipCache();
-      _emit(MembershipPurchaseOutcome(update, failed: true));
+      if (!finish.asked) {
+        if (_isRefusal(error)) {
+          _forget(owner, key);
+        } else {
+          _waitForAge[owner]?.remove(key);
+        }
+        say(
+          MembershipPurchaseOutcome(update, failed: true, unasked: unasked()),
+        );
+        return;
+      }
+      // Settled by the server; only the store did not take it. A `StateError`
+      // is the adapter saying that it was taken before.
+      if (error is! StateError) (_unfinished[owner] ??= {})[key] = update;
     }
+    if (finish.asked) {
+      // Whatever the membership cache remembered is out of date.
+      account.invalidateMembershipCache();
+      _settled(owner, update);
+      // Only an open right is the one that waited; an older purchase or a
+      // renewal that is over is not.
+      if (answer.status?.state == PurchaseState.entitled) {
+        _pendingFor.remove(owner);
+      }
+    }
+    // No right on this phone although the server gave its last word: over, or
+    // the phone's clock runs behind the server's, or the store hung.
+    final ended = result == null && finish.asked;
+    if (!_disposed &&
+        (result != null ||
+            (ended && answer.status?.state == PurchaseState.entitled))) {
+      onOpened?.call();
+    }
+    say(
+      MembershipPurchaseOutcome(
+        update,
+        verified: result,
+        ended: ended,
+        unasked: unasked(),
+      ),
+    );
   }
 
   void _emit(MembershipPurchaseOutcome outcome) {
