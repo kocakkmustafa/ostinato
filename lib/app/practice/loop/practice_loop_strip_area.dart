@@ -136,7 +136,7 @@ class PracticeStripArea extends StatelessWidget {
               return Wrap(
                 alignment: WrapAlignment.spaceBetween,
                 crossAxisAlignment: WrapCrossAlignment.center,
-                spacing: 8,
+                spacing: OstinatoSpace.sm,
                 children: [
                   if (c.plan != null &&
                       c.timeline != null &&
@@ -219,12 +219,15 @@ class PracticeStripArea extends StatelessWidget {
             // sey olarak okumaz (gorsel olarak da bos). Basamak durumu ayri
             // etiketli Hayalet kontrolunden okunur.
             const ExcludeSemantics(
-              child: SizedBox(key: Key('ghost-step-line-hidden'), height: 190),
+              child: SizedBox(
+                key: Key('ghost-step-line-hidden'),
+                height: OstinatoSize.scoreStrip,
+              ),
             )
           else if (!guides.contains(Guide.notation) && !previewing)
             Container(
               key: const Key('ghost-line-hidden'),
-              height: 190,
+              height: OstinatoSize.scoreStrip,
               alignment: Alignment.center,
               padding: const EdgeInsets.all(OstinatoSpace.lg),
               child: Text(
@@ -238,7 +241,7 @@ class PracticeStripArea extends StatelessWidget {
             )
           else
             SizedBox(
-              height: 190,
+              height: OstinatoSize.scoreStrip,
               child: ClipRRect(
                 borderRadius: BorderRadius.circular(OstinatoRadius.md),
                 child: PracticeTabStrip(

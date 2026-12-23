@@ -195,7 +195,7 @@ class _SetupCheckScreenRouteState extends State<SetupCheckScreenRoute> {
             OstinatoSpace.xlMinus,
             OstinatoSpace.mdPlus,
             OstinatoSpace.xlMinus,
-            30,
+            OstinatoSpace.xlPlus,
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -380,9 +380,9 @@ class _StepBar extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
               Container(
-                height: 3,
+                height: OstinatoSize.bar,
                 decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(3),
+                  borderRadius: BorderRadius.circular(OstinatoRadius.xs),
                   color: i < _step
                       ? OstinatoPalette.of(context).ink
                       : (i == _step
@@ -446,7 +446,7 @@ class _CameraStage extends StatelessWidget {
       children: <Widget>[
         Expanded(
           child: ClipRRect(
-            borderRadius: BorderRadius.circular(26),
+            borderRadius: BorderRadius.circular(OstinatoRadius.xxl),
             child: DecoratedBox(
               decoration: const BoxDecoration(
                 gradient: LinearGradient(
@@ -460,10 +460,12 @@ class _CameraStage extends StatelessWidget {
                 children: <Widget>[
                   Positioned.fill(
                     child: Padding(
-                      padding: const EdgeInsets.all(26),
+                      padding: const EdgeInsets.all(OstinatoSpace.xl),
                       child: DecoratedBox(
                         decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(90),
+                          borderRadius: BorderRadius.circular(
+                            OstinatoRadius.cameraFrame,
+                          ),
                           border: Border.all(
                             color: Colors.white.withValues(alpha: .22),
                             width: 1.4,
@@ -525,8 +527,8 @@ class _Skeleton extends StatelessWidget {
   final bool dim;
   @override
   Widget build(BuildContext context) => SizedBox(
-    width: 170,
-    height: 200,
+    width: OstinatoSize.figureSmallWidth,
+    height: OstinatoSize.figureSmallHeight,
     child: CustomPaint(
       painter: SkeletonFigurePainter(color: Colors.white, dim: dim),
     ),
@@ -655,7 +657,10 @@ class _PassedStage extends StatelessWidget {
             Text(
               'Camera calibrated.',
               key: const Key('setup-stage-passed'),
-              style: hankenText(size: 19.5, weight: FontWeight.w500),
+              style: hankenText(
+                size: OstinatoType.titleNudge,
+                weight: FontWeight.w500,
+              ),
             ),
             const SizedBox(height: OstinatoSpace.sm),
             // DÜZELTME (koordinatör, 2026-08-07, M-F-186): "yet"
