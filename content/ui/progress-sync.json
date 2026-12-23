@@ -13,8 +13,8 @@
     },
     {
       "id": "off",
-      "en": "Off. New results are saved on this phone only. Turning this off does not delete what is already in your account.",
-      "tr": "Kapalı. Yeni sonuçların yalnız bu telefona kaydedilir. Bunu kapatmak hesabında zaten olanı silmez."
+      "en": "Off. New results are saved on this phone and are not synced. Turning this off does not delete what is already in your account.",
+      "tr": "Kapalı. Yeni sonuçların bu telefona kaydedilir ve eşitlenmez. Bunu kapatmak hesabında zaten olanı silmez."
     },
     {
       "id": "syncing",
@@ -123,8 +123,8 @@
     },
     {
       "id": "olderDropConfirm",
-      "en": "Deletes these results from this phone. They are in no other place, and this cannot be undone.",
-      "tr": "Bu sonuçları bu telefondan siler. Başka bir yerde kayıtlı değiller ve bu işlem geri alınamaz."
+      "en": "Deletes these results from this phone. They are not in your account, and this cannot be undone.",
+      "tr": "Bu sonuçları bu telefondan siler. Hesabında yoklar ve bu işlem geri alınamaz."
     },
     {
       "id": "resetQuestion",

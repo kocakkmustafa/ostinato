@@ -137,6 +137,7 @@ Future<(MotionAccountRuntime, AccountConnection)> initializeMotionAccount({
   // OST-044 (C), H-28: finish a restriction marker that account deletion could
   // not write (fail-closed retry). Never throws, never invents a marker.
   await settleDeviceRestriction(supportRoot);
+  await settleDamagedCopies(supportRoot);
   final ageBlocked = await ageGate.read();
   final underThirteenStore = UnderThirteenStore(directory: supportRoot);
   final underThirteen = await underThirteenStore.readWith(

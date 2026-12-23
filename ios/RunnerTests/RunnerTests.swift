@@ -2281,17 +2281,19 @@ final class PracticeDuplexSessionTests: XCTestCase {
   }
 }
 
-final class CameraSummaryFolderTests: XCTestCase {
-  func testFolderIsCreatedAndLeftOutOfTheBackup() throws {
+final class DeviceOnlyFoldersTests: XCTestCase {
+  func testFoldersAreCreatedAndLeftOutOfTheBackup() throws {
     let support = FileManager.default.temporaryDirectory
       .appendingPathComponent(UUID().uuidString, isDirectory: true)
     defer { try? FileManager.default.removeItem(at: support) }
     for _ in 0..<2 {
-      CameraSummaryFolder.keepOutOfBackup(in: support)
-      let folder = support.appendingPathComponent("camera_summaries", isDirectory: true)
-      let values = try folder.resourceValues(forKeys: [.isExcludedFromBackupKey, .isDirectoryKey])
-      XCTAssertEqual(values.isDirectory, true)
-      XCTAssertEqual(values.isExcludedFromBackup, true)
+      DeviceOnlyFolders.keepOutOfBackup(in: support)
+      for name in ["camera_summaries", "device_only"] {
+        let folder = support.appendingPathComponent(name, isDirectory: true)
+        let values = try folder.resourceValues(forKeys: [.isExcludedFromBackupKey, .isDirectoryKey])
+        XCTAssertEqual(values.isDirectory, true)
+        XCTAssertEqual(values.isExcludedFromBackup, true)
+      }
     }
   }
 }

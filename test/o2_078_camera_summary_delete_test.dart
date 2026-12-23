@@ -272,6 +272,60 @@ void main() {
       });
     }
 
+    // The copies of damaged files are of no use on another phone.
+    const name = 'v1_practice_progress.v1.json.corrupt-2026-12-03';
+    String copy(String who) => 'device_only/damaged/$who/$name';
+    void seedCopies(Iterable<String?> ids) {
+      for (final id in ids) {
+        File('${accountDataDirectory(root, id).path}/$name')
+          ..parent.createSync(recursive: true)
+          ..writeAsStringSync('$id');
+      }
+    }
+
+    test('damaged copies of an older build leave the backup at the start', () async {
+      seedCopies([_b, null]);
+      await settleDamagedCopies(root);
+      expect(files(), [copy(_b), copy('local')]);
+      expect(File('${root.path}/${copy(_b)}').readAsStringSync(), _b);
+      await settleDamagedCopies(root); // nothing left to do
+      expect(files(), [copy(_b), copy('local')]);
+      await settleDamagedCopies(Directory('${root.path}/none')); // no error
+    });
+
+    test('damaged copies go with their account, the others stay', () async {
+      const gone = '44444444-4444-4444-8444-444444444444';
+      seedCopies([gone, _b, null]);
+      await settleDamagedCopies(root);
+      await deleteAccountData(root, gone);
+      expect(files(), [copy(_b), copy('local')]);
+    });
+
+    for (final failed in [false, true]) {
+      test('damaged copies at a sign-out with removal, failed: $failed', () async {
+        const id = '55555555-5555-4555-8555-555555555555';
+        seedCopies([id, _b]);
+        await settleDamagedCopies(root);
+        final done =
+            AccountRemoval(
+              root: root,
+              receipts: RemovalReceipts(),
+              sweepRecordings: () async {},
+            ).signOutAndRemove(
+              accountUserId: id,
+              sameSession: () => failed,
+              signOut: () async {
+                expect(files(), ['accounts/$id.removing-1/$name', copy(_b)]);
+                if (failed) throw const SocketException('offline');
+              },
+            );
+        await (failed
+            ? expectLater(done, throwsA(isA<SocketException>()))
+            : done);
+        expect(files(), [copy(_b), if (failed) copy(id)]);
+      });
+    }
+
     test('with "Reset lesson progress": gone too, others stay', () async {
       await store(_a).save(_summary());
       await store(_b).save(_summary());

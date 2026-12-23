@@ -324,8 +324,8 @@ LoadedProgress<T> _found<T>(
 
 /// Reads [file] and parses it. Unreadable files (I/O failure) still throw, so
 /// "retry" stays meaningful. Malformed, wrong-schema or duplicate content is
-/// moved to `<name>.corrupt-YYYY-MM-DD[-n]` next to it (device only, never
-/// uploaded, content never logged) and the course starts empty. A file from a
+/// moved to `<name>.corrupt-YYYY-MM-DD[-n]` in [damagedCopies] (device only, not
+/// in its backup, never uploaded or logged) and the course starts empty. A file from a
 /// NEWER app (OST-227) is not moved, not read further and not written: the
 /// course starts empty and [V1ProgressNewerSchemaNotice] is raised instead.
 /// An empty file (O2-087) holds nothing to lose: a fresh start, no notice.
@@ -388,22 +388,20 @@ mixin V1ProgressFileState {
   }
 }
 
-final RegExp _corruptName = RegExp(
-  r'\.corrupt-(\d{4}-\d{2}-\d{2})(?:-(\d+))?$',
-);
-
 Future<void> _quarantine(File file, DateTime at) async {
   final u = at.toUtc();
   String two(int v) => v.toString().padLeft(2, '0');
   final stamp =
       '${u.year.toString().padLeft(4, '0')}-${two(u.month)}-${two(u.day)}';
   final base = file.uri.pathSegments.last;
+  final folder = await damagedCopies(file.parent);
+  await folder.create(recursive: true);
   final copies = <(String, int, File)>[];
-  await for (final entry in file.parent.list(followLinks: false)) {
+  await for (final entry in folder.list(followLinks: false)) {
     if (entry is! File) continue;
     final name = entry.uri.pathSegments.last;
     if (!name.startsWith('$base.corrupt-')) continue;
-    final m = _corruptName.firstMatch(name);
+    final m = damagedCopyName.firstMatch(name);
     if (m == null) continue;
     copies.add((m[1]!, m[2] == null ? 1 : int.tryParse(m[2]!) ?? 1, entry));
   }
@@ -412,7 +410,7 @@ Future<void> _quarantine(File file, DateTime at) async {
     if (date == stamp && n >= next) next = n + 1;
   }
   final target = File(
-    '${file.path}.corrupt-$stamp${next == 1 ? '' : '-$next'}',
+    '${folder.path}/$base.corrupt-$stamp${next == 1 ? '' : '-$next'}',
   );
   await file.rename(target.path);
   // The copy just made always stays; older ones are pruned oldest-first so
@@ -766,9 +764,11 @@ final class V1LessonCheckStore
     if (loaded.newerSchema || loaded.quarantined) return false;
     if (loaded.records[lessonId]?.measured ?? false) return false;
     final copies = '${file.uri.pathSegments.last}.corrupt-';
-    return !await file.parent
-        .list(followLinks: false)
-        .any((e) => e.uri.pathSegments.last.startsWith(copies));
+    final folder = await damagedCopies(file.parent);
+    return !await folder.exists() ||
+        !await folder
+            .list(followLinks: false)
+            .any((e) => e.uri.pathSegments.last.startsWith(copies));
   });
 
   /// OST-131: a damaged file is set aside (`.corrupt-<date>`), never thrown.

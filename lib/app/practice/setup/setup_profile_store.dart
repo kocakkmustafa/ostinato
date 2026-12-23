@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:path_provider/path_provider.dart';
 
+import '../../account_data_directory.dart';
 import '../../account_data_operations.dart';
 import '../../midi/keyboard_offset.dart';
 import 'latency_calibration.dart';
@@ -218,7 +219,22 @@ final class FileSetupProfileStore implements SetupProfileStore {
 
   @override
   Future<SetupProfile> load() =>
-      _operations.run((dir) => _load(File('${dir.path}/$fileName')));
+      _operations.run((dir) async => _load(await _file(dir)));
+
+  /// O2-078: measured on this phone and wrong on another one, so it is kept out
+  /// of the device backup. The file of an older build is taken in first.
+  Future<File> _file(Directory dir) async {
+    final old = File('${dir.path}/$fileName');
+    final file = File('${dir.path}/$deviceOnlyFolder/$fileName');
+    if (!await old.exists()) return file;
+    if (await file.exists()) {
+      // The app never leaves both; the newer place counts.
+      await old.delete();
+      return file;
+    }
+    await file.parent.create(recursive: true);
+    return old.rename(file.path);
+  }
 
   Future<SetupProfile> _load(File file) async {
     if (!await file.exists()) return SetupProfile.empty;
@@ -237,7 +253,7 @@ final class FileSetupProfileStore implements SetupProfileStore {
   @override
   Future<SetupProfile> update(SetupProfile Function(SetupProfile) change) =>
       _operations.run((dir) async {
-        final file = File('${dir.path}/$fileName');
+        final file = await _file(dir);
         final next = change(await _load(file));
         await file.parent.create(recursive: true);
         final temp = File('${file.path}.tmp');

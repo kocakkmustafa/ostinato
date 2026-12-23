@@ -13,8 +13,8 @@ abstract final class ProgressSyncCopy {
     'Bu hesapla giriş yapıp bunu açtığın her telefonda ders ilerlemeni aynı tutar. Ders sonuçların, öz-kontrollerin ve test bölümlerin o zaman Yula Lab hesabında da saklanır. Ses ve video buna hiçbir zaman dahil değildir.',
   );
   static const UiCopy off = (
-    'Off. New results are saved on this phone only. Turning this off does not delete what is already in your account.',
-    'Kapalı. Yeni sonuçların yalnız bu telefona kaydedilir. Bunu kapatmak hesabında zaten olanı silmez.',
+    'Off. New results are saved on this phone and are not synced. Turning this off does not delete what is already in your account.',
+    'Kapalı. Yeni sonuçların bu telefona kaydedilir ve eşitlenmez. Bunu kapatmak hesabında zaten olanı silmez.',
   );
   static const UiCopy syncing = ('Syncing…', 'Eşitleniyor…');
   static const UiCopy upToDate = (
@@ -80,8 +80,8 @@ abstract final class ProgressSyncCopy {
   static const UiCopy olderKeep = ('Add them to my account', 'Hesabıma ekle');
   static const UiCopy olderDrop = ('Delete them from this phone', 'Bu telefondan sil');
   static const UiCopy olderDropConfirm = (
-    'Deletes these results from this phone. They are in no other place, and this cannot be undone.',
-    'Bu sonuçları bu telefondan siler. Başka bir yerde kayıtlı değiller ve bu işlem geri alınamaz.',
+    'Deletes these results from this phone. They are not in your account, and this cannot be undone.',
+    'Bu sonuçları bu telefondan siler. Hesabında yoklar ve bu işlem geri alınamaz.',
   );
   static const UiCopy resetQuestion = (
     'You reset your lesson progress on this phone while syncing was off, but your account still has progress. What should happen to it?',

@@ -11,7 +11,9 @@
      new device would bring a stale session back. The app keeps no other setting there.
      O2-078: `camera_summaries/` holds the camera summaries of every account; the app says
      they are saved on this phone. Paths know no wildcards, so they have a folder of their own
-     (`cameraSummaryFolder` in lib/app/account_data_directory.dart). -->
+     (`cameraSummaryFolder` in lib/app/account_data_directory.dart). `device_only/`
+     (`deviceOnlyFolder`) holds what is of no use on another phone: the setup results and
+     the copies of damaged files. -->
 <full-backup-content>
     <exclude domain="sharedpref" path="FlutterSharedPreferences.xml" />
     <exclude domain="sharedpref" path="FlutterSecureStorage.xml" />
@@ -20,4 +22,5 @@
     <exclude domain="sharedpref" path="FlutterSecureStorageConfiguration:FlutterSecureStorage.xml" />
     <exclude domain="file" path="encrypted_takes/" />
     <exclude domain="file" path="camera_summaries/" />
+    <exclude domain="file" path="device_only/" />
 </full-backup-content>
