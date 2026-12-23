@@ -53,8 +53,18 @@ internal class PlaybackOverlapTracker(
 /** Until when the queued cues may have been audible. For a recorded buffer that is read late: what
  * plays now says nothing about the moment it was recorded. */
 internal class CueTimes(private val nowNs: () -> Long = System::nanoTime) {
-  fun queued(frames: Int, sampleRate: Int) {}
-  fun mayBeHeardAt(atUs: Long): Boolean = true
+  private var untilUs: Long? = null
+
+  /** Cues play one after another. */
+  @Synchronized fun queued(frames: Int, sampleRate: Int) {
+    val now = nowNs() / 1000
+    untilUs = maxOf(now, untilUs ?: now) + frames * 1_000_000L / sampleRate
+  }
+
+  @Synchronized fun mayBeHeardAt(atUs: Long): Boolean = untilUs?.let { atUs < it + SLACK_US } ?: false
+
+  /** Output delay, a stall of the output, and the decay in the room. */
+  private companion object { const val SLACK_US = 1_000_000L }
 }
 
 /** Duplex attributes are a deliberate, documented choice (docs/practice/F2.1-ses-oturumu.md):
