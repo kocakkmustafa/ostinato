@@ -32,25 +32,31 @@ Future<void> loadRustForSync() => RustLib.init(
 
 final _score = PracticeScore.parse(List.filled(5, 'E2 F2 G2 F2').join(' | '));
 
-/// A run over 20 notes with [correct] of them heard as correct.
-PracticeRunSummary runOf(int correct, {int bpm = 60}) => PracticeRunSummary.of(
-  score: _score,
-  outcomes: [
-    for (final (i, e) in _score.events.indexed)
-      NoteOutcome(
-        eventIndex: e.index,
-        bar: e.bar,
-        pass: 0,
-        mark: i < correct ? PracticeMark.correct : PracticeMark.differentNote,
-      ),
-  ],
-  bpm: bpm,
-  openBpm: 60,
-  targetBpm: 120,
-  completed: true,
-  loopUsed: false,
-  waitUsed: false,
-);
+/// A run over 20 notes with [correct] of them heard as correct, the last
+/// [unheard] not heard and the others heard as different notes.
+PracticeRunSummary runOf(int correct, {int bpm = 60, int unheard = 0}) =>
+    PracticeRunSummary.of(
+      score: _score,
+      outcomes: [
+        for (final (i, e) in _score.events.indexed)
+          NoteOutcome(
+            eventIndex: e.index,
+            bar: e.bar,
+            pass: 0,
+            mark: i < correct
+                ? PracticeMark.correct
+                : i < 20 - unheard
+                ? PracticeMark.differentNote
+                : PracticeMark.couldNotHear,
+          ),
+      ],
+      bpm: bpm,
+      openBpm: 60,
+      targetBpm: 120,
+      completed: true,
+      loopUsed: false,
+      waitUsed: false,
+    );
 
 /// What `motion-ostinato-progress` does with records (core
 /// `docs/sync/O2-082-D-...`, sections 3.2 and 3.3), without its limits on rate.

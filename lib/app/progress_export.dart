@@ -52,8 +52,12 @@ final class ProgressExportStores {
 /// it is added to these lists (and to the test that pins them).
 ///
 /// It chooses nothing: `bests` are the real attempts; `bestAccuracy`,
-/// `bestHeard` and `bestBpm` are three separate highs, all as stored. What a
-/// screen shows of them is decided in `ShownBest`.
+/// `bestHeard` and `bestBpm` are three separate highs. What a screen shows of
+/// them is decided in `ShownBest`.
+///
+/// Instants are whole milliseconds and shares whole millionths, as the account
+/// keeps them, and rows are in the order of their ids: so every phone of the
+/// account gives the same copy, also the one that made the run (O2-090).
 final class ProgressExport {
   const ProgressExport({
     required this.createdAt,
@@ -75,16 +79,24 @@ final class ProgressExport {
     'lastRunAt',
     'passedAt',
     'passedBpm',
+    'passedCriteria',
     'completedAt',
     'completedBpm',
+    'completedCriteria',
     'evidence',
   ];
-  static const List<String> checkFields = ['lessonId', 'evidence', 'at'];
+  static const List<String> checkFields = [
+    'lessonId',
+    'evidence',
+    'at',
+    'criteria',
+  ];
   static const List<String> testPartFields = [
     'lessonId',
     'index',
     'passed',
     'at',
+    'criteria',
   ];
 
   /// A catalog lesson id (`gtr-s1-m02-02`, `ear-s1-test`). Nothing else may
@@ -116,7 +128,7 @@ final class ProgressExport {
   /// clipboard.
   String encode() {
     final practiceRows = [
-      for (final r in practice.values)
+      for (final r in _byId(practice))
         _row({
           ...r.toJson(),
           'runs': r.runs,
@@ -124,11 +136,11 @@ final class ProgressExport {
         }, practiceFields),
     ];
     final checkRows = [
-      for (final c in checks.values) _row(c.toJson(), checkFields),
+      for (final c in _byId(checks)) _row(c.toJson(), checkFields),
     ];
     final partRows = [
-      for (final MapEntry(key: id, value: parts) in testParts.entries)
-        for (final p in parts.values)
+      for (final id in testParts.keys.toList()..sort())
+        for (final p in _byId(testParts[id]!))
           _row({'lessonId': id, ...p.toJson()}, testPartFields),
     ];
     return '{\n'
@@ -191,9 +203,28 @@ final class ProgressExport {
     _checkedId(record['lessonId']);
     return jsonEncode({
       for (final f in fields)
-        if (record[f] != null || f == 'completedAt') f: record[f],
+        if (record[f] != null || f == 'completedAt') f: _exact(f, record[f]),
     });
   }
+
+  static List<T> _byId<K extends Comparable<Object>, T>(Map<K, T> rows) => [
+    for (final id in rows.keys.toList()..sort()) rows[id] as T,
+  ];
+
+  /// [value] with the precision that the account keeps.
+  static Object? _exact(String field, Object? value) => switch (value) {
+    double() => (value * 1000000).round() / 1000000,
+    String() when field == 'at' || field.endsWith('At') =>
+      DateTime.fromMillisecondsSinceEpoch(
+        DateTime.parse(value).millisecondsSinceEpoch,
+        isUtc: true,
+      ).toIso8601String(),
+    List() => [for (final v in value) _exact(field, v)],
+    Map<String, Object?>() => {
+      for (final MapEntry(:key, value: v) in value.entries) key: _exact(key, v),
+    },
+    _ => value,
+  };
 
   static String _lines(List<String> rows) =>
       rows.isEmpty ? '[]' : '[\n${rows.join(',\n')}\n]';
