@@ -114,6 +114,51 @@ enum DrillPromptKind {
 
   /// YENİ-54: two-choice, TAB number or note name (`v0` = the situation id).
   tabOrNote,
+
+  // O2-143: the six lessons whose questions come from Rust (`rust_drills.dart`).
+
+  /// "Which chord does this diagram show?"
+  chordDiagram,
+
+  /// "In {key} major, which quality does the triad on {numeral} have?"
+  triadRoman,
+
+  /// "Tap this part on the guitar: {part}"; options are the figure's points.
+  guitarPart,
+
+  /// "What is the open note of string {n}?"
+  stringNote,
+
+  /// Steps to put in order; [DrillQuestion.order] is the right one.
+  careOrder,
+
+  /// Heard: "Which open string was it?"
+  openString,
+
+  /// "What is the highlighted sign?" on a chord chart.
+  chartSign,
+}
+
+/// O2-143: what a question of `rust_drills.dart` draws.
+sealed class DrillFigure {
+  const DrillFigure();
+}
+
+/// A chord diagram: string 6 to string 1, `x` not played, else the fret.
+final class ChordShapeFigure extends DrillFigure {
+  const ChordShapeFigure(this.frets);
+  final String frets;
+}
+
+/// The guitar with one numbered point per option.
+final class GuitarPartsFigure extends DrillFigure {
+  const GuitarPartsFigure();
+}
+
+/// The lesson's chord chart with one sign highlighted.
+final class ChordChartFigure extends DrillFigure {
+  const ChordChartFigure(this.sign);
+  final String sign;
 }
 
 enum DrillEntryKind { rhythm, melody }
@@ -224,7 +269,8 @@ bool isHeard(DrillPromptKind k) => switch (k) {
   DrillPromptKind.stepSize ||
   DrillPromptKind.halfStepPlace ||
   DrillPromptKind.degreeOverDrone ||
-  DrillPromptKind.staffMatch => true,
+  DrillPromptKind.staffMatch ||
+  DrillPromptKind.openString => true,
   _ => false,
 };
 
@@ -246,6 +292,8 @@ final class DrillQuestion {
     this.keys = const [],
     this.staves = const [],
     this.finger,
+    this.figure,
+    this.order = const [],
   });
 
   final DrillPromptKind kind;
@@ -288,6 +336,16 @@ final class DrillQuestion {
 
   /// Hand diagram: the marked finger (1 index … 4 little); null = no hand.
   final int? finger;
+
+  /// O2-143: chord diagram, guitar or chord chart to draw, or null.
+  final DrillFigure? figure;
+
+  /// Steps in the right order; empty = not an ordering question. [options]
+  /// then holds the same steps as shown.
+  final List<String> order;
+
+  /// What the question counts for: every step of an order is one answer.
+  int get points => order.isEmpty ? 1 : order.length;
 
   String get expected => options[answer];
 

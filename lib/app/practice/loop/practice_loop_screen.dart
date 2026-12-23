@@ -6,7 +6,7 @@ import '../../audio/audio_input_controller.dart';
 import '../../curriculum/v1_lesson.dart';
 import '../../design/ostinato_tokens.dart';
 import '../../app_theme.dart';
-import '../../drill/drill_generator.dart';
+import '../../drill/rust_drills.dart';
 import '../../ostinato_release_policy.dart';
 import '../../stage/ghost_policy.dart' show GhostLevel;
 import '../own_recording/own_recording.dart';
@@ -246,7 +246,7 @@ class _PracticeLoopScreenState extends State<PracticeLoopScreen>
 
   /// The lesson's on-screen drill, when this build can generate it.
   late final V1Drill? _drill = switch (widget.lesson.practice.anyDrill) {
-    final d? when supportsDrill(d) => d,
+    final d? when canRunDrill(d) => d,
     _ => null,
   };
 

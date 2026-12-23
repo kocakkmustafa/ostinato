@@ -1,7 +1,7 @@
 import 'package:flutter/services.dart';
 
 import '../../curriculum/v1_lesson.dart';
-import '../../drill/drill_generator.dart';
+import '../../drill/rust_drills.dart';
 import 'practice_progress_store.dart';
 import 'v1_practice_catalog.dart';
 
@@ -96,7 +96,7 @@ final class V1CourseLesson {
             V1LessonAvailability.selfCheck,
             V1LessonAvailability.held,
           }.contains(availability) &&
-          supportsDrill(drill),
+          canRunDrill(drill),
     null => false,
   };
 }

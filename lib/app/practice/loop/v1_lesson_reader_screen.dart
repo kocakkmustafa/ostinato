@@ -19,6 +19,7 @@ import '../../ui_copy.dart';
 import '../../drill/drill_copy.dart';
 import '../../drill/drill_generator.dart' show supportsDrill;
 import '../../drill/drill_screen.dart';
+import '../../drill/rust_drills.dart';
 import '../../account_connection.dart';
 import '../../ostinato_release_policy.dart';
 import '../camera/camera_hold_screen.dart';
@@ -107,6 +108,12 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
     AppTranslationsDelegate.ensureCourse(_l.lesson.course).then((_) {
       if (mounted) setState(() {});
     });
+    // O2-143: without the Rust bridge these lessons stay read and self-check.
+    if (_rustDrill) {
+      RustDrills.shared.load().then((ready) {
+        if (mounted && !ready) setState(() {});
+      });
+    }
   }
 
   late final List<bool> _ticks = List.filled(_itemCount, false);
@@ -121,7 +128,23 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
   bool get _isTuner => _l.availability == V1LessonAvailability.tuner;
 
   /// F2.6: a `D` lesson whose drill this build can generate.
-  bool get _hasDrill => _l.drillReady || _cameraDrill;
+  bool get _hasDrill =>
+      (_l.drillReady || _cameraDrill || _partDrill) &&
+      !(_rustDrill && RustDrills.shared.down);
+
+  bool get _rustDrill => switch (_l.lesson.practice.anyDrill) {
+    final drill? => isRustDrill(drill),
+    null => false,
+  };
+
+  /// O2-143: one part of a held test that can be done on screen (the ear part
+  /// of the Level 1 test). Passing it records nothing: the test stays held.
+  bool get _partDrill =>
+      _l.availability == V1LessonAvailability.held &&
+      switch (_l.lesson.practice.anyDrill) {
+        final drill? => isPartDrill(drill),
+        null => false,
+      };
 
   /// YENİ-14: a drill-only lesson (measurement all `D`) whose drill this build
   /// cannot generate. Its task text describes on-screen questions, which
@@ -196,10 +219,14 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
           title: _l.lesson.title.of(context),
           lessonId: _l.lesson.id,
           course: _l.lesson.course,
+          partOnly: _cameraDrill || _partDrill,
         ),
       ),
     );
-    if (passed != true || !mounted) return;
+    if (!mounted) return;
+    // The bridge may have failed on the way: show the closed state then.
+    if (passed != true) return setState(() {});
+    if (_partDrill) return;
     if (_cameraDrill) {
       setState(() => _drillPassed = true);
     } else {
