@@ -131,6 +131,11 @@ final class SpeedScenes {
   Future<void> closeList() async {
     _navigator.pop();
     await wait(const Duration(milliseconds: 700));
+    // A list still on its way out would end the next opening at once.
+    await _until(
+      () => _first((w) => w is V1PracticeListScreen) == null,
+      'the course list is gone',
+    );
   }
 
   Future<void> listFirst({required int run, required bool warmup}) async {
@@ -167,24 +172,23 @@ final class SpeedScenes {
     return found!.position;
   }
 
-  static const _step = 400.0;
   static const _stepTime = Duration(milliseconds: 250);
 
   /// Steps to the end; [each] runs at every stop.
-  Future<void> _down([Future<void> Function()? each]) async {
+  Future<void> _down(double step, [Future<void> Function()? each]) async {
     await each?.call();
     while (_listPosition.pixels < _listPosition.maxScrollExtent) {
       final p = _listPosition;
-      p.jumpTo((p.pixels + _step).clamp(0, p.maxScrollExtent));
+      p.jumpTo((p.pixels + step).clamp(0, p.maxScrollExtent));
       await wait(_stepTime);
       await each?.call();
     }
   }
 
-  Future<void> _up() async {
+  Future<void> _up(double step) async {
     while (_listPosition.pixels > 0) {
       final p = _listPosition;
-      p.jumpTo((p.pixels - _step).clamp(0, p.maxScrollExtent));
+      p.jumpTo((p.pixels - step).clamp(0, p.maxScrollExtent));
       await wait(_stepTime);
     }
   }
@@ -204,16 +208,21 @@ final class SpeedScenes {
     return opened;
   }
 
-  Future<void> scroll({int warmups = 1, int runs = 5}) async {
+  /// [step] is 400 px in every measurement; only the test takes longer ones.
+  Future<void> scroll({
+    int warmups = 1,
+    int runs = 5,
+    double step = 400,
+  }) async {
     await _openList();
     var opened = 0;
-    await _down(() async => opened += await _openModules());
+    await _down(step, () async => opened += await _openModules());
     if (opened == 0) throw StateError('no module could be opened');
-    await _up();
+    await _up(step);
     for (var i = 0; i < warmups + runs; i++) {
       frames.begin();
-      await _down();
-      await _up();
+      await _down(step);
+      await _up(step);
       await _logFrames('scroll', i, warmup: i < warmups);
     }
     await closeList();

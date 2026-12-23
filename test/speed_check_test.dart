@@ -85,12 +85,12 @@ void main() {
         },
       );
       await tester.runAsync(() => const FileOnboardingStore().markComplete());
-      await bootOnHost();
+      await tester.runAsync(bootOnHost);
       await scenes.stageShown();
       await scenes.listFirst(run: 3, warmup: false);
       await scenes.closeList();
       await scenes.listAgain(warmups: 1, runs: 2);
-      await scenes.scroll(warmups: 1, runs: 1);
+      await scenes.scroll(warmups: 1, runs: 1, step: 4000);
       await scenes.practice(
         runs: 1,
         warmup: const Duration(milliseconds: 200),

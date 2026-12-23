@@ -47,5 +47,6 @@ heat cannot be shown on either.
   the first frame, which may still be the loading page, so it is not used.
 - `list_*`: the real list page is pushed; the time ends when its first module stands.
 
-State 2026-12-23: the scenes and `run.py` are written, not yet proven: the run without a device
-(`test/speed_check_test.dart`) has not reached its end, and nothing ran on a device.
+State 2026-12-23: every scene reaches its end in the real screens without a device
+(`test/speed_check_test.dart`, with longer scroll steps and short practice runs), and `run.py`
+reads a made-up device log (`tools/test_speed_check_run.py`). Nothing ran on a device yet.
