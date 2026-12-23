@@ -408,8 +408,14 @@ void main() {
     });
   }
 
-  for (final bold in [false, true]) {
-    testWidgets('no width breaks a word of the three buttons'
+  for (final (tag, scale, from, bold) in [
+    ('en', 2.0, 320.0, false),
+    ('en', 2.0, 320.0, true),
+    // Up to 1.3x the buttons keep one row; the longest words fit from 360 on.
+    ('it', 1.3, 360.0, true),
+    ('pl', 1.3, 360.0, true),
+  ]) {
+    testWidgets('no width breaks a word of the three buttons, $tag at x$scale'
         '${bold ? ' in bold' : ''}', (t) async {
       if (bold) {
         t.platformDispatcher.accessibilityFeaturesTestValue =
@@ -419,23 +425,25 @@ void main() {
       final rig = Rig05f();
       await _pump(
         t,
-        tag: 'en',
-        size: const Size(320, 640),
-        scale: 2.0,
+        tag: tag,
+        size: Size(from, 640),
+        scale: scale,
         home: _stage(rig, catalog),
       );
       final handles = find.byKey(const Key('stage-handles'));
       final rows = <bool>{};
-      for (var width = 320.0; width <= 420; width += 1) {
+      for (var width = from; width <= 420; width += 1) {
         t.view.physicalSize = Size(width, 640);
         await t.pump();
-        expect(_brokenWords(t, handles, 'en'), isEmpty, reason: '$width');
+        expect(_brokenWords(t, handles, tag), isEmpty, reason: '$width');
         rows.add(
           t.getRect(find.byKey(const Key('stage-handle-other'))).right <
               t.getRect(find.byKey(const Key('stage-handle-setup'))).left,
         );
       }
-      expect(rows, {false, true}, reason: 'both arrangements were measured');
+      if (scale > 1.3) {
+        expect(rows, {false, true}, reason: 'both were measured');
+      }
       await down(t, rig);
     });
   }
@@ -481,7 +489,7 @@ void main() {
       ('stage-handle-path', 'stage-handle-setup'),
     ]) {
       final first = of(a), second = of(b);
-      if (second.top > first.top) {
+      if (second.top >= first.bottom) {
         expect(second.right, closeTo(row.right, 1), reason: '$b, a new row');
       } else {
         expect(second.right, lessThan(first.left), reason: '$b, left of $a');
@@ -532,6 +540,13 @@ void main() {
           lessThanOrEqualTo(_screen(t).bottom + 0.5),
           reason: tag,
         );
+        await _reach(
+          t,
+          find.byKey(const Key('stage-open-settings')),
+          'Go to Settings, $tag',
+        );
+        await t.ensureVisible(play);
+        await t.pump();
         // The banner leaves little room: the exercise is read by scrolling.
         final (seen, lines) = _exerciseLines(t);
         final read = {...seen};

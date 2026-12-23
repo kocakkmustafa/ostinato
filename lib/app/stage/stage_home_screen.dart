@@ -2021,8 +2021,8 @@ class _StageHomeScreenState extends State<StageHomeScreen>
               ],
             ],
           );
-          // Up to 1.3x the shipped words fit, and the room belongs to the
-          // safety line and Play: never a second row.
+          // Up to 1.3x the shipped words fit from 360 wide on, and the room
+          // belongs to the safety line and Play: never a second row.
           if (!large || fits(0)) return row(0);
           return Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
