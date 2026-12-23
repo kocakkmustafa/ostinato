@@ -52,7 +52,8 @@ O2-116, conditions P2 and P17 of the 2.0 final check. Read on 2026-12-23 at `cb1
 | `gtr-s2-m09-04`, `m09-05`, `m09-11`, `gtr-s3-m11-01`, `gtr-s4-m17-02`, `m17-03`, `m17-08` | the last note as a quarter, then a rest | "in quarter notes" |
 | `gtr-s3-m11-09` | a rest of one beat after each key | "use the free beat at the end of each key to move your hand" |
 | `gtr-s2-m09-03`, `m09-10` | a rest of two beats after each pair | no click; pairs; in `m09-10` the difference is read "after each pair" |
-| `gtr-s2-m09-06`, `gtr-s3-m11-06`, `m14-01`, `gtr-s4-m17-01`, `m19a-01`, `m19a-09`, `m19b-01` | a rest after each group | no click; the groups are named in the task |
+| `gtr-s3-m11-06`, `m14-01`, `gtr-s4-m19a-01`, `m19a-09`, `m19b-01` | a rest after each group | no click; the groups are named in the task |
+| `gtr-s2-m09-06`, `gtr-s4-m17-01` | a rest after the last note | no click; one run without groups |
 | `gtr-s2-m09-12`, `gtr-s4-m17-09` | the last note of a short bar held to its end | "I let the long notes ring their full length" |
 | `gtr-s3-m11-07` | the last note of each lick held to the end of the bar | "I let the last note of each lick ring" |
 | `gtr-s4-m17-05` | the last 1 held for two beats | "hold each final 1 for two beats" |

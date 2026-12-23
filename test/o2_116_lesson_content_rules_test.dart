@@ -192,6 +192,7 @@ void main() {
       '4/4: q q q | q q q q',
       '3/4: q q q | h h',
       'E2 F2 G2 F2 E2 | E2 F2 G2 F2 E2',
+      'E4 E5 hr', // E5 before a rhythm is a chord name, not a note
     ]) {
       final broken = _broken(
         files['gtr']!,
