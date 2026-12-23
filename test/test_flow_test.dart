@@ -82,6 +82,8 @@ void main() {
             final lesson = l.forSection(p);
             expect(V1PracticeCatalog.isPracticable(lesson), isTrue);
             expect(V1PracticeCatalog.scoreOf(lesson)!.isRhythmOnly, isTrue);
+          case V1SectionKind.keys:
+            fail('$id: a part at the piano in an ear test');
           case V1SectionKind.selfCheck:
             // Singing never decides a test.
             expect(p.required, isFalse, reason: id);

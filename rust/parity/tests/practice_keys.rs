@@ -645,6 +645,17 @@ fn lessons() -> Vec<Lesson> {
                 assert!(h.is_object(), "{file:?}");
                 (text(&h["right"]), text(&h["left"]))
             });
+            // O2-166: sınavın piyanoda çalınan yazılı bölümleri de birer satırdır.
+            for (i, part) in practice["sections"].as_array().into_iter().flatten().enumerate() {
+                if let Some(h) = part.get("hands") {
+                    out.push(Lesson {
+                        id: format!("{}/{i}", doc["id"].as_str().unwrap()),
+                        sequence: text(&part["sequence"]),
+                        bpm: part["tempo"]["target"].as_f64(),
+                        hands: Some((text(&h["right"]), text(&h["left"]))),
+                    });
+                }
+            }
             out.push(Lesson {
                 id: doc["id"].as_str().unwrap_or_default().to_string(),
                 sequence: text(&practice["sequence"]),
@@ -718,7 +729,8 @@ fn hand_lines_play_what_the_lesson_shows() {
             more.push((l.id.clone(), s.targets.len() - shown.len()));
         }
     }
-    assert_eq!(count, 135);
+    // 135 ders ve sınavların 6 yazılı bölümü.
+    assert_eq!(count, 141);
     let expected: Vec<_> = MORE_THAN_THE_SEQUENCE
         .iter()
         .map(|(id, n)| (id.to_string(), *n))

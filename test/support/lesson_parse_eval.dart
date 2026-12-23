@@ -106,6 +106,14 @@ Json lessonJson(V1Lesson l) {
               'drill': ?_drill(s.drill),
               'clap': ?_clap(s.clap),
               'sequence': ?s.sequence,
+              if (s.hands case final h?)
+                'hands': {'right': ?h.right, 'left': ?h.left},
+              if (s.line case final l?)
+                'line': {
+                  'form': l.form.name,
+                  'bars': l.bars,
+                  'derivedFrom': l.derivedFrom,
+                },
               'tempo': ?_tempo(s.tempo),
               if (s.items.isNotEmpty) 'items': _texts(s.items),
             },
@@ -193,6 +201,11 @@ const _drill8 = {
     'deep': {'on': true, 'none': null},
   },
 };
+const _keyLine = {
+  'form': 'rightHand',
+  'bars': 8,
+  'derivedFrom': 'five fingers',
+};
 const _clapBlock = {
   'values': ['quarter', 'eighthPair'],
   'bars': 2,
@@ -277,6 +290,14 @@ Json lessonBases() {
         {...section, 'kind': 'clap', 'clap': _clapBlock},
         {...section, 'kind': 'clap', 'sequence': 'q q', 'tempo': _tempo90},
         {...section, 'kind': 'selfCheck', 'items': _many(1)},
+        {
+          ...section,
+          'kind': 'keys',
+          'hands': {'right': 'C4 D4', 'left': 'hr'},
+          'sequence': 'C4 D4',
+          'tempo': _tempo90,
+        },
+        {...section, 'kind': 'keys', 'line': _keyLine, 'tempo': _tempo90},
       ],
     }, 'held'),
     'envelope': toEnvelope(plain),
@@ -656,13 +677,13 @@ List<Json> buildLessonCases(Json bases) {
     [1],
   ]);
   values('plain', sections, ['x', <Object>[]]);
-  for (var i = 0; i < 4; i++) {
+  for (var i = 0; i < 6; i++) {
     final at = [...sections, i];
     missing('test', at, ['title', 'kind', 'source']);
     values(
       'test',
       [...at, 'kind'],
-      [null, 'song', 'drill', 'clap', 'selfCheck'],
+      [null, 'song', 'drill', 'clap', 'keys', 'selfCheck'],
     );
     values('test', [...at, 'required'], [null, 1, true, false]);
     values('test', [...at, 'sequence'], [null, '', 'q']);
@@ -677,11 +698,42 @@ List<Json> buildLessonCases(Json bases) {
         _many(2),
       ],
     );
+    values(
+      'test',
+      [...at, 'hands'],
+      [
+        null, 'x', <String, Object>{}, {'right': 'C4'}, {'left': ''}, //
+        {'right': 'C4', 'left': 'C3', 'feet': 'C2'},
+      ],
+    );
+    values(
+      'test',
+      [...at, 'line'],
+      [
+        null, 'x', <String, Object>{}, _keyLine, {..._keyLine, 'seed': 1}, //
+        for (final f in [null, '', 'waltz', 'namedKeys', 'leadSheet'])
+          {..._keyLine, 'form': f},
+        for (final n in [null, '8', 0, 2, 4, 6, 16, 20])
+          {..._keyLine, 'bars': n},
+        {..._keyLine, 'derivedFrom': ' '},
+      ],
+    );
+    values('test', [...at, 'tempo'], [null, _tempo90]);
     values('test', [...at, 'title'], ['x']);
     values('test', [...at, 'source'], [' ']);
   }
+  edit('test', 'named keys without a tempo', [
+    [
+      [...sections, 5, 'line', 'form'],
+      'namedKeys',
+    ],
+    [
+      [...sections, 5, 'tempo'],
+      null,
+    ],
+  ]);
   edit('test', 'nothing required', [
-    for (var i = 0; i < 3; i++)
+    for (final i in const [0, 1, 2, 4, 5])
       [
         [...sections, i, 'required'],
         false,

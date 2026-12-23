@@ -12,6 +12,12 @@ abstract final class TestFlowCopy {
     'This test runs part by part. Clapping and on-screen parts are measured; singing parts are a self-check and do not decide the result.',
     'Bu test bölüm bölüm ilerler. Alkış ve ekran bölümleri ölçülür; şarkı bölümleri öz-kontroldür ve sonucu belirlemez.',
   );
+
+  /// O2-166: a test with parts at the piano.
+  static const UiCopy bannerPlayed = (
+    'This test runs part by part. You play or clap each part and the app judges it. The page of each part shows what the app uses for that.',
+    'Bu test bölüm bölüm ilerler. Her bölümü çalar ya da alkışlarsın, uygulama değerlendirir. Bunun için neyi kullandığını her bölümün sayfası gösterir.',
+  );
   static const UiCopy open = (
     'Take the test part by part',
     'Testi bölüm bölüm yap',
@@ -58,6 +64,7 @@ abstract final class TestFlowCopy {
     title,
     intro,
     banner,
+    bannerPlayed,
     open,
     continueWith,
     partPassed,

@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
@@ -10,6 +11,10 @@ import '../design/busy.dart';
 import '../design/ostinato_theme.dart';
 import '../design/ostinato_tokens.dart';
 import '../drill/drill_screen.dart';
+import '../midi/midi_keyboard_host.dart';
+import '../piano/piano_line_maker.dart';
+import '../piano/piano_task.dart';
+import '../piano/piano_task_screen.dart';
 import '../practice/loop/practice_loop_screen.dart';
 import '../practice/loop/practice_outcome.dart';
 import '../practice/loop/practice_progress_store.dart';
@@ -318,6 +323,7 @@ class _TestFlowScreenState extends State<TestFlowScreen> {
           ),
         ),
         V1SectionKind.clap => _runClap(context, part),
+        V1SectionKind.keys => _runKeys(context, part),
         V1SectionKind.selfCheck => _runSelfCheck(context, part),
       };
 
@@ -335,6 +341,35 @@ class _TestFlowScreenState extends State<TestFlowScreen> {
     ).push<bool>(MaterialPageRoute(builder: (_) => _SelfCheckPart(part: part)));
     if (done ?? false) recordLessonPracticeInBackground(goal, _course);
     return done;
+  }
+
+  /// O2-166: a part at the piano. A made line is new at every try.
+  Future<bool?> _runKeys(BuildContext context, V1TestSection part) async {
+    final made = switch (part.line) {
+      final line? => makePianoLine(line, math.Random()),
+      null => (hands: part.hands!, sequence: part.sequence!),
+    };
+    final task = PianoTask.of(
+      widget.lesson.forKeys(part, hands: made.hands, sequence: made.sequence),
+    );
+    if (task == null) return null;
+    final goal = _weeklyGoal(context);
+    bool? passed;
+    await Navigator.of(context).push<void>(
+      MaterialPageRoute(
+        builder: (context) => PianoTaskScreen(
+          task: task,
+          keyboard: MidiKeyboardHost.maybeOf(context),
+          bluetooth: MidiKeyboardHost.bluetoothOf(context),
+          test: PianoTestTry(
+            hearFirst: part.line == null,
+            onResult: (v) => passed = v,
+          ),
+        ),
+      ),
+    );
+    if (passed != null) recordLessonPracticeInBackground(goal, _course);
+    return passed;
   }
 
   Future<bool?> _runClap(BuildContext context, V1TestSection part) async {
@@ -474,6 +509,7 @@ class _TestFlowScreenState extends State<TestFlowScreen> {
         leading: Icon(switch (part.kind) {
           V1SectionKind.drill => Icons.quiz_outlined,
           V1SectionKind.clap => Icons.front_hand_outlined,
+          V1SectionKind.keys => Icons.piano,
           V1SectionKind.selfCheck => Icons.record_voice_over_outlined,
         }),
         title: Text(part.title.of(context)),

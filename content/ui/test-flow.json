@@ -17,6 +17,11 @@
       "tr": "Bu test bölüm bölüm ilerler. Alkış ve ekran bölümleri ölçülür; şarkı bölümleri öz-kontroldür ve sonucu belirlemez."
     },
     {
+      "id": "bannerPlayed",
+      "en": "This test runs part by part. You play or clap each part and the app judges it. The page of each part shows what the app uses for that.",
+      "tr": "Bu test bölüm bölüm ilerler. Her bölümü çalar ya da alkışlarsın, uygulama değerlendirir. Bunun için neyi kullandığını her bölümün sayfası gösterir."
+    },
+    {
       "id": "open",
       "en": "Take the test part by part",
       "tr": "Testi bölüm bölüm yap"

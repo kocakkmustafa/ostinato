@@ -166,6 +166,11 @@ abstract final class PianoCopy {
     'You hear one bar of clicks first, then you play along with the click. Your timing is not judged.',
     'Önce bir ölçü klik duyarsın, sonra klikle birlikte çalarsın. Zamanlaman değerlendirilmez.',
   );
+  static const UiCopy backToTest = ('Back to the test', 'Teste dön');
+  static const UiCopy oneTry = (
+    'This is one try. When it ends, go back to the test; for another try, start the part again.',
+    'Bu tek bir deneme. Bitince teste dön; yeni bir deneme için bölümü yeniden başlat.',
+  );
 
   static const List<UiCopy> all = [
     section,
@@ -223,5 +228,7 @@ abstract final class PianoCopy {
     marks,
     lengthsKey,
     micClick,
+    backToTest,
+    oneTry,
   ];
 }

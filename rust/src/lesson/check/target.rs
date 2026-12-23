@@ -44,8 +44,16 @@ const SHORT_SET: i64 = 5;
 
 fn pass(lesson: &V1Lesson, faults: &mut Faults) {
     let practice = &lesson.practice;
-    let sections = practice.sections.iter();
-    let in_sections: i64 = sections.filter_map(|s| Some(s.drill.as_ref()?.count)).sum();
+    // Adıyla aranan tuşlar da soru sayılır: ölçü başına iki tuş.
+    let in_sections: i64 = practice
+        .sections
+        .iter()
+        .map(|s| match (&s.drill, &s.line) {
+            (Some(drill), _) => drill.count,
+            (None, Some(line)) if line.form == "namedKeys" => line.bars * 2,
+            _ => 0,
+        })
+        .sum();
     let asked = practice.drill.as_ref().map_or(in_sections, |d| d.count);
     let text = practice.pass.text.as_ref().map_or("", |t| t.en.as_str());
     let pairs = scored(text);

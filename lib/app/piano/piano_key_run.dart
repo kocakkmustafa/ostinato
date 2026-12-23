@@ -8,10 +8,13 @@ import '../../src/rust/api.dart';
 import '../audio/audio_capture_channel.dart';
 import '../audio/audio_input_controller.dart';
 import '../audio/practice_audio_root.dart';
+import '../curriculum/v1_lesson.dart';
 import '../midi/keyboard_offset.dart';
 import '../midi/midi_event.dart';
 import '../midi/midi_keyboard.dart';
 import '../practice/loop/metronome.dart';
+import '../practice/loop/practice_outcome.dart';
+import '../practice/loop/practice_rhythm.dart' show RhythmTiming;
 import '../practice/setup/audio_environment.dart';
 import '../practice/setup/setup_profile_store.dart';
 import 'piano_task.dart';
@@ -56,6 +59,23 @@ final class PianoKeyResult {
   /// Of the strikes in which every key was there.
   ({int right, int judged})? get together =>
       _of(report.strikes.map((s) => s.together));
+
+  /// O2-166: whether this run passes a part of a level test. Notes: the share of
+  /// the level, or the count the lesson names for keys looked for one by one;
+  /// as many extra keys as wrong ones are allowed. Timing counts only when the
+  /// delay was measured; else nobody can tell the player from the phone.
+  bool passes(V1Lesson lesson) {
+    final criteria = PassCriteria.forLesson(lesson);
+    final need = lesson.practice.tempo == null && criteria.minCorrect != null
+        ? criteria.minCorrect!
+        : (criteria.minAccuracy * notes - 1e-9).ceil();
+    if (hits < need || extra > notes - need) return false;
+    if (!timingKnown) return true;
+    final timing = onTime;
+    return timing != null &&
+        timing.right / timing.judged + 1e-9 >=
+            (RhythmTiming.onTimeRatio[lesson.level] ?? .75);
+  }
 
   static ({int right, int judged})? _of(Iterable<bool?> verdicts) {
     final judged = verdicts.nonNulls.toList();

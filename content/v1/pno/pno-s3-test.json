@@ -10,24 +10,24 @@
   },
   "explanation": [
     {
-      "en": "The test has four parts. Each part must pass on its own; passed parts are kept, so you only redo the rest.",
-      "tr": "Test dört bölümden oluşur. Her bölüm kendi başına geçmeli; geçtiğin bölümler saklanır, yalnız kalanı tekrarlarsın."
+      "en": "The test has five parts. Each part must pass on its own; passed parts are kept, so you only redo the rest.",
+      "tr": "Test beş bölümden oluşur. Her bölüm kendi başına geçmeli; geçtiğin bölümler saklanır, yalnız kalanı tekrarlarsın."
     },
     {
-      "en": "Part 1, scales: C, G, F and D major and A harmonic minor over two octaves, hands separate, in eighth notes at ♩=69, then the chromatic scale over two octaves.",
-      "tr": "1. bölüm, gamlar: Do, Sol, Fa ve Re majör ile armonik La minör, iki oktav, eller ayrı, ♩=69'da sekizliklerle, ardından iki oktav kromatik gam."
+      "en": "Part 1, scales: C, G, F and D major and A harmonic minor over two octaves, hands separate, in eighth notes at ♩=69. Part 2: the chromatic scale over two octaves, hands separate, in quarter notes at ♩=60.",
+      "tr": "1. bölüm, gamlar: Do, Sol, Fa ve Re majör ile armonik La minör, iki oktav, eller ayrı, ♩=69'da sekizliklerle. 2. bölüm: iki oktav kromatik gam, eller ayrı, ♩=60'ta dörtlüklerle."
     },
     {
-      "en": "Part 2, accompaniment: a new sixteen-bar left-hand part with Alberti and broken-chord patterns at ♩=80.",
-      "tr": "2. bölüm, eşlik: Alberti ve kırık akor kalıplarıyla yeni bir on altı ölçülük sol el bölümü, ♩=80."
+      "en": "Part 3, accompaniment: a new sixteen-bar left-hand part with Alberti and broken-chord patterns at ♩=80.",
+      "tr": "3. bölüm, eşlik: Alberti ve kırık akor kalıplarıyla yeni bir on altı ölçülük sol el bölümü, ♩=80."
     },
     {
-      "en": "Part 3, lead sheet: a new sixteen-bar melody with chord symbols at ♩=72. Play the melody and the chord roots; the line is not played before your try.",
-      "tr": "3. bölüm, lead sheet: akor sembolleriyle yeni bir on altı ölçülük ezgi, ♩=72. Ezgiyi ve akor köklerini çal; dizi denemenden önce çalınmaz."
+      "en": "Part 4, lead sheet: a new sixteen-bar melody at ♩=72, with the root of each chord in the left hand. The line is not played before your try.",
+      "tr": "4. bölüm, lead sheet: ♩=72'de yeni bir on altı ölçülük ezgi, sol elde her akorun kökü. Dizi denemenden önce çalınmaz."
     },
     {
-      "en": "Part 4, piece: one public-domain piece from Level 3 in its one-new-note version. The full version can be played with MIDI and does not decide the result.",
-      "tr": "4. bölüm, eser: Seviye 3'ten kamu malı bir eser, tek yeni nota sürümünde. Tam sürüm MIDI ile çalınabilir ve sonucu belirlemez."
+      "en": "Part 5, piece: the right hand of the Minuet in G by Petzold at ♩=80, without the repeats.",
+      "tr": "5. bölüm, eser: Petzold'un Sol Majör Menuet'inin sağ eli, ♩=80, tekrarlar olmadan."
     },
     {
       "en": "In every part only one new note starts at a time. With a MIDI keyboard connected, MIDI gives the result.",
@@ -40,8 +40,8 @@
       "KL"
     ],
     "brief": {
-      "en": "Click for all parts. Parts 1, 2 and 4 can be heard first by piano synthesis at the target tempo; the part 3 line is played only after your try.",
-      "tr": "Tüm bölümler için klik. 1., 2. ve 4. bölümler önce hedef tempoda piyano sentezinde dinlenebilir; 3. bölüm dizisi yalnız denemenden sonra çalınır."
+      "en": "Click for all parts. Parts 1, 2 and 5 can be heard first by piano synthesis at the target tempo; the lines of parts 3 and 4 are played only after your try.",
+      "tr": "Tüm bölümler için klik. 1., 2. ve 5. bölümler önce hedef tempoda piyano sentezinde dinlenebilir; 3. ve 4. bölümün dizileri yalnız denemenden sonra çalınır."
     }
   },
   "practice": {
@@ -53,14 +53,100 @@
       "A6"
     ],
     "task": {
-      "en": "Complete four parts. 1 Scales: C, G, F, D major and A harmonic minor, two octaves, hands separate, eighth notes at ♩=69, plus the chromatic scale over two octaves. 2 Accompaniment: a new sixteen-bar left-hand part, Alberti and broken chords, at ♩=80. 3 Lead sheet: a new sixteen-bar melody with chord roots at ♩=72. 4 Piece: a Level 3 public-domain piece, one-new-note version, at its target tempo.",
-      "tr": "Dört bölümü tamamla. 1 Gamlar: Do, Sol, Fa, Re majör ve armonik La minör, iki oktav, eller ayrı, ♩=69'da sekizlikler, ardından iki oktav kromatik gam. 2 Eşlik: ♩=80'de Alberti ve kırık akorlu yeni bir on altı ölçülük sol el bölümü. 3 Lead sheet: ♩=72'de akor kökleriyle yeni bir on altı ölçülük ezgi. 4 Eser: Seviye 3'ten kamu malı bir eser, tek yeni nota sürümü, kendi hedef temposunda."
+      "en": "Complete five parts. 1 Scales: C, G, F, D major and A harmonic minor, two octaves, hands separate, eighth notes at ♩=69. 2 Chromatic scale: two octaves, hands separate, quarter notes at ♩=60. 3 Accompaniment: a new sixteen-bar left-hand part, Alberti and broken chords, at ♩=80. 4 Lead sheet: a new sixteen-bar melody with chord roots at ♩=72. 5 Piece: the right hand of the Minuet in G at ♩=80.",
+      "tr": "Beş bölümü tamamla. 1 Gamlar: Do, Sol, Fa, Re majör ve armonik La minör, iki oktav, eller ayrı, ♩=69'da sekizlikler. 2 Kromatik gam: iki oktav, eller ayrı, ♩=60'ta dörtlükler. 3 Eşlik: ♩=80'de Alberti ve kırık akorlu yeni bir on altı ölçülük sol el bölümü. 4 Lead sheet: ♩=72'de akor kökleriyle yeni bir on altı ölçülük ezgi. 5 Eser: Sol Majör Menuet'in sağ eli, ♩=80."
     },
+    "sections": [
+      {
+        "title": {
+          "en": "Scales over two octaves at ♩=69",
+          "tr": "İki oktav gamlar, ♩=69"
+        },
+        "kind": "keys",
+        "hands": {
+          "right": "C4:e D4:e E4:e F4:e G4:e A4:e B4:e C5:e | D5:e E5:e F5:e G5:e A5:e B5:e C6:e B5:e | A5:e G5:e F5:e E5:e D5:e C5:e B4:e A4:e | G4:e F4:e E4:e D4:e C4:h | wr | wr | wr | wr | wr | wr | G4:e A4:e B4:e C5:e D5:e E5:e F♯5:e G5:e | A5:e B5:e C6:e D6:e E6:e F♯6:e G6:e F♯6:e | E6:e D6:e C6:e B5:e A5:e G5:e F♯5:e E5:e | D5:e C5:e B4:e A4:e G4:h | wr | wr | wr | wr | wr | wr | F4:e G4:e A4:e B♭4:e C5:e D5:e E5:e F5:e | G5:e A5:e B♭5:e C6:e D6:e E6:e F6:e E6:e | D6:e C6:e B♭5:e A5:e G5:e F5:e E5:e D5:e | C5:e B♭4:e A4:e G4:e F4:h | wr | wr | wr | wr | wr | wr | D4:e E4:e F♯4:e G4:e A4:e B4:e C♯5:e D5:e | E5:e F♯5:e G5:e A5:e B5:e C♯6:e D6:e C♯6:e | B5:e A5:e G5:e F♯5:e E5:e D5:e C♯5:e B4:e | A4:e G4:e F♯4:e E4:e D4:h | wr | wr | wr | wr | wr | wr | A4:e B4:e C5:e D5:e E5:e F5:e G♯5:e A5:e | B5:e C6:e D6:e E6:e F6:e G♯6:e A6:e G♯6:e | F6:e E6:e D6:e C6:e B5:e A5:e G♯5:e F5:e | E5:e D5:e C5:e B4:e A4:h | wr | wr | wr | wr | wr",
+          "left": "wr | wr | wr | wr | wr | C2:e D2:e E2:e F2:e G2:e A2:e B2:e C3:e | D3:e E3:e F3:e G3:e A3:e B3:e C4:e B3:e | A3:e G3:e F3:e E3:e D3:e C3:e B2:e A2:e | G2:e F2:e E2:e D2:e C2:h | wr | wr | wr | wr | wr | wr | G2:e A2:e B2:e C3:e D3:e E3:e F♯3:e G3:e | A3:e B3:e C4:e D4:e E4:e F♯4:e G4:e F♯4:e | E4:e D4:e C4:e B3:e A3:e G3:e F♯3:e E3:e | D3:e C3:e B2:e A2:e G2:h | wr | wr | wr | wr | wr | wr | F2:e G2:e A2:e B♭2:e C3:e D3:e E3:e F3:e | G3:e A3:e B♭3:e C4:e D4:e E4:e F4:e E4:e | D4:e C4:e B♭3:e A3:e G3:e F3:e E3:e D3:e | C3:e B♭2:e A2:e G2:e F2:h | wr | wr | wr | wr | wr | wr | D2:e E2:e F♯2:e G2:e A2:e B2:e C♯3:e D3:e | E3:e F♯3:e G3:e A3:e B3:e C♯4:e D4:e C♯4:e | B3:e A3:e G3:e F♯3:e E3:e D3:e C♯3:e B2:e | A2:e G2:e F♯2:e E2:e D2:h | wr | wr | wr | wr | wr | wr | A2:e B2:e C3:e D3:e E3:e F3:e G♯3:e A3:e | B3:e C4:e D4:e E4:e F4:e G♯4:e A4:e G♯4:e | F4:e E4:e D4:e C4:e B3:e A3:e G♯3:e F3:e | E3:e D3:e C3:e B2:e A2:h"
+        },
+        "sequence": "C4:e D4:e E4:e F4:e G4:e A4:e B4:e C5:e | D5:e E5:e F5:e G5:e A5:e B5:e C6:e B5:e | A5:e G5:e F5:e E5:e D5:e C5:e B4:e A4:e | G4:e F4:e E4:e D4:e C4:h | wr | C2:e D2:e E2:e F2:e G2:e A2:e B2:e C3:e | D3:e E3:e F3:e G3:e A3:e B3:e C4:e B3:e | A3:e G3:e F3:e E3:e D3:e C3:e B2:e A2:e | G2:e F2:e E2:e D2:e C2:h | wr | G4:e A4:e B4:e C5:e D5:e E5:e F♯5:e G5:e | A5:e B5:e C6:e D6:e E6:e F♯6:e G6:e F♯6:e | E6:e D6:e C6:e B5:e A5:e G5:e F♯5:e E5:e | D5:e C5:e B4:e A4:e G4:h | wr | G2:e A2:e B2:e C3:e D3:e E3:e F♯3:e G3:e | A3:e B3:e C4:e D4:e E4:e F♯4:e G4:e F♯4:e | E4:e D4:e C4:e B3:e A3:e G3:e F♯3:e E3:e | D3:e C3:e B2:e A2:e G2:h | wr | F4:e G4:e A4:e B♭4:e C5:e D5:e E5:e F5:e | G5:e A5:e B♭5:e C6:e D6:e E6:e F6:e E6:e | D6:e C6:e B♭5:e A5:e G5:e F5:e E5:e D5:e | C5:e B♭4:e A4:e G4:e F4:h | wr | F2:e G2:e A2:e B♭2:e C3:e D3:e E3:e F3:e | G3:e A3:e B♭3:e C4:e D4:e E4:e F4:e E4:e | D4:e C4:e B♭3:e A3:e G3:e F3:e E3:e D3:e | C3:e B♭2:e A2:e G2:e F2:h | wr | D4:e E4:e F♯4:e G4:e A4:e B4:e C♯5:e D5:e | E5:e F♯5:e G5:e A5:e B5:e C♯6:e D6:e C♯6:e | B5:e A5:e G5:e F♯5:e E5:e D5:e C♯5:e B4:e | A4:e G4:e F♯4:e E4:e D4:h | wr | D2:e E2:e F♯2:e G2:e A2:e B2:e C♯3:e D3:e | E3:e F♯3:e G3:e A3:e B3:e C♯4:e D4:e C♯4:e | B3:e A3:e G3:e F♯3:e E3:e D3:e C♯3:e B2:e | A2:e G2:e F♯2:e E2:e D2:h | wr | A4:e B4:e C5:e D5:e E5:e F5:e G♯5:e A5:e | B5:e C6:e D6:e E6:e F6:e G♯6:e A6:e G♯6:e | F6:e E6:e D6:e C6:e B5:e A5:e G♯5:e F5:e | E5:e D5:e C5:e B4:e A4:h | wr | A2:e B2:e C3:e D3:e E3:e F3:e G♯3:e A3:e | B3:e C4:e D4:e E4:e F4:e G♯4:e A4:e G♯4:e | F4:e E4:e D4:e C4:e B3:e A3:e G♯3:e F3:e | E3:e D3:e C3:e B2:e A2:h",
+        "tempo": {
+          "open": 69,
+          "target": 69
+        },
+        "source": "Görev metni, bölüm 1; satır pno-s3-m10-12 ile aynı."
+      },
+      {
+        "title": {
+          "en": "Chromatic scale at ♩=60",
+          "tr": "Kromatik gam, ♩=60"
+        },
+        "kind": "keys",
+        "hands": {
+          "right": "C4 C♯4 D4 D♯4 | E4 F4 F♯4 G4 | G♯4 A4 A♯4 B4 | C5 C♯5 D5 D♯5 | E5 F5 F♯5 G5 | G♯5 A5 A♯5 B5 | C6 B5 B♭5 A5 | A♭5 G5 G♭5 F5 | E5 E♭5 D5 D♭5 | C5 B4 B♭4 A4 | A♭4 G4 G♭4 F4 | E4 E♭4 D4 D♭4 | C4:w | wr | wr | wr | wr | wr | wr | wr | wr | wr | wr | wr | wr | wr | wr",
+          "left": "wr | wr | wr | wr | wr | wr | wr | wr | wr | wr | wr | wr | wr | wr | C3 C♯3 D3 D♯3 | E3 F3 F♯3 G3 | G♯3 A3 A♯3 B3 | C4 C♯4 D4 D♯4 | E4 F4 F♯4 G4 | G♯4 A4 A♯4 B4 | C5 B4 B♭4 A4 | A♭4 G4 G♭4 F4 | E4 E♭4 D4 D♭4 | C4 B3 B♭3 A3 | A♭3 G3 G♭3 F3 | E3 E♭3 D3 D♭3 | C3:w"
+        },
+        "sequence": "C4 C♯4 D4 D♯4 | E4 F4 F♯4 G4 | G♯4 A4 A♯4 B4 | C5 C♯5 D5 D♯5 | E5 F5 F♯5 G5 | G♯5 A5 A♯5 B5 | C6 B5 B♭5 A5 | A♭5 G5 G♭5 F5 | E5 E♭5 D5 D♭5 | C5 B4 B♭4 A4 | A♭4 G4 G♭4 F4 | E4 E♭4 D4 D♭4 | C4:w | wr | C3 C♯3 D3 D♯3 | E3 F3 F♯3 G3 | G♯3 A3 A♯3 B3 | C4 C♯4 D4 D♯4 | E4 F4 F♯4 G4 | G♯4 A4 A♯4 B4 | C5 B4 B♭4 A4 | A♭4 G4 G♭4 F4 | E4 E♭4 D4 D♭4 | C4 B3 B♭3 A3 | A♭3 G3 G♭3 F3 | E3 E♭3 D3 D♭3 | C3:w",
+        "tempo": {
+          "open": 60,
+          "target": 60
+        },
+        "source": "Görev metni, bölüm 2; satır pno-s3-m14-01 ile aynı."
+      },
+      {
+        "title": {
+          "en": "Accompaniment: a new sixteen-bar left-hand part at ♩=80",
+          "tr": "Eşlik: ♩=80'de yeni bir on altı ölçülük sol el bölümü"
+        },
+        "kind": "keys",
+        "line": {
+          "form": "accompaniment",
+          "bars": 16,
+          "derivedFrom": "Alberti ve kırık akor kalıpları, dört ölçüde bir değişir; pno-s3-m11."
+        },
+        "tempo": {
+          "open": 80,
+          "target": 80
+        },
+        "source": "Görev metni, bölüm 3: \"Alberti and broken chords, at ♩=80\"."
+      },
+      {
+        "title": {
+          "en": "Lead sheet: a new sixteen-bar melody with chord roots at ♩=72",
+          "tr": "Lead sheet: ♩=72'de akor kökleriyle yeni bir on altı ölçülük ezgi"
+        },
+        "kind": "keys",
+        "line": {
+          "form": "leadSheet",
+          "bars": 16,
+          "derivedFrom": "Sol elde kök, sağ elde ezgi; C, F, G, Am; pno-s3-m13."
+        },
+        "tempo": {
+          "open": 72,
+          "target": 72
+        },
+        "source": "Görev metni, bölüm 4: \"chord roots at ♩=72\"."
+      },
+      {
+        "title": {
+          "en": "Minuet in G, right hand, at ♩=80",
+          "tr": "Sol Majör Menuet, sağ el, ♩=80"
+        },
+        "kind": "keys",
+        "hands": {
+          "right": "3/4: D5:q G4:e A4:e B4:e C5:e | D5:q G4:q G4:q | E5:q C5:e D5:e E5:e F♯5:e | G5:q G4:q G4:q | C5:q D5:e C5:e B4:e A4:e | B4:q C5:e B4:e A4:e G4:e | F♯4:q G4:e A4:e B4:e G4:e | A4:h. | D5:q G4:e A4:e B4:e C5:e | D5:q G4:q G4:q | E5:q C5:e D5:e E5:e F♯5:e | G5:q G4:q G4:q | C5:q D5:e C5:e B4:e A4:e | B4:q C5:e B4:e A4:e G4:e | A4:q B4:e A4:e G4:e F♯4:e | G4:h. | B5:q G5:e A5:e B5:e G5:e | A5:q D5:e E5:e F♯5:e D5:e | G5:q E5:e F♯5:e G5:e D5:e | C♯5:q B4:e C♯5:e A4:q | A4:e B4:e C♯5:e D5:e E5:e F♯5:e | G5:q F♯5:q E5:q | F♯5:q A4:q C♯5:q | D5:h. | D5:q G4:e F♯4:e G4:q | E5:q G4:e F♯4:e G4:q | D5:q C5:q B4:q | A4:e G4:e F♯4:e G4:e A4:q | D4:e E4:e F♯4:e G4:e A4:e B4:e | C5:q B4:q A4:q | B4:e D5:e G4:q F♯4:q | G4:h."
+        },
+        "sequence": "3/4: D5:q G4:e A4:e B4:e C5:e | D5:q G4:q G4:q | E5:q C5:e D5:e E5:e F♯5:e | G5:q G4:q G4:q | C5:q D5:e C5:e B4:e A4:e | B4:q C5:e B4:e A4:e G4:e | F♯4:q G4:e A4:e B4:e G4:e | A4:h. | D5:q G4:e A4:e B4:e C5:e | D5:q G4:q G4:q | E5:q C5:e D5:e E5:e F♯5:e | G5:q G4:q G4:q | C5:q D5:e C5:e B4:e A4:e | B4:q C5:e B4:e A4:e G4:e | A4:q B4:e A4:e G4:e F♯4:e | G4:h. | B5:q G5:e A5:e B5:e G5:e | A5:q D5:e E5:e F♯5:e D5:e | G5:q E5:e F♯5:e G5:e D5:e | C♯5:q B4:e C♯5:e A4:q | A4:e B4:e C♯5:e D5:e E5:e F♯5:e | G5:q F♯5:q E5:q | F♯5:q A4:q C♯5:q | D5:h. | D5:q G4:e F♯4:e G4:q | E5:q G4:e F♯4:e G4:q | D5:q C5:q B4:q | A4:e G4:e F♯4:e G4:e A4:q | D4:e E4:e F♯4:e G4:e A4:e B4:e | C5:q B4:q A4:q | B4:e D5:e G4:q F♯4:q | G4:h.",
+        "tempo": {
+          "open": 80,
+          "target": 80
+        },
+        "source": "Görev metni, bölüm 5; satır pno-s3-m14-04 ile aynı."
+      }
+    ],
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "Each part passes on its own: Level 3 note and timing accuracy at that part's target tempo. The full version of the piece in part 4 does not count.",
-        "tr": "Her bölüm kendi başına geçer: o bölümün hedef temposunda Seviye 3 nota ve zamanlama ölçütü. 4. bölümdeki eserin tam sürümü sayılmaz."
+        "en": "Each part passes on its own at its target tempo: at least 85% of the notes right. Timing counts only with a connected keyboard whose delay was measured.",
+        "tr": "Her bölüm kendi hedef temposunda, kendi başına geçer: notaların en az %85'i doğru. Zamanlama yalnız gecikmesi ölçülmüş bağlı bir klavyeyle sayılır."
       }
     }
   },

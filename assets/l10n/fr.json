@@ -2525,6 +2525,9 @@
 "2c15193138ed576e":"Rapproche le téléphone ou joue un peu plus fort, puis réessaie.",
 "7f06659fb44bf4ad":"✓ juste · ◆ autre note · ◯ pas jouée ou pas entendue nettement",
 "c68574338dbf1a50":"Le nombre après une note indique combien de temps elle dure ; sans nombre, elle dure un temps. Un tiret est un silence.",
-"1168c645308a8d40":"Tu entends d’abord une mesure de clics, puis tu joues avec le clic. Ton timing n’est pas évalué."
+"1168c645308a8d40":"Tu entends d’abord une mesure de clics, puis tu joues avec le clic. Ton timing n’est pas évalué.",
+"3eca322411ad1891":"Retour au test",
+"cbb2102dc91dafe8":"C'est un seul essai. Quand il se termine, reviens au test ; pour un autre essai, relance la partie.",
+"dfe7f62d22fad602":"Ce test avance partie par partie. Tu joues ou frappes chaque partie et l'app l'évalue. La page de chaque partie montre ce que l'app utilise pour cela."
 }
 }

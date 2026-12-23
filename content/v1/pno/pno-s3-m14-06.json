@@ -26,8 +26,8 @@
       "tr": "Sol el uzun bir nota tutarken, sağ el hareket ederken o notayı saymayı sürdür."
     },
     {
-      "en": "The microphone result here is experimental: it does not lock your progress. With a MIDI keyboard the result is exact.",
-      "tr": "Buradaki mikrofon sonucu deneyseldir: ilerlemeni kilitlemez. MIDI klavyeyle sonuç kesindir."
+      "en": "The microphone can't judge keys that sound together, so here it gives no result. A connected keyboard lets the app judge this line.",
+      "tr": "Mikrofon birlikte tınlayan tuşları değerlendiremez; bu yüzden burada sonuç vermez. Bağlı bir klavyeyle uygulama bu diziyi değerlendirebilir."
     }
   ],
   "referenceAudio": {

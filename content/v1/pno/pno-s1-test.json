@@ -38,27 +38,87 @@
     "measurement": ["M!"],
     "engineSteps": ["A3", "A6"],
     "task": {
-      "en": "Complete four parts. 1 Keyboard: 8 note names; tap the key on screen, then play it. 2 Right hand: a new eight-bar line in C position at ♩=80. 3 Left hand and alternating hands: a new eight-bar line at ♩=76. 4 Rhythm reading: a new four-bar line at ♩=70.",
-      "tr": "Dört bölümü tamamla. 1 Klavye: 8 nota adı; tuşa ekranda dokun, sonra çal. 2 Sağ el: ♩=80'de Do konumunda yeni bir sekiz ölçülük dizi. 3 Sol el ve sırayla çalan eller: ♩=76'da yeni bir sekiz ölçülük dizi. 4 Ritim okuma: ♩=70'te yeni bir dört ölçülük dizi."
+      "en": "Complete four parts. 1 Keyboard: the app names 8 keys one after another; find and play each one. 2 Right hand: a new eight-bar line at ♩=80. 3 Left hand and hands in turn: a new eight-bar line at ♩=76. 4 Rhythm reading: clap a new four-bar line at ♩=70.",
+      "tr": "Dört bölümü tamamla. 1 Klavye: uygulama 8 tuşun adını sırayla söyler; her birini bul ve çal. 2 Sağ el: ♩=80'de yeni bir sekiz ölçülük dizi. 3 Sol el ve sırayla çalan eller: ♩=76'da yeni bir sekiz ölçülük dizi. 4 Ritim okuma: ♩=70'te yeni bir dört ölçülük diziyi alkışla."
     },
+    "sections": [
+      {
+        "title": {
+          "en": "Keyboard: 8 named keys",
+          "tr": "Klavye: adı söylenen 8 tuş"
+        },
+        "kind": "keys",
+        "line": {
+          "form": "namedKeys",
+          "bars": 4,
+          "derivedFrom": "pno-s1-m01 tuş adları; aralık eski `drill` alanından: C2–C5, siyah tuşlar dahil."
+        },
+        "source": "Görev metni, bölüm 1: \"8 keys one after another\"; her denemede yeni."
+      },
+      {
+        "title": {
+          "en": "Right hand: a new eight-bar line at ♩=80",
+          "tr": "Sağ el: ♩=80'de yeni bir sekiz ölçülük dizi"
+        },
+        "kind": "keys",
+        "line": {
+          "form": "rightHand",
+          "bars": 8,
+          "derivedFrom": "Do konumunda beş parmak, adım ve üçlü; Seviye 1 sağ el modülü."
+        },
+        "tempo": {
+          "open": 80,
+          "target": 80
+        },
+        "source": "Görev metni, bölüm 2: \"a new eight-bar line at ♩=80\"."
+      },
+      {
+        "title": {
+          "en": "Left hand and hands in turn: a new eight-bar line at ♩=76",
+          "tr": "Sol el ve sırayla çalan eller: ♩=76'da yeni bir sekiz ölçülük dizi"
+        },
+        "kind": "keys",
+        "line": {
+          "form": "handsInTurn",
+          "bars": 8,
+          "derivedFrom": "Do konumu, el iki ölçüde bir değişir; Seviye 1 sol el modülü."
+        },
+        "tempo": {
+          "open": 76,
+          "target": 76
+        },
+        "source": "Görev metni, bölüm 3: \"a new eight-bar line at ♩=76\"."
+      },
+      {
+        "title": {
+          "en": "Rhythm reading: clap a new four-bar line at ♩=70",
+          "tr": "Ritim okuma: ♩=70'te yeni bir dört ölçülük diziyi alkışla"
+        },
+        "kind": "clap",
+        "clap": {
+          "values": [
+            "quarter",
+            "half",
+            "eighthPair"
+          ],
+          "bars": 4,
+          "lines": 1,
+          "tempo": {
+            "open": 70,
+            "target": 70
+          },
+          "derivedFrom": "Modülden türetildi, kaynak satırlar: pno-s1-m04-01 `4/4: q q h | w | C4:h C4:q C4:q | C4:w`; pno-s1-m04-06 `4/4: C4:e D4:e E4:q E4:e F4:e G4:q | G4:e F4:e E4:q D4:h | E4:e F4:e E4:e D4:e C4:q E4:q | D4:e C4:e D4:q C4:h`. Sus yok."
+        },
+        "source": "Görev metni, bölüm 4: \"clap a new four-bar line at ♩=70\"."
+      }
+    ],
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "Each part passes on its own. Keyboard: at least 7 of 8 notes found and played. Right hand, left hand and rhythm reading: Level 1 note and timing accuracy at the target tempo.",
-        "tr": "Her bölüm kendi başına geçer. Klavye: 8 notanın en az 7'si bulunup çalınır. Sağ el, sol el ve ritim okuma: hedef tempoda Seviye 1 nota ve zamanlama ölçütü."
+        "en": "Each part passes on its own. Keyboard: at least 7 of 8 keys right. Right hand and left hand: at least 80% of the notes right at the target tempo; timing counts only with a connected keyboard whose delay was measured. Rhythm reading: Level 1 timing accuracy.",
+        "tr": "Her bölüm kendi başına geçer. Klavye: 8 tuşun en az 7'si doğru. Sağ el ve sol el: hedef tempoda notaların en az %80'i doğru; zamanlama yalnız gecikmesi ölçülmüş bağlı bir klavyeyle sayılır. Ritim okuma: Seviye 1 zamanlama ölçütü."
       },
       "minCorrect": 7
-    },
-    "drill": {
-      "type": "diagram_match",
-      "count": 8,
-      "params": {
-        "set": "keyboard_note_names",
-        "diagram": "keyboard",
-        "range": ["C2", "C5"],
-        "accidentals": true,
-        "playNotes": true
-      }
     }
   },
   "fallback": "held",

@@ -19,8 +19,8 @@
       "tr": "Nota adları aynıdır, parmaklar ise aynalanır. Yukarı çıkarken sağ el 1-2-3-4-5, sol el 5-4-3-2-1 çalar."
     },
     {
-      "en": "The microphone hears the two keys of an octave as one note. Aim to land both keys at the same moment.",
-      "tr": "Mikrofon bir oktavın iki tuşunu tek nota olarak duyar. İki tuşu aynı anda indirmeyi hedefle."
+      "en": "The microphone can't tell the two keys of an octave apart, so it gives no result here. Aim to land both keys at the same moment.",
+      "tr": "Mikrofon bir oktavın iki tuşunu birbirinden ayıramaz; bu yüzden burada sonuç vermez. İki tuşu aynı anda indirmeyi hedefle."
     },
     {
       "en": "Release both keys together too, just before the next pair.",

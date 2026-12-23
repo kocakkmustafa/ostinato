@@ -2525,6 +2525,9 @@
 "2c15193138ed576e":"Avvicina il telefono o suona un po’ più forte, poi riprova.",
 "7f06659fb44bf4ad":"✓ giusta · ◆ un’altra nota · ◯ non suonata o non sentita chiaramente",
 "c68574338dbf1a50":"Il numero dopo una nota indica quanti tempi dura; senza numero dura un tempo. Un trattino è una pausa.",
-"1168c645308a8d40":"Prima senti una battuta di clic, poi suoni insieme al clic. La precisione ritmica non viene valutata."
+"1168c645308a8d40":"Prima senti una battuta di clic, poi suoni insieme al clic. La precisione ritmica non viene valutata.",
+"3eca322411ad1891":"Torna al test",
+"cbb2102dc91dafe8":"Questo è un solo tentativo. Quando finisce, torna al test; per un altro tentativo, ricomincia la parte.",
+"dfe7f62d22fad602":"Questo test procede parte per parte. Suoni o batti ogni parte e l'app la valuta. La pagina di ogni parte mostra che cosa usa l'app per farlo."
 }
 }

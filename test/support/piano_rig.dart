@@ -56,12 +56,16 @@ final class PianoRig {
     bool keyboard = true,
     bool bluetooth = true,
     List<String> outputs = const ['Speaker'],
+    this.test,
   }) : task = PianoTask.of(lesson)!,
        offered = keyboard,
        phone = MidiScreenRig(bluetooth: bluetooth, outputs: outputs);
 
   final PianoTask task;
   final bool offered;
+
+  /// The page as one try at a part of a level test.
+  final PianoTestTry? test;
   final MidiScreenRig phone;
 
   static const anchorUs = 500000;
@@ -84,6 +88,7 @@ final class PianoRig {
     createAudio: createAudio,
     loadJudge: () async {},
     port: (_) => null,
+    test: test,
     openSettings: () async {
       settingsOpened++;
       return true;

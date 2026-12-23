@@ -14,12 +14,12 @@
       "tr": "Bu geçiş Seviye 3'ün son modülünü kapatır. Bu modülde öğrendiğin bir parçayı seçersin."
     },
     {
-      "en": "The microphone measures the one-new-note version of the piece: only one new note starts at a time.",
-      "tr": "Mikrofon parçanın tek yeni nota sürümünü ölçer: aynı anda yalnız bir yeni nota başlar."
+      "en": "In the one-new-note version of the piece only one new note starts at a time.",
+      "tr": "Parçanın tek yeni nota sürümünde aynı anda yalnız bir yeni nota başlar."
     },
     {
-      "en": "The full version, with both hands starting together, can be played with a MIDI keyboard or as an experimental try. It does not decide the result.",
-      "tr": "İki elin birlikte başladığı tam sürüm MIDI klavyeyle ya da deneysel bir denemeyle çalınabilir. Sonucu belirlemez."
+      "en": "The full version, with both hands starting together, can be played as a free try. It does not decide the result.",
+      "tr": "İki elin birlikte başladığı tam sürüm serbest bir deneme olarak çalınabilir. Sonucu belirlemez."
     },
     {
       "en": "The piece passes at the target tempo of its own lesson. Use your plan from the last lesson: map, slow tempo, loops, tempo ladder.",

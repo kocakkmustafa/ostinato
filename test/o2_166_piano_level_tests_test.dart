@@ -1,0 +1,452 @@
+// O2-166: the three piano level tests as parts that are played. The judge is
+// the real one; keyboard and microphone are stand-ins.
+import 'dart:math' as math;
+
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:ostinato/app/audio/mic_permission_gate.dart';
+import 'package:ostinato/app/curriculum/v1_lesson.dart';
+import 'package:ostinato/app/design/ostinato_theme.dart';
+import 'package:ostinato/app/midi/midi_event.dart';
+import 'package:ostinato/app/midi/midi_keyboard_host.dart';
+import 'package:ostinato/app/piano/piano_copy.dart';
+import 'package:ostinato/app/piano/piano_key_run.dart';
+import 'package:ostinato/app/piano/piano_line_maker.dart';
+import 'package:ostinato/app/piano/piano_task.dart';
+import 'package:ostinato/app/piano/piano_task_screen.dart';
+import 'package:ostinato/app/practice/loop/practice_judge.dart';
+import 'package:ostinato/app/practice/loop/practice_marks.dart';
+import 'package:ostinato/app/practice/loop/practice_progress_store.dart';
+import 'package:ostinato/app/practice/loop/v1_course_catalog.dart';
+import 'package:ostinato/app/practice/loop/v1_lesson_reader_screen.dart';
+import 'package:ostinato/app/test_flow/test_flow_copy.dart';
+import 'package:ostinato/app/test_flow/test_flow_screen.dart';
+import 'package:ostinato/app/test_flow/test_flow_store.dart';
+import 'package:ostinato/src/rust/api.dart';
+import 'package:ostinato/src/rust/frb_generated.dart';
+import 'package:permission_handler/permission_handler.dart';
+
+import 'support/localized_widget_ready.dart';
+import 'support/piano_rig.dart';
+
+const _tests = ['pno-s1-test', 'pno-s2-test', 'pno-s3-test'];
+
+/// The parts that ask for a line of the course, and the lesson it is from.
+const _written = {
+  ('pno-s2-test', 0): 'pno-s2-m05-12',
+  ('pno-s2-test', 1): 'pno-s2-m06-12',
+  ('pno-s2-test', 2): 'pno-s2-m07-11',
+  ('pno-s3-test', 0): 'pno-s3-m10-12',
+  ('pno-s3-test', 1): 'pno-s3-m14-01',
+  ('pno-s3-test', 4): 'pno-s3-m14-04',
+};
+
+Finder _key(String name) => find.byKey(Key(name));
+
+Future<void> _settle(WidgetTester t) async {
+  for (var i = 0; i < 12; i++) {
+    await t.pump(const Duration(milliseconds: 1));
+  }
+}
+
+Future<void> _tap(WidgetTester t, String key) async {
+  await t.tap(_key(key));
+  await _settle(t);
+}
+
+Future<void> _show(WidgetTester t, Widget screen) async {
+  t.view.physicalSize = const Size(420, 4000);
+  t.view.devicePixelRatio = 1;
+  addTearDown(t.view.reset);
+  await t.pumpWidget(MaterialApp(theme: ostinatoTheme(), home: screen));
+  await _settle(t);
+}
+
+/// A made or written line of a part as the task the page gets.
+PianoTask _task(V1Lesson test, V1TestSection part, [int seed = 0]) {
+  final made = part.line == null
+      ? (hands: part.hands!, sequence: part.sequence!)
+      : makePianoLine(part.line!, math.Random(seed));
+  return PianoTask.of(
+    test.forKeys(part, hands: made.hands, sequence: made.sequence),
+  )!;
+}
+
+void main() {
+  setUpAll(() async {
+    await prepareRootTranslations();
+    await loadHostKeyJudge();
+  });
+  tearDownAll(RustLib.dispose);
+  setUp(() {
+    MicPermissionGate.resetForTest();
+    MicPermissionGate.status = () async => PermissionStatus.granted;
+  });
+  tearDown(MicPermissionGate.resetForTest);
+
+  test('every part is played or clapped, and all of them decide', () {
+    final kinds = {
+      for (final id in _tests)
+        id: [for (final p in pianoLesson(id).practice.sections) p.kind.name],
+    };
+    expect(kinds, {
+      'pno-s1-test': ['keys', 'keys', 'keys', 'clap'],
+      'pno-s2-test': ['keys', 'keys', 'keys', 'keys', 'keys'],
+      'pno-s3-test': ['keys', 'keys', 'keys', 'keys', 'keys'],
+    });
+    for (final id in _tests) {
+      final parts = pianoLesson(id).practice.sections;
+      expect(parts.every((p) => p.required), isTrue, reason: id);
+      for (final (i, p) in parts.indexed) {
+        final source = _written[(id, i)];
+        expect(p.hands == null, source == null, reason: '$id $i');
+        if (source == null) continue;
+        final from = pianoLesson(source).practice;
+        expect(
+          (p.hands!.right, p.hands!.left, p.sequence, p.tempo!.target),
+          (
+            from.hands!.right,
+            from.hands!.left,
+            from.sequence,
+            from.tempo!.target,
+          ),
+          reason: '$id $i',
+        );
+      }
+    }
+  });
+
+  test('a made line never has two keys at once, and it changes', () {
+    for (final id in _tests) {
+      final test = pianoLesson(id);
+      for (final part in test.practice.sections) {
+        final spec = part.line;
+        if (spec == null) continue;
+        final seen = <String>{};
+        for (var seed = 0; seed < 200; seed++) {
+          final task = _task(test, part, seed);
+          final why =
+              '${part.title.en}, seed $seed: ${task.hands.right} / '
+              '${task.hands.left}';
+          final line = task.schedule(judgeKeyRun);
+          expect(SingleKeyLine.of(task, line), isNotNull, reason: why);
+          expect(line.beatsPerBar, 4, reason: why);
+          expect(barCountOf(line), spec.bars, reason: why);
+          expect(line.totalBeats, spec.bars * 4, reason: why);
+          expect(
+            line.notes.every((n) => n.midi >= 36 && n.midi <= 84),
+            isTrue,
+            reason: why,
+          );
+          expect(
+            {for (final n in line.notes) n.leftHand},
+            switch (spec.form) {
+              V1KeyForm.namedKeys || V1KeyForm.rightHand => {false},
+              V1KeyForm.accompaniment => {true},
+              _ => {true, false},
+            },
+            reason: why,
+          );
+          if (spec.form == V1KeyForm.namedKeys) {
+            expect({for (final n in line.notes) n.midi}, hasLength(8));
+          }
+          seen.add(task.lesson.practice.sequence!);
+        }
+        expect(seen.length, greaterThan(20), reason: part.title.en);
+      }
+    }
+  });
+
+  test('the written parts can be judged by the microphone too', () {
+    for (final (id, i) in _written.keys) {
+      final test = pianoLesson(id);
+      final task = _task(test, test.practice.sections[i]);
+      expect(
+        SingleKeyLine.of(task, task.schedule(judgeKeyRun)),
+        isNotNull,
+        reason: '$id $i',
+      );
+    }
+  });
+
+  group('what passes', () {
+    /// A run of [task] without its first [wrong] keys, with [extra] keys more
+    /// and every key [lateMs] late.
+    PianoKeyResult played(
+      PianoTask task, {
+      int wrong = 0,
+      int extra = 0,
+      double lateMs = 0,
+      bool calibrated = true,
+    }) {
+      final line = task.schedule(judgeKeyRun);
+      final bpm = task.tempo?.target.toDouble();
+      final beat = 60000 / (bpm ?? 60);
+      return PianoKeyResult(
+        source: const MidiSource(id: 'kbd', name: 'Test keys'),
+        report: judgeKeyRun(
+          input: task.input(
+            presses: [
+              for (final n in line.notes.skip(wrong))
+                KeyRunPress(
+                  midi: n.midi,
+                  downMs: n.startBeat * beat + lateMs,
+                  upMs: (n.startBeat + n.holdBeats * .9) * beat + lateMs,
+                ),
+              for (var i = 0; i < extra; i++)
+                KeyRunPress(midi: 21, downMs: 40.0 * i, upMs: 40.0 * i + 20),
+            ],
+            bpm: bpm,
+            calibrated: calibrated,
+          ),
+        ),
+        withClick: bpm != null,
+        timingKnown: bpm != null && calibrated,
+      );
+    }
+
+    final first = pianoLesson('pno-s1-test');
+    final second = pianoLesson('pno-s2-test');
+
+    test('named keys: 7 of 8', () {
+      final task = _task(first, first.practice.sections[0]);
+      bool passes({int wrong = 0, int extra = 0}) =>
+          played(task, wrong: wrong, extra: extra).passes(task.lesson);
+      expect(passes(), isTrue);
+      expect(passes(wrong: 1), isTrue);
+      expect(passes(wrong: 2), isFalse);
+      expect(passes(extra: 1), isTrue);
+      expect(passes(extra: 2), isFalse, reason: 'pressing every key');
+    });
+
+    test('a line: the share of the level, not the count for named keys', () {
+      final task = _task(second, second.practice.sections[2]);
+      final notes = task.schedule(judgeKeyRun).notes.length;
+      final may = notes - (notes * .85).ceil();
+      expect(played(task, wrong: may).passes(task.lesson), isTrue);
+      expect(played(task, wrong: may + 1).passes(task.lesson), isFalse);
+      final right = _task(first, first.practice.sections[1]);
+      final all = right.schedule(judgeKeyRun).notes.length;
+      expect(all, greaterThan(9));
+      expect(played(right, wrong: all - 7).passes(right.lesson), isFalse);
+    });
+
+    test('late counts only when the delay was measured', () {
+      final task = _task(second, second.practice.sections[2]);
+      final late = played(task, lateMs: 240);
+      expect(late.passes(task.lesson), isFalse);
+      final unknown = played(task, lateMs: 240, calibrated: false);
+      expect(unknown.passes(task.lesson), isTrue);
+    });
+  });
+
+  group('the page as one try', () {
+    testWidgets('named keys with a keyboard: verdict, then back', (t) async {
+      final told = <bool>[];
+      final first = pianoLesson('pno-s1-test');
+      final task = _task(first, first.practice.sections[0]);
+      final rig = PianoRig(
+        task.lesson,
+        test: PianoTestTry(hearFirst: false, onResult: told.add),
+      );
+      await _show(t, rig.screen);
+      rig.phone.port.plug();
+      await _settle(t);
+      expect(_key('piano-one-try'), findsOneWidget);
+      expect(_key('piano-listen'), findsNothing, reason: 'not before the try');
+      expect(_key('piano-click'), findsNothing);
+      await _tap(t, 'piano-start');
+      final keys = [for (final n in task.schedule(judgeKeyRun).notes) n.midi];
+      for (final (i, key) in keys.indexed) {
+        rig.phone.port
+          ..press(key, 1000000 * (i + 1), id: 'kbd')
+          ..release(key, 1000000 * (i + 1) + 500000, id: 'kbd');
+      }
+      await _settle(t);
+      expect(told, [true]);
+      expect(
+        t.widget<Text>(_key('piano-test-verdict')).data,
+        TestFlowCopy.partPassed.$1,
+      );
+      expect(find.text(PianoCopy.notSaved.$1), findsNothing);
+      expect(_key('piano-start'), findsNothing, reason: 'one try');
+      expect(_key('piano-back-to-test'), findsOneWidget);
+      expect(_key('piano-listen'), findsOneWidget, reason: 'now it may sound');
+      await t.pumpWidget(const SizedBox());
+      await _settle(t);
+      expect(told, [true]);
+      rig.phone.keyboard.dispose();
+    });
+
+    for (final pulled in [false, true]) {
+      testWidgets('${pulled ? 'pulled out' : 'stopped'}: nothing is told', (
+        t,
+      ) async {
+        final told = <bool>[];
+        final rig = PianoRig(
+          pianoLesson('pno-s1-m02-02'),
+          test: PianoTestTry(hearFirst: true, onResult: told.add),
+        );
+        await _show(t, rig.screen);
+        rig.phone.port.appear('a');
+        await _settle(t);
+        expect(_key('piano-listen'), findsOneWidget);
+        await _tap(t, 'piano-start');
+        if (pulled) {
+          rig.phone.port.pullCable(2000, 'a');
+          await _settle(t);
+          expect(_key('piano-failure'), findsOneWidget);
+        } else {
+          await _tap(t, 'piano-stop');
+        }
+        expect(told, isEmpty);
+        expect(_key('piano-test-verdict'), findsNothing);
+        expect(_key('piano-back-to-test'), findsOneWidget);
+        await t.pumpWidget(const SizedBox());
+        await _settle(t);
+        rig.phone.keyboard.dispose();
+      });
+    }
+
+    for (final wrong in [0, 3]) {
+      testWidgets('the microphone tells its verdict: $wrong of 7 wrong', (
+        t,
+      ) async {
+        final told = <bool>[];
+        final rig =
+            PianoRig(
+                pianoLesson('pno-s1-m02-02'),
+                keyboard: false,
+                test: PianoTestTry(hearFirst: false, onResult: told.add),
+              )
+              ..answers.addAll([
+                for (var i = 0; i < wrong; i++)
+                  const NoteJudgement(
+                    PracticeMark.differentNote,
+                    observedMidi: 40,
+                  ),
+              ]);
+        await _show(t, rig.screen);
+        await _tap(t, 'piano-start');
+        rig.phone.channel.pushRouteChange('ios:BuiltInMic');
+        rig.listenTo(100000);
+        await _settle(t);
+        rig.phone.channel.pushMetronomeAnchor(PianoRig.anchorUs);
+        await _settle(t);
+        for (var us = 200000; us < rig.beatAt(11); us += 100000) {
+          rig.listenTo(us);
+          await t.pump(const Duration(milliseconds: 1));
+          await t.pump(const Duration(milliseconds: 1));
+        }
+        await _settle(t);
+        expect(told, [wrong == 0]);
+        expect(
+          t.widget<Text>(_key('piano-test-verdict')).data,
+          (wrong == 0 ? TestFlowCopy.partPassed : TestFlowCopy.partNotYet).$1,
+        );
+        await t.pumpWidget(const SizedBox());
+        await _settle(t);
+        rig.phone.keyboard.dispose();
+      });
+    }
+  });
+
+  testWidgets('the test runs its parts on the piano page', (t) async {
+    final lesson = pianoLesson('pno-s2-test');
+    final flow = _Flow();
+    Future<PianoTaskScreen> next() async {
+      await t.tap(_key('test-flow-continue'));
+      await _settle(t);
+      await t.pump(const Duration(seconds: 1));
+      return t.widget<PianoTaskScreen>(find.byType(PianoTaskScreen));
+    }
+
+    Future<void> back() async {
+      Navigator.of(t.element(find.byType(PianoTaskScreen))).pop();
+      await _settle(t);
+      await t.pump(const Duration(seconds: 1));
+      await _settle(t);
+    }
+
+    Widget screen() => MidiKeyboardHost(
+      available: false,
+      child: TestFlowScreen(lesson: lesson, store: flow, checks: _Checks()),
+    );
+    await _show(t, screen());
+    final page = await next();
+    expect(page.test!.hearFirst, isTrue);
+    expect(page.keyboard, isNull);
+    expect(
+      page.task.lesson.practice.sequence,
+      lesson.practice.sections[0].sequence,
+    );
+    page.test!.onResult(true);
+    await back();
+    expect(flow.data.keys, [0]);
+
+    // A made part is another line at every try.
+    for (final i in [1, 2]) {
+      flow.data[i] = TestSectionResult(
+        index: i,
+        passed: true,
+        at: DateTime.utc(2026),
+      );
+    }
+    await t.pumpWidget(const SizedBox());
+    await _show(t, screen());
+    final lines = <String>{};
+    for (var i = 0; i < 2; i++) {
+      final page = await next();
+      expect(page.test!.hearFirst, isFalse);
+      lines.add(page.task.lesson.practice.sequence!);
+      await back();
+    }
+    expect(lines, hasLength(2));
+    expect(flow.data.keys, [0, 1, 2], reason: 'left without a try');
+  });
+
+  testWidgets('the reader names the test as one that is played', (t) async {
+    for (final id in _tests) {
+      final lesson = V1CourseCatalog([pianoLesson(id)], course: 'pno');
+      await _show(
+        t,
+        V1LessonReaderScreen(lesson: lesson.lessons.single, checks: _Checks()),
+      );
+      expect(find.text(TestFlowCopy.bannerPlayed.$1), findsOneWidget);
+      await t.pumpWidget(const SizedBox());
+    }
+  });
+}
+
+final class _Flow implements TestFlowProgress {
+  final data = <int, TestSectionResult>{};
+  @override
+  Future<Map<int, TestSectionResult>> load(String lessonId) async =>
+      Map.of(data);
+  @override
+  Future<TestSectionResult> record(
+    String lessonId,
+    int index, {
+    required bool passed,
+    DateTime? at,
+  }) async => data[index] = TestSectionResult(
+    index: index,
+    passed: passed,
+    at: DateTime.utc(2026),
+  );
+}
+
+final class _Checks implements V1LessonChecks {
+  @override
+  Future<Map<String, V1LessonCheck>> load() async => const {};
+  @override
+  Future<V1LessonCheck> record(
+    String lessonId,
+    V1CheckEvidence evidence, {
+    DateTime? at,
+  }) async => V1LessonCheck(
+    lessonId: lessonId,
+    evidence: evidence,
+    at: DateTime.utc(2026),
+  );
+}

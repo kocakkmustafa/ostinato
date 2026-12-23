@@ -2525,6 +2525,9 @@
 "2c15193138ed576e":"Acerca el teléfono o toca un poco más fuerte y vuelve a intentarlo.",
 "7f06659fb44bf4ad":"✓ correcta · ◆ otra nota · ◯ no se tocó o no se oyó con claridad",
 "c68574338dbf1a50":"El número después de una nota indica cuántos tiempos dura; sin número, dura un tiempo. Una raya es un silencio.",
-"1168c645308a8d40":"Primero oyes un compás de clics y luego tocas con el clic. No se evalúa tu precisión rítmica."
+"1168c645308a8d40":"Primero oyes un compás de clics y luego tocas con el clic. No se evalúa tu precisión rítmica.",
+"3eca322411ad1891":"Volver a la prueba",
+"cbb2102dc91dafe8":"Este es un solo intento. Cuando termine, vuelve a la prueba; para otro intento, empieza la parte de nuevo.",
+"dfe7f62d22fad602":"Esta prueba va parte por parte. Tocas o aplaudes cada parte y la app la evalúa. La página de cada parte muestra qué usa la app para eso."
 }
 }

@@ -629,7 +629,9 @@ final class V1TestSection {
         : hands == null &&
               sequence == null &&
               (tempo != null) == (line.form != V1KeyForm.namedKeys);
-    if (!ok || !keys) throw const FormatException('Section fields do not fit its kind');
+    if (!ok || !keys) {
+      throw const FormatException('Section fields do not fit its kind');
+    }
     final required = m['required'] ?? kind != V1SectionKind.selfCheck;
     if (required is! bool) throw const FormatException('required: boolean');
     if (kind == V1SectionKind.selfCheck && required) {

@@ -13,6 +13,7 @@ import '../../tuner/tuner_screen.dart' show openTuner;
 import '../../tuner/tunings.dart';
 import '../../design/ostinato_tokens.dart';
 import '../../midi/midi_keyboard_host.dart';
+import '../../curriculum/v1_lesson.dart' show V1SectionKind;
 import '../../piano/piano_copy.dart';
 import '../../piano/piano_task.dart';
 import '../../piano/piano_task_screen.dart';
@@ -409,6 +410,11 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
 
   UiCopy get _banner => switch (_l.availability) {
     // Test flow and singing alternatives come before the generic banners.
+    _
+        when _l.lesson.practice.sections.any(
+          (s) => s.kind == V1SectionKind.keys,
+        ) =>
+      TestFlowCopy.bannerPlayed,
     _ when _hasTestFlow => TestFlowCopy.banner,
     _ when _voice != null => VoiceCopy.banner,
     _ when _piano != null => PianoCopy.banner,
