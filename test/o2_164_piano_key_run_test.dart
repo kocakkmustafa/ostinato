@@ -22,14 +22,15 @@ void main() {
   PianoKeyRun run() => rig.run;
 
   Future<void> begin({List<String> outputs = const ['Speaker']}) async {
-    rig = PianoRig(pianoLesson('pno-s1-m02-02'), outputs: outputs);
+    // Each rig puts away itself: a test may begin more than one.
+    final mine = rig = PianoRig(pianoLesson('pno-s1-m02-02'), outputs: outputs);
     rig.phone.keyboard.start(#test);
     await pumpEventQueue();
     rig.phone.port.plug();
     addTearDown(() async {
-      run().dispose();
-      await rig.audio?.dispose();
-      rig.phone.keyboard.dispose();
+      mine.run.dispose();
+      await mine.audio?.dispose();
+      mine.phone.keyboard.dispose();
     });
   }
 
@@ -95,7 +96,9 @@ void main() {
         pianoLessonWith(right: 'C4/E4:h D4/F4:h', sequence: 'C4/E4:h D4/F4:h'),
       );
       rig.phone.keyboard.start(#test);
+      await pumpEventQueue();
       rig.phone.port.plug();
+      await pumpEventQueue();
       addTearDown(() {
         run().dispose();
         rig.phone.keyboard.dispose();
@@ -140,30 +143,30 @@ void main() {
     });
 
     test('a measured delay is taken off, then early and late count', () async {
-      await begin();
-      final source = rig.phone.keyboard.sources.value.first;
-      final key = keyboardOffsetKey(source, CalibrationRoute.speaker)!;
-      await rig.phone.store.update(
-        (p) => p.withKeyboardOffset(
-          key,
-          KeyboardOffset(
-            offsetUs: 150000,
-            spreadUs: 1000,
-            taps: 8,
-            measuredAt: DateTime.utc(2026, 12, 23),
+      Future<PianoKeyResult> played({required int lateUs}) async {
+        // A keyboard's clock never goes back, so each run has its own rig.
+        await begin();
+        final source = rig.phone.keyboard.sources.value.first;
+        final key = keyboardOffsetKey(source, CalibrationRoute.speaker)!;
+        await rig.phone.store.update(
+          (p) => p.withKeyboardOffset(
+            key,
+            KeyboardOffset(
+              offsetUs: 150000,
+              spreadUs: 1000,
+              taps: 8,
+              measuredAt: DateTime.utc(2026, 12, 23),
+            ),
           ),
-        ),
-      );
-      await startClick();
-      await play(lateUs: 150000);
-      await hear(rig.beatAt(9) + 300000);
-      expect(run().result!.onTime, (right: 7, judged: 7));
+        );
+        await startClick();
+        await play(lateUs: lateUs);
+        await hear(rig.beatAt(9) + 500000);
+        return run().result!;
+      }
 
-      rig.heardUs = 0;
-      await startClick();
-      await play(lateUs: 370000); // 220 ms after the delay.
-      await hear(rig.beatAt(9) + 500000);
-      final late = run().result!;
+      expect((await played(lateUs: 150000)).onTime, (right: 7, judged: 7));
+      final late = await played(lateUs: 370000); // 220 ms after the delay.
       expect(late.hits, 7);
       expect(late.onTime!.right, lessThan(7));
     });
