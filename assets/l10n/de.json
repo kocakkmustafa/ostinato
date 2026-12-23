@@ -2439,6 +2439,9 @@
 "993b579ee86e7cf4":"Die Atemlänge ist kein Wettlauf. Wenn dir schwindlig wird, höre auf und ruhe dich aus.",
 "e4e11e613090299f":"Arbeite nur in deinem bequemen Stimmumfang. Ist ein Ton nicht bequem, wechsle die Oktave oder lass ihn aus. Den Stimmumfang zu erweitern heißt nie, etwas zu erzwingen.",
 "584983db487a1964":"Singe nur Töne, die sich leicht anfühlen. Ist ein Ton nicht leicht, lass ihn aus und beende die Übung dort.",
-"28d36020acda7deb":"Deine Töne heute: {v0} bis {v1}. Lass jeden Teil und jede Phrase weg, die darüber hinausgehen; das zählt nicht gegen dich."
+"28d36020acda7deb":"Deine Töne heute: {v0} bis {v1}. Lass jeden Teil und jede Phrase weg, die darüber hinausgehen; das zählt nicht gegen dich.",
+"47e3f712b1774f49":"Dieser Kauf wartet im Store auf Genehmigung. Sobald er genehmigt ist, wird deine Mitgliedschaft von selbst freigeschaltet; du musst nicht noch einmal kaufen.",
+"bf8d6a01b1ec6ef8":"Laut Store ist dieser Kauf abgelaufen oder wurde erstattet. Deshalb schaltet er keine Mitgliedschaft frei.",
+"5e747be943c913f0":"Dein Kauf ist bei uns angekommen. Gib deinen Geburtsmonat und dein Geburtsjahr ein, um ihn abzuschließen; du musst nicht noch einmal kaufen."
 }
 }

@@ -1,7 +1,7 @@
 {
  "bomFormat": "CycloneDX",
  "specVersion": "1.6",
- "serialNumber": "urn:uuid:46e16d4a-38fd-5cbd-aa60-f6f469cc40b7",
+ "serialNumber": "urn:uuid:7f69aceb-57bb-54ed-826e-5120a4fe66f7",
  "version": 1,
  "metadata": {
   "component": {
@@ -20,7 +20,7 @@
   "properties": [
    {
     "name": "ostinato:input-sha256:pubspec.lock",
-    "value": "97d8874b094b3c1b82d88163a885f7f9b6228ee51a7b89f108b3f6a9ba2cb3c8"
+    "value": "f12de3601263c8676547cea811263a1a28b9e9aaa9a6ccc3e20612fbff6705b1"
    },
    {
     "name": "ostinato:input-sha256:ios/Podfile.lock",
@@ -776,7 +776,7 @@
     },
     {
      "name": "ostinato:dependency-kind",
-     "value": "transitive"
+     "value": "direct main"
     }
    ],
    "hashes": [
@@ -1838,7 +1838,7 @@
     },
     {
      "name": "ostinato:dependency-kind",
-     "value": "transitive"
+     "value": "direct main"
     }
    ],
    "hashes": [
@@ -1873,7 +1873,7 @@
     },
     {
      "name": "ostinato:dependency-kind",
-     "value": "transitive"
+     "value": "direct main"
     }
    ],
    "hashes": [
@@ -1908,7 +1908,7 @@
     },
     {
      "name": "ostinato:dependency-kind",
-     "value": "transitive"
+     "value": "direct dev"
     }
    ],
    "hashes": [

@@ -478,13 +478,14 @@ void main() {
     // O2-089 adds 39 (ProgressSyncCopy, lesson progress between two phones): 11837 + 39 = 11876.
     // O2-052 adds 1 (MembershipCopy.restoreRequired): 11876 + 1 = 11877.
     // O2-060 adds 25 (AccountRemovalCopy: sign-out question, removal receipt, recent sign-in): 11877 + 25 = 11902.
-    // O2-155 part 1: new wording in five voice lessons: 11902 + 21 - 17,
-    // and 9 - 8 after its review = 11907;
-    // O2-155 part 2 adds the 72 texts of the voice screen: 11907 + 72 = 11979;
-    // its lesson texts, new less unused: 11979 + 2 = 11981;
-    // after its reviews: 28 - 26 lesson texts and two screen texts = 11985.
-    // The top tempo named in seven lessons splits one shared text: + 1 = 11986.
-    expect(appMessageIds, hasLength(11986));
+    // O2-059 adds 3 (MembershipCopy: approval pending, purchase over, purchase waits for the age): 11902 + 3 = 11905.
+    // O2-155 part 1: new wording in five voice lessons: 11905 + 21 - 17,
+    // and 9 - 8 after its review = 11910;
+    // O2-155 part 2 adds the 72 texts of the voice screen: 11910 + 72 = 11982;
+    // its lesson texts, new less unused: 11982 + 2 = 11984;
+    // after its reviews: 28 - 26 lesson texts and two screen texts = 11988.
+    // The top tempo named in seven lessons splits one shared text: + 1 = 11989.
+    expect(appMessageIds, hasLength(11989));
     final ids = appMessageIds.values.toSet();
     for (final locale in ostinatoSupportedLocales) {
       final tag = canonicalLanguageTag(locale);

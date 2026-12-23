@@ -2439,6 +2439,9 @@
 "993b579ee86e7cf4":"La durée du souffle n'est pas une course. Si tu as des vertiges, arrête-toi et repose-toi.",
 "e4e11e613090299f":"Travaille seulement dans ta tessiture confortable. Si une note n'est pas confortable, change d'octave ou saute-la. Étendre la tessiture, ce n'est jamais forcer.",
 "584983db487a1964":"Chante seulement les notes faciles. Si une note n'est pas facile, laisse-la de côté et termine l'exercice là.",
-"28d36020acda7deb":"Tes notes aujourd'hui : de {v0} à {v1}. Laisse de côté chaque partie et chaque phrase qui les dépasse ; cela ne compte pas contre toi."
+"28d36020acda7deb":"Tes notes aujourd'hui : de {v0} à {v1}. Laisse de côté chaque partie et chaque phrase qui les dépasse ; cela ne compte pas contre toi.",
+"47e3f712b1774f49":"Cet achat attend une approbation dans la boutique. Après l'approbation, ton abonnement s'activera tout seul ; inutile de l'acheter à nouveau.",
+"bf8d6a01b1ec6ef8":"Selon la boutique, cet achat a expiré ou a été remboursé ; il n'active donc pas d'abonnement.",
+"5e747be943c913f0":"Nous avons bien reçu ton achat. Saisis ton mois et ton année de naissance pour le finaliser ; inutile d'acheter à nouveau."
 }
 }

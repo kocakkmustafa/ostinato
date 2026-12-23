@@ -21,10 +21,12 @@ final class OwnershipGuardedAccountClient extends MotionAccountClient {
     AccountRemoval? removal,
     Future<SignOutChoice?> Function()? askSignOut,
     void Function()? onRecentSignInNeeded,
+    void Function()? onAgeStated,
   }) : _delegate = delegate,
        _removal = removal,
        _askSignOut = askSignOut,
        _onRecentSignInNeeded = onRecentSignInNeeded,
+       _onAgeStated = onAgeStated,
        _signUpClosed = signUpClosed,
        _ownership = ownership,
        _pageOwnership = pageOwnership,
@@ -44,6 +46,9 @@ final class OwnershipGuardedAccountClient extends MotionAccountClient {
 
   /// Tells the person why the password was not changed.
   final void Function()? _onRecentSignInNeeded;
+
+  /// O2-059: a purchase can wait for the age that was just stated.
+  final void Function()? _onAgeStated;
 
   /// O2-044: true while a parent has not approved, or refused. Null while the
   /// parent path is switched off.
@@ -65,7 +70,9 @@ final class OwnershipGuardedAccountClient extends MotionAccountClient {
   @override
   Future<MotionAgeBand> recordAgeDeclaration(MotionAgeDeclaration age) async {
     if (await _signUpClosed?.call() ?? false) throw const AgeSignUpClosed();
-    return super.recordAgeDeclaration(age);
+    final band = await super.recordAgeDeclaration(age);
+    _onAgeStated?.call();
+    return band;
   }
 
   /// The person decides what happens to their data on this phone. No answer,
