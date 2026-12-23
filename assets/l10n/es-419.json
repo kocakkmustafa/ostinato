@@ -2341,6 +2341,25 @@
 "4f8aca20245a12cf":"Tu cuenta no tiene espacio para más progreso. Los resultados nuevos quedan en este teléfono.",
 "ef97063bc62c3487":"Lecciones guardadas por una versión más nueva de la app: {v0}. Actualiza la app en este teléfono para sincronizarlas.",
 "76ec21cfee6c24b6":"No se pudo guardar. Inténtalo de nuevo.",
-"4ba39d4e37ff67c3":"La sincronización no se completó antes, así que en esta copia pueden faltar resultados más nuevos de tus otros teléfonos."
+"4ba39d4e37ff67c3":"La sincronización no se completó antes, así que en esta copia pueden faltar resultados más nuevos de tus otros teléfonos.",
+"7a54c80e4d1a537e":"Un compás para volver a tocar",
+"ceb931ca3202cc99":"Objetivo: compás {v0} a {v1}",
+"2bb5ecca5e17a374":"Objetivo: compás {v0}, a tu ritmo",
+"b199d1c0c970aa78":"Con ayuda",
+"c46ba2d7ff006e3d":"Sin ayuda, otro día",
+"21f4e98b099ddc05":"Intento {v0}",
+"8d28855cd33067f2":"Coincidió con lo escrito",
+"70f8905f19b23de8":"Practícalo un poco más; vuelve mañana",
+"75551874f3ccd973":"Todavía en práctica",
+"07177422c7507b87":"No quedó claro: sin resultado",
+"90c6cecc59d23dd9":"Por tu cuenta: sin medición",
+"92e4850eb1b73c70":"Vuelve mañana, sin las notas.",
+"c8f23d49a5290228":"Tócalo una vez de memoria. El ejemplo se abre después de tu intento.",
+"02f9f1c319f04371":"No oí lo suficiente para saberlo. No cuenta en tu contra. Vuelve a intentarlo, revisa la configuración o practica por tu cuenta.",
+"7ddc868221444ce7":"Tocar de memoria",
+"87298b4ca1c2aefc":"Practicar este compás",
+"e3a055fb5eb212b0":"Practiqué por mi cuenta",
+"96c901b0d13ece34":"Compases tocados de nuevo sin ayuda",
+"5886082c228c86a8":"{v0}, compás {v1}"
 }
 }

@@ -2341,6 +2341,25 @@
 "4f8aca20245a12cf":"In deinem Konto ist kein Platz für weiteren Fortschritt. Neue Ergebnisse bleiben auf diesem Handy.",
 "ef97063bc62c3487":"Lektionen, die eine neuere Version der App gespeichert hat: {v0}. Aktualisiere die App auf diesem Handy, um sie zu synchronisieren.",
 "76ec21cfee6c24b6":"Das konnte nicht gespeichert werden. Versuche es erneut.",
-"4ba39d4e37ff67c3":"Die Synchronisierung wurde vorher nicht abgeschlossen, deshalb können in dieser Kopie neuere Ergebnisse von deinen anderen Handys fehlen."
+"4ba39d4e37ff67c3":"Die Synchronisierung wurde vorher nicht abgeschlossen, deshalb können in dieser Kopie neuere Ergebnisse von deinen anderen Handys fehlen.",
+"7a54c80e4d1a537e":"Ein Takt zum Wiederspielen",
+"ceb931ca3202cc99":"Ziel: Takt {v0} bei {v1}",
+"2bb5ecca5e17a374":"Ziel: Takt {v0}, in deinem eigenen Tempo",
+"b199d1c0c970aa78":"Mit Hilfe",
+"c46ba2d7ff006e3d":"Ohne Hilfe, an einem späteren Tag",
+"21f4e98b099ddc05":"Versuch {v0}",
+"8d28855cd33067f2":"Stimmte mit den Noten überein",
+"70f8905f19b23de8":"Üb ihn noch ein wenig; er kommt morgen wieder",
+"75551874f3ccd973":"Noch in Übung",
+"07177422c7507b87":"Unklar: kein Ergebnis",
+"90c6cecc59d23dd9":"Allein geübt: nicht gemessen",
+"92e4850eb1b73c70":"Er kommt morgen wieder, ohne die Noten.",
+"c8f23d49a5290228":"Spiel ihn einmal auswendig. Das Beispiel öffnet sich nach deinem Versuch.",
+"02f9f1c319f04371":"Ich habe nicht genug gehört, um etwas zu sagen. Das zählt nicht gegen dich. Versuch es noch einmal, prüf die Einrichtung oder übe allein.",
+"7ddc868221444ce7":"Auswendig spielen",
+"87298b4ca1c2aefc":"Diesen Takt üben",
+"e3a055fb5eb212b0":"Ich habe allein geübt",
+"96c901b0d13ece34":"Takte, ohne Hilfe wieder gespielt",
+"5886082c228c86a8":"{v0}, Takt {v1}"
 }
 }

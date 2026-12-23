@@ -1,4 +1,5 @@
 import '../practice/loop/practice_outcome.dart';
+import 'next_day_repeat.dart';
 
 // OST-UX-05g: pure policy of the stage's "Help" (Ghost) levels. Separate from
 // the older P0-07 `ghost_screen.dart` (that one steps by itself; this never
@@ -19,6 +20,7 @@ final class GhostState {
     this.level = GhostLevel.learn,
     this.validRuns = 0,
     this.lastRun = GhostLastRun.none,
+    this.repeats = const RepeatState(),
   });
 
   final GhostLevel level;
@@ -27,14 +29,21 @@ final class GhostState {
   final int validRuns;
   final GhostLastRun lastRun;
 
+  /// O2-079: the bar that comes back without help. Kept here because it is
+  /// about help too, and the file is the account's own; the level and the
+  /// counter never read it.
+  final RepeatState repeats;
+
   GhostState copyWith({
     GhostLevel? level,
     int? validRuns,
     GhostLastRun? lastRun,
+    RepeatState? repeats,
   }) => GhostState(
     level: level ?? this.level,
     validRuns: validRuns ?? this.validRuns,
     lastRun: lastRun ?? this.lastRun,
+    repeats: repeats ?? this.repeats,
   );
 }
 
@@ -111,7 +120,7 @@ abstract final class GhostPolicy {
 
   /// Manual choice only; a different level starts its own count.
   static GhostState select(GhostState s, GhostLevel level) =>
-      level == s.level ? s : GhostState(level: level, lastRun: s.lastRun);
+      level == s.level ? s : s.copyWith(level: level, validRuns: 0);
 
   /// The level that may be tried next, or null. Never applied by itself.
   static GhostLevel? suggestion(GhostState s) {

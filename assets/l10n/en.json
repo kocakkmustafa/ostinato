@@ -11897,6 +11897,25 @@
 "4f8aca20245a12cf":"Your account has no room for more progress. New results stay on this phone.",
 "ef97063bc62c3487":"Lessons saved by a newer version of the app: {v0}. Update the app on this phone to sync them.",
 "76ec21cfee6c24b6":"That could not be saved. Try again.",
-"4ba39d4e37ff67c3":"Syncing did not finish first, so newer results from your other phones may be missing from this copy."
+"4ba39d4e37ff67c3":"Syncing did not finish first, so newer results from your other phones may be missing from this copy.",
+"7a54c80e4d1a537e":"One bar to play again",
+"ceb931ca3202cc99":"Target: bar {v0} at {v1}",
+"2bb5ecca5e17a374":"Target: bar {v0}, at your own pace",
+"b199d1c0c970aa78":"With help",
+"c46ba2d7ff006e3d":"Without help, on a later day",
+"21f4e98b099ddc05":"Try {v0}",
+"8d28855cd33067f2":"Matched the line",
+"70f8905f19b23de8":"Practise it a little more; it comes back tomorrow",
+"75551874f3ccd973":"Still practising",
+"07177422c7507b87":"Unclear: no result",
+"90c6cecc59d23dd9":"On your own: not measured",
+"92e4850eb1b73c70":"It comes back tomorrow, without the notes.",
+"c8f23d49a5290228":"Play it once from memory. The example opens after your try.",
+"02f9f1c319f04371":"I could not hear enough to tell. It does not count against you. Try again, check the setup or practise on your own.",
+"7ddc868221444ce7":"Play from memory",
+"87298b4ca1c2aefc":"Practise this bar",
+"e3a055fb5eb212b0":"I practised on my own",
+"96c901b0d13ece34":"Bars played again without help",
+"5886082c228c86a8":"{v0}, bar {v1}"
 }
 }

@@ -15,16 +15,27 @@ import '../retention/weekly_goal.dart';
 import '../screens/v1_home_copy.dart';
 import '../test_flow/test_flow_copy.dart';
 import '../ui_copy.dart';
+import 'next_day_repeat.dart';
+import 'next_day_repeat_copy.dart';
+import 'next_day_repeat_screen.dart' show repeatResultCopy;
 import 'path_summary.dart';
 import 'stage_copy.dart';
 
 /// What the "My path" layer shows: the summary of the stored records and the
 /// weekly goal (null = no weekly row).
 final class PathLayerData {
-  const PathLayerData(this.catalog, this.summary, this.weekly);
+  const PathLayerData(
+    this.catalog,
+    this.summary,
+    this.weekly, {
+    this.repeats = const [],
+  });
   final V1CourseCatalog catalog;
   final PathSummary summary;
   final WeeklyGoalStatus? weekly;
+
+  /// O2-079: the bars played again on a later day, newest last.
+  final List<RepeatLogEntry> repeats;
 }
 
 /// OST-UX-05d: "My path" (design 04, section 5.2): one scrolling, linear
@@ -699,6 +710,61 @@ class _PathLayerState extends State<PathLayer> {
             ),
             key: const Key('stage-history-weekly'),
             style: hankenText(size: OstinatoType.body),
+          ),
+        ),
+      );
+    }
+    final repeats = [
+      for (final r in d.repeats.reversed)
+        if (d.catalog.lesson(r.lessonId)?.lesson case final lesson?)
+          (lesson.title.of(context), r),
+    ];
+    if (repeats.isNotEmpty) {
+      out.add(
+        Padding(
+          padding: const EdgeInsets.only(top: OstinatoSpace.lg),
+          child: Semantics(
+            header: true,
+            child: Text(
+              uiText(context, NextDayRepeatCopy.logTitle),
+              key: const Key('stage-history-repeat-title'),
+              style: hankenText(
+                size: OstinatoType.bodyPlus,
+                weight: FontWeight.w600,
+              ),
+            ),
+          ),
+        ),
+      );
+    }
+    for (final (i, (title, r)) in repeats.indexed) {
+      final bar = uiText(
+        context,
+        NextDayRepeatCopy.logRow,
+        values: {'v0': title, 'v1': r.bar + 1},
+      );
+      out.add(
+        Padding(
+          padding: const EdgeInsets.only(top: OstinatoSpace.sm),
+          child: MergeSemantics(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: <Widget>[
+                Text(bar, style: hankenText(size: OstinatoType.body)),
+                Text(
+                  uiText(
+                    context,
+                    // In the past "comes back tomorrow" is no longer true.
+                    repeatResultCopy(r.result, withHelp: true),
+                  ),
+                  key: Key('stage-history-repeat-$i'),
+                  style: hankenText(
+                    size: OstinatoType.body,
+                    color: palette.textMuted,
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       );

@@ -2334,6 +2334,25 @@
 "4f8aca20245a12cf":"Akunmu tidak punya ruang untuk kemajuan lagi. Hasil baru tetap di ponsel ini.",
 "ef97063bc62c3487":"Pelajaran yang disimpan oleh versi aplikasi yang lebih baru: {v0}. Perbarui aplikasi di ponsel ini untuk menyinkronkannya.",
 "76ec21cfee6c24b6":"Itu tidak bisa disimpan. Coba lagi.",
-"4ba39d4e37ff67c3":"Sinkronisasi tidak selesai lebih dulu, jadi hasil yang lebih baru dari ponselmu yang lain mungkin tidak ada di salinan ini."
+"4ba39d4e37ff67c3":"Sinkronisasi tidak selesai lebih dulu, jadi hasil yang lebih baru dari ponselmu yang lain mungkin tidak ada di salinan ini.",
+"7a54c80e4d1a537e":"Satu birama untuk dimainkan lagi",
+"ceb931ca3202cc99":"Target: birama {v0} pada {v1}",
+"2bb5ecca5e17a374":"Target: birama {v0}, dengan tempomu sendiri",
+"b199d1c0c970aa78":"Dengan bantuan",
+"c46ba2d7ff006e3d":"Tanpa bantuan, di hari lain",
+"21f4e98b099ddc05":"Percobaan {v0}",
+"8d28855cd33067f2":"Sesuai dengan yang tertulis",
+"70f8905f19b23de8":"Latih sedikit lagi; birama ini kembali besok",
+"75551874f3ccd973":"Masih dilatih",
+"07177422c7507b87":"Tidak jelas: tidak ada hasil",
+"90c6cecc59d23dd9":"Latihan sendiri: tidak diukur",
+"92e4850eb1b73c70":"Birama ini kembali besok, tanpa not.",
+"c8f23d49a5290228":"Mainkan sekali dari ingatan. Contohnya terbuka setelah percobaanmu.",
+"02f9f1c319f04371":"Aku tidak mendengar cukup untuk menilai. Ini tidak merugikanmu. Coba lagi, periksa pengaturan, atau berlatih sendiri.",
+"7ddc868221444ce7":"Mainkan dari ingatan",
+"87298b4ca1c2aefc":"Latih birama ini",
+"e3a055fb5eb212b0":"Aku sudah berlatih sendiri",
+"96c901b0d13ece34":"Birama yang dimainkan lagi tanpa bantuan",
+"5886082c228c86a8":"{v0}, birama {v1}"
 }
 }

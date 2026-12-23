@@ -4,6 +4,7 @@
 //   (a) taşma istisnası yok (`takeException` boş: RenderFlex overflow vb.),
 //   (b) metin kırpılmıyor (`RenderParagraph.didExceedMaxLines` yok).
 // Test adı: `<ekran> [<dil>]/<ölçek>x`.
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -15,7 +16,9 @@ import 'package:ostinato/app/crash_report/crash_report_setting_card.dart';
 import 'package:ostinato/app/cue_text.dart';
 import 'package:ostinato/app/design/ostinato_theme.dart';
 import 'package:ostinato/app/onboarding_store.dart';
+import 'package:ostinato/app/curriculum/v1_lesson.dart';
 import 'package:ostinato/app/practice/loop/practice_progress_store.dart';
+import 'package:ostinato/app/practice/loop/v1_practice_catalog.dart';
 import 'package:ostinato/app/progress_export.dart';
 import 'package:ostinato/app/screens/course_screen.dart';
 import 'package:ostinato/app/screens/instrument_screen.dart';
@@ -29,6 +32,8 @@ import 'package:ostinato/app/screens/progress_export_card.dart';
 import 'package:ostinato/app/screens/progress_sync_card.dart';
 import 'package:ostinato/app/screens/review_screen.dart';
 import 'package:ostinato/app/screens/settings_screen.dart';
+import 'package:ostinato/app/stage/next_day_repeat.dart';
+import 'package:ostinato/app/stage/next_day_repeat_screen.dart';
 import 'package:ostinato/app/stage/stage_intro_screen.dart';
 import 'package:ostinato/app/sync/progress_sync.dart';
 import 'package:ostinato/main.dart' show OstinatoHome;
@@ -44,6 +49,36 @@ import 'support/stage_root.dart';
 const Map<String, String> _findings = <String, String>{};
 
 typedef _Build = Widget Function(_Ctx c);
+
+/// O2-079: on the day itself (both tries, the example) and on a later day
+/// after an unclear try (the longest text, every button).
+Widget _repeat({required bool due}) {
+  final lesson = V1Lesson.fromJson(
+    jsonDecode(File('content/v1/gtr/gtr-s1-m02-02.json').readAsStringSync())
+        as Map<String, dynamic>,
+  );
+  return NextDayRepeatScreen(
+    lesson: lesson,
+    score: V1PracticeCatalog.scoreOf(lesson)!,
+    state: RepeatState(
+      item: NextDayRepeat(
+        lessonId: lesson.id,
+        bar: 0,
+        bpm: 50,
+        day: due ? '2026-12-22' : '2026-12-23',
+        tries: const [RepeatResult.notYet, RepeatResult.onMyOwn],
+        answer: due ? RepeatResult.unclear : null,
+      ),
+    ),
+    onChanged: (_) {},
+    progress: V1PracticeProgressStore(
+      directoryProvider: () async => Directory.systemTemp,
+    ),
+    openSetup: (_) async {},
+    referencePort: (_) => null,
+    now: () => DateTime(2026, 12, 23, 9),
+  );
+}
 
 class _Ctx {
   _Ctx(this.repo, this.cue);
@@ -117,6 +152,8 @@ void main() {
     ),
     'yeni-ana-sayfa': (c) =>
         StageIntroScreen(onDone: () {}, onOpenLibrary: () {}),
+    'tek-olcu-yardimla': (c) => _repeat(due: false),
+    'tek-olcu-belirsiz': (c) => _repeat(due: true),
     'karsilama': (c) => OnboardingScreen(
       repo: c.repo,
       store: InMemoryOnboardingStore(),

@@ -6,11 +6,13 @@ import 'package:path_provider/path_provider.dart';
 import '../account_data_directory.dart';
 import '../account_data_operations.dart';
 import 'ghost_policy.dart';
+import 'next_day_repeat.dart';
 
 /// OST-UX-05g: the Ghost level and its counter, in their OWN local file
 /// (`ghost-screen.v1.json`). Nothing is written to `V1PracticeRecord`, the
 /// gate or the thresholds. A read problem means "learning level, no
-/// suggestion".
+/// suggestion". Since O2-079 it also holds the bar that comes back without
+/// help ([GhostState.repeats]); a damaged part of that costs only that part.
 abstract interface class GhostStore {
   Future<GhostState> load();
   Future<void> save(GhostState state);
@@ -58,7 +60,12 @@ final class FileGhostStore implements GhostStore {
       if (level == null || last == null || runs is! int || runs < 0) {
         return const GhostState();
       }
-      return GhostState(level: level, validRuns: runs, lastRun: last);
+      return GhostState(
+        level: level,
+        validRuns: runs,
+        lastRun: last,
+        repeats: RepeatState.fromJson(j['repeats']),
+      );
     } on Object {
       return const GhostState();
     }
@@ -77,6 +84,7 @@ final class FileGhostStore implements GhostStore {
           'level': state.level.name,
           'validRuns': state.validRuns,
           'lastRun': state.lastRun.name,
+          if (!state.repeats.isEmpty) 'repeats': state.repeats.toJson(),
         });
         await temp.writeAsString('$json\n', flush: true);
         await temp.rename(file.path);

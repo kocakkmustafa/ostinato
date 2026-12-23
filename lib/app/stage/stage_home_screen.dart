@@ -50,6 +50,9 @@ import 'device_layer.dart';
 import 'ghost_policy.dart';
 import 'ghost_store.dart';
 import 'listening_off_store.dart';
+import 'next_day_repeat.dart';
+import 'next_day_repeat_copy.dart';
+import 'next_day_repeat_screen.dart';
 import 'other_practice_layer.dart';
 
 import 'package:permission_handler/permission_handler.dart'
@@ -126,7 +129,11 @@ class StageHomeScreen extends StatefulWidget {
     this.cameraLessonsOpen = ostinatoCameraLessonsOpen,
     this.mirrorCamera,
     this.openLibraryOnStart = false,
+    this.now = DateTime.now,
   });
+
+  /// O2-079: decides whether the bar of an earlier day is due.
+  final DateTime Function() now;
 
   /// O2-072: the "Home has changed" page's "Open the library": the library
   /// opens over the stage, so back leads to the stage.
@@ -478,14 +485,112 @@ class _StageHomeScreenState extends State<StageHomeScreen>
     final epoch = _ghostEpoch;
     await _ghostReady;
     if (!mounted || epoch != _ghostEpoch) return;
-    final next = GhostPolicy.afterRun(
-      _ghost,
+    final next = _repeatAfterRun(
+      GhostPolicy.afterRun(
+        _ghost,
+        e,
+        rhythmOnly: _isRhythmOnly(e.lessonId),
+      ),
       e,
-      rhythmOnly: _isRhythmOnly(e.lessonId),
     );
     if (identical(next, _ghost)) return;
     setState(() => _ghost = next);
     await store.save(next);
+  }
+
+  String get _today => NextDayRepeatPolicy.dayOf(widget.now());
+
+  /// The line of a lesson one bar can come back from: a written guitar line.
+  PracticeScore? _repeatScore(String lessonId) {
+    final lesson = _ghostCatalog?.lesson(lessonId)?.lesson;
+    if (lesson == null || _isRhythmOnly(lessonId)) return null;
+    return V1PracticeCatalog.scoreOf(lesson);
+  }
+
+  /// O2-079: the run may set or go on with the bar that comes back.
+  GhostState _repeatAfterRun(GhostState s, PracticeSessionFinished e) {
+    final score = e.course == 'ear' ? null : _repeatScore(e.lessonId);
+    if (score == null) return s;
+    final repeats = NextDayRepeatPolicy.afterRun(
+      s.repeats,
+      e.summary,
+      lessonId: e.lessonId,
+      score: score,
+      today: _today,
+    );
+    return identical(repeats, s.repeats) ? s : s.copyWith(repeats: repeats);
+  }
+
+  /// The waiting bar, when this build still has its lesson and the bar.
+  NextDayRepeat? get _repeatItem {
+    final item = _ghost.repeats.item;
+    if (item == null) return null;
+    final score = _repeatScore(item.lessonId);
+    final there = score?.events.any((e) => e.bar == item.bar) ?? false;
+    return there ? item : null;
+  }
+
+  /// O2-079: opens the bar that comes back. While nothing can be measured it
+  /// begins one with the lesson on the stage, for "I practised on my own".
+  Future<void> _openRepeat(_StageData data) async {
+    if (_busy || _finding || !_ghostLoaded) return;
+    var repeats = _ghost.repeats;
+    if (_micOff && (_repeatItem?.closed ?? true)) {
+      final score = _repeatScore(data.lesson.id);
+      if (score == null) return;
+      repeats = NextDayRepeatPolicy.startWithoutMeasure(
+        _repeatItem == null ? RepeatState(log: repeats.log) : repeats,
+        lessonId: data.lesson.id,
+        score: score,
+        bpm: data.lesson.lesson.practice.practiceTempo?.open ?? 60,
+        today: _today,
+      );
+    }
+    final item = repeats.item;
+    final lesson = item == null
+        ? null
+        : _ghostCatalog?.lesson(item.lessonId)?.lesson;
+    final score = item == null ? null : _repeatScore(item.lessonId);
+    if (lesson == null || score == null) return;
+    final epoch = _ghostEpoch;
+    final store = _ghostStore;
+    void keep(RepeatState next) {
+      // Another account now: its own file stays as it is.
+      if (!mounted || epoch != _ghostEpoch) return;
+      setState(() => _ghost = _ghost.copyWith(repeats: next));
+      if (store != null) unawaited(store.save(_ghost));
+    }
+
+    if (!identical(repeats, _ghost.repeats)) keep(repeats);
+    await _openAbove(
+      (_) => NextDayRepeatScreen(
+        lesson: lesson,
+        score: score,
+        state: repeats,
+        onChanged: keep,
+        progress: _progress!,
+        controllerFactory: widget.controllerFactory,
+        setupStore: widget.setupStore,
+        beforeStart: _isFree(lesson.id) ? null : () => _admitRepeat(lesson.id),
+        onSessionFinished: (e) => _recordWeekly(e, PracticeCourse.guitar),
+        openSetup:
+            widget.setupOpener ??
+            (c) => openSetupWizard(c, store: widget.setupStore),
+        now: widget.now,
+      ),
+    );
+  }
+
+  /// As [_admitPaid], for a run away from the stage: a check that fails or
+  /// hangs throws, and the page there says so.
+  Future<bool> _admitRepeat(String lessonId) async {
+    await _paidCheck?.call().timeout(widget.paidCheckTimeout);
+    if (!mounted) return false;
+    return admitV1Lesson(
+      context,
+      lessonId,
+      paidFeaturesAvailable: widget.paidFeaturesAvailable,
+    );
   }
 
   Future<void> _selectGhost(GhostLevel l) async {
@@ -1101,6 +1206,10 @@ class _StageHomeScreenState extends State<StageHomeScreen>
         );
         if (mounted) await _refresh();
       },
+      openRepeat:
+          data != null && _ghostLoaded && (_repeatItem != null || _micOff)
+          ? () => _openRepeat(data)
+          : null,
       openLibrary: _library() == null ? null : _openLibrary,
       openGuitarCourses: _guitar() == null ? null : _openGuitarCourses,
       openTuner: () =>
@@ -1303,6 +1412,7 @@ class _StageHomeScreenState extends State<StageHomeScreen>
         paidFeaturesAvailable: widget.paidFeaturesAvailable,
       ),
       weekly,
+      repeats: _ghost.repeats.log,
     );
   }
 
@@ -1565,6 +1675,27 @@ class _StageHomeScreenState extends State<StageHomeScreen>
                 headline,
                 key: const Key('stage-headline'),
                 style: hankenText(size: OstinatoType.small),
+              ),
+            ),
+          // O2-079: one bar of an earlier day, only when it is due.
+          if (!_busy &&
+              !_shelfOpen &&
+              _ghostLoaded &&
+              NextDayRepeatPolicy.due(_ghost.repeats.item, _today) &&
+              _repeatItem != null)
+            Padding(
+              padding: const EdgeInsets.symmetric(
+                horizontal: OstinatoSpace.sm,
+              ),
+              child: Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: TextButton.icon(
+                  key: const Key('stage-repeat-due'),
+                  style: TextButton.styleFrom(minimumSize: const Size(48, 48)),
+                  onPressed: () => unawaited(_openRepeat(data)),
+                  icon: const Icon(Icons.replay, size: 20),
+                  label: Text(uiText(context, NextDayRepeatCopy.title)),
+                ),
               ),
             ),
           if ((_newerFile || _damagedFile || _damagedWeekly) &&

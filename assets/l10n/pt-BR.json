@@ -2341,6 +2341,25 @@
 "4f8aca20245a12cf":"Sua conta não tem espaço para mais progresso. Os resultados novos ficam neste celular.",
 "ef97063bc62c3487":"Lições guardadas por uma versão mais nova do app: {v0}. Atualize o app neste celular para sincronizá-las.",
 "76ec21cfee6c24b6":"Não foi possível salvar. Tente de novo.",
-"4ba39d4e37ff67c3":"A sincronização não foi concluída antes, então podem faltar nesta cópia resultados mais novos dos seus outros celulares."
+"4ba39d4e37ff67c3":"A sincronização não foi concluída antes, então podem faltar nesta cópia resultados mais novos dos seus outros celulares.",
+"7a54c80e4d1a537e":"Um compasso para tocar de novo",
+"ceb931ca3202cc99":"Meta: compasso {v0} a {v1}",
+"2bb5ecca5e17a374":"Meta: compasso {v0}, no seu ritmo",
+"b199d1c0c970aa78":"Com ajuda",
+"c46ba2d7ff006e3d":"Sem ajuda, em outro dia",
+"21f4e98b099ddc05":"Tentativa {v0}",
+"8d28855cd33067f2":"Bateu com o que está escrito",
+"70f8905f19b23de8":"Pratique mais um pouco; ele volta amanhã",
+"75551874f3ccd973":"Ainda em prática",
+"07177422c7507b87":"Não ficou claro: sem resultado",
+"90c6cecc59d23dd9":"Por conta própria: não medido",
+"92e4850eb1b73c70":"Ele volta amanhã, sem as notas.",
+"c8f23d49a5290228":"Toque uma vez de memória. O exemplo abre depois da sua tentativa.",
+"02f9f1c319f04371":"Não ouvi o suficiente para dizer. Isso não conta contra você. Tente de novo, confira a configuração ou pratique por conta própria.",
+"7ddc868221444ce7":"Tocar de memória",
+"87298b4ca1c2aefc":"Praticar este compasso",
+"e3a055fb5eb212b0":"Pratiquei por conta própria",
+"96c901b0d13ece34":"Compassos tocados de novo sem ajuda",
+"5886082c228c86a8":"{v0}, compasso {v1}"
 }
 }
