@@ -123,11 +123,17 @@ pub(crate) fn draw(
 }
 
 fn draw_once(rng: &mut SplitMix64, count: usize, rows: &[Row]) -> Vec<Row> {
-    let most = count / 2 + 1;
     let mut answers: Vec<&String> = rows.iter().map(|r| &r.1).collect();
     answers.sort();
     answers.dedup();
     let shared = answers.len() < rows.len();
+    // Birkaç satırlı cevapta sınır `draw`ın dörtte üçüdür: daha darı cevapların
+    // sayısını belli eder ve soruya bakmadan verilen kâğıdı daha sık geçirir.
+    let most = if shared {
+        (count * 3 / 4).max(1)
+    } else {
+        count / 2 + 1
+    };
     let mut out: Vec<Row> = Vec::new();
     while out.len() < count {
         let not_last = |r: &&Row| out.last() != Some(*r);
