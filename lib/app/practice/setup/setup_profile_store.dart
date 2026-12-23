@@ -91,7 +91,7 @@ final class SetupProfile {
   final SetupStepRecord? roomStep, latencyStep, tuningStep;
   final Map<CalibrationRoute, RouteLatency> latency;
 
-  /// O2-162: by `keyboardOffsetKey` (connection, output, the keyboard's name).
+  /// O2-162: by `keyboardOffsetKey` (connection, output, name or model).
   final Map<String, KeyboardOffset> keyboardOffsets;
 
   /// Route of the latest measured capture (calibration or practice), so the

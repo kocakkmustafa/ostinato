@@ -283,7 +283,7 @@ class _MidiKeyboardScreenState extends State<MidiKeyboardScreen>
                 ),
               ),
             if (mine) _measurement(offset!),
-            // Without a name or a known output there is nothing to keep it by.
+            // Without a name or model, or a known output, nothing to keep it by.
             if (_wasRead && key == null)
               _text(
                 MidiKeyboardCopy.cannotMeasure,
