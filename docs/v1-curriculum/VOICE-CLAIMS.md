@@ -333,14 +333,14 @@ Not shown to anybody, and so not in the table: `pass.text`, `commonErrors`, `ada
 | M1 | Read your part, then sing the sixteen bars alone on 'la' at ♩=76; the app checks them. | s4-m18-16 |
 | M5 | The app shows the whole melody in degrees: a pickup and 10 bars. | s4-m19-02 |
 | M5 | The app shows the 16-bar melody in degrees. | s4-m19-03 +3 |
-| M1 | Two small grace notes (before the held note on "geweckt" and on "wieder" at the end) are only a light touch; the app counts the main notes. | s4-m19-06 |
+| M1 | The small grace notes (one before the held note on "geweckt", a quick pair on "wieder" at the end) are only a light touch; the app counts the main notes. | s4-m19-06 |
 | M3 | The app moves the song into your personal key; the screen shows the words under the notes. | s4-m19-06 |
 | M5 | The app shows the first verse in degrees: 17 bars in 3/4, counted in quarter notes. | s4-m19-06 |
 | M5 | The screen shows the words under the notes. | s4-m19-07 +1 |
 | M5 | The app shows the first verse in degrees: 14 bars in 2/4, from the voice entry to the end of the verse. | s4-m19-07 |
 | M1 | The tempo counts the big beats, ♩.=56; the app's click counts quarter notes, so the same speed shows as ♩=84. | s4-m19-08 |
 | M5 | The app shows the first verse in degrees. | s4-m19-08 |
-| M1 | In bar 4 a small grace note leans into the low note on "languisce"; touch it lightly, the app counts the main note. | s4-m19-09 |
+| M1 | In bar 4 two small grace notes lead into the low note on "languisce"; touch them lightly, the app counts the main note. | s4-m19-09 |
 | M5 | The screen shows them under the notes with the breath marks. | s4-m19-09 |
 | M5 | The app shows the first section in degrees: 9 bars in 4/4, from the voice entry to the end of the first section. | s4-m19-09 |
 | M5 | 5 on screen: 32 bars in 4/4, mostly half and whole notes. | s4-m19-10 |

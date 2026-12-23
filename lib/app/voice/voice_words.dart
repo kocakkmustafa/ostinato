@@ -78,9 +78,9 @@ final class VoiceWords {
     'voc-s3-m14-09': VoiceWords._(
       _it,
       'Ma- nca so- | lle- ci- ta / | Più de- ll’u- | sa- _ to, / | '
-      'A- nco- rchè | s’a- gi- ti / | Co- nlie- ve | fia- _ to, / | '
-      'Fa- ce che | pa- _ lpi- ta,, / | Pre- sso‿a- lmo- | rir, / | '
-      'fa- ce che | pa- _ lpi- ta,, / | pre- sso‿a- lmo- | rir.',
+          'A- nco- rchè | s’a- gi- ti / | Co- nlie- ve | fia- _ to, / | '
+          'Fa- ce che | pa- _ lpi- ta,, / | Pre- sso‿a- lmo- | rir, / | '
+          'fa- ce che | pa- _ lpi- ta,, / | pre- sso‿a- lmo- | rir.',
       'Manca sollecita\nPiù dell’usato,\nAncorchè s’agiti\nCon lieve fiato,\n'
           'Face che palpita\nPresso al morir,\nface che palpita\npresso al morir.',
     ),

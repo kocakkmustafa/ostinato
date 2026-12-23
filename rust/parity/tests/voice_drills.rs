@@ -350,10 +350,6 @@ fn a_second_right_choice_is_never_shown() {
             "long_talking_day_before_practice",
             "end_for_today",
         ),
-        ("s1-m01-07", "mouth_dry_voice_easy", "end_for_today"),
-        ("s1-m01-07", "long_block_without_a_break", "end_for_today"),
-        ("s3-m11-11", "mouth_dry_voice_easy", "end_for_today"),
-        ("s3-m11-11", "long_block_without_a_break", "end_for_today"),
     ] {
         for q in rounds(id).flat_map(|r| r.questions) {
             if q.shown[1] == situation {

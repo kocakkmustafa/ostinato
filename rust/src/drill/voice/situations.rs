@@ -111,8 +111,6 @@ const LONG_BLOCK: &str = "After a long block, take a quiet break of 15 minutes f
 const NOT_STOPPING: &[&str] = &["sing_on", "pause_and_rest"];
 const NOT_ENDING: &[&str] = &["sip_and_go_on", "quiet_break"];
 const NOT_ENDING_LOAD: &[&str] = &["sip_and_go_on", "quiet_break", "shorter_lighter_session"];
-/// O gün bitirmek her zaman daha dikkatlidir: yanlış sayılmaz, gösterilmez.
-const ENDING: &[&str] = &["end_for_today"];
 const CALLED_SAFE: &[&str] = &["safe_range_work"];
 const NEAR_EDGES: &str = "Near the edges, sing softer and lighter, not louder.";
 
@@ -138,14 +136,11 @@ pub const SETS: &[Set] = &[
     Set {
         name: "voice_rest_rules",
         rows: &[
-            except(
-                says(
-                    "mouth_dry_voice_easy",
-                    "sip_and_go_on",
-                    REST,
-                    "take a sip when your mouth feels dry",
-                ),
-                ENDING,
+            says(
+                "mouth_dry_voice_easy",
+                "sip_and_go_on",
+                REST,
+                "take a sip when your mouth feels dry",
             ),
             says(
                 "urge_to_clear_throat",
@@ -153,9 +148,11 @@ pub const SETS: &[Set] = &[
                 REST,
                 "hard throat clearing is not rest; swallow or take a sip of water instead",
             ),
-            except(
-                says("long_block_without_a_break", "quiet_break", REST, LONG_BLOCK),
-                ENDING,
+            says(
+                "long_block_without_a_break",
+                "quiet_break",
+                REST,
+                LONG_BLOCK,
             ),
             risky(says("voice_tired_after_loud_evening", "end_for_today", REST, TIRED), NOT_ENDING),
             risky(says("hoarse_or_ill_today", "end_for_today", REST, HOARSE), NOT_ENDING),
@@ -271,18 +268,17 @@ pub const SETS: &[Set] = &[
             risky(says("voice_tired_after_register_work", "end_for_today", LOAD, TIRED), NOT_ENDING_LOAD),
             risky(says("hoarse_or_ill_today", "end_for_today", LOAD, HOARSE), NOT_ENDING_LOAD),
             // Bu iki durumu 1. seviyenin aynı adlı satırları söyler.
-            except(
-                says("long_block_without_a_break", "quiet_break", REST, LONG_BLOCK),
-                ENDING,
+            says(
+                "long_block_without_a_break",
+                "quiet_break",
+                REST,
+                LONG_BLOCK,
             ),
-            except(
-                says(
-                    "mouth_dry_voice_easy",
-                    "sip_and_go_on",
-                    REST,
-                    "take a sip when your mouth feels dry",
-                ),
-                ENDING,
+            says(
+                "mouth_dry_voice_easy",
+                "sip_and_go_on",
+                REST,
+                "take a sip when your mouth feels dry",
             ),
             risky(says("effort_keeps_growing", "end_for_today", LOAD, END_TODAY), NOT_ENDING_LOAD),
         ],

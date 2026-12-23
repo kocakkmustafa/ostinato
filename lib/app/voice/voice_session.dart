@@ -666,9 +666,10 @@ final class VoiceSession extends ChangeNotifier {
       score!.events.length == 1 &&
       score!.events.single.durationBeats * 60 / bpm >= 2.9;
 
-  /// An interval is sung only when both of its notes were heard.
+  /// An interval is sung only when both of its notes were heard; one that was
+  /// left out today is no interval.
   bool _itemGood(VoiceResult r) =>
-      r.passed && (!task.part!.asksInterval || r.notHeard == 0);
+      r.passed && (!task.part!.asksInterval || r.judged == r.notes.length);
 
   /// R3: a limit ends the task between two lines, never inside one.
   bool get _timeLeft =>

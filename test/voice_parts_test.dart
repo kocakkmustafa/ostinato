@@ -417,6 +417,40 @@ void main() {
       expect(r.session.partPassed, isFalse);
     }, timeout: const Timeout(Duration(minutes: 4)));
 
+    test('an interval with a note left out today does not count', () async {
+      final whole = rig('voc-s2-test', 'intervals');
+      addTearDown(whole.session.dispose);
+      final notes = <int, List<int>>{};
+      await sing(
+        whole,
+        leave: (item, _) {
+          notes[item] = whole.session.plan!.notes;
+          return false;
+        },
+      );
+      await whole.session.answer(VoiceFeeling.easy);
+      expect(whole.session.partPassed, isTrue);
+      // The note most intervals share is left out: one note of each is sung.
+      int sharing(int m) =>
+          notes.values.where((n) => (n.first == m) != (n.last == m)).length;
+      final out = notes.values
+          .expand((n) => n)
+          .reduce((a, b) => sharing(b) > sharing(a) ? b : a);
+      expect(sharing(out), greaterThan(2));
+      final r = rig(
+        'voc-s2-test',
+        'intervals',
+        state: voiceReady.copyWith(
+          leftOutOn: voiceDay(voiceNoon),
+          leftOut: {out},
+        ),
+      );
+      addTearDown(r.session.dispose);
+      await sing(r);
+      await r.session.answer(VoiceFeeling.easy);
+      expect(r.session.partPassed, isFalse);
+    }, timeout: const Timeout(Duration(minutes: 4)));
+
     test('a held note has to be held', () async {
       for (final (held, passed) in [(1.0, true), (.45, false)]) {
         final r = rig('voc-s1-test', 'holding');
