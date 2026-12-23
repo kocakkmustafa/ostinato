@@ -480,7 +480,8 @@ void main() {
     // O2-060 adds 25 (AccountRemovalCopy: sign-out question, removal receipt, recent sign-in): 11877 + 25 = 11902.
     // O2-095/O2-096: 389 new texts, 318 replaced ones taken out: 11973.
     // Merge of app main b6dc9583 (O2-080, O2-144): 11973, main rules sentence replaced one for one = 11973.
-    expect(appMessageIds, hasLength(11973));
+    // Test repair: 5 replaced lesson and safety texts pruned: 11968.
+    expect(appMessageIds, hasLength(11968));
     final ids = appMessageIds.values.toSet();
     for (final locale in ostinatoSupportedLocales) {
       final tag = canonicalLanguageTag(locale);
