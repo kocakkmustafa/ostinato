@@ -5,6 +5,7 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ostinato/app/account_connection.dart';
 import 'package:ostinato/app/account_data_directory.dart';
@@ -48,7 +49,7 @@ void main() {
   Future<void> boot(
     WidgetTester t,
     String tag,
-    Future<void> Function(String?) delete, {
+    Future<void> Function(String?)? delete, {
     String? account,
   }) async {
     t.view.physicalSize = const Size(420, 6000);
@@ -139,6 +140,41 @@ void main() {
     tearDown(() => root.deleteSync(recursive: true));
     SessionStore store(String? id) =>
         SessionStore(directoryProvider: () async => root, accountUserId: id);
+
+    for (final id in [_a, null]) {
+      testWidgets(
+        'the button itself, ${id == null ? 'signed out' : 'signed in'}: '
+        'the current summaries go, the others stay',
+        (t) async {
+          const channel = MethodChannel('plugins.flutter.io/path_provider');
+          final messenger = t.binding.defaultBinaryMessenger;
+          messenger.setMockMethodCallHandler(channel, (_) async => root.path);
+          addTearDown(() => messenger.setMockMethodCallHandler(channel, null));
+          final other = id == null ? _a : null;
+          await t.runAsync(() async {
+            await store(id).save(_summary());
+            await store(other).save(_summary());
+          });
+          await boot(t, 'en', null, account: id);
+          await t.ensureVisible(button);
+          await t.tap(button);
+          await t.pumpAndSettle();
+          await t.tap(find.byKey(const Key('camera-delete-confirm')));
+          final done = find.text(SettingsCopy.cameraDeleteDone.$1);
+          for (var i = 0; i < 50 && done.evaluate().isEmpty; i++) {
+            await t.runAsync(
+              () => Future<void>.delayed(const Duration(milliseconds: 20)),
+            );
+            await t.pump(const Duration(milliseconds: 50));
+          }
+          expect(done, findsOneWidget);
+          await t.runAsync(() async {
+            expect(await store(id).lastSession(), isNull);
+            expect(await store(other).lastSession(), isNotNull);
+          });
+        },
+      );
+    }
 
     test('by hand: only the summaries of this account go', () async {
       for (final id in [_a, _b, null]) {

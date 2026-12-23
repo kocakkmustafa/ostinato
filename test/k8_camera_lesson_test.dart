@@ -111,6 +111,14 @@ final class _ScriptSource implements PoseSource {
   }
 
   void emit(SurfaceState s) => _status.add(s);
+
+  /// [seconds] pass, with a picture in each of them.
+  Future<void> run(WidgetTester tester, int seconds) async {
+    for (var i = 0; i < seconds; i++) {
+      push(3);
+      await tester.pump(const Duration(seconds: 1));
+    }
+  }
 }
 
 void _tall(WidgetTester tester) {
@@ -534,7 +542,7 @@ void main() {
       expect(hint, findsNothing);
       await tester.pump(const Duration(seconds: 1));
       expect(find.text('2 s left'), findsOneWidget);
-      await tester.pump(const Duration(seconds: 2));
+      await source.run(tester, 2);
       expect(find.text(CameraLessonCopy.timeUp.$1), findsOneWidget);
       expect(source.stops, 1);
       // Frames after the end change nothing.
@@ -559,7 +567,7 @@ void main() {
         '${dir.path}/sessions.jsonl',
       ).readAsLinesSync().where((l) => l.trim().isNotEmpty);
       expect(lines, hasLength(1));
-      expect(lines.single, contains('"sampleCount":51'));
+      expect(lines.single, contains('"sampleCount":53'));
       // The review speaks of the own position, not of the teachers' band.
       expect(find.text(CameraLessonCopy.reviewOwn.$1), findsOneWidget);
       expect(find.byKey(const Key('review-verdict')), findsNothing);
@@ -601,8 +609,7 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
-      made.single.hold(3, 3);
-      await tester.pump(const Duration(seconds: 10));
+      await made.single.run(tester, 10);
       expect(find.text('50 s left'), findsOneWidget);
 
       _toBackground(tester);
@@ -632,6 +639,33 @@ void main() {
       expect(made.last.stops, 0);
     });
 
+    testWidgets('no picture, no time: Control Center or a failed camera does not '
+        'end the lesson', (tester) async {
+      final source = _ScriptSource();
+      await tester.pumpWidget(hold(source, seconds: 5));
+      await tester.pumpAndSettle();
+      await source.run(tester, 2);
+      expect(find.text('3 s left'), findsOneWidget);
+
+      // Inactive only: the camera stays, but no picture comes.
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+      await tester.pump(const Duration(seconds: 30));
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+      await tester.pump();
+      expect(find.text('3 s left'), findsOneWidget);
+      expect(source.starts, 1);
+      expect(source.stops, 0);
+
+      source.emit(const CameraUnavailable('stream'));
+      await tester.pump(const Duration(seconds: 30));
+      expect(find.text('3 s left'), findsOneWidget);
+      expect(find.text(CameraLessonCopy.unavailable.$1), findsOneWidget);
+      expect(find.byType(ReviewScreenRoute), findsNothing);
+
+      await source.run(tester, 1); // pictures again: it goes on
+      expect(find.text('2 s left'), findsOneWidget);
+    });
+
     testWidgets('going back as the time ends does not open a summary', (
       tester,
     ) async {
@@ -653,8 +687,9 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
+      await source.run(tester, 1);
       source.push(3);
-      await tester.pump(const Duration(milliseconds: 1950));
+      await tester.pump(const Duration(milliseconds: 950));
       await tester.tap(find.byKey(const Key('camera-hold-back')));
       await tester.pump(); // the page starts to slide away
       expect(find.byType(CameraHoldScreen), findsOneWidget);

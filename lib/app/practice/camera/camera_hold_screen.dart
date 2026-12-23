@@ -163,12 +163,14 @@ class _CameraHoldScreenState extends State<CameraHoldScreen>
 
   void _tick(Timer t) {
     if (!mounted) return;
+    // No picture for a second (Control Center open, camera failed): the time
+    // stands still, and a hint may no longer be true.
+    if (!_frameSinceTick) {
+      if (_phase == LeanPhase.hint) setState(() => _phase = _rule.pause());
+      return;
+    }
     setState(() {
       _left = (_left - 1).clamp(0, widget.holdSeconds);
-      // No picture for a second: the hint may no longer be true.
-      if (!_frameSinceTick && _phase == LeanPhase.hint) {
-        _phase = _rule.pause();
-      }
       _frameSinceTick = false;
     });
     if (_left == 0) {

@@ -53,8 +53,8 @@ abstract final class SettingsCopy {
   );
 
   static const UiCopy cameraDeleteBody = (
-    'Deletes the saved camera summaries of the sitting lesson from this phone. Your lesson progress stays. This cannot be undone.',
-    'Oturuş dersinin kayıtlı kamera özetlerini bu telefondan siler. Ders ilerlemen kalır. Bu işlem geri alınamaz.',
+    'Deletes the saved camera summaries of the sitting lesson from this phone. Each account, and practice without an account, has its own summaries: only the current ones are deleted. Your lesson progress stays. This cannot be undone.',
+    'Oturuş dersinin kayıtlı kamera özetlerini bu telefondan siler. Her hesabın ve hesapsız çalışmanın özetleri ayrıdır; yalnız şu an kullandığının özetleri silinir. Ders ilerlemen kalır. Bu işlem geri alınamaz.',
   );
 
   static const UiCopy cameraDeleteDone = (
@@ -144,6 +144,10 @@ abstract final class SettingsCopy {
     progressResetTitle,
     progressResetBody,
     cameraBody,
+    cameraDelete,
+    cameraDeleteBody,
+    cameraDeleteDone,
+    cameraDeleteFailed,
     progressResetConfirm,
     progressResetCancel,
     progressResetDone,

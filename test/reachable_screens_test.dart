@@ -776,9 +776,10 @@ void main() {
         await t.runAsync(() => Future<void>.delayed(Duration.zero));
         await t.pump();
       }
-      holdSource.push(0);
-      await t.pump();
-      await t.pump(const Duration(seconds: 60));
+      for (var i = 0; i < 60; i++) {
+        holdSource.push(0);
+        await t.pump(const Duration(seconds: 1));
+      }
       await t.pump(const Duration(milliseconds: 400));
       await t.pump(const Duration(milliseconds: 400));
       noteHost(t, '23b hold → summary', 'ReviewScreenRoute');

@@ -12073,7 +12073,7 @@
 "389d023653709030":"Another practice",
 "43743dfb11a60fba":"Home now opens on the lesson you continue. Tap “Play” to start. Other practice is under “Another practice”, your progress under “My path”, and the metronome and loop under “Tools”.",
 "729edb2cedf471df":"Delete camera summaries",
-"cd20f877c8969e1f":"Deletes the saved camera summaries of the sitting lesson from this phone. Your lesson progress stays. This cannot be undone.",
+"7e5c6f86a4be3266":"Deletes the saved camera summaries of the sitting lesson from this phone. Each account, and practice without an account, has its own summaries: only the current ones are deleted. Your lesson progress stays. This cannot be undone.",
 "d40ba5baea456ed8":"Camera summaries deleted.",
 "69b1322b36d9fdaf":"Camera summaries could not be deleted. Try again."
 }

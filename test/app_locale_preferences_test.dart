@@ -288,7 +288,7 @@ void main() {
   });
 
   test('all six plural IDs select categories and preserve source fallback', () {
-    expect(appMessagePluralSources.length, 5);
+    expect(appMessagePluralSources.length, 6);
     final countNames = <String, String>{
       'd1dd39c6c2708a07': 'v2',
       'bf71276795357a3e': 'v0',
