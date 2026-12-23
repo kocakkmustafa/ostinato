@@ -3,7 +3,13 @@ package com.yulalab.ostinato
 import io.flutter.plugin.common.EventChannel
 
 /** One connected keyboard and its outputs (the ports the phone reads from). */
-data class MidiDeviceEntry(val id: Int, val name: String, val outputs: List<Int>)
+data class MidiDeviceEntry(
+  val id: Int,
+  val name: String,
+  val outputs: List<Int>,
+  /** Null for a cable; empty when the system does not tell the address. */
+  val bluetoothAddress: String? = null,
+)
 
 /** The part of Android's MIDI system [MidiInput] needs. Callbacks except [Listener] come on the main thread. */
 interface MidiSystem {
@@ -31,6 +37,8 @@ class MidiInput(
   /** Runs the work on the main thread, in order, after so many milliseconds. */
   private val onMain: (Long, () -> Unit) -> Unit,
   private val nowNs: () -> Long = System::nanoTime,
+  /** Used only while Dart listens with Bluetooth switched on (O2-162). */
+  private val keyboards: BluetoothKeyboards? = null,
 ) : EventChannel.StreamHandler {
   private class Open(val entry: MidiDeviceEntry) {
     var handle: AutoCloseable? = null
@@ -40,6 +48,7 @@ class MidiInput(
   }
 
   private var sink: EventChannel.EventSink? = null
+  private var bluetooth = false
   private var visible = false
   private var running = false
   private val open = LinkedHashMap<Int, Open>()
@@ -47,6 +56,7 @@ class MidiInput(
   override fun onListen(arguments: Any?, events: EventChannel.EventSink?) {
     end()
     sink = events
+    bluetooth = (arguments as? Map<*, *>)?.get("bluetooth") == true
     if (!system.isAvailable()) {
       fail("no MIDI on this device")
       return
@@ -81,6 +91,7 @@ class MidiInput(
     try {
       // Watch first: a keyboard plugged in between is then announced twice, not missed.
       system.watch(::add, ::remove)
+      if (bluetooth) keyboards?.start()
       system.devices().forEach(::add)
     } catch (e: RuntimeException) {
       end()
@@ -94,10 +105,15 @@ class MidiInput(
     quietly { system.unwatch() }
     open.values.forEach(::close)
     open.clear()
+    keyboards?.stop()
   }
 
   private fun add(entry: MidiDeviceEntry) {
     if (!running || entry.outputs.isEmpty() || open.containsKey(entry.id)) return
+    if (entry.bluetoothAddress != null) {
+      if (!bluetooth) return
+      keyboards?.appeared(entry.bluetoothAddress)
+    }
     val item = Open(entry)
     open[entry.id] = item
     val listener = MidiSystem.Listener { output, bytes, timeNs ->
@@ -106,7 +122,14 @@ class MidiInput(
       onMain(0) { if (item.live) receive(item, output, bytes, atUs) }
     }
     // Announced before opening, so that the first bytes already have an owner.
-    entry.outputs.forEach { send("connected", "id" to item.sourceId(it), "name" to entry.name) }
+    entry.outputs.forEach {
+      send(
+        "connected",
+        "id" to item.sourceId(it),
+        "name" to entry.name,
+        "bluetooth" to (entry.bluetoothAddress != null),
+      )
+    }
     openDevice(item, listener, lastTry = false)
   }
 
@@ -145,6 +168,7 @@ class MidiInput(
     val item = open.remove(id) ?: return
     close(item)
     item.entry.outputs.forEach { send("lost", "id" to item.sourceId(it), "timeUs" to nowUs()) }
+    item.entry.bluetoothAddress?.let { keyboards?.lost(it) }
   }
 
   private fun close(item: Open) {

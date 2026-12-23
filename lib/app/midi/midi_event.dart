@@ -1,4 +1,5 @@
-/// O2-161: what the app may learn from a keyboard on a cable. Pure data.
+/// O2-161, O2-162: what the app may learn from a keyboard, on a cable or over
+/// Bluetooth. Pure data.
 library;
 
 /// Why a key or the pedal went up.
@@ -15,7 +16,8 @@ enum MidiReleaseCause {
   /// The keyboard fell silent although it promised to keep reporting.
   silent,
 
-  /// The cable was pulled or the keyboard was switched off.
+  /// The cable was pulled, the Bluetooth connection broke or the keyboard was
+  /// switched off.
   sourceLost,
 
   /// The app went to the background.
@@ -30,23 +32,38 @@ enum MidiReleaseCause {
 /// One output of a connected keyboard. A keyboard with two outputs is two
 /// sources; [id] is only valid until the source is lost.
 final class MidiSource {
-  const MidiSource({required this.id, required this.name});
+  const MidiSource({
+    required this.id,
+    required this.name,
+    this.bluetooth = false,
+  });
 
   final String id;
 
   /// The keyboard's own name; may be empty.
   final String name;
 
-  @override
-  bool operator ==(Object other) =>
-      other is MidiSource && other.id == id && other.name == name;
+  /// False for a cable.
+  final bool bluetooth;
+
+  /// Another output of the same keyboard, or the same model on the same kind
+  /// of connection: they share one offset.
+  bool isSameKeyboard(MidiSource other) =>
+      other.name == name && other.bluetooth == bluetooth;
 
   @override
-  int get hashCode => Object.hash(id, name);
+  bool operator ==(Object other) =>
+      other is MidiSource &&
+      other.id == id &&
+      other.name == name &&
+      other.bluetooth == bluetooth;
+
+  @override
+  int get hashCode => Object.hash(id, name, bluetooth);
 }
 
 /// Every note on is followed by exactly one note off of the same source,
-/// channel and note, whatever happens to the cable or the app.
+/// channel and note, whatever happens to the connection or the app.
 sealed class MidiKeyEvent {
   const MidiKeyEvent({required this.sourceId, required this.timeUs});
 

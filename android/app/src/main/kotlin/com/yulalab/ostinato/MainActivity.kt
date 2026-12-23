@@ -1,5 +1,6 @@
 package com.yulalab.ostinato
 
+import android.content.Intent
 import android.util.Log
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
@@ -12,6 +13,7 @@ class MainActivity : FlutterActivity() {
   private val captureSlot = AudioCaptureHandlerSlot()
   private var audioBinding: PracticeAudioArbiter.Binding? = null
   private var midiInput: MidiInput? = null
+  private var midiBluetooth: AndroidMidiBluetooth? = null
 
   override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
     val processOwner = AudioCaptureRuntime.registerEngine(applicationContext, owner, flutterEngine)
@@ -34,7 +36,10 @@ class MainActivity : FlutterActivity() {
     AudioEnvironmentChannel.register(engine, applicationContext)
     SensitiveScreenChannel.register(engine, this)
     midiInput?.detach()
-    midiInput = AndroidMidiSystem.register(engine, applicationContext)
+    midiBluetooth?.detach()
+    val bluetooth = AndroidMidiBluetooth.register(engine, this)
+    midiBluetooth = bluetooth
+    midiInput = AndroidMidiSystem.register(engine, applicationContext, bluetooth.keyboards)
     // Auto-registration happened in super only for an Activity-owned engine.
     // Cached/external engines may have no plugin or an already installed bridge.
     val videoInstall = VendorVideoPermitBridge.installForEngine(
@@ -51,6 +56,12 @@ class MainActivity : FlutterActivity() {
   override fun onStop() {
     midiInput?.setVisible(false)
     super.onStop()
+  }
+  @Deprecated("Deprecated in Java")
+  override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+    if (midiBluetooth?.onActivityResult(requestCode, resultCode, data) == true) return
+    @Suppress("DEPRECATION")
+    super.onActivityResult(requestCode, resultCode, data)
   }
   override fun onResume() {
     super.onResume()
@@ -73,6 +84,8 @@ class MainActivity : FlutterActivity() {
     SensitiveScreenChannel.unregister(flutterEngine)
     midiInput?.detach()
     midiInput = null
+    midiBluetooth?.detach()
+    midiBluetooth = null
     captureSlot.retireIfEngine(flutterEngine)
     audioBinding?.takeIf { it.engine === flutterEngine }?.let {
       AudioCaptureRuntime.arbiter().closeAllGlobal(it)

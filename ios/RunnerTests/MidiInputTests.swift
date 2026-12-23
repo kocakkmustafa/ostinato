@@ -4,11 +4,11 @@ import Flutter
 import XCTest
 @testable import Runner
 
-/// A MIDI system without hardware. It hands over real `MIDIEventList`s, on a thread of its own like
+/// A MIDI system without hardware; from 100 on a source counts as Bluetooth. It hands over real `MIDIEventList`s, on a thread of its own like
 /// CoreMIDI does. iOS lets this app make no virtual source (-10844), so no test here proves: the way of
 /// the bytes from a source into `received`, the notice that a source came or went, the reading of a
 /// source's properties, and the second try with a new client.
-private final class FakeMidiSystem: MidiSystem {
+final class FakeMidiSystem: MidiSystem {
   var names: [MIDIEndpointRef: String] = [:]
   var openStatus = noErr
   var connectStatus = noErr
@@ -38,6 +38,7 @@ private final class FakeMidiSystem: MidiSystem {
 
   func sources() -> [MIDIEndpointRef] { names.keys.sorted() }
   func name(_ source: MIDIEndpointRef) -> String { names[source] ?? "" }
+  func isBluetooth(_ source: MIDIEndpointRef) -> Bool { source >= 100 }
 
   func connect(_ source: MIDIEndpointRef, number: Int) -> OSStatus {
     if connectStatus == noErr { numbers[source] = number }
@@ -246,7 +247,9 @@ final class MidiInputTests: XCTestCase {
     XCTAssertTrue(counts("com.apple.AppleMIDIUSBDriver"))
     XCTAssertTrue(counts(""))
     XCTAssertFalse(counts(offline: true, "com.apple.AppleMIDIUSBDriver"))
-    XCTAssertFalse(counts("com.apple.AppleMIDIBluetoothDriver"))
+    XCTAssertTrue(counts("com.apple.AppleMIDIBluetoothDriver"))
+    XCTAssertTrue(CoreMidiSystem.isBluetooth(driver: "com.apple.AppleMIDIBluetoothDriver"))
+    XCTAssertFalse(CoreMidiSystem.isBluetooth(driver: "com.apple.AppleMIDIUSBDriver"))
     XCTAssertFalse(counts("com.apple.AppleMIDIRTPDriver"))
     XCTAssertFalse(counts(isVirtual: true, ""))
     XCTAssertTrue(counts(isVirtual: true, debug: true, ""))

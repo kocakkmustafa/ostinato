@@ -1,0 +1,140 @@
+{
+  "$about": "O2-162: copy of the music keyboard page (lib/app/midi/midi_keyboard_copy.dart). EN+TR source pairs; ids via tool/build_message_ids.py; all 14 catalogs carry them. Never says early, late or a number while the delay of a keyboard is unknown.",
+  "messages": [
+    {
+      "id": "title",
+      "en": "Music keyboard",
+      "tr": "Müzik klavyesi"
+    },
+    {
+      "id": "intro",
+      "en": "Connect a piano or a keyboard with a MIDI output, so the app gets its notes without the microphone.",
+      "tr": "MIDI çıkışı olan bir piyano ya da klavye bağla; uygulama notaları mikrofon olmadan alsın."
+    },
+    {
+      "id": "noneConnected",
+      "en": "No keyboard is connected.",
+      "tr": "Bağlı klavye yok."
+    },
+    {
+      "id": "byCable",
+      "en": "Connected by cable",
+      "tr": "Kabloyla bağlı"
+    },
+    {
+      "id": "byBluetooth",
+      "en": "Connected over Bluetooth",
+      "tr": "Bluetooth ile bağlı"
+    },
+    {
+      "id": "connect",
+      "en": "Connect a keyboard over Bluetooth",
+      "tr": "Bluetooth ile klavye bağla"
+    },
+    {
+      "id": "reason",
+      "en": "Your phone may ask for Bluetooth access. Ostinato uses it only to find and connect your keyboard.",
+      "tr": "Telefonun Bluetooth izni isteyebilir. Ostinato bunu yalnız klavyeni bulup bağlamak için kullanır."
+    },
+    {
+      "id": "choosing",
+      "en": "Choose your keyboard in the phone's list.",
+      "tr": "Telefonun listesinden klavyeni seç."
+    },
+    {
+      "id": "connecting",
+      "en": "Connecting the keyboard…",
+      "tr": "Klavye bağlanıyor…"
+    },
+    {
+      "id": "denied",
+      "en": "Without Bluetooth access the app can't find your keyboard. You can try again and allow it.",
+      "tr": "Bluetooth izni olmadan uygulama klavyeni bulamaz. Tekrar deneyip izin verebilirsin."
+    },
+    {
+      "id": "blocked",
+      "en": "Bluetooth access is off for Ostinato. You can allow it in the phone's settings.",
+      "tr": "Ostinato için Bluetooth izni kapalı. Telefonun ayarlarından izin verebilirsin."
+    },
+    {
+      "id": "off",
+      "en": "Bluetooth is off on this phone. Turn it on, then try again.",
+      "tr": "Bu telefonda Bluetooth kapalı. Aç, sonra tekrar dene."
+    },
+    {
+      "id": "unsupported",
+      "en": "This phone can't connect a keyboard over Bluetooth.",
+      "tr": "Bu telefon Bluetooth ile klavye bağlayamıyor."
+    },
+    {
+      "id": "notConnected",
+      "en": "No keyboard was connected. Switch the keyboard and its Bluetooth on and keep it close to the phone.",
+      "tr": "Klavye bağlanmadı. Klavyeyi ve Bluetooth’unu aç, telefona yakın tut."
+    },
+    {
+      "id": "androidLocation",
+      "en": "If your keyboard is not in the list, switch on Location in the phone's settings: Android may need it for the search. Ostinato does not ask for your location.",
+      "tr": "Klavyen listede yoksa telefonun ayarlarından Konum’u aç: Android arama için buna ihtiyaç duyabilir. Ostinato konumunu istemez."
+    },
+    {
+      "id": "otherWays",
+      "en": "You can also use a cable, the on-screen keys, or the microphone where a lesson offers it.",
+      "tr": "Kablo, ekrandaki tuşlar ya da dersin sunduğu yerde mikrofon da kullanabilirsin."
+    },
+    {
+      "id": "forget",
+      "en": "Forget paired keyboards",
+      "tr": "Eşleşmiş klavyeleri unut"
+    },
+    {
+      "id": "timingNotJudged",
+      "en": "Timing not judged: the delay of this keyboard has not been measured.",
+      "tr": "Zamanlama değerlendirilmedi: bu klavyenin gecikmesi ölçülmedi."
+    },
+    {
+      "id": "timingMeasured",
+      "en": "The delay of this keyboard has been measured.",
+      "tr": "Bu klavyenin gecikmesi ölçüldü."
+    },
+    {
+      "id": "measure",
+      "en": "Measure the delay",
+      "tr": "Gecikmeyi ölç"
+    },
+    {
+      "id": "measureHow",
+      "en": "Listen to four clicks. Then strike any key together with each of the next eight clicks.",
+      "tr": "Dört tık dinle. Sonra gelen sekiz tıkın her biriyle birlikte herhangi bir tuşa bas."
+    },
+    {
+      "id": "measureMicrophone",
+      "en": "The clicks run together with the microphone, so your phone may ask for microphone access. Its sound is not used or kept.",
+      "tr": "Tıklar mikrofonla birlikte çalışır; bu yüzden telefonun mikrofon izni isteyebilir. Sesi kullanılmaz, saklanmaz."
+    },
+    {
+      "id": "keysHeard",
+      "en": "Keys received: {v0}",
+      "tr": "Gelen tuş: {v0}"
+    },
+    {
+      "id": "tooFewTaps",
+      "en": "Too few keys came together with the clicks. Try again when you're ready.",
+      "tr": "Tıklarla birlikte gelen tuş sayısı az kaldı. Hazır olunca tekrar dene."
+    },
+    {
+      "id": "uneven",
+      "en": "The distances to the clicks varied too much to measure a delay. You can try again.",
+      "tr": "Tıklara uzaklıklar gecikmeyi ölçmek için fazla değişkendi. Tekrar deneyebilirsin."
+    },
+    {
+      "id": "measureNoMicrophone",
+      "en": "Without microphone access the delay can't be measured. Your notes still arrive; only their timing is not judged.",
+      "tr": "Mikrofon izni olmadan gecikme ölçülemez. Notaların yine gelir; yalnız zamanlaması değerlendirilmez."
+    },
+    {
+      "id": "measureFailed",
+      "en": "The delay could not be measured this time. You can try again.",
+      "tr": "Gecikme bu kez ölçülemedi. Tekrar deneyebilirsin."
+    }
+  ]
+}
