@@ -26,8 +26,8 @@
       "tr": "Dron altta 1'i tutar. 5 akortluyken dronla kaynaşır; ♭3 onun üstünde yumuşak ve gölgeli duyulur."
     },
     {
-      "en": "Use headphones for the drone so the microphone hears only your voice.",
-      "tr": "Dronu kulaklıkla dinle; mikrofon yalnız senin sesini duysun."
+      "en": "The microphone stays off while the drone plays, so nothing is measured then.",
+      "tr": "Dron çalarken mikrofon kapalı kalır; bu yüzden o sırada hiçbir şey ölçülmez."
     }
   ],
   "referenceAudio": {

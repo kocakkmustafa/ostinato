@@ -90,7 +90,7 @@ final class VoiceTask {
 
   /// Cents of a match; the lesson's own number, else the level default.
   int? get cents => switch (lesson.id) {
-    'voc-s1-m02-08' => 35,
+    'voc-s1-m02-08' || 'voc-s1-m02-12' || 'voc-s4-m15-08' => 35,
     'voc-s1-m02-11' => 25,
     _ => null,
   };

@@ -49,8 +49,8 @@
       "A5"
     ],
     "task": {
-      "en": "The app shows the first verse in degrees: 14 bars in 2/4, from the voice entry to the end of the verse. Listen to one bar of the accompaniment, then sing it once on 'la', then once with the words, at ♩=76. Start at ♩=52 if you like; the lesson counts at ♩=76. Sing in your own octave. Use headphones so the accompaniment stays out of the microphone.",
-      "tr": "Uygulama ilk kıtayı derecelerle gösterir: sesin girişinden kıtanın sonuna kadar 2/4'lük 14 ölçü. Eşlikten bir ölçü dinle, sonra onu bir kez 'la' ile, sonra bir kez sözlerle ♩=76'da söyle. İstersen ♩=52'de başla; ders ♩=76'da sayılır. Kendi oktavında söyle. Eşlik mikrofona girmesin diye kulaklık kullan."
+      "en": "The app shows the first verse in degrees: 14 bars in 2/4, from the voice entry to the end of the verse. Listen to the sample, then sing it once on 'la', then once with the words, at ♩=76. Start at ♩=52 if you like; the goal is ♩=76. Sing in your own octave.",
+      "tr": "Uygulama ilk kıtayı derecelerle gösterir: sesin girişinden kıtanın sonuna kadar 2/4'lük 14 ölçü. Örneği dinle, sonra onu bir kez 'la' ile, sonra bir kez sözlerle ♩=76'da söyle. İstersen ♩=52'de başla; hedef ♩=76. Kendi oktavında söyle."
     },
     "tempo": {
       "open": 76,

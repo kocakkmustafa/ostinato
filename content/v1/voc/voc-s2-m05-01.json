@@ -34,8 +34,8 @@
     "measurement": ["M"],
     "engineSteps": ["A5"],
     "task": {
-      "en": "Over the drone, sing do-mi-sol four times. Give do and mi one count each and hold sol for two. Sing in your own octave. Headphones keep the drone out of the microphone.",
-      "tr": "Dronun üstünde do-mi-sol'ü dört kez söyle. Do ve mi'ye birer vuruş ver, sol'ü iki vuruş tut. Kendi oktavında söyle. Kulaklık dronu mikrofondan uzak tutar."
+      "en": "Over the drone, sing do-mi-sol four times. Give do and mi one count each and hold sol for two. Sing in your own octave.",
+      "tr": "Dronun üstünde do-mi-sol'ü dört kez söyle. Do ve mi'ye birer vuruş ver, sol'ü iki vuruş tut. Kendi oktavında söyle."
     },
     "sequence": "1-3-5:h | ×4",
     "pass": { "levelDefault": true }

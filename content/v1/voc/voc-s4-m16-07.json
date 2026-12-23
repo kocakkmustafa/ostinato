@@ -5,13 +5,13 @@
     "tr": "Pentatonik soru-cevap"
   },
   "goal": {
-    "en": "Answers four two-bar calls over a backing at ♩=70 with two-bar phrases from the major pentatonic.",
-    "tr": "Eşlik üstünde ♩=70'te dört iki ölçülük soruya majör pentatonikten iki ölçülük cümlelerle cevap verir."
+    "en": "Answers four two-bar calls of their own at ♩=70 with two-bar phrases from the major pentatonic.",
+    "tr": "♩=70'te kendi kurduğu dört iki ölçülük soruya majör pentatonikten iki ölçülük cümlelerle cevap verir."
   },
   "explanation": [
     {
-      "en": "The app sings a two-bar call. You answer in the next two bars.",
-      "tr": "Uygulama iki ölçülük bir soru söyler. Sen sonraki iki ölçüde cevap verirsin."
+      "en": "Sing a two-bar call of your own. Answer it in the next two bars.",
+      "tr": "Kendi kurduğun iki ölçülük bir soru söyle. Sonraki iki ölçüde ona cevap ver."
     },
     {
       "en": "Your pool is the major pentatonic: do, re, mi, sol and la, in any comfortable octave. Use only these.",
@@ -49,8 +49,8 @@
       "A5"
     ],
     "task": {
-      "en": "Listen to one bar of the backing. The app sings a two-bar call; answer in the next two bars on 'doo' or 'la' with notes from the pool. Do this for 4 calls. Use headphones so the accompaniment stays out of the microphone.",
-      "tr": "Eşlikten bir ölçü dinle. Uygulama iki ölçülük bir soru söyler; sonraki iki ölçüde havuzdaki notalarla 'du' ya da 'la' ile cevap ver. Bunu 4 soru için yap. Eşlik mikrofona girmesin diye kulaklık kullan."
+      "en": "Sing a two-bar call of your own on 'doo' or 'la', then answer it in the next two bars with notes from the pool. Do this for 4 calls.",
+      "tr": "'du' ya da 'la' ile kendi kurduğun iki ölçülük bir soru söyle, sonra ona sonraki iki ölçüde havuzdaki notalarla cevap ver. Bunu 4 soru için yap."
     },
     "tempo": {
       "open": 70,
