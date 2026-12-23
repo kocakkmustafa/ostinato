@@ -102,7 +102,9 @@ class LibraryScreen extends StatelessWidget {
                             width: 26,
                             height: 26,
                             decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(9),
+                              borderRadius: BorderRadius.circular(
+                                OstinatoRadius.sm,
+                              ),
                               gradient: const LinearGradient(
                                 begin: AlignmentDirectional.topStart,
                                 end: AlignmentDirectional.bottomEnd,
@@ -115,7 +117,7 @@ class LibraryScreen extends StatelessWidget {
                             child: Text(
                               'Ostinato',
                               style: hankenText(
-                                size: 21,
+                                size: OstinatoType.titlePlus,
                                 weight: FontWeight.w600,
                                 color: OstinatoPalette.of(context).ink,
                               ),
@@ -139,7 +141,7 @@ class LibraryScreen extends StatelessWidget {
                 const SizedBox(height: OstinatoSpace.xlMinus),
                 const RecommendedUpdateBanner(),
                 GlassCard(
-                  borderRadius: 18,
+                  borderRadius: OstinatoRadius.lgPlus,
                   padding: const EdgeInsets.symmetric(
                     horizontal: OstinatoSpace.lgPlus,
                     vertical: OstinatoSpace.lg,
@@ -150,7 +152,7 @@ class LibraryScreen extends StatelessWidget {
                       Text(
                         uiText(context, V1HomeCopy.homeSubtitle),
                         style: hankenText(
-                          size: 16.5,
+                          size: OstinatoType.lead,
                           weight: FontWeight.w500,
                           height: 1.35,
                         ),

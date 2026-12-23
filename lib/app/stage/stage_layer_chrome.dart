@@ -79,7 +79,7 @@ class StageLayerChrome extends StatelessWidget {
                     onTap: onClose,
                     onDismiss: onClose,
                     child: SizedBox.square(
-                      dimension: 48,
+                      dimension: OstinatoSize.touch,
                       child: IconButton(
                         focusNode: closeFocus,
                         onPressed: onClose,

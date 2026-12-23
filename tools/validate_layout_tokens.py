@@ -13,9 +13,12 @@ Tavan yalnız AŞAĞI çekilir; yukarı çekmek review'da görünür bir diff'ti
 
 Sayılan ham sayılar (sıfır ve token ifadeleri sayılmaz):
   spacing    `EdgeInsets.*(...)` / `EdgeInsetsDirectional.*(...)` içindeki sayı
-             değişmezleri + `SizedBox(width|height: N)`
+             değişmezleri + `SizedBox(width|height: N)` + `SizedBox.square(
+             dimension: N)` + `spacing|runSpacing|mainAxisSpacing|
+             crossAxisSpacing: N` (O2-080)
   typography `fontSize: N` + `hankenText/monoText(size: N)`
-  radius     `BorderRadius.circular(N)` + `Radius.circular(N)`
+  radius     `BorderRadius.circular(N)` + `Radius.circular(N)` +
+             `borderRadius: N` (O2-080)
 Kapsam dışı: `ostinato_tokens.dart` (token tanımı), yorumlar.
 
     python3 tools/validate_layout_tokens.py            # kapı
@@ -43,10 +46,13 @@ PATTERNS = {
     "typography": re.compile(r"\b(?:hankenText|monoText)\s*\("),
     "radius": re.compile(r"\b(?:Border)?Radius\.circular\s*\("),
 }
-SIZEDBOX = re.compile(r"\bSizedBox\s*\(")
+SIZEDBOX = re.compile(r"\bSizedBox(?:\.square)?\s*\(")
+NAMED_GAP = re.compile(
+    r"\b(?:spacing|runSpacing|mainAxisSpacing|crossAxisSpacing):\s*([^,)\n]+)")
+NAMED_RADIUS = re.compile(r"\bborderRadius:\s*(\d[^,)\n]*)")
 FONT_SIZE = re.compile(r"\bfontSize:\s*([^,)\n]+)")
 NAMED_SIZE = re.compile(r"\bsize:\s*([^,)\n]+)")
-NAMED_WH = re.compile(r"\b(?:width|height):\s*([^,)\n]+)")
+NAMED_WH = re.compile(r"\b(?:width|height|dimension):\s*([^,)\n]+)")
 
 
 def strip_comments(src: str) -> str:
@@ -99,6 +105,8 @@ def count_source(src: str) -> dict:
     for m in SIZEDBOX.finditer(src):
         for w in NAMED_WH.finditer(call_args(src, m.end())):
             c["spacing"] += nonzero_literals(w.group(1))
+    for m in NAMED_GAP.finditer(src):
+        c["spacing"] += nonzero_literals(m.group(1))
     for m in FONT_SIZE.finditer(src):
         c["typography"] += nonzero_literals(m.group(1))
     for m in PATTERNS["typography"].finditer(src):
@@ -106,6 +114,8 @@ def count_source(src: str) -> dict:
             c["typography"] += nonzero_literals(s.group(1))
     for m in PATTERNS["radius"].finditer(src):
         c["radius"] += nonzero_literals(call_args(src, m.end()))
+    for m in NAMED_RADIUS.finditer(src):
+        c["radius"] += nonzero_literals(m.group(1))
     return c
 
 

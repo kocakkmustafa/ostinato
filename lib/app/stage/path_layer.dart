@@ -84,7 +84,7 @@ class _PathLayerState extends State<PathLayer> {
       if (snap.connectionState != ConnectionState.done) {
         return const SizedBox(
           key: Key('stage-path-loading'),
-          height: 96,
+          height: OstinatoSize.loadingRow,
           child: Center(child: OstinatoBusy()),
         );
       }
@@ -468,8 +468,8 @@ class _PathLayerState extends State<PathLayer> {
               Padding(
                 padding: const EdgeInsets.only(top: OstinatoSpace.xs),
                 child: Wrap(
-                  spacing: 16,
-                  runSpacing: 4,
+                  spacing: OstinatoSpace.lg,
+                  runSpacing: OstinatoSpace.xs,
                   children: <Widget>[
                     pair(
                       heardLabel,
@@ -551,7 +551,7 @@ class _PathLayerState extends State<PathLayer> {
               children: <Widget>[
                 const Expanded(child: SizedBox.shrink()),
                 SizedBox(
-                  width: 76,
+                  width: OstinatoSize.columnNarrow,
                   child: Text(
                     heard,
                     textAlign: TextAlign.end,
@@ -562,7 +562,7 @@ class _PathLayerState extends State<PathLayer> {
                   ),
                 ),
                 SizedBox(
-                  width: 84,
+                  width: OstinatoSize.columnWide,
                   child: Text(
                     accuracy,
                     textAlign: TextAlign.end,
@@ -660,7 +660,7 @@ class _PathLayerState extends State<PathLayer> {
                       ),
                     ),
                     SizedBox(
-                      width: 76,
+                      width: OstinatoSize.columnNarrow,
                       child: Text(
                         _pct(best.heard),
                         semanticsLabel: '$heard: ${_pct(best.heard)}',
@@ -670,7 +670,7 @@ class _PathLayerState extends State<PathLayer> {
                       ),
                     ),
                     SizedBox(
-                      width: 84,
+                      width: OstinatoSize.columnWide,
                       child: Text(
                         _pct(best.accuracy),
                         semanticsLabel: '$accuracy: ${_pct(best.accuracy)}',

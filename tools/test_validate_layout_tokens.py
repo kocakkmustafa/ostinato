@@ -61,6 +61,25 @@ class LayoutTokenRatchetTest(unittest.TestCase):
         # spacing: all(12) + 16 + 8 + SizedBox 12 = 4; sıfır ve token sayılmaz
         self.assertEqual(c, {"spacing": 4, "typography": 2, "radius": 1})
 
+    def test_counts_wrap_gaps_square_boxes_and_plain_radius(self):
+        got = v.count_source(
+            "Wrap(spacing: 8, runSpacing: 4); SizedBox.square(dimension: 48);"
+            "GlassCard(borderRadius: 18);")
+        self.assertEqual(got, {"spacing": 3, "typography": 0, "radius": 1})
+        clean = v.count_source(
+            "Wrap(spacing: OstinatoSpace.sm, runSpacing: 0);"
+            "SizedBox.square(dimension: OstinatoSize.touch);"
+            "GlassCard(borderRadius: OstinatoRadius.lgPlus);"
+            "Card(borderRadius: BorderRadius.circular(9));")
+        self.assertEqual(clean, {"spacing": 0, "typography": 0, "radius": 1})
+
+    def test_committed_ceiling_is_zero(self):
+        """O2-080: no layout value outside the design system, and none back."""
+        root = Path(__file__).resolve().parent.parent
+        self.assertEqual(
+            v.load_ceiling(root / "tools" / "layout_token_ceiling.v1.json"),
+            {"spacing": 0, "typography": 0, "radius": 0})
+
     def test_over_ceiling_is_red(self):
         with tempfile.TemporaryDirectory() as d:
             lib = write_lib(d, {"a.dart": SRC})

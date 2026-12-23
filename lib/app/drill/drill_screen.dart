@@ -120,8 +120,8 @@ class DrillScreenState extends State<DrillScreen> {
             label: Text(uiText(context, copy)),
           );
       return Wrap(
-        spacing: 8,
-        runSpacing: 8,
+        spacing: OstinatoSpace.sm,
+        runSpacing: OstinatoSpace.sm,
         children: [
           button(
             'question',
@@ -281,8 +281,8 @@ class DrillScreenState extends State<DrillScreen> {
           const SizedBox(height: OstinatoSpace.mdPlus),
           Center(
             child: SizedBox(
-              width: 200,
-              height: 220,
+              width: OstinatoSize.figureWidth,
+              height: OstinatoSize.figureHeight,
               child: CustomPaint(
                 key: const Key('drill-hand'),
                 painter: DrillHandPainter(marked: finger, palette: palette),
@@ -885,8 +885,8 @@ class _DictationInputState extends State<DictationInput> {
         if (_rhythm)
           Wrap(
             key: const Key('drill-written'),
-            spacing: 6,
-            runSpacing: 6,
+            spacing: OstinatoSpace.xsPlus,
+            runSpacing: OstinatoSpace.xsPlus,
             children: [
               for (final v in _entered)
                 Chip(label: Text(uiText(context, _valueCopy(v)))),
@@ -934,8 +934,8 @@ class _DictationInputState extends State<DictationInput> {
         ),
         const SizedBox(height: OstinatoSpace.smPlus),
         Wrap(
-          spacing: 8,
-          runSpacing: 8,
+          spacing: OstinatoSpace.sm,
+          runSpacing: OstinatoSpace.sm,
           children: [
             for (final v in [..._e.palette, if (_e.ties) kTie])
               OutlinedButton(

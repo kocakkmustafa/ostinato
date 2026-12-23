@@ -160,8 +160,8 @@ class _WelcomeStep extends StatelessWidget {
   Widget build(BuildContext context) => _Step(
     top: Center(
       child: SizedBox(
-        width: 150,
-        height: 178,
+        width: OstinatoSize.figureSmallWidth,
+        height: OstinatoSize.figureSmallHeight,
         // Karşılamanın görseli bir ikon DEĞİL, ürünün asıl iddiası:
         // arkadaki kama eğitmen BANDI, kesik çizgi bir konum. "Bant,
         // nokta değil" cümlesi burada çiziliyor. Açılar temsilîdir ve
@@ -189,7 +189,11 @@ class _WelcomeStep extends StatelessWidget {
       Text(
         uiText(context, V1HomeCopy.welcomeTitle),
         key: const Key('onboarding-welcome-title'),
-        style: hankenText(size: 30, weight: FontWeight.w600, height: 1.1),
+        style: hankenText(
+          size: OstinatoType.display,
+          weight: FontWeight.w600,
+          height: 1.1,
+        ),
       ),
       const SizedBox(height: OstinatoSpace.md),
       Text(
@@ -202,7 +206,7 @@ class _WelcomeStep extends StatelessWidget {
       ),
       const SizedBox(height: OstinatoSpace.mdPlus),
       GlassCard(
-        borderRadius: 18,
+        borderRadius: OstinatoRadius.lgPlus,
         padding: const EdgeInsets.symmetric(
           horizontal: OstinatoSpace.lg,
           vertical: OstinatoSpace.mdPlus,

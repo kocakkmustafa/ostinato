@@ -129,7 +129,7 @@ class _FirstThreeMinutesScreenState extends State<FirstThreeMinutesScreen> {
 
   /// The direct way to the lesson, under the action of an inner step.
   Widget _toPractice(BuildContext context) => Padding(
-    padding: const EdgeInsets.only(top: 8),
+    padding: const EdgeInsets.only(top: OstinatoSpace.sm),
     child: TextButton(
       key: const Key('fm-practice'),
       onPressed: widget.onDone,
@@ -420,7 +420,7 @@ class _FirstThreeMinutesScreenState extends State<FirstThreeMinutesScreen> {
         ),
         _gap(18),
         GlassCard(
-          borderRadius: 18,
+          borderRadius: OstinatoRadius.lgPlus,
           padding: const EdgeInsets.all(OstinatoSpace.lg),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -586,7 +586,7 @@ class _TapPadState extends State<_TapPad> {
       excludeSemantics: true,
       onTap: onTap,
       child: FocusRing(
-        borderRadius: BorderRadius.circular(28),
+        borderRadius: BorderRadius.circular(OstinatoRadius.xxl),
         child: Focus(
           focusNode: _node,
           onKeyEvent: _onKey,
@@ -600,12 +600,12 @@ class _TapPadState extends State<_TapPad> {
               alignment: Alignment.center,
               decoration: BoxDecoration(
                 color: p.primary,
-                borderRadius: BorderRadius.circular(28),
+                borderRadius: BorderRadius.circular(OstinatoRadius.xxl),
               ),
               child: Text(
                 uiText(context, FirstMinutesCopy.tapPad),
                 style: hankenText(
-                  size: 26,
+                  size: OstinatoType.headingPlus,
                   weight: FontWeight.w600,
                   color: p.onPrimary,
                 ),
@@ -636,7 +636,7 @@ class _BeatGrid extends StatelessWidget {
       child: ExcludeSemantics(
         child: SizedBox(
           key: const Key('fm-beat-grid'),
-          height: 56,
+          height: OstinatoSize.graph,
           child: LayoutBuilder(
             builder: (context, c) {
               final slot = c.maxWidth / kListenBeats;

@@ -117,7 +117,7 @@ class LessonDemoScreenRoute extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: <Widget>[
                           SizedBox(
-                            height: 34,
+                            height: OstinatoSize.bandTrack,
                             child: HorizontalBandTrack(
                               lowDeg: arm.lowDeg,
                               highDeg: arm.highDeg,
