@@ -1,5 +1,7 @@
 import '../app_theme.dart';
 import 'package:flutter/material.dart';
+import 'package:motion_account/motion_account.dart'
+    show motionCameraCoachingAvailable;
 import 'package:ostinato_posture/ostinato_posture.dart';
 
 import '../content.dart';
@@ -76,8 +78,8 @@ class LessonScoredScreenRoute extends StatelessWidget {
                       kicker(
                         localized(
                           context,
-                          'What you’re measured against',
-                          'Ölçümün dayandığı aralık',
+                          'What to aim for',
+                          'Neyi hedeflemeli',
                         ),
                         color: hue.ink,
                       ),
@@ -142,9 +144,9 @@ class LessonScoredScreenRoute extends StatelessWidget {
                               'camera reads; this figure draws nine points. No '
                               'head node — our reference does not carry one, so '
                               'nothing about your chin or jaw is read.',
-                          'Kamera iki omzunuzu ve iki kalçanızı okur; bu çizim '
+                          'Kamera iki omzunu ve iki kalçanı okur; bu çizim '
                               'dokuz nokta gösterir. Referansta baş noktası '
-                              'olmadığı için çene konumunuz okunmaz.',
+                              'olmadığı için çene konumun okunmaz.',
                         ),
                         style: hankenText(
                           size: OstinatoType.captionPlus,
@@ -170,9 +172,7 @@ class LessonScoredScreenRoute extends StatelessWidget {
                           'The solid points are what this figure tracks; the '
                               'dashed arms are shown for shape — this figure '
                               'follows your trunk.',
-                          'Düz çizgili noktalar çizimin izlediği kısımlardır. '
-                              'Kesikli kollar yalnız biçimi gösterir; bu çizim '
-                              'gövdenizi izler.',
+                          'Düz çizgili noktalar çizimin izlediği kısımlardır. Kesikli kollar yalnız biçimi gösterir; bu çizim gövdeni izler.',
                         ),
                         style: hankenText(
                           size: OstinatoType.caption,
@@ -184,45 +184,51 @@ class LessonScoredScreenRoute extends StatelessWidget {
                 ),
                 const SizedBox(height: OstinatoSpace.lg),
               ],
-              Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: OstinatoSpace.lgPlus,
-                  vertical: OstinatoSpace.lg,
-                ),
-                decoration: BoxDecoration(
-                  color: OstinatoPalette.of(context).controlSurface,
-                  borderRadius: BorderRadius.circular(OstinatoRadius.lgPlus),
-                  border: Border.all(
-                    color: OstinatoPalette.of(context).glassBorder,
+              // With the camera closed no setup check runs before this lesson.
+              if (isGuide || motionCameraCoachingAvailable)
+                Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: OstinatoSpace.lgPlus,
+                    vertical: OstinatoSpace.lg,
+                  ),
+                  decoration: BoxDecoration(
+                    color: OstinatoPalette.of(context).controlSurface,
+                    borderRadius: BorderRadius.circular(OstinatoRadius.lgPlus),
+                    border: Border.all(
+                      color: OstinatoPalette.of(context).glassBorder,
+                    ),
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: <Widget>[
+                      kicker(
+                        localized(
+                          context,
+                          'Before you start',
+                          'Başlamadan önce',
+                        ),
+                      ),
+                      const SizedBox(height: OstinatoSpace.sm),
+                      Text(
+                        isGuide
+                            ? localized(
+                                context,
+                                'This lesson is instruction only — it makes no measurement claim.',
+                                'Bu ders yalnız yönlendirme sunar; ölçüm iddiası taşımaz.',
+                              )
+                            : localized(
+                                context,
+                                'A setup check runs first: your frame and the light. Measuring does not begin until both pass.',
+                                'Önce kadraj ve ışık denetlenir. İkisi de uygun olmadan ölçüm başlamaz.',
+                              ),
+                        style: hankenText(
+                          size: OstinatoType.smallPlus,
+                          height: 1.55,
+                        ),
+                      ),
+                    ],
                   ),
                 ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: <Widget>[
-                    kicker(
-                      localized(context, 'Before you start', 'Başlamadan önce'),
-                    ),
-                    const SizedBox(height: OstinatoSpace.sm),
-                    Text(
-                      isGuide
-                          ? localized(
-                              context,
-                              'This lesson is instruction only — it makes no measurement claim.',
-                              'Bu ders yalnız yönlendirme sunar; ölçüm iddiası taşımaz.',
-                            )
-                          : localized(
-                              context,
-                              'A setup check runs first: your frame and the light. Measuring does not begin until both pass.',
-                              'Önce kadraj ve ışık denetlenir. İkisi de uygun olmadan ölçüm başlamaz.',
-                            ),
-                      style: hankenText(
-                        size: OstinatoType.smallPlus,
-                        height: 1.55,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
               const SizedBox(height: OstinatoSpace.xlMinus),
               PrimaryButton(
                 label: isGuide

@@ -38,8 +38,8 @@
     "measurement": ["M"],
     "engineSteps": ["A2", "A4"],
     "task": {
-      "en": "Play G–Em–C–D twice and end on G, with the click at ♩=70: bass root on beat 1, strum on beats 2 and 3, the passing note on beat 4. The app checks the bass notes and the chords.",
-      "tr": "Klikle ♩=70'te G–Em–C–D'yi iki kez çal ve G'de bitir: 1. vuruşta kök bas, 2. ve 3. vuruşta vuruş, 4. vuruşta geçiş notası. Uygulama bas notalarını ve akorları kontrol eder."
+      "en": "Play G–Em–C–D twice and end on G at ♩=70, with a metronome or counting aloud: bass root on beat 1, strum on beats 2 and 3, the passing note on beat 4. Listen to the bass notes and the chords yourself.",
+      "tr": "♩=70'te, metronomla ya da sesli sayarak G–Em–C–D'yi iki kez çal ve G'de bitir: 1. vuruşta kök bas, 2. ve 3. vuruşta vuruş, 4. vuruşta geçiş notası. Bas notalarını ve akorları kendin dinle."
     },
     "sequence": "4/4: G[G2] G G F♯2 | Em[E2] Em Em B2 | C[C3] C C E3 | D[D3] D D A2 | G[G2] G G F♯2 | Em[E2] Em Em B2 | C[C3] C C E3 | D[D3] D D A2 | G[G2]",
     "tempo": { "open": 70, "target": 70 },
@@ -51,7 +51,7 @@
   "selfCheck": [
     { "en": "Every passing note led by one step into the next root.", "tr": "Her geçiş notası bir adımla sonraki köke götürdü." },
     { "en": "The new chord sounded on beat 1.", "tr": "Yeni akor 1. vuruşta çaldı." },
-    { "en": "My strumming matched the reference at the slow tempo.", "tr": "Vuruşum yavaş tempoda referansla aynıydı." }
+    { "en": "My strumming stayed even at the tempo I played.", "tr": "Vuruşum çaldığım tempoda eşit kaldı." }
   ],
   "commonErrors": [
     {

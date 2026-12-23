@@ -7,8 +7,8 @@
   },
   "explanation": [
     {
-      "en": "The test has four components. Each one must pass on its own; there is no average.",
-      "tr": "Test dört bileşenden oluşur. Her biri kendi ölçütünü ayrı geçmeli; ortalama alınmaz."
+      "en": "The test has four components. Measured and answered parts must each be passed; there is no average. Singing is your own check.",
+      "tr": "Test dört bileşenden oluşur. Ölçülen ve cevaplanan bölümlerin her biri geçilmeli; ortalama alınmaz. Söylemeyi kendin kontrol edersin."
     },
     {
       "en": "A component you pass is kept. If one does not pass, repeat only that one, as often as you like.",
@@ -23,8 +23,8 @@
       "tr": "Bileşenleri ayrı oturumlarda yapabilirsin. Testin tamamı yaklaşık 15 dakika sürer."
     },
     {
-      "en": "Singing stays in your comfortable range. Stop at any discomfort; the result is then not written.",
-      "tr": "Söyleme görevleri rahat menzilinde kalır. Herhangi bir rahatsızlıkta dur; o zaman sonuç yazılmaz."
+      "en": "Singing stays in your comfortable range. Stop at any discomfort and leave that part unticked.",
+      "tr": "Söyleme görevleri rahat menzilinde kalır. Herhangi bir rahatsızlıkta dur ve o bölümü işaretleme."
     }
   ],
   "referenceAudio": {
@@ -38,11 +38,12 @@
     "measurement": ["M!"],
     "engineSteps": ["A3", "A5"],
     "task": {
-      "en": "1 Scale and solfège: sing the major scale up and down at ♩=70 with the click, then 6 degrees from the tonic over a drone. 2 Intervals: name 12 intervals, then sing 6. 3 Rhythm dictation: write 2 two-bar rhythms, then clap one two-bar rhythm back from memory at ♩=70. 4 Melody and chords: 6 major-or-minor questions, 1 three-note dictation and one new four-bar sight-singing line at ♩=60. Sing in your own octave. If you'd rather not sing, choose the on-screen version: the singing tasks then come as screen questions.",
-      "tr": "1 Gam ve solfej: majör gamı ♩=70'te klikle çık ve in, sonra dronun üstünde tonikten 6 derece söyle. 2 Aralık: 12 aralığı adlandır, sonra 6 aralık söyle. 3 Ritim diktesi: iki ölçülük 2 ritim yaz, sonra iki ölçülük bir ritmi ♩=70'te hafızadan geri alkışla. 4 Ezgi ve akor: 6 majör-minör sorusu, 1 üç notalık dikte ve ♩=60'ta yeni bir dört ölçülük deşifre satırı. Kendi oktavında söyle. Söylemek istemezsen ekrandaki sürümü seç: söyleme görevleri o zaman ekranda soru olarak gelir."
+      "en": "1 Scale and solfège: mark the half steps in a scale and name degrees over a drone. 2 Intervals: name 12 intervals, then 6 more pairs. 3 Rhythm dictation: write 2 two-bar rhythms, then clap one two-bar rhythm at ♩=70. 4 Melody and chords: 6 major-or-minor questions, 1 three-note dictation and one line to match to its staff. The singing parts are your own check: a major scale at a steady ♩=70, 6 degrees, 6 intervals and one new four-bar line at ♩=60, in your own octave.",
+      "tr": "1 Gam ve solfej: bir gamdaki yarım sesleri işaretle ve dronun üstünde dereceleri adlandır. 2 Aralık: 12 aralığı, sonra 6 çift daha adlandır. 3 Ritim diktesi: iki ölçülük 2 ritim yaz, sonra iki ölçülük bir ritmi ♩=70'te alkışla. 4 Ezgi ve akor: 6 majör-minör sorusu, 1 üç notalık dikte ve portesiyle eşleştirilecek bir satır. Söyleme bölümlerini kendin kontrol edersin: sabit ♩=70'te majör gam, 6 derece, 6 aralık ve ♩=60'ta yeni bir dört ölçülük satır, kendi oktavında."
     },
     "sections": [
       {
+        "goBack": ["ear-s2-m05-03"],
         "title": {
           "en": "Scale and solfège: sing the scale and 6 degrees",
           "tr": "Dizi ve solfej: diziyi ve 6 dereceyi söyle"
@@ -51,17 +52,18 @@
         "required": false,
         "items": [
           {
-            "en": "I sang the major scale up and down at ♩=70 with the click.",
-            "tr": "Majör diziyi klikle ♩=70'te çıkıp indim."
+            "en": "I sang the major scale up and down at a steady ♩=70.",
+            "tr": "Majör gamı sabit ♩=70'te çıkıp indim."
           },
           {
-            "en": "I sang 6 degrees from the tonic over the drone.",
-            "tr": "Drone üstünde duraktan 6 dereceyi söyledim."
+            "en": "I sang 6 degrees from the tonic.",
+            "tr": "Tonikten 6 dereceyi söyledim."
           }
         ],
-        "source": "Görev metni, bölüm 1: \"sing the major scale … then 6 degrees from the tonic over a drone\" (şarkı ölçülmez)."
+        "source": "Görev metni, bölüm 1: \"a major scale at a steady ♩=70, 6 degrees\" (şarkı ölçülmez)."
       },
       {
+        "goBack": ["ear-s2-m05-07"],
         "title": {
           "en": "Scale: where are the half steps? (on-screen version)",
           "tr": "Dizi: yarım sesler nerede? (ekran sürümü)"
@@ -80,9 +82,10 @@
             "notes": 4
           }
         },
-        "source": "Görev metni: \"If you'd rather not sing … the singing tasks then come as screen questions\"; ear-s2-m05-03'ün ekran sürümü."
+        "source": "Görev metni: \"mark the half steps in a scale\"; ear-s2-m05-03'ün ekran sürümü."
       },
       {
+        "goBack": ["ear-s2-m05-08"],
         "title": {
           "en": "Degrees over the drone (on-screen version)",
           "tr": "Drone üstünde dereceler (ekran sürümü)"
@@ -111,6 +114,7 @@
         "source": "Görev metni, bölüm 1'in ekran sürümü (6 derece); ear-s2-m05-06 ile aynı."
       },
       {
+        "goBack": ["ear-s2-m06-05"],
         "title": {
           "en": "Intervals: name 12",
           "tr": "Aralıklar: 12 aralığı adlandır"
@@ -134,6 +138,7 @@
         "source": "Görev metni, bölüm 2: \"name 12 intervals\"."
       },
       {
+        "goBack": ["ear-s2-m06-03", "ear-s2-m06-04"],
         "title": {
           "en": "Intervals: sing 6",
           "tr": "Aralıklar: 6 aralık söyle"
@@ -146,9 +151,10 @@
             "tr": "Bir başlangıç notasının üstüne 6 aralık söyledim."
           }
         ],
-        "source": "Görev metni, bölüm 2: \"then sing 6\" (şarkı ölçülmez)."
+        "source": "Görev metni, bölüm 2: \"6 intervals\" (şarkı ölçülmez)."
       },
       {
+        "goBack": ["ear-s2-m06-05"],
         "title": {
           "en": "Intervals: 6 more pairs (on-screen version)",
           "tr": "Aralıklar: 6 çift daha (ekran sürümü)"
@@ -172,6 +178,7 @@
         "source": "Görev metni: şarkı görevleri ekran sorusu olarak gelir; ear-s2-m06-07'nin ekran sürümüyle aynı."
       },
       {
+        "goBack": ["ear-s2-m07-02"],
         "title": {
           "en": "Rhythm dictation: write 2 two-bar rhythms",
           "tr": "Ritim diktesi: 2 iki ölçülük ritim yaz"
@@ -196,6 +203,7 @@
         "source": "Görev metni, bölüm 3: \"write 2 two-bar rhythms\"; değerler ear-s2-m07-02'den."
       },
       {
+        "goBack": ["ear-s2-m07-05"],
         "title": {
           "en": "Rhythm: clap a two-bar rhythm at ♩=70",
           "tr": "Ritim: ♩=70'te iki ölçülük ritmi alkışla"
@@ -217,9 +225,10 @@
           },
           "derivedFrom": "Modülden türetildi, kaynak satırlar: modülde yazılı ritim satırı yok; değerler ear-s2-m07-01/02 ritim diktelerinden (whole, half, quarter, eighthPair, quarterRest)."
         },
-        "source": "Görev metni, bölüm 3: \"clap one two-bar rhythm back from memory at ♩=70\" (uygulamada \"Önce dinle\" ile dinlenip alkışlanır)."
+        "source": "Görev metni, bölüm 3: \"clap one two-bar rhythm at ♩=70\" (uygulamada \"Önce dinle\" ile dinlenip alkışlanır)."
       },
       {
+        "goBack": ["ear-s2-m08-01"],
         "title": {
           "en": "Chords: major or minor (6)",
           "tr": "Akorlar: majör mü minör mü (6)"
@@ -241,6 +250,7 @@
         "source": "Görev metni, bölüm 4: \"6 major-or-minor questions\"."
       },
       {
+        "goBack": ["ear-s2-m08-04"],
         "title": {
           "en": "Melody: one three-note dictation",
           "tr": "Ezgi: bir üç notalık dikte"
@@ -271,6 +281,7 @@
         "source": "Görev metni, bölüm 4: \"1 three-note dictation\"; ayarlar ear-s2-m08-04'ten."
       },
       {
+        "goBack": ["ear-s2-m08-05"],
         "title": {
           "en": "Sight-singing: one four-bar line",
           "tr": "Deşifre şarkı: bir dört ölçülük satır"
@@ -279,13 +290,14 @@
         "required": false,
         "items": [
           {
-            "en": "I sang one new four-bar line with the click at ♩=60.",
-            "tr": "Yeni bir dört ölçülük satırı klikle ♩=60'ta söyledim."
+            "en": "I sang one new four-bar line at a steady ♩=60.",
+            "tr": "Yeni bir dört ölçülük satırı sabit ♩=60'ta söyledim."
           }
         ],
-        "source": "Görev metni, bölüm 4: \"one new four-bar sight-singing line at ♩=60\" (şarkı ölçülmez)."
+        "source": "Görev metni, bölüm 4: \"one new four-bar line at ♩=60\" (şarkı ölçülmez)."
       },
       {
+        "goBack": ["ear-s2-m08-05"],
         "title": {
           "en": "Sight-singing: which staff matches? (on-screen version)",
           "tr": "Deşifre: hangi porte uyuyor? (ekran sürümü)"

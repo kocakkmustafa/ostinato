@@ -38,8 +38,8 @@
     "measurement": ["M"],
     "engineSteps": ["A4"],
     "task": {
-      "en": "Strum Am7 four times, then Em7 four times, then Dm7 four times, in your own time. Then pluck each chord string by string; the app checks each string.",
-      "tr": "Kendi hızında Am7'yi dört kez, sonra Em7'yi dört kez, sonra Dm7'yi dört kez tara. Sonra her akoru tel tel çek; uygulama her teli kontrol eder."
+      "en": "Strum Am7 four times, then Em7 four times, then Dm7 four times, in your own time. Then pluck each chord string by string; listen to each string yourself.",
+      "tr": "Kendi hızında Am7'yi dört kez, sonra Em7'yi dört kez, sonra Dm7'yi dört kez tara. Sonra her akoru tel tel çek; her teli kendin dinle."
     },
     "sequence": "Am7 Am7 Am7 Am7 | Em7 Em7 Em7 Em7 | Dm7 Dm7 Dm7 Dm7",
     "pass": { "levelDefault": true }

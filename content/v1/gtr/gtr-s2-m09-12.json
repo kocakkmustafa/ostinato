@@ -38,8 +38,8 @@
     "measurement": ["M"],
     "engineSteps": ["A2", "A3"],
     "task": {
-      "en": "Play the eight bars with the accompaniment: bars 1–4 soft, bars 5–8 stronger. Start at ♩=70 and move up to ♩=76. Headphones help the microphone hear only your guitar.",
-      "tr": "Sekiz ölçüyü eşlikle çal: 1–4. ölçüler yumuşak, 5–8. ölçüler daha güçlü. ♩=70'ten başla, ♩=76'ya çık. Kulaklık, mikrofonun yalnız gitarını duymasına yardım eder."
+      "en": "Play the eight bars with the click: bars 1–4 soft, bars 5–8 stronger. Start at ♩=70 and move up to ♩=76. Headphones help the microphone hear only your guitar.",
+      "tr": "Sekiz ölçüyü klikle çal: 1–4. ölçüler yumuşak, 5–8. ölçüler daha güçlü. ♩=70'ten başla, ♩=76'ya çık. Kulaklık, mikrofonun yalnız gitarını duymasına yardım eder."
     },
     "sequence": "E4 D4 C4 E4 | G4 E4 | A3 C4 D4 E4 | D4 | G4 E4 G4 E4 | D4 E4 C4 | A3 C4 D4 E4 | C4",
     "tempo": { "open": 70, "target": 76 },

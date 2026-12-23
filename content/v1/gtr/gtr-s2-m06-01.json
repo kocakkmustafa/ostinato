@@ -38,8 +38,8 @@
     "measurement": ["M"],
     "engineSteps": ["A3", "A4"],
     "task": {
-      "en": "Strum Em in down-up eighths for 4 bars along with the click. Start at ♩=50 and move up in steps of 5 to ♩=60.",
-      "tr": "Em'i klikle birlikte 4 ölçü aşağı-yukarı sekizlik çal. ♩=50'den başla, 5'er adımla ♩=60'a çık."
+      "en": "Strum Em in down-up eighths for 4 bars with a metronome or counting aloud. Start at ♩=50 and move up in steps of 5 to ♩=60.",
+      "tr": "Em'i metronomla ya da sesli sayarak 4 ölçü aşağı-yukarı sekizlik çal. ♩=50'den başla, 5'er adımla ♩=60'a çık."
     },
     "sequence": "4/4: ee ee ee ee | ee ee ee ee | ee ee ee ee | ee ee ee ee",
     "tempo": { "open": 50, "target": 60 },
@@ -50,7 +50,7 @@
   "prerequisites": [],
   "selfCheck": [
     { "en": "I did not speed up or slow down.", "tr": "Hızlanmadım ya da yavaşlamadım." },
-    { "en": "My strumming matched the reference at the slow tempo.", "tr": "Vuruşum yavaş tempoda referansla aynıydı." },
+    { "en": "My strumming stayed even at the slow tempo.", "tr": "Vuruşum yavaş tempoda eşit kaldı." },
     { "en": "Every string of the chord rang when I plucked them one by one.", "tr": "Akorun tellerini tek tek çekince hepsi çaldı." }
   ],
   "commonErrors": [

@@ -34,8 +34,8 @@
     "measurement": ["M"],
     "engineSteps": ["A3", "A4"],
     "task": {
-      "en": "Play the 8 bars with four downstrokes per bar, along with the click. Leave the chord on beat 4. Start at ♩=60 and move up in steps of 5 to ♩=70.",
-      "tr": "8 ölçüyü ölçü başına dört aşağı vuruşla klikle birlikte çal. Akoru 4. vuruşta bırak. ♩=60'tan başla, 5'er adımla ♩=70'e çık."
+      "en": "Play the 8 bars with four downstrokes per bar, with a metronome or counting aloud. Leave the chord on beat 4. Start at ♩=60 and move up in steps of 5 to ♩=70.",
+      "tr": "8 ölçüyü ölçü başına dört aşağı vuruşla metronomla ya da sesli sayarak çal. Akoru 4. vuruşta bırak. ♩=60'tan başla, 5'er adımla ♩=70'e çık."
     },
     "sequence": "4/4: G | C | D | G | G | C | D | G",
     "tempo": { "open": 60, "target": 70 },
@@ -47,7 +47,7 @@
   "selfCheck": [
     { "en": "The new chord sounded on beat 1.", "tr": "Yeni akor 1. vuruşta çaldı." },
     { "en": "I did not speed up or slow down.", "tr": "Hızlanmadım ya da yavaşlamadım." },
-    { "en": "My strumming matched the reference at the slow tempo.", "tr": "Vuruşum yavaş tempoda referansla aynıydı." }
+    { "en": "My strumming stayed even at the slow tempo.", "tr": "Vuruşum yavaş tempoda eşit kaldı." }
   ],
   "commonErrors": [
     {

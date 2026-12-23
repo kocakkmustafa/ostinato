@@ -14,10 +14,6 @@
    "tr": "Dört kısa adım. Her biri atlanabilir; sonuçlar bu telefonda kalır."
   },
   {
-   "en": "Audio stays in memory on this device; nothing is recorded or sent.",
-   "tr": "Ses yalnız bu cihazın belleğinde kalır; kaydedilmez, gönderilmez."
-  },
-  {
    "en": "Placement",
    "tr": "Yerleşim"
   },
@@ -154,8 +150,12 @@
    "tr": "Bu çıkışı tanıyamadım; gecikme kaydedilmedi."
   },
   {
-   "en": "The microphone stopped (the input changed or another app took it). Start again.",
-   "tr": "Mikrofon durdu (giriş değişti ya da başka bir uygulama aldı). Yeniden başlat."
+   "en": "The microphone sound was interrupted, or the sound input changed. Start again.",
+   "tr": "Mikrofon sesi kesildi ya da ses girişi değişti. Yeniden başlat."
+  },
+  {
+   "en": "The microphone could not be opened, or it stopped. Try again.",
+   "tr": "Mikrofon açılamadı ya da durdu. Tekrar dene."
   },
   {
    "en": "Playing 8 clicks — stay quiet…",
@@ -216,6 +216,10 @@
   {
    "en": "Measured latency: {v0}",
    "tr": "Ölçülen gecikme: {v0}"
+  },
+  {
+   "en": "Audio is held only briefly in working memory while the app listens; nothing is recorded or sent.",
+   "tr": "Ses yalnız uygulama dinlerken kısa süre çalışma belleğinde tutulur; kaydedilmez, gönderilmez."
   }
  ]
 }
