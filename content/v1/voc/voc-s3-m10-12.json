@@ -2,8 +2,8 @@
   "id": "voc-s3-m10-12",
   "title": { "en": "Vowels checkpoint", "tr": "Ünlüler geçişi" },
   "goal": {
-    "en": "Sings an original eight-bar vocalise over the accompaniment at ♩=60, changing vowels on held notes while every note stays within 35 cents.",
-    "tr": "Özgün sekiz ölçülük bir vokalizi eşlikle ♩=60'ta söyler; tutulan notalarda ünlü değiştirirken her nota 35 cent içinde kalır."
+    "en": "Sings an original eight-bar vocalise at ♩=60, changing vowels on held notes while every note stays within 35 cents.",
+    "tr": "Özgün sekiz ölçülük bir vokalizi ♩=60'ta söyler; tutulan notalarda ünlü değiştirirken her nota 35 cent içinde kalır."
   },
   "explanation": [
     {
@@ -38,8 +38,8 @@
     "measurement": ["M!"],
     "engineSteps": ["A5"],
     "task": {
-      "en": "Listen to one bar of the accompaniment, then sing the eight bars at ♩=60 with the vowels as written. Breathe after bars 2, 4 and 6. Practise slower first if you like; the checkpoint counts at ♩=60. Sing in your own octave. Use headphones so the accompaniment stays out of the microphone.",
-      "tr": "Eşlikten bir ölçü dinle, sonra sekiz ölçüyü ♩=60'ta ünlüleri yazıldığı gibi söyle. 2., 4. ve 6. ölçülerden sonra nefes al. İstersen önce yavaş çalış; geçiş ♩=60'ta sayılır. Kendi oktavında söyle. Eşlik mikrofona girmesin diye kulaklık kullan."
+      "en": "Listen to the sample, then sing the eight bars at ♩=60 with the vowels as written. Breathe after bars 2, 4 and 6. Practise slower first if you like; the checkpoint counts at ♩=60. Sing in your own octave.",
+      "tr": "Örneği dinle, sonra sekiz ölçüyü ♩=60'ta ünlüleri yazıldığı gibi söyle. 2., 4. ve 6. ölçülerden sonra nefes al. İstersen önce yavaş çalış; geçiş ♩=60'ta sayılır. Kendi oktavında söyle."
     },
     "sequence": "1:h 3:h | 5:w | 4:h 3:h | 2:w | 3:h 4:h | 5:h 6:h | 5:h 3:h | 1:w",
     "tempo": { "open": 60, "target": 60 },

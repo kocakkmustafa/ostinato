@@ -5,8 +5,8 @@
     "tr": "Özgün blues ezgisi"
   },
   "goal": {
-    "en": "Sings an original twelve-bar blues melody with the backing at ♩=80.",
-    "tr": "Özgün 12 ölçülük bir blues ezgisini eşlikle ♩=80'de söyler."
+    "en": "Sings an original twelve-bar blues melody at ♩=80.",
+    "tr": "Özgün 12 ölçülük bir blues ezgisini ♩=80'de söyler."
   },
   "explanation": [
     {
@@ -53,8 +53,8 @@
       "A5"
     ],
     "task": {
-      "en": "Listen to one bar of the backing, then sing the 12 bars on 'doo' or 'la'. Start at ♩=60 if you like; the lesson counts at ♩=80. Sing in your own octave. Use headphones so the accompaniment stays out of the microphone.",
-      "tr": "Eşlikten bir ölçü dinle, sonra 12 ölçüyü 'du' ya da 'la' ile söyle. İstersen ♩=60'ta başla; ders ♩=80'de sayılır. Kendi oktavında söyle. Eşlik mikrofona girmesin diye kulaklık kullan."
+      "en": "Listen to the sample, then sing the 12 bars on 'doo' or 'la'. Start at ♩=60 if you like; the lesson counts at ♩=80. Sing in your own octave.",
+      "tr": "Örneği dinle, sonra 12 ölçüyü 'du' ya da 'la' ile söyle. İstersen ♩=60'ta başla; ders ♩=80'de sayılır. Kendi oktavında söyle."
     },
     "sequence": "5:q b7:q 5:e b3:e 1:q | b3:h 1:h | 1:q b3:q 4:q b5:q | 5:h. qr | b7:q 8:q b7:e 5:e 4:q | b3:h 4:h | 5:q b7:q 5:e b3:e 1:q | 1:h. qr | 5:q b5:q 4:q b3:q | 4:h b3:q 1:q | b3:e 1:e b3:q 1:h | 5,:h hr",
     "tempo": {

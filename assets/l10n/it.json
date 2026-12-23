@@ -1633,8 +1633,6 @@
 "9fe4cc7268b842f3":"Riascolta la coppia e concentrati sull'inizio della seconda nota.",
 "255fc27818f7e337":"Risposta diversa: due note uguali sono state sentite come diverse.",
 "b4874fec0b0fe3c1":"Ascolta la nota, fai un respiro calmo e cantala su 'la' o 'mm'.",
-"16d793476db404b0":"Le note vengono dalla tua gamma comoda. Non forzare né sforzarti mai per raggiungerne una.",
-"1e2008ace59f9362":"Inizia piano e tieni la nota stabile per circa due secondi, così il microfono può leggerla.",
 "e5646a956e0a0e8e":"Cantata subito dopo il riferimento, la mia nota sembrava la stessa nota.",
 "9f2edde288432a25":"Ho cantato in un'ottava comoda.",
 "621c72ad563aca25":"Ho tenuto ogni nota stabile per circa due secondi.",
@@ -2465,6 +2463,9 @@
 "9d1de4e681ad49fc":"Questa volta non è stato possibile misurare il ritardo. Puoi riprovare.",
 "945c00098b9669f0":"Android chiama questa autorizzazione “Dispositivi nelle vicinanze”.",
 "3ff9806c71bcb5b4":"L'ingresso per tastiere di questo telefono non si è avviato.",
-"eb21941e9fba69ec":"Qui il ritardo non si può misurare: la tastiera non fornisce un nome o l'uscita audio non è nota."
+"eb21941e9fba69ec":"Qui il ritardo non si può misurare: la tastiera non fornisce un nome o l'uscita audio non è nota.",
+"5896ac60782d9e0c":"Canta il do una volta al tuo volume medio comodo e tienilo. Poi canta 1-2-3 piano su “oo”, tenendo ogni nota, con il 3 più lungo. L'app colloca le note in modo che salgano verso il tuo passaggio.",
+"7c2ba6005d909b34":"Leggere il misuratore dell'intonazione",
+"12e95a92292a15b1":"Memorizza con la tua mappa. Di' ad alta voce l'ordine delle frasi: quali si ripetono, dove inizia la parte nuova, come finisce. Poi canta una frase alla volta con lo schermo nascosto."
 }
 }

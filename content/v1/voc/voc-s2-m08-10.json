@@ -38,8 +38,8 @@
     "measurement": ["M!"],
     "engineSteps": ["A3", "A5"],
     "task": {
-      "en": "Listen to one bar of the accompaniment, then sing the eight bars on “loo” at ♩=70 with the marked dynamics. Practise slower first if you like; the checkpoint counts at ♩=70. Sing in your own octave. Use headphones so the accompaniment stays out of the microphone.",
-      "tr": "Eşlikten bir ölçü dinle, sonra sekiz ölçüyü “lu” ile ♩=70'te işaretli dinamiklerle söyle. İstersen önce yavaş çalış; geçiş ♩=70'te sayılır. Kendi oktavında söyle. Eşlik mikrofona girmesin diye kulaklık kullan."
+      "en": "Listen to the sample, then sing the eight bars on “loo” at ♩=70 with the marked dynamics. Practise slower first if you like; the checkpoint counts at ♩=70. Sing in your own octave.",
+      "tr": "Örneği dinle, sonra sekiz ölçüyü “lu” ile ♩=70'te işaretli dinamiklerle söyle. İstersen önce yavaş çalış; geçiş ♩=70'te sayılır. Kendi oktavında söyle."
     },
     "sequence": "1-3-2-1 | 2-3-1:h | 3-4-5-6 | 5:h. qr | 5-4-3-4 | 5-3-2:h | 1-2-3-2 | 1:h. qr",
     "tempo": { "open": 70, "target": 70 },

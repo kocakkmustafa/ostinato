@@ -1,0 +1,305 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:ostinato/app/app_message_ids.dart';
+import 'package:ostinato/app/voice/voice_copy.dart';
+
+import 'support/l10n_union.dart';
+
+/// O2-156 — no false claim about health or about what the app measures, in all
+/// 14 languages of the voice course. The claims that stay are listed with their
+/// source in `docs/v1-curriculum/VOICE-CLAIMS.md`.
+typedef _Text = ({String where, String en, String tr});
+
+const _tags = [
+  'de',
+  'es-419',
+  'fr',
+  'it',
+  'pt-BR',
+  'pl',
+  'id',
+  'hi',
+  'ar',
+  'ja',
+  'ko',
+  'zh-Hans',
+];
+
+/// What a person can read on the lesson page and on the voice screen.
+List<_Text> _lesson(File file) {
+  final d = jsonDecode(file.readAsStringSync()) as Map<String, dynamic>;
+  _Text text(String field, Object? v) {
+    final m = v! as Map<String, dynamic>;
+    return (
+      where: '${d['id']} $field',
+      en: m['en'] as String,
+      tr: m['tr'] as String,
+    );
+  }
+
+  return [
+    text('title', d['title']),
+    text('goal', d['goal']),
+    for (final e in d['explanation'] as List) text('explanation', e),
+    text('task', (d['practice'] as Map)['task']),
+    for (final e in d['selfCheck'] as List? ?? const []) text('selfCheck', e),
+  ];
+}
+
+/// Sentences that speak of health, breath, a measured value or the app.
+final _claim = RegExp(
+  r'\b(the app|microphone|screen|cents?|pitch line|measure[sd]?|camera|'
+  r'headphones?|accompaniment|drone|pain|burning|dizz\w*|breathless\w*|'
+  r'hoarse\w*|tired|ill|doctor|throat|whisper\w*|scratchy|\d+ minutes|'
+  r'two weeks|hold your breath|warm up|warm-up|fatigue|strain\w*|water|'
+  r'voice change)\b',
+  caseSensitive: false,
+);
+final _cut = RegExp('(?<=[.!?])\\s+(?=[A-Z“"\'0-9‘])');
+
+/// Kinds that no English sentence of the course may hold.
+final Map<String, RegExp> _never = {
+  for (final (kind, pattern) in const [
+    ('vibrato', r'vibrato'),
+    ('decibels', r'\bdB\b|decibel'),
+    ('a spread in cents', r'\bIQR\b|-cent spread|spread (of|within)'),
+    ('a pitch meter', r'(pitch|volume|loudness) meter|noise floor'),
+    (
+      'loudness as measured',
+      r'(app|microphone|screen) (hears|checks|measures|shows|compares) '
+          r'(how loud|(the |your )?(loudness|volume))',
+    ),
+    (
+      'headphones for measuring',
+      r'(wear|use|with|without) headphones[^.]*(app|microphone) '
+          r'(hears|can|cannot)',
+    ),
+    (
+      'a wider range as a promise',
+      r'(range|voice) (will |slowly |gradually )?(grows?|gets? (wider|higher|'
+          r'stronger|bigger)|widens|expands)|(widens?|extends?|expands?) '
+          r'your (range|voice)',
+    ),
+    (
+      'an effect on health',
+      r'\b(heals?|cures?|prevents?|protects?|strengthens?|healthy|healthier|'
+          r'rests your voice|prepares your voice|good for your voice|'
+          r'vocal cords?|vocal folds?|lung capacity)\b',
+    ),
+    (
+      'a warning sign as normal',
+      r'(pain|burning|hoarse\w*|tight\w*|scratch\w*|dizz\w*|tired\w*)[^.]*'
+          r'\b(is|are) (normal|fine|expected|part of)',
+    ),
+    (
+      'checked by a person',
+      r'(checked|approved|reviewed|recommended|tested|certified) by|'
+          r'clinical|scientifically|proven',
+    ),
+  ])
+    kind: RegExp(pattern, caseSensitive: false),
+};
+
+/// The same things by their word in each language: a translation may name one
+/// only where the English sentence does.
+const Map<String, (String, Map<String, String>)> _words = {
+  'headphones': (
+    'headphone|earphone',
+    {
+      'tr': 'kulaklık',
+      'de': 'kopfhörer|ohrhörer',
+      'es-419': 'audífono|auricular',
+      'fr': 'casque|écouteur',
+      'it': 'cuffi|auricolar',
+      'pt-BR': 'fone',
+      'pl': 'słuchaw',
+      'id': 'headphone|earphone',
+      'hi': 'हेडफ|ईयरफ',
+      'ar': 'سماعات|سماعة',
+      'ja': 'ヘッドホン|ヘッドフォン|イヤホン',
+      'ko': '헤드폰|이어폰',
+      'zh-Hans': '耳机',
+    },
+  ),
+  'accompaniment': (
+    'accompan|backing',
+    {
+      'tr': r'\beşli[kğ](?!inde)',
+      'de': 'begleit',
+      'es-419': 'acompañam',
+      'fr': 'accompagnement',
+      'it': 'accompagnament',
+      'pt-BR': 'acompanhament',
+      'pl': 'akompani',
+      'id': 'iringan',
+      'hi': 'संगत(?!ि)',
+      'ar': 'المصاحب|مصاحبة',
+      'ja': '伴奏',
+      'ko': '반주',
+      'zh-Hans': '伴奏',
+    },
+  ),
+  'vibrato': (
+    'vibrato',
+    {
+      'tr': 'vibrato',
+      'de': 'vibrato',
+      'es-419': 'vibrato',
+      'fr': 'vibrato',
+      'it': r'\b(il|un|del|di) vibrato',
+      'pt-BR': 'vibrato',
+      'pl': 'wibrat|vibrat',
+      'id': 'vibrato',
+      'hi': 'वाइब्रे|वाइब्रै|विब्रा',
+      'ar': 'فيبرات|فبرات',
+      'ja': 'ビブラート|ヴィブラート',
+      'ko': '비브라토',
+      'zh-Hans': '(?<!唇|嘴唇)颤音|揉弦',
+    },
+  ),
+  'decibels': (
+    r'\bdB\b|decibel',
+    {
+      'tr': r'\bdB\b|desibel',
+      'de': r'\bdB\b|dezibel',
+      'es-419': r'\bdB\b|decibel',
+      'fr': r'\bdB\b|décibel',
+      'it': r'\bdB\b|decibel',
+      'pt-BR': r'\bdB\b|decibe',
+      'pl': r'\bdB\b|decybel',
+      'id': r'\bdB\b|desibel',
+      'hi': 'dB|डेसिबल|डेसीबल',
+      'ar': 'dB|ديسيبل',
+      'ja': 'dB|デシベル',
+      'ko': 'dB|데시벨',
+      'zh-Hans': 'dB|分贝',
+    },
+  ),
+};
+
+/// These still wait for the second voice of O2-158; the course is closed until
+/// then. The number may only fall.
+const _openAccompaniment = 7;
+
+void main() {
+  final lessons = [
+    for (final f
+        in Directory('content/v1/voc').listSync().whereType<File>().toList()
+          ..sort((a, b) => a.path.compareTo(b.path)))
+      if (f.path.endsWith('.json')) ..._lesson(f),
+  ];
+  final sungEar = [
+    for (final id in ['ear-s1-m02-04', 'ear-s2-m06-04'])
+      ..._lesson(File('content/v1/ear/$id.json')),
+  ];
+  final screen = <_Text>[
+    for (final (en, tr) in VoiceCopy.all) (where: 'VoiceCopy', en: en, tr: tr),
+  ];
+  final all = [...lessons, ...sungEar, ...screen];
+
+  List<String> english(Iterable<_Text> texts) => [
+    for (final t in texts)
+      for (final MapEntry(key: kind, value: pattern) in _never.entries)
+        if (pattern.hasMatch(t.en)) '$kind: ${t.where}: ${t.en}',
+  ];
+
+  test('no forbidden kind of claim in English', () {
+    expect(lessons.length, greaterThan(2000));
+    expect(english(all), isEmpty);
+  });
+
+  test('the rules find the sentences that were removed', () {
+    for (final old in [
+      'Holds a note steady for 4 seconds, within a 25-cent spread, while a '
+          'second voice moves around it.',
+      'Reading the pitch meter',
+      'The microphone hears how loud you sing.',
+      'Your range grows with patience.',
+      'It prepares your voice for singing.',
+      'A tight throat is normal while you learn.',
+      'Use headphones so the microphone hears only you and the app can follow.',
+      'Vibrato follows by itself.',
+      'The peak is at least 3 dB louder.',
+    ]) {
+      expect(english([(where: 'old', en: old, tr: '')]), isNotEmpty, reason: old);
+    }
+  });
+
+  test('no translation adds one of them', () {
+    final found = <String>[];
+    for (final tag in ['tr', ..._tags]) {
+      final messages = tag == 'tr' ? null : l10nMessages(tag);
+      for (final t in all) {
+        final own = messages == null
+            ? t.tr
+            : messages[appMessageIds[(t.en, t.tr)]] as String?;
+        if (own == null) {
+          found.add('$tag has no text: ${t.where}: ${t.en}');
+          continue;
+        }
+        for (final MapEntry(key: kind, value: (en, words)) in _words.entries) {
+          if (RegExp(words[tag]!, caseSensitive: false).hasMatch(own) &&
+              !RegExp(en, caseSensitive: false).hasMatch(t.en)) {
+            found.add('$tag $kind: ${t.where}: $own');
+          }
+        }
+      }
+    }
+    expect(found, isEmpty);
+  });
+
+  test('headphones and accompaniment only where they are true', () {
+    final headphones = {
+      for (final t in all)
+        if (t.en.toLowerCase().contains('headphone')) t.en,
+    };
+    // The microphone lesson, the module with two voices, the screen itself.
+    expect(headphones.length, 3, reason: headphones.join('\n'));
+    final accompaniment = {
+      for (final t in lessons)
+        if (t.en.contains('accompaniment')) t.en,
+    };
+    expect(
+      accompaniment.length,
+      lessThanOrEqualTo(_openAccompaniment),
+      reason: accompaniment.join('\n'),
+    );
+  });
+
+  test('every claim that stays has its source written down', () {
+    final written = {
+      for (final line in File(
+        'docs/v1-curriculum/VOICE-CLAIMS.md',
+      ).readAsLinesSync())
+        if (RegExp(r'^\| [HTMO]\d \| (.+) \| voc-\S+( \+\d+)? \|$').firstMatch(line)
+            case final m?)
+          m[1]!.replaceAll(r'\|', '|'),
+    };
+    final said = {
+      for (final t in lessons)
+        for (final s in t.en.split(_cut))
+          if (_claim.hasMatch(s)) s,
+    };
+    expect(said.difference(written), isEmpty);
+    expect(written.difference(said), isEmpty);
+  });
+
+  test('the author\'s notes are not shown', () {
+    // They still speak of dB, spread and headphones.
+    final files = [
+      File('lib/app/practice/loop/v1_lesson_reader_screen.dart'),
+      ...Directory('lib/app/voice').listSync().whereType<File>(),
+    ];
+    for (final f in files) {
+      expect(
+        RegExp(
+          r'commonErrors|\.adaptation|pass\.text|referenceAudio',
+        ).hasMatch(f.readAsStringSync()),
+        isFalse,
+        reason: f.path,
+      );
+    }
+  });
+}

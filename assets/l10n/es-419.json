@@ -1633,8 +1633,6 @@
 "9fe4cc7268b842f3":"Repite el par y concéntrate en el inicio de la segunda nota.",
 "255fc27818f7e337":"Respuesta distinta: dos notas iguales se oyeron como distintas.",
 "b4874fec0b0fe3c1":"Escucha la nota, respira con calma y cántala de vuelta con «la» o «mm».",
-"16d793476db404b0":"Las notas salen de tu registro cómodo. Nunca fuerces ni te esfuerces para alcanzar una.",
-"1e2008ace59f9362":"Empieza suave y mantén la nota estable unos dos segundos para que el micrófono pueda leerla.",
 "e5646a956e0a0e8e":"Al cantarla justo después de la referencia, mi nota se sintió como la misma nota.",
 "9f2edde288432a25":"Canté en una octava cómoda.",
 "621c72ad563aca25":"Mantuve cada nota estable durante unos dos segundos.",
@@ -2465,6 +2463,9 @@
 "9d1de4e681ad49fc":"Esta vez no se pudo medir el retraso. Puedes intentarlo de nuevo.",
 "945c00098b9669f0":"Android llama a este permiso “Dispositivos cercanos”.",
 "3ff9806c71bcb5b4":"La entrada de teclado de este teléfono no se inició.",
-"eb21941e9fba69ec":"Aquí no se puede medir el retraso: el teclado no da un nombre o no se conoce la salida de sonido."
+"eb21941e9fba69ec":"Aquí no se puede medir el retraso: el teclado no da un nombre o no se conoce la salida de sonido.",
+"5896ac60782d9e0c":"Canta do una vez a tu volumen medio cómodo y sostenlo. Luego canta 1-2-3 con suavidad con “u”, sosteniendo cada nota, con el 3 como la más larga. La app coloca las notas de modo que suban hacia tu quiebre.",
+"7c2ba6005d909b34":"Cómo leer el medidor de afinación",
+"12e95a92292a15b1":"Memoriza con tu mapa. Di en voz alta el orden de las frases: cuáles se repiten, dónde empieza la parte nueva, cómo termina. Luego canta una frase a la vez con la pantalla oculta."
 }
 }

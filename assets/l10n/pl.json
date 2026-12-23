@@ -1647,8 +1647,6 @@
 "9fe4cc7268b842f3":"Odtwórz parę ponownie i skup się na samym początku drugiego dźwięku.",
 "255fc27818f7e337":"Inna odpowiedź: dwa równe dźwięki zostały usłyszane jako różne.",
 "b4874fec0b0fe3c1":"Posłuchaj dźwięku, weź spokojny oddech i zaśpiewaj go na „la” lub „mm”.",
-"16d793476db404b0":"Dźwięki pochodzą z Twojego wygodnego zakresu. Nigdy nie forsuj się ani nie wysilaj, by go sięgnąć.",
-"1e2008ace59f9362":"Zacznij cicho i trzymaj dźwięk równo przez około dwie sekundy, by mikrofon mógł go odczytać.",
 "e5646a956e0a0e8e":"Zaśpiewany zaraz po wzorcu, mój dźwięk brzmiał jak ten sam dźwięk.",
 "9f2edde288432a25":"Śpiewam w wygodnej oktawie.",
 "621c72ad563aca25":"Trzymam każdy dźwięk równo przez około dwie sekundy.",
@@ -2479,6 +2477,9 @@
 "9d1de4e681ad49fc":"Tym razem nie udało się zmierzyć opóźnienia. Możesz spróbować ponownie.",
 "945c00098b9669f0":"Android nazywa to uprawnienie „Urządzenia w pobliżu”.",
 "3ff9806c71bcb5b4":"Wejście klawiatury w tym telefonie nie uruchomiło się.",
-"eb21941e9fba69ec":"Tutaj nie można zmierzyć opóźnienia: klawiatura nie podaje nazwy albo wyjście dźwięku jest nieznane."
+"eb21941e9fba69ec":"Tutaj nie można zmierzyć opóźnienia: klawiatura nie podaje nazwy albo wyjście dźwięku jest nieznane.",
+"5896ac60782d9e0c":"Zaśpiewaj do raz swoją wygodną średnią głośnością i trzymaj. Potem zaśpiewaj cicho 1-2-3 na “u”, trzymając każdy dźwięk, a 3 najdłużej. Aplikacja ustawia dźwięki tak, że wspinają się do twojego przejścia między rejestrami.",
+"7c2ba6005d909b34":"Czytanie miernika wysokości dźwięku",
+"12e95a92292a15b1":"Zapamiętuj z pomocą mapy. Powiedz na głos kolejność fraz: które się powtarzają, gdzie zaczyna się nowa część, jak się kończy. Potem śpiewaj jedną frazę naraz z ukrytym ekranem."
 }
 }

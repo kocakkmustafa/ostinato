@@ -35,8 +35,8 @@
     "measurement": ["M!"],
     "engineSteps": ["A3", "A5"],
     "task": {
-      "en": "Listen to one bar of the accompaniment, then sing the eight bars at ♩=76 on 'la' or in solfège. Practise slower first if you like; the checkpoint counts at ♩=76. Sing in your own octave. Use headphones so the accompaniment stays out of the microphone.",
-      "tr": "Eşlikten bir ölçü dinle, sonra sekiz ölçüyü ♩=76'da 'la' ile ya da solfejle söyle. İstersen önce yavaş çalış; geçiş ♩=76'da sayılır. Kendi oktavında söyle. Eşlik mikrofona girmesin diye kulaklık kullan."
+      "en": "Listen to the sample, then sing the eight bars at ♩=76 on 'la' or in solfège. Practise slower first if you like; the checkpoint counts at ♩=76. Sing in your own octave.",
+      "tr": "Örneği dinle, sonra sekiz ölçüyü ♩=76'da 'la' ile ya da solfejle söyle. İstersen önce yavaş çalış; geçiş ♩=76'da sayılır. Kendi oktavında söyle."
     },
     "sequence": "hr qr 1:e 2:e | 3:q. 2:e 1:q 3:q | 5:q 4:e 3:e 2:q qr | 1:e 2:q 3:e 4:q 5:q | 6:q 5:q 4:h~q 3:q 2:q qr | 3:e 3:e 4:q 5:q. 3:e | 2:q. 2:e 1:h",
     "tempo": { "open": 76, "target": 76 },

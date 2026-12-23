@@ -1633,8 +1633,6 @@
 "9fe4cc7268b842f3":"Réécoute la paire et concentre-toi sur le tout début de la deuxième note.",
 "255fc27818f7e337":"Réponse différente : deux notes égales ont été entendues comme différentes.",
 "b4874fec0b0fe3c1":"Écoute la note, respire calmement et rechante-la sur « la » ou « mm ».",
-"16d793476db404b0":"Les notes viennent de ton registre confortable. Ne force jamais pour en atteindre une.",
-"1e2008ace59f9362":"Commence doucement et tiens la note stable environ deux secondes pour que le microphone puisse la lire.",
 "e5646a956e0a0e8e":"Chantée juste après la référence, ma note m'a semblé être la même note.",
 "9f2edde288432a25":"J'ai chanté dans une octave confortable.",
 "621c72ad563aca25":"J'ai tenu chaque note stable pendant environ deux secondes.",
@@ -2465,6 +2463,9 @@
 "9d1de4e681ad49fc":"Le retard n'a pas pu être mesuré cette fois. Tu peux réessayer.",
 "945c00098b9669f0":"Android appelle cette autorisation « Appareils à proximité ».",
 "3ff9806c71bcb5b4":"L'entrée clavier de ce téléphone n'a pas démarré.",
-"eb21941e9fba69ec":"Le retard ne peut pas être mesuré ici : le clavier ne donne pas de nom ou la sortie audio est inconnue."
+"eb21941e9fba69ec":"Le retard ne peut pas être mesuré ici : le clavier ne donne pas de nom ou la sortie audio est inconnue.",
+"5896ac60782d9e0c":"Chante do une fois à ton volume moyen confortable et tiens-le. Puis chante 1-2-3 doucement sur “ou”, en tenant chaque note, 3 étant la plus longue. L'appli place les notes pour qu'elles montent vers ton passage.",
+"7c2ba6005d909b34":"Lire l'indicateur de hauteur",
+"12e95a92292a15b1":"Mémorise avec ton plan. Dis à voix haute l'ordre des phrases : lesquelles se répètent, où commence la nouvelle partie, comment elle finit. Puis chante une phrase à la fois avec l'écran masqué."
 }
 }

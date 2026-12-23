@@ -1633,8 +1633,6 @@
 "9fe4cc7268b842f3":"Ouça o par de novo e foque no começo da segunda nota.",
 "255fc27818f7e337":"Outra resposta: duas notas iguais foram ouvidas como diferentes.",
 "b4874fec0b0fe3c1":"Ouça a nota, respire com calma e cante-a de volta em 'la' ou 'mm'.",
-"16d793476db404b0":"As notas vêm da sua extensão confortável. Nunca force nem faça esforço para alcançar uma.",
-"1e2008ace59f9362":"Comece baixinho e mantenha a nota firme por cerca de dois segundos para o microfone conseguir lê-la.",
 "e5646a956e0a0e8e":"Cantada logo depois da referência, minha nota pareceu a mesma nota.",
 "9f2edde288432a25":"Cantei em uma oitava confortável.",
 "621c72ad563aca25":"Mantive cada nota firme por cerca de dois segundos.",
@@ -2465,6 +2463,9 @@
 "9d1de4e681ad49fc":"Desta vez não foi possível medir o atraso. Você pode tentar de novo.",
 "945c00098b9669f0":"O Android chama essa permissão de “Dispositivos por perto”.",
 "3ff9806c71bcb5b4":"A entrada de teclado deste celular não iniciou.",
-"eb21941e9fba69ec":"O atraso não pode ser medido aqui: o teclado não informa um nome ou a saída de som é desconhecida."
+"eb21941e9fba69ec":"O atraso não pode ser medido aqui: o teclado não informa um nome ou a saída de som é desconhecida.",
+"5896ac60782d9e0c":"Cante dó uma vez no seu volume médio confortável e sustente. Depois cante 1-2-3 suavemente com “u”, sustentando cada nota, com o 3 mais longo. O app posiciona as notas de modo que subam até a sua passagem.",
+"7c2ba6005d909b34":"Como ler o medidor de afinação",
+"12e95a92292a15b1":"Memorize com o seu mapa. Diga em voz alta a ordem das frases: quais se repetem, onde começa a parte nova, como termina. Depois cante uma frase de cada vez com a tela oculta."
 }
 }

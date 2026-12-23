@@ -49,8 +49,8 @@
       "A5"
     ],
     "task": {
-      "en": "The app shows the melody in degrees: a pickup and 19 bars. Listen to one bar of the accompaniment, then sing the melody on “la” at ♩=80, starting with the pickup. The source is in cut time (two half-note beats per bar); the app counts quarters. Start at ♩=55 if you like; the lesson counts at ♩=80. Only the top line of the source's four-part setting is measured; the accompaniment is Ostinato's own. Sing in your own octave. Use headphones so the accompaniment stays out of the microphone.",
-      "tr": "Uygulama ezgiyi derecelerle gösterir: bir öncü nota ve 19 ölçü. Eşliğin bir ölçüsünü dinle, sonra öncü notadan başlayarak ezgiyi “la” ile ♩=80'de söyle. Kaynak kesik ölçüdedir (ölçüde iki ikilik vuruş); uygulama dörtlükleri sayar. İstersen ♩=55'te başla; ders ♩=80'de sayılır. Kaynaktaki dört sesli düzenlemenin yalnız üst sesi ölçülür; eşlik Ostinato'nundur. Kendi oktavında söyle. Eşlik mikrofona karışmasın diye kulaklık kullan."
+      "en": "The app shows the melody in degrees: a pickup and 19 bars. Listen to the sample, then sing the melody on “la” at ♩=80, starting with the pickup. The source is in cut time (two half-note beats per bar); the app counts quarters. Start at ♩=55 if you like; the lesson counts at ♩=80. Only the top line of the source's four-part setting is measured. Sing in your own octave.",
+      "tr": "Uygulama ezgiyi derecelerle gösterir: bir öncü nota ve 19 ölçü. Örneği dinle, sonra öncü notadan başlayarak ezgiyi “la” ile ♩=80'de söyle. Kaynak kesik ölçüdedir (ölçüde iki ikilik vuruş); uygulama dörtlükleri sayar. İstersen ♩=55'te başla; ders ♩=80'de sayılır. Kaynaktaki dört sesli düzenlemenin yalnız üst sesi ölçülür. Kendi oktavında söyle."
     },
     "sequence": "2/2: hr qr 1:q | 1 5 5 4 | b3 2 1 b7, | 1 2 b3 4 | 5:h. 1:q | 1 5 5 4 | b3 2 1 b7, | 1 2 b3 4 | 5:h qr 5:q | b6 4 5 b6 | b7 1' 5 4 | b3 1 2 b3 | 4:h b3 4 | 5:h b6 5 | 5 4 b3 2 | 1:h b3:e 2:e 1:q | 4:h b3 4 | 5 b6 b7 1' | 5 4 b3 2 | 1:h",
     "tempo": {

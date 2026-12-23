@@ -10,8 +10,8 @@
   },
   "explanation": [
     {
-      "en": "Warm up before each singing session. Keep it short and easy; a warm-up prepares your voice, it does not test it.",
-      "tr": "Her şarkı oturumundan önce ısın. Kısa ve rahat tut; ısınma sesini hazırlar, sınamaz."
+      "en": "Warm up before each singing session. Keep it short and easy; a warm-up is an easy start, not a test.",
+      "tr": "Her şarkı oturumundan önce ısın. Kısa ve rahat tut; ısınma kolay bir başlangıçtır, sınav değil."
     },
     {
       "en": "Step 1, about one minute: two lip-trill sirens across your break. Use “mm” if the trill doesn't come.",
@@ -47,8 +47,8 @@
       "A5"
     ],
     "task": {
-      "en": "Begin with one small slide down from an easy note. Follow the on-screen timer through the three steps: 2 lip-trill sirens, 2 octave slides on “oo”, then the five-note scale twice. No click; take your time. If the voice cracks, rest a few breaths, then slide smaller, lighter and slower; after the second crack, no more slides today.",
-      "tr": "Kolay bir notadan küçük bir aşağı kaydırmayla başla. Ekrandaki zamanlayıcıyla üç adımı izle: 2 dudak titreşimi sireni, “u” ile 2 oktav kayması, sonra 5 notalık gam iki kez. Klik yok; acele etme. Ses çatlarsa birkaç nefes dinlen, sonra daha küçük, hafif ve yavaş kaydır; ikinci çatlamadan sonra bugün başka kaydırma yok."
+      "en": "Begin with one small slide down from an easy note. Do the three steps in order: 2 lip-trill sirens, 2 octave slides on “oo”, then the five-note scale twice. No click; take your time. If the voice cracks, rest a few breaths, then slide smaller, lighter and slower; after the second crack, no more slides today.",
+      "tr": "Kolay bir notadan küçük bir aşağı kaydırmayla başla. Üç adımı sırayla yap: 2 dudak titreşimi sireni, “u” ile 2 oktav kayması, sonra 5 notalık gam iki kez. Klik yok; acele etme. Ses çatlarsa birkaç nefes dinlen, sonra daha küçük, hafif ve yavaş kaydır; ikinci çatlamadan sonra bugün başka kaydırma yok."
     },
     "sequence": "1-2-3-4 | 5-4-3-2 | 1:h hr | ×2",
     "pass": {

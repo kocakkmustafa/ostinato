@@ -38,8 +38,8 @@
     "measurement": ["M"],
     "engineSteps": ["A3", "A5"],
     "task": {
-      "en": "Listen to one bar of the accompaniment, then sing the sixteen bars on 'la'. Start at ♩=60 if you like; the lesson counts at ♩=90. Sing in your own octave. Use headphones so the accompaniment stays out of the microphone.",
-      "tr": "Eşlikten bir ölçü dinle, sonra on altı ölçüyü 'la' ile söyle. İstersen ♩=60'ta başla; ders ♩=90'da sayılır. Kendi oktavında söyle. Eşlik mikrofona girmesin diye kulaklık kullan."
+      "en": "Listen to the sample, then sing the sixteen bars on 'la'. Start at ♩=60 if you like; the lesson counts at ♩=90. Sing in your own octave.",
+      "tr": "Örneği dinle, sonra on altı ölçüyü 'la' ile söyle. İstersen ♩=60'ta başla; ders ♩=90'da sayılır. Kendi oktavında söyle."
     },
     "sequence": "5-3 3:h | 4-2 2:h | 1-2-3-4 | 5-5 5:h | 5-3 3:h | 4-2 2:h | 1-3-5-5 | 1:w | 2-2-2-2 | 2-3 4:h | 3-3-3-3 | 3-4 5:h | 5-3 3:h | 4-2 2:h | 1-3-5-5 | 1:w",
     "tempo": { "open": 90, "target": 90 },

@@ -4,6 +4,8 @@
 
 **Kurs varsayılanları:** Güvenlik `Ç, V1` · Referans `S` (vokal sentez ya da yumuşak ton, kullanıcı seçer) · Geçiş ölçütü: seviye varsayılanı, zamanlama penceresi +30 ms (`00-ders-format-sozlesmesi.md` §6.2).
 
+**Ölçülen ve ölçülmeyen (O2-156):** Tablolardaki "dB", "IQR" ve "kulaklık" ölçütleri yazarın ilk taslağıdır; uygulama gürlük ve yayılım ölçmez, kulaklıkla dinlemez ve derslerde bunu söylemez. Geçerli liste: `VOICE-CLAIMS.md`.
+
 **Kişisel ton kuralı:** Diziler **derece** ile yazılır (`1-2-3-2-1`; 1 = do). Uygulama başlangıç perdesini kullanıcının rahat menzilinden seçer (`voc-s1-m03-02`). Perde karşılaştırması **oktav katlanmış** yapılır. Kullanıcı tek bir notayı rahat bulmazsa atlar; bütün bir cümle fazla tizse cümle atlanır ya da tümüyle bir oktav pes söylenir (O2-155). Bu "farklı nota" sayılmaz. Gürlük farkları (dB) ve çizgideki atlamalar yalnız ipucudur, geçişi bozmaz. Ses tipi sınıflandırması (soprano/tenor…) yapılmaz.
 
 **Kulaklık:** Eşlik (`SE`) ya da dron (`DR`) hoparlörden çalarken mikrofon sızıntısı olur. Bu derslerde kulaklık önerilir; `M18` armoni modülünde kulaklık yoksa ölçüm Ö'ye düşer.
@@ -37,7 +39,7 @@
 | voc-s1-m02-03 | Match one note (±50 cents) / Tek nota eşleştir (±50 cent) | Duyduğu notayı kendi oktavında söyler | 6 nota, her biri 2 sn · ≥5/6 ≤50 c | M! | A5 | DR | V: f.sustained_note |
 | voc-s1-m02-04 | Matching in your own octave / Kendi oktavında eşleştirmek | Oktav farkını tanır, kendi oktavında söyler | 6 nota farklı oktavda çalınır · ≤50 c (katlanmış) | M | A5 | — | — |
 | voc-s1-m02-05 | Same or different? / Aynı mı farklı mı | İki sesin aynı olup olmadığını ayırır | D: 10 çift | D | A0 | — | — |
-| voc-s1-m02-06 | Reading the pitch meter / Perde göstergesini okumak | "Biraz yukarı/aşağı" geri bildirimine göre düzeltir | 6 nota, ilk denemeden sonra sapma azalır | M | A5 | — | — |
+| voc-s1-m02-06 | Reading the pitch line / Perde çizgisini okumak | "Biraz yukarı/aşağı" geri bildirimine göre düzeltir | 6 nota, ilk denemeden sonra sapma azalır | M | A5 | — | — |
 | voc-s1-m02-07 | Sliding into the target / Hedefe kayarak yerleşmek | Aşağıdan kayarak hedefe yerleşir | 6 nota, yerleşme ≤500 ms | M | A5 | — | — |
 | voc-s1-m02-08 | Match one note (±35 cents) / Tek nota eşleştir (±35 cent) | Eşleştirmeyi daraltır | 8 nota · ≥6/8 ≤35 c | M | A5 | — | — |
 | voc-s1-m02-09 | Hold a steady note / Kararlı nota tutmak | Notayı 2 sn kararlı tutar | 4 nota, IQR ≤40 c | M | A5 | —, V4 | V: f.sustained_note |

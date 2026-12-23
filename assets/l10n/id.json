@@ -1626,8 +1626,6 @@
 "9fe4cc7268b842f3":"Putar ulang pasangan itu dan fokuskan pada awal nada kedua.",
 "255fc27818f7e337":"Jawaban lain: dua nada yang sama terdengar berbeda.",
 "b4874fec0b0fe3c1":"Dengarkan nadanya, tarik napas dengan tenang, dan nyanyikan kembali dengan 'la' atau 'mm'.",
-"16d793476db404b0":"Nada-nada berasal dari rentang yang nyaman bagimu. Jangan pernah memaksakan atau menegang untuk mencapainya.",
-"1e2008ace59f9362":"Mulailah dengan lembut dan tahan nada dengan stabil sekitar dua detik agar mikrofon bisa membacanya.",
 "e5646a956e0a0e8e":"Dinyanyikan tepat setelah acuan, nadaku terasa seperti nada yang sama.",
 "9f2edde288432a25":"Aku bernyanyi pada oktaf yang nyaman.",
 "621c72ad563aca25":"Aku menahan setiap nada dengan stabil sekitar dua detik.",
@@ -2458,6 +2456,9 @@
 "9d1de4e681ad49fc":"Kali ini jeda tidak bisa diukur. Kamu bisa mencoba lagi.",
 "945c00098b9669f0":"Android menyebut izin ini “Perangkat di sekitar”.",
 "3ff9806c71bcb5b4":"Masukan keyboard di ponsel ini tidak berjalan.",
-"eb21941e9fba69ec":"Jeda tidak bisa diukur di sini: keyboard tidak memberi nama atau keluaran suaranya tidak diketahui."
+"eb21941e9fba69ec":"Jeda tidak bisa diukur di sini: keyboard tidak memberi nama atau keluaran suaranya tidak diketahui.",
+"5896ac60782d9e0c":"Nyanyikan do sekali dengan volume sedang yang nyaman bagimu dan tahan. Lalu nyanyikan 1-2-3 dengan lembut pada “oo”, menahan setiap nada, dengan 3 yang terpanjang. Aplikasi menempatkan nada-nada itu agar naik ke area peralihan registermu.",
+"7c2ba6005d909b34":"Membaca meter nada",
+"12e95a92292a15b1":"Hafalkan dengan petamu. Ucapkan urutan frasa dengan lantang: mana yang berulang, di mana bagian baru dimulai, bagaimana berakhir. Lalu nyanyikan satu frasa sekali waktu dengan layar disembunyikan."
 }
 }
