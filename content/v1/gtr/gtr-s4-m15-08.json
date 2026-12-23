@@ -38,8 +38,8 @@
     "measurement": ["M"],
     "engineSteps": ["A3", "A4"],
     "task": {
-      "en": "Play D-DU-UDU for 2 bars on F and 2 bars on Gm with the accompaniment. Start at ♩=70 and move up in steps of 5 to ♩=80. Headphones help the microphone hear only your guitar.",
-      "tr": "Eşlikle 2 ölçü F ve 2 ölçü Gm'de D-DU-UDU çal. ♩=70'ten başla, 5'er adımla ♩=80'e çık. Kulaklık, mikrofonun yalnız gitarını duymasına yardım eder."
+      "en": "Play D-DU-UDU for 2 bars on F and 2 bars on Gm with a metronome or counting aloud. Start at ♩=70 and move up in steps of 5 to ♩=80.",
+      "tr": "Metronomla ya da sesli sayarak 2 ölçü F ve 2 ölçü Gm'de D-DU-UDU çal. ♩=70'ten başla, 5'er adımla ♩=80'e çık."
     },
     "sequence": "4/4: F q e q e e e | F q e q e e e | Gm q e q e e e | Gm q e q e e e",
     "tempo": { "open": 70, "target": 80 },
@@ -51,7 +51,7 @@
   "selfCheck": [
     { "en": "The chord kept ringing through the skipped beat 3.", "tr": "Akor atlanan 3. vuruş boyunca çalmaya devam etti." },
     { "en": "The new chord sounded on beat 1.", "tr": "Yeni akor 1. vuruşta çaldı." },
-    { "en": "My strumming matched the reference at the slow tempo.", "tr": "Vuruşum yavaş tempoda referansla aynıydı." },
+    { "en": "My strumming stayed even at the slow tempo.", "tr": "Vuruşum yavaş tempoda eşit kaldı." },
     { "en": "My thumb rested behind the neck without squeezing.", "tr": "Başparmağım sıkmadan sapın arkasında durdu." }
   ],
   "commonErrors": [

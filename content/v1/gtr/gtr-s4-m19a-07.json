@@ -38,8 +38,8 @@
     "measurement": ["M"],
     "engineSteps": ["A2", "A3"],
     "task": {
-      "en": "Play each one-bar figure twice in eighth notes with the click at ♩=60, then all four in a row. 1 Am: hammer G3 to A3 on string 3. 2 Am: pull C4 to B3 on string 2. 3 C: hammer C4 to D4, then pull back. 4 Em: hammer B3 to D4, then pull back. In the line, h marks a hammer-on and p a pull-off.",
-      "tr": "Her bir ölçülük figürü klikle ♩=60'ta sekizliklerle iki kez çal, sonra dördünü art arda. 1 Am: 3. telde Sol3'ten La3'e çekiç. 2 Am: 2. telde Do4'ten Si3'e çekme. 3 C: Do4'ten Re4'e çekiç, sonra geri çekme. 4 Em: Si3'ten Re4'e çekiç, sonra geri çekme. Dizide h çekici, p çekmeyi gösterir."
+      "en": "Play each one-bar figure twice in eighth notes with a metronome or counting aloud at ♩=60, then all four in a row. 1 Am: hammer G3 to A3 on string 3. 2 Am: pull C4 to B3 on string 2. 3 C: hammer C4 to D4, then pull back. 4 Em: hammer B3 to D4, then pull back. In the line, h marks a hammer-on and p a pull-off.",
+      "tr": "Her bir ölçülük figürü metronomla ya da sesli sayarak ♩=60'ta sekizliklerle iki kez çal, sonra dördünü art arda. 1 Am: 3. telde Sol3'ten La3'e çekiç. 2 Am: 2. telde Do4'ten Si3'e çekme. 3 C: Do4'ten Re4'e çekiç, sonra geri çekme. 4 Em: Si3'ten Re4'e çekiç, sonra geri çekme. Dizide h çekici, p çekmeyi gösterir."
     },
     "sequence": "A2 G3 h A3 C4 E3 G3 h A3 C4 | A2 C4 p B3 G3 E3 C4 p B3 G3 | C3 G3 C4 h D4 E3 G3 D4 p C4 | E2 G3 B3 h D4 E3 G3 D4 p B3",
     "tempo": { "open": 60, "target": 60 },
@@ -51,7 +51,7 @@
   "selfCheck": [
     { "en": "The second note of each legato pair sounded without a new pluck.", "tr": "Her legato çiftinin ikinci notası yeni bir çekiş olmadan duyuldu." },
     { "en": "The thumb kept beats 1 and 3 during the legato.", "tr": "Legato sırasında başparmak 1. ve 3. vuruşu korudu." },
-    { "en": "My line matched the reference at the slow tempo.", "tr": "Dizim yavaş tempoda referansla aynıydı." }
+    { "en": "My line stayed even and clear at the slow tempo.", "tr": "Çaldığım dizi yavaş tempoda eşit ve net kaldı." }
   ],
   "commonErrors": [
     {

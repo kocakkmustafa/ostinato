@@ -11,8 +11,8 @@
       "tr": "Kapo bütün telleri bir perdede sıkıştırır. Şekiller aynı kalır; ses her perdede yarım ses yükselir."
     },
     {
-      "en": "With the capo at fret 2, the G shape sounds A. The TAB counts frets from the capo; the reference plays the sounding key, A.",
-      "tr": "Kapo 2. perdedeyken G şekli A sesi verir. Tab perdeleri kapodan sayar; referans sesli tonu, yani A'yı çalar."
+      "en": "With the capo at fret 2, the G shape sounds A. The TAB counts frets from the capo; the sounding key is A.",
+      "tr": "Kapo 2. perdedeyken G şekli A olarak duyulur. TAB perdeleri kapodan sayar; duyulan ton La'dır."
     },
     {
       "en": "Place the capo just behind fret 2, straight across the neck. Tight enough for clean notes, no tighter.",
@@ -23,8 +23,8 @@
       "tr": "Kapo telleri biraz tizleştirebilir. Taktıktan sonra akordu kontrol et."
     },
     {
-      "en": "The app listens for the sounding notes: A2 C♯3 E3 A3 C♯4 A4.",
-      "tr": "Uygulama sesli notaları dinler: La2 Do♯3 Mi3 La3 Do♯4 La4."
+      "en": "Listen for the sounding notes: A2 C♯3 E3 A3 C♯4 A4.",
+      "tr": "Duyulan notaları dinle: La2 Do♯3 Mi3 La3 Do♯4 La4."
     }
   ],
   "referenceAudio": {
@@ -38,8 +38,8 @@
     "measurement": ["M"],
     "engineSteps": ["A1", "A4"],
     "task": {
-      "en": "Put the capo at fret 2 and check the tuning with the tuner. Strum the G shape four times, then pluck it string by string; the app checks the sounding A chord.",
-      "tr": "Kapoyu 2. perdeye tak ve akordu akort aletiyle kontrol et. G şeklini dört kez tara, sonra tel tel çek; uygulama sesli A akorunu kontrol eder."
+      "en": "Put the capo at fret 2 and check the tuning with the tuner. Strum the G shape four times, then pluck it string by string; listen for the sounding A chord yourself.",
+      "tr": "Kapoyu 2. perdeye tak ve akordu akort aletiyle kontrol et. G şeklini dört kez tara, sonra tel tel çek; duyulan A akorunu kendin dinle."
     },
     "sequence": "Capo 2 · G shape ×4 · sounding: A2 C♯3 E3 A3 C♯4 A4",
     "pass": { "levelDefault": true }
@@ -50,7 +50,7 @@
   "selfCheck": [
     { "en": "I checked the tuning after putting on the capo.", "tr": "Kapoyu taktıktan sonra akordu kontrol ettim." },
     { "en": "Every string of the chord rang when I plucked them one by one.", "tr": "Akorun tellerini tek tek çekince hepsi çaldı." },
-    { "en": "My chord sounded the same as the reference.", "tr": "Akorum referansla aynı duyuldu." }
+    { "en": "Every string of my chord sounded clear.", "tr": "Akorumun her teli net duyuldu." }
   ],
   "commonErrors": [
     {

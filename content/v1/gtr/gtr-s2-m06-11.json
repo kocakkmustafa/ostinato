@@ -38,8 +38,8 @@
     "measurement": ["M"],
     "engineSteps": ["A3", "A4"],
     "task": {
-      "en": "Play all 16 bars with the accompaniment: D-DU-UDU in bars 1–8 and 13–16, down-up eighths in bars 9–12. Start at ♩=70 and move up to ♩=76. Headphones help the microphone hear only your guitar.",
-      "tr": "16 ölçünün tamamını eşlikle çal: 1–8. ve 13–16. ölçülerde D-DU-UDU, 9–12. ölçülerde aşağı-yukarı sekizlik. ♩=70'ten başla, ♩=76'ya çık. Kulaklık, mikrofonun yalnız gitarını duymasına yardım eder."
+      "en": "Play all 16 bars with a metronome or counting aloud: D-DU-UDU in bars 1–8 and 13–16, down-up eighths in bars 9–12. Start at ♩=70 and move up to ♩=76.",
+      "tr": "16 ölçünün tamamını metronomla ya da sesli sayarak çal: 1–8. ve 13–16. ölçülerde D-DU-UDU, 9–12. ölçülerde aşağı-yukarı sekizlik. ♩=70'ten başla, ♩=76'ya çık."
     },
     "sequence": "4/4: G | D | Em | C | G | D | Em | C | Em | C | G | D | G | D | C | G",
     "tempo": { "open": 70, "target": 76 },
@@ -51,7 +51,7 @@
   "selfCheck": [
     { "en": "I played all 16 bars without restarting.", "tr": "16 ölçünün tamamını baştan başlamadan çaldım." },
     { "en": "The new chord sounded on beat 1.", "tr": "Yeni akor 1. vuruşta çaldı." },
-    { "en": "My strumming matched the reference at the slow tempo.", "tr": "Vuruşum yavaş tempoda referansla aynıydı." }
+    { "en": "My strumming stayed even at the slow tempo.", "tr": "Vuruşum yavaş tempoda eşit kaldı." }
   ],
   "commonErrors": [
     {

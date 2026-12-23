@@ -19,8 +19,8 @@
       "tr": "Her ölçüde \"D-DU-UDU\" kalıbını çal ve akoru 1. vuruşta değiştir. Em7'den A7'ye ii–V, A7'den D'ye V–I'dir."
     },
     {
-      "en": "Part 2, the capo task: play the last four bars, G | A7 | D | D, so that they sound in F. D shapes reach F with the capo at fret 3; the app listens for B♭ | C7 | F | F.",
-      "tr": "2. bölüm, kapo görevi: son dört ölçüyü, G | A7 | D | D, Fa tonunda duyulacak şekilde çal. D şekilleri kapo 3. perdedeyken Fa'ya ulaşır; uygulama B♭ | C7 | F | F dinler."
+      "en": "Part 2, the capo task: play the last four bars, G | A7 | D | D, so that they sound in F. D shapes reach F with the capo at fret 3; listen for B♭ | C7 | F | F.",
+      "tr": "2. bölüm, kapo görevi: son dört ölçüyü, G | A7 | D | D, Fa tonunda duyulacak şekilde çal. D şekilleri kapo 3. perdedeyken Fa'ya ulaşır; duyulan akorları dinle: B♭ | C7 | F | F."
     },
     {
       "en": "The checkpoint is played at the target tempo, ♩=80. Practise slower first if you need to.",
@@ -35,11 +35,12 @@
     }
   },
   "practice": {
+    "goBack": ["gtr-s3-m14-05", "gtr-s3-m14-07"],
     "measurement": ["M!"],
     "engineSteps": ["A3", "A4"],
     "task": {
-      "en": "Part 1: play the 16 bars with the accompaniment at ♩=80, strumming \"D-DU-UDU\" and changing on beat 1. Part 2: put the capo at fret 3, check the tuning, and play G | A7 | D | D with the accompaniment in F at ♩=80. Headphones help the microphone hear only your guitar.",
-      "tr": "1. bölüm: 16 ölçüyü ♩=80'de eşlikle çal; \"D-DU-UDU\" vur ve akoru 1. vuruşta değiştir. 2. bölüm: kapoyu 3. perdeye tak, akordu kontrol et ve G | A7 | D | D'yi Fa'daki eşlikle ♩=80'de çal. Kulaklık, mikrofonun yalnız gitarını duymasına yardım eder."
+      "en": "Part 1: play the 16 bars at ♩=80, with a metronome or counting aloud, strumming \"D-DU-UDU\" and changing on beat 1. Part 2: put the capo at fret 3, check the tuning, and play G | A7 | D | D at ♩=80 so that it sounds in F.",
+      "tr": "1. bölüm: 16 ölçüyü ♩=80'de, metronomla ya da sesli sayarak çal; \"D-DU-UDU\" vur ve akoru 1. vuruşta değiştir. 2. bölüm: kapoyu 3. perdeye tak, akordu kontrol et ve G | A7 | D | D'yi ♩=80'de, Fa'da duyulacak şekilde çal."
     },
     "sequence": "4/4: Dmaj7 | Em7 | A7 | Dmaj7 | D7 | G | E7 | A7 | Dmaj7 | Em7 | A7 | D | G | A7 | D | D · Capo 3 · G | A7 | D | D shapes · sounding: B♭ | C7 | F | F",
     "tempo": { "open": 80, "target": 80 },

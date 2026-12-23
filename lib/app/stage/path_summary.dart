@@ -10,18 +10,30 @@ import '../practice/loop/v1_course_catalog.dart';
 
 /// Why the next lesson is the next one. Only recorded facts (the unit's
 /// open state, which comes from the gate clearances).
-enum PathWhy { firstModule, gateMeasured, gateNotMeasured, earlierProgress }
+enum PathWhy {
+  firstModule,
+  gateMeasured,
+  gateNotMeasured,
+
+  /// Not measured, but the questions of the checkpoint were passed.
+  gateAnswered,
+  earlierProgress,
+}
 
 /// [open] is the unit's [V1UnitOpen]; [requiredGateIds] its gates. A locked
 /// unit never holds the next lesson, so it has no reason (null).
-PathWhy? pathWhy(V1UnitOpen open, List<String> requiredGateIds) =>
-    switch (open) {
-      V1UnitOpen.open =>
-        requiredGateIds.isEmpty ? PathWhy.firstModule : PathWhy.gateMeasured,
-      V1UnitOpen.openNotMeasured => PathWhy.gateNotMeasured,
-      V1UnitOpen.openEarlierProgress => PathWhy.earlierProgress,
-      V1UnitOpen.locked => null,
-    };
+PathWhy? pathWhy(
+  V1UnitOpen open,
+  List<String> requiredGateIds, {
+  bool byAnswers = false,
+}) => switch (open) {
+  V1UnitOpen.open =>
+    requiredGateIds.isEmpty ? PathWhy.firstModule : PathWhy.gateMeasured,
+  V1UnitOpen.openNotMeasured =>
+    byAnswers ? PathWhy.gateAnswered : PathWhy.gateNotMeasured,
+  V1UnitOpen.openEarlierProgress => PathWhy.earlierProgress,
+  V1UnitOpen.locked => null,
+};
 
 final class PathLesson {
   const PathLesson({
@@ -213,6 +225,7 @@ PathSummary pathSummary(
             pathWhy(
               state.units[next.unitId] ?? V1UnitOpen.locked,
               catalog.unitOf(next.id).requiredGateIds,
+              byAnswers: state.openedByAnswers(catalog.unitOf(next.id)),
             ),
           ),
     history: history,
