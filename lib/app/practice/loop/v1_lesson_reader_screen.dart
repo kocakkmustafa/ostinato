@@ -274,7 +274,7 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
     return V1CourseState(state.catalog, state.records, {
       ...state.checks,
       _l.id: check,
-    }).readerUnlock(_l);
+    }, startedTests: state.startedTests).readerUnlock(_l);
   }
 
   UiCopy get _doneCopy {
