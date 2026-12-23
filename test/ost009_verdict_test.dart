@@ -251,6 +251,50 @@ void main() {
       }
     });
 
+    test('a run counts as seen unless its label says it was not', () {
+      bool seen(String? label) {
+        final v = _verdict([
+          {..._cell('Studio-mic', 'GTR', 'studio'), 'etiket': label},
+        ]);
+        final info = (v['information']! as List).cast<Json>().single;
+        return info['seenBefore']! as bool;
+      }
+
+      expect(seen(null), isTrue);
+      expect(seen('some other label'), isTrue);
+      expect(seen('ÖN · görülmüş veri · cihaz değil'), isTrue);
+      expect(seen('görülmemiş veri · cihaz değil'), isFalse);
+    });
+
+    test('a silence run is refused: its rates mean nothing', () {
+      expect(
+        () => _verdict([_cell('PC-A', 'GTR', 'O1-silence')]),
+        throwsStateError,
+      );
+    });
+
+    test('the page says what a sample row cannot say', () {
+      final plain = renderVerdict(
+        _verdict([
+          {..._cell('PC-A', 'GTR', 'O2'), 'kayit': 12},
+        ]),
+      );
+      expect(plain, contains('count every note as independent, although'));
+      expect(plain, contains('never added up'));
+      expect(plain, contains('nothing about fast or dense playing'));
+      expect(plain, contains('Recordings: 12'));
+      expect(plain, isNot(contains('comparable note for note')));
+      final drift = renderVerdict(
+        _verdict([
+          _cell('PC-A', 'GTR', 'O2-m20c', notes: 93),
+          _cell('PC-A', 'GTR', 'O2-p35c', notes: 77, correct: 58),
+        ]),
+      );
+      expect(drift, contains('(PC-A·GTR·O2-m20c 93, PC-A·GTR·O2-p35c 77)'));
+      expect(drift, contains('not comparable note for note'));
+      expect(renderVerdict(_verdict([])), isNot(contains('sample cells')));
+    });
+
     test('the same cell twice, or one outside the plan, is refused', () {
       expect(
         () => _verdict([_cell('C1', 'GTR', 'O2'), _cell('C1', 'GTR', 'O2')]),

@@ -637,6 +637,17 @@ Map<String, Json> _phoneCells(List<Json> runs, String engine) {
   return out;
 }
 
+/// Only a run whose label carries this word counts as not seen while the
+/// listening was built; a label that says nothing counts as seen.
+const String kUnseenLabel = 'görülmemiş';
+
+/// Rooms of `sample_rooms.dart` in which nobody plays. Their table asks for
+/// notes that do not exist, so every rate but one of it would mislead.
+const String kSilenceRoom = '-silence';
+
+/// Rooms of `sample_rooms.dart` with the guitar off its tuning ("O2-p35c").
+bool isDriftRoom(Object? room) => RegExp(r'-[mp]\d+c$').hasMatch('$room');
+
 /// [runs]: decoded results, each with its `motor` (engine identity) and `ad`
 /// (name). [engine]: the identity of the release's own files.
 Json buildVerdict(List<Json> runs, {required String engine}) {
@@ -648,6 +659,11 @@ Json buildVerdict(List<Json> runs, {required String engine}) {
     }
     if (!contents.add('${run['motor']} ${jsonEncode(run['hucreler'])}')) {
       throw StateError('${run['ad']}: the same run twice');
+    }
+    for (final cell in _cellsOf(run)) {
+      if ('${cell['ortam']}'.endsWith(kSilenceRoom)) {
+        throw StateError('${run['ad']}: a silence run is no table of rates');
+      }
     }
   }
   final phones = _phoneCells(runs, engine);
@@ -761,8 +777,10 @@ Json buildVerdict(List<Json> runs, {required String engine}) {
             {
               'run': run['ad'],
               'speaksForThisEngine': run['motor'] == engine,
-              'seenBefore': '${cell['etiket']}'.contains('görülmüş'),
+              'seenBefore': !'${cell['etiket']}'.contains(kUnseenLabel),
               'cell': _cellId(cell['cihaz'], cell['enstruman'], cell['ortam']),
+              'drift': isDriftRoom(cell['ortam']),
+              'recordings': cell['kayit'],
               'source': cell['kaynak'],
               'licence': cell['lisans'],
               'denominators': _denominators(cell, null),

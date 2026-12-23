@@ -227,14 +227,43 @@ String renderVerdict(Json verdict) {
       '(its session, the sound settings of the phone) only a phone can show.',
     )
     ..writeln();
-  for (final i in (verdict['information']! as List).cast<Json>()) {
+  final information = (verdict['information']! as List).cast<Json>();
+  final drift = information.where((i) => i['drift'] == true).toList();
+  if (information.isNotEmpty) {
+    b
+      ..writeln(
+        'The limits of these rows count every note as independent, although a '
+        'cell holds only a few recordings of a few players (the number stands '
+        'with each cell): the true uncertainty is larger. The cells share '
+        'their players and pieces and are never added up. The sample cells '
+        '(PC-A, PC-B) ask only for notes as a lesson has them, alone and '
+        'long enough; they say nothing about fast or dense playing.',
+      )
+      ..writeln();
+  }
+  if (drift.isNotEmpty) {
+    String notes(Json i) =>
+        '${i['cell']} ${((i['denominators']! as Map)['notes'] as Map?)?['measured'] ?? 0}';
+    b
+      ..writeln(
+        'Guitar off its tuning (m20c = 20 cents low, p35c = 35 cents high): '
+        'the players are off by themselves too, and a note that ends more '
+        'than 50 cents from its target in the reference is left out. The '
+        'rows therefore hold different notes (${drift.map(notes).join(', ')}) '
+        'and are not comparable note for note; a row that lost many may look '
+        'better than it is.',
+      )
+      ..writeln();
+  }
+  for (final i in information) {
     b
       ..writeln('### ${i['cell']}')
       ..writeln()
       ..writeln(
         '${i['source']} (${(i['licence']! as List).join(', ')}), run '
         '`${i['run']}`${i['speaksForThisEngine']! as bool ? '' : ', **another engine than this release**'}'
-        '${i['seenBefore']! as bool ? ', data already seen while the listening was built' : ''}',
+        '${i['seenBefore']! as bool ? ', data already seen while the listening was built' : ''}'
+        '${i['recordings'] == null ? '' : '. Recordings: ${i['recordings']}'}',
       )
       ..writeln();
     _criteria(b, i['criteria']! as List);
