@@ -380,7 +380,13 @@ void main() {
             if (state == 'lost') rig.phone.port.pullCable(2000);
             if (state == 'result') {
               final done = find.byKey(const Key('piano-done'));
-              await t.scrollUntilVisible(done, -200, maxScrolls: 100);
+              // Upwards the list only guesses its lengths: from the top down.
+              t
+                  .state<ScrollableState>(find.byType(Scrollable).first)
+                  .position
+                  .jumpTo(0);
+              await t.pump();
+              await t.scrollUntilVisible(done, 100, maxScrolls: 100);
               await t.ensureVisible(done);
               await t.pump();
               await t.tap(done);
