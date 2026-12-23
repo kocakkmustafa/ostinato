@@ -5,6 +5,7 @@ import 'app_theme_preferences.dart';
 import 'dart:async';
 import 'dart:io';
 
+import 'package:flutter/foundation.dart' show defaultTargetPlatform;
 import 'package:flutter/material.dart';
 import 'package:motion_account/motion_account.dart';
 import 'package:motion_entitlements/motion_entitlements.dart';
@@ -216,6 +217,7 @@ AccountConnection bindMotionAccountRuntime(
   // OST-119 (b): only tests replace the store and the server check.
   @visibleForTesting PurchaseAdapter? purchaseAdapter,
   @visibleForTesting ServerAdapter? purchaseServer,
+  @visibleForTesting NewPurchaseCheck? purchaseCheck,
   // O2-088: closed by default. Only tests pass another value.
   @visibleForTesting
   bool progressSyncAvailable = ostinatoProgressSyncAvailable,
@@ -281,6 +283,11 @@ AccountConnection bindMotionAccountRuntime(
     return closed;
   }
 
+  // OST-119 (b): one purchase listener for the whole app, created on first
+  // use (launch or first membership page) and closed with the binding.
+  MembershipPurchaseHub? purchaseHub;
+  final membershipOpened = ValueNotifier<int>(0);
+
   Widget accountPage(BuildContext hostContext) {
     final pageOwnership = ownership.capturePage();
     // OST-044 (D), H-6 (a) and OST-229: shortcut to the store's own
@@ -316,6 +323,7 @@ AccountConnection bindMotionAccountRuntime(
             hostContext,
             signOut: runtime.account.signOut,
           ).ignore(),
+          onAgeStated: () => unawaited(purchaseHub?.sendKept()),
         ),
         initialPasswordRecovery: runtime.isPasswordRecovery,
         clearLocalData: clearLocalData,
@@ -356,9 +364,6 @@ AccountConnection bindMotionAccountRuntime(
   // offer, so the app opens its own page with the Ostinato plans only. A plan
   // chosen while signed out is carried across sign-in by [resume].
   final resume = MembershipResume();
-  // OST-119 (b): one purchase listener for the whole app, created on first
-  // use (launch or first membership page) and closed with the binding.
-  MembershipPurchaseHub? purchaseHub;
   MembershipPurchaseHub hub() => purchaseHub ??= MembershipPurchaseHub(
     account: runtime.account,
     store:
@@ -370,7 +375,30 @@ AccountConnection bindMotionAccountRuntime(
     server:
         purchaseServer ??
         SupabasePurchaseServerAdapter(runtime.account.supabase),
+    purchaseCheck:
+        purchaseCheck ??
+        SupabaseNewPurchaseCheck(
+          supabase: runtime.account.supabase,
+          appId: runtime.account.app.name,
+        ),
+    onOpened: () => membershipOpened.value++,
+    asksStoreForUnfinished: defaultTargetPlatform == TargetPlatform.android,
   );
+  // O2-059: a purchase that finished while the app was closed, or that waits
+  // for an answer, is looked for at launch, after a sign-in and on every
+  // return to the app.
+  AppLifecycleListener? purchaseReturn;
+  void afterSignIn() => unawaited(purchaseHub?.catchUp(force: true));
+  void startPurchases() {
+    if (disposed || purchaseReturn != null) return;
+    hub().start();
+    purchaseReturn = AppLifecycleListener(
+      onResume: () => unawaited(purchaseHub?.catchUp()),
+    );
+    runtime.userId.addListener(afterSignIn);
+    unawaited(hub().catchUp(force: true));
+  }
+
   Widget membershipPage(BuildContext _) => OstinatoMembershipPage(
     account: runtime.account,
     purchaseHub: hub(),
@@ -406,7 +434,10 @@ AccountConnection bindMotionAccountRuntime(
     disposeBinding: () {
       if (disposed) return;
       disposed = true;
+      runtime.userId.removeListener(afterSignIn);
+      purchaseReturn?.dispose();
       purchaseHub?.dispose();
+      membershipOpened.dispose();
       progressSync?.dispose();
       removal?.dispose();
       ownership.dispose();
@@ -420,8 +451,9 @@ AccountConnection bindMotionAccountRuntime(
     progressSync: progressSync,
     removalReceipts: removal?.receipts,
     startPurchaseListener: ostinatoPaidFeaturesAvailable
-        ? () => hub().start()
+        ? startPurchases
         : null,
+    membershipOpened: ostinatoPaidFeaturesAvailable ? membershipOpened : null,
     // Signed out, the app's membership page comes first (plans and prices,
     // then sign-in on purchase); signed in, Core's gate runs unchanged.
     // A signed-in account whose last server-verified answer is "active" (and

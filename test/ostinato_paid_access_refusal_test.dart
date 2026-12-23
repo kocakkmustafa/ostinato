@@ -161,7 +161,11 @@ void main() {
       await rig.settle();
       expect(rig.account.clears, 1);
       expect(await rig.kept(), isFalse);
-      expect(await rig.hasPaidAccess(), isFalse, reason: 'old path');
+      // O2-059: a refused question is not a "no"; nothing opens.
+      await expectLater(
+        rig.hasPaidAccess(),
+        throwsA(isA<MembershipNotChecked>()),
+      );
     });
   }
 
@@ -204,6 +208,10 @@ void main() {
     expect(await rig.hasPaidAccess(), isTrue);
     await rig.settle();
     expect(rig.account.clears, 0);
-    expect(await rig.hasPaidAccess(), isFalse, reason: 'B inherits nothing');
+    // B inherits nothing, and the refused question is not a "no" (O2-059).
+    await expectLater(
+      rig.hasPaidAccess(),
+      throwsA(isA<MembershipNotChecked>()),
+    );
   });
 }

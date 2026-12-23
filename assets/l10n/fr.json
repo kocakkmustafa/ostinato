@@ -2368,6 +2368,9 @@
 "bc1c7f44deb1a4d1":"Le reçu n’a pas pu être copié. Tu peux faire une capture d’écran à la place.",
 "a01bfc5c62e8a775":"Ton mot de passe n’a pas changé",
 "c7e394c89a3cb029":"Pour ta sécurité, un mot de passe ne peut être changé que peu après la connexion. Déconnecte-toi, demande un nouveau lien de mot de passe sur la page de connexion et ouvre-le tout de suite. Tes données restent sur ce téléphone.",
-"7dde6a58de48c6a1":"Se déconnecter"
+"7dde6a58de48c6a1":"Se déconnecter",
+"47e3f712b1774f49":"Cet achat attend une approbation dans la boutique. Une fois approuvé, ton abonnement s'activera tout seul ; inutile de l'acheter à nouveau.",
+"bf8d6a01b1ec6ef8":"Selon la boutique, cet achat a expiré ou a été remboursé ; il n'active donc pas d'abonnement.",
+"5e747be943c913f0":"Nous avons bien reçu ton achat. Saisis ton mois et ton année de naissance pour le finaliser ; inutile d'acheter à nouveau."
 }
 }

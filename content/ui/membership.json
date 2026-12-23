@@ -40,6 +40,21 @@
       "id": "ageFirstButton",
       "en": "Enter birth month and year",
       "tr": "Doğum ay ve yılını gir"
+    },
+    {
+      "id": "pendingApproval",
+      "en": "This purchase is waiting for approval in the store. Once it is approved, your membership opens by itself; you do not need to buy it again.",
+      "tr": "Bu satın alma mağazada onay bekliyor. Onaylanınca üyeliğin kendiliğinden açılır; yeniden satın alman gerekmez."
+    },
+    {
+      "id": "purchaseEnded",
+      "en": "The store says this purchase has ended or was refunded, so it does not open a membership.",
+      "tr": "Mağazaya göre bu satın almanın süresi doldu ya da ücreti iade edildi; bu yüzden üyelik açmıyor."
+    },
+    {
+      "id": "purchaseNeedsAge",
+      "en": "We received your purchase. Enter your birth month and year to finish it; you do not need to buy it again.",
+      "tr": "Satın alman bize ulaştı. Tamamlamak için doğum ay ve yılını gir; yeniden satın alman gerekmez."
     }
   ]
 }
