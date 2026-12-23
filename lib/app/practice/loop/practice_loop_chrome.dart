@@ -314,10 +314,7 @@ class _PracticePrimaryState extends State<PracticePrimary> {
     ) = widget;
     final phase = c.phase;
     if (phase == PracticePhase.paused) {
-      return PracticePausedCard(
-        onAfterPause: onAfterPause,
-        focusNode: _button,
-      );
+      return PracticePausedCard(onAfterPause: onAfterPause, focusNode: _button);
     }
     if (phase == PracticePhase.starting) {
       return Row(
