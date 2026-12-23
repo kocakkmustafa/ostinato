@@ -37,7 +37,7 @@
       "en": "Part 1: answer 6 questions, matching a sharp or flat name to its fret and its other name. Part 2: play F♯2, B♭2, C♯3, E♭3, G♯3 and D♭4 in first position.",
       "tr": "1. bölüm: 6 soruyu cevapla; diyez ya da bemol adını perdesiyle ve öbür adıyla eşleştir. 2. bölüm: birinci pozisyonda Fa♯2, Si♭2, Do♯3, Mi♭3, Sol♯3 ve Re♭4'ü çal."
     },
-    "sequence": "F♯2 B♭2 C♯3 E♭3 G♯3 D♭4",
+    "sequence": "F♯2 B♭2 C♯3 E♭3 | G♯3 D♭4 hr",
     "pass": { "levelDefault": true, "minCorrect": 5 },
     "drill": {
       "type": "diagram_match",

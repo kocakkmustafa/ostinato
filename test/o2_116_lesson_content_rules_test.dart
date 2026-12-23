@@ -87,8 +87,9 @@ final _pitch = RegExp(r'^[A-G][#b♯♭]?-?\d(?::([whqest.~r]+))?$');
 
 /// A bar that is longer or shorter than the time signature says, in a line
 /// the microphone judges. The parser moves on to the next bar line in silence,
-/// so such a bar would be played with a hole in it. Lines without a time
-/// signature are not counted (see `docs/gates/LESSON-RULES.md`, section 4).
+/// so such a bar would be played with a hole nobody wrote. A line without a
+/// time signature counts as 4/4, as the parser reads it; a pause that is meant
+/// is written as a rest (`E2 qr hr`).
 List<String> _barFaults(V1CourseCatalog catalog) {
   final out = <String>[];
   for (final l in catalog.lessons) {
@@ -97,9 +98,10 @@ List<String> _barFaults(V1CourseCatalog catalog) {
       continue;
     }
     final meter = RegExp(r'^\s*(\d+)/(\d+)\s*:\s*').firstMatch(line);
-    if (meter == null) continue;
-    final perBar = int.parse(meter[1]!) * 4 / int.parse(meter[2]!);
-    final bars = line.substring(meter.end).split('|');
+    final perBar = meter == null
+        ? 4.0
+        : int.parse(meter[1]!) * 4 / int.parse(meter[2]!);
+    final bars = line.substring(meter?.end ?? 0).split('|');
     for (final bar in bars) {
       final tokens = bar.trim().split(RegExp(r'\s+'))
         ..removeWhere((t) => t.isEmpty || RegExp(r'^[×x]\d+$').hasMatch(t));
@@ -186,7 +188,11 @@ void main() {
   });
 
   test('bites: a bar that is too short or too long', () {
-    for (final line in ['4/4: q q q | q q q q', '3/4: q q q | h h']) {
+    for (final line in [
+      '4/4: q q q | q q q q',
+      '3/4: q q q | h h',
+      'E2 F2 G2 F2 E2 | E2 F2 G2 F2 E2',
+    ]) {
       final broken = _broken(
         files['gtr']!,
         'gtr-s1-m02-02',

@@ -45,7 +45,7 @@
       "en": "Play one octave up and back in each key in quarter notes with the click at ♩=60: E minor at fret 12, then G minor at fret 3, then D minor at fret 10. Use the free beat at the end of each key to move your hand.",
       "tr": "Her tonda bir oktav çıkıp in; klikle ♩=60'ta dörtlüklerle çal: önce 12. perdede Mi minör, sonra 3. perdede Sol minör, sonra 10. perdede Re minör. Elini taşımak için her tonun sonundaki boş vuruşu kullan."
     },
-    "sequence": "E3 G3 A3 B3 | D4 E4 D4 B3 | A3 G3 E3 | G2 B♭2 C3 D3 | F3 G3 F3 D3 | C3 B♭2 G2 | D3 F3 G3 A3 | C4 D4 C4 A3 | G3 F3 D3",
+    "sequence": "E3 G3 A3 B3 | D4 E4 D4 B3 | A3 G3 E3 qr | G2 B♭2 C3 D3 | F3 G3 F3 D3 | C3 B♭2 G2 qr | D3 F3 G3 A3 | C4 D4 C4 A3 | G3 F3 D3 qr",
     "tempo": { "open": 60, "target": 60 },
     "pass": { "levelDefault": true }
   },

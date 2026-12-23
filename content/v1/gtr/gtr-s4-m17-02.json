@@ -41,7 +41,7 @@
       "en": "Play the scale up from G2 to G3 and back down to G2 in quarter notes with the click. Start at ♩=60 and move up in steps of 5 to ♩=70.",
       "tr": "Gamı Sol2'den Sol3'e çık ve Sol2'ye in; klikle birlikte dörtlüklerle çal. ♩=60'tan başla, 5'er adımla ♩=70'e çık."
     },
-    "sequence": "G2 A2 B2 C3 | D3 E3 F♯3 G3 | F♯3 E3 D3 C3 | B2 A2 G2",
+    "sequence": "G2 A2 B2 C3 | D3 E3 F♯3 G3 | F♯3 E3 D3 C3 | B2 A2 G2 qr",
     "tempo": { "open": 60, "target": 70 },
     "pass": { "levelDefault": true }
   },

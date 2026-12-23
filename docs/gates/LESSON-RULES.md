@@ -37,6 +37,24 @@ O2-116, conditions P2 and P17 of the 2.0 final check. Read on 2026-12-23 at `cb1
 ## 4. What this page does not say
 
 - Bars and notes are counted only in lines the microphone judges. Lines that are only read (chord charts, exercises written as a sentence, runs of scale degrees) are not counted.
-- The bar rule covers only lines that write their time signature. 77 of the 109 guitar lines the microphone judges write none (73 of them have bar lines); the app reads those as 4/4 and nothing holds their bars. Counted as 4/4, 25 lessons have a bar that is longer or shorter: `gtr-s1-m02-02` has five beats in a bar, so it is played with a hole of three. Whether the pause between two groups is meant has to be decided lesson by lesson; that is open.
+- The bar rule counts a line without a time signature as 4/4, as the app reads it (section 5). It knows whether a bar is full, not whether the music is good: nobody has listened to the lines.
 - Piano and voice are closed in this version; only their reader rules (section 1) and the voice rights list are held here.
 - No music teacher or other outside person looked at the lessons.
+
+## 5. Bars that were not full (2026-12-24)
+
+77 of the 109 guitar lines the microphone judges write no time signature. In 25 lessons a bar then had more or fewer than four beats, and the app filled the rest with silence that nobody had written. That silence is now written down. **Every attack stays on the beat where it was** and each line keeps its length (compared with the app's own parser for all 25), so what is judged does not change. Only where a held note is written does the example sound ring longer.
+
+| Lessons | What is written now | Reason in the lesson's own text |
+|---|---|---|
+| `gtr-s1-m01-07`, `gtr-s2-m09-01` | bar lines only | no click, "take your time"; the notes already filled whole bars |
+| `gtr-s1-m02-02`, `gtr-s1-m02-03` | four notes, then the fifth and a rest of three beats | "five-note line twice": the second time starts on the first beat of a bar |
+| `gtr-s2-m09-04`, `m09-05`, `m09-11`, `gtr-s3-m11-01`, `gtr-s4-m17-02`, `m17-03`, `m17-08` | the last note as a quarter, then a rest | "in quarter notes" |
+| `gtr-s3-m11-09` | a rest of one beat after each key | "use the free beat at the end of each key to move your hand" |
+| `gtr-s2-m09-03`, `m09-10` | a rest of two beats after each pair | no click; pairs; in `m09-10` the difference is read "after each pair" |
+| `gtr-s2-m09-06`, `gtr-s3-m11-06`, `m14-01`, `gtr-s4-m17-01`, `m19a-01`, `m19a-09`, `m19b-01` | a rest after each group | no click; the groups are named in the task |
+| `gtr-s2-m09-12`, `gtr-s4-m17-09` | the last note of a short bar held to its end | "I let the long notes ring their full length" |
+| `gtr-s3-m11-07` | the last note of each lick held to the end of the bar | "I let the last note of each lick ring" |
+| `gtr-s4-m17-05` | the last 1 held for two beats | "hold each final 1 for two beats" |
+
+**Trap:** in a guitar line `E5 hr` is a chord name before a rhythm, not the note E5. Write `E5:q hr`.
