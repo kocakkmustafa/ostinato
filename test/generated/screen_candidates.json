@@ -13,6 +13,7 @@
     "LibraryScreen",
     "LiveScreenRoute",
     "MicrophoneHealthScreen",
+    "MidiKeyboardScreen",
     "MirrorHoldScreen",
     "OnboardingScreen",
     "OstinatoMembershipPage",

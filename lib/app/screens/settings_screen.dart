@@ -22,6 +22,9 @@ import '../crash_report/crash_report_restriction.dart';
 import '../crash_report/crash_report_setting_card.dart';
 import '../crash_report/stored_crash_report_consent.dart';
 import '../ostinato_release_policy.dart';
+import '../midi/midi_keyboard_copy.dart';
+import '../midi/midi_keyboard_host.dart';
+import '../midi/midi_keyboard_screen.dart';
 import '../practice/display/practice_display_copy.dart';
 import '../practice/display/practice_display_preferences.dart';
 import '../practice/own_recording/own_recording_copy.dart';
@@ -155,6 +158,27 @@ class SettingsScreen extends StatelessWidget {
                 label: Text(uiText(context, MicHealthCopy.title)),
               ),
               const SizedBox(height: OstinatoSpace.mdPlus),
+              // O2-162: only while ostinatoMidiKeyboardAvailable is true.
+              if (MidiKeyboardHost.maybeOf(context)
+                  case final keyboard?) ...<Widget>[
+                OutlinedButton.icon(
+                  key: const Key('settings-midi-keyboard'),
+                  onPressed: () {
+                    final bluetooth = MidiKeyboardHost.bluetoothOf(context);
+                    Navigator.of(context).push<void>(
+                      MaterialPageRoute<void>(
+                        builder: (_) => MidiKeyboardScreen(
+                          keyboard: keyboard,
+                          bluetooth: bluetooth,
+                        ),
+                      ),
+                    );
+                  },
+                  icon: const Icon(Icons.piano),
+                  label: Text(uiText(context, MidiKeyboardCopy.title)),
+                ),
+                const SizedBox(height: OstinatoSpace.mdPlus),
+              ],
               const SettingsHelpRow(),
               if (AccountScope.maybeOf(context)?.connection
                   case final AccountConnection account) ...<Widget>[

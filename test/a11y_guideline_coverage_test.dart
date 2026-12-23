@@ -128,6 +128,11 @@ const Map<String, (String, String)> _covered = <String, (String, String)>{
     'a11y_guideline_mic_health_test.dart',
     'MicrophoneHealthScreen(',
   ),
+  // O2-162: müzik klavyesi (bayrak kapalı; bütün durumlar, açık + koyu).
+  'MidiKeyboardScreen': (
+    'a11y_guideline_midi_keyboard_test.dart',
+    'MidiScreenRig(',
+  ),
 };
 
 /// Gerekçeli muaf: kılavuz testi YOK; gerekçe, neyin eksik olduğunu söyler.

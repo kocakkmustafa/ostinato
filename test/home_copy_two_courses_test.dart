@@ -235,6 +235,9 @@ void main() {
     // voice or piano course, with the reason it may stay. A new hit fails the
     // test; a listed hit that disappears fails it too (remove it here).
     const known = <String, String>{
+      'midi-keyboard.json#intro':
+          'O2-162: the piano is the connected instrument, not the course; the '
+          'page is closed behind ostinatoMidiKeyboardAvailable',
       'v1-course.json#reasonPiano':
           'reason text of the closed piano course, unreachable while it is closed',
       'retention.json#voiceRest':

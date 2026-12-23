@@ -69,6 +69,15 @@
    "yükleniyor": "lib/app/practice/setup/mic_health_screen.dart «_loaded = true» okuma bitene dek gövde yok",
    "çevrimdışı": "YOK — salt yerel ekran: ağ çağrısı yok (çevrimdışı iken davranış değişmez)"
   },
+  "MidiKeyboardScreen": {
+   "dosya": "lib/app/midi/midi_keyboard_screen.dart",
+   "tür": "menü",
+   "yol": "StageHome > Settings > Music keyboard",
+   "boş": "lib/app/midi/midi_keyboard_screen.dart «midi-none-connected» bağlı klavye yok satırı + diğer yollar",
+   "hata": "lib/app/midi/midi_keyboard_screen.dart «BluetoothPairingStep.notConnected => MidiKeyboardCopy.notConnected» her Bluetooth sonucu ve ölçüm sonucu kendi satırıyla; okunamayan değer bilinmiyor sayılır",
+   "yükleniyor": "lib/app/midi/midi_keyboard_screen.dart «BluetoothPairingStep.connecting => MidiKeyboardCopy.connecting» bağlanırken; sayfanın kendisi senkron çizilir",
+   "çevrimdışı": "YOK — salt yerel ekran: ağ çağrısı yok (çevrimdışı iken davranış değişmez)"
+  },
   "TunerScreen": {
    "dosya": "lib/app/tuner/tuner_screen.dart",
    "tür": "menü",

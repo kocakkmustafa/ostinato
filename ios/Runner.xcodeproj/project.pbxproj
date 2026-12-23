@@ -10,7 +10,9 @@
 		B390E72B134998714A87B901 /* AudioCaptureStreamer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6D7A17EF9A2D9C1AB2926688 /* AudioCaptureStreamer.swift */; };
 		C02F8A761B264E53980A0101 /* PracticeAudioArbiter.swift in Sources */ = {isa = PBXBuildFile; fileRef = C02F8A761B264E53980A0102 /* PracticeAudioArbiter.swift */; };
 		0216100000000000000000A1 /* MidiInput.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0216100000000000000000A2 /* MidiInput.swift */; };
+		0216200000000000000000A1 /* MidiBluetooth.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0216200000000000000000A2 /* MidiBluetooth.swift */; };
 		0216100000000000000000B1 /* MidiInputTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0216100000000000000000B2 /* MidiInputTests.swift */; };
+		0216200000000000000000B1 /* MidiBluetoothTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0216200000000000000000B2 /* MidiBluetoothTests.swift */; };
 		A14101010000000000000001 /* OstinatoVideoPermitBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = A14101010000000000000002 /* OstinatoVideoPermitBridge.swift */; };
 		9A1000000000000000000005 /* Fixtures in Resources */ = {isa = PBXBuildFile; fileRef = 9A1000000000000000000006 /* Fixtures */; };
 		1498D2341E8E89220040F4C2 /* GeneratedPluginRegistrant.m in Sources */ = {isa = PBXBuildFile; fileRef = 1498D2331E8E89220040F4C2 /* GeneratedPluginRegistrant.m */; };
@@ -65,7 +67,9 @@
 		6D7A17EF9A2D9C1AB2926688 /* AudioCaptureStreamer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioCaptureStreamer.swift; sourceTree = "<group>"; };
 		C02F8A761B264E53980A0102 /* PracticeAudioArbiter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PracticeAudioArbiter.swift; sourceTree = "<group>"; };
 		0216100000000000000000A2 /* MidiInput.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MidiInput.swift; sourceTree = "<group>"; };
+		0216200000000000000000A2 /* MidiBluetooth.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MidiBluetooth.swift; sourceTree = "<group>"; };
 		0216100000000000000000B2 /* MidiInputTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MidiInputTests.swift; sourceTree = "<group>"; };
+		0216200000000000000000B2 /* MidiBluetoothTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MidiBluetoothTests.swift; sourceTree = "<group>"; };
 		A14101010000000000000002 /* OstinatoVideoPermitBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OstinatoVideoPermitBridge.swift; sourceTree = "<group>"; };
 		9A1000000000000000000006 /* Fixtures */ = {isa = PBXFileReference; lastKnownFileType = folder; path = Fixtures; sourceTree = "<group>"; };
 		7884E8672EC3CC0400C636F2 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
@@ -124,6 +128,7 @@
 			children = (
 				331C807B294A618700263BE5 /* RunnerTests.swift */,
 				0216100000000000000000B2 /* MidiInputTests.swift */,
+				0216200000000000000000B2 /* MidiBluetoothTests.swift */,
 				9A1000000000000000000006 /* Fixtures */,
 			);
 			path = RunnerTests;
@@ -191,6 +196,7 @@
 				6D7A17EF9A2D9C1AB2926688 /* AudioCaptureStreamer.swift */,
 				C02F8A761B264E53980A0102 /* PracticeAudioArbiter.swift */,
 				0216100000000000000000A2 /* MidiInput.swift */,
+				0216200000000000000000A2 /* MidiBluetooth.swift */,
 				A14101010000000000000002 /* OstinatoVideoPermitBridge.swift */,
 				7884E8672EC3CC0400C636F2 /* SceneDelegate.swift */,
 				74858FAD1ED2DC5600515810 /* Runner-Bridging-Header.h */,
@@ -429,6 +435,7 @@
 			files = (
 				331C808B294A63AB00263BE5 /* RunnerTests.swift in Sources */,
 				0216100000000000000000B1 /* MidiInputTests.swift in Sources */,
+				0216200000000000000000B1 /* MidiBluetoothTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -439,6 +446,7 @@
 				B390E72B134998714A87B901 /* AudioCaptureStreamer.swift in Sources */,
 				C02F8A761B264E53980A0101 /* PracticeAudioArbiter.swift in Sources */,
 				0216100000000000000000A1 /* MidiInput.swift in Sources */,
+				0216200000000000000000A1 /* MidiBluetooth.swift in Sources */,
 				A14101010000000000000001 /* OstinatoVideoPermitBridge.swift in Sources */,
 				74858FAF1ED2DC5600515810 /* AppDelegate.swift in Sources */,
 				1498D2341E8E89220040F4C2 /* GeneratedPluginRegistrant.m in Sources */,

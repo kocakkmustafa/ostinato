@@ -15,6 +15,7 @@ Tanım: **menü derinliği** = kök yüzeyden ayar/gezinme menüsüyle ulaşıla
 | FirstThreeMinutesScreen | kök | 0 | - | FirstThreeMinutes |
 | SettingsScreen | menü | 1 | - | StageHome > Settings |
 | MicrophoneHealthScreen | menü | 2 | - | StageHome > Settings > Mic health |
+| MidiKeyboardScreen | menü | 2 | - | StageHome > Settings > Music keyboard |
 | TunerScreen | menü | 1 | - | StageHome > Tuner |
 | InstrumentScreenRoute | menü | 1 | - | StageHome > Instrument |
 | CourseScreenRoute | menü | 2 | - | StageHome > Instrument > Course |
