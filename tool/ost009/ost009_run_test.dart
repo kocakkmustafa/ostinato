@@ -143,6 +143,7 @@ void main() {
     final obs = GuitarObservationConfig.fromJson(
       jsonDecode(File(obsPath).readAsStringSync()) as Map<String, dynamic>,
     );
+    final engine = engineIdentity();
     final out = runEvaluation(
       manifest,
       loadAudio: load,
@@ -150,10 +151,24 @@ void main() {
       maxNotesPerRecording: maxNotes,
     );
     // O2-068: sayı, onu üreten motora aittir (engine_identity.dart).
+    if (engineIdentity() != engine) {
+      throw StateError('motor dosyası koşu sürerken değişti; yeniden ölç');
+    }
+    final phones = _env('OST009_PHONES', or: '');
+    final sessions = _env('OST009_SESSIONS', or: '');
     final result = {
       ...aggregate(out, label: label),
       'ad': _env('OST009_RUN', or: outDir.split('/').last),
-      'motor': engineIdentity(),
+      'motor': engine,
+      // Yalnız gerçek telefon kaydında: "C1=old iPhone;C2=mid-range Android"
+      // (ön kayıt §2, §7.2 sınıfı) ve oturum sayısı (plan §4). Bunlar yoksa
+      // karar C1/C2/C3 hücresini kabul etmez.
+      if (phones.isNotEmpty)
+        'telefon': {
+          for (final p in phones.split(';'))
+            p.split('=').first.trim(): p.split('=').last.trim(),
+        },
+      if (sessions.isNotEmpty) 'oturum': int.parse(sessions),
     };
     File(
       '$outDir/sonuc.json',

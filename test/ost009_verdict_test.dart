@@ -43,6 +43,7 @@ Json _cell(
   'ortam': room,
   'kaynak': 'recorded',
   'lisans': ['own'],
+  'yinelenen': 0,
   'kapsam': {
     'nota': {
       'manifest': notes + skipped,
@@ -118,6 +119,7 @@ Json _run(List<Json> cells, {String engine = _engine}) => {
   'schema': kRunSchema,
   'ad': 'hand-made',
   'motor': engine,
+  'telefon': {'C1': 'old iPhone', 'C2': 'mid-range Android', 'C3': 'other'},
   'hucreler': cells,
 };
 
@@ -250,6 +252,84 @@ void main() {
       expect(() => _verdict([_cell('C9', 'GTR', 'O2')]), throwsStateError);
     });
 
+    test('a phone cell needs a phone, a whole run and single notes', () {
+      Json cell([Json more = const {}]) => {
+        ..._cell('C1', 'GTR', 'O2'),
+        ...more,
+      };
+      Json coverage(String key) {
+        final c = cell()['kapsam']! as Map;
+        return {
+          'kapsam': {
+            ...c,
+            'nota': {...c['nota'] as Map, key: 1},
+          },
+        };
+      }
+
+      expect(_decision(_verdict([cell()])), 'notMeasured');
+      expect(
+        () => buildVerdict([
+          _run([cell()])..remove('telefon'),
+        ], engine: _engine),
+        throwsStateError,
+        reason: 'a public sound under the name C1',
+      );
+      for (final (more, why) in [
+        (coverage('hatali'), 'failed events'),
+        (coverage('secilmedi'), 'only a part was measured'),
+        ({'yinelenen': 1}, 'the same note twice'),
+        ({'kapsam': null}, 'no denominators'),
+      ]) {
+        expect(() => _verdict([cell(more)]), throwsStateError, reason: why);
+      }
+    });
+
+    test('a count changed by hand no longer fits its limits', () {
+      final cell = _cell('C1', 'GTR', 'O2', wrongAccepts: 3);
+      final notes = cell['nota_pratik']! as Map<String, Object?>;
+      notes['yanlis_kabul_birlesik'] = {
+        ...notes['yanlis_kabul_birlesik']! as Map<String, Object?>,
+        'basari': 0,
+      };
+      expect(() => _verdict([cell]), throwsFormatException);
+    });
+
+    test('the same run twice, or a run named after a person, is refused', () {
+      final run = _run([_cell('Studio-mic', 'GTR', 'studio')]);
+      expect(
+        () => buildVerdict([
+          run,
+          {...run, 'ad': 'again'},
+        ], engine: _engine),
+        throwsStateError,
+      );
+      expect(
+        () => buildVerdict([
+          {...run, 'ad': 'Test Person'},
+        ], engine: _engine),
+        throwsFormatException,
+      );
+    });
+
+    test('the page names the phone and claims no session count', () {
+      final page = renderVerdict(_verdict([_cell('C1', 'GTR', 'O2')]));
+      expect(page, contains('old iPhone; sessions: not stated'));
+      expect(page, contains('| C1·GTR·O2 | ANA-1 | enoughData |'));
+      expect(page, isNot(contains('supported')));
+    });
+
+    test('a class of the tuner is counted in its own blocks', () {
+      final c = _phone(
+        _verdict([
+          _cell('C1', 'GTR', 'O1', notes: 32, correct: 28, tuning: 54),
+        ]),
+        'C1·GTR·O1',
+      );
+      expect((_row(c, 'A4a')['blocks'], _row(c, 'A1')['blocks']), (6, 18));
+      expect(_row(c, 'N1'), isNot(contains('proposal')));
+    });
+
     test('noise: only abstaining honestly is looked at', () {
       final v = _verdict([
         _cell(
@@ -263,7 +343,22 @@ void main() {
         ),
       ]);
       final c = _phone(v, 'C1·GTR·O3');
-      expect(c['support'], 'abstentionOnly');
+      expect(c['support'], 'wrongVerdictsInNoise');
+      Json quiet(int different) => _phone(
+        _verdict([
+          _cell(
+            'C1',
+            'GTR',
+            'O3',
+            notes: 32,
+            correct: 10,
+            different: different,
+            tuning: 54,
+          ),
+        ]),
+        'C1·GTR·O3',
+      );
+      expect(quiet(1)['support'], 'abstentionOnly');
       expect(_row(c, 'N1'), isNot(contains('proposal')));
       expect(_row(c, 'A1'), isNot(contains('rule')));
       // 2 of 32 = 6.25 % is over the proposed 5 %, 1 of 54 is not.
@@ -425,6 +520,35 @@ void main() {
       }
       expect(files.where((f) => f.contains('/fixture/')), isEmpty);
       expect(files.toSet(), hasLength(files.length));
+    });
+
+    test('no file on the way to an answer is left out', () {
+      final app = RegExp(
+        r'''^(?:import|export)\s+'([^']+)'[^;]*;''',
+        multiLine: true,
+      );
+      final seen = <String>{};
+      void walk(String path) {
+        if (!seen.add(path) || kNoAnswerFiles.contains(path)) return;
+        for (final m in app.allMatches(File(path).readAsStringSync())) {
+          final to = m.group(1)!;
+          if (to.startsWith('package:ostinato/')) {
+            walk('lib/${to.substring('package:ostinato/'.length)}');
+          } else if (to.startsWith('package:ostinato_audio/')) {
+            walk('$kEnginePackage/${to.split('/').skip(1).join('/')}');
+          } else if (!to.contains(':')) {
+            walk(File(path).parent.uri.resolve(to).toFilePath());
+          }
+        }
+      }
+
+      walk('tool/ost009/engine.dart');
+      walk('tool/ost009/evaluate.dart');
+      final counted = engineFiles().toSet();
+      expect(
+        seen.where((f) => !counted.contains(f) && !f.contains('/fixture/')),
+        unorderedEquals(kNoAnswerFiles),
+      );
     });
 
     test('the verdict speaks for the engine of this source tree', () {

@@ -249,6 +249,23 @@ Map<String, Object?> _onsetBlock(List<OnsetCounts> perRec) {
 
 const _notSampled = 'secilmedi';
 
+/// O2-068: aynı dosyanın (SHA-256) aynı anındaki aynı hedef iki kez girilmişse
+/// tek notadır; fazlası sayılır, kararda reddedilir (`verdict.dart`).
+int _repeated(Iterable<ManifestRecording> recs) {
+  final seen = <(String, EventType, double, int?)>{};
+  var repeated = 0;
+  for (final r in recs) {
+    for (final e in r.events) {
+      final at = e.refOnsetMs;
+      if (at == null || e.type == EventType.rhythm) continue;
+      if (!seen.add((r.sha256.toLowerCase(), e.type, at, e.targetMidi))) {
+        repeated++;
+      }
+    }
+  }
+  return repeated;
+}
+
 /// O2-068: hücrenin TAM paydası. Manifestteki her olay tam bir satırdadır:
 /// ölçülen + atlanan + hatalı + seçilmeyen (kayıt başına nota sınırı) = manifest.
 Map<String, Object?> _coverage(
@@ -392,6 +409,9 @@ Map<String, Object?> aggregate(EvalOutput out, {required String label}) {
       'kapsam': _coverage(
         out.recordings.values.where((r) => keyOf(r.id) == k),
         out,
+      ),
+      'yinelenen': _repeated(
+        out.recordings.values.where((r) => keyOf(r.id) == k),
       ),
       if (not.isNotEmpty) 'baslangic': _startLosses(not, out),
       // Akort (harici cihaz referanslı) ve R tonu (bilinen frekans) AYRI satır.

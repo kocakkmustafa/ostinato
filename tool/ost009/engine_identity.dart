@@ -23,6 +23,30 @@ const List<String> kEngineFiles = [
   'lib/app/tuner/tunings.dart',
 ];
 
+/// How this tool feeds the engine and counts its answers: another way of
+/// measuring gives other numbers, so the recordings are measured again.
+const List<String> kMeasuringFiles = [
+  'tool/ost009/aggregate.dart',
+  'tool/ost009/engine.dart',
+  'tool/ost009/evaluate.dart',
+  'tool/ost009/metrics.dart',
+];
+
+/// Imported by the files above without a say in any answer. A new import has
+/// to be put into one of the lists (`test/ost009_verdict_test.dart`).
+const List<String> kNoAnswerFiles = [
+  // The microphone itself: a measured sound comes from a file.
+  'lib/app/audio/audio_input_controller.dart',
+  // Where the app finds its settings file; the file itself is counted.
+  'lib/app/inference_manifest.dart',
+  // Chooses words after the answer; the judge only takes the reason's name.
+  'lib/app/practice/loop/hearing_hint.dart',
+  'lib/app/tuner/tuner_copy.dart',
+  'lib/app/ui_copy.dart',
+  // Reads the list of recordings.
+  'tool/ost009/manifest.dart',
+];
+
 /// The analysis package; its made-up test sounds do not answer anything.
 const String kEnginePackage = 'packages/ostinato_audio/lib';
 const String _fixtures = '$kEnginePackage/src/fixture/';
@@ -36,15 +60,17 @@ List<String> engineFiles({String root = '.'}) {
       if (f is File && f.path.endsWith('.dart'))
         f.path.substring(root.length + 1).replaceAll(r'\', '/'),
   ].where((p) => !p.startsWith(_fixtures));
-  return [...kEngineFiles, ...package]..sort();
+  return [...kEngineFiles, ...kMeasuringFiles, ...package]..sort();
 }
 
 /// Name and content of every file count: a renamed, added, removed or changed
-/// file is another engine.
+/// file is another engine. The kind of line ending does not.
 String engineIdentity({String root = '.'}) {
   final lines = StringBuffer();
   for (final path in engineFiles(root: root)) {
-    lines.writeln('${sha256OfFile('$root/$path')}  $path');
+    final text = File('$root/$path').readAsStringSync();
+    final sha = sha256Hex(utf8.encode(text.replaceAll('\r\n', '\n')));
+    lines.writeln('$sha  $path');
   }
   return sha256Hex(utf8.encode(lines.toString()));
 }

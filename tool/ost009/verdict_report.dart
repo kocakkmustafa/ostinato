@@ -39,14 +39,17 @@ const _percentRates = {'ON1'};
 
 void _criteria(StringBuffer b, List<Object?> rows) {
   b
-    ..writeln('| | What | Events | Value [95 %] | Rule | Proposal | State |')
-    ..writeln('|---|---|---|---|---|---|---|');
+    ..writeln(
+      '| | What | Events | Blocks | Value [95 %] | Rule | Proposal | State |',
+    )
+    ..writeln('|---|---|---|---|---|---|---|---|');
   for (final o in rows) {
     final r = o! as Map<String, Object?>;
     final c = kCriteria.firstWhere((c) => c.id == r['id']);
     final percent = !const {'A1', 'A3', 'ON2'}.contains(c.id);
     b.writeln(
-      '| ${c.id} | ${c.title} | ${_count(r)} | ${_value(r)} '
+      '| ${c.id} | ${c.title} | ${_count(r)} '
+      '| ${r['blocks'] ?? 'not measured'} | ${_value(r)} '
       '| ${_limit(r['rule'], c.atLeast, percent)} '
       '| ${_limit(r['proposal'], c.atLeast, percent && !_percentRates.contains(c.id))} '
       '| ${r['state']} |',
@@ -115,9 +118,25 @@ String renderVerdict(Json verdict) {
     ..writeln()
     ..writeln(
       'Phones C1 iPhone, C2 Android, C3 second Android. GTR steel string, NYL '
-      'nylon. O1 quiet room, O2 ordinary home, O3 noise. "notMeasured": no '
-      'real phone has shown it, so nothing is promised.',
+      'nylon. O1 quiet room, O2 ordinary home, O3 noise. A line speaks for the '
+      'one phone that was recorded, not for its whole class.',
     )
+    ..writeln()
+    ..writeln(
+      '- notMeasured: no real phone has shown it, so nothing is promised.',
+    )
+    ..writeln('- insufficient: recorded, but too few events for any statement.')
+    ..writeln(
+      '- enoughData: enough events and no frozen rule broken. This is not a '
+      'mark for quality; the values stand below. Outside the main cells '
+      'wrong accepts have no rule.',
+    )
+    ..writeln('- ruleNotMet: a frozen rule is broken.')
+    ..writeln(
+      '- abstentionOnly: noise; it mostly keeps silent instead of judging '
+      'wrongly. Not a promise that it hears.',
+    )
+    ..writeln('- wrongVerdictsInNoise: noise; it judged wrongly too often.')
     ..writeln()
     ..writeln('| Cell | Main cell | Support | Notes | Tuning events |')
     ..writeln('|---|---|---|---|---|');
@@ -134,6 +153,12 @@ String renderVerdict(Json verdict) {
     );
   }
   b
+    ..writeln()
+    ..writeln(
+      '"notDelivered" further down is what was planned and is not in the run: '
+      'never recorded, or left out for a reason of plan section 10. A run does '
+      'not carry that reason; it belongs into the report of the phone day.',
+    )
     ..writeln()
     ..writeln('### Sounds without a guitar (nothing may be called correct)')
     ..writeln()
@@ -161,7 +186,8 @@ String renderVerdict(Json verdict) {
   if (limits.isEmpty) b.writeln('None: no phone cell has enough events.');
   for (final l in limits) {
     b.writeln(
-      '- ${l['id']}: ${l['direction'] == 'atLeast' ? 'at least' : 'at most'} '
+      '- ${l['id']} (${kCriteria.firstWhere((c) => c.id == l['id']).title}): '
+      '${l['direction'] == 'atLeast' ? 'at least' : 'at most'} '
       '${l['limit']} (from ${l['fromCell']}, limit ${l['confidenceLimit']})',
     );
   }
@@ -177,7 +203,14 @@ String renderVerdict(Json verdict) {
   }
   for (final c in measured) {
     b
-      ..writeln('### ${c['cell']} (${c['sessions']})')
+      ..writeln('### ${c['cell']}')
+      ..writeln()
+      ..writeln(
+        '${c['phone']}; sessions: ${c['sessions'] ?? 'not stated'}; sound: '
+        '${c['source']}. Wrong accepts at ${c['pitchesWithWrongAccept'] ?? 0} '
+        'of ${c['pitches'] ?? 0} pitches (by pitch; the run does not carry the '
+        'position on the neck).',
+      )
       ..writeln();
     _criteria(b, c['criteria']! as List);
     _denominators(b, c['denominators']! as Map<String, Object?>);
@@ -185,7 +218,14 @@ String renderVerdict(Json verdict) {
     b.writeln();
   }
   b
-    ..writeln('## Information: not a phone, never a basis for acceptance')
+    ..writeln('## Information: never a basis for acceptance')
+    ..writeln()
+    ..writeln(
+      'Public and made-up sounds, and phones that were measured with another '
+      'engine. None of it says how this release hears on a phone. It is '
+      'measured with the windows of `evaluate.dart`; what the running app adds '
+      '(its session, the sound settings of the phone) only a phone can show.',
+    )
     ..writeln();
   for (final i in (verdict['information']! as List).cast<Json>()) {
     b

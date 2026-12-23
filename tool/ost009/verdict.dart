@@ -9,6 +9,8 @@
 //  - too few events give "insufficient", no events give "notMeasured", never 0;
 //  - a run of another engine does not speak for this release;
 //  - public and synthetic sounds are information and carry no judgement.
+import 'dart:convert';
+
 import 'listening_evidence.dart';
 import 'metrics.dart';
 
@@ -309,11 +311,26 @@ _Value? _read(Json cell, Criterion c) {
   }
   final o = _at(cell, c._path);
   if (o is! Map || o['n'] == 0) return null;
+  if (o['basari'] case final int hits) {
+    // The limits belong to the counts; a changed count alone is no result.
+    final own = wilson95(hits, o['n'] as int).toJson();
+    if (own['ga_alt'] != o['ga_alt'] || own['ga_ust'] != o['ga_ust']) {
+      throw FormatException('${c.id}: the limits do not fit the counts');
+    }
+  }
   final block = cell[c._path.first]! as Map;
+  // A class of the tuner has its own number of blocks.
+  final parent = _at(cell, c._path.sublist(0, c._path.length - 1)) as Map;
   return (
     events: o['basari'] as int?,
     n: o['n'] as int,
-    blocks: (o['kume'] ?? block['kume'] ?? block['kayit']) as int?,
+    blocks:
+        (o['kume'] ??
+                parent['${c._path.last}_kume'] ??
+                parent['kume'] ??
+                block['kume'] ??
+                block['kayit'])
+            as int?,
     value: _double(o['oran'] ?? o['deger']),
     lo: _double(o['ga_alt']),
     hi: _double(o['ga_ust']),
@@ -384,7 +401,11 @@ Json _criterionRow(
     'lower95': v?.lo,
     'upper95': v?.hi,
     if (hasRule) 'rule': _limitJson(c.rule!, rule!),
-    if (judge && c.proposal != null)
+    // Pre-registration section 5 proposes for the main cells; noise has a
+    // table of its own.
+    if (judge &&
+        c.proposal != null &&
+        (mainCell != null || c._rooms == _Rooms.noise))
       'proposal': _limitJson(c.proposal!, limitState(c.proposal!)),
   };
 }
@@ -410,7 +431,16 @@ Json _denominators(Json? cell, Map<String, int>? planned) {
     };
   }
 
-  return {'notes': row('nota', 'notes'), 'tuning': row('akort', 'tuning')};
+  final onset = coverage['onset_kayit'] as Map?;
+  return {
+    'notes': row('nota', 'notes'),
+    'tuning': row('akort', 'tuning'),
+    if (onset != null)
+      'onsetRecordings': {
+        'measured': onset['olculen'],
+        'withoutResult': (onset['manifest'] as int) - (onset['olculen'] as int),
+      },
+  };
 }
 
 Json _startLosses(Json? cell) {
@@ -451,8 +481,19 @@ String _cellId(Object? d, Object? i, Object? r) => '$d·$i·$r';
 
 String _support(String room, List<Json> rows, Json? cell) {
   if (cell == null) return 'notMeasured';
-  if (room == 'O3') return 'abstentionOnly';
   final byId = {for (final r in rows) r['id']! as String: r};
+  if (room == 'O3') {
+    final states = [
+      for (final id in const ['O3-N', 'O3-A'])
+        (byId[id]!['proposal']! as Map)['state'],
+    ];
+    if (states.every((s) => s == CriterionState.met.name)) {
+      return 'abstentionOnly';
+    }
+    return states.contains(CriterionState.notMet.name)
+        ? 'wrongVerdictsInNoise'
+        : 'insufficient';
+  }
   final rules = [
     for (final r in rows)
       if (r['rule'] case final Map rule) rule['state'],
@@ -462,7 +503,7 @@ String _support(String room, List<Json> rows, Json? cell) {
       byId[id]!['state'] != CriterionState.notMeasured.name &&
       byId[id]!['state'] != CriterionState.insufficient.name;
   return const ['N1', 'N2', 'N3', 'N4', 'A1'].every(enough)
-      ? 'supported'
+      ? 'enoughData'
       : 'insufficient';
 }
 
@@ -520,6 +561,10 @@ ListeningEvidence evidenceOf(List<Json> runs, {required String engine}) {
   return ListeningEvidence(ana1: of('C1'), ana2: of('C2'));
 }
 
+/// Which phone it was (pre-registration section 2), or null.
+String? _phoneClass(Json run, String device) =>
+    (run['telefon'] as Map?)?[device] as String?;
+
 List<Json> _cellsOf(Json run) => (run['hucreler']! as List).cast<Json>();
 
 Map<String, Json> _phoneCells(List<Json> runs, String engine) {
@@ -530,8 +575,24 @@ Map<String, Json> _phoneCells(List<Json> runs, String engine) {
     }
     if (run['motor'] != engine) continue;
     for (final cell in _cellsOf(run)) {
-      if (!_isPhone(cell['cihaz']! as String)) continue;
-      final id = _cellId(cell['cihaz'], cell['enstruman'], cell['ortam']);
+      final device = cell['cihaz']! as String;
+      if (!_isPhone(device)) continue;
+      final id = _cellId(device, cell['enstruman'], cell['ortam']);
+      // The name of a cell alone does not make its sounds a phone's.
+      if (_phoneClass(run, device) == null) {
+        throw StateError('$id: the run does not say which phone $device is');
+      }
+      final coverage = cell['kapsam'];
+      if (coverage is! Map) throw StateError('$id: no denominators');
+      for (final MapEntry(:key, :value) in coverage.entries) {
+        final c = value as Map;
+        if ((c['hatali'] ?? 0) != 0 || (c['secilmedi'] ?? 0) != 0) {
+          throw StateError('$id: the run is not complete ($key)');
+        }
+      }
+      if (cell['yinelenen'] != 0) {
+        throw StateError('$id: the same note of the same file twice');
+      }
       if (out.containsKey(id)) {
         throw StateError('$id twice: cells are never pooled');
       }
@@ -544,7 +605,18 @@ Map<String, Json> _phoneCells(List<Json> runs, String engine) {
 /// [runs]: decoded results, each with its `motor` (engine identity) and `ad`
 /// (name). [engine]: the identity of the release's own files.
 Json buildVerdict(List<Json> runs, {required String engine}) {
+  final contents = <String>{};
+  for (final run in runs) {
+    // The name is printed: a folder may carry a person's name, a run may not.
+    if (!RegExp(r'^[a-z]+(-[a-z0-9]+)*$').hasMatch('${run['ad']}')) {
+      throw FormatException('run name "${run['ad']}": a-z, 0-9 and "-" only');
+    }
+    if (!contents.add('${run['motor']} ${jsonEncode(run['hucreler'])}')) {
+      throw StateError('${run['ad']}: the same run twice');
+    }
+  }
   final phones = _phoneCells(runs, engine);
+  Json runOf(Json cell) => runs.firstWhere((r) => _cellsOf(r).contains(cell));
   final known = <String>{};
   final cells = <Json>[];
   final accuracy = <String, List<Json>>{};
@@ -574,7 +646,11 @@ Json buildVerdict(List<Json> runs, {required String engine}) {
           'cell': id,
           'mainCell': ?main,
           'support': _support(room, rows, cell),
-          'sessions': cell == null ? null : (cell['oturum'] ?? 'one session'),
+          if (cell != null) ...{
+            'phone': _phoneClass(runOf(cell), device),
+            'sessions': runOf(cell)['oturum'],
+            'source': cell['kaynak'],
+          },
           'denominators': _denominators(cell, planned),
           'criteria': rows,
           'startLosses': _startLosses(cell),
@@ -599,6 +675,9 @@ Json buildVerdict(List<Json> runs, {required String engine}) {
       negative.add({
         'cell': id,
         'planned': kNegativeEvents,
+        'denominators': _denominators(cell, const {
+          'notes': kNegativeEvents,
+        })['notes'],
         'n': n == 0 ? null : n,
         'calledCorrect': n == 0 ? null : r!['basari'],
         'upper95': n == 0 ? null : r!['ga_ust'],
