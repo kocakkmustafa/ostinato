@@ -129,9 +129,12 @@ void main() {
 
     test('nothing decided: no accuracy; lower than an old accuracy', () {
       final a = _try(passed: false, correct: 0, different: 0, unheard: 9);
-      final shown = _isAttempt(_rec(heard: 0, acc: .5, bests: [a]), a);
+      final shown = _isAttempt(_rec(heard: .9, acc: .5, bests: [a]), a);
       expect((shown.accuracy, shown.heard), (null, 0.0));
       expect(shown.belowHighs, isTrue);
+      // O2-070: an accuracy no well heard run stands behind is no high.
+      final unheard = _isAttempt(_rec(heard: 0, acc: .5, bests: [a]), a);
+      expect(unheard.belowHighs, isFalse);
     });
 
     test('the newest version decides; an older one never steps in', () {
