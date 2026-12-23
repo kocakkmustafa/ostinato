@@ -5,13 +5,13 @@
     "tr": "Kısa doğaçlama cümleler"
   },
   "goal": {
-    "en": "Sings four short phrases of their own over a soft backing, using notes from the minor pentatonic.",
-    "tr": "Yumuşak bir eşlik üstünde minör pentatonik notalarıyla kendi kurduğu dört kısa cümleyi söyler."
+    "en": "Sings four short phrases of their own, using notes from the minor pentatonic.",
+    "tr": "Minör pentatonik notalarıyla kendi kurduğu dört kısa cümleyi söyler."
   },
   "explanation": [
     {
-      "en": "Now you make the phrases yourself. There is no call to answer, only a soft backing on do.",
-      "tr": "Bu kez cümleleri sen kurarsın. Cevaplanacak soru yok, yalnız do üstünde yumuşak bir eşlik var."
+      "en": "Now you make the phrases yourself. There is no call to answer.",
+      "tr": "Bu kez cümleleri sen kurarsın. Cevaplanacak soru yok."
     },
     {
       "en": "Your pool is the minor pentatonic: 1, ♭3, 4, 5 and ♭7, in any comfortable octave.",
@@ -26,8 +26,8 @@
       "tr": "Şu planı dene: 1. cümle 5'te biter, 2. cümle 1'de biter, 3. cümle bir fikri tekrarlar, 4. cümle 1'de biter."
     },
     {
-      "en": "Time is free here; the app checks only the notes.",
-      "tr": "Burada zaman serbesttir; uygulama yalnız notaları ölçer."
+      "en": "Time is free here; the app shows your pitch line and judges nothing.",
+      "tr": "Burada zaman serbesttir; uygulama perde çizgini gösterir ve hiçbir şeyi yargılamaz."
     }
   ],
   "referenceAudio": {
@@ -48,8 +48,8 @@
       "A5"
     ],
     "task": {
-      "en": "Listen to the backing for a few seconds. Sing four short phrases of your own on 'doo' or 'la', with a breath between them. Use only notes from the pool. Use headphones so the accompaniment stays out of the microphone.",
-      "tr": "Eşliği birkaç saniye dinle. Kendi kurduğun dört kısa cümleyi 'du' ya da 'la' ile, aralarında nefes alarak söyle. Yalnız havuzdaki notaları kullan. Eşlik mikrofona girmesin diye kulaklık kullan."
+      "en": "Listen to the sample. Sing four short phrases of your own on 'doo' or 'la', with a breath between them. Use only notes from the pool.",
+      "tr": "Örneği dinle. Kendi kurduğun dört kısa cümleyi 'du' ya da 'la' ile, aralarında nefes alarak söyle. Yalnız havuzdaki notaları kullan."
     },
     "pass": {
       "levelDefault": false,

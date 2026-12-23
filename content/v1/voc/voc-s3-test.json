@@ -42,8 +42,8 @@
     "measurement": ["M!"],
     "engineSteps": ["A3", "A5"],
     "task": {
-      "en": "Complete five parts. 1 Minor: natural minor scale 1→8→1 (or 1→6→1) and the arpeggio 1-♭3-5-♭3-1 with the click at ♩=76. 2 Register: 1-5-1 four times across your break, then an eight-bar melody. 3 Sight-singing: a new eight-bar line in C, G or F at ♩=70. 4 Articulation: a new original eight-bar line with slurs, dots and accents at ♩=80. 5 Piece: a Vaccai or Concone selection, or a Level 3 tune, with the accompaniment. Sing in your own octave.",
-      "tr": "Beş bölümü tamamla. 1 Minör: ♩=76'da klikle doğal minör gam 1→8→1 (ya da 1→6→1) ve 1-♭3-5-♭3-1 arpeji. 2 Register: geçiş bölgenden dört kez 1-5-1, ardından sekiz ölçülük bir ezgi. 3 Deşifre: ♩=70'te Do, Sol ya da Fa'da yeni bir sekiz ölçülük dizi. 4 Artikülasyon: ♩=80'de bağlı, noktalı ve vurgulu, yeni bir özgün sekiz ölçülük dizi. 5 Parça: eşlikle bir Vaccai ya da Concone seçmesi ya da bir Seviye 3 ezgisi. Kendi oktavında söyle."
+      "en": "Complete five parts. 1 Minor: natural minor scale 1→8→1 (or 1→6→1) and the arpeggio 1-♭3-5-♭3-1 with the click at ♩=76. 2 Register: 1-5-1 four times across your break, then an eight-bar melody. 3 Sight-singing: a new eight-bar line in C, G or F at ♩=70. 4 Articulation: a new original eight-bar line with slurs, dots and accents at ♩=80. 5 Piece: a Vaccai or Concone selection, or a Level 3 tune. Sing in your own octave.",
+      "tr": "Beş bölümü tamamla. 1 Minör: ♩=76'da klikle doğal minör gam 1→8→1 (ya da 1→6→1) ve 1-♭3-5-♭3-1 arpeji. 2 Register: geçiş bölgenden dört kez 1-5-1, ardından sekiz ölçülük bir ezgi. 3 Deşifre: ♩=70'te Do, Sol ya da Fa'da yeni bir sekiz ölçülük dizi. 4 Artikülasyon: ♩=80'de bağ, nokta ve vurgu işaretli, yeni bir özgün sekiz ölçülük dizi. 5 Parça: bir Vaccai ya da Concone seçmesi ya da bir Seviye 3 ezgisi. Kendi oktavında söyle."
     },
     "pass": {
       "levelDefault": false,

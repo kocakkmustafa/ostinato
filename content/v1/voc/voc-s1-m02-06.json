@@ -1,33 +1,33 @@
 {
   "id": "voc-s1-m02-06",
   "title": {
-    "en": "Reading the pitch meter",
-    "tr": "Perde göstergesini okumak"
+    "en": "Reading the pitch line",
+    "tr": "Perde çizgisini okumak"
   },
   "goal": {
-    "en": "Uses 'a little higher / a little lower' feedback to bring a note closer on the second try.",
-    "tr": "'Biraz yukarı / biraz aşağı' geri bildirimiyle notayı ikinci denemede hedefe yaklaştırır."
+    "en": "Uses 'a little higher / a little lower' feedback to bring the notes closer in a second round.",
+    "tr": "'Biraz yukarı / biraz aşağı' geri bildirimiyle notaları ikinci bir turda hedefe yaklaştırır."
   },
   "explanation": [
     {
-      "en": "While you sing, the meter shows your pitch as a line next to the target. The centre line is the target note.",
-      "tr": "Sen söylerken gösterge perdeni hedefin yanında bir çizgi olarak gösterir. Orta çizgi hedef notadır."
+      "en": "While you sing, the screen draws your pitch as a line over the note. The bar is the target note.",
+      "tr": "Sen söylerken ekran perdeni notanın üzerinde bir çizgi olarak çizer. Çubuk hedef notadır."
     },
     {
-      "en": "Above the centre means a little higher than the target; below means a little lower. The number shows how far, in cents.",
-      "tr": "Ortanın üstü hedeften biraz yüksek, altı biraz alçak demektir. Sayı ne kadar uzak olduğunu cent olarak gösterir."
+      "en": "Above the middle of the bar means a little higher than the target; below means a little lower.",
+      "tr": "Çubuğun ortasının üstü hedeften biraz yüksek, altı biraz alçak demektir."
     },
     {
       "en": "Make small corrections. Think the note a touch higher or lower; do not sing louder to go up.",
       "tr": "Küçük düzeltmeler yap. Notayı biraz daha yukarıda ya da aşağıda düşün; yukarı çıkmak için sesini gürleştirme."
     },
     {
-      "en": "Listen first, then look. Your ear leads; the meter confirms.",
-      "tr": "Önce dinle, sonra bak. Kulağın yol gösterir; gösterge doğrular."
+      "en": "Listen first, then look. Your ear leads; the line confirms.",
+      "tr": "Önce dinle, sonra bak. Kulağın yol gösterir; çizgi doğrular."
     },
     {
-      "en": "Each note gets two tries. On the second, use what the meter showed after the first.",
-      "tr": "Her notaya iki deneme hakkın var. İkincisinde, birincinin ardından göstergenin gösterdiğini kullan."
+      "en": "Sing the round twice. In the second round, use what the line showed in the first.",
+      "tr": "Turu iki kez söyle. İkinci turda, çizginin birincide gösterdiğini kullan."
     }
   ],
   "referenceAudio": {
@@ -47,8 +47,8 @@
       "A5"
     ],
     "task": {
-      "en": "Sing each of 6 notes twice in your own octave, about two seconds each. After the first try, read the meter and adjust on the second.",
-      "tr": "6 notanın her birini kendi oktavında ikişer kez, yaklaşık ikişer saniye söyle. İlk denemeden sonra göstergeyi oku ve ikincide düzelt."
+      "en": "Listen to each of 6 notes and sing it in your own octave, about two seconds each. Watch the line, then sing the round once more and adjust.",
+      "tr": "6 notanın her birini dinle ve kendi oktavında, yaklaşık ikişer saniye söyle. Çizgiyi izle, sonra turu bir kez daha söyle ve düzelt."
     },
     "pass": {
       "levelDefault": false,
@@ -66,8 +66,8 @@
   "prerequisites": [],
   "selfCheck": [
     {
-      "en": "I listened before I looked at the meter.",
-      "tr": "Göstergeye bakmadan önce dinledim."
+      "en": "I listened before I looked at the line.",
+      "tr": "Çizgiye bakmadan önce dinledim."
     },
     {
       "en": "My corrections were small steps, not jumps.",

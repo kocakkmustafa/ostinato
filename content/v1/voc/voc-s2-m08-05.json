@@ -2,8 +2,8 @@
   "id": "voc-s2-m08-05",
   "title": { "en": "Phrase lengths and breathing windows", "tr": "Cümle süresi ve nefes araları" },
   "goal": {
-    "en": "Sings an original four-bar line at ♩=70 and breathes only in the marked rests.",
-    "tr": "Özgün dört ölçülük diziyi ♩=70'te söyler ve yalnız işaretli suslarda nefes alır."
+    "en": "Sings an original four-bar line at ♩=70 with the breaths in the marked rests.",
+    "tr": "Özgün dört ölçülük diziyi ♩=70'te söyler ve nefesleri işaretli suslarda alır."
   },
   "explanation": [
     {
@@ -55,7 +55,7 @@
   "safety": ["Ç", "V1", "V3", "V4"],
   "prerequisites": [],
   "selfCheck": [
-    { "en": "I breathed in the rests, not in the middle of a phrase.", "tr": "Nefesi cümlenin ortasında değil, suslarda aldım." },
+    { "en": "I breathed in the rests, and anywhere else I needed to.", "tr": "Nefesi suslarda ve ihtiyaç duyduğum her yerde aldım." },
     { "en": "I breathed normally in the rests.", "tr": "Suslarda normal nefes aldım." },
     { "en": "The second phrase started on time after the breath.", "tr": "İkinci cümle nefesten sonra zamanında başladı." },
     { "en": "I sang without straining.", "tr": "Zorlamadan söyledim." }

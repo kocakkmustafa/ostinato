@@ -12,16 +12,16 @@
       "tr": "Kendi oktavında söyle. Bir nota sana çok yüksek ya da alçaksa aynı notayı bir oktav aşağıda ya da yukarıda söyle; aynı sayılır."
     },
     {
-      "en": "Notes come from your comfortable range. Never push or strain to reach one.",
-      "tr": "Notalar rahat menzilinden seçilir. Bir notaya ulaşmak için asla zorlama."
+      "en": "Sing only notes that feel easy. If a note feels tight or needs a push, leave it out.",
+      "tr": "Yalnızca kolay gelen notaları söyle. Bir nota sıkışık geliyorsa ya da zorlama istiyorsa onu atla."
     },
     {
-      "en": "Start softly and hold the note steady for about two seconds so the microphone can read it.",
-      "tr": "Yumuşak başla ve mikrofon okuyabilsin diye notayı yaklaşık iki saniye sabit tut."
+      "en": "Start softly and hold the note steady for about two seconds.",
+      "tr": "Yumuşak başla ve notayı yaklaşık iki saniye sabit tut."
     },
     {
-      "en": "The screen shows how close you are in cents; within 50 cents counts as the same note.",
-      "tr": "Ekran ne kadar yakın olduğunu cent olarak gösterir; 50 cent içi aynı nota sayılır."
+      "en": "Compare your note with the one you heard, by ear.",
+      "tr": "Notanı, duyduğun notayla kulaktan karşılaştır."
     }
   ],
   "referenceAudio": {
