@@ -302,10 +302,11 @@ final class VoiceState {
 
   Set<String> partsOf(String lesson) => parts[lesson] ?? const {};
 
-  VoiceState partKept(String lesson, String key) => copyWith(
+  /// [piece]: the tune that was sung, so that no other part takes it again.
+  VoiceState partKept(String lesson, String key, {String? piece}) => copyWith(
     parts: {
       ...parts,
-      lesson: {...partsOf(lesson), key},
+      lesson: {...partsOf(lesson), key, if (piece != null) '$key=$piece'},
     },
   );
 

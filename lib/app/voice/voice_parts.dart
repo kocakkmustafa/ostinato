@@ -26,6 +26,7 @@ final class VoiceTestPart {
     this.click = true,
     this.need,
     this.ownWord = false,
+    this.atLeast = Duration.zero,
     this.fast = false,
     this.asksInterval = false,
     this.marks = VoiceMarks.none,
@@ -41,6 +42,9 @@ final class VoiceTestPart {
   final bool click;
   final int? need;
   final bool ownWord, fast, asksInterval;
+
+  /// Its bars at a quick 120: less is no improvisation of that length.
+  final Duration atLeast;
   final VoiceMarks marks;
 
   /// Lessons whose tune may be sung here; the person picks one.
@@ -78,6 +82,7 @@ final class VoiceTestPart {
         click: click,
         need: need,
         ownWord: ownWord,
+        atLeast: atLeast,
         fast: fast,
         span: kind == VoiceTaskKind.free ? lines.single : null,
         asksInterval: asksInterval,
@@ -334,6 +339,7 @@ final class VoiceTestPart {
         VoicePartsCopy.doImprovisation,
         kind: VoiceTaskKind.free,
         ownWord: true,
+        atLeast: const Duration(seconds: 16),
         make: (r) => r.nextBool()
             ? const [
                 ['1-2-3-5-6'],
@@ -426,6 +432,7 @@ final class VoiceTestPart {
         VoicePartsCopy.doChorus,
         kind: VoiceTaskKind.free,
         ownWord: true,
+        atLeast: const Duration(seconds: 24),
         make: (_) => const [
           ['1-b3-4-b5-5-b7'],
           ['1-b3-4-b5-5'],

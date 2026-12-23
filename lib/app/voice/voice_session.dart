@@ -645,6 +645,7 @@ final class VoiceSession extends ChangeNotifier {
             bpm: bpm,
             level: task.level,
             cents: task.cents,
+            heldShare: _isHold ? kVoiceHeldShare : 1 / 3,
           );
     _results.add(result!);
     if (task.kind == VoiceTaskKind.read) _tried = item;
@@ -658,6 +659,16 @@ final class VoiceSession extends ChangeNotifier {
       await finish(whole: !more);
     }
   }
+
+  /// One long note alone in a part of a test: holding it is the task.
+  bool get _isHold =>
+      task.part != null &&
+      score!.events.length == 1 &&
+      score!.events.single.durationBeats * 60 / bpm >= 2.9;
+
+  /// An interval is sung only when both of its notes were heard.
+  bool _itemGood(VoiceResult r) =>
+      r.passed && (!task.part!.asksInterval || r.notHeard == 0);
 
   /// R3: a limit ends the task between two lines, never inside one.
   bool get _timeLeft =>
@@ -752,15 +763,15 @@ final class VoiceSession extends ChangeNotifier {
     _wholeRun = whole && (withoutMic ? _tookItsTime : total?.enough ?? false);
     _partGood = switch (task.part) {
       null => false,
-      VoiceTaskPart(ownWord: true) =>
-        score == null || (whole && (!withoutMic || _tookItsTime)),
+      VoiceTaskPart(ownWord: true, :final atLeast) =>
+        score == null
+            ? _sungFor >= atLeast
+            : whole && (!withoutMic || _tookItsTime),
       VoiceTaskPart(:final need) =>
         !withoutMic &&
             whole &&
             (total?.enough ?? false) &&
-            (need == null
-                ? total!.passed
-                : _results.where((r) => r.passed).length >= need),
+            _results.where(_itemGood).length >= (need ?? task.items.length),
     };
     _figures += _repeats;
     if (task.rules.isFast && _figures + _repeats > kVoiceFastRuns) {
@@ -792,8 +803,9 @@ final class VoiceSession extends ChangeNotifier {
   /// than it lasts was not sung.
   bool get _tookItsTime =>
       item + 1 >= task.items.length &&
-      clock().difference(state!.runningSince ?? clock()).inMilliseconds >=
-          (length ?? 0) * task.items.length * 1000;
+      _sungFor.inMilliseconds >= (length ?? 0) * task.items.length * 1000;
+
+  Duration get _sungFor => clock().difference(state!.runningSince ?? clock());
 
   // The own pitch and range --------------------------------------------------
 
@@ -832,7 +844,9 @@ final class VoiceSession extends ChangeNotifier {
     _easyRuns = f == VoiceFeeling.easy ? _easyRuns + (_wholeRun ? 1 : 0) : 0;
     await _write((s) {
       final next = s.felt(f, clock(), note: note);
-      return partPassed ? next.partKept(task.lesson.id, task.part!.key) : next;
+      if (!partPassed) return next;
+      final part = task.part!;
+      return next.partKept(task.lesson.id, part.key, piece: part.piece?.id);
     });
   }
 

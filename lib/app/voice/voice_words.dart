@@ -121,7 +121,7 @@ final class VoiceWords {
     'voc-s4-m19-09': VoiceWords._(
       _it,
       'Ca- ro mio | ben, / cre- di- mi‿al- | men, / sen- za di | '
-      'te lan- guis- ce‿il | cor, _ / | ca- ro mio | ben, / sen- za di | '
+      'te lan- gui- sce‿il | cor, _ / | ca- ro mio | ben, / sen- za di | '
       'te _ lan- _ gui- _ sce‿il | cor.',
     ),
     // Vaccai, Lesson II, No. 3, p. 12.

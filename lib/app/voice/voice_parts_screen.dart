@@ -63,6 +63,9 @@ class _VoicePartsScreenState extends State<VoicePartsScreen> {
   final Map<String, V1Lesson> _pieces = {};
 
   Set<String> get _kept => _state?.partsOf(widget.lesson.id) ?? const {};
+
+  /// Two parts of one test ask for two different pieces.
+  bool _sung(String id) => _kept.any((k) => k.endsWith('=$id'));
   bool get _all => _parts.every((p) => _kept.contains(p.key));
 
   @override
@@ -211,7 +214,7 @@ class _VoicePartsScreenState extends State<VoicePartsScreen> {
         else ...[
           if (part.pool.length > 1) _p(_t(VoicePartsCopy.choose), style: muted),
           for (final id in part.pool)
-            if (_pieces[id] case final piece?)
+            if (_pieces[id] case final piece? when !_sung(id))
               _button(
                 'voice-part-${part.key}-$id',
                 piece.title.of(context),

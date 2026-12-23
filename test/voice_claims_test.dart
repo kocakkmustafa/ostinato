@@ -7,6 +7,7 @@ import 'package:ostinato/app/curriculum/v1_lesson.dart';
 import 'package:ostinato/app/voice/voice_backing.dart';
 import 'package:ostinato/app/voice/voice_copy.dart';
 import 'package:ostinato/app/voice/voice_drill_copy.dart';
+import 'package:ostinato/app/voice/voice_parts.dart';
 import 'package:ostinato/app/voice/voice_task.dart';
 
 import 'support/l10n_union.dart';
@@ -224,14 +225,6 @@ const Map<String, (String, Map<String, String>)> _words = {
 /// The number may only fall. Each of them has its second sound, see below.
 const _openAccompaniment = 7;
 
-/// Their parts are still open (O2-158).
-const _levelTests = {
-  'voc-s1-test',
-  'voc-s2-test',
-  'voc-s3-test',
-  'voc-s4-test',
-};
-
 void main() {
   final lessons = [
     for (final f
@@ -336,12 +329,20 @@ void main() {
       final lesson = V1Lesson.fromJson(
         jsonDecode(File('content/v1/voc/$id.json').readAsStringSync()),
       );
-      if (second.hasMatch(t.en) && !_levelTests.contains(id)) {
-        expect(VoiceBacking.of(id), isNotNull, reason: '${t.where}: ${t.en}');
-      }
-      if (click.hasMatch(t.en) && !_levelTests.contains(id)) {
+      // The parts of a test have their own sounds.
+      final parts = VoiceTestPart.of(id);
+      if (second.hasMatch(t.en)) {
         expect(
-          VoiceTask.of(lesson)?.hasClick,
+          VoiceBacking.of(id) != null || parts.any((p) => p.key == 'harmony'),
+          isTrue,
+          reason: '${t.where}: ${t.en}',
+        );
+      }
+      if (click.hasMatch(t.en)) {
+        expect(
+          parts.isEmpty
+              ? VoiceTask.of(lesson)?.hasClick
+              : parts.any((p) => p.click && p.kind == VoiceTaskKind.line),
           isTrue,
           reason: '${t.where}: ${t.en}',
         );

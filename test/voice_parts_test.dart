@@ -289,7 +289,12 @@ void main() {
 
     /// Sings every line of the part; [off] half steps beside it in the first
     /// [wrong] lines.
-    Future<void> sing(VoiceScreenRig r, {int wrong = 0}) async {
+    Future<void> sing(
+      VoiceScreenRig r, {
+      int wrong = 0,
+      bool Function(int item, int note)? leave,
+      double held = 1,
+    }) async {
       final s = r.session;
       await s.load();
       await s.open();
@@ -307,7 +312,11 @@ void main() {
                         ),
                     ]
                   : s.sample)
-            (at: at, midi: m + (i < wrong ? 1 : 0), seconds: d),
+            (at: at, midi: m + (i < wrong ? 1 : 0), seconds: d * held),
+        ];
+        final sung = [
+          for (final (j, tone) in tones.indexed)
+            if (!(leave?.call(i, j) ?? false)) tone,
         ];
         s.beginRun();
         final wait = s.countIn;
@@ -315,8 +324,11 @@ void main() {
         await settle();
         final pcm = [
           ...List.filled((wait * 44100).round(), 0.0),
-          ...renderVoiceTones(tones, sampleRate: 44100),
-          ...List.filled(44100 * 5, 0.0),
+          if (sung.isNotEmpty) ...renderVoiceTones(sung, sampleRate: 44100),
+          ...List.filled(
+            ((sung.isEmpty ? s.length! : 0) * 44100).round() + 44100 * 5,
+            0.0,
+          ),
         ];
         for (
           var j = 0;
@@ -380,13 +392,62 @@ void main() {
       expect(r.kept.parts, isEmpty);
     });
 
+    // Every line of a part is asked for, not most of its notes together.
+    for (final (lesson, key, silent) in [
+      ('voc-s4-test', 'range', 1),
+      ('voc-s3-test', 'minor', 1),
+      ('voc-s3-test', 'register', 0),
+    ]) {
+      test('$lesson $key: a line left out keeps the part open', () async {
+        for (final out in [null, silent]) {
+          final r = rig(lesson, key);
+          await sing(r, leave: (item, _) => item == out);
+          await r.session.answer(VoiceFeeling.easy);
+          expect(r.session.partPassed, out == null, reason: '$out');
+          r.session.dispose();
+        }
+      }, timeout: const Timeout(Duration(minutes: 4)));
+    }
+
+    test('an interval needs its second note', () async {
+      final r = rig('voc-s2-test', 'intervals');
+      addTearDown(r.session.dispose);
+      await sing(r, leave: (_, note) => note == 1);
+      await r.session.answer(VoiceFeeling.easy);
+      expect(r.session.partPassed, isFalse);
+    }, timeout: const Timeout(Duration(minutes: 4)));
+
+    test('a held note has to be held', () async {
+      for (final (held, passed) in [(1.0, true), (.45, false)]) {
+        final r = rig('voc-s1-test', 'holding');
+        await sing(r, held: held);
+        await r.session.answer(VoiceFeeling.easy);
+        expect(r.session.partPassed, passed, reason: '$held');
+        r.session.dispose();
+      }
+    }, timeout: const Timeout(Duration(minutes: 4)));
+
+    test('a piece that was sung is remembered with its part', () {
+      final s = voiceReady.partKept('a', 'piece1', piece: 'voc-s4-m19-02');
+      expect(s.partsOf('a'), {'piece1', 'piece1=voc-s4-m19-02'});
+      expect(s.partsCleared('a').partsOf('a'), isEmpty);
+    });
+
     test('an improvisation counts on the own word', () async {
       final r = rig('voc-s4-m16-14', 'improvisation');
       addTearDown(r.session.dispose);
       final s = r.session..withoutMic = true;
       await s.load();
       expect(s.sample, hasLength(6));
+      // Twelve bars are not sung in twenty seconds.
       await s.open();
+      r.now = r.now.add(const Duration(seconds: 20));
+      await s.finish();
+      await s.answer(VoiceFeeling.easy);
+      expect(s.partPassed, isFalse);
+      expect(r.kept.parts, isEmpty);
+      await s.open();
+      r.now = r.now.add(const Duration(seconds: 30));
       await s.finish();
       await s.answer(VoiceFeeling.easy);
       expect(r.kept.partsOf('voc-s4-m16-14'), {'improvisation'});
@@ -497,6 +558,28 @@ void main() {
       expect(out, [VoiceOutcome.sung]);
     });
 
+    testWidgets('the second piece is another one', (t) async {
+      var kept = voiceReady.partKept(
+        'voc-s4-m19-20',
+        'piece1',
+        piece: 'voc-s4-m19-02',
+      );
+      await t.pumpWidget(
+        MaterialApp(
+          home: VoicePartsScreen(
+            lesson: voiceLesson('voc-s4-m19-20'),
+            stopSignalsPassed: true,
+            update: (change) async => kept = change(kept),
+            loadPiece: (id) async => voiceLesson(id),
+          ),
+        ),
+      );
+      await t.pumpAndSettle();
+      expect(k('voice-part-piece1-kept'), findsOneWidget);
+      expect(k('voice-part-piece2-voc-s4-m19-02'), findsNothing);
+      expect(k('voice-part-piece2-voc-s4-m19-03'), findsOneWidget);
+    });
+
     testWidgets('start again clears; going on without singing ends it', (
       t,
     ) async {
@@ -549,6 +632,7 @@ void main() {
       expect(k('voice-pool'), findsOneWidget);
       await tap(t, 'voice-no-mic-start');
       expect(k('voice-pool'), findsOneWidget);
+      r.now = r.now.add(const Duration(seconds: 30));
       await tap(t, 'voice-stop');
       await tap(t, 'voice-felt-easy');
       expect(k('voice-part-result'), findsOneWidget);

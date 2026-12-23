@@ -297,6 +297,12 @@ final class VoiceTracker extends ChangeNotifier {
     if (_disposed || !_active || run != _run) return;
     if (anchor == null) {
       _click = null;
+      // One that did start, but told no time, would tick beside the line.
+      try {
+        await own.stopMetronome();
+      } on Object {
+        // It was not running.
+      }
     } else {
       _clickUs = anchor.anchorUs + anchor.outputLatencyUs;
     }

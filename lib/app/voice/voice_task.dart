@@ -47,6 +47,7 @@ final class VoiceTaskPart {
     this.click = false,
     this.need,
     this.ownWord = false,
+    this.atLeast = Duration.zero,
     this.fast = false,
     this.span,
     this.asksInterval = false,
@@ -61,12 +62,14 @@ final class VoiceTaskPart {
   final int tempo;
   final bool click;
 
-  /// So many of the items must match, each on its own; null: all notes of the
-  /// part together, by the level's share.
+  /// So many of the items must match, each on its own; null: every one.
   final int? need;
 
   /// Nothing is compared: the part counts on the person's own word.
   final bool ownWord;
+
+  /// A free part that ended sooner was not sung.
+  final Duration atLeast;
 
   /// Starts slowly (question 20) and passes at a slower tempo too.
   final bool fast;
