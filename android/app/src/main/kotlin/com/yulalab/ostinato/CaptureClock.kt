@@ -8,7 +8,9 @@ package com.yulalab.ostinato
  * that were least late. Sound that waited before the first read is read in quick turns, each one
  * less late than the one before; the clock settles only after that. Later, a reader that stays
  * behind is late as well, but its sound is still waiting. Sound has really been lost only when
- * all of [WINDOW_MS] is late although the buffer was found empty in it, or when more is unread
+ * all of [WINDOW_MS] is late although the buffer was found empty in it and the lateness has not
+ * fallen any more for [SETTLE_MS] (while it falls, waiting sound is still being read: a buffer can
+ * look empty although the device holds more), or when more is unread
  * than the buffer holds: what is above that is gone, however long the reader stays behind. Then
  * the clock moves in one step, and the hole shows.
  */
@@ -29,12 +31,16 @@ internal class CaptureClock(
   private var originUs: Long? = null // clock time of sample 0
   private var settlingFrom = 0L // sample from which the lateness stopped falling
   private var settled = settleMs == 0
+  private var lateUs: Long? = null // where the clock would move to while its lateness still falls
+  private var lateFrom = 0L
 
   private fun us(count: Long) = count * 1_000_000 / sampleRate
 
   /** No recorded sound was waiting at [atUs], when [readSoFar] samples of the next buffer were read. */
   fun emptyAt(readSoFar: Int, atUs: Long) {
     val at = samples + readSoFar
+    // Before the first sample "empty" only says that the recording has not begun yet.
+    if (at == 0L) return
     // Asked again at the same place, the first answer is the least late one.
     if (empties.lastOrNull()?.atSample == at) return
     empties.addLast(Empty(atUs - us(at), at))
@@ -75,7 +81,7 @@ internal class CaptureClock(
         recentSamples = 0
         overflow
       }
-      whole && leastLate - known > HOLE_US -> leastLate
+      whole && leastLate - known > HOLE_US -> if (stoppedFalling(leastLate)) leastLate else known
       // The two clocks drift apart slowly; a small step stays under every limit in Dart.
       leastLate < known || whole -> {
         // Never more than half of the buffer before, so that no buffer starts before another.
@@ -84,9 +90,21 @@ internal class CaptureClock(
       }
       else -> known
     }
+    // A disturbance that is over, or that can not be judged now, says nothing about the next one.
+    if (!whole || leastLate - origin <= HOLE_US) lateUs = null
     originUs = origin
     lastCount = count
     return if (settled) origin + us(before) else null
+  }
+
+  /** True when the least late read has not become less late for [SETTLE_MS]. */
+  private fun stoppedFalling(leastLate: Long): Boolean {
+    val lowest = lateUs
+    if (lowest == null || leastLate < lowest - DRAIN_US) {
+      lateUs = leastLate
+      lateFrom = samples
+    }
+    return samples - lateFrom >= SETTLE_MS.toLong() * sampleRate / 1000
   }
 
   companion object {

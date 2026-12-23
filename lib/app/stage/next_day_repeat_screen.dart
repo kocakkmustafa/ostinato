@@ -434,7 +434,10 @@ class _RepeatRunState extends State<_RepeatRun> {
     final notes = widget.host.score.events
         .where((e) => e.bar == widget.item.bar)
         .length;
-    final done = c.outcomes.where((o) => o.mark != PracticeMark.pending).length;
+    // A note that could not be judged (O2-065) was played too.
+    final done =
+        c.outcomes.where((o) => o.mark != PracticeMark.pending).length +
+        c.notJudged.length;
     if (done < notes) return;
     _stopped = true;
     scheduleMicrotask(() => unawaited(c.stop()));

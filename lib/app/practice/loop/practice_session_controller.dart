@@ -131,6 +131,30 @@ final class PracticeSessionController extends ChangeNotifier {
   final List<NoteOutcome> outcomes = [];
   HearingMonitor hearing = HearingMonitor();
 
+  /// Notes of this run that lie where the capture clock jumped: "not judged",
+  /// a state of its own. They have no outcome and no mark (neither right nor
+  /// wrong nor "could not hear") and are in no count of the run.
+  final List<({int eventIndex, int bar, int pass})> notJudged = [];
+
+  /// How often the clock jumped in this run, and up to which jump the learner
+  /// has closed the notice.
+  int _clockJumps = 0, _clockJumpsSeen = 0;
+
+  /// So many jumps show the notice about the microphone. Not two: on the
+  /// recorded emulator starts of 2026-12-23 one disturbance made two jumps in
+  /// neighbouring reads (174 and 530 ms); a third is another disturbance.
+  static const int jumpsForNotice = 3;
+
+  /// How far before a jump the sound may already have been missing: a loss
+  /// that the recorder does not report itself is seen up to 1.7 s later
+  /// (losses put into the recorded starts of 2026-12-23).
+  static const int uncertainBeforeJumpUs = 1800000;
+
+  /// The card "check the setup" is due: too much not heard, or the clock of
+  /// the microphone jumps again and again.
+  bool get setupCardDue =>
+      hearing.setupCardDue || _clockJumps - _clockJumpsSeen >= jumpsForNotice;
+
   /// Input route reported by capture for this run (before the grid exists).
   AudioRoute inputRoute = AudioRoute.unknown;
 
@@ -192,6 +216,15 @@ final class PracticeSessionController extends ChangeNotifier {
 
   /// The note whose analysis is running (taken out of [_pending] already).
   _Pending? _judging;
+
+  /// A jump was reported; the next chunk is the first one after it.
+  bool _clockJumped = false;
+
+  /// Stretches of capture time in which nothing is judged.
+  final List<_Span> _uncertain = [];
+
+  /// The capture time each outcome was judged from.
+  final Map<NoteOutcome, _Span> _judgedIn = Map.identity();
   Future<void>? _closing;
 
   /// OST-150: the close in [_closing] is a setup stop's; a start that
@@ -265,6 +298,9 @@ final class PracticeSessionController extends ChangeNotifier {
     _floorLevels.clear();
     _pending.clear();
     outcomes.clear();
+    notJudged.clear();
+    _clockJumps = _clockJumpsSeen = 0;
+    _forgetStretches();
     marks = const {};
     hearing = HearingMonitor();
     summary = null;
@@ -307,8 +343,11 @@ final class PracticeSessionController extends ChangeNotifier {
         // real audio errors have their own states: so any other stop is the
         // app leaving the foreground, a pause (OST-159), never a failure.
         unawaited(pauseForBackground());
+      case AudioCalibrating() when isCaptureClockJump(s):
+        // The microphone is the same and goes on: so does practice.
+        _clockJumped = true;
       case AudioCalibrating(:final route):
-        // Route or clock change after the grid exists: the grid is invalid
+        // Route change after the grid exists: the grid is invalid
         // (and so is the route's latency). The first report (unknown →
         // known) is not a change: native start replies before it, and a
         // free-tempo grid can already exist by then.
@@ -326,6 +365,7 @@ final class PracticeSessionController extends ChangeNotifier {
 
   void _onChunk(AudioChunk c) {
     if (!running || _stopping) return;
+    if (_clockJumped) _afterClockJump(c);
     _clock.observeChunk(
       tStartUs: c.tStartUs,
       sampleCount: c.samples.length,
@@ -346,6 +386,72 @@ final class PracticeSessionController extends ChangeNotifier {
     if (hearing.roomFloorDb == null && b >= p!.countInBeats - .25) {
       hearing.roomFloorDb = HearingMonitor.floorOf(_floorLevels);
     }
+  }
+
+  /// The clock is set anew at [c]. What was judged, or waits to be judged, in
+  /// the stretch where sound may be missing is "not judged".
+  void _afterClockJump(AudioChunk c) {
+    _clockJumped = false;
+    _clockJumps++;
+    final endUs = _buffer.endUs ?? c.tStartUs;
+    final stretch = (
+      fromUs: math.min(endUs, c.tStartUs) - uncertainBeforeJumpUs,
+      toUs: math.max(endUs, c.tStartUs),
+    );
+    _uncertain.add(stretch);
+    final held = _wait;
+    if (held != null) {
+      held.consumedUntilUs = math.max(held.consumedUntilUs, stretch.toUs);
+      final first = held.firstDecisiveIn;
+      if (first != null && _isUncertain(first)) {
+        held.firstDecisive = held.firstDecisiveIn = null;
+      }
+      // What the held note showed so far may be wrong as well.
+      marks = Map.of(marks)..remove(held.event.index);
+    }
+    final kept = <NoteOutcome>[];
+    for (final o in outcomes) {
+      final w = _judgedIn[o];
+      if (w == null || !_isUncertain(w)) {
+        kept.add(o);
+        continue;
+      }
+      notJudged.add((eventIndex: o.eventIndex, bar: o.bar, pass: o.pass));
+      marks = Map.of(marks)..remove(o.eventIndex);
+    }
+    outcomes
+      ..clear()
+      ..addAll(kept);
+    final onsets = _onsets;
+    if (onsets != null) {
+      // The run's own pulse is taken from the notes that still stand.
+      final fresh = _onsets = OnsetTimingReference(
+        calibrated: onsets.calibrated,
+        windowMs: onsets.windowMs,
+      );
+      for (final o in kept) {
+        if (o.offsetMs != null) fresh.add(o.offsetMs!);
+      }
+    }
+  }
+
+  bool _isUncertain(_Span w) =>
+      _uncertain.any((s) => w.fromUs < s.toUs && w.toUs > s.fromUs);
+
+  /// The samples that decide a note, 0.1 s before its window included.
+  static _Span _spanOf(NoteWindow w) =>
+      (fromUs: w.searchFromUs - 100000, toUs: w.readyAtUs);
+
+  void _leaveUnjudged(_Pending p) => notJudged.add((
+    eventIndex: p.event.index,
+    bar: p.event.bar,
+    pass: p.pass,
+  ));
+
+  void _forgetStretches() {
+    _clockJumped = false;
+    _uncertain.clear();
+    _judgedIn.clear();
   }
 
   Future<void> _beginGrid(int sampleRate) async {
@@ -580,7 +686,12 @@ final class PracticeSessionController extends ChangeNotifier {
   }
 
   void _servicePending(int now) {
-    if (_analysisInFlight || _pending.isEmpty) return;
+    if (_analysisInFlight) return;
+    while (_pending.isNotEmpty &&
+        _isUncertain(_spanOf(_pending.first.window))) {
+      _leaveUnjudged(_pending.removeAt(0));
+    }
+    if (_pending.isEmpty) return;
     final p = _pending.first;
     final w = p.window;
     // [now] runs ahead of the last chunk between two deliveries: judge only
@@ -612,7 +723,9 @@ final class PracticeSessionController extends ChangeNotifier {
     _judging = p;
     _run(request, (j) {
       _judging = null;
+      if (_isUncertain(_spanOf(w))) return _leaveUnjudged(p);
       _record(p.event, p.pass, j, w.expectedUs, attackUs: _attackUs(slice, j));
+      _judgedIn[outcomes.last] = _spanOf(w);
     });
   }
 
@@ -660,7 +773,11 @@ final class PracticeSessionController extends ChangeNotifier {
     if (now - from < (config.skipAfterOnsetMs + config.minAnalysisMs) * 1000) {
       return;
     }
-    final slice = _buffer.slice(from - 100000, now);
+    // Not back into a hole: such a slice says nothing about what came after.
+    final slice = _buffer.slice(
+      math.max(from - 100000, _uncertain.isEmpty ? 0 : _uncertain.last.toUs),
+      now,
+    );
     final searchFrom = slice.indexOf(from);
     final tail =
         ((config.skipAfterOnsetMs + config.minAnalysisMs) * rate / 1000)
@@ -690,12 +807,18 @@ final class PracticeSessionController extends ChangeNotifier {
       if (target == null || !identical(target, w)) return;
       final at = _attackUs(slice, j);
       if (at == null) return; // nothing played yet: keep listening
+      // The clock jumped meanwhile: only what is played after it counts.
+      if (at < target.consumedUntilUs) return;
       target.consumedUntilUs = at + 50000;
       // No `short` here: "wait for me" holds the grid, so the tempo hint
       // ("play them one by one / lower the tempo") would not apply.
       hearing.observe(j, clockUs);
-      if (j.mark != PracticeMark.couldNotHear) {
-        target.firstDecisive ??= j;
+      if (j.mark != PracticeMark.couldNotHear && target.firstDecisive == null) {
+        target.firstDecisive = j;
+        target.firstDecisiveIn = (
+          fromUs: at - 100000,
+          toUs: at + (config.skipAfterOnsetMs + config.analysisMs) * 1000,
+        );
       }
       if (j.mark == PracticeMark.correct) {
         _record(
@@ -706,6 +829,7 @@ final class PracticeSessionController extends ChangeNotifier {
           attackUs: at,
           observed: false,
         );
+        _judgedIn[outcomes.last] = target.firstDecisiveIn!;
         _releaseWait();
       } else if (j.mark == PracticeMark.differentNote) {
         marks = Map.of(marks)
@@ -732,6 +856,8 @@ final class PracticeSessionController extends ChangeNotifier {
       w.expectedUs,
       observed: false,
     );
+    // A jump seen after the skip takes this verdict back too.
+    if (w.firstDecisiveIn case final span?) _judgedIn[outcomes.last] = span;
     _releaseWait();
     _notify();
   }
@@ -816,6 +942,7 @@ final class PracticeSessionController extends ChangeNotifier {
 
   void dismissSetupCard() {
     hearing.dismissSetupCard(_clock.nowUs(_localUs()) ?? 0);
+    _clockJumpsSeen = _clockJumps;
     _notify();
   }
 
@@ -887,6 +1014,7 @@ final class PracticeSessionController extends ChangeNotifier {
     if (at != null) {
       final bar = _barOf(at);
       outcomes.removeWhere((o) => o.pass == _resumePass && o.bar >= bar);
+      notJudged.removeWhere((o) => o.pass == _resumePass && o.bar >= bar);
       marks = {
         for (final e in marks.entries)
           if (score.events[e.key].bar < bar) e.key: e.value,
@@ -895,6 +1023,7 @@ final class PracticeSessionController extends ChangeNotifier {
     final epoch = ++_runEpoch;
     _buffer.clear();
     _clock.reset();
+    _forgetStretches();
     _floorLevels.clear();
     _pending.clear();
     plan = null;
@@ -952,7 +1081,7 @@ final class PracticeSessionController extends ChangeNotifier {
   /// single run is kept as a summary too but never counts for the gate.
   Future<void> stop() async {
     if (!running) return;
-    if (outcomes.isEmpty) {
+    if (outcomes.isEmpty && notJudged.isEmpty) {
       ++_runEpoch;
       unawaited(ownRecorder?.discard());
       phase = PracticePhase.idle;
@@ -991,6 +1120,7 @@ final class PracticeSessionController extends ChangeNotifier {
     summary = PracticeRunSummary.of(
       score: score,
       outcomes: List.of(outcomes),
+      notJudged: [for (final n in notJudged) n.eventIndex],
       bpm: _tempo.bpm,
       openBpm: _tempo.openBpm,
       targetBpm: _tempo.targetBpm,
@@ -1093,4 +1223,9 @@ final class _WaitTarget {
   final int expectedUs, sinceLocalUs, listenFromUs;
   int consumedUntilUs;
   NoteJudgement? firstDecisive;
+
+  /// The capture time [firstDecisive] was judged from.
+  _Span? firstDecisiveIn;
 }
+
+typedef _Span = ({int fromUs, int toUs});

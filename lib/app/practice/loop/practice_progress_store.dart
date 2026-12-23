@@ -183,7 +183,8 @@ final class V1PracticeRecord {
             runsByDevice.containsKey(deviceId))
           deviceId: (runsByDevice[deviceId] ?? 0) + 1,
       },
-      // O2-070: a run that was hardly heard sets no accuracy.
+      // O2-070: a run that was hardly heard, or largely not judged, sets no
+      // accuracy.
       bestAccuracy: best(bestAccuracy, s.verdictWithheld ? null : s.accuracy),
       bestHeard: best(bestHeard, s.total == 0 ? null : s.heard),
       bestBpm: s.gate.passed && (bestBpm == null || s.bpm > bestBpm!)

@@ -135,6 +135,32 @@ void main() {
       );
       expect(NextDayRepeatPolicy.resultOf(run, _score, 0), RepeatResult.notYet);
     });
+
+    test('notes not judged (O2-065) are unclear, never right or wrong', () {
+      RepeatResult? of(List<int> notJudged, Map<int, int> passOf) {
+        final run = PracticeRunSummary.of(
+          score: _score,
+          outcomes: [
+            for (final MapEntry(key: i, value: pass) in passOf.entries)
+              NoteOutcome(eventIndex: i, bar: 0, pass: pass, mark: _c),
+          ],
+          notJudged: notJudged,
+          bpm: 50,
+          openBpm: 50,
+          targetBpm: 60,
+          completed: false,
+          loopUsed: true,
+          waitUsed: false,
+        );
+        return NextDayRepeatPolicy.resultOf(run, _score, 0);
+      }
+
+      expect(of([3], {0: 0, 1: 0, 2: 0}), RepeatResult.unclear);
+      expect(of([0, 1, 2, 3], {}), RepeatResult.unclear);
+      // The first pass was not judged at all: the second is not the try.
+      expect(of([0], {for (var i = 0; i < 4; i++) i: 1}), RepeatResult.unclear);
+      expect(of([4], {}), isNull, reason: 'another bar');
+    });
   });
 
   group('the bar that waits', () {
@@ -566,6 +592,32 @@ void main() {
       // The microphone question is open now; no frame was drawn since.
       await tap(t, 'stage-repeat-due');
       expect(find.byType(NextDayRepeatScreen), findsNothing);
+      // The start never came: the bar is offered again, without another tap.
+      stage.startHost!.dropped();
+      await t.pump();
+      expect(find.byKey(const Key('stage-repeat-due')), findsOneWidget);
+      await dispose05f(t, rig);
+    });
+
+    testWidgets('a note that could not be judged does not keep the bar going', (
+      t,
+    ) async {
+      store.state = GhostState(repeats: _waiting(bar: 0));
+      await open(t);
+      await tap(t, 'stage-repeat-due');
+      await tap(t, 'repeat-play-memory');
+      final c = rig.controller!;
+      final notes = played([_c]).outcomes;
+      final last = notes.last;
+      c
+        ..phase = PracticePhase.running
+        ..outcomes.clear()
+        ..outcomes.addAll(notes.take(notes.length - 1))
+        ..notJudged.add((eventIndex: last.eventIndex, bar: 0, pass: 0));
+      // ignore: invalid_use_of_protected_member, invalid_use_of_visible_for_testing_member
+      c.notifyListeners();
+      await settle(t);
+      expect(c.phase, PracticePhase.finished);
       await dispose05f(t, rig);
     });
 

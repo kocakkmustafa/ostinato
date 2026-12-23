@@ -189,8 +189,14 @@ abstract final class NextDayRepeatPolicy {
       for (final o in s.outcomes)
         if (o.bar == bar && o.mark != PracticeMark.pending) o,
     ];
-    if (mine.isEmpty) return null;
+    // O2-065: played, but the sound there was uncertain. Not judged is no try
+    // that failed, and a later pass is not the first one.
+    final uncertain = score.events.any(
+      (e) => e.bar == bar && s.notJudgedEvents.contains(e.index),
+    );
+    if (mine.isEmpty) return uncertain ? RepeatResult.unclear : null;
     final first = mine.map((o) => o.pass).reduce((a, b) => a < b ? a : b);
+    if (first > 0 && uncertain) return RepeatResult.unclear;
     var correct = 0, decided = 0;
     for (final o in mine.where((o) => o.pass == first)) {
       if (o.mark == PracticeMark.correct) correct++;

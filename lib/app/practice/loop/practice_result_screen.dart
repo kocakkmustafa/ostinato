@@ -183,6 +183,13 @@ class PracticeResultScreen extends StatelessWidget {
                       ),
                       key: const Key('result-heard'),
                     ),
+                    if (s.notJudged > 0)
+                      _line(
+                        context,
+                        localized(context, 'Not measured', 'Ölçülmedi'),
+                        '${s.notJudged}',
+                        key: const Key('result-not-judged'),
+                      ),
                     // Free tempo: no click, so neither tempo nor timing exists.
                     if (lesson.practice.tempo != null) ...[
                       _line(
@@ -453,7 +460,7 @@ class PracticeResultScreen extends StatelessWidget {
             'Açılış temposunda geçtin',
           )
         : !gate.eligible
-        ? (stage
+        ? (stage || gate.ineligible.contains(GateIneligible.notMeasured)
               ? uiText(context, ResultLayerCopy.notMeasured)
               : localized(
                   context,
@@ -569,6 +576,11 @@ class PracticeResultScreen extends StatelessWidget {
                   context,
                   'The run was stopped before the end.',
                   'Tur sonuna kadar çalınmadı.',
+                ),
+                GateIneligible.notMeasured => localized(
+                  context,
+                  'Could not measure',
+                  'Ölçemedim',
                 ),
                 GateIneligible.loopUsed => localized(
                   context,
@@ -726,7 +738,9 @@ class PracticeResultScreen extends StatelessWidget {
               if (counts[r] != null)
                 Padding(
                   key: Key('result-reason-${r.name}'),
-                  padding: const EdgeInsets.symmetric(vertical: OstinatoSpace.hairPlus),
+                  padding: const EdgeInsets.symmetric(
+                    vertical: OstinatoSpace.hairPlus,
+                  ),
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -839,11 +853,15 @@ class PracticeResultScreen extends StatelessWidget {
                           // FK4: each note's state in words, in playing order.
                           value: [
                             for (final e in byBar[bar]!)
-                              practiceMarkLabel(
-                                context,
-                                summary.lastMarks[e.index]?.mark ??
-                                    PracticeMark.pending,
-                              ),
+                              if (summary.lastMarks[e.index] == null &&
+                                  summary.notJudgedEvents.contains(e.index))
+                                localized(context, 'Not measured', 'Ölçülmedi')
+                              else
+                                practiceMarkLabel(
+                                  context,
+                                  summary.lastMarks[e.index]?.mark ??
+                                      PracticeMark.pending,
+                                ),
                           ].join(', '),
                           button: true,
                           excludeSemantics: true,
