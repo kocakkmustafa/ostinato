@@ -33,7 +33,10 @@ WrittenLine makePianoLine(V1KeyLine spec, math.Random random) {
     case V1KeyForm.accompaniment:
       maker.accompaniment(_roots(random, spec.bars, const [0, 3, 4]));
     case V1KeyForm.leadSheet:
-      maker.bassAndMelody(_roots(random, spec.bars, const [0, 3, 4, 5]));
+      maker.bassAndMelody(
+        _roots(random, spec.bars, const [0, 3, 4, 5]),
+        low: true,
+      );
   }
   return maker.written();
 }
@@ -147,14 +150,20 @@ final class _Maker {
   }
 
   /// The root on beat 1 in the left hand, then the melody in the right one.
-  void bassAndMelody(List<int> roots) {
+  /// [low]: G and A lie below C, as in a lead sheet; else the left hand stays
+  /// on C3–G3 and the right one on C4–G4, and a bar starts near the last note.
+  void bassAndMelody(List<int> roots, {bool low = false}) {
+    var before = 2;
     for (final (bar, step) in roots.indexed) {
-      // C3 up to F3, but G2 and A2 below: the hand stays near its place.
-      final bass = _key(48, step) - (step > 3 ? 12 : 0);
+      final bass = _key(48, step) - (low && step > 3 ? 12 : 0);
       final tones = [
-        for (var s = 0; s < 6; s++)
+        for (var s = 0; s < (low ? 6 : 5); s++)
           if ((s - step) % 7 case 0 || 2 || 4) s,
       ];
+      if (!low) {
+        final near = tones.map((s) => (s - before).abs()).reduce(math.min);
+        tones.removeWhere((s) => (s - before).abs() > near);
+      }
       final last = bar == roots.length - 1;
       final rhythm = last
           ? const [2, 4]
@@ -180,6 +189,7 @@ final class _Maker {
             eighths: length,
           ),
       ]);
+      before = note;
     }
   }
 

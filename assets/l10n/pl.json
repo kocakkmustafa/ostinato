@@ -2542,6 +2542,11 @@
 "1168c645308a8d40":"Najpierw słyszysz jeden takt kliku, potem grasz razem z klikiem. Twój rytm nie jest oceniany.",
 "3eca322411ad1891":"Wróć do testu",
 "cbb2102dc91dafe8":"To jedna próba. Gdy się skończy, wróć do testu; aby spróbować jeszcze raz, zacznij część od nowa.",
-"dfe7f62d22fad602":"Ten test przebiega część po części. Grasz lub wyklaskujesz każdą część, a aplikacja ją ocenia. Strona każdej części pokazuje, czego aplikacja do tego używa."
+"dfe7f62d22fad602":"Ten test przebiega część po części. Grasz lub wyklaskujesz każdą część, a aplikacja ją ocenia. Strona każdej części pokazuje, czego aplikacja do tego używa.",
+"fd04bc26efe2e1ef":"Ta próba się nie liczy. Wróć do testu i zacznij tę część od nowa.",
+"7bbc8a3a7a076a3e":"Ta część nie działa bez dostępu do mikrofonu. Zezwól na niego w Ustawieniach, a potem zacznij jeszcze raz. Nic nie zostało ocenione.",
+"87f7323ef483cf86":"Teraz w użyciu: nic. Podłącz klawiaturę albo wybierz mikrofon, żeby zacząć.",
+"2b65663dd5d86cb1":"Graj klawisze jeden po drugim, dowolną ręką. Nie trzeba trzymać się pulsu.",
+"38c68b1b24b03267":"Wyraźnie usłyszane: {v0} z {v1}. W teście pozostałe liczą się jako niezagrane."
 }
 }

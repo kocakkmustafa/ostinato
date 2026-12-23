@@ -204,11 +204,14 @@ class _PianoTaskScreenState extends State<PianoTaskScreen>
           keys?.phase != PianoKeyPhase.failed) {
         return;
       }
-      passed = keys!.result?.passes(_task.lesson);
+      // Without access nothing was tried.
+      if (keys!.failure == PianoKeyFailure.microphone) return;
+      passed = keys.result?.passes(_task.lesson);
     } else {
       switch (_mic?.phase) {
         case PracticePhase.finished:
-          passed = _mic!.summary?.gate.passed ?? false;
+          final summary = _mic!.summary;
+          passed = summary != null && microphonePasses(summary, _task.lesson);
         // Without access nothing was tried.
         case PracticePhase.failed when _mic!.failure == 'permission':
           return;
@@ -531,6 +534,13 @@ class _PianoTaskScreenState extends State<PianoTaskScreen>
                 ),
               ],
             ),
+            if (widget.test != null && _tried == null && !_busy)
+              if (_task.lesson.practice.pass.text case final rule?)
+                _p(
+                  rule.of(context),
+                  key: const Key('piano-pass-rule'),
+                  style: _small,
+                ),
             if (_unavailable)
               _p(_t(PianoCopy.unavailable), key: const Key('piano-unavailable'))
             else if (_line case final line?) ...[
@@ -592,7 +602,11 @@ class _PianoTaskScreenState extends State<PianoTaskScreen>
       ),
       _p(
         inUse == null
-            ? _t(PianoCopy.noneInUse)
+            ? _t(
+                widget.test == null
+                    ? PianoCopy.noneInUse
+                    : PianoCopy.testNoneInUse,
+              )
             : _t(PianoCopy.inUse, {'v0': _name(inUse)}),
         key: const Key('piano-in-use'),
         style: _body.copyWith(fontWeight: FontWeight.w600),
@@ -811,7 +825,16 @@ class _PianoTaskScreenState extends State<PianoTaskScreen>
   /// Why the last run gave nothing, or what it gave.
   List<Widget> _outcome() {
     final ran = _ran;
-    if (ran == null) return const [];
+    if (ran == null) {
+      return [
+        if (_tried != null)
+          _p(
+            _t(PianoCopy.testNotCounted),
+            key: const Key('piano-failure'),
+            live: true,
+          ),
+      ];
+    }
     final UiCopy? failure;
     if (ran.input.isKeyboard) {
       failure = switch (_keys?.failure) {
@@ -830,7 +853,18 @@ class _PianoTaskScreenState extends State<PianoTaskScreen>
     }
     if (failure != null) {
       return [
-        _p(_t(failure), key: const Key('piano-failure'), live: true),
+        _p(
+          _t(switch (failure) {
+            _ when widget.test == null => failure,
+            PianoCopy.keyboardLost => failure,
+            PianoCopy.interrupted => PianoCopy.testNotCounted,
+            _ => PianoCopy.testMicrophone,
+          }),
+          key: const Key('piano-failure'),
+          live: true,
+        ),
+        if (widget.test != null && failure == PianoCopy.keyboardLost)
+          _p(_t(PianoCopy.testNotCounted)),
         if (failure == PianoCopy.noMicrophone ||
             failure == PianoCopy.noMicrophoneClick)
           _button(
@@ -865,6 +899,9 @@ class _PianoTaskScreenState extends State<PianoTaskScreen>
                   key: const Key('piano-test-verdict'),
                   style: _heading,
                 ),
+              if (_tried?.passed == false)
+                if (_task.lesson.practice.pass.text case final rule?)
+                  _p(rule.of(context), key: const Key('piano-pass-rule')),
               ...rows,
               _p(
                 _t(PianoCopy.marks),
@@ -922,9 +959,20 @@ class _PianoTaskScreenState extends State<PianoTaskScreen>
     final judged = s.correct + s.different;
     return [
       _judgedBy(_name((input: PianoInput.microphone, source: null))),
-      _p(_t(PianoCopy.heard, {'v0': judged, 'v1': judged + s.unheard})),
+      _p(
+        _t(widget.test == null ? PianoCopy.heard : PianoCopy.testHeard, {
+          'v0': judged,
+          'v1': judged + s.unheard,
+        }),
+      ),
       if (judged > 0)
-        _p(_t(PianoCopy.rightKeys, {'v0': s.correct, 'v1': judged})),
+        _p(
+          _t(PianoCopy.rightKeys, {
+            'v0': s.correct,
+            // A test asks for the share of all notes.
+            'v1': widget.test == null ? judged : judged + s.unheard,
+          }),
+        ),
       if (s.different > 0) _p(_t(PianoCopy.otherNotes, {'v0': s.different})),
       if (s.unheard > 0) _p(_t(PianoCopy.heardTip)),
       if (_task.tempo == null) _p(_t(PianoCopy.firstCounts), style: _small),
@@ -978,7 +1026,8 @@ class _PianoTaskScreenState extends State<PianoTaskScreen>
   /// many beats they last, unless it is one.
   Widget _step(PianoStep step) {
     final beats = beatsText(step.beats);
-    final length = beats == '1' ? '' : ' · $beats';
+    // Keys looked for one by one have no length.
+    final length = beats == '1' || _anyHand ? '' : ' · $beats';
     if (step.notes.isEmpty) return Text('–$length', style: _mono);
     return Wrap(
       children: [
@@ -991,11 +1040,14 @@ class _PianoTaskScreenState extends State<PianoTaskScreen>
     );
   }
 
+  /// Keys looked for one by one in a test: no beat and no hand is asked for.
+  bool get _anyHand => widget.test != null && _task.tempo == null;
+
   List<Widget> _lineView(KeyRunReport line) {
     final hands = {for (final n in line.notes) n.leftHand};
     return [
       _p(
-        _t(PianoCopy.lengthsKey),
+        _t(_anyHand ? PianoCopy.eitherHand : PianoCopy.lengthsKey),
         key: const Key('piano-lengths-key'),
         style: _small,
       ),
@@ -1003,10 +1055,11 @@ class _PianoTaskScreenState extends State<PianoTaskScreen>
         _title(_t(PianoCopy.bar, {'v0': bar + 1})),
         for (final left in [false, true])
           if (hands.contains(left)) ...[
-            _p(
-              _t(left ? PianoCopy.leftHand : PianoCopy.rightHand),
-              style: _small,
-            ),
+            if (!_anyHand)
+              _p(
+                _t(left ? PianoCopy.leftHand : PianoCopy.rightHand),
+                style: _small,
+              ),
             Wrap(
               spacing: OstinatoSpace.md,
               children: [

@@ -19,6 +19,16 @@ import '../practice/setup/audio_environment.dart';
 import '../practice/setup/setup_profile_store.dart';
 import 'piano_task.dart';
 
+/// O2-166: whether a run judged by the microphone passes a part of a level
+/// test. The gate of a lesson counts only the notes it could decide; a test
+/// asks for the share of all of them.
+bool microphonePasses(PracticeRunSummary run, V1Lesson lesson) {
+  final criteria = PassCriteria.forLesson(lesson);
+  final need =
+      criteria.minCorrect ?? (criteria.minAccuracy * run.total - 1e-9).ceil();
+  return run.gate.passed && run.correct >= need;
+}
+
 enum PianoKeyPhase { idle, starting, running, finished, failed }
 
 /// Why a run ended without a result.

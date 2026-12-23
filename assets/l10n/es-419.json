@@ -2528,6 +2528,11 @@
 "1168c645308a8d40":"Primero oyes un compás de clics y luego tocas con el clic. No se evalúa tu precisión rítmica.",
 "3eca322411ad1891":"Volver a la prueba",
 "cbb2102dc91dafe8":"Este es un solo intento. Cuando termine, vuelve a la prueba; para otro intento, empieza la parte de nuevo.",
-"dfe7f62d22fad602":"Esta prueba va parte por parte. Tocas o aplaudes cada parte y la app la evalúa. La página de cada parte muestra qué usa la app para eso."
+"dfe7f62d22fad602":"Esta prueba va parte por parte. Tocas o aplaudes cada parte y la app la evalúa. La página de cada parte muestra qué usa la app para eso.",
+"fd04bc26efe2e1ef":"Este intento no cuenta. Vuelve a la prueba y empieza la parte de nuevo.",
+"7bbc8a3a7a076a3e":"Esta parte no funciona sin acceso al micrófono. Permítelo en Ajustes y vuelve a tocar Empezar. No se evaluó nada.",
+"87f7323ef483cf86":"En uso ahora: nada. Conecta un teclado o elige el micrófono para empezar.",
+"2b65663dd5d86cb1":"Toca las teclas una tras otra, con la mano que quieras. No hay ningún pulso que seguir.",
+"38c68b1b24b03267":"Se oyeron con claridad: {v0} de {v1}. En una prueba, las demás cuentan como no tocadas."
 }
 }

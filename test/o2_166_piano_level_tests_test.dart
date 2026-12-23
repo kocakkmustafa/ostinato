@@ -16,8 +16,10 @@ import 'package:ostinato/app/piano/piano_task.dart';
 import 'package:ostinato/app/piano/piano_task_screen.dart';
 import 'package:ostinato/app/practice/loop/practice_judge.dart';
 import 'package:ostinato/app/practice/loop/practice_marks.dart';
+import 'package:ostinato/app/practice/loop/practice_outcome.dart';
 import 'package:ostinato/app/practice/loop/practice_progress_store.dart';
 import 'package:ostinato/app/practice/loop/v1_course_catalog.dart';
+import 'package:ostinato/app/practice/loop/v1_course_copy.dart';
 import 'package:ostinato/app/practice/loop/v1_lesson_reader_screen.dart';
 import 'package:ostinato/app/test_flow/test_flow_copy.dart';
 import 'package:ostinato/app/test_flow/test_flow_screen.dart';
@@ -150,6 +152,22 @@ void main() {
           if (spec.form == V1KeyForm.namedKeys) {
             expect({for (final n in line.notes) n.midi}, hasLength(8));
           }
+          if (spec.form == V1KeyForm.bassAndMelody) {
+            // Module 8 has taught C3–G3 and C4–G4, and nothing outside.
+            var before = 64;
+            for (final n in line.notes) {
+              expect(
+                n.midi,
+                n.leftHand
+                    ? inInclusiveRange(48, 55)
+                    : inInclusiveRange(60, 67),
+                reason: why,
+              );
+              if (n.leftHand) continue;
+              expect((n.midi - before).abs(), lessThan(6), reason: why);
+              before = n.midi;
+            }
+          }
           seen.add(task.lesson.practice.sequence!);
         }
         expect(seen.length, greaterThan(20), reason: part.title.en);
@@ -240,6 +258,61 @@ void main() {
     });
   });
 
+  test('the microphone: the share of all notes, not of those it heard', () {
+    final task = _task(
+      pianoLesson('pno-s2-test'),
+      pianoLesson('pno-s2-test').practice.sections[2],
+    );
+    final line = SingleKeyLine.of(task, task.schedule(judgeKeyRun))!;
+    final all = line.score.events.length;
+    bool passes({required int wrong, required int unheard}) => microphonePasses(
+      PracticeRunSummary.of(
+        score: line.score,
+        outcomes: [
+          for (var i = 0; i < all; i++)
+            NoteOutcome(
+              eventIndex: i,
+              bar: 0,
+              pass: 0,
+              mark: i < wrong
+                  ? PracticeMark.differentNote
+                  : i < wrong + unheard
+                  ? PracticeMark.couldNotHear
+                  : PracticeMark.correct,
+            ),
+        ],
+        bpm: 80,
+        openBpm: 80,
+        targetBpm: 80,
+        completed: true,
+        loopUsed: false,
+        waitUsed: false,
+        criteria: PassCriteria.forLesson(task.lesson),
+      ),
+      task.lesson,
+    );
+    final may = all - (all * .85).ceil();
+    expect(passes(wrong: 0, unheard: 0), isTrue);
+    expect(passes(wrong: may, unheard: 0), isTrue);
+    expect(passes(wrong: 0, unheard: may), isTrue);
+    expect(passes(wrong: 1, unheard: may), isFalse, reason: 'together');
+  });
+
+  test('the count for named keys does not reach a part with a tempo', () {
+    final first = pianoLesson('pno-s1-test');
+    expect(first.practice.pass.minCorrect, 7);
+    for (final part in first.practice.sections) {
+      final lesson = part.kind == V1SectionKind.clap
+          ? first.forSection(part)
+          : _task(first, part).lesson;
+      expect(
+        lesson.practice.pass.minCorrect,
+        part.tempo == null ? 7 : null,
+        reason: part.title.en,
+      );
+    }
+  });
+
   group('the page as one try', () {
     testWidgets('named keys with a keyboard: verdict, then back', (t) async {
       final told = <bool>[];
@@ -255,6 +328,9 @@ void main() {
       expect(_key('piano-one-try'), findsOneWidget);
       expect(_key('piano-listen'), findsNothing, reason: 'not before the try');
       expect(_key('piano-click'), findsNothing);
+      expect(_key('piano-pass-rule'), findsOneWidget);
+      expect(find.text(PianoCopy.eitherHand.$1), findsOneWidget);
+      expect(find.text(PianoCopy.rightHand.$1), findsNothing);
       await _tap(t, 'piano-start');
       final keys = [for (final n in task.schedule(judgeKeyRun).notes) n.midi];
       for (final (i, key) in keys.indexed) {
@@ -300,6 +376,7 @@ void main() {
           await _tap(t, 'piano-stop');
         }
         expect(told, isEmpty);
+        expect(find.text(PianoCopy.testNotCounted.$1), findsOneWidget);
         expect(_key('piano-test-verdict'), findsNothing);
         expect(_key('piano-back-to-test'), findsOneWidget);
         await t.pumpWidget(const SizedBox());
@@ -343,6 +420,11 @@ void main() {
         expect(
           t.widget<Text>(_key('piano-test-verdict')).data,
           (wrong == 0 ? TestFlowCopy.partPassed : TestFlowCopy.partNotYet).$1,
+        );
+        // Why it was not enough stands under the verdict.
+        expect(
+          _key('piano-pass-rule'),
+          wrong == 0 ? findsNothing : findsOneWidget,
         );
         await t.pumpWidget(const SizedBox());
         await _settle(t);
@@ -413,6 +495,13 @@ void main() {
         V1LessonReaderScreen(lesson: lesson.lessons.single, checks: _Checks()),
       );
       expect(find.text(TestFlowCopy.bannerPlayed.$1), findsOneWidget);
+      expect(find.text(V1CourseCopy.reasonPiano.$1), findsNothing);
+      expect(_key('v1-reader-reference'), findsNothing);
+      expect(_key('v1-reader-pass-rule'), findsOneWidget);
+      expect(_key('v1-reader-test-flow'), findsOneWidget);
+      // Only playing its parts passes a test.
+      expect(_key('v1-reader-mark-done'), findsNothing);
+      expect(_key('v1-reader-check-0'), findsNothing);
       await t.pumpWidget(const SizedBox());
     }
   });

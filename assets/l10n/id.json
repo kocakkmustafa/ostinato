@@ -2521,6 +2521,11 @@
 "1168c645308a8d40":"Kamu mendengar satu birama ketukan dulu, lalu bermain bersama ketukan. Ketepatan waktumu tidak dinilai.",
 "3eca322411ad1891":"Kembali ke tes",
 "cbb2102dc91dafe8":"Ini satu kali percobaan. Setelah selesai, kembali ke tes; untuk percobaan lagi, mulai bagian itu dari awal.",
-"dfe7f62d22fad602":"Tes ini berjalan bagian demi bagian. Kamu memainkan atau menepukkan setiap bagian dan aplikasi menilainya. Halaman setiap bagian menunjukkan apa yang dipakai aplikasi untuk itu."
+"dfe7f62d22fad602":"Tes ini berjalan bagian demi bagian. Kamu memainkan atau menepukkan setiap bagian dan aplikasi menilainya. Halaman setiap bagian menunjukkan apa yang dipakai aplikasi untuk itu.",
+"fd04bc26efe2e1ef":"Percobaan ini tidak dihitung. Kembali ke tes dan mulai lagi bagian ini.",
+"7bbc8a3a7a076a3e":"Bagian ini tidak bisa berjalan tanpa akses mikrofon. Izinkan di Pengaturan, lalu mulai lagi. Tidak ada yang dinilai.",
+"87f7323ef483cf86":"Sedang dipakai: tidak ada. Sambungkan keyboard atau pilih mikrofon untuk mulai.",
+"2b65663dd5d86cb1":"Mainkan tuts satu per satu, dengan tangan mana saja. Tidak ada ketukan yang harus diikuti.",
+"38c68b1b24b03267":"Terdengar jelas: {v0} dari {v1}. Dalam tes, sisanya dihitung tidak dimainkan."
 }
 }

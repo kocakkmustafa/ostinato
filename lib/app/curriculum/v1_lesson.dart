@@ -111,7 +111,10 @@ final class V1Lesson {
         task: section.title,
         sequence: sequence,
         tempo: section.tempo,
-        pass: practice.pass,
+        // The count belongs to keys looked for one by one, without a tempo.
+        pass: section.tempo == null
+            ? practice.pass
+            : V1Pass(practice.pass.levelDefault, practice.pass.text, null),
         drill: null,
         clap: clap,
         hands: hands,
