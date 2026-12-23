@@ -9,6 +9,7 @@ import 'package:ostinato/app/curriculum/v1_lesson.dart';
 import 'package:ostinato/app/drill/drill_generator.dart';
 import 'package:ostinato/app/drill/drill_screen.dart';
 import 'package:ostinato/app/drill/drill_sound.dart';
+import 'package:ostinato/app/drill/rust_drills.dart';
 import 'package:ostinato/app/practice/loop/practice_progress_store.dart';
 import 'package:ostinato/app/practice/loop/v1_course_catalog.dart';
 import 'package:ostinato/app/practice/loop/v1_lesson_reader_screen.dart';
@@ -74,9 +75,8 @@ void main() {
       expect(asked, _open.keys.toSet());
     });
 
-    test('part 5 of the test plays one string, with nothing before it', () {
-      final drill = _lesson(_testId).practice.drill!;
-      for (final q in generateDrill(drill, seed: 3)) {
+    test('without a reference one string sounds, with nothing before it', () {
+      for (final q in generateDrill(_drill({}), seed: 3)) {
         expect(q.kind, DrillPromptKind.openString);
         expect(q.values, isEmpty);
         expect(q.sound!.notes.single.midi, _open[q.expected]);
@@ -108,6 +108,7 @@ void main() {
         );
       }
       expect(supportsDrill(_drill({'diagram': 'keyboard'})), isFalse);
+      expect(supportsDrill(_drill({'diagram': 'guitar'})), isFalse);
       expect(supportsDrill(_drill({'diagram': 'fretboard'})), isFalse);
     });
   });
@@ -134,10 +135,15 @@ void main() {
       expect(s.isOpen('gtr-s1-m02-01'), isFalse);
     });
 
-    test('part 5 can be generated, yet the test offers no drill that would '
-        'pass it', () {
+    test('part 5 can be asked (by Rust, O2-143), yet no drill passes the '
+        'test', () {
       final l = gtr.lesson(_testId)!;
-      expect(supportsDrill(l.lesson.practice.drill!), isTrue);
+      final part = l.lesson.practice.drill!;
+      expect(isRustDrill(part), isTrue);
+      expect(isPartDrill(part), isTrue);
+      final mine = gtr.lesson(_lessonId)!.lesson.practice.drill!;
+      expect(isRustDrill(mine), isFalse);
+      expect(isPartDrill(mine), isFalse);
       expect(l.drillReady, isFalse);
       expect(l.passable, isFalse);
       expect(state({}).status(l), isNot(V1LessonStatus.drillPassed));
@@ -162,29 +168,22 @@ void main() {
     });
   });
 
-  for (final (id, shown) in [(_lessonId, true), (_testId, false)]) {
-    testWidgets('page of $id: ${shown ? 'offers' : 'offers no'} drill', (
-      tester,
-    ) async {
-      tester.view.physicalSize = const Size(900, 6000);
-      tester.view.devicePixelRatio = 1;
-      addTearDown(tester.view.reset);
-      await tester.pumpWidget(
-        practiceHost(
-          V1LessonReaderScreen(
-            lesson: V1CourseCatalog([_lesson(id)]).lesson(id)!,
-            checks: _Checks(),
-          ),
+  // The page of the test, with its part 5: test/o2_143_six_lessons_test.dart.
+  testWidgets('page of the lesson: offers the drill', (tester) async {
+    tester.view.physicalSize = const Size(900, 6000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(
+      practiceHost(
+        V1LessonReaderScreen(
+          lesson: V1CourseCatalog([_lesson(_lessonId)]).lesson(_lessonId)!,
+          checks: _Checks(),
         ),
-      );
-      await tester.pumpAndSettle();
-      expect(find.byType(V1LessonReaderScreen), findsOneWidget);
-      expect(
-        find.byKey(const Key('v1-reader-drill')),
-        shown ? findsOneWidget : findsNothing,
-      );
-    });
-  }
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('v1-reader-drill')), findsOneWidget);
+  });
 
   for (final (locale, question, first, last) in [
     (

@@ -732,6 +732,206 @@
       "tr": "Nota adı"
     },
     {
+      "id": "chordDiagram",
+      "en": "Which chord does this diagram show?",
+      "tr": "Bu şema hangi akoru gösteriyor?"
+    },
+    {
+      "id": "triadRoman",
+      "en": "In {v0} major, which quality does the triad on {v1} have?",
+      "tr": "{v0} majörde {v1} üzerindeki üçlünün rengi hangisi?"
+    },
+    {
+      "id": "qualityDiminished",
+      "en": "diminished",
+      "tr": "eksik"
+    },
+    {
+      "id": "guitarPart",
+      "en": "Tap this part on the guitar: {v0}",
+      "tr": "Gitarda bu bölüme dokun: {v0}"
+    },
+    {
+      "id": "partHeadstock",
+      "en": "headstock",
+      "tr": "baş"
+    },
+    {
+      "id": "partTuningPeg",
+      "en": "tuning peg",
+      "tr": "burgu"
+    },
+    {
+      "id": "partNut",
+      "en": "nut",
+      "tr": "üst eşik"
+    },
+    {
+      "id": "partNeck",
+      "en": "neck",
+      "tr": "sap"
+    },
+    {
+      "id": "partFretWire",
+      "en": "fret wire",
+      "tr": "perde teli"
+    },
+    {
+      "id": "partBody",
+      "en": "body",
+      "tr": "gövde"
+    },
+    {
+      "id": "partBridge",
+      "en": "bridge",
+      "tr": "köprü"
+    },
+    {
+      "id": "pointLabel",
+      "en": "Point {v0}: {v1}",
+      "tr": "Nokta {v0}: {v1}"
+    },
+    {
+      "id": "pointHeadstock",
+      "en": "the flat piece at the far end of the guitar",
+      "tr": "gitarın uzak ucundaki yassı parça"
+    },
+    {
+      "id": "pointTuningPeg",
+      "en": "a small knob at the side of the flat end piece",
+      "tr": "uçtaki yassı parçanın yanında küçük bir düğme"
+    },
+    {
+      "id": "pointNut",
+      "en": "the small bar where the strings leave the flat end piece",
+      "tr": "tellerin uçtaki yassı parçadan çıktığı küçük çubuk"
+    },
+    {
+      "id": "pointNeck",
+      "en": "the long, narrow piece under the strings",
+      "tr": "tellerin altındaki uzun, dar parça"
+    },
+    {
+      "id": "pointFretWire",
+      "en": "a thin metal line across the long, narrow piece",
+      "tr": "uzun, dar parçayı enine kesen ince metal çizgi"
+    },
+    {
+      "id": "pointBody",
+      "en": "the large, wide piece of the guitar",
+      "tr": "gitarın büyük, geniş parçası"
+    },
+    {
+      "id": "pointBridge",
+      "en": "the bar that holds the strings on the large piece",
+      "tr": "telleri büyük parçada tutan çubuk"
+    },
+    {
+      "id": "stringNote",
+      "en": "What is the open note of string {v0}?",
+      "tr": "{v0}. telin açık sesi hangisi?"
+    },
+    {
+      "id": "careOrder",
+      "en": "Put the steps in order. Tap the first step first.",
+      "tr": "Adımları sıraya koy. Önce ilk adıma dokun."
+    },
+    {
+      "id": "careWipe",
+      "en": "Right after you play: wipe the strings and the neck",
+      "tr": "Çalar çalmaz: telleri ve sapı sil"
+    },
+    {
+      "id": "careLoosen",
+      "en": "Before a trip or a long break: loosen the strings a little",
+      "tr": "Yolculuktan ya da uzun aradan önce: telleri biraz gevşet"
+    },
+    {
+      "id": "careCase",
+      "en": "Then: put the guitar in its case",
+      "tr": "Sonra: gitarı kılıfına koy"
+    },
+    {
+      "id": "careHumidity",
+      "en": "While it is stored: keep the case away from heat and damp",
+      "tr": "Kılıfında dururken: sıcaktan ve nemden uzak tut"
+    },
+    {
+      "id": "careTuning",
+      "en": "When you take it out again: check the tuning",
+      "tr": "Yeniden çıkarınca: akordu kontrol et"
+    },
+    {
+      "id": "orderPlaced",
+      "en": "{v0} of {v1} steps are in their place. The order is:",
+      "tr": "{v1} adımdan {v0} tanesi yerinde. Sıra şöyle:"
+    },
+    {
+      "id": "orderScore",
+      "en": "{v0} of {v1} steps were in their place on the first try. Passing needs {v2}.",
+      "tr": "İlk denemede {v1} adımdan {v0} tanesi yerindeydi. Geçmek için {v2} gerekir."
+    },
+    {
+      "id": "repeatStart",
+      "en": "Repeat start",
+      "tr": "Tekrar başı"
+    },
+    {
+      "id": "repeatEnd",
+      "en": "Repeat end",
+      "tr": "Tekrar sonu"
+    },
+    {
+      "id": "firstEnding",
+      "en": "1st ending",
+      "tr": "1. son"
+    },
+    {
+      "id": "secondEnding",
+      "en": "2nd ending",
+      "tr": "2. son"
+    },
+    {
+      "id": "chartRepeatStart",
+      "en": "Chord chart. Highlighted: a thick line, a thin line and two dots before the first bar.",
+      "tr": "Akor çizelgesi. Vurgulanan: ilk ölçüden önce bir kalın çizgi, bir ince çizgi ve iki nokta."
+    },
+    {
+      "id": "chartRepeatEnd",
+      "en": "Chord chart. Highlighted: two dots, a thin line and a thick line after the fourth bar.",
+      "tr": "Akor çizelgesi. Vurgulanan: dördüncü ölçüden sonra iki nokta, bir ince çizgi ve bir kalın çizgi."
+    },
+    {
+      "id": "chartEnding",
+      "en": "Chord chart. Highlighted: a bracket with the number {v0} over one bar.",
+      "tr": "Akor çizelgesi. Vurgulanan: bir ölçünün üstünde {v0} sayılı bir köşeli çizgi."
+    },
+    {
+      "id": "chartDoubleBar",
+      "en": "Chord chart. Highlighted: two thin lines after the last bar.",
+      "tr": "Akor çizelgesi. Vurgulanan: son ölçüden sonra iki ince çizgi."
+    },
+    {
+      "id": "shapeOpen",
+      "en": "String {v0}: open",
+      "tr": "{v0}. tel: açık"
+    },
+    {
+      "id": "shapeMuted",
+      "en": "String {v0}: not played",
+      "tr": "{v0}. tel: çalınmaz"
+    },
+    {
+      "id": "shapeFret",
+      "en": "String {v0}: fret {v1}",
+      "tr": "{v0}. tel: {v1}. perde"
+    },
+    {
+      "id": "startOne",
+      "en": "Start the drill",
+      "tr": "Alıştırmayı başlat"
+    },
+    {
       "id": "passedPlaying",
       "en": "You passed the questions. Going back saves the lesson as done; its playing part is not measured.",
       "tr": "Soruları geçtin. Geri dönünce ders yapıldı olarak kaydedilir; çalma bölümü ölçülmez."

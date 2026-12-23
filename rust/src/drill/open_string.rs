@@ -1,8 +1,8 @@
 //! `diagram_match` + `set: open_string_by_ear` (O2-146): duyulan açık tel.
 //!
-//! Kaynak: `content/v1/gtr/gtr-s1-m01-13.json` (altı tel, ilk 5 soruda önce 6. tel) ve
-//! `content/v1/gtr/gtr-s1-test.json` 5. bölüm (karşılaştırma teli yok). Dart
+//! Kaynak: `content/v1/gtr/gtr-s1-m01-13.json` (altı tel, ilk 5 soruda önce 6. tel). Dart
 //! karşılığı `drill_generator.dart` `openString`; seçenek sırası `strings` sırasıdır.
+//! Seviye 1 sınavının 5. bölümünü `lesson_sets.rs` sorar (O2-143).
 
 use super::rng::SplitMix64;
 use super::{DrillError, Question};

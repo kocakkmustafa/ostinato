@@ -73,7 +73,6 @@ void main() {
       'ear/ear-s2-m06-07',
       'ear/ear-s2-m08-01',
       'gtr/gtr-s1-m01-13',
-      'gtr/gtr-s1-test',
       'gtr/gtr-s3-m14-09',
     ]) {
       final drill = drillOf(path);

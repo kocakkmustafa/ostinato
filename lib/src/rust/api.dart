@@ -8,7 +8,7 @@
 import 'frb_generated.dart';
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 
-// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`
+// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`
 
 /// Değerlendirme geçmişini FSRS-6 ile baştan oynatır ve bugünkü durumu verir
 /// (OST-080 dilim 2). Saf: saat ve rastgelelik yok; "şimdi" girdidir.
@@ -70,6 +70,189 @@ ProgressRecord? restartProgress({
   at: at,
   deviceId: deviceId,
 );
+
+/// Pratik ekranının nota yargısı (Dart `judgeNote`). Uzun sürebilir: arayüz iş
+/// parçacığından çağrılmaz.
+///
+/// # Errors
+/// Geçersiz hız, nota ya da sonlu olmayan ses.
+NoteJudgeAnswer judgePracticeNote({required NoteJudgeInput input}) =>
+    RustLib.instance.api.crateApiJudgePracticeNote(input: input);
+
+/// `set` kümesinden `count` soru; parametreler `drill/lesson_sets.rs`.
+///
+/// # Errors
+/// Bu parametrelerle soru kurulamıyor; ileti yalnız geliştirici içindir.
+List<LessonDrillQuestion> lessonDrill({
+  required String set_,
+  required List<String> pool,
+  required List<String> keys,
+  required PlatformInt64 count,
+  required PlatformInt64 seed,
+}) => RustLib.instance.api.crateApiLessonDrill(
+  set_: set_,
+  pool: pool,
+  keys: keys,
+  count: count,
+  seed: seed,
+);
+
+/// Kalan altı dersin ekran sorusu (O2-143). Türe göre `values`: basış (`022000`), ton + derece, bölüm, tel
+/// numarası, doğru sıra, MIDI numarası ya da işaret.
+class LessonDrillQuestion {
+  final String kind;
+  final List<String> values;
+  final List<String> options;
+
+  /// `options` içindeki yeri.
+  final PlatformInt64 answer;
+
+  const LessonDrillQuestion({
+    required this.kind,
+    required this.values,
+    required this.options,
+    required this.answer,
+  });
+
+  @override
+  int get hashCode =>
+      kind.hashCode ^ values.hashCode ^ options.hashCode ^ answer.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is LessonDrillQuestion &&
+          runtimeType == other.runtimeType &&
+          kind == other.kind &&
+          values == other.values &&
+          options == other.options &&
+          answer == other.answer;
+}
+
+/// Dart `NoteJudgement`.
+class NoteJudgeAnswer {
+  final NoteJudgeMark mark;
+  final NoteJudgeReason? reason;
+  final PlatformInt64? attackIndex;
+  final PlatformInt64? observedMidi;
+  final double? centsFromExpected;
+
+  const NoteJudgeAnswer({
+    required this.mark,
+    this.reason,
+    this.attackIndex,
+    this.observedMidi,
+    this.centsFromExpected,
+  });
+
+  @override
+  int get hashCode =>
+      mark.hashCode ^
+      reason.hashCode ^
+      attackIndex.hashCode ^
+      observedMidi.hashCode ^
+      centsFromExpected.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is NoteJudgeAnswer &&
+          runtimeType == other.runtimeType &&
+          mark == other.mark &&
+          reason == other.reason &&
+          attackIndex == other.attackIndex &&
+          observedMidi == other.observedMidi &&
+          centsFromExpected == other.centsFromExpected;
+}
+
+/// Bir beklenen notanın yargı işi (O2-145; Dart `NoteJudgeRequest`). Yerler örnek sırasıdır.
+class NoteJudgeInput {
+  /// Süzülmüş mikrofon sesi, -1 ile 1 arası. Bellekte kalır, yazılmaz.
+  final Float64List samples;
+  final PlatformInt64 sampleRate;
+  final NoteJudgeKind kind;
+  final PlatformInt64? expectedMidi;
+
+  /// Beklenen saldırı ve arama aralığı.
+  final PlatformInt64 expectedIndex;
+  final PlatformInt64 searchFrom;
+  final PlatformInt64 searchTo;
+  final PlatformInt64 analysisMs;
+  final double? roomFloorDb;
+
+  /// Uygulamanın sesi duyuluyordu: yargı verilmez.
+  final bool playback;
+
+  /// Aralığın bir kısmı kaydedilmedi: yargı verilmez.
+  final bool incomplete;
+
+  /// Dart `JudgeConfig`: yargının okuduğu üç değer.
+  final PlatformInt64 skipAfterOnsetMs;
+  final PlatformInt64 minAnalysisMs;
+  final double clipPeak;
+
+  const NoteJudgeInput({
+    required this.samples,
+    required this.sampleRate,
+    required this.kind,
+    this.expectedMidi,
+    required this.expectedIndex,
+    required this.searchFrom,
+    required this.searchTo,
+    required this.analysisMs,
+    this.roomFloorDb,
+    required this.playback,
+    required this.incomplete,
+    required this.skipAfterOnsetMs,
+    required this.minAnalysisMs,
+    required this.clipPeak,
+  });
+
+  @override
+  int get hashCode =>
+      samples.hashCode ^
+      sampleRate.hashCode ^
+      kind.hashCode ^
+      expectedMidi.hashCode ^
+      expectedIndex.hashCode ^
+      searchFrom.hashCode ^
+      searchTo.hashCode ^
+      analysisMs.hashCode ^
+      roomFloorDb.hashCode ^
+      playback.hashCode ^
+      incomplete.hashCode ^
+      skipAfterOnsetMs.hashCode ^
+      minAnalysisMs.hashCode ^
+      clipPeak.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is NoteJudgeInput &&
+          runtimeType == other.runtimeType &&
+          samples == other.samples &&
+          sampleRate == other.sampleRate &&
+          kind == other.kind &&
+          expectedMidi == other.expectedMidi &&
+          expectedIndex == other.expectedIndex &&
+          searchFrom == other.searchFrom &&
+          searchTo == other.searchTo &&
+          analysisMs == other.analysisMs &&
+          roomFloorDb == other.roomFloorDb &&
+          playback == other.playback &&
+          incomplete == other.incomplete &&
+          skipAfterOnsetMs == other.skipAfterOnsetMs &&
+          minAnalysisMs == other.minAnalysisMs &&
+          clipPeak == other.clipPeak;
+}
+
+enum NoteJudgeKind { pitch, onset, degree }
+
+/// Dart `PracticeMark`; bekleyen nota burada yoktur, yargı onu vermez.
+enum NoteJudgeMark { correct, differentNote, couldNotHear }
+
+/// Dart `HearingReason`; atlanan nota burada yoktur, yargı onu vermez.
+enum NoteJudgeReason { noAttack, tooQuiet, tooLoud, unclear, appPlayback }
 
 /// Dart `BestAttempt`.
 class ProgressAttempt {

@@ -115,11 +115,54 @@ enum DrillPromptKind {
   /// YENİ-54: two-choice, TAB number or note name (`v0` = the situation id).
   tabOrNote,
 
-  /// O2-146, heard: "Which open string was it?" (options: string numbers).
+  // O2-143: the six lessons whose questions come from Rust (`rust_drills.dart`).
+
+  /// "Which chord does this diagram show?"
+  chordDiagram,
+
+  /// "In {key} major, which quality does the triad on {numeral} have?"
+  triadRoman,
+
+  /// "Tap this part on the guitar: {part}"; options are the figure's points.
+  guitarPart,
+
+  /// "What is the open note of string {n}?"
+  stringNote,
+
+  /// Steps to put in order; [DrillQuestion.order] is the right one.
+  careOrder,
+
+  /// Heard: "Which open string was it?" (options: string numbers). From Rust
+  /// in the Level 1 test, from this file in its lesson (O2-146).
   openString,
 
-  /// The same after a known string (`v0` = its number).
+  /// O2-146: the same after a known string (`v0` = its number).
   openStringAfter,
+
+  /// "What is the highlighted sign?" on a chord chart.
+  chartSign,
+}
+
+/// O2-143: what a question of `rust_drills.dart` draws.
+sealed class DrillFigure {
+  const DrillFigure();
+}
+
+/// A chord diagram: string 6 to string 1, `x` not played, else the fret.
+final class ChordShapeFigure extends DrillFigure {
+  const ChordShapeFigure(this.frets);
+  final String frets;
+}
+
+/// The guitar with one numbered point per option.
+final class GuitarPartsFigure extends DrillFigure {
+  const GuitarPartsFigure();
+}
+
+/// The lesson's chord chart with one sign highlighted.
+final class ChordChartFigure extends DrillFigure {
+  const ChordChartFigure(this.sign);
+  final String sign;
 }
 
 enum DrillEntryKind { rhythm, melody }
@@ -254,6 +297,8 @@ final class DrillQuestion {
     this.keys = const [],
     this.staves = const [],
     this.finger,
+    this.figure,
+    this.order = const [],
   });
 
   final DrillPromptKind kind;
@@ -296,6 +341,16 @@ final class DrillQuestion {
 
   /// Hand diagram: the marked finger (1 index … 4 little); null = no hand.
   final int? finger;
+
+  /// O2-143: chord diagram, guitar or chord chart to draw, or null.
+  final DrillFigure? figure;
+
+  /// Steps in the right order; empty = not an ordering question. [options]
+  /// then holds the same steps as shown.
+  final List<String> order;
+
+  /// What the question counts for: every step of an order is one answer.
+  int get points => order.isEmpty ? 1 : order.length;
 
   String get expected => options[answer];
 
@@ -505,9 +560,8 @@ bool supportsDrill(V1Drill drill) {
   if (diagram == 'keyboard') return set == 'major_scale_steps';
   if (diagram == 'hand') return set == 'fretting_finger_numbers';
   if (set == 'fretting_finger_numbers') return false;
-  if (set == 'open_string_by_ear') {
-    return diagram == null || diagram == 'guitar';
-  }
+  // With `diagram: guitar` it is part 5 of the Level 1 test, asked by Rust.
+  if (set == 'open_string_by_ear') return diagram == null;
   return diagram == null || diagram == 'fretboard';
 }
 

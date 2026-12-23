@@ -21,6 +21,7 @@ import '../../ui_copy.dart';
 import '../../drill/drill_copy.dart';
 import '../../drill/drill_generator.dart' show supportsDrill;
 import '../../drill/drill_screen.dart';
+import '../../drill/rust_drills.dart';
 import '../../account_connection.dart';
 import '../../ostinato_release_policy.dart';
 import '../camera/camera_hold_screen.dart';
@@ -126,9 +127,17 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
     AppTranslationsDelegate.ensureCourse(_l.lesson.course).then((_) {
       if (mounted) setState(() {});
     });
+    // O2-143: without the Rust bridge these lessons stay read and self-check.
+    if (_rustDrill) {
+      RustDrills.shared.load().then((_) {
+        if (mounted) setState(() {});
+      });
+    }
   }
 
-  late final List<bool> _ticks = List.filled(_itemCount, false);
+  /// What is ticked, by [_itemKeys]: the list changes when a drill closes or
+  /// opens again while the page is shown (O2-143).
+  final Set<Object> _ticked = {};
   bool _saving = false;
   bool _saveFailed = false;
   bool _tunerMissed = false;
@@ -175,7 +184,24 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
   bool get _isTuner => _l.availability == V1LessonAvailability.tuner;
 
   /// F2.6: a `D` lesson whose drill this build can generate.
-  bool get _hasDrill => _l.drillReady || _cameraDrill;
+  bool get _hasDrill =>
+      (_l.drillReady || _cameraDrill || _partDrill) &&
+      !RustDrills.shared.closes(_l.lesson.practice.anyDrill);
+
+  bool get _rustDrill => switch (_l.lesson.practice.anyDrill) {
+    final drill? => isRustDrill(drill),
+    null => false,
+  };
+
+  /// O2-143: one part of a held test that can be done on screen (the ear part
+  /// of the Level 1 test). Passing it records no lesson check: the
+  /// test stays held. Like every test part it counts for the weekly goal.
+  bool get _partDrill =>
+      _l.availability == V1LessonAvailability.held &&
+      switch (_l.lesson.practice.anyDrill) {
+        final drill? => isPartDrill(drill),
+        null => false,
+      };
 
   /// YENİ-14: a drill-only lesson (measurement all `D`) whose drill this build
   /// cannot generate. Its task text describes on-screen questions, which
@@ -219,7 +245,9 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
   /// A lesson that is only a drill: no playing or singing part.
   bool get _drillOnly => _l.lesson.practice.measurement.every((m) => m == 'D');
 
-  DrillPassNote get _passNote => _cameraDrill
+  DrillPassNote get _passNote => _partDrill
+      ? DrillPassNote.testPart
+      : _cameraDrill
       ? DrillPassNote.cameraLesson
       : _drillOnly
       ? DrillPassNote.lesson
@@ -264,15 +292,21 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
           lessonId: _l.lesson.id,
           course: _l.lesson.course,
           passNote: _passNote,
-          wayBack: WayBackCard(
-            wayBack: widget.wayBack,
-            ids: _l.lesson.practice.goBack,
-            heading: V1CourseCopy.wayBackFailed,
-          ),
+          // The lessons a test names belong to all its parts, not to this one.
+          wayBack: _partDrill
+              ? null
+              : WayBackCard(
+                  wayBack: widget.wayBack,
+                  ids: _l.lesson.practice.goBack,
+                  heading: V1CourseCopy.wayBackFailed,
+                ),
         ),
       ),
     );
-    if (passed != true || !mounted) return;
+    if (!mounted) return;
+    // The bridge may have failed on the way: show the closed state then.
+    if (passed != true) return setState(() {});
+    if (_partDrill) return;
     if (_cameraDrill) {
       setState(() => _drillPassed = true);
     } else {
@@ -300,9 +334,9 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
     super.dispose();
   }
 
-  int get _itemCount => _l.lesson.selfCheck.isNotEmpty
-      ? _l.lesson.selfCheck.length
-      : _genericItems.length;
+  List<Object> get _itemKeys => _l.lesson.selfCheck.isNotEmpty
+      ? _l.lesson.selfCheck
+      : [for (final (copy, _) in _genericItems) copy];
 
   List<(UiCopy, Map<String, Object?>)> get _genericItems {
     final target = _l.lesson.practice.tempo?.target;
@@ -679,11 +713,13 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
                   onPressed: _saving ? null : () => unawaited(_openDrill()),
                   icon: const Icon(Icons.quiz_outlined),
                   label: Text(
-                    uiText(
-                      context,
-                      DrillCopy.start,
-                      values: {'v0': lesson.practice.anyDrill!.count},
-                    ),
+                    lesson.practice.anyDrill!.type == 'ordering'
+                        ? uiText(context, DrillCopy.startOne)
+                        : uiText(
+                            context,
+                            DrillCopy.start,
+                            values: {'v0': lesson.practice.anyDrill!.count},
+                          ),
                   ),
                 ),
               ]),
@@ -759,8 +795,9 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
                   ),
               ]),
             // Nothing was judged on a page without a drill or test: offered,
-            // not asked for. A drill or test part says it after a miss.
-            if (!done && !_hasTestFlow && !_hasDrill)
+            // not asked for. A drill or test part says it after a miss; the ear
+            // part of the Level 1 test leaves it here (O2-143).
+            if (!done && !_hasTestFlow && (!_hasDrill || _partDrill))
               WayBackCard(
                 wayBack: widget.wayBack,
                 ids: lesson.practice.goBack,
@@ -836,7 +873,8 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
     TextStyle body,
   ) {
     final palette = OstinatoPalette.of(context);
-    final allTicked = _ticks.every((t) => t);
+    final keys = _itemKeys;
+    final allTicked = _ticked.containsAll(keys);
     // Passed by answers or a test: no list of ticks the learner never made.
     final passed =
         _check?.evidence == V1CheckEvidence.drillPass ||
@@ -860,12 +898,14 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
           key: Key('v1-reader-check-$i'),
           contentPadding: EdgeInsets.zero,
           controlAffinity: ListTileControlAffinity.leading,
-          value: done || _ticks[i],
+          value: done || _ticked.contains(keys[i]),
           onChanged: done
               ? null
-              : (v) => setState(() {
-                  _ticks[i] = v ?? false;
-                }),
+              : (v) => setState(
+                  () => v ?? false
+                      ? _ticked.add(keys[i])
+                      : _ticked.remove(keys[i]),
+                ),
           title: Text(items[i], style: body),
         ),
       if (done)
@@ -908,7 +948,8 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
         const SizedBox(height: OstinatoSpace.sm),
         FilledButton(
           key: const Key('v1-reader-mark-done'),
-          onPressed: allTicked &&
+          onPressed:
+              allTicked &&
                   !_saving &&
                   (!_cameraDrill || _drillPassed) &&
                   (_voice == null || _sung)

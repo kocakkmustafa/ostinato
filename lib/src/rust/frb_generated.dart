@@ -66,7 +66,7 @@ class RustLib extends BaseEntrypoint<RustLibApi, RustLibApiImpl, RustLibWire> {
   String get codegenVersion => '2.13.0';
 
   @override
-  int get rustContentHash => 1861597140;
+  int get rustContentHash => -803300961;
 
   static const kDefaultExternalLibraryLoaderConfig =
       ExternalLibraryLoaderConfig(
@@ -82,6 +82,16 @@ abstract class RustLibApi extends BaseApi {
     required ProgressRecord record,
     required PlatformInt64 at,
     required String deviceId,
+  });
+
+  NoteJudgeAnswer crateApiJudgePracticeNote({required NoteJudgeInput input});
+
+  List<LessonDrillQuestion> crateApiLessonDrill({
+    required String set_,
+    required List<String> pool,
+    required List<String> keys,
+    required PlatformInt64 count,
+    required PlatformInt64 seed,
   });
 
   ProgressLedger crateApiMergeProgress({
@@ -142,6 +152,66 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   );
 
   @override
+  NoteJudgeAnswer crateApiJudgePracticeNote({required NoteJudgeInput input}) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_box_autoadd_note_judge_input(input, serializer);
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 2)!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_note_judge_answer,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kCrateApiJudgePracticeNoteConstMeta,
+        argValues: [input],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiJudgePracticeNoteConstMeta => const TaskConstMeta(
+    debugName: "judge_practice_note",
+    argNames: ["input"],
+  );
+
+  @override
+  List<LessonDrillQuestion> crateApiLessonDrill({
+    required String set_,
+    required List<String> pool,
+    required List<String> keys,
+    required PlatformInt64 count,
+    required PlatformInt64 seed,
+  }) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_String(set_, serializer);
+          sse_encode_list_String(pool, serializer);
+          sse_encode_list_String(keys, serializer);
+          sse_encode_i_64(count, serializer);
+          sse_encode_i_64(seed, serializer);
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 3)!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_lesson_drill_question,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kCrateApiLessonDrillConstMeta,
+        argValues: [set_, pool, keys, count, seed],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiLessonDrillConstMeta => const TaskConstMeta(
+    debugName: "lesson_drill",
+    argNames: ["set_", "pool", "keys", "count", "seed"],
+  );
+
+  @override
   ProgressLedger crateApiMergeProgress({
     required ProgressLedger mine,
     required ProgressLedger theirs,
@@ -152,7 +222,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           final serializer = SseSerializer(generalizedFrbRustBinding);
           sse_encode_box_autoadd_progress_ledger(mine, serializer);
           sse_encode_box_autoadd_progress_ledger(theirs, serializer);
-          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 2)!;
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 4)!;
         },
         codec: SseCodec(
           decodeSuccessData: sse_decode_progress_ledger,
@@ -183,7 +253,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           sse_encode_box_autoadd_progress_record(record, serializer);
           sse_encode_i_64(at, serializer);
           sse_encode_String(deviceId, serializer);
-          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 3)!;
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 5)!;
         },
         codec: SseCodec(
           decodeSuccessData: sse_decode_opt_box_autoadd_progress_record,
@@ -214,7 +284,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           sse_encode_list_srs_review(reviews, serializer);
           sse_encode_f_64(daysSinceLast, serializer);
           sse_encode_f_64(desiredRetention, serializer);
-          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 4)!;
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 6)!;
         },
         codec: SseCodec(
           decodeSuccessData: sse_decode_srs_schedule,
@@ -254,6 +324,18 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   PlatformInt64 dco_decode_box_autoadd_i_64(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return dco_decode_i_64(raw);
+  }
+
+  @protected
+  NoteJudgeInput dco_decode_box_autoadd_note_judge_input(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_note_judge_input(raw);
+  }
+
+  @protected
+  NoteJudgeReason dco_decode_box_autoadd_note_judge_reason(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_note_judge_reason(raw);
   }
 
   @protected
@@ -299,6 +381,40 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  LessonDrillQuestion dco_decode_lesson_drill_question(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 4)
+      throw Exception('unexpected arr length: expect 4 but see ${arr.length}');
+    return LessonDrillQuestion(
+      kind: dco_decode_String(arr[0]),
+      values: dco_decode_list_String(arr[1]),
+      options: dco_decode_list_String(arr[2]),
+      answer: dco_decode_i_64(arr[3]),
+    );
+  }
+
+  @protected
+  List<String> dco_decode_list_String(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_String).toList();
+  }
+
+  @protected
+  List<LessonDrillQuestion> dco_decode_list_lesson_drill_question(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>)
+        .map(dco_decode_lesson_drill_question)
+        .toList();
+  }
+
+  @protected
+  Float64List dco_decode_list_prim_f_64_strict(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw as Float64List;
+  }
+
+  @protected
   Uint8List dco_decode_list_prim_u_8_strict(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return raw as Uint8List;
@@ -337,6 +453,63 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  NoteJudgeAnswer dco_decode_note_judge_answer(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 5)
+      throw Exception('unexpected arr length: expect 5 but see ${arr.length}');
+    return NoteJudgeAnswer(
+      mark: dco_decode_note_judge_mark(arr[0]),
+      reason: dco_decode_opt_box_autoadd_note_judge_reason(arr[1]),
+      attackIndex: dco_decode_opt_box_autoadd_i_64(arr[2]),
+      observedMidi: dco_decode_opt_box_autoadd_i_64(arr[3]),
+      centsFromExpected: dco_decode_opt_box_autoadd_f_64(arr[4]),
+    );
+  }
+
+  @protected
+  NoteJudgeInput dco_decode_note_judge_input(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 14)
+      throw Exception('unexpected arr length: expect 14 but see ${arr.length}');
+    return NoteJudgeInput(
+      samples: dco_decode_list_prim_f_64_strict(arr[0]),
+      sampleRate: dco_decode_i_64(arr[1]),
+      kind: dco_decode_note_judge_kind(arr[2]),
+      expectedMidi: dco_decode_opt_box_autoadd_i_64(arr[3]),
+      expectedIndex: dco_decode_i_64(arr[4]),
+      searchFrom: dco_decode_i_64(arr[5]),
+      searchTo: dco_decode_i_64(arr[6]),
+      analysisMs: dco_decode_i_64(arr[7]),
+      roomFloorDb: dco_decode_opt_box_autoadd_f_64(arr[8]),
+      playback: dco_decode_bool(arr[9]),
+      incomplete: dco_decode_bool(arr[10]),
+      skipAfterOnsetMs: dco_decode_i_64(arr[11]),
+      minAnalysisMs: dco_decode_i_64(arr[12]),
+      clipPeak: dco_decode_f_64(arr[13]),
+    );
+  }
+
+  @protected
+  NoteJudgeKind dco_decode_note_judge_kind(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return NoteJudgeKind.values[raw as int];
+  }
+
+  @protected
+  NoteJudgeMark dco_decode_note_judge_mark(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return NoteJudgeMark.values[raw as int];
+  }
+
+  @protected
+  NoteJudgeReason dco_decode_note_judge_reason(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return NoteJudgeReason.values[raw as int];
+  }
+
+  @protected
   double? dco_decode_opt_box_autoadd_f_64(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return raw == null ? null : dco_decode_box_autoadd_f_64(raw);
@@ -346,6 +519,12 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   PlatformInt64? dco_decode_opt_box_autoadd_i_64(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return raw == null ? null : dco_decode_box_autoadd_i_64(raw);
+  }
+
+  @protected
+  NoteJudgeReason? dco_decode_opt_box_autoadd_note_judge_reason(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null ? null : dco_decode_box_autoadd_note_judge_reason(raw);
   }
 
   @protected
@@ -558,6 +737,22 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  NoteJudgeInput sse_decode_box_autoadd_note_judge_input(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_note_judge_input(deserializer));
+  }
+
+  @protected
+  NoteJudgeReason sse_decode_box_autoadd_note_judge_reason(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_note_judge_reason(deserializer));
+  }
+
+  @protected
   ProgressCheck sse_decode_box_autoadd_progress_check(
     SseDeserializer deserializer,
   ) {
@@ -605,6 +800,56 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   PlatformInt64 sse_decode_i_64(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     return deserializer.buffer.getPlatformInt64();
+  }
+
+  @protected
+  LessonDrillQuestion sse_decode_lesson_drill_question(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_kind = sse_decode_String(deserializer);
+    var var_values = sse_decode_list_String(deserializer);
+    var var_options = sse_decode_list_String(deserializer);
+    var var_answer = sse_decode_i_64(deserializer);
+    return LessonDrillQuestion(
+      kind: var_kind,
+      values: var_values,
+      options: var_options,
+      answer: var_answer,
+    );
+  }
+
+  @protected
+  List<String> sse_decode_list_String(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <String>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_String(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<LessonDrillQuestion> sse_decode_list_lesson_drill_question(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <LessonDrillQuestion>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_lesson_drill_question(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  Float64List sse_decode_list_prim_f_64_strict(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var len_ = sse_decode_i_32(deserializer);
+    return deserializer.buffer.getFloat64List(len_);
   }
 
   @protected
@@ -683,6 +928,79 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  NoteJudgeAnswer sse_decode_note_judge_answer(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_mark = sse_decode_note_judge_mark(deserializer);
+    var var_reason = sse_decode_opt_box_autoadd_note_judge_reason(deserializer);
+    var var_attackIndex = sse_decode_opt_box_autoadd_i_64(deserializer);
+    var var_observedMidi = sse_decode_opt_box_autoadd_i_64(deserializer);
+    var var_centsFromExpected = sse_decode_opt_box_autoadd_f_64(deserializer);
+    return NoteJudgeAnswer(
+      mark: var_mark,
+      reason: var_reason,
+      attackIndex: var_attackIndex,
+      observedMidi: var_observedMidi,
+      centsFromExpected: var_centsFromExpected,
+    );
+  }
+
+  @protected
+  NoteJudgeInput sse_decode_note_judge_input(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_samples = sse_decode_list_prim_f_64_strict(deserializer);
+    var var_sampleRate = sse_decode_i_64(deserializer);
+    var var_kind = sse_decode_note_judge_kind(deserializer);
+    var var_expectedMidi = sse_decode_opt_box_autoadd_i_64(deserializer);
+    var var_expectedIndex = sse_decode_i_64(deserializer);
+    var var_searchFrom = sse_decode_i_64(deserializer);
+    var var_searchTo = sse_decode_i_64(deserializer);
+    var var_analysisMs = sse_decode_i_64(deserializer);
+    var var_roomFloorDb = sse_decode_opt_box_autoadd_f_64(deserializer);
+    var var_playback = sse_decode_bool(deserializer);
+    var var_incomplete = sse_decode_bool(deserializer);
+    var var_skipAfterOnsetMs = sse_decode_i_64(deserializer);
+    var var_minAnalysisMs = sse_decode_i_64(deserializer);
+    var var_clipPeak = sse_decode_f_64(deserializer);
+    return NoteJudgeInput(
+      samples: var_samples,
+      sampleRate: var_sampleRate,
+      kind: var_kind,
+      expectedMidi: var_expectedMidi,
+      expectedIndex: var_expectedIndex,
+      searchFrom: var_searchFrom,
+      searchTo: var_searchTo,
+      analysisMs: var_analysisMs,
+      roomFloorDb: var_roomFloorDb,
+      playback: var_playback,
+      incomplete: var_incomplete,
+      skipAfterOnsetMs: var_skipAfterOnsetMs,
+      minAnalysisMs: var_minAnalysisMs,
+      clipPeak: var_clipPeak,
+    );
+  }
+
+  @protected
+  NoteJudgeKind sse_decode_note_judge_kind(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var inner = sse_decode_i_32(deserializer);
+    return NoteJudgeKind.values[inner];
+  }
+
+  @protected
+  NoteJudgeMark sse_decode_note_judge_mark(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var inner = sse_decode_i_32(deserializer);
+    return NoteJudgeMark.values[inner];
+  }
+
+  @protected
+  NoteJudgeReason sse_decode_note_judge_reason(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var inner = sse_decode_i_32(deserializer);
+    return NoteJudgeReason.values[inner];
+  }
+
+  @protected
   double? sse_decode_opt_box_autoadd_f_64(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
 
@@ -699,6 +1017,19 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
     if (sse_decode_bool(deserializer)) {
       return (sse_decode_box_autoadd_i_64(deserializer));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  NoteJudgeReason? sse_decode_opt_box_autoadd_note_judge_reason(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_note_judge_reason(deserializer));
     } else {
       return null;
     }
@@ -949,6 +1280,24 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  void sse_encode_box_autoadd_note_judge_input(
+    NoteJudgeInput self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_note_judge_input(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_note_judge_reason(
+    NoteJudgeReason self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_note_judge_reason(self, serializer);
+  }
+
+  @protected
   void sse_encode_box_autoadd_progress_check(
     ProgressCheck self,
     SseSerializer serializer,
@@ -1000,6 +1349,49 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   void sse_encode_i_64(PlatformInt64 self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     serializer.buffer.putPlatformInt64(self);
+  }
+
+  @protected
+  void sse_encode_lesson_drill_question(
+    LessonDrillQuestion self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_String(self.kind, serializer);
+    sse_encode_list_String(self.values, serializer);
+    sse_encode_list_String(self.options, serializer);
+    sse_encode_i_64(self.answer, serializer);
+  }
+
+  @protected
+  void sse_encode_list_String(List<String> self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_String(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_lesson_drill_question(
+    List<LessonDrillQuestion> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_lesson_drill_question(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_prim_f_64_strict(
+    Float64List self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    serializer.buffer.putFloat64List(self);
   }
 
   @protected
@@ -1073,6 +1465,68 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  void sse_encode_note_judge_answer(
+    NoteJudgeAnswer self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_note_judge_mark(self.mark, serializer);
+    sse_encode_opt_box_autoadd_note_judge_reason(self.reason, serializer);
+    sse_encode_opt_box_autoadd_i_64(self.attackIndex, serializer);
+    sse_encode_opt_box_autoadd_i_64(self.observedMidi, serializer);
+    sse_encode_opt_box_autoadd_f_64(self.centsFromExpected, serializer);
+  }
+
+  @protected
+  void sse_encode_note_judge_input(
+    NoteJudgeInput self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_list_prim_f_64_strict(self.samples, serializer);
+    sse_encode_i_64(self.sampleRate, serializer);
+    sse_encode_note_judge_kind(self.kind, serializer);
+    sse_encode_opt_box_autoadd_i_64(self.expectedMidi, serializer);
+    sse_encode_i_64(self.expectedIndex, serializer);
+    sse_encode_i_64(self.searchFrom, serializer);
+    sse_encode_i_64(self.searchTo, serializer);
+    sse_encode_i_64(self.analysisMs, serializer);
+    sse_encode_opt_box_autoadd_f_64(self.roomFloorDb, serializer);
+    sse_encode_bool(self.playback, serializer);
+    sse_encode_bool(self.incomplete, serializer);
+    sse_encode_i_64(self.skipAfterOnsetMs, serializer);
+    sse_encode_i_64(self.minAnalysisMs, serializer);
+    sse_encode_f_64(self.clipPeak, serializer);
+  }
+
+  @protected
+  void sse_encode_note_judge_kind(
+    NoteJudgeKind self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.index, serializer);
+  }
+
+  @protected
+  void sse_encode_note_judge_mark(
+    NoteJudgeMark self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.index, serializer);
+  }
+
+  @protected
+  void sse_encode_note_judge_reason(
+    NoteJudgeReason self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.index, serializer);
+  }
+
+  @protected
   void sse_encode_opt_box_autoadd_f_64(double? self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
 
@@ -1092,6 +1546,19 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     sse_encode_bool(self != null, serializer);
     if (self != null) {
       sse_encode_box_autoadd_i_64(self, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_opt_box_autoadd_note_judge_reason(
+    NoteJudgeReason? self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_note_judge_reason(self, serializer);
     }
   }
 

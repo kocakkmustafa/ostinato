@@ -7,6 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ostinato/app/curriculum/v1_lesson.dart';
 import 'package:ostinato/app/drill/drill_generator.dart';
 import 'package:ostinato/app/drill/drill_theory.dart';
+import 'package:ostinato/app/drill/rust_drills.dart';
 import 'package:ostinato/app/practice/loop/v1_course_catalog.dart';
 
 V1Lesson lesson(String id) => V1Lesson.fromJson(
@@ -135,12 +136,13 @@ void main() {
     );
   });
 
-  // YENİ-5: the two guitar lessons whose set needs art or glyphs are
-  // an explicit, reasoned exception list; each has its own named test.
-  // Honest state: the generator refuses them and the lesson shows no drill
-  // (drillReady false) instead of promising one.
+  // YENİ-5: the three guitar lessons whose set needs art, audio or glyphs are
+  // an explicit, reasoned exception list; each has its own named test. This
+  // generator still refuses them. O2-143: their questions come from Rust; two
+  // are open that way, the Level 1 test stays held (only its ear part runs).
   const unsupportedLessons = <String, String>{
     'gtr-s1-m01-01': 'guitar parts illustration',
+    'gtr-s1-test': 'open strings by ear',
     'gtr-s2-m07-08': 'repeat-sign glyphs',
   };
   final catalog = V1CourseCatalog([
@@ -149,15 +151,19 @@ void main() {
         V1Lesson.fromJson(jsonDecode(f.readAsStringSync())),
   ]);
   for (final MapEntry(key: id, value: why) in unsupportedLessons.entries) {
-    test('$id ($why): drill closed, no drill promised in the UI', () {
+    test('$id ($why): no Dart producer, open only through Rust', () {
       final drill = lesson(id).practice.drill!;
       expect(supportsDrill(drill), isFalse, reason: id);
       expect(() => generateDrill(drill, seed: 1), throwsUnsupportedError);
-      expect(catalog.lessons.firstWhere((l) => l.id == id).drillReady, isFalse);
+      expect(isRustDrill(drill), isTrue, reason: id);
+      expect(
+        catalog.lessons.firstWhere((l) => l.id == id).drillReady,
+        id != 'gtr-s1-test',
+      );
     });
   }
 
-  test('sets needing art or a keyboard stay closed', () {
+  test('sets needing art, audio or a keyboard have no Dart producer', () {
     for (final id in unsupportedLessons.keys) {
       final drill = lesson(id).practice.drill!;
       expect(supportsDrill(drill), isFalse, reason: id);

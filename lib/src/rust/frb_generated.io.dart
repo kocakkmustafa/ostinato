@@ -33,6 +33,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   PlatformInt64 dco_decode_box_autoadd_i_64(dynamic raw);
 
   @protected
+  NoteJudgeInput dco_decode_box_autoadd_note_judge_input(dynamic raw);
+
+  @protected
+  NoteJudgeReason dco_decode_box_autoadd_note_judge_reason(dynamic raw);
+
+  @protected
   ProgressCheck dco_decode_box_autoadd_progress_check(dynamic raw);
 
   @protected
@@ -54,6 +60,18 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   PlatformInt64 dco_decode_i_64(dynamic raw);
 
   @protected
+  LessonDrillQuestion dco_decode_lesson_drill_question(dynamic raw);
+
+  @protected
+  List<String> dco_decode_list_String(dynamic raw);
+
+  @protected
+  List<LessonDrillQuestion> dco_decode_list_lesson_drill_question(dynamic raw);
+
+  @protected
+  Float64List dco_decode_list_prim_f_64_strict(dynamic raw);
+
+  @protected
   Uint8List dco_decode_list_prim_u_8_strict(dynamic raw);
 
   @protected
@@ -72,10 +90,28 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   List<SrsReview> dco_decode_list_srs_review(dynamic raw);
 
   @protected
+  NoteJudgeAnswer dco_decode_note_judge_answer(dynamic raw);
+
+  @protected
+  NoteJudgeInput dco_decode_note_judge_input(dynamic raw);
+
+  @protected
+  NoteJudgeKind dco_decode_note_judge_kind(dynamic raw);
+
+  @protected
+  NoteJudgeMark dco_decode_note_judge_mark(dynamic raw);
+
+  @protected
+  NoteJudgeReason dco_decode_note_judge_reason(dynamic raw);
+
+  @protected
   double? dco_decode_opt_box_autoadd_f_64(dynamic raw);
 
   @protected
   PlatformInt64? dco_decode_opt_box_autoadd_i_64(dynamic raw);
+
+  @protected
+  NoteJudgeReason? dco_decode_opt_box_autoadd_note_judge_reason(dynamic raw);
 
   @protected
   ProgressCheck? dco_decode_opt_box_autoadd_progress_check(dynamic raw);
@@ -138,6 +174,16 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   PlatformInt64 sse_decode_box_autoadd_i_64(SseDeserializer deserializer);
 
   @protected
+  NoteJudgeInput sse_decode_box_autoadd_note_judge_input(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  NoteJudgeReason sse_decode_box_autoadd_note_judge_reason(
+    SseDeserializer deserializer,
+  );
+
+  @protected
   ProgressCheck sse_decode_box_autoadd_progress_check(
     SseDeserializer deserializer,
   );
@@ -167,6 +213,22 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   PlatformInt64 sse_decode_i_64(SseDeserializer deserializer);
 
   @protected
+  LessonDrillQuestion sse_decode_lesson_drill_question(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<String> sse_decode_list_String(SseDeserializer deserializer);
+
+  @protected
+  List<LessonDrillQuestion> sse_decode_list_lesson_drill_question(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  Float64List sse_decode_list_prim_f_64_strict(SseDeserializer deserializer);
+
+  @protected
   Uint8List sse_decode_list_prim_u_8_strict(SseDeserializer deserializer);
 
   @protected
@@ -193,10 +255,30 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   List<SrsReview> sse_decode_list_srs_review(SseDeserializer deserializer);
 
   @protected
+  NoteJudgeAnswer sse_decode_note_judge_answer(SseDeserializer deserializer);
+
+  @protected
+  NoteJudgeInput sse_decode_note_judge_input(SseDeserializer deserializer);
+
+  @protected
+  NoteJudgeKind sse_decode_note_judge_kind(SseDeserializer deserializer);
+
+  @protected
+  NoteJudgeMark sse_decode_note_judge_mark(SseDeserializer deserializer);
+
+  @protected
+  NoteJudgeReason sse_decode_note_judge_reason(SseDeserializer deserializer);
+
+  @protected
   double? sse_decode_opt_box_autoadd_f_64(SseDeserializer deserializer);
 
   @protected
   PlatformInt64? sse_decode_opt_box_autoadd_i_64(SseDeserializer deserializer);
+
+  @protected
+  NoteJudgeReason? sse_decode_opt_box_autoadd_note_judge_reason(
+    SseDeserializer deserializer,
+  );
 
   @protected
   ProgressCheck? sse_decode_opt_box_autoadd_progress_check(
@@ -274,6 +356,18 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  void sse_encode_box_autoadd_note_judge_input(
+    NoteJudgeInput self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_note_judge_reason(
+    NoteJudgeReason self,
+    SseSerializer serializer,
+  );
+
+  @protected
   void sse_encode_box_autoadd_progress_check(
     ProgressCheck self,
     SseSerializer serializer,
@@ -305,6 +399,27 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void sse_encode_i_64(PlatformInt64 self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_lesson_drill_question(
+    LessonDrillQuestion self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_String(List<String> self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_list_lesson_drill_question(
+    List<LessonDrillQuestion> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_prim_f_64_strict(
+    Float64List self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_list_prim_u_8_strict(
@@ -343,11 +458,41 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  void sse_encode_note_judge_answer(
+    NoteJudgeAnswer self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_note_judge_input(
+    NoteJudgeInput self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_note_judge_kind(NoteJudgeKind self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_note_judge_mark(NoteJudgeMark self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_note_judge_reason(
+    NoteJudgeReason self,
+    SseSerializer serializer,
+  );
+
+  @protected
   void sse_encode_opt_box_autoadd_f_64(double? self, SseSerializer serializer);
 
   @protected
   void sse_encode_opt_box_autoadd_i_64(
     PlatformInt64? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_note_judge_reason(
+    NoteJudgeReason? self,
     SseSerializer serializer,
   );
 
