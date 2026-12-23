@@ -184,6 +184,16 @@ class WholeRunTest(unittest.TestCase):
                 next(run.ios(udid, folder, True))
             started.assert_not_called()
 
+    def test_a_simulator_that_cannot_be_asked_or_holds_the_app_is_left_alone(self):
+        udid = "0A1B2C3D-0A1B-0A1B-0A1B-0A1B2C3D4E5F"
+        with tempfile.TemporaryDirectory() as folder:
+            (Path(folder) / "Info.plist").write_bytes(plistlib.dumps({"CFBundleIdentifier": run.PACKAGE}))
+            for answer, reason in (({"side_effect": run.Stop("simctl: no such device")}, "no such device"),
+                                   ({"return_value": run.PACKAGE}, "--wipe")):
+                with mock.patch.object(run, "sh", **answer) as sh, self.assertRaisesRegex(run.Stop, reason):
+                    next(run.ios(udid, folder))
+                self.assertEqual([c.args[2] for c in sh.call_args_list], ["listapps"])
+
 
 if __name__ == "__main__":
     unittest.main()

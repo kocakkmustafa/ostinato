@@ -202,19 +202,26 @@ final class SpeedScenes {
     }
   }
 
-  /// Opens every closed module on the page and notes each one by its key.
+  /// Opens every closed module on the page; a module counts as open only
+  /// when its arrow says so afterwards.
   Future<void> _openModules(Set<Key> open) async {
     var opened = 0;
     for (final e in _all(_isModuleHeader).toList()) {
       final tile = e.widget as ListTile;
       final arrow = tile.trailing;
-      open.add(tile.title!.key!);
       if (arrow is AnimatedRotation && arrow.turns == 0) {
         tile.onTap!();
         opened++;
       }
     }
     if (opened > 0) await wait(_stepTime);
+    for (final e in _all(_isModuleHeader)) {
+      final tile = e.widget as ListTile;
+      final arrow = tile.trailing;
+      if (arrow is AnimatedRotation && arrow.turns != 0) {
+        open.add(tile.title!.key!);
+      }
+    }
   }
 
   static const _step = 400.0;

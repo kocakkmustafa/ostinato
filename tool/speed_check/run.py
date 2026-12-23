@@ -150,7 +150,8 @@ def ios(udid, app, wipe=False):
     with open(os.path.join(app, "Info.plist"), "rb") as f:
         if plistlib.load(f).get("CFBundleIdentifier") != PACKAGE:
             raise Stop("this is not the Ostinato app")
-    if not subprocess.run([*simctl, "get_app_container", udid, PACKAGE], capture_output=True).returncode:
+    # A simulator that cannot be asked stops here, it does not count as empty.
+    if PACKAGE in sh(*simctl, "listapps", udid):
         if not wipe:
             raise Stop("the app is on this simulator already: --wipe removes it with its data")
         sh(*simctl, "uninstall", udid, PACKAGE)
