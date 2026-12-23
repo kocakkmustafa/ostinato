@@ -626,6 +626,16 @@ void main() {
       return checks;
     }
 
+    Future<void> tickAll(WidgetTester tester) async {
+      final n = find.byType(CheckboxListTile).evaluate().length;
+      for (var i = 0; i < n; i++) {
+        final box = find.byKey(Key('v1-reader-check-$i'));
+        if (tester.widget<CheckboxListTile>(box).value != true) {
+          await _tap(tester, 'v1-reader-check-$i');
+        }
+      }
+    }
+
     for (final id in _six) {
       testWidgets('$id: opens, and records what it may', (tester) async {
         final checks = await read(tester, id);
@@ -672,7 +682,7 @@ void main() {
         RustDrills.shared = RustDrills(
           loader: () async => throw StateError('no library'),
         );
-        await read(tester, id);
+        final checks = await read(tester, id);
         expect(find.byKey(const Key('v1-reader-drill')), findsNothing);
         expect(find.byKey(const Key('v1-reader-check-0')), findsOneWidget);
         final banner = switch (id) {
@@ -680,6 +690,48 @@ void main() {
           _ => V1CourseCopy.bannerDrill,
         };
         expect(find.text(banner.$1), findsOneWidget);
+        await tickAll(tester);
+        await _tap(tester, 'v1-reader-mark-done');
+        expect(checks.checks[id]!.evidence, V1CheckEvidence.selfReport);
+      });
+
+      testWidgets('$id: a bridge that fails while the page is open leaves '
+          'a self-check that can be finished', (tester) async {
+        final gate = Completer<void>();
+        RustDrills.shared = RustDrills(loader: () => gate.future);
+        final checks = await read(tester, id);
+        final before = find.byType(CheckboxListTile).evaluate().length;
+        await _tap(tester, 'v1-reader-check-0');
+        gate.completeError(StateError('no library'));
+        await tester.pumpAndSettle();
+        final after = find.byType(CheckboxListTile).evaluate().length;
+        expect(after, lessThanOrEqualTo(before));
+        expect(after, greaterThan(0));
+        await tickAll(tester);
+        await _tap(tester, 'v1-reader-mark-done');
+        expect(checks.checks[id]!.evidence, V1CheckEvidence.selfReport);
+      });
+
+      testWidgets('$id: a bridge that comes back while the page is open '
+          'opens the drill', (tester) async {
+        final gate = Completer<void>();
+        var tries = 0;
+        RustDrills.shared = RustDrills(
+          loader: () async {
+            if (++tries == 1) throw StateError('not yet');
+            await gate.future;
+          },
+        );
+        await RustDrills.shared.load();
+        final checks = await read(tester, id);
+        expect(find.byKey(const Key('v1-reader-drill')), findsNothing);
+        gate.complete();
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull);
+        expect(find.byKey(const Key('v1-reader-drill')), findsOneWidget);
+        await tickAll(tester);
+        await _tap(tester, 'v1-reader-mark-done');
+        expect(checks.checks[id]!.evidence, V1CheckEvidence.selfReport);
       });
     }
 
