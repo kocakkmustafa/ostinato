@@ -18,8 +18,8 @@
 	     yok, yalnız uygulama işlevi.
 	     2026-12-02 (OST-164) ProductInteraction GEREKÇESİ: bu tür bilinçli
 	     FAZLA beyandır (eksik beyan ret nedeni, fazla beyan zarar vermez).
-	     Yazılı kaynak K16 tasarımıdır (docs/sync/K16-ilerleme-senkronu.md:169,
-	     ders ilerlemesi senkronu açılınca eklenecek). Bu kodda senkron KAPALI
+	     Yazılı kaynak ders ilerlemesi eşitlemesidir (docs/sync/O2-088-D-phone-sync.md;
+	     açılınca bu tür gerçekten toplanır). Bu kodda senkron KAPALI
 	     (ostinatoProgressSyncAvailable=false, lib/app/ostinato_release_policy.dart)
 	     ve ağ çağrısı yok; yani bugün ürün etkileşimi cihaz dışına çıkmıyor.
 	     Deneme defteri (motion_trial_ledger) satın alma kaydı olarak

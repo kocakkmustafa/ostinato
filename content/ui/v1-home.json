@@ -43,13 +43,8 @@
     },
     {
       "id": "progressBody",
-      "en": "Your lesson results, streak and weekly goal are kept on this device. If you sign in to a Motion account and agree, they sync to your account so you can continue on another device.",
-      "tr": "Ders sonuçların, serin ve haftalık hedefin bu cihazda tutulur. Motion hesabına giriş yapıp onay verirsen hesabına eşitlenir ve başka cihazda devam edebilirsin."
-    },
-    {
-      "id": "progressBodyLocal",
-      "en": "Your lesson results, streak and weekly goal stay on this device; this release does not sync them to an account. Your account is used for your membership.",
-      "tr": "Ders sonuçların, serin ve haftalık hedefin bu cihazda kalır; bu sürüm bunları hesaba eşitlemez. Hesabın üyeliğin için kullanılır."
+      "en": "Your lesson results, streak and weekly goal are saved on this device. Signing in to an account does not copy them to another device.",
+      "tr": "Ders sonuçların, serin ve haftalık hedefin bu cihazda kayıtlı. Hesaba giriş yapmak onları başka bir cihaza kopyalamaz."
     },
     {
       "id": "homeSubtitle",

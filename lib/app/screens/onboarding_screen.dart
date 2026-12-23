@@ -7,7 +7,6 @@ import '../design/ostinato_theme.dart';
 import '../design/ostinato_tokens.dart';
 import '../design/widgets.dart';
 import '../onboarding_store.dart';
-import '../ostinato_release_policy.dart';
 import '../practice/loop/v1_paywall_copy.dart';
 import '../ui_copy.dart';
 import 'v1_home_copy.dart';
@@ -277,13 +276,7 @@ class _WelcomeStep extends StatelessWidget {
       _SensorCard(
         title: uiText(context, V1HomeCopy.progressTitle),
         key: const Key('onboarding-progress-card'),
-        // Sync is closed in this release: progress stays on the device.
-        body: uiText(
-          context,
-          ostinatoProgressSyncAvailable
-              ? V1HomeCopy.progressBody
-              : V1HomeCopy.progressBodyLocal,
-        ),
+        body: uiText(context, V1HomeCopy.progressBody),
       ),
     ],
   );

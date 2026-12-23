@@ -27,16 +27,13 @@ abstract final class V1HomeCopy {
     'Kamera yalnız birkaç kurulum dersinde kullanılır: ellerin için ayna olarak, oturuş dersinde de ne kadar eğildiğine dair ipucu için. İzni o derste isteriz. Görüntü cihazda işlenir. Diğer dersler kamerasız çalışır.',
   );
   static const UiCopy progressTitle = ('Your progress', 'İlerlemen');
-  static const UiCopy progressBody = (
-    'Your lesson results, streak and weekly goal are kept on this device. If you sign in to a Motion account and agree, they sync to your account so you can continue on another device.',
-    'Ders sonuçların, serin ve haftalık hedefin bu cihazda tutulur. Motion hesabına giriş yapıp onay verirsen hesabına eşitlenir ve başka cihazda devam edebilirsin.',
-  );
 
-  /// [progressBody] while `ostinatoProgressSyncAvailable` is false: this
-  /// release keeps progress on the device (store review 2026-11-02).
-  static const UiCopy progressBodyLocal = (
-    'Your lesson results, streak and weekly goal stay on this device; this release does not sync them to an account. Your account is used for your membership.',
-    'Ders sonuçların, serin ve haftalık hedefin bu cihazda kalır; bu sürüm bunları hesaba eşitlemez. Hesabın üyeliğin için kullanılır.',
+  /// True with lesson sync off and on: also when it is on, each person turns it
+  /// on for each account on each phone, and the streak and the weekly goal are
+  /// not part of it (O2-091).
+  static const UiCopy progressBody = (
+    'Your lesson results, streak and weekly goal are saved on this device. Signing in to an account does not copy them to another device.',
+    'Ders sonuçların, serin ve haftalık hedefin bu cihazda kayıtlı. Hesaba giriş yapmak onları başka bir cihaza kopyalamaz.',
   );
   static const UiCopy homeSubtitle = (
     'Measured practice. Tuner. Weekly goal.',
@@ -88,7 +85,6 @@ abstract final class V1HomeCopy {
     cameraBody,
     progressTitle,
     progressBody,
-    progressBodyLocal,
     homeSubtitle,
     homeIntro,
     guitarCardOpen,
