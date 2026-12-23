@@ -84,7 +84,7 @@
     {
       "id": "clickMicrophone",
       "en": "The click runs together with the microphone, so your phone may ask for microphone access. Its sound is not used or kept.",
-      "tr": "Klik mikrofonla birlikte çalışır; bu yüzden telefonun mikrofon izni isteyebilir. Mikrofonun sesi kullanılmaz, saklanmaz."
+      "tr": "Klik mikrofonla birlikte çalışır; bu yüzden telefonun mikrofon izni isteyebilir. Bu sırada gelen ses değerlendirilmez ve saklanmaz."
     },
     {
       "id": "noClick",
@@ -98,13 +98,13 @@
     },
     {
       "id": "rightHand",
-      "en": "Right hand",
-      "tr": "Sağ el"
+      "en": "Hand: right",
+      "tr": "El: sağ"
     },
     {
       "id": "leftHand",
-      "en": "Left hand",
-      "tr": "Sol el"
+      "en": "Hand: left",
+      "tr": "El: sol"
     },
     {
       "id": "countIn",
