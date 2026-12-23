@@ -1,0 +1,241 @@
+package com.yulalab.ostinato
+
+import io.flutter.plugin.common.EventChannel
+import org.junit.Assert.*
+import org.junit.Test
+
+class MidiInputTest {
+  private class FakeSystem : MidiSystem {
+    var available = true
+    var connected = listOf<MidiDeviceEntry>()
+    var added: ((MidiDeviceEntry) -> Unit)? = null
+    var removed: ((Int) -> Unit)? = null
+    var failWatch = false
+    var failOpen = false
+    /** Null: the answer to open() waits in [waiting]. */
+    var openResult: (() -> AutoCloseable?)? = { AutoCloseable { closed++ } }
+    val waiting = mutableListOf<(AutoCloseable?) -> Unit>()
+    val listeners = mutableMapOf<Int, MidiSystem.Listener>()
+    var opens = 0
+    var closed = 0
+
+    override fun isAvailable() = available
+    override fun watch(added: (MidiDeviceEntry) -> Unit, removed: (Int) -> Unit) {
+      if (failWatch) throw SecurityException("no")
+      this.added = added
+      this.removed = removed
+    }
+    override fun unwatch() { added = null; removed = null }
+    override fun devices() = connected
+    override fun open(device: MidiDeviceEntry, listener: MidiSystem.Listener, opened: (AutoCloseable?) -> Unit) {
+      if (failOpen) throw IllegalStateException("no")
+      opens++
+      listeners[device.id] = listener
+      openResult?.let { opened(it()) } ?: waiting.add(opened)
+    }
+  }
+
+  private class Sink : EventChannel.EventSink {
+    val log = mutableListOf<String>()
+    override fun success(event: Any?) {
+      val e = event as Map<*, *>
+      val bytes = (e["bytes"] as? ByteArray)?.joinToString(" ") { "%02x".format(it) }
+      log += listOfNotNull(e["type"], e["id"], bytes, (e["timeUs"] as Long?)?.let { "@$it" }).joinToString(" ")
+    }
+    override fun error(code: String, message: String?, details: Any?) { log += "error $code" }
+    override fun endOfStream() = fail("the stream must stay open")
+  }
+
+  private val system = FakeSystem()
+  private val sink = Sink()
+  private val queue = mutableListOf<() -> Unit>()
+  private val later = mutableListOf<() -> Unit>()
+  private var nowNs = 1_000_000L
+  private val input = MidiInput(system, { ms, work -> (if (ms == 0L) queue else later) += work }, { nowNs })
+  private val keys = MidiDeviceEntry(7, "Keys", listOf(0))
+
+  private fun runMain() { while (queue.isNotEmpty()) queue.removeAt(0)() }
+  private fun runLater() { while (later.isNotEmpty()) later.removeAt(0)() }
+  private fun play(vararg bytes: Int, at: Long = 0, device: Int = 7, output: Int = 0) =
+    system.listeners.getValue(device).onBytes(output, ByteArray(bytes.size) { bytes[it].toByte() }, at)
+  private fun start() {
+    system.connected = listOf(keys)
+    input.setVisible(true)
+    input.onListen(null, sink)
+  }
+
+  @Test fun notesArriveInOrderWithTheirOwnTime() {
+    start()
+    play(0x90, 60, 80, at = 500_000)
+    play(0x80, 60, 0, at = 600_000)
+    runMain()
+    assertEquals(listOf("ready", "connected 7:0", "bytes 7:0 90 3c 50 @500", "bytes 7:0 80 3c 00 @600"), sink.log)
+  }
+
+  @Test fun missingOrFutureTimeBecomesNow() {
+    start()
+    play(0x90, 60, 80, at = 0)
+    play(0x80, 60, 0, at = 9_000_000)
+    runMain()
+    assertEquals(listOf("bytes 7:0 90 3c 50 @1000", "bytes 7:0 80 3c 00 @1000"), sink.log.drop(2))
+  }
+
+  @Test fun clockComesFourTimesASecondAtMostTheRestAlways() {
+    start()
+    play(0xF8)
+    play(0xF8)
+    play(0xFE)
+    play(0xF8, 0x90, 60, 80)
+    nowNs += 249_000_000
+    play(0xF8)
+    nowNs += 1_000_000
+    play(0xF8)
+    runMain()
+    assertEquals(
+      listOf("bytes 7:0 f8 @1000", "bytes 7:0 fe @1000", "bytes 7:0 f8 90 3c 50 @1000", "bytes 7:0 f8 @251000"),
+      sink.log.drop(2),
+    )
+  }
+
+  @Test fun pulledCableIsReportedAfterTheLastNoteAndNothingFollows() {
+    start()
+    play(0x90, 60, 80)
+    runMain()
+    play(0x90, 61, 80) // Still in the queue when the device goes.
+    nowNs = 2_000_000
+    system.removed!!(7)
+    runMain()
+    assertEquals(listOf("bytes 7:0 90 3c 50 @1000", "lost 7:0 @2000"), sink.log.drop(2))
+    assertEquals(1, system.closed)
+    system.removed!!(7)
+    assertEquals(4, sink.log.size)
+  }
+
+  @Test fun pluggingInAgainOpensAgain() {
+    start()
+    system.removed!!(7)
+    system.added!!(MidiDeviceEntry(8, "Keys", listOf(0)))
+    play(0x90, 60, 80, device = 8)
+    runMain()
+    assertEquals(listOf("lost 7:0 @1000", "connected 8:0", "bytes 8:0 90 3c 50 @1000"), sink.log.drop(2))
+  }
+
+  @Test fun announcedTwiceIsOpenedOnceAndNoOutputIsNoSource() {
+    start()
+    system.added!!(keys)
+    system.added!!(MidiDeviceEntry(9, "Lamp", emptyList()))
+    assertEquals(1, system.opens)
+    assertEquals(listOf("ready", "connected 7:0"), sink.log)
+  }
+
+  @Test fun twoOutputsAreTwoSources() {
+    system.connected = listOf(MidiDeviceEntry(7, "Keys", listOf(0, 2)))
+    input.setVisible(true)
+    input.onListen(null, sink)
+    play(0xFE, output = 2)
+    runMain()
+    system.removed!!(7)
+    assertEquals(
+      listOf("ready", "connected 7:0", "connected 7:2", "bytes 7:2 fe @1000", "lost 7:0 @1000", "lost 7:2 @1000"),
+      sink.log,
+    )
+  }
+
+  @Test fun backgroundClosesAndReturnOpensAgain() {
+    start()
+    play(0x90, 60, 80) // Waits in the queue; must not arrive after the suspension.
+    input.setVisible(false)
+    input.setVisible(false)
+    runMain()
+    assertEquals(listOf("suspended @1000"), sink.log.drop(2))
+    assertEquals(1, system.closed)
+    assertNull(system.added)
+    input.setVisible(true)
+    assertEquals(listOf("ready", "connected 7:0"), sink.log.drop(3))
+    assertEquals(2, system.opens)
+  }
+
+  @Test fun nothingIsTouchedWhileNobodyListensOrTheAppIsHidden() {
+    system.connected = listOf(keys)
+    input.setVisible(true)
+    input.setVisible(false)
+    input.onListen(null, sink)
+    assertEquals(0, system.opens)
+    assertEquals(listOf("suspended @1000"), sink.log)
+    input.setVisible(true)
+    assertEquals(1, system.opens)
+  }
+
+  @Test fun cancelClosesAndSaysNothingMore() {
+    start()
+    play(0x90, 60, 80)
+    input.onCancel(null)
+    runMain()
+    input.setVisible(false)
+    assertEquals(1, system.closed)
+    assertEquals(2, sink.log.size)
+  }
+
+  @Test fun listeningAgainWithoutCancelClosesTheOldDevices() {
+    start()
+    val second = Sink()
+    input.onListen(null, second)
+    assertEquals(1, system.closed)
+    assertEquals(listOf("ready", "connected 7:0"), second.log)
+  }
+
+  @Test fun deviceThatOpensTooLateIsClosedAtOnce() {
+    system.openResult = null
+    start()
+    system.removed!!(7)
+    system.waiting.single()(AutoCloseable { system.closed++ })
+    assertEquals(1, system.closed)
+    assertEquals("lost 7:0 @1000", sink.log.last())
+  }
+
+  @Test fun deviceThatCannotBeOpenedIsLostAndMayComeBack() {
+    system.openResult = { null }
+    start()
+    assertEquals(listOf("ready", "connected 7:0"), sink.log)
+    runLater()
+    assertEquals(2, system.opens)
+    assertEquals(listOf("ready", "connected 7:0", "lost 7:0 @1000"), sink.log)
+    system.failOpen = true
+    system.added!!(keys)
+    runLater()
+    assertEquals("lost 7:0 @1000", sink.log.last())
+    system.failOpen = false
+    system.openResult = { AutoCloseable { throw java.io.IOException("gone") } }
+    system.added!!(keys)
+    system.removed!!(7) // A failing close is no crash.
+    assertEquals("lost 7:0 @1000", sink.log.last())
+  }
+
+  @Test fun aRefusalThatPassesIsNeverSeenAndNoTryFollowsTheEnd() {
+    system.openResult = { null }
+    start()
+    system.openResult = { AutoCloseable { system.closed++ } }
+    runLater()
+    play(0x90, 60, 80)
+    runMain()
+    assertEquals(listOf("ready", "connected 7:0", "bytes 7:0 90 3c 50 @1000"), sink.log)
+    system.openResult = { null }
+    system.added!!(MidiDeviceEntry(8, "Keys", listOf(0)))
+    input.setVisible(false)
+    runLater()
+    assertEquals(3, system.opens)
+  }
+
+  @Test fun noMidiAndARefusingSystemAreErrorsNotCrashes() {
+    system.available = false
+    start()
+    input.setVisible(false)
+    input.setVisible(true)
+    assertEquals(listOf("error midi_unavailable"), sink.log)
+    system.available = true
+    system.failWatch = true
+    input.onListen(null, sink)
+    assertEquals(listOf("ready", "error midi_unavailable"), sink.log.drop(1))
+    assertEquals(0, system.opens)
+  }
+}

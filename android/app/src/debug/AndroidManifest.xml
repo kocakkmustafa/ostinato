@@ -4,4 +4,24 @@
          to allow setting breakpoints, to provide hot reload, etc.
     -->
     <uses-permission android:name="android.permission.INTERNET"/>
+    <!-- O2-161: the virtual keyboard, debug builds only (VirtualKeyboard.kt).
+         Switched off until the probe "plugs it in". -->
+    <application>
+        <service
+            android:name=".VirtualKeyboardService"
+            android:enabled="false"
+            android:exported="true"
+            android:permission="android.permission.BIND_MIDI_DEVICE_SERVICE">
+            <intent-filter>
+                <action android:name="android.media.midi.MidiDeviceService"/>
+            </intent-filter>
+            <meta-data
+                android:name="android.media.midi.MidiDeviceService"
+                android:resource="@xml/virtual_keyboard"/>
+        </service>
+        <provider
+            android:name=".VirtualKeyboardProvider"
+            android:authorities="${applicationId}.virtualkeyboard"
+            android:exported="false"/>
+    </application>
 </manifest>
