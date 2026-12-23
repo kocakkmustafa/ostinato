@@ -1371,7 +1371,12 @@ class _StageHomeScreenState extends State<StageHomeScreen>
               constraints: BoxConstraints(
                 // Short screens: the band takes at most 17% so the body and Play
                 // keep their room (05h-1; taller screens unchanged).
-                maxHeight: height > 700 ? 340 : height * 0.17,
+                // Large text: 30%, or the exercise has no line left (O2-072).
+                maxHeight: height <= 700
+                    ? height * 0.17
+                    : stageLargeText(context)
+                    ? height * 0.3
+                    : 340,
               ),
               child: SingleChildScrollView(child: content),
             ),
@@ -1948,12 +1953,13 @@ class _StageHomeScreenState extends State<StageHomeScreen>
     );
   }
 
-  /// The three buttons share one row while every word fits its third; when one
-  /// does not (large text, a long language), each takes the width of its own
-  /// text and the row wraps, so no word is broken (O2-072).
+  /// The three buttons share one row, in thirds or, when a word is wider than
+  /// its third, by the width of their words. When large words do not fit in
+  /// one row, the first button takes its own row, and then each: no word is
+  /// broken (O2-072).
   Widget _handles(BuildContext context) {
     const room = EdgeInsets.symmetric(
-      horizontal: OstinatoSpace.md,
+      horizontal: OstinatoSpace.sm,
       vertical: OstinatoSpace.xs,
     );
     final style = hankenText(size: OstinatoType.body, weight: FontWeight.w500);
@@ -1979,11 +1985,15 @@ class _StageHomeScreenState extends State<StageHomeScreen>
       handle('stage-handle-path', StageCopy.handlePath, StageHandle.path),
       handle('stage-handle-setup', StageCopy.handleSetup, StageHandle.setup),
     ];
-    final word = _widestWord(context, style, <String>[
-      uiText(context, StageCopy.handleOther),
-      uiText(context, StageCopy.handlePath),
-      uiText(context, StageCopy.handleSetup),
-    ]);
+    final large = stageLargeText(context);
+    final needs = <double>[
+      for (final label in <UiCopy>[
+        StageCopy.handleOther,
+        StageCopy.handlePath,
+        StageCopy.handleSetup,
+      ])
+        _widestWord(context, style, uiText(context, label)) + room.horizontal,
+    ];
     return Padding(
       padding: const EdgeInsets.fromLTRB(
         OstinatoSpace.lg,
@@ -1994,19 +2004,37 @@ class _StageHomeScreenState extends State<StageHomeScreen>
       child: LayoutBuilder(
         key: const Key('stage-handles'),
         builder: (context, box) {
-          final third = (box.maxWidth - OstinatoSpace.sm * 2) / 3;
-          if (word > third - room.horizontal) {
-            return Wrap(
-              spacing: OstinatoSpace.sm,
-              runSpacing: OstinatoSpace.sm,
-              children: handles,
-            );
-          }
-          return Row(
+          const gap = OstinatoSpace.sm;
+          final third = (box.maxWidth - gap * 2) / 3;
+          bool fits(int from) =>
+              needs.skip(from).fold(-gap, (sum, n) => sum + n + gap) <=
+              box.maxWidth;
+          final thirds = needs.every((n) => n <= third) || !large && !fits(0);
+          Widget row(int from) => Row(
             children: <Widget>[
-              for (final (i, h) in handles.indexed) ...<Widget>[
-                if (i > 0) const SizedBox(width: OstinatoSpace.sm),
-                Expanded(child: h),
+              for (var i = from; i < handles.length; i++) ...<Widget>[
+                if (i > from) const SizedBox(width: gap),
+                Expanded(
+                  flex: thirds ? 1 : needs[i].ceil(),
+                  child: handles[i],
+                ),
+              ],
+            ],
+          );
+          // Up to 1.3x the shipped words fit, and the room belongs to the
+          // safety line and Play: never a second row.
+          if (!large || fits(0)) return row(0);
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: <Widget>[
+              handles[0],
+              const SizedBox(height: gap),
+              if (fits(1))
+                row(1)
+              else ...<Widget>[
+                handles[1],
+                const SizedBox(height: gap),
+                handles[2],
               ],
             ],
           );
@@ -2015,13 +2043,13 @@ class _StageHomeScreenState extends State<StageHomeScreen>
     );
   }
 
-  /// The width of the widest word of [labels] as a button draws it: on the
-  /// theme's button text, and bold, which the phone may ask for. A label without
-  /// spaces, as in Japanese, is one word.
+  /// The width of the widest word of [label] as a button draws it: on the
+  /// theme's button text, and bold, which the phone may ask for. A label
+  /// without spaces, as in Japanese, is one word.
   static double _widestWord(
     BuildContext context,
     TextStyle style,
-    List<String> labels,
+    String label,
   ) {
     final drawn = (Theme.of(context).textTheme.labelLarge ?? style)
         .merge(style)
@@ -2032,7 +2060,7 @@ class _StageHomeScreenState extends State<StageHomeScreen>
       locale: Localizations.maybeLocaleOf(context),
     );
     var widest = 0.0;
-    for (final word in labels.expand((l) => l.split(' '))) {
+    for (final word in label.split(' ')) {
       painter
         ..text = TextSpan(text: word, style: drawn)
         ..layout();

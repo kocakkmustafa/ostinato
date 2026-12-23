@@ -21,6 +21,10 @@ const double minSlotFraction = 0.25;
 /// stands above the slot comes off, so that Play ends on the first screen.
 const double largeTextSlotFraction = 0.85;
 
+/// More height than this is not asked for: on a tall phone the buttons below
+/// the slot stay on the first screen too.
+const double largeTextSlotHeight = 560;
+
 /// Text scaled above 1.3x.
 bool stageLargeText(BuildContext context) {
   const size = OstinatoType.body;
@@ -158,7 +162,13 @@ class _RenderFit extends RenderProxyBox {
       final wanted = _roomy
           ? math.max(
               small,
-              math.min(_viewport * largeTextSlotFraction, _viewport - top),
+              math.min(
+                math.min(
+                  _viewport * largeTextSlotFraction,
+                  largeTextSlotHeight,
+                ),
+                _viewport - top,
+              ),
             )
           : small;
       final fit = math.max(_viewport, height - room + wanted);

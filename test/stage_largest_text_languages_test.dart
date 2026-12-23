@@ -421,7 +421,7 @@ void main() {
         t,
         tag: 'en',
         size: const Size(320, 640),
-        scale: 1.3,
+        scale: 2.0,
         home: _stage(rig, catalog),
       );
       final handles = find.byKey(const Key('stage-handles'));
@@ -431,10 +431,8 @@ void main() {
         await t.pump();
         expect(_brokenWords(t, handles, 'en'), isEmpty, reason: '$width');
         rows.add(
-          find
-              .descendant(of: handles, matching: find.byType(Wrap))
-              .evaluate()
-              .isEmpty,
+          t.getRect(find.byKey(const Key('stage-handle-other'))).right <
+              t.getRect(find.byKey(const Key('stage-handle-setup'))).left,
         );
       }
       expect(rows, {false, true}, reason: 'both arrangements were measured');
@@ -534,6 +532,14 @@ void main() {
           lessThanOrEqualTo(_screen(t).bottom + 0.5),
           reason: tag,
         );
+        // The banner leaves little room: the exercise is read by scrolling.
+        final (seen, lines) = _exerciseLines(t);
+        final read = {...seen};
+        for (var i = 0; i < 40 && read.length < lines; i++) {
+          await _dragExercise(t, -60);
+          read.addAll(_exerciseLines(t).$1);
+        }
+        expect(read, hasLength(lines), reason: 'every line was shown, $tag');
         expect(t.takeException(), isNull);
         await down(t, rig);
       }
