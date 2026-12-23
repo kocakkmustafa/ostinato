@@ -137,7 +137,7 @@ const Map<String, String> _englishDisciplineBlurbs = <String, String>{
 
 const Map<String, String> _turkishDisciplineBlurbs = <String, String>{
   'guitar':
-      'Gitar duruş referansları ve yazılı dersler. Bu duruş sayfaları kamera ya da mikrofon kullanmaz.',
+      'Gitar duruş referansları ve yazılı dersler. Bu duruş sayfalarında kamera da mikrofon da açılmaz.',
   'voice':
       'Şan duruş referansları ve yazılı dersler. Kamera değerlendirmesi ve duruş puanlaması kapalı. Bu duruş dersleri mikrofon kullanmaz.',
   'piano':
@@ -153,7 +153,7 @@ const Map<String, String> _englishCourseGoals = <String, String>{
 
 const Map<String, String> _turkishCourseGoals = <String, String>{
   'guitar.foundations':
-      'Alanını hazırla, gitar duruş referanslarını oku ve notlarda anlatılan sekiz açık akoru tanı. Bu duruş sayfaları kamera ya da mikrofon kullanmaz.',
+      'Alanını hazırla, gitar duruş referanslarını oku ve notlarda anlatılan sekiz açık akoru tanı. Bu duruş sayfalarında kamera da mikrofon da açılmaz.',
   'voice.foundations':
       'Alanını hazırla ve kayıtlı şan duruş referanslarını oku. Kamera değerlendirmesi ve duruş puanlaması kapalı; bu duruş dersleri mikrofon kullanmaz.',
   'piano.foundations':
