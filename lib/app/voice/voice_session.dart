@@ -263,7 +263,24 @@ final class VoiceSession extends ChangeNotifier {
   bool get canUndo => _beforeFeeling != null || _beforeNo != null;
 
   bool get resting => _restUntil?.isAfter(clock()) ?? false;
-  bool get canSlower => !singing && tempo > 30;
+  bool get canSlower =>
+      !singing &&
+      tempo > 30 &&
+      _longest(tempo - kVoiceFastStep) <= kMaxStagedSeconds;
+
+  /// The longest sound of this lesson at [tempo]: a sample cannot be longer
+  /// than [kMaxStagedSeconds]. Two bars or six seconds go before the line.
+  double _longest(int tempo) {
+    var most = 0.0;
+    for (final line in task.items) {
+      final beat = 60 / (tempo * task.pulse);
+      most = math.max(
+        most,
+        line.totalBeats * beat + math.max(6, 2 * line.beatsPerBar * beat),
+      );
+    }
+    return most;
+  }
 
   /// Question 20: a fast lesson gets faster only after two easy runs.
   bool get canFaster =>

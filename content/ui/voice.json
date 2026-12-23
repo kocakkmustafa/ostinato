@@ -262,6 +262,36 @@
       "tr": "Mikrofonsuz söyle"
     },
     {
+      "id": "click",
+      "en": "Click",
+      "tr": "Klik"
+    },
+    {
+      "id": "hearDrone",
+      "en": "Hear your part with the drone",
+      "tr": "Partini dronla birlikte dinle"
+    },
+    {
+      "id": "hearSecond",
+      "en": "Hear your part with the accompaniment",
+      "tr": "Partini eşlikle birlikte dinle"
+    },
+    {
+      "id": "singDrone",
+      "en": "Start the drone and sing",
+      "tr": "Dronu başlat ve söyle"
+    },
+    {
+      "id": "singSecond",
+      "en": "Start the accompaniment and sing",
+      "tr": "Eşliği başlat ve söyle"
+    },
+    {
+      "id": "secondNote",
+      "en": "The microphone is off then: nothing is measured. Compare by ear.",
+      "tr": "O sırada mikrofon kapalıdır, hiçbir şey ölçülmez. Kulağınla karşılaştır."
+    },
+    {
       "id": "freeTask",
       "en": "Do the task of the lesson. The app shows your pitch line but does not judge it; compare yourself with the checklist.",
       "tr": "Dersin görevini yap. Uygulama ses çizgini gösterir ama yargılamaz; kontrol listesiyle kendini karşılaştır."

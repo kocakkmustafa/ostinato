@@ -10,7 +10,7 @@ Written 2026-12-23 by an AI session (Claude, O2-156). No singer, teacher, speech
 
 The course is closed until O2-158 builds these or changes the text:
 
-- drones, chords and second voices (kind O1), and the click;
+- the second voice of part 4 of `voc-s4-test`;
 - the staff in module s3-m13, degree numbers, words and marks for soft and strong on the note line;
 - the parts of the level tests and of `voc-s4-m19-20` and `-21`: today they run as a free task, nothing is judged and no part is "kept";
 - hearing an unseen line after the try (`voc-s3-m13-10`), and its fourths, fifths and eighth notes; the names M2, M3, P4 and P5 in `voc-s2-m06-08`.
@@ -37,7 +37,7 @@ The course is closed until O2-158 builds these or changes the text:
 | M7 | Built-in microphone only, no headphones while measuring | `lib/app/voice/voice_tracker.dart` (route) |
 | M8 | What the app does **not** measure or judge | the same files: there is no code for it |
 | M9 | The camera hint for posture | camera lesson `voc-s1-m01-02` |
-| O1 | A drone, a chord or a second voice sounds | **Open: no code yet, O2-158 builds it.** The course stays closed until then |
+| O1 | A drone, a chord or a second voice sounds | `lib/app/voice/voice_backing.dart`, only with the microphone off; the click: `voice_tracker.dart`, `voice_session.dart`. Open: part 4 of `voc-s4-test` |
 
 ## What was wrong and is gone
 
@@ -46,7 +46,7 @@ The course is closed until O2-158 builds these or changes the text:
 - **Loudness.** The app does not measure loudness: every "+3 dB", "clearly louder" or "the app hears" for loudness became "judge by ear".
 - **Steadiness.** The app takes the middle value of a note, not its spread. "Within a 25-cent spread" and similar became "with a flat pitch line".
 - **Headphones.** The voice screen follows only the built-in microphone, so "wear headphones so that the app hears you" was wrong.
-- **Accompaniment.** The sample plays the person's own line. "With the accompaniment" is gone except where O1 stands.
+- **Accompaniment.** The sample plays the person's own line. "With the accompaniment" stands only where the app plays one (O1).
 - **Screen.** A timer, a hidden line, printed accidentals, the first measurement next to the new one: none of them exists; the texts say so no more.
 
 ## How near the app can hear

@@ -7,7 +7,7 @@ import 'voice_tone.dart';
 /// The second sound of a lesson (O2-158): a drone, chords or another voice,
 /// all made by this code. It only sounds while the microphone is off, so
 /// nothing is measured then. The second voices are the ones written in each
-/// lesson's `referenceAudio.brief`.
+/// lesson's notes for the author.
 final class VoiceBacking {
   const VoiceBacking._({
     this.second,
@@ -83,6 +83,9 @@ final class VoiceBacking {
     final low = doMidi - 12 < 45 ? doMidi : doMidi - 12;
     return [
       if (drone) tone(0, end, low, .5, false),
+      // The other voice alone has no chord to start from: the own first note
+      // sounds in the bar before it.
+      if (!drone && roots.isEmpty) tone(0, start * .75, notes.first, .6, true),
       for (final (i, root) in roots.indexed)
         for (final step in _triads[root]!)
           // Close together around C3 to B3, whatever the key.
@@ -129,7 +132,9 @@ final class VoiceBacking {
     }
     final all = [...score.events, ...?secondScore?.events];
     return [
-      for (var b = 0; b < bars; b++) _root(all, b * score.beatsPerBar, score),
+      // Home at the start and at the end, so that the key is clear.
+      for (var b = 0; b < bars; b++)
+        b == 0 || b == bars - 1 ? 1 : _root(all, b * score.beatsPerBar, score),
     ];
   }
 
@@ -233,7 +238,10 @@ final class VoiceBacking {
           "1'-7-6-5 | 4-3 2:h | 5-4-3-2 | 3:w",
       chords: [],
     ),
-    'voc-s4-m18-14': VoiceBacking._(chords: [1, 4, 5, 1, 6, 4, 5, 1]),
+    // Two bars for each chord.
+    'voc-s4-m18-14': VoiceBacking._(
+      chords: [1, 1, 4, 4, 5, 5, 1, 1, 6, 6, 4, 4, 5, 5, 1, 1],
+    ),
     // Each chord goes on through the rest after it.
     'voc-s4-m18-15': VoiceBacking._(chords: [1, 1, 4, 4, 5, 5, 1]),
     'voc-s4-m18-16': VoiceBacking._(

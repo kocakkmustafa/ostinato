@@ -190,7 +190,10 @@ void main() {
       for (final q in await _bridge.round(lesson.practice.drill!, 3)) {
         for (final tones in [q.sound, ...q.optionSounds]) {
           if (tones.isEmpty) continue;
-          final wave = renderVoiceMix(voiceDrillSound(tones), sampleRate: 44100);
+          final wave = renderVoiceMix(
+            voiceDrillSound(tones),
+            sampleRate: 44100,
+          );
           final peak = wave.fold<double>(
             0,
             (m, x) => x.abs() > m ? x.abs() : m,

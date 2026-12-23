@@ -279,7 +279,8 @@ final class VoiceTracker extends ChangeNotifier {
     final clicks = MetronomeClicks.forSampleRate(rate);
     MetronomeAnchor? anchor;
     try {
-      final first = own.metronomeAnchors.first;
+      // Not waited for when the click cannot start: no error of its own.
+      final first = own.metronomeAnchors.first..ignore();
       await own.startMetronome(
         MetronomeStreamRequest(
           sampleRate: rate,
