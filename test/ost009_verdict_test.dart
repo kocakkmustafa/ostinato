@@ -299,7 +299,7 @@ void main() {
       expect(drift, contains('(PC-A·GTR·O2-m20c 93, PC-A·GTR·O2-p35c 77)'));
       expect(drift, contains('more than 50 cents from its target'));
       expect(drift, contains('not comparable note for note'));
-      expect(drift, contains('not the effect of the tuning'));
+      expect(drift, contains('does not show the effect of the tuning'));
       expect(renderVerdict(_verdict([])), isNot(contains('sample cells')));
     });
 

@@ -257,8 +257,8 @@ String renderVerdict(Json verdict) {
         'rows therefore hold different notes (${drift.map(notes).join(', ')}) '
         'and are not comparable note for note; a row that lost many may look '
         'better than it is. They hold fewer recordings than the row of the '
-        'same room in tune, so the difference to it is not the effect of the '
-        'tuning.',
+        'same room in tune, so the difference to it does not show the effect '
+        'of the tuning, which may be larger.',
       )
       ..writeln();
   }
