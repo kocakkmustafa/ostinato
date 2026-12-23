@@ -16,7 +16,7 @@ class CaptureClockTest {
     return late.mapIndexedNotNull { i, l ->
       val returned = 1_000_000 + us((i + 1L) * count) + l
       clock.emptyAt(count, returned)
-      clock.startUs(count, returned)?.let { i to it }
+      clock.startUs(count, returned - us(count.toLong()), returned)?.let { i to it }
     }
   }
 
@@ -28,7 +28,10 @@ class CaptureClockTest {
       val before = if (i == 0) 0L else late[i - 1]
       val waiting = (before * rate / 1_000_000).toInt()
       if (waiting < block) clock.emptyAt(waiting, 1_000_000 + us(i.toLong() * block) + before)
-      clock.startUs(block, 1_000_000 + us((i + 1L) * block) + l)?.let { i to it }
+      // A whole block waits: the read returns as soon as it is called.
+      val returned = 1_000_000 + us((i + 1L) * block) + l
+      val called = if (waiting < block) 1_000_000 + us(i.toLong() * block) + before else returned
+      clock.startUs(block, called, returned)?.let { i to it }
     }
   }
 
@@ -45,10 +48,12 @@ class CaptureClockTest {
    * [lostUs] of sound is lost in front of read [lostAt]. */
   private fun measuredSteps(reads: List<Pair<Int, Int>>, lostAt: Int = 0, lostUs: Long = 0): List<Long> {
     val clock = CaptureClock(rate, 0)
+    var called = 1_000_000L
     return steps(reads.mapIndexed { i, (late, waiting) ->
       val returned = 1_000_000 + us((i + 1L) * block) + late + if (i >= lostAt) lostUs else 0L
-      val start = clock.startUs(block, returned)!!
+      val start = clock.startUs(block, called, returned)!!
       // The next read starts at once; it finds the buffer empty when less than one block waits.
+      called = returned
       if (waiting < block) clock.emptyAt(maxOf(0, waiting), returned)
       i to start
     })
@@ -94,7 +99,8 @@ class CaptureClockTest {
     val late = List(20) { 0L } + List(9) { 1_100_000L - us((it + 1L) * block) } + List(200) { 400_000L }
     val steps = steps(late.mapIndexed { i, l ->
       if (i < 20) clock.emptyAt(block, 1_000_000 + us((i + 1L) * block))
-      i to clock.startUs(block, 1_000_000 + us((i + 1L) * block) + l)!!
+      val returned = 1_000_000 + us((i + 1L) * block) + l
+      i to clock.startUs(block, if (i < 20) returned - us(block.toLong()) else returned, returned)!!
     })
     val holes = steps.withIndex().filter { abs(it.value) > 20_000 }
     assertEquals("$holes", 1, holes.size)
@@ -102,15 +108,39 @@ class CaptureClockTest {
     assertEquals(100_000.0, steps.sum().toDouble(), 2_000.0)
   }
 
-  /** The reader is behind, and once it was put aside just after it had found the buffer empty. */
-  @Test fun oneEmptyMomentSeenLateIsNoLoss() {
+  /** Put aside after its samples were copied, before the clock was read: they have left the buffer,
+   * so it has more room than the lateness says. [waiting] and [aside] in ms; nothing is lost. */
+  @Test fun aReaderPutAsideAfterItsCopyLostNothing() {
+    val blockUs = us(block.toLong())
+    for ((waiting, aside) in listOf(0 to 900, 0 to 940, 0 to 980, 400 to 580, 700 to 300, 900 to 80)) {
+      val clock = CaptureClock(rate, 0)
+      var now = 1_000_000L
+      val starts = List(80) { i ->
+        val end = 1_000_000 + (i + 1L) * blockUs
+        if (i == 30) now += waiting * 1_000L
+        val called = now
+        if (now < end) { clock.emptyAt(((now - 1_000_000) * rate / 1_000_000 - i.toLong() * block).toInt(), now); now = end }
+        if (i == 30) now += aside * 1_000L
+        i to clock.startUs(block, called, now)!!
+      }
+      val steps = steps(starts)
+      assertTrue("$waiting $aside $steps", steps.all { abs(it) <= 2_000 })
+    }
+  }
+
+  /** The reader is behind; twice it was put aside just after it had found the buffer empty, and
+   * asked again at the same place. Two such moments are not enough, however often it asked. */
+  @Test fun twoEmptyMomentsSeenLateAreNoLoss() {
     val clock = CaptureClock(rate, 0)
     val steps = steps(List(60) { i ->
       val behind = i in 20..36
       val end = 1_000_000 + us((i + 1L) * block)
       if (!behind) clock.emptyAt(block, end)
-      if (i == 26) clock.emptyAt(100, 1_000_000 + us(i.toLong() * block + 100) + 40_000)
-      i to clock.startUs(block, end + if (behind) 150_000 else 0)!!
+      if (i == 26 || i == 28) repeat(2) {
+        clock.emptyAt(100, 1_000_000 + us(i.toLong() * block + 100) + 40_000 + it * 1_000)
+      }
+      val returned = end + if (behind) 150_000 else 0
+      i to clock.startUs(block, returned - us(block.toLong()), returned)!!
     })
     assertTrue("$steps", steps.all { abs(it) <= 2_000 })
   }
@@ -121,7 +151,8 @@ class CaptureClockTest {
     val starts = List(40) { i ->
       val end = 1_000_000 + us((i + 1L) * block)
       if (i >= 15) clock.emptyAt(block, end)
-      clock.startUs(block, end + if (i < 15) 200_000 else 0)
+      val returned = end + if (i < 15) 200_000 else 0
+      clock.startUs(block, returned - us(block.toLong()), returned)
     }
     assertTrue(starts.take(15).all { it == null })
     val off = starts.withIndex().filter { it.value != null }
@@ -219,7 +250,8 @@ class CaptureClockTest {
     for (i in 0 until 400) {
       val count = if (i % 2 == 0) 20 else block
       read += count
-      val start = clock.startUs(count, 1_000_000 + us(read) + if (i < 9) 60_000L else 0L)!!
+      val returned = 1_000_000 + us(read) + if (i < 9) 60_000L else 0L
+      val start = clock.startUs(count, returned - us(count.toLong()), returned)!!
       assertTrue("read $i", start > before)
       before = start
     }

@@ -269,12 +269,13 @@ internal class AudioCaptureCoordinator(
     val clock = CaptureClock(port.sampleRate, settleMs, port.bufferFrames)
     try {
       while (isLive(attempt)) {
+        val called = nowNs() / 1000
         val count = port.read(pcm) { readSoFar -> clock.emptyAt(readSoFar, nowNs() / 1000) }
         if (count < 0) throw IllegalStateException("capture_read_failed")
         if (count == 0) continue
         // Every read counts, also one that is dropped below: that hole has to show.
         val returned = nowNs() / 1000
-        val time = clock.startUs(count, returned)
+        val time = clock.startUs(count, called, returned)
         if (time == null) { pcm.fill(0); continue }
         // This reader is the only one that adds.
         if (attempt.waitingChunks.get() >= MAX_WAITING_CHUNKS) { pcm.fill(0); continue }

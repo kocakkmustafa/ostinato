@@ -40,9 +40,10 @@ internal class CaptureClock(
     empties.addLast(Empty(atUs - us(at), at))
   }
 
-  /** [count] samples whose blocking read returned at [returnedUs]. Null while the clock settles:
-   * the first read is often late and would put the whole recording in the wrong place. */
-  fun startUs(count: Int, returnedUs: Long): Long? {
+  /** [count] samples whose blocking read was called at [calledUs] and returned at [returnedUs].
+   * Null while the clock settles: the first read is often late and would put the whole recording
+   * in the wrong place. */
+  fun startUs(count: Int, calledUs: Long, returnedUs: Long): Long? {
     val before = samples
     samples += count
     recent.addLast(Read(returnedUs - us(samples), count))
@@ -62,8 +63,9 @@ internal class CaptureClock(
       if (known != null && known - leastLate > DRAIN_US) settlingFrom = before
       settled = before - settlingFrom >= settleSamples && empties.any { it.atSample >= settlingFrom }
     }
-    // The clock can not be earlier than this: all that was unread before this read, less a full buffer.
-    val overflow = returnedUs - us(before) - bufferUs
+    // The clock can not be earlier than this: what was unread at one moment, less a full buffer. When
+    // the read returns, its own samples have left the buffer, perhaps long before.
+    val overflow = maxOf(calledUs - us(before), returnedUs - us(samples)) - bufferUs
     val origin = when {
       known == null || !settled -> leastLate
       overflow - known > HOLE_US -> {
