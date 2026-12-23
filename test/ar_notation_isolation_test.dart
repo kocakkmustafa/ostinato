@@ -25,9 +25,9 @@ import 'package:ostinato/app/practice/loop/v1_course_catalog.dart';
 import 'package:ostinato/app/practice/loop/v1_practice_list_screen.dart';
 import 'package:ostinato/app/practice/setup/setup_profile_store.dart';
 
+import 'support/l10n_union.dart';
 import 'support/localized_widget_ready.dart';
 import 'support/ux_05f_rig.dart';
-import 'support/l10n_union.dart';
 
 const _lri = '\u2066', _pdi = '\u2069', _fsi = '\u2068';
 bool _isControl(int unit) => unit >= 0x2066 && unit <= 0x2069;

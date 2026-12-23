@@ -2,20 +2,21 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:ostinato/app/content.dart';
 import 'package:ostinato/app/app_locale.dart';
+import 'package:ostinato/app/content.dart';
 import 'package:ostinato/app/cue_text.dart';
 import 'package:ostinato/app/design/app_scope.dart';
-import 'package:ostinato/app/onboarding_store.dart';
-import 'package:ostinato/app/screens/onboarding_screen.dart';
-import 'package:ostinato/app/screens/settings_screen.dart';
 import 'package:ostinato/app/device_accuracy_copy.dart';
+import 'package:ostinato/app/onboarding_store.dart';
+import 'package:ostinato/app/ostinato_release_policy.dart';
+import 'package:ostinato/app/screens/onboarding_screen.dart';
 import 'package:ostinato/app/screens/settings_copy.dart';
-import 'package:ostinato/app/stage/stage_home_screen.dart';
+import 'package:ostinato/app/screens/settings_screen.dart';
 import 'package:ostinato/app/screens/v1_home_copy.dart';
+import 'package:ostinato/app/stage/stage_home_screen.dart';
 import 'package:ostinato/app/ui_copy.dart';
 import 'package:ostinato/main.dart';
-import 'package:ostinato/app/ostinato_release_policy.dart';
+
 import 'support/localized_widget_ready.dart';
 import 'support/stage_root.dart';
 

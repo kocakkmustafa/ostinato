@@ -4,9 +4,9 @@ import 'dart:io';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:motion_content/motion_content.dart' show computeSha256Hex;
+import 'package:ostinato/app/audio/guitar_note_observation_controller.dart';
 import 'package:ostinato/app/inference_manifest.dart';
 import 'package:ostinato/app/pose_model.dart';
-import 'package:ostinato/app/audio/guitar_note_observation_controller.dart';
 
 Map<String, dynamic> manifestJson() =>
     jsonDecode(File(InferenceManifest.assetPath).readAsStringSync())

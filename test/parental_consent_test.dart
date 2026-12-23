@@ -4,19 +4,19 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:motion_entitlements/motion_entitlements.dart';
-import 'package:supabase_flutter/supabase_flutter.dart';
-import 'package:ostinato/app/ostinato_membership_page.dart';
-import 'package:ostinato/app/account_connection.dart';
 import 'package:motion_account/motion_account.dart';
+import 'package:motion_entitlements/motion_entitlements.dart';
+import 'package:ostinato/app/account_connection.dart';
 import 'package:ostinato/app/age_gate_store.dart';
 import 'package:ostinato/app/motion_account_bootstrap.dart';
+import 'package:ostinato/app/ostinato_membership_page.dart';
 import 'package:ostinato/app/ostinato_release_policy.dart';
 import 'package:ostinato/app/parental_consent/consent_token_store.dart';
 import 'package:ostinato/app/parental_consent/parental_consent_controller.dart';
 import 'package:ostinato/app/parental_consent/parental_consent_copy.dart';
 import 'package:ostinato/app/parental_consent/parental_consent_page.dart';
 import 'package:ostinato/app/parental_consent/purchase_rule.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'support/account_delete_fixture.dart';
 

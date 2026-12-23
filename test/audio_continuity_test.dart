@@ -3,8 +3,8 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:ostinato/app/audio/audio_continuity.dart';
 import 'package:ostinato/app/audio/audio_capture_channel.dart';
+import 'package:ostinato/app/audio/audio_continuity.dart';
 import 'package:ostinato/app/audio/audio_input_controller.dart';
 import 'package:ostinato/app/audio/guitar_note_observation_controller.dart';
 import 'package:ostinato_audio/ostinato_audio.dart';

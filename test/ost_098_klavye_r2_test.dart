@@ -28,8 +28,8 @@ import 'package:ostinato/app/practice/setup/setup_wizard_screen.dart';
 import 'package:ostinato/main.dart';
 import 'package:permission_handler/permission_handler.dart';
 
-import 'support/slow_disk.dart' show settleLayerLoads, settleStageLoad, waitFor;
 import 'support/practice_host.dart';
+import 'support/slow_disk.dart' show settleLayerLoads, settleStageLoad, waitFor;
 import 'support/stage_root.dart';
 import 'support/ux_05f_rig.dart';
 
