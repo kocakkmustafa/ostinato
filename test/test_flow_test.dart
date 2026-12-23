@@ -171,9 +171,7 @@ void main() {
     expect(
       tester.widget<Text>(find.byKey(const Key('test-flow-status-0'))).data,
       // O2-096: a part answered on screen is not called measured.
-      parts[0].kind == V1SectionKind.drill
-          ? DrillCopy.statusPassed.$1
-          : TestFlowCopy.partPassed.$1,
+      DrillCopy.statusPassed.$1,
     );
     final required = [
       for (var i = 0; i < parts.length; i++)
@@ -189,6 +187,34 @@ void main() {
     expect(V1CourseLesson.requiredPartsOf(parts).measured, 0);
     expect(find.text(TestFlowCopy.resultAnswered.$1), findsOneWidget);
     expect(checks.checks[lesson.id]!.evidence, V1CheckEvidence.testPass);
+  });
+
+  // O2-096: only a clapped part is called measured, an answered one is not.
+  testWidgets('a passed clap part is measured, a passed drill is answered', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(900, 3000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final lesson = ear('ear-s1-test');
+    final parts = lesson.practice.sections;
+    final clap = parts.indexWhere((p) => p.kind == V1SectionKind.clap);
+    final drill = parts.indexWhere((p) => p.kind == V1SectionKind.drill);
+    expect(clap, isNonNegative, reason: 'precondition');
+    expect(drill, isNonNegative, reason: 'precondition');
+    final flow = _MemoryFlow();
+    await flow.record(lesson.id, clap, passed: true);
+    await flow.record(lesson.id, drill, passed: true);
+    await tester.pumpWidget(
+      practiceHost(
+        TestFlowScreen(lesson: lesson, store: flow, checks: _Checks()),
+      ),
+    );
+    await tester.pumpAndSettle();
+    String? status(int i) =>
+        tester.widget<Text>(find.byKey(Key('test-flow-status-$i'))).data;
+    expect(status(clap), TestFlowCopy.partPassed.$1);
+    expect(status(drill), DrillCopy.statusPassed.$1);
   });
 
   // OST-080: a level test holds several different drills under ONE lesson id;

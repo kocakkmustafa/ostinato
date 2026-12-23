@@ -117,6 +117,16 @@ void main() {
           if (v1CameraLessons.containsKey(l.id)) l,
       ];
       expect(run, hasLength(2));
+      // The others keep the page without the camera, also with the part open.
+      for (final l in lessons.where((l) => !run.contains(l))) {
+        final shown = await texts(tester, l, open: true, locale: locale);
+        final task = l.lesson.practice.withoutCamera!.task;
+        expect(
+          shown,
+          contains(locale == 'en' ? task.en : task.tr),
+          reason: l.id,
+        );
+      }
       for (final l in run) {
         final shown = await texts(tester, l, open: true, locale: locale);
         for (final i in l.lesson.practice.withoutCamera!.hide) {

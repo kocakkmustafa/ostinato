@@ -197,8 +197,8 @@ void main() {
             V1UnitOpen.locked,
             reason: '$id: ticking the checklist opens nothing',
           );
-          // A passed test flow is measured; a passed drill checks the theory
-          // part only, so its unit opens labelled "not measured".
+          // A passed test with a clapped part is measured; one answered on
+          // screen, or a passed drill, opens its unit as "not measured".
           expect(
             open(_best(gate)!),
             gate.requiredParts.measured > 0
