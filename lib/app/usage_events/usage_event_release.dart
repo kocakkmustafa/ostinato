@@ -16,7 +16,9 @@ import 'usage_event.dart';
 import 'usage_moment.dart';
 
 /// Lessons this account has finished on this device: passed by measurement, or
-/// with a check of their own. A file of a newer app cannot be counted: throws.
+/// with a check of their own. A lesson that has both counts twice: it was
+/// finished before, so it is not the first one now. A file of a newer app
+/// cannot be counted: throws.
 /// Somebody who starts again on another phone looks new until syncing has
 /// brought the progress.
 Future<int> finishedLessonsOf(String userId, {Directory? directory}) async {
@@ -29,11 +31,7 @@ Future<int> finishedLessonsOf(String userId, {Directory? directory}) async {
     accountUserId: userId,
     directoryProvider: root,
   ).loadForExport();
-  return {
-    for (final r in records.values)
-      if (r.passed) r.lessonId,
-    ...checks.keys,
-  }.length;
+  return records.values.where((r) => r.passed).length + checks.length;
 }
 
 /// Starts the usage events (O2-131) and gives back the choice for the settings

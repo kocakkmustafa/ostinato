@@ -611,6 +611,7 @@ class ProgressResetSettingCard extends StatelessWidget {
       accountUserId,
       directoryProvider: directoryProvider,
     ).reset(everywhere: everywhere);
+    if (accountUserId != null) noteUsage(UsageMoment.progressDeleted);
     // OST-080: the local ear weak-point record goes with the progress.
     await EarWeakPointsStore(
       accountUserId: accountUserId,
@@ -621,7 +622,6 @@ class ProgressResetSettingCard extends StatelessWidget {
       accountUserId: accountUserId,
       directoryProvider: directoryProvider,
     ).reset();
-    if (accountUserId != null) noteUsage(UsageMoment.progressDeleted);
   }
 
   Future<void> _ask(BuildContext context) async {

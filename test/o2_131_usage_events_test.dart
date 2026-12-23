@@ -418,17 +418,19 @@ void main() {
       expect(sender.names, hasLength(2));
     });
 
-    test('day 7 without a connection: asked again only on that day', () async {
+    test('day 7 without a connection: the day goes, nothing is sent '
+        'later', () async {
       await adultWithYes();
       await finish(aliceUuid, 'gtr-s1-m01-01');
       now = DateTime(2026, 12, 31, 8);
       sender.offline = true;
       start();
       await settled();
+      expect(file(aliceUuid).readAsStringSync(), isNot(contains('day')));
       sender.offline = false;
       start();
       await settled();
-      expect(sender.names, ['first_lesson_done', 'day7_return']);
+      expect(sender.names, ['first_lesson_done']);
     });
 
     test('opened on day 8 only: no return, and the day is removed', () async {
@@ -473,21 +475,19 @@ void main() {
       expect(file(aliceUuid).existsSync(), isFalse);
     });
 
-    test(
-      'a measured lesson counts, and once with a check of its own',
-      () async {
-        await adultWithYes();
-        usageListener = null;
-        await finish(aliceUuid, 'gtr-s1-m01-01');
-        start();
-        await pass(aliceUuid, 'gtr-s1-m01-01');
-        expect(sender.names, ['first_lesson_done']);
-        expect(await finishedLessonsOf(aliceUuid, directory: root), 1);
-        await pass(aliceUuid, 'gtr-s1-m01-02');
-        expect(await finishedLessonsOf(aliceUuid, directory: root), 2);
-        expect(sender.names, hasLength(1));
-      },
-    );
+    test('a measured lesson counts; one that was finished before by its own '
+        'check does not', () async {
+      final consent = await adultWithYes();
+      await pass(aliceUuid, 'gtr-s1-m01-01');
+      await pass(aliceUuid, 'gtr-s1-m01-02');
+      expect(sender.names, ['first_lesson_done']);
+
+      account.signIn(bobUuid);
+      await finish(bobUuid, 'gtr-s1-m01-01');
+      await consent.write(true);
+      await pass(bobUuid, 'gtr-s1-m01-01');
+      expect(sender.names, hasLength(1));
+    });
 
     test('a file of a newer app is not counted as empty', () async {
       await adultWithYes();
@@ -552,6 +552,44 @@ void main() {
       });
       await note(UsageMoment.restored);
       expect(sender.names, ['first_lesson_done', 'restore']);
+    });
+
+    test('switching off closes the connection of the real sender', () async {
+      final server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
+      addTearDown(() => server.close(force: true));
+      final arrived = Completer<void>();
+      final gone = Completer<void>();
+      void close([Object? _]) => gone.isCompleted ? null : gone.complete();
+      server.listen((r) async {
+        final socket = await r.response.detachSocket(writeHeaders: false);
+        socket.listen((_) {}, onDone: close, onError: close);
+        arrived.complete();
+        await gone.future;
+        socket.destroy();
+      });
+      account.signIn(aliceUuid);
+      await HttpOverrides.runWithHttpOverrides(() async {
+        final consent = startUsageEvents(
+          available: true,
+          url: 'http://127.0.0.1:${server.port}',
+          publishableKey: 'publishable',
+          userId: account.userId,
+          phase: account.phase,
+          sessionUserId: () => account.session,
+          ageStatus: account.ageStatus,
+          directory: root,
+          today: () => now,
+          now: () => now,
+        )!;
+        await consent.write(true);
+        noteUsage(UsageMoment.restored);
+        await arrived.future;
+        final clock = Stopwatch()..start();
+        await consent.write(false);
+        await gone.future;
+        // Without the switch the sender itself gives up after 10 seconds.
+        expect(clock.elapsed, lessThan(const Duration(seconds: 8)));
+      }, _ThisMachine());
     });
 
     test('the account changes while a message is on its way: no day of A '
@@ -696,6 +734,73 @@ void main() {
       expect(noted, [UsageMoment.subscriptionStarted]);
     });
 
+    test('approved in the store and refused by the server: a later renewal '
+        'does not count', () async {
+      await hub.startPurchase(plan);
+      await deliver(StorePurchaseKind.pending);
+      server.answer = Answer.refused;
+      await deliver(StorePurchaseKind.restored);
+      server.answer = Answer.active;
+      await deliver(StorePurchaseKind.purchased, handle: 'renewal');
+      expect(noted, isEmpty);
+    });
+
+    test('no last word (a token refresh, no connection): the choice still '
+        'counts when the answer comes, also through "Restore '
+        'purchases"', () async {
+      for (final way in StorePurchaseKind.values.where(
+        (k) =>
+            k == StorePurchaseKind.purchased || k == StorePurchaseKind.restored,
+      )) {
+        noted.clear();
+        server.answer = Answer.offline;
+        await hub.startPurchase(plan);
+        await deliver(StorePurchaseKind.purchased, handle: way.name);
+        expect(noted, isEmpty);
+        server.answer = Answer.active;
+        if (way == StorePurchaseKind.purchased) {
+          await hub.sendKept();
+        } else {
+          store.held = [event(way, handle: way.name)];
+          await hub.restore();
+        }
+        await pumpEventQueue();
+        expect(noted, [UsageMoment.subscriptionStarted], reason: way.name);
+      }
+    });
+
+    test('the server gives no answer at all: not a last word', () async {
+      final silent = _SilentOnce(server);
+      hub.dispose();
+      hub = MembershipPurchaseHub(
+        account: FakeAccount(client),
+        store: store,
+        server: silent,
+      )..start();
+      await hub.startPurchase(plan);
+      await deliver(StorePurchaseKind.purchased);
+      expect(silent.asked, 1);
+      expect(noted, isEmpty);
+      await hub.sendKept();
+      await pumpEventQueue();
+      expect(noted, [UsageMoment.subscriptionStarted]);
+    });
+
+    test('"only with Restore purchases" is a last word too', () async {
+      final silent = _SilentOnce(server)
+        ..first = const MotionPurchaseRestoreRequired();
+      hub.dispose();
+      hub = MembershipPurchaseHub(
+        account: FakeAccount(client),
+        store: store,
+        server: silent,
+      )..start();
+      await hub.startPurchase(plan);
+      await deliver(StorePurchaseKind.purchased);
+      await deliver(StorePurchaseKind.purchased, handle: 'renewal');
+      expect(noted, isEmpty);
+    });
+
     test('restore by somebody who is a member brings nothing back', () async {
       store.held = [event(StorePurchaseKind.restored)];
       await hub.restore(member: true);
@@ -773,6 +878,24 @@ void main() {
     await t.pumpAndSettle();
     expect((crash.stored, usage.stored), (false, true));
   });
+}
+
+/// The real client, for a server on this machine only.
+class _ThisMachine extends HttpOverrides {}
+
+/// Answers the first question with nothing, or throws [first].
+class _SilentOnce implements ServerAdapter {
+  _SilentOnce(this.inner);
+  final ServerAdapter inner;
+  Object? first;
+  int asked = 0;
+
+  @override
+  Future<EntitlementStatus?> verify(StorePurchaseEvidence evidence) async {
+    if (asked++ > 0) return inner.verify(evidence);
+    if (first case final error?) throw error;
+    return null;
+  }
 }
 
 class _Choice implements CrashReportChoice {

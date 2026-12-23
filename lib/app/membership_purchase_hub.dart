@@ -205,8 +205,8 @@ class MembershipPurchaseHub {
     }
   }
 
-  /// [waited]: the purchase waited for approval. Google Play then hands it
-  /// over as restored when the hub asks for it ([catchUp]).
+  /// [waited]: the purchase waited for approval, or for an answer that did not
+  /// come. The store then hands it over as restored when it is asked again.
   void _noteOpened(
     StorePurchaseUpdate update,
     String? userId, {
@@ -225,8 +225,13 @@ class MembershipPurchaseHub {
 
   /// The last word on a purchase that opened nothing: a later renewal is not
   /// the answer to the choice.
-  void _choiceAnswered(StorePurchaseUpdate update, String? userId) {
-    if (update.kind == StorePurchaseKind.purchased && _choseFor == userId) {
+  void _choiceAnswered(
+    StorePurchaseUpdate update,
+    String? userId, {
+    required bool waited,
+  }) {
+    if (_choseFor == userId &&
+        (waited || update.kind == StorePurchaseKind.purchased)) {
       _choseFor = null;
     }
   }
@@ -504,9 +509,12 @@ class MembershipPurchaseHub {
   ) async {
     // Counts as unsettled before anything is awaited: while the server thinks,
     // the page must not start a second payment.
-    (_kept[owner] ??= {})[key] = update;
+    final kept = _kept[owner] ??= {};
+    final waited =
+        _pendingFor.contains(owner) ||
+        kept[key]?.kind == StorePurchaseKind.purchased;
+    kept[key] = update;
     final asked = _answersRestore(update);
-    final waited = _pendingFor.contains(owner);
     bool unasked() =>
         asksStoreForUnfinished &&
         update.kind == StorePurchaseKind.restored &&
@@ -540,7 +548,7 @@ class MembershipPurchaseHub {
       // failure, never access; nothing is cached. The cache is still dropped
       // so a remembered answer cannot outlive the check.
       account.invalidateMembershipCache();
-      _choiceAnswered(update, userId);
+      _choiceAnswered(update, userId, waited: waited);
       final heard = _elsewhere[key]?.heard ?? <String>{};
       _settled(owner, update);
       _elsewhere[key] = (update: update, heard: heard..add(owner));
@@ -551,7 +559,7 @@ class MembershipPurchaseHub {
     } on MotionPurchaseRestoreRequired {
       account.invalidateMembershipCache();
       _settled(owner, update);
-      _choiceAnswered(update, userId);
+      _choiceAnswered(update, userId, waited: waited);
       _restoreRequiredFor = userId;
       say(
         MembershipPurchaseOutcome(
@@ -580,7 +588,7 @@ class MembershipPurchaseHub {
       if (!finish.asked) {
         if (_isRefusal(error)) {
           _forget(owner, key);
-          _choiceAnswered(update, userId);
+          _choiceAnswered(update, userId, waited: waited);
         } else {
           _waitForAge[owner]?.remove(key);
         }
@@ -611,8 +619,8 @@ class MembershipPurchaseHub {
         (ended && answer.status?.state == PurchaseState.entitled);
     if (opened) {
       _noteOpened(update, userId, asked: asked, waited: waited);
-    } else {
-      _choiceAnswered(update, userId);
+    } else if (finish.asked) {
+      _choiceAnswered(update, userId, waited: waited);
     }
     if (!_disposed && opened) onOpened?.call();
     say(

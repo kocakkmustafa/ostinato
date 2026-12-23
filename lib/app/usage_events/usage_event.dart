@@ -99,9 +99,10 @@ final class UsageEventReporter {
         final since = first == null ? null : day.difference(first).inDays;
         // One day back: somebody who flew west after midnight.
         if (since != null && since >= -1 && since < 7) return;
-        if (since == 7 && !await _send(UsageEvent.day7Return, term)) return;
-        // Sent, or the seventh day has passed: the day is needed no more.
+        // The seventh day is here or over: the day goes, whether or not the
+        // message can be sent, as the text of the choice says.
         await consent.writeDay(null, term: term);
+        if (since == 7) await _send(UsageEvent.day7Return, term);
     }
   }
 
