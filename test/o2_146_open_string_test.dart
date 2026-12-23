@@ -153,6 +153,19 @@ void main() {
       expect(own.units['gtr-s2-m05'], V1UnitOpen.openNotMeasured);
     });
 
+    test('a drill this build can ask on its own does not pass the test '
+        'either', () {
+      Map<String, dynamic> raw(String id) =>
+          jsonDecode(File('content/v1/gtr/$id.json').readAsStringSync())
+              as Map<String, dynamic>;
+      final test = raw(_testId);
+      (test['practice'] as Map<String, dynamic>)['drill'] =
+          (raw(_lessonId)['practice'] as Map<String, dynamic>)['drill'];
+      final l = V1CourseCatalog([V1Lesson.fromJson(test)]).lesson(_testId)!;
+      expect(canRunDrill(l.lesson.practice.drill!), isTrue);
+      expect(l.drillReady, isFalse);
+    });
+
     test('no level test is passed by a single drill, in any course', () {
       for (final course in ['gtr', 'ear', 'pno', 'voc']) {
         final tests = _course(course).units.where((u) => u.isTest);

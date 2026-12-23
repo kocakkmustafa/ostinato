@@ -491,8 +491,9 @@ void main() {
     // are left without a user, taken out: 12082.
     // O2-143: six drill lessons (figures, ordering, chart signs) add 45; its
     // "part passed" text is the one of O2-096: 12082 + 45 - 1 = 12126.
-    // O2-146 (naming an open string by ear): 16 lesson texts, one question and
-    // one answer label; the short label of O2-143 is out: 12126 + 18 - 1 - 1.
+    // O2-146 (naming an open string by ear): 16 lesson texts and two questions,
+    // one of them already here with O2-143, whose short answer label is out:
+    // 12126 + 18 - 1 - 1.
     expect(appMessageIds, hasLength(12142));
     final ids = appMessageIds.values.toSet();
     for (final locale in ostinatoSupportedLocales) {
