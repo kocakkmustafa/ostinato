@@ -86,7 +86,10 @@ void main() {
       final factory = File(
         'lib/app/practice/loop/practice_loop_controller_factory.dart',
       ).readAsStringSync();
-      expect(factory, contains('analyzer: liveJudgeAnalyzer() ?? rustFirstAnalyzer(),'));
+      expect(
+        factory,
+        contains('analyzer: liveJudgeAnalyzer() ?? rustFirstAnalyzer(),'),
+      );
     });
   });
 
@@ -108,7 +111,9 @@ void main() {
           await pumpEventQueue();
         }
         expect(c.counts, (asked: 3, failed: 3, skipped: 0));
-        expect(lines.map((l) => _record(l)['failed']), everyElement(isNotNull));
+        final records = lines.map(_record).toList();
+        expect(records.map((r) => r['asked']), [1, null, 2, null, 3, null]);
+        expect(records.where((r) => r['failed'] != null), hasLength(3));
       });
     }
 
@@ -124,9 +129,13 @@ void main() {
       }
       expect(c.counts, (asked: 1, failed: 0, skipped: 4));
       // The hang can be seen: every note that was not compared has a line.
-      expect(lines.map((l) => _record(l)['skipped']), [1, 2, 3, 4]);
-      expect(lines.map((l) => _record(l)['line']), [0, 1, 2, 3]);
-      expect(lines.map((l) => _record(l)['run']).toSet(), hasLength(1));
+      // So has the question that got no answer, even without a later note.
+      await pumpEventQueue();
+      final records = lines.map(_record).toList();
+      expect([for (final r in records) ?r['skipped']], [1, 2, 3, 4]);
+      expect([for (final r in records) ?r['asked']], [1]);
+      expect(records.map((r) => r['line']), [0, 1, 2, 3, 4]);
+      expect(records.map((r) => r['run']).toSet(), hasLength(1));
     });
 
     test('when even the log fails', () async {
@@ -150,7 +159,10 @@ void main() {
 
     test('and the real Rust judge only writes a line beside it', () async {
       final line = Completer<String>();
-      final c = JudgeCompare(beside: _askHost, log: line.complete);
+      final c = JudgeCompare(
+        beside: _askHost,
+        log: (l) => l.contains('"asked"') ? null : line.complete(l),
+      );
       final answer = await c.analyze(request);
       expect(answer.mark, PracticeMark.correct);
       final r = _record(await line.future);

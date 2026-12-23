@@ -69,6 +69,8 @@ final class JudgeCompare {
 
   /// Never throws: whatever goes wrong beside the decision ends here.
   Future<void> _ask(NoteJudgeRequest r, NoteJudgement decided, int us) async {
+    // Before the call: a hang on the last note of a lesson leaves this line.
+    _tryLine({'asked': _asked});
     try {
       final watch = Stopwatch()..start();
       final rust = await _beside(r);

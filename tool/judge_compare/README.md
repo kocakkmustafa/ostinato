@@ -38,8 +38,10 @@ A debug or profile build of the app with the define (not `flutter build` alone, 
 is a release build) runs the Rust judge beside every note of a real
 lesson and writes one `OSTINATO_JUDGE {"k":"live",...}` line each. The learner
 always gets the Dart answer; an error, or a note that could not be compared because
-the last answer was still missing, is written too. The made-up microphone (debug
-builds only) plays the lesson where there is no guitar:
+the last answer was still missing, is written too, and so is every question before
+it is asked. The decision below needs 40 heard notes or more per system, and every
+line of the lesson: save the log before the device drops old lines. The made-up
+microphone (debug builds only) plays the lesson where there is no guitar:
 ```sh
 flutter run --debug --dart-define=OSTINATO_JUDGE_COMPARE=true \
   --dart-define=OSTINATO_FAKE_MIC=1 -d <device> | tee a-lesson.log

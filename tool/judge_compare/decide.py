@@ -29,7 +29,7 @@ HEARD = ("correct", "differentNote")
 
 
 def live(name, texts):
-    """The judged notes of all logs, each once."""
+    """(the judged notes of all logs, each once; questions without an answer)"""
     out = {}
     for line in "\n".join(texts).splitlines():
         at = line.find(report.TAG)
@@ -41,10 +41,18 @@ def live(name, texts):
             raise report.Incomplete("cut live line") from None
         if r["os"] != name:
             raise report.Incomplete(f"a lesson on {r['os']} was given as {name}")
-        if not ("failed" in r or "skipped" in r or isinstance(r["diff"], list)):
+        if not (any(k in r for k in ("asked", "failed", "skipped")) or isinstance(r["diff"], list)):
             raise report.Incomplete("live line without a comparison")
         out[r["run"], r["line"]] = r
-    return list(out.values())
+    open_questions = 0
+    for run in {run for run, _ in out}:
+        rs = [r for (of, _), r in out.items() if of == run]
+        if {r["line"] for r in rs} != set(range(len(rs))):
+            raise report.Incomplete("lines of a lesson are missing in the log")
+        asked = sum("asked" in r for r in rs)
+        skipped = sum("skipped" in r for r in rs)
+        open_questions += asked - (len(rs) - asked - skipped)
+    return [r for r in out.values() if "asked" not in r], open_questions
 
 
 def bench(name, texts):
@@ -70,7 +78,7 @@ def bench(name, texts):
 
 def side(name, texts):
     """[(condition, True, False or None = not measured, what was seen)]"""
-    rows, found, notes = [], bench(name, texts), live(name, texts)
+    rows, found, (notes, unanswered) = [], bench(name, texts), live(name, texts)
     if not found:
         rows.append((f"{name}: bench", None, "no run in the logs"))
     else:
@@ -82,13 +90,15 @@ def side(name, texts):
     failed = sum("failed" in n for n in notes)
     skipped = sum("skipped" in n for n in notes)
     differ = sum(bool(n.get("diff")) for n in notes)
-    late = sum(n["build"] == "profile" and n.get("rustIsolate", 0) >= ANSWER_LIMIT_US for n in notes)
+    late = [n["build"] for n in notes if n.get("rustIsolate", 0) >= ANSWER_LIMIT_US]
     heard = [n for n in notes if n.get("mark") in HEARD]
     kinds = ", ".join(sorted({str(n.get("kind")) for n in heard})) or "none"
-    seen = (f"{len(heard)} heard ({kinds}), {differ} different, {failed} failed, {late} too late, "
-            f"{skipped} not compared")
-    # A note that was not compared is no proof of a fault: practise again.
-    ok = False if differ or failed or late else True if len(heard) >= LIVE_NOTES and not skipped else None
+    seen = (f"{len(heard)} heard ({kinds}), {differ} different, {failed} failed, {len(late)} too late, "
+            f"{skipped} not compared, {unanswered} without an answer")
+    # No proof of a fault, but no yes either: practise again. The times of a
+    # debug build are not the ones of the app.
+    unsure = len(heard) < LIVE_NOTES or skipped or unanswered or late
+    ok = False if differ or failed or "profile" in late else None if unsure else True
     rows.append((f"{name}: a practised lesson, {LIVE_NOTES} heard notes or more, all equal", ok, seen))
     return rows
 
