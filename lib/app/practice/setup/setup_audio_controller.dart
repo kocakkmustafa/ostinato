@@ -277,9 +277,12 @@ final class SetupAudioController extends ChangeNotifier {
       return;
     }
     _rate = rate;
-    _recordingStartUs ??= c.tStartUs;
     _nextExpectedUs = c.tStartUs + (c.samples.length * 1e6 / rate).round();
     _recording.addAll(c.samples);
+    // Counted back from the newest buffer: Android puts the first ones right only
+    // while it goes on reading.
+    _recordingStartUs =
+        _nextExpectedUs! - (_recording.length * 1e6 / rate).round();
     levelDb = chunkLevelDb(c.samples);
     if (!_metronomeRequested) {
       _metronomeRequested = true;

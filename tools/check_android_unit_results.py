@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """OST-129 — Android JVM birim testi (Gradle `testDebugUnitTest`) sonuç denetleyicisi. Ağsız, Gradle'sız, yalnız stdlib.
 
-Neden var: Gradle test kaynağını bulamazsa/filtrelenirse "NO-SOURCE" ile BAŞARIYLA biter ve hiç XML üretmez; 119 testin
+Neden var: Gradle test kaynağını bulamazsa/filtrelenirse "NO-SOURCE" ile BAŞARIYLA biter ve hiç XML üretmez; 135 testin
 sessizce 0'a düşmesi yeşil görünürdü. Bu denetleyici CI'da Gradle adımından SONRA koşar ve üç eşliği zorlar:
 
   kaynak (src/test/**/*.kt `@Test` sayısı)  ==  PİN (EXPECTED_TESTS)  ==  JUnit XML (testcase sayısı)
@@ -31,12 +31,14 @@ JOB = "android-release-build"
 # (CI'ın appbundle yolu da build/app/outputs/...). Bu yüzden sonuçlar android/app/build altında DEĞİL.
 RESULTS_DIR_IN_CI = "build/app/test-results/testDebugUnitTest"
 
-# PİN (kodda sabit; JSON değil): sınıf → test sayısı. Toplam 119 (2026-12-22; 2026-12-03'te 111 idi).
+# PİN (kodda sabit; JSON değil): sınıf → test sayısı. Toplam 135 (2026-12-22; 2026-12-03'te 111 idi).
 EXPECTED_TESTS = {
     "PracticeAudioArbiterTest": 53,
     "AndroidVideoPermitBridgeCoreTest": 21,
     "AudioCaptureCloseTest": 21,
-    "PracticeDuplexCaptureTest": 16,
+    "PracticeDuplexCaptureTest": 19,
+    "CaptureClockTest": 9,
+    "RoutedDeviceWatchTest": 4,
     "EngineChannelHandlerOwnershipTest": 6,
     "PracticeAudioArbiterChannelVendorIntegrationTest": 2,
 }
@@ -227,7 +229,7 @@ def check_workflow(text):
     if build is None:
         problems.append("appbundle derleme adımı yok (testler ondan SONRA koşmalı: gradlew o zaman var)")
     if gradle is None:
-        problems.append("gerçek `./gradlew :app:testDebugUnitTest` çağrısı yok (119 Kotlin testi CI'da koşmuyor)")
+        problems.append("gerçek `./gradlew :app:testDebugUnitTest` çağrısı yok (135 Kotlin testi CI'da koşmuyor)")
     if checker is None:
         problems.append("`python3 tools/check_android_unit_results.py` adımı yok (0-test vakumu açık)")
     elif f"--results-dir {RESULTS_DIR_IN_CI}" not in steps[checker]:

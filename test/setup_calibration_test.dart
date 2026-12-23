@@ -393,6 +393,55 @@ void main() {
       await audio.dispose();
     });
 
+    test(
+      'latency: a first time that is put right later does not count',
+      () async {
+        final channel = FakeAudioCaptureChannel();
+        final audio = audioOn(channel);
+        final store = MemorySetupProfileStore();
+        final c = SetupAudioController(
+          audio: audio,
+          store: store,
+          environment: const FixedProbe(speakerEnv),
+          estimator: (r) async => estimateRouteLatency(r),
+        );
+        await c.calibrateLatency();
+        channel.pushRouteChange('android:TYPE_BUILTIN_MIC');
+        await pumpEventQueue();
+        final fpb = calibrationFramesPerBeat(rate);
+        final data = noise(7 * rate);
+        for (var k = 0; k < 8; k++) {
+          addAt(
+            data,
+            calibrationClick(rate),
+            rate ~/ 2 + k * fpb + 83 * rate ~/ 1000,
+            .3,
+          );
+        }
+        // The clock is 13 ms late at the start and comes back 1 ms per buffer.
+        for (var i = 0; i * chunk < data.length; i++) {
+          channel.pushChunk(
+            data.sublist(i * chunk, math.min((i + 1) * chunk, data.length)),
+            sampleRate: rate,
+            tNativeUs: i * chunk * 1000000 ~/ rate + 1000 * math.max(0, 13 - i),
+          );
+          await pumpEventQueue();
+          if (i == 0) channel.pushMetronomeAnchor(500000, outputLatencyUs: 0);
+          await pumpEventQueue();
+        }
+        for (var i = 0; i < 5 && c.phase != SetupAudioPhase.done; i++) {
+          await pumpEventQueue();
+        }
+        expect(c.failure, isNull);
+        expect(
+          (c.latency! as LatencyMeasured).latency.roundTripUs,
+          closeTo(83000, 500),
+        );
+        c.dispose();
+        await audio.dispose();
+      },
+    );
+
     test('latency: no anchor → "no clicks", nothing stored', () async {
       final channel = FakeAudioCaptureChannel();
       final audio = audioOn(channel);
