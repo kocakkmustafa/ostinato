@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "note": "OST-127 boyut bütçesi tabanı (H-36 + ek 1). T1 = release/1.0.2+11 (4f399e7f), T2 = main (817e595e). CI okunan satırların T2 değeri CI release işlerinin ölçümüdür (source=ci). l10n_total ve ios.runner_app_total T2 değerleri H-48 kompakt katalog biçimi sonrası CI ölçümüyle aşağı çekildi (PR #273, run 47250078413, head 5c0ecc2e, #295 dahil: Android işi 144763269926, iOS işi 144763270461); diğer CI satırlarının T2 değeri önceki CI ölçümünde (run 47203147795) kaldı, hepsi tavan altında. T1 ve yerel indirme satırları yerel ölçümdür. Tavan kuraldan yeniden hesaplanır; elle yükseltmek KIRMIZI. iOS Runner.app artık kural tavanının altında; istisna kaydı yok. Yerel/H1 ölçülen Android indirme satırları (measured_in=local) CI'da okunmaz; bugünkü T2 değerleri kural tavanını AŞIYOR ve KAYITSIZ: istisna yazılmadı, karar Orchestration'da. Ayrıntı: docs/gates/BOYUT-BUTCE.md.",
+  "note": "OST-127 boyut bütçesi tabanı (H-36 + ek 1). T1 = release/1.0.2+11 (4f399e7f), T2 = main (817e595e). CI okunan satırların T2 değeri CI release işlerinin ölçümüdür (source=ci). l10n_total ve ios.runner_app_total T2 değerleri H-48 kompakt katalog biçimi sonrası CI ölçümüyle aşağı çekildi (PR #273, run 47250078413, head 5c0ecc2e, #295 dahil: Android işi 144763269926, iOS işi 144763270461); diğer CI satırlarının T2 değeri önceki CI ölçümünde (run 47203147795) kaldı, hepsi tavan altında. T1 ve yerel indirme satırları yerel ölçümdür. Tavan kuraldan yeniden hesaplanır; elle yükseltmek KIRMIZI. iOS Runner.app artık kural tavanının altında; istisna kaydı yok. Yerel/H1 ölçülen Android indirme satırları (measured_in=local) CI'da okunmaz; bugünkü T2 değerleri kural tavanını AŞIYOR ve KAYITSIZ: istisna yazılmadı, karar Orchestration'da. İki Rust kitaplığı satırının T2 değeri CI ölçümü DEĞİL, üç köprü çağrısı içindeki yerel release ölçümüdür (O2-145, source=local); çağrılar main'e girince CI değerine indirilir. Ayrıntı: docs/gates/BOYUT-BUTCE.md.",
   "rows": [
     {
       "id": "android.aab_total",
@@ -75,9 +75,9 @@
       "kind": "component",
       "rule": "t2x1.10",
       "t1_bytes": null,
-      "t2_bytes": 231093,
-      "ceiling_bytes": 254203,
-      "source": "ci"
+      "t2_bytes": 340340,
+      "ceiling_bytes": 374374,
+      "source": "local"
     },
     {
       "id": "android.l10n_total",
@@ -119,9 +119,9 @@
       "kind": "component",
       "rule": "t2x1.10",
       "t1_bytes": null,
-      "t2_bytes": 494089,
-      "ceiling_bytes": 543498,
-      "source": "ci"
+      "t2_bytes": 676800,
+      "ceiling_bytes": 744480,
+      "source": "local"
     }
   ],
   "exceptions": [],
