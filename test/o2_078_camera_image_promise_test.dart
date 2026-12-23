@@ -43,8 +43,9 @@ final RegExp _nativeStoreOrSend = RegExp(
   r'CGImageDestinationCreateWithURL|heicData|writeJPEGRepresentation|'
   r'writePNGRepresentation|RandomAccessFile|outputStream|'
   // Pixels on their way to Dart, where any file could take them.
-  r'toByteArray|copyPixelsToBuffer|CVPixelBufferGetBaseAddress|'
-  r'FlutterStandardTypedData)\b|\.write\(',
+  r'toByteArray|copyPixelsToBuffer|CVPixelBufferGetBaseAddress)\b|'
+  // Body points go to Dart as float32; raw bytes would be something else.
+  r'FlutterStandardTypedData\(\s*bytes|\.write\(',
 );
 
 /// Our own Kotlin and Swift holds no camera and photographs no screen. Audio
