@@ -64,6 +64,8 @@ class PracticeDuplexCaptureTest {
     override fun unwatchRoute() {}
     override fun playCue(pcm: ShortArray) { cues.add(pcm.copyOf()) }
     override fun playbackActive() = overlap
+    var cueAt: (Long) -> Boolean = { false }
+    override fun cueMayBeHeardAt(atUs: Long) = cueAt(atUs)
     override fun watchInterruption(interrupted: (String) -> Unit) { interruption = interrupted }
     override fun unwatchInterruption() { interruption = null; unwatchedInterruption++ }
   }
@@ -158,6 +160,42 @@ class PracticeDuplexCaptureTest {
     assertEquals(30, starts.size)
     val steps = starts.zipWithNext { a, b -> b - a - 4096L * 1_000_000 / 48000 }
     assertTrue("$steps", steps.all { kotlin.math.abs(it) <= 2_000 })
+  }
+
+  /** Whether app sound was audible is asked when a buffer is read. For one that waited long, the
+   * answer comes too late, so it must not say "certainly the learner". */
+  @Test fun aBufferThatWaitedLongIsNotCalledFreeOfAppSound() {
+    val dispatch = Dispatch(); val port = Port(); val output = Output()
+    var nowNs = 0L; var done = 0
+    // A cue ended in the middle of the wait; now nothing plays any more.
+    val cueEnd = 1_000_000L + 10 * 4096L * 1_000_000 / 48000
+    port.cueAt = { it < cueEnd - 1_000 }
+    val late = List(20) { if (it in 8..13) 600_000L - (it - 8) * 85_333L else 0L }
+    port.beforeReturn = {
+      nowNs = ((done + 1L) * 4096 * 1_000_000 / 48000 + late[done]) * 1000 + 1_000_000_000; done++
+    }
+    repeat(20) { port.reads.addLast(4096) }
+    val coordinator = AudioCaptureCoordinator(Factory(port), dispatch, settleMs = 0,
+      nowNs = { nowNs }).also { it.foreground(owner, true) }
+    running(dispatch, coordinator, CaptureSessionMode.PLAY_AND_RECORD, output)
+    dispatch.readers.single().invoke(); dispatch.drain()
+    val active = output.events.filter { it["type"] == "chunk" }.map { it["playbackActive"] }
+    assertEquals(List(20) { it == 8 || it == 9 }, active)
+  }
+
+  @Test fun cueTimesKnowUntilWhenACueMayBeHeard() {
+    var now = 5_000_000_000L
+    val cues = CueTimes(nowNs = { now })
+    assertFalse(cues.mayBeHeardAt(5_000_000)) // no cue at all: practice with clicks only
+    cues.queued(48_000, 48_000)
+    cues.queued(48_000, 48_000) // waits for the first
+    assertTrue(cues.mayBeHeardAt(6_900_000))
+    now = 20_000_000_000L
+    assertTrue(cues.mayBeHeardAt(6_900_000)) // also when asked much later
+    assertFalse(cues.mayBeHeardAt(9_000_000))
+    cues.queued(48_000, 48_000)
+    assertTrue(cues.mayBeHeardAt(20_900_000))
+    assertFalse(cues.mayBeHeardAt(23_000_000))
   }
 
   @Test fun theFirstMomentIsNotHandedOut() {

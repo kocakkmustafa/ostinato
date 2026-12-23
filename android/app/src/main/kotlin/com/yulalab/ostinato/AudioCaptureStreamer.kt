@@ -101,7 +101,8 @@ private class AndroidRecorderFactory(
     // F2.1: both modes keep VOICE_RECOGNITION (CDD: AGC/noise suppression off). UNPROCESSED
     // is deliberately not switched in yet: the E44 calibrated floors were measured on this source.
     val record = AudioRecord(MediaRecorder.AudioSource.VOICE_RECOGNITION, sampleRate,
-      AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT, min * 2)
+      AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT,
+      recordBufferBytes(min, sampleRate))
     return AndroidRecorderPort(record)
   }
 

@@ -52,6 +52,8 @@ internal class AudioCaptureCoordinator(
     fun stopMetronome() {}
     /** True while app output was (or may still acoustically be) audible. Read on the reader thread. */
     fun playbackActive(): Boolean = false
+    /** The same for a moment in the past, µs on the capture clock; true when it is not certain. */
+    fun cueMayBeHeardAt(atUs: Long): Boolean = true
     /** Audio focus loss (call, another app). The coordinator closes the attempt. */
     fun watchInterruption(interrupted: (String) -> Unit) {}
     fun unwatchInterruption() {}
