@@ -23,7 +23,6 @@ import 'package:ostinato/app/audio/practice_audio_lease.dart';
 import 'package:ostinato/app/camera_session.dart';
 import 'package:ostinato/app/curriculum/v1_lesson.dart';
 import 'package:ostinato/app/design/ostinato_theme.dart';
-import 'package:ostinato/app/ostinato_release_policy.dart';
 import 'package:ostinato/app/practice/camera/camera_lesson.dart';
 import 'package:ostinato/app/practice/camera/camera_lesson_copy.dart';
 import 'package:ostinato/app/practice/camera/mirror_camera.dart';
@@ -121,7 +120,6 @@ class _World {
           seed: 1,
           setupStore: MemorySetupProfileStore(),
           controllerFactory: rig.factory,
-          cameraLessonsOpen: true,
           mirrorCamera: () => _Mirror(this),
           listenController: listen,
           beforeStart: beforeStart,
@@ -136,7 +134,6 @@ class _World {
           listeningOffStore: MemoryListeningOffStore(),
           micStatus: () async => PermissionStatus.denied,
           tunerOpener: (_) async => tuners++,
-          cameraLessonsOpen: true,
           mirrorCamera: () => _Mirror(this),
         ),
       };
@@ -364,8 +361,7 @@ void main() {
     resetCameraSessionForTesting();
   });
 
-  test('the release flag is closed; exactly these five lessons', () {
-    expect(ostinatoCameraLessonsOpen, isFalse);
+  test('exactly these five lessons', () {
     expect(v1MirrorRehearsals.keys, [
       'gtr-s1-m03-07',
       'gtr-s2-m06-01',

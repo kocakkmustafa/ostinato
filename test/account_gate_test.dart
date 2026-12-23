@@ -3,11 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ostinato/app/account_connection.dart';
 import 'package:ostinato/app/content.dart';
 import 'package:ostinato/app/cue_text.dart';
-import 'package:ostinato/app/design/app_scope.dart';
-import 'package:ostinato/app/design/ostinato_theme.dart';
 import 'package:ostinato/app/onboarding_store.dart';
-import 'package:ostinato/app/screens/lesson_scored_screen.dart';
-import 'package:ostinato/app/screens/setup_check_screen.dart';
 import 'package:ostinato/app/stage/stage_home_screen.dart';
 import 'package:ostinato/main.dart';
 
@@ -110,66 +106,4 @@ void main() {
     await settleStageRoot(tester);
     expect(find.text('AGE_QUESTION'), findsNothing);
   });
-
-  Future<void> tapSetupCheck(
-    WidgetTester tester,
-    AccountConnection? connection,
-  ) async {
-    final guitar = repo.disciplines.firstWhere((d) => d.id == 'guitar');
-    final lesson = guitar.courses.first.lessons.firstWhere(
-      (l) => l.kind == LessonKind.scored,
-    );
-    await tester.pumpWidget(
-      ContentRepositoryScope(
-        repo: repo,
-        cueText: cueText,
-        child: AccountScope(
-          connection: connection,
-          currentUserId: null,
-          child: MaterialApp(
-            home: LessonScoredScreenRoute(
-              discipline: guitar,
-              lesson: lesson,
-              hue: InstrumentHues.guitar,
-            ),
-          ),
-        ),
-      ),
-    );
-    await tester.pumpAndSettle();
-    final start = find.text('Begin the setup check');
-    await tester.ensureVisible(start);
-    await tester.tap(start);
-    await tester.pumpAndSettle();
-  }
-
-  testWidgets(
-    'camera gate keeps setup check closed and never asks for a subscription',
-    (tester) async {
-      final userId = ValueNotifier<String?>(first);
-      addTearDown(userId.dispose);
-      var paidCalls = 0;
-      var cameraCalls = 0;
-      await tapSetupCheck(
-        tester,
-        AccountConnection(
-          userId: userId,
-          pageBuilder: (_) => const SizedBox.shrink(),
-          requirePaidAccess: (_) async {
-            paidCalls++;
-            return true; // an active member
-          },
-          requireCameraAccess: (_) async {
-            cameraCalls++;
-            return false;
-          },
-        ),
-      );
-
-      expect(cameraCalls, 1);
-      expect(paidCalls, 0);
-      expect(find.byType(SetupCheckScreenRoute), findsNothing);
-      expect(find.byType(LessonScoredScreenRoute), findsOneWidget);
-    },
-  );
 }

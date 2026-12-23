@@ -3,7 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ostinato/app/app_locale.dart';
 import 'package:ostinato/app/catalog_copy_tr.dart';
 import 'package:ostinato/app/content.dart';
-import 'package:ostinato/app/design/ostinato_theme.dart';
+import 'package:ostinato/app/practice/camera/camera_lesson_copy.dart';
 import 'package:ostinato/app/screens/review_copy_tr.dart';
 import 'package:ostinato/app/screens/review_screen.dart';
 import 'package:ostinato/app/session_store.dart';
@@ -35,9 +35,12 @@ void main() {
         supportedLocales: appSupportedLocales,
         localizationsDelegates: appLocalizationsDelegates,
         home: ReviewScreenRoute(
-          discipline: d,
-          lesson: d.lessons.first,
-          hue: InstrumentHues.of(instrument),
+          disciplineId: d.id,
+          disciplineName: d.displayName,
+          lessonId: d.lessons.first.id,
+          lessonName: d.lessons.first.displayName,
+          instrumentGap: d.instrumentSpecificGap,
+          onDone: () {},
           summary: summary,
           previousSession: previousSession,
         ),
@@ -57,21 +60,20 @@ void main() {
         elapsedSeconds: 30,
         sampleCount: 100,
         outCount: 10,
-        history: <double>[3.0, 3.1, 2.9],
       ),
     );
     final String body = tester
         .widget<Text>(find.byKey(const Key('review-measured-body')))
         .data!;
-    expect(body, contains('okunabilir örneklerin %90 kadarında'));
-    expect(body, contains('birleşik puan yoktur'));
-    expect(body, isNot(contains('saniyenin %90')));
+    expect(body, CameraLessonCopy.reviewOwn.$2);
+    // O2-078: no share and no verdict anywhere on the page.
+    expect(find.textContaining('%'), findsNothing);
+    expect(find.byKey(const Key('review-verdict')), findsNothing);
     expect(
       find.textContaining('30 SN GEÇTİ · 100 OKUNABİLİR ÖRNEK'),
       findsOneWidget,
     );
-    expect(find.text('Ölçümlerin çoğu bant içinde.'), findsOneWidget);
-    expect(find.text('4 alan, tek tek.'), findsOneWidget);
+    expect(find.text('3 alan, tek tek.'), findsOneWidget);
     expect(
       find.textContaining('Gitarın sapındaki parmakların'),
       findsOneWidget,
@@ -90,7 +92,6 @@ void main() {
         elapsedSeconds: 30,
         sampleCount: 0,
         outCount: 0,
-        history: <double>[],
       ),
     );
     expect(find.text('Okunabilir ölçüm yok.'), findsOneWidget);
@@ -137,7 +138,6 @@ void main() {
           elapsedSeconds: 30,
           sampleCount: 100,
           outCount: 10,
-          history: <double>[3.0],
         ),
       );
       expect(find.textContaining(item.value), findsOneWidget);
@@ -164,7 +164,6 @@ void main() {
               child: Column(
                 children: <Widget>[
                   Text(ReviewCopyTr.text(context, 'verdict.none', source)),
-                  Text(ReviewCopyTr.verdict(context, 'Improving.')),
                   Text(
                     ReviewCopyTr.text(
                       context,
@@ -196,7 +195,6 @@ void main() {
       ),
     );
     expect(find.text('Okunabilir ölçüm yok.'), findsOneWidget);
-    expect(find.text('Son bölümde gövde eğimi azaldı.'), findsOneWidget);
     expect(find.text('$source Changed.'), findsOneWidget);
     expect(find.text(source), findsOneWidget);
     expect(
@@ -207,7 +205,7 @@ void main() {
   });
 
   testWidgets(
-    'last-session recap distinguishes sample share from elapsed time',
+    'the last-session line says only when it was, no share (O2-078)',
     (WidgetTester tester) async {
       final PersistedSession previous = PersistedSession(
         schemaVersion: PersistedSession.currentSchemaVersion,
@@ -225,7 +223,6 @@ void main() {
           elapsedSeconds: 30,
           sampleCount: 100,
           outCount: 10,
-          history: <double>[3.0],
         ),
         previousSession: Future<PersistedSession?>.value(previous),
       );
@@ -233,9 +230,7 @@ void main() {
       final String line = tester
           .widget<Text>(find.byKey(const Key('review-last-session-note')))
           .data!;
-      expect(line, contains('okunabilir örneklerin %75 kadarı'));
-      expect(line, contains('40 sn geçti'));
-      expect(line, isNot(contains('40 saniyenin %75')));
+      expect(line, anyOf(matches(RegExp(r'^\d+ saat önce$')), 'Dün'));
     },
   );
 
@@ -248,7 +243,6 @@ void main() {
           elapsedSeconds: 30,
           sampleCount: 100,
           outCount: 10,
-          history: <double>[3.0],
         ),
         previousSession: Future<PersistedSession?>.value(
           PersistedSession(
@@ -326,7 +320,6 @@ void main() {
           elapsedSeconds: 30,
           sampleCount: 100,
           outCount: 10,
-          history: <double>[3.0],
         ),
         previousSession: Future<PersistedSession?>(
           () => throw StateError('boom'),

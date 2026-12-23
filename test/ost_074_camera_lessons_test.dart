@@ -14,7 +14,6 @@ import 'package:ostinato/app/account_connection.dart';
 import 'package:ostinato/app/content.dart';
 import 'package:ostinato/app/cue_text.dart';
 import 'package:ostinato/app/design/app_scope.dart';
-import 'package:ostinato/app/ostinato_release_policy.dart';
 import 'package:ostinato/app/practice/camera/camera_hold_screen.dart';
 import 'package:ostinato/app/practice/camera/mirror_camera.dart';
 import 'package:ostinato/app/practice/camera/mirror_hold_screen.dart';
@@ -193,7 +192,6 @@ void main() {
           V1LessonReaderScreen(
             lesson: gtr.lesson(id)!,
             checks: _MemoryChecks(),
-            cameraLessonsOpen: true,
             cameraSource: source == null ? null : () => source,
             mirrorCamera: mirror == null ? null : () => mirror,
             sessionStore: store ?? (dir == null ? null : _storeIn(dir)),
@@ -543,13 +541,9 @@ void main() {
     });
   });
 
-  group('OST-074: release flag closed', () {
-    test('the real flag is false', () {
-      expect(ostinatoCameraLessonsOpen, isFalse);
-    });
-
+  group('OST-074: the camera waits for a tap', () {
     for (final id in [_sitting, _hand]) {
-      testWidgets('$id: no camera code, no channel call, nothing saved', (
+      testWidgets('$id: open for 90 s, no camera, no channel call, nothing saved', (
         tester,
       ) async {
         _tall(tester);
@@ -561,7 +555,6 @@ void main() {
             V1LessonReaderScreen(
               lesson: gtr.lesson(id)!,
               checks: _MemoryChecks(),
-              // cameraLessonsOpen left at its real default.
               cameraSource: () {
                 made++;
                 return _ScriptSource();
@@ -575,8 +568,12 @@ void main() {
           ),
         );
         await tester.pumpAndSettle();
-        expect(find.byKey(const Key('v1-reader-camera')), findsNothing);
-        expect(find.byKey(const Key('v1-reader-mirror')), findsNothing);
+        expect(
+          find.byKey(
+            Key(id == _sitting ? 'v1-reader-camera' : 'v1-reader-mirror'),
+          ),
+          findsOneWidget,
+        );
         await tester.pump(const Duration(seconds: 90));
         await _ioSettle(tester);
         expect(made, 0);

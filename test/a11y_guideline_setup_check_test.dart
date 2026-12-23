@@ -1,4 +1,6 @@
-// OST-100 (DEN-AE-16): kurulum kontrolü (kamera) ekranı, dört erişilebilirlik
+// O2-078: the set-up check is removed; this file keeps its fixture and covers
+// `CameraHoldScreen`, the camera screen that stays.
+// OST-100 (DEN-AE-16): oturuş dersinin kamera ekranı, dört erişilebilirlik
 // kılavuzu. Kamera sahte yerel uç (OwnedCameraNativeFixture) ile; ekran ve kamera
 // yaşam döngüsü kodu gerçektir. Temizlik, `camera_owned_routes_test` ile aynı
 // sırayı izler. İddia: "kılavuzlar bu durumda yeşil", "kamera çalışıyor" değil.
@@ -12,8 +14,8 @@ import 'package:ostinato/app/camera_session.dart';
 import 'package:ostinato/app/content.dart';
 import 'package:ostinato/app/cue_text.dart';
 import 'package:ostinato/app/design/app_scope.dart';
-import 'package:ostinato/app/design/ostinato_theme.dart';
-import 'package:ostinato/app/screens/setup_check_screen.dart';
+import 'package:ostinato/app/practice/camera/camera_hold_screen.dart';
+import 'package:ostinato/app/practice/camera/camera_lesson.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 import 'fixtures/owned_camera_native_fixture.dart';
@@ -35,14 +37,12 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   late ContentRepository repo;
   late CueTextResolver cue;
-  late Discipline guitar;
   late OwnedCameraNativeFixture native;
   late List<CameraPoseSource> sources;
 
   setUpAll(() async {
     repo = await ContentRepository.load();
     cue = await CueTextResolver.load();
-    guitar = repo.disciplines.firstWhere((d) => d.id == 'guitar');
   });
 
   setUp(() {
@@ -121,7 +121,7 @@ void main() {
   // Üretim teması (`OstinatoThemes`), açık VE koyu.
   for (final b in Brightness.values) {
     for (final g in _guidelines.entries) {
-      final id = 'kurulum-kontrolu/${b.name}/${g.key}';
+      final id = 'kamera-tutusu/${b.name}/${g.key}';
       testWidgets('$id${_findings.containsKey(id) ? ' [BULGU]' : ''}', (
         t,
       ) async {
@@ -139,15 +139,7 @@ void main() {
               cueText: cue,
               child: MaterialApp(
                 theme: OstinatoThemes.forBrightness(b),
-                home: SetupCheckScreenRoute(
-                  discipline: guitar,
-                  lesson: guitar.starterLesson ?? guitar.lessons.first,
-                  hue: InstrumentHues.guitar,
-                  controller: native.controller,
-                  resolveModelPath: () async => '/synthetic/setup.task',
-                  requestPermission: () async => PermissionStatus.granted,
-                  liveSource: live,
-                ),
+                home: CameraHoldScreen(title: 'A comfortable sitting position', holdSeconds: 60, lessonId: kSittingLessonId, source: live, contract: Future.value(repo.contractOrNull('guitar')!),),
               ),
             ),
           );

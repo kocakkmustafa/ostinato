@@ -236,48 +236,9 @@ void main() {
   );
 
   testWidgets(
-    'YENI-19: serit kapali kamera dersini acmiyor',
+    'YENI-19/YENI-41: the opening starter is a page to read, not the page '
+    'about the camera; nothing on it starts a camera',
     (WidgetTester t) async {
-      expect(ostinatoCameraLessonsOpen, isFalse);
-      for (final Discipline d in liveWithStarter()) {
-        final Lesson starter = d.starterLesson!;
-        // Kamera dersi sinifi: kurulum (`setup`) dersi ya da kapali kamera
-        // yoluna dayanan odak. Serit bunlardan birini baslangic yapamaz.
-        expect(
-          starter.id,
-          isNot('guitar.foundations.camera_space'),
-          reason: '${d.id}: serit kapali kamera dersini gosteriyor',
-        );
-        final _PushWitness witness = _PushWitness();
-        await t.pumpWidget(
-          harness(
-            observers: <NavigatorObserver>[witness],
-            appKey: ValueKey<String>('yeni19-${d.id}'),
-          ),
-        );
-        await t.pump();
-        witness.pushes.clear();
-        await t.ensureVisible(find.byKey(Key('starter-${d.id}')));
-        await t.pumpAndSettle();
-        await t.tap(find.byKey(Key('starter-${d.id}')));
-        await t.pumpAndSettle();
-        expect(witness.pushes.length, 1);
-        // Acilan ekranda kamera baslatma yolu yok.
-        expect(find.textContaining('Camera and space'), findsNothing);
-        expect(find.textContaining('Kamera ve alan'), findsNothing);
-        expect(find.byIcon(Icons.videocam), findsNothing);
-        expect(find.byIcon(Icons.camera_alt), findsNothing);
-      }
-    },
-  );
-
-  testWidgets(
-    'YENI-41: while camera lessons are closed, the opening starter is not a '
-    'camera lesson',
-    (WidgetTester t) async {
-      // Control: the camera lessons really are closed in this build.
-      expect(ostinatoCameraLessonsOpen, isFalse);
-      expect(ostinatoCameraPracticeAvailable, isFalse);
       for (final Discipline d in liveWithStarter()) {
         final Lesson starter = d.starterLesson!;
         // `focus == 'setup'` is the camera-setup class (`camera_lesson.dart`).
@@ -296,6 +257,8 @@ void main() {
         // The opened screen is the starter's own, and it is not a camera one.
         expect(find.text(starter.displayName), findsWidgets);
         expect(find.textContaining('Camera and space'), findsNothing);
+        expect(find.byIcon(Icons.videocam), findsNothing);
+        expect(find.byIcon(Icons.camera_alt), findsNothing);
       }
     },
   );

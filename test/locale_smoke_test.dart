@@ -421,15 +421,10 @@ void main() {
 
       await tester.pumpWidget(
         wrapped(
-          ReviewScreenRoute(
-            discipline: discipline,
-            lesson: discipline.lessons.first,
-            hue: InstrumentHues.of(discipline.id),
-            summary: const SessionSummary(
+          ReviewScreenRoute(disciplineId: discipline.id, disciplineName: discipline.displayName, lessonId: discipline.lessons.first.id, lessonName: discipline.lessons.first.displayName, instrumentGap: discipline.instrumentSpecificGap, onDone: () {}, summary: const SessionSummary(
               elapsedSeconds: 30,
               sampleCount: 100,
               outCount: 10,
-              history: <double>[3.0],
             ),
           ),
         ),

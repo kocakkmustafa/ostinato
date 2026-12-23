@@ -1,11 +1,10 @@
 // OST-UX-05f criterion 3 (T8): stage / permission / setup paths never ask
-// for the camera while the camera flags are closed. The permission_handler
+// for the camera: it is asked for only by the button of a camera lesson. The permission_handler
 // platform channel is counted for the camera permission (value 1).
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ostinato/app/audio/audio_input_controller.dart';
-import 'package:ostinato/app/ostinato_release_policy.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 import 'support/ux_05f_rig.dart';
@@ -39,11 +38,6 @@ void main() {
           const MethodChannel('flutter.baseflow.com/permissions/methods'),
           null,
         );
-  });
-
-  test('05f-3a: the camera flags ship closed', () {
-    expect(ostinatoCameraPracticeAvailable, isFalse);
-    expect(ostinatoCameraLessonsOpen, isFalse);
   });
 
   testWidgets('05f-3b: stage + refusal asks for the camera 0 times', (t) async {

@@ -304,7 +304,6 @@ void main() {
           V1LessonReaderScreen(
             lesson: gtr!.lesson(_hand)!,
             checks: _MemoryChecks(),
-            cameraLessonsOpen: true,
             mirrorCamera: () => _ScriptMirror(log, null),
           ),
         ),

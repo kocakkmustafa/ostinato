@@ -760,7 +760,6 @@ void main() {
       V1LessonReaderScreen(
         lesson: gtrCatalog.lesson('gtr-s1-m01-03')!,
         checks: _NoChecks(),
-        cameraLessonsOpen: true,
         mirrorCamera: _ScriptMirror.new,
       ),
     );
@@ -783,7 +782,6 @@ void main() {
       V1LessonReaderScreen(
         lesson: gtrCatalog.lesson('gtr-s1-m01-02')!,
         checks: _NoChecks(),
-        cameraLessonsOpen: true,
       ),
     );
     await waitFor(t, find.byKey(const Key('v1-reader-banner')));

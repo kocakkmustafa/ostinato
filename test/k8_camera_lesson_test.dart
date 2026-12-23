@@ -15,7 +15,6 @@ import 'package:ostinato/app/curriculum/v1_lesson.dart';
 import 'package:ostinato/app/drill/drill_generator.dart';
 import 'package:ostinato/app/drill/drill_hand.dart';
 import 'package:ostinato/app/drill/drill_screen.dart';
-import 'package:ostinato/app/ostinato_release_policy.dart';
 import 'package:ostinato/app/practice/camera/camera_hold_screen.dart';
 import 'package:ostinato/app/practice/camera/camera_lesson.dart';
 import 'package:ostinato/app/practice/camera/camera_lesson_copy.dart';
@@ -182,11 +181,9 @@ void main() {
         ),
       );
 
-  group('flag closed: today\'s camera lessons are unchanged', () {
-    test('release gates are closed', () {
+  group('the camera lessons', () {
+    test('the live practice gate of Core stays closed', () {
       expect(motionCameraCoachingAvailable, isFalse, reason: 'Core pin');
-      expect(ostinatoCameraPracticeAvailable, isFalse);
-      expect(ostinatoCameraLessonsOpen, isFalse, reason: 'opens in 1.0.3');
     });
 
     test('exactly two camera lessons, both with a checklist', () {
@@ -290,7 +287,6 @@ void main() {
             checksFactory: (_) => _MemoryChecks(),
             setupStore: MemorySetupProfileStore(),
             paidFeaturesAvailable: false,
-            cameraLessonsOpen: true,
           ),
         ),
       );
@@ -312,7 +308,6 @@ void main() {
           V1LessonReaderScreen(
             lesson: gtr.lesson(_sitting)!,
             checks: _MemoryChecks(),
-            cameraLessonsOpen: true,
             cameraSource: () => source,
           ),
         ),
@@ -339,7 +334,6 @@ void main() {
           V1LessonReaderScreen(
             lesson: gtr.lesson(_hand)!,
             checks: _MemoryChecks(),
-            cameraLessonsOpen: true,
           ),
         ),
       );
@@ -633,7 +627,6 @@ void main() {
           V1LessonReaderScreen(
             lesson: l,
             checks: checks,
-            cameraLessonsOpen: true,
           ),
         ),
       );

@@ -32,7 +32,8 @@ import 'package:ostinato/app/screens/lesson_demo_screen.dart';
 import 'package:ostinato/app/screens/lesson_locked_screen.dart';
 import 'package:ostinato/app/screens/lesson_scored_screen.dart';
 import 'package:ostinato/app/screens/library_screen.dart';
-import 'package:ostinato/app/screens/live_screen.dart';
+import 'package:ostinato/app/practice/camera/camera_hold_screen.dart';
+import 'package:ostinato/app/practice/camera/camera_lesson.dart';
 import 'package:ostinato/app/screens/onboarding_screen.dart';
 import 'package:ostinato/app/screens/progress_export_card.dart';
 import 'package:ostinato/app/screens/progress_sync_card.dart';
@@ -107,15 +108,10 @@ void main() {
       lesson: c.lesson(LessonKind.locked),
       hue: c.hue,
     ),
-    'degerlendirme': (c) => ReviewScreenRoute(
-      discipline: c.guitar,
-      lesson: c.lesson(LessonKind.scored),
-      hue: c.hue,
-      summary: const SessionSummary(
+    'degerlendirme': (c) => ReviewScreenRoute(disciplineId: c.guitar.id, disciplineName: c.guitar.displayName, lessonId: c.lesson(LessonKind.scored).id, lessonName: c.lesson(LessonKind.scored).displayName, instrumentGap: c.guitar.instrumentSpecificGap, onDone: () {}, summary: const SessionSummary(
         elapsedSeconds: 30,
         sampleCount: 100,
         outCount: 10,
-        history: <double>[3.0],
       ),
     ),
     'ana-kok-sahne': (c) => OstinatoHome(
@@ -148,12 +144,7 @@ void main() {
       'voc-s1-m02-03',
       state: voiceReady.closedUntil(voiceNoon.add(kVoiceTightRest)),
     ).screen,
-    'canli': (c) => LiveScreenRoute(
-      discipline: c.guitar,
-      lesson: c.lesson(LessonKind.scored),
-      hue: c.hue,
-      source: FakePoseSource(<double?>[3.0]),
-    ),
+    'canli': (c) => CameraHoldScreen(title: 'A comfortable sitting position', holdSeconds: 60, lessonId: kSittingLessonId, source: FakePoseSource(<double?>[3.0]), contract: Future.value(c.repo.contractOrNull('guitar')!),),
   };
 
   for (final s in screens.entries) {

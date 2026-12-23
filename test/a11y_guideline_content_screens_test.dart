@@ -15,7 +15,8 @@ import 'package:ostinato/app/screens/instrument_screen.dart';
 import 'package:ostinato/app/screens/lesson_demo_screen.dart';
 import 'package:ostinato/app/screens/lesson_locked_screen.dart';
 import 'package:ostinato/app/screens/lesson_scored_screen.dart';
-import 'package:ostinato/app/screens/live_screen.dart';
+import 'package:ostinato/app/practice/camera/camera_hold_screen.dart';
+import 'package:ostinato/app/practice/camera/camera_lesson.dart';
 import 'package:ostinato/app/screens/onboarding_screen.dart';
 import 'package:ostinato/app/screens/review_screen.dart';
 import 'package:ostinato/app/stage/stage_intro_screen.dart';
@@ -91,15 +92,10 @@ void main() {
       lesson: c.lesson(LessonKind.locked),
       hue: c.hue,
     ),
-    'degerlendirme': (c) => ReviewScreenRoute(
-      discipline: c.guitar,
-      lesson: c.lesson(LessonKind.scored),
-      hue: c.hue,
-      summary: const SessionSummary(
+    'degerlendirme': (c) => ReviewScreenRoute(disciplineId: c.guitar.id, disciplineName: c.guitar.displayName, lessonId: c.lesson(LessonKind.scored).id, lessonName: c.lesson(LessonKind.scored).displayName, instrumentGap: c.guitar.instrumentSpecificGap, onDone: () {}, summary: const SessionSummary(
         elapsedSeconds: 30,
         sampleCount: 100,
         outCount: 10,
-        history: <double>[3.0],
       ),
     ),
     // Kök: karşılama tamamsa sahne, değilse karşılama.
@@ -206,13 +202,7 @@ void main() {
             cueText: ctx.cue,
             child: MaterialApp(
               theme: OstinatoThemes.forBrightness(b),
-              home: LiveScreenRoute(
-                discipline: ctx.guitar,
-                lesson: ctx.lesson(LessonKind.scored),
-                hue: ctx.hue,
-                source: src,
-                skipCountdown: true,
-              ),
+              home: CameraHoldScreen(title: 'A comfortable sitting position', holdSeconds: 60, lessonId: kSittingLessonId, source: src, contract: Future.value(ctx.repo.contractOrNull('guitar')!),),
             ),
           ),
         );

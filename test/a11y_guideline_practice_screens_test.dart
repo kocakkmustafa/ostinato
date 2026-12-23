@@ -183,7 +183,6 @@ void main() {
       seed: 1,
       setupStore: MemorySetupProfileStore(),
       controllerFactory: Rig05f().factory,
-      cameraLessonsOpen: true,
       mirrorCamera: _Mirror.new,
     ),
     'ders-okuyucu': () => V1LessonReaderScreen(
