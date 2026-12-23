@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import '../curriculum/v1_lesson.dart';
 import '../practice/loop/practice_score.dart';
 import 'voice_rules.dart';
+import 'voice_staff.dart' show VoiceStaffKey;
 
 /// How a voice lesson runs on the voice screen (O2-155).
 enum VoiceTaskKind {
@@ -32,7 +33,13 @@ enum VoiceTaskKind {
 }
 
 final class VoiceTask {
-  VoiceTask._(this.lesson, this.kind, this.rules, {this.items = const []});
+  VoiceTask._(
+    this.lesson,
+    this.kind,
+    this.rules, {
+    this.items = const [],
+    this.staffKeys = const [],
+  });
 
   /// Null for a lesson without a sung, hummed or breathed part.
   static VoiceTask? of(V1Lesson lesson, {math.Random? random}) {
@@ -62,10 +69,28 @@ final class VoiceTask {
         items: [
           for (var i = 0; i < make.$1; i++) PracticeScore.parse(make.$2(r, i)),
         ],
+        staffKeys: [
+          if (id.startsWith('voc-s3-m13-'))
+            for (var i = 0; i < make.$1; i++)
+              VoiceStaffKey.values[r.nextInt(VoiceStaffKey.values.length)],
+        ],
       );
     }
     if (_line(lesson.practice.sequence) case final score?) {
-      return VoiceTask._(lesson, VoiceTaskKind.line, rules, items: [score]);
+      return VoiceTask._(
+        lesson,
+        VoiceTaskKind.line,
+        rules,
+        items: [score],
+        staffKeys: [
+          if (id.startsWith('voc-s3-m13-'))
+            switch (id) {
+              'voc-s3-m13-04' || 'voc-s3-m13-07' => VoiceStaffKey.g,
+              'voc-s3-m13-05' || 'voc-s3-m13-09' => VoiceStaffKey.f,
+              _ => VoiceStaffKey.c,
+            },
+        ],
+      );
     }
     return VoiceTask._(lesson, VoiceTaskKind.free, rules);
   }
@@ -85,6 +110,12 @@ final class VoiceTask {
   final VoiceTaskKind kind;
   final VoiceTaskRules rules;
   final List<PracticeScore> items;
+
+  /// Module s3-m13 is read from the staff: the key of each line, else empty.
+  final List<VoiceStaffKey> staffKeys;
+
+  /// Only the starting note sounds; the screen asks for the interval above it.
+  bool get asksInterval => lesson.id == 'voc-s2-m06-08';
 
   int get level => lesson.level;
 
@@ -214,10 +245,10 @@ int _degree(math.Random r, int i) => const [
 
 String _note(math.Random r, int i) => '${_degree(r, i)}:h hr';
 
-String _interval(math.Random r, int i) {
-  final low = 1 + r.nextInt(2);
-  return '$low:h ${low + 1 + r.nextInt(5 - low)}:h';
-}
+/// M2, M3, P4 or P5 above a new starting note; from re P5 would leave 1 to 5.
+String _interval(math.Random r, int i) => i.isEven
+    ? '1:h ${const ['2', '3', '4', '5'][r.nextInt(4)]}:h'
+    : '2:h ${const ['3', '#4', '5'][r.nextInt(3)]}:h';
 
 List<int> _motif(math.Random r, int length) {
   final notes = [1 + r.nextInt(5)];
@@ -236,8 +267,52 @@ const List<String> _bars = ['q q ee q', 'ee q q qr', 'q ee h', 'ee ee q qr'];
 String _rhythm(math.Random r, int _) =>
     '4/4: ${_bars[r.nextInt(4)]} | ${_bars[r.nextInt(4)]}';
 
-String _study(math.Random r, int bars) => [
-  for (var b = 1; b < bars; b++)
-    b % 4 == 0 ? '${_motif(r, 2).join('-')} hr' : _motif(r, 4).join('-'),
-  '2-3 1:h',
-].join(' | ');
+const List<List<String>> _values = [
+  ['q', 'q', 'q', 'q'],
+  ['q', 'e', 'e', 'q', 'q'],
+  ['h', 'q', 'q'],
+  ['q', 'q', 'h'],
+];
+
+/// Steps and thirds, eighths in bar 1, a fourth or a fifth into bar 2, and in
+/// the long line a dotted quarter. Every fourth bar ends with a rest; the last
+/// bar goes home.
+String _study(math.Random r, int bars) {
+  var at = 1 + r.nextInt(5);
+  int move(List<int> steps) {
+    final to = [
+      for (final by in steps)
+        if (at + by >= 1 && at + by <= 5) at + by,
+    ];
+    return at = to[r.nextInt(to.length)];
+  }
+
+  final out = <String>[];
+  for (var b = 1; b < bars; b++) {
+    final values = switch (b) {
+      1 => _values[1],
+      7 => const ['q.', 'e', 'q', 'q'],
+      _ when b % 4 == 0 => const ['q', 'q'],
+      _ => _values[r.nextInt(_values.length)],
+    };
+    final notes = <int>[];
+    for (var i = 0; i < values.length; i++) {
+      if (b == 1 && i == values.length - 1) {
+        // From mi no fourth or fifth stays inside 1 to 5.
+        notes.add(at = at == 3 ? 2 + 2 * r.nextInt(2) : move(const [-1, 1]));
+        if (at == 3) notes.last = at = 2;
+      } else {
+        notes.add(
+          move(b == 2 && i == 0 ? const [-4, -3, 3, 4] : const [-2, -1, 1, 2]),
+        );
+      }
+    }
+    out.add(
+      [
+        for (final (i, v) in values.indexed) '${notes[i]}:$v',
+        if (b % 4 == 0) 'hr',
+      ].join(' '),
+    );
+  }
+  return [...out, '2-3 1:h'].join(' | ');
+}

@@ -292,6 +292,26 @@
       "tr": "O sırada mikrofon kapalıdır, hiçbir şey ölçülmez. Kulağınla karşılaştır."
     },
     {
+      "id": "hearDo",
+      "en": "Hear do",
+      "tr": "Do'yu dinle"
+    },
+    {
+      "id": "hearTried",
+      "en": "Hear the line you just sang",
+      "tr": "Az önce söylediğin satırı dinle"
+    },
+    {
+      "id": "staffLabel",
+      "en": "The line on the staff",
+      "tr": "Porte üzerindeki satır"
+    },
+    {
+      "id": "interval",
+      "en": "Sing the starting note, then {v0} above it.",
+      "tr": "Başlangıç notasını söyle, sonra onun üstünde {v0} söyle."
+    },
+    {
       "id": "freeTask",
       "en": "Do the task of the lesson. The app shows your pitch line but does not judge it; compare yourself with the checklist.",
       "tr": "Dersin görevini yap. Uygulama ses çizgini gösterir ama yargılamaz; kontrol listesiyle kendini karşılaştır."

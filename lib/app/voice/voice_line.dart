@@ -6,6 +6,8 @@ import '../design/ostinato_tokens.dart';
 import '../practice/loop/practice_score.dart';
 import 'voice_judge.dart';
 import 'voice_key.dart';
+import 'voice_marks.dart';
+import 'voice_staff.dart' show voiceDegree;
 
 /// The note line of a sung task with the pitch line of the voice over it. The
 /// voice is drawn in the octave nearest to the note, as it is compared.
@@ -23,6 +25,8 @@ class VoiceLine extends StatelessWidget {
     this.bpm = 60,
     this.result,
     this.second = const [],
+    this.marks = VoiceMarks.none,
+    this.degrees = false,
   });
 
   final String label;
@@ -40,6 +44,12 @@ class VoiceLine extends StatelessWidget {
 
   /// The other voice (O2-158), in beats; it is only heard.
   final List<({double from, double to, int midi})> second;
+
+  /// Soft and strong, accents, short notes and slurs.
+  final VoiceMarks marks;
+
+  /// The number of each note stands under it.
+  final bool degrees;
 
   @override
   Widget build(BuildContext context) {
@@ -167,7 +177,15 @@ final class _VoiceLinePainter extends CustomPainter {
             ..color = matched ? good : ink,
         );
       }
+      if (w.degrees && e.degree != null) {
+        // Only where there is room for it.
+        final t = _painter(voiceDegree(e), OstinatoType.caption, ink);
+        if (t.width <= b - a) {
+          t.paint(canvas, Offset((a + b - t.width) / 2, y(notes[i] - .5)));
+        }
+      }
     }
+    if (events.isNotEmpty) _marks(canvas, x, y, beat, notes);
     // Breath places and moved phrases.
     final plan = w.plan;
     if (plan != null && events.isNotEmpty) {
@@ -217,21 +235,93 @@ final class _VoiceLinePainter extends CustomPainter {
     }
   }
 
-  static void _text(Canvas canvas, String text, Offset at, Color color) {
-    TextPainter(
-        text: TextSpan(
-          text: text,
-          style: hankenText(
-            size: OstinatoType.title,
-            weight: FontWeight.w700,
-            color: color,
+  void _marks(
+    Canvas canvas,
+    double Function(double) x,
+    double Function(double) y,
+    double beat,
+    List<int> notes,
+  ) {
+    final score = w.score!;
+    final bars = <int, List<PracticeEvent>>{};
+    for (final e in score.events) {
+      (bars[(e.startBeat / score.beatsPerBar).floor() + 1] ??= []).add(e);
+    }
+    Offset over(PracticeEvent e) => Offset(
+      (x(e.startBeat * beat) + x(e.endBeat * beat)) / 2,
+      y(notes[e.index] + .5),
+    );
+    for (final MapEntry(key: bar, value: text) in w.marks.loudness.entries) {
+      if (bars[bar] case final inBar?) {
+        final t = _painter(text, OstinatoType.body, ink, italic: true);
+        t.paint(
+          canvas,
+          Offset(
+            x(inBar.first.startBeat * beat),
+            OstinatoSize.scoreStrip - t.height,
           ),
-        ),
-        textDirection: TextDirection.ltr,
-      )
-      ..layout()
-      ..paint(canvas, at);
+        );
+      }
+    }
+    for (final (bar, n) in w.marks.accents) {
+      if (bars[bar] case final inBar? when n < inBar.length) {
+        final t = _painter('>', OstinatoType.title, ink);
+        t.paint(canvas, over(inBar[n]) - Offset(t.width / 2, t.height));
+      }
+    }
+    for (final bar in w.marks.short) {
+      for (final e in bars[bar] ?? const <PracticeEvent>[]) {
+        canvas.drawCircle(
+          over(e) - const Offset(0, 5),
+          2,
+          Paint()..color = ink,
+        );
+      }
+    }
+    for (final (first, last) in w.marks.slurs) {
+      final a = bars[first]?.first, b = bars[last]?.last;
+      if (a == null || b == null) continue;
+      final from = over(a), to = over(b);
+      var top = from.dy;
+      for (final e in score.events.sublist(a.index, b.index + 1)) {
+        if (over(e).dy < top) top = over(e).dy;
+      }
+      canvas.drawPath(
+        Path()
+          ..moveTo(from.dx, from.dy - 3)
+          ..quadraticBezierTo(
+            (from.dx + to.dx) / 2,
+            top - 22,
+            to.dx,
+            to.dy - 3,
+          ),
+        Paint()
+          ..color = ink
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 1.5,
+      );
+    }
   }
+
+  static TextPainter _painter(
+    String text,
+    double size,
+    Color color, {
+    bool italic = false,
+  }) => TextPainter(
+    text: TextSpan(
+      text: text,
+      style: hankenText(
+        size: size,
+        weight: FontWeight.w700,
+        color: color,
+      ).copyWith(fontStyle: italic ? FontStyle.italic : null),
+    ),
+    textDirection: TextDirection.ltr,
+  )..layout();
+
+  static void _text(Canvas canvas, String text, Offset at, Color color) =>
+      _painter(text, OstinatoType.title, color).paint(canvas, at);
 
   @override
   bool shouldRepaint(_VoiceLinePainter old) => true;

@@ -198,6 +198,19 @@ abstract final class VoiceCopy {
     'The microphone is off then: nothing is measured. Compare by ear.',
     'O sırada mikrofon kapalıdır, hiçbir şey ölçülmez. Kulağınla karşılaştır.',
   );
+  static const UiCopy hearDo = ('Hear do', "Do'yu dinle");
+  static const UiCopy hearTried = (
+    'Hear the line you just sang',
+    'Az önce söylediğin satırı dinle',
+  );
+  static const UiCopy staffLabel = (
+    'The line on the staff',
+    'Porte üzerindeki satır',
+  );
+  static const UiCopy interval = (
+    'Sing the starting note, then {v0} above it.',
+    'Başlangıç notasını söyle, sonra onun üstünde {v0} söyle.',
+  );
   static const UiCopy freeTask = (
     'Do the task of the lesson. The app shows your pitch line but does not judge it; compare yourself with the checklist.',
     'Dersin görevini yap. Uygulama ses çizgini gösterir ama yargılamaz; kontrol listesiyle kendini karşılaştır.',
@@ -337,6 +350,10 @@ abstract final class VoiceCopy {
     singDrone,
     singSecond,
     secondNote,
+    hearDo,
+    hearTried,
+    staffLabel,
+    interval,
     freeTask,
     finish,
     slidesTask,

@@ -23,9 +23,11 @@ import 'voice_copy.dart';
 import 'voice_gate.dart';
 import 'voice_key.dart';
 import 'voice_line.dart';
+import 'voice_marks.dart';
 import 'voice_range.dart';
 import 'voice_rules.dart';
 import 'voice_session.dart';
+import 'voice_staff.dart';
 import 'voice_state.dart';
 import 'voice_store.dart';
 import 'voice_task.dart';
@@ -455,11 +457,28 @@ class _VoiceTaskScreenState extends State<VoiceTaskScreen> {
         _line(),
         _tempo(),
       ],
-      if (_task.kind != VoiceTaskKind.read) ..._sample(),
+      ..._task.kind == VoiceTaskKind.read ? _reading() : _sample(),
       ..._second(),
       ..._mic(),
     ];
   }
+
+  /// A new line is not played before the try: only do, and the line before.
+  List<Widget> _reading() => [
+    _quiet(
+      'voice-hear-do',
+      _t(VoiceCopy.hearDo),
+      _s.listen.busy ? null : () => unawaited(_s.play(_port, _s.home)),
+    ),
+    if (_s.canCompare)
+      _quiet(
+        'voice-hear-tried',
+        _t(VoiceCopy.hearTried),
+        _s.listen.busy ? null : () => unawaited(_s.play(_port, _s.tried)),
+      ),
+    if (_s.listen.state == ReferenceListenState.unavailable)
+      _p(_t(ReferenceCopy.unavailable), style: _small),
+  ];
 
   String _taskText() => switch (_task.kind) {
     VoiceTaskKind.hums => _t(VoiceCopy.humsTask),
@@ -653,7 +672,28 @@ class _VoiceTaskScreenState extends State<VoiceTaskScreen> {
     ].join(', ');
   }
 
-  Widget _line() => Padding(
+  Widget _line() => Column(
+    children: [
+      if (_s.interval case final name?)
+        _p(
+          _t(VoiceCopy.interval, {'v0': name}),
+          key: const Key('voice-interval'),
+        ),
+      if (_s.staffKey case final key?)
+        Padding(
+          padding: const EdgeInsets.only(top: OstinatoSpace.md),
+          child: VoiceStaff(
+            key: const Key('voice-staff'),
+            score: _s.score!,
+            staffKey: key,
+            label: _t(VoiceCopy.staffLabel),
+          ),
+        ),
+      _noteLine(),
+    ],
+  );
+
+  Widget _noteLine() => Padding(
     padding: const EdgeInsets.only(top: OstinatoSpace.md),
     child: VoiceLine(
       key: const Key('voice-line'),
@@ -668,6 +708,8 @@ class _VoiceTaskScreenState extends State<VoiceTaskScreen> {
       running: _s.tracker.isActive || _s.secondNow != null,
       result: _s.result,
       second: _s.secondNotes,
+      marks: VoiceMarks.of(_task.lesson.id),
+      degrees: _task.kind == VoiceTaskKind.line && _s.staffKey == null,
     ),
   );
 
@@ -740,8 +782,8 @@ class _VoiceTaskScreenState extends State<VoiceTaskScreen> {
             ),
             style: _small,
           )
-        else if (_task.kind != VoiceTaskKind.read)
-          ..._sample(),
+        else
+          ..._task.kind == VoiceTaskKind.read ? _reading() : _sample(),
         if (_s.withoutMic) ...[
           if (_s.item + 1 < _task.items.length)
             _quiet(

@@ -14,6 +14,7 @@ import 'voice_range.dart';
 import 'voice_rules.dart';
 import 'voice_state.dart';
 import 'voice_store.dart';
+import 'voice_staff.dart' show VoiceStaffKey;
 import 'voice_task.dart';
 import 'voice_tone.dart';
 import 'voice_tracker.dart';
@@ -176,6 +177,19 @@ final class VoiceSession extends ChangeNotifier {
   // The line ----------------------------------------------------------------
 
   PracticeScore? get score => task.items.isEmpty ? null : task.items[item];
+
+  /// The key the line is written in on the staff; null without a staff.
+  VoiceStaffKey? get staffKey =>
+      task.staffKeys.isEmpty ? null : task.staffKeys[item];
+
+  /// What the screen asks for above the starting note.
+  String? get interval {
+    if (!task.asksInterval) return null;
+    final [low, high] = score!.events;
+    return const {2: 'M2', 4: 'M3', 5: 'P4', 7: 'P5'}[degreeSemitones(high) -
+        degreeSemitones(low)];
+  }
+
   bool get isRhythm => score?.events.first.kind == PracticeEventKind.onset;
 
   VoicePlan? get plan {
@@ -255,6 +269,7 @@ final class VoiceSession extends ChangeNotifier {
   /// Without the microphone the person goes from line to line.
   void nextItem() {
     if (item + 1 >= task.items.length) return;
+    if (task.kind == VoiceTaskKind.read) _tried = item;
     item++;
     result = null;
     _changed();
@@ -307,7 +322,24 @@ final class VoiceSession extends ChangeNotifier {
   /// The notes of the sample. Without an own pitch the line sounds around C4:
   /// it is only listened to then.
   List<VoiceTone> get sample {
-    final line = score;
+    final all = _tones(score);
+    return task.asksInterval ? [all.first] : all;
+  }
+
+  /// A new line is read, not heard: only its do sounds before the try.
+  List<VoiceTone> get home {
+    final base = state == null ? null : plan?.doMidi;
+    return base == null
+        ? const []
+        : [(at: 0, midi: base.toDouble(), seconds: 1.5)];
+  }
+
+  /// The line of the last try, to compare; null before one.
+  int? _tried;
+  bool get canCompare => _tried != null && !tracker.isActive;
+  List<VoiceTone> get tried => _tones(task.items[_tried!]);
+
+  List<VoiceTone> _tones(PracticeScore? line) {
     final s = state;
     if (line == null) {
       final notes = s == null ? null : fit?.notes;
@@ -322,7 +354,11 @@ final class VoiceSession extends ChangeNotifier {
           ? const []
           : [(at: 0, midi: base.toDouble(), seconds: 2)];
     }
-    final p = s == null ? null : plan;
+    final p = s == null
+        ? null
+        : identical(line, score)
+        ? plan
+        : voicePlan(line, s, task.rules, bpm: bpm);
     final notes = p != null && p.notes.isNotEmpty
         ? p.notes
         : [
@@ -473,6 +509,7 @@ final class VoiceSession extends ChangeNotifier {
     heardTooFew = false;
     result = total = null;
     item = 0;
+    _tried = null;
     _results.clear();
     feeling = null;
     _beforeFeeling = _beforeNo = null;
@@ -568,6 +605,7 @@ final class VoiceSession extends ChangeNotifier {
             cents: task.cents,
           );
     _results.add(result!);
+    if (task.kind == VoiceTaskKind.read) _tried = item;
     final more = item + 1 < task.items.length;
     if (more && _timeLeft) {
       // The marks of this line do not belong to the next one.
