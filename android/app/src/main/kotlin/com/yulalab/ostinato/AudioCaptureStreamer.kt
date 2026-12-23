@@ -156,7 +156,9 @@ internal class AndroidRecorderPort(
   private var routing: AudioRecord.OnRoutingChangedListener? = null
   private var silence: SilencedRecordingWatch? = null
   private var silenceCallback: AudioManager.AudioRecordingCallback? = null
+  @Volatile private var stopping = false
   override val sampleRate: Int get() = record.sampleRate
+  override val bufferFrames: Int get() = record.bufferSizeInFrames
   override fun start() {
     if (record.state != AudioRecord.STATE_INITIALIZED || record.sampleRate !in setOf(44100, 48000)) {
       throw IllegalStateException("unsupported_sample_rate")
@@ -167,7 +169,19 @@ internal class AndroidRecorderPort(
     }
   }
   override fun read(buffer: ShortArray): Int = record.read(buffer, 0, buffer.size)
-  override fun stop() { record.stop() }
+  override fun read(buffer: ShortArray, emptied: (Int) -> Unit): Int {
+    val waiting = record.read(buffer, 0, buffer.size, AudioRecord.READ_NON_BLOCKING)
+    if (waiting < 0 || waiting == buffer.size) return waiting
+    emptied(waiting)
+    // A stop between the two reads must not leave the second one waiting.
+    if (stopping) return waiting
+    val rest = record.read(buffer, waiting, buffer.size - waiting, AudioRecord.READ_BLOCKING)
+    return if (rest < 0) rest else waiting + rest
+  }
+  override fun stop() {
+    stopping = true
+    record.stop()
+  }
   override fun release() { record.release() }
   override fun watchRoute(changed: () -> Unit) {
     if (Build.VERSION.SDK_INT < 24) return

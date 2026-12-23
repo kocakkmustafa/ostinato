@@ -108,6 +108,7 @@ internal class AndroidDuplexPort(
   }
 
   override val sampleRate: Int get() = record.sampleRate
+  override val bufferFrames: Int get() = record.bufferFrames
 
   override fun start() {
     if (track.state != AudioTrack.STATE_INITIALIZED || track.sampleRate != record.sampleRate) {
@@ -147,6 +148,7 @@ internal class AndroidDuplexPort(
   }
 
   override fun read(buffer: ShortArray): Int = record.read(buffer)
+  override fun read(buffer: ShortArray, emptied: (Int) -> Unit): Int = record.read(buffer, emptied)
 
   override fun startMetronome(spec: MetronomeStreamSpec, onAnchor: (Long, Long) -> Unit) {
     if (spec.sampleRate != track.sampleRate || !spec.isValid) throw IllegalArgumentException("bad_args")
