@@ -1,0 +1,86 @@
+package com.yulalab.ostinato
+
+import org.junit.Assert.*
+import org.junit.Test
+import kotlin.math.abs
+
+/** The place of a buffer on the capture clock must not follow the moment its read returned. */
+class CaptureClockTest {
+  private val rate = 48000
+  private val block = 4096
+  private fun us(samples: Long) = samples * 1_000_000 / rate
+
+  /** Starts of the buffers that may be used; [late] is how late each read returned, µs. */
+  private fun starts(late: List<Long>, settleMs: Int = 0, count: Int = block): List<Pair<Int, Long>> {
+    val clock = CaptureClock(rate, settleMs)
+    return late.mapIndexedNotNull { i, l ->
+      clock.startUs(count, 1_000_000 + us((i + 1L) * count) + l)?.let { i to it }
+    }
+  }
+
+  /** How far each buffer is from the end of the one before it, µs. */
+  private fun steps(starts: List<Pair<Int, Long>>, count: Int = block) =
+    starts.zipWithNext { (_, a), (_, b) -> b - a - us(count.toLong()) }
+
+  @Test fun lateReadsMakeNoHole() {
+    val late = List(60) { if (it % 7 == 3) 60_000L else (it % 4) * 3_000L }
+    val steps = steps(starts(late))
+    assertEquals(59, steps.size)
+    assertTrue("$steps", steps.all { abs(it) <= 2_000 })
+  }
+
+  @Test fun aRecordedRunWithLateReadsMakesNoHole() {
+    var now = 0L
+    val late = MEASURED.map { now += it; now }
+    val steps = steps(starts(late, settleMs = CaptureClock.SETTLE_MS))
+    assertTrue("${steps.size}", steps.size >= MEASURED.size - 6)
+    assertTrue("$steps", steps.all { abs(it) <= 2_000 })
+  }
+
+  @Test fun lostSoundIsStillOneHole() {
+    val late = List(80) { (if (it >= 40) 85_000L else 0L) + if (it % 5 == 2) 30_000L else 0L }
+    val holes = steps(starts(late)).withIndex().filter { abs(it.value) > 20_000 }
+    assertEquals("$holes", 1, holes.size)
+    assertEquals(85_000.0, holes.single().value.toDouble(), 2_000.0)
+    // Seen within two seconds of sound.
+    assertTrue("$holes", holes.single().index in 39..(40 + 2 * rate / block))
+  }
+
+  @Test fun aLateFirstReadDoesNotMoveTheRecording() {
+    val late = List(30) { if (it == 0) 50_000L else 0L }
+    val starts = starts(late, settleMs = CaptureClock.SETTLE_MS)
+    val (index, start) = starts.first()
+    assertTrue("$index", index in 1..5)
+    assertEquals((1_000_000 + us(index.toLong() * block)).toDouble(), start.toDouble(), 2_000.0)
+  }
+
+  @Test fun aSlowlyDriftingClockIsFollowed() {
+    // 200 µs per second between the two clocks, for ten minutes.
+    val late = List(7_000) { us(it.toLong() * block) / 5_000 }
+    val starts = starts(late)
+    assertTrue(steps(starts).all { abs(it) <= 2_000 })
+    val (index, start) = starts.last()
+    val real = 1_000_000 + us(index.toLong() * block) + late[index]
+    assertTrue("${start - real}", abs(start - real) <= 5_000)
+  }
+
+  @Test fun veryShortReadsNeverGoBackwards() {
+    val late = List(400) { if (it < 50) 40_000L else 0L }
+    val starts = starts(late, count = 96)
+    assertTrue(starts.zipWithNext().all { (a, b) -> b.second > a.second })
+  }
+
+  private companion object {
+    /** A tuner run on an emulator, 2026-12-23: change of the lateness from read to read, µs. */
+    val MEASURED = longArrayOf(
+      0, -35295, 9127, -11063, 101014, -68175, -41457, 9908, 400, 8103, -20194, 76489, -60351,
+      25010, -16560, -11559, -15226, 6185, 31208, 13669, -9277, -32219, -3328, 6089, -4610,
+      41769, -22954, 210001, -24556, -49411, -58570, -60245, -42677, 6463, 47204, -46670, 6375,
+      -1589, 20428, -12959, 5334, -10446, 127110, -74273, -55020, -7571, 36930, -10367, 102381,
+      -57105, -50982, -5235, 9107, -398, -22707, 4448, 6445, 2817, -6326, 18588, -26551, 28756,
+      -27156, 155759, -77158, -73930, -11113, 2261, 3078, 24245, -8281, -15921, 12633, 25291,
+      7427, -8512, -27341, -1259, -10210, 31279, -22866, 13670, -26065, 4589, 18295, -5345,
+      -2198, 1857, 15779, 136413, -84256, -67914, 8365, -22749, 20558, -1646
+    )
+  }
+}

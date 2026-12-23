@@ -43,6 +43,7 @@ class PracticeDuplexCaptureTest {
 
   private class Port(override val sampleRate: Int = 48000) : AudioCaptureCoordinator.RecorderPort {
     var reads = ArrayDeque<Int>()
+    var beforeReturn: () -> Unit = {}
     var overlap = false
     val cues = mutableListOf<ShortArray>()
     var stops = 0
@@ -53,6 +54,7 @@ class PracticeDuplexCaptureTest {
     override fun read(buffer: ShortArray): Int {
       val next = if (reads.isEmpty()) -1 else reads.removeFirst()
       if (next > 0) buffer.fill(16384, 0, next)
+      beforeReturn()
       return next
     }
     override fun stop() { stops++ }
@@ -134,6 +136,55 @@ class PracticeDuplexCaptureTest {
       assertEquals(kept, output.events.count { it["type"] == "chunk" })
     }
     assertTrue(AudioCaptureCoordinator.MAX_WAITING_CHUNKS <= 64)
+  }
+
+  /** Starts of the buffers that reach Dart when read i returns [late] of i µs too late. */
+  private fun deliveredStarts(reads: Int, settleMs: Int, late: (Int) -> Long): List<Long> {
+    val dispatch = Dispatch(); val port = Port(); val output = Output()
+    var nowNs = 0L; var done = 0
+    port.beforeReturn = {
+      nowNs = ((done + 1L) * 4096 * 1_000_000 / 48000 + late(done)) * 1000 + 1_000_000_000; done++
+    }
+    repeat(reads) { port.reads.addLast(4096) }
+    val coordinator = AudioCaptureCoordinator(Factory(port), dispatch, settleMs = settleMs,
+      nowNs = { nowNs }).also { it.foreground(owner, true) }
+    running(dispatch, coordinator, CaptureSessionMode.PLAY_AND_RECORD, output)
+    dispatch.readers.single().invoke(); dispatch.drain()
+    return output.events.filter { it["type"] == "chunk" }.map { it["t"] as Long }
+  }
+
+  @Test fun lateReadsReachDartAsOneUnbrokenRecording() {
+    val starts = deliveredStarts(30, settleMs = 0) { if (it % 5 == 2) 36_000 else 0 }
+    assertEquals(30, starts.size)
+    val steps = starts.zipWithNext { a, b -> b - a - 4096L * 1_000_000 / 48000 }
+    assertTrue("$steps", steps.all { kotlin.math.abs(it) <= 2_000 })
+  }
+
+  @Test fun theFirstMomentIsNotHandedOut() {
+    val starts = deliveredStarts(20, settleMs = CaptureClock.SETTLE_MS) { if (it == 0) 50_000 else 0 }
+    assertTrue("${starts.size}", starts.size in 15..19)
+    val skipped = 20 - starts.size
+    assertEquals(1_000_000.0 + skipped * 4096.0 * 1_000_000 / 48000, starts.first().toDouble(), 2_000.0)
+  }
+
+  @Test fun buffersDroppedInALongStallLeaveAHole() {
+    val dispatch = Dispatch(); val port = Port(); val output = Output()
+    val most = AudioCaptureCoordinator.MAX_WAITING_CHUNKS
+    var nowNs = 1_000_000_000L; var done = 0
+    port.beforeReturn = {
+      done++
+      nowNs += 4096L * 1_000_000_000 / 48000
+      if (done == most + 5) while (dispatch.mains.isNotEmpty()) dispatch.mains.removeFirst().invoke()
+    }
+    repeat(most + 10) { port.reads.addLast(4096) }
+    val coordinator = AudioCaptureCoordinator(Factory(port), dispatch, nowNs = { nowNs })
+      .also { it.foreground(owner, true) }
+    running(dispatch, coordinator, CaptureSessionMode.PLAY_AND_RECORD, output)
+    dispatch.readers.single().invoke(); dispatch.drain()
+    val starts = output.events.filter { it["type"] == "chunk" }.map { it["t"] as Long }
+    val steps = starts.zipWithNext { a, b -> b - a - 4096L * 1_000_000 / 48000 }
+    assertEquals(1, steps.count { it > 20_000 })
+    assertEquals(4 * 4096.0 * 1_000_000 / 48000, steps.max().toDouble(), 2_000.0)
   }
 
   @Test fun duplexOnRecordOnlyFactoryFailsClosed() {

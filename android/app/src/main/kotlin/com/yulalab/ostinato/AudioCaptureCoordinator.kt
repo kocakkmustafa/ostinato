@@ -24,6 +24,8 @@ internal class AudioCaptureCoordinator(
   private val closeDeadlineMs: Long = 2_000,
   private val readExitBudgetMs: Long = 500,
   private val arbiter: PracticeAudioArbiter? = null,
+  private val settleMs: Int = 0,
+  private val nowNs: () -> Long = System::nanoTime,
 ) {
   internal interface RecorderFactory {
     fun create(sampleRate: Int): RecorderPort
@@ -254,16 +256,19 @@ internal class AudioCaptureCoordinator(
 
   private fun readLoop(attempt: Attempt, port: RecorderPort) {
     val pcm = ShortArray(4096)
+    val clock = CaptureClock(port.sampleRate, settleMs)
     try {
       while (isLive(attempt)) {
         val count = port.read(pcm)
         if (count < 0) throw IllegalStateException("capture_read_failed")
         if (count == 0) continue
+        // Every read counts, also one that is dropped below: that hole has to show.
+        val time = clock.startUs(count, nowNs() / 1000)
+        if (time == null) { pcm.fill(0); continue }
         // This reader is the only one that adds.
         if (attempt.waitingChunks.get() >= MAX_WAITING_CHUNKS) { pcm.fill(0); continue }
         attempt.waitingChunks.incrementAndGet()
         val samples = DoubleArray(count) { pcm[it] / 32768.0 }
-        val time = System.nanoTime() / 1000 - count.toLong() * 1_000_000 / port.sampleRate
         // Record-only chunks keep their exact legacy shape. A duplex chunk says whether app
         // output may have leaked into this window (conservative: unreadable state = true).
         val message = if (attempt.mode == CaptureSessionMode.PLAY_AND_RECORD) {
