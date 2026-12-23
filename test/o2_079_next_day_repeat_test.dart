@@ -20,6 +20,7 @@ import 'package:ostinato/app/screens/settings_screen.dart';
 import 'package:ostinato/app/stage/ghost_policy.dart';
 import 'package:ostinato/app/stage/ghost_store.dart';
 import 'package:ostinato/app/stage/next_day_repeat.dart';
+import 'package:ostinato/app/stage/next_day_repeat_screen.dart';
 import 'package:ostinato/app/stage/stage_copy.dart';
 import 'package:ostinato/app/stage/stage_home_screen.dart';
 import 'package:permission_handler/permission_handler.dart';
@@ -550,6 +551,21 @@ void main() {
       );
       await tap(t, 'repeat-back');
       expect(find.byKey(const Key('stage-repeat-due')), findsNothing);
+      await dispose05f(t, rig);
+    });
+
+    testWidgets('a start of the stage still waits: the bar does not open', (
+      t,
+    ) async {
+      store.state = GhostState(repeats: _waiting(bar: 0));
+      await open(t);
+      final stage = t.widget<PracticeLoopScreen>(
+        find.byType(PracticeLoopScreen),
+      );
+      stage.onStarted!();
+      // The microphone question is open now; no frame was drawn since.
+      await tap(t, 'stage-repeat-due');
+      expect(find.byType(NextDayRepeatScreen), findsNothing);
       await dispose05f(t, rig);
     });
 
