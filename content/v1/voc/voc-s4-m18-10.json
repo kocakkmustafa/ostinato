@@ -10,8 +10,8 @@
   },
   "explanation": [
     {
-      "en": "Wear headphones for every lesson in this module, at a low volume. The accompaniment plays in your ears and the microphone hears only your voice. Without headphones, the app cannot tell your part from the accompaniment, so the lesson falls back to self-check.",
-      "tr": "Bu modülün her dersinde kulaklığı düşük seste tak. Eşlik kulağında çalar, mikrofon yalnız senin sesini duyar. Kulaklık yoksa uygulama partini eşlikten ayıramaz; ders öz-kontrole düşer."
+      "en": "In this module you sing one part of two. When you sing your part alone, the app checks it with the phone's own microphone. While a drone or another voice plays, the microphone stays off: listen and compare by ear. Headphones are fine then, at a low volume.",
+      "tr": "Bu modülde iki partiden birini söylersin. Partini tek başına söylerken uygulama onu telefonun kendi mikrofonuyla denetler. Bir dron ya da başka bir ses çalarken mikrofon kapalı kalır: dinle ve kulağınla karşılaştır. O sırada düşük seste kulaklık kullanabilirsin."
     },
     {
       "en": "A round is one melody sung by voices that start at different times. The lines fit together and make harmony.",
@@ -53,8 +53,8 @@
       "A5"
     ],
     "task": {
-      "en": "Listen to the count-in. Wait two bars while the other voice starts, then sing the melody on 'la'. Start at ♩=60 if you like; the lesson counts at ♩=90. Sing in your own octave.",
-      "tr": "Sayışı dinle. Diğer ses başlarken iki ölçü bekle, sonra ezgiyi 'la' ile söyle. İstersen ♩=60'ta başla; ders ♩=90'da sayılır. Kendi oktavında söyle."
+      "en": "Listen to the count-in. Wait two bars while the other voice starts, then sing the melody on 'la'. Start at ♩=60 if you like; the goal is ♩=90. Sing in your own octave.",
+      "tr": "Sayışı dinle. Diğer ses başlarken iki ölçü bekle, sonra ezgiyi 'la' ile söyle. İstersen ♩=60'ta başla; hedef ♩=90. Kendi oktavında söyle."
     },
     "sequence": "wr | wr | 1-2-3-1 | 1-2-3-1 | 3-4 5:h | 3-4 5:h | 5:e 6:e 5:e 4:e 3:q 1:q | 5:e 6:e 5:e 4:e 3:q 1:q | 1-5, 1:h | 1-5, 1:h",
     "tempo": {

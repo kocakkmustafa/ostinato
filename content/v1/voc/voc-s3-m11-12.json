@@ -14,8 +14,8 @@
       "tr": "Bu geçiş modülü birleştirir: bir ezginin içinde geçiş bölgesinden çıkarken ve inerken geçmek."
     },
     {
-      "en": "The melody is an original 8-bar line from do up to the top do and back. The app places it so your break falls in the middle of the line.",
-      "tr": "Ezgi, do'dan üst do'ya çıkıp dönen özgün 8 ölçülük bir çizgidir. Uygulama onu geçiş bölgen çizginin ortasına düşecek biçimde yerleştirir."
+      "en": "The melody is an original 8-bar line from do up to the top do and back. The app places it inside your comfortable range.",
+      "tr": "Ezgi, do'dan üst do'ya çıkıp dönen özgün 8 ölçülük bir çizgidir. Uygulama onu rahat menzilinin içine yerleştirir."
     },
     {
       "en": "Use what worked for you: a lighter sound and a little less volume as you climb, and a soft change on the way down.",
@@ -49,8 +49,8 @@
       "A5"
     ],
     "task": {
-      "en": "Listen to one bar of the accompaniment, then sing the eight bars on “oo” or “ah” at ♩=70. Practise at a slower tempo first if you need to; the checkpoint passes at ♩=70. Use headphones so the accompaniment stays out of the microphone.",
-      "tr": "Eşliğin bir ölçüsünü dinle, sonra sekiz ölçüyü “u” ya da “a” ile ♩=70'te söyle. Gerekirse önce daha yavaş tempoda çalış; geçiş ♩=70'te geçilir. Eşlik mikrofona karışmasın diye kulaklık kullan."
+      "en": "Listen to the sample, then sing the eight bars on “oo” or “ah” at ♩=70. Practise at a slower tempo first if you need to; the goal is ♩=70.",
+      "tr": "Örneği dinle, sonra sekiz ölçüyü “u” ya da “a” ile ♩=70'te söyle. Gerekirse önce daha yavaş tempoda çalış; hedef ♩=70."
     },
     "sequence": "1:q 3:q 5:q 6:q | 5:h 3:h | 2:q 4:q 5:q 7:q | 1':h 5:h | 4:q 6:q 1':q 6:q | 5:h 3:h | 4:q 3:q 2:h | 1:w",
     "tempo": {

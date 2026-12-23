@@ -19,12 +19,12 @@
       "tr": "Hafif notalar düşmeye meyillidir. Notayı içinden net duy ve ünlüyü parlak tut."
     },
     {
-      "en": "Aim for your p from the earlier lesson. If the meter says “Couldn't hear”, add a little tone, not more air.",
-      "tr": "Önceki dersteki p'ini hedefle. Gösterge “Duyamadım” derse daha fazla hava değil, biraz daha ses ekle."
+      "en": "Aim for your p from the earlier lesson. If the pitch line has gaps, add a little tone, not more air.",
+      "tr": "Önceki dersteki p'ini hedefle. Perde çizgisinde boşluklar varsa daha fazla hava değil, biraz daha ses ekle."
     },
     {
-      "en": "The microphone checks the pitch. Whether the tone is clear or breathy, you judge by comparing with the reference.",
-      "tr": "Mikrofon perdeyi denetler. Sesin net mi hışırtılı mı olduğuna referansla karşılaştırarak sen karar verirsin."
+      "en": "The microphone checks the pitch. Whether the tone is clear or breathy, you judge by ear.",
+      "tr": "Mikrofon perdeyi denetler. Sesin net mi hışırtılı mı olduğuna kulağınla sen karar verirsin."
     }
   ],
   "referenceAudio": {

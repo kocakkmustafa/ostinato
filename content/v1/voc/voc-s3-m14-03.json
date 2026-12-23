@@ -38,8 +38,8 @@
     "measurement": ["M"],
     "engineSteps": ["A3", "A5"],
     "task": {
-      "en": "After the count-in, sing the four bars on 'la': connected in bars 1 and 3, short eighth notes with a gap after each in bars 2 and 4, and a held do at the end. Start at ♩=50 if you like; the lesson counts at ♩=70. Sing in your own octave.",
-      "tr": "Giriş sayımından sonra dört ölçüyü 'la' ile söyle: 1. ve 3. ölçüde bağlı, 2. ve 4. ölçüde ardından boşluk gelen kısa sekizlik notalar, sonda tutulan do. İstersen ♩=50'de başla; ders ♩=70'te sayılır. Kendi oktavında söyle."
+      "en": "After the count-in, sing the four bars on 'la': connected in bars 1 and 3, short eighth notes with a gap after each in bars 2 and 4, and a held do at the end. Start at ♩=50 if you like; the goal is ♩=70. Sing in your own octave.",
+      "tr": "Giriş sayımından sonra dört ölçüyü 'la' ile söyle: 1. ve 3. ölçüde bağlı, 2. ve 4. ölçüde ardından boşluk gelen kısa sekizlik notalar, sonda tutulan do. İstersen ♩=50'de başla; hedef ♩=70. Kendi oktavında söyle."
     },
     "sequence": "1-2-3-4 | 5:e er 3:e er 5:e er 3:e er | 4-3-2-3 | 2:e er 7,:e er 1:h",
     "tempo": { "open": 70, "target": 70 },

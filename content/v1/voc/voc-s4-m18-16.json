@@ -10,8 +10,8 @@
   },
   "explanation": [
     {
-      "en": "Wear headphones for every lesson in this module, at a low volume. The accompaniment plays in your ears and the microphone hears only your voice. Without headphones, the app cannot tell your part from the accompaniment, so the lesson falls back to self-check.",
-      "tr": "Bu modülün her dersinde kulaklığı düşük seste tak. Eşlik kulağında çalar, mikrofon yalnız senin sesini duyar. Kulaklık yoksa uygulama partini eşlikten ayıramaz; ders öz-kontrole düşer."
+      "en": "In this module you sing one part of two. When you sing your part alone, the app checks it with the phone's own microphone. While a drone or another voice plays, the microphone stays off: listen and compare by ear. Headphones are fine then, at a low volume.",
+      "tr": "Bu modülde iki partiden birini söylersin. Partini tek başına söylerken uygulama onu telefonun kendi mikrofonuyla denetler. Bir dron ya da başka bir ses çalarken mikrofon kapalı kalır: dinle ve kulağınla karşılaştır. O sırada düşük seste kulaklık kullanabilirsin."
     },
     {
       "en": "This checkpoint brings the module together: thirds, sixths, a held note, contrary motion and fifths, in one sixteen-bar study.",
@@ -53,8 +53,8 @@
       "A5"
     ],
     "task": {
-      "en": "Read your part, then listen to one bar of the accompaniment and sing the sixteen bars on 'la' under the upper part at ♩=76. Practise at a slower tempo first if you need to; the checkpoint passes at ♩=76. Without headphones you can practise with the checklist, but only a measured run passes the checkpoint. Sing in your own octave.",
-      "tr": "Partini oku, sonra eşlikten bir ölçü dinle ve on altı ölçüyü üst partinin altında 'la' ile ♩=76'da söyle. Gerekirse önce daha yavaş tempoda çalış; geçiş ♩=76'da geçilir. Kulaklık yoksa kontrol listesiyle çalışabilirsin, ama geçişi yalnız ölçülen bir deneme geçer. Kendi oktavında söyle."
+      "en": "Read your part, then sing the sixteen bars alone on 'la' at ♩=76; the app checks them. Then sing them again under the upper part and compare by ear. Practise at a slower tempo first if you need to; the goal is ♩=76. Sing in your own octave.",
+      "tr": "Partini oku, sonra on altı ölçüyü tek başına 'la' ile ♩=76'da söyle; uygulama onları denetler. Sonra onları üst partinin altında yeniden söyle ve kulağınla karşılaştır. Gerekirse önce daha yavaş tempoda çalış; hedef ♩=76. Kendi oktavında söyle."
     },
     "sequence": "3-4-3-1 | 2-1 7,:h | 1-2-3-2 | 1:w | 3-2-1-7, | 6,-7, 1:h | 7,-1-2-3 | 2:w | 1:w | 1-2 3:h | 1-2-1-5, | 6,-5, 1:h | 1:e 2:e 3:q 4:q 3:q | 3:h 2:q 1:q | 7,:q 6,:q 7,:h | 1:w",
     "tempo": {
