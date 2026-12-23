@@ -32,8 +32,8 @@ abstract final class V1HomeCopy {
   /// on for each account on each phone, and the streak and the weekly goal are
   /// not part of it (O2-091).
   static const UiCopy progressBody = (
-    'Your lesson results, streak and weekly goal are saved on this device. Signing in to an account does not copy them to another device.',
-    'Ders sonuçların, serin ve haftalık hedefin bu cihazda kayıtlı. Hesaba giriş yapmak onları başka bir cihaza kopyalamaz.',
+    'Your lesson results, streak and weekly goal are saved on this device. Signing in to an account does not copy them to the account or to another device.',
+    'Ders sonuçların, serin ve haftalık hedefin bu cihazda saklanır. Hesaba giriş yapmak onları hesaba ya da başka bir cihaza kopyalamaz.',
   );
   static const UiCopy homeSubtitle = (
     'Measured practice. Tuner. Weekly goal.',

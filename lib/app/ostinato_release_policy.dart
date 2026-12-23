@@ -59,7 +59,7 @@ const MotionTeenPurchasePolicy ostinatoTeenPurchasePolicy =
 /// and no network call. Opened by the founder after the live steps; also then
 /// each person turns it on for each account on each phone. Temporary: only
 /// `motion_account_bootstrap.dart` reads it, and it goes after the opening
-/// (O2-091); no text of the app depends on it except the sign-out question.
+/// (O2-091).
 const bool ostinatoProgressSyncAvailable = false;
 
 /// ADR-008 (SEC-OST-02, founder decision "b: parental consent flow",

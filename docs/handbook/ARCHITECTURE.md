@@ -91,7 +91,7 @@ The boundary test forbids packages from importing the app or each other and from
 
 ### 2.4 Parental consent e-mail (flag closed)
 
-1. `ostinatoParentalConsentEnabled = false` (`ostinato_release_policy.dart:114`). While false no consent request or status call is made (policy comment `:106-113`).
+1. `ostinatoParentalConsentEnabled = false` (`ostinato_release_policy.dart`), read only by the account start. While false no consent request or status call is made.
 2. When opened: the app keeps only a random wait token in one file (`parental_consent/consent_token_store.dart:5-12`); the page and controller are in `parental_consent/`, opened from `motion_account_bootstrap.dart:194-207`.
 3. Core client calls `motion-parental-consent` (`core:packages/motion_account/lib/src/motion_account_client.dart:775-776`, `:870-871`, `:911-912`).
 4. The function mails one approval link to the parent over SMTP configured by `MOTION_SMTP_*` settings; without a complete configuration it fails closed with `mail_unavailable` (`core:supabase/functions/motion-parental-consent/index.ts:30-33`, `:116`). Key names only are listed here; the SMTP values are not in any repo.
@@ -103,7 +103,7 @@ The boundary test forbids packages from importing the app or each other and from
 1. Practice progress is one JSON file `v1_practice_progress.v1.json` in the application support directory (`practice/loop/practice_progress_store.dart:263`, `:281`); a file written by a newer app (an integer schema version above 1) is left untouched and is not treated as damage (`:132-136`, `:155-157`); quarantine is only for corrupt files (`:169-174`, `:186-193`).
 2. Session summaries are lines in `sessions.jsonl` in the same directory (`session_store.dart:112-118`).
 3. Account-scoped data sits under a per-account folder with an ownership epoch (`account_data_directory.dart`, `account_ownership_epoch.dart`).
-4. No server copy: progress sync is closed (`ostinato_release_policy.dart:77`). The old Dart engine was removed (O2-091). Behind that switch, `lib/app/sync/progress_sync.dart` pulls, merges (`rust/src/sync/`) and pushes the account's lessons; rules: `docs/sync/O2-088-D-phone-sync.md`.
+4. No server copy: progress sync is closed (`ostinatoProgressSyncAvailable`, read only by the account start). The old Dart engine was removed (O2-091). Behind that switch, `lib/app/sync/progress_sync.dart` pulls, merges (`rust/src/sync/`) and pushes the account's lessons; rules: `docs/sync/O2-088-D-phone-sync.md`.
 5. The Supabase session is the only credential stored, in Keychain / Keystore-backed storage (`session/keychain_session_storage.dart:5-6`).
 
 ### 2.6 Crash record (wired off in release)

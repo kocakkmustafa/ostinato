@@ -14,16 +14,14 @@ import 'support/account_delete_fixture.dart';
 const _home = 'lib/app/ostinato_release_policy.dart';
 const _reader = 'lib/app/motion_account_bootstrap.dart';
 
-/// The Dart files of `lib/` whose code, not a comment, names [identifier].
-Set<String> _filesNaming(String identifier) => {
+/// The Dart files of `lib/`, one entry for each line of code, not a comment,
+/// that names [identifier].
+List<String> _linesNaming(String identifier) => [
   for (final file in Directory('lib').listSync(recursive: true))
-    if (file is File &&
-        file.path.endsWith('.dart') &&
-        file.readAsLinesSync().any(
-          (line) => line.split('//').first.contains(identifier),
-        ))
-      file.path,
-};
+    if (file is File && file.path.endsWith('.dart'))
+      for (final line in file.readAsLinesSync())
+        if (line.split('//').first.contains(identifier)) file.path,
+];
 
 void main() {
   test('both are closed, and only the account start reads them', () {
@@ -33,7 +31,11 @@ void main() {
       'ostinatoProgressSyncAvailable',
       'ostinatoParentalConsentEnabled',
     ]) {
-      expect(_filesNaming(name), {_home, _reader}, reason: name);
+      expect(
+        _linesNaming(name),
+        unorderedEquals([_home, _reader]),
+        reason: name,
+      );
     }
   });
 

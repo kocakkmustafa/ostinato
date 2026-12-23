@@ -617,6 +617,7 @@ void main() {
           h.runtime,
           deletionCoordinator: h.coordinator,
           clearLocalData: (_) async {},
+          parentalConsentEnabled: false,
           purchaseAdapter: wiredStore,
           purchaseServer: server,
         ),

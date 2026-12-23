@@ -43,8 +43,8 @@
     },
     {
       "id": "progressBody",
-      "en": "Your lesson results, streak and weekly goal are saved on this device. Signing in to an account does not copy them to another device.",
-      "tr": "Ders sonuçların, serin ve haftalık hedefin bu cihazda kayıtlı. Hesaba giriş yapmak onları başka bir cihaza kopyalamaz."
+      "en": "Your lesson results, streak and weekly goal are saved on this device. Signing in to an account does not copy them to the account or to another device.",
+      "tr": "Ders sonuçların, serin ve haftalık hedefin bu cihazda saklanır. Hesaba giriş yapmak onları hesaba ya da başka bir cihaza kopyalamaz."
     },
     {
       "id": "homeSubtitle",
