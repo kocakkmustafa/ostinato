@@ -155,6 +155,14 @@ void main() {
       t.widget<V1LessonReaderScreen>(find.byType(V1LessonReaderScreen)).lesson.id,
       kSittingLessonId,
     );
+    await t.scrollUntilVisible(
+      find.byKey(const Key('v1-reader-camera')),
+      200,
+      scrollable: find.descendant(
+        of: find.byType(V1LessonReaderScreen),
+        matching: find.byType(Scrollable),
+      ).first,
+    );
     expect(find.byKey(const Key('v1-reader-camera')), findsOneWidget);
 
     // ── ⑦ TANIK ──────────────────────────────────────────────────────

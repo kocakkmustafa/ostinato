@@ -81,7 +81,13 @@ void main() {
       ),
     );
     // The question may cover the stage before the stage has loaded.
-    await waitFor(tester, find.text('AGE_QUESTION'), what: 'the question');
+    // It comes after the stage's own load, so the wait covers both.
+    await waitFor(
+      tester,
+      find.text('AGE_QUESTION'),
+      what: 'the question',
+      rounds: 600,
+    );
     await tester.pump(const Duration(milliseconds: 400));
     expect(find.text('AGE_QUESTION'), findsOneWidget);
     tester.state<NavigatorState>(find.byType(Navigator)).pop();

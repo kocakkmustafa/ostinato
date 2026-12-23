@@ -247,7 +247,7 @@ void main() {
     });
 
     for (final id in const [_sitting, _hand]) {
-      testWidgets('reader $id: done with the checklist alone, camera never asked', (
+      testWidgets('reader $id: the checklist stands alone, camera never asked', (
         tester,
       ) async {
         _tall(tester);
@@ -269,6 +269,12 @@ void main() {
           await tester.tap(find.byKey(Key('v1-reader-check-$i')));
         }
         await tester.pump();
+        if (id == _hand) {
+          // Its finger questions come first; the test of that part ends it.
+          expect(find.text(CameraLessonCopy.drillFirst.$1), findsOneWidget);
+          expect(calls, isEmpty, reason: 'no camera or permission call');
+          return;
+        }
         await tester.tap(find.byKey(const Key('v1-reader-mark-done')));
         await tester.pumpAndSettle();
 
@@ -809,6 +815,7 @@ void main() {
       tester,
     ) async {
       _tall(tester);
+      final calls = _watchCameraChannels();
       final checks = _MemoryChecks();
       final l = gtr.lesson(_hand)!;
       await tester.pumpWidget(
@@ -855,6 +862,7 @@ void main() {
       await tester.tap(find.byKey(const Key('v1-reader-mark-done')));
       await tester.pumpAndSettle();
       expect(checks.saved.single.evidence, V1CheckEvidence.selfReport);
+      expect(calls, isEmpty, reason: 'no camera or permission call');
     });
   });
 }

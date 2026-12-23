@@ -2,6 +2,7 @@
 // leaves on the phone: by hand (Settings, Camera), with "Reset lesson
 // progress", and with the removal of the account data (o2_060_*: the whole
 // account folder goes, `sessions.jsonl` with it).
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -151,10 +152,15 @@ void main() {
           messenger.setMockMethodCallHandler(channel, (_) async => root.path);
           addTearDown(() => messenger.setMockMethodCallHandler(channel, null));
           final other = id == null ? _a : null;
-          await t.runAsync(() async {
-            await store(id).save(_summary());
-            await store(other).save(_summary());
-          });
+          // Plain files: the store's queue would stay in the zone that used it
+          // last, and the test would wait for ever.
+          File file(String? who) =>
+              File('${accountDataDirectory(root, who).path}/sessions.jsonl');
+          for (final who in [id, other]) {
+            file(who)
+              ..parent.createSync(recursive: true)
+              ..writeAsStringSync('${jsonEncode(_summary().toJson())}\n');
+          }
           await boot(t, 'en', null, account: id);
           await t.ensureVisible(button);
           await t.tap(button);
@@ -168,10 +174,8 @@ void main() {
             await t.pump(const Duration(milliseconds: 50));
           }
           expect(done, findsOneWidget);
-          await t.runAsync(() async {
-            expect(await store(id).lastSession(), isNull);
-            expect(await store(other).lastSession(), isNotNull);
-          });
+          expect(file(id).existsSync(), isFalse);
+          expect(file(other).existsSync(), isTrue);
         },
       );
     }

@@ -72,6 +72,9 @@ void finishCameraLesson(
       completedAt: DateTime.now(),
     ),
   );
+  // The review shows a failed read; until it is built nobody listens, and the
+  // error would count as unhandled.
+  previous.ignore();
   Discipline? guitar;
   final scope = context
       .dependOnInheritedWidgetOfExactType<ContentRepositoryScope>();
