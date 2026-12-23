@@ -7,9 +7,10 @@ package com.yulalab.ostinato
  * ones. So the place comes from the number of samples read so far, tied to the clock by the reads
  * that were least late. Sound that waited before the first read is read in quick turns, each one
  * less late than the one before; the clock settles only after that. Later, a reader that stays
- * behind is late as well, but its sound is still waiting. Only when all of [WINDOW_MS] is late
- * although the buffer was found empty in it, or later than the buffer can hold, has sound really
- * been lost: then the clock moves in one step, and the hole shows.
+ * behind is late as well, but its sound is still waiting. Sound has really been lost only when
+ * all of [WINDOW_MS] is late although the buffer was found empty in it, or when more is unread
+ * than the buffer holds: what is above that is gone, however long the reader stays behind. Then
+ * the clock moves in one step, and the hole shows.
  */
 internal class CaptureClock(
   private val sampleRate: Int, settleMs: Int, bufferFrames: Int = sampleRate,
@@ -34,6 +35,8 @@ internal class CaptureClock(
   /** No recorded sound was waiting at [atUs], when [readSoFar] samples of the next buffer were read. */
   fun emptyAt(readSoFar: Int, atUs: Long) {
     val at = samples + readSoFar
+    // Asked again at the same place, the first answer is the least late one.
+    if (empties.lastOrNull()?.atSample == at) return
     empties.addLast(Empty(atUs - us(at), at))
   }
 
@@ -59,9 +62,18 @@ internal class CaptureClock(
       if (known != null && known - leastLate > DRAIN_US) settlingFrom = before
       settled = before - settlingFrom >= settleSamples && empties.any { it.atSample >= settlingFrom }
     }
+    // The clock can not be earlier than this: all that was unread before this read, less a full buffer.
+    val overflow = returnedUs - us(before) - bufferUs
     val origin = when {
       known == null || !settled -> leastLate
-      leastLate - known > (if (whole) HOLE_US else bufferUs + HOLE_US) -> leastLate
+      overflow - known > HOLE_US -> {
+        // What was measured before the loss says nothing about the clock after it.
+        recent.clear()
+        empties.clear()
+        recentSamples = 0
+        overflow
+      }
+      whole && leastLate - known > HOLE_US -> leastLate
       // The two clocks drift apart slowly; a small step stays under every limit in Dart.
       leastLate < known || whole -> {
         // Never more than half of the buffer before, so that no buffer starts before another.
