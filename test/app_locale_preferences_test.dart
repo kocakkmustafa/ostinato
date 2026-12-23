@@ -479,8 +479,9 @@ void main() {
     // O2-052 adds 1 (MembershipCopy.restoreRequired): 11876 + 1 = 11877.
     // O2-060 adds 25 (AccountRemovalCopy: sign-out question, removal receipt, recent sign-in): 11877 + 25 = 11902.
     // O2-059 adds 3 (MembershipCopy: approval pending, purchase over, purchase waits for the age): 11902 + 3 = 11905.
-    // O2-143 adds 45 (six drill lessons: figures, ordering, chart signs): 11905 + 45 = 11950.
-    expect(appMessageIds, hasLength(11950));
+    // O2-162 adds 30 (MidiKeyboardCopy: the music keyboard page): 11905 + 30 = 11935.
+    // O2-143 adds 45 (six drill lessons: figures, ordering, chart signs): 11935 + 45 = 11980.
+    expect(appMessageIds, hasLength(11980));
     final ids = appMessageIds.values.toSet();
     for (final locale in ostinatoSupportedLocales) {
       final tag = canonicalLanguageTag(locale);
