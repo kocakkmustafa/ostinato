@@ -315,7 +315,7 @@ class _PathLayerState extends State<PathLayer> {
         values: {'v0': l.bpm},
       ),
       V1LessonStatus.completed ||
-      V1LessonStatus.passed => localized(context, 'PASSED', 'GEÇTİ'),
+      V1LessonStatus.passed => localized(context, 'PASSED', 'GEÇİLDİ'),
       V1LessonStatus.played => localized(
         context,
         'PLAYED ×{v0}',

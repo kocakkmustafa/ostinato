@@ -81,7 +81,7 @@ abstract final class V1HomeCopy {
   );
   static const UiCopy noteToolBody = (
     'Check the pitch of a single note with the microphone. It doesn’t count toward a lesson.',
-    'Mikrofonla tek bir notanın perdesine bak. Ders sonucu saymaz.',
+    'Mikrofonla tek bir notanın perdesine bak. Derse sayılmaz.',
   );
 
   static const List<UiCopy> all = [

@@ -118,7 +118,7 @@ abstract final class V1CourseCopy {
   // Lesson statuses (measured statuses reuse the practice list's copy).
   static const UiCopy statusLocked = (
     'LOCKED · CLEAR THE CHECKPOINT BEFORE',
-    'KİLİTLİ · ÖNCEKİ GEÇİŞİ TAMAMLA',
+    'KİLİTLİ · ÖNCEKİ GEÇİŞ DERSİNİ TAMAMLA',
   );
   static const UiCopy statusSelfReported = (
     'PRACTISED BY MYSELF',

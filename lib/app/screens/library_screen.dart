@@ -211,7 +211,7 @@ class LibraryScreen extends StatelessWidget {
                   const SizedBox(height: OstinatoSpace.xlMid),
                   kicker(
                     motionCameraCoachingAvailable
-                        ? localized(context, "Start here", "Buradan başlayın")
+                        ? localized(context, "Start here", 'Buradan başla')
                         : localized(
                             context,
                             "Explore lessons",

@@ -308,8 +308,8 @@
     },
     {
       "id": "play",
-      "en": "Play",
-      "tr": "Çal"
+      "en": "Play sound",
+      "tr": "Sesi çal"
     },
     {
       "id": "playAgain",

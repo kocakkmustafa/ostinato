@@ -7,7 +7,7 @@ import '../ui_copy.dart';
 abstract final class StageCopy {
   // shared
   static const UiCopy play = ('Play', 'Çal');
-  static const UiCopy handleOther = ('Another practice', 'Başka çalış');
+  static const UiCopy handleOther = ('Another practice', 'Başka çalışma');
   static const UiCopy handlePath = ('My path', 'Yolum');
   static const UiCopy handleSetup = ('Setup', 'Ayar');
   static const UiCopy continueLine = (
@@ -55,7 +55,7 @@ abstract final class StageCopy {
   // new (05d: "My path" drawer)
   static const UiCopy historyEmpty = (
     'Play once; your run shows up here.',
-    'Bir kez çal; koşun burada görünür.',
+    'Bir kez çal; turun burada görünür.',
   );
   static const UiCopy pathReadFailed = (
     'Your path could not be read.',
@@ -83,7 +83,7 @@ abstract final class StageCopy {
   );
   static const UiCopy earLine = (
     '{v0} lessons played, {v1} runs',
-    '{v0} ders çalındı, {v1} koşu',
+    '{v0} ders çalındı, {v1} tur',
   );
   static const UiCopy bestTempo = ('Best tempo ♩={v0}', 'En iyi tempo ♩={v0}');
   // O2-085-T2: one real run, or separate highs with a label each (ShownBest).
@@ -148,7 +148,7 @@ abstract final class StageCopy {
   static const UiCopy listeningOff = ('Listening is off', 'Dinleme kapalı');
   static const UiCopy listeningOffWhy = (
     'The microphone is not allowed, so nothing is measured. The metronome and the reference work; the tuner needs the microphone. You can allow it in Settings.',
-    'Mikrofon izni verilmediği için ölçüm yapılmıyor. Metronom ve referans çalışır; akortçu mikrofon ister. Ayarlar’dan izin verebilirsin.',
+    'Mikrofon izni verilmediği için ölçüm yapılmıyor. Metronom ve referans çalışır; akort aleti mikrofon ister. Ayarlar’dan izin verebilirsin.',
   );
   static const UiCopy counterOff = (
     'Counter: not measured',
@@ -157,7 +157,7 @@ abstract final class StageCopy {
   static const UiCopy goToSettings = ('Go to Settings', 'Ayarlara git');
   static const UiCopy muteHint = ('Hide', 'Gizle');
   static const UiCopy deviceTitle = ('Setup and device', 'Ayar ve cihaz');
-  static const UiCopy micAllowed = ('Microphone: allowed', 'Mikrofon: verildi');
+  static const UiCopy micAllowed = ('Microphone: allowed', 'Mikrofon: izin verildi');
   static const UiCopy micDenied = (
     'Microphone: no permission',
     'Mikrofon: izin yok',

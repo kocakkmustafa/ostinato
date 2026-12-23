@@ -109,7 +109,7 @@
     {
       "id": "noteToolBody",
       "en": "Check the pitch of a single note with the microphone. It doesn’t count toward a lesson.",
-      "tr": "Mikrofonla tek bir notanın perdesine bak. Ders sonucu saymaz."
+      "tr": "Mikrofonla tek bir notanın perdesine bak. Derse sayılmaz."
     },
     {
       "id": "cameraBodyOff",

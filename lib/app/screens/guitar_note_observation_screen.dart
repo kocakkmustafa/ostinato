@@ -110,8 +110,8 @@ class _GuitarNoteObservationScreenState
                 AudioCaptureClosePhase.unconfirmedInFlight)) {
       return localized(
         context,
-        'Microphone close is still in progress or has no final receipt. Capture stays disabled. Refresh status without starting a new recording.',
-        'Mikrofon kapatma işlemi sürüyor veya son makbuz gelmedi. Yakalama kapalı kalır. Yeni kayıt başlatmadan durumu yenile.',
+        'The microphone is still closing, or the phone has not confirmed that it is closed. Listening stays off. Refresh the status; this does not start a new recording.',
+        'Mikrofon hâlâ kapanıyor ya da telefon kapandığını doğrulamadı. Dinleme kapalı kalır. Durumu yenile; bu yeni bir kayıt başlatmaz.',
       );
     }
     if (!controller.isActive &&
@@ -131,22 +131,22 @@ class _GuitarNoteObservationScreenState
     if (!controller.isActive && controller.canRetryCaptureClose) {
       return localized(
         context,
-        'Microphone closure needs an explicit retry. This action only requests closure; starting again is a separate choice after confirmation.',
-        'Mikrofonu kapatmak için açık bir yeniden deneme gerekiyor. Bu işlem yalnız kapatmayı ister; doğrulama sonrası başlatma ayrı bir seçimdir.',
+        'The microphone may still be open. Try closing it again. This only closes it; starting again is a separate choice.',
+        'Mikrofon hâlâ açık olabilir. Kapatmayı yeniden dene. Bu yalnız kapatır; yeniden başlatmak ayrı bir seçimdir.',
       );
     }
     if (!controller.isActive && !controller.captureGateReady) {
       return localized(
         context,
-        'Microphone close status is unknown. Capture remains disabled until a native close readback is available. Refresh the microphone status.',
-        'Mikrofonun kapanma durumu bilinmiyor. Native kapanma durumu doğrulanana kadar yakalama kapalı kalır. Mikrofon durumunu yenile.',
+        'It is not known whether the microphone is closed. Listening stays off until the phone confirms that it is closed. Refresh the microphone status.',
+        'Mikrofonun kapanıp kapanmadığı bilinmiyor. Telefon kapandığını doğrulayana kadar dinleme kapalı kalır. Mikrofon durumunu yenile.',
       );
     }
     if (controller.captureStopFailed) {
       return localized(
         context,
-        'Microphone closure could not be confirmed. Observation cannot restart from this screen. Check the device microphone indicator; if it remains on, close the app. You can continue the course without audio.',
-        'Mikrofonun kapatıldığı doğrulanamadı. Bu ekranda gözlem yeniden başlatılamaz. Cihazın mikrofon göstergesini denetle; açık kalırsa uygulamayı kapat. Kursa sessiz devam edebilirsin.',
+        'Microphone closure could not be confirmed. Observation cannot restart from this screen. Check the device microphone indicator; if it remains on, close the app. You can continue the course without the microphone.',
+        'Mikrofonun kapatıldığı doğrulanamadı. Bu ekranda gözlem yeniden başlatılamaz. Cihazın mikrofon göstergesini denetle; açık kalırsa uygulamayı kapat. Kursa mikrofon olmadan devam edebilirsin.',
       );
     }
     if (controller.isCaptureStopping) {

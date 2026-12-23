@@ -184,7 +184,7 @@ abstract final class DrillCopy {
   static const UiCopy qualityMajor = ('major', 'majör');
   static const UiCopy qualityMinor = ('minor', 'minör');
   static const UiCopy qualityDominant7 = ('dominant 7th', 'dominant 7’li');
-  static const UiCopy play = ('Play', 'Çal');
+  static const UiCopy play = ('Play sound', 'Sesi çal');
   static const UiCopy playAgain = ('Play again', 'Yeniden çal');
   static const UiCopy playMine = ('Play my answer', 'Cevabımı çal');
   static const UiCopy playExpected = (

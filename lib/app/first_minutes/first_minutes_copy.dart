@@ -206,7 +206,7 @@ abstract final class StageIntroCopy {
   static const UiCopy title = ('Home has changed', 'Ana ekran değişti');
   static const UiCopy body = (
     'Home now opens on the lesson you continue. Tap “Play” to start. Other practice is under “Another practice”, your progress under “My path”, and the metronome and loop under “Tools”.',
-    'Ana ekran artık devam ettiğin dersle açılır. Başlamak için “Çal”a dokun. Diğer çalışmalar “Başka çalış”ta, ilerlemen “Yolum”da, metronom ve döngü “Araçlar”da.',
+    'Ana ekran artık devam ettiğin dersle açılır. Başlamak için “Çal”a dokun. Diğer çalışmalar “Başka çalışma”da, ilerlemen “Yolum”da, metronom ve döngü “Araçlar”da.',
   );
   static const UiCopy dismiss = ('Got it', 'Anladım');
 

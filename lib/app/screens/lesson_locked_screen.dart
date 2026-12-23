@@ -122,7 +122,7 @@ class LessonLockedScreenRoute extends StatelessWidget {
                         localized(
                           context,
                           'What would open it',
-                          'Ne zaman açılır',
+                          'Açılması için gereken',
                         ),
                         color: hue.ink,
                       ),

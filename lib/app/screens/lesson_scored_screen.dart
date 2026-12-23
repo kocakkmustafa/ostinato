@@ -172,9 +172,7 @@ class LessonScoredScreenRoute extends StatelessWidget {
                           'The solid points are what this figure tracks; the '
                               'dashed arms are shown for shape — this figure '
                               'follows your trunk.',
-                          'Düz çizgili noktalar çizimin izlediği kısımlardır. '
-                              'Kesikli kollar yalnız biçimi gösterir; bu çizim '
-                              'gövdenizi izler.',
+                          'Düz çizgili noktalar çizimin izlediği kısımlardır. Kesikli kollar yalnız biçimi gösterir; bu çizim gövdeni izler.',
                         ),
                         style: hankenText(
                           size: OstinatoType.caption,

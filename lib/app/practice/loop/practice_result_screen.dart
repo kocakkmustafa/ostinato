@@ -606,8 +606,8 @@ class PracticeResultScreen extends StatelessWidget {
               child: Text(
                 localized(
                   context,
-                  'Thresholds are defaults awaiting a music teacher’s review.',
-                  'Eşikler varsayılandır; müzik öğretmeni incelemesi bekliyor.',
+                  'Thresholds are default values. No outside music teacher has reviewed them.',
+                  'Eşikler varsayılan değerlerdir. Dışarıdan bir müzik öğretmeni onları gözden geçirmedi.',
                 ),
                 style: hankenText(
                   size: OstinatoType.caption,

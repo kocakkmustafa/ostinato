@@ -383,7 +383,7 @@ void main() {
     note(t, '1b FirstThreeMinutes', 'FirstThreeMinutesScreen', arrival: 'root');
     requireSubstance(t, 'FirstThreeMinutes', 'How do you want to start?');
     await skipFirstMinutes(t);
-    // O2-072: kök sahnedir; kütüphaneye "Başka çalış" → "Kütüphaneyi aç"
+    // O2-072: kök sahnedir; kütüphaneye 'Başka çalışma' → "Kütüphaneyi aç"
     // GERÇEK dokunuşlarıyla varılır.
     await settleStageRoot(t);
     note(t, '2 StageHome', 'StageHomeScreen', arrival: 'root');

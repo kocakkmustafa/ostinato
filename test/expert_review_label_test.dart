@@ -2,7 +2,7 @@
 // the course was "designed / reviewed / approved by experts" (all 690 lessons
 // carry `expertPending: true`: no music teacher has signed off). Where the app
 // talks about itself ("About this build") it says so honestly, in all 14
-// languages: "Lesson content is awaiting expert review." No time promise
+// languages: 'No outside expert has reviewed the lessons.' No time promise
 // ("yet", "soon") and no number.
 import 'dart:convert';
 import 'dart:io';
@@ -18,7 +18,7 @@ import 'package:ostinato/app/ui_copy.dart';
 const Map<String, String> _expected = {
   'ar': 'محتوى الدروس بانتظار مراجعة الخبراء.',
   'de': 'Die Lektionsinhalte warten auf die Prüfung durch Fachleute.',
-  'en': 'Lesson content is awaiting expert review.',
+  'en': 'No outside expert has reviewed the lessons.',
   'es-419': 'El contenido de las lecciones espera la revisión de especialistas.',
   'fr': "Le contenu des leçons attend d'être examiné par des spécialistes.",
   'hi': 'पाठों की सामग्री विशेषज्ञ समीक्षा की प्रतीक्षा में है।',
@@ -28,7 +28,7 @@ const Map<String, String> _expected = {
   'ko': '레슨 내용은 전문가 검토를 기다리고 있습니다.',
   'pl': 'Treść lekcji czeka na ocenę ekspertów.',
   'pt-BR': 'O conteúdo das lições aguarda a revisão de especialistas.',
-  'tr': 'Ders içeriği uzman incelemesi bekliyor.',
+  'tr': 'Dersleri dışarıdan bir uzman gözden geçirmedi.',
   'zh-Hans': '课程内容正在等待专家审核。',
 };
 
@@ -205,7 +205,7 @@ void main() {
       _expected['tr']!,
       'Çalışırken ağrı olursa durun ve bir sağlık uzmanına danışın.',
       'Sürerse uygun bir uzmana danış.',
-      'Eşikler varsayılandır; müzik öğretmeni incelemesi bekliyor.',
+      'Eşikler varsayılan değerlerdir. Dışarıdan bir müzik öğretmeni onları gözden geçirmedi.',
     ]) {
       expect(claimTr.hasMatch(s), isFalse, reason: s);
     }

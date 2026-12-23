@@ -311,7 +311,7 @@ class _SetupCheckScreenRouteState extends State<SetupCheckScreenRoute> {
       _Stage.ok => _CameraStage(
         key: const Key('setup-stage-ok'),
         kicker: localized(context, 'FRAME', 'KADRAJ'),
-        title: localized(context, 'Holding steady…', 'Sabit dur…'),
+        title: localized(context, 'Holding steady…', 'Sabit duruyorsun…'),
         body: localized(
           context,
           'Frame and light look right. Hold still for a moment.',

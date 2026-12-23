@@ -66,7 +66,7 @@ abstract final class CameraLessonCopy {
   static const UiCopy back = ('Back to the lesson', 'Derse dön');
   static const UiCopy drillFirst = (
     'Pass the questions first; then the lesson can be marked done.',
-    'Önce soruları geç; sonra ders tamamlandı olarak işaretlenebilir.',
+    'Önce soruları geç; sonra ders yapıldı olarak işaretlenebilir.',
   );
 
   // The hand lesson's mirror (no hint).

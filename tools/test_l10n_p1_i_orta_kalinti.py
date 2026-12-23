@@ -1,6 +1,6 @@
 """OST-103 P1 küme I: P1 çapraz doğrulamasının ORTA kalıntıları (4 hücre; ayrı gözden geçiren ONAY).
 
-- 50379b16cb3e91c2 (mikrofon kapanışı bekleyen durum metni; kaynak "…without starting a new recording."):
+- 787ba7e9be3cc818 (O2-095 öncesi 50379b16cb3e91c2; mikrofon kapanışı bekleyen durum metni; kaynak "…without starting a new recording."):
   it "nuova osservazione con il microfono" ve ja "新しいマイク観察" kaynaktaki "recording" terimini bozuyordu →
   it "nuova registrazione", ja "新しい録音" (katalogun öteki 11 dili "kayıt/capture" karşılığını zaten veriyor).
 - 91d1a448673aff22 (kaynak: "Position linking becomes a large stretch…" = sorun TESPİTİ): ko düz eylem cümlesiydi
@@ -26,14 +26,14 @@ def _text(value):
 
 # (dil, kimlik) -> (onaylı TAM değer, değerde bulunmaması gereken eski kalıp)
 HUCRE = {
-    ("it", "50379b16cb3e91c2"): (
-        "La chiusura del microfono è ancora in corso oppure manca una conferma finale. "
-        "L’acquisizione resta disattivata. Aggiorna lo stato senza avviare una nuova registrazione.",
+    ("it", "787ba7e9be3cc818"): (
+        "Il microfono si sta ancora chiudendo, oppure il telefono non ha confermato che è chiuso. "
+        "L’ascolto resta disattivato. Aggiorna lo stato; non parte una nuova registrazione.",
         "osservazione",
     ),
-    ("ja", "50379b16cb3e91c2"): (
-        "マイクを閉じる処理が続いているか、最終的な完了報告がありません。音声の取得は無効のままです。"
-        "新しい録音を始めずに状態を更新してください。",
+    ("ja", "787ba7e9be3cc818"): (
+        "マイクを閉じている途中か、端末が閉じたことを確認していません。聞き取りはオフのままです。"
+        "状態を更新してください。新しい録音は始まりません。",
         "マイク観察",
     ),
     ("ko", "91d1a448673aff22"): (
