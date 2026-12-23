@@ -123,6 +123,12 @@ final class VoiceSession extends ChangeNotifier {
     stopSignalsPassed: stopSignalsPassed,
   );
 
+  bool _partGood = false;
+
+  /// This part of a test counts and is kept: its goal was met, or it is a
+  /// self-check, and it did not feel wrong.
+  bool get partPassed => _partGood && sungWell;
+
   /// The lesson counts as sung: done, and it did not feel wrong.
   bool get sungWell =>
       _sungHere &&
@@ -185,10 +191,19 @@ final class VoiceSession extends ChangeNotifier {
   /// What the screen asks for above the starting note.
   String? get interval {
     if (!task.asksInterval) return null;
-    final [low, high] = score!.events;
-    return const {2: 'M2', 4: 'M3', 5: 'P4', 7: 'P5'}[degreeSemitones(high) -
-        degreeSemitones(low)];
+    final [first, second] = score!.events;
+    return const {
+      2: 'M2',
+      3: 'm3',
+      4: 'M3',
+      5: 'P4',
+      7: 'P5',
+    }[(degreeSemitones(second) - degreeSemitones(first)).abs()];
   }
+
+  bool get intervalDown =>
+      task.asksInterval &&
+      degreeSemitones(score!.events[1]) < degreeSemitones(score!.events[0]);
 
   bool get isRhythm => score?.events.first.kind == PracticeEventKind.onset;
 
@@ -280,6 +295,7 @@ final class VoiceSession extends ChangeNotifier {
   bool get resting => _restUntil?.isAfter(clock()) ?? false;
   bool get canSlower =>
       !singing &&
+      !task.fixedTempo &&
       tempo > 30 &&
       _longest(tempo - kVoiceFastStep) <= kMaxStagedSeconds;
 
@@ -299,7 +315,10 @@ final class VoiceSession extends ChangeNotifier {
 
   /// Question 20: a fast lesson gets faster only after two easy runs.
   bool get canFaster =>
-      !singing && tempo < 160 && (!task.rules.isFast || _easyRuns >= 2);
+      !singing &&
+      !task.fixedTempo &&
+      tempo < 160 &&
+      (!task.rules.isFast || _easyRuns >= 2);
 
   void changeTempo(int by) {
     if (by > 0 ? !canFaster : !canSlower) return;
@@ -376,17 +395,40 @@ final class VoiceSession extends ChangeNotifier {
     ];
   }
 
-  /// With the click it starts with the same empty bars as the run.
-  Future<void> playSample(ReferencePlaybackPort? port) => play(port, [
-    for (final t in sample)
-      (at: t.at + (_clicks ? countIn : 0), midi: t.midi, seconds: t.seconds),
-  ], clicks: _clicksUntil(countIn));
+  /// How many bars the sample plays: a clip has an end ([kMaxStagedSeconds]),
+  /// and one piece of the course is longer.
+  int? get sampleBars {
+    final line = score;
+    if (line == null) return null;
+    final bar = line.beatsPerBar * 60 / bpm;
+    final room = kMaxStagedSeconds - .25 - (_clicks ? countIn : 0);
+    return math.min(line.barCount, (room / bar + 1e-9).floor());
+  }
 
-  VoiceClicks? _clicksUntil(double lead) => _clicks && score != null
+  bool get sampleCut => (sampleBars ?? 0) < (score?.barCount ?? 0);
+
+  /// With the click it starts with the same empty bars as the run.
+  Future<void> playSample(ReferencePlaybackPort? port) {
+    final until = sampleCut
+        ? sampleBars! * score!.beatsPerBar * 60 / bpm
+        : double.infinity;
+    return play(port, [
+      for (final t in sample)
+        if (t.at < until - 1e-6)
+          (
+            at: t.at + (_clicks ? countIn : 0),
+            midi: t.midi,
+            seconds: math.min(t.seconds, until - t.at),
+          ),
+    ], clicks: _clicksUntil(countIn, until: until));
+  }
+
+  VoiceClicks? _clicksUntil(double lead, {double until = double.infinity}) =>
+      _clicks && score != null
       ? (
           beat: 60 / bpm * task.pulse,
           perBar: clicksPerBar,
-          until: lead + length!,
+          until: lead + math.min(length!, until),
         )
       : null;
 
@@ -416,7 +458,7 @@ final class VoiceSession extends ChangeNotifier {
 
   // The second sound ----------------------------------------------------------
 
-  late final VoiceBacking? backing = VoiceBacking.of(task.lesson.id);
+  late final VoiceBacking? backing = task.backing;
 
   /// The person sings with the second sound; the microphone is off.
   bool withSecond = false;
@@ -504,7 +546,7 @@ final class VoiceSession extends ChangeNotifier {
     _left = now.left!;
     counted = 0;
     cracks = _cracksBefore = state!.cracksToday(task.lesson.id, clock());
-    _heardStart = _wholeRun = false;
+    _heardStart = _wholeRun = _partGood = false;
     saved = null;
     heardTooFew = false;
     result = total = null;
@@ -708,6 +750,18 @@ final class VoiceSession extends ChangeNotifier {
       result = null;
     }
     _wholeRun = whole && (withoutMic ? _tookItsTime : total?.enough ?? false);
+    _partGood = switch (task.part) {
+      null => false,
+      VoiceTaskPart(ownWord: true) =>
+        score == null || (whole && (!withoutMic || _tookItsTime)),
+      VoiceTaskPart(:final need) =>
+        !withoutMic &&
+            whole &&
+            (total?.enough ?? false) &&
+            (need == null
+                ? total!.passed
+                : _results.where((r) => r.passed).length >= need),
+    };
     _figures += _repeats;
     if (task.rules.isFast && _figures + _repeats > kVoiceFastRuns) {
       _figures = 0;
@@ -776,7 +830,10 @@ final class VoiceSession extends ChangeNotifier {
     asking = false;
     _easyBefore = _easyRuns;
     _easyRuns = f == VoiceFeeling.easy ? _easyRuns + (_wholeRun ? 1 : 0) : 0;
-    await _write((s) => s.felt(f, clock(), note: note));
+    await _write((s) {
+      final next = s.felt(f, clock(), note: note);
+      return partPassed ? next.partKept(task.lesson.id, task.part!.key) : next;
+    });
   }
 
   /// "A tap by mistake can be undone on the same screen."

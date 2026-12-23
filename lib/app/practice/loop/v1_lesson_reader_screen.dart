@@ -36,6 +36,8 @@ import '../../test_flow/test_flow_store.dart';
 import '../../voice/voice_copy.dart';
 import '../../voice/voice_drill_copy.dart';
 import '../../voice/voice_drill_screen.dart';
+import '../../voice/voice_parts.dart';
+import '../../voice/voice_parts_screen.dart';
 import '../../voice/voice_rules.dart';
 import '../../voice/voice_session.dart' show VoiceOutcome;
 import '../../voice/voice_task.dart';
@@ -151,11 +153,16 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
       if (!mounted) return;
       outcome = await Navigator.of(context).push<VoiceOutcome>(
         MaterialPageRoute(
-          builder: (_) => VoiceTaskScreen(
-            task: task,
-            stopSignalsPassed: checks[kVoiceBeforeFirstHum]?.evidence ==
-                V1CheckEvidence.drillPass,
-          ),
+          builder: (_) {
+            final signals = checks[kVoiceBeforeFirstHum]?.evidence ==
+                V1CheckEvidence.drillPass;
+            return VoiceTestPart.of(_l.id).isEmpty
+                ? VoiceTaskScreen(task: task, stopSignalsPassed: signals)
+                : VoicePartsScreen(
+                    lesson: _l.lesson,
+                    stopSignalsPassed: signals,
+                  );
+          },
         ),
       );
     }

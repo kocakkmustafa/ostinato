@@ -23,7 +23,7 @@ import 'voice_copy.dart';
 import 'voice_gate.dart';
 import 'voice_key.dart';
 import 'voice_line.dart';
-import 'voice_marks.dart';
+import 'voice_parts_copy.dart';
 import 'voice_range.dart';
 import 'voice_rules.dart';
 import 'voice_session.dart';
@@ -201,7 +201,10 @@ class _VoiceTaskScreenState extends State<VoiceTaskScreen> {
                 const SizedBox(width: OstinatoSpace.md),
                 Expanded(
                   child: Text(
-                    _task.lesson.title.of(context),
+                    _task.part?.piece?.title.of(context) ??
+                        (_task.part == null
+                            ? _task.lesson.title.of(context)
+                            : _t(_task.part!.title)),
                     style: hankenText(
                       size: OstinatoType.titlePlus,
                       weight: FontWeight.w600,
@@ -327,8 +330,23 @@ class _VoiceTaskScreenState extends State<VoiceTaskScreen> {
             key: const Key('voice-result'),
             live: true,
           ),
-          _p(_t(total.passed ? VoiceCopy.passed : VoiceCopy.again)),
+          if (_task.part == null)
+            _p(_t(total.passed ? VoiceCopy.passed : VoiceCopy.again)),
         ],
+        if (_task.part case final part?)
+          _p(
+            _t(
+              _s.partPassed
+                  ? part.ownWord
+                        ? VoicePartsCopy.keptOwnWord
+                        : VoicePartsCopy.kept
+                  : !part.ownWord && _s.withoutMic
+                  ? VoicePartsCopy.needsMic
+                  : VoicePartsCopy.notYet,
+            ),
+            key: const Key('voice-part-result'),
+            live: true,
+          ),
         if (_task.kind == VoiceTaskKind.slides && _s.cracks == 1)
           _p(_t(VoiceCopy.crackHint)),
         if (_s.saved case final note?)
@@ -459,7 +477,8 @@ class _VoiceTaskScreenState extends State<VoiceTaskScreen> {
       ],
       ..._task.kind == VoiceTaskKind.read ? _reading() : _sample(),
       ..._second(),
-      ..._mic(),
+      // With a second voice the microphone stays off.
+      if (_task.part?.backing == null) ..._mic(),
     ];
   }
 
@@ -481,6 +500,7 @@ class _VoiceTaskScreenState extends State<VoiceTaskScreen> {
   ];
 
   String _taskText() => switch (_task.kind) {
+    _ when _task.part != null => _t(_task.part!.text),
     VoiceTaskKind.hums => _t(VoiceCopy.humsTask),
     VoiceTaskKind.speaking => _t(VoiceCopy.speakingTask),
     VoiceTaskKind.slides => _t(VoiceCopy.slidesTask),
@@ -608,19 +628,23 @@ class _VoiceTaskScreenState extends State<VoiceTaskScreen> {
       spacing: OstinatoSpace.sm,
       crossAxisAlignment: WrapCrossAlignment.center,
       children: [
-        OutlinedButton(
-          key: const Key('voice-slower'),
-          onPressed: _s.canSlower
-              ? () => _s.changeTempo(-kVoiceFastStep)
-              : null,
-          child: Text(_t(DrillCopy.slower)),
-        ),
+        if (!_task.fixedTempo)
+          OutlinedButton(
+            key: const Key('voice-slower'),
+            onPressed: _s.canSlower
+                ? () => _s.changeTempo(-kVoiceFastStep)
+                : null,
+            child: Text(_t(DrillCopy.slower)),
+          ),
         Text('${_s.tempo} BPM', key: const Key('voice-bpm'), style: _body),
-        OutlinedButton(
-          key: const Key('voice-faster'),
-          onPressed: _s.canFaster ? () => _s.changeTempo(kVoiceFastStep) : null,
-          child: Text(_t(DrillCopy.faster)),
-        ),
+        if (!_task.fixedTempo)
+          OutlinedButton(
+            key: const Key('voice-faster'),
+            onPressed: _s.canFaster
+                ? () => _s.changeTempo(kVoiceFastStep)
+                : null,
+            child: Text(_t(DrillCopy.faster)),
+          ),
         if (_task.hasClick)
           FilterChip(
             key: const Key('voice-click'),
@@ -656,6 +680,15 @@ class _VoiceTaskScreenState extends State<VoiceTaskScreen> {
         ),
         style: _small,
       ),
+      if (_s.sampleCut)
+        _p(
+          _t(ReferenceCopy.truncated, {
+            'v0': _s.sampleBars,
+            'v1': _s.score!.barCount,
+          }),
+          key: const Key('voice-sample-cut'),
+          style: _small,
+        ),
     ];
   }
 
@@ -676,7 +709,10 @@ class _VoiceTaskScreenState extends State<VoiceTaskScreen> {
     children: [
       if (_s.interval case final name?)
         _p(
-          _t(VoiceCopy.interval, {'v0': name}),
+          _t(
+            _s.intervalDown ? VoicePartsCopy.intervalDown : VoiceCopy.interval,
+            {'v0': name},
+          ),
           key: const Key('voice-interval'),
         ),
       if (_s.staffKey case final key?)
@@ -708,7 +744,7 @@ class _VoiceTaskScreenState extends State<VoiceTaskScreen> {
       running: _s.tracker.isActive || _s.secondNow != null,
       result: _s.result,
       second: _s.secondNotes,
-      marks: VoiceMarks.of(_task.lesson.id),
+      marks: _task.marks,
       degrees: _task.kind == VoiceTaskKind.line && _s.staffKey == null,
     ),
   );
@@ -716,6 +752,13 @@ class _VoiceTaskScreenState extends State<VoiceTaskScreen> {
   /// The clock of the sung task runs. The way to stop is always in sight.
   /// Before and while singing: a long piece is not remembered.
   List<Widget> _window() => [
+    if (_task.part?.span != null)
+      _p(
+        _t(VoicePartsCopy.yourNotes, {
+          'v0': [for (final n in _s.fit!.notes) midiNoteName(n)].join(', '),
+        }),
+        key: const Key('voice-pool'),
+      ),
     if (_s.ownWindow case final window?)
       _p(
         _t(VoiceCopy.ownWindow, {

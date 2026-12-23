@@ -37,6 +37,7 @@ final class VoiceState {
     this.slides = 0,
     this.cracksOn,
     this.cracks = const {},
+    this.parts = const {},
     this.damaged = false,
   });
 
@@ -86,6 +87,10 @@ final class VoiceState {
   final String? cracksOn;
   final Map<String, int> cracks;
 
+  /// Passed parts of the level tests and checkpoints, by lesson. A reset of the
+  /// progress clears them.
+  final Map<String, Set<String>> parts;
+
   /// Read from a file that could not be understood; never stored.
   final bool damaged;
 
@@ -128,6 +133,7 @@ final class VoiceState {
     int? slides,
     String? cracksOn,
     Map<String, int>? cracks,
+    Map<String, Set<String>>? parts,
   }) => VoiceState(
     introVersion: introVersion ?? this.introVersion,
     introReadAt: introReadAt ?? this.introReadAt,
@@ -158,6 +164,7 @@ final class VoiceState {
     slides: slides ?? this.slides,
     cracksOn: cracksOn ?? this.cracksOn,
     cracks: cracks ?? this.cracks,
+    parts: parts ?? this.parts,
   );
 
   // Events ------------------------------------------------------------------
@@ -293,6 +300,23 @@ final class VoiceState {
     );
   }
 
+  Set<String> partsOf(String lesson) => parts[lesson] ?? const {};
+
+  VoiceState partKept(String lesson, String key) => copyWith(
+    parts: {
+      ...parts,
+      lesson: {...partsOf(lesson), key},
+    },
+  );
+
+  /// The person takes the whole test again.
+  VoiceState partsCleared(String lesson) => copyWith(
+    parts: {
+      for (final e in parts.entries)
+        if (e.key != lesson) e.key: e.value,
+    },
+  );
+
   /// What a reset must keep: the stop, the unanswered question, the clock of
   /// this week, what is closed for today and a younger age that the account
   /// told. The own pitches, the first-time text and the person's own age answer
@@ -375,6 +399,7 @@ final class VoiceState {
     'slides': slides,
     'cracksOn': ?cracksOn,
     'cracks': cracks,
+    'parts': {for (final e in parts.entries) e.key: e.value.toList()..sort()},
   };
 
   /// Throws [FormatException] or [TypeError] on anything it does not know.
@@ -451,6 +476,13 @@ final class VoiceState {
                     as Map<String, Object?>)
                 .entries)
           e.key: count(e.value),
+      },
+      parts: {
+        for (final e
+            in ((j['parts'] ?? const <String, Object?>{})
+                    as Map<String, Object?>)
+                .entries)
+          e.key: {for (final k in e.value! as List<Object?>) k! as String},
       },
     );
   }

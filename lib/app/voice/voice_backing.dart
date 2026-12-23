@@ -16,6 +16,13 @@ final class VoiceBacking {
     this.lastApart = 0,
   });
 
+  /// A new second voice, with chords chosen from both voices (part 4 of the
+  /// level 4 test).
+  const VoiceBacking.harmony(String this.second)
+    : chords = const [],
+      drone = false,
+      lastApart = 0;
+
   /// A drone on do, and nothing else.
   final bool drone;
 
