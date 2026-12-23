@@ -105,18 +105,31 @@ class CaptureClockReplayTest {
     val rows = made(late).mapIndexed { i, row ->
       if (i in 40..41 || i in 45..65) row.copy(waiting = -1) else row.copy(waiting = 0)
     }
-    val steps = steps(starts(rows))
-    assertTrue("$steps", steps.all { abs(it) <= CaptureClock.STEP_US + 1 })
+    // The same with one or two empty moments between them: the second one is still being read.
+    val falling = List(40) { 5_000L } + List(12) { 60_000L } +
+      List(10) { 200_000L - it * 10_000L } + listOf(80_000L, 50_000L, 20_000L) + List(40) { 5_000L }
+    val few = made(falling).mapIndexed { i, row ->
+      row.copy(waiting = if (i <= 43 || i == 53 || i == 61 || i == 62) 0 else -1)
+    }
+    for (run in listOf(rows, few)) {
+      val steps = steps(starts(run))
+      assertTrue("$steps", steps.all { abs(it) <= CaptureClock.STEP_US + 1 })
+    }
   }
 
   /** After a real loss the buffer is seen empty only now and then: two or three times a second. */
   @Test fun aLossWithFewEmptyMomentsIsFound() {
     val rows = made(List(100) { 5_000L }) { if (it > 40L * block) 1_100_000L else 1_000_000L }
       .mapIndexed { i, row -> row.copy(waiting = if (i < 40 || i % 5 == 0) 0 else -1) }
-    val starts = starts(rows)
-    val holes = holes(starts)
-    assertEquals("$holes", 1, holes.size)
-    assertEquals(100_000.0, holes.single().toDouble(), 25_000.0)
+    // Found too when every empty moment comes just after a late read that has caught up.
+    val uneven = made(List(100) { i -> 5_000L + listOf(0L, 25_000L, 20_000L, 15_000L, 10_000L)[i % 5] }) {
+      if (it > 40L * block) 1_100_000L else 1_000_000L
+    }.mapIndexed { i, row -> row.copy(waiting = if (i < 40 || i % 5 == 0) 0 else -1) }
+    for (run in listOf(rows, uneven)) {
+      val holes = holes(starts(run))
+      assertEquals("$holes", 1, holes.size)
+      assertEquals(100_000.0, holes.single().toDouble(), 25_000.0)
+    }
   }
 
   @Test fun aReaderThatStaysBehindForeverIsNoLoss() {
