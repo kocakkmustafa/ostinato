@@ -1485,6 +1485,10 @@ class PracticeAudioArbiterTest {
     val h = Harness(staged = true); val owner = h.bind()
     fun stage(samples: FloatArray, rate: Int) =
       h.arbiter.stageReference(owner, owner.ownerToken, owner.engineGeneration, samples, rate)
+    // Played as 16-bit samples: 90 seconds fit into the 8 MiB of a 2 to 3 GB phone.
+    assertEquals(listOf<Short>(-32767, -8192, 0, 8192, 32767),
+      pcm16(floatArrayOf(-1f, -.25f, 0f, .25f, 1f)).toList())
+    assertTrue(44_100 * PracticeAudioArbiter.MAX_REFERENCE_SECONDS * 2 < 8 * 1024 * 1024)
     expectCode("bad_args") { stage(floatArrayOf(0f, .5f), 22_050) }
     expectCode("bad_args") { stage(floatArrayOf(0f, 1.5f), 48_000) }
     expectCode("bad_args") { stage(floatArrayOf(Float.NaN), 48_000) }
@@ -1519,13 +1523,6 @@ class PracticeAudioArbiterTest {
     h.work.hardwareOne(); h.work.mainAll()
     assertEquals(1, h.output.releases)
     assertEquals(true, h.state(owner)["allClear"])
-  }
-
-  /** 90 seconds must fit into the 8 MiB of a phone with 2 to 3 GB. */
-  @Test fun stagedReferenceIsPlayedAs16BitSamples() {
-    assertEquals(listOf<Short>(-32767, -8192, 0, 8192, 32767),
-      pcm16(floatArrayOf(-1f, -.25f, 0f, .25f, 1f)).toList())
-    assertTrue(44_100 * PracticeAudioArbiter.MAX_REFERENCE_SECONDS * 2 < 8 * 1024 * 1024)
   }
 
   @Test fun unapprovedOutputHasNoPortAndNoPlaybackReceipt() {

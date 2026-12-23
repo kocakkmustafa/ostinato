@@ -9,7 +9,7 @@ abstract final class VoicePartsCopy {
   );
   static const UiCopy partOf = ('Part {v0}: {v1}', '{v0}. bölüm: {v1}');
   static const UiCopy statusKept = ('Passed and kept', 'Geçildi ve saklandı');
-  static const UiCopy statusOpen = ('Still open', 'Henüz açık');
+  static const UiCopy statusOpen = ('Still open', 'Açık duruyor');
   static const UiCopy openPart = ('Open this part', 'Bu bölümü aç');
   static const UiCopy choose = (
     'Choose a piece you know:',
@@ -33,7 +33,7 @@ abstract final class VoicePartsCopy {
   );
   static const UiCopy notYet = (
     'This part is still open. Sing it again calmly, or take another part first.',
-    'Bu bölüm henüz açık. Sakince yeniden söyle ya da önce başka bir bölümü yap.',
+    'Bu bölüm açık duruyor. Sakince yeniden söyle ya da önce başka bir bölümü yap.',
   );
   static const UiCopy needsMic = (
     'Without the microphone nothing is compared, so this part stays open.',

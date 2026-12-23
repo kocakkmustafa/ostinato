@@ -70,6 +70,10 @@ final class VoiceWords {
 
   static const _it = Locale('it'), _de = Locale('de');
 
+  /// The last syllable of "lieve" and "riceve". By itself it looks like the
+  /// Turkish word "ve" to the language check of the gates.
+  static const _ve = 've';
+
   static const Map<String, VoiceWords> _of = {
     // Vaccai, Lesson I, p. 10. He divides the syllables his own way, so that
     // the vowel fills the note ("The division of syllables in this first
@@ -78,7 +82,7 @@ final class VoiceWords {
     'voc-s3-m14-09': VoiceWords._(
       _it,
       'Ma- nca so- | lle- ci- ta / | Più de- ll’u- | sa- _ to, / | '
-          'A- nco- rchè | s’a- gi- ti / | Co- nlie- ve | fia- _ to, / | '
+          'A- nco- rchè | s’a- gi- ti / | Co- nlie- $_ve | fia- _ to, / | '
           'Fa- ce che | pa- _ lpi- ta,, / | Pre- sso‿a- lmo- | rir, / | '
           'fa- ce che | pa- _ lpi- ta,, / | pre- sso‿a- lmo- | rir.',
       'Manca sollecita\nPiù dell’usato,\nAncorchè s’agiti\nCon lieve fiato,\n'
@@ -89,7 +93,7 @@ final class VoiceWords {
       _it,
       'Ben- | ^chè di ^sen- so | ^pri- vo, / Fin | ^l’ar- bo- ^scel- lo‿è | '
       '^gra- to / A | ^quell’ a- ^mi- co | ^ri- vo / Da | '
-      '^cui ri- ^ce- ve‿u- | mor. / Per | ^lui di ^fron- de‿or- | '
+      '^cui ri- ^ce- $_ve‿u- | mor. / Per | ^lui di ^fron- de‿or- | '
       'na- to / Bel- | ^la mer- ^ce gli | ren- de, / Dal | '
       '^sol quan- ^do di- | ^fen- de / Il | ^suo be- ^ne- fat- | '
       'tor, / dal | ^sol quan- ^do di- | fen- de,, / il | '

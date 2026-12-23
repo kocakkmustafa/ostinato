@@ -353,8 +353,8 @@
     },
     {
       "id": "phrases_known_no_breath_marks",
-      "en": "You know where the phrases are, but no breath is marked yet.",
-      "tr": "Cümlelerin yerini biliyorsun ama daha hiç nefes işaretli değil."
+      "en": "You know where the phrases are. No breath is marked.",
+      "tr": "Cümlelerin yerini biliyorsun. Hiç nefes işaretli değil."
     },
     {
       "id": "one_phrase_keeps_slipping",

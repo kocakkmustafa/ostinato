@@ -19,7 +19,7 @@
     {
       "id": "statusOpen",
       "en": "Still open",
-      "tr": "Henüz açık"
+      "tr": "Açık duruyor"
     },
     {
       "id": "openPart",
@@ -54,7 +54,7 @@
     {
       "id": "notYet",
       "en": "This part is still open. Sing it again calmly, or take another part first.",
-      "tr": "Bu bölüm henüz açık. Sakince yeniden söyle ya da önce başka bir bölümü yap."
+      "tr": "Bu bölüm açık duruyor. Sakince yeniden söyle ya da önce başka bir bölümü yap."
     },
     {
       "id": "needsMic",
