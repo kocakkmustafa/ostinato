@@ -71,7 +71,7 @@ List<String> _paidOnTheFreeWay(V1CourseCatalog catalog) => [
 ];
 
 double _length(String token) {
-  const beats = {'w': 4.0, 'h': 2.0, 'q': 1.0, 'e': 0.5, 's': 0.25};
+  const beats = {'w': 4.0, 'h': 2.0, 'q': 1.0, 'e': 0.5, 's': 0.25, 't': 1 / 3};
   if (token == 'ee') return 1;
   var out = 0.0;
   for (final part in token.split('~')) {
@@ -82,12 +82,13 @@ double _length(String token) {
   return out;
 }
 
-final _rhythm = RegExp(r'^[whqes](?:[whqes.~]*)r?$');
-final _pitch = RegExp(r'^[A-G][#b♯♭]?-?\d(?::([whqes.~r]+))?$');
+final _rhythm = RegExp(r'^[whqest](?:[whqest.~]*)r?$');
+final _pitch = RegExp(r'^[A-G][#b♯♭]?-?\d(?::([whqest.~r]+))?$');
 
 /// A bar that is longer or shorter than the time signature says, in a line
 /// the microphone judges. The parser moves on to the next bar line in silence,
-/// so such a bar would be played with a hole in it.
+/// so such a bar would be played with a hole in it. Lines without a time
+/// signature are not counted (see `docs/gates/LESSON-RULES.md`, section 4).
 List<String> _barFaults(V1CourseCatalog catalog) {
   final out = <String>[];
   for (final l in catalog.lessons) {
@@ -119,7 +120,7 @@ List<String> _barFaults(V1CourseCatalog catalog) {
           out.add('${l.id}: cannot count "$t"');
         }
       }
-      if (sum != perBar) {
+      if ((sum - perBar).abs() > 1e-6) {
         out.add('${l.id}: "${bar.trim()}" has $sum beats of $perBar');
       }
     }
