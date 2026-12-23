@@ -4,13 +4,16 @@
   run.py android --serial emulator-5554 --app app-profile.apk --out speed.log
   run.py ios --serial <simulator id> --app Runner.app --out speed-ios.log
 
-The app is built with OSTINATO_SPEED_CHECK (README.md). It is installed fresh
-and its data is cleared: only a throw-away emulator or simulator is accepted.
+The app is built with OSTINATO_SPEED_CHECK (README.md). It must not be on the
+device yet: with --wipe an app that is there is removed WITH ITS DATA. Only an
+emulator or simulator is accepted, named by its own id.
 Then: report.py <log>. Stdlib only.
 """
 import argparse
+import hashlib
 import json
 import os
+import plistlib
 import re
 import subprocess
 import sys
@@ -100,12 +103,24 @@ def sh(*cmd, timeout=120):
     return r.stdout
 
 
-def android(serial, app):
+def named(app):
+    """Which build was measured: the hash of its program file and the commit of this folder."""
+    file = os.path.join(app, "Frameworks/App.framework/App") if os.path.isdir(app) else app
+    with open(file, "rb") as f:
+        digest = hashlib.sha256(f.read()).hexdigest()
+    here = os.path.dirname(os.path.abspath(__file__))
+    return {"k": "app", "sha256": digest, "commit": sh("git", "-C", here, "rev-parse", "HEAD").strip()}
+
+
+def android(serial, app, wipe=False):
     adb = ("adb", "-s", serial)
     if not serial.startswith("emulator-"):
         raise Stop("only an emulator: the app's data is cleared")
-    sh(*adb, "install", "-r", app, timeout=600)
-    sh(*adb, "shell", "pm", "clear", PACKAGE)
+    if f"package:{PACKAGE}\n" in sh(*adb, "shell", "pm", "list", "packages", PACKAGE).replace("\r", ""):
+        if not wipe:
+            raise Stop("the app is on this emulator already: --wipe removes it with its data")
+        sh(*adb, "uninstall", PACKAGE)
+    sh(*adb, "install", app, timeout=600)
     sh(*adb, "logcat", "-G", "16M")
 
     def run(start, limit):
@@ -127,10 +142,18 @@ def android(serial, app):
         sh(*adb, "shell", "am", "force-stop", PACKAGE)
 
 
-def ios(udid, app):
+def ios(udid, app, wipe=False):
     """Debug build on a simulator: the scenes must end, no time gets a verdict."""
     simctl = ("xcrun", "simctl")
-    subprocess.run([*simctl, "uninstall", udid, PACKAGE], capture_output=True)
+    if not re.fullmatch(r"[0-9A-F]{8}(-[0-9A-F]{4}){3}-[0-9A-F]{12}", udid):
+        raise Stop("the full id of one simulator is needed, not 'booted' or a name")
+    with open(os.path.join(app, "Info.plist"), "rb") as f:
+        if plistlib.load(f).get("CFBundleIdentifier") != PACKAGE:
+            raise Stop("this is not the Ostinato app")
+    if not subprocess.run([*simctl, "get_app_container", udid, PACKAGE], capture_output=True).returncode:
+        if not wipe:
+            raise Stop("the app is on this simulator already: --wipe removes it with its data")
+        sh(*simctl, "uninstall", udid, PACKAGE)
     sh(*simctl, "install", udid, app, timeout=600)
 
     def run(start, limit):
@@ -166,6 +189,7 @@ def main():
     a.add_argument("--serial", required=True)
     a.add_argument("--app", required=True)
     a.add_argument("--out", required=True)
+    a.add_argument("--wipe", action="store_true", help="remove an installed app with its data")
     o = a.parse_args()
     if os.path.exists(o.out):
         a.error(f"{o.out} exists: every measurement gets its own file")
@@ -176,11 +200,13 @@ def main():
                 f.flush()
 
             write(load())
-            for i, found in enumerate((android if o.platform == "android" else ios)(o.serial, o.app)):
+            write(named(o.app))
+            for i, found in enumerate((android if o.platform == "android" else ios)(o.serial, o.app, o.wipe)):
                 for r in found:
                     write(r)
                 print(f"start {i} of {STARTS - 1} done", flush=True)
             write(load())
+            write({"k": "complete", "starts": STARTS})
     except (Stop, subprocess.TimeoutExpired, OSError) as e:
         print(f"STOPPED, no result: {e}", file=sys.stderr)
         return 2

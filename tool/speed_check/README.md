@@ -17,6 +17,11 @@ gets a narrow repair and is measured again with the same rules.
 - Times: median and p90 (nearest rank: the smallest value that 90 % do not exceed).
 - Frames: build and raster time of each frame from Flutter's own frame timings; p90,
   p99 and the slowest. A frame counts by the longer of the two.
+- `open` and `list_*` end when the page is built; its first raster is not in the number.
+- A frame counts only its own build and raster. Work between two frames (sound, notes)
+  makes a frame late without making it long, so the report also names the longest time
+  from one frame to the next, without a limit.
+- `scroll` needs 40 frames in each run and `practice` 600; fewer is no result.
 - Fewer runs than the table, a run without its end line, or a load of the Mac over 25
   at the start or the end: no result, run again.
 
@@ -40,8 +45,10 @@ heat cannot be shown on either.
 - Build (never for a store): `flutter build apk --profile --target-platform <of the emulator>
   --dart-define=OSTINATO_SPEED_CHECK=true -t tool/speed_check/app.dart`; for the simulator
   `flutter build ios --simulator --debug` with the same define and entry file.
-- `run.py` installs it fresh, starts it 24 times (0 prepares, 1 and 2 warm up, 3 to 22 count,
-  23 runs `list_again`, `scroll` and `practice`), then `report.py <log>`.
+- `run.py` writes the hash of the app and the commit, installs it fresh (an app that is there is
+  only removed with `--wipe`), starts it 24 times (0 prepares, 1 and 2 warm up, 3 to 22 count,
+  23 runs `list_again`, `scroll` and `practice`), then `report.py <log>`, one
+  finished log only. A debug build gets no verdict (exit 3).
 - `open` on Android: from the system's own line "ActivityTaskManager: START" to the app's line
   after the first frame with the lesson, both stamped by the device log. `am start -W` ends at
   the first frame, which may still be the loading page, so it is not used.

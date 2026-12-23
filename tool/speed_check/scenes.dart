@@ -19,8 +19,8 @@ const speedTag = 'OSTINATO_SPEED';
 /// The timed single-note lesson of the `practice` scene.
 const speedLessonId = 'gtr-s1-m02-02';
 
-/// One frame, build and raster, in ms.
-typedef SpeedFrame = (double build, double raster);
+/// One frame in ms: build, raster, and its start since the scene began.
+typedef SpeedFrame = (double build, double raster, double at);
 
 /// A record as log lines. A device log cuts long lines, so a long record goes
 /// out in parts, which run.py joins; a missing part makes the log incomplete.
@@ -58,12 +58,21 @@ base class SpeedFrames {
       for (final t in _seen)
         if (t.timestampInMicroseconds(FramePhase.buildStart) >= _from &&
             t.timestampInMicroseconds(FramePhase.buildStart) <= to)
-          (_ms(t.buildDuration), _ms(t.rasterDuration)),
+          (
+            _ms(t.buildDuration),
+            _ms(t.rasterDuration),
+            _ms(
+              Duration(
+                microseconds:
+                    t.timestampInMicroseconds(FramePhase.buildStart) - _from,
+              ),
+            ),
+          ),
     ];
   }
 }
 
-double _ms(Duration d) => (d.inMicroseconds / 100).round() / 10;
+double _ms(Duration d) => (d.inMicroseconds / 10).round() / 100;
 
 final class SpeedScenes {
   SpeedScenes({required this.wait, required this.log, SpeedFrames? frames})
@@ -193,31 +202,36 @@ final class SpeedScenes {
     }
   }
 
-  /// Opens every closed module on the page; its title turns with the arrow.
-  Future<int> _openModules() async {
+  /// Opens every closed module on the page and notes each one by its key.
+  Future<void> _openModules(Set<Key> open) async {
     var opened = 0;
     for (final e in _all(_isModuleHeader).toList()) {
       final tile = e.widget as ListTile;
       final arrow = tile.trailing;
+      open.add(tile.title!.key!);
       if (arrow is AnimatedRotation && arrow.turns == 0) {
         tile.onTap!();
         opened++;
       }
     }
     if (opened > 0) await wait(_stepTime);
-    return opened;
   }
+
+  static const _step = 400.0;
 
   /// [step] is 400 px in every measurement; only the test takes longer ones.
   Future<void> scroll({
     int warmups = 1,
     int runs = 5,
-    double step = 400,
+    double step = _step,
   }) async {
     await _openList();
-    var opened = 0;
-    await _down(step, () async => opened += await _openModules());
-    if (opened == 0) throw StateError('no module could be opened');
+    final open = <Key>{};
+    await _down(_step, () => _openModules(open));
+    final units = (await V1CourseCatalog.load()).units.length;
+    if (open.length != units) {
+      throw StateError('${open.length} of $units modules are open');
+    }
     await _up(step);
     for (var i = 0; i < warmups + runs; i++) {
       frames.begin();
@@ -288,7 +302,7 @@ final class SpeedScenes {
       'run': run,
       'warmup': warmup,
       'frames': [
-        for (final (build, raster) in all) [build, raster],
+        for (final (build, raster, at) in all) [build, raster, at],
       ],
     });
   }

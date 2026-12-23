@@ -74,7 +74,13 @@ Future<void> _measure(int start) async {
     }
     await _log({'k': 'end', 'start': start});
   } on Object catch (e) {
-    await _log({'k': 'failed', 'start': start, 'error': '$e'});
+    final text = '$e';
+    // One line, not parts: run.py reads the reason from it.
+    await _log({
+      'k': 'failed',
+      'start': start,
+      'error': text.length > 300 ? text.substring(0, 300) : text,
+    });
   }
 }
 

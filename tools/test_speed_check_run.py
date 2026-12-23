@@ -1,8 +1,10 @@
 """O2-113: `tool/speed_check/run.py` reads a made-up device log. No device is started."""
 import contextlib
+import hashlib
 import importlib.util
 import io
 import json
+import plistlib
 import tempfile
 import unittest
 from pathlib import Path
@@ -106,7 +108,7 @@ class OneStartTest(unittest.TestCase):
 
 
 class WholeRunTest(unittest.TestCase):
-    def device(self, serial, app):
+    def device(self, serial, app, wipe):
         for start in range(run.STARTS):
             body = []
             if 2 < start < 23:
@@ -115,16 +117,18 @@ class WholeRunTest(unittest.TestCase):
                 body += [speed(3, {"k": "list_again", "run": i, "warmup": i < 2, "ms": 50}) for i in range(22)]
                 for k in ("scroll", "practice"):
                     for i in range(6):
-                        body += parts(4, {"k": k, "run": i, "warmup": i == 0, "frames": [[4.0, 5.0]] * 30})
+                        body += parts(4, {"k": k, "run": i, "warmup": i == 0, "frames": [[4.0, 5.0, 16.0 * n] for n in range(600)]})
             yield run.one_start(device_log(start, body), start)
 
     def go(self, folder, loads):
         out = Path(folder) / "speed.log"
+        app = Path(folder) / "x.apk"
+        app.write_bytes(b"made up")
         said = io.StringIO()
         with mock.patch.object(run, "android", self.device), \
                 mock.patch.object(run.os, "getloadavg", side_effect=[(v, 0, 0) for v in loads]), \
                 mock.patch.object(run.sys, "argv", ["run.py", "android", "--serial", "emulator-5554",
-                                                    "--app", "x.apk", "--out", str(out)]), \
+                                                    "--app", str(app), "--out", str(out)]), \
                 contextlib.redirect_stdout(said), contextlib.redirect_stderr(said):
             return run.main(), out.read_text(encoding="utf-8")
 
@@ -135,7 +139,10 @@ class WholeRunTest(unittest.TestCase):
         table, good = report.report(report.records(text))
         self.assertTrue(good)
         self.assertIn("| open | 20 | 1250.0 |", table)
-        self.assertIn("| practice | 150 | 5.0 |", table)
+        self.assertIn("| practice | 3000 | 5.0 |", table)
+        named = next(r for r in report.records(text) if r["k"] == "app")
+        self.assertEqual(named["sha256"], hashlib.sha256(b"made up").hexdigest())
+        self.assertRegex(named["commit"], "^[0-9a-f]{40}$")
 
     def test_a_busy_mac_at_the_end_is_no_result(self):
         with tempfile.TemporaryDirectory() as folder:
@@ -148,6 +155,34 @@ class WholeRunTest(unittest.TestCase):
         with mock.patch.object(run, "sh") as sh, self.assertRaisesRegex(run.Stop, "only an emulator"):
             next(run.android("R5CT10ABCDE", "x.apk"))
         sh.assert_not_called()
+
+    def test_an_app_already_on_the_emulator_is_not_removed_unasked(self):
+        for wipe, uninstalled in ((False, 0), (True, 1)):
+            calls = []
+
+            def sh(*cmd, **_):
+                calls.append(cmd)
+                if "install" in cmd:
+                    raise run.Stop("enough")
+                return f"package:{run.PACKAGE}\n" if "packages" in cmd else ""
+
+            with mock.patch.object(run, "sh", sh), self.assertRaisesRegex(run.Stop, "enough" if wipe else "--wipe"):
+                next(run.android("emulator-5554", "x.apk", wipe))
+            self.assertEqual(sum("uninstall" in c for c in calls), uninstalled)
+
+    def test_the_simulator_needs_its_full_id_and_our_app_before_anything_is_removed(self):
+        udid = "0A1B2C3D-0A1B-0A1B-0A1B-0A1B2C3D4E5F"
+        with tempfile.TemporaryDirectory() as folder, \
+                mock.patch.object(run.subprocess, "run") as started:
+            for name in ("booted", "iPhone 17"):
+                with self.assertRaisesRegex(run.Stop, "full id"):
+                    next(run.ios(name, folder, True))
+            with self.assertRaises(OSError):
+                next(run.ios(udid, folder, True))
+            (Path(folder) / "Info.plist").write_bytes(plistlib.dumps({"CFBundleIdentifier": "other"}))
+            with self.assertRaisesRegex(run.Stop, "not the Ostinato app"):
+                next(run.ios(udid, folder, True))
+            started.assert_not_called()
 
 
 if __name__ == "__main__":

@@ -22,8 +22,8 @@ final class _TwoFrames extends SpeedFrames {
 
   @override
   Future<List<SpeedFrame>> end(Future<void> Function() settle) async => const [
-    (1.0, 2.0),
-    (3.0, 1.0),
+    (1.0, 2.0, 0.0),
+    (3.0, 1.0, 16.0),
   ];
 }
 
@@ -31,6 +31,10 @@ final class _TwoFrames extends SpeedFrames {
 /// their end in the real screens. No time is judged here.
 void main() {
   test('no workflow, script or native file builds the measuring app', () {
+    expect(
+      _filesWith('speed_check/').where((f) => f.startsWith('lib/')),
+      isEmpty,
+    );
     expect(_filesWith(_define), {
       'test/speed_check_test.dart',
       'tool/speed_check/README.md',
@@ -110,8 +114,8 @@ void main() {
         ],
       );
       expect(records.last['frames'], [
-        [1.0, 2.0],
-        [3.0, 1.0],
+        [1.0, 2.0, 0.0],
+        [3.0, 1.0, 16.0],
       ]);
       expect(tester.takeException(), isNull);
     });
