@@ -5,6 +5,8 @@ import 'package:flutter/material.dart';
 import '../../app_locale.dart';
 import '../../app_translation_catalog.dart' show AppTranslationsDelegate;
 import '../../app_theme.dart';
+import '../../course_access.dart';
+import '../../curriculum/v1_lesson.dart';
 import '../../design/ostinato_theme.dart';
 import '../../design/widgets.dart';
 import '../../tuner/tuner_check_memory.dart';
@@ -167,8 +169,7 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
       : null;
 
   /// A lesson that is only a drill: no playing or singing part.
-  bool get _drillOnly =>
-      _l.lesson.practice.measurement.every((m) => m == 'D');
+  bool get _drillOnly => _l.lesson.practice.measurement.every((m) => m == 'D');
 
   DrillPassNote get _passNote => _cameraDrill
       ? DrillPassNote.cameraLesson

@@ -16,20 +16,20 @@ import 'package:ostinato/app/ui_copy.dart';
 /// The honest sentence, hand-reviewed, per language (the app's own words for
 /// "expert review" are kept to specialists/experts, never "teacher-made").
 const Map<String, String> _expected = {
-  'ar': 'محتوى الدروس بانتظار مراجعة الخبراء.',
-  'de': 'Die Lektionsinhalte warten auf die Prüfung durch Fachleute.',
+  'ar': 'لم يراجع أي خبير خارجي الدروس.',
+  'de': 'Keine externe Fachperson hat die Lektionen geprüft.',
   'en': 'No outside expert has reviewed the lessons.',
-  'es-419': 'El contenido de las lecciones espera la revisión de especialistas.',
-  'fr': "Le contenu des leçons attend d'être examiné par des spécialistes.",
-  'hi': 'पाठों की सामग्री विशेषज्ञ समीक्षा की प्रतीक्षा में है।',
-  'id': 'Isi pelajaran menunggu tinjauan ahli.',
-  'it': 'I contenuti delle lezioni attendono la revisione di esperti.',
-  'ja': 'レッスンの内容は専門家によるレビュー待ちです。',
-  'ko': '레슨 내용은 전문가 검토를 기다리고 있습니다.',
-  'pl': 'Treść lekcji czeka na ocenę ekspertów.',
-  'pt-BR': 'O conteúdo das lições aguarda a revisão de especialistas.',
+  'es-419': 'Ningún especialista externo ha revisado las lecciones.',
+  'fr': "Aucun spécialiste extérieur n'a relu les leçons.",
+  'hi': 'किसी बाहरी विशेषज्ञ ने पाठों की समीक्षा नहीं की है।',
+  'id': 'Tidak ada ahli dari luar yang meninjau pelajaran.',
+  'it': 'Nessun esperto esterno ha revisionato le lezioni.',
+  'ja': '外部の専門家はレッスンを確認していません。',
+  'ko': '외부 전문가가 레슨을 검토하지 않았습니다.',
+  'pl': 'Żaden ekspert z zewnątrz nie ocenił lekcji.',
+  'pt-BR': 'Nenhum especialista externo revisou as aulas.',
   'tr': 'Dersleri dışarıdan bir uzman gözden geçirmedi.',
-  'zh-Hans': '课程内容正在等待专家审核。',
+  'zh-Hans': '没有外部专家审核过这些课程。',
 };
 
 Map<String, dynamic> _catalog(String tag) =>

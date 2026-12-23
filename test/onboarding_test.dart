@@ -303,7 +303,7 @@ void main() {
             return d == en.toLowerCase() || d == tr.toLowerCase();
           });
       expect(
-        shown('Sensors and your data', 'Sensörler ve verileriniz'),
+        shown('Sensors and your data', 'Sensörler ve verilerin'),
         isTrue,
       );
       expect(shown('Not a medical tool', 'Tıbbi araç değil'), isTrue);
