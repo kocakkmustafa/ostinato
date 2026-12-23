@@ -216,8 +216,21 @@ final class PianoPilot {
     stage.keyboard.start(this);
     try {
       await stage.unplug();
-      await stage.plug();
-      if (_check('keyboard found', await _plays())) {
+      var refused = '';
+      try {
+        await stage.plug();
+      } on Object catch (e) {
+        refused = 'the system refused the virtual keyboard: $e';
+      }
+      if (_check(
+        'keyboard found',
+        refused.isEmpty && await _plays(),
+        refused,
+      )) {
+        final others = stage.keyboard.sources.value.where((s) => !_ours(s));
+        if (others.isNotEmpty) {
+          _say('ALSO CONNECTED: ${others.map((s) => s.name).join(', ')}');
+        }
         for (final (name, part) in [
           ('loss and order', _loss),
           ('key to screen', _response),
@@ -292,7 +305,9 @@ final class PianoPilot {
     if (left > 0) await stage.wait(Duration(microseconds: left));
   }
 
-  bool get _connected => stage.keyboard.sources.value.isNotEmpty;
+  bool _ours(MidiSource s) => s.name.contains('Virtual Keyboard');
+
+  bool get _connected => stage.keyboard.sources.value.any(_ours);
 
   Future<bool> _replug() async {
     await stage.unplug();
@@ -503,9 +518,10 @@ final class PianoPilot {
       );
     }
     _say(
-      'at most ${_ms(_offsetErrorUs / 1000)} ms too long, never too short; '
+      'the clocks make it at most ${_ms(_offsetErrorUs / 1000)} ms too long, '
+      'never too short; '
       'this machine alone is ${_ms(percentile(idle, .95))} ms late; the '
-      'way from the finished frame to the glass is not in it; debug build',
+      'graphics chip and the way to the glass are not in it; debug build',
     );
     _check(
       'every key was marked on the page',
@@ -656,7 +672,9 @@ final class PianoPilot {
   Future<void> _together() async {
     _say('| keys | wished ms | played ms | judge ms | judge: together |');
     var cells = 0, wrong = 0;
+    final oneSided = <int>[];
     for (final count in [2, 4, 6, 8, 10]) {
+      var inside = false, outside = false;
       final half = count ~/ 2;
       final task = pilotTask(
         right: '${_rightNames.take(half).join('/')}:w',
@@ -682,6 +700,9 @@ final class PianoPilot {
         cells++;
         // Exactly at the border a rounding decides.
         final atBorder = (played - PilotLimits.togetherMs).abs() <= 1;
+        if (!atBorder) {
+          played < PilotLimits.togetherMs ? inside = true : outside = true;
+        }
         if (strike.hits != count ||
             report.extra.isNotEmpty ||
             !atBorder &&
@@ -689,7 +710,13 @@ final class PianoPilot {
           wrong++;
         }
       }
+      if (!inside || !outside) oneSided.add(count);
     }
+    _check(
+      'keys together: both sides of the limit were played',
+      oneSided.isEmpty,
+      oneSided.isEmpty ? '' : 'NOT MEASURED for ${oneSided.join(', ')} keys',
+    );
     _check(
       'every key heard, together as by the rule',
       wrong == 0,
@@ -719,6 +746,7 @@ final class PianoPilot {
     final task = pilotTask(right: 'C4/E4/G4:w', left: 'C3/G3:w', bpm: 60);
     _say('| wished ms | left hand played ms | judge ms | left keys counted |');
     var wrong = 0;
+    var justInside = false, justOutside = false;
     const lags = [40, 120, 200, 240, 300, 400];
     for (final lag in lags) {
       final play = await _chord([
@@ -743,17 +771,29 @@ final class PianoPilot {
       final should = late.where((ms) => ms <= PilotLimits.lateMs).length;
       final atBorder = late.any((ms) => (ms - PilotLimits.lateMs).abs() <= 1);
       final judged = strike.leftLagMs;
+      if (!atBorder) {
+        // Within 100 ms of the limit, both keys on the same side.
+        bool near(double ms) => (ms - PilotLimits.lateMs).abs() <= 100;
+        if (should == 2 && late.every(near)) justInside = true;
+        if (should == 0 && late.every(near)) justOutside = true;
+      }
       _say(
         '| $lag | ${_ms(late.first)} | ${judged == null ? '-' : _ms(judged)} | '
         '$counted of 2 |',
       );
       if (!atBorder &&
           (counted != should ||
+              strike.hits != 3 + should ||
               report.extra.length != 2 - should ||
               should == 2 && (judged! - late.first).abs() > 1)) {
         wrong++;
       }
     }
+    _check(
+      'late hand: both sides of the limit were played',
+      justInside && justOutside,
+      justInside && justOutside ? '' : 'NOT MEASURED',
+    );
     _check(
       'late hand as by the rule',
       wrong == 0,

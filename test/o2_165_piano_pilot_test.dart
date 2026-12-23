@@ -25,6 +25,8 @@ final class _Stage implements PilotStage {
     this.frame = const Duration(milliseconds: 16),
     this.drops,
     this.blind = false,
+    this.sendUs = 200,
+    this.refuses = false,
     this.judge = judgeKeyRun,
   });
 
@@ -34,6 +36,12 @@ final class _Stage implements PilotStage {
   /// The end of every fifth frame is never reported.
   final bool blind;
   int _frames = 0;
+
+  /// How long the system takes for one message.
+  final int sendUs;
+
+  /// The system allows no virtual keyboard.
+  final bool refuses;
 
   /// Which messages never arrive (counted from 0).
   final bool Function(int message, int status)? drops;
@@ -55,7 +63,8 @@ final class _Stage implements PilotStage {
 
   @override
   Future<void> plug() async {
-    if (!_plugged) rig.port.plug();
+    if (refuses) throw StateError('-10844');
+    if (!_plugged) rig.port.plug('kbd', 'Yula Lab Virtual Keyboard');
     _plugged = true;
   }
 
@@ -72,7 +81,7 @@ final class _Stage implements PilotStage {
     if (!(drops?.call(_messages++, status) ?? false)) {
       rig.port.send(at, [status, key, value]);
     }
-    _us += 200;
+    _us += sendUs;
     return at;
   }
 
@@ -228,6 +237,25 @@ void main() {
       'every key was marked on the page',
       'key to finished frame',
     ]);
+  });
+
+  testWidgets('a machine too slow for ten keys has not measured them', (
+    t,
+  ) async {
+    final lines = await _run(t, _Stage(t, sendUs: 12000));
+    expect(
+      lines,
+      contains(
+        'FAIL keys together: both sides of the limit were played · '
+        'NOT MEASURED for 8, 10 keys',
+      ),
+    );
+  });
+
+  testWidgets('a refused keyboard is named', (t) async {
+    final lines = await _run(t, _Stage(t, refuses: true));
+    expect(_failed(lines), ['keyboard found']);
+    expect(lines.join(), contains('refused the virtual keyboard'));
   });
 
   testWidgets('a judge that hears every key as right is seen', (t) async {

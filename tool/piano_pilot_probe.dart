@@ -20,11 +20,14 @@
 //   xcrun simctl install <id> $A
 //   xcrun simctl spawn <id> log stream --level debug \
 //     --predicate 'eventMessage CONTAINS "PIANO_PILOT"' > pilot-ios.log &
+//   sleep 3
 //   xcrun simctl launch <id> com.yulalab.ostinato
 //
-// `keyboard found` with FAIL and nothing after it: iOS refused the virtual
-// keyboard (-10844). Every line starts with `PIANO_PILOT`; the last one is
-// `PIANO_PILOT DONE passed=<n> failed=<m>`. What is measured, and the limits,
+// `FAIL keyboard found · the system refused the virtual keyboard: …-10844…`:
+// the background mode did not arrive in the installed copy. Every line contains
+// `PIANO_PILOT`; the last one is `PIANO_PILOT DONE passed=<n> failed=<m>`.
+// Nothing ends by itself after it: quit `flutter run`, or stop the log by its
+// own process number. What is measured, and the limits,
 // written down before the first run: `tool/piano_pilot/pilot.dart`.
 // ignore_for_file: avoid_print
 import 'dart:async';
