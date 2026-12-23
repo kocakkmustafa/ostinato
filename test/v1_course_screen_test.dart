@@ -446,7 +446,7 @@ void main() {
         tester.widget<Text>(find.byKey(Key('v1-course-chip-$id'))).data!;
     expect(
       chip('gtr-s1-m01-01'),
-      'Reading · no on-screen exercise in this lesson',
+      'On-screen drill',
     );
     expect(chip('gtr-s1-m01-02'), 'Checklist · no camera check in this lesson');
     expect(chip('gtr-s1-m01-04'), 'Tuner');

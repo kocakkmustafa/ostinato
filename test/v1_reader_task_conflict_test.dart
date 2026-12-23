@@ -9,6 +9,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ostinato/app/app_locale.dart';
 import 'package:ostinato/app/curriculum/v1_lesson.dart';
+import 'package:ostinato/app/drill/drill_generator.dart';
 import 'package:ostinato/app/practice/loop/practice_progress_store.dart';
 import 'package:ostinato/app/practice/loop/v1_course_catalog.dart';
 import 'package:ostinato/app/practice/loop/v1_course_copy.dart';
@@ -52,6 +53,10 @@ bool _onlyD(V1CourseLesson l) =>
 bool _closedDrill(V1CourseLesson l) =>
     l.availability == V1LessonAvailability.drillSoon && !l.drillReady;
 
+/// Open without the Rust library, which this test does not load (O2-143).
+bool _dartDrill(V1CourseLesson l) =>
+    l.drillReady && supportsDrill(l.lesson.practice.anyDrill!);
+
 Future<void> _open(WidgetTester tester, V1CourseLesson lesson) async {
   tester.view.physicalSize = const Size(800, 4000);
   tester.view.devicePixelRatio = 1;
@@ -86,34 +91,6 @@ void main() {
   setUpAll(prepareRootTranslations);
   final all = _all();
 
-  testWidgets('closed drill, D-only: no screen-question task, banner shown', (
-    tester,
-  ) async {
-    final lesson = all.firstWhere((l) => l.id == 'gtr-s1-m01-09');
-    expect(_closedDrill(lesson) && _onlyD(lesson), isTrue);
-    await _open(tester, lesson);
-    expect(find.textContaining('Answer 8 questions'), findsNothing);
-    expect(find.text(V1CourseCopy.readerTask.$1), findsNothing);
-    expect(_banner(tester), V1CourseCopy.bannerDrill.$1);
-  });
-
-  testWidgets('open drill, D-only: task text stays', (tester) async {
-    final lesson = all.firstWhere((l) => l.drillReady && _onlyD(l));
-    await _open(tester, lesson);
-    expect(find.text(V1CourseCopy.readerTask.$1), findsOneWidget);
-    expect(find.text(lesson.lesson.practice.task.en), findsOneWidget);
-  });
-
-  testWidgets('measurement beyond D: task text stays', (tester) async {
-    final lesson = all.firstWhere(
-      (l) => !_onlyD(l) && l.lesson.practice.measurement.contains('D'),
-      orElse: () => all.firstWhere((l) => !_onlyD(l)),
-    );
-    await _open(tester, lesson);
-    expect(find.text(V1CourseCopy.readerTask.$1), findsOneWidget);
-    expect(find.text(lesson.lesson.practice.task.en), findsOneWidget);
-  });
-
   // The ids below are the lessons this fix is about; the counts are pinned so
   // that any change to the set (new lesson, drill opened) breaks the test.
   final onlyDClosed = [
@@ -129,13 +106,41 @@ void main() {
         l,
   ];
 
-  test('closed-drill lesson sets are pinned (13 D-only, 13 mixed)', () {
-    expect(onlyDClosed, hasLength(13));
-    expect(mixedClosed, hasLength(13));
+  testWidgets('closed drill, D-only: no screen-question task, banner shown', (
+    tester,
+  ) async {
+    final lesson = onlyDClosed.first;
+    await _open(tester, lesson);
+    expect(find.textContaining('Answer 8 questions'), findsNothing);
+    expect(find.text(V1CourseCopy.readerTask.$1), findsNothing);
+    expect(_banner(tester), V1CourseCopy.bannerDrill.$1);
+  });
+
+  testWidgets('open drill, D-only: task text stays', (tester) async {
+    final lesson = all.firstWhere((l) => _dartDrill(l) && _onlyD(l));
+    await _open(tester, lesson);
+    expect(find.text(V1CourseCopy.readerTask.$1), findsOneWidget);
+    expect(find.text(lesson.lesson.practice.task.en), findsOneWidget);
+  });
+
+  testWidgets('measurement beyond D: task text stays', (tester) async {
+    final lesson = all.firstWhere(
+      (l) => !_onlyD(l) && l.lesson.practice.measurement.contains('D'),
+      orElse: () => all.firstWhere((l) => !_onlyD(l)),
+    );
+    await _open(tester, lesson);
+    expect(find.text(V1CourseCopy.readerTask.$1), findsOneWidget);
+    expect(find.text(lesson.lesson.practice.task.en), findsOneWidget);
+  });
+
+  test('closed-drill lesson sets are pinned (9 D-only, 12 mixed)', () {
+    // O2-143 opened five guitar lessons: 13 - 4 = 9 and 13 - 1 = 12.
+    expect(onlyDClosed, hasLength(9));
+    expect(mixedClosed, hasLength(12));
   });
 
   testWidgets(
-    'all 13 closed-drill D-only lessons: no task, no task self-check',
+    'all 9 closed-drill D-only lessons: no task, no task self-check',
     (tester) async {
       for (final lesson in onlyDClosed) {
         await _open(tester, lesson);
@@ -166,7 +171,7 @@ void main() {
     },
   );
 
-  testWidgets('all 13 closed-drill mixed lessons: playing task kept, '
+  testWidgets('all 12 closed-drill mixed lessons: playing task kept, '
       'screen-question part flagged as unavailable', (tester) async {
     for (final lesson in mixedClosed) {
       await _open(tester, lesson);
@@ -189,7 +194,7 @@ void main() {
   testWidgets('open-drill mixed lesson: no closed-drill note', (tester) async {
     final lesson = all.firstWhere(
       (l) =>
-          l.drillReady &&
+          _dartDrill(l) &&
           !_onlyD(l) &&
           l.lesson.practice.measurement.contains('D'),
     );

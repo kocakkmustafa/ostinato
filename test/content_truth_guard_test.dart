@@ -74,11 +74,11 @@ const Map<String, String> _noPartFlow = {
 /// number of files. A change in content or engine moves this table.
 const Map<String, int> _labelTable = {
   'gtr mic->mic': 111,
-  'gtr mic->screen': 7,
+  // O2-143: Rust asks five more lessons (one played, four screen-only).
+  'gtr mic->screen': 8,
   'gtr mic->held': 18,
-  'gtr mic->self': 110,
-  'gtr screen->screen': 20,
-  'gtr screen->self': 4,
+  'gtr mic->self': 109,
+  'gtr screen->screen': 24,
   'gtr camera->self': 2,
   'gtr self->self': 1,
   'ear mic->mic': 14,

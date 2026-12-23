@@ -5,7 +5,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:ostinato/app/curriculum/v1_lesson.dart';
-import 'package:ostinato/app/drill/drill_generator.dart';
+import 'package:ostinato/app/drill/rust_drills.dart';
 import 'package:ostinato/app/practice/loop/practice_progress_store.dart';
 import 'package:ostinato/app/practice/loop/v1_course_catalog.dart';
 import 'package:ostinato/app/test_flow/test_flow_store.dart';
@@ -173,7 +173,7 @@ List<Json> buildLevelCases() {
                   l.practice.drill,
                   l.practice.alternative?.drill,
                 ])
-                  d != null && supportsDrill(d),
+                  d != null && canRunDrill(d),
               ],
         },
       });

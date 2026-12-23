@@ -132,17 +132,19 @@ class ChordDiagramPainter extends CustomPainter {
         ..strokeWidth = 5,
     );
     final dot = Paint()..color = palette.primary;
+    final open = Paint()
+      ..color = markStyle.color ?? palette.ink
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.6;
     for (var i = 0; i < frets.length; i++) {
       final x = left + i * stringGap;
       canvas.drawLine(Offset(x, top), Offset(x, bottom), line);
       final fret = int.tryParse(frets[i]);
-      if (fret == null || fret == 0) {
-        _paintText(
-          canvas,
-          fret == null ? '×' : '○',
-          markStyle,
-          Offset(x, top / 2),
-        );
+      if (fret == null) {
+        _paintText(canvas, '×', markStyle, Offset(x, top / 2));
+      } else if (fret == 0) {
+        // Drawn: the app's fonts have no circle sign.
+        canvas.drawCircle(Offset(x, top / 2), 4.5, open);
       } else {
         canvas.drawCircle(
           Offset(x, top + (fret - 0.5) * fretGap),
@@ -294,7 +296,7 @@ const Map<String, GuitarSpot> guitarSpots = {
   'fret_wire': (button: 0.46, above: true, end: Offset(0.46, 0.43)),
   'body': (button: 0.72, above: true, end: Offset(0.72, 0.18)),
   'headstock': (button: 0.12, above: false, end: Offset(0.12, 0.54)),
-  'neck': (button: 0.38, above: false, end: Offset(0.36, 0.55)),
+  'neck': (button: 0.38, above: false, end: Offset(0.383, 0.55)),
   'bridge': (button: 0.86, above: false, end: Offset(0.86, 0.58)),
 };
 
@@ -313,7 +315,8 @@ class GuitarPainter extends CustomPainter {
   /// Each spot with the x of its button's centre.
   final List<(GuitarSpot, double)> spots;
 
-  /// The fret wires, as shares of the width; 0.46 carries the point.
+  /// The fret wires, as shares of the width; 0.46 carries the point
+  /// and the neck's point lies between two of them.
   static const _wires = [0.24, 0.30, 0.355, 0.41, 0.46, 0.505];
 
   @override
