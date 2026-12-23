@@ -165,7 +165,7 @@ List<String> removalReceiptLines(BuildContext context, RemovalReceipt receipt) {
       uiText(context, copy, values: value == null ? const {} : {'v0': value});
   return [
     if (receipt.finished)
-      line(AccountRemovalCopy.date, '${format.formatMediumDate(at)} $time'),
+      line(AccountRemovalCopy.date, '${format.formatShortDate(at)} $time'),
     if (number != null) line(AccountRemovalCopy.number, number),
     if (!receipt.finished) line(AccountRemovalCopy.unfinished),
     if (deleted) ...[

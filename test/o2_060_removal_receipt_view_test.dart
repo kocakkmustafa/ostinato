@@ -1,5 +1,6 @@
 // O2-060: what the person sees: the question at a sign-out, the receipt after a
 // removal, and the words for a password the server did not change.
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
@@ -56,7 +57,10 @@ Future<void> _gesture(WidgetTester t) async {
 }
 
 RemovalReceipts _receipts(WidgetTester t) {
-  final receipts = RemovalReceipts(now: () => DateTime(2026, 12, 23, 14, 5));
+  final receipts = RemovalReceipts(
+    // The clock may give UTC; the receipt shows the day and time of the phone.
+    now: () => DateTime(2026, 12, 23, 14, 5).toUtc(),
+  );
   addTearDown(receipts.dispose);
   return receipts;
 }
@@ -129,7 +133,9 @@ void main() {
       await t.pumpAndSettle();
       expect(_copy(AccountRemovalCopy.deletedTitle), findsOneWidget);
       expect(
-        find.textContaining('Removed from this phone: Dec 23'),
+        find.textContaining(
+          RegExp(r'^Removed from this phone: Dec 23, 2026 2:05\sPM$'),
+        ),
         findsOneWidget,
       );
       expect(
@@ -529,10 +535,9 @@ void main() {
       );
       addTearDown(() async {
         connection.disposeBinding!();
-        await t.binding.runAsync(() async {
-          await client.dispose();
-          await root.delete(recursive: true);
-        });
+        // Its streams belong to the fake clock of the test: not awaited.
+        unawaited(client.dispose());
+        root.deleteSync(recursive: true);
       });
       await t.pumpWidget(
         MaterialApp(
