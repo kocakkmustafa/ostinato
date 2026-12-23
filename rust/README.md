@@ -3,7 +3,8 @@
 Uygulamanın saf hesap çekirdeği. Bugün uygulamada çalışan tek çağrı kulak tekrar
 zamanlayıcısıdır (`srs_schedule`). İlerleme birleştirmesi (`merge_progress`,
 `delete_progress`, `restart_progress`) Dart'a açıktır, ama uygulama onu henüz çağırmaz
-(O2-088). Plan: vault'ta `🦀 Rust Planı — Ostinato` (§3 köprü, §4 derleme/CI, §7 sıra).
+(O2-088). Pratik nota yargısı (`judge_practice_note`) da açıktır; onu yalnız ölçüm kipi
+çağırır, uygulamada karar Dart yargısınındır (O2-145, `tool/judge_compare/README.md`). Plan: vault'ta `🦀 Rust Planı — Ostinato` (§3 köprü, §4 derleme/CI, §7 sıra).
 
 ## Yapı
 | Yol | Ne |

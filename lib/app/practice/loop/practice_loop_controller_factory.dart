@@ -7,6 +7,7 @@ import '../own_recording/own_recording.dart';
 import '../own_recording/own_recording_preference.dart';
 import '../practice_audio_input.dart';
 import '../setup/setup_profile_store.dart';
+import 'judge_compare.dart';
 import 'practice_outcome.dart';
 import 'practice_score.dart';
 import 'practice_session_controller.dart';
@@ -49,6 +50,8 @@ createLivePracticeController({
       criteria: criteria,
       setup: setup,
       ownRecorder: recorder,
+      // Null, except in a measuring build (O2-145).
+      analyzer: liveJudgeAnalyzer(),
     ),
     audio: audio,
     recorder: recorder,
