@@ -189,6 +189,11 @@ final class SetupAudioController extends ChangeNotifier {
         _fail(reason);
       case AudioStopped():
         _fail('stopped');
+      case AudioCalibrating()
+          when _task == _Task.room && isCaptureClockJump(s):
+        // The room check only reads levels. (The delay measurement looks at
+        // the clock itself, chunk by chunk.)
+        break;
       case AudioCalibrating(:final route):
         if (_anchorUs != null || phase == SetupAudioPhase.roomPlay) {
           _fail('input_changed');

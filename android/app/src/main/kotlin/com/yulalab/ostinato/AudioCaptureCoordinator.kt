@@ -44,6 +44,8 @@ internal class AudioCaptureCoordinator(
      * waiting. When none is waiting, the reader is not behind. */
     fun read(buffer: ShortArray, emptied: (Int) -> Unit): Int =
       read(buffer).also { if (it > 0) emptied(it) }
+    /** What the recorder itself says: which sample was recorded when. Null when it does not know. */
+    fun position(): RecorderPosition? = null
     fun stop()
     fun release()
     fun route(): String
@@ -269,7 +271,9 @@ internal class AudioCaptureCoordinator(
     val clock = CaptureClock(port.sampleRate, settleMs, port.bufferFrames)
     try {
       while (isLive(attempt)) {
+        val position = try { port.position() } catch (_: RuntimeException) { null }
         val called = nowNs() / 1000
+        clock.recorderAt(position, called)
         val count = port.read(pcm) { readSoFar -> clock.emptyAt(readSoFar, nowNs() / 1000) }
         if (count < 0) throw IllegalStateException("capture_read_failed")
         if (count == 0) continue

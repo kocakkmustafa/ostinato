@@ -178,6 +178,7 @@ enum NextStep {
 final class PracticeRunSummary {
   PracticeRunSummary._({
     required this.outcomes,
+    required this.notJudged,
     required this.correct,
     required this.different,
     required this.unheard,
@@ -193,6 +194,11 @@ final class PracticeRunSummary {
   });
 
   final List<NoteOutcome> outcomes;
+
+  /// Notes that were not judged because sound may be missing there (the
+  /// capture clock jumped). Not right, not wrong, not "could not hear", and in
+  /// no count or share below.
+  final int notJudged;
   final int correct, different, unheard;
   final int bpm, openBpm, targetBpm;
   final PassGate gate;
@@ -240,6 +246,7 @@ final class PracticeRunSummary {
     required bool waitUsed,
     PassCriteria criteria = const PassCriteria(minAccuracy: .8),
     bool timingCalibrated = false,
+    List<int> notJudged = const [],
   }) {
     var c = 0, d = 0, u = 0;
     for (final o in outcomes) {
@@ -259,7 +266,14 @@ final class PracticeRunSummary {
     final gateBpm = criteria.tempoGate == TempoGate.targetOnly
         ? targetBpm
         : math.min(openBpm, targetBpm);
-    final heard = total == 0 ? 0.0 : (c + d) / total;
+    // A run says nothing either when more of it was not judged than may go
+    // unheard (contract §5 rule 1); a few such notes change no share.
+    final judged = total == 0 ? 0.0 : total / (total + notJudged.length);
+    final heard = total == 0
+        ? 0.0
+        : judged < criteria.minHeard - 1e-9
+        ? math.min(judged, (c + d) / total)
+        : (c + d) / total;
     final checks = <GateCheck>[
       GateCheck(
         criteria.rhythm ? GateCheckKind.onTime : GateCheckKind.accuracy,
@@ -290,7 +304,11 @@ final class PracticeRunSummary {
     // A full single run must cover every note once.
     final allCovered =
         completed &&
-        score.events.every((e) => outcomes.any((o) => o.eventIndex == e.index));
+        score.events.every(
+          (e) =>
+              notJudged.contains(e.index) ||
+              outcomes.any((o) => o.eventIndex == e.index),
+        );
     final ineligible = <GateIneligible>[
       if (!allCovered) GateIneligible.stoppedEarly,
       if (loopUsed) GateIneligible.loopUsed,
@@ -336,6 +354,7 @@ final class PracticeRunSummary {
     }
     return PracticeRunSummary._(
       outcomes: List.unmodifiable(outcomes),
+      notJudged: notJudged.length,
       correct: c,
       different: d,
       unheard: u,

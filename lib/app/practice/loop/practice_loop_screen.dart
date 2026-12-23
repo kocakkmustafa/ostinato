@@ -509,7 +509,7 @@ class _PracticeLoopScreenState extends State<PracticeLoopScreen>
     }
     _failureSeen = failed;
     // The card keeps the hint it opened with until it closes (no flipping).
-    if (!(_c.hearing.setupCardDue && _c.running)) _cardHint = null;
+    if (!(_c.setupCardDue && _c.running)) _cardHint = null;
     final scroll = LayoutBuilder(
       builder: (context, box) => SingleChildScrollView(
         // Stage only: the normal screen keeps the default (primary) controller.
@@ -547,7 +547,7 @@ class _PracticeLoopScreenState extends State<PracticeLoopScreen>
                   stageMode: widget.stageMode,
                   onLadderEnabled: (v) => setState(() => _ladder.enabled = v),
                 ),
-              if (_c.hearing.setupCardDue && _c.running) _setupCard(),
+              if (_c.setupCardDue && _c.running) _setupCard(),
               PracticeStripArea.forScreen(
                 c: _c,
                 score: _score,

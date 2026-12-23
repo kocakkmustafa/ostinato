@@ -116,6 +116,16 @@ final class AudioLifecycleObserver extends WidgetsBindingObserver {
   }
 }
 
+/// Marks the [AudioCalibrating] reports that come from the clock alone.
+final Expando<bool> _clockJumps = Expando('capture clock jump');
+
+/// True when [state] says that only the capture clock moved in one step: same
+/// device, same sample rate. Sound may be missing at that place, but the
+/// microphone goes on. (Not a field of the state: it belongs to the analysis
+/// package, whose measured identity must not change for this.)
+bool isCaptureClockJump(AudioSurfaceState state) =>
+    state is AudioCalibrating && (_clockJumps[state] ?? false);
+
 /// RAM-only native source. Fake-channel tests prove cancellation/cleanup;
 /// physical microphone/route behavior remains a separate acceptance gate.
 final class AudioInputController implements AudioSource {
@@ -137,6 +147,7 @@ final class AudioInputController implements AudioSource {
   final AudioCaptureChannel _channel;
   final AudioRingBuffer _ring;
   final _continuity = AudioContinuity();
+  int? _chunkRate; // of the last chunk
   final Duration _nativeCallTimeout;
   // Wall-clock transport budget after native start / the last valid PCM.
   // This is independent of room calibration, pitch detection and loudness:
@@ -665,8 +676,11 @@ final class AudioInputController implements AudioSource {
         _resetPcmDeliveryDeadline(_epoch);
         if (continuity == AudioContinuityResult.recalibrate) {
           _ring.clear();
-          _emit(AudioCalibrating(_route));
+          final report = AudioCalibrating(_route);
+          _clockJumps[report] = sampleRate == _chunkRate;
+          _emit(report);
         }
+        _chunkRate = sampleRate;
         _ring.push(samples);
         _chunks.add(
           AudioChunk(

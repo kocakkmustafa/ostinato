@@ -9,6 +9,7 @@ import android.media.AudioFormat
 import android.media.AudioManager
 import android.media.AudioRecord
 import android.media.AudioRecordingConfiguration
+import android.media.AudioTimestamp
 import android.media.MediaRecorder
 import android.os.Build
 import android.os.Handler
@@ -177,6 +178,14 @@ internal class AndroidRecorderPort(
     if (stopping) return waiting
     val rest = record.read(buffer, waiting, buffer.size - waiting, AudioRecord.READ_BLOCKING)
     return if (rest < 0) rest else waiting + rest
+  }
+  private val stamp = AudioTimestamp()
+  override fun position(): RecorderPosition? {
+    if (Build.VERSION.SDK_INT < 24) return null
+    // TIMEBASE_MONOTONIC is the clock of System.nanoTime.
+    val answer = record.getTimestamp(stamp, AudioTimestamp.TIMEBASE_MONOTONIC)
+    if (answer != AudioRecord.SUCCESS) return null
+    return RecorderPosition(stamp.framePosition, stamp.nanoTime / 1000)
   }
   override fun stop() {
     stopping = true

@@ -70,6 +70,8 @@ class PracticeDuplexCaptureTest {
       if (count > 0 && empties) emptied(count)
       return count
     }
+    var says: () -> RecorderPosition? = { null }
+    override fun position() = says()
     override fun stop() { stops++ }
     override fun release() { releases++ }
     override fun route() = "android:TYPE_BUILTIN_MIC"
@@ -170,7 +172,8 @@ class PracticeDuplexCaptureTest {
 
   /** Starts of the buffers that reach Dart when read i returns [late] of i µs too late. */
   private fun deliveredStarts(
-    reads: Int, settleMs: Int, empties: (Int) -> Boolean = { true }, late: (Int) -> Long,
+    reads: Int, settleMs: Int, empties: (Int) -> Boolean = { true },
+    says: (Int, Long) -> RecorderPosition? = { _, _ -> null }, late: (Int) -> Long,
   ): List<Long> {
     val dispatch = Dispatch(); val port = Port(); val output = Output()
     var nowNs = 0L; var done = 0
@@ -178,6 +181,7 @@ class PracticeDuplexCaptureTest {
       port.empties = empties(done)
       nowNs = ((done + 1L) * 4096 * 1_000_000 / 48000 + late(done)) * 1000 + 1_000_000_000; done++
     }
+    port.says = { says(done, nowNs / 1000) }
     repeat(reads) { port.reads.addLast(4096) }
     val coordinator = AudioCaptureCoordinator(Factory(port), dispatch, settleMs = settleMs,
       nowNs = { nowNs }).also { it.foreground(owner, true) }
@@ -194,6 +198,25 @@ class PracticeDuplexCaptureTest {
       val steps = starts.zipWithNext { a, b -> b - a - 4096L * 1_000_000 / 48000 }
       assertEquals("$lost $steps", if (lost) 1 else 0, steps.count { it > 20_000 })
     }
+  }
+
+  /** The same reads twice: only the recorder's own count tells late reads from lost sound. */
+  @Test fun theRecordersOwnCountDecidesWhetherSoundWasLost() {
+    for (lostUs in listOf(0L, 200_000L)) {
+      val starts = deliveredStarts(60, settleMs = 0, says = { read, nowUs ->
+        val origin = 1_000_000 + if (read > 8) lostUs else 0L
+        if (nowUs <= origin) null else RecorderPosition((nowUs - origin) * 48000 / 1_000_000, nowUs)
+      }) { if (it >= 8) 200_000 else 0 }
+      val holes = starts.zipWithNext { a, b -> b - a - 4096L * 1_000_000 / 48000 }
+        .filter { kotlin.math.abs(it) > 20_000 }
+      assertEquals("$lostUs $holes", if (lostUs > 0) 1 else 0, holes.size)
+      if (lostUs > 0) assertEquals(200_000.0, holes.single().toDouble(), 2_000.0)
+    }
+  }
+
+  @Test fun aRecorderThatFailsToAnswerDoesNotEndTheCapture() {
+    val starts = deliveredStarts(30, settleMs = 0, says = { _, _ -> throw IllegalStateException() }) { 0 }
+    assertEquals(30, starts.size)
   }
 
   @Test fun lateReadsReachDartAsOneUnbrokenRecording() {
