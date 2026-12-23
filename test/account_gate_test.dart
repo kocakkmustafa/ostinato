@@ -74,6 +74,43 @@ void main() {
     await dropStage(tester);
   });
 
+  testWidgets('the shell asks an account without a stated age, once', (
+    tester,
+  ) async {
+    final userId = ValueNotifier<String?>(first);
+    addTearDown(userId.dispose);
+    await tester.pumpWidget(
+      OstinatoApp(
+        store: InMemoryOnboardingStore(complete: true),
+        accountConnection: AccountConnection(
+          userId: userId,
+          pageBuilder: (_) => const Scaffold(body: Text('ACCOUNT_PAGE_TEST')),
+          ageQuestion: AgeQuestion(
+            missing: () async => userId.value == first,
+            pageBuilder: (_) => const Scaffold(body: Text('AGE_QUESTION')),
+          ),
+        ),
+      ),
+    );
+    await tester.runAsync(() async {
+      await Future<void>.delayed(const Duration(milliseconds: 30));
+    });
+    await settleStageRoot(tester);
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(find.text('AGE_QUESTION'), findsOneWidget);
+    tester.state<NavigatorState>(find.byType(Navigator)).pop();
+    await settleStageRoot(tester);
+    expect(find.byType(StageHomeScreen), findsOneWidget);
+
+    // Another account that has stated its age, then a signed-out shell.
+    userId.value = second;
+    await settleStageRoot(tester);
+    expect(find.text('AGE_QUESTION'), findsNothing);
+    userId.value = null;
+    await settleStageRoot(tester);
+    expect(find.text('AGE_QUESTION'), findsNothing);
+  });
+
   Future<void> tapSetupCheck(
     WidgetTester tester,
     AccountConnection? connection,

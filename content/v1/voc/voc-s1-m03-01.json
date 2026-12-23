@@ -26,8 +26,8 @@
       "tr": "Her basamakta gürlüğü aynı tut. Çıktıkça sesini yükseltme."
     },
     {
-      "en": "The microphone now checks each step against the reference. If the top step strains, stop at 3 and keep the smaller stair.",
-      "tr": "Mikrofon artık her basamağı referansla karşılaştırır. Üst basamak zorlarsa 3'te dur ve küçük merdiveni koru."
+      "en": "The microphone now checks each step against the reference. If a note is not easy, leave it out. If your throat feels tight, stop and rest your voice for 30 minutes.",
+      "tr": "Mikrofon artık her basamağı referansla karşılaştırır. Bir nota kolay gelmiyorsa onu atla. Boğazın sıkışırsa dur ve sesini 30 dakika dinlendir."
     }
   ],
   "referenceAudio": {

@@ -480,8 +480,14 @@ void main() {
     // O2-060 adds 25 (AccountRemovalCopy: sign-out question, removal receipt, recent sign-in): 11877 + 25 = 11902.
     // O2-059 adds 3 (MembershipCopy: approval pending, purchase over, purchase waits for the age): 11902 + 3 = 11905.
     // O2-162 adds 30 (MidiKeyboardCopy: the music keyboard page): 11905 + 30 = 11935.
-    // O2-065: one text for the missing microphone permission replaces two, one pair of the first three minutes replaced: 11935 + 2 - 3 = 11934.
-    expect(appMessageIds, hasLength(11934));
+    // O2-155 part 1: new wording in five voice lessons: 11935 + 21 - 17,
+    // and 9 - 8 after its review = 11940;
+    // O2-155 part 2 adds the 72 texts of the voice screen: 11940 + 72 = 12012;
+    // its lesson texts, new less unused: 12012 + 2 = 12014;
+    // after its reviews: 28 - 26 lesson texts and two screen texts = 12018.
+    // The top tempo named in seven lessons splits one shared text: + 1 = 12019.
+    // O2-065: one text for the missing microphone permission replaces two, one pair of the first three minutes replaced: 12019 + 2 - 3 = 12018.
+    expect(appMessageIds, hasLength(12018));
     final ids = appMessageIds.values.toSet();
     for (final locale in ostinatoSupportedLocales) {
       final tag = canonicalLanguageTag(locale);

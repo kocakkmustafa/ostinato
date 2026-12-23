@@ -18,16 +18,16 @@
       "tr": "A dersinde yaptığın gibi haritala: cümleler, tekrarlar, nefes işaretleri ve en yüksek ve en pes noktalar."
     },
     {
-      "en": "The screen shows soft and strong marks from the Ostinato edition. Strong means your comfortable strong voice, never shouting; soft means a smaller sound with the same breath flow.",
-      "tr": "Ekran Ostinato baskısından yumuşak ve güçlü işaretleri gösterir. Güçlü, rahat güçlü sesin demektir, asla bağırma değil; yumuşak, aynı nefes akışıyla daha küçük bir sestir."
+      "en": "The screen shows soft and strong marks from the Ostinato edition. Strong here means the voice you use to talk to someone across a quiet room, never a shout. Soft means a smaller sound with the same breath flow.",
+      "tr": "Ekran Ostinato baskısından yumuşak ve güçlü işaretleri gösterir. Burada güçlü, sessiz bir odanın öbür ucundaki biriyle konuşurken kullandığın ses demektir, asla bağırma değil. Yumuşak, aynı nefes akışıyla daha küçük bir ses demektir."
     },
     {
       "en": "Keep the pitch steady when the volume changes. A note sung softer should not sink, and a note sung stronger should not rise.",
       "tr": "Ses düzeyi değişirken perdeyi kararlı tut. Daha yumuşak söylenen nota düşmemeli, daha güçlü söylenen nota yükselmemeli."
     },
     {
-      "en": "Sing on 'ah', or on 'oo' if 'ah' feels spread. If the top notes are not comfortable, sing them an octave lower.",
-      "tr": "'a' ile söyle; 'a' dağınık geliyorsa 'u' ile. Üst notalar rahat değilse onları bir oktav aşağıda söyle."
+      "en": "Sing on 'ah', or on 'oo' if 'ah' feels spread. If a phrase goes too high, leave it out or sing the whole phrase an octave lower.",
+      "tr": "'a' ile söyle; 'a' dağınık geliyorsa 'u' ile. Bir cümle fazla tizleşiyorsa onu atla ya da cümlenin tamamını bir oktav pes söyle."
     }
   ],
   "referenceAudio": {
@@ -49,8 +49,8 @@
       "A5"
     ],
     "task": {
-      "en": "Read the first 16 bars of Concone's Lesson No. 6 on screen: 3/4, A minor, long held notes. Listen to one bar of the accompaniment, then sing them on 'ah', phrase by phrase first, then all 16 bars at ♩=72. Breathe only at the marks. Start at ♩=50 if you like; the lesson counts at ♩=72. Sing in your own octave. Use headphones so the accompaniment stays out of the microphone.",
-      "tr": "Ekranda Concone'nin 6 numaralı dersinin ilk 16 ölçüsünü oku: 3/4, la minör, uzun tutulan notalar. Eşlikten bir ölçü dinle, sonra onları 'a' ile, önce cümle cümle, sonra 16 ölçünün tamamını ♩=72'de söyle. Yalnız işaretlerde nefes al. İstersen ♩=50'de başla; ders ♩=72'de sayılır. Kendi oktavında söyle. Eşlik mikrofona girmesin diye kulaklık kullan."
+      "en": "Read the first 16 bars of Concone's Lesson No. 6 on screen: 3/4, A minor, long held notes. Listen to one bar of the accompaniment, then sing them on 'ah', phrase by phrase first, then all 16 bars at ♩=72. Breathe at the marks, and anywhere else you need to. Start at ♩=50 if you like; the lesson counts at ♩=72. Sing in your own octave. Use headphones so the accompaniment stays out of the microphone.",
+      "tr": "Ekranda Concone'nin 6 numaralı dersinin ilk 16 ölçüsünü oku: 3/4, la minör, uzun tutulan notalar. Eşlikten bir ölçü dinle, sonra onları 'a' ile, önce cümle cümle, sonra 16 ölçünün tamamını ♩=72'de söyle. İşaretli yerlerde ve ihtiyaç duyduğun her yerde nefes al. İstersen ♩=50'de başla; ders ♩=72'de sayılır. Kendi oktavında söyle. Eşlik mikrofona girmesin diye kulaklık kullan."
     },
     "tempo": {
       "open": 72,

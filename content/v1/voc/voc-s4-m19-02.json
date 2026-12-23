@@ -18,16 +18,16 @@
       "tr": "Cümleler uzun ve yavaştır; çoğu tutulan bir notayla biter. Her ölçü 3 vuruşludur: dörtlükleri say."
     },
     {
-      "en": "Breathe only at the ends of phrases. Take an easy breath and let it last the phrase; you don't need a big one.",
-      "tr": "Yalnız cümle sonlarında nefes al. Rahat bir nefes al ve cümle boyunca yetmesine izin ver; büyük bir nefese gerek yok."
+      "en": "Breathe at the ends of phrases, and anywhere else you need to. Take an easy breath and let it last the phrase; you don't need a big one.",
+      "tr": "Cümle sonlarında ve ihtiyaç duyduğun her yerde nefes al. Rahat bir nefes al ve cümle boyunca yetmesine izin ver; büyük bir nefese gerek yok."
     },
     {
       "en": "Keep the held notes steady and soft to their end. Let the sound stop gently instead of pushing out the last of your air.",
       "tr": "Tutulan notaları sonuna kadar kararlı ve yumuşak tut. Son havanı dışarı itmek yerine sesin yumuşakça bitmesine izin ver."
     },
     {
-      "en": "The tune covers a wide span. The app places it in your comfortable range. If the top notes are not comfortable, sing them an octave lower.",
-      "tr": "Ezgi geniş bir alan tutar. Uygulama onu rahat menziline yerleştirir. Üst notalar rahat değilse onları bir oktav aşağıda söyle."
+      "en": "The tune covers a wide span. The app places it in your comfortable range. If a phrase goes too high, leave it out or sing the whole phrase an octave lower.",
+      "tr": "Ezgi geniş bir alan tutar. Uygulama onu rahat menziline yerleştirir. Bir cümle fazla tizleşiyorsa onu atla ya da cümlenin tamamını bir oktav pes söyle."
     }
   ],
   "referenceAudio": {
@@ -71,8 +71,8 @@
   "prerequisites": [],
   "selfCheck": [
     {
-      "en": "I breathed only at the breath marks.",
-      "tr": "Yalnız nefes işaretlerinde nefes aldım."
+      "en": "I breathed at the marks and wherever else I needed to.",
+      "tr": "İşaretlerde ve ihtiyaç duyduğum her yerde nefes aldım."
     },
     {
       "en": "The held notes stayed steady to their end.",

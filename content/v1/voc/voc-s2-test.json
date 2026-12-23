@@ -15,8 +15,8 @@
       "tr": "1. bölüm, arpej: ♩=80'de 1-3-5-8-5-3-1; tepe rahat değilse 1-3-5-3-1. 2. bölüm, aralıklar: büyük ikili, büyük üçlü, tam dörtlü, tam beşli ve küçük üçlüyü karıştıran 8 görev."
     },
     {
-      "en": "Part 3, rhythm and dynamics: a new original eight-bar line with p and f marks at ♩=76. Your f is your comfortable strong voice, never a shout.",
-      "tr": "3. bölüm, ritim ve dinamik: ♩=76'da p ve f işaretli, yeni bir özgün sekiz ölçülük dizi. Senin f'in rahat güçlü sesindir, asla bağırma değildir."
+      "en": "Part 3, rhythm and dynamics: a new original eight-bar line with p and f marks at ♩=76. Strong here means the voice you use to talk to someone across a quiet room, never a shout.",
+      "tr": "3. bölüm, ritim ve dinamik: ♩=76'da p ve f işaretli, yeni bir özgün sekiz ölçülük dizi. Burada güçlü, sessiz bir odanın öbür ucundaki biriyle konuşurken kullandığın ses demektir, asla bağırma değil."
     },
     {
       "en": "Part 4, echo: sing back 3 two-bar melodies with their rhythm. Part 5, piece: a tune from the Level 2 public-domain list, such as Au clair de la lune, the Ode to Joy theme or Hänschen klein.",
@@ -48,8 +48,8 @@
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "Each part passes on its own. Arpeggio and piece: Level 2 pitch and timing accuracy. Intervals: at least 6 of 8 within 40 cents. Rhythm and dynamics: Level 2 pitch and timing accuracy, with f at least 5 dB above p. Echo: at least 2 of 3 melodies at Level 2 accuracy.",
-        "tr": "Her bölüm kendi başına geçer. Arpej ve parça: Seviye 2 perde ve zamanlama ölçütü. Aralıklar: 8 görevin en az 6'sı 40 cent içinde. Ritim ve dinamik: Seviye 2 perde ve zamanlama ölçütü; f, p'den en az 5 dB yüksek. Yankı: 3 ezginin en az 2'si Seviye 2 ölçütünde."
+        "en": "Each part passes on its own. Arpeggio and piece: Level 2 pitch and timing accuracy. Intervals: at least 6 of 8 within 40 cents. Rhythm and dynamics: Level 2 pitch and timing accuracy, with f at least 5 dB above p. Echo: at least 2 of 3 melodies at Level 2 accuracy. The difference in loudness is only a hint and never fails the task.",
+        "tr": "Her bölüm kendi başına geçer. Arpej ve parça: Seviye 2 perde ve zamanlama ölçütü. Aralıklar: 8 görevin en az 6'sı 40 cent içinde. Ritim ve dinamik: Seviye 2 perde ve zamanlama ölçütü; f, p'den en az 5 dB yüksek. Yankı: 3 ezginin en az 2'si Seviye 2 ölçütünde. Ses yüksekliği farkı yalnızca ipucudur ve görevi asla bozmaz."
       }
     }
   },
@@ -61,8 +61,8 @@
     {
       "error": { "en": "Different note, a little low.", "tr": "Farklı nota, biraz alçak." },
       "fix": {
-        "en": "Replay the note, hum it softly first, then sing it with a little more energy.",
-        "tr": "Notayı yeniden dinle, önce hafifçe mırıldan, sonra biraz daha canlı söyle."
+        "en": "Replay the note, hum it softly first, then sing it again calmly.",
+        "tr": "Notayı yeniden dinle, önce yumuşakça mırıldan, sonra sakince yeniden söyle."
       }
     },
     {

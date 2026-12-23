@@ -24,6 +24,7 @@ import 'package:ostinato/main.dart';
 import 'package:ostinato_posture/ostinato_posture.dart' show SurfaceState;
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import 'support/voice_screen_rig.dart';
 import 'support/slow_disk.dart' as slow;
 import 'support/stage_root.dart';
 import 'support/ux_05f_rig.dart';
@@ -794,6 +795,26 @@ void main() {
       await t.pump(const Duration(milliseconds: 400));
     }
 
+    // (B3c) O2-155: the voice screen. The voice course is closed
+    // (`ostinatoOpenInstruments`), so the reader is built with a real lesson
+    // and the screen is reached by a REAL tap on its button.
+    await hostApp(
+      t,
+      V1LessonReaderScreen(
+        lesson: V1CourseCatalog([
+          voiceLesson('voc-s1-m04-01'),
+        ], course: 'voc').lessons.single,
+        checks: _NoChecks(),
+      ),
+    );
+    await waitFor(t, find.byKey(const Key('v1-reader-banner')));
+    if (await reveal(t, find.byKey(const Key('v1-reader-voice'))) &&
+        await tapIfPossible(t, find.byKey(const Key('v1-reader-voice')))) {
+      await waitFor(t, find.byKey(const Key('voice-without')));
+      noteHost(t, '24 reader → voice screen', 'VoiceTaskScreen');
+      requireSubstance(t, 'VoiceTask', 'Go on without singing');
+    }
+
     // (B4) Pratik sonucu — gerçek bir koşu gerekir: "Başla" → ses.
     // Mikrofonun yerine depodaki SAHTE yakalama kanalı konur (`Rig05f`);
     // sessiz bir koşu sonuna dek yürür ve ürünün KENDİ koşu-sonu yönlendirmesi
@@ -1024,6 +1045,8 @@ void main() {
       'MirrorHoldScreen', 'PracticeResultScreen', 'OstinatoMembershipPage',
       // ⬆ TABAN YÜKSELTİLDİ (YENİ-21): Ayarlar → Mikrofon sağlığı, dokunarak.
       'MicrophoneHealthScreen',
+      // O2-155: the voice screen, from the lesson page.
+      'VoiceTaskScreen',
     };
     expect(
       handWritten.difference(candidates),

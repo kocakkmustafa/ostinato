@@ -535,8 +535,8 @@ packages:
     dependency: "direct main"
     description:
       path: "packages/motion_account"
-      ref: a82ccbf27953afe641f048849478e114e8169985
-      resolved-ref: a82ccbf27953afe641f048849478e114e8169985
+      ref: "81ce82bf97b360f116bcb849da814e15e8a47576"
+      resolved-ref: "81ce82bf97b360f116bcb849da814e15e8a47576"
       url: "https://github.com/kocakkmustafa/motion-core.git"
     source: git
     version: "0.9.0"
@@ -544,8 +544,8 @@ packages:
     dependency: "direct main"
     description:
       path: "packages/motion_camera"
-      ref: a82ccbf27953afe641f048849478e114e8169985
-      resolved-ref: a82ccbf27953afe641f048849478e114e8169985
+      ref: "81ce82bf97b360f116bcb849da814e15e8a47576"
+      resolved-ref: "81ce82bf97b360f116bcb849da814e15e8a47576"
       url: "https://github.com/kocakkmustafa/motion-core.git"
     source: git
     version: "0.4.0"
@@ -553,8 +553,8 @@ packages:
     dependency: "direct main"
     description:
       path: "packages/motion_content"
-      ref: a82ccbf27953afe641f048849478e114e8169985
-      resolved-ref: a82ccbf27953afe641f048849478e114e8169985
+      ref: "81ce82bf97b360f116bcb849da814e15e8a47576"
+      resolved-ref: "81ce82bf97b360f116bcb849da814e15e8a47576"
       url: "https://github.com/kocakkmustafa/motion-core.git"
     source: git
     version: "0.1.0"
@@ -562,8 +562,8 @@ packages:
     dependency: "direct main"
     description:
       path: "packages/motion_core"
-      ref: a82ccbf27953afe641f048849478e114e8169985
-      resolved-ref: a82ccbf27953afe641f048849478e114e8169985
+      ref: "81ce82bf97b360f116bcb849da814e15e8a47576"
+      resolved-ref: "81ce82bf97b360f116bcb849da814e15e8a47576"
       url: "https://github.com/kocakkmustafa/motion-core.git"
     source: git
     version: "0.13.0"
@@ -571,8 +571,8 @@ packages:
     dependency: "direct main"
     description:
       path: "packages/motion_entitlements"
-      ref: a82ccbf27953afe641f048849478e114e8169985
-      resolved-ref: a82ccbf27953afe641f048849478e114e8169985
+      ref: "81ce82bf97b360f116bcb849da814e15e8a47576"
+      resolved-ref: "81ce82bf97b360f116bcb849da814e15e8a47576"
       url: "https://github.com/kocakkmustafa/motion-core.git"
     source: git
     version: "0.4.0"
@@ -580,8 +580,8 @@ packages:
     dependency: transitive
     description:
       path: "packages/motion_platform_signals"
-      ref: a82ccbf27953afe641f048849478e114e8169985
-      resolved-ref: a82ccbf27953afe641f048849478e114e8169985
+      ref: "81ce82bf97b360f116bcb849da814e15e8a47576"
+      resolved-ref: "81ce82bf97b360f116bcb849da814e15e8a47576"
       url: "https://github.com/kocakkmustafa/motion-core.git"
     source: git
     version: "0.3.0"

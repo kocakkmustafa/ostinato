@@ -45,8 +45,8 @@
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "Each accented note is at least 3 dB louder than the notes around it. Loudness is compared within your own line only.",
-        "tr": "Her vurgulu nota çevresindeki notalardan en az 3 dB daha gür. Gürlük yalnız kendi dizin içinde karşılaştırılır."
+        "en": "Each accented note is at least 3 dB louder than the notes around it. Loudness is compared within your own line only. The difference in loudness is only a hint and never fails the task.",
+        "tr": "Her vurgulu nota çevresindeki notalardan en az 3 dB daha gür. Gürlük yalnız kendi dizin içinde karşılaştırılır. Ses yüksekliği farkı yalnızca ipucudur ve görevi asla bozmaz."
       }
     }
   },
