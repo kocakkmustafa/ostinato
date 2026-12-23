@@ -7,6 +7,7 @@ import 'package:motion_account/motion_account.dart'
     show MotionAccountLocalizations, MotionAccountString;
 
 import '../account_connection.dart';
+import '../age_question_host.dart';
 import '../app_theme.dart';
 import '../content.dart' show Discipline;
 import '../course_access.dart';
@@ -308,6 +309,9 @@ class _StageHomeScreenState extends State<StageHomeScreen>
   /// lesson change) until it ends or is cancelled.
   bool _previewLock = false;
   bool get _busy => _playing || _previewLock;
+
+  /// O2-057: Play was tapped and the run is not there yet.
+  final _startUnderWay = ValueNotifier<bool>(false);
 
   /// The lesson shown must not be replaced now: a run (also one paused by a
   /// call or an app switch, which can go on), a preview or an open result.
@@ -912,7 +916,7 @@ class _StageHomeScreenState extends State<StageHomeScreen>
   /// the lesson just played, so it stays.
   void _onResultClosed(ResultAction? action) {
     if (!mounted) return;
-    _inResult = false;
+    setState(() => _inResult = false); // the age question waits for it
     final next = _upNext;
     _upNext = null;
     if (action != null && action is! ResultActionNextLesson) return;
@@ -1053,6 +1057,7 @@ class _StageHomeScreenState extends State<StageHomeScreen>
     _closeFocus.dispose();
     _pc?.removeListener(_onRun);
     _listen.dispose();
+    _startUnderWay.dispose();
     _ownBudget.dispose();
     super.dispose();
   }
@@ -1542,29 +1547,40 @@ class _StageHomeScreenState extends State<StageHomeScreen>
       child: Scaffold(
         key: const Key('stage-home'),
         backgroundColor: palette.surface,
-        body: SafeArea(
-          child: FutureBuilder<_StageLoad?>(
-            future: _data,
-            builder: (context, snap) {
-              final loading =
-                  _fresh == null &&
-                  snap.connectionState != ConnectionState.done;
-              final load = _fresh ?? (loading ? null : snap.data);
-              final data = load?.data;
-              _shownLessonId = data?.lesson.id;
-              // Failed or timed out: the honest error and a retry. The read
-              // worked and there is no measured lesson: not an error.
-              final body = data != null
-                  ? _stage(context, data)
-                  : StageBodyFit(
-                      child: _skeleton(
-                        context,
-                        failed: !loading && load == null,
-                        empty: load != null,
-                      ),
-                    );
-              return _withLayers(context, data, body);
-            },
+        body: ListenableBuilder(
+          listenable: Listenable.merge([_startUnderWay, _listen]),
+          builder: (context, child) => AgeQuestionHost(
+            idle:
+                !_layers.isOpen &&
+                !_occupied &&
+                !_startUnderWay.value &&
+                !_listen.busy,
+            child: child!,
+          ),
+          child: SafeArea(
+            child: FutureBuilder<_StageLoad?>(
+              future: _data,
+              builder: (context, snap) {
+                final loading =
+                    _fresh == null &&
+                    snap.connectionState != ConnectionState.done;
+                final load = _fresh ?? (loading ? null : snap.data);
+                final data = load?.data;
+                _shownLessonId = data?.lesson.id;
+                // Failed or timed out: the honest error and a retry. The read
+                // worked and there is no measured lesson: not an error.
+                final body = data != null
+                    ? _stage(context, data)
+                    : StageBodyFit(
+                        child: _skeleton(
+                          context,
+                          failed: !loading && load == null,
+                          empty: load != null,
+                        ),
+                      );
+                return _withLayers(context, data, body);
+              },
+            ),
           ),
         ),
       ),
@@ -1808,6 +1824,9 @@ class _StageHomeScreenState extends State<StageHomeScreen>
                 onStarted: () {
                   _tuningSeen = true;
                   _holdRefresh();
+                },
+                onStarting: (v) {
+                  if (mounted) _startUnderWay.value = v;
                 },
                 onPreviewChanged: _onPreview,
                 onRunRecorded: _afterRun,
