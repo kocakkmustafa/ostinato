@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show kReleaseMode;
 import 'package:motion_account/motion_account.dart';
 
 /// Founder decision 2026-10-23: subscriptions are sold in the first release.
@@ -59,6 +60,11 @@ const MotionTeenPurchasePolicy ostinatoTeenPurchasePolicy =
 /// and no network call. Opened by the founder after the live steps; also then
 /// each person turns it on for each account on each phone.
 const bool ostinatoProgressSyncAvailable = false;
+
+/// O2-158: the singing course. False also leaves its screens out of a release
+/// build; tests and debug builds keep them.
+const bool ostinatoVoiceAvailable = false;
+const bool ostinatoVoiceInBuild = ostinatoVoiceAvailable || !kReleaseMode;
 
 /// ADR-008 (SEC-OST-02, founder decision "b: parental consent flow",
 /// 2026-11-15/16): under-13 children enter through parental approval instead

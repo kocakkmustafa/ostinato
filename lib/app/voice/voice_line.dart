@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 import '../app_theme.dart';
@@ -8,6 +10,7 @@ import 'voice_judge.dart';
 import 'voice_key.dart';
 import 'voice_marks.dart';
 import 'voice_staff.dart' show voiceDegree;
+import 'voice_words.dart';
 
 /// The note line of a sung task with the pitch line of the voice over it. The
 /// voice is drawn in the octave nearest to the note, as it is compared.
@@ -27,6 +30,7 @@ class VoiceLine extends StatelessWidget {
     this.second = const [],
     this.marks = VoiceMarks.none,
     this.degrees = false,
+    this.words,
   });
 
   final String label;
@@ -50,6 +54,9 @@ class VoiceLine extends StatelessWidget {
 
   /// The number of each note stands under it.
   final bool degrees;
+
+  /// One syllable for each note, written under it.
+  final VoiceWords? words;
 
   @override
   Widget build(BuildContext context) {
@@ -84,8 +91,43 @@ final class _VoiceLinePainter extends CustomPainter {
   final VoiceLine w;
   final Color ink, faint, good;
 
-  /// Seconds on the screen, and where "now" stands in them.
-  static const double _span = 8, _lead = 3;
+  /// Seconds on the screen, and where "now" stands in them. With words fewer
+  /// seconds are shown, so that the syllables stand side by side.
+  static const double _longest = 8, _shortest = 3, _lead = 3 / 8;
+
+  static final _widths = Expando<List<double>>();
+
+  double _seconds(
+    List<PracticeEvent> events,
+    List<VoiceSyllable> syllables,
+    double beat,
+    double width,
+  ) {
+    if (syllables.isEmpty) return _longest;
+    final widths = _widths[w.words!] ??= [
+      for (final s in syllables)
+        s.text.isEmpty ? 0 : _painter(_written(s), _wordSize, ink).width,
+    ];
+    var perSecond = 0.0;
+    int? before;
+    for (final (i, s) in syllables.indexed) {
+      if (s.text.isEmpty) continue;
+      if (before != null) {
+        final gap = (events[i].startBeat - events[before].startBeat) * beat;
+        perSecond = math.max(perSecond, (widths[before] + _wordGap) / gap);
+      }
+      before = i;
+    }
+    if (perSecond == 0) return _longest;
+    return (width / perSecond).clamp(_shortest, _longest);
+  }
+
+  static const double _wordSize = OstinatoType.caption, _wordGap = 4;
+
+  static String _written(VoiceSyllable s) =>
+      '${s.text}${s.goesOn ? '-' : ''}'.replaceAll(_tie, ' ');
+
+  static const String _tie = '‿';
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -94,13 +136,21 @@ final class _VoiceLinePainter extends CustomPainter {
     final beat = 60 / w.bpm;
     final total = (w.score?.totalBeats ?? 0) * beat;
     // At rest the whole line is shown when it is short enough to read.
-    final whole = !w.running && events.isNotEmpty && total <= 24;
+    final written = w.words?.notes ?? const <VoiceSyllable>[];
+    final syllables = written.length == events.length
+        ? written
+        : const <VoiceSyllable>[];
+    final shown = _seconds(events, syllables, beat, size.width);
+    final whole =
+        !w.running &&
+        events.isNotEmpty &&
+        (syllables.isEmpty ? total <= 24 : total <= shown);
     final from = whole
         ? 0.0
         : w.running
-        ? w.now - _lead
+        ? w.now - _lead * shown
         : 0.0;
-    final span = whole ? total : _span;
+    final span = whole ? total : shown;
     double x(double t) => (t - from) / span * size.width;
 
     final heard = [
@@ -121,8 +171,10 @@ final class _VoiceLinePainter extends CustomPainter {
     }
     low -= 3;
     high += 3;
+    // The words have a row of their own under the notes.
+    final top = size.height - (syllables.isEmpty ? 0 : _wordSize * 1.5);
     double y(double midi) =>
-        size.height * (1 - (midi - low) / (high - low)).clamp(0.0, 1.0);
+        top * (1 - (midi - low) / (high - low)).clamp(0.0, 1.0);
 
     final line = Paint()
       ..color = faint.withValues(alpha: .3)
@@ -135,7 +187,7 @@ final class _VoiceLinePainter extends CustomPainter {
         line,
       );
     }
-    final row = size.height / (high - low);
+    final row = top / (high - low);
     for (final s in w.second) {
       final a = x(s.from * beat), b = x(s.to * beat);
       if (b < 0 || a > size.width) continue;
@@ -185,13 +237,19 @@ final class _VoiceLinePainter extends CustomPainter {
         }
       }
     }
+    if (syllables.isNotEmpty) {
+      _words(canvas, size, x, y, beat, notes, syllables);
+    }
     if (events.isNotEmpty) _marks(canvas, x, y, beat, notes);
     // Breath places and moved phrases.
     final plan = w.plan;
     if (plan != null && events.isNotEmpty) {
       for (final (i, phrase) in plan.phrases.indexed) {
         final at = x(events[phrase.from].startBeat * beat);
-        if (i > 0) _text(canvas, ',', Offset(at - 6, 0), faint);
+        if (i > 0 &&
+            (syllables.isEmpty || !syllables[phrase.from - 1].breath)) {
+          _text(canvas, ',', Offset(at - 6, 0), faint);
+        }
         final moved = plan.movedPhrases[i];
         if (moved != null) {
           _text(canvas, moved > 0 ? '↑' : '↓', Offset(at + 2, 0), ink);
@@ -232,6 +290,62 @@ final class _VoiceLinePainter extends CustomPainter {
           ..color = ink
           ..strokeWidth = 2,
       );
+    }
+  }
+
+  /// The syllables, the printed breaths and the small grace notes.
+  void _words(
+    Canvas canvas,
+    Size size,
+    double Function(double) x,
+    double Function(double) y,
+    double beat,
+    List<int> notes,
+    List<VoiceSyllable> syllables,
+  ) {
+    var free = double.negativeInfinity;
+    for (final (i, e) in w.score!.events.indexed) {
+      final s = syllables[i];
+      final a = x(e.startBeat * beat), b = x(e.endBeat * beat);
+      if (b < -size.width || a > size.width) continue;
+      if (s.text.isNotEmpty) {
+        final t = _painter(_written(s), _wordSize, ink);
+        final at = math.max(a, free);
+        final o = Offset(at, size.height - t.height);
+        t.paint(canvas, o);
+        // Two words on one note: a small bow, drawn, as fonts lack the sign.
+        for (var j = 0; j < s.text.length; j++) {
+          if (s.text[j] != _tie) continue;
+          final from = t.getOffsetForCaret(TextPosition(offset: j), Rect.zero);
+          canvas.drawArc(
+            Rect.fromLTWH(o.dx + from.dx - 2, size.height - 6, 8, 5),
+            0,
+            math.pi,
+            false,
+            Paint()
+              ..color = ink
+              ..style = PaintingStyle.stroke,
+          );
+        }
+        free = at + t.width + _wordGap;
+      }
+      if (s.breath) _text(canvas, ',', Offset(b - 6, 0), ink);
+      if (s.grace) {
+        // The scale note above: a half step over 3 and 7, else a whole one.
+        final up = (const {3, 7}.contains(e.degree) ? 1 : 2) - e.degreeShift;
+        canvas.drawRRect(
+          RRect.fromRectAndRadius(
+            Rect.fromLTRB(
+              a - 4,
+              y(notes[i] + up + .4),
+              a + 1,
+              y(notes[i] + up - .4),
+            ),
+            Radius.circular(OstinatoRadius.xs),
+          ),
+          Paint()..color = ink,
+        );
+      }
     }
   }
 

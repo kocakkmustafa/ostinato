@@ -1,0 +1,245 @@
+{
+  "$about": "O2-158 parts of the voice tests (lib/app/voice/voice_parts_copy.dart). EN+TR source pairs; all 14 catalogs carry them.",
+  "messages": [
+    {
+      "id": "intro",
+      "en": "Each part passes on its own and is then kept on this device. Take the parts in any order, on different days if you like.",
+      "tr": "Her bölüm tek başına geçilir ve sonra bu cihazda saklanır. Bölümleri istediğin sırayla, istersen farklı günlerde yap."
+    },
+    {
+      "id": "partOf",
+      "en": "Part {v0}: {v1}",
+      "tr": "{v0}. bölüm: {v1}"
+    },
+    {
+      "id": "statusKept",
+      "en": "Passed and kept",
+      "tr": "Geçildi ve saklandı"
+    },
+    {
+      "id": "statusOpen",
+      "en": "Still open",
+      "tr": "Henüz açık"
+    },
+    {
+      "id": "openPart",
+      "en": "Open this part",
+      "tr": "Bu bölümü aç"
+    },
+    {
+      "id": "choose",
+      "en": "Choose a piece you know:",
+      "tr": "Bildiğin bir parça seç:"
+    },
+    {
+      "id": "allKept",
+      "en": "All parts are passed.",
+      "tr": "Bütün bölümler geçildi."
+    },
+    {
+      "id": "startOver",
+      "en": "Clear the kept parts and start again",
+      "tr": "Saklanan bölümleri sil ve baştan başla"
+    },
+    {
+      "id": "kept",
+      "en": "This part is passed. It is kept on this device.",
+      "tr": "Bu bölüm geçildi. Bu cihazda saklandı."
+    },
+    {
+      "id": "keptOwnWord",
+      "en": "This part is done, on your own word. It is kept on this device.",
+      "tr": "Bu bölüm senin beyanınla tamamlandı. Bu cihazda saklandı."
+    },
+    {
+      "id": "notYet",
+      "en": "This part is still open. Sing it again calmly, or take another part first.",
+      "tr": "Bu bölüm henüz açık. Sakince yeniden söyle ya da önce başka bir bölümü yap."
+    },
+    {
+      "id": "needsMic",
+      "en": "Without the microphone nothing is compared, so this part stays open.",
+      "tr": "Mikrofon olmadan karşılaştırma yapılmaz; bu yüzden bu bölüm açık kalır."
+    },
+    {
+      "id": "intervalDown",
+      "en": "Sing the starting note, then {v0} below it.",
+      "tr": "Başlangıç notasını söyle, sonra onun altında {v0} söyle."
+    },
+    {
+      "id": "yourNotes",
+      "en": "The notes of this scale for you: {v0}",
+      "tr": "Bu dizinin sana uyan notaları: {v0}"
+    },
+    {
+      "id": "matching",
+      "en": "Pitch matching",
+      "tr": "Sesi tutturma"
+    },
+    {
+      "id": "scale",
+      "en": "Major scale",
+      "tr": "Majör dizi"
+    },
+    {
+      "id": "holding",
+      "en": "Two held notes",
+      "tr": "İki uzun nota"
+    },
+    {
+      "id": "melody",
+      "en": "A new melody",
+      "tr": "Yeni bir ezgi"
+    },
+    {
+      "id": "arpeggio",
+      "en": "Arpeggio",
+      "tr": "Arpej"
+    },
+    {
+      "id": "intervals",
+      "en": "Intervals",
+      "tr": "Aralıklar"
+    },
+    {
+      "id": "dynamics",
+      "en": "Rhythm with p and f",
+      "tr": "p ve f işaretli ritim"
+    },
+    {
+      "id": "echo",
+      "en": "Melody echo",
+      "tr": "Ezgi yankısı"
+    },
+    {
+      "id": "piece",
+      "en": "A piece",
+      "tr": "Bir parça"
+    },
+    {
+      "id": "ode",
+      "en": "Ode to Joy, sixteen bars",
+      "tr": "Neşeye Övgü, on altı ölçü"
+    },
+    {
+      "id": "minor",
+      "en": "Minor scale and arpeggio",
+      "tr": "Minör dizi ve arpej"
+    },
+    {
+      "id": "register",
+      "en": "Across the break",
+      "tr": "Geçiş bölgesinden geçiş"
+    },
+    {
+      "id": "sight",
+      "en": "Sight-singing",
+      "tr": "Deşifre"
+    },
+    {
+      "id": "articulation",
+      "en": "Articulation",
+      "tr": "Artikülasyon"
+    },
+    {
+      "id": "range",
+      "en": "Range and a held note",
+      "tr": "Ses aralığı ve uzun nota"
+    },
+    {
+      "id": "pentatonic",
+      "en": "Pentatonic scale",
+      "tr": "Pentatonik dizi"
+    },
+    {
+      "id": "majorPentatonic",
+      "en": "Major pentatonic",
+      "tr": "Majör pentatonik"
+    },
+    {
+      "id": "minorPentatonic",
+      "en": "Minor pentatonic",
+      "tr": "Minör pentatonik"
+    },
+    {
+      "id": "improvisation",
+      "en": "Improvisation",
+      "tr": "Doğaçlama"
+    },
+    {
+      "id": "melisma",
+      "en": "Runs",
+      "tr": "Hızlı geçişler"
+    },
+    {
+      "id": "harmony",
+      "en": "Second voice",
+      "tr": "İkinci ses"
+    },
+    {
+      "id": "song",
+      "en": "A song",
+      "tr": "Bir şarkı"
+    },
+    {
+      "id": "vocalise",
+      "en": "A vocalise",
+      "tr": "Bir vokaliz"
+    },
+    {
+      "id": "firstPiece",
+      "en": "First piece",
+      "tr": "Birinci parça"
+    },
+    {
+      "id": "secondPiece",
+      "en": "Second piece",
+      "tr": "İkinci parça"
+    },
+    {
+      "id": "doMatching",
+      "en": "Hear each of the 8 notes, then sing it back for about two seconds. 6 of 8 pass.",
+      "tr": "8 notanın her birini dinle, sonra iki saniye kadar geri söyle. 8 notada 6 yeter."
+    },
+    {
+      "id": "doWithClick",
+      "en": "Sing the line with the click, one note after the other.",
+      "tr": "Satırı klikle, notaları sırayla söyle."
+    },
+    {
+      "id": "doHolding",
+      "en": "Hear each note, then hold it for 3 seconds. Keep the pitch line as flat as you can.",
+      "tr": "Her notayı dinle, sonra 3 saniye tut. Ses çizgisini olabildiğince düz tut."
+    },
+    {
+      "id": "doIntervals",
+      "en": "Hear the starting note, then sing it and the named interval. 6 of 8 pass.",
+      "tr": "Başlangıç notasını dinle, sonra onu ve adı yazan aralığı söyle. 8 taneden 6 yeter."
+    },
+    {
+      "id": "doMinor",
+      "en": "Two lines with the click: first the natural minor scale, then the minor arpeggio.",
+      "tr": "Klikle iki satır: önce doğal minör dizi, sonra minör arpej."
+    },
+    {
+      "id": "doRegister",
+      "en": "First 1-5-1 four times, then a melody of eight bars. Keep it light where your voice changes.",
+      "tr": "Önce dört kez 1-5-1, sonra sekiz ölçülük bir ezgi. Sesinin değiştiği yerde hafif söyle."
+    },
+    {
+      "id": "doSight",
+      "en": "Read the new line on the staff before you start. It is not played before your try; you can hear do.",
+      "tr": "Başlamadan önce portedeki yeni satırı oku. Sen denemeden önce çalınmaz; do sesini dinleyebilirsin."
+    },
+    {
+      "id": "doRange",
+      "en": "First the line with the click, then one note held for 4 seconds.",
+      "tr": "Önce klikle satır, sonra 4 saniye tutulan bir nota."
+    },
+    {
+      "id": "doHarmony",
+      "en": "The app plays the upper voice and you sing the lower one. A self-check: the microphone is off, so compare by ear.",
+      "tr": "Uygulama üst sesi çalar, sen alt sesi söylersin. Kendi değerlendirmendir: mikrofon kapalıdır, kulağınla karşılaştır."
+    }
+  ]
+}

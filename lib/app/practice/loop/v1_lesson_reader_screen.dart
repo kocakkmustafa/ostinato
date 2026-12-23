@@ -148,6 +148,8 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
     final VoiceOutcome? outcome;
     if (open != null) {
       outcome = await open(context, task);
+    } else if (!ostinatoVoiceInBuild) {
+      return;
     } else {
       final checks = await widget.checks.load();
       if (!mounted) return;
@@ -266,6 +268,8 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
       return _drillClosed(
         await (open != null
             ? open(context)
+            : !ostinatoVoiceInBuild
+            ? null
             : Navigator.of(context).push<bool>(
                 MaterialPageRoute(
                   builder: (_) => VoiceDrillScreen(lesson: _l.lesson),

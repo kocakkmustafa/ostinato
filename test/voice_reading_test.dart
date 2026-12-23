@@ -6,12 +6,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ostinato/app/audio/mic_permission_gate.dart';
+import 'package:ostinato/app/ostinato_release_policy.dart';
 import 'package:ostinato/app/practice/loop/practice_score.dart';
 import 'package:ostinato/app/voice/voice_key.dart';
 import 'package:ostinato/app/voice/voice_marks.dart';
 import 'package:ostinato/app/voice/voice_staff.dart';
 import 'package:ostinato/app/voice/voice_task.dart';
 import 'package:ostinato/app/voice/voice_tone.dart';
+import 'package:ostinato/app/voice/voice_words.dart';
 
 import 'support/voice_screen_rig.dart';
 
@@ -21,12 +23,7 @@ void main() {
   tearDown(() => MicPermissionGate.knownGranted = false);
   Finder k(String key) => find.byKey(Key(key));
 
-  Future<void> open(WidgetTester t, VoiceScreenRig rig) async {
-    t.view.physicalSize = const Size(390, 2600);
-    t.view.devicePixelRatio = 1;
-    addTearDown(t.view.reset);
-    await t.pumpWidget(MaterialApp(home: RepaintBoundary(child: rig.screen)));
-    await t.pumpAndSettle();
+  Future<void> shot(WidgetTester t, String name) async {
     // `VOICE_SHOTS=<folder>` keeps a picture of each screen to look at.
     if (Platform.environment['VOICE_SHOTS'] case final folder?) {
       final box = t.renderObject<RenderRepaintBoundary>(
@@ -35,11 +32,18 @@ void main() {
       await t.runAsync(() async {
         final image = await box.toImage(pixelRatio: 2);
         final data = await image.toByteData(format: ui.ImageByteFormat.png);
-        File(
-          '$folder/${rig.session.task.lesson.id}.png',
-        ).writeAsBytesSync(data!.buffer.asUint8List());
+        File('$folder/$name.png').writeAsBytesSync(data!.buffer.asUint8List());
       });
     }
+  }
+
+  Future<void> open(WidgetTester t, VoiceScreenRig rig) async {
+    t.view.physicalSize = const Size(390, 2600);
+    t.view.devicePixelRatio = 1;
+    addTearDown(t.view.reset);
+    await t.pumpWidget(MaterialApp(home: RepaintBoundary(child: rig.screen)));
+    await t.pumpAndSettle();
+    await shot(t, rig.session.task.lesson.id);
   }
 
   /// Sings the current line of [rig] in tune and in time.
@@ -162,6 +166,12 @@ void main() {
     rig.session.dispose();
   });
 
+  test('voice opens in one place, and the build switch goes with it', () {
+    expect(ostinatoOpenInstruments.contains('voice'), ostinatoVoiceAvailable);
+    // Tests and debug builds always have the screens.
+    expect(ostinatoVoiceInBuild, isTrue);
+  });
+
   test('marks stand on notes that exist', () {
     for (final id in VoiceMarks.lessons) {
       final marks = VoiceMarks.of(id);
@@ -204,6 +214,92 @@ void main() {
       // "The sol in bar 2, the la in bar 10 and the fa in bar 15."
       [5, 6, 4],
     );
+  });
+
+  test('each note of a song carries one syllable, bar by bar', () {
+    expect(VoiceWords.lessons, hasLength(8));
+    for (final id in VoiceWords.lessons) {
+      final words = VoiceWords.of(id)!;
+      final score = VoiceTask.of(voiceLesson(id))!.items.single;
+      final inBar = List.filled(words.bars.length, 0);
+      for (final e in score.events) {
+        inBar[e.startBeat ~/ score.beatsPerBar]++;
+      }
+      expect([for (final b in words.bars) b.length], inBar, reason: id);
+      expect(words.notes.first.text, isNotEmpty, reason: id);
+      expect(words.verse, isNot(contains(RegExp('[-_^|/‿]|,,'))), reason: id);
+      // A held syllable follows one that is sung without a rest between.
+      for (final (i, s) in words.notes.indexed) {
+        if (s.text.isEmpty) {
+          expect(
+            score.events[i].startBeat,
+            closeTo(score.events[i - 1].endBeat, 1e-6),
+            reason: '$id $i',
+          );
+        }
+      }
+    }
+    expect(
+      VoiceWords.of('voc-s3-m14-09')!.verse,
+      startsWith('Manca sollecita'),
+    );
+    expect(
+      VoiceWords.of('voc-s4-m19-06')!.verse,
+      startsWith('Guten Abend, gut’ Nacht,\nmit Rosen bedacht,\n'),
+    );
+  });
+
+  test('Vaccai No. 12: the grace notes of the print', () {
+    final words = VoiceWords.of('voc-s4-m17-11')!;
+    expect(words.notes.where((n) => n.grace), hasLength(26));
+    // "Bar 20 turns the pattern into quick sixteenths, 6-5 four times."
+    expect(words.bars[19].where((n) => n.grace), hasLength(4));
+    final line = VoiceTask.of(voiceLesson('voc-s4-m17-11'))!.items.single;
+    // The print raises the 5 in bar 11.
+    expect(
+      line.events.where((e) => e.degreeShift != 0).map((e) => e.startBeat),
+      [15.5, 20.5],
+    );
+  });
+
+  test('no lesson speaks of words the app does not show', () {
+    for (final f in Directory('content/v1/voc').listSync().whereType<File>()) {
+      final id = f.uri.pathSegments.last.replaceAll('.json', '');
+      if (!id.startsWith('voc-')) continue;
+      final lesson = voiceLesson(id);
+      final said = [
+        lesson.practice.task.en,
+        for (final e in lesson.explanation) e.en,
+      ].join(' ');
+      if (said.contains('words under the notes') ||
+          said.contains('once with the words')) {
+        expect(VoiceWords.of(id), isNotNull, reason: id);
+      }
+    }
+  });
+
+  testWidgets('a song shows its verse, and its syllables while singing', (
+    t,
+  ) async {
+    for (final id in VoiceWords.lessons) {
+      final rig = VoiceScreenRig(id);
+      await open(t, rig);
+      expect(k('voice-words'), findsOneWidget, reason: id);
+      expect(find.text(VoiceWords.of(id)!.verse), findsOneWidget, reason: id);
+      expect(t.takeException(), isNull, reason: id);
+      if (id == 'voc-s4-m19-07') {
+        await t.tap(k('voice-start'));
+        await t.pump();
+        await t.pump();
+        expect(rig.session.singing, isTrue);
+        expect(k('voice-words'), findsNothing);
+        expect(t.takeException(), isNull);
+        await shot(t, '$id-singing');
+        await t.tap(k('voice-stop'));
+        await t.pumpAndSettle();
+      }
+      await t.pumpWidget(const SizedBox());
+    }
   });
 
   testWidgets('an unseen line: staff and do before, the line after', (t) async {

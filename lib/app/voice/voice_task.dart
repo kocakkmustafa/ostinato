@@ -5,6 +5,7 @@ import '../practice/loop/practice_score.dart';
 import '../ui_copy.dart' show UiCopy;
 import 'voice_backing.dart';
 import 'voice_marks.dart';
+import 'voice_words.dart';
 import 'voice_rules.dart';
 import 'voice_staff.dart' show VoiceStaffKey;
 
@@ -197,6 +198,10 @@ final class VoiceTask {
 
   VoiceMarks get marks =>
       part == null || part!.piece != null ? VoiceMarks.of(_tune) : part!.marks;
+
+  /// The words under the notes, where the lesson sings them.
+  VoiceWords? get words =>
+      part == null || part!.piece != null ? VoiceWords.of(_tune) : null;
 
   /// A test names its tempo; only the fast part passes at a slower one.
   bool get fixedTempo => part != null && !part!.fast;

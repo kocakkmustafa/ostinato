@@ -726,6 +726,17 @@ class _VoiceTaskScreenState extends State<VoiceTaskScreen> {
           ),
         ),
       _noteLine(),
+      // While singing they stand under the notes.
+      if (_task.words case final words? when !_s.singing)
+        Padding(
+          padding: const EdgeInsets.only(top: OstinatoSpace.sm),
+          child: Text.rich(
+            TextSpan(text: words.verse, locale: words.language),
+            key: const Key('voice-words'),
+            textAlign: TextAlign.center,
+            style: _small,
+          ),
+        ),
     ],
   );
 
@@ -745,6 +756,7 @@ class _VoiceTaskScreenState extends State<VoiceTaskScreen> {
       result: _s.result,
       second: _s.secondNotes,
       marks: _task.marks,
+      words: _task.words,
       degrees: _task.kind == VoiceTaskKind.line && _s.staffKey == null,
     ),
   );

@@ -47,6 +47,9 @@ final class VoiceMarks {
     'voc-s4-m17-02': VoiceMarks(
       slurs: [(1, 1), (2, 2), (3, 3), (4, 4), (5, 5), (6, 6), (7, 7), (8, 8)],
     ),
+    // Printed with a wedge in Vaccai.
+    'voc-s4-m17-11': VoiceMarks(accents: {(19, 1)}),
+    'voc-s4-m19-13': VoiceMarks(accents: {(10, 2), (12, 2)}),
     'voc-s4-m19-11': VoiceMarks(loudness: {1: 'p', 5: 'f', 7: 'p'}),
   };
 }
