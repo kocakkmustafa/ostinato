@@ -35,6 +35,11 @@ import 'package:ostinato_posture/ostinato_posture.dart' show PoseSource;
 import '../../test_flow/test_flow_copy.dart';
 import '../../test_flow/test_flow_screen.dart';
 import '../../test_flow/test_flow_store.dart';
+import '../../voice/voice_copy.dart';
+import '../../voice/voice_rules.dart';
+import '../../voice/voice_session.dart' show VoiceOutcome;
+import '../../voice/voice_task.dart';
+import '../../voice/voice_task_screen.dart';
 import 'practice_progress_store.dart';
 import 'practice_score.dart';
 import 'reference_listen.dart';
@@ -67,6 +72,7 @@ class V1LessonReaderScreen extends StatefulWidget {
     this.sessionStore,
     this.courseState,
     this.wayBack,
+    this.voiceScreen,
   });
 
   final V1CourseLesson lesson;
@@ -101,6 +107,11 @@ class V1LessonReaderScreen extends StatefulWidget {
   /// O2-096: opens the lessons a checkpoint names to practise first.
   final WayBack? wayBack;
 
+  /// Opens the voice screen of a sung lesson (O2-155); defaults to the real
+  /// one.
+  final Future<VoiceOutcome?> Function(BuildContext context, VoiceTask task)?
+  voiceScreen;
+
   @override
   State<V1LessonReaderScreen> createState() => _V1LessonReaderScreenState();
 }
@@ -124,6 +135,41 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
 
   /// A camera lesson's question part passed on this screen (K8).
   bool _drillPassed = false;
+
+  /// O2-155: the sung part of a voice lesson, behind its safety gate.
+  late final VoiceTask? _voice = VoiceTask.of(_l.lesson);
+
+  /// It was sung from this page and felt fine.
+  bool _sung = false;
+
+  Future<void> _openVoice(VoiceTask task) async {
+    final open = widget.voiceScreen;
+    final VoiceOutcome? outcome;
+    if (open != null) {
+      outcome = await open(context, task);
+    } else {
+      final checks = await widget.checks.load();
+      if (!mounted) return;
+      outcome = await Navigator.of(context).push<VoiceOutcome>(
+        MaterialPageRoute(
+          builder: (_) => VoiceTaskScreen(
+            task: task,
+            stopSignalsPassed: checks[kVoiceBeforeFirstHum] != null,
+          ),
+        ),
+      );
+    }
+    if (!mounted) return;
+    switch (outcome) {
+      case VoiceOutcome.sung:
+        setState(() => _sung = true);
+      case VoiceOutcome.withoutSinging when _check == null:
+        // Question 10: it counts as done, as the person's own word.
+        await _record(V1CheckEvidence.selfReport);
+      case _:
+        break;
+    }
+  }
 
   V1CourseLesson get _l => widget.lesson;
   bool get _isTuner => _l.availability == V1LessonAvailability.tuner;
@@ -383,10 +429,13 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
       // O2-144: "done" is practice. A drill has already counted its set, and
       // tuning is not practice.
       if (evidence == V1CheckEvidence.selfReport) {
-        recordSelfMarkedPracticeInBackground(
-          WeeklyGoalStore(accountUserId: accountId),
-          PracticeCourse.forLessonCourse(_l.lesson.course),
-        );
+        final goal = WeeklyGoalStore(accountUserId: accountId);
+        final course = PracticeCourse.forLessonCourse(_l.lesson.course);
+        // O2-155: sung on the voice screen is practice in the app; a tick
+        // alone is the learner's own mark.
+        _sung
+            ? recordLessonPracticeInBackground(goal, course)
+            : recordSelfMarkedPracticeInBackground(goal, course);
       }
       if (!mounted) return;
       setState(() {
@@ -421,6 +470,7 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
       _l.requiredParts.measured == 0
           ? TestFlowCopy.bannerAnswers
           : TestFlowCopy.banner,
+    _ when _voice != null => VoiceCopy.banner,
     // Its on-screen questions pass this checkpoint; a tick opens nothing.
     _ when _l.passable => V1CourseCopy.bannerHeldDrill,
     _ when _singingAlternative => DrillCopy.bannerSingingAlternative,
@@ -445,6 +495,8 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
   };
 
   UiCopy? get _reason => switch (_l.reason) {
+    // Its banner says how the lesson runs; the others speak of a guitar line.
+    _ when _voice != null => null,
     V1PendingReason.chords => V1CourseCopy.reasonChords,
     V1PendingReason.pitchTrack => V1CourseCopy.reasonPitchTrack,
     V1PendingReason.piano => V1CourseCopy.reasonPiano,
@@ -600,6 +652,17 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
                   ),
                 ],
               ]),
+            if (_voice case final voice?)
+              section(uiText(context, VoiceCopy.section), [
+                FilledButton.icon(
+                  key: const Key('v1-reader-voice'),
+                  onPressed: _saving
+                      ? null
+                      : () => unawaited(_openVoice(voice)),
+                  icon: const Icon(Icons.graphic_eq),
+                  label: Text(uiText(context, VoiceCopy.open)),
+                ),
+              ]),
             if (_hasTestFlow)
               section(uiText(context, TestFlowCopy.title), [
                 FilledButton.icon(
@@ -670,7 +733,9 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
                     ),
                   ]),
               },
-            if (lesson.referenceAudio.kinds.isNotEmpty && !_isTuner)
+            if (lesson.referenceAudio.kinds.isNotEmpty &&
+                !_isTuner &&
+                _voice == null)
               section(uiText(context, V1CourseCopy.readerReference), [
                 if (_referenceScore case final score?)
                   ReferenceListenBar(
@@ -831,10 +896,22 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
               color: palette.textMuted,
             ),
           ),
+        if (_voice != null && !_sung)
+          Text(
+            uiText(context, VoiceCopy.openFirst),
+            key: const Key('v1-reader-voice-first'),
+            style: hankenText(
+              size: OstinatoType.captionPlus,
+              color: palette.textMuted,
+            ),
+          ),
         const SizedBox(height: OstinatoSpace.sm),
         FilledButton(
           key: const Key('v1-reader-mark-done'),
-          onPressed: allTicked && !_saving && (!_cameraDrill || _drillPassed)
+          onPressed: allTicked &&
+                  !_saving &&
+                  (!_cameraDrill || _drillPassed) &&
+                  (_voice == null || _sung)
               ? () => unawaited(_record(V1CheckEvidence.selfReport))
               : null,
           child: Text(uiText(context, V1CourseCopy.readerMarkDone)),

@@ -1,5 +1,6 @@
 package com.yulalab.ostinato
 
+import android.bluetooth.BluetoothDevice
 import android.content.Context
 import android.content.pm.ApplicationInfo
 import android.content.pm.PackageManager
@@ -15,8 +16,9 @@ import io.flutter.plugin.common.EventChannel
 
 /**
  * O2-161: [MidiSystem] over android.media.midi. Needs no permission and no manifest entry; without
- * the MIDI feature the phone simply has no keyboard input. Only keyboards on a cable: Bluetooth is
- * O2-162, and devices that other apps offer are read in debug builds only (the virtual keyboard).
+ * the MIDI feature the phone simply has no keyboard input. Bluetooth keyboards are listed too;
+ * [MidiInput] reads them only when Dart asks for it (O2-162). Devices that other apps offer are read
+ * in debug builds only (the virtual keyboard).
  */
 class AndroidMidiSystem(context: Context, private val main: Handler) : MidiSystem {
   /** Asked for only when Dart listens. */
@@ -29,9 +31,9 @@ class AndroidMidiSystem(context: Context, private val main: Handler) : MidiSyste
   }
   private val types: Set<Int> =
     if (context.applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE != 0) {
-      setOf(MidiDeviceInfo.TYPE_USB, MidiDeviceInfo.TYPE_VIRTUAL)
+      setOf(MidiDeviceInfo.TYPE_USB, MidiDeviceInfo.TYPE_BLUETOOTH, MidiDeviceInfo.TYPE_VIRTUAL)
     } else {
-      setOf(MidiDeviceInfo.TYPE_USB)
+      setOf(MidiDeviceInfo.TYPE_USB, MidiDeviceInfo.TYPE_BLUETOOTH)
     }
   private var callback: MidiManager.DeviceCallback? = null
 
@@ -111,16 +113,31 @@ class AndroidMidiSystem(context: Context, private val main: Handler) : MidiSyste
     return midiManager.devices.toList()
   }
 
-  private fun entry(info: MidiDeviceInfo) = MidiDeviceEntry(
-    id = info.id,
-    name = info.properties.getString(MidiDeviceInfo.PROPERTY_NAME).orEmpty(),
-    outputs = info.ports.filter { it.type == MidiDeviceInfo.PortInfo.TYPE_OUTPUT }.map { it.portNumber },
-  )
+  private fun entry(info: MidiDeviceInfo): MidiDeviceEntry {
+    val name = keyboardName { info.properties.getString(it) }
+    return MidiDeviceEntry(
+      id = info.id,
+      name = name.shown,
+      outputs = info.ports.filter { it.type == MidiDeviceInfo.PortInfo.TYPE_OUTPUT }.map { it.portNumber },
+      bluetoothAddress = if (info.type == MidiDeviceInfo.TYPE_BLUETOOTH) address(info) else null,
+      model = name.model,
+    )
+  }
+
+  private fun address(info: MidiDeviceInfo): String {
+    @Suppress("DEPRECATION")
+    val device = info.properties.getParcelable<BluetoothDevice>(MidiDeviceInfo.PROPERTY_BLUETOOTH_DEVICE)
+    return device?.address?.uppercase().orEmpty()
+  }
 
   companion object {
-    fun register(engine: FlutterEngine, context: Context): MidiInput {
+    fun register(engine: FlutterEngine, context: Context, keyboards: BluetoothKeyboards): MidiInput {
       val main = Handler(Looper.getMainLooper())
-      val input = MidiInput(AndroidMidiSystem(context, main), { delayMs, work -> main.postDelayed(work, delayMs) })
+      val input = MidiInput(
+        AndroidMidiSystem(context, main),
+        { delayMs, work -> main.postDelayed(work, delayMs) },
+        keyboards = keyboards,
+      )
       EventChannel(engine.dartExecutor.binaryMessenger, MidiInput.CHANNEL).setStreamHandler(input)
       return input
     }

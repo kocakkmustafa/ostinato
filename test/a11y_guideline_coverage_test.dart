@@ -77,6 +77,10 @@ const Map<String, (String, String)> _covered = <String, (String, String)>{
     'a11y_guideline_practice_screens_test.dart',
     'V1LessonReaderScreen(',
   ),
+  'VoiceTaskScreen': (
+    'a11y_guideline_practice_screens_test.dart',
+    'VoiceScreenRig(',
+  ),
   'V1PracticeListScreen': (
     'a11y_guideline_practice_screens_test.dart',
     'V1PracticeListScreen(',
@@ -123,6 +127,11 @@ const Map<String, (String, String)> _covered = <String, (String, String)>{
   'MicrophoneHealthScreen': (
     'a11y_guideline_mic_health_test.dart',
     'MicrophoneHealthScreen(',
+  ),
+  // O2-162: müzik klavyesi (bayrak kapalı; bütün durumlar, açık + koyu).
+  'MidiKeyboardScreen': (
+    'a11y_guideline_midi_keyboard_test.dart',
+    'MidiScreenRig(',
   ),
 };
 

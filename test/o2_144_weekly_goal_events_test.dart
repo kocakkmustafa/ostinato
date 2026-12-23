@@ -22,6 +22,7 @@ import 'package:ostinato/app/retention/weekly_goal_card.dart';
 import 'package:ostinato/app/retention/weekly_goal_store.dart';
 import 'package:ostinato/app/test_flow/test_flow_screen.dart';
 import 'package:ostinato/app/test_flow/test_flow_store.dart';
+import 'package:ostinato/app/voice/voice_session.dart' show VoiceOutcome;
 
 import 'support/practice_host.dart';
 import 'support/pump_until.dart';
@@ -287,6 +288,34 @@ void main() {
     await press(t, const Key('drill-back'));
     await t.pumpAndSettle();
     await pumpUntilTrue(t, () => shown().startsWith('1'), 'the card counts');
+  });
+
+  testWidgets('a sung lesson, ticked as done, is practice in the app', (
+    t,
+  ) async {
+    final lesson = _lesson('voc-s1-m04-01');
+    await show(
+      t,
+      V1LessonReaderScreen(
+        lesson: V1CourseCatalog([lesson], course: 'voc').lesson(lesson.id)!,
+        checks: _Checks(),
+        voiceScreen: (_, _) async => VoiceOutcome.sung,
+      ),
+    );
+    final before = writes();
+    await press(t, const Key('v1-reader-voice'));
+    await t.pumpAndSettle();
+    for (var i = 0; ; i++) {
+      final box = find.byKey(Key('v1-reader-check-$i'));
+      if (box.evaluate().isEmpty) break;
+      await press(t, Key('v1-reader-check-$i'));
+    }
+    await press(t, const Key('v1-reader-mark-done'));
+    await written(t, before);
+    expect(
+      entries(),
+      onlyEntry(PracticeEntryKind.lessonPractice, PracticeCourse.voice),
+    );
   });
 
   testWidgets('"done" in a lesson counts once it is saved, not before', (

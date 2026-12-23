@@ -23,8 +23,8 @@
       "tr": "Yüksek notalar daha fazla gürlük istemez. Sol'deki f'in, do'daki gibi aynı rahat f'tir."
     },
     {
-      "en": "Breathe in the rest bar after each note. If a note is not comfortable, change octave or skip it.",
-      "tr": "Her notadan sonraki sus ölçüsünde nefes al. Bir nota rahat değilse oktav değiştir ya da atla."
+      "en": "Breathe in the rest bar after each note. If a note is not easy, leave it out.",
+      "tr": "Her notadan sonraki sus ölçüsünde nefes al. Bir nota kolay gelmiyorsa onu atla."
     }
   ],
   "referenceAudio": {
@@ -45,8 +45,8 @@
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "On all 3 notes, the pitch stays within 40 cents through the whole swell, and the middle is at least 5 dB louder than the ends.",
-        "tr": "3 notanın üçünde de perde şişirme boyunca 40 cent içinde kalır ve orta kısım uçlardan en az 5 dB daha gürdür."
+        "en": "On all 3 notes, the pitch stays within 40 cents through the whole swell, and the middle is at least 5 dB louder than the ends. The difference in loudness is only a hint and never fails the task.",
+        "tr": "3 notanın üçünde de perde şişirme boyunca 40 cent içinde kalır ve orta kısım uçlardan en az 5 dB daha gürdür. Ses yüksekliği farkı yalnızca ipucudur ve görevi asla bozmaz."
       }
     }
   },

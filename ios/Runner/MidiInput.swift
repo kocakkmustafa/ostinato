@@ -13,6 +13,7 @@ protocol MidiSystem: AnyObject {
   /// The keyboards the app reads, as they are now.
   func sources() -> [MIDIEndpointRef]
   func name(_ source: MIDIEndpointRef) -> String
+  func isBluetooth(_ source: MIDIEndpointRef) -> Bool
   func connect(_ source: MIDIEndpointRef, number: Int) -> OSStatus
   func disconnect(_ source: MIDIEndpointRef)
 }
@@ -26,10 +27,14 @@ final class MidiInput: NSObject, FlutterStreamHandler {
   private struct Source {
     let endpoint: MIDIEndpointRef
     let id: String
+    let bluetooth: Bool
     var lastSentUs = Int64.min / 2
   }
 
   private let system: MidiSystem
+  /// Used only while Dart listens with Bluetooth switched on (O2-162).
+  private let keyboards: MidiBluetooth?
+  private var bluetooth = false
   private var sink: FlutterEventSink?
   private var visible: Bool
   /// Changes with every begin and end; a block of an older run is ignored.
@@ -40,8 +45,9 @@ final class MidiInput: NSObject, FlutterStreamHandler {
   private let center: NotificationCenter
   private var observers: [NSObjectProtocol] = []
 
-  init(system: MidiSystem, center: NotificationCenter = .default) {
+  init(system: MidiSystem, keyboards: MidiBluetooth? = nil, center: NotificationCenter = .default) {
     self.system = system
+    self.keyboards = keyboards
     self.center = center
     visible = UIApplication.shared.applicationState != .background
     super.init()
@@ -61,6 +67,7 @@ final class MidiInput: NSObject, FlutterStreamHandler {
   func onListen(withArguments arguments: Any?, eventSink events: @escaping FlutterEventSink) -> FlutterError? {
     end()
     sink = events
+    bluetooth = (arguments as? [String: Any])?["bluetooth"] as? Bool ?? false
     if visible { begin() } else { sink?(["type": "suspended", "timeUs": Self.nowUs()]) }
     return nil
   }
@@ -102,6 +109,7 @@ final class MidiInput: NSObject, FlutterStreamHandler {
     }
     running = true
     sink?(["type": "ready"])
+    if bluetooth { keyboards?.start() }
     scan()
   }
 
@@ -111,23 +119,25 @@ final class MidiInput: NSObject, FlutterStreamHandler {
     run += 1
     system.close()
     sources = []
+    keyboards?.stop()
   }
 
   /// Compares what is connected now with what was; called for every change CoreMIDI reports.
   private func scan() {
     guard running else { return }
-    let present = system.sources()
+    let present = system.sources().filter { bluetooth || !system.isBluetooth($0) }
     for source in sources where !present.contains(source.endpoint) {
       system.disconnect(source.endpoint)
       sources.removeAll { $0.id == source.id }
       sink?(["type": "lost", "id": source.id, "timeUs": Self.nowUs()])
+      if source.bluetooth { keyboards?.lost() }
     }
     for endpoint in present where !sources.contains(where: { $0.endpoint == endpoint }) {
       connections += 1
-      let source = Source(endpoint: endpoint, id: String(connections))
+      let source = Source(endpoint: endpoint, id: String(connections), bluetooth: system.isBluetooth(endpoint))
       // Announced before connecting, so that the first bytes already have an owner.
       sources.append(source)
-      sink?(["type": "connected", "id": source.id, "name": system.name(endpoint)])
+      sink?(["type": "connected", "id": source.id, "name": system.name(endpoint), "bluetooth": source.bluetooth])
       if system.connect(endpoint, number: connections) != noErr {
         sources.removeLast()
         sink?(["type": "lost", "id": source.id, "timeUs": Self.nowUs()])
@@ -205,8 +215,9 @@ final class MidiInput: NSObject, FlutterStreamHandler {
   static func nowUs() -> Int64 { Int64(CACurrentMediaTime() * 1_000_000) }
 }
 
-/// `MidiSystem` over CoreMIDI. Only keyboards on a cable: Bluetooth is O2-162, network sessions are not
-/// used, and sources made by apps are read in debug builds only (the virtual keyboard).
+/// `MidiSystem` over CoreMIDI. Bluetooth keyboards are listed too; `MidiInput` reads them only when Dart
+/// asks for it (O2-162). Network sessions are not used, and sources made by apps are read in debug
+/// builds only (the virtual keyboard).
 final class CoreMidiSystem: MidiSystem {
   /// One client for the whole process, never disposed: after an app's last client the MIDI server may
   /// end, and then no new client can be made (MIDIServices.h, MIDIClientDispose).
@@ -269,7 +280,13 @@ final class CoreMidiSystem: MidiSystem {
   static func isKeyboard(offline: Bool, isVirtual: Bool, includeVirtual: Bool, driver: String) -> Bool {
     if offline { return false }
     if isVirtual { return includeVirtual }
-    return !driver.contains("Bluetooth") && !driver.contains("RTP")
+    return !driver.contains("RTP")
+  }
+
+  static func isBluetooth(driver: String) -> Bool { driver.contains("Bluetooth") }
+
+  func isBluetooth(_ source: MIDIEndpointRef) -> Bool {
+    Self.isBluetooth(driver: Self.text(source, kMIDIPropertyDriverOwner))
   }
 
   func name(_ source: MIDIEndpointRef) -> String { Self.text(source, kMIDIPropertyDisplayName) }

@@ -271,7 +271,7 @@ void main() {
     // OST-189 adds exactly one (accountConflict): 4 + 1 = 5.
     // OST-085 adds exactly two (ageFirst, ageFirstButton): 5 + 2 = 7.
     // O2-052 adds exactly one (restoreRequired): 7 + 1 = 8.
-    expect(MembershipCopy.all, hasLength(8));
+    expect(MembershipCopy.all, hasLength(11));
   });
 
   for (final tag in ['tr', 'ar', 'de', 'ja']) {

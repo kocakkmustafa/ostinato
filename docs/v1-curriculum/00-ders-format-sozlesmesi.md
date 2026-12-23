@@ -1,6 +1,6 @@
 # Ostinato v1 — Ders format sözleşmesi
 
-**Tarih:** 2026-10-31 · **Durum:** taslak (kurucu ve müzik öğretmeni incelemesi bekliyor)
+**Tarih:** 2026-10-31 · **Durum:** taslak (kurucu incelemesi bekliyor; öğretmen ya da uzman incelemesi yapılmadı)
 **Kapsam:** v1'deki 690 dersin her biri bu sözleşmeye uyar. Ders listeleri `10-gitar.md`, `20-ses.md`, `30-piyano.md`, `40-kulak-muzisyenlik.md` dosyalarında.
 
 Bu belge ders **gövde metni** içermez. Yalnızca her dersin hangi alanları taşıyacağını, ölçümün nasıl tanımlanacağını ve varsayılan değerleri sabitler. Gövde metinleri sonraki turda bu alanlara göre yazılır.
@@ -139,7 +139,7 @@ Kurs listelerinde ölçülen pratik şu kalıpla yazılır:
 - Özel ölçüt yazılmamışsa §6.2'deki **seviye varsayılanı** geçerlidir.
 - Ses kursunda notalar **kişisel tona taşınır**: dizi derece/solfej olarak yazılır (`1-2-3-2-1`), uygulama kullanıcının rahat menziline göre başlangıç perdesini seçer.
 
-### 6.2 Seviye varsayılanları (öneri; müzik öğretmeni onayı bekliyor)
+### 6.2 Seviye varsayılanları (kendi temkinli seçimimiz; dışarıdan onay yok)
 
 | Ölçüt | S1 | S2 | S3 | S4 |
 |---|---|---|---|---|
@@ -203,14 +203,16 @@ Her kursun **varsayılan** güvenlik notu her derste geçerlidir. Ek kodlar `Ref
 | **G1** | Gitar (varsayılan) | Parmak ucu hassasiyeti normaldir, keskin ağrı değildir. 20–30 dk'da bir mola. Sıkmadan bas |
 | **G2** | Barre, esneme, hız, dayanıklılık | Başparmak ve bilekte gerilim artarsa tempoyu düşür ya da kısmi barre/alternatif şekil kullan. Tekrar sayısı sınırlı |
 | **G3** | Elektro / amfi | Amfi ve kulaklık amfisi düşük seviyede. Mikrofon kalibrasyon testi geçilmeden ölçüm yok |
-| **V1** | Ses (varsayılan) | Ağrı, yanma, kısıklık, baş dönmesi ya da artan zorlanma olursa dur. Hasta, kısık ya da yorgunken söyleme. Nefes tutma yok. Sorun sürerse uygun bir uzmana başvur; uygulama değerlendirme yapmaz |
-| **V2** | Menzil, register geçişi, yüksek/alçak notalar | Yalnız **rahat** menzilde çalış; hedef nota rahat değilse oktav değiştir ya da atla. Menzil "genişletme" zorlama değildir |
-| **V3** | Gürlük, vurgu, dinamik | Bağırma yok. "Forte" = senin rahat güçlü sesin; mutlak dB hedefi yok |
-| **V4** | Uzun tutma, nefes | Nefes süresi yarış değildir; "sayım" okuma önerisidir. Baş dönmesinde dur |
-| **V5** | Çeviklik, melisma, blues perdeleri | Hafif ve yavaş başla; boğazı sıkma; yorgunlukta ders bitirilir |
+| **V1** | Ses (varsayılan) | Yalnızca kolay geldiği sürece söyle. Ağrı, yanma, baş dönmesi ya da nefes darlığı hissedersen, sesin yorulur ya da kısılırsa, boğazın tahriş olmuş gibiyse veya söylemek gittikçe daha çok çaba istiyorsa bugünlük dur. Hastayken ya da sesin kısık veya yorgunken söyleme. Nefesini tutma, zorlama, fısıldama. Sesindeki değişiklik iki haftadan uzun sürerse ya da tekrar tekrar geri gelirse doktora git. Göğüs ağrın olursa, nefes almakta zorlanırsan ya da bayılırsan acil yardım al. Bu uygulama zorlanmayı duyamaz ve sesini değerlendirmez. |
+| **V2** | Menzil, register geçişi, yüksek/alçak notalar | Yalnızca kolay gelen notaları söyle. Bir nota sıkışık geliyorsa ya da zorlama istiyorsa onu atla. |
+| **V3** | Gürlük, vurgu, dinamik | Burada gür, sessiz bir odanın öbür ucundaki biriyle konuşurken kullandığın ses demektir, daha fazlası değil. Asla zorlama, asla bağırma. Zorladıysan dur ve sesini 30 dakika dinlendir. Daha yumuşak söylemek de aynı sayılır. |
+| **V4** | Uzun tutma, nefes | Nefes uzunluğu yarış değildir. İstediğin zaman nefes al. Başın dönerse ya da nefesin daralırsa bugünlük söylemeyi bırak, otur ya da uzan ve normal nefes al. Birkaç dakika sonra nefesin hâlâ darsa acil yardım al. Baş dönmesi geçmezse ya da geri gelirse doktora git. |
+| **V5** | Çeviklik, melisma, blues perdeleri | Hafif ve yavaş başla. Ancak yavaş hâli kolaysa hızlan. Boğazın sıkışırsa ya da sesin yorulursa bugünlük söylemeyi bırak. |
 | **P1** | Piyano (varsayılan) | Omuz, bilek ve parmakta gevşeklik; ağrıda dur. Bank yüksekliği ve ayak desteği |
 | **P2** | Gam hızı, Hanon, esneme, oktav | Elin kapasitesini aşan açıklıkta zorlama yok; tekrar sayısı ve tempo sınırlı |
 | **E1** | Kulak (varsayılan) | Söyleme görevleri V1'e tabidir; söylemek istemeyen kullanıcı için D alternatifi sunulur |
+
+V1–V5 metinlerinin tek kaynağı `lib/app/voice/voice_copy.dart` dosyasıdır (O2-155); buradaki satırlar onun Türkçesidir. Sınırlar kendi temkinli seçimimizdir; bir uzman denetlemedi.
 
 ---
 

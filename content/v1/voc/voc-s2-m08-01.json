@@ -45,8 +45,8 @@
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "In the second round, the stressed word is at least 3 dB louder than the rest of the line. Loudness is compared within your own line only.",
-        "tr": "İkinci turda vurgulu sözcük dizinin kalanından en az 3 dB daha gür. Gürlük yalnız kendi dizin içinde karşılaştırılır."
+        "en": "In the second round, the stressed word is at least 3 dB louder than the rest of the line. Loudness is compared within your own line only. The difference in loudness is only a hint and never fails the task.",
+        "tr": "İkinci turda vurgulu sözcük dizinin kalanından en az 3 dB daha gür. Gürlük yalnız kendi dizin içinde karşılaştırılır. Ses yüksekliği farkı yalnızca ipucudur ve görevi asla bozmaz."
       }
     }
   },

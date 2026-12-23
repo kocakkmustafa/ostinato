@@ -67,8 +67,19 @@ const bool ostinatoProgressSyncAvailable = false;
 /// request or status call is ever made, and the purchase rule is unchanged.
 /// Turning it on needs a separate founder approval, store text/declaration
 /// updates and Core's server side deployed. Rollback: leave this false (or
-/// revert the PR); a device that already holds the permanent block keeps it.
+/// revert the PR); a device that already holds the permanent block keeps it,
+/// and one that kept an "under 13" answer gets no ordinary sign-up (O2-057).
 const bool ostinatoParentalConsentEnabled = false;
+
+/// O2-057 (legal answer accepted, founder's word 2026-12-22, O1 and O3): an
+/// account that never stated its age is asked once at every start until it
+/// answers, and its account page stays limited until then. Practice, progress
+/// and a paid right are not touched. While false (default) the question is
+/// only on the account and membership pages, as before. Core's age table
+/// (`20261222180000_motion_age_table.sql`) must be live before any build with
+/// this Core is published, also with this switch off. Rollback: leave this
+/// false (or revert the PR); nothing is stored for it.
+const bool ostinatoAgeQuestionAtOpening = false;
 
 /// O2-161: keyboard input by cable (`lib/app/midi/`, `MidiInput.swift`,
 /// `MidiInput.kt`). While false the app makes no keyboard object and never
@@ -77,6 +88,15 @@ const bool ostinatoParentalConsentEnabled = false;
 /// both systems, and the piano screen that uses it (O2-164). Nothing is
 /// stored. Rollback: leave this false (or revert the PR).
 const bool ostinatoMidiKeyboardAvailable = false;
+
+/// O2-162: keyboard input over Bluetooth, on top of
+/// [ostinatoMidiKeyboardAvailable]. While false no Bluetooth keyboard is read,
+/// nothing is searched or asked, and the Android package declares no Bluetooth
+/// permission: `android/app/build.gradle.kts` reads this line and adds
+/// `src/bluetoothMidi/AndroidManifest.xml` only when it is true. Before this
+/// opens: a real Bluetooth keyboard on both systems. Rollback: leave this
+/// false (or revert the PR).
+const bool ostinatoMidiBluetoothAvailable = false;
 
 /// OST-007: while false the settings row for crash reports is hidden and the
 /// consent answers no, so nothing is asked and nothing is sent. The sender

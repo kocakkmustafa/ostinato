@@ -68,6 +68,24 @@ final class AccountDeleteTransport {
   final List<String> permanentReceiptQueries = [];
   bool aliceUserMissing = false;
 
+  /// The stored age of the signed-in account; empty = it never stated one.
+  List<Object> ageDeclarations = <Object>[
+    // Core 5832031 account page age read: a declared adult without consent row.
+    <String, Object>{
+      'birth_year_month': '1990-01',
+      'country': 'TR',
+      'policy_version': '2026-10-21.1',
+    },
+  ];
+
+  /// Rows of the account's parent consent.
+  List<Object> parentalConsents = <Object>[];
+  int ageReads = 0;
+  bool ageReadFails = false;
+
+  /// Bodies of the one-time age declaration.
+  final List<Map<String, dynamic>> declaredAges = [];
+
   /// The fixture's Auth client, so the refresh endpoint can echo its session.
   SupabaseClient? client;
 
@@ -152,17 +170,17 @@ final class AccountDeleteTransport {
     // Core 5832031 account page age read: a declared adult without consent row.
     if (request.method == 'GET' &&
         request.url.path.endsWith('/motion_age_declarations')) {
-      return _json(<Object>[
-        <String, Object>{
-          'birth_year_month': '1990-01',
-          'country': 'TR',
-          'policy_version': '2026-10-21.1',
-        },
-      ]);
+      ageReads++;
+      if (ageReadFails) return _json(<String, Object>{}, status: 400);
+      return _json(ageDeclarations);
+    }
+    if (request.url.path.endsWith('/motion_record_age_declaration')) {
+      declaredAges.add(jsonDecode(request.body) as Map<String, dynamic>);
+      return _json('adult');
     }
     if (request.method == 'GET' &&
         request.url.path.endsWith('/motion_parental_consents')) {
-      return _json(<Object>[]);
+      return _json(parentalConsents);
     }
     return _json(<String, Object>{});
   }

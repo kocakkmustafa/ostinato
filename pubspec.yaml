@@ -33,6 +33,11 @@ dependencies:
   # same links Core's membership page opens; already resolved via Core).
   url_launcher: 6.3.3
   intl: 0.20.3
+  # O2-059: the store plugin the shared Core already brings, same versions.
+  # Named here because the app reads whether a Google Play purchase still waits.
+  in_app_purchase: 3.3.1
+  in_app_purchase_android: 0.5.3
+  crypto: 3.0.7
   flutter:
     sdk: flutter
   flutter_localizations:
@@ -42,7 +47,7 @@ dependencies:
     git:
       url: https://github.com/kocakkmustafa/motion-core.git
       path: packages/motion_account
-      ref: 6bcbbda197943a24b3167b15b2a6376941243ff8
+      ref: 81ce82bf97b360f116bcb849da814e15e8a47576
   ostinato_posture:
     path: packages/ostinato_posture
   # OST-P0-002 (2026-08-19): şimdiye kadar `ostinato_audio` yalnız KENDİ
@@ -59,25 +64,25 @@ dependencies:
     git:
       url: https://github.com/kocakkmustafa/motion-core.git
       path: packages/motion_core
-      ref: 6bcbbda197943a24b3167b15b2a6376941243ff8
+      ref: 81ce82bf97b360f116bcb849da814e15e8a47576
   # Flutter bundle bytes are checked by the same pinned Core content contract.
   # Production manifests and media playback remain separate acceptance gates.
   motion_content:
     git:
       url: https://github.com/kocakkmustafa/motion-core.git
       path: packages/motion_content
-      ref: 6bcbbda197943a24b3167b15b2a6376941243ff8
+      ref: 81ce82bf97b360f116bcb849da814e15e8a47576
   motion_camera:
     git:
       url: https://github.com/kocakkmustafa/motion-core.git
-      ref: 6bcbbda197943a24b3167b15b2a6376941243ff8
+      ref: 81ce82bf97b360f116bcb849da814e15e8a47576
       path: packages/motion_camera
   # Core R1+ lesson lock (isLessonUnlocked); same pin as motion_account.
   motion_entitlements:
     git:
       url: https://github.com/kocakkmustafa/motion-core.git
       path: packages/motion_entitlements
-      ref: 6bcbbda197943a24b3167b15b2a6376941243ff8
+      ref: 81ce82bf97b360f116bcb849da814e15e8a47576
 
   # Microphone permission (privacy-critical path): exact pin (OST-223).
   # 13.0.2 pulls permission_handler_android >=14.1.0, where Android `status`
@@ -107,6 +112,8 @@ dependencies:
   native_toolchain_rust: 1.1.2
 
 dev_dependencies:
+  # O2-059: a played Google Play for the pending purchase test.
+  in_app_purchase_platform_interface: 1.4.1
   http: 1.7.0
   # OST-246: first-party asset transformer (assets/l10n packs compact); no third-party dependency.
   l10n_compact:

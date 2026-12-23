@@ -45,8 +45,8 @@
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "On each swell, the middle is at least 5 dB louder than the start and the end, and the pitch stays within 40 cents. On the steps, Level 2 pitch accuracy.",
-        "tr": "Her şişirmede orta kısım başından ve sonundan en az 5 dB daha gür ve perde 40 cent içinde kalır. Basamaklarda Seviye 2 perde ölçütü."
+        "en": "On each swell, the middle is at least 5 dB louder than the start and the end, and the pitch stays within 40 cents. On the steps, Level 2 pitch accuracy. The difference in loudness is only a hint and never fails the task.",
+        "tr": "Her şişirmede orta kısım başından ve sonundan en az 5 dB daha gür ve perde 40 cent içinde kalır. Basamaklarda Seviye 2 perde ölçütü. Ses yüksekliği farkı yalnızca ipucudur ve görevi asla bozmaz."
       }
     }
   },
@@ -101,8 +101,8 @@
     }
   ],
   "adaptation": {
-    "en": "If the throat tightens, return to speaking volume and practise only the fade; a smaller range of loudness is fine.",
-    "tr": "Boğaz sıkışırsa konuşma gürlüğüne dön ve yalnız sönmeyi çalış; daha küçük bir gürlük aralığı uygundur."
+    "en": "If your throat feels tight, stop and rest your voice for 30 minutes.",
+    "tr": "Boğazın sıkışırsa dur ve sesini 30 dakika dinlendir."
   },
   "legacy": "R: vocal-18",
   "minutes": 8,

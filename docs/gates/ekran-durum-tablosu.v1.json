@@ -69,6 +69,15 @@
    "yükleniyor": "lib/app/practice/setup/mic_health_screen.dart «_loaded = true» okuma bitene dek gövde yok",
    "çevrimdışı": "YOK — salt yerel ekran: ağ çağrısı yok (çevrimdışı iken davranış değişmez)"
   },
+  "MidiKeyboardScreen": {
+   "dosya": "lib/app/midi/midi_keyboard_screen.dart",
+   "tür": "menü",
+   "yol": "StageHome > Settings > Music keyboard",
+   "boş": "lib/app/midi/midi_keyboard_screen.dart «midi-none-connected» bağlı klavye yok satırı + diğer yollar",
+   "hata": "lib/app/midi/midi_keyboard_screen.dart «BluetoothPairingStep.notConnected => MidiKeyboardCopy.notConnected» her Bluetooth sonucu ve ölçüm sonucu kendi satırıyla; okunamayan değer bilinmiyor sayılır",
+   "yükleniyor": "lib/app/midi/midi_keyboard_screen.dart «BluetoothPairingStep.connecting => MidiKeyboardCopy.connecting» bağlanırken; sayfanın kendisi senkron çizilir",
+   "çevrimdışı": "YOK — salt yerel ekran: ağ çağrısı yok (çevrimdışı iken davranış değişmez)"
+  },
   "TunerScreen": {
    "dosya": "lib/app/tuner/tuner_screen.dart",
    "tür": "menü",
@@ -148,6 +157,15 @@
    "boş": "YOK — alıştırma içeriği sabit",
    "hata": "lib/app/drill/drill_screen.dart «ReferenceListenState.unavailable» referans ses yok",
    "yükleniyor": "YOK — senkron çizilir",
+   "çevrimdışı": "YOK — salt yerel ekran: ağ çağrısı yok (çevrimdışı iken davranış değişmez)"
+  },
+  "VoiceTaskScreen": {
+   "dosya": "lib/app/voice/voice_task_screen.dart",
+   "tür": "menü",
+   "yol": "StageHome > list > Reader > Voice screen",
+   "boş": "lib/app/voice/voice_task_screen.dart «VoiceCopy.needsPitch» kendi sesi ölçülmemişse nedeni ve yolu yazılır; bugün kapalıysa saati yazılır",
+   "hata": "lib/app/voice/voice_task_screen.dart «_s.unreadable» kayıt okunamazsa açıklama + söylemeden devam yolu",
+   "yükleniyor": "lib/app/voice/voice_task_screen.dart «_s.state == null» yerel kayıt okunana dek yalnız başlık ve geri düğmesi",
    "çevrimdışı": "YOK — salt yerel ekran: ağ çağrısı yok (çevrimdışı iken davranış değişmez)"
   },
   "GuitarNoteObservationScreen": {

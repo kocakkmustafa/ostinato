@@ -478,10 +478,18 @@ void main() {
     // O2-089 adds 39 (ProgressSyncCopy, lesson progress between two phones): 11837 + 39 = 11876.
     // O2-052 adds 1 (MembershipCopy.restoreRequired): 11876 + 1 = 11877.
     // O2-060 adds 25 (AccountRemovalCopy: sign-out question, removal receipt, recent sign-in): 11877 + 25 = 11902.
-    // O2-095/O2-096: 389 new texts, 318 replaced ones taken out: 11973.
-    // Merge of app main b6dc9583 (O2-080, O2-144): 11973, main rules sentence replaced one for one = 11973.
-    // Test repair: 5 replaced lesson and safety texts pruned: 11968.
-    expect(appMessageIds, hasLength(11968));
+    // O2-059 adds 3 (MembershipCopy: approval pending, purchase over, purchase waits for the age): 11902 + 3 = 11905.
+    // O2-162 adds 30 (MidiKeyboardCopy: the music keyboard page): 11905 + 30 = 11935.
+    // O2-155 part 1: new wording in five voice lessons: 11935 + 21 - 17,
+    // and 9 - 8 after its review = 11940;
+    // O2-155 part 2 adds the 72 texts of the voice screen: 11940 + 72 = 12012;
+    // its lesson texts, new less unused: 12012 + 2 = 12014;
+    // after its reviews: 28 - 26 lesson texts and two screen texts = 12018.
+    // The top tempo named in seven lessons splits one shared text: + 1 = 12019.
+    // O2-095/O2-096: 389 new texts, 318 replaced ones out, 5 more pruned after
+    // the test repair: 12019 + 66 = 12085. With main (O2-155) three voice texts
+    // are left without a user, taken out: 12082.
+    expect(appMessageIds, hasLength(12082));
     final ids = appMessageIds.values.toSet();
     for (final locale in ostinatoSupportedLocales) {
       final tag = canonicalLanguageTag(locale);

@@ -235,12 +235,18 @@ void main() {
     // voice or piano course, with the reason it may stay. A new hit fails the
     // test; a listed hit that disappears fails it too (remove it here).
     const known = <String, String>{
+      'midi-keyboard.json#intro':
+          'O2-162: the piano is the connected instrument, not the course; the '
+          'page is closed behind ostinatoMidiKeyboardAvailable',
       'v1-course.json#reasonPiano':
           'reason text of the closed piano course, unreachable while it is closed',
       'retention.json#voiceRest':
           'OST-178 (UI owner): voice rest day sentence, open ticket',
       'retention.json#voiceRestNote':
           'OST-178 (UI owner): voice rest day sentence, open ticket',
+      'voice.json#closedUntil':
+          'O2-155: says that the voice of the person rests, not the course; the '
+          'screen belongs to the closed voice course',
     };
     final enName = RegExp(
       r'\bvoice (course|rest)|\bpiano\b',

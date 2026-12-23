@@ -542,6 +542,7 @@ class CheckCoverageTest(unittest.TestCase):
         "lib/app/drill/drill_copy.dart",
         "lib/app/first_minutes/first_minutes_copy.dart",
         "lib/app/membership_copy.dart",
+        "lib/app/midi/midi_keyboard_copy.dart",
         "lib/app/parental_consent/parental_consent_copy.dart",
         "lib/app/practice/camera/camera_lesson_copy.dart",
         "lib/app/practice/loop/ghost_screen_copy.dart",
@@ -560,6 +561,7 @@ class CheckCoverageTest(unittest.TestCase):
         "lib/app/sync/progress_sync_copy.dart",
         "lib/app/test_flow/test_flow_copy.dart",
         "lib/app/tuner/tuner_copy.dart",
+        "lib/app/voice/voice_copy.dart",
     )
 
     @staticmethod

@@ -1,9 +1,13 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart' show ValueListenable;
 import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
+import 'package:motion_account/motion_account.dart'
+    show MotionAccountLocalizations, MotionAccountString;
 
 import '../account_connection.dart';
+import '../age_question_host.dart';
 import '../app_theme.dart';
 import '../content.dart' show Discipline;
 import '../course_access.dart';
@@ -14,6 +18,7 @@ import '../design/ostinato_theme.dart';
 import '../design/ostinato_tokens.dart';
 import '../design/widgets.dart' show FocusRing;
 import '../ostinato_release_policy.dart';
+import '../membership_recheck.dart';
 import '../membership_resume.dart';
 import '../practice/loop/practice_result_screen.dart';
 import '../practice/loop/practice_loop_result_flow.dart';
@@ -309,6 +314,9 @@ class _StageHomeScreenState extends State<StageHomeScreen>
   bool _previewLock = false;
   bool get _busy => _playing || _previewLock;
 
+  /// O2-057: Play was tapped and the run is not there yet.
+  final _startUnderWay = ValueNotifier<bool>(false);
+
   /// The lesson shown must not be replaced now: a run (also one paused by a
   /// call or an app switch, which can go on), a preview or an open result.
   bool get _occupied =>
@@ -351,6 +359,15 @@ class _StageHomeScreenState extends State<StageHomeScreen>
   /// O2-087-T2: the same for a damaged weekly-goal file ([_noteWeekly]).
   bool _damagedWeekly = false;
   bool _startUnverified = false;
+
+  /// O2-059: nobody could say whether this account is a member. The stage says
+  /// so and asks again by itself ([MembershipRecheck]).
+  bool get _memberUnchecked => _recheck.wanted;
+  late final MembershipRecheck _recheck;
+
+  /// Play was tapped and the run has not begun yet.
+  bool _startWaits = false;
+  ValueListenable<int>? _opened;
   late final StageLayerManager _ownLayers = StageLayerManager();
   StageLayerManager get _layers => widget.layerManager ?? _ownLayers;
   final Map<StageHandle, FocusNode> _handleFocus = <StageHandle, FocusNode>{
@@ -384,6 +401,8 @@ class _StageHomeScreenState extends State<StageHomeScreen>
     super.initState();
     _layers.addListener(_onLayers);
     WidgetsBinding.instance.addObserver(this);
+    _recheck = MembershipRecheck(_askMemberAgain);
+    _listen.addListener(_afterListening);
     progressMerged.addListener(_afterMerge);
     unawaited(_readMuted());
     if (widget.openLibraryOnStart) {
@@ -564,6 +583,11 @@ class _StageHomeScreenState extends State<StageHomeScreen>
     _paidCheck =
         widget.paidAccessCheck ??
         AccountScope.maybeOf(context)?.connection?.hasPaidAccess;
+    final opened = AccountScope.maybeOf(context)?.connection?.membershipOpened;
+    if (opened != _opened) {
+      _opened?.removeListener(_afterOpened);
+      _opened = opened?..addListener(_afterOpened);
+    }
     final returns = MembershipReturn.of(context);
     final returned = _inited && returns != _membershipReturns;
     _membershipReturns = returns;
@@ -571,6 +595,8 @@ class _StageHomeScreenState extends State<StageHomeScreen>
     if (!_inited || id != _accountId) {
       _inited = true;
       _inResult = _owed = _memberSeen = _refreshing = _startedHere = false;
+      _startWaits = _startUnverified = false;
+      _recheck.wanted = false;
       _upNext = null;
       _accountId = id;
       _newerFile = _damagedFile = _damagedWeekly = false;
@@ -684,7 +710,9 @@ class _StageHomeScreenState extends State<StageHomeScreen>
           member = false;
           memberUnknown = true;
         }
-        if (!memberUnknown && id == _accountId) _memberSeen = member;
+        if (id != _accountId) return;
+        if (!memberUnknown) _memberSeen = member;
+        _noteUnchecked(memberUnknown);
       }
 
       bool measured(V1CourseLesson l) =>
@@ -708,7 +736,11 @@ class _StageHomeScreenState extends State<StageHomeScreen>
               .where(waits)
               .firstOrNull ??
           last;
-      if (place != null && !free(place)) await askMember();
+      if (place != null && !free(place)) {
+        await askMember();
+      } else if (id == _accountId) {
+        _noteUnchecked(false);
+      }
       // Without one the same rule among the free lessons; with the whole
       // course done, or nothing done and nothing open, the first of them.
       V1CourseLesson? pick = place != null && member ? place : null;
@@ -829,18 +861,24 @@ class _StageHomeScreenState extends State<StageHomeScreen>
     paidFeaturesAvailable: widget.paidFeaturesAvailable,
   );
 
-  void _show(_StageLoad load) => setState(() {
-    if (_shownLessonId != load.data?.lesson.id) _epoch++;
-    _fresh = load;
-    _sessionMiss = null;
-    _ranThisSession = _startedHere = false;
-  });
+  void _show(_StageLoad load) {
+    final moves = _shownLessonId != load.data?.lesson.id;
+    setState(() {
+      if (moves) _epoch++;
+      _fresh = load;
+      _sessionMiss = null;
+      _ranThisSession = _startedHere = _startWaits = false;
+    });
+    // The sound of the lesson that leaves does not play on under the next one.
+    if (moves && _listen.busy) unawaited(_listen.stop());
+  }
 
   /// Play was tapped: an answer still on its way must not rebuild the screen
   /// under the start (the microphone question may be open). It is asked again
   /// when the run ends.
   void _holdRefresh() {
-    _startedHere = true;
+    _lostStart?.cancel();
+    _startedHere = _startWaits = true;
     if (!_refreshing) return;
     _refreshing = false;
     _refreshTurn++;
@@ -853,6 +891,8 @@ class _StageHomeScreenState extends State<StageHomeScreen>
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted && _owed && !_occupied) unawaited(_refresh());
     });
+    // A timer or a sound that ended draws no frame by itself.
+    WidgetsBinding.instance.ensureVisualUpdate();
   }
 
   /// O2-072: a lesson was passed on the stage; is there one to go on with?
@@ -881,7 +921,7 @@ class _StageHomeScreenState extends State<StageHomeScreen>
   /// the lesson just played, so it stays.
   void _onResultClosed(ResultAction? action) {
     if (!mounted) return;
-    _inResult = false;
+    setState(() => _inResult = false); // the age question waits for it
     final next = _upNext;
     _upNext = null;
     if (action != null && action is! ResultActionNextLesson) return;
@@ -910,6 +950,48 @@ class _StageHomeScreenState extends State<StageHomeScreen>
     }
   }
 
+  void _noteUnchecked(bool unknown) {
+    // An answer also ends the notice of a refused Play.
+    if (!unknown) _setStartUnverified(false);
+    if (!mounted || unknown == _memberUnchecked) return;
+    setState(() => _recheck.wanted = unknown);
+  }
+
+  /// One quiet question while the membership could not be checked. [asked]:
+  /// the learner tapped "Try again", so the answer moves the stage at once.
+  Future<void> _askMemberAgain({bool asked = false}) async {
+    final check = _paidCheck;
+    final id = _accountId;
+    if (check == null || _playing) return;
+    final bool member;
+    try {
+      member = await check().timeout(widget.paidCheckTimeout);
+    } on Object {
+      return; // Still not known.
+    }
+    if (!mounted || id != _accountId) return;
+    _memberSeen = member;
+    _noteUnchecked(false);
+    _moveOn(asked: asked);
+  }
+
+  /// A purchase opened the membership while the stage was there (a parent can
+  /// approve much later).
+  void _afterOpened() {
+    if (mounted) _moveOn();
+  }
+
+  /// Reads again. A lesson that is played, listened to or was started in this
+  /// visit stays until its next pause, as in [_afterMerge].
+  void _moveOn({bool asked = false}) {
+    final inUse = _startedHere || _ranThisSession || _listen.busy;
+    if (_occupied || _startWaits || (inUse && !asked)) {
+      _owed = true;
+    } else {
+      unawaited(_refresh());
+    }
+  }
+
   void _retry() {
     // A block body: an arrow would hand `setState` the future (it asserts).
     setState(() {
@@ -923,6 +1005,28 @@ class _StageHomeScreenState extends State<StageHomeScreen>
     if (state == AppLifecycleState.resumed && _micOff) {
       unawaited(_recheckMic());
     }
+    if (state == AppLifecycleState.resumed) _endLostStart();
+  }
+
+  /// The microphone question can end without a start and without a word (the
+  /// app was away for too long). What waited for that start goes on.
+  void _endLostStart() {
+    _lostStart?.cancel();
+    if (!_startWaits || _admitting) return;
+    _lostStart = Timer(const Duration(seconds: 10), () {
+      if (mounted && _startWaits && !_busy) _notStarted();
+    });
+  }
+
+  Timer? _lostStart;
+
+  /// Play on a paid lesson waits for the membership answer or its page.
+  bool _admitting = false;
+
+  /// The reference sound ended: what it held back is read now.
+  void _afterListening() {
+    if (_listen.busy || _startWaits || _startedHere || _ranThisSession) return;
+    _settleOwed();
   }
 
   /// Read only (never asks): the learner may have allowed the microphone in
@@ -943,6 +1047,9 @@ class _StageHomeScreenState extends State<StageHomeScreen>
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
+    _recheck.dispose();
+    _lostStart?.cancel();
+    _opened?.removeListener(_afterOpened);
     progressMerged.removeListener(_afterMerge);
     _layers.removeListener(_onLayers);
     for (final deadline in _deadlines) {
@@ -955,6 +1062,7 @@ class _StageHomeScreenState extends State<StageHomeScreen>
     _closeFocus.dispose();
     _pc?.removeListener(_onRun);
     _listen.dispose();
+    _startUnderWay.dispose();
     _ownBudget.dispose();
     super.dispose();
   }
@@ -998,6 +1106,7 @@ class _StageHomeScreenState extends State<StageHomeScreen>
       setState(() => _micOff = false);
     }
     final playing = _pc?.running ?? false;
+    if (playing || failure != null) _startWaits = false;
     if (playing == _playing) return;
     _budget.playing = playing;
     _layers.locked = playing;
@@ -1038,6 +1147,7 @@ class _StageHomeScreenState extends State<StageHomeScreen>
   Future<bool> _admitPaid(String lessonId) async {
     _setStartUnverified(false);
     _holdRefresh();
+    _admitting = true;
     try {
       final check = _paidCheck;
       if (check != null) {
@@ -1049,18 +1159,23 @@ class _StageHomeScreenState extends State<StageHomeScreen>
         lessonId,
         paidFeaturesAvailable: widget.paidFeaturesAvailable,
       );
+      if (admitted) _noteUnchecked(false);
       if (!admitted) _notStarted();
       return admitted;
     } on Object {
       _setStartUnverified(true);
+      _noteUnchecked(true);
       _notStarted();
       return false;
+    } finally {
+      _admitting = false;
     }
   }
 
   /// The start was refused: nothing runs, so what it held back is read now.
   void _notStarted() {
-    _startedHere = false;
+    _lostStart?.cancel();
+    _startedHere = _startWaits = false;
     _settleOwed();
   }
 
@@ -1437,29 +1552,40 @@ class _StageHomeScreenState extends State<StageHomeScreen>
       child: Scaffold(
         key: const Key('stage-home'),
         backgroundColor: palette.surface,
-        body: SafeArea(
-          child: FutureBuilder<_StageLoad?>(
-            future: _data,
-            builder: (context, snap) {
-              final loading =
-                  _fresh == null &&
-                  snap.connectionState != ConnectionState.done;
-              final load = _fresh ?? (loading ? null : snap.data);
-              final data = load?.data;
-              _shownLessonId = data?.lesson.id;
-              // Failed or timed out: the honest error and a retry. The read
-              // worked and there is no measured lesson: not an error.
-              final body = data != null
-                  ? _stage(context, data)
-                  : StageBodyFit(
-                      child: _skeleton(
-                        context,
-                        failed: !loading && load == null,
-                        empty: load != null,
-                      ),
-                    );
-              return _withLayers(context, data, body);
-            },
+        body: ListenableBuilder(
+          listenable: Listenable.merge([_startUnderWay, _listen]),
+          builder: (context, child) => AgeQuestionHost(
+            idle:
+                !_layers.isOpen &&
+                !_occupied &&
+                !_startUnderWay.value &&
+                !_listen.busy,
+            child: child!,
+          ),
+          child: SafeArea(
+            child: FutureBuilder<_StageLoad?>(
+              future: _data,
+              builder: (context, snap) {
+                final loading =
+                    _fresh == null &&
+                    snap.connectionState != ConnectionState.done;
+                final load = _fresh ?? (loading ? null : snap.data);
+                final data = load?.data;
+                _shownLessonId = data?.lesson.id;
+                // Failed or timed out: the honest error and a retry. The read
+                // worked and there is no measured lesson: not an error.
+                final body = data != null
+                    ? _stage(context, data)
+                    : StageBodyFit(
+                        child: _skeleton(
+                          context,
+                          failed: !loading && load == null,
+                          empty: load != null,
+                        ),
+                      );
+                return _withLayers(context, data, body);
+              },
+            ),
           ),
         ),
       ),
@@ -1531,6 +1657,36 @@ class _StageHomeScreenState extends State<StageHomeScreen>
       ),
       _handles(context),
     ],
+  );
+
+  Widget _uncheckedNotice(BuildContext context) => Padding(
+    padding: const EdgeInsets.fromLTRB(
+      OstinatoSpace.lg,
+      OstinatoSpace.xsPlus,
+      OstinatoSpace.lg,
+      0,
+    ),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: <Widget>[
+        Semantics(
+          liveRegion: true,
+          container: true,
+          child: Text(
+            MotionAccountLocalizations.of(
+              context,
+            ).text(MotionAccountString.membershipVerificationFailed),
+            key: const Key('stage-member-unchecked'),
+            style: hankenText(size: OstinatoType.small),
+          ),
+        ),
+        TextButton(
+          key: const Key('stage-member-retry'),
+          onPressed: () => unawaited(_askMemberAgain(asked: true)),
+          child: Text(uiText(context, StageCopy.tryAgain)),
+        ),
+      ],
+    ),
   );
 
   Widget _stage(BuildContext context, _StageData data) {
@@ -1636,6 +1792,15 @@ class _StageHomeScreenState extends State<StageHomeScreen>
                 ),
               ),
             ),
+          // O2-059: the lesson shown is a free one because nobody could say
+          // whether the account is a member. Play starts it, so the way to ask
+          // again is its own button.
+          if (_memberUnchecked &&
+              !_startUnverified &&
+              !_startWaits &&
+              !_busy &&
+              !_inResult)
+            _uncheckedNotice(context),
           // Keyed: a notice above appears and goes; the practice screen
           // (and its run) must never be rebuilt because of it.
           Expanded(
@@ -1665,6 +1830,9 @@ class _StageHomeScreenState extends State<StageHomeScreen>
                 onStarted: () {
                   _tuningSeen = true;
                   _holdRefresh();
+                },
+                onStarting: (v) {
+                  if (mounted) _startUnderWay.value = v;
                 },
                 onPreviewChanged: _onPreview,
                 onRunRecorded: _afterRun,

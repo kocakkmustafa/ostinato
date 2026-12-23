@@ -5,19 +5,24 @@
 //   (b) metin kırpılmıyor (`RenderParagraph.didExceedMaxLines` yok).
 // Test adı: `<ekran> [<dil>]/<ölçek>x`.
 import 'dart:io';
+import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:permission_handler/permission_handler.dart';
+import 'package:ostinato/app/audio/mic_permission_gate.dart';
 import 'package:ostinato/app/account_connection.dart';
 import 'package:ostinato/app/account_removal/account_removal.dart';
 import 'package:ostinato/app/account_removal/account_removal_dialogs.dart';
 import 'package:ostinato/app/account_removal/removal_receipt.dart';
 import 'package:ostinato/app/account_removal/removal_receipt_view.dart';
 import 'package:ostinato/app/content.dart';
-import 'package:ostinato/app/crash_report/stored_crash_report_consent.dart';
 import 'package:ostinato/app/crash_report/crash_report_setting_card.dart';
+import 'package:ostinato/app/crash_report/stored_crash_report_consent.dart';
 import 'package:ostinato/app/cue_text.dart';
 import 'package:ostinato/app/design/ostinato_theme.dart';
+import 'package:ostinato/app/midi/midi_bluetooth_port.dart';
+import 'package:ostinato/app/midi/midi_keyboard_screen.dart';
 import 'package:ostinato/app/onboarding_store.dart';
 import 'package:ostinato/app/practice/loop/practice_progress_store.dart';
 import 'package:ostinato/app/progress_export.dart';
@@ -37,9 +42,15 @@ import 'package:ostinato/app/stage/stage_intro_screen.dart';
 import 'package:ostinato/app/sync/progress_sync.dart';
 import 'package:ostinato/main.dart' show OstinatoHome;
 import 'package:ostinato_posture/ostinato_posture.dart';
+import 'package:ostinato/app/voice/voice_line.dart';
+import 'package:ostinato/app/voice/voice_rules.dart';
+import 'package:ostinato/app/voice/voice_state.dart';
+import 'package:ostinato/app/voice/voice_task_screen.dart';
 
+import 'support/fake_midi_bluetooth.dart';
 import 'support/localized_widget_ready.dart';
 import 'support/overflow_rig.dart';
+import 'support/voice_screen_rig.dart';
 import 'support/shown_progress_sync.dart';
 import 'support/stage_root.dart';
 
@@ -126,6 +137,17 @@ void main() {
       store: InMemoryOnboardingStore(),
       onFinished: () {},
     ),
+    // O2-155: the first-time text with the doctor list, a task that is ready,
+    // and a closed day.
+    'ses-ilk': (c) => VoiceScreenRig(
+      kVoiceFirstHum,
+      state: const VoiceState(adult: true),
+    ).screen,
+    'ses-gorev': (c) => VoiceScreenRig('voc-s2-m08-01').screen,
+    'ses-kapali': (c) => VoiceScreenRig(
+      'voc-s1-m02-03',
+      state: voiceReady.closedUntil(voiceNoon.add(kVoiceTightRest)),
+    ).screen,
     'canli': (c) => LiveScreenRoute(
       discipline: c.guitar,
       lesson: c.lesson(LessonKind.scored),
@@ -154,6 +176,25 @@ void main() {
           if (stage) {
             await settleStageRoot(t);
             expect(find.byKey(const Key('practice-start')), findsOneWidget);
+          }
+          if (s.key.startsWith('ses-')) {
+            // The page is a lazy list: what is below the fold is built only
+            // when it is scrolled to, so every part is looked at in turn.
+            expect(find.byType(VoiceTaskScreen), findsOneWidget);
+            final position = t
+                .state<ScrollableState>(find.byType(Scrollable).first)
+                .position;
+            var line = false;
+            while (true) {
+              line |= find.byType(VoiceLine).evaluate().isNotEmpty;
+              expect(clippedParagraphs(t), isEmpty, reason: id);
+              if (position.extentAfter == 0) break;
+              position.jumpTo(
+                math.min(position.pixels + 300, position.maxScrollExtent),
+              );
+              await t.pump();
+            }
+            expect(line, s.key == 'ses-gorev', reason: '$id: pitch line');
           }
           // Canlı ekranın sahte kaynağı zamanlayıcı bırakmasın.
           if (s.key == 'canli') await t.pump(const Duration(milliseconds: 100));
@@ -209,6 +250,92 @@ void main() {
           final clipped = clippedParagraphs(t);
           expect(error, isNull, reason: '$id: taşma/istisna: $error');
           expect(clipped, isEmpty, reason: '$id: kırpılan metin: $clipped');
+        });
+      }
+    }
+  }
+
+  // O2-162: the music keyboard page is not in the Settings list while its flag
+  // is off, so it is drawn here with one keyboard: every Bluetooth answer, and
+  // the measurement while it runs and without a microphone.
+  for (final lang in overflowLanguages) {
+    for (final scale in overflowScales) {
+      for (final access in MidiBluetoothAccess.values) {
+        final id = 'midi-keyboard [$lang]/${scale}x/${access.name}';
+        testWidgets(id, (t) async {
+          final rig = MidiScreenRig()
+            ..bluetooth!.access = access
+            ..bluetooth!.paired = 1;
+          await pumpOverflowScreen(
+            t,
+            screen: rig.screen,
+            repo: ctx.repo,
+            cue: ctx.cue,
+            language: lang,
+            scale: scale,
+          );
+          expect(find.byType(MidiKeyboardScreen), findsOneWidget);
+          rig.port.appear('a');
+          await t.pump();
+          final connect = find.byKey(const Key('midi-bluetooth-connect'));
+          await t.ensureVisible(connect);
+          await t.pump();
+          await t.tap(connect);
+          await t.pump();
+          await t.pump(const Duration(seconds: 1));
+          if (access == MidiBluetoothAccess.ready) {
+            rig.bluetooth!.list!.complete(false);
+            await t.pump();
+            await t.pump();
+          }
+          expect(find.byKey(const Key('midi-timing')), findsOneWidget);
+          final error = t.takeException();
+          final clipped = clippedParagraphs(t);
+          await t.pumpWidget(const SizedBox());
+          await t.pump();
+          rig.keyboard.dispose();
+          expect(error, isNull, reason: '$id: $error');
+          expect(clipped, isEmpty, reason: '$id: $clipped');
+        });
+      }
+      for (final microphone in [true, false]) {
+        final id = 'midi-keyboard [$lang]/${scale}x/measure $microphone';
+        testWidgets(id, (t) async {
+          MicPermissionGate.knownGranted = true;
+          addTearDown(MicPermissionGate.resetForTest);
+          final rig = MidiScreenRig(bluetooth: false);
+          if (!microphone) rig.microphone = PermissionStatus.permanentlyDenied;
+          await pumpOverflowScreen(
+            t,
+            screen: rig.screen,
+            repo: ctx.repo,
+            cue: ctx.cue,
+            language: lang,
+            scale: scale,
+          );
+          expect(find.byType(MidiKeyboardScreen), findsOneWidget);
+          rig.port.appear('a');
+          await t.pump();
+          final measure = find.byKey(const Key('midi-measure'));
+          await t.ensureVisible(measure);
+          await t.pump();
+          await t.tap(measure);
+          for (var i = 0; i < 10; i++) {
+            await t.pump(const Duration(milliseconds: 1));
+          }
+          expect(
+            find.byKey(
+              Key(microphone ? 'midi-keys-heard' : 'midi-microphone-settings'),
+            ),
+            findsOneWidget,
+          );
+          final error = t.takeException();
+          final clipped = clippedParagraphs(t);
+          await t.pumpWidget(const SizedBox());
+          await t.pump();
+          rig.keyboard.dispose();
+          expect(error, isNull, reason: '$id: $error');
+          expect(clipped, isEmpty, reason: '$id: $clipped');
         });
       }
     }

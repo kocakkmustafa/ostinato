@@ -18,8 +18,8 @@
       "tr": "T8'de üstteki nota yine aynı notadır, yalnız daha yüksek. “Aynısı, ama yukarıda” hissini hedefle."
     },
     {
-      "en": "The app starts low in your range so the top note stays easy. If it is not comfortable, sing the interval downward or skip the task.",
-      "tr": "Uygulama üst nota rahat kalsın diye menzilinin alt tarafından başlar. Rahat değilse aralığı aşağı doğru söyle ya da görevi atla."
+      "en": "The app starts low in your range so the top note stays easy. If a note is not easy, leave it out.",
+      "tr": "Uygulama üst nota rahat kalsın diye menzilinin alt tarafından başlar. Bir nota kolay gelmiyorsa onu atla."
     },
     {
       "en": "Keep the top note light. A wide leap needs space, not force.",
@@ -43,8 +43,8 @@
       "A5"
     ],
     "task": {
-      "en": "Four intervals: do to the top do, top do to do, re to the top re, top re to re. Sing only where it feels easy. If a top note is not comfortable, sing that pair downward or skip it.",
-      "tr": "Dört aralık: do'dan üst do'ya, üst do'dan do'ya, re'den üst re'ye, üst re'den re'ye. Yalnız rahat olduğu yerde söyle. Bir üst nota rahat değilse o çifti aşağı doğru söyle ya da atla."
+      "en": "Four intervals: do to the top do, top do to do, re to the top re, top re to re. Sing only where it feels easy. If a note is not easy, leave it out.",
+      "tr": "Dört aralık: do'dan üst do'ya, üst do'dan do'ya, re'den üst re'ye, üst re'den re'ye. Yalnız rahat olduğu yerde söyle. Bir nota kolay gelmiyorsa onu atla."
     },
     "sequence": "1:q 1':h qr | 1':q 1:h qr | 2:q 2':h qr | 2':q 2:h qr",
     "pass": {
