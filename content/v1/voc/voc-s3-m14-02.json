@@ -7,8 +7,8 @@
   },
   "explanation": [
     {
-      "en": "Staccato means short and separated. On screen it is a dot over or under the note.",
-      "tr": "Staccato kısa ve ayrık demektir. Ekranda notanın üstünde ya da altında bir noktadır."
+      "en": "Staccato means short and separated. In printed music it is a dot over or under the note.",
+      "tr": "Staccato kısa ve ayrık demektir. Basılı notada, notanın üstünde ya da altında bir noktadır."
     },
     {
       "en": "Each note lasts half a click; the other half is silence. On screen these are eighth notes, each followed by an eighth rest.",
@@ -38,8 +38,8 @@
     "measurement": ["M"],
     "engineSteps": ["A3", "A5"],
     "task": {
-      "en": "After the count-in, sing 1-3-5-3-1 on a light 'ha' or 'hoo', one short note on each click, silent between notes. Rest for the rest of the bar and do it three times. Start at ♩=50 if you like; the lesson counts at ♩=70. Sing in your own octave.",
-      "tr": "Giriş sayımından sonra 1-3-5-3-1'i hafif bir 'ha' ya da 'hu' ile söyle; her klikte bir kısa nota, notalar arasında sessizlik. Ölçünün kalanında dinlen ve bunu üç kez yap. İstersen ♩=50'de başla; ders ♩=70'te sayılır. Kendi oktavında söyle."
+      "en": "After the count-in, sing 1-3-5-3-1 on a light 'ha' or 'hoo', one short note on each click, silent between notes. Rest for the rest of the bar and do it three times. Start at ♩=50 if you like; the goal is ♩=70. Sing in your own octave.",
+      "tr": "Giriş sayımından sonra 1-3-5-3-1'i hafif bir 'ha' ya da 'hu' ile söyle; her klikte bir kısa nota, notalar arasında sessizlik. Ölçünün kalanında dinlen ve bunu üç kez yap. İstersen ♩=50'de başla; hedef ♩=70. Kendi oktavında söyle."
     },
     "sequence": "1:e er 3:e er 5:e er 3:e er | 1:e er qr hr | ×3",
     "tempo": { "open": 70, "target": 70 },

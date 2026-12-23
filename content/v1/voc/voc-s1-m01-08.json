@@ -2,8 +2,8 @@
   "id": "voc-s1-m01-08",
   "title": { "en": "Microphone and room for singing", "tr": "Şarkı için mikrofon ve oda" },
   "goal": {
-    "en": "Sets the phone distance and the room so a 3-second hum is read with no “Couldn't hear”.",
-    "tr": "Telefon mesafesini ve odayı, 3 saniyelik bir mırıldanma “Duyamadım” olmadan okunacak şekilde ayarlar."
+    "en": "Sets the phone distance and the room so a 3-second hum shows as an unbroken line.",
+    "tr": "Telefon mesafesini ve odayı, 3 saniyelik bir mırıldanma kesintisiz bir çizgi olarak görünecek şekilde ayarlar."
   },
   "explanation": [
     {
@@ -19,16 +19,16 @@
       "tr": "Mikrofonu açıkta bırak. Kılıfın ya da parmağın üstünü kapatmadığından emin ol."
     },
     {
-      "en": "First stay silent for a few seconds while the app measures the room's noise floor. Then hum at your easy volume for about 3 seconds.",
-      "tr": "Önce uygulama odanın gürültü tabanını ölçerken birkaç saniye sessiz kal. Sonra rahat ses seviyende yaklaşık 3 saniye mırıldan."
+      "en": "First stay silent for a moment while the app listens to the room. Then hum at your easy volume for about 3 seconds.",
+      "tr": "Önce uygulama odayı dinlerken kısa bir süre sessiz kal. Sonra rahat ses seviyende yaklaşık 3 saniye mırıldan."
     },
     {
-      "en": "If the app says “Couldn't hear”, move closer or remove a noise. Don't sing louder to make up for distance.",
-      "tr": "Uygulama “Duyamadım” derse yaklaş ya da bir gürültüyü kaldır. Mesafeyi kapatmak için daha yüksek sesle söyleme."
+      "en": "If the line has gaps, move closer or remove a noise. Don't sing louder to make up for distance.",
+      "tr": "Çizgide boşluklar varsa yaklaş ya da bir gürültüyü kaldır. Mesafeyi kapatmak için daha yüksek sesle söyleme."
     },
     {
-      "en": "In later lessons with an accompaniment or a drone, use headphones so the speaker doesn't leak into the microphone.",
-      "tr": "Sonraki derslerde eşlik ya da dron çalarken kulaklık kullan; hoparlör sesi mikrofona sızmasın."
+      "en": "Sing without headphones and without a Bluetooth microphone: the app follows only the phone's own microphone.",
+      "tr": "Kulaklıksız ve Bluetooth mikrofonsuz söyle: uygulama yalnız telefonun kendi mikrofonunu izler."
     }
   ],
   "referenceAudio": {
@@ -42,8 +42,8 @@
     "measurement": ["M!"],
     "engineSteps": ["A5"],
     "task": {
-      "en": "Stay silent while the room is measured. Then hum on “mm” at your own comfortable pitch for about 3 seconds. If it doesn't pass, adjust the distance or the room and try again.",
-      "tr": "Oda ölçülürken sessiz kal. Sonra kendi rahat perdende “mm” ile yaklaşık 3 saniye mırıldan. Geçmezse mesafeyi ya da odayı ayarla ve yeniden dene."
+      "en": "Stay silent for a moment at the start. Then hum on “mm” at your own comfortable pitch for about 3 seconds. If the line has gaps, adjust the distance or the room and try again.",
+      "tr": "Başta kısa bir süre sessiz kal. Sonra kendi rahat perdende “mm” ile yaklaşık 3 saniye mırıldan. Çizgide boşluklar varsa mesafeyi ya da odayı ayarla ve yeniden dene."
     },
     "pass": {
       "levelDefault": false,
