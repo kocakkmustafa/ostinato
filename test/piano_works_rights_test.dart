@@ -113,6 +113,51 @@ void main() {
     );
   });
 
+  // What an open piano course could say about itself. A lesson that changes its
+  // group changes this table in the same commit.
+  test('how each lesson is judged, counted', () {
+    final groups = <String, List<String>>{};
+    for (final MapEntry(key: id, value: lesson) in piano.entries) {
+      final practice = lesson['practice'] as Map;
+      final group = practice.containsKey('sections')
+          ? 'test in parts'
+          : practice.containsKey('hands')
+          ? 'line played on the keys'
+          : practice.containsKey('drill')
+          ? 'questions on the screen'
+          : practice.containsKey('sequence')
+          ? 'rhythm clapped'
+          : lesson['fallback'] as String;
+      (groups[group] ??= []).add(id.substring(4));
+    }
+    expect(groups['line played on the keys'], hasLength(136));
+    expect(groups['test in parts'], hasLength(3));
+    expect(groups['questions on the screen'], hasLength(5));
+    expect(groups['rhythm clapped'], ['s1-m01-06']);
+    expect(groups['camera'], unorderedEquals(['s1-m01-01', 's1-m01-02']));
+    expect(groups['noEngine'], unorderedEquals(['s1-m01-08', 's2-m09-10']));
+    // Their texts ask for a new line at every try; the app writes none yet, so
+    // the person ticks them off, or they stay unjudged.
+    expect(
+      groups['selfCheck'],
+      unorderedEquals([
+        's1-m01-04',
+        's1-m04-09',
+        's2-m09-03',
+        's2-m09-04',
+        's2-m09-05',
+        's2-m09-08',
+        's2-m09-09',
+        's3-m13-11',
+      ]),
+    );
+    expect(
+      groups['held'],
+      unorderedEquals(['s2-m09-11', 's3-m13-12', 's3-m14-16']),
+    );
+    expect(groups, hasLength(8));
+  });
+
   test('the pieces of the repertoire module are all in the pool', () {
     expect((works['pno-s3-m14-16'] as Map)['members'], [
       for (var n = 4; n <= 13; n++) 'pno-s3-m14-${'$n'.padLeft(2, '0')}',

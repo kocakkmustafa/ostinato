@@ -351,10 +351,24 @@ void main() {
   // the page.
   for (final lang in overflowLanguages) {
     for (final scale in overflowScales) {
-      for (final state in ['choice', 'run', 'result', 'lost']) {
-        final id = 'piano-line [$lang]/${scale}x/$state';
+      for (final (state, inTest) in const [
+        ('choice', false),
+        ('run', false),
+        ('result', false),
+        ('lost', false),
+        // O2-166: the same page as one part of a level test.
+        ('choice', true),
+        ('result', true),
+      ]) {
+        final id =
+            'piano-line [$lang]/${scale}x/$state${inTest ? '-test' : ''}';
         testWidgets(id, (t) async {
-          final rig = PianoRig(pianoLesson('pno-s1-m02-02'));
+          final rig = PianoRig(
+            pianoLesson('pno-s1-m02-02'),
+            test: inTest
+                ? PianoTestTry(hearFirst: true, onResult: (_) {})
+                : null,
+          );
           expect(rig.screen, isA<PianoTaskScreen>());
           await pumpOverflowScreen(
             t,
@@ -393,7 +407,7 @@ void main() {
               Key(switch (state) {
                 'choice' => 'piano-input-microphone',
                 'run' => 'piano-status',
-                'result' => 'piano-result',
+                'result' => inTest ? 'piano-back-to-test' : 'piano-result',
                 _ => 'piano-failure',
               }),
               skipOffstage: false,
