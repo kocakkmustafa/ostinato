@@ -20,12 +20,15 @@ import 'package:ostinato/app/content.dart';
 import 'package:ostinato/app/cue_text.dart';
 import 'package:ostinato/app/design/app_scope.dart';
 
+import 'em_wide_signs.dart';
+
 /// Gerçek paketlenmiş yazı tipleri (pubspec `fonts:` ile aynı dosyalar).
 Future<void> loadRealFonts() async {
   Future<void> family(String name, List<String> files) async {
     final loader = FontLoader(name);
     for (final f in files) {
-      final Uint8List b = File(f).readAsBytesSync();
+      final Uint8List raw = File(f).readAsBytesSync();
+      final Uint8List b = f.endsWith('.ttf') ? withEmWideSigns(raw) : raw;
       loader.addFont(Future<ByteData>.value(ByteData.sublistView(b)));
     }
     await loader.load();
@@ -81,10 +84,24 @@ const List<String> longestLanguages = <String>[
   'pl',
 ];
 
-/// Matrisin dil birleşimi (de ve fr iki listede de; bir kez koşar).
+/// The other six of the 14 languages (O2-116, condition L4). Japanese, Korean and
+/// Chinese signs get their true width in `em_wide_signs.dart`. Hindi letters are
+/// drawn as the "missing" box; measured over 2,139 texts that is 1.19 times as
+/// wide as a real Hindi font (median), so it does not hide an overflow.
+const List<String> otherLanguages = <String>[
+  'tr',
+  'ja',
+  'ko',
+  'zh-Hans',
+  'hi',
+  'id',
+];
+
+/// Matrisin dil birleşimi: 14 dilin tamamı (de ve fr iki listede; bir kez koşar).
 final List<String> overflowLanguages = <String>{
   ...coreLanguages,
   ...longestLanguages,
+  ...otherLanguages,
 }.toList();
 
 /// 360×640 mantıksal piksel, dpr 1 (en dar yaygın Android).
