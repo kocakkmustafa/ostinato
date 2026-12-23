@@ -35,6 +35,8 @@ import '../device_accuracy_copy.dart';
 import '../sync/account_progress.dart';
 import '../sync/progress_sync_copy.dart';
 import '../ui_copy.dart';
+import '../usage_events/usage_event_copy.dart';
+import '../usage_events/usage_moment.dart';
 import '../voice/voice_store.dart';
 import 'progress_export_card.dart';
 import 'progress_sync_card.dart';
@@ -85,6 +87,7 @@ class SettingsScreen extends StatelessWidget {
     this.crashReportRowVisible = ostinatoCrashReportSenderConfigured,
     this.crashReportChoice,
     this.crashReportRestricted,
+    this.usageRowVisible = ostinatoUsageEventsAvailable,
   });
 
   /// OST-131: wipes the signed-in (or local) account's lesson progress and
@@ -101,6 +104,9 @@ class SettingsScreen extends StatelessWidget {
   final bool crashReportRowVisible;
   final CrashReportChoice? crashReportChoice;
   final Future<bool> Function()? crashReportRestricted;
+
+  /// O2-131: the row for the usage events; tests pass true.
+  final bool usageRowVisible;
 
   /// FK4 settings; defaults to the app's [PracticeDisplayScope].
   final PracticeDisplayController? practiceDisplay;
@@ -279,6 +285,19 @@ class SettingsScreen extends StatelessWidget {
                   CrashReportSettingCard(
                     choice: choice,
                     isRestricted: crashReportRestricted ?? deviceIsRestricted,
+                  ),
+                  const SizedBox(height: OstinatoSpace.md),
+                ],
+              if (ostinatoUsageEventsInBuild && usageRowVisible)
+                if (CrashReportScope.usageOf(context)
+                    case final CrashReportChoice choice) ...<Widget>[
+                  CrashReportSettingCard(
+                    choice: choice,
+                    isRestricted: crashReportRestricted ?? deviceIsRestricted,
+                    name: 'usage-events',
+                    title: UsageEventCopy.settingTitle,
+                    body: UsageEventCopy.settingBody,
+                    who: UsageEventCopy.settingWho,
                   ),
                   const SizedBox(height: OstinatoSpace.md),
                 ],
@@ -592,6 +611,7 @@ class ProgressResetSettingCard extends StatelessWidget {
       accountUserId,
       directoryProvider: directoryProvider,
     ).reset(everywhere: everywhere);
+    if (accountUserId != null) noteUsage(UsageMoment.progressDeleted);
     // OST-080: the local ear weak-point record goes with the progress.
     await EarWeakPointsStore(
       accountUserId: accountUserId,

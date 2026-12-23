@@ -4,6 +4,8 @@ import 'package:motion_account/motion_account.dart';
 import 'package:motion_entitlements/motion_entitlements.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show FunctionException;
 
+import 'usage_events/usage_moment.dart';
+
 /// What the app root's purchase listener decided about one store update.
 /// [verified] is non-null only for a purchase or restore the server accepted;
 /// [failed] means the check itself could not run (the store event stays
@@ -176,12 +178,63 @@ class MembershipPurchaseHub {
   /// purchase answers it; no end while the store call is running.
   ({String userId, DateTime? until})? _restoreAsked;
 
+  /// Whether that account was a member already: then nothing comes back.
+  bool _restoreByMember = false;
+
   /// The account whose purchase waits for "Restore purchases". The refusal
   /// often arrives at launch, before any page listens (O2-052).
   String? _restoreRequiredFor;
   final _outcomes = StreamController<MembershipPurchaseOutcome>.broadcast();
   StreamSubscription<StorePurchaseUpdate>? _subscription;
   bool _disposed = false;
+
+  /// The account that chose a plan in this run of the app and has no last word
+  /// yet. A renewal comes from the store like a purchase; only this tells a
+  /// subscription that starts from one that goes on (O2-131). A purchase that
+  /// is approved after the app was started again is therefore not counted.
+  String? _choseFor;
+
+  /// The person chose [offer]: the store takes over.
+  Future<void> startPurchase(StoreProductRef offer) async {
+    _choseFor = account.currentUser?.id;
+    try {
+      await store.startPurchase(offer);
+    } on Object {
+      _choseFor = null;
+      rethrow;
+    }
+  }
+
+  /// [waited]: the purchase waited for approval, or for an answer that did not
+  /// come. The store then hands it over as restored when it is asked again.
+  void _noteOpened(
+    StorePurchaseUpdate update,
+    String? userId, {
+    required bool asked,
+    required bool waited,
+  }) {
+    if (userId == null || account.currentUser?.id != userId) return;
+    if (_choseFor == userId &&
+        (waited || update.kind == StorePurchaseKind.purchased)) {
+      _choseFor = null;
+      noteUsage(UsageMoment.subscriptionStarted);
+    } else if (asked && !_restoreByMember) {
+      noteUsage(UsageMoment.restored);
+    }
+  }
+
+  /// The last word on a purchase that opened nothing: a later renewal is not
+  /// the answer to the choice.
+  void _choiceAnswered(
+    StorePurchaseUpdate update,
+    String? userId, {
+    required bool waited,
+  }) {
+    if (_choseFor == userId &&
+        (waited || update.kind == StorePurchaseKind.purchased)) {
+      _choseFor = null;
+    }
+  }
 
   /// Every store update after the hub handled it. Broadcast: nobody listening
   /// (page closed) loses only the screen message, never the purchase.
@@ -365,9 +418,11 @@ class MembershipPurchaseHub {
 
   /// The "Restore purchases" button, and nothing else, calls this (O2-052).
   /// Only purchases the store restores for this account in answer to it are
-  /// sent as asked for by the person.
-  Future<void> restore() async {
+  /// sent as asked for by the person. [member]: the page shows an open
+  /// membership.
+  Future<void> restore({bool member = false}) async {
     final userId = account.currentUser?.id;
+    _restoreByMember = member;
     _restoreAsked = userId == null ? null : (userId: userId, until: null);
     final asked = _restoreAsked;
     try {
@@ -428,6 +483,7 @@ class MembershipPurchaseHub {
         _pendingFor.add(userId);
         _namedWaiting.add(userId);
       }
+      if (update.kind != StorePurchaseKind.pending) _choseFor = null;
       _emit(MembershipPurchaseOutcome(update));
       return;
     }
@@ -453,7 +509,11 @@ class MembershipPurchaseHub {
   ) async {
     // Counts as unsettled before anything is awaited: while the server thinks,
     // the page must not start a second payment.
-    (_kept[owner] ??= {})[key] = update;
+    final kept = _kept[owner] ??= {};
+    final waited =
+        _pendingFor.contains(owner) ||
+        kept[key]?.kind == StorePurchaseKind.purchased;
+    kept[key] = update;
     final asked = _answersRestore(update);
     bool unasked() =>
         asksStoreForUnfinished &&
@@ -488,6 +548,7 @@ class MembershipPurchaseHub {
       // failure, never access; nothing is cached. The cache is still dropped
       // so a remembered answer cannot outlive the check.
       account.invalidateMembershipCache();
+      _choiceAnswered(update, userId, waited: waited);
       final heard = _elsewhere[key]?.heard ?? <String>{};
       _settled(owner, update);
       _elsewhere[key] = (update: update, heard: heard..add(owner));
@@ -498,6 +559,7 @@ class MembershipPurchaseHub {
     } on MotionPurchaseRestoreRequired {
       account.invalidateMembershipCache();
       _settled(owner, update);
+      _choiceAnswered(update, userId, waited: waited);
       _restoreRequiredFor = userId;
       say(
         MembershipPurchaseOutcome(
@@ -526,6 +588,7 @@ class MembershipPurchaseHub {
       if (!finish.asked) {
         if (_isRefusal(error)) {
           _forget(owner, key);
+          _choiceAnswered(update, userId, waited: waited);
         } else {
           _waitForAge[owner]?.remove(key);
         }
@@ -551,11 +614,15 @@ class MembershipPurchaseHub {
     // No right on this phone although the server gave its last word: over, or
     // the phone's clock runs behind the server's, or the store hung.
     final ended = result == null && finish.asked;
-    if (!_disposed &&
-        (result != null ||
-            (ended && answer.status?.state == PurchaseState.entitled))) {
-      onOpened?.call();
+    final opened =
+        result != null ||
+        (ended && answer.status?.state == PurchaseState.entitled);
+    if (opened) {
+      _noteOpened(update, userId, asked: asked, waited: waited);
+    } else if (finish.asked) {
+      _choiceAnswered(update, userId, waited: waited);
     }
+    if (!_disposed && opened) onOpened?.call();
     say(
       MembershipPurchaseOutcome(
         update,
