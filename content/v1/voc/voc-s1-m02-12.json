@@ -5,8 +5,8 @@
     "tr": "Perde eşleştirme geçişi"
   },
   "goal": {
-    "en": "Matches 10 random notes from across their comfortable range within 35 cents.",
-    "tr": "Rahat menzilinin her yerinden 10 rastgele notayı 35 cent içinde eşleştirir."
+    "en": "Matches 10 random notes inside their comfortable range within 35 cents.",
+    "tr": "Rahat menzilinin içinden 10 rastgele notayı 35 cent içinde eşleştirir."
   },
   "explanation": [
     {

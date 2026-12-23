@@ -486,8 +486,12 @@ void main() {
     // its lesson texts, new less unused: 12012 + 2 = 12014;
     // after its reviews: 28 - 26 lesson texts and two screen texts = 12018.
     // The top tempo named in seven lessons splits one shared text: + 1 = 12019.
-    // O2-164 adds 53 (PianoCopy: the piano line page): 12019 + 53 = 12072.
-    expect(appMessageIds, hasLength(12072));
+    // O2-156: voice texts reworded or merged, seven unused vibrato texts
+    // removed: 5 pairs fewer in all, 12019 - 5 = 12014;
+    // after its reviews 6 more (shared texts that split): 12020;
+    // the 6 texts those reviews replaced are pruned: 12014.
+    // O2-164 adds 53 (PianoCopy: the piano line page): 12014 + 53 = 12067.
+    expect(appMessageIds, hasLength(12067));
     final ids = appMessageIds.values.toSet();
     for (final locale in ostinatoSupportedLocales) {
       final tag = canonicalLanguageTag(locale);

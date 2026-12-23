@@ -26,8 +26,8 @@
       "tr": "Cent çok küçük bir adımdır: 100 cent bir yarım ses eder. 50 cent içi aynı nota sayılır."
     },
     {
-      "en": "You can turn on a drone that keeps sounding the note while you sing. Headphones are recommended while the drone plays; from the speaker it leaks into the microphone.",
-      "tr": "Söylerken notayı çalmaya devam eden bir dron açabilirsin. Dron çalarken kulaklık önerilir; hoparlörden çalarsa mikrofona sızar."
+      "en": "If you lose the note, stop and play the sample again.",
+      "tr": "Notayı kaybedersen dur ve örneği yeniden dinle."
     }
   ],
   "referenceAudio": {
@@ -48,8 +48,8 @@
       "A5"
     ],
     "task": {
-      "en": "Listen to each of 6 notes and sing it back in your own octave for about two seconds. Turn the drone on if it helps.",
-      "tr": "6 notanın her birini dinle ve kendi oktavında yaklaşık iki saniye geri söyle. İşine yararsa dronu aç."
+      "en": "Listen to each of 6 notes and sing it back in your own octave for about two seconds.",
+      "tr": "6 notanın her birini dinle ve kendi oktavında yaklaşık iki saniye geri söyle."
     },
     "pass": {
       "levelDefault": false,
