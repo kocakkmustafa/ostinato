@@ -64,17 +64,9 @@ Kimlikler Core kodundan türetildi. Mağaza panelindeki varlıkları, durumları
 - **Hesap silme mağaza aboneliğini iptal etmez.** Silme iletişim kutusu ve review notu bunu söyler.
 - **Bilinmeyen sonuç erişim vermez:** zaman aşımı, ağ hatası veya doğrulanamayan yanıtta erişim kapalı kalır ve "üyelik doğrulanamadı" gösterilir.
 
-## 4. EN App Review notes (draft; replaces the "sales disabled" paragraph in RELEASE-REVIEW.md)
+## 4. EN App Review notes
 
-> Ostinato offers optional auto-renewable subscriptions: "Ostinato" (this app only; USD 11.99 per month or 69.99 per year) and "Motion+" (all five Motion apps by YULA Lab; USD 19.99 per month or 129.99 per year). Level 1 of the guitar course (39 lessons and a level test) and level 1 of the ear training course (24 lessons and a level test) are free without an account. Later levels need a subscription. Lesson titles and progress records always stay visible. To see the paywall, open the guitar course, open "Module 5" under "Level 2" and tap "One-minute changes: the method", or open the ear training course, open "Module 5" under "Level 2" and tap "Steps in the major scale". Both lessons are marked "Membership"; the module may still show as locked, but the tap opens the membership page.
->
-> To view the subscription options, open Settings > Account, sign in, and tap "Membership options". Prices and periods come from the App Store. The auto-renewal terms, Terms of Use (https://yulalab.com/terms) and Privacy Policy (https://yulalab.com/privacy/motion) are shown on the same screen. "Restore purchases" is available on that screen. Cancellation is done in the App Store subscription settings, which the app opens from "Manage subscription". Purchases are verified on our server before access is granted. Deleting the Motion account does not cancel a store subscription; the deletion dialog says so.
->
-> Accounts require age 13 or older. The age screen asks only month and year, with no preselected value. Where the App Store shares an age range (Declared Age Range), it can only tighten this check: an under-13 range blocks sign-up, and a declared age above the shared range must be corrected. If the user is under 13, account sign-up is blocked on that device. Users under their country's digital-consent age get a restricted account until a parent or guardian approves by email; a restricted account can still see the subscription offers, and purchases by users under 18 are subject to the App Store's family controls (Ask to Buy); account features stay limited until approval, and users under 13 cannot purchase. On-device practice remains available without an account.
->
-> Live camera posture practice and scoring are disabled in this release, also for subscribers.
->
-> Demo account: [entered privately in App Store Connect; not stored in the repository].
+Tek yer: [RELEASE-REVIEW.md](RELEASE-REVIEW.md), "EN reviewer notes: App Review note for 1.0.3". Burada duran eski metin (Motion+ satışı, sabit fiyatlar, yalnız girişle açılan üyelik sayfası) 1.0.3'e uymuyordu ve 2026-12-23'te kaldırıldı.
 
 ## 5. Sandbox kabul planı
 
