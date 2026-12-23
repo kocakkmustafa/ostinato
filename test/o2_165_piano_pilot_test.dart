@@ -252,6 +252,17 @@ void main() {
     );
   });
 
+  testWidgets('a second keyboard ends it before any number', (t) async {
+    final stage = _Stage(t);
+    stage.keyboard.start(stage);
+    stage.rig.port.plug('other', 'Desk piano');
+    await t.pump();
+    final lines = await _run(t, stage);
+    stage.keyboard.stop(stage);
+    expect(lines, contains('FAIL no other keyboard connected · Desk piano'));
+    expect(lines.where((l) => l.startsWith('|')), isEmpty);
+  });
+
   testWidgets('a refused keyboard is named', (t) async {
     final lines = await _run(t, _Stage(t, refuses: true));
     expect(_failed(lines), ['keyboard found']);

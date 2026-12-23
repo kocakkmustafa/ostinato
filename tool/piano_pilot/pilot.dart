@@ -222,15 +222,22 @@ final class PianoPilot {
       } on Object catch (e) {
         refused = 'the system refused the virtual keyboard: $e';
       }
-      if (_check(
+      final found = _check(
         'keyboard found',
         refused.isEmpty && await _plays(),
         refused,
-      )) {
-        final others = stage.keyboard.sources.value.where((s) => !_ours(s));
-        if (others.isNotEmpty) {
-          _say('ALSO CONNECTED: ${others.map((s) => s.name).join(', ')}');
-        }
+      );
+      final others = [
+        for (final s in stage.keyboard.sources.value)
+          if (!_ours(s)) s.name,
+      ];
+      // The page would listen to the other one.
+      if (found &&
+          _check(
+            'no other keyboard connected',
+            others.isEmpty,
+            others.join(', '),
+          )) {
         for (final (name, part) in [
           ('loss and order', _loss),
           ('key to screen', _response),
