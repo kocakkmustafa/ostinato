@@ -5,7 +5,7 @@
 //   pekistirme {notation, tab, beat}
 //   hatirlama  {preStartPreview, beat}
 //   bagimsiz   {} -> raf yalniz `ghost-item-none`
-// Bayrak `ostinatoGhostScreenOpen` kapaliyken (ghostLevel null) ekran main ile
+// Duz pratikte (ghostLevel null) ekran main ile
 // ayni.
 import 'dart:async';
 import 'dart:convert';
@@ -449,7 +449,7 @@ void main() {
   });
 
   group('f) sahne zinciri', () {
-    Future<Rig05f> stage(WidgetTester t, {required bool ghost}) async {
+    Future<Rig05f> stage(WidgetTester t) async {
       final rig = Rig05f();
       await boot05f(
         t,
@@ -457,7 +457,6 @@ void main() {
           rig,
           catalog,
           locale: 'tr',
-          ghost: ghost,
           ghostStore: MemoryGhostStore(
             const GhostState(level: GhostLevel.recall),
           ),
@@ -469,25 +468,8 @@ void main() {
       return rig;
     }
 
-    testWidgets('ghostOpen:false + depoda Hatirlama: gecikme yok, serit var', (
-      t,
-    ) async {
-      final rig = await stage(t, ghost: false);
-      expect(_strip, findsOneWidget);
-      await _tapStart(t);
-      await t.pump(const Duration(milliseconds: 50));
-      expect(_previewText, findsNothing);
-      await listen05f(t, rig);
-      expect(
-        rig.controller!.timeline,
-        isNotNull,
-        reason: 'kosu aninda basladi',
-      );
-      await dispose05f(t, rig);
-    });
-
-    testWidgets('ghostOpen:true + depoda Hatirlama: on izleme var', (t) async {
-      final rig = await stage(t, ghost: true);
+    testWidgets('depoda Hatirlama: on izleme var', (t) async {
+      final rig = await stage(t);
       expect(_hidden, findsOneWidget);
       await _tapStart(t);
       await t.pump(const Duration(milliseconds: 500));

@@ -9,31 +9,32 @@ Tanım: **menü derinliği** = kök yüzeyden ayar/gezinme menüsüyle ulaşıla
 | Ekran | Tür | Menü derinliği | Görev akışı derinliği | Yol |
 |---|---|---|---|---|
 | OnboardingScreen | kök | 0 | - | Onboarding |
-| LibraryScreen | kök | 0 | - | Library |
+| LibraryScreen | menü | 1 | - | StageHome > Library |
 | StageHomeScreen | kök | 0 | - | StageHome |
+| StageIntroScreen | kök | 0 | - | StageIntro |
 | FirstThreeMinutesScreen | kök | 0 | - | FirstThreeMinutes |
-| SettingsScreen | menü | 1 | - | Library > Settings |
-| MicrophoneHealthScreen | menü | 2 | - | Library > Settings > Mic health |
-| TunerScreen | menü | 1 | - | Library > Tuner |
-| InstrumentScreenRoute | menü | 1 | - | Library > Instrument |
-| CourseScreenRoute | menü | 2 | - | Library > Instrument > Course |
-| LessonScoredScreenRoute | menü | 3 | - | Library > Instrument > Course > Lesson |
-| LessonDemoScreenRoute | menü | 3 | - | Library > Instrument > Course > Lesson |
-| LessonLockedScreenRoute | menü | 3 | - | Library > Instrument > Course > Lesson |
-| V1PracticeListScreen | menü | 1 | - | Library > ear course |
-| V1LessonReaderScreen | menü | 2 | - | Library > ear course > Reader |
-| DrillScreen | menü | 3 | - | Library > ear course > Reader > Drill |
-| GuitarNoteObservationScreen | menü | 2 | - | Library > Instrument > Note observation |
-| SetupWizardScreen | menü | 3 | - | Library > Instrument > list > Setup |
-| PracticeLoopScreen | menü | 3 | - | Library > Instrument > list > Practice |
-| OstinatoMembershipPage | menü | 2 | - | Library > Settings > Membership |
-| SetupCheckScreenRoute | akış | - | 4 | Library > Instrument > Course > Lesson > Setup check |
-| LiveScreenRoute | akış | - | 5 | Library > Instrument > Course > Lesson > Setup check > Live |
-| ReviewScreenRoute | akış | - | 6 | Library > Instrument > Course > Lesson > Setup check > Live > Review |
-| PracticeResultScreen | akış | - | 4 | Library > Instrument > list > Practice > Result |
-| CameraHoldScreen | akış | - | 4 | Library > Instrument > list > Reader > Camera hold |
-| MirrorHoldScreen | akış | - | 4 | Library > Instrument > list > Reader > Mirror hold |
-| TestFlowScreen | akış | - | 3 | Library > ear course > Reader > Test flow |
-| SelfCheckPart | akış | - | 4 | Library > ear course > Reader > Test flow > Self-check |
+| SettingsScreen | menü | 1 | - | StageHome > Settings |
+| MicrophoneHealthScreen | menü | 2 | - | StageHome > Settings > Mic health |
+| TunerScreen | menü | 1 | - | StageHome > Tuner |
+| InstrumentScreenRoute | menü | 1 | - | StageHome > Instrument |
+| CourseScreenRoute | menü | 2 | - | StageHome > Instrument > Course |
+| LessonScoredScreenRoute | menü | 2 | - | StageHome > Library > Lesson |
+| LessonDemoScreenRoute | menü | 3 | - | StageHome > Instrument > Course > Lesson |
+| LessonLockedScreenRoute | menü | 3 | - | StageHome > Instrument > Course > Lesson |
+| V1PracticeListScreen | menü | 1 | - | StageHome > list |
+| V1LessonReaderScreen | menü | 2 | - | StageHome > list > Reader |
+| DrillScreen | menü | 3 | - | StageHome > list > Reader > Drill |
+| GuitarNoteObservationScreen | menü | 2 | - | StageHome > Instrument > Note observation |
+| SetupWizardScreen | menü | 1 | - | StageHome > Setup |
+| PracticeLoopScreen | menü | 2 | - | StageHome > list > Practice |
+| OstinatoMembershipPage | menü | 2 | - | StageHome > Settings > Membership |
+| SetupCheckScreenRoute | akış | - | 3 | StageHome > Library > Lesson > Setup check |
+| LiveScreenRoute | akış | - | 4 | StageHome > Library > Lesson > Setup check > Live |
+| ReviewScreenRoute | akış | - | 5 | StageHome > Library > Lesson > Setup check > Live > Review |
+| PracticeResultScreen | akış | - | 3 | StageHome > list > Practice > Result |
+| CameraHoldScreen | akış | - | 3 | StageHome > list > Reader > Camera hold |
+| MirrorHoldScreen | akış | - | 3 | StageHome > list > Reader > Mirror hold |
+| TestFlowScreen | akış | - | 3 | StageHome > ear course > Reader > Test flow |
+| SelfCheckPart | akış | - | 4 | StageHome > ear course > Reader > Test flow > Self-check |
 
-Durum hücreleri için JSON dosyasına bakın (27 ekran × 4 durum).
+Durum hücreleri için JSON dosyasına bakın (28 ekran × 4 durum).

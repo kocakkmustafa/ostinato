@@ -67,6 +67,28 @@ List<String> _open(V1CourseState s) => [
     if (value != V1UnitOpen.locked) key,
 ];
 
+final class _NoRuns implements V1PracticeProgress {
+  @override
+  Future<Map<String, V1PracticeRecord>> load() async => const {};
+  @override
+  Future<V1PracticeRecord> recordRun(
+    String lessonId,
+    PracticeRunSummary summary, {
+    DateTime? at,
+  }) => throw UnimplementedError();
+}
+
+final class _NoChecks implements V1LessonChecks {
+  @override
+  Future<Map<String, V1LessonCheck>> load() async => const {};
+  @override
+  Future<V1LessonCheck> record(
+    String lessonId,
+    V1CheckEvidence evidence, {
+    DateTime? at,
+  }) => throw UnimplementedError();
+}
+
 void main() {
   final now = {for (final c in _courses) c: _now(c)};
 
@@ -478,6 +500,59 @@ void main() {
       );
       // About the parts only: nobody is sent to reset whole progress.
       expect(find.text(TestFlowCopy.partsQuarantined.$1), findsOneWidget);
+    });
+
+    testWidgets('the course does not wait for the parts: it is shown, and the '
+        'half done test opens when they are read', (t) async {
+      final messenger = t.binding.defaultBinaryMessenger;
+      const channel = MethodChannel('plugins.flutter.io/path_provider');
+      final folder = Completer<String>();
+      messenger.setMockMethodCallHandler(channel, (_) => folder.future);
+      addTearDown(() => messenger.setMockMethodCallHandler(channel, null));
+      t.view.physicalSize = const Size(900, 12000);
+      t.view.devicePixelRatio = 1;
+      addTearDown(t.view.reset);
+      file(TestFlowStore.fileName).writeAsStringSync(
+        jsonEncode({
+          'schemaVersion': 1,
+          'lessons': {
+            'ear-s2-test': [
+              {'index': 1, 'passed': true, 'at': at(1)},
+            ],
+          },
+        }),
+      );
+      await t.pumpWidget(
+        practiceHost(
+          V1PracticeListScreen(
+            course: 'ear',
+            catalog: Future.value(now['ear']!),
+            progressFactory: (_) => _NoRuns(),
+            checksFactory: (_) => _NoChecks(),
+            paidFeaturesAvailable: false,
+          ),
+        ),
+      );
+      await t.pumpAndSettle();
+      IconData? shown() => t
+          .widget<Icon>(
+            find
+                .descendant(
+                  of: find.byKey(
+                    const PageStorageKey<String>('v1-course-unit-ear-s2-test'),
+                  ),
+                  matching: find.byType(Icon),
+                )
+                .first,
+          )
+          .icon;
+      expect(shown(), Icons.lock_outline);
+      folder.complete(dir.path);
+      await pumpUntilTrue(
+        t,
+        () => shown() == Icons.menu_book_outlined,
+        'the parts are read',
+      );
     });
 
     testWidgets('a part added at the end: only that one is asked', (t) async {

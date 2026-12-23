@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ostinato/app/account_removal/account_removal_copy.dart';
 import 'package:ostinato/app/app_message_ids.dart';
 import 'package:ostinato/app/app_translation_catalog.dart';
 import 'package:ostinato/app/sync/progress_sync_copy.dart';
@@ -62,6 +63,7 @@ void main() {
     'content/ui/ear-review-due.json': EarReviewDueCopy.all,
     'content/ui/crash-report.json': CrashReportCopy.all,
     'content/ui/progress-sync.json': ProgressSyncCopy.all,
+    'content/ui/account-removal.json': AccountRemovalCopy.all,
   };
 
   for (final entry in catalogs.entries) {

@@ -16,7 +16,7 @@ class PracticeGuideView {
   /// The stage's chosen help level (null = off).
   final GhostLevel? level;
 
-  /// The ghost screen is enabled AND the player turned it on.
+  /// The player turned the fading guides on (plain practice only).
   final bool ghostScreenOn;
   final GhostState ghost;
   final PracticeScore score;

@@ -66,12 +66,13 @@ class TempDirCase(unittest.TestCase):
 
 
 class PinTest(unittest.TestCase):
-    def test_pin_is_exactly_the_six_files_and_118_tests(self):
-        self.assertEqual(len(cau.EXPECTED_TESTS), 6)
-        self.assertEqual(sum(cau.EXPECTED_TESTS.values()), 118)
+    def test_pin_is_exactly_the_seven_files_and_133_tests(self):
+        self.assertEqual(len(cau.EXPECTED_TESTS), 7)
+        self.assertEqual(sum(cau.EXPECTED_TESTS.values()), 133)
         self.assertEqual(cau.EXPECTED_TESTS["PracticeDuplexCaptureTest"], 15)
         self.assertEqual(cau.EXPECTED_TESTS["PracticeAudioArbiterTest"], 53)
         self.assertEqual(cau.EXPECTED_TESTS["PracticeAudioArbiterChannelVendorIntegrationTest"], 2)
+        self.assertEqual(cau.EXPECTED_TESTS["MidiInputTest"], 15)
 
 
 class ResultsGreenTest(TempDirCase):
@@ -81,7 +82,7 @@ class ResultsGreenTest(TempDirCase):
         code, out = run_cli("--results-dir", str(self.dir))
         self.assertEqual(code, 0)
         self.assertIn("PASS_ANDROID_UNIT_EVIDENCE", out)
-        self.assertIn("tests=118", out)
+        self.assertIn("tests=133", out)
 
 
 class ResultsRedTest(TempDirCase):

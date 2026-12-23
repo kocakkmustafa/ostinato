@@ -275,7 +275,7 @@ void main() {
   });
   setUp(resetAudioCaptureCoordinatorForTest);
 
-  group('olcut1 flag closed', () {
+  group('olcut1 the stage is the root', () {
     late ContentRepository repo;
     late CueTextResolver cueText;
     setUpAll(() async {
@@ -284,14 +284,14 @@ void main() {
       cueText = await CueTextResolver.load();
     });
 
-    Widget home({bool? open, bool onboarded = true}) => ContentRepositoryScope(
+    Widget home({bool stub = false, bool onboarded = true}) => ContentRepositoryScope(
       repo: repo,
       cueText: cueText,
       child: MaterialApp(
         locale: const Locale('en'),
         supportedLocales: appSupportedLocales,
         localizationsDelegates: appLocalizationsDelegates,
-        home: open == null
+        home: !stub
             ? OstinatoHome(
                 repo: repo,
                 cueText: cueText,
@@ -303,7 +303,6 @@ void main() {
                 cueText: cueText,
                 store: InMemoryOnboardingStore(),
                 alreadyOnboarded: onboarded,
-                stageHomeOpen: open,
                 stageHomeBuilder: (_) => const Text('stage-stub'),
               ),
       ),
@@ -317,37 +316,28 @@ void main() {
           reason: 'root',
         );
 
-    testWidgets('the flag ships closed', (t) async {
-      expect(ostinatoStageHomeEnabled, isFalse);
-    });
-
-    testWidgets('default (flag closed): the root is the library', (t) async {
+    testWidgets('a returning learner: the root is the stage, not the library', (
+      t,
+    ) async {
       await t.pumpWidget(home());
-      await ready(t, find.byType(LibraryScreen));
-      expect(find.byType(LibraryScreen), findsOneWidget);
-      expect(find.byType(StageHomeScreen), findsNothing);
-      expect(find.byKey(const Key('stage-shelf')), findsNothing);
-      expect(find.byKey(const Key('stage-pinned-metronome')), findsNothing);
+      await ready(t, find.byType(StageHomeScreen));
+      expect(find.byType(StageHomeScreen), findsOneWidget);
+      expect(find.byType(LibraryScreen), findsNothing);
+      await t.pumpWidget(const SizedBox());
+      await t.pump(stageLoadTimeout);
     });
 
-    testWidgets('stageHomeOpen:false gives the library, no stage', (t) async {
-      await t.pumpWidget(home(open: false));
-      await ready(t, find.byType(LibraryScreen));
-      expect(find.byType(LibraryScreen), findsOneWidget);
-      expect(find.text('stage-stub'), findsNothing);
-    });
-
-    testWidgets('stageHomeOpen:true after the welcome: the stage', (t) async {
-      await t.pumpWidget(home(open: true));
+    testWidgets('the injected stage builder is used after the welcome', (
+      t,
+    ) async {
+      await t.pumpWidget(home(stub: true));
       await ready(t, find.text('stage-stub'));
       expect(find.text('stage-stub'), findsOneWidget);
       expect(find.byType(LibraryScreen), findsNothing);
     });
 
-    testWidgets('stageHomeOpen:true before the welcome: still the welcome', (
-      t,
-    ) async {
-      await t.pumpWidget(home(open: true, onboarded: false));
+    testWidgets('before the welcome: still the welcome', (t) async {
+      await t.pumpWidget(home(stub: true, onboarded: false));
       await t.pump();
       expect(find.text('stage-stub'), findsNothing);
       expect(find.byType(LibraryScreen), findsNothing);
@@ -549,10 +539,9 @@ void main() {
       expect(find.byKey(const Key('stage-pin-metronome')), findsOneWidget);
       expect(find.text('Metronom'), findsOneWidget);
       expect(find.text('Referans'), findsOneWidget);
-      // OST-UX-05g: the Help row only exists while the Ghost flag
-      // (`ostinatoGhostScreenOpen`, closed by default) is open.
-      expect(find.byKey(const Key('stage-help-row')), findsNothing);
-      expect(find.text('Yardım'), findsNothing);
+      // O2-073: the Help row is always there; its levels open on a tap.
+      expect(find.byKey(const Key('stage-help-row')), findsOneWidget);
+      expect(find.byKey(const Key('ghost-help-surface')), findsNothing);
       // Fully opaque: no blur, no glass layer, not in the glass budget.
       final shelf = find.byKey(const Key('stage-shelf'));
       expect(
@@ -1012,8 +1001,8 @@ void main() {
               await t.tap(find.byKey(const Key('stage-shelf-toggle')));
               await t.pump();
               await t.pump();
-              // 05g: no Help row while the Ghost flag is closed (default).
-              expect(find.byKey(const Key('stage-help-row')), findsNothing);
+              // O2-073: with the Help row in the shelf as well.
+              expect(find.byKey(const Key('stage-help-row')), findsOneWidget);
             }
             final start = find.byKey(const Key('practice-start'));
             expect(start, findsOneWidget);

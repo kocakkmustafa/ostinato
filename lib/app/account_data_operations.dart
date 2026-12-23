@@ -28,16 +28,38 @@ final class AccountDataOperations {
     final owner = _owner(directory);
     // A media prerequisite may hold the erase queue. New writers must reject
     // before joining that queue, while the inner check covers a later retire.
-    if (writing && owner.retired) {
+    if (writing && owner.refusesWrites) {
       throw StateError('This local account has been deleted');
     }
     return owner.queue.run(() {
-      if (writing && owner.retired) {
+      if (writing && owner.refusesWrites) {
         throw StateError('This local account has been deleted');
       }
       return operation(directory);
     });
   });
+
+  /// O2-060: a sign-out that takes the account's data off this phone. New
+  /// writers are refused at once; admitted ones finish first. Then the whole
+  /// directory moves to [target] in one step, so after a process end it is
+  /// either all here or all set aside. Unlike [delete] this ends with
+  /// [reopen], when the same person signs in again. Null: there was nothing.
+  /// When the move fails nothing has changed and writers are admitted again.
+  static Future<Directory?> setAside(Directory directory, Directory target) {
+    final owner = _owner(directory)..closed = true;
+    return owner.queue.run(() async {
+      try {
+        if (!await directory.exists()) return null;
+        return await directory.rename(target.path);
+      } on Object {
+        owner.closed = false;
+        rethrow;
+      }
+    });
+  }
+
+  /// Admits writers again after [setAside]; never after [delete].
+  static void reopen(Directory directory) => _owner(directory).closed = false;
 
   /// Call only after common-account deletion has been verified. Retirement
   /// is synchronous, including when a writer is still resolving its path.
@@ -82,6 +104,8 @@ final class AccountDataOperations {
 final class _DirectoryOperations {
   final _SerialOperations queue = _SerialOperations();
   bool retired = false;
+  bool closed = false;
+  bool get refusesWrites => retired || closed;
   _EraseAttempt? eraseAttempt;
 }
 

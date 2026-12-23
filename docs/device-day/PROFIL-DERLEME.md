@@ -58,9 +58,9 @@ adb install -r build/app/outputs/flutter-apk/app-profile.apk
 
 APK yolu Flutter varsayılanıdır; çıktıda görülen yol kullanılır. APK commit'e girmez. Mağaza imzası (anahtar deposu) **kurucudadır** ve bu iş için kullanılmaz; yalnız debug ya da profil kimliğiyle kurulum yapılır (mağazaya gidebilir bir paket DEĞİLDİR).
 
-## 4. Bayraklar (K1): kapalı yüzeyleri açmak
+## 4. Bayraklar (K1): artık cihaz günü bayrağı yok
 
-`lib/app/ostinato_release_policy.dart` bayrakları `const bool` ve kapalıdır. `ostinatoStageHomeEnabled` ve `ostinatoGhostScreenOpen` `--dart-define` ile açılır (§6); kaynağı yerelde `true` yapmak gerekmez ve yapılmaz. Kodda diğer `fromEnvironment` kullanımları Supabase adresi/anahtarı ve `OSTINATO_FAKE_MIC`'tir. Kapalı derlemede görünmeyenler: ilk üç dakika (`ostinatoFirstThreeMinutesOpen`; bu iki derlemede de kapalı kalır, define'ı yoktur), sahne (`ostinatoStageHomeEnabled`, bulanık katmanın tek kullanıcısı), dinle-dene-düzelt (`ostinatoListenTryFixRepeatOpen`; define'ı yoktur, kapalı kalır), hayalet ekran (`ostinatoGhostScreenOpen`). Hangi bayrakların açık olduğu [`CIHAZ-TABLOSU.md`](CIHAZ-TABLOSU.md) "Bayrak durumu" sütununa yazılır.
+O2-072, O2-073 ve O2-074 ile sahne, azalan rehberler ve ilk üç dakika ürünün kendisidir; üç anahtar ve üç `--dart-define` silindi. Tek profil derlemesi mağazaya gidenle aynı yüzeyleri gösterir. `lib/app/ostinato_release_policy.dart` içinde kapalı kalanlar (`ostinatoListenTryFixRepeatOpen`, kamera, eşitleme, veli izni) define ile açılmaz. Kodda kalan `fromEnvironment` kullanımları Supabase adresi/anahtarı ve `OSTINATO_FAKE_MIC`'tir.
 
 ## 5. ENGEL listesi (imza / hesap gerektiren adımlar)
 
@@ -72,18 +72,11 @@ APK yolu Flutter varsayılanıdır; çıktıda görülen yol kullanılır. APK c
 | E4 | Android'de USB hata ayıklama ve adb yetkisi | Kurucu | Cihaz ayarı |
 | E5 | Mağaza anahtar deposu (`android/key.properties`) | Kurucu; bu iş için gerekmiyor | Sır; okunmaz |
 | E6 | Profil APK imza davranışı | Ostinato | Çözüldü: ilk deneme asset eksikliğiyle düştü; ikinci deneme (`wt-ost-defines`, asset symlink, `-PallowDebugSigning=true`, define'lı, ≈247 sn) BAŞARILI; `apksigner verify --print-certs` çıktısı `V2 Signer: certificate DN: C=US, O=Android, CN=Android Debug` (§6.2) |
-| E7 | Bayrak açık profil derlemesi (K1) | Ostinato, §6 komutlarıyla | Bayraklar `--dart-define` ile açılır; kaynağı yerelde `true` yapmak gerekmez |
+| E7 | Bayrak açık profil derlemesi (K1) | — | Düştü: cihaz günü bayrağı kalmadı (§4) |
 
 ## 6. Cihaz günü derlemeleri (22 Kas)
 
-İki bayrak (`ostinatoStageHomeEnabled`, `ostinatoGhostScreenOpen`) `bool.fromEnvironment` ile tanımlıdır; varsayılan false. Yalnız cihaz günü profil derlemesi `--dart-define=...=true` verir; mağaza/release derlemesi **asla** vermez. Koruma testi: `test/devday_defines_test.dart`.
-
-İki derleme, ikisi de **profil**:
-
-1. **Kapalı:** define yok (bayraklar false).
-2. **Açık:** `--dart-define=OSTINATO_DEVDAY_STAGE_HOME=true --dart-define=OSTINATO_DEVDAY_GHOST_SCREEN=true`
-
-Derleme türü sütunu [`CIHAZ-TABLOSU.md`](CIHAZ-TABLOSU.md) §1'de zaten vardır: orada `profil-kapali` ya da `profil-acik` yaz; "Bayrak durumu" sütununa açık bayrak adlarını yaz.
+Tek derleme, **profil**, define verilmez. Derleme türü sütununa ([`CIHAZ-TABLOSU.md`](CIHAZ-TABLOSU.md) §1) `profil` yaz; "Bayrak durumu" sütunu boş kalır. Aşağıdaki 22 Kasım kayıtlarında geçen "kapalı/açık" iki derleme o günün düzenidir.
 
 ### 6.1 Donma notu şablonu
 
@@ -91,8 +84,7 @@ Derleme türü sütunu [`CIHAZ-TABLOSU.md`](CIHAZ-TABLOSU.md) §1'de zaten vard�
 22 Kas 12:00 main donar
 SHA: ________________________________________ (tam 40 karakter; git rev-parse origin/main)
 Derleme saati: ____   Derleyen: ____
-İki derleme AYNI SHA'dan alınır (SHA zaten aynıdır, derlemeleri ayıran şey APK adı ve stage/yardım görünümüdür): kapalı ____ · açık ____
-Profil derlemeleri 13:30'a dek hazır.
+Profil derlemesi 13:30'a dek hazır.
 ```
 
 Derlemeler SHA'daki temiz ağaçtan alınır (`git status` boş; `assets/models/*.task` git dışı varlığı §1'e göre geçici symlink, derlemeden sonra silinir).
@@ -102,51 +94,33 @@ Derlemeler SHA'daki temiz ağaçtan alınır (`git status` boş; `assets/models/
 İmza gerçeği (`android/app/build.gradle.kts` okundu): `signingConfig` yalnız `release` buildType'ında ayarlıdır; `profile` için dosyada tanım yoktur, tipi Flutter eklentisi ekler. Motion kararı (kaynak: Motion Orchestration mesajı 18 Kas): profil APK **debug anahtarıyla** imzalanır, release anahtarı kullanılmaz. 2026-11-18 denemesinde `key.properties` olmayan ağaçta, `-PallowDebugSigning=true` verilerek derlenen profil APK'nın imzası `apksigner verify --print-certs` ile `CN=Android Debug` çıktı. Kanıt (APK `build/app/outputs/flutter-apk/app-profile.apk` olarak durduğundan yeniden koşuldu): `V2 Signer: certificate DN: C=US, O=Android, CN=Android Debug`. Bayrağın profil için şart olup olmadığı **ayrıca ölçülmedi**; komuta eklenir (profil buildType'ı onu okumasa da zararsızdır, `verifyReleaseSigning` profil görevine bağlı değildir).
 
 ```
-# 1) kapalı
 flutter build apk --profile -PallowDebugSigning=true
-mv build/app/outputs/flutter-apk/app-profile.apk build/app/outputs/flutter-apk/app-profile-kapali.apk
-
-# 2) açık
-flutter build apk --profile -PallowDebugSigning=true \
-  --dart-define=OSTINATO_DEVDAY_STAGE_HOME=true \
-  --dart-define=OSTINATO_DEVDAY_GHOST_SCREEN=true
-mv build/app/outputs/flutter-apk/app-profile.apk build/app/outputs/flutter-apk/app-profile-acik.apk
 ```
 
-Flutter her derlemede `build/app/outputs/flutter-apk/app-profile.apk` üzerine yazar; bu yüzden **her derlemeden hemen sonra yeniden adlandır** (`app-profile-kapali.apk` / `app-profile-acik.apk`). Kurulum: `adb devices` sonra `adb install -r build/app/outputs/flutter-apk/app-profile-<kapali|acik>.apk`. Aynı paket adı (`com.yulalab.ostinato`): iki profil derlemesi arasında ikinci kurulum birincinin üstüne yazar ve veri korunur. APK commit'e girmez. Süre: ≈4-10 dk; terminal zaman aşımı için arka planda koş.
+Kurulum: `adb devices` sonra `adb install -r build/app/outputs/flutter-apk/app-profile.apk`; veri korunur. APK commit'e girmez. Süre: ≈4-10 dk; terminal zaman aşımı için arka planda koş.
 
 ### 6.3 iPhone (cihaz 1)
 
 Önkoşul (kurucu, 22 Kas 13:00): Xcode açık, Apple hesabı girili, iPhone bağlı, Geliştirici Modu açık. Xcode'da Runner → Signing & Capabilities: otomatik imza; takım adı projede yazılıdır (`DEVELOPMENT_TEAM`), sır okunmaz.
 
 ```
-flutter build ios --profile                      # 1) kapalı
-flutter build ios --profile \
-  --dart-define=OSTINATO_DEVDAY_STAGE_HOME=true \
-  --dart-define=OSTINATO_DEVDAY_GHOST_SCREEN=true  # 2) açık
+flutter build ios --profile
 ```
 
-İki derleme `ios/build` çıktısını ve `Runner.app`'i paylaşır; aynı anda ikisi saklanmaz. Her derlemeden sonra Xcode'dan (Product → Run, profil şeması) ya da `flutter install --profile -d <kimlik>` ile kur. Bundle id aynıdır (`com.yulalab.ostinato`): ikinci kurulum birincinin üstüne yazar.
+Xcode'dan (Product → Run, profil şeması) ya da `flutter install --profile -d <kimlik>` ile kur.
 
-### 6.4 Kurulum sırası ve hangi cihaz hangi derlemeyi alır
+### 6.4 Hangi cihaz hangi derlemeyi alır
 
-| Cihaz | Derleme | Sıra | Not |
-|---|---|---|---|
-| 1 iPhone (kurucu) | `profil-acik` | 1. kapalıyı derle, gerekirse tur 1-2 için kur; 2. açığı derle ve üstüne kur | Ağ yakalama ve ekran okuyucu bu cihazda; açık derleme kalır |
-| 2 Android | `profil-kapali` + `profil-acik` | `app-profile-kapali.apk` önce, gerekirse sonra `app-profile-acik.apk` (`-r`) | Kapalı derleme "yayın ayarlı" karşılaştırması içindir |
-| 3-5 | Motion orchestration atar | Aynı kural: son kurulan derleme çalışır | Tabloya yaz |
-
-Kural: bir cihazda aynı anda tek derleme çalışır (aynı bundle id); tur sonuçları satırında hangi derlemede ölçüldüğü `Derleme türü` sütunuyla yazılır. Hangi cihazın hangi derlemeyi alacağı gün sabahı Motion orchestration tarafından kesinleşir (bu tablo öneridir).
+Her cihaz aynı profil derlemesini alır. Güncelleme yolunu da görmek için bir cihaza önce mağazadaki sürüm kurulur, sonra profil derlemesi üstüne kurulur (`-r`): "Ana ekran değişti" sayfası bir kez çıkar, ilerleme durur.
 
 ### 6.5 Derleme sonrası doğrulama
 
-Bayrak const olduğundan APK/IPA içinde metin olarak aranmaz (Dart AOT; ölçülmedi). Doğrulama uygulamada görünür farktan yapılır:
+Uygulamada görünür olandan yapılır:
 
-- **Sahne kökte:** karşılama sayfalarından sonra kök ekran. Açık derlemede sahne (devam edilen ders, tek "Play", üç tutamaç, araç rafı); kapalı derlemede kütüphane.
-- **Yardım yüzeyi (ghost):** iki bayrak açıkken sahnenin araç rafında Yardım yüzeyi görünür (`ghost-help-surface`, `ghost-level-*`; `lib/app/stage/tool_shelf.dart`) ve seçilen seviye (`ghostLevel`) pratik ekranını şekillendirir. Kapalı derlemede bunlar yoktur (`ghost` yalnız `ostinatoGhostScreenOpen` açıkken rafa verilir).
-- Pratik ekranındaki eski `ghost-toggle` bu ayrımda **kullanılmaz**: sahne pratik ekranını `ghostScreen: false` ile açar, anahtar sahnede hiç çıkmaz.
-- Bu derlemelerde `ostinatoFirstThreeMinutesOpen` kapalı kalır: ilk üç dakika akışı görünmez, karşılamadan sonra doğrudan kök gelir.
-- Görünür fark yoksa derlemenin etiketi tutmadığını varsay, yeniden derle; sonucu tabloya yaz.
+- **Temiz kurulum:** karşılama → bir kez ilk üç dakika (üç seçenek ve "Atla") → sahne (ders, tek "Çal", üç tutamaç, araç rafı). İkinci açılışta doğrudan sahne.
+- **Mağaza sürümünden güncelleme:** bir kez "Ana ekran değişti" sayfası → sahne; ilk üç dakika çıkmaz.
+- **Kütüphane ve ayarlar:** sahnede "Başka çalış" → "Kütüphaneyi aç"; kütüphanenin sağ üstünden Ayarlar.
+- **Rehberler:** sahnenin araç rafında "Yardım", sahne dışındaki pratikte Başlat'ın altında `ghost-toggle`.
 
 ### 6.6 Mağaza derlemesinin define almadığını gösteren komut ve sınırları
 
@@ -154,7 +128,7 @@ Bayrak const olduğundan APK/IPA içinde metin olarak aranmaz (Dart AOT; ölçü
 grep -rn OSTINATO_DEVDAY .github tool tools docs/store
 ```
 
-Çıktı **boş** olmalıdır (izinli yerler: `docs/device-day/`, policy dosyası, koruma testi). `test/devday_defines_test.dart` aynı marker'ı ayrıca şunlarda arar: `.github/workflows/*.yml|yaml`, `docs/store/` (metin dosyaları), `flutter build` geçen `tool/` ve `tools/` dosyaları, `ios/` ve `android/` altında `.gradle .kts .properties .xcscheme .pbxproj .xcconfig .yml .yaml .rb .sh .plist .json` ile Fastfile/Appfile/Gymfile (`build/`, `Pods/`, `.gradle/`, `Flutter/ephemeral/` hariç).
+Çıktı **boş** olmalıdır (izinli yerler: `docs/device-day/` ve koruma testi). Test ayrıca silinen üç anahtarın ve define adlarının `lib/`, `tool/` ve `integration_test/` içinde kalmadığını sınar. `test/devday_defines_test.dart` aynı marker'ı ayrıca şunlarda arar: `.github/workflows/*.yml|yaml`, `docs/store/` (metin dosyaları), `flutter build` geçen `tool/` ve `tools/` dosyaları, `ios/` ve `android/` altında `.gradle .kts .properties .xcscheme .pbxproj .xcconfig .yml .yaml .rb .sh .plist .json` ile Fastfile/Appfile/Gymfile (`build/`, `Pods/`, `.gradle/`, `Flutter/ephemeral/` hariç).
 
 **Test taramaz:** dolaylı `--dart-define-from-file`, `.env` ya da `.json` define dosyaları (ios/ ve android/ dışında), Makefile, codemagic.yaml ve `ios/Flutter/Generated.xcconfig` içindeki `DART_DEFINES` (base64, metin taraması bulmaz). Bu yüzden kural süreçtir: cihaz günü derlemeleri **ayrı worktree'de** (`wt-*`) yapılır; mağaza derlemesi öncesi `flutter clean` + `flutter build ios --release`; Xcode'dan doğrudan Archive alınmaz (eski `Generated.xcconfig` define taşıyabilir).
 

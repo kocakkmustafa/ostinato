@@ -15,8 +15,15 @@ import '../ui_copy.dart';
 /// Çalgı sayfası — dürüstlük kutusu ürünün vitrini (§7). Tam genişlik,
 /// kurs listesinin ÜSTÜNDE, katlanabilir DEĞİL.
 class InstrumentScreenRoute extends StatelessWidget {
-  const InstrumentScreenRoute({super.key, required this.discipline});
+  const InstrumentScreenRoute({
+    super.key,
+    required this.discipline,
+    this.fromLibrary = true,
+  });
   final Discipline discipline;
+
+  /// Whether back leads to the library; the stage opens this page too.
+  final bool fromLibrary;
 
   @override
   Widget build(BuildContext context) {
@@ -51,11 +58,13 @@ class InstrumentScreenRoute extends StatelessWidget {
                     children: <Widget>[
                       GlassIconButton(
                         icon: '‹',
-                        semanticLabel: localized(
-                          context,
-                          'Back to library',
-                          'Kütüphaneye dön',
-                        ),
+                        semanticLabel: fromLibrary
+                            ? localized(
+                                context,
+                                'Back to library',
+                                'Kütüphaneye dön',
+                              )
+                            : localized(context, 'Back', 'Geri'),
                         onTap: () => Navigator.of(context).pop(),
                       ),
                       const SizedBox(height: OstinatoSpace.xlMid),

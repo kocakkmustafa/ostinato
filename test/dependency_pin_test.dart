@@ -37,7 +37,10 @@ import 'package:flutter_test/flutter_test.dart';
 // aradakiler ve core#96 sunucu, araç ve belge; önceki pin 8e1e3d3.
 // O2-058: core#113 (yerine eşi konan oturum yeniden denetlenir); arada O2-095-C1
 // (hesap metinleri), kalanı sunucu, araç, test ve belge; önceki pin 6f3ccde.
-const String _corePin = '8add441d52d3ded33300176f98e171d3058d8941';
+// O2-052-R: core#114 (silinen hesabın aboneliği yalnız "Satın almaları geri
+// yükle" ile taşınır, motion_entitlements); kalanı sunucu, araç, test ve
+// belge; önceki pin 8add441.
+const String _corePin = '6bcbbda197943a24b3167b15b2a6376941243ff8';
 const String _coreUrl = 'https://github.com/kocakkmustafa/motion-core.git';
 const String _coreVersion = '0.13.0'; // motion_core kilit sürümü
 const String _contentVersion = '0.1.0'; // motion_content kilit sürümü

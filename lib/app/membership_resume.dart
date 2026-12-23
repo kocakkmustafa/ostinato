@@ -86,6 +86,8 @@ class MembershipResumeHost extends StatefulWidget {
 }
 
 class _MembershipResumeHostState extends State<MembershipResumeHost> {
+  int _returns = 0;
+
   @override
   void initState() {
     super.initState();
@@ -96,12 +98,35 @@ class _MembershipResumeHostState extends State<MembershipResumeHost> {
         connection?.membershipResume?.pending == null) {
       return;
     }
-    WidgetsBinding.instance.addPostFrameCallback((_) {
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
       if (!mounted || connection?.membershipResume?.pending == null) return;
-      Navigator.of(context).push<void>(MaterialPageRoute<void>(builder: page));
+      await Navigator.of(
+        context,
+      ).push<void>(MaterialPageRoute<void>(builder: page));
+      if (mounted) setState(() => _returns++);
     });
   }
 
   @override
-  Widget build(BuildContext context) => widget.child;
+  Widget build(BuildContext context) =>
+      MembershipReturn(count: _returns, child: widget.child);
+}
+
+/// Tells the first page that the reopened membership page was closed: it had
+/// loaded before the purchase or the restore, so it asks again.
+class MembershipReturn extends InheritedWidget {
+  const MembershipReturn({
+    super.key,
+    required this.count,
+    required super.child,
+  });
+
+  final int count;
+
+  static int of(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<MembershipReturn>()?.count ??
+      0;
+
+  @override
+  bool updateShouldNotify(MembershipReturn old) => old.count != count;
 }
