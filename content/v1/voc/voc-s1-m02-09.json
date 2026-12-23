@@ -5,8 +5,8 @@
     "tr": "Kararlı nota tutmak"
   },
   "goal": {
-    "en": "Holds a matched note steady for 2 seconds with a pitch spread of 40 cents or less.",
-    "tr": "Eşleştirdiği notayı 2 saniye boyunca, perde yayılımı 40 cent ya da altında, kararlı tutar."
+    "en": "Holds a matched note steady for 2 seconds, with a flat pitch line.",
+    "tr": "Eşleştirdiği notayı 2 saniye boyunca, perde çizgisi düz kalarak, kararlı tutar."
   },
   "explanation": [
     {
@@ -14,12 +14,12 @@
       "tr": "Kararlı nota baştan sona tek perdede kalır. Aşağı kaymaz, dalgalanmaz."
     },
     {
-      "en": "Steady air makes a steady note. Let the breath flow out evenly, without pushing or holding back.",
-      "tr": "Düzenli hava kararlı nota verir. Nefesini itmeden ve tutmadan eşit akıt."
+      "en": "Keep the air even. Let the breath flow out evenly, without pushing or holding back.",
+      "tr": "Hava akışını düzenli tut. Nefesini itmeden ve tutmadan eşit akıt."
     },
     {
-      "en": "The meter measures how much your pitch wanders across the two seconds. 40 cents or less counts as steady.",
-      "tr": "Gösterge iki saniye boyunca perdenin ne kadar gezindiğini ölçer. 40 cent ya da altı kararlı sayılır."
+      "en": "The app checks which note you hold. How much your pitch wanders, you see on the line: the flatter, the steadier.",
+      "tr": "Uygulama hangi notayı tuttuğunu denetler. Perdenin ne kadar gezindiğini çizgide görürsün: ne kadar düzse o kadar kararlıdır."
     },
     {
       "en": "End the note cleanly: stop the air, and do not let the pitch fall away.",

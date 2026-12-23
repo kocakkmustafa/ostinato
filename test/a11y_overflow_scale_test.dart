@@ -20,6 +20,7 @@ import 'package:ostinato/app/content.dart';
 import 'package:ostinato/app/crash_report/crash_report_setting_card.dart';
 import 'package:ostinato/app/crash_report/stored_crash_report_consent.dart';
 import 'package:ostinato/app/cue_text.dart';
+import 'package:ostinato/app/curriculum/v1_lesson.dart';
 import 'package:ostinato/app/design/ostinato_theme.dart';
 import 'package:ostinato/app/midi/midi_bluetooth_port.dart';
 import 'package:ostinato/app/midi/midi_keyboard_screen.dart';
@@ -363,8 +364,17 @@ void main() {
         final id =
             'piano-line [$lang]/${scale}x/$state${inTest ? '-test' : ''}';
         testWidgets(id, (t) async {
+          final first = pianoLesson('pno-s1-test');
           final rig = PianoRig(
-            pianoLesson('pno-s1-m02-02'),
+            // Named keys: the part of a test that has no tempo, so it can be
+            // ended here, with its rule in words under the verdict.
+            inTest
+                ? first.forKeys(
+                    first.practice.sections.first,
+                    hands: const V1Hands(right: 'E4 Bb3 C4 F#4 G4 D4 Ab3 C5'),
+                    sequence: 'E4 Bb3 C4 F#4 G4 D4 Ab3 C5',
+                  )
+                : pianoLesson('pno-s1-m02-02'),
             test: inTest
                 ? PianoTestTry(hearFirst: true, onResult: (_) {})
                 : null,
@@ -383,6 +393,9 @@ void main() {
             await t.pump();
             final start = find.byKey(const Key('piano-start'));
             await t.scrollUntilVisible(start, 200, maxScrolls: 100);
+            // Its middle too: a tall button counts as visible by its edge.
+            await t.ensureVisible(start);
+            await t.pump();
             await t.tap(start);
             for (var i = 0; i < 10; i++) {
               await t.pump(const Duration(milliseconds: 1));
@@ -391,7 +404,15 @@ void main() {
             if (state == 'lost') rig.phone.port.pullCable(2000);
             if (state == 'result') {
               final done = find.byKey(const Key('piano-done'));
-              await t.scrollUntilVisible(done, -200, maxScrolls: 100);
+              // Upwards the list only guesses its lengths: from the top down.
+              t
+                  .state<ScrollableState>(find.byType(Scrollable).first)
+                  .position
+                  .jumpTo(0);
+              await t.pump();
+              await t.scrollUntilVisible(done, 100, maxScrolls: 100);
+              await t.ensureVisible(done);
+              await t.pump();
               await t.tap(done);
             }
             await t.pump();

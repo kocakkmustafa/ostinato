@@ -718,7 +718,8 @@ List<Json> buildLessonCases(Json bases) {
         {..._keyLine, 'derivedFrom': ' '},
       ],
     );
-    values('test', [...at, 'tempo'], [null, _tempo90]);
+    // The third part has its tempo cases above.
+    if (i != 2) values('test', [...at, 'tempo'], [null, _tempo90]);
     values('test', [...at, 'title'], ['x']);
     values('test', [...at, 'source'], [' ']);
   }

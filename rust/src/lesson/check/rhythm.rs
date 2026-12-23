@@ -290,14 +290,21 @@ fn clap_lines(lesson: &V1Lesson, clap: &ClapLines, course: &Course, faults: &mut
 /// Dersin yazılı satırında ya da ritim diktesinde geçen değerler.
 fn taught_values(lesson: &V1Lesson) -> Vec<&str> {
     let written = lesson.practice.sequence.as_deref().unwrap_or("");
-    let mut out: Vec<&str> = split_meter(written)
-        .1
-        .split(|c: char| c.is_whitespace() || c == '|')
-        .filter_map(|t| {
+    let mut out: Vec<&str> = Vec::new();
+    for bar in split_meter(written).1.split('|') {
+        // Piyano satırı değeri notanın arkasına yazar: `C4:e D4:e` da bir sekizlik çiftidir.
+        let notes: Vec<(bool, &str)> = bar
+            .split_whitespace()
+            .map(|t| t.split_once(':').map_or((false, t), |(_, v)| (true, v)))
+            .collect();
+        out.extend(notes.iter().filter_map(|(_, t)| {
             let token = t.trim_end_matches('~');
             WRITTEN.iter().find(|(w, _)| *w == token).map(|(_, v)| *v)
-        })
-        .collect();
+        }));
+        if notes.windows(2).any(|p| p == [(true, "e"), (true, "e")]) {
+            out.push("eighthPair");
+        }
+    }
     if let Some(drill) = dictation(lesson) {
         out.extend(names(drill.get("values")));
     }

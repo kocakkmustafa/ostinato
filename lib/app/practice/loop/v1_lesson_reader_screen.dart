@@ -169,19 +169,24 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
   }
 
   /// O2-164: the written keys of a piano lesson, played on a page of their own.
-  late final PianoTask? _piano = PianoTask.of(_l.lesson);
+  late final PianoTask? _piano = ostinatoPianoInBuild
+      ? PianoTask.of(_l.lesson)
+      : null;
 
-  void _openPiano(PianoTask task) => unawaited(
-    Navigator.of(context).push<void>(
-      MaterialPageRoute(
-        builder: (context) => PianoTaskScreen(
-          task: task,
-          keyboard: MidiKeyboardHost.maybeOf(context),
-          bluetooth: MidiKeyboardHost.bluetoothOf(context),
+  void _openPiano(PianoTask task) {
+    if (!ostinatoPianoInBuild) return;
+    unawaited(
+      Navigator.of(context).push<void>(
+        MaterialPageRoute(
+          builder: (context) => PianoTaskScreen(
+            task: task,
+            keyboard: MidiKeyboardHost.maybeOf(context),
+            bluetooth: MidiKeyboardHost.bluetoothOf(context),
+          ),
         ),
       ),
-    ),
-  );
+    );
+  }
 
   V1CourseLesson get _l => widget.lesson;
   bool get _isTuner => _l.availability == V1LessonAvailability.tuner;

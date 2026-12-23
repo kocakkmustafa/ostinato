@@ -5,8 +5,8 @@
     "tr": "Orta bölgede uzun notalar"
   },
   "goal": {
-    "en": "Holds four notes in the middle of the comfortable range for 4 to 6 seconds each, with a pitch spread of 25 cents or less.",
-    "tr": "Rahat menzilinin ortasında dört notayı 4–6 saniye tutar; perde yayılımı 25 cent ya da altındadır."
+    "en": "Holds four notes in the middle of the comfortable range for 4 to 6 seconds each, with a flat pitch line.",
+    "tr": "Rahat menzilinin ortasında dört notayı 4–6 saniye tutar; perde çizgisi düz kalır."
   },
   "explanation": [
     {
@@ -18,16 +18,16 @@
       "tr": "Uygulama sakladığın menzilin ortasından dört nota seçer. Hiçbiri kenara yakın değildir."
     },
     {
-      "en": "Steady air makes a steady note. Let the breath flow out evenly, without pushing or holding back.",
-      "tr": "Düzenli hava kararlı nota verir. Nefesini itmeden ve tutmadan eşit akıt."
+      "en": "Keep the air even. Let the breath flow out evenly, without pushing or holding back.",
+      "tr": "Hava akışını düzenli tut. Nefesini itmeden ve tutmadan eşit akıt."
     },
     {
       "en": "Hold each note for at least four seconds. Six seconds is enough; longer is not better.",
       "tr": "Her notayı en az dört saniye tut. Altı saniye yeterlidir; daha uzun daha iyi değildir."
     },
     {
-      "en": "The meter measures how much your pitch wanders while you hold. 25 cents or less counts as steady at this level.",
-      "tr": "Gösterge, tutarken perdenin ne kadar gezindiğini ölçer. Bu seviyede 25 cent ya da altı kararlı sayılır."
+      "en": "The app checks which note you hold. How much your pitch wanders, you see on the line: the flatter, the steadier.",
+      "tr": "Uygulama hangi notayı tuttuğunu denetler. Perdenin ne kadar gezindiğini çizgide görürsün: ne kadar düzse o kadar kararlıdır."
     },
     {
       "en": "Breath length is not a race. If you feel dizzy, stop for today and breathe normally. Take two normal breaths between long notes.",

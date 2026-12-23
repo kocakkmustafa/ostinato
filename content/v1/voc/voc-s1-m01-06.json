@@ -27,8 +27,8 @@
       "tr": "Sesi bitirmek nefesi kilitlemek demek değildir. Suslarda normal nefes almaya devam et."
     },
     {
-      "en": "Start each tone on the click. The screen shows whether you started early or late.",
-      "tr": "Her sese klikte başla. Ekran erken mi geç mi başladığını gösterir."
+      "en": "Start each tone on the click. The thin upright lines on the screen mark the beats: look whether your tone begins at one.",
+      "tr": "Her sese klikte başla. Ekrandaki ince dikey çizgiler vuruşları gösterir: sesinin bunlardan birinde başlayıp başlamadığına bak."
     }
   ],
   "referenceAudio": {

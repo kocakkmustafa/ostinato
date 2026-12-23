@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show kReleaseMode;
 import 'package:motion_account/motion_account.dart';
 
 /// Founder decision 2026-10-23: subscriptions are sold in the first release.
@@ -80,6 +81,13 @@ const bool ostinatoParentalConsentEnabled = false;
 /// this Core is published, also with this switch off. Rollback: leave this
 /// false (or revert the PR); nothing is stored for it.
 const bool ostinatoAgeQuestionAtOpening = false;
+
+/// O2-164: the piano course; the same answer as [ostinatoOpenInstruments] gives
+/// for it. False also leaves its pages out of a release build; tests and debug
+/// builds keep them. Not [ostinatoMidiKeyboardAvailable]: single notes are
+/// also played to the microphone, without any keyboard.
+const bool ostinatoPianoAvailable = false;
+const bool ostinatoPianoInBuild = ostinatoPianoAvailable || !kReleaseMode;
 
 /// O2-161: keyboard input by cable (`lib/app/midi/`, `MidiInput.swift`,
 /// `MidiInput.kt`). While false the app makes no keyboard object and never

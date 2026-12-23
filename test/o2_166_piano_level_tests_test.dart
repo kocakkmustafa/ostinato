@@ -392,7 +392,7 @@ void main() {
         final told = <bool>[];
         final rig =
             PianoRig(
-                pianoLesson('pno-s1-m02-02'),
+                pianoLesson('pno-s1-m02-02', passText: 'Four of five.'),
                 keyboard: false,
                 test: PianoTestTry(hearFirst: false, onResult: told.add),
               )

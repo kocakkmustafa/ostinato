@@ -2,29 +2,29 @@
   "id": "voc-s2-m08-02",
   "title": { "en": "Your soft and your strong", "tr": "Senin hafif ve güçlü sesin" },
   "goal": {
-    "en": "Hums a comfortable soft (p) and strong (f) tone on the same note, at least 5 dB apart, and keeps them as a personal reference.",
-    "tr": "Aynı notada rahat bir hafif (p) ve güçlü (f) mırıldanma yapar; aradaki fark en az 5 dB olur ve bunları kişisel referans olarak saklar."
+    "en": "Hums a comfortable soft (p) and strong (f) tone on the same note, clearly different in loudness.",
+    "tr": "Aynı notada rahat bir hafif (p) ve güçlü (f) mırıldanma yapar; ikisinin gürlüğü belirgin biçimde farklıdır."
   },
   "explanation": [
     {
-      "en": "p (piano) means soft and f (forte) means strong. In this course both are measured against your own voice, not against a number on a meter.",
-      "tr": "p (piyano) hafif, f (forte) güçlü demektir. Bu kursta ikisi de bir sayaçtaki sayıya göre değil, kendi sesine göre ölçülür."
+      "en": "p (piano) means soft and f (forte) means strong. In this course you compare both with your own voice, by ear; the app does not measure loudness.",
+      "tr": "p (piyano) hafif, f (forte) güçlü demektir. Bu kursta ikisini de kulağınla kendi sesine göre karşılaştırırsın; uygulama gürlüğü ölçmez."
     },
     {
       "en": "Strong here means the voice you use to talk to someone across a quiet room, never a shout.",
       "tr": "Burada güçlü, sessiz bir odanın öbür ucundaki biriyle konuşurken kullandığın ses demektir, asla bağırma değil."
     },
     {
-      "en": "Your p is soft but still a clear tone, not a whisper. If the meter says “Couldn't hear”, your p is a little too soft.",
-      "tr": "Senin p'in hafiftir ama hâlâ net bir sestir, fısıltı değildir. Gösterge “Duyamadım” derse p'in biraz fazla hafiftir."
+      "en": "Your p is soft but still a clear tone, not a whisper. If the pitch line has gaps, your p is a little too soft.",
+      "tr": "Senin p'in hafiftir ama hâlâ net bir sestir, fısıltı değildir. Perde çizgisinde boşluklar varsa p'in biraz fazla hafiftir."
     },
     {
       "en": "Loudness and pitch are separate. The f hum stays on the same note as the p hum.",
       "tr": "Gürlük ve perde ayrıdır. f mırıldanması p mırıldanmasıyla aynı notada kalır."
     },
     {
-      "en": "The app keeps the difference between your p and f as a relative reference for the rest of this module. It is not a target to beat.",
-      "tr": "Uygulama p ile f arasındaki farkı bu modülün geri kalanı için göreli bir referans olarak saklar. Aşılacak bir hedef değildir."
+      "en": "Remember how your easy p and your easy f feel. They are your own reference for the rest of this module, not a target to beat.",
+      "tr": "Rahat p'inin ve rahat f'inin nasıl hissettirdiğini aklında tut. Bunlar bu modülün geri kalanı için kendi referansındır, aşılacak bir hedef değil."
     }
   ],
   "referenceAudio": {

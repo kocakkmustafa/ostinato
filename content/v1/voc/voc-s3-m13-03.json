@@ -23,8 +23,8 @@
       "tr": "3. ölçü re'den fa'ya atlayarak çıkar, sol'e basamakla geçer ve mi'ye atlayarak iner. 4. ölçü do'ya atlayarak iner ve onu tutar."
     },
     {
-      "en": "Find do first, then sing the line once without hearing it. The line plays after your try so you can compare.",
-      "tr": "Önce do'yu bul, sonra satırı duymadan bir kez söyle. Satır, karşılaştırabilmen için denemenden sonra çalar."
+      "en": "Find do first, then sing the line once without hearing it. After your try, play the sample and compare.",
+      "tr": "Önce do'yu bul, sonra satırı duymadan bir kez söyle. Denemenden sonra örneği çal ve karşılaştır."
     }
   ],
   "referenceAudio": {
