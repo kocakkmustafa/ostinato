@@ -553,9 +553,7 @@ fn section(value: Option<&Json>) -> Read<TestSection> {
         SectionKind::Keys => match &line {
             None => hands.is_some() && sequence.is_some(),
             Some(l) => {
-                hands.is_none()
-                    && sequence.is_none()
-                    && tempo.is_some() == (l.form != "namedKeys")
+                hands.is_none() && sequence.is_none() && tempo.is_some() == (l.form != "namedKeys")
             }
         },
         _ => hands.is_none() && line.is_none(),
