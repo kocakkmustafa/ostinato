@@ -20,8 +20,8 @@ enum MidiKeyboardStatus {
 /// O2-161: turns what the phone reports into note on and note off, and makes
 /// sure that no note stays on.
 ///
-/// A held key is remembered here until it is released. When the cable is
-/// pulled, the app leaves, the keyboard resets or falls silent, or listening
+/// A held key is remembered here until it is released. When the
+/// connection breaks, the app leaves, the keyboard resets or falls silent, or listening
 /// stops, every held key gets its note off at once, with the cause. A key that
 /// is still down when a keyboard connects or the app returns stays unknown:
 /// its late release is dropped.
@@ -37,17 +37,21 @@ final class MidiKeyboard {
   final _status = ValueNotifier(MidiKeyboardStatus.off);
   final _sources = ValueNotifier<List<MidiSource>>(const []);
   final _open = <String, _OpenSource>{};
+  final _users = Set<Object>.identity();
   StreamSubscription<MidiInputEvent>? _subscription;
 
   Stream<MidiKeyEvent> get events => _events.stream;
   ValueListenable<MidiKeyboardStatus> get status => _status;
   ValueListenable<List<MidiSource>> get sources => _sources;
 
-  /// There is one keyboard for the whole app and no count of its users: when
-  /// one piano screen replaces another, the old one must not [stop] what the
-  /// new one started.
-  void start() {
-    if (_events.isClosed || _subscription != null) return;
+  /// There is one keyboard for the whole app. It listens as long as at least
+  /// one [user] (usually the State of a screen) needs it, so a screen that
+  /// goes does not silence the one that came. Starting again after
+  /// [MidiKeyboardStatus.unavailable] is a new try.
+  void start(Object user) {
+    if (_events.isClosed) return;
+    _users.add(user);
+    if (_subscription != null) return;
     _subscription = _port.events.listen(
       _receive,
       onError: (Object _, StackTrace _) => _fail(),
@@ -56,8 +60,13 @@ final class MidiKeyboard {
     _status.value = MidiKeyboardStatus.listening;
   }
 
-  /// Closes the keyboards; the note off of every held key is on its way.
-  void stop() {
+  /// [user] needs the keyboard no longer. The last one closes it; the note off
+  /// of every held key is then on its way.
+  void stop(Object user) {
+    if (_users.remove(user) && _users.isEmpty) _stop();
+  }
+
+  void _stop() {
     _cancel();
     _status.value = MidiKeyboardStatus.off;
     _closeAll(MidiReleaseCause.stopped);
@@ -65,7 +74,8 @@ final class MidiKeyboard {
 
   void dispose() {
     if (_events.isClosed) return;
-    stop();
+    _users.clear();
+    _stop();
     unawaited(_events.close());
     _status.dispose();
     _sources.dispose();

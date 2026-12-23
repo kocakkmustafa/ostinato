@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 import 'package:path_provider/path_provider.dart';
 
 import '../../account_data_operations.dart';
+import '../../midi/keyboard_offset.dart';
 import 'latency_calibration.dart';
 
 /// F4.2 — results of the setup wizard, kept on this device only
@@ -79,6 +80,7 @@ final class SetupProfile {
     this.latencyStep,
     this.tuningStep,
     this.latency = const {},
+    this.keyboardOffsets = const {},
     this.lastRoute,
   });
 
@@ -88,6 +90,9 @@ final class SetupProfile {
   final RoomCheck? room;
   final SetupStepRecord? roomStep, latencyStep, tuningStep;
   final Map<CalibrationRoute, RouteLatency> latency;
+
+  /// O2-162: by `keyboardOffsetKey` (connection, output, name or model).
+  final Map<String, KeyboardOffset> keyboardOffsets;
 
   /// Route of the latest measured capture (calibration or practice), so the
   /// practice screen can say before starting whether timing will be shown.
@@ -110,6 +115,7 @@ final class SetupProfile {
     SetupStepRecord? latencyStep,
     SetupStepRecord? tuningStep,
     Map<CalibrationRoute, RouteLatency>? latency,
+    Map<String, KeyboardOffset>? keyboardOffsets,
     CalibrationRoute? lastRoute,
   }) => SetupProfile(
     placement: placement ?? this.placement,
@@ -118,11 +124,15 @@ final class SetupProfile {
     latencyStep: latencyStep ?? this.latencyStep,
     tuningStep: tuningStep ?? this.tuningStep,
     latency: latency ?? this.latency,
+    keyboardOffsets: keyboardOffsets ?? this.keyboardOffsets,
     lastRoute: lastRoute ?? this.lastRoute,
   );
 
   SetupProfile withLatency(CalibrationRoute route, RouteLatency value) =>
       copyWith(latency: {...latency, route: value}, lastRoute: route);
+
+  SetupProfile withKeyboardOffset(String key, KeyboardOffset value) =>
+      copyWith(keyboardOffsets: {...keyboardOffsets, key: value});
 
   Map<String, Object?> toJson() => {
     'schemaVersion': 1,
@@ -132,6 +142,10 @@ final class SetupProfile {
     'latencyStep': latencyStep?.toJson(),
     'tuningStep': tuningStep?.toJson(),
     'latency': {for (final e in latency.entries) e.key.name: e.value.toJson()},
+    if (keyboardOffsets.isNotEmpty)
+      'keyboardOffsets': {
+        for (final e in keyboardOffsets.entries) e.key: e.value.toJson(),
+      },
     'lastRoute': lastRoute?.name,
   };
 
@@ -152,6 +166,7 @@ final class SetupProfile {
         }
       }
     }
+    final keyboards = json['keyboardOffsets'];
     return SetupProfile(
       placement: SetupStepRecord.fromJson(json['placement']),
       room: RoomCheck.fromJson(json['room']),
@@ -159,6 +174,11 @@ final class SetupProfile {
       latencyStep: SetupStepRecord.fromJson(json['latencyStep']),
       tuningStep: SetupStepRecord.fromJson(json['tuningStep']),
       latency: latency,
+      keyboardOffsets: {
+        if (keyboards is Map)
+          for (final e in keyboards.entries)
+            e.key as String: ?KeyboardOffset.tryParse(e.value),
+      },
       lastRoute: routes[json['lastRoute']],
     );
   }
