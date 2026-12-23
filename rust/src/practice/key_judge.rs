@@ -5,7 +5,7 @@
 //! tutmaz. Çalma sürerken `now_ms` verilir, süresi geçmemiş hedef "bekliyor"
 //! kalır. Basışın hangi elle yapıldığı MIDI'de yoktur: el, hedefin elidir.
 //!
-//! Eşikler varsayılandır, öğretmen onayı bekler (mikrofon yargısındaki gibi).
+//! Eşikler varsayılandır, kendi temkinli seçimimizdir; dışarıdan onay yok.
 
 use super::keys::{put_in_order, Hand, KeySchedule, KeyTarget, Release};
 use super::rhythm::{median_of, RhythmTiming};

@@ -42,13 +42,13 @@
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "Pitch and timing at the level default, and no silent gap between notes in the pitch trace.",
-        "tr": "Perde ve zamanlama seviye varsayılanında; perde izinde notalar arasında sessiz boşluk yok."
+        "en": "Pitch and timing at the level default, and no silent gap between notes in the pitch trace. A breath between notes is not a gap and never fails the task.",
+        "tr": "Perde ve zamanlama seviye varsayılanında; perde izinde notalar arasında sessiz boşluk yok. Notalar arasında alınan nefes boşluk sayılmaz ve görevi asla bozmaz."
       }
     }
   },
   "fallback": "selfCheck",
-  "safety": ["Ç", "V1"],
+  "safety": ["Ç", "V1", "V4"],
   "prerequisites": [],
   "selfCheck": [
     { "en": "The sound did not stop between notes.", "tr": "Notalar arasında ses durmadı." },

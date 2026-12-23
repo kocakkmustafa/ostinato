@@ -44,8 +44,8 @@
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "In at least 3 of the 4 sentences, the word in capitals is the loudest, at least 3 dB above the other words.",
-        "tr": "4 cümlenin en az 3'ünde büyük harfli sözcük en gür olanıdır; diğer sözcüklerden en az 3 dB yüksektir."
+        "en": "In at least 3 of the 4 sentences, the word in capitals is the loudest, at least 3 dB above the other words. The difference in loudness is only a hint and never fails the task.",
+        "tr": "4 cümlenin en az 3'ünde büyük harfli sözcük en gür olanıdır; diğer sözcüklerden en az 3 dB yüksektir. Ses yüksekliği farkı yalnızca ipucudur ve görevi asla bozmaz."
       }
     }
   },

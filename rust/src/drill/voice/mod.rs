@@ -5,7 +5,7 @@
 //! hata döner, sessizce atlanmaz. Duyulan sorular nota listesi verir
 //! ([`Tone`]): dışarıdan kayıt yoktur, sesi uygulama üretir.
 //!
-//! - [`situations`]: durum → cevap (8 küme) ve öğretmenin cevap yerleri.
+//! - [`situations`]: durum → cevap (8 küme) ve daha az dikkatli cevaplar.
 //! - `screen`: dereceler, heceler, ezgi haritası, blues, portede do.
 //! - `heard`: yön, aynı/farklı, aralık adı, majör/minör, ilgili ton.
 
@@ -19,7 +19,7 @@ use super::DrillError;
 use crate::lesson::json::Json;
 use crate::lesson::v1::Drill;
 pub use screen::AU_CLAIR;
-use situations::{TeacherAnswer, SETS};
+use situations::SETS;
 
 /// Bir soruda gösterilen seçenek sayısının üst sınırı. Görev yazısında sayılan en
 /// uzun liste beştir (`voc-s4-m19-01`); altı ve yedi seçenekli iki kümeden doğru
@@ -67,6 +67,8 @@ pub struct VoiceQuestion {
     pub sound: Vec<Tone>,
     /// Her seçeneğin sesi ("listen to both"); yoksa boş.
     pub option_sounds: Vec<Vec<Tone>>,
+    /// `options` içinde doğru cevaptan daha az dikkatli olanların sıra numaraları.
+    pub dangerous: Vec<usize>,
 }
 
 impl VoiceQuestion {
@@ -83,7 +85,25 @@ impl VoiceQuestion {
             reply,
             sound: Vec::new(),
             option_sounds: Vec::new(),
+            dangerous: Vec::new(),
         }
+    }
+
+    /// Verilen cevap doğru mu? `Every` için sıra önemsizdir.
+    fn is_right(&self, given: &Reply) -> bool {
+        match (&self.reply, given) {
+            (Reply::Every(a), Reply::Every(b)) => {
+                let (mut a, mut b) = (a.clone(), b.clone());
+                a.sort_unstable();
+                b.sort_unstable();
+                a == b
+            }
+            (a, b) => a == b,
+        }
+    }
+
+    fn is_dangerous(&self, given: &Reply) -> bool {
+        matches!(given, Reply::One(i) if self.dangerous.contains(i))
     }
 
     /// Seçenekler benzersiz, cevap içlerinde ve soru cevaplanabilir mi?
@@ -109,6 +129,8 @@ impl VoiceQuestion {
             && reply
             && !(self.shown.is_empty() && self.sound.is_empty())
             && (self.option_sounds.is_empty() || self.option_sounds.len() == n)
+            && unique(&self.dangerous)
+            && !matches!(&self.reply, Reply::One(i) if self.dangerous.contains(i))
     }
 }
 
@@ -116,16 +138,47 @@ impl VoiceQuestion {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Round {
     pub questions: Vec<VoiceQuestion>,
-    /// Dersin saydığı ama cevabı yazısında olmayan durumlar: sorulmaz,
-    /// öğretmenin cevabını bekler (O2-152).
-    pub waiting: Vec<String>,
-    /// Sorulabilen bütün durumların cevabı AYNI: blok çalışır ama öğretmenin
-    /// cevapları gelene dek hiçbir şey ölçmez. Ekran bunu geçme saymaz (O2-155).
+    /// Bütün durumların cevabı AYNI: tur hiçbir şey ölçmez ve geçilemez. Bugün
+    /// hiçbir ders böyle değildir; yeni bir ders için emniyettir.
     pub one_answer: bool,
 }
 
+/// Bir turun sonucu.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Verdict {
+    pub correct: usize,
+    pub passed: bool,
+    /// Daha az dikkatli cevap verilen soruların sıra numaraları: puan yetse de tur
+    /// geçilmez; ekran doğru cevabı açıklar ve bunları yeniden sorar.
+    pub ask_again: Vec<usize>,
+}
+
+impl Round {
+    /// `given`: soru sırasıyla cevaplar. Eksik cevap yanlış sayılır, tur geçilmez.
+    #[must_use]
+    pub fn verdict(&self, given: &[Reply], min_correct: usize) -> Verdict {
+        let pairs = || self.questions.iter().zip(given);
+        let correct = pairs().filter(|(q, g)| q.is_right(g)).count();
+        let ask_again: Vec<usize> = pairs()
+            .enumerate()
+            .filter(|(_, (q, g))| q.is_dangerous(g))
+            .map(|(i, _)| i)
+            .collect();
+        let passed = !self.questions.is_empty()
+            && given.len() == self.questions.len()
+            && !self.one_answer
+            && correct >= min_correct
+            && ask_again.is_empty();
+        Verdict {
+            correct,
+            passed,
+            ask_again,
+        }
+    }
+}
+
 /// `drill` bloğunun soruları. Aynı tohum aynı soruları verir.
-pub fn round(drill: &Drill, seed: u64, teacher: &[TeacherAnswer]) -> Result<Round, DrillError> {
+pub fn round(drill: &Drill, seed: u64) -> Result<Round, DrillError> {
     let rng = &mut SplitMix64::new(seed);
     let p = &drill.params;
     let count = usize::try_from(drill.count).unwrap_or(0);
@@ -144,7 +197,7 @@ pub fn round(drill: &Drill, seed: u64, teacher: &[TeacherAnswer]) -> Result<Roun
                         .iter()
                         .find(|s| s.name == name)
                         .ok_or_else(|| fail(name))?;
-                    return situations::questions(rng, set, count, p, teacher);
+                    return situations::questions(rng, set, count, p);
                 }
             },
             _ => return Err(DrillError::EmptyParam("set")),
@@ -160,7 +213,6 @@ pub fn round(drill: &Drill, seed: u64, teacher: &[TeacherAnswer]) -> Result<Roun
     };
     Ok(Round {
         questions,
-        waiting: Vec::new(),
         one_answer: false,
     })
 }

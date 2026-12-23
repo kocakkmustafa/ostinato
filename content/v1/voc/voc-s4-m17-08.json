@@ -26,8 +26,8 @@
       "tr": "Kısa ve küçük tut: sönerek biten çabuk bir iniş. Uzun ve derin bir düşüş ağır duyulur."
     },
     {
-      "en": "A clean release is the other choice: stop the sound on pitch, with no drop. Knowing both lets you choose. If the throat tightens, stop and rest.",
-      "tr": "Temiz bırakış diğer seçenektir: sesi perdede, düşüş olmadan kes. İkisini de bilmek seçmeni sağlar. Boğaz sıkışırsa dur ve dinlen."
+      "en": "A clean release is the other choice: stop the sound on pitch, with no drop. Knowing both lets you choose. If your throat feels tight, stop singing for today.",
+      "tr": "Temiz bırakış diğer seçenektir: sesi perdede, düşüş olmadan kes. İkisini de bilmek seçmeni sağlar. Boğazın sıkışırsa bugünlük söylemeyi bırak."
     }
   ],
   "referenceAudio": {
@@ -62,6 +62,7 @@
   "safety": [
     "Ç",
     "V1",
+    "V2",
     "V5"
   ],
   "prerequisites": [],
