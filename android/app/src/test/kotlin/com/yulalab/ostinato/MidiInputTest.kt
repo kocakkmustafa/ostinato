@@ -1,8 +1,17 @@
 package com.yulalab.ostinato
 
+import android.content.Context
+import android.content.pm.ApplicationInfo
+import android.content.pm.PackageManager
+import android.media.midi.MidiDeviceInfo
+import android.media.midi.MidiManager
+import android.os.Bundle
+import android.os.Handler
 import io.flutter.plugin.common.EventChannel
 import org.junit.Assert.*
 import org.junit.Test
+import org.mockito.Mockito.mock
+import org.mockito.Mockito.`when`
 
 class MidiInputTest {
   private class FakeSystem : MidiSystem {
@@ -127,6 +136,64 @@ class MidiInputTest {
     system.added!!(MidiDeviceEntry(9, "Lamp", emptyList()))
     assertEquals(1, system.opens)
     assertEquals(listOf("ready", "connected 7:0"), sink.log)
+  }
+
+  @Test fun aKeyboardWithoutANameIsShownByItsProductThenItsMaker() {
+    fun of(name: String? = null, product: String? = null, maker: String? = null) =
+      keyboardName(mapOf("name" to name, "product" to product, "manufacturer" to maker)::get)
+    // A name stays exactly as it is, spaces included: measured delays are kept by it.
+    assertEquals(KeyboardName(" Keys ", null), of(name = " Keys ", product = "P-1", maker = "Maker"))
+    assertEquals(KeyboardName("P-1", "Maker\nP-1"), of(product = "P-1", maker = "Maker"))
+    assertEquals(KeyboardName("P-1", "Maker\nP-1"), of(name = " ", product = "P-1", maker = "Maker"))
+    // One of the two alone does not tell which model it is: "USB MIDI" may be anybody's.
+    assertEquals(KeyboardName("P-1", ""), of(name = "", product = "P-1", maker = " "))
+    assertEquals(KeyboardName("Maker", ""), of(product = " ", maker = "Maker"))
+    assertEquals(KeyboardName("", ""), of())
+  }
+
+  /** As the virtual keyboard comes: `manufacturer` and `product`, no `name`. */
+  @Test fun androidsListGivesAKeyboardWithoutANameItsProduct() {
+    val properties = mock(Bundle::class.java)
+    `when`(properties.getString("manufacturer")).thenReturn("Maker")
+    `when`(properties.getString("product")).thenReturn("P-1")
+    val port = mock(MidiDeviceInfo.PortInfo::class.java)
+    `when`(port.type).thenReturn(MidiDeviceInfo.PortInfo.TYPE_OUTPUT)
+    val info = mock(MidiDeviceInfo::class.java)
+    `when`(info.id).thenReturn(7)
+    `when`(info.type).thenReturn(MidiDeviceInfo.TYPE_USB)
+    `when`(info.properties).thenReturn(properties)
+    `when`(info.ports).thenReturn(arrayOf(port))
+    val manager = mock(MidiManager::class.java)
+    @Suppress("DEPRECATION")
+    `when`(manager.devices).thenReturn(arrayOf(info))
+    val packages = mock(PackageManager::class.java)
+    `when`(packages.hasSystemFeature(PackageManager.FEATURE_MIDI)).thenReturn(true)
+    val context = mock(Context::class.java)
+    `when`(context.applicationInfo).thenReturn(mock(ApplicationInfo::class.java))
+    `when`(context.packageManager).thenReturn(packages)
+    `when`(context.getSystemService(Context.MIDI_SERVICE)).thenReturn(manager)
+    assertEquals(
+      listOf(MidiDeviceEntry(7, "P-1", listOf(0), model = "Maker\nP-1")),
+      AndroidMidiSystem(context, mock(Handler::class.java)).devices(),
+    )
+  }
+
+  @Test fun onlyAKeyboardWithoutANameIsReportedWithItsModel() {
+    system.connected = listOf(keys, MidiDeviceEntry(8, "P-1", listOf(0), model = "Maker/P-1"))
+    val events = mutableListOf<Any?>()
+    input.setVisible(true)
+    input.onListen(null, object : EventChannel.EventSink {
+      override fun success(event: Any?) { events += event }
+      override fun error(code: String, message: String?, details: Any?) = fail(code)
+      override fun endOfStream() = Unit
+    })
+    assertEquals(
+      listOf(
+        mapOf("type" to "connected", "id" to "7:0", "name" to "Keys", "bluetooth" to false),
+        mapOf("type" to "connected", "id" to "8:0", "name" to "P-1", "bluetooth" to false, "model" to "Maker/P-1"),
+      ),
+      events.drop(1),
+    )
   }
 
   @Test fun twoOutputsAreTwoSources() {
