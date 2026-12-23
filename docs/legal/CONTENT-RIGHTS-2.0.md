@@ -1,7 +1,7 @@
 # Content source record for 2.0
 
-This record covers the sources of six works in the guitar course, the two study pools of one level test, the pose model and the translations.
-Country scope and store artwork are recorded separately.
+This record covers the sources of six works in the guitar course, the two study pools of one level test, the pose model, the translations, the app icon and the Play feature graphic.
+Country scope is recorded separately.
 
 Written 2026-12-22 against `main` `83c9bd63`; web sources were read on that date. This is **not legal advice**, and no lawyer has checked it. It names sources and compares notes. It draws no conclusion about rights.
 
@@ -95,3 +95,19 @@ Updated the same day after the lesson corrections (O2-093 part b): the lessons a
 ## Translations
 
 [The exception record](../l10n/NATIVE-REVIEW-EXCEPTION.md) says that the 12 languages other than English and Turkish were translated in-house. It records no native review for any of them.
+
+What the commit record says, read on 2026-12-23 at `a9064d32` for `assets/l10n`:
+
+- 302 commits, 248 of them name Claude as co-author. 50 of the other 54 are merges.
+- Four commits with their own changes name no tool: `fbc9f8b1` and `e7036320` (2026-10-20), `c716a9d9` (2026-10-21) and `5d53988d` (2026-12-22).
+- The last one says that it put back lines lost in a merge.
+- The first three brought in the first catalogs and most of their first text. Their messages name no tool, no translator and no outside source. The in-house statement above covers them; which tool was used is **unknown**.
+
+## App icon and Play feature graphic
+
+| Picture | Source | Record |
+|---|---|---|
+| App icon | design made with ChatGPT / gpt-image on 2026-09-23, by the content credentials of its reference file; prompt, account and plan unknown | [icon record](../design/icon/approved-2026-10-16/README.md) |
+| Play feature graphic for 2.0 | drawn on 2026-12-23 by our own script from the app's code, colours and fonts; no image model | [picture record](../store/feature-graphics/README.md) |
+
+The earlier feature graphic had no recorded tool or author and is no longer in the store folder.
