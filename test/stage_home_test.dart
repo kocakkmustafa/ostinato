@@ -2254,7 +2254,8 @@ void main() {
       expect(textOf(t, 'stage-history-heard-$a'), '80%');
       expect(textOf(t, 'stage-history-accuracy-$a'), '50%');
       expect(textOf(t, 'stage-history-heard-$b'), '40%');
-      expect(textOf(t, 'stage-history-accuracy-$b'), '90%');
+      // O2-070: with 40 % heard an accuracy says nothing about the playing.
+      expect(textOf(t, 'stage-history-accuracy-$b'), '–');
       expect(find.byKey(const Key('stage-history-empty')), findsNothing);
       expect(find.byKey(const Key('stage-history-weekly')), findsOneWidget);
       final shown = [

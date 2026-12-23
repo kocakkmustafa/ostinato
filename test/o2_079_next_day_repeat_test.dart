@@ -227,7 +227,8 @@ void main() {
     test('"on my own" on the practice day is a try, not a result', () {
       final s = NextDayRepeatPolicy.practisedAlone(_waiting(), _day1);
       expect(s.item!.tries, [RepeatResult.notYet, RepeatResult.onMyOwn]);
-      expect((s.item!.answer, s.log), (null, isEmpty));
+      expect(s.item!.answer, isNull);
+      expect(s.log, isEmpty);
       expect(
         NextDayRepeatPolicy.practisedAlone(s, _day1),
         same(s),
@@ -442,6 +443,8 @@ void main() {
           controllerFactory: rig.factory,
           ghostStore: store,
           micStatus: mic == null ? null : () async => mic,
+          // The store of the weekly goal reads a real file.
+          weeklyGoalLoader: () async => null,
           now: () => DateTime(2026, 12, 23, 9),
         ),
       ),
@@ -620,7 +623,9 @@ void main() {
         expect(c.phase, PracticePhase.finished, reason: 'try $i');
         expect(find.byType(PracticeResultScreen), findsOneWidget);
         expect(store.state.repeats.item!.tries, hasLength(i));
-        await tap(t, 'result-retry');
+        // A looped bar: "Try again" is the next step itself.
+        await tap(t, 'result-next-step');
+        expect(find.byType(PracticeResultScreen), findsNothing);
       }
       await dispose05f(t, rig);
     });
