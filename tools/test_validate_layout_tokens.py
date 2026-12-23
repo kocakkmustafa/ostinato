@@ -73,8 +73,47 @@ class LayoutTokenRatchetTest(unittest.TestCase):
             "Card(borderRadius: BorderRadius.circular(9));")
         self.assertEqual(clean, {"spacing": 0, "typography": 0, "radius": 1})
 
+    def test_counts_offsets_dividers_helpers_and_defaults(self):
+        got = v.count_source(
+            "PositionedDirectional(start: 16, top: 0); Divider(height: 28);"
+            "_gap(14); G({this.borderRadius = 22});")
+        self.assertEqual(got, {"spacing": 3, "typography": 0, "radius": 1})
+
+    def test_box_counts_only_its_own_arguments(self):
+        got = v.count_source(
+            "SizedBox(width: OstinatoSize.icon, child: Text(s,"
+            " style: hankenText(height: 1.4)));"
+            "SizedBox(child: SizedBox(height: 9));")
+        self.assertEqual(got["spacing"], 1)
+
+    def test_every_pattern_is_in_the_synthetic_control(self):
+        """A single dead pattern is noticed, not only all of them at once."""
+        dead = v.re.compile(r"(?!x)(x)")
+        for name in ("SIZEDBOX", "POSITIONED", "NAMED_SIDE", "GAP_CALL",
+                     "NAMED_GAP", "NAMED_RADIUS", "FONT_SIZE", "NAMED_SIZE",
+                     "NAMED_WH"):
+            saved = getattr(v, name)
+            try:
+                setattr(v, name, dead)
+                self.assertTrue(v.synthetic_control(), name)
+            finally:
+                setattr(v, name, saved)
+
+    def test_real_tree_that_is_not_read_is_red(self):
+        """With a ceiling of 0 the token uses show that the tree was read."""
+        saved = v.LIB
+        with tempfile.TemporaryDirectory() as d:
+            lib = write_lib(d, {"a.dart": "final x = 1;\n"})
+            try:
+                v.LIB = lib.resolve()
+                code, out = run_main(lib, write_ceiling(d, 0, 0, 0))
+            finally:
+                v.LIB = saved
+        self.assertEqual(code, 1, out)
+        self.assertIn("VAKUM", out)
+
     def test_committed_ceiling_is_zero(self):
-        """O2-080: no layout value outside the design system, and none back."""
+        """O2-080: no raw spacing, type or radius number in the scanned forms."""
         root = Path(__file__).resolve().parent.parent
         self.assertEqual(
             v.load_ceiling(root / "tools" / "layout_token_ceiling.v1.json"),

@@ -165,7 +165,7 @@ class _WeeklyGoalCardState extends State<WeeklyGoalCard> {
               // data has a live voice course (2.0 ships guitar only). The
               // recording path and strings stay for 2.x.
               if (voiceCourseLive) ...[
-                const Divider(height: 28),
+                const Divider(height: OstinatoSpace.xlPlus),
                 OutlinedButton.icon(
                   key: const Key('weekly-goal-voice-rest'),
                   icon: const Icon(Icons.bedtime_outlined),

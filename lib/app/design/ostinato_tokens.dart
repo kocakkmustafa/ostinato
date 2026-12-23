@@ -7,9 +7,10 @@ import 'package:flutter/painting.dart';
 //
 // The steps are the values the code base already uses most (measured over
 // `lib/` on 2026-12-03: `SizedBox` gaps 12×71, 8×65, 16×23, 4×14; radii 22,
-// 18, 16, 12, 8; type sizes 12–28), not an invented scale. Stage 1 defines
-// the scales and gives each a first real use; moving the remaining literals
-// over is stage 2. A new literal that matches a step should use the token.
+// 18, 16, 12, 8; type sizes 12–28), not an invented scale. Since O2-080 the
+// screens take every spacing, type size and radius from here: the ceiling of
+// `tools/validate_layout_tokens.py` is 0. Proportions inside a painter (parts
+// of a drawing's own size) stay with the painter.
 
 /// Spacing: gaps, paddings. The base steps ([xs], [sm], [md], [lg], [xl]) are
 /// multiples of 4. The in-between steps ([xsPlus], [smPlus], [mdPlus],
@@ -89,14 +90,22 @@ abstract final class OstinatoSize {
   /// A thin bar: scale marker, step progress.
   static const double bar = 3;
 
-  /// The line round a focused button.
+  /// The line round a focused filled button.
   static const double focusBorder = 2;
 
   /// The microphone level bars, wide.
   static const double levelMeter = 46;
 
-  /// A scale track with a band on it, high.
+  /// A scale track with a band on it, high; thin where it only accompanies.
   static const double bandTrack = 34;
+  static const double bandTrackThin = 12;
+
+  /// A dividing line that takes no space of its own.
+  static const double line = 1;
+
+  /// Beat grid: the beat, and the ring of the tap round it.
+  static const double beatDot = 14;
+  static const double tapRing = 22;
 
   /// A small plot over time: beat grid, tuner trace, session curve.
   static const double graph = 56;

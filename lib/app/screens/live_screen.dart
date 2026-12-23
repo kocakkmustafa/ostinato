@@ -419,9 +419,9 @@ class _LiveScreenRouteState extends State<LiveScreenRoute> {
                       _defaultCueTreatment == CueTreatment.rare &&
                       _state is Measuring)
                     PositionedDirectional(
-                      start: 16,
-                      end: 16,
-                      top: 16,
+                      start: OstinatoSpace.lg,
+                      end: OstinatoSpace.lg,
+                      top: OstinatoSpace.lg,
                       child: _CueAPanel(
                         text: _cueTextFor((_state as Measuring).trunkTiltDeg)!,
                         hue: hue,

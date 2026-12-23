@@ -27,7 +27,7 @@ class GlassCard extends StatelessWidget {
     required this.child,
     this.gradientColors,
     this.padding = const EdgeInsets.all(OstinatoSpace.lgPlus),
-    this.borderRadius = 22,
+    this.borderRadius = OstinatoRadius.xl,
   });
 
   final Widget child;
@@ -252,7 +252,7 @@ class HorizontalBandTrack extends StatelessWidget {
     required this.maxDeg,
     this.youDeg,
     required this.color,
-    this.height = 12,
+    this.height = OstinatoSize.bandTrackThin,
   });
 
   final double lowDeg;
@@ -305,8 +305,8 @@ class HorizontalBandTrack extends StatelessWidget {
                     0,
                     c.maxWidth - OstinatoSize.bar,
                   ),
-                  top: -4,
-                  bottom: -4,
+                  top: -OstinatoSpace.xs,
+                  bottom: -OstinatoSpace.xs,
                   width: OstinatoSize.bar,
                   child: DecoratedBox(
                     decoration: BoxDecoration(

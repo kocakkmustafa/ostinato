@@ -126,20 +126,22 @@ class _Step extends StatelessWidget {
   final List<Widget> children;
   final Widget? top;
 
+  static const EdgeInsets _padding = EdgeInsets.fromLTRB(
+    OstinatoSpace.xlMinus,
+    OstinatoSpace.lgPlus,
+    OstinatoSpace.xlMinus,
+    OstinatoSpace.xlPlus,
+  );
+
   @override
   Widget build(BuildContext context) => LayoutBuilder(
     builder: (BuildContext ctx, BoxConstraints c) => SingleChildScrollView(
-      padding: const EdgeInsets.fromLTRB(
-        OstinatoSpace.xlMinus,
-        OstinatoSpace.lgPlus,
-        OstinatoSpace.xlMinus,
-        OstinatoSpace.xlPlus,
-      ),
+      padding: _padding,
       // Kısa adımda içerik dikeyde ortalanır, uzun adımda normal akar
       // (ekran kanıtı O-046: adım 1-2'de kartla düğme arasında ~200px ölü
       // boşluk vardı, adım 3'te ise taşma — aynı ekranda iki zıt kusur).
       child: ConstrainedBox(
-        constraints: BoxConstraints(minHeight: c.maxHeight - 46),
+        constraints: BoxConstraints(minHeight: c.maxHeight - _padding.vertical),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           crossAxisAlignment: CrossAxisAlignment.start,
