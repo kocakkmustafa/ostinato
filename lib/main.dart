@@ -354,15 +354,11 @@ class _OstinatoAppState extends State<OstinatoApp> {
                 : MembershipResumeHost(
                     connection: account,
                     userId: userId,
-                    child: AgeQuestionHost(
-                      connection: account,
-                      userId: userId,
-                      child: OstinatoHome(
-                        repo: repo,
-                        cueText: cue,
-                        store: widget.store,
-                        alreadyOnboarded: onboarded,
-                      ),
+                    child: OstinatoHome(
+                      repo: repo,
+                      cueText: cue,
+                      store: widget.store,
+                      alreadyOnboarded: onboarded,
                     ),
                   ),
           );
@@ -470,7 +466,11 @@ class _OstinatoHomeState extends State<OstinatoHome> {
         return widget.stageHomeBuilder?.call(context) ??
             const StageHomeScreen();
       }
-      return LibraryScreen(repo: widget.repo, cueText: widget.cueText);
+      // Only here and on the stage: not over the welcome pages or the first
+      // three minutes (O2-057).
+      return AgeQuestionHost(
+        child: LibraryScreen(repo: widget.repo, cueText: widget.cueText),
+      );
     }
     return OnboardingScreen(
       repo: widget.repo,

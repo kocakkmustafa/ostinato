@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
 
 import '../account_connection.dart';
+import '../age_question_host.dart';
 import '../app_theme.dart';
 import '../course_access.dart';
 import '../design/busy.dart';
@@ -1116,23 +1117,26 @@ class _StageHomeScreenState extends State<StageHomeScreen>
       child: Scaffold(
         key: const Key('stage-home'),
         backgroundColor: palette.surface,
-        body: SafeArea(
-          child: FutureBuilder<_StageLoad?>(
-            future: _data,
-            builder: (context, snap) {
-              if (snap.connectionState != ConnectionState.done) {
-                return _skeleton(context, failed: false);
-              }
-              final load = snap.data;
-              // Failed or timed out: the honest error and a retry.
-              if (load == null) return _skeleton(context, failed: true);
-              final data = load.data;
-              // The read worked and there is no measured lesson: not an error.
-              if (data == null) {
-                return _skeleton(context, failed: false, empty: true);
-              }
-              return _stage(context, data);
-            },
+        body: AgeQuestionHost(
+          idle: !_layers.isOpen && !_busy,
+          child: SafeArea(
+            child: FutureBuilder<_StageLoad?>(
+              future: _data,
+              builder: (context, snap) {
+                if (snap.connectionState != ConnectionState.done) {
+                  return _skeleton(context, failed: false);
+                }
+                final load = snap.data;
+                // Failed or timed out: the honest error and a retry.
+                if (load == null) return _skeleton(context, failed: true);
+                final data = load.data;
+                // The read worked, no measured lesson: not an error.
+                if (data == null) {
+                  return _skeleton(context, failed: false, empty: true);
+                }
+                return _stage(context, data);
+              },
+            ),
           ),
         ),
       ),

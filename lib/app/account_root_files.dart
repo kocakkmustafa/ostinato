@@ -2,7 +2,6 @@ import 'dart:io';
 
 import 'age_gate_store.dart';
 import 'parental_consent/consent_token_store.dart';
-import 'under_thirteen_store.dart';
 
 // OST-044 (C), decision H-28 "1 + minimal marker".
 //
@@ -78,8 +77,8 @@ Future<void> eraseDeviceRootPersonalFiles(Directory root) async {
     }
     // The token is always removed, except a refusal that has no marker yet.
     if (!denied || markerSafe) await _clearToken(root);
-    // Last: not written, the old note stays, and with it the parent path.
-    await UnderThirteenStore(directory: root).forgetDay();
+    // `UnderThirteenStore` stays as it is: no birth month and no account, only
+    // that and in which month "under 13" was the answer on this device.
   } on Object {
     // Never fail the account deletion; settleDeviceRestriction retries.
   }

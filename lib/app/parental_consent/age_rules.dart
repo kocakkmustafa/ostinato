@@ -30,11 +30,11 @@ DateTime ageToday({DateTime Function() now = DateTime.now}) {
 }
 
 /// Whether a birth month can be declared on the parent path: already past or
-/// running, and under 13 on [answeredOn], the day "under 13" was the answer on
-/// this device. A child who has turned 13 since then goes on with the real
-/// month. A birth month of 13 or more on that day is refused (O2-057): such an
+/// running, and under 13 in [answeredOn], the month "under 13" was the answer
+/// on this device. A child who has turned 13 since then goes on with the real
+/// month. A birth month of 13 or more then is refused (O2-057): such an
 /// account would not be the one the parent approved, and taking the approval
-/// back would not reach it. Without a known day it counts from [today]. The
+/// back would not reach it. Without a known month it counts from [today]. The
 /// server decides by its own record of the request.
 bool fitsParentRequest(
   int year,
@@ -48,8 +48,11 @@ bool fitsParentRequest(
 
 /// Whether a birth month agrees with an under-13 answer of [answeredOn] and is
 /// 13 or more by [today]. The way back for a child who grew up while nobody
-/// approved: the ordinary sign-up with its own country rule. On the day of the
-/// answer itself no month passes, so another age does not reopen sign-up.
+/// approved, or after the account was deleted: the ordinary sign-up with its own
+/// country rule. In the month of the answer no birth month passes. Later the
+/// months that have turned 13 since then pass, one more each month: a child who
+/// gives one of them instead of the real one is not found out, because no birth
+/// month is kept to compare with. Accepted (ADR-008 7b).
 bool turnedThirteenSince(
   int year,
   int month,

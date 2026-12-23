@@ -3,6 +3,8 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
 import 'package:motion_account/motion_account.dart';
 import 'package:ostinato/app/account_connection.dart';
 import 'package:ostinato/app/account_data_directory.dart';
@@ -10,6 +12,7 @@ import 'package:ostinato/app/age_gate_store.dart';
 import 'package:ostinato/app/age_question_host.dart';
 import 'package:ostinato/app/app_locale.dart';
 import 'package:ostinato/app/app_theme.dart';
+import 'package:ostinato/app/crash_report/crash_report_restriction.dart';
 import 'package:ostinato/app/membership_resume.dart';
 import 'package:ostinato/app/motion_account_bootstrap.dart';
 import 'package:ostinato/app/ostinato_release_policy.dart';
@@ -18,6 +21,8 @@ import 'package:ostinato/app/parental_consent/age_rules.dart';
 import 'package:ostinato/app/parental_consent/consent_token_store.dart';
 import 'package:ostinato/app/parental_consent/parental_consent_page.dart';
 import 'package:ostinato/app/under_thirteen_store.dart';
+import 'package:supabase_flutter/supabase_flutter.dart'
+    show AuthClientOptions, SupabaseClient;
 
 import 'support/account_delete_fixture.dart';
 
@@ -102,41 +107,42 @@ void main() {
     });
     tearDown(() => root.deleteSync(recursive: true));
 
-    test(
-      'holds the day and nothing about the child, and is no block',
-      () async {
-        expect((await store.read()).given, isFalse);
-        await store.note(DateTime(2026, 12, 23, 14, 5));
-        expect(
-          file.readAsStringSync(),
-          '{"schemaVersion":1,"answeredOn":"2026-12-23"}',
-        );
-        final kept = await store.read();
-        expect(kept.given, isTrue);
-        expect(kept.day, DateTime(2026, 12, 23));
-        expect(await AgeGateStore(directory: root).read(), isFalse);
-      },
-    );
+    test('holds the month and nothing about the child, is no block, and the '
+        'device sends no crash report', () async {
+      expect((await store.read()).given, isFalse);
+      expect(await deviceIsRestricted(directory: root), isFalse);
+      await store.note(DateTime(2026, 12, 23, 14, 5));
+      expect(
+        file.readAsStringSync(),
+        '{"schemaVersion":1,"answeredIn":"2026-12"}',
+      );
+      final kept = await store.read();
+      expect(kept.given, isTrue);
+      expect(kept.month, DateTime(2026, 12));
+      expect(await AgeGateStore(directory: root).read(), isFalse);
+      expect(await deviceIsRestricted(directory: root), isTrue);
+    });
 
     test('damaged, of another version or cut while written: an answer without '
-        'a day', () async {
+        'a month', () async {
       for (final bytes in [
         '{',
         '[]',
-        '{"schemaVersion":2,"answeredOn":"2026-12-23"}',
-        '{"schemaVersion":1,"answeredOn":"x"}',
+        '{"schemaVersion":2,"answeredIn":"2026-12"}',
+        '{"schemaVersion":1,"answeredIn":"x"}',
+        '{"schemaVersion":1}',
       ]) {
         file.writeAsStringSync(bytes);
         final kept = await store.read();
         expect(kept.given, isTrue, reason: bytes);
-        expect(kept.day, isNull, reason: bytes);
+        expect(kept.month, isNull, reason: bytes);
       }
       file.renameSync('${file.path}.tmp');
       expect((await store.read()).given, isTrue);
-      expect((await store.read()).day, isNull);
+      expect((await store.read()).month, isNull);
     });
 
-    test('account deletion takes the day and leaves the answer', () async {
+    test('account deletion leaves the answer and its month', () async {
       Future<void> delete(String user) async {
         Directory('${root.path}/accounts/$user').createSync(recursive: true);
         await deleteAccountData(root, user);
@@ -147,11 +153,8 @@ void main() {
       await store.note(DateTime(2026, 12, 23));
       await ConsentTokenStore(directory: root).readOrCreate();
       await delete(bobUuid);
-      expect(file.readAsStringSync(), '{"schemaVersion":1}');
-      expect(File('${file.path}.tmp').existsSync(), isFalse);
       expect(await ConsentTokenStore(directory: root).started(), isFalse);
-      expect((await store.read()).given, isTrue);
-      expect((await store.read()).day, isNull);
+      expect((await store.read()).month, DateTime(2026, 12));
     });
   });
 
@@ -207,25 +210,29 @@ void main() {
       await tester.pumpAndSettle();
     }
 
-    Widget shell(AccountConnection connection, {Key? key}) => MaterialApp(
-      key: key,
-      home: AgeQuestionHost(
-        connection: connection,
-        userId: connection.userId.value,
-        child: Scaffold(
-          body: Builder(
-            builder: (context) => TextButton(
-              onPressed: () => Navigator.of(context).push<void>(
-                MaterialPageRoute<void>(
-                  builder: (_) => const Scaffold(body: Text('lesson')),
+    Widget shell(AccountConnection connection, {Key? key, bool idle = true}) =>
+        AccountScope(
+          key: key,
+          connection: connection,
+          currentUserId: connection.userId.value,
+          child: MaterialApp(
+            home: AgeQuestionHost(
+              idle: idle,
+              child: Scaffold(
+                body: Builder(
+                  builder: (context) => TextButton(
+                    onPressed: () => Navigator.of(context).push<void>(
+                      MaterialPageRoute<void>(
+                        builder: (_) => const Scaffold(body: Text('lesson')),
+                      ),
+                    ),
+                    child: const Text('home'),
+                  ),
                 ),
               ),
-              child: const Text('home'),
             ),
           ),
-        ),
-      ),
-    );
+        );
 
     final page = find.byType(MotionAccountPage);
     bool asked() => page.evaluate().isNotEmpty;
@@ -327,8 +334,11 @@ void main() {
     ) async {
       await withApp(tester, (h, c) async {
         h.transport.ageDeclarations = [];
-        await tester.pumpWidget(shell(c));
+        // Busy until something is in front, so the order is fixed.
+        await tester.pumpWidget(shell(c, idle: false));
         await tester.tap(find.text('home'));
+        await tester.pump();
+        await tester.pumpWidget(shell(c));
         await settle(tester);
         await settle(tester);
         expect(find.text('lesson'), findsOneWidget);
@@ -338,43 +348,102 @@ void main() {
       });
     });
 
-    testWidgets('a purchase that goes on after sign-in comes first', (
+    testWidgets('not while a practice runs inside the first page; after it', (
       tester,
     ) async {
       await withApp(tester, (h, c) async {
         h.transport.ageDeclarations = [];
-        c.membershipResume!.hold(const MembershipIntent.restore());
-        await tester.pumpWidget(shell(c));
+        await tester.pumpWidget(shell(c, idle: false));
         await settle(tester);
         await settle(tester);
         expect(page, findsNothing);
+        await tester.pumpWidget(shell(c));
+        await settle(tester, asked);
       });
     });
 
-    testWidgets('a stated adult age closes the question', (tester) async {
+    testWidgets('a dialog in front: asked when it has closed', (tester) async {
       await withApp(tester, (h, c) async {
         h.transport.ageDeclarations = [];
+        // Busy until something is in front, so the order is fixed.
+        await tester.pumpWidget(shell(c, idle: false));
+        showDialog<void>(
+          context: tester.element(find.text('home')),
+          builder: (_) => const Text('dialog'),
+        ).ignore();
+        await tester.pump();
         await tester.pumpWidget(shell(c));
-        await settle(tester, asked);
-        await tester.runAsync(
-          () => shown(tester).account.recordAgeDeclaration(_born(1990)),
-        );
-        expect(
-          h.transport.declaredAges.single['p_birth_year_month'],
-          '1990-01',
-        );
-        h.transport.ageDeclarations = [
-          {
-            'birth_year_month': '1990-01',
-            'country': 'US',
-            'policy_version': MotionAgePolicy.version,
-          },
-        ];
-        // What the page does after the answer: it reads the stored age.
-        await tester.pumpWidget(shell(c, key: const ValueKey(2)));
+        await settle(tester);
         await settle(tester);
         expect(page, findsNothing);
+        tester.state<NavigatorState>(find.byType(Navigator)).pop();
+        await settle(tester, asked);
       });
+    });
+
+    const stated = [
+      {
+        'birth_year_month': '1990-01',
+        'country': 'US',
+        'policy_version': MotionAgePolicy.version,
+      },
+    ];
+
+    testWidgets('a purchase that goes on after sign-in comes first; an age '
+        'stated there is not asked again', (tester) async {
+      for (final statedThere in [true, false]) {
+        await withApp(tester, (h, c) async {
+          h.transport.ageDeclarations = [];
+          c.membershipResume!.hold(const MembershipIntent.restore());
+          await tester.pumpWidget(shell(c));
+          await settle(tester);
+          await settle(tester);
+          expect(page, findsNothing);
+          // The membership page takes the pending step and closes again.
+          await tester.tap(find.text('home'));
+          await settle(tester);
+          c.membershipResume!.take();
+          if (statedThere) h.transport.ageDeclarations = stated;
+          tester.state<NavigatorState>(find.byType(Navigator)).pop();
+          await settle(tester, statedThere ? null : asked);
+          await tester.pumpAndSettle();
+          expect(asked(), !statedThere);
+        });
+      }
+    });
+
+    testWidgets('a stated adult age closes the open question, also from below '
+        'a dialog', (tester) async {
+      for (final dialog in [false, true]) {
+        await withApp(tester, (h, c) async {
+          h.transport.ageDeclarations = [];
+          await tester.pumpWidget(shell(c));
+          await settle(tester, asked);
+          await tester.runAsync(
+            () => shown(tester).account.recordAgeDeclaration(_born(1990)),
+          );
+          expect(
+            h.transport.declaredAges.single['p_birth_year_month'],
+            '1990-01',
+          );
+          if (dialog) {
+            showDialog<void>(
+              context: tester.element(page),
+              builder: (_) => const Text('dialog'),
+            ).ignore();
+            await tester.pumpAndSettle();
+          }
+          // What Core's page calls once it has read the stored age.
+          h.transport.ageDeclarations = stated;
+          shown(tester).onAgeQuestionClosed!();
+          await settle(tester);
+          expect(
+            find.byType(MotionAccountPage, skipOffstage: false),
+            findsNothing,
+          );
+          expect(find.text('dialog'), dialog ? findsOneWidget : findsNothing);
+        });
+      }
     });
 
     testWidgets('the account page of the app is limited with the same switch', (
@@ -469,7 +538,7 @@ void main() {
           shown(tester).onAgeBlocked!();
           shown(tester).onAgeBlocked!();
           await settle(tester);
-          expect(notes, hasLength(1), reason: 'the first day stays');
+          expect(notes, hasLength(1), reason: 'the first month stays');
           expect(find.byType(ParentalConsentPage), findsNothing);
 
           // Another age for the same account: refused, and no parent page.
@@ -520,7 +589,7 @@ void main() {
         'sign-up stays closed; the same child of 13 may', (tester) async {
       final today = ageToday();
       for (final kept in [
-        UnderThirteenAnswer(day: DateTime(today.year - 1, today.month, 15)),
+        UnderThirteenAnswer(month: DateTime(today.year - 1, today.month)),
         const UnderThirteenAnswer(),
       ]) {
         // No wait token: the approved account was made, or it was deleted.
@@ -539,7 +608,7 @@ void main() {
             tester
                 .widget<ParentalConsentPage>(find.byType(ParentalConsentPage))
                 .answeredOn,
-            kept.day,
+            kept.month,
           );
           tester.state<NavigatorState>(find.byType(Navigator)).pop();
           await tester.pumpAndSettle();
@@ -547,7 +616,7 @@ void main() {
           // 12 on the day of the answer, 13 since.
           final grown = _born(today.year - 14, today.month);
           final answer = await signUp(tester, grown);
-          if (kept.day == null) {
+          if (kept.month == null) {
             expect(answer, isA<AgeSignUpClosed>());
           } else {
             expect(answer, isNot(isA<AgeSignUpClosed>()));
@@ -555,5 +624,126 @@ void main() {
         });
       }
     });
+
+    testWidgets('the parent path is switched off again: a child who answered '
+        'under 13 finds no ordinary sign-up, on the page and behind it', (
+      tester,
+    ) async {
+      final today = ageToday();
+      for (final kept in [
+        UnderThirteenAnswer(month: today),
+        UnderThirteenAnswer(month: DateTime(today.year - 1, today.month)),
+        const UnderThirteenAnswer(),
+      ]) {
+        await withApp(
+          tester,
+          question: false,
+          kept: kept,
+          onBlocked: () async => fail('nothing new is written'),
+          (h, c) async {
+            await tester.runAsync(h.runtime.account.signOut);
+            await tester.pumpWidget(
+              MaterialApp(home: Builder(builder: c.pageBuilder)),
+            );
+            await tester.pumpAndSettle();
+            expect(shown(tester).ageBlocked, isTrue);
+            expect(shown(tester).underThirteenConsentEnabled, isFalse);
+            // Also for a page that was opened before somebody signed out.
+            expect(await signUp(tester, _born(1990)), isA<AgeSignUpClosed>());
+            await settle(tester);
+            expect(h.transport.signUpBodies, isEmpty);
+            expect(find.byType(ParentalConsentPage), findsNothing);
+          },
+        );
+      }
+    });
+
+    testWidgets('the path switched off and nothing kept: sign-up as before', (
+      tester,
+    ) async {
+      await withApp(tester, question: false, (h, c) async {
+        await tester.runAsync(h.runtime.account.signOut);
+        await tester.pumpWidget(
+          MaterialApp(home: Builder(builder: c.pageBuilder)),
+        );
+        await tester.pumpAndSettle();
+        expect(shown(tester).ageBlocked, isFalse);
+        expect(
+          await signUp(tester, _born(1990)),
+          isNot(isA<AgeSignUpClosed>()),
+        );
+      });
+    });
+
+    testWidgets('an answer that could not be written is written again with the '
+        'parent page', (tester) async {
+      final notes = <DateTime>[];
+      var full = true;
+      await withApp(
+        tester,
+        parentPath: true,
+        onUnderThirteen: (day) async {
+          if (full) throw const FileSystemException('full');
+          notes.add(day);
+        },
+        (h, c) async {
+          h.transport.consentAnswer = {'status': 'none'};
+          await tester.pumpWidget(
+            MaterialApp(home: Builder(builder: c.pageBuilder)),
+          );
+          await tester.pumpAndSettle();
+          shown(tester).onUnderThirteen!();
+          await settle(
+            tester,
+            () => find.byType(ParentalConsentPage).evaluate().isNotEmpty,
+          );
+          expect(notes, isEmpty);
+          full = false;
+          tester.state<NavigatorState>(find.byType(Navigator)).pop();
+          await settle(tester, () => notes.isNotEmpty);
+          expect(notes, hasLength(1));
+        },
+      );
+    });
+  });
+
+  test('the app start reads the kept answer and binds it', () async {
+    TestWidgetsFlutterBinding.ensureInitialized();
+    final root = Directory.systemTemp.createTempSync('o2_057_start_');
+    addTearDown(() => root.deleteSync(recursive: true));
+    await UnderThirteenStore(directory: root).note(DateTime(2026, 12));
+    for (final kept in [true, false]) {
+      if (!kept) {
+        File('${root.path}/ostinato.under_thirteen.v1.json').deleteSync();
+      }
+      final client = SupabaseClient(
+        'https://motion.example.invalid',
+        'public-test-key',
+        authOptions: const AuthClientOptions(autoRefreshToken: false),
+        httpClient: MockClient((_) async => http.Response('{}', 200)),
+      );
+      final (_, connection) = await initializeMotionAccount(
+        supportDirectory: root,
+        startRuntime:
+            ({
+              required Future<void> Function(String userId) onDeletedAccount,
+              required Future<Iterable<String>> Function() localAccountIds,
+              required MotionMembershipCache membershipCache,
+            }) async => MotionAccountRuntime.forTesting(
+              client: client,
+              app: MotionApp.ostinato,
+              onDeletedAccount: onDeletedAccount,
+              localAccountIds: localAccountIds,
+              membershipCache: membershipCache,
+            ),
+      );
+      final page = connection.pageBuilder(_NoContext()) as dynamic;
+      expect((page.child as MotionAccountPage).ageBlocked, kept);
+      connection.disposeBinding!();
+      await client.dispose();
+    }
   });
 }
+
+/// The page builder only keeps the context for later.
+final class _NoContext extends Fake implements BuildContext {}

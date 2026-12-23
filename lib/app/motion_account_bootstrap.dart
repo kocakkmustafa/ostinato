@@ -196,15 +196,28 @@ AccountConnection bindMotionAccountRuntime(
   // Core's 13+ check: an under-13 result is persisted once and passed back on
   // every later page so another age on this device cannot reopen sign-up.
   var underAgeBlocked = ageBlocked;
-  // Counts also when it cannot be written. The first day stays: the parent is
-  // asked for the child of that answer. It outlives the account made with the
-  // approval, so ordinary sign-up does not open again (O2-057).
+  // Counts also when it cannot be written; then it is written again around the
+  // parent page, where an approval could end the other trace, the wait token.
+  // The first month stays: the parent is asked for the child of that answer. It
+  // outlives the approved account, so ordinary sign-up stays closed (O2-057).
   var underThirteenAnswer = underThirteen;
+  var answerKept = underThirteen.month != null;
+  Future<void> keepAnswer() async {
+    final month = underThirteenAnswer.month;
+    if (answerKept || month == null) return;
+    answerKept = true;
+    try {
+      await onUnderThirteen?.call(month);
+    } on Object {
+      answerKept = false;
+    }
+  }
+
   void answerUnderThirteen() {
-    if (underThirteenAnswer.day != null) return;
-    final day = ageToday();
-    underThirteenAnswer = UnderThirteenAnswer(day: day);
-    onUnderThirteen?.call(day).ignore();
+    if (underThirteenAnswer.month == null) {
+      underThirteenAnswer = UnderThirteenAnswer(month: ageToday());
+    }
+    keepAnswer().ignore();
   }
 
   void blockUnderAge() {
@@ -222,6 +235,7 @@ AccountConnection bindMotionAccountRuntime(
 
   Future<void> openParentalConsent(BuildContext context) async {
     if (!context.mounted) return;
+    keepAnswer().ignore();
     final controller = ParentalConsentController(
       gateway: MotionAccountConsentGateway(runtime.account),
       tokenStore: consentTokens,
@@ -236,10 +250,11 @@ AccountConnection bindMotionAccountRuntime(
       MaterialPageRoute<void>(
         builder: (_) => ParentalConsentPage(
           controller: controller,
-          answeredOn: underThirteenAnswer.day,
+          answeredOn: underThirteenAnswer.month,
         ),
       ),
     );
+    keepAnswer().ignore();
     controller.dispose();
   }
 
@@ -262,8 +277,15 @@ AccountConnection bindMotionAccountRuntime(
             age.birthYear,
             age.birthMonth,
             ageToday(),
-            answeredOn: underThirteenAnswer.day,
+            answeredOn: underThirteenAnswer.month,
           ));
+
+  // The parent path was open once and is closed again (the way back of the
+  // switch): the answer of then is the block of today for a new account.
+  bool closedWithoutParentPath() =>
+      !parentalConsentEnabled &&
+      underThirteenAnswer.given &&
+      runtime.account.currentUser == null;
 
   // A signed-in account that said "under 13": the page says why its age fields
   // are closed. From the next month on somebody can have turned 13.
@@ -273,9 +295,10 @@ AccountConnection bindMotionAccountRuntime(
         runtime.account.currentUser == null) {
       return false;
     }
-    final day = underThirteenAnswer.day;
+    final month = underThirteenAnswer.month;
     final today = ageToday();
-    return day == null || (day.year == today.year && day.month == today.month);
+    return month == null ||
+        (month.year == today.year && month.month == today.month);
   }
 
   Widget accountPage(BuildContext hostContext, {bool ageQuestion = false}) {
@@ -303,13 +326,18 @@ AccountConnection bindMotionAccountRuntime(
           delegate: runtime.account,
           ownership: ownership,
           pageOwnership: pageOwnership,
-          signUpClosed: parentalConsentEnabled ? signUpClosed : null,
-          onSignUpClosed: () => openParentalConsent(hostContext).ignore(),
+          signUpClosed: parentalConsentEnabled || underThirteenAnswer.given
+              ? signUpClosed
+              : null,
+          onSignUpClosed: parentalConsentEnabled
+              ? () => openParentalConsent(hostContext).ignore()
+              : null,
         ),
         initialPasswordRecovery: runtime.isPasswordRecovery,
         clearLocalData: clearLocalData,
         onRetryIdentity: runtime.refreshIdentity,
-        ageBlocked: underAgeBlocked || answerStands(),
+        ageBlocked:
+            underAgeBlocked || answerStands() || closedWithoutParentPath(),
         onAgeBlocked: blockUnderAge,
         clock: ageToday,
         limitUndeclaredAge: ageQuestionAtOpening,
