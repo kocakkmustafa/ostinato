@@ -2467,6 +2467,9 @@
 "5896ac60782d9e0c":"Canta il do una volta al tuo volume medio comodo e tienilo. Poi canta 1-2-3 piano su “oo”, tenendo ogni nota, con il 3 più lungo. L'app colloca le note in modo che salgano verso il tuo passaggio.",
 "7c2ba6005d909b34":"Leggere il misuratore dell'intonazione",
 "12e95a92292a15b1":"Memorizza con la tua mappa. Di' ad alta voce l'ordine delle frasi: quali si ripetono, dove inizia la parte nuova, come finisce. Poi canta una frase alla volta con lo schermo nascosto.",
-"2928b96abd6440ea":"Dopo il conteggio d'attacco, canta 1-3-5-3-1 su un leggero 'ha' o 'hoo', una nota breve su ogni click, in silenzio tra le note. Riposa per il resto della battuta e ripeti tre volte. Se vuoi, parti da ♩=50; la lezione conta a ♩=70. Canta nella tua ottava."
+"2928b96abd6440ea":"Dopo il conteggio d'attacco, canta 1-3-5-3-1 su un leggero 'ha' o 'hoo', una nota breve su ogni click, in silenzio tra le note. Riposa per il resto della battuta e ripeti tre volte. Se vuoi, parti da ♩=50; la lezione conta a ♩=70. Canta nella tua ottava.",
+"94000d2aa0512b0d":"Condividi quattro eventi d’uso con Yula Lab",
+"8d01c77b22ee8ed7":"Disattivato per impostazione predefinita. Se attivo, l’app comunica a Yula Lab che è successa una di quattro cose: hai finito la tua prima lezione, hai aperto l’app il settimo giorno dopo di essa, è iniziato un abbonamento che hai scelto oppure “Ripristina acquisti” ha recuperato un abbonamento. Ogni messaggio contiene il nome dell’evento, nome e versione dell’app, iOS o Android e un codice casuale, generato di nuovo a ogni avvio dell’app e mai salvato. Non vengono inviati dati dell’account, lezioni, risultati o registrazioni. L’app conserva il giorno della tua prima lezione su questo dispositivo finché non è passato il settimo giorno o finché non disattivi questa opzione. Ciò che non si può inviare in quel momento non viene inviato più tardi. Questa scelta è separata dai rapporti sugli arresti anomali.",
+"c99d0cec2939fd7f":"Solo per chi ha effettuato l’accesso e ha almeno 18 anni. Se esci o cambi account, si disattiva."
 }
 }

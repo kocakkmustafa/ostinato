@@ -2467,6 +2467,9 @@
 "5896ac60782d9e0c":"Canta do una vez a tu volumen medio cómodo y sostenlo. Luego canta 1-2-3 con suavidad con “u”, sosteniendo cada nota, con el 3 como la más larga. La app coloca las notas de modo que suban hacia tu quiebre.",
 "7c2ba6005d909b34":"Cómo leer el medidor de afinación",
 "12e95a92292a15b1":"Memoriza con tu mapa. Di en voz alta el orden de las frases: cuáles se repiten, dónde empieza la parte nueva, cómo termina. Luego canta una frase a la vez con la pantalla oculta.",
-"2928b96abd6440ea":"Tras la cuenta previa, canta 1-3-5-3-1 con una 'ha' o 'hu' ligera, una nota corta en cada clic, en silencio entre las notas. Descansa el resto del compás y hazlo tres veces. Empieza a ♩=50 si quieres; la lección cuenta a ♩=70. Canta en tu propia octava."
+"2928b96abd6440ea":"Tras la cuenta previa, canta 1-3-5-3-1 con una 'ha' o 'hu' ligera, una nota corta en cada clic, en silencio entre las notas. Descansa el resto del compás y hazlo tres veces. Empieza a ♩=50 si quieres; la lección cuenta a ♩=70. Canta en tu propia octava.",
+"94000d2aa0512b0d":"Compartir cuatro eventos de uso con Yula Lab",
+"8d01c77b22ee8ed7":"Desactivado por defecto. Si está activado, la app le avisa a Yula Lab que ocurrió una de cuatro cosas: terminaste tu primera lección, abriste la app el séptimo día después de ella, comenzó una suscripción que elegiste o “Restaurar compras” recuperó una membresía. Cada mensaje lleva el nombre del evento, el nombre y la versión de la app, iOS o Android, y un código aleatorio que se genera de nuevo cada vez que se abre la app y nunca se guarda. No se envía ningún dato de cuenta, lección, resultado ni grabación. La app guarda el día de tu primera lección en este dispositivo hasta que pase el séptimo día o hasta que desactives esta opción. Lo que no se pueda enviar en ese momento no se envía después. Esta elección es independiente de los informes de fallas.",
+"c99d0cec2939fd7f":"Solo para personas de 18 años o más que hayan iniciado sesión. Al cerrar sesión o cambiar de cuenta, se desactiva."
 }
 }

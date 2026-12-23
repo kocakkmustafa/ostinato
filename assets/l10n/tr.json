@@ -12036,6 +12036,9 @@
 "9d1de4e681ad49fc":"Gecikme bu kez ölçülemedi. Tekrar deneyebilirsin.",
 "945c00098b9669f0":"Android bu izne “Yakındaki cihazlar” der.",
 "3ff9806c71bcb5b4":"Bu telefonun klavye girişi başlamadı.",
-"eb21941e9fba69ec":"Gecikme burada ölçülemiyor: klavye adını vermiyor ya da ses çıkışı bilinmiyor."
+"eb21941e9fba69ec":"Gecikme burada ölçülemiyor: klavye adını vermiyor ya da ses çıkışı bilinmiyor.",
+"94000d2aa0512b0d":"Dört kullanım olayını Yula Lab'la paylaş",
+"8d01c77b22ee8ed7":"Varsayılan olarak kapalı. Açıkken uygulama, şu dört şeyden biri olduğunda bunu Yula Lab'a bildirir: ilk dersini bitirdin, bundan sonraki yedinci günde uygulamayı açtın, seçtiğin abonelik başladı ya da “Satın almaları geri yükle” bir üyeliği geri getirdi. Her iletide olayın adı, uygulamanın adı ve sürümü, iOS ya da Android ve uygulama her açıldığında yeniden üretilen, hiç kaydedilmeyen rastgele bir kod bulunur. Hesap bilgisi, ders, sonuç ya da kayıt gönderilmez. Uygulama ilk dersinin gününü, yedinci gün geçene ya da sen bunu kapatana kadar bu cihazda tutar. O anda gönderilemeyen, sonra gönderilmez. Bu seçim çökme raporlarından ayrıdır.",
+"c99d0cec2939fd7f":"Yalnız giriş yapmış, 18 yaşında ya da daha büyük kişiler içindir. Çıkış yapınca ya da hesap değişince kapanır."
 }
 }

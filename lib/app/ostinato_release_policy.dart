@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show kReleaseMode;
 import 'package:motion_account/motion_account.dart';
 
 /// Founder decision 2026-10-23: subscriptions are sold in the first release.
@@ -112,3 +113,19 @@ const bool ostinatoMidiBluetoothAvailable = false;
 /// Rollback: leave this false (or revert the PR); the stored choice is only a
 /// yes/no on the device.
 const bool ostinatoCrashReportSenderConfigured = false;
+
+/// O2-131: the four usage events (`usage_events/`). While false the settings
+/// row is hidden, nothing is asked, kept or sent, and a release build leaves
+/// the code out; tests and debug builds keep it.
+/// Before this opens:
+/// - the founder has given his word;
+/// - the receiving side runs with mode `all` (Core O2-097);
+/// - both store privacy panels declare the events with the purpose analytics,
+///   and the privacy page names them (`docs/store/PRIVACY-DECLARATIONS-2.0.md`,
+///   row 15b).
+/// Rollback: false again. A yes given before stays in the account's folder;
+/// opening it a second time needs a new file name, so that everybody is asked
+/// again.
+const bool ostinatoUsageEventsAvailable = false;
+const bool ostinatoUsageEventsInBuild =
+    ostinatoUsageEventsAvailable || !kReleaseMode;

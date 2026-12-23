@@ -15,8 +15,16 @@ import 'stored_crash_report_consent.dart';
 /// kept in the folder of that account, so the folder names the owner and the
 /// file holds no id. Signing out or changing the account takes it back; a yes
 /// never passes to somebody else and does not return with the next sign-in.
+/// The yes to the usage events (O2-131) follows the same rules in a file of its
+/// own ([fileName]); neither yes counts for the other.
 final class AccountCrashReportConsent implements CrashReportChoice {
-  AccountCrashReportConsent({this.directory, this.today = ageToday});
+  AccountCrashReportConsent({
+    this.directory,
+    this.today = ageToday,
+    this.fileName = FileCrashReportConsent.fileName,
+  });
+
+  final String fileName;
 
   /// The support root; null is the app's own.
   final Directory? directory;
@@ -36,6 +44,13 @@ final class AccountCrashReportConsent implements CrashReportChoice {
   bool _fileCounts = true;
 
   int _change = 0;
+
+  /// Grows when somebody signs in, signs out or changes the account.
+  int get change => _change;
+
+  /// Who is signed in, as the folder names it; null: nobody.
+  String? get owner => _owner;
+
   int _writes = 0;
   Future<void> _cleaning = Future<void>.value();
 
@@ -84,7 +99,12 @@ final class AccountCrashReportConsent implements CrashReportChoice {
       final root = await _root();
       final ids = {...await localAccountIds(root), ?left}..remove(keep);
       await Future.wait([
-        for (final id in ids) _in(root, id, FileCrashReportConsent.clear),
+        for (final id in ids)
+          _in(
+            root,
+            id,
+            (account) => FileCrashReportConsent.clear(account, fileName),
+          ),
       ]);
     } on Object {
       // Memory already says no; the next start tries again.
@@ -103,6 +123,35 @@ final class AccountCrashReportConsent implements CrashReportChoice {
     () async => accountDataDirectory(root, id),
   ).run(action, writing: writing);
 
+  FileCrashReportConsent _file(Directory account) =>
+      FileCrashReportConsent(directory: account, name: fileName);
+
+  /// The day kept beside the yes; null without a yes.
+  Future<String?> day() async {
+    final change = _change;
+    final owner = _owner;
+    if (owner == null || !await granted()) return null;
+    final day = await _in(
+      await _root(),
+      owner,
+      (account) => _file(account).day(),
+    );
+    return _fileCounts && change == _change ? day : null;
+  }
+
+  /// Keeps [day] beside the yes, or removes it. Without a yes nothing is
+  /// written: a yes taken back meanwhile stays taken back.
+  Future<void> writeDay(String? day) async {
+    final change = _change;
+    final owner = _owner;
+    if (owner == null) return;
+    await _in(await _root(), owner, writing: true, (account) async {
+      final file = _file(account);
+      if (change != _change || !_fileCounts || !await file.granted()) return;
+      await file.write(true, day: day);
+    });
+  }
+
   @override
   Future<bool> granted() async {
     final change = _change;
@@ -112,7 +161,7 @@ final class AccountCrashReportConsent implements CrashReportChoice {
       final yes = await _in(
         await _root(),
         owner,
-        (account) => FileCrashReportConsent(directory: account).granted(),
+        (account) => _file(account).granted(),
       );
       return yes && _fileCounts && change == _change;
     } on Object {
@@ -160,9 +209,9 @@ final class AccountCrashReportConsent implements CrashReportChoice {
       if (change != _change || (granted && turn != _writes)) {
         throw StateError('The account or the choice has changed');
       }
-      final file = FileCrashReportConsent(directory: account);
+      final file = _file(account);
       if (granted) return file.write(true);
-      await FileCrashReportConsent.clear(account);
+      await FileCrashReportConsent.clear(account, fileName);
       if (await file.granted()) throw StateError('The choice is still stored');
     });
     if (granted && change == _change && turn == _writes) _fileCounts = true;

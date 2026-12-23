@@ -656,7 +656,7 @@ class _OstinatoMembershipPageState extends State<OstinatoMembershipPage> {
         return;
       }
       _buying = true;
-      await _store.startPurchase(offer);
+      await _hub.startPurchase(offer);
     } catch (_) {
       _buying = false;
       if (!mounted) return;

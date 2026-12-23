@@ -2481,6 +2481,9 @@
 "5896ac60782d9e0c":"Zaśpiewaj do raz swoją wygodną średnią głośnością i trzymaj. Potem zaśpiewaj cicho 1-2-3 na “u”, trzymając każdy dźwięk, a 3 najdłużej. Aplikacja ustawia dźwięki tak, że wspinają się do twojego przejścia między rejestrami.",
 "7c2ba6005d909b34":"Czytanie miernika wysokości dźwięku",
 "12e95a92292a15b1":"Zapamiętuj z pomocą mapy. Powiedz na głos kolejność fraz: które się powtarzają, gdzie zaczyna się nowa część, jak się kończy. Potem śpiewaj jedną frazę naraz z ukrytym ekranem.",
-"2928b96abd6440ea":"Po odliczeniu zaśpiewaj 1-3-5-3-1 na lekkim 'ha' albo 'hoo', jedna krótka nuta na każdy klik, cisza między nutami. Odpocznij przez resztę taktu i zrób to trzy razy. Możesz zacząć od ♩=50; lekcja odlicza w tempie ♩=70. Śpiewaj we własnej oktawie."
+"2928b96abd6440ea":"Po odliczeniu zaśpiewaj 1-3-5-3-1 na lekkim 'ha' albo 'hoo', jedna krótka nuta na każdy klik, cisza między nutami. Odpocznij przez resztę taktu i zrób to trzy razy. Możesz zacząć od ♩=50; lekcja odlicza w tempie ♩=70. Śpiewaj we własnej oktawie.",
+"94000d2aa0512b0d":"Udostępniaj Yula Lab cztery zdarzenia użycia",
+"8d01c77b22ee8ed7":"Domyślnie wyłączone. Gdy opcja jest włączona, aplikacja informuje Yula Lab, że zdarzyła się jedna z czterech rzeczy: ukończono pierwszą lekcję, otwarto aplikację siódmego dnia po niej, rozpoczęła się wybrana przez Ciebie subskrypcja albo „Przywróć zakupy” przywróciło członkostwo. Każda wiadomość zawiera nazwę zdarzenia, nazwę i wersję aplikacji, iOS lub Android oraz losowy kod, który jest tworzony na nowo przy każdym uruchomieniu aplikacji i nigdy nie jest zapisywany. Nie są wysyłane dane konta, lekcje, wyniki ani nagrania. Aplikacja przechowuje dzień Twojej pierwszej lekcji na tym urządzeniu, dopóki nie minie siódmy dzień lub nie wyłączysz tej opcji. To, czego nie da się wysłać w danej chwili, nie zostanie wysłane później. Ten wybór jest niezależny od raportów o awariach.",
+"c99d0cec2939fd7f":"Tylko dla zalogowanych osób, które mają co najmniej 18 lat. Wylogowanie lub zmiana konta wyłącza tę opcję."
 }
 }

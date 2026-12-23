@@ -2467,6 +2467,9 @@
 "5896ac60782d9e0c":"Chante do une fois à ton volume moyen confortable et tiens-le. Puis chante 1-2-3 doucement sur “ou”, en tenant chaque note, 3 étant la plus longue. L'appli place les notes pour qu'elles montent vers ton passage.",
 "7c2ba6005d909b34":"Lire l'indicateur de hauteur",
 "12e95a92292a15b1":"Mémorise avec ton plan. Dis à voix haute l'ordre des phrases : lesquelles se répètent, où commence la nouvelle partie, comment elle finit. Puis chante une phrase à la fois avec l'écran masqué.",
-"2928b96abd6440ea":"Après le décompte, chante 1-3-5-3-1 sur un 'ha' ou 'hoo' léger, une note courte sur chaque clic, silence entre les notes. Reste en silence pendant le reste de la mesure et fais-le trois fois. Commence à ♩=50 si tu veux ; la leçon compte à ♩=70. Chante dans ton octave."
+"2928b96abd6440ea":"Après le décompte, chante 1-3-5-3-1 sur un 'ha' ou 'hoo' léger, une note courte sur chaque clic, silence entre les notes. Reste en silence pendant le reste de la mesure et fais-le trois fois. Commence à ♩=50 si tu veux ; la leçon compte à ♩=70. Chante dans ton octave.",
+"94000d2aa0512b0d":"Partager quatre événements d’utilisation avec Yula Lab",
+"8d01c77b22ee8ed7":"Désactivé par défaut. Lorsque c’est activé, l’app indique à Yula Lab qu’une de ces quatre choses s’est produite : tu as terminé ta première leçon, tu as ouvert l’app le septième jour après celle-ci, un abonnement que tu as choisi a commencé, ou « Restaurer les achats » a rétabli un abonnement. Chaque message contient le nom de l’événement, le nom et la version de l’app, iOS ou Android, et un code aléatoire, renouvelé à chaque démarrage de l’app et jamais enregistré. Aucune information de compte, aucune leçon, aucun résultat ni enregistrement n’est envoyé. L’app garde le jour de ta première leçon sur cet appareil jusqu’à ce que le septième jour soit passé ou que tu désactives ce réglage. Ce qui ne peut pas être envoyé à ce moment-là n’est pas envoyé plus tard. Ce choix est distinct des rapports de plantage.",
+"c99d0cec2939fd7f":"Réservé aux personnes connectées de 18 ans ou plus. La déconnexion ou le changement de compte désactive ce réglage."
 }
 }

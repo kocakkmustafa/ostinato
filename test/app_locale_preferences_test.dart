@@ -490,7 +490,8 @@ void main() {
     // removed: 5 pairs fewer in all, 12019 - 5 = 12014;
     // after its reviews 6 more (shared texts that split): 12020;
     // the 6 texts those reviews replaced are pruned: 12014.
-    expect(appMessageIds, hasLength(12014));
+    // O2-131 adds 3 (UsageEventCopy): 12014 + 3 = 12017.
+    expect(appMessageIds, hasLength(12017));
     final ids = appMessageIds.values.toSet();
     for (final locale in ostinatoSupportedLocales) {
       final tag = canonicalLanguageTag(locale);

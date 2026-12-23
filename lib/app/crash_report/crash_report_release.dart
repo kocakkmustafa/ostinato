@@ -19,25 +19,33 @@ CrashReporter buildReleaseCrashReporter({
   required String platform,
   required String deviceToken,
 }) {
-  final server = Uri.tryParse(url);
-  final open =
-      senderConfigured &&
-      publishableKey.isNotEmpty &&
-      server != null &&
-      server.host.isNotEmpty &&
-      (server.scheme == 'https' || server.host == '127.0.0.1');
+  final endpoint = senderConfigured
+      ? observationEndpoint(url, publishableKey)
+      : null;
+  final open = endpoint != null;
   return CrashReporter(
     consent: open ? storedConsent : const DeniedCrashReportConsent(),
     isRestricted: isRestricted,
     sender: open
         ? const FunctionCrashReportSender()
         : const NoNetworkCrashReportSender(),
-    endpoint: open ? server.resolve('/functions/v1/motion-observe') : Uri(),
+    endpoint: endpoint ?? Uri(),
     apiKey: open ? publishableKey : '',
     appVersion: appVersion,
     platform: platform,
     deviceToken: deviceToken,
   );
+}
+
+/// Where reports and usage events go; null without a key or a safe address.
+Uri? observationEndpoint(String url, String publishableKey) {
+  final server = Uri.tryParse(url);
+  final safe =
+      publishableKey.isNotEmpty &&
+      server != null &&
+      server.host.isNotEmpty &&
+      (server.scheme == 'https' || server.host == '127.0.0.1');
+  return safe ? server.resolve('/functions/v1/motion-observe') : null;
 }
 
 /// Sends one report once: no repeat, no queue, cut off after [timeout]. It has

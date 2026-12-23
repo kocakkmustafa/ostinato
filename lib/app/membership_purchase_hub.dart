@@ -4,6 +4,8 @@ import 'package:motion_account/motion_account.dart';
 import 'package:motion_entitlements/motion_entitlements.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show FunctionException;
 
+import 'usage_events/usage_moment.dart';
+
 /// What the app root's purchase listener decided about one store update.
 /// [verified] is non-null only for a purchase or restore the server accepted;
 /// [failed] means the check itself could not run (the store event stays
@@ -182,6 +184,28 @@ class MembershipPurchaseHub {
   final _outcomes = StreamController<MembershipPurchaseOutcome>.broadcast();
   StreamSubscription<StorePurchaseUpdate>? _subscription;
   bool _disposed = false;
+
+  /// The account that chose a plan in this run of the app and has no answer
+  /// yet. A renewal comes from the store like a purchase; only this tells a
+  /// subscription that starts from one that goes on (O2-131).
+  String? _choseFor;
+
+  /// The person chose [offer]: the store takes over.
+  Future<void> startPurchase(StoreProductRef offer) {
+    _choseFor = account.currentUser?.id;
+    return store.startPurchase(offer);
+  }
+
+  void _noteOpened(StorePurchaseUpdate update, String? userId, bool asked) {
+    if (userId == null || account.currentUser?.id != userId) return;
+    if (asked) {
+      noteUsage(UsageMoment.restored);
+    } else if (update.kind == StorePurchaseKind.purchased &&
+        _choseFor == userId) {
+      _choseFor = null;
+      noteUsage(UsageMoment.subscriptionStarted);
+    }
+  }
 
   /// Every store update after the hub handled it. Broadcast: nobody listening
   /// (page closed) loses only the screen message, never the purchase.
@@ -428,6 +452,7 @@ class MembershipPurchaseHub {
         _pendingFor.add(userId);
         _namedWaiting.add(userId);
       }
+      if (update.kind != StorePurchaseKind.pending) _choseFor = null;
       _emit(MembershipPurchaseOutcome(update));
       return;
     }
@@ -548,6 +573,7 @@ class MembershipPurchaseHub {
         _pendingFor.remove(owner);
       }
     }
+    if (result != null) _noteOpened(update, userId, asked);
     // No right on this phone although the server gave its last word: over, or
     // the phone's clock runs behind the server's, or the store hung.
     final ended = result == null && finish.asked;
