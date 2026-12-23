@@ -5,6 +5,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart'
     show ExternalLibrary;
 import 'package:flutter_test/flutter_test.dart';
@@ -17,6 +18,7 @@ import 'package:ostinato/app/practice/loop/v1_lesson_reader_screen.dart';
 import 'package:ostinato/app/voice/voice_drill.dart';
 import 'package:ostinato/app/voice/voice_drill_copy.dart';
 import 'package:ostinato/app/voice/voice_drill_screen.dart';
+import 'package:ostinato/app/voice/voice_parts_screen.dart';
 import 'package:ostinato/app/voice/voice_rules.dart';
 import 'package:ostinato/app/voice/voice_task.dart';
 import 'package:ostinato/app/voice/voice_tone.dart';
@@ -135,6 +137,76 @@ void main() {
         await tap(t, 'voice-drill-back');
         await t.pumpAndSettle();
         expect(popped, [true]);
+      }
+    });
+  }
+
+  // OST-099: both screens on a small phone with text at twice its size.
+  for (final language in ['en', 'tr']) {
+    Future<void> show(WidgetTester t, Widget screen) async {
+      t.view.physicalSize = const Size(360, 640);
+      t.view.devicePixelRatio = 1;
+      addTearDown(t.view.reset);
+      await t.pumpWidget(
+        MaterialApp(
+          locale: Locale(language),
+          supportedLocales: const [Locale('en'), Locale('tr')],
+          localizationsDelegates: GlobalMaterialLocalizations.delegates,
+          builder: (context, child) => MediaQuery(
+            data: MediaQuery.of(
+              context,
+            ).copyWith(textScaler: const TextScaler.linear(2)),
+            child: child!,
+          ),
+          home: screen,
+        ),
+      );
+      await t.pumpAndSettle();
+      expect(t.takeException(), isNull);
+    }
+
+    testWidgets('$language: every question fits at double text size', (
+      t,
+    ) async {
+      for (final lesson in _lessons) {
+        await show(
+          t,
+          VoiceDrillScreen(
+            key: ValueKey(lesson.id),
+            lesson: lesson,
+            seed: 1,
+            port: (_) => null,
+          ),
+        );
+        final right = await rightOf(lesson, 1);
+        final questions = await _bridge.round(lesson.practice.drill!, 1);
+        for (final (i, q) in questions.indexed) {
+          await answer(t, q, right[i]);
+          expect(t.takeException(), isNull, reason: '${lesson.id} $i');
+        }
+        expect(k('voice-drill-back'), findsOneWidget);
+      }
+    });
+
+    testWidgets('$language: the parts of a test fit at double text size', (
+      t,
+    ) async {
+      for (final id in ['voc-s1-test', 'voc-s4-m19-20', 'voc-s4-m19-21']) {
+        var kept = voiceReady;
+        await show(
+          t,
+          VoicePartsScreen(
+            key: ValueKey(id),
+            lesson: voiceLesson(id),
+            stopSignalsPassed: true,
+            update: (change) async => kept = change(kept),
+            loadPiece: (id) async => voiceLesson(id),
+          ),
+        );
+        final list = find.byType(Scrollable).first;
+        await t.drag(list, const Offset(0, -4000));
+        await t.pumpAndSettle();
+        expect(t.takeException(), isNull, reason: id);
       }
     });
   }
