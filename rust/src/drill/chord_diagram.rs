@@ -1,38 +1,43 @@
 //! `diagram_match` `open_chord_names`.
 //!
-//! Kaynak: `content/v1/gtr/gtr-s1-m04-12.json:56-66` (`diagram: chord`,
-//! `chords: [Em, Am, D]`): şemada gösterilen akorun adı sorulur; cevap
-//! gösterilen akorun kendisidir, seçenekler içeriğin akor listesidir.
-//! Dart karşılığı yok (`_supportedSets`, `drill_generator.dart:314-325`).
+//! Kaynak: `content/v1/gtr/gtr-s1-m04-12.json` (`diagram: chord`,
+//! `chords: [Em, Am, D]`): şemada gösterilen akorun adı sorulur; seçenekler
+//! içeriğin akor listesidir. Basışlar dersin açıklamasındaki noktalardır.
 
-use super::{generate_distinct, shuffled_options, DrillError, Question};
+use super::rng::SplitMix64;
+use super::{checked, draw, shuffled_options, DrillError, Question, Row};
 
+/// Basış, 6. telden 1. tele: `x` çalınmaz, `0` açık, rakam perde.
+fn voicing(chord: &str) -> Result<&'static str, DrillError> {
+    match chord {
+        "Em" => Ok("022000"),
+        "Am" => Ok("x02210"),
+        "D" => Ok("xx0232"),
+        other => Err(DrillError::UnknownValue(other.to_string())),
+    }
+}
+
+/// `values` yalnız basışı taşır; akorun adı ekrana cevap olarak gider.
 pub fn open_chord_names(
     seed: u64,
     count: usize,
     chords: &[&str],
 ) -> Result<Vec<Question>, DrillError> {
-    if chords.is_empty() {
-        return Err(DrillError::EmptyParam("chords"));
+    let all = checked("chords", chords)?;
+    let mut rows: Vec<Row> = Vec::new();
+    for c in &all {
+        rows.push((vec![voicing(c)?.to_string()], c.clone()));
     }
-    for (i, c) in chords.iter().enumerate() {
-        if chords.iter().take(i).any(|p| p == c) {
-            return Err(DrillError::Duplicate((*c).to_string()));
-        }
-    }
-    if chords.len() < 2 {
-        return Err(DrillError::TooFewOptions);
-    }
-    generate_distinct(seed, count, |rng| {
-        let chord = chords.get(rng.below(chords.len())).copied().unwrap_or("");
-        let others: Vec<String> = chords.iter().map(|c| (*c).to_string()).collect();
-        Ok(Question {
+    let mut rng = SplitMix64::new(seed);
+    Ok(draw(&mut rng, count, &rows)
+        .into_iter()
+        .map(|(values, answer)| Question {
             kind: "open_chord_names",
-            values: vec![chord.to_string()],
-            options: shuffled_options(rng, chord, &others),
-            answer: chord.to_string(),
+            values,
+            options: shuffled_options(&mut rng, &answer, &all),
+            answer,
         })
-    })
+        .collect())
 }
 
 #[cfg(test)]
@@ -52,7 +57,8 @@ mod tests {
         for seed in 0..200 {
             for q in gen(seed) {
                 assert!(q.is_valid(), "{q:?}");
-                assert_eq!(q.values, vec![q.answer.clone()]);
+                let shown = voicing(&q.answer).unwrap_or_default();
+                assert_eq!(q.values, vec![shown.to_string()]);
                 let mut opts = q.options.clone();
                 opts.sort();
                 assert_eq!(opts, vec!["Am", "D", "Em"]);
@@ -96,6 +102,10 @@ mod tests {
         assert_eq!(
             open_chord_names(1, 4, &["Em", "Em"]),
             Err(DrillError::Duplicate("Em".to_string()))
+        );
+        assert_eq!(
+            open_chord_names(1, 4, &["Em", "H"]),
+            Err(DrillError::UnknownValue("H".to_string()))
         );
     }
 }

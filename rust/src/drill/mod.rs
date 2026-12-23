@@ -1,11 +1,13 @@
 //! YENİ-54 dilim 1: saf alıştırma üreteci çekirdeği (Dart `drill_generator.dart`
-//! karşılığı). Tohumlu rastgele → soru yapısı. Köprü yok: Dart'a AÇILMAZ.
+//! karşılığı). Tohumlu rastgele → soru yapısı. Dart'a yalnız `lesson_sets`
+//! açılır (`api::drill`, O2-143).
 //!
 //! Yalnız içerikte (`content/v1`) ya da var olan Dart üretecinde kaynağı
 //! bulunan türler vardır; kaynak her işlevin yorumunda `dosya:satır` ile yazılıdır.
 
 pub mod chord_diagram;
 pub mod ear;
+pub mod lesson_sets;
 pub mod rng;
 pub mod triad;
 pub mod voice;
@@ -74,6 +76,50 @@ where
         out.push(q);
     }
     Ok(out)
+}
+
+/// Sorulabilecek bir satır: gösterilen değerler ve cevabı.
+pub(crate) type Row = (Vec<String>, String);
+
+/// `rows`tan `count` satır. Satır yetiyorsa hiçbiri iki kez sorulmaz, art arda
+/// aynısı gelmez; aynı cevap en çok yarıdan bir fazla kez çıkar, böylece hep
+/// aynı cevabı vermek geçirmez (yol haritası, YENİ-54).
+pub(crate) fn draw(rng: &mut SplitMix64, count: usize, rows: &[Row]) -> Vec<Row> {
+    let most = count / 2 + 1;
+    let mut out: Vec<Row> = Vec::new();
+    while out.len() < count {
+        let not_last = |r: &&Row| out.last() != Some(*r);
+        let free = |r: &&Row| out.iter().filter(|o| o.1 == r.1).count() < most;
+        let unseen = |r: &&Row| rows.len() <= count || !out.contains(*r);
+        let mut from: Vec<&Row> = rows
+            .iter()
+            .filter(|r| not_last(r) && free(r) && unseen(r))
+            .collect();
+        if from.is_empty() {
+            from = rows.iter().filter(not_last).collect();
+        }
+        let Some(row) = from.get(rng.below(from.len())) else {
+            break;
+        };
+        out.push((*row).clone());
+    }
+    out
+}
+
+/// En az iki, birbirinden farklı öğe.
+pub(crate) fn checked(name: &'static str, items: &[&str]) -> Result<Vec<String>, DrillError> {
+    if items.is_empty() {
+        return Err(DrillError::EmptyParam(name));
+    }
+    for (i, item) in items.iter().enumerate() {
+        if items.iter().take(i).any(|p| p == item) {
+            return Err(DrillError::Duplicate((*item).to_string()));
+        }
+    }
+    if items.len() < 2 {
+        return Err(DrillError::TooFewOptions);
+    }
+    Ok(items.iter().map(|i| (*i).to_string()).collect())
 }
 
 /// `answer` ile `distractors`tan karıştırılmış, benzersiz seçenek listesi.

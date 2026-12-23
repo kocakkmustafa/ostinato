@@ -6,6 +6,7 @@
 // ignore_for_file: unused_import, unused_element, unnecessary_import, duplicate_ignore, invalid_use_of_internal_member, annotate_overrides, non_constant_identifier_names, curly_braces_in_flow_control_structures, prefer_const_literals_to_create_immutables, unused_field
 
 import 'api.dart';
+import 'api/drill.dart';
 import 'dart:async';
 import 'dart:convert';
 import 'frb_generated.dart';
@@ -66,7 +67,7 @@ class RustLib extends BaseEntrypoint<RustLibApi, RustLibApiImpl, RustLibWire> {
   String get codegenVersion => '2.13.0';
 
   @override
-  int get rustContentHash => 1861597140;
+  int get rustContentHash => 1344312341;
 
   static const kDefaultExternalLibraryLoaderConfig =
       ExternalLibraryLoaderConfig(
@@ -82,6 +83,14 @@ abstract class RustLibApi extends BaseApi {
     required ProgressRecord record,
     required PlatformInt64 at,
     required String deviceId,
+  });
+
+  List<LessonDrillQuestion> crateApiDrillLessonDrill({
+    required String set_,
+    required List<String> pool,
+    required List<String> keys,
+    required PlatformInt64 count,
+    required PlatformInt64 seed,
   });
 
   ProgressLedger crateApiMergeProgress({
@@ -142,6 +151,41 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   );
 
   @override
+  List<LessonDrillQuestion> crateApiDrillLessonDrill({
+    required String set_,
+    required List<String> pool,
+    required List<String> keys,
+    required PlatformInt64 count,
+    required PlatformInt64 seed,
+  }) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_String(set_, serializer);
+          sse_encode_list_String(pool, serializer);
+          sse_encode_list_String(keys, serializer);
+          sse_encode_i_64(count, serializer);
+          sse_encode_i_64(seed, serializer);
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 2)!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_lesson_drill_question,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kCrateApiDrillLessonDrillConstMeta,
+        argValues: [set_, pool, keys, count, seed],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiDrillLessonDrillConstMeta => const TaskConstMeta(
+    debugName: "lesson_drill",
+    argNames: ["set_", "pool", "keys", "count", "seed"],
+  );
+
+  @override
   ProgressLedger crateApiMergeProgress({
     required ProgressLedger mine,
     required ProgressLedger theirs,
@@ -152,7 +196,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           final serializer = SseSerializer(generalizedFrbRustBinding);
           sse_encode_box_autoadd_progress_ledger(mine, serializer);
           sse_encode_box_autoadd_progress_ledger(theirs, serializer);
-          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 2)!;
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 3)!;
         },
         codec: SseCodec(
           decodeSuccessData: sse_decode_progress_ledger,
@@ -183,7 +227,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           sse_encode_box_autoadd_progress_record(record, serializer);
           sse_encode_i_64(at, serializer);
           sse_encode_String(deviceId, serializer);
-          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 3)!;
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 4)!;
         },
         codec: SseCodec(
           decodeSuccessData: sse_decode_opt_box_autoadd_progress_record,
@@ -214,7 +258,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           sse_encode_list_srs_review(reviews, serializer);
           sse_encode_f_64(daysSinceLast, serializer);
           sse_encode_f_64(desiredRetention, serializer);
-          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 4)!;
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 5)!;
         },
         codec: SseCodec(
           decodeSuccessData: sse_decode_srs_schedule,
@@ -296,6 +340,34 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   PlatformInt64 dco_decode_i_64(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return dcoDecodeI64(raw);
+  }
+
+  @protected
+  LessonDrillQuestion dco_decode_lesson_drill_question(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 4)
+      throw Exception('unexpected arr length: expect 4 but see ${arr.length}');
+    return LessonDrillQuestion(
+      kind: dco_decode_String(arr[0]),
+      values: dco_decode_list_String(arr[1]),
+      options: dco_decode_list_String(arr[2]),
+      answer: dco_decode_i_64(arr[3]),
+    );
+  }
+
+  @protected
+  List<String> dco_decode_list_String(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_String).toList();
+  }
+
+  @protected
+  List<LessonDrillQuestion> dco_decode_list_lesson_drill_question(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>)
+        .map(dco_decode_lesson_drill_question)
+        .toList();
   }
 
   @protected
@@ -605,6 +677,49 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   PlatformInt64 sse_decode_i_64(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     return deserializer.buffer.getPlatformInt64();
+  }
+
+  @protected
+  LessonDrillQuestion sse_decode_lesson_drill_question(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_kind = sse_decode_String(deserializer);
+    var var_values = sse_decode_list_String(deserializer);
+    var var_options = sse_decode_list_String(deserializer);
+    var var_answer = sse_decode_i_64(deserializer);
+    return LessonDrillQuestion(
+      kind: var_kind,
+      values: var_values,
+      options: var_options,
+      answer: var_answer,
+    );
+  }
+
+  @protected
+  List<String> sse_decode_list_String(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <String>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_String(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<LessonDrillQuestion> sse_decode_list_lesson_drill_question(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <LessonDrillQuestion>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_lesson_drill_question(deserializer));
+    }
+    return ans_;
   }
 
   @protected
@@ -1000,6 +1115,39 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   void sse_encode_i_64(PlatformInt64 self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     serializer.buffer.putPlatformInt64(self);
+  }
+
+  @protected
+  void sse_encode_lesson_drill_question(
+    LessonDrillQuestion self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_String(self.kind, serializer);
+    sse_encode_list_String(self.values, serializer);
+    sse_encode_list_String(self.options, serializer);
+    sse_encode_i_64(self.answer, serializer);
+  }
+
+  @protected
+  void sse_encode_list_String(List<String> self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_String(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_lesson_drill_question(
+    List<LessonDrillQuestion> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_lesson_drill_question(item, serializer);
+    }
   }
 
   @protected

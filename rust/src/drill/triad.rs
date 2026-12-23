@@ -1,55 +1,41 @@
 //! `triad_quality` + `display: roman_numeral` (azalmış üçlü).
 //!
-//! Kaynak: `content/v1/gtr/gtr-s3-m14-13.json:55-77` (qualities minor/diminished,
-//! degrees ii/iii/vii, keys C/G/D). Derece→nitelik kuralı majör dizinin
-//! diyatonik üçlüleri: I IV V majör; ii iii vi minör; vii azalmış. Dart
-//! `chordQuality` (`lib/app/drill/drill_generator.dart:999`) bu görünümü
-//! henüz desteklemez (`supportsDrill`, `:339-345`).
+//! Kaynak: `content/v1/gtr/gtr-s3-m14-13.json` (degrees ii/iii/vii, keys
+//! C/G/D). Derece→nitelik kuralı majör dizinin diyatonik üçlüleri: I IV V
+//! majör; ii iii vi minör; vii azalmış. Dersin açıklaması üç rengi de anlatır:
+//! majör de seçenektir (iki seçenek yalnız iki derste, yol haritası YENİ-54).
 
-use super::{generate_distinct, shuffled_options, DrillError, Question};
+use super::rng::SplitMix64;
+use super::{checked, draw, shuffled_options, DrillError, Question, Row};
+
+const QUALITIES: [&str; 3] = ["major", "minor", "diminished"];
 
 /// `roman_numeral` görünümü: anahtar + derece gösterilir, nitelik sorulur.
 pub fn triad_quality_roman(
     seed: u64,
     count: usize,
-    qualities: &[&str],
     keys: &[&str],
     degrees: &[&str],
 ) -> Result<Vec<Question>, DrillError> {
-    if qualities.is_empty() {
-        return Err(DrillError::EmptyParam("qualities"));
-    }
-    if keys.is_empty() {
-        return Err(DrillError::EmptyParam("keys"));
-    }
-    if degrees.is_empty() {
-        return Err(DrillError::EmptyParam("degrees"));
-    }
-    if qualities.len() < 2 {
-        return Err(DrillError::TooFewOptions);
-    }
-    let mut asked: Vec<(&str, &str)> = Vec::new();
-    for d in degrees {
-        let quality = diatonic_quality(d)?;
-        if !qualities.contains(&quality) {
-            return Err(DrillError::UnknownValue(quality.to_string()));
+    let keys = checked("keys", keys)?;
+    let mut rows: Vec<Row> = Vec::new();
+    for d in checked("degrees", degrees)? {
+        let quality = diatonic_quality(&d)?;
+        for k in &keys {
+            rows.push((vec![k.clone(), d.clone()], quality.to_string()));
         }
-        asked.push((d, quality));
     }
-    let all: Vec<String> = qualities.iter().map(|q| (*q).to_string()).collect();
-    generate_distinct(seed, count, |rng| {
-        let key = keys.get(rng.below(keys.len())).copied().unwrap_or("");
-        let (degree, quality) = asked
-            .get(rng.below(asked.len()))
-            .copied()
-            .unwrap_or(("", ""));
-        Ok(Question {
+    let all = QUALITIES.map(str::to_string);
+    let mut rng = SplitMix64::new(seed);
+    Ok(draw(&mut rng, count, &rows)
+        .into_iter()
+        .map(|(values, answer)| Question {
             kind: "triad_quality_roman",
-            values: vec![key.to_string(), degree.to_string()],
-            options: shuffled_options(rng, quality, &all),
-            answer: quality.to_string(),
+            values,
+            options: shuffled_options(&mut rng, &answer, &all),
+            answer,
         })
-    })
+        .collect())
 }
 
 /// Majör dizi diyatonik üçlü niteliği (büyük harf = majör, küçük = minör/azalmış).
@@ -66,12 +52,11 @@ fn diatonic_quality(degree: &str) -> Result<&'static str, DrillError> {
 mod tests {
     use super::*;
 
-    const Q: [&str; 2] = ["minor", "diminished"];
     const K: [&str; 3] = ["C", "G", "D"];
     const D: [&str; 3] = ["ii", "iii", "vii"];
 
     fn gen(seed: u64) -> Vec<Question> {
-        triad_quality_roman(seed, 8, &Q, &K, &D).unwrap_or_default()
+        triad_quality_roman(seed, 8, &K, &D).unwrap_or_default()
     }
 
     #[test]
@@ -89,8 +74,18 @@ mod tests {
                 let deg = q.values.get(1).map(String::as_str).unwrap_or("");
                 let want = if deg == "vii" { "diminished" } else { "minor" };
                 assert_eq!(q.answer, want, "{q:?}");
-                assert_eq!(q.options.len(), 2);
+                assert_eq!(q.options.len(), 3);
             }
+        }
+    }
+
+    #[test]
+    fn capital_numerals_are_major() {
+        let qs = triad_quality_roman(1, 6, &K, &["I", "IV", "V", "vi"]).unwrap_or_default();
+        assert_eq!(qs.len(), 6);
+        for q in qs {
+            let deg = q.values.get(1).map(String::as_str).unwrap_or("");
+            assert_eq!(q.answer, if deg == "vi" { "minor" } else { "major" });
         }
     }
 
@@ -113,7 +108,7 @@ mod tests {
             }
         }
         assert_eq!(total, 1200);
-        assert!((480..720).contains(&first), "ilk konum: {first}/{total}");
+        assert!((320..480).contains(&first), "ilk konum: {first}/{total}");
     }
 
     #[test]
@@ -131,25 +126,20 @@ mod tests {
     #[test]
     fn rejects_bad_input() {
         assert_eq!(
-            triad_quality_roman(1, 4, &Q, &[], &D),
+            triad_quality_roman(1, 4, &[], &D),
             Err(DrillError::EmptyParam("keys"))
         );
         assert_eq!(
-            triad_quality_roman(1, 4, &Q, &K, &[]),
+            triad_quality_roman(1, 4, &K, &[]),
             Err(DrillError::EmptyParam("degrees"))
         );
         assert_eq!(
-            triad_quality_roman(1, 4, &["minor"], &K, &D),
+            triad_quality_roman(1, 4, &["C"], &D),
             Err(DrillError::TooFewOptions)
         );
         assert_eq!(
-            triad_quality_roman(1, 4, &Q, &K, &["IX"]),
+            triad_quality_roman(1, 4, &K, &["ii", "IX"]),
             Err(DrillError::UnknownValue("IX".to_string()))
-        );
-        // Cevap (vii → diminished) niteliklerde yoksa üretilemez.
-        assert_eq!(
-            triad_quality_roman(1, 4, &["minor", "major"], &K, &["vii"]),
-            Err(DrillError::UnknownValue("diminished".to_string()))
         );
     }
 }
