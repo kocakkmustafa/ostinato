@@ -2339,10 +2339,10 @@
 "ceb931ca3202cc99":"Target: birama {v0} pada {v1}",
 "2bb5ecca5e17a374":"Target: birama {v0}, dengan tempomu sendiri",
 "b199d1c0c970aa78":"Dengan bantuan",
-"c46ba2d7ff006e3d":"Tanpa bantuan, di hari lain",
+"fb642f4b7c8ecc28":"Di hari lain",
 "21f4e98b099ddc05":"Percobaan {v0}",
 "8d28855cd33067f2":"Sesuai dengan yang tertulis",
-"70f8905f19b23de8":"Latih sedikit lagi; birama ini kembali besok",
+"4af51304f686cbff":"Sesuai dengan yang tertulis, tanpa bantuan",
 "75551874f3ccd973":"Masih dilatih",
 "07177422c7507b87":"Tidak jelas: tidak ada hasil",
 "90c6cecc59d23dd9":"Latihan sendiri: tidak diukur",
@@ -2352,7 +2352,7 @@
 "7ddc868221444ce7":"Mainkan dari ingatan",
 "87298b4ca1c2aefc":"Latih birama ini",
 "e3a055fb5eb212b0":"Aku sudah berlatih sendiri",
-"96c901b0d13ece34":"Birama yang dimainkan lagi tanpa bantuan",
+"e7c0ed4bc163b440":"Birama yang dimainkan lagi di hari lain",
 "5886082c228c86a8":"{v0}, birama {v1}"
 }
 }

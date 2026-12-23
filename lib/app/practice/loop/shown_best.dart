@@ -20,27 +20,32 @@ sealed class ShownBest {
   factory ShownBest.of(V1PracticeRecord r) {
     final newest = r.bests.isEmpty ? null : r.bests.last;
     final oldTempo = r.bestBpm;
+    // An accuracy stored before O2-070 when no run reached the heard bar.
+    final accuracy = r.bestHeard != null && _hardlyHeard(r.bestHeard!)
+        ? null
+        : r.bestAccuracy;
     if (newest != null &&
         (oldTempo == null || (newest.passed && newest.bpm >= oldTempo))) {
       return ShownAttempt(
         newest,
         belowHighs:
-            _below(_accuracy(newest), r.bestAccuracy) ||
+            _below(_accuracy(newest), accuracy) ||
             _below(_heard(newest), r.bestHeard),
       );
     }
-    return ShownHighs(
-      heard: r.bestHeard,
-      accuracy: r.bestAccuracy,
-      bpm: oldTempo,
-    );
+    return ShownHighs(heard: r.bestHeard, accuracy: accuracy, bpm: oldTempo);
   }
 
   /// A share as every screen shows it, in whole percent.
   static int percent(double share) => (share * 100).round();
 
+  /// Null when no note could be decided, or when too little was heard to say
+  /// anything about the playing (O2-070).
   static double? _accuracy(BestAttempt a) =>
-      a.decided == 0 ? null : a.correct / a.decided;
+      a.decided == 0 || _hardlyHeard(_heard(a)) ? null : a.correct / a.decided;
+
+  static bool _hardlyHeard(double heard) =>
+      heard < PassCriteria.defaultMinHeard - 1e-9;
 
   static double _heard(BestAttempt a) => a.decided / a.total;
 
@@ -61,11 +66,8 @@ final class ShownAttempt extends ShownBest {
   int get bpm => attempt.bpm;
   double get heard => ShownBest._heard(attempt);
 
-  /// Null when no note could be decided, or when too little was heard to say
-  /// anything about the playing (O2-070).
-  double? get accuracy => heard < PassCriteria.defaultMinHeard - 1e-9
-      ? null
-      : ShownBest._accuracy(attempt);
+  /// Null when nothing can be said about the playing.
+  double? get accuracy => ShownBest._accuracy(attempt);
 }
 
 /// Three separate highs, possibly from three runs. Each needs its own label.

@@ -71,27 +71,41 @@ final class FileGhostStore implements GhostStore {
     }
   }
 
+  /// O2-079: the lesson progress is reset, so the bar and its results go too.
+  /// The help level is a setting and stays. Unlike [save], a failed write is
+  /// reported: the learner was told that it is gone.
+  Future<void> forgetRepeats() async {
+    final state = await load();
+    if (state.repeats.isEmpty) return;
+    await _operations.run(
+      (dir) => _write(dir, state.copyWith(repeats: const RepeatState())),
+      writing: true,
+    );
+  }
+
   /// Atomic: temp file, flush, rename. A failed write only loses this save.
   @override
   Future<void> save(GhostState state) async {
     try {
-      await _operations.run((dir) async {
-        await dir.create(recursive: true);
-        final file = File('${dir.path}/$fileName');
-        final temp = File('${file.path}.tmp');
-        final json = jsonEncode(<String, Object>{
-          'schemaVersion': 1,
-          'level': state.level.name,
-          'validRuns': state.validRuns,
-          'lastRun': state.lastRun.name,
-          if (!state.repeats.isEmpty) 'repeats': state.repeats.toJson(),
-        });
-        await temp.writeAsString('$json\n', flush: true);
-        await temp.rename(file.path);
-      }, writing: true);
+      await _operations.run((dir) => _write(dir, state), writing: true);
     } on Object {
       // The stage does not depend on it.
     }
+  }
+
+  static Future<void> _write(Directory dir, GhostState state) async {
+    await dir.create(recursive: true);
+    final file = File('${dir.path}/$fileName');
+    final temp = File('${file.path}.tmp');
+    final json = jsonEncode(<String, Object>{
+      'schemaVersion': 1,
+      'level': state.level.name,
+      'validRuns': state.validRuns,
+      'lastRun': state.lastRun.name,
+      if (!state.repeats.isEmpty) 'repeats': state.repeats.toJson(),
+    });
+    await temp.writeAsString('$json\n', flush: true);
+    await temp.rename(file.path);
   }
 }
 

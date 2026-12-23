@@ -2346,10 +2346,10 @@
 "ceb931ca3202cc99":"Meta: compasso {v0} a {v1}",
 "2bb5ecca5e17a374":"Meta: compasso {v0}, no seu ritmo",
 "b199d1c0c970aa78":"Com ajuda",
-"c46ba2d7ff006e3d":"Sem ajuda, em outro dia",
+"fb642f4b7c8ecc28":"Em outro dia",
 "21f4e98b099ddc05":"Tentativa {v0}",
 "8d28855cd33067f2":"Bateu com o que está escrito",
-"70f8905f19b23de8":"Pratique mais um pouco; ele volta amanhã",
+"4af51304f686cbff":"Bateu com o que está escrito, sem ajuda",
 "75551874f3ccd973":"Ainda em prática",
 "07177422c7507b87":"Não ficou claro: sem resultado",
 "90c6cecc59d23dd9":"Por conta própria: não medido",
@@ -2359,7 +2359,7 @@
 "7ddc868221444ce7":"Tocar de memória",
 "87298b4ca1c2aefc":"Praticar este compasso",
 "e3a055fb5eb212b0":"Pratiquei por conta própria",
-"96c901b0d13ece34":"Compassos tocados de novo sem ajuda",
+"e7c0ed4bc163b440":"Compassos tocados de novo em outro dia",
 "5886082c228c86a8":"{v0}, compasso {v1}"
 }
 }

@@ -183,11 +183,15 @@ class PracticeLoopHeader extends StatelessWidget {
           stageMode: stageMode,
         ),
         const SizedBox(height: OstinatoSpace.smPlus),
-        Text(
-          lesson.practice.task.of(context),
-          style: hankenText(size: OstinatoType.smallPlus, height: 1.45),
-        ),
-        const SizedBox(height: OstinatoSpace.smPlus),
+        // The task may name the notes.
+        if (!c.fromMemory) ...[
+          Text(
+            lesson.practice.task.of(context),
+            key: const Key('practice-task'),
+            style: hankenText(size: OstinatoType.smallPlus, height: 1.45),
+          ),
+          const SizedBox(height: OstinatoSpace.smPlus),
+        ],
         // A clapping lesson whose task also has a question part
         // (ear-s1-m03-04, ear-s2-m07-03/04): the drill opens from here.
         // Clapping alone decides the pass.

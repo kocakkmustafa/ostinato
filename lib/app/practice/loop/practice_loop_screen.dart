@@ -541,7 +541,7 @@ class _PracticeLoopScreenState extends State<PracticeLoopScreen>
                 busy: _mirrorBlocked,
                 onOpening: _setMirrorOpening,
               ),
-              if (_c.canEditSettings)
+              if (_c.canEditSettings && !_c.fromMemory)
                 PracticeSettingsPanel(
                   c: _c,
                   score: _score,

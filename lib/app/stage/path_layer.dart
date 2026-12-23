@@ -754,8 +754,7 @@ class _PathLayerState extends State<PathLayer> {
                 Text(
                   uiText(
                     context,
-                    // In the past "comes back tomorrow" is no longer true.
-                    repeatResultCopy(r.result, withHelp: true),
+                    repeatResultCopy(r.result),
                   ),
                   key: Key('stage-history-repeat-$i'),
                   style: hankenText(

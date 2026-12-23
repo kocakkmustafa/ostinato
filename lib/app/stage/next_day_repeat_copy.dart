@@ -16,15 +16,12 @@ abstract final class NextDayRepeatCopy {
     'Hedef: {v0}. ölçü, kendi hızında',
   );
   static const UiCopy withHelp = ('With help', 'Yardımla');
-  static const UiCopy withoutHelp = (
-    'Without help, on a later day',
-    'Sonraki bir gün, yardımsız',
-  );
+  static const UiCopy laterDay = ('On a later day', 'Sonraki bir gün');
   static const UiCopy attempt = ('Try {v0}', '{v0}. deneme');
   static const UiCopy matched = ('Matched the line', 'Yazılanla örtüştü');
-  static const UiCopy notYet = (
-    'Practise it a little more; it comes back tomorrow',
-    'Biraz daha çalış; yarın geri gelir',
+  static const UiCopy matchedAlone = (
+    'Matched the line, without help',
+    'Yazılanla örtüştü, yardımsız',
   );
   static const UiCopy practising = ('Still practising', 'Çalışma sürüyor');
   static const UiCopy unclear = ('Unclear: no result', 'Belirsiz: sonuç yok');
@@ -52,8 +49,8 @@ abstract final class NextDayRepeatCopy {
     'Kendim çalıştım',
   );
   static const UiCopy logTitle = (
-    'Bars played again without help',
-    'Yardımsız yeniden çalınan ölçüler',
+    'Bars played again on a later day',
+    'Sonraki bir gün yeniden çalınan ölçüler',
   );
   static const UiCopy logRow = ('{v0}, bar {v1}', '{v0}, {v1}. ölçü');
 
@@ -62,10 +59,10 @@ abstract final class NextDayRepeatCopy {
     target,
     targetFree,
     withHelp,
-    withoutHelp,
+    laterDay,
     attempt,
     matched,
-    notYet,
+    matchedAlone,
     practising,
     unclear,
     onMyOwn,

@@ -112,7 +112,9 @@ abstract final class GhostPolicy {
     }
     final sum = e.summary;
     final measured =
-        sum.gate.eligible && sum.correct + sum.different + sum.unheard > 0;
+        sum.gate.eligible &&
+        !sum.verdictWithheld &&
+        sum.correct + sum.different + sum.unheard > 0;
     return s.copyWith(
       lastRun: measured ? GhostLastRun.notCounted : GhostLastRun.notMeasured,
     );

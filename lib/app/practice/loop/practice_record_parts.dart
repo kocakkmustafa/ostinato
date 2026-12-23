@@ -17,9 +17,11 @@ final class BestAttempt implements Comparable<BestAttempt> {
   });
 
   /// The attempt of a finished run, or null when the run is not one: stopped,
-  /// looped or waited runs and runs without notes are practice only.
+  /// looped or waited runs and runs without notes are practice only. Nor is a
+  /// run that was hardly heard (O2-070): by its count of correct notes it could
+  /// stand above a run that was really measured.
   static BestAttempt? of(PracticeRunSummary s, DateTime at) =>
-      !s.gate.eligible || s.total == 0
+      !s.gate.eligible || s.total == 0 || s.verdictWithheld
       ? null
       : BestAttempt(
           criteria: practiceCriteriaVersion,

@@ -28,11 +28,12 @@ import 'next_day_repeat_copy.dart';
 import 'stage_body_fit.dart';
 import 'stage_copy.dart';
 
+/// Only a measured match of a later day says "without help": what was played on
+/// one's own was not heard by anyone, so nothing is said about it.
 UiCopy repeatResultCopy(RepeatResult r, {bool withHelp = false}) => switch (r) {
-  RepeatResult.matched => NextDayRepeatCopy.matched,
-  // A try with help promises no day: the bar comes back anyway.
-  RepeatResult.notYet when withHelp => NextDayRepeatCopy.practising,
-  RepeatResult.notYet => NextDayRepeatCopy.notYet,
+  RepeatResult.matched when withHelp => NextDayRepeatCopy.matched,
+  RepeatResult.matched => NextDayRepeatCopy.matchedAlone,
+  RepeatResult.notYet => NextDayRepeatCopy.practising,
   RepeatResult.unclear => NextDayRepeatCopy.unclear,
   RepeatResult.onMyOwn => NextDayRepeatCopy.onMyOwn,
 };
@@ -76,7 +77,7 @@ class NextDayRepeatScreen extends StatefulWidget {
   /// Membership of a paid lesson, as on the stage.
   final Future<bool> Function()? beforeStart;
 
-  /// The weekly goal counts these runs like any other.
+  /// Listening time for the weekly goal, as after any other run.
   final ValueChanged<PracticeSessionFinished>? onSessionFinished;
   final VoidCallback? onRunRecorded;
   final Future<void> Function(BuildContext context)? openSetup;
@@ -93,6 +94,7 @@ class _NextDayRepeatScreenState extends State<NextDayRepeatScreen> {
   NextDayRepeat get _item => _state.item!;
   String get _today => NextDayRepeatPolicy.dayOf(widget.now());
   bool get _due => NextDayRepeatPolicy.due(_item, _today);
+  bool _opening = false;
 
   @override
   void dispose() {
@@ -107,9 +109,19 @@ class _NextDayRepeatScreenState extends State<NextDayRepeatScreen> {
   }
 
   Future<void> _play({required bool unaided}) async {
-    await _listen.stop();
-    if (!mounted) return;
-    var first = true;
+    if (_opening) return;
+    _opening = true;
+    try {
+      await _listen.stop();
+      if (mounted) await _run(unaided: unaided);
+    } finally {
+      _opening = false;
+    }
+  }
+
+  /// A run from memory comes straight back here with its answer; one with help
+  /// may be repeated from its result page.
+  Future<void> _run({required bool unaided}) async {
     await Navigator.of(context).push<void>(
       MaterialPageRoute<void>(
         builder: (_) => _RepeatRun(
@@ -118,9 +130,6 @@ class _NextDayRepeatScreenState extends State<NextDayRepeatScreen> {
           unaided: unaided,
           onFinished: (e) {
             widget.onSessionFinished?.call(e);
-            // Only the first run is the answer; what follows is practice.
-            if (unaided && !first) return;
-            first = false;
             if (!unaided) {
               return _set(
                 NextDayRepeatPolicy.afterRun(
@@ -187,7 +196,7 @@ class _NextDayRepeatScreenState extends State<NextDayRepeatScreen> {
                   ),
                 )
               else ...[
-                if (!item.closed && item.answer == null)
+                if (!item.closed)
                   Padding(
                     padding: const EdgeInsets.only(bottom: OstinatoSpace.md),
                     child: Text(
@@ -215,7 +224,7 @@ class _NextDayRepeatScreenState extends State<NextDayRepeatScreen> {
                     textAlign: TextAlign.center,
                   ),
                 )
-              else
+              else if (!item.closed)
                 OutlinedButton(
                   key: const Key('repeat-practise'),
                   onPressed: () => unawaited(_play(unaided: false)),
@@ -293,7 +302,7 @@ class _NextDayRepeatScreenState extends State<NextDayRepeatScreen> {
                   '${words(item.tries.elementAtOrNull(i), withHelp: true)}',
             ),
           const SizedBox(height: OstinatoSpace.md),
-          heading(NextDayRepeatCopy.withoutHelp),
+          heading(NextDayRepeatCopy.laterDay),
           row('repeat-answer', words(item.answer)),
         ],
       ),
@@ -403,6 +412,7 @@ class _RepeatRunState extends State<_RepeatRun> {
   }
 
   void _got(PracticeSessionController c) {
+    c.fromMemory = widget.unaided;
     // Called while the practice screen is being built.
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
@@ -417,7 +427,10 @@ class _RepeatRunState extends State<_RepeatRun> {
   /// The first pass is the try; the loop does not go on for another one.
   void _changed() {
     final c = _c;
-    if (c == null || _stopped || !c.running) return;
+    if (c == null) return;
+    // "Try again" on the result page starts another first pass.
+    if (!c.running) _stopped = false;
+    if (_stopped || !c.running) return;
     final notes = widget.host.score.events
         .where((e) => e.bar == widget.item.bar)
         .length;

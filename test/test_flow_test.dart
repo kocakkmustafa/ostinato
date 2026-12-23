@@ -9,6 +9,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ostinato/app/curriculum/v1_lesson.dart';
 import 'package:ostinato/app/drill/drill_generator.dart';
 import 'package:ostinato/app/drill/drill_screen.dart';
+import 'package:ostinato/app/practice/loop/practice_loop_screen.dart';
+import 'package:ostinato/app/practice/loop/practice_marks.dart';
+import 'package:ostinato/app/practice/loop/practice_outcome.dart';
 import 'package:ostinato/app/practice/loop/practice_progress_store.dart';
 import 'package:ostinato/app/practice/loop/v1_course_catalog.dart';
 import 'package:ostinato/app/practice/loop/v1_practice_catalog.dart';
@@ -117,6 +120,56 @@ void main() {
     expect(r[0]!.passed, isTrue);
     expect(r[2]!.passed, isFalse);
     expect(await store().load('ear-s2-test'), isEmpty);
+  });
+
+  testWidgets('clapping hardly heard is no result: the part stays to do', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(900, 3000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final lesson = ear('ear-s1-test');
+    final parts = lesson.practice.sections;
+    final clap = parts.indexWhere((p) => p.kind == V1SectionKind.clap);
+    final flow = _MemoryFlow();
+    await tester.pumpWidget(
+      practiceHost(
+        TestFlowScreen(lesson: lesson, store: flow, checks: _Checks()),
+      ),
+    );
+    await tester.pumpAndSettle();
+    final score = V1PracticeCatalog.scoreOf(lesson.forSection(parts[clap]))!;
+
+    Future<void> run(PracticeMark mark) async {
+      await tester.tap(find.byKey(Key('test-flow-part-$clap')));
+      await tester.pumpAndSettle();
+      final screen = tester.widget<PracticeLoopScreen>(
+        find.byType(PracticeLoopScreen),
+      );
+      await screen.progress.recordRun(
+        lesson.id,
+        PracticeRunSummary.of(
+          score: score,
+          outcomes: [
+            for (final e in score.events)
+              NoteOutcome(eventIndex: e.index, bar: e.bar, pass: 0, mark: mark),
+          ],
+          bpm: 60,
+          openBpm: 60,
+          targetBpm: 60,
+          completed: true,
+          loopUsed: false,
+          waitUsed: false,
+        ),
+      );
+      Navigator.of(tester.element(find.byType(PracticeLoopScreen))).pop();
+      await tester.pumpAndSettle();
+    }
+
+    await run(PracticeMark.couldNotHear);
+    expect(flow.data[lesson.id]?[clap], isNull);
+    await run(PracticeMark.differentNote);
+    expect(flow.data[lesson.id]![clap]!.passed, isFalse);
   });
 
   testWidgets('flow: continue, repeat only the failed part, pass, resume', (

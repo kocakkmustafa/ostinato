@@ -486,11 +486,7 @@ class _StageHomeScreenState extends State<StageHomeScreen>
     await _ghostReady;
     if (!mounted || epoch != _ghostEpoch) return;
     final next = _repeatAfterRun(
-      GhostPolicy.afterRun(
-        _ghost,
-        e,
-        rhythmOnly: _isRhythmOnly(e.lessonId),
-      ),
+      GhostPolicy.afterRun(_ghost, e, rhythmOnly: _isRhythmOnly(e.lessonId)),
       e,
     );
     if (identical(next, _ghost)) return;
@@ -572,7 +568,9 @@ class _StageHomeScreenState extends State<StageHomeScreen>
         controllerFactory: widget.controllerFactory,
         setupStore: widget.setupStore,
         beforeStart: _isFree(lesson.id) ? null : () => _admitRepeat(lesson.id),
-        onSessionFinished: (e) => _recordWeekly(e, PracticeCourse.guitar),
+        onSessionFinished: (e) {
+          if (epoch == _ghostEpoch) _recordWeekly(e, PracticeCourse.guitar);
+        },
         openSetup:
             widget.setupOpener ??
             (c) => openSetupWizard(c, store: widget.setupStore),
@@ -1021,9 +1019,10 @@ class _StageHomeScreenState extends State<StageHomeScreen>
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (state == AppLifecycleState.resumed && _micOff) {
-      unawaited(_recheckMic());
-    }
+    if (state != AppLifecycleState.resumed) return;
+    if (_micOff) unawaited(_recheckMic());
+    // The day may have changed: the bar that comes back is due now.
+    if (mounted && _repeatItem != null) setState(() {});
   }
 
   /// Read only (never asks): the learner may have allowed the microphone in
@@ -1207,7 +1206,10 @@ class _StageHomeScreenState extends State<StageHomeScreen>
         if (mounted) await _refresh();
       },
       openRepeat:
-          data != null && _ghostLoaded && (_repeatItem != null || _micOff)
+          data != null &&
+              _ghostLoaded &&
+              (_repeatItem != null ||
+                  _micOff && _repeatScore(data.lesson.id) != null)
           ? () => _openRepeat(data)
           : null,
       openLibrary: _library() == null ? null : _openLibrary,
@@ -1242,6 +1244,10 @@ class _StageHomeScreenState extends State<StageHomeScreen>
               MaterialPageRoute<void>(builder: (_) => const SettingsScreen()),
             ))(context);
         await _recheckFiles();
+        // "Reset lesson progress" also clears the bar that comes back.
+        if (_ghostStore case final store? when mounted) {
+          await _readGhost(store, _ghostEpoch);
+        }
         if (mounted) await _refresh();
       },
       openAccount: accountOpen == null

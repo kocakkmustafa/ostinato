@@ -17,6 +17,7 @@ import 'package:ostinato/app/stage/stage_copy.dart';
 
 final _score = PracticeScore.parse('E2 F2 G2 F2 | E2 F2 G2 F2');
 const _c = PracticeMark.correct, _u = PracticeMark.couldNotHear;
+const _x = PracticeMark.differentNote;
 
 PracticeRunSummary _summary(
   List<PracticeMark> marks, {
@@ -190,7 +191,12 @@ void main() {
       expect(last(_bad['stoppedEarly']!), GhostLastRun.notMeasured);
       expect(last(_bad['loopUsed']!), GhostLastRun.notMeasured);
       expect(last(_bad['waitUsed']!), GhostLastRun.notMeasured);
-      expect(last(_bad['heard<80']!), GhostLastRun.notCounted);
+      // O2-070: hardly heard is "not measured", never "measured and failed".
+      expect(last(_bad['heard<80']!), GhostLastRun.notMeasured);
+      expect(
+        last(_event(_summary([_c, _c, _c, _c, _x, _x, _x, _x]))),
+        GhostLastRun.notCounted,
+      );
       expect(last(_valid), GhostLastRun.counted);
     });
 

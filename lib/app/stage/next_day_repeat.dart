@@ -4,8 +4,8 @@ import '../practice/loop/practice_score.dart';
 
 /// O2-079: one bar of the last practice comes back on a later day and is
 /// played once without the notes. Pure rules; on this device only, no lesson,
-/// no reminder, no server. It never touches a gate, a record or the weekly
-/// goal.
+/// no reminder, no server. It is played in a loop of one bar, so it never
+/// passes a lesson; as listening time it counts like any other practice.
 ///
 /// Three things stay apart: what was played with help, what was played without
 /// it on a later day, and what nobody measured.
@@ -122,22 +122,26 @@ final class RepeatState {
     'log': [for (final e in log) e.toJson()],
   };
 
-  /// Anything unreadable is an empty state: only this card starts over.
+  /// Whatever is unreadable is left out by itself: a bar that cannot be read
+  /// does not cost the history, nor one row the others.
   factory RepeatState.fromJson(Object? json) {
     if (json is! Map<String, dynamic>) return const RepeatState();
+    final log = json['log'];
+    return RepeatState(
+      item: _read(json['item'], NextDayRepeat.fromJson),
+      log: [
+        if (log is List)
+          for (final e in log) ?_read(e, RepeatLogEntry.fromJson),
+      ],
+    );
+  }
+
+  static T? _read<T>(Object? json, T Function(Map<String, dynamic>) from) {
+    if (json is! Map<String, dynamic>) return null;
     try {
-      final item = json['item'];
-      return RepeatState(
-        item: item == null
-            ? null
-            : NextDayRepeat.fromJson(item as Map<String, dynamic>),
-        log: [
-          for (final e in json['log'] as List)
-            RepeatLogEntry.fromJson(e as Map<String, dynamic>),
-        ],
-      );
+      return from(json);
     } on Object {
-      return const RepeatState();
+      return null;
     }
   }
 }
@@ -195,7 +199,9 @@ abstract final class NextDayRepeatPolicy {
     final notes = score.events.where((e) => e.bar == bar).length;
     final criteria = s.gate.criteria;
     // "Wait for me" holds each note until it is right: no result either.
+    // Nor from a run that was hardly heard, however clear this one bar was.
     if (s.gate.ineligible.contains(GateIneligible.waitUsed) ||
+        s.verdictWithheld ||
         decided == 0 ||
         decided < criteria.minHeard * notes - 1e-9) {
       return RepeatResult.unclear;

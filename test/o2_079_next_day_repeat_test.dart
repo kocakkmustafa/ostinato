@@ -6,12 +6,17 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ostinato/app/app_message_ids.dart';
 import 'package:ostinato/app/audio/audio_input_controller.dart';
 import 'package:ostinato/app/practice/loop/practice_loop_screen.dart';
+import 'package:ostinato/app/practice/loop/practice_loop_settings_panel.dart';
 import 'package:ostinato/app/practice/loop/practice_marks.dart';
 import 'package:ostinato/app/practice/loop/practice_outcome.dart';
+import 'package:ostinato/app/practice/loop/practice_result_screen.dart';
 import 'package:ostinato/app/practice/loop/practice_score.dart';
+import 'package:ostinato/app/practice/loop/practice_session_controller.dart';
 import 'package:ostinato/app/practice/loop/v1_practice_catalog.dart';
+import 'package:ostinato/app/screens/settings_screen.dart';
 import 'package:ostinato/app/stage/ghost_policy.dart';
 import 'package:ostinato/app/stage/ghost_store.dart';
 import 'package:ostinato/app/stage/next_day_repeat.dart';
@@ -185,14 +190,8 @@ void main() {
       expect(NextDayRepeatPolicy.due(item, _day1), isFalse);
       expect(NextDayRepeatPolicy.due(item, _day2), isTrue);
       expect(NextDayRepeatPolicy.due(null, _day2), isFalse);
-      expect(
-        identical(
-          _answer(_waiting(), RepeatResult.matched, _day1).item,
-          _waiting().item,
-        ),
-        isFalse,
-      );
-      expect(_answer(_waiting(), RepeatResult.matched, _day1).log, isEmpty);
+      final today = _waiting();
+      expect(_answer(today, RepeatResult.matched, _day1), same(today));
     });
   });
 
@@ -302,6 +301,42 @@ void main() {
       },
     );
 
+    test('an unreadable row costs neither the bar nor the other rows', () {
+      final good = _answer(_waiting(), RepeatResult.notYet).toJson();
+      final log = good['log']! as List;
+      final back = RepeatState.fromJson(
+        jsonDecode(
+          jsonEncode({
+            ...good,
+            'log': [
+              ...log,
+              {...log.first as Map, 'result': 'fromANewerApp'},
+              7,
+            ],
+          }),
+        ),
+      );
+      expect(back.item!.bar, 1);
+      expect(back.log.single.result, RepeatResult.notYet);
+    });
+
+    test('"Reset lesson progress" removes it; the help level stays', () async {
+      await store.save(
+        GhostState(
+          level: GhostLevel.recall,
+          repeats: _answer(_waiting(), RepeatResult.matched),
+        ),
+      );
+      await ProgressResetSettingCard.resetDevice(
+        null,
+        directoryProvider: () async => dir,
+      );
+      final back = await store.load();
+      expect(back.level, GhostLevel.recall);
+      expect(back.repeats.isEmpty, isTrue);
+      expect(file().readAsStringSync(), isNot(contains(_id)));
+    });
+
     test('a damaged bar costs only the bar', () async {
       for (final bad in [
         1,
@@ -355,8 +390,14 @@ void main() {
     ]);
   });
 
-  test('no word of blame in English or Turkish', () {
-    for (final (en, tr) in NextDayRepeatCopy.all) {
+  test('no word of blame in English, Turkish or German', () {
+    final german = File('assets/l10n/de.json').readAsStringSync();
+    final all = (jsonDecode(german) as Map).values
+        .whereType<Map<String, dynamic>>()
+        .fold(<String, dynamic>{}, (a, m) => a..addAll(m));
+    for (final copy in NextDayRepeatCopy.all) {
+      final de = all[appMessageIds[copy]];
+      expect(de, isA<String>(), reason: copy.$1);
       for (final word in [
         'wrong',
         'fail',
@@ -364,8 +405,15 @@ void main() {
         'lost',
         'yanlış',
         'seri',
+        'falsch',
+        'fehler',
+        'verloren',
       ]) {
-        expect('$en $tr'.toLowerCase(), isNot(contains(word)), reason: en);
+        expect(
+          '${copy.$1} ${copy.$2} $de'.toLowerCase(),
+          isNot(contains(word)),
+          reason: copy.$1,
+        );
       }
     }
   });
@@ -415,28 +463,40 @@ void main() {
     String text(WidgetTester t, String key) =>
         t.widget<Text>(find.byKey(Key(key))).data!;
 
-    /// The run the page listens to; a real one needs the audio of a guitar.
-    Future<void> finish(WidgetTester t, List<PracticeMark> marks) async {
-      final first = line.events.indexWhere((e) => e.bar == 0);
-      final notes = line.events.where((e) => e.bar == 0).length;
-      final screen = t.widget<PracticeLoopScreen>(
-        find.byType(PracticeLoopScreen),
-      );
-      final summary = _run(
-        [for (var i = 0; i < notes; i++) marks[i % marks.length]],
-        score: line,
-        from: first,
-        loop: true,
-      );
-      screen.onSessionFinished!(
+    /// Bar 0 played with [marks]; a real run needs the audio of a guitar.
+    PracticeRunSummary played(List<PracticeMark> marks) => _run(
+      [
+        for (var i = 0; i < line.events.where((e) => e.bar == 0).length; i++)
+          marks[i % marks.length],
+      ],
+      score: line,
+      from: line.events.indexWhere((e) => e.bar == 0),
+      loop: true,
+    );
+
+    /// What the stage is told after a run.
+    Future<void> stageRun(WidgetTester t, List<PracticeMark> marks) async {
+      t
+          .widget<PracticeLoopScreen>(find.byType(PracticeLoopScreen))
+          .onSessionFinished!(
         PracticeSessionFinished(
           lessonId: _id,
           course: 'guitar',
           activeDuration: const Duration(seconds: 8),
           heardEvents: 4,
-          summary: summary,
+          summary: played(marks),
         ),
       );
+      await settle(t);
+    }
+
+    /// The run on the page is over: the practice screen goes its whole way
+    /// from here (store, result page or none, closing).
+    Future<void> finish(WidgetTester t, List<PracticeMark> marks) async {
+      final c = rig.controller!
+        ..summary = played(marks)
+        ..phase = PracticePhase.finished;
+      c.metronomeSound = c.metronomeSound; // tells the screen
       await settle(t);
     }
 
@@ -445,7 +505,7 @@ void main() {
     ) async {
       await open(t);
       expect(find.byKey(const Key('stage-repeat-due')), findsNothing);
-      await finish(t, [_d]);
+      await stageRun(t, [_d]);
       expect(store.state.repeats.item!.lessonId, _id);
       expect(store.state.repeats.item!.day, _day2);
       expect(find.byKey(const Key('stage-repeat-due')), findsNothing);
@@ -466,13 +526,20 @@ void main() {
       expect(run.ghostLevel, GhostLevel.independent);
       expect(rig.controller!.loopBars, (first: 0, last: 0));
       expect(rig.controller!.tempo.bpm, 50);
+      // Nothing on the page names the notes or changes the task.
+      expect(find.byKey(const Key('practice-task')), findsNothing);
+      expect(find.byType(PracticeSettingsPanel), findsNothing);
       await finish(t, [_c]);
-      // A second run is practice; it does not touch the answer.
-      await finish(t, [_d]);
+      // No result page: straight back, with the answer.
+      expect(find.byType(PracticeResultScreen), findsNothing);
       expect(store.state.repeats.log.single.result, RepeatResult.matched);
-      await tap(t, 'repeat-back');
-      expect(text(t, 'repeat-answer'), 'Matched the line');
+      expect(text(t, 'repeat-answer'), 'Matched the line, without help');
       expect(find.byKey(const Key('repeat-alone')), findsNothing);
+      expect(
+        find.byKey(const Key('repeat-practise')),
+        findsNothing,
+        reason: 'the bar is finished; the result stays',
+      );
       expect(
         find.byKey(const Key('reference-status')),
         findsOneWidget,
@@ -491,7 +558,6 @@ void main() {
       await tap(t, 'stage-repeat-due');
       await tap(t, 'repeat-play-memory');
       await finish(t, [_u]);
-      await tap(t, 'repeat-back');
       expect(text(t, 'repeat-answer'), 'Unclear: no result');
       expect(find.byKey(const Key('repeat-unclear')), findsOneWidget);
       expect(find.byKey(const Key('repeat-setup')), findsOneWidget);
@@ -503,6 +569,62 @@ void main() {
       await tap(t, 'stage-handle-path');
       await t.ensureVisible(find.byKey(const Key('stage-history-repeat-0')));
       expect(text(t, 'stage-history-repeat-0'), 'On your own: not measured');
+      await dispose05f(t, rig);
+    });
+
+    testWidgets('unclear, then heard: the second try is the answer', (t) async {
+      store.state = GhostState(repeats: _waiting(bar: 0));
+      await open(t);
+      await tap(t, 'stage-repeat-due');
+      await tap(t, 'repeat-play-memory');
+      await finish(t, [_u]);
+      await tap(t, 'repeat-play-memory');
+      await finish(t, [_d]);
+      expect(text(t, 'repeat-answer'), 'Still practising');
+      expect(find.byKey(const Key('repeat-comes-back')), findsOneWidget);
+      expect(find.byKey(const Key('repeat-play-memory')), findsNothing);
+      expect(store.state.repeats.log.single.result, RepeatResult.notYet);
+      await dispose05f(t, rig);
+    });
+
+    testWidgets('with help: each try stops after the bar, also after "Try '
+        'again"', (t) async {
+      store.state = GhostState(
+        repeats: _waiting(bar: 0, day: _day2, tries: []),
+      );
+      await open(t);
+      await tap(t, 'stage-handle-other');
+      await tap(t, 'stage-repeat-entry');
+      await tap(t, 'repeat-practise');
+      expect(find.byKey(const Key('practice-task')), findsOneWidget);
+      for (var i = 1; i <= 2; i++) {
+        final c = rig.controller!
+          ..phase = PracticePhase.running
+          ..outcomes.clear()
+          ..outcomes.addAll(played([_c]).outcomes);
+        // ignore: invalid_use_of_protected_member, invalid_use_of_visible_for_testing_member
+        c.notifyListeners();
+        await settle(t);
+        expect(c.phase, PracticePhase.finished, reason: 'try $i');
+        expect(find.byType(PracticeResultScreen), findsOneWidget);
+        expect(store.state.repeats.item!.tries, hasLength(i));
+        await tap(t, 'result-retry');
+      }
+      await dispose05f(t, rig);
+    });
+
+    testWidgets('microphone off: a bar of one\'s own, nothing measured', (
+      t,
+    ) async {
+      rig = Rig05f(permission: PermissionStatus.denied);
+      await open(t, mic: PermissionStatus.denied);
+      await play05f(t);
+      await settle(t);
+      await tap(t, 'stage-handle-other');
+      await tap(t, 'stage-repeat-entry');
+      await tap(t, 'repeat-alone');
+      expect(store.state.repeats.item!.tries, [RepeatResult.onMyOwn]);
+      expect(store.state.repeats.log, isEmpty);
       await dispose05f(t, rig);
     });
 

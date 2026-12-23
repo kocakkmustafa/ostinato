@@ -2346,10 +2346,10 @@
 "ceb931ca3202cc99":"Ziel: Takt {v0} bei {v1}",
 "2bb5ecca5e17a374":"Ziel: Takt {v0}, in deinem eigenen Tempo",
 "b199d1c0c970aa78":"Mit Hilfe",
-"c46ba2d7ff006e3d":"Ohne Hilfe, an einem späteren Tag",
+"fb642f4b7c8ecc28":"An einem späteren Tag",
 "21f4e98b099ddc05":"Versuch {v0}",
 "8d28855cd33067f2":"Stimmte mit den Noten überein",
-"70f8905f19b23de8":"Üb ihn noch ein wenig; er kommt morgen wieder",
+"4af51304f686cbff":"Stimmte mit den Noten überein, ohne Hilfe",
 "75551874f3ccd973":"Noch in Übung",
 "07177422c7507b87":"Unklar: kein Ergebnis",
 "90c6cecc59d23dd9":"Allein geübt: nicht gemessen",
@@ -2359,7 +2359,7 @@
 "7ddc868221444ce7":"Auswendig spielen",
 "87298b4ca1c2aefc":"Diesen Takt üben",
 "e3a055fb5eb212b0":"Ich habe allein geübt",
-"96c901b0d13ece34":"Takte, ohne Hilfe wieder gespielt",
+"e7c0ed4bc163b440":"Takte, an einem späteren Tag wieder gespielt",
 "5886082c228c86a8":"{v0}, Takt {v1}"
 }
 }

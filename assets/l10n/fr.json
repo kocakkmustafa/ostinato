@@ -2346,10 +2346,10 @@
 "ceb931ca3202cc99":"Objectif : mesure {v0} à {v1}",
 "2bb5ecca5e17a374":"Objectif : mesure {v0}, à ton rythme",
 "b199d1c0c970aa78":"Avec aide",
-"c46ba2d7ff006e3d":"Sans aide, un autre jour",
+"fb642f4b7c8ecc28":"Un autre jour",
 "21f4e98b099ddc05":"Essai {v0}",
 "8d28855cd33067f2":"Conforme à la ligne écrite",
-"70f8905f19b23de8":"Travaille-la encore un peu ; elle revient demain",
+"4af51304f686cbff":"Conforme à la ligne écrite, sans aide",
 "75551874f3ccd973":"Encore en travail",
 "07177422c7507b87":"Pas clair : aucun résultat",
 "90c6cecc59d23dd9":"En solo : non mesuré",
@@ -2359,7 +2359,7 @@
 "7ddc868221444ce7":"Jouer de mémoire",
 "87298b4ca1c2aefc":"Travailler cette mesure",
 "e3a055fb5eb212b0":"J'ai travaillé en solo",
-"96c901b0d13ece34":"Mesures rejouées sans aide",
+"e7c0ed4bc163b440":"Mesures rejouées un autre jour",
 "5886082c228c86a8":"{v0}, mesure {v1}"
 }
 }

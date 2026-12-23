@@ -77,6 +77,11 @@ class PracticeResultFlow {
     }
     screen.onRunRecorded?.call();
     final host = screen.resultHost;
+    // O2-079: the result page names the notes; the host shows its own words.
+    if (c.fromMemory) {
+      if (context.mounted) host?.onClosed(null);
+      return;
+    }
     final hasNext = host == null
         ? screen.hasNextLesson
         : (record?.passed ?? false) && await host.findNext();

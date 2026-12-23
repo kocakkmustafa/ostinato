@@ -470,7 +470,8 @@ class _TestFlowScreenState extends State<TestFlowScreen> {
   }
 }
 
-/// Records nothing durable: the practice loop's run result for one part.
+/// Records nothing durable: the practice loop's run result for one part. A run
+/// that was hardly heard is no result (O2-070): the part stays as it was.
 final class _CapturedRun implements V1PracticeProgress {
   bool ran = false;
   bool passed = false;
@@ -487,7 +488,7 @@ final class _CapturedRun implements V1PracticeProgress {
     final record = V1PracticeRecord(
       lessonId: id,
     ).withRun(s, at ?? DateTime.now());
-    ran = true;
+    ran = ran || !s.verdictWithheld;
     passed = passed || record.passed;
     return record;
   }

@@ -29,6 +29,7 @@ import '../practice/setup/mic_health_copy.dart';
 import '../practice/setup/mic_health_screen.dart';
 import '../practice/own_recording/own_recording_preference.dart';
 import '../device_accuracy_copy.dart';
+import '../stage/ghost_store.dart';
 import '../sync/account_progress.dart';
 import '../sync/progress_sync_copy.dart';
 import '../ui_copy.dart';
@@ -567,6 +568,11 @@ class ProgressResetSettingCard extends StatelessWidget {
       accountUserId,
       directoryProvider: directoryProvider,
     ).reset(everywhere: everywhere);
+    // O2-079: so do the bar that comes back and its results.
+    await FileGhostStore(
+      accountUserId: accountUserId,
+      directoryProvider: directoryProvider,
+    ).forgetRepeats();
     // OST-080: the local ear weak-point record goes with the progress.
     await EarWeakPointsStore(
       accountUserId: accountUserId,

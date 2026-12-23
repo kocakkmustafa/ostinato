@@ -11902,10 +11902,10 @@
 "ceb931ca3202cc99":"Target: bar {v0} at {v1}",
 "2bb5ecca5e17a374":"Target: bar {v0}, at your own pace",
 "b199d1c0c970aa78":"With help",
-"c46ba2d7ff006e3d":"Without help, on a later day",
+"fb642f4b7c8ecc28":"On a later day",
 "21f4e98b099ddc05":"Try {v0}",
 "8d28855cd33067f2":"Matched the line",
-"70f8905f19b23de8":"Practise it a little more; it comes back tomorrow",
+"4af51304f686cbff":"Matched the line, without help",
 "75551874f3ccd973":"Still practising",
 "07177422c7507b87":"Unclear: no result",
 "90c6cecc59d23dd9":"On your own: not measured",
@@ -11915,7 +11915,7 @@
 "7ddc868221444ce7":"Play from memory",
 "87298b4ca1c2aefc":"Practise this bar",
 "e3a055fb5eb212b0":"I practised on my own",
-"96c901b0d13ece34":"Bars played again without help",
+"e7c0ed4bc163b440":"Bars played again on a later day",
 "5886082c228c86a8":"{v0}, bar {v1}"
 }
 }

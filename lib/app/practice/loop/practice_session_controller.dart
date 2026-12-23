@@ -146,6 +146,11 @@ final class PracticeSessionController extends ChangeNotifier {
   /// The current run judges and shows timing (calibration for its route).
   bool get timingCalibrated => timeline?.calibrated ?? false;
   PracticeRunSummary? summary;
+
+  /// O2-079: the run is played from memory. The screen then offers nothing
+  /// that gives the notes away, no settings and no result page of its own;
+  /// whoever set this shows the result.
+  bool fromMemory = false;
   int? heldEvent;
   WaitStage waitStage = WaitStage.listening;
   bool get running =>

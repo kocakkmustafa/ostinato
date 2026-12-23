@@ -173,7 +173,11 @@ class PracticeResultScreen extends StatelessWidget {
                     _line(
                       context,
                       localized(context, 'Heard', 'Duyulma'),
-                      appPercent(context, s.heard),
+                      // Under the bar it never rounds up to the bar.
+                      appPercent(
+                        context,
+                        _withheld ? (s.heard * 100).floor() / 100 : s.heard,
+                      ),
                       key: const Key('result-heard'),
                     ),
                     // Free tempo: no click, so neither tempo nor timing exists.
@@ -512,12 +516,16 @@ class PracticeResultScreen extends StatelessWidget {
               child: Row(
                 children: [
                   Icon(
-                    gate.completed
+                    _withheld
+                        ? Icons.help_outline
+                        : gate.completed
                         ? Icons.check_circle
                         : Icons.radio_button_unchecked,
                     size: 16,
                     color: palette.ink,
-                    semanticLabel: gate.completed
+                    semanticLabel: _withheld
+                        ? uiText(context, ResultLayerCopy.notMeasured)
+                        : gate.completed
                         ? localized(context, 'met', 'sağlandı')
                         : localized(context, 'not met', 'sağlanmadı'),
                   ),
@@ -640,7 +648,7 @@ class PracticeResultScreen extends StatelessWidget {
         TempoLadderCopy.held,
         values: {'v0': bpm},
       ),
-      TempoLadderAtTarget() when summary.gate.eligible => uiText(
+      TempoLadderAtTarget() when summary.gate.eligible && !_withheld => uiText(
         context,
         TempoLadderCopy.targetReached,
       ),
@@ -865,7 +873,8 @@ class PracticeResultScreen extends StatelessWidget {
           ),
           if (_rhythm && !_withheld) _earlyLate(context),
           for (final o in summary.lastMarks.values)
-            if (o.mark == PracticeMark.differentNote &&
+            if (!_withheld &&
+                o.mark == PracticeMark.differentNote &&
                 o.observedMidi != null &&
                 o.expectedMidi != null)
               Padding(
