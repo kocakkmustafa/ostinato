@@ -267,10 +267,10 @@ internal class AudioCaptureCoordinator(
 
   private fun readLoop(attempt: Attempt, port: RecorderPort) {
     val pcm = ShortArray(4096)
-    val clock = CaptureClock(port.sampleRate, settleMs)
+    val clock = CaptureClock(port.sampleRate, settleMs, port.bufferFrames)
     try {
       while (isLive(attempt)) {
-        val count = port.read(pcm)
+        val count = port.read(pcm) { readSoFar -> clock.emptyAt(readSoFar, nowNs() / 1000) }
         if (count < 0) throw IllegalStateException("capture_read_failed")
         if (count == 0) continue
         // Every read counts, also one that is dropped below: that hole has to show.
