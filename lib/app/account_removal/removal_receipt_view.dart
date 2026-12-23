@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -111,7 +112,8 @@ final class _RemovalReceiptHostState extends State<RemovalReceiptHost>
         // Without motion the pages have no back gesture of their own, which
         // Android would carry out together with the one of the receipt.
         MediaQuery(
-          data: receipt == null
+          data:
+              receipt == null || defaultTargetPlatform != TargetPlatform.android
               ? MediaQuery.of(context)
               : MediaQuery.of(context).copyWith(disableAnimations: true),
           child: Focus(

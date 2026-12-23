@@ -59,6 +59,7 @@ final class AccountRemoval {
   final RemovalReceipts receipts;
   final MotionMembershipCache? _membershipCache;
   final Future<void> Function() _sweepRecordings;
+  Future<void> _last = Future.value();
   ValueListenable<String?>? _userId;
 
   /// The removals of this run that are not finished, by account.
@@ -136,11 +137,15 @@ final class AccountRemoval {
   /// What an ended process left. Read before the session is restored, for
   /// [LeftSessionStorage]. Never throws.
   Future<List<PendingRemoval>> pending() async {
+    return _pendingNow();
+  }
+
+  List<PendingRemoval> _pendingNow() {
     final found = <PendingRemoval>[];
     try {
       final accounts = Directory('${root.path}/accounts');
-      if (!await accounts.exists()) return found;
-      await for (final entry in accounts.list(followLinks: false)) {
+      if (!accounts.existsSync()) return found;
+      for (final entry in accounts.listSync(followLinks: false)) {
         if (entry is! Directory) continue;
         final match = _setAside.firstMatch(
           entry.path.substring(accounts.path.length + 1),
@@ -177,47 +182,61 @@ final class AccountRemoval {
         // Offline: signed out on this phone, which is what counts here.
       }
     }
-    for (final removal in left) {
-      final finished = await _erase(removal.accountUserId, removal.directory);
-      receipts.add(
-        removal.step == RemovalStep.deleted
-            ? RemovalKind.accountDeleted
-            : RemovalKind.signedOut,
-        accountUserId: removal.accountUserId,
-        finished: finished,
-      );
-    }
+    await _oneByOne(() async {
+      for (final removal in left) {
+        // Gone or renamed: the account was deleted meanwhile, and [eraseDeleted]
+        // reports that.
+        if (!await removal.directory.exists()) continue;
+        final deleted = removal.step == RemovalStep.deleted;
+        final erased = await _erase(removal.accountUserId, removal.directory);
+        // The deletion check erases the account's own folder; it needs a
+        // connection and may still be to come.
+        final own = accountDataDirectory(root, removal.accountUserId);
+        receipts.add(
+          deleted ? RemovalKind.accountDeleted : RemovalKind.signedOut,
+          accountUserId: removal.accountUserId,
+          finished: erased && !(deleted && await own.exists()),
+        );
+      }
+    });
   }
 
   /// After an account deletion: [eraseOwn], and what an earlier sign-out of the
   /// same account could not delete, and recordings. Neither holds up the other;
-  /// throws when something is left. What is left is marked first, so that the
-  /// next start does not speak of a sign-out.
+  /// throws when something is left.
+  ///
+  /// Up to the first await two things have happened: the leftovers are marked,
+  /// so that no later start speaks of a sign-out, and [eraseOwn] has denied the
+  /// account.
   Future<void> eraseDeleted(
     String accountUserId,
     Future<void> Function() eraseOwn,
   ) async {
-    Object? failure;
-    StackTrace? trace;
-    await _sweepRecordings();
-    for (final left in await pending()) {
-      if (left.accountUserId != accountUserId.toLowerCase()) continue;
-      final marked = Directory(_named(left.directory, RemovalStep.deleted));
+    final id = accountUserId.toLowerCase();
+    for (final left in _pendingNow()) {
+      if (left.accountUserId != id) continue;
       try {
-        await left.directory.rename(marked.path);
+        left.directory.renameSync(_named(left.directory, RemovalStep.deleted));
       } on FileSystemException {
-        // Gone, or it stays under its old name.
-      }
-      try {
-        await _delete(marked);
-        await _delete(left.directory);
-      } on Object catch (error, stack) {
-        failure = error;
-        trace = stack;
+        // It is deleted below under the name it has.
       }
     }
-    await eraseOwn();
-    if (failure != null) Error.throwWithStackTrace(failure, trace!);
+    await Future.wait([
+      Future.sync(eraseOwn),
+      _oneByOne(() async {
+        await _sweepRecordings();
+        for (final left in _pendingNow()) {
+          if (left.accountUserId == id) await _delete(left.directory);
+        }
+      }),
+    ]);
+  }
+
+  /// Two clean-ups in one folder would report each other's work as a failure.
+  Future<void> _oneByOne(Future<void> Function() work) {
+    final done = _last.then((_) => work());
+    _last = done.then((_) {}, onError: (Object _) {});
+    return done;
   }
 
   /// The membership answer goes first: while it is there the files that were
@@ -258,9 +277,11 @@ final class AccountRemoval {
   Future<Directory> _free(Directory directory) async {
     for (var n = 1; ; n++) {
       final target = Directory('${directory.path}.removing-$n');
-      if (await target.exists()) continue;
-      final later = Directory(_named(target, RemovalStep.removed));
-      if (await later.exists()) continue;
+      if (RemovalStep.values.any(
+        (step) => Directory(_named(target, step)).existsSync(),
+      )) {
+        continue;
+      }
       return target;
     }
   }

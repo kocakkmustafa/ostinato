@@ -146,7 +146,8 @@ class _Launch {
               membershipCache: membershipCache,
             );
             await runtime.refreshIdentity();
-            await runtime.reconcileDeletedLocalAccounts();
+            // Core does the same at its start: offline is not a failure there.
+            await runtime.reconcileDeletedLocalAccounts().onError((_, _) {});
             return runtime;
           },
     );
@@ -689,6 +690,52 @@ void main() {
       addTearDown(next.close);
       expect(next.receipts.value!.kind, RemovalKind.accountDeleted);
       expect(next.receipts.value!.finished, isTrue);
+      await _expectOnlyOthersLeft(root);
+    });
+
+    test('the account is denied at once, whatever the clean-up does', () async {
+      final sweep = Completer<void>();
+      final receipts = RemovalReceipts();
+      addTearDown(receipts.dispose);
+      final removal = AccountRemoval(
+        root: root,
+        receipts: receipts,
+        sweepRecordings: () => sweep.future,
+      );
+      await _write('${root.path}/accounts/$_alice.removed-1/file', 'old');
+      var denied = false;
+      final both = [
+        for (var i = 0; i < 2; i++)
+          removal.eraseDeleted(_alice, () async => denied = true),
+      ];
+      expect(denied, isTrue);
+      expect(
+        Directory('${root.path}/accounts/$_alice.deleted-1').existsSync(),
+        isTrue,
+      );
+      sweep.complete();
+      await Future.wait(both);
+      expect(
+        (await _all(root)).keys.where((path) => path.contains('.deleted-')),
+        isEmpty,
+      );
+    });
+
+    test('offline, its own folder still there: not called finished', () async {
+      await _write('${root.path}/accounts/$_alice.deleted-1/file', 'old');
+      final launch = await _Launch.start(
+        root,
+        server: _Server()..offline = true,
+        signedInAs: null,
+      );
+      addTearDown(launch.close);
+      expect(launch.receipts.value!.kind, RemovalKind.accountDeleted);
+      expect(launch.receipts.value!.finished, isFalse);
+      launch.server
+        ..offline = false
+        ..deleted.add(_alice);
+      await launch.runtime.reconcileDeletedLocalAccounts();
+      expect(launch.receipts.value!.finished, isTrue);
       await _expectOnlyOthersLeft(root);
     });
 
