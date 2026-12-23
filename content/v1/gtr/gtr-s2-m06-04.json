@@ -34,8 +34,8 @@
     "measurement": ["M"],
     "engineSteps": ["A3", "A4"],
     "task": {
-      "en": "Play D-DU-UDU for 2 bars on C and 2 bars on G along with the click. Start at ♩=60 and move up in steps of 5 to ♩=70.",
-      "tr": "Klikle birlikte 2 ölçü C ve 2 ölçü G'de D-DU-UDU çal. ♩=60'tan başla, 5'er adımla ♩=70'e çık."
+      "en": "Play D-DU-UDU for 2 bars on C and 2 bars on G with a metronome or counting aloud. Start at ♩=60 and move up in steps of 5 to ♩=70.",
+      "tr": "Metronomla ya da sesli sayarak 2 ölçü C ve 2 ölçü G'de D-DU-UDU çal. ♩=60'tan başla, 5'er adımla ♩=70'e çık."
     },
     "sequence": "4/4: C q e q e e e | C q e q e e e | G q e q e e e | G q e q e e e",
     "tempo": { "open": 60, "target": 70 },
@@ -47,7 +47,7 @@
   "selfCheck": [
     { "en": "The chord kept ringing through the skipped beat 3.", "tr": "Akor atlanan 3. vuruş boyunca çalmaya devam etti." },
     { "en": "The new chord sounded on beat 1.", "tr": "Yeni akor 1. vuruşta çaldı." },
-    { "en": "My strumming matched the reference at the slow tempo.", "tr": "Vuruşum yavaş tempoda referansla aynıydı." }
+    { "en": "My strumming stayed even at the slow tempo.", "tr": "Vuruşum yavaş tempoda eşit kaldı." }
   ],
   "commonErrors": [
     {

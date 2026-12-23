@@ -23,8 +23,8 @@
       "tr": "Hedef notalara dikkat et. Her cümle altındaki akorun bir notasında biter: 4. ve 8. ölçülerde A7 üstünde La3, 12. ölçüde E7 üstünde Mi3."
     },
     {
-      "en": "Play the eighths with a shuffle feel. The last note of each bar is longer; the screen shows the full rhythm.",
-      "tr": "Sekizlikleri shuffle hissiyle çal. Her ölçünün son notası daha uzundur; tam ritim ekranda görünür."
+      "en": "Play the eighths with a shuffle feel. The last note of each bar is longer.",
+      "tr": "Sekizlikleri shuffle hissiyle çal. Her ölçünün son notası daha uzundur."
     }
   ],
   "referenceAudio": {
@@ -38,8 +38,8 @@
     "measurement": ["M"],
     "engineSteps": ["A2", "A3", "A5"],
     "task": {
-      "en": "Play the 12-bar solo over the backing at ♩=80. Symbols: b bend, r release, p pull-off. Work in the 5th-fret box; bars 5, 6 and 10 reach C5 on string 1, and bar 6 bends it up to D5.",
-      "tr": "12 ölçülük soloyu ♩=80'de eşlik üstünde çal. Simgeler: b bend, r bırakma, p çekme. 5. perde kutusunda çalış; 5., 6. ve 10. ölçüler 1. telde Do5'e ulaşır, 6. ölçü onu Re5'e çeker."
+      "en": "Play the 12-bar solo at a steady ♩=80, with a metronome or tapping your foot. Symbols: b bend, r release, p pull-off. Work in the 5th-fret box; bars 5, 6 and 10 reach C5 on string 1, and bar 6 bends it up to D5.",
+      "tr": "12 ölçülük soloyu sabit ♩=80'de, metronomla ya da ayağınla tempo tutarak çal. Simgeler: b bend, r bırakma, p çekme. 5. perde kutusunda çalış; 5., 6. ve 10. ölçüler 1. telde Do5'e ulaşır, 6. ölçü onu Re5'e çeker."
     },
     "sequence": "A3 C4 D4 b E4 | D4 C4 A3 | C4 D4 b E4 r D4 | C4 A3 G3 A3 | E4 G4 A4 C5 A4 | C5 b D5 C5 A4 | G4 E4 D4 C4 | A3 | D4 b E4 D4 b E4 | C5 A4 G4 E4 | D4 p C4 A3 G3 A3 | C3 D3 D♯3 E3",
     "tempo": { "open": 80, "target": 80 },
@@ -52,7 +52,7 @@
     { "en": "I knew which chord was under me in every bar.", "tr": "Her ölçüde altımda hangi akorun olduğunu biliyordum." },
     { "en": "Each bend reached its target on the beat.", "tr": "Her bend hedefine vuruşta ulaştı." },
     { "en": "I kept going after a slip instead of stopping.", "tr": "Bir kaçıştan sonra durmak yerine devam ettim." },
-    { "en": "My line matched the reference at the slow tempo.", "tr": "Dizim yavaş tempoda referansla aynıydı." }
+    { "en": "My line stayed even and clear at the slow tempo.", "tr": "Çaldığım dizi yavaş tempoda eşit ve net kaldı." }
   ],
   "commonErrors": [
     {

@@ -5,6 +5,8 @@ import 'package:flutter/material.dart';
 import '../../app_locale.dart';
 import '../../app_translation_catalog.dart' show AppTranslationsDelegate;
 import '../../app_theme.dart';
+import '../../course_access.dart';
+import '../../curriculum/v1_lesson.dart';
 import '../../design/ostinato_theme.dart';
 import '../../design/widgets.dart';
 import '../../tuner/tuner_check_memory.dart';
@@ -45,6 +47,8 @@ import 'reference_listen_bar.dart';
 import 'v1_practice_catalog.dart';
 import 'v1_course_catalog.dart';
 import 'v1_course_copy.dart';
+import 'v1_paywall_copy.dart';
+import 'way_back.dart';
 
 enum V1ReaderExit { closed, openNextLesson }
 
@@ -67,6 +71,7 @@ class V1LessonReaderScreen extends StatefulWidget {
     this.mirrorCamera,
     this.sessionStore,
     this.courseState,
+    this.wayBack,
     this.voiceScreen,
   });
 
@@ -98,6 +103,9 @@ class V1LessonReaderScreen extends StatefulWidget {
   /// what finishing this lesson opened (O2-092-T3). Without it the line makes
   /// no claim about the next module.
   final V1CourseState? courseState;
+
+  /// O2-096: opens the lessons a checkpoint names to practise first.
+  final WayBack? wayBack;
 
   /// Opens the voice screen of a sung lesson (O2-155); defaults to the real
   /// one.
@@ -196,16 +204,28 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
         null => false,
       };
 
+  /// The page of a camera lesson whose camera part this build does not run.
+  V1WithoutCamera? get _withoutCamera =>
+      _l.availability == V1LessonAvailability.camera && _camera == null
+      ? _l.lesson.practice.withoutCamera
+      : null;
+
   /// K8: the camera part this build runs for this lesson, if any.
   CameraLesson? get _camera =>
       widget.cameraLessonsOpen && _l.availability == V1LessonAvailability.camera
       ? v1CameraLessons[_l.id]
       : null;
 
-  /// An ear lesson that is only a drill: no playing or singing part.
-  bool get _drillOnly =>
-      _l.lesson.course == 'ear' &&
-      _l.lesson.practice.measurement.every((m) => m == 'D');
+  /// A lesson that is only a drill: no playing or singing part.
+  bool get _drillOnly => _l.lesson.practice.measurement.every((m) => m == 'D');
+
+  DrillPassNote get _passNote => _cameraDrill
+      ? DrillPassNote.cameraLesson
+      : _drillOnly
+      ? DrillPassNote.lesson
+      : _l.lesson.course == 'ear'
+      ? DrillPassNote.singing
+      : DrillPassNote.playing;
 
   /// A checkpoint run part by part by the test flow.
   bool get _hasTestFlow => _l.lesson.practice.sections.isNotEmpty;
@@ -222,6 +242,7 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
           lesson: _l.lesson,
           store: store,
           checks: widget.checks,
+          wayBack: widget.wayBack,
         ),
       ),
     );
@@ -229,7 +250,7 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
     if (mounted) setState(() => _check = checks[_l.id] ?? _check);
   }
 
-  /// A singing lesson whose on-screen version is the measured path.
+  /// A singing lesson whose on-screen version decides it, by answers.
   bool get _singingAlternative =>
       _hasDrill && _l.lesson.practice.alternative != null;
 
@@ -242,6 +263,12 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
           title: _l.lesson.title.of(context),
           lessonId: _l.lesson.id,
           course: _l.lesson.course,
+          passNote: _passNote,
+          wayBack: WayBackCard(
+            wayBack: widget.wayBack,
+            ids: _l.lesson.practice.goBack,
+            heading: V1CourseCopy.wayBackFailed,
+          ),
         ),
       ),
     );
@@ -325,6 +352,53 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
     }, startedTests: state.startedTests).readerUnlock(_l);
   }
 
+  /// What a passed test shows: how many parts were measured and answered.
+  String _testPassed(BuildContext context) {
+    final parts = _l.requiredParts;
+    return parts.measured == 0
+        ? uiText(context, TestFlowCopy.resultAnswered)
+        : uiText(
+            context,
+            TestFlowCopy.resultPassed,
+            values: {'v0': parts.measured, 'v1': parts.answered},
+          );
+  }
+
+  /// At the end of the free level: what opened still needs a membership.
+  String _doneText(BuildContext context) {
+    final done = _doneOnly(context);
+    final level = v1FreeLevel(_l.lesson.course);
+    final opened = const {
+      V1ReaderUnlock.openedMeasured,
+      V1ReaderUnlock.openedNotMeasured,
+    }.contains(_unlock);
+    if (!ostinatoPaidFeaturesAvailable ||
+        !opened ||
+        level == null ||
+        _l.id != '${_l.lesson.course}-s$level-test') {
+      return done;
+    }
+    final scope = uiText(
+      context,
+      V1PaywallCopy.freeScope,
+      values: {'v0': level},
+    );
+    return '$done\n$scope';
+  }
+
+  String _doneOnly(BuildContext context) {
+    if (_check?.evidence != V1CheckEvidence.testPass) {
+      return uiText(context, _doneCopy);
+    }
+    final passed = _testPassed(context);
+    final opened = switch (_unlock) {
+      V1ReaderUnlock.openedMeasured => V1CourseCopy.readerModuleOpen,
+      V1ReaderUnlock.openedNotMeasured => V1CourseCopy.readerModuleOpenAnswered,
+      _ => null,
+    };
+    return opened == null ? passed : '$passed ${uiText(context, opened)}';
+  }
+
   UiCopy get _doneCopy {
     final evidence = _check?.evidence;
     final drill = evidence == V1CheckEvidence.drillPass;
@@ -340,8 +414,7 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
       case V1ReaderUnlock.opensNothing:
         break;
     }
-    if (drill) return DrillCopy.passed;
-    if (evidence == V1CheckEvidence.testPass) return TestFlowCopy.statusPassed;
+    if (drill) return _passNote.saved;
     return V1CourseCopy.readerDoneSelf;
   }
 
@@ -356,10 +429,13 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
       // O2-144: "done" is practice. A drill has already counted its set, and
       // tuning is not practice.
       if (evidence == V1CheckEvidence.selfReport) {
-        recordLessonPracticeInBackground(
-          WeeklyGoalStore(accountUserId: accountId),
-          PracticeCourse.forLessonCourse(_l.lesson.course),
-        );
+        final goal = WeeklyGoalStore(accountUserId: accountId);
+        final course = PracticeCourse.forLessonCourse(_l.lesson.course);
+        // O2-155: sung on the voice screen is practice in the app; a tick
+        // alone is the learner's own mark.
+        _sung
+            ? recordLessonPracticeInBackground(goal, course)
+            : recordSelfMarkedPracticeInBackground(goal, course);
       }
       if (!mounted) return;
       setState(() {
@@ -390,8 +466,13 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
 
   UiCopy get _banner => switch (_l.availability) {
     // Test flow and singing alternatives come before the generic banners.
-    _ when _hasTestFlow => TestFlowCopy.banner,
+    _ when _hasTestFlow =>
+      _l.requiredParts.measured == 0
+          ? TestFlowCopy.bannerAnswers
+          : TestFlowCopy.banner,
     _ when _voice != null => VoiceCopy.banner,
+    // Its on-screen questions pass this checkpoint; a tick opens nothing.
+    _ when _l.passable => V1CourseCopy.bannerHeldDrill,
     _ when _singingAlternative => DrillCopy.bannerSingingAlternative,
     V1LessonAvailability.selfCheck => V1CourseCopy.bannerSelfCheck,
     V1LessonAvailability.selfCheckLesson => V1CourseCopy.bannerSelfCheckLesson,
@@ -403,10 +484,10 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
     V1LessonAvailability.drillSoon =>
       !_hasDrill
           ? V1CourseCopy.bannerDrill
-          : _l.lesson.course != 'ear'
-          ? DrillCopy.bannerReady
           : _drillOnly
           ? DrillCopy.bannerReadyDrillOnly
+          : _l.lesson.course != 'ear'
+          ? DrillCopy.bannerReady
           : DrillCopy.bannerReadySinging,
     V1LessonAvailability.held => V1CourseCopy.bannerHeld,
     V1LessonAvailability.tuner ||
@@ -530,14 +611,18 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
               ),
             ),
             section(uiText(context, V1CourseCopy.readerGoal), [
-              Text(lesson.goal.of(context), style: body),
+              Text(
+                (_withoutCamera?.goal ?? lesson.goal).of(context),
+                style: body,
+              ),
             ]),
             section(uiText(context, V1CourseCopy.readerExplanation), [
-              for (final point in lesson.explanation)
-                Padding(
-                  padding: const EdgeInsets.only(bottom: OstinatoSpace.xs),
-                  child: Text('• ${point.of(context)}', style: body),
-                ),
+              for (final (i, point) in lesson.explanation.indexed)
+                if (!(_withoutCamera?.hide.contains(i) ?? false))
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: OstinatoSpace.xs),
+                    child: Text('• ${point.of(context)}', style: body),
+                  ),
             ]),
             if (!_taskContradictsBanner)
               section(uiText(context, V1CourseCopy.readerTask), [
@@ -548,7 +633,10 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
                   ),
                   const SizedBox(height: OstinatoSpace.xs),
                 ],
-                Text(lesson.practice.task.of(context), style: body),
+                Text(
+                  (_withoutCamera?.task ?? lesson.practice.task).of(context),
+                  style: body,
+                ),
                 if (tempo != null) ...[
                   const SizedBox(height: OstinatoSpace.xs),
                   Text(
@@ -670,6 +758,14 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
                     ),
                   ),
               ]),
+            // Nothing was judged on a page without a drill or test: offered,
+            // not asked for. A drill or test part says it after a miss.
+            if (!done && !_hasTestFlow && !_hasDrill)
+              WayBackCard(
+                wayBack: widget.wayBack,
+                ids: lesson.practice.goBack,
+                heading: V1CourseCopy.wayBackHard,
+              ),
             if (_isTuner)
               ..._tunerPart(context, body)
             else
@@ -741,18 +837,25 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
   ) {
     final palette = OstinatoPalette.of(context);
     final allTicked = _ticks.every((t) => t);
+    // Passed by answers or a test: no list of ticks the learner never made.
+    final passed =
+        _check?.evidence == V1CheckEvidence.drillPass ||
+        _check?.evidence == V1CheckEvidence.testPass;
     return [
-      Padding(
-        padding: const EdgeInsets.only(top: OstinatoSpace.lg),
-        child: Text(
-          uiText(context, V1CourseCopy.chipSelfCheckLesson),
-          style: hankenText(
-            size: OstinatoType.bodyPlus,
-            weight: FontWeight.w600,
+      if (passed)
+        const SizedBox(height: OstinatoSpace.lg)
+      else
+        Padding(
+          padding: const EdgeInsets.only(top: OstinatoSpace.lg),
+          child: Text(
+            uiText(context, V1CourseCopy.chipSelfCheckLesson),
+            style: hankenText(
+              size: OstinatoType.bodyPlus,
+              weight: FontWeight.w600,
+            ),
           ),
         ),
-      ),
-      for (var i = 0; i < items.length; i++)
+      for (var i = 0; !passed && i < items.length; i++)
         CheckboxListTile(
           key: Key('v1-reader-check-$i'),
           contentPadding: EdgeInsets.zero,
@@ -767,7 +870,7 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
         ),
       if (done)
         Text(
-          uiText(context, _doneCopy),
+          _doneText(context),
           key: const Key('v1-reader-status'),
           style: hankenText(
             size: OstinatoType.small,

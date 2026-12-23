@@ -1,5 +1,7 @@
 import '../app_theme.dart';
 import 'package:flutter/material.dart';
+import 'package:motion_account/motion_account.dart'
+    show motionCameraCoachingAvailable;
 
 import '../app_locale.dart';
 import '../content.dart';
@@ -226,7 +228,7 @@ class _WelcomeStep extends StatelessWidget {
       // first measured lesson.
       const SizedBox(height: OstinatoSpace.xlMid),
       kicker(
-        localized(context, 'Sensors and your data', 'Sensörler ve verileriniz'),
+        localized(context, 'Sensors and your data', 'Sensörler ve verilerin'),
       ),
       const SizedBox(height: OstinatoSpace.smPlus),
       Text(
@@ -250,7 +252,12 @@ class _WelcomeStep extends StatelessWidget {
         key: const Key('onboarding-camera-card'),
         // K8 (kurucu, 2026-11-01): kamera yalnız birkaç S1 kurulum dersinde
         // el/bilek duruşu için; izin o derste istenir, görüntü cihazda kalır.
-        body: uiText(context, V1HomeCopy.cameraBody),
+        body: uiText(
+          context,
+          ostinatoCameraLessonsOpen || motionCameraCoachingAvailable
+              ? V1HomeCopy.cameraBody
+              : V1HomeCopy.cameraBodyOff,
+        ),
       ),
       const SizedBox(height: OstinatoSpace.md),
       // Sıra DEĞİŞTİ (2026-08-07, ekran kanıtı O-046): bu kart en sondaydı
@@ -264,12 +271,12 @@ class _WelcomeStep extends StatelessWidget {
         key: const Key('onboarding-wellness-card'),
         body: localized(
           context,
-          'Ostinato teaches guitar practice. It does not diagnose or treat '
+          'Ostinato teaches music practice. It does not diagnose or treat '
               'conditions and does not provide health advice. Stop if practice '
               'hurts and seek advice from a qualified healthcare professional.',
-          'Ostinato gitar çalışmasını öğretir. Tanı veya tedavi hizmeti ya da '
-              'sağlık tavsiyesi vermez. Çalışırken ağrı olursa durun ve bir '
-              'sağlık uzmanına danışın.',
+          'Ostinato müzik çalışmasını öğretir. Tanı veya tedavi hizmeti ya da '
+              'sağlık tavsiyesi vermez. Çalışırken ağrı olursa dur ve bir '
+              'sağlık uzmanına danış.',
         ),
       ),
       const SizedBox(height: OstinatoSpace.md),

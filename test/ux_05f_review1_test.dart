@@ -86,12 +86,12 @@ void main() {
       expect(
         find.text(
           'Mikrofon izni verilmediği için ölçüm yapılmıyor. '
-          'Metronom ve referans çalışır; akortçu mikrofon ister. '
+          'Metronom ve referans çalışır; akort aleti mikrofon ister. '
           'Ayarlar’dan izin verebilirsin.',
         ),
         findsOneWidget,
       );
-      expect(find.textContaining('akortçu çalışır'), findsNothing);
+      expect(find.textContaining('akort aleti çalışır'), findsNothing);
       await dispose05f(t, rig);
     });
 
@@ -237,7 +237,7 @@ void main() {
       expect(find.text('Mikrofon: izin yok'), findsOneWidget);
       status = PermissionStatus.granted;
       await resume(t);
-      expect(find.text('Mikrofon: verildi'), findsOneWidget);
+      expect(find.text('Mikrofon: izin verildi'), findsOneWidget);
       expect(find.text('Mikrofon: izin yok'), findsNothing);
       expect(find.byKey(const Key('stage-listening-off')), findsNothing);
       await dispose05f(t, rig);

@@ -28,9 +28,9 @@ Source: `docs/store/listing.json:58` (`$urlWhy`: the live App Store record read 
 
 ## 3. Does Ostinato replace a teacher?
 
-**EN.** No. Ostinato is a practice tool: it listens to what you play and shows what it heard. No music teacher has signed off the lesson content, and the app says so ("Lesson content is awaiting expert review"). It works next to lessons with a teacher.
+**EN.** No. Ostinato is a practice tool: it listens to what you play and shows what it heard. No music teacher has signed off the lesson content, and the app says so ("No outside expert has reviewed the lessons."). It works next to lessons with a teacher.
 
-**TR.** Hayır. Ostinato bir pratik aracıdır: çaldığını dinler ve ne duyduğunu gösterir. Ders içeriğini bir müzik öğretmeni onaylamış değildir ve uygulama bunu söyler ("Ders içeriği uzman incelemesi bekliyor"). Bir öğretmenle yapılan çalışmanın yanında kullanılabilir.
+**TR.** Hayır. Ostinato bir pratik aracıdır: çaldığını dinler ve ne duyduğunu gösterir. Ders içeriğini bir müzik öğretmeni onaylamış değildir ve uygulama bunu söyler ("Dersleri dışarıdan bir uzman gözden geçirmedi."). Bir öğretmenle yapılan çalışmanın yanında kullanılabilir.
 
 Source: `lib/app/screens/settings_copy.dart:14-22` (the honest label), shown in the lesson reader at `lib/app/practice/loop/v1_lesson_reader_screen.dart:391`.
 

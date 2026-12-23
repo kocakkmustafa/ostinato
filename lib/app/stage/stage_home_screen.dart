@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart' show ValueListenable;
 import 'package:flutter/material.dart';
@@ -232,12 +233,16 @@ class _StageData {
     this.miss,
     this.nextId, {
     required this.done,
+    required this.opensModule,
   });
   final V1CourseCatalog catalog;
   final V1CourseLesson lesson;
 
   /// The lesson has been passed: it is here to be played again.
   final bool done;
+
+  /// A measured pass of the lesson opens a module that is closed now.
+  final bool opensModule;
   final bool hasRecords;
   final V1CourseUnit? unit;
 
@@ -333,6 +338,7 @@ class _StageHomeScreenState extends State<StageHomeScreen>
   }
 
   bool _shelfOpen = false;
+  final GlobalKey _shelfKey = GlobalKey();
 
   // OST-UX-05g: the help (Ghost) level, kept in its own store. Only exists
   // while the flag is open.
@@ -595,6 +601,7 @@ class _StageHomeScreenState extends State<StageHomeScreen>
       _recheck.wanted = false;
       _upNext = null;
       _accountId = id;
+      _shelfOpen = false;
       _newerFile = _damagedFile = _damagedWeekly = false;
       _checks = null;
       if (_previewLock) {
@@ -764,6 +771,7 @@ class _StageHomeScreenState extends State<StageHomeScreen>
           missFromRecord(lastRunRecord(records.values)),
           next?.id,
           done: state.isDone(pick),
+          opensModule: state.passOpensUnit(pick),
         ),
         memberUnknown: memberUnknown,
       );
@@ -1373,7 +1381,12 @@ class _StageHomeScreenState extends State<StageHomeScreen>
               constraints: BoxConstraints(
                 // Short screens: the band takes at most 17% so the body and Play
                 // keep their room (05h-1; taller screens unchanged).
-                maxHeight: height > 700 ? 340 : height * 0.17,
+                // Large text: 30%, or the exercise has no line left (O2-072).
+                maxHeight: height <= 700
+                    ? height * 0.17
+                    : stageLargeText(context)
+                    ? height * 0.3
+                    : 340,
               ),
               child: SingleChildScrollView(child: content),
             ),
@@ -1501,12 +1514,22 @@ class _StageHomeScreenState extends State<StageHomeScreen>
     onSessionFinished: (e) => _recordWeekly(e, PracticeCourse.ear),
   );
 
-  /// Back: a layer closes first; during a run the run ends and is NOT
-  /// recorded (the practice screen is rebuilt, its listener is removed
-  /// before it stops the session, so no result and no store write follow).
+  /// Back: a layer closes first, then the open Tools; during a run the run
+  /// ends and is NOT recorded (the practice screen is rebuilt, its listener is
+  /// removed before it stops the session, so no result and no store write
+  /// follow).
   void _onBack() {
     if (_layers.isOpen) {
       _closeLayer();
+      return;
+    }
+    if (_shelfOpen) {
+      setState(() => _shelfOpen = false);
+      // With large text Tools may be below the screen: show what closed.
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        final shelf = _shelfKey.currentContext;
+        if (shelf != null) unawaited(Scrollable.ensureVisible(shelf));
+      });
       return;
     }
     if (_previewLock && !_playing) {
@@ -1540,7 +1563,7 @@ class _StageHomeScreenState extends State<StageHomeScreen>
   Widget build(BuildContext context) {
     final palette = OstinatoPalette.of(context);
     return PopScope(
-      canPop: !_layers.isOpen && !_busy,
+      canPop: !_layers.isOpen && !_busy && !_shelfOpen,
       onPopInvokedWithResult: (didPop, _) {
         if (!didPop) _onBack();
       },
@@ -1697,6 +1720,8 @@ class _StageHomeScreenState extends State<StageHomeScreen>
     final height = MediaQuery.sizeOf(context).height;
     // OST-158: scrolls only when the body does not fit.
     return StageBodyFit(
+      // A run keeps the whole screen, with the pinned metronome on it.
+      roomy: stageLargeText(context) && !_busy,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: <Widget>[
@@ -1807,6 +1832,7 @@ class _StageHomeScreenState extends State<StageHomeScreen>
                 lesson: data.lesson.lesson,
                 progress: _progress!,
                 stageMode: true,
+                opensModule: data.opensModule,
                 cameraLessonsOpen: widget.cameraLessonsOpen,
                 mirrorCamera: widget.mirrorCamera,
                 // OST-UX-05g2: the chosen help level shapes the line and
@@ -1854,6 +1880,7 @@ class _StageHomeScreenState extends State<StageHomeScreen>
             Semantics(
               sortKey: const OrdinalSortKey(2),
               child: ToolShelf(
+                key: _shelfKey,
                 // OST-UX-05h1: short screens (<=700): shelf 17% (10% with the
                 // mic band) so the safety line and Play stay whole;
                 // taller screens are unchanged.
@@ -1951,28 +1978,47 @@ class _StageHomeScreenState extends State<StageHomeScreen>
     );
   }
 
+  /// The three buttons share one row, in thirds or, when a word is wider than
+  /// its third, by the width of their words. When large words do not fit in
+  /// one row, the first button takes its own row, and then each: no word is
+  /// broken (O2-072).
   Widget _handles(BuildContext context) {
-    Widget handle(String key, UiCopy label, StageHandle h) => Expanded(
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(minHeight: 48),
-        child: FocusRing(
-          borderRadius: OstinatoRadius.all(OstinatoRadius.pill),
-          child: OutlinedButton(
-            key: Key(key),
-            focusNode: _handleFocus[h],
-            onPressed: _busy ? null : () => _tapHandle(h),
-            child: Text(
-              uiText(context, label),
-              textAlign: TextAlign.center,
-              style: hankenText(
-                size: OstinatoType.body,
-                weight: FontWeight.w500,
-              ),
-            ),
+    const room = EdgeInsets.symmetric(
+      horizontal: OstinatoSpace.sm,
+      vertical: OstinatoSpace.xs,
+    );
+    final style = hankenText(size: OstinatoType.body, weight: FontWeight.w500);
+    Widget handle(String key, UiCopy label, StageHandle h) => ConstrainedBox(
+      constraints: const BoxConstraints(minHeight: 48),
+      child: FocusRing(
+        borderRadius: OstinatoRadius.all(OstinatoRadius.pill),
+        child: OutlinedButton(
+          key: Key(key),
+          focusNode: _handleFocus[h],
+          style: OutlinedButton.styleFrom(padding: room),
+          onPressed: _busy ? null : () => _tapHandle(h),
+          child: Text(
+            uiText(context, label),
+            textAlign: TextAlign.center,
+            style: style,
           ),
         ),
       ),
     );
+    final handles = <Widget>[
+      handle('stage-handle-other', StageCopy.handleOther, StageHandle.another),
+      handle('stage-handle-path', StageCopy.handlePath, StageHandle.path),
+      handle('stage-handle-setup', StageCopy.handleSetup, StageHandle.setup),
+    ];
+    final large = stageLargeText(context);
+    final needs = <double>[
+      for (final label in <UiCopy>[
+        StageCopy.handleOther,
+        StageCopy.handlePath,
+        StageCopy.handleSetup,
+      ])
+        _widestWord(context, style, uiText(context, label)) + room.horizontal,
+    ];
     return Padding(
       padding: const EdgeInsets.fromLTRB(
         OstinatoSpace.lg,
@@ -1980,24 +2026,72 @@ class _StageHomeScreenState extends State<StageHomeScreen>
         OstinatoSpace.lg,
         OstinatoSpace.sm,
       ),
-      child: Row(
+      child: LayoutBuilder(
         key: const Key('stage-handles'),
-        children: <Widget>[
-          handle(
-            'stage-handle-other',
-            StageCopy.handleOther,
-            StageHandle.another,
-          ),
-          const SizedBox(width: OstinatoSpace.sm),
-          handle('stage-handle-path', StageCopy.handlePath, StageHandle.path),
-          const SizedBox(width: OstinatoSpace.sm),
-          handle(
-            'stage-handle-setup',
-            StageCopy.handleSetup,
-            StageHandle.setup,
-          ),
-        ],
+        builder: (context, box) {
+          const gap = OstinatoSpace.sm;
+          final third = (box.maxWidth - gap * 2) / 3;
+          bool fits(int from) =>
+              needs.skip(from).fold(-gap, (sum, n) => sum + n + gap) <=
+              box.maxWidth;
+          final thirds = needs.every((n) => n <= third) || !large && !fits(0);
+          Widget row(int from) => Row(
+            children: <Widget>[
+              for (var i = from; i < handles.length; i++) ...<Widget>[
+                if (i > from) const SizedBox(width: gap),
+                Expanded(
+                  flex: thirds ? 1 : needs[i].ceil(),
+                  child: handles[i],
+                ),
+              ],
+            ],
+          );
+          // Up to 1.3x the shipped words fit from 360 wide on, and the room
+          // belongs to the safety line and Play: never a second row.
+          if (!large || fits(0)) return row(0);
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: <Widget>[
+              handles[0],
+              const SizedBox(height: gap),
+              if (fits(1))
+                row(1)
+              else ...<Widget>[
+                handles[1],
+                const SizedBox(height: gap),
+                handles[2],
+              ],
+            ],
+          );
+        },
       ),
     );
+  }
+
+  /// The width of the widest word of [label] as a button draws it: on the
+  /// theme's button text, and bold, which the phone may ask for. A label
+  /// without spaces, as in Japanese, is one word.
+  static double _widestWord(
+    BuildContext context,
+    TextStyle style,
+    String label,
+  ) {
+    final drawn = (Theme.of(context).textTheme.labelLarge ?? style)
+        .merge(style)
+        .copyWith(fontWeight: FontWeight.bold);
+    final painter = TextPainter(
+      textDirection: Directionality.of(context),
+      textScaler: MediaQuery.textScalerOf(context),
+      locale: Localizations.maybeLocaleOf(context),
+    );
+    var widest = 0.0;
+    for (final word in label.split(' ')) {
+      painter
+        ..text = TextSpan(text: word, style: drawn)
+        ..layout();
+      widest = math.max(widest, painter.width);
+    }
+    painter.dispose();
+    return widest.ceilToDouble();
   }
 }

@@ -950,7 +950,7 @@ class _OstinatoMembershipPageState extends State<OstinatoMembershipPage> {
                 ).membershipForApp(appName),
                 style: Theme.of(context).textTheme.titleLarge,
               ),
-              Text(_text(MotionAccountString.guidedBenefit)),
+              Text(uiText(context, V1PaywallCopy.benefit)),
               if (v1CommonFreeLevel() case final level?)
                 Text(
                   uiText(

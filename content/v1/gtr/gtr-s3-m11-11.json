@@ -2,8 +2,8 @@
   "id": "gtr-s3-m11-11",
   "title": { "en": "Improvising with three notes", "tr": "Üç notayla doğaçlama" },
   "goal": {
-    "en": "Improvises eight bars over a backing using only A3, C4 and D4, with at least 90% of notes from the pool.",
-    "tr": "Eşlik üstünde yalnız La3, Do4 ve Re4 ile sekiz ölçü doğaçlama yapar; notaların en az %90'ı havuzdan gelir."
+    "en": "Improvises eight bars at ♩=70 using only A3, C4 and D4.",
+    "tr": "♩=70'te yalnız La3, Do4 ve Re4 ile sekiz ölçü doğaçlama yapar."
   },
   "explanation": [
     {
@@ -38,8 +38,8 @@
     "measurement": ["M"],
     "engineSteps": ["A2", "A3"],
     "task": {
-      "en": "Improvise for eight bars over the backing at ♩=70 using only the three pool notes. Do this twice. Headphones help the microphone hear only your guitar.",
-      "tr": "Eşlik üstünde ♩=70'te yalnız havuzdaki üç notayla sekiz ölçü doğaçlama yap. Bunu iki kez yap. Kulaklık, mikrofonun yalnız gitarını duymasına yardım eder."
+      "en": "Improvise for eight bars at ♩=70, with a metronome or tapping your foot, using only the three pool notes. Do this twice.",
+      "tr": "♩=70'te, metronomla ya da ayağınla tempo tutarak, yalnız havuzdaki üç notayla sekiz ölçü doğaçlama yap. Bunu iki kez yap."
     },
     "tempo": { "open": 70, "target": 70 },
     "pass": {

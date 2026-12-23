@@ -9,12 +9,12 @@ abstract final class V1HomeCopy {
     'Gitarı çalarak öğren.',
   );
   static const UiCopy welcomeBody = (
-    'Play along with a click and a scrolling tab; the app listens to each note and marks it correct, different note or couldn’t hear. Guitar and ear training are open.',
-    'Klik ve akan tabla çal; uygulama çaldığın her notayı dinler ve doğru, farklı nota ya da duyamadım diye işaretler. Gitar ve kulak eğitimi açık.',
+    'In lessons with the microphone you play along with a click and a scrolling tab; the app listens to each note and marks it correct, different note or couldn’t hear. Guitar and ear training are open.',
+    'Mikrofonlu derslerde klik ve akan tabla çalarsın; uygulama çaldığın her notayı dinler ve doğru, farklı nota ya da duyamadım diye işaretler. Gitar ve kulak eğitimi açık.',
   );
   static const UiCopy welcomeNote = (
-    'To pass a lesson, at least 80% of its notes need to be correct; then the next lesson opens. The first lessons of each course are free; later lessons need an Ostinato or Motion+ subscription.',
-    'Bir dersi geçmek için notaların en az %80’i doğru olmalı; o zaman sıradaki ders açılır. Her kursun ilk dersleri ücretsizdir; sonraki dersler Ostinato veya Motion+ aboneliği gerektirir.',
+    'To pass a measured lesson, enough of its notes or beats must be correct. Level 1 needs the smallest share, level 4 the largest. Level 1 of each course is free; later levels need an Ostinato or Motion+ subscription.',
+    'Ölçülen bir dersi geçmek için notalarının ya da vuruşlarının yeterli bir kısmı doğru olmalı. En düşük oran 1. seviyede, en yüksek oran 4. seviyede istenir. Her kursun 1. seviyesi ücretsizdir; sonraki seviyeler Ostinato veya Motion+ aboneliği gerektirir.',
   );
   static const UiCopy micTitle = ('Microphone', 'Mikrofon');
   static const UiCopy micBody = (
@@ -26,30 +26,36 @@ abstract final class V1HomeCopy {
     'The camera is used only in a few setup lessons: as a mirror for your hands and, in the sitting lesson, for a hint about how far you lean. We ask for permission in that lesson. Video is processed on this device. All other lessons work without the camera.',
     'Kamera yalnız birkaç kurulum dersinde kullanılır: ellerin için ayna olarak, oturuş dersinde de ne kadar eğildiğine dair ipucu için. İzni o derste isteriz. Görüntü cihazda işlenir. Diğer dersler kamerasız çalışır.',
   );
+
+  /// [cameraBody] while every camera switch of this build is off.
+  static const UiCopy cameraBodyOff = (
+    'This version does not use the camera.',
+    'Bu sürüm kamerayı kullanmaz.',
+  );
   static const UiCopy progressTitle = ('Your progress', 'İlerlemen');
 
   /// True with lesson sync off and on: also when it is on, each person turns it
   /// on for each account on each phone, and the streak and the weekly goal are
   /// not part of it (O2-091).
   static const UiCopy progressBody = (
-    'Your lesson results, streak and weekly goal are saved on this device. Signing in to an account does not copy them to the account or to another device.',
-    'Ders sonuçların, serin ve haftalık hedefin bu cihazda saklanır. Hesaba giriş yapmak onları hesaba ya da başka bir cihaza kopyalamaz.',
+    'Your lesson results, streak and weekly goal are saved on this device. Signing in to a Yula Lab account does not copy them to the account or to another device. LifeOS and Braavolabs accounts are separate.',
+    'Ders sonuçların, serin ve haftalık hedefin bu cihazda saklanır. Yula Lab hesabına giriş yapmak onları hesaba ya da başka bir cihaza kopyalamaz. LifeOS ve Braavolabs hesapları ayrıdır.',
   );
   static const UiCopy homeSubtitle = (
-    'Measured practice. Tuner. Weekly goal.',
-    'Ölçülü pratik. Akort. Haftalık hedef.',
+    'Guitar practice. Tuner. Weekly goal.',
+    'Gitar çalışması. Akort. Haftalık hedef.',
   );
   static const UiCopy homeIntro = (
-    'Play your next lesson with a click and a scrolling tab; we show what we heard on every note. Ear training is open too.',
-    'Sıradaki dersini klik ve akan tabla çal; her notada ne duyduğumuzu gösteririz. Kulak eğitimi de açık.',
+    'In lessons with the microphone we show what we heard on every note. Ear training is open too.',
+    'Mikrofonlu derslerde her notada ne duyduğumuzu gösteririz. Kulak eğitimi de açık.',
   );
   static const UiCopy guitarCardOpen = (
-    'Measured practice open',
-    'Ölçülü pratik açık',
+    'Guitar course open',
+    'Gitar kursu açık',
   );
   static const UiCopy guitarCardNext = (
-    'Measured practice open · next lesson: {v0}',
-    'Ölçülü pratik açık · sıradaki ders: {v0}',
+    'Next lesson: {v0}',
+    'Sıradaki ders: {v0}',
   );
   static const UiCopy earCardTitle = ('Ear training', 'Kulak eğitimi');
   static const UiCopy earCardOpen = (
@@ -60,10 +66,10 @@ abstract final class V1HomeCopy {
     'Ear training open · next lesson: {v0}',
     'Kulak eğitimi açık · sıradaki ders: {v0}',
   );
-  static const UiCopy measuredTitle = ('Measured practice', 'Ölçülü pratik');
+  static const UiCopy measuredTitle = ('Guitar practice', 'Gitar çalışması');
   static const UiCopy measuredBody = (
-    'Play with a click and a scrolling tab; every note is marked correct, different note or couldn’t hear. With 80% of notes correct, the next lesson opens.',
-    'Klik ve akan tabla çal; her nota doğru, farklı nota ya da duyamadım diye işaretlenir. Notaların %80’i doğruysa sıradaki ders açılır.',
+    'In lessons with the microphone every note is marked correct, different note or couldn’t hear. To pass a measured lesson, enough of its notes or beats must be correct. Level 1 needs the smallest share, level 4 the largest.',
+    'Mikrofonlu derslerde her nota doğru, farklı nota ya da duyamadım diye işaretlenir. Ölçülen bir dersi geçmek için notalarının ya da vuruşlarının yeterli bir kısmı doğru olmalı. En düşük oran 1. seviyede, en yüksek oran 4. seviyede istenir.',
   );
   static const UiCopy startNext = ('Start next lesson', 'Sıradaki derse başla');
   static const UiCopy heroBody = (
@@ -72,7 +78,7 @@ abstract final class V1HomeCopy {
   );
   static const UiCopy noteToolBody = (
     'Check the pitch of a single note with the microphone. It doesn’t count toward a lesson.',
-    'Mikrofonla tek bir notanın perdesine bak. Ders sonucu saymaz.',
+    'Mikrofonla tek bir notanın perdesine bak. Derse sayılmaz.',
   );
 
   static const List<UiCopy> all = [
@@ -83,6 +89,7 @@ abstract final class V1HomeCopy {
     micBody,
     cameraTitle,
     cameraBody,
+    cameraBodyOff,
     progressTitle,
     progressBody,
     homeSubtitle,

@@ -738,7 +738,7 @@ class AccountStartupFailure extends StatelessWidget {
               localized(
                 context,
                 'Sign-in is unavailable in this build. Please try an updated version.',
-                'Bu sürümde giriş kullanılamıyor. Lütfen güncel bir sürüm deneyin.',
+                'Bu sürümde giriş kullanılamıyor. Lütfen güncel bir sürüm dene.',
               ),
               textAlign: TextAlign.center,
             ),

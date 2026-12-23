@@ -52,7 +52,7 @@ void main() {
         expect(harness.controller.captureGateReady, isFalse);
         expect(harness.controller.canStart, isFalse);
         expect(_startButton(tester).onPressed, isNull);
-        expect(_statusText(tester), contains('Capture stays disabled'));
+        expect(_statusText(tester), contains('Listening stays off'));
         expect(harness.channel.stopCalls, 1);
         expect(harness.source.bufferedSampleCountForTest, 0);
         expect(analyses, 0);
@@ -209,7 +209,7 @@ void main() {
         expect(harness.controller.captureGateReady, isFalse);
         expect(harness.controller.canStart, isFalse);
         expect(_startButton(tester).onPressed, isNull);
-        expect(_statusText(tester), contains('Capture remains disabled'));
+        expect(_statusText(tester), contains('Listening stays off'));
 
         // A fresh read may offer explicit recovery, never a successful close or
         // an automatic new capture in response to the terminal stream event.
@@ -222,7 +222,7 @@ void main() {
         expect(_startButton(tester).onPressed, isNull);
         expect(
           _statusText(tester),
-          contains('closure needs an explicit retry'),
+          contains('The microphone may still be open. Try closing it again'),
         );
         expect(_statusText(tester), isNot(contains('microphone is off')));
         expect(_statusText(tester), isNot(contains('stop request finished')));
