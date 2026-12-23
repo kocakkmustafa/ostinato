@@ -1,7 +1,7 @@
 //! Öğrencinin kayıtlarından açık birimler, ders durumları ve sıradaki ders (Dart `V1CourseState`,
 //! `mergeLessonCheck`). Kayıt değişmez; yalnız okunur.
 
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 
 use super::catalog::{unit_id_of, Availability, Catalog, CourseLesson, CourseUnit, FORMER_GATES};
 
@@ -110,6 +110,8 @@ pub struct CourseState<'a> {
     catalog: &'a Catalog,
     records: &'a HashMap<String, PracticeRecord>,
     checks: &'a HashMap<String, LessonCheck>,
+    /// Sınavının kayıtlı bölümü olan dersler.
+    started_tests: &'a HashSet<String>,
     open: HashMap<&'a str, UnitOpen>,
 }
 
@@ -119,11 +121,13 @@ impl<'a> CourseState<'a> {
         catalog: &'a Catalog,
         records: &'a HashMap<String, PracticeRecord>,
         checks: &'a HashMap<String, LessonCheck>,
+        started_tests: &'a HashSet<String>,
     ) -> Self {
         let mut state = Self {
             catalog,
             records,
             checks,
+            started_tests,
             open: HashMap::new(),
         };
         state.open = catalog
@@ -186,8 +190,12 @@ impl<'a> CourseState<'a> {
         if clears.iter().all(|c| *c != GateClear::None) {
             return UnitOpen::OpenNotMeasured;
         }
-        let progress =
-            |l: &CourseLesson| self.record(&l.id).passed || self.checks.contains_key(&l.id);
+        // Yarım kalmış sınav, kapısı ne olursa olsun açık kalır.
+        let progress = |l: &CourseLesson| {
+            self.record(&l.id).passed
+                || self.checks.contains_key(&l.id)
+                || self.started_tests.contains(&l.id)
+        };
         if unit.lessons.iter().any(progress) || self.opened_by_former_gate(unit) {
             UnitOpen::OpenEarlierProgress
         } else {
@@ -195,13 +203,14 @@ impl<'a> CourseState<'a> {
         }
     }
 
-    /// Yarım kalmış sınav, güncelleme kapısını değiştirince kapanmaz.
+    /// 1.0.2'de geçilen alıştırmanın açtığı birim, güncelleme kapısını değiştirince kapanmaz.
+    /// Yalnız o geçişlerin ölçüt sürümü yoktur.
     fn opened_by_former_gate(&self, unit: &CourseUnit) -> bool {
         FORMER_GATES
             .iter()
             .filter(|(id, _)| *id == unit.id)
             .filter_map(|(_, gate)| self.checks.get(*gate))
-            .any(|check| check.criteria.is_none())
+            .any(|check| check.evidence == Evidence::DrillPass && check.criteria.is_none())
     }
 
     #[must_use]
@@ -235,7 +244,7 @@ impl<'a> CourseState<'a> {
         if lesson.availability == Availability::Tuner && check == Some(Evidence::TunerCheck) {
             return LessonStatus::Tuned;
         }
-        // Dart ölçülen derste önce `completed`e, ötekilerde önce `passed`e bakar.
+        // Dart ölçülen derste ve akortta önce `completed`e, ötekilerde önce `passed`e bakar.
         if record.completed && (record.passed || !lesson.self_reportable()) {
             return LessonStatus::Completed;
         }
@@ -300,6 +309,13 @@ impl<'a> CourseState<'a> {
         catalog
             .lessons()
             .filter(|l| self.is_open(&l.id) && !self.is_done(l))
+    }
+
+    /// Birimin bir sınavı yalnız kendi beyanıyla bitti: birim geçildi işareti almaz.
+    #[must_use]
+    pub fn has_held_self_report(&self, unit: &CourseUnit) -> bool {
+        let mut lessons = unit.lessons.iter();
+        lessons.any(|l| self.status(l) == LessonStatus::HeldSelfReported)
     }
 
     /// Biten ve bütün dersler.

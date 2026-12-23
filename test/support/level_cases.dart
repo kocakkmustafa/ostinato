@@ -103,6 +103,7 @@ Object? evaluateLevel(String kind, Json input) {
         c,
         recordsOf(input['records'] as Json),
         checksOf(input['checks'] as Json),
+        startedTests: {...(input['started'] as List).cast<String>()},
       );
       return {
         'units': _letters([for (final u in c.units) s.units[u.id]!]),
@@ -110,9 +111,17 @@ Object? evaluateLevel(String kind, Json input) {
         'unlock': _letters(c.lessons.map(s.readerUnlock)),
         'status': _letters(c.lessons.map(s.status)),
         'done': [for (final u in c.units) s.unitProgress(u).$1],
+        'heldSelf': [for (final u in c.units) s.hasHeldSelfReport(u)],
         'next': s.next?.id,
         'startNext': s.startNext?.id,
       };
+    case 'classify':
+      final lesson = V1Lesson.fromJson({
+        ..._content['base'] as Json,
+        ...input['lesson'] as Json,
+      });
+      final (availability, reason) = V1CourseCatalog.classify(lesson);
+      return [availability.name, reason.name];
     case 'check':
       final old = input['old'] as List?;
       final next = checkOf('x', input['next'] as List);
@@ -156,22 +165,64 @@ List<Json> buildLevelCases() {
       add('catalog', '$content $course', {
         'content': content,
         'course': course,
-        'drills': [
+        'drills': {
           for (final l in snapshot(content))
-            if (l.course == course)
-              if (l.practice.anyDrill case final d? when supportsDrill(d)) l.id,
-        ],
+            if (l.course == course && l.practice.anyDrill != null)
+              l.id: [
+                for (final d in [
+                  l.practice.drill,
+                  l.practice.alternative?.drill,
+                ])
+                  d != null && supportsDrill(d),
+              ],
+        },
       });
     }
   }
+  // What neither snapshot has: piano, voice, chords in part and MIDI.
+  for (final (id, codes, steps, line) in [
+    ('pno-s1-m01-01', ['M'], ['A6'], '4/4: C4:q D4:q E4:q F4:q'),
+    ('pno-s1-m01-02', ['M'], ['A6p'], null),
+    ('pno-s1-m01-03', ['M!'], ['A6'], null),
+    ('pno-s1-m01-04', ['MIDI'], ['A6'], null),
+    ('pno-s1-m01-05', ['M'], ['A3'], '4/4: q q q q'),
+    ('gtr-s1-m01-01', ['M~'], ['A4'], null),
+    ('gtr-s1-m01-02', ['M~'], ['A2'], null),
+    ('voc-s1-m01-01', ['M'], ['A5'], null),
+    ('voc-s1-m01-02', ['Ö'], ['A0'], null),
+    ('voc-s1-m01-03', ['K'], ['A7'], null),
+  ]) {
+    add('classify', '$id $codes $steps', {
+      'lesson': {
+        'id': id,
+        'practice': {
+          'measurement': codes,
+          'engineSteps': steps,
+          'task': {'en': 'x', 'tr': 'x'},
+          'sequence': ?line,
+          if (line != null) 'tempo': {'open': 60, 'target': 80},
+          'pass': {'levelDefault': true},
+        },
+        'fallback': V1Fallback.forMeasurement(codes).name,
+        'prerequisites': <String>[],
+      },
+    });
+  }
 
-  void state(String id, String course, Json records, Json checks) {
+  void state(
+    String id,
+    String course,
+    Json records,
+    Json checks, [
+    List<String> started = const [],
+  ]) {
     for (final content in [release, today]) {
       add('state', '$course $id ($content)', {
         'content': content,
         'course': course,
         'records': records,
         'checks': checks,
+        'started': started,
       });
     }
   }
@@ -235,6 +286,9 @@ List<Json> buildLevelCases() {
       });
     }
   }
+  // Half done tests, whatever their gates became.
+  state('tests half done', 'ear', {}, {}, ['ear-s1-test', 'ear-s2-test']);
+  state('checkpoint half done', 'ear', {}, {}, ['ear-s2-m08-06', 'gone']);
   // Two arms: they open together and neither waits for the other.
   const arms = {'gtr-s4-m15-11': passed, 'gtr-s4-m17-10': passed};
   state('arms: one of two gates', 'gtr', {'gtr-s4-m15-11': passed}, {});

@@ -18,11 +18,11 @@ mod level;
 #[path = "../../src/practice/mod.rs"]
 mod practice;
 
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 use std::path::Path;
 
-use lesson::v1::V1Lesson;
-use level::catalog::{Catalog, CourseLesson, CourseUnit};
+use lesson::v1::{Drill, V1Lesson};
+use level::catalog::{classify, Catalog, CourseLesson, CourseUnit};
 use level::state::{
     CourseState, Evidence, GateClear, LessonCheck, LessonStatus, PracticeRecord, ReaderUnlock,
     UnitOpen,
@@ -38,14 +38,33 @@ fn fixture(name: &str) -> Value {
 }
 
 fn lessons(doc: &Value, name: &str) -> Vec<V1Lesson> {
-    let of = |own: &Value| {
-        let mut whole = doc["base"].clone();
-        let own = own.as_object().unwrap().clone();
-        whole.as_object_mut().unwrap().extend(own);
-        V1Lesson::decode(&serde_json::to_vec(&whole).unwrap()).unwrap()
-    };
     let list = doc["content"][name].as_array().unwrap();
-    list.iter().map(of).collect()
+    list.iter().map(|own| lesson_of(doc, own)).collect()
+}
+
+fn lesson_of(doc: &Value, own: &Value) -> V1Lesson {
+    let mut whole = doc["base"].clone();
+    let own = own.as_object().unwrap().clone();
+    whole.as_object_mut().unwrap().extend(own);
+    V1Lesson::decode(&serde_json::to_vec(&whole).unwrap()).unwrap()
+}
+
+/// Dart'ın üretebildiği alıştırmalar; `[dersin kendisi, söylemenin yerine geçen]`.
+fn supported<'a>(lessons: &'a [V1Lesson], rows: &Value) -> Vec<&'a Drill> {
+    let mut all = Vec::new();
+    for l in lessons {
+        let practice = &l.practice;
+        let alternative = practice.alternative.as_ref().map(|a| &a.drill);
+        for (i, drill) in [practice.drill.as_ref(), alternative]
+            .into_iter()
+            .enumerate()
+        {
+            if rows[&l.id][i] == json!(true) {
+                all.extend(drill);
+            }
+        }
+    }
+    all
 }
 
 /// Dart enum sırası: `a` ilk değer.
@@ -110,7 +129,9 @@ fn by_lesson<T>(rows: &Value, read: impl Fn(&Value) -> T) -> HashMap<String, T> 
 fn state_json(catalog: &Catalog, input: &Value) -> Value {
     let records = by_lesson(&input["records"], record);
     let checks = by_lesson(&input["checks"], check);
-    let s = CourseState::new(catalog, &records, &checks);
+    let started = input["started"].as_array().unwrap().iter();
+    let started: HashSet<String> = started.map(|id| id.as_str().unwrap().into()).collect();
+    let s = CourseState::new(catalog, &records, &checks, &started);
     let units = [
         UnitOpen::Locked,
         UnitOpen::Open,
@@ -149,6 +170,7 @@ fn state_json(catalog: &Catalog, input: &Value) -> Value {
         "unlock": letters(&unlock, catalog.lessons().map(|l| s.reader_unlock(l))),
         "status": letters(&status, catalog.lessons().map(|l| s.status(l))),
         "done": done.collect::<Vec<_>>(),
+        "heldSelf": catalog.units.iter().map(|u| s.has_held_self_report(u)).collect::<Vec<_>>(),
         "next": s.next().map(|l| &l.id),
         "startNext": s.start_next().map(|l| &l.id),
     })
@@ -188,14 +210,19 @@ fn every_shared_case_matches_dart() {
         let got = match kind {
             "catalog" => {
                 let key = (text("content"), text("course"));
-                let drills = input["drills"].as_array().unwrap();
-                let supports = |l: &V1Lesson| drills.contains(&json!(l.id));
-                let catalog = Catalog::new(&lessons(&content, &key.0), &key.1, supports).unwrap();
+                let list = lessons(&content, &key.0);
+                let drills = supported(&list, &input["drills"]);
+                let supports = |d: &Drill| drills.contains(&d);
+                let catalog = Catalog::new(&list, &key.1, supports).unwrap();
                 let got = catalog_json(&catalog);
                 catalogs.insert(key, catalog);
                 got
             }
             "state" => state_json(&catalogs[&(text("content"), text("course"))], input),
+            "classify" => {
+                let (availability, reason) = classify(&lesson_of(&content, &input["lesson"]));
+                json!([name(availability), name(reason)])
+            }
             "check" => {
                 let next = check(&input["next"]);
                 let old = Some(&input["old"]).filter(|v| !v.is_null()).map(check);
@@ -209,7 +236,10 @@ fn every_shared_case_matches_dart() {
         *counts.entry(kind).or_default() += 1;
     }
     assert_eq!((counts["catalog"], counts["check"]), (4, 20));
-    assert!(counts["state"] > 100 && counts["parts"] >= 8, "{counts:?}");
+    assert!(
+        counts["state"] > 100 && counts["parts"] >= 8 && counts["classify"] >= 8,
+        "{counts:?}"
+    );
 }
 
 #[test]

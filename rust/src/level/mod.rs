@@ -1,6 +1,7 @@
 //! Seviye motoru (OST-068 R6, O2-142): katalog, açılma durumu ve bölüm bölüm geçilen sınav.
 //!
-//! Dart `v1_course_catalog.dart` ile `test_flow_store.dart`'ın saf kurallarının portu. Saf mantık:
+//! Dart `v1_course_catalog.dart`, `v1_practice_catalog.dart`, `practice_progress_store.dart` ve
+//! `test_flow_store.dart`'ın saf kurallarının portu. Saf mantık:
 //! dosya, ağ, saat yok; Dart'a AÇILMAZ, ürün koduna bağlanmaz.
 //!
 //! * [`catalog`]: dersler → birimler, her birimin kapısı ve bir dersin bu sürümde nasıl çalıştığı;

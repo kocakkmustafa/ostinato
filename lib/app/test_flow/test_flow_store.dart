@@ -127,6 +127,19 @@ final class TestFlowStore with V1ProgressFileState implements TestFlowProgress {
   /// Every lesson's section results (O2-087: the progress copy).
   Future<Map<String, Map<int, TestSectionResult>>> loadAll() => _run(_loadAll);
 
+  /// Lessons with a stored part, for the unlock state (`V1CourseState`). A file
+  /// that cannot be read opens nothing; the test itself tells about it.
+  Future<Set<String>> startedTests() async {
+    try {
+      return {
+        for (final MapEntry(key: id, value: parts) in (await loadAll()).entries)
+          if (parts.isNotEmpty) id,
+      };
+    } on Object {
+      return const {};
+    }
+  }
+
   @override
   Future<Map<int, TestSectionResult>> load(String lessonId) =>
       _run((file) async => (await _loadAll(file))[lessonId] ?? {});

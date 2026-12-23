@@ -5,10 +5,14 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ostinato/app/curriculum/v1_lesson.dart';
+import 'package:ostinato/app/practice/loop/practice_outcome.dart';
 import 'package:ostinato/app/practice/loop/practice_progress_store.dart';
+import 'package:ostinato/app/practice/loop/practice_score.dart';
 import 'package:ostinato/app/practice/loop/v1_course_catalog.dart';
+import 'package:ostinato/app/practice/loop/v1_practice_list_screen.dart';
 import 'package:ostinato/app/test_flow/test_flow_screen.dart';
 import 'package:ostinato/app/test_flow/test_flow_store.dart';
 
@@ -105,21 +109,19 @@ void main() {
     for (final course in _courses) {
       final old = snapshotCatalog(release, course), next = now[course]!;
 
-      test(
-        '$course: at any point of the course nothing done or open is lost',
-        () {
-          for (var i = 0; i <= old.lessons.length; i++) {
-            final before = _learner(old, old.lessons.take(i));
-            final after = _moved(before, next);
-            final at = i == 0 ? 'start' : old.lessons[i - 1].id;
-            expect(_open(after), containsAll(_open(before)), reason: at);
-            for (final l in old.lessons.take(i)) {
-              final (was, isNow) = (before.status(l), next.lesson(l.id)!);
-              expect(after.status(isNow), was, reason: '$at: ${l.id}');
-            }
+      test('$course: with best results, at any point of the course, nothing '
+          'done or open is lost', () {
+        for (var i = 0; i <= old.lessons.length; i++) {
+          final before = _learner(old, old.lessons.take(i));
+          final after = _moved(before, next);
+          final at = i == 0 ? 'start' : old.lessons[i - 1].id;
+          expect(_open(after), containsAll(_open(before)), reason: at);
+          for (final l in old.lessons.take(i)) {
+            final (was, isNow) = (before.status(l), next.lesson(l.id)!);
+            expect(after.status(isNow), was, reason: '$at: ${l.id}');
           }
-        },
-      );
+        }
+      });
 
       test('$course: only the gates passed, the same', () {
         final gates = [for (final u in old.units) u.gate];
@@ -177,20 +179,60 @@ void main() {
 
     test('ear level 1 test: open for who opened it in 1.0.2, not for a drill '
         'passed today', () {
-      V1UnitOpen open(String gate, int? criteria) => V1CourseState(
+      V1UnitOpen open(
+        String gate,
+        int? criteria, [
+        String evidence = 'drill_pass',
+      ]) => V1CourseState(
         now['ear']!,
         const {},
         checksOf({
-          gate: ['drill_pass', 0, criteria],
+          gate: [evidence, 0, criteria],
         }),
       ).units[_test]!;
       expect(open('ear-s1-m04-05', null), V1UnitOpen.openEarlierProgress);
       expect(open('ear-s1-m04-05', 1), V1UnitOpen.locked);
+      expect(open('ear-s1-m04-05', null, 'self_report'), V1UnitOpen.locked);
       expect(open('ear-s1-m04-08', 1), V1UnitOpen.openNotMeasured);
     });
 
+    test('a half done test stays open, whatever opened it in 1.0.2 and '
+        'whatever is passed since', () {
+      final ear = now['ear']!;
+      final flows = [
+        for (final l in snapshotCatalog(release, 'ear').lessons)
+          if (l.hasTestFlow) l.id,
+      ];
+      expect(flows, ['ear-s1-test', 'ear-s2-m08-06', 'ear-s2-test']);
+      for (final id in flows) {
+        final unit = ear.unitOf(id);
+        // Its present and former gates: nothing, ticked, or the drill passed
+        // today over a tick.
+        final gates = [
+          ...unit.requiredGateIds,
+          ?V1CourseCatalog.formerGates[unit.id],
+        ];
+        for (final gate in <List<Object?>?>[
+          null,
+          ['self_report', 0, null],
+          ['drill_pass', 0, 1],
+        ]) {
+          final checks = checksOf({
+            if (gate != null)
+              for (final g in gates) g: gate,
+          });
+          final s = V1CourseState(ear, const {}, checks, startedTests: {id});
+          expect(s.isOpen(id), isTrue, reason: '$id $gate');
+          expect(s.isDone(ear.lesson(id)!), isFalse);
+        }
+        expect(V1CourseState(ear, const {}, const {}).isOpen(id), isFalse);
+      }
+    });
+
     // Founder's decision, O2-092-R1: ticking a checkpoint that this app can
-    // check opens nothing. 1.0.2 opened these four units that way.
+    // check opens nothing. 1.0.2 opened four units that way. The fifth, the
+    // test of level 1, was opened by a tick on what is no longer its gate. A
+    // test already begun stays open (above).
     test(
       'units that 1.0.2 opened by a tick on a checkpoint: an exact list',
       () {
@@ -213,6 +255,7 @@ void main() {
         }
         expect(closed, [
           'ear-s1-m03',
+          'ear-s1-test',
           'ear-s2-m05',
           'ear-s2-m07',
           'ear-s2-test',
@@ -364,6 +407,60 @@ void main() {
       }
     });
 
+    testWidgets('the course shows a half done test open though its gate was '
+        'only ticked, and closed without a part', (t) async {
+      final messenger = t.binding.defaultBinaryMessenger;
+      const channel = MethodChannel('plugins.flutter.io/path_provider');
+      messenger.setMockMethodCallHandler(channel, (_) async => dir.path);
+      addTearDown(() => messenger.setMockMethodCallHandler(channel, null));
+      t.view.physicalSize = const Size(900, 12000);
+      t.view.devicePixelRatio = 1;
+      addTearDown(t.view.reset);
+      Future<IconData?> shown() async {
+        await t.pumpWidget(const SizedBox());
+        await t.pumpWidget(
+          practiceHost(
+            V1PracticeListScreen(
+              course: 'ear',
+              catalog: Future.value(now['ear']!),
+              paidFeaturesAvailable: false,
+            ),
+          ),
+        );
+        final unit = find.byKey(
+          const PageStorageKey<String>('v1-course-unit-ear-s2-test'),
+        );
+        await pumpUntilTrue(t, () => unit.evaluate().isNotEmpty, 'the course');
+        final icon = find.descendant(of: unit, matching: find.byType(Icon));
+        return t.widget<Icon>(icon.first).icon;
+      }
+
+      file(V1LessonCheckStore.fileName).writeAsStringSync(
+        jsonEncode({
+          'schemaVersion': 1,
+          'records': [
+            {
+              'lessonId': 'ear-s2-m08-06',
+              'evidence': 'self_report',
+              'at': at(0),
+            },
+          ],
+        }),
+      );
+      expect(await shown(), Icons.lock_outline);
+      file(TestFlowStore.fileName).writeAsStringSync(
+        jsonEncode({
+          'schemaVersion': 1,
+          'lessons': {
+            'ear-s2-test': [
+              {'index': 1, 'passed': true, 'at': at(1)},
+            ],
+          },
+        }),
+      );
+      expect(await shown(), Icons.menu_book_outlined);
+    });
+
     testWidgets('a part added at the end: only that one is asked', (t) async {
       write(passedParts: required);
       final json = _raw(_test);
@@ -439,6 +536,23 @@ void main() {
       expect(all['ear-s1-m04-05']!.criteria, isNull);
       final record = (await runs().load())['ear-s1-m02-01']!;
       expect((record.runs, record.passed, record.completed), (4, true, false));
+      // The first new run turns the file into today's format: 4 and 1.
+      await runs().recordRun(
+        'ear-s1-m02-01',
+        PracticeRunSummary.of(
+          score: PracticeScore.parse('4/4: q q q q'),
+          outcomes: const [],
+          bpm: 60,
+          openBpm: 60,
+          targetBpm: 60,
+          timingCalibrated: false,
+          completed: false,
+          loopUsed: false,
+          waitUsed: false,
+        ),
+      );
+      final again = (await runs().load())['ear-s1-m02-01']!;
+      expect((again.runs, again.passedAt), (5, DateTime.parse(at(0))));
     });
   });
 }

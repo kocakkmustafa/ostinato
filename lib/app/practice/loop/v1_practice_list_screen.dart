@@ -33,6 +33,7 @@ import 'practice_progress_store.dart';
 import 'v1_course_catalog.dart';
 import '../../drill/drill_copy.dart';
 import '../../test_flow/test_flow_copy.dart';
+import '../../test_flow/test_flow_store.dart';
 import 'v1_course_copy.dart';
 import 'v1_lesson_reader_screen.dart';
 import 'v1_paywall_copy.dart';
@@ -121,6 +122,7 @@ class V1PracticeListScreen extends StatefulWidget {
 typedef _Progress = (
   Map<String, V1PracticeRecord> records,
   Map<String, V1LessonCheck> checks,
+  Set<String> startedTests,
 );
 
 typedef _WeakCard = (List<EarWeakPoint> points, Set<String> due, UiCopy? file);
@@ -223,7 +225,8 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
     // OST-131: both futures are observed together; a failure of the second
     // one while the first is still pending must not become an unhandled
     // error. The first failure surfaces with its own type and stack.
-    final _Progress loaded;
+    final (Map<String, V1PracticeRecord>, Map<String, V1LessonCheck>) loaded;
+    final started = _startedTests(id); // Never fails.
     try {
       loaded = await (progress.load(), checks.load()).wait;
     } on ParallelWaitError<Object?, Object?> catch (e) {
@@ -235,13 +238,24 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
     // notice (queued first) and the "damaged" text is never used for it.
     // O2-087-T2: asked of this account's own stores. Left or signed out
     // meanwhile: the event waits for the next read of its own account.
-    if (!mounted || id != _accountId) return loaded;
+    final all = (loaded.$1, loaded.$2, await started);
+    if (!mounted || id != _accountId) return all;
     final files = [progress, checks].whereType<V1ProgressFileState>().toList();
     if (files.any((f) => f.fileIsNewer)) _announceNewerSchema();
     // One notice for the two of them, so both are asked (no short cut).
     final setAside = [for (final f in files) f.takeSetAside()];
     if (setAside.contains(true)) _announceQuarantine();
-    return loaded;
+    return all;
+  }
+
+  /// O2-142: a test in the middle stays open.
+  Future<Set<String>> _startedTests(String? accountId) async {
+    try {
+      if (!(await _catalog).hasTestFlows) return const {};
+    } on Object {
+      return const {}; // The course shows the error and a retry.
+    }
+    return TestFlowStore(accountUserId: accountId).startedTests();
   }
 
   /// OST-270: says progress is not saved in this version (long enough to read).
@@ -314,8 +328,8 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
   Future<V1CourseState?> _courseState() async {
     try {
       final catalog = await _catalog;
-      final (records, checks) = await _state!;
-      return V1CourseState(catalog, records, checks);
+      final (records, checks, started) = await _state!;
+      return V1CourseState(catalog, records, checks, startedTests: started);
     } on Object {
       return null; // The course shows the error and a retry.
     }
@@ -362,8 +376,12 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
     if (lesson.availability == V1LessonAvailability.measured) {
       openNext = await _openPractice(lesson.lesson, next != null);
     } else {
-      final (_, checks) = await _state!.catchError(
-        (Object _) => (<String, V1PracticeRecord>{}, <String, V1LessonCheck>{}),
+      final (_, checks, _) = await _state!.catchError(
+        (Object _) => (
+          <String, V1PracticeRecord>{},
+          <String, V1LessonCheck>{},
+          <String>{},
+        ),
       );
       final courseState = await _courseState();
       if (!mounted) return;
@@ -449,6 +467,7 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
                         );
                         setState(() {
                           _catalog = next;
+                          _state = _loadState();
                           _weak = _loadWeak();
                         });
                       },
@@ -470,13 +489,19 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
                     !snap.hasData) {
                   return const Center(child: OstinatoBusy());
                 }
-                final (records, checks) =
+                final (records, checks, started) =
                     snap.data ??
                     (
                       const <String, V1PracticeRecord>{},
                       const <String, V1LessonCheck>{},
+                      const <String>{},
                     );
-                final state = V1CourseState(catalog, records, checks);
+                final state = V1CourseState(
+                  catalog,
+                  records,
+                  checks,
+                  startedTests: started,
+                );
                 final next = state.startNext;
                 final nextUnit = next?.unitId;
                 if (nextUnit != null) _expanded.add(nextUnit);

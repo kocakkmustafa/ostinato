@@ -2,7 +2,7 @@
 
 use std::collections::{BTreeMap, HashMap};
 
-use crate::lesson::v1::V1Lesson;
+use crate::lesson::v1::{Drill, Practice, V1Lesson};
 use crate::practice::{is_js_ws, PracticeScore};
 
 /// Dersin bu sürümde nasıl çalıştığı (Dart `V1LessonAvailability`).
@@ -34,7 +34,6 @@ pub enum Pending {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct CourseLesson {
     pub id: String,
-    pub unit: String,
     pub availability: Availability,
     pub reason: Pending,
     /// Bölüm bölüm ölçülen sınav.
@@ -96,15 +95,15 @@ pub struct Catalog {
 }
 
 impl Catalog {
-    /// `supports_drill`: dersin alıştırmasını bu sürüm üretebiliyor mu (Dart `supportsDrill`). Bunu
-    /// üretici bilir; seviye motoru kendi listesini tutmaz.
+    /// `supports_drill`: alıştırmayı bu sürüm üretebiliyor mu (Dart `supportsDrill`). Bunu üretici
+    /// bilir; seviye motoru kendi listesini tutmaz.
     ///
     /// # Errors
     /// Birimi okunamayan ilk ders kimliği.
     pub fn new(
         lessons: &[V1Lesson],
         course: &str,
-        supports_drill: impl Fn(&V1Lesson) -> bool,
+        supports_drill: impl Fn(&Drill) -> bool,
     ) -> Result<Self, String> {
         let mut sorted: Vec<&V1Lesson> = lessons.iter().filter(|l| l.course == course).collect();
         sorted.sort_by(|a, b| a.id.cmp(&b.id));
@@ -114,7 +113,7 @@ impl Catalog {
         let mut at: HashMap<&str, usize> = HashMap::new();
         for lesson in sorted {
             let id = unit_id_of(&lesson.id);
-            let entry = course_lesson(lesson, id, &supports_drill);
+            let entry = course_lesson(lesson, &supports_drill);
             if let Some(unit) = at.get(id).and_then(|i| units.get_mut(*i)) {
                 unit.lessons.push(entry);
                 continue;
@@ -206,8 +205,8 @@ fn digits(text: &str, len: usize) -> Option<i64> {
         .flatten()
 }
 
-/// Ders biçimi sözleşmesi §9: bir önceki birimin kapısı; S4 kolları M15 ile M17'yi ister (biri
-/// ötekini beklemez); kol sınavı kendi kolunu.
+/// Ders biçimi sözleşmesi §9: ilk dersin saydığı kapılar, yoksa bir önceki birimin kapısı; S4
+/// kolları M15 ile M17'yi ister (biri ötekini beklemez); kol sınavı kendi kolunu.
 fn required_gates(
     unit: &CourseUnit,
     first: &[String],
@@ -238,26 +237,25 @@ fn required_gates(
     }
 }
 
-fn course_lesson(
-    lesson: &V1Lesson,
-    unit: &str,
-    supports_drill: &impl Fn(&V1Lesson) -> bool,
-) -> CourseLesson {
+fn course_lesson(lesson: &V1Lesson, supports_drill: &impl Fn(&Drill) -> bool) -> CourseLesson {
     let (availability, reason) = classify(lesson);
     let practice = &lesson.practice;
     CourseLesson {
         id: lesson.id.clone(),
-        unit: unit.to_owned(),
         availability,
         reason,
         has_test_flow: !practice.sections.is_empty(),
-        drill_ready: (practice.drill.is_some() || practice.alternative.is_some())
-            && matches!(
-                availability,
-                Availability::DrillSoon | Availability::SelfCheck | Availability::Held
-            )
-            && supports_drill(lesson),
+        drill_ready: matches!(
+            availability,
+            Availability::DrillSoon | Availability::SelfCheck | Availability::Held
+        ) && any_drill(practice).is_some_and(supports_drill),
     }
+}
+
+/// Dersin kendi alıştırması, yoksa söylemenin yerine geçeni (Dart `anyDrill`).
+fn any_drill(practice: &Practice) -> Option<&Drill> {
+    let own = practice.drill.as_ref();
+    own.or(practice.alternative.as_ref().map(|a| &a.drill))
 }
 
 /// Dersin bu sürümde nasıl çalıştığı ve nedeni.
@@ -315,7 +313,8 @@ pub fn is_practicable(lesson: &V1Lesson) -> bool {
     let practice = &lesson.practice;
     let steps = &practice.engine_steps;
     let guitar = lesson.course == "gtr";
-    // Üretilen alkış satırı her tohumda yalnız ritimdir.
+    // Üretilen alkış satırı yalnız ritimdir. Doldurulamayan blokta Dart kataloğu hata verir; onu
+    // içerik denetimi (`lesson::check` ritim kuralı) daha önce geri çevirir.
     let (pitches, rhythm) = match (&practice.sequence, &practice.clap) {
         (Some(line), _) => match PracticeScore::parse(line, guitar) {
             Ok(score) => (score.has_pitches(), score.is_rhythm_only()),

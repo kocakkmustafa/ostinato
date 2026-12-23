@@ -299,6 +299,9 @@ final class V1CourseCatalog {
     'ear-s1-test': 'ear-s1-m04-05',
   };
 
+  /// Whether a lesson here is passed part by part.
+  late final bool hasTestFlows = lessons.any((l) => l.hasTestFlow);
+
   static RegExp get technique => V1PracticeCatalog.technique;
 
   static (V1LessonAvailability, V1PendingReason) classify(V1Lesson l) {
@@ -446,7 +449,12 @@ enum V1LessonStatus {
 /// Unlock state over the full course (contract §6.4, §9). Inside an open
 /// unit every lesson is open (suggested order, no lock).
 final class V1CourseState {
-  V1CourseState(this.catalog, this.records, this.checks) {
+  V1CourseState(
+    this.catalog,
+    this.records,
+    this.checks, {
+    this.startedTests = const {},
+  }) {
     for (final u in catalog.units) {
       units[u.id] = _open(u);
     }
@@ -455,6 +463,9 @@ final class V1CourseState {
   final V1CourseCatalog catalog;
   final Map<String, V1PracticeRecord> records;
   final Map<String, V1LessonCheck> checks;
+
+  /// Lessons whose test has a stored part (`TestFlowStore.startedTests`).
+  final Set<String> startedTests;
   final Map<String, V1UnitOpen> units = {};
 
   V1GateClear gateClear(V1CourseLesson l) {
@@ -511,20 +522,24 @@ final class V1CourseState {
       return V1UnitOpen.openNotMeasured;
     }
     final progress = u.lessons.any(
-      (l) => (records[l.id]?.passed ?? false) || checks.containsKey(l.id),
+      (l) =>
+          (records[l.id]?.passed ?? false) ||
+          checks.containsKey(l.id) ||
+          // O2-142: a test in the middle stays open whatever its gate became.
+          startedTests.contains(l.id),
     );
     return progress || _openedByFormerGate(u)
         ? V1UnitOpen.openEarlierProgress
         : V1UnitOpen.locked;
   }
 
-  /// O2-142: a test in the middle stays open when an update moves its gate.
-  /// A check without a criteria version is older than the versions (1.0.2) or a
-  /// self-report, which today's gate accepts too. A drill passed today carries
-  /// a version and opens nothing here.
+  /// O2-142: a unit opened by a drill passed in 1.0.2 stays open when an update
+  /// moves its gate. Only those passes have no criteria version: one of today,
+  /// or a tick, opens nothing here.
   bool _openedByFormerGate(V1CourseUnit u) {
     final former = checks[V1CourseCatalog.formerGates[u.id]];
-    return former != null && former.criteria == null;
+    return former?.evidence == V1CheckEvidence.drillPass &&
+        former?.criteria == null;
   }
 
   bool isOpen(String lessonId) =>
