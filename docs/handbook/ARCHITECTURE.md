@@ -91,7 +91,7 @@ The boundary test forbids packages from importing the app or each other and from
 
 ### 2.4 Parental consent e-mail (flag closed)
 
-1. `ostinatoParentalConsentEnabled = false` (`ostinato_release_policy.dart`), read only by the account start. While false no consent request or status call is made.
+1. `ostinatoParentalConsentEnabled = false` (`ostinato_release_policy.dart`), read only by the account start. While false the under-13 device path makes no consent request or status call. The account path (13 to the country's consent age) has no flag: Core's account page can send a parent e-mail (`docs/store/PRIVACY-DECLARATIONS-2.0.md`, table 1 row 5).
 2. When opened: the app keeps only a random wait token in one file (`parental_consent/consent_token_store.dart:5-12`); the page and controller are in `parental_consent/`, opened from `motion_account_bootstrap.dart:194-207`.
 3. Core client calls `motion-parental-consent` (`core:packages/motion_account/lib/src/motion_account_client.dart:775-776`, `:870-871`, `:911-912`).
 4. The function mails one approval link to the parent over SMTP configured by `MOTION_SMTP_*` settings; without a complete configuration it fails closed with `mail_unavailable` (`core:supabase/functions/motion-parental-consent/index.ts:30-33`, `:116`). Key names only are listed here; the SMTP values are not in any repo.

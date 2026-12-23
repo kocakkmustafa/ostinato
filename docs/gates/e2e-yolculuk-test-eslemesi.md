@@ -78,10 +78,10 @@ Durum anahtarı: VAR (başsız test doğrular) · VAR (Core) (formu/işlevi Osti
 | 9 eşitleme | 9.1 Ders ilerlemesi yerelde kalıcı yazılır (koşu kaydı, oturum günlüğü; yarım yazma sonrası toparlama) | VAR | test/practice_result_test.dart:192 — records runs; a pass is measured evidence and sticks; test/session_store_interrupted_append_test.dart:25 — successful save after interrupted ASCII append survives reopen; :39 — successful save after newline-less restored valid record survives reopen; :51 — ordinary empty and newline-terminated journals still round-trip | Gerçek dosya sistemi, geçici klasör. |
 | 9 eşitleme | 9.2 Sürümde eşitleme kapalı; karşılama kartı eşitleme sözü vermez, tek metin iki durumda da doğrudur | VAR | test/onboarding_test.dart — v1 course, three marks and camera-only-in-its-lesson copy in $language; test/o2_091_temporary_switches_test.dart — both are closed, and only the account start reads them | Eski Dart motoru 2026-12-22'de kaldırıldı (O2-091); yeni eşitleme (O2-088) kodda var, bayrak kapalıyken kurulmaz. |
 | 9 eşitleme | 9.3 İki cihazın kaydı birleşir (değişme, birleşme, tekrar; geçiş geri alınmaz, koşular cihaz başına toplanır) | VAR | rust/src/sync/merge.rs:431 — yakinsama_degisme_ve_birlesme; :444 — yakinsama_tum_permutasyonlar_ayni_sonuc; rust/parity/tests/sync_fields.rs:608 — merge_laws_and_provenance; :754 — device_histories_keep_every_success_and_count_every_run_once | Yalnız birleşme kuralı; uygulamada `lib/app/sync/` çağırır, bayrak kapalı. Eski testler O2-091 ile kalktı. |
-| 9 eşitleme | 9.4 Çevrimdışı: yerel ilerleme ve kirli anahtarlar korunur, çevrimiçi olunca yeniden dener; kayıp onay sonrası tekrar itme zararsız | EKSİK | — | Yalnız tekrar birleştirmenin zararsızlığı sınanıyor (rust/src/sync/merge.rs:466 — tekrar_gonderim_idempotent). Çevrimdışı kuyruk ve yeniden deneme eski Dart motoruyla kalktı (O2-091; ürüne hiç bağlı değildi); yenisi ve testi O2-088. |
+| 9 eşitleme | 9.4 Çevrimdışı: yerel ilerleme ve kirli anahtarlar korunur, çevrimiçi olunca yeniden dener; kayıp onay sonrası tekrar itme zararsız | VAR | test/o2_088_progress_sync_test.dart — offline work waits, longer each time, and survives a restart; request $cut never arrives; the answer to request $cut is lost | Taklit sunucu. Ayrı bir kuyruk yoktur: gönderilecek olan, telefon ile sunucunun son cevabı karşılaştırılarak bulunur (O2-088). Bayrak kapalı. |
 | 9 eşitleme | 9.5 Hesap yalıtımı: başka hesabın ilerlemesi karışmaz | VAR | rust/src/sync/merge.rs:510 — hesaplar_karismaz | Yalnız birleşme kuralı. Geçersiz hesap ve cihaz kimliğinin reddi burada sınanmıyor: köprü (O2-086) ve yazma noktası (O2-088). |
-| 9 eşitleme | 9.6 Gerçek sunucuya itme/çekme (hesaba bağlı ilerleme tablosu, imleçle çekme) | ARKA UÇ | — | Uygulamada sunucu bağlantısı yok (O2-088); sunucu tarafının varlığını doğrulamadım. Bayrak da kapalı. |
-| 9 eşitleme | 9.7 Eşitleme açılınca kullanıcıya ekranda durum/hata gösterilir (eşitlendi, çevrimdışı) | EKSİK | — | `test/` içinde eşitleme durumu gösteren widget testi yok; özellik uygulamaya bağlı değil. |
+| 9 eşitleme | 9.6 Gerçek sunucuya itme/çekme (hesaba bağlı ilerleme tablosu, imleçle çekme) | ARKA UÇ | — | Bağlantı kodda var (O2-088), bayrak kapalıyken kurulmaz; canlı sunucuyla denenmedi. |
+| 9 eşitleme | 9.7 Eşitleme açılınca kullanıcıya ekranda durum/hata gösterilir (eşitlendi, çevrimdışı) | VAR | test/o2_089_progress_sync_card_test.dart — open, then the state follows, then close; no card while the release switch is off | Ayarlar kartı, taklit sunucu. Bayrak kapalı; telefonda görülmedi. |
 
 ## Sayım
 
@@ -89,11 +89,11 @@ Adım sayısı: 73 (2026-12-03'te 64; bu turda 9 yeni adım: 3.8, 4.8, 4.9, 4.10
 
 | Durum | Adım |
 |---|---|
-| VAR | 54 |
+| VAR | 56 |
 | VAR (Core) | 5 |
 | CİHAZ | 5 |
 | ARKA UÇ | 7 |
-| EKSİK | 2 |
+| EKSİK | 0 |
 | Toplam | 73 |
 
 Yolculuk başına (VAR / VAR (Core) / CİHAZ / ARKA UÇ / EKSİK):
@@ -108,18 +108,15 @@ Yolculuk başına (VAR / VAR (Core) / CİHAZ / ARKA UÇ / EKSİK):
 | 6 geri yükleme | 5 | 0 | 1 | 1 | 0 |
 | 7 hesap silme | 8 | 0 | 0 | 1 | 0 |
 | 8 veli izni | 6 | 3 | 0 | 1 | 0 |
-| 9 eşitleme | 4 | 0 | 0 | 1 | 2 |
+| 9 eşitleme | 6 | 0 | 0 | 1 | 0 |
 
-EKSİK sayısı yolculuk başına: eşitleme 2, diğer sekizi 0. VAR (Core): kayıt 1, giriş 1, veli izni 3.
+EKSİK sayısı bütün yolculuklarda 0 (9.4 ve 9.7, 2026-12-23: testleri O2-088 ve O2-089 ile geldi). VAR (Core): kayıt 1, giriş 1, veli izni 3.
 
 Veli izni (yolculuk 8) bu dosyada 2026-12-03'ten beri vardı; bu turda yeniden okundu ve Core tarafı (kayıt sayfası, istemci, sunucu işlevi sözleşme testi: 8.8-8.10) eklendi. Ayrı bir onuncu yolculuk açılmadı, çünkü aynı akış iki kez sayılırdı.
 
 ## En yüksek değerli EKSİK adımlar
 
-1. 9.7 Eşitleme durumu ekranı: sürümde kapalı, bu yüzden düşük aciliyet; eşitleme açılmadan önce yazılmalı.
-2. 9.4 Çevrimdışı kuyruk ve yeniden deneme: O2-088 ile yazılır.
-
-Yalnız 2 EKSİK var; "en çok 5" sınırına ulaşılmadı. Kayıt/giriş formu adımları (1.3, 2.2) Core testleriyle VAR (Core); açık kalan tek parça formların erişilebilirliği (1.3 notu). Daha büyük risk EKSİK değil, aşağıdaki ARKA UÇ ve CİHAZ boşlukları:
+EKSİK adım yok. Kayıt/giriş formu adımları (1.3, 2.2) Core testleriyle VAR (Core); açık kalan tek parça formların erişilebilirliği (1.3 notu). Daha büyük risk EKSİK değil, aşağıdaki ARKA UÇ ve CİHAZ boşlukları:
 
 - ARKA UÇ (7): 1.4 gerçek kayıt/e-posta/derin bağlantı, 2.7 gerçek giriş, 5.6 gerçek makbuz doğrulama, 6.6 gerçek geri yükleme eşleşmesi, 7.7 gerçek hesap silme, 8.4 gerçek veli onayı (gerçek e-posta), 9.6 gerçek eşitleme. Yerel Supabase ile bir "sunucu duman" koşusu bunların çoğunu kapatır.
 - CİHAZ (5): 3.7 üretim açılışı ve paket, 4.4 gerçek mikrofon, 4.10 gerçek kamera, 5.5 sandbox satın alma, 6.4 gerçek geri yükleme.
