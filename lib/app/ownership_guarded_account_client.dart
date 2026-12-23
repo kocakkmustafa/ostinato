@@ -4,7 +4,7 @@ import 'package:supabase_flutter/supabase_flutter.dart' show AuthResponse;
 import 'account_ownership_epoch.dart';
 
 /// No other age is taken on this device: under 13 was the answer here before.
-final class AgeSignUpClosed implements Exception {
+final class AgeSignUpClosed implements MotionAgeAnswerRefused {
   const AgeSignUpClosed();
 }
 

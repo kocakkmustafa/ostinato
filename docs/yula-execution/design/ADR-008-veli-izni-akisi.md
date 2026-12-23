@@ -111,13 +111,15 @@ Sıra (bayrak KAPALI): (1) Core bileti: 13 altı + veli izni bandı, bekleme jet
 
 ### 7b. Açılışta yaş sorusu ve çocuğun dönüşü (O2-057, 2026-12-23; iki bayrak da KAPALI)
 
-- **Soru:** `ostinatoAgeQuestionAtOpening` açıkken, yaşını hiç beyan etmemiş açık hesaba her açılışta bir kez sorulur; "Şimdi değil" ile kapanır, sonraki açılışta yeniden gelir. Ders ya da satın alma üstüne açılmaz, ilk sayfa öne gelince sorulur. Çevrimdışı ya da belirsizse sorulmaz. Metinler 14 dilde Core'dadır.
-- **Cevaba kadar sınır:** ortak profil kaydı, satın alma ve çökme raporu izni kapalıdır. Çalışma, ilerleme ve ödenmiş hak sürer; hesap silinmez.
-- **"13 altı" notu:** veli yolu açıkken cevap ayrı bir dosyada kalır: `ostinato.under_thirteen.v1.json`, yalnız şema sürümü ve cevabın günü (doğum ayı, hesap ya da e-posta yok; engel işaretçisi değişmez). Onaylı hesap açılınca da silinmez; hesap silinince günü silinir, yalnız gerçek kalır (H-28). Not varken sıradan kayıt kapalıdır, veli sayfası açılır.
-- **Büyüyen çocuk:** cevap günü 13'ten küçük, bugün 13 ya da daha büyük olan doğum ayıyla sıradan kayıt açılır (ülkenin kendi izin kuralıyla). Cevabın verildiği ay içinde hiçbir doğum ayı bunu sağlamaz. Gün bilinmiyorsa (hesap silindikten sonra) bu yol kapalıdır; bilinen sınır.
+- **Soru:** `ostinatoAgeQuestionAtOpening` açıkken, yaşını hiç beyan etmemiş açık hesaba her açılışta bir kez sorulur; "Şimdi değil" ile kapanır, sonraki açılışta yeniden gelir. Yalnız kitaplıkta ya da sahne ana ekranında, o sayfa önde ve boşken sorulur: tanıtım, ders, çalışan alıştırma, açık pencere ya da süren satın alma üstüne açılmaz; onlar kapanınca gelir. Yaş arada başka yerde beyan edildiyse sorulmaz. Çevrimdışı ya da belirsizse sorulmaz. Metinler 14 dilde Core'dadır.
+- **Cevaba kadar sınır:** ortak profil kaydı, satın alma ve çökme raporu izni kapalıdır. Yaş okunamazsa (çevrimdışı) planlar görünür; satın alma kuralını sunucu uygular (`MOTION_PURCHASE_AGE_RULE`). Çalışma, ilerleme ve ödenmiş hak sürer; hesap silinmez.
+- **"13 altı" notu:** veli yolu açıkken cevap ayrı bir dosyada kalır: `ostinato.under_thirteen.v1.json`, yalnız şema sürümü ve cevabın ayı (`answeredIn`, `YYYY-MM`; doğum ayı, hesap ya da e-posta yok; engel işaretçisi değişmez). Onaylı hesap açılınca da hesap silinince de kalır (H-28 kaydı değil, cihaz korumasıdır). Yazılamazsa veli sayfasıyla birlikte yeniden denenir. Not varken sıradan kayıt kapalıdır, veli sayfası açılır; bu cihazdan çökme raporu gitmez.
+- **Büyüyen çocuk:** cevap günü 13'ten küçük, bugün 13 ya da daha büyük olan doğum ayıyla sıradan kayıt açılır (ülkenin kendi izin kuralıyla). Cevabın verildiği ay içinde hiçbir doğum ayı bunu sağlamaz. Sonraki aylarda, o ay henüz 13 olmamış ama bugün 13 olan bir ay yazan küçük çocuk geçebilir: her beyan gibi bu da beyana dayanır; kabul edilen sınır.
+- **Bozuk not:** ay okunamıyorsa en sıkı okuma geçerlidir; 13 ve üstü bir ay ne sıradan kayda ne veli yoluna uyar. Çıkış yolu destek adresi ya da başka cihazdır; metin bunu söyler.
+- **Aynı cihazda başka biri:** not cihaza aittir, kişiye değil. Yetişkine de aynı metin çıkar: başka cihazda yanıtla ya da destek adresine yaz.
 - **Açık hesapta "13 altı" cevabı:** ikinci hesaba götürmez. Hesap sınırlı kalır; veli yolu açıkken cihaz kalıcı engellenmez.
 - **Ekran listesi:** `ParentalConsentPage` bayrak kapalı olduğu için `tools/gen_screen_candidates.py` dışlamasında kalır; veli yolunu açan değişiklik dışlamayı kaldırır.
-- **Geri dönüş:** bayrağı kapat. Not dosyasını eski sürümler okumaz.
+- **Geri dönüş:** bayrağı kapat. Veli yolu kapanınca "13 altı" notu olan cihazda sıradan kayıt AÇILMAZ: hesap sayfası bugünkü engeli gösterir, arkadaki istemci de başka yaşı reddeder. Not yoksa kayıt eskisi gibidir. Notu okumayan eski bir uygulama sürümüne dönmek bu korumayı kaldırır; bu yüzden geri dönüş bayrakla yapılır, eski sürümle değil.
 
 ## 8. Riskler
 
