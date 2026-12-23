@@ -1,0 +1,132 @@
+import 'dart:math' as math;
+
+import '../practice/loop/practice_score.dart';
+import 'voice_rules.dart';
+
+/// One reading of the pitch curve. [at] is in seconds from the first beat;
+/// [midi] is null where nothing clear was heard.
+typedef VoicePoint = ({double at, double? midi});
+
+enum VoiceNoteResult {
+  /// The person did not sing this note: another phrase, or left out.
+  notSung,
+
+  /// Too little clear sound: no judgement, and never a "wrong" note.
+  notHeard,
+  matched,
+  different,
+}
+
+final class VoiceNote {
+  const VoiceNote(this.result, [this.cents]);
+  final VoiceNoteResult result;
+
+  /// Median distance in cents, octaves folded: + is above the note.
+  final double? cents;
+}
+
+/// Level defaults of the lesson contract, section 6.2 (A5).
+const List<int> _cents = [50, 40, 35, 30];
+const List<double> _share = [.75, .80, .80, .85];
+
+final class VoiceResult {
+  const VoiceResult(this.notes, {required this.level});
+  final List<VoiceNote> notes;
+  final int level;
+
+  int _count(VoiceNoteResult r) => notes.where((n) => n.result == r).length;
+  int get matched => _count(VoiceNoteResult.matched);
+  int get different => _count(VoiceNoteResult.different);
+  int get notHeard => _count(VoiceNoteResult.notHeard);
+  int get judged => matched + different;
+  int get sung => judged + notHeard;
+
+  /// Enough was heard to say anything: at least half of the sung notes.
+  bool get enough => judged > 0 && judged * 2 >= sung;
+
+  /// Only the sung notes count (question 14).
+  bool get passed => enough && matched >= judged * _share[level - 1] - 1e-9;
+}
+
+/// Compares the curve with the line, octaves folded ("sing in your own
+/// octave"). A breath never costs a note, and a note counts as complete after
+/// [kVoiceLongestNote] seconds. The person may start a little late: one shift
+/// for the whole line, up to [maxLate] seconds, is found first.
+VoiceResult judgeVoice({
+  required PracticeScore score,
+  required List<int> notes,
+  required Set<int> sung,
+  required List<VoicePoint> curve,
+  required int bpm,
+  required int level,
+  double maxLate = .45,
+}) {
+  assert(level >= 1 && level <= 4);
+  VoiceResult at(double late) => VoiceResult([
+    for (final (i, e) in score.events.indexed)
+      sung.contains(i)
+          ? _judge(e, notes[i], curve, bpm, late, _cents[level - 1])
+          : const VoiceNote(VoiceNoteResult.notSung),
+  ], level: level);
+  var best = at(0);
+  for (var late = .05; late <= maxLate + 1e-9; late += .05) {
+    final next = at(late);
+    if (next.matched > best.matched) best = next;
+  }
+  return best;
+}
+
+VoiceNote _judge(
+  PracticeEvent e,
+  int note,
+  List<VoicePoint> curve,
+  int bpm,
+  double late,
+  int tolerance,
+) {
+  final beat = 60 / bpm;
+  final length = math.min(e.durationBeats * beat, kVoiceLongestNote);
+  final start = e.startBeat * beat + late;
+  // The slide into the note and its end say little about the note.
+  final from = start + math.min(length * .25, .2);
+  final to = start + length * .9;
+  final heard = <double>[];
+  var all = 0;
+  for (final p in curve) {
+    if (p.at < from || p.at >= to) continue;
+    all++;
+    final midi = p.midi;
+    if (midi != null) heard.add(foldedCents(midi, note));
+  }
+  if (heard.length < 2 || heard.length * 3 < all) {
+    return const VoiceNote(VoiceNoteResult.notHeard);
+  }
+  heard.sort();
+  final cents = heard[heard.length ~/ 2];
+  return VoiceNote(
+    cents.abs() <= tolerance
+        ? VoiceNoteResult.matched
+        : VoiceNoteResult.different,
+    cents,
+  );
+}
+
+/// Distance to the nearest octave of [note], -600 to 600 cents.
+double foldedCents(double midi, int note) {
+  final d = (midi - note) * 100;
+  return d - 1200 * (d / 1200).round();
+}
+
+/// Question 16. A jump of the curve inside one slide: a hint, never a fault.
+/// Four half steps between two neighbouring readings; an octave step of the
+/// reading itself (a known slip of pitch finders) is not one.
+int voiceCracks(List<VoicePoint> curve) {
+  var cracks = 0;
+  for (var i = 1; i < curve.length; i++) {
+    final a = curve[i - 1].midi, b = curve[i].midi;
+    if (a == null || b == null) continue;
+    final jump = (b - a).abs();
+    if (jump >= 4 && (jump - 12).abs() > .5) cracks++;
+  }
+  return cracks;
+}
