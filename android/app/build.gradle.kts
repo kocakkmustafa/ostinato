@@ -169,6 +169,28 @@ if (cameraLessonsOpen) {
     logger.lifecycle("O2-063: camera lessons flag ON, CAMERA permission declared")
 }
 
+// O2-162: the Bluetooth permissions follow `ostinatoMidiBluetoothAvailable` in
+// the same way. While it is false nothing is merged. The file is added, not put
+// in the place of a build type's manifest, so it also fits beside the overlay
+// above. If the line cannot be read the build stops.
+androidComponents {
+    val policy = rootProject.file("../lib/app/ostinato_release_policy.dart")
+    val flags = Regex("(?m)^const bool ostinatoMidiBluetoothAvailable = (true|false);")
+        .findAll(policy.readText()).toList()
+    if (flags.size != 1) {
+        throw GradleException(
+            "O2-162: expected one ostinatoMidiBluetoothAvailable line in $policy, " +
+                "found ${flags.size}"
+        )
+    }
+    if (flags.single().groupValues[1] == "true") {
+        onVariants { variant ->
+            variant.sources.manifests.addStaticManifestFile("src/bluetoothMidi/AndroidManifest.xml")
+        }
+        logger.lifecycle("O2-162: Bluetooth keyboard flag ON, its permissions declared")
+    }
+}
+
 kotlin {
     compilerOptions {
         jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17

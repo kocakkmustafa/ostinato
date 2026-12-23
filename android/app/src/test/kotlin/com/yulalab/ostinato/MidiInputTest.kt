@@ -40,7 +40,8 @@ class MidiInputTest {
     override fun success(event: Any?) {
       val e = event as Map<*, *>
       val bytes = (e["bytes"] as? ByteArray)?.joinToString(" ") { "%02x".format(it) }
-      log += listOfNotNull(e["type"], e["id"], bytes, (e["timeUs"] as Long?)?.let { "@$it" }).joinToString(" ")
+      val radio = "bluetooth".takeIf { e["bluetooth"] == true }
+      log += listOfNotNull(e["type"], e["id"], radio, bytes, (e["timeUs"] as Long?)?.let { "@$it" }).joinToString(" ")
     }
     override fun error(code: String, message: String?, details: Any?) { log += "error $code" }
     override fun endOfStream() = fail("the stream must stay open")
@@ -224,6 +225,125 @@ class MidiInputTest {
     input.setVisible(false)
     runLater()
     assertEquals(3, system.opens)
+  }
+
+  private class FakeLink : BluetoothLink {
+    val asked = mutableListOf<String>()
+    override fun paired() = setOf("AA")
+    override fun open(address: String, opened: (AutoCloseable?) -> Unit) { asked += address }
+    var connected = true
+    override fun isConnected(address: String) = connected
+  }
+
+  private val radioKeys = MidiDeviceEntry(9, "Radio", listOf(0), bluetoothAddress = "AA")
+
+  @Test fun bluetoothIsReadOnlyWhenDartAsksForIt() {
+    system.connected = listOf(keys, radioKeys)
+    val link = FakeLink()
+    val input = MidiInput(system, { _, _ -> }, { nowNs }, BluetoothKeyboards(link) { _, _ -> })
+    input.setVisible(true)
+    input.onListen(null, sink)
+    input.onListen(mapOf("bluetooth" to false), sink)
+    assertEquals(listOf("ready", "connected 7:0", "ready", "connected 7:0"), sink.log)
+    assertEquals(emptyList<String>(), link.asked)
+    input.onListen(mapOf("bluetooth" to true), sink)
+    assertEquals(listOf("ready", "connected 7:0", "connected 9:0 bluetooth"), sink.log.drop(4))
+    assertEquals(listOf("AA"), link.asked)
+  }
+
+  @Test fun aListedBluetoothKeyboardIsReportedOnlyOnceItIsConnected() {
+    val waits = mutableListOf<() -> Unit>()
+    val link = FakeLink().apply { connected = false }
+    val input = MidiInput(system, { _, work -> waits += work }, { nowNs }, BluetoothKeyboards(link) { _, _ -> })
+    fun pass() = waits.toList().also { waits.clear() }.forEach { it() }
+    input.setVisible(true)
+    input.onListen(mapOf("bluetooth" to true), sink)
+    system.added!!(radioKeys)
+    pass()
+    system.removed!!(9)
+    pass()
+    assertEquals(listOf("ready"), sink.log)
+    assertEquals(0, waits.size)
+    assertEquals(0, system.opens)
+    system.added!!(radioKeys)
+    link.connected = true
+    pass()
+    assertEquals(listOf("ready", "connected 9:0 bluetooth"), sink.log)
+    assertEquals(1, system.opens)
+  }
+
+  @Test fun aLostBluetoothKeyboardIsReportedAndAskedForAgainWhileVisible() {
+    val waits = mutableListOf<Pair<Long, () -> Unit>>()
+    val link = FakeLink()
+    val input = MidiInput(system, { _, _ -> }, { nowNs }, BluetoothKeyboards(link) { ms, work -> waits += ms to work })
+    input.setVisible(true)
+    input.onListen(mapOf("bluetooth" to true), sink)
+    system.added!!(radioKeys)
+    system.removed!!(9)
+    assertEquals(listOf("ready", "connected 9:0 bluetooth", "lost 9:0 @1000"), sink.log)
+    waits.single { it.first == BluetoothKeyboards.RETRY_MS }.second()
+    assertEquals(2, link.asked.size)
+    waits.clear()
+    system.added!!(radioKeys)
+    system.removed!!(9)
+    input.setVisible(false)
+    waits.single { it.first == BluetoothKeyboards.RETRY_MS }.second()
+    assertEquals(2, link.asked.size)
+    input.setVisible(true)
+    assertEquals(3, link.asked.size)
+  }
+
+  @Test fun aBrokenLinkEndsTheKeyboardAlsoWhenAndroidSaysNothing() {
+    val waits = mutableListOf<() -> Unit>()
+    val retries = mutableListOf<Pair<Long, () -> Unit>>()
+    val link = FakeLink()
+    val input = MidiInput(system, { _, w -> waits += w }, { nowNs }, BluetoothKeyboards(link) { ms, w -> retries += ms to w })
+    fun pass() = waits.toList().also { waits.clear() }.forEach { it() }
+    input.setVisible(true)
+    input.onListen(mapOf("bluetooth" to true), sink)
+    system.added!!(radioKeys)
+    pass()
+    assertEquals(listOf("ready", "connected 9:0 bluetooth"), sink.log)
+    link.connected = false
+    pass()
+    assertEquals("lost 9:0 @1000", sink.log.last())
+    retries.single { it.first == BluetoothKeyboards.RETRY_MS }.second()
+    assertEquals(2, link.asked.size)
+    // The late word about the old device leaves the new try alone.
+    retries.clear()
+    system.removed!!(9)
+    assertEquals(0, retries.size)
+    system.added!!(radioKeys)
+    link.connected = true
+    pass()
+    assertEquals(listOf("lost 9:0 @1000", "connected 9:0 bluetooth"), sink.log.drop(2))
+    // Listed and gone again before it connected: asked for again soon, not after the long limit.
+    link.connected = false
+    system.removed!!(9)
+    retries.single { it.first == BluetoothKeyboards.RETRY_MS }.second()
+    assertEquals(3, link.asked.size)
+    retries.clear()
+    system.added!!(radioKeys)
+    system.removed!!(9)
+    retries.single { it.first == BluetoothKeyboards.RETRY_MS }.second()
+    assertEquals(4, link.asked.size)
+    // The same listed device under a later attempt: when it goes, it is asked for again too.
+    retries.clear()
+    system.added!!(radioKeys)
+    link.connected = true
+    pass()
+    link.connected = false
+    pass()
+    retries.single { it.first == BluetoothKeyboards.RETRY_MS }.second()
+    link.connected = true
+    pass()
+    retries.clear()
+    system.removed!!(9)
+    retries.single { it.first == BluetoothKeyboards.RETRY_MS }.second()
+    assertEquals(6, link.asked.size)
+    input.setVisible(false)
+    pass()
+    assertEquals(0, waits.size)
   }
 
   @Test fun noMidiAndARefusingSystemAreErrorsNotCrashes() {
