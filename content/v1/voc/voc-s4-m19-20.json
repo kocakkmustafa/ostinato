@@ -49,8 +49,8 @@
       "A5"
     ],
     "task": {
-      "en": "Choose two contrasting pieces you passed in this module and set their order. Listen to the sample and sing the first piece; after the short pause, sing the second. Each counts at its own target tempo. Sing in your own octave.",
-      "tr": "Bu modülde geçtiğin birbirine karşıt iki parçayı seç ve sıralarını belirle. Örneği dinle ve ilk parçayı söyle; kısa aradan sonra ikincisini söyle. Her biri kendi hedef temposunda sayılır. Kendi oktavında söyle."
+      "en": "Choose two contrasting pieces you passed in this module and set their order. Listen to the sample and sing the first piece; after the short pause, sing the second. Each has its own target tempo. Sing in your own octave.",
+      "tr": "Bu modülde geçtiğin birbirine karşıt iki parçayı seç ve sıralarını belirle. Örneği dinle ve ilk parçayı söyle; kısa aradan sonra ikincisini söyle. Her birinin kendi hedef temposu var. Kendi oktavında söyle."
     },
     "pass": {
       "levelDefault": false,

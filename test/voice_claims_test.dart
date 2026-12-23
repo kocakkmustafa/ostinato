@@ -53,7 +53,7 @@ final _claim = RegExp(
   r'\b(the app|microphone|screen|cents?|pitch line|measure[sd]?|camera|'
   r'headphones?|accompaniment|drone|pain|burning|dizz\w*|breathless\w*|'
   r'hoarse\w*|tired|ill|doctor|throat|whisper\w*|scratchy|\d+ minutes|'
-  r'two weeks|hold your breath|warm up|warm-up|fatigue|strain\w*|water|'
+  r'two weeks|hold your breath|warm up|warm-up|fatigue|strain\w*|(?<!the )water|'
   r'voice change)\b',
   caseSensitive: false,
 );
@@ -108,19 +108,19 @@ const Map<String, (String, Map<String, String>)> _words = {
   'headphones': (
     'headphone|earphone',
     {
-      'tr': 'kulaklık',
-      'de': 'kopfhörer|ohrhörer',
-      'es-419': 'audífono|auricular',
-      'fr': 'casque|écouteur',
+      'tr': 'kulaklık|kulak içi',
+      'de': 'kopfhörer|ohrhörer|headset|in-ears',
+      'es-419': r'audífono|auricular|\bcascos',
+      'fr': 'casque|écouteur|oreillette',
       'it': 'cuffi|auricolar',
-      'pt-BR': r'\bfones?\b',
+      'pt-BR': r'\bfones?\b|auscultador|headset',
       'pl': 'słuchaw',
-      'id': 'headphone|earphone',
-      'hi': 'हेडफ|ईयरफ',
+      'id': 'headphone|earphone|earbud|penyuara',
+      'hi': 'हेडफ|हैडफ|ईयरफ',
       'ar': 'سماعات|سماعة',
-      'ja': 'ヘッドホン|ヘッドフォン|イヤホン',
-      'ko': '헤드폰|이어폰',
-      'zh-Hans': '耳机',
+      'ja': 'ヘッドホン|ヘッドフォン|イヤホン|ヘッドセット',
+      'ko': '헤드폰|이어폰|헤드셋',
+      'zh-Hans': '耳机|耳麦|耳塞',
     },
   ),
   'accompaniment': (
@@ -142,8 +142,7 @@ const Map<String, (String, Map<String, String>)> _words = {
     },
   ),
   'vibrato': (
-    // Chinese has one word for vibrato and for the trill of voc-s4-m17-10.
-    'vibrato|^trill preparation|^a trill is',
+    'vibrato',
     {
       'tr': 'vibrato',
       'de': 'vibrato',
@@ -176,6 +175,43 @@ const Map<String, (String, Map<String, String>)> _words = {
       'ja': 'dB|デシベル',
       'ko': 'dB|데시벨',
       'zh-Hans': 'dB|分贝',
+    },
+  ),
+  'an effect on health': (
+    r'\b(heals?|cures?|prevents?|protects?|strengthens?|health\w*|'
+        r'treat(s|ed|ing|ment)?|medical|remedy)\b',
+    {
+      'tr': r'iyileştir|tedavi|sağlık|sesi(ni)? (koru|güçlendir)',
+      'de': r'\bheil(t|en|ung)|gesund|schütz|vorbeug|\bstärk(t|en)\b',
+      'es-419': r'\bcura|sanar|salud|proteg|previen|fortalec',
+      'fr': r'guéri|santé|protèg|protég|prévien|renforce[rz]? (ta|la|votre) voix',
+      'it': r'guari|\bcura\b|salute|protegg|previen|rafforz',
+      'pt-BR': r'\bcura|saúde|proteg|previn|previne|fortalec',
+      'pl': r'leczy|zdrow|chroni|zapobieg|wzmacni',
+      'id': r'menyembuh|kesehatan|melindungi|mencegah|memperkuat',
+      'hi': 'स्वास्थ्य|इलाज|मज़बूत करत|रक्षा',
+      'ar': 'يشفي|يعالج|صحة|يحمي|يقوي|يقوّي',
+      'ja': '治る|治す|治療|健康|予防|守ります|(声|喉|のど)を鍛え',
+      'ko': '치료|건강|예방|보호|강화',
+      'zh-Hans': '治疗|治愈|健康|预防|(保护|增强)(你的)?(声带|嗓|声音|喉)',
+    },
+  ),
+  'checked by a person': (
+    'doctor|cure|treatment|remedy|medical|expert|specialist|proven|clinical|scientific|approved|certified',
+    {
+      'tr': r'doktor|hekim|\buzman|kanıtlan|klinik|bilimsel|onaylı',
+      'de': r'arzt\b|ärzt|expert|fachleute|klinisch|wissenschaft|bewiesen',
+      'es-419': 'médic|expert|especialista|clínic|científic|comprobad',
+      'fr': 'médecin|expert|spécialiste|clinique|scientifi|prouvé',
+      'it': 'medico|espert|specialista|clinic|scientific|dimostrat',
+      'pt-BR': 'médic|especialista|clínic|científic|comprovad',
+      'pl': 'lekarz|ekspert|specjalist|kliniczn|naukow|udowodni',
+      'id': r'dokter|\bahli|pakar|klinis|ilmiah|terbukti',
+      'hi': 'डॉक्टर|चिकित्स|विशेषज्ञ|वैज्ञानिक|प्रमाणित',
+      'ar': 'طبيب|خبير|خبراء|سريري|علمي',
+      'ja': '医師|医者|専門家|臨床|科学的|証明',
+      'ko': '의사|전문가|임상|과학적|입증',
+      'zh-Hans': '医生|专家|临床|科学|证明',
     },
   ),
 };
@@ -242,7 +278,11 @@ void main() {
         }
         for (final MapEntry(key: kind, value: (en, words)) in _words.entries) {
           if (RegExp(words[tag]!, caseSensitive: false).hasMatch(own) &&
-              !RegExp(en, caseSensitive: false).hasMatch(t.en)) {
+              !RegExp(en, caseSensitive: false).hasMatch(t.en) &&
+              // One Chinese word for vibrato and for the trill of this lesson.
+              !(tag == 'zh-Hans' &&
+                  kind == 'vibrato' &&
+                  t.where.startsWith('voc-s4-m17-10 '))) {
             found.add('$tag $kind: ${t.where}: $own');
           }
         }
@@ -283,6 +323,25 @@ void main() {
         for (final s in t.en.split(_cut))
           if (_claim.hasMatch(s)) s,
     };
+    final rows = File('docs/v1-curriculum/VOICE-CLAIMS.md').readAsLinesSync();
+    final kinds = {
+      for (final line in rows)
+        if (RegExp(r'^\| ([HTMO]\d) \| .+ \| .*(\[S\d+\]|own|lib/|same files|'
+                r'lesson `|Open)').firstMatch(line)
+            case final m? when !line.contains(RegExp(r'\| s\d-')))
+          m[1]!,
+    };
+    for (final line in rows.where((l) => l.contains(RegExp(r'\| s\d-')))) {
+      final kind = line.substring(2, 4);
+      expect(kinds, contains(kind), reason: line);
+      // "Open" is no way out for anything but the second sound.
+      if (kind == 'O1') {
+        expect(
+          line,
+          matches(RegExp('drone|accompaniment|other voice|part|chord')),
+        );
+      }
+    }
     expect(said.difference(written), isEmpty);
     expect(written.difference(said), isEmpty);
   });

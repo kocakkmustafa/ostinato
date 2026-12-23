@@ -38,8 +38,8 @@
     "measurement": ["M"],
     "engineSteps": ["A3", "A5"],
     "task": {
-      "en": "Speak the words once in rhythm. Then listen to the sample and sing the eight bars at ♩=70. Start at ♩=55 if you like; the lesson counts at ♩=70. Sing in your own octave.",
-      "tr": "Sözleri bir kez ritimle konuş. Sonra örneği dinle ve sekiz ölçüyü ♩=70'te söyle. İstersen ♩=55'te başla; ders ♩=70'te sayılır. Kendi oktavında söyle."
+      "en": "Speak the words once in rhythm. Then listen to the sample and sing the eight bars at ♩=70. Start at ♩=55 if you like; the goal is ♩=70. Sing in your own octave.",
+      "tr": "Sözleri bir kez ritimle konuş. Sonra örneği dinle ve sekiz ölçüyü ♩=70'te söyle. İstersen ♩=55'te başla; hedef ♩=70. Kendi oktavında söyle."
     },
     "sequence": "3-3-4-5 | 5-4-3:h | 2-2-3-4 | 3-2-1:h | 3-3-4-5 | 6-5-4:h | 3-4-5-3 | 2:q 1:h.",
     "tempo": { "open": 70, "target": 70 },

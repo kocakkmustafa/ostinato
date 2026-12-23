@@ -49,8 +49,8 @@
       "A5"
     ],
     "task": {
-      "en": "The app shows the 16-bar melody in degrees. Listen to the sample, then sing the melody on 'la' at ♩=72. Start at ♩=50 if you like; the lesson counts at ♩=72. Sing in your own octave.",
-      "tr": "Uygulama 16 ölçülük ezgiyi derecelerle gösterir. Örneği dinle, sonra ezgiyi 'la' ile ♩=72'de söyle. İstersen ♩=50'de başla; ders ♩=72'de sayılır. Kendi oktavında söyle."
+      "en": "The app shows the 16-bar melody in degrees. Listen to the sample, then sing the melody on 'la' at ♩=72. Start at ♩=50 if you like; the goal is ♩=72. Sing in your own octave.",
+      "tr": "Uygulama 16 ölçülük ezgiyi derecelerle gösterir. Örneği dinle, sonra ezgiyi 'la' ile ♩=72'de söyle. İstersen ♩=50'de başla; hedef ♩=72. Kendi oktavında söyle."
     },
     "tempo": {
       "open": 72,

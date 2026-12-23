@@ -38,8 +38,8 @@
     "measurement": ["M!"],
     "engineSteps": ["A5"],
     "task": {
-      "en": "Listen to the sample, then sing the eight bars at ♩=60 with the vowels as written. Breathe after bars 2, 4 and 6. Practise slower first if you like; the checkpoint counts at ♩=60. Sing in your own octave.",
-      "tr": "Örneği dinle, sonra sekiz ölçüyü ♩=60'ta ünlüleri yazıldığı gibi söyle. 2., 4. ve 6. ölçülerden sonra nefes al. İstersen önce yavaş çalış; geçiş ♩=60'ta sayılır. Kendi oktavında söyle."
+      "en": "Listen to the sample, then sing the eight bars at ♩=60 with the vowels as written. Breathe after bars 2, 4 and 6. Practise slower first if you like; the goal is ♩=60. Sing in your own octave.",
+      "tr": "Örneği dinle, sonra sekiz ölçüyü ♩=60'ta ünlüleri yazıldığı gibi söyle. 2., 4. ve 6. ölçülerden sonra nefes al. İstersen önce yavaş çalış; hedef ♩=60. Kendi oktavında söyle."
     },
     "sequence": "1:h 3:h | 5:w | 4:h 3:h | 2:w | 3:h 4:h | 5:h 6:h | 5:h 3:h | 1:w",
     "tempo": { "open": 60, "target": 60 },

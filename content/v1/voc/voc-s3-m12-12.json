@@ -49,8 +49,8 @@
       "A5"
     ],
     "task": {
-      "en": "Listen to the sample, then sing the three parts on “la” at ♩=76 without stopping. Practise at a slower tempo first if you need to; the checkpoint passes at ♩=76.",
-      "tr": "Örneği dinle, sonra üç bölümü durmadan “la” ile ♩=76'da söyle. Gerekirse önce daha yavaş tempoda çalış; geçiş ♩=76'da geçilir."
+      "en": "Listen to the sample, then sing the three parts on “la” at ♩=76 without stopping. Practise at a slower tempo first if you need to; the goal is ♩=76.",
+      "tr": "Örneği dinle, sonra üç bölümü durmadan “la” ile ♩=76'da söyle. Gerekirse önce daha yavaş tempoda çalış; hedef ♩=76."
     },
     "sequence": "1-2-b3-4 | 5-b6-b7-8 | b7-b6-5-4 | b3-2-1:h | wr | 1-b3-5-b3 | 1:h hr | wr | 5:q 4:q b3:q 2:q | 1:q 2:e b3:e 4:h | 5:q b6:q 5:q 4:q | b3:h. qr | 1:q b3:q 5:q b7:q | b6:q. 5:e 4:h | b3:q 2:e 1:e b7,:q 2:q | 1:w",
     "tempo": {

@@ -487,8 +487,9 @@ void main() {
     // after its reviews: 28 - 26 lesson texts and two screen texts = 12018.
     // The top tempo named in seven lessons splits one shared text: + 1 = 12019.
     // O2-156: voice texts reworded or merged, seven unused vibrato texts
-    // removed: 5 pairs fewer in all, 12019 - 5 = 12014.
-    expect(appMessageIds, hasLength(12014));
+    // removed: 5 pairs fewer in all, 12019 - 5 = 12014;
+    // after its reviews 6 more (shared texts that split): 12020.
+    expect(appMessageIds, hasLength(12020));
     final ids = appMessageIds.values.toSet();
     for (final locale in ostinatoSupportedLocales) {
       final tag = canonicalLanguageTag(locale);

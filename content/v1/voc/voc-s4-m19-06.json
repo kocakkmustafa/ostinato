@@ -49,8 +49,8 @@
       "A5"
     ],
     "task": {
-      "en": "The app shows the first verse in degrees: 17 bars in 3/4, counted in quarter notes. Listen to the sample, then sing it once on 'la', then once with the words, at ♩=66. Start at ♩=45 if you like; the lesson counts at ♩=66. Sing in your own octave.",
-      "tr": "Uygulama ilk kıtayı derecelerle gösterir: 3/4'lük 17 ölçü, dörtlükle sayılır. Örneği dinle, sonra onu bir kez 'la' ile, sonra bir kez sözlerle ♩=66'da söyle. İstersen ♩=45'te başla; ders ♩=66'da sayılır. Kendi oktavında söyle."
+      "en": "The app shows the first verse in degrees: 17 bars in 3/4, counted in quarter notes. Listen to the sample, then sing it once on 'la', then once with the words, at ♩=66. Start at ♩=45 if you like; the goal is ♩=66. Sing in your own octave.",
+      "tr": "Uygulama ilk kıtayı derecelerle gösterir: 3/4'lük 17 ölçü, dörtlükle sayılır. Örneği dinle, sonra onu bir kez 'la' ile, sonra bir kez sözlerle ♩=66'da söyle. İstersen ♩=45'te başla; hedef ♩=66. Kendi oktavında söyle."
     },
     "tempo": {
       "open": 66,

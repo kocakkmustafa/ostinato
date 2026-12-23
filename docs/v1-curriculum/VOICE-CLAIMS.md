@@ -6,6 +6,15 @@ Written 2026-12-23 by an AI session (Claude, O2-156). No singer, teacher, speech
 
 [S1] to [S30] are the sources of the safety note of O2-152, all opened and read on 2026-12-23; of [S2], [S10] and [S17] only the abstract. They are listed at the end.
 
+## Said in the lessons, not in the app yet
+
+The course is closed until O2-158 builds these or changes the text:
+
+- drones, chords and second voices (kind O1), and the click;
+- the staff in module s3-m13, degree numbers, words and marks for soft and strong on the note line;
+- the parts of the level tests and of `voc-s4-m19-20` and `-21`: today they run as a free task, nothing is judged and no part is "kept";
+- hearing an unseen line after the try (`voc-s3-m13-10`), and its fourths, fifths and eighth notes; the names M2, M3, P4 and P5 in `voc-s2-m06-08`.
+
 ## Kinds
 
 | Kind | What it says | Where it comes from |
@@ -13,9 +22,9 @@ Written 2026-12-23 by an AI session (Claude, O2-156). No singer, teacher, speech
 | H1 | A voice change longer than two weeks, or one that comes back: see a doctor | [S3] [S4] [S5]; [S2] gives four weeks, we take the shorter time |
 | H2 | No singing with a hoarse or tired voice or when ill | [S1] [S7] |
 | H3 | Do not whisper, do not clear the throat hard | [S5] [S6] [S16]; [S17] found that whispering is easier for some patients, so this is the careful side |
-| H4 | 30 minutes of rest, 15 minutes between blocks, at most 10 minutes of singing | [S13] [S14] give 5 to 30 minutes of rest; the exact numbers are **our own cautious choice** |
+| H4 | 30 minutes of rest, 15 minutes between blocks, at most 10 minutes of singing | [S13] [S14] give 5 to 30 minutes of rest; the exact numbers, also "at most 15 minutes a day", are **our own cautious choice** |
 | H5 | Dizzy or breathless: stop for today | [S27] [S28] [S29]; "for today" is **our own cautious choice** (the sources let people go on after a rest) |
-| H6 | Pain, burning, a scratchy throat, growing effort, a tired voice: stop for today | [S4] [S21] [S22]; "for today" is **our own cautious choice**. Signs of fatigue are named as signs, not as an illness |
+| H6 | Pain, burning, a scratchy throat, growing effort, a tired voice: stop for today | [S4] [S21] [S22]; no source names "burning": that word and "for today" are **our own cautious choice**. Signs of fatigue are named as signs, not as an illness |
 | H7 | Sip water when the mouth is dry | [S16] |
 | H8 | Start with an easy warm-up in the middle of the range | [S6] [S8] [S9] [S20]. No text says that a warm-up prevents harm |
 | H9 | A tight throat or a push: stop, or leave the note out | [S19] [S20] [S21]; how it is split into pause and stop is **our own cautious choice** |
@@ -60,7 +69,7 @@ Not shown to anybody, and so not in the table: `pass.text`, `commonErrors`, `ada
 |---|---|---|
 | H7 | A dry mouth only needs a sip of water first. | s1-m01-01 |
 | H2 | If your voice is hoarse or tired, or you are ill, skip singing today. | s1-m01-01 |
-| H5 | Stop singing at once, and for today, if you feel pain, burning, dizziness or breathlessness, if your throat feels scratchy, or if the effort keeps growing. | s1-m01-01 |
+| H6 | Stop singing at once, and for today, if you feel pain, burning, dizziness or breathlessness, if your throat feels scratchy, or if the effort keeps growing. | s1-m01-01 |
 | H3 | Never force a high or low note, hold your breath, shout or whisper to finish a task. | s1-m01-01 |
 | H4 | If a note only comes when you push, pause and rest your voice for 30 minutes. | s1-m01-01 |
 | H1 | If a voice change lasts longer than two weeks or keeps coming back, see a doctor. | s1-m01-01 +2 |
@@ -123,7 +132,7 @@ Not shown to anybody, and so not in the table: `pass.text`, `commonErrors`, `ada
 | M1 | Same task, with the tightest target in this module: within 25 cents. | s1-m02-11 |
 | M1 | 25 cents is a quarter of a half step. | s1-m02-11 |
 | H9 | Never push or strain to reach one. | s1-m02-11 |
-| M1 | Matches 10 random notes from across their comfortable range within 35 cents. | s1-m02-12 |
+| M1 | Matches 10 random notes inside their comfortable range within 35 cents. | s1-m02-12 |
 | M3 | The app picks 1 from your comfortable range. | s1-m03-01 +5 |
 | M1 | The microphone now checks each step against the reference. | s1-m03-01 |
 | H9 | Your comfortable range runs from the lowest to the highest note you can sing easily, softly and without strain. | s1-m03-02 |
@@ -166,7 +175,7 @@ Not shown to anybody, and so not in the table: `pass.text`, `commonErrors`, `ada
 | O1 | The microphone stays off while the drone plays, so nothing is measured then. | s2-m06-04 +1 |
 | O1 | Six intervals over the drone: do-sol, sol-do, re-la, la-re, low sol to re, re to low sol. | s2-m06-04 |
 | O1 | Sol blended with the drone. | s2-m06-04 |
-| M3 | The app starts low in your range so the top note stays easy. | s2-m06-06 |
+| M3 | The app places the notes inside your comfortable range. | s2-m06-06 +4 |
 | M5 | The screen asks for one interval above it: M2, M3, P4 or P5. | s2-m06-08 |
 | M5 | Eight tasks: sing the starting note, then the interval shown on screen above it. | s2-m06-08 |
 | M1 | Sings ten mixed intervals up and down, at least eight within 40 cents. | s2-m06-13 |
@@ -191,23 +200,19 @@ Not shown to anybody, and so not in the table: `pass.text`, `commonErrors`, `ada
 | M1 | The microphone checks the pitch. | s2-m08-08 +1 |
 | T1 | My throat stayed relaxed while I sang softly. | s2-m08-08 +1 |
 | M3 | The app places the phrase in your comfortable range. | s2-m08-09 |
-| M4 | The app plays two bars; you sing the same two bars straight after, with no gap. | s2-m09-01 |
 | M1 | Only the timing is measured here, not the pitch. | s2-m09-01 |
-| M4 | Before the motifs, the app plays do once. | s2-m09-02 |
 | M1 | The app compares your notes octave-folded. | s2-m09-02 +1 |
-| M4 | The app plays do first as home. | s2-m09-03 |
-| M4 | The app plays two bars, then gives you two bars to answer. | s2-m09-04 |
 | M4 | In this lesson the app plays each melody in a key that fits your voice. | s2-m09-06 |
 | M5 | Part 1: listen to the full melody and answer 5 map questions on screen. | s2-m09-10 |
 | H8 | Your own warm-up and stop signals | s2-m09-11 |
 | H8 | Builds a five-minute warm-up order from earlier lessons, runs it once, and names their own stop signals. | s2-m09-11 |
 | H8 | A warm-up is an easy start, not a test. | s2-m09-11 |
-| H5 | Know your stop signals: pain, burning, hoarseness, a scratchy throat, breathlessness, dizziness or growing effort. | s2-m09-11 |
-| H8 | If a warm-up step feels effortful, stop for today; do not go on humming. | s2-m09-11 |
+| H6 | Know your stop signals: pain, burning, hoarseness, a scratchy throat, breathlessness, dizziness or growing effort. | s2-m09-11 |
+| H6 | If a warm-up step feels effortful, stop for today; do not go on humming. | s2-m09-11 |
 | H8 | Choose your warm-up steps and their order, about five minutes in total. | s2-m09-11 |
 | M5 | On the voice screen you sing its last part: 1-2-3-2-1 and 1-3-5-3-1. | s2-m09-11 |
 | H8 | My warm-up had a clear order and took about five minutes. | s2-m09-11 |
-| H5 | I can name my stop signals: pain, burning, hoarseness, a scratchy throat, breathlessness, dizziness, growing effort. | s2-m09-11 |
+| H6 | I can name my stop signals: pain, burning, hoarseness, a scratchy throat, breathlessness, dizziness, growing effort. | s2-m09-11 |
 | H8 | Plans a short weekly practice cycle with a warm-up, one focus, one run of a melody and a short note, and checks the plan against a checklist. | s2-m09-12 |
 | H8 | A session on your own has four parts: your warm-up, one focus from your melody map, one comfortable run of the whole melody, and a short note. | s2-m09-12 |
 | H8 | Plan this week: pick three days, and for each one choose your warm-up, one focus, the melody to run and a line for your note. | s2-m09-12 |
@@ -223,8 +228,7 @@ Not shown to anybody, and so not in the table: `pass.text`, `commonErrors`, `ada
 | M1 | Sings 1-2-3-2-1 on a light "ng" and keeps every note within 35 cents. | s3-m10-03 |
 | M1 | Glide gently from note to note but arrive on each one; the app checks each note's pitch. | s3-m10-03 |
 | M1 | Opens from 'mm' to 'ah' on each note of 5-4-3-2-1 without the pitch moving, every note within 35 cents. | s3-m10-04 |
-| O1 | Sings 1-3-5-3-1 in the upper part of the comfortable range on 'ee', 'ah' and 'oo', easing the vowel on sol, every note within 35 cents. | s3-m10-05 |
-| O1 | The app places do in the upper part of your comfortable range, so sol is high but still easy. | s3-m10-05 |
+| M1 | Sings 1-3-5-3-1 in the upper part of the comfortable range on 'ee', 'ah' and 'oo', easing the vowel on sol, every note within 35 cents. | s3-m10-05 |
 | M1 | Sings a four-bar original line with words in a language they speak, keeping that language's vowels clear and every note within 35 cents. | s3-m10-06 |
 | M1 | The app checks your notes. | s3-m10-06 |
 | M1 | Sings 1-2-3-2-1 once with a bright colour and once with a dark colour, compares both with the reference, and keeps every note within 35 cents. | s3-m10-08 |
@@ -237,7 +241,6 @@ Not shown to anybody, and so not in the table: `pass.text`, `commonErrors`, `ada
 | M1 | Sings an original eight-bar vocalise at ♩=60, changing vowels on held notes while every note stays within 35 cents. | s3-m10-12 |
 | M2 | The screen draws your pitch as a curve; a sudden large step shows as a jump. | s3-m11-02 |
 | M3 | The app places the pattern inside your comfortable range; your break may lie near sol or not. | s3-m11-05 |
-| O1 | The app places the top do in the easy upper part of your range. | s3-m11-06 +1 |
 | M1 | Sings the leap 1-5-1 four times as one connected line, even when sol lies in another register, with notes within 35 cents. | s3-m11-07 |
 | M1 | Sings three climbing notes softly, each clearly softer than a medium do and within 35 cents. | s3-m11-08 |
 | H3 | Soft still means a clear, steady tone, not a whisper. | s3-m11-08 +1 |
@@ -245,7 +248,7 @@ Not shown to anybody, and so not in the table: `pass.text`, `commonErrors`, `ada
 | M2 | The screen draws your pitch. | s3-m11-09 |
 | M8 | The app does not save this note. | s3-m11-09 |
 | H8 | Register warm-up | s3-m11-10 |
-| H8 | Completes a register warm-up: lip-trill sirens, octave slides on “oo” and five-note scales through the break. | s3-m11-10 |
+| H8 | Completes a register warm-up: lip-trill sirens, octave slides on “oo” and five-note scales. | s3-m11-10 |
 | H4 | Sing in blocks of at most 10 minutes, with at least 15 quiet minutes in between. | s3-m11-11 |
 | H7 | Each shows a practice-day situation; choose what to do: sip water and go on, take a quiet break, plan a shorter and lighter session, or end for today. | s3-m11-11 |
 | M3 | The app places it inside your comfortable range. | s3-m11-12 |
@@ -254,7 +257,6 @@ Not shown to anybody, and so not in the table: `pass.text`, `commonErrors`, `ada
 | O1 | When 5 is in tune it blends with the drone; ♭3 sounds soft and shaded above it. | s3-m12-02 |
 | O1 | Over the drone, sing 1-♭3-5-♭3-1 on “la” four times and hold the last 1. | s3-m12-02 |
 | O1 | 5 blended with the drone. | s3-m12-02 |
-| M4 | Before the tasks, the app plays the minor triad to set the key. | s3-m12-04 |
 | M3 | The app places it in your comfortable range. | s3-m12-09 +3 |
 | M5 | The app shows the melody in degrees: a pickup and 19 bars. | s3-m12-10 |
 | M1 | The source is in cut time (two half-note beats per bar); the app counts quarters. | s3-m12-10 |
@@ -274,29 +276,26 @@ Not shown to anybody, and so not in the table: `pass.text`, `commonErrors`, `ada
 | M5 | Read the passage the screen shows. | s3-m14-08 +4 |
 | M3 | The app moves the lesson into your personal key. | s3-m14-09 +4 |
 | M5 | The screen shows the words under the notes with the breath marks. | s3-m14-09 +1 |
-| M1 | Sings four short original phrases and ends each one gently, with the last note within 35 cents to its very end. | s3-m14-10 |
+| M1 | Sings four short original phrases and ends each one gently, with the last note within 35 cents. | s3-m14-10 |
 | H9 | A note that needs a push, a lifted chin or a tight throat is outside your range today. | s4-m15-01 |
 | M8 | The app never scores how high or how low you go, and it does not sort voices into types. | s4-m15-01 |
 | H8 | Warm up first. | s4-m15-01 +2 |
 | H6 | Stop for today if you pushed, if your throat feels tight or scratchy, or for pain or effort that keeps growing. | s4-m15-01 |
 | H9 | If your throat feels tight, stop singing for today. | s4-m15-02 +15 |
-| M3 | The app starts low enough that the top of round 6 is the high note you saved, never above it. | s4-m15-03 |
+| M3 | The app places as many rounds as it can inside your comfortable range. | s4-m15-03 +1 |
 | H6 | Stop at the first round where sol feels tight, scratchy or pushed. | s4-m15-03 |
-| M3 | The app starts high enough that round 6 ends on the low note you saved, never below it. | s4-m15-04 |
-| M1 | Sings 1-3-1 low in the comfortable range four times with a clear, ringing tone, keeping the notes within 35 cents. | s4-m15-08 |
-| M3 | The app places do a few notes above the low note you saved. | s4-m15-08 |
+| M1 | Sings 1-3-1 in the comfortable range four times with a clear, ringing tone, keeping the notes within 35 cents. | s4-m15-08 |
 | M3 | Re-measure your comfortable range | s4-m15-09 |
 | M3 | Then the screen shows today's new limit as a note name. | s4-m15-09 |
 | M3 | The app saves the new notes, and later lessons place exercises inside them. | s4-m15-09 |
 | M3 | Then look at today's new limit on screen. | s4-m15-09 |
-| M1 | Sings three soft notes near the edges of the comfortable range, each softer than a medium middle note and within 35 cents. | s4-m15-11 |
 | H3 | My soft notes were clear, not whispered. | s4-m15-11 |
 | M2 | Holds four notes in the middle of the comfortable range for 4 to 6 seconds each, with a flat pitch line. | s4-m15-12 |
 | M3 | The app picks four notes from the middle of your saved range. | s4-m15-12 |
 | H6 | Fatigue signs and cool-down | s4-m15-13 |
 | H6 | Recognises signs of vocal fatigue and ends a session with a soft humming cool-down. | s4-m15-13 |
 | H6 | Signs of fatigue: a voice that feels heavy, a scratchy throat, notes that need more effort than at the start, or a top note that keeps getting lower. | s4-m15-13 |
-| H5 | Stop at once, and for today, for pain, burning, dizziness, breathlessness, a scratchy throat or effort that keeps growing. | s4-m15-13 |
+| H6 | Stop at once, and for today, for pain, burning, dizziness, breathlessness, a scratchy throat or effort that keeps growing. | s4-m15-13 |
 | M8 | The app shows your pitch line; the cool-down is not a test. | s4-m15-13 |
 | H6 | I checked my voice for fatigue signs before the cool-down. | s4-m15-13 |
 | H6 | I stopped singing for the day if I noticed a fatigue sign. | s4-m15-13 |
@@ -306,7 +305,7 @@ Not shown to anybody, and so not in the table: `pass.text`, `commonErrors`, `ada
 | T1 | My throat stayed loose during the slides. | s4-m16-06 |
 | M8 | Time is free here; the app shows your pitch line and judges nothing. | s4-m16-08 |
 | M8 | The app checks your notes here, not how much you swing; you judge the swing by ear. | s4-m16-09 |
-| O1 | First answer 3 on-screen questions about the form: put the three lines in order, or name the chord in a given bar. | s4-m16-10 |
+| M5 | First answer 3 on-screen questions about the form: put the three lines in order, or name the chord in a given bar. | s4-m16-10 |
 | M8 | The app checks where you land, not how you get there. | s4-m17-01 |
 | M8 | The pitch line shows where you land; nothing is scored here. | s4-m17-09 |
 | T1 | The movement is in the pitch, not in the jaw or the throat. | s4-m17-10 |
@@ -339,9 +338,6 @@ Not shown to anybody, and so not in the table: `pass.text`, `commonErrors`, `ada
 | M1 | Read your part, then sing the sixteen bars alone on 'la' at ♩=76; the app checks them. | s4-m18-16 |
 | M5 | The app shows the whole melody in degrees: a pickup and 10 bars. | s4-m19-02 |
 | M5 | The app shows the 16-bar melody in degrees. | s4-m19-03 +3 |
-| H7 | The Water Is Wide | s4-m19-04 |
-| H7 | Sings the traditional melody The Water Is Wide, 16 bars, in a personal key at ♩=72, with a smooth, flowing line. | s4-m19-04 |
-| H7 | The Water Is Wide is a traditional English and Scottish song. | s4-m19-04 |
 | M1 | Two small grace notes (before the held note on "geweckt" and on "wieder" at the end) are only a light touch; the app counts the main notes. | s4-m19-06 |
 | M3 | The app moves the song into your personal key; the screen shows the words under the notes. | s4-m19-06 |
 | M5 | The app shows the first verse in degrees: 17 bars in 3/4, counted in quarter notes. | s4-m19-06 |

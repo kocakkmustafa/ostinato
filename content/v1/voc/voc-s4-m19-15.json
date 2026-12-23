@@ -49,8 +49,8 @@
       "A5"
     ],
     "task": {
-      "en": "The app shows the eight bars in degrees. Listen to the sample, then sing the study on 'la' at ♩=72. Start at ♩=50 if you like; the lesson counts at ♩=72. Sing in your own octave.",
-      "tr": "Uygulama sekiz ölçüyü derecelerle gösterir. Örneği dinle, sonra etüdü 'la' ile ♩=72'de söyle. İstersen ♩=50'de başla; ders ♩=72'de sayılır. Kendi oktavında söyle."
+      "en": "The app shows the eight bars in degrees. Listen to the sample, then sing the study on 'la' at ♩=72. Start at ♩=50 if you like; the goal is ♩=72. Sing in your own octave.",
+      "tr": "Uygulama sekiz ölçüyü derecelerle gösterir. Örneği dinle, sonra etüdü 'la' ile ♩=72'de söyle. İstersen ♩=50'de başla; hedef ♩=72. Kendi oktavında söyle."
     },
     "sequence": "2/4: 1:e b2:e b3:e 4:e | 5:q 4:e b3:e | 4:e b3:e b2:e b3:e | 4:h | 5:e 4:e b3:e 4:e | b3:q b2:e 1:e | b2:e b3:e b2:e b7,:e | 1:h",
     "tempo": {

@@ -38,8 +38,8 @@
     "measurement": ["M"],
     "engineSteps": ["A3", "A5"],
     "task": {
-      "en": "Listen to the sample, then sing the eight bars on 'la', following every slur, dot and accent. Practise at a slower tempo first if you need to; the lesson counts at ♩=76. Sing in your own octave.",
-      "tr": "Örneği dinle, sonra sekiz ölçüyü 'la' ile her bağa, noktaya ve vurguya uyarak söyle. Gerekirse önce daha yavaş tempoda çalış; ders ♩=76'da sayılır. Kendi oktavında söyle."
+      "en": "Listen to the sample, then sing the eight bars on 'la', following every slur, dot and accent. Practise at a slower tempo first if you need to; the goal is ♩=76. Sing in your own octave.",
+      "tr": "Örneği dinle, sonra sekiz ölçüyü 'la' ile her bağa, noktaya ve vurguya uyarak söyle. Gerekirse önce daha yavaş tempoda çalış; hedef ♩=76. Kendi oktavında söyle."
     },
     "sequence": "1-2-3-4 | 5:h 3:h | 4:e er 4:e er 2:e er 2:e er | 3-2 1:h | 3-4-5-3 | 5:e er 6:e er 5:e er 4:e er | 2-4-7,-2 | 1:w",
     "tempo": { "open": 76, "target": 76 },

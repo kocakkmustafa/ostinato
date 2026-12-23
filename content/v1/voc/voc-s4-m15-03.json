@@ -14,8 +14,8 @@
       "tr": "5 notalık gam her tonda aynı biçimi korur: do re mi fa sol ve geri. Yalnız başlangıç notası kayar."
     },
     {
-      "en": "Each round starts a half step higher. The app starts low enough that the top of round 6 is the high note you saved, never above it.",
-      "tr": "Her tur yarım ses yukarıda başlar. Uygulama öyle aşağıdan başlar ki 6. turun tepesi sakladığın üst nota olur, asla onun üstü değil."
+      "en": "Each round starts a half step higher. The app places as many rounds as it can inside your comfortable range.",
+      "tr": "Her tur yarım ses yukarıda başlar. Uygulama rahat menzilinin içine sığdırabildiği kadar tur yerleştirir."
     },
     {
       "en": "The steps are counted from your first do, so the new keys have accidentals. You still think do-re-mi-fa-sol in each new key.",

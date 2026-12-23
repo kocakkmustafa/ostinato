@@ -49,8 +49,8 @@
       "A5"
     ],
     "task": {
-      "en": "Listen to the sample, then sing the eight bars on “oo” or “ah” at ♩=70. Practise at a slower tempo first if you need to; the checkpoint passes at ♩=70.",
-      "tr": "Örneği dinle, sonra sekiz ölçüyü “u” ya da “a” ile ♩=70'te söyle. Gerekirse önce daha yavaş tempoda çalış; geçiş ♩=70'te geçilir."
+      "en": "Listen to the sample, then sing the eight bars on “oo” or “ah” at ♩=70. Practise at a slower tempo first if you need to; the goal is ♩=70.",
+      "tr": "Örneği dinle, sonra sekiz ölçüyü “u” ya da “a” ile ♩=70'te söyle. Gerekirse önce daha yavaş tempoda çalış; hedef ♩=70."
     },
     "sequence": "1:q 3:q 5:q 6:q | 5:h 3:h | 2:q 4:q 5:q 7:q | 1':h 5:h | 4:q 6:q 1':q 6:q | 5:h 3:h | 4:q 3:q 2:h | 1:w",
     "tempo": {
