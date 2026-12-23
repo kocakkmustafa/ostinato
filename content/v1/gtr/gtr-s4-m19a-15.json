@@ -23,8 +23,8 @@
       "tr": "Katman katman çalış: yalnız melodi, yalnız bas, sonra ikisi. Melodinin hâlâ öne çıktığını kontrol et."
     },
     {
-      "en": "The app measures notes and timing. You judge the balance with the self-check and the reference.",
-      "tr": "Uygulama notaları ve zamanlamayı ölçer. Dengeyi kontrol listesi ve referansla sen değerlendirirsin."
+      "en": "Judge the notes, the timing and the balance yourself with the checklist.",
+      "tr": "Notaları, zamanlamayı ve dengeyi kontrol listesiyle kendin değerlendir."
     }
   ],
   "referenceAudio": {
@@ -38,8 +38,8 @@
     "measurement": ["M", "Ö"],
     "engineSteps": ["A2", "A3"],
     "task": {
-      "en": "Play the eight bars in G with the click at ♩=60. The bass falls on beats 1 and 3 with p; the melody moves in quarter notes with i and m. A slash marks a bass note and a melody note plucked together. Then go through the self-check.",
-      "tr": "Sol majördeki sekiz ölçüyü klikle ♩=60'ta çal. Bas p ile 1. ve 3. vuruşa düşer; melodi i ve m ile dörtlüklerle ilerler. Eğik çizgi birlikte çekilen bir bas ve bir melodi notasını gösterir. Sonra kontrol listesini işaretle."
+      "en": "Play the eight bars in G with a metronome or counting aloud at ♩=60. The bass falls on beats 1 and 3 with p; the melody moves in quarter notes with i and m. A slash marks a bass note and a melody note plucked together. Then go through the self-check.",
+      "tr": "Sol majördeki sekiz ölçüyü metronomla ya da sesli sayarak ♩=60'ta çal. Bas p ile 1. ve 3. vuruşa düşer; melodi i ve m ile dörtlüklerle ilerler. Eğik çizgi birlikte çekilen bir bas ve bir melodi notasını gösterir. Sonra kontrol listesini işaretle."
     },
     "sequence": "G2/B3 D4 D3/G4 D4 | C3/E4 D4 E3/C4 E4 | G2/D4 B3 D3/G4 F♯4 | D3/F♯4 E4 A2/D4 | G2/B3 D4 D3/G4 D4 | C3/E4 G4 E3/E4 C4 | D3/A3 D4 A2/F♯4 E4 | G2/G4",
     "tempo": { "open": 60, "target": 60 },
@@ -55,7 +55,7 @@
   "safety": ["Ç", "G1"],
   "prerequisites": [],
   "selfCheck": [
-    { "en": "The melody stood out above the bass, as in the reference.", "tr": "Melodi, referanstaki gibi basın üstünde öne çıktı." },
+    { "en": "The melody stood out above the bass.", "tr": "Melodi basın üstünde öne çıktı." },
     { "en": "The bass stayed lighter but still steady.", "tr": "Bas daha hafif kaldı ama yine de düzenliydi." },
     { "en": "Bass and melody notes that start together sounded at the same moment.", "tr": "Birlikte başlayan bas ve melodi notaları aynı anda duyuldu." },
     { "en": "My shoulders and fretting hand stayed loose.", "tr": "Omuzlarım ve sol elim gevşek kaldı." }

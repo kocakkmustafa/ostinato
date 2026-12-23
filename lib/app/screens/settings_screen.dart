@@ -257,7 +257,7 @@ class SettingsScreen extends StatelessWidget {
                       'posture-session summaries also remain local. Uninstalling '
                       'the app removes its local records.',
                   'Bu sürümde canlı kamera duruş pratiği kapalıdır. Gitar kursu '
-                      'kamera olmadan çalışır; ders ilerlemeniz ve öz denetimleriniz '
+                      'kamera olmadan çalışır; ders ilerlemen ve öz-kontrollerin '
                       'bu cihazda kalır. Önceki duruş seansı özetleri de yereldir. '
                       'Uygulamayı kaldırmak yerel kayıtlarını siler.',
                 ),

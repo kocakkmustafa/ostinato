@@ -15,8 +15,8 @@
       "tr": "Dört parmaklı G: 3-2-0-0-3-3. 4. parmağı 1. telin 3. perdesine koy, 3. parmağı 2. telin 3. perdesine taşı."
     },
     {
-      "en": "Both are G. Choose one in the app before you play; it checks the version you chose.",
-      "tr": "İkisi de G'dir. Çalmadan önce uygulamada birini seç; uygulama seçtiğin şekli kontrol eder."
+      "en": "Both are G. Choose one before you play and listen to that version.",
+      "tr": "İkisi de G'dir. Çalmadan önce birini seç ve o şekli dinle."
     },
     {
       "en": "Strings 4 and 3 stay open in both. Keep fingers 1 and 2 arched so they ring.",
@@ -34,8 +34,8 @@
     "measurement": ["M"],
     "engineSteps": ["A4"],
     "task": {
-      "en": "Choose the three- or four-finger G. Strum it four times, in your own time. Then pluck the chord string by string; the app checks each string.",
-      "tr": "Üç ya da dört parmaklı G'yi seç. Kendi hızında dört kez vur. Sonra akoru tel tel çek; uygulama her teli kontrol eder."
+      "en": "Choose the three- or four-finger G. Strum it four times, in your own time. Then pluck the chord string by string; listen to each string yourself.",
+      "tr": "Üç ya da dört parmaklı G'yi seç. Kendi hızında dört kez vur. Sonra akoru tel tel çek; her teli kendin dinle."
     },
     "sequence": "G | G | G | G",
     "pass": { "levelDefault": true }

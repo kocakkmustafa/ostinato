@@ -48,8 +48,8 @@
       "A3"
     ],
     "task": {
-      "en": "Play open string 5 (A2) in swung eighths for four bars with the click: down on the long note, up on the short one. The app measures the swing ratio of each pair.",
-      "tr": "Açık 5. teli (La2) klikle dört ölçü swing'li sekizliklerle çal: uzun notada aşağı, kısa notada yukarı. Uygulama her çiftin swing oranını ölçer."
+      "en": "Play open string 5 (A2) in swung eighths for four bars with the click: down on the long note, up on the short one. The app does not measure the swing; listen for the long-short feel yourself.",
+      "tr": "Açık 5. teli (La2) klikle dört ölçü swing'li sekizliklerle çal: uzun notada aşağı, kısa notada yukarı. Uygulama swing'i ölçmez; uzun-kısa hissini kendin dinle."
     },
     "sequence": "4/4: A2:e A2:e A2:e A2:e A2:e A2:e A2:e A2:e | A2:e A2:e A2:e A2:e A2:e A2:e A2:e A2:e | A2:e A2:e A2:e A2:e A2:e A2:e A2:e A2:e | A2:e A2:e A2:e A2:e A2:e A2:e A2:e A2:e",
     "tempo": {

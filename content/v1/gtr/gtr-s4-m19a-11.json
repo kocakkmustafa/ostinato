@@ -38,8 +38,8 @@
     "measurement": ["M"],
     "engineSteps": ["A2", "A3"],
     "task": {
-      "en": "Play the 16 bars with the click at ♩=60: each pattern for four bars of C, G7, G7, C. Pattern 1 is in triplets, patterns 2–4 in eighths. A slash marks two notes plucked together. When it holds, move up to ♩=72 in steps of 5.",
-      "tr": "16 ölçüyü klikle ♩=60'ta çal: her kalıp C, G7, G7, C dört ölçüsünde. 1. kalıp üçlemeyle, 2–4. kalıplar sekizlikle. Eğik çizgi birlikte çekilen iki notayı gösterir. Oturunca 5'er adımla ♩=72'ye çık."
+      "en": "Play the 16 bars with a metronome or counting aloud at ♩=60: each pattern for four bars of C, G7, G7, C. Pattern 1 is in triplets, patterns 2–4 in eighths. A slash marks two notes plucked together. When it holds, move up to ♩=72 in steps of 5.",
+      "tr": "16 ölçüyü metronomla ya da sesli sayarak ♩=60'ta çal: her kalıp C, G7, G7, C dört ölçüsünde. 1. kalıp üçlemeyle, 2–4. kalıplar sekizlikle. Eğik çizgi birlikte çekilen iki notayı gösterir. Oturunca 5'er adımla ♩=72'ye çık."
     },
     "sequence": "C3 G3 C4 E4 C4 G3 C3 G3 C4 E4 C4 G3 | G2 G3 B3 F4 B3 G3 G2 G3 B3 F4 B3 G3 | G2 G3 B3 F4 B3 G3 G2 G3 B3 F4 B3 G3 | C3 G3 C4 E4 C4 G3 C3 G3 C4 E4 C4 G3 || C3 G3 E4 C4 C3 G3 E4 C4 | G2 G3 F4 B3 G2 G3 F4 B3 | G2 G3 F4 B3 G2 G3 F4 B3 | C3 G3 E4 C4 C3 G3 E4 C4 || C3 G3 C4 G3 E4 G3 C4 G3 | G2 G3 B3 G3 F4 G3 B3 G3 | G2 G3 B3 G3 F4 G3 B3 G3 | C3 G3 C4 G3 E4 G3 C4 G3 || C3/C4 G3 E4 G3 C3/C4 G3 E4 G3 | G2/B3 G3 F4 G3 G2/B3 G3 F4 G3 | G2/B3 G3 F4 G3 G2/B3 G3 F4 G3 | C3/C4 G3 E4 G3 C3/C4 G3 E4 G3",
     "tempo": { "open": 60, "target": 72 },
@@ -50,9 +50,9 @@
   "prerequisites": [],
   "selfCheck": [
     { "en": "Each finger plucked only its own string.", "tr": "Her parmak yalnız kendi telini çekti." },
-    { "en": "The triplets in pattern 1 stayed even, three notes per click.", "tr": "1. kalıptaki üçlemeler eşit kaldı, her klikte üç nota." },
+    { "en": "The triplets in pattern 1 stayed even, three notes per beat.", "tr": "1. kalıptaki üçlemeler eşit kaldı, her vuruşta üç nota." },
     { "en": "The new chord sounded on beat 1.", "tr": "Yeni akor 1. vuruşta çaldı." },
-    { "en": "My line matched the reference at the slow tempo.", "tr": "Dizim yavaş tempoda referansla aynıydı." }
+    { "en": "My line stayed even and clear at the slow tempo.", "tr": "Çaldığım dizi yavaş tempoda eşit ve net kaldı." }
   ],
   "commonErrors": [
     {

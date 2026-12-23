@@ -38,8 +38,8 @@
     "measurement": ["M"],
     "engineSteps": ["A4"],
     "task": {
-      "en": "Strum Bm four times, then Cm four times, in your own time. Then pluck each chord string by string from string 5; the app checks each string.",
-      "tr": "Kendi hızında Bm'yi dört kez, sonra Cm'yi dört kez vur. Sonra her akoru 5. telden başlayarak tel tel çek; uygulama her teli kontrol eder."
+      "en": "Strum Bm four times, then Cm four times, in your own time. Then pluck each chord string by string from string 5; listen to each string yourself.",
+      "tr": "Kendi hızında Bm'yi dört kez, sonra Cm'yi dört kez vur. Sonra her akoru 5. telden başlayarak tel tel çek; her teli kendin dinle."
     },
     "sequence": "Bm | Bm | Bm | Bm | Cm | Cm | Cm | Cm",
     "pass": { "levelDefault": true }

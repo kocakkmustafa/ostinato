@@ -34,8 +34,8 @@
     "measurement": ["M"],
     "engineSteps": ["A3", "A4"],
     "task": {
-      "en": "Strum Fmaj7 four times and pluck it string by string. Then change back and forth between C and Fmaj7 for 60 seconds. Each change counts when every string of the new chord is heard.",
-      "tr": "Fmaj7'yi dört kez tara ve tel tel çek. Sonra 60 saniye boyunca C ile Fmaj7 arasında ileri geri geç. Yeni akorun bütün telleri duyulduğunda geçiş sayılır."
+      "en": "Strum Fmaj7 four times and pluck it string by string. Then change back and forth between C and Fmaj7 for 60 seconds. Count a change yourself when every string of the new chord rings.",
+      "tr": "Fmaj7'yi dört kez tara ve tel tel çek. Sonra 60 saniye boyunca C ile Fmaj7 arasında ileri geri geç. Yeni akorun bütün telleri tınladığında geçişi kendin say."
     },
     "sequence": "Fmaj7 Fmaj7 Fmaj7 Fmaj7 | C Fmaj7 (60 s)",
     "pass": {
