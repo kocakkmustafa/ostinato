@@ -241,6 +241,9 @@ void main() {
           'OST-178 (UI owner): voice rest day sentence, open ticket',
       'retention.json#voiceRestNote':
           'OST-178 (UI owner): voice rest day sentence, open ticket',
+      'voice.json#closedUntil':
+          'O2-155: says that the voice of the person rests, not the course; the '
+          'screen belongs to the closed voice course',
     };
     final enName = RegExp(
       r'\bvoice (course|rest)|\bpiano\b',

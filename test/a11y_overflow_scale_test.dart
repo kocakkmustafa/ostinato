@@ -5,6 +5,7 @@
 //   (b) metin kırpılmıyor (`RenderParagraph.didExceedMaxLines` yok).
 // Test adı: `<ekran> [<dil>]/<ölçek>x`.
 import 'dart:io';
+import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -37,8 +38,10 @@ import 'package:ostinato/app/stage/stage_intro_screen.dart';
 import 'package:ostinato/app/sync/progress_sync.dart';
 import 'package:ostinato/main.dart' show OstinatoHome;
 import 'package:ostinato_posture/ostinato_posture.dart';
+import 'package:ostinato/app/voice/voice_line.dart';
 import 'package:ostinato/app/voice/voice_rules.dart';
 import 'package:ostinato/app/voice/voice_state.dart';
+import 'package:ostinato/app/voice/voice_task_screen.dart';
 
 import 'support/localized_widget_ready.dart';
 import 'support/overflow_rig.dart';
@@ -168,6 +171,25 @@ void main() {
           if (stage) {
             await settleStageRoot(t);
             expect(find.byKey(const Key('practice-start')), findsOneWidget);
+          }
+          if (s.key.startsWith('ses-')) {
+            // The page is a lazy list: what is below the fold is built only
+            // when it is scrolled to, so every part is looked at in turn.
+            expect(find.byType(VoiceTaskScreen), findsOneWidget);
+            final position = t
+                .state<ScrollableState>(find.byType(Scrollable).first)
+                .position;
+            var line = false;
+            while (true) {
+              line |= find.byType(VoiceLine).evaluate().isNotEmpty;
+              expect(clippedParagraphs(t), isEmpty, reason: id);
+              if (position.extentAfter == 0) break;
+              position.jumpTo(
+                math.min(position.pixels + 300, position.maxScrollExtent),
+              );
+              await t.pump();
+            }
+            expect(line, s.key == 'ses-gorev', reason: '$id: pitch line');
           }
           // Canlı ekranın sahte kaynağı zamanlayıcı bırakmasın.
           if (s.key == 'canli') await t.pump(const Duration(milliseconds: 100));
