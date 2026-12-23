@@ -425,8 +425,8 @@ abstract final class DrillCopy {
     'Dinle. Hangi açık teldi?',
   );
   static const UiCopy openStringAfter = (
-    'String {v0} sounds first. Which open string comes second?',
-    'Önce {v0}. tel çalar. İkinci çalan hangi açık tel?',
+    'String {v0} sounds first. Which open string do you hear after it?',
+    'Önce {v0}. tel çalar. Ondan sonra hangi açık teli duyuyorsun?',
   );
   static const UiCopy openStringOption = (
     'String {v0} · {v1}',

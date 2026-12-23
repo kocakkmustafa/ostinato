@@ -12109,11 +12109,11 @@
 "96c3ee8577dbf911":"Duyduğu açık telin numarasını ve notasını söyler.",
 "e0e487838a0b2688":"Açık çalınan altı tel pesten tize çıkar: 6. tel Mi2, 5. tel La2, 4. tel Re3, 3. tel Sol3, 2. tel Si3, 1. tel Mi4.",
 "b7f763239e070496":"Önce iki dış teli tanı. İkisinin de adı Mi: 6. tel pes ve koyu, 1. tel tiz ve ince duyulur.",
-"47293282382d67ac":"Sonra ötekileri bu ikisinin arasına yerleştir. 5. tel 6. telden biraz tiz, 4. ve 3. tel ortada, 2. tel 1. telden biraz pestir.",
-"53498a49388980c2":"Emin değil misin? Sayarak çık. Akortlu gitarında açık telleri 6'dan 1'e doğru çal ve duyduğunla aynı olan telde dur.",
-"dcaa410eb199aef6":"Sorularda karşılaştırabilesin diye önce hep 6. tel çalar. İki ses aynıysa cevap 6. teldir.",
-"e1d3e752c49f80eb":"Bu kolay gelince bir açık teli, önce 6. teli duymadan adlandır: bakmadan çal ya da birinden çalmasını iste. Seviye 1 testinin 5. bölümü bunu ister.",
-"e9e8d7cb5676e774":"8 soruyu kulaktan cevapla. Önce 6. teli, sonra bir açık teli duyarsın. İkincisinin hangi tel olduğunu söyle.",
+"ca16f07c7cdaeb95":"Sonra ötekileri pesten tize doğru aralarına yerleştir: 5. tel 6. telden biraz tiz, ardından 4. ve 3. tel gelir, 2. tel 1. telden biraz pestir.",
+"646f4f9359230937":"Emin değil misin? Tel tel ilerle. Akortlu gitarında açık telleri 6'dan 1'e doğru çal. Duyduğunla tam aynı tizlikte olan telde dur.",
+"d271ec18655feb96":"İlk 5 soruda karşılaştırabilesin diye önce 6. tel çalar. İki ses aynıysa cevap 6. teldir. Son 3 soruda tek bir açık tel çalar. Telefon hoparlörü pes notaları kısık çalar; olursa kulaklık tak.",
+"3e6aaa5ac4b47f8a":"Bu kolay gelince gitarında dene. Bakmadan bir açık tel çal ya da birinden çalmasını iste. Numarasını ve notasını söyle, sonra bakıp kontrol et. Seviye 1 testinin 5. bölümü bunu ister.",
+"341fda7f15da4cb7":"8 soruyu kulaktan cevapla. Sesi çal'a dokun, sonra en son duyduğun açık teli seç. İlk 5 soruda ondan önce 6. tel çalar. Cevaplamadan önce sesi yeniden çalabilirsin.",
 "83986b5f7da91b48":"Farklı tel: hemen yanındaki tel.",
 "f13e4120b6b4e49d":"Cevabını ve beklenen teli art arda çal; hangisinin daha tiz olduğunu dinle.",
 "c3455a7f081e759c":"Farklı tel: 1. tel ile 6. tel karıştı.",
@@ -12122,6 +12122,6 @@
 "174342da1bfac5e8":"Telefon hoparlörü pes notaları kısık çalar. Kulaklık tak ya da sesi biraz aç.",
 "e33b30bca7bfd9b5":"Önce gitarında 6. ve 1. teli çal, numaralarını yüksek sesle söyle. Sonra 5. teli, ardından her seferinde bir tel daha ekle.",
 "7f3d85affd05d726":"Dinle. Hangi açık teldi?",
-"43a262197d42730d":"Önce {v0}. tel çalar. İkinci çalan hangi açık tel?"
+"7acfbc7c301e2070":"Önce {v0}. tel çalar. Ondan sonra hangi açık teli duyuyorsun?"
 }
 }

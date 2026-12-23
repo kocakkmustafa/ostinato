@@ -12109,11 +12109,11 @@
 "96c3ee8577dbf911":"Names an open string by ear: its number and its note.",
 "e0e487838a0b2688":"Played open, the six strings go up from low to high: 6 is E2, 5 is A2, 4 is D3, 3 is G3, 2 is B3 and 1 is E4.",
 "b7f763239e070496":"Learn the two outer strings first. Both are called E: string 6 sounds low and dark, string 1 sounds high and thin.",
-"47293282382d67ac":"Then place the others between them. String 5 is a little higher than string 6, strings 4 and 3 are in the middle, and string 2 is a little lower than string 1.",
-"53498a49388980c2":"Not sure? Count up. On your tuned guitar, play the open strings from 6 towards 1 and stop at the one that sounds the same as the one you heard.",
-"dcaa410eb199aef6":"In the questions, string 6 always sounds first, so you can compare. If both sounds are the same, the answer is string 6.",
-"e1d3e752c49f80eb":"When this is easy, name one open string without hearing string 6 first: play it without looking, or ask someone to play it. Part 5 of the Level 1 test asks for this.",
-"e9e8d7cb5676e774":"Answer 8 questions by ear. You hear string 6 first, then one open string. Say which string the second one was.",
+"ca16f07c7cdaeb95":"Then place the others between them, from low to high: string 5 is a little higher than string 6, then come string 4 and string 3, and string 2 is a little lower than string 1.",
+"646f4f9359230937":"Not sure? Go string by string. On your tuned guitar, play the open strings from 6 towards 1. Stop at the one that sounds exactly as high as the one you heard.",
+"d271ec18655feb96":"In the first 5 questions, string 6 sounds first, so you can compare. If both sounds are the same, the answer is string 6. In the last 3, only one open string sounds. Phone speakers play low notes softly, so use headphones if you can.",
+"3e6aaa5ac4b47f8a":"When this is easy, try it on your guitar. Play one open string without looking, or ask someone to play it. Say its number and its note, then look and check. Part 5 of the Level 1 test asks for this.",
+"341fda7f15da4cb7":"Answer 8 questions by ear. Tap Play sound, then choose the open string you heard last. In the first 5 questions, string 6 sounds before it. You can play the sound again before you answer.",
 "83986b5f7da91b48":"Different string: the one next to it.",
 "f13e4120b6b4e49d":"Play your answer and the expected string one after the other, and listen for which one is higher.",
 "c3455a7f081e759c":"Different string: string 1 and string 6 swapped.",
@@ -12122,6 +12122,6 @@
 "174342da1bfac5e8":"Phone speakers play low notes softly. Use headphones or raise the volume a little.",
 "e33b30bca7bfd9b5":"First play strings 6 and 1 on your guitar and say their numbers aloud. Add string 5, then one more string at a time.",
 "7f3d85affd05d726":"Listen. Which open string was it?",
-"43a262197d42730d":"String {v0} sounds first. Which open string comes second?"
+"7acfbc7c301e2070":"String {v0} sounds first. Which open string do you hear after it?"
 }
 }

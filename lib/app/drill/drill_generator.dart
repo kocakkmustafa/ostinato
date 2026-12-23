@@ -662,6 +662,9 @@ final class _Gen {
   final Map<String, Object?> p;
   final math.Random rng;
 
+  /// Open strings asked so far (`openString`).
+  final _asked = <int>[];
+
   T pick<T>(List<T> xs) => xs[rng.nextInt(xs.length)];
 
   /// K8: one finger of the fretting hand is marked; the options are the
@@ -998,23 +1001,34 @@ final class _Gen {
         (reference is! int || reference < 1 || reference > 6)) {
       throw const FormatException('reference must be a string 1–6');
     }
+    // With `aided` only that many questions, from the first on, are compared.
+    final aided = p['aided'];
+    if (aided != null && (reference == null || aided is! int || aided < 1)) {
+      throw const FormatException('aided needs a reference and one or more');
+    }
+    final before = aided is int && _asked.length >= aided ? null : reference;
     DrillNote pluck(double at, int string) => DrillNote(
       at: at,
       midi: fretMidi(string, 0).toDouble(),
       seconds: 1.4,
       timbre: DrillTimbre.string,
     );
-    final string = pick(strings);
+    // Never the same string twice in a row, also where the reference ends.
+    final string = pick([
+      for (final s in strings)
+        if (_asked.isEmpty || s != _asked.last) s,
+    ]);
+    _asked.add(string);
     return heard(
-      kind: reference == null
+      kind: before == null
           ? DrillPromptKind.openString
           : DrillPromptKind.openStringAfter,
       answer: '$string',
       options: [for (final s in strings) '$s'],
-      values: {'v0': ?reference},
+      values: {'v0': ?before},
       sound: DrillSound([
-        if (reference is int) pluck(0, reference),
-        pluck(reference == null ? 0 : 1.7, string),
+        if (before is int) pluck(0, before),
+        pluck(before == null ? 0 : 1.7, string),
       ]),
       optionSounds: [
         for (final s in strings) DrillSound([pluck(0, s)]),

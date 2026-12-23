@@ -11,6 +11,7 @@ import 'package:ostinato/app/drill/drill_screen.dart';
 import 'package:ostinato/app/drill/drill_sound.dart';
 import 'package:ostinato/app/practice/loop/practice_progress_store.dart';
 import 'package:ostinato/app/practice/loop/v1_course_catalog.dart';
+import 'package:ostinato/app/practice/loop/v1_lesson_reader_screen.dart';
 
 import 'support/practice_host.dart';
 
@@ -34,7 +35,8 @@ V1Drill _drill(Map<String, Object?> params) =>
 
 void main() {
   group('the questions', () {
-    test('string 6 sounds first, then the asked string', () {
+    test('string 6 sounds first in five questions, in the last three the '
+        'asked string is alone', () {
       final drill = _lesson(_lessonId).practice.drill!;
       final asked = <String>{};
       for (var seed = 0; seed < 60; seed++) {
@@ -42,14 +44,23 @@ void main() {
         expect(set, hasLength(8));
         for (var i = 0; i < set.length; i++) {
           final q = set[i];
-          expect(q.kind, DrillPromptKind.openStringAfter);
-          expect(q.values, {'v0': 6});
+          final aided = i < 5;
+          expect(
+            q.kind,
+            aided
+                ? DrillPromptKind.openStringAfter
+                : DrillPromptKind.openString,
+          );
+          expect(q.values, aided ? {'v0': 6} : isEmpty);
           expect(q.options, ['6', '5', '4', '3', '2', '1']);
-          final [first, second] = q.sound!.notes;
-          expect(first.midi, 40);
-          expect(second.midi, _open[q.expected]);
-          expect(second.at, greaterThanOrEqualTo(first.end));
-          for (final n in [first, second]) {
+          final notes = q.sound!.notes;
+          expect(notes, hasLength(aided ? 2 : 1));
+          expect(notes.last.midi, _open[q.expected]);
+          if (aided) {
+            expect(notes.first.midi, 40);
+            expect(notes.last.at, greaterThanOrEqualTo(notes.first.end));
+          }
+          for (final n in notes) {
             expect(n.timbre, DrillTimbre.string, reason: 'our own sound');
           }
           // "Play my answer": the answered string alone.
@@ -86,6 +97,9 @@ void main() {
         {'reference': 0},
         {'reference': 7},
         {'reference': 'E2'},
+        {'aided': 5},
+        {'reference': 6, 'aided': 0},
+        {'reference': 6, 'aided': '5'},
       ]) {
         expect(
           () => generateDrill(_drill(params), seed: 1),
@@ -148,16 +162,40 @@ void main() {
     });
   });
 
+  for (final (id, shown) in [(_lessonId, true), (_testId, false)]) {
+    testWidgets('page of $id: ${shown ? 'offers' : 'offers no'} drill', (
+      tester,
+    ) async {
+      tester.view.physicalSize = const Size(900, 6000);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(
+        practiceHost(
+          V1LessonReaderScreen(
+            lesson: V1CourseCatalog([_lesson(id)]).lesson(id)!,
+            checks: _Checks(),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.byType(V1LessonReaderScreen), findsOneWidget);
+      expect(
+        find.byKey(const Key('v1-reader-drill')),
+        shown ? findsOneWidget : findsNothing,
+      );
+    });
+  }
+
   for (final (locale, question, first, last) in [
     (
       'en',
-      'String 6 sounds first. Which open string comes second?',
+      'String 6 sounds first. Which open string do you hear after it?',
       'String 6 · E',
       'String 1 · E',
     ),
     (
       'tr',
-      'Önce 6. tel çalar. İkinci çalan hangi açık tel?',
+      'Önce 6. tel çalar. Ondan sonra hangi açık teli duyuyorsun?',
       '6. tel · E (Mi)',
       '1. tel · E (Mi)',
     ),
@@ -188,4 +226,23 @@ void main() {
       expect(tester.takeException(), isNull);
     });
   }
+}
+
+final class _Checks implements V1LessonChecks {
+  final Map<String, V1LessonCheck> checks = {};
+  @override
+  Future<Map<String, V1LessonCheck>> load() async => Map.of(checks);
+  @override
+  Future<V1LessonCheck> record(
+    String lessonId,
+    V1CheckEvidence evidence, {
+    DateTime? at,
+  }) async => checks[lessonId] = mergeLessonCheck(
+    checks[lessonId],
+    V1LessonCheck(
+      lessonId: lessonId,
+      evidence: evidence,
+      at: at ?? DateTime.utc(2026, 11, 3),
+    ),
+  );
 }

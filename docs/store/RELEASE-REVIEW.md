@@ -63,13 +63,13 @@ part of the note and promise nothing:
 
 ```text
 ABOUT
-Ostinato teaches guitar and ear training, in 14 languages. Guitar: 268 lessons and 5 level tests. Ear training: 69 lessons and 2 level tests.
+Ostinato teaches guitar and ear training, in 14 languages. Guitar: 269 lessons and 5 level tests. Ear training: 69 lessons and 2 level tests.
 
 FIRST START
 Tap "Start", then "Skip" on "How do you want to start?". The home screen shows the next lesson with "Play", a "Tools" shelf and three main buttons: "Another practice", "My path" and "Setup". "Tap the rhythm" on the start page is a short exercise by touch only.
 
 WITHOUT AN ACCOUNT
-Free without signing in: the tuner, level 1 of the guitar course (48 lessons and a test) and level 1 of ear training (33 lessons and a test). Modules open one after another. Lesson titles of all levels are visible.
+Free without signing in: the tuner, level 1 of the guitar course (49 lessons and a test) and level 1 of ear training (33 lessons and a test). Modules open one after another. Lesson titles of all levels are visible.
 
 MEMBERSHIP PAGE (two ways, no sign-in needed)
 1. Home > "Setup" > "Membership".

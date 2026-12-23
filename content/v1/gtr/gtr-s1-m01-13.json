@@ -18,20 +18,20 @@
       "tr": "Önce iki dış teli tanı. İkisinin de adı Mi: 6. tel pes ve koyu, 1. tel tiz ve ince duyulur."
     },
     {
-      "en": "Then place the others between them. String 5 is a little higher than string 6, strings 4 and 3 are in the middle, and string 2 is a little lower than string 1.",
-      "tr": "Sonra ötekileri bu ikisinin arasına yerleştir. 5. tel 6. telden biraz tiz, 4. ve 3. tel ortada, 2. tel 1. telden biraz pestir."
+      "en": "Then place the others between them, from low to high: string 5 is a little higher than string 6, then come string 4 and string 3, and string 2 is a little lower than string 1.",
+      "tr": "Sonra ötekileri pesten tize doğru aralarına yerleştir: 5. tel 6. telden biraz tiz, ardından 4. ve 3. tel gelir, 2. tel 1. telden biraz pestir."
     },
     {
-      "en": "Not sure? Count up. On your tuned guitar, play the open strings from 6 towards 1 and stop at the one that sounds the same as the one you heard.",
-      "tr": "Emin değil misin? Sayarak çık. Akortlu gitarında açık telleri 6'dan 1'e doğru çal ve duyduğunla aynı olan telde dur."
+      "en": "Not sure? Go string by string. On your tuned guitar, play the open strings from 6 towards 1. Stop at the one that sounds exactly as high as the one you heard.",
+      "tr": "Emin değil misin? Tel tel ilerle. Akortlu gitarında açık telleri 6'dan 1'e doğru çal. Duyduğunla tam aynı tizlikte olan telde dur."
     },
     {
-      "en": "In the questions, string 6 always sounds first, so you can compare. If both sounds are the same, the answer is string 6.",
-      "tr": "Sorularda karşılaştırabilesin diye önce hep 6. tel çalar. İki ses aynıysa cevap 6. teldir."
+      "en": "In the first 5 questions, string 6 sounds first, so you can compare. If both sounds are the same, the answer is string 6. In the last 3, only one open string sounds. Phone speakers play low notes softly, so use headphones if you can.",
+      "tr": "İlk 5 soruda karşılaştırabilesin diye önce 6. tel çalar. İki ses aynıysa cevap 6. teldir. Son 3 soruda tek bir açık tel çalar. Telefon hoparlörü pes notaları kısık çalar; olursa kulaklık tak."
     },
     {
-      "en": "When this is easy, name one open string without hearing string 6 first: play it without looking, or ask someone to play it. Part 5 of the Level 1 test asks for this.",
-      "tr": "Bu kolay gelince bir açık teli, önce 6. teli duymadan adlandır: bakmadan çal ya da birinden çalmasını iste. Seviye 1 testinin 5. bölümü bunu ister."
+      "en": "When this is easy, try it on your guitar. Play one open string without looking, or ask someone to play it. Say its number and its note, then look and check. Part 5 of the Level 1 test asks for this.",
+      "tr": "Bu kolay gelince gitarında dene. Bakmadan bir açık tel çal ya da birinden çalmasını iste. Numarasını ve notasını söyle, sonra bakıp kontrol et. Seviye 1 testinin 5. bölümü bunu ister."
     }
   ],
   "referenceAudio": {
@@ -49,8 +49,8 @@
       "A0"
     ],
     "task": {
-      "en": "Answer 8 questions by ear. You hear string 6 first, then one open string. Say which string the second one was.",
-      "tr": "8 soruyu kulaktan cevapla. Önce 6. teli, sonra bir açık teli duyarsın. İkincisinin hangi tel olduğunu söyle."
+      "en": "Answer 8 questions by ear. Tap Play sound, then choose the open string you heard last. In the first 5 questions, string 6 sounds before it. You can play the sound again before you answer.",
+      "tr": "8 soruyu kulaktan cevapla. Sesi çal'a dokun, sonra en son duyduğun açık teli seç. İlk 5 soruda ondan önce 6. tel çalar. Cevaplamadan önce sesi yeniden çalabilirsin."
     },
     "pass": {
       "levelDefault": false,
@@ -73,7 +73,8 @@
           2,
           1
         ],
-        "reference": 6
+        "reference": 6,
+        "aided": 5
       }
     }
   },

@@ -273,6 +273,8 @@ fn fields(kind: &str) -> &'static [&'static str] {
             "names",
             "range",
             "accidentals",
+            "reference",
+            "aided",
         ],
         "melodic_dictation" => &[
             "notes",
@@ -455,6 +457,9 @@ fn is_valid(kind: &str, name: &str, value: &Json) -> bool {
                         .map_or(d.as_str().is_some(), |n| (1..=8).contains(&n))
                 })
             }),
+            // Duyulan açık telden önceki tel ve onun kaç soruda duyulduğu.
+            "reference" => value.as_int().is_some_and(|n| (1..=6).contains(&n)),
+            "aided" => value.as_int().is_some(),
             "baseBpm" => rising(value, 30, 240),
             "deltaPercent" => rising(value, 1, 100),
             // Şema en çok 15 perde çizer (Dart `fretboard`).

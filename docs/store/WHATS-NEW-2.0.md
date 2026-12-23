@@ -166,9 +166,9 @@ Counts below are file counts under `content/v1/<course>/`, test files (`*-test.j
 
 | Claim | 1.0.2 (shipped; how absence was shown) | main (open) |
 |---|---|---|
-| More guitar lessons | `origin/release/1.0.2`: 240 files, 5 are tests, so 235 lessons; the live text says 240 (it counts tests too) | 273 files, 5 tests, 268 lessons (`python3 tool/count_lessons.py`): 33 more lessons. Row "Guitar course" (open) |
+| More guitar lessons | `origin/release/1.0.2`: 240 files, 5 are tests, so 235 lessons; the live text says 240 (it counts tests too) | 274 files, 5 tests, 269 lessons (`python3 tool/count_lessons.py`): 34 more lessons. Row "Guitar course" (open) |
 | More ear training lessons | `origin/release/1.0.2`: 50 files, 2 tests, 48 lessons; the live text says 50 | 71 files, 2 tests, 69 lessons: 21 more lessons. Row "Ear course" (open) |
-| Level 1 of each course is longer (so more is free) | Level 1 = `<course>-s1-*` lesson files: guitar 39, ear 24 (`git ls-tree` on the 1.0.2 tree); live text says 40 and 25 lessons | guitar 48, ear 33 (measured by `tools/validate_store_listing_counts.py`, which the description numbers follow); free scope `lib/app/course_access.dart:15-18` |
+| Level 1 of each course is longer (so more is free) | Level 1 = `<course>-s1-*` lesson files: guitar 39, ear 24 (`git ls-tree` on the 1.0.2 tree); live text says 40 and 25 lessons | guitar 49, ear 33 (measured by `tools/validate_store_listing_counts.py`, which the description numbers follow); free scope `lib/app/course_access.dart:15-18` |
 | Ear training lists drills you found tricky, with "Practise again" | `git grep -i "found tricky" origin/release/1.0.2 -- lib assets/l10n` finds nothing; `ear_weak_points*` is not in the 1.0.2 `lib` | `lib/app/course/ear_weak_points_copy.dart:14,25`; card shown by `lib/app/practice/loop/v1_practice_list_screen.dart:519`; inventory row "Ear weak points and review due" (open) |
 | Settings "Help and feedback" row opens the support page | `git grep -i "help and feedback" origin/release/1.0.2 -- lib assets/l10n/en.json` finds nothing; no `settings_help_row.dart` | `lib/app/screens/settings_help_row.dart:88`, placed in Settings at `lib/app/screens/settings_screen.dart:142`; string in `assets/l10n/en.json` |
 
@@ -191,7 +191,7 @@ These are the descriptions' claims, not news. Rows are those of Table B in `docs
 | 3 | Checkpoint per module; unmeasurable lessons end in a self-check labelled self-reported | `assets/l10n/en.json`: "This checkpoint opens the next module.", "Progress is marked as self-reported." |
 | 4 | Tempo ladder and "Wait for me" | `assets/l10n/en.json`: "The tempo ladder", "Wait for me: On" |
 | 5 | The weekly goal counts the days of practice, the streak the weeks that reach it; results are saved on this phone and not synced between devices | Row "Weekly goal and weekly streak (local)" (open); `PRIVACY-DECLARATIONS-2.0.md` table 1 rows 9 and 10; flag `ostinatoProgressSyncAvailable` false. The declarations do not verify OS backup, so the text does not say results never leave the phone. |
-| 6 | Totals and per-course lesson and test counts | `python3 tool/count_lessons.py` (guitar 268 + 5, ear 69 + 2, total 337 + 7 at this main); gate `tools/validate_store_listing_counts.py` |
+| 6 | Totals and per-course lesson and test counts | `python3 tool/count_lessons.py` (guitar 269 + 5, ear 69 + 2, total 338 + 7 at this main); gate `tools/validate_store_listing_counts.py` |
 | 7 | Level tests go part by part | Row "Level tests (part by part)" (open); `assets/l10n/en.json` "retake only that part" |
 | 8 | Ear drills on intervals, chords, scales, rhythm, melody; clapping lessons | Row "Ear course" (open); `ostinatoEarTrainingOpen` true; clapping measurement on a phone is "device" in the inventory: not verified on a device |
 | 9 | Drills you found tricky are listed and can be practised again | Row "Ear weak points and review due" (open) |

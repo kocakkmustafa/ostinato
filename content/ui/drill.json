@@ -778,8 +778,8 @@
     },
     {
       "id": "openStringAfter",
-      "en": "String {v0} sounds first. Which open string comes second?",
-      "tr": "Önce {v0}. tel çalar. İkinci çalan hangi açık tel?"
+      "en": "String {v0} sounds first. Which open string do you hear after it?",
+      "tr": "Önce {v0}. tel çalar. Ondan sonra hangi açık teli duyuyorsun?"
     },
     {
       "id": "openStringOption",
