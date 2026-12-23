@@ -230,6 +230,11 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
   /// A checkpoint run part by part by the test flow.
   bool get _hasTestFlow => _l.lesson.practice.sections.isNotEmpty;
 
+  /// O2-166: a test the app judges at the keys. Its parts bring their own
+  /// listening, and no checklist can stand in for playing them.
+  bool get _playedTest =>
+      _l.lesson.practice.sections.any((s) => s.kind == V1SectionKind.keys);
+
   Future<void> _openTestFlow() async {
     final store =
         widget.testFlow ??
@@ -410,11 +415,7 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
 
   UiCopy get _banner => switch (_l.availability) {
     // Test flow and singing alternatives come before the generic banners.
-    _
-        when _l.lesson.practice.sections.any(
-          (s) => s.kind == V1SectionKind.keys,
-        ) =>
-      TestFlowCopy.bannerPlayed,
+    _ when _playedTest => TestFlowCopy.bannerPlayed,
     _ when _hasTestFlow => TestFlowCopy.banner,
     _ when _voice != null => VoiceCopy.banner,
     _ when _piano != null => PianoCopy.banner,
@@ -441,7 +442,7 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
 
   UiCopy? get _reason => switch (_l.reason) {
     // Its banner says how the lesson runs; the others speak of a guitar line.
-    _ when _voice != null || _piano != null => null,
+    _ when _voice != null || _piano != null || _playedTest => null,
     V1PendingReason.chords => V1CourseCopy.reasonChords,
     V1PendingReason.pitchTrack => V1CourseCopy.reasonPitchTrack,
     V1PendingReason.piano => V1CourseCopy.reasonPiano,
@@ -612,6 +613,16 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
               ]),
             if (_hasTestFlow)
               section(uiText(context, TestFlowCopy.title), [
+                if (_playedTest)
+                  if (lesson.practice.pass.text case final rule?)
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: OstinatoSpace.sm),
+                      child: Text(
+                        rule.of(context),
+                        key: const Key('v1-reader-pass-rule'),
+                        style: body,
+                      ),
+                    ),
                 FilledButton.icon(
                   key: const Key('v1-reader-test-flow'),
                   onPressed: () => unawaited(_openTestFlow()),
@@ -683,7 +694,8 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
             if (lesson.referenceAudio.kinds.isNotEmpty &&
                 !_isTuner &&
                 _voice == null &&
-                _piano == null)
+                _piano == null &&
+                !_playedTest)
               section(uiText(context, V1CourseCopy.readerReference), [
                 if (_referenceScore case final score?)
                   ReferenceListenBar(
@@ -777,6 +789,16 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
   ) {
     final palette = OstinatoPalette.of(context);
     final allTicked = _ticks.every((t) => t);
+    final status = Text(
+      uiText(context, _doneCopy),
+      key: const Key('v1-reader-status'),
+      style: hankenText(
+        size: OstinatoType.small,
+        color: palette.textMuted,
+        height: 1.4,
+      ),
+    );
+    if (_playedTest) return [if (done) status];
     return [
       Padding(
         padding: const EdgeInsets.only(top: OstinatoSpace.lg),
@@ -802,15 +824,7 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
           title: Text(items[i], style: body),
         ),
       if (done)
-        Text(
-          uiText(context, _doneCopy),
-          key: const Key('v1-reader-status'),
-          style: hankenText(
-            size: OstinatoType.small,
-            color: palette.textMuted,
-            height: 1.4,
-          ),
-        )
+        status
       else ...[
         if (!allTicked)
           Text(
@@ -841,7 +855,8 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
         const SizedBox(height: OstinatoSpace.sm),
         FilledButton(
           key: const Key('v1-reader-mark-done'),
-          onPressed: allTicked &&
+          onPressed:
+              allTicked &&
                   !_saving &&
                   (!_cameraDrill || _drillPassed) &&
                   (_voice == null || _sung)

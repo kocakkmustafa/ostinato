@@ -2528,6 +2528,11 @@
 "1168c645308a8d40":"Prima senti una battuta di clic, poi suoni insieme al clic. La precisione ritmica non viene valutata.",
 "3eca322411ad1891":"Torna al test",
 "cbb2102dc91dafe8":"Questo è un solo tentativo. Quando finisce, torna al test; per un altro tentativo, ricomincia la parte.",
-"dfe7f62d22fad602":"Questo test procede parte per parte. Suoni o batti ogni parte e l'app la valuta. La pagina di ogni parte mostra che cosa usa l'app per farlo."
+"dfe7f62d22fad602":"Questo test procede parte per parte. Suoni ogni parte o batti le mani e l'app la valuta. La pagina di ogni parte mostra che cosa usa l'app per farlo.",
+"fd04bc26efe2e1ef":"Questo tentativo non conta. Torna al test e ricomincia la parte.",
+"7bbc8a3a7a076a3e":"Questa parte non può funzionare senza accesso al microfono. Consentilo nelle Impostazioni, poi avvia di nuovo. Non è stato valutato nulla.",
+"87f7323ef483cf86":"In uso ora: nulla. Collega una tastiera o scegli il microfono per iniziare.",
+"2b65663dd5d86cb1":"Suona i tasti uno dopo l'altro, con la mano che vuoi. Non c'è una pulsazione da seguire.",
+"38c68b1b24b03267":"Sentite chiaramente: {v0} su {v1}. In un test le altre contano come non suonate."
 }
 }

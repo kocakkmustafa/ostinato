@@ -2528,6 +2528,11 @@
 "1168c645308a8d40":"Tu entends d’abord une mesure de clics, puis tu joues avec le clic. Ton timing n’est pas évalué.",
 "3eca322411ad1891":"Retour au test",
 "cbb2102dc91dafe8":"C'est un seul essai. Quand il se termine, reviens au test ; pour un autre essai, relance la partie.",
-"dfe7f62d22fad602":"Ce test avance partie par partie. Tu joues ou frappes chaque partie et l'app l'évalue. La page de chaque partie montre ce que l'app utilise pour cela."
+"dfe7f62d22fad602":"Ce test avance partie par partie. Tu joues chaque partie ou tu la frappes dans tes mains et l'app l'évalue. La page de chaque partie montre ce que l'app utilise pour cela.",
+"fd04bc26efe2e1ef":"Cet essai ne compte pas. Reviens au test et recommence la partie.",
+"7bbc8a3a7a076a3e":"Cette partie ne peut pas fonctionner sans accès au microphone. Autorise-le dans les Réglages, puis démarre à nouveau. Rien n'a été évalué.",
+"87f7323ef483cf86":"Utilisé en ce moment : rien. Connecte un clavier ou choisis le microphone pour commencer.",
+"2b65663dd5d86cb1":"Joue les touches l'une après l'autre, avec la main de ton choix. Il n'y a pas de pulsation à suivre.",
+"38c68b1b24b03267":"Entendues clairement : {v0} sur {v1}. Dans un test, les autres comptent comme non jouées."
 }
 }
