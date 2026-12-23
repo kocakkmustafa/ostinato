@@ -133,7 +133,6 @@ void main() {
           checksFactory: (_) => Checks05f(),
           controllerFactory: rig.factory,
           seed: 1,
-          ghostOpen: true,
           ghostStore: MemoryGhostStore(state),
           tunerOpener: (_) async {},
         ),

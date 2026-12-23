@@ -79,27 +79,12 @@ void main() {
   late final catalog = catalog05f();
   setUp(resetAudioCaptureCoordinatorForTest);
 
-  group('05g-1 bayrak', () {
-    testWidgets('05g-1: bayrak KAPALI: Yardim satiri HIC gorunmez', (t) async {
-      final rig = Rig05f();
-      await boot05f(t, stage05g(rig, catalog, ghost: false));
-      await _openShelf(t);
-      expect(find.byKey(const Key('stage-shelf')), findsOneWidget);
-      expect(find.byKey(const Key('stage-pin-metronome')), findsOneWidget);
-      expect(find.byKey(const Key('stage-help-row')), findsNothing);
-      expect(find.text('Yardım'), findsNothing);
-      expect(find.byKey(const Key('ghost-help-surface')), findsNothing);
-      // pratik aynen: Cal var, eski Hayalet paneli yok
-      expect(find.byKey(const Key('practice-start')), findsOneWidget);
-      expect(find.byKey(const Key('ghost-toggle')), findsNothing);
-      await dispose05f(t, rig);
-    });
-
-    testWidgets('05g-1: bayrak ACIK: Yardim satiri gorunur, yuzey acilir', (
+  group('05g-1 Yardim', () {
+    testWidgets('05g-1: Yardim satiri gorunur, yuzey acilir', (
       t,
     ) async {
       final rig = Rig05f();
-      await boot05f(t, stage05g(rig, catalog, ghost: true));
+      await boot05f(t, stage05g(rig, catalog));
       await _openShelf(t);
       expect(find.byKey(const Key('stage-help-row')), findsOneWidget);
       expect(find.text('Yardım'), findsOneWidget);
@@ -119,11 +104,6 @@ void main() {
       expect(find.byKey(const Key('ghost-toggle')), findsNothing);
       await dispose05f(t, rig);
     });
-
-    // ÖNCEDEN KARSILANIYOR (dosya:satir): eski paneli sahnede gostermez:
-    // lib/app/practice/loop/practice_loop_screen.dart:72 (ghostScreen varsayilan
-    // ostinatoGhostScreenOpen=false), sahne `ghostScreen:` vermez
-    // (stage_home_screen.dart PracticeLoopScreen cagrisi).
   });
 
   group('05g-2 dort basamak matrisi', () {

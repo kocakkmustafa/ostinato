@@ -72,7 +72,7 @@ void main() {
     addTearDown(b.platformDispatcher.views.first.resetDevicePixelRatio);
   });
 
-  Future<void> toLastStep(WidgetTester t, {required bool stageOpen}) async {
+  Future<void> toLastStep(WidgetTester t) async {
     await t.pumpWidget(
       ContentRepositoryScope(
         repo: repo,
@@ -85,7 +85,6 @@ void main() {
             repo: repo,
             store: InMemoryOnboardingStore(),
             onFinished: () {},
-            stageHomeOpen: stageOpen,
           ),
         ),
       ),
@@ -109,18 +108,10 @@ void main() {
       )
       .data!;
 
-  testWidgets('stage closed: the last button still says "Open the library"', (
+  testWidgets('the last button says "Start", no library', (
     t,
   ) async {
-    await toLastStep(t, stageOpen: false);
-    expect(primaryLabel(t), _openLibrary.$1);
-    expect(t.takeException(), isNull);
-  });
-
-  testWidgets('stage open: the last button says "Start", no library', (
-    t,
-  ) async {
-    await toLastStep(t, stageOpen: true);
+    await toLastStep(t);
     expect(primaryLabel(t), _start.$1);
     expect(find.textContaining('library'), findsNothing);
     expect(find.textContaining('Library'), findsNothing);

@@ -44,8 +44,7 @@ class ToolShelf extends StatelessWidget {
   final bool pinned;
   final ValueChanged<bool> onPinned;
 
-  /// OST-UX-05g: the Ghost state; null = the flag is closed and the help row
-  /// does not exist at all.
+  /// OST-UX-05g: the Ghost state; null = there is no help row at all.
   final GhostState? ghost;
   final ValueChanged<GhostLevel>? onGhostSelect;
   final bool helpOpen;

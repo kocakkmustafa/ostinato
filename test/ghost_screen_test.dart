@@ -1,6 +1,7 @@
 // OST-P0-07 — Hayalet Ekran: rehberler ölçülü, tekrarlı başarıyla kademeli
 // azalır; güvenilmez ölçümde ilerleme ve "yetkinlik" iddiası yoktur; kullanıcı
-// her an geri açabilir; başla/durdur hiç gizlenmez. Bayrak KAPALI = eski ekran.
+// her an geri açabilir; başla/durdur hiç gizlenmez (O2-073: bayrak yok, düz
+// pratikte hep var; sahnenin kendi Yardım'ı, ritim dersinin hiç kademesi yok).
 import 'dart:convert';
 import 'dart:io';
 import 'dart:math' as math;
@@ -12,7 +13,6 @@ import 'package:ostinato/app/app_message_ids.dart';
 import 'package:ostinato/app/audio/audio_capture_channel.dart';
 import 'package:ostinato/app/audio/audio_input_controller.dart';
 import 'package:ostinato/app/curriculum/v1_lesson.dart';
-import 'package:ostinato/app/ostinato_release_policy.dart';
 import 'package:ostinato/app/practice/loop/ghost_screen.dart';
 import 'package:ostinato/app/practice/loop/ghost_screen_copy.dart';
 import 'package:ostinato/app/practice/loop/listen_try_fix.dart';
@@ -55,10 +55,6 @@ void main() {
   setUp(resetAudioCaptureCoordinatorForTest);
 
   group('politika (saf)', () {
-    test('bayrak varsayılan KAPALI', () {
-      expect(ostinatoGhostScreenOpen, isFalse);
-    });
-
     test('rehber kümeleri kademeli azalır, öğrenmede hepsi açık', () {
       expect(
         GhostScreenPolicy.guidesFor(GhostStage.learn),
@@ -257,7 +253,6 @@ void main() {
 
     Future<PracticeSessionController> pump(
       WidgetTester tester, {
-      required bool ghost,
       required AudioInputController audio,
       required Future<NoteJudgement> Function(NoteJudgeRequest) analyzer,
     }) async {
@@ -269,7 +264,6 @@ void main() {
             lesson: lesson(),
             progress: _Memory(),
             seed: 1,
-            ghostScreen: ghost,
             controllerFactory: (score, tempo, criteria) =>
                 controller = PracticeSessionController(
                   score: score,
@@ -337,33 +331,13 @@ void main() {
       'listen': find.byType(ReferenceListenBar),
     };
 
-    testWidgets('bayrak KAPALI: tüm rehberler, yeni widget ve metin yok', (
+    testWidgets('anahtar kapalı: rehberlerin hepsi görünür', (
       tester,
     ) async {
       await setView(tester);
       final channel = FakeAudioCaptureChannel();
       final audio = newAudio(channel);
-      await pump(tester, ghost: false, audio: audio, analyzer: silent);
-      expect(find.byType(PracticeTabStrip), findsOneWidget);
-      expect(find.byType(ReferenceListenBar), findsOneWidget);
-      expect(find.byKey(const Key('ghost-toggle')), findsNothing);
-      expect(find.byKey(const Key('ghost-status')), findsNothing);
-      expect(find.byKey(const Key('ghost-line-hidden')), findsNothing);
-      for (final c in GhostScreenCopy.all) {
-        expect(find.text(c.$1), findsNothing);
-      }
-      expect(find.byKey(const Key('practice-start')), findsOneWidget);
-      await tester.pumpWidget(const SizedBox());
-      await tester.runAsync(audio.dispose);
-    });
-
-    testWidgets('bayrak AÇIK, anahtar kapalı: rehberlerin hepsi görünür', (
-      tester,
-    ) async {
-      await setView(tester);
-      final channel = FakeAudioCaptureChannel();
-      final audio = newAudio(channel);
-      await pump(tester, ghost: true, audio: audio, analyzer: silent);
+      await pump(tester, audio: audio, analyzer: silent);
       expect(find.byKey(const Key('ghost-toggle')), findsOneWidget);
       for (final f in guideFinders.values) {
         expect(f, findsOneWidget);
@@ -383,7 +357,6 @@ void main() {
         final audio = newAudio(channel);
         final c = await pump(
           tester,
-          ghost: true,
           audio: audio,
           analyzer: clear,
         );
@@ -431,7 +404,7 @@ void main() {
       await setView(tester);
       final channel = FakeAudioCaptureChannel();
       final audio = newAudio(channel);
-      final c = await pump(tester, ghost: true, audio: audio, analyzer: silent);
+      final c = await pump(tester, audio: audio, analyzer: silent);
       await tester.tap(find.byKey(const Key('ghost-toggle')));
       await tester.pump();
       for (var i = 0; i < 3; i++) {
@@ -453,7 +426,6 @@ void main() {
         final audio = newAudio(channel);
         final c = await pump(
           tester,
-          ghost: true,
           audio: audio,
           analyzer: clear,
         );
@@ -489,7 +461,7 @@ void main() {
       await setView(tester);
       final channel = FakeAudioCaptureChannel();
       final audio = newAudio(channel);
-      final c = await pump(tester, ghost: true, audio: audio, analyzer: clear);
+      final c = await pump(tester, audio: audio, analyzer: clear);
       await tester.tap(find.byKey(const Key('ghost-toggle')));
       await tester.pump();
       for (var i = 0; i < 2; i++) {
@@ -510,7 +482,6 @@ void main() {
         final audio = newAudio(channel);
         final c = await pump(
           tester,
-          ghost: true,
           audio: audio,
           analyzer: clear,
         );

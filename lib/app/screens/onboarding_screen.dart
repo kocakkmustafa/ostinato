@@ -54,16 +54,11 @@ class OnboardingScreen extends StatefulWidget {
     required this.repo,
     required this.store,
     required this.onFinished,
-    this.stageHomeOpen = false,
   });
 
   final ContentRepository repo;
   final OnboardingStore store;
   final VoidCallback onFinished;
-
-  /// The stage home is the root after the welcome (OST-167): the last button
-  /// must not name a library that is not there.
-  final bool stageHomeOpen;
 
   @override
   State<OnboardingScreen> createState() => _OnboardingScreenState();
@@ -105,13 +100,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 ),
                 child: PrimaryButton(
                   key: const Key('onboarding-primary'),
-                  label: widget.stageHomeOpen
-                      ? localized(context, 'Start', 'Başlat')
-                      : localized(
-                          context,
-                          'Open the library',
-                          'Kütüphaneyi aç',
-                        ),
+                  // The stage is the root after the welcome (OST-167): the
+                  // button never names a library that does not open.
+                  label: localized(context, 'Start', 'Başlat'),
                   onPressed: _finish,
                 ),
               ),

@@ -133,7 +133,6 @@ Widget _stage(
   Rig05f rig,
   V1CourseCatalog catalog,
   _Recorder recorder, {
-  bool ghost = false,
   GhostStore? ghostStore,
   WidgetBuilder? earScreenBuilder,
 }) => practiceHost(
@@ -147,8 +146,7 @@ Widget _stage(
       checksFactory: (_) => Checks05f(),
       controllerFactory: rig.factory,
       seed: 1,
-      ghostOpen: ghost,
-      ghostStore: ghostStore,
+      ghostStore: ghostStore ?? MemoryGhostStore(),
       tunerOpener: (_) async {},
       earScreenBuilder: earScreenBuilder,
       weeklyGoalRecorder: (account) {
@@ -218,7 +216,7 @@ void main() {
     final rig = Rig05f();
     final rec = _Recorder();
     final store = MemoryGhostStore();
-    await boot05f(t, _stage(rig, catalog, rec, ghost: true, ghostStore: store));
+    await boot05f(t, _stage(rig, catalog, rec, ghostStore: store));
     await _finishOnStage(t, _event());
     expect(rec.calls, hasLength(1));
     expect(store.state.validRuns, 1);
@@ -233,7 +231,7 @@ void main() {
     final rig = Rig05f();
     final rec = _Recorder()..failSync = true;
     final store = MemoryGhostStore();
-    await boot05f(t, _stage(rig, catalog, rec, ghost: true, ghostStore: store));
+    await boot05f(t, _stage(rig, catalog, rec, ghostStore: store));
     await _finishOnStage(t, _event());
     expect(t.takeException(), isNull);
     expect(store.state.validRuns, 1, reason: 'Ghost runs after a sync failure');
