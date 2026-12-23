@@ -40,7 +40,10 @@ import 'package:flutter_test/flutter_test.dart';
 // O2-052-R: core#114 (silinen hesabın aboneliği yalnız "Satın almaları geri
 // yükle" ile taşınır, motion_entitlements); kalanı sunucu, araç, test ve
 // belge; önceki pin 8add441.
-const String _corePin = '6bcbbda197943a24b3167b15b2a6376941243ff8';
+// O2-059: core#118 (ödemeden önce sunucuya sorma, yaşı eksik satın almanın
+// kendi reddi; motion_entitlements) ve core#117 (deneme denetimi); kalanı
+// sunucu, araç, test ve belge; önceki pin 6bcbbda.
+const String _corePin = 'a82ccbf27953afe641f048849478e114e8169985';
 const String _coreUrl = 'https://github.com/kocakkmustafa/motion-core.git';
 const String _coreVersion = '0.13.0'; // motion_core kilit sürümü
 const String _contentVersion = '0.1.0'; // motion_content kilit sürümü

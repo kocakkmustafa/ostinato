@@ -1,8 +1,17 @@
 package com.yulalab.ostinato
 
+import android.content.Context
+import android.content.pm.ApplicationInfo
+import android.content.pm.PackageManager
+import android.media.midi.MidiDeviceInfo
+import android.media.midi.MidiManager
+import android.os.Bundle
+import android.os.Handler
 import io.flutter.plugin.common.EventChannel
 import org.junit.Assert.*
 import org.junit.Test
+import org.mockito.Mockito.mock
+import org.mockito.Mockito.`when`
 
 class MidiInputTest {
   private class FakeSystem : MidiSystem {
@@ -40,7 +49,8 @@ class MidiInputTest {
     override fun success(event: Any?) {
       val e = event as Map<*, *>
       val bytes = (e["bytes"] as? ByteArray)?.joinToString(" ") { "%02x".format(it) }
-      log += listOfNotNull(e["type"], e["id"], bytes, (e["timeUs"] as Long?)?.let { "@$it" }).joinToString(" ")
+      val radio = "bluetooth".takeIf { e["bluetooth"] == true }
+      log += listOfNotNull(e["type"], e["id"], radio, bytes, (e["timeUs"] as Long?)?.let { "@$it" }).joinToString(" ")
     }
     override fun error(code: String, message: String?, details: Any?) { log += "error $code" }
     override fun endOfStream() = fail("the stream must stay open")
@@ -126,6 +136,64 @@ class MidiInputTest {
     system.added!!(MidiDeviceEntry(9, "Lamp", emptyList()))
     assertEquals(1, system.opens)
     assertEquals(listOf("ready", "connected 7:0"), sink.log)
+  }
+
+  @Test fun aKeyboardWithoutANameIsShownByItsProductThenItsMaker() {
+    fun of(name: String? = null, product: String? = null, maker: String? = null) =
+      keyboardName(mapOf("name" to name, "product" to product, "manufacturer" to maker)::get)
+    // A name stays exactly as it is, spaces included: measured delays are kept by it.
+    assertEquals(KeyboardName(" Keys ", null), of(name = " Keys ", product = "P-1", maker = "Maker"))
+    assertEquals(KeyboardName("P-1", "Maker\nP-1"), of(product = "P-1", maker = "Maker"))
+    assertEquals(KeyboardName("P-1", "Maker\nP-1"), of(name = " ", product = "P-1", maker = "Maker"))
+    // One of the two alone does not tell which model it is: "USB MIDI" may be anybody's.
+    assertEquals(KeyboardName("P-1", ""), of(name = "", product = "P-1", maker = " "))
+    assertEquals(KeyboardName("Maker", ""), of(product = " ", maker = "Maker"))
+    assertEquals(KeyboardName("", ""), of())
+  }
+
+  /** As the virtual keyboard comes: `manufacturer` and `product`, no `name`. */
+  @Test fun androidsListGivesAKeyboardWithoutANameItsProduct() {
+    val properties = mock(Bundle::class.java)
+    `when`(properties.getString("manufacturer")).thenReturn("Maker")
+    `when`(properties.getString("product")).thenReturn("P-1")
+    val port = mock(MidiDeviceInfo.PortInfo::class.java)
+    `when`(port.type).thenReturn(MidiDeviceInfo.PortInfo.TYPE_OUTPUT)
+    val info = mock(MidiDeviceInfo::class.java)
+    `when`(info.id).thenReturn(7)
+    `when`(info.type).thenReturn(MidiDeviceInfo.TYPE_USB)
+    `when`(info.properties).thenReturn(properties)
+    `when`(info.ports).thenReturn(arrayOf(port))
+    val manager = mock(MidiManager::class.java)
+    @Suppress("DEPRECATION")
+    `when`(manager.devices).thenReturn(arrayOf(info))
+    val packages = mock(PackageManager::class.java)
+    `when`(packages.hasSystemFeature(PackageManager.FEATURE_MIDI)).thenReturn(true)
+    val context = mock(Context::class.java)
+    `when`(context.applicationInfo).thenReturn(mock(ApplicationInfo::class.java))
+    `when`(context.packageManager).thenReturn(packages)
+    `when`(context.getSystemService(Context.MIDI_SERVICE)).thenReturn(manager)
+    assertEquals(
+      listOf(MidiDeviceEntry(7, "P-1", listOf(0), model = "Maker\nP-1")),
+      AndroidMidiSystem(context, mock(Handler::class.java)).devices(),
+    )
+  }
+
+  @Test fun onlyAKeyboardWithoutANameIsReportedWithItsModel() {
+    system.connected = listOf(keys, MidiDeviceEntry(8, "P-1", listOf(0), model = "Maker/P-1"))
+    val events = mutableListOf<Any?>()
+    input.setVisible(true)
+    input.onListen(null, object : EventChannel.EventSink {
+      override fun success(event: Any?) { events += event }
+      override fun error(code: String, message: String?, details: Any?) = fail(code)
+      override fun endOfStream() = Unit
+    })
+    assertEquals(
+      listOf(
+        mapOf("type" to "connected", "id" to "7:0", "name" to "Keys", "bluetooth" to false),
+        mapOf("type" to "connected", "id" to "8:0", "name" to "P-1", "bluetooth" to false, "model" to "Maker/P-1"),
+      ),
+      events.drop(1),
+    )
   }
 
   @Test fun twoOutputsAreTwoSources() {
@@ -224,6 +292,125 @@ class MidiInputTest {
     input.setVisible(false)
     runLater()
     assertEquals(3, system.opens)
+  }
+
+  private class FakeLink : BluetoothLink {
+    val asked = mutableListOf<String>()
+    override fun paired() = setOf("AA")
+    override fun open(address: String, opened: (AutoCloseable?) -> Unit) { asked += address }
+    var connected = true
+    override fun isConnected(address: String) = connected
+  }
+
+  private val radioKeys = MidiDeviceEntry(9, "Radio", listOf(0), bluetoothAddress = "AA")
+
+  @Test fun bluetoothIsReadOnlyWhenDartAsksForIt() {
+    system.connected = listOf(keys, radioKeys)
+    val link = FakeLink()
+    val input = MidiInput(system, { _, _ -> }, { nowNs }, BluetoothKeyboards(link) { _, _ -> })
+    input.setVisible(true)
+    input.onListen(null, sink)
+    input.onListen(mapOf("bluetooth" to false), sink)
+    assertEquals(listOf("ready", "connected 7:0", "ready", "connected 7:0"), sink.log)
+    assertEquals(emptyList<String>(), link.asked)
+    input.onListen(mapOf("bluetooth" to true), sink)
+    assertEquals(listOf("ready", "connected 7:0", "connected 9:0 bluetooth"), sink.log.drop(4))
+    assertEquals(listOf("AA"), link.asked)
+  }
+
+  @Test fun aListedBluetoothKeyboardIsReportedOnlyOnceItIsConnected() {
+    val waits = mutableListOf<() -> Unit>()
+    val link = FakeLink().apply { connected = false }
+    val input = MidiInput(system, { _, work -> waits += work }, { nowNs }, BluetoothKeyboards(link) { _, _ -> })
+    fun pass() = waits.toList().also { waits.clear() }.forEach { it() }
+    input.setVisible(true)
+    input.onListen(mapOf("bluetooth" to true), sink)
+    system.added!!(radioKeys)
+    pass()
+    system.removed!!(9)
+    pass()
+    assertEquals(listOf("ready"), sink.log)
+    assertEquals(0, waits.size)
+    assertEquals(0, system.opens)
+    system.added!!(radioKeys)
+    link.connected = true
+    pass()
+    assertEquals(listOf("ready", "connected 9:0 bluetooth"), sink.log)
+    assertEquals(1, system.opens)
+  }
+
+  @Test fun aLostBluetoothKeyboardIsReportedAndAskedForAgainWhileVisible() {
+    val waits = mutableListOf<Pair<Long, () -> Unit>>()
+    val link = FakeLink()
+    val input = MidiInput(system, { _, _ -> }, { nowNs }, BluetoothKeyboards(link) { ms, work -> waits += ms to work })
+    input.setVisible(true)
+    input.onListen(mapOf("bluetooth" to true), sink)
+    system.added!!(radioKeys)
+    system.removed!!(9)
+    assertEquals(listOf("ready", "connected 9:0 bluetooth", "lost 9:0 @1000"), sink.log)
+    waits.single { it.first == BluetoothKeyboards.RETRY_MS }.second()
+    assertEquals(2, link.asked.size)
+    waits.clear()
+    system.added!!(radioKeys)
+    system.removed!!(9)
+    input.setVisible(false)
+    waits.single { it.first == BluetoothKeyboards.RETRY_MS }.second()
+    assertEquals(2, link.asked.size)
+    input.setVisible(true)
+    assertEquals(3, link.asked.size)
+  }
+
+  @Test fun aBrokenLinkEndsTheKeyboardAlsoWhenAndroidSaysNothing() {
+    val waits = mutableListOf<() -> Unit>()
+    val retries = mutableListOf<Pair<Long, () -> Unit>>()
+    val link = FakeLink()
+    val input = MidiInput(system, { _, w -> waits += w }, { nowNs }, BluetoothKeyboards(link) { ms, w -> retries += ms to w })
+    fun pass() = waits.toList().also { waits.clear() }.forEach { it() }
+    input.setVisible(true)
+    input.onListen(mapOf("bluetooth" to true), sink)
+    system.added!!(radioKeys)
+    pass()
+    assertEquals(listOf("ready", "connected 9:0 bluetooth"), sink.log)
+    link.connected = false
+    pass()
+    assertEquals("lost 9:0 @1000", sink.log.last())
+    retries.single { it.first == BluetoothKeyboards.RETRY_MS }.second()
+    assertEquals(2, link.asked.size)
+    // The late word about the old device leaves the new try alone.
+    retries.clear()
+    system.removed!!(9)
+    assertEquals(0, retries.size)
+    system.added!!(radioKeys)
+    link.connected = true
+    pass()
+    assertEquals(listOf("lost 9:0 @1000", "connected 9:0 bluetooth"), sink.log.drop(2))
+    // Listed and gone again before it connected: asked for again soon, not after the long limit.
+    link.connected = false
+    system.removed!!(9)
+    retries.single { it.first == BluetoothKeyboards.RETRY_MS }.second()
+    assertEquals(3, link.asked.size)
+    retries.clear()
+    system.added!!(radioKeys)
+    system.removed!!(9)
+    retries.single { it.first == BluetoothKeyboards.RETRY_MS }.second()
+    assertEquals(4, link.asked.size)
+    // The same listed device under a later attempt: when it goes, it is asked for again too.
+    retries.clear()
+    system.added!!(radioKeys)
+    link.connected = true
+    pass()
+    link.connected = false
+    pass()
+    retries.single { it.first == BluetoothKeyboards.RETRY_MS }.second()
+    link.connected = true
+    pass()
+    retries.clear()
+    system.removed!!(9)
+    retries.single { it.first == BluetoothKeyboards.RETRY_MS }.second()
+    assertEquals(6, link.asked.size)
+    input.setVisible(false)
+    pass()
+    assertEquals(0, waits.size)
   }
 
   @Test fun noMidiAndARefusingSystemAreErrorsNotCrashes() {
