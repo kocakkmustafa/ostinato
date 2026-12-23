@@ -28,8 +28,9 @@ final class BluetoothPairing extends ChangeNotifier {
     _keyboard.sources.addListener(_sourcesChanged);
   }
 
-  /// A chosen keyboard that has not appeared after this time is not coming.
-  static const connectLimit = Duration(seconds: 20);
+  /// The phone's own try ends after about 30 s. After that the page says that
+  /// nothing was connected; a keyboard that comes later takes the message away.
+  static const connectLimit = Duration(seconds: 30);
 
   final MidiBluetoothPort _port;
   final MidiKeyboard _keyboard;
@@ -64,9 +65,9 @@ final class BluetoothPairing extends ChangeNotifier {
         });
       }
       final chosen = await _port.choose();
-      // The keyboard may have appeared while the list was still open.
-      if (_disposed || _step != BluetoothPairingStep.choosing) return;
-      if (!chosen) return _settle();
+      if (_disposed) return;
+      // On iOS the keyboard connects while the list is still open.
+      if (!chosen || _somethingNew) return _settle();
       _set(BluetoothPairingStep.connecting);
       _limit = Timer(connectLimit, _settle);
     } on Object {
@@ -74,10 +75,25 @@ final class BluetoothPairing extends ChangeNotifier {
     }
   }
 
+  bool get _somethingNew =>
+      _connected.length > _before.length ||
+      _connected.any((name) => !_before.contains(name));
+
+  /// While the list is open its answer is waited for: another keyboard that
+  /// comes back meanwhile is not the one being chosen.
   void _sourcesChanged() {
-    if (busy &&
-        (_connected.length > _before.length ||
-            _connected.any((name) => !_before.contains(name)))) {
+    if (_step != BluetoothPairingStep.choosing && _somethingNew) {
+      _set(BluetoothPairingStep.idle);
+    }
+  }
+
+  /// The person was out of the app, maybe in the phone's settings: what was
+  /// said about them may no longer hold. The next tap asks again.
+  void returned() {
+    if (_step
+        case BluetoothPairingStep.denied ||
+            BluetoothPairingStep.blocked ||
+            BluetoothPairingStep.off) {
       _set(BluetoothPairingStep.idle);
     }
   }

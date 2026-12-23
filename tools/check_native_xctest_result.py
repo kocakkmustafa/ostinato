@@ -94,6 +94,8 @@ _TESTS_BY_CLASS = (
     )),
     ("MidiBluetoothTests", (
         "testNothingIsOpenedBeforeDartAsks",
+        "testTheTimeForTheAnswerStartsAfterTheQuestion",
+        "testAKeyboardOutOfReachStaysKnownWhenAnotherIsAdded",
         "testTheQuestionIsWaitedForAndEveryStateHasItsAnswer",
         "testASystemWithoutAnAnswerIsAnErrorAfterAWhile",
         "testChoosingIsTrueOnlyForANewKeyboard",

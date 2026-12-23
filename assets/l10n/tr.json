@@ -11940,10 +11940,10 @@
 "88923c337d348835":"Bu telefon Bluetooth ile klavye bağlayamıyor.",
 "eaafe3db46488a03":"Klavye bağlanmadı. Klavyeyi ve Bluetooth’unu aç, telefona yakın tut.",
 "5b463f8d574286b6":"Klavyen listede yoksa telefonun ayarlarından Konum’u aç: Android arama için buna ihtiyaç duyabilir. Ostinato konumunu istemez.",
-"6ff069e07e12c1c1":"Kablo, ekrandaki tuşlar ya da dersin sunduğu yerde mikrofon da kullanabilirsin.",
+"e857f69fbc672196":"Kablo da kullanabilirsin. Dersin sunduğu yerde ekrandaki tuşlar ya da mikrofon da olur.",
 "904275fa0d7ee8aa":"Eşleşmiş klavyeleri unut",
-"5b72d18cf068dfea":"Zamanlama değerlendirilmedi: bu klavyenin gecikmesi ölçülmedi.",
-"83e9ac480e308985":"Bu klavyenin gecikmesi ölçüldü.",
+"02dbc724bbefddb0":"Zamanlama değerlendirilmedi: bu klavyenin gecikmesi bu ses çıkışı için ölçülmedi.",
+"a941d141753d8e4c":"Bu klavyenin gecikmesi bu ses çıkışı için ölçüldü.",
 "72d48f8c27f1602a":"Gecikmeyi ölç",
 "294877f58093780c":"Dört tık dinle. Sonra gelen sekiz tıkın her biriyle birlikte herhangi bir tuşa bas.",
 "bd35520bc1af94c2":"Tıklar mikrofonla birlikte çalışır; bu yüzden telefonun mikrofon izni isteyebilir. Sesi kullanılmaz, saklanmaz.",
@@ -11951,6 +11951,9 @@
 "2d26a0e2dd89fcd2":"Tıklarla birlikte gelen tuş sayısı az kaldı. Hazır olunca tekrar dene.",
 "c6f18da78c29104a":"Tıklara uzaklıklar gecikmeyi ölçmek için fazla değişkendi. Tekrar deneyebilirsin.",
 "f72fe3d2d1c0c1b2":"Mikrofon izni olmadan gecikme ölçülemez. Notaların yine gelir; yalnız zamanlaması değerlendirilmez.",
-"9d1de4e681ad49fc":"Gecikme bu kez ölçülemedi. Tekrar deneyebilirsin."
+"9d1de4e681ad49fc":"Gecikme bu kez ölçülemedi. Tekrar deneyebilirsin.",
+"945c00098b9669f0":"Android bu izne “Yakındaki cihazlar” der.",
+"3ff9806c71bcb5b4":"Bu telefonun klavye girişi başlamadı.",
+"eb21941e9fba69ec":"Gecikme burada ölçülemiyor: klavye adını vermiyor ya da ses çıkışı bilinmiyor."
 }
 }

@@ -2384,10 +2384,10 @@
 "88923c337d348835":"Questo telefono non può collegare una tastiera via Bluetooth.",
 "eaafe3db46488a03":"Nessuna tastiera è stata collegata. Accendi la tastiera e il suo Bluetooth e tienila vicino al telefono.",
 "5b463f8d574286b6":"Se la tua tastiera non è nell'elenco, attiva la Posizione nelle impostazioni del telefono: Android potrebbe averne bisogno per la ricerca. Ostinato non chiede la tua posizione.",
-"6ff069e07e12c1c1":"Puoi anche usare un cavo, i tasti sullo schermo o il microfono dove la lezione lo prevede.",
+"e857f69fbc672196":"Puoi anche usare un cavo. Dove la lezione lo prevede, vanno bene anche i tasti sullo schermo o il microfono.",
 "904275fa0d7ee8aa":"Dimentica le tastiere abbinate",
-"5b72d18cf068dfea":"Tempo non valutato: il ritardo di questa tastiera non è stato misurato.",
-"83e9ac480e308985":"Il ritardo di questa tastiera è stato misurato.",
+"02dbc724bbefddb0":"Tempo non valutato: il ritardo di questa tastiera non è stato misurato per questa uscita audio.",
+"a941d141753d8e4c":"Il ritardo di questa tastiera è stato misurato per questa uscita audio.",
 "72d48f8c27f1602a":"Misura il ritardo",
 "294877f58093780c":"Ascolta quattro clic. Poi suona un tasto qualsiasi insieme a ciascuno degli otto clic successivi.",
 "bd35520bc1af94c2":"I clic funzionano insieme al microfono, quindi il telefono potrebbe chiedere l'accesso al microfono. Il suono non viene usato né conservato.",
@@ -2395,6 +2395,9 @@
 "2d26a0e2dd89fcd2":"Troppo pochi tasti sono arrivati insieme ai clic. Riprova quando vuoi.",
 "c6f18da78c29104a":"Le distanze dai clic variavano troppo per misurare il ritardo. Puoi riprovare.",
 "f72fe3d2d1c0c1b2":"Senza accesso al microfono il ritardo non si può misurare. Le tue note arrivano lo stesso; solo il loro tempo non viene valutato.",
-"9d1de4e681ad49fc":"Questa volta non è stato possibile misurare il ritardo. Puoi riprovare."
+"9d1de4e681ad49fc":"Questa volta non è stato possibile misurare il ritardo. Puoi riprovare.",
+"945c00098b9669f0":"Android chiama questa autorizzazione “Dispositivi nelle vicinanze”.",
+"3ff9806c71bcb5b4":"L'ingresso per tastiere di questo telefono non si è avviato.",
+"eb21941e9fba69ec":"Qui il ritardo non si può misurare: la tastiera non fornisce un nome o l'uscita audio non è nota."
 }
 }

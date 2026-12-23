@@ -2384,10 +2384,10 @@
 "88923c337d348835":"Ce téléphone ne peut pas connecter un clavier en Bluetooth.",
 "eaafe3db46488a03":"Aucun clavier n'a été connecté. Allume le clavier et son Bluetooth, et garde-le près du téléphone.",
 "5b463f8d574286b6":"Si ton clavier n'est pas dans la liste, active la localisation dans les réglages du téléphone : Android peut en avoir besoin pour la recherche. Ostinato ne demande pas ta position.",
-"6ff069e07e12c1c1":"Tu peux aussi utiliser un câble, les touches à l'écran ou le micro là où une leçon le propose.",
+"e857f69fbc672196":"Tu peux aussi utiliser un câble. Là où une leçon le propose, les touches à l'écran ou le micro conviennent aussi.",
 "904275fa0d7ee8aa":"Oublier les claviers associés",
-"5b72d18cf068dfea":"Timing non évalué : le retard de ce clavier n'a pas été mesuré.",
-"83e9ac480e308985":"Le retard de ce clavier a été mesuré.",
+"02dbc724bbefddb0":"Timing non évalué : le retard de ce clavier n'a pas été mesuré pour cette sortie audio.",
+"a941d141753d8e4c":"Le retard de ce clavier a été mesuré pour cette sortie audio.",
 "72d48f8c27f1602a":"Mesurer le retard",
 "294877f58093780c":"Écoute quatre clics. Joue ensuite n'importe quelle touche avec chacun des huit clics suivants.",
 "bd35520bc1af94c2":"Les clics fonctionnent avec le micro, ton téléphone peut donc demander l'accès au micro. Le son n'est ni utilisé ni conservé.",
@@ -2395,6 +2395,9 @@
 "2d26a0e2dd89fcd2":"Trop peu de touches sont arrivées avec les clics. Réessaie quand tu veux.",
 "c6f18da78c29104a":"Les écarts avec les clics variaient trop pour mesurer un retard. Tu peux réessayer.",
 "f72fe3d2d1c0c1b2":"Sans accès au micro, le retard ne peut pas être mesuré. Tes notes arrivent quand même ; seul leur timing n'est pas évalué.",
-"9d1de4e681ad49fc":"Le retard n'a pas pu être mesuré cette fois. Tu peux réessayer."
+"9d1de4e681ad49fc":"Le retard n'a pas pu être mesuré cette fois. Tu peux réessayer.",
+"945c00098b9669f0":"Android appelle cette autorisation « Appareils à proximité ».",
+"3ff9806c71bcb5b4":"L'entrée clavier de ce téléphone n'a pas démarré.",
+"eb21941e9fba69ec":"Le retard ne peut pas être mesuré ici : le clavier ne donne pas de nom ou la sortie audio est inconnue."
 }
 }

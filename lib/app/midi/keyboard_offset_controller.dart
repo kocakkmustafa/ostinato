@@ -52,18 +52,25 @@ final class KeyboardOffsetController extends ChangeNotifier {
 
   final _subscriptions = <StreamSubscription<Object?>>[];
   final _keys = <int>[];
-  AudioRoute _inputRoute = AudioRoute.unknown;
+  CalibrationRoute? _output;
+  bool _finishing = false;
   int? _rate;
   int? _anchorUs;
   Completer<int>? _anchor;
   int _run = 0;
   bool _disposed = false;
 
+  /// The sound of the step before is still being closed; a start now would be
+  /// refused.
+  bool get closing => _closing > 0;
+  int _closing = 0;
+
   Future<void> start(
     MidiSource source, {
     PracticeAudioCaptureAction? captureAction,
   }) async {
     if (busy ||
+        closing ||
         _disposed ||
         !keyboard.sources.value.any(source.isSameKeyboard)) {
       captureAction?.retire();
@@ -77,7 +84,8 @@ final class KeyboardOffsetController extends ChangeNotifier {
     _rate = null;
     _anchorUs = null;
     _anchor = null;
-    _inputRoute = AudioRoute.unknown;
+    _output = null;
+    _finishing = false;
     _set(KeyboardOffsetPhase.starting);
     keyboard.sources.addListener(_sourcesChanged);
     _subscriptions.addAll([
@@ -116,10 +124,9 @@ final class KeyboardOffsetController extends ChangeNotifier {
     switch (s) {
       case AudioPermissionDenied():
         _fail(KeyboardOffsetFailure.microphone);
-      case AudioCalibrating(:final route):
-        // Another output is another offset.
-        if (_anchorUs != null) return _fail(KeyboardOffsetFailure.other);
-        if (route != AudioRoute.unknown) _inputRoute = route;
+      case AudioCalibrating():
+        // Another output is another offset, and a hole in the sound may be one.
+        if (_anchorUs != null) _fail(KeyboardOffsetFailure.other);
       case AudioStarting() || AudioStreaming():
         break;
       case AudioUnavailable() || AudioSetupFailed() || AudioStopped():
@@ -128,7 +135,7 @@ final class KeyboardOffsetController extends ChangeNotifier {
   }
 
   void _onChunk(AudioChunk c) {
-    if (!busy) return;
+    if (!busy || _finishing) return;
     if (_rate == null) {
       _rate = c.sampleRate;
       unawaited(_startClicks(c.sampleRate));
@@ -146,8 +153,16 @@ final class KeyboardOffsetController extends ChangeNotifier {
       anchorUs +
       (click * calibrationFramesPerBeat(_rate!) * 1e6 / _rate!).round();
 
+  /// What the clicks sound from, never guessed from the microphone.
+  Future<CalibrationRoute?> _readOutput() async =>
+      calibrationRouteOf(AudioRoute.unknown, await environment.read());
+
   Future<void> _startClicks(int rate) async {
     final run = _run;
+    final output = await _readOutput();
+    if (run != _run || !busy) return;
+    if (output == null) return _fail(KeyboardOffsetFailure.other);
+    _output = output;
     final click = calibrationClick(rate);
     final wait = _anchor = Completer<int>();
     int? anchor;
@@ -173,6 +188,7 @@ final class KeyboardOffsetController extends ChangeNotifier {
   }
 
   Future<void> _finish(int anchorUs) async {
+    _finishing = true;
     final measured = measureKeyboardOffset(
       clicksUs: [
         for (var i = 0; i < kOffsetTapClicks; i++)
@@ -181,13 +197,17 @@ final class KeyboardOffsetController extends ChangeNotifier {
       keysUs: _keys,
       at: _now(),
     );
-    final run = ++_run;
-    _close();
-    final output = calibrationRouteOf(_inputRoute, await environment.read());
+    var run = _run;
+    // Android tells of another microphone, not of another output: look again.
+    final output = await _readOutput();
     if (run != _run || _disposed) return;
+    final key = keyboardOffsetKey(source!, output);
+    if (key == null || output != _output) {
+      return _fail(KeyboardOffsetFailure.other);
+    }
+    run = ++_run;
+    _close();
     if (measured is KeyboardOffsetMeasured) {
-      final key = keyboardOffsetKey(source!, output);
-      if (key == null) return _fail(KeyboardOffsetFailure.other);
       try {
         await store.update((p) => p.withKeyboardOffset(key, measured.offset));
       } on Object {
@@ -226,12 +246,15 @@ final class KeyboardOffsetController extends ChangeNotifier {
   }
 
   Future<void> _stopAudio() async {
+    _closing++;
     try {
       await audio.stopMetronome();
       await audio.stop();
     } on Object {
       // The capture close latch reports itself on the next start.
     }
+    _closing--;
+    if (!_disposed) notifyListeners();
   }
 
   void _set(KeyboardOffsetPhase next) {

@@ -19,7 +19,9 @@ const int kOffsetMinTaps = 6;
 const int kOffsetMaxSpreadUs = 50000;
 
 /// Most people strike a little before a click, hence the negative side. The
-/// window is shorter than one beat, so a tap has only one click it can mean.
+/// window is shorter than one beat, so a tap counts for one click only. A whole
+/// way longer than [kOffsetMaxUs] can't be told from an early tap on the next
+/// click; no such connection is expected, none was measured.
 const int kOffsetMinUs = -100000;
 const int kOffsetMaxUs = 400000;
 
@@ -119,10 +121,10 @@ KeyboardOffsetResult measureKeyboardOffset({
     return KeyboardOffsetTooFewTaps(distances.length);
   }
   distances.sort();
-  int at4(int quarter) => distances[(distances.length - 1) * quarter ~/ 4];
-  final spread = at4(3) - at4(1);
-  if (spread > kOffsetMaxSpreadUs) return KeyboardOffsetUneven(spread);
   final n = distances.length;
+  // Outwards where a quarter falls between two taps: rather too wide.
+  final spread = distances[((n - 1) * 3 / 4).ceil()] - distances[(n - 1) ~/ 4];
+  if (spread > kOffsetMaxSpreadUs) return KeyboardOffsetUneven(spread);
   return KeyboardOffsetMeasured(
     KeyboardOffset(
       offsetUs: (distances[(n - 1) ~/ 2] + distances[n ~/ 2]) ~/ 2,

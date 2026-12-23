@@ -58,20 +58,20 @@ abstract final class MidiKeyboardCopy {
     'Klavyen listede yoksa telefonun ayarlarından Konum’u aç: Android arama için buna ihtiyaç duyabilir. Ostinato konumunu istemez.',
   );
   static const UiCopy otherWays = (
-    'You can also use a cable, the on-screen keys, or the microphone where a lesson offers it.',
-    'Kablo, ekrandaki tuşlar ya da dersin sunduğu yerde mikrofon da kullanabilirsin.',
+    'You can also use a cable. Where a lesson offers them, the on-screen keys or the microphone work too.',
+    'Kablo da kullanabilirsin. Dersin sunduğu yerde ekrandaki tuşlar ya da mikrofon da olur.',
   );
   static const UiCopy forget = (
     'Forget paired keyboards',
     'Eşleşmiş klavyeleri unut',
   );
   static const UiCopy timingNotJudged = (
-    'Timing not judged: the delay of this keyboard has not been measured.',
-    'Zamanlama değerlendirilmedi: bu klavyenin gecikmesi ölçülmedi.',
+    'Timing not judged: the delay of this keyboard has not been measured for this sound output.',
+    'Zamanlama değerlendirilmedi: bu klavyenin gecikmesi bu ses çıkışı için ölçülmedi.',
   );
   static const UiCopy timingMeasured = (
-    'The delay of this keyboard has been measured.',
-    'Bu klavyenin gecikmesi ölçüldü.',
+    'The delay of this keyboard has been measured for this sound output.',
+    'Bu klavyenin gecikmesi bu ses çıkışı için ölçüldü.',
   );
   static const UiCopy measure = ('Measure the delay', 'Gecikmeyi ölç');
   static const UiCopy measureHow = (
@@ -98,6 +98,18 @@ abstract final class MidiKeyboardCopy {
   static const UiCopy measureFailed = (
     'The delay could not be measured this time. You can try again.',
     'Gecikme bu kez ölçülemedi. Tekrar deneyebilirsin.',
+  );
+  static const UiCopy androidNearby = (
+    'Android calls this permission “Nearby devices”.',
+    'Android bu izne “Yakındaki cihazlar” der.',
+  );
+  static const UiCopy unavailable = (
+    'The keyboard input of this phone did not start.',
+    'Bu telefonun klavye girişi başlamadı.',
+  );
+  static const UiCopy cannotMeasure = (
+    'The delay can\'t be measured here: the keyboard gives no name, or the sound output is not known.',
+    'Gecikme burada ölçülemiyor: klavye adını vermiyor ya da ses çıkışı bilinmiyor.',
   );
 
   static const List<UiCopy> all = [
@@ -128,5 +140,8 @@ abstract final class MidiKeyboardCopy {
     uneven,
     measureNoMicrophone,
     measureFailed,
+    androidNearby,
+    unavailable,
+    cannotMeasure,
   ];
 }

@@ -7,14 +7,18 @@ interface BluetoothLink {
 
   /** [opened] gets what ends the connection again, or null when it could not be made. It may never come. */
   fun open(address: String, opened: (AutoCloseable?) -> Unit)
+
+  /** Whether the radio connection stands. */
+  fun isConnected(address: String): Boolean
 }
 
 /**
  * O2-162: keeps the chosen Bluetooth keyboards connected while [MidiInput] works. Android connects a
- * keyboard only for an app that asks, and lets it go when that app closes it. A connected keyboard
- * then shows up among the devices of [MidiSystem] like one on a cable; its notes come from there.
+ * keyboard only for an app that asks, and lets it go when that app closes it. The keyboard then shows
+ * up among the devices of [MidiSystem] like one on a cable, and its notes come from there. Android
+ * lists it before the radio connection stands, so [MidiInput] waits for [isConnected].
  *
- * A keyboard that is lost, does not answer or does not show up is asked for again until [stop].
+ * A keyboard that is lost, does not answer or does not connect is asked for again until [stop].
  */
 class BluetoothKeyboards(
   private val link: BluetoothLink,
@@ -49,6 +53,9 @@ class BluetoothKeyboards(
 
   fun forgetAll() = attempts.keys.toList().forEach(::drop)
 
+  fun isConnected(address: String) = link.isConnected(address)
+
+  /** It is listed and [isConnected]. */
   fun appeared(address: String) {
     attempts[address]?.appeared = true
   }

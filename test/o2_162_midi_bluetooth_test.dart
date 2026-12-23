@@ -307,9 +307,8 @@ void main() {
         ..leaveApp(5)
         ..returnToApp()
         ..appear('c');
-      expect(pairing.step, BluetoothPairingStep.choosing);
       fake.appear('d'); // The same model once more.
-      expect(pairing.step, BluetoothPairingStep.idle);
+      expect(pairing.step, BluetoothPairingStep.choosing);
       bluetooth.list!.complete(true);
       await t.pump();
       expect(pairing.step, BluetoothPairingStep.idle);
@@ -323,6 +322,30 @@ void main() {
         BluetoothPairingStep.idle,
         reason: 'one is there: nothing is missing',
       );
+      finish();
+    });
+
+    testWidgets('a message goes when it is no longer true', (t) async {
+      unawaited(pairing.connect());
+      await t.pump();
+      bluetooth.list!.complete(true);
+      await t.pump(BluetoothPairing.connectLimit);
+      expect(pairing.step, BluetoothPairingStep.notConnected);
+      pairing.returned();
+      expect(pairing.step, BluetoothPairingStep.notConnected);
+      fake.appear('late');
+      expect(pairing.step, BluetoothPairingStep.idle);
+      for (final access in [
+        MidiBluetoothAccess.denied,
+        MidiBluetoothAccess.blocked,
+        MidiBluetoothAccess.off,
+      ]) {
+        bluetooth.access = access;
+        await pairing.connect();
+        expect(pairing.step, isNot(BluetoothPairingStep.idle));
+        pairing.returned();
+        expect(pairing.step, BluetoothPairingStep.idle);
+      }
       finish();
     });
 
@@ -474,6 +497,11 @@ void main() {
       expect(
         measure([for (var i = 0; i < 8; i++) 450000]),
         isA<KeyboardOffsetTooFewTaps>(),
+      );
+      expect(
+        measure([0, 0, 10000, 20000, 300000, 390000]),
+        isA<KeyboardOffsetUneven>(),
+        reason: 'with six taps two far ones are too many',
       );
       expect(
         measure([0, 200000, 10000, 190000, 0, 200000, 10000, 210000]),
@@ -670,6 +698,46 @@ void main() {
       await listenTo(click(12) + kOffsetMaxUs);
       expect(c.failure, KeyboardOffsetFailure.other);
       expect(rig.store.profile.keyboardOffsets, isEmpty);
+      await end();
+    });
+
+    test('another or an unread output at the end keeps nothing', () async {
+      for (final later in [
+        const ['BluetoothA2DP'],
+        const <String>[],
+      ]) {
+        await begin();
+        rig.port.appear('a');
+        await clicking(rig.keyboard.sources.value.single);
+        expect(c.phase, KeyboardOffsetPhase.clicking);
+        for (var i = 4; i < 12; i++) {
+          rig.port.press(60, click(i), id: 'a');
+        }
+        await pumpEventQueue();
+        rig.environment.outputs = later;
+        await listenTo(click(12) + kOffsetMaxUs);
+        expect(c.failure, KeyboardOffsetFailure.other);
+        expect(rig.store.profile.keyboardOffsets, isEmpty);
+        expect(rig.channel.isRunning, isFalse);
+        await end();
+      }
+    });
+
+    test('a start waits until the sound before is closed', () async {
+      await begin();
+      rig.port.appear('a');
+      final source = rig.keyboard.sources.value.single;
+      await clicking(source);
+      var told = 0;
+      c.cancel();
+      c.addListener(() => told++);
+      expect(c.closing, isTrue);
+      await c.start(source);
+      expect(c.phase, KeyboardOffsetPhase.idle);
+      await pumpEventQueue();
+      expect((c.closing, told), (false, 1));
+      await clicking(source);
+      expect(c.phase, KeyboardOffsetPhase.clicking);
       await end();
     });
 

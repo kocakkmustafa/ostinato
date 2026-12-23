@@ -98,6 +98,35 @@ final class MidiBluetoothTests: XCTestCase {
     XCTAssertEqual(answers, ["midi_bluetooth"])
   }
 
+  func testTheTimeForTheAnswerStartsAfterTheQuestion() {
+    call("requestAccess")
+    passTime()
+    central.answer(.allowedAlways, .unknown)
+    passTime()
+    XCTAssertEqual(answers, [])
+    passTime()
+    XCTAssertEqual(answers, ["midi_bluetooth"])
+    // The time of a question before does not end the next one.
+    call("requestAccess")
+    central.answer(.allowedAlways, .poweredOn)
+    central.answer(.allowedAlways, .unknown)
+    call("requestAccess")
+    waiting.removeFirst()()
+    XCTAssertEqual(answers, ["midi_bluetooth", "ready"])
+  }
+
+  func testAKeyboardOutOfReachStaysKnownWhenAnotherIsAdded() {
+    central.present = [first]
+    call("choose")
+    list.closed?()
+    central.present = []
+    call("choose")
+    central.present = [second]
+    list.closed?()
+    bluetooth.start()
+    XCTAssertEqual(Set(central.asked), [first, second])
+  }
+
   func testChoosingIsTrueOnlyForANewKeyboard() {
     call("choose")
     XCTAssertEqual(answers, [])

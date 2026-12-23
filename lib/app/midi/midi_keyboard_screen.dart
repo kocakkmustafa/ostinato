@@ -65,12 +65,15 @@ class _MidiKeyboardScreenState extends State<MidiKeyboardScreen>
   Map<String, KeyboardOffset> _offsets = const {};
   CalibrationRoute? _output;
   int _paired = 0;
+  bool _wasAway = false;
+  KeyboardOffsetPhase? _phase;
 
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     widget.keyboard.sources.addListener(_changed);
+    widget.keyboard.status.addListener(_changed);
     _pairing?.addListener(_changed);
     widget.keyboard.start(this);
     unawaited(_read());
@@ -78,13 +81,19 @@ class _MidiKeyboardScreenState extends State<MidiKeyboardScreen>
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (state == AppLifecycleState.resumed) unawaited(_read());
+    // A question or list of the phone only makes the app inactive.
+    if (state == AppLifecycleState.paused) _wasAway = true;
+    if (state != AppLifecycleState.resumed) return;
+    if (_wasAway) _pairing?.returned();
+    _wasAway = false;
+    unawaited(_read());
   }
 
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
     widget.keyboard.sources.removeListener(_changed);
+    widget.keyboard.status.removeListener(_changed);
     _pairing?.dispose();
     _offset?.dispose();
     unawaited(_audio?.dispose());
@@ -95,6 +104,14 @@ class _MidiKeyboardScreenState extends State<MidiKeyboardScreen>
   void _changed() {
     setState(() {});
     unawaited(_read());
+  }
+
+  /// A key that was heard changes a number only; nothing is read for it.
+  void _offsetChanged() {
+    final phase = _offset?.phase;
+    if (phase == _phase) return setState(() {});
+    _phase = phase;
+    _changed();
   }
 
   /// What cannot be read stays unknown: no offset, nothing to forget.
@@ -135,7 +152,7 @@ class _MidiKeyboardScreenState extends State<MidiKeyboardScreen>
       keyboard: widget.keyboard,
       store: _store,
       environment: widget.environment,
-    )..addListener(_changed);
+    )..addListener(_offsetChanged);
     await startPracticeCapture(
       context,
       (action) => offset.start(source, captureAction: action),
@@ -182,7 +199,20 @@ class _MidiKeyboardScreenState extends State<MidiKeyboardScreen>
               const SizedBox(height: OstinatoSpace.md),
               _text(MidiKeyboardCopy.intro),
               const SizedBox(height: OstinatoSpace.xl),
-              if (sources.isEmpty)
+              if (widget.keyboard.status.value ==
+                  MidiKeyboardStatus.unavailable) ...[
+                _live(
+                  _text(
+                    MidiKeyboardCopy.unavailable,
+                    key: const Key('midi-unavailable'),
+                  ),
+                ),
+                _button(
+                  ('Try again', 'Tekrar dene'),
+                  const Key('midi-retry'),
+                  () => widget.keyboard.start(this),
+                ),
+              ] else if (sources.isEmpty)
                 _live(
                   _text(
                     MidiKeyboardCopy.noneConnected,
@@ -210,7 +240,7 @@ class _MidiKeyboardScreenState extends State<MidiKeyboardScreen>
   Widget _keyboard(MidiSource source) {
     final key = keyboardOffsetKey(source, _output);
     final offset = _offset;
-    final busy = offset?.busy ?? false;
+    final busy = offset != null && (offset.busy || offset.closing);
     final mine = offset?.source?.isSameKeyboard(source) ?? false;
     final known = _offsets.containsKey(key);
     return Padding(
@@ -237,15 +267,24 @@ class _MidiKeyboardScreenState extends State<MidiKeyboardScreen>
               ),
             ),
             const SizedBox(height: OstinatoSpace.sm),
-            _text(
-              known
-                  ? MidiKeyboardCopy.timingMeasured
-                  : MidiKeyboardCopy.timingNotJudged,
-              key: const Key('midi-timing'),
-              small: true,
+            // Live: a measurement that worked says so here and nowhere else.
+            _live(
+              _text(
+                known
+                    ? MidiKeyboardCopy.timingMeasured
+                    : MidiKeyboardCopy.timingNotJudged,
+                key: const Key('midi-timing'),
+                small: true,
+              ),
             ),
             if (mine) _measurement(offset!),
             // Without a name or a known output there is nothing to keep it by.
+            if (key == null)
+              _text(
+                MidiKeyboardCopy.cannotMeasure,
+                key: const Key('midi-cannot-measure'),
+                small: true,
+              ),
             if (key != null && !busy) ...[
               const SizedBox(height: OstinatoSpace.sm),
               _text(MidiKeyboardCopy.measureHow, small: true),
@@ -337,12 +376,19 @@ class _MidiKeyboardScreenState extends State<MidiKeyboardScreen>
         const SizedBox(height: OstinatoSpace.sm),
         _live(_text(state, key: Key('midi-bluetooth-${step.name}'))),
       ],
-      if (step == BluetoothPairingStep.blocked)
+      if (step == BluetoothPairingStep.blocked) ...[
+        if (android)
+          _text(
+            MidiKeyboardCopy.androidNearby,
+            key: const Key('midi-bluetooth-nearby'),
+            small: true,
+          ),
         _button(
           HearingHintCopy.openSettings,
           const Key('midi-bluetooth-settings'),
           () => unawaited(widget.openSettings()),
         ),
+      ],
       if (android && step == BluetoothPairingStep.notConnected) ...[
         const SizedBox(height: OstinatoSpace.sm),
         _text(

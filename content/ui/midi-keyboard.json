@@ -78,8 +78,8 @@
     },
     {
       "id": "otherWays",
-      "en": "You can also use a cable, the on-screen keys, or the microphone where a lesson offers it.",
-      "tr": "Kablo, ekrandaki tuşlar ya da dersin sunduğu yerde mikrofon da kullanabilirsin."
+      "en": "You can also use a cable. Where a lesson offers them, the on-screen keys or the microphone work too.",
+      "tr": "Kablo da kullanabilirsin. Dersin sunduğu yerde ekrandaki tuşlar ya da mikrofon da olur."
     },
     {
       "id": "forget",
@@ -88,13 +88,13 @@
     },
     {
       "id": "timingNotJudged",
-      "en": "Timing not judged: the delay of this keyboard has not been measured.",
-      "tr": "Zamanlama değerlendirilmedi: bu klavyenin gecikmesi ölçülmedi."
+      "en": "Timing not judged: the delay of this keyboard has not been measured for this sound output.",
+      "tr": "Zamanlama değerlendirilmedi: bu klavyenin gecikmesi bu ses çıkışı için ölçülmedi."
     },
     {
       "id": "timingMeasured",
-      "en": "The delay of this keyboard has been measured.",
-      "tr": "Bu klavyenin gecikmesi ölçüldü."
+      "en": "The delay of this keyboard has been measured for this sound output.",
+      "tr": "Bu klavyenin gecikmesi bu ses çıkışı için ölçüldü."
     },
     {
       "id": "measure",
@@ -135,6 +135,21 @@
       "id": "measureFailed",
       "en": "The delay could not be measured this time. You can try again.",
       "tr": "Gecikme bu kez ölçülemedi. Tekrar deneyebilirsin."
+    },
+    {
+      "id": "androidNearby",
+      "en": "Android calls this permission “Nearby devices”.",
+      "tr": "Android bu izne “Yakındaki cihazlar” der."
+    },
+    {
+      "id": "unavailable",
+      "en": "The keyboard input of this phone did not start.",
+      "tr": "Bu telefonun klavye girişi başlamadı."
+    },
+    {
+      "id": "cannotMeasure",
+      "en": "The delay can't be measured here: the keyboard gives no name, or the sound output is not known.",
+      "tr": "Gecikme burada ölçülemiyor: klavye adını vermiyor ya da ses çıkışı bilinmiyor."
     }
   ]
 }

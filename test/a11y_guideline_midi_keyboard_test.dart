@@ -4,6 +4,7 @@
 // these states", nothing else.
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ostinato/app/audio/mic_permission_gate.dart';
 import 'package:ostinato/app/app_theme.dart';
 import 'package:ostinato/app/midi/midi_bluetooth_port.dart';
 
@@ -28,6 +29,7 @@ void main() {
     'nothing-connected': (null, false),
     'connected': (null, true),
     'choosing': (MidiBluetoothAccess.ready, false),
+    'measuring': (null, true),
     'blocked': (MidiBluetoothAccess.blocked, true),
     'unsupported': (MidiBluetoothAccess.unsupported, false),
   };
@@ -55,6 +57,13 @@ void main() {
               await t.tap(find.byKey(const Key('midi-bluetooth-connect')));
             }
             await t.pump();
+            if (s.key == 'measuring') {
+              MicPermissionGate.knownGranted = true;
+              addTearDown(MicPermissionGate.resetForTest);
+              await t.tap(find.byKey(const Key('midi-measure')));
+              await t.pump();
+              expect(find.byKey(const Key('midi-keys-heard')), findsOneWidget);
+            }
             await t.pump(const Duration(seconds: 1));
             expect(t.takeException(), isNull);
             expect(

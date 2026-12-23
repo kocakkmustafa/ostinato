@@ -231,6 +231,8 @@ class MidiInputTest {
     val asked = mutableListOf<String>()
     override fun paired() = setOf("AA")
     override fun open(address: String, opened: (AutoCloseable?) -> Unit) { asked += address }
+    var connected = true
+    override fun isConnected(address: String) = connected
   }
 
   private val radioKeys = MidiDeviceEntry(9, "Radio", listOf(0), bluetoothAddress = "AA")
@@ -247,6 +249,27 @@ class MidiInputTest {
     input.onListen(mapOf("bluetooth" to true), sink)
     assertEquals(listOf("ready", "connected 7:0", "connected 9:0 bluetooth"), sink.log.drop(4))
     assertEquals(listOf("AA"), link.asked)
+  }
+
+  @Test fun aListedBluetoothKeyboardIsReportedOnlyOnceItIsConnected() {
+    val waits = mutableListOf<() -> Unit>()
+    val link = FakeLink().apply { connected = false }
+    val input = MidiInput(system, { _, work -> waits += work }, { nowNs }, BluetoothKeyboards(link) { _, _ -> })
+    fun pass() = waits.toList().also { waits.clear() }.forEach { it() }
+    input.setVisible(true)
+    input.onListen(mapOf("bluetooth" to true), sink)
+    system.added!!(radioKeys)
+    pass()
+    system.removed!!(9)
+    pass()
+    assertEquals(listOf("ready"), sink.log)
+    assertEquals(0, waits.size)
+    assertEquals(0, system.opens)
+    system.added!!(radioKeys)
+    link.connected = true
+    pass()
+    assertEquals(listOf("ready", "connected 9:0 bluetooth"), sink.log)
+    assertEquals(1, system.opens)
   }
 
   @Test fun aLostBluetoothKeyboardIsReportedAndAskedForAgainWhileVisible() {

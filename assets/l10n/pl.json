@@ -2398,10 +2398,10 @@
 "88923c337d348835":"Ten telefon nie może połączyć klawiatury przez Bluetooth.",
 "eaafe3db46488a03":"Nie połączono żadnej klawiatury. Włącz klawiaturę i jej Bluetooth i trzymaj ją blisko telefonu.",
 "5b463f8d574286b6":"Jeśli twojej klawiatury nie ma na liście, włącz Lokalizację w ustawieniach telefonu: Android może jej potrzebować do wyszukiwania. Ostinato nie prosi o twoją lokalizację.",
-"6ff069e07e12c1c1":"Możesz też użyć kabla, klawiszy na ekranie lub mikrofonu tam, gdzie lekcja to umożliwia.",
+"e857f69fbc672196":"Możesz też użyć kabla. Tam, gdzie lekcja to umożliwia, można też użyć klawiszy na ekranie lub mikrofonu.",
 "904275fa0d7ee8aa":"Zapomnij sparowane klawiatury",
-"5b72d18cf068dfea":"Czas nieoceniony: opóźnienie tej klawiatury nie zostało zmierzone.",
-"83e9ac480e308985":"Opóźnienie tej klawiatury zostało zmierzone.",
+"02dbc724bbefddb0":"Czas nieoceniony: opóźnienie tej klawiatury nie zostało zmierzone dla tego wyjścia dźwięku.",
+"a941d141753d8e4c":"Opóźnienie tej klawiatury zostało zmierzone dla tego wyjścia dźwięku.",
 "72d48f8c27f1602a":"Zmierz opóźnienie",
 "294877f58093780c":"Posłuchaj czterech kliknięć. Potem uderzaj dowolny klawisz razem z każdym z ośmiu kolejnych kliknięć.",
 "bd35520bc1af94c2":"Kliknięcia działają razem z mikrofonem, więc telefon może poprosić o dostęp do niego. Dźwięk nie jest używany ani zachowywany.",
@@ -2409,6 +2409,9 @@
 "2d26a0e2dd89fcd2":"Zbyt mało klawiszy trafiło razem z kliknięciami. Spróbuj ponownie, gdy zechcesz.",
 "c6f18da78c29104a":"Odstępy od kliknięć były zbyt różne, aby zmierzyć opóźnienie. Możesz spróbować ponownie.",
 "f72fe3d2d1c0c1b2":"Bez dostępu do mikrofonu nie można zmierzyć opóźnienia. Twoje dźwięki nadal docierają; nie jest oceniany tylko ich czas.",
-"9d1de4e681ad49fc":"Tym razem nie udało się zmierzyć opóźnienia. Możesz spróbować ponownie."
+"9d1de4e681ad49fc":"Tym razem nie udało się zmierzyć opóźnienia. Możesz spróbować ponownie.",
+"945c00098b9669f0":"Android nazywa to uprawnienie „Urządzenia w pobliżu”.",
+"3ff9806c71bcb5b4":"Wejście klawiatury w tym telefonie nie uruchomiło się.",
+"eb21941e9fba69ec":"Tutaj nie można zmierzyć opóźnienia: klawiatura nie podaje nazwy albo wyjście dźwięku jest nieznane."
 }
 }

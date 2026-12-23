@@ -4,6 +4,7 @@ import android.Manifest
 import android.app.Activity
 import android.bluetooth.BluetoothDevice
 import android.bluetooth.BluetoothManager
+import android.bluetooth.BluetoothProfile
 import android.bluetooth.le.ScanFilter
 import android.bluetooth.le.ScanResult
 import android.companion.AssociationInfo
@@ -81,7 +82,9 @@ class AndroidMidiBluetooth(
   private fun mayConnect() = Build.VERSION.SDK_INT < 31 ||
     activity.checkSelfPermission(Manifest.permission.BLUETOOTH_CONNECT) == PackageManager.PERMISSION_GRANTED
 
-  private fun adapter() = (activity.getSystemService(Context.BLUETOOTH_SERVICE) as? BluetoothManager)?.adapter
+  private fun bluetooth() = activity.getSystemService(Context.BLUETOOTH_SERVICE) as? BluetoothManager
+
+  private fun adapter() = bluetooth()?.adapter
 
   // Choosing
 
@@ -96,11 +99,15 @@ class AndroidMidiBluetooth(
           .build(),
       )
       .build()
+    var listed = false
+    // Before Android 13 the system ends a search without any keyboard after 20 s and tells nobody.
+    main.postDelayed({ if (choosing === result && !listed) answer(false) }, SEARCH_MS)
     companion()!!.associate(request, object : CompanionDeviceManager.Callback() {
       // From Android 13 on the system calls onAssociationPending, which by default comes here too.
       @Deprecated("Deprecated in Java")
       override fun onDeviceFound(list: IntentSender) {
         if (choosing !== result) return
+        listed = true
         try {
           activity.startIntentSenderForResult(list, REQUEST, null, 0, 0, 0)
         } catch (e: IntentSender.SendIntentException) {
@@ -161,10 +168,21 @@ class AndroidMidiBluetooth(
 
   override fun open(address: String, opened: (AutoCloseable?) -> Unit) {
     val midi = activity.getSystemService(Context.MIDI_SERVICE) as? MidiManager
-    val device = found[address] ?: adapter()?.getRemoteDevice(address)
-    if (midi == null || device == null || !mayConnect()) return opened(null)
+    // With Bluetooth off the system's MIDI service would work on a connection that is null. The next try
+    // looks again.
+    if (midi == null || !mayConnect() || adapter()?.isEnabled != true) return opened(null)
+    val device = found[address] ?: adapter()?.getRemoteDevice(address) ?: return opened(null)
     // The device must stay referenced: when it is closed or collected, the keyboard goes for everyone.
     midi.openBluetoothDevice(device, { opened(it) }, main)
+  }
+
+  /** Without an address nothing can be asked; then the system's list has to do. */
+  override fun isConnected(address: String) = address.isEmpty() || try {
+    val device = found[address] ?: adapter()?.getRemoteDevice(address)
+    device != null &&
+      bluetooth()?.getConnectionState(device, BluetoothProfile.GATT) == BluetoothProfile.STATE_CONNECTED
+  } catch (_: RuntimeException) {
+    false
   }
 
   private fun forget() {
@@ -200,6 +218,7 @@ class AndroidMidiBluetooth(
     /** MIDI over Bluetooth Low Energy: the service every such keyboard offers. */
     private const val MIDI_SERVICE = "03b80e5a-ede8-4b33-a751-6ce34ec4c700"
     private const val REQUEST = 162
+    private const val SEARCH_MS = 25_000L
 
     fun register(engine: FlutterEngine, activity: Activity): AndroidMidiBluetooth {
       val bluetooth = AndroidMidiBluetooth(activity, Handler(Looper.getMainLooper()))

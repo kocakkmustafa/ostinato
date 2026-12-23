@@ -35,9 +35,11 @@ final class MidiBluetooth {
   private let list: BluetoothList
   private let onMain: (TimeInterval, @escaping () -> Void) -> Void
   private var asking: FlutterResult?
+  private var asked = 0
   private var choosing: (result: FlutterResult, before: Set<UUID>)?
   private var known: Set<UUID> = []
   private var running = false
+  private var retrying = false
 
   init(central: BluetoothCentral, list: BluetoothList,
        onMain: @escaping (TimeInterval, @escaping () -> Void) -> Void = { delay, work in
@@ -55,14 +57,10 @@ final class MidiBluetooth {
     case "requestAccess":
       asking?(Self.noAnswer)
       asking = result
+      asked += 1
       central.open()
       answerAccess()
-      // While the person reads the question there is no limit.
-      onMain(5) { [weak self] in
-        guard let self = self, self.central.authorization != .notDetermined else { return }
-        self.asking?(Self.noAnswer)
-        self.asking = nil
-      }
+      limitAsking(asked, decided: central.authorization != .notDetermined)
     case "choose":
       endChoosing()
       choosing = (result, central.connected())
@@ -86,6 +84,19 @@ final class MidiBluetooth {
     FlutterError(code: "midi_bluetooth", message: "CoreBluetooth gave no state", details: nil)
   }
 
+  /// While the person reads the question there is no limit; after it the system gets 5 s at least.
+  private func limitAsking(_ number: Int, decided: Bool) {
+    onMain(5) { [weak self] in
+      guard let self = self, self.asked == number, let asking = self.asking else { return }
+      if decided {
+        self.asking = nil
+        asking(Self.noAnswer)
+      } else {
+        self.limitAsking(number, decided: self.central.authorization != .notDetermined)
+      }
+    }
+  }
+
   private func answerAccess() {
     guard let asking = asking else { return }
     let answer: String
@@ -104,9 +115,11 @@ final class MidiBluetooth {
   private func endChoosing() {
     guard let (result, before) = choosing else { return }
     choosing = nil
-    known = central.connected()
+    let now = central.connected()
+    // One that was only out of reach stays known; one disconnected in the list is left alone.
+    known = known.subtracting(before).union(now)
     hold()
-    result(!known.subtracting(before).isEmpty)
+    result(!now.subtracting(before).isEmpty)
   }
 
   // MARK: Staying connected, called by `MidiInput`
@@ -122,7 +135,14 @@ final class MidiBluetooth {
   }
 
   /// A pause, so that a keyboard that refuses again and again does not keep the phone busy.
-  func lost() { onMain(1) { [weak self] in self?.hold() } }
+  func lost() {
+    guard !retrying else { return }
+    retrying = true
+    onMain(1) { [weak self] in
+      self?.retrying = false
+      self?.hold()
+    }
+  }
 
   private func hold() {
     guard running, choosing == nil else { return }
@@ -159,7 +179,9 @@ final class CoreBluetoothCentral: NSObject, BluetoothCentral, CBCentralManagerDe
 
   func connect(_ keyboard: UUID) {
     guard #available(iOS 16.0, *), let manager = manager, manager.state == .poweredOn,
-          let peripheral = peripherals[keyboard] else { return }
+          let peripheral = peripherals[keyboard]
+            ?? manager.retrievePeripherals(withIdentifiers: [keyboard]).first else { return }
+    peripherals[keyboard] = peripheral
     wanted.insert(keyboard)
     manager.connect(peripheral)
   }
@@ -171,6 +193,11 @@ final class CoreBluetoothCentral: NSObject, BluetoothCentral, CBCentralManagerDe
   }
 
   func centralManagerDidUpdateState(_ central: CBCentralManager) {
+    if central.state != .poweredOn && central.state != .poweredOff {
+      // Below "off" the system declares every peripheral object invalid.
+      peripherals = [:]
+      wanted = []
+    }
     stateChanged?()
     // Bluetooth was off and is on again: every connection has to be asked for anew.
     if central.state == .poweredOn { dropped?() }
@@ -206,15 +233,17 @@ final class SystemBluetoothList: NSObject, BluetoothList, UIAdaptivePresentation
     let window = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
       .flatMap(\.windows).first(where: \.isKeyWindow)
     guard page == nil, var top = window?.rootViewController else { return false }
-    while let next = top.presentedViewController { top = next }
+    while let next = top.presentedViewController, !next.isBeingDismissed { top = next }
     let list = CABTMIDICentralViewController()
     list.navigationItem.rightBarButtonItem =
       UIBarButtonItem(barButtonSystemItem: .done, target: self, action: #selector(hide))
     let page = UINavigationController(rootViewController: list)
     page.presentationController?.delegate = self
+    top.present(page, animated: true)
+    // UIKit refuses without an answer, for example while another page is going away.
+    guard top.presentedViewController === page else { return false }
     self.page = page
     self.closed = closed
-    top.present(page, animated: true)
     return true
   }
 

@@ -478,8 +478,8 @@ void main() {
     // O2-089 adds 39 (ProgressSyncCopy, lesson progress between two phones): 11837 + 39 = 11876.
     // O2-052 adds 1 (MembershipCopy.restoreRequired): 11876 + 1 = 11877.
     // O2-060 adds 25 (AccountRemovalCopy: sign-out question, removal receipt, recent sign-in): 11877 + 25 = 11902.
-    // O2-162 adds 27 (MidiKeyboardCopy: the music keyboard page): 11902 + 27 = 11929.
-    expect(appMessageIds, hasLength(11929));
+    // O2-162 adds 30 (MidiKeyboardCopy: the music keyboard page): 11902 + 30 = 11932.
+    expect(appMessageIds, hasLength(11932));
     final ids = appMessageIds.values.toSet();
     for (final locale in ostinatoSupportedLocales) {
       final tag = canonicalLanguageTag(locale);

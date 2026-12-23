@@ -54,8 +54,8 @@ final class FakeMidiBluetooth implements MidiBluetoothPort {
 }
 
 final class FixedAudioEnvironment extends AudioEnvironmentProbe {
-  const FixedAudioEnvironment(this.outputs);
-  final List<String> outputs;
+  FixedAudioEnvironment(this.outputs);
+  List<String> outputs;
   @override
   Future<AudioEnvironment> read() async =>
       AudioEnvironment(platform: 'ios', outputPorts: outputs);

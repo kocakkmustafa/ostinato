@@ -43,6 +43,7 @@ class MidiInput(
   private class Open(val entry: MidiDeviceEntry) {
     var handle: AutoCloseable? = null
     var live = true
+    var announced = false
     val lastSentUs = HashMap<Int, Long>()
     fun sourceId(output: Int) = "${entry.id}:$output"
   }
@@ -112,22 +113,35 @@ class MidiInput(
     if (!running || entry.outputs.isEmpty() || open.containsKey(entry.id)) return
     if (entry.bluetoothAddress != null) {
       if (!bluetooth) return
-      keyboards?.appeared(entry.bluetoothAddress)
     }
     val item = Open(entry)
     open[entry.id] = item
+    announce(item)
+  }
+
+  /** Android lists a Bluetooth keyboard before it is connected, also one that is switched off. */
+  private fun announce(item: Open) {
+    val address = item.entry.bluetoothAddress
+    if (address != null && keyboards != null) {
+      if (!keyboards.isConnected(address)) {
+        onMain(LINK_MS) { if (item.live) announce(item) }
+        return
+      }
+      keyboards.appeared(address)
+    }
+    item.announced = true
     val listener = MidiSystem.Listener { output, bytes, timeNs ->
       val now = nowNs()
       val atUs = (if (timeNs in 1..now) timeNs else now) / 1000
       onMain(0) { if (item.live) receive(item, output, bytes, atUs) }
     }
     // Announced before opening, so that the first bytes already have an owner.
-    entry.outputs.forEach {
+    item.entry.outputs.forEach {
       send(
         "connected",
         "id" to item.sourceId(it),
-        "name" to entry.name,
-        "bluetooth" to (entry.bluetoothAddress != null),
+        "name" to item.entry.name,
+        "bluetooth" to (address != null),
       )
     }
     openDevice(item, listener, lastTry = false)
@@ -167,7 +181,9 @@ class MidiInput(
   private fun remove(id: Int) {
     val item = open.remove(id) ?: return
     close(item)
-    item.entry.outputs.forEach { send("lost", "id" to item.sourceId(it), "timeUs" to nowUs()) }
+    if (item.announced) {
+      item.entry.outputs.forEach { send("lost", "id" to item.sourceId(it), "timeUs" to nowUs()) }
+    }
     item.entry.bluetoothAddress?.let { keyboards?.lost(it) }
   }
 
@@ -200,5 +216,6 @@ class MidiInput(
     private const val TIMING_CLOCK = 0xF8.toByte()
     private const val CLOCK_EVERY_US = 250_000L
     private const val RETRY_MS = 500L
+    private const val LINK_MS = 250L
   }
 }

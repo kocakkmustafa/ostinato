@@ -2384,10 +2384,10 @@
 "88923c337d348835":"Este teléfono no puede conectar un teclado por Bluetooth.",
 "eaafe3db46488a03":"No se conectó ningún teclado. Enciende el teclado y su Bluetooth, y mantenlo cerca del teléfono.",
 "5b463f8d574286b6":"Si tu teclado no está en la lista, activa la Ubicación en los ajustes del teléfono: Android puede necesitarla para la búsqueda. Ostinato no pide tu ubicación.",
-"6ff069e07e12c1c1":"También puedes usar un cable, las teclas en pantalla o el micrófono donde la lección lo ofrezca.",
+"e857f69fbc672196":"También puedes usar un cable. Donde la lección lo ofrezca, también sirven las teclas en pantalla o el micrófono.",
 "904275fa0d7ee8aa":"Olvidar teclados vinculados",
-"5b72d18cf068dfea":"Tiempo no evaluado: no se ha medido el retraso de este teclado.",
-"83e9ac480e308985":"Se midió el retraso de este teclado.",
+"02dbc724bbefddb0":"Tiempo no evaluado: no se ha medido el retraso de este teclado para esta salida de sonido.",
+"a941d141753d8e4c":"Se midió el retraso de este teclado para esta salida de sonido.",
 "72d48f8c27f1602a":"Medir el retraso",
 "294877f58093780c":"Escucha cuatro clics. Luego toca cualquier tecla junto con cada uno de los ocho clics siguientes.",
 "bd35520bc1af94c2":"Los clics funcionan junto con el micrófono, por eso tu teléfono puede pedir acceso a él. Su sonido no se usa ni se guarda.",
@@ -2395,6 +2395,9 @@
 "2d26a0e2dd89fcd2":"Muy pocas teclas coincidieron con los clics. Inténtalo de nuevo cuando quieras.",
 "c6f18da78c29104a":"Las distancias a los clics variaron demasiado para medir el retraso. Puedes intentarlo de nuevo.",
 "f72fe3d2d1c0c1b2":"Sin acceso al micrófono no se puede medir el retraso. Tus notas siguen llegando; solo no se evalúa su tiempo.",
-"9d1de4e681ad49fc":"Esta vez no se pudo medir el retraso. Puedes intentarlo de nuevo."
+"9d1de4e681ad49fc":"Esta vez no se pudo medir el retraso. Puedes intentarlo de nuevo.",
+"945c00098b9669f0":"Android llama a este permiso “Dispositivos cercanos”.",
+"3ff9806c71bcb5b4":"La entrada de teclado de este teléfono no se inició.",
+"eb21941e9fba69ec":"Aquí no se puede medir el retraso: el teclado no da un nombre o no se conoce la salida de sonido."
 }
 }

@@ -15,6 +15,7 @@ class BluetoothKeyboardsTest {
       if (refuses) throw SecurityException("no")
       answers += opened
     }
+    override fun isConnected(address: String) = true
   }
 
   private val link = FakeLink()

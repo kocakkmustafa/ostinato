@@ -211,6 +211,50 @@ void main() {
     await _settle(t);
     expect(_key('midi-timing'), findsOneWidget);
     expect(_key('midi-measure'), findsNothing);
+    expect(_key('midi-cannot-measure'), findsOneWidget);
+    await _close(t, rig);
+  });
+
+  testWidgets('no keyboard input: said so, with a new try', (t) async {
+    final rig = MidiScreenRig();
+    await _open(t, rig);
+    rig.port.fail();
+    await _settle(t);
+    expect(_key('midi-unavailable'), findsOneWidget);
+    expect(_key('midi-none-connected'), findsNothing);
+    await t.tap(_key('midi-retry'));
+    await _settle(t);
+    expect(_key('midi-none-connected'), findsOneWidget);
+    expect(rig.port.listens, 2);
+    await _close(t, rig);
+  });
+
+  testWidgets('back from the settings the refusal is not claimed', (t) async {
+    final rig = MidiScreenRig()
+      ..bluetooth!.access = MidiBluetoothAccess.blocked;
+    await _open(t, rig, platform: TargetPlatform.android);
+    await t.tap(_key('midi-bluetooth-connect'));
+    await _settle(t);
+    // The phone's own question only covers the app.
+    t.binding
+      ..handleAppLifecycleStateChanged(AppLifecycleState.inactive)
+      ..handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    await _settle(t);
+    expect(_key('midi-bluetooth-blocked'), findsOneWidget);
+    expect(_key('midi-bluetooth-nearby'), findsOneWidget);
+    for (final state in [
+      AppLifecycleState.inactive,
+      AppLifecycleState.hidden,
+      AppLifecycleState.paused,
+      AppLifecycleState.hidden,
+      AppLifecycleState.inactive,
+      AppLifecycleState.resumed,
+    ]) {
+      t.binding.handleAppLifecycleStateChanged(state);
+    }
+    await _settle(t);
+    expect(_key('midi-bluetooth-blocked'), findsNothing);
+    expect(rig.bluetooth!.calls, ['requestAccess']);
     await _close(t, rig);
   });
 
