@@ -15,16 +15,16 @@
       "tr": "Sesin konuşurken de çalışır. Uzun bir konuşma günü ya da gürültünün üstünden konuşmak da ses kullanımı sayılır."
     },
     {
-      "en": "Split practice into short blocks with quiet breaks. The silence between blocks is part of practice.",
-      "tr": "Çalışmayı kısa bloklara böl, aralara sessiz molalar koy. Bloklar arasındaki sessizlik çalışmanın parçasıdır."
+      "en": "Split singing into blocks of at most 10 minutes, with at least 15 quiet minutes in between. The silence between blocks is part of practice.",
+      "tr": "Söylemeyi en çok 10 dakikalık bloklara böl, araya en az 15 sessiz dakika koy. Bloklar arasındaki sessizlik çalışmanın parçasıdır."
     },
     {
-      "en": "Rest means quiet. Whispering or hard throat clearing is not rest; swallow or take a sip of water instead.",
-      "tr": "Dinlenme sessizlik demektir. Fısıldamak ya da boğazı sertçe temizlemek dinlenme değildir; onun yerine yutkun ya da bir yudum su iç."
+      "en": "Rest means quiet. Whispering or hard throat clearing is not rest; swallow or take a sip of water instead. If your throat felt tight or you pushed, rest for 30 minutes.",
+      "tr": "Dinlenme sessizlik demektir. Fısıldamak ya da boğazı sertçe temizlemek dinlenme değildir; onun yerine yutkun ya da bir yudum su iç. Boğazın sıkıştıysa ya da ittiysen 30 dakika dinlen."
     },
     {
-      "en": "Don't sing when you are hoarse, ill or very tired. End the session early when singing starts to take more effort.",
-      "tr": "Kısık, hasta ya da çok yorgunken söyleme. Söylemek daha çok çaba istemeye başlayınca oturumu erken bitir."
+      "en": "Don't sing when you are hoarse or ill, or when your voice is tired. Stop for today when singing starts to take more effort.",
+      "tr": "Sesin kısıkken, hastayken ya da sesin yorgunken söyleme. Söylemek daha çok çaba istemeye başlayınca bugünlük dur."
     }
   ],
   "referenceAudio": {
@@ -44,8 +44,8 @@
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "At least 4 of 5 answers correct.",
-        "tr": "5 cevabın en az 4'ü doğru."
+        "en": "At least 4 of 5 answers correct, and “end for today” never missed where it is right.",
+        "tr": "5 cevabın en az 4'ü doğru ve “bugünlük bitir” doğru olduğu hiçbir yerde kaçırılmadı."
       },
       "minCorrect": 4
     },
@@ -77,8 +77,8 @@
         "tr": "Farklı cevap: kısık ses için “sessiz mola” seçildi."
       },
       "fix": {
-        "en": "A hoarse, ill or very tired voice means no singing today; a short break is not enough.",
-        "tr": "Kısık, hasta ya da çok yorgun bir ses bugün söylememek demektir; kısa bir mola yetmez."
+        "en": "A hoarse, ill or tired voice means no singing today; a short break is not enough.",
+        "tr": "Kısık, hasta ya da yorgun bir ses bugün söylememek demektir; kısa bir mola yetmez."
       }
     },
     {
@@ -87,8 +87,8 @@
         "tr": "Farklı cevap: molasız uzun bir bloktan sonra “yudum al ve devam et” seçildi."
       },
       "fix": {
-        "en": "Water does not replace rest. After a long block, take a quiet break first.",
-        "tr": "Su dinlenmenin yerini tutmaz. Uzun bir bloktan sonra önce sessiz mola ver."
+        "en": "Water does not replace rest. After a long block, take a quiet break of 15 minutes first.",
+        "tr": "Su dinlenmenin yerini tutmaz. Uzun bir bloktan sonra önce 15 dakika sessiz mola ver."
       }
     }
   ],

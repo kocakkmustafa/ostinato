@@ -18,7 +18,7 @@
 
 | id | Başlık (EN / TR) | Hedef | Ölçülen pratik | Ölçüm | Motor | Ref/Güv | Mevcut |
 |---|---|---|---|---|---|---|---|
-| voc-s1-m01-01 | Start comfortably and know when to stop / Rahat başla ve ne zaman duracağını bil | Durma sinyallerini tanır ve uygular | D: 6 durum sorusu · ≥5/6 | D | A0 | — | R: vocal-01 |
+| voc-s1-m01-01 | Start comfortably and know when to stop / Rahat başla ve ne zaman duracağını bil | Durma sinyallerini tanır ve uygular | D: 8 durum sorusu · ≥7/8, tehlikeli cevap geçmez | D | A0 | — | R: vocal-01 |
 | voc-s1-m01-02 | How you stand before you sing / Söylemeden önce duruşun | Rahat, desteklenmiş bir duruş kurar | Kamera: gövde hizası 60 sn, uyarı var puan yok · Ö kontrol listesi | K | A7 | — | V: vocal-02 + f.camera_space, f.posture, f.light_and_frame, f.knees_and_chin |
 | voc-s1-m01-03 | Natural breath and short airflow / Doğal nefes ve kısa hava akışı | Zorlamadan nefes alıp kısa "sss" verir | Ö kontrol listesi (omuz, boyun, nefes tutma yok) | Ö | A0 | —, V4 | R: vocal-03 |
 | voc-s1-m01-04 | A gentle, comfortable hum / Hafif ve rahat mırıldanma | Rahat bir perdede kararlı mırıldanır | 3 hum, her biri 3 sn, perde IQR ≤40 c (hedef perde yok) | M | A5 | — | R: vocal-04 |
@@ -281,7 +281,7 @@ Ek güvenlik: tüm modül **V2**.
 
 | id | Başlık (EN / TR) | Hedef | Ölçülen pratik | Ölçüm | Motor | Ref/Güv | Mevcut |
 |---|---|---|---|---|---|---|---|
-| voc-s4-m15-01 | What range work is (and is not) / Menzil çalışması nedir, ne değildir | Zorlamadan menzil çalışma ilkelerini açıklar | D: 6 soru | D | A0 | V2 | — |
+| voc-s4-m15-01 | What range work is (and is not) / Menzil çalışması nedir, ne değildir | Zorlamadan menzil çalışma ilkelerini açıklar | D: 8 soru · ≥7/8 | D | A0 | V2 | — |
 | voc-s4-m15-02 | Full-range lip-trill sirens / Tam menzilde trill sireni | Rahat menzilin tamamında kesintisiz kayar | 4 siren, kontur sürekli | M | A5 | V2 | — |
 | voc-s4-m15-03 | Upward five-note scales / Yükselen 5 notalık gamlar | Yarım ses adımlarla yükselir; rahatsızlıkta durur | 1-5-1, en fazla 6 ton | M | A5 | V2 | — |
 | voc-s4-m15-04 | Low notes without pressing / Bastırmadan pes notalar | Pes bölgede bastırmadan söyler | 5-1 inişi, en fazla 6 ton | M | A5 | V2 | — |

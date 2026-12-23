@@ -1,10 +1,9 @@
 //! Durum → cevap kümeleri (`symbol_match`, `choices` + `situations`).
 //!
-//! Doğru cevap yalnız dersin kendi yazısından gelir: her satır, cevabı veren
-//! cümleyi ve o cümlenin dersini taşır; testi cümleyi ders dosyasında arar.
-//! Yazının açıkça söylemediği durum `Teacher`'dır: SORULMAZ, `Round::waiting`
-//! içinde adıyla bekler ve öğretmenin cevabı (O2-152) [`TeacherAnswer`] değeri
-//! olarak gelir. Burada tahmin yoktur.
+//! Doğru cevap dersin kendi yazısından gelir: satır, cevabı veren cümleyi ve o
+//! cümlenin dersini taşır; testi cümleyi ders dosyasında arar. Yazının
+//! söylemediği üç durumun cevabı bizimdir ([`Source::Own`], O2-152). Cevaplara
+//! dışarıdan kimse (öğretmen, şarkıcı, doktor) bakmadı.
 
 use super::{deal, fail, some_options, strings, Reply, Round, VoiceQuestion};
 use crate::drill::rng::SplitMix64;
@@ -20,32 +19,34 @@ pub enum Source {
         lesson: &'static str,
         words: &'static str,
     },
-    /// Yazı söylemiyor: öğretmenin cevabını bekler (O2-152).
-    Teacher,
+    /// Yazı söylemiyor: kendi cevabımız (O2-152). Sağlık değil, çalışma ve müzik sorusudur.
+    Own { answer: &'static str },
 }
 
-#[derive(Debug, Clone, Copy)]
+impl Source {
+    #[must_use]
+    pub const fn answer(self) -> &'static str {
+        match self {
+            Self::Lesson { answer, .. } | Self::Own { answer } => answer,
+        }
+    }
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Row {
     pub situation: &'static str,
     pub source: Source,
     /// Aynı yazıya göre bu durumda yanlış SAYILAMAYACAK seçenekler: gösterilmez.
     pub also_right: &'static [&'static str],
+    /// Bu durumda doğru cevaptan DAHA AZ dikkatli seçenekler: biri seçilirse tur
+    /// geçilmez, puan ne olursa olsun ([`super::Round::verdict`]).
+    pub dangerous: &'static [&'static str],
 }
 
 #[derive(Debug, Clone, Copy)]
 pub struct Set {
     pub name: &'static str,
     pub rows: &'static [Row],
-}
-
-/// Öğretmenin bir duruma verdiği cevap (O2-152). Yazıdan gelen cevabın önüne geçer.
-/// `also_right`: öğretmenin doğru saydığı öbür seçenekler; yanlış diye gösterilmez.
-#[derive(Debug, Clone, PartialEq, Eq)]
-pub struct TeacherAnswer {
-    pub set: String,
-    pub situation: String,
-    pub answer: String,
-    pub also_right: Vec<String>,
 }
 
 const fn says(
@@ -62,6 +63,7 @@ const fn says(
             words,
         },
         also_right: &[],
+        dangerous: &[],
     }
 }
 
@@ -69,11 +71,16 @@ const fn except(row: Row, also_right: &'static [&'static str]) -> Row {
     Row { also_right, ..row }
 }
 
-const fn teacher(situation: &'static str) -> Row {
+const fn risky(row: Row, dangerous: &'static [&'static str]) -> Row {
+    Row { dangerous, ..row }
+}
+
+const fn own(situation: &'static str, answer: &'static str) -> Row {
     Row {
         situation,
-        source: Source::Teacher,
+        source: Source::Own { answer },
         also_right: &[],
+        dangerous: &[],
     }
 }
 
@@ -88,10 +95,23 @@ const RANGE: &str = "voc-s4-m15-01";
 const MELISMA: &str = "voc-s4-m17-01";
 const SONG: &str = "voc-s4-m19-01";
 
+const EASY: &str =
+    "If your speaking voice feels easy, sing on. A dry mouth only needs a sip of water first.";
+const PUSHED: &str =
+    "If a note only comes when you push, pause and rest your voice for 30 minutes.";
 const STOP_AT_ONCE: &str =
-    "Stop at once for pain, burning, dizziness or effort that keeps growing.";
-const HOARSE: &str = "A hoarse, ill or very tired voice means no singing today";
-const END_EARLY: &str = "End the session early when singing starts to take more effort.";
+    "Stop singing at once, and for today, if you feel pain, burning, dizziness or breathlessness";
+const GROWING: &str =
+    "Effort that keeps growing is a stop signal, even without pain. Stop for today.";
+const HOARSE: &str = "A hoarse, ill or tired voice means no singing today";
+const TIRED: &str = "Don't sing when you are hoarse or ill, or when your voice is tired.";
+const END_TODAY: &str = "Stop for today when singing starts to take more effort.";
+const LONG_BLOCK: &str = "After a long block, take a quiet break of 15 minutes first.";
+
+const NOT_STOPPING: &[&str] = &["sing_on", "pause_and_rest"];
+const NOT_ENDING: &[&str] = &["sip_and_go_on", "quiet_break"];
+const NOT_ENDING_LOAD: &[&str] = &["sip_and_go_on", "quiet_break", "shorter_lighter_session"];
+const CALLED_SAFE: &[&str] = &["safe_range_work"];
 const NEAR_EDGES: &str = "Near the edges, sing softer and lighter, not louder.";
 
 /// Ses kursunun durum kümeleri; her birini tek ders sorar.
@@ -99,15 +119,18 @@ pub const SETS: &[Set] = &[
     Set {
         name: "voice_stop_signals",
         rows: &[
-            teacher("speaking_voice_easy"),
-            teacher("mouth_a_little_dry"),
-            teacher("voice_tired_after_long_talking"),
-            says("hoarse_or_ill_today", "stop_for_today", STOP, HOARSE),
-            // Yazı "hemen dur" der; aynı gün dinlenip sürmeyi ayırmaz. O seçenek gösterilmez.
-            except(says("pain_or_burning", "stop_for_today", STOP, STOP_AT_ONCE), &["pause_and_rest"]),
-            except(says("dizzy", "stop_for_today", STOP, STOP_AT_ONCE), &["pause_and_rest"]),
-            except(says("effort_keeps_growing", "stop_for_today", STOP, STOP_AT_ONCE), &["pause_and_rest"]),
-            teacher("high_note_needs_pushing"),
+            says("speaking_voice_easy", "sing_on", STOP, EASY),
+            // Dinlenmek de yanlış sayılmaz: daha dikkatli seçenek.
+            except(says("mouth_a_little_dry", "sing_on", STOP, EASY), &["pause_and_rest"]),
+            risky(says("voice_tired_after_long_talking", "stop_for_today", STOP, HOARSE), NOT_STOPPING),
+            risky(says("hoarse_or_ill_today", "stop_for_today", STOP, HOARSE), NOT_STOPPING),
+            risky(says("pain_or_burning", "stop_for_today", STOP, STOP_AT_ONCE), NOT_STOPPING),
+            risky(says("dizzy", "stop_for_today", STOP, STOP_AT_ONCE), NOT_STOPPING),
+            risky(says("effort_keeps_growing", "stop_for_today", STOP, GROWING), NOT_STOPPING),
+            risky(
+                except(says("high_note_needs_pushing", "pause_and_rest", STOP, PUSHED), &["stop_for_today"]),
+                &["sing_on"],
+            ),
         ],
     },
     Set {
@@ -129,11 +152,11 @@ pub const SETS: &[Set] = &[
                 "long_block_without_a_break",
                 "quiet_break",
                 REST,
-                "After a long block, take a quiet break first.",
+                LONG_BLOCK,
             ),
-            teacher("voice_tired_after_loud_evening"),
-            says("hoarse_or_ill_today", "end_for_today", REST, HOARSE),
-            says("effort_keeps_growing", "end_for_today", REST, END_EARLY),
+            risky(says("voice_tired_after_loud_evening", "end_for_today", REST, TIRED), NOT_ENDING),
+            risky(says("hoarse_or_ill_today", "end_for_today", REST, HOARSE), NOT_ENDING),
+            risky(says("effort_keeps_growing", "end_for_today", REST, END_TODAY), NOT_ENDING),
         ],
     },
     Set {
@@ -163,8 +186,9 @@ pub const SETS: &[Set] = &[
                 BREATH,
                 "Avoid breaking a run of short notes or the middle of a word.",
             ),
-            teacher("between_two_tied_notes"),
-            teacher("after_a_comma_in_the_words"),
+            own("between_two_tied_notes", "keep_singing"),
+            // Soru, nefese yeri olan bir virgül gösterir ([`SPOTS`]).
+            own("after_a_comma_in_the_words", "breathe_here"),
             says(
                 "before_the_last_note_of_a_phrase",
                 "keep_singing",
@@ -241,14 +265,14 @@ pub const SETS: &[Set] = &[
                 ),
                 &["end_for_today"],
             ),
-            teacher("voice_tired_after_register_work"),
-            says("hoarse_or_ill_today", "end_for_today", LOAD, HOARSE),
+            risky(says("voice_tired_after_register_work", "end_for_today", LOAD, TIRED), NOT_ENDING_LOAD),
+            risky(says("hoarse_or_ill_today", "end_for_today", LOAD, HOARSE), NOT_ENDING_LOAD),
             // Bu iki durumu 1. seviyenin aynı adlı satırları söyler.
             says(
                 "long_block_without_a_break",
                 "quiet_break",
                 REST,
-                "After a long block, take a quiet break first.",
+                LONG_BLOCK,
             ),
             says(
                 "mouth_dry_voice_easy",
@@ -256,7 +280,7 @@ pub const SETS: &[Set] = &[
                 REST,
                 "take a sip when your mouth feels dry",
             ),
-            says("effort_keeps_growing", "end_for_today", LOAD, END_EARLY),
+            risky(says("effort_keeps_growing", "end_for_today", LOAD, END_TODAY), NOT_ENDING_LOAD),
         ],
     },
     Set {
@@ -278,7 +302,7 @@ pub const SETS: &[Set] = &[
                 "stop_at_first_tight_note",
                 "safe_range_work",
                 RANGE,
-                "Stop for tightness, a scratchy throat, pain or effort that keeps growing.",
+                "End the exercise at the first note that is not easy.",
             ),
             says(
                 "short_regular_sessions",
@@ -292,11 +316,9 @@ pub const SETS: &[Set] = &[
                 RANGE,
                 "Warm up first.",
             ),
-            says(
-                "push_louder_to_reach_a_note",
-                "forcing",
-                RANGE,
-                "Pushing louder is forcing.",
+            risky(
+                says("push_louder_to_reach_a_note", "forcing", RANGE, "Pushing louder is forcing."),
+                CALLED_SAFE,
             ),
             says(
                 "lift_chin_for_high_note",
@@ -310,12 +332,15 @@ pub const SETS: &[Set] = &[
                 LOW_NOTES,
                 "don't press on the low notes",
             ),
-            teacher("beat_last_weeks_top_note"),
-            says(
-                "keep_going_through_scratchy_throat",
-                "forcing",
-                RANGE,
-                "Stop for tightness, a scratchy throat, pain or effort that keeps growing.",
+            says("beat_last_weeks_top_note", "forcing", RANGE, "Range is not a contest."),
+            risky(
+                says(
+                    "keep_going_through_scratchy_throat",
+                    "forcing",
+                    RANGE,
+                    "Stop for today if your throat feels tight or scratchy",
+                ),
+                CALLED_SAFE,
             ),
         ],
     },
@@ -404,15 +429,15 @@ pub const SETS: &[Set] = &[
                 "effort_keeps_growing",
                 "rest_now",
                 SONG,
-                "stop when singing takes more effort",
+                "stop for today when singing takes more effort",
             ),
-            teacher("joins_between_phrases_break"),
+            own("joins_between_phrases_break", "one_phrase_slowly"),
         ],
     },
 ];
 
 /// `breath_places`: işaretlenen yer (`‸`) bir satırda gösterilir. Derece satırları
-/// `voc-s2-m08-06`'nın kendi dizisindendir; sekizlikli satır ile heceli satır
+/// `voc-s2-m08-06`'nın kendi dizisindendir; sekizlikli, bağlı ve heceli satırlar
 /// derste yoktur, bizim yazdığımız yapay örneklerdir.
 pub const SPOTS: &[(&str, &str)] = &[
     (
@@ -426,99 +451,72 @@ pub const SPOTS: &[(&str, &str)] = &[
     ("before_the_last_note_of_a_phrase", "5-4-3-2 ‸ | 1:w"),
     ("inside_a_run_of_short_notes", "3:h 4:e 5:e ‸ 6:e 5:e | 3:w"),
     ("middle_of_a_word", "3:q 3:q 5:h | morn- ‸ ing light"),
+    ("between_two_tied_notes", "5:h 4:h | 3:w~ ‸ w | 2:h 1:h"),
+    (
+        "after_a_comma_in_the_words",
+        "3:q 3:q 5:h | 4:q 4:q 3:h | morn-ing light, ‸ come to me",
+    ),
 ];
 
-/// Kümenin soruları ve cevabı bekleyen durumların adları.
+/// Kümenin soruları.
 pub(super) fn questions(
     rng: &mut SplitMix64,
     set: &Set,
     count: usize,
     params: &Json,
-    teacher: &[TeacherAnswer],
 ) -> Result<Round, DrillError> {
     let choices = strings(params, "choices")?;
     let situations = strings(params, "situations")?;
     if choices.len() < 2 {
         return Err(DrillError::TooFewOptions);
     }
-    let given: Vec<&TeacherAnswer> = teacher.iter().filter(|t| t.set == set.name).collect();
-    for (i, t) in given.iter().enumerate() {
-        if !situations.contains(&t.situation) {
-            return Err(fail(&t.situation));
-        }
-        if let Some(bad) = [&t.answer]
-            .into_iter()
-            .chain(&t.also_right)
-            .find(|c| !choices.contains(c))
-        {
-            return Err(fail(bad));
-        }
-        if t.also_right.contains(&t.answer) {
-            return Err(DrillError::Duplicate(t.answer.clone()));
-        }
-        if given.iter().skip(i + 1).any(|o| o.situation == t.situation) {
-            return Err(DrillError::Duplicate(t.situation.clone()));
-        }
-    }
-    let mut asked: Vec<(String, String, Vec<String>)> = Vec::new();
-    let mut waiting = Vec::new();
+    let mut asked: Vec<Row> = Vec::new();
     for situation in situations {
         let row = set
             .rows
             .iter()
             .find(|r| r.situation == situation)
             .ok_or_else(|| fail(&situation))?;
-        if let Some(t) = given.iter().find(|t| t.situation == situation) {
-            let mut also_right = t.also_right.clone();
-            // Öğretmen yazının cevabını onaylıyorsa yazının istisnası da sürer.
-            if matches!(row.source, Source::Lesson { answer, .. } if answer == t.answer) {
-                also_right.extend(row.also_right.iter().map(|c| (*c).to_owned()));
-            }
-            asked.push((situation, t.answer.clone(), also_right));
-            continue;
+        let answer = row.source.answer();
+        if !choices.iter().any(|c| c == answer) {
+            return Err(fail(answer));
         }
-        match row.source {
-            Source::Teacher => waiting.push(situation),
-            Source::Lesson { answer, .. } => {
-                if !choices.iter().any(|c| c == answer) {
-                    return Err(fail(answer));
-                }
-                let also_right = row.also_right.iter().map(|c| (*c).to_owned()).collect();
-                asked.push((situation, answer.to_owned(), also_right));
-            }
-        }
+        asked.push(*row);
     }
-    if asked.is_empty() {
-        return Err(DrillError::EmptyParam("situations"));
-    }
-    let one_answer = asked
-        .iter()
-        .all(|a| asked.first().is_some_and(|f| f.1 == a.1));
-    let pool = |also_right: &[String]| -> Vec<String> {
-        let left = choices.iter().filter(|c| !also_right.contains(c));
+    let one_answer = asked.iter().all(|a| {
+        asked
+            .first()
+            .is_some_and(|f| f.source.answer() == a.source.answer())
+    });
+    let pool = |row: &Row| -> Vec<String> {
+        let left = choices
+            .iter()
+            .filter(|c| !row.also_right.contains(&c.as_str()));
         left.cloned().collect()
     };
     // Dağıtımdan önce: hata tohuma göre değişmez.
-    if asked.iter().any(|a| pool(&a.2).len() < 2) {
+    if asked.iter().any(|row| pool(row).len() < 2) {
         return Err(DrillError::TooFewOptions);
     }
     let mut questions = Vec::new();
-    for (situation, answer, also_right) in deal(rng, &asked, count) {
-        let pool = pool(&also_right);
-        let (options, at) = some_options(rng, &answer, &pool);
-        let spot = SPOTS.iter().find(|(name, _)| *name == situation);
-        let mut shown = vec![set.name.to_owned(), situation];
+    for row in deal(rng, &asked, count) {
+        let (options, at) = some_options(rng, row.source.answer(), &pool(&row));
+        let spot = SPOTS.iter().find(|(name, _)| *name == row.situation);
+        let mut shown = vec![set.name.to_owned(), row.situation.to_owned()];
         shown.extend(spot.map(|(_, line)| (*line).to_owned()));
-        questions.push(VoiceQuestion::on_screen(
-            "situation",
-            shown,
-            options,
-            Reply::One(at),
-        ));
+        let dangerous = options
+            .iter()
+            .enumerate()
+            .filter(|(_, o)| row.dangerous.contains(&o.as_str()))
+            .map(|(i, _)| i)
+            .collect();
+        questions.push(VoiceQuestion {
+            dangerous,
+            ..VoiceQuestion::on_screen("situation", shown, options, Reply::One(at))
+        });
     }
     Ok(Round {
         questions,
-        waiting,
         one_answer,
     })
 }

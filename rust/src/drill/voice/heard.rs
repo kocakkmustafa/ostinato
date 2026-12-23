@@ -82,6 +82,7 @@ pub(super) fn pitch_direction(rng: &mut SplitMix64, count: usize, p: &Json) -> A
                     options: options.clone(),
                     sound,
                     option_sounds: Vec::new(),
+                    dangerous: Vec::new(),
                 });
             }
             Ok(out)
@@ -121,6 +122,7 @@ pub(super) fn pitch_direction(rng: &mut SplitMix64, count: usize, p: &Json) -> A
                     reply: Reply::One(at),
                     sound: melody(&[first, first + first_step, first + total], NOTE_MS),
                     option_sounds: Vec::new(),
+                    dangerous: Vec::new(),
                 });
             }
             Ok(out)
@@ -176,6 +178,7 @@ pub(super) fn same_different(rng: &mut SplitMix64, count: usize, p: &Json) -> As
             options: options.clone(),
             sound,
             option_sounds: Vec::new(),
+            dangerous: Vec::new(),
         });
     }
     Ok(out)
@@ -230,6 +233,7 @@ pub(super) fn interval_name(rng: &mut SplitMix64, count: usize, p: &Json) -> Ask
             reply: Reply::One(at),
             sound: option_sounds.get(at).cloned().unwrap_or_default(),
             option_sounds,
+            dangerous: Vec::new(),
         });
     }
     Ok(out)
@@ -282,6 +286,7 @@ pub(super) fn major_or_minor(rng: &mut SplitMix64, count: usize, p: &Json) -> As
             reply: Reply::One(at),
             sound: option_sounds.get(at).cloned().unwrap_or_default(),
             option_sounds,
+            dangerous: Vec::new(),
         });
     }
     Ok(out)
@@ -369,6 +374,7 @@ pub(super) fn relative_home(rng: &mut SplitMix64, count: usize, p: &Json) -> Ask
             reply: Reply::One(at),
             sound: cadence(tonic, mode == "minor"),
             option_sounds,
+            dangerous: Vec::new(),
         });
     }
     Ok(out)

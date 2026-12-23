@@ -14,20 +14,20 @@
       "tr": "Ses yükü gün içindeki bütün ses kullanımıdır: şarkı söylemek, konuşmak ve gürültünün üstünden konuşmak."
     },
     {
-      "en": "Register work is light but focused. Spread it over short blocks rather than one long session.",
-      "tr": "Register çalışması hafif ama yoğundur. Onu tek uzun oturum yerine kısa bloklara yay."
+      "en": "Register work is light but focused. Sing in blocks of at most 10 minutes, with at least 15 quiet minutes in between.",
+      "tr": "Register çalışması hafif ama yoğundur. En çok 10 dakikalık bloklar hâlinde söyle, araya en az 15 sessiz dakika koy."
     },
     {
       "en": "After a heavy talking day, plan a shorter and lighter session, or a day without singing practice.",
       "tr": "Yoğun konuşulan bir günün ardından daha kısa ve hafif bir oturum ya da şarkı çalışmasız bir gün planla."
     },
     {
-      "en": "Rest means quiet. Whispering or hard throat clearing is not rest; swallow or take a sip of water instead.",
-      "tr": "Dinlenme sessizlik demektir. Fısıldamak ya da boğazı sertçe temizlemek dinlenme değildir; onun yerine yutkun ya da bir yudum su iç."
+      "en": "Rest means quiet. Whispering or hard throat clearing is not rest; swallow or take a sip of water instead. If your throat felt tight or you pushed, rest for 30 minutes.",
+      "tr": "Dinlenme sessizlik demektir. Fısıldamak ya da boğazı sertçe temizlemek dinlenme değildir; onun yerine yutkun ya da bir yudum su iç. Boğazın sıkıştıysa ya da ittiysen 30 dakika dinlen."
     },
     {
-      "en": "Don't sing when you are hoarse, ill or very tired. End the session early when singing starts to take more effort.",
-      "tr": "Kısık, hasta ya da çok yorgunken söyleme. Söylemek daha çok çaba istemeye başlayınca oturumu erken bitir."
+      "en": "Don't sing when you are hoarse or ill, or when your voice is tired. Stop for today when singing starts to take more effort.",
+      "tr": "Sesin kısıkken, hastayken ya da sesin yorgunken söyleme. Söylemek daha çok çaba istemeye başlayınca bugünlük dur."
     },
     {
       "en": "A simple plan helps: when you practise, in how many short blocks, and when you rest.",
@@ -108,8 +108,8 @@
       "tr": "En az bir gün şarkı çalışmasız planladım."
     },
     {
-      "en": "I know when I will end a session early.",
-      "tr": "Bir oturumu ne zaman erken bitireceğimi biliyorum."
+      "en": "I know when I will stop for today.",
+      "tr": "Ne zaman bugünlük duracağımı biliyorum."
     }
   ],
   "commonErrors": [
@@ -129,8 +129,8 @@
         "tr": "Farklı cevap: kısık ses için “sessiz mola” seçildi."
       },
       "fix": {
-        "en": "A hoarse, ill or very tired voice means no singing today; a short break is not enough.",
-        "tr": "Kısık, hasta ya da çok yorgun bir ses bugün söylememek demektir; kısa bir mola yetmez."
+        "en": "A hoarse, ill or tired voice means no singing today; a short break is not enough.",
+        "tr": "Kısık, hasta ya da yorgun bir ses bugün söylememek demektir; kısa bir mola yetmez."
       }
     }
   ],

@@ -5,8 +5,8 @@
     "tr": "Menzil çalışması nedir, ne değildir"
   },
   "goal": {
-    "en": "Tells safe range work apart from forcing in at least 5 of 6 practice situations.",
-    "tr": "Altı çalışma durumunun en az beşinde güvenli menzil çalışmasını zorlamadan ayırır."
+    "en": "Tells safe range work apart from forcing in at least 7 of 8 practice situations.",
+    "tr": "Sekiz çalışma durumunun en az yedisinde güvenli menzil çalışmasını zorlamadan ayırır."
   },
   "explanation": [
     {
@@ -30,8 +30,8 @@
       "tr": "Menzil kısa, düzenli ve kolay çalışmayla yavaşça gelişebilir. Bazı günler daha dardır; bu normaldir."
     },
     {
-      "en": "Warm up first. Stop for tightness, a scratchy throat, pain or effort that keeps growing.",
-      "tr": "Önce ısın. Sıkışma, gıcıklanan boğaz, ağrı ya da giderek artan zorlanmada dur."
+      "en": "Warm up first. End the exercise at the first note that is not easy. Stop for today if your throat feels tight or scratchy, or for pain or effort that keeps growing.",
+      "tr": "Önce ısın. Kolay olmayan ilk notada alıştırmayı bitir. Boğazın sıkışır ya da gıcıklanırsa, ağrı olursa ya da zorlanma giderek artarsa bugünlük dur."
     }
   ],
   "referenceAudio": {
@@ -49,20 +49,20 @@
       "A0"
     ],
     "task": {
-      "en": "Answer 6 questions. Each shows a short practice situation; choose: safe range work, or forcing.",
-      "tr": "6 soruyu yanıtla. Her biri kısa bir çalışma durumu gösterir; seç: güvenli menzil çalışması mı, zorlama mı."
+      "en": "Answer 8 questions. Each shows a short practice situation; choose: safe range work, or forcing.",
+      "tr": "8 soruyu yanıtla. Her biri kısa bir çalışma durumu gösterir; seç: güvenli menzil çalışması mı, zorlama mı."
     },
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "At least 5 of 6 answers correct.",
-        "tr": "6 cevabın en az 5'i doğru."
+        "en": "At least 7 of 8 answers correct, and pushing or a scratchy throat never called safe.",
+        "tr": "8 cevabın en az 7'si doğru; itmeye ya da gıcıklanan boğaza hiç güvenli denmedi."
       },
-      "minCorrect": 5
+      "minCorrect": 7
     },
     "drill": {
       "type": "symbol_match",
-      "count": 6,
+      "count": 8,
       "params": {
         "set": "range_work_principles",
         "choices": [
