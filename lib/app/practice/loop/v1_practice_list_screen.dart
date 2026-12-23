@@ -226,7 +226,8 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
     // one while the first is still pending must not become an unhandled
     // error. The first failure surfaces with its own type and stack.
     final (Map<String, V1PracticeRecord>, Map<String, V1LessonCheck>) loaded;
-    final started = _startedTests(id); // Never fails.
+    final flow = TestFlowStore(accountUserId: id);
+    final started = _startedTests(flow); // Never fails.
     try {
       loaded = await (progress.load(), checks.load()).wait;
     } on ParallelWaitError<Object?, Object?> catch (e) {
@@ -240,22 +241,26 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
     // meanwhile: the event waits for the next read of its own account.
     final all = (loaded.$1, loaded.$2, await started);
     if (!mounted || id != _accountId) return all;
-    final files = [progress, checks].whereType<V1ProgressFileState>().toList();
+    final files = [
+      progress,
+      checks,
+      flow,
+    ].whereType<V1ProgressFileState>().toList();
     if (files.any((f) => f.fileIsNewer)) _announceNewerSchema();
-    // One notice for the two of them, so both are asked (no short cut).
+    // One notice for all of them, so each is asked (no short cut).
     final setAside = [for (final f in files) f.takeSetAside()];
     if (setAside.contains(true)) _announceQuarantine();
     return all;
   }
 
   /// O2-142: a test in the middle stays open.
-  Future<Set<String>> _startedTests(String? accountId) async {
+  Future<Set<String>> _startedTests(TestFlowStore flow) async {
     try {
       if (!(await _catalog).hasTestFlows) return const {};
     } on Object {
       return const {}; // The course shows the error and a retry.
     }
-    return TestFlowStore(accountUserId: accountId).startedTests();
+    return flow.startedTests();
   }
 
   /// OST-270: says progress is not saved in this version (long enough to read).

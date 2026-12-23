@@ -128,17 +128,26 @@ final class TestFlowStore with V1ProgressFileState implements TestFlowProgress {
   Future<Map<String, Map<int, TestSectionResult>>> loadAll() => _run(_loadAll);
 
   /// Lessons with a stored part, for the unlock state (`V1CourseState`). A file
-  /// that cannot be read opens nothing; the test itself tells about it.
-  Future<Set<String>> startedTests() async {
+  /// that cannot be read opens nothing. With [peek] a damaged file is left as
+  /// it is, for a screen that cannot tell the learner about it.
+  Future<Set<String>> startedTests({bool peek = false}) async {
     try {
+      final all = await (peek ? _run(_peek) : loadAll());
       return {
-        for (final MapEntry(key: id, value: parts) in (await loadAll()).entries)
+        for (final MapEntry(key: id, value: parts) in all.entries)
           if (parts.isNotEmpty) id,
       };
     } on Object {
       return const {};
     }
   }
+
+  static Future<TestParts> _peek(File file) async => await file.exists()
+      ? partsInUse(
+          decodeTestParts(await file.readAsString()),
+          await rowsInUse(file.parent),
+        )
+      : const {};
 
   @override
   Future<Map<int, TestSectionResult>> load(String lessonId) =>

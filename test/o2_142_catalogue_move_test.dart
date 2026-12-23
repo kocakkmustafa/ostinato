@@ -1,6 +1,7 @@
 // O2-142: a learner of release 1.0.2 updates the app. Their catalogue (the
 // frozen snapshot) becomes today's `content/v1`: what they passed, opened and
 // half finished stays, and nothing is counted twice.
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
@@ -459,6 +460,21 @@ void main() {
         }),
       );
       expect(await shown(), Icons.menu_book_outlined);
+
+      // Damaged: the ear card only looks; the course sets it aside and says so.
+      final parts = file(TestFlowStore.fileName)..writeAsStringSync('{');
+      Set<String>? peeked;
+      unawaited(flow().startedTests(peek: true).then<void>((s) => peeked = s));
+      await pumpUntilTrue(t, () => peeked != null, 'the look');
+      expect(peeked, isEmpty);
+      expect(parts.readAsStringSync(), '{');
+      expect(await shown(), Icons.lock_outline);
+      expect(parts.existsSync(), isFalse);
+      await pumpUntilTrue(
+        t,
+        () => find.byType(SnackBar).evaluate().isNotEmpty,
+        'the notice',
+      );
     });
 
     testWidgets('a part added at the end: only that one is asked', (t) async {
