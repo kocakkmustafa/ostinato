@@ -249,8 +249,9 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
     return loaded;
   }
 
-  /// O2-142: a test in the middle stays open. The list never waits for this
-  /// file: until it is read, and when it cannot be, no test counts as begun.
+  /// O2-142: a test in the middle stays open. The list does not wait for this
+  /// answer: until it is there, and when the file cannot be read, no test
+  /// counts as begun.
   Set<String> _startedTests = const {};
 
   Future<void> _loadStartedTests(String? id) async {
@@ -329,9 +330,11 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
   final Set<String> _expanded = {};
 
   Future<V1CourseState?> _courseState() async {
+    final id = _accountId;
     try {
       final catalog = await _catalog;
       final (records, checks) = await _state!;
+      if (id != _accountId) return null; // Never two accounts in one state.
       return V1CourseState(
         catalog,
         records,
@@ -471,6 +474,7 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
                         );
                         setState(() {
                           _catalog = next;
+                          _state = _loadState();
                           _weak = _loadWeak();
                         });
                       },
