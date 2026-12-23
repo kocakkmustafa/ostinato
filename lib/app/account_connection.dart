@@ -48,10 +48,14 @@ class AccountConnection {
     this.membershipPageBuilder,
     this.membershipResume,
     this.startPurchaseListener,
+    this.ageQuestion,
     this.progressSync,
     this.removalReceipts,
     this.ageStatus,
   });
+
+  /// O2-057: the age question at the opening; null while it is switched off.
+  final AgeQuestion? ageQuestion;
 
   /// O2-060: what was removed after a deletion or a sign-out, until it is read.
   final RemovalReceipts? removalReceipts;
@@ -111,6 +115,19 @@ class AccountConnection {
   /// Lesson progress between two phones (O2-088). Null while
   /// `ostinatoProgressSyncAvailable` is false: nothing is shown or sent.
   final ProgressSync? progressSync;
+}
+
+/// The age question for an account that never stated its age.
+class AgeQuestion {
+  AgeQuestion({required this.missing, required this.pageBuilder});
+
+  /// True only when the server answered and there is no age. Offline or in
+  /// doubt nothing is asked.
+  final Future<bool> Function() missing;
+  final WidgetBuilder pageBuilder;
+
+  /// The account that has seen the question since the start.
+  String? askedUserId;
 }
 
 class AccountScope extends InheritedWidget {

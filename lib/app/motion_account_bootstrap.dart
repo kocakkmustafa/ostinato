@@ -42,6 +42,7 @@ import 'sensitive_screen/sensitive_screen_guard.dart';
 import 'session/ostinato_session_storage.dart';
 import 'session/session_install_guard.dart' show SessionInstallMarker;
 import 'sync/progress_sync.dart';
+import 'under_thirteen_store.dart';
 
 const _url = String.fromEnvironment('MOTION_SUPABASE_URL');
 const _publishableKey = String.fromEnvironment(
@@ -128,6 +129,10 @@ Future<(MotionAccountRuntime, AccountConnection)> initializeMotionAccount({
   // not write (fail-closed retry). Never throws, never invents a marker.
   await settleDeviceRestriction(supportRoot);
   final ageBlocked = await ageGate.read();
+  final underThirteenStore = UnderThirteenStore(directory: supportRoot);
+  final underThirteen = await underThirteenStore.readWith(
+    consentTokens.started,
+  );
   // DEN-KT-03 (OST-083): Ostinato opts into Core's membership cache. The last
   // server-verified answer lives in a file on the device (answer only, no
   // token or receipt) so paid content can open at once and offline for seven
@@ -195,6 +200,8 @@ Future<(MotionAccountRuntime, AccountConnection)> initializeMotionAccount({
       clearLocalData: clearLocalAccountData,
       ageBlocked: ageBlocked,
       onAgeBlocked: ageGate.markBlocked,
+      underThirteen: underThirteen,
+      onUnderThirteen: underThirteenStore.note,
       consentTokenStore: consentTokens,
       removal: removal,
     ),
@@ -209,9 +216,13 @@ AccountConnection bindMotionAccountRuntime(
   required AccountDeletionCoordinator deletionCoordinator,
   bool ageBlocked = false,
   Future<void> Function()? onAgeBlocked,
+  // O2-057: the kept answer, and how a new one is kept.
+  UnderThirteenAnswer underThirteen = UnderThirteenAnswer.none,
+  Future<void> Function(DateTime day)? onUnderThirteen,
   // ADR-008: closed by default. Only tests pass another value.
   @visibleForTesting
   bool parentalConsentEnabled = ostinatoParentalConsentEnabled,
+  @visibleForTesting bool ageQuestionAtOpening = ostinatoAgeQuestionAtOpening,
   ConsentTokenStorage? consentTokenStore,
   @visibleForTesting Stream<AuthState>? ownerAuthChanges,
   // OST-044 (D): only tests replace the store link opener.
@@ -235,7 +246,34 @@ AccountConnection bindMotionAccountRuntime(
   // Core's 13+ check: an under-13 result is persisted once and passed back on
   // every later page so another age on this device cannot reopen sign-up.
   var underAgeBlocked = ageBlocked;
+  // Counts also when it cannot be written; then it is written again around the
+  // parent page, where an approval could end the other trace, the wait token.
+  // The first month stays: the parent is asked for the child of that answer. It
+  // outlives the approved account, so ordinary sign-up stays closed (O2-057).
+  var underThirteenAnswer = underThirteen;
+  var answerKept = underThirteen.month != null;
+  Future<void> keepAnswer() async {
+    final month = underThirteenAnswer.month;
+    if (answerKept || month == null) return;
+    answerKept = true;
+    try {
+      await onUnderThirteen?.call(month);
+    } on Object {
+      answerKept = false;
+    }
+  }
+
+  void answerUnderThirteen() {
+    if (underThirteenAnswer.month == null) {
+      underThirteenAnswer = UnderThirteenAnswer(month: ageToday());
+    }
+    keepAnswer().ignore();
+  }
+
   void blockUnderAge() {
+    // The page asks this only of a signed-in account when the parent path is
+    // open. A child without an approval is not a refused one: no block.
+    if (parentalConsentEnabled) return answerUnderThirteen();
     if (underAgeBlocked) return;
     underAgeBlocked = true;
     onAgeBlocked?.call().ignore();
@@ -244,11 +282,10 @@ AccountConnection bindMotionAccountRuntime(
   final consentTokens = consentTokenStore ?? const ConsentTokenStore();
   // O2-044: a refusal replaces an account page that is still open below.
   final refused = ValueNotifier(ageBlocked);
-  // Counts also when the wait token cannot be written.
-  var underThirteenAnswered = false;
 
   Future<void> openParentalConsent(BuildContext context) async {
     if (!context.mounted) return;
+    keepAnswer().ignore();
     final controller = ParentalConsentController(
       gateway: MotionAccountConsentGateway(runtime.account),
       tokenStore: consentTokens,
@@ -258,30 +295,60 @@ AccountConnection bindMotionAccountRuntime(
       },
       locale: Localizations.localeOf(context).languageCode,
       blocked: underAgeBlocked,
-      onAccountCreated: () => underThirteenAnswered = false,
     );
     await Navigator.of(context).push<void>(
       MaterialPageRoute<void>(
-        builder: (_) => ParentalConsentPage(controller: controller),
+        builder: (_) => ParentalConsentPage(
+          controller: controller,
+          answeredOn: underThirteenAnswer.month,
+        ),
       ),
     );
+    keepAnswer().ignore();
     controller.dispose();
   }
 
   // O2-044: under 13 was the answer on this device, so only the parent path
   // makes an account, also offline and after a restart. Unreadable: closed.
-  Future<bool> signUpClosed(BuildContext context) async {
-    var closed = true;
+  Future<bool> underThirteenHere() async {
+    if (underAgeBlocked || underThirteenAnswer.given) return true;
+    if (!parentalConsentEnabled) return false;
     try {
-      closed =
-          underAgeBlocked ||
-          underThirteenAnswered ||
-          await consentTokens.started();
+      return await consentTokens.started();
     } on Object {
-      // Stays closed.
+      return true;
     }
-    if (closed && context.mounted) unawaited(openParentalConsent(context));
-    return closed;
+  }
+
+  Future<bool> signUpClosed(MotionAgeDeclaration age) async =>
+      await underThirteenHere() &&
+      (underAgeBlocked ||
+          !turnedThirteenSince(
+            age.birthYear,
+            age.birthMonth,
+            ageToday(),
+            answeredOn: underThirteenAnswer.month,
+          ));
+
+  // The parent path was open once and is closed again (the way back of the
+  // switch): the answer of then is the block of today for a new account.
+  bool closedWithoutParentPath() =>
+      !parentalConsentEnabled &&
+      underThirteenAnswer.given &&
+      runtime.account.currentUser == null;
+
+  // A signed-in account that said "under 13": the page says why its age fields
+  // are closed. From the next month on somebody can have turned 13.
+  bool answerStands() {
+    if (!parentalConsentEnabled ||
+        !underThirteenAnswer.given ||
+        runtime.account.currentUser == null) {
+      return false;
+    }
+    final month = underThirteenAnswer.month;
+    final today = ageToday();
+    return month == null ||
+        (month.year == today.year && month.month == today.month);
   }
 
   // OST-119 (b): one purchase listener for the whole app, created on first
@@ -289,7 +356,7 @@ AccountConnection bindMotionAccountRuntime(
   MembershipPurchaseHub? purchaseHub;
   final membershipOpened = ValueNotifier<int>(0);
 
-  Widget accountPage(BuildContext hostContext) {
+  Widget accountPage(BuildContext hostContext, {bool ageQuestion = false}) {
     final pageOwnership = ownership.capturePage();
     // OST-044 (D), H-6 (a) and OST-229: shortcut to the store's own
     // subscription management, the same link as the membership page (one
@@ -314,8 +381,11 @@ AccountConnection bindMotionAccountRuntime(
           delegate: runtime.account,
           ownership: ownership,
           pageOwnership: pageOwnership,
-          signUpClosed: parentalConsentEnabled
-              ? () => signUpClosed(hostContext)
+          signUpClosed: parentalConsentEnabled || underThirteenAnswer.given
+              ? signUpClosed
+              : null,
+          onSignUpClosed: parentalConsentEnabled
+              ? () => openParentalConsent(hostContext).ignore()
               : null,
           removal: removal,
           askSignOut: () =>
@@ -329,16 +399,22 @@ AccountConnection bindMotionAccountRuntime(
         initialPasswordRecovery: runtime.isPasswordRecovery,
         clearLocalData: clearLocalData,
         onRetryIdentity: runtime.refreshIdentity,
-        ageBlocked: underAgeBlocked,
+        ageBlocked:
+            underAgeBlocked || answerStands() || closedWithoutParentPath(),
         onAgeBlocked: blockUnderAge,
         clock: ageToday,
+        limitUndeclaredAge: ageQuestionAtOpening,
+        ageQuestionOnly: ageQuestion,
+        onAgeQuestionClosed: ageQuestion
+            ? () => _closeRoute(hostContext)
+            : null,
         // ADR-008: with the flag closed these stay at Core's defaults, so an
         // under-13 result is the permanent block exactly as before.
         underThirteenConsentEnabled: parentalConsentEnabled,
         onUnderThirteen: parentalConsentEnabled
             ? () {
-                underThirteenAnswered = true;
-                openParentalConsent(hostContext);
+                answerUnderThirteen();
+                openParentalConsent(hostContext).ignore();
               }
             : null,
         // Core's account page links only to Core's membership page (with
@@ -455,6 +531,14 @@ AccountConnection bindMotionAccountRuntime(
         ? membershipPage
         : null,
     membershipResume: resume,
+    ageQuestion: ageQuestionAtOpening
+        ? AgeQuestion(
+            missing: () async =>
+                !await underThirteenHere() &&
+                !(await runtime.account.ageStatus()).declared,
+            pageBuilder: (context) => accountPage(context, ageQuestion: true),
+          )
+        : null,
     progressSync: progressSync,
     removalReceipts: removal?.receipts,
     ageStatus: runtime.account.ageStatus,
@@ -503,6 +587,15 @@ AccountConnection bindMotionAccountRuntime(
       teenPurchasePolicy: ostinatoTeenPurchasePolicy,
     ),
   );
+}
+
+/// Leaves the page of [context], also from below a dialog.
+void _closeRoute(BuildContext context) {
+  if (!context.mounted) return;
+  final route = ModalRoute.of(context);
+  if (route == null || !route.isActive) return;
+  final navigator = Navigator.of(context);
+  route.isCurrent ? navigator.pop() : navigator.removeRoute(route);
 }
 
 /// One request to the progress service with the session of this moment. An
