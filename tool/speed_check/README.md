@@ -35,3 +35,6 @@ gets a narrow repair and is measured again with the same rules.
 The iPhone simulator runs only debug builds: there the scenes must reach their end,
 the times are written down without a verdict. An emulator is no phone. Battery and
 heat cannot be shown on either.
+
+State 2026-12-23: these rules and `report.py` exist; the app that writes the
+`OSTINATO_SPEED` lines and the script that starts it are not written yet.
