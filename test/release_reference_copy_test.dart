@@ -274,8 +274,8 @@ void main() {
               note,
               contains(
                 tr
-                    ? 'Bu sürümde kamera değerlendirmesi kapalıdır'
-                    : 'Camera assessment is disabled in this release',
+                    ? 'Burada gövde ya da dirsek açın ölçülmez ve gösterilmez'
+                    : 'No trunk or elbow angle of yours is measured or shown here',
               ),
             );
             final text = tester

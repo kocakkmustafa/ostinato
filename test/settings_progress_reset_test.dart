@@ -183,8 +183,9 @@ void main() {
     // no-promise scan (the list grows by one; the scan is not loosened).
     // O2-087 adds progressUpdateToSee under the same scan: 8 + 1 = 9;
     // and the 6 texts of the progress copy card: 9 + 6 = 15.
-    // O2-078: the camera card of Settings, 15 + 1 = 16.
-    expect(pairs, hasLength(16));
+    // O2-078: the camera card of Settings and its delete question,
+    // 15 + 1 + 4 = 20.
+    expect(pairs, hasLength(20));
     final forbidden = RegExp(
       r'\b(soon|coming|will|guarantee|forever)\b|yakında|garanti|sonsuza',
       caseSensitive: false,

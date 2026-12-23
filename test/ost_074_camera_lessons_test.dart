@@ -207,8 +207,21 @@ void main() {
     await tester.pump();
   }
 
-  Future<void> runOut(WidgetTester tester, {bool Function()? until}) async {
-    await tester.pump(const Duration(seconds: 60));
+  /// A minute with a picture in every second, nobody in view: only a second
+  /// with a picture counts, and an empty one adds no reading.
+  Future<void> minute(WidgetTester tester, _ScriptSource source) async {
+    for (var i = 0; i < 60; i++) {
+      source.push(null);
+      await tester.pump(const Duration(seconds: 1));
+    }
+  }
+
+  Future<void> runOut(
+    WidgetTester tester,
+    _ScriptSource source, {
+    bool Function()? until,
+  }) async {
+    await minute(tester, source);
     await tester.pump();
     await _ioSettle(tester, until: until);
   }
@@ -248,7 +261,7 @@ void main() {
         ..push(25)
         ..push(null);
       await tester.pump();
-      await tester.pump(const Duration(seconds: 60));
+      await minute(tester, source);
       await tester.pump();
       expect(source.stops, 1);
       await _ioSettle(
@@ -325,6 +338,7 @@ void main() {
       await tester.pump();
       await runOut(
         tester,
+        source,
         until: () => _lines(Directory('${dir.path}/accounts/$uid')).length == 1,
       );
 
@@ -361,7 +375,7 @@ void main() {
       );
       await tester.pumpAndSettle();
       await openSitting(tester, source);
-      await runOut(tester);
+      await runOut(tester, source);
       expect(find.byType(ReviewScreenRoute), findsOneWidget);
       expect(
         find.textContaining(guitar.displayName.toUpperCase()),
@@ -379,7 +393,7 @@ void main() {
       await tester.pumpWidget(reader(_sitting, source: source, dir: dir));
       await tester.pumpAndSettle();
       await openSitting(tester, source);
-      await runOut(tester);
+      await runOut(tester, source);
       expect(find.byType(ReviewScreenRoute), findsOneWidget);
       expect(find.textContaining('GUITAR'), findsWidgets);
     });
@@ -432,7 +446,7 @@ void main() {
         await tester.pumpAndSettle();
         FlutterError.onError = reported.add;
         await openSitting(tester, source);
-        await runOut(tester, until: () => reported.isNotEmpty);
+        await runOut(tester, source, until: () => reported.isNotEmpty);
       } finally {
         FlutterError.onError = old;
       }
@@ -452,7 +466,7 @@ void main() {
       await openSitting(tester, source);
       source.push(0);
       await tester.pump();
-      await runOut(tester, until: () => _lines(dir).length == 1);
+      await runOut(tester, source, until: () => _lines(dir).length == 1);
       await tester.pump(const Duration(seconds: 120));
       await _ioSettle(tester);
       expect(_lines(dir), hasLength(1));
@@ -482,7 +496,7 @@ void main() {
       await tester.pumpWidget(reader(_sitting, source: source, dir: dir));
       await tester.pumpAndSettle();
       await openSitting(tester, source);
-      await runOut(tester, until: () => _lines(dir).length == 2);
+      await runOut(tester, source, until: () => _lines(dir).length == 2);
       expect(find.byType(ReviewScreenRoute), findsOneWidget);
       expect(find.byKey(const Key('review-last-session-note')), findsNothing);
       expect(_lines(dir), hasLength(2));
@@ -498,7 +512,7 @@ void main() {
       await tester.pumpWidget(reader(_sitting, source: source, dir: dir));
       await tester.pumpAndSettle();
       await openSitting(tester, source);
-      await runOut(tester, until: _lastSessionCardShown);
+      await runOut(tester, source, until: _lastSessionCardShown);
       expect(find.byKey(const Key('review-last-session-note')), findsOneWidget);
     });
   });
@@ -517,8 +531,8 @@ void main() {
       await _listening(tester, source);
       source.push(0);
       await tester.pump();
-      await tester.pump(const Duration(seconds: 60));
-      await tester.pump(const Duration(seconds: 60));
+      await minute(tester, source);
+      await minute(tester, source);
       await _ioSettle(tester, until: () => _lines(dir).length == 1);
 
       final saved = _lines(dir);
