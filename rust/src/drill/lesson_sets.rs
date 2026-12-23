@@ -261,6 +261,32 @@ mod tests {
         }
     }
 
+    /// İki cevaplı üçlülerde önceden yazılmış 256 cevap dizisinin hiçbiri
+    /// kümelerin onda birini geçmez (hep 5 minör ve 3 eksik iken %30 geçiyordu).
+    #[test]
+    fn no_blind_answer_sheet_passes_the_triads_often() {
+        let sets: Vec<Vec<bool>> = (0..2000)
+            .map(|seed| {
+                ask(&LESSONS[1], seed)
+                    .iter()
+                    .map(|q| q.answer == "minor")
+                    .collect()
+            })
+            .collect();
+        for sheet in 0..256_u32 {
+            let passed = sets
+                .iter()
+                .filter(|s| (0..8).filter(|i| s[*i] == (sheet >> i & 1 == 1)).count() >= 7)
+                .count();
+            assert!(passed < 200, "{sheet:08b}: {passed} / 2000");
+        }
+        let split: HashSet<usize> = sets
+            .iter()
+            .map(|s| s.iter().filter(|m| **m).count())
+            .collect();
+        assert_eq!(split, HashSet::from([3, 4, 5]));
+    }
+
     /// Her cevap sorulur; hiçbiri ötekilerin iki katından sık değildir
     /// (üçlülerde minörün iki derecesi, eksiğin bir derecesi vardır).
     #[test]

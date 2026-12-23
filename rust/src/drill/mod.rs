@@ -124,15 +124,32 @@ pub(crate) fn draw(
 
 fn draw_once(rng: &mut SplitMix64, count: usize, rows: &[Row]) -> Vec<Row> {
     let most = count / 2 + 1;
+    let mut answers: Vec<&String> = rows.iter().map(|r| &r.1).collect();
+    answers.sort();
+    answers.dedup();
+    let shared = answers.len() < rows.len();
     let mut out: Vec<Row> = Vec::new();
     while out.len() < count {
         let not_last = |r: &&Row| out.last() != Some(*r);
-        let free = |r: &&Row| out.iter().filter(|o| o.1 == r.1).count() < most;
-        let unseen = |r: &&Row| rows.len() <= count || !out.contains(*r);
+        let free = |a: &String| out.iter().filter(|o| o.1 == *a).count() < most;
+        // Bir cevabın birkaç satırı varsa önce cevap seçilir: satırdan seçmek
+        // cevapların sayısını sabitler (üçlülerde hep 5 minör, 3 eksik) ve sona
+        // doğru tahmin ettirir. Satırı kalmayan cevap eski satırıyla sorulur.
+        let next = if shared {
+            let open: Vec<&&String> = answers.iter().filter(|a| free(a)).collect();
+            open.get(rng.below(open.len())).map(|a| (**a).clone())
+        } else {
+            None
+        };
+        let fits = |r: &&Row| next.as_ref().map_or_else(|| free(&r.1), |a| r.1 == *a);
+        let unseen = |r: &&Row| (!shared && rows.len() <= count) || !out.contains(*r);
         let mut from: Vec<&Row> = rows
             .iter()
-            .filter(|r| not_last(r) && free(r) && unseen(r))
+            .filter(|r| not_last(r) && fits(r) && unseen(r))
             .collect();
+        if from.is_empty() {
+            from = rows.iter().filter(|r| not_last(r) && fits(r)).collect();
+        }
         if from.is_empty() {
             from = rows.iter().filter(not_last).collect();
         }
