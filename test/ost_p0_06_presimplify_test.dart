@@ -8,6 +8,7 @@ import 'package:ostinato/app/practice/loop/listen_try_fix.dart';
 import 'package:ostinato/app/practice/loop/practice_marks.dart';
 import 'package:ostinato/app/practice/loop/practice_outcome.dart';
 import 'package:ostinato/app/practice/loop/practice_result_screen.dart';
+import 'package:ostinato/app/practice/loop/practice_score.dart';
 import 'package:ostinato/app/practice/loop/practice_tempo_ladder.dart';
 
 import 'listen_try_fix_screen_test.dart'
@@ -269,6 +270,48 @@ void main() {
       // A quarter of silent notes always lies under that limit.
       expect(s.verdictWithheld, isTrue);
       expect(GhostScreenPolicy.classifyRun(s, r), GhostAttempt.unmeasured);
+    });
+
+    // O2-070: the meaning case 4 had before the 80 % rule, with enough notes.
+    test('enough heard, but not clear: a finding, not "unmeasured"', () {
+      // Every note heard, two of eight different: a named difference.
+      final named = pitchSummary([c, d, c, c, c, d, c, c]);
+      expect(named.verdictWithheld, isFalse);
+      final fix = fixFor(named);
+      expect(fix, isA<FixCorrection>());
+      expect(GhostScreenPolicy.classifyRun(named, fix), GhostAttempt.notClear);
+
+      // Two of nine different, all heard: too few of one kind to name, and
+      // 78 % correct is under the accuracy asked for.
+      final line = PracticeScore.parse('E2 F2 G2 | F2 E2 F2 | G2 F2 E2');
+      final marks = [c, d, c, c, c, d, c, c, c];
+      final unnamed = PracticeRunSummary.of(
+        score: line,
+        outcomes: [
+          for (var i = 0; i < marks.length; i++)
+            NoteOutcome(
+              eventIndex: i,
+              bar: line.events[i].bar,
+              pass: 0,
+              mark: marks[i],
+              expectedMidi: line.events[i].midi,
+              observedMidi: marks[i] == d ? 45 : null,
+            ),
+        ],
+        bpm: 60,
+        openBpm: 50,
+        targetBpm: 60,
+        completed: true,
+        loopUsed: false,
+        waitUsed: false,
+      );
+      expect(unnamed.verdictWithheld, isFalse);
+      final none = fixFor(unnamed);
+      expect(none, isA<FixNoClearDifference>());
+      expect(
+        GhostScreenPolicy.classifyRun(unnamed, none),
+        GhostAttempt.notClear,
+      );
     });
 
     test('perde satırı, tek sessiz nota (eşik altı): hâlâ temiz olabilir', () {
