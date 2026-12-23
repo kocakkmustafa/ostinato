@@ -45,15 +45,17 @@ final class MidiSource {
   /// the phone tells them; may be empty.
   final String name;
 
-  /// Null when [name] is the keyboard's own name. Otherwise its maker and
-  /// product, or empty when nothing says which model it is.
+  /// Null when [name] is what the keyboard calls itself, also when that is
+  /// nothing. Otherwise its maker and product, or empty when one is missing and
+  /// the model is not certain.
   final String? model;
 
   /// False for a cable.
   final bool bluetooth;
 
   /// Another output of the same keyboard, or the same model on the same kind
-  /// of connection: they share one offset.
+  /// of connection: they share one offset. Keyboards of an unknown model may be
+  /// taken for one here, but have no offset.
   bool isSameKeyboard(MidiSource other) =>
       other.name == name &&
       other.model == model &&

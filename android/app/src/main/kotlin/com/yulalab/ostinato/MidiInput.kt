@@ -5,7 +5,7 @@ import io.flutter.plugin.common.EventChannel
 
 /**
  * How a keyboard is shown; empty when it says nothing about itself. [model] is null when it gives a
- * name. Otherwise it says which model it is, and is empty when only the maker or nothing is known.
+ * name. Otherwise it is the maker and the product, and empty when one of the two is missing.
  */
 data class KeyboardName(val shown: String, val model: String?)
 
@@ -14,8 +14,11 @@ fun keyboardName(property: (String) -> String?): KeyboardName {
   fun read(key: String) = property(key)?.takeIf { it.isNotBlank() }
   read(MidiDeviceInfo.PROPERTY_NAME)?.let { return KeyboardName(it, null) }
   val maker = read(MidiDeviceInfo.PROPERTY_MANUFACTURER)
-  val product = read(MidiDeviceInfo.PROPERTY_PRODUCT) ?: return KeyboardName(maker.orEmpty(), "")
-  return KeyboardName(product, listOfNotNull(maker, product).joinToString("/"))
+  val product = read(MidiDeviceInfo.PROPERTY_PRODUCT)
+  return KeyboardName(
+    product ?: maker.orEmpty(),
+    if (maker != null && product != null) "$maker\n$product" else "",
+  )
 }
 
 /** One connected keyboard and its outputs (the ports the phone reads from). */

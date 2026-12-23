@@ -75,9 +75,9 @@ final class KeyboardOffset {
 }
 
 /// The name an offset is kept under: the keyboard's own name, else its model,
-/// marked so that it is never taken for a name. Null when neither is known (two
-/// of one maker may be two models) or the output is unknown: then nothing may
-/// be measured or used.
+/// marked so that it is never taken for a name. Null when neither is certain
+/// (two of one maker may be two models) or the output is unknown: then nothing
+/// may be measured or used.
 String? keyboardOffsetKey(MidiSource source, CalibrationRoute? output) {
   final model = source.model;
   final known = model ?? source.name;
