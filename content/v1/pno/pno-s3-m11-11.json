@@ -14,12 +14,12 @@
       "tr": "Cornelius Gurlitt (1820–1901) çok sayıda kısa öğretim parçası yazdı. Bu parçalar kamu malıdır."
     },
     {
-      "en": "Many of them put a broken-chord or Alberti pattern in the left hand under a simple melody. You know these patterns from this module.",
-      "tr": "Birçoğu basit bir melodinin altında sol ele kırık akor ya da Alberti kalıbı verir. Bu kalıpları bu modülden tanıyorsun."
+      "en": "This lesson uses the Andantino from his Sonatina Op. 214 No. 2, bars 1–16. It is in D minor and 6/8: two groups of three eighth notes in each bar.",
+      "tr": "Bu ders, Op. 214 No. 2 Sonatina'sının Andantino bölümünü kullanır, 1–16. ölçüler. Re minör ve 6/8'liktir: her ölçüde iki tane üçlü sekizlik grubu vardır."
     },
     {
-      "en": "Before you play, find the pattern: name the chord of each bar and the left-hand shape it uses.",
-      "tr": "Çalmadan önce kalıbı bul: her ölçünün akorunu ve sol elin kullandığı şekli söyle."
+      "en": "The left hand plays broken chords, bottom, middle, top, twice in each bar. It starts on D4, just above middle C. In bars 6, 7, 14 and 15 the chord changes in the middle of the bar.",
+      "tr": "Sol el kırık akorlar çalar: alt, orta, üst, her ölçüde iki kez. Orta Do'nun hemen üstündeki Re4'ten başlar. 6, 7, 14 ve 15. ölçülerde akor ölçünün ortasında değişir."
     },
     {
       "en": "Learn each hand alone, then put them together slowly. Keep the accompaniment softer than the melody.",
@@ -48,8 +48,17 @@
       "A6p"
     ],
     "task": {
-      "en": "Play the left hand alone through the piece with the click. Then play hands together slowly, and finally at the marked tempo.",
-      "tr": "Parça boyunca önce yalnız sol eli klikle çal. Sonra eller birlikte yavaş çal, en sonunda yazılı tempoda."
+      "en": "Play the left hand alone, bars 1–16, with the click at ♩=60. One click is one quarter, so each eighth note is half a click. Then play hands together slowly at ♩=45, and finally at ♩=60.",
+      "tr": "Yalnız sol eli, 1–16. ölçüler, ♩=60'ta klikle çal. Bir klik bir dörtlüktür, yani her sekizlik yarım kliktir. Sonra eller birlikte ♩=45'te yavaşça, en sonunda ♩=60'ta çal."
+    },
+    "hands": {
+      "right": "3/4: F5:h E5:e D5:e | C♯5:h. | D5:h E5:e F5:e | E5:h. | F♯5:h E♯5:e F♯5:e | A5:q G5:q. F5:e~q E5:q. D5:e | C♯5:q. E5:q. | F5:h E5:e D5:e | C♯5:h. | D5:h E5:e F5:e | E5:h. | F♯5:h E♯5:e F♯5:e | A5:q G5:q. F5:e~q E5:e D5:q C♯5:e | D5:q. er qr",
+      "left": "3/4: D4:e F4:e A4:e D4:e F4:e A4:e | E4:e G4:e A4:e E4:e G4:e A4:e | D4:e F4:e A4:e D4:e F4:e A4:e | C♯4:e E4:e A4:e C♯4:e E4:e A4:e | C4:e E♭4:e A4:e C4:e E♭4:e A4:e | B♭3:e D4:e G4:e A3:e D4:e F4:e G3:e B♭3:e E4:e G♯3:e B3:e E4:e | A3:e C♯4:e E4:e A3:e C♯4:e E4:e | D4:e F4:e A4:e D4:e F4:e A4:e | E4:e G4:e A4:e E4:e G4:e A4:e | D4:e F4:e A4:e D4:e F4:e A4:e | C♯4:e E4:e A4:e C♯4:e E4:e A4:e | C4:e E♭4:e A4:e C4:e E♭4:e A4:e | B♭3:e D4:e G4:e A3:e D4:e F4:e G3:e B♭3:e E4:e A3:e E4:e G4:e | D4:e F4:e A4:e D4:e F4:e A4:e"
+    },
+    "sequence": "3/4: D4/F5:e F4:e A4:e D4:e F4/E5:e A4/D5:e | E4/C♯5:e G4:e A4:e E4:e G4:e A4:e | D4/D5:e F4:e A4:e D4:e F4/E5:e A4/F5:e | C♯4/E5:e E4:e A4:e C♯4:e E4:e A4:e | C4/F♯5:e E♭4:e A4:e C4:e E♭4/E♯5:e A4/F♯5:e | B♭3/A5:e D4:e G4/G5:e A3:e D4:e F4/F5:e G3:e B♭3:e E4/E5:e G♯3:e B3:e E4/D5:e | A3/C♯5:e C♯4:e E4:e A3/E5:e C♯4:e E4:e | D4/F5:e F4:e A4:e D4:e F4/E5:e A4/D5:e | E4/C♯5:e G4:e A4:e E4:e G4:e A4:e | D4/D5:e F4:e A4:e D4:e F4/E5:e A4/F5:e | C♯4/E5:e E4:e A4:e C♯4:e E4:e A4:e | C4/F♯5:e E♭4:e A4:e C4:e E♭4/E♯5:e A4/F♯5:e | B♭3/A5:e D4:e G4/G5:e A3:e D4:e F4/F5:e G3:e B♭3:e E4/E5:e A3/D5:e E4:e G4/C♯5:e | D4/D5:e F4:e A4:e D4:e F4:e A4:e",
+    "tempo": {
+      "open": 60,
+      "target": 60
     },
     "pass": {
       "levelDefault": true
@@ -63,8 +72,8 @@
   "prerequisites": [],
   "selfCheck": [
     {
-      "en": "I named the chord of each bar before I played.",
-      "tr": "Çalmadan önce her ölçünün akorunu söyledim."
+      "en": "The three notes of each left-hand group sounded even.",
+      "tr": "Sol eldeki her grubun üç notası eşit duyuldu."
     },
     {
       "en": "The melody was louder than the accompaniment.",
@@ -105,7 +114,7 @@
     "en": "Play the melody with only the first note of each left-hand group, then add the full pattern.",
     "tr": "Melodiyi sol elin her grubunun yalnız ilk notasıyla çal, sonra kalıbın tamamını ekle."
   },
-  "repertoire": "Cornelius Gurlitt (1820–1901), an easy teaching piece with a left-hand broken-chord or Alberti accompaniment (selection pending; opus and number to be confirmed from a 19th-century edition). Public domain, legal review pending. Needs transcription from a PD source. Notation, fingering and tempo by Ostinato. Search status 2026-11-02: the PD scans reachable without CAPTCHA (archive.org mirrors of Op. 74, Augener ca. 1886; Op. 101, Schirmer 1895; Op. 130, Augener 1910) were checked. Their first pieces put chords or the tune in the left hand rather than a steady broken-chord or Alberti pattern, so no piece is selected yet; Gurlitt's broken-chord teaching pieces (e.g. Op. 117, Op. 187) still need a pre-1930 scan.",
+  "repertoire": "Cornelius Gurlitt (1820–1901), Sonatina in F major, Op. 214 No. 2, second movement, Andantino (D minor, 6/8, both hands in the treble clef), bars 1–16. Source edition: Collection Litolff No. 2177, copyright 1896, p. 9, no editor named; scan via IMSLP, mirrored at https://archive.org/details/imslp-sonatinas-op214-gurlitt-cornelius (file PMLP204253-Sonatina_Op214No2-Gurlitt.pdf). Every bar was checked twice against the scan (pitches and rhythm). 6/8 is written as 3 quarter beats per bar; bars 6–7 and 14–15 are joined into one group each, because the melody ties F5 across the bar line. The sequence lists every note start, notes starting together joined with '/'. The printed fingering, slurs and dynamics are not used. The Sonatina goes on after bar 16; this lesson ends there, on the tonic. Composer died 1901; public domain, published before 1931. Source and notes checked by Ostinato, no outside person took part; not legal advice. Notation, fingering and tempo by Ostinato.",
   "minutes": 20,
   "expertPending": true
 }

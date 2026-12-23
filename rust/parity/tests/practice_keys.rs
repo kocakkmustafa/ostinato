@@ -729,8 +729,8 @@ fn hand_lines_play_what_the_lesson_shows() {
             more.push((l.id.clone(), s.targets.len() - shown.len()));
         }
     }
-    // 135 ders ve sınavların 6 yazılı bölümü.
-    assert_eq!(count, 141);
+    // 136 ders ve sınavların 6 yazılı bölümü.
+    assert_eq!(count, 142);
     let expected: Vec<_> = MORE_THAN_THE_SEQUENCE
         .iter()
         .map(|(id, n)| (id.to_string(), *n))
