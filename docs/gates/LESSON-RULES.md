@@ -43,7 +43,7 @@ O2-116, conditions P2 and P17 of the 2.0 final check. Read on 2026-12-23 at `cb1
 
 ## 5. Bars that were not full (2026-12-24)
 
-77 of the 109 guitar lines the microphone judges write no time signature. In 25 lessons a bar then had more or fewer than four beats, and the app filled the rest with silence that nobody had written. That silence is now written down. **Every attack stays on the beat where it was** and each line keeps its length (compared with the app's own parser for all 25), so what is judged does not change. Only where a held note is written does the example sound ring longer.
+77 of the 109 guitar lines the microphone judges write no time signature. In 25 lessons a bar then had more or fewer than four beats, and the app filled the rest with silence that nobody had written. That silence is now written down. **Every attack stays on the beat where it was** and each line keeps its length (compared with the app's own parser for all 25), so what is judged does not change at the lessons' tempos (above 150 beats a minute a held note would be listened to for longer). Only where a held note is written does the example sound ring longer.
 
 | Lessons | What is written now | Reason in the lesson's own text |
 |---|---|---|
