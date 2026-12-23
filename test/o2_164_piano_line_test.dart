@@ -8,6 +8,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ostinato/app/curriculum/v1_lesson.dart';
 import 'package:ostinato/app/piano/piano_task.dart';
 import 'package:ostinato/app/practice/loop/v1_course_catalog.dart';
+import 'package:ostinato/app/tuner/tunings.dart' show midiNoteName;
 import 'package:ostinato/src/rust/api.dart';
 import 'package:ostinato/src/rust/frb_generated.dart';
 
@@ -117,6 +118,86 @@ void main() {
     }
   });
 
+  test('the notes are named as the lesson writes them', () {
+    List<String> names(V1Lesson lesson) {
+      final task = PianoTask.of(lesson)!;
+      return task.names(task.schedule(judgeKeyRun));
+    }
+
+    expect(names(pianoLesson('pno-s1-m01-07')), [
+      'C♯4',
+      'E♭4',
+      'F♯4',
+      'A♭4',
+      'B♭4',
+    ]);
+    expect(
+      names(pianoLessonWith(right: '4/4: C4 C#4 D4 Db4 | ×2', sequence: 'C4')),
+      ['C4', 'C♯4', 'D4', 'D♭4', 'C4', 'D♭4', 'D4', 'D♭4'],
+    );
+    // Every key of the course: the name is the key.
+    for (final lesson in course) {
+      final task = PianoTask.of(lesson);
+      if (task == null) continue;
+      final line = task.schedule(judgeKeyRun);
+      for (final (i, name) in task.names(line).indexed) {
+        final midi = line.notes[i].midi;
+        expect(
+          {
+                midiNoteName(midi),
+                midiNoteName(midi, flats: true),
+              }.contains(name) ||
+              // E♯, C♭ and the like.
+              RegExp('^([EB]♯|[CF]♭)').hasMatch(name),
+          isTrue,
+          reason: '${lesson.id} $name $midi',
+        );
+      }
+    }
+  });
+
+  test('a bar shows keys together, lengths and rests', () {
+    final task = PianoTask.of(
+      pianoLessonWith(
+        right: '4/4: C4/E4:h D4:e E4:e r | F4:w',
+        left: '4/4: C3:h. r | r:w',
+      ),
+    )!;
+    final line = task.schedule(judgeKeyRun);
+    final names = task.names(line);
+    List<String> of(int bar, bool left) => [
+      for (final s in pianoSteps(line, bar, left: left))
+        '${s.notes.map((i) => names[i]).join('+')}:${beatsText(s.beats)}',
+    ];
+    expect(of(0, false), ['C4+E4:2', 'D4:½', 'E4:½', ':1']);
+    expect(of(0, true), ['C3:3', ':1']);
+    expect(of(1, false), ['F4:4']);
+    expect(of(1, true), [':4']);
+    expect(
+      [
+        for (final b in [.25, .75, 1.5, 1 / 3, 2 / 3, 4, .4]) beatsText(b + .0),
+      ],
+      ['¼', '¾', '1½', '⅓', '⅔', '4', '0.40'],
+    );
+    // Over the course a hand is never busier than the bar is long.
+    for (final lesson in course) {
+      final task = PianoTask.of(lesson);
+      if (task == null) continue;
+      final line = task.schedule(judgeKeyRun);
+      final shown = <int>[];
+      for (var bar = 0; bar < barCountOf(line); bar++) {
+        for (final left in [false, true]) {
+          for (final s in pianoSteps(line, bar, left: left)) {
+            expect(s.beats, greaterThan(0), reason: lesson.id);
+            shown.addAll(s.notes);
+          }
+        }
+      }
+      expect(shown.toSet(), hasLength(line.notes.length), reason: lesson.id);
+      expect(shown, hasLength(line.notes.length), reason: lesson.id);
+    }
+  });
+
   test('no other door leads a piano lesson to the microphone', () {
     // The practice loop runs measured lessons; the piano has none there.
     for (final l in V1CourseCatalog(course, course: 'pno').lessons) {
@@ -140,16 +221,16 @@ void main() {
       ['lib/app/piano/piano_task.dart', 'lib/app/piano/piano_task.dart'],
       reason: 'the constructor and its one use',
     );
-    expect(
-      [
-        for (final e in code.entries)
-          if (e.key.startsWith('lib/app/piano/'))
-            for (final m in RegExp(
-              r'PracticeSessionController\(\s*score: ([\w.]+)',
-            ).allMatches(e.value))
-              m[1],
-      ],
-      ['line.score'],
-    );
+    final sessions = [
+      for (final e in code.entries)
+        if (e.key.startsWith('lib/app/piano/'))
+          for (final m in RegExp(
+            // The class itself, not the type of a field or a function.
+            r'PracticeSessionController\((?!\s*SingleKeyLine)[^;]*',
+          ).allMatches(e.value))
+            m[0]!,
+    ];
+    expect(sessions, hasLength(1));
+    expect(sessions.single, contains('score: line.score'));
   });
 }

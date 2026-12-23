@@ -5,6 +5,7 @@ import '../curriculum/v1_lesson.dart';
 import '../drill/drill_sound.dart';
 import '../practice/loop/practice_score.dart';
 import '../practice/loop/reference_passage.dart' show kMaxReferenceSeconds;
+import '../tuner/tunings.dart' show midiNoteName;
 
 /// O2-164: what tells the app which notes were played.
 enum PianoInput {
@@ -47,9 +48,63 @@ final class PianoTask {
 
   PianoSound get sound => PianoSound.synthesized;
 
-  /// B♭ and not A♯ where the lesson writes flats.
-  bool get flats =>
-      RegExp('[A-G]b').hasMatch('${hands.right ?? ''} ${hands.left ?? ''}');
+  /// The names of the notes as the lesson writes them: D♭ stays D♭ and C♯
+  /// stays C♯, also in one line (a chromatic scale up and down).
+  List<String> names(KeyRunReport line) {
+    final names = List.filled(line.notes.length, '');
+    for (final left in [false, true]) {
+      final written = [
+        for (final m in RegExp(
+          r'[A-G][#♯b♭]?-?\d',
+        ).allMatches((left ? hands.left : hands.right) ?? ''))
+          m[0]!.replaceAll('#', '♯').replaceAll('b', '♭'),
+      ];
+      final open = [
+        for (final (i, n) in line.notes.indexed)
+          if (n.leftHand == left) i,
+      ];
+      // In a chord the judge may order the keys differently, and two notes
+      // tied together are one key: so look ahead for the next one that fits.
+      var from = 0;
+      final spelled = <int, String>{};
+      for (final i in open) {
+        final midi = line.notes[i].midi;
+        final at = written.indexWhere((w) => _midiOf(w) == midi, from);
+        if (at < 0) {
+          // Played again (`×2`): as it was spelled before.
+          names[i] = spelled[midi] ?? midiNoteName(midi);
+          continue;
+        }
+        names[i] = spelled[midi] = written[at];
+        // The place moves on only when everything before it was read.
+        written[at] = '';
+        while (from < written.length && written[from].isEmpty) {
+          from++;
+        }
+      }
+    }
+    return names;
+  }
+
+  static int? _midiOf(String name) {
+    if (name.isEmpty) return null;
+    final base = const {
+      'C': 0,
+      'D': 2,
+      'E': 4,
+      'F': 5,
+      'G': 7,
+      'A': 9,
+      'B': 11,
+    }[name[0]]!;
+    final sign = name.contains('♯')
+        ? 1
+        : name.contains('♭')
+        ? -1
+        : 0;
+    final octave = int.parse(name.replaceAll(RegExp('[A-G♯♭]'), ''));
+    return (octave + 1) * 12 + base + sign;
+  }
 
   KeyRunInput input({
     List<KeyRunPress> presses = const [],
@@ -78,6 +133,57 @@ int barCountOf(KeyRunReport line) =>
 
 int barOf(KeyRunReport line, KeyRunNote note) =>
     (note.startBeat + 1e-6) ~/ line.beatsPerBar;
+
+/// What one hand does in a bar, in order: keys that are pressed together, or
+/// a rest ([notes] is empty). [beats] is how long it lasts as written.
+typedef PianoStep = ({List<int> notes, double beats});
+
+List<PianoStep> pianoSteps(KeyRunReport line, int bar, {required bool left}) {
+  final from = (bar * line.beatsPerBar).toDouble();
+  final steps = <PianoStep>[];
+  final byStrike = <int, List<int>>{};
+  // Until when the hand is busy, with what it carries over from bars before.
+  var busy = from;
+  for (final (i, n) in line.notes.indexed) {
+    if (n.leftHand != left) continue;
+    final at = barOf(line, n);
+    if (at < bar) busy = math.max(busy, n.startBeat + n.holdBeats);
+    if (at == bar) (byStrike[n.strike] ??= []).add(i);
+  }
+  void rest(double until) {
+    if (until - busy > 1e-3) steps.add((notes: const [], beats: until - busy));
+  }
+
+  for (final keys in byStrike.values) {
+    rest(line.notes[keys.first].startBeat);
+    final beats = [
+      for (final i in keys) line.notes[i].holdBeats,
+    ].reduce(math.max);
+    steps.add((notes: keys, beats: beats));
+    busy = math.max(busy, line.notes[keys.first].startBeat + beats);
+  }
+  rest(math.min(from + line.beatsPerBar, line.totalBeats));
+  return steps;
+}
+
+/// 2, ½, 1½; what has no simple sign is written with a point.
+String beatsText(double beats) {
+  final whole = (beats + 1e-3).floor();
+  final part = beats - whole;
+  for (final (value, sign) in const [
+    (.0, ''),
+    (.25, '¼'),
+    (.5, '½'),
+    (.75, '¾'),
+    (1 / 3, '⅓'),
+    (2 / 3, '⅔'),
+  ]) {
+    if ((part - value).abs() < 2e-3) {
+      return whole == 0 && sign.isNotEmpty ? sign : '$whole$sign';
+    }
+  }
+  return beats.toStringAsFixed(2);
+}
 
 /// The sound of the line, and how many bars of it fit into one clip.
 ({DrillSound sound, int bars}) pianoLineSound(KeyRunReport line, int bpm) {

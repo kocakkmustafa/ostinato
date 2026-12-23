@@ -13,7 +13,6 @@ import '../midi/midi_event.dart';
 import '../midi/midi_keyboard.dart';
 import '../practice/loop/metronome.dart';
 import '../practice/setup/audio_environment.dart';
-import '../practice/setup/latency_calibration.dart';
 import '../practice/setup/setup_profile_store.dart';
 import 'piano_task.dart';
 
@@ -90,6 +89,14 @@ final class PianoKeyRun extends ChangeNotifier {
   /// judge's own early window.
   static const earlyUs = 160000;
 
+  /// The phone corrects the click's frame as the two clocks drift apart. Moves
+  /// up to this much in all are that; the line stays where it began.
+  static const driftUs = 15000;
+
+  /// A constant lateness (the phone's delay, never measured) up to this much
+  /// is taken off before keys are matched, but never more than half a beat.
+  static const maxShiftUs = 500000;
+
   final PianoTask task;
   final MidiKeyboard keyboard;
   final AudioInputController audio;
@@ -124,6 +131,8 @@ final class PianoKeyRun extends ChangeNotifier {
   MetronomePlan? _plan;
   Completer<MetronomeAnchor>? _anchor;
   KeyboardOffset? _offset;
+  String? _offsetKey;
+  bool _ending = false;
 
   /// Beat 0 of the line on the clock of the keys, for this keyboard.
   int? _startUs;
@@ -139,27 +148,30 @@ final class PianoKeyRun extends ChangeNotifier {
     int? bpm,
     PracticeAudioCaptureAction? captureAction,
   }) async {
-    if (busy ||
-        closing ||
-        _disposed ||
-        !keyboard.sources.value.any(source.isSameKeyboard)) {
+    if (busy || closing || _disposed) {
       captureAction?.retire();
       return;
     }
     ++_run;
+    forget();
     _source = source;
     _bpm = bpm;
-    failure = null;
-    result = null;
-    live = null;
+    _ending = false;
     beat = null;
     _presses.clear();
     _rate = null;
     _plan = null;
     _anchor = null;
     _offset = null;
+    _offsetKey = null;
     _startUs = null;
     _lastUs = 0;
+    if (!keyboard.sources.value.any(_same)) {
+      // Gone between the tap and now.
+      captureAction?.retire();
+      _bpm = null;
+      return _fail(PianoKeyFailure.keyboardLost);
+    }
     keyboard.sources.addListener(_sourcesChanged);
     _subscriptions.add(keyboard.events.listen(_onKey));
     if (bpm == null) {
@@ -178,6 +190,18 @@ final class PianoKeyRun extends ChangeNotifier {
       sessionMode: AudioSessionMode.playAndRecord,
     );
   }
+
+  /// Drops what the run before has left, so that it is never shown as the
+  /// result of the next one.
+  void forget() {
+    if (busy) return;
+    failure = null;
+    result = null;
+    live = null;
+  }
+
+  /// The keyboard of this run, as long as it is connected.
+  MidiSource? get source => _source;
 
   bool _same(MidiSource s) => _source!.isSameKeyboard(s);
 
@@ -215,10 +239,12 @@ final class PianoKeyRun extends ChangeNotifier {
     final wait = _anchor;
     if (wait != null && !wait.isCompleted) return wait.complete(a);
     if (_startUs == null || !busy) return;
+    final moved = _startOf(a);
+    if ((moved - _startUs!).abs() <= driftUs) return;
     // The click has moved (a hole in the sound). In the count-in the line moves
     // with it; later the keys before and after belong to two clicks.
     if ((beat ?? 0) >= 0) return _fail(PianoKeyFailure.other);
-    _startUs = _startOf(a);
+    _startUs = moved;
   }
 
   /// The offset runs from the click's frame to the key and so holds the output
@@ -236,7 +262,7 @@ final class PianoKeyRun extends ChangeNotifier {
       return;
     }
     final start = _startUs;
-    if (start == null) return;
+    if (start == null || _ending) return;
     final now = c.tStartUs + c.samples.length * 1000000 ~/ c.sampleRate;
     if (now > _lastUs) _lastUs = now;
     final line = live;
@@ -252,17 +278,16 @@ final class PianoKeyRun extends ChangeNotifier {
 
   Future<void> _startClick(int rate) async {
     final run = _run;
-    CalibrationRoute? output;
+    final key = await _readOffsetKey();
     KeyboardOffset? offset;
     try {
-      output = calibrationRouteOf(AudioRoute.unknown, await environment.read());
-      final key = keyboardOffsetKey(_source!, output);
       offset = key == null ? null : (await store.load()).keyboardOffsets[key];
     } on Object {
       // Unknown: the timing is not judged.
     }
     if (run != _run || !busy) return;
     _offset = offset;
+    _offsetKey = key;
     final line = _schedule();
     if (line == null) return;
     final plan = _plan = MetronomePlan(
@@ -295,6 +320,19 @@ final class PianoKeyRun extends ChangeNotifier {
     _set(PianoKeyPhase.running);
   }
 
+  /// Which measured delay belongs to this keyboard on the output of now.
+  Future<String?> _readOffsetKey() async {
+    final source = _source!;
+    try {
+      return keyboardOffsetKey(
+        source,
+        calibrationRouteOf(AudioRoute.unknown, await environment.read()),
+      );
+    } on Object {
+      return null;
+    }
+  }
+
   KeyRunReport? _schedule() {
     try {
       return task.schedule(judge);
@@ -306,6 +344,7 @@ final class PianoKeyRun extends ChangeNotifier {
 
   void _onKey(MidiKeyEvent e) {
     if (phase != PianoKeyPhase.running ||
+        _ending ||
         !keyboard.sources.value.any((s) => s.id == e.sourceId && _same(s))) {
       return;
     }
@@ -335,22 +374,42 @@ final class PianoKeyRun extends ChangeNotifier {
     }
   }
 
+  /// Without a measured delay nobody knows how late the click reaches the ear.
+  /// The keys are then matched by their order first, and the middle lateness
+  /// is taken off; else a right key would count as "not played" only for being
+  /// late, while the page says that timing is not judged.
+  double _shiftMs(List<KeyRunPress> presses) {
+    if (_offset != null || presses.isEmpty) return 0;
+    final late = <double>[
+      for (final n in judge(input: task.input(presses: presses)).notes)
+        if (n.press case final i?)
+          presses[i].downMs - n.startBeat * _beatUs / 1000,
+    ]..sort();
+    if (late.isEmpty) return 0;
+    final middle = late[late.length ~/ 2];
+    return middle.abs() * 1000 <= math.min(maxShiftUs, _beatUs / 2)
+        ? middle
+        : 0;
+  }
+
   KeyRunReport? _judged({required bool playing}) {
     final bpm = _bpm;
     final zero = _startUs ?? 0;
+    final presses = [
+      for (final p in _presses)
+        KeyRunPress(
+          midi: p.note,
+          downMs: (p.downUs - zero) / 1000,
+          upMs: p.upUs == null ? null : (p.upUs! - zero) / 1000,
+        ),
+    ];
     try {
       return judge(
         input: task.input(
-          presses: [
-            for (final p in _presses)
-              KeyRunPress(
-                midi: p.note,
-                downMs: (p.downUs - zero) / 1000,
-                upMs: p.upUs == null ? null : (p.upUs! - zero) / 1000,
-              ),
-          ],
+          presses: presses,
           // The click's own beat, rounded to frames, not the written tempo.
           bpm: bpm == null ? null : 60e6 / _beatUs,
+          startMs: bpm == null ? 0 : _shiftMs(presses),
           nowMs: playing ? (_lastUs - zero) / 1000 : null,
           calibrated: _offset != null,
         ),
@@ -369,11 +428,27 @@ final class PianoKeyRun extends ChangeNotifier {
 
   /// The line is over, or the person says so.
   void finish() {
-    if (phase != PianoKeyPhase.running) return;
+    if (phase != PianoKeyPhase.running || _ending) return;
     final report = _judged(playing: false);
     if (report == null) return _fail(PianoKeyFailure.other);
     // Nothing was played: there is nothing to tell.
     if (_presses.isEmpty) return cancel();
+    if (_offset == null) return _publish(report);
+    _ending = true;
+    unawaited(_confirmOutput(report));
+  }
+
+  /// A phone may tell nothing when the sound goes elsewhere in the run, for
+  /// example to headphones. Their delay is another one, so the measured one
+  /// says nothing about these keys.
+  Future<void> _confirmOutput(KeyRunReport report) async {
+    final run = _run;
+    final key = await _readOffsetKey();
+    if (run != _run || !busy) return;
+    key == _offsetKey ? _publish(report) : _fail(PianoKeyFailure.other);
+  }
+
+  void _publish(KeyRunReport report) {
     ++_run;
     _close();
     live = report;
