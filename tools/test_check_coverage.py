@@ -562,6 +562,7 @@ class CheckCoverageTest(unittest.TestCase):
         "lib/app/test_flow/test_flow_copy.dart",
         "lib/app/tuner/tuner_copy.dart",
         "lib/app/voice/voice_copy.dart",
+        "lib/app/voice/voice_parts_copy.dart",
     )
 
     @staticmethod
