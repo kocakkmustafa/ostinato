@@ -19,12 +19,12 @@
       "tr": "Kolaydan biraz daha fazlasına git: hafiften doluya, dar menzilden genişe, yavaştan hızlıya."
     },
     {
-      "en": "Know your stop signals: pain, hoarseness that lasts, a scratchy throat, breathlessness or dizziness. Then stop and rest. If a voice problem lasts, ask a suitable professional; the app does not assess your voice.",
-      "tr": "Durma sinyallerini bil: ağrı, süren kısıklık, gıcıklanan boğaz, nefessizlik ya da baş dönmesi. O zaman dur ve dinlen. Bir ses sorunu sürerse uygun bir uzmana danış; uygulama sesini değerlendirmez."
+      "en": "Know your stop signals: pain, burning, hoarseness, a scratchy throat, breathlessness, dizziness or growing effort. Then stop for today. If a voice change lasts longer than two weeks or keeps coming back, see a doctor. The app does not assess your voice.",
+      "tr": "Durma işaretlerini bil: ağrı, yanma, ses kısıklığı, boğazda tahriş, nefes darlığı, baş dönmesi ya da artan çaba. O zaman bugünlük dur. Sesindeki değişiklik iki haftadan uzun sürerse ya da tekrar tekrar geri gelirse doktora git. Uygulama sesini değerlendirmez."
     },
     {
-      "en": "If a warm-up step feels effortful, remove it and keep the breath and the hum. A shorter warm-up is still a warm-up.",
-      "tr": "Bir ısınma adımı zorlu geliyorsa onu çıkar, nefesi ve mırıldanmayı tut. Kısa ısınma da ısınmadır."
+      "en": "If a warm-up step feels effortful, stop for today; do not go on humming.",
+      "tr": "Bir ısınma adımı zorluyorsa bugünlük dur; mırıldanmayı sürdürme."
     }
   ],
   "referenceAudio": {
@@ -63,8 +63,8 @@
       "tr": "Her adım hafif ve rahat menzilde başladı."
     },
     {
-      "en": "I can name my stop signals: pain, lasting hoarseness, a scratchy throat, breathlessness, dizziness.",
-      "tr": "Durma sinyallerimi sayabiliyorum: ağrı, süren kısıklık, gıcıklanan boğaz, nefessizlik, baş dönmesi."
+      "en": "I can name my stop signals: pain, burning, hoarseness, a scratchy throat, breathlessness, dizziness, growing effort.",
+      "tr": "Durma işaretlerimi sayabilirim: ağrı, yanma, ses kısıklığı, boğazda tahriş, nefes darlığı, baş dönmesi, artan çaba."
     },
     { "en": "I sang without straining.", "tr": "Zorlamadan söyledim." }
   ],

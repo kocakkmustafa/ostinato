@@ -15,8 +15,8 @@
       "tr": "1. bölüm, menzil: rahat menzilinde ♩=76'da 1-3-5-8-9-8-5-3-1, ardından rahat bir notayı 4 saniye tutmak. 2. bölüm, pentatonik: ♩=80'de bir pentatonik gamı çıkıp inmek, ardından eşlik üstünde sekiz ölçü doğaçlama."
     },
     {
-      "en": "Part 3, melisma: a new original eight-bar line with runs at ♩=90. Start light and keep your throat loose.",
-      "tr": "3. bölüm, melisma: ♩=90'da koşulu, yeni bir özgün sekiz ölçülük dizi. Hafif başla, boğazını sıkma."
+      "en": "Part 3, melisma: a new original eight-bar line with runs at ♩=90. Start light and keep your throat loose. Start at ♩=60 or slower and get faster only when that is easy; a slower tempo passes too.",
+      "tr": "3. bölüm, melisma: ♩=90'da koşulu, yeni bir özgün sekiz ölçülük dizi. Hafif başla, boğazını sıkma. ♩=60 ya da daha yavaş başla ve ancak kolaysa hızlan; daha yavaş tempo da geçer."
     },
     {
       "en": "Part 4, harmony: a new original two-part study of eight bars at ♩=76. The app plays the upper part and you sing the lower part. Use headphones for this part. Without headphones, this part falls back to a self-check.",
@@ -61,8 +61,8 @@
     {
       "error": { "en": "Different note, a little low.", "tr": "Farklı nota, biraz alçak." },
       "fix": {
-        "en": "Replay the note, hum it softly first, then sing it with a little more energy.",
-        "tr": "Notayı yeniden dinle, önce hafifçe mırıldan, sonra biraz daha canlı söyle."
+        "en": "Replay the note, hum it softly first, then sing it again calmly.",
+        "tr": "Notayı yeniden dinle, önce yumuşakça mırıldan, sonra sakince yeniden söyle."
       }
     },
     {

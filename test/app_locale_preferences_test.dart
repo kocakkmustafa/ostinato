@@ -480,8 +480,9 @@ void main() {
     // O2-060 adds 25 (AccountRemovalCopy: sign-out question, removal receipt, recent sign-in): 11877 + 25 = 11902.
     // O2-155 part 1: new wording in five voice lessons: 11902 + 21 - 17,
     // and 9 - 8 after its review = 11907;
-    // O2-155 part 2 adds the 72 texts of the voice screen = 11979.
-    expect(appMessageIds, hasLength(11982));
+    // O2-155 part 2 adds the 72 texts of the voice screen: 11907 + 72 = 11979;
+    // its lesson texts, new less unused: 11979 + 2 = 11981.
+    expect(appMessageIds, hasLength(11981));
     final ids = appMessageIds.values.toSet();
     for (final locale in ostinatoSupportedLocales) {
       final tag = canonicalLanguageTag(locale);

@@ -10,8 +10,8 @@
   },
   "explanation": [
     {
-      "en": "Use the same method as in “Find your comfortable range”: start from your speaking pitch and move one half step at a time, first down, then up.",
-      "tr": "“Rahat menzilini bul” dersindeki yöntemi kullan: konuşma perdenden başla ve her seferinde yarım ses kay, önce aşağı, sonra yukarı."
+      "en": "Use the same method as in “Find your comfortable range”: start from your speaking pitch and move one half step at a time, first down, then up. One direction a day: the low side first, the high side on another day. The first time it goes at most 5 half steps down and 12 up; later a limit widens by at most 2, and only after 7 days.",
+      "tr": "“Rahat menzilini bul” dersindeki yöntemi kullan: konuşma perdenden başla ve her seferinde yarım ses kay, önce aşağı, sonra yukarı. Günde tek yön: önce pes taraf, tiz taraf başka bir gün. İlk seferde en çok 5 yarım ses aşağı ve 12 yarım ses yukarı gider; sonra bir sınır en çok 2 yarım ses ve ancak 7 gün sonra genişler."
     },
     {
       "en": "Stop at the first note that feels tight, scratchy or breathy, or that needs a push. The note before it is your limit.",
@@ -51,14 +51,14 @@
       "A5"
     ],
     "task": {
-      "en": "Hum on 'mm' or sing a soft 'ah' on each note for about two seconds. Go down by half steps until a note stops feeling easy, then stop. Return to the start and go up the same way. Then read the two numbers on screen.",
-      "tr": "Her notayı 'mm' ile mırıldan ya da yumuşak bir 'a' ile yaklaşık iki saniye söyle. Bir nota kolay gelmeyene kadar yarım ses adımlarla aşağı in, sonra dur. Başa dön ve aynı şekilde yukarı çık. Sonra ekrandaki iki sayıya bak."
+      "en": "Hum on 'mm' or sing a soft 'ah' on each note for about two seconds. Go in today's direction by half steps until a note stops feeling easy, then stop. The last easy note is your limit. Then read the two numbers on screen.",
+      "tr": "Her notayı 'mm' ile mırıldan ya da yumuşak bir 'a' ile yaklaşık iki saniye söyle. Bugünün yönünde yarım ses yarım ses git; bir nota kolay gelmediğinde dur. Son kolay nota senin sınırın. Sonra ekrandaki iki sayıya bak."
     },
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "Complete when a low and a high comfortable note are saved, each held about two seconds within 50 cents of the reference. The width of the range and the change since the first measurement are not scored.",
-        "tr": "Rahat bir alt ve bir üst nota saklanınca tamamlanır; ikisi de yaklaşık iki saniye, referansın 50 cent içinde tutulmuş olmalı. Menzilin genişliği ve ilk ölçümden bu yana değişim puanlanmaz."
+        "en": "Complete when the limit of today's direction is saved by your own answers. The width of the range is not scored.",
+        "tr": "Bugünkü yönün sınırı kendi yanıtlarınla kaydedilince tamamlanır. Aralığın genişliği puanlanmaz."
       }
     }
   },

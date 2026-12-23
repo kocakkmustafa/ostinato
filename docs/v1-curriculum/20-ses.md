@@ -4,7 +4,7 @@
 
 **Kurs varsayılanları:** Güvenlik `Ç, V1` · Referans `S` (vokal sentez ya da yumuşak ton, kullanıcı seçer) · Geçiş ölçütü: seviye varsayılanı, zamanlama penceresi +30 ms (`00-ders-format-sozlesmesi.md` §6.2).
 
-**Kişisel ton kuralı:** Diziler **derece** ile yazılır (`1-2-3-2-1`; 1 = do). Uygulama başlangıç perdesini kullanıcının rahat menzilinden seçer (`voc-s1-m03-02`). Perde karşılaştırması **oktav katlanmış** yapılır. Kullanıcı tek bir notayı rahat bulmazsa atlar ya da oktav değiştirir; bu "farklı nota" sayılmaz. Ses tipi sınıflandırması (soprano/tenor…) yapılmaz.
+**Kişisel ton kuralı:** Diziler **derece** ile yazılır (`1-2-3-2-1`; 1 = do). Uygulama başlangıç perdesini kullanıcının rahat menzilinden seçer (`voc-s1-m03-02`). Perde karşılaştırması **oktav katlanmış** yapılır. Kullanıcı tek bir notayı rahat bulmazsa atlar; bütün bir cümle fazla tizse cümle atlanır ya da tümüyle bir oktav pes söylenir (O2-155). Bu "farklı nota" sayılmaz. Gürlük farkları (dB) ve çizgideki atlamalar yalnız ipucudur, geçişi bozmaz. Ses tipi sınıflandırması (soprano/tenor…) yapılmaz.
 
 **Kulaklık:** Eşlik (`SE`) ya da dron (`DR`) hoparlörden çalarken mikrofon sızıntısı olur. Bu derslerde kulaklık önerilir; `M18` armoni modülünde kulaklık yoksa ölçüm Ö'ye düşer.
 
@@ -50,7 +50,7 @@
 | id | Başlık (EN / TR) | Hedef | Ölçülen pratik | Ölçüm | Motor | Ref/Güv | Mevcut |
 |---|---|---|---|---|---|---|---|
 | voc-s1-m03-01 | Five small steps up and down / Beş küçük basamak çıkış ve iniş | 1'den 5'e basamakla çıkıp iner | 1-2-3-4-5-4-3-2-1 · serbest | M | A5 | — | R: vocal-16 |
-| voc-s1-m03-02 | Find your comfortable range / Rahat menzilini bul | Rahat alt ve üst sınırı zorlamadan belirler | Yarım ses adımlarla aşağı/yukarı; rahatsızlıkta dur · iki nota adı kaydedilir | M | A5 | V2 | — |
+| voc-s1-m03-02 | Find your comfortable range / Rahat menzilini bul | Rahat alt ve üst sınırı zorlamadan belirler | Yarım ses adımlarla, günde tek yön (önce pes); kolay gelmeyen notada dur · iki nota adı kaydedilir | M | A5 | V2 | — |
 | voc-s1-m03-03 | Skips and returning home / Atlamalar ve eve dönüş | 1-3-5 atlamalarını söyler | 1-3-5-3-1 ×3 | M | A5 | — | R: vocal-17 |
 | voc-s1-m03-04 | The full major scale, slowly / Tam majör gam, yavaş | Bir oktav gamı söyler (menzil izin vermezse 6 nota) | 1→8→1 · ♩=50→60 | M | A3+A5 | KL, V2 | — |
 | voc-s1-m03-05 | Major scale at 70 / ♩=70'te majör gam | Gamı tempoda söyler | 1→8→1 · ♩=60→70 | M | A3+A5 | KL, V2 | — |
@@ -91,7 +91,7 @@
 | voc-s2-m05-02 | Arpeggio up and down / Arpej çıkış ve iniş | 1-3-5-8-5-3-1 söyler (menzile göre 1-3-5-3-1) | ♩=60→70 | M | A3+A5 | KL, V2 | — |
 | voc-s2-m05-03 | Arpeggio in moving keys / Kayan tonlarda arpej | Arpeji yarım ses yukarı/aşağı taşır | 1-3-5-3-1, 5 ton (menzil içinde) | M | A5 | V2 | — |
 | voc-s2-m05-04 | Arpeggio on vowels / Ünlülerle arpej | Arpeji "a" ve "o" ile söyler | 1-3-5-3-1 ×2 ünlü | M | A5 | — | — |
-| voc-s2-m05-05 | Legato arpeggio / Bağlı arpej | Notalar arası boşluksuz söyler | 1-3-5-3-1, notalar arası enerji kesintisi yok | M | A3+A5 | — | — |
+| voc-s2-m05-05 | Legato arpeggio / Bağlı arpej | Notalar arası boşluksuz söyler | 1-3-5-3-1, notalar arası enerji kesintisi yok | M | A3+A5 | V4 | — |
 | voc-s2-m05-06 | Light detached arpeggio / Hafif kesik arpej | Arpeji kısa notalarla söyler | ♩=70 | M | A3+A5 | KL | — |
 | voc-s2-m05-07 | Arpeggio from the top / Tepeden arpej | 5-3-1 ve 8-5-3-1 iner | ×4 | M | A5 | — | — |
 | voc-s2-m05-08 | Arpeggio plus scale / Arpej ve gam | Arpej ve gam parçalarını birleştirir | 1-3-5-4-3-2-1 · ♩=70 | M | A3+A5 | KL | — |
@@ -184,7 +184,7 @@ Ek güvenlik: tüm modül **V3**.
 | id | Başlık (EN / TR) | Hedef | Ölçülen pratik | Ölçüm | Motor | Ref/Güv | Mevcut |
 |---|---|---|---|---|---|---|---|
 | voc-s3-m10-01 | Five pure vowels / Beş saf ünlü | Saf ünlülerle tek perdede söyler | a-e-i-o-u, perde ≤35 c | M | A5 | — | — |
-| voc-s3-m10-02 | Vowel shape and pitch stability / Ünlü şekli ve perde kararlılığı | Ünlü değişirken perdeyi korur | 3 perdede ünlü geçişi, IQR ≤30 c | M | A5 | — | — |
+| voc-s3-m10-02 | Vowel shape and pitch stability / Ünlü şekli ve perde kararlılığı | Ünlü değişirken perdeyi korur | 3 perdede ünlü geçişi, IQR ≤30 c | M | A5 | V4 | — |
 | voc-s3-m10-03 | Forward resonance with "ng" / "ng" ile öne yerleşim | "ng" ile hafif rezonans bulur | 1-2-3-2-1 "ng" | M | A5 | — | — |
 | voc-s3-m10-04 | From hum to vowel / Mırıldanmadan ünlüye | Hum'dan ünlüye perde kaymadan açılır | "m→a" 5 nota | M | A5 | — | — |
 | voc-s3-m10-05 | Vowels on higher notes / Yüksek notalarda ünlüler | Rahat üst bölgede ünlüyü hafifçe değiştirir | 1-3-5-3-1 üst bölge | M | A5 | V2 | — |
@@ -210,7 +210,7 @@ Ek güvenlik: tüm modül **V2**.
 | voc-s3-m11-06 | Descending from head to chest / Kafadan göğse inmek | İnerken geçişi yumuşak yapar | 8-5-3-1 ×4 | M | A5 | V2 | — |
 | voc-s3-m11-07 | Smooth 1-5-1 / Yumuşak 1-5-1 | Beşli atlamayı register değişse de bağlar | ×4, perde ≤35 c | M | A5 | V2 | — |
 | voc-s3-m11-08 | Volume near the break / Geçiş yakınında gürlük | Geçiş bölgesinde gürlüğü azaltarak kontrol eder | 3 nota p, perde ≤35 c | M | A3+A5 | V2, V3 | — |
-| voc-s3-m11-09 | Finding your break notes / Geçiş notalarını bulmak | Perde atlamasını gözleyip kendi geçiş bölgesini işaretler | Yavaş gam, atlama yeri kaydedilir (yalnız nota adı) | M | A5 | V2 | — |
+| voc-s3-m11-09 | Finding your break notes / Geçiş notalarını bulmak | Perde atlamasını gözleyip kendi geçiş bölgesini işaretler | Yavaş gam, atlama yeri kaydedilir (yalnız nota adı) | M | A5 | V2, V4 | — |
 | voc-s3-m11-10 | Register warm-up / Register ısınması | Geçişli ısınmayı uygular | Trill + oktav kaydırma + 1-5-1 | M | A5 | V2 | — |
 | voc-s3-m11-11 | Vocal load and recovery / Ses yükü ve toparlanma | Günlük ses yükünü planlar | D: 5 soru + Ö plan | D+Ö | A0 | V1 | — |
 | voc-s3-m11-12 | Register checkpoint / Register geçişi kontrolü | Geçiş bölgesinden ezgiyle geçer | Özgün 8 ölçü · ♩=70 · geçiş | M! | A3+A5 | SE, V2 | — |
@@ -252,7 +252,7 @@ Ek güvenlik: tüm modül **V2**.
 
 | id | Başlık (EN / TR) | Hedef | Ölçülen pratik | Ölçüm | Motor | Ref/Güv | Mevcut |
 |---|---|---|---|---|---|---|---|
-| voc-s3-m14-01 | The legato line / Bağlı çizgi | Notaları boşluksuz bağlar | 1→5→1, enerji kesintisi yok | M | A3+A5 | — | — |
+| voc-s3-m14-01 | The legato line / Bağlı çizgi | Notaları boşluksuz bağlar | 1→5→1, enerji kesintisi yok | M | A3+A5 | V4 | — |
 | voc-s3-m14-02 | Light staccato / Hafif staccato | Kısa ve hafif notalar söyler | 1-3-5-3-1 · ♩=70 | M | A3+A5 | KL | — |
 | voc-s3-m14-03 | Mixing legato and staccato / Bağlı ve kesiği karıştırmak | İki artikülasyonu cümlede değiştirir | Özgün 4 ölçü · ♩=70 | M | A3+A5 | KL | — |
 | voc-s3-m14-04 | Accents without pushing / İtmeden vurgu | Vurguyu itmeden verir | 4 ölçü, vurgu ≥+3 dB | M | A3 | V3 | — |
@@ -290,7 +290,7 @@ Ek güvenlik: tüm modül **V2**.
 | voc-s4-m15-07 | Lightness on "oo" / "u" ile hafiflik | Üst bölgede hafif "u" kullanır | 8-5-3-1 "u" | M | A5 | V2 | — |
 | voc-s4-m15-08 | Low-register resonance / Pes bölgede rezonans | Pes bölgede rezonansı korur | 1-3-1 pes bölge, perde ≤35 c | M | A5 | V2 | — |
 | voc-s4-m15-09 | Re-measure your comfortable range / Rahat menzilini yeniden ölç | Rahat menzilini S1'le karşılaştırır (yalnız sayı) | voc-s1-m03-02 yöntemi | M | A5 | V2 | — |
-| voc-s4-m15-10 | The nine-note scale / Dokuz notalık gam | 1'den 9'a gam söyler | 1→9→1 · ♩=70 | M | A3+A5 | KL, V2 | — |
+| voc-s4-m15-10 | The nine-note scale / Dokuz notalık gam | 1'den 9'a gam söyler | 1→9→1 · ♩=70 | M | A3+A5 | KL, V2, V4 | — |
 | voc-s4-m15-11 | Soft dynamics at the edges / Kenarlarda hafif dinamik | Menzil kenarlarında yalnız hafif söyler | 3 nota p, perde ≤35 c | M | A3+A5 | V2, V3 | — |
 | voc-s4-m15-12 | Long tones in the middle / Orta bölgede uzun notalar | 4–6 sn kararlı ton tutar | 4 nota, IQR ≤25 c | M | A5 | V2, V4 | — |
 | voc-s4-m15-13 | Fatigue signs and cool-down / Yorgunluk işaretleri ve soğuma | Soğuma rutinini uygular | Ö kontrol listesi + hafif hum | M+Ö | A5 | V1 | — |
@@ -322,19 +322,19 @@ Ek güvenlik: tüm modül **V5**.
 | id | Başlık (EN / TR) | Hedef | Ölçülen pratik | Ölçüm | Motor | Ref/Güv | Mevcut |
 |---|---|---|---|---|---|---|---|
 | voc-s4-m17-01 | What is melisma? / Melisma nedir? | Tek hecede çok nota fikrini tanır | D: 5 soru | D | A0 | — | — |
-| voc-s4-m17-02 | Two-note slurs / İki notalı bağlar | Tek hecede iki notayı bağlar | 8 bağ | M | A5 | V5 | — |
-| voc-s4-m17-03 | Three-note turns / Üç notalı dönüşler | 1-2-1 ve 3-2-1 dönüşlerini söyler | 8 dönüş | M | A5 | V5 | — |
-| voc-s4-m17-04 | Five-note runs, slow / Beş notalı koşular, yavaş | 5 notalık koşuyu söyler | 1-2-3-4-5-4-3-2-1 · ♩=60 sekizlik | M | A3+A5 | KL, V5 | — |
-| voc-s4-m17-05 | Runs at 70 / ♩=70'te koşular | Koşuyu hızlandırır | ♩=70 | M | A3+A5 | KL, V5 | — |
-| voc-s4-m17-06 | Runs at 80 / ♩=80'de koşular | Koşuyu hedef tempoda söyler | ♩=80 | M | A3+A5 | KL, V5 | — |
-| voc-s4-m17-07 | A controlled scoop / Kontrollü scoop | Notaya aşağıdan kısa ve kontrollü girer | 6 scoop, yerleşme ≤200 ms | M | A5 | V5 | — |
-| voc-s4-m17-08 | Fall-offs and releases / Düşüşler ve bırakışlar | Nota sonunda kontrollü düşüş yapar | 6 figür | M | A5 | V5 | — |
-| voc-s4-m17-09 | Grace notes / Süs notaları | Süs notasını kısa söyler | 6 figür | M | A5 | V5 | — |
-| voc-s4-m17-10 | Trill preparation / Tril hazırlığı | İki nota arasında yavaş gidip gelir | 1-2 dönüşümlü · ♩=60→80 sekizlik | M | A3+A5 | KL, V5 | — |
-| voc-s4-m17-11 | Vaccai: an ornamented lesson / Vaccai: süslü bir ders | Vaccai'den süslemeli seçmeyi söyler | Seçme (kamu malı) · ♩=72 | M | A3+A5 | SE, V5 | — |
-| voc-s4-m17-12 | Concone: a flowing lesson / Concone: akıcı bir ders | Concone Op. 9'dan akıcı seçmeyi söyler | Seçme (kamu malı) · ♩=72 | M | A3+A5 | SE, V5 | — |
-| voc-s4-m17-13 | An original melisma study / Özgün melisma etüdü | Koşu ve scoop'u etütte birleştirir | Özgün 8 ölçü · ♩=80→90 | M | A3+A5 | SE, V5 | — |
-| voc-s4-m17-14 | Melisma checkpoint / Melisma geçişi | Melismalı ezgiyi temiz söyler | Özgün 16 ölçü · ♩=90 · geçiş | M! | A3+A5 | SE, V5 | — |
+| voc-s4-m17-02 | Two-note slurs / İki notalı bağlar | Tek hecede iki notayı bağlar | 8 bağ | M | A5 | V2, V5 | — |
+| voc-s4-m17-03 | Three-note turns / Üç notalı dönüşler | 1-2-1 ve 3-2-1 dönüşlerini söyler | 8 dönüş | M | A5 | V2, V5 | — |
+| voc-s4-m17-04 | Five-note runs, slow / Beş notalı koşular, yavaş | 5 notalık koşuyu söyler | 1-2-3-4-5-4-3-2-1 · ♩=60 sekizlik | M | A3+A5 | KL, V2, V5 | — |
+| voc-s4-m17-05 | Runs at 70 / ♩=70'te koşular | Koşuyu hızlandırır | ♩=60→70 | M | A3+A5 | KL, V2, V5 | — |
+| voc-s4-m17-06 | Runs at 80 / ♩=80'de koşular | Koşuyu hedef tempoda söyler | ♩=60→80 | M | A3+A5 | KL, V2, V5 | — |
+| voc-s4-m17-07 | A controlled scoop / Kontrollü scoop | Notaya aşağıdan kısa ve kontrollü girer | 6 scoop, yerleşme ≤200 ms | M | A5 | V2, V5 | — |
+| voc-s4-m17-08 | Fall-offs and releases / Düşüşler ve bırakışlar | Nota sonunda kontrollü düşüş yapar | 6 figür | M | A5 | V2, V5 | — |
+| voc-s4-m17-09 | Grace notes / Süs notaları | Süs notasını kısa söyler | 6 figür | M | A5 | V2, V5 | — |
+| voc-s4-m17-10 | Trill preparation / Tril hazırlığı | İki nota arasında yavaş gidip gelir | 1-2 dönüşümlü · ♩=60→80 sekizlik | M | A3+A5 | KL, V2, V5 | — |
+| voc-s4-m17-11 | Vaccai: an ornamented lesson / Vaccai: süslü bir ders | Vaccai'den süslemeli seçmeyi söyler | Seçme (kamu malı) · ♩=60→72 | M | A3+A5 | SE, V5 | — |
+| voc-s4-m17-12 | Concone: a flowing lesson / Concone: akıcı bir ders | Concone Op. 9'dan akıcı seçmeyi söyler | Seçme (kamu malı) · ♩=60→72 | M | A3+A5 | SE, V4, V5 | — |
+| voc-s4-m17-13 | An original melisma study / Özgün melisma etüdü | Koşu ve scoop'u etütte birleştirir | Özgün 8 ölçü · ♩=60→90 | M | A3+A5 | SE, V2, V5 | — |
+| voc-s4-m17-14 | Melisma checkpoint / Melisma geçişi | Melismalı ezgiyi temiz söyler | Özgün 16 ölçü · ♩=60→90, yavaş tempo da geçer · geçiş | M! | A3+A5 | SE, V2, V5 | — |
 
 ### M18 İkinci ses ve armoni I / Second voice and harmony I (16)
 

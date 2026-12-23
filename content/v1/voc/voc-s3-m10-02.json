@@ -38,14 +38,14 @@
     "measurement": ["M"],
     "engineSteps": ["A5"],
     "task": {
-      "en": "Hold do for eight beats and move slowly through 'ah-eh-ee-oh-oo' without a new start. Breathe, then do the same on mi and on sol. Sing in your own octave.",
-      "tr": "Do'yu sekiz vuruş tut ve yeni başlangıç yapmadan 'a-e-i-o-u' arasında yavaşça geç. Nefes al, sonra aynısını mi ve sol'de yap. Kendi oktavında söyle."
+      "en": "Hold do for eight beats and move slowly through 'ah-eh-ee-oh-oo' without a new start. Breathe, then do the same on mi and on sol. Sing in your own octave. Let a long note go after six seconds at the latest and breathe; it still counts.",
+      "tr": "Do'yu sekiz vuruş tut ve yeni başlangıç yapmadan 'a-e-i-o-u' arasında yavaşça geç. Nefes al, sonra aynısını mi ve sol'de yap. Kendi oktavında söyle. Uzun bir notayı en geç altı saniye sonra bırak ve nefes al; yine sayılır."
     },
     "sequence": "1:w~w | 3:w~w | 5:w~w",
     "pass": { "levelDefault": true }
   },
   "fallback": "selfCheck",
-  "safety": ["Ç", "V1"],
+  "safety": ["Ç", "V1", "V4"],
   "prerequisites": [],
   "selfCheck": [
     {

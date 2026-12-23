@@ -26,8 +26,8 @@
       "tr": "Sekiz bağ do'dan sol'e basamakla çıkar, sonra geri iner: 1-2, 2-3, 3-4, 4-5, ardından 5-4, 4-3, 3-2, 2-1. Her birinden sonra dinlen."
     },
     {
-      "en": "Keep the sound light, at about speaking volume. If the throat tightens, stop and rest.",
-      "tr": "Sesi hafif, aşağı yukarı konuşma gürlüğünde tut. Boğaz sıkışırsa dur ve dinlen."
+      "en": "Keep the sound light, at about speaking volume. If your throat feels tight, stop singing for today.",
+      "tr": "Sesi hafif, aşağı yukarı konuşma gürlüğünde tut. Boğazın sıkışırsa bugünlük söylemeyi bırak."
     }
   ],
   "referenceAudio": {
@@ -59,6 +59,7 @@
   "safety": [
     "Ç",
     "V1",
+    "V2",
     "V5"
   ],
   "prerequisites": [],

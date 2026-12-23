@@ -14,8 +14,8 @@
       "tr": "Menzil çalışmasından sonra bir soğumayla bitir: sesi konuşmaya geri getiren birkaç dakikalık yumuşak ve rahat ses."
     },
     {
-      "en": "Signs of fatigue: a voice that feels heavy, a scratchy throat, notes that need more effort than at the start, or a top note that keeps getting lower. When you notice one, stop range work for today.",
-      "tr": "Yorgunluk işaretleri: ağır hissettiren bir ses, gıcıklanan bir boğaz, başlangıçtakinden fazla çaba isteyen notalar ya da giderek alçalan bir üst nota. Birini fark edince bugünlük menzil çalışmasını bırak."
+      "en": "Signs of fatigue: a voice that feels heavy, a scratchy throat, notes that need more effort than at the start, or a top note that keeps getting lower. When you notice one, stop singing for today and leave out the cool-down hum too.",
+      "tr": "Yorgunluk işaretleri: ağır hissettiren bir ses, gıcıklanan bir boğaz, başlangıçtakinden fazla çaba isteyen notalar ya da giderek alçalan bir üst nota. Birini fark edersen bugünlük söylemeyi bırak ve soğuma mırıltısını da atla."
     },
     {
       "en": "Stop at once for pain, burning, dizziness or effort that keeps growing. Don't try to fix it with an exercise.",
@@ -30,8 +30,8 @@
       "tr": "Mırıldanmayı küçük ve rahat tut. Mikrofon yalnız notaların sırayla geldiğine bakar; soğuma bir sınav değildir."
     },
     {
-      "en": "If a voice problem lasts or keeps coming back, ask a suitable professional. The app does not assess your voice.",
-      "tr": "Bir ses sorunu sürerse ya da tekrar ederse uygun bir uzmana danış. Uygulama sesini değerlendirmez."
+      "en": "If a voice change lasts longer than two weeks or keeps coming back, see a doctor. The app does not assess your voice.",
+      "tr": "Sesindeki değişiklik iki haftadan uzun sürerse ya da tekrar tekrar geri gelirse doktora git. Uygulama sesini değerlendirmez."
     }
   ],
   "referenceAudio": {
@@ -77,8 +77,8 @@
       "tr": "Soğumadan önce sesimde yorgunluk işareti olup olmadığına baktım."
     },
     {
-      "en": "I stopped range work when I noticed a fatigue sign.",
-      "tr": "Bir yorgunluk işareti fark edince menzil çalışmasını bıraktım."
+      "en": "I stopped singing for the day if I noticed a fatigue sign.",
+      "tr": "Yorgunluk belirtisi fark ettiysem o gün söylemeyi bıraktım."
     },
     {
       "en": "The hum stayed soft and easy.",
@@ -100,8 +100,8 @@
         "tr": "Kontrol listesi: konuşma sesim hâlâ ağır geldi."
       },
       "fix": {
-        "en": "Rest your voice for the rest of the day. If it lasts, ask a suitable professional.",
-        "tr": "Günün geri kalanında sesini dinlendir. Sürerse uygun bir uzmana danış."
+        "en": "Rest your voice for the rest of the day. If a voice change lasts longer than two weeks or keeps coming back, see a doctor.",
+        "tr": "Günün geri kalanında sesini dinlendir. Sesindeki değişiklik iki haftadan uzun sürerse ya da tekrar tekrar geri gelirse doktora git."
       }
     },
     {

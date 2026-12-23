@@ -22,8 +22,8 @@
       "tr": "Hızlı notaları eşit ve hafif tut; uzun notalar şarkı söylesin. Çizgi bir cümlenin içinde hiç durmaz."
     },
     {
-      "en": "Breathe only at the marks and in the rests: in bars 2 and 6 the mark comes right after the tied note, before the eighths. Take an easy breath, not a big one. The passage ends on low ♭7, a half close; the lesson continues in the book.",
-      "tr": "Yalnız işaretlerde ve suslarda nefes al: 2. ve 6. ölçülerde işaret bağlı notanın hemen ardından, sekizliklerden önce gelir. Büyük değil, rahat bir nefes al. Bölüm alttaki ♭7'de, yarım bir duruşla biter; ders kitapta devam eder."
+      "en": "Breathe at the marks, and anywhere else you need to. In bars 2 and 6 the mark comes right after the tied note, before the eighths. Take an easy breath, not a big one. The passage ends on low ♭7, a half close; the lesson continues in the book. Let a long note go after six seconds at the latest and breathe; it still counts.",
+      "tr": "İşaretli yerlerde ve ihtiyaç duyduğun her yerde nefes al. 2. ve 6. ölçülerde işaret bağlı notanın hemen ardından, sekizliklerden önce gelir. Büyük değil, rahat bir nefes al. Bölüm alttaki ♭7'de, yarım bir duruşla biter; ders kitapta devam eder. Uzun bir notayı en geç altı saniye sonra bırak ve nefes al; yine sayılır."
     },
     {
       "en": "The app moves the passage into your personal key, and the accompaniment follows. Sing on 'ah'. If the throat tightens or you get tired, end the lesson for today.",
@@ -49,12 +49,12 @@
       "A5"
     ],
     "task": {
-      "en": "Read the passage the screen shows. Listen to one bar of the accompaniment, then sing it on 'ah', phrase by phrase at ♩=54 first, then the whole passage at ♩=72. Breathe only at the marks. Sing in your own octave. Use headphones so the accompaniment stays out of the microphone.",
-      "tr": "Ekranın gösterdiği bölümü oku. Eşliğin bir ölçüsünü dinle, sonra onu 'a' ile söyle; önce ♩=54'te cümle cümle, sonra bütün bölümü ♩=72'de. Yalnız işaretlerde nefes al. Kendi oktavında söyle. Eşlik mikrofona karışmasın diye kulaklık kullan."
+      "en": "Read the passage the screen shows. Listen to one bar of the accompaniment, then sing it on 'ah', phrase by phrase at ♩=54 first, then the whole passage at ♩=72. Start at ♩=60 or slower and get faster only when that is easy; a slower tempo passes too. Breathe at the marks, and anywhere else you need to. Sing in your own octave. Use headphones so the accompaniment stays out of the microphone.",
+      "tr": "Ekranın gösterdiği bölümü oku. Eşliğin bir ölçüsünü dinle, sonra onu 'a' ile söyle; önce ♩=54'te cümle cümle, sonra bütün bölümü ♩=72'de. ♩=60 ya da daha yavaş başla ve ancak kolaysa hızlan; daha yavaş tempo da geçer. İşaretli yerlerde ve ihtiyaç duyduğun her yerde nefes al. Kendi oktavında söyle. Eşlik mikrofona karışmasın diye kulaklık kullan."
     },
     "sequence": "1:w~h~e 2:e b3:e 4:e | 5:h. 4:q | b3 2 1 qr | b6:w~h~e 4:e 2:e 1:e | b7,:h. b7:q | 5 4 b3 qr | b7:w~e 4:e 2:e 1:e b7,:q qr | b7:w~e 4:e 2:e 1:e b7,:q qr",
     "tempo": {
-      "open": 72,
+      "open": 60,
       "target": 72
     },
     "pass": {
@@ -66,6 +66,7 @@
     "Ç",
     "V1",
     "V2",
+    "V4",
     "V5"
   ],
   "prerequisites": [],
@@ -75,8 +76,8 @@
       "tr": "Hızlı notalar eşit ve hafif kaldı."
     },
     {
-      "en": "I breathed only at the breath marks.",
-      "tr": "Yalnız nefes işaretlerinde nefes aldım."
+      "en": "I breathed at the marks and wherever else I needed to.",
+      "tr": "İşaretlerde ve ihtiyaç duyduğum her yerde nefes aldım."
     },
     {
       "en": "My line matched the reference at the slow tempo.",

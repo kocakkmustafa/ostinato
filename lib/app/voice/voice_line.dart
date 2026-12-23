@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../app_theme.dart';
+import '../design/ostinato_theme.dart' show hankenText;
 import '../practice/loop/practice_score.dart';
 import 'voice_judge.dart';
 import 'voice_key.dart';
@@ -195,11 +196,7 @@ final class _VoiceLinePainter extends CustomPainter {
     TextPainter(
         text: TextSpan(
           text: text,
-          style: TextStyle(
-            color: color,
-            fontSize: 18,
-            fontWeight: FontWeight.w700,
-          ),
+          style: hankenText(size: 18, weight: FontWeight.w700, color: color),
         ),
         textDirection: TextDirection.ltr,
       )

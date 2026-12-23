@@ -38,15 +38,15 @@
     "measurement": ["M"],
     "engineSteps": ["A3", "A5"],
     "task": {
-      "en": "Take one easy breath, then sing 1-2-3-4-5-4-3-2-1 on 'ah' or 'oo', two counts per note and four on the last 1, all in one breath. Keep the sound going from the first note to the last. Sing in your own octave.",
-      "tr": "Rahat bir nefes al, sonra 1-2-3-4-5-4-3-2-1'i 'a' ya da 'u' ile, nota başına iki sayım, son 1'de dört sayım, tek nefeste söyle. Sesi ilk notadan son notaya kadar sürdür. Kendi oktavında söyle."
+      "en": "Take one easy breath, then sing 1-2-3-4-5-4-3-2-1 on 'ah' or 'oo', two counts per note and four on the last 1. Keep the sound going from the first note to the last. Sing in your own octave. A breath is always allowed and never fails the task.",
+      "tr": "Rahat bir nefes al, sonra 1-2-3-4-5-4-3-2-1'i 'a' ya da 'u' ile, nota başına iki sayım, son 1'de dört sayım söyle. Sesi ilk notadan son notaya kadar sürdür. Kendi oktavında söyle. Nefes almak her zaman serbesttir ve görevi asla bozmaz."
     },
     "sequence": "1:h 2:h | 3:h 4:h | 5:h 4:h | 3:h 2:h | 1:w",
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "The sound never drops into silence between notes, and Level 3 pitch accuracy on every note.",
-        "tr": "Notalar arasında ses hiç sessizliğe düşmez ve her notada Seviye 3 perde ölçütü sağlanır."
+        "en": "The sound never drops into silence between notes, and Level 3 pitch accuracy on every note. A breath is always allowed and never fails the task.",
+        "tr": "Notalar arasında ses hiç sessizliğe düşmez ve her notada Seviye 3 perde ölçütü sağlanır. Nefes almak her zaman serbesttir ve görevi asla bozmaz."
       }
     }
   },
