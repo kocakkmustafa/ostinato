@@ -22,6 +22,7 @@ import 'package:ostinato/app/practice/camera/mirror_hold_screen.dart';
 import 'package:ostinato/app/practice/loop/practice_progress_store.dart';
 import 'package:ostinato/app/practice/loop/v1_course_catalog.dart';
 import 'package:ostinato/app/practice/loop/v1_lesson_reader_screen.dart';
+import 'package:ostinato/app/sensitive_screen/sensitive_screen_guard.dart';
 import 'package:ostinato_posture/ostinato_posture.dart';
 import 'package:permission_handler/permission_handler.dart';
 
@@ -187,6 +188,18 @@ void main() {
       expect(find.text(CameraLessonCopy.watching.$1), findsNothing);
       expect(find.byKey(const Key('camera-hold-hint')), findsNothing);
       await tester.pumpWidget(const SizedBox());
+    });
+
+    testWidgets('O2-078: the app switcher shows no mirror picture', (
+      tester,
+    ) async {
+      SensitiveScreen.debugReset();
+      await tester.pumpWidget(host(<String>[]));
+      await tester.pump();
+      expect(find.byKey(const Key('mirror-preview')), findsOneWidget);
+      expect(SensitiveScreen.activeCount, 1);
+      await tester.pumpWidget(const SizedBox());
+      expect(SensitiveScreen.activeCount, 0);
     });
 
     testWidgets('the hold ends after its seconds and releases once', (
