@@ -360,11 +360,14 @@ void main() {
         // O2-166: the same page as one part of a level test.
         ('choice', true),
         ('result', true),
+        // A made lead sheet to read, with its staff and its hint.
+        ('sheet', false),
       ]) {
         final id =
             'piano-line [$lang]/${scale}x/$state${inTest ? '-test' : ''}';
         testWidgets(id, (t) async {
           final first = pianoLesson('pno-s1-test');
+          final made = state == 'sheet' ? pianoSheet(1) : null;
           final rig = PianoRig(
             // Named keys: the part of a test that has no tempo, so it can be
             // ended here, with its rule in words under the verdict.
@@ -374,10 +377,19 @@ void main() {
                     hands: const V1Hands(right: 'E4 Bb3 C4 F#4 G4 D4 Ab3 C5'),
                     sequence: 'E4 Bb3 C4 F#4 G4 D4 Ab3 C5',
                   )
-                : pianoLesson('pno-s1-m02-02'),
+                : made?.lesson ?? pianoLesson('pno-s1-m02-02'),
             test: inTest
                 ? PianoTestTry(hearFirst: true, onResult: (_) {})
                 : null,
+            task: made,
+            reading: made == null
+                ? null
+                : PianoReading(
+                    number: 1,
+                    of: 3,
+                    onNext:
+                        ({required played, required input, required bpm}) {},
+                  ),
           );
           expect(rig.screen, isA<PianoTaskScreen>());
           await pumpOverflowScreen(
@@ -388,7 +400,7 @@ void main() {
             language: lang,
             scale: scale,
           );
-          if (state != 'choice') {
+          if (state != 'choice' && state != 'sheet') {
             rig.phone.port.plug();
             await t.pump();
             final start = find.byKey(const Key('piano-start'));
@@ -429,6 +441,7 @@ void main() {
             Key(switch (state) {
               'choice' => 'piano-input-microphone',
               'run' => 'piano-status',
+              'sheet' => 'piano-chord-hint',
               'result' => inTest ? 'piano-back-to-test' : 'piano-result',
               _ => 'piano-failure',
             }),

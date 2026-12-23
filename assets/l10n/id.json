@@ -2429,7 +2429,7 @@
 "cb4374429b6afcd2":"Baris berikutnya",
 "d4f6de68c8469e32":"Ambil baris baru",
 "9001755bcef04643":"Percobaan ini tidak dihitung. Kamu mendapat baris baru untuk percobaan berikutnya.",
-"8550a1c9c62e6edd":"Tangan kiri memainkan satu nada pada ketukan 1 setiap birama: huruf simbol akor, atau huruf setelah garis miring. Nadanya terlihat setelah percobaan.",
+"566bcb1d37bbcd2b":"Tangan kiri memainkan satu nada pada ketukan 1 setiap birama yang memiliki simbol akor: huruf simbol itu, atau huruf setelah garis miring. Mainkan di antara {v0} dan {v1}. Nadanya terlihat setelah percobaan.",
 "2295b66ab99a4e3d":"Baca baris baru",
 "474dc8e572c9af87":"{v0} kamu tandai sendiri",
 "98f6e37b1dd20757":"Di pelajaran dengan mikrofon, kamu bermain bersama klik dan tab yang bergulir; aplikasi mendengarkan setiap nada dan menandainya benar, nada lain, atau tidak terdengar. Gitar dan latihan pendengaran tersedia.",
@@ -2561,6 +2561,10 @@
 "6c8a6227cde06f15":"Mainkan 8 birama bersama iringan, empat genjrengan turun per birama, berganti akor pada ketukan 1. Mulai pada ♩=60. Headphone membantu mikrofon hanya mendengar gitarmu.",
 "78012ffb8fb525ac":"Mainkan empat birama dalam not seperempat bersama klik: pinch pada ketukan 1 dan 3 (nada dasar dan senar 1, lalu kuint dan senar 1) dan i pada ketukan 2 dan 4. Dua birama C, lalu dua birama G. Mulai pada ♩=50 dan naik ke ♩=60. Garis miring pada baris menandai dua nada yang dipetik bersamaan.",
 "7c6b381eab980b04":"Mainkan 8 birama bersama iringan, empat genjrengan turun per birama, berganti akor pada ketukan 1. Mulai pada ♩=60. Lepaskan tangan di antara percobaan. Headphone membantu mikrofon hanya mendengar gitarmu.",
-"a0aebcbbd56f1bef":"Mainkan 12 birama bersama iringan: pola boogie pada A, D, atau E seperti yang ditunjukkan bagan, dengan quick change ke D di birama 2, dalam not seperdelapan swing. Mulai pada ♩=70 dan naik ke ♩=80. Headphone membantu mikrofon hanya mendengar gitarmu."
+"a0aebcbbd56f1bef":"Mainkan 12 birama bersama iringan: pola boogie pada A, D, atau E seperti yang ditunjukkan bagan, dengan quick change ke D di birama 2, dalam not seperdelapan swing. Mulai pada ♩=70 dan naik ke ♩=80. Headphone membantu mikrofon hanya mendengar gitarmu.",
+"323aab25fe9cefca":"Anakrusis",
+"6c223f06ad07e5c2":"ketukan: {v0}",
+"550b4b4132fb9265":"staccato",
+"01ef5c376f7c7c24":"aksen"
 }
 }

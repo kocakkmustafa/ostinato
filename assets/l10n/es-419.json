@@ -2436,7 +2436,7 @@
 "cb4374429b6afcd2":"Siguiente línea",
 "d4f6de68c8469e32":"Pedir una línea nueva",
 "9001755bcef04643":"Este intento no cuenta. Para el próximo recibes una línea nueva.",
-"8550a1c9c62e6edd":"La mano izquierda toca una nota en el tiempo 1 de cada compás: la letra del símbolo del acorde o la letra después de la barra. Ves sus notas después del intento.",
+"566bcb1d37bbcd2b":"La mano izquierda toca una nota en el tiempo 1 de cada compás que tiene símbolo de acorde: la letra del símbolo o la letra después de la barra. Tócala entre {v0} y {v1}. Ves sus notas después del intento.",
 "2295b66ab99a4e3d":"Leer líneas nuevas",
 "474dc8e572c9af87":"{v0} marcadas por ti",
 "98f6e37b1dd20757":"En las lecciones con micrófono tocas con un clic y una tablatura que avanza; la app escucha cada nota y la marca como correcta, otra nota o no se oyó. La guitarra y el entrenamiento auditivo están abiertos.",
@@ -2568,6 +2568,10 @@
 "6c8a6227cde06f15":"Toca los 8 compases con el acompañamiento, cuatro rasgueos hacia abajo por compás, cambiando en el tiempo 1. Empieza a ♩=60. Los audífonos ayudan a que el micrófono oiga solo tu guitarra.",
 "78012ffb8fb525ac":"Toca los cuatro compases en negras con el clic: una pinza en los tiempos 1 y 3 (fundamental y cuerda 1, luego quinta y cuerda 1) e i en los tiempos 2 y 4. Dos compases de C y luego dos de G. Empieza a ♩=50 y sube a ♩=60. Una barra en la línea marca dos notas punteadas juntas.",
 "7c6b381eab980b04":"Toca los 8 compases con el acompañamiento, cuatro rasgueos hacia abajo por compás, cambiando en el tiempo 1. Empieza a ♩=60. Suelta la mano entre intentos. Los audífonos ayudan a que el micrófono oiga solo tu guitarra.",
-"a0aebcbbd56f1bef":"Toca los 12 compases con el acompañamiento: el patrón de boogie en A, D o E como indica el esquema, con el cambio rápido a D en el compás 2, en corcheas con swing. Empieza a ♩=70 y sube a ♩=80. Los audífonos ayudan a que el micrófono oiga solo tu guitarra."
+"a0aebcbbd56f1bef":"Toca los 12 compases con el acompañamiento: el patrón de boogie en A, D o E como indica el esquema, con el cambio rápido a D en el compás 2, en corcheas con swing. Empieza a ♩=70 y sube a ♩=80. Los audífonos ayudan a que el micrófono oiga solo tu guitarra.",
+"323aab25fe9cefca":"Anacrusa",
+"6c223f06ad07e5c2":"tiempos: {v0}",
+"550b4b4132fb9265":"staccato",
+"01ef5c376f7c7c24":"acento"
 }
 }

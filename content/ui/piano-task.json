@@ -333,8 +333,8 @@
     },
     {
       "id": "chordHint",
-      "en": "The left hand plays one note on beat 1 of each bar: the letter of the chord symbol, or the letter after the slash. You see its notes after the try.",
-      "tr": "Sol el her ölçünün 1. vuruşunda tek nota çalar: akor sembolünün harfi ya da eğik çizgiden sonraki harf. Notalarını denemeden sonra görürsün."
+      "en": "The left hand plays one note on beat 1 of each bar that has a chord symbol: the letter of the symbol, or the letter after the slash. Play it from {v0} up to {v1}. You see its notes after the try.",
+      "tr": "Sol el, akor sembolü olan her ölçünün 1. vuruşunda tek nota çalar: sembolün harfi ya da eğik çizgiden sonraki harf. Bu notanın yeri {v0} ile {v1} arasıdır. Notalarını denemeden sonra görürsün."
     },
     {
       "id": "openLines",
@@ -345,6 +345,31 @@
       "id": "backToLesson",
       "en": "Back to the lesson",
       "tr": "Derse dön"
+    },
+    {
+      "id": "pickup",
+      "en": "Pickup",
+      "tr": "Ön çekim"
+    },
+    {
+      "id": "spokenRest",
+      "en": "rest",
+      "tr": "sus"
+    },
+    {
+      "id": "spokenBeats",
+      "en": "beats: {v0}",
+      "tr": "vuruş: {v0}"
+    },
+    {
+      "id": "spokenStaccato",
+      "en": "staccato",
+      "tr": "staccato"
+    },
+    {
+      "id": "spokenAccent",
+      "en": "accent",
+      "tr": "aksan"
     }
   ]
 }

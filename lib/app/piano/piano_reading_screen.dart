@@ -67,7 +67,12 @@ class _PianoReadingScreenState extends State<PianoReadingScreen> {
       _made++;
       _input = input;
       _bpm = bpm;
-      _task = _make();
+      // The same line twice in a row would not be a new one.
+      final last = _task.lesson.practice.sequence;
+      for (var i = 0; i < 20; i++) {
+        _task = _make();
+        if (_task.lesson.practice.sequence != last) break;
+      }
     });
   }
 

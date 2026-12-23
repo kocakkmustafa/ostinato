@@ -282,7 +282,8 @@ final class _Maker {
       _beats = 3;
     }
     // Before lesson 9 no lesson of the module has named a key signature.
-    if (form == V1KeyForm.readingF || checkpoint) _fifths = place.fifths;
+    // The sharp of G position is never on a key of it and no lesson names it.
+    if (place == _placeF) _fifths = place.fifths;
     final rhythms = form == V1KeyForm.firstReading
         ? _firstBars
         : _beats == 3

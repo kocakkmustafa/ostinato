@@ -9233,7 +9233,7 @@
 "24c85fce075380fb":"Geçiş pürüzsüzleşene kadar ♩=40'ta yalnız Do4'ten Sol4'e ve geri 1-2-3-1-2 ile çal, sonra oktavın kalanını ekle.",
 "2520c70c5bddb663":"Pedal bas, pedal kaldır",
 "25288128f38326f3":"Klikle dörtlüklerle Fa4'ten Fa5'e ve geri, bir boş ölçü, sonra Fa3'ten Fa4'e ve geri, ♩=60 ve ♩=40, piyano sentezi; parmak numaraları ekranda.",
-"257c5855f47be7ad":"Dizi Do, Sol ya da Fa konumunda, 4/4 ya da 3/4'te olabilir. Eller arasında geçebilir, orta Do çevresindeki ek çizgili notaları kullanabilir, staccato, legato ve aksan taşıyabilir.",
+"ce75c0c07329fb27":"Dizi Do, Sol ya da Fa konumunda, 4/4 ya da 3/4'te olabilir. Eller arasında geçebilir, orta Do çevresindeki ek çizgili notaları kullanabilir, staccato, legato ve aksan taşıyabilir. Staccato ve aksan okuman için yazılır; uygulama notalarını ne kadar kısa ya da güçlü çaldığını değerlendirmez.",
 "25839b974c65970c":"Akorlar C | G | Am | F | C | F | G | C. Kök harfin kendisidir: Do, Sol, La, Fa.",
 "2596921201139b5c":"Ekrandaki 5 soruyu yanıtla: hangi pedal sesi uzatır, tellere ne yapar ve \"Ped.\", \"*\" ile pedal çizgisindeki çentik ne demektir.",
 "259ab368342da970":"Dokunuş işaretleriyle özgün dört ölçü, ♩=70 ve ♩=50, piyano sentezi.",
@@ -9485,7 +9485,7 @@
 "4376b0d7b22b78dd":"Elleri ♩=56'da ikişer ölçü birleştir. Sonra menuetin tamamını tekrarlar olmadan eller birlikte ♩=80'de çal.",
 "43889ff01f48647d":"Sol el La2'den La4'e: 5-4-3-2-1-3-2-1-4-3-2-1-3-2-1. Sol♯3 ve Sol♯4'ü 2. parmak çalar, başparmak La3'te birleştirir.",
 "43a1451a79d53e8d":"Diyez ♯ notayı bir yarım ses yükseltir: Fa♯, Fa'nın sağındaki siyah tuştur. Bemol ♭ alçaltır: Si♭, Si'nin solundaki siyah tuştur.",
-"43b06e1b922a365e":"Sol el bası çalar: kökü ya da bölüden sonraki harfi. Bas 1. vuruşta ya da tutulan bir melodi notasının altında gelir, hiçbir zaman yeni bir melodi notasıyla birlikte gelmez.",
+"c16d21964ca5f526":"Sol el bası çalar: kökü ya da bölüden sonraki harfi. Bas 1. vuruşta, o ölçünün melodi notasından önce gelir, hiçbir zaman onunla birlikte gelmez.",
 "43b799627f93aa52":"Sağ eli bir kez tek başına, sonra sol eli çal. Sonra parçayı iki elle, 1–4. ölçülerin tekrarı olmadan, sakin ve düzenli bir tempoda çal.",
 "4403c8de1b1b14d4":"Dörtlü iki konum, beşli üç konum atlar.",
 "443b5fc48c817564":"Başparmak Fa4'e geç vardı. 3. parmak hâlâ Mi4'teyken onu altından geçir. 1–2. ölçüleri ♩=50'de döngüle.",
@@ -10749,7 +10749,7 @@
 "e3e8406a8a1fdeac":"Özgün dört ölçülük bas çizgisi, klikle, ♩=70 ve ♩=50, piyano sentezi.",
 "e46e61c58756ddbd":"Sağ elin parmakları değişir: 1-2-3-4-1-2-3-4. Si♭4'ü 4. parmak çalar, sonra başparmak altından Do5'e geçer.",
 "e48972abe675f95f":"Sol el önce, 1. vuruşta çalar. Sağ el 2. vuruşta başlar; böylece her an yalnız bir yeni nota başlar.",
-"e494e92e454b8500":"Lead sheet Do, Sol ya da Fa'da, 4/4 ya da 3/4'tedir. Majör ve minör üçlüler, bölü akorlar, C7, G7 ve Dm7 ile 1. ölçüden önce bir ön çekim içerebilir.",
+"d66f692213ee2ee2":"Lead sheet Do, Sol ya da Fa'da, 4/4 ya da 3/4'tedir. Majör ve minör üçlüler, bölü akorlar, C7, G7 ve Dm7 ile 1. ölçüden önce bir ön çekim içerebilir. Ön çekim, son vuruşuna kadar sessiz geçen ek bir ölçüdür; on altı ölçüye dahil değildir.",
 "e4a9b1ed0ca9f797":"Yalnız ilk beş notayı açılıp geri çal: Do4'ten Sol4'e ve Do4'ten Fa3'e, iki elde de 1'den 5'e parmaklar.",
 "e4ea9598882991c0":"Her eli klikle bir kez ayrı çal. Sonra elleri dört ölçülük bölümlerle birleştir ve etüdü baştan sona, 1–24. ölçüleri ♩=72'de çal. İki el her notayı çalar; birlikte başladıkları vuruşlarda yalnız sağ el notası ölçülür.",
 "e53c3c672120ac68":"C: Do3 Sol3 Do4 Sol3. F: Fa2 Do3 Fa3 Do3. G: Sol2 Re3 Sol3 Re3. Her akorda parmaklar 5-2-1-2.",
@@ -11790,7 +11790,7 @@
 "cb4374429b6afcd2":"Sonraki satır",
 "d4f6de68c8469e32":"Yeni bir satır al",
 "9001755bcef04643":"Bu deneme sayılmaz. Sonraki deneme için yeni bir satır alırsın.",
-"8550a1c9c62e6edd":"Sol el her ölçünün 1. vuruşunda tek nota çalar: akor sembolünün harfi ya da eğik çizgiden sonraki harf. Notalarını denemeden sonra görürsün.",
+"566bcb1d37bbcd2b":"Sol el, akor sembolü olan her ölçünün 1. vuruşunda tek nota çalar: sembolün harfi ya da eğik çizgiden sonraki harf. Bu notanın yeri {v0} ile {v1} arasıdır. Notalarını denemeden sonra görürsün.",
 "2295b66ab99a4e3d":"Yeni satırlar oku",
 "5b0ccc6ba8b68bb0":"Her bölüm kendi başına geçer. Klavye: 8 tuşun en az 7'si doğru. Sağ el ve sol el: hedef tempoda notaların en az %80'i doğru. Gecikmesi ölçülmüş bağlı bir klavyeyle çalarsan notaların en az %75'i zamanında da olmalı. Ritim okuma: ♩=70'te bütün alkışların en az %75'i klikle aynı anda. Net duyulmayan notalar çalınmamış, fazladan basılan tuşlar hata sayılır.",
 "055a1f30df87d5f3":"Her bölüm kendi hedef temposunda, kendi başına geçer: notaların en az %85'i doğru. Gecikmesi ölçülmüş bağlı bir klavyeyle çalarsan notaların en az %80'i zamanında da olmalı. Net duyulmayan notalar çalınmamış, fazladan basılan tuşlar hata sayılır.",
@@ -12179,6 +12179,10 @@
 "78a1ebb679dc170c":"Sesi çal",
 "1817e5b42317b232":"Mikrofon izni verilmediği için ölçüm yapılmıyor. Metronom ve referans çalışır; akort aleti mikrofon ister. Ayarlar’dan izin verebilirsin.",
 "2c55a889a8d85237":"Geçiş hedef tempoda, ♩=80'de geçilir. Daha yavaş turlar pratik sayılır.",
-"4c863e59261916b0":"Çalıştığın her gün bir oturum sayılır. Uygulamanın dinlediği bir çalış, tek seferde en az bir dakika sürerse sayılır. Bitirdiğin soru seti, “yaptım” diye işaretlediğin ders ve “Uygulama dışında çaldım” işaretin de sayılır. Dondurma hakkı eksik kalan haftayı kendiliğinden korur; hedefi tutan her 5 hafta bir hak ekler. Bu bilgi cihazında kalır."
+"4c863e59261916b0":"Çalıştığın her gün bir oturum sayılır. Uygulamanın dinlediği bir çalış, tek seferde en az bir dakika sürerse sayılır. Bitirdiğin soru seti, “yaptım” diye işaretlediğin ders ve “Uygulama dışında çaldım” işaretin de sayılır. Dondurma hakkı eksik kalan haftayı kendiliğinden korur; hedefi tutan her 5 hafta bir hak ekler. Bu bilgi cihazında kalır.",
+"323aab25fe9cefca":"Ön çekim",
+"6c223f06ad07e5c2":"vuruş: {v0}",
+"550b4b4132fb9265":"staccato",
+"01ef5c376f7c7c24":"aksan"
 }
 }

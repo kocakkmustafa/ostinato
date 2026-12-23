@@ -201,9 +201,14 @@ abstract final class PianoCopy {
     'Bu deneme sayılmaz. Sonraki deneme için yeni bir satır alırsın.',
   );
   static const UiCopy chordHint = (
-    'The left hand plays one note on beat 1 of each bar: the letter of the chord symbol, or the letter after the slash. You see its notes after the try.',
-    'Sol el her ölçünün 1. vuruşunda tek nota çalar: akor sembolünün harfi ya da eğik çizgiden sonraki harf. Notalarını denemeden sonra görürsün.',
+    'The left hand plays one note on beat 1 of each bar that has a chord symbol: the letter of the symbol, or the letter after the slash. Play it from {v0} up to {v1}. You see its notes after the try.',
+    'Sol el, akor sembolü olan her ölçünün 1. vuruşunda tek nota çalar: sembolün harfi ya da eğik çizgiden sonraki harf. Bu notanın yeri {v0} ile {v1} arasıdır. Notalarını denemeden sonra görürsün.',
   );
+  static const UiCopy pickup = ('Pickup', 'Ön çekim');
+  static const UiCopy spokenRest = ('rest', 'sus');
+  static const UiCopy spokenBeats = ('beats: {v0}', 'vuruş: {v0}');
+  static const UiCopy spokenStaccato = ('staccato', 'staccato');
+  static const UiCopy spokenAccent = ('accent', 'aksan');
   static const UiCopy openLines = ('Read new lines', 'Yeni satırlar oku');
 
   static const List<UiCopy> all = [
@@ -270,6 +275,11 @@ abstract final class PianoCopy {
     backToLesson,
     readingNotCounted,
     chordHint,
+    pickup,
+    spokenRest,
+    spokenBeats,
+    spokenStaccato,
+    spokenAccent,
     openLines,
     testNotCounted,
     testMicrophone,

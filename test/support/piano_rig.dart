@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
+import 'dart:math' as math;
 import 'dart:typed_data';
 
 import 'package:flutter/foundation.dart' show Key;
@@ -9,6 +10,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ostinato/app/audio/audio_input_controller.dart';
 import 'package:ostinato/app/curriculum/v1_lesson.dart';
 import 'package:ostinato/app/piano/piano_key_run.dart';
+import 'package:ostinato/app/piano/piano_line_maker.dart';
 import 'package:ostinato/app/piano/piano_task.dart';
 import 'package:ostinato/app/piano/piano_task_screen.dart';
 import 'package:ostinato/app/practice/loop/practice_judge.dart';
@@ -34,6 +36,16 @@ V1Lesson pianoLesson(String id, {String? passText}) {
     };
   }
   return V1Lesson.fromJson(json);
+}
+
+/// A made lead sheet of `pno-s3-m13-11`.
+PianoTask pianoSheet(int seed) {
+  final lesson = pianoLesson('pno-s3-m13-11');
+  final line = makePianoLine(lesson.practice.line!, math.Random(seed));
+  return PianoTask.of(
+    lesson.forMadeLine(hands: line.hands, sequence: line.sequence),
+    notation: line.notation,
+  )!;
 }
 
 /// A lesson that is not in the course, from one that is.

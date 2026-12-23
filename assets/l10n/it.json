@@ -2436,7 +2436,7 @@
 "cb4374429b6afcd2":"Riga successiva",
 "d4f6de68c8469e32":"Prendi una nuova riga",
 "9001755bcef04643":"Questo tentativo non conta. Per il prossimo avrai una nuova riga.",
-"8550a1c9c62e6edd":"La mano sinistra suona una nota sul tempo 1 di ogni battuta: la lettera della sigla dell’accordo, o la lettera dopo la barra. Vedi le sue note dopo il tentativo.",
+"566bcb1d37bbcd2b":"La mano sinistra suona una nota sul tempo 1 di ogni battuta che ha una sigla: la lettera della sigla, o la lettera dopo la barra. Suonala tra {v0} e {v1}. Vedi le sue note dopo il tentativo.",
 "2295b66ab99a4e3d":"Leggi nuove righe",
 "474dc8e572c9af87":"{v0} segnate da te",
 "98f6e37b1dd20757":"Nelle lezioni con il microfono suoni con un clic e una tablatura che scorre; l’app ascolta ogni nota e la segna come corretta, nota diversa o non sentita. Sono aperte la chitarra e l’educazione dell’orecchio.",
@@ -2568,6 +2568,10 @@
 "6c8a6227cde06f15":"Suona le 8 battute con l'accompagnamento, quattro pennate in giù per battuta, cambiando sul tempo 1. Parti da ♩=60. Le cuffie aiutano il microfono a sentire solo la tua chitarra.",
 "78012ffb8fb525ac":"Suona le quattro battute in semiminime con il click: un pizzico sui battiti 1 e 3 (fondamentale e corda 1, poi quinta e corda 1) e i sui battiti 2 e 4. Due battute di C, poi due di G. Parti da ♩=50 e sali a ♩=60. Una barra nella riga segna due note pizzicate insieme.",
 "7c6b381eab980b04":"Suona le 8 battute con l'accompagnamento, quattro pennate in giù per battuta, cambiando sul tempo 1. Parti da ♩=60. Rilascia la mano tra un tentativo e l'altro. Le cuffie aiutano il microfono a sentire solo la tua chitarra.",
-"a0aebcbbd56f1bef":"Suona le 12 battute con l'accompagnamento: lo schema boogie su A, D o E come indica la griglia, con il quick change a D nella battuta 2, in crome swing. Parti da ♩=70 e sali a ♩=80. Le cuffie aiutano il microfono a sentire solo la tua chitarra."
+"a0aebcbbd56f1bef":"Suona le 12 battute con l'accompagnamento: lo schema boogie su A, D o E come indica la griglia, con il quick change a D nella battuta 2, in crome swing. Parti da ♩=70 e sali a ♩=80. Le cuffie aiutano il microfono a sentire solo la tua chitarra.",
+"323aab25fe9cefca":"Levare",
+"6c223f06ad07e5c2":"tempi: {v0}",
+"550b4b4132fb9265":"staccato",
+"01ef5c376f7c7c24":"accento"
 }
 }

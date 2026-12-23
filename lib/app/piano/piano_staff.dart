@@ -105,7 +105,7 @@ class PianoStaff extends StatelessWidget {
     );
   }
 
-  /// `Bar 1. C7. Right hand: C4, E4 2, rest`.
+  /// `Bar 1. C7. Right hand: C4, E4, beats: 2, rest`.
   String _spoken(BuildContext context, int b) {
     String t(UiCopy copy, [Map<String, Object?> values = const {}]) =>
         uiText(context, copy, values: values);
@@ -115,21 +115,42 @@ class PianoStaff extends StatelessWidget {
     for (final n in notation.bars[b]) {
       if (n.left && leftHidden) continue;
       final beats = beatsText(n.eighths / 2);
-      final length = beats == '1' ? '' : ' $beats';
+      final length = beats == '1'
+          ? ''
+          : ', ${t(PianoCopy.spokenBeats, {'v0': beats})}';
       if (n.isRest) {
-        parts.add('–$length');
+        parts.add('${t(PianoCopy.spokenRest)}$length');
         continue;
       }
       final who = n.left != hand
           ? '${t(n.left ? PianoCopy.leftHand : PianoCopy.rightHand)}: '
           : '';
       hand = n.left;
-      final touch = '${n.staccato ? ' ·' : ''}${n.accent ? ' >' : ''}';
+      final touch = [
+        if (n.staccato) ', ${t(PianoCopy.spokenStaccato)}',
+        if (n.accent) ', ${t(PianoCopy.spokenAccent)}',
+      ].join();
       parts.add('$who${musicPitch(context, n.name)}$length$touch');
     }
-    return '${t(PianoCopy.bar, {'v0': b + 1})}. '
+    return '${pianoBarName(context, b, notation: notation)}. '
         '${chord.isEmpty ? '' : '$chord. '}${parts.join(', ')}.';
   }
+}
+
+/// `Bar 1`, or `Pickup` for the bar before it. [index] counts from 0.
+String pianoBarName(
+  BuildContext context,
+  int index, {
+  PianoNotation? notation,
+}) {
+  final pickup = notation?.hasPickup ?? false;
+  return pickup && index == 0
+      ? uiText(context, PianoCopy.pickup)
+      : uiText(
+          context,
+          PianoCopy.bar,
+          values: {'v0': pickup ? index : index + 1},
+        );
 }
 
 /// One hand's staff of one row. Lines, clef and signatures are those of the

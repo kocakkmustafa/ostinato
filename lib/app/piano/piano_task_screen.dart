@@ -181,7 +181,7 @@ class _PianoTaskScreenState extends State<PianoTaskScreen>
   _Choice? _ran;
   late int _bpm =
       widget.reading?.bpm ??
-      (widget.test == null ? _task.tempo?.open : _task.tempo?.target) ??
+      (_oneRun ? _task.tempo?.target : _task.tempo?.open) ??
       60;
   late bool _click = _oneRun;
 
@@ -233,6 +233,11 @@ class _PianoTaskScreenState extends State<PianoTaskScreen>
     _endTry();
   }
 
+  bool get _micHeardNothing =>
+      _mic?.phase == PracticePhase.finished &&
+      _mic!.summary != null &&
+      _mic!.summary!.correct + _mic!.summary!.different == 0;
+
   void _endTry() {
     final ran = _ran;
     if (!_oneRun || ran == null || _tried != null) return;
@@ -251,7 +256,10 @@ class _PianoTaskScreenState extends State<PianoTaskScreen>
       switch (_mic?.phase) {
         case PracticePhase.finished:
           final summary = _mic!.summary;
-          passed = summary != null && microphonePasses(summary, _task.lesson);
+          // A line nobody was heard on was not read.
+          passed = widget.reading != null && _micHeardNothing
+              ? null
+              : summary != null && microphonePasses(summary, _task.lesson);
         // Without access nothing was tried.
         case PracticePhase.failed when _mic!.failure == 'permission':
           return;
@@ -991,6 +999,12 @@ class _PianoTaskScreenState extends State<PianoTaskScreen>
                 style: _small,
               ),
               _soundOrigin(),
+              if (widget.reading != null && _tried != null)
+                if (_tried!.passed == null)
+                  _p(
+                    _t(PianoCopy.readingNotCounted),
+                    key: const Key('piano-failure'),
+                  ),
               if (widget.test == null)
                 _p(_t(PianoCopy.notSaved), style: _small),
             ],
@@ -1147,7 +1161,10 @@ class _PianoTaskScreenState extends State<PianoTaskScreen>
     final staff = [
       if (hidden)
         _p(
-          _t(PianoCopy.chordHint),
+          _t(PianoCopy.chordHint, {
+            'v0': musicPitch(context, 'G2'),
+            'v1': musicPitch(context, 'F3'),
+          }),
           key: const Key('piano-chord-hint'),
           style: _small,
         ),
@@ -1169,7 +1186,7 @@ class _PianoTaskScreenState extends State<PianoTaskScreen>
         style: _small,
       ),
       for (var bar = 0; bar < barCountOf(line); bar++) ...[
-        _title(_t(PianoCopy.bar, {'v0': bar + 1})),
+        _title(pianoBarName(context, bar, notation: notation)),
         for (final left in [false, true])
           if (hands.contains(left)) ...[
             if (!_anyHand)

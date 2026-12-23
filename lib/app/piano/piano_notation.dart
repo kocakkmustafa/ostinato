@@ -49,6 +49,9 @@ final class PianoNotation {
   /// else empty.
   final List<String> chords;
 
+  /// The bar before bar 1. It is not counted, so the bar after it is bar 1.
+  bool get hasPickup => chords.isNotEmpty && chords.first.isEmpty;
+
   String chordOf(int bar) => chords.isEmpty ? '' : chords[bar];
 
   bool plays({required bool left}) =>

@@ -2436,7 +2436,7 @@
 "cb4374429b6afcd2":"Próxima linha",
 "d4f6de68c8469e32":"Pegar uma linha nova",
 "9001755bcef04643":"Esta tentativa não conta. Para a próxima, você recebe uma linha nova.",
-"8550a1c9c62e6edd":"A mão esquerda toca uma nota no tempo 1 de cada compasso: a letra da cifra ou a letra depois da barra. Você vê as notas dela depois da tentativa.",
+"566bcb1d37bbcd2b":"A mão esquerda toca uma nota no tempo 1 de cada compasso que tem cifra: a letra da cifra ou a letra depois da barra. Toque-a entre {v0} e {v1}. Você vê as notas dela depois da tentativa.",
 "2295b66ab99a4e3d":"Ler linhas novas",
 "474dc8e572c9af87":"{v0} marcadas por você",
 "98f6e37b1dd20757":"Nas aulas com microfone, você toca com um clique e uma tablatura que rola; o app escuta cada nota e marca como certa, outra nota ou não ouvida. O violão e a percepção musical estão abertos.",
@@ -2568,6 +2568,10 @@
 "325ec708978882cf":"Toque o riff de oito compassos com o acompanhamento, tudo com palhetada para baixo. Comece a ♩=70 e suba até ♩=80. Fones de ouvido ajudam o microfone a ouvir só o seu violão.",
 "6c8a6227cde06f15":"Toque os 8 compassos com o acompanhamento, quatro batidas para baixo por compasso, trocando no tempo 1. Comece a ♩=60. Fones de ouvido ajudam o microfone a ouvir só o seu violão.",
 "7c6b381eab980b04":"Toque os 8 compassos com o acompanhamento, quatro batidas para baixo por compasso, trocando no tempo 1. Comece a ♩=60. Solte a mão entre as tentativas. Fones de ouvido ajudam o microfone a ouvir só o seu violão.",
-"a0aebcbbd56f1bef":"Toque os 12 compassos com o acompanhamento: o padrão de boogie em A, D ou E conforme a cifra mostra, com a troca rápida para D no compasso 2, em colcheias com swing. Comece a ♩=70 e suba até ♩=80. Fones de ouvido ajudam o microfone a ouvir só o seu violão."
+"a0aebcbbd56f1bef":"Toque os 12 compassos com o acompanhamento: o padrão de boogie em A, D ou E conforme a cifra mostra, com a troca rápida para D no compasso 2, em colcheias com swing. Comece a ♩=70 e suba até ♩=80. Fones de ouvido ajudam o microfone a ouvir só o seu violão.",
+"323aab25fe9cefca":"Anacruse",
+"6c223f06ad07e5c2":"tempos: {v0}",
+"550b4b4132fb9265":"staccato",
+"01ef5c376f7c7c24":"acento"
 }
 }

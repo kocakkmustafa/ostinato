@@ -2432,12 +2432,12 @@
 "7c2ba6005d909b34":"Das Tonhöhen-Messgerät lesen",
 "12e95a92292a15b1":"Lerne mit deiner Karte auswendig. Sage die Reihenfolge der Phrasen laut: welche sich wiederholen, wo der neue Teil beginnt, wie er endet. Singe dann eine Phrase nach der anderen mit verborgenem Bildschirm.",
 "2928b96abd6440ea":"Singe nach dem Einzähler 1-3-5-3-1 auf einem leichten 'ha' oder 'hoo', eine kurze Note auf jedem Klick, zwischen den Noten still. Pausiere den Rest des Taktes und mache es dreimal. Beginne gern bei ♩=50; die Lektion zählt bei ♩=70. Singe in deiner eigenen Oktave.",
-"3168901abad62f31":"Zeile {v0} von {v1}",
-"cb4374429b6afcd2":"Nächste Zeile",
-"d4f6de68c8469e32":"Neue Zeile holen",
-"9001755bcef04643":"Dieser Versuch zählt nicht. Für den nächsten bekommst du eine neue Zeile.",
-"8550a1c9c62e6edd":"Die linke Hand spielt auf Schlag 1 jedes Takts einen Ton: den Buchstaben des Akkordsymbols oder den Buchstaben nach dem Schrägstrich. Ihre Noten siehst du nach dem Versuch.",
-"2295b66ab99a4e3d":"Neue Zeilen lesen",
+"3168901abad62f31":"Linie {v0} von {v1}",
+"cb4374429b6afcd2":"Nächste Linie",
+"d4f6de68c8469e32":"Neue Linie holen",
+"9001755bcef04643":"Dieser Versuch zählt nicht. Für den nächsten bekommst du eine neue Linie.",
+"566bcb1d37bbcd2b":"Die linke Hand spielt auf Schlag 1 jedes Takts mit Akkordsymbol einen Ton: den Buchstaben des Symbols oder den Buchstaben nach dem Schrägstrich. Spiele ihn im Bereich von {v0} bis {v1}. Ihre Noten siehst du nach dem Versuch.",
+"2295b66ab99a4e3d":"Neue Linien lesen",
 "474dc8e572c9af87":"{v0} von dir selbst markiert",
 "98f6e37b1dd20757":"In Lektionen mit Mikrofon spielst du mit Klick und mitlaufender Tabulatur; die App hört jeden Ton und markiert ihn als richtig, anderer Ton oder nicht gehört. Gitarre und Gehörbildung sind verfügbar.",
 "40f9803d1bd052ba":"Um eine gemessene Lektion zu bestehen, müssen genug ihrer Töne oder Schläge richtig sein. Stufe 1 verlangt den kleinsten Anteil, Stufe 4 den größten. Stufe 1 jedes Kurses ist kostenlos; spätere Stufen erfordern ein Ostinato- oder Motion+-Abo.",
@@ -2568,6 +2568,10 @@
 "6c8a6227cde06f15":"Spiele die 8 Takte mit der Begleitung, vier Abschläge pro Takt, Wechsel auf Schlag 1. Beginne bei ♩=60. Kopfhörer helfen dem Mikrofon, nur deine Gitarre zu hören.",
 "78012ffb8fb525ac":"Spiele die vier Takte in Vierteln mit dem Klick: ein Pinch auf Schlag 1 und 3 (Grundton und Saite 1, dann Quinte und Saite 1) und i auf Schlag 2 und 4. Zwei Takte C, dann zwei Takte G. Beginne bei ♩=50 und steigere dich auf ♩=60. Ein Schrägstrich in der Zeile steht für zwei gleichzeitig gezupfte Töne.",
 "7c6b381eab980b04":"Spiele die 8 Takte mit der Begleitung, vier Abschläge pro Takt, Wechsel auf Schlag 1. Beginne bei ♩=60. Löse die Hand zwischen den Versuchen. Kopfhörer helfen dem Mikrofon, nur deine Gitarre zu hören.",
-"a0aebcbbd56f1bef":"Spiele die 12 Takte mit der Begleitung: das Boogie-Muster auf A, D oder E, wie das Schema es zeigt, mit dem Quick Change zu D in Takt 2, in geswingten Achteln. Beginne bei ♩=70 und steigere dich auf ♩=80. Kopfhörer helfen dem Mikrofon, nur deine Gitarre zu hören."
+"a0aebcbbd56f1bef":"Spiele die 12 Takte mit der Begleitung: das Boogie-Muster auf A, D oder E, wie das Schema es zeigt, mit dem Quick Change zu D in Takt 2, in geswingten Achteln. Beginne bei ♩=70 und steigere dich auf ♩=80. Kopfhörer helfen dem Mikrofon, nur deine Gitarre zu hören.",
+"323aab25fe9cefca":"Auftakt",
+"6c223f06ad07e5c2":"Schläge: {v0}",
+"550b4b4132fb9265":"Staccato",
+"01ef5c376f7c7c24":"Akzent"
 }
 }

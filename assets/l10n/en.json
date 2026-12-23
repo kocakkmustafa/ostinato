@@ -9233,7 +9233,7 @@
 "24c85fce075380fb":"Play only C4 to G4 and back with 1-2-3-1-2 at ♩=40 until the crossing is smooth, then add the rest of the octave.",
 "2520c70c5bddb663":"Pedal down, pedal up",
 "25288128f38326f3":"F4 to F5 and back, an empty bar, then F3 to F4 and back, quarter notes with a click, at ♩=60 and at ♩=40, piano synthesis; finger numbers on screen.",
-"257c5855f47be7ad":"The line can be in C, G or F position, in 4/4 or 3/4. It can pass between the hands, use ledger notes around middle C, and carry staccato, legato and accents.",
+"ce75c0c07329fb27":"The line can be in C, G or F position, in 4/4 or 3/4. It can pass between the hands, use ledger notes around middle C, and carry staccato, legato and accents. Staccato and accents are written for you to read; the app does not judge how short or loud your notes are.",
 "25839b974c65970c":"The chords are C | G | Am | F | C | F | G | C. The root is the letter: C, G, A, F.",
 "2596921201139b5c":"Answer 5 on-screen questions: which pedal sustains, what it does to the strings, and what \"Ped.\", \"*\" and the notch in a pedal line mean.",
 "259ab368342da970":"The original four bars with their touch marks, at ♩=70 and at ♩=50, piano synthesis.",
@@ -9485,7 +9485,7 @@
 "4376b0d7b22b78dd":"Join the hands two bars at a time at ♩=56. Then play the whole minuet hands together at ♩=80, without the repeats.",
 "43889ff01f48647d":"Left hand A2 to A4: 5-4-3-2-1-3-2-1-4-3-2-1-3-2-1. Finger 2 plays G♯3 and G♯4, and the thumb joins on A3.",
 "43a1451a79d53e8d":"A sharp ♯ raises a note by one semitone: F♯ is the black key right of F. A flat ♭ lowers it: B♭ is the black key left of B.",
-"43b06e1b922a365e":"The left hand plays the bass: the root, or the letter after the slash. It comes on beat 1 or under a held melody note, never together with a new melody note.",
+"c16d21964ca5f526":"The left hand plays the bass: the root, or the letter after the slash. It comes on beat 1, before the melody note of that bar, never together with it.",
 "43b799627f93aa52":"Play the right hand alone once, then the left hand. Then play the piece with both hands at a calm, steady tempo, without the repeat of bars 1–4.",
 "4403c8de1b1b14d4":"A fourth skips two positions; a fifth skips three.",
 "443b5fc48c817564":"The thumb reached F4 late. Move it under while finger 3 is still on E4. Loop bars 1–2 at ♩=50.",
@@ -10749,7 +10749,7 @@
 "e3e8406a8a1fdeac":"The original four-bar bass line, with a click, at ♩=70 and at ♩=50, piano synthesis.",
 "e46e61c58756ddbd":"The right-hand fingering changes: 1-2-3-4-1-2-3-4. Finger 4 plays B♭4, then the thumb passes under to C5.",
 "e48972abe675f95f":"The left hand plays first, on beat 1. The right hand starts on beat 2, so only one new note starts at a time.",
-"e494e92e454b8500":"The lead sheet is in C, G or F, in 4/4 or 3/4. It can use major and minor triads, slash chords, C7, G7 and Dm7, and a pickup before bar 1.",
+"d66f692213ee2ee2":"The lead sheet is in C, G or F, in 4/4 or 3/4. It can use major and minor triads, slash chords, C7, G7 and Dm7, and a pickup before bar 1. The pickup is an extra bar that stays silent until its last beat; it is not one of the sixteen.",
 "e4a9b1ed0ca9f797":"Play only the first five notes out and back, C4 to G4 and C4 to F3, fingers 1 to 5 in both hands.",
 "e4ea9598882991c0":"Play each hand alone once with the click. Then join the hands in four-bar sections, and play the study from start to finish, bars 1–24, at ♩=72. Both hands play every note; on beats where they start together, only the right-hand note is measured.",
 "e53c3c672120ac68":"C: C3 G3 C4 G3. F: F2 C3 F3 C3. G: G2 D3 G3 D3. Fingers 5-2-1-2 in every chord.",
@@ -11790,7 +11790,7 @@
 "cb4374429b6afcd2":"Next line",
 "d4f6de68c8469e32":"Get a new line",
 "9001755bcef04643":"This try doesn't count. You get a new line for the next one.",
-"8550a1c9c62e6edd":"The left hand plays one note on beat 1 of each bar: the letter of the chord symbol, or the letter after the slash. You see its notes after the try.",
+"566bcb1d37bbcd2b":"The left hand plays one note on beat 1 of each bar that has a chord symbol: the letter of the symbol, or the letter after the slash. Play it from {v0} up to {v1}. You see its notes after the try.",
 "2295b66ab99a4e3d":"Read new lines",
 "5b0ccc6ba8b68bb0":"Each part passes on its own. Keyboard: at least 7 of 8 keys right. Right hand and left hand: at least 80% of the notes right at the target tempo. With a connected keyboard whose delay was measured, at least 75% of the notes must also be in time. Rhythm reading: at least 75% of all claps in time with the click at ♩=70. Notes that are not heard clearly count as missed, and extra keys count as mistakes.",
 "055a1f30df87d5f3":"Each part passes on its own at its target tempo: at least 85% of the notes right. With a connected keyboard whose delay was measured, at least 80% of the notes must also be in time. Notes that are not heard clearly count as missed, and extra keys count as mistakes.",
@@ -12179,6 +12179,10 @@
 "78a1ebb679dc170c":"Play sound",
 "1817e5b42317b232":"The microphone is not allowed, so nothing is measured. The metronome and the reference work; the tuner needs the microphone. You can allow it in Settings.",
 "2c55a889a8d85237":"The checkpoint passes at the target tempo, ♩=80. Slower runs are practice.",
-"4c863e59261916b0":"Each day you practise counts as one session. When the app listens to you play, a run counts if it lasts at least one minute. A finished set of questions, a lesson you mark done and “I played outside the app” count too. A freeze covers a short week automatically; every 5 goal weeks add one. This stays on this device."
+"4c863e59261916b0":"Each day you practise counts as one session. When the app listens to you play, a run counts if it lasts at least one minute. A finished set of questions, a lesson you mark done and “I played outside the app” count too. A freeze covers a short week automatically; every 5 goal weeks add one. This stays on this device.",
+"323aab25fe9cefca":"Pickup",
+"6c223f06ad07e5c2":"beats: {v0}",
+"550b4b4132fb9265":"staccato",
+"01ef5c376f7c7c24":"accent"
 }
 }
