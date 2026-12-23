@@ -504,6 +504,9 @@ fn params(drill: &Drill, faults: &mut Faults) {
             format!("{kind}: choices and situations go together"),
         );
     }
+    if get("aided").is_some() && get("reference").is_none() {
+        faults.add(Rule::DrillField, format!("{kind}: aided needs reference"));
+    }
     let cents = |name: &str| get(name).and_then(Json::as_int);
     if cents("minCents")
         .zip(cents("maxCents"))

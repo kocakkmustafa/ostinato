@@ -59,7 +59,7 @@ pub fn open_string_by_ear(
         let answer = pool
             .get(rng.below(pool.len()))
             .map_or_else(String::new, |s| (*s).clone());
-        let before = reference.filter(|_| aided.map_or(true, |n| out.len() < n));
+        let before = reference.filter(|_| aided.is_none_or(|n| out.len() < n));
         out.push(Question {
             kind: match before {
                 Some(_) => "open_string_after",
