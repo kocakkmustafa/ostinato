@@ -45,8 +45,21 @@ final class AccountCrashReportConsent implements CrashReportChoice {
 
   int _change = 0;
 
-  /// Grows when somebody signs in, signs out or changes the account.
-  int get change => _change;
+  /// Names the time one yes can last: grows when somebody signs in, signs out,
+  /// changes the account or switches the choice off, also when it is switched
+  /// on again right after.
+  int get term => _term;
+  int _term = 0;
+
+  /// Completes when the current [term] is over.
+  Future<void> get ended => _ended.future;
+  Completer<void> _ended = Completer<void>();
+
+  void _endTerm() {
+    _term++;
+    _ended.complete();
+    _ended = Completer<void>();
+  }
 
   /// Who is signed in, as the folder names it; null: nobody.
   String? get owner => _owner;
@@ -89,6 +102,7 @@ final class AccountCrashReportConsent implements CrashReportChoice {
     _known = true;
     _owner = id;
     _change++;
+    _endTerm();
     _cleaning = _takeBack(keep: keep, left: left);
   }
 
@@ -126,29 +140,31 @@ final class AccountCrashReportConsent implements CrashReportChoice {
   FileCrashReportConsent _file(Directory account) =>
       FileCrashReportConsent(directory: account, name: fileName);
 
-  /// The day kept beside the yes; null without a yes.
-  Future<String?> day() async {
-    final change = _change;
+  static const _nothing = (day: null, firstCounted: false);
+
+  /// What is kept beside the yes; nothing without a yes.
+  Future<({String? day, bool firstCounted})> notes() async {
+    final term = _term;
     final owner = _owner;
-    if (owner == null || !await granted()) return null;
-    final day = await _in(
+    if (owner == null || !await granted()) return _nothing;
+    final notes = await _in(
       await _root(),
       owner,
-      (account) => _file(account).day(),
+      (account) => _file(account).notes(),
     );
-    return _fileCounts && change == _change ? day : null;
+    return _fileCounts && term == _term ? notes : _nothing;
   }
 
-  /// Keeps [day] beside the yes, or removes it. Without a yes nothing is
-  /// written: a yes taken back meanwhile stays taken back.
-  Future<void> writeDay(String? day) async {
-    final change = _change;
+  /// Notes beside the yes of [term] that the first lesson is not counted
+  /// again, and keeps [day] or removes it. When that yes is over nothing is
+  /// written, not even beside a newer one.
+  Future<void> writeDay(String? day, {required int term}) async {
     final owner = _owner;
-    if (owner == null) return;
+    if (owner == null || term != _term) return;
     await _in(await _root(), owner, writing: true, (account) async {
       final file = _file(account);
-      if (change != _change || !_fileCounts || !await file.granted()) return;
-      await file.write(true, day: day);
+      if (term != _term || !_fileCounts || !await file.granted()) return;
+      await file.write(true, day: day, firstCounted: true);
     });
   }
 
@@ -196,7 +212,10 @@ final class AccountCrashReportConsent implements CrashReportChoice {
     final owner = _owner;
     if (owner == null) throw StateError('Nobody is signed in');
     // Off counts from the tap on, whatever happens to the file.
-    if (!granted) _fileCounts = false;
+    if (!granted) {
+      _fileCounts = false;
+      _endTerm();
+    }
     if (granted && !await mayGrant()) {
       throw StateError('Only a signed-in adult can switch this on');
     }

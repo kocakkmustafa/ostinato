@@ -15,9 +15,9 @@ abstract interface class CrashReportChoice implements CrashReportConsent {
 
 /// The file `ostinato.crash_report.v1.json` in one folder, holding only
 /// `schemaVersion` and `granted`; the yes to the usage events (O2-131) is a
-/// file of its own ([name]) and may hold one day more ([day]). A missing, unreadable or malformed file
-/// answers no and is never rewritten by a read. Whose folder it is and who may
-/// say yes is decided by `AccountCrashReportConsent`.
+/// file of its own ([name]) and may hold more ([notes]). A missing, unreadable
+/// or malformed file answers no and is never rewritten by a read. Whose folder
+/// it is and who may say yes is decided by `AccountCrashReportConsent`.
 final class FileCrashReportConsent implements CrashReportConsent {
   const FileCrashReportConsent({required this.directory, this.name = fileName});
   final Directory directory;
@@ -30,10 +30,15 @@ final class FileCrashReportConsent implements CrashReportConsent {
   @override
   Future<bool> granted() async => await _yes() != null;
 
-  /// The day beside the yes, `YYYY-MM-DD`; null without a yes.
-  Future<String?> day() async {
-    final day = (await _yes())?['day'];
-    return day is String ? day : null;
+  /// Beside the yes: the day of the first lesson, `YYYY-MM-DD`, and whether a
+  /// first lesson must not be counted again.
+  Future<({String? day, bool firstCounted})> notes() async {
+    final yes = await _yes();
+    final day = yes?['day'];
+    return (
+      day: day is String ? day : null,
+      firstCounted: yes?['firstCounted'] == true,
+    );
   }
 
   Future<Map<String, dynamic>?> _yes() async {
@@ -51,19 +56,32 @@ final class FileCrashReportConsent implements CrashReportConsent {
     }
   }
 
-  Future<void> write(bool granted, {String? day}) async {
+  Future<void> write(
+    bool granted, {
+    String? day,
+    bool firstCounted = false,
+  }) async {
     final file = _file;
     await file.parent.create(recursive: true);
     final pending = File('${file.path}.tmp');
-    await _put(pending, granted, day);
+    await _put(pending, granted, day, firstCounted);
     await pending.rename(file.path);
   }
 
-  static Future<void> _put(File file, bool granted, [String? day]) =>
-      file.writeAsString(
-        jsonEncode({'schemaVersion': 1, 'granted': granted, 'day': ?day}),
-        flush: true,
-      );
+  static Future<void> _put(
+    File file,
+    bool granted, [
+    String? day,
+    bool firstCounted = false,
+  ]) => file.writeAsString(
+    jsonEncode({
+      'schemaVersion': 1,
+      'granted': granted,
+      'day': ?day,
+      if (firstCounted) 'firstCounted': true,
+    }),
+    flush: true,
+  );
 
   /// Removes the choice (and a leftover temp file). A file that cannot be
   /// deleted is overwritten with a no. Never throws.

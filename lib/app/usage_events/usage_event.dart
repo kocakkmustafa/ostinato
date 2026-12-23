@@ -22,8 +22,8 @@ enum UsageEvent {
 /// Sends one of four events, once, when the signed-in adult has said yes
 /// (O2-131). What leaves the device is in [_send] and nothing else. Nothing is
 /// queued or repeated: an event without a yes, or one that cannot be sent, is
-/// gone. On the device stays, beside the yes and only as long as it lasts, the
-/// day of the first lesson.
+/// gone. On the device stay, beside the yes and only as long as it lasts, the
+/// day of the first lesson and the note that it is not counted again.
 final class UsageEventReporter {
   UsageEventReporter({
     required this.consent,
@@ -56,44 +56,52 @@ final class UsageEventReporter {
   final DateTime Function() now;
 
   /// Each event at most once per account and start of the app.
-  final Set<(int, UsageEvent)> _tried = {};
+  final Set<(String, UsageEvent)> _tried = {};
   Future<void> _last = Future<void>.value();
 
   /// One after the other. Never throws.
   Future<void> note(UsageMoment moment) {
-    final change = consent.change;
+    final term = consent.term;
     final day = _dayOf(now());
     return _last = _last.then((_) async {
       try {
-        await _handle(moment, change, day);
+        await _handle(moment, term, day);
       } on Object {
         // Counting must never raise an error of its own.
       }
     });
   }
 
-  Future<void> _handle(UsageMoment moment, int change, DateTime day) async {
-    if (!await _yes(change)) return;
+  Future<void> _handle(UsageMoment moment, int term, DateTime day) async {
+    if (!await _yes(term)) return;
     switch (moment) {
       case UsageMoment.subscriptionStarted:
-        await _send(UsageEvent.subscriptionStarted, change);
+        await _send(UsageEvent.subscriptionStarted, term);
       case UsageMoment.restored:
-        await _send(UsageEvent.restore, change);
+        await _send(UsageEvent.restore, term);
       case UsageMoment.lessonDone:
         final owner = consent.owner;
-        if (owner == null || await finishedLessons(owner) != 1) return;
-        if (await _send(UsageEvent.firstLessonDone, change)) {
-          await consent.writeDay(day.toIso8601String().substring(0, 10));
+        if (owner == null || (await consent.notes()).firstCounted) return;
+        if (await finishedLessons(owner) != 1) return;
+        if (await _send(UsageEvent.firstLessonDone, term)) {
+          await consent.writeDay(
+            day.toIso8601String().substring(0, 10),
+            term: term,
+          );
         }
+      case UsageMoment.progressDeleted:
+        // The day was part of it, and what comes next is not a first lesson.
+        await consent.writeDay(null, term: term);
       case UsageMoment.appOpened:
-        final stored = await consent.day();
+        final stored = (await consent.notes()).day;
         if (stored == null) return;
         final first = DateTime.tryParse('${stored}T00:00:00Z');
-        final since = first == null ? -1 : day.difference(first).inDays;
-        if (since >= 0 && since < 7) return;
-        if (since == 7 && !await _send(UsageEvent.day7Return, change)) return;
+        final since = first == null ? null : day.difference(first).inDays;
+        // One day back: somebody who flew west after midnight.
+        if (since != null && since >= -1 && since < 7) return;
+        if (since == 7 && !await _send(UsageEvent.day7Return, term)) return;
         // Sent, or the seventh day has passed: the day is needed no more.
-        await consent.writeDay(null);
+        await consent.writeDay(null, term: term);
     }
   }
 
@@ -101,18 +109,17 @@ final class UsageEventReporter {
   static DateTime _dayOf(DateTime at) =>
       DateTime.utc(at.year, at.month, at.day);
 
-  /// The yes of the account that was here when it happened.
-  Future<bool> _yes(int change) async =>
-      change == consent.change &&
-      await consent.granted() &&
-      change == consent.change;
+  /// The very yes that was there when it happened.
+  Future<bool> _yes(int term) async =>
+      term == consent.term && await consent.granted() && term == consent.term;
 
-  Future<bool> _send(UsageEvent event, int change) async {
-    if (!_tried.add((change, event))) return false;
+  Future<bool> _send(UsageEvent event, int term) async {
+    final owner = consent.owner;
+    if (owner == null || !_tried.add((owner, event))) return false;
     // Asked again for every event: an age that is unknown or was corrected
     // sends nothing, whatever was allowed when the yes was given.
     if (!await consent.mayGrant()) return false;
-    if (!await _yes(change)) return false;
+    if (!await _yes(term) || term != consent.term) return false;
     await sender.send(
       endpoint,
       {

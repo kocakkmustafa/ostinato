@@ -698,7 +698,7 @@ class _OstinatoMembershipPageState extends State<OstinatoMembershipPage> {
     });
     final answers = _answers;
     try {
-      await _hub.restore().timeout(_restoreLimit);
+      await _hub.restore(member: _active).timeout(_restoreLimit);
       if (!mounted || !_sameUser) return;
       setState(() {
         _busy = false;

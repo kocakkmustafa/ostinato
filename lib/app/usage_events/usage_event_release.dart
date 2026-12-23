@@ -16,19 +16,24 @@ import 'usage_event.dart';
 import 'usage_moment.dart';
 
 /// Lessons this account has finished on this device: passed by measurement, or
-/// with a check of their own. A lesson that has both counts twice; it was
-/// finished before then.
+/// with a check of their own. A file of a newer app cannot be counted: throws.
+/// Somebody who starts again on another phone looks new until syncing has
+/// brought the progress.
 Future<int> finishedLessonsOf(String userId, {Directory? directory}) async {
   final root = directory == null ? null : () async => directory;
   final records = await V1PracticeProgressStore(
     accountUserId: userId,
     directoryProvider: root,
-  ).load();
+  ).loadForExport();
   final checks = await V1LessonCheckStore(
     accountUserId: userId,
     directoryProvider: root,
-  ).load();
-  return records.values.where((r) => r.passed).length + checks.length;
+  ).loadForExport();
+  return {
+    for (final r in records.values)
+      if (r.passed) r.lessonId,
+    ...checks.keys,
+  }.length;
 }
 
 /// Starts the usage events (O2-131) and gives back the choice for the settings
@@ -44,8 +49,7 @@ AccountCrashReportConsent? startUsageEvents({
   required ValueListenable<MotionIdentityPhase> phase,
   required String? Function() sessionUserId,
   required Future<MotionAgeStatus> Function() ageStatus,
-  @visibleForTesting
-  CrashReportSender sender = const FunctionCrashReportSender(),
+  @visibleForTesting CrashReportSender? sender,
   @visibleForTesting Directory? directory,
   @visibleForTesting DateTime Function() today = ageToday,
   @visibleForTesting DateTime Function() now = DateTime.now,
@@ -66,7 +70,8 @@ AccountCrashReportConsent? startUsageEvents({
   final reporter = UsageEventReporter(
     consent: consent,
     finishedLessons: (id) => finishedLessonsOf(id, directory: directory),
-    sender: sender,
+    // Switching off or signing out also stops a message on its way.
+    sender: sender ?? FunctionCrashReportSender(stop: () => consent.ended),
     endpoint: endpoint,
     apiKey: publishableKey,
     appVersion: ostinatoAppVersion,

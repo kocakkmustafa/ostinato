@@ -48,13 +48,20 @@ Uri? observationEndpoint(String url, String publishableKey) {
   return safe ? server.resolve('/functions/v1/motion-observe') : null;
 }
 
-/// Sends one report once: no repeat, no queue, cut off after [timeout]. It has
+/// Sends one report once: no repeat, no queue, cut off after [timeout], or
+/// when [stop] completes; what has left by then cannot be called back. It has
 /// its own client on purpose. The account's client would add the session of
 /// the signed-in person; this one knows only the headers it is given.
 final class FunctionCrashReportSender implements CrashReportSender {
-  const FunctionCrashReportSender({this.timeout = const Duration(seconds: 10)});
+  const FunctionCrashReportSender({
+    this.timeout = const Duration(seconds: 10),
+    this.stop,
+  });
 
   final Duration timeout;
+
+  /// Asked once for each report.
+  final Future<void> Function()? stop;
 
   @override
   Future<void> send(
@@ -63,6 +70,8 @@ final class FunctionCrashReportSender implements CrashReportSender {
     String body,
   ) async {
     final cut = Completer<void>();
+    void close([void _]) => cut.isCompleted ? null : cut.complete();
+    unawaited(stop?.call().then(close));
     final address = '$endpoint';
     final slash = address.lastIndexOf('/');
     final client = FunctionsClient(address.substring(0, slash), headers);
@@ -76,7 +85,7 @@ final class FunctionCrashReportSender implements CrashReportSender {
           .timeout(
             timeout,
             onTimeout: () {
-              cut.complete();
+              close();
               throw TimeoutException('crash report');
             },
           );

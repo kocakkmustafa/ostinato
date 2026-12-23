@@ -36,6 +36,7 @@ import '../sync/account_progress.dart';
 import '../sync/progress_sync_copy.dart';
 import '../ui_copy.dart';
 import '../usage_events/usage_event_copy.dart';
+import '../usage_events/usage_moment.dart';
 import '../voice/voice_store.dart';
 import 'progress_export_card.dart';
 import 'progress_sync_card.dart';
@@ -620,6 +621,7 @@ class ProgressResetSettingCard extends StatelessWidget {
       accountUserId: accountUserId,
       directoryProvider: directoryProvider,
     ).reset();
+    if (accountUserId != null) noteUsage(UsageMoment.progressDeleted);
   }
 
   Future<void> _ask(BuildContext context) async {

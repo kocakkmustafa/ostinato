@@ -178,6 +178,9 @@ class MembershipPurchaseHub {
   /// purchase answers it; no end while the store call is running.
   ({String userId, DateTime? until})? _restoreAsked;
 
+  /// Whether that account was a member already: then nothing comes back.
+  bool _restoreByMember = false;
+
   /// The account whose purchase waits for "Restore purchases". The refusal
   /// often arrives at launch, before any page listens (O2-052).
   String? _restoreRequiredFor;
@@ -185,25 +188,46 @@ class MembershipPurchaseHub {
   StreamSubscription<StorePurchaseUpdate>? _subscription;
   bool _disposed = false;
 
-  /// The account that chose a plan in this run of the app and has no answer
+  /// The account that chose a plan in this run of the app and has no last word
   /// yet. A renewal comes from the store like a purchase; only this tells a
-  /// subscription that starts from one that goes on (O2-131).
+  /// subscription that starts from one that goes on (O2-131). A purchase that
+  /// is approved after the app was started again is therefore not counted.
   String? _choseFor;
 
   /// The person chose [offer]: the store takes over.
-  Future<void> startPurchase(StoreProductRef offer) {
+  Future<void> startPurchase(StoreProductRef offer) async {
     _choseFor = account.currentUser?.id;
-    return store.startPurchase(offer);
+    try {
+      await store.startPurchase(offer);
+    } on Object {
+      _choseFor = null;
+      rethrow;
+    }
   }
 
-  void _noteOpened(StorePurchaseUpdate update, String? userId, bool asked) {
+  /// [waited]: the purchase waited for approval. Google Play then hands it
+  /// over as restored when the hub asks for it ([catchUp]).
+  void _noteOpened(
+    StorePurchaseUpdate update,
+    String? userId, {
+    required bool asked,
+    required bool waited,
+  }) {
     if (userId == null || account.currentUser?.id != userId) return;
-    if (asked) {
-      noteUsage(UsageMoment.restored);
-    } else if (update.kind == StorePurchaseKind.purchased &&
-        _choseFor == userId) {
+    if (_choseFor == userId &&
+        (waited || update.kind == StorePurchaseKind.purchased)) {
       _choseFor = null;
       noteUsage(UsageMoment.subscriptionStarted);
+    } else if (asked && !_restoreByMember) {
+      noteUsage(UsageMoment.restored);
+    }
+  }
+
+  /// The last word on a purchase that opened nothing: a later renewal is not
+  /// the answer to the choice.
+  void _choiceAnswered(StorePurchaseUpdate update, String? userId) {
+    if (update.kind == StorePurchaseKind.purchased && _choseFor == userId) {
+      _choseFor = null;
     }
   }
 
@@ -389,9 +413,11 @@ class MembershipPurchaseHub {
 
   /// The "Restore purchases" button, and nothing else, calls this (O2-052).
   /// Only purchases the store restores for this account in answer to it are
-  /// sent as asked for by the person.
-  Future<void> restore() async {
+  /// sent as asked for by the person. [member]: the page shows an open
+  /// membership.
+  Future<void> restore({bool member = false}) async {
     final userId = account.currentUser?.id;
+    _restoreByMember = member;
     _restoreAsked = userId == null ? null : (userId: userId, until: null);
     final asked = _restoreAsked;
     try {
@@ -480,6 +506,7 @@ class MembershipPurchaseHub {
     // the page must not start a second payment.
     (_kept[owner] ??= {})[key] = update;
     final asked = _answersRestore(update);
+    final waited = _pendingFor.contains(owner);
     bool unasked() =>
         asksStoreForUnfinished &&
         update.kind == StorePurchaseKind.restored &&
@@ -513,6 +540,7 @@ class MembershipPurchaseHub {
       // failure, never access; nothing is cached. The cache is still dropped
       // so a remembered answer cannot outlive the check.
       account.invalidateMembershipCache();
+      _choiceAnswered(update, userId);
       final heard = _elsewhere[key]?.heard ?? <String>{};
       _settled(owner, update);
       _elsewhere[key] = (update: update, heard: heard..add(owner));
@@ -523,6 +551,7 @@ class MembershipPurchaseHub {
     } on MotionPurchaseRestoreRequired {
       account.invalidateMembershipCache();
       _settled(owner, update);
+      _choiceAnswered(update, userId);
       _restoreRequiredFor = userId;
       say(
         MembershipPurchaseOutcome(
@@ -551,6 +580,7 @@ class MembershipPurchaseHub {
       if (!finish.asked) {
         if (_isRefusal(error)) {
           _forget(owner, key);
+          _choiceAnswered(update, userId);
         } else {
           _waitForAge[owner]?.remove(key);
         }
@@ -573,15 +603,18 @@ class MembershipPurchaseHub {
         _pendingFor.remove(owner);
       }
     }
-    if (result != null) _noteOpened(update, userId, asked);
     // No right on this phone although the server gave its last word: over, or
     // the phone's clock runs behind the server's, or the store hung.
     final ended = result == null && finish.asked;
-    if (!_disposed &&
-        (result != null ||
-            (ended && answer.status?.state == PurchaseState.entitled))) {
-      onOpened?.call();
+    final opened =
+        result != null ||
+        (ended && answer.status?.state == PurchaseState.entitled);
+    if (opened) {
+      _noteOpened(update, userId, asked: asked, waited: waited);
+    } else {
+      _choiceAnswered(update, userId);
     }
+    if (!_disposed && opened) onOpened?.call();
     say(
       MembershipPurchaseOutcome(
         update,

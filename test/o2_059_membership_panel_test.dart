@@ -15,6 +15,7 @@ import 'package:ostinato/app/membership_purchase_hub.dart';
 import 'package:ostinato/app/membership_resume.dart';
 import 'package:ostinato/app/ostinato_membership_page.dart';
 import 'package:ostinato/app/ui_copy.dart';
+import 'package:ostinato/app/usage_events/usage_moment.dart';
 
 import 'support/localized_widget_ready.dart';
 import 'support/o2_059_rig.dart';
@@ -143,6 +144,38 @@ class _Panel {
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   setUpAll(prepareRootTranslations);
+
+  testWidgets('O2-131: a plan chosen on the page counts as started; a member '
+      'who restores brings nothing back', (t) async {
+    final noted = <UsageMoment>[];
+    usageListener = noted.add;
+    addTearDown(() => usageListener = null);
+    final p = await _Panel.make(t);
+    await p.open();
+    await t.pumpAndSettle();
+    p.store.held = [event(StorePurchaseKind.restored)];
+    await p.tap(p.choose.last);
+    expect(noted, isEmpty);
+    p.account.active = true;
+    await p.deliver(event(StorePurchaseKind.purchased));
+    expect(noted, [UsageMoment.subscriptionStarted]);
+    await p.tap(find.text('Restore purchases'));
+    expect(p.store.restores, 1);
+    expect(noted, hasLength(1));
+  });
+
+  testWidgets('O2-131: "Restore purchases" on the page counts for somebody '
+      'who was no member', (t) async {
+    final noted = <UsageMoment>[];
+    usageListener = noted.add;
+    addTearDown(() => usageListener = null);
+    final p = await _Panel.make(t);
+    await p.open();
+    await t.pumpAndSettle();
+    p.store.held = [event(StorePurchaseKind.restored)];
+    await p.tap(find.text('Restore purchases'));
+    expect(noted, [UsageMoment.restored]);
+  });
 
   group('prices', () {
     testWidgets('both durations with the prices of the store; each one buys '

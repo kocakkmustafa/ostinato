@@ -18,7 +18,10 @@ import 'package:ostinato/app/cue_text.dart';
 import 'package:ostinato/app/design/app_scope.dart';
 import 'package:ostinato/app/membership_purchase_hub.dart';
 import 'package:ostinato/app/ostinato_release_policy.dart';
+import 'package:ostinato/app/practice/loop/practice_marks.dart';
+import 'package:ostinato/app/practice/loop/practice_outcome.dart';
 import 'package:ostinato/app/practice/loop/practice_progress_store.dart';
+import 'package:ostinato/app/practice/loop/practice_score.dart';
 import 'package:ostinato/app/screens/settings_screen.dart';
 import 'package:ostinato/app/usage_events/usage_event.dart';
 import 'package:ostinato/app/usage_events/usage_event_copy.dart';
@@ -31,6 +34,29 @@ import 'support/o2_059_rig.dart';
 
 // O2-131: four usage events, only for a signed-in adult who said yes to them,
 // sent once or not at all. No network: the sender is a fake.
+
+final _score = PracticeScore.parse('E2 F2 G2 F2 | E2 F2 G2 F2');
+
+PracticeRunSummary _passing() => PracticeRunSummary.of(
+  score: _score,
+  outcomes: [
+    for (var i = 0; i < 8; i++)
+      NoteOutcome(
+        eventIndex: i,
+        bar: _score.events[i].bar,
+        pass: 0,
+        mark: PracticeMark.correct,
+        expectedMidi: _score.events[i].midi,
+      ),
+  ],
+  bpm: 60,
+  openBpm: 50,
+  targetBpm: 60,
+  completed: true,
+  loopUsed: false,
+  waitUsed: false,
+  criteria: const PassCriteria(minAccuracy: .8),
+);
 
 class _Account {
   final userId = ValueNotifier<String?>(null);
@@ -74,7 +100,7 @@ class _Sender implements CrashReportSender {
   bool offline = false;
 
   /// Runs while the message is on its way.
-  void Function()? during;
+  FutureOr<void> Function()? during;
 
   List<String> get names => [
     for (final b in bodies) (jsonDecode(b) as Map)['counterName'] as String,
@@ -83,7 +109,7 @@ class _Sender implements CrashReportSender {
   @override
   Future<void> send(Uri e, Map<String, String> h, String body) async {
     if (offline) throw const SocketException('offline');
-    during?.call();
+    await during?.call();
     endpoints.add(e);
     headers.add(h);
     bodies.add(body);
@@ -144,6 +170,16 @@ void main() {
       directoryProvider: () async => root,
       accountUserId: id,
     ).record(lesson, V1CheckEvidence.selfReport);
+    await settled();
+  }
+
+  /// The main way: a measured run that passes.
+  Future<void> pass(String id, String lesson) async {
+    final record = await V1PracticeProgressStore(
+      directoryProvider: () async => root,
+      accountUserId: id,
+    ).recordRun(lesson, _passing());
+    expect(record.passed, isTrue);
     await settled();
   }
 
@@ -361,10 +397,11 @@ void main() {
         'schemaVersion': 1,
         'granted': true,
         'day': '2026-12-24',
+        'firstCounted': true,
       });
       await finish(aliceUuid, 'gtr-s1-m01-01');
       await finish(aliceUuid, 'gtr-s1-m01-02');
-      // Nine hours and one minute later is the next calendar day.
+      // Eight and a half hours later is the next calendar day.
       for (final day in [DateTime(2026, 12, 25, 6), DateTime(2026, 12, 30)]) {
         now = day;
         await note(UsageMoment.appOpened);
@@ -406,10 +443,10 @@ void main() {
     test('a damaged day, or one in the future, is removed', () async {
       final consent = await adultWithYes();
       for (final day in ['soon', '2027-06-01']) {
-        await consent.writeDay(day);
-        expect(await consent.day(), day);
+        await consent.writeDay(day, term: consent.term);
+        expect((await consent.notes()).day, day);
         await note(UsageMoment.appOpened);
-        expect(await consent.day(), isNull);
+        expect((await consent.notes()).day, isNull);
       }
       expect(sender.bodies, isEmpty);
     });
@@ -431,9 +468,114 @@ void main() {
       await finish(aliceUuid, 'gtr-s1-m01-01');
       expect(sender.names, ['first_lesson_done']);
       expect(file(aliceUuid).existsSync(), isFalse);
-      expect(await consent.day(), isNull);
-      await consent.writeDay('2026-12-24');
+      expect((await consent.notes()).day, isNull);
+      await consent.writeDay('2026-12-24', term: consent.term);
       expect(file(aliceUuid).existsSync(), isFalse);
+    });
+
+    test(
+      'a measured lesson counts, and once with a check of its own',
+      () async {
+        await adultWithYes();
+        usageListener = null;
+        await finish(aliceUuid, 'gtr-s1-m01-01');
+        start();
+        await pass(aliceUuid, 'gtr-s1-m01-01');
+        expect(sender.names, ['first_lesson_done']);
+        expect(await finishedLessonsOf(aliceUuid, directory: root), 1);
+        await pass(aliceUuid, 'gtr-s1-m01-02');
+        expect(await finishedLessonsOf(aliceUuid, directory: root), 2);
+        expect(sender.names, hasLength(1));
+      },
+    );
+
+    test('a file of a newer app is not counted as empty', () async {
+      await adultWithYes();
+      final checks = File(
+        '${accountDataDirectory(root, aliceUuid).path}/'
+        '${V1LessonCheckStore.fileName}',
+      );
+      checks.writeAsStringSync('{"schemaVersion": 999, "checks": []}');
+      await pass(aliceUuid, 'gtr-s1-m01-01');
+      expect(sender.bodies, isEmpty);
+    });
+
+    test('progress deleted: the day goes, and the next lesson is not a first '
+        'one, also after a new start', () async {
+      await adultWithYes();
+      await finish(aliceUuid, 'gtr-s1-m01-01');
+      await ProgressResetSettingCard.resetDevice(
+        aliceUuid,
+        directoryProvider: () async => root,
+      );
+      await settled();
+      expect(jsonDecode(file(aliceUuid).readAsStringSync()), {
+        'schemaVersion': 1,
+        'granted': true,
+        'firstCounted': true,
+      });
+      start();
+      await finish(aliceUuid, 'gtr-s1-m01-01');
+      now = now.add(const Duration(days: 7));
+      await note(UsageMoment.appOpened);
+      expect(sender.names, ['first_lesson_done']);
+    });
+
+    test('opened a day "earlier" after flying west: the day stays', () async {
+      await adultWithYes();
+      await finish(aliceUuid, 'gtr-s1-m01-01');
+      now = DateTime(2026, 12, 23, 23);
+      await note(UsageMoment.appOpened);
+      now = DateTime(2026, 12, 31, 8);
+      await note(UsageMoment.appOpened);
+      expect(sender.names, ['first_lesson_done', 'day7_return']);
+    });
+
+    test('off and on again while a message is on its way: what waits behind it '
+        'is not sent, and no day is kept', () async {
+      final consent = await adultWithYes();
+      final hold = Completer<void>();
+      sender.during = () => hold.future;
+      await finish(aliceUuid, 'gtr-s1-m01-01');
+      noteUsage(UsageMoment.restored);
+      final ended = consent.ended;
+      await consent.write(false);
+      await ended;
+      await consent.write(true);
+      sender.during = null;
+      hold.complete();
+      await settled();
+      expect(sender.names, ['first_lesson_done']);
+      expect(jsonDecode(file(aliceUuid).readAsStringSync()), {
+        'schemaVersion': 1,
+        'granted': true,
+      });
+      await note(UsageMoment.restored);
+      expect(sender.names, ['first_lesson_done', 'restore']);
+    });
+
+    test('the account changes while a message is on its way: no day of A '
+        'beside the yes of B', () async {
+      final consent = await adultWithYes();
+      final hold = Completer<void>();
+      sender.during = () => hold.future;
+      await finish(aliceUuid, 'gtr-s1-m01-01');
+      account.signIn(bobUuid);
+      await consent.write(true);
+      hold.complete();
+      await settled();
+      expect(file(bobUuid).readAsStringSync(), isNot(contains('day')));
+    });
+
+    test('signed out and in again: the same event is not sent twice in one '
+        'start', () async {
+      final consent = await adultWithYes();
+      await note(UsageMoment.restored);
+      account.signOut();
+      account.signIn(aliceUuid);
+      await consent.write(true);
+      await note(UsageMoment.restored);
+      expect(sender.names, ['restore']);
     });
 
     test('coming back to the app is an opening too', () async {
@@ -509,10 +651,59 @@ void main() {
       await hub.startPurchase(plan);
       await deliver(StorePurchaseKind.canceled);
       await deliver(StorePurchaseKind.purchased, handle: 'local-2');
-      server.answer = Answer.refused;
-      await hub.startPurchase(plan);
-      await deliver(StorePurchaseKind.purchased, handle: 'local-3');
+      for (final (i, answer) in [
+        Answer.refused,
+        Answer.conflict,
+        Answer.ended,
+      ].indexed) {
+        server.answer = answer;
+        await hub.startPurchase(plan);
+        await deliver(StorePurchaseKind.purchased, handle: 'refused-$i');
+        server.answer = Answer.active;
+        await deliver(StorePurchaseKind.purchased, handle: 'renewal-$i');
+        expect(noted, isEmpty, reason: '$answer');
+      }
+    });
+
+    test('a store that cannot start the payment: a later renewal does not '
+        'count', () async {
+      store.buyError = StateError('store');
+      await expectLater(hub.startPurchase(plan), throwsStateError);
+      await deliver(StorePurchaseKind.purchased);
       expect(noted, isEmpty);
+    });
+
+    test('a phone clock behind the server still counts', () async {
+      hub.dispose();
+      hub = MembershipPurchaseHub(
+        account: FakeAccount(client),
+        store: store,
+        server: server,
+        now: () => server.verifiedAt.subtract(const Duration(seconds: 5)),
+      )..start();
+      await hub.startPurchase(plan);
+      await deliver(StorePurchaseKind.purchased);
+      expect(noted, [UsageMoment.subscriptionStarted]);
+    });
+
+    test('approved while the app was away: the store hands it over as '
+        'restored', () async {
+      await hub.startPurchase(plan);
+      await deliver(StorePurchaseKind.restored, handle: 'old');
+      expect(noted, isEmpty, reason: 'nothing waited');
+      await deliver(StorePurchaseKind.pending);
+      await deliver(StorePurchaseKind.restored);
+      expect(noted, [UsageMoment.subscriptionStarted]);
+    });
+
+    test('restore by somebody who is a member brings nothing back', () async {
+      store.held = [event(StorePurchaseKind.restored)];
+      await hub.restore(member: true);
+      await pumpEventQueue();
+      expect(noted, isEmpty);
+      await hub.restore();
+      await pumpEventQueue();
+      expect(noted, [UsageMoment.restored]);
     });
 
     test('restore counts only when the person pressed it and a membership '

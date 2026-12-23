@@ -10,10 +10,14 @@ enum UsageMoment {
   /// that syncing brings do not count.
   lessonDone,
 
+  /// The person deleted the progress of the account that is signed in.
+  progressDeleted,
+
   /// The server accepted a plan the person chose in this run of the app.
   subscriptionStarted,
 
-  /// The server accepted a purchase in answer to "Restore purchases".
+  /// The server accepted a purchase in answer to "Restore purchases" from
+  /// somebody who was not a member at that moment.
   restored,
 }
 
