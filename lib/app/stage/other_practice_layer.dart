@@ -16,7 +16,8 @@ import 'stage_suggestion.dart';
 
 /// OST-UX-05c: the "Another practice" layer. One suggestion line (hidden when
 /// there is none), the instruments (guitar and ear training open; any other
-/// instrument follows the existing "coming soon" page rule) and the tuner.
+/// instrument follows the existing "coming soon" page rule), the tuner and the
+/// library.
 /// Scrolls inside the layer; every row is at least 48 dp.
 class OtherPracticeLayer extends StatelessWidget {
   const OtherPracticeLayer({
@@ -25,6 +26,8 @@ class OtherPracticeLayer extends StatelessWidget {
     required this.close,
     required this.openEar,
     required this.openTuner,
+    this.openLibrary,
+    this.openGuitarCourses,
   });
 
   final StageSuggestion? suggestion;
@@ -33,6 +36,13 @@ class OtherPracticeLayer extends StatelessWidget {
   final VoidCallback close;
   final VoidCallback openEar;
   final VoidCallback openTuner;
+
+  /// O2-072: the library (old lessons, note tool, weekly goal). Null hides the
+  /// row: there is no content to open.
+  final VoidCallback? openLibrary;
+
+  /// O2-072: the guitar page with the old courses. Null hides the row.
+  final VoidCallback? openGuitarCourses;
 
   static UiCopy suggestionCopy(StageSuggestionKind k) => switch (k) {
     StageSuggestionKind.pickUp => StageCopy.suggestPickUp,
@@ -93,7 +103,8 @@ class OtherPracticeLayer extends StatelessWidget {
               catalogName(context, d.id, d.displayName),
               () => Navigator.of(context).push<void>(
                 MaterialPageRoute<void>(
-                  builder: (_) => InstrumentScreenRoute(discipline: d),
+                  builder: (_) =>
+                      InstrumentScreenRoute(discipline: d, fromLibrary: false),
                 ),
               ),
             ),
@@ -103,6 +114,21 @@ class OtherPracticeLayer extends StatelessWidget {
             openTuner,
             icon: Icons.tune,
           ),
+          if (openLibrary case final open?)
+            _row(
+              'stage-library-entry',
+              localized(context, 'Open the library', 'Kütüphaneyi aç'),
+              open,
+              icon: Icons.library_books_outlined,
+            ),
+          if (openGuitarCourses case final open?)
+            _row(
+              'stage-guitar-courses-entry',
+              '${uiText(context, StageCopy.guitar)} · '
+                  '${localized(context, 'Courses', 'Kurslar')}',
+              open,
+              icon: Icons.school_outlined,
+            ),
         ],
       ),
     );

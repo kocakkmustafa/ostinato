@@ -17,7 +17,7 @@ The longer decision records that ARE in the repo: `docs/yula-execution/DECISIONS
 | ADR-003 | `README.md` and `docs/ostinato-plan.md` count as old when they disagree with code; hierarchy: signed build > active source and CI > config > `CLAUDE.md`/`AGENTS.md` > README > old plan | `docs/yula-execution/DECISIONS.md:24` | in repo |
 | ADR-004 | Version source and fix flow: fixes land on main first, then are cherry-picked to `release/*` | `docs/yula-execution/DECISIONS.md:33` | in repo |
 | ADR-005 | Own recordings are ephemeral only; durable or encrypted storage and export deferred. **Superseded by ADR-009** (`docs/yula-execution/DECISIONS.md:85`) | `docs/yula-execution/DECISIONS.md:42` | in repo |
-| ADR-006 | Ghost screen: guides fade with measured success, behind a flag | `docs/yula-execution/DECISIONS.md:59` | in repo |
+| ADR-006 | Ghost screen: guides fade with measured success; the flag is gone since O2-073 | `docs/yula-execution/DECISIONS.md:59` | in repo |
 | ADR-007 | Encrypted on-device take store with `cryptography` + `flutter_secure_storage`; retention closed. **Superseded by ADR-009, code removed**: a recording is a plain temporary WAV and `lib/app/practice/own_recording/` holds no such store (`docs/yula-execution/DECISIONS.md:85`) | `docs/yula-execution/DECISIONS.md:69` | in repo |
 | ADR-008 | Under-13 parental consent flow, closed by default | `docs/yula-execution/design/ADR-008-veli-izni-akisi.md:1`; cited `lib/app/motion_account_bootstrap.dart:168` | in repo |
 | ADR-009 | "My own recording" (OST-024): plain temporary WAV; lifetime, crash limit and honest text | `docs/yula-execution/DECISIONS.md:83` | in repo |

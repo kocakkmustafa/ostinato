@@ -10,6 +10,8 @@ import 'package:ostinato/app/screens/review_screen.dart';
 import 'package:ostinato/main.dart';
 import 'package:ostinato_posture/ostinato_posture.dart';
 
+import 'support/stage_root.dart';
+
 /// **A1 — TAM AKIŞ: ilk açılış → seçim → oturum → sonuç.** (O-122)
 ///
 /// Ölçüt (`YAYIN-HAZIRLIK-OLCUTU.md` A1): *"En az bir TAM AKIŞ baştan sona
@@ -127,6 +129,12 @@ void main() {
 
     // YENİ-20: karşılama tek perde.
     await tap(find.byKey(const Key('onboarding-primary')), 'onboarding perde 1');
+    await skipFirstMinutes(t);
+    leg.add('👆 İlk üç dakika: Atla');
+    // O2-072: kök sahnedir; eski duruş dersine kütüphaneden gidilir.
+    await settleStageRoot(t);
+    await openLibraryFromStage(t);
+    leg.add('👆 Başka çalış → Kütüphaneyi aç');
     substance('Kütüphane', 'Guitar practice. Tuner. Weekly goal.');
 
     // ── ② SEÇİM ──────────────────────────────────────────────────────

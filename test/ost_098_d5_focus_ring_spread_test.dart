@@ -278,7 +278,7 @@ void main() {
           _host(
             b,
             FirstThreeMinutesScreen(
-              onOpenLibrary: () {},
+              onDone: () {},
               portBuilder: (_) => null,
               nowUs: () => 0,
             ),

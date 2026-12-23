@@ -131,7 +131,7 @@ void main() {
     );
     expect(find.text('Gitarı çalarak öğren.'), findsOneWidget);
     // YENİ-20: tek perde; son düğme ve sensör bölümü aynı ekranda.
-    expect(find.text('Kütüphaneyi aç'), findsOneWidget);
+    expect(find.text('Başlat'), findsOneWidget);
     expect(find.text('Hangi izni isteyeceğiz?'), findsOneWidget);
   });
 

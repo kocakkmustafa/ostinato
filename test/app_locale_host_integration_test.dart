@@ -18,11 +18,13 @@ import 'package:ostinato/app/cue_text.dart';
 import 'package:ostinato/app/design/app_scope.dart';
 import 'package:ostinato/app/motion_account_bootstrap.dart';
 import 'package:ostinato/app/onboarding_store.dart';
-import 'package:ostinato/app/screens/library_screen.dart';
 import 'package:ostinato/app/screens/settings_screen.dart';
+import 'package:ostinato/app/stage/stage_home_screen.dart';
 import 'package:ostinato/main.dart';
 
 import 'support/fake_practice_audio_port.dart';
+import 'support/slow_disk.dart';
+import 'support/stage_root.dart';
 
 const _accountA = '11111111-1111-4111-8111-111111111111';
 const _accountB = '22222222-2222-4222-8222-222222222222';
@@ -301,6 +303,12 @@ final class _HeldBootStore implements OnboardingStore {
 
   @override
   Future<void> markComplete() async {}
+
+  @override
+  Future<bool> stageIntroSeen() async => true;
+
+  @override
+  Future<void> markStageIntroSeen() async {}
 }
 
 final class _FailingBootStore implements OnboardingStore {
@@ -313,6 +321,12 @@ final class _FailingBootStore implements OnboardingStore {
 
   @override
   Future<void> markComplete() async {}
+
+  @override
+  Future<bool> stageIntroSeen() async => true;
+
+  @override
+  Future<void> markStageIntroSeen() async {}
 }
 
 void main() {
@@ -414,7 +428,7 @@ void main() {
       );
       await _waitFor(
         tester,
-        () => find.byType(LibraryScreen).evaluate().isNotEmpty,
+        () => stageSettled.evaluate().isNotEmpty,
         'The actual app must finish its packaged-content boot',
       );
       final navigator = tester.state<NavigatorState>(find.byType(Navigator));
@@ -485,7 +499,7 @@ void main() {
       );
       expect(find.byType(_FormFixture), findsNothing);
       expect(port.fences.length, greaterThan(before.fences));
-      await tester.pumpWidget(const SizedBox());
+      await dropStage(tester);
       expect(bindingDisposals, 1);
       user.dispose();
       phase.dispose();
@@ -849,7 +863,7 @@ void main() {
         expect(tester.widget<Text>(support).data, expected);
         expect(expected, contains('CONTENT_LOAD'));
         expect(bundle.calls, calls);
-        expect(find.byType(LibraryScreen), findsNothing);
+        expect(find.byType(StageHomeScreen), findsNothing);
         expect(find.textContaining('fixture missing asset'), findsNothing);
       }
       await tester.pumpWidget(const SizedBox());

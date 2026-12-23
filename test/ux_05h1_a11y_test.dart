@@ -146,7 +146,6 @@ Future<void> _boot(
           paidAccessCheck: () async => true,
           setupStore: MemorySetupProfileStore(),
           listeningOffStore: MemoryListeningOffStore(),
-          ghostOpen: true,
           ghostStore: MemoryGhostStore(),
           micStatus: () async => mic,
           weeklyGoalLoader: () async => null,
