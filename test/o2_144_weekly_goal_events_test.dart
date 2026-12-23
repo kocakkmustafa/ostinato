@@ -155,6 +155,9 @@ void main() {
       final miss = !right && !session.isReview;
       final option = miss ? (q.answer + 1) % q.options.length : q.answer;
       await press(t, Key('drill-option-$option'));
+      // Tapped twice before the screen is drawn again: still one set.
+      await t.ensureVisible(find.byKey(const Key('drill-next')));
+      await t.tap(find.byKey(const Key('drill-next')));
       await press(t, const Key('drill-next'));
     }
   }
