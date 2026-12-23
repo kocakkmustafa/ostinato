@@ -38,8 +38,8 @@
     "measurement": ["M", "Ö"],
     "engineSteps": ["A3", "A5"],
     "task": {
-      "en": "Speak your words slowly once. Then sing the four bars with the click at ♩=70, one syllable per note, and hold the last note of bars 2 and 4. The microphone checks pitch and timing. Then compare with the reference and tick the checklist. Sing in your own octave.",
-      "tr": "Sözlerini bir kez yavaşça konuş. Sonra dört ölçüyü klikle ♩=70'te söyle, nota başına bir hece; 2. ve 4. ölçünün son notasını tut. Mikrofon perdeyi ve zamanlamayı kontrol eder. Sonra referansla karşılaştır ve kontrol listesini işaretle. Kendi oktavında söyle."
+      "en": "Speak your words slowly once. Then sing the four bars with the click at ♩=70, one syllable per note, and hold the last note of bars 2 and 4. The app checks your notes. Then compare with the reference and tick the checklist. Sing in your own octave.",
+      "tr": "Sözlerini bir kez yavaşça konuş. Sonra dört ölçüyü klikle ♩=70'te söyle, nota başına bir hece; 2. ve 4. ölçünün son notasını tut. Uygulama notalarını denetler. Sonra referansla karşılaştır ve kontrol listesini işaretle. Kendi oktavında söyle."
     },
     "sequence": "1-2-3-3 | 4-3-2:h | 3-4-5-5 | 4-2-1:h",
     "tempo": { "open": 70, "target": 70 },

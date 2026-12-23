@@ -23,8 +23,8 @@
       "tr": "1. ölçü: do'dan beşli çıkıp sol, dörtlü inip re, beşli çıkıp la. 2. ölçü: mi'ye iner, la'ya çıkar, sol'e basamakla geçer, re'ye iner. 3. ölçü: sol'e çıkar, do'ya iner, fa'ya çıkar, do'ya iner. 4. ölçü: sol, sonra do."
     },
     {
-      "en": "Find do first, then sing the line once without hearing it. The line plays after your try so you can compare.",
-      "tr": "Önce do'yu bul, sonra satırı duymadan bir kez söyle. Satır, karşılaştırabilmen için denemenden sonra çalar."
+      "en": "Find do first, then sing the line once without hearing it. After your try, play the sample and compare.",
+      "tr": "Önce do'yu bul, sonra satırı duymadan bir kez söyle. Denemenden sonra örneği çal ve karşılaştır."
     }
   ],
   "referenceAudio": {
