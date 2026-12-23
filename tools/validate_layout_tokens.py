@@ -20,7 +20,7 @@ Sayılan ham sayılar (sıfır ve token ifadeleri sayılmaz):
              `SizedBox`/`Divider`/`Positioned*` yalnız KENDİ argümanıyla sayılır
              (içteki `hankenText(height: 1.4)` satır yüksekliğidir); değer
              iç parantezi ve satır sonuyla bütün okunur. `Positioned*`
-             değerinde ortalamanın `/ 2`si sayılmaz.
+             değerinde yarıya bölme (`/ 2`, ortalama) sayılmaz.
   typography `fontSize: N` + `hankenText/monoText(size: N)`
   radius     `BorderRadius.circular(N)` + `Radius.circular(N)` +
              `borderRadius: N` + varsayılan `borderRadius = N` (O2-080)
@@ -72,11 +72,12 @@ NAMED_WH = re.compile(r"\b(?:width|height|dimension):")
 
 
 def strip_comments(src: str) -> str:
+    """Yorumlar ve metin içindeki parantezler boşaltılır (`Text(':(')`)."""
     out, i, n, q = [], 0, len(src), None
     while i < n:
         ch = src[i]
         if q:
-            out.append(ch)
+            out.append(" " if ch in "()[]{}" else ch)
             if ch == "\\" and i + 1 < n:
                 out.append(src[i + 1]); i += 2; continue
             if ch == q: q = None
@@ -152,7 +153,7 @@ def count_source(src: str) -> dict:
             c["spacing"] += nonzero_literals(w)
     for m in POSITIONED.finditer(src):
         for w in values(NAMED_SIDE, call_args(src, m.end()), own=True):
-            # Ortalama: `(kutu - öğe) / 2` bir boşluk değeri değildir.
+            # Yarıya bölme (`(kutu - öğe) / 2`) bir boşluk değeri değildir.
             c["spacing"] += nonzero_literals(HALF.sub("", w))
     for m in GAP_CALL.finditer(src):
         c["spacing"] += nonzero_literals(call_args(src, m.end()))
@@ -166,8 +167,10 @@ def count_source(src: str) -> dict:
     for m in PATTERNS["radius"].finditer(src):
         c["radius"] += nonzero_literals(call_args(src, m.end()))
     for w in values(NAMED_RADIUS, src):
-        # `BorderRadius.circular(N)` yukarıda sayıldı; burada yalnız çıplak sayı.
-        c["radius"] += nonzero_literals(own_args(w))
+        # `Radius.circular(N)` yukarıda sayıldı; burada yalnız çıplak sayı.
+        for m in reversed(list(PATTERNS["radius"].finditer(w))):
+            w = w[:m.start()] + w[m.end() + len(call_args(w, m.end())):]
+        c["radius"] += nonzero_literals(w)
     return c
 
 

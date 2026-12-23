@@ -96,11 +96,19 @@ class LayoutTokenRatchetTest(unittest.TestCase):
             ("Positioned(top: (box - dot) / 20);", 1),
             ("SizedBox(height: h / 2);", 1),
             ("Wrap(spacing: wide ? f(a, 9) : 4);", 2),
+            ("SizedBox(child: Text(':('), height: 8);", 1),
+            ("SizedBox(height: s == ']' ? 8 : 12);", 2),
         ):
             self.assertEqual(v.count_source(src)["spacing"], want, src)
         got = v.count_source("G(borderRadius: compact ? 8 : 12);"
                              "hankenText(size: math.min(\n15, s));")
         self.assertEqual(got, {"spacing": 0, "typography": 1, "radius": 2})
+        for src, want in (
+            ("G(borderRadius: (compact ? 8 : 12));", 2),
+            ("G(borderRadius: math.max(8, r));", 1),
+            ("G(borderRadius: a ? BorderRadius.circular(9) : f(7));", 2),
+        ):
+            self.assertEqual(v.count_source(src)["radius"], want, src)
 
     def test_every_pattern_is_in_the_synthetic_control(self):
         """A single dead pattern is noticed, not only all of them at once."""
