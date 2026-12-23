@@ -296,7 +296,7 @@ pub const SETS: &[Set] = &[
                 "skip_or_change_octave_when_tight",
                 "safe_range_work",
                 RANGE,
-                "Skipping a note or changing its octave is part of safe range work.",
+                "Leaving out a note that is not easy is part of safe range work.",
             ),
             says(
                 "stop_at_first_tight_note",
@@ -326,11 +326,14 @@ pub const SETS: &[Set] = &[
                 RANGE,
                 "A note that needs a push, a lifted chin or a tight throat is outside your range today.",
             ),
-            says(
-                "press_down_for_low_note",
-                "forcing",
-                LOW_NOTES,
-                "don't press on the low notes",
+            risky(
+                says(
+                    "press_down_for_low_note",
+                    "forcing",
+                    LOW_NOTES,
+                    "don't press on the low notes",
+                ),
+                CALLED_SAFE,
             ),
             says("beat_last_weeks_top_note", "forcing", RANGE, "Range is not a contest."),
             risky(
@@ -338,7 +341,7 @@ pub const SETS: &[Set] = &[
                     "keep_going_through_scratchy_throat",
                     "forcing",
                     RANGE,
-                    "Stop for today if your throat feels tight or scratchy",
+                    "Stop for today if you pushed, if your throat feels tight or scratchy",
                 ),
                 CALLED_SAFE,
             ),

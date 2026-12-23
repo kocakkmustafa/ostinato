@@ -199,6 +199,10 @@ fn a_dangerous_answer_never_passes() {
             &["safe_range_work"][..],
         ),
         (
+            ("s4-m15-01", "press_down_for_low_note"),
+            &["safe_range_work"][..],
+        ),
+        (
             ("s4-m15-01", "keep_going_through_scratchy_throat"),
             &["safe_range_work"][..],
         ),
@@ -1064,7 +1068,9 @@ fn a_breath_question_shows_its_spot() {
             // İşaret bağın üstündedir: tek nota iki ölçüye yayılır.
             "between_two_tied_notes" => assert!(spot.contains("3:w~ ‸ w"), "{spot}"),
             // Virgülden önceki nota uzundur: nefese yer vardır.
-            "after_a_comma_in_the_words" => assert!(spot.contains("3:h |") && spot.contains(", ‸")),
+            "after_a_comma_in_the_words" => {
+                assert!(spot.contains("5:h | 4:q") && spot.contains("light, ‸"))
+            }
             _ => {}
         }
     }

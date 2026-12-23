@@ -50,8 +50,8 @@
       "A0"
     ],
     "task": {
-      "en": "Part 1: answer 5 questions. Each shows a moment in learning a new piece; choose the next step: map the piece, mark the breath points, practise one phrase slowly, add the words, or rest. Part 2: pick the piece you will learn next in this module, write its learning plan and tick each item on the checklist.",
-      "tr": "1. bölüm: 5 soruyu yanıtla. Her biri yeni bir parçayı öğrenirken bir anı gösterir; sonraki adımı seç: parçayı haritala, nefes yerlerini işaretle, bir cümleyi yavaşça çalış, sözleri ekle ya da dinlen. 2. bölüm: bu modülde sıradaki öğreneceğin parçayı seç, öğrenme planını yaz ve kontrol listesindeki her maddeyi işaretle."
+      "en": "Part 1: answer 5 questions. Each shows a moment in learning a new piece; choose the next step: map the piece, mark the breath points, practise one phrase slowly, add the words, or rest for today. Part 2: pick the piece you will learn next in this module, write its learning plan and tick each item on the checklist.",
+      "tr": "1. bölüm: 5 soruyu yanıtla. Her biri yeni bir parçayı öğrenirken bir anı gösterir; sonraki adımı seç: parçayı haritala, nefes yerlerini işaretle, bir cümleyi yavaşça çalış, sözleri ekle ya da bugünlük dinlen. 2. bölüm: bu modülde sıradaki öğreneceğin parçayı seç, öğrenme planını yaz ve kontrol listesindeki her maddeyi işaretle."
     },
     "pass": {
       "levelDefault": false,

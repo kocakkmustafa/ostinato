@@ -15,12 +15,12 @@
       "tr": "Sesin konuşurken de çalışır. Uzun bir konuşma günü ya da gürültünün üstünden konuşmak da ses kullanımı sayılır."
     },
     {
-      "en": "Split singing into blocks of at most 10 minutes, with at least 15 quiet minutes in between. The silence between blocks is part of practice.",
-      "tr": "Söylemeyi en çok 10 dakikalık bloklara böl, araya en az 15 sessiz dakika koy. Bloklar arasındaki sessizlik çalışmanın parçasıdır."
+      "en": "Split singing into blocks of at most 10 minutes, with at least 15 quiet minutes in between. The silence between blocks is part of practice. Sing at most 15 minutes a day in total.",
+      "tr": "Söylemeyi en çok 10 dakikalık bloklara böl, araya en az 15 sessiz dakika koy. Bloklar arasındaki sessizlik çalışmanın parçasıdır. Bir günde toplam en çok 15 dakika söyle."
     },
     {
-      "en": "Rest means quiet. Whispering or hard throat clearing is not rest; swallow or take a sip of water instead. If your throat felt tight or you pushed, rest for 30 minutes.",
-      "tr": "Dinlenme sessizlik demektir. Fısıldamak ya da boğazı sertçe temizlemek dinlenme değildir; onun yerine yutkun ya da bir yudum su iç. Boğazın sıkıştıysa ya da ittiysen 30 dakika dinlen."
+      "en": "Rest means quiet. Whispering or hard throat clearing is not rest; swallow or take a sip of water instead. If your throat felt tight or you pushed your voice, rest for 30 minutes. Then try once, easier. If it happens again, stop for today.",
+      "tr": "Dinlenme sessizlik demektir. Fısıldamak ya da boğazı sertçe temizlemek dinlenme değildir; onun yerine yutkun ya da bir yudum su iç. Boğazın sıkıştıysa ya da sesini ittiysen 30 dakika dinlen. Sonra bir kez, daha kolay dene. Yine olursa bugünlük dur."
     },
     {
       "en": "Don't sing when you are hoarse or ill, or when your voice is tired. Stop for today when singing starts to take more effort.",
