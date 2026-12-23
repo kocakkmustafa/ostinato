@@ -30,7 +30,7 @@ Play eşlemesi (konsol yanıtı değildir): DeviceID yalnız iOS'ta vardır; And
 kodunda cihaz kimliği gönderilmez, "Device or other IDs" satırı için sağlayıcı
 günlüğü ayrıca değerlendirilir. Ses ve kamera toplanmaz (cihazda işlenir;
 `Info.plist` mikrofon ve kamera cümleleri aynı ilkeyi söyler; Android'de
-CAMERA izni bilinçli olarak kaldırılmıştır, `AndroidManifest.xml`); gerçek ağ
+CAMERA izni 2.0'da isteğe bağlı ders kamerası için bildirilir, `AndroidManifest.xml`); gerçek ağ
 trafiği ölçülmedi, cihaz testi gerekir. Xcode Privacy Report çıktısı eklenmedi
 (arşiv gerekir; doğrulanmadı). Bu kutu hukuki sebep ya da form beyanı kararı
 değildir; hukuk teyidi OST-018'dedir.
