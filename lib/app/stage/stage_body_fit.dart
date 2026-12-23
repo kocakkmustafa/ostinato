@@ -2,42 +2,111 @@
 // slot) takes what the fixed parts leave. At large text the fixed parts alone
 // can be as tall as the screen: the slot got no height, the Column overflowed
 // and Play could not be reached. [StageBodyFit] keeps the Column exactly as
-// tall as the viewport when the slot still gets [minSlotFraction] of it (so
+// tall as the viewport when the slot still gets its share of it (so
 // nothing changes at normal text) and otherwise makes the Column taller, so
 // the enclosing scroll view scrolls instead of overflowing.
+import 'dart:math' as math;
+
+import 'package:flutter/foundation.dart' show precisionErrorTolerance;
 import 'package:flutter/rendering.dart';
 import 'package:flutter/widgets.dart';
+
+import '../design/ostinato_tokens.dart';
 
 /// The share of the viewport the practice slot is never given less than.
 const double minSlotFraction = 0.25;
 
+/// Its share with large text (above 1.3x): the safety line and Play take most
+/// of a quarter then, and one line of the exercise was left (O2-072). What
+/// stands above the slot comes off, so that Play ends on the first screen.
+const double largeTextSlotFraction = 0.85;
+
+/// More height than this is not asked for: on a tall phone the buttons below
+/// the slot stay on the first screen too.
+const double largeTextSlotHeight = 560;
+
+/// Text scaled above 1.3x.
+bool stageLargeText(BuildContext context) {
+  const size = OstinatoType.body;
+  return MediaQuery.textScalerOf(context).scale(size) > size * 1.3 + 0.05;
+}
+
 /// Scrolls [child] (a Column with one flexible child) when it does not fit.
 class StageBodyFit extends StatelessWidget {
-  const StageBodyFit({required this.child, super.key});
+  const StageBodyFit({required this.child, this.roomy = false, super.key});
   final Widget child;
+
+  /// Gives the flexible child up to [largeTextSlotFraction] instead of
+  /// [minSlotFraction].
+  final bool roomy;
+
+  /// A list inside [child] that is at its end passes the rest of the drag on
+  /// to [outer], so a finger on the exercise also reaches what is below it.
+  static bool _passOn(ScrollPosition outer, OverscrollNotification n) {
+    if (n.metrics.axis != Axis.vertical) return false;
+    // A reversed list counts the other way round.
+    final by = n.metrics.axisDirection == AxisDirection.up
+        ? -n.overscroll
+        : n.overscroll;
+    final to = (outer.pixels + by).clamp(
+      outer.minScrollExtent,
+      outer.maxScrollExtent,
+    );
+    if (to != outer.pixels) outer.jumpTo(to);
+    return false;
+  }
 
   @override
   Widget build(BuildContext context) => LayoutBuilder(
     builder: (context, box) => SingleChildScrollView(
-      child: _FitRender(viewport: box.maxHeight, child: child),
+      child: Builder(
+        builder: (context) {
+          final outer = Scrollable.of(context);
+          return NotificationListener<OverscrollNotification>(
+            onNotification: (n) => _passOn(outer.position, n),
+            child: ScrollConfiguration(
+              // Only a list that stops at its end reports the rest of the
+              // drag; the one of iOS would bounce and keep it, the one of
+              // Android would stretch the text meanwhile.
+              behavior: ScrollConfiguration.of(context).copyWith(
+                physics: roomy ? const ClampingScrollPhysics() : null,
+                overscroll: !roomy,
+              ),
+              child: _FitRender(
+                viewport: box.maxHeight,
+                roomy: roomy,
+                child: child,
+              ),
+            ),
+          );
+        },
+      ),
     ),
   );
 }
 
 class _FitRender extends SingleChildRenderObjectWidget {
-  const _FitRender({required this.viewport, required super.child});
+  const _FitRender({
+    required this.viewport,
+    required this.roomy,
+    required super.child,
+  });
   final double viewport;
+  final bool roomy;
 
   @override
-  RenderObject createRenderObject(BuildContext context) => _RenderFit(viewport);
+  RenderObject createRenderObject(BuildContext context) =>
+      _RenderFit(viewport, roomy);
 
   @override
   void updateRenderObject(BuildContext context, _RenderFit renderObject) =>
-      renderObject.viewport = viewport;
+      renderObject
+        ..viewport = viewport
+        ..roomy = roomy;
 }
 
 class _RenderFit extends RenderProxyBox {
-  _RenderFit(this._viewport);
+  _RenderFit(this._viewport, this._roomy);
   double _viewport;
   set viewport(double v) {
     if (v == _viewport) return;
@@ -45,9 +114,16 @@ class _RenderFit extends RenderProxyBox {
     markNeedsLayout();
   }
 
-  /// The flexible child's height, read from the Column's child offsets (a
+  bool _roomy;
+  set roomy(bool v) {
+    if (v == _roomy) return;
+    _roomy = v;
+    markNeedsLayout();
+  }
+
+  /// The flexible child's top and height, read from the Column's child offsets (a
   /// grandchild's size is not ours to read).
-  double? _slotHeight() {
+  (double, double)? _slot() {
     final column = child!;
     double? top;
     double? end;
@@ -58,7 +134,7 @@ class _RenderFit extends RenderProxyBox {
       if (data is FlexParentData && (data.flex ?? 0) > 0) top = data.offset.dy;
     });
     if (top == null) return null;
-    return (end ?? column.size.height) - top!;
+    return (top!, (end ?? column.size.height) - top!);
   }
 
   /// Tight in width, only bounded in height: a tight box would make the Column
@@ -71,19 +147,35 @@ class _RenderFit extends RenderProxyBox {
   void performLayout() {
     final c = child!;
     final width = constraints.maxWidth;
-    final minSlot = _viewport * minSlotFraction;
-    c.layout(_box(width, _viewport), parentUsesSize: true);
-    final slot = _slotHeight();
-    if (slot != null && slot < minSlot) {
-      // Probe with a very tall box: the slot then gets all that the fixed
-      // parts leave, which tells how tall the fixed parts are.
-      const probe = 100000.0;
-      c.layout(_box(width, probe), parentUsesSize: true);
-      final fixed = probe - (_slotHeight() ?? 0);
-      c.layout(
-        _box(width, (fixed + minSlot).clamp(_viewport, double.infinity)),
-        parentUsesSize: true,
-      );
+    var height = _viewport;
+    c.layout(_box(width, height), parentUsesSize: true);
+    var slot = _slot();
+    if (slot != null && slot.$2 <= 0) {
+      // The fixed parts alone fill it: a very tall box tells how tall they
+      // are. Only then: a list in the slot loses its place in such a box.
+      height = 100000;
+      c.layout(_box(width, height), parentUsesSize: true);
+      slot = _slot();
+    }
+    if (slot case (final top, final room)) {
+      final small = _viewport * minSlotFraction;
+      final wanted = _roomy
+          ? math.max(
+              small,
+              math.min(
+                math.min(
+                  _viewport * largeTextSlotFraction,
+                  largeTextSlotHeight,
+                ),
+                _viewport - top,
+              ),
+            )
+          : small;
+      final fit = math.max(_viewport, height - room + wanted);
+      if ((fit - height).abs() > precisionErrorTolerance) {
+        height = fit;
+        c.layout(_box(width, height), parentUsesSize: true);
+      }
     }
     size = c.size;
   }
