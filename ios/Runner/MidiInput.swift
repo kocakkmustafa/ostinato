@@ -214,7 +214,7 @@ final class CoreMidiSystem: MidiSystem {
   private static let all = NSHashTable<CoreMidiSystem>.weakObjects()
 
   private let includeVirtual: Bool
-  private var port = MIDIPortRef()
+  private(set) var port = MIDIPortRef()
   private var changed: (() -> Void)?
 
   init(includeVirtual: Bool) { self.includeVirtual = includeVirtual }

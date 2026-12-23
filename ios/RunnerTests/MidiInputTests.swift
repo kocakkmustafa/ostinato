@@ -5,8 +5,9 @@ import XCTest
 @testable import Runner
 
 /// A MIDI system without hardware. It hands over real `MIDIEventList`s, on a thread of its own like
-/// CoreMIDI does. iOS lets this app make no virtual source (-10844), so the way from a source through
-/// CoreMIDI into `received` is proven by no test here.
+/// CoreMIDI does. iOS lets this app make no virtual source (-10844), so no test here proves: the way of
+/// the bytes from a source into `received`, the notice that a source came or went, the reading of a
+/// source's properties, and the second try with a new client.
 private final class FakeMidiSystem: MidiSystem {
   var names: [MIDIEndpointRef: String] = [:]
   var openStatus = noErr
@@ -254,12 +255,16 @@ final class MidiInputTests: XCTestCase {
 
   /// The real CoreMIDI: client and port open, close and open again.
   func testRealSystemOpensClosesAndOpensAgain() {
-    listen(CoreMidiSystem(includeVirtual: false))
+    let real = CoreMidiSystem(includeVirtual: false)
+    listen(real)
     XCTAssertEqual(types().first, "ready")
+    XCTAssertNotEqual(real.port, 0)
     XCTAssertNil(input.onCancel(withArguments: nil))
+    XCTAssertEqual(real.port, 0)
     log = []
-    listen(CoreMidiSystem(includeVirtual: false))
+    listenAgain()
     XCTAssertEqual(types().first, "ready")
+    XCTAssertNotEqual(real.port, 0)
     XCTAssertFalse(types().contains { $0.hasPrefix("error") })
   }
 

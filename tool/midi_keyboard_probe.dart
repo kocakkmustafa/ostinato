@@ -13,7 +13,7 @@
 // The likely reason is the missing background mode "audio". For the probe only,
 // add it to the BUILT app, never to ios/Runner/Info.plist: build with
 // `flutter build ios --simulator --debug -t tool/midi_keyboard_probe.dart`, then
-//   /usr/libexec/PlistBuddy -c "Add :UIBackgroundModes array"
+//   /usr/libexec/PlistBuddy -c "Add :UIBackgroundModes array" \
 //     -c "Add :UIBackgroundModes:0 string audio" <Runner.app>/Info.plist
 //   codesign --force --sign - --preserve-metadata=entitlements <Runner.app>
 // and install that copy with `xcrun simctl install`.
