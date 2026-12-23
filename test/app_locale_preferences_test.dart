@@ -483,7 +483,8 @@ void main() {
     // O2-155 part 2 adds the 72 texts of the voice screen: 11907 + 72 = 11979;
     // its lesson texts, new less unused: 11979 + 2 = 11981;
     // after its reviews: 28 - 26 lesson texts and two screen texts = 11985.
-    expect(appMessageIds, hasLength(11985));
+    // The top tempo named in seven lessons splits one shared text: + 1 = 11986.
+    expect(appMessageIds, hasLength(11986));
     final ids = appMessageIds.values.toSet();
     for (final locale in ostinatoSupportedLocales) {
       final tag = canonicalLanguageTag(locale);

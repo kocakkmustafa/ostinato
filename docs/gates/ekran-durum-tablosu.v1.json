@@ -150,6 +150,15 @@
    "yükleniyor": "YOK — senkron çizilir",
    "çevrimdışı": "YOK — salt yerel ekran: ağ çağrısı yok (çevrimdışı iken davranış değişmez)"
   },
+  "VoiceTaskScreen": {
+   "dosya": "lib/app/voice/voice_task_screen.dart",
+   "tür": "menü",
+   "yol": "StageHome > list > Reader > Voice screen",
+   "boş": "lib/app/voice/voice_task_screen.dart «VoiceCopy.needsPitch» kendi sesi ölçülmemişse nedeni ve yolu yazılır; bugün kapalıysa saati yazılır",
+   "hata": "lib/app/voice/voice_task_screen.dart «_s.unreadable» kayıt okunamazsa açıklama + söylemeden devam yolu",
+   "yükleniyor": "lib/app/voice/voice_task_screen.dart «_s.state == null» yerel kayıt okunana dek yalnız başlık ve geri düğmesi",
+   "çevrimdışı": "YOK — salt yerel ekran: ağ çağrısı yok (çevrimdışı iken davranış değişmez)"
+  },
   "GuitarNoteObservationScreen": {
    "dosya": "lib/app/screens/guitar_note_observation_screen.dart",
    "tür": "menü",
