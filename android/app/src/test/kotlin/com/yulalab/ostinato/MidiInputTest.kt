@@ -293,6 +293,35 @@ class MidiInputTest {
     assertEquals(3, link.asked.size)
   }
 
+  @Test fun aBrokenLinkEndsTheKeyboardAlsoWhenAndroidSaysNothing() {
+    val waits = mutableListOf<() -> Unit>()
+    val retries = mutableListOf<Pair<Long, () -> Unit>>()
+    val link = FakeLink()
+    val input = MidiInput(system, { _, w -> waits += w }, { nowNs }, BluetoothKeyboards(link) { ms, w -> retries += ms to w })
+    fun pass() = waits.toList().also { waits.clear() }.forEach { it() }
+    input.setVisible(true)
+    input.onListen(mapOf("bluetooth" to true), sink)
+    system.added!!(radioKeys)
+    pass()
+    assertEquals(listOf("ready", "connected 9:0 bluetooth"), sink.log)
+    link.connected = false
+    pass()
+    assertEquals("lost 9:0 @1000", sink.log.last())
+    retries.single { it.first == BluetoothKeyboards.RETRY_MS }.second()
+    assertEquals(2, link.asked.size)
+    // The late word about the old device leaves the new try alone.
+    retries.clear()
+    system.removed!!(9)
+    assertEquals(0, retries.size)
+    system.added!!(radioKeys)
+    link.connected = true
+    pass()
+    assertEquals(listOf("lost 9:0 @1000", "connected 9:0 bluetooth"), sink.log.drop(2))
+    input.setVisible(false)
+    pass()
+    assertEquals(0, waits.size)
+  }
+
   @Test fun noMidiAndARefusingSystemAreErrorsNotCrashes() {
     system.available = false
     start()

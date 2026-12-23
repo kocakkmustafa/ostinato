@@ -64,6 +64,9 @@ class _MidiKeyboardScreenState extends State<MidiKeyboardScreen>
 
   Map<String, KeyboardOffset> _offsets = const {};
   CalibrationRoute? _output;
+
+  /// Before the first read is done nothing is said about the timing.
+  bool _wasRead = false;
   int _paired = 0;
   bool _wasAway = false;
   KeyboardOffsetPhase? _phase;
@@ -131,6 +134,7 @@ class _MidiKeyboardScreenState extends State<MidiKeyboardScreen>
     }
     if (!mounted) return;
     setState(() {
+      _wasRead = true;
       _output = calibrationRouteOf(AudioRoute.unknown, env);
       _offsets = offsets;
       _paired = paired;
@@ -268,18 +272,19 @@ class _MidiKeyboardScreenState extends State<MidiKeyboardScreen>
             ),
             const SizedBox(height: OstinatoSpace.sm),
             // Live: a measurement that worked says so here and nowhere else.
-            _live(
-              _text(
-                known
-                    ? MidiKeyboardCopy.timingMeasured
-                    : MidiKeyboardCopy.timingNotJudged,
-                key: const Key('midi-timing'),
-                small: true,
+            if (_wasRead)
+              _live(
+                _text(
+                  known
+                      ? MidiKeyboardCopy.timingMeasured
+                      : MidiKeyboardCopy.timingNotJudged,
+                  key: const Key('midi-timing'),
+                  small: true,
+                ),
               ),
-            ),
             if (mine) _measurement(offset!),
             // Without a name or a known output there is nothing to keep it by.
-            if (key == null)
+            if (_wasRead && key == null)
               _text(
                 MidiKeyboardCopy.cannotMeasure,
                 key: const Key('midi-cannot-measure'),

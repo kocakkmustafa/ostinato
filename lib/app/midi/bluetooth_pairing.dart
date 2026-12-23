@@ -79,12 +79,16 @@ final class BluetoothPairing extends ChangeNotifier {
       _connected.length > _before.length ||
       _connected.any((name) => !_before.contains(name));
 
-  /// While the list is open its answer is waited for: another keyboard that
-  /// comes back meanwhile is not the one being chosen.
+  /// While the list is open its answer is waited for. The phone does not say
+  /// which keyboard was chosen: another one that comes back meanwhile ends the
+  /// waiting too, and the chosen one shows up in the list when it is there.
   void _sourcesChanged() {
-    if (_step != BluetoothPairingStep.choosing && _somethingNew) {
-      _set(BluetoothPairingStep.idle);
-    }
+    final done = switch (_step) {
+      BluetoothPairingStep.choosing => false,
+      BluetoothPairingStep.notConnected => _connected.isNotEmpty,
+      _ => _somethingNew,
+    };
+    if (done) _set(BluetoothPairingStep.idle);
   }
 
   /// The person was out of the app, maybe in the phone's settings: what was

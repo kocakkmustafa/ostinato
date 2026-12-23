@@ -145,6 +145,24 @@ class MidiInput(
       )
     }
     openDevice(item, listener, lastTry = false)
+    if (address != null) watchLink(item, address)
+  }
+
+  /**
+   * Android need not say that the radio link broke, for example when Bluetooth is switched off. The
+   * held keys must end then too. A device that is still listed waits for its link as at the start.
+   */
+  private fun watchLink(item: Open, address: String) {
+    onMain(LINK_MS) {
+      when {
+        !item.live -> Unit
+        keyboards?.isConnected(address) != false -> watchLink(item, address)
+        else -> {
+          remove(item.entry.id)
+          add(item.entry)
+        }
+      }
+    }
   }
 
   private fun openDevice(item: Open, listener: MidiSystem.Listener, lastTry: Boolean) {
@@ -181,9 +199,9 @@ class MidiInput(
   private fun remove(id: Int) {
     val item = open.remove(id) ?: return
     close(item)
-    if (item.announced) {
-      item.entry.outputs.forEach { send("lost", "id" to item.sourceId(it), "timeUs" to nowUs()) }
-    }
+    // One that never connected has nothing to end; its own time limit asks for it again.
+    if (!item.announced) return
+    item.entry.outputs.forEach { send("lost", "id" to item.sourceId(it), "timeUs" to nowUs()) }
     item.entry.bluetoothAddress?.let { keyboards?.lost(it) }
   }
 
@@ -216,6 +234,6 @@ class MidiInput(
     private const val TIMING_CLOCK = 0xF8.toByte()
     private const val CLOCK_EVERY_US = 250_000L
     private const val RETRY_MS = 500L
-    private const val LINK_MS = 250L
+    private const val LINK_MS = 1_000L
   }
 }

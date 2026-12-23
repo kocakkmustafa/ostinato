@@ -325,6 +325,39 @@ void main() {
       finish();
     });
 
+    testWidgets('while connecting: the same one with a new id is not new', (
+      t,
+    ) async {
+      fake.appear('b');
+      unawaited(pairing.connect());
+      await t.pump();
+      bluetooth.list!.complete(true);
+      await t.pump();
+      fake
+        ..leaveApp(5)
+        ..returnToApp()
+        ..appear('c');
+      expect(pairing.step, BluetoothPairingStep.connecting);
+      fake.appear('d');
+      expect(pairing.step, BluetoothPairingStep.idle);
+      finish();
+    });
+
+    testWidgets('one that drops and comes back takes the message away', (
+      t,
+    ) async {
+      fake.appear('b');
+      unawaited(pairing.connect());
+      await t.pump();
+      fake.pullCable(5, 'b');
+      bluetooth.list!.complete(false);
+      await t.pump();
+      expect(pairing.step, BluetoothPairingStep.notConnected);
+      fake.appear('b');
+      expect(pairing.step, BluetoothPairingStep.idle);
+      finish();
+    });
+
     testWidgets('a message goes when it is no longer true', (t) async {
       unawaited(pairing.connect());
       await t.pump();
