@@ -9,7 +9,7 @@ Bu kutu aşağıdaki tarihsel bölümlerin yerine geçer; çelişkide kutu geçe
 `ios/Runner/PrivacyInfo.xcprivacy` (Ostinato `main`) **dokuz** collected tür
 taşır; hepsi `AppFunctionality`, `Linked=true`, `Tracking=false`;
 `NSPrivacyTracking=false`, `NSPrivacyTrackingDomains` boş,
-`NSPrivacyAccessedAPITypes` boş. Taslak ↔ manifest tür farkı: 0 (aşağıdaki tablo
+`NSPrivacyAccessedAPITypes`: UserDefaults CA92.1, dosya zaman damgası C617.1, sistem açılış zamanı 35F9.1. Taslak ↔ manifest tür farkı: 0 (aşağıdaki tablo
 dokuz satırdır). Kaynak çağrılar çözümlenen `motion_account` /
 `motion_entitlements` / `motion_platform_signals` paketlerindendir (Core kopyası;
 satıştaki sürümün aynı Core'u içerdiği ayrıca doğrulanmadı).
@@ -18,13 +18,13 @@ satıştaki sürümün aynı Core'u içerdiği ayrıca doğrulanmadı).
 |---|---|
 | `EmailAddress` | `motion_account_client.dart:179-207` (`signUp`/`signUpWithAge`, Supabase Auth) |
 | `Name` | `motion_account_client.dart:365-383` (`saveDisplayName`, en çok 80 karakter, isteğe bağlı) |
-| `UserID` | `motion_account_client.dart:350-360` (profil okuma), `:375-377` (yazım); `motion_trial_gate.dart:37-43` |
+| `UserID` | `motion_account_client.dart:350-360` (profil okuma), `:375-377` (yazım) |
 | `OtherDiagnosticData` | Uygulama kodunda yazan çağrı yok; sağlayıcı (Auth/edge) günlüğü, tarihsel ölçüm aşağıda; güncel kapsam doğrulanmadı |
 | `CoarseLocation` | Uygulama konum izni istemez; IP'den türeyen sağlayıcı günlüğü. Ayrıca yaş eşiği için ülke kodu kullanıcıdan istenmez, açık bölge → mağaza hesabı bölgesi → cihaz bölgesi sırasıyla türetilir (`motion_account_page.dart:270-286`; hiçbiri yoksa `null`) ve `p_country` olarak gider (`motion_account_client.dart:428`) |
-| `OtherDataTypes` | Parola hash'i (sağlayıcıda) ve yaş beyanı: doğum ay/yıl `birth_year_month` (`motion_age_policy.dart:76-83`), veli onay durumu `motion_parental_consents.status` (`motion_account_client.dart:395`); veli akışı Ostinato'da kapalı (`lib/app/ostinato_release_policy.dart:103`); satıştaki sürümde yaş beyanı çağrısının (`motion_account_page.dart:720`) bulunup bulunmadığı doğrulanmadı |
-| `PurchaseHistory` | `motion-verify-purchase`: `supabase_server_adapter.dart:24-38` (`verificationData`, `productId`, `transactionId`, mağaza adı); deneme defteri `motion_trial_ledger` (istemci yalnız okur, `motion_trial_gate.dart:36-50`) |
-| `DeviceID` | Yazılı gerekçe depoda yoktur; bu eşleme çıkarımdır: iOS'ta `appTransactionId` üyelik sayfasından `motion-offer-eligibility`'ye gider (`motion_trial_gate.dart:58-67`, `motion_membership_page.dart:79-83`, değer `MotionPlatformSignalsPlugin.swift:33-52`); Android'de `null` döner ve gönderilmez (`MotionPlatformSignalsPlugin.kt:57`). Apple'ın bunu Device ID mi User ID mi saydığı doğrulanmadı |
-| `ProductInteraction` | Yazılı kaynak K16 ilerleme senkronu tasarımıdır (`docs/sync/K16-ilerleme-senkronu.md:169`); senkron bu kodda KAPALI (`ostinatoProgressSyncAvailable = false`, `lib/app/ostinato_release_policy.dart:66-69`) ve ağ çağrısı yok → fazla beyan, güvenli taraf; senkron açılana dek kalsın mı kararı hukuk/Kalite teyidine bağlıdır |
+| `OtherDataTypes` | Parola hash'i (sağlayıcıda) ve yaş beyanı: doğum ay/yıl `birth_year_month` (`motion_age_policy.dart:76-83`), veli onay durumu `motion_parental_consents.status` (`motion_account_client.dart:395`); Ostinato'da yalnız 13 yaş altı veli akışı kapalıdır (`ostinatoParentalConsentEnabled = false`, `lib/app/ostinato_release_policy.dart:71`); 13 ile ülkenin rıza yaşı arasındaki hesap için hesap sayfası bayraksız olarak veli e-postası sorabilir ve sunucuya gönderebilir (Core `motion_account_page.dart:1035-1044`, `motion_account_client.dart:763-780`); satıştaki sürümde yaş beyanı çağrısının (`motion_account_page.dart:720`) bulunup bulunmadığı doğrulanmadı |
+| `PurchaseHistory` | `motion-verify-purchase`: `supabase_server_adapter.dart:24-38` (`verificationData`, `productId`, `transactionId`, mağaza adı); deneme defteri `motion_trial_ledger` sunucudadır; onu okuyan Core sayfasını Ostinato açmaz |
+| `DeviceID` | Düzeltme 2026-12-23: Ostinato `motion-offer-eligibility` çağrısını hiç yapmaz; çağrının tek kullanıcısı Core'un kendi üyelik sayfasıdır (`motion_membership_page.dart:88-91`) ve Ostinato onu açmaz (`lib/app/motion_account_bootstrap.dart`). `appTransactionId`, satın almada ve geri yüklemede sunucuya giden Apple imzalı kanıtın içinde yine gidebilir (`flutter_purchase_adapter.dart:87`); gerçek bir kanıt açılmadı, doğrulanmadı. Beyan bu yüzden yerinde kalır. Android'de değer `null` olur ve gönderilmez (`MotionPlatformSignalsPlugin.kt:57`). Apple'ın bunu Device ID mi User ID mi saydığı doğrulanmadı |
+| `ProductInteraction` | Yazılı kaynak K16 ilerleme senkronu tasarımıdır (`docs/sync/K16-ilerleme-senkronu.md:169`); senkron bu kodda KAPALI (`ostinatoProgressSyncAvailable = false`, `lib/app/ostinato_release_policy.dart:61`) ve ağ çağrısı yok → fazla beyan, güvenli taraf; senkron açılana dek kalsın mı kararı hukuk/Kalite teyidine bağlıdır |
 
 Play eşlemesi (konsol yanıtı değildir): DeviceID yalnız iOS'ta vardır; Android
 kodunda cihaz kimliği gönderilmez, "Device or other IDs" satırı için sağlayıcı
@@ -66,7 +66,7 @@ ve Ostinato çalışma zamanı trafiği bu tarihsel makbuzla kabul edilmiş say�
 | Edge isteğine eklenen IP tabanlı ülke/bölge/şehir | `NSPrivacyCollectedDataTypeCoarseLocation` | Aynı hizmetin işletim/güvenlik kaydı; App Functionality, kullanıcıya bağlı, tracking yok; GPS veya kesin konum izni değildir |
 | Parola kimlik doğrulama verisi ve saklanan parola hash'i | `NSPrivacyCollectedDataTypeOtherDataTypes` | Hesap doğrulama; App Functionality, kullanıcıya bağlı, tracking yok |
 | Abonelik satın alma kanıtı ve sunucuda doğrulanan hak kaydı (`motion_entitlements`, Motion+ deneme defteri `motion_trial_ledger`) — 2026-10-26 | `NSPrivacyCollectedDataTypePurchaseHistory` | Satın almanın sunucuda doğrulanması ve erişim; App Functionality, kullanıcıya bağlı, tracking yok |
-| iOS `appTransactionId` (üyelik/deneme uygunluğu için sunucuya gönderilir; Android'de gönderilmez) — 2026-11-02 | `NSPrivacyCollectedDataTypeDeviceID` | Deneme/tanıtım uygunluğu; App Functionality, kullanıcıya bağlı, tracking yok; eşleme çıkarımdır (güncel durum kutusu) |
+| iOS `appTransactionId` (ayrı bir çağrıyla gönderilmez; satın alma kanıtının içinde olabilir, doğrulanmadı; Android'de gönderilmez) — 2026-11-02, düzeltme 2026-12-23 | `NSPrivacyCollectedDataTypeDeviceID` | Satın alma kanıtının parçası olabilir; App Functionality, kullanıcıya bağlı, tracking yok; eşleme çıkarımdır (güncel durum kutusu) |
 | Ürün etkileşimi (ders ilerlemesi senkronu için ayrılmış tür; senkron kapalı) — 2026-11-02 | `NSPrivacyCollectedDataTypeProductInteraction` | App Functionality, kullanıcıya bağlı, tracking yok; `main` kodunda cihaz dışına çıkmıyor; satıştaki 1.0.2 sürümünü okumadım, doğrulamadım (güncel durum kutusu) |
 
 [Supabase Auth](https://supabase.com/docs/guides/auth/password-security)
@@ -84,7 +84,7 @@ oluşan **altı** collected-data kaydı taşır. Hepsinde
 `Tracking=false` vardır. Bu, davranış analitiği veya reklam amacı eklendiği
 anlamına gelmez. Kamera/kareler, cihazda kalan kurs ilerlemesi ve seans
 geçmişi için collection beyanı eklenmez; Ostinato'nun isteğe bağlı ham sesi
-de yalnız cihazdaki sınırlı RAM'de kalır. Diğer dört uygulama mikrofon
+de yalnız cihazdaki sınırlı RAM'de kalır. Tek istisna, varsayılanı kapalı "Listen to my own recording" ayarıdır: açıkken son ölçülü tur (en çok ilk 3 dakikası) cihazın geçici alanında bir ses dosyası olarak durur, gönderilmez ve sonraki turda, dersten ya da uygulamadan çıkınca silinir (`lib/app/practice/own_recording/own_recording.dart:105`). Diğer dört uygulama mikrofon
 kullanmaz. Sunucu günlükleri, cihaz içi geçici işleme ile aynı şey değildir.
 
 [Apple collection ve kullanım tanımları](https://developer.apple.com/app-store/app-privacy-details/)
@@ -103,7 +103,7 @@ akışı ve son paket/SDK gizlilik raporu ayrı kabul kapılarıdır.
 | Satın alma geçmişi (2026-10-26) | Evet; mağaza satın alma kanıtı Motion sunucusuna (`motion-verify-purchase`) gider, mağaza bildirimleri hak kaydını günceller | Aboneliği doğrulamak, erişim vermek, Motion+ denemesini hesap başına bir kez sunmak | Evet |
 | Şifre | Auth isteğinde sunucuya gider; uygulama geçmişine yazılmaz | Kayıt, giriş, şifre değiştirme | Evet |
 | Kamera görüntüsü ve kare ölçümü | Hayır | Cihazdaki canlı çalışma | Yerel, sunucuda yok |
-| İsteğe bağlı mikrofonun ham sesi | Hayır | Yaklaşık tek gitar notası/Hz/cents gözlemi | Yalnız sınırlı RAM; ses dosyası, upload veya hesap kaydı yok |
+| İsteğe bağlı mikrofonun ham sesi | Hayır | Yaklaşık tek gitar notası/Hz/cents gözlemi | Nota gözleminde yalnız sınırlı RAM. İsteğe bağlı "Listen to my own recording" açıksa son ölçülü tur cihazda geçici dosyadır. Upload veya hesap kaydı yok |
 | Gitar kursu ilerlemesi | Hayır | Görüldü, çalışıldı ve kullanıcı beyanıyla tamamlandı durumları | Konuk/hesap kapsamına ayrılmış yerel JSON; Motion hesabına senkronize edilmez |
 | Seans özeti/geçmişi | Hayır | Bu cihazdaki geçmiş | Yerel, hesap dizinine ayrılmış |
 
@@ -128,8 +128,8 @@ aşağıdaki eşleme [Google'ın kendi tür/amaç tanımları](https://support.g
 | IP, user-agent, platform ve Auth/istek güvenlik günlükleri | App info and performance / Diagnostics; Device or other IDs için alan bazlı eşleme açık | Teknik tanılama ile cihaz/tarayıcı tanımlayıcısı ayrımı manuel doğrulanacak; Apple türü tek başına Play seçimi belirlemez |
 | Parola kimlik doğrulama verisi/hash | Personal info / Other info adayı | Proje çıkarımı; Google parola için ayrı tür adlandırmaz, nihai form eşlemesi manuel doğrulanacak |
 | Abonelik satın alma geçmişi (2026-10-26) | Financial info / Purchase history | Ödeme kartı bilgisi uygulamaya/sunucuya gelmez (mağaza işler); yalnız satın alma kanıtı ve hak durumu |
-| Yaş beyanı (doğum ay/yıl) ve mağaza/cihaz bölgesinden türetilen ülke kodu; veli onay durumu (veli akışı Ostinato'da kapalı) | Personal info / Other info adayı | Ülke kullanıcıdan istenmez; satıştaki sürümde çağrının bulunup bulunmadığı ve nihai form eşlemesi doğrulanacak |
-| iOS `appTransactionId` | Device or other IDs adayı (yalnız iOS) | Android'de gönderilmez; Play'de ayrı satır gerekmeyebilir, manuel doğrulanacak |
+| Yaş beyanı (doğum ay/yıl) ve mağaza/cihaz bölgesinden türetilen ülke kodu; veli onay durumu (13 yaş altı akışı kapalı; 13 ile rıza yaşı arasında açık) | Personal info / Other info adayı | Ülke kullanıcıdan istenmez; satıştaki sürümde çağrının bulunup bulunmadığı ve nihai form eşlemesi doğrulanacak |
+| iOS `appTransactionId` (yalnız satın alma kanıtının içinde olabilir) | Device or other IDs adayı (yalnız iOS) | Android'de gönderilmez; Play'de ayrı satır gerekmeyebilir, manuel doğrulanacak |
 
 Hesap alanları için App functionality / Account management; güvenlik günlükleri
 için Fraud prevention, security, and compliance amaçları taslak adaylarıdır.

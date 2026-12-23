@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:motion_account/motion_account.dart';
 
-import 'account_deleted_notice.dart';
+import 'account_removal/removal_receipt.dart';
+import 'account_removal/removal_receipt_view.dart';
 import 'app_theme.dart';
 import 'app_theme_preferences.dart';
 import 'auth_callback_failure_notice.dart';
@@ -12,12 +13,14 @@ final class OstinatoIdentityGate extends StatelessWidget {
     super.key,
     required this.runtime,
     required this.child,
-    this.accountDeleted,
+    this.removalReceipts,
   });
 
   final MotionAccountRuntime runtime;
   final Widget child;
-  final ValueNotifier<AccountDeleted?>? accountDeleted;
+
+  /// Shown above the gate: the account of a receipt is gone by then.
+  final RemovalReceipts? removalReceipts;
 
   @override
   Widget build(BuildContext context) {
@@ -38,9 +41,9 @@ final class OstinatoIdentityGate extends StatelessWidget {
         child: child,
       ),
     );
-    final deleted = accountDeleted;
-    return deleted == null
+    final receipts = removalReceipts;
+    return receipts == null
         ? gate
-        : AccountDeletedNotice(deleted: deleted, child: gate);
+        : RemovalReceiptHost(receipts: receipts, child: gate);
   }
 }

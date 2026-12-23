@@ -70,6 +70,14 @@ const bool ostinatoProgressSyncAvailable = false;
 /// revert the PR); a device that already holds the permanent block keeps it.
 const bool ostinatoParentalConsentEnabled = false;
 
+/// O2-161: keyboard input by cable (`lib/app/midi/`, `MidiInput.swift`,
+/// `MidiInput.kt`). While false the app makes no keyboard object and never
+/// touches the phone's MIDI system. The piano course is closed on its own by
+/// [ostinatoOpenInstruments]. Before this opens: a real cable and keyboard on
+/// both systems, and the piano screen that uses it (O2-164). Nothing is
+/// stored. Rollback: leave this false (or revert the PR).
+const bool ostinatoMidiKeyboardAvailable = false;
+
 /// OST-007: while false the settings row for crash reports is hidden and the
 /// consent answers no, so nothing is asked and nothing is sent. The sender
 /// (`crash_report_release.dart`) and the rules of the consent exist (O2-098):

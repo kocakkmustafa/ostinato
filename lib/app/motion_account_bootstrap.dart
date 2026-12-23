@@ -13,9 +13,11 @@ import 'package:supabase_flutter/supabase_flutter.dart'
     show AuthException, AuthState, FunctionException, LocalStorage;
 
 import 'account_connection.dart';
-import 'account_deleted_notice.dart';
 import 'account_data_directory.dart';
 import 'account_ownership_epoch.dart';
+import 'account_removal/account_removal.dart';
+import 'account_removal/account_removal_dialogs.dart';
+import 'account_removal/removal_receipt.dart';
 import 'account_root_files.dart';
 import 'age_gate_store.dart';
 import 'app_locale.dart';
@@ -80,13 +82,17 @@ Future<MotionAccountRuntime> startMotionRuntime({
   required Future<void> Function(String userId) onDeletedAccount,
   required Future<Iterable<String>> Function() localAccountIds,
   required MotionMembershipCache membershipCache,
+  Iterable<String> leftSessions = const [],
+  @visibleForTesting LocalStorage? storage,
   MotionRuntimeInitializer initialize = MotionAccountRuntime.initialize,
 }) async {
-  final sessionStorage = await createOstinatoSessionStorage(
-    supabaseUrl: _url,
-    marker: SessionInstallMarker(directory: supportRoot),
-    onEvent: logSessionStoreEvent,
-  );
+  final sessionStorage =
+      storage ??
+      await createOstinatoSessionStorage(
+        supabaseUrl: _url,
+        marker: SessionInstallMarker(directory: supportRoot),
+        onEvent: logSessionStoreEvent,
+      );
   return initialize(
     url: _url,
     publishableKey: _publishableKey,
@@ -95,7 +101,10 @@ Future<MotionAccountRuntime> startMotionRuntime({
     onDeletedAccount: onDeletedAccount,
     localAccountIds: localAccountIds,
     membershipCache: membershipCache,
-    sessionStorage: sessionStorage,
+    // O2-060: accounts whose sign-out the last run could not finish.
+    sessionStorage: sessionStorage == null || leftSessions.isEmpty
+        ? sessionStorage
+        : LeftSessionStorage(sessionStorage, leftSessions),
   );
 }
 
@@ -124,9 +133,23 @@ Future<(MotionAccountRuntime, AccountConnection)> initializeMotionAccount({
   final membershipCache = MotionMembershipCache(
     store: OstinatoMembershipRecordStore(directory: supportRoot),
   );
-  Future<void> clearLocalAccountData(String userId) => forgetMembershipThen(
-    membershipCache,
-    () => deleteAccountData(supportRoot, userId),
+  // O2-060: one receipt for each deletion, whichever path reports it.
+  final receipts = RemovalReceipts();
+  final removal = AccountRemoval(
+    root: supportRoot,
+    receipts: receipts,
+    membershipCache: membershipCache,
+  );
+  final leftRemovals = await removal.pending();
+  Future<void> clearLocalAccountData(String userId) => receipts.forDeletion(
+    userId,
+    () => forgetMembershipThen(
+      membershipCache,
+      () => removal.eraseDeleted(
+        userId,
+        () => deleteAccountData(supportRoot, userId),
+      ),
+    ),
   );
   final start =
       startRuntime ??
@@ -139,15 +162,28 @@ Future<(MotionAccountRuntime, AccountConnection)> initializeMotionAccount({
         onDeletedAccount: onDeletedAccount,
         localAccountIds: localAccountIds,
         membershipCache: membershipCache,
+        leftSessions: [
+          for (final left in leftRemovals)
+            if (left.step == RemovalStep.removing) left.accountUserId,
+        ],
       );
   final runtime = await start(
-    onDeletedAccount: (userId) => forgetMembershipThen(
-      membershipCache,
-      () => coordinator.eraseConfirmed(userId),
+    onDeletedAccount: (userId) => receipts.forDeletion(
+      userId,
+      () => forgetMembershipThen(
+        membershipCache,
+        () => removal.eraseDeleted(
+          userId,
+          () => coordinator.eraseConfirmed(userId),
+        ),
+      ),
     ),
     localAccountIds: () async => localAccountIds(supportRoot),
     membershipCache: membershipCache,
   );
+  receipts.signedIn(runtime.account.currentUser?.id);
+  // The files are not waited for.
+  unawaited(removal.finish(leftRemovals, runtime.account));
   return (
     runtime,
     bindMotionAccountRuntime(
@@ -157,6 +193,7 @@ Future<(MotionAccountRuntime, AccountConnection)> initializeMotionAccount({
       ageBlocked: ageBlocked,
       onAgeBlocked: ageGate.markBlocked,
       consentTokenStore: consentTokens,
+      removal: removal,
     ),
   );
 }
@@ -182,7 +219,10 @@ AccountConnection bindMotionAccountRuntime(
   // O2-088: closed by default. Only tests pass another value.
   @visibleForTesting
   bool progressSyncAvailable = ostinatoProgressSyncAvailable,
+  // O2-060: without it a sign-out asks nothing and keeps the data.
+  AccountRemoval? removal,
 }) {
+  removal?.follow(runtime.userId);
   final ownership = AccountOwnershipEpoch(
     runtime: runtime,
     deletionCoordinator: deletionCoordinator,
@@ -241,14 +281,6 @@ AccountConnection bindMotionAccountRuntime(
     return closed;
   }
 
-  // O2-096: gone when somebody signs in again; it is not about that account.
-  final accountDeleted = ValueNotifier<AccountDeleted?>(null);
-  void forgetDeletion() {
-    if (runtime.userId.value != null) accountDeleted.value = null;
-  }
-
-  runtime.userId.addListener(forgetDeletion);
-
   Widget accountPage(BuildContext hostContext) {
     final pageOwnership = ownership.capturePage();
     // OST-044 (D), H-6 (a) and OST-229: shortcut to the store's own
@@ -277,12 +309,13 @@ AccountConnection bindMotionAccountRuntime(
           signUpClosed: parentalConsentEnabled
               ? () => signUpClosed(hostContext)
               : null,
-          onDeleted: ({required localFilesPending}) {
-            if (disposed) return;
-            accountDeleted.value = localFilesPending
-                ? AccountDeleted.localFilesPending
-                : AccountDeleted.done;
-          },
+          removal: removal,
+          askSignOut: () =>
+              askSignOutChoice(hostContext, syncOffered: progressSyncAvailable),
+          onRecentSignInNeeded: () => showRecentSignInNeeded(
+            hostContext,
+            signOut: runtime.account.signOut,
+          ).ignore(),
         ),
         initialPasswordRecovery: runtime.isPasswordRecovery,
         clearLocalData: clearLocalData,
@@ -375,10 +408,9 @@ AccountConnection bindMotionAccountRuntime(
       disposed = true;
       purchaseHub?.dispose();
       progressSync?.dispose();
+      removal?.dispose();
       ownership.dispose();
-      runtime.userId.removeListener(forgetDeletion);
       runtime.dispose();
-      accountDeleted.dispose();
     },
     pageBuilder: accountPage,
     membershipPageBuilder: ostinatoPaidFeaturesAvailable
@@ -386,7 +418,7 @@ AccountConnection bindMotionAccountRuntime(
         : null,
     membershipResume: resume,
     progressSync: progressSync,
-    accountDeleted: accountDeleted,
+    removalReceipts: removal?.receipts,
     startPurchaseListener: ostinatoPaidFeaturesAvailable
         ? () => hub().start()
         : null,
