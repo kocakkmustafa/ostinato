@@ -169,8 +169,10 @@ Counts below are file counts under `content/v1/<course>/`, test files (`*-test.j
 | More guitar lessons | `origin/release/1.0.2`: 240 files, 5 are tests, so 235 lessons; the live text says 240 (it counts tests too) | 274 files, 5 tests, 269 lessons (`python3 tool/count_lessons.py`): 34 more lessons. Row "Guitar course" (open) |
 | More ear training lessons | `origin/release/1.0.2`: 50 files, 2 tests, 48 lessons; the live text says 50 | 71 files, 2 tests, 69 lessons: 21 more lessons. Row "Ear course" (open) |
 | Level 1 of each course is longer (so more is free) | Level 1 = `<course>-s1-*` lesson files: guitar 39, ear 24 (`git ls-tree` on the 1.0.2 tree); live text says 40 and 25 lessons | guitar 49, ear 33 (measured by `tools/validate_store_listing_counts.py`, which the description numbers follow); free scope `lib/app/course_access.dart:15-18` |
-| Ear training lists drills you found tricky, with "Practise again" | `git grep -i "found tricky" origin/release/1.0.2 -- lib assets/l10n` finds nothing; `ear_weak_points*` is not in the 1.0.2 `lib` | `lib/app/course/ear_weak_points_copy.dart:14,25`; card shown by `lib/app/practice/loop/v1_practice_list_screen.dart:519`; inventory row "Ear weak points and review due" (open) |
-| Settings "Help and feedback" row opens the support page | `git grep -i "help and feedback" origin/release/1.0.2 -- lib assets/l10n/en.json` finds nothing; no `settings_help_row.dart` | `lib/app/screens/settings_help_row.dart:88`, placed in Settings at `lib/app/screens/settings_screen.dart:142`; string in `assets/l10n/en.json` |
+| Ear training lists drills you found tricky, with "Practise again" | `git grep -i "found tricky" origin/release/1.0.2 -- lib assets/l10n` finds nothing; `ear_weak_points*` is not in the 1.0.2 `lib` | `lib/app/course/ear_weak_points_copy.dart:14,25`; card shown by `lib/app/practice/loop/v1_practice_list_screen.dart:626`; inventory row "Ear weak points and review due" (open) |
+| Settings "Help and feedback" row opens the support page | `git grep -i "help and feedback" origin/release/1.0.2 -- lib assets/l10n/en.json` finds nothing; no `settings_help_row.dart` | `lib/app/screens/settings_help_row.dart:88`, placed in Settings at `lib/app/screens/settings_screen.dart:182`; string in `assets/l10n/en.json` |
+
+Read again 2026-12-23 at `3b91ede1` (O2-115): the two quoted app labels ("Practise again", "Help and feedback") stand in all 14 texts exactly as in `assets/l10n/<lang>.json`; file pointers and quoted strings here and in the table of descriptions are those of that commit. The 1.0.2 column was not read again.
 
 ## Left out of the what's-new text (not provable as new)
 
@@ -178,7 +180,8 @@ Counts below are file counts under `content/v1/<course>/`, test files (`*-test.j
 - Large-text layout, keyboard navigation, reduce-motion, contrast work: the inventory lists accessibility as covered by widget tests only, and absence in 1.0.2 was not proven.
 - Clearer error and account messages: no single string pair was proven absent in 1.0.2.
 - Per-note marking, ear drills, clapping, level tests, tuner, setup wizard, streak and weekly goal, left-handed and colour-blind display: already in the live 1.0.2 text.
-- Everything closed by a flag (camera, listen-try-fix-repeat, voice and piano, sync, crash reporting, parental consent). No "coming soon".
+- Naming an open string by ear, and lessons with chord charts, putting steps in order and chart signs (O2-143, O2-146): they are part of "More lessons"; a line of their own waits for a sound check on a phone.
+- Everything closed by a flag (camera, listen-try-fix-repeat, voice and piano, music keyboard, sync, crash reporting, parental consent). No "coming soon".
 
 ## Claims in the two descriptions: evidence on main
 
@@ -192,11 +195,11 @@ These are the descriptions' claims, not news. Rows are those of Table B in `docs
 | 4 | Tempo ladder and "Wait for me" | `assets/l10n/en.json`: "The tempo ladder", "Wait for me: On" |
 | 5 | The weekly goal counts the days of practice, the streak the weeks that reach it; results are saved on this phone and not synced between devices | Row "Weekly goal and weekly streak (local)" (open); `PRIVACY-DECLARATIONS-2.0.md` table 1 rows 9 and 10; flag `ostinatoProgressSyncAvailable` false. The declarations do not verify OS backup, so the text does not say results never leave the phone. |
 | 6 | Totals and per-course lesson and test counts | `python3 tool/count_lessons.py` (guitar 269 + 5, ear 69 + 2, total 338 + 7 at this main); gate `tools/validate_store_listing_counts.py` |
-| 7 | Level tests go part by part | Row "Level tests (part by part)" (open); `assets/l10n/en.json` "retake only that part" |
+| 7 | Level tests go part by part | Row "Level tests (part by part)" (open); `assets/l10n/en.json` "retake only that part". The guitar level 1 test offers only its ear part as questions (O2-143, O2-146); that part alone does not pass the test |
 | 8 | Ear drills on intervals, chords, scales, rhythm, melody; clapping lessons | Row "Ear course" (open); `ostinatoEarTrainingOpen` true; clapping measurement on a phone is "device" in the inventory: not verified on a device |
 | 9 | Drills you found tricky are listed and can be practised again | Row "Ear weak points and review due" (open) |
 | 10 | Singing is not measured, self-reported | `assets/l10n/en.json` "SELF-REPORTED" |
-| 11 | Free tuner, auto, manual, chromatic, Drop D, DADGAD | Row "Tuner" (open); `assets/l10n/en.json` "Drop D", "DADGAD"; `lib/app/screens/library_screen.dart:219` ("a free tool") |
+| 11 | Free tuner, auto, manual, chromatic, Drop D, DADGAD | Row "Tuner" (open); `assets/l10n/en.json` "Drop D", "DADGAD"; `lib/app/screens/library_screen.dart:231` ("a free tool") |
 | 12 | Setup wizard (placement, room noise, latency, tuning) | Row "Setup wizard and room calibration" (open) |
 | 13 | Left-handed view, colour-blind-friendly colours, shapes and symbols | Row "Settings: ... left-handed and colour-blind display" (open); `test/practice_display_test.dart` |
 | 14 | App and course text in 14 languages | Row "14 languages" (open) |
