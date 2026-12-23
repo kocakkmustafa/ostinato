@@ -116,6 +116,8 @@ Future<MotionAccountRuntime> startMotionRuntime({
 Future<(MotionAccountRuntime, AccountConnection)> initializeMotionAccount({
   @visibleForTesting Directory? supportDirectory,
   @visibleForTesting MotionRuntimeStarter? startRuntime,
+  // O2-090: closed by default. Only tests pass another value.
+  @visibleForTesting bool progressSyncAvailable = ostinatoProgressSyncAvailable,
 }) async {
   final supportRoot =
       supportDirectory ?? await getApplicationSupportDirectory();
@@ -196,6 +198,8 @@ Future<(MotionAccountRuntime, AccountConnection)> initializeMotionAccount({
       ageBlocked: ageBlocked,
       onAgeBlocked: ageGate.markBlocked,
       consentTokenStore: consentTokens,
+      progressSyncAvailable: progressSyncAvailable,
+      supportDirectory: supportRoot,
       removal: removal,
     ),
   );
@@ -222,6 +226,8 @@ AccountConnection bindMotionAccountRuntime(
   @visibleForTesting NewPurchaseCheck? purchaseCheck,
   // O2-088: closed by default. Only tests pass another value.
   @visibleForTesting bool progressSyncAvailable = ostinatoProgressSyncAvailable,
+  // Where the accounts' files are; null: asked of the platform.
+  Directory? supportDirectory,
   // O2-060: without it a sign-out asks nothing and keeps the data.
   AccountRemoval? removal,
 }) {
@@ -430,6 +436,9 @@ AccountConnection bindMotionAccountRuntime(
             ownership,
             runtime.identityVerification,
           ]),
+          directoryProvider: supportDirectory == null
+              ? null
+              : () async => supportDirectory,
         )
       : null;
 
