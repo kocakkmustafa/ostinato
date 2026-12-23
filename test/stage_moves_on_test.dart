@@ -370,6 +370,32 @@ void main() {
       await t.runAsync(audio.dispose);
     });
 
+    testWidgets('an answer that arrives while Play asks for the membership', (
+      t,
+    ) async {
+      final rig = Rig05f();
+      final reading = Completer<bool>();
+      final asking = Completer<bool>();
+      var member = Future<bool>.value(true);
+      final records = _Records(before(firstPaid.id));
+      await show(t, stage(rig, records, paid: () => member));
+      expect(shown(t), firstPaid.id);
+      member = reading.future;
+      await openSettingsFromStage(t);
+      records.complete(firstPaid.id);
+      await closePage(t);
+      await tap(t, find.byKey(const Key('stage-layer-close')));
+      member = asking.future;
+      await t.tap(find.byKey(const Key('practice-start')));
+      await t.pump();
+      reading.complete(true);
+      await frames(t, 3);
+      expect(shown(t), firstPaid.id, reason: 'not rebuilt under the start');
+      asking.complete(false);
+      await frames(t, 3);
+      await dispose05f(t, rig);
+    });
+
     testWidgets('an answer that arrives during a run is not lost', (t) async {
       final rig = Rig05f();
       final slow = Completer<bool>();
