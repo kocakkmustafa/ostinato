@@ -26,8 +26,8 @@
       "tr": "Uygulama yumuşak notalarını orta gürlükteki do'nla karşılaştırır ve her perdeyi denetler. Yumuşak notalar çoğu zaman biraz düşer; onları kafanda biraz daha yüksek duy."
     },
     {
-      "en": "Never shout. Your strongest sound is only your comfortable strong voice.",
-      "tr": "Asla bağırma. En güçlü sesin yalnız rahat, güçlü sesindir."
+      "en": "Never shout. Strong here means the voice you use to talk to someone across a quiet room, never a shout.",
+      "tr": "Asla bağırma. Burada güçlü, sessiz bir odanın öbür ucundaki biriyle konuşurken kullandığın ses demektir, asla bağırma değil."
     }
   ],
   "referenceAudio": {
@@ -55,8 +55,8 @@
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "Each of the three soft notes is at least 6 dB softer than your medium do and within 35 cents of its target.",
-        "tr": "Üç yumuşak notanın her biri orta gürlükteki do'ndan en az 6 dB hafif ve hedefinin 35 cent içindedir."
+        "en": "Each of the three soft notes is at least 6 dB softer than your medium do and within 35 cents of its target. The difference in loudness is only a hint and never fails the task.",
+        "tr": "Üç yumuşak notanın her biri orta gürlükteki do'ndan en az 6 dB hafif ve hedefinin 35 cent içindedir. Ses yüksekliği farkı yalnızca ipucudur ve görevi asla bozmaz."
       }
     }
   },
@@ -93,8 +93,8 @@
         "tr": "Doğru, ama yeterince yumuşak değil: orta gürlükteki do'nun 6 dB altına inmiyor."
       },
       "fix": {
-        "en": "Sing the medium do a little fuller, then let the soft notes really back off, as if singing to someone close by.",
-        "tr": "Orta gürlükteki do'yu biraz daha dolgun söyle, sonra yumuşak notalarda gerçekten geri çekil; yakınındaki birine söyler gibi."
+        "en": "Keep the medium do as it was, then let the soft notes really back off, as if singing to someone close by.",
+        "tr": "Orta do'yu olduğu gibi bırak, sonra yumuşak notaları yanındaki birine söyler gibi gerçekten hafiflet."
       }
     },
     {

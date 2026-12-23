@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
+import 'package:motion_account/motion_account.dart' show MotionAgeStatus;
 
 import 'account_removal/removal_receipt.dart';
 import 'membership_resume.dart';
@@ -49,10 +50,14 @@ class AccountConnection {
     this.startPurchaseListener,
     this.progressSync,
     this.removalReceipts,
+    this.ageStatus,
   });
 
   /// O2-060: what was removed after a deletion or a sign-out, until it is read.
   final RemovalReceipts? removalReceipts;
+
+  /// What the account knows about the age of its owner. Null: nothing is known.
+  final Future<MotionAgeStatus> Function()? ageStatus;
 
   /// OST-119 (b): starts the app's single store purchase listener at launch,
   /// so a purchase approved later (Ask-to-Buy, Play parental approval) is

@@ -11,8 +11,8 @@
       "tr": "p (piyano) hafif, f (forte) güçlü demektir. Bu kursta ikisi de bir sayaçtaki sayıya göre değil, kendi sesine göre ölçülür."
     },
     {
-      "en": "Your f is your comfortable strong voice, never a shout.",
-      "tr": "Senin f'in rahat güçlü sesindir, asla bağırma değildir."
+      "en": "Strong here means the voice you use to talk to someone across a quiet room, never a shout.",
+      "tr": "Burada güçlü, sessiz bir odanın öbür ucundaki biriyle konuşurken kullandığın ses demektir, asla bağırma değil."
     },
     {
       "en": "Your p is soft but still a clear tone, not a whisper. If the meter says “Couldn't hear”, your p is a little too soft.",
@@ -44,8 +44,8 @@
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "In at least 2 of the 3 pairs, f is at least 5 dB above p, and both hums stay within 40 cents of the same note.",
-        "tr": "3 çiftin en az 2'sinde f, p'den en az 5 dB yüksek ve iki mırıldanma da aynı notaya 40 cent içinde kalır."
+        "en": "In at least 2 of the 3 pairs, f is at least 5 dB above p, and both hums stay within 40 cents of the same note. The difference in loudness is only a hint and never fails the task.",
+        "tr": "3 çiftin en az 2'sinde f, p'den en az 5 dB yüksek ve iki mırıldanma da aynı notaya 40 cent içinde kalır. Ses yüksekliği farkı yalnızca ipucudur ve görevi asla bozmaz."
       }
     }
   },

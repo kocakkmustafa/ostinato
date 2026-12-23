@@ -26,8 +26,8 @@
       "tr": "İki dönüş sırayla gelir, her biri dört kez. Her dönüşten sonra dinlen."
     },
     {
-      "en": "Start light and slow. If the throat tightens, stop and rest.",
-      "tr": "Hafif ve yavaş başla. Boğaz sıkışırsa dur ve dinlen."
+      "en": "Start light and slow. If your throat feels tight, stop singing for today.",
+      "tr": "Hafif ve yavaş başla. Boğazın sıkışırsa bugünlük söylemeyi bırak."
     }
   ],
   "referenceAudio": {
@@ -59,6 +59,7 @@
   "safety": [
     "Ç",
     "V1",
+    "V2",
     "V5"
   ],
   "prerequisites": [],

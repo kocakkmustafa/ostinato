@@ -50,8 +50,8 @@
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "Level 3 pitch and timing accuracy. Staccato notes end in silence, legato bars have no gaps, and each accent is at least 3 dB above the notes around it.",
-        "tr": "Seviye 3 perde ve zamanlama ölçütü. Staccato notalar sessizlikle biter, bağlı ölçülerde boşluk olmaz ve her vurgu çevresindeki notalardan en az 3 dB yüksektir."
+        "en": "Level 3 pitch and timing accuracy. Staccato notes end in silence, legato bars have no gaps, and each accent is at least 3 dB above the notes around it. The difference in loudness is only a hint and never fails the task.",
+        "tr": "Seviye 3 perde ve zamanlama ölçütü. Staccato notalar sessizlikle biter, bağlı ölçülerde boşluk olmaz ve her vurgu çevresindeki notalardan en az 3 dB yüksektir. Ses yüksekliği farkı yalnızca ipucudur ve görevi asla bozmaz."
       }
     }
   },
