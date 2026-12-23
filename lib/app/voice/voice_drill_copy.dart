@@ -277,7 +277,7 @@ abstract final class VoiceDrillCopy {
   );
   static const UiCopy _phrasesKnownNoBreathMarks = (
     'You know where the phrases are. No breath is marked.',
-    'Cümlelerin yerini biliyorsun. Hiç nefes işaretli değil.',
+    'Cümlelerin yerini biliyorsun. Hiçbir nefes yeri işaretli değil.',
   );
   static const UiCopy _onePhraseKeepsSlipping = (
     'One phrase keeps slipping.',
