@@ -61,6 +61,8 @@ Platform notes found by that search: store product ids and store links differ (`
 | **Account and sign-in** | | | | | |
 | Email and password sign-up and sign-in, confirmation resend, password reset, password change, sign-out | open (Core package pinned at `d8d63cc9`) | same; session kept in Keychain or Keystore store | `lib/app/motion_account_bootstrap.dart`, `lib/app/session/` | `test/motion_account_consumer_test.dart`, `test/keychain_session_storage_test.dart` | live, secret (build defines) |
 | Account deletion | open | same | Core `deleteCommonAccount`, `lib/app/account_data_*.dart` | `test/account_delete_*_test.dart` | live |
+| Choice at sign-out to remove the account's data from the phone; receipt after it and after an account deletion | open | same | `lib/app/account_removal/` | `test/o2_060_*_test.dart` | device |
+| Answer when the server asks for a recent sign-in before a new password | open; heard only once the live setting is on | same | `lib/app/ownership_guarded_account_client.dart` | `test/o2_060_removal_receipt_view_test.dart` | live |
 | **Age gate and parental consent** | | | | | |
 | Age gate (under-13 sign-up blocked, only the fact kept on device) | open | same | `lib/app/age_gate_store.dart` | `test/age_gate_store_test.dart`, `test/age_gate_binding_test.dart` | none |
 | Parental consent for under-13 | closed by flag `ostinatoParentalConsentEnabled` | same | `lib/app/parental_consent/` | `test/parental_consent_test.dart` | founder, live, secret |

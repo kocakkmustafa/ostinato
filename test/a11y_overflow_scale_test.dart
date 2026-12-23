@@ -9,6 +9,10 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ostinato/app/account_connection.dart';
+import 'package:ostinato/app/account_removal/account_removal.dart';
+import 'package:ostinato/app/account_removal/account_removal_dialogs.dart';
+import 'package:ostinato/app/account_removal/removal_receipt.dart';
+import 'package:ostinato/app/account_removal/removal_receipt_view.dart';
 import 'package:ostinato/app/content.dart';
 import 'package:ostinato/app/crash_report/stored_crash_report_consent.dart';
 import 'package:ostinato/app/crash_report/crash_report_setting_card.dart';
@@ -351,6 +355,72 @@ void main() {
         expect(lines, findsNWidgets(4), reason: id);
         expect(t.takeException(), isNull, reason: id);
         expect(clippedParagraphs(t), isEmpty, reason: id);
+      });
+    }
+  }
+
+  // O2-060: the question at a sign-out, the refusal of a password change and
+  // the receipt with every line it can have. Each answer can be reached.
+  for (final lang in overflowLanguages) {
+    for (final scale in overflowScales) {
+      final id = 'account-removal [$lang]/${scale}x';
+      testWidgets(id, (t) async {
+        final receipts = RemovalReceipts();
+        addTearDown(receipts.dispose);
+        late BuildContext page;
+        await pumpOverflowScreen(
+          t,
+          screen: RemovalReceiptHost(
+            receipts: receipts,
+            child: Builder(
+              builder: (context) {
+                page = context;
+                return const Scaffold();
+              },
+            ),
+          ),
+          repo: ctx.repo,
+          cue: ctx.cue,
+          language: lang,
+          scale: scale,
+        );
+        Future<void> tap(String key) async {
+          await t.pumpAndSettle();
+          expect(t.takeException(), isNull, reason: '$id $key');
+          expect(clippedParagraphs(t), isEmpty, reason: '$id $key');
+          final button = find.byKey(Key(key));
+          await t.ensureVisible(button);
+          await t.pumpAndSettle();
+          await t.tap(button);
+          await t.pumpAndSettle();
+        }
+
+        for (final MapEntry(key: answer, value: choice) in {
+          'sign-out-keep': SignOutChoice.keepData,
+          'sign-out-remove': SignOutChoice.removeData,
+          'sign-out-cancel': null,
+        }.entries) {
+          final asked = askSignOutChoice(page, syncOffered: true);
+          await tap(answer);
+          expect(await asked, choice, reason: id);
+        }
+        var signedOut = false;
+        final told = showRecentSignInNeeded(
+          page,
+          signOut: () async => signedOut = true,
+        );
+        await tap('recent-sign-in-sign-out');
+        await told;
+        expect(signedOut, isTrue, reason: id);
+
+        receipts.add(
+          RemovalKind.accountDeleted,
+          finished: false,
+          accountUserId: 'a',
+        );
+        await tap('removal-receipt-copy');
+        await tap('removal-receipt-close');
+        expect(receipts.value, isNull, reason: id);
       });
     }
   }
