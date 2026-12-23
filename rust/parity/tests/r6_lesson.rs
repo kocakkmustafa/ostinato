@@ -249,6 +249,9 @@ fn with_defaults(source: &Value) -> Value {
                 clap.insert("ties".to_owned(), json!(false));
             }
         }
+        if let Some(line) = m.get_mut("line").and_then(Value::as_object_mut) {
+            line.entry("lines").or_insert(json!(1));
+        }
     }
     let mut all = source.clone();
     let fields = all.as_object_mut().unwrap();

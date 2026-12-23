@@ -180,6 +180,9 @@ Json withDefaults(Json source) {
   void tidy(Json m) {
     m.removeWhere((k, v) => v == null || (k != 'values' && _isEmptyList(v)));
     if (m['clap'] case final Map<dynamic, dynamic> clap) clap['ties'] ??= false;
+    if (m['line'] case final Map<dynamic, dynamic> line) {
+      line.putIfAbsent('lines', () => 1);
+    }
   }
 
   (all['referenceAudio'] as Json).removeWhere((_, v) => v == null);
@@ -686,11 +689,15 @@ List<Json> buildLessonCases(Json bases) {
   ]);
 
   for (final base in ['plain', 'clap', 'test']) {
-    values(base, ['practice', 'line'], [
-      null, 'x', <String, Object>{}, _keyLine, //
-      for (final f in V1KeyForm.values) {..._keyLine, 'form': f.name},
-      for (final n in [null, '2', 0, 1, 8, 9]) {..._keyLine, 'lines': n},
-    ]);
+    values(
+      base,
+      ['practice', 'line'],
+      [
+        null, 'x', <String, Object>{}, _keyLine, //
+        for (final f in V1KeyForm.values) {..._keyLine, 'form': f.name},
+        for (final n in [null, '2', 0, 1, 8, 9]) {..._keyLine, 'lines': n},
+      ],
+    );
   }
   for (final (name, tempo, sequence) in [
     ('without a tempo', null, null),
