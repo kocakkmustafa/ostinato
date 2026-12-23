@@ -248,14 +248,15 @@ final class VoiceState {
         return next;
       case VoiceFeeling.oneNote:
         final day = voiceDay(now);
-        // R1: in module 15 the exercise ends at that note.
+        // R1: in module 15 the exercise ends at that note, on the day it was
+        // sung, also when the answer comes the next morning.
         final rangeWork = VoiceTaskRules(
           lessonId: runningLesson ?? '',
         ).isRangeWork;
         return next.copyWith(
           leftOutOn: day,
           leftOut: {if (leftOutOn == day) ...leftOut, ?note},
-          rangeEndedOn: rangeWork ? day : null,
+          rangeEndedOn: rangeWork ? voiceDay(runningSince ?? now) : null,
         );
       case VoiceFeeling.tight:
         // A pause that ended today was a tight throat; this is the second one.

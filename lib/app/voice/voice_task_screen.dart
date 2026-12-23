@@ -440,14 +440,7 @@ class _VoiceTaskScreenState extends State<VoiceTaskScreen> {
     }
     return [
       _p(_taskText()),
-      if (_s.ownWindow case final window?)
-        _p(
-          _t(VoiceCopy.ownWindow, {
-            'v0': midiNoteName(window.low),
-            'v1': midiNoteName(window.high),
-          }),
-          key: const Key('voice-window'),
-        ),
+      ..._window(),
       if (plan != null) ...[
         _p(_t(VoiceCopy.ownOctave), style: _small),
         if (plan.kind == VoicePlanKind.part)
@@ -650,6 +643,18 @@ class _VoiceTaskScreenState extends State<VoiceTaskScreen> {
   );
 
   /// The clock of the sung task runs. The way to stop is always in sight.
+  /// Before and while singing: a long piece is not remembered.
+  List<Widget> _window() => [
+    if (_s.ownWindow case final window?)
+      _p(
+        _t(VoiceCopy.ownWindow, {
+          'v0': midiNoteName(window.low),
+          'v1': midiNoteName(window.high),
+        }),
+        key: const Key('voice-window'),
+      ),
+  ];
+
   List<Widget> _running() {
     if (_task.kind == VoiceTaskKind.measure) return _measuring();
     final tracker = _s.tracker;
@@ -672,6 +677,7 @@ class _VoiceTaskScreenState extends State<VoiceTaskScreen> {
         : null;
     return [
       _p(_taskText()),
+      ..._window(),
       if (_task.items.length > 1)
         _p(
           _t(VoiceCopy.countOf, {'v0': _s.item + 1, 'v1': _task.items.length}),

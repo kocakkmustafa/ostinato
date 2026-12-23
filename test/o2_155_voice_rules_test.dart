@@ -518,6 +518,15 @@ void main() {
       VoiceGateStep.edgeTomorrow,
     );
     expect(after(VoiceFeeling.oneNote, sung: fast), VoiceGateStep.open);
+    final morning = noon.add(const Duration(hours: 20));
+    expect(
+      wide
+          .started(noon, cool)
+          .stopped(noon)
+          .felt(VoiceFeeling.oneNote, morning, note: 60)
+          .rangeEndedOn,
+      voiceDay(noon),
+    );
   });
 
   test('the first-time text goes away after it was read again', () {

@@ -136,6 +136,17 @@ void main() {
     expect(k('voice-result'), findsNothing);
   });
 
+  testWidgets('the notes of today stand before and while singing', (t) async {
+    final rig = VoiceScreenRig('voc-s4-test');
+    rig.source.route = AudioRoute.bluetooth;
+    await open(t, rig);
+    expect(k('voice-window'), findsOneWidget);
+    await tap(t, 'voice-start');
+    await tap(t, 'voice-no-mic-start');
+    expect(k('voice-stop'), findsOneWidget);
+    expect(k('voice-window'), findsOneWidget);
+  });
+
   testWidgets('without the microphone: sample, sing, answer, done', (t) async {
     final rig = VoiceScreenRig('voc-s1-m02-03');
     rig.source.route = AudioRoute.bluetooth;
