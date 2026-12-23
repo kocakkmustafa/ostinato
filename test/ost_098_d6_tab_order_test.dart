@@ -223,6 +223,7 @@ const List<String> _practiceOrder = <String>[
   'text:Calibrate for timing',
   'text:Listen at ♩=50',
   'text:Start',
+  'ghost-toggle', // O2-073
 ];
 
 const List<String> _resultOrder = <String>[

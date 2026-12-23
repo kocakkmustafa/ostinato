@@ -28,6 +28,7 @@ import 'package:ostinato/app/practice/loop/practice_loop_screen.dart';
 import 'package:ostinato/app/practice/loop/practice_progress_store.dart';
 import 'package:ostinato/app/practice/loop/reference_listen.dart';
 import 'package:ostinato/app/practice/loop/reference_passage.dart';
+import 'package:ostinato/app/practice/practice_audio_input.dart';
 import 'package:ostinato/app/practice/setup/audio_environment.dart';
 import 'package:ostinato/app/practice/setup/setup_profile_store.dart';
 import 'package:ostinato/app/practice/setup/setup_wizard_screen.dart';
@@ -370,13 +371,13 @@ Widget _practice({
   ReferenceListenController? listen,
   GhostLevel? help,
   Future<bool> Function()? beforeStart,
-  bool Function()? startWanted,
+  PracticeStartHost? startHost,
   ValueChanged<bool>? onPreview,
 }) => PracticeLoopScreen(
   listenController: listen,
   ghostLevel: help,
   beforeStart: beforeStart,
-  startWanted: startWanted,
+  startHost: startHost,
   onPreviewChanged: onPreview,
   lesson: V1Lesson.fromJson(
     jsonDecode(File('content/v1/gtr/gtr-s1-m02-02.json').readAsStringSync()),
@@ -694,9 +695,10 @@ void main() {
   _case('first three minutes: a refusal keeps the way to the permission', (
     tester,
   ) async {
+    var left = 0;
     final phone = await _open(
       tester,
-      () => FirstThreeMinutesScreen(onOpenLibrary: () {}),
+      () => FirstThreeMinutesScreen(onDone: () => left++),
     );
     await _tap(tester, 'fm-choice-voice');
     await _settle(tester);
@@ -704,6 +706,9 @@ void main() {
     await _tap(tester, 'fm-voice-allow');
     await _settle(tester);
     expect(find.textContaining(_missing), findsOneWidget);
+    // Beside asking again: tapping, and the direct way to practice (O2-074).
+    expect(find.byKey(const Key('fm-voice-fallback')), findsOneWidget);
+    expect(find.byKey(const Key('fm-practice')), findsOneWidget);
     phone.permissionWindow(PermissionStatus.permanentlyDenied);
     await _tap(tester, 'fm-voice-allow');
     await _settle(tester);
@@ -712,6 +717,8 @@ void main() {
     await _settle(tester);
     expect(phone.settingsOpened, 1);
     expect(find.byKey(const Key('fm-voice-fallback')), findsOneWidget);
+    await _tap(tester, 'fm-practice');
+    expect(left, 1);
   });
 
   _case('allowed on an earlier day: the first tap after opening the app '
@@ -849,7 +856,7 @@ void main() {
   ) async {
     final phone = await _open(
       tester,
-      () => FirstThreeMinutesScreen(onOpenLibrary: () {}),
+      () => FirstThreeMinutesScreen(onDone: () {}),
     );
     await _tap(tester, 'fm-choice-voice');
     await _settle(tester);
@@ -909,13 +916,17 @@ void main() {
       'preview and no start; the next Play starts', (tester) async {
     var asked = Completer<bool>();
     var wanted = true;
+    var dropped = 0;
     final previews = <bool>[];
     final phone = await _open(
       tester,
       () => _practice(
         help: GhostLevel.recall,
         beforeStart: () => asked.future,
-        startWanted: () => wanted,
+        startHost: PracticeStartHost(
+          wanted: () => wanted,
+          dropped: () => dropped++,
+        ),
         onPreview: previews.add,
       ),
     );
@@ -927,6 +938,7 @@ void main() {
     await tester.pump(const Duration(seconds: 4));
     expect(previews, isEmpty);
     expect(phone.starts, isEmpty);
+    expect(dropped, 1);
     wanted = true;
     asked = Completer<bool>()..complete(true);
     await _tap(tester, 'practice-start');
@@ -934,6 +946,51 @@ void main() {
     await tester.pump(const Duration(seconds: 2));
     await _settle(tester);
     expect(previews, [true, false]);
+    expect(phone.starts, ['playAndRecord']);
+    expect(dropped, 1, reason: 'a start that came is not dropped');
+  });
+
+  _case('practice: the app goes away during the preview: the start is told as '
+      'dropped', (tester) async {
+    var dropped = 0;
+    final phone = await _open(
+      tester,
+      () => _practice(
+        help: GhostLevel.recall,
+        startHost: PracticeStartHost(
+          wanted: () => true,
+          dropped: () => dropped++,
+        ),
+      ),
+    );
+    await _tap(tester, 'practice-start');
+    await tester.pump(const Duration(seconds: 1));
+    phone.loseForeground();
+    await tester.pump(const Duration(seconds: 4));
+    expect(phone.starts, isEmpty);
+    expect(dropped, 1);
+    phone.regainForeground();
+    await _settle(tester);
+    expect(phone.starts, isEmpty);
+  });
+
+  _case('practice: a second Play while the first waits asks nothing again', (
+    tester,
+  ) async {
+    var asked = 0;
+    final phone = await _open(
+      tester,
+      () => _practice(
+        beforeStart: () async => ++asked == 1, // a second answer would refuse
+      ),
+    );
+    phone.permissionWindow(PermissionStatus.granted);
+    await _tap(tester, 'practice-start');
+    await tester.pump(const Duration(milliseconds: 100));
+    await _tap(tester, 'practice-start');
+    await _settle(tester);
+    expect(asked, 1);
+    expect(phone.windows, 1);
     expect(phone.starts, ['playAndRecord']);
   });
 

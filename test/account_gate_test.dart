@@ -7,9 +7,11 @@ import 'package:ostinato/app/design/app_scope.dart';
 import 'package:ostinato/app/design/ostinato_theme.dart';
 import 'package:ostinato/app/onboarding_store.dart';
 import 'package:ostinato/app/screens/lesson_scored_screen.dart';
-import 'package:ostinato/app/screens/library_screen.dart';
 import 'package:ostinato/app/screens/setup_check_screen.dart';
+import 'package:ostinato/app/stage/stage_home_screen.dart';
 import 'package:ostinato/main.dart';
+
+import 'support/stage_root.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -40,35 +42,36 @@ void main() {
     await tester.runAsync(() async {
       await Future<void>.delayed(const Duration(milliseconds: 30));
     });
-    await tester.pumpAndSettle();
+    await settleStageRoot(tester);
     expect(find.text('ACCOUNT_PAGE_TEST'), findsNothing);
-    expect(find.byType(LibraryScreen), findsOneWidget);
+    expect(find.byType(StageHomeScreen), findsOneWidget);
 
     userId.value = first;
-    await tester.pumpAndSettle();
-    expect(find.byType(LibraryScreen), findsOneWidget);
+    await settleStageRoot(tester);
+    expect(find.byType(StageHomeScreen), findsOneWidget);
     expect(
       tester.widget<MaterialApp>(find.byType(MaterialApp)).key,
       const ValueKey<String>('ostinato-account-$first'),
     );
-    await tester.tap(find.text('⚙'));
-    await tester.pumpAndSettle();
+    await openSettingsFromStage(tester);
     expect(find.text('Account'), findsOneWidget);
     await tester.tap(find.text('Account'));
-    await tester.pumpAndSettle();
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 500));
     expect(find.text('ACCOUNT_PAGE_TEST'), findsOneWidget);
 
     userId.value = second;
-    await tester.pumpAndSettle();
+    await settleStageRoot(tester);
     expect(
       tester.widget<MaterialApp>(find.byType(MaterialApp)).key,
       const ValueKey<String>('ostinato-account-$second'),
     );
 
     userId.value = null;
-    await tester.pumpAndSettle();
+    await settleStageRoot(tester);
     expect(find.text('ACCOUNT_PAGE_TEST'), findsNothing);
-    expect(find.byType(LibraryScreen), findsOneWidget);
+    expect(find.byType(StageHomeScreen), findsOneWidget);
+    await dropStage(tester);
   });
 
   Future<void> tapSetupCheck(

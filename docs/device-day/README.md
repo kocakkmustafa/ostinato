@@ -20,7 +20,7 @@ Amaç: yeni ekranları (bayrakları) açmanın ön şartı olan gerçek cihaz ka
 
 ## Gün akışı (≈2,5 saat; 2-3 cihaz için, 5 cihazda ≈3 saat)
 
-0. Hazırlık: 22 Kas 12:00 main donar; 13:30'a dek iki profil derlemesi hazır ([`PROFIL-DERLEME.md`](PROFIL-DERLEME.md) §6).
+0. Hazırlık: 22 Kas 12:00 main donar; 13:30'a dek profil derlemesi hazır ([`PROFIL-DERLEME.md`](PROFIL-DERLEME.md) §6).
 1. Kurulum (20 dk): [`PROFIL-DERLEME.md`](PROFIL-DERLEME.md); yakalama sertifikası telefona kurulur ([`SEC-OST-01-YAKALAMA.md`](SEC-OST-01-YAKALAMA.md)).
 2. Cihaz turu (cihaz başına ≈15 dk): [`TUR-LISTESI.md`](TUR-LISTESI.md); sonuçlar [`CIHAZ-TABLOSU.md`](CIHAZ-TABLOSU.md)'na; kare süresi ve izin reddi [`FLAG-21-OLCUM.md`](FLAG-21-OLCUM.md) yöntemiyle.
 3. Ağ yakalama (20 dk, cihaz 1): SEC-OST-01.
@@ -30,7 +30,7 @@ Amaç: yeni ekranları (bayrakları) açmanın ön şartı olan gerçek cihaz ka
 
 ## Gün öncesi karar gerektirenler (ayrıntı ilgili belgede)
 
-- **K1, bayraklar:** `lib/app/ostinato_release_policy.dart` içindeki yeni yüzey bayrakları (`ostinatoFirstThreeMinutesOpen`, `ostinatoStageHomeEnabled`, `ostinatoListenTryFixRepeatOpen`, `ostinatoGhostScreenOpen`) `const bool` ve **kapalıdır**; yalnız `ostinatoStageHomeEnabled` ile `ostinatoGhostScreenOpen` cihaz günü profil derlemesinde `--dart-define` ile açılır, mağaza derlemesinde asla ([`PROFIL-DERLEME.md`](PROFIL-DERLEME.md) §6). Diğer ikisi kapalı kalır; kapalı derlemede tur adımlarının bir kısmı (ör. ilk üç dakika) görünmez.
+- **K1, bayraklar:** kapandı. Sahne, azalan rehberler ve ilk üç dakika üründedir; cihaz günü define'ı kalmadı ([`PROFIL-DERLEME.md`](PROFIL-DERLEME.md) §4). `ostinatoListenTryFixRepeatOpen` ve kamera kapalıdır.
 - **K2, imza/hesap adımları** [`PROFIL-DERLEME.md`](PROFIL-DERLEME.md) §5'te kimin yapacağıyla işaretlidir.
 
 ## Kapsam dışı

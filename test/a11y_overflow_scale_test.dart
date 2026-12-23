@@ -29,6 +29,7 @@ import 'package:ostinato/app/screens/progress_export_card.dart';
 import 'package:ostinato/app/screens/progress_sync_card.dart';
 import 'package:ostinato/app/screens/review_screen.dart';
 import 'package:ostinato/app/screens/settings_screen.dart';
+import 'package:ostinato/app/stage/stage_intro_screen.dart';
 import 'package:ostinato/app/sync/progress_sync.dart';
 import 'package:ostinato/main.dart' show OstinatoHome;
 import 'package:ostinato_posture/ostinato_posture.dart';
@@ -36,6 +37,7 @@ import 'package:ostinato_posture/ostinato_posture.dart';
 import 'support/localized_widget_ready.dart';
 import 'support/overflow_rig.dart';
 import 'support/shown_progress_sync.dart';
+import 'support/stage_root.dart';
 
 /// Bilinen taşmalar: 'ekran [dil]/ölçek' -> açıklama. Boş tutulur; bulgu
 /// çıkarsa ayrı bilete bağlanır, burada literal gerekçeyle yazılır.
@@ -101,7 +103,7 @@ void main() {
         history: <double>[3.0],
       ),
     ),
-    'ana-kok-kutuphane': (c) => OstinatoHome(
+    'ana-kok-sahne': (c) => OstinatoHome(
       repo: c.repo,
       cueText: c.cue,
       store: InMemoryOnboardingStore(),
@@ -113,6 +115,8 @@ void main() {
       store: InMemoryOnboardingStore(),
       alreadyOnboarded: false,
     ),
+    'yeni-ana-sayfa': (c) =>
+        StageIntroScreen(onDone: () {}, onOpenLibrary: () {}),
     'karsilama': (c) => OnboardingScreen(
       repo: c.repo,
       store: InMemoryOnboardingStore(),
@@ -133,6 +137,8 @@ void main() {
         testWidgets('$id${_findings.containsKey(id) ? ' [BULGU]' : ''}', (
           t,
         ) async {
+          final stage = s.key == 'ana-kok-sahne';
+          if (stage) useTemporaryAppFolder();
           await pumpOverflowScreen(
             t,
             screen: s.value(ctx),
@@ -141,11 +147,16 @@ void main() {
             language: lang,
             scale: scale,
           );
+          if (stage) {
+            await settleStageRoot(t);
+            expect(find.byKey(const Key('practice-start')), findsOneWidget);
+          }
           // Canlı ekranın sahte kaynağı zamanlayıcı bırakmasın.
           if (s.key == 'canli') await t.pump(const Duration(milliseconds: 100));
           final error = t.takeException();
           final clipped = clippedParagraphs(t);
           if (s.key == 'canli') await t.pumpWidget(const SizedBox());
+          if (stage) await dropStage(t);
           expect(error, isNull, reason: '$id: taşma/istisna: $error');
           expect(clipped, isEmpty, reason: '$id: kırpılan metin: $clipped');
         }, skip: _findings.containsKey(id));

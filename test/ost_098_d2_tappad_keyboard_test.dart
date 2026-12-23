@@ -69,7 +69,7 @@ void main() {
     localizationsDelegates: appLocalizationsDelegates,
     theme: OstinatoThemes.forBrightness(Brightness.light),
     home: FirstThreeMinutesScreen(
-      onOpenLibrary: () => library++,
+      onDone: () => library++,
       portBuilder: (_) => port,
       nowUs: () => clockUs,
     ),

@@ -29,7 +29,8 @@ import 'instrument_screen.dart';
 import 'settings_screen.dart';
 import 'v1_home_copy.dart';
 
-/// Kütüphane — kabuğun giriş ekranı. Üç canlı çalgı, her biri kendi gradyan
+/// Kütüphane: 2.0'a kadarki kök ekran. O2-072'den beri sahnenin "Başka
+/// çalış" katmanından açılır; geri düğmesi sahneye döner. Üç canlı çalgı, her biri kendi gradyan
 /// kimliğinde bir kart. Zemin NÖTR kalır (§13); renk yalnız kartlarda.
 class LibraryScreen extends StatelessWidget {
   const LibraryScreen({
@@ -86,6 +87,14 @@ class LibraryScreen extends StatelessWidget {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: <Widget>[
+                    if (Navigator.of(context).canPop()) ...<Widget>[
+                      GlassIconButton(
+                        icon: '‹',
+                        semanticLabel: localized(context, 'Back', 'Geri'),
+                        onTap: () => Navigator.of(context).maybePop(),
+                      ),
+                      const SizedBox(width: OstinatoSpace.sm),
+                    ],
                     Expanded(
                       child: Row(
                         children: <Widget>[

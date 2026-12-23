@@ -57,7 +57,6 @@ class PracticeLoopScreen extends StatefulWidget {
     this.ownRecordingPreference,
     this.seed,
     this.listenTryFixRepeat = ostinatoListenTryFixRepeatOpen,
-    this.ghostScreen = ostinatoGhostScreenOpen,
     this.ghostLevel,
     this.suggestionPool = const [],
     this.stageMode = false,
@@ -68,8 +67,9 @@ class PracticeLoopScreen extends StatefulWidget {
     this.onStarted,
     this.onPreviewChanged,
     this.beforeStart,
-    this.startWanted,
+    this.startHost,
     this.onRunRecorded,
+    this.resultHost,
     this.cameraLessonsOpen = ostinatoCameraLessonsOpen,
     this.mirrorCamera,
   });
@@ -80,12 +80,13 @@ class PracticeLoopScreen extends StatefulWidget {
   /// OST-UX-05d: called once the finished run's store write is over (done or
   /// failed), so a host can re-read the stored records. Null = nothing.
   final VoidCallback? onRunRecorded;
+  final PracticeResultHost? resultHost; // stage only
 
   /// OST-UX-05c: asked when Play is tapped, before anything starts. False (or
   /// an error) = the run does not begin (fail closed); the stage re-verifies
   /// the membership here. Null = the screen starts at once, as before.
   final Future<bool> Function()? beforeStart;
-  final bool Function()? startWanted; // O2-065: false drops a waiting start
+  final PracticeStartHost? startHost; // O2-065: stage only
 
   /// OST-UX-05b2: stage only. True when the stage already showed the tuning
   /// card in this session (a rebuilt screen must not show it again).
@@ -139,10 +140,6 @@ class PracticeLoopScreen extends StatefulWidget {
   /// the result (release policy flag, default closed). False = the result is
   /// exactly as before.
   final bool listenTryFixRepeat;
-
-  /// OST-P0-07: the ghost-screen switch and fading guides (release policy
-  /// flag, default closed). False = every guide is drawn as before.
-  final bool ghostScreen;
 
   /// OST-UX-05g2: the stage's chosen help level (null = off, the screen is
   /// exactly as before). Applies the help matrix to the written line / tab
@@ -214,7 +211,7 @@ class _PracticeLoopScreenState extends State<PracticeLoopScreen>
 
   PracticeGuideView get _view => PracticeGuideView(
     level: widget.ghostLevel,
-    ghostScreenOn: widget.ghostScreen && _ghostOn,
+    ghostScreenOn: _ghostOn,
     ghost: _ghost,
     score: _score,
     previewing: _previewing,
@@ -244,6 +241,7 @@ class _PracticeLoopScreenState extends State<PracticeLoopScreen>
     _previewTimer?.cancel();
     _previewTimer = null;
     _setPreviewing(false);
+    widget.startHost?.dropped();
   }
 
   /// FK1 "Listen first"; never sounds while the microphone runs.
@@ -360,13 +358,13 @@ class _PracticeLoopScreenState extends State<PracticeLoopScreen>
   bool _starting = false;
 
   void _start() {
-    if (_previewing || _mirrorOpening) return; // a second tap
+    if (_previewing || _mirrorOpening || _resultDue || _beginning) return;
     final guard = widget.beforeStart;
     if (guard == null) {
       _beginOrPreview();
       return;
     }
-    if (_starting) return; // a second tap while the guard is being asked
+    if (_starting) return; // the guard is being asked
     setState(() => _starting = true);
     unawaited(() async {
       var ok = false;
@@ -378,7 +376,7 @@ class _PracticeLoopScreenState extends State<PracticeLoopScreen>
       _starting = false;
       if (!mounted) return;
       setState(() {});
-      if (ok && (widget.startWanted?.call() ?? true)) _beginOrPreview();
+      if (ok && (widget.startHost?.goOn() ?? true)) _beginOrPreview();
     }());
   }
 
@@ -389,7 +387,9 @@ class _PracticeLoopScreenState extends State<PracticeLoopScreen>
     }
     // Answered in the background: no preview and no run (Recalling only).
     final life = WidgetsBinding.instance.lifecycleState;
-    if (life != null && life != AppLifecycleState.resumed) return;
+    if (life != null && life != AppLifecycleState.resumed) {
+      return widget.startHost?.dropped();
+    }
     _setPreviewing(true);
     _previewTimer = Timer(const Duration(seconds: 3), () {
       _previewTimer = null;
@@ -397,7 +397,7 @@ class _PracticeLoopScreenState extends State<PracticeLoopScreen>
       final life = WidgetsBinding.instance.lifecycleState;
       final foreground = life == null || life == AppLifecycleState.resumed;
       _setPreviewing(false);
-      if (foreground) _begin();
+      foreground ? _begin() : widget.startHost?.dropped();
     });
   }
 
@@ -422,7 +422,7 @@ class _PracticeLoopScreenState extends State<PracticeLoopScreen>
         // before the capture action reads the native all-clear.
         if (_listen.busy) await _listen.stop();
         if (!mounted) return;
-        await startPracticeCapture(context, start, wanted: widget.startWanted);
+        await startPracticeCapture(context, start, host: widget.startHost);
       } finally {
         _listen.microphoneStart(this, underWay: false);
         _settle(() => _beginning = false);
@@ -551,13 +551,6 @@ class _PracticeLoopScreenState extends State<PracticeLoopScreen>
                   onLadderEnabled: (v) => setState(() => _ladder.enabled = v),
                 ),
               if (_c.hearing.setupCardDue && _c.running) _setupCard(),
-              if (widget.ghostScreen)
-                PracticeGhostPanel(
-                  ghostOn: _ghostOn,
-                  ghost: _ghost,
-                  onToggle: (v) => setState(() => _ghostOn = v),
-                  onGhost: (g) => setState(() => _ghost = g),
-                ),
               PracticeStripArea.forScreen(
                 c: _c,
                 score: _score,
@@ -577,6 +570,16 @@ class _PracticeLoopScreenState extends State<PracticeLoopScreen>
                 const SizedBox(height: 12),
                 _primary(),
                 const SizedBox(height: 10),
+                // Under Start, which stays where it was. The stage has its own
+                // Help; rhythm-only lines never fade.
+                if (!_score.isRhythmOnly)
+                  PracticeGhostPanel(
+                    ghostOn: _ghostOn,
+                    ghost: _ghost,
+                    listen: _listen,
+                    onToggle: (v) => setState(() => _ghostOn = v),
+                    onGhost: (g) => setState(() => _ghost = g),
+                  ),
                 PracticeSafetyLine(c: _c),
               ],
             ],

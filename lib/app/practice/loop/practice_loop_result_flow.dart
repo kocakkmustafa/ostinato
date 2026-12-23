@@ -12,6 +12,18 @@ import 'practice_tempo_ladder.dart';
 import 'practice_transport.dart';
 import 'practice_loop_screen.dart';
 
+/// O2-072: what the stage does around a result. There is no list under it, so
+/// it finds the next lesson and moves on itself.
+class PracticeResultHost {
+  const PracticeResultHost({required this.findNext, required this.onClosed});
+
+  /// Asked after a run of a passed lesson was stored: is there a next lesson?
+  final Future<bool> Function() findNext;
+
+  /// The result is closed with this action (null: closed without one).
+  final ValueChanged<ResultAction?> onClosed;
+}
+
 /// What happens when a run finishes: record it, open the result screen and
 /// apply the action the player chose. Moved out of the screen state
 /// unchanged; the screen's mutable pieces come in as callbacks.
@@ -64,12 +76,16 @@ class PracticeResultFlow {
       record = null;
     }
     screen.onRunRecorded?.call();
+    final host = screen.resultHost;
+    final hasNext = host == null
+        ? screen.hasNextLesson
+        : (record?.passed ?? false) && await host.findNext();
     if (!context.mounted) return;
     // FK6: the next run's tempo is set before the result opens, so the
     // result screen states exactly what the next run will be.
     final ladder = tempoLadder.afterRun(summary);
     c.tempo = TempoLadder.apply(ladder, c.tempo);
-    if (screen.ghostScreen && ghostOn()) {
+    if (ghostOn()) {
       // A pure read of the run; the anchor and pool are not used here.
       final read = ListenTryFix.of(
         summary,
@@ -106,8 +122,8 @@ class PracticeResultFlow {
           score: score,
           summary: summary,
           progressSaved: record != null,
-          nextLessonOpened: newlyPassed && screen.hasNextLesson,
-          hasNextLesson: screen.hasNextLesson,
+          nextLessonOpened: newlyPassed && hasNext,
+          hasNextLesson: hasNext,
           ownRecorder: c.ownRecorder,
           ladder: ladder,
           fix: fix,
@@ -115,8 +131,11 @@ class PracticeResultFlow {
         ),
       ),
     );
+    host?.onClosed(action);
     if (!context.mounted) return;
     switch (action) {
+      case ResultActionNextLesson() when host != null:
+        break;
       case ResultActionNextLesson():
         Navigator.of(context).pop(PracticeExit.openNextLesson);
       case ResultActionLoop(:final first, :final last, :final slower):
