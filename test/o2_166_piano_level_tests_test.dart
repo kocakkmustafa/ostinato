@@ -4,6 +4,8 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ostinato/app/audio/audio_capture_channel.dart';
+import 'package:ostinato/app/audio/audio_input_controller.dart';
 import 'package:ostinato/app/audio/mic_permission_gate.dart';
 import 'package:ostinato/app/curriculum/v1_lesson.dart';
 import 'package:ostinato/app/design/ostinato_theme.dart';
@@ -15,12 +17,16 @@ import 'package:ostinato/app/piano/piano_line_maker.dart';
 import 'package:ostinato/app/piano/piano_task.dart';
 import 'package:ostinato/app/piano/piano_task_screen.dart';
 import 'package:ostinato/app/practice/loop/practice_judge.dart';
+import 'package:ostinato/app/practice/loop/practice_loop_screen.dart';
 import 'package:ostinato/app/practice/loop/practice_marks.dart';
 import 'package:ostinato/app/practice/loop/practice_outcome.dart';
 import 'package:ostinato/app/practice/loop/practice_progress_store.dart';
+import 'package:ostinato/app/practice/loop/practice_session_controller.dart';
+import 'package:ostinato/app/practice/loop/practice_transport.dart';
 import 'package:ostinato/app/practice/loop/v1_course_catalog.dart';
 import 'package:ostinato/app/practice/loop/v1_course_copy.dart';
 import 'package:ostinato/app/practice/loop/v1_lesson_reader_screen.dart';
+import 'package:ostinato/app/practice/loop/v1_practice_catalog.dart';
 import 'package:ostinato/app/test_flow/test_flow_copy.dart';
 import 'package:ostinato/app/test_flow/test_flow_screen.dart';
 import 'package:ostinato/app/test_flow/test_flow_store.dart';
@@ -313,7 +319,73 @@ void main() {
     }
   });
 
+  test('claps nobody heard count as missed in a piano test', () {
+    final first = pianoLesson('pno-s1-test');
+    final clap = first.forSection(first.practice.sections[3]);
+    final score = V1PracticeCatalog.scoreOf(clap, seed: 1)!;
+    final all = score.events.length;
+    final level = PassCriteria.forLesson(clap, score: score);
+    bool passes(PassCriteria criteria, {required int late, int unheard = 0}) =>
+        PracticeRunSummary.of(
+          score: score,
+          outcomes: [
+            for (final (i, e) in score.events.indexed)
+              NoteOutcome(
+                eventIndex: e.index,
+                bar: 0,
+                pass: 0,
+                mark: i < late
+                    ? PracticeMark.differentNote
+                    : i < late + unheard
+                    ? PracticeMark.couldNotHear
+                    : PracticeMark.correct,
+              ),
+          ],
+          bpm: 70,
+          openBpm: 70,
+          targetBpm: 70,
+          completed: true,
+          loopUsed: false,
+          waitUsed: false,
+          criteria: criteria,
+        ).gate.passed;
+    final may = all - (all * .75).ceil();
+    final unheard = (all * .2).floor();
+    expect(passes(level.ofAll(all), late: may), isTrue);
+    expect(passes(level.ofAll(all), late: may + 1), isFalse);
+    final late = may - unheard + 1;
+    expect(passes(level, late: late, unheard: unheard), isTrue);
+    expect(
+      passes(level.ofAll(all), late: late, unheard: unheard),
+      isFalse,
+      reason: 'less than 75 % of all claps',
+    );
+  });
+
   group('the page as one try', () {
+    testWidgets('no key at all: the try does not count, and it says so', (
+      t,
+    ) async {
+      final told = <bool>[];
+      final first = pianoLesson('pno-s1-test');
+      final rig = PianoRig(
+        _task(first, first.practice.sections[0]).lesson,
+        test: PianoTestTry(hearFirst: false, onResult: told.add),
+      );
+      await _show(t, rig.screen);
+      rig.phone.port.plug();
+      await _settle(t);
+      await _tap(t, 'piano-start');
+      await _tap(t, 'piano-done');
+      expect(told, isEmpty);
+      expect(find.text(PianoCopy.testNotCounted.$1), findsOneWidget);
+      expect(_key('piano-test-verdict'), findsNothing);
+      expect(_key('piano-back-to-test'), findsOneWidget);
+      await t.pumpWidget(const SizedBox());
+      await _settle(t);
+      rig.phone.keyboard.dispose();
+    });
+
     testWidgets('named keys with a keyboard: verdict, then back', (t) async {
       final told = <bool>[];
       final first = pianoLesson('pno-s1-test');
@@ -485,6 +557,60 @@ void main() {
     }
     expect(lines, hasLength(2));
     expect(flow.data.keys, [0, 1, 2], reason: 'left without a try');
+  });
+
+  testWidgets('the clapping part starts at the tempo it passes at', (t) async {
+    final lesson = pianoLesson('pno-s1-test');
+    final flow = _Flow();
+    for (final i in [0, 1, 2]) {
+      flow.data[i] = TestSectionResult(
+        index: i,
+        passed: true,
+        at: DateTime.utc(2026),
+      );
+    }
+    await _show(
+      t,
+      TestFlowScreen(lesson: lesson, store: flow, checks: _Checks()),
+    );
+    await t.tap(_key('test-flow-continue'));
+    await _settle(t);
+    await t.pump(const Duration(seconds: 1));
+    final page = t.widget<PracticeLoopScreen>(find.byType(PracticeLoopScreen));
+    expect(page.testTry, isTrue);
+    expect(page.lesson.practice.practiceTempo!.open, 60);
+
+    PracticeTempo? tempo;
+    PassCriteria? criteria;
+    int? notes;
+    await t.pumpWidget(const SizedBox());
+    await _settle(t);
+    final audio = AudioInputController(
+      channel: FakeAudioCaptureChannel(),
+      requestMicrophonePermission: () async => PermissionStatus.granted,
+    );
+    await _show(
+      t,
+      PracticeLoopScreen(
+        lesson: page.lesson,
+        progress: page.progress,
+        testTry: true,
+        controllerFactory: (score, asked, c) {
+          (tempo, criteria, notes) = (asked, c, score.events.length);
+          return PracticeSessionController(
+            score: score,
+            tempo: asked,
+            audio: audio,
+            criteria: c,
+            analyzer: (r) async => judgeNote(r),
+          );
+        },
+      ),
+    );
+    expect((tempo!.openBpm, tempo!.targetBpm), (70, 70));
+    expect(criteria!.minCorrect, (notes! * .75).ceil());
+    await t.pumpWidget(const SizedBox());
+    await audio.dispose();
   });
 
   testWidgets('the reader names the test as one that is played', (t) async {

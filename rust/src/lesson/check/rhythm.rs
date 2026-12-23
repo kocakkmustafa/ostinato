@@ -301,7 +301,8 @@ fn taught_values(lesson: &V1Lesson) -> Vec<&str> {
             let token = t.trim_end_matches('~');
             WRITTEN.iter().find(|(w, _)| *w == token).map(|(_, v)| *v)
         }));
-        if notes.windows(2).any(|p| p == [(true, "e"), (true, "e")]) {
+        // Çift bir vuruşun başında başlar; `q. e e` içindeki iki sekizlik çift değildir.
+        if has_pair(&notes) {
             out.push("eighthPair");
         }
     }
@@ -309,6 +310,31 @@ fn taught_values(lesson: &V1Lesson) -> Vec<&str> {
         out.extend(names(drill.get("values")));
     }
     out
+}
+
+fn has_pair(notes: &[(bool, &str)]) -> bool {
+    let mut at = Some(0);
+    for (i, note) in notes.iter().enumerate() {
+        let pair = notes[i..].starts_with(&[(true, "e"), (true, "e")]);
+        if pair && at.is_some_and(|e| e % 2 == 0) {
+            return true;
+        }
+        at = at.zip(eighths(note.1)).map(|(at, length)| at + length);
+    }
+    false
+}
+
+/// Kaç sekizlik sürer; değersiz piyano notası dörtlüktür, üçleme ile onaltılık bilinmez (`None`).
+fn eighths(token: &str) -> Option<i64> {
+    match token.trim_end_matches('~').trim_end_matches('r') {
+        "w" => Some(8),
+        "h." => Some(6),
+        "h" => Some(4),
+        "q." => Some(3),
+        "e" => Some(1),
+        t if t.starts_with(['s', 't']) => None,
+        _ => Some(2),
+    }
 }
 
 fn lowest_tempo(lesson: &V1Lesson) -> Option<i64> {
@@ -341,4 +367,21 @@ fn can_fill(values: &[&str], bars: i64, ties: bool) -> bool {
             .filter(on_beat)
             .any(|v| sounds(v) && beats(v).is_some_and(|b| b < 4.0));
     !alone && sounding && (!ties || bars > 1 || within_bar)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::has_pair;
+
+    #[test]
+    fn an_eighth_pair_starts_on_a_beat() {
+        let (e, q) = ((true, "e"), (false, "C4"));
+        assert!(has_pair(&[e, e, q]));
+        assert!(has_pair(&[(true, "h"), q, e, e]));
+        assert!(has_pair(&[(true, "q."), e, e, e]));
+        assert!(!has_pair(&[(true, "q."), e, q, q]));
+        assert!(!has_pair(&[e, q, e, q]));
+        assert!(!has_pair(&[(true, "q."), e, e, (true, "q.")]));
+        assert!(!has_pair(&[(true, "s"), e, e]), "unknown place");
+    }
 }

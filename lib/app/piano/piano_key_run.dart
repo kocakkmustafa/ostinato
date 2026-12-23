@@ -139,6 +139,9 @@ final class PianoKeyRun extends ChangeNotifier {
   PianoKeyFailure? failure;
   PianoKeyResult? result;
 
+  /// The last run ended without one key; there is no result to show.
+  bool nothingPlayed = false;
+
   /// The line so far, judged after every key.
   KeyRunReport? live;
 
@@ -228,6 +231,7 @@ final class PianoKeyRun extends ChangeNotifier {
     failure = null;
     result = null;
     live = null;
+    nothingPlayed = false;
   }
 
   /// The keyboard of this run, as long as it is connected.
@@ -462,7 +466,10 @@ final class PianoKeyRun extends ChangeNotifier {
     final report = _judged(playing: false);
     if (report == null) return _fail(PianoKeyFailure.other);
     // Nothing was played: there is nothing to tell.
-    if (_presses.isEmpty) return cancel();
+    if (_presses.isEmpty) {
+      nothingPlayed = true;
+      return cancel();
+    }
     if (_offset == null) return _publish(report);
     _ending = true;
     unawaited(_confirmOutput(report));

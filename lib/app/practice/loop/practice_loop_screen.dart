@@ -48,6 +48,7 @@ class PracticeLoopScreen extends StatefulWidget {
     required this.lesson,
     required this.progress,
     this.hasNextLesson = false,
+    this.testTry = false,
     this.controllerFactory,
     this.onSessionFinished,
     this.setupStore,
@@ -131,6 +132,10 @@ class PracticeLoopScreen extends StatefulWidget {
   final V1PracticeProgress progress;
   final bool hasNextLesson;
 
+  /// O2-166: a part of a piano test. It starts at the target tempo, the only
+  /// one it can pass at, and the pass share counts over every note.
+  final bool testTry;
+
   /// FK2 setting; defaults to the device file (off unless turned on).
   final OwnRecordingPreference? ownRecordingPreference;
 
@@ -174,11 +179,15 @@ class _PracticeLoopScreenState extends State<PracticeLoopScreen>
   late final bool _freeTempo = _tempo == null;
   late final PracticeTempo _initialTempo = _freeTempo
       ? PracticeTempo(openBpm: 60, targetBpm: 60)
-      : PracticeTempo(openBpm: _tempo!.open, targetBpm: _tempo.target);
-  late final PassCriteria _criteria = PassCriteria.forLesson(
-    widget.lesson,
-    score: _score,
+      : PracticeTempo(
+          openBpm: widget.testTry ? _tempo!.target : _tempo!.open,
+          targetBpm: _tempo.target,
+        );
+  late final PassCriteria _criteria = _criteriaOf(
+    PassCriteria.forLesson(widget.lesson, score: _score),
   );
+  PassCriteria _criteriaOf(PassCriteria level) =>
+      widget.testTry ? level.ofAll(_score.events.length) : level;
 
   /// FK6: per lesson session, never stored; starts at the current tempo.
   late final TempoLadder _ladder = TempoLadder.forLesson(

@@ -10594,7 +10594,6 @@
 "a91a128649be5b33":"Türk: a first Handstück",
 "a92cd0489d624fc3":"F major, two octaves",
 "a95bb92d02b52e68":"Use four bars instead of eight, and climb only from ♩=60 to ♩=70.",
-"a96daa00b72126fd":"In every part only one new note starts at a time. With a MIDI keyboard connected, MIDI gives the result.",
 "a9a8ca06c7fbbfef":"The right hand stayed in C position. Before each line, put the thumb on G4 and check it against line 2.",
 "aa0c523e8fd3a5f7":"Left-hand checkpoint",
 "aa4191426fdff39f":"I held each dotted half for three full beats.",
@@ -12096,8 +12095,6 @@
 "3eca322411ad1891":"Back to the test",
 "cbb2102dc91dafe8":"This is one try. When it ends, go back to the test; for another try, start the part again.",
 "dfe7f62d22fad602":"This test runs part by part. You play or clap each part and the app judges it. The page of each part shows what the app uses for that.",
-"3bb1041dd4a8c7cf":"Each part passes on its own. Keyboard: at least 7 of 8 keys right. Right hand and left hand: at least 80% of the notes right at the target tempo; timing counts only with a connected keyboard whose delay was measured. Rhythm reading: at least 75% of the claps in time with the click. Notes that are not heard clearly count as missed, and extra keys count as mistakes.",
-"d5e07a2244a41577":"Each part passes on its own at its target tempo: at least 85% of the notes right. Timing counts only with a connected keyboard whose delay was measured. Notes that are not heard clearly count as missed, and extra keys count as mistakes.",
 "53079a06a41191c4":"In every part only one new note starts at a time. In parts 1–3 a connected keyboard or the microphone gives the result; you choose on the page. Clapping always uses the microphone.",
 "6664e947e9b45b22":"Play the left hand alone, bars 1–16, with the click at ♩=60. One click is one quarter, so each eighth note is half a click. Then play hands together slowly at ♩=45, and finally at ♩=60. The app judges hands together at either tempo; the left hand alone is your own practice.",
 "532939c0bbe93fa2":"Cornelius Gurlitt (1820–1901) wrote many short teaching pieces. The one used here is in the public domain.",
@@ -12111,6 +12108,9 @@
 "38c68b1b24b03267":"Heard clearly: {v0} of {v1}. In a test the others count as missed.",
 "4f6780a6beec5db8":"This lesson uses the Andantino from his Sonatina Op. 214 No. 2, bars 1–16. It is in D minor and 6/8: two groups of three eighth notes in each bar.",
 "53c8c5abca853dc3":"The left hand plays broken chords, bottom, middle, top, twice in each bar. It starts on D4, just above middle C. In bars 6, 7, 14 and 15 the chord changes in the middle of the bar.",
-"9eac19ab93aa8e5e":"The three notes of each left-hand group sounded even."
+"9eac19ab93aa8e5e":"The three notes of each left-hand group sounded even.",
+"5b0ccc6ba8b68bb0":"Each part passes on its own. Keyboard: at least 7 of 8 keys right. Right hand and left hand: at least 80% of the notes right at the target tempo. With a connected keyboard whose delay was measured, at least 75% of the notes must also be in time. Rhythm reading: at least 75% of all claps in time with the click at ♩=70. Notes that are not heard clearly count as missed, and extra keys count as mistakes.",
+"055a1f30df87d5f3":"Each part passes on its own at its target tempo: at least 85% of the notes right. With a connected keyboard whose delay was measured, at least 80% of the notes must also be in time. Notes that are not heard clearly count as missed, and extra keys count as mistakes.",
+"74a5375276a30813":"In every part only one new note starts at a time. A connected keyboard or the microphone gives the result; you choose on the page."
 }
 }

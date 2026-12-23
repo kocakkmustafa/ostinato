@@ -10594,7 +10594,6 @@
 "a91a128649be5b33":"Türk: ilk el parçası",
 "a92cd0489d624fc3":"İki oktav Fa majör",
 "a95bb92d02b52e68":"Sekiz yerine dört ölçü kullan ve yalnız ♩=60'tan ♩=70'e çık.",
-"a96daa00b72126fd":"Her bölümde aynı anda yalnız bir yeni nota başlar. MIDI klavye bağlıysa sonucu MIDI verir.",
 "a9a8ca06c7fbbfef":"Sağ el Do konumunda kalmış. Her diziden önce başparmağı Sol4'e koy ve 2. çizgiyle karşılaştır.",
 "aa0c523e8fd3a5f7":"Sol el geçişi",
 "aa4191426fdff39f":"Her noktalı ikiliği tam üç vuruş tuttum.",
@@ -12096,8 +12095,6 @@
 "3eca322411ad1891":"Teste dön",
 "cbb2102dc91dafe8":"Bu tek bir deneme. Bitince teste dön; yeni bir deneme için bölümü yeniden başlat.",
 "dfe7f62d22fad602":"Bu test bölüm bölüm ilerler. Her bölümü çalar ya da alkışlarsın, uygulama değerlendirir. Bunun için neyi kullandığını her bölümün sayfası gösterir.",
-"3bb1041dd4a8c7cf":"Her bölüm kendi başına geçer. Klavye: 8 tuşun en az 7'si doğru. Sağ el ve sol el: hedef tempoda notaların en az %80'i doğru; zamanlama yalnız gecikmesi ölçülmüş bağlı bir klavyeyle sayılır. Ritim okuma: alkışların en az %75'i klikle aynı anda. Net duyulmayan notalar çalınmamış, fazladan basılan tuşlar hata sayılır.",
-"d5e07a2244a41577":"Her bölüm kendi hedef temposunda, kendi başına geçer: notaların en az %85'i doğru. Zamanlama yalnız gecikmesi ölçülmüş bağlı bir klavyeyle sayılır. Net duyulmayan notalar çalınmamış, fazladan basılan tuşlar hata sayılır.",
 "53079a06a41191c4":"Her bölümde aynı anda yalnız bir yeni nota başlar. 1–3. bölümlerde sonucu bağlı klavye ya da mikrofon verir; sayfada sen seçersin. Alkışı her zaman mikrofon dinler.",
 "6664e947e9b45b22":"Yalnız sol eli, 1–16. ölçüler, ♩=60'ta klikle çal. Bir klik bir dörtlüktür, yani her sekizlik yarım kliktir. Sonra eller birlikte ♩=45'te yavaşça, en sonunda ♩=60'ta çal. Uygulama eller birlikte çalışı iki tempoda da değerlendirir; yalnız sol el senin kendi alıştırmandır.",
 "532939c0bbe93fa2":"Cornelius Gurlitt (1820–1901) çok sayıda kısa öğretim parçası yazdı. Burada kullanılan parça kamu malıdır.",
@@ -12111,6 +12108,9 @@
 "38c68b1b24b03267":"Net duyulan: {v0} / {v1}. Testte ötekiler çalınmamış sayılır.",
 "4f6780a6beec5db8":"Bu ders, Op. 214 No. 2 Sonatina'sının Andantino bölümünü kullanır, 1–16. ölçüler. Re minör ve 6/8'liktir: her ölçüde iki tane üçlü sekizlik grubu vardır.",
 "53c8c5abca853dc3":"Sol el kırık akorlar çalar: alt, orta, üst, her ölçüde iki kez. Orta Do'nun hemen üstündeki Re4'ten başlar. 6, 7, 14 ve 15. ölçülerde akor ölçünün ortasında değişir.",
-"9eac19ab93aa8e5e":"Sol eldeki her grubun üç notası eşit duyuldu."
+"9eac19ab93aa8e5e":"Sol eldeki her grubun üç notası eşit duyuldu.",
+"5b0ccc6ba8b68bb0":"Her bölüm kendi başına geçer. Klavye: 8 tuşun en az 7'si doğru. Sağ el ve sol el: hedef tempoda notaların en az %80'i doğru. Gecikmesi ölçülmüş bağlı bir klavyeyle çalarsan notaların en az %75'i zamanında da olmalı. Ritim okuma: ♩=70'te bütün alkışların en az %75'i klikle aynı anda. Net duyulmayan notalar çalınmamış, fazladan basılan tuşlar hata sayılır.",
+"055a1f30df87d5f3":"Her bölüm kendi hedef temposunda, kendi başına geçer: notaların en az %85'i doğru. Gecikmesi ölçülmüş bağlı bir klavyeyle çalarsan notaların en az %80'i zamanında da olmalı. Net duyulmayan notalar çalınmamış, fazladan basılan tuşlar hata sayılır.",
+"74a5375276a30813":"Her bölümde aynı anda yalnız bir yeni nota başlar. Sonucu bağlı klavye ya da mikrofon verir; sayfada sen seçersin."
 }
 }

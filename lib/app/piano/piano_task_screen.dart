@@ -201,7 +201,8 @@ class _PianoTaskScreenState extends State<PianoTaskScreen>
     if (ran.input.isKeyboard) {
       final keys = _keys;
       if (keys?.phase != PianoKeyPhase.finished &&
-          keys?.phase != PianoKeyPhase.failed) {
+          keys?.phase != PianoKeyPhase.failed &&
+          !(keys?.nothingPlayed ?? false)) {
         return;
       }
       // Without access nothing was tried.
@@ -837,6 +838,15 @@ class _PianoTaskScreenState extends State<PianoTaskScreen>
     }
     final UiCopy? failure;
     if (ran.input.isKeyboard) {
+      if (_tried != null && (_keys?.nothingPlayed ?? false)) {
+        return [
+          _p(
+            _t(PianoCopy.testNotCounted),
+            key: const Key('piano-failure'),
+            live: true,
+          ),
+        ];
+      }
       failure = switch (_keys?.failure) {
         null => null,
         PianoKeyFailure.keyboardLost => PianoCopy.keyboardLost,
