@@ -486,12 +486,18 @@ void main() {
     // its lesson texts, new less unused: 12012 + 2 = 12014;
     // after its reviews: 28 - 26 lesson texts and two screen texts = 12018.
     // The top tempo named in seven lessons splits one shared text: + 1 = 12019.
+    // O2-156: voice texts reworded or merged, seven unused vibrato texts
+    // removed: 5 pairs fewer in all, 12019 - 5 = 12014;
+    // after its reviews 6 more (shared texts that split): 12020;
+    // the 6 texts those reviews replaced are pruned: 12014.
     // O2-095/O2-096: 389 new texts, 318 replaced ones out, 5 more pruned after
     // the test repair: 12019 + 66 = 12085. With main (O2-155) three voice texts
     // are left without a user, taken out: 12082.
-    // O2-091: one progress text for sync off and on instead of two, with the
-    // account names of O2-095: 12082 + 1 - 2 = 12081.
-    expect(appMessageIds, hasLength(12081));
+    // Both together: 12014 + 65 = 12079; three texts of O2-095 that O2-156 had
+    // reworded for safety as well are out: 12076.
+    // O2-091: one progress text for sync off and on instead of two:
+    // 12076 + 1 - 2 = 12075.
+    expect(appMessageIds, hasLength(12075));
     final ids = appMessageIds.values.toSet();
     for (final locale in ostinatoSupportedLocales) {
       final tag = canonicalLanguageTag(locale);

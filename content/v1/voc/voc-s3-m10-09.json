@@ -2,8 +2,8 @@
   "id": "voc-s3-m10-09",
   "title": { "en": "Resonance without pushing", "tr": "İtmeden rezonans" },
   "goal": {
-    "en": "Sings 1-2-3-2-1 softly (p), then moderately strong (mf), at least 4 dB louder, with every note within 35 cents.",
-    "tr": "1-2-3-2-1'i önce hafif (p), sonra orta güçlü (mf) söyler; mf en az 4 dB daha gürdür ve her nota 35 cent içindedir."
+    "en": "Sings 1-2-3-2-1 softly (p), then moderately strong (mf), clearly louder, with every note within 35 cents.",
+    "tr": "1-2-3-2-1'i önce hafif (p), sonra orta güçlü (mf) söyler; mf belirgin biçimde daha gürdür ve her nota 35 cent içindedir."
   },
   "explanation": [
     {
@@ -19,8 +19,8 @@
       "tr": "Büyümek için biraz daha düzenli nefes ver ve 'a'nın açılmasına izin ver. Boğazını ve boynunu hafif turdaki kadar gevşek tut."
     },
     {
-      "en": "The app compares your two rounds with each other. There is no fixed loudness target.",
-      "tr": "Uygulama iki turunu birbiriyle karşılaştırır. Sabit bir gürlük hedefi yoktur."
+      "en": "Compare your two rounds by ear. The app checks the pitch; it does not measure loudness.",
+      "tr": "İki turunu kulağınla karşılaştır. Uygulama perdeyi denetler; gürlüğü ölçmez."
     },
     {
       "en": "A louder sound often goes sharp. Keep the notes in the same place in both rounds.",
