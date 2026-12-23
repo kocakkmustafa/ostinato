@@ -134,6 +134,23 @@ fn lesson_json(l: &V1Lesson) -> Value {
             put(&mut out, "drill", s.drill.as_ref().map(drill));
             put(&mut out, "clap", s.clap.as_ref().map(clap));
             put(&mut out, "sequence", s.sequence.as_ref().map(|v| json!(v)));
+            put(
+                &mut out,
+                "hands",
+                s.hands.as_ref().map(|h| {
+                    let mut hands = json!({});
+                    put(&mut hands, "right", h.right.as_ref().map(|v| json!(v)));
+                    put(&mut hands, "left", h.left.as_ref().map(|v| json!(v)));
+                    hands
+                }),
+            );
+            put(
+                &mut out,
+                "line",
+                s.line.as_ref().map(
+                    |l| json!({"form": l.form, "bars": l.bars, "derivedFrom": l.derived_from}),
+                ),
+            );
             put(&mut out, "tempo", s.tempo.as_ref().map(tempo));
             put(
                 &mut out,

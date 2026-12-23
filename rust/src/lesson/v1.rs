@@ -136,11 +136,21 @@ pub struct ClapLines {
     pub derived_from: String,
 }
 
+/// Her denemede yeniden yazılan piyano satırı (Dart `V1KeyLine`). Satırı uygulama yazar.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct KeyLine {
+    pub form: String,
+    pub bars: i64,
+    pub derived_from: String,
+}
+
 /// Sınav bölümünün türü.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum SectionKind {
     Drill,
     Clap,
+    /// Piyanoda çalınır: yazılı bir satır ya da her denemede yeni satır.
+    Keys,
     SelfCheck,
 }
 
@@ -151,6 +161,7 @@ impl SectionKind {
         match self {
             Self::Drill => "drill",
             Self::Clap => "clap",
+            Self::Keys => "keys",
             Self::SelfCheck => "selfCheck",
         }
     }
@@ -166,6 +177,8 @@ pub struct TestSection {
     pub drill: Option<Drill>,
     pub clap: Option<ClapLines>,
     pub sequence: Option<String>,
+    pub hands: Option<Hands>,
+    pub line: Option<KeyLine>,
     pub tempo: Option<Tempo>,
     pub items: Vec<Text>,
 }
@@ -255,6 +268,16 @@ const CLAP_VALUES: [&str; 8] = [
     "eighth",
     "quarterRest",
     "halfRest",
+];
+/// Üretilen piyano satırlarının biçimleri (Dart `V1KeyForm`).
+const KEY_FORMS: [&str; 7] = [
+    "namedKeys",
+    "rightHand",
+    "handsInTurn",
+    "bassAndMelody",
+    "reading",
+    "accompaniment",
+    "leadSheet",
 ];
 const DRILL_TYPES: [&str; 16] = [
     "tempo_compare",
@@ -477,21 +500,43 @@ fn clap_lines(value: Option<&Json>) -> Read<ClapLines> {
     })
 }
 
+fn key_line(value: Option<&Json>) -> Read<KeyLine> {
+    let m = Fields::read(value, &["form", "bars", "derivedFrom"], &[])?;
+    let form = string(m.get("form"))?;
+    if !KEY_FORMS.contains(&form.as_str()) {
+        return fail("Unknown key line form");
+    }
+    let Some(bars) = m.int("bars", 4..=16).filter(|bars| bars % 4 == 0) else {
+        return fail("Key line bars must be 4, 8, 12 or 16");
+    };
+    Ok(KeyLine {
+        form,
+        bars,
+        derived_from: string(m.get("derivedFrom"))?,
+    })
+}
+
 fn section(value: Option<&Json>) -> Read<TestSection> {
     let m = Fields::read(
         value,
         &["title", "kind", "source"],
-        &["drill", "clap", "sequence", "tempo", "items", "required"],
+        &[
+            "drill", "clap", "sequence", "hands", "line", "tempo", "items", "required",
+        ],
     )?;
     let kind = match m.get("kind").and_then(Json::as_str) {
         Some("drill") => SectionKind::Drill,
         Some("clap") => SectionKind::Clap,
+        Some("keys") => SectionKind::Keys,
         Some("selfCheck") => SectionKind::SelfCheck,
         _ => return fail("Unknown section kind"),
     };
     let drill = m.optional("drill", drill)?;
     let clap = m.optional("clap", clap_lines)?;
     let sequence = m.optional("sequence", string)?;
+    let hands = m.optional("hands", hands)?;
+    let line = m.optional("line", key_line)?;
+    let tempo = m.optional("tempo", tempo)?;
     let items = match m.get("items") {
         None => Vec::new(),
         Some(v) => cast_list(v, text)?,
@@ -499,9 +544,23 @@ fn section(value: Option<&Json>) -> Read<TestSection> {
     let fits = match kind {
         SectionKind::Drill => drill.is_some() && clap.is_none() && sequence.is_none(),
         SectionKind::Clap => drill.is_none() && clap.is_some() != sequence.is_some(),
+        SectionKind::Keys => drill.is_none() && clap.is_none() && items.is_empty(),
         SectionKind::SelfCheck => drill.is_none() && clap.is_none() && !items.is_empty(),
     };
-    if !fits {
+    let keys = match kind {
+        // Yazılı satırın elleri ve dizisi birlikte gelir. Üretilen satır klikle çalınır; tek tek
+        // aranan tuşların temposu yoktur.
+        SectionKind::Keys => match &line {
+            None => hands.is_some() && sequence.is_some(),
+            Some(l) => {
+                hands.is_none()
+                    && sequence.is_none()
+                    && tempo.is_some() == (l.form != "namedKeys")
+            }
+        },
+        _ => hands.is_none() && line.is_none(),
+    };
+    if !fits || !keys {
         return fail("Section fields do not fit its kind");
     }
     let required = match m.get("required") {
@@ -520,7 +579,9 @@ fn section(value: Option<&Json>) -> Read<TestSection> {
         drill,
         clap,
         sequence,
-        tempo: m.optional("tempo", tempo)?,
+        hands,
+        line,
+        tempo,
         items,
     })
 }
