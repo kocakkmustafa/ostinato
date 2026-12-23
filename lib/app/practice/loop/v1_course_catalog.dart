@@ -341,11 +341,20 @@ final class V1CourseCatalog {
     return (V1LessonAvailability.drillSoon, reason);
   }
 
+  /// The finished catalogs of each bundle, by course. A bundle never changes
+  /// while the app runs, and a catalog is read only.
+  static final _finished = Expando<Map<String, V1CourseCatalog>>();
+
+  /// Reads and strictly decodes every lesson file of [course] once per bundle;
+  /// later calls get the same catalog. Only a finished catalog is kept: after
+  /// a failed read the next call ("Retry") reads the files again.
   static Future<V1CourseCatalog> load({
     AssetBundle? bundle,
     String course = 'gtr',
   }) async {
     final b = bundle ?? rootBundle;
+    final finished = _finished[b] ??= {};
+    if (finished[course] case final known?) return known;
     final manifest = await AssetManifest.loadFromAssetBundle(b);
     final prefix = assetPrefixOf(course);
     final paths =
@@ -359,7 +368,8 @@ final class V1CourseCatalog {
       // YENİ-24: through the Core envelope (strict decoder + v1 rules).
       lessons.add(V1Lesson.decode(Uint8List.sublistView(await b.load(path))));
     }
-    return V1CourseCatalog(lessons, course: course);
+    // Two first calls may read side by side: both get the first finished one.
+    return finished[course] ??= V1CourseCatalog(lessons, course: course);
   }
 }
 
