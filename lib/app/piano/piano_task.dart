@@ -6,6 +6,7 @@ import '../drill/drill_sound.dart';
 import '../practice/loop/practice_score.dart';
 import '../practice/loop/reference_passage.dart' show kMaxReferenceSeconds;
 import '../tuner/tunings.dart' show midiNoteName;
+import 'piano_notation.dart';
 
 /// O2-164: what tells the app which notes were played.
 enum PianoInput {
@@ -30,18 +31,22 @@ typedef KeyJudge = KeyRunReport Function({required KeyRunInput input});
 
 /// The written run of a piano lesson: which keys, which hand, how long.
 final class PianoTask {
-  PianoTask._(this.lesson, this.hands);
+  PianoTask._(this.lesson, this.hands, this.notation);
 
-  /// Null for a lesson without written keys (`practice.hands`).
-  static PianoTask? of(V1Lesson lesson) {
+  /// Null for a lesson without written keys (`practice.hands`). [notation]: the
+  /// staff of a line just made.
+  static PianoTask? of(V1Lesson lesson, {PianoNotation? notation}) {
     final hands = lesson.practice.hands;
     return lesson.course != 'pno' || hands == null
         ? null
-        : PianoTask._(lesson, hands);
+        : PianoTask._(lesson, hands, notation);
   }
 
   final V1Lesson lesson;
   final V1Hands hands;
+
+  /// Null: the line is shown by the names of its notes.
+  final PianoNotation? notation;
 
   /// Null: the lesson has no tempo, so there is no click.
   V1Tempo? get tempo => lesson.practice.tempo;

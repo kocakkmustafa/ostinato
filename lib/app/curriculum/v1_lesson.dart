@@ -90,6 +90,25 @@ final class V1Lesson {
     );
   }
 
+  /// A line just made for a reading lesson ([V1Practice.line]), as the lesson
+  /// it belongs to.
+  V1Lesson forMadeLine({required V1Hands hands, required String sequence}) {
+    if (practice.line == null) throw ArgumentError('Not a reading lesson');
+    return _as(
+      title: title,
+      V1Practice(
+        measurement: practice.measurement,
+        engineSteps: practice.engineSteps,
+        task: practice.task,
+        sequence: sequence,
+        tempo: practice.tempo,
+        pass: practice.pass,
+        drill: null,
+        hands: hands,
+      ),
+    );
+  }
+
   V1Lesson _with(
     V1TestSection section, {
     required List<String> steps,
@@ -97,15 +116,9 @@ final class V1Lesson {
     V1ClapLines? clap,
     V1Hands? hands,
   }) {
-    return V1Lesson._(
-      id: id,
-      course: course,
-      level: level,
+    return _as(
       title: section.title,
-      goal: goal,
-      explanation: explanation,
-      referenceAudio: referenceAudio,
-      practice: V1Practice(
+      V1Practice(
         measurement: const ['M!'],
         engineSteps: steps,
         task: section.title,
@@ -116,6 +129,19 @@ final class V1Lesson {
         clap: clap,
         hands: hands,
       ),
+    );
+  }
+
+  V1Lesson _as(V1Practice practice, {required GuitarText title}) {
+    return V1Lesson._(
+      id: id,
+      course: course,
+      level: level,
+      title: title,
+      goal: goal,
+      explanation: explanation,
+      referenceAudio: referenceAudio,
+      practice: practice,
       fallback: fallback,
       safety: safety,
       prerequisites: prerequisites,
@@ -289,6 +315,7 @@ final class V1Practice {
     this.clap,
     this.sections = const [],
     this.hands,
+    this.line,
   });
 
   /// Dominant code first, as in the plan row (`D+M`).
@@ -301,6 +328,9 @@ final class V1Practice {
 
   /// Which hand plays each key of the measured run, and for how long (piano).
   final V1Hands? hands;
+
+  /// The lines a reading lesson gets, new at every try; no [sequence].
+  final V1KeyLine? line;
 
   /// Null = free tempo ("serbest").
   final V1Tempo? tempo;
@@ -347,6 +377,7 @@ final class V1Practice {
         'alternative',
         'sections',
         'hands',
+        'line',
       },
     );
     final measurement = _strings(m['measurement']);
@@ -404,8 +435,20 @@ final class V1Practice {
     if (hands != null && m['sequence'] == null) {
       throw const FormatException('Hands belong to a written sequence');
     }
+    final line = m['line'] == null ? null : V1KeyLine.fromJson(m['line']);
+    if (line != null &&
+        (!measurement.contains('M') ||
+            m['sequence'] != null ||
+            m['tempo'] == null ||
+            clap != null ||
+            line.form == V1KeyForm.namedKeys)) {
+      throw const FormatException(
+        'A made line is for M lessons with a tempo and no written line',
+      );
+    }
     return V1Practice(
       hands: hands,
+      line: line,
       sections: sections,
       alternative: alternative,
       clap: clap,
@@ -514,6 +557,18 @@ enum V1KeyForm {
   reading,
   accompaniment,
   leadSheet,
+
+  // Lines of the reading lessons and of two checkpoints. What each of them
+  // holds is written in its lesson; `_Maker.keepsPromise` makes sure of it.
+  firstReading,
+  readingC,
+  readingG,
+  readingF,
+  readingInThree,
+  readingAcrossHands,
+  readingCheckpoint,
+  newLeadSheet,
+  leadSheetCheckpoint,
 }
 
 /// A piano line that is written anew at every attempt (O2-166), like
@@ -523,14 +578,23 @@ final class V1KeyLine {
     required this.form,
     required this.bars,
     required this.derivedFrom,
+    this.lines = 1,
   });
 
   final V1KeyForm form;
   final int bars;
+
+  /// How many new lines a lesson asks for, one after another; a part of a test
+  /// has one.
+  final int lines;
   final String derivedFrom;
 
   factory V1KeyLine.fromJson(Object? json) {
-    final m = _object(json, {'form', 'bars', 'derivedFrom'});
+    final m = _object(
+      json,
+      {'form', 'bars', 'derivedFrom'},
+      optional: {'lines'},
+    );
     final form = _string(m['form']);
     final known = V1KeyForm.values.asNameMap()[form];
     if (known == null) throw const FormatException('Unknown key line form');
@@ -538,9 +602,14 @@ final class V1KeyLine {
     if (bars is! int || bars < 4 || bars > 16 || bars % 4 != 0) {
       throw const FormatException('Key line bars must be 4, 8, 12 or 16');
     }
+    final lines = m.containsKey('lines') ? m['lines'] : 1;
+    if (lines is! int || lines < 1 || lines > 8) {
+      throw const FormatException('Key lines must be 1–8');
+    }
     return V1KeyLine(
       form: known,
       bars: bars,
+      lines: lines,
       derivedFrom: _string(m['derivedFrom']),
     );
   }
@@ -623,6 +692,8 @@ final class V1TestSection {
     };
     final keys = kind != V1SectionKind.keys
         ? hands == null && line == null
+        : line != null && line.lines != 1
+        ? false
         : line == null
         ? hands != null && sequence != null
         // A made line runs with a click; keys looked for one by one do not.

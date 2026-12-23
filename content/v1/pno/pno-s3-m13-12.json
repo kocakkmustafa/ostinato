@@ -46,6 +46,25 @@
       "tr": "Yeni lead sheet'e 30 saniye göz at ve akor sembollerini sesli söyle, sonra on altı ölçünün tamamını klikle ♩=72'de durmadan bir kez çal: melodi sağ elde, bas notaları sol elde."
     },
     "tempo": { "open": 72, "target": 72 },
+    "sections": [
+      {
+        "title": {
+          "en": "Play a new sixteen-bar lead sheet at ♩=72",
+          "tr": "♩=72'de yeni on altı ölçülük lead sheet'i çal"
+        },
+        "kind": "keys",
+        "line": {
+          "form": "leadSheetCheckpoint",
+          "bars": 16,
+          "derivedFrom": "Görev metni ve anlatım: satırın elleri, konumu ve nota süreleri."
+        },
+        "tempo": {
+          "open": 72,
+          "target": 72
+        },
+        "source": "Görev metni: her denemede yeni satır, tek çalış."
+      }
+    ],
     "pass": { "levelDefault": true }
   },
   "fallback": "held",

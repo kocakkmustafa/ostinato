@@ -141,6 +141,8 @@ pub struct ClapLines {
 pub struct KeyLine {
     pub form: String,
     pub bars: i64,
+    /// Dersin art arda istediği yeni satır sayısı; sınav bölümünde bir.
+    pub lines: i64,
     pub derived_from: String,
 }
 
@@ -205,6 +207,8 @@ pub struct Practice {
     pub clap: Option<ClapLines>,
     pub sections: Vec<TestSection>,
     pub hands: Option<Hands>,
+    /// Okuma dersinin her denemede yenilenen satırları; o zaman `sequence` yoktur.
+    pub line: Option<KeyLine>,
 }
 
 /// Sık yanlış ve çözümü.
@@ -270,7 +274,7 @@ const CLAP_VALUES: [&str; 8] = [
     "halfRest",
 ];
 /// Üretilen piyano satırlarının biçimleri (Dart `V1KeyForm`).
-const KEY_FORMS: [&str; 7] = [
+const KEY_FORMS: [&str; 16] = [
     "namedKeys",
     "rightHand",
     "handsInTurn",
@@ -278,6 +282,15 @@ const KEY_FORMS: [&str; 7] = [
     "reading",
     "accompaniment",
     "leadSheet",
+    "firstReading",
+    "readingC",
+    "readingG",
+    "readingF",
+    "readingInThree",
+    "readingAcrossHands",
+    "readingCheckpoint",
+    "newLeadSheet",
+    "leadSheetCheckpoint",
 ];
 const DRILL_TYPES: [&str; 16] = [
     "tempo_compare",
@@ -501,7 +514,7 @@ fn clap_lines(value: Option<&Json>) -> Read<ClapLines> {
 }
 
 fn key_line(value: Option<&Json>) -> Read<KeyLine> {
-    let m = Fields::read(value, &["form", "bars", "derivedFrom"], &[])?;
+    let m = Fields::read(value, &["form", "bars", "derivedFrom"], &["lines"])?;
     let form = string(m.get("form"))?;
     if !KEY_FORMS.contains(&form.as_str()) {
         return fail("Unknown key line form");
@@ -509,9 +522,18 @@ fn key_line(value: Option<&Json>) -> Read<KeyLine> {
     let Some(bars) = m.int("bars", 4..=16).filter(|bars| bars % 4 == 0) else {
         return fail("Key line bars must be 4, 8, 12 or 16");
     };
+    let lines = if m.0.contains_key("lines") {
+        m.int("lines", 1..=8)
+    } else {
+        Some(1)
+    };
+    let Some(lines) = lines else {
+        return fail("Key lines must be 1–8");
+    };
     Ok(KeyLine {
         form,
         bars,
+        lines,
         derived_from: string(m.get("derivedFrom"))?,
     })
 }
@@ -553,7 +575,8 @@ fn section(value: Option<&Json>) -> Read<TestSection> {
         SectionKind::Keys => match &line {
             None => hands.is_some() && sequence.is_some(),
             Some(l) => {
-                hands.is_none()
+                l.lines == 1
+                    && hands.is_none()
                     && sequence.is_none()
                     && tempo.is_some() == (l.form != "namedKeys")
             }
@@ -612,6 +635,7 @@ fn practice(value: Option<&Json>) -> Read<Practice> {
             "alternative",
             "sections",
             "hands",
+            "line",
         ],
     )?;
     let measurement = list(m.get("measurement"), string)?;
@@ -661,6 +685,16 @@ fn practice(value: Option<&Json>) -> Read<Practice> {
     if hands.is_some() && m.get("sequence").is_none() {
         return fail("Hands belong to a written sequence");
     }
+    let line = m.optional("line", key_line)?;
+    if line.as_ref().is_some_and(|l| {
+        !has(&measurement, "M")
+            || m.get("sequence").is_some()
+            || m.get("tempo").is_none()
+            || clap.is_some()
+            || l.form == "namedKeys"
+    }) {
+        return fail("A made line is for M lessons with a tempo and no written line");
+    }
     Ok(Practice {
         measurement,
         engine_steps: steps,
@@ -673,6 +707,7 @@ fn practice(value: Option<&Json>) -> Read<Practice> {
         clap,
         sections,
         hands,
+        line,
     })
 }
 

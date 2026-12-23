@@ -46,6 +46,25 @@
       "tr": "Yeni diziye 30 saniye göz at ve ritmini alkışla, sonra sekiz ölçünün tamamını klikle ♩=66'da durmadan bir kez çal."
     },
     "tempo": { "open": 66, "target": 66 },
+    "sections": [
+      {
+        "title": {
+          "en": "Read a new eight-bar line at ♩=66",
+          "tr": "♩=66'da yeni sekiz ölçülük diziyi oku"
+        },
+        "kind": "keys",
+        "line": {
+          "form": "readingCheckpoint",
+          "bars": 8,
+          "derivedFrom": "Görev metni ve anlatım: satırın elleri, konumu ve nota süreleri."
+        },
+        "tempo": {
+          "open": 66,
+          "target": 66
+        },
+        "source": "Görev metni: her denemede yeni satır, tek çalış."
+      }
+    ],
     "pass": { "levelDefault": true }
   },
   "fallback": "held",

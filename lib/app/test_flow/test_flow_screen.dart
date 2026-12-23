@@ -347,10 +347,15 @@ class _TestFlowScreenState extends State<TestFlowScreen> {
   Future<bool?> _runKeys(BuildContext context, V1TestSection part) async {
     final made = switch (part.line) {
       final line? => makePianoLine(line, math.Random()),
-      null => (hands: part.hands!, sequence: part.sequence!),
+      null => (
+        hands: part.hands!,
+        sequence: part.sequence!,
+        notation: null,
+      ),
     };
     final task = PianoTask.of(
       widget.lesson.forKeys(part, hands: made.hands, sequence: made.sequence),
+      notation: made.notation,
     );
     if (task == null) return null;
     final goal = _weeklyGoal(context);

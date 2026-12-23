@@ -108,17 +108,13 @@ Json lessonJson(V1Lesson l) {
               'sequence': ?s.sequence,
               if (s.hands case final h?)
                 'hands': {'right': ?h.right, 'left': ?h.left},
-              if (s.line case final l?)
-                'line': {
-                  'form': l.form.name,
-                  'bars': l.bars,
-                  'derivedFrom': l.derivedFrom,
-                },
+              'line': ?_line(s.line),
               'tempo': ?_tempo(s.tempo),
               if (s.items.isNotEmpty) 'items': _texts(s.items),
             },
         ],
       if (p.hands case final h?) 'hands': {'right': ?h.right, 'left': ?h.left},
+      'line': ?_line(p.line),
     },
     'fallback': l.fallback.name,
     'safety': l.safety,
@@ -138,6 +134,14 @@ Json lessonJson(V1Lesson l) {
 
 Json? _text(GuitarText? t) => t == null ? null : {'en': t.en, 'tr': t.tr};
 List<Json?> _texts(List<GuitarText> all) => [for (final t in all) _text(t)];
+Json? _line(V1KeyLine? l) => l == null
+    ? null
+    : {
+        'form': l.form.name,
+        'bars': l.bars,
+        'lines': l.lines,
+        'derivedFrom': l.derivedFrom,
+      };
 Json? _tempo(V1Tempo? t) =>
     t == null ? null : {'open': t.open, 'target': t.target};
 Json? _drill(V1Drill? d) =>
@@ -668,6 +672,34 @@ List<Json> buildLessonCases(Json bases) {
     ],
   ]);
 
+  for (final base in ['plain', 'clap', 'test']) {
+    values(base, ['practice', 'line'], [
+      null, 'x', <String, Object>{}, _keyLine, //
+      for (final f in V1KeyForm.values) {..._keyLine, 'form': f.name},
+      for (final n in [null, '2', 0, 1, 8, 9]) {..._keyLine, 'lines': n},
+    ]);
+  }
+  for (final (name, tempo, sequence) in [
+    ('without a tempo', null, null),
+    ('with a tempo', _tempo90, null),
+    ('with a written line', _tempo90, 'q'),
+  ]) {
+    edit('plain', 'a made line $name', [
+      [
+        ['practice', 'line'],
+        _keyLine,
+      ],
+      [
+        ['practice', 'tempo'],
+        tempo,
+      ],
+      [
+        ['practice', 'sequence'],
+        sequence,
+      ],
+    ]);
+  }
+
   const sections = ['practice', 'sections'];
   values('test', sections, [
     null,
@@ -715,6 +747,7 @@ List<Json> buildLessonCases(Json bases) {
           {..._keyLine, 'form': f},
         for (final n in [null, '8', 0, 2, 4, 6, 16, 20])
           {..._keyLine, 'bars': n},
+        for (final n in [null, '2', 0, 1, 2, 8, 9]) {..._keyLine, 'lines': n},
         {..._keyLine, 'derivedFrom': ' '},
       ],
     );
