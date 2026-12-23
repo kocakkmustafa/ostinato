@@ -476,8 +476,9 @@ void main() {
     // O2-153: own exercises and named sources in the voice lessons: 11834 + 13 - 11 = 11836.
     // O2-098: who may switch crash reports on, 1 new pair: 11836 + 1 = 11837.
     // O2-089 adds 39 (ProgressSyncCopy, lesson progress between two phones): 11837 + 39 = 11876.
-    // O2-060 adds 25 (AccountRemovalCopy: sign-out question, removal receipt, recent sign-in): 11876 + 25 = 11901.
-    expect(appMessageIds, hasLength(11901));
+    // O2-052 adds 1 (MembershipCopy.restoreRequired): 11876 + 1 = 11877.
+    // O2-060 adds 25 (AccountRemovalCopy: sign-out question, removal receipt, recent sign-in): 11877 + 25 = 11902.
+    expect(appMessageIds, hasLength(11902));
     final ids = appMessageIds.values.toSet();
     for (final locale in ostinatoSupportedLocales) {
       final tag = canonicalLanguageTag(locale);

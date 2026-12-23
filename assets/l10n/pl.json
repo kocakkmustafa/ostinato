@@ -2263,6 +2263,7 @@
 "aac0e3c71ffdbae4":"Pomoc i opinie",
 "fb138d6a139b5a65":"Nie udało się otworzyć strony pomocy. Znajdziesz ją pod adresem {v0}.",
 "2b175f763d778c7d":"Ta subskrypcja jest powiązana z innym kontem. Aby z niej korzystać, zaloguj się na konto, którym ją kupiono.",
+"ea881843beea3413":"Aby korzystać z tej subskrypcji ze sklepu na swoim koncie, wybierz „{v0}”.",
 "e4c875010e01b2f2":"Wysyłaj raporty o awariach do Yula Lab",
 "d0077e09fc323748":"Domyślnie wyłączone. Gdy opcja jest włączona, a aplikacja ulegnie awarii, wysyła do Yula Lab krótki raport: nazwę i wersję aplikacji, iOS lub Android, nazwę typu błędu oraz miejsce we własnym kodzie aplikacji, w którym do niego doszło (nazwy pliku, wiersza i funkcji). Raport zawiera też losowy kod, który jest tworzony na nowo przy każdym uruchomieniu aplikacji i nigdy nie jest zapisywany, więc nie można go powiązać z Twoim urządzeniem między uruchomieniami. Nie jest wysyłany żaden komunikat o błędzie, dane konta, nagranie ani ścieżka pliku. Z urządzenia z ograniczeniem wiekowym lub oczekującą zgodą rodzica nic nie jest wysyłane.",
 "8c6cf5bbd837cfd0":"Które określenie tempa oznacza bardzo wolne?",
