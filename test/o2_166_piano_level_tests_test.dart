@@ -353,6 +353,9 @@ void main() {
     final unheard = (all * .2).floor();
     expect(passes(level.ofAll(all), late: may), isTrue);
     expect(passes(level.ofAll(all), late: may + 1), isFalse);
+    // The rule names one share: as many may be unheard as may be late.
+    expect(passes(level.ofAll(all), late: 0, unheard: may), isTrue);
+    expect(passes(level.ofAll(all), late: 0, unheard: may + 1), isFalse);
     final late = may - unheard + 1;
     expect(passes(level, late: late, unheard: unheard), isTrue);
     expect(
