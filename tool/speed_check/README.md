@@ -36,5 +36,16 @@ The iPhone simulator runs only debug builds: there the scenes must reach their e
 the times are written down without a verdict. An emulator is no phone. Battery and
 heat cannot be shown on either.
 
-State 2026-12-23: these rules and `report.py` exist; the app that writes the
-`OSTINATO_SPEED` lines and the script that starts it are not written yet.
+## How it is measured
+- Build (never for a store): `flutter build apk --profile --target-platform <of the emulator>
+  --dart-define=OSTINATO_SPEED_CHECK=true -t tool/speed_check/app.dart`; for the simulator
+  `flutter build ios --simulator --debug` with the same define and entry file.
+- `run.py` installs it fresh, starts it 24 times (0 prepares, 1 and 2 warm up, 3 to 22 count,
+  23 runs `list_again`, `scroll` and `practice`), then `report.py <log>`.
+- `open` on Android: from the system's own line "ActivityTaskManager: START" to the app's line
+  after the first frame with the lesson, both stamped by the device log. `am start -W` ends at
+  the first frame, which may still be the loading page, so it is not used.
+- `list_*`: the real list page is pushed; the time ends when its first module stands.
+
+State 2026-12-23: the scenes and `run.py` are written, not yet proven: the run without a device
+(`test/speed_check_test.dart`) has not reached its end, and nothing ran on a device.
