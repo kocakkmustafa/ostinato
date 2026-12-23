@@ -15,20 +15,20 @@ abstract final class TempoLadderCopy {
   static const UiCopy resultTitle = ('Tempo ladder', 'Tempo merdiveni');
   static const UiCopy nextRun = ('Next run at ♩={v0}', 'Sonraki tur ♩={v0}');
   static const UiCopy nextRunTarget = (
-    'Next run at the target ♩={v0} — that run counts for the gate',
-    'Sonraki tur hedef tempoda (♩={v0}) — o tur geçiş için sayılır',
+    'Next run at the target ♩={v0}: that run counts for the pass',
+    'Sonraki tur hedef tempoda (♩={v0}): o tur geçiş için sayılır',
   );
   static const UiCopy held = (
     'Next run stays at ♩={v0} — the ladder moves up after a full run that meets the checks',
     'Sonraki tur ♩={v0} temposunda kalır — merdiven, ölçütleri karşılayan tam bir turdan sonra yükselir',
   );
   static const UiCopy targetReached = (
-    'Target reached — this run counts for the gate',
-    'Hedefe ulaşıldı — bu tur geçiş için sayılır',
+    'Target reached: this run counts for the pass',
+    'Hedefe ulaşıldı: bu tur geçiş için sayılır',
   );
   static const UiCopy targetReachedNeedsFullRun = (
-    'Target reached — a full run here counts for the gate',
-    'Hedefe ulaşıldı — bu tempoda tam bir tur geçiş için sayılır',
+    'Target reached: a full run here counts for the pass',
+    'Hedefe ulaşıldı: bu tempoda tam bir tur geçiş için sayılır',
   );
   static const UiCopy onlyTargetCompletes = (
     'Only a run at the target ♩={v0} completes the lesson.',

@@ -2,8 +2,8 @@
   "id": "gtr-s4-m19b-16",
   "title": { "en": "Phrasing: space and repetition", "tr": "Cümleleme: boşluk ve tekrar" },
   "goal": {
-    "en": "Improvises eight bars over an A minor backing at ♩=80 with at least two bars of rest and at least 90% of notes from A minor pentatonic.",
-    "tr": "La minör eşlik üstünde ♩=80'de sekiz ölçü doğaçlama yapar; en az iki ölçü sus bırakır ve notaların en az %90'ı La minör pentatonikten gelir."
+    "en": "Improvises eight bars in A minor at ♩=80 with the notes of A minor pentatonic and at least two bars of rest.",
+    "tr": "La minörde ♩=80'de La minör pentatoniğin notalarıyla sekiz ölçü doğaçlama yapar ve en az iki ölçü sus bırakır."
   },
   "explanation": [
     {
@@ -23,8 +23,8 @@
       "tr": "1. ya da 2. kutuda La minör pentatoniğin notalarını kullan: La, Do, Re, Mi, Sol. Sus ölçüsü hiç nota yok demektir; tellerin susmasına izin ver."
     },
     {
-      "en": "Every try is new music. The app checks which notes you used, where you left space, and your timing.",
-      "tr": "Her deneme yeni bir müziktir. Uygulama hangi notaları kullandığını, nerede boşluk bıraktığını ve zamanlamanı kontrol eder."
+      "en": "Every try is new music. Afterwards, ask yourself which notes you used, where you left space, and how steady you were.",
+      "tr": "Her deneme yeni bir müziktir. Sonra kendine sor: hangi notaları kullandın, nerede boşluk bıraktın, tempon ne kadar sabitti?"
     }
   ],
   "referenceAudio": {
@@ -38,8 +38,8 @@
     "measurement": ["M"],
     "engineSteps": ["A2", "A3"],
     "task": {
-      "en": "Improvise over the 8-bar backing at ♩=80. Use only A, C, D, E and G. Leave at least two full bars empty, and repeat at least one motif with a small change.",
-      "tr": "♩=80'deki 8 ölçülük eşlik üstünde doğaçlama yap. Yalnız La, Do, Re, Mi ve Sol kullan. En az iki tam ölçüyü boş bırak ve en az bir motifi küçük bir değişiklikle tekrarla."
+      "en": "Improvise for eight bars at ♩=80, with a metronome or tapping your foot. Use only A, C, D, E and G. Leave at least two full bars empty, and repeat at least one motif with a small change.",
+      "tr": "♩=80'de, metronomla ya da ayağınla tempo tutarak sekiz ölçü doğaçlama yap. Yalnız La, Do, Re, Mi ve Sol kullan. En az iki tam ölçüyü boş bırak ve en az bir motifi küçük bir değişiklikle tekrarla."
     },
     "tempo": { "open": 80, "target": 80 },
     "pass": {

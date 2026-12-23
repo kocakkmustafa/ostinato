@@ -7,8 +7,8 @@
   },
   "explanation": [
     {
-      "en": "A tempo ladder raises the tempo in small steps of 5. You climb a step only when the last one passed.",
-      "tr": "Tempo merdiveni tempoyu 5'lik küçük adımlarla yükseltir. Bir basamağa ancak öncekini geçince çıkarsın."
+      "en": "A tempo ladder raises the tempo in small steps of 5. You climb a step only when you played the last one cleanly.",
+      "tr": "Tempo merdiveni tempoyu 5'lik küçük adımlarla yükseltir. Bir basamağa ancak öncekini temiz çaldığında çıkarsın."
     },
     {
       "en": "Play G with fingers 3, 2 and 4. Finger 2 on string 5, fret 2 is the anchor: it stays for Em.",

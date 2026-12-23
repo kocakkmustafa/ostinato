@@ -35,8 +35,8 @@
     "measurement": ["M"],
     "engineSteps": ["A5"],
     "task": {
-      "en": "Listen to each of 6 notes and sing it back in your own octave for about two seconds. If you'd rather not sing, do the 'Same or different?' drill instead.",
-      "tr": "6 notanın her birini dinle ve kendi oktavında yaklaşık iki saniye geri söyle. Söylemek istemiyorsan bunun yerine 'Aynı mı farklı mı?' alıştırmasını yap."
+      "en": "Play 6 single notes on an instrument or a keyboard app, one at a time, and sing each one back in your own octave for about two seconds. If you'd rather not sing, do the 'Same or different?' drill instead.",
+      "tr": "Bir çalgıda ya da klavye uygulamasında 6 notayı tek tek çal ve her birini kendi oktavında yaklaşık iki saniye geri söyle. Söylemek istemiyorsan bunun yerine 'Aynı mı farklı mı?' alıştırmasını yap."
     },
     "alternative": {
       "drill": { "type": "same_different", "count": 6, "params": { "range": ["C3", "C5"], "minCents": 50, "maxCents": 200, "varyVolume": true } },
@@ -49,8 +49,8 @@
   "prerequisites": [],
   "selfCheck": [
     {
-      "en": "Sung right after the reference, my note felt like the same note.",
-      "tr": "Referansın hemen ardından söylediğim nota aynı nota gibi geldi."
+      "en": "Sung right after the note I played, mine felt like the same note.",
+      "tr": "Çaldığım notanın hemen ardından söylediğim nota aynı nota gibi geldi."
     },
     { "en": "I sang in a comfortable octave.", "tr": "Rahat bir oktavda söyledim." },
     { "en": "I held each note steady for about two seconds.", "tr": "Her notayı yaklaşık iki saniye sabit tuttum." },

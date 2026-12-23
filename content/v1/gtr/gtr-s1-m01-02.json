@@ -41,6 +41,10 @@
   "practice": {
     "measurement": ["K"],
     "engineSteps": ["A7"],
+    "withoutCamera": {
+      "hide": [3, 4, 5],
+      "task": {"en": "Sit with the guitar and hold the position for 60 seconds. Then tick the checklist.", "tr": "Gitarla otur ve bu konumu 60 saniye koru. Sonra kontrol listesini işaretle."}
+    },
     "task": {
       "en": "Sit with the guitar in view of the camera and hold the position for 60 seconds. Follow any hint about your upper body, then tick the checklist.",
       "tr": "Gitarla kameranın gördüğü yerde otur ve 60 saniye bu konumu koru. Gövdenle ilgili ipucu çıkarsa uygula, sonra kontrol listesini işaretle."

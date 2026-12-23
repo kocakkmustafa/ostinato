@@ -16,8 +16,8 @@ L10N = ROOT / "assets" / "l10n"
 
 # (dil, kimlik, gereken kalıp, yasak eski kalıp)
 CASES = [
-    ("id", "db0a204bbd114a6b", "Latensi tidak diukur pada", "Latensi belum diukur pada"),
-    ("zh-Hans", "db0a204bbd114a6b", "此输出未测量延迟", "此输出尚未测量延迟"),
+    ("id", "9ba784e4a9d2fff1", "Latensi tidak diukur pada", "Latensi belum diukur pada"),
+    ("zh-Hans", "9ba784e4a9d2fff1", "此输出未测量延迟", "此输出尚未测量延迟"),
     ("id", "232fe4a287e6a045",
      "akor tidak tersedia, dan tidak ada data guru", "akor belum dibuat, dan belum ada data guru"),
     ("ko", "232fe4a287e6a045", "화음에 맞추는 단계가 없고", "화음에 맞추는 단계가 아직 없고"),
@@ -40,7 +40,7 @@ CASES = [
     ("id", "902333b0e23d36de", "penutupannya tidak dikonfirmasi. Pengamatan",
      "penutupannya belum dikonfirmasi. Pengamatan"),
     ("zh-Hans", "902333b0e23d36de", "未确认关闭。停止请求", "尚未确认关闭。停止请求"),
-    ("id", "b88f3859611f68dc", "Status penutupan mikrofon tidak diketahui", "Status penutupan mikrofon belum diketahui"),
+    ("id", "263467e948c6b89d", "Status penutupan mikrofon tidak diketahui", "Status penutupan mikrofon belum diketahui"),
     ("id", "c75cba800e45b811", "mayor/minor tidak ditentukan di sini", "mayor/minor belum ditentukan di sini"),
     ("id", "d60d05f657793491", "ketegangannya tidak pasti", "ketegangannya belum pasti"),
     ("id", "8cae3a05aa05d083", "ketegangannya tidak pasti", "ketegangannya belum pasti"),

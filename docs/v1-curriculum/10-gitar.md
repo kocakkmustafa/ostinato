@@ -222,7 +222,7 @@
 | gtr-s3-m11-05 | Sequences in fours / Dörtlü sekanslar | Dörtlü gruplarla gamda ilerler | 1-2-3-4, 2-3-4-5… · ♩=60 | M | A2+A3 | KL | — |
 | gtr-s3-m11-06 | Roots and target notes / Kökler ve hedef notalar | Şekildeki kök notaları bulup hedefler | D: kökleri işaretle + 3 kökü çal | D+M | A2 | — | — |
 | gtr-s3-m11-07 | First licks / İlk lick'ler | Özgün iki ölçülük cümleleri çalar | 4 özgün lick · ♩=70 | M | A2+A3 | SE | — |
-| gtr-s3-m11-08 | Call and response over a backing / Eşlik üstünde soru-cevap | Eşliğe karşı cevap cümlesi çalar | Havuz kontrolü ≥%90 · ♩=80 | M | A2+A3 | SE | — |
+| gtr-s3-m11-08 | Call and response / Soru-cevap | Cevap cümlesi çalar | Havuz kontrolü ≥%90 · ♩=80 | M | A2+A3 | SE | — |
 | gtr-s3-m11-09 | Moving the shape / Şekli taşımak | Şekli E, G, D minöre taşır | Her tonda 1 oktav · ♩=60 | M | A2+A3 | — | V: j.intermediate.movable_shape |
 | gtr-s3-m11-10 | Pentatonic speed ladder / Pentatonik hız merdiveni | Temiz kalarak hızlanır | 2 oktav · ♩=60→100 (+5) | M | A2+A3 | KL, G2 | — |
 | gtr-s3-m11-11 | Improvising with three notes / Üç notayla doğaçlama | Az notayla anlamlı cümle kurar | 3 notalık havuz, 8 ölçü · havuz ≥%90 | M | A2+A3 | SE | — |

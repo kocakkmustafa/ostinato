@@ -34,8 +34,8 @@
     "measurement": ["M"],
     "engineSteps": ["A3", "A4"],
     "task": {
-      "en": "Play the eight bars in D-DU-UDU with the accompaniment, one chord per bar. Start at ♩=60 and move up in steps of 5 to ♩=70. Headphones help the microphone hear only your guitar.",
-      "tr": "Sekiz ölçüyü eşlikle D-DU-UDU kalıbında, her ölçüde bir akor çal. ♩=60'tan başla, 5'er adımla ♩=70'e çık. Kulaklık, mikrofonun yalnız gitarını duymasına yardım eder."
+      "en": "Play the eight bars in D-DU-UDU with a metronome or counting aloud, one chord per bar. Start at ♩=60 and move up in steps of 5 to ♩=70.",
+      "tr": "Sekiz ölçüyü metronomla ya da sesli sayarak D-DU-UDU kalıbında, her ölçüde bir akor çal. ♩=60'tan başla, 5'er adımla ♩=70'e çık."
     },
     "sequence": "4/4: G | C | D | G | G | C | D | G",
     "tempo": { "open": 60, "target": 70 },
@@ -47,7 +47,7 @@
   "selfCheck": [
     { "en": "The new chord sounded on beat 1.", "tr": "Yeni akor 1. vuruşta çaldı." },
     { "en": "My strumming hand did not stop at the changes.", "tr": "Geçişlerde sağ elim durmadı." },
-    { "en": "My strumming matched the reference at the slow tempo.", "tr": "Vuruşum yavaş tempoda referansla aynıydı." }
+    { "en": "My strumming stayed even at the slow tempo.", "tr": "Vuruşum yavaş tempoda eşit kaldı." }
   ],
   "commonErrors": [
     {

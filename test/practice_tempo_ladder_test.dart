@@ -281,23 +281,23 @@ void main() {
       expect(find.text('Go to the next lesson'), findsOneWidget);
     });
 
-    testWidgets('stepped onto the target: that run counts for the gate', (
+    testWidgets('stepped onto the target: that run counts for the pass', (
       tester,
     ) async {
       final s = run(allCorrect, bpm: 55);
       await show(tester, s, ladderFor().afterRun(s));
       expect(
-        find.text('Next run at the target ♩=60 — that run counts for the gate'),
+        find.text('Next run at the target ♩=60: that run counts for the pass'),
         findsOneWidget,
       );
       expect(find.text('Play at ♩=60'), findsOneWidget);
     });
 
-    testWidgets('at the target: this run counts for the gate', (tester) async {
+    testWidgets('at the target: this run counts for the pass', (tester) async {
       final s = run(allCorrect, bpm: 60);
       await show(tester, s, ladderFor().afterRun(s));
       expect(
-        find.text('Target reached — this run counts for the gate'),
+        find.text('Target reached: this run counts for the pass'),
         findsOneWidget,
       );
       expect(find.byKey(const Key('result-ladder-play')), findsNothing);
@@ -310,7 +310,7 @@ void main() {
       final s = run(allCorrect, bpm: 60, loop: true);
       await show(tester, s, ladderFor().afterRun(s));
       expect(
-        find.text('Target reached — a full run here counts for the gate'),
+        find.text('Target reached: a full run here counts for the pass'),
         findsOneWidget,
       );
     });
@@ -467,7 +467,7 @@ void main() {
       await tester.pump();
       await playRun();
       expect(
-        find.text('Next run at the target ♩=60 — that run counts for the gate'),
+        find.text('Next run at the target ♩=60: that run counts for the pass'),
         findsOneWidget,
       );
       await tester.tap(find.byKey(const Key('result-ladder-play')));
@@ -477,7 +477,7 @@ void main() {
       // At the target: this run is the one that can complete the lesson.
       await playRun();
       expect(
-        find.text('Target reached — this run counts for the gate'),
+        find.text('Target reached: this run counts for the pass'),
         findsOneWidget,
       );
       expect(find.text('Completed at the target tempo'), findsOneWidget);

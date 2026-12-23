@@ -64,10 +64,7 @@ abstract final class ReviewCopyTr {
           'samples. That is the whole of it: the share of readable samples '
           'inside the band and the shape of the line above. No weighting, '
           'no composite, nothing hidden behind a single figure.',
-      'Gövdeniz okunabilir örneklerin %{share} kadarında eğitmen bandı '
-          'içindeydi. Bu sonuç yalnızca bant içindeki okunabilir örneklerin '
-          'oranını ve yukarıdaki çizginin biçimini anlatır. Ağırlıklandırma '
-          'veya birleşik puan yoktur.',
+      'Gövden okunabilir örneklerin %{share} kadarında eğitmen bandı içindeydi. Bu sonuç yalnızca bant içindeki okunabilir örneklerin oranını ve yukarıdaki çizginin biçimini anlatır. Ağırlıklandırma veya birleşik puan yoktur.',
     ),
     'gap.confidence': _Reviewed(
       'Landmark confidence below the bar. Any window like that is not '
@@ -100,8 +97,7 @@ abstract final class ReviewCopyTr {
     'next.space': _Reviewed(
       'Next time, leave enough room between you and the phone to keep both '
           'hips in frame throughout.',
-      'Bir sonraki çalışmada iki kalçanızın da sürekli kadrajda kalacağı '
-          'kadar telefonla aranızda mesafe bırakın.',
+      'Bir sonraki çalışmada iki kalçanın da sürekli kadrajda kalacağı kadar telefonla aranda mesafe bırak.',
     ),
     'next.footer': _Reviewed(
       'One suggestion, not a list.',

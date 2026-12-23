@@ -89,7 +89,7 @@
     {
       "id": "modeAutoHint",
       "en": "Play any open string; the tuner guesses which one.",
-      "tr": "Herhangi bir açık teli çal; akort hangisi olduğunu tahmin eder."
+      "tr": "Herhangi bir açık teli çal; akort aleti hangisi olduğunu tahmin eder."
     },
     {
       "id": "modeManualHint",
@@ -269,7 +269,7 @@
     {
       "id": "phaseIdle",
       "en": "The tuner is stopped. Start it when you are ready to play.",
-      "tr": "Akort durdu. Çalmaya hazır olduğunda başlat."
+      "tr": "Akort aleti durdu. Çalmaya hazır olduğunda başlat."
     },
     {
       "id": "phaseStarting",
@@ -294,7 +294,7 @@
     {
       "id": "phaseUnsupported",
       "en": "The tuner supports the built-in microphone only. Change the input, then start again.",
-      "tr": "Akort yalnız dahili mikrofonu destekler. Girişi değiştir, sonra yeniden başlat."
+      "tr": "Akort aleti yalnız dahili mikrofonu destekler. Girişi değiştir, sonra yeniden başlat."
     },
     {
       "id": "phaseUnavailable",
