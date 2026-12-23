@@ -86,6 +86,22 @@ class LayoutTokenRatchetTest(unittest.TestCase):
             "SizedBox(child: SizedBox(height: 9));")
         self.assertEqual(got["spacing"], 1)
 
+    def test_whole_value_is_read(self):
+        """Brackets, a choice and a line break inside a value hide nothing."""
+        for src, want in (
+            ("SizedBox(height: math.max(8, h));", 1),
+            ("SizedBox(height: (compact ? 8 : 12));", 2),
+            ("Positioned(left: center -\n 11 + (w - 8) / 2);", 2),
+            ("Positioned(top: (box - dot) / 2);", 0),
+            ("Positioned(top: (box - dot) / 20);", 1),
+            ("SizedBox(height: h / 2);", 1),
+            ("Wrap(spacing: wide ? f(a, 9) : 4);", 2),
+        ):
+            self.assertEqual(v.count_source(src)["spacing"], want, src)
+        got = v.count_source("G(borderRadius: compact ? 8 : 12);"
+                             "hankenText(size: math.min(\n15, s));")
+        self.assertEqual(got, {"spacing": 0, "typography": 1, "radius": 2})
+
     def test_every_pattern_is_in_the_synthetic_control(self):
         """A single dead pattern is noticed, not only all of them at once."""
         dead = v.re.compile(r"(?!x)(x)")
@@ -98,6 +114,12 @@ class LayoutTokenRatchetTest(unittest.TestCase):
                 self.assertTrue(v.synthetic_control(), name)
             finally:
                 setattr(v, name, saved)
+        for key, saved in v.PATTERNS.items():
+            try:
+                v.PATTERNS[key] = dead
+                self.assertTrue(v.synthetic_control(), key)
+            finally:
+                v.PATTERNS[key] = saved
 
     def test_real_tree_that_is_not_read_is_red(self):
         """With a ceiling of 0 the token uses show that the tree was read."""

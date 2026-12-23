@@ -18,7 +18,9 @@ Sayılan ham sayılar (sıfır ve token ifadeleri sayılmaz):
              crossAxisSpacing: N` + `Divider(height: N)` + `_gap(N)` +
              `Positioned*(left|top|right|bottom|start|end: N)` (O2-080).
              `SizedBox`/`Divider`/`Positioned*` yalnız KENDİ argümanıyla sayılır
-             (içteki `hankenText(height: 1.4)` satır yüksekliğidir).
+             (içteki `hankenText(height: 1.4)` satır yüksekliğidir); değer
+             iç parantezi ve satır sonuyla bütün okunur. `Positioned*`
+             değerinde ortalamanın `/ 2`si sayılmaz.
   typography `fontSize: N` + `hankenText/monoText(size: N)`
   radius     `BorderRadius.circular(N)` + `Radius.circular(N)` +
              `borderRadius: N` + varsayılan `borderRadius = N` (O2-080)
@@ -58,14 +60,15 @@ PATTERNS = {
 }
 SIZEDBOX = re.compile(r"\b(?:SizedBox(?:\.square)?|(?:Vertical)?Divider)\s*\(")
 POSITIONED = re.compile(r"\bPositioned(?:Directional)?(?:\.\w+)?\s*\(")
-NAMED_SIDE = re.compile(r"\b(?:left|top|right|bottom|start|end):\s*([^,)\n]+)")
+NAMED_SIDE = re.compile(r"\b(?:left|top|right|bottom|start|end):")
+HALF = re.compile(r"/\s*2(?![\w.])")
 GAP_CALL = re.compile(r"\b_?gap\s*\(")
 NAMED_GAP = re.compile(
-    r"\b(?:spacing|runSpacing|mainAxisSpacing|crossAxisSpacing):\s*([^,)\n]+)")
-NAMED_RADIUS = re.compile(r"\bborderRadius\s*[:=]\s*(\d[^,)\n]*)")
-FONT_SIZE = re.compile(r"\bfontSize:\s*([^,)\n]+)")
-NAMED_SIZE = re.compile(r"\bsize:\s*([^,)\n]+)")
-NAMED_WH = re.compile(r"\b(?:width|height|dimension):\s*([^,)\n]+)")
+    r"\b(?:spacing|runSpacing|mainAxisSpacing|crossAxisSpacing):")
+NAMED_RADIUS = re.compile(r"\bborderRadius\s*(?::|=(?!=))")
+FONT_SIZE = re.compile(r"\bfontSize:")
+NAMED_SIZE = re.compile(r"\bsize:")
+NAMED_WH = re.compile(r"\b(?:width|height|dimension):")
 
 
 def strip_comments(src: str) -> str:
@@ -118,6 +121,23 @@ def own_args(args: str) -> str:
     return "".join(out)
 
 
+def values(name, src: str, own: bool = False):
+    """`name` adlı argümanların TAM değeri: iç parantezler ve satır sonları
+    dahil, kendi düzeyindeki virgüle ya da kapanışa dek. `own`: yalnız bu
+    çağrının kendi argümanları aranır."""
+    for m in name.finditer(own_args(src) if own else src):
+        depth, i = 0, m.end()
+        while i < len(src):
+            if src[i] in "([{":
+                depth += 1
+            elif src[i] in ")]}":
+                depth -= 1
+            if depth < 0 or (depth == 0 and src[i] in ",;"):
+                break
+            i += 1
+        yield src[m.end():i]
+
+
 def nonzero_literals(expr: str) -> int:
     return sum(1 for m in NUM.finditer(expr) if float(m.group(0)) != 0)
 
@@ -128,24 +148,26 @@ def count_source(src: str) -> dict:
     for m in PATTERNS["spacing"].finditer(src):
         c["spacing"] += nonzero_literals(call_args(src, m.end()))
     for m in SIZEDBOX.finditer(src):
-        for w in NAMED_WH.finditer(own_args(call_args(src, m.end()))):
-            c["spacing"] += nonzero_literals(w.group(1))
+        for w in values(NAMED_WH, call_args(src, m.end()), own=True):
+            c["spacing"] += nonzero_literals(w)
     for m in POSITIONED.finditer(src):
-        for w in NAMED_SIDE.finditer(own_args(call_args(src, m.end()))):
-            c["spacing"] += nonzero_literals(w.group(1))
+        for w in values(NAMED_SIDE, call_args(src, m.end()), own=True):
+            # Ortalama: `(kutu - öğe) / 2` bir boşluk değeri değildir.
+            c["spacing"] += nonzero_literals(HALF.sub("", w))
     for m in GAP_CALL.finditer(src):
         c["spacing"] += nonzero_literals(call_args(src, m.end()))
-    for m in NAMED_GAP.finditer(src):
-        c["spacing"] += nonzero_literals(m.group(1))
-    for m in FONT_SIZE.finditer(src):
-        c["typography"] += nonzero_literals(m.group(1))
+    for w in values(NAMED_GAP, src):
+        c["spacing"] += nonzero_literals(w)
+    for w in values(FONT_SIZE, src):
+        c["typography"] += nonzero_literals(w)
     for m in PATTERNS["typography"].finditer(src):
-        for s in NAMED_SIZE.finditer(call_args(src, m.end())):
-            c["typography"] += nonzero_literals(s.group(1))
+        for w in values(NAMED_SIZE, call_args(src, m.end())):
+            c["typography"] += nonzero_literals(w)
     for m in PATTERNS["radius"].finditer(src):
         c["radius"] += nonzero_literals(call_args(src, m.end()))
-    for m in NAMED_RADIUS.finditer(src):
-        c["radius"] += nonzero_literals(m.group(1))
+    for w in values(NAMED_RADIUS, src):
+        # `BorderRadius.circular(N)` yukarıda sayıldı; burada yalnız çıplak sayı.
+        c["radius"] += nonzero_literals(own_args(w))
     return c
 
 

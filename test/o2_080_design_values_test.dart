@@ -1,8 +1,9 @@
 // O2-080: the last layout values outside the design system moved onto the
 // scales of `ostinato_tokens.dart`. The screens whose sizes changed are drawn
-// here (the setup check in `a11y_overflow_scale_setup_check_test.dart`) with the real fonts, theme and content on a small phone and on a
-// tablet, at normal and at double text size: nothing overflows and no text is
-// cut. The number itself is held at 0 by `tools/validate_layout_tokens.py`.
+// here with the real fonts, theme and content on a small phone and on a tablet,
+// at normal and at double text size: nothing overflows and no text is cut. The
+// setup check is not among them: `a11y_overflow_scale_setup_check_test.dart`
+// draws it on one phone size, at double and triple text size. The number itself is held at 0 by `tools/validate_layout_tokens.py`.
 //
 // UX_RENDER=<folder> also writes one PNG per case (for a before/after look):
 //   UX_RENDER=/tmp/x flutter test test/o2_080_design_values_test.dart

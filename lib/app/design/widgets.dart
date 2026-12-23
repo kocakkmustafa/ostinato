@@ -525,7 +525,7 @@ class FocusBleed extends StatelessWidget {
   final Widget child;
 
   /// Taşma payı: halka (3 px) + ≥ 2 px boşluk.
-  static const double extent = 5;
+  static const double extent = OstinatoSpace.xsNudge;
 
   /// [FocusBleed] içindeki öğenin (`InkWell`) çocuğuna yatay dolgu: içerik
   /// eski konumunda kalır.

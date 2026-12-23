@@ -660,6 +660,9 @@ class _BeatGrid extends StatelessWidget {
     final center = slot * i + slot / 2;
     final dotLeft = center - OstinatoSize.beatDot / 2;
     final reach = slot / 2 - OstinatoSize.beatDot;
+    final swing = dev == null
+        ? 0.0
+        : (dev / halfBeatMs).clamp(-1.0, 1.0) * reach;
     return <Widget>[
       Positioned(
         left: dotLeft, // fiziksel-yön: zaman ekseni
@@ -678,10 +681,7 @@ class _BeatGrid extends StatelessWidget {
       if (dev != null)
         Positioned(
           // fiziksel-yön: erken/geç ekseni soldan sağa
-          left:
-              center -
-              OstinatoSize.tapRing / 2 +
-              (dev / halfBeatMs).clamp(-1.0, 1.0) * reach,
+          left: center - OstinatoSize.tapRing / 2 + swing,
           top: (OstinatoSize.graph - OstinatoSize.tapRing) / 2,
           child: Container(
             key: Key('fm-tap-mark-$i'),
