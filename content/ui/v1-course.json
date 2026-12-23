@@ -382,6 +382,11 @@
       "tr": "Sonraki modül açık."
     },
     {
+      "id": "readerModuleOpenAnswered",
+      "en": "The next module is open, labelled not measured.",
+      "tr": "Sonraki modül \"ölçülmedi\" etiketiyle açık."
+    },
+    {
       "id": "wayBackFailed",
       "en": "Practise this first:",
       "tr": "Önce bunu çalış:"

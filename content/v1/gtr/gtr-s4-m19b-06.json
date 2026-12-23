@@ -3,7 +3,7 @@
   "title": { "en": "Whole-step bends", "tr": "Tam ses bend" },
   "goal": {
     "en": "Bends a string up one whole step and holds the target pitch on 8 bends.",
-    "tr": "Teli bir tam ses yukarı çeker ve 8 bend'de hedef perdeyi tutar."
+    "tr": "Teli bir tam ses yukarı çeker ve 8 bend'de hedef sesi tutar."
   },
   "explanation": [
     {

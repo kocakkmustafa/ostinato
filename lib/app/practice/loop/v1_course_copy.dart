@@ -175,6 +175,10 @@ abstract final class V1CourseCopy {
     'The next module is open.',
     'Sonraki modül açık.',
   );
+  static const UiCopy readerModuleOpenAnswered = (
+    'The next module is open, labelled not measured.',
+    'Sonraki modül "ölçülmedi" etiketiyle açık.',
+  );
   static const UiCopy readerOpenedDrill = (
     'Answered and passed; the rest of the lesson is not measured. The next module is open, labelled not measured.',
     'Cevaplandı ve geçildi; dersin geri kalanı ölçülmedi. Sonraki modül "ölçülmedi" etiketiyle açık.',
@@ -369,6 +373,7 @@ abstract final class V1CourseCopy {
     readerHeldDone,
     readerOpenedMeasured,
     readerModuleOpen,
+    readerModuleOpenAnswered,
     readerOpenedDrill,
     readerStillNeeded,
     readerSaveFailed,

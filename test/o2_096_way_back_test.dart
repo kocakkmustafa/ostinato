@@ -159,7 +159,7 @@ void main() {
 
     test('a module opened by questions says so, one opened by a tick '
         'does not', () {
-      var answered = 0, ticked = 0;
+      var answered = 0, tests = 0, ticked = 0;
       for (final course in ['ear', 'gtr']) {
         final all = V1CourseCatalog([
           for (final f in Directory('content/v1/$course').listSync())
@@ -168,7 +168,12 @@ void main() {
         ], course: course);
         for (final u in all.units.where((u) => u.requiredGateIds.length == 1)) {
           final gate = all.lesson(u.requiredGateIds.single)!;
-          if (gate.drillReady && !gate.hasTestFlow) {
+          if (gate.hasTestFlow) {
+            final s = _state(all, {gate.id: V1CheckEvidence.testPass});
+            final onlyAnswers = gate.requiredParts.measured == 0;
+            expect(s.openedByAnswers(u), onlyAnswers, reason: u.id);
+            if (onlyAnswers) tests++;
+          } else if (gate.drillReady) {
             final s = _state(all, {gate.id: V1CheckEvidence.drillPass});
             expect(s.openedByAnswers(u), isTrue, reason: u.id);
             answered++;
@@ -180,6 +185,7 @@ void main() {
         }
       }
       expect(answered, greaterThan(0));
+      expect(tests, greaterThan(0));
       expect(ticked, greaterThan(0));
     });
 
@@ -209,6 +215,10 @@ void main() {
   test('every place a drill runs has its own verdict', () {
     final notes = {for (final n in DrillPassNote.values) n.copy};
     expect(notes, hasLength(DrillPassNote.values.length));
+    // On the lesson page nobody still has to go back.
+    for (final n in DrillPassNote.values) {
+      expect(n.saved.$1, isNot(contains('Going back')), reason: n.name);
+    }
   });
 
   testWidgets('a failed answered part names its lesson; tapping opens it', (

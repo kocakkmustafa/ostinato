@@ -645,7 +645,12 @@ final class V1CourseState {
       u.requiredGateIds
           .map((id) => catalog.lesson(id)!)
           .where((l) => gateClear(l) != V1GateClear.measured)
-          .every((l) => checks[l.id]?.evidence == V1CheckEvidence.drillPass);
+          .every(
+            (l) => switch (checks[l.id]?.evidence) {
+              V1CheckEvidence.drillPass || V1CheckEvidence.testPass => true,
+              _ => false,
+            },
+          );
 
   /// A measured pass of [l] opens a unit that is closed now.
   bool passOpensUnit(V1CourseLesson l) => catalog.units.any(

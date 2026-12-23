@@ -242,6 +242,44 @@ void main() {
       );
     });
 
+    testWidgets('a test of questions only: open, labelled not measured', (
+      tester,
+    ) async {
+      _tall(tester);
+      final l = ear.lesson('ear-s2-m08-06')!;
+      expect(l.requiredParts.measured, 0);
+      final others = V1CourseState(ear, const {}, {
+        for (final id in gates(ear))
+          if (id != l.id) id: _check(id, V1CheckEvidence.testPass),
+      });
+      await _pump(
+        tester,
+        others,
+        l,
+        existing: _check(l.id, V1CheckEvidence.testPass),
+      );
+      expect(
+        _status(tester),
+        endsWith(V1CourseCopy.readerModuleOpenAnswered.$1),
+      );
+    });
+
+    testWidgets('a passed drill that opens nothing is saved already', (
+      tester,
+    ) async {
+      _tall(tester);
+      final l = ear.lessons.firstWhere(
+        (l) => l.drillReady && !gates(ear).contains(l.id),
+      );
+      await _pump(
+        tester,
+        earFresh,
+        l,
+        existing: _check(l.id, V1CheckEvidence.drillPass),
+      );
+      expect(_status(tester), contains('The lesson is saved as done'));
+    });
+
     testWidgets('opened as "not measured": a passed drill', (tester) async {
       _tall(tester);
       final l = ear.lesson('ear-s2-m06-07')!;

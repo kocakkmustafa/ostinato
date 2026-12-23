@@ -742,6 +742,21 @@
       "tr": "Soruları geçtin. Geri dönünce ders yapıldı olarak kaydedilir; söyleme bölümünü kendin kontrol edersin."
     },
     {
+      "id": "savedPassed",
+      "en": "You passed the questions. The lesson is saved as done.",
+      "tr": "Soruları geçtin. Ders yapıldı olarak kaydedildi."
+    },
+    {
+      "id": "savedPlaying",
+      "en": "You passed the questions. The lesson is saved as done; its playing part is not measured.",
+      "tr": "Soruları geçtin. Ders yapıldı olarak kaydedildi; çalma bölümü ölçülmedi."
+    },
+    {
+      "id": "savedSinging",
+      "en": "You passed the questions. The lesson is saved as done; the singing part is your own check.",
+      "tr": "Soruları geçtin. Ders yapıldı olarak kaydedildi; söyleme bölümünü kendin kontrol edersin."
+    },
+    {
       "id": "passedMeasured",
       "en": "You passed the questions. The microphone run decides the lesson.",
       "tr": "Soruları geçtin. Dersin geçilmesini mikrofonla yaptığın tur belirler."

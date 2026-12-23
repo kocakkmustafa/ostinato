@@ -195,6 +195,7 @@ class _PathLayerState extends State<PathLayer> {
     PathWhy.firstModule => StageCopy.whyFirstModule,
     PathWhy.gateMeasured => StageCopy.whyGateMeasured,
     PathWhy.gateNotMeasured => StageCopy.whyGateNotMeasured,
+    PathWhy.gateAnswered => StageCopy.whyGateAnswered,
     PathWhy.earlierProgress => StageCopy.whyEarlierProgress,
   };
 

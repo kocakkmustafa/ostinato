@@ -71,6 +71,18 @@ abstract final class DrillCopy {
     'You passed the questions. Going back saves the lesson as done; the singing part is your own check.',
     'Soruları geçtin. Geri dönünce ders yapıldı olarak kaydedilir; söyleme bölümünü kendin kontrol edersin.',
   );
+  static const UiCopy savedPassed = (
+    'You passed the questions. The lesson is saved as done.',
+    'Soruları geçtin. Ders yapıldı olarak kaydedildi.',
+  );
+  static const UiCopy savedPlaying = (
+    'You passed the questions. The lesson is saved as done; its playing part is not measured.',
+    'Soruları geçtin. Ders yapıldı olarak kaydedildi; çalma bölümü ölçülmedi.',
+  );
+  static const UiCopy savedSinging = (
+    'You passed the questions. The lesson is saved as done; the singing part is your own check.',
+    'Soruları geçtin. Ders yapıldı olarak kaydedildi; söyleme bölümünü kendin kontrol edersin.',
+  );
   static const UiCopy passedMeasured = (
     'You passed the questions. The microphone run decides the lesson.',
     'Soruları geçtin. Dersin geçilmesini mikrofonla yaptığın tur belirler.',
@@ -432,6 +444,9 @@ abstract final class DrillCopy {
     passed,
     passedPlaying,
     passedSinging,
+    savedPassed,
+    savedPlaying,
+    savedSinging,
     passedMeasured,
     passedPart,
     passedCamera,

@@ -73,6 +73,10 @@ abstract final class StageCopy {
     'Why this one: the checkpoint before it was done as a self-check, not measured.',
     'Neden bu: ondan önceki geçiş dersi öz-kontrolle yapıldı, ölçülmedi.',
   );
+  static const UiCopy whyGateAnswered = (
+    'Why this one: you passed the questions of the checkpoint before it; it was not measured.',
+    'Neden bu: ondan önceki geçiş dersinin sorularını geçtin; ölçülmedi.',
+  );
   static const UiCopy whyEarlierProgress = (
     'Why this one: you already have progress in this module.',
     'Neden bu: bu modülde zaten ilerlemen var.',

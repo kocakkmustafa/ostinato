@@ -27,14 +27,14 @@ import 'drill_staff.dart';
 /// What a passed drill says about its lesson (O2-096): it never claims more
 /// than was saved, and names an unmeasured part only where there is one.
 enum DrillPassNote {
-  /// The lesson is saved; it has no other part.
-  lesson(DrillCopy.passed),
+  /// The lesson is saved when the learner goes back; it has no other part.
+  lesson(DrillCopy.passed, DrillCopy.savedPassed),
 
-  /// The lesson is saved; its playing part is not measured.
-  playing(DrillCopy.passedPlaying),
+  /// The same; its playing part is not measured.
+  playing(DrillCopy.passedPlaying, DrillCopy.savedPlaying),
 
-  /// The lesson is saved; its singing part is the learner's own check.
-  singing(DrillCopy.passedSinging),
+  /// The same; its singing part is the learner's own check.
+  singing(DrillCopy.passedSinging, DrillCopy.savedSinging),
 
   /// Questions beside a measured lesson: nothing is saved for the lesson.
   measuredLesson(DrillCopy.passedMeasured),
@@ -45,8 +45,14 @@ enum DrillPassNote {
   /// The question half of a camera lesson.
   cameraLesson(DrillCopy.passedCamera);
 
-  const DrillPassNote(this.copy);
+  const DrillPassNote(this.copy, [this._saved]);
+
+  /// On the result of the drill, before the learner goes back.
   final UiCopy copy;
+  final UiCopy? _saved;
+
+  /// On the lesson page, where the pass is saved already.
+  UiCopy get saved => _saved ?? copy;
 }
 
 /// F2.6 on-screen drill: one question at a time, immediate feedback, a

@@ -342,12 +342,12 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
       return uiText(context, _doneCopy);
     }
     final passed = _testPassed(context);
-    return const {
-          V1ReaderUnlock.openedMeasured,
-          V1ReaderUnlock.openedNotMeasured,
-        }.contains(_unlock)
-        ? '$passed ${uiText(context, V1CourseCopy.readerModuleOpen)}'
-        : passed;
+    final opened = switch (_unlock) {
+      V1ReaderUnlock.openedMeasured => V1CourseCopy.readerModuleOpen,
+      V1ReaderUnlock.openedNotMeasured => V1CourseCopy.readerModuleOpenAnswered,
+      _ => null,
+    };
+    return opened == null ? passed : '$passed ${uiText(context, opened)}';
   }
 
   UiCopy get _doneCopy {
@@ -365,7 +365,7 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
       case V1ReaderUnlock.opensNothing:
         break;
     }
-    if (drill) return _passNote.copy;
+    if (drill) return _passNote.saved;
     return V1CourseCopy.readerDoneSelf;
   }
 
