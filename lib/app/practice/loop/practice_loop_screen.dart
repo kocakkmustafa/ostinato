@@ -6,7 +6,6 @@ import '../../audio/audio_input_controller.dart';
 import '../../curriculum/v1_lesson.dart';
 import '../../design/ostinato_tokens.dart';
 import '../../app_theme.dart';
-import '../../drill/drill_generator.dart';
 import '../../ostinato_release_policy.dart';
 import '../../stage/ghost_policy.dart' show GhostLevel;
 import '../own_recording/own_recording.dart';
@@ -250,10 +249,7 @@ class _PracticeLoopScreenState extends State<PracticeLoopScreen>
       widget.listenController ?? ReferenceListenController();
 
   /// The lesson's on-screen drill, when this build can generate it.
-  late final V1Drill? _drill = switch (widget.lesson.practice.anyDrill) {
-    final d? when supportsDrill(d) => d,
-    _ => null,
-  };
+  late final V1Drill? _drill = supportedDrillOf(widget.lesson);
 
   PracticeSessionController _createController() {
     final factory = widget.controllerFactory;
@@ -370,12 +366,7 @@ class _PracticeLoopScreenState extends State<PracticeLoopScreen>
     setState(() => _starting = true);
     report?.call(true);
     unawaited(() async {
-      var ok = false;
-      try {
-        ok = await guard();
-      } on Object {
-        ok = false;
-      }
+      final ok = await startAllowed(guard);
       _starting = false;
       report?.call(false);
       if (!mounted) return;
@@ -390,16 +381,13 @@ class _PracticeLoopScreenState extends State<PracticeLoopScreen>
       return;
     }
     // Answered in the background: no preview and no run (Recalling only).
-    final life = WidgetsBinding.instance.lifecycleState;
-    if (life != null && life != AppLifecycleState.resumed) return;
+    if (!appInForeground()) return;
     _setPreviewing(true);
     _previewTimer = Timer(const Duration(seconds: 3), () {
       _previewTimer = null;
       if (!mounted) return;
-      final life = WidgetsBinding.instance.lifecycleState;
-      final foreground = life == null || life == AppLifecycleState.resumed;
       _setPreviewing(false);
-      if (foreground) _begin();
+      if (appInForeground()) _begin();
     });
   }
 
