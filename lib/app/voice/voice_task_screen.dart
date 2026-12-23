@@ -165,6 +165,7 @@ class _VoiceTaskScreenState extends State<VoiceTaskScreen> {
         await _s.tracker.start(
           countIn: _s.countIn,
           length: _s.length,
+          click: _s.click,
           captureAction: action,
         );
       });
@@ -455,6 +456,7 @@ class _VoiceTaskScreenState extends State<VoiceTaskScreen> {
         _tempo(),
       ],
       if (_task.kind != VoiceTaskKind.read) ..._sample(),
+      ..._second(),
       ..._mic(),
     ];
   }
@@ -562,6 +564,25 @@ class _VoiceTaskScreenState extends State<VoiceTaskScreen> {
     ];
   }
 
+  /// The drone, the chords or the other voice; the microphone is off then.
+  List<Widget> _second() {
+    final backing = _s.backing;
+    if (backing == null || _s.plan == null) return const [];
+    return [
+      _quiet(
+        'voice-hear-both',
+        _t(backing.drone ? VoiceCopy.hearDrone : VoiceCopy.hearSecond),
+        _s.listen.busy ? null : () => unawaited(_s.hearBoth(_port)),
+      ),
+      _quiet(
+        'voice-with-second',
+        _t(backing.drone ? VoiceCopy.singDrone : VoiceCopy.singSecond),
+        _s.resting ? null : () => unawaited(_s.singWithSecond(_port)),
+      ),
+      _p(_t(VoiceCopy.secondNote), style: _small),
+    ];
+  }
+
   Widget _tempo() => Padding(
     padding: const EdgeInsets.only(top: OstinatoSpace.sm),
     child: Wrap(
@@ -575,12 +596,19 @@ class _VoiceTaskScreenState extends State<VoiceTaskScreen> {
               : null,
           child: Text(_t(DrillCopy.slower)),
         ),
-        Text('${_s.bpm} BPM', key: const Key('voice-bpm'), style: _body),
+        Text('${_s.tempo} BPM', key: const Key('voice-bpm'), style: _body),
         OutlinedButton(
           key: const Key('voice-faster'),
           onPressed: _s.canFaster ? () => _s.changeTempo(kVoiceFastStep) : null,
           child: Text(_t(DrillCopy.faster)),
         ),
+        if (_task.hasClick)
+          FilterChip(
+            key: const Key('voice-click'),
+            label: Text(_t(VoiceCopy.click)),
+            selected: _s.clickOn,
+            onSelected: _s.setClick,
+          ),
       ],
     ),
   );
@@ -636,9 +664,10 @@ class _VoiceTaskScreenState extends State<VoiceTaskScreen> {
       sung: _s.sungNotes,
       bpm: _s.bpm,
       curve: _s.tracker.curve,
-      now: _s.tracker.now,
-      running: _s.tracker.isActive,
+      now: _s.secondNow ?? _s.tracker.now,
+      running: _s.tracker.isActive || _s.secondNow != null,
       result: _s.result,
+      second: _s.secondNotes,
     ),
   );
 
@@ -702,7 +731,17 @@ class _VoiceTaskScreenState extends State<VoiceTaskScreen> {
         () => unawaited(_s.finish(whole: _s.withoutMic)),
       ),
       if (!active) ...[
-        if (_task.kind != VoiceTaskKind.read) ..._sample(),
+        if (_s.withSecond)
+          _p(
+            _t(
+              _s.listen.state == ReferenceListenState.unavailable
+                  ? ReferenceCopy.unavailable
+                  : VoiceCopy.secondNote,
+            ),
+            style: _small,
+          )
+        else if (_task.kind != VoiceTaskKind.read)
+          ..._sample(),
         if (_s.withoutMic) ...[
           if (_s.item + 1 < _task.items.length)
             _quiet(

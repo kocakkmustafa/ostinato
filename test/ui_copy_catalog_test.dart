@@ -33,6 +33,7 @@ import 'package:ostinato/app/screens/v1_home_copy.dart';
 import 'package:ostinato/app/tuner/tuner_copy.dart';
 import 'package:ostinato/app/ui_copy.dart';
 import 'package:ostinato/app/voice/voice_copy.dart';
+import 'package:ostinato/app/voice/voice_drill_copy.dart';
 import 'support/l10n_union.dart';
 
 /// New UI copy lives in Dart (`*_copy.dart`) and in a JSON source under
@@ -43,6 +44,7 @@ void main() {
     'content/ui/retention.json': RetentionCopy.all,
     'content/ui/tuner.json': TunerCopy.all,
     'content/ui/voice.json': VoiceCopy.all,
+    'content/ui/voice-drill.json': VoiceDrillCopy.all,
     'content/ui/v1-home.json': V1HomeCopy.all,
     'content/ui/own-recording.json': OwnRecordingCopy.all,
     'content/ui/v1-course.json': V1CourseCopy.all,

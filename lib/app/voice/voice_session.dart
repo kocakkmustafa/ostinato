@@ -6,6 +6,7 @@ import 'package:flutter/foundation.dart';
 
 import '../practice/loop/practice_score.dart';
 import '../practice/loop/reference_listen.dart';
+import 'voice_backing.dart';
 import 'voice_gate.dart';
 import 'voice_judge.dart';
 import 'voice_key.dart';
@@ -34,9 +35,9 @@ final class VoiceSession extends ChangeNotifier {
     this.clock = DateTime.now,
   }) : tracker = tracker ?? VoiceTracker(),
        listen = listen ?? ReferenceListenController() {
-    bpm = task.firstTempo;
+    tempo = task.firstTempo;
     this.tracker.addListener(_onTracker);
-    this.listen.addListener(_changed);
+    this.listen.addListener(_onListen);
   }
 
   final VoiceTask task;
@@ -78,7 +79,26 @@ final class VoiceSession extends ChangeNotifier {
   /// No microphone, or none wanted: nothing is measured.
   bool withoutMic = false;
 
-  late int bpm;
+  /// The tempo on the screen, and the same in quarter notes.
+  late int tempo;
+  int get bpm => (tempo * task.pulse).round();
+
+  /// The person can turn the click off.
+  bool clickOn = true;
+  bool get _clicks => clickOn && task.hasClick;
+
+  void setClick(bool on) {
+    clickOn = on;
+    _changed();
+  }
+
+  /// The click of a run with the microphone.
+  VoiceTrackerClick? get click => _clicks && score != null
+      ? (bpm: bpm / task.pulse, perBar: clicksPerBar)
+      : null;
+
+  /// Beats of the click in one bar.
+  int get clicksPerBar => ((score?.beatsPerBar ?? 4) / task.pulse).round();
   int item = 0;
   VoiceResult? result;
   final List<VoiceResult> _results = [];
@@ -243,15 +263,15 @@ final class VoiceSession extends ChangeNotifier {
   bool get canUndo => _beforeFeeling != null || _beforeNo != null;
 
   bool get resting => _restUntil?.isAfter(clock()) ?? false;
-  bool get canSlower => !singing && bpm > 30;
+  bool get canSlower => !singing && tempo > 30;
 
   /// Question 20: a fast lesson gets faster only after two easy runs.
   bool get canFaster =>
-      !singing && bpm < 160 && (!task.rules.isFast || _easyRuns >= 2);
+      !singing && tempo < 160 && (!task.rules.isFast || _easyRuns >= 2);
 
   void changeTempo(int by) {
     if (by > 0 ? !canFaster : !canSlower) return;
-    bpm += by;
+    tempo += by;
     _easyRuns = _easyBefore = 0;
     result = null;
     _changed();
@@ -303,16 +323,121 @@ final class VoiceSession extends ChangeNotifier {
     ];
   }
 
-  Future<void> playSample(ReferencePlaybackPort? port) => play(port, sample);
+  /// With the click it starts with the same empty bars as the run.
+  Future<void> playSample(ReferencePlaybackPort? port) => play(port, [
+    for (final t in sample)
+      (at: t.at + (_clicks ? countIn : 0), midi: t.midi, seconds: t.seconds),
+  ], clicks: _clicksUntil(countIn));
 
-  Future<void> play(ReferencePlaybackPort? port, List<VoiceTone> tones) async {
-    if (tones.isEmpty || tracker.isActive) return;
+  VoiceClicks? _clicksUntil(double lead) => _clicks && score != null
+      ? (
+          beat: 60 / bpm * task.pulse,
+          perBar: clicksPerBar,
+          until: lead + length!,
+        )
+      : null;
+
+  Future<void> play(
+    ReferencePlaybackPort? port,
+    List<VoiceTone> tones, {
+    VoiceClicks? clicks,
+  }) => _play(port, voiceParts(tones), clicks);
+
+  Future<void> _play(
+    ReferencePlaybackPort? port,
+    List<VoicePart> parts,
+    VoiceClicks? clicks,
+  ) async {
+    if (parts.isEmpty || tracker.isActive) return;
     await listen.playClip(port, () async {
       final samples = await Isolate.run<Float32List>(
-        () => renderVoiceTones(tones, sampleRate: kReferenceSampleRate),
+        () => renderVoiceMix(
+          parts,
+          sampleRate: kReferenceSampleRate,
+          clicks: clicks,
+        ),
       );
       return (samples: samples, sampleRate: kReferenceSampleRate);
     });
+  }
+
+  // The second sound ----------------------------------------------------------
+
+  late final VoiceBacking? backing = VoiceBacking.of(task.lesson.id);
+
+  /// The person sings with the second sound; the microphone is off.
+  bool withSecond = false;
+  DateTime? _secondFrom;
+  Timer? _secondTicks;
+
+  double get _lead => backing!.lead(score!, bpm);
+
+  /// Where the line is while the second sound plays; negative before the own
+  /// first note.
+  double? get secondNow => switch (_secondFrom) {
+    final from? => clock().difference(from).inMicroseconds / 1e6 - _lead,
+    null => null,
+  };
+
+  /// The second voice on the note line.
+  List<({double from, double to, int midi})> get secondNotes {
+    final p = plan;
+    return backing == null || p == null || p.notes.isEmpty
+        ? const []
+        : backing!.secondNotes(p.doMidi);
+  }
+
+  Future<void> _playSecond(ReferencePlaybackPort? port, {required bool own}) {
+    final p = plan!;
+    return _play(
+      port,
+      backing!.parts(
+        score!,
+        doMidi: p.doMidi,
+        notes: p.notes,
+        bpm: bpm,
+        own: own,
+      ),
+      // A drone and the other voice alone have no beat to follow.
+      backing!.chords == null ? null : _clicksUntil(_lead),
+    );
+  }
+
+  /// Only to listen: the own part and the second sound together.
+  Future<void> hearBoth(ReferencePlaybackPort? port) =>
+      _playSecond(port, own: true);
+
+  /// A sung task like any other: the gate, its clock and the question after it.
+  Future<void> singWithSecond(ReferencePlaybackPort? port) async {
+    withoutMic = true;
+    if (singing || !await open()) return;
+    withSecond = true;
+    await _playSecond(port, own: false);
+    _changed();
+  }
+
+  void _onListen() {
+    if (_disposed) return;
+    final playing = listen.state == ReferenceListenState.playing;
+    if (withSecond && singing && playing && _secondFrom == null) {
+      _secondFrom = clock();
+      _secondTicks = Timer.periodic(
+        const Duration(milliseconds: 60),
+        (_) => _changed(),
+      );
+    } else if (_secondFrom != null && !playing) {
+      _secondEnded();
+      // The sound is over, and the task with it.
+      if (singing) unawaited(finish());
+    }
+    _changed();
+  }
+
+  void _secondEnded() {
+    _secondFrom = null;
+    _secondTicks?.cancel();
+    _secondTicks = null;
+    withSecond = false;
   }
 
   // The runs ----------------------------------------------------------------
@@ -320,6 +445,7 @@ final class VoiceSession extends ChangeNotifier {
   /// Opens the clock of the sung task. False: a rule says no.
   Future<bool> open() async {
     if (singing) return true;
+    withSecond = false;
     final now = gate;
     if (now.step != VoiceGateStep.open || resting || !_fits) return false;
     _left = now.left!;
@@ -484,6 +610,7 @@ final class VoiceSession extends ChangeNotifier {
   Future<void> finish({bool whole = true}) async {
     if (!singing || _finishing) return;
     _finishing = true;
+    _secondEnded();
     _judged = true;
     _limit?.cancel();
     _sungHere = true;
@@ -615,6 +742,7 @@ final class VoiceSession extends ChangeNotifier {
   @override
   void dispose() {
     _disposed = true;
+    _secondTicks?.cancel();
     _rest?.cancel();
     _limit?.cancel();
     if (singing) {
@@ -629,7 +757,7 @@ final class VoiceSession extends ChangeNotifier {
       ..removeListener(_onTracker)
       ..dispose();
     listen
-      ..removeListener(_changed)
+      ..removeListener(_onListen)
       ..dispose();
     super.dispose();
   }

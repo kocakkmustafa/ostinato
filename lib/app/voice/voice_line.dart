@@ -22,6 +22,7 @@ class VoiceLine extends StatelessWidget {
     this.sung = const {},
     this.bpm = 60,
     this.result,
+    this.second = const [],
   });
 
   final String label;
@@ -36,6 +37,9 @@ class VoiceLine extends StatelessWidget {
   final double now;
   final bool running;
   final VoiceResult? result;
+
+  /// The other voice (O2-158), in beats; it is only heard.
+  final List<({double from, double to, int midi})> second;
 
   @override
   Widget build(BuildContext context) {
@@ -94,7 +98,7 @@ final class _VoiceLinePainter extends CustomPainter {
         if (p.midi case final m?) (at: p.at, midi: m),
     ];
     var low = 127.0, high = 0.0;
-    for (final n in notes) {
+    for (final n in [...notes, for (final s in w.second) s.midi]) {
       if (n < low) low = n.toDouble();
       if (n > high) high = n.toDouble();
     }
@@ -122,6 +126,21 @@ final class _VoiceLinePainter extends CustomPainter {
       );
     }
     final row = size.height / (high - low);
+    for (final s in w.second) {
+      final a = x(s.from * beat), b = x(s.to * beat);
+      if (b < 0 || a > size.width) continue;
+      // An outline: it is only heard, and never mistaken for the own part.
+      canvas.drawRRect(
+        RRect.fromRectAndRadius(
+          Rect.fromLTRB(a + 1, y(s.midi + .5), b - 1, y(s.midi - .5)),
+          Radius.circular(OstinatoRadius.xs),
+        ),
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 1
+          ..color = faint,
+      );
+    }
     for (final (i, e) in events.indexed) {
       final a = x(e.startBeat * beat), b = x(e.endBeat * beat);
       if (b < 0 || a > size.width) continue;

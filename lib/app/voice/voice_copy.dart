@@ -177,6 +177,27 @@ abstract final class VoiceCopy {
     'Sing without the microphone',
     'Mikrofonsuz söyle',
   );
+  static const UiCopy click = ('Click', 'Klik');
+  static const UiCopy hearDrone = (
+    'Hear your part with the drone',
+    'Partini dronla birlikte dinle',
+  );
+  static const UiCopy hearSecond = (
+    'Hear your part with the accompaniment',
+    'Partini eşlikle birlikte dinle',
+  );
+  static const UiCopy singDrone = (
+    'Start the drone and sing',
+    'Dronu başlat ve söyle',
+  );
+  static const UiCopy singSecond = (
+    'Start the accompaniment and sing',
+    'Eşliği başlat ve söyle',
+  );
+  static const UiCopy secondNote = (
+    'The microphone is off then: nothing is measured. Compare by ear.',
+    'O sırada mikrofon kapalıdır, hiçbir şey ölçülmez. Kulağınla karşılaştır.',
+  );
   static const UiCopy freeTask = (
     'Do the task of the lesson. The app shows your pitch line but does not judge it; compare yourself with the checklist.',
     'Dersin görevini yap. Uygulama ses çizgini gösterir ama yargılamaz; kontrol listesiyle kendini karşılaştır.',
@@ -310,6 +331,12 @@ abstract final class VoiceCopy {
     notEnough,
     noMic,
     withoutMic,
+    click,
+    hearDrone,
+    hearSecond,
+    singDrone,
+    singSecond,
+    secondNote,
     freeTask,
     finish,
     slidesTask,

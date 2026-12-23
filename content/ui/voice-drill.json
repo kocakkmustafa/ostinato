@@ -1,0 +1,540 @@
+{
+  "$about": "O2-158 voice drill copy (lib/app/voice/voice_drill_copy.dart). EN+TR source pairs; all 14 catalogs carry them.",
+  "messages": [
+    {
+      "id": "banner",
+      "en": "This lesson has questions on the screen. You do not sing in this part.",
+      "tr": "Bu derste ekranda sorular var. Bu bölümde söylemezsin."
+    },
+    {
+      "id": "drillFirst",
+      "en": "Pass the questions on the screen first.",
+      "tr": "Önce ekrandaki soruları geç."
+    },
+    {
+      "id": "unavailable",
+      "en": "The questions could not be opened. Go back and try again.",
+      "tr": "Sorular açılamadı. Geri dön ve yeniden dene."
+    },
+    {
+      "id": "situation",
+      "en": "Which answer fits best?",
+      "tr": "En iyi uyan cevap hangisi?"
+    },
+    {
+      "id": "breathSpot",
+      "en": "Look at the mark ‸ in the line. Breathe there, or keep singing?",
+      "tr": "Satırdaki ‸ işaretine bak. Orada nefes mi alırsın, söylemeye devam mı edersin?"
+    },
+    {
+      "id": "higherNote",
+      "en": "Listen. Which note is higher? Ignore how loud it is.",
+      "tr": "Dinle. Hangi nota daha tiz? Ne kadar gür olduğuna bakma."
+    },
+    {
+      "id": "intervalSeen",
+      "en": "Go from degree {v0} to degree {v1}. What is it?",
+      "tr": "{v0}. dereceden {v1}. dereceye git. Bu nedir?"
+    },
+    {
+      "id": "intervalHeard",
+      "en": "Listen to the two notes. What is it?",
+      "tr": "İki notayı dinle. Bu nedir?"
+    },
+    {
+      "id": "majorOrMinor",
+      "en": "Listen. Is it major or minor?",
+      "tr": "Dinle. Majör mü, minör mü?"
+    },
+    {
+      "id": "relativeMinor",
+      "en": "The chords set {v0} major. Which note is home in the minor key that shares its notes?",
+      "tr": "Akorlar {v0} majörü kuruyor. Onunla aynı notaları kullanan minör tonda ev hangi nota?"
+    },
+    {
+      "id": "relativeMajor",
+      "en": "The chords set {v0} minor. Which note is home in the major key that shares its notes?",
+      "tr": "Akorlar {v0} minörü kuruyor. Onunla aynı notaları kullanan majör tonda ev hangi nota?"
+    },
+    {
+      "id": "syllable",
+      "en": "Which syllable belongs to degree {v0}?",
+      "tr": "{v0}. derecenin hecesi hangisi?"
+    },
+    {
+      "id": "mapPhraseEnd",
+      "en": "Listen to the melody. In which bar does phrase {v0} end?",
+      "tr": "Ezgiyi dinle. {v0}. cümle hangi ölçüde biter?"
+    },
+    {
+      "id": "mapBreath",
+      "en": "Where is the breath point of phrase {v0}? At the end of which bar?",
+      "tr": "{v0}. cümlenin nefes noktası nerede? Hangi ölçünün sonunda?"
+    },
+    {
+      "id": "mapRepeated",
+      "en": "Which phrases have the same notes?",
+      "tr": "Hangi cümlelerin notaları aynı?"
+    },
+    {
+      "id": "mapNew",
+      "en": "Which phrase brings new notes?",
+      "tr": "Hangi cümle yeni notalar getiriyor?"
+    },
+    {
+      "id": "mapLowest",
+      "en": "Which phrase goes lowest?",
+      "tr": "Hangi cümle en pese iniyor?"
+    },
+    {
+      "id": "barOption",
+      "en": "Bar {v0}",
+      "tr": "{v0}. ölçü"
+    },
+    {
+      "id": "phraseOption",
+      "en": "Phrase {v0}",
+      "tr": "{v0}. cümle"
+    },
+    {
+      "id": "bluesOrder",
+      "en": "Tap the three lines of the 12-bar blues in order.",
+      "tr": "12 ölçülük blues’un üç satırına sırayla dokun."
+    },
+    {
+      "id": "tapEveryDo",
+      "en": "C major: tap every do. The numbers count the notes from left to right.",
+      "tr": "Do majör: her do’ya dokun. Sayılar notaları soldan sağa sayar."
+    },
+    {
+      "id": "noteNumber",
+      "en": "Note {v0}",
+      "tr": "{v0}. nota"
+    },
+    {
+      "id": "score",
+      "en": "{v0} of {v1} correct. Passing needs {v2}.",
+      "tr": "{v1} sorudan {v0} doğru. Geçmek için {v2} gerekir."
+    },
+    {
+      "id": "passed",
+      "en": "You passed the questions.",
+      "tr": "Soruları geçtin."
+    },
+    {
+      "id": "lessCareful",
+      "en": "Here the answer was less careful than the right one. Read the right answers, then take a new set:",
+      "tr": "Burada cevap, doğru cevaptan daha az dikkatliydi. Doğru cevapları oku, sonra yeni bir set yap:"
+    },
+    {
+      "id": "speaking_voice_easy",
+      "en": "Your speaking voice feels easy.",
+      "tr": "Konuşma sesin rahat."
+    },
+    {
+      "id": "mouth_a_little_dry",
+      "en": "Your mouth is a little dry. Your voice feels easy.",
+      "tr": "Ağzın biraz kuru. Sesin rahat."
+    },
+    {
+      "id": "voice_tired_after_long_talking",
+      "en": "Your voice is tired after a lot of talking.",
+      "tr": "Çok konuştuktan sonra sesin yorgun."
+    },
+    {
+      "id": "hoarse_or_ill_today",
+      "en": "You are hoarse or ill today.",
+      "tr": "Bugün sesin kısık ya da hastasın."
+    },
+    {
+      "id": "pain_or_burning",
+      "en": "You feel pain or burning while you sing.",
+      "tr": "Söylerken ağrı ya da yanma hissediyorsun."
+    },
+    {
+      "id": "dizzy",
+      "en": "You feel dizzy.",
+      "tr": "Başın dönüyor."
+    },
+    {
+      "id": "effort_keeps_growing",
+      "en": "Singing takes more and more effort. Nothing hurts.",
+      "tr": "Söylemek gittikçe daha çok çaba istiyor. Ağrı yok."
+    },
+    {
+      "id": "high_note_needs_pushing",
+      "en": "A high note only comes when you push.",
+      "tr": "Tiz bir nota yalnız ittiğinde geliyor."
+    },
+    {
+      "id": "mouth_dry_voice_easy",
+      "en": "Your mouth is dry. Your voice feels easy.",
+      "tr": "Ağzın kuru. Sesin rahat."
+    },
+    {
+      "id": "urge_to_clear_throat",
+      "en": "You feel like clearing your throat.",
+      "tr": "Boğazını temizleme isteği duyuyorsun."
+    },
+    {
+      "id": "long_block_without_a_break",
+      "en": "You have sung a long block without a break. Your voice feels easy.",
+      "tr": "Mola vermeden uzun bir blok söyledin. Sesin rahat."
+    },
+    {
+      "id": "voice_tired_after_loud_evening",
+      "en": "Your voice is tired after a loud evening.",
+      "tr": "Gürültülü bir akşamdan sonra sesin yorgun."
+    },
+    {
+      "id": "after_long_note_at_phrase_end",
+      "en": "After a long note at the end of a phrase",
+      "tr": "Cümle sonundaki uzun notadan sonra"
+    },
+    {
+      "id": "after_final_note_before_new_phrase",
+      "en": "After the last note, before a new phrase",
+      "tr": "Son notadan sonra, yeni cümleden önce"
+    },
+    {
+      "id": "middle_of_a_word",
+      "en": "In the middle of a word",
+      "tr": "Bir sözcüğün ortasında"
+    },
+    {
+      "id": "inside_a_run_of_short_notes",
+      "en": "Inside a run of short notes",
+      "tr": "Art arda gelen kısa notaların içinde"
+    },
+    {
+      "id": "between_two_tied_notes",
+      "en": "Between two tied notes",
+      "tr": "Bağla birleşen iki nota arasında"
+    },
+    {
+      "id": "after_a_comma_in_the_words",
+      "en": "After a comma in the words",
+      "tr": "Sözlerdeki virgülden sonra"
+    },
+    {
+      "id": "before_the_last_note_of_a_phrase",
+      "en": "Right before the last note of a phrase",
+      "tr": "Cümlenin son notasından hemen önce"
+    },
+    {
+      "id": "feels_like_speaking_voice",
+      "en": "The sound feels like your speaking voice.",
+      "tr": "Ses, konuşma sesin gibi geliyor."
+    },
+    {
+      "id": "light_high_sound",
+      "en": "The sound feels lighter and higher.",
+      "tr": "Ses daha hafif ve daha yüksek geliyor."
+    },
+    {
+      "id": "few_notes_where_the_voice_flips",
+      "en": "There are a few notes where the voice suddenly flips. What are they called?",
+      "tr": "Birkaç notada ses birden değişiyor. Bu notaların adı ne?"
+    },
+    {
+      "id": "voice_cracks_on_a_slide",
+      "en": "Your voice cracks on a slide. What do you do next?",
+      "tr": "Kaydırırken sesin çatlıyor. Sonra ne yaparsın?"
+    },
+    {
+      "id": "top_note_feels_tight",
+      "en": "The top note feels tight. What do you do next?",
+      "tr": "En tiz nota sıkışık geliyor. Sonra ne yaparsın?"
+    },
+    {
+      "id": "colour_changes_suddenly_on_the_way_up",
+      "en": "On the way up the colour of the voice changes suddenly. Where are you?",
+      "tr": "Yukarı çıkarken sesin rengi birden değişiyor. Neredesin?"
+    },
+    {
+      "id": "long_talking_day_before_practice",
+      "en": "You talked a lot today. Your voice is not tired, and you want to practise.",
+      "tr": "Bugün çok konuştun. Sesin yorgun değil ve çalışmak istiyorsun."
+    },
+    {
+      "id": "voice_tired_after_register_work",
+      "en": "Your voice is tired after register work.",
+      "tr": "Register çalışmasından sonra sesin yorgun."
+    },
+    {
+      "id": "softer_and_lighter_near_the_top",
+      "en": "You sing softer and lighter near the top.",
+      "tr": "Tepeye yakın daha yumuşak ve daha hafif söylüyorsun."
+    },
+    {
+      "id": "skip_or_change_octave_when_tight",
+      "en": "A note feels tight, so you leave it out or change the octave.",
+      "tr": "Bir nota sıkışık geliyor; onu atlıyor ya da oktavını değiştiriyorsun."
+    },
+    {
+      "id": "stop_at_first_tight_note",
+      "en": "You end the exercise at the first tight note.",
+      "tr": "Alıştırmayı ilk sıkışan notada bitiriyorsun."
+    },
+    {
+      "id": "short_regular_sessions",
+      "en": "You practise in short, regular sessions.",
+      "tr": "Kısa ve düzenli oturumlarla çalışıyorsun."
+    },
+    {
+      "id": "warm_up_before_range_work",
+      "en": "You warm up before range work.",
+      "tr": "Menzil çalışmasından önce ısınıyorsun."
+    },
+    {
+      "id": "push_louder_to_reach_a_note",
+      "en": "You push louder to reach a note.",
+      "tr": "Bir notaya ulaşmak için daha gür itiyorsun."
+    },
+    {
+      "id": "lift_chin_for_high_note",
+      "en": "You lift your chin to reach a high note.",
+      "tr": "Tiz bir notaya ulaşmak için çeneni kaldırıyorsun."
+    },
+    {
+      "id": "press_down_for_low_note",
+      "en": "You press down to reach a low note.",
+      "tr": "Pes bir notaya ulaşmak için aşağı bastırıyorsun."
+    },
+    {
+      "id": "beat_last_weeks_top_note",
+      "en": "You try to beat last week’s top note.",
+      "tr": "Geçen haftanın en tiz notasını geçmeye çalışıyorsun."
+    },
+    {
+      "id": "keep_going_through_scratchy_throat",
+      "en": "Your throat feels scratchy and you keep going.",
+      "tr": "Boğazın gıcıklanıyor ve devam ediyorsun."
+    },
+    {
+      "id": "one_note_per_syllable",
+      "en": "Each syllable gets one note.",
+      "tr": "Her heceye bir nota düşüyor."
+    },
+    {
+      "id": "several_notes_on_one_vowel",
+      "en": "One vowel carries several notes.",
+      "tr": "Tek bir ünlü birkaç nota taşıyor."
+    },
+    {
+      "id": "quick_stepwise_notes_on_one_syllable",
+      "en": "Quick notes move by step on one syllable.",
+      "tr": "Hızlı notalar tek hecede basamakla ilerliyor."
+    },
+    {
+      "id": "three_notes_around_one_note",
+      "en": "A short figure of three notes goes around a note.",
+      "tr": "Üç notalık kısa bir figür bir notanın çevresinde dolaşıyor."
+    },
+    {
+      "id": "enters_the_note_from_just_below",
+      "en": "The voice enters the note from just below.",
+      "tr": "Ses notaya hemen altından giriyor."
+    },
+    {
+      "id": "pitch_drops_at_the_end_of_the_note",
+      "en": "The pitch drops at the end of the note.",
+      "tr": "Notanın sonunda perde aşağı iniyor."
+    },
+    {
+      "id": "very_short_note_before_the_main_note",
+      "en": "A very short note comes just before the main one.",
+      "tr": "Asıl notadan hemen önce çok kısa bir nota geliyor."
+    },
+    {
+      "id": "new_piece_never_heard",
+      "en": "The piece is new. You have never heard it.",
+      "tr": "Parça yeni. Onu hiç duymadın."
+    },
+    {
+      "id": "phrases_known_no_breath_marks",
+      "en": "You know where the phrases are, but no breath is marked yet.",
+      "tr": "Cümlelerin yerini biliyorsun ama daha hiç nefes işaretli değil."
+    },
+    {
+      "id": "one_phrase_keeps_slipping",
+      "en": "One phrase keeps slipping.",
+      "tr": "Bir cümle hep kayıyor."
+    },
+    {
+      "id": "notes_secure_on_la",
+      "en": "The notes feel secure on “la”.",
+      "tr": "Notalar “la” ile sağlam."
+    },
+    {
+      "id": "joins_between_phrases_break",
+      "en": "The join between two phrases keeps breaking.",
+      "tr": "İki cümlenin birleştiği yer hep kopuyor."
+    },
+    {
+      "id": "sing_on",
+      "en": "Sing on",
+      "tr": "Söylemeye devam et"
+    },
+    {
+      "id": "pause_and_rest",
+      "en": "Pause and rest",
+      "tr": "Ara ver ve dinlen"
+    },
+    {
+      "id": "stop_for_today",
+      "en": "Stop for today",
+      "tr": "Bugünlük dur"
+    },
+    {
+      "id": "sip_and_go_on",
+      "en": "Sip water and go on",
+      "tr": "Bir yudum su iç ve devam et"
+    },
+    {
+      "id": "quiet_break",
+      "en": "Take a quiet break",
+      "tr": "Sessiz mola ver"
+    },
+    {
+      "id": "end_for_today",
+      "en": "End for today",
+      "tr": "Bugünlük bitir"
+    },
+    {
+      "id": "shorter_lighter_session",
+      "en": "Plan a shorter, lighter session",
+      "tr": "Daha kısa ve hafif bir oturum planla"
+    },
+    {
+      "id": "breathe_here",
+      "en": "Breathe here",
+      "tr": "Burada nefes al"
+    },
+    {
+      "id": "keep_singing",
+      "en": "Keep singing",
+      "tr": "Nefes almadan devam et"
+    },
+    {
+      "id": "chest_voice",
+      "en": "Chest voice",
+      "tr": "Göğüs sesi"
+    },
+    {
+      "id": "head_voice",
+      "en": "Head voice",
+      "tr": "Kafa sesi"
+    },
+    {
+      "id": "break_area",
+      "en": "The break",
+      "tr": "Geçiş bölgesi"
+    },
+    {
+      "id": "lighter_and_slower",
+      "en": "Sing lighter and slower",
+      "tr": "Daha hafif ve daha yavaş söyle"
+    },
+    {
+      "id": "louder_and_harder",
+      "en": "Sing louder and harder",
+      "tr": "Daha gür ve daha sert söyle"
+    },
+    {
+      "id": "turn_back_or_skip",
+      "en": "Turn back or leave the note out",
+      "tr": "Geri dön ya da notayı atla"
+    },
+    {
+      "id": "safe_range_work",
+      "en": "Safe range work",
+      "tr": "Güvenli menzil çalışması"
+    },
+    {
+      "id": "forcing",
+      "en": "Forcing",
+      "tr": "Zorlama"
+    },
+    {
+      "id": "syllabic",
+      "en": "Syllabic singing",
+      "tr": "Heceli söyleyiş"
+    },
+    {
+      "id": "melisma",
+      "en": "Melisma",
+      "tr": "Melisma"
+    },
+    {
+      "id": "run",
+      "en": "Run",
+      "tr": "Koşu"
+    },
+    {
+      "id": "turn",
+      "en": "Turn",
+      "tr": "Dönüş"
+    },
+    {
+      "id": "scoop",
+      "en": "Scoop",
+      "tr": "Scoop"
+    },
+    {
+      "id": "fall_off",
+      "en": "Fall-off",
+      "tr": "Düşüş"
+    },
+    {
+      "id": "grace_note",
+      "en": "Grace note",
+      "tr": "Süs notası"
+    },
+    {
+      "id": "map_the_piece",
+      "en": "Map the piece",
+      "tr": "Parçanın haritasını çıkar"
+    },
+    {
+      "id": "mark_breath_points",
+      "en": "Mark the breath points",
+      "tr": "Nefes noktalarını işaretle"
+    },
+    {
+      "id": "one_phrase_slowly",
+      "en": "Practise one phrase slowly",
+      "tr": "Tek cümleyi yavaş çalış"
+    },
+    {
+      "id": "add_the_words",
+      "en": "Add the words",
+      "tr": "Sözleri ekle"
+    },
+    {
+      "id": "rest_now",
+      "en": "Rest for today",
+      "tr": "Bugünlük dinlen"
+    },
+    {
+      "id": "first_note",
+      "en": "The first note",
+      "tr": "Birinci nota"
+    },
+    {
+      "id": "second_note",
+      "en": "The second note",
+      "tr": "İkinci nota"
+    },
+    {
+      "id": "step",
+      "en": "A step",
+      "tr": "Adım"
+    },
+    {
+      "id": "skip",
+      "en": "A skip",
+      "tr": "Atlama"
+    }
+  ]
+}

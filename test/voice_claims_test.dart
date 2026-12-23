@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ostinato/app/app_message_ids.dart';
 import 'package:ostinato/app/voice/voice_copy.dart';
+import 'package:ostinato/app/voice/voice_drill_copy.dart';
 
 import 'support/l10n_union.dart';
 
@@ -233,6 +234,8 @@ void main() {
   ];
   final screen = <_Text>[
     for (final (en, tr) in VoiceCopy.all) (where: 'VoiceCopy', en: en, tr: tr),
+    for (final (en, tr) in VoiceDrillCopy.all)
+      (where: 'VoiceDrillCopy', en: en, tr: tr),
   ];
   final all = [...lessons, ...sungEar, ...screen];
 

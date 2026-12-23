@@ -149,7 +149,11 @@ mod tests {
     #[test]
     fn bad_input_is_an_error_not_a_pass() {
         assert!(round("{", 1).is_err());
-        assert!(round("{\"type\":\"symbol_match\",\"count\":3,\"params\":{\"set\":\"x\"}}", 1).is_err());
+        assert!(round(
+            "{\"type\":\"symbol_match\",\"count\":3,\"params\":{\"set\":\"x\"}}",
+            1
+        )
+        .is_err());
         assert!(verdict(&block(), 1, 0, &[]).is_err());
         assert!(verdict(&block(), 1, 9, &[]).is_err());
     }

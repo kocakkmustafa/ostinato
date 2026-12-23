@@ -338,10 +338,7 @@ pub struct VoiceDrillVerdict {
 ///
 /// # Errors
 /// Okunamayan blok ya da tanınmayan küme.
-pub fn voice_drill_round(
-    drill_json: String,
-    seed: i64,
-) -> Result<Vec<VoiceDrillQuestion>, String> {
+pub fn voice_drill_round(drill_json: String, seed: i64) -> Result<Vec<VoiceDrillQuestion>, String> {
     crate::voice_door::round(&drill_json, seed)
 }
 

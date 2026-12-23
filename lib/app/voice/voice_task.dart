@@ -100,6 +100,20 @@ final class VoiceTask {
       kind == VoiceTaskKind.echo ||
       kind == VoiceTaskKind.read;
 
+  /// Quarter notes in one beat of the shown tempo: these lessons count dotted
+  /// quarters (`♩.=50`).
+  double get pulse =>
+      const {
+        'voc-s2-m07-06',
+        'voc-s3-m12-09',
+        'voc-s4-m18-11',
+      }.contains(lesson.id)
+      ? 1.5
+      : 1;
+
+  /// The lesson gives a tempo, so its line has a click.
+  bool get hasClick => compares && lesson.practice.tempo != null;
+
   /// The first tempo. Question 20: a fast lesson never starts above 60.
   int get firstTempo {
     final open = lesson.practice.tempo?.open ?? 60;
