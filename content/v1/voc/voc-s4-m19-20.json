@@ -14,16 +14,16 @@
       "tr": "Program, art arda söylenen kısa bir parça dizisidir. Seninkinde bu modülden iki parça var."
     },
     {
-      "en": "Choose two that contrast: slow and fast, or a song and a vocalise. Contrast keeps the listener with you and rests your voice.",
-      "tr": "Birbirine karşıt iki parça seç: yavaş ve hızlı ya da bir şarkı ve bir vokaliz. Karşıtlık dinleyiciyi seninle tutar ve sesini dinlendirir."
+      "en": "Choose two that contrast: slow and fast, or a song and a vocalise. Contrast keeps the listener with you.",
+      "tr": "Birbirine karşıt iki parça seç: yavaş ve hızlı ya da bir şarkı ve bir vokaliz. Karşıtlık dinleyiciyi seninle tutar."
     },
     {
-      "en": "Put the easier piece first. It settles your breath and your nerves before the harder one.",
-      "tr": "Daha kolay parçayı başa koy. Zor parçadan önce nefesini ve heyecanını yatıştırır."
+      "en": "Put the easier piece first. It gives you a calm start before the harder one.",
+      "tr": "Daha kolay parçayı başa koy. Zor parçadan önce sana sakin bir başlangıç verir."
     },
     {
-      "en": "Between the pieces, take a short pause: relax the shoulders, breathe quietly, and hear the start of the next piece inside before its accompaniment begins.",
-      "tr": "Parçalar arasında kısa bir ara ver: omuzlarını gevşet, sessizce nefes al ve sıradaki parçanın başlangıcını eşliği başlamadan önce içinden duy."
+      "en": "Between the pieces, take a short pause: relax the shoulders, breathe quietly, and hear the start of the next piece inside before you begin it.",
+      "tr": "Parçalar arasında kısa bir ara ver: omuzlarını gevşet, sessizce nefes al ve sıradaki parçanın başlangıcını, ona başlamadan önce içinden duy."
     },
     {
       "en": "Use your performance routine: stance, eye line, one easy breath, and a calm ending. If a phrase goes too high, leave it out or sing the whole phrase an octave lower.",
@@ -49,8 +49,8 @@
       "A5"
     ],
     "task": {
-      "en": "Choose two contrasting pieces you passed in this module and set their order. Listen to one bar of the accompaniment and sing the first piece; after the short pause, sing the second. Each counts at its own target tempo. Sing in your own octave. Use headphones so the accompaniment stays out of the microphone.",
-      "tr": "Bu modülde geçtiğin birbirine karşıt iki parçayı seç ve sıralarını belirle. Eşlikten bir ölçü dinle ve ilk parçayı söyle; kısa aradan sonra ikincisini söyle. Her biri kendi hedef temposunda sayılır. Kendi oktavında söyle. Eşlik mikrofona girmesin diye kulaklık kullan."
+      "en": "Choose two contrasting pieces you passed in this module and set their order. Listen to the sample and sing the first piece; after the short pause, sing the second. Each has its own target tempo. Sing in your own octave.",
+      "tr": "Bu modülde geçtiğin birbirine karşıt iki parçayı seç ve sıralarını belirle. Örneği dinle ve ilk parçayı söyle; kısa aradan sonra ikincisini söyle. Her birinin kendi hedef temposu var. Kendi oktavında söyle."
     },
     "pass": {
       "levelDefault": false,
@@ -73,8 +73,8 @@
       "tr": "Programımdaki iki parça birbirine karşıt."
     },
     {
-      "en": "I heard the start of the second piece before its accompaniment began.",
-      "tr": "İkinci parçanın başlangıcını eşliği başlamadan önce içimde duydum."
+      "en": "I heard the start of the second piece before I began it.",
+      "tr": "İkinci parçanın başlangıcını, ona başlamadan önce içimde duydum."
     },
     {
       "en": "The second piece felt as easy as the first.",

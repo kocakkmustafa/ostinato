@@ -307,8 +307,8 @@ pub const SETS: &[Set] = &[
             says(
                 "short_regular_sessions",
                 "safe_range_work",
-                RANGE,
-                "Range can grow slowly with short, regular, easy practice.",
+                STOP,
+                "Choose short, frequent sessions with rest in between over one long session.",
             ),
             says(
                 "warm_up_before_range_work",

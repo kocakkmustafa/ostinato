@@ -38,8 +38,8 @@
     "measurement": ["M!"],
     "engineSteps": ["A3", "A5"],
     "task": {
-      "en": "Part 1: echo 3 new two-bar melodies on 'la' at ♩=70. Part 2: listen to one bar of the accompaniment, then sing the sixteen bars of the Ode to Joy theme on 'la' at ♩=90. Sing in your own octave. Use headphones so the accompaniment stays out of the microphone.",
-      "tr": "1. bölüm: ♩=70'te 3 yeni iki ölçülük ezgiyi 'la' ile yankıla. 2. bölüm: eşlikten bir ölçü dinle, sonra Neşeye Övgü temasının on altı ölçüsünü ♩=90'da 'la' ile söyle. Kendi oktavında söyle. Eşlik mikrofona girmesin diye kulaklık kullan."
+      "en": "Part 1: echo 3 new two-bar melodies on 'la' at ♩=70. Part 2: listen to the sample, then sing the sixteen bars of the Ode to Joy theme on 'la' at ♩=90. Sing in your own octave.",
+      "tr": "1. bölüm: ♩=70'te 3 yeni iki ölçülük ezgiyi 'la' ile yankıla. 2. bölüm: örneği dinle, sonra Neşeye Övgü temasının on altı ölçüsünü ♩=90'da 'la' ile söyle. Kendi oktavında söyle."
     },
     "sequence": "3-3-4-5 | 5-4-3-2 | 1-1-2-3 | 3:q. 2:e 2:h | 3-3-4-5 | 5-4-3-2 | 1-1-2-3 | 2:q. 1:e 1:h | 2-2-3-1 | 2:q 3:e 4:e 3:q 1:q | 2:q 3:e 4:e 3:q 2:q | 1:q 2:q 5,:h | 3-3-4-5 | 5-4-3-2 | 1-1-2-3 | 2:q. 1:e 1:h",
     "tempo": { "open": 90, "target": 90 },

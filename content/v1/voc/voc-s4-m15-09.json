@@ -5,8 +5,8 @@
     "tr": "Rahat menzilini yeniden ölç"
   },
   "goal": {
-    "en": "Finds the comfortable low and high notes again with the Level 1 method and sees them next to the first measurement, as numbers only.",
-    "tr": "Seviye 1 yöntemiyle rahat alt ve üst notayı yeniden bulur ve onları ilk ölçümün yanında, yalnız sayı olarak görür."
+    "en": "Finds the comfortable low and high notes again with the Level 1 method.",
+    "tr": "Seviye 1 yöntemiyle rahat alt ve üst notayı yeniden bulur."
   },
   "explanation": [
     {
@@ -18,20 +18,20 @@
       "tr": "Sıkışmış, cızırtılı ya da hışırtılı gelen veya itmeni gerektiren ilk notada dur. Ondan önceki nota sınırındır."
     },
     {
-      "en": "Then the screen shows today's new limit, next to your first measurement. There is no score and no grade.",
-      "tr": "Sonra ekran bugünün yeni sınırını ilk ölçümünün yanında gösterir. Puan ya da not yoktur."
+      "en": "Then the screen shows today's new limit as a note name. There is no score and no grade.",
+      "tr": "Sonra ekran bugünün yeni sınırını bir nota adı olarak gösterir. Puan ya da not yoktur."
     },
     {
-      "en": "The new numbers may be wider, the same or narrower. All three are normal; range changes with the day and with how rested you are.",
-      "tr": "Yeni sayılar daha geniş, aynı ya da daha dar olabilir. Üçü de normaldir; menzil güne ve ne kadar dinlenmiş olduğuna göre değişir."
+      "en": "The new numbers may be wider, the same or narrower. Any of the three is fine; a comfortable range can change from day to day.",
+      "tr": "Yeni sayılar daha geniş, aynı ya da daha dar olabilir. Üçü de olur; rahat menzil günden güne değişebilir."
     },
     {
       "en": "The app saves the new notes, and later lessons place exercises inside them. Never stretch a limit to get a bigger number.",
       "tr": "Uygulama yeni notaları saklar; sonraki dersler alıştırmaları onların içine yerleştirir. Daha büyük bir sayı için bir sınırı asla zorlama."
     },
     {
-      "en": "A wider range is not a better score. Range grows with easy practice, never by forcing.",
-      "tr": "Geniş menzil daha iyi puan değildir. Menzil kolay çalışmayla gelişir, zorlamayla değil."
+      "en": "A wider range is not a better score. This course promises no wider range; never force a note to get one.",
+      "tr": "Geniş menzil daha iyi puan değildir. Bu kurs daha geniş bir menzil vaat etmez; onu elde etmek için bir notayı asla zorlama."
     }
   ],
   "referenceAudio": {

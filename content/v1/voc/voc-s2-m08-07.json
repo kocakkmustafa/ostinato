@@ -23,8 +23,8 @@
       "tr": "Vurgulu sözcüğe küçük bir kalkış ver; diğer sözcükleri rahat ve biraz daha hafif tut. Kalkış yine senin rahat sesindir."
     },
     {
-      "en": "The microphone compares the words of each sentence with one another. There is no absolute volume target.",
-      "tr": "Mikrofon her cümlenin sözcüklerini birbiriyle karşılaştırır. Mutlak bir ses düzeyi hedefi yoktur."
+      "en": "You judge the stress by ear; the app does not measure loudness.",
+      "tr": "Vurguya kulağınla sen karar verirsin; uygulama gürlüğü ölçmez."
     }
   ],
   "referenceAudio": {
