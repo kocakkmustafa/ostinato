@@ -305,6 +305,11 @@ class _StageHomeScreenState extends State<StageHomeScreen>
   bool _previewLock = false;
   bool get _busy => _playing || _previewLock;
 
+  /// The lesson shown must not be replaced now: a run (also one paused by a
+  /// call or an app switch, which can go on), a preview or an open result.
+  bool get _occupied =>
+      _busy || _inResult || _pc?.phase == PracticePhase.paused;
+
   void _onPreview(bool v) {
     if (!mounted || v == _previewLock) return;
     _budget.playing = v || _playing;
@@ -804,7 +809,7 @@ class _StageHomeScreenState extends State<StageHomeScreen>
     _refreshing = false;
     if (load?.data == null) return;
     // A run that started meanwhile keeps its lesson: asked again when it ends.
-    if (_busy || _inResult) {
+    if (_occupied) {
       _owed = true;
       return;
     }
@@ -841,7 +846,7 @@ class _StageHomeScreenState extends State<StageHomeScreen>
   void _settleOwed() {
     if (!_owed) return;
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted && _owed && !_busy && !_inResult) unawaited(_refresh());
+      if (mounted && _owed && !_occupied) unawaited(_refresh());
     });
   }
 
@@ -889,7 +894,11 @@ class _StageHomeScreenState extends State<StageHomeScreen>
   /// or was started in this visit, stays on the stage; an untouched one gives
   /// way in place, so a start on its way is never rebuilt.
   void _afterMerge() {
-    if (_busy || _inResult || _startedHere || _ranThisSession) {
+    if (_upNext != null) {
+      _upNext = null; // read again when the result is closed
+      _owed = true;
+    }
+    if (_occupied || _startedHere || _ranThisSession) {
       unawaited(_afterRun());
     } else {
       unawaited(_refresh());
@@ -1030,15 +1039,24 @@ class _StageHomeScreenState extends State<StageHomeScreen>
         await check().timeout(widget.paidCheckTimeout);
       }
       if (!mounted) return false;
-      return await admitV1Lesson(
+      final admitted = await admitV1Lesson(
         context,
         lessonId,
         paidFeaturesAvailable: widget.paidFeaturesAvailable,
       );
+      if (!admitted) _notStarted();
+      return admitted;
     } on Object {
       _setStartUnverified(true);
+      _notStarted();
       return false;
     }
+  }
+
+  /// The start was refused: nothing runs, so what it held back is read now.
+  void _notStarted() {
+    _startedHere = false;
+    _settleOwed();
   }
 
   /// The layer's accessible name: the title the layer itself shows.

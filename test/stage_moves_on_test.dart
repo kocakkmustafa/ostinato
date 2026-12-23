@@ -11,6 +11,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ostinato/app/account_connection.dart';
 import 'package:ostinato/app/app_locale.dart';
 import 'package:ostinato/app/audio/audio_input_controller.dart';
+import 'package:ostinato/app/audio/mic_permission_gate.dart';
 import 'package:ostinato/app/content.dart';
 import 'package:ostinato/app/course_access.dart';
 import 'package:ostinato/app/cue_text.dart';
@@ -213,6 +214,18 @@ void main() {
     expect(find.byType(PracticeResultScreen), findsOneWidget);
   }
 
+  /// The first permission question of a fresh install: it comes before the
+  /// controller starts, so the stage cannot see a run yet.
+  void askForMicrophone(Completer<PermissionStatus> answer) {
+    MicPermissionGate.resetForTest();
+    MicPermissionGate.status = () async => PermissionStatus.denied;
+    MicPermissionGate.request = () => answer.future;
+    addTearDown(() {
+      MicPermissionGate.resetForTest();
+      MicPermissionGate.knownGranted = true;
+    });
+  }
+
   Future<void> closeResult(WidgetTester t) async {
     await closePage(t);
     expect(find.byType(PracticeResultScreen), findsNothing);
@@ -335,6 +348,7 @@ void main() {
         requestMicrophonePermission: () => ask.future,
         pcmDeliveryTimeout: const Duration(minutes: 5),
       );
+      askForMicrophone(ask);
       await show(
         t,
         stage(
@@ -357,7 +371,7 @@ void main() {
       await frames(t, 3);
       expect(shown(t), during);
       ask.complete(PermissionStatus.granted);
-      await frames(t, 3);
+      await frames(t, 12); // the gate waits for a quiet moment
       await listen05f(t, rig);
       expect(rig.controller!.running, isTrue, reason: 'the start went on');
       await t.tap(find.byKey(const Key('practice-stop')));
@@ -391,8 +405,48 @@ void main() {
       reading.complete(true);
       await frames(t, 3);
       expect(shown(t), firstPaid.id, reason: 'not rebuilt under the start');
+      // Refused: nothing runs, so the stage moves on now.
       asking.complete(false);
-      await frames(t, 3);
+      await frames(t);
+      expect(shown(t), isNot(firstPaid.id));
+      await dispose05f(t, rig);
+    });
+
+    testWidgets('an answer that Play held back does not end a paused run', (
+      t,
+    ) async {
+      final rig = Rig05f();
+      final slow = Completer<bool>();
+      var member = Future<bool>.value(false);
+      await show(
+        t,
+        stage(rig, _Records(before(firstPaid.id)), paid: () => member),
+      );
+      final during = shown(t);
+      member = slow.future;
+      await openSettingsFromStage(t);
+      await closePage(t);
+      await tap(t, find.byKey(const Key('stage-layer-close')));
+      await t.tap(find.byKey(const Key('practice-start')));
+      await t.pump(const Duration(milliseconds: 50));
+      member = Future<bool>.value(true);
+      slow.complete(true);
+      await t.pump(const Duration(seconds: 3)); // the preview, if any
+      await listen05f(t, rig);
+      final c = rig.controller!;
+      expect(c.phase, PracticePhase.running);
+      // A call comes in.
+      await t.runAsync(c.pauseForBackground);
+      await frames(t);
+      expect(c.phase, PracticePhase.paused);
+      // Another phone's results and a page opened meanwhile change nothing.
+      progressMerged.value++;
+      await openSettingsFromStage(t);
+      await closePage(t);
+      await tap(t, find.byKey(const Key('stage-layer-close')));
+      expect(shown(t), during);
+      expect(identical(rig.controller, c), isTrue, reason: 'the same run');
+      expect(find.byKey(const Key('practice-resume')), findsOneWidget);
       await dispose05f(t, rig);
     });
 
@@ -459,6 +513,7 @@ void main() {
         pcmDeliveryTimeout: const Duration(minutes: 5),
       );
       final records = _Records();
+      askForMicrophone(ask);
       await show(t, stage(rig, records, audio: audio));
       final first = shown(t);
       await t.tap(find.byKey(const Key('practice-start')));
@@ -470,7 +525,7 @@ void main() {
       await frames(t, 3);
       expect(shown(t), first);
       ask.complete(PermissionStatus.granted);
-      await frames(t, 3);
+      await frames(t, 12); // the gate waits for a quiet moment
       await listen05f(t, rig);
       expect(rig.controller!.running, isTrue, reason: 'the start went on');
       progressMerged.value++;
@@ -509,6 +564,27 @@ void main() {
       await frames(t, 3);
       await dispose05f(t, rig);
     });
+  });
+
+  testWidgets('a next lesson passed on the other phone while the result is '
+      'open is not shown', (t) async {
+    final rig = Rig05f();
+    final records = _Records();
+    await show(t, stage(rig, records));
+    final first = shown(t);
+    final ids = [
+      for (final l in catalog.lessons)
+        if (measured(l)) l.id,
+    ];
+    final second = ids[ids.indexOf(first) + 1];
+    await playThrough(t, rig);
+    records.complete(second);
+    progressMerged.value++;
+    await frames(t, 2);
+    expect(shown(t), first);
+    await closeResult(t);
+    expect(shown(t), isNot(anyOf(first, second)));
+    await dispose05f(t, rig);
   });
 
   group('a member stays near their place', () {
