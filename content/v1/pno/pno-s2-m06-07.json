@@ -52,6 +52,10 @@
       "en": "Right hand: play the natural form, then the harmonic form, from A4 to A5 and back. Use the empty bar to move to the left hand and play both forms from A3. One note per beat at ♩=60.",
       "tr": "Sağ el: önce doğal biçimi, sonra armonik biçimi La4'ten La5'e ve geri çal. Boş ölçüde sol ele geç ve iki biçimi La3'ten çal. ♩=60'ta vuruş başına bir nota."
     },
+    "hands": {
+      "right": "A4 B4 C5 D5 | E5 F5 G5 A5 | G5 F5 E5 D5 | C5 B4 A4:h | A4 B4 C5 D5 | E5 F5 G♯5 A5 | G♯5 F5 E5 D5 | C5 B4 A4:h | wr | wr | wr | wr | wr | wr | wr | wr | wr",
+      "left": "wr | wr | wr | wr | wr | wr | wr | wr | wr | A3 B3 C4 D4 | E4 F4 G4 A4 | G4 F4 E4 D4 | C4 B3 A3:h | A3 B3 C4 D4 | E4 F4 G♯4 A4 | G♯4 F4 E4 D4 | C4 B3 A3:h"
+    },
     "sequence": "A4 B4 C5 D5 | E5 F5 G5 A5 | G5 F5 E5 D5 | C5 B4 A4:h | A4 B4 C5 D5 | E5 F5 G♯5 A5 | G♯5 F5 E5 D5 | C5 B4 A4:h | wr | A3 B3 C4 D4 | E4 F4 G4 A4 | G4 F4 E4 D4 | C4 B3 A3:h | A3 B3 C4 D4 | E4 F4 G♯4 A4 | G♯4 F4 E4 D4 | C4 B3 A3:h",
     "tempo": {
       "open": 60,

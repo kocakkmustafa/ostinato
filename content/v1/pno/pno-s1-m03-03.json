@@ -41,6 +41,9 @@
       "en": "With the left hand in C position, play C3 D3 E3 C3 | G3 E3 C3 held two beats, with the click at ♩=60. Fingers: 5 4 3 5 | 1 3 5.",
       "tr": "Sol el Do konumunda, ♩=60'ta klikle Do3 Re3 Mi3 Do3 | Sol3 Mi3 Do3 iki vuruş çal. Parmaklar: 5 4 3 5 | 1 3 5."
     },
+    "hands": {
+      "left": "C3 D3 E3 C3 | G3 E3 C3:h"
+    },
     "sequence": "C3 D3 E3 C3 | G3 E3 C3:h",
     "tempo": { "open": 60, "target": 60 },
     "pass": { "levelDefault": true }

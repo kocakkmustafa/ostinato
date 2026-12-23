@@ -20,10 +20,17 @@ cat "$measurement"
 # Tabana göre kayıtsız tavan artışı denetimi: main'deki taban dosyasıyla karşılaştırılır.
 # Tek bootstrap durumu: main'de taban dosyası henüz yoksa (bu kapıyı ekleyen ilk PR) kendisiyle
 # karşılaştırılır; birleştikten sonra dosya main'de bulunur ve bu dal bir daha çalışmaz.
-git fetch --no-tags --depth=1 origin main
+# `--depth=1` ortak klonu sığ yapar: CI dışında getirme YOK, yereldeki origin/main okunur (yoksa çıkış 2).
+if [ "${GITHUB_ACTIONS:-}" = "true" ]; then
+  git fetch --no-tags --depth=1 origin main
+  main_ref=FETCH_HEAD
+else
+  main_ref=origin/main
+  git rev-parse --verify --quiet "$main_ref^{commit}" >/dev/null || { echo "OKUNAMADI: yerelde origin/main yok" >&2; exit 2; }
+fi
 base="$work/size-baseline.base.json"
-if git cat-file -e FETCH_HEAD:tools/size_baseline.v1.json 2>/dev/null; then
-  git show FETCH_HEAD:tools/size_baseline.v1.json > "$base"
+if git cat-file -e "$main_ref:tools/size_baseline.v1.json" 2>/dev/null; then
+  git show "$main_ref:tools/size_baseline.v1.json" > "$base"
 else
   echo "BİLGİ: main'de tools/size_baseline.v1.json yok (ilk PR) — taban kendisiyle karşılaştırılıyor"
   cp tools/size_baseline.v1.json "$base"

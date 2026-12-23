@@ -27,6 +27,7 @@ Bu belge plan satırından ders dosyasına geçişi tarif eder. Sözleşmedeki b
 | `practice.measurement`, `.engineSteps` | 7, 8 | Plan satırındaki kodlar, **aynı sırayla** (`D+M` → `["D","M"]`) |
 | `practice.task` | 6 | Öğrenciye görev metni |
 | `practice.sequence` | 6.1 | Bilimsel perde; gitar sesli perde; ses kursunda derece (`1-2-3-2-1`) |
+| `practice.hands` | 6 | Yalnız piyano, isteğe bağlı: `{"right": "…", "left": "…"}` (en az biri). Tuşların eli ve basılı kalma süresi (§3.4) |
 | `practice.tempo` | 6.3 | `{open, target}`; serbest tempoda alan yazılmaz |
 | `practice.pass` | 6.2 | `{"levelDefault": true}` ya da `{"levelDefault": false, "text": {…}}`; D'de `minCorrect` |
 | `practice.drill` | 3 (D) | D derslerinde zorunlu; geçiş/test (M!) derslerinin ekran bölümünde isteğe bağlı: `type`, `count`, `params` (§3) |
@@ -137,6 +138,27 @@ Her denemede değişen (üretilen) satırlarda `sequence` yazılmaz.
 | `vib` | Vibrato |
 
 Hangi derslerin bu gruba girdiğini test listeler. Motor tarafı (A2'de legato/bend ve çift nota) ayrı ön kayıt ister.
+
+### 3.4 Piyanoda iki el (`practice.hands`, O2-163)
+
+`sequence` ekranda görünen ve mikrofonun ölçtüğü dizidir; `hands` onu değiştirmez. `hands` aynı çalışı tuş tuş yazar: hangi el, hangi tuşlar birlikte, tuş ne kadar basılı. MIDI klavye yargısı (`rust/src/practice/key_judge.rs`) bunu okur.
+
+```json
+"hands": {
+  "right": "qr E4 F4 G4 | F4 E4 D4 E4",
+  "left": "C3_w~w:w | wr"
+}
+```
+
+- Her satır §3.3'teki perdeli dizi gibidir. Yalnız perde, sus, ölçü çizgisi, baştaki ölçü ve sondaki `×N` yazılır; ritim simgesi, derece ve akor adı yazılmaz.
+- **Birlikte basılan notalar:** `C3/E3/G3:w` (boşluksuz, tek süre).
+- **Basılı kalma süresi:** yazılmazsa tuş kendi süresi kadar basılıdır. Farklıysa perdenin hemen ardına `_` ile yazılır: `C3_h.:q` (sonraki nota bir vuruş sonra, tuş üç vuruş basılı).
+- **Staccato:** sürenin yarısı ya da daha azı yazılır (`C4_e:q`). Daha kısa çalmak hata değildir, uzun tutmak hatadır. Tuş tam yarıda kalkacaksa sus yazılır (`C4:e er`).
+- **Süresi söylenmeyen nota:** `C3_:w`. Pedalın taşıdığı ya da dersin yalnız ne zaman basılacağını söylediği notalar; süresi yargılanmaz.
+- İki el aynı anda aynı tuşa yazılmaz (ortak başlangıç notası tek ele yazılır). İki satırın ölçüsü ve uzunluğu aynıdır; çalmayan el sus yazar.
+- `hands` yalnız **ölçülen** çalışı yazar. İsteğe bağlı, ölçülmeyen ikinci çalıştaki el yazılmaz.
+- Ders eli söylemiyorsa ya da dizisi yoksa `hands` yazılmaz; tahmin edilmez.
+- Denetim: `rust/parity/tests/practice_keys.rs` her dersin satırlarını okur, `sequence`deki her notayı aynı vuruşta arar ve dizide olmayan notası bulunan dersleri adıyla listeler.
 
 ## 4. İş akışı
 

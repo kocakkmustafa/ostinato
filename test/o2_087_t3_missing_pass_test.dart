@@ -7,6 +7,7 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ostinato/app/course/ear_weak_points_store.dart';
 import 'package:ostinato/app/curriculum/v1_lesson.dart';
 import 'package:ostinato/app/practice/loop/practice_progress_store.dart';
 import 'package:ostinato/app/practice/loop/v1_course_catalog.dart';
@@ -387,25 +388,27 @@ void main() {
       });
     }
 
-    // Each store asks for the folder once: the reset stops at every step.
-    for (var steps = 0; steps < 4; steps++) {
+    // The reset stops at every file, in the order it takes them.
+    final files = [
+      TestFlowStore.fileName,
+      practiceProgressFile(Directory('')).uri.pathSegments.last,
+      V1LessonCheckStore.fileName,
+      EarWeakPointsStore.fileName,
+    ];
+    for (final (steps, stopAt) in files.indexed) {
       testWidgets('a reset that stops after $steps files', (t) async {
         allPassed();
         checksFile().writeAsStringSync(
           checksText(lesson.id, V1CheckEvidence.testPass),
         );
-        var asked = 0;
         // As when the app is closed in the middle.
         await expectLater(
-          reset(
-            t,
-            () async => asked++ < steps
-                ? dir
-                : throw const FileSystemException('stopped'),
-          ),
+          IOOverrides.runWithIOOverrides(() => reset(t, root), _StopAt(stopAt)),
           throwsA(isA<FileSystemException>()),
         );
+        expect(partsFile().existsSync(), steps < 1);
         final passWasDeleted = !checksFile().existsSync();
+        expect(passWasDeleted, steps > 2);
         await open(t, partsFile().existsSync() ? partsView : toDoView);
         if (passWasDeleted) expect(checksFile().existsSync(), isFalse);
       });
@@ -452,4 +455,14 @@ void main() {
       expect(checksFile().existsSync(), isFalse);
     });
   });
+}
+
+/// The app ends where it would touch the file [name].
+final class _StopAt extends IOOverrides {
+  _StopAt(this.name);
+  final String name;
+  @override
+  File createFile(String path) => path.endsWith(name)
+      ? throw FileSystemException('stopped', path)
+      : super.createFile(path);
 }

@@ -37,6 +37,9 @@
       "en": "Play C3 D3 E3 F3 | G3 F3 E3 D3 | C3 for two beats and a two-beat rest, twice through, with the left hand and the click. Fingers 5 4 3 2 1 2 3 4 5. Start at ♩=60 and move up to ♩=80.",
       "tr": "Sol elle klikle Do3 Re3 Mi3 Fa3 | Sol3 Fa3 Mi3 Re3 | iki vuruş Do3 ve iki vuruş sus; bunu iki kez çal. Parmaklar 5 4 3 2 1 2 3 4 5. ♩=60'ta başla, ♩=80'e çık."
     },
+    "hands": {
+      "left": "C3 D3 E3 F3 | G3 F3 E3 D3 | C3:h hr | ×2"
+    },
     "sequence": "C3 D3 E3 F3 | G3 F3 E3 D3 | C3:h hr | ×2",
     "tempo": { "open": 60, "target": 80 },
     "pass": { "levelDefault": true }

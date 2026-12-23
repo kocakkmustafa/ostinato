@@ -52,6 +52,9 @@
       "en": "Left hand alone, fingers 5-1-3-1, with the click. Play three bars of the pattern in eighths, then the pattern once more and end on C3 for two beats. Start at ♩=60 and move up to ♩=80 in steps of 5.",
       "tr": "Yalnız sol el, 5-1-3-1. parmaklar, klikle. Kalıbı sekizliklerle üç ölçü çal, sonra bir kez daha çal ve iki vuruş Do3'te bitir. ♩=60'ta başla, 5'er adımla ♩=80'e çık."
     },
+    "hands": {
+      "left": "4/4: C3:e G3:e E3:e G3:e C3:e G3:e E3:e G3:e | C3:e G3:e E3:e G3:e C3:e G3:e E3:e G3:e | C3:e G3:e E3:e G3:e C3:e G3:e E3:e G3:e | C3:e G3:e E3:e G3:e C3:h"
+    },
     "sequence": "4/4: C3:e G3:e E3:e G3:e C3:e G3:e E3:e G3:e | C3:e G3:e E3:e G3:e C3:e G3:e E3:e G3:e | C3:e G3:e E3:e G3:e C3:e G3:e E3:e G3:e | C3:e G3:e E3:e G3:e C3:h",
     "tempo": {
       "open": 60,

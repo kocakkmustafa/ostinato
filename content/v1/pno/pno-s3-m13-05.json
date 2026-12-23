@@ -41,6 +41,9 @@
       "en": "Play the four chords twice with the click at ♩=60, right hand, one chord per bar: low, middle, high, middle. C: C4 E4 G4 E4. F/C: C4 F4 A4 F4. G/B: B3 D4 G4 D4. C: C4 E4, then G4 for two beats.",
       "tr": "Dört akoru ♩=60'ta klikle iki kez çal; sağ el, her ölçüde bir akor: pes, orta, tiz, orta. C: Do4 Mi4 Sol4 Mi4. F/C: Do4 Fa4 La4 Fa4. G/B: Si3 Re4 Sol4 Re4. C: Do4 Mi4, sonra iki vuruş Sol4."
     },
+    "hands": {
+      "right": "4/4: C4 E4 G4 E4 | C4 F4 A4 F4 | B3 D4 G4 D4 | C4 E4 G4:h ×2"
+    },
     "sequence": "4/4: C4 E4 G4 E4 | C4 F4 A4 F4 | B3 D4 G4 D4 | C4 E4 G4:h ×2",
     "tempo": { "open": 60, "target": 60 },
     "pass": { "levelDefault": true }

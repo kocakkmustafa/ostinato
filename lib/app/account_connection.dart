@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 
 import 'membership_resume.dart';
+import 'sync/progress_sync.dart';
 
 /// A captured app resource, retired synchronously before its close is awaited.
 /// waitForClosed must reject uncertain or unsuccessful close readback.
@@ -45,6 +46,7 @@ class AccountConnection {
     this.membershipResume,
     this.startPurchaseListener,
     this.ageQuestion,
+    this.progressSync,
   });
 
   /// O2-057: the age question at the opening; null while it is switched off.
@@ -91,6 +93,10 @@ class AccountConnection {
   /// A purchase or restore a signed-out user started on the membership page;
   /// the signed-in shell reopens that page to continue it after sign-in.
   final MembershipResume? membershipResume;
+
+  /// Lesson progress between two phones (O2-088). Null while
+  /// `ostinatoProgressSyncAvailable` is false: nothing is shown or sent.
+  final ProgressSync? progressSync;
 }
 
 /// The age question for an account that never stated its age.

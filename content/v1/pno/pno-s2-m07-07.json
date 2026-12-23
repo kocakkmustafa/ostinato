@@ -52,6 +52,9 @@
       "en": "Right hand. Play each position broken, bottom to top, then rest on beat 4: C, C6, C64, C an octave up. Start at ♩=60 with the click and climb to ♩=80.",
       "tr": "Sağ el. Her konumu alttan üste kırık çal, sonra 4. vuruşta sus: C, C6, C64, bir oktav yukarıda C. Klikle ♩=60'tan başla, ♩=80'e çık."
     },
+    "hands": {
+      "right": "4/4: C4 E4 G4 qr | E4 G4 C5 qr | G4 C5 E5 qr | C5 E5 G5 qr"
+    },
     "sequence": "4/4: C4 E4 G4 qr | E4 G4 C5 qr | G4 C5 E5 qr | C5 E5 G5 qr",
     "tempo": {
       "open": 60,
