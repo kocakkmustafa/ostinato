@@ -1,11 +1,14 @@
 // O2-072 (return from the device desk): with the largest text the stage's
 // buttons broke inside their words and one line of the exercise was left above
-// Play. Here every language is laid out at 2.0 on a small and a normal phone,
-// with the shipped fonts and with the system bars: no word is broken, no text
-// is cut, several lines of the exercise can be read at once and all of it by
-// scrolling, and every button can be reached. The same for "Home has changed"
-// and for the guides; Arabic runs right to left.
+// Play. Here every language is laid out at 2.0 on a small and a normal phone
+// with the system bars: no word is broken, no text is cut, several lines of
+// the exercise can be read at once and all of it by scrolling, and every
+// button can be reached. The same for "Home has changed" and for the guides;
+// Arabic runs right to left. The shipped fonts are loaded; they have no
+// Arabic, Hindi, Japanese, Korean and Chinese letters, so those languages are
+// measured with stand-in letters, not with the phone's own.
 import 'dart:math' as math;
+import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
@@ -26,6 +29,7 @@ import 'package:permission_handler/permission_handler.dart';
 
 import 'support/localized_widget_ready.dart';
 import 'support/overflow_rig.dart';
+import 'support/pump_until.dart';
 import 'support/ux_05f_rig.dart';
 
 const _phones = <String, Size>{
@@ -81,7 +85,11 @@ Future<void> _pump(
   }
 }
 
-Widget _stage(Rig05f rig, V1CourseCatalog catalog) => StageHomeScreen(
+Widget _stage(
+  Rig05f rig,
+  V1CourseCatalog catalog, {
+  PermissionStatus mic = PermissionStatus.granted,
+}) => StageHomeScreen(
   catalog: catalog,
   progressFactory: (_) => Mem05f(),
   checksFactory: (_) => Checks05f(),
@@ -89,7 +97,7 @@ Widget _stage(Rig05f rig, V1CourseCatalog catalog) => StageHomeScreen(
   seed: 1,
   setupStore: MemorySetupProfileStore(),
   listeningOffStore: MemoryListeningOffStore(),
-  micStatus: () async => PermissionStatus.granted,
+  micStatus: () async => mic,
   weeklyGoalLoader: () async => null,
   appSettingsOpener: () async => true,
   setupOpener: (_) async {},
@@ -139,6 +147,26 @@ List<String> _brokenWords(
   return out;
 }
 
+/// Texts whose box is lower than their lines, or that end in `maxLines`.
+List<String> _cut(WidgetTester t, Finder under) {
+  final out = clippedParagraphs(t);
+  for (final p in _paragraphs(t, under)) {
+    // One letter is an icon in its fixed box.
+    if (p.text.toPlainText().trim().length < 2) continue;
+    final tp = TextPainter(
+      text: p.text,
+      textDirection: p.textDirection,
+      textScaler: p.textScaler,
+      locale: p.locale,
+      strutStyle: p.strutStyle,
+      textHeightBehavior: p.textHeightBehavior,
+    )..layout(maxWidth: p.size.width);
+    if (tp.height > p.size.height + 0.5) out.add(p.text.toPlainText());
+    tp.dispose();
+  }
+  return out;
+}
+
 Rect _screen(WidgetTester t) => const EdgeInsets.only(
   top: 24,
   bottom: 48,
@@ -158,9 +186,9 @@ Future<void> _reach(WidgetTester t, Finder f, String what) async {
   expect(f.hitTestable(), findsOneWidget, reason: what);
 }
 
-/// Whole lines of the exercise text that are on the screen now, and how many
-/// lines it has.
-(int, int) _exerciseLines(WidgetTester t) {
+/// The whole lines of the exercise text that are on the screen now, and how
+/// many lines it has.
+(Set<int>, int) _exerciseLines(WidgetTester t) {
   final slot = find.byKey(const Key('stage-practice-slot'));
   final loop = find.byType(PracticeLoopScreen);
   final lesson = t.widget<PracticeLoopScreen>(loop).lesson;
@@ -184,12 +212,26 @@ Future<void> _reach(WidgetTester t, Finder f, String what) async {
   )..layout(maxWidth: p.size.width);
   final lines = painter.computeLineMetrics();
   painter.dispose();
-  var y = top, seen = 0;
-  for (final l in lines) {
-    if (y >= clip.top - 0.5 && y + l.height <= clip.bottom + 0.5) seen++;
+  var y = top;
+  final seen = <int>{};
+  for (final (i, l) in lines.indexed) {
+    if (y >= clip.top - 0.5 && y + l.height <= clip.bottom + 0.5) seen.add(i);
     y += l.height;
   }
   return (seen, lines.length);
+}
+
+/// One slow drag that starts on the exercise text itself (on the part of its
+/// list that is on the screen), not on the fixed area with Play.
+Future<void> _dragExercise(WidgetTester t, double dy) async {
+  final slot = find.byKey(const Key('stage-practice-slot'));
+  final list = find
+      .descendant(of: slot, matching: find.byType(Scrollable))
+      .first;
+  final shown = t.getRect(list).intersect(_screen(t));
+  expect(shown.height, greaterThan(0), reason: 'the exercise is on the screen');
+  await t.dragFrom(shown.center, Offset(0, dy));
+  await t.pump(const Duration(milliseconds: 400));
 }
 
 void main() {
@@ -215,30 +257,29 @@ void main() {
         await _pump(t, tag: tag, size: phone.value, home: _stage(rig, catalog));
         final stage = find.byKey(const Key('stage-home'));
         expect(_brokenWords(t, stage, tag), isEmpty);
-        expect(clippedParagraphs(t), isEmpty);
+        expect(_cut(t, stage), isEmpty);
 
         // On the first screen: the exercise, and Play under it.
         final play = find.byKey(const Key('practice-start'));
         final (seen, lines) = _exerciseLines(t);
         expect(
-          seen,
+          seen.length,
           greaterThanOrEqualTo(math.min(lines, _readableLines[phone.key]!)),
-          reason: '$seen of $lines lines above Play',
+          reason: '${seen.length} of $lines lines above Play',
         );
         expect(t.getRect(play).bottom, lessThanOrEqualTo(_screen(t).bottom));
         expect(play.hitTestable(), findsOneWidget);
 
-        // The learner's own finger brings the buttons up, also when it starts
-        // on the exercise.
-        final other = find.byKey(const Key('stage-handle-other'));
-        for (var i = 0; i < 12 && other.hitTestable().evaluate().isEmpty; i++) {
-          await t.drag(
-            find.byKey(const Key('stage-practice-slot')),
-            const Offset(0, -200),
-          );
-          await t.pump(const Duration(milliseconds: 400));
+        // The learner's own finger shows every line, then the buttons and
+        // Tools, also when it starts on the exercise.
+        final tools = find.byKey(const Key('stage-shelf-toggle'));
+        final read = {...seen};
+        for (var i = 0; i < 40 && tools.hitTestable().evaluate().isEmpty; i++) {
+          await _dragExercise(t, -60);
+          read.addAll(_exerciseLines(t).$1);
         }
-        expect(other.hitTestable(), findsOneWidget, reason: 'by dragging');
+        expect(tools.hitTestable(), findsOneWidget, reason: 'by dragging');
+        expect(read, hasLength(lines), reason: 'every line was shown');
 
         for (final key in _handles) {
           await _reach(t, find.byKey(Key(key)), key);
@@ -263,7 +304,7 @@ void main() {
         );
         final intro = find.byKey(const Key('stage-intro'));
         expect(_brokenWords(t, intro, tag), isEmpty);
-        expect(clippedParagraphs(t), isEmpty);
+        expect(_cut(t, intro), isEmpty);
         await _reach(t, find.byKey(const Key('stage-intro-done')), 'done');
         await _reach(t, find.byKey(const Key('stage-intro-library')), 'lib');
 
@@ -289,7 +330,7 @@ void main() {
             );
             final panel = find.byType(PracticeGhostPanel);
             expect(_brokenWords(t, panel, tag), isEmpty, reason: stage.name);
-            expect(clippedParagraphs(t), isEmpty);
+            expect(_cut(t, panel), isEmpty);
             await _reach(t, find.byKey(const Key('ghost-toggle')), 'toggle');
             await _reach(t, find.byKey(const Key('ghost-show')), 'show');
             if (stage != GhostStage.learn) {
@@ -323,7 +364,7 @@ void main() {
             isEmpty,
             reason: level,
           );
-          expect(clippedParagraphs(t), isEmpty);
+          expect(_cut(t, find.byKey(const Key('stage-shelf'))), isEmpty);
         }
         await _reach(t, find.byKey(const Key('practice-start')), 'Play');
         expect(t.takeException(), isNull);
@@ -413,19 +454,15 @@ void main() {
     final setup = find.byKey(const Key('stage-handle-setup'));
     final headline = find.byKey(const Key('stage-headline'));
     Future<void> drag(Finder until, double dy) async {
-      for (var i = 0; i < 12 && until.hitTestable().evaluate().isEmpty; i++) {
-        await t.drag(
-          find.byKey(const Key('stage-practice-slot')),
-          Offset(0, dy),
-        );
-        await t.pump(const Duration(milliseconds: 400));
+      for (var i = 0; i < 24 && until.hitTestable().evaluate().isEmpty; i++) {
+        await _dragExercise(t, dy);
       }
       expect(until.hitTestable(), findsOneWidget);
     }
 
     expect(setup.hitTestable(), findsNothing);
-    await drag(setup, -200);
-    await drag(headline, 200);
+    await drag(setup, -100);
+    await drag(headline, 100);
     await down(t, rig);
   }, variant: TargetPlatformVariant.mobile());
 
@@ -461,8 +498,136 @@ void main() {
       home: StageIntroScreen(onDone: () {}, onOpenLibrary: () {}),
     );
     final title = find.byKey(const Key('stage-intro-title'));
-    expect(_paragraphs(t, title).single.textDirection, TextDirection.rtl);
+    final p = _paragraphs(t, title).single;
+    expect(p.textDirection, TextDirection.rtl);
+    final first = p.getBoxesForSelection(
+      const TextSelection(baseOffset: 0, extentOffset: 1),
+    );
+    expect(first.single.right, closeTo(p.size.width, 1));
   });
+
+  for (final phone in _phones.entries) {
+    testWidgets('with the microphone off Play is on the first screen too, '
+        '${phone.key}, every language', (t) async {
+      for (final tag in supportedLanguageTags) {
+        final rig = Rig05f(permission: PermissionStatus.denied);
+        await _pump(
+          t,
+          tag: tag,
+          size: phone.value,
+          home: _stage(rig, catalog, mic: PermissionStatus.denied),
+        );
+        final play = find.byKey(const Key('practice-start'));
+        await t.tap(play);
+        await pumpUntilTrue(
+          t,
+          () => find
+              .byKey(const Key('stage-listening-off'))
+              .evaluate()
+              .isNotEmpty,
+          'the microphone off banner, $tag',
+        );
+        await t.pump(const Duration(milliseconds: 400));
+        expect(play.hitTestable(), findsOneWidget, reason: tag);
+        expect(
+          t.getRect(play).bottom,
+          lessThanOrEqualTo(_screen(t).bottom + 0.5),
+          reason: tag,
+        );
+        expect(t.takeException(), isNull);
+        await down(t, rig);
+      }
+    });
+  }
+
+  testWidgets('the exercise keeps its place when Tools opens and closes; back '
+      'shows the closed Tools', (t) async {
+    final rig = Rig05f();
+    await _pump(
+      t,
+      tag: 'en',
+      size: _phones['small phone']!,
+      home: _stage(rig, catalog),
+    );
+    final slot = find.byKey(const Key('stage-practice-slot'));
+    final list = find
+        .descendant(of: slot, matching: find.byType(Scrollable))
+        .first;
+    ScrollPosition at() => t.state<ScrollableState>(list).position;
+    await _dragExercise(t, -120);
+    final place = at().pixels;
+    expect(place, greaterThan(50));
+    final tools = find.byKey(const Key('stage-shelf-toggle'));
+    await _reach(t, tools, 'Tools');
+    await t.tap(tools);
+    await t.pump();
+    await t.pump();
+    expect(at().pixels, closeTo(place, 1), reason: 'open');
+
+    // Back while Tools is below the screen.
+    Scrollable.of(t.element(slot)).position.jumpTo(0);
+    await t.pump();
+    expect(tools.hitTestable(), findsNothing);
+    expect(await t.binding.handlePopRoute(), isTrue);
+    await t.pump();
+    await t.pump();
+    expect(find.byKey(const Key('stage-pin-metronome')), findsNothing);
+    expect(tools.hitTestable(), findsOneWidget);
+    expect(at().pixels, closeTo(place, 1), reason: 'closed');
+    await down(t, rig);
+  });
+
+  for (final size in [_phones['small phone']!, const Size(640, 360)]) {
+    testWidgets('a pinned metronome stays on the screen during a run at '
+        'the '
+        'largest text, ${size.width.round()} wide', (t) async {
+      final rig = Rig05f();
+      await _pump(t, tag: 'en', size: size, home: _stage(rig, catalog));
+      for (final key in [
+        'stage-shelf-toggle',
+        'stage-pin-metronome',
+        'practice-start',
+      ]) {
+        final f = find.byKey(Key(key));
+        await _reach(t, f, key);
+        await t.tap(f);
+        await t.pump();
+        await t.pump(const Duration(milliseconds: 50));
+      }
+      final stop = find.byKey(const Key('practice-stop'));
+      // The microphone delivers: the count-in starts.
+      final c = rig.controller!;
+      for (var i = 0; i < 30 && c.timeline == null; i++) {
+        rig.channel.pushChunk(
+          Float64List(4800)..fillRange(0, 4800, .001),
+          sampleRate: 48000,
+          tNativeUs: rig.local,
+        );
+        rig.local += 100000;
+        await t.runAsync(() => Future<void>.delayed(Duration.zero));
+        await t.pump();
+        if (rig.channel.metronome == null) continue;
+        rig.channel.pushMetronomeAnchor(rig.local + 200000);
+        await t.pump();
+      }
+      c.tick();
+      await t.pump();
+      final pinned = find.byKey(const Key('stage-pinned-metronome'));
+      expect(pinned, findsOneWidget);
+      expect(
+        t.getRect(pinned).bottom,
+        lessThanOrEqualTo(_screen(t).bottom + 0.5),
+      );
+      expect(stop.hitTestable(), findsOneWidget);
+      final slot = t.element(find.byKey(const Key('stage-practice-slot')));
+      expect(
+        Scrollable.of(slot).position.maxScrollExtent,
+        0,
+        reason: 'nothing of a run is below the screen',
+      );
+      await down(t, rig);
+    });
+  }
 
   testWidgets('back closes Tools first and leaves the app only after that', (
     t,
@@ -495,6 +660,7 @@ void main() {
     expect(open, findsNothing);
     expect(find.byKey(const Key('stage-home')), findsOneWidget);
     expect(leaves(), isTrue);
+    expect(await t.binding.handlePopRoute(), isFalse, reason: 'the app leaves');
     await down(t, rig);
   });
 }

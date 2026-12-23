@@ -330,6 +330,7 @@ class _StageHomeScreenState extends State<StageHomeScreen>
   }
 
   bool _shelfOpen = false;
+  final GlobalKey _shelfKey = GlobalKey();
 
   // OST-UX-05g: the help (Ghost) level, kept in its own store. Only exists
   // while the flag is open.
@@ -592,6 +593,7 @@ class _StageHomeScreenState extends State<StageHomeScreen>
       _recheck.wanted = false;
       _upNext = null;
       _accountId = id;
+      _shelfOpen = false;
       _newerFile = _damagedFile = _damagedWeekly = false;
       _checks = null;
       if (_previewLock) {
@@ -1508,6 +1510,11 @@ class _StageHomeScreenState extends State<StageHomeScreen>
     }
     if (_shelfOpen) {
       setState(() => _shelfOpen = false);
+      // With large text Tools may be below the screen: show what closed.
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        final shelf = _shelfKey.currentContext;
+        if (shelf != null) unawaited(Scrollable.ensureVisible(shelf));
+      });
       return;
     }
     if (_previewLock && !_playing) {
@@ -1687,7 +1694,8 @@ class _StageHomeScreenState extends State<StageHomeScreen>
     final height = MediaQuery.sizeOf(context).height;
     // OST-158: scrolls only when the body does not fit.
     return StageBodyFit(
-      roomy: stageLargeText(context),
+      // A run keeps the whole screen, with the pinned metronome on it.
+      roomy: stageLargeText(context) && !_busy,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: <Widget>[
@@ -1842,6 +1850,7 @@ class _StageHomeScreenState extends State<StageHomeScreen>
             Semantics(
               sortKey: const OrdinalSortKey(2),
               child: ToolShelf(
+                key: _shelfKey,
                 // OST-UX-05h1: short screens (<=700): shelf 17% (10% with the
                 // mic band) so the safety line and Play stay whole;
                 // taller screens are unchanged.

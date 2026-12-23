@@ -5,6 +5,9 @@
 // tall as the viewport when the slot still gets its share of it (so
 // nothing changes at normal text) and otherwise makes the Column taller, so
 // the enclosing scroll view scrolls instead of overflowing.
+import 'dart:math' as math;
+
+import 'package:flutter/foundation.dart' show precisionErrorTolerance;
 import 'package:flutter/rendering.dart';
 import 'package:flutter/widgets.dart';
 
@@ -14,7 +17,8 @@ import '../design/ostinato_tokens.dart';
 const double minSlotFraction = 0.25;
 
 /// Its share with large text (above 1.3x): the safety line and Play take most
-/// of a quarter then, and one line of the exercise was left (O2-072).
+/// of a quarter then, and one line of the exercise was left (O2-072). What
+/// stands above the slot comes off, so that Play ends on the first screen.
 const double largeTextSlotFraction = 0.85;
 
 /// Text scaled above 1.3x.
@@ -28,7 +32,7 @@ class StageBodyFit extends StatelessWidget {
   const StageBodyFit({required this.child, this.roomy = false, super.key});
   final Widget child;
 
-  /// Gives the flexible child [largeTextSlotFraction] instead of
+  /// Gives the flexible child up to [largeTextSlotFraction] instead of
   /// [minSlotFraction].
   final bool roomy;
 
@@ -58,15 +62,15 @@ class StageBodyFit extends StatelessWidget {
             onNotification: (n) => _passOn(outer.position, n),
             child: ScrollConfiguration(
               // Only a list that stops at its end reports the rest of the
-              // drag; the one of iOS would bounce and keep it.
-              behavior: ScrollConfiguration.of(
-                context,
-              ).copyWith(physics: roomy ? const ClampingScrollPhysics() : null),
+              // drag; the one of iOS would bounce and keep it, the one of
+              // Android would stretch the text meanwhile.
+              behavior: ScrollConfiguration.of(context).copyWith(
+                physics: roomy ? const ClampingScrollPhysics() : null,
+                overscroll: !roomy,
+              ),
               child: _FitRender(
                 viewport: box.maxHeight,
-                minSlot:
-                    box.maxHeight *
-                    (roomy ? largeTextSlotFraction : minSlotFraction),
+                roomy: roomy,
                 child: child,
               ),
             ),
@@ -80,25 +84,25 @@ class StageBodyFit extends StatelessWidget {
 class _FitRender extends SingleChildRenderObjectWidget {
   const _FitRender({
     required this.viewport,
-    required this.minSlot,
+    required this.roomy,
     required super.child,
   });
   final double viewport;
-  final double minSlot;
+  final bool roomy;
 
   @override
   RenderObject createRenderObject(BuildContext context) =>
-      _RenderFit(viewport, minSlot);
+      _RenderFit(viewport, roomy);
 
   @override
   void updateRenderObject(BuildContext context, _RenderFit renderObject) =>
       renderObject
         ..viewport = viewport
-        ..minSlot = minSlot;
+        ..roomy = roomy;
 }
 
 class _RenderFit extends RenderProxyBox {
-  _RenderFit(this._viewport, this._minSlot);
+  _RenderFit(this._viewport, this._roomy);
   double _viewport;
   set viewport(double v) {
     if (v == _viewport) return;
@@ -106,16 +110,16 @@ class _RenderFit extends RenderProxyBox {
     markNeedsLayout();
   }
 
-  double _minSlot;
-  set minSlot(double v) {
-    if (v == _minSlot) return;
-    _minSlot = v;
+  bool _roomy;
+  set roomy(bool v) {
+    if (v == _roomy) return;
+    _roomy = v;
     markNeedsLayout();
   }
 
-  /// The flexible child's height, read from the Column's child offsets (a
+  /// The flexible child's top and height, read from the Column's child offsets (a
   /// grandchild's size is not ours to read).
-  double? _slotHeight() {
+  (double, double)? _slot() {
     final column = child!;
     double? top;
     double? end;
@@ -126,7 +130,7 @@ class _RenderFit extends RenderProxyBox {
       if (data is FlexParentData && (data.flex ?? 0) > 0) top = data.offset.dy;
     });
     if (top == null) return null;
-    return (end ?? column.size.height) - top!;
+    return (top!, (end ?? column.size.height) - top!);
   }
 
   /// Tight in width, only bounded in height: a tight box would make the Column
@@ -139,18 +143,29 @@ class _RenderFit extends RenderProxyBox {
   void performLayout() {
     final c = child!;
     final width = constraints.maxWidth;
-    c.layout(_box(width, _viewport), parentUsesSize: true);
-    final slot = _slotHeight();
-    if (slot != null && slot < _minSlot) {
-      // Probe with a very tall box: the slot then gets all that the fixed
-      // parts leave, which tells how tall the fixed parts are.
-      const probe = 100000.0;
-      c.layout(_box(width, probe), parentUsesSize: true);
-      final fixed = probe - (_slotHeight() ?? 0);
-      c.layout(
-        _box(width, (fixed + _minSlot).clamp(_viewport, double.infinity)),
-        parentUsesSize: true,
-      );
+    var height = _viewport;
+    c.layout(_box(width, height), parentUsesSize: true);
+    var slot = _slot();
+    if (slot != null && slot.$2 <= 0) {
+      // The fixed parts alone fill it: a very tall box tells how tall they
+      // are. Only then: a list in the slot loses its place in such a box.
+      height = 100000;
+      c.layout(_box(width, height), parentUsesSize: true);
+      slot = _slot();
+    }
+    if (slot case (final top, final room)) {
+      final small = _viewport * minSlotFraction;
+      final wanted = _roomy
+          ? math.max(
+              small,
+              math.min(_viewport * largeTextSlotFraction, _viewport - top),
+            )
+          : small;
+      final fit = math.max(_viewport, height - room + wanted);
+      if ((fit - height).abs() > precisionErrorTolerance) {
+        height = fit;
+        c.layout(_box(width, height), parentUsesSize: true);
+      }
     }
     size = c.size;
   }
