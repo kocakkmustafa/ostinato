@@ -11,17 +11,18 @@ import 'first_minutes_controller.dart';
 import 'first_minutes_copy.dart';
 import 'rhythm_tap_analysis.dart';
 
-/// OST-P0-05 "first three minutes", behind `ostinatoFirstThreeMinutesOpen`.
+/// OST-P0-05 "first three minutes": shown once, right after the welcome of a
+/// first launch (O2-074). Every step has a direct way to the lesson.
 ///
 /// Three starting points; "Tap the rhythm" never asks for the microphone.
 /// "Use your voice" asks at the moment of use and falls back, without blame,
-/// to tapping. "I have an instrument" leaves for the existing library.
+/// to tapping. "I have an instrument" goes straight to the lesson.
 /// Tap times are measured on this device from touch events and kept in
 /// memory only; nothing is recorded, saved or sent.
 class FirstThreeMinutesScreen extends StatefulWidget {
   const FirstThreeMinutesScreen({
     super.key,
-    required this.onOpenLibrary,
+    required this.onDone,
     this.portBuilder,
     this.nowUs,
     this.padFocusNode,
@@ -31,8 +32,9 @@ class FirstThreeMinutesScreen extends StatefulWidget {
   /// requests). Production leaves it null; the pad then owns its own node.
   final FocusNode? padFocusNode;
 
-  /// Leaves for the existing library (instrument path, skip, next goal).
-  final VoidCallback onOpenLibrary;
+  /// Leaves for the stage and its first lesson (instrument path, skip,
+  /// "Go to practice"). The flow does not come back after it.
+  final VoidCallback onDone;
 
   /// The output-only playback path; defaults to the audio root of the route.
   final ReferencePlaybackPort? Function(BuildContext context)? portBuilder;
@@ -74,13 +76,15 @@ class _FirstThreeMinutesScreenState extends State<FirstThreeMinutesScreen> {
   @override
   Widget build(BuildContext context) {
     final palette = OstinatoPalette.of(context);
-    return Scaffold(
+    final scaffold = Scaffold(
       backgroundColor: palette.shell,
       body: SafeArea(
         child: Center(
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 560),
             child: SingleChildScrollView(
+              // Each step starts at its top.
+              key: ValueKey<FirstMinutesStage>(_c.stage),
               padding: const EdgeInsets.fromLTRB(
                 OstinatoSpace.xlMinus,
                 OstinatoSpace.lgPlus,
@@ -99,15 +103,37 @@ class _FirstThreeMinutesScreenState extends State<FirstThreeMinutesScreen> {
         ),
       ),
     );
+    // This page is the root: the system's back would close the app from an
+    // inner step. There it means the same as the step's own "Back".
+    return PopScope(
+      canPop: _c.stage == FirstMinutesStage.choose,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) _c.backToChoice();
+      },
+      child: scaffold,
+    );
   }
 
-  Widget _title(BuildContext context, UiCopy copy, Key key) => Text(
-    uiText(context, copy),
-    key: key,
-    style: hankenText(
-      size: OstinatoType.display,
-      weight: FontWeight.w600,
-      height: 1.12,
+  Widget _title(BuildContext context, UiCopy copy, Key key) => Semantics(
+    header: true,
+    child: Text(
+      uiText(context, copy),
+      key: key,
+      style: hankenText(
+        size: OstinatoType.display,
+        weight: FontWeight.w600,
+        height: 1.12,
+      ),
+    ),
+  );
+
+  /// The direct way to the lesson, under the action of an inner step.
+  Widget _toPractice(BuildContext context) => Padding(
+    padding: const EdgeInsets.only(top: 8),
+    child: TextButton(
+      key: const Key('fm-practice'),
+      onPressed: widget.onDone,
+      child: Text(uiText(context, FirstMinutesCopy.openLibrary)),
     ),
   );
 
@@ -166,14 +192,14 @@ class _FirstThreeMinutesScreenState extends State<FirstThreeMinutesScreen> {
         icon: Icons.library_music_outlined,
         title: uiText(context, FirstMinutesCopy.instrumentTitle),
         body: uiText(context, FirstMinutesCopy.instrumentBody),
-        onTap: widget.onOpenLibrary,
+        onTap: widget.onDone,
       ),
       _gap(8),
       Align(
         alignment: AlignmentDirectional.centerStart,
         child: TextButton(
           key: const Key('fm-skip'),
-          onPressed: widget.onOpenLibrary,
+          onPressed: widget.onDone,
           child: Text(uiText(context, FirstMinutesCopy.skip)),
         ),
       ),
@@ -218,7 +244,7 @@ class _FirstThreeMinutesScreenState extends State<FirstThreeMinutesScreen> {
           PrimaryButton(
             key: const Key('fm-voice-library'),
             label: uiText(context, FirstMinutesCopy.openLibrary),
-            onPressed: widget.onOpenLibrary,
+            onPressed: widget.onDone,
           )
         else
           PrimaryButton(
@@ -226,6 +252,7 @@ class _FirstThreeMinutesScreenState extends State<FirstThreeMinutesScreen> {
             label: uiText(context, FirstMinutesCopy.continueTapping),
             onPressed: _c.chooseTap,
           ),
+        if (outcome != VoiceOutcome.granted) _toPractice(context),
       ],
     );
   }
@@ -283,16 +310,17 @@ class _FirstThreeMinutesScreenState extends State<FirstThreeMinutesScreen> {
           _gap(8),
           TextButton(
             key: const Key('fm-unavailable-library'),
-            onPressed: widget.onOpenLibrary,
+            onPressed: widget.onDone,
             child: Text(uiText(context, FirstMinutesCopy.openLibrary)),
           ),
-        ] else if (!tapping)
+        ] else if (!tapping) ...<Widget>[
           PrimaryButton(
             key: const Key('fm-start-beat'),
             label: uiText(context, FirstMinutesCopy.startBeat),
             onPressed: () => _c.startRound(_port),
-          )
-        else ...<Widget>[
+          ),
+          _toPractice(context),
+        ] else ...<Widget>[
           _TapPad(onTap: _c.tap, focusNode: widget.padFocusNode),
           _gap(10),
           Text(
@@ -337,6 +365,7 @@ class _FirstThreeMinutesScreenState extends State<FirstThreeMinutesScreen> {
           label: uiText(context, FirstMinutesCopy.variationGo),
           onPressed: _c.startVariation,
         ),
+        _toPractice(context),
       ],
     );
   }
@@ -406,7 +435,7 @@ class _FirstThreeMinutesScreenState extends State<FirstThreeMinutesScreen> {
         PrimaryButton(
           key: const Key('fm-summary-library'),
           label: uiText(context, FirstMinutesCopy.openLibrary),
-          onPressed: widget.onOpenLibrary,
+          onPressed: widget.onDone,
         ),
       ],
     );

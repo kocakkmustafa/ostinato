@@ -145,17 +145,6 @@ void main() {
     await dispose05f(t, rig);
   });
 
-  testWidgets('05g-int: bayrak KAPALI: store e hic yazilmaz', (t) async {
-    final rig = Rig05f();
-    final store = MemoryGhostStore();
-    await boot05f(t, stage05g(rig, catalog, ghost: false, ghostStore: store));
-    // kontrol (acik bayrakta ayni baglanti yazar) ayri testte; burada eski akis
-    await _finish(t, valid, requireWired: false);
-    expect(store.state.validRuns, 0);
-    expect(store.state.lastRun, GhostLastRun.none);
-    await dispose05f(t, rig);
-  });
-
   testWidgets('05g-int: yeniden aciliste basamak ve sayac geri gelir', (
     t,
   ) async {

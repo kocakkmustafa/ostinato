@@ -18,10 +18,12 @@ import 'package:ostinato/app/screens/lesson_scored_screen.dart';
 import 'package:ostinato/app/screens/live_screen.dart';
 import 'package:ostinato/app/screens/onboarding_screen.dart';
 import 'package:ostinato/app/screens/review_screen.dart';
+import 'package:ostinato/app/stage/stage_intro_screen.dart';
 import 'package:ostinato/main.dart' show OstinatoHome;
 import 'package:ostinato_posture/ostinato_posture.dart';
 
 import 'support/labeled_control_guideline.dart';
+import 'support/stage_root.dart';
 
 /// Bilinen ürün bulguları: 'ekran/kılavuz' -> açıklama (skip nedeni).
 const Map<String, String> _findings = <String, String>{};
@@ -100,8 +102,8 @@ void main() {
         history: <double>[3.0],
       ),
     ),
-    // Kök anahtar: karşılama tamamsa kütüphane, değilse karşılama.
-    'ana-kok-kutuphane': (c) => OstinatoHome(
+    // Kök: karşılama tamamsa sahne, değilse karşılama.
+    'ana-kok-sahne': (c) => OstinatoHome(
       repo: c.repo,
       cueText: c.cue,
       store: InMemoryOnboardingStore(),
@@ -113,6 +115,8 @@ void main() {
       store: InMemoryOnboardingStore(),
       alreadyOnboarded: false,
     ),
+    'yeni-ana-sayfa': (c) =>
+        StageIntroScreen(onDone: () {}, onOpenLibrary: () {}),
     'karsilama': (c) => OnboardingScreen(
       repo: c.repo,
       store: InMemoryOnboardingStore(),
@@ -128,6 +132,8 @@ void main() {
         testWidgets('$id${_findings.containsKey(id) ? ' [BULGU]' : ''}', (
           t,
         ) async {
+          final stage = s.key == 'ana-kok-sahne';
+          if (stage) useTemporaryAppFolder();
           final handle = t.ensureSemantics();
           await t.pumpWidget(
             ContentRepositoryScope(
@@ -141,10 +147,15 @@ void main() {
           );
           await t.pump();
           await t.pump();
+          if (stage) {
+            await settleStageRoot(t);
+            expect(find.byKey(const Key('practice-start')), findsOneWidget);
+          }
           expect(t.takeException(), isNull, reason: '$id: kurulum istisnasız');
           expect(find.byType(Scaffold), findsWidgets, reason: '$id: çizildi');
           await expectLater(t, meetsGuideline(g.value()));
           handle.dispose();
+          if (stage) await dropStage(t);
         }, skip: _findings.containsKey(id));
       }
     }

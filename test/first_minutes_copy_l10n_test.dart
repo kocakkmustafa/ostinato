@@ -1,5 +1,4 @@
-// OST-148 (karar H-12 c): the first-minutes screen hands over to the stage
-// home when `ostinatoStageHomeEnabled` is on and to the library otherwise, so
+// OST-148 (karar H-12 c): the first-minutes screen hands over to the stage, so
 // no sentence of it may name "the library". And it must not promise a
 // duration the starter lesson's data does not support (`minutes` is 8 for
 // gtr-s1-m01-01).
