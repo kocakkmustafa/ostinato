@@ -31,8 +31,16 @@ final class FakeMidiKeyboard implements MidiInputPort {
     return out.stream;
   }
 
-  void plug([String id = 'kbd']) =>
-      _out?.add(MidiSourceConnected(MidiSource(id: id, name: 'Test keys')));
+  void plug([
+    String id = 'kbd',
+    String name = 'Test keys',
+    bool bluetooth = false,
+  ]) => _out?.add(
+    MidiSourceConnected(MidiSource(id: id, name: name, bluetooth: bluetooth)),
+  );
+
+  /// A keyboard over Bluetooth, after the phone has connected it.
+  void appear(String id, {String name = 'Radio keys'}) => plug(id, name, true);
 
   void pullCable(int timeUs, [String id = 'kbd']) =>
       _out?.add(MidiSourceLost(id, timeUs));
@@ -49,9 +57,14 @@ final class FakeMidiKeyboard implements MidiInputPort {
   void send(int timeUs, List<int> bytes, [String id = 'kbd']) =>
       _out?.add(MidiBytes(id, timeUs, Uint8List.fromList(bytes)));
 
-  void press(int note, int timeUs, {int velocity = 80, int channel = 0}) =>
-      send(timeUs, [0x90 | channel, note, velocity]);
+  void press(
+    int note,
+    int timeUs, {
+    int velocity = 80,
+    int channel = 0,
+    String id = 'kbd',
+  }) => send(timeUs, [0x90 | channel, note, velocity], id);
 
-  void release(int note, int timeUs, {int channel = 0}) =>
-      send(timeUs, [0x80 | channel, note, 0]);
+  void release(int note, int timeUs, {int channel = 0, String id = 'kbd'}) =>
+      send(timeUs, [0x80 | channel, note, 0], id);
 }

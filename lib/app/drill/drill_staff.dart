@@ -76,10 +76,11 @@ class DrillStaffPainter extends CustomPainter {
 
     if (staff.timeSignature case final ts?) {
       final [top, bottom] = ts.split('/');
+      final digitSize = 4.2 * h;
       final style = TextStyle(
         fontFamily: 'Hanken Grotesk',
         color: palette.ink,
-        fontSize: 4.2 * h, // boyut-yok: porteye göre ölçekli glif
+        fontSize: digitSize, // boyut-yok: porteye göre ölçekli glif
         fontWeight: FontWeight.w700,
         height: 1,
       );

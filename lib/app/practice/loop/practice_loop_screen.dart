@@ -1,11 +1,11 @@
 import 'dart:async';
-
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 
 import '../../audio/audio_input_controller.dart';
 import '../../audio/practice_audio_root.dart';
 import '../../curriculum/v1_lesson.dart';
+import '../../design/ostinato_tokens.dart';
 import '../../app_theme.dart';
 import '../../drill/drill_generator.dart';
 import '../../ostinato_release_policy.dart';
@@ -517,10 +517,10 @@ class _PracticeLoopScreenState extends State<PracticeLoopScreen>
       builder: (context, box) => SingleChildScrollView(
         // Stage only: the normal screen keeps the default (primary) controller.
         controller: widget.stageMode ? _bodyScroll : null,
-        padding: const EdgeInsets.fromLTRB(16, 10, 16, 16),
+        padding: practiceBodyPadding,
         child: ConstrainedBox(
           constraints: BoxConstraints(
-            minHeight: (box.maxHeight - 26).clamp(0.0, double.infinity),
+            minHeight: practiceBodyMinHeight(box.maxHeight),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -560,16 +560,16 @@ class _PracticeLoopScreenState extends State<PracticeLoopScreen>
                 onCalibrate: () => unawaited(_openSetup(SetupStep.latency)),
               ),
               if (_c.heldEvent != null) PracticeWaitHelp(c: _c),
-              const SizedBox(height: 10),
+              const SizedBox(height: OstinatoSpace.smPlus),
               PracticeMicStrip(
                 c: _c,
                 rhythm: _criteria.rhythm,
                 listeningOff: widget.listeningOff,
               ),
               if (!widget.stageMode) ...[
-                const SizedBox(height: 12),
+                const SizedBox(height: OstinatoSpace.md),
                 _primary(),
-                const SizedBox(height: 10),
+                const SizedBox(height: OstinatoSpace.smPlus),
                 // Under Start, which stays where it was. The stage has its own
                 // Help; rhythm-only lines never fade.
                 if (!_score.isRhythmOnly)

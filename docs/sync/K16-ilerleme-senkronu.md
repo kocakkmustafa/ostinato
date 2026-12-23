@@ -162,7 +162,9 @@ Dosya: [`supabase/proposals/K16_ostinato_lesson_progress.sql`](../../supabase/pr
 - **Hesabı silmeden veri silme (Play'in "veri silme" seçeneği):** ayarlarda
   "Sunucudaki ilerlemeyi sil" = RLS `delete` politikasıyla kendi satırlarını
   silme; yerel ilerleme kalır ve senkron kapanır.
-- Çıkış yapmak ve hesap değiştirmek yerel veriyi silmez, senkronu durdurur.
+- Hesap değiştirmek yerel veriyi silmez, senkronu durdurur. Çıkış yaparken
+  uygulama sorar (O2-060): veriler telefonda kalabilir ya da kaldırılabilir.
+  Kendiliğinden biten oturum hiçbir şey silmez.
 - `yulalab.com/privacy/motion` hesap silme bölümüne "Ostinato ders ilerlemesi
   hesapla birlikte silinir" satırı eklenir (Yulalab sitesi işi).
 

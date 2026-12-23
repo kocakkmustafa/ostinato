@@ -261,7 +261,7 @@ class _TunerScreenState extends State<TunerScreen> {
                 child: Column(
                   children: [
                     SizedBox(
-                      height: 120,
+                      height: OstinatoSize.gauge,
                       width: double.infinity,
                       child: CustomPaint(
                         painter: _NeedlePainter(
@@ -283,7 +283,10 @@ class _TunerScreenState extends State<TunerScreen> {
                                 '${appInteger(context, r.cents!.abs().round())}'
                           : '—',
                       key: const Key('tuner-cents'),
-                      style: hankenText(size: 56, weight: FontWeight.w600),
+                      style: hankenText(
+                        size: OstinatoType.figureLarge,
+                        weight: FontWeight.w600,
+                      ),
                     ),
                     Text(
                       _t(TunerCopy.centsUnit),
@@ -336,7 +339,7 @@ class _TunerScreenState extends State<TunerScreen> {
                     ),
                     const SizedBox(height: OstinatoSpace.xsPlus),
                     SizedBox(
-                      height: 56,
+                      height: OstinatoSize.graph,
                       width: double.infinity,
                       child: CustomPaint(
                         painter: _TracePainter(
@@ -379,8 +382,8 @@ class _TunerScreenState extends State<TunerScreen> {
                 ),
               const SizedBox(height: OstinatoSpace.md),
               Wrap(
-                spacing: 12,
-                runSpacing: 8,
+                spacing: OstinatoSpace.md,
+                runSpacing: OstinatoSpace.sm,
                 children: [
                   FilledButton.icon(
                     key: const Key('tuner-start-stop'),
@@ -444,8 +447,8 @@ class _TunerScreenState extends State<TunerScreen> {
   );
 
   Widget _presetPicker() => Wrap(
-    spacing: 8,
-    runSpacing: 6,
+    spacing: OstinatoSpace.sm,
+    runSpacing: OstinatoSpace.xsPlus,
     children: [
       for (final preset in TuningPresets.forInstrument(
         _controller.preset.instrument,
@@ -482,8 +485,8 @@ class _TunerScreenState extends State<TunerScreen> {
     final focus = _controller.session.focus;
     final p = OstinatoPalette.of(context);
     return Wrap(
-      spacing: 8,
-      runSpacing: 8,
+      spacing: OstinatoSpace.sm,
+      runSpacing: OstinatoSpace.sm,
       children: [
         for (var i = 0; i < preset.stringCount; i++)
           Semantics(

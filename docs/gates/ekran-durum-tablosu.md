@@ -15,6 +15,7 @@ Tanım: **menü derinliği** = kök yüzeyden ayar/gezinme menüsüyle ulaşıla
 | FirstThreeMinutesScreen | kök | 0 | - | FirstThreeMinutes |
 | SettingsScreen | menü | 1 | - | StageHome > Settings |
 | MicrophoneHealthScreen | menü | 2 | - | StageHome > Settings > Mic health |
+| MidiKeyboardScreen | menü | 2 | - | StageHome > Settings > Music keyboard |
 | TunerScreen | menü | 1 | - | StageHome > Tuner |
 | InstrumentScreenRoute | menü | 1 | - | StageHome > Instrument |
 | CourseScreenRoute | menü | 2 | - | StageHome > Instrument > Course |
@@ -37,4 +38,4 @@ Tanım: **menü derinliği** = kök yüzeyden ayar/gezinme menüsüyle ulaşıla
 | TestFlowScreen | akış | - | 3 | StageHome > ear course > Reader > Test flow |
 | SelfCheckPart | akış | - | 4 | StageHome > ear course > Reader > Test flow > Self-check |
 
-Durum hücreleri için JSON dosyasına bakın (28 ekran × 4 durum).
+Durum hücreleri için JSON dosyasına bakın (29 ekran × 4 durum).

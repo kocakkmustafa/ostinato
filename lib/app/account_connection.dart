@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 
+import 'account_removal/removal_receipt.dart';
 import 'membership_resume.dart';
 import 'sync/progress_sync.dart';
 
@@ -41,12 +42,17 @@ class AccountConnection {
     this.disposeBinding,
     this.requirePaidAccess,
     this.hasPaidAccess,
+    this.membershipOpened,
     this.requireCameraAccess,
     this.membershipPageBuilder,
     this.membershipResume,
     this.startPurchaseListener,
     this.progressSync,
+    this.removalReceipts,
   });
+
+  /// O2-060: what was removed after a deletion or a sign-out, until it is read.
+  final RemovalReceipts? removalReceipts;
 
   /// OST-119 (b): starts the app's single store purchase listener at launch,
   /// so a purchase approved later (Ask-to-Buy, Play parental approval) is
@@ -75,8 +81,15 @@ class AccountConnection {
 
   /// Side-effect free read of the same fact: a signed-in account whose
   /// membership the server reports active. No sign-in screen, no membership
-  /// page, no snack bar. Null = unknown (callers treat it as not a member).
+  /// page, no snack bar. It throws `MembershipNotChecked` when nobody could
+  /// answer: that is neither yes nor no (O2-059). Null = nothing is wired
+  /// (callers treat it as not a member).
   final Future<bool> Function()? hasPaidAccess;
+
+  /// O2-059: counts the memberships a purchase opened while the app runs (a
+  /// parent can approve much later). Whoever shows a lesson picked for "no
+  /// membership" reads again. Null when nothing is sold.
+  final ValueListenable<int>? membershipOpened;
 
   /// Camera setup, measurement and scoring (Core `requireMotionCameraAccess`);
   /// closed in this release whatever the membership.

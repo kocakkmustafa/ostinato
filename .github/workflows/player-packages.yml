@@ -115,6 +115,15 @@ jobs:
           chmod +x android/gradlew
           python3 tools/ci_net_retry.py -- android/gradlew -p android -I ../tools/ci_resolve_all.init.gradle.kts ciResolveAll --console=plain
 
+      # Robolectric fetches its Android system jars itself, at test time and outside Gradle, so the retry step
+      # above does not cover them: Maven Central answered 429 on main (2026-12-23). A kept copy is not fetched again.
+      # Exact key only, no restore-keys. The first run after a key change still downloads.
+      - name: Robolectric system jars (own exact key, no restore-keys)
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.m2/repository/org/robolectric
+          key: robolectric-players-${{ runner.os }}-${{ hashFiles('third_party/video_player_permit/*/android/build.gradle.kts', 'third_party/video_player_permit/*/android/src/test/**') }}
+
       - name: Yamalı video oynatıcı — Android JVM birim testleri
         run: |
           cd android

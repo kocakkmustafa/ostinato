@@ -5,7 +5,9 @@ import 'app_theme_preferences.dart';
 import 'dart:async';
 import 'dart:io';
 
+import 'package:flutter/foundation.dart' show defaultTargetPlatform;
 import 'package:flutter/material.dart';
+import 'package:in_app_purchase/in_app_purchase.dart' show InAppPurchase;
 import 'package:motion_account/motion_account.dart';
 import 'package:motion_entitlements/motion_entitlements.dart';
 import 'package:path_provider/path_provider.dart';
@@ -15,6 +17,9 @@ import 'package:supabase_flutter/supabase_flutter.dart'
 import 'account_connection.dart';
 import 'account_data_directory.dart';
 import 'account_ownership_epoch.dart';
+import 'account_removal/account_removal.dart';
+import 'account_removal/account_removal_dialogs.dart';
+import 'account_removal/removal_receipt.dart';
 import 'account_root_files.dart';
 import 'age_gate_store.dart';
 import 'app_locale.dart';
@@ -24,6 +29,7 @@ import 'membership_purchase_hub.dart';
 import 'membership_record_store.dart';
 import 'membership_resume.dart';
 import 'ostinato_membership_page.dart';
+import 'play_pending_billing.dart';
 import 'ostinato_paid_access.dart';
 import 'ostinato_release_policy.dart';
 import 'parental_consent/age_rules.dart';
@@ -79,13 +85,17 @@ Future<MotionAccountRuntime> startMotionRuntime({
   required Future<void> Function(String userId) onDeletedAccount,
   required Future<Iterable<String>> Function() localAccountIds,
   required MotionMembershipCache membershipCache,
+  Iterable<String> leftSessions = const [],
+  @visibleForTesting LocalStorage? storage,
   MotionRuntimeInitializer initialize = MotionAccountRuntime.initialize,
 }) async {
-  final sessionStorage = await createOstinatoSessionStorage(
-    supabaseUrl: _url,
-    marker: SessionInstallMarker(directory: supportRoot),
-    onEvent: logSessionStoreEvent,
-  );
+  final sessionStorage =
+      storage ??
+      await createOstinatoSessionStorage(
+        supabaseUrl: _url,
+        marker: SessionInstallMarker(directory: supportRoot),
+        onEvent: logSessionStoreEvent,
+      );
   return initialize(
     url: _url,
     publishableKey: _publishableKey,
@@ -94,7 +104,10 @@ Future<MotionAccountRuntime> startMotionRuntime({
     onDeletedAccount: onDeletedAccount,
     localAccountIds: localAccountIds,
     membershipCache: membershipCache,
-    sessionStorage: sessionStorage,
+    // O2-060: accounts whose sign-out the last run could not finish.
+    sessionStorage: sessionStorage == null || leftSessions.isEmpty
+        ? sessionStorage
+        : LeftSessionStorage(sessionStorage, leftSessions),
   );
 }
 
@@ -123,9 +136,23 @@ Future<(MotionAccountRuntime, AccountConnection)> initializeMotionAccount({
   final membershipCache = MotionMembershipCache(
     store: OstinatoMembershipRecordStore(directory: supportRoot),
   );
-  Future<void> clearLocalAccountData(String userId) => forgetMembershipThen(
-    membershipCache,
-    () => deleteAccountData(supportRoot, userId),
+  // O2-060: one receipt for each deletion, whichever path reports it.
+  final receipts = RemovalReceipts();
+  final removal = AccountRemoval(
+    root: supportRoot,
+    receipts: receipts,
+    membershipCache: membershipCache,
+  );
+  final leftRemovals = await removal.pending();
+  Future<void> clearLocalAccountData(String userId) => receipts.forDeletion(
+    userId,
+    () => forgetMembershipThen(
+      membershipCache,
+      () => removal.eraseDeleted(
+        userId,
+        () => deleteAccountData(supportRoot, userId),
+      ),
+    ),
   );
   final start =
       startRuntime ??
@@ -138,15 +165,28 @@ Future<(MotionAccountRuntime, AccountConnection)> initializeMotionAccount({
         onDeletedAccount: onDeletedAccount,
         localAccountIds: localAccountIds,
         membershipCache: membershipCache,
+        leftSessions: [
+          for (final left in leftRemovals)
+            if (left.step == RemovalStep.removing) left.accountUserId,
+        ],
       );
   final runtime = await start(
-    onDeletedAccount: (userId) => forgetMembershipThen(
-      membershipCache,
-      () => coordinator.eraseConfirmed(userId),
+    onDeletedAccount: (userId) => receipts.forDeletion(
+      userId,
+      () => forgetMembershipThen(
+        membershipCache,
+        () => removal.eraseDeleted(
+          userId,
+          () => coordinator.eraseConfirmed(userId),
+        ),
+      ),
     ),
     localAccountIds: () async => localAccountIds(supportRoot),
     membershipCache: membershipCache,
   );
+  receipts.signedIn(runtime.account.currentUser?.id);
+  // The files are not waited for.
+  unawaited(removal.finish(leftRemovals, runtime.account));
   return (
     runtime,
     bindMotionAccountRuntime(
@@ -156,6 +196,7 @@ Future<(MotionAccountRuntime, AccountConnection)> initializeMotionAccount({
       ageBlocked: ageBlocked,
       onAgeBlocked: ageGate.markBlocked,
       consentTokenStore: consentTokens,
+      removal: removal,
     ),
   );
 }
@@ -178,10 +219,13 @@ AccountConnection bindMotionAccountRuntime(
   // OST-119 (b): only tests replace the store and the server check.
   @visibleForTesting PurchaseAdapter? purchaseAdapter,
   @visibleForTesting ServerAdapter? purchaseServer,
+  @visibleForTesting NewPurchaseCheck? purchaseCheck,
   // O2-088: closed by default. Only tests pass another value.
-  @visibleForTesting
-  bool progressSyncAvailable = ostinatoProgressSyncAvailable,
+  @visibleForTesting bool progressSyncAvailable = ostinatoProgressSyncAvailable,
+  // O2-060: without it a sign-out asks nothing and keeps the data.
+  AccountRemoval? removal,
 }) {
+  removal?.follow(runtime.userId);
   final ownership = AccountOwnershipEpoch(
     runtime: runtime,
     deletionCoordinator: deletionCoordinator,
@@ -240,6 +284,11 @@ AccountConnection bindMotionAccountRuntime(
     return closed;
   }
 
+  // OST-119 (b): one purchase listener for the whole app, created on first
+  // use (launch or first membership page) and closed with the binding.
+  MembershipPurchaseHub? purchaseHub;
+  final membershipOpened = ValueNotifier<int>(0);
+
   Widget accountPage(BuildContext hostContext) {
     final pageOwnership = ownership.capturePage();
     // OST-044 (D), H-6 (a) and OST-229: shortcut to the store's own
@@ -268,6 +317,14 @@ AccountConnection bindMotionAccountRuntime(
           signUpClosed: parentalConsentEnabled
               ? () => signUpClosed(hostContext)
               : null,
+          removal: removal,
+          askSignOut: () =>
+              askSignOutChoice(hostContext, syncOffered: progressSyncAvailable),
+          onRecentSignInNeeded: () => showRecentSignInNeeded(
+            hostContext,
+            signOut: runtime.account.signOut,
+          ).ignore(),
+          onAgeStated: () => unawaited(purchaseHub?.sendKept(again: true)),
         ),
         initialPasswordRecovery: runtime.isPasswordRecovery,
         clearLocalData: clearLocalData,
@@ -308,9 +365,6 @@ AccountConnection bindMotionAccountRuntime(
   // offer, so the app opens its own page with the Ostinato plans only. A plan
   // chosen while signed out is carried across sign-in by [resume].
   final resume = MembershipResume();
-  // OST-119 (b): one purchase listener for the whole app, created on first
-  // use (launch or first membership page) and closed with the binding.
-  MembershipPurchaseHub? purchaseHub;
   MembershipPurchaseHub hub() => purchaseHub ??= MembershipPurchaseHub(
     account: runtime.account,
     store:
@@ -318,11 +372,40 @@ AccountConnection bindMotionAccountRuntime(
         FlutterPurchaseAdapter(
           appId: runtime.account.app.name,
           currentUserId: () => runtime.account.currentUser?.id,
+          billing: defaultTargetPlatform == TargetPlatform.android
+              ? PlayPendingBilling(
+                  InAppPurchase.instance,
+                  currentUserId: () => runtime.account.currentUser?.id,
+                )
+              : null,
         ),
     server:
         purchaseServer ??
         SupabasePurchaseServerAdapter(runtime.account.supabase),
+    purchaseCheck:
+        purchaseCheck ??
+        SupabaseNewPurchaseCheck(
+          supabase: runtime.account.supabase,
+          appId: runtime.account.app.name,
+        ),
+    onOpened: () => membershipOpened.value++,
+    asksStoreForUnfinished: defaultTargetPlatform == TargetPlatform.android,
   );
+  // O2-059: a purchase that finished while the app was closed, or that waits
+  // for an answer, is looked for at launch, after a sign-in and on every
+  // return to the app.
+  AppLifecycleListener? purchaseReturn;
+  void afterSignIn() => unawaited(purchaseHub?.catchUp(force: true));
+  void startPurchases() {
+    if (disposed || purchaseReturn != null) return;
+    hub().start();
+    purchaseReturn = AppLifecycleListener(
+      onResume: () => unawaited(purchaseHub?.catchUp()),
+    );
+    runtime.userId.addListener(afterSignIn);
+    unawaited(hub().catchUp(force: true));
+  }
+
   Widget membershipPage(BuildContext _) => OstinatoMembershipPage(
     account: runtime.account,
     purchaseHub: hub(),
@@ -358,8 +441,12 @@ AccountConnection bindMotionAccountRuntime(
     disposeBinding: () {
       if (disposed) return;
       disposed = true;
+      runtime.userId.removeListener(afterSignIn);
+      purchaseReturn?.dispose();
       purchaseHub?.dispose();
+      membershipOpened.dispose();
       progressSync?.dispose();
+      removal?.dispose();
       ownership.dispose();
       runtime.dispose();
     },
@@ -369,9 +456,11 @@ AccountConnection bindMotionAccountRuntime(
         : null,
     membershipResume: resume,
     progressSync: progressSync,
+    removalReceipts: removal?.receipts,
     startPurchaseListener: ostinatoPaidFeaturesAvailable
-        ? () => hub().start()
+        ? startPurchases
         : null,
+    membershipOpened: ostinatoPaidFeaturesAvailable ? membershipOpened : null,
     // Signed out, the app's membership page comes first (plans and prices,
     // then sign-in on purchase); signed in, Core's gate runs unchanged.
     // A signed-in account whose last server-verified answer is "active" (and

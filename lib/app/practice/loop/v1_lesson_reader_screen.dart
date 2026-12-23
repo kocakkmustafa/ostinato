@@ -12,6 +12,8 @@ import '../../tuner/tuner_guidance.dart' show kDefaultTunerToleranceCents;
 import '../../tuner/tuner_screen.dart' show openTuner;
 import '../../tuner/tunings.dart';
 import '../../design/ostinato_tokens.dart';
+import '../../retention/weekly_goal.dart';
+import '../../retention/weekly_goal_store.dart';
 import '../../screens/settings_copy.dart';
 import '../../ui_copy.dart';
 import '../../drill/drill_copy.dart';
@@ -274,7 +276,7 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
     return V1CourseState(state.catalog, state.records, {
       ...state.checks,
       _l.id: check,
-    }).readerUnlock(_l);
+    }, startedTests: state.startedTests).readerUnlock(_l);
   }
 
   UiCopy get _doneCopy {
@@ -298,12 +300,21 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
   }
 
   Future<void> _record(V1CheckEvidence evidence) async {
+    final accountId = AccountScope.maybeOf(context)?.currentUserId;
     setState(() {
       _saving = true;
       _saveFailed = false;
     });
     try {
       final saved = await widget.checks.record(_l.id, evidence);
+      // O2-144: "done" is practice. A drill has already counted its set, and
+      // tuning is not practice.
+      if (evidence == V1CheckEvidence.selfReport) {
+        recordLessonPracticeInBackground(
+          WeeklyGoalStore(accountUserId: accountId),
+          PracticeCourse.forLessonCourse(_l.lesson.course),
+        );
+      }
       if (!mounted) return;
       setState(() {
         _check = saved;

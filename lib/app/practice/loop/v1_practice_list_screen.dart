@@ -33,6 +33,7 @@ import 'practice_progress_store.dart';
 import 'v1_course_catalog.dart';
 import '../../drill/drill_copy.dart';
 import '../../test_flow/test_flow_copy.dart';
+import '../../test_flow/test_flow_store.dart';
 import 'v1_course_copy.dart';
 import 'v1_lesson_reader_screen.dart';
 import 'v1_paywall_copy.dart';
@@ -224,6 +225,8 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
     // one while the first is still pending must not become an unhandled
     // error. The first failure surfaces with its own type and stack.
     final _Progress loaded;
+    // Asked first: on the account's one queue it is there before the others.
+    unawaited(_loadStartedTests(id));
     try {
       loaded = await (progress.load(), checks.load()).wait;
     } on ParallelWaitError<Object?, Object?> catch (e) {
@@ -240,8 +243,24 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
     if (files.any((f) => f.fileIsNewer)) _announceNewerSchema();
     // One notice for the two of them, so both are asked (no short cut).
     final setAside = [for (final f in files) f.takeSetAside()];
-    if (setAside.contains(true)) _announceQuarantine();
+    if (setAside.contains(true)) {
+      _announceQuarantine(SettingsCopy.progressQuarantined);
+    }
     return loaded;
+  }
+
+  /// O2-142: a test in the middle stays open. The list does not wait for this
+  /// answer: until it is there, and when the file cannot be read, no test
+  /// counts as begun.
+  Set<String> _startedTests = const {};
+
+  Future<void> _loadStartedTests(String? id) async {
+    final flow = TestFlowStore(accountUserId: id);
+    final started = await flow.startedTests(); // Never fails.
+    if (!mounted || id != _accountId) return;
+    // Only parts of a test: the lesson progress is whole.
+    if (flow.takeSetAside()) _announceQuarantine(TestFlowCopy.partsQuarantined);
+    setState(() => _startedTests = started);
   }
 
   /// OST-270: says progress is not saved in this version (long enough to read).
@@ -258,14 +277,12 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
   }
 
   /// One notice per quarantine event (the damaged file stays on the device).
-  void _announceQuarantine() {
+  void _announceQuarantine(UiCopy copy) {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
-      ScaffoldMessenger.maybeOf(context)?.showSnackBar(
-        SnackBar(
-          content: Text(uiText(context, SettingsCopy.progressQuarantined)),
-        ),
-      );
+      ScaffoldMessenger.maybeOf(
+        context,
+      )?.showSnackBar(SnackBar(content: Text(uiText(context, copy))));
     });
   }
 
@@ -289,6 +306,7 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
     final id = AccountScope.maybeOf(context)?.currentUserId;
     if (_progress == null || id != _accountId) {
       _accountId = id;
+      _startedTests = const {};
       _progress =
           widget.progressFactory?.call(id) ??
           V1PracticeProgressStore(accountUserId: id);
@@ -312,10 +330,17 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
   final Set<String> _expanded = {};
 
   Future<V1CourseState?> _courseState() async {
+    final id = _accountId;
     try {
       final catalog = await _catalog;
       final (records, checks) = await _state!;
-      return V1CourseState(catalog, records, checks);
+      if (id != _accountId) return null; // Never two accounts in one state.
+      return V1CourseState(
+        catalog,
+        records,
+        checks,
+        startedTests: _startedTests,
+      );
     } on Object {
       return null; // The course shows the error and a retry.
     }
@@ -449,6 +474,7 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
                         );
                         setState(() {
                           _catalog = next;
+                          _state = _loadState();
                           _weak = _loadWeak();
                         });
                       },
@@ -476,7 +502,12 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
                       const <String, V1PracticeRecord>{},
                       const <String, V1LessonCheck>{},
                     );
-                final state = V1CourseState(catalog, records, checks);
+                final state = V1CourseState(
+                  catalog,
+                  records,
+                  checks,
+                  startedTests: _startedTests,
+                );
                 final next = state.startNext;
                 final nextUnit = next?.unitId;
                 if (nextUnit != null) _expanded.add(nextUnit);
@@ -974,7 +1005,7 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
             // The hue's chip/ink pair (contrast-checked in both themes).
             color: palette.guitar.chip,
             border: Border.all(color: palette.guitar.ink),
-            borderRadius: BorderRadius.circular(999),
+            borderRadius: BorderRadius.circular(OstinatoRadius.pill),
           ),
           child: Text(
             uiText(context, V1CourseCopy.nextChip),

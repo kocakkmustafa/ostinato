@@ -59,8 +59,20 @@ void main() {
     expect(acc.asked, 0);
   });
 
-  test('the server throws: false', () async {
+  // O2-059: "could not be checked" is an answer of its own.
+  test('the server throws: could not be checked', () async {
     final acc = await _account((_) async => throw StateError('down'));
+    await expectLater(
+      ostinatoHasPaidAccess(acc, salesAvailable: true),
+      throwsA(isA<MembershipNotChecked>()),
+    );
+  });
+
+  test('the server throws after the user changed: false', () async {
+    final acc = await _account((a) async {
+      await a.supabase.auth.setInitialSession(_session(_b));
+      throw StateError('down');
+    });
     expect(await ostinatoHasPaidAccess(acc, salesAvailable: true), isFalse);
   });
 

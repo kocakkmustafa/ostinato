@@ -957,7 +957,12 @@ void main() {
     // (`rootSurfaces`); O2-072'den beri açılıştan yürünüyor (2).
     // OST-224: empty again — `ComingSoonInstrumentScreen` was deleted from
     // `lib/` (guarded by `no_orphan_coming_soon_screen_test.dart`).
-    const Map<String, String> notWalked = <String, String>{};
+    const Map<String, String> notWalked = <String, String>{
+      'MidiKeyboardScreen':
+          'sürüm bayrağı ostinatoMidiKeyboardAvailable kapalı: Ayarlar satırı '
+          'yok (O2-162). Bayrak açıkken varış: '
+          'test/o2_162_midi_keyboard_screen_test.dart',
+    };
     // `notWalked` hem bayat (aday kümesinde olmayan) hem boş gerekçe olamaz,
     // ve `behindCameraGate` ile ÇİFT KAYITLI olamaz (tek ekran, tek sebep).
     expect(
