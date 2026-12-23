@@ -576,6 +576,51 @@ void main() {
       );
     });
 
+    test('a keyboard with a name keeps the key it always had', () {
+      const cable = MidiSource(id: 'a', name: ' Keys ');
+      expect(
+        keyboardOffsetKey(cable, CalibrationRoute.speaker),
+        'cable/speaker/ Keys ',
+      );
+      expect(
+        keyboardOffsetKey(_radio, CalibrationRoute.bluetooth),
+        'bluetooth/bluetooth/Radio keys',
+      );
+    });
+
+    test('keyboards without a name share a delay only as the same model', () {
+      const one = MidiSource(id: 'a', name: 'P-1', model: 'Maker/P-1');
+      const others = [
+        MidiSource(id: 'b', name: 'P-1', model: 'Other/P-1'),
+        MidiSource(id: 'b', name: 'P-1', model: 'P-1'),
+        MidiSource(id: 'b', name: 'P-1'),
+        MidiSource(id: 'b', name: 'Maker/P-1'),
+      ];
+      final keys = {
+        for (final s in [one, ...others])
+          keyboardOffsetKey(s, CalibrationRoute.speaker),
+      };
+      expect(keys, hasLength(5));
+      expect(keys, isNot(contains(null)));
+      for (final other in others) {
+        expect(one.isSameKeyboard(other), isFalse);
+      }
+      const again = MidiSource(id: 'b', name: 'P-1', model: 'Maker/P-1');
+      expect(one.isSameKeyboard(again), isTrue);
+      expect(one, isNot(again));
+      expect(const MidiSource(id: 'a', name: 'P-1', model: 'Maker/P-1'), one);
+      // Only the maker, or nothing at all: two of them may be two models.
+      for (final name in ['Maker', '']) {
+        expect(
+          keyboardOffsetKey(
+            MidiSource(id: 'a', name: name, model: ''),
+            CalibrationRoute.speaker,
+          ),
+          isNull,
+        );
+      }
+    });
+
     test('is kept in the profile; a damaged one is unknown', () {
       final profile = SetupProfile.empty
           .withKeyboardOffset('a', _offset(90000))

@@ -74,13 +74,17 @@ final class KeyboardOffset {
   }
 }
 
-/// The name an offset is kept under. Null when the keyboard gives no name or
-/// the output is unknown: then nothing may be measured or used.
-String? keyboardOffsetKey(MidiSource source, CalibrationRoute? output) =>
-    source.name.isEmpty || output == null
-    ? null
-    : '${source.bluetooth ? 'bluetooth' : 'cable'}/${output.name}/'
-          '${source.name}';
+/// The name an offset is kept under: the keyboard's own name, else its model,
+/// marked so that it is never taken for a name. Null when neither is certain
+/// (two of one maker may be two models) or the output is unknown: then nothing
+/// may be measured or used.
+String? keyboardOffsetKey(MidiSource source, CalibrationRoute? output) {
+  final model = source.model;
+  final known = model ?? source.name;
+  if (known.isEmpty || output == null) return null;
+  final way = source.bluetooth ? 'bluetooth' : 'cable';
+  return '$way${model == null ? '' : '-model'}/${output.name}/$known';
+}
 
 sealed class KeyboardOffsetResult {
   const KeyboardOffsetResult();
