@@ -265,11 +265,15 @@ final class _Phone {
 
   Future<Directory> _root() async => root;
 
-  Future<void> play(String lesson, {int correct = 20, int unheard = 0}) =>
-      V1PracticeProgressStore(
-        accountUserId: _me,
-        directoryProvider: _root,
-      ).recordRun(lesson, runOf(correct, unheard: unheard));
+  Future<void> play(
+    String lesson, {
+    int correct = 20,
+    int unheard = 0,
+    int bpm = 60,
+  }) => V1PracticeProgressStore(
+    accountUserId: _me,
+    directoryProvider: _root,
+  ).recordRun(lesson, runOf(correct, unheard: unheard, bpm: bpm));
 
   Future<void> check(String lesson) => V1LessonCheckStore(
     accountUserId: _me,
@@ -502,7 +506,7 @@ void main() {
       await a.passPart(0);
       await a.sync.sync();
       await b.play(lesson1);
-      await b.play(lesson2);
+      await b.play(lesson2, bpm: 120); // the target: completed
       await b.check(lesson2);
       await b.passPart(1);
       await b.sync.sync();
@@ -519,6 +523,7 @@ void main() {
       final stored = await a.stored();
       expect(stored.keys.toSet(), {lesson1, lesson2, lesson3, testLesson});
       _expectNames(copy, stored);
+      expect(jsonEncode(copy), contains('"completedCriteria":'));
       // A third phone that starts from nothing gets the same.
       final c = await _Phone.create(server);
       await c.signIn(anna);
