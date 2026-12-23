@@ -51,7 +51,7 @@
   "selfCheck": [
     { "en": "I named each root before I moved the shape.", "tr": "Şekli taşımadan önce her kökü adlandırdım." },
     { "en": "The new chord sounded on beat 1.", "tr": "Yeni akor 1. vuruşta çaldı." },
-    { "en": "My strumming matched the reference at the slow tempo.", "tr": "Vuruşum yavaş tempoda referansla aynıydı." }
+    { "en": "My strumming stayed even at the tempo I played.", "tr": "Vuruşum çaldığım tempoda eşit kaldı." }
   ],
   "commonErrors": [
     {

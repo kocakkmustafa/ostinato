@@ -35,14 +35,20 @@ String _fingerprint(String source) {
   return '${source.length}:${first.toRadixString(16)}:${second.toRadixString(16)}';
 }
 
-// Release presentation for the six reviewed historical arms fields only.
+// Release presentation for the reviewed historical fields only.
 // Keep the source fingerprints unchanged: this is not a rewrite of the dataset
 // or permission to reuse an old override after its source changes.
 const _referenceOnlyReason =
     'Recorded teacher references only. The band shows a static elbow and forearm range. Your own elbow angle is not shown; this page does not measure your body or assess your posture.';
 const _referenceOnlyReading =
     'These historical reference notes remain available to read. They do not provide a personal measurement or score.';
+// One plain sentence instead of the two research notes, which name the same
+// test result in two ways (O2-095).
+const _chordAccuracyReason =
+    'Chord recognition named the right chord in only 15.3% of our test on real guitar recordings, so we do not grade your chords.';
 const Map<String, String> _referenceOnlyEnglishCopy = <String, String>{
+  'guitar.notMeasured.0': _chordAccuracyReason,
+  'guitar.foundations.open_chords.lockedReason': _chordAccuracyReason,
   'guitar.foundations.arms.demoOnlyReason': _referenceOnlyReason,
   'guitar.foundations.arms.ifItStaysBlocked': _referenceOnlyReading,
   'voice.foundations.arms.demoOnlyReason': _referenceOnlyReason,
@@ -123,7 +129,7 @@ const Map<String, String> _turkishCopy = <String, String>{
   'guitar.measured.0':
       'Oturarak gövde hizası ölçülür. Bağımsız yedi gitar eğitmeninin duruşları arasında 2,24° içinde uyum vardır; bu uyum, onlardan oluşturulan kayıtlı referansla doğrulanmıştır.',
   'guitar.notMeasured.0':
-      'Çaldığınız ses ölçülmez. Akor motorunun bu kurstaki sekiz akorun (E A D G C Am Em Dm) dışındakileri yanlış bir ad vermeden reddettiği ölçüldü. Ancak gerçek bir gitaristin ritimli eşliğine ait üç bağımsız kaydın 150 penceresinde doğru akoru yalnız %15,3 oranında adlandırdı; dersin puanlama için gereken %90 düzeyinin çok altında. Bu ölçüm sizin çalmanızla değil kayıtlarla yapıldı. Bu duruş derslerinde mikrofon girişi yoktur; odanızdaki ses dinlenmez.',
+      'Akor tanıma, gerçek gitar kayıtlarıyla yaptığımız testte doğru akoru yalnız %15,3 oranında buldu; bu yüzden akorlarına puan vermiyoruz.',
   'guitar.notMeasured.1':
       'Gitarı tutarken kol ve el konumu puanlanmaz. Eğitmenlerin duruşları stile göre 11–18° farklıdır; konum gösterilir ama değerlendirilmez (M-O-46).',
   'guitar.notMeasured.2':
@@ -135,13 +141,13 @@ const Map<String, String> _turkishCopy = <String, String>{
   'guitar.notMeasured.5':
       'Bu sekiz akorun dışındakiler adlandırılmaz. Önceden çalınan bir Si bemol 29 pencerenin 28’inde güvenle Re minör diye raporlanıyordu. Motor artık alıştırma dışındaki akorları da değerlendirir ve sonuç derste öğretilen sekiz akordan değilse reddeder.',
   'guitar.instrumentSpecificGap':
-      'Gitarın sapındaki parmaklarınız ve kalçalarınızın altı değerlendirilmez. Kalçalarınızı kadrajda tutan mesafede bir parmak ucu yalnızca birkaç piksel genişliğindedir; referansımızın dayandığı eğitim görüntüleri de belden yukarı çekilmiştir.',
+      'Gitarın sapındaki parmakların ve kalçalarının altı değerlendirilmez. Kalçalarını kadrajda tutan mesafede bir parmak ucu yalnızca birkaç piksel genişliğindedir; referansımızın dayandığı eğitim görüntüleri de belden yukarı çekilmiştir.',
   'guitar.outOfScopeDerived.0':
       'Hataları yavaş ve bilinçli çalışmak yerine tekrar etmek kapsam dışındadır. Dört bağımsız eğitim kaynağı bunu anar; kamera bunu göremez. İzliyormuş gibi davranmıyoruz.',
   'guitar.foundations.foot_support.lockedReason':
-      'Kalçanızın altı ölçülmez. Duruş referansımız belden yukarı çekilmiş gitar eğitim görüntülerinden oluşturulduğu için dizler ve ayak bilekleri çoğunlukla kadrajda yoktur. Bacak noktaları olmadan ayak taburesiyle bacak bacak üstüne oturmayı ayıramayız.',
+      'Kalçanın altı ölçülmez. Duruş referansımız belden yukarı çekilmiş gitar eğitim görüntülerinden oluşturulduğu için dizler ve ayak bilekleri çoğunlukla kadrajda yoktur. Bacak noktaları olmadan ayak taburesiyle bacak bacak üstüne oturmayı ayıramayız.',
   'guitar.foundations.open_chords.lockedReason':
-      'Akor tanıma sentetik seste sekiz akorun tamamında, yanlış hüküm vermeden çalıştı. Gerçek gitara ait üç bağımsız kayıttaki 34 akor örneğinde ise bu kursun üç sesli akorlarında doğruluk yalnız %15,3 oldu; puanlama için gereken %90’ın çok altında. Hataların çoğu motorun tahmin etmek yerine daha zor ritimli eşlik sinyalini reddetmesinden, kalanı belirli akor çiftlerini karıştırmasından kaynaklanır. Nedenini bilsek de gerçek çalmada başarısız olan bir ölçüme göre puan vermeyiz.',
+      'Akor tanıma, gerçek gitar kayıtlarıyla yaptığımız testte doğru akoru yalnız %15,3 oranında buldu; bu yüzden akorlarına puan vermiyoruz.',
   'guitar.foundations.strum_timing.lockedReason':
       'İki ayrı engel var. Pena vuruşunun ürettiği altı yakın nota başlangıcını tek akor olayına bağlayan adım yok. Bu adım olsa bile ritimden ne kadar sapmanın hata olduğuna ilişkin eğitmen verisi yok. Karşılaştırma dayanağı olmadan sayı üretip bu dersi açmayız.',
   'guitar.foundations.chords_beyond_eight.lockedReason':

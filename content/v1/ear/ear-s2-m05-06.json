@@ -7,8 +7,8 @@
   },
   "explanation": [
     {
-      "en": "The drone holds do. The screen asks for one degree: do, re, mi, fa, sol or la.",
-      "tr": "Dron do'yu tutar. Ekran bir derece ister: do, re, mi, fa, sol ya da la."
+      "en": "The drone holds do. Choose one degree at a time: do, re, mi, fa, sol or la.",
+      "tr": "Dron do'yu tutar. Her seferinde bir derece seç: do, re, mi, fa, sol ya da la."
     },
     {
       "en": "Find the way by stepping up in your head, do-re-mi…, then sing only the requested note.",
@@ -19,8 +19,8 @@
       "tr": "Dayanakları kullan: mi ve sol tonik üçlüsündendir; fa, mi'nin yarım ses, la ise sol'ün bir tam ses üstündedir."
     },
     {
-      "en": "Hold the note about two seconds so the microphone can decide.",
-      "tr": "Notayı yaklaşık iki saniye tut; mikrofon böylece karar verebilir."
+      "en": "Hold the note about two seconds, then compare.",
+      "tr": "Notayı yaklaşık iki saniye tut, sonra karşılaştır."
     }
   ],
   "referenceAudio": {
@@ -31,11 +31,12 @@
     }
   },
   "practice": {
+    "goBack": ["ear-s2-m05-04", "ear-s2-m05-03"],
     "measurement": ["M"],
     "engineSteps": ["A5"],
     "task": {
-      "en": "Over the drone, sing the degree shown on screen and hold it for about two seconds. Eight tasks, degrees 1 to 6 in mixed order. Sing in your own octave. Headphones keep the drone out of the microphone. If you'd rather not sing, choose the on-screen version: you hear one note over the drone and mark its degree.",
-      "tr": "Dronun üstünde ekranda gösterilen dereceyi söyle ve yaklaşık iki saniye tut. Sekiz görev, 1'den 6'ya karışık sırayla. Kendi oktavında söyle. Kulaklık dronu mikrofondan uzak tutar. Söylemek istemezsen ekrandaki sürümü seç: dronun üstünde bir nota duyar, derecesini işaretlersin."
+      "en": "With do held as a drone on an instrument or in an app, choose a degree from 1 to 6, sing it and hold it for about two seconds. Do this eight times in mixed order. Sing in your own octave. If you'd rather not sing, choose the on-screen version: you hear one note over the drone and mark its degree.",
+      "tr": "Do'yu bir çalgıda ya da uygulamada dron olarak tutarken 1'den 6'ya bir derece seç, söyle ve yaklaşık iki saniye tut. Bunu karışık sırayla sekiz kez yap. Kendi oktavında söyle. Söylemek istemezsen ekrandaki sürümü seç: dronun üstünde bir nota duyar, derecesini işaretlersin."
     },
     "alternative": {
       "drill": { "type": "degree_over_drone", "count": 8, "params": { "key": ["C", "G", "F", "D"], "degrees": [1, 2, 3, 4, 5, 6] } },
@@ -55,7 +56,7 @@
       "en": "Each note sounded calm over the drone.",
       "tr": "Her nota dronun üstünde durgun duyuldu."
     },
-    { "en": "My note matched the comparison note.", "tr": "Notam karşılaştırma notasıyla aynıydı." }
+    { "en": "My note was the same when I played it to check.", "tr": "Kontrol için çaldığımda notam aynıydı." }
   ],
   "commonErrors": [
     {

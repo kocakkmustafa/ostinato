@@ -32,7 +32,7 @@ import 'support/practice_host.dart';
 import 'support/slow_disk.dart';
 import 'support/ux_05f_rig.dart';
 
-const _notCompleted = 'Koşu tamamlanmadı: ölçülmedi, geçit kaydı yok.';
+const _notCompleted = 'Tur tamamlanmadı: ölçülmedi, geçiş kaydedilmedi.';
 const _unverified = 'Üyelik şu an doğrulanamadı. Çal\'a dokunup tekrar dene.';
 const _listeningOff = 'Dinleme kapalı';
 const _safetyStart = 'Ağrı, uyuşma ya da karıncalanmada dur.';
@@ -738,7 +738,9 @@ void main() {
             expect(same, hasLength(1), reason: 'tek dugum');
             expect(
               node.label.contains(
-                permission ? 'Mikrofon erişimi kapalı' : 'Mikrofon durdu',
+                permission
+                    ? 'Mikrofon erişimi kapalı'
+                    : 'Mikrofon açılamadı ya da durdu',
               ),
               isTrue,
               reason: node.label,

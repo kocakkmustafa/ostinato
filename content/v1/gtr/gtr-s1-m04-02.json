@@ -34,8 +34,8 @@
     "measurement": ["M"],
     "engineSteps": ["A4"],
     "task": {
-      "en": "Strum Am four times from string 5, in your own time. Then pluck the chord string by string; the app checks each string.",
-      "tr": "Am'yi kendi hızında 5. telden dört kez vur. Sonra akoru tel tel çek; uygulama her teli kontrol eder."
+      "en": "Strum Am four times from string 5, in your own time. Then pluck the chord string by string; listen to each string yourself.",
+      "tr": "Am'yi kendi hızında 5. telden dört kez vur. Sonra akoru tel tel çek; her teli kendin dinle."
     },
     "sequence": "Am | Am | Am | Am",
     "pass": { "levelDefault": true }

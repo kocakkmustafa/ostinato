@@ -17,15 +17,15 @@ abstract final class SettingsCopy {
   /// word ("yet", "soon"), no number. Also for the course list / reader (the
   /// interface owner places it there).
   static const UiCopy expertReviewPending = (
-    'Lesson content is awaiting expert review.',
-    'Ders içeriği uzman incelemesi bekliyor.',
+    'No outside expert has reviewed the lessons.',
+    'Dersleri dışarıdan bir uzman gözden geçirmedi.',
   );
 
   /// Settings → About this build; followed by [DeviceAccuracyCopy.note]. Carries
   /// [expertReviewPending] word for word (test-bound, 14 languages).
   static const UiCopy aboutPosture = (
-    'Lesson content is awaiting expert review. Every posture reference is built from teaching footage filmed waist-up, which is why nothing below your hips is read.',
-    'Ders içeriği uzman incelemesi bekliyor. Tüm duruş referansları belden yukarı çekilmiş eğitim görüntülerine dayanır; bu yüzden kalçanın altı okunmaz.',
+    'No outside expert has reviewed the lessons. Every posture reference is built from teaching footage filmed waist-up, which is why nothing below your hips is read.',
+    'Dersleri dışarıdan bir uzman gözden geçirmedi. Tüm duruş referansları belden yukarı çekilmiş eğitim görüntülerine dayanır; bu yüzden kalçanın altı okunmaz.',
   );
 
   /// OST-131 — Settings → reset lesson progress (card, confirm dialog,
@@ -37,8 +37,8 @@ abstract final class SettingsCopy {
   );
 
   static const UiCopy progressResetBody = (
-    'Removes your lesson progress, self-checks, passed test parts and the camera summaries of the sitting lesson from this device. This cannot be undone. Your account is not affected.',
-    'Ders ilerlemeni, öz-kontrollerini, geçtiğin test bölümlerini ve oturuş dersinin kamera özetlerini bu cihazdan siler. Bu işlem geri alınamaz. Hesabın etkilenmez.',
+    'Removes your lesson progress, self-checks, passed test parts, ear-training weak points and the camera summaries of the sitting lesson from this device. Your streak and weekly goal stay. This cannot be undone. Your account is not affected.',
+    'Ders ilerlemeni, öz-kontrollerini, geçtiğin test bölümlerini, kulak eğitimindeki zayıf noktalarını ve oturuş dersinin kamera özetlerini bu cihazdan siler. Serin ve haftalık hedefin kalır. Bu işlem geri alınamaz. Hesabın etkilenmez.',
   );
 
   static const UiCopy cameraBody = (
@@ -96,7 +96,7 @@ abstract final class SettingsCopy {
 
   static const UiCopy progressCopyBody = (
     'Copies your lesson results, self-checks and test parts as readable text (JSON). Paste it where you want to keep it. The copy has no email address, purchase or sound recording. This version cannot load the copy back into the app.',
-    'Ders sonuçlarını, öz denetimlerini ve test bölümlerini okunabilir metin (JSON) olarak kopyalar. Saklamak istediğin yere yapıştır. Kopyada e-posta adresi, satın alma bilgisi veya ses kaydı yoktur. Bu sürüm kopyayı uygulamaya geri yükleyemez.',
+    'Ders sonuçlarını, öz-kontrollerini ve test bölümlerini okunabilir metin (JSON) olarak kopyalar. Saklamak istediğin yere yapıştır. Kopyada e-posta adresi, satın alma bilgisi veya ses kaydı yoktur. Bu sürüm kopyayı uygulamaya geri yükleyemez.',
   );
 
   static const UiCopy progressCopyButton = (

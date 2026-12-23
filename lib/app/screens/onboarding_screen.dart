@@ -35,7 +35,7 @@ import 'v1_home_copy.dart';
 ///   yaş kapısı inşa etmek, kararı sessizce vermek olurdu.
 ///
 /// • **İzin BURADA İSTENMEZ, burada AÇIKLANIR.** Gerekçe: kamerayı gerçekten
-///   isteyen tek yer Kurulum Kontrolü'dür (`requestAndStartCamera`), ve o
+///   isteyen tek yer derstir (`requestAndStartCamera`), ve o
 ///   istek zaten orada. İlk açılışta ikinci bir istek yolu açmak (a) iki
 ///   yolun zamanla ayrışacağı bir çatal yaratır, (b) kullanıcı reddederse onu
 ///   kütüphaneyi HİÇ görmeden bir çıkmaz sokağa oturtur. Bu ekran "neden
@@ -227,7 +227,7 @@ class _WelcomeStep extends StatelessWidget {
       // first measured lesson.
       const SizedBox(height: OstinatoSpace.xlMid),
       kicker(
-        localized(context, 'Sensors and your data', 'Sensörler ve verileriniz'),
+        localized(context, 'Sensors and your data', 'Sensörler ve verilerin'),
       ),
       const SizedBox(height: OstinatoSpace.smPlus),
       Text(
@@ -265,12 +265,12 @@ class _WelcomeStep extends StatelessWidget {
         key: const Key('onboarding-wellness-card'),
         body: localized(
           context,
-          'Ostinato teaches guitar practice. It does not diagnose or treat '
+          'Ostinato teaches music practice. It does not diagnose or treat '
               'conditions and does not provide health advice. Stop if practice '
               'hurts and seek advice from a qualified healthcare professional.',
-          'Ostinato gitar çalışmasını öğretir. Tanı veya tedavi hizmeti ya da '
-              'sağlık tavsiyesi vermez. Çalışırken ağrı olursa durun ve bir '
-              'sağlık uzmanına danışın.',
+          'Ostinato müzik çalışmasını öğretir. Tanı veya tedavi hizmeti ya da '
+              'sağlık tavsiyesi vermez. Çalışırken ağrı olursa dur ve bir '
+              'sağlık uzmanına danış.',
         ),
       ),
       const SizedBox(height: OstinatoSpace.md),

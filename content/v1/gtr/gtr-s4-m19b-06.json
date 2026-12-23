@@ -2,8 +2,8 @@
   "id": "gtr-s4-m19b-06",
   "title": { "en": "Whole-step bends", "tr": "Tam ses bend" },
   "goal": {
-    "en": "Bends a string up one whole step and holds the target within ±25 cents on 8 bends.",
-    "tr": "Teli bir tam ses yukarı çeker ve 8 bend'de hedefi ±25 cent içinde tutar."
+    "en": "Bends a string up one whole step and holds the target pitch on 8 bends.",
+    "tr": "Teli bir tam ses yukarı çeker ve 8 bend'de hedef sesi tutar."
   },
   "explanation": [
     {

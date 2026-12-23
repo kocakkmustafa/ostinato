@@ -486,7 +486,10 @@ void main() {
     // its lesson texts, new less unused: 12012 + 2 = 12014;
     // after its reviews: 28 - 26 lesson texts and two screen texts = 12018.
     // The top tempo named in seven lessons splits one shared text: + 1 = 12019.
-    expect(appMessageIds, hasLength(12019));
+    // O2-095/O2-096: 389 new texts, 318 replaced ones out, 5 more pruned after
+    // the test repair: 12019 + 66 = 12085. With main (O2-155) three voice texts
+    // are left without a user, taken out: 12082.
+    expect(appMessageIds, hasLength(12082));
     final ids = appMessageIds.values.toSet();
     for (final locale in ostinatoSupportedLocales) {
       final tag = canonicalLanguageTag(locale);

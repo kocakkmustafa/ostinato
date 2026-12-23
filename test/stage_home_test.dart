@@ -428,7 +428,7 @@ void main() {
       final rig = _Rig();
       await _boot(t, _stage(rig));
       for (final (key, label) in [
-        ('stage-handle-other', 'Başka çalış'),
+        ('stage-handle-other', 'Başka çalışma'),
         ('stage-handle-path', 'Yolum'),
         ('stage-handle-setup', 'Ayar'),
       ]) {

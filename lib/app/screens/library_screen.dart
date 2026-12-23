@@ -205,7 +205,7 @@ class LibraryScreen extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: OstinatoSpace.xlMid),
-                kicker(localized(context, 'Your instruments', 'Çalgılarınız')),
+                kicker(localized(context, 'Your instruments', 'Çalgıların')),
                 const SizedBox(height: OstinatoSpace.mdMinus),
                 for (final Discipline d in open) ...<Widget>[
                   _InstrumentCard(

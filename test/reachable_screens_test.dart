@@ -384,13 +384,13 @@ void main() {
     note(t, '1b FirstThreeMinutes', 'FirstThreeMinutesScreen', arrival: 'root');
     requireSubstance(t, 'FirstThreeMinutes', 'How do you want to start?');
     await skipFirstMinutes(t);
-    // O2-072: kök sahnedir; kütüphaneye "Başka çalış" → "Kütüphaneyi aç"
+    // O2-072: kök sahnedir; kütüphaneye 'Başka çalışma' → "Kütüphaneyi aç"
     // GERÇEK dokunuşlarıyla varılır.
     await settleStageRoot(t);
     note(t, '2 StageHome', 'StageHomeScreen', arrival: 'root');
     await openLibraryFromStage(t);
     note(t, '2b Stage → Library', 'LibraryScreen');
-    requireSubstance(t, 'Library', 'Measured practice. Tuner. Weekly goal.');
+    requireSubstance(t, 'Library', 'Guitar practice. Tuner. Weekly goal.');
 
     // Ayarlar
     if (await tapIfPossible(t, find.text('⚙'))) {
@@ -480,7 +480,7 @@ void main() {
       requireSubstance(
         t,
         'Instrument',
-        'Measured practice. Tuner. Weekly goal.',
+        'Guitar practice. Tuner. Weekly goal.',
       );
       // ── OST-139: gitar sayfasındaki kartlar ──────────────────────────
       if (await tapIfPossible(
@@ -539,7 +539,7 @@ void main() {
           requireSubstance(
             t,
             'SetupWizard',
-            'Audio stays in memory on this device',
+            'Audio is held only briefly in working memory',
           );
           await goBack(t);
         }

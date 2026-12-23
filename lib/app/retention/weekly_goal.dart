@@ -143,11 +143,12 @@ enum PracticeEntryKind {
   /// [practiceSessionQualifies].
   measuredSession('measured'),
 
-  /// An existing lesson event: a lesson or a test part ticked as done, a
-  /// finished set of on-screen questions, or a finished camera session.
+  /// An existing lesson event the app saw: a finished set of on-screen
+  /// questions, or a finished camera session.
   lessonPractice('lesson'),
 
-  /// "I played outside the app" (self report).
+  /// The learner's own mark: "I played outside the app", or a lesson or a
+  /// test part ticked as done.
   offApp('off_app'),
 
   /// Voice course rest day; never a practice day.
@@ -326,6 +327,7 @@ final class WeeklyGoalStatus {
     required this.freezesLeft,
     required this.metWeeksUntilNextFreeze,
     required this.weeks,
+    this.ownMarkDays = 0,
   });
 
   final LocalDay today;
@@ -335,6 +337,10 @@ final class WeeklyGoalStatus {
   final int goal;
   final int practiceDays;
   final int restDaysCredited;
+
+  /// Of [practiceDays]: days whose only entries are the learner's own mark
+  /// ([PracticeEntryKind.offApp]).
+  final int ownMarkDays;
 
   /// Offsets 0–6 from [weekStart] that have a practice entry.
   final Set<int> practicedWeekdays;
@@ -382,6 +388,8 @@ WeeklyGoalStatus evaluateWeeklyGoal({
   final currentWeek = rules.weekStartOf(today);
   final practice = <int, Set<int>>{};
   final rest = <int, Set<int>>{};
+  // Days of the current week with practice the app itself saw.
+  final seen = <int>{};
   int? firstWeek;
   for (final entry in entries) {
     // Entries dated after today (clock changes) wait for their day.
@@ -390,6 +398,11 @@ WeeklyGoalStatus evaluateWeeklyGoal({
     (entry.isPractice ? practice : rest)
         .putIfAbsent(week, () => <int>{})
         .add(entry.day.epochDay);
+    if (week == currentWeek.epochDay &&
+        entry.isPractice &&
+        entry.kind != PracticeEntryKind.offApp) {
+      seen.add(entry.day.epochDay);
+    }
     if (firstWeek == null || week < firstWeek) firstWeek = week;
   }
 
@@ -463,6 +476,9 @@ WeeklyGoalStatus evaluateWeeklyGoal({
     weekStart: currentWeek,
     goal: current.goal,
     practiceDays: current.practiceDays,
+    ownMarkDays: (practice[currentWeek.epochDay] ?? const <int>{})
+        .difference(seen)
+        .length,
     restDaysCredited: current.restDaysCredited,
     practicedWeekdays: practicedWeekdays,
     streakActive: active,

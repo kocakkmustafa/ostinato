@@ -38,7 +38,7 @@ const _en = <String, String>{
   'setup': 'Setup and device',
 };
 const _tr = <String, String>{
-  'other': 'Başka çalış',
+  'other': 'Başka çalışma',
   'path': 'Yolum',
   'setup': 'Ayar ve cihaz',
 };

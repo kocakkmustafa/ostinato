@@ -37,6 +37,7 @@ import '../../test_flow/test_flow_store.dart';
 import 'v1_course_copy.dart';
 import 'v1_lesson_reader_screen.dart';
 import 'v1_paywall_copy.dart';
+import 'way_back.dart';
 
 /// The full v1 guitar course (levels → modules → lessons; contract §6.4,
 /// §9). Measured lessons open the practice loop; the others open the lesson
@@ -398,13 +399,20 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
     }
     final bool openNext;
     if (lesson.availability == V1LessonAvailability.measured) {
-      openNext = await _openPractice(lesson.lesson, next != null);
+      final state = await _courseState();
+      if (!mounted) return;
+      openNext = await _openPractice(
+        lesson.lesson,
+        next != null,
+        opensModule: state?.passOpensUnit(lesson) ?? false,
+      );
     } else {
       final (_, checks) = await _state!.catchError(
         (Object _) => (<String, V1PracticeRecord>{}, <String, V1LessonCheck>{}),
       );
       final courseState = await _courseState();
       if (!mounted) return;
+      final list = ModalRoute.of(context);
       final exit = await Navigator.of(context).push<V1ReaderExit>(
         MaterialPageRoute(
           builder: (_) => V1LessonReaderScreen(
@@ -414,6 +422,19 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
             hasNextLesson: next != null,
             tuner: widget.tuner,
             courseState: courseState,
+            wayBack: courseState == null
+                ? null
+                : WayBack(
+                    state: courseState,
+                    onOpen: (target) {
+                      // Back to this list first, so the lesson opens as if it
+                      // was picked here (membership gate included).
+                      Navigator.of(
+                        context,
+                      ).popUntil((r) => r == list || r.isFirst);
+                      unawaited(_open(catalog, target));
+                    },
+                  ),
           ),
         ),
       );
@@ -429,7 +450,11 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
   }
 
   /// Returns whether the learner asked for the next lesson.
-  Future<bool> _openPractice(V1Lesson lesson, bool hasNext) async {
+  Future<bool> _openPractice(
+    V1Lesson lesson,
+    bool hasNext, {
+    required bool opensModule,
+  }) async {
     // YENİ-20: no wizard in front of the first measured lesson. Setup stays
     // reachable inside the lesson (PracticeLoopScreen's own setup entry) and
     // from the list's setup line; defaults apply until then.
@@ -442,6 +467,7 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
               lesson: lesson,
               progress: progress,
               hasNextLesson: hasNext,
+              opensModule: opensModule,
               onSessionFinished: widget.onSessionFinished,
               setupStore: _setup,
               listenTryFixRepeat: widget.listenTryFixRepeat,
@@ -631,8 +657,8 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
                       Text(
                         localized(
                           context,
-                          'No measured lessons in this build.',
-                          'Bu sürümde ölçülü ders yok.',
+                          'No lessons in this version.',
+                          'Bu sürümde ders yok.',
                         ),
                       ),
                     for (final level in catalog.levels) ...[
@@ -661,11 +687,12 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
     V1CourseState state,
     V1CourseLevel level,
   ) {
-    var done = 0, total = 0;
+    var done = 0, total = 0, own = 0;
     for (final u in level.units) {
       final (d, t) = state.unitProgress(u);
       done += d;
       total += t;
+      own += state.ownCount(u);
     }
     return Padding(
       key: Key('v1-course-level-${level.level}'),
@@ -690,13 +717,29 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
               ),
             ),
           ),
-          Text(
-            uiText(
-              context,
-              V1CourseCopy.levelProgress,
-              values: {'v0': done, 'v1': total},
+          // Two short lines: beside the title there is no room for one.
+          Flexible(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                Text(
+                  uiText(
+                    context,
+                    V1CourseCopy.levelProgress,
+                    values: {'v0': done, 'v1': total},
+                  ),
+                  textAlign: TextAlign.end,
+                  style: monoText(size: OstinatoType.caption),
+                ),
+                if (own > 0)
+                  Text(
+                    uiText(context, V1CourseCopy.ownCount, values: {'v0': own}),
+                    key: Key('v1-course-level-own-${level.level}'),
+                    textAlign: TextAlign.end,
+                    style: monoText(size: OstinatoType.caption),
+                  ),
+              ],
             ),
-            style: monoText(size: OstinatoType.caption),
           ),
         ],
       ),
@@ -738,6 +781,7 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
     final open = state.units[unit.id] ?? V1UnitOpen.locked;
     final (done, total) = state.unitProgress(unit);
     final values = {'v0': done, 'v1': total};
+    final own = state.ownCount(unit);
     final line = switch (open) {
       V1UnitOpen.locked => uiText(context, V1CourseCopy.unitLocked),
       V1UnitOpen.openNotMeasured => uiText(
@@ -768,9 +812,7 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
               open == V1UnitOpen.locked
                   ? Icons.lock_outline
                   : done == total
-                  ? (state.hasHeldSelfReport(unit)
-                        ? Icons.task_alt
-                        : Icons.check_circle)
+                  ? (own > 0 ? Icons.task_alt : Icons.check_circle)
                   : Icons.menu_book_outlined,
             ),
             title: Text(
@@ -778,7 +820,9 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
               key: Key('v1-course-unit-${unit.id}'),
             ),
             subtitle: Text(
-              line,
+              own == 0
+                  ? line
+                  : '$line · ${uiText(context, V1CourseCopy.ownCount, values: {'v0': own})}',
               key: Key('v1-course-unit-status-${unit.id}'),
               style: monoText(
                 color: open == V1UnitOpen.openNotMeasured
@@ -796,7 +840,13 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
                     OstinatoSpace.sm,
                   ),
                   child: Text(
-                    uiText(context, V1CourseCopy.notMeasuredNote),
+                    uiText(
+                      context,
+                      state.openedByAnswers(unit)
+                          ? V1CourseCopy.answeredNote
+                          : V1CourseCopy.notMeasuredNote,
+                    ),
+                    key: Key('v1-course-unit-note-${unit.id}'),
                     style: hankenText(
                       size: OstinatoType.captionPlus,
                       color: palette.textMuted,
@@ -826,7 +876,12 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
       },
     V1LessonAvailability.drillSoon =>
       lesson.drillReady ? V1CourseCopy.chipDrillReady : V1CourseCopy.chipDrill,
-    V1LessonAvailability.held => V1CourseCopy.chipHeld,
+    V1LessonAvailability.held =>
+      lesson.hasTestFlow
+          ? TestFlowCopy.title
+          : lesson.drillReady
+          ? V1CourseCopy.chipDrillReady
+          : V1CourseCopy.chipHeld,
   };
 
   String _status(
@@ -839,22 +894,22 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
     return switch (status) {
       V1LessonStatus.completed => localized(
         context,
-        'COMPLETED · ♩={v0}',
-        'TAMAMLANDI · ♩={v0}',
+        'MEASURED · COMPLETED · ♩={v0}',
+        'ÖLÇÜLDÜ · TAMAMLANDI · ♩={v0}',
         values: {'v0': record?.completedBpm ?? 0},
       ),
       V1LessonStatus.passed =>
         target == null
             ? localized(
                 context,
-                'PASSED · ♩={v0}',
-                'GEÇİLDİ · ♩={v0}',
+                'MEASURED · PASSED · ♩={v0}',
+                'ÖLÇÜLDÜ · GEÇİLDİ · ♩={v0}',
                 values: {'v0': record?.passedBpm ?? 0},
               )
             : localized(
                 context,
-                'PASSED · ♩={v0} · completes at ♩={v1}',
-                'GEÇİLDİ · ♩={v0} · ♩={v1} ile tamamlanır',
+                'MEASURED · PASSED · ♩={v0} · completes at ♩={v1}',
+                'ÖLÇÜLDÜ · GEÇİLDİ · ♩={v0} · ♩={v1} ile tamamlanır',
                 values: {'v0': record?.passedBpm ?? 0, 'v1': target},
               ),
       V1LessonStatus.played => localized(
@@ -871,7 +926,17 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
         V1CourseCopy.statusSelfReported,
       ),
       V1LessonStatus.drillPassed => uiText(context, DrillCopy.statusPassed),
-      V1LessonStatus.testPassed => uiText(context, TestFlowCopy.statusPassed),
+      V1LessonStatus.testPassed => switch (lesson.requiredParts) {
+        (measured: 0, answered: _) => uiText(
+          context,
+          TestFlowCopy.statusPassedAnswers,
+        ),
+        (:final measured, :final answered) => uiText(
+          context,
+          TestFlowCopy.statusPassedCounts,
+          values: {'v0': measured, 'v1': answered},
+        ),
+      },
       V1LessonStatus.repeatWithMeasurement => uiText(
         context,
         V1CourseCopy.statusRepeat,
@@ -908,12 +973,15 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
         key: Key('v1-practice-${lesson.id}'),
         enabled: open || previewPaid,
         leading: Icon(switch (status) {
+          // Answers only: not the check mark of a measurement.
+          V1LessonStatus.testPassed when lesson.requiredParts.measured == 0 =>
+            Icons.fact_check_outlined,
           V1LessonStatus.completed ||
           V1LessonStatus.tuned ||
           V1LessonStatus.testPassed => Icons.check_circle,
           V1LessonStatus.passed => Icons.check_circle_outline,
+          V1LessonStatus.drillPassed => Icons.fact_check_outlined,
           V1LessonStatus.selfReported ||
-          V1LessonStatus.drillPassed ||
           V1LessonStatus.heldSelfReported => Icons.task_alt,
           V1LessonStatus.locked => Icons.lock_outline,
           V1LessonStatus.held => Icons.pause_circle_outline,
@@ -1044,8 +1112,8 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
           : latency == null
           ? localized(
               context,
-              'Latency not measured on this output: timing stays hidden.',
-              'Bu çıkışta gecikme ölçülmedi: zamanlama gizli kalır.',
+              'Latency not measured on this output: timing is limited until you calibrate.',
+              'Bu çıkışta gecikme ölçülmedi: kalibrasyona kadar zamanlama sınırlı gösterilir.',
             )
           : localized(
               context,

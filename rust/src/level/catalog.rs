@@ -2,7 +2,7 @@
 
 use std::collections::{BTreeMap, HashMap};
 
-use crate::lesson::v1::{Drill, Practice, V1Lesson};
+use crate::lesson::v1::{Drill, Practice, SectionKind, V1Lesson};
 use crate::practice::{is_js_ws, PracticeScore};
 
 /// Dersin bu sürümde nasıl çalıştığı (Dart `V1LessonAvailability`).
@@ -40,6 +40,8 @@ pub struct CourseLesson {
     pub has_test_flow: bool,
     /// Ekran alıştırması bu sürümde üretilebiliyor.
     pub drill_ready: bool,
+    /// Sınavın zorunlu bir bölümü mikrofonla ölçülüyor (alkış).
+    pub measured_part: bool,
 }
 
 impl CourseLesson {
@@ -50,6 +52,12 @@ impl CourseLesson {
             self.availability,
             Availability::Measured | Availability::Tuner
         )
+    }
+
+    /// Bu sürümde sınavıyla ya da ekran alıştırmasıyla geçilebilen bekleyen sınav (O2-096).
+    #[must_use]
+    pub fn passable(&self) -> bool {
+        self.availability == Availability::Held && (self.has_test_flow || self.drill_ready)
     }
 }
 
@@ -249,6 +257,10 @@ fn course_lesson(lesson: &V1Lesson, supports_drill: &impl Fn(&Drill) -> bool) ->
             availability,
             Availability::DrillSoon | Availability::SelfCheck | Availability::Held
         ) && any_drill(practice).is_some_and(supports_drill),
+        measured_part: practice
+            .sections
+            .iter()
+            .any(|s| s.required && s.kind == SectionKind::Clap),
     }
 }
 
