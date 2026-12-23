@@ -14,7 +14,7 @@ import 'package:ostinato/app/account_removal/account_removal.dart';
 import 'package:ostinato/app/account_removal/account_removal_copy.dart';
 import 'package:ostinato/app/account_removal/removal_receipt.dart';
 import 'package:ostinato/app/account_removal/removal_receipt_view.dart';
-import 'package:ostinato/app/app_locale.dart';
+import 'package:ostinato/app/app_locale_preferences.dart';
 import 'package:ostinato/app/app_theme.dart';
 import 'package:ostinato/app/motion_account_bootstrap.dart';
 import 'package:ostinato/app/ostinato_identity_gate.dart';
@@ -61,12 +61,18 @@ RemovalReceipts _receipts(WidgetTester t) {
   return receipts;
 }
 
-/// The host is below the app's locale, as in the app (AppLocaleHost).
-Widget _inLocale(Widget child) => Localizations(
-  locale: const Locale('en'),
-  delegates: appLocalizationsDelegates,
-  child: child,
-);
+final class _English implements AppLocalePreferences {
+  const _English();
+  @override
+  Future<String?> read() async => 'en';
+  @override
+  Future<void> write(String? languageTag) async {}
+}
+
+/// The order of main.dart: nothing of the gate or the receipt is built outside
+/// the locale host, which gives them texts and a reading direction.
+Widget _inLocale(Widget child) =>
+    AppLocaleHost(preferences: const _English(), child: child);
 
 /// Closes the page and lets the deadlines of its server calls end.
 Future<void> _leave(WidgetTester t) async {
@@ -75,30 +81,34 @@ Future<void> _leave(WidgetTester t) async {
 }
 
 /// The host as in the app: above the MaterialApp of the pages.
-Future<void> _pumpHost(WidgetTester t, RemovalReceipts receipts) =>
-    t.pumpWidget(
-      MediaQuery(
-        data: const MediaQueryData(size: Size(800, 600)),
-        child: _inLocale(
-          RemovalReceiptHost(
-            receipts: receipts,
-            child: MaterialApp(
-              theme: OstinatoThemes.light,
-              home: Builder(
-                builder: (context) => Scaffold(
-                  body: TextButton(
-                    onPressed: () => Navigator.of(context).push<void>(
-                      MaterialPageRoute(builder: (_) => const Text('page two')),
-                    ),
-                    child: const Text('page one'),
+Future<void> _pumpHost(WidgetTester t, RemovalReceipts receipts) async {
+  await t.pumpWidget(
+    MediaQuery(
+      data: const MediaQueryData(size: Size(800, 600)),
+      child: _inLocale(
+        RemovalReceiptHost(
+          receipts: receipts,
+          child: MaterialApp(
+            theme: OstinatoThemes.light,
+            home: Builder(
+              builder: (context) => Scaffold(
+                body: TextButton(
+                  onPressed: () => Navigator.of(context).push<void>(
+                    MaterialPageRoute(builder: (_) => const Text('page two')),
                   ),
+                  child: const Text('page one'),
                 ),
               ),
             ),
           ),
         ),
       ),
-    );
+    ),
+  );
+  // The locale is published after its preference was read.
+  await t.pump();
+  await t.pump();
+}
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
