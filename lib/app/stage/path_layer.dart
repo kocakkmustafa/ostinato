@@ -505,8 +505,9 @@ class _PathLayerState extends State<PathLayer> {
     final s = d.summary;
     final palette = OstinatoPalette.of(context);
     final empty = s.history.isEmpty && s.ear.lessonsPlayed == 0;
-    // With no stored run there is nothing to count: no weekly row either.
-    final weekly = empty ? null : d.weekly;
+    // With no stored run and no practice entry there is nothing to count: no
+    // weekly row either. O2-144: question sets and "done" are entries too.
+    final weekly = empty && (d.weekly?.weeks.isEmpty ?? true) ? null : d.weekly;
     final out = <Widget>[];
     if (empty) {
       out.add(
