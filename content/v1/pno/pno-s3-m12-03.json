@@ -41,6 +41,9 @@
       "en": "Play C4 D4 | E4 F4 | G4 E4 | D4 C4 in half notes with right-hand finger 3 only, at ♩=60. Press the pedal after the first note. On every next note: play, lift the pedal, press it again. Lift the pedal at the end of bar 4. The microphone checks the notes and their timing. Then tick the pedal checklist.",
       "tr": "Do4 Re4 | Mi4 Fa4 | Sol4 Mi4 | Re4 Do4'ü ikiliklerle, yalnız sağ el 3. parmakla ♩=60'ta çal. İlk notadan sonra pedala bas. Sonraki her notada: çal, pedalı kaldır, yeniden bas. 4. ölçünün sonunda pedalı kaldır. Mikrofon notaları ve zamanlamalarını kontrol eder. Sonra pedal kontrol listesini işaretle."
     },
+    "hands": {
+      "right": "4/4: C4_:h D4_:h | E4_:h F4_:h | G4_:h E4_:h | D4_:h C4_:h"
+    },
     "sequence": "4/4: C4:h D4:h | E4:h F4:h | G4:h E4:h | D4:h C4:h",
     "tempo": { "open": 60, "target": 60 },
     "pass": { "levelDefault": true }

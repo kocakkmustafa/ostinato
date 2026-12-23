@@ -56,6 +56,10 @@
       "en": "Play C major with both hands an octave apart: right hand from C4, left hand from C3, up one octave and back. Use the empty bar to move both hands to G: right hand from G4, left hand from G3. One note per beat at ♩=60. The line shows the right hand; the left hand plays the same notes an octave lower.",
       "tr": "Do majörü iki elle bir oktav arayla çal: sağ el Do4'ten, sol el Do3'ten, bir oktav çık ve geri in. Boş ölçüde iki eli Sol'e taşı: sağ el Sol4'ten, sol el Sol3'ten. ♩=60'ta vuruş başına bir nota. Dizi sağ eli gösterir; sol el aynı notaları bir oktav aşağıda çalar."
     },
+    "hands": {
+      "right": "C4 D4 E4 F4 | G4 A4 B4 C5 | B4 A4 G4 F4 | E4 D4 C4:h | wr | G4 A4 B4 C5 | D5 E5 F♯5 G5 | F♯5 E5 D5 C5 | B4 A4 G4:h",
+      "left": "C3 D3 E3 F3 | G3 A3 B3 C4 | B3 A3 G3 F3 | E3 D3 C3:h | wr | G3 A3 B3 C4 | D4 E4 F♯4 G4 | F♯4 E4 D4 C4 | B3 A3 G3:h"
+    },
     "sequence": "C4 D4 E4 F4 | G4 A4 B4 C5 | B4 A4 G4 F4 | E4 D4 C4:h | wr | G4 A4 B4 C5 | D5 E5 F♯5 G5 | F♯5 E5 D5 C5 | B4 A4 G4:h",
     "tempo": {
       "open": 60,

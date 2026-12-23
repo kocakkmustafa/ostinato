@@ -41,6 +41,10 @@
       "en": "Clap the eight bars once with the click. Then play them at ♩=80: right hand in C position from C4, left hand in C position from C3. Bars 3 and 4 are the left hand; in bar 6 the left hand plays G3.",
       "tr": "Sekiz ölçüyü klikle bir kez alkışla. Sonra ♩=80'de çal: sağ el Do4'ten, sol el Do3'ten Do konumunda. 3. ve 4. ölçüler sol eldir; 6. ölçüde Sol3'ü sol el çalar."
     },
+    "hands": {
+      "right": "4/4: C4:q E4:q G4:h | F4:e E4:e D4:q E4:q qr | wr | wr | E4:h. D4:q | C4:e D4:e E4:q hr | E4:q G4:q F4:e E4:e D4:q | C4:w",
+      "left": "4/4: wr | wr | C3:q E3:q G3:q qr | F3:e E3:e D3:e E3:e C3:h | wr | hr G3:q qr | wr | wr"
+    },
     "sequence": "4/4: C4:q E4:q G4:h | F4:e E4:e D4:q E4:q qr | C3:q E3:q G3:q qr | F3:e E3:e D3:e E3:e C3:h | E4:h. D4:q | C4:e D4:e E4:q G3:q qr | E4:q G4:q F4:e E4:e D4:q | C4:w",
     "tempo": { "open": 80, "target": 80 },
     "pass": { "levelDefault": true }

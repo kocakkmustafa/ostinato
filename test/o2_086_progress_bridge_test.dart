@@ -9,11 +9,11 @@ import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart'
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ostinato/app/practice/loop/practice_progress_store.dart';
 import 'package:ostinato/app/practice/loop/practice_record_parts.dart';
+import 'package:ostinato/app/sync/progress_bridge.dart';
 import 'package:ostinato/app/test_flow/test_flow_store.dart';
 import 'package:ostinato/src/rust/api.dart';
 import 'package:ostinato/src/rust/frb_generated.dart';
 
-import 'support/progress_bridge.dart';
 import 'support/rust_host_library.dart';
 
 const _phone = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa';

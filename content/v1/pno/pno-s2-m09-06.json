@@ -41,6 +41,10 @@
       "en": "Part 1: answer 8 questions; name the ledger-line note shown on the grand staff. Part 2: read six notes and play each one. Treble-clef notes with the right hand, bass-clef notes with the left. In order: C4 below the treble staff, B3 below the treble staff, D4 above the bass staff, A3 below the treble staff, E4 above the bass staff, C4 above the bass staff. Move the hand to each note as needed. No click; take your time.",
       "tr": "1. bölüm: 8 soruyu cevapla; büyük portede gösterilen ek çizgili notayı adlandır. 2. bölüm: altı notayı oku ve her birini çal. Sol anahtarındaki notaları sağ elle, fa anahtarındakileri sol elle çal. Sırasıyla: sol anahtarı portesinin altında Do4, sol anahtarı portesinin altında Si3, fa anahtarı portesinin üstünde Re4, sol anahtarı portesinin altında La3, fa anahtarı portesinin üstünde Mi4, fa anahtarı portesinin üstünde Do4. Eli gerektikçe her notaya taşı. Klik yok; acele etme."
     },
+    "hands": {
+      "right": "C4 B3 qr A3 hr",
+      "left": "hr D4 qr E4 C4"
+    },
     "sequence": "C4 B3 D4 A3 E4 C4",
     "pass": { "levelDefault": true, "minCorrect": 7 },
     "drill": {

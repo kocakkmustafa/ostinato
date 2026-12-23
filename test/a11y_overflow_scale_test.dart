@@ -8,6 +8,7 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ostinato/app/account_connection.dart';
 import 'package:ostinato/app/content.dart';
 import 'package:ostinato/app/crash_report/stored_crash_report_consent.dart';
 import 'package:ostinato/app/crash_report/crash_report_setting_card.dart';
@@ -25,14 +26,17 @@ import 'package:ostinato/app/screens/library_screen.dart';
 import 'package:ostinato/app/screens/live_screen.dart';
 import 'package:ostinato/app/screens/onboarding_screen.dart';
 import 'package:ostinato/app/screens/progress_export_card.dart';
+import 'package:ostinato/app/screens/progress_sync_card.dart';
 import 'package:ostinato/app/screens/review_screen.dart';
 import 'package:ostinato/app/screens/settings_screen.dart';
 import 'package:ostinato/app/stage/stage_intro_screen.dart';
+import 'package:ostinato/app/sync/progress_sync.dart';
 import 'package:ostinato/main.dart' show OstinatoHome;
 import 'package:ostinato_posture/ostinato_posture.dart';
 
 import 'support/localized_widget_ready.dart';
 import 'support/overflow_rig.dart';
+import 'support/shown_progress_sync.dart';
 import 'support/stage_root.dart';
 
 /// Bilinen taşmalar: 'ekran [dil]/ölçek' -> açıklama. Boş tutulur; bulgu
@@ -203,6 +207,99 @@ void main() {
           expect(clipped, isEmpty, reason: '$id: kırpılan metin: $clipped');
         });
       }
+    }
+  }
+
+  // O2-089: the sync card with everything it can say at once, and the longest
+  // question it asks before a deletion.
+  for (final lang in overflowLanguages) {
+    for (final scale in overflowScales) {
+      final id = 'progress-sync-card [$lang]/${scale}x';
+      testWidgets(id, (t) async {
+        final sync = ShownProgressSync(fullProgressSyncStatus);
+        await pumpOverflowScreen(
+          t,
+          screen: Scaffold(
+            body: SingleChildScrollView(
+              child: ProgressSyncCard(
+                sync: sync,
+                accountPage: (_) => const SizedBox(),
+              ),
+            ),
+          ),
+          repo: ctx.repo,
+          cue: ctx.cue,
+          language: lang,
+          scale: scale,
+        );
+        await t.pumpAndSettle();
+        expect(clippedParagraphs(t), isEmpty, reason: id);
+        for (final phase in ProgressSyncPhase.values) {
+          sync.status = ProgressSyncStatus(phase: phase, on: true);
+          await t.pumpAndSettle();
+          expect(clippedParagraphs(t), isEmpty, reason: '$id $phase');
+        }
+        sync.status = fullProgressSyncStatus;
+        await t.pumpAndSettle();
+        final everywhere = find.byKey(
+          const Key('progress-sync-reset-everywhere'),
+        );
+        await t.ensureVisible(everywhere);
+        await t.pumpAndSettle();
+        await t.tap(everywhere);
+        await t.pumpAndSettle();
+        final confirm = find.byKey(const Key('progress-sync-confirm'));
+        await t.ensureVisible(confirm);
+        await t.tap(confirm);
+        await t.pumpAndSettle();
+        expect(sync.calls.last, 'reset inAccount true', reason: id);
+        expect(t.takeException(), isNull, reason: id);
+        expect(clippedParagraphs(t), isEmpty, reason: id);
+      });
+
+      final resetId = 'progress-reset-dialog [$lang]/${scale}x';
+      testWidgets(resetId, (t) async {
+        final userId = ValueNotifier<String?>('a');
+        addTearDown(userId.dispose);
+        String? reset;
+        await pumpOverflowScreen(
+          t,
+          screen: AccountScope(
+            connection: AccountConnection(
+              userId: userId,
+              pageBuilder: (_) => const SizedBox(),
+              progressSync: ShownProgressSync(fullProgressSyncStatus),
+            ),
+            currentUserId: 'a',
+            child: Scaffold(
+              body: ProgressResetSettingCard(
+                resetProgress: (id) async => reset = id,
+              ),
+            ),
+          ),
+          repo: ctx.repo,
+          cue: ctx.cue,
+          language: lang,
+          scale: scale,
+        );
+        await t.pumpAndSettle();
+        await t.tap(find.byKey(const Key('settings-progress-reset')));
+        await t.pumpAndSettle();
+        expect(t.takeException(), isNull, reason: resetId);
+        expect(clippedParagraphs(t), isEmpty, reason: resetId);
+        // The whole warning can be read, down to its last line.
+        final body = find.byKey(const Key('progress-reset-body'));
+        expect(
+          find.ancestor(of: body, matching: find.byType(Scrollable)),
+          findsWidgets,
+          reason: resetId,
+        );
+        final confirm = find.byKey(const Key('progress-reset-confirm'));
+        await t.ensureVisible(confirm);
+        await t.tap(confirm);
+        await t.pumpAndSettle();
+        expect(reset, 'a', reason: resetId);
+      });
     }
   }
 

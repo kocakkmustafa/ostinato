@@ -41,6 +41,10 @@
       "en": "First say the new chart aloud: G, C, D, G, Em, C, D, G. Then work out the melody in G bar by bar. Play the G version with the click at ♩=70: the root alone on beat 1, then the melody. The screen shows the G version as you play, so you can check your answer.",
       "tr": "Önce yeni şemayı sesli söyle: G, C, D, G, Em, C, D, G. Sonra melodiyi ölçü ölçü Sol'e taşı. Sol hâlini ♩=70'te klikle çal: 1. vuruşta tek başına kök, sonra melodi. Ekran çalarken Sol hâlini gösterir; böylece cevabını kontrol edebilirsin."
     },
+    "hands": {
+      "right": "4/4: qr B4 D5 B4 | qr C5:h G4 | qr A4 D5 C5 | qr B4:h. | qr G4 A4 B4 | qr C5 B4 A4 | qr A4 G4 F#4 | qr G4:h.",
+      "left": "4/4: G3_:w | C3_:w | D3_:w | G3_:w | E3_:w | C3_:w | D3_:w | G3_:w"
+    },
     "sequence": "4/4: G3 B4 D5 B4 | C3 C5:h G4 | D3 A4 D5 C5 | G3 B4:h. | E3 G4 A4 B4 | C3 C5 B4 A4 | D3 A4 G4 F#4 | G3 G4:h.",
     "tempo": { "open": 70, "target": 70 },
     "pass": { "levelDefault": true }

@@ -51,6 +51,9 @@
       "en": "Part 1: answer 8 questions; name the interval shown on the staff. Part 2: in right-hand C position, read and play eight intervals, one note after the other: C4–D4, C4–E4, C4–F4, C4–G4, E4–G4, D4–G4, F4–G4, C4–F4. Name each interval before you play it. No click; take your time.",
       "tr": "1. bölüm: 8 soruyu cevapla; portede gösterilen aralığı adlandır. 2. bölüm: sağ el Do konumunda sekiz aralığı oku ve notaları art arda çal: Do4–Re4, Do4–Mi4, Do4–Fa4, Do4–Sol4, Mi4–Sol4, Re4–Sol4, Fa4–Sol4, Do4–Fa4. Her aralığı çalmadan önce adlandır. Klik yok; acele etme."
     },
+    "hands": {
+      "right": "C4:h D4:h | C4:h E4:h | C4:h F4:h | C4:h G4:h | E4:h G4:h | D4:h G4:h | F4:h G4:h | C4:h F4:h"
+    },
     "sequence": "C4:h D4:h | C4:h E4:h | C4:h F4:h | C4:h G4:h | E4:h G4:h | D4:h G4:h | F4:h G4:h | C4:h F4:h",
     "pass": {
       "levelDefault": true,

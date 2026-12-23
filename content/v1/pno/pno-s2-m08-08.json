@@ -41,6 +41,10 @@
       "en": "Play the four bars with the click at ♩=60. Right hand legato: E4 F4 G4 F4 | E4 D4 C4 D4 | E4 F4 G4 E4 | C4 for two beats, then rest. Left hand staccato on beats 1 and 3: C3 and G3 in bars 1–3, C3 alone in bar 4.",
       "tr": "Dört ölçüyü ♩=60'ta klikle çal. Sağ el legato: Mi4 Fa4 Sol4 Fa4 | Mi4 Re4 Do4 Re4 | Mi4 Fa4 Sol4 Mi4 | iki vuruş Do4, sonra sus. Sol el 1. ve 3. vuruşlarda staccato: 1–3. ölçülerde Do3 ve Sol3, 4. ölçüde yalnız Do3."
     },
+    "hands": {
+      "right": "E4 F4 G4 F4 | E4 D4 C4 D4 | E4 F4 G4 E4 | C4:h hr",
+      "left": "C3_e qr G3_e qr | C3_e qr G3_e qr | C3_e qr G3_e qr | C3_e qr hr"
+    },
     "sequence": "C3/E4 F4 G3/G4 F4 | C3/E4 D4 G3/C4 D4 | C3/E4 F4 G3/G4 E4 | C3/C4:h hr",
     "tempo": { "open": 60, "target": 60 },
     "pass": { "levelDefault": true }

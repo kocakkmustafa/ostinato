@@ -405,6 +405,86 @@ void main() {
     });
   });
 
+  group('results of another phone', () {
+    testWidgets('move an untouched stage on, without the loading state', (
+      t,
+    ) async {
+      final rig = Rig05f();
+      final records = _Records();
+      await show(t, stage(rig, records));
+      final first = shown(t);
+      records.complete(first);
+      progressMerged.value++;
+      await t.pump();
+      expect(shown(t), first, reason: 'it stays until the answer is there');
+      await frames(t);
+      expect(shown(t), isNot(first));
+      await dispose05f(t, rig);
+    });
+
+    testWidgets('never take a lesson away during a start or after it', (
+      t,
+    ) async {
+      final rig = Rig05f();
+      final ask = Completer<PermissionStatus>();
+      final audio = AudioInputController(
+        channel: rig.channel,
+        requestMicrophonePermission: () => ask.future,
+        pcmDeliveryTimeout: const Duration(minutes: 5),
+      );
+      final records = _Records();
+      await show(t, stage(rig, records, audio: audio));
+      final first = shown(t);
+      await t.tap(find.byKey(const Key('practice-start')));
+      await t.pump();
+      // The system's microphone question is open; now the other phone's pass
+      // of this lesson comes in.
+      records.complete(first);
+      progressMerged.value++;
+      await frames(t, 3);
+      expect(shown(t), first);
+      ask.complete(PermissionStatus.granted);
+      await frames(t, 3);
+      await listen05f(t, rig);
+      expect(rig.controller!.running, isTrue, reason: 'the start went on');
+      progressMerged.value++;
+      await frames(t, 3);
+      expect(rig.controller!.running, isTrue);
+      await t.tap(find.byKey(const Key('practice-stop')));
+      await frames(t);
+      if (find.byType(PracticeResultScreen).evaluate().isNotEmpty) {
+        await tap(t, find.byKey(const Key('result-retry')));
+      }
+      progressMerged.value++;
+      await frames(t);
+      expect(shown(t), first, reason: 'played in this visit');
+      await dispose05f(t, rig);
+      await t.runAsync(audio.dispose);
+    });
+
+    testWidgets('never take a lesson away while the membership is asked', (
+      t,
+    ) async {
+      final rig = Rig05f();
+      final slow = Completer<bool>();
+      var member = Future<bool>.value(true);
+      final records = _Records(before(firstPaid.id));
+      await show(t, stage(rig, records, paid: () => member));
+      expect(shown(t), firstPaid.id);
+      member = slow.future;
+      await t.tap(find.byKey(const Key('practice-start')));
+      await t.pump();
+      member = Future<bool>.value(true);
+      records.complete(firstPaid.id);
+      progressMerged.value++;
+      await frames(t, 3);
+      expect(shown(t), firstPaid.id);
+      slow.complete(false);
+      await frames(t, 3);
+      await dispose05f(t, rig);
+    });
+  });
+
   group('a member stays near their place', () {
     for (final id in const ['gtr-s2-m07-11', 'gtr-s2-m08-09']) {
       testWidgets('next lesson not measured: $id', (t) async {

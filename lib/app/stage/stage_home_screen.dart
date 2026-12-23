@@ -356,6 +356,10 @@ class _StageHomeScreenState extends State<StageHomeScreen>
   StageMissKind? _sessionMiss;
   bool _ranThisSession = false;
 
+  /// Play was tapped on the lesson shown now (also while its start still waits
+  /// for the membership or the microphone question, or is paused).
+  bool _startedHere = false;
+
   /// The lesson on the stage now (null: loading, failed or none).
   String? _shownLessonId;
   int _epoch = 0;
@@ -371,6 +375,7 @@ class _StageHomeScreenState extends State<StageHomeScreen>
     super.initState();
     _layers.addListener(_onLayers);
     WidgetsBinding.instance.addObserver(this);
+    progressMerged.addListener(_afterMerge);
     unawaited(_readMuted());
     if (widget.openLibraryOnStart) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -556,7 +561,7 @@ class _StageHomeScreenState extends State<StageHomeScreen>
     if (returned && id == _accountId) unawaited(_refresh());
     if (!_inited || id != _accountId) {
       _inited = true;
-      _inResult = _owed = _memberSeen = _refreshing = false;
+      _inResult = _owed = _memberSeen = _refreshing = _startedHere = false;
       _upNext = null;
       _accountId = id;
       _newerFile = _damagedFile = _damagedWeekly = false;
@@ -818,13 +823,14 @@ class _StageHomeScreenState extends State<StageHomeScreen>
     if (_shownLessonId != load.data?.lesson.id) _epoch++;
     _fresh = load;
     _sessionMiss = null;
-    _ranThisSession = false;
+    _ranThisSession = _startedHere = false;
   });
 
   /// Play was tapped: an answer still on its way must not rebuild the screen
   /// under the start (the microphone question may be open). It is asked again
   /// when the run ends.
   void _holdRefresh() {
+    _startedHere = true;
     if (!_refreshing) return;
     _refreshing = false;
     _refreshTurn++;
@@ -879,6 +885,17 @@ class _StageHomeScreenState extends State<StageHomeScreen>
     }
   }
 
+  /// Syncing brought results of another phone. A lesson that is being played,
+  /// or was started in this visit, stays on the stage; an untouched one gives
+  /// way in place, so a start on its way is never rebuilt.
+  void _afterMerge() {
+    if (_busy || _inResult || _startedHere || _ranThisSession) {
+      unawaited(_afterRun());
+    } else {
+      unawaited(_refresh());
+    }
+  }
+
   void _retry() {
     // A block body: an arrow would hand `setState` the future (it asserts).
     setState(() {
@@ -912,6 +929,7 @@ class _StageHomeScreenState extends State<StageHomeScreen>
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
+    progressMerged.removeListener(_afterMerge);
     _layers.removeListener(_onLayers);
     for (final deadline in _deadlines) {
       deadline.cancel();

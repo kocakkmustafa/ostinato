@@ -1,4 +1,4 @@
-//! `pitch/guitar_pitch_observer.dart`'ın BİREBİR portu (OST-066 R4, O2-137).
+//! `pitch/guitar_pitch_observer.dart`'ın portu (OST-066 R4, O2-137); yalnız sonlu olmayan sınırlar farklıdır (hata).
 //!
 //! Gözlem için ek ret bekçisi: kırpılma, tek armonik aile dışındaki enerji ve zayıf temel
 //! (kalın tellerde tek armonik kuralı). Akor sınıflandırıcısı DEĞİLDİR.

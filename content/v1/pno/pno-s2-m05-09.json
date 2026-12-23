@@ -51,6 +51,9 @@
       "en": "With the click at ♩=70, play the melody in C position, then in G position, then in D position, with the right hand. Use the same fingers each time.",
       "tr": "Klikle ♩=70'te melodiyi sağ elle önce Do konumunda, sonra Sol konumunda, sonra Re konumunda çal. Her seferinde aynı parmakları kullan."
     },
+    "hands": {
+      "right": "4/4: C4 E4 D4 C4 | D4 F4 E4:h | E4 G4 F4 D4 | C4:h hr | G4 B4 A4 G4 | A4 C5 B4:h | B4 D5 C5 A4 | G4:h hr | D4 F♯4 E4 D4 | E4 G4 F♯4:h | F♯4 A4 G4 E4 | D4:w"
+    },
     "sequence": "4/4: C4 E4 D4 C4 | D4 F4 E4:h | E4 G4 F4 D4 | C4:h hr | G4 B4 A4 G4 | A4 C5 B4:h | B4 D5 C5 A4 | G4:h hr | D4 F♯4 E4 D4 | E4 G4 F♯4:h | F♯4 A4 G4 E4 | D4:w",
     "tempo": {
       "open": 70,

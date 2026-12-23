@@ -29,6 +29,50 @@ void main() {
     });
   }
 
+  group('hands (O2-163)', () {
+    V1Lesson read(void Function(Map<String, dynamic> practice) edit) {
+      final m =
+          jsonDecode(
+                File('content/v1/pno/pno-s2-m08-02.json').readAsStringSync(),
+              )
+              as Map<String, dynamic>;
+      edit(m['practice'] as Map<String, dynamic>);
+      return V1Lesson.fromJson(m);
+    }
+
+    test('one line per hand', () {
+      final hands = read((_) {}).practice.hands!;
+      expect(hands.right, startsWith('qr E4 F4 G4 |'));
+      expect(hands.left, 'C3_w~w:w | wr | G3:w | C3:w');
+    });
+    test('one hand is enough, none is allowed', () {
+      final one = read((p) => p['hands'] = {'left': 'C3'}).practice.hands!;
+      expect((one.right, one.left), (null, 'C3'));
+      expect(read((p) => p.remove('hands')).practice.hands, isNull);
+    });
+    test('rejects an unusable block', () {
+      for (final bad in <Object>[
+        <String, Object?>{},
+        {'both': 'C3'},
+        {'right': null},
+        {'right': ''},
+        {
+          'right': ['C4'],
+        },
+        'C3',
+      ]) {
+        expect(
+          () => read((p) => p['hands'] = bad),
+          throwsFormatException,
+          reason: '$bad',
+        );
+      }
+    });
+    test('rejects hands without a sequence', () {
+      expect(() => read((p) => p.remove('sequence')), throwsFormatException);
+    });
+  });
+
   group('rejects', () {
     late Map<String, dynamic> base;
     setUp(() {

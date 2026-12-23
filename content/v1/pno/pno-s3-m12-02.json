@@ -41,6 +41,9 @@
       "en": "Play C4 with right-hand finger 3 on every beat for 4 bars with the click at ♩=60. In bars 1–2, finger and pedal go down together on the beat and up together on \"and\". In bars 3–4, lift the finger at once and let the pedal hold each note until \"and\". The microphone checks the notes and their timing. Then tick the pedal checklist.",
       "tr": "Do4'ü sağ el 3. parmakla 4 ölçü boyunca her vuruşta, klikle ♩=60'ta çal. 1–2. ölçülerde parmak ve pedal vuruşta birlikte iner, \"ve\"de birlikte kalkar. 3–4. ölçülerde parmağı hemen kaldır; her notayı \"ve\"ye kadar pedal tutsun. Mikrofon notaları ve zamanlamalarını kontrol eder. Sonra pedal kontrol listesini işaretle."
     },
+    "hands": {
+      "right": "4/4: C4:e er C4:e er C4:e er C4:e er | C4:e er C4:e er C4:e er C4:e er | C4_e C4_e C4_e C4_e | C4_e C4_e C4_e C4_e"
+    },
     "sequence": "4/4: C4 C4 C4 C4 | C4 C4 C4 C4 | C4 C4 C4 C4 | C4 C4 C4 C4",
     "tempo": { "open": 60, "target": 60 },
     "pass": { "levelDefault": true }

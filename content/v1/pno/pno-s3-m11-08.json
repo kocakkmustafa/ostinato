@@ -51,6 +51,10 @@
       "en": "Learn each hand alone first, then play the eight bars together with the click at ♩=60. Chords: C | F | C | G | C | F | G7 | C. Right hand: E4 for two beats, G4 E4 | F4 for two beats, C4 F4 | E4 D4 C4 E4 | D4 for four beats | E4 for two beats, G4 E4 | F4 G4 F4 E4 | D4 for two beats, F4 D4 | C4 for four beats. The left hand plays eighths in bars 1–7 and ends on C3 with the right hand's C4.",
       "tr": "Önce her eli ayrı öğren, sonra sekiz ölçüyü klikle ♩=60'ta birlikte çal. Akorlar: C | F | C | G | C | F | G7 | C. Sağ el: iki vuruş Mi4, Sol4 Mi4 | iki vuruş Fa4, Do4 Fa4 | Mi4 Re4 Do4 Mi4 | dört vuruş Re4 | iki vuruş Mi4, Sol4 Mi4 | Fa4 Sol4 Fa4 Mi4 | iki vuruş Re4, Fa4 Re4 | dört vuruş Do4. Sol el 1–7. ölçülerde sekizlik çalar ve sağ elin Do4'üyle birlikte Do3'te biter."
     },
+    "hands": {
+      "right": "4/4: E4:h G4 E4 | F4:h C4 F4 | E4 D4 C4 E4 | D4:w | E4:h G4 E4 | F4 G4 F4 E4 | D4:h F4 D4 | C4:w",
+      "left": "4/4: C3:e G3:e E3:e G3:e C3:e G3:e E3:e G3:e | C3:e A3:e F3:e A3:e C3:e A3:e F3:e A3:e | C3:e G3:e E3:e G3:e C3:e G3:e E3:e G3:e | B2:e G3:e D3:e G3:e B2:e G3:e D3:e G3:e | C3:e G3:e E3:e G3:e C3:e G3:e E3:e G3:e | C3:e A3:e F3:e A3:e C3:e A3:e F3:e A3:e | B2:e G3:e F3:e G3:e B2:e G3:e F3:e G3:e | C3:w"
+    },
     "sequence": "4/4: C3/E4:e G3:e E3:e G3:e C3/G4:e G3:e E3/E4:e G3:e | C3/F4:e A3:e F3:e A3:e C3/C4:e A3:e F3/F4:e A3:e | C3/E4:e G3:e E3/D4:e G3:e C3/C4:e G3:e E3/E4:e G3:e | B2/D4:e G3:e D3:e G3:e B2:e G3:e D3:e G3:e | C3/E4:e G3:e E3:e G3:e C3/G4:e G3:e E3/E4:e G3:e | C3/F4:e A3:e F3/G4:e A3:e C3/F4:e A3:e F3/E4:e A3:e | B2/D4:e G3:e F3:e G3:e B2/F4:e G3:e F3/D4:e G3:e | C3/C4:w",
     "tempo": {
       "open": 60,

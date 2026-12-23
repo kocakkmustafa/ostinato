@@ -41,6 +41,9 @@
       "en": "First answer 4 on-screen questions about bar lines and repeat signs. Then play the line |: E4 D4 C4 | D4 E4 F4 | E4 G4 F4 D4 | C4 :| with the right hand in C position at ♩=60 and take the repeat: 8 bars in all.",
       "tr": "Önce ölçü çizgileri ve tekrar işaretleriyle ilgili ekrandaki 4 soruyu yanıtla. Sonra |: Mi4 Re4 Do4 | Re4 Mi4 Fa4 | Mi4 Sol4 Fa4 Re4 | Do4 :| dizisini sağ el Do konumunda ♩=60'ta çal ve tekrarı uygula: toplam 8 ölçü."
     },
+    "hands": {
+      "right": "4/4: E4:q D4:q C4:h | D4:q E4:q F4:h | E4:q G4:q F4:q D4:q | C4:w | ×2"
+    },
     "sequence": "4/4: E4:q D4:q C4:h | D4:q E4:q F4:h | E4:q G4:q F4:q D4:q | C4:w | ×2",
     "tempo": { "open": 60, "target": 60 },
     "pass": { "levelDefault": true, "minCorrect": 4 },

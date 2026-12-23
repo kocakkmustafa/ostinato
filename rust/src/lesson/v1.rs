@@ -170,6 +170,14 @@ pub struct TestSection {
     pub items: Vec<Text>,
 }
 
+/// Yazılı dizinin iki eli (piyano, O2-163). Satırları `practice::keys` okur; bu okuyucu yalnız
+/// metin olduklarını denetler (Dart `V1Hands`).
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Hands {
+    pub right: Option<String>,
+    pub left: Option<String>,
+}
+
 /// Dersin alıştırması.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Practice {
@@ -183,6 +191,7 @@ pub struct Practice {
     pub alternative: Option<Alternative>,
     pub clap: Option<ClapLines>,
     pub sections: Vec<TestSection>,
+    pub hands: Option<Hands>,
 }
 
 /// Sık yanlış ve çözümü.
@@ -516,6 +525,20 @@ fn section(value: Option<&Json>) -> Read<TestSection> {
     })
 }
 
+fn hands(value: Option<&Json>) -> Read<Hands> {
+    let m = Fields::read(value, &[], &["right", "left"])?;
+    // `null` bir el yok sayılmaz: Dart'taki gibi metin beklenir.
+    let line = |key| m.0.get(key).map(|v| string(Some(v))).transpose();
+    let hands = Hands {
+        right: line("right")?,
+        left: line("left")?,
+    };
+    if hands.right.is_none() && hands.left.is_none() {
+        return fail("A hand must play");
+    }
+    Ok(hands)
+}
+
 fn practice(value: Option<&Json>) -> Read<Practice> {
     let m = Fields::read(
         value,
@@ -527,6 +550,7 @@ fn practice(value: Option<&Json>) -> Read<Practice> {
             "clap",
             "alternative",
             "sections",
+            "hands",
         ],
     )?;
     let measurement = list(m.get("measurement"), string)?;
@@ -572,6 +596,10 @@ fn practice(value: Option<&Json>) -> Read<Practice> {
             return fail("A test needs a required section");
         }
     }
+    let hands = m.optional("hands", hands)?;
+    if hands.is_some() && m.get("sequence").is_none() {
+        return fail("Hands belong to a written sequence");
+    }
     Ok(Practice {
         measurement,
         engine_steps: steps,
@@ -583,6 +611,7 @@ fn practice(value: Option<&Json>) -> Read<Practice> {
         alternative,
         clap,
         sections,
+        hands,
     })
 }
 

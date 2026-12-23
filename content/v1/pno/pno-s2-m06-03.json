@@ -56,6 +56,10 @@
       "en": "Right hand: play 1-2-3-1 twice, then 1-2-3-4-1 once. Use the empty bar to move to the left hand and play the same three drills going down from C4. One note per beat at ♩=60.",
       "tr": "Sağ el: 1-2-3-1'i iki kez, sonra 1-2-3-4-1'i bir kez çal. Boş ölçüde sol ele geç ve aynı üç alıştırmayı Do4'ten aşağı çal. ♩=60'ta vuruş başına bir nota."
     },
+    "hands": {
+      "right": "C4 D4 E4 F4 | E4 D4 C4:h | C4 D4 E4 F4 | E4 D4 C4:h | C4 D4 E4 F4 | G4 F4 E4 D4 | C4:w | wr | wr | wr | wr | wr | wr | wr | wr",
+      "left": "wr | wr | wr | wr | wr | wr | wr | wr | C4 B3 A3 G3 | A3 B3 C4:h | C4 B3 A3 G3 | A3 B3 C4:h | C4 B3 A3 G3 | F3 G3 A3 B3 | C4:w"
+    },
     "sequence": "C4 D4 E4 F4 | E4 D4 C4:h | C4 D4 E4 F4 | E4 D4 C4:h | C4 D4 E4 F4 | G4 F4 E4 D4 | C4:w | wr | C4 B3 A3 G3 | A3 B3 C4:h | C4 B3 A3 G3 | A3 B3 C4:h | C4 B3 A3 G3 | F3 G3 A3 B3 | C4:w",
     "tempo": {
       "open": 60,

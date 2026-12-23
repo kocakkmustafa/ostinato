@@ -508,6 +508,22 @@ class _MeasuredNextLineState extends State<_MeasuredNextLine> {
   String? _accountId;
 
   @override
+  void initState() {
+    super.initState();
+    progressMerged.addListener(_afterMerge);
+  }
+
+  @override
+  void dispose() {
+    progressMerged.removeListener(_afterMerge);
+    super.dispose();
+  }
+
+  void _afterMerge() => setState(() {
+    _next = _load(_accountId);
+  });
+
+  @override
   void didChangeDependencies() {
     super.didChangeDependencies();
     final id = AccountScope.maybeOf(context)?.currentUserId;

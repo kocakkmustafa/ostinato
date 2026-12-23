@@ -10,7 +10,7 @@
 
 use std::f64::consts::PI;
 
-use serde_json::Value;
+use serde_json::{json, Value};
 
 /// `fixtures/<name>` dosyası.
 pub fn load(name: &str) -> Value {
@@ -68,6 +68,38 @@ pub fn build_signal(s: &Value) -> Vec<f64> {
         x[first..first + count].fill(value);
     }
     x
+}
+
+/// Bir ses, birkaç sayıyla: uzunluk, 40 tek örnek; 16 parçanın düzeyi ve işarete, tek örneklik
+/// kaymaya duyarlı ağırlıklı ortalaması (Dart `digest`).
+pub fn digest(x: &[f64]) -> Value {
+    let n = x.len();
+    let at: Vec<f64> = (0..if n > 0 { 40 } else { 0 })
+        .map(|i| x[i * (n - 1) / 39])
+        .collect();
+    let rms: Vec<f64> = (0..16)
+        .map(|p| {
+            let part = &x[p * n / 16..(p + 1) * n / 16];
+            let e = part.iter().fold(0.0, |e, v| e + v * v);
+            if part.is_empty() {
+                0.0
+            } else {
+                (e / part.len() as f64).sqrt()
+            }
+        })
+        .collect();
+    let mix: Vec<f64> = (0..16)
+        .map(|p| {
+            let (from, to) = (p * n / 16, (p + 1) * n / 16);
+            let sum = (from..to).fold(0.0, |s, i| s + x[i] * ((i * 37 % 101) as f64 - 50.0));
+            if to > from {
+                sum / (50 * (to - from)) as f64
+            } else {
+                0.0
+            }
+        })
+        .collect();
+    json!({"n": n, "at": at, "rms": rms, "mix": mix})
 }
 
 /// Etiket alanları TAM eşit; `hz` alanı cent olarak, öteki kesirli alanlar mutlak farkla `cents`

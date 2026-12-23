@@ -52,6 +52,10 @@
       "en": "With the click at ♩=70, play A, E and D minor in the right hand, then the same three in the left hand. Use each half rest to move to the next position.",
       "tr": "Klikle ♩=70'te La, Mi ve Re minörü önce sağ elle, sonra aynı üçünü sol elle çal. Her ikilik susta sonraki konuma geç."
     },
+    "hands": {
+      "right": "4/4: A4 B4 C5 D5 | E5 D5 C5 B4 | A4:h hr | E4 F♯4 G4 A4 | B4 A4 G4 F♯4 | E4:h hr | D4 E4 F4 G4 | A4 G4 F4 E4 | D4:h hr | wr | wr | wr | wr | wr | wr | wr | wr | wr",
+      "left": "4/4: wr | wr | wr | wr | wr | wr | wr | wr | wr | A2 B2 C3 D3 | E3 D3 C3 B2 | A2:h hr | E3 F♯3 G3 A3 | B3 A3 G3 F♯3 | E3:h hr | D3 E3 F3 G3 | A3 G3 F3 E3 | D3:w"
+    },
     "sequence": "4/4: A4 B4 C5 D5 | E5 D5 C5 B4 | A4:h hr | E4 F♯4 G4 A4 | B4 A4 G4 F♯4 | E4:h hr | D4 E4 F4 G4 | A4 G4 F4 E4 | D4:h hr | A2 B2 C3 D3 | E3 D3 C3 B2 | A2:h hr | E3 F♯3 G3 A3 | B3 A3 G3 F♯3 | E3:h hr | D3 E3 F3 G3 | A3 G3 F3 E3 | D3:w",
     "tempo": {
       "open": 70,

@@ -41,6 +41,10 @@
       "en": "Part 1: answer 10 questions; name the note shown on the grand staff. Part 2: the screen shows six notes, some on the upper staff and some on the lower. Read each one and play it: upper staff with the right hand from C4, lower staff with the left hand from C3. No click; take your time.",
       "tr": "1. bölüm: 10 soruyu cevapla; büyük portede gösterilen notayı adlandır. 2. bölüm: ekran bir kısmı üst, bir kısmı alt portede altı nota gösterir. Her birini oku ve çal: üst porteyi sağ elle Do4'ten, alt porteyi sol elle Do3'ten. Klik yok; acele etme."
     },
+    "hands": {
+      "right": "E4 qr C4 qr G4 qr",
+      "left": "qr G3 qr F3 qr C3"
+    },
     "sequence": "E4 G3 C4 F3 G4 C3",
     "pass": { "levelDefault": true, "minCorrect": 8 },
     "drill": {
