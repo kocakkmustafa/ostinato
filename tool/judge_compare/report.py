@@ -39,9 +39,11 @@ def records(text):
             r, _ = json.JSONDecoder().raw_decode(line[at + len(TAG):])
         except ValueError:
             raise Incomplete(f"cut line: {line[at:at + 60]}") from None
-        if r.get("k") == "live":
+        if not isinstance(r, dict) or "k" not in r:
+            raise Incomplete(f"not a record: {line[at:at + 60]}")
+        if r["k"] == "live":
             continue
-        if r.get("k") == "start":
+        if r["k"] == "start":
             out = []
         out.append(r)
     return out
@@ -59,9 +61,14 @@ def check(rs):
     if not rs or rs[0]["k"] != "start" or rs[-1]["k"] != "end":
         raise Incomplete("no whole run (start ... end) in the log")
     start = rs[0]
+    if start["rounds"] < 1:
+        raise Incomplete("no timed rounds")
     cases = [r for r in rs if r["k"] == "case"]
     if not cases or [c["i"] for c in cases] != list(range(start["cases"])):
         raise Incomplete("cases missing")
+    for c in cases:
+        if not c["diff"] and any(c["dart"][k] != c["rust"][k] for k in ("mark", "reason", "attack", "midi")):
+            raise Incomplete(f"case {c['i']}: the answers differ and the record says they do not")
     times = {(r["path"], r["i"]): r["us"] for r in rs if r["k"] == "time"}
     for path in PATHS:
         for c in cases:
@@ -91,10 +98,10 @@ def report(rs):
     if start["build"] == "debug":
         out += ["**Debug build: the Dart code is not compiled ahead. The times say nothing "
                 "about the shipped app; only the answers count.**", ""]
-    out += ["| Path | median ms | p95 ms | max ms |", "|---|---:|---:|---:|"]
+    out += ["| Path | fastest ms | median ms | p95 ms | slowest ms |", "|---|---:|---:|---:|---:|"]
     for path, name in PATHS.items():
         us = [v for c in cases for v in times[path, c["i"]]]
-        out.append(f"| {name} | {ms(median(us))} | {ms(p95(us))} | {ms(max(us))} |")
+        out.append(f"| {name} | {ms(min(us))} | {ms(median(us))} | {ms(p95(us))} | {ms(max(us))} |")
     out += ["", "| Case | samples | Dart median | Rust median | bridge median | answer (Dart) "
                 "| difference |",
             "|---|---:|---:|---:|---:|---|---|"]
@@ -129,8 +136,8 @@ def main(argv):
                 text = f.read()
         try:
             table, equal = report(records(text))
-        except Incomplete as e:
-            print(f"{path}: NOT COMPLETE, {e}", file=sys.stderr)
+        except (Incomplete, KeyError, TypeError) as e:
+            print(f"{path}: NOT COMPLETE, {type(e).__name__} {e}", file=sys.stderr)
             code = 2
             continue
         print(table + "\n")

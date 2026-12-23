@@ -2,7 +2,7 @@
 // `--dart-define=OSTINATO_JUDGE_COMPARE=true` every note is judged by the Dart
 // judge, which decides, and then by the Rust judge, which only answers beside
 // it into the device log. Without the define the live controller never gets
-// this class. No store or release build sets it (test/judge_compare_mode_test).
+// this class. No store or release build sets it (test/judge_compare_test).
 import 'dart:async';
 import 'dart:convert';
 
@@ -12,8 +12,10 @@ import 'practice_judge.dart';
 import 'practice_session_controller.dart';
 import 'rust_note_judge.dart';
 
-/// Compile-time constant, off by default.
-const bool kJudgeCompare = bool.fromEnvironment('OSTINATO_JUDGE_COMPARE');
+/// Compile-time constant, off by default and always off in a release build:
+/// a define left over in a local Xcode or Gradle file cannot switch it on.
+const bool kJudgeCompare =
+    !kReleaseMode && bool.fromEnvironment('OSTINATO_JUDGE_COMPARE');
 
 /// Start of every log line of the measuring mode.
 const String kJudgeCompareTag = 'OSTINATO_JUDGE';
@@ -53,15 +55,16 @@ final class JudgeCompare {
     if (_asking) {
       _skipped++;
     } else {
-      unawaited(_ask(r, decided, dartUs));
+      // Not even the start of the Rust isolate comes before the answer.
+      _asking = true;
+      _asked++;
+      Timer.run(() => unawaited(_ask(r, decided, dartUs)));
     }
     return decided;
   }
 
   /// Never throws: whatever goes wrong beside the decision ends here.
   Future<void> _ask(NoteJudgeRequest r, NoteJudgement decided, int us) async {
-    _asking = true;
-    _asked++;
     try {
       final watch = Stopwatch()..start();
       final rust = await _beside(r);

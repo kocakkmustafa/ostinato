@@ -45,11 +45,7 @@ Future<void> _measure(ValueNotifier<String> state) async {
     await runJudgeBench(
       log: log,
       product: analyzeOffMain,
-      build: kReleaseMode
-          ? 'release'
-          : kProfileMode
-          ? 'profile'
-          : 'debug',
+      build: kProfileMode ? 'profile' : 'debug',
     );
     state.value = 'done';
   } on Object catch (e) {

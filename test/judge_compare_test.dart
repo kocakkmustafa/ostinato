@@ -55,6 +55,14 @@ void main() {
       expect(kJudgeCompare, isFalse);
       expect(liveJudgeAnalyzer(), isNull);
       expect(liveJudgeAnalyzer(compare: true), isNotNull);
+      // A release build ignores the define; tests cannot run as one.
+      expect(
+        File('lib/app/practice/loop/judge_compare.dart').readAsStringSync(),
+        contains(
+          'const bool kJudgeCompare =\n'
+          "    !kReleaseMode && bool.fromEnvironment('$_define');",
+        ),
+      );
     });
 
     test('no workflow, store text, script or native file sets the define', () {
@@ -306,6 +314,9 @@ void main() {
         lines.where((l) => !l.contains('"path":"bridge","i":3')).join('\n'),
         '$log\n$kJudgeCompareTag {"k":"failed","error":"x"}',
         '$log\n$kJudgeCompareTag {"k":"sta',
+        '$log\n$kJudgeCompareTag 7',
+        log.replaceFirst('"rss"', '"other"'),
+        log.replaceFirst('"mark":"correct"', '"mark":"differentNote"'),
       ]) {
         final (code, out) = report(bad);
         expect(code, 2, reason: out);

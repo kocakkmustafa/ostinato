@@ -69,8 +69,10 @@ final class RustAudioAnalyzer implements AudioAnalyzer {
   Future<T> _run<T>(Future<T> Function(AudioAnalyzer analyzer) call) async {
     if (await _ensureLoaded()) {
       try {
-        return await call(_native).timeout(answerLimit);
-      } on TimeoutException {
+        return await call(
+          _native,
+        ).timeout(answerLimit, onTimeout: () => throw const _NoAnswer());
+      } on _NoAnswer {
         _loaded = Future.value(false);
         return _viaFallback(call);
       } on Object {
@@ -128,6 +130,11 @@ final class RustAudioAnalyzer implements AudioAnalyzer {
   Future<LatencyCalibrationResult> estimateLatency(
     CalibrationRecording recording,
   ) => _run((a) => a.estimateLatency(recording));
+}
+
+/// The bridge took the call and did not answer within the limit.
+final class _NoAnswer implements Exception {
+  const _NoAnswer();
 }
 
 /// R1 default `native`: nothing is ported yet, so every call is answered by
