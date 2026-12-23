@@ -1,17 +1,25 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ostinato/app/account_connection.dart';
+import 'package:ostinato/app/content.dart';
+import 'package:ostinato/app/cue_text.dart';
 import 'package:ostinato/app/onboarding_store.dart';
 import 'package:ostinato/app/stage/stage_home_screen.dart';
 import 'package:ostinato/main.dart';
 
-import 'support/slow_disk.dart';
 import 'support/stage_root.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   const first = '11111111-1111-4111-8111-111111111111';
   const second = '22222222-2222-4222-8222-222222222222';
+
+  // Loaded once outside a test: a load begun in one test's zone never ends in
+  // the next one.
+  setUpAll(() async {
+    await ContentRepository.load();
+    await CueTextResolver.load();
+  });
 
   testWidgets('guest can browse; account switch resets the shell', (
     tester,
@@ -80,14 +88,10 @@ void main() {
         ),
       ),
     );
-    // The question may cover the stage before the stage has loaded.
-    // It comes after the stage's own load, so the wait covers both.
-    await waitFor(
-      tester,
-      find.text('AGE_QUESTION'),
-      what: 'the question',
-      rounds: 600,
-    );
+    await tester.runAsync(() async {
+      await Future<void>.delayed(const Duration(milliseconds: 30));
+    });
+    await settleStageRoot(tester);
     await tester.pump(const Duration(milliseconds: 400));
     expect(find.text('AGE_QUESTION'), findsOneWidget);
     tester.state<NavigatorState>(find.byType(Navigator)).pop();
