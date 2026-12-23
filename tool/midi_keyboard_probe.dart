@@ -112,14 +112,14 @@ Future<void> _run() async {
     _check('no fault', false, '$error');
   }
   await _virtual.invokeMethod<void>('unplug');
-  _keyboard.stop();
+  _keyboard.stop(_run);
   _say('DONE passed=$_passed failed=$_failed');
 }
 
 Future<void> _steps() async {
   _keyboard.events.listen(_heard.add);
   await _virtual.invokeMethod<void>('unplug');
-  _keyboard.start();
+  _keyboard.start(_run);
   await _virtual.invokeMethod<void>('plug');
   _check('keyboard found', await _plays());
 

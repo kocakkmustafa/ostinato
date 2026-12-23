@@ -103,14 +103,18 @@ import video_player_avfoundation
       cover.active = active
       result(nil)
     }
-    // O2-161: keyboard by cable. Nothing is opened until Dart listens.
+    // O2-161, O2-162: keyboard by cable or Bluetooth. Nothing is opened until Dart listens, and
+    // CoreBluetooth is not touched until Dart calls the second channel.
     midiInput?.detach()
+    let bluetooth = MidiBluetooth(central: CoreBluetoothCentral(), list: SystemBluetoothList())
+    FlutterMethodChannel(name: MidiBluetooth.channel, binaryMessenger: messenger)
+      .setMethodCallHandler { call, result in bluetooth.handle(call, result: result) }
 #if DEBUG
-    let midi = MidiInput(system: CoreMidiSystem(includeVirtual: true))
+    let midi = MidiInput(system: CoreMidiSystem(includeVirtual: true), keyboards: bluetooth)
     FlutterMethodChannel(name: VirtualKeyboard.channel, binaryMessenger: messenger)
       .setMethodCallHandler { [virtualKeyboard] call, result in virtualKeyboard.handle(call, result: result) }
 #else
-    let midi = MidiInput(system: CoreMidiSystem(includeVirtual: false))
+    let midi = MidiInput(system: CoreMidiSystem(includeVirtual: false), keyboards: bluetooth)
 #endif
     midiInput = midi
     FlutterEventChannel(name: MidiInput.channel, binaryMessenger: messenger).setStreamHandler(midi)

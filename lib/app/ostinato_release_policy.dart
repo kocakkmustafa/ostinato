@@ -89,6 +89,15 @@ const bool ostinatoAgeQuestionAtOpening = false;
 /// stored. Rollback: leave this false (or revert the PR).
 const bool ostinatoMidiKeyboardAvailable = false;
 
+/// O2-162: keyboard input over Bluetooth, on top of
+/// [ostinatoMidiKeyboardAvailable]. While false no Bluetooth keyboard is read,
+/// nothing is searched or asked, and the Android package declares no Bluetooth
+/// permission: `android/app/build.gradle.kts` reads this line and adds
+/// `src/bluetoothMidi/AndroidManifest.xml` only when it is true. Before this
+/// opens: a real Bluetooth keyboard on both systems. Rollback: leave this
+/// false (or revert the PR).
+const bool ostinatoMidiBluetoothAvailable = false;
+
 /// OST-007: while false the settings row for crash reports is hidden and the
 /// consent answers no, so nothing is asked and nothing is sent. The sender
 /// (`crash_report_release.dart`) and the rules of the consent exist (O2-098):
