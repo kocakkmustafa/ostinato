@@ -1409,7 +1409,7 @@
 "1e1e87bc6758698f":"Haftalık seri: {v0}",
 "7fd477f8b5c75d08":"Dondurma hakkı: {v0}",
 "36ed861735a40ebd":"Haftalık seriyi başlatmak için bu haftanın hedefini tamamla.",
-"603cbf903e90db3b":"Çalıştığın her gün bir oturum sayılır. Dondurma hakkı eksik kalan haftayı kendiliğinden korur; hedefi tutan her 5 hafta bir hak ekler. Bu bilgi cihazında kalır.",
+"db7241c05c8231fd":"Çalıştığın her gün bir oturum sayılır. Uygulama çalışını dinliyorsa bir dakikadan itibaren sayılır. Dondurma hakkı eksik kalan haftayı kendiliğinden korur; hedefi tutan her 5 hafta bir hak ekler. Bu bilgi cihazında kalır.",
 "d59a48532061217f":"Uygulama dışında çaldım",
 "e1297a8f26637996":"Bugün için kaydedildi.",
 "d060f07210880533":"Haftalık hedef",

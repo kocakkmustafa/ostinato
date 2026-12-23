@@ -10,6 +10,7 @@ import 'package:ostinato/app/account_connection.dart';
 import 'package:ostinato/app/course/ear_weak_points_store.dart';
 import 'package:ostinato/app/curriculum/v1_lesson.dart';
 import 'package:ostinato/app/drill/drill_screen.dart';
+import 'package:ostinato/app/practice/loop/practice_loop_frame.dart';
 import 'package:ostinato/app/practice/loop/practice_loop_screen.dart';
 import 'package:ostinato/app/practice/loop/practice_outcome.dart';
 import 'package:ostinato/app/practice/loop/practice_progress_store.dart';
@@ -17,6 +18,7 @@ import 'package:ostinato/app/practice/loop/practice_score.dart';
 import 'package:ostinato/app/practice/loop/v1_course_catalog.dart';
 import 'package:ostinato/app/practice/loop/v1_lesson_reader_screen.dart';
 import 'package:ostinato/app/retention/weekly_goal.dart';
+import 'package:ostinato/app/retention/weekly_goal_card.dart';
 import 'package:ostinato/app/retention/weekly_goal_store.dart';
 import 'package:ostinato/app/test_flow/test_flow_screen.dart';
 import 'package:ostinato/app/test_flow/test_flow_store.dart';
@@ -259,6 +261,34 @@ void main() {
     expect(file(EarWeakPointsStore.fileName).existsSync(), isFalse);
   });
 
+  testWidgets('the questions of a clapping lesson count, and an open weekly '
+      'card shows it at once', (t) async {
+    final lesson = _lesson('ear-s1-m04-05');
+    await show(
+      t,
+      Scaffold(
+        body: Column(
+          children: [
+            const WeeklyGoalCard(),
+            PracticeDrillButton(drill: lesson.practice.drill!, lesson: lesson),
+          ],
+        ),
+      ),
+    );
+    final progress = find.byKey(const Key('weekly-goal-progress'));
+    String shown() => t.widget<Text>(progress).data!;
+    await pumpUntilTrue(t, () => progress.evaluate().isNotEmpty, 'the card');
+    expect(shown(), startsWith('0'));
+    final before = writes();
+    await press(t, const Key('practice-drill'));
+    await t.pumpAndSettle();
+    await finishSet(t);
+    await written(t, before);
+    await press(t, const Key('drill-back'));
+    await t.pumpAndSettle();
+    await pumpUntilTrue(t, () => shown().startsWith('1'), 'the card counts');
+  });
+
   testWidgets('"done" in a lesson counts once it is saved, not before', (
     t,
   ) async {
@@ -350,6 +380,8 @@ void main() {
         entries(),
         onlyEntry(PracticeEntryKind.measuredSession, PracticeCourse.ear),
       );
+      await settle(t);
+      expect(writes(), before + 1, reason: 'the 59 seconds came to nothing');
     });
 
     testWidgets('a singing part ticked as done; not when it is left', (
