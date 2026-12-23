@@ -2,8 +2,8 @@
   "id": "voc-s2-m08-04",
   "title": { "en": "Volume without pitch drift", "tr": "Perde kaymadan gürlük" },
   "goal": {
-    "en": "Sings do, mi and sol, each going p→f→p, while every note stays within 40 cents.",
-    "tr": "Do, mi ve sol'ü her birinde p→f→p yaparak söyler; her nota 40 cent içinde kalır."
+    "en": "Sings do, mi and sol, each going p→f→p, while every note stays in tune.",
+    "tr": "Do, mi ve sol'ü her birinde p→f→p yaparak söyler; her nota doğru perdede kalır."
   },
   "explanation": [
     {

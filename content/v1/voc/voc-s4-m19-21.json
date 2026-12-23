@@ -49,8 +49,8 @@
       "A5"
     ],
     "task": {
-      "en": "Warm up first. Part 1: listen to one bar of the accompaniment, then sing your folk song on 'la' at its target tempo. Part 2: listen to one bar, then sing your vocalise on 'ah' at its target tempo. Sing in your own octave. Use headphones so the accompaniment stays out of the microphone.",
-      "tr": "Önce ısın. 1. bölüm: eşlikten bir ölçü dinle, sonra halk ezgini kendi hedef temposunda 'la' ile söyle. 2. bölüm: bir ölçü dinle, sonra vokalizini kendi hedef temposunda 'a' ile söyle. Kendi oktavında söyle. Eşlik mikrofona girmesin diye kulaklık kullan."
+      "en": "Warm up first. Part 1: listen to the sample, then sing your folk song on 'la' at its target tempo. Part 2: listen to the sample, then sing your vocalise on 'ah' at its target tempo. Sing in your own octave.",
+      "tr": "Önce ısın. 1. bölüm: örneği dinle, sonra halk ezgini kendi hedef temposunda 'la' ile söyle. 2. bölüm: örneği dinle, sonra vokalizini kendi hedef temposunda 'a' ile söyle. Kendi oktavında söyle."
     },
     "pass": {
       "levelDefault": false,

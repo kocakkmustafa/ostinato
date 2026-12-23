@@ -84,22 +84,15 @@ const Map<String, String> _sourceFingerprints = <String, String>{
   'guitar.foundations.chords_beyond_eight.unblockedBy': '388:5079ea7b:21eb26f8',
   'voice.measured.0': '416:151e91c3:663c041c',
   'voice.notMeasured.0': '366:12f2b463:2d33db83',
-  'voice.notMeasured.1': '214:4e23874b:6a1ce854',
-  'voice.notMeasured.2': '143:14800a0b:61d94938',
   'voice.notMeasured.3': '182:29618c1d:33766067',
   'voice.notMeasured.4': '285:d119732:56e05365',
   'voice.notMeasured.5': '147:1b0261aa:2a956d52',
-  'voice.instrumentSpecificGap': '147:6caffff5:48bc624d',
   'voice.outOfScopeDerived.0': '205:84ce972:472a1a29',
   'voice.outOfScopeDerived.1': '214:1e0f51c6:66d94918',
-  'voice.foundations.sustained_note.lockedReason': '456:41d7746b:643800c4',
-  'voice.foundations.sustained_note.unblockedBy': '378:399e958d:68d54c3b',
   'voice.foundations.arms.demoOnlyReason': '394:62fa8f4a:74ee8013',
   'voice.foundations.arms.blockedBy': '213:4f2e0bd0:efc1fde',
   'voice.foundations.arms.unblockedBy': '195:19a46a33:4a58e818',
   'voice.foundations.arms.ifItStaysBlocked': '242:63c2d8f2:44e73503',
-  'voice.foundations.vibrato.lockedReason': '178:73c6196b:38bd60ca',
-  'voice.foundations.vibrato.unblockedBy': '387:6bc43b07:856253f',
   'voice.foundations.knees_and_chin.lockedReason': '425:3b5fb1d9:4e8529a4',
   'voice.foundations.knees_and_chin.unblockedBy': '203:32b33297:64c0b801',
   'piano.measured.0': '264:198a7cda:58f7eb35',
@@ -173,26 +166,16 @@ const Map<String, String> _turkishCopy = <String, String>{
       'Şarkı söylemeye hazırlanırken gövde hizası ölçülür. Bağımsız altı şan eğitmeninin duruşları arasında 1,35° içinde uyum vardır; bu uyum kayıtlı referansla doğrulanmıştır. Referans şarkı söylerken duruşu da kapsar, ancak bu sürüm başlangıç anını algılayamaz: o aşama sesin periyodikliğine dayanır ve bu ses derslerinde mikrofon girişi yoktur.',
   'voice.notMeasured.0':
       'Odanın yeterince sessiz veya sesinizin değerlendirmeye yetecek kadar yüksek olup olmadığı canlı ölçülmez. Tahmin etmek yerine reddeden kapı kayıtlarda çalıştırıldı; bu duruş derslerinde mikrofon girişi olmadığından odanızda çalışmaz. Kurulum denetimi de bunu açıklar ve gerçekleşmeyen bir ses yakalama için ilerleme çubuğu göstermez.',
-  'voice.notMeasured.1':
-      'Şarkı söylerken perde doğruluğu ve kararlılığı ölçülmez. Motor çalışır ve ölçülmüştür, ancak gerçek bir şan sesinde değil yalnız gerçek çello sesinde doğrulanmıştır. Şan kaydıyla doğrulanana kadar Uzatılmış nota dersi kilitlidir.',
-  'voice.notMeasured.2':
-      'Vibrato ölçülmüştür ama puanlanmaz. Doğru hız için eğitmen verisi yoktur; sayı uydurmak ölçüm gibi görünen bir tahmin olur.',
   'voice.notMeasured.3':
       'Kol, omuz ve dirsek konumu puanlanmaz. Altı eğitmen arasında bu açılar 43–88° farklıdır; bu stil ve kadraj farkıdır, hata değildir. Konum gösterilir ama değerlendirilmez.',
   'voice.notMeasured.4':
       'Kalçaların altı, baş ve çene değerlendirilmez. Şan eğitim görüntüleri belden yukarı çekildiğinden dizler çoğunlukla kadrajda yoktur; referansta baş noktası da bulunmaz. Bu nedenle eğitmenlerin adlandırdığı kilitli diz ve kalkık çene hatalarını saptayamayız.',
   'voice.notMeasured.5':
       'Nefes desteği, gırtlak konumu ve dil kökü kamera tarafından görülemez. Hata sözlüğümüzde yer alırlar ama bilinçli olarak ürün kapsamı dışındadır.',
-  'voice.instrumentSpecificGap':
-      'Perde ve ses uzatma değerlendirilmez. Motor çalıştırıldı ve ölçüldü, ancak yalnızca gerçek çello sesinde; gerçek bir şan sesinde veya odanızda canlı olarak hiç doğrulanmadı.',
   'voice.outOfScopeDerived.0':
       'Yüksek gırtlak konumu ve boğaz gerginliği bilinçli olarak kapsam dışındadır. İki bağımsız eğitim kaynağı bunları anar; kamera göremez. İzliyormuş gibi davranmıyoruz.',
   'voice.outOfScopeDerived.1':
       'Dil kökü gerginliği bilinçli olarak kapsam dışındadır. İki bağımsız eğitim kaynağı bunu anar; kamera göremez. İzliyormuş gibi davranmıyoruz.',
-  'voice.foundations.sustained_note.lockedReason':
-      'Perde motoru gerçektir ve neyi ölçtüğü gösterilebilir; ancak yalnız gerçek çello kayıtlarında doğrulandı (48 bölüm, ortanca hata 19 sentin altında). Gerçek şan sesinde hiç doğrulanmadı. Vibrato, nefes ve formantlar çellodan farklıdır ve sonucu bozabilir. Şarkınızı, şan üzerinde doğrulanmamış bir ölçüme göre puanlamayız. Aynı hattan geçirilen bilinen perdeli bir gerçek şan kaydı bu ölçüm engelini kaldırır.',
-  'voice.foundations.vibrato.lockedReason':
-      'Vibrato hiçbir zaman puanlanmaz; eksik olan araç değildir. Doğru hız için eğitmen verisi yoktur. Burada sayı uydurmak ölçüm kılığında tahmin olur.',
   'voice.foundations.knees_and_chin.lockedReason':
       'Şan eğitmenlerinin sık adlandırdığı kilitli diz ve kalkık çeneyi göremiyoruz. Belden yukarı eğitim görüntülerinden oluşturulan referansta baş noktası yoktur; dizler de çoğunlukla kadraj dışındadır. Bu nedenle çenenin neye göre kalktığı veya dizin kilitlenip kilitlenmediği bilinmez. Yeni bir eşik değil, bu noktaları içeren yeni görüntüler gerekir.',
   'voice.foundations.arms.demoOnlyReason':
@@ -203,10 +186,6 @@ const Map<String, String> _turkishCopy = <String, String>{
       'Bu eklem zincirinde stil ile hatayı ayıran bir ölçüm gerekir. Örneğin kayıtlar eğitim amacıyla etiketlenirse uyum farklı amaçlar arasında değil, aynı amaç içinde hesaplanabilir.',
   'voice.foundations.arms.ifItStaysBlocked':
       'Bu tarihsel referans notlarını okuyabilirsin. Notlar kişisel ölçüm ya da puan sunmaz.',
-  'voice.foundations.sustained_note.unblockedBy':
-      'Bilinen perdeli bir gerçek şan kaydının çello kayıtlarıyla aynı yöntemle ölçülmesi gerekir. Motor tamamdır ve çellodaki hatası bilinir; eksik olan şan ölçümüdür. Ayrıca bu duruş derslerinde mikrofon girişi yoktur; ölçüm doğrulanmamıştır ve sesinizi dinleme yolu bulunmaz.',
-  'voice.foundations.vibrato.unblockedBy':
-      'Vibrato hızını anlamlı bir aralıkla karşılaştırabilmek için yeterli sayıda bağımsız şan eğitmeninden, birbirine yakın ölçümler gerekir. Motor hızı zaten ölçer; karşılaştırma verisi yoktur. Ayrıca bu duruş derslerinde mikrofon girişi yoktur; ölçüm doğrulanmamıştır ve sesinizi dinleme yolu bulunmaz.',
   'voice.foundations.knees_and_chin.unblockedBy':
       'Dizleri ve başı içeren yeni eğitim görüntüleri toplanmalı; referans bu iki hatanın gerektirdiği noktaları taşımalıdır. Bu kamera ve kadraj sorunudur, eşik sorunu değil.',
   // Piano: timing research is recorded-data only, with no microphone input.
