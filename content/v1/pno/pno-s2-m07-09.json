@@ -51,6 +51,9 @@
       "en": "Right hand. Part 1, measured: play each chord broken, bottom to top, and hold the top note for two beats: I–IV–V–I in C, then in G. Part 2, experimental: play the same eight chords blocked, one per bar. Take your own steady tempo.",
       "tr": "Sağ el. 1. bölüm, ölçülür: her akoru alttan üste kırık çal, üst notayı iki vuruş tut: Do'da I–IV–V–I, sonra Sol'de. 2. bölüm, deneysel: aynı sekiz akoru ölçü başına bir tane blok çal. Kendi düzenli temponu seç."
     },
+    "hands": {
+      "right": "4/4: C4 E4 G4:h | C4 F4 A4:h | B3 D4 G4:h | C4 E4 G4:h | G3 B3 D4:h | G3 C4 E4:h | F#3 A3 D4:h | G3 B3 D4:h"
+    },
     "sequence": "4/4: C4 E4 G4:h | C4 F4 A4:h | B3 D4 G4:h | C4 E4 G4:h | G3 B3 D4:h | G3 C4 E4:h | F#3 A3 D4:h | G3 B3 D4:h",
     "pass": {
       "levelDefault": true

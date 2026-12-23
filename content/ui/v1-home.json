@@ -43,13 +43,13 @@
     },
     {
       "id": "progressBody",
-      "en": "Your lesson results, streak and weekly goal are kept on this device. If you sign in to a Motion account and agree, they sync to your account so you can continue on another device.",
-      "tr": "Ders sonuçların, serin ve haftalık hedefin bu cihazda tutulur. Motion hesabına giriş yapıp onay verirsen hesabına eşitlenir ve başka cihazda devam edebilirsin."
+      "en": "Your lesson results, streak and weekly goal are kept on this device. If you sign in to a Yula Lab account and agree, they sync to your account so you can continue on another device. LifeOS and Braavolabs accounts are separate.",
+      "tr": "Ders sonuçların, serin ve haftalık hedefin bu cihazda tutulur. Yula Lab hesabına giriş yapıp onay verirsen hesabına eşitlenir ve başka cihazda devam edebilirsin. LifeOS ve Braavolabs hesapları ayrıdır."
     },
     {
       "id": "progressBodyLocal",
-      "en": "Your lesson results, streak and weekly goal stay on this device; this release does not sync them to an account. Your account is used for your membership.",
-      "tr": "Ders sonuçların, serin ve haftalık hedefin bu cihazda kalır; bu sürüm bunları hesaba eşitlemez. Hesabın üyeliğin için kullanılır."
+      "en": "Your lesson results, streak and weekly goal stay on this device; this release does not sync them to an account. Your Yula Lab account is used for your membership. LifeOS and Braavolabs accounts are separate.",
+      "tr": "Ders sonuçların, serin ve haftalık hedefin bu cihazda kalır; bu sürüm bunları hesaba eşitlemez. Yula Lab hesabın üyeliğin için kullanılır. LifeOS ve Braavolabs hesapları ayrıdır."
     },
     {
       "id": "homeSubtitle",

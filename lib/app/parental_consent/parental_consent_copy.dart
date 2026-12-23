@@ -26,11 +26,18 @@ abstract final class ParentalConsentCopy {
     'Bu istek için bir karar kaydedildi. Bu cihazda hesap oluşturulamıyor.',
   );
 
+  /// The chosen birth month is not one this request can be about.
+  static const UiCopy checkBirthDate = (
+    'This birth month and year do not fit this request. Please check them.',
+    'Bu doğum ayı ve yılı bu isteğe uymuyor. Lütfen kontrol et.',
+  );
+
   static const List<UiCopy> all = [
     checkApproval,
     dailyLimit,
     unavailable,
     approved,
     denied,
+    checkBirthDate,
   ];
 }

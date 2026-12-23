@@ -41,6 +41,9 @@
       "en": "Right hand in C position. Bars 1–2: play the phrase f and legato. Bars 3–4: play the same phrase p, like an echo. Keep the click at ♩=60 and the same pulse in both phrases.",
       "tr": "Sağ el Do konumunda. 1–2. ölçüler: cümleyi f ve legato çal. 3–4. ölçüler: aynı cümleyi yankı gibi p çal. Klik ♩=60'ta; iki cümlede de vuruş aynı kalsın."
     },
+    "hands": {
+      "right": "4/4: C4:q D4:q E4:q G4:q | E4:q D4:q C4:h | C4:q D4:q E4:q G4:q | E4:q D4:q C4:h"
+    },
     "sequence": "4/4: C4:q D4:q E4:q G4:q | E4:q D4:q C4:h | C4:q D4:q E4:q G4:q | E4:q D4:q C4:h",
     "tempo": { "open": 60, "target": 60 },
     "pass": { "levelDefault": true }

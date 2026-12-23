@@ -51,6 +51,9 @@
       "en": "Right hand, fingers 1-2-5. Play each triad bottom-middle-top-middle, then hold the bottom note for four beats: C6, F6, G6 and back to C6, at ♩=60 with the click.",
       "tr": "Sağ el, 1-2-5. parmaklar. Her üçlüyü alt-orta-üst-orta çal, sonra alt notayı dört vuruş tut: C6, F6, G6 ve yeniden C6, ♩=60'ta klikle."
     },
+    "hands": {
+      "right": "4/4: E4 G4 C5 G4 | E4:w | A3 C4 F4 C4 | A3:w | B3 D4 G4 D4 | B3:w | E4 G4 C5 G4 | E4:w"
+    },
     "sequence": "4/4: E4 G4 C5 G4 | E4:w | A3 C4 F4 C4 | A3:w | B3 D4 G4 D4 | B3:w | E4 G4 C5 G4 | E4:w",
     "tempo": {
       "open": 60,

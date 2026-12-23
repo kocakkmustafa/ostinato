@@ -138,8 +138,8 @@
     },
     {
       "id": "chipHeld",
-      "en": "Self-check · cannot be measured yet",
-      "tr": "Öz-kontrol · henüz ölçülemiyor"
+      "en": "Self-check · cannot be measured",
+      "tr": "Öz-kontrol · ölçülemiyor"
     },
     {
       "id": "statusLocked",
@@ -273,8 +273,8 @@
     },
     {
       "id": "bannerCamera",
-      "en": "The camera check for this lesson is not in this build yet. Use the checklist instead; it is saved as \"practised by myself\".",
-      "tr": "Bu dersin kamera kontrolü bu sürümde henüz yok. Yerine kontrol listesini kullan; ders \"kendim çalıştım\" olarak kaydedilir."
+      "en": "The camera check for this lesson is not in this build. Use the checklist instead; it is saved as \"practised by myself\".",
+      "tr": "Bu dersin kamera kontrolü bu sürümde yok. Yerine kontrol listesini kullan; ders \"kendim çalıştım\" olarak kaydedilir."
     },
     {
       "id": "bannerDrill",

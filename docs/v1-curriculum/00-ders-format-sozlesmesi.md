@@ -31,7 +31,7 @@ Her ders aşağıdaki alanları taşır. "Liste" sütunu, alanın kurs listeleri
 | 3 | `goal` (hedef) | Evet | Evet | Tek cümle, gözlemlenebilir fiil ("çalar", "söyler", "ayırt eder"). "Anlar/bilir" yazılmaz | `objective` |
 | 4 | `explanationOutline` | Evet | Hayır | 3–6 maddelik anlatım taslağı. Her madde bir kavram ya da bir hareket. Toplam ≤400 kelime (TR) | `teachingSteps` |
 | 5 | `referenceAudio` | Evet | Kısa kod | Sentez gereksinimi (§7) | `mediaBrief` (kısmen) |
-| 6 | `measuredPractice` | Evet* | Evet | Beklenen dizi + tempo (açılış/hedef) + geçiş ölçütü (§6). *Yalnız D/Ö/K dersleri ekran içi görev taşır | `practice` + `learningLab.masteryCriteria` |
+| 6 | `measuredPractice` | Evet* | Evet | Beklenen dizi (piyanoda ayrıca iki elin tuşları: kılavuz §3.4) + tempo (açılış/hedef) + geçiş ölçütü (§6). *Yalnız D/Ö/K dersleri ekran içi görev taşır | `practice` + `learningLab.masteryCriteria` |
 | 7 | `measurement` | Evet | Evet | Ölçüm türü kodu (§3) | `measurementMode` |
 | 8 | `engineSteps` | Evet | Evet | Gereken motor adımları (§4), örn. `A2+A3` | yeni |
 | 9 | `fallback` | Evet | Kodla | Motor adımı gecikirse ne olur (§4.2). `M!` → bekletilir; `M` → Ö ile gönderilebilir | yeni |
@@ -44,6 +44,7 @@ Her ders aşağıdaki alanları taşır. "Liste" sütunu, alanın kurs listeleri
 | 16 | `legacy` | Varsa | Evet | Mevcut dersle ilişki: `R:` yeniden kullanıldı, `V:` revize, (emekliler `80-mevcut-ders-eslemesi.md`) | yeni |
 | 17 | `minutes` | Evet | Hayır | Tahmini süre (anlatım + bir pratik seti) | `minutes` |
 | 18 | `practice.goBack`, `practice.sections[].goBack` | Geçiş dersinde ve seviye testinde | Hayır | Bölüm geçilmezse ya da zor gelirse dönülecek 1–2 dersin kimliği. Aynı kurstan olur, dersin kendisi olamaz; uygulama yalnız burada yazan dersi gösterir (O2-096) | yeni |
+| 19 | `practice.withoutCamera` | Kamera derslerinde (`K`) | Hayır | Kamera bu sürümde kapalıyken okunan sayfa: `hide` = gizlenecek anlatım maddelerinin sırası (0’dan), `task` ve gerekirse `goal` = kamerasız metin. Kamera açılınca kullanılmaz (O2-096) | yeni |
 
 **Not:** "Liste" sütununda "Evet" olan alanlar kurs dosyalarında tek satırda yazılır. Satırın sütunları: `id · Başlık (EN / TR) · Hedef · Ölçülen pratik · Ölçüm · Motor · Ref/Güv · Mevcut`.
 

@@ -41,6 +41,9 @@
       "en": "Play C3 D3 E3 F3 | G3 F3 E3 D3 | C3 held four beats with the left hand. Use fingers 5 4 3 2 | 1 2 3 4 | 5. One note per beat with the click; start at ♩=50 and move up to ♩=60.",
       "tr": "Sol elle Do3 Re3 Mi3 Fa3 | Sol3 Fa3 Mi3 Re3 | Do3 dört vuruş çal. 5 4 3 2 | 1 2 3 4 | 5 parmaklarını kullan. Klikle her vuruşa bir nota; ♩=50'de başla, ♩=60'a çık."
     },
+    "hands": {
+      "left": "C3 D3 E3 F3 | G3 F3 E3 D3 | C3:w"
+    },
     "sequence": "C3 D3 E3 F3 | G3 F3 E3 D3 | C3:w",
     "tempo": { "open": 50, "target": 60 },
     "pass": { "levelDefault": true }

@@ -137,6 +137,61 @@ void main() {
     expect(find.text('© 2026 Yula Lab. All rights reserved.'), findsOneWidget);
   });
 
+  test('(h) code compiled into MediaPipe is named with its own text', () async {
+    registerOstinatoLicenses(bundle: _FakeBundle());
+    final entries = await _collect();
+    String textOf(String package) => entries
+        .firstWhere((e) => e.packages.contains('$package (inside MediaPipe)'))
+        .paragraphs
+        .map((p) => p.text)
+        .join('\n');
+    expect(textOf('Eigen'), contains('Mozilla Public License'));
+    expect(textOf('Eigen'), contains('https://gitlab.com/libeigen/eigen'));
+    expect(
+      textOf('OpenCV (4.5.3 on iOS, 4.12.0 on Android)'),
+      contains('Apache License'),
+    );
+    // BSD code inside OpenCV carries its own copyright lines.
+    final openCvBsd = textOf(
+      'Code inside OpenCV under BSD-style notices '
+      '(SoftFloat, fdlibm, feature detectors)',
+    );
+    expect(openCvBsd, contains('University of California'));
+    expect(openCvBsd, contains('Edward Rosten'));
+    expect(textOf('XNNPACK'), contains('Copyright 2019 Google LLC'));
+    expect(
+      textOf('libjpeg-turbo 2.1.0'),
+      contains('the work of the Independent JPEG Group'),
+    );
+    expect(textOf('Protocol Buffers (C++)'), contains('Copyright 2008 Google'));
+  });
+
+  test('(i) the icon font carries its licence text', () async {
+    registerOstinatoLicenses(bundle: _FakeBundle());
+    final entries = await _collect();
+    final icons = entries.firstWhere(
+      (e) => e.packages.contains('Material Icons (font)'),
+    );
+    expect(
+      icons.paragraphs.map((p) => p.text).join('\n'),
+      contains('OFL TEXT FOR assets/fonts/LICENSE-MaterialIcons.txt'),
+    );
+  });
+
+  testWidgets('(j) the licence asset of the icon font is bundled', (
+    WidgetTester tester,
+  ) async {
+    // Asset loading answers on the real event loop, not in the fake one. A bundle of
+    // its own: rootBundle may still hold an unfinished load that test (d) started.
+    final String text = (await tester.runAsync(
+      () => PlatformAssetBundle().loadString(
+        'assets/fonts/LICENSE-MaterialIcons.txt',
+      ),
+    ))!;
+    expect(text, contains('Material Icons'));
+    expect(text, contains('Creative Commons Attribution 4.0 International'));
+  });
+
   test('(e) brand + year stay language independent', () {
     expect(ostinatoLicensesBrandLine, '© 2026 Yula Lab.');
   });

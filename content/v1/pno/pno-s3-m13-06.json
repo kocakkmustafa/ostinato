@@ -41,6 +41,10 @@
       "en": "For each symbol, play the bass note with the left hand and hold it, then the chord with the right hand, root-third-fifth with fingers 1-3-5. C/E: E3, then C4 E4 G4. F/C: C3, then F4 A4 C5. G/B: B2, then G4 B4 D5. Am/G: G2, then A4 C5 E5.",
       "tr": "Her sembolde bas notasını sol elle çal ve tut, sonra akoru sağ elle kök-üçlü-beşli sırasıyla 1-3-5 parmaklarıyla çal. C/E: Mi3, sonra Do4 Mi4 Sol4. F/C: Do3, sonra Fa4 La4 Do5. G/B: Si2, sonra Sol4 Si4 Re5. Am/G: Sol2, sonra La4 Do5 Mi5."
     },
+    "hands": {
+      "right": "4/4: qr C4 E4 G4 | qr F4 A4 C5 | qr G4 B4 D5 | qr A4 C5 E5",
+      "left": "4/4: E3:w | C3:w | B2:w | G2:w"
+    },
     "sequence": "4/4: E3 C4 E4 G4 | C3 F4 A4 C5 | B2 G4 B4 D5 | G2 A4 C5 E5",
     "pass": { "levelDefault": true }
   },

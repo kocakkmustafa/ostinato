@@ -262,8 +262,38 @@ fn r4_tuner_f0_and_spread_rows_are_active_and_carry_a_measured_justification() {
         let rows = load_rows(&with_threshold(id, 0.02)).unwrap();
         assert_eq!(loosened_rows(&rows), vec![id.to_owned()]);
     }
-    // Bu dilimde dokunulmayan tuner satırları beklemede kalır (sonraki dilim).
-    for id in ["tuner.bfit_rel", "tuner.exact_fields"] {
-        assert_eq!(row_json(id)["status"], "pending-R4", "{id}");
+    // O2-137: kalan tuner ve nota satırları da etkin, gerekçeli ve plan kapısında.
+    for (id, gate) in [
+        ("tuner.bfit_rel", 1e-6),
+        ("tuner.exact_fields", 0.0),
+        ("note.verdict", 0.0),
+        ("note.attack_index", 0.0),
+    ] {
+        let r = row_json(id);
+        assert_eq!(r["status"], "active-R4", "{id}: durum");
+        assert!(
+            r["note"].as_str().unwrap().chars().count() >= 40,
+            "{id}: gerekçe yok"
+        );
+        assert_eq!(plan_gate(id), Some(gate), "{id}: kodda gömülü kapı");
+        assert!(r["threshold"].as_f64().unwrap() <= gate, "{id}: eşik");
     }
+}
+
+/// R5 (O2-138): gecikme ve örnek ses satırları etkindir ve ölçülmüş bir gerekçe taşır.
+#[test]
+fn r5_latency_and_sound_rows_are_active_and_carry_a_measured_justification() {
+    for (id, gate) in [
+        ("latency.samples", 1.0),
+        ("latency.median_iqr_ms", 1e-6),
+        ("sound.sample", 1e-9),
+    ] {
+        let r = row_json(id);
+        assert_eq!(r["status"], "active-R5", "{id}: durum");
+        assert_eq!(r["plan_gate"], gate, "{id}: kapı");
+        let note = r["note"].as_str().unwrap();
+        assert!(note.chars().count() >= 40, "{id}: gerekçe");
+    }
+    let rows = load_rows(&with_threshold("sound.sample", 1e-8)).unwrap();
+    assert_eq!(loosened_rows(&rows), vec!["sound.sample".to_owned()]);
 }

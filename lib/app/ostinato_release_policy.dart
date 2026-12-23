@@ -70,10 +70,10 @@ const bool ostinatoGhostScreenOpen = bool.fromEnvironment(
 const MotionTeenPurchasePolicy ostinatoTeenPurchasePolicy =
     MotionTeenPurchasePolicy.storeFamilyControls;
 
-/// K16 progress sync (founder decision 2026-11-01: in v1, local-first). Closed
-/// until the schema, identity and store-label changes are approved. The old
-/// Dart engine was removed (O2-091); the new merge is `rust/src/sync/`. Nothing
-/// in the app calls it while this is false, and no network call is made.
+/// Lesson progress between two phones (O2-088, O2-089): `lib/app/sync/` and the
+/// card in the settings. While this is false there is no card, no file of it
+/// and no network call. Opened by the founder after the live steps; also then
+/// each person turns it on for each account on each phone.
 const bool ostinatoProgressSyncAvailable = false;
 
 /// OST-P0-05 (founder master instruction 2026-11-08, section 7.4): the "first
@@ -117,17 +117,17 @@ const bool ostinatoStageHomeEnabled = bool.fromEnvironment(
 /// revert the PR); a device that already holds the permanent block keeps it.
 const bool ostinatoParentalConsentEnabled = false;
 
-/// OST-007: opens only together with a real crash-report sender, an endpoint
-/// and the founder's word. While false the settings row for crash reports is
-/// hidden and the consent answers no, so nothing is asked and nothing is sent.
+/// OST-007: while false the settings row for crash reports is hidden and the
+/// consent answers no, so nothing is asked and nothing is sent. The sender
+/// (`crash_report_release.dart`) and the rules of the consent exist (O2-098):
+/// off at first, one signed-in adult, taken back at sign-out and account
+/// change, deleted with the account.
 /// Before this opens:
-/// - a real sender and endpoint exist;
 /// - the founder has given his word;
-/// - both store privacy panels declare crash data;
-/// - the settings copy is read again against what the receiving side keeps;
-/// - it is decided whether the stored choice is cleared on sign-out and
-///   account change (today it is a device setting, deleted on account
-///   deletion only).
+/// - the receiving side is switched on (Core O2-097);
+/// - both store privacy panels declare crash data and its passing on to an
+///   error reporting service;
+/// - the settings copy is read again against what the receiving side keeps.
 /// Rollback: leave this false (or revert the PR); the stored choice is only a
 /// yes/no on the device.
 const bool ostinatoCrashReportSenderConfigured = false;

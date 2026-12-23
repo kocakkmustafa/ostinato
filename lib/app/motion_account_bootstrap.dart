@@ -13,6 +13,7 @@ import 'package:supabase_flutter/supabase_flutter.dart'
     show AuthException, AuthState, FunctionException, LocalStorage;
 
 import 'account_connection.dart';
+import 'account_deleted_notice.dart';
 import 'account_data_directory.dart';
 import 'account_ownership_epoch.dart';
 import 'account_root_files.dart';
@@ -26,6 +27,7 @@ import 'membership_resume.dart';
 import 'ostinato_membership_page.dart';
 import 'ostinato_paid_access.dart';
 import 'ostinato_release_policy.dart';
+import 'parental_consent/age_rules.dart';
 import 'parental_consent/consent_token_store.dart';
 import 'recommended_update.dart';
 import 'parental_consent/parental_consent_controller.dart';
@@ -34,6 +36,7 @@ import 'ownership_guarded_account_client.dart';
 import 'sensitive_screen/sensitive_screen_guard.dart';
 import 'session/ostinato_session_storage.dart';
 import 'session/session_install_guard.dart' show SessionInstallMarker;
+import 'sync/progress_sync.dart';
 
 const _url = String.fromEnvironment('MOTION_SUPABASE_URL');
 const _publishableKey = String.fromEnvironment(
@@ -176,6 +179,9 @@ AccountConnection bindMotionAccountRuntime(
   // OST-119 (b): only tests replace the store and the server check.
   @visibleForTesting PurchaseAdapter? purchaseAdapter,
   @visibleForTesting ServerAdapter? purchaseServer,
+  // O2-088: closed by default. Only tests pass another value.
+  @visibleForTesting
+  bool progressSyncAvailable = ostinatoProgressSyncAvailable,
 }) {
   final ownership = AccountOwnershipEpoch(
     runtime: runtime,
@@ -192,16 +198,24 @@ AccountConnection bindMotionAccountRuntime(
     onAgeBlocked?.call().ignore();
   }
 
+  final consentTokens = consentTokenStore ?? const ConsentTokenStore();
+  // O2-044: a refusal replaces an account page that is still open below.
+  final refused = ValueNotifier(ageBlocked);
+  // Counts also when the wait token cannot be written.
+  var underThirteenAnswered = false;
+
   Future<void> openParentalConsent(BuildContext context) async {
     if (!context.mounted) return;
     final controller = ParentalConsentController(
       gateway: MotionAccountConsentGateway(runtime.account),
-      tokenStore: consentTokenStore ?? const ConsentTokenStore(),
+      tokenStore: consentTokens,
       markBlocked: () async {
-        underAgeBlocked = true;
+        refused.value = underAgeBlocked = true;
         await onAgeBlocked?.call();
       },
       locale: Localizations.localeOf(context).languageCode,
+      blocked: underAgeBlocked,
+      onAccountCreated: () => underThirteenAnswered = false,
     );
     await Navigator.of(context).push<void>(
       MaterialPageRoute<void>(
@@ -210,6 +224,24 @@ AccountConnection bindMotionAccountRuntime(
     );
     controller.dispose();
   }
+
+  // O2-044: under 13 was the answer on this device, so only the parent path
+  // makes an account, also offline and after a restart. Unreadable: closed.
+  Future<bool> signUpClosed(BuildContext context) async {
+    var closed = true;
+    try {
+      closed =
+          underAgeBlocked ||
+          underThirteenAnswered ||
+          await consentTokens.started();
+    } on Object {
+      // Stays closed.
+    }
+    if (closed && context.mounted) unawaited(openParentalConsent(context));
+    return closed;
+  }
+
+  final accountDeleted = ValueNotifier<AccountDeleted?>(null);
 
   Widget accountPage(BuildContext hostContext) {
     final pageOwnership = ownership.capturePage();
@@ -223,7 +255,7 @@ AccountConnection bindMotionAccountRuntime(
     }
 
     // OST-203: hesap ekranı görünürken son uygulamalar görüntüsü maskelenir.
-    return SensitiveScreenGuard(
+    Widget page() => SensitiveScreenGuard(
       child: MotionAccountPage(
         // Core consults widget.account again after its dialog awaits. An epoch
         // change must dispose that State before a rebuild supplies a new client;
@@ -236,17 +268,30 @@ AccountConnection bindMotionAccountRuntime(
           delegate: runtime.account,
           ownership: ownership,
           pageOwnership: pageOwnership,
+          signUpClosed: parentalConsentEnabled
+              ? () => signUpClosed(hostContext)
+              : null,
+          onDeleted: ({required localFilesPending}) {
+            if (disposed) return;
+            accountDeleted.value = localFilesPending
+                ? AccountDeleted.localFilesPending
+                : AccountDeleted.done;
+          },
         ),
         initialPasswordRecovery: runtime.isPasswordRecovery,
         clearLocalData: clearLocalData,
         onRetryIdentity: runtime.refreshIdentity,
         ageBlocked: underAgeBlocked,
         onAgeBlocked: blockUnderAge,
+        clock: ageToday,
         // ADR-008: with the flag closed these stay at Core's defaults, so an
         // under-13 result is the permanent block exactly as before.
         underThirteenConsentEnabled: parentalConsentEnabled,
         onUnderThirteen: parentalConsentEnabled
-            ? () => openParentalConsent(hostContext)
+            ? () {
+                underThirteenAnswered = true;
+                openParentalConsent(hostContext);
+              }
             : null,
         // Core's account page links only to Core's membership page (with
         // Motion+); Ostinato does not offer Motion+, so Settings links to the
@@ -259,6 +304,12 @@ AccountConnection bindMotionAccountRuntime(
         // cannot drift apart.
         onManageSubscriptionInDeleteDialog: manageSubscription,
       ),
+    );
+    if (!parentalConsentEnabled) return page();
+    return ValueListenableBuilder(
+      valueListenable: refused,
+      builder: (_, value, _) =>
+          KeyedSubtree(key: ValueKey(value), child: page()),
     );
   }
 
@@ -290,6 +341,24 @@ AccountConnection bindMotionAccountRuntime(
     parentalConsentOpen: parentalConsentEnabled,
   );
 
+  final progressSync = progressSyncAvailable
+      ? ProgressSync(
+          transport: (request) => _askProgressService(runtime, request),
+          owner: () {
+            final id = runtime.userId.value;
+            return id != null &&
+                    runtime.isCurrentSessionVerified &&
+                    ownership.value
+                ? (userId: id.toLowerCase(), epoch: ownership.revision)
+                : null;
+          },
+          ownerChanges: Listenable.merge([
+            ownership,
+            runtime.identityVerification,
+          ]),
+        )
+      : null;
+
   return AccountConnection(
     userId: runtime.userId,
     passwordRecovery: runtime.passwordRecovery,
@@ -299,6 +368,7 @@ AccountConnection bindMotionAccountRuntime(
       if (disposed) return;
       disposed = true;
       purchaseHub?.dispose();
+      progressSync?.dispose();
       ownership.dispose();
       runtime.dispose();
     },
@@ -307,6 +377,8 @@ AccountConnection bindMotionAccountRuntime(
         ? membershipPage
         : null,
     membershipResume: resume,
+    progressSync: progressSync,
+    accountDeleted: accountDeleted,
     startPurchaseListener: ostinatoPaidFeaturesAvailable
         ? () => hub().start()
         : null,
@@ -351,6 +423,23 @@ AccountConnection bindMotionAccountRuntime(
       teenPurchasePolicy: ostinatoTeenPurchasePolicy,
     ),
   );
+}
+
+/// One request to the progress service with the session of this moment. An
+/// answer with an error status is an answer; no answer throws.
+Future<({int status, Object? body})> _askProgressService(
+  MotionAccountRuntime runtime,
+  Map<String, Object?> request,
+) async {
+  try {
+    final answer = await runtime.account.supabase.functions.invoke(
+      'motion-ostinato-progress',
+      body: request,
+    );
+    return (status: answer.status, body: answer.data as Object?);
+  } on FunctionException catch (error) {
+    return (status: error.status, body: error.details as Object?);
+  }
 }
 
 /// Forgets the remembered membership answer around [erase] (local data

@@ -14,7 +14,7 @@ The app is a thin shell over three parts: the shell in `lib/`, two sub-packages,
 |---|---|
 | `audio/` | Microphone capture channel to native code, route and interruption state, audio arbiter, mic permission gate (`audio/audio_capture_channel.dart`, `audio/mic_permission_gate.dart`) |
 | `course/` | Ear-course review scheduling and weak-point store (`course/rust_ear_review_scheduler.dart`) |
-| `crash_report/` | Consent-gated crash record, filter and restriction check (`crash_report/crash_report.dart`) |
+| `crash_report/` | Consent of one signed-in adult, crash record, filter, restriction check and sender (`crash_report/crash_report.dart`, `account_crash_report_consent.dart`) |
 | `curriculum/` | Lesson file model (`curriculum/v1_lesson.dart`) |
 | `design/` | Theme, tokens, app scope (`design/ostinato_tokens.dart`) |
 | `drill/` | Ear and chord drill generation and screens (`drill/drill_generator.dart`) |
@@ -45,17 +45,17 @@ The boundary test forbids packages from importing the app or each other and from
 ### 1.3 Rust crate `rust/` and how Dart reaches it
 
 - One crate, `ostinato_native`, `staticlib` + `cdylib` (`rust/Cargo.toml:5`, `:12-15`); toolchain pinned to a concrete version in `rust/rust-toolchain.toml:5`.
-- Modules: `api` (the only surface exposed to Dart), and pure logic not exposed: `dsp`, `sync`, `srs`, `practice`, `retention`, `drill` (`rust/src/lib.rs:7-26`).
-- Exposed functions today: `add`, `dft_magnitude`, `panic_probe`, `srs_schedule` (`rust/src/api/mod.rs:9,18,43,76`).
+- Modules: `api` (the only surface exposed to Dart), and pure logic that Dart reaches only through `api`, if at all: `dsp`, `sync`, `progress`, `srs`, `practice`, `retention`, `drill` (`rust/src/lib.rs`).
+- Exposed functions today: `srs_schedule`, `merge_progress`, `delete_progress`, `restart_progress` (`rust/src/api/mod.rs`). `rust/src/progress.rs` checks every progress record from Dart; a wrong or newer one is a `ProgressError`.
+- Test-only functions (`add`, `dft_magnitude`, `panic_probe`) are in their own crate `rust/probe`. `hook/build.dart` builds it only for the test host, never for iOS or Android.
 - Bridge: `flutter_rust_bridge` 2.13.0 on both sides (`pubspec.yaml`, `rust/Cargo.toml:18`). Codegen config `rust/flutter_rust_bridge.yaml` writes `lib/src/rust/api.dart`, `lib/src/rust/frb_generated.dart`, `lib/src/rust/frb_generated.io.dart`; the Rust side is `rust/src/frb_generated.rs`.
 - Build: `hook/build.dart` compiles the crate through Flutter native assets (no Cargokit); CI installs the toolchain before `flutter test` and builds (`.github/workflows/checks.yml:90-93`).
 - Callers in the shell: `lib/app/course/rust_ear_review_scheduler.dart:19` (`RustLib.init`, ear review scheduling). The only other `RustLib.init` call, `lib/src/dsp/rust_audio_analyzer.dart:22`, is present but not wired to any product caller (`lib/src/dsp/audio_analyzer.dart:3`, `tools/dead_code_exempt.v1.json:47`).
-- Contradiction: `rust/README.md:3-5` still says no screen calls Rust. The scheduler call above shows otherwise.
 
 ### 1.4 Motion Core pin
 
-- Pin: full 40-character commit `6f3ccde2ac2418f12b731108b9c7a94a34536f3d`, written once per dependency in `pubspec.yaml` (motion_account, motion_core, motion_content, motion_camera, motion_entitlements, all `git:` with `url: https://github.com/kocakkmustafa/motion-core.git`) and in both sub-packages (`packages/ostinato_audio/pubspec.yaml:24`, `packages/ostinato_posture/pubspec.yaml:14`). The comment at `pubspec.yaml:54-57` explains why all refs must be identical (Pub treats different ref strings as different sources). A test checks the pins: `test/dependency_pin_test.dart`.
-- The pin is the merge commit of core #96 on Core `main` (`6f3ccde`, 2026-12-22); #96 adds one SQL test file, the package changes are in #92 and #95 (#87 to #89 move dev dependencies only). `motion_account` and `motion_entitlements` pin `supabase_flutter` exactly, so the app's own line in `pubspec.yaml` moves in the same change (2.18.5). `git log 6f3ccde..origin/main` in the Core clone lists what the pin does not have.
+- Pin: full 40-character commit `8add441d52d3ded33300176f98e171d3058d8941`, written once per dependency in `pubspec.yaml` (motion_account, motion_core, motion_content, motion_camera, motion_entitlements, all `git:` with `url: https://github.com/kocakkmustafa/motion-core.git`) and in both sub-packages (`packages/ostinato_audio/pubspec.yaml:24`, `packages/ostinato_posture/pubspec.yaml:14`). The comment at `pubspec.yaml:54-57` explains why all refs must be identical (Pub treats different ref strings as different sources). A test checks the pins: `test/dependency_pin_test.dart`.
+- The pin is the merge commit of core #113 on Core `main` (`8add441`, 2026-12-22); since the pin before it (`6f3ccde`) only `motion_account` changed under `packages/` (#113 and the texts of O2-095-C1). `motion_account` and `motion_entitlements` pin `supabase_flutter` exactly, so the app's own line in `pubspec.yaml` moves in the same change (2.18.5). `git log 8add441..origin/main` in the Core clone lists what the pin does not have.
 - Core packages the app imports in `lib/`: `motion_account`, `motion_entitlements`, `motion_content`, `motion_camera`, `motion_core` (import counts from `grep` over `lib/`; the rule is in `test/architecture_boundary_test.dart:13-16`).
 - Core packages present in Core but not used by the app: `motion_audio`, `motion_feedback`, `motion_media`, `motion_platform_signals`, `motion_store`, `motion_telemetry` (`core:packages/`); some are transitive (not verified which).
 
@@ -103,15 +103,15 @@ The boundary test forbids packages from importing the app or each other and from
 1. Practice progress is one JSON file `v1_practice_progress.v1.json` in the application support directory (`practice/loop/practice_progress_store.dart:263`, `:281`); a file written by a newer app (an integer schema version above 1) is left untouched and is not treated as damage (`:132-136`, `:155-157`); quarantine is only for corrupt files (`:169-174`, `:186-193`).
 2. Session summaries are lines in `sessions.jsonl` in the same directory (`session_store.dart:112-118`).
 3. Account-scoped data sits under a per-account folder with an ownership epoch (`account_data_directory.dart`, `account_ownership_epoch.dart`).
-4. No server copy: progress sync is closed (`ostinato_release_policy.dart:77`). The old Dart engine was removed (O2-091) and the Rust merge in `rust/src/sync/` is not exposed to Dart.
+4. No server copy: progress sync is closed (`ostinato_release_policy.dart:77`). The old Dart engine was removed (O2-091). Behind that switch, `lib/app/sync/progress_sync.dart` pulls, merges (`rust/src/sync/`) and pushes the account's lessons; rules: `docs/sync/O2-088-D-phone-sync.md`.
 5. The Supabase session is the only credential stored, in Keychain / Keystore-backed storage (`session/keychain_session_storage.dart:5-6`).
 
 ### 2.6 Crash record (wired off in release)
 
-1. `main.dart` builds the reporter through `buildReleaseCrashReporter` (`crash_report/crash_report_release.dart`): `DeniedCrashReportConsent` while `ostinatoCrashReportSenderConfigured` is false, always `NoNetworkCrashReportSender`, and installs it (decision D-5).
-2. With consent denied nothing is sent; the sender class sends nothing even if asked (`crash_report/crash_report.dart:19-26`, `:169-171`).
-3. If it were switched on, the record is class name plus the app's own stack frames only (`crash_report.dart:6-11`), sent to Core's `motion-observe` (`core:supabase/functions/motion-observe/index.ts:44-52`, table `motion_observations`).
-4. A stored yes/no exists (`crash_report/stored_crash_report_consent.dart`, default no) but its settings row is hidden while the flag is false, so no user can set it. The server function is in Core but its live deployment is not verified.
+1. `main.dart` builds the reporter through `buildReleaseCrashReporter` (`crash_report/crash_report_release.dart`): while `ostinatoCrashReportSenderConfigured` is false it holds `DeniedCrashReportConsent`, `NoNetworkCrashReportSender` and an empty address, so nothing is asked and nothing is sent (decision D-5).
+2. The yes belongs to one signed-in account (`crash_report/account_crash_report_consent.dart`, O2-098): one small file in `accounts/<uuid>/`, default no. Only an account with a declared age of 18 or older can give it, on a device without an age limit. Sign-out and a change of account take it back at once in memory and then delete the file; the first look at the account after a start deletes what an ended session or a stopped clean-up left. A server that cannot be reached is not a sign-out. Until it is known who is signed in the answer is no, so a failed start is not reported. Account deletion removes it with the folder.
+3. When the flag is open, the record is class name plus the app's own stack frames only (`crash_report.dart`), under the same rules as Core's validator, and goes once to Core's `motion-observe` (table `motion_observations`). `FunctionCrashReportSender` (`crash_report_release.dart`) has its own client with the publishable key and never the session; no repeat, no queue, ten seconds at most.
+4. The settings row is hidden while the flag is false, so no user can say yes. The live state of the server function is not verified.
 
 ### 2.7 Account deletion
 
@@ -157,7 +157,7 @@ File `lib/app/ostinato_release_policy.dart` at this main. A "device-day define" 
 | `ostinatoListenTryFixRepeatOpen` | 42 | `false` | Listen, try, fix, repeat loop in the practice result |
 | `ostinatoGhostScreenOpen` | 56 | device-day define, default `false` | Fading practice guides |
 | `ostinatoTeenPurchasePolicy` | 66 | `storeFamilyControls` | 13-17 accounts waiting for consent see offers; the store family controls decide the purchase |
-| `ostinatoProgressSyncAvailable` | 73 | `false` | Progress sync (engine unwired, no network call) |
+| `ostinatoProgressSyncAvailable` | 73 | `false` | Lesson progress between two phones; while false there is no card, no state file and no network call |
 | `ostinatoFirstThreeMinutesOpen` | 87 | device-day define, default `false` | First-three-minutes flow after the welcome pages |
 | `ostinatoStageHomeEnabled` | 102 | device-day define, default `false` | Stage shell as the root instead of the library |
 | `ostinatoParentalConsentEnabled` | 114 | `false` | Under-13 parental consent flow; while false the under-13 result is the permanent age block |

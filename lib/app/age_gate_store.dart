@@ -19,10 +19,12 @@ final class AgeGateStore {
   }
 
   /// A missing file is "not blocked". A present but unreadable or changed
-  /// file stays blocked: an under-13 decision is never silently undone.
+  /// file stays blocked: an under-13 decision is never silently undone. The
+  /// same for a write that was cut before its rename: only [markBlocked]
+  /// makes that second file.
   Future<bool> read() async {
     final file = await _file();
-    if (!await file.exists()) return false;
+    if (!await file.exists()) return File('${file.path}.tmp').exists();
     try {
       final value = jsonDecode(await file.readAsString());
       return !(value is Map<String, dynamic> &&

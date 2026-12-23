@@ -184,6 +184,13 @@ final class V1Lesson {
     )) {
       throw FormatException('$id: goBack needs other lessons of this course');
     }
+    final hidden = practice.withoutCamera?.hide;
+    if (hidden != null &&
+        (!practice.measurement.contains('K') ||
+            hidden.length >= explanation.length ||
+            hidden.any((i) => i >= explanation.length))) {
+      throw FormatException('$id: withoutCamera does not fit this lesson');
+    }
     final minutes = m['minutes'];
     if (minutes is! int || minutes < 2 || minutes > 30) {
       throw FormatException('$id: minutes must be 2–30');
@@ -267,7 +274,12 @@ final class V1Practice {
     this.sections = const [],
     this.goBack = const [],
     this.testPart = false,
+    this.withoutCamera,
+    this.hands,
   });
+
+  /// What the page says where the camera part is not in the build (O2-096).
+  final V1WithoutCamera? withoutCamera;
 
   /// One part of a test, made by [V1Lesson.forSection]; never in a file.
   final bool testPart;
@@ -279,6 +291,9 @@ final class V1Practice {
 
   /// Scientific pitch, sounding pitch for guitar; degrees for voice (§6.1).
   final String? sequence;
+
+  /// Which hand plays each key of the measured run, and for how long (piano).
+  final V1Hands? hands;
 
   /// Null = free tempo ("serbest").
   final V1Tempo? tempo;
@@ -329,6 +344,8 @@ final class V1Practice {
         'alternative',
         'sections',
         'goBack',
+        'hands',
+        'withoutCamera',
       },
     );
     final measurement = _strings(m['measurement']);
@@ -382,7 +399,15 @@ final class V1Practice {
         throw const FormatException('A test needs a required section');
       }
     }
+    final hands = m['hands'] == null ? null : V1Hands.fromJson(m['hands']);
+    if (hands != null && m['sequence'] == null) {
+      throw const FormatException('Hands belong to a written sequence');
+    }
     return V1Practice(
+      hands: hands,
+      withoutCamera: m['withoutCamera'] == null
+          ? null
+          : V1WithoutCamera.fromJson(m['withoutCamera']),
       sections: sections,
       goBack: _goBack(m['goBack']),
       alternative: alternative,
@@ -394,6 +419,24 @@ final class V1Practice {
       tempo: m['tempo'] == null ? null : V1Tempo.fromJson(m['tempo']),
       pass: V1Pass.fromJson(m['pass']),
       drill: drill,
+    );
+  }
+}
+
+/// The keys of the measured run, one line per hand (lesson guide §3.4). At
+/// least one hand plays. The lines are read by `KeySchedule` in
+/// `rust/src/practice/keys.rs`; `rust/parity/tests/practice_keys.rs` checks
+/// every lesson file against its [V1Practice.sequence].
+final class V1Hands {
+  const V1Hands({this.right, this.left});
+  final String? right, left;
+
+  factory V1Hands.fromJson(Object? json) {
+    final m = _object(json, const {}, optional: {'right', 'left'});
+    if (m.isEmpty) throw const FormatException('A hand must play');
+    return V1Hands(
+      right: m.containsKey('right') ? _string(m['right']) : null,
+      left: m.containsKey('left') ? _string(m['left']) : null,
     );
   }
 }
@@ -550,6 +593,32 @@ final class V1TestSection {
       tempo: m['tempo'] == null ? null : V1Tempo.fromJson(m['tempo']),
       items: items,
       goBack: _goBack(m['goBack']),
+    );
+  }
+}
+
+/// A camera lesson's page while the camera part is closed: the explanation
+/// points about the camera are left out ([hide], by place in the list), and
+/// [task] (and [goal], where it names the camera) say what to do without it.
+final class V1WithoutCamera {
+  const V1WithoutCamera(this.hide, this.task, this.goal);
+  final List<int> hide;
+  final GuitarText task;
+  final GuitarText? goal;
+
+  factory V1WithoutCamera.fromJson(Object? json) {
+    final m = _object(json, {'hide', 'task'}, optional: {'goal'});
+    final hide = m['hide'];
+    if (hide is! List ||
+        hide.isEmpty ||
+        hide.toSet().length != hide.length ||
+        hide.any((i) => i is! int || i < 0)) {
+      throw const FormatException('withoutCamera.hide needs different places');
+    }
+    return V1WithoutCamera(
+      List<int>.unmodifiable(hide),
+      _text(m['task']),
+      m['goal'] == null ? null : _text(m['goal']),
     );
   }
 }

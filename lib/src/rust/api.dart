@@ -8,27 +8,7 @@
 import 'frb_generated.dart';
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 
-// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `clone`, `clone`, `eq`, `eq`, `fmt`, `fmt`
-
-/// Saf toplama (yükleme duman testi). Taşmada sarar; panik üretmez.
-int add({required int a, required int b}) =>
-    RustLib.instance.api.crateApiAdd(a: a, b: b);
-
-/// `samples` dizisinin `bin`. ayrık Fourier katsayısının büyüklüğü
-/// (|X[bin]|, sade O(n²) DFT; `Vec<f64>` ↔ `Float64List` geçişini doğrular).
-///
-/// # Errors
-/// Boş girdi ya da `bin >= samples.len()` için açıklayıcı bir ileti döner.
-Future<double> dftMagnitude({
-  required List<double> samples,
-  required int bin,
-}) => RustLib.instance.api.crateApiDftMagnitude(samples: samples, bin: bin);
-
-/// Panik sınırı sondası (Rust Planı §7.4 md.4: `panic="unwind"` + sınırda
-/// yakalama): bilerek panik eder. Dart tarafı bunu çökme değil HATA olarak
-/// görmelidir. R1'de kaldırılır.
-Future<int> panicProbe({required String message}) =>
-    RustLib.instance.api.crateApiPanicProbe(message: message);
+// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`
 
 /// Değerlendirme geçmişini FSRS-6 ile baştan oynatır ve bugünkü durumu verir
 /// (OST-080 dilim 2). Saf: saat ve rastgelelik yok; "şimdi" girdidir.
@@ -49,6 +29,352 @@ SrsSchedule srsSchedule({
   daysSinceLast: daysSinceLast,
   desiredRetention: desiredRetention,
 );
+
+/// İki defteri birleştirir (kurallar: `rust/src/sync/merge.rs`). Sonuç silme
+/// kayıtlarını da taşır. Eşzamanlıdır: hesap kısadır ve tek bir eşzamansız işlev
+/// iş parçacığı havuzunu yayın kütüphanesine geri getirir (yaklaşık 6 KB).
+///
+/// # Errors
+/// Tek bir kayıt bile yeni biçimdeyse ya da bozuksa hiçbir şey birleşmez.
+ProgressLedger mergeProgress({
+  required ProgressLedger mine,
+  required ProgressLedger theirs,
+}) => RustLib.instance.api.crateApiMergeProgress(mine: mine, theirs: theirs);
+
+/// Dersi siler: nesli bir artan, ilerlemesiz silme kaydı. Kayıt zaten silinmişse
+/// `None`: hiçbir şey yazılmaz, yoksa eşzamanlı bir yeniden başlama kaybolur.
+///
+/// # Errors
+/// Bozuk ya da daha yeni biçimli kayıt.
+ProgressRecord? deleteProgress({
+  required ProgressRecord record,
+  required PlatformInt64 at,
+  required String deviceId,
+}) => RustLib.instance.api.crateApiDeleteProgress(
+  record: record,
+  at: at,
+  deviceId: deviceId,
+);
+
+/// Öğrencinin AÇIK isteğiyle silinmiş dersi yeniden başlatır: nesli bir artan
+/// boş kayıt; ilk çalışma buna yazılır. Kayıt silinmemişse `None`.
+///
+/// # Errors
+/// Bozuk ya da daha yeni biçimli kayıt.
+ProgressRecord? restartProgress({
+  required ProgressRecord record,
+  required PlatformInt64 at,
+  required String deviceId,
+}) => RustLib.instance.api.crateApiRestartProgress(
+  record: record,
+  at: at,
+  deviceId: deviceId,
+);
+
+/// Dart `BestAttempt`.
+class ProgressAttempt {
+  final PlatformInt64 criteria;
+  final bool passed;
+  final PlatformInt64 bpm;
+  final PlatformInt64 correct;
+  final PlatformInt64 different;
+  final PlatformInt64 unheard;
+  final PlatformInt64 at;
+
+  const ProgressAttempt({
+    required this.criteria,
+    required this.passed,
+    required this.bpm,
+    required this.correct,
+    required this.different,
+    required this.unheard,
+    required this.at,
+  });
+
+  @override
+  int get hashCode =>
+      criteria.hashCode ^
+      passed.hashCode ^
+      bpm.hashCode ^
+      correct.hashCode ^
+      different.hashCode ^
+      unheard.hashCode ^
+      at.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is ProgressAttempt &&
+          runtimeType == other.runtimeType &&
+          criteria == other.criteria &&
+          passed == other.passed &&
+          bpm == other.bpm &&
+          correct == other.correct &&
+          different == other.different &&
+          unheard == other.unheard &&
+          at == other.at;
+}
+
+/// Dart `V1LessonCheck`.
+class ProgressCheck {
+  /// Dart `V1CheckEvidence.json` adı; enum sırası DEĞİL.
+  final String evidence;
+  final PlatformInt64 at;
+  final PlatformInt64? criteria;
+
+  const ProgressCheck({
+    required this.evidence,
+    required this.at,
+    this.criteria,
+  });
+
+  @override
+  int get hashCode => evidence.hashCode ^ at.hashCode ^ criteria.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is ProgressCheck &&
+          runtimeType == other.runtimeType &&
+          evidence == other.evidence &&
+          at == other.at &&
+          criteria == other.criteria;
+}
+
+/// Bir cihazın kendi sayacı.
+class ProgressDeviceRuns {
+  final String deviceId;
+  final PlatformInt64 runs;
+
+  const ProgressDeviceRuns({required this.deviceId, required this.runs});
+
+  @override
+  int get hashCode => deviceId.hashCode ^ runs.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is ProgressDeviceRuns &&
+          runtimeType == other.runtimeType &&
+          deviceId == other.deviceId &&
+          runs == other.runs;
+}
+
+/// Hiçbir şey birleşmedi. Kaydın değerlerini taşımaz.
+class ProgressError implements FrbException {
+  final ProgressErrorKind kind;
+
+  /// Sorunlu kaydın dersi; hata deftere aitse boş.
+  final String lessonId;
+  final String field;
+
+  const ProgressError({
+    required this.kind,
+    required this.lessonId,
+    required this.field,
+  });
+
+  @override
+  int get hashCode => kind.hashCode ^ lessonId.hashCode ^ field.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is ProgressError &&
+          runtimeType == other.runtimeType &&
+          kind == other.kind &&
+          lessonId == other.lessonId &&
+          field == other.field;
+}
+
+enum ProgressErrorKind {
+  /// Kaydı daha yeni bir uygulama yazmış: olduğu gibi bırakılmalı.
+  newerFormat,
+
+  /// İki defter ayrı hesapların.
+  accountMismatch,
+
+  /// Kayıt bozuk; `field` yerini söyler.
+  invalidRecord,
+}
+
+/// Tek hesabın kayıtları (O2-086). Ders başına en çok bir kayıt.
+class ProgressLedger {
+  final String accountId;
+  final List<ProgressRecord> records;
+
+  const ProgressLedger({required this.accountId, required this.records});
+
+  @override
+  int get hashCode => accountId.hashCode ^ records.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is ProgressLedger &&
+          runtimeType == other.runtimeType &&
+          accountId == other.accountId &&
+          records == other.records;
+}
+
+/// Bir geçiş; `criteria` yoksa sürümlerden önce.
+class ProgressPass {
+  final PlatformInt64 at;
+  final PlatformInt64? bpm;
+  final PlatformInt64? criteria;
+
+  const ProgressPass({required this.at, this.bpm, this.criteria});
+
+  @override
+  int get hashCode => at.hashCode ^ bpm.hashCode ^ criteria.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is ProgressPass &&
+          runtimeType == other.runtimeType &&
+          at == other.at &&
+          bpm == other.bpm &&
+          criteria == other.criteria;
+}
+
+/// Bir dersin kaydı; alanlar: `docs/sync/O2-086-D-record-fields.md`.
+///
+/// Bütün tam sayılar `i64`'tür: köprü, dar bir türe sığmayan Dart sayısını
+/// sessizce kırpar; burada aralık denetlenir ve hata döner. Anlar UTC
+/// milisaniyedir.
+class ProgressRecord {
+  /// Kaydı yazan biçim (Dart `progressFileFormat`).
+  final PlatformInt64 format;
+
+  /// Ders kimliğinin öneki (`gtr`, `ear`, ...); uygulama adı yoktur.
+  final String courseId;
+  final String lessonId;
+
+  /// Silme nesli.
+  final PlatformInt64 generation;
+
+  /// Silme kaydı; ilerleme taşımaz.
+  final bool deleted;
+  final PlatformInt64 updatedAt;
+
+  /// Son yazan cihaz (küçük harfli UUID).
+  final String deviceId;
+
+  /// Cihazı bilinmeyen eski toplam. Gösterilen toplam buraya YAZILMAZ.
+  final PlatformInt64 runsBase;
+  final List<ProgressDeviceRuns> runsByDevice;
+
+  /// Eski üç ayrı en yüksek; oranlar 0 ile 1 arası.
+  final double? bestAccuracy;
+  final double? bestHeard;
+  final PlatformInt64? bestBpm;
+
+  /// Ölçüt sürümü başına en çok bir deneme.
+  final List<ProgressAttempt> bests;
+  final PlatformInt64? lastRunAt;
+  final ProgressPass? passed;
+  final ProgressPass? completed;
+  final ProgressCheck? check;
+
+  /// Sınav bölümleri; sıra başına en çok bir sonuç.
+  final List<ProgressTestSection> parts;
+
+  const ProgressRecord({
+    required this.format,
+    required this.courseId,
+    required this.lessonId,
+    required this.generation,
+    required this.deleted,
+    required this.updatedAt,
+    required this.deviceId,
+    required this.runsBase,
+    required this.runsByDevice,
+    this.bestAccuracy,
+    this.bestHeard,
+    this.bestBpm,
+    required this.bests,
+    this.lastRunAt,
+    this.passed,
+    this.completed,
+    this.check,
+    required this.parts,
+  });
+
+  @override
+  int get hashCode =>
+      format.hashCode ^
+      courseId.hashCode ^
+      lessonId.hashCode ^
+      generation.hashCode ^
+      deleted.hashCode ^
+      updatedAt.hashCode ^
+      deviceId.hashCode ^
+      runsBase.hashCode ^
+      runsByDevice.hashCode ^
+      bestAccuracy.hashCode ^
+      bestHeard.hashCode ^
+      bestBpm.hashCode ^
+      bests.hashCode ^
+      lastRunAt.hashCode ^
+      passed.hashCode ^
+      completed.hashCode ^
+      check.hashCode ^
+      parts.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is ProgressRecord &&
+          runtimeType == other.runtimeType &&
+          format == other.format &&
+          courseId == other.courseId &&
+          lessonId == other.lessonId &&
+          generation == other.generation &&
+          deleted == other.deleted &&
+          updatedAt == other.updatedAt &&
+          deviceId == other.deviceId &&
+          runsBase == other.runsBase &&
+          runsByDevice == other.runsByDevice &&
+          bestAccuracy == other.bestAccuracy &&
+          bestHeard == other.bestHeard &&
+          bestBpm == other.bestBpm &&
+          bests == other.bests &&
+          lastRunAt == other.lastRunAt &&
+          passed == other.passed &&
+          completed == other.completed &&
+          check == other.check &&
+          parts == other.parts;
+}
+
+/// Dart `TestSectionResult`.
+class ProgressTestSection {
+  final PlatformInt64 index;
+  final bool passed;
+  final PlatformInt64 at;
+  final PlatformInt64? criteria;
+
+  const ProgressTestSection({
+    required this.index,
+    required this.passed,
+    required this.at,
+    this.criteria,
+  });
+
+  @override
+  int get hashCode =>
+      index.hashCode ^ passed.hashCode ^ at.hashCode ^ criteria.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is ProgressTestSection &&
+          runtimeType == other.runtimeType &&
+          index == other.index &&
+          passed == other.passed &&
+          at == other.at &&
+          criteria == other.criteria;
+}
 
 /// Bir kartın değerlendirme geçmişinden bir adım (OST-080 dilim 2).
 class SrsReview {

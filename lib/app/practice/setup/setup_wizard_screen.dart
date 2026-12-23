@@ -15,6 +15,7 @@ import '../../tuner/tunings.dart';
 import '../practice_audio_input.dart';
 import 'audio_environment.dart';
 import 'latency_calibration.dart';
+import 'mic_failure_text.dart';
 import 'setup_audio_controller.dart';
 import 'setup_profile_store.dart';
 
@@ -560,11 +561,7 @@ class _SetupWizardScreenState extends State<SetupWizardScreen> {
       'I couldn’t tell which output this is, so the latency was not kept.',
       'Bu çıkışı tanıyamadım; gecikme kaydedilmedi.',
     ),
-    _ => localized(
-      context,
-      'The microphone stopped (the input changed or another app took it). Start again.',
-      'Mikrofon durdu (giriş değişti ya da başka bir uygulama aldı). Yeniden başlat.',
-    ),
+    _ => micFailureText(context, code),
   };
 
   Widget _latency(BuildContext context) {

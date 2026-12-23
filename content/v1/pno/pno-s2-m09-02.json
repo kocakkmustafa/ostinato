@@ -41,6 +41,10 @@
       "en": "Part 1: answer 8 questions; name the interval shown on the staff, going up or down, in either clef. Part 2: read eight intervals and play the two notes one after the other. The first six are right hand in G position, thumb on G4: G4–B4, G4–D5, A4–D5, B4–C5, D5–G4, C5–A4. The last two are left hand in C position, finger 5 on C3: C3–F3, G3–D3. Find each second note from the shape and the finger, not from its name. No click; take your time.",
       "tr": "1. bölüm: 8 soruyu cevapla; portede gösterilen aralığı adlandır; aralık yukarı ya da aşağı, iki anahtardan birinde olabilir. 2. bölüm: sekiz aralığı oku ve iki notayı art arda çal. İlk altısı sağ el Sol konumunda, başparmak Sol4'te: Sol4–Si4, Sol4–Re5, La4–Re5, Si4–Do5, Re5–Sol4, Do5–La4. Son ikisi sol el Do konumunda, 5. parmak Do3'te: Do3–Fa3, Sol3–Re3. Her ikinci notayı adından değil, şeklinden ve parmağından bul. Klik yok; acele etme."
     },
+    "hands": {
+      "right": "G4:h B4:h | G4:h D5:h | A4:h D5:h | B4:h C5:h | D5:h G4:h | C5:h A4:h | wr | wr",
+      "left": "wr | wr | wr | wr | wr | wr | C3:h F3:h | G3:h D3:h"
+    },
     "sequence": "G4:h B4:h | G4:h D5:h | A4:h D5:h | B4:h C5:h | D5:h G4:h | C5:h A4:h | C3:h F3:h | G3:h D3:h",
     "pass": { "levelDefault": true, "minCorrect": 7 },
     "drill": {

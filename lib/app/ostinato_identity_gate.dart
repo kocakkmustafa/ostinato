@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:motion_account/motion_account.dart';
 
+import 'account_deleted_notice.dart';
 import 'app_theme.dart';
 import 'app_theme_preferences.dart';
 import 'auth_callback_failure_notice.dart';
@@ -11,10 +12,12 @@ final class OstinatoIdentityGate extends StatelessWidget {
     super.key,
     required this.runtime,
     required this.child,
+    this.accountDeleted,
   });
 
   final MotionAccountRuntime runtime;
   final Widget child;
+  final ValueNotifier<AccountDeleted?>? accountDeleted;
 
   @override
   Widget build(BuildContext context) {
@@ -23,7 +26,7 @@ final class OstinatoIdentityGate extends StatelessWidget {
     final media = MediaQuery.of(context);
     // OST-094: outside the gate, so the notice also shows on its loading and
     // recovery surfaces.
-    return AuthCallbackFailureNotice(
+    final gate = AuthCallbackFailureNotice(
       failure: runtime.callbackFailure,
       onDismiss: runtime.clearCallbackFailure,
       child: MotionIdentityGate(
@@ -35,5 +38,9 @@ final class OstinatoIdentityGate extends StatelessWidget {
         child: child,
       ),
     );
+    final deleted = accountDeleted;
+    return deleted == null
+        ? gate
+        : AccountDeletedNotice(deleted: deleted, child: gate);
   }
 }

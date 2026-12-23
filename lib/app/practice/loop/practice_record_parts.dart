@@ -118,6 +118,10 @@ final class BestAttempt implements Comparable<BestAttempt> {
   }
 }
 
+/// The deletion number of a lesson: each deletion and each restart after one
+/// adds 1; the higher number wins everywhere (`rust/src/sync/merge.rs`).
+typedef LessonGeneration = ({int number, bool deleted});
+
 /// O2-085-T1: what the practice file says beside its records.
 final class PracticeFileHeader {
   static final RegExp _uuid = RegExp(
@@ -126,30 +130,65 @@ final class PracticeFileHeader {
 
   String? _deviceId;
 
-  /// Deletion generations by lesson. Only kept here; O2-088 fills it. One of
-  /// the wrong shape is dropped, never a reason to set the records aside.
-  Map<String, dynamic>? _generations;
+  /// Deletion numbers by lesson, for the rows of all three progress files. One
+  /// of the wrong shape is dropped, never a reason to set the records aside.
+  final Map<String, LessonGeneration> generations = {};
 
   /// Names this file's own run counter. Random, made on this device for this
   /// one file (so each account and the guest have their own); not a hardware
   /// or advertising id. A missing or malformed one is replaced, never a
   /// reason to set the file aside.
-  String get deviceId => _deviceId ??= _newId();
+  String get deviceId => _deviceId ??= newId();
+
+  /// A backup of this file is in use on another phone too: later runs get an
+  /// id of their own, so that neither phone hides the other's.
+  void renewDeviceId() => _deviceId = newId();
+
+  /// Whether a row is still in use: not one that a deletion left behind.
+  bool uses(String lessonId, int? rowGeneration) {
+    final now = generations[lessonId];
+    return now == null ||
+        rowGeneration == null ||
+        rowGeneration > now.number ||
+        (rowGeneration == now.number && !now.deleted);
+  }
+
+  /// The number a new row takes; null = not known yet. The first row after a
+  /// deletion is the restart: it takes the next number.
+  int? numberForWriting(String lessonId) {
+    final now = generations[lessonId];
+    if (now == null || !now.deleted) return now?.number;
+    generations[lessonId] = (number: now.number + 1, deleted: false);
+    return now.number + 1;
+  }
 
   void read(Map<String, dynamic> file) {
     final id = file['deviceId'];
     _deviceId = id is String && _uuid.hasMatch(id) ? id : null;
-    final generations = file['generations'];
-    _generations = generations is Map<String, dynamic> ? generations : null;
+    generations.clear();
+    final stored = file['generations'];
+    if (stored is! Map<String, dynamic>) return;
+    for (final MapEntry(:key, :value) in stored.entries) {
+      if (value case {
+        'generation': final int number,
+        'deleted': final bool deleted,
+      } when number >= 0) {
+        generations[key] = (number: number, deleted: deleted);
+      }
+    }
   }
 
   Map<String, Object?> toJson() => {
     'deviceId': deviceId,
-    'generations': ?_generations,
+    if (generations.isNotEmpty)
+      'generations': {
+        for (final MapEntry(:key, :value) in generations.entries)
+          key: {'generation': value.number, 'deleted': value.deleted},
+      },
   };
 
-  /// UUID v4.
-  static String _newId() {
+  /// UUID v4, from the system's random source.
+  static String newId() {
     final random = Random.secure();
     final bytes = [for (var i = 0; i < 16; i++) random.nextInt(256)];
     bytes[6] = bytes[6] & 0x0f | 0x40;

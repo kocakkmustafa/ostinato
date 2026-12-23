@@ -150,8 +150,12 @@
    "tr": "Bu çıkışı tanıyamadım; gecikme kaydedilmedi."
   },
   {
-   "en": "The microphone stopped (the input changed or another app took it). Start again.",
-   "tr": "Mikrofon durdu (giriş değişti ya da başka bir uygulama aldı). Yeniden başlat."
+   "en": "The microphone stopped because the sound input changed. Start again.",
+   "tr": "Ses girişi değiştiği için mikrofon durdu. Yeniden başlat."
+  },
+  {
+   "en": "The microphone could not be opened, or it stopped. Try again.",
+   "tr": "Mikrofon açılamadı ya da durdu. Tekrar dene."
   },
   {
    "en": "Playing 8 clicks — stay quiet…",

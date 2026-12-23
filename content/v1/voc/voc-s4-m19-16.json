@@ -1,17 +1,17 @@
 {
   "id": "voc-s4-m19-16",
   "title": {
-    "en": "De Colores",
-    "tr": "De Colores"
+    "en": "A quick, bright tune",
+    "tr": "Hızlı, parlak bir ezgi"
   },
   "goal": {
-    "en": "Sings the traditional melody De Colores, 16 bars, in a personal key at ♩=100, bright and steady.",
-    "tr": "Geleneksel De Colores ezgisini, 16 ölçü, kişisel tonda ♩=100'de parlak ve dengeli söyler."
+    "en": "Sings an original 16-bar melody in a personal key at ♩=100, bright and steady.",
+    "tr": "Özgün, 16 ölçülük bir ezgiyi kişisel tonda ♩=100'de parlak ve dengeli söyler."
   },
   "explanation": [
     {
-      "en": "De Colores is a traditional song from Spain and Mexico. It is sung in many Spanish-speaking countries. You sing the melody only, on 'la'.",
-      "tr": "De Colores, İspanya ve Meksika'dan geleneksel bir şarkıdır. Birçok İspanyolca konuşulan ülkede söylenir. Yalnız ezgiyi 'la' ile söylersin."
+      "en": "This tune was written for this lesson. Its opening returns twice, with a new part in between. You sing the melody only, on 'la'.",
+      "tr": "Bu ezgi bu ders için yazıldı. Başlangıcı iki kez geri gelir, arada yeni bir bölüm vardır. Yalnız ezgiyi 'la' ile söylersin."
     },
     {
       "en": "At ♩=100 it is the fastest song in this module. Keep the sound light and the tongue loose, so each 'la' is short and clear.",
@@ -58,7 +58,8 @@
     },
     "pass": {
       "levelDefault": true
-    }
+    },
+    "sequence": "5:e 3:e 1:q 3:e 5:e 6:q | 5:e 4:e 2:q 2:h | 4:e 2:e 7,:q 2:e 4:e 5:q | 4:e 3:e 1:q 1:h | 5:e 3:e 1:q 3:e 5:e 6:q | 5:e 4:e 2:q 2:h | 4:e 2:e 7,:q 2:e 4:e 3:q | 2:e 7,:e 1:q 1:h | 6:q 6:e 5:e 4:q 6:q | 5:e 6:e 7:e 5:e 1':h | 4:q 4:e 3:e 2:q 4:q | 3:e 4:e 3:e 1:e 2:h | 5:e 3:e 1:q 3:e 5:e 6:q | 5:e 4:e 2:q 2:h | 4:e 2:e 7,:q 2:e 4:e 3:q | 2:e 7,:e 1:q 1:h"
   },
   "fallback": "selfCheck",
   "safety": [
@@ -121,7 +122,6 @@
     "en": "Sing the melody at ♩=65, then raise the tempo by 5 at a time.",
     "tr": "Ezgiyi ♩=65'te söyle, sonra tempoyu her seferinde 5 artır."
   },
-  "repertoire": "De Colores, traditional Spanish/Mexican song. Public domain as a traditional melody, legal review pending. Melody only, sung on 'la'; the words are not used (word variants to be confirmed per country). No dated pre-1931 printed source with notation has been found yet (archive.org catalogue and full-text search, 2026-11-01: the earliest printed hits are 1950s songbooks), so the measured line is not written until such a public-domain source is fixed. Degrees, personal key, accompaniment and tempo by Ostinato.",
   "minutes": 12,
   "expertPending": true
 }

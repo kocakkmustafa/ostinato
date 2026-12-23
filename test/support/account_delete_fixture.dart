@@ -327,10 +327,13 @@ final class AccountDeleteFixture {
     return fixture;
   }
 
-  OwnershipGuardedAccountClient pageClient() => OwnershipGuardedAccountClient(
+  OwnershipGuardedAccountClient pageClient({
+    void Function({required bool localFilesPending})? onDeleted,
+  }) => OwnershipGuardedAccountClient(
     delegate: _TrackedDeleteClient(runtime.account, _recordDelete),
     ownership: ownership,
     pageOwnership: ownership.capturePage(),
+    onDeleted: onDeleted,
   );
 
   Future<void> replace(String id, String token) async {

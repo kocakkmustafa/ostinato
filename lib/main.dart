@@ -9,10 +9,11 @@ import 'app/app_locale.dart';
 import 'app/app_locale_preferences.dart';
 import 'app/account_connection.dart';
 import 'app/camera_session.dart';
+import 'app/crash_report/account_crash_report_consent.dart';
 import 'app/crash_report/crash_report.dart';
 import 'app/crash_report/crash_report_release.dart';
-import 'app/crash_report/stored_crash_report_consent.dart';
 import 'app/crash_report/crash_report_restriction.dart';
+import 'app/crash_report/crash_report_setting_card.dart' show CrashReportScope;
 import 'app/audio/practice_audio_root.dart';
 import 'app/design/app_scope.dart';
 import 'app/design/busy.dart';
@@ -51,8 +52,9 @@ Future<void> startOstinato({
   WidgetsFlutterBinding.ensureInitialized();
   // D-5 (OST-007): while the sender flag is closed, consent answers no and
   // the sender sends nothing; see buildReleaseCrashReporter.
+  final crashConsent = AccountCrashReportConsent();
   final crashReporter = buildReleaseCrashReporter(
-    storedConsent: const FileCrashReportConsent(),
+    storedConsent: crashConsent,
     isRestricted: deviceIsRestricted,
     appVersion: ostinatoAppVersion,
     platform: defaultTargetPlatform == TargetPlatform.iOS ? 'ios' : 'android',
@@ -66,6 +68,13 @@ Future<void> startOstinato({
   final practiceDisplayReady = practiceDisplay.load();
   try {
     final (runtime, accountConnection) = await startAccount();
+    // Also with the flag closed: a yes never outlives a sign-out (O2-098).
+    crashConsent.follow(
+      userId: runtime.userId,
+      phase: runtime.phase,
+      sessionUserId: () => runtime.account.currentUser?.id,
+      ageStatus: runtime.account.ageStatus,
+    );
     bindCameraResourceAdmission(accountConnection.resourceAdmission);
     // OST-119 (b): the app's single purchase listener lives from launch.
     accountConnection.startPurchaseListener?.call();
@@ -86,9 +95,13 @@ Future<void> startOstinato({
               disposeAccountBinding: accountConnection.disposeBinding,
               builder: (audioNavigatorHost) => OstinatoIdentityGate(
                 runtime: runtime,
-                child: OstinatoApp(
-                  accountConnection: accountConnection,
-                  audioNavigatorHost: audioNavigatorHost,
+                accountDeleted: accountConnection.accountDeleted,
+                child: CrashReportScope(
+                  choice: crashConsent,
+                  child: OstinatoApp(
+                    accountConnection: accountConnection,
+                    audioNavigatorHost: audioNavigatorHost,
+                  ),
                 ),
               ),
             ),

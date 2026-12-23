@@ -1,7 +1,9 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 
+import 'account_deleted_notice.dart';
 import 'membership_resume.dart';
+import 'sync/progress_sync.dart';
 
 /// A captured app resource, retired synchronously before its close is awaited.
 /// waitForClosed must reject uncertain or unsuccessful close readback.
@@ -44,6 +46,8 @@ class AccountConnection {
     this.membershipPageBuilder,
     this.membershipResume,
     this.startPurchaseListener,
+    this.progressSync,
+    this.accountDeleted,
   });
 
   /// OST-119 (b): starts the app's single store purchase listener at launch,
@@ -87,6 +91,14 @@ class AccountConnection {
   /// A purchase or restore a signed-out user started on the membership page;
   /// the signed-in shell reopens that page to continue it after sign-in.
   final MembershipResume? membershipResume;
+
+  /// Lesson progress between two phones (O2-088). Null while
+  /// `ostinatoProgressSyncAvailable` is false: nothing is shown or sent.
+  final ProgressSync? progressSync;
+
+  /// Set when the learner's own account deletion is confirmed (O2-096); shown
+  /// by [AccountDeletedNotice] until it is closed.
+  final ValueNotifier<AccountDeleted?>? accountDeleted;
 }
 
 class AccountScope extends InheritedWidget {

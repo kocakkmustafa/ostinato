@@ -388,8 +388,15 @@ WRITE_CLASSES = {
         "KULLANICI ÜRETİMİ (F2.5, 2026-11-01) — v1 dersleri için ölçülen "
         "pratik: tur sayısı, en iyi doğruluk/duyulma, tempo, ilk geçiş "
         "(sıradaki dersi açar) ve hedef tempoda tamamlanma zamanı. Yalnız "
-        "sayılar; ses ve nota dizisi yazılmaz; hesap dizininde kalır, ağa "
-        "ve Motion Core'a çıkmaz. Silinirse ölçülen ders kilitleri baştan "
+        "sayılar; ses ve nota dizisi yazılmaz; hesap dizininde kalır. Ağa "
+        "yalnız ders ilerlemesi eşitlemesi açıkken ve kullanıcı bu hesapta "
+        "açtıysa çıkar (O2-088, `lib/app/sync/`; "
+        "`ostinatoProgressSyncAvailable = false`: bugün hiç çıkmaz). Aynı "
+        "yazıcı (`writeProgressFile`) eşitleme durumunu da yazar: "
+        "`v1_progress_sync.v1.json` — açık/kapalı, son başarı zamanı, ders "
+        "başına silinme numarası ve kısa özet, bekleyen sorular; ilerleme ya "
+        "da istek içermez, silinirse yalnız eşitleme kapanır. "
+        "Silinirse ölçülen ders kilitleri baştan "
         "başlar. 2026-11-02: kardeş dosya `v1_lesson_checks.v1.json` — "
         "ölçülemeyen v1 derslerinde öz-kontrol beyanı (`self_report`, "
         "ölçülmüş sayılmaz) ve akort dersinde akort aleti sonucu "
@@ -427,12 +434,13 @@ WRITE_CLASSES = {
         "`enabled` (varsayılan false). Ses veya hesap verisi taşımaz. "
         "Silinirse ayar kapalıya döner."),
     "stored_crash_report_consent.dart": (
-        "CİHAZ AYARI (OST-007, 2026-12-16) — yalnız şema sürümü ve "
-        "`granted` (varsayılan false): çökme raporu gönderme izni. Ayar "
-        "satırı `ostinatoCrashReportSenderConfigured` kapalıyken gizli ve "
-        "rıza hep hayır; gerçek gönderici yok. Hesap silinince dosya "
-        "silinir. Ses, ölçüm veya hesap verisi taşımaz. Silinirse izin "
-        "hayıra döner."),
+        "HESAP AYARI (OST-007, 2026-12-16; O2-098, 2026-12-22) — yalnız "
+        "şema sürümü ve `granted` (varsayılan false): çökme raporu gönderme "
+        "izni, giriş yapmış yetişkinin hesap klasöründe. Ayar satırı "
+        "`ostinatoCrashReportSenderConfigured` kapalıyken gizli, rıza hep "
+        "hayır ve gönderici ağsız. Çıkışta, hesap değişiminde ve hesap "
+        "silinince silinir. Ses, ölçüm veya hesap verisi taşımaz. Silinirse "
+        "izin hayıra döner."),
     "tuner_check_memory.dart": (
         "CİHAZ DURUMU (PR #16, 2026-11-01) — bugünkü akort sonucu: akort "
         "kimliği, akortlu ve toplam tel sayısı, zaman. Çalgının durumunu "
@@ -495,7 +503,8 @@ WRITE_CLASSES = {
         "KULLANICI ÜRETİMİ (envanter 2026-12-02, OST-117) — bölüm testinde "
         "ders başına bölüm sonuçları: bölüm sırası, geçti/kaldı ve zaman "
         "(geçilen bölüm sonradan geri alınmaz). Ses veya ölçüm değeri yok; "
-        "hesabın kendi dizininde, hesap veri silme siler. Silinirse bölüm "
+        "hesabın kendi dizininde, hesap veri silme siler. Ağa yalnız ders "
+        "ilerlemesi eşitlemesiyle çıkar (O2-088, bugün kapalı). Silinirse bölüm "
         "testi ilerlemesi baştan başlar."),
     "session_store.dart": (
         "KULLANICI ÜRETİMİ (D14, 2026-08-16) — her pratik oturumunun "

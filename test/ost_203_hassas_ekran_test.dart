@@ -46,6 +46,8 @@ class _Store implements ConsentTokenStorage {
   @override
   Future<void> markDenied() async {}
   @override
+  Future<bool> started() async => true;
+  @override
   Future<bool> deniedSeen() async => false;
 }
 

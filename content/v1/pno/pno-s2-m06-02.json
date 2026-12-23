@@ -56,6 +56,9 @@
       "en": "Play C3 up to C4 and back down with the left hand, twice, one note per beat. Start at ♩=50 and move up in steps of 5 to ♩=60.",
       "tr": "Sol elle Do3'ten Do4'e çık ve geri in, iki kez, vuruş başına bir nota. ♩=50'den başla, 5'er adımla ♩=60'a çık."
     },
+    "hands": {
+      "left": "C3 D3 E3 F3 | G3 A3 B3 C4 | B3 A3 G3 F3 | E3 D3 C3:h | ×2"
+    },
     "sequence": "C3 D3 E3 F3 | G3 A3 B3 C4 | B3 A3 G3 F3 | E3 D3 C3:h | ×2",
     "tempo": {
       "open": 50,

@@ -10,11 +10,18 @@ updates:
       interval: "weekly"
     open-pull-requests-limit: 3
 
+  # O2-086: iki kilit aynı sürümleri taşır (test/rust_smoke_test.dart); `group-by` ortak DOĞRUDAN bağımlılığı iki
+  # dizinde TEK PR'da yükseltir. Dolaylı bir crate geride kalırsa o test kırmızı olur: komut rust/README.md'de.
   - package-ecosystem: "cargo"
-    directory: "/rust"
+    directories:
+      - "/rust"
+      - "/rust/probe"
     schedule:
       interval: "weekly"
     open-pull-requests-limit: 3
+    groups:
+      rust-crates:
+        group-by: dependency-name
 
   - package-ecosystem: "pub"
     directory: "/"

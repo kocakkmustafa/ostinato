@@ -153,6 +153,12 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
         null => false,
       };
 
+  /// The page of a camera lesson whose camera part this build does not run.
+  V1WithoutCamera? get _withoutCamera =>
+      _l.availability == V1LessonAvailability.camera && _camera == null
+      ? _l.lesson.practice.withoutCamera
+      : null;
+
   /// K8: the camera part this build runs for this lesson, if any.
   CameraLesson? get _camera =>
       widget.cameraLessonsOpen && _l.availability == V1LessonAvailability.camera
@@ -515,14 +521,18 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
               ),
             ),
             section(uiText(context, V1CourseCopy.readerGoal), [
-              Text(lesson.goal.of(context), style: body),
+              Text(
+                (_withoutCamera?.goal ?? lesson.goal).of(context),
+                style: body,
+              ),
             ]),
             section(uiText(context, V1CourseCopy.readerExplanation), [
-              for (final point in lesson.explanation)
-                Padding(
-                  padding: const EdgeInsets.only(bottom: OstinatoSpace.xs),
-                  child: Text('• ${point.of(context)}', style: body),
-                ),
+              for (final (i, point) in lesson.explanation.indexed)
+                if (!(_withoutCamera?.hide.contains(i) ?? false))
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: OstinatoSpace.xs),
+                    child: Text('• ${point.of(context)}', style: body),
+                  ),
             ]),
             if (!_taskContradictsBanner)
               section(uiText(context, V1CourseCopy.readerTask), [
@@ -533,7 +543,10 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
                   ),
                   const SizedBox(height: OstinatoSpace.xs),
                 ],
-                Text(lesson.practice.task.of(context), style: body),
+                Text(
+                  (_withoutCamera?.task ?? lesson.practice.task).of(context),
+                  style: body,
+                ),
                 if (tempo != null) ...[
                   const SizedBox(height: OstinatoSpace.xs),
                   Text(

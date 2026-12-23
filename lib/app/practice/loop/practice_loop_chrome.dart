@@ -11,6 +11,7 @@ import '../../design/ostinato_tokens.dart';
 import '../../design/widgets.dart';
 import '../../ui_copy.dart';
 import '../own_recording/own_recording_copy.dart';
+import '../setup/mic_failure_text.dart';
 import 'ghost_screen.dart';
 import 'hearing_hint.dart';
 import 'hearing_hint_copy.dart';
@@ -66,11 +67,7 @@ class PracticeFailureText extends StatelessWidget {
     final message = Text(
       denied
           ? uiText(context, HearingHintCopy.permission)
-          : localized(
-              context,
-              'The microphone stopped (the input changed or another app took it). Start again.',
-              'Mikrofon durdu (giriş değişti ya da başka bir uygulama aldı). Yeniden başlat.',
-            ),
+          : micFailureText(context, c.failure),
       key: const Key('practice-failure'),
       style: hankenText(size: OstinatoType.small),
     );

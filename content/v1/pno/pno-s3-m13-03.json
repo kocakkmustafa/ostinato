@@ -41,6 +41,10 @@
       "en": "Play C–G–Am–F twice with the backing track at ♩=70. Each bar: left-hand root on beat 1, held; then the right hand. C: C3, then E4 G4 E4. G: G2, then B3 D4 B3. Am: A2, then C4 E4 C4. F: F2, then A3 C4 A3.",
       "tr": "C–G–Am–F'yi eşlikle ♩=70'te iki kez çal. Her ölçüde sol el kökü 1. vuruşta çalar ve tutar; sonra sağ el gelir. C: Do3, sonra Mi4 Sol4 Mi4. G: Sol2, sonra Si3 Re4 Si3. Am: La2, sonra Do4 Mi4 Do4. F: Fa2, sonra La3 Do4 La3."
     },
+    "hands": {
+      "right": "4/4: qr E4 G4 E4 | qr B3 D4 B3 | qr C4 E4 C4 | qr A3 C4 A3 | ×2",
+      "left": "4/4: C3:w | G2:w | A2:w | F2:w | ×2"
+    },
     "sequence": "4/4: C3 E4 G4 E4 | G2 B3 D4 B3 | A2 C4 E4 C4 | F2 A3 C4 A3 ×2",
     "tempo": { "open": 70, "target": 70 },
     "pass": { "levelDefault": true }

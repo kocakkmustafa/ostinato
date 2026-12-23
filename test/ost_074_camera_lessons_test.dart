@@ -59,7 +59,9 @@ final class _ScriptSource implements PoseSource {
   Future<void> stop() async => stops++;
   void push(double? tiltDeg) {
     _tUs += 100000;
-    _frames.add(PoseFrame(tUs: _tUs, trunkTiltDeg: tiltDeg));
+    _frames.add(
+      PoseFrame(tUs: _tUs, trunkTiltDeg: tiltDeg, torso: TorsoView.clear),
+    );
   }
 }
 
@@ -269,6 +271,9 @@ void main() {
       expect(line['outCount'], 2);
       // The previous session card resolved from the earlier line.
       expect(find.byKey(const Key('review-last-session-note')), findsOneWidget);
+
+      // O2-077: no share of the teachers' band, now or last time.
+      expect(find.textContaining('band'), findsNothing);
 
       // Done returns to the lesson reader, not the app root.
       await tester.tap(find.bySemanticsLabel('Done').first);

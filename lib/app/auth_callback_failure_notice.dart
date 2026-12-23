@@ -39,48 +39,19 @@ final class AuthCallbackFailureNotice extends StatelessWidget {
           valueListenable: failure,
           builder: (context, value, _) => value == null
               ? const SizedBox.shrink()
-              : _scoped(context, _Banner(value: value, onDismiss: onDismiss)),
+              : TopNotice(
+                  message: (context) => _message(context, value),
+                  onDismiss: onDismiss,
+                ),
         ),
       ),
     ],
   );
 
-  Widget _scoped(BuildContext context, Widget body) {
-    final media = MediaQuery.of(context);
-    final brightness = switch (AppThemeScope.modeOf(context)) {
-      ThemeMode.light => Brightness.light,
-      ThemeMode.dark => Brightness.dark,
-      ThemeMode.system => media.platformBrightness,
-    };
-    final themed = Theme(
-      data: OstinatoThemes.accessible(
-        brightness == Brightness.dark
-            ? OstinatoThemes.dark
-            : OstinatoThemes.light,
-        media,
-      ),
-      child: body,
-    );
-    if (Localizations.maybeLocaleOf(context) != null) return themed;
-    // No app-level localizations above (before the locale is published).
-    return Localizations(
-      locale: resolveAppLocales(
-        ui.PlatformDispatcher.instance.locales,
-        appSupportedLocales,
-      ),
-      delegates: appLocalizationsDelegates,
-      child: themed,
-    );
-  }
-}
-
-final class _Banner extends StatelessWidget {
-  const _Banner({required this.value, required this.onDismiss});
-
-  final MotionAuthCallbackFailure value;
-  final VoidCallback onDismiss;
-
-  String _message(BuildContext context) => switch (value) {
+  static String _message(
+    BuildContext context,
+    MotionAuthCallbackFailure value,
+  ) => switch (value) {
     MotionAuthCallbackFailure.expired => localized(
       context,
       'This sign-in link has expired. Ask for a new one on the account page.',
@@ -102,26 +73,83 @@ final class _Banner extends StatelessWidget {
       'Bu bağlantıyla giriş tamamlanamadı. Lütfen tekrar dene.',
     ),
   };
+}
+
+/// A closable card at the top of the screen, read aloud when it appears. Used
+/// above the gate's own MaterialApp, so it brings locale and theme with it.
+final class TopNotice extends StatelessWidget {
+  const TopNotice({
+    super.key,
+    required this.message,
+    required this.onDismiss,
+    this.error = true,
+  });
+
+  final String Function(BuildContext context) message;
+  final VoidCallback onDismiss;
+
+  /// Error colours; false for a plain confirmation.
+  final bool error;
+
+  @override
+  Widget build(BuildContext context) {
+    final media = MediaQuery.of(context);
+    final brightness = switch (AppThemeScope.modeOf(context)) {
+      ThemeMode.light => Brightness.light,
+      ThemeMode.dark => Brightness.dark,
+      ThemeMode.system => media.platformBrightness,
+    };
+    final themed = Theme(
+      data: OstinatoThemes.accessible(
+        brightness == Brightness.dark
+            ? OstinatoThemes.dark
+            : OstinatoThemes.light,
+        media,
+      ),
+      child: _Card(message: message, onDismiss: onDismiss, error: error),
+    );
+    if (Localizations.maybeLocaleOf(context) != null) return themed;
+    // No app-level localizations above (before the locale is published).
+    return Localizations(
+      locale: resolveAppLocales(
+        ui.PlatformDispatcher.instance.locales,
+        appSupportedLocales,
+      ),
+      delegates: appLocalizationsDelegates,
+      child: themed,
+    );
+  }
+}
+
+final class _Card extends StatelessWidget {
+  const _Card({
+    required this.message,
+    required this.onDismiss,
+    required this.error,
+  });
+
+  final String Function(BuildContext context) message;
+  final VoidCallback onDismiss;
+  final bool error;
 
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
+    final ink = error ? scheme.onErrorContainer : scheme.onSecondaryContainer;
     // At large text sizes the label no longer fits beside the message on a
     // narrow screen; the button drops below it instead of overflowing.
     final stacked = MediaQuery.textScalerOf(context).scale(1) > 1.5;
     final messageBox = Padding(
       padding: const EdgeInsets.symmetric(vertical: OstinatoSpace.md),
       child: Text(
-        _message(context),
-        style: Theme.of(
-          context,
-        ).textTheme.bodyMedium?.copyWith(color: scheme.onErrorContainer),
+        message(context),
+        style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: ink),
       ),
     );
     final closeButton = TextButton(
       onPressed: onDismiss,
       style: TextButton.styleFrom(
-        foregroundColor: scheme.onErrorContainer,
+        foregroundColor: ink,
         minimumSize: const Size(48, 48),
       ),
       child: Text(localized(context, 'Close', 'Kapat')),
@@ -134,7 +162,7 @@ final class _Banner extends StatelessWidget {
           liveRegion: true,
           container: true,
           child: Material(
-            color: scheme.errorContainer,
+            color: error ? scheme.errorContainer : scheme.secondaryContainer,
             elevation: 4,
             borderRadius: BorderRadius.circular(OstinatoRadius.md),
             child: Padding(

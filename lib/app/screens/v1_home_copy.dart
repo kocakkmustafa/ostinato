@@ -34,15 +34,15 @@ abstract final class V1HomeCopy {
   );
   static const UiCopy progressTitle = ('Your progress', 'İlerlemen');
   static const UiCopy progressBody = (
-    'Your lesson results, streak and weekly goal are kept on this device. If you sign in to a Motion account and agree, they sync to your account so you can continue on another device.',
-    'Ders sonuçların, serin ve haftalık hedefin bu cihazda tutulur. Motion hesabına giriş yapıp onay verirsen hesabına eşitlenir ve başka cihazda devam edebilirsin.',
+    'Your lesson results, streak and weekly goal are kept on this device. If you sign in to a Yula Lab account and agree, they sync to your account so you can continue on another device. LifeOS and Braavolabs accounts are separate.',
+    'Ders sonuçların, serin ve haftalık hedefin bu cihazda tutulur. Yula Lab hesabına giriş yapıp onay verirsen hesabına eşitlenir ve başka cihazda devam edebilirsin. LifeOS ve Braavolabs hesapları ayrıdır.',
   );
 
   /// [progressBody] while `ostinatoProgressSyncAvailable` is false: this
   /// release keeps progress on the device (store review 2026-11-02).
   static const UiCopy progressBodyLocal = (
-    'Your lesson results, streak and weekly goal stay on this device; this release does not sync them to an account. Your account is used for your membership.',
-    'Ders sonuçların, serin ve haftalık hedefin bu cihazda kalır; bu sürüm bunları hesaba eşitlemez. Hesabın üyeliğin için kullanılır.',
+    'Your lesson results, streak and weekly goal stay on this device; this release does not sync them to an account. Your Yula Lab account is used for your membership. LifeOS and Braavolabs accounts are separate.',
+    'Ders sonuçların, serin ve haftalık hedefin bu cihazda kalır; bu sürüm bunları hesaba eşitlemez. Yula Lab hesabın üyeliğin için kullanılır. LifeOS ve Braavolabs hesapları ayrıdır.',
   );
   static const UiCopy homeSubtitle = (
     'Guitar practice. Tuner. Weekly goal.',

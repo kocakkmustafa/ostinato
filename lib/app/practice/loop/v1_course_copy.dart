@@ -103,8 +103,8 @@ abstract final class V1CourseCopy {
     'Okuma · bu derste ekran alıştırması yok',
   );
   static const UiCopy chipHeld = (
-    'Self-check · cannot be measured yet',
-    'Öz-kontrol · henüz ölçülemiyor',
+    'Self-check · cannot be measured',
+    'Öz-kontrol · ölçülemiyor',
   );
 
   // The suggested next lesson ("Start next lesson" rule); nothing is locked
@@ -220,8 +220,8 @@ abstract final class V1CourseCopy {
     'Bu ders bir öz-kontrol dersidir. Listeyi ilerledikçe işaretle; ders "kendim çalıştım" olarak kaydedilir.',
   );
   static const UiCopy bannerCamera = (
-    'The camera check for this lesson is not in this build yet. Use the checklist instead; it is saved as "practised by myself".',
-    'Bu dersin kamera kontrolü bu sürümde henüz yok. Yerine kontrol listesini kullan; ders "kendim çalıştım" olarak kaydedilir.',
+    'The camera check for this lesson is not in this build. Use the checklist instead; it is saved as "practised by myself".',
+    'Bu dersin kamera kontrolü bu sürümde yok. Yerine kontrol listesini kullan; ders "kendim çalıştım" olarak kaydedilir.',
   );
   static const UiCopy bannerDrill = (
     'This lesson has no on-screen exercise. Read the lesson and check yourself; it is saved as "practised by myself".',
