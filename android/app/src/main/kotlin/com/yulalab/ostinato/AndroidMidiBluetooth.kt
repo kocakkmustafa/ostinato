@@ -14,7 +14,6 @@ import android.content.Context
 import android.content.Intent
 import android.content.IntentSender
 import android.content.pm.PackageManager
-import android.media.midi.MidiDevice
 import android.media.midi.MidiManager
 import android.os.Build
 import android.os.Handler
@@ -148,11 +147,11 @@ class AndroidMidiBluetooth(
 
   // Connecting
 
+  @Suppress("DEPRECATION")
   override fun paired(): Set<String> = try {
     when {
       Build.VERSION.SDK_INT >= 33 ->
         companion()?.myAssociations.orEmpty().mapNotNull { it.deviceMacAddress?.toString() }
-      @Suppress("DEPRECATION")
       Build.VERSION.SDK_INT >= 26 -> companion()?.associations.orEmpty()
       else -> emptyList()
     }.mapTo(LinkedHashSet()) { it.uppercase() }
@@ -165,7 +164,7 @@ class AndroidMidiBluetooth(
     val device = found[address] ?: adapter()?.getRemoteDevice(address)
     if (midi == null || device == null || !mayConnect()) return opened(null)
     // The device must stay referenced: when it is closed or collected, the keyboard goes for everyone.
-    midi.openBluetoothDevice(device, { opened(it as MidiDevice?) }, main)
+    midi.openBluetoothDevice(device, { opened(it) }, main)
   }
 
   private fun forget() {

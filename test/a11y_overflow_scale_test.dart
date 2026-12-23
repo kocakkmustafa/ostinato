@@ -14,10 +14,11 @@ import 'package:ostinato/app/account_removal/account_removal_dialogs.dart';
 import 'package:ostinato/app/account_removal/removal_receipt.dart';
 import 'package:ostinato/app/account_removal/removal_receipt_view.dart';
 import 'package:ostinato/app/content.dart';
-import 'package:ostinato/app/crash_report/stored_crash_report_consent.dart';
 import 'package:ostinato/app/crash_report/crash_report_setting_card.dart';
+import 'package:ostinato/app/crash_report/stored_crash_report_consent.dart';
 import 'package:ostinato/app/cue_text.dart';
 import 'package:ostinato/app/design/ostinato_theme.dart';
+import 'package:ostinato/app/midi/midi_bluetooth_port.dart';
 import 'package:ostinato/app/onboarding_store.dart';
 import 'package:ostinato/app/practice/loop/practice_progress_store.dart';
 import 'package:ostinato/app/progress_export.dart';
@@ -38,6 +39,7 @@ import 'package:ostinato/app/sync/progress_sync.dart';
 import 'package:ostinato/main.dart' show OstinatoHome;
 import 'package:ostinato_posture/ostinato_posture.dart';
 
+import 'support/fake_midi_bluetooth.dart';
 import 'support/localized_widget_ready.dart';
 import 'support/overflow_rig.dart';
 import 'support/shown_progress_sync.dart';
@@ -209,6 +211,50 @@ void main() {
           final clipped = clippedParagraphs(t);
           expect(error, isNull, reason: '$id: taşma/istisna: $error');
           expect(clipped, isEmpty, reason: '$id: kırpılan metin: $clipped');
+        });
+      }
+    }
+  }
+
+  // O2-162: the music keyboard page is not in the Settings list while its flag
+  // is off, so it is drawn here: every text it can show around one keyboard.
+  for (final lang in overflowLanguages) {
+    for (final scale in overflowScales) {
+      for (final access in MidiBluetoothAccess.values) {
+        final id = 'midi-keyboard [$lang]/${scale}x/${access.name}';
+        testWidgets(id, (t) async {
+          final rig = MidiScreenRig()
+            ..bluetooth!.access = access
+            ..bluetooth!.paired = 1;
+          await pumpOverflowScreen(
+            t,
+            screen: rig.screen,
+            repo: ctx.repo,
+            cue: ctx.cue,
+            language: lang,
+            scale: scale,
+          );
+          rig.port.appear('a');
+          await t.pump();
+          final connect = find.byKey(const Key('midi-bluetooth-connect'));
+          await t.ensureVisible(connect);
+          await t.pump();
+          await t.tap(connect);
+          await t.pump();
+          await t.pump(const Duration(seconds: 1));
+          if (access == MidiBluetoothAccess.ready) {
+            rig.bluetooth!.list!.complete(false);
+            await t.pump();
+            await t.pump();
+          }
+          expect(find.byKey(const Key('midi-timing')), findsOneWidget);
+          final error = t.takeException();
+          final clipped = clippedParagraphs(t);
+          await t.pumpWidget(const SizedBox());
+          await t.pump();
+          rig.keyboard.dispose();
+          expect(error, isNull, reason: '$id: $error');
+          expect(clipped, isEmpty, reason: '$id: $clipped');
         });
       }
     }
