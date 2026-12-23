@@ -23,8 +23,8 @@
       "tr": "4. bölüm, iki el: yeni bir sekiz ölçülük parça, ♩=76. 5. bölüm, deşifre: denemenden önce çalınmayan yeni bir sekiz ölçülük dizi, ♩=66."
     },
     {
-      "en": "In every part only one new note starts at a time. With a MIDI keyboard connected, MIDI gives the result.",
-      "tr": "Her bölümde aynı anda yalnız bir yeni nota başlar. MIDI klavye bağlıysa sonucu MIDI verir."
+      "en": "In every part only one new note starts at a time. A connected keyboard or the microphone gives the result; you choose on the page.",
+      "tr": "Her bölümde aynı anda yalnız bir yeni nota başlar. Sonucu bağlı klavye ya da mikrofon verir; sayfada sen seçersin."
     },
     {
       "en": "The lines of parts 4 and 5 are new at every attempt, and you can take the parts in separate sessions.",
@@ -134,8 +134,8 @@
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "Each part passes on its own at its target tempo: at least 85% of the notes right. Timing counts only with a connected keyboard whose delay was measured. Notes that are not heard clearly count as missed, and extra keys count as mistakes.",
-        "tr": "Her bölüm kendi hedef temposunda, kendi başına geçer: notaların en az %85'i doğru. Zamanlama yalnız gecikmesi ölçülmüş bağlı bir klavyeyle sayılır. Net duyulmayan notalar çalınmamış, fazladan basılan tuşlar hata sayılır."
+        "en": "Each part passes on its own at its target tempo: at least 85% of the notes right. With a connected keyboard whose delay was measured, at least 80% of the notes must also be in time. Notes that are not heard clearly count as missed, and extra keys count as mistakes.",
+        "tr": "Her bölüm kendi hedef temposunda, kendi başına geçer: notaların en az %85'i doğru. Gecikmesi ölçülmüş bağlı bir klavyeyle çalarsan notaların en az %80'i zamanında da olmalı. Net duyulmayan notalar çalınmamış, fazladan basılan tuşlar hata sayılır."
       }
     }
   },

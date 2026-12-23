@@ -10,7 +10,7 @@ abstract final class ProgressSyncCopy {
   );
   static const UiCopy body = (
     'Keeps your lesson progress the same on every phone where you sign in to this account and turn this on. Your lesson results, self-checks and test parts are then also stored in your Yula Lab account. Sound and video are never part of it.',
-    'Bu hesapla giriş yapıp bunu açtığın her telefonda ders ilerlemeni aynı tutar. Ders sonuçların, öz denetimlerin ve test bölümlerin o zaman Yula Lab hesabında da saklanır. Ses ve video buna hiçbir zaman dahil değildir.',
+    'Bu hesapla giriş yapıp bunu açtığın her telefonda ders ilerlemeni aynı tutar. Ders sonuçların, öz-kontrollerin ve test bölümlerin o zaman Yula Lab hesabında da saklanır. Ses ve video buna hiçbir zaman dahil değildir.',
   );
   static const UiCopy off = (
     'Off. New results are saved on this phone only. Turning this off does not delete what is already in your account.',
@@ -78,7 +78,7 @@ abstract final class ProgressSyncCopy {
     'Bu telefonda, ilerlemesi hesabından silinmiş dersler için hesabında olmayan sonuçlar var. Ders: {v0}. Sen karar verene kadar gönderilmezler.',
   );
   static const UiCopy olderKeep = ('Add them to my account', 'Hesabıma ekle');
-  static const UiCopy olderDrop = ('Delete them here', 'Buradan sil');
+  static const UiCopy olderDrop = ('Delete them from this phone', 'Bu telefondan sil');
   static const UiCopy olderDropConfirm = (
     'Deletes these results from this phone. They are in no other place, and this cannot be undone.',
     'Bu sonuçları bu telefondan siler. Başka bir yerde kayıtlı değiller ve bu işlem geri alınamaz.',
@@ -97,13 +97,13 @@ abstract final class ProgressSyncCopy {
   );
   static const UiCopy resetEverywhereBody = (
     'Deletes your lesson progress, self-checks and passed test parts from this phone, from your account and from your other phones that sync. This cannot be undone. Your account itself stays.',
-    'Ders ilerlemeni, öz denetimlerini ve geçtiğin test bölümlerini bu telefondan, hesabından ve eşitlenen diğer telefonlarından siler. Bu işlem geri alınamaz. Hesabının kendisi kalır.',
+    'Ders ilerlemeni, öz-kontrollerini ve geçtiğin test bölümlerini bu telefondan, hesabından ve eşitlenen diğer telefonlarından siler. Bu işlem geri alınamaz. Hesabının kendisi kalır.',
   );
 
   /// The same answer, given to [resetQuestion]: practice after the reset stays.
   static const UiCopy resetAnswerBody = (
     'Deletes the lesson progress, self-checks and passed test parts in your account, also from your other phones that sync. What you practised on this phone after the reset stays. This cannot be undone. Your account itself stays.',
-    'Hesabındaki ders ilerlemesini, öz denetimleri ve geçilen test bölümlerini siler; eşitlenen diğer telefonlarından da. Sıfırlamadan sonra bu telefonda çalıştıkların kalır. Bu işlem geri alınamaz. Hesabının kendisi kalır.',
+    'Hesabındaki ders ilerlemesini, öz-kontrolleri ve geçilen test bölümlerini siler; eşitlenen diğer telefonlarından da. Sıfırlamadan sonra bu telefonda çalıştıkların kalır. Bu işlem geri alınamaz. Hesabının kendisi kalır.',
   );
   static const UiCopy guestOffer = (
     'This phone has lesson progress made without signing in. It is not in your account.',

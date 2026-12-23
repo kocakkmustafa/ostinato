@@ -23,8 +23,8 @@
       "tr": "Yalnız aşağı vuruş kullan ve küçük tut: pena yalnız üç pes telin üstünden geçsin. Hızı mümkün kılan küçük vuruşlardır."
     },
     {
-      "en": "The app checks the timing of every stroke and the shape of the ringing chords. Palm-muted notes get no pitch check.",
-      "tr": "Uygulama her vuruşun zamanlamasını ve çınlayan akorların şeklini kontrol eder. Palm mute notalara perde kontrolü yapılmaz."
+      "en": "Listen to the timing of every stroke and to the ringing chords yourself. Palm-muted notes have no clear pitch.",
+      "tr": "Her vuruşun zamanlamasını ve çınlayan akorları kendin dinle. Palm mute notaların net bir perdesi yoktur."
     },
     {
       "en": "Fast downstrokes tire the forearm. Play in short sets; if the forearm or wrist tightens, lower the tempo and shake the hand loose.",
@@ -42,8 +42,8 @@
     "measurement": ["M"],
     "engineSteps": ["A3", "A4"],
     "task": {
-      "en": "Play the eight bars along with the backing, all downstrokes. '(pm)' means palm-muted eighths; the other chords ring open. Start at ♩=100 and move up in steps of 5 to ♩=110.",
-      "tr": "Sekiz ölçüyü eşlikle birlikte, hep aşağı vuruşla çal. '(pm)' palm mute sekizlik demektir; diğer akorlar açık çınlar. ♩=100'den başla, 5'er adımla ♩=110'a çık."
+      "en": "Play the eight bars with a metronome or counting aloud, all downstrokes. '(pm)' means palm-muted eighths; the other chords ring open. Start at ♩=100 and move up in steps of 5 to ♩=110.",
+      "tr": "Sekiz ölçüyü metronomla ya da sesli sayarak, hep aşağı vuruşla çal. '(pm)' palm mute sekizlik demektir; diğer akorlar açık çınlar. ♩=100'den başla, 5'er adımla ♩=110'a çık."
     },
     "sequence": "4/4: E5(pm) ee ee ee G5 q | E5(pm) ee ee A5 q G5 q | E5(pm) ee ee ee G5 q | E5(pm) ee ee D5 q C5 q | A5(pm) ee ee ee C5 q | A5(pm) ee ee D5 q C5 q | E5(pm) ee ee ee G5 q | A5 q G5 q E5 h",
     "tempo": { "open": 100, "target": 110 },

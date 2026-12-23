@@ -23,8 +23,8 @@
       "tr": "17–24. ölçüler, yine A bölümü: ölçü başına bir akor, her ölçüde çimdik. 23. ölçü F ile G'yi böler; parça çalan bir C çimdiğiyle biter."
     },
     {
-      "en": "Learn each section on its own before you join them. Passing this checkpoint completes the Acoustic track lessons; the track test comes next.",
-      "tr": "Birleştirmeden önce her bölümü ayrı öğren. Bu geçiş, Akustik kol derslerini tamamlar; sırada kol testi var."
+      "en": "Learn each section on its own before you join them. Finishing this lesson completes the Acoustic track lessons; the track test comes next.",
+      "tr": "Birleştirmeden önce her bölümü ayrı öğren. Bu dersi bitirmek Akustik kol derslerini tamamlar; sırada kol testi var."
     }
   ],
   "referenceAudio": {
@@ -35,11 +35,12 @@
     }
   },
   "practice": {
+    "goBack": ["gtr-s4-m19a-06", "gtr-s4-m19a-11"],
     "measurement": ["M!"],
     "engineSteps": ["A2", "A3"],
     "task": {
-      "en": "Play the 24 bars with the click at ♩=72 in eighth notes. A slash marks two notes plucked together; h marks a hammer-on and p a pull-off. The last C pinch rings for the whole bar.",
-      "tr": "24 ölçüyü klikle ♩=72'de sekizliklerle çal. Eğik çizgi birlikte çekilen iki notayı, h çekici, p çekmeyi gösterir. Son C çimdiği ölçünün tamamı boyunca çalsın."
+      "en": "Play the 24 bars with a metronome or counting aloud at ♩=72 in eighth notes. A slash marks two notes plucked together; h marks a hammer-on and p a pull-off. The last C pinch rings for the whole bar.",
+      "tr": "24 ölçüyü metronomla ya da sesli sayarak ♩=72'de sekizliklerle çal. Eğik çizgi birlikte çekilen iki notayı, h çekici, p çekmeyi gösterir. Son C çimdiği ölçünün tamamı boyunca çalsın."
     },
     "sequence": "C3/E4 C4 E3 E4 C3 C4 E3 E4 | C3 C4 E3 E4 C3 C4 E3 E4 | A2/E4 C4 E3 E4 A2 C4 E3 E4 | A2 C4 E3 E4 A2 C4 E3 E4 | F2/F4 C4 F3 F4 F2 C4 F3 F4 | F2 C4 F3 F4 F2 C4 F3 F4 | G2/G4 B3 D3 G4 G2 B3 D3 G4 | G2 B3 D3 G4 G2 B3 D3 G4 || A2 G3 h A3 C4 E3 G3 h A3 C4 | E2 G3 B3 h D4 E3 G3 D4 p B3 | A2 C4 p B3 G3 E3 C4 p B3 G3 | E2 G♯3 B3 E4 E3 G♯3 B3 G♯3 | A2 G3 h A3 C4 E3 G3 h A3 E4 | E2 G3 B3 h D4 E3 G3 D4 E4 | D3 A3 D4 F4 A2 A3 D4 F4 | G2 B3 D3 G4 G2 B3 D3 G4 || C3/E4 C4 E3 E4 C3 C4 E3 E4 | A2/E4 C4 E3 E4 A2 C4 E3 E4 | F2/F4 C4 F3 F4 F2 C4 F3 F4 | G2/G4 B3 D3 G4 G2 B3 D3 G4 | C3/E4 C4 E3 E4 C3 C4 E3 E4 | A2/E4 C4 E3 E4 A2 C4 E3 E4 | F2/F4 C4 F3 F4 G2/G4 B3 D3 G4 | C3/E4",
     "tempo": { "open": 72, "target": 72 },

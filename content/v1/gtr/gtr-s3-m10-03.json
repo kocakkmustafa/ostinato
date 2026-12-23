@@ -38,8 +38,8 @@
     "measurement": ["M"],
     "engineSteps": ["A3", "A4"],
     "task": {
-      "en": "Play four quarter notes on each chord with the click: E5, G5, A5, G5. Start at ♩=70 and move up to ♩=80. Slide between G5 and A5 without lifting the shape.",
-      "tr": "Klikle her akorda dört dörtlük çal: E5, G5, A5, G5. ♩=70'te başla, ♩=80'e çık. G5 ile A5 arasında şekli kaldırmadan kay."
+      "en": "Play four quarter notes on each chord with a metronome or counting aloud: E5, G5, A5, G5. Start at ♩=70 and move up to ♩=80. Slide between G5 and A5 without lifting the shape.",
+      "tr": "Metronomla ya da sesli sayarak her akorda dört dörtlük çal: E5, G5, A5, G5. ♩=70'te başla, ♩=80'e çık. G5 ile A5 arasında şekli kaldırmadan kay."
     },
     "sequence": "4/4: E5 q q q q | G5 q q q q | A5 q q q q | G5 q q q q",
     "tempo": { "open": 70, "target": 80 },

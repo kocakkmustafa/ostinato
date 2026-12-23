@@ -115,8 +115,8 @@
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "Each part passes on its own. Keyboard: at least 7 of 8 keys right. Right hand and left hand: at least 80% of the notes right at the target tempo; timing counts only with a connected keyboard whose delay was measured. Rhythm reading: at least 75% of the claps in time with the click. Notes that are not heard clearly count as missed, and extra keys count as mistakes.",
-        "tr": "Her bölüm kendi başına geçer. Klavye: 8 tuşun en az 7'si doğru. Sağ el ve sol el: hedef tempoda notaların en az %80'i doğru; zamanlama yalnız gecikmesi ölçülmüş bağlı bir klavyeyle sayılır. Ritim okuma: alkışların en az %75'i klikle aynı anda. Net duyulmayan notalar çalınmamış, fazladan basılan tuşlar hata sayılır."
+        "en": "Each part passes on its own. Keyboard: at least 7 of 8 keys right. Right hand and left hand: at least 80% of the notes right at the target tempo. With a connected keyboard whose delay was measured, at least 75% of the notes must also be in time. Rhythm reading: at least 75% of all claps in time with the click at ♩=70. Notes that are not heard clearly count as missed, and extra keys count as mistakes.",
+        "tr": "Her bölüm kendi başına geçer. Klavye: 8 tuşun en az 7'si doğru. Sağ el ve sol el: hedef tempoda notaların en az %80'i doğru. Gecikmesi ölçülmüş bağlı bir klavyeyle çalarsan notaların en az %75'i zamanında da olmalı. Ritim okuma: ♩=70'te bütün alkışların en az %75'i klikle aynı anda. Net duyulmayan notalar çalınmamış, fazladan basılan tuşlar hata sayılır."
       },
       "minCorrect": 7
     }

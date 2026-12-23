@@ -38,8 +38,8 @@
     "measurement": ["M"],
     "engineSteps": ["A3", "A4"],
     "task": {
-      "en": "Play the four-bar riff with the accompaniment, all downstrokes. Mute the E5 eighths and let the other chords ring. Start at ♩=80 and move up to ♩=90.",
-      "tr": "Dört ölçülük riff'i eşlikle çal, hepsi aşağı pena. E5 sekizlikleri kıs, diğer akorlar çalsın. ♩=80'de başla, ♩=90'a çık."
+      "en": "Play the four-bar riff with a metronome or counting aloud, all downstrokes. Mute the E5 eighths and let the other chords ring. Start at ♩=80 and move up to ♩=90.",
+      "tr": "Dört ölçülük riff'i metronomla ya da sesli sayarak çal, hepsi aşağı pena. E5 sekizlikleri kıs, diğer akorlar çalsın. ♩=80'de başla, ♩=90'a çık."
     },
     "sequence": "4/4: E5 ee ee A5 h | E5 ee ee G5 h | E5 ee ee A5 q C5 q | D5 q C5 q E5 h",
     "tempo": { "open": 80, "target": 90 },
@@ -52,7 +52,7 @@
     { "en": "The E5 eighths were muted and the other chords rang open.", "tr": "E5 sekizlikler kısıktı, diğer akorlar açık çaldı." },
     { "en": "Each chord change landed on its beat.", "tr": "Her akor geçişi kendi vuruşuna düştü." },
     { "en": "I did not speed up or slow down.", "tr": "Hızlanmadım ya da yavaşlamadım." },
-    { "en": "My strumming matched the reference at the slow tempo.", "tr": "Vuruşum yavaş tempoda referansla aynıydı." }
+    { "en": "My strumming stayed even at the slow tempo.", "tr": "Vuruşum yavaş tempoda eşit kaldı." }
   ],
   "commonErrors": [
     {

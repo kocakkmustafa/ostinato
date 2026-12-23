@@ -38,8 +38,8 @@
     "measurement": ["M"],
     "engineSteps": ["A3", "A4"],
     "task": {
-      "en": "Play the 12 bars with the accompaniment. The tempo counts dotted quarters (big beats): ♩.=50. Headphones help the microphone hear only your guitar.",
-      "tr": "12 ölçüyü eşlikle çal. Tempo noktalı dörtlükleri (büyük vuruşları) sayar: ♩.=50. Kulaklık, mikrofonun yalnız gitarını duymasına yardım eder."
+      "en": "Play the 12 bars with a metronome or counting aloud. The tempo counts dotted quarters (big beats): ♩.=50.",
+      "tr": "12 ölçüyü metronomla ya da sesli sayarak çal. Tempo noktalı dörtlükleri (büyük vuruşları) sayar: ♩.=50."
     },
     "sequence": "12/8: A7 q e q e q e q e | D7 q e q e q e q e | A7 q e q e q e q e | A7 q e q e q e q e | D7 q e q e q e q e | D7 q e q e q e q e | A7 q e q e q e q e | A7 q e q e q e q e | E7 q e q e q e q e | D7 q e q e q e q e | A7 q e q e q e q e | E7 q e q e q e q e",
     "tempo": { "open": 50, "target": 50 },
@@ -51,7 +51,7 @@
   "selfCheck": [
     { "en": "I felt four big beats in every bar.", "tr": "Her ölçüde dört büyük vuruş hissettim." },
     { "en": "The new chord sounded on beat 1.", "tr": "Yeni akor 1. vuruşta çaldı." },
-    { "en": "My strumming matched the reference at the slow tempo.", "tr": "Vuruşum yavaş tempoda referansla aynıydı." }
+    { "en": "My strumming stayed even at the tempo I played.", "tr": "Vuruşum çaldığım tempoda eşit kaldı." }
   ],
   "commonErrors": [
     {

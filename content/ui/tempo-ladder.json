@@ -28,8 +28,8 @@
     },
     {
       "id": "nextRunTarget",
-      "en": "Next run at the target ♩={v0} — that run counts for the gate",
-      "tr": "Sonraki tur hedef tempoda (♩={v0}) — o tur geçiş için sayılır"
+      "en": "Next run at the target ♩={v0}: that run counts for the pass",
+      "tr": "Sonraki tur hedef tempoda (♩={v0}): o tur geçiş için sayılır"
     },
     {
       "id": "held",
@@ -38,13 +38,13 @@
     },
     {
       "id": "targetReached",
-      "en": "Target reached — this run counts for the gate",
-      "tr": "Hedefe ulaşıldı — bu tur geçiş için sayılır"
+      "en": "Target reached: this run counts for the pass",
+      "tr": "Hedefe ulaşıldı: bu tur geçiş için sayılır"
     },
     {
       "id": "targetReachedNeedsFullRun",
-      "en": "Target reached — a full run here counts for the gate",
-      "tr": "Hedefe ulaşıldı — bu tempoda tam bir tur geçiş için sayılır"
+      "en": "Target reached: a full run here counts for the pass",
+      "tr": "Hedefe ulaşıldı: bu tempoda tam bir tur geçiş için sayılır"
     },
     {
       "id": "onlyTargetCompletes",

@@ -272,8 +272,11 @@ void main() {
             final after = V1CourseState(now[course]!, const {}, ticked);
             if (!_open(after).contains(u.id)) closed.add(u.id);
             // The tick itself stays on record.
+            // O2-096: it finishes only what no test or drill can pass.
             for (final id in gates) {
-              expect(after.isDone(now[course]!.lesson(id)!), isTrue);
+              final gate = now[course]!.lesson(id)!;
+              expect(after.checks[id], isNotNull);
+              expect(after.isDone(gate), !gate.passable);
             }
           }
         }

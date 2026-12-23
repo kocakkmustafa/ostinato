@@ -38,8 +38,8 @@
     "measurement": ["M"],
     "engineSteps": ["A4"],
     "task": {
-      "en": "Strum each chord four times: F7, then G7, then A7 at fret 5. After the fourth strum, pluck the chord string by string; the app checks each string. Release the hand between chords.",
-      "tr": "Her akoru dört kez tara: önce F7, sonra G7, sonra 5. perdede A7. Dördüncü taramadan sonra akoru tel tel çek; uygulama her teli kontrol eder. Akorlar arasında eli bırak."
+      "en": "Strum each chord four times: F7, then G7, then A7 at fret 5. After the fourth strum, pluck the chord string by string; listen to each string yourself. Release the hand between chords.",
+      "tr": "Her akoru dört kez tara: önce F7, sonra G7, sonra 5. perdede A7. Dördüncü taramadan sonra akoru tel tel çek; her teli kendin dinle. Akorlar arasında eli bırak."
     },
     "sequence": "F7 F7 F7 F7 | G7 G7 G7 G7 | A7 A7 A7 A7",
     "pass": { "levelDefault": true }

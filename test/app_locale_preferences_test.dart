@@ -490,12 +490,17 @@ void main() {
     // removed: 5 pairs fewer in all, 12019 - 5 = 12014;
     // after its reviews 6 more (shared texts that split): 12020;
     // the 6 texts those reviews replaced are pruned: 12014.
-    // O2-164 adds 53 (PianoCopy: the piano line page): 12014 + 53 = 12067.
+    // O2-095/O2-096: 389 new texts, 318 replaced ones out, 5 more pruned after
+    // the test repair: 12019 + 66 = 12085. With main (O2-155) three voice texts
+    // are left without a user, taken out: 12082.
+    // Both together: 12014 + 65 = 12079; three texts of O2-095 that O2-156 had
+    // reworded for safety as well are out: 12076.
+    // O2-164 adds 53 (PianoCopy: the piano line page): 12076 + 53 = 12129.
     // O2-166: the piano level tests as played parts and true microphone notes in
-    // the lessons, 49 new and 33 unused pairs: 12067 + 49 - 33 = 12083. Its
-    // reviews: 13 new and 7 unused pairs, 12083 + 13 - 7 = 12089.
-    // O2-166, the reading page: 6 new pairs, 12089 + 6 = 12095.
-    expect(appMessageIds, hasLength(12095));
+    // the lessons, 49 new and 33 unused pairs: 12129 + 49 - 33 = 12145. Its
+    // reviews: 13 new and 7 unused pairs, 12145 + 13 - 7 = 12151.
+    // O2-166, the reading page: 6 new pairs, 12151 + 6 = 12157.
+    expect(appMessageIds, hasLength(12157));
     final ids = appMessageIds.values.toSet();
     for (final locale in ostinatoSupportedLocales) {
       final tag = canonicalLanguageTag(locale);

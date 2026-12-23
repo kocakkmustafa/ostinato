@@ -221,7 +221,7 @@ void main() {
         expect(l, findsOneWidget);
         expect(
           (t.widget(l) as Text).data,
-          'Son koşu ölçülmedi; basamağa sayılmadı',
+          'Son tur ölçülmedi; basamağa sayılmadı',
         );
         expect(find.byKey(const Key('ghost-suggestion')), findsNothing);
         expect(_stems.hasMatch(_allText(t)), isFalse, reason: _allText(t));

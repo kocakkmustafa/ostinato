@@ -38,8 +38,8 @@
     "measurement": ["M"],
     "engineSteps": ["A4"],
     "task": {
-      "en": "Strike E5 four times, then G5 four times, then A5 four times, in your own time. Then pluck each chord string by string; the app checks each string.",
-      "tr": "Kendi hızında E5'i dört kez, sonra G5'i dört kez, sonra A5'i dört kez vur. Sonra her akoru tel tel çek; uygulama her teli kontrol eder."
+      "en": "Strike E5 four times, then G5 four times, then A5 four times, in your own time. Then pluck each chord string by string; listen to each string yourself.",
+      "tr": "Kendi hızında E5'i dört kez, sonra G5'i dört kez, sonra A5'i dört kez vur. Sonra her akoru tel tel çek; her teli kendin dinle."
     },
     "sequence": "E5 E5 E5 E5 | G5 G5 G5 G5 | A5 A5 A5 A5",
     "pass": { "levelDefault": true }

@@ -48,6 +48,8 @@ class PracticeLoopScreen extends StatefulWidget {
     required this.lesson,
     required this.progress,
     this.hasNextLesson = false,
+    this.testTry = false,
+    this.opensModule = false,
     this.controllerFactory,
     this.onSessionFinished,
     this.setupStore,
@@ -101,9 +103,8 @@ class PracticeLoopScreen extends StatefulWidget {
   final ValueChanged<bool>? onPreviewChanged;
 
   /// OST-UX-05b: embedded in the stage shell (default false = unchanged).
-  /// True: no back button (the stage owns back), the start button reads
-  /// "Play", and the reference bar and loop switch are left to the stage's
-  /// tool shelf (same controller, same widgets).
+  /// True: no back button, the start button reads "Play"; the reference bar
+  /// and loop switch are in the stage's tool shelf (same widgets).
   final bool stageMode;
 
   /// Stage only (OST-UX-05f): the microphone is refused, so the strip says
@@ -129,7 +130,11 @@ class PracticeLoopScreen extends StatefulWidget {
   /// run that has a summary, before the result screen opens.
   final void Function(PracticeSessionFinished event)? onSessionFinished;
   final V1PracticeProgress progress;
-  final bool hasNextLesson;
+  final bool hasNextLesson, opensModule; // a pass opens the next module
+
+  /// O2-166: a part of a piano test. It starts at the target tempo, the only
+  /// one it can pass at, and the pass share counts over every note.
+  final bool testTry;
 
   /// FK2 setting; defaults to the device file (off unless turned on).
   final OwnRecordingPreference? ownRecordingPreference;
@@ -174,11 +179,15 @@ class _PracticeLoopScreenState extends State<PracticeLoopScreen>
   late final bool _freeTempo = _tempo == null;
   late final PracticeTempo _initialTempo = _freeTempo
       ? PracticeTempo(openBpm: 60, targetBpm: 60)
-      : PracticeTempo(openBpm: _tempo!.open, targetBpm: _tempo.target);
-  late final PassCriteria _criteria = PassCriteria.forLesson(
-    widget.lesson,
-    score: _score,
+      : PracticeTempo(
+          openBpm: widget.testTry ? _tempo!.target : _tempo!.open,
+          targetBpm: _tempo.target,
+        );
+  late final PassCriteria _criteria = _criteriaOf(
+    PassCriteria.forLesson(widget.lesson, score: _score),
   );
+  PassCriteria _criteriaOf(PassCriteria level) =>
+      widget.testTry ? level.ofAll(_score.events.length) : level;
 
   /// FK6: per lesson session, never stored; starts at the current tempo.
   late final TempoLadder _ladder = TempoLadder.forLesson(

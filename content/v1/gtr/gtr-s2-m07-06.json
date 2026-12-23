@@ -23,8 +23,8 @@
       "tr": "Dsus4: x-x-0-2-3-3. 2. parmağı kaldır, 1. parmağı 3. tel 2. perdeye koy. 4.–1. telleri çal."
     },
     {
-      "en": "Strum four down strokes per bar with the accompaniment.",
-      "tr": "Eşlikle her ölçüde dört aşağı vuruş yap."
+      "en": "Strum four down strokes per bar at a steady tempo.",
+      "tr": "Sabit tempoda her ölçüde dört aşağı vuruş yap."
     }
   ],
   "referenceAudio": {
@@ -38,8 +38,8 @@
     "measurement": ["M"],
     "engineSteps": ["A3", "A4"],
     "task": {
-      "en": "Play the 8 bars with the accompaniment, four down strums per bar, changing on beat 1. Headphones help the microphone hear only your guitar.",
-      "tr": "8 ölçüyü eşlikle çal; her ölçüde dört aşağı vuruş yap ve akoru 1. vuruşta değiştir. Kulaklık, mikrofonun yalnız gitarını duymasına yardım eder."
+      "en": "Play the 8 bars with a metronome or counting aloud, four down strums per bar, changing on beat 1.",
+      "tr": "8 ölçüyü metronomla ya da sesli sayarak çal; her ölçüde dört aşağı vuruş yap ve akoru 1. vuruşta değiştir."
     },
     "sequence": "4/4: G | Cadd9 | Dsus4 | Cadd9 | G | Cadd9 | Dsus4 | G",
     "tempo": { "open": 70, "target": 70 },
@@ -51,7 +51,7 @@
   "selfCheck": [
     { "en": "Fingers 3 and 4 stayed down through all three chords.", "tr": "3. ve 4. parmak üç akorda da basılı kaldı." },
     { "en": "The new chord sounded on beat 1.", "tr": "Yeni akor 1. vuruşta çaldı." },
-    { "en": "My strumming matched the reference at the slow tempo.", "tr": "Vuruşum yavaş tempoda referansla aynıydı." }
+    { "en": "My strumming stayed even at the tempo I played.", "tr": "Vuruşum çaldığım tempoda eşit kaldı." }
   ],
   "commonErrors": [
     {

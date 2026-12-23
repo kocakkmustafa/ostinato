@@ -38,8 +38,8 @@
     "measurement": ["M", "Ö"],
     "engineSteps": ["A4"],
     "task": {
-      "en": "Lay the barre at fret 1 and pluck strings 6 to 1 one by one; the app checks each string. Release the hand between tries and stop after four tries. Then tick the checklist.",
-      "tr": "1. perdeye barre'ı yatır ve 6'dan 1'e telleri tek tek çek; uygulama her teli kontrol eder. Denemeler arasında eli bırak ve dört denemeden sonra dur. Sonra kontrol listesini işaretle."
+      "en": "Lay the barre at fret 1 and pluck strings 6 to 1 one by one; listen to each string yourself. Release the hand between tries and stop after four tries. Then tick the checklist.",
+      "tr": "1. perdeye barre'ı yatır ve 6'dan 1'e telleri tek tek çek; her teli kendin dinle. Denemeler arasında eli bırak ve dört denemeden sonra dur. Sonra kontrol listesini işaretle."
     },
     "sequence": "F2 B♭2 E♭3 A♭3 C4 F4",
     "pass": { "levelDefault": true }
