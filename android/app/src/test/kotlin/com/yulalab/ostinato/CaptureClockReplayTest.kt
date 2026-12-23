@@ -109,6 +109,16 @@ class CaptureClockReplayTest {
     assertTrue("$steps", steps.all { abs(it) <= CaptureClock.STEP_US + 1 })
   }
 
+  /** After a real loss the buffer is seen empty only now and then: two or three times a second. */
+  @Test fun aLossWithFewEmptyMomentsIsFound() {
+    val rows = made(List(100) { 5_000L }) { if (it > 40L * block) 1_100_000L else 1_000_000L }
+      .mapIndexed { i, row -> row.copy(waiting = if (i < 40 || i % 5 == 0) 0 else -1) }
+    val starts = starts(rows)
+    val holes = holes(starts)
+    assertEquals("$holes", 1, holes.size)
+    assertEquals(100_000.0, holes.single().toDouble(), 25_000.0)
+  }
+
   @Test fun aReaderThatStaysBehindForeverIsNoLoss() {
     val steps = steps(starts(made(List(20) { 5_000L } + List(400) { 150_000L })))
     assertTrue("$steps", steps.all { abs(it) <= CaptureClock.STEP_US + 1 })

@@ -90,8 +90,8 @@ internal class CaptureClock(
       }
       else -> known
     }
-    // A disturbance that is over, or that can not be judged now, says nothing about the next one.
-    if (!whole || leastLate - origin <= HOLE_US) lateUs = null
+    // A disturbance that is over, or without any empty moment left, says nothing about the next one.
+    if (empties.isEmpty() || leastLate - origin <= HOLE_US) lateUs = null
     originUs = origin
     lastCount = count
     return if (settled) origin + us(before) else null
