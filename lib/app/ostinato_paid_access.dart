@@ -47,11 +47,19 @@ Future<bool> requireOstinatoPaidAccess(
   }
 }
 
+/// The membership could not be checked: no answer from the server and no
+/// confirmed one of the last seven days. Not a "no": nothing paid opens, and
+/// nothing is offered for sale either (O2-059).
+final class MembershipNotChecked implements Exception {
+  const MembershipNotChecked();
+}
+
 /// Side-effect free read of the paid-access fact (no sign-in screen, no
-/// membership page, no snack bar): true only for a signed-in account whose
-/// membership the server reports active, and who is still the same account
-/// when the answer arrives. Any error is false (fail closed). With sales
-/// closed nothing is gated.
+/// membership page, no snack bar). Three answers: true only for a signed-in
+/// account whose membership the server reports active and who is still the
+/// same account when the answer arrives; false for "not a member"; and
+/// [MembershipNotChecked] when the question failed. With sales closed nothing
+/// is gated.
 Future<bool> ostinatoHasPaidAccess(
   MotionAccountClient account, {
   required bool salesAvailable,
@@ -63,6 +71,7 @@ Future<bool> ostinatoHasPaidAccess(
     return await account.hasActiveMembership() &&
         account.currentUser?.id == userId;
   } on Object {
-    return false;
+    if (account.currentUser?.id != userId) return false;
+    throw const MembershipNotChecked();
   }
 }

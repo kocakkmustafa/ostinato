@@ -14,15 +14,14 @@ import 'drill_copy.dart';
 
 /// Text drawn on a canvas does not follow the bold setting by itself, and a
 /// very large size would leave the drawing: it grows up to 1.6 times.
-TextStyle _figureText(
-  BuildContext context,
-  double size,
-  Color color,
-) => monoText(
-  size: MediaQuery.textScalerOf(context).clamp(maxScaleFactor: 1.6).scale(size),
-  weight: MediaQuery.boldTextOf(context) ? FontWeight.w700 : FontWeight.w500,
-  color: color,
-);
+TextStyle _figureText(BuildContext context, double size, Color color) {
+  final scaler = MediaQuery.textScalerOf(context).clamp(maxScaleFactor: 1.6);
+  return monoText(
+    size: scaler.scale(size),
+    weight: MediaQuery.boldTextOf(context) ? FontWeight.w700 : FontWeight.w500,
+    color: color,
+  );
+}
 
 void _paintText(Canvas canvas, String text, TextStyle style, Offset centre) {
   final tp = TextPainter(
@@ -191,10 +190,11 @@ class GuitarPartsAnswer extends StatelessWidget {
         const half = OstinatoSize.touch / 2;
         double x(GuitarSpot s) =>
             (s.button * width).clamp(half, width - half).toDouble();
+        double top(GuitarSpot s) => s.above ? 0 : drawing + OstinatoSize.touch;
         return Center(
           child: SizedBox(
             width: width,
-            height: drawing + OstinatoSize.touch * 2,
+            height: OstinatoSize.touch + drawing + OstinatoSize.touch,
             child: Stack(
               children: [
                 Positioned.fill(
@@ -213,9 +213,7 @@ class GuitarPartsAnswer extends StatelessWidget {
                 for (var i = 0; i < parts.length; i++)
                   Positioned(
                     left: x(guitarSpots[parts[i]]!) - half,
-                    top: guitarSpots[parts[i]]!.above
-                        ? 0
-                        : drawing + OstinatoSize.touch,
+                    top: top(guitarSpots[parts[i]]!),
                     width: OstinatoSize.touch,
                     height: OstinatoSize.touch,
                     child: _point(context, palette, i),
