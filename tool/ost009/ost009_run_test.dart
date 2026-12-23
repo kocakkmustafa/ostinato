@@ -3,7 +3,7 @@
 //
 //   OST009_MANIFEST=<manifest.json> OST009_OUT=<çıktı dizini, depo DIŞI> \
 //   [OST009_MODE=urun|k6] [OST009_MAX_NOTES=<n>] [OST009_LABEL=<etiket>] \
-//   [OST009_TITLE=<başlık>] [OST009_GATE_CONFIG=<yol>] \
+//   [OST009_TITLE=<başlık>] [OST009_GATE_CONFIG=<yol>] [OST009_RUN=<koşu adı>] \
 //     flutter test tool/ost009/ost009_run_test.dart
 //
 // Neden `flutter test`: ürün yolu `tunings.dart` → `ui_copy.dart` →
@@ -23,6 +23,7 @@ import 'package:flutter_test/flutter_test.dart';
 import '../audio_fixture_io.dart';
 import 'aggregate.dart';
 import 'engine.dart';
+import 'engine_identity.dart';
 import 'evaluate.dart';
 import 'gate_replay.dart';
 import 'manifest.dart';
@@ -148,7 +149,12 @@ void main() {
       observationConfig: obs,
       maxNotesPerRecording: maxNotes,
     );
-    final result = aggregate(out, label: label);
+    // O2-068: sayı, onu üreten motora aittir (engine_identity.dart).
+    final result = {
+      ...aggregate(out, label: label),
+      'ad': _env('OST009_RUN', or: outDir.split('/').last),
+      'motor': engineIdentity(),
+    };
     File(
       '$outDir/sonuc.json',
     ).writeAsStringSync(const JsonEncoder.withIndent('  ').convert(result));

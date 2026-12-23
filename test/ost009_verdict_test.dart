@@ -1,0 +1,450 @@
+// O2-068: the verdict of the release. Rules first (hand-counted cells), then
+// the tie: the checked-in page, JSON and constant must be what the checked-in
+// runs give for the listening engine of this very source tree.
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+
+import '../tool/ost009/engine_identity.dart';
+import '../tool/ost009/listening_evidence.dart';
+import '../tool/ost009/metrics.dart';
+import '../tool/ost009/verdict.dart';
+import '../tool/ost009/verdict_files.dart';
+import '../tool/ost009/verdict_report.dart';
+
+const _engine = 'this-engine';
+
+Json _rate(int s, int n) => wilson95(s, n).toJson();
+
+Json _p95(double v, double hi, {int n = 162, int blocks = 54}) => {
+  'n': n,
+  'kume': blocks,
+  'deger': v,
+  'ga_alt': v,
+  'ga_ust': hi,
+};
+
+/// A phone cell as `aggregate()` writes it.
+Json _cell(
+  String device,
+  String instrument,
+  String room, {
+  int notes = 96,
+  int skipped = 0,
+  int correct = 80,
+  int different = 1,
+  int wrongAccepts = 0,
+  double a1Upper = 4,
+  int tuning = 162,
+}) => {
+  'cihaz': device,
+  'enstruman': instrument,
+  'ortam': room,
+  'kaynak': 'recorded',
+  'lisans': ['own'],
+  'kapsam': {
+    'nota': {
+      'manifest': notes + skipped,
+      'olculen': notes,
+      'atlanan': skipped,
+      'hatali': 0,
+      'secilmedi': 0,
+    },
+    'akort': {
+      'manifest': tuning,
+      'olculen': tuning,
+      'atlanan': 0,
+      'hatali': 0,
+      'secilmedi': 0,
+    },
+  },
+  'nota_pratik': {
+    'olay': notes,
+    'kume': notes ~/ 2,
+    'hedef_perde': 26,
+    'yanlis_kabul_perde': wrongAccepts,
+    'dogru': _rate(correct, notes),
+    'farkli_nota': _rate(different, notes),
+    'duyulamadi': _rate(notes - correct - different, notes),
+    'yanlis_kabul_birlesik': _rate(wrongAccepts, notes),
+    'yanlis_hukum_(o3)': _rate(different + wrongAccepts, notes),
+  },
+  'akort': {
+    'kume': tuning ~/ 3,
+    'mutlak_hata_cent': {
+      'p95': _p95(3, a1Upper, n: tuning, blocks: tuning ~/ 3),
+    },
+    'ilk_guvenli_okuma_ms': {
+      'p95': _p95(1500, 1700, n: tuning, blocks: tuning ~/ 3),
+    },
+    'ret': _rate(2, tuning),
+    'tel_dogru': _rate(tuning - 2, tuning - 2),
+    'yanlis_hukum_(o3)': _rate(1, tuning),
+    'bant': {
+      'akortlu_sinif_(|ref|<=2c)': {
+        'n': tuning ~/ 3,
+        'kume': tuning ~/ 9,
+        'akortlu_denen': _rate(tuning ~/ 3, tuning ~/ 3),
+      },
+      'akortsuz_sinif_(|ref|>=8c)': {
+        'n': tuning * 2 ~/ 3,
+        'kume': tuning * 2 ~/ 9,
+        'yanlis_akortlu': _rate(0, tuning * 2 ~/ 3),
+        'yanlis_yon': _rate(0, tuning * 2 ~/ 3),
+      },
+    },
+  },
+  'onset': {
+    'kayit': 72,
+    'referans': 144,
+    'eslesen': 140,
+    'kacan': 4,
+    'fazla': 2,
+    'F': _p95(.979, .99, n: 144, blocks: 72),
+    'hata_ms_mutlak': {'p95': _p95(20, 25, n: 140, blocks: 72)},
+  },
+  'baslangic': {
+    'dosyanin_ilk_notasi': {
+      'duyulamadi': _rate(1, 3),
+      'atak_bulunamadi': _rate(1, 3),
+    },
+    'ayrik': {'duyulamadi': _rate(14, 93), 'atak_bulunamadi': _rate(9, 93)},
+    'bagli': {'duyulamadi': _rate(0, 0), 'atak_bulunamadi': _rate(0, 0)},
+  },
+};
+
+Json _run(List<Json> cells, {String engine = _engine}) => {
+  'schema': kRunSchema,
+  'ad': 'hand-made',
+  'motor': engine,
+  'hucreler': cells,
+};
+
+Json _verdict(List<Json> cells, {String engine = _engine}) =>
+    buildVerdict([_run(cells, engine: engine)], engine: _engine);
+
+Json _phone(Json verdict, String id) => (verdict['phoneCells']! as List)
+    .cast<Json>()
+    .firstWhere((c) => c['cell'] == id);
+
+Json _row(Json cell, String id) =>
+    (cell['criteria']! as List).cast<Json>().firstWhere((r) => r['id'] == id);
+
+String _decision(Json verdict) =>
+    (verdict['card']! as Map)['decision'] as String;
+
+void main() {
+  group('rules', () {
+    test('no recording: every planned row stands as not measured', () {
+      final v = buildVerdict(const [], engine: _engine);
+      final cells = (v['phoneCells']! as List).cast<Json>();
+      expect(cells, hasLength(18));
+      for (final c in cells) {
+        expect(c['support'], 'notMeasured');
+        for (final r in (c['criteria']! as List).cast<Json>()) {
+          expect(r['state'], 'notMeasured', reason: '${c['cell']} ${r['id']}');
+          expect(r['n'], isNull);
+          expect(r['value'], isNull);
+        }
+      }
+      expect(_decision(v), 'notMeasured');
+      expect(v['negativeSets'], hasLength(8));
+      expect(v['suggestedLimits'], isEmpty);
+      final page = renderVerdict(v);
+      expect(page, contains('| C1·GTR·O2 | ANA-1 | notMeasured | 0 of 96'));
+      expect(page, isNot(contains('NaN')));
+    });
+
+    test('the parts of a denominator add up to the plan', () {
+      final v = _verdict([
+        _cell('C1', 'GTR', 'O2', notes: 90, skipped: 4, correct: 80),
+      ]);
+      final d = _phone(v, 'C1·GTR·O2')['denominators']! as Map;
+      expect(d['notes'], {
+        'planned': 96,
+        'measured': 90,
+        'skipped': 4,
+        'failed': 0,
+        'notSampled': 0,
+        'notDelivered': 2,
+      });
+      final n = (d['notes'] as Map).cast<String, int>();
+      expect(
+        n.entries
+            .where((e) => e.key != 'planned')
+            .fold(0, (s, e) => s + e.value),
+        n['planned'],
+      );
+    });
+
+    test('more events than planned is an error, not a better number', () {
+      expect(
+        () => _verdict([_cell('C1', 'GTR', 'O1', notes: 33, tuning: 54)]),
+        throwsStateError,
+      );
+    });
+
+    test('H-10: 0 of 96 in both cells opens, 1 of 96 in one removes', () {
+      final open = _verdict([
+        _cell('C1', 'GTR', 'O2'),
+        _cell('C2', 'GTR', 'O2'),
+      ]);
+      expect(_decision(open), 'open');
+      final row = _row(_phone(open, 'C1·GTR·O2'), 'N4');
+      expect(row['state'], 'met');
+      expect(row['upper95'], closeTo(.038476, 1e-6));
+      final closed = _verdict([
+        _cell('C1', 'GTR', 'O2'),
+        _cell('C2', 'GTR', 'O2', wrongAccepts: 1),
+      ]);
+      expect(_decision(closed), 'remove');
+      expect(_row(_phone(closed, 'C2·GTR·O2'), 'N4')['state'], 'notMet');
+      expect(_phone(closed, 'C2·GTR·O2')['support'], 'ruleNotMet');
+    });
+
+    test('one phone alone never opens the card', () {
+      final v = _verdict([_cell('C1', 'GTR', 'O2')]);
+      expect(_decision(v), 'notMeasured');
+    });
+
+    test('72 notes prove nothing: one more take is asked, not a removal', () {
+      final v = _verdict([
+        _cell('C1', 'GTR', 'O2', notes: 72, correct: 60),
+        _cell('C2', 'GTR', 'O2'),
+      ]);
+      expect(_decision(v), 'askExtraTake');
+      expect(_row(_phone(v, 'C1·GTR·O2'), 'N4')['state'], 'insufficient');
+    });
+
+    test('a run of another engine speaks for nothing but stays visible', () {
+      final v = _verdict([
+        _cell('C1', 'GTR', 'O2'),
+        _cell('C2', 'GTR', 'O2'),
+      ], engine: 'older-engine');
+      expect(_decision(v), 'notMeasured');
+      expect(_phone(v, 'C1·GTR·O2')['support'], 'notMeasured');
+      final info = (v['information']! as List).cast<Json>();
+      expect(info, hasLength(2));
+      expect(info.first['speaksForThisEngine'], isFalse);
+      expect(renderVerdict(v), contains('another engine than this release'));
+    });
+
+    test('a public recording is information: no rule, no proposal', () {
+      final v = _verdict([_cell('Studio-mic', 'GTR', 'studio')]);
+      expect(_decision(v), 'notMeasured');
+      final info = (v['information']! as List).cast<Json>().single;
+      for (final r in (info['criteria']! as List).cast<Json>()) {
+        expect(r, isNot(contains('rule')));
+        expect(r, isNot(contains('proposal')));
+        expect(r['state'], anyOf('reported', 'insufficient'));
+      }
+    });
+
+    test('the same cell twice, or one outside the plan, is refused', () {
+      expect(
+        () => _verdict([_cell('C1', 'GTR', 'O2'), _cell('C1', 'GTR', 'O2')]),
+        throwsStateError,
+      );
+      expect(() => _verdict([_cell('C1', 'UKU', 'O2')]), throwsStateError);
+      expect(() => _verdict([_cell('C9', 'GTR', 'O2')]), throwsStateError);
+    });
+
+    test('noise: only abstaining honestly is looked at', () {
+      final v = _verdict([
+        _cell(
+          'C1',
+          'GTR',
+          'O3',
+          notes: 32,
+          correct: 10,
+          different: 2,
+          tuning: 54,
+        ),
+      ]);
+      final c = _phone(v, 'C1·GTR·O3');
+      expect(c['support'], 'abstentionOnly');
+      expect(_row(c, 'N1'), isNot(contains('proposal')));
+      expect(_row(c, 'A1'), isNot(contains('rule')));
+      // 2 of 32 = 6.25 % is over the proposed 5 %, 1 of 54 is not.
+      expect((_row(c, 'O3-N')['proposal']! as Map)['state'], 'notMet');
+      expect((_row(c, 'O3-A')['proposal']! as Map)['state'], 'met');
+    });
+
+    test('tuner band: the limit counts, not the observed value', () {
+      final v = _verdict([
+        _cell('C1', 'GTR', 'O1', notes: 32, correct: 28, tuning: 54),
+        _cell(
+          'C2',
+          'GTR',
+          'O1',
+          notes: 32,
+          correct: 28,
+          tuning: 54,
+          a1Upper: 5.1,
+        ),
+      ]);
+      expect(_row(_phone(v, 'C1·GTR·O1'), 'A1')['state'], 'met');
+      expect(_row(_phone(v, 'C2·GTR·O1'), 'A1')['state'], 'notMet');
+      // 18 strings in tune can never fill a denominator of 30.
+      expect(_row(_phone(v, 'C1·GTR·O1'), 'A4a')['state'], 'insufficient');
+      // N4 has a rule in the main cells only.
+      expect(_row(_phone(v, 'C1·GTR·O1'), 'N4'), isNot(contains('rule')));
+    });
+
+    test('suggested limits: worst sufficient cell, rounded away from us', () {
+      final v = _verdict([
+        _cell('C1', 'GTR', 'O2', a1Upper: 4.1),
+        _cell('C2', 'GTR', 'O2', correct: 70, a1Upper: 3.2),
+        // Three takes of the third phone never pick the worst cell.
+        _cell('C3', 'GTR', 'O2', correct: 10, a1Upper: 9),
+      ]);
+      final limits = {
+        for (final l in (v['suggestedLimits']! as List).cast<Json>())
+          l['id']: l,
+      };
+      expect(limits['A1']!['limit'], 4.5);
+      expect(limits['A1']!['fromCell'], 'C1·GTR·O2');
+      // 70 of 96: lower limit 63.2 %, down to the next 5 %.
+      expect(wilson95(70, 96).lo, closeTo(.632, .001));
+      expect(limits['N1']!['limit'], .6);
+      expect(limits['N1']!['fromCell'], 'C2·GTR·O2');
+      // 0 of 96: 3.85 %, up to the next 1 %.
+      expect(limits['N4']!['limit'], .04);
+    });
+
+    test('negative sets: one "correct" fails, fewer than 30 prove nothing', () {
+      Json neg(String set, int n, int correct) => {
+        ..._cell(
+          'C1',
+          'NEG',
+          set,
+          notes: n,
+          correct: correct,
+          different: 0,
+          tuning: 54,
+        ),
+      };
+      final v = _verdict([
+        neg('SES', 30, 0),
+        neg('MET', 30, 1),
+        neg('ORN', 29, 0),
+      ]);
+      final states = {
+        for (final n in (v['negativeSets']! as List).cast<Json>())
+          n['cell']: (n['proposal']! as Map)['state'],
+      };
+      expect(states['C1·NEG·SES'], 'met');
+      expect(states['C1·NEG·MET'], 'notMet');
+      expect(states['C1·NEG·ORN'], 'insufficient');
+      expect(states['C2·NEG·SES'], 'notMeasured');
+    });
+
+    test('starting losses keep first note, separate and connected apart', () {
+      final l =
+          _phone(
+                _verdict([_cell('C1', 'GTR', 'O2')]),
+                'C1·GTR·O2',
+              )['startLosses']!
+              as Map;
+      expect((l['firstNoteOfTheFile'] as Map)['n'], 3);
+      expect((l['separateNotes'] as Map)['noOnsetFound'], 9);
+      expect(l['connectedPlaying'], isNull);
+      expect(l['onsets'], {
+        'real': 144,
+        'matched': 140,
+        'missed': 4,
+        'extra': 2,
+      });
+    });
+
+    test('the app counts the same limits as the measuring tool', () {
+      for (final (k, n) in const [
+        (0, 96),
+        (1, 96),
+        (0, 73),
+        (0, 72),
+        (59, 2397),
+      ]) {
+        expect(wilsonUpper95(k, n), closeTo(wilson95(k, n).hi, 1e-12));
+      }
+      final frozen = File(
+        'docs/device-day/OST-009-026-ON-KAYIT.md',
+      ).readAsStringSync();
+      expect(frozen, contains('"maxWilsonUpper": 0.05'));
+      expect(maxWrongAcceptUpper, .05);
+      expect(frozen, contains('"minNotesForZeroErrorProof": 73'));
+      expect(minNotesForProof, 73);
+      expect(frozen, contains('"minRateDenominator": 30'));
+      expect(frozen, contains('"minPercentileObservations": 30'));
+      expect(frozen, contains('"minBlocks": 12'));
+      expect(
+        [kMinRateDenominator, kMinPercentileObservations, kMinBlocks],
+        [30, 30, 12],
+      );
+      expect(frozen, contains('"eventsPerSet": $kNegativeEvents'));
+    });
+
+    test('proposal limits are the ones of the pre-registration', () {
+      final text = File(
+        'docs/device-day/OST-009-026-ON-KAYIT.md',
+      ).readAsStringSync();
+      final block =
+          jsonDecode(
+                RegExp(r'```json\n([\s\S]*?)\n```').firstMatch(text)!.group(1)!,
+              )
+              as Map;
+      final p = block['proposal20261219'] as Map;
+      double of(String id) =>
+          kCriteria.firstWhere((c) => c.id == id).proposal!.value;
+      expect(of('N1'), p['n1Min']);
+      expect(of('N2'), p['n2Max']);
+      expect(of('N3'), p['n3Max']);
+      expect(of('N4'), p['n4ObservedMax']);
+      expect(of('ON1'), p['onsetF1Min']);
+      expect(of('ON2'), p['onsetAbsP95MaxMs']);
+      expect(of('ON3a'), p['onsetMissMax']);
+      expect(of('ON3b'), p['onsetExtraMax']);
+      expect(of('A3'), p['tunerFirstReadingP95MaxMs']);
+      expect(1 - of('A5'), closeTo(p['tunerWrongStringMax'] as double, 1e-9));
+      expect(of('O3-N'), p['noiseEachRateMax']);
+      expect(of('O3-A'), p['noiseEachRateMax']);
+    });
+  });
+
+  group('tied to this release', () {
+    const howTo =
+        'The listening engine, a run or a rule changed. Measure again if you '
+        'can, then: flutter test tool/ost009/ost009_verdict_test.dart';
+
+    test('every engine file exists and each one counts', () {
+      final files = engineFiles();
+      expect(files, containsAll(kEngineFiles));
+      for (final f in files) {
+        expect(File(f).existsSync(), isTrue, reason: f);
+      }
+      expect(files.where((f) => f.contains('/fixture/')), isEmpty);
+      expect(files.toSet(), hasLength(files.length));
+    });
+
+    test('the verdict speaks for the engine of this source tree', () {
+      final verdict = buildVerdict(readRuns(), engine: engineIdentity());
+      expect(
+        File(kVerdictJson).readAsStringSync(),
+        encodeVerdict(verdict),
+        reason: howTo,
+      );
+      expect(
+        File(kVerdictPage).readAsStringSync(),
+        renderVerdict(verdict),
+        reason: howTo,
+      );
+    });
+
+    test('the constant in the app is what the runs give', () {
+      final measured = evidenceOf(readRuns(), engine: engineIdentity());
+      expect(releaseListeningEvidence.ana1, measured.ana1, reason: howTo);
+      expect(releaseListeningEvidence.ana2, measured.ana2, reason: howTo);
+    });
+  });
+}
