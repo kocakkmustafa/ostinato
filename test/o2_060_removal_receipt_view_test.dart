@@ -14,12 +14,14 @@ import 'package:ostinato/app/account_removal/account_removal.dart';
 import 'package:ostinato/app/account_removal/account_removal_copy.dart';
 import 'package:ostinato/app/account_removal/removal_receipt.dart';
 import 'package:ostinato/app/account_removal/removal_receipt_view.dart';
+import 'package:ostinato/app/app_locale.dart';
 import 'package:ostinato/app/app_theme.dart';
 import 'package:ostinato/app/motion_account_bootstrap.dart';
 import 'package:ostinato/app/ostinato_identity_gate.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'support/account_delete_fixture.dart';
+import 'support/localized_widget_ready.dart';
 import 'support/pump_until.dart';
 
 Finder _copy((String, String) copy) => find.text(copy.$1);
@@ -59,22 +61,37 @@ RemovalReceipts _receipts(WidgetTester t) {
   return receipts;
 }
 
+/// The host is below the app's locale, as in the app (AppLocaleHost).
+Widget _inLocale(Widget child) => Localizations(
+  locale: const Locale('en'),
+  delegates: appLocalizationsDelegates,
+  child: child,
+);
+
+/// Closes the page and lets the deadlines of its server calls end.
+Future<void> _leave(WidgetTester t) async {
+  await t.pumpWidget(const SizedBox());
+  await t.pump(const Duration(seconds: 21));
+}
+
 /// The host as in the app: above the MaterialApp of the pages.
 Future<void> _pumpHost(WidgetTester t, RemovalReceipts receipts) =>
     t.pumpWidget(
       MediaQuery(
         data: const MediaQueryData(size: Size(800, 600)),
-        child: RemovalReceiptHost(
-          receipts: receipts,
-          child: MaterialApp(
-            theme: OstinatoThemes.light,
-            home: Builder(
-              builder: (context) => Scaffold(
-                body: TextButton(
-                  onPressed: () => Navigator.of(context).push<void>(
-                    MaterialPageRoute(builder: (_) => const Text('page two')),
+        child: _inLocale(
+          RemovalReceiptHost(
+            receipts: receipts,
+            child: MaterialApp(
+              theme: OstinatoThemes.light,
+              home: Builder(
+                builder: (context) => Scaffold(
+                  body: TextButton(
+                    onPressed: () => Navigator.of(context).push<void>(
+                      MaterialPageRoute(builder: (_) => const Text('page two')),
+                    ),
+                    child: const Text('page one'),
                   ),
-                  child: const Text('page one'),
                 ),
               ),
             ),
@@ -85,6 +102,7 @@ Future<void> _pumpHost(WidgetTester t, RemovalReceipts receipts) =>
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+  setUpAll(prepareRootTranslations);
 
   group('receipt', () {
     testWidgets('of a deletion: what, when, what stays, how to come back', (
@@ -377,10 +395,12 @@ void main() {
             : null;
         await t.binding.runAsync(h.close);
       });
-      return OstinatoIdentityGate(
-        runtime: h.runtime,
-        removalReceipts: receipts,
-        child: MaterialApp(home: Builder(builder: connection.pageBuilder)),
+      return _inLocale(
+        OstinatoIdentityGate(
+          runtime: h.runtime,
+          removalReceipts: receipts,
+          child: MaterialApp(home: Builder(builder: connection.pageBuilder)),
+        ),
       );
     }
 
@@ -424,6 +444,7 @@ void main() {
       expect(left.where((path) => path.contains(aliceUuid)), isEmpty);
       expect(left.where((path) => path.contains(bobUuid)), hasLength(2));
       expect(File('${h.root.path}/guest.txt').existsSync(), isTrue);
+      await _leave(t);
     });
 
     testWidgets('keeps the data when asked; other words with sync', (t) async {
@@ -442,6 +463,7 @@ void main() {
         File('${h.root.path}/accounts/$aliceUuid/sentinel.txt').existsSync(),
         isTrue,
       );
+      await _leave(t);
     });
   });
 
@@ -542,6 +564,7 @@ void main() {
         () => client.auth.currentUser == null,
         'the sign-out',
       );
+      await _leave(t);
     });
 
     testWidgets('any other refusal keeps the page\'s own words', (t) async {
@@ -553,6 +576,7 @@ void main() {
       );
       expect(_copy(AccountRemovalCopy.recentTitle), findsNothing);
       expect(t.takeException(), isNull);
+      await _leave(t);
     });
   });
 }
