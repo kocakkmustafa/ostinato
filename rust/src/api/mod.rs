@@ -292,6 +292,73 @@ pub fn judge_practice_note(input: NoteJudgeInput) -> Result<NoteJudgeAnswer, Str
     crate::note_run::judge(&input)
 }
 
+/// Ses alıştırmasında çalınacak tek nota (O2-158).
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct VoiceDrillTone {
+    pub at_ms: i64,
+    pub length_ms: i64,
+    /// MIDI × 100.
+    pub cents: i64,
+    /// Yüzde olarak ses şiddeti.
+    pub gain: i64,
+    pub voice_like: bool,
+}
+
+/// Soru nasıl cevaplanır: biri, hepsi ya da sıraya dizerek.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum VoiceDrillReply {
+    One,
+    Every,
+    InOrder,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct VoiceDrillQuestion {
+    pub kind: String,
+    /// Ekranda gösterilenler; yalnız duyulan soruda boş.
+    pub shown: Vec<String>,
+    pub options: Vec<String>,
+    pub reply: VoiceDrillReply,
+    pub sound: Vec<VoiceDrillTone>,
+    /// Her seçeneğin sesi; yoksa boş.
+    pub option_sounds: Vec<Vec<VoiceDrillTone>>,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct VoiceDrillVerdict {
+    pub correct: i64,
+    pub passed: bool,
+    /// Daha az dikkatli cevap verilen sorular: tur geçilmez, yeniden sorulur.
+    pub ask_again: Vec<i64>,
+    /// Soru sırasıyla doğru cevaplar; ekran turdan sonra bunları açıklar.
+    pub right: Vec<Vec<i64>>,
+}
+
+/// Dersin kendi `drill` bloğundan bir tur. Aynı tohum aynı soruları verir.
+///
+/// # Errors
+/// Okunamayan blok ya da tanınmayan küme.
+pub fn voice_drill_round(
+    drill_json: String,
+    seed: i64,
+) -> Result<Vec<VoiceDrillQuestion>, String> {
+    crate::voice_door::round(&drill_json, seed)
+}
+
+/// Turu aynı tohumdan yeniden kurar ve `given` cevaplarına bakar. Daha az
+/// dikkatli bir cevap olan tur geçilmez; eksik cevap yanlıştır.
+///
+/// # Errors
+/// Okunamayan blok ya da tanınmayan küme.
+pub fn voice_drill_verdict(
+    drill_json: String,
+    seed: i64,
+    min_correct: i64,
+    given: Vec<Vec<i64>>,
+) -> Result<VoiceDrillVerdict, String> {
+    crate::voice_door::verdict(&drill_json, seed, min_correct, &given)
+}
+
 #[cfg(test)]
 #[allow(clippy::unwrap_used, clippy::indexing_slicing)]
 mod tests {
