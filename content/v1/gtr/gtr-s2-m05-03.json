@@ -34,8 +34,8 @@
     "measurement": ["M"],
     "engineSteps": ["A3", "A4"],
     "task": {
-      "en": "Change back and forth for 60 seconds. Each change counts when every string of the new chord is heard. Keep finger 3 on string 2 the whole time.",
-      "tr": "60 saniye boyunca ileri geri geç. Yeni akorun bütün telleri duyulduğunda geçiş sayılır. 3. parmağı baştan sona 2. telde tut."
+      "en": "Change back and forth for 60 seconds. Count a change yourself when every string of the new chord rings. Keep finger 3 on string 2 the whole time.",
+      "tr": "60 saniye boyunca ileri geri geç. Yeni akorun bütün telleri tınladığında geçişi kendin say. 3. parmağı baştan sona 2. telde tut."
     },
     "sequence": "A ↔ D · 60 s",
     "pass": {

@@ -113,6 +113,10 @@ void main() {
         PathWhy.gateNotMeasured,
       );
       expect(
+        pathWhy(V1UnitOpen.openNotMeasured, const ['x'], byAnswers: true),
+        PathWhy.gateAnswered,
+      );
+      expect(
         pathWhy(V1UnitOpen.openEarlierProgress, const ['x']),
         PathWhy.earlierProgress,
       );

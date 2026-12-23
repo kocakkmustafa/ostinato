@@ -78,9 +78,11 @@ final class V1Lesson {
         task: section.title,
         sequence: section.sequence,
         tempo: section.tempo,
-        pass: practice.pass,
+        // The test's own rule text covers all parts; this run is one part.
+        pass: V1Pass(true, null, practice.pass.minCorrect),
         drill: null,
         clap: section.clap,
+        testPart: true,
       ),
       fallback: fallback,
       safety: safety,
@@ -173,6 +175,22 @@ final class V1Lesson {
     if (prerequisites.any((p) => !idPattern.hasMatch(p))) {
       throw FormatException('$id: invalid prerequisite id');
     }
+    final goBack = [
+      ...practice.goBack,
+      for (final s in practice.sections) ...s.goBack,
+    ];
+    if (goBack.any(
+      (g) => g == id || idPattern.firstMatch(g)?.group(1) != match.group(1),
+    )) {
+      throw FormatException('$id: goBack needs other lessons of this course');
+    }
+    final hidden = practice.withoutCamera?.hide;
+    if (hidden != null &&
+        (!practice.measurement.contains('K') ||
+            hidden.length >= explanation.length ||
+            hidden.any((i) => i >= explanation.length))) {
+      throw FormatException('$id: withoutCamera does not fit this lesson');
+    }
     final minutes = m['minutes'];
     if (minutes is! int || minutes < 2 || minutes > 30) {
       throw FormatException('$id: minutes must be 2–30');
@@ -254,8 +272,17 @@ final class V1Practice {
     this.alternative,
     this.clap,
     this.sections = const [],
+    this.goBack = const [],
+    this.testPart = false,
+    this.withoutCamera,
     this.hands,
   });
+
+  /// What the page says where the camera part is not in the build (O2-096).
+  final V1WithoutCamera? withoutCamera;
+
+  /// One part of a test, made by [V1Lesson.forSection]; never in a file.
+  final bool testPart;
 
   /// Dominant code first, as in the plan row (`D+M`).
   final List<String> measurement;
@@ -282,6 +309,10 @@ final class V1Practice {
   /// A level test or checkpoint run part by part (test flow); empty for
   /// ordinary lessons.
   final List<V1TestSection> sections;
+
+  /// Lessons of the same course to practise first when this checkpoint or
+  /// test is not passed yet (O2-096); a part of a test names its own.
+  final List<String> goBack;
 
   /// The drill this lesson can run: its own (D, M!) or a singing
   /// alternative.
@@ -312,7 +343,9 @@ final class V1Practice {
         'clap',
         'alternative',
         'sections',
+        'goBack',
         'hands',
+        'withoutCamera',
       },
     );
     final measurement = _strings(m['measurement']);
@@ -372,7 +405,11 @@ final class V1Practice {
     }
     return V1Practice(
       hands: hands,
+      withoutCamera: m['withoutCamera'] == null
+          ? null
+          : V1WithoutCamera.fromJson(m['withoutCamera']),
       sections: sections,
+      goBack: _goBack(m['goBack']),
       alternative: alternative,
       clap: clap,
       measurement: measurement,
@@ -486,6 +523,7 @@ final class V1TestSection {
     this.sequence,
     this.tempo,
     this.items = const [],
+    this.goBack = const [],
   });
 
   final GuitarText title;
@@ -502,11 +540,22 @@ final class V1TestSection {
   /// Self-check items (singing), ticked by the learner.
   final List<GuitarText> items;
 
+  /// Lessons to practise first when this part is not passed yet.
+  final List<String> goBack;
+
   factory V1TestSection.fromJson(Object? json) {
     final m = _object(
       json,
       {'title', 'kind', 'source'},
-      optional: {'drill', 'clap', 'sequence', 'tempo', 'items', 'required'},
+      optional: {
+        'drill',
+        'clap',
+        'sequence',
+        'tempo',
+        'items',
+        'required',
+        'goBack',
+      },
     );
     final kind = switch (m['kind']) {
       'drill' => V1SectionKind.drill,
@@ -543,8 +592,45 @@ final class V1TestSection {
       sequence: sequence,
       tempo: m['tempo'] == null ? null : V1Tempo.fromJson(m['tempo']),
       items: items,
+      goBack: _goBack(m['goBack']),
     );
   }
+}
+
+/// A camera lesson's page while the camera part is closed: the explanation
+/// points about the camera are left out ([hide], by place in the list), and
+/// [task] (and [goal], where it names the camera) say what to do without it.
+final class V1WithoutCamera {
+  const V1WithoutCamera(this.hide, this.task, this.goal);
+  final List<int> hide;
+  final GuitarText task;
+  final GuitarText? goal;
+
+  factory V1WithoutCamera.fromJson(Object? json) {
+    final m = _object(json, {'hide', 'task'}, optional: {'goal'});
+    final hide = m['hide'];
+    if (hide is! List ||
+        hide.isEmpty ||
+        hide.toSet().length != hide.length ||
+        hide.any((i) => i is! int || i < 0)) {
+      throw const FormatException('withoutCamera.hide needs different places');
+    }
+    return V1WithoutCamera(
+      List<int>.unmodifiable(hide),
+      _text(m['task']),
+      m['goal'] == null ? null : _text(m['goal']),
+    );
+  }
+}
+
+/// The ids of a `goBack` list; absent means none.
+List<String> _goBack(Object? json) {
+  if (json == null) return const <String>[];
+  final ids = _strings(json);
+  if (ids.isEmpty || ids.toSet().length != ids.length) {
+    throw const FormatException('goBack needs one or more different lessons');
+  }
+  return ids;
 }
 
 final class V1Tempo {

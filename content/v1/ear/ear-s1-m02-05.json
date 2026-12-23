@@ -7,12 +7,12 @@
   },
   "explanation": [
     {
-      "en": "You will hear three notes. Sing them back in your own octave, on 'la' or 'mm'.",
-      "tr": "Üç nota duyacaksın. Onları kendi oktavında, 'la' ya da 'mm' ile geri söyle."
+      "en": "Play three notes, then sing them back in your own octave, on 'la' or 'mm'.",
+      "tr": "Üç nota çal, sonra onları kendi oktavında, 'la' ya da 'mm' ile geri söyle."
     },
     {
-      "en": "Here only the direction counts: up, down or same. Exact pitch is not scored yet.",
-      "tr": "Burada yalnız yön sayılır: yukarı, aşağı ya da aynı. Tam perde henüz puanlanmaz."
+      "en": "Here compare only the direction: up, down or same. Exact pitch does not matter here.",
+      "tr": "Burada yalnız yönü karşılaştır: yukarı, aşağı ya da aynı. Tam perde burada önemli değil."
     },
     {
       "en": "Draw the shape with your hand while you sing; it keeps the direction clear.",
@@ -34,8 +34,8 @@
     "measurement": ["M"],
     "engineSteps": ["A5"],
     "task": {
-      "en": "Listen to 6 contours and sing each one back in your own octave. If you'd rather not sing, do the 'Up, down or same' drill instead.",
-      "tr": "6 konturu dinle ve her birini kendi oktavında geri söyle. Söylemek istemiyorsan bunun yerine 'Yukarı, aşağı, aynı' alıştırmasını yap."
+      "en": "Play 6 three-note contours on an instrument or a keyboard app and sing each one back in your own octave. If you'd rather not sing, do the 'Up, down or same' drill instead.",
+      "tr": "Bir çalgıda ya da klavye uygulamasında üç notalık 6 kontur çal ve her birini kendi oktavında geri söyle. Söylemek istemiyorsan bunun yerine 'Yukarı, aşağı, aynı' alıştırmasını yap."
     },
     "alternative": {
       "drill": { "type": "pitch_direction", "count": 6, "params": { "range": ["C3", "C5"], "minSemitones": 2, "notes": 3, "allowSame": true } },
@@ -54,8 +54,8 @@
   "prerequisites": [],
   "selfCheck": [
     {
-      "en": "The shape I drew with my hand matched the reference.",
-      "tr": "Elimle çizdiğim biçim referansınkiyle aynıydı."
+      "en": "The shape I drew with my hand matched the notes I played.",
+      "tr": "Elimle çizdiğim biçim çaldığım notalarla aynıydı."
     },
     { "en": "I sang a repeated note without sliding.", "tr": "Tekrar eden notayı kaydırmadan söyledim." },
     { "en": "I stayed in a comfortable range.", "tr": "Rahat menzilde kaldım." }

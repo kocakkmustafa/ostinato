@@ -122,7 +122,8 @@ void main() {
       for (final u in catalog.units) {
         final measured = u.requiredGateIds.every((id) {
           final gate = catalog.lesson(id)!;
-          return !gate.selfReportable || gate.hasTestFlow;
+          // O2-096: a test answered on screen only is not a measured pass.
+          return !gate.selfReportable || gate.requiredParts.measured > 0;
         });
         expect(
           state.units[u.id],
@@ -196,11 +197,13 @@ void main() {
             V1UnitOpen.locked,
             reason: '$id: ticking the checklist opens nothing',
           );
-          // A passed test flow is measured; a passed drill checks the theory
-          // part only, so its unit opens labelled "not measured".
+          // A passed test with a clapped part is measured; one answered on
+          // screen, or a passed drill, opens its unit as "not measured".
           expect(
             open(_best(gate)!),
-            gate.hasTestFlow ? V1UnitOpen.open : V1UnitOpen.openNotMeasured,
+            gate.requiredParts.measured > 0
+                ? V1UnitOpen.open
+                : V1UnitOpen.openNotMeasured,
             reason: id,
           );
         }

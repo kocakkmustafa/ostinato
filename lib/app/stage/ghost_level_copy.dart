@@ -29,7 +29,7 @@ abstract final class GhostLevelCopy {
   );
   static const UiCopy notMeasured = (
     'The last run was not measured; it did not count toward the step',
-    'Son koşu ölçülmedi; basamağa sayılmadı',
+    'Son tur ölçülmedi; basamağa sayılmadı',
   );
   static const UiCopy shown = (
     'Help items for this level',

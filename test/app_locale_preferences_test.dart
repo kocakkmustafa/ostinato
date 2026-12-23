@@ -490,11 +490,11 @@ void main() {
     // removed: 5 pairs fewer in all, 12019 - 5 = 12014;
     // after its reviews 6 more (shared texts that split): 12020;
     // the 6 texts those reviews replaced are pruned: 12014.
-    // O2-158: 171 texts of the voice drills, tests and reading, and 7 changed
-    // lesson texts, new for old: 12014 + 171 = 12185.
-    // Two part names get their own words, away from lesson titles: + 2 = 12187;
-    // three texts quote the button as it is, new for old.
-    expect(appMessageIds, hasLength(12187));
+    // O2-095/O2-096: 389 new texts, 318 replaced ones out; with main and
+    // O2-155/O2-156 that is 12014 + 62 = 12076.
+    // O2-158: 171 texts of the voice drills, tests and reading, and two part
+    // names with their own words: + 173 = 12249. Ten texts are new for old.
+    expect(appMessageIds, hasLength(12249));
     final ids = appMessageIds.values.toSet();
     for (final locale in ostinatoSupportedLocales) {
       final tag = canonicalLanguageTag(locale);

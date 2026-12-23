@@ -38,8 +38,8 @@
     "measurement": ["M"],
     "engineSteps": ["A3", "A4"],
     "task": {
-      "en": "Change between F and B♭ for 60 seconds. Rest, then change between G and C for 60 seconds. Each change counts when every string of the new chord is heard. Keep the index finger on its fret the whole time.",
-      "tr": "60 saniye boyunca F ile B♭ arasında geç. Dinlen, sonra 60 saniye G ile C arasında geç. Yeni akorun bütün telleri duyulduğunda geçiş sayılır. İşaret parmağını baştan sona perdesinde tut."
+      "en": "Change between F and B♭ for 60 seconds. Rest, then change between G and C for 60 seconds. Count a change yourself when every string of the new chord rings. Keep the index finger on its fret the whole time.",
+      "tr": "60 saniye boyunca F ile B♭ arasında geç. Dinlen, sonra 60 saniye G ile C arasında geç. Yeni akorun bütün telleri tınladığında geçişi kendin say. İşaret parmağını baştan sona perdesinde tut."
     },
     "sequence": "F ↔ B♭ · 60 s | G ↔ C · 60 s",
     "pass": {

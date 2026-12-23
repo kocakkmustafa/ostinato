@@ -38,8 +38,8 @@
     "measurement": ["M"],
     "engineSteps": ["A3", "A4"],
     "task": {
-      "en": "Change back and forth between C and F for 60 seconds. Strum each chord once, then change. Each change counts when every string of the new chord is heard. Stop after two sets.",
-      "tr": "60 saniye boyunca C ile F arasında ileri geri geç. Her akora bir kez vur, sonra geç. Yeni akorun bütün telleri duyulduğunda geçiş sayılır. İki setten sonra dur."
+      "en": "Change back and forth between C and F for 60 seconds. Strum each chord once, then change. Count a change yourself when every string of the new chord rings. Stop after two sets.",
+      "tr": "60 saniye boyunca C ile F arasında ileri geri geç. Her akora bir kez vur, sonra geç. Yeni akorun bütün telleri tınladığında geçişi kendin say. İki setten sonra dur."
     },
     "sequence": "C ↔ F · 60 s",
     "pass": {

@@ -41,6 +41,11 @@
   "practice": {
     "measurement": ["K"],
     "engineSteps": ["A7"],
+    "withoutCamera": {
+      "hide": [3, 4, 5],
+      "goal": {"en": "Sets up a comfortable, supported posture and keeps it for 60 seconds.", "tr": "Rahat ve destekli bir duruş kurar ve 60 saniye korur."},
+      "task": {"en": "Stand for 60 seconds with an easy posture. Then say “hello” at an easy speaking volume and tick the checklist.", "tr": "60 saniye rahat bir duruşla ayakta dur. Sonra rahat bir konuşma sesiyle “merhaba” de ve kontrol listesini işaretle."}
+    },
     "task": {
       "en": "Stand in view of the camera for 60 seconds with an easy posture; follow any hint. Then say “hello” at an easy speaking volume and tick the checklist.",
       "tr": "Kameranın gördüğü yerde 60 saniye rahat bir duruşla dur; ipucu çıkarsa uygula. Sonra rahat konuşma seviyesinde “merhaba” de ve kontrol listesini işaretle."

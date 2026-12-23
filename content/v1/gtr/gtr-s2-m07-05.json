@@ -38,8 +38,8 @@
     "measurement": ["M"],
     "engineSteps": ["A4"],
     "task": {
-      "en": "Strum F four times. Then pluck the chord string by string; the app checks each string. Release the hand between tries and stop after four sets.",
-      "tr": "F'yi dört kez tara. Sonra akoru tel tel çek; uygulama her teli kontrol eder. Denemeler arasında eli bırak ve dört setten sonra dur."
+      "en": "Strum F four times. Then pluck the chord string by string; listen to each string yourself. Release the hand between tries and stop after four sets.",
+      "tr": "F'yi dört kez tara. Sonra akoru tel tel çek; her teli kendin dinle. Denemeler arasında eli bırak ve dört setten sonra dur."
     },
     "sequence": "F F F F",
     "pass": { "levelDefault": true }
