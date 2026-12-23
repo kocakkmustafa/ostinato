@@ -146,8 +146,9 @@ final class PracticeSessionController extends ChangeNotifier {
   static const int jumpsForNotice = 3;
 
   /// How far before a jump the sound may already have been missing: a loss
-  /// that the recorder does not report itself is seen up to 1.5 s later.
-  static const int uncertainBeforeJumpUs = 1500000;
+  /// that the recorder does not report itself is seen up to 1.7 s later
+  /// (losses put into the recorded starts of 2026-12-23).
+  static const int uncertainBeforeJumpUs = 1800000;
 
   /// The card "check the setup" is due: too much not heard, or the clock of
   /// the microphone jumps again and again.
@@ -850,6 +851,8 @@ final class PracticeSessionController extends ChangeNotifier {
       w.expectedUs,
       observed: false,
     );
+    // A jump seen after the skip takes this verdict back too.
+    if (w.firstDecisiveIn case final span?) _judgedIn[outcomes.last] = span;
     _releaseWait();
     _notify();
   }

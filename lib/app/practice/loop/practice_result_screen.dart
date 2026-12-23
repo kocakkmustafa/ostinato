@@ -443,7 +443,7 @@ class PracticeResultScreen extends StatelessWidget {
             'Açılış temposunda geçtin',
           )
         : !gate.eligible
-        ? (stage
+        ? (stage || gate.ineligible.contains(GateIneligible.notMeasured)
               ? uiText(context, ResultLayerCopy.notMeasured)
               : localized(
                   context,

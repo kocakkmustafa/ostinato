@@ -27,7 +27,9 @@ final class BestAttempt implements Comparable<BestAttempt> {
           bpm: s.bpm,
           correct: s.correct,
           different: s.different,
-          unheard: s.unheard,
+          // Notes that were not judged are no success either: the share that
+          // was heard is the one the result showed.
+          unheard: s.unheard + s.notJudged,
           at: DateTime.fromMillisecondsSinceEpoch(
             at.millisecondsSinceEpoch,
             isUtc: true,

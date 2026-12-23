@@ -183,7 +183,13 @@ final class V1PracticeRecord {
             runsByDevice.containsKey(deviceId))
           deviceId: (runsByDevice[deviceId] ?? 0) + 1,
       },
-      bestAccuracy: best(bestAccuracy, s.accuracy),
+      // A few judged notes of a run that could not be measured are no best.
+      bestAccuracy: best(
+        bestAccuracy,
+        s.gate.ineligible.contains(GateIneligible.notMeasured)
+            ? null
+            : s.accuracy,
+      ),
       bestHeard: best(bestHeard, s.total == 0 ? null : s.heard),
       bestBpm: s.gate.passed && (bestBpm == null || s.bpm > bestBpm!)
           ? s.bpm

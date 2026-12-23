@@ -8,7 +8,7 @@ import kotlin.math.abs
  * practice ended by itself although the recorder's own count shows that no sample was lost. */
 class CaptureClockReplayTest {
   /** One read; when no sound waited in it, [emptyAt] is that moment and [waiting] what was read before. */
-  private class Row(
+  private data class Row(
     val called: Long, val returned: Long, val waiting: Int, val frames: Long, val stamp: Long,
     val emptyAt: Long = called,
   )
@@ -96,6 +96,16 @@ class CaptureClockReplayTest {
 
   @Test fun latenessLongerThanTheWindowIsNoLoss() {
     val steps = steps(starts(made(List(20) { 5_000L } + List(60) { 300_000L } + List(40) { 5_000L })))
+    assertTrue("$steps", steps.all { abs(it) <= CaptureClock.STEP_US + 1 })
+  }
+
+  /** Two disturbances near each other: the first one must not shorten the look at the second. */
+  @Test fun anEarlierDisturbanceSaysNothingAboutTheNext() {
+    val late = List(40) { 5_000L } + List(26) { 100_000L } + List(3) { 150_000L } + List(40) { 5_000L }
+    val rows = made(late).mapIndexed { i, row ->
+      if (i in 40..41 || i in 45..65) row.copy(waiting = -1) else row.copy(waiting = 0)
+    }
+    val steps = steps(starts(rows))
     assertTrue("$steps", steps.all { abs(it) <= CaptureClock.STEP_US + 1 })
   }
 

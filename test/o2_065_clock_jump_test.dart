@@ -10,6 +10,7 @@ import 'package:ostinato/app/audio/audio_input_controller.dart';
 import 'package:ostinato/app/practice/loop/practice_judge.dart';
 import 'package:ostinato/app/practice/loop/practice_marks.dart';
 import 'package:ostinato/app/practice/loop/practice_outcome.dart';
+import 'package:ostinato/app/practice/loop/practice_progress_store.dart';
 import 'package:ostinato/app/practice/loop/practice_record_parts.dart';
 import 'package:ostinato/app/practice/loop/practice_score.dart';
 import 'package:ostinato/app/practice/loop/practice_session_controller.dart';
@@ -230,6 +231,31 @@ void main() {
     await run.close();
   });
 
+  test('"Wait for me": a skipped note loses a verdict from the hole', () async {
+    final run = _Run(
+      wait: true,
+      analyzer: (r) => Future.value(
+        NoteJudgement(
+          PracticeMark.differentNote,
+          attackIndex: r.searchTo,
+          observedMidi: 45,
+        ),
+      ),
+    );
+    final c = run.c;
+    await c.start();
+    for (var i = 0; i < 90 && c.marks.isEmpty; i++) {
+      await run.step();
+    }
+    c.skipHeld();
+    expect(c.outcomes.single.mark, PracticeMark.differentNote);
+    run.jump(60);
+    await run.step();
+    expect(c.outcomes.where((o) => o.eventIndex == 0), isEmpty);
+    expect(_events(c), contains(0));
+    await run.close();
+  });
+
   test('stopping a run in which nothing was judged says so', () async {
     final run = _Run();
     final c = run.c;
@@ -375,6 +401,8 @@ void main() {
       expect(s.gate.eligible, isTrue);
       expect(s.gate.passed, isTrue);
       expect((s.total, s.correct, s.notJudged), (10, 10, 2));
+      final best = BestAttempt.of(s, DateTime.utc(2026))!;
+      expect((best.correct, best.unheard), (10, 2));
     });
 
     test('more than a fifth not judged: no pass, check the setup', () {
@@ -385,6 +413,10 @@ void main() {
       expect(s.nextStep, NextStep.checkSetup);
       expect(s.accuracy, 1);
       expect(BestAttempt.of(s, DateTime.utc(2026)), isNull);
+      final record = const V1PracticeRecord(
+        lessonId: 'x',
+      ).withRun(s, DateTime.utc(2026));
+      expect(record.bestAccuracy, isNull);
     });
 
     test('nothing judged at all: check the setup', () {
