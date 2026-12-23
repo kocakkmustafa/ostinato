@@ -20,6 +20,18 @@ import 'practice_session_controller.dart';
 import 'reference_listen.dart';
 import 'reference_listen_bar.dart';
 
+/// Space round the scrolling body of the practice screen.
+const EdgeInsets practiceBodyPadding = EdgeInsets.fromLTRB(
+  OstinatoSpace.lg,
+  OstinatoSpace.smPlus,
+  OstinatoSpace.lg,
+  OstinatoSpace.lg,
+);
+
+/// Height of that body when its content is shorter than [viewport].
+double practiceBodyMinHeight(double viewport) =>
+    (viewport - practiceBodyPadding.vertical).clamp(0.0, double.infinity);
+
 /// The safety / privacy line above Play. Text and meaning unchanged.
 class PracticeSafetyLine extends StatelessWidget {
   const PracticeSafetyLine({super.key, required this.c});
@@ -312,8 +324,8 @@ class _PracticePrimaryState extends State<PracticePrimary> {
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           const SizedBox(
-            width: 18,
-            height: 18,
+            width: OstinatoSize.icon,
+            height: OstinatoSize.icon,
             child: OstinatoBusy(strokeWidth: 2),
           ),
           const SizedBox(width: OstinatoSpace.smPlus),

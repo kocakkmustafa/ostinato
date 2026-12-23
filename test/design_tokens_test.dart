@@ -80,6 +80,16 @@ void main() {
 
   test('OstinatoSize: fixed sizes of things keep their values', () {
     expect(OstinatoSize.touch, 48);
+    // O2-080: a drawn figure keeps the sides of its drawing (200 : 216), and
+    // the visible glass button stays inside its touch target.
+    for (final (double w, double h) in <(double, double)>[
+      (OstinatoSize.figureSmallWidth, OstinatoSize.figureSmallHeight),
+      (OstinatoSize.figureWidth, OstinatoSize.figureHeight),
+      (OstinatoSize.figureLargeWidth, OstinatoSize.figureLargeHeight),
+    ]) {
+      expect(h / w, closeTo(216 / 200, .01));
+    }
+    expect(OstinatoSize.iconButton, lessThan(OstinatoSize.touch));
   });
 
   test('OstinatoType: ordered sizes, never below the 12 sp text floor', () {
@@ -99,6 +109,9 @@ void main() {
       OstinatoType.heading,
       OstinatoType.headingPlus,
       OstinatoType.display,
+      OstinatoType.figure,
+      OstinatoType.figureLarge,
+      OstinatoType.figureStage,
     ];
     expect(sizes, <double>[
       12,
@@ -114,8 +127,11 @@ void main() {
       19,
       20,
       22,
-      27,
+      26,
       28,
+      42,
+      56,
+      96,
     ]);
     for (int i = 1; i < sizes.length; i++) {
       expect(sizes[i], greaterThan(sizes[i - 1]));
@@ -125,6 +141,8 @@ void main() {
 
   test('OstinatoRadius: ordered scale and a BorderRadius helper', () {
     const List<double> radii = <double>[
+      OstinatoRadius.hair,
+      OstinatoRadius.xs,
       OstinatoRadius.smMinus,
       OstinatoRadius.sm,
       OstinatoRadius.md,
@@ -133,8 +151,11 @@ void main() {
       OstinatoRadius.lgPlus,
       OstinatoRadius.xlMinus,
       OstinatoRadius.xl,
+      OstinatoRadius.xxl,
+      OstinatoRadius.pill,
+      OstinatoRadius.cameraFrame,
     ];
-    expect(radii, <double>[7, 8, 12, 16, 17, 18, 20, 22]);
+    expect(radii, <double>[1.5, 4, 7, 8, 12, 16, 17, 18, 20, 22, 28, 40, 90]);
     for (int i = 1; i < radii.length; i++) {
       expect(radii[i], greaterThan(radii[i - 1]));
     }

@@ -381,7 +381,7 @@ class _LiveScreenRouteState extends State<LiveScreenRoute> {
       children: <Widget>[
         Expanded(
           child: ClipRRect(
-            borderRadius: BorderRadius.circular(26),
+            borderRadius: BorderRadius.circular(OstinatoRadius.xxl),
             child: Container(
               width: double.infinity,
               decoration: BoxDecoration(
@@ -398,7 +398,10 @@ class _LiveScreenRouteState extends State<LiveScreenRoute> {
                     Text(
                       '$_countdown',
                       key: const Key('live-countdown'),
-                      style: hankenText(size: 96, weight: FontWeight.w500),
+                      style: hankenText(
+                        size: OstinatoType.figureStage,
+                        weight: FontWeight.w500,
+                      ),
                     )
                   else if (_state is NoPersonVisible)
                     const _BlindNotice()
@@ -416,9 +419,9 @@ class _LiveScreenRouteState extends State<LiveScreenRoute> {
                       _defaultCueTreatment == CueTreatment.rare &&
                       _state is Measuring)
                     PositionedDirectional(
-                      start: 16,
-                      end: 16,
-                      top: 16,
+                      start: OstinatoSpace.lg,
+                      end: OstinatoSpace.lg,
+                      top: OstinatoSpace.lg,
                       child: _CueAPanel(
                         text: _cueTextFor((_state as Measuring).trunkTiltDeg)!,
                         hue: hue,
@@ -496,8 +499,8 @@ class _MeasuringFigure extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: <Widget>[
         SizedBox(
-          width: 220,
-          height: 236,
+          width: OstinatoSize.figureLargeWidth,
+          height: OstinatoSize.figureLargeHeight,
           child: CustomPaint(
             painter: SkeletonFigurePainter(
               tiltDeg: state.trunkTiltDeg.clamp(-30, 30),
@@ -572,7 +575,7 @@ class _BlindNotice extends StatelessWidget {
   const _BlindNotice();
   @override
   Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.symmetric(horizontal: 34),
+    padding: const EdgeInsets.symmetric(horizontal: OstinatoSpace.xxlMinus),
     child: Column(
       key: const Key('live-blind'),
       mainAxisSize: MainAxisSize.min,
@@ -603,7 +606,10 @@ class _BlindNotice extends StatelessWidget {
             'I can’t see you right now.',
             'Şu anda seni göremiyoruz.',
           ),
-          style: hankenText(size: 21, weight: FontWeight.w500),
+          style: hankenText(
+            size: OstinatoType.titlePlus,
+            weight: FontWeight.w500,
+          ),
         ),
         const SizedBox(height: OstinatoSpace.smPlus),
         Text(

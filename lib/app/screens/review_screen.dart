@@ -322,11 +322,14 @@ class ReviewScreenRoute extends StatelessWidget {
                       Text(
                         ReviewCopyTr.verdict(context, summary.verdict),
                         key: const Key('review-verdict'),
-                        style: hankenText(size: 25, weight: FontWeight.w600),
+                        style: hankenText(
+                          size: OstinatoType.headingPlus,
+                          weight: FontWeight.w600,
+                        ),
                       ),
                       const SizedBox(height: OstinatoSpace.md),
                       SizedBox(
-                        height: 60,
+                        height: OstinatoSize.graph,
                         child: CustomPaint(
                           painter: _CurvePainter(
                             history: summary.history,
@@ -515,7 +518,7 @@ class ReviewScreenRoute extends StatelessWidget {
                       // hankenText() — ham `TextStyle` tipografi
                       // yardımcısını ATLIYORDU (O-052).
                       style: hankenText(
-                        size: 25,
+                        size: OstinatoType.headingPlus,
                         weight: FontWeight.w600,
                         color: OstinatoPalette.of(context).ink,
                       ),
@@ -576,7 +579,10 @@ class ReviewScreenRoute extends StatelessWidget {
                         'Next time, leave enough room between you and the '
                             'phone to keep both hips in frame throughout.',
                       ),
-                      style: hankenText(size: 17.5, weight: FontWeight.w500),
+                      style: hankenText(
+                        size: OstinatoType.leadPlus,
+                        weight: FontWeight.w500,
+                      ),
                     ),
                     const SizedBox(height: OstinatoSpace.xsPlus),
                     Text(
