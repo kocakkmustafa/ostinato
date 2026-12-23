@@ -134,8 +134,8 @@
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "Each part passes on its own at its target tempo: at least 85% of the notes right. Timing counts only with a connected keyboard whose delay was measured.",
-        "tr": "Her bölüm kendi hedef temposunda, kendi başına geçer: notaların en az %85'i doğru. Zamanlama yalnız gecikmesi ölçülmüş bağlı bir klavyeyle sayılır."
+        "en": "Each part passes on its own at its target tempo: at least 85% of the notes right. Timing counts only with a connected keyboard whose delay was measured. Notes that are not heard clearly count as missed, and extra keys count as mistakes.",
+        "tr": "Her bölüm kendi hedef temposunda, kendi başına geçer: notaların en az %85'i doğru. Zamanlama yalnız gecikmesi ölçülmüş bağlı bir klavyeyle sayılır. Net duyulmayan notalar çalınmamış, fazladan basılan tuşlar hata sayılır."
       }
     }
   },

@@ -20,9 +20,20 @@ import 'package:ostinato/src/rust/frb_generated.dart';
 import 'fake_midi_bluetooth.dart';
 import 'rust_host_library.dart';
 
-V1Lesson pianoLesson(String id) => V1Lesson.fromJson(
-  jsonDecode(File('content/v1/pno/$id.json').readAsStringSync()),
-);
+/// [passText] gives it a pass rule in words, as the level tests have one.
+V1Lesson pianoLesson(String id, {String? passText}) {
+  final json =
+      jsonDecode(File('content/v1/pno/$id.json').readAsStringSync())
+          as Map<String, dynamic>;
+  if (passText != null) {
+    final practice = json['practice'] as Map<String, dynamic>;
+    practice['pass'] = {
+      ...practice['pass'] as Map<String, dynamic>,
+      'text': {'en': passText, 'tr': passText},
+    };
+  }
+  return V1Lesson.fromJson(json);
+}
 
 /// A lesson that is not in the course, from one that is.
 V1Lesson pianoLessonWith({

@@ -285,6 +285,31 @@
       "id": "oneTry",
       "en": "This is one try. When it ends, go back to the test; for another try, start the part again.",
       "tr": "Bu tek bir deneme. Bitince teste dön; yeni bir deneme için bölümü yeniden başlat."
+    },
+    {
+      "id": "testNotCounted",
+      "en": "This try doesn't count. Go back to the test and start the part again.",
+      "tr": "Bu deneme sayılmaz. Teste dön ve bölümü yeniden başlat."
+    },
+    {
+      "id": "testMicrophone",
+      "en": "This part can't run without microphone access. Allow it in Settings, then press Start again. Nothing was judged.",
+      "tr": "Bu bölüm mikrofon izni olmadan çalışmaz. Ayarlar'dan izin ver, sonra yeniden Başlat'a bas. Hiçbir şey değerlendirilmedi."
+    },
+    {
+      "id": "testNoneInUse",
+      "en": "In use now: nothing. Connect a keyboard or choose the microphone to start.",
+      "tr": "Şu an hiçbiri kullanılmıyor. Başlamak için klavye bağla ya da mikrofonu seç."
+    },
+    {
+      "id": "eitherHand",
+      "en": "Play the keys one after another, with either hand. There is no beat to follow.",
+      "tr": "Tuşları birer birer, istediğin elle çal. Uyman gereken bir vuruş yok."
+    },
+    {
+      "id": "testHeard",
+      "en": "Heard clearly: {v0} of {v1}. In a test the others count as missed.",
+      "tr": "Net duyulan: {v0} / {v1}. Testte ötekiler çalınmamış sayılır."
     }
   ]
 }

@@ -46,8 +46,10 @@ WrittenLine makePianoLine(V1KeyLine spec, math.Random random) {
             ..accompaniment(_roots(random, spec.bars, const [0, 3, 4])))
           .written();
     case V1KeyForm.leadSheet:
-      return (maker()
-            ..bassAndMelody(_roots(random, spec.bars, const [0, 3, 4, 5])))
+      return (maker()..bassAndMelody(
+            _roots(random, spec.bars, const [0, 3, 4, 5]),
+            low: true,
+          ))
           .written(staff: true);
     case V1KeyForm.firstReading ||
         V1KeyForm.readingC ||
@@ -338,24 +340,32 @@ final class _Maker {
   }
 
   /// The root on beat 1 in the left hand, then the melody in the right one.
-  void bassAndMelody(List<int> roots) {
+  /// [low]: G and A lie below C, as in a lead sheet; else the left hand stays
+  /// on C3–G3 and the right one on C4–G4, and a bar starts near the last note.
+  void bassAndMelody(List<int> roots, {bool low = false}) {
+    var before = 2;
     for (final (bar, step) in roots.indexed) {
       _names.add(const {0: 'C', 3: 'F', 4: 'G', 5: 'Am'}[step]!);
-      _bassBar(
-        // C3 up to F3, but G2 and A2 below: the hand stays near its place.
-        bass: _key(48, step) - (step > 3 ? 12 : 0),
+      final tones = [
+        for (var s = 0; s < (low ? 6 : 5); s++)
+          if ((s - step) % 7 case 0 || 2 || 4) s,
+      ];
+      if (!low) {
+        final near = tones.map((s) => (s - before).abs()).reduce(math.min);
+        tones.removeWhere((s) => (s - before).abs() > near);
+      }
+      before = _bassBar(
+        bass: _key(48, step) - (low && step > 3 ? 12 : 0),
         root: 60,
-        tones: [
-          for (var s = 0; s < 6; s++)
-            if ((s - step) % 7 case 0 || 2 || 4) s,
-        ],
+        tones: tones,
         last: bar == roots.length - 1,
       );
     }
   }
 
   /// [tones]: the steps above [root] that belong to the chord of the bar.
-  void _bassBar({
+  /// Gives back the last step it wrote.
+  int _bassBar({
     required int bass,
     required int root,
     required List<int> tones,
@@ -394,6 +404,7 @@ final class _Maker {
           eighths: length,
         ),
     ]);
+    return note;
   }
 
   /// A lead sheet in C, G or F: a chord symbol for every bar, its bass key on

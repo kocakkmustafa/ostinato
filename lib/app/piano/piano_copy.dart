@@ -171,6 +171,26 @@ abstract final class PianoCopy {
     'This is one try. When it ends, go back to the test; for another try, start the part again.',
     'Bu tek bir deneme. Bitince teste dön; yeni bir deneme için bölümü yeniden başlat.',
   );
+  static const UiCopy testNotCounted = (
+    'This try doesn\'t count. Go back to the test and start the part again.',
+    'Bu deneme sayılmaz. Teste dön ve bölümü yeniden başlat.',
+  );
+  static const UiCopy testMicrophone = (
+    'This part can\'t run without microphone access. Allow it in Settings, then press Start again. Nothing was judged.',
+    'Bu bölüm mikrofon izni olmadan çalışmaz. Ayarlar\'dan izin ver, sonra yeniden Başlat\'a bas. Hiçbir şey değerlendirilmedi.',
+  );
+  static const UiCopy testNoneInUse = (
+    'In use now: nothing. Connect a keyboard or choose the microphone to start.',
+    'Şu an hiçbiri kullanılmıyor. Başlamak için klavye bağla ya da mikrofonu seç.',
+  );
+  static const UiCopy eitherHand = (
+    'Play the keys one after another, with either hand. There is no beat to follow.',
+    'Tuşları birer birer, istediğin elle çal. Uyman gereken bir vuruş yok.',
+  );
+  static const UiCopy testHeard = (
+    'Heard clearly: {v0} of {v1}. In a test the others count as missed.',
+    'Net duyulan: {v0} / {v1}. Testte ötekiler çalınmamış sayılır.',
+  );
 
   static const List<UiCopy> all = [
     section,
@@ -230,5 +250,10 @@ abstract final class PianoCopy {
     micClick,
     backToTest,
     oneTry,
+    testNotCounted,
+    testMicrophone,
+    testNoneInUse,
+    eitherHand,
+    testHeard,
   ];
 }

@@ -12,6 +12,7 @@ import '../design/ostinato_theme.dart';
 import '../design/ostinato_tokens.dart';
 import '../drill/drill_screen.dart';
 import '../midi/midi_keyboard_host.dart';
+import '../ostinato_release_policy.dart';
 import '../piano/piano_line_maker.dart';
 import '../piano/piano_task.dart';
 import '../piano/piano_task_screen.dart';
@@ -345,6 +346,7 @@ class _TestFlowScreenState extends State<TestFlowScreen> {
 
   /// O2-166: a part at the piano. A made line is new at every try.
   Future<bool?> _runKeys(BuildContext context, V1TestSection part) async {
+    if (!ostinatoPianoInBuild) return null;
     final made = switch (part.line) {
       final line? => makePianoLine(line, math.Random()),
       null => (

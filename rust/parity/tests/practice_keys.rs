@@ -646,7 +646,12 @@ fn lessons() -> Vec<Lesson> {
                 (text(&h["right"]), text(&h["left"]))
             });
             // O2-166: sınavın piyanoda çalınan yazılı bölümleri de birer satırdır.
-            for (i, part) in practice["sections"].as_array().into_iter().flatten().enumerate() {
+            for (i, part) in practice["sections"]
+                .as_array()
+                .into_iter()
+                .flatten()
+                .enumerate()
+            {
                 if let Some(h) = part.get("hands") {
                     out.push(Lesson {
                         id: format!("{}/{i}", doc["id"].as_str().unwrap()),
