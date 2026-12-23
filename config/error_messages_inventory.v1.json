@@ -334,6 +334,15 @@
    "action": "open this screen again"
   },
   {
+   "class": "microphone",
+   "id": "02f9f1c319f04371",
+   "sources": [
+    "lib/app/stage/stage_copy.dart"
+   ],
+   "what": "I could not hear enough to tell",
+   "action": "Try again, check the setup or practise on your own"
+  },
+  {
    "class": "subscription",
    "id": "0116ef5cd90609ec",
    "sources": [

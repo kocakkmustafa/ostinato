@@ -264,7 +264,11 @@ void main() {
       // missed demez; Hayalet Ekran bunu temiz saymaz.
       expect(r, isA<FixNoClearDifference>(), reason: '$r');
       expect(GhostScreenPolicy.classify(r), GhostAttempt.notClear);
-      expect(GhostScreenPolicy.classifyRun(s, r), GhostAttempt.notClear);
+      // O2-070: only 6 of 8 notes were heard (75 %, under the 80 % every
+      // verdict needs). The run counts neither for nor against the player.
+      // A quarter of silent notes always lies under that limit.
+      expect(s.verdictWithheld, isTrue);
+      expect(GhostScreenPolicy.classifyRun(s, r), GhostAttempt.unmeasured);
     });
 
     test('perde satırı, tek sessiz nota (eşik altı): hâlâ temiz olabilir', () {
