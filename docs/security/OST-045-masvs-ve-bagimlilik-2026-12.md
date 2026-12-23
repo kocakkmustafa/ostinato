@@ -10,7 +10,7 @@ Bu belge kamuya açık bir özettir. Ayrıntılı bulgular özel kayıtta tutulu
 - Kanıt işaretçisi bulunamayan hükümler "doğrulanmadı" olarak işaretlendi (aşağıda).
 - 24 kontrolün sayımı (3 / 2 / 19) bu yenilemede yeniden hesaplanmadı: "doğrulanmadı".
 
-**2026-12-24 recount at `16fee464`** (O2-116, conditions B18 and B19; core at the pin in `pubspec.lock`, server functions at core `f26c2397`). One AI session of ours read all 24 controls again in the source; no outside person took part, and no device, live server, signed package or store panel was read. Where this section and an older one differ, this one holds.
+**2026-12-24 recount at `16fee464`** (O2-116, conditions B18 and B19; core at the pin in `pubspec.lock`, server functions at core `f26c2397`, the newest one on this computer). One AI session of ours read all 24 controls again in the source; no outside person took part, and no device, live server, signed package or store panel was read. Where this section and an older one differ, this one holds.
 
 | State | 2026-12-03 | 2026-12-24 |
 |---|---|---|
@@ -21,7 +21,9 @@ Bu belge kamuya açık bir özettir. Ayrıntılı bulgular özel kayıtta tutulu
 
 None of the 14 is graded critical or high. The details are in the private record; to report a problem see [SECURITY.md](../../SECURITY.md).
 
-**iOS pods, read by hand on 2026-12-24.** The scanner has no reader for CocoaPods, so the ten plugin packages behind the pods, `MediaPipeTasksVision` and `MediaPipeTasksCommon` 0.10.21 were asked for by name at osv.dev (Pub, PyPI, npm, Maven, SwiftURL) and in the GitHub advisory list (Pub and Swift). No advisory names a version we use. Two limits: these lists hold little about Pub and nothing about CocoaPods, and the C++ libraries compiled into MediaPipe are not visible to such a question; they are judged in the private record. Ask again when `ios/Podfile.lock` changes and on the release candidate.
+**iOS pods, read by hand on 2026-12-24.** The scanner has no reader for CocoaPods, so the eight published plugin packages behind the pods and MediaPipe (`MediaPipeTasksVision`, `MediaPipeTasksCommon` 0.10.21) were asked for by name at osv.dev (Pub, PyPI, npm, Maven, SwiftURL) and in the GitHub advisory list (Pub and Swift). Nothing was found under these names. Three limits: these lists hold little about Pub and nothing about CocoaPods; the two pods from our own core are in no such list; and the answer says nothing about the C++ libraries compiled into MediaPipe, which are judged in the private record. Ask again when `ios/Podfile.lock` changes and on the release candidate.
+
+**Older lines below that no longer hold:** the core pin (`d8d63cc`, now `81ce82bf`), the pointers `checks.yml:320` (now `:502`) and `ostinato_release_policy.dart:114` (now `:72`), and the description of the session store, which has changed since; its hardening is followed in the private record.
 
 ## Yöntem
 - **Tarih ve kaynak sürüm:** ilk denetim 2026-12-03, `main` dalının o günkü hâli; yenileme 2026-12-16, `main` `aec50ee2`. 2026-12-03'te ortak çekirdek kütüphanesi (`motion-core`) uygulamanın pinlediği sürümden okundu; 2026-12-16 yenilemesinde çekirdek `a844e43` sürümünden okundu, uygulama ise `d8d63cc` sürümüne pinlidir (`pubspec.yaml:45`). İkisi arasındaki fark altı dosyadır ve hepsi `docs/` ya da `test/` altındadır (`git diff --stat d8d63cc a844e43`, 2026-12-16'da okundu); alıntılanan sunucu ve paket dosyaları pinde de aynıdır.

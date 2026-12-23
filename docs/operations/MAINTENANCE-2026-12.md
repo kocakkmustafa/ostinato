@@ -1,6 +1,6 @@
 # Maintenance record, 2026-11-26 to 2026-12-23
 
-O2-116, condition K11 of the 2.0 final check. Read from the git history of both public repositories on 2026-12-24: app `main` at `16fee464`, shared core `main` at `f26c2397`. It covers source code only. Nothing here says that a change has reached the version on sale or the live server.
+O2-116, condition K11 of the 2.0 final check. Read from the git history of both public repositories on 2026-12-24: app `main` at `16fee464`, shared core `main` at `f26c2397` (the newest one on this computer; later merges are not counted). It covers source code only. Nothing here says that a change has reached the version on sale or the live server.
 
 ## Work per week
 Days in UTC+3. "Commits" are without merges; "repairs" are commits whose title starts with `fix`, `düzelt` or `onar`, so a repair with another title is not counted.
@@ -45,7 +45,7 @@ A choice, not the whole list; the history has all of them.
 
 | Area | Repairs |
 |---|---|
-| Sign-in and account | no fallback to the plain store when the session store is in doubt (`e95756b0`); the old session moves on the first launch and a sign-out stays signed out (`4be16583`); account deletion works after the session is put in place again (`38bc2651`); a waiting deletion is named (`e055e463`) |
+| Sign-in and account | the choice of the session store in doubtful cases (`e95756b0`); the old session moves on the first launch and a sign-out stays signed out (`4be16583`); account deletion works after the session is put in place again (`38bc2651`); a waiting deletion is named (`e055e463`) |
 | Membership (core) | request limit per user (`0765e3c`); a test purchase never replaces a real one (`09bb9b4`); an incomplete check stays marked until it is complete (`4b617aa`) |
 | Progress | empty, damaged and newer files are told apart (`98a26058`); two records of one lesson are joined field by field (`7e50e6f1`); a deleted record does not come back by itself (`89185e27`) |
 | Microphone and sound | one start at a time (`77335f1f`), a time limit on the status question (`d9a8dad0`); no verdict when the first part of the sound is missing (`d8e95eb0`) |
