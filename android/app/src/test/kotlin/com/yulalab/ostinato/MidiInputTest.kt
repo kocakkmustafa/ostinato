@@ -129,6 +129,37 @@ class MidiInputTest {
     assertEquals(listOf("ready", "connected 7:0"), sink.log)
   }
 
+  @Test fun aKeyboardWithoutANameIsShownByItsProductThenItsMaker() {
+    fun of(name: String? = null, product: String? = null, maker: String? = null) =
+      keyboardName(mapOf("name" to name, "product" to product, "manufacturer" to maker)::get)
+    // A name stays exactly as it is, spaces included: measured delays are kept by it.
+    assertEquals(KeyboardName(" Keys ", null), of(name = " Keys ", product = "P-1", maker = "Maker"))
+    assertEquals(KeyboardName("P-1", "Maker/P-1"), of(product = "P-1", maker = "Maker"))
+    assertEquals(KeyboardName("P-1", "Maker/P-1"), of(name = " ", product = "P-1", maker = "Maker"))
+    assertEquals(KeyboardName("P-1", "P-1"), of(name = "", product = "P-1", maker = " "))
+    // The maker alone does not tell which keyboard it is.
+    assertEquals(KeyboardName("Maker", ""), of(product = " ", maker = "Maker"))
+    assertEquals(KeyboardName("", ""), of())
+  }
+
+  @Test fun onlyAKeyboardWithoutANameIsReportedWithItsModel() {
+    system.connected = listOf(keys, MidiDeviceEntry(8, "P-1", listOf(0), model = "Maker/P-1"))
+    val events = mutableListOf<Any?>()
+    input.setVisible(true)
+    input.onListen(null, object : EventChannel.EventSink {
+      override fun success(event: Any?) { events += event }
+      override fun error(code: String, message: String?, details: Any?) = fail(code)
+      override fun endOfStream() = Unit
+    })
+    assertEquals(
+      listOf(
+        mapOf("type" to "connected", "id" to "7:0", "name" to "Keys", "bluetooth" to false),
+        mapOf("type" to "connected", "id" to "8:0", "name" to "P-1", "bluetooth" to false, "model" to "Maker/P-1"),
+      ),
+      events.drop(1),
+    )
+  }
+
   @Test fun twoOutputsAreTwoSources() {
     system.connected = listOf(MidiDeviceEntry(7, "Keys", listOf(0, 2)))
     input.setVisible(true)

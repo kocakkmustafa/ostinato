@@ -36,12 +36,18 @@ final class MidiSource {
     required this.id,
     required this.name,
     this.bluetooth = false,
+    this.model,
   });
 
   final String id;
 
-  /// The keyboard's own name; may be empty.
+  /// The keyboard's own name. Without one the product or the maker, as far as
+  /// the phone tells them; may be empty.
   final String name;
+
+  /// Null when [name] is the keyboard's own name. Otherwise its maker and
+  /// product, or empty when nothing says which model it is.
+  final String? model;
 
   /// False for a cable.
   final bool bluetooth;
@@ -49,17 +55,20 @@ final class MidiSource {
   /// Another output of the same keyboard, or the same model on the same kind
   /// of connection: they share one offset.
   bool isSameKeyboard(MidiSource other) =>
-      other.name == name && other.bluetooth == bluetooth;
+      other.name == name &&
+      other.model == model &&
+      other.bluetooth == bluetooth;
 
   @override
   bool operator ==(Object other) =>
       other is MidiSource &&
       other.id == id &&
       other.name == name &&
+      other.model == model &&
       other.bluetooth == bluetooth;
 
   @override
-  int get hashCode => Object.hash(id, name, bluetooth);
+  int get hashCode => Object.hash(id, name, model, bluetooth);
 }
 
 /// Every note on is followed by exactly one note off of the same source,

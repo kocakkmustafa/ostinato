@@ -35,12 +35,16 @@ final class FakeMidiKeyboard implements MidiInputPort {
     String id = 'kbd',
     String name = 'Test keys',
     bool bluetooth = false,
+    String? model,
   ]) => _out?.add(
-    MidiSourceConnected(MidiSource(id: id, name: name, bluetooth: bluetooth)),
+    MidiSourceConnected(
+      MidiSource(id: id, name: name, bluetooth: bluetooth, model: model),
+    ),
   );
 
   /// A keyboard over Bluetooth, after the phone has connected it.
-  void appear(String id, {String name = 'Radio keys'}) => plug(id, name, true);
+  void appear(String id, {String name = 'Radio keys', String? model}) =>
+      plug(id, name, true, model);
 
   void pullCable(int timeUs, [String id = 'kbd']) =>
       _out?.add(MidiSourceLost(id, timeUs));

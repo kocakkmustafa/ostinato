@@ -113,12 +113,16 @@ class AndroidMidiSystem(context: Context, private val main: Handler) : MidiSyste
     return midiManager.devices.toList()
   }
 
-  private fun entry(info: MidiDeviceInfo) = MidiDeviceEntry(
-    id = info.id,
-    name = info.properties.getString(MidiDeviceInfo.PROPERTY_NAME).orEmpty(),
-    outputs = info.ports.filter { it.type == MidiDeviceInfo.PortInfo.TYPE_OUTPUT }.map { it.portNumber },
-    bluetoothAddress = if (info.type == MidiDeviceInfo.TYPE_BLUETOOTH) address(info) else null,
-  )
+  private fun entry(info: MidiDeviceInfo): MidiDeviceEntry {
+    val name = keyboardName { info.properties.getString(it) }
+    return MidiDeviceEntry(
+      id = info.id,
+      name = name.shown,
+      outputs = info.ports.filter { it.type == MidiDeviceInfo.PortInfo.TYPE_OUTPUT }.map { it.portNumber },
+      bluetoothAddress = if (info.type == MidiDeviceInfo.TYPE_BLUETOOTH) address(info) else null,
+      model = name.model,
+    )
+  }
 
   private fun address(info: MidiDeviceInfo): String {
     @Suppress("DEPRECATION")

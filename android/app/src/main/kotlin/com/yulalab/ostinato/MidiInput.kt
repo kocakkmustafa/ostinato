@@ -1,6 +1,22 @@
 package com.yulalab.ostinato
 
+import android.media.midi.MidiDeviceInfo
 import io.flutter.plugin.common.EventChannel
+
+/**
+ * How a keyboard is shown; empty when it says nothing about itself. [model] is null when it gives a
+ * name. Otherwise it says which model it is, and is empty when only the maker or nothing is known.
+ */
+data class KeyboardName(val shown: String, val model: String?)
+
+/** [property] reads one of MidiDeviceInfo's properties. */
+fun keyboardName(property: (String) -> String?): KeyboardName {
+  fun read(key: String) = property(key)?.takeIf { it.isNotBlank() }
+  read(MidiDeviceInfo.PROPERTY_NAME)?.let { return KeyboardName(it, null) }
+  val maker = read(MidiDeviceInfo.PROPERTY_MANUFACTURER)
+  val product = read(MidiDeviceInfo.PROPERTY_PRODUCT) ?: return KeyboardName(maker.orEmpty(), "")
+  return KeyboardName(product, listOfNotNull(maker, product).joinToString("/"))
+}
 
 /** One connected keyboard and its outputs (the ports the phone reads from). */
 data class MidiDeviceEntry(
@@ -9,6 +25,8 @@ data class MidiDeviceEntry(
   val outputs: List<Int>,
   /** Null for a cable; empty when the system does not tell the address. */
   val bluetoothAddress: String? = null,
+  /** [KeyboardName.model] */
+  val model: String? = null,
 )
 
 /** The part of Android's MIDI system [MidiInput] needs. Callbacks except [Listener] come on the main thread. */
@@ -137,12 +155,14 @@ class MidiInput(
       onMain(0) { if (item.live) receive(item, output, bytes, atUs) }
     }
     // Announced before opening, so that the first bytes already have an owner.
+    val model = listOfNotNull(item.entry.model?.let { "model" to it }).toTypedArray()
     item.entry.outputs.forEach {
       send(
         "connected",
         "id" to item.sourceId(it),
         "name" to item.entry.name,
         "bluetooth" to (address != null),
+        *model,
       )
     }
     openDevice(item, listener, lastTry = false)
