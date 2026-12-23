@@ -376,6 +376,14 @@
   {
    "en": "Play",
    "tr": "Çal"
+  },
+  {
+   "en": "Not measured",
+   "tr": "Ölçülmedi"
+  },
+  {
+   "en": "Could not measure",
+   "tr": "Ölçemedim"
   }
  ]
 }
