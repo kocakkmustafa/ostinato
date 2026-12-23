@@ -1,0 +1,546 @@
+import 'dart:async';
+import 'dart:isolate';
+import 'dart:math' as math;
+
+import 'package:flutter/foundation.dart';
+
+import '../practice/loop/practice_score.dart';
+import '../practice/loop/reference_listen.dart';
+import 'voice_gate.dart';
+import 'voice_judge.dart';
+import 'voice_key.dart';
+import 'voice_range.dart';
+import 'voice_rules.dart';
+import 'voice_state.dart';
+import 'voice_store.dart';
+import 'voice_task.dart';
+import 'voice_tone.dart';
+import 'voice_tracker.dart';
+
+/// What the lesson page learns when the voice screen closes.
+enum VoiceOutcome { sung, withoutSinging }
+
+/// One visit to a sung task: the gate, the clock, the runs, the question after
+/// it. The screen only draws this.
+final class VoiceSession extends ChangeNotifier {
+  VoiceSession({
+    required this.task,
+    required VoiceStore store,
+    required this.accountAdult,
+    required this.stopSignalsPassed,
+    VoiceTracker? tracker,
+    ReferenceListenController? listen,
+    this.clock = DateTime.now,
+  }) : _store = store,
+       tracker = tracker ?? VoiceTracker(),
+       listen = listen ?? ReferenceListenController() {
+    bpm = task.firstTempo;
+    this.tracker.addListener(_onTracker);
+    this.listen.addListener(_changed);
+  }
+
+  final VoiceTask task;
+  final Future<bool?> Function() accountAdult;
+  final bool stopSignalsPassed;
+  final VoiceStore _store;
+  final VoiceTracker tracker;
+  final ReferenceListenController listen;
+  final DateTime Function() clock;
+
+  VoiceState? state;
+  bool unreadable = false;
+  bool? _adult;
+  bool _disposed = false;
+
+  /// A sung task of this visit is open; its clock runs.
+  bool singing = false;
+  Duration _left = Duration.zero;
+
+  /// "How did that feel?" is on the screen.
+  bool asking = false;
+  VoiceFeeling? feeling;
+  VoiceState? _beforeFeeling, _beforeOpen;
+  bool _sungHere = false;
+  Timer? _limit;
+
+  /// No microphone, or none wanted: nothing is measured.
+  bool withoutMic = false;
+
+  late int bpm;
+  int item = 0;
+  VoiceResult? result;
+  final List<VoiceResult> _results = [];
+  VoiceResult? total;
+  int _figures = 0, _easyRuns = 0;
+  DateTime? _restUntil;
+  Timer? _rest;
+
+  /// Counted sounds (hums, slides) and the hints of question 16.
+  int counted = 0, cracks = 0;
+  int? saved;
+  bool heardTooFew = false;
+
+  VoiceGate get gate => voiceGate(
+    state!,
+    task.rules,
+    clock(),
+    accountAdult: _adult,
+    stopSignalsPassed: stopSignalsPassed,
+  );
+
+  /// The lesson counts as sung: done, and it did not feel wrong.
+  bool get sungWell =>
+      _sungHere &&
+      (feeling == VoiceFeeling.easy || feeling == VoiceFeeling.oneNote);
+
+  void _changed() {
+    if (!_disposed) notifyListeners();
+  }
+
+  Future<void> load() async {
+    _adult = await accountAdult();
+    // Kept as the same yes/no, so that a known younger age holds offline too.
+    await _write((s) => s.stopped(clock()).copyWith(adult: _adult));
+  }
+
+  Future<void> _write(VoiceState Function(VoiceState) change) async {
+    try {
+      state = await _store.update(change);
+      unreadable = false;
+    } on Object {
+      // Also a full disk: a stop that cannot be kept must not open singing.
+      unreadable = true;
+      if (tracker.isActive) await tracker.stop();
+    }
+    _changed();
+  }
+
+  Future<void> setAdult(bool yes) => _write((s) => s.copyWith(adult: yes));
+  Future<void> readIntro() =>
+      _write((s) => s.copyWith(introVersion: kVoiceIntroVersion));
+  Future<void> answerDay(bool easy) =>
+      _write((s) => s.answeredDay(clock(), easy: easy));
+
+  // The line ----------------------------------------------------------------
+
+  PracticeScore? get score => task.items.isEmpty ? null : task.items[item];
+  bool get isRhythm => score?.events.first.kind == PracticeEventKind.onset;
+
+  VoicePlan? get plan {
+    final line = score;
+    if (line == null) return null;
+    final s = state!;
+    if (!isRhythm) return voicePlan(line, s, task.rules, bpm: bpm);
+    // Any easy note serves; the own pitch is one.
+    final base = voiceDo(s, task.rules);
+    if (base == null) return const VoicePlan(kind: VoicePlanKind.waitForPitch);
+    return VoicePlan(
+      kind: VoicePlanKind.whole,
+      doMidi: base,
+      notes: [for (final _ in line.events) base],
+      phrases: voicePhrases(line, bpm: bpm),
+      sungPhrases: {
+        for (var i = 0; i < voicePhrases(line, bpm: bpm).length; i++) i,
+      },
+    );
+  }
+
+  Set<int> get sungNotes =>
+      plan?.sungNotes(isRhythm ? const {} : state!.leftOutToday(clock())) ??
+      const {};
+
+  /// The notes of this visit a person may name as not easy, low to high.
+  List<int> get sungPitches {
+    if (!_sungHere || task.items.isEmpty || isRhythm) return const [];
+    final all = <int>{};
+    for (final line in task.items.take(item + 1)) {
+      final p = voicePlan(line, state!, task.rules, bpm: bpm);
+      for (final i in p.sungNotes(state!.leftOutToday(clock()))) {
+        all.add(p.notes[i]);
+      }
+    }
+    return all.toList()..sort();
+  }
+
+  /// Whether the note at [seconds] is one to sing.
+  bool singsAt(double seconds) {
+    final beat = seconds * bpm / 60;
+    for (final (i, e) in (score?.events ?? const <PracticeEvent>[]).indexed) {
+      if (beat >= e.startBeat && beat < e.endBeat) return sungNotes.contains(i);
+    }
+    return true;
+  }
+
+  /// Without the microphone the person goes from line to line.
+  void nextItem() {
+    if (item + 1 >= task.items.length) return;
+    item++;
+    _changed();
+  }
+
+  bool get canUndo => _beforeFeeling != null;
+
+  bool get resting => _restUntil?.isAfter(clock()) ?? false;
+  bool get canSlower => !singing && bpm > 30;
+
+  /// Question 20: a fast lesson gets faster only after two easy runs.
+  bool get canFaster =>
+      !singing && bpm < 160 && (!task.rules.isFast || _easyRuns >= 2);
+
+  void changeTempo(int by) {
+    if (by > 0 ? !canFaster : !canSlower) return;
+    bpm += by;
+    _easyRuns = 0;
+    result = null;
+    _changed();
+  }
+
+  /// How often the figure stands in one line (`×4`).
+  int get _repeats => int.parse(
+    RegExp(
+          r'×(\d+)',
+        ).firstMatch(task.lesson.practice.sequence ?? '')?.group(1) ??
+        '1',
+  );
+
+  // The sample --------------------------------------------------------------
+
+  /// The notes of the sample. Without an own pitch the line sounds around C4:
+  /// it is only listened to then.
+  List<VoiceTone> get sample {
+    final line = score;
+    final s = state;
+    if (line == null) {
+      final base = s == null ? null : voiceDo(s, task.rules);
+      return base == null
+          ? const []
+          : [(at: 0, midi: base.toDouble(), seconds: 2)];
+    }
+    final p = s == null ? null : plan;
+    final notes = p != null && p.notes.isNotEmpty
+        ? p.notes
+        : [
+            for (final e in line.events)
+              isRhythm ? 60 : 60 + degreeSemitones(e),
+          ];
+    final beat = 60 / bpm;
+    return [
+      for (final (i, e) in line.events.indexed)
+        (
+          at: e.startBeat * beat,
+          midi: notes[i].clamp(24, 96).toDouble(),
+          seconds: math.min(e.durationBeats * beat * .95, kVoiceLongestNote),
+        ),
+    ];
+  }
+
+  Future<void> playSample(ReferencePlaybackPort? port) => play(port, sample);
+
+  Future<void> play(ReferencePlaybackPort? port, List<VoiceTone> tones) async {
+    if (tones.isEmpty || tracker.isActive) return;
+    await listen.playClip(port, () async {
+      final samples = await Isolate.run<Float32List>(
+        () => renderVoiceTones(tones, sampleRate: kReferenceSampleRate),
+      );
+      return (samples: samples, sampleRate: kReferenceSampleRate);
+    });
+  }
+
+  // The runs ----------------------------------------------------------------
+
+  /// Opens the clock of the sung task. False: a rule says no.
+  Future<bool> open() async {
+    if (singing) return true;
+    final now = gate;
+    if (now.step != VoiceGateStep.open || resting) return false;
+    _left = now.left!;
+    counted = cracks = 0;
+    saved = null;
+    heardTooFew = false;
+    result = total = null;
+    item = 0;
+    _results.clear();
+    feeling = null;
+    _beforeFeeling = null;
+    _beforeOpen = state;
+    await _write((s) => s.started(clock(), task.rules));
+    singing = !unreadable;
+    if (singing) _limit = Timer(_left, _limitReached);
+    _changed();
+    return singing;
+  }
+
+  /// Seconds of silence before the first note: whole bars, two at least.
+  double get countIn {
+    final bar = (score?.beatsPerBar ?? 4) * 60 / bpm;
+    return score == null ? 1 : bar * (2 / bar).ceil();
+  }
+
+  double? get length => score == null ? null : score!.totalBeats * 60 / bpm;
+
+  /// R3. A line that is being sung ends first; [_lineEnded] stops after it.
+  void _limitReached() {
+    if (tracker.isActive && score != null) return;
+    unawaited(finish(whole: false));
+  }
+
+  /// The microphone did not open and nothing was sung: this was no task, so it
+  /// takes no time and asks no question.
+  Future<void> _takeBack() async {
+    final before = _beforeOpen!;
+    _limit?.cancel();
+    singing = false;
+    _judged = true;
+    await _write((_) => before);
+  }
+
+  /// Seconds the last sound has been held without a breath.
+  double get heldFor {
+    final curve = tracker.curve;
+    var i = curve.length;
+    while (i > 0 && curve[i - 1].midi != null) {
+      i--;
+    }
+    return i == curve.length ? 0 : curve.last.at - curve[i].at;
+  }
+
+  bool _judged = true;
+
+  /// Called right before the microphone starts.
+  void beginRun() {
+    result = null;
+    _judged = false;
+  }
+
+  bool get _failed => const {
+    VoicePhase.permissionDenied,
+    VoicePhase.permissionDeniedPermanent,
+    VoicePhase.unsupportedInput,
+    VoicePhase.unavailable,
+  }.contains(tracker.phase);
+
+  void _onTracker() {
+    if (_disposed) return;
+    if (tracker.phase == VoicePhase.finished && !_judged) {
+      _judged = true;
+      unawaited(_lineEnded());
+    } else if (tracker.phase == VoicePhase.singing) {
+      _count();
+    } else if (_failed && singing && _results.isEmpty) {
+      if (tracker.curve.isEmpty) {
+        unawaited(_takeBack());
+      } else {
+        unawaited(finish(whole: false));
+      }
+    }
+    _changed();
+  }
+
+  Future<void> _lineEnded() async {
+    final p = plan!;
+    result = isRhythm
+        ? judgeVoiceRhythm(
+            score: score!,
+            curve: tracker.curve,
+            bpm: bpm,
+            level: task.level,
+          )
+        : judgeVoice(
+            score: score!,
+            notes: p.notes,
+            sung: sungNotes,
+            curve: tracker.curve,
+            bpm: bpm,
+            level: task.level,
+            cents: task.cents,
+          );
+    _results.add(result!);
+    final more = item + 1 < task.items.length;
+    if (more && _timeLeft) {
+      item++;
+      _changed();
+    } else {
+      await finish(whole: !more);
+    }
+  }
+
+  /// R3: a limit ends the task between two lines, never inside one.
+  bool get _timeLeft =>
+      clock().difference(state!.runningSince ?? clock()) < _left;
+
+  /// A task without a line ends here when the time is over.
+  bool get timeOver => singing && score == null && !_timeLeft;
+
+  void _count() {
+    if (!singing) return;
+    final curve = tracker.curve;
+    switch (task.kind) {
+      case VoiceTaskKind.hums:
+        counted = voiceSounds(curve, gap: .25, atLeast: 1).length;
+        if (counted >= 3 && _silent(curve)) unawaited(finish());
+      case VoiceTaskKind.speaking:
+        counted = voiceSounds(curve, gap: .35, atLeast: .1).length;
+        if (counted >= 5 && _silent(curve)) unawaited(finish());
+      case VoiceTaskKind.slides:
+        final sounds = [
+          for (final s in voiceSounds(curve, atLeast: .6))
+            if (s.midi.reduce(math.max) - s.midi.reduce(math.min) >= 1) s,
+        ];
+        counted = sounds.length;
+        cracks = voiceCracks(curve);
+        final today = state!.slidesToday(clock());
+        if (_silent(curve) &&
+            (counted >= 4 ||
+                cracks >= kVoiceCracksPerLesson ||
+                today + counted >= kVoiceSlidesPerDay)) {
+          unawaited(finish());
+        }
+      case _:
+        break;
+    }
+    if (timeOver) unawaited(finish());
+  }
+
+  static bool _silent(List<VoicePoint> curve) =>
+      curve.length > 20 &&
+      curve.skip(curve.length - 20).every((p) => p.midi == null);
+
+  bool _finishing = false;
+
+  /// The end of the sung part: by itself, by the stop button, or at a limit.
+  /// Then the question comes, before any score.
+  Future<void> finish({bool whole = true}) async {
+    if (!singing || _finishing) return;
+    _finishing = true;
+    _judged = true;
+    _limit?.cancel();
+    _sungHere = true;
+    final curve = tracker.curve;
+    await tracker.stop();
+    await listen.stop();
+    var next = state!;
+    switch (task.kind) {
+      case VoiceTaskKind.hums || VoiceTaskKind.speaking when saved == null:
+        final speaking = task.kind == VoiceTaskKind.speaking;
+        saved = voiceMiddle([
+          for (final s
+              in speaking
+                  ? voiceSounds(curve, gap: .35, atLeast: .1)
+                  : voiceSounds(curve, gap: .25, atLeast: 1))
+            voiceMedian(s.midi),
+        ], atLeast: speaking ? 5 : 3);
+        heardTooFew = saved == null && !withoutMic;
+        if (saved case final note?) next = _withPitch(next, note);
+      case VoiceTaskKind.slides:
+        // The second crack closes the slides of this day.
+        final n = cracks >= kVoiceCracksPerLesson
+            ? kVoiceSlidesPerDay
+            : withoutMic
+            ? 4
+            : counted;
+        for (var i = 0; i < n; i++) {
+          next = next.slid(clock());
+        }
+      case _:
+        break;
+    }
+    if (_results.isNotEmpty) {
+      total = VoiceResult([
+        for (final r in _results) ...r.notes,
+      ], level: task.level);
+      if (!whole) result = null;
+    }
+    _figures += _repeats;
+    if (task.rules.isFast && _figures + _repeats > kVoiceFastRuns) {
+      _figures = 0;
+      _restUntil = clock().add(const Duration(minutes: 1));
+      _rest?.cancel();
+      _rest = Timer(const Duration(minutes: 1), _changed);
+    }
+    final kept = next;
+    await _write(
+      (s) => s
+          .copyWith(
+            temporaryDo: kept.temporaryDo,
+            speakingPitch: kept.speakingPitch,
+            slidesOn: kept.slidesOn,
+            slides: kept.slides,
+          )
+          .stopped(clock()),
+    );
+    singing = false;
+    asking = true;
+    _finishing = false;
+    _changed();
+  }
+
+  // The own pitch and range --------------------------------------------------
+
+  VoiceState _withPitch(VoiceState s, int note) =>
+      task.kind == VoiceTaskKind.speaking
+      ? s.copyWith(speakingPitch: note)
+      : s.copyWith(temporaryDo: note);
+
+  /// The fallback without a microphone: the person names the note.
+  Future<void> choosePitch(int note) async {
+    saved = note;
+    heardTooFew = false;
+    await _write((s) => _withPitch(s, note));
+    await finish();
+  }
+
+  VoiceDirection? get direction => voiceDirectionFor(state!, clock());
+
+  /// [note] is the last easy one.
+  Future<void> measured(VoiceDirection d, int note) async {
+    await _write((s) {
+      final next = voiceMeasured(s, d, note, clock());
+      saved = d == VoiceDirection.down ? next.low : next.high;
+      return next;
+    });
+    await finish();
+  }
+
+  // The question ---------------------------------------------------------------
+
+  Future<void> answer(VoiceFeeling f, {int? note}) async {
+    _beforeFeeling = state;
+    feeling = f;
+    asking = false;
+    _easyRuns = f == VoiceFeeling.easy ? _easyRuns + 1 : 0;
+    await _write((s) => s.felt(f, clock(), note: note));
+  }
+
+  /// "A tap by mistake can be undone on the same screen."
+  Future<void> undo() async {
+    final before = _beforeFeeling;
+    if (before == null) return;
+    _beforeFeeling = null;
+    feeling = null;
+    asking = true;
+    _easyRuns = math.max(0, _easyRuns - 1);
+    await _write((_) => before);
+  }
+
+  @override
+  void dispose() {
+    _disposed = true;
+    _rest?.cancel();
+    _limit?.cancel();
+    if (singing) {
+      // Leaving ends the clock; the question waits for the next visit.
+      unawaited(
+        _store
+            .update((s) => s.stopped(clock()))
+            .then<void>((_) {}, onError: (Object _) {}),
+      );
+    }
+    tracker
+      ..removeListener(_onTracker)
+      ..dispose();
+    listen
+      ..removeListener(_changed)
+      ..dispose();
+    super.dispose();
+  }
+}

@@ -59,13 +59,14 @@ VoiceResult judgeVoice({
   required List<VoicePoint> curve,
   required int bpm,
   required int level,
+  int? cents,
   double maxLate = .45,
 }) {
   assert(level >= 1 && level <= 4);
   VoiceResult at(double late) => VoiceResult([
     for (final (i, e) in score.events.indexed)
       sung.contains(i)
-          ? _judge(e, notes[i], curve, bpm, late, _cents[level - 1])
+          ? _judge(e, notes[i], curve, bpm, late, cents ?? _cents[level - 1])
           : const VoiceNote(VoiceNoteResult.notSung),
   ], level: level);
   var best = at(0);
@@ -110,6 +111,72 @@ VoiceNote _judge(
     cents,
   );
 }
+
+/// A line of note values, sung on one easy note: the start of each sound against
+/// its beat (A5: 90/75/60/50 ms, and 30 more for a voice). A sound that starts
+/// nowhere near a beat of the line changes nothing.
+VoiceResult judgeVoiceRhythm({
+  required PracticeScore score,
+  required List<VoicePoint> curve,
+  required int bpm,
+  required int level,
+  double maxLate = .45,
+}) {
+  final starts = [for (final s in voiceSounds(curve, gap: .03)) s.from];
+  final window = const [.12, .105, .09, .08][level - 1];
+  VoiceResult at(double late) => VoiceResult([
+    for (final e in score.events)
+      () {
+        final beat = e.startBeat * 60 / bpm + late;
+        final near = starts.any((s) => (s - beat).abs() <= window);
+        final sound = curve.any(
+          (p) => p.midi != null && (p.at - beat).abs() < .3,
+        );
+        return VoiceNote(
+          near
+              ? VoiceNoteResult.matched
+              : sound
+              ? VoiceNoteResult.different
+              : VoiceNoteResult.notHeard,
+        );
+      }(),
+  ], level: level);
+  var best = at(0);
+  for (var late = .02; late <= maxLate + 1e-9; late += .02) {
+    final next = at(late);
+    if (next.matched > best.matched) best = next;
+  }
+  return best;
+}
+
+/// One sound of a free task: from, to (seconds) and its readings.
+typedef VoiceSound = ({double from, double to, List<double> midi});
+
+/// The separate sounds of a curve: silence longer than [gap] ends one, and
+/// anything shorter than [atLeast] is no sound.
+List<VoiceSound> voiceSounds(
+  List<VoicePoint> curve, {
+  double gap = .15,
+  double atLeast = .06,
+}) {
+  final sounds = <VoiceSound>[];
+  for (final p in curve) {
+    final midi = p.midi;
+    if (midi == null) continue;
+    if (sounds.isEmpty || p.at - sounds.last.to > gap) {
+      sounds.add((from: p.at, to: p.at, midi: [midi]));
+    } else {
+      final last = sounds.removeLast();
+      sounds.add((from: last.from, to: p.at, midi: last.midi..add(midi)));
+    }
+  }
+  return [
+    for (final s in sounds)
+      if (s.to - s.from >= atLeast) s,
+  ];
+}
+
+double voiceMedian(List<double> midi) => ([...midi]..sort())[midi.length ~/ 2];
 
 /// Distance to the nearest octave of [note], -600 to 600 cents.
 double foldedCents(double midi, int note) {

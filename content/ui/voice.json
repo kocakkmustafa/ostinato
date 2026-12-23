@@ -1,0 +1,365 @@
+{
+  "$about": "O2-155 voice screen copy (lib/app/voice/voice_copy.dart). EN+TR source pairs; all 14 catalogs carry them.",
+  "messages": [
+    {
+      "id": "section",
+      "en": "Voice screen",
+      "tr": "Ses ekranı"
+    },
+    {
+      "id": "open",
+      "en": "Open the voice screen",
+      "tr": "Ses ekranını aç"
+    },
+    {
+      "id": "safetyV1",
+      "en": "Sing only while it feels easy. Stop for today if you feel pain, burning, dizziness or breathlessness, if your voice gets tired or turns hoarse, if your throat feels scratchy, or if singing takes more and more effort. Do not sing when you are ill or when your voice is hoarse or tired. Do not hold your breath, push or whisper. If a voice change lasts longer than two weeks or keeps coming back, see a doctor. If you have chest pain or trouble breathing, or if you faint, get emergency help. This app cannot hear strain and does not assess your voice.",
+      "tr": "Yalnızca kolay geldiği sürece söyle. Ağrı, yanma, baş dönmesi ya da nefes darlığı hissedersen, sesin yorulur ya da kısılırsa, boğazın tahriş olmuş gibiyse veya söylemek gittikçe daha çok çaba istiyorsa bugünlük dur. Hastayken ya da sesin kısık veya yorgunken söyleme. Nefesini tutma, zorlama, fısıldama. Sesindeki değişiklik iki haftadan uzun sürerse ya da tekrar tekrar geri gelirse doktora git. Göğüs ağrın olursa, nefes almakta zorlanırsan ya da bayılırsan acil yardım al. Bu uygulama zorlanmayı duyamaz ve sesini değerlendirmez."
+    },
+    {
+      "id": "doctorList",
+      "en": "Ask a doctor before you start if you have had a voice change for more than two weeks, a lump in your neck, trouble breathing or swallowing, a recent operation on your head, neck or chest, or a recent breathing tube; if a doctor or therapist is treating your voice or told you to rest it; if you have a heart, lung or balance problem; or if your voice is changing at the moment, for example because of hormone treatment.",
+      "tr": "Şunlardan biri varsa başlamadan önce doktora danış: iki haftadan uzun süren ses değişikliği, boyunda şişlik, nefes alma ya da yutma güçlüğü, yakın zamanda baş, boyun ya da göğüs ameliyatı veya solunum tüpü; sesin bir doktor ya da terapist tarafından tedavi ediliyorsa veya dinlendirmen söylendiyse; kalp, akciğer ya da denge sorunun varsa; ya da sesin şu anda, örneğin hormon tedavisi yüzünden, değişiyorsa."
+    },
+    {
+      "id": "safetyV2",
+      "en": "Sing only notes that feel easy. If a note feels tight or needs a push, leave it out.",
+      "tr": "Yalnızca kolay gelen notaları söyle. Bir nota sıkışık geliyorsa ya da zorlama istiyorsa onu atla."
+    },
+    {
+      "id": "safetyV3",
+      "en": "Loud here means the voice you use to talk to someone across a quiet room, not more. Never push and never shout. If you pushed, stop and rest your voice for 30 minutes. A softer version counts the same.",
+      "tr": "Burada gür, sessiz bir odanın öbür ucundaki biriyle konuşurken kullandığın ses demektir, daha fazlası değil. Asla zorlama, asla bağırma. Zorladıysan dur ve sesini 30 dakika dinlendir. Daha yumuşak söylemek de aynı sayılır."
+    },
+    {
+      "id": "safetyV3Range",
+      "en": "Loud here means the voice you use to talk to someone across a quiet room, not more. Never push and never shout. If you pushed, stop singing for today. A softer version counts the same.",
+      "tr": "Burada gür, sessiz bir odanın öbür ucundaki biriyle konuşurken kullandığın ses demektir, daha fazlası değil. Asla zorlama, asla bağırma. Zorladıysan bugünlük şarkı söylemeyi bırak. Daha yumuşak söylemek de aynı sayılır."
+    },
+    {
+      "id": "safetyV4",
+      "en": "Breath length is not a contest. Take a breath whenever you want one. If you feel dizzy or short of breath, stop singing for today, sit or lie down and breathe normally. If you are still short of breath after a few minutes, get emergency help. If dizziness does not pass or comes back, see a doctor.",
+      "tr": "Nefes uzunluğu yarış değildir. İstediğin zaman nefes al. Başın dönerse ya da nefesin daralırsa bugünlük söylemeyi bırak, otur ya da uzan ve normal nefes al. Birkaç dakika sonra nefesin hâlâ darsa acil yardım al. Baş dönmesi geçmezse ya da geri gelirse doktora git."
+    },
+    {
+      "id": "safetyV5",
+      "en": "Start light and slow. Get faster only when the slow version is easy. If your throat feels tight or your voice gets tired, stop singing for today.",
+      "tr": "Hafif ve yavaş başla. Ancak yavaş hâli kolaysa hızlan. Boğazın sıkışırsa ya da sesin yorulursa bugünlük söylemeyi bırak."
+    },
+    {
+      "id": "introRead",
+      "en": "I have read this",
+      "tr": "Bunu okudum"
+    },
+    {
+      "id": "introNone",
+      "en": "None of these, or my doctor agreed",
+      "tr": "Bunların hiçbiri yok ya da doktorum onay verdi"
+    },
+    {
+      "id": "askAge",
+      "en": "Are you {v0} or older?",
+      "tr": "{v0} yaşında ya da daha büyük müsün?"
+    },
+    {
+      "id": "ageKept",
+      "en": "Only yes or no is kept, on this device.",
+      "tr": "Yalnızca evet ya da hayır, bu cihazda saklanır."
+    },
+    {
+      "id": "yes",
+      "en": "Yes",
+      "tr": "Evet"
+    },
+    {
+      "id": "no",
+      "en": "No",
+      "tr": "Hayır"
+    },
+    {
+      "id": "underAge",
+      "en": "Singing and humming tasks are for people aged {v0} or over. Reading, listening, rhythm and quiz lessons stay open to you.",
+      "tr": "Söyleme ve mırıldanma görevleri {v0} yaş ve üzeri içindir. Okuma, dinleme, ritim ve soru dersleri sana açık."
+    },
+    {
+      "id": "askDay",
+      "en": "Is your voice easy today, and do you feel well?",
+      "tr": "Sesin bugün rahat mı ve kendini iyi hissediyor musun?"
+    },
+    {
+      "id": "noOrUnsure",
+      "en": "No, or I am not sure",
+      "tr": "Hayır ya da emin değilim"
+    },
+    {
+      "id": "closedUntil",
+      "en": "Your voice rests now. Singing opens again: {v0}.",
+      "tr": "Sesin şimdi dinleniyor. Söyleme yeniden açılır: {v0}."
+    },
+    {
+      "id": "restHow",
+      "en": "To rest your voice, stay silent, or speak little and at an easy volume. Do not whisper. Instead of clearing your throat hard, swallow or sip water.",
+      "tr": "Sesini dinlendirmek için sessiz kal ya da az ve rahat bir sesle konuş. Fısıldama. Boğazını sertçe temizlemek yerine yutkun ya da su yudumla."
+    },
+    {
+      "id": "easierAfter",
+      "en": "After the rest, try once: lower, softer and shorter. If it happens again, stop for today.",
+      "tr": "Aradan sonra bir kez dene: daha pes, daha yumuşak ve daha kısa. Yine olursa bugünlük dur."
+    },
+    {
+      "id": "seeDoctor",
+      "en": "Chest pain, fainting or trouble breathing: get emergency help now. Severe pain or trouble swallowing: get medical help today. Dizziness or breathlessness that comes back, or a voice change that lasts longer than two weeks: please see a doctor.",
+      "tr": "Göğüs ağrısı, bayılma ya da nefes güçlüğü: hemen acil yardım al. Şiddetli ağrı ya da yutma güçlüğü: bugün tıbbi yardım al. Geri gelen baş dönmesi ya da nefes darlığı veya iki haftadan uzun süren ses değişikliği: lütfen doktora git."
+    },
+    {
+      "id": "signalsFirst",
+      "en": "First do the first lesson of this course, about when to stop. After it the hum opens.",
+      "tr": "Önce bu kursun ne zaman durulacağını anlatan ilk dersini yap. Mırıldanma ondan sonra açılır."
+    },
+    {
+      "id": "needsPitch",
+      "en": "This task starts from your own speaking pitch. Find it first in level 1, module 2.",
+      "tr": "Bu görev kendi konuşma perdenden başlar. Önce onu 1. seviye 2. modülde bul."
+    },
+    {
+      "id": "needsRange",
+      "en": "This task needs your comfortable range, measured in the last {v0} days. Measure it in level 1, module 3.",
+      "tr": "Bu görev, son {v0} gün içinde ölçülmüş rahat aralığını ister. Onu 1. seviye 3. modülde ölç."
+    },
+    {
+      "id": "withoutSinging",
+      "en": "Go on without singing",
+      "tr": "Söylemeden devam et"
+    },
+    {
+      "id": "withoutNote",
+      "en": "Read the lesson and listen; it counts as done. You can come back to sing it later.",
+      "tr": "Dersi oku ve dinle; yapılmış sayılır. Söylemek için sonra geri dönebilirsin."
+    },
+    {
+      "id": "askFeeling",
+      "en": "How did that feel?",
+      "tr": "Nasıl hissettirdi?"
+    },
+    {
+      "id": "feltEasy",
+      "en": "Easy",
+      "tr": "Kolay"
+    },
+    {
+      "id": "feltOneNote",
+      "en": "One note was not easy",
+      "tr": "Bir nota kolay gelmedi"
+    },
+    {
+      "id": "feltTight",
+      "en": "My throat felt tight, or I pushed",
+      "tr": "Boğazım sıkıştı ya da zorladım"
+    },
+    {
+      "id": "feltTired",
+      "en": "My voice got tired",
+      "tr": "Sesim yoruldu"
+    },
+    {
+      "id": "feltSign",
+      "en": "Pain, burning, dizzy, short of breath, hoarse or scratchy, or it got harder and harder",
+      "tr": "Ağrı, yanma, baş dönmesi, nefes darlığı, kısıklık ya da boğazda tahriş, veya gittikçe zorlaştı"
+    },
+    {
+      "id": "whichNote",
+      "en": "Which note was not easy? It is left out for the rest of today.",
+      "tr": "Hangi nota kolay gelmedi? Bugünün geri kalanında atlanır."
+    },
+    {
+      "id": "undo",
+      "en": "I tapped the wrong answer",
+      "tr": "Yanlış yanıta dokundum"
+    },
+    {
+      "id": "start",
+      "en": "Start singing",
+      "tr": "Söylemeye başla"
+    },
+    {
+      "id": "sample",
+      "en": "Hear the sample",
+      "tr": "Örneği dinle"
+    },
+    {
+      "id": "ownOctave",
+      "en": "Sing in your own octave. Breathe whenever you want; it never costs a note.",
+      "tr": "Kendi oktavında söyle. İstediğin zaman nefes al; hiçbir notayı kaybettirmez."
+    },
+    {
+      "id": "getReady",
+      "en": "Get ready…",
+      "tr": "Hazırlan…"
+    },
+    {
+      "id": "letGo",
+      "en": "Let the note go and breathe.",
+      "tr": "Notayı bırak ve nefes al."
+    },
+    {
+      "id": "onlyListen",
+      "en": "Only listen here",
+      "tr": "Burada yalnızca dinle"
+    },
+    {
+      "id": "partSung",
+      "en": "Today you sing {v0} of {v1} phrases, the ones inside your range. The sample plays them all.",
+      "tr": "Bugün {v1} cümlenin aralığına sığan {v0} tanesini söylüyorsun. Örnek hepsini çalar."
+    },
+    {
+      "id": "octaveMoved",
+      "en": "Phrases marked with an arrow moved by a whole octave to fit your range.",
+      "tr": "Okla işaretli cümleler aralığına sığsın diye bir oktav taşındı."
+    },
+    {
+      "id": "tooWide",
+      "en": "This tune is wider than your saved range today. You can come back to it.",
+      "tr": "Bu ezgi bugün kayıtlı aralığından geniş. Ona sonra dönebilirsin."
+    },
+    {
+      "id": "matched",
+      "en": "{v0} of {v1} sung notes matched.",
+      "tr": "Söylenen {v1} notanın {v0} tanesi tuttu."
+    },
+    {
+      "id": "passed",
+      "en": "That matches the goal of this lesson.",
+      "tr": "Bu, dersin hedefini tutuyor."
+    },
+    {
+      "id": "again",
+      "en": "Not the goal of this lesson so far. Sing it again calmly or slower, or go on.",
+      "tr": "Dersin hedefi şimdilik tutmadı. Sakince ya da daha yavaş yeniden söyle, istersen devam et."
+    },
+    {
+      "id": "notEnough",
+      "en": "I could not hear enough to compare, so nothing counts as wrong. Move a little closer, or sing without the comparison.",
+      "tr": "Karşılaştırmaya yetecek kadar duyamadım; hiçbir şey yanlış sayılmaz. Biraz yaklaş ya da karşılaştırmasız söyle."
+    },
+    {
+      "id": "noMic",
+      "en": "Your voice cannot be followed here: this needs the built-in microphone, without headphones. You can still hear the sample and sing along softly; nothing is measured.",
+      "tr": "Sesin burada izlenemiyor: bunun için kulaklıksız, dahili mikrofon gerekir. Yine de örneği dinleyip yumuşakça söyleyebilirsin; hiçbir şey ölçülmez."
+    },
+    {
+      "id": "withoutMic",
+      "en": "Sing without the microphone",
+      "tr": "Mikrofonsuz söyle"
+    },
+    {
+      "id": "freeTask",
+      "en": "Do the task of the lesson. The app shows your pitch line but does not judge it; compare yourself with the checklist.",
+      "tr": "Dersin görevini yap. Uygulama ses çizgini gösterir ama yargılamaz; kontrol listesiyle kendini karşılaştır."
+    },
+    {
+      "id": "finish",
+      "en": "I am done",
+      "tr": "Bitirdim"
+    },
+    {
+      "id": "slidesTask",
+      "en": "Slide calmly at speaking volume or softer, and rest between slides. Finish after four.",
+      "tr": "Konuşma sesinde ya da daha yumuşak, sakince kaydır; aralarda dinlen. Dörtten sonra bitir."
+    },
+    {
+      "id": "countOf",
+      "en": "{v0} of {v1}",
+      "tr": "{v0} / {v1}"
+    },
+    {
+      "id": "crackHint",
+      "en": "The line jumped once. That is not a mistake: rest a few breaths, then make a smaller, lighter, slower slide.",
+      "tr": "Çizgi bir kez sıçradı. Bu hata değil: birkaç nefes dinlen, sonra daha küçük, hafif ve yavaş kaydır."
+    },
+    {
+      "id": "noMoreSlides",
+      "en": "No more slides today. Other easy singing may go on if nothing else feels wrong.",
+      "tr": "Bugün başka kaydırma yok. Başka bir şey ters gelmiyorsa kolay söyleme sürebilir."
+    },
+    {
+      "id": "humsTask",
+      "en": "Hum on “mm” three times at any pitch that is easy, about three seconds each. Rest in between.",
+      "tr": "Kolay gelen herhangi bir perdede üç kez “mm” diye mırıldan, her biri üç saniye kadar. Aralarda dinlen."
+    },
+    {
+      "id": "speakingTask",
+      "en": "Say “mm-hm” five times as if you agree with someone, at your normal speaking volume. Rest in between.",
+      "tr": "Birine hak verir gibi, normal konuşma sesinle beş kez “mm-hm” de. Aralarda dinlen."
+    },
+    {
+      "id": "savedHere",
+      "en": "Saved on this device only: {v0}",
+      "tr": "Yalnızca bu cihaza kaydedildi: {v0}"
+    },
+    {
+      "id": "heardTooFew",
+      "en": "I heard too few clear sounds to save a pitch. Try again a little closer, or choose the note yourself.",
+      "tr": "Perde kaydetmeye yetecek kadar net ses duyamadım. Biraz daha yakından yeniden dene ya da notayı kendin seç."
+    },
+    {
+      "id": "choosePitch",
+      "en": "Choose the note nearest to your speaking voice",
+      "tr": "Konuşma sesine en yakın notayı seç"
+    },
+    {
+      "id": "useNote",
+      "en": "Use this note",
+      "tr": "Bu notayı kullan"
+    },
+    {
+      "id": "measureDown",
+      "en": "Low side today. Warm up for about three minutes with hums and small slides. Then hear each note and hum it softly for about two seconds.",
+      "tr": "Bugün pes taraf. Üç dakika kadar mırıldanma ve küçük kaydırmalarla ısın. Sonra her notayı dinle ve iki saniye kadar yumuşakça mırıldan."
+    },
+    {
+      "id": "measureUp",
+      "en": "High side today. Warm up for about three minutes with hums and small slides. Then hear each note and hum it softly for about two seconds.",
+      "tr": "Bugün tiz taraf. Üç dakika kadar mırıldanma ve küçük kaydırmalarla ısın. Sonra her notayı dinle ve iki saniye kadar yumuşakça mırıldan."
+    },
+    {
+      "id": "noteEasy",
+      "en": "It was easy: next note",
+      "tr": "Kolaydı: sonraki nota"
+    },
+    {
+      "id": "noteNotEasy",
+      "en": "Not easy, cracked or breathy: stop here",
+      "tr": "Kolay değildi, çatladı ya da nefesliydi: burada dur"
+    },
+    {
+      "id": "measuredToday",
+      "en": "One direction a day. Come back another day for the next one.",
+      "tr": "Günde tek yön. Diğeri için başka bir gün gel."
+    },
+    {
+      "id": "fastRest",
+      "en": "Five runs are enough for now. Rest for a minute.",
+      "tr": "Şimdilik beş tekrar yeter. Bir dakika dinlen."
+    },
+    {
+      "id": "unreadable",
+      "en": "The voice notes on this device cannot be read, so singing stays closed here. Update the app and try again.",
+      "tr": "Bu cihazdaki ses kayıtları okunamıyor; bu yüzden söyleme burada kapalı kalır. Uygulamayı güncelleyip yeniden dene."
+    },
+    {
+      "id": "lineLabel",
+      "en": "Pitch line: your voice against the notes of the line",
+      "tr": "Ses çizgisi: satırdaki notalara göre sesin"
+    },
+    {
+      "id": "openFirst",
+      "en": "Open the voice screen first, or go on there without singing.",
+      "tr": "Önce ses ekranını aç ya da orada söylemeden devam et."
+    },
+    {
+      "id": "banner",
+      "en": "You sing this lesson on the voice screen. It shows your pitch line and asks how it felt; it cannot hear strain.",
+      "tr": "Bu dersi ses ekranında söylersin. Ekran ses çizgini gösterir ve nasıl hissettirdiğini sorar; zorlanmayı duyamaz."
+    }
+  ]
+}
