@@ -12,6 +12,7 @@ import 'package:ostinato/app/practice/loop/practice_outcome.dart';
 import 'package:ostinato/app/practice/loop/practice_progress_store.dart';
 import 'package:ostinato/app/practice/loop/practice_record_parts.dart';
 import 'package:ostinato/app/practice/loop/practice_result_screen.dart';
+import 'package:ostinato/app/practice/loop/practice_score.dart';
 import 'package:ostinato/app/practice/loop/practice_session_controller.dart';
 import 'package:ostinato/app/practice/loop/shown_best.dart';
 import 'package:ostinato/app/practice/setup/setup_profile_store.dart';
@@ -91,8 +92,26 @@ void main() {
   });
 
   test('withheld under the heard bar, not at it', () {
-    final at = List.filled(8, _c) + List.filled(2, _u);
-    expect(summary(at).verdictWithheld, isFalse, reason: 'exactly 80 %');
+    final line = PracticeScore.parse('E2 F2 G2 F2 E2 | E2 F2 G2 F2 E2');
+    final at = PracticeRunSummary.of(
+      score: line,
+      outcomes: [
+        for (var i = 0; i < 10; i++)
+          NoteOutcome(
+            eventIndex: i,
+            bar: line.events[i].bar,
+            pass: 0,
+            mark: i < 8 ? _c : _u,
+          ),
+      ],
+      bpm: 60,
+      openBpm: 50,
+      targetBpm: 60,
+      completed: true,
+      loopUsed: false,
+      waitUsed: false,
+    );
+    expect(at.verdictWithheld, isFalse, reason: 'exactly 80 %');
     expect(summary(_low).verdictWithheld, isTrue);
     expect(summary(_enough).verdictWithheld, isFalse);
   });
@@ -130,8 +149,8 @@ void main() {
   testWidgets('the card names no difference after a run hardly heard', (
     t,
   ) async {
-    // 7 of 9: over the card's own bar of 70 %, under the bar of the result.
-    const nine = [_c, _c, _c, _d, _d, _d, _c, _u, _u];
+    // 6 of 8: over the card's own bar of 70 %, under the bar of the result.
+    const between = [_c, _c, _c, _d, _d, _d, _u, _u];
     final rig = Rig05f();
     await t.pumpWidget(
       practiceHost(
@@ -145,7 +164,7 @@ void main() {
       ),
     );
     await t.pump();
-    final s = summary(nine);
+    final s = summary(between);
     expect(
       ListenTryFix.of(s, lesson: lesson(), freeTempo: false),
       isNot(isA<FixUnmeasured>()),

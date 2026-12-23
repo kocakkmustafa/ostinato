@@ -398,6 +398,7 @@ void main() {
       // O2-070: 6 of 8 heard is too little to say which note was another one.
       expect(find.textContaining('duydum'), findsNothing);
       neverWrong();
+      await tester.pumpWidget(const SizedBox()); // closes the first result
       await show(tester, summary([c, d, u, c, c, c, c, c]), locale: 'tr');
       expect(find.textContaining('duydum'), findsOneWidget);
       neverWrong();
