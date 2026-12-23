@@ -30,6 +30,8 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../test/support/progress_sync_rig.dart'
     show lesson1, lesson2, loadRustForSync, runOf, testLesson;
 
+const lesson3 = 'gtr-s1-m02-04';
+
 typedef Person = ({String id, String email});
 
 /// What run.py wrote. A missing file is an error, never a skipped test.
@@ -84,7 +86,7 @@ final class _Line extends http.BaseClient {
   bool cutAfter = false, broke = false;
   bool loseDeletionAnswer = false;
 
-  /// Runs while a push of this phone is on its way.
+  /// Runs when a push of this phone is written, before the server gets it.
   Future<void> Function()? duringPush;
 
   static const _lost = SocketException('cut');
@@ -227,10 +229,20 @@ final class _Phone {
   ProgressSync get sync => connection.progressSync!;
   String? get userId => runtime.userId.value;
 
+  bool get _signedIn => userId != null && runtime.isCurrentSessionVerified;
+
+  /// Never the guest's folder by mistake.
+  String get _me => _signedIn ? userId! : fail('nobody is signed in');
+
+  /// Signed out, or signed in, checked by the server and through a pass.
   Future<void> settled() async {
     await until(
+      () => client.auth.currentSession == null || _signedIn,
+      'the check of the sign-in',
+    );
+    await until(
       () =>
-          userId == null ||
+          client.auth.currentSession == null ||
           sync.status.phase != ProgressSyncPhase.loading &&
               sync.status.phase != ProgressSyncPhase.syncing,
       'the first pass',
@@ -239,10 +251,7 @@ final class _Phone {
 
   Future<void> signIn(Person who, {bool syncing = true}) async {
     await runtime.account.signIn(email: who.email, password: server.password);
-    await until(
-      () => userId == who.id && runtime.isCurrentSessionVerified,
-      'the sign-in',
-    );
+    await until(() => _signedIn && userId == who.id, 'the sign-in');
     await settled();
     if (syncing) await sync.setOn(true);
   }
@@ -254,27 +263,27 @@ final class _Phone {
 
   Future<Directory> _root() async => root;
 
-  Future<void> play(String lesson, {int correct = 20}) =>
+  Future<void> play(String lesson, {int correct = 20, int unheard = 0}) =>
       V1PracticeProgressStore(
-        accountUserId: userId,
+        accountUserId: _me,
         directoryProvider: _root,
-      ).recordRun(lesson, runOf(correct));
+      ).recordRun(lesson, runOf(correct, unheard: unheard));
 
   Future<void> check(String lesson) => V1LessonCheckStore(
-    accountUserId: userId,
+    accountUserId: _me,
     directoryProvider: _root,
   ).record(lesson, V1CheckEvidence.selfReport);
 
   Future<void> passPart(int part) => TestFlowStore(
-    accountUserId: userId,
+    accountUserId: _me,
     directoryProvider: _root,
   ).record(testLesson, part, passed: true);
 
   /// As the reset in the settings.
   Future<void> reset() async {
     await ProgressResetSettingCard.resetDevice(
-      userId,
-      everywhere: await sync.isOnFor(userId!),
+      _me,
+      everywhere: await sync.isOnFor(_me),
       directoryProvider: _root,
     );
     await sync.sync();
@@ -310,7 +319,7 @@ final class _Phone {
   /// The learner's own copy, without the moment it was made.
   Future<Map<String, dynamic>> export([String? id]) async {
     final copy = await ProgressExport.collect(
-      id ?? userId,
+      id ?? _me,
       directoryProvider: _root,
       now: () => DateTime.utc(2026),
     );
@@ -339,10 +348,12 @@ final class _Phone {
     }
   }
 
-  /// Every file of [id] on this phone.
+  /// Everything on this phone that lies under [id] or has it inside.
   List<String> filesOf(String id) => [
     for (final f in root.listSync(recursive: true))
-      if (f.path.contains(id)) f.path,
+      if (f.path.contains(id) ||
+          f is File && latin1.decode(f.readAsBytesSync()).contains(id))
+        f.path,
   ];
 }
 
@@ -372,105 +383,87 @@ void _expectDeleted(Map<String, Map<String, dynamic>> stored) {
   }
 }
 
-/// The rows that an export must have for these records of the server. A field
-/// that this does not know fails: it has to be put into the copy, or named
-/// here as something that is not progress.
+/// The rows that a copy must have for these records of the server. A field that
+/// this does not know lands in the rows under its own name, so it has to be put
+/// into the copy, or named here as something that is no result.
 Map<String, List<Map<String, dynamic>>> _rowsOf(
   Map<String, Map<String, dynamic>> stored,
 ) {
-  String? at(Object? ms) => ms == null
-      ? null
-      : DateTime.fromMillisecondsSinceEpoch(
-          ms as int,
-          isUtc: true,
-        ).toIso8601String();
-  double? share(Object? millionths) =>
-      millionths == null ? null : (millionths as int) / 1000000;
+  Object? plain(String field, Object? v) => switch (v) {
+    int() when field == 'at' || field.endsWith('At') =>
+      DateTime.fromMillisecondsSinceEpoch(v, isUtc: true).toIso8601String(),
+    List() => [for (final e in v) plain(field, e)],
+    Map() => <String, dynamic>{
+      for (final MapEntry(:key, value: e) in v.entries)
+        if (e != null) key as String: plain(key, e),
+    },
+    _ => v,
+  };
   final out = {for (final rows in _rows) rows: <Map<String, dynamic>>[]};
-  for (final MapEntry(key: id, value: record) in stored.entries) {
+  for (final id in stored.keys.toList()..sort()) {
+    final record = stored[id]!;
     expect(record.keys.toSet(), {
       'courseId', 'lessonId', 'deleted', 'payload', //
       // How the phones find the newest record; nothing about the person.
       'generation', 'versionTag', 'seq', 'deviceId', 'format',
     });
     if (record['deleted'] == true) continue;
-    final p = {...record['payload'] as Map<String, dynamic>};
-    final passed = p.remove('passed') as Map<String, dynamic>?;
-    final completed = p.remove('completed') as Map<String, dynamic>?;
-    final check = p.remove('check') as Map<String, dynamic>?;
+    final p = plain('', record['payload'])! as Map<String, dynamic>;
+    p.remove('updatedAt'); // the last change of the record, not a result
+    final parts = (p.remove('parts') as List).cast<Map<String, dynamic>>()
+      ..sort((a, b) => (a['index'] as int) - (b['index'] as int));
+    for (final part in parts) {
+      out['testParts']!.add({'lessonId': id, ...part});
+    }
+    if (p.remove('check') case final Map<String, dynamic> check) {
+      out['checks']!.add({'lessonId': id, ...check});
+    }
     final runs = [
       p.remove('runsBase') as int,
       ...(p.remove('runsByDevice') as Map<String, dynamic>).values.cast<int>(),
     ].fold(0, (sum, n) => sum + n);
-    p.remove('updatedAt'); // the last change of the record, not a result
-    for (final part in (p.remove('parts') as List).cast<Map>()) {
-      out['testParts']!.add({
-        'lessonId': id,
-        'index': part['index'],
-        'passed': part['passed'],
-        'at': at(part['at']),
-      });
+    // `passed: {at, bpm}` stands in the copy as passedAt, passedBpm.
+    for (final name in ['passed', 'completed']) {
+      final pass = p.remove(name) as Map<String, dynamic>? ?? const {};
+      for (final MapEntry(:key, value: v) in pass.entries) {
+        p['$name${key[0].toUpperCase()}${key.substring(1)}'] = v;
+      }
     }
-    if (check != null) {
-      out['checks']!.add({
-        'lessonId': id,
-        'evidence': check['evidence'],
-        'at': at(check['at']),
-      });
+    for (final name in ['bestAccuracy', 'bestHeard']) {
+      final millionths = p.remove('${name}Millionths') as int?;
+      if (millionths != null) p[name] = millionths / 1000000;
     }
-    final practice = {
-      'bestAccuracy': share(p.remove('bestAccuracyMillionths')),
-      'bestHeard': share(p.remove('bestHeardMillionths')),
-      'bestBpm': p.remove('bestBpm'),
-      'bests': [
-        for (final b in (p.remove('bests') as List).cast<Map>())
-          {...b.cast<String, dynamic>(), 'at': at(b['at'])},
-      ],
-      'lastRunAt': at(p.remove('lastRunAt')),
-      'passedAt': at(passed?['at']),
-      'passedBpm': passed?['bpm'],
-      'completedAt': at(completed?['at']),
-      'completedBpm': completed?['bpm'],
-    };
-    expect(p, isEmpty, reason: 'stored, but not compared with the copy');
-    if (runs > 0) {
-      out['practice']!.add({'lessonId': id, 'runs': runs, ...practice});
+    if ((p['bests'] as List).isEmpty) p.remove('bests');
+    if (runs == 0) {
+      expect(p, isEmpty, reason: 'a result without a run, $id');
+      continue;
     }
+    out['practice']!.add({
+      'lessonId': id,
+      'runs': runs,
+      ...p,
+      'evidence': 'measured_practice', // the same in every row
+    });
   }
   return out;
 }
 
-/// The copy names everything the account holds, with the same values.
+/// The copy names everything the account holds, with the same values, and
+/// nothing else.
 void _expectNames(
   Map<String, dynamic> export,
   Map<String, Map<String, dynamic>> stored,
 ) {
-  String key(Map<String, dynamic> row) => '${row['lessonId']} ${row['index']}';
   final expected = _rowsOf(stored);
   for (final rows in _rows) {
-    final copy = {
-      for (final r in (export[rows] as List).cast<Map<String, dynamic>>())
-        key(r): r,
-    };
-    expect(copy.keys.toSet(), {
-      for (final r in expected[rows]!) key(r),
-    }, reason: rows);
-    for (final row in expected[rows]!) {
-      for (final MapEntry(key: field, :value) in row.entries) {
-        if (value == null || value is List && value.isEmpty) continue;
-        final got = copy[key(row)]![field];
-        expect(
-          got is List
-              ? [
-                  for (final b in got.cast<Map<String, dynamic>>())
-                    {for (final f in (value as List).first.keys) f: b[f]},
-                ]
-              : got,
-          value is double ? closeTo(value, 1e-6) : value,
-          reason: '$rows ${key(row)} $field',
-        );
-      }
-    }
+    expect(
+      [
+        for (final row in (export[rows] as List).cast<Map<String, dynamic>>())
+          {...row}..removeWhere((_, v) => v == null),
+      ],
+      expected[rows],
+      reason: rows,
+    );
   }
 }
 
@@ -511,9 +504,10 @@ void main() {
       await b.check(lesson2);
       await b.passPart(1);
       await b.sync.sync();
-      // Offline work of phone A joins it.
+      // Offline work of phone A joins it. Lesson 3 is played on A alone.
       a.line.offline = true;
       await a.play(lesson2, correct: 15);
+      await a.play(lesson3, correct: 13, unheard: 3);
       await a.sync.sync();
       expect(a.sync.status.pending, greaterThan(0));
       a.line.offline = false;
@@ -521,7 +515,7 @@ void main() {
       final copy = await a.export();
       expect(await b.export(), copy);
       final stored = await a.stored();
-      expect(stored.keys.toSet(), {lesson1, lesson2, testLesson});
+      expect(stored.keys.toSet(), {lesson1, lesson2, lesson3, testLesson});
       _expectNames(copy, stored);
       // A third phone that starts from nothing gets the same.
       final c = await _Phone.create(server);
@@ -575,7 +569,7 @@ void main() {
     expect(await other.stored(), bens, reason: "Ben's records");
   });
 
-  test('a push that is on its way during a reset does not undo it', () async {
+  test('a push that arrives after a reset does not undo it', () async {
     final (anna, _) = server.pair();
     final (a, b) = await twoPhones(anna);
     await a.play(lesson1);
@@ -615,7 +609,15 @@ void main() {
     await a.sync.sync();
     await b.sync.sync();
     await b.play(lesson1);
-    // The deletion arrives while phone B is sending, and its answer is lost.
+    // Without a line the deletion fails and says so; nothing is half gone.
+    a.line.offline = true;
+    await expectLater(a.deleteAccount(), throwsA(anything));
+    a.line.offline = false;
+    expect(a.userId, anna.id);
+    expect(a.filesOf(anna.id), isNotEmpty);
+    await a.sync.sync();
+    expect(a.sync.status.phase, ProgressSyncPhase.upToDate);
+    // The deletion overtakes a push of phone B, and its answer is lost.
     var held = false;
     a.line.loseDeletionAnswer = true;
     b.line.duringPush = () async {
@@ -628,7 +630,11 @@ void main() {
     expect(a.filesOf(anna.id), isEmpty);
     await b.play(lesson2);
     await b.sync.sync();
-    expect(b.sync.status.phase, isNot(ProgressSyncPhase.upToDate));
+    expect(
+      b.sync.status.phase,
+      isNot(ProgressSyncPhase.upToDate),
+      reason: 'the deleted account still takes progress',
+    );
 
     await b.restart();
     expect(b.userId, isNull);
@@ -667,20 +673,10 @@ void main() {
     final named = await b.ask({'action': 'pull', 'expectedUserId': anna.id});
     expect(named.status, 409);
     expect(jsonEncode(named.body), isNot(contains(lesson1)));
-    for (final table in [
-      'motion_ostinato_progress',
-      'motion_profiles',
-      'motion_age_declarations',
-      'motion_account_app_days',
-    ]) {
-      List<Object?> rows;
-      try {
-        rows = await b.client.from(table).select().eq('user_id', anna.id);
-      } on PostgrestException {
-        rows = const [];
-      }
-      expect(rows, isEmpty, reason: table);
-    }
+    await expectLater(
+      b.client.from('motion_ostinato_progress').select(),
+      throwsA(isA<PostgrestException>().having((e) => e.code, 'code', '42501')),
+    );
     // Ben signs in on her phone, plays, resets; then she comes back.
     await a.signOut();
     await a.signIn(ben);
@@ -697,15 +693,20 @@ void main() {
     _expectEmpty(await b.export(), 'Ben');
   });
 
-  // One request of phone A is lost, before or after the server has done it.
+  // One request of a phone is lost, before or after the server has done it.
+  // Phone A asks 8 times in the story: pull and push of its work, pull and push
+  // of the reset, pull and push of the new run, two passes with nothing new.
+  // Phone B asks 6 times: one pull, pull and push of its run, three pulls.
   group('cut', () {
-    Future<int> story(int cut, {required bool after}) async {
+    Future<void> story({int cutA = 0, int cutB = 0, bool after = false}) async {
       final (anna, _) = server.pair();
       final (a, b) = await twoPhones(anna);
-      a.line
-        ..asks = 0
-        ..cutAt = cut
-        ..cutAfter = after;
+      for (final (phone, cut) in [(a, cutA), (b, cutB)]) {
+        phone.line
+          ..asks = 0
+          ..cutAt = cut
+          ..cutAfter = after;
+      }
       await a.play(lesson1);
       await a.play(lesson2);
       await a.sync.sync();
@@ -715,18 +716,19 @@ void main() {
       await a.reset();
       await a.play(lesson2);
       await syncAll([a, b], times: 3);
-      final asked = a.line.asks;
-      if (cut > 0) expect(a.line.broke, isTrue, reason: 'request $cut');
-      // Work that the account never confirmed may be asked about.
+      expect(a.line.broke, cutA > 0);
+      expect(b.line.broke, cutB > 0);
+      if (cutA + cutB == 0) expect((a.line.asks, b.line.asks), (8, 6));
+      expect(a.sync.status.olderLessons, isEmpty);
+      // Only a run that the account never confirmed to B is asked about.
+      if (cutB == 0) expect(b.sync.status.olderLessons, isEmpty);
       if (b.sync.status.older > 0) {
-        await b.sync.answerOlder(
-          keep: false,
-          lessons: b.sync.status.olderLessons,
-        );
+        expect(b.sync.status.olderLessons, {lesson2});
+        await b.sync.answerOlder(keep: false, lessons: {lesson2});
         await syncAll([a, b]);
       }
       final stored = await a.stored();
-      expect(stored[lesson1]?['deleted'] ?? true, isTrue);
+      expect(stored[lesson1]?['deleted'], isTrue);
       final copy = await a.export();
       expect(await b.export(), copy);
       _expectNames(copy, stored);
@@ -736,17 +738,17 @@ void main() {
         [(lesson2, 1)],
         reason: 'only the run after the reset',
       );
-      return asked;
     }
 
-    test('the story without a cut has the requests that are cut', () async {
-      expect(await story(0, after: false), greaterThanOrEqualTo(_cuts));
-    });
-    for (var cut = 1; cut <= _cuts; cut++) {
-      test('request $cut never arrives', () => story(cut, after: false));
-      test('the answer to request $cut is lost', () => story(cut, after: true));
+    test('nothing is cut', story);
+    for (final after in [false, true]) {
+      final how = after ? 'answer lost' : 'never arrives';
+      for (var n = 1; n <= 8; n++) {
+        test('A, request $n, $how', () => story(cutA: n, after: after));
+      }
+      for (var n = 1; n <= 4; n++) {
+        test('B, request $n, $how', () => story(cutB: n, after: after));
+      }
     }
   });
 }
-
-const _cuts = 8;
