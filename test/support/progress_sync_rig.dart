@@ -32,25 +32,31 @@ Future<void> loadRustForSync() => RustLib.init(
 
 final _score = PracticeScore.parse(List.filled(5, 'E2 F2 G2 F2').join(' | '));
 
-/// A run over 20 notes with [correct] of them heard as correct.
-PracticeRunSummary runOf(int correct, {int bpm = 60}) => PracticeRunSummary.of(
-  score: _score,
-  outcomes: [
-    for (final (i, e) in _score.events.indexed)
-      NoteOutcome(
-        eventIndex: e.index,
-        bar: e.bar,
-        pass: 0,
-        mark: i < correct ? PracticeMark.correct : PracticeMark.differentNote,
-      ),
-  ],
-  bpm: bpm,
-  openBpm: 60,
-  targetBpm: 120,
-  completed: true,
-  loopUsed: false,
-  waitUsed: false,
-);
+/// A run over 20 notes with [correct] of them heard as correct, the last
+/// [unheard] not heard and the others heard as different notes.
+PracticeRunSummary runOf(int correct, {int bpm = 60, int unheard = 0}) =>
+    PracticeRunSummary.of(
+      score: _score,
+      outcomes: [
+        for (final (i, e) in _score.events.indexed)
+          NoteOutcome(
+            eventIndex: e.index,
+            bar: e.bar,
+            pass: 0,
+            mark: i < correct
+                ? PracticeMark.correct
+                : i < 20 - unheard
+                ? PracticeMark.differentNote
+                : PracticeMark.couldNotHear,
+          ),
+      ],
+      bpm: bpm,
+      openBpm: 60,
+      targetBpm: 120,
+      completed: true,
+      loopUsed: false,
+      waitUsed: false,
+    );
 
 /// What `motion-ostinato-progress` does with records (core
 /// `docs/sync/O2-082-D-...`, sections 3.2 and 3.3), without its limits on rate.
@@ -59,6 +65,7 @@ final class FakeProgressService {
   final List<({String user, Map<String, dynamic> request})> requests = [];
   int pageSize = 100;
   int _version = 0;
+  final Map<Object, String> _writtenBy = {};
 
   /// Answers instead of the service: null = the service answers.
   FutureOr<({int status, Object? body})?> Function(
@@ -127,6 +134,14 @@ final class FakeProgressService {
 
   Map<String, Object?> store(String user, Map<String, dynamic> op) {
     final row = of(user)[op['lessonId']];
+    // The very same request again: known by its id, nothing is written.
+    if (row != null && _writtenBy[row['versionTag']] == jsonEncode(op)) {
+      return {
+        'outcome': 'applied',
+        'versionTag': row['versionTag'],
+        'seq': row['seq'],
+      };
+    }
     if (row == null ? op['baseTag'] != null : false) {
       return {'outcome': 'conflict', 'record': null};
     }
@@ -136,6 +151,7 @@ final class FakeProgressService {
       return {'outcome': 'conflict', 'record': row};
     }
     final tag = 'v${++_version}';
+    _writtenBy[tag] = jsonEncode(op);
     of(user)[op['lessonId'] as String] = {
       for (final key in const [
         'courseId',
