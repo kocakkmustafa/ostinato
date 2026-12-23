@@ -269,6 +269,27 @@ class CompareToBaseTest(unittest.TestCase):
         new["rows"][2]["ceiling_bytes"] = 440
         self.assertIn("CEILING_RAISED", codes(csb.compare_to_base(baseline(), new)))
 
+    def test_the_agreed_raise_passes_once_and_nothing_beside_it(self):
+        self.assertEqual(csb.AGREED_RAISES, {
+            "android.libostinato_native_arm64": (254203, 374374),
+            "ios.ostinato_native_framework": (543498, 744480),
+        })
+        rid, (before, after) = "android.libostinato_native_arm64", (254203, 374374)
+
+        def with_t2(t2):
+            b = baseline()
+            b["rows"].append(row(rid, "component", "t2x1.10", None, t2, -(-t2 * 110 // 100)))
+            self.assertEqual(csb.effective_ceiling(b, rid), -(-t2 * 110 // 100))
+            return b
+
+        agreed = with_t2(340340)
+        self.assertEqual(csb.effective_ceiling(with_t2(231093), rid), before)
+        self.assertEqual(csb.effective_ceiling(agreed, rid), after)
+        self.assertEqual(csb.compare_to_base(with_t2(231093), agreed), [])
+        for old_t2, new_t2 in ((231093, 340340 + 1), (231093, 340340 - 1), (340340, 340340 + 1)):
+            with self.subTest(old=old_t2, new=new_t2):
+                self.assertIn("CEILING_RAISED", codes(csb.compare_to_base(with_t2(old_t2), with_t2(new_t2))))
+
     def test_existing_exception_may_not_be_raised(self):
         new = baseline()
         new["rows"][1]["t2_bytes"] = 1300

@@ -15,6 +15,9 @@ pub mod sync;
 // Dart kaydı ↔ `sync` kaydı: denetim ve çeviri (O2-086).
 mod progress;
 
+// Dart nota yargısı isteği ↔ `judge` türleri: çeviri (O2-145).
+mod note_run;
+
 // OST-080 saf FSRS-6 zamanlayıcı çekirdeği: Dart'a AÇILMAZ.
 pub mod srs;
 
@@ -36,7 +39,7 @@ pub mod level;
 // OST-067 R5 (O2-138): örnek ses üretimi: Dart'a AÇILMAZ.
 pub mod sound;
 
-// OST-067 R5 (O2-139): pratik ekranının nota yargısı ve ipuçları: Dart'a AÇILMAZ.
+// OST-067 R5 (O2-139): pratik ekranının nota yargısı ve ipuçları: Dart'a yalnız `api` ile, yalnız nota yargısı açılır (O2-145).
 pub mod judge;
 
 // Üretilen kod unsafe/panic içerir; yazılan koddaki katı kuralları (Cargo.toml

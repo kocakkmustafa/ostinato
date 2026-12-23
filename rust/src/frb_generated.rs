@@ -39,7 +39,7 @@ flutter_rust_bridge::frb_generated_boilerplate!(
     default_rust_auto_opaque = RustAutoOpaqueMoi,
 );
 pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_VERSION: &str = "2.13.0";
-pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_CONTENT_HASH: i32 = -784869518;
+pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_CONTENT_HASH: i32 = -803300961;
 
 // Section: executor
 
@@ -74,6 +74,36 @@ fn wire__crate__api__delete_progress_impl(
             deserializer.end();
             transform_result_sse::<_, crate::api::ProgressError>((move || {
                 let output_ok = crate::api::delete_progress(api_record, api_at, api_device_id)?;
+                std::result::Result::Ok(output_ok)
+            })())
+        },
+    )
+}
+fn wire__crate__api__judge_practice_note_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "judge_practice_note",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_input = <crate::api::NoteJudgeInput>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, String>((move || {
+                let output_ok = crate::api::judge_practice_note(api_input)?;
                 std::result::Result::Ok(output_ok)
             })())
         },
@@ -292,6 +322,18 @@ impl SseDecode for Vec<crate::api::LessonDrillQuestion> {
     }
 }
 
+impl SseDecode for Vec<f64> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = Vec::with_capacity(len_ as usize);
+        for idx_ in 0..len_ {
+            ans_.push(<f64>::sse_decode(deserializer));
+        }
+        return ans_;
+    }
+}
+
 impl SseDecode for Vec<u8> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -364,6 +406,101 @@ impl SseDecode for Vec<crate::api::SrsReview> {
     }
 }
 
+impl SseDecode for crate::api::NoteJudgeAnswer {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_mark = <crate::api::NoteJudgeMark>::sse_decode(deserializer);
+        let mut var_reason = <Option<crate::api::NoteJudgeReason>>::sse_decode(deserializer);
+        let mut var_attackIndex = <Option<i64>>::sse_decode(deserializer);
+        let mut var_observedMidi = <Option<i64>>::sse_decode(deserializer);
+        let mut var_centsFromExpected = <Option<f64>>::sse_decode(deserializer);
+        return crate::api::NoteJudgeAnswer {
+            mark: var_mark,
+            reason: var_reason,
+            attack_index: var_attackIndex,
+            observed_midi: var_observedMidi,
+            cents_from_expected: var_centsFromExpected,
+        };
+    }
+}
+
+impl SseDecode for crate::api::NoteJudgeInput {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_samples = <Vec<f64>>::sse_decode(deserializer);
+        let mut var_sampleRate = <i64>::sse_decode(deserializer);
+        let mut var_kind = <crate::api::NoteJudgeKind>::sse_decode(deserializer);
+        let mut var_expectedMidi = <Option<i64>>::sse_decode(deserializer);
+        let mut var_expectedIndex = <i64>::sse_decode(deserializer);
+        let mut var_searchFrom = <i64>::sse_decode(deserializer);
+        let mut var_searchTo = <i64>::sse_decode(deserializer);
+        let mut var_analysisMs = <i64>::sse_decode(deserializer);
+        let mut var_roomFloorDb = <Option<f64>>::sse_decode(deserializer);
+        let mut var_playback = <bool>::sse_decode(deserializer);
+        let mut var_incomplete = <bool>::sse_decode(deserializer);
+        let mut var_skipAfterOnsetMs = <i64>::sse_decode(deserializer);
+        let mut var_minAnalysisMs = <i64>::sse_decode(deserializer);
+        let mut var_clipPeak = <f64>::sse_decode(deserializer);
+        return crate::api::NoteJudgeInput {
+            samples: var_samples,
+            sample_rate: var_sampleRate,
+            kind: var_kind,
+            expected_midi: var_expectedMidi,
+            expected_index: var_expectedIndex,
+            search_from: var_searchFrom,
+            search_to: var_searchTo,
+            analysis_ms: var_analysisMs,
+            room_floor_db: var_roomFloorDb,
+            playback: var_playback,
+            incomplete: var_incomplete,
+            skip_after_onset_ms: var_skipAfterOnsetMs,
+            min_analysis_ms: var_minAnalysisMs,
+            clip_peak: var_clipPeak,
+        };
+    }
+}
+
+impl SseDecode for crate::api::NoteJudgeKind {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <i32>::sse_decode(deserializer);
+        return match inner {
+            0 => crate::api::NoteJudgeKind::Pitch,
+            1 => crate::api::NoteJudgeKind::Onset,
+            2 => crate::api::NoteJudgeKind::Degree,
+            _ => unreachable!("Invalid variant for NoteJudgeKind: {}", inner),
+        };
+    }
+}
+
+impl SseDecode for crate::api::NoteJudgeMark {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <i32>::sse_decode(deserializer);
+        return match inner {
+            0 => crate::api::NoteJudgeMark::Correct,
+            1 => crate::api::NoteJudgeMark::DifferentNote,
+            2 => crate::api::NoteJudgeMark::CouldNotHear,
+            _ => unreachable!("Invalid variant for NoteJudgeMark: {}", inner),
+        };
+    }
+}
+
+impl SseDecode for crate::api::NoteJudgeReason {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <i32>::sse_decode(deserializer);
+        return match inner {
+            0 => crate::api::NoteJudgeReason::NoAttack,
+            1 => crate::api::NoteJudgeReason::TooQuiet,
+            2 => crate::api::NoteJudgeReason::TooLoud,
+            3 => crate::api::NoteJudgeReason::Unclear,
+            4 => crate::api::NoteJudgeReason::AppPlayback,
+            _ => unreachable!("Invalid variant for NoteJudgeReason: {}", inner),
+        };
+    }
+}
+
 impl SseDecode for Option<f64> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -380,6 +517,17 @@ impl SseDecode for Option<i64> {
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
         if (<bool>::sse_decode(deserializer)) {
             return Some(<i64>::sse_decode(deserializer));
+        } else {
+            return None;
+        }
+    }
+}
+
+impl SseDecode for Option<crate::api::NoteJudgeReason> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        if (<bool>::sse_decode(deserializer)) {
+            return Some(<crate::api::NoteJudgeReason>::sse_decode(deserializer));
         } else {
             return None;
         }
@@ -644,10 +792,11 @@ fn pde_ffi_dispatcher_sync_impl(
     // Codec=Pde (Serialization + dispatch), see doc to use other codecs
     match func_id {
         1 => wire__crate__api__delete_progress_impl(ptr, rust_vec_len, data_len),
-        2 => wire__crate__api__lesson_drill_impl(ptr, rust_vec_len, data_len),
-        3 => wire__crate__api__merge_progress_impl(ptr, rust_vec_len, data_len),
-        4 => wire__crate__api__restart_progress_impl(ptr, rust_vec_len, data_len),
-        5 => wire__crate__api__srs_schedule_impl(ptr, rust_vec_len, data_len),
+        2 => wire__crate__api__judge_practice_note_impl(ptr, rust_vec_len, data_len),
+        3 => wire__crate__api__lesson_drill_impl(ptr, rust_vec_len, data_len),
+        4 => wire__crate__api__merge_progress_impl(ptr, rust_vec_len, data_len),
+        5 => wire__crate__api__restart_progress_impl(ptr, rust_vec_len, data_len),
+        6 => wire__crate__api__srs_schedule_impl(ptr, rust_vec_len, data_len),
         _ => unreachable!(),
     }
 }
@@ -674,6 +823,110 @@ impl flutter_rust_bridge::IntoIntoDart<crate::api::LessonDrillQuestion>
     for crate::api::LessonDrillQuestion
 {
     fn into_into_dart(self) -> crate::api::LessonDrillQuestion {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::NoteJudgeAnswer {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.mark.into_into_dart().into_dart(),
+            self.reason.into_into_dart().into_dart(),
+            self.attack_index.into_into_dart().into_dart(),
+            self.observed_midi.into_into_dart().into_dart(),
+            self.cents_from_expected.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::NoteJudgeAnswer {}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::NoteJudgeAnswer>
+    for crate::api::NoteJudgeAnswer
+{
+    fn into_into_dart(self) -> crate::api::NoteJudgeAnswer {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::NoteJudgeInput {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.samples.into_into_dart().into_dart(),
+            self.sample_rate.into_into_dart().into_dart(),
+            self.kind.into_into_dart().into_dart(),
+            self.expected_midi.into_into_dart().into_dart(),
+            self.expected_index.into_into_dart().into_dart(),
+            self.search_from.into_into_dart().into_dart(),
+            self.search_to.into_into_dart().into_dart(),
+            self.analysis_ms.into_into_dart().into_dart(),
+            self.room_floor_db.into_into_dart().into_dart(),
+            self.playback.into_into_dart().into_dart(),
+            self.incomplete.into_into_dart().into_dart(),
+            self.skip_after_onset_ms.into_into_dart().into_dart(),
+            self.min_analysis_ms.into_into_dart().into_dart(),
+            self.clip_peak.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::NoteJudgeInput {}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::NoteJudgeInput> for crate::api::NoteJudgeInput {
+    fn into_into_dart(self) -> crate::api::NoteJudgeInput {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::NoteJudgeKind {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        match self {
+            Self::Pitch => 0.into_dart(),
+            Self::Onset => 1.into_dart(),
+            Self::Degree => 2.into_dart(),
+            _ => unreachable!(),
+        }
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::NoteJudgeKind {}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::NoteJudgeKind> for crate::api::NoteJudgeKind {
+    fn into_into_dart(self) -> crate::api::NoteJudgeKind {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::NoteJudgeMark {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        match self {
+            Self::Correct => 0.into_dart(),
+            Self::DifferentNote => 1.into_dart(),
+            Self::CouldNotHear => 2.into_dart(),
+            _ => unreachable!(),
+        }
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::NoteJudgeMark {}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::NoteJudgeMark> for crate::api::NoteJudgeMark {
+    fn into_into_dart(self) -> crate::api::NoteJudgeMark {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::NoteJudgeReason {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        match self {
+            Self::NoAttack => 0.into_dart(),
+            Self::TooQuiet => 1.into_dart(),
+            Self::TooLoud => 2.into_dart(),
+            Self::Unclear => 3.into_dart(),
+            Self::AppPlayback => 4.into_dart(),
+            _ => unreachable!(),
+        }
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::NoteJudgeReason {}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::NoteJudgeReason>
+    for crate::api::NoteJudgeReason
+{
+    fn into_into_dart(self) -> crate::api::NoteJudgeReason {
         self
     }
 }
@@ -962,6 +1215,16 @@ impl SseEncode for Vec<crate::api::LessonDrillQuestion> {
     }
 }
 
+impl SseEncode for Vec<f64> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <f64>::sse_encode(item, serializer);
+        }
+    }
+}
+
 impl SseEncode for Vec<u8> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
@@ -1022,6 +1285,90 @@ impl SseEncode for Vec<crate::api::SrsReview> {
     }
 }
 
+impl SseEncode for crate::api::NoteJudgeAnswer {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <crate::api::NoteJudgeMark>::sse_encode(self.mark, serializer);
+        <Option<crate::api::NoteJudgeReason>>::sse_encode(self.reason, serializer);
+        <Option<i64>>::sse_encode(self.attack_index, serializer);
+        <Option<i64>>::sse_encode(self.observed_midi, serializer);
+        <Option<f64>>::sse_encode(self.cents_from_expected, serializer);
+    }
+}
+
+impl SseEncode for crate::api::NoteJudgeInput {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <Vec<f64>>::sse_encode(self.samples, serializer);
+        <i64>::sse_encode(self.sample_rate, serializer);
+        <crate::api::NoteJudgeKind>::sse_encode(self.kind, serializer);
+        <Option<i64>>::sse_encode(self.expected_midi, serializer);
+        <i64>::sse_encode(self.expected_index, serializer);
+        <i64>::sse_encode(self.search_from, serializer);
+        <i64>::sse_encode(self.search_to, serializer);
+        <i64>::sse_encode(self.analysis_ms, serializer);
+        <Option<f64>>::sse_encode(self.room_floor_db, serializer);
+        <bool>::sse_encode(self.playback, serializer);
+        <bool>::sse_encode(self.incomplete, serializer);
+        <i64>::sse_encode(self.skip_after_onset_ms, serializer);
+        <i64>::sse_encode(self.min_analysis_ms, serializer);
+        <f64>::sse_encode(self.clip_peak, serializer);
+    }
+}
+
+impl SseEncode for crate::api::NoteJudgeKind {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(
+            match self {
+                crate::api::NoteJudgeKind::Pitch => 0,
+                crate::api::NoteJudgeKind::Onset => 1,
+                crate::api::NoteJudgeKind::Degree => 2,
+                _ => {
+                    unimplemented!("");
+                }
+            },
+            serializer,
+        );
+    }
+}
+
+impl SseEncode for crate::api::NoteJudgeMark {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(
+            match self {
+                crate::api::NoteJudgeMark::Correct => 0,
+                crate::api::NoteJudgeMark::DifferentNote => 1,
+                crate::api::NoteJudgeMark::CouldNotHear => 2,
+                _ => {
+                    unimplemented!("");
+                }
+            },
+            serializer,
+        );
+    }
+}
+
+impl SseEncode for crate::api::NoteJudgeReason {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(
+            match self {
+                crate::api::NoteJudgeReason::NoAttack => 0,
+                crate::api::NoteJudgeReason::TooQuiet => 1,
+                crate::api::NoteJudgeReason::TooLoud => 2,
+                crate::api::NoteJudgeReason::Unclear => 3,
+                crate::api::NoteJudgeReason::AppPlayback => 4,
+                _ => {
+                    unimplemented!("");
+                }
+            },
+            serializer,
+        );
+    }
+}
+
 impl SseEncode for Option<f64> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
@@ -1038,6 +1385,16 @@ impl SseEncode for Option<i64> {
         <bool>::sse_encode(self.is_some(), serializer);
         if let Some(value) = self {
             <i64>::sse_encode(value, serializer);
+        }
+    }
+}
+
+impl SseEncode for Option<crate::api::NoteJudgeReason> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.is_some(), serializer);
+        if let Some(value) = self {
+            <crate::api::NoteJudgeReason>::sse_encode(value, serializer);
         }
     }
 }
