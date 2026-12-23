@@ -45,7 +45,7 @@
       "en": "Part 1: answer 4 questions on a fretboard diagram: name the step between two scale degrees, or tap the next note of the scale. Part 2: play G major on string 3 from G3 up to G4 and back, at frets 0-2-4-5-7-9-11-12. No click; take your time.",
       "tr": "1. bölüm: klavye şemasında 4 soruyu cevapla: iki derece arasındaki aralığı adlandır ya da gamın sonraki notasına dokun. 2. bölüm: 3. telde Sol majörü Sol3'ten Sol4'e çık ve geri in; 0-2-4-5-7-9-11-12. perdeler. Klik yok; acele etme."
     },
-    "sequence": "G3 A3 B3 C4 D4 E4 F♯4 G4 F♯4 E4 D4 C4 B3 A3 G3",
+    "sequence": "G3 A3 B3 C4 | D4 E4 F♯4 G4 | F♯4 E4 D4 C4 | B3 A3 G3 qr",
     "pass": { "levelDefault": true },
     "drill": {
       "type": "diagram_match",

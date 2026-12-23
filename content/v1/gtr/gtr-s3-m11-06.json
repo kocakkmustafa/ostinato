@@ -41,7 +41,7 @@
       "en": "Part 1: answer 8 questions on a diagram of the shape, marking the roots or naming a marked note. Part 2: play the three roots from low to high and back: A2, A3, A4, then A4, A3, A2.",
       "tr": "1. bölüm: şeklin şemasında 8 soruyu cevapla; kökleri işaretle ya da işaretli notayı adlandır. 2. bölüm: üç kökü pesten tize ve geri çal: La2, La3, La4, sonra La4, La3, La2."
     },
-    "sequence": "A2 A3 A4 | A4 A3 A2",
+    "sequence": "A2 A3 A4 qr | A4 A3 A2 qr",
     "pass": { "levelDefault": true, "minCorrect": 7 },
     "drill": {
       "type": "diagram_match",

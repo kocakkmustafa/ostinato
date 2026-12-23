@@ -41,7 +41,7 @@
       "en": "Play 12 fretted notes as the screen shows them: C4 (string 2, fret 1), D4 (string 2, fret 3), F4 (string 1, fret 1) and G4 (string 1, fret 3). Take your time; there is no click.",
       "tr": "Ekranın gösterdiği 12 perdeli notayı çal: Do4 (2. tel, 1. perde), Re4 (2. tel, 3. perde), Fa4 (1. tel, 1. perde) ve Sol4 (1. tel, 3. perde). Acele etme; klik yok."
     },
-    "sequence": "C4 D4 C4 D4 F4 G4 F4 G4 C4 D4 F4 G4",
+    "sequence": "C4 D4 C4 D4 | F4 G4 F4 G4 | C4 D4 F4 G4",
     "pass": { "levelDefault": true }
   },
   "fallback": "selfCheck",
