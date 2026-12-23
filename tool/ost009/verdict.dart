@@ -641,6 +641,9 @@ Map<String, Json> _phoneCells(List<Json> runs, String engine) {
 /// listening was built; a label that says nothing counts as seen.
 const String kUnseenLabel = 'görülmemiş';
 
+bool _seenBefore(String label) =>
+    !label.contains(kUnseenLabel) || label.contains('görülmüş');
+
 /// Rooms of `sample_rooms.dart` in which nobody plays. Their table asks for
 /// notes that do not exist, so every rate but one of it would mislead.
 const String kSilenceRoom = '-silence';
@@ -777,7 +780,7 @@ Json buildVerdict(List<Json> runs, {required String engine}) {
             {
               'run': run['ad'],
               'speaksForThisEngine': run['motor'] == engine,
-              'seenBefore': !'${cell['etiket']}'.contains(kUnseenLabel),
+              'seenBefore': _seenBefore('${cell['etiket']}'),
               'cell': _cellId(cell['cihaz'], cell['enstruman'], cell['ortam']),
               'drift': isDriftRoom(cell['ortam']),
               'recordings': cell['kayit'],

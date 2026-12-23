@@ -232,12 +232,17 @@ String renderVerdict(Json verdict) {
   if (information.isNotEmpty) {
     b
       ..writeln(
-        'The limits of these rows count every note as independent, although a '
-        'cell holds only a few recordings of a few players (the number stands '
-        'with each cell): the true uncertainty is larger. The cells share '
-        'their players and pieces and are never added up. The sample cells '
-        '(PC-A, PC-B) ask only for notes as a lesson has them, alone and '
-        'long enough; they say nothing about fast or dense playing.',
+        'The limits of the rates count every note as independent, although '
+        'the notes of one recording belong together and a cell can hold as '
+        'few as four recordings (the number stands with each cell): the true '
+        'uncertainty is larger. The limits of ON1 and ON2 are drawn by '
+        'recording. The cells share their players and pieces and are never '
+        'added up. Compare two cells only when they hold the same recordings: '
+        'the sample home (O2) holds more of them than the other sample rooms. '
+        'In the sample cells (PC-A, PC-B) N1 to N4 ask only for notes as a '
+        'lesson has them, at least 300 ms from the notes beside them and '
+        '200 ms long; they say nothing about fast or dense playing. The '
+        'onset rows (ON1 to ON3) count every note played.',
       )
       ..writeln();
   }
@@ -251,7 +256,9 @@ String renderVerdict(Json verdict) {
         'than 50 cents from its target in the reference is left out. The '
         'rows therefore hold different notes (${drift.map(notes).join(', ')}) '
         'and are not comparable note for note; a row that lost many may look '
-        'better than it is.',
+        'better than it is. They hold fewer recordings than the row of the '
+        'same room in tune, so the difference to it is not the effect of the '
+        'tuning.',
       )
       ..writeln();
   }

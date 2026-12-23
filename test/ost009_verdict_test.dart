@@ -264,6 +264,7 @@ void main() {
       expect(seen('some other label'), isTrue);
       expect(seen('ÖN · görülmüş veri · cihaz değil'), isTrue);
       expect(seen('görülmemiş veri · cihaz değil'), isFalse);
+      expect(seen('görülmüş ve görülmemiş veri'), isTrue);
     });
 
     test('a silence run is refused: its rates mean nothing', () {
@@ -279,8 +280,13 @@ void main() {
           {..._cell('PC-A', 'GTR', 'O2'), 'kayit': 12},
         ]),
       );
-      expect(plain, contains('count every note as independent, although'));
+      expect(
+        plain,
+        contains('rates count every note as independent, although'),
+      );
+      expect(plain, contains('ON1 and ON2 are drawn by recording'));
       expect(plain, contains('never added up'));
+      expect(plain, contains('only when they hold the same recordings'));
       expect(plain, contains('nothing about fast or dense playing'));
       expect(plain, contains('Recordings: 12'));
       expect(plain, isNot(contains('comparable note for note')));
@@ -291,7 +297,9 @@ void main() {
         ]),
       );
       expect(drift, contains('(PC-A·GTR·O2-m20c 93, PC-A·GTR·O2-p35c 77)'));
+      expect(drift, contains('more than 50 cents from its target'));
       expect(drift, contains('not comparable note for note'));
+      expect(drift, contains('not the effect of the tuning'));
       expect(renderVerdict(_verdict([])), isNot(contains('sample cells')));
     });
 
