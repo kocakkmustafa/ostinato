@@ -1489,7 +1489,9 @@ class PracticeAudioArbiterTest {
     expectCode("bad_args") { stage(floatArrayOf(0f, 1.5f), 48_000) }
     expectCode("bad_args") { stage(floatArrayOf(Float.NaN), 48_000) }
     expectCode("bad_args") { stage(FloatArray(0), 48_000) }
-    expectCode("bad_args") { stage(FloatArray(48_000 * 40 + 1), 48_000) }
+    expectCode("bad_args") { stage(FloatArray(48_000 * 90 + 1), 48_000) }
+    expectCode("bad_args") { stage(FloatArray(44_100 * 90 + 1), 44_100) }
+    assertEquals("ref-3969000-44100", stage(FloatArray(44_100 * 90), 44_100)["assetId"])
     val id = stage(floatArrayOf(0f, .25f, -.25f), 48_000)["assetId"] as String
     assertEquals("ref-3-48000", id)
 
@@ -1517,6 +1519,13 @@ class PracticeAudioArbiterTest {
     h.work.hardwareOne(); h.work.mainAll()
     assertEquals(1, h.output.releases)
     assertEquals(true, h.state(owner)["allClear"])
+  }
+
+  /** 90 seconds must fit into the 8 MiB of a phone with 2 to 3 GB. */
+  @Test fun stagedReferenceIsPlayedAs16BitSamples() {
+    assertEquals(listOf<Short>(-32767, -8192, 0, 8192, 32767),
+      pcm16(floatArrayOf(-1f, -.25f, 0f, .25f, 1f)).toList())
+    assertTrue(44_100 * PracticeAudioArbiter.MAX_REFERENCE_SECONDS * 2 < 8 * 1024 * 1024)
   }
 
   @Test fun unapprovedOutputHasNoPortAndNoPlaybackReceipt() {
