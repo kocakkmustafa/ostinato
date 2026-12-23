@@ -11857,7 +11857,6 @@
 "7ed25d433b3017ef":"Part 4, note reading: name 20 notes from both clefs.",
 "658cd6835aa26c1c":"This checkpoint has two parts. The scale is measured; the improvisation is your own check.",
 "f696d54d55f60cbc":"Part 2, improvisation: four bars at ♩=90, using only the 12 notes of the shape.",
-"f7a8aaaba51699f8":"Each day you practise counts once. At least one minute with the microphone counts, and so does “I played outside the app”. Marking a lesson does not count. A freeze covers a short week automatically; every 5 goal weeks add one. This stays on this device.",
 "474dc8e572c9af87":"{v0} by your own mark",
 "98f6e37b1dd20757":"In lessons with the microphone you play along with a click and a scrolling tab; the app listens to each note and marks it correct, different note or couldn’t hear. Guitar and ear training are open.",
 "40f9803d1bd052ba":"To pass a measured lesson, enough of its notes or beats must be correct. Level 1 needs the smallest share, level 4 the largest. Level 1 of each course is free; later levels need an Ostinato or Motion+ subscription.",
@@ -11995,6 +11994,7 @@
 "5324e6270c643473":"Thresholds are default values. No outside music teacher has reviewed them.",
 "78a1ebb679dc170c":"Play sound",
 "1817e5b42317b232":"The microphone is not allowed, so nothing is measured. The metronome and the reference work; the tuner needs the microphone. You can allow it in Settings.",
-"2c55a889a8d85237":"The checkpoint passes at the target tempo, ♩=80. Slower runs are practice."
+"2c55a889a8d85237":"The checkpoint passes at the target tempo, ♩=80. Slower runs are practice.",
+"4c863e59261916b0":"Each day you practise counts as one session. When the app listens to you play, a run counts if it lasts at least one minute. A finished set of questions, a lesson you mark done and “I played outside the app” count too. A freeze covers a short week automatically; every 5 goal weeks add one. This stays on this device."
 }
 }

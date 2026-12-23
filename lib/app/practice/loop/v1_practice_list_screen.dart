@@ -1073,7 +1073,7 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
             // The hue's chip/ink pair (contrast-checked in both themes).
             color: palette.guitar.chip,
             border: Border.all(color: palette.guitar.ink),
-            borderRadius: BorderRadius.circular(999),
+            borderRadius: BorderRadius.circular(OstinatoRadius.pill),
           ),
           child: Text(
             uiText(context, V1CourseCopy.nextChip),

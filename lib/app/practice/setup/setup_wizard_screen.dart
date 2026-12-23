@@ -299,8 +299,8 @@ class _SetupWizardScreenState extends State<SetupWizardScreen> {
   }) => Padding(
     padding: const EdgeInsets.only(top: OstinatoSpace.md),
     child: Wrap(
-      spacing: 8,
-      runSpacing: 4,
+      spacing: OstinatoSpace.sm,
+      runSpacing: OstinatoSpace.xs,
       children: [
         FocusRing(
           borderRadius: _pill,
@@ -405,7 +405,7 @@ class _SetupWizardScreenState extends State<SetupWizardScreen> {
     return Padding(
       padding: const EdgeInsets.only(top: OstinatoSpace.smPlus),
       child: ClipRRect(
-        borderRadius: BorderRadius.circular(4),
+        borderRadius: BorderRadius.circular(OstinatoRadius.xs),
         child: LinearProgressIndicator(
           key: const Key('setup-level-meter'),
           value: _measure.meter,

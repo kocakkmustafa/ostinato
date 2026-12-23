@@ -2473,6 +2473,33 @@ void main() {
       await _dispose(t, rig);
     });
 
+    testWidgets('O2-144: only questions or "done" this week, no stored run: '
+        'the weekly line is shown', (t) async {
+      final rig = _Rig();
+      final today = LocalDay(2026, 11, 11);
+      await boot(
+        t,
+        _stage(
+          rig,
+          wrap: withRepo,
+          weeklyGoalLoader: () async => evaluateWeeklyGoal(
+            entries: [
+              PracticeEntry(
+                day: today,
+                kind: PracticeEntryKind.lessonPractice,
+                course: PracticeCourse.ear,
+              ),
+            ],
+            today: today,
+          ),
+        ),
+      );
+      await openPath(t);
+      expect(textOf(t, 'stage-history-empty'), StageCopy.historyEmpty.$2);
+      expect(textOf(t, 'stage-history-weekly'), contains('1'));
+      await _dispose(t, rig);
+    });
+
     for (final completed in [false, true]) {
       testWidgets('tur1 #6: a stored pass without a tempo shows no '
           '"♩=0" (${completed ? 'completed' : 'passed'})', (t) async {

@@ -1224,7 +1224,8 @@ class _StageHomeScreenState extends State<StageHomeScreen>
                   ExcludeSemantics(child: title),
                   // The way to Settings sits right under the title: it must
                   // never be the part that scrolls out of the bounded block.
-                  if (links.isNotEmpty) Wrap(spacing: 8, children: links),
+                  if (links.isNotEmpty)
+                    Wrap(spacing: OstinatoSpace.sm, children: links),
                   Text(
                     uiText(context, StageCopy.listeningOffWhy),
                     style: hankenText(size: OstinatoType.small),

@@ -124,6 +124,15 @@ enum PracticeCourse {
     orElse: () => throw FormatException('Unknown practice course', id),
   );
 
+  /// The course code in a v1 lesson id (`gtr-s1-m02-02`).
+  static PracticeCourse forLessonCourse(String code) => switch (code) {
+    'gtr' => guitar,
+    'ear' => ear,
+    'pno' => piano,
+    'voc' => voice,
+    _ => other,
+  };
+
   /// Discipline IDs used by the content repository (`voice`, `guitar`, …).
   static PracticeCourse forDiscipline(String disciplineId) =>
       values.where((c) => c.id == disciplineId).firstOrNull ?? other;
@@ -134,8 +143,8 @@ enum PracticeEntryKind {
   /// [practiceSessionQualifies].
   measuredSession('measured'),
 
-  /// An existing lesson event: a guitar "I practised" entry or a finished
-  /// camera practice session.
+  /// An existing lesson event: a lesson or a test part ticked as done, a
+  /// finished set of on-screen questions, or a finished camera session.
   lessonPractice('lesson'),
 
   /// "I played outside the app" (self report).

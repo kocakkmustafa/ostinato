@@ -27,7 +27,7 @@ class GlassCard extends StatelessWidget {
     required this.child,
     this.gradientColors,
     this.padding = const EdgeInsets.all(OstinatoSpace.lgPlus),
-    this.borderRadius = 22,
+    this.borderRadius = OstinatoRadius.xl,
   });
 
   final Widget child;
@@ -97,7 +97,7 @@ class SkeletonFigurePainter extends CustomPainter {
   /// Kadraj-hatası hâlinde kalça noktaları soluklaşır (setup check).
   final bool dim;
 
-  static const double _viewW = 200, _viewH = 216;
+  static const double _viewW = 200, _viewH = 216, _wedgeR = 150;
   static const Offset _hipMid = Offset(100, 200);
 
   Offset _angle(double deg, double radius) {
@@ -133,10 +133,10 @@ class SkeletonFigurePainter extends CustomPainter {
         ..color = bandColor ?? OstinatoColors.inkWedge
         ..style = PaintingStyle.fill;
       final Path path = Path()..moveTo(_hipMid.dx, _hipMid.dy);
-      final Offset p1 = _angle(bandLowDeg!, 150);
-      final Offset p2 = _angle(bandHighDeg!, 150);
+      final Offset p1 = _angle(bandLowDeg!, _wedgeR);
+      final Offset p2 = _angle(bandHighDeg!, _wedgeR);
       path.lineTo(p1.dx, p1.dy);
-      path.arcToPoint(p2, radius: const Radius.circular(150));
+      path.arcToPoint(p2, radius: const Radius.circular(_wedgeR));
       path.close();
       canvas.drawPath(path, wedge);
     }
@@ -253,7 +253,7 @@ class HorizontalBandTrack extends StatelessWidget {
     required this.maxDeg,
     this.youDeg,
     required this.color,
-    this.height = 12,
+    this.height = OstinatoSize.bandTrackThin,
   });
 
   final double lowDeg;
@@ -302,14 +302,17 @@ class HorizontalBandTrack extends StatelessWidget {
                 Positioned(
                   key: const Key('you-marker'),
                   // fiziksel-yön: ölçek ekseni soldan sağa
-                  left: (x(youDeg!) - 1.5).clamp(0, c.maxWidth - 3),
-                  top: -4,
-                  bottom: -4,
-                  width: 3,
+                  left: (x(youDeg!) - OstinatoSize.bar / 2).clamp(
+                    0,
+                    c.maxWidth - OstinatoSize.bar,
+                  ),
+                  top: -OstinatoSpace.xs,
+                  bottom: -OstinatoSpace.xs,
+                  width: OstinatoSize.bar,
                   child: DecoratedBox(
                     decoration: BoxDecoration(
                       color: OstinatoPalette.of(context).ink,
-                      borderRadius: BorderRadius.circular(3),
+                      borderRadius: BorderRadius.circular(OstinatoRadius.xs),
                     ),
                   ),
                 ),
@@ -347,13 +350,20 @@ class GlassIconButton extends StatelessWidget {
           excludeFromSemantics: true,
           child: IconButton(
             onPressed: onTap,
-            iconSize: 38,
+            iconSize: OstinatoSize.iconButton,
             padding: EdgeInsets.zero,
             visualDensity: VisualDensity.standard,
-            constraints: const BoxConstraints.tightFor(width: 48, height: 48),
+            constraints: const BoxConstraints.tightFor(
+              width: OstinatoSize.touch,
+              height: OstinatoSize.touch,
+            ),
             style: const ButtonStyle(
-              minimumSize: WidgetStatePropertyAll(Size(48, 48)),
-              maximumSize: WidgetStatePropertyAll(Size(48, 48)),
+              minimumSize: WidgetStatePropertyAll(
+                Size.square(OstinatoSize.touch),
+              ),
+              maximumSize: WidgetStatePropertyAll(
+                Size.square(OstinatoSize.touch),
+              ),
               padding: WidgetStatePropertyAll(EdgeInsets.zero),
               visualDensity: VisualDensity.standard,
               tapTargetSize: MaterialTapTargetSize.shrinkWrap,
@@ -364,14 +374,14 @@ class GlassIconButton extends StatelessWidget {
               label: label,
               excludeSemantics: true,
               child: SizedBox(
-                width: 38,
-                height: 38,
+                width: OstinatoSize.iconButton,
+                height: OstinatoSize.iconButton,
                 child: DecoratedBox(
                   decoration: BoxDecoration(
                     color: onTap == null
                         ? OstinatoPalette.of(context).disabledBackground
                         : OstinatoPalette.of(context).controlSurface,
-                    borderRadius: BorderRadius.circular(13),
+                    borderRadius: BorderRadius.circular(OstinatoRadius.md),
                     border: Border.all(
                       color: OstinatoPalette.of(context).controlBorder,
                     ),
@@ -509,7 +519,7 @@ class FocusBleed extends StatelessWidget {
   final Widget child;
 
   /// Taşma payı: halka (3 px) + ≥ 2 px boşluk.
-  static const double extent = 5;
+  static const double extent = OstinatoSpace.xsNudge;
 
   /// [FocusBleed] içindeki öğenin (`InkWell`) çocuğuna yatay dolgu: içerik
   /// eski konumunda kalır.
@@ -611,7 +621,7 @@ class PrimaryButton extends StatelessWidget {
             disabledForegroundColor: OstinatoPalette.of(
               context,
             ).disabledForeground,
-            padding: const EdgeInsets.symmetric(vertical: 17),
+            padding: const EdgeInsets.symmetric(vertical: OstinatoSpace.lg),
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(OstinatoRadius.lgNudge),
             ),
@@ -623,7 +633,7 @@ class PrimaryButton extends StatelessWidget {
                           ? OstinatoPalette.of(context).focus
                           : OstinatoPalette.of(context).onPrimary
                     : Colors.transparent,
-                width: 2,
+                width: OstinatoSize.focusBorder,
               ),
             ),
           ),

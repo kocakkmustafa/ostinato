@@ -183,7 +183,7 @@ final class WeeklyGoalStore
     );
   }
 
-  /// Existing lesson events: guitar "I practised", a finished camera session.
+  /// Existing lesson events ([PracticeEntryKind.lessonPractice]).
   Future<WeeklyGoalStatus> recordLessonPractice(PracticeCourse course) =>
       _add(PracticeEntryKind.lessonPractice, course);
 

@@ -28,6 +28,9 @@ class DrillHandPainter extends CustomPainter {
       ..strokeWidth = 1.5;
     final mark = Paint()..color = palette.primary;
     final fingerW = w * 0.11;
+    final fingerRadius = fingerW / 2;
+    final palmRadius = w * 0.08;
+    final fingerTip = Radius.circular(fingerRadius);
     final palmTop = h * 0.52;
 
     // The thumb goes first so the palm covers its base; it leans out to
@@ -40,7 +43,7 @@ class DrillHandPainter extends CustomPainter {
         fingerW,
         h * 0.40,
       ),
-      Radius.circular(fingerW / 2),
+      fingerTip,
     );
     canvas
       ..save()
@@ -53,7 +56,7 @@ class DrillHandPainter extends CustomPainter {
 
     final palm = RRect.fromRectAndRadius(
       Rect.fromLTRB(w * 0.15, palmTop, w * 0.70, h * 0.96),
-      Radius.circular(w * 0.08),
+      Radius.circular(palmRadius),
     );
     canvas
       ..drawRRect(palm, fill)
@@ -63,7 +66,7 @@ class DrillHandPainter extends CustomPainter {
       final top = palmTop - h * _len[i] + h * 0.08;
       final r = RRect.fromRectAndRadius(
         Rect.fromLTWH(w * _x[i] - fingerW / 2, top, fingerW, palmTop - top + 8),
-        Radius.circular(fingerW / 2),
+        fingerTip,
       );
       final isMarked = marked == i + 1;
       canvas

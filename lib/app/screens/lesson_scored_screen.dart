@@ -86,8 +86,8 @@ class LessonScoredScreenRoute extends StatelessWidget {
                       const SizedBox(height: OstinatoSpace.xsPlus),
                       Center(
                         child: SizedBox(
-                          width: 200,
-                          height: 200,
+                          width: OstinatoSize.figureWidth,
+                          height: OstinatoSize.figureHeight,
                           child: CustomPaint(
                             painter: SkeletonFigurePainter(
                               color: OstinatoPalette.of(context).ink,

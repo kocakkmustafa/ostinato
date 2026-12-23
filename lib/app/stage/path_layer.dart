@@ -84,7 +84,7 @@ class _PathLayerState extends State<PathLayer> {
       if (snap.connectionState != ConnectionState.done) {
         return const SizedBox(
           key: Key('stage-path-loading'),
-          height: 96,
+          height: OstinatoSize.loadingRow,
           child: Center(child: OstinatoBusy()),
         );
       }
@@ -469,8 +469,8 @@ class _PathLayerState extends State<PathLayer> {
               Padding(
                 padding: const EdgeInsets.only(top: OstinatoSpace.xs),
                 child: Wrap(
-                  spacing: 16,
-                  runSpacing: 4,
+                  spacing: OstinatoSpace.lg,
+                  runSpacing: OstinatoSpace.xs,
                   children: <Widget>[
                     pair(
                       heardLabel,
@@ -506,8 +506,9 @@ class _PathLayerState extends State<PathLayer> {
     final s = d.summary;
     final palette = OstinatoPalette.of(context);
     final empty = s.history.isEmpty && s.ear.lessonsPlayed == 0;
-    // With no stored run there is nothing to count: no weekly row either.
-    final weekly = empty ? null : d.weekly;
+    // With no stored run and no practice entry there is nothing to count: no
+    // weekly row either. O2-144: question sets and "done" are entries too.
+    final weekly = empty && (d.weekly?.weeks.isEmpty ?? true) ? null : d.weekly;
     final out = <Widget>[];
     if (empty) {
       out.add(
@@ -552,7 +553,7 @@ class _PathLayerState extends State<PathLayer> {
               children: <Widget>[
                 const Expanded(child: SizedBox.shrink()),
                 SizedBox(
-                  width: 76,
+                  width: OstinatoSize.columnNarrow,
                   child: Text(
                     heard,
                     textAlign: TextAlign.end,
@@ -563,7 +564,7 @@ class _PathLayerState extends State<PathLayer> {
                   ),
                 ),
                 SizedBox(
-                  width: 84,
+                  width: OstinatoSize.columnWide,
                   child: Text(
                     accuracy,
                     textAlign: TextAlign.end,
@@ -661,7 +662,7 @@ class _PathLayerState extends State<PathLayer> {
                       ),
                     ),
                     SizedBox(
-                      width: 76,
+                      width: OstinatoSize.columnNarrow,
                       child: Text(
                         _pct(best.heard),
                         semanticsLabel: '$heard: ${_pct(best.heard)}',
@@ -671,7 +672,7 @@ class _PathLayerState extends State<PathLayer> {
                       ),
                     ),
                     SizedBox(
-                      width: 84,
+                      width: OstinatoSize.columnWide,
                       child: Text(
                         _pct(best.accuracy),
                         semanticsLabel: '$accuracy: ${_pct(best.accuracy)}',

@@ -17,6 +17,8 @@ import '../practice/loop/practice_progress_store.dart';
 import '../practice/loop/v1_course_catalog.dart';
 import '../practice/loop/v1_course_copy.dart';
 import '../practice/loop/way_back.dart';
+import '../retention/weekly_goal.dart';
+import '../retention/weekly_goal_store.dart';
 import '../screens/settings_copy.dart';
 import '../ui_copy.dart';
 import 'test_flow_copy.dart';
@@ -315,29 +317,57 @@ class _TestFlowScreenState extends State<TestFlowScreen> {
             // several different drills under ONE lesson id; their results
             // would pool into one misleading "weak point" row, so a test
             // section leaves no weak-point record.
+            // The course alone: the set still counts for the weekly goal.
             builder: (_) => DrillScreen(
               drill: part.drill!,
               title: part.title.of(context),
               passNote: DrillPassNote.testPart,
+              course: widget.lesson.course,
             ),
           ),
         ),
         V1SectionKind.clap => _runClap(context, part),
-        V1SectionKind.selfCheck => Navigator.of(context).push<bool>(
-          MaterialPageRoute(
-            builder: (_) => _SelfCheckPart(part: part, wayBack: widget.wayBack),
-          ),
-        ),
+        V1SectionKind.selfCheck => _runSelfCheck(context, part),
       };
+
+  WeeklyGoalStore _weeklyGoal(BuildContext context) => WeeklyGoalStore(
+    accountUserId: AccountScope.maybeOf(context)?.currentUserId,
+  );
+
+  PracticeCourse get _course =>
+      PracticeCourse.forLessonCourse(widget.lesson.course);
+
+  Future<bool?> _runSelfCheck(BuildContext context, V1TestSection part) async {
+    final goal = _weeklyGoal(context);
+    final done = await Navigator.of(context).push<bool>(
+      MaterialPageRoute(
+        builder: (_) => _SelfCheckPart(part: part, wayBack: widget.wayBack),
+      ),
+    );
+    if (done ?? false) recordLessonPracticeInBackground(goal, _course);
+    return done;
+  }
 
   Future<bool?> _runClap(BuildContext context, V1TestSection part) async {
     final capture = _CapturedRun();
+    final goal = _weeklyGoal(context);
     await Navigator.of(context).push<void>(
       MaterialPageRoute(
         builder: (_) => PracticeLoopScreen(
           lesson: widget.lesson.forSection(part),
           progress: capture,
           cameraLessonsOpen: false,
+          // O2-144: a measured run, by the same rule as one in a lesson.
+          onSessionFinished: (e) => goal
+              .recordPracticeSession(
+                MeasuredPracticeSession(
+                  course: _course,
+                  activeDuration: e.activeDuration,
+                  heardEvents: e.heardEvents,
+                  lessonId: e.lessonId,
+                ),
+              )
+              .then<void>((_) {}, onError: (_) {}),
         ),
       ),
     );

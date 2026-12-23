@@ -213,7 +213,10 @@ void main() {
 
       final drill = tester.widget<DrillScreen>(find.byType(DrillScreen));
       expect(drill.lessonId, isNull);
-      expect(drill.course, isNull);
+      // O2-144: the course alone, so that the set counts for the weekly goal;
+      // without a lesson id it still leaves no weak-point record
+      // (`o2_144_weekly_goal_events_test.dart`).
+      expect(drill.course, 'ear');
     },
   );
 

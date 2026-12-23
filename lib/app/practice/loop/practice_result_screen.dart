@@ -329,7 +329,7 @@ class PracticeResultScreen extends StatelessWidget {
                   // Glyph before number in every locale (RTL put it after).
                   textDirection: TextDirection.ltr,
                   style: hankenText(
-                    size: 26,
+                    size: OstinatoType.headingPlus,
                     weight: FontWeight.w600,
                     color: st.color,
                   ),
@@ -800,8 +800,8 @@ class PracticeResultScreen extends StatelessWidget {
           ),
           const SizedBox(height: OstinatoSpace.sm),
           Wrap(
-            spacing: 6,
-            runSpacing: 6,
+            spacing: OstinatoSpace.xsPlus,
+            runSpacing: OstinatoSpace.xsPlus,
             children: [
               for (final bar in byBar.keys)
                 FocusRing(

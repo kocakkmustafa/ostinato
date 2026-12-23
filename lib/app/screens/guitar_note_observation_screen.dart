@@ -321,7 +321,10 @@ class _GuitarNoteObservationScreenState
                               '${names[value.midi % 12]}${value.midi ~/ 12 - 1}',
                             ),
                       key: const Key('observed-note'),
-                      style: hankenText(size: 42, weight: FontWeight.w600),
+                      style: hankenText(
+                        size: OstinatoType.figure,
+                        weight: FontWeight.w600,
+                      ),
                     ),
                     if (value != null) ...[
                       Text(
@@ -393,8 +396,8 @@ class _GuitarNoteObservationScreenState
                     const SizedBox(height: OstinatoSpace.lgPlus),
                     if (controller != null)
                       Wrap(
-                        spacing: 12,
-                        runSpacing: 8,
+                        spacing: OstinatoSpace.md,
+                        runSpacing: OstinatoSpace.sm,
                         children: [
                           FilledButton.icon(
                             key: const Key('observation-start-stop'),

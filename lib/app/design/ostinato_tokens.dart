@@ -7,9 +7,10 @@ import 'package:flutter/painting.dart';
 //
 // The steps are the values the code base already uses most (measured over
 // `lib/` on 2026-12-03: `SizedBox` gaps 12×71, 8×65, 16×23, 4×14; radii 22,
-// 18, 16, 12, 8; type sizes 12–28), not an invented scale. Stage 1 defines
-// the scales and gives each a first real use; moving the remaining literals
-// over is stage 2. A new literal that matches a step should use the token.
+// 18, 16, 12, 8; type sizes 12–28), not an invented scale. Since O2-080 the
+// screens take every spacing, type size and radius from here: the ceiling of
+// `tools/validate_layout_tokens.py` is 0. Proportions inside a painter (parts
+// of a drawing's own size) stay with the painter.
 
 /// Spacing: gaps, paddings. The base steps ([xs], [sm], [md], [lg], [xl]) are
 /// multiples of 4. The in-between steps ([xsPlus], [smPlus], [mdPlus],
@@ -79,6 +80,57 @@ abstract final class OstinatoSpace {
 abstract final class OstinatoSize {
   /// Minimum touch target and the width of a screen's back-button slot.
   static const double touch = 48;
+
+  /// The visible glass square inside a [touch] target.
+  static const double iconButton = 38;
+
+  /// A small icon, or the busy ring that takes its place.
+  static const double icon = 18;
+
+  /// A thin bar: scale marker, step progress.
+  static const double bar = 3;
+
+  /// The line round a focused filled button.
+  static const double focusBorder = 2;
+
+  /// The microphone level bars, wide.
+  static const double levelMeter = 46;
+
+  /// A scale track with a band on it, high; thin where it only accompanies.
+  static const double bandTrack = 34;
+  static const double bandTrackThin = 12;
+
+  /// A dividing line that takes no space of its own.
+  static const double line = 1;
+
+  /// Beat grid: the beat, and the ring of the tap round it.
+  static const double beatDot = 14;
+  static const double tapRing = 22;
+
+  /// A small plot over time: beat grid, tuner trace, session curve.
+  static const double graph = 56;
+
+  /// The place of a list that is still loading.
+  static const double loadingRow = 96;
+
+  /// The tuner needle.
+  static const double gauge = 120;
+
+  /// The moving line of notes in practice; the same when it is hidden, so
+  /// nothing below it moves.
+  static const double scoreStrip = 190;
+
+  /// Number columns of a history table.
+  static const double columnNarrow = 76;
+  static const double columnWide = 84;
+
+  /// Drawn figures, three steps with the sides of the drawing (200 : 216).
+  static const double figureSmallWidth = 170;
+  static const double figureSmallHeight = 184;
+  static const double figureWidth = 200;
+  static const double figureHeight = 216;
+  static const double figureLargeWidth = 220;
+  static const double figureLargeHeight = 236;
 }
 
 /// Type sizes in logical pixels (they scale with the user's text size).
@@ -113,12 +165,23 @@ abstract final class OstinatoType {
   static const double heading = 22;
 
   /// Large headline numbers and hero lines just below [display].
-  static const double headingPlus = 27;
+  static const double headingPlus = 26;
   static const double display = 28;
+
+  /// One measured value that a screen is about: note name, cents, countdown.
+  static const double figure = 42;
+  static const double figureLarge = 56;
+  static const double figureStage = 96;
 }
 
 /// Corner radii.
 abstract final class OstinatoRadius {
+  /// Tips of the tiny level bars.
+  static const double hair = 1.5;
+
+  /// Thin bars and progress lines.
+  static const double xs = 4;
+
   /// Small chips and meter bars, just under [sm].
   static const double smMinus = 7;
   static const double sm = 8;
@@ -134,7 +197,13 @@ abstract final class OstinatoRadius {
   /// Sheets and big containers, between [lgPlus] and [xl].
   static const double xlMinus = 20;
   static const double xl = 22;
+
+  /// Areas that fill most of a screen: camera view, tap pad.
+  static const double xxl = 28;
   static const double pill = 40;
+
+  /// The "stand here" outline over the camera picture.
+  static const double cameraFrame = 90;
 
   static BorderRadius all(double radius) => BorderRadius.circular(radius);
 }
