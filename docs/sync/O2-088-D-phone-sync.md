@@ -52,5 +52,12 @@ It joins an account only after a button and a confirmation, with the number that
 
 A record in a format this app does not know is left alone: nothing of that lesson is merged or sent, except a deletion.
 
+### Repeats without a limit
+**Decision, 2026-12-23 (O2-105).** The general rule for 2.0 is at most one automatic repeat of a request. Progress is the one exception: it is tried again without a number limit, at most once an hour in the end, because work done without a connection must arrive without the learner doing anything.
+- **Why nothing counts twice.** Every pass reads the account first and sends only what is missing there. Every write names the state it was built on (`baseTag`); the service refuses a write that was built on an older one, so a request that arrives twice changes nothing the second time. The operation id does not do this: it is new for every request and only pairs an answer with its write.
+- **Payments: never.** The app never starts a payment by itself, also not after a failure. What it sends again (at launch, after a sign-in, on return to the app) is the store's proof of a payment that was already made, always with the same transaction.
+
+Tests: `test/o2_105_automatic_repeats_test.dart`; every place where a connection can break: `test/o2_088_progress_sync_test.dart`, "a cut at any request gives the same result".
+
 ## Account change
 Before every request and after every answer the phone checks that the same verified sign-in is still there. If not, the pass ends; its answer is not used. `expectedUserId` is the second lock, on the server.
