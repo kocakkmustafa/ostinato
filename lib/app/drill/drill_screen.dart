@@ -20,6 +20,8 @@ import 'drill_theory.dart';
 import 'drill_generator.dart';
 import '../practice/loop/reference_copy.dart';
 import '../practice/loop/reference_listen.dart';
+import '../retention/weekly_goal.dart';
+import '../retention/weekly_goal_store.dart';
 import 'drill_session.dart';
 import 'drill_sound.dart';
 import 'drill_staff.dart';
@@ -45,7 +47,7 @@ class DrillScreen extends StatefulWidget {
   /// OST-080: the lesson this drill belongs to and its course (`ear`/`gtr`).
   /// A finished set of an EAR lesson leaves one first-try result in the
   /// device-only [EarWeakPointsStore]; any other course, or no lesson id,
-  /// writes nothing.
+  /// leaves none. A finished set of any [course] counts as practice.
   final String? lessonId;
   final String? course;
 
@@ -120,8 +122,8 @@ class DrillScreenState extends State<DrillScreen> {
             label: Text(uiText(context, copy)),
           );
       return Wrap(
-        spacing: 8,
-        runSpacing: 8,
+        spacing: OstinatoSpace.sm,
+        runSpacing: OstinatoSpace.sm,
         children: [
           button(
             'question',
@@ -151,8 +153,9 @@ class DrillScreenState extends State<DrillScreen> {
     _recorded = false;
   });
 
-  /// OST-080: one record per finished set, taken when the result is reached
-  /// (never from `build`, which runs on every redraw). Ear lessons only.
+  /// One record per finished set, taken when the result is reached (never from
+  /// `build`, which runs on every redraw): for the weekly goal and, on an ear
+  /// lesson, for OST-080's repetition list.
   bool _recorded = false;
 
   Future<void> _next() async {
@@ -162,14 +165,18 @@ class DrillScreenState extends State<DrillScreen> {
   }
 
   Future<void> _recordResult() async {
-    final lessonId = widget.lessonId;
-    if (_recorded || widget.course != earCourseId || lessonId == null) return;
+    final (lessonId, course) = (widget.lessonId, widget.course);
+    if (_recorded || course == null) return;
     _recorded = true;
+    final accountId = AccountScope.maybeOf(context)?.currentUserId;
+    // O2-144: a finished set is practice for the weekly goal, passed or not.
+    recordLessonPracticeInBackground(
+      WeeklyGoalStore(accountUserId: accountId),
+      PracticeCourse.forLessonCourse(course),
+    );
+    if (course != earCourseId || lessonId == null) return;
     final store =
-        widget.weakPointsStore ??
-        EarWeakPointsStore(
-          accountUserId: AccountScope.maybeOf(context)?.currentUserId,
-        );
+        widget.weakPointsStore ?? EarWeakPointsStore(accountUserId: accountId);
     // `record` never throws; a failed write is simply no record.
     await store.record(
       course: earCourseId,
@@ -281,8 +288,8 @@ class DrillScreenState extends State<DrillScreen> {
           const SizedBox(height: OstinatoSpace.mdPlus),
           Center(
             child: SizedBox(
-              width: 200,
-              height: 220,
+              width: OstinatoSize.figureWidth,
+              height: OstinatoSize.figureHeight,
               child: CustomPaint(
                 key: const Key('drill-hand'),
                 painter: DrillHandPainter(marked: finger, palette: palette),
@@ -885,8 +892,8 @@ class _DictationInputState extends State<DictationInput> {
         if (_rhythm)
           Wrap(
             key: const Key('drill-written'),
-            spacing: 6,
-            runSpacing: 6,
+            spacing: OstinatoSpace.xsPlus,
+            runSpacing: OstinatoSpace.xsPlus,
             children: [
               for (final v in _entered)
                 Chip(label: Text(uiText(context, _valueCopy(v)))),
@@ -934,8 +941,8 @@ class _DictationInputState extends State<DictationInput> {
         ),
         const SizedBox(height: OstinatoSpace.smPlus),
         Wrap(
-          spacing: 8,
-          runSpacing: 8,
+          spacing: OstinatoSpace.sm,
+          runSpacing: OstinatoSpace.sm,
           children: [
             for (final v in [..._e.palette, if (_e.ties) kTie])
               OutlinedButton(

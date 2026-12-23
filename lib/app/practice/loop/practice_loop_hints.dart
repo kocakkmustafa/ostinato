@@ -52,7 +52,7 @@ class PracticeWaitHelp extends StatelessWidget {
             ),
             if (stage == WaitStage.actions)
               Wrap(
-                spacing: 8,
+                spacing: OstinatoSpace.sm,
                 children: [
                   TextButton(
                     key: const Key('practice-wait-skip'),

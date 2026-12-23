@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../app_theme.dart';
 import '../design/ostinato_theme.dart' show hankenText;
+import '../design/ostinato_tokens.dart';
 import '../practice/loop/practice_score.dart';
 import 'voice_judge.dart';
 import 'voice_key.dart';
@@ -43,7 +44,7 @@ class VoiceLine extends StatelessWidget {
       label: label,
       value: summary,
       child: SizedBox(
-        height: 180,
+        height: OstinatoSize.scoreStrip,
         width: double.infinity,
         child: CustomPaint(
           painter: _VoiceLinePainter(
@@ -126,7 +127,7 @@ final class _VoiceLinePainter extends CustomPainter {
       if (b < 0 || a > size.width) continue;
       final box = RRect.fromRectAndRadius(
         Rect.fromLTRB(a + 1, y(notes[i] + .5), b - 1, y(notes[i] - .5)),
-        Radius.circular(row / 3),
+        Radius.circular(OstinatoRadius.xs),
       );
       final matched = w.result?.notes[i].result == VoiceNoteResult.matched;
       canvas.drawRRect(
@@ -201,7 +202,11 @@ final class _VoiceLinePainter extends CustomPainter {
     TextPainter(
         text: TextSpan(
           text: text,
-          style: hankenText(size: 18, weight: FontWeight.w700, color: color),
+          style: hankenText(
+            size: OstinatoType.title,
+            weight: FontWeight.w700,
+            color: color,
+          ),
         ),
         textDirection: TextDirection.ltr,
       )
