@@ -738,7 +738,9 @@ void main() {
             expect(same, hasLength(1), reason: 'tek dugum');
             expect(
               node.label.contains(
-                permission ? 'Mikrofon erişimi kapalı' : 'Mikrofon durdu',
+                permission
+                    ? 'Mikrofon erişimi kapalı'
+                    : 'Mikrofon açılamadı ya da durdu',
               ),
               isTrue,
               reason: node.label,

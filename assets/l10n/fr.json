@@ -2325,7 +2325,7 @@
 "badbdc4de179a8c0":"TEST RÉUSSI · {v0} MESURÉES, {v1} AVEC TES RÉPONSES",
 "47bd44a87dc5e52b":"TEST RÉUSSI · AVEC TES RÉPONSES",
 "9e588f66d8bff0ee":"Ce test se fait partie par partie. Tu réponds aux questions des parties à l’écran, et le chant, tu le vérifies toi-même : il ne décide pas du résultat.",
-"26706284281da0eb":"Arrête-toi en cas de douleur, d'engourdissement ou de fourmillements. Pendant que tu joues, l'audio ne reste qu'un court instant dans la mémoire vive ; rien n'est enregistré ni envoyé.",
+"26706284281da0eb":"Arrête en cas de douleur, d'engourdissement ou de fourmillements. L'audio reste brièvement en mémoire ; rien n'est enregistré ni envoyé.",
 "0870e28b34cb82f8":"Tempo cible ♩={v0}",
 "640296a74c566f18":"Tour d'entraînement : c'est un passage complet qui décide de la validation",
 "36d723e39d5024dc":"Tu as réussi en dessous du tempo cible. Réussis à ♩={v0} pour marquer cette leçon comme terminée.",

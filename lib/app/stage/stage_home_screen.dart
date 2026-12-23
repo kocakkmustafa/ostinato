@@ -1552,9 +1552,7 @@ class _StageHomeScreenState extends State<StageHomeScreen>
           // OST-205: the update notice (nothing while there is none).
           if (!_busy)
             const Padding(
-              padding: EdgeInsetsDirectional.only(
-                start: OstinatoSpace.lg,
-              ),
+              padding: EdgeInsetsDirectional.only(start: OstinatoSpace.lg),
               child: RecommendedUpdateBanner(),
             ),
           if (!(_micOff && _shelfOpen))
@@ -1571,8 +1569,7 @@ class _StageHomeScreenState extends State<StageHomeScreen>
                 style: hankenText(size: OstinatoType.small),
               ),
             ),
-          if ((_newerFile || _damagedFile || _damagedWeekly) &&
-              !_busy)
+          if ((_newerFile || _damagedFile || _damagedWeekly) && !_busy)
             Padding(
               padding: const EdgeInsets.fromLTRB(
                 OstinatoSpace.lg,
@@ -1588,12 +1585,9 @@ class _StageHomeScreenState extends State<StageHomeScreen>
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: <Widget>[
                     for (final line in <UiCopy>[
-                      if (_newerFile)
-                        ...SettingsCopy.newerVersionLines,
-                      if (_damagedFile)
-                        SettingsCopy.progressQuarantined,
-                      if (_damagedWeekly)
-                        RetentionCopy.goalQuarantined,
+                      if (_newerFile) ...SettingsCopy.newerVersionLines,
+                      if (_damagedFile) SettingsCopy.progressQuarantined,
+                      if (_damagedWeekly) RetentionCopy.goalQuarantined,
                     ])
                       Text(
                         uiText(context, line),
@@ -1658,8 +1652,7 @@ class _StageHomeScreenState extends State<StageHomeScreen>
                 mirrorCamera: widget.mirrorCamera,
                 // OST-UX-05g2: the chosen help level shapes the line and
                 // beat; ear/rhythm-only lessons never enter the Ghost.
-                ghostLevel:
-                    _ghostLoaded && !_isRhythmOnly(data.lesson.id)
+                ghostLevel: _ghostLoaded && !_isRhythmOnly(data.lesson.id)
                     ? _ghost.level
                     : null,
                 onController: _gotController,
@@ -1683,8 +1676,7 @@ class _StageHomeScreenState extends State<StageHomeScreen>
                 beforeStart:
                     isFreeV1Lesson(
                       data.lesson.id,
-                      paidFeaturesAvailable:
-                          widget.paidFeaturesAvailable,
+                      paidFeaturesAvailable: widget.paidFeaturesAvailable,
                     )
                     ? null
                     : () => _admitPaid(data.lesson.id),
@@ -1707,8 +1699,7 @@ class _StageHomeScreenState extends State<StageHomeScreen>
                     ? height * (_micOff ? 0.1 : 0.17)
                     : height * (_micOff ? 0.2 : 0.34),
                 open: _shelfOpen,
-                onToggle: () =>
-                    setState(() => _shelfOpen = !_shelfOpen),
+                onToggle: () => setState(() => _shelfOpen = !_shelfOpen),
                 controller: _pc,
                 listen: _listen,
                 pinned: _pinned,
@@ -1808,6 +1799,11 @@ class _StageHomeScreenState extends State<StageHomeScreen>
             key: Key(key),
             focusNode: _handleFocus[h],
             onPressed: _busy ? null : () => _tapHandle(h),
+            // Three handles share the width: the default side padding would
+            // leave a label too little room and stack it line by line.
+            style: OutlinedButton.styleFrom(
+              padding: const EdgeInsets.symmetric(horizontal: OstinatoSpace.xs),
+            ),
             child: Text(
               uiText(context, label),
               textAlign: TextAlign.center,

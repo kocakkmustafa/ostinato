@@ -214,7 +214,7 @@ void main() {
       await tester.tap(find.byKey(const Key('v1-practice-gtr-s1-m02-01')));
       await tester.pumpAndSettle();
       expect(opened, isEmpty, reason: 'a locked lesson does not open');
-      expect(find.text('Measured'), findsNWidgets(3));
+      expect(find.text('With the microphone'), findsNWidgets(3));
       await tester.tap(find.byKey(const Key('v1-practice-gtr-s1-m01-08')));
       await tester.pumpAndSettle();
       expect(
@@ -229,7 +229,7 @@ void main() {
       expect(opened, ['gtr-s1-m01-08', 'gtr-s1-m02-01']);
       await tester.tap(find.text('close'));
       await tester.pumpAndSettle();
-      expect(find.text('COMPLETED · ♩=60'), findsOneWidget);
+      expect(find.text('MEASURED · COMPLETED · ♩=60'), findsOneWidget);
       expect(find.text('Open · 0 of 2 done'), findsOneWidget);
       // Inside an open module there is no lock.
       expect(find.text('OPEN'), findsNWidgets(2));
@@ -291,7 +291,7 @@ void main() {
       tester
           .widget<Text>(find.byKey(const Key('v1-course-chip-gtr-s1-m03-01')))
           .data,
-      'Measured',
+      'With the microphone',
     );
     // No lock inside the module: a later lesson opens directly.
     await tester.tap(find.byKey(const Key('v1-practice-gtr-s1-m03-05')));
@@ -454,7 +454,7 @@ void main() {
       chip('gtr-s1-m01-06'),
       'Self-check · no mic feedback in this lesson',
     );
-    expect(chip('gtr-s1-m01-07'), 'Measured');
+    expect(chip('gtr-s1-m01-07'), 'With the microphone');
     expect(find.text('Open · 0 of 12 done'), findsOneWidget);
     // Module 4 is locked; its chord lessons are self-checks and its gate is
     // held.
@@ -464,7 +464,7 @@ void main() {
       chip('gtr-s1-m04-01'),
       'Self-check · no mic feedback in this lesson',
     );
-    expect(chip('gtr-s1-m04-11'), 'Checkpoint held · no measurement');
+    expect(chip('gtr-s1-m04-11'), 'Self-check · cannot be measured');
     expect(
       tester
           .widget<Text>(find.byKey(const Key('v1-course-status-gtr-s1-m04-11')))
@@ -517,7 +517,7 @@ void main() {
     await tester.pump();
     await tester.tap(find.byKey(const Key('v1-reader-mark-done')));
     await tester.pumpAndSettle();
-    expect(find.text('Done · self-reported, not measured'), findsOneWidget);
+    expect(find.text('Practised by myself, not measured'), findsOneWidget);
     expect(
       checks.checks['gtr-s1-m01-06']!.evidence,
       V1CheckEvidence.selfReport,
@@ -535,9 +535,9 @@ void main() {
       tester
           .widget<Text>(find.byKey(const Key('v1-course-status-gtr-s1-m01-06')))
           .data,
-      'DONE · SELF-REPORTED',
+      'PRACTISED BY MYSELF',
     );
-    expect(find.text('Open · 1 of 12 done'), findsOneWidget);
+    expect(find.text('Open · 1 of 12 done · 1 by yourself'), findsOneWidget);
   });
 
   testWidgets('held checkpoint: practised as self-check, next module opens '
@@ -601,7 +601,7 @@ void main() {
       tester
           .widget<Text>(find.byKey(const Key('v1-course-status-gtr-s1-m04-11')))
           .data,
-      'PRACTISED · SELF-REPORTED · NOT MEASURED',
+      'PRACTISED BY MYSELF · NOT MEASURED',
     );
     // The level test after M04 opens, labelled "not measured".
     final testStatus = find.byKey(
@@ -610,7 +610,7 @@ void main() {
     await tester.scrollUntilVisible(testStatus, 300);
     expect(
       tester.widget<Text>(testStatus).data,
-      'Open · not measured · 0 of 1 done',
+      'Open · checkpoint not measured · 0 of 1 done',
     );
   });
 
@@ -647,7 +647,7 @@ void main() {
             find.byKey(const Key('v1-course-unit-status-gtr-s2-m05')),
           )
           .data,
-      startsWith('Open · not measured'),
+      startsWith('Open · checkpoint not measured'),
     );
     // A test that was really passed keeps the check mark.
     await checks.record('gtr-s1-test', V1CheckEvidence.testPass);
@@ -709,7 +709,7 @@ void main() {
       tester
           .widget<Text>(find.byKey(const Key('v1-course-status-gtr-s1-m01-04')))
           .data,
-      'TUNED · MEASURED BY THE TUNER',
+      'MEASURED · IN TUNE',
     );
   });
 

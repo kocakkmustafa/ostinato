@@ -9,6 +9,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ostinato/app/curriculum/v1_lesson.dart';
+import 'package:ostinato/app/practice/camera/camera_lesson.dart';
 import 'package:ostinato/app/practice/loop/practice_progress_store.dart';
 import 'package:ostinato/app/practice/loop/v1_course_catalog.dart';
 import 'package:ostinato/app/practice/loop/v1_lesson_reader_screen.dart';
@@ -36,7 +37,12 @@ void main() {
   final lessons = <V1CourseLesson>[];
   setUpAll(() async {
     for (final course in ['gtr', 'pno', 'voc']) {
-      final c = await V1CourseCatalog.load(course: course);
+      // From the files: piano and voice are written but not bundled yet.
+      final c = V1CourseCatalog([
+        for (final f in Directory('content/v1/$course').listSync())
+          if (f is File && f.path.endsWith('.json'))
+            V1Lesson.decode(f.readAsBytesSync()),
+      ], course: course);
       lessons.addAll(
         c.lessons.where((l) => l.availability == V1LessonAvailability.camera),
       );
@@ -105,7 +111,13 @@ void main() {
     testWidgets('$locale, camera part open: the page explains the phone', (
       tester,
     ) async {
-      for (final l in lessons) {
+      // Only a lesson whose camera part the build can run has an open page.
+      final run = [
+        for (final l in lessons)
+          if (v1CameraLessons.containsKey(l.id)) l,
+      ];
+      expect(run, hasLength(2));
+      for (final l in run) {
         final shown = await texts(tester, l, open: true, locale: locale);
         for (final i in l.lesson.practice.withoutCamera!.hide) {
           final p = l.lesson.explanation[i];

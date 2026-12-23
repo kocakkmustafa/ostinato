@@ -138,9 +138,12 @@ void main() {
       for (final id in _needPass) {
         final l = ear.lesson(id)!;
         if (l.hasTestFlow) {
+          // O2-096: measured only when a required part is clapped.
           expect(
             after(earFresh, id, V1CheckEvidence.testPass),
-            V1ReaderUnlock.openedMeasured,
+            l.requiredParts.measured > 0
+                ? V1ReaderUnlock.openedMeasured
+                : V1ReaderUnlock.openedNotMeasured,
             reason: id,
           );
         } else {

@@ -7,6 +7,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ostinato/app/curriculum/v1_lesson.dart';
+import 'package:ostinato/app/drill/drill_copy.dart';
 import 'package:ostinato/app/drill/drill_generator.dart';
 import 'package:ostinato/app/drill/drill_screen.dart';
 import 'package:ostinato/app/practice/loop/practice_progress_store.dart';
@@ -95,9 +96,9 @@ void main() {
     final body = raw('ear-s1-test');
     final practice = body['practice'] as Map<String, dynamic>;
     final sections = practice['sections'] as List<dynamic>;
-    final selfCheck = sections.firstWhere(
-      (s) => s['kind'] == 'selfCheck',
-    ) as Map<String, dynamic>;
+    final selfCheck =
+        sections.firstWhere((s) => s['kind'] == 'selfCheck')
+            as Map<String, dynamic>;
     selfCheck['required'] = true;
     expect(() => V1Lesson.fromJson(body), throwsFormatException);
     selfCheck['required'] = false;
@@ -169,7 +170,10 @@ void main() {
     await tester.pumpAndSettle();
     expect(
       tester.widget<Text>(find.byKey(const Key('test-flow-status-0'))).data,
-      TestFlowCopy.partPassed.$1,
+      // O2-096: a part answered on screen is not called measured.
+      parts[0].kind == V1SectionKind.drill
+          ? DrillCopy.statusPassed.$1
+          : TestFlowCopy.partPassed.$1,
     );
     final required = [
       for (var i = 0; i < parts.length; i++)
@@ -181,7 +185,9 @@ void main() {
     }
     expect(ran, [0, 0, ...required.skip(1)]);
     expect(ran, isNot(contains(singing)));
-    expect(find.text(TestFlowCopy.resultPassed.$1), findsOneWidget);
+    // Every required part of this test is answered on screen (O2-096).
+    expect(V1CourseLesson.requiredPartsOf(parts).measured, 0);
+    expect(find.text(TestFlowCopy.resultAnswered.$1), findsOneWidget);
     expect(checks.checks[lesson.id]!.evidence, V1CheckEvidence.testPass);
   });
 
