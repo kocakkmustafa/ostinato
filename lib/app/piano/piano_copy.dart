@@ -1,0 +1,195 @@
+import '../ui_copy.dart';
+
+/// O2-164: the piano line page. EN/TR source pairs, also in
+/// `content/ui/piano-task.json`; the 14 catalogs hold the translations.
+abstract final class PianoCopy {
+  static const UiCopy section = ('At the piano', 'Piyanoda');
+  static const UiCopy open = ('Play this line', 'Bu satırı çal');
+  static const UiCopy banner = (
+    'Play the line at your piano. The next page shows what can check your keys. You tick the lesson off yourself.',
+    'Satırı piyanonda çal. Sonraki sayfa tuşlarını neyin denetleyebileceğini gösterir. Dersi tamamlandı diye kendin işaretlersin.',
+  );
+  static const UiCopy inputTitle = (
+    'What tells the app which keys you play?',
+    'Uygulama hangi tuşlara bastığını nereden öğrensin?',
+  );
+  static const UiCopy microphone = ('Microphone', 'Mikrofon');
+  static const UiCopy cable = ('Keyboard with a cable', 'Kablolu klavye');
+  static const UiCopy bluetooth = (
+    'Keyboard over Bluetooth',
+    'Bluetooth klavye',
+  );
+  static const UiCopy inUse = ('In use now: {v0}', 'Şu an kullanılan: {v0}');
+  static const UiCopy noneInUse = (
+    'In use now: nothing. You can listen to the line and play along; nothing is judged.',
+    'Şu an hiçbiri kullanılmıyor. Satırı dinleyip birlikte çalabilirsin; hiçbir şey değerlendirilmez.',
+  );
+  static const UiCopy microphoneHow = (
+    'The microphone hears one key at a time. Play clearly and put the phone close to the piano.',
+    'Mikrofon tuşları tek tek duyar. Net çal ve telefonu piyanoya yakın koy.',
+  );
+  static const UiCopy microphoneNot = (
+    'The microphone can\'t judge this line. It only recognises single keys that don\'t overlap.',
+    'Mikrofon bu satırı değerlendiremez. Yalnız üst üste binmeyen tek tuşları tanır.',
+  );
+  static const UiCopy goesAwayKeyboard = (
+    'If the keyboard disconnects while you play, the run stops and nothing is judged. The app doesn\'t switch to the microphone by itself.',
+    'Çalarken klavyenin bağlantısı koparsa deneme durur ve hiçbir şey değerlendirilmez. Uygulama kendiliğinden mikrofona geçmez.',
+  );
+  static const UiCopy goesAwayMicrophone = (
+    'If the microphone stops while you play, the run ends and nothing is judged.',
+    'Çalarken mikrofon durursa deneme biter ve hiçbir şey değerlendirilmez.',
+  );
+  static const UiCopy notConnected = ('Not connected', 'Bağlı değil');
+  static const UiCopy connect = ('Connect a keyboard', 'Klavye bağla');
+  static const UiCopy click = ('Play with a click', 'Tık sesiyle çal');
+  static const UiCopy clickMicrophone = (
+    'The click runs together with the microphone, so your phone may ask for microphone access. Its sound is not used or kept.',
+    'Tık sesi mikrofonla birlikte çalışır; bu yüzden telefonun mikrofon izni isteyebilir. Mikrofonun sesi kullanılmaz, saklanmaz.',
+  );
+  static const UiCopy noClick = (
+    'Without the click the app checks which keys you play, their order, and whether keys written together are pressed together.',
+    'Tık sesi olmadan uygulama hangi tuşlara bastığına, sırasına ve birlikte yazılan tuşlara birlikte basılıp basılmadığına bakar.',
+  );
+  static const UiCopy bar = ('Bar {v0}', '{v0}. ölçü');
+  static const UiCopy rightHand = ('Right hand', 'Sağ el');
+  static const UiCopy leftHand = ('Left hand', 'Sol el');
+  static const UiCopy countIn = ('Get ready: {v0}', 'Hazırlan: {v0}');
+  static const UiCopy playing = ('Play now.', 'Şimdi çal.');
+  static const UiCopy freePlaying = (
+    'Play the line at your own pace.',
+    'Satırı kendi hızında çal.',
+  );
+  static const UiCopy done = ('I\'m done', 'Bitirdim');
+  static const UiCopy keyboardLost = (
+    'The keyboard has disconnected. The run stopped and nothing was judged.',
+    'Klavyenin bağlantısı koptu. Deneme durdu, hiçbir şey değerlendirilmedi.',
+  );
+  static const UiCopy interrupted = (
+    'The run was interrupted and nothing was judged. You can start again.',
+    'Deneme yarıda kesildi, hiçbir şey değerlendirilmedi. Yeniden başlayabilirsin.',
+  );
+  static const UiCopy noMicrophone = (
+    'Without microphone access the app can\'t hear the piano. You can still listen to the line and play along.',
+    'Mikrofon izni olmadan uygulama piyanoyu duyamaz. Yine de satırı dinleyip birlikte çalabilirsin.',
+  );
+  static const UiCopy noMicrophoneClick = (
+    'Without microphone access the click can\'t run. You can play without the click.',
+    'Mikrofon izni olmadan tık sesi çalışmaz. Tık sesi olmadan çalabilirsin.',
+  );
+  static const UiCopy resultTitle = ('This run', 'Bu deneme');
+  static const UiCopy judgedBy = (
+    'Judged by: {v0}',
+    'Neyle değerlendirildi: {v0}',
+  );
+  static const UiCopy rightKeys = (
+    'Right keys: {v0} of {v1}',
+    'Doğru tuş: {v0} / {v1}',
+  );
+  static const UiCopy otherNotes = (
+    'Another note heard: {v0}',
+    'Başka nota duyuldu: {v0}',
+  );
+  static const UiCopy notHeard = (
+    'Not heard clearly, so not judged: {v0}',
+    'Net duyulmadı, değerlendirilmedi: {v0}',
+  );
+  static const UiCopy extraKeys = ('Extra keys: {v0}', 'Fazladan tuş: {v0}');
+  static const UiCopy together = (
+    'Pressed together: {v0} of {v1}',
+    'Birlikte basılan: {v0} / {v1}',
+  );
+  static const UiCopy lengths = (
+    'Held as long as written: {v0} of {v1}',
+    'Yazıldığı kadar basılı tutulan: {v0} / {v1}',
+  );
+  static const UiCopy onTime = (
+    'In time with the click: {v0} of {v1}',
+    'Tık sesiyle aynı anda: {v0} / {v1}',
+  );
+  static const UiCopy notJudgedMicrophone = (
+    'Not judged: timing, how long you hold the keys, loudness, pedal and fingering.',
+    'Değerlendirilmedi: zamanlama, tuşları ne kadar tuttuğun, ses gücü, pedal ve parmak numaraları.',
+  );
+  static const UiCopy notJudgedKeyboard = (
+    'Not judged: loudness, pedal and fingering.',
+    'Değerlendirilmedi: ses gücü, pedal ve parmak numaraları.',
+  );
+  static const UiCopy soundSynth = (
+    'The piano sound of the app is made by a synthesizer. It is not a recording of a real piano.',
+    'Uygulamanın piyano sesini bir sentezleyici üretir. Gerçek bir piyanonun kaydı değildir.',
+  );
+  static const UiCopy soundSample = (
+    'The piano sound of the app is a recording of a real piano.',
+    'Uygulamanın piyano sesi gerçek bir piyanonun kaydıdır.',
+  );
+  static const UiCopy notSaved = (
+    'This result is not saved and opens no lesson.',
+    'Bu sonuç saklanmaz ve ders açmaz.',
+  );
+  static const UiCopy unavailable = (
+    'This line can\'t be judged on this phone right now.',
+    'Bu satır şu an bu telefonda değerlendirilemiyor.',
+  );
+  static const UiCopy noteRight = ('{v0}: right', '{v0}: doğru');
+  static const UiCopy noteMissed = ('{v0}: not played', '{v0}: çalınmadı');
+  static const UiCopy noteOther = (
+    '{v0}: another note heard',
+    '{v0}: başka nota duyuldu',
+  );
+  static const UiCopy noteUnheard = (
+    '{v0}: not heard clearly',
+    '{v0}: net duyulmadı',
+  );
+
+  static const List<UiCopy> all = [
+    section,
+    open,
+    banner,
+    inputTitle,
+    microphone,
+    cable,
+    bluetooth,
+    inUse,
+    noneInUse,
+    microphoneHow,
+    microphoneNot,
+    goesAwayKeyboard,
+    goesAwayMicrophone,
+    notConnected,
+    connect,
+    click,
+    clickMicrophone,
+    noClick,
+    bar,
+    rightHand,
+    leftHand,
+    countIn,
+    playing,
+    freePlaying,
+    done,
+    keyboardLost,
+    interrupted,
+    noMicrophone,
+    noMicrophoneClick,
+    resultTitle,
+    judgedBy,
+    rightKeys,
+    otherNotes,
+    notHeard,
+    extraKeys,
+    together,
+    lengths,
+    onTime,
+    notJudgedMicrophone,
+    notJudgedKeyboard,
+    soundSynth,
+    soundSample,
+    notSaved,
+    unavailable,
+    noteRight,
+    noteMissed,
+    noteOther,
+    noteUnheard,
+  ];
+}

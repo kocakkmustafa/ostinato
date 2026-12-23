@@ -24,6 +24,7 @@ import 'package:ostinato/app/design/ostinato_theme.dart';
 import 'package:ostinato/app/midi/midi_bluetooth_port.dart';
 import 'package:ostinato/app/midi/midi_keyboard_screen.dart';
 import 'package:ostinato/app/onboarding_store.dart';
+import 'package:ostinato/app/piano/piano_task_screen.dart';
 import 'package:ostinato/app/practice/loop/practice_progress_store.dart';
 import 'package:ostinato/app/progress_export.dart';
 import 'package:ostinato/app/screens/course_screen.dart';
@@ -41,6 +42,7 @@ import 'package:ostinato/app/screens/settings_screen.dart';
 import 'package:ostinato/app/stage/stage_intro_screen.dart';
 import 'package:ostinato/app/sync/progress_sync.dart';
 import 'package:ostinato/main.dart' show OstinatoHome;
+import 'package:ostinato/src/rust/frb_generated.dart';
 import 'package:ostinato_posture/ostinato_posture.dart';
 import 'package:ostinato/app/voice/voice_line.dart';
 import 'package:ostinato/app/voice/voice_rules.dart';
@@ -50,6 +52,7 @@ import 'package:ostinato/app/voice/voice_task_screen.dart';
 import 'support/fake_midi_bluetooth.dart';
 import 'support/localized_widget_ready.dart';
 import 'support/overflow_rig.dart';
+import 'support/piano_rig.dart';
 import 'support/voice_screen_rig.dart';
 import 'support/shown_progress_sync.dart';
 import 'support/stage_root.dart';
@@ -79,7 +82,9 @@ void main() {
     await loadRealFonts();
     await prepareRootTranslations();
     ctx = _Ctx(await ContentRepository.load(), await CueTextResolver.load());
+    await loadHostKeyJudge();
   });
+  tearDownAll(RustLib.dispose);
 
   setUp(() {
     pinViewport360x640();
@@ -334,6 +339,79 @@ void main() {
           await t.pumpWidget(const SizedBox());
           await t.pump();
           rig.keyboard.dispose();
+          expect(error, isNull, reason: '$id: $error');
+          expect(clipped, isEmpty, reason: '$id: $clipped');
+        });
+      }
+    }
+  }
+
+  // O2-164: the piano page belongs to a closed course, so it is drawn here: the
+  // choice of the input, a run, its result and a lost keyboard, to the end of
+  // the page.
+  for (final lang in overflowLanguages) {
+    for (final scale in overflowScales) {
+      for (final state in ['choice', 'run', 'result', 'lost']) {
+        final id = 'piano-line [$lang]/${scale}x/$state';
+        testWidgets(id, (t) async {
+          final rig = PianoRig(pianoLesson('pno-s1-m02-02'));
+          expect(rig.screen, isA<PianoTaskScreen>());
+          await pumpOverflowScreen(
+            t,
+            screen: rig.screen,
+            repo: ctx.repo,
+            cue: ctx.cue,
+            language: lang,
+            scale: scale,
+          );
+          if (state != 'choice') {
+            rig.phone.port.plug();
+            await t.pump();
+            final start = find.byKey(const Key('piano-start'));
+            await t.scrollUntilVisible(start, 200, maxScrolls: 100);
+            await t.tap(start);
+            for (var i = 0; i < 10; i++) {
+              await t.pump(const Duration(milliseconds: 1));
+            }
+            rig.phone.port.press(64, 1000);
+            if (state == 'lost') rig.phone.port.pullCable(2000);
+            if (state == 'result') {
+              final done = find.byKey(const Key('piano-done'));
+              await t.scrollUntilVisible(done, -200, maxScrolls: 100);
+              await t.tap(done);
+            }
+            await t.pump();
+          }
+          // From the top to the last bar.
+          final list = t
+              .state<ScrollableState>(find.byType(Scrollable).first)
+              .position;
+          list.jumpTo(0);
+          await t.pump();
+          expect(
+            find.byKey(
+              Key(switch (state) {
+                'choice' => 'piano-input-microphone',
+                'run' => 'piano-status',
+                'result' => 'piano-result',
+                _ => 'piano-failure',
+              }),
+              skipOffstage: false,
+            ),
+            findsOneWidget,
+            reason: id,
+          );
+          final clipped = <String>{};
+          while (true) {
+            clipped.addAll(clippedParagraphs(t));
+            if (list.pixels >= list.maxScrollExtent) break;
+            list.jumpTo(math.min(list.pixels + 400, list.maxScrollExtent));
+            await t.pump();
+          }
+          final error = t.takeException();
+          await t.pumpWidget(const SizedBox());
+          await t.pump();
+          rig.phone.keyboard.dispose();
           expect(error, isNull, reason: '$id: $error');
           expect(clipped, isEmpty, reason: '$id: $clipped');
         });

@@ -1,0 +1,833 @@
+import 'dart:async';
+import 'dart:isolate';
+
+import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
+
+import '../../src/rust/api.dart';
+import '../app_locale.dart';
+import '../app_theme.dart';
+import '../audio/audio_input_controller.dart';
+import '../design/ostinato_theme.dart';
+import '../design/ostinato_tokens.dart';
+import '../design/widgets.dart';
+import '../drill/drill_sound.dart' show renderDrillSound;
+import '../midi/midi_bluetooth_port.dart';
+import '../midi/midi_event.dart';
+import '../midi/midi_keyboard.dart';
+import '../midi/midi_keyboard_copy.dart';
+import '../midi/midi_keyboard_screen.dart';
+import '../practice/loop/practice_marks.dart';
+import '../practice/loop/practice_outcome.dart';
+import '../practice/loop/practice_session_controller.dart';
+import '../practice/loop/practice_transport.dart';
+import '../practice/loop/reference_copy.dart';
+import '../practice/loop/reference_listen.dart';
+import '../practice/loop/rust_note_judge.dart' show loadNoteJudge;
+import '../practice/practice_audio_input.dart';
+import '../practice/setup/audio_environment.dart';
+import '../practice/setup/setup_profile_store.dart';
+import '../tuner/tunings.dart' show midiNoteName;
+import '../ui_copy.dart';
+import 'piano_copy.dart';
+import 'piano_key_run.dart';
+import 'piano_task.dart';
+
+/// Builds the run that listens with the microphone. It gets a [SingleKeyLine]
+/// and nothing else, so it can never be asked for keys that sound together.
+typedef PianoMicSession =
+    PracticeSessionController Function(
+      SingleKeyLine line,
+      PianoTask task,
+      AudioInputController audio,
+      SetupProfileStore store,
+    );
+
+PracticeSessionController _micSession(
+  SingleKeyLine line,
+  PianoTask task,
+  AudioInputController audio,
+  SetupProfileStore store,
+) => PracticeSessionController(
+  score: line.score,
+  tempo: _tempoOf(task, null),
+  audio: audio,
+  freeTempo: task.tempo == null,
+  guitar: false,
+  criteria: PassCriteria.forLesson(task.lesson, score: line.score),
+  setup: store,
+);
+
+/// A lesson without a tempo waits for each key; 60 is never heard.
+PracticeTempo _tempoOf(PianoTask task, int? bpm) => PracticeTempo(
+  openBpm: task.tempo?.open ?? 60,
+  targetBpm: task.tempo?.target ?? 60,
+  bpm: bpm,
+);
+
+/// O2-164: the written line of a piano lesson. The person chooses what tells
+/// the app which keys were played, sees what is in use and what happens when
+/// it goes away, and every result names its judge and where the piano sound
+/// comes from. Nothing is stored; no lesson opens from here.
+class PianoTaskScreen extends StatefulWidget {
+  const PianoTaskScreen({
+    super.key,
+    required this.task,
+    this.keyboard,
+    this.bluetooth,
+    this.store,
+    this.environment = const AudioEnvironmentProbe(),
+    this.createAudio,
+    this.loadJudge = loadNoteJudge,
+    this.judge = judgeKeyRun,
+    this.micSession = _micSession,
+    this.port,
+  });
+
+  final PianoTask task;
+
+  /// Null while keyboards are switched off in this build: then none is offered.
+  final MidiKeyboard? keyboard;
+
+  /// Null while Bluetooth is switched off in this build.
+  final MidiBluetoothPort? bluetooth;
+  final SetupProfileStore? store;
+  final AudioEnvironmentProbe environment;
+  final AudioInputController Function()? createAudio;
+  final Future<void> Function() loadJudge;
+  final KeyJudge judge;
+  final PianoMicSession micSession;
+  final ReferencePlaybackPort? Function(BuildContext context)? port;
+
+  @override
+  State<PianoTaskScreen> createState() => _PianoTaskScreenState();
+}
+
+class _PianoTaskScreenState extends State<PianoTaskScreen>
+    with SingleTickerProviderStateMixin, WidgetsBindingObserver {
+  PianoTask get _task => widget.task;
+  late final SetupProfileStore _store =
+      widget.store ?? FileSetupProfileStore.device;
+  final _listen = ReferenceListenController();
+  late final Ticker _ticker = createTicker((_) => _mic?.tick());
+
+  AudioInputController? _audio;
+  PianoKeyRun? _keys;
+  PracticeSessionController? _mic;
+
+  /// Null until the judge has read it, or when it cannot.
+  KeyRunReport? _line;
+  bool _unavailable = false;
+  SingleKeyLine? _single;
+
+  /// The person's choice, or the keyboard that was found connected.
+  PianoInput? _chosen;
+
+  /// What the last run was started with; its result is the one shown.
+  PianoInput? _ran;
+  late int _bpm = _task.tempo?.open ?? 60;
+  bool _click = false;
+
+  /// Between the tap on Start and the run: the listening stops, the phone may
+  /// ask for the microphone.
+  bool _opening = false;
+  bool _away = false;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    _listen.addListener(_changed);
+    final keyboard = widget.keyboard;
+    if (keyboard != null) {
+      keyboard.sources.addListener(_changed);
+      keyboard.status.addListener(_changed);
+      keyboard.start(this);
+    }
+    _adopt();
+    unawaited(_read());
+  }
+
+  Future<void> _read() async {
+    try {
+      await widget.loadJudge();
+      final line = _task.schedule(widget.judge);
+      _line = line;
+      _single = SingleKeyLine.of(_task, line);
+    } on Object {
+      _unavailable = true;
+    }
+    if (mounted) setState(() {});
+  }
+
+  void _changed() {
+    if (!mounted) return;
+    setState(_adopt);
+  }
+
+  /// A connected keyboard is taken until the person chooses. Once chosen it
+  /// stays chosen, also when it goes away: the app never changes over to the
+  /// microphone by itself.
+  void _adopt() {
+    if (_chosen != null) return;
+    for (final input in PianoInput.values) {
+      if (input.isKeyboard && _sourceOf(input) != null) {
+        _chosen = input;
+        return;
+      }
+    }
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    _away =
+        state == AppLifecycleState.paused || state == AppLifecycleState.hidden;
+    if (!_away) return;
+    _keys?.interrupt();
+    unawaited(_mic?.pauseForBackground());
+    unawaited(_listen.stop());
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    _ticker.dispose();
+    _listen
+      ..removeListener(_changed)
+      ..dispose();
+    _keys?.dispose();
+    _mic?.dispose();
+    unawaited(_audio?.dispose());
+    final keyboard = widget.keyboard;
+    if (keyboard != null) {
+      keyboard.sources.removeListener(_changed);
+      keyboard.status.removeListener(_changed);
+      keyboard.stop(this);
+    }
+    super.dispose();
+  }
+
+  // The inputs ---------------------------------------------------------------
+
+  MidiSource? _sourceOf(PianoInput? input) {
+    if (input == null || !input.isKeyboard) return null;
+    for (final s in widget.keyboard?.sources.value ?? const <MidiSource>[]) {
+      if (s.bluetooth == (input == PianoInput.bluetooth)) return s;
+    }
+    return null;
+  }
+
+  List<PianoInput> get _offered => [
+    PianoInput.microphone,
+    if (widget.keyboard != null) ...[
+      PianoInput.cable,
+      // Without the port none can be connected here, but one that the phone
+      // itself has connected still works.
+      if (widget.bluetooth != null || _sourceOf(PianoInput.bluetooth) != null)
+        PianoInput.bluetooth,
+    ],
+  ];
+
+  bool _ready(PianoInput input) => input == PianoInput.microphone
+      ? _single != null
+      : _sourceOf(input) != null;
+
+  PianoInput? get _input => _chosen ?? (_single == null ? null : _offered[0]);
+
+  /// What a run would use now.
+  PianoInput? get _inUse => switch (_input) {
+    final input? when _ready(input) => input,
+    _ => null,
+  };
+
+  String _name(PianoInput input, [MidiSource? source]) {
+    final kind = _t(switch (input) {
+      PianoInput.microphone => PianoCopy.microphone,
+      PianoInput.cable => PianoCopy.cable,
+      PianoInput.bluetooth => PianoCopy.bluetooth,
+    });
+    final name = source?.name ?? '';
+    return name.isEmpty ? kind : '$kind · $name';
+  }
+
+  // The run ------------------------------------------------------------------
+
+  bool get _micRuns => _mic?.running ?? false;
+  bool get _busy => _opening || _micRuns || (_keys?.busy ?? false);
+
+  AudioInputController _audioInput() => _audio ??=
+      widget.createAudio?.call() ??
+      createPracticeAudioInput(
+        // Debug fake microphone only.
+        lesson: switch (_single) {
+          null => null,
+          final line => () => (
+            score: line.score,
+            countInBeats: _mic?.plan?.countInBeats ?? line.score.beatsPerBar,
+            loop: null,
+            heldMidi: switch (_mic?.heldEvent) {
+              final held? => line.score.events[held].midi,
+              null => null,
+            },
+          ),
+        },
+      );
+
+  Future<void> _start() async {
+    final input = _inUse;
+    if (input == null || _busy || _line == null) return;
+    final source = _sourceOf(input);
+    setState(() {
+      _opening = true;
+      _chosen = input;
+      _ran = null;
+    });
+    try {
+      await _listen.stop();
+      // The microphone of the last run, whichever it was.
+      await _mic?.microphoneClosed();
+      if (!mounted || _away) return;
+      _ran = input;
+      if (source != null) {
+        await _startKeys(source);
+      } else {
+        await _startMicrophone(_single!);
+      }
+    } finally {
+      _opening = false;
+      if (mounted) setState(() {});
+    }
+  }
+
+  Future<void> _startKeys(MidiSource source) async {
+    final run = _keys ??= PianoKeyRun(
+      task: _task,
+      keyboard: widget.keyboard!,
+      audio: _audioInput(),
+      store: _store,
+      judge: widget.judge,
+      environment: widget.environment,
+    )..addListener(_changed);
+    if (!_click || _task.tempo == null) return run.start(source);
+    await startPracticeCapture(context, (action) async {
+      if (!mounted) return action?.retire();
+      await run.start(source, bpm: _bpm, captureAction: action);
+    });
+  }
+
+  Future<void> _startMicrophone(SingleKeyLine line) async {
+    final session = _mic ??= widget.micSession(
+      line,
+      _task,
+      _audioInput(),
+      _store,
+    )..addListener(_micChanged);
+    session.tempo = _tempoOf(_task, _bpm);
+    await startPracticeCapture(context, (action) async {
+      if (!mounted) return action?.retire();
+      await session.start(captureAction: action);
+    });
+  }
+
+  void _micChanged() {
+    if (_micRuns != _ticker.isActive) {
+      _micRuns ? unawaited(_ticker.start()) : _ticker.stop();
+    }
+    _changed();
+  }
+
+  /// Stopped by the person: no result.
+  void _stop() {
+    _keys?.cancel();
+    if (_micRuns) unawaited(_mic!.stopForSetup());
+    setState(() => _ran = null);
+  }
+
+  // Listening ----------------------------------------------------------------
+
+  Future<void> _play() async {
+    final line = _line;
+    if (line == null || _busy) return;
+    await _mic?.microphoneClosed();
+    if (!mounted || _busy) return;
+    final port = (widget.port ?? ReferenceRoutePort.of)(context);
+    final sound = pianoLineSound(line, _bpm).sound;
+    await _listen.playClip(
+      port,
+      () async => (
+        samples: await Isolate.run(
+          () => renderDrillSound(sound, sampleRate: kReferenceSampleRate),
+        ),
+        sampleRate: kReferenceSampleRate,
+      ),
+      bpm: _bpm,
+    );
+  }
+
+  // The page -----------------------------------------------------------------
+
+  String _t(UiCopy copy, [Map<String, Object?> values = const {}]) =>
+      uiText(context, copy, values: values);
+
+  TextStyle get _body => hankenText(size: OstinatoType.smallPlus, height: 1.45);
+  TextStyle get _small => hankenText(
+    size: OstinatoType.captionPlus,
+    color: OstinatoPalette.of(context).textMuted,
+    height: 1.4,
+  );
+  TextStyle get _heading =>
+      hankenText(size: OstinatoType.bodyPlus, weight: FontWeight.w600);
+
+  /// [live]: a screen reader says it by itself. Never while the microphone is
+  /// open.
+  Widget _p(String text, {Key? key, TextStyle? style, bool live = false}) =>
+      Padding(
+        padding: const EdgeInsets.only(top: OstinatoSpace.sm),
+        child: Semantics(
+          liveRegion: live,
+          child: Text(text, key: key, style: style ?? _body),
+        ),
+      );
+
+  Widget _title(String text) => Padding(
+    padding: const EdgeInsets.only(top: OstinatoSpace.lg),
+    child: Semantics(header: true, child: Text(text, style: _heading)),
+  );
+
+  Widget _button(
+    String key,
+    String label,
+    VoidCallback? onPressed, {
+    bool quiet = false,
+  }) {
+    final child = Text(label, textAlign: TextAlign.center);
+    return Padding(
+      padding: const EdgeInsets.only(top: OstinatoSpace.sm),
+      child: SizedBox(
+        width: double.infinity,
+        child: quiet
+            ? OutlinedButton(key: Key(key), onPressed: onPressed, child: child)
+            : FilledButton(key: Key(key), onPressed: onPressed, child: child),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final p = OstinatoPalette.of(context);
+    return Scaffold(
+      backgroundColor: p.surface,
+      body: SafeArea(
+        child: ListView(
+          padding: const EdgeInsets.fromLTRB(
+            OstinatoSpace.lg,
+            OstinatoSpace.smPlus,
+            OstinatoSpace.lg,
+            OstinatoSpace.xxlMinus,
+          ),
+          children: [
+            Row(
+              children: [
+                GlassIconButton(
+                  icon: '‹',
+                  semanticLabel: localized(context, 'Back', 'Geri'),
+                  onTap: () => Navigator.of(context).pop(),
+                ),
+                const SizedBox(width: OstinatoSpace.md),
+                Expanded(
+                  child: Text(
+                    _task.lesson.title.of(context),
+                    style: hankenText(
+                      size: OstinatoType.titlePlus,
+                      weight: FontWeight.w600,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            if (_unavailable)
+              _p(_t(PianoCopy.unavailable), key: const Key('piano-unavailable'))
+            else if (_line case final line?) ...[
+              if (_busy)
+                ..._running()
+              else ...[
+                ..._outcome(),
+                ..._inputs(),
+                ..._startPart(),
+                ..._listening(line),
+              ],
+              ..._lineView(line),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+
+  List<Widget> _inputs() {
+    final chosen = _input;
+    final inUse = _inUse;
+    final keyboard = widget.keyboard;
+    return [
+      _title(_t(PianoCopy.inputTitle)),
+      RadioGroup<PianoInput>(
+        groupValue: chosen,
+        onChanged: (v) => setState(() => _chosen = v),
+        child: Column(
+          children: [
+            for (final input in _offered)
+              RadioListTile<PianoInput>(
+                key: Key('piano-input-${input.name}'),
+                contentPadding: EdgeInsets.zero,
+                value: input,
+                enabled: input.isKeyboard || _single != null,
+                title: Text(_name(input), style: _body),
+                subtitle: Text(_state(input), style: _small),
+              ),
+          ],
+        ),
+      ),
+      _p(
+        inUse == null
+            ? _t(PianoCopy.noneInUse)
+            : _t(PianoCopy.inUse, {'v0': _name(inUse, _sourceOf(inUse))}),
+        key: const Key('piano-in-use'),
+        style: _body.copyWith(fontWeight: FontWeight.w600),
+        live: true,
+      ),
+      if (inUse != null)
+        _p(
+          _t(
+            inUse.isKeyboard
+                ? PianoCopy.goesAwayKeyboard
+                : PianoCopy.goesAwayMicrophone,
+          ),
+          key: const Key('piano-goes-away'),
+          style: _small,
+        ),
+      if (keyboard != null) ...[
+        if (keyboard.status.value == MidiKeyboardStatus.unavailable)
+          _p(_t(MidiKeyboardCopy.unavailable), style: _small),
+        _button(
+          'piano-connect',
+          _t(PianoCopy.connect),
+          () => Navigator.of(context).push<void>(
+            MaterialPageRoute<void>(
+              builder: (_) => MidiKeyboardScreen(
+                keyboard: keyboard,
+                bluetooth: widget.bluetooth,
+              ),
+            ),
+          ),
+          quiet: true,
+        ),
+      ],
+    ];
+  }
+
+  String _state(PianoInput input) {
+    if (input == PianoInput.microphone) {
+      return _t(
+        _single == null ? PianoCopy.microphoneNot : PianoCopy.microphoneHow,
+      );
+    }
+    final source = _sourceOf(input);
+    if (source == null) return _t(PianoCopy.notConnected);
+    final how = _t(
+      input == PianoInput.cable
+          ? MidiKeyboardCopy.byCable
+          : MidiKeyboardCopy.byBluetooth,
+    );
+    return source.name.isEmpty ? how : '$how · ${source.name}';
+  }
+
+  List<Widget> _startPart() {
+    final tempo = _task.tempo;
+    final inUse = _inUse;
+    return [
+      if (tempo != null)
+        Padding(
+          padding: const EdgeInsets.only(top: OstinatoSpace.md),
+          child: Wrap(
+            spacing: OstinatoSpace.sm,
+            children: [
+              for (final bpm in {tempo.open, tempo.target})
+                ChoiceChip(
+                  key: Key('piano-tempo-$bpm'),
+                  label: Text('♩=$bpm'),
+                  selected: _bpm == bpm,
+                  onSelected: (_) {
+                    unawaited(_listen.stop());
+                    setState(() => _bpm = bpm);
+                  },
+                ),
+            ],
+          ),
+        ),
+      if (inUse != null && inUse.isKeyboard) ...[
+        if (tempo != null)
+          SwitchListTile(
+            key: const Key('piano-click'),
+            contentPadding: EdgeInsets.zero,
+            value: _click,
+            onChanged: (v) => setState(() => _click = v),
+            title: Text(_t(PianoCopy.click), style: _body),
+            subtitle: Text(
+              _t(_click ? PianoCopy.clickMicrophone : PianoCopy.noClick),
+              style: _small,
+            ),
+          )
+        else
+          _p(_t(PianoCopy.noClick), style: _small),
+      ],
+      _button(
+        'piano-start',
+        localized(context, 'Start', 'Başlat'),
+        inUse == null || (_keys?.closing ?? false)
+            ? null
+            : () => unawaited(_start()),
+      ),
+    ];
+  }
+
+  List<Widget> _listening(KeyRunReport line) {
+    final bars = barCountOf(line);
+    final played = pianoLineSound(line, _bpm).bars;
+    return [
+      if (_listen.busy)
+        _button(
+          'piano-listen-stop',
+          _t(ReferenceCopy.stop),
+          () => unawaited(_listen.stop()),
+          quiet: true,
+        )
+      else
+        _button(
+          'piano-listen',
+          _t(ReferenceCopy.listenAt, {'v0': _bpm}),
+          (_keys?.closing ?? false) ? null : () => unawaited(_play()),
+          quiet: true,
+        ),
+      if (_listen.state == ReferenceListenState.unavailable)
+        _p(_t(ReferenceCopy.unavailable), style: _small, live: true),
+      if (played < bars)
+        _p(
+          _t(ReferenceCopy.truncated, {'v0': played, 'v1': bars}),
+          style: _small,
+        ),
+      _soundOrigin(),
+    ];
+  }
+
+  Widget _soundOrigin() => _p(
+    _t(switch (_task.sound) {
+      PianoSound.synthesized => PianoCopy.soundSynth,
+      PianoSound.recorded => PianoCopy.soundSample,
+    }),
+    key: const Key('piano-sound'),
+    style: _small,
+  );
+
+  List<Widget> _running() {
+    final keys = _keys;
+    final byKeys = keys != null && keys.busy;
+    final free = byKeys && keys.phase == PianoKeyPhase.running && !_clicks;
+    // Beats of the count-in that are still to come.
+    final left = byKeys
+        ? (keys.beat == null ? null : -keys.beat!)
+        : _micRuns && _mic!.beat.countInRemaining > 0
+        ? _mic!.beat.countInRemaining
+        : null;
+    final counting =
+        !free && (left != null && left > 0 || !byKeys && !_micPlays);
+    return [
+      if (_ran case final input?)
+        _p(
+          _t(PianoCopy.inUse, {'v0': _name(input, _sourceOf(input))}),
+          key: const Key('piano-in-use'),
+          style: _small,
+        ),
+      _p(
+        free
+            ? _t(PianoCopy.freePlaying)
+            : counting || left == null && byKeys
+            ? _t(PianoCopy.countIn, {'v0': left ?? '…'})
+            : _t(PianoCopy.playing),
+        key: const Key('piano-status'),
+        style: _heading,
+      ),
+      if (free) _button('piano-done', _t(PianoCopy.done), keys.finish),
+      _button(
+        'piano-stop',
+        localized(context, 'Stop', 'Durdur'),
+        _opening && !_micRuns && !byKeys ? null : _stop,
+        quiet: true,
+      ),
+    ];
+  }
+
+  bool get _clicks => _click && _task.tempo != null;
+  bool get _micPlays =>
+      _mic?.phase == PracticePhase.running &&
+      (_task.tempo == null || _mic!.beat.countInRemaining <= 0);
+
+  /// Why the last run gave nothing, or what it gave.
+  List<Widget> _outcome() {
+    final ran = _ran;
+    if (ran == null) return const [];
+    final UiCopy? failure;
+    if (ran.isKeyboard) {
+      failure = switch (_keys?.failure) {
+        null => null,
+        PianoKeyFailure.keyboardLost => PianoCopy.keyboardLost,
+        PianoKeyFailure.microphone => PianoCopy.noMicrophoneClick,
+        PianoKeyFailure.other => PianoCopy.interrupted,
+      };
+    } else {
+      failure = switch (_mic?.phase) {
+        PracticePhase.failed when _mic!.failure == 'permission' =>
+          PianoCopy.noMicrophone,
+        PracticePhase.failed || PracticePhase.paused => PianoCopy.interrupted,
+        _ => null,
+      };
+    }
+    if (failure != null) {
+      return [_p(_t(failure), key: const Key('piano-failure'), live: true)];
+    }
+    final rows = ran.isKeyboard ? _keyRows() : _micRows();
+    if (rows == null) return const [];
+    return [
+      Padding(
+        padding: const EdgeInsets.only(top: OstinatoSpace.md),
+        child: GlassCard(
+          key: const Key('piano-result'),
+          padding: const EdgeInsets.all(OstinatoSpace.mdPlus),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Semantics(
+                header: true,
+                liveRegion: true,
+                child: Text(_t(PianoCopy.resultTitle), style: _heading),
+              ),
+              ...rows,
+              _soundOrigin(),
+              _p(_t(PianoCopy.notSaved), style: _small),
+            ],
+          ),
+        ),
+      ),
+    ];
+  }
+
+  Widget _judgedBy(String name) => _p(
+    _t(PianoCopy.judgedBy, {'v0': name}),
+    key: const Key('piano-judged-by'),
+    style: _body.copyWith(fontWeight: FontWeight.w600),
+  );
+
+  List<Widget>? _keyRows() {
+    final r = _keys?.result;
+    if (r == null) return null;
+    Widget? share(UiCopy copy, ({int right, int judged})? v) =>
+        v == null ? null : _p(_t(copy, {'v0': v.right, 'v1': v.judged}));
+    return [
+      _judgedBy(
+        _name(
+          r.source.bluetooth ? PianoInput.bluetooth : PianoInput.cable,
+          r.source,
+        ),
+      ),
+      _p(_t(PianoCopy.rightKeys, {'v0': r.hits, 'v1': r.notes})),
+      if (r.extra > 0) _p(_t(PianoCopy.extraKeys, {'v0': r.extra})),
+      ?share(PianoCopy.together, r.together),
+      ?share(PianoCopy.lengths, r.lengths),
+      ?share(PianoCopy.onTime, r.onTime),
+      if (!r.withClick)
+        _p(_t(PianoCopy.noClick), style: _small)
+      else if (!r.timingKnown)
+        _p(
+          _t(MidiKeyboardCopy.timingNotJudged),
+          key: const Key('piano-timing-not-judged'),
+          style: _small,
+        ),
+      _p(_t(PianoCopy.notJudgedKeyboard), style: _small),
+    ];
+  }
+
+  List<Widget>? _micRows() {
+    final s = _mic?.phase == PracticePhase.finished ? _mic!.summary : null;
+    if (s == null) return null;
+    final judged = s.correct + s.different;
+    return [
+      _judgedBy(_name(PianoInput.microphone)),
+      if (judged > 0)
+        _p(_t(PianoCopy.rightKeys, {'v0': s.correct, 'v1': judged})),
+      if (s.different > 0) _p(_t(PianoCopy.otherNotes, {'v0': s.different})),
+      if (s.unheard > 0) _p(_t(PianoCopy.notHeard, {'v0': s.unheard})),
+      _p(_t(PianoCopy.notJudgedMicrophone), style: _small),
+    ];
+  }
+
+  // The line -----------------------------------------------------------------
+
+  /// ✓ right · ◆ another note · ◯ not played or not heard. Null: nothing to
+  /// say about it (yet).
+  (String, UiCopy)? _markOf(int note) {
+    final ran = _ran;
+    if (ran == null) return null;
+    if (ran.isKeyboard) {
+      return switch (_keys?.live?.notes[note].status) {
+        KeyNoteStatus.hit => ('✓', PianoCopy.noteRight),
+        KeyNoteStatus.missing => ('◯', PianoCopy.noteMissed),
+        KeyNoteStatus.pending || null => null,
+      };
+    }
+    // Only a finished or running line; a stopped one says nothing.
+    if (!_micRuns && _mic?.phase != PracticePhase.finished) return null;
+    return switch (_mic?.marks[note]?.mark) {
+      PracticeMark.correct => ('✓', PianoCopy.noteRight),
+      PracticeMark.differentNote => ('◆', PianoCopy.noteOther),
+      PracticeMark.couldNotHear => ('◯', PianoCopy.noteUnheard),
+      PracticeMark.pending || null => null,
+    };
+  }
+
+  Widget _note(KeyRunReport line, int i) {
+    final name = midiNoteName(line.notes[i].midi, flats: _task.flats);
+    final mark = _markOf(i);
+    return Text(
+      mark == null ? name : '$name ${mark.$1}',
+      key: Key('piano-note-$i'),
+      semanticsLabel: mark == null ? null : _t(mark.$2, {'v0': name}),
+      style: monoText(
+        size: OstinatoType.body,
+        color: OstinatoPalette.of(context).textMono,
+      ),
+    );
+  }
+
+  List<Widget> _lineView(KeyRunReport line) {
+    final hands = {for (final n in line.notes) n.leftHand};
+    return [
+      for (var bar = 0; bar < barCountOf(line); bar++) ...[
+        _title(_t(PianoCopy.bar, {'v0': bar + 1})),
+        for (final left in [false, true])
+          if (hands.contains(left)) ...[
+            _p(
+              _t(left ? PianoCopy.leftHand : PianoCopy.rightHand),
+              style: _small,
+            ),
+            Wrap(
+              spacing: OstinatoSpace.md,
+              children: [
+                for (final (i, n) in line.notes.indexed)
+                  if (n.leftHand == left && barOf(line, n) == bar)
+                    _note(line, i),
+              ],
+            ),
+          ],
+      ],
+    ];
+  }
+}

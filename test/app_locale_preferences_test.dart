@@ -486,7 +486,8 @@ void main() {
     // its lesson texts, new less unused: 12012 + 2 = 12014;
     // after its reviews: 28 - 26 lesson texts and two screen texts = 12018.
     // The top tempo named in seven lessons splits one shared text: + 1 = 12019.
-    expect(appMessageIds, hasLength(12019));
+    // O2-164 adds 46 (PianoCopy: the piano line page): 12019 + 46 = 12065.
+    expect(appMessageIds, hasLength(12065));
     final ids = appMessageIds.values.toSet();
     for (final locale in ostinatoSupportedLocales) {
       final tag = canonicalLanguageTag(locale);

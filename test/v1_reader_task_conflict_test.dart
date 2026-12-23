@@ -9,6 +9,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ostinato/app/app_locale.dart';
 import 'package:ostinato/app/curriculum/v1_lesson.dart';
+import 'package:ostinato/app/piano/piano_copy.dart';
+import 'package:ostinato/app/piano/piano_task.dart';
 import 'package:ostinato/app/practice/loop/practice_progress_store.dart';
 import 'package:ostinato/app/practice/loop/v1_course_catalog.dart';
 import 'package:ostinato/app/practice/loop/v1_course_copy.dart';
@@ -196,6 +198,9 @@ void main() {
         _banner(tester),
         sung.contains(lesson.id)
             ? VoiceCopy.banner.$1
+            // O2-164: its written line has a page of its own.
+            : PianoTask.of(lesson.lesson) != null
+            ? PianoCopy.banner.$1
             : V1CourseCopy.bannerDrill.$1,
         reason: reason,
       );
