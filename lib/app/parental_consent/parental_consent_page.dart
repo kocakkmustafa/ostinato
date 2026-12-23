@@ -19,12 +19,16 @@ class ParentalConsentPage extends StatefulWidget {
     super.key,
     required this.controller,
     this.clock = ageToday,
+    this.answeredOn,
     this.countryCode,
     this.storefrontCountry = motionStorefrontCountry,
   });
 
   final ParentalConsentController controller;
   final DateTime Function() clock;
+
+  /// The day "under 13" was the answer on this device; null when unknown.
+  final DateTime? answeredOn;
 
   /// Test hook; null reads the store account's region, then the device's: the
   /// same order as Core's account page. Unknown stays unknown and gets Core's
@@ -88,8 +92,13 @@ class _ParentalConsentPageState extends State<ParentalConsentPage> {
         ? MotionAccountLocalizations.of(
             context,
           ).text(MotionAccountString.ageRequired)
-        // A parent's approval is for a child, never for an adult account.
-        : fitsParentRequest(year, month, widget.clock())
+        // A parent's approval is for the child it was asked for.
+        : fitsParentRequest(
+            year,
+            month,
+            widget.clock(),
+            answeredOn: widget.answeredOn,
+          )
         ? null
         : uiText(context, ParentalConsentCopy.checkBirthDate);
     setState(() => _dateNotice = notice);

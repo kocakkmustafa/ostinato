@@ -303,6 +303,63 @@ void main() {
       await dispose05f(t, rig);
     });
 
+    for (final passes in [true, false]) {
+      testWidgets('O2-057: the age question comes after the result, '
+          '${passes ? 'passed' : 'not passed'}', (t) async {
+        final rig = Rig05f();
+        final missing = Completer<bool>();
+        final slow = Completer<bool>();
+        var member = Future<bool>.value(false);
+        // As below: the way from the run to its result is slow.
+        final last = catalog.lessons.lastWhere(
+          (l) => measured(l) && free(l.id),
+        );
+        final records = _Records(before(firstPaid.id))..records.remove(last.id);
+        final userId = ValueNotifier<String?>('u1');
+        addTearDown(userId.dispose);
+        await show(
+          t,
+          AccountScope(
+            currentUserId: 'u1',
+            connection: AccountConnection(
+              userId: userId,
+              pageBuilder: (_) => const SizedBox(),
+              ageQuestion: AgeQuestion(
+                missing: () => missing.future,
+                pageBuilder: (_) => const Scaffold(body: Text('AGE_QUESTION')),
+              ),
+            ),
+            child: stage(rig, records, paid: () => member, playsWell: passes),
+          ),
+        );
+        final question = find.text('AGE_QUESTION');
+        if (passes) {
+          member = slow.future;
+          await playThrough(
+            t,
+            rig,
+            untilPassed: () => records.records[last.id],
+          );
+          expect(find.byType(PracticeResultScreen), findsNothing);
+          missing.complete(true);
+          await frames(t, 3);
+          expect(question, findsNothing, reason: 'the result is on its way');
+          await t.pump(stageNextLessonTimeout);
+          await frames(t);
+          expect(find.byType(PracticeResultScreen), findsOneWidget);
+        } else {
+          await playThrough(t, rig);
+          missing.complete(true);
+          await frames(t);
+        }
+        expect(question, findsNothing, reason: 'the result is open');
+        await closeResult(t);
+        expect(question, findsOneWidget);
+        if (!slow.isCompleted) slow.complete(false);
+        await dispose05f(t, rig);
+      });
+    }
+
     testWidgets('while the result is on its way, Play and the handles wait', (
       t,
     ) async {
