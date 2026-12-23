@@ -11,8 +11,8 @@
       "tr": "Do, re ve mi majör gamın ilk üç basamağıdır. Her biri bir öncekinden bir tam ses yukarıdadır."
     },
     {
-      "en": "Here do is simply your starting note. The app picks it in your comfortable range, so it need not be the note C.",
-      "tr": "Burada 'do' senin başlangıç notandır. Uygulama onu rahat menzilinden seçer; piyanodaki Do notası olmak zorunda değildir."
+      "en": "Here do is simply your starting note. Choose it in your comfortable range; it need not be the note C.",
+      "tr": "Burada 'do' senin başlangıç notandır. Onu rahat menzilinden seç; piyanodaki Do notası olmak zorunda değildir."
     },
     {
       "en": "Sing 1-2-3-2-1: do, re, mi, re, do. Come back down to the same do you started on.",
@@ -34,8 +34,8 @@
     "measurement": ["M"],
     "engineSteps": ["A5"],
     "task": {
-      "en": "Listen to do, then sing do-re-mi-re-do three times in your own octave. If you'd rather not sing, do the 'Up, down or same' drill instead.",
-      "tr": "Do'yu dinle, sonra kendi oktavında üç kez do-re-mi-re-do söyle. Söylemek istemiyorsan bunun yerine 'Yukarı, aşağı, aynı' alıştırmasını yap."
+      "en": "Choose a comfortable do, then sing do-re-mi-re-do three times in your own octave. If you'd rather not sing, do the 'Up, down or same' drill instead.",
+      "tr": "Rahat bir do seç, sonra kendi oktavında üç kez do-re-mi-re-do söyle. Söylemek istemiyorsan bunun yerine 'Yukarı, aşağı, aynı' alıştırmasını yap."
     },
     "sequence": "1-2-3-2-1 | 1-2-3-2-1 | 1-2-3-2-1",
     "alternative": {
@@ -50,8 +50,8 @@
   "selfCheck": [
     { "en": "I came back to the same do I started on.", "tr": "Başladığım do'ya geri döndüm." },
     {
-      "en": "Re and mi sounded like the reference, not squeezed together.",
-      "tr": "Re ve mi referans gibi geldi, birbirine sıkışmadı."
+      "en": "Re and mi sounded like two clear steps, not squeezed together.",
+      "tr": "Re ve mi iki net adım gibi duyuldu, birbirine sıkışmadı."
     },
     { "en": "I sang without straining.", "tr": "Zorlamadan söyledim." }
   ],

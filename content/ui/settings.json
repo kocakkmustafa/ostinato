@@ -8,13 +8,13 @@
     },
     {
       "id": "expertReviewPending",
-      "en": "Lesson content is awaiting expert review.",
-      "tr": "Ders içeriği uzman incelemesi bekliyor."
+      "en": "No outside expert has reviewed the lessons.",
+      "tr": "Dersleri dışarıdan bir uzman gözden geçirmedi."
     },
     {
       "id": "aboutPosture",
-      "en": "{v0} Lesson content is awaiting expert review. Every posture reference is built from teaching footage filmed waist-up, which is why nothing below your hips is read.",
-      "tr": "{v0} Ders içeriği uzman incelemesi bekliyor. Tüm duruş referansları belden yukarı çekilmiş eğitim görüntülerine dayanır; bu yüzden kalçanızın altı okunmaz."
+      "en": "{v0} No outside expert has reviewed the lessons. Every posture reference is built from teaching footage filmed waist-up, which is why nothing below your hips is read.",
+      "tr": "{v0} Dersleri dışarıdan bir uzman gözden geçirmedi. Tüm duruş referansları belden yukarı çekilmiş eğitim görüntülerine dayanır; bu yüzden kalçanın altı okunmaz."
     },
     {
       "id": "progressResetTitle",
@@ -23,8 +23,8 @@
     },
     {
       "id": "progressResetBody",
-      "en": "Removes your lesson progress, self-checks and passed test parts from this device. This cannot be undone. Your account is not affected.",
-      "tr": "Ders ilerlemeni, öz denetimlerini ve geçtiğin test bölümlerini bu cihazdan siler. Bu işlem geri alınamaz. Hesabın etkilenmez."
+      "en": "Removes your lesson progress, self-checks, passed test parts and ear-training weak points from this device. Your streak and weekly goal stay. This cannot be undone. Your account is not affected.",
+      "tr": "Ders ilerlemeni, öz-kontrollerini, geçtiğin test bölümlerini ve kulak eğitimindeki zayıf noktalarını bu cihazdan siler. Serin ve haftalık hedefin kalır. Bu işlem geri alınamaz. Hesabın etkilenmez."
     },
     {
       "id": "progressResetConfirm",
@@ -74,7 +74,7 @@
     {
       "id": "progressCopyBody",
       "en": "Copies your lesson results, self-checks and test parts as readable text (JSON). Paste it where you want to keep it. The copy has no email address, purchase or sound recording. This version cannot load the copy back into the app.",
-      "tr": "Ders sonuçlarını, öz denetimlerini ve test bölümlerini okunabilir metin (JSON) olarak kopyalar. Saklamak istediğin yere yapıştır. Kopyada e-posta adresi, satın alma bilgisi veya ses kaydı yoktur. Bu sürüm kopyayı uygulamaya geri yükleyemez."
+      "tr": "Ders sonuçlarını, öz-kontrollerini ve test bölümlerini okunabilir metin (JSON) olarak kopyalar. Saklamak istediğin yere yapıştır. Kopyada e-posta adresi, satın alma bilgisi veya ses kaydı yoktur. Bu sürüm kopyayı uygulamaya geri yükleyemez."
     },
     {
       "id": "progressCopyButton",

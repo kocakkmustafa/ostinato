@@ -18,8 +18,8 @@
     },
     {
       "id": "Pelajaran ini punya petunjuk kamera untuk tubuh bagian atasmu. Kamera hanya memberi petunjuk: centang daftar periksa sendiri; penyelesaianmu disimpan sebagai laporan sendiri.",
-      "en": "This lesson has a camera hint for your upper body. The camera only gives hints: tick the checklist yourself; your completion is saved as self-reported.",
-      "tr": "Bu derste gövden için kamera ipucu var. Kamera yalnız ipucu verir: kontrol listesini kendin işaretle; tamamlaman kendi beyanı olarak kaydedilir."
+      "en": "This lesson has a camera hint for your upper body. The camera only gives hints: tick the checklist yourself; the lesson is saved as practised by yourself.",
+      "tr": "Bu derste gövden için kamera ipucu var. Kamera yalnız ipucu verir: kontrol listesini kendin işaretle; ders kendi çalışman olarak kaydedilir."
     },
     {
       "id": "Daftar periksa · petunjuk kamera",
@@ -89,7 +89,7 @@
     {
       "id": "drillFirst",
       "en": "Pass the questions first; then the lesson can be marked done.",
-      "tr": "Önce soruları geç; sonra ders tamamlandı olarak işaretlenebilir."
+      "tr": "Önce soruları geç; sonra ders yapıldı olarak işaretlenebilir."
     },
     {
       "id": "mirrorSection",
@@ -108,8 +108,8 @@
     },
     {
       "id": "mirrorBanner",
-      "en": "This lesson has a camera mirror for your hands. The mirror gives no hints: tick the checklist yourself; your completion is saved as self-reported.",
-      "tr": "Bu derste ellerin için kamera aynası var. Ayna ipucu vermez: kontrol listesini kendin işaretle; tamamlaman kendi beyanı olarak kaydedilir."
+      "en": "This lesson has a camera mirror for your hands. The mirror gives no hints: tick the checklist yourself; the lesson is saved as practised by yourself.",
+      "tr": "Bu derste ellerin için kamera aynası var. Ayna ipucu vermez: kontrol listesini kendin işaretle; ders kendi çalışman olarak kaydedilir."
     },
     {
       "id": "mirrorChip",

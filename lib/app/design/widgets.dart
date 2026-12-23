@@ -105,6 +105,24 @@ class SkeletonFigurePainter extends CustomPainter {
     return Offset(100 + radius * math.sin(r), 200 - radius * math.cos(r));
   }
 
+  // Kesikli çizgi — duruş işareti ve kol segmentleri için (aşağıya bkz.).
+  // Düz `drawLine`dan BİLEREK farklı bir çizgi STİLİ, yalnız daha soluk bir
+  // ton değil: "izleniyor" ile "izlenmiyor" arasındaki fark opaklıkla
+  // karışabilir, çizgi TÜRÜyle karışmaz.
+  static void _dashedLine(Canvas canvas, Offset a, Offset b, Paint p) {
+    const double dash = 3.4;
+    const double gap = 3;
+    final double total = (b - a).distance;
+    if (total == 0) return;
+    final Offset dir = (b - a) / total;
+    double covered = 0;
+    while (covered < total) {
+      final double segEnd = math.min(covered + dash, total);
+      canvas.drawLine(a + dir * covered, a + dir * segEnd, p);
+      covered = segEnd + gap;
+    }
+  }
+
   @override
   void paint(Canvas canvas, Size size) {
     canvas.save();
@@ -131,7 +149,9 @@ class SkeletonFigurePainter extends CustomPainter {
 
     if (markerDeg != null) {
       final Offset m = _angle(markerDeg!, 148);
-      canvas.drawLine(
+      // Dashed, as the lesson text says ("dashed line").
+      _dashedLine(
+        canvas,
         const Offset(100, 200),
         m,
         Paint()
@@ -156,27 +176,8 @@ class SkeletonFigurePainter extends CustomPainter {
     void line(Offset a, Offset b, Paint p) => canvas.drawLine(a, b, p);
     void dot(Offset c, double r, Paint p) => canvas.drawCircle(c, r, p);
 
-    // Kesikli çizgi — yalnız kol segmentleri için (aşağıya bkz.). Düz
-    // `drawLine`dan BİLEREK farklı bir çizgi STİLİ, yalnız daha soluk bir
-    // ton değil: "izleniyor" ile "izlenmiyor" arasındaki fark opaklıkla
-    // karışabilir, çizgi TÜRÜyle karışmaz.
-    void dashedLine(
-      Offset a,
-      Offset b,
-      Paint p, {
-      double dash = 3.4,
-      double gap = 3,
-    }) {
-      final double total = (b - a).distance;
-      if (total == 0) return;
-      final Offset dir = (b - a) / total;
-      double covered = 0;
-      while (covered < total) {
-        final double segEnd = math.min(covered + dash, total);
-        canvas.drawLine(a + dir * covered, a + dir * segEnd, p);
-        covered = segEnd + gap;
-      }
-    }
+    void dashedLine(Offset a, Offset b, Paint p) =>
+        _dashedLine(canvas, a, b, p);
 
     const Offset neck = Offset(100, 78);
     const Offset ls = Offset(72, 92), rs = Offset(128, 92);
@@ -339,13 +340,6 @@ class GlassIconButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final label = semanticLabel ?? icon;
-    final glyph = Directionality.of(context) == TextDirection.rtl
-        ? switch (icon) {
-            '‹' => '›',
-            '›' => '‹',
-            _ => icon,
-          }
-        : icon;
     return FocusRing(
       borderRadius: OstinatoRadius.all(OstinatoRadius.lg),
       child: SizedBox(
@@ -394,7 +388,7 @@ class GlassIconButton extends StatelessWidget {
                   ),
                   child: Center(
                     child: Text(
-                      glyph,
+                      icon,
                       style: hankenText(
                         size: OstinatoType.leadPlus,
                         color: onTap == null

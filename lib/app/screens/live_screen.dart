@@ -604,7 +604,7 @@ class _BlindNotice extends StatelessWidget {
           localized(
             context,
             'I can’t see you right now.',
-            'Şu anda seni göremiyoruz.',
+            'Şu anda seni göremiyorum.',
           ),
           style: hankenText(
             size: OstinatoType.titlePlus,

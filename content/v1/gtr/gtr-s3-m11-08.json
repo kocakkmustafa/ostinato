@@ -1,14 +1,14 @@
 {
   "id": "gtr-s3-m11-08",
-  "title": { "en": "Call and response over a backing", "tr": "Eşlik üstünde soru-cevap" },
+  "title": { "en": "Call and response", "tr": "Soru-cevap" },
   "goal": {
-    "en": "Answers two-bar calls over a backing at ♩=80 with two-bar phrases from the A minor pentatonic shape.",
-    "tr": "Eşlik üstünde ♩=80'de iki ölçülük sorulara La minör pentatonik şeklinden iki ölçülük cümlelerle cevap verir."
+    "en": "Answers two-bar calls at ♩=80 with two-bar phrases from the A minor pentatonic shape.",
+    "tr": "♩=80'de iki ölçülük sorulara La minör pentatonik şeklinden iki ölçülük cümlelerle cevap verir."
   },
   "explanation": [
     {
-      "en": "The app plays a two-bar call. You answer in the next two bars.",
-      "tr": "Uygulama iki ölçülük bir soru çalar. Sen sonraki iki ölçüde cevap verirsin."
+      "en": "Play a two-bar call of your own. Answer it in the next two bars.",
+      "tr": "Kendin iki ölçülük bir soru çal. Sonraki iki ölçüde cevap ver."
     },
     {
       "en": "Your pool is the whole shape: the 12 notes from A2 to C5. Use only these.",
@@ -38,8 +38,8 @@
     "measurement": ["M"],
     "engineSteps": ["A2", "A3"],
     "task": {
-      "en": "The app plays a two-bar call over the backing. Answer in the next two bars with notes from the shape. Do this for 6 calls. Headphones help the microphone hear only your guitar.",
-      "tr": "Uygulama eşlik üstünde iki ölçülük bir soru çalar. Sonraki iki ölçüde şeklin notalarıyla cevap ver. Bunu 6 soru için yap. Kulaklık, mikrofonun yalnız gitarını duymasına yardım eder."
+      "en": "Play a two-bar call at a steady ♩=80, then answer in the next two bars with notes from the shape. Do this for 6 calls.",
+      "tr": "Sabit ♩=80'de iki ölçülük bir soru çal, ardından gelen iki ölçüde şeklin notalarıyla cevap ver. Bunu 6 soru için yap."
     },
     "tempo": { "open": 80, "target": 80 },
     "pass": {

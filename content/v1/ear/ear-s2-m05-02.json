@@ -23,8 +23,8 @@
       "tr": "İlk beş derece do, re, mi, fa, sol'dür. Mi ile fa arası yarım sestir; bu adımı küçük tut."
     },
     {
-      "en": "The app picks the starting do from your comfortable range.",
-      "tr": "Uygulama başlangıçtaki do'yu rahat menzilinden seçer."
+      "en": "Choose a starting do in your comfortable range.",
+      "tr": "Başlangıçtaki do'yu rahat menzilinden seç."
     }
   ],
   "referenceAudio": {
@@ -38,8 +38,8 @@
     "measurement": ["M"],
     "engineSteps": ["A5"],
     "task": {
-      "en": "Hear do, then sing from do up to sol and back down, one syllable per beat at ♩=60. Sing in your own octave. If you'd rather not sing, choose the on-screen version: you hear the line and mark the degree of each note.",
-      "tr": "Do'yu dinle, sonra do'dan sol'e çıkıp geri in; ♩=60'ta her vuruşa bir hece. Kendi oktavında söyle. Söylemek istemezsen ekrandaki sürümü seç: diziyi dinler, her notanın hangi derece olduğunu işaretlersin."
+      "en": "Choose a comfortable do, then sing from do up to sol and back down, one syllable per beat at ♩=60. Sing in your own octave. If you'd rather not sing, choose the on-screen version: you hear the line and mark the degree of each note.",
+      "tr": "Rahat bir do seç, sonra do'dan sol'e çıkıp geri in; ♩=60'ta her vuruşa bir hece. Kendi oktavında söyle. Söylemek istemezsen ekrandaki sürümü seç: diziyi dinler, her notanın hangi derece olduğunu işaretlersin."
     },
     "sequence": "1-2-3-4-5-4-3-2-1",
     "tempo": { "open": 60, "target": 60 },
@@ -58,7 +58,7 @@
       "en": "Mi to fa felt smaller than the other steps.",
       "tr": "Mi'den fa'ya adım, diğerlerinden küçük geldi."
     },
-    { "en": "My sol matched the reference sol.", "tr": "Sol'üm referanstaki sol'le aynıydı." }
+    { "en": "My sol sounded clear and steady.", "tr": "Sol'üm net ve sabit duyuldu." }
   ],
   "commonErrors": [
     {

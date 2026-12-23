@@ -571,7 +571,7 @@ void main() {
         expect(find.byKey(const Key('result-not-measured')), findsOneWidget);
         expect(find.text(ResultLayerCopy.notMeasured.$2), findsOneWidget);
         // The old "practice round" title is not shown next to it.
-        expect(find.textContaining('Pratik turu'), findsNothing);
+        expect(find.textContaining('Çalışma turu'), findsNothing);
         _noVerdictWords(t);
       });
     });
@@ -588,7 +588,7 @@ void main() {
         stage: false,
       );
       expect(find.byKey(const Key('result-not-measured')), findsNothing);
-      expect(find.textContaining('Pratik turu'), findsOneWidget);
+      expect(find.textContaining('Çalışma turu'), findsOneWidget);
     });
   });
 

@@ -7,8 +7,8 @@
   },
   "explanation": [
     {
-      "en": "Each chord gets one bar: four downstrokes, one on each click.",
-      "tr": "Her akora bir ölçü düşer: her klikte bir tane, dört aşağı vuruş."
+      "en": "Each chord gets one bar: four downstrokes, one on each beat.",
+      "tr": "Her akora bir ölçü düşer: her vuruşta bir tane, dört aşağı vuruş."
     },
     {
       "en": "Beat 4 is your preparation time. Strum it lightly, or let it pass, and start moving the fingers.",
@@ -34,8 +34,8 @@
     "measurement": ["M"],
     "engineSteps": ["A3", "A4"],
     "task": {
-      "en": "Strum four downstrokes per chord with the click: Em, Am, D, G. Start at ♩=50 and move up in steps of 5 to ♩=60.",
-      "tr": "Klikle her akorda dört aşağı vuruş yap: Em, Am, D, G. ♩=50'den başla, 5'er adımla ♩=60'a çık."
+      "en": "Strum four downstrokes per chord with a metronome or counting aloud: Em, Am, D, G. Start at ♩=50 and move up in steps of 5 to ♩=60.",
+      "tr": "Metronomla ya da sesli sayarak her akorda dört aşağı vuruş yap: Em, Am, D, G. ♩=50'den başla, 5'er adımla ♩=60'a çık."
     },
     "sequence": "4/4: Em | Am | D | G",
     "tempo": { "open": 50, "target": 60 },
@@ -47,7 +47,7 @@
   "selfCheck": [
     { "en": "The new chord sounded on beat 1.", "tr": "Yeni akor 1. vuruşta çaldı." },
     { "en": "I did not speed up or slow down.", "tr": "Hızlanmadım ya da yavaşlamadım." },
-    { "en": "My strumming matched the reference at the slow tempo.", "tr": "Vuruşum yavaş tempoda referansla aynıydı." }
+    { "en": "My strumming stayed even at the slow tempo.", "tr": "Vuruşum yavaş tempoda eşit kaldı." }
   ],
   "commonErrors": [
     {

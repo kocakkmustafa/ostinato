@@ -23,8 +23,8 @@
       "tr": "Yalnız iki teli çal. Sağ avucunu 4–6. tellere koy ve sol eldeki parmaklar 1. tele değerek onu sessiz tutsun."
     },
     {
-      "en": "In the task, '+' joins two notes played together. The app checks that both strings sound.",
-      "tr": "Görevde '+' birlikte çalınan iki notayı birleştirir. Uygulama iki telin de çaldığını kontrol eder."
+      "en": "In the task, '+' joins two notes played together. Listen that both strings sound.",
+      "tr": "Görevde '+' birlikte çalınan iki notayı birleştirir. İki telin de çaldığını kendin dinle."
     }
   ],
   "referenceAudio": {
@@ -38,8 +38,8 @@
     "measurement": ["M"],
     "engineSteps": ["A4"],
     "task": {
-      "en": "Play the eight double stops in half notes with the click at ♩=60. Frets (string 3 / string 2): 5/5, 7/6, 9/8, 7/6, 9/10, 7/8, 5/6, 5/5.",
-      "tr": "Sekiz çift sesi klikle ♩=60'ta ikiliklerle çal. Perdeler (3. tel / 2. tel): 5/5, 7/6, 9/8, 7/6, 9/10, 7/8, 5/6, 5/5."
+      "en": "Play the eight double stops in half notes with a metronome or counting aloud at ♩=60. Frets (string 3 / string 2): 5/5, 7/6, 9/8, 7/6, 9/10, 7/8, 5/6, 5/5.",
+      "tr": "Sekiz çift sesi metronomla ya da sesli sayarak ♩=60'ta ikiliklerle çal. Perdeler (3. tel / 2. tel): 5/5, 7/6, 9/8, 7/6, 9/10, 7/8, 5/6, 5/5."
     },
     "sequence": "C4+E4 D4+F4 | E4+G4 D4+F4 | E4+A4 D4+G4 | C4+F4 C4+E4",
     "tempo": { "open": 60, "target": 60 },

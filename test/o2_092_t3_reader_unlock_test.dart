@@ -138,9 +138,12 @@ void main() {
       for (final id in _needPass) {
         final l = ear.lesson(id)!;
         if (l.hasTestFlow) {
+          // O2-096: measured only when a required part is clapped.
           expect(
             after(earFresh, id, V1CheckEvidence.testPass),
-            V1ReaderUnlock.openedMeasured,
+            l.requiredParts.measured > 0
+                ? V1ReaderUnlock.openedMeasured
+                : V1ReaderUnlock.openedNotMeasured,
             reason: id,
           );
         } else {
@@ -231,8 +234,53 @@ void main() {
         l,
         existing: _check(l.id, V1CheckEvidence.testPass),
       );
-      expect(_status(tester), V1CourseCopy.readerOpenedMeasured.$1);
-      expect(find.textContaining('self-reported'), findsNothing);
+      // O2-096: the parts by how each was judged, then what opened.
+      expect(
+        _status(tester),
+        'Test passed: ${l.requiredParts.measured} measured, '
+        '${l.requiredParts.answered} answered. '
+        '${V1CourseCopy.readerModuleOpen.$1}\n'
+        'Level 1 is free · later levels need a membership',
+        reason: 'the end of the free level says what comes next',
+      );
+    });
+
+    testWidgets('a test of questions only: open, labelled not measured', (
+      tester,
+    ) async {
+      _tall(tester);
+      final l = ear.lesson('ear-s2-m08-06')!;
+      expect(l.requiredParts.measured, 0);
+      final others = V1CourseState(ear, const {}, {
+        for (final id in gates(ear))
+          if (id != l.id) id: _check(id, V1CheckEvidence.testPass),
+      });
+      await _pump(
+        tester,
+        others,
+        l,
+        existing: _check(l.id, V1CheckEvidence.testPass),
+      );
+      expect(
+        _status(tester),
+        endsWith(V1CourseCopy.readerModuleOpenAnswered.$1),
+      );
+    });
+
+    testWidgets('a passed drill that opens nothing is saved already', (
+      tester,
+    ) async {
+      _tall(tester);
+      final l = ear.lessons.firstWhere(
+        (l) => l.drillReady && !gates(ear).contains(l.id),
+      );
+      await _pump(
+        tester,
+        earFresh,
+        l,
+        existing: _check(l.id, V1CheckEvidence.drillPass),
+      );
+      expect(_status(tester), contains('The lesson is saved as done'));
     });
 
     testWidgets('opened as "not measured": a passed drill', (tester) async {
@@ -244,7 +292,8 @@ void main() {
         l,
         existing: _check(l.id, V1CheckEvidence.drillPass),
       );
-      expect(_status(tester), V1CourseCopy.readerOpenedDrill.$1);
+      expect(_status(tester), startsWith(V1CourseCopy.readerOpenedDrill.$1));
+      expect(_status(tester), isNot(contains('membership')));
     });
 
     testWidgets('opened as "not measured": a self-report on a gate this build'

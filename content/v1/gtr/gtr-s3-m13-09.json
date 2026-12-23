@@ -7,8 +7,8 @@
   },
   "explanation": [
     {
-      "en": "Over the A blues, use A, C, D, E and G. The app plays a two-bar call; you answer in the next two bars.",
-      "tr": "La blues üstünde La, Do, Re, Mi ve Sol kullan. Uygulama iki ölçülük bir soru çalar; sen sonraki iki ölçüde cevap verirsin."
+      "en": "Over the A blues, use A, C, D, E and G. Play a two-bar call of your own, then answer in the next two bars.",
+      "tr": "La blues üstünde La, Do, Re, Mi ve Sol kullan. Kendin iki ölçülük bir soru çal, ardından gelen iki ölçüde cevap ver."
     },
     {
       "en": "Each four-bar line holds one call and one answer: bars 1–2 call, bars 3–4 answer. One chorus has three pairs.",
@@ -38,8 +38,8 @@
     "measurement": ["M"],
     "engineSteps": ["A2", "A3"],
     "task": {
-      "en": "The app plays a two-bar call, and you answer in the next two bars with notes from the pool. One chorus has three calls and three answers; play two choruses. Headphones help the microphone hear only your guitar.",
-      "tr": "Uygulama iki ölçülük bir soru çalar, sen sonraki iki ölçüde havuzdaki notalarla cevap verirsin. Bir turda üç soru ve üç cevap var; iki tur çal. Kulaklık, mikrofonun yalnız gitarını duymasına yardım eder."
+      "en": "Play a two-bar call, then answer in the next two bars with notes from the pool. One chorus has three calls and three answers; play two choruses at a steady ♩=80.",
+      "tr": "İki ölçülük bir soru çal, ardından gelen iki ölçüde havuzdaki notalarla cevap ver. Bir turda üç soru ve üç cevap var; sabit ♩=80'de iki tur çal."
     },
     "tempo": { "open": 80, "target": 80 },
     "pass": {

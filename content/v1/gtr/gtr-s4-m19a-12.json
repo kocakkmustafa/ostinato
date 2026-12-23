@@ -38,8 +38,8 @@
     "measurement": ["M"],
     "engineSteps": ["A2", "A3"],
     "task": {
-      "en": "Play the 16 bars with the click on the dotted-quarter beat at ♩.=40. Pluck the bass with p on beats 1 and 4, the melody with i and m. A slash marks a bass note and a melody note plucked together.",
-      "tr": "16 ölçüyü noktalı dörtlük vuruşunda klikle ♩.=40'ta çal. Bası p ile 1. ve 4. vuruşta, melodiyi i ve m ile çek. Eğik çizgi birlikte çekilen bir bas ve bir melodi notasını gösterir."
+      "en": "Play the 16 bars with a metronome or counting aloud; the dotted-quarter beat is ♩.=40. Pluck the bass with p on beats 1 and 4, the melody with i and m. A slash marks a bass note and a melody note plucked together.",
+      "tr": "16 ölçüyü metronomla ya da sesli sayarak çal; noktalı dörtlük vuruşu ♩.=40. Bası p ile 1. ve 4. vuruşta, melodiyi i ve m ile çek. Eğik çizgi birlikte çekilen bir bas ve bir melodi notasını gösterir."
     },
     "sequence": "6/8: A3 | A2/C4 D4 C3/E4 F4 E4 | G2/D4 B3 E2/G3 A3 B3 | A2/C4 A3 E2/A3 G♯3 A3 | E2/B3 G♯3 E2/E3 A3 | A2/C4 D4 C3/E4 F4 E4 | G2/D4 B3 E2/G3 A3 B3 | A2/C4 B3 A3 E2/G♯3 F♯3 G♯3 | A2/A3 | C3/G4 E2/G4 F♯4 E4 | G2/D4 B3 E2/G3 A3 B3 | A2/C4 A3 E2/A3 G♯3 A3 | E2/B3 G♯3 E2/E3 | C3/G4 E2/G4 F♯4 E4 | G2/D4 B3 E2/G3 A3 B3 | A2/C4 B3 A3 E2/G♯3 F♯3 G♯3 | A2/A3",
     "tempo": { "open": 40, "target": 40 },
@@ -50,9 +50,9 @@
   "prerequisites": [],
   "selfCheck": [
     { "en": "The bass fell on beats 1 and 4 of every bar.", "tr": "Bas her ölçünün 1. ve 4. vuruşuna düştü." },
-    { "en": "The melody stood out above the bass, as in the reference.", "tr": "Melodi, referanstaki gibi basın üstünde öne çıktı." },
+    { "en": "The melody stood out above the bass.", "tr": "Melodi basın üstünde öne çıktı." },
     { "en": "I played G♯3 where the line asks for it and G3 elsewhere.", "tr": "Dizinin istediği yerde Sol♯3, diğer yerlerde Sol3 çaldım." },
-    { "en": "My line matched the reference at the slow tempo.", "tr": "Dizim yavaş tempoda referansla aynıydı." }
+    { "en": "My line stayed even and clear at the slow tempo.", "tr": "Çaldığım dizi yavaş tempoda eşit ve net kaldı." }
   ],
   "commonErrors": [
     {

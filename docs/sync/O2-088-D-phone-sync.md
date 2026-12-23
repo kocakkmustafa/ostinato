@@ -52,5 +52,13 @@ It joins an account only after a button and a confirmation, with the number that
 
 A record in a format this app does not know is left alone: nothing of that lesson is merged or sent, except a deletion.
 
+### Repeats without a limit
+**Decision, 2026-12-23 (O2-105).** The general rule for 2.0 is at most one automatic repeat of a request. Two things are tried again without a number limit, because the learner must not have to do anything for them: progress, and the proof of a payment that was already made. A payment itself is never tried again.
+- **Progress.** The timer waits longer each time, at the end one hour; coming back to the app also starts a pass. Nothing counts twice: every pass reads the account first and sends only what is missing there. Every write has its own operation id and names the state it was built on (`baseTag`). The service knows a request that arrives a second time by its id and answers "applied" without writing; a write built on an older state is a conflict and changes nothing.
+- **Proof of a payment.** It is sent again at launch, after a sign-in, on return to the app, when the age was stated, when the membership page loads and before another purchase; always with the same transaction.
+- **Payment.** A payment starts only from a plan that the person chose. If a sign-in or the age has to come first, that one choice goes on afterwards, once. A payment that failed to start is not started again.
+
+Tests: `test/o2_105_automatic_repeats_test.dart`; `test/o2_059_membership_panel_test.dart`, "the store fails"; every place where a connection can break: `test/o2_088_progress_sync_test.dart`, "a cut at any request gives the same result"; the service: core `ostinato_progress_test.ts`.
+
 ## Account change
 Before every request and after every answer the phone checks that the same verified sign-in is still there. If not, the pass ends; its answer is not used. `expectedUserId` is the second lock, on the server.
