@@ -39,7 +39,7 @@ Before it is entered:
 
 - **Limit.** Apple allows 4,000 **bytes** in the Notes field
   ([Platform version information](https://developer.apple.com/help/app-store-connect/reference/platform-version-information/)).
-  This text has 3,959; the line below must fit as well.
+  This text has 3,829; the line below must fit as well.
 - **Demo account: the founder's step.** The line `[DEMO ACCOUNT LINE - founder only]`
   holds the place. Only the founder decides whether an account is given, and
   enters it in App Store Connect. No name and no password in this repository.
@@ -70,10 +70,10 @@ ABOUT
 Ostinato teaches guitar and ear training, in 14 languages. Guitar: 269 lessons and 5 level tests. Ear training: 69 lessons and 2 level tests.
 
 FIRST START
-Tap "Start", then "Skip" on "How do you want to start?". The home screen shows a microphone lesson with "Play", a "Tools" shelf and three main buttons: "Another practice", "My path" and "Setup". "Tap the rhythm" on the start page is a short exercise by touch only.
+Tap "Start", then "Skip" on "How do you want to start?". The home screen shows a microphone lesson with "Play", a "Tools" shelf and three main buttons: "Another practice", "My path" and "Setup".
 
 WITHOUT AN ACCOUNT
-Free without signing in: the tuner, level 1 of the guitar course (49 lessons and a test) and level 1 of ear training (33 lessons and a test). Modules open one after another. Lesson titles of all levels are visible.
+Free without signing in: the tuner, level 1 of the guitar course (49 lessons and a test) and level 1 of ear training (33 lessons and a test). Modules open one after another.
 
 MEMBERSHIP PAGE (two ways, no sign-in needed)
 1. Home > "Setup" > "Membership".
@@ -92,15 +92,16 @@ CAMERA
 Camera practice is switched off in this version, also for members, and the app does not ask for camera access. The welcome page says so. Two setup lessons planned for the camera use a checklist instead. Older posture lessons can still be read, but "Begin the setup check" in them only says that the session will open in a future update. They are under "Another practice" > "Open the library" > "Sitting posture" under "EXPLORE LESSONS", and "Another practice" > "Guitar · Courses" > "Foundations".
 
 BLUETOOTH
-The package holds a permission text for a music keyboard. That feature is closed; the app does not use Bluetooth or ask for it.
+The permission text is for a music keyboard, a closed feature. The app does not use Bluetooth or ask for it.
 ```
 
 ### Prepared for O2-078, not part of the note
 
 The camera lessons are closed on this base. When O2-078 is merged, this text takes
 the place of the CAMERA section above, the CAMERA row leaves the table, the point "What the
-app itself says about the camera" is written again, and the bytes are counted again. The text is the one on the O2-078 branch; read it
-against the merged app first, screen by screen.
+app itself says about the camera" is written again, and the bytes are counted
+again. The text is the one on the O2-078 branch; read it against the merged app
+first, screen by screen.
 
 > Seven guitar lessons have an optional camera part. In the sitting lesson it can give a hint when the player leans away from the first position; in the others the front camera is only a mirror for the hands. There is no score. iOS asks for permission after a tap on the camera button in the lesson, never before. Images are processed on the device. Every lesson can be finished without the camera.
 > To see it: "Another practice" > "Guitar · Courses" > "Foundations" > a posture page > "Open the sitting lesson" > "Start with the camera".
