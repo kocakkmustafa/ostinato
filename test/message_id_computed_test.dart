@@ -2,7 +2,7 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ostinato/app/app_message_ids.dart';
-import 'package:ostinato/app/app_translation_catalog.dart';
+import 'package:ostinato/app/app_message_id.dart';
 
 /// The app computes the id of a text instead of carrying the table of all
 /// source pairs in its library.
@@ -24,6 +24,7 @@ void main() {
       expect(appMessageId('Ready', 'Hazır'), first);
       for (var i = 0; i < 5000; i++) {
         appMessageId('Bar $i', 'Ölçü $i');
+        expect(knownMessageIdCount, lessThanOrEqualTo(maxKnownMessageIds));
       }
       expect(appMessageId('Ready', 'Hazır'), first);
     },
