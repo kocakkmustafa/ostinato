@@ -10,6 +10,7 @@ import 'package:ostinato/app/curriculum/v1_lesson.dart';
 import 'package:ostinato/app/practice/loop/practice_loop_screen.dart';
 import 'package:ostinato/app/practice/loop/practice_marks.dart';
 import 'package:ostinato/app/practice/loop/practice_outcome.dart';
+import 'package:ostinato/app/practice/loop/practice_progress_store.dart';
 import 'package:ostinato/app/practice/loop/practice_result_screen.dart';
 import 'package:ostinato/app/practice/loop/practice_session_controller.dart';
 import 'package:ostinato/app/practice/loop/v1_course_catalog.dart';
@@ -17,6 +18,8 @@ import 'package:ostinato/app/practice/loop/v1_course_copy.dart';
 import 'package:ostinato/app/practice/loop/v1_practice_list_screen.dart';
 import 'package:ostinato/app/practice/loop/way_back.dart';
 import 'package:ostinato/app/practice/setup/setup_profile_store.dart';
+import 'package:ostinato/app/stage/listening_off_store.dart';
+import 'package:ostinato/app/stage/stage_home_screen.dart';
 
 import 'practice_result_test.dart' show score, summary;
 import 'support/practice_host.dart';
@@ -34,6 +37,14 @@ V1CourseCatalog _catalog() =>
 const _c = PracticeMark.correct, _d = PracticeMark.differentNote;
 const _u = PracticeMark.couldNotHear;
 const _missed = [_c, _c, _d, _d, _d, _d, _c, _c];
+
+/// The lesson before the checkpoint is passed, so the stage is at it.
+class _BackPassed extends Mem05f {
+  @override
+  Future<Map<String, V1PracticeRecord>> load() async => {
+    _back: await recordRun(_back, summary(List.filled(8, _c))),
+  };
+}
 
 void _tall(WidgetTester t) {
   t.view.physicalSize = const Size(800, 5000);
@@ -146,9 +157,9 @@ void main() {
     expect(practice.lesson.id, _checkpoint);
     practice.wayBack!.onOpen(_catalog().lesson(_back)!);
     await t.pumpAndSettle();
-    expect(find.byType(PracticeLoopScreen), findsNothing);
-    expect(find.text(_lesson(_back).title.en), findsWidgets);
-    expect(find.byType(V1PracticeListScreen), findsNothing);
+    PracticeLoopScreen shown() =>
+        t.widget<PracticeLoopScreen>(find.byType(PracticeLoopScreen));
+    expect(shown().lesson.id, _back);
     Navigator.of(t.element(find.byType(Scaffold).last)).pop();
     await t.pumpAndSettle();
     expect(find.byType(V1PracticeListScreen), findsOneWidget);
@@ -160,7 +171,17 @@ void main() {
     final rig = Rig05f();
     await boot05f(
       t,
-      stage05f(rig, _catalog(), locale: 'en'),
+      practiceHost(
+        StageHomeScreen(
+          catalog: _catalog(),
+          progressFactory: (_) => _BackPassed(),
+          checksFactory: (_) => Checks05f(),
+          controllerFactory: rig.factory,
+          seed: 1,
+          setupStore: MemorySetupProfileStore(),
+          listeningOffStore: MemoryListeningOffStore(),
+        ),
+      ),
       size: const Size(800, 5000),
     );
     final practice = t.widget<PracticeLoopScreen>(
@@ -171,7 +192,10 @@ void main() {
     await t.tap(find.byKey(const Key('way-back-$_back')));
     await t.pumpAndSettle();
     expect(find.byType(PracticeResultScreen), findsNothing);
-    expect(find.text(_lesson(_back).title.en), findsWidgets);
+    final opened = t.widget<PracticeLoopScreen>(
+      find.byType(PracticeLoopScreen),
+    );
+    expect((opened.lesson.id, opened.stageMode), (_back, false));
     Navigator.of(t.element(find.byType(Scaffold).last)).pop();
     await t.pumpAndSettle();
     expect(find.byType(V1PracticeListScreen), findsOneWidget);

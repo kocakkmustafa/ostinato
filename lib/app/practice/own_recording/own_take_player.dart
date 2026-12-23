@@ -96,10 +96,19 @@ class _OwnTakePlayerState extends State<_OwnTakePlayer> {
     await _port?.released;
     if (!mounted || turn != _turn) return;
     await _out.playClip(_port, () async {
-      final part = await Isolate.run(() => readOwnTakePart(path, from));
+      final part = await _read(path, from);
       if (turn == _turn) _part = part;
       return (samples: part.samples, sampleRate: part.sampleRate);
     });
+    // Asked here and not in [_changed]: a second refusal in a row changes no
+    // state and tells nobody.
+    if (!mounted || turn != _turn) return;
+    if (_out.state != ReferenceListenState.unavailable) return;
+    setState(() {
+      _wanted = false;
+      _failed = true;
+    });
+    await _port?.wipe();
   }
 
   void _pause() {
@@ -123,19 +132,13 @@ class _OwnTakePlayerState extends State<_OwnTakePlayer> {
     if (!mounted || !_wanted) return;
     final part = _part;
     switch (_out.state) {
-      case ReferenceListenState.preparing:
+      case ReferenceListenState.preparing || ReferenceListenState.unavailable:
         break;
       case ReferenceListenState.playing:
         _sounding.start();
         if (part != null && part.end - part.start < part.total) {
           setState(() => _inParts = true);
         }
-      case ReferenceListenState.unavailable:
-        setState(() {
-          _wanted = false;
-          _failed = true;
-        });
-        unawaited(_port?.wipe());
       case ReferenceListenState.idle:
         // The part has sounded. The controller releases it right after this
         // call; the next part waits for that.
@@ -216,6 +219,10 @@ class _OwnTakePlayerState extends State<_OwnTakePlayer> {
     );
   }
 }
+
+/// Off the UI isolate. On its own, so the closure carries nothing but these two.
+Future<OwnTakePart> _read(String path, Duration from) =>
+    Isolate.run(() => readOwnTakePart(path, from));
 
 /// The reference output for a take. It keeps its last clip in memory until the
 /// next one is staged, so a moment of silence replaces the recording as soon
