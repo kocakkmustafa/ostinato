@@ -212,9 +212,29 @@
       "tr": "Her notayı dinle, sonra 3 saniye tut. Ses çizgisini olabildiğince düz tut."
     },
     {
+      "id": "doMelody",
+      "en": "A new line of eight bars. Listen to it, then sing it on \"la\".",
+      "tr": "Sekiz ölçülük yeni bir satır. Dinle, sonra \"la\" ile söyle."
+    },
+    {
       "id": "doIntervals",
       "en": "Hear the starting note, then sing it and the named interval. 6 of 8 pass.",
       "tr": "Başlangıç notasını dinle, sonra onu ve adı yazan aralığı söyle. 8 taneden 6 yeter."
+    },
+    {
+      "id": "doDynamics",
+      "en": "A new line of eight bars, sung on \"la\". Sing p softly and f a little stronger; you judge the loudness by ear.",
+      "tr": "Sekiz ölçülük yeni bir satır, \"la\" ile. p yerlerini yumuşak, f yerlerini biraz daha güçlü söyle; gürlüğü kulağınla sen değerlendirirsin."
+    },
+    {
+      "id": "doEcho",
+      "en": "Hear each two-bar melody, then sing it back on \"la\". 2 of 3 pass.",
+      "tr": "İki ölçülük her ezgiyi dinle, sonra \"la\" ile geri söyle. 3 ezgide 2 yeter."
+    },
+    {
+      "id": "doPiece",
+      "en": "Listen to the sample, then sing the piece on \"la\" at its tempo.",
+      "tr": "Örneği dinle, sonra parçayı kendi temposunda \"la\" ile söyle."
     },
     {
       "id": "doMinor",
@@ -232,14 +252,39 @@
       "tr": "Başlamadan önce portedeki yeni satırı oku. Sen denemeden önce çalınmaz; do sesini dinleyebilirsin."
     },
     {
+      "id": "doArticulation",
+      "en": "A new line of eight bars with slurs, dots and accents, on \"la\". You judge these by ear; the app compares the notes.",
+      "tr": "Bağ, nokta ve vurgu işaretli sekiz ölçülük yeni bir satır, \"la\" ile. Bunları kulağınla sen değerlendirirsin; uygulama notaları karşılaştırır."
+    },
+    {
       "id": "doRange",
       "en": "First the line with the click, then one note held for 4 seconds.",
       "tr": "Önce klikle satır, sonra 4 saniye tutulan bir nota."
     },
     {
+      "id": "doImprovisation",
+      "en": "Sing about eight bars of your own with only these notes. A self-check: the app does not judge your notes. Tap \"I am done\" at the end.",
+      "tr": "Yalnızca bu notalarla kendi ezginden sekiz ölçü kadar söyle. Kendi değerlendirmendir: uygulama notalarını yargılamaz. Bitince \"Bitirdim\"e dokun."
+    },
+    {
+      "id": "doChorus",
+      "en": "Sing one chorus of twelve bars of your own with only these notes. A self-check: the app does not judge your notes. Tap \"I am done\" at the end.",
+      "tr": "Yalnızca bu notalarla kendi ezginden on iki ölçülük bir bölüm söyle. Kendi değerlendirmendir: uygulama notalarını yargılamaz. Bitince \"Bitirdim\"e dokun."
+    },
+    {
+      "id": "doMelisma",
+      "en": "A new line of eight bars with runs, on \"ah\". Start slowly; a slower tempo passes too.",
+      "tr": "Hızlı geçişleri olan sekiz ölçülük yeni bir satır, \"a\" ile. Yavaş başla; daha yavaş tempo da geçer."
+    },
+    {
       "id": "doHarmony",
       "en": "The app plays the upper voice and you sing the lower one. A self-check: the microphone is off, so compare by ear.",
       "tr": "Uygulama üst sesi çalar, sen alt sesi söylersin. Kendi değerlendirmendir: mikrofon kapalıdır, kulağınla karşılaştır."
+    },
+    {
+      "id": "doVocalise",
+      "en": "Listen to the sample, then sing the vocalise on \"ah\" at its tempo.",
+      "tr": "Örneği dinle, sonra vokalizi kendi temposunda \"a\" ile söyle."
     }
   ]
 }

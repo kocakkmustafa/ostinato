@@ -8,12 +8,7 @@ Written 2026-12-23 by an AI session (Claude, O2-156). No singer, teacher, speech
 
 ## Said in the lessons, not in the app yet
 
-The course is closed until O2-158 builds these or changes the text:
-
-- the second voice of part 4 of `voc-s4-test`;
-- the words of the songs under the notes (`voc-s3-m14-09`, `voc-s4-m19-06`, `-07`, `-08`, `-09`, `-13`) and the small grace notes of `voc-s4-m17-11` ("the screen marks each one"): the lessons hold only the notes, so words and grace notes must come from the printed editions named in `60-kamu-mali-repertuvar.md`;
-- the parts of the level tests, of the checkpoints `voc-s2-m09-15`, `voc-s4-m16-14` and of `voc-s4-m19-20` and `-21`: today they run as one task and no part is "kept";
-- `voc-s3-m13-10` says that the line "plays" after each try: the screen offers a button for it, so the sentence needs "you can play it".
+Nothing. O2-158 built the drills, drones, chords, second voices, staff, marks, the parts of the tests and the words under the notes, or changed the text. The words come from the printed editions named in `docs/legal/voice-works.v1.json`, read on 2026-12-23.
 
 ## Kinds
 
@@ -37,7 +32,7 @@ The course is closed until O2-158 builds these or changes the text:
 | M7 | Built-in microphone only, no headphones while measuring | `lib/app/voice/voice_tracker.dart` (route) |
 | M8 | What the app does **not** measure or judge | the same files: there is no code for it |
 | M9 | The camera hint for posture | camera lesson `voc-s1-m01-02` |
-| O1 | A drone, a chord or a second voice sounds | `lib/app/voice/voice_backing.dart`, only with the microphone off; the click: `voice_tracker.dart`, `voice_session.dart`. Open: part 4 of `voc-s4-test` |
+| O1 | A drone, a chord or a second voice sounds | `lib/app/voice/voice_backing.dart`, only with the microphone off; the click: `voice_tracker.dart`, `voice_session.dart`. |
 
 ## What was wrong and is gone
 

@@ -490,7 +490,9 @@ void main() {
     // removed: 5 pairs fewer in all, 12019 - 5 = 12014;
     // after its reviews 6 more (shared texts that split): 12020;
     // the 6 texts those reviews replaced are pruned: 12014.
-    expect(appMessageIds, hasLength(12014));
+    // O2-158: 171 texts of the voice drills, tests and reading, and 7 changed
+    // lesson texts, new for old: 12014 + 171 = 12185.
+    expect(appMessageIds, hasLength(12185));
     final ids = appMessageIds.values.toSet();
     for (final locale in ostinatoSupportedLocales) {
       final tag = canonicalLanguageTag(locale);
