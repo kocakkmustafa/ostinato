@@ -369,6 +369,9 @@ void main() {
             await t.pump();
             final start = find.byKey(const Key('piano-start'));
             await t.scrollUntilVisible(start, 200, maxScrolls: 100);
+            // Its middle too: a tall button counts as visible by its edge.
+            await t.ensureVisible(start);
+            await t.pump();
             await t.tap(start);
             for (var i = 0; i < 10; i++) {
               await t.pump(const Duration(milliseconds: 1));
@@ -378,6 +381,8 @@ void main() {
             if (state == 'result') {
               final done = find.byKey(const Key('piano-done'));
               await t.scrollUntilVisible(done, -200, maxScrolls: 100);
+              await t.ensureVisible(done);
+              await t.pump();
               await t.tap(done);
             }
             await t.pump();

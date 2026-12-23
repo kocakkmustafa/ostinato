@@ -6,6 +6,7 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ostinato/app/curriculum/v1_lesson.dart';
+import 'package:ostinato/app/ostinato_release_policy.dart';
 import 'package:ostinato/app/piano/piano_task.dart';
 import 'package:ostinato/app/practice/loop/v1_course_catalog.dart';
 import 'package:ostinato/app/tuner/tunings.dart' show midiNoteName;
@@ -160,8 +161,8 @@ void main() {
   test('a bar shows keys together, lengths and rests', () {
     final task = PianoTask.of(
       pianoLessonWith(
-        right: '4/4: C4/E4:h D4:e E4:e r | F4:w',
-        left: '4/4: C3:h. r | r:w',
+        right: '4/4: C4/E4:h D4:e E4:e qr | F4:w',
+        left: '4/4: C3:h. qr | wr',
         sequence: 'C4/E4:h D4:e E4:e F4:w',
       ),
     )!;
@@ -198,6 +199,12 @@ void main() {
       expect(shown.toSet(), hasLength(line.notes.length), reason: lesson.id);
       expect(shown, hasLength(line.notes.length), reason: lesson.id);
     }
+  });
+
+  test('piano is closed, and one switch cannot open it alone', () {
+    expect(ostinatoOpenInstruments.contains('piano'), ostinatoPianoAvailable);
+    // Its pages stay in the builds that test them.
+    expect(ostinatoPianoInBuild, isTrue);
   });
 
   test('no other door leads a piano lesson to the microphone', () {
