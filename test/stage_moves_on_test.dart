@@ -267,10 +267,37 @@ void main() {
       expect(records.records[first]!.completed, isTrue);
       final step = find.byKey(const Key('result-next-step'));
       expect(find.text('Go to the next lesson'), findsOneWidget);
-      expect(find.byKey(const Key('result-next-opened')), findsOneWidget);
+      // O2-096: it says what the pass opened. The next lesson was open all
+      // along; only the pass of a checkpoint opens a module.
+      expect(find.byKey(const Key('result-next-opened')), findsNothing);
       await tap(t, step);
       expect(find.byKey(const Key('stage-home')), findsOneWidget);
       expect(shown(t), isNot(first));
+      await dispose05f(t, rig);
+    });
+
+    testWidgets('the result of a checkpoint says that a module is open', (
+      t,
+    ) async {
+      final gate = catalog.lessons.firstWhere(
+        (l) =>
+            measured(l) &&
+            V1CourseState(
+              catalog,
+              _Records(before(l.id)).records,
+              const {},
+            ).passOpensUnit(l),
+      );
+      final rig = Rig05f();
+      final records = _Records(before(gate.id));
+      await show(t, stage(rig, records, paid: () async => true));
+      expect(shown(t), gate.id);
+      final c = rig.controller!;
+      c.tempo = c.tempo.withBpm(c.tempo.targetBpm);
+      await playThrough(t, rig);
+      expect(records.records[gate.id]!.passed, isTrue);
+      expect(find.byKey(const Key('result-next-opened')), findsOneWidget);
+      expect(find.text('The next module is open.'), findsOneWidget);
       await dispose05f(t, rig);
     });
 

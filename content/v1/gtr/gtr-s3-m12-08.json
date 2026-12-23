@@ -48,8 +48,8 @@
       "A3"
     ],
     "task": {
-      "en": "Play p-i-m-a in eighth notes, one bar per chord, C–Am–Dm–G, four times through with the accompaniment at ♩=60. Headphones help the microphone hear only your guitar.",
-      "tr": "Sekizlik p-i-m-a çal, her akora bir ölçü, C–Am–Dm–G; eşlikle ♩=60'ta dört kez baştan sona. Kulaklık, mikrofonun yalnız gitarını duymasına yardım eder."
+      "en": "Play p-i-m-a in eighth notes, one bar per chord, C–Am–Dm–G, four times through with the click at ♩=60. Headphones help the microphone hear only your guitar.",
+      "tr": "Sekizlik p-i-m-a çal, her akora bir ölçü, C–Am–Dm–G; klikle ♩=60'ta dört kez baştan sona. Kulaklık, mikrofonun yalnız gitarını duymasına yardım eder."
     },
     "sequence": "C3:e G3:e C4:e E4:e C3:e G3:e C4:e E4:e | A2:e A3:e C4:e E4:e A2:e A3:e C4:e E4:e | D3:e A3:e D4:e F4:e D3:e A3:e D4:e F4:e | G2:e G3:e B3:e G4:e G2:e G3:e B3:e G4:e",
     "tempo": {

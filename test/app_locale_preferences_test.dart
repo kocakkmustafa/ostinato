@@ -490,9 +490,14 @@ void main() {
     // removed: 5 pairs fewer in all, 12019 - 5 = 12014;
     // after its reviews 6 more (shared texts that split): 12020;
     // the 6 texts those reviews replaced are pruned: 12014.
-    // O2-065: one text for the missing microphone permission replaces two, one pair of the first three minutes replaced: 2 - 3, so 12014 - 1 = 12013.
-    // O2-079 adds 19 (NextDayRepeatCopy, one bar comes back on a later day): 12013 + 19 = 12032.
-    expect(appMessageIds, hasLength(12032));
+    // O2-095/O2-096: 389 new texts, 318 replaced ones out, 5 more pruned after
+    // the test repair: 12019 + 66 = 12085. With main (O2-155) three voice texts
+    // are left without a user, taken out: 12082.
+    // Both together: 12014 + 65 = 12079; three texts of O2-095 that O2-156 had
+    // reworded for safety as well are out: 12076.
+    // O2-065: one text for the missing microphone permission replaces two, one pair of the first three minutes replaced: 2 - 3, so 12075 in all.
+    // O2-079 adds 19 (NextDayRepeatCopy, one bar comes back on a later day): 12075 + 19 = 12094.
+    expect(appMessageIds, hasLength(12094));
     final ids = appMessageIds.values.toSet();
     for (final locale in ostinatoSupportedLocales) {
       final tag = canonicalLanguageTag(locale);

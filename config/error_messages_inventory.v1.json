@@ -65,7 +65,7 @@
   },
   {
    "class": "microphone",
-   "id": "b14967c037542787",
+   "id": "1817e5b42317b232",
    "sources": [
     "lib/app/stage/stage_copy.dart"
    ],
@@ -101,7 +101,7 @@
   },
   {
    "class": "microphone",
-   "id": "836f7f64e1185d85",
+   "id": "9fe4b191277007de",
    "sources": [
     "lib/app/tuner/tuner_copy.dart"
    ],
@@ -137,12 +137,21 @@
   },
   {
    "class": "microphone",
-   "id": "f9565c583112a18f",
+   "id": "734e0f38c474add3",
    "sources": [
-    "lib/app/practice/setup/setup_wizard_screen.dart"
+    "lib/app/practice/setup/mic_failure_text.dart"
    ],
-   "what": "The microphone stopped",
+   "what": "The microphone sound was interrupted, or the sound input changed",
    "action": "Start again"
+  },
+  {
+   "class": "microphone",
+   "id": "44c004201220b026",
+   "sources": [
+    "lib/app/practice/setup/mic_failure_text.dart"
+   ],
+   "what": "The microphone could not be opened, or it stopped",
+   "action": "Try again"
   },
   {
    "class": "microphone",
@@ -245,7 +254,7 @@
   },
   {
    "class": "microphone",
-   "id": "117765c9ad6da940",
+   "id": "4b51cc99ac649f96",
    "sources": [
     "lib/app/screens/guitar_note_observation_screen.dart"
    ],
@@ -290,21 +299,21 @@
   },
   {
    "class": "microphone",
-   "id": "50379b16cb3e91c2",
+   "id": "26c6e2bdc2e5996e",
    "sources": [
     "lib/app/screens/guitar_note_observation_screen.dart"
    ],
-   "what": "Microphone close is still in progress",
-   "action": "Refresh status"
+   "what": "The microphone is still closing",
+   "action": "Refresh the status"
   },
   {
    "class": "microphone",
-   "id": "861150c6072b4144",
+   "id": "2963b5412b020415",
    "sources": [
     "lib/app/screens/guitar_note_observation_screen.dart"
    ],
-   "what": "Microphone closure needs an explicit retry",
-   "action": "explicit retry"
+   "what": "The microphone may still be open",
+   "action": "Try closing it again"
   },
   {
    "class": "microphone",
@@ -317,11 +326,11 @@
   },
   {
    "class": "microphone",
-   "id": "b88f3859611f68dc",
+   "id": "263467e948c6b89d",
    "sources": [
     "lib/app/screens/guitar_note_observation_screen.dart"
    ],
-   "what": "Microphone close status is unknown",
+   "what": "not known whether the microphone is closed",
    "action": "Refresh the microphone status"
   },
   {
@@ -371,7 +380,7 @@
   },
   {
    "class": "account",
-   "id": "8bb8a10371678449",
+   "id": "5c518a60526a6c0f",
    "sources": [
     "lib/app/motion_account_bootstrap.dart"
    ],

@@ -254,7 +254,7 @@ void main() {
           'Hatırlama',
           'Bağımsız',
           'Bir basamak yukarı denenebilir',
-          'Son koşu ölçülmedi; basamağa sayılmadı',
+          'Son tur ölçülmedi; basamağa sayılmadı',
         ]),
       );
     });

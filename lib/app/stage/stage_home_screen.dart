@@ -240,12 +240,16 @@ class _StageData {
     this.miss,
     this.nextId, {
     required this.done,
+    required this.opensModule,
   });
   final V1CourseCatalog catalog;
   final V1CourseLesson lesson;
 
   /// The lesson has been passed: it is here to be played again.
   final bool done;
+
+  /// A measured pass of the lesson opens a module that is closed now.
+  final bool opensModule;
   final bool hasRecords;
   final V1CourseUnit? unit;
 
@@ -880,6 +884,7 @@ class _StageHomeScreenState extends State<StageHomeScreen>
           missFromRecord(lastRunRecord(records.values)),
           next?.id,
           done: state.isDone(pick),
+          opensModule: state.passOpensUnit(pick),
         ),
         memberUnknown: memberUnknown,
       );
@@ -1979,6 +1984,7 @@ class _StageHomeScreenState extends State<StageHomeScreen>
                 lesson: data.lesson.lesson,
                 progress: _progress!,
                 stageMode: true,
+                opensModule: data.opensModule,
                 cameraLessonsOpen: widget.cameraLessonsOpen,
                 mirrorCamera: widget.mirrorCamera,
                 // OST-UX-05g2: the chosen help level shapes the line and

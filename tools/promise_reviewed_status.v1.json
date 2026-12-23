@@ -36,14 +36,6 @@
     },
     {
       "file": "lib/app/practice/loop/v1_course_copy.dart",
-      "text": "The camera check for this lesson is not in this build yet. Use the checklist instead; your completion is saved as self-reported."
-    },
-    {
-      "file": "lib/app/practice/loop/v1_course_copy.dart",
-      "text": "Bu dersin kamera kontrolü bu sürümde henüz yok. Yerine kontrol listesini kullan; tamamlaman kendi beyanı olarak kaydedilir."
-    },
-    {
-      "file": "lib/app/practice/loop/v1_course_copy.dart",
       "text": "This checkpoint needs measurement, which is not in this build yet, so it cannot be passed now. Practise it and mark it as a self-check: the next module then opens, labelled not measured."
     },
     {

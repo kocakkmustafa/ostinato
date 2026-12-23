@@ -38,8 +38,8 @@
     "measurement": ["M"],
     "engineSteps": ["A4"],
     "task": {
-      "en": "Strum each chord four times: Fm, then Gm, then Am at fret 5. After the fourth strum, pluck the chord string by string; the app checks each string. Release the hand between chords.",
-      "tr": "Her akoru dört kez tara: önce Fm, sonra Gm, sonra 5. perdede Am. Dördüncü taramadan sonra akoru tel tel çek; uygulama her teli kontrol eder. Akorlar arasında eli bırak."
+      "en": "Strum each chord four times: Fm, then Gm, then Am at fret 5. After the fourth strum, pluck the chord string by string; listen to each string yourself. Release the hand between chords.",
+      "tr": "Her akoru dört kez tara: önce Fm, sonra Gm, sonra 5. perdede Am. Dördüncü taramadan sonra akoru tel tel çek; her teli kendin dinle. Akorlar arasında eli bırak."
     },
     "sequence": "Fm Fm Fm Fm | Gm Gm Gm Gm | Am Am Am Am",
     "pass": { "levelDefault": true }

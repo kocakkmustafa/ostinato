@@ -34,8 +34,8 @@
     "measurement": ["M"],
     "engineSteps": ["A3", "A4"],
     "task": {
-      "en": "Strum Em, then Am, once each. Change back and forth for 60 seconds. Each change counts when every string of the new chord is heard.",
-      "tr": "Em'i, sonra Am'yi birer kez vur. 60 saniye boyunca ileri geri geç. Yeni akorun bütün telleri duyulduğunda geçiş sayılır."
+      "en": "Strum Em, then Am, once each. Change back and forth for 60 seconds. Count a change yourself when every string of the new chord rings.",
+      "tr": "Em'i, sonra Am'yi birer kez vur. 60 saniye boyunca ileri geri geç. Yeni akorun bütün telleri tınladığında geçişi kendin say."
     },
     "pass": {
       "levelDefault": false,

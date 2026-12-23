@@ -2,8 +2,8 @@
   "id": "ear-s2-m08-05",
   "title": { "en": "Sight-sing four bars", "tr": "Dört ölçü deşifre" },
   "goal": {
-    "en": "Sings a new stepwise four-bar line from the staff with the click.",
-    "tr": "Porteden, basamakla ilerleyen yeni bir dört ölçüyü klikle söyler."
+    "en": "Sings a new stepwise four-bar line from the staff at a steady tempo.",
+    "tr": "Porteden, basamakla ilerleyen yeni bir dört ölçüyü sabit tempoda söyler."
   },
   "explanation": [
     {
@@ -15,8 +15,8 @@
       "tr": "Söylemeden önce do'yu bul: donanıma ve çoğunlukla do olan son notaya bak."
     },
     {
-      "en": "Scan the line. These lines move by step, so each note is the next line or space up or down.",
-      "tr": "Satırı göz gezdir. Bu satırlar basamakla ilerler; her nota bir üst ya da alt çizgi ya da aralıktır."
+      "en": "Scan the line. Choose lines that move by step, so each note is the next line or space up or down.",
+      "tr": "Satıra göz gezdir. Basamakla ilerleyen satırlar seç; her nota bir üst ya da alt çizgi ya da aralık olsun."
     },
     {
       "en": "Read the rhythm in your head first, then sing on the syllables.",
@@ -38,8 +38,8 @@
     "measurement": ["M"],
     "engineSteps": ["A3", "A5"],
     "task": {
-      "en": "Four new lines, four bars each, in C, G or F major. Hear do and the count-in, then sing the line with the click at ♩=60. Sing in your own octave. If you'd rather not sing, choose the on-screen version: you hear a line and choose which of two staves it matches.",
-      "tr": "Do, Sol ya da Fa majörde dörder ölçülük dört yeni satır. Do'yu ve giriş sayımını dinle, sonra satırı ♩=60'ta klikle söyle. Kendi oktavında söyle. Söylemek istemezsen ekrandaki sürümü seç: bir satır dinler, iki porteden hangisine uyduğunu seçersin."
+      "en": "Choose four stepwise lines, four bars each, in C, G or F major from sheet music you have. Find do, count one bar in, then sing the line at a steady ♩=60. Sing in your own octave. If you'd rather not sing, choose the on-screen version: you hear a line and choose which of two staves it matches.",
+      "tr": "Elindeki notalardan Do, Sol ya da Fa majörde, basamakla ilerleyen, dörder ölçülük dört satır seç. Do'yu bul, bir ölçü say, sonra satırı sabit ♩=60'ta söyle. Kendi oktavında söyle. Söylemek istemezsen ekrandaki sürümü seç: bir satır dinler, iki porteden hangisine uyduğunu seçersin."
     },
     "tempo": { "open": 60, "target": 60 },
     "alternative": {
@@ -55,8 +55,8 @@
     { "en": "I found do before I started.", "tr": "Başlamadan önce do'yu buldum." },
     { "en": "I kept going when a note slipped.", "tr": "Bir nota kaydığında devam ettim." },
     {
-      "en": "My line matched the comparison afterwards.",
-      "tr": "Satırım sonradan çalınan karşılaştırmayla aynıydı."
+      "en": "My line was the same when I played it to check.",
+      "tr": "Kontrol için çaldığımda satırım aynıydı."
     }
   ],
   "commonErrors": [

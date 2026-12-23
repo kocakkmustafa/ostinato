@@ -38,16 +38,16 @@
     "measurement": ["M", "Ö"],
     "engineSteps": ["A2", "A3"],
     "task": {
-      "en": "Play the eight bars in quarter notes with the click at ♩=70, in the 5th-fret box of A minor pentatonic. The app counts Different note results caused by ringing strings. Then tick the checklist.",
-      "tr": "Sekiz ölçüyü La minör pentatoniğin 5. perde kutusunda, klikle ♩=70'te dörtlüklerle çal. Uygulama çalan tellerden gelen Farklı nota sonuçlarını sayar. Sonra kontrol listesini işaretle."
+      "en": "Play the eight bars in quarter notes with the click at ♩=70, in the 5th-fret box of A minor pentatonic. Listen for strings that keep ringing; they can give a Different note result.",
+      "tr": "Sekiz ölçüyü La minör pentatoniğin 5. perde kutusunda, klikle ♩=70'te dörtlüklerle çal. Çalmaya devam eden telleri dinle; bunlar Farklı nota sonucu verebilir."
     },
     "sequence": "A2 D3 G3 C4 | E4 C4 G3 D3 | A2 E3 A3 E4 | G4 E4 A3 E3 | C3 G3 D4 A4 | G4 D4 A3 E3 | D3 G3 C4 E4 | A3 E3 C3 A2",
     "tempo": { "open": 70, "target": 70 },
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "Level 4 note and timing accuracy. The app also shows how many Different note results came from strings left ringing; aim for fewer on each try.",
-        "tr": "Seviye 4 nota ve zamanlama ölçütü. Uygulama ayrıca kaç Farklı nota sonucunun çalmaya devam eden tellerden geldiğini gösterir; her denemede daha azını hedefle."
+        "en": "Level 4 note and timing accuracy. Listen for strings left ringing; aim for fewer on each try.",
+        "tr": "Seviye 4 nota ve zamanlama ölçütü. Çalmaya devam eden telleri dinle; her denemede daha azını hedefle."
       }
     }
   },

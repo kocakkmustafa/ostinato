@@ -38,8 +38,8 @@
     "measurement": ["D", "M"],
     "engineSteps": ["A2"],
     "task": {
-      "en": "Part 1: answer 8 questions on a fretboard diagram, naming the marked note or tapping where a note is. Part 2: the screen names 7 notes on strings 6 and 5; find and play each one.",
-      "tr": "1. bölüm: klavye şemasında 8 soruyu cevapla; işaretli notayı adlandır ya da notanın yerine dokun. 2. bölüm: ekran 6. ve 5. telde 7 nota söyler; her birini bul ve çal."
+      "en": "Part 1: answer 8 questions on a fretboard diagram, naming the marked note or tapping where a note is. Part 2: choose 7 note names; find and play each one on strings 6 and 5.",
+      "tr": "1. bölüm: klavye şemasında 8 soruyu cevapla; işaretli notayı adlandır ya da notanın yerine dokun. 2. bölüm: 7 nota adı seç; her birini 6. ve 5. telde bul ve çal."
     },
     "pass": { "levelDefault": true, "minCorrect": 7 },
     "drill": {
