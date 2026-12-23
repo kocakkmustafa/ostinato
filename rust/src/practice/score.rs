@@ -77,7 +77,7 @@ pub(super) fn is_trim_ws(c: char) -> bool {
 }
 
 /// Dart `RegExp` `\s` (JS kümesi).
-pub(super) fn is_js_ws(c: char) -> bool {
+pub(crate) fn is_js_ws(c: char) -> bool {
     const SPACES: [char; 11] = [
         ' ', '\u{a0}', '\u{1680}', '\u{2028}', '\u{2029}', '\u{202f}', '\u{205f}', '\u{3000}',
         '\u{feff}', '\u{b}', '\u{c}',

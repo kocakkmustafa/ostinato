@@ -115,7 +115,7 @@ class _PracticeGhostPanelState extends State<PracticeGhostPanel> {
               ),
             ),
             Wrap(
-              spacing: 8,
+              spacing: OstinatoSpace.sm,
               children: [
                 TextButton(
                   key: const Key('ghost-show'),

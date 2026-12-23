@@ -75,7 +75,7 @@ class InstrumentScreenRoute extends StatelessWidget {
                           discipline.displayName,
                         ),
                         style: hankenText(
-                          size: 30,
+                          size: OstinatoType.display,
                           weight: FontWeight.w600,
                           color: OstinatoPalette.of(context).inkSoft,
                         ),
@@ -134,7 +134,7 @@ class InstrumentScreenRoute extends StatelessWidget {
                               ),
                             ),
                             child: Ink(
-                              padding: const EdgeInsets.all(17),
+                              padding: const EdgeInsets.all(OstinatoSpace.lg),
                               decoration: BoxDecoration(
                                 borderRadius: BorderRadius.circular(
                                   OstinatoRadius.xlMinus,

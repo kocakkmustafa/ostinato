@@ -51,3 +51,13 @@ Build/simülatör, push/PR/CI ve mağaza yüklemesi bu çalışmada yapılmadı.
 Odaklı kontroller: 20 PNG boyutu/PNG bütünlüğü/SHA-256/RGB/alfasızlık/sRGB ve
 masterdan piksel eşliği PASS; 19 iOS katalog kaydı ve Android launcher
 bağlantısı PASS. Ayrıntılı kontrol sonuçları manifesttedir.
+
+## Source of the design (added 2026-12-23)
+
+The icon itself was not changed.
+
+- Known: the file `docs/store/icon-candidates/D-rhythm-O-dark-selected-reference.png` (1254 x 1254, SHA-256 `8ad401ceaaa4c0580c8fc4e18491c8be846a6e6eeeb1ed319c6b66ae71381e77`) shows the same design and carries content credentials. They name ChatGPT with gpt-image, are dated 2026-09-23 and mark the picture as made by an AI model (`trainedAlgorithmicMedia`). The entry was read; its signature was not verified.
+- Known: `master.png` came into the repository on 2026-09-25 (`606bacdc`) as `D-rhythm-O-dark-App-Store-1024.png`, the same bytes. It carries no credentials of its own. The candidates' record says it was sized from the reference.
+- Known: all smaller icons come from `master.png` with the recipe above.
+- Not exactly repeatable: one new resize of the reference to 1024 (ImageMagick, Lanczos) is very close to `master.png` but not the same pixel for pixel. The tool and settings of that first resize are unknown.
+- Unknown: the prompt, the account and its plan, and whether a person changed anything by hand.

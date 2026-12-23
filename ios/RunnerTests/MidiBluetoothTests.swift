@@ -136,11 +136,11 @@ final class MidiBluetoothTests: XCTestCase {
     list.closed?()
     list.canShow = false
     call("choose")
-    XCTAssertEqual(answers, ["1", "0", "0"])
+    XCTAssertEqual(answers, ["true", "false", "false"])
     list.canShow = true
     call("choose")
     call("cancelChoose")
-    XCTAssertEqual(answers.suffix(2), ["0", "nil"])
+    XCTAssertEqual(answers.suffix(2), ["false", "nil"])
     XCTAssertEqual(list.hides, 1)
   }
 

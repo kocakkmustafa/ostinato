@@ -90,7 +90,7 @@ class LessonLockedScreenRoute extends StatelessWidget {
                         lesson.lockedReason ?? '',
                       ),
                       key: const Key('locked-reason'),
-                      style: hankenText(size: 16.5, height: 1.62),
+                      style: hankenText(size: OstinatoType.lead, height: 1.62),
                     ),
                   ],
                 ),

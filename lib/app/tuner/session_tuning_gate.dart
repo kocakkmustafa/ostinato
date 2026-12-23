@@ -108,8 +108,8 @@ class _SessionTuningGateCardState extends State<SessionTuningGateCard> {
           if (state != SessionTuningGateState.tuned) ...[
             const SizedBox(height: OstinatoSpace.sm),
             Wrap(
-              spacing: 8,
-              runSpacing: 4,
+              spacing: OstinatoSpace.sm,
+              runSpacing: OstinatoSpace.xs,
               children: [
                 FocusRing(
                   borderRadius: OstinatoRadius.all(OstinatoRadius.pill),

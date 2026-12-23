@@ -588,7 +588,9 @@ abstract final class OstinatoThemes {
               width: 2,
             ),
           ),
-          minimumSize: const WidgetStatePropertyAll(Size(48, 48)),
+          minimumSize: const WidgetStatePropertyAll(
+            Size.square(OstinatoSize.touch),
+          ),
         ),
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
@@ -603,7 +605,9 @@ abstract final class OstinatoThemes {
               width: states.contains(WidgetState.focused) ? 2 : 1,
             ),
           ),
-          minimumSize: const WidgetStatePropertyAll(Size(48, 48)),
+          minimumSize: const WidgetStatePropertyAll(
+            Size.square(OstinatoSize.touch),
+          ),
         ),
       ),
       iconButtonTheme: IconButtonThemeData(
@@ -619,7 +623,9 @@ abstract final class OstinatoThemes {
                 ? BorderSide(color: p.focus, width: 2)
                 : BorderSide.none,
           ),
-          minimumSize: const WidgetStatePropertyAll(Size(48, 48)),
+          minimumSize: const WidgetStatePropertyAll(
+            Size.square(OstinatoSize.touch),
+          ),
         ),
       ),
       snackBarTheme: SnackBarThemeData(

@@ -21,6 +21,7 @@ import 'package:ostinato/app/crash_report/stored_crash_report_consent.dart';
 import 'package:ostinato/app/cue_text.dart';
 import 'package:ostinato/app/design/ostinato_theme.dart';
 import 'package:ostinato/app/midi/midi_bluetooth_port.dart';
+import 'package:ostinato/app/midi/midi_keyboard_screen.dart';
 import 'package:ostinato/app/onboarding_store.dart';
 import 'package:ostinato/app/practice/loop/practice_progress_store.dart';
 import 'package:ostinato/app/progress_export.dart';
@@ -237,6 +238,7 @@ void main() {
             language: lang,
             scale: scale,
           );
+          expect(find.byType(MidiKeyboardScreen), findsOneWidget);
           rig.port.appear('a');
           await t.pump();
           final connect = find.byKey(const Key('midi-bluetooth-connect'));
@@ -275,6 +277,7 @@ void main() {
             language: lang,
             scale: scale,
           );
+          expect(find.byType(MidiKeyboardScreen), findsOneWidget);
           rig.port.appear('a');
           await t.pump();
           final measure = find.byKey(const Key('midi-measure'));

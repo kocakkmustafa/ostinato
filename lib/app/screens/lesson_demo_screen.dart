@@ -117,7 +117,7 @@ class LessonDemoScreenRoute extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: <Widget>[
                           SizedBox(
-                            height: 34,
+                            height: OstinatoSize.bandTrack,
                             child: HorizontalBandTrack(
                               lowDeg: arm.lowDeg,
                               highDeg: arm.highDeg,
@@ -214,7 +214,7 @@ class LessonDemoScreenRoute extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(height: OstinatoSpace.md),
-                    const Divider(height: 1),
+                    const Divider(height: OstinatoSize.line),
                     const SizedBox(height: OstinatoSpace.md),
                     kicker(
                       localized(
@@ -236,7 +236,7 @@ class LessonDemoScreenRoute extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(height: OstinatoSpace.md),
-                    const Divider(height: 1),
+                    const Divider(height: OstinatoSize.line),
                     const SizedBox(height: OstinatoSpace.md),
                     kicker(
                       localized(
