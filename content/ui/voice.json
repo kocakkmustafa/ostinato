@@ -338,8 +338,8 @@
     },
     {
       "id": "fastRest",
-      "en": "Five runs are enough for now. Rest for a minute.",
-      "tr": "Şimdilik beş tekrar yeter. Bir dakika dinlen."
+      "en": "Five runs in a row are enough. Rest for a minute.",
+      "tr": "Art arda beş tekrar yeter. Bir dakika dinlen."
     },
     {
       "id": "unreadable",

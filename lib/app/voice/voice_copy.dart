@@ -229,8 +229,8 @@ abstract final class VoiceCopy {
     'Günde tek yön. Diğeri için başka bir gün gel.',
   );
   static const UiCopy fastRest = (
-    'Five runs are enough for now. Rest for a minute.',
-    'Şimdilik beş tekrar yeter. Bir dakika dinlen.',
+    'Five runs in a row are enough. Rest for a minute.',
+    'Art arda beş tekrar yeter. Bir dakika dinlen.',
   );
   static const UiCopy unreadable = (
     'The voice notes on this device cannot be read, so singing stays closed here. Update the app and try again.',
