@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart' show ValueListenable;
 import 'package:flutter/material.dart';
@@ -1496,12 +1497,17 @@ class _StageHomeScreenState extends State<StageHomeScreen>
     onSessionFinished: (e) => _recordWeekly(e, PracticeCourse.ear),
   );
 
-  /// Back: a layer closes first; during a run the run ends and is NOT
-  /// recorded (the practice screen is rebuilt, its listener is removed
-  /// before it stops the session, so no result and no store write follow).
+  /// Back: a layer closes first, then the open Tools; during a run the run
+  /// ends and is NOT recorded (the practice screen is rebuilt, its listener is
+  /// removed before it stops the session, so no result and no store write
+  /// follow).
   void _onBack() {
     if (_layers.isOpen) {
       _closeLayer();
+      return;
+    }
+    if (_shelfOpen) {
+      setState(() => _shelfOpen = false);
       return;
     }
     if (_previewLock && !_playing) {
@@ -1535,7 +1541,7 @@ class _StageHomeScreenState extends State<StageHomeScreen>
   Widget build(BuildContext context) {
     final palette = OstinatoPalette.of(context);
     return PopScope(
-      canPop: !_layers.isOpen && !_busy,
+      canPop: !_layers.isOpen && !_busy && !_shelfOpen,
       onPopInvokedWithResult: (didPop, _) {
         if (!didPop) _onBack();
       },
@@ -1681,6 +1687,7 @@ class _StageHomeScreenState extends State<StageHomeScreen>
     final height = MediaQuery.sizeOf(context).height;
     // OST-158: scrolls only when the body does not fit.
     return StageBodyFit(
+      roomy: stageLargeText(context),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: <Widget>[
@@ -1932,28 +1939,42 @@ class _StageHomeScreenState extends State<StageHomeScreen>
     );
   }
 
+  /// The three buttons share one row while every word fits its third; when one
+  /// does not (large text, a long language), each takes the width of its own
+  /// text and the row wraps, so no word is broken (O2-072).
   Widget _handles(BuildContext context) {
-    Widget handle(String key, UiCopy label, StageHandle h) => Expanded(
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(minHeight: 48),
-        child: FocusRing(
-          borderRadius: OstinatoRadius.all(OstinatoRadius.pill),
-          child: OutlinedButton(
-            key: Key(key),
-            focusNode: _handleFocus[h],
-            onPressed: _busy ? null : () => _tapHandle(h),
-            child: Text(
-              uiText(context, label),
-              textAlign: TextAlign.center,
-              style: hankenText(
-                size: OstinatoType.body,
-                weight: FontWeight.w500,
-              ),
-            ),
+    const room = EdgeInsets.symmetric(
+      horizontal: OstinatoSpace.md,
+      vertical: OstinatoSpace.xs,
+    );
+    final style = hankenText(size: OstinatoType.body, weight: FontWeight.w500);
+    Widget handle(String key, UiCopy label, StageHandle h) => ConstrainedBox(
+      constraints: const BoxConstraints(minHeight: 48),
+      child: FocusRing(
+        borderRadius: OstinatoRadius.all(OstinatoRadius.pill),
+        child: OutlinedButton(
+          key: Key(key),
+          focusNode: _handleFocus[h],
+          style: OutlinedButton.styleFrom(padding: room),
+          onPressed: _busy ? null : () => _tapHandle(h),
+          child: Text(
+            uiText(context, label),
+            textAlign: TextAlign.center,
+            style: style,
           ),
         ),
       ),
     );
+    final handles = <Widget>[
+      handle('stage-handle-other', StageCopy.handleOther, StageHandle.another),
+      handle('stage-handle-path', StageCopy.handlePath, StageHandle.path),
+      handle('stage-handle-setup', StageCopy.handleSetup, StageHandle.setup),
+    ];
+    final word = _widestWord(context, style, <String>[
+      uiText(context, StageCopy.handleOther),
+      uiText(context, StageCopy.handlePath),
+      uiText(context, StageCopy.handleSetup),
+    ]);
     return Padding(
       padding: const EdgeInsets.fromLTRB(
         OstinatoSpace.lg,
@@ -1961,24 +1982,54 @@ class _StageHomeScreenState extends State<StageHomeScreen>
         OstinatoSpace.lg,
         OstinatoSpace.sm,
       ),
-      child: Row(
+      child: LayoutBuilder(
         key: const Key('stage-handles'),
-        children: <Widget>[
-          handle(
-            'stage-handle-other',
-            StageCopy.handleOther,
-            StageHandle.another,
-          ),
-          const SizedBox(width: OstinatoSpace.sm),
-          handle('stage-handle-path', StageCopy.handlePath, StageHandle.path),
-          const SizedBox(width: OstinatoSpace.sm),
-          handle(
-            'stage-handle-setup',
-            StageCopy.handleSetup,
-            StageHandle.setup,
-          ),
-        ],
+        builder: (context, box) {
+          final third = (box.maxWidth - OstinatoSpace.sm * 2) / 3;
+          if (word > third - room.horizontal) {
+            return Wrap(
+              spacing: OstinatoSpace.sm,
+              runSpacing: OstinatoSpace.sm,
+              children: handles,
+            );
+          }
+          return Row(
+            children: <Widget>[
+              for (final (i, h) in handles.indexed) ...<Widget>[
+                if (i > 0) const SizedBox(width: OstinatoSpace.sm),
+                Expanded(child: h),
+              ],
+            ],
+          );
+        },
       ),
     );
+  }
+
+  /// The width of the widest word of [labels] as a button draws it: on the
+  /// theme's button text, and bold, which the phone may ask for. A label without
+  /// spaces, as in Japanese, is one word.
+  static double _widestWord(
+    BuildContext context,
+    TextStyle style,
+    List<String> labels,
+  ) {
+    final drawn = (Theme.of(context).textTheme.labelLarge ?? style)
+        .merge(style)
+        .copyWith(fontWeight: FontWeight.bold);
+    final painter = TextPainter(
+      textDirection: Directionality.of(context),
+      textScaler: MediaQuery.textScalerOf(context),
+      locale: Localizations.maybeLocaleOf(context),
+    );
+    var widest = 0.0;
+    for (final word in labels.expand((l) => l.split(' '))) {
+      painter
+        ..text = TextSpan(text: word, style: drawn)
+        ..layout();
+      widest = math.max(widest, painter.width);
+    }
+    painter.dispose();
+    return widest.ceilToDouble();
   }
 }
