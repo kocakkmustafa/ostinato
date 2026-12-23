@@ -117,6 +117,7 @@ pub(super) fn interval_numbers(rng: &mut SplitMix64, count: usize, p: &Json) -> 
                 Vec::new()
             },
             option_sounds,
+            dangerous: Vec::new(),
         });
     }
     Ok(out)
@@ -310,6 +311,7 @@ pub(super) fn melody_map(rng: &mut SplitMix64, count: usize, p: &Json) -> Asked 
             options,
             sound: sound.clone(),
             option_sounds: Vec::new(),
+            dangerous: Vec::new(),
         });
     }
     Ok(out)

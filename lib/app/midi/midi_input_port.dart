@@ -76,8 +76,17 @@ MidiInputEvent midiInputEventFromWire(Object? wire) => switch (wire) {
     'id': final String id,
     'name': final String name,
     'bluetooth': final bool bluetooth,
-  } =>
-    MidiSourceConnected(MidiSource(id: id, name: name, bluetooth: bluetooth)),
+  }
+      when (wire['model'] is String?) =>
+    MidiSourceConnected(
+      MidiSource(
+        id: id,
+        name: name.trim().isEmpty ? '' : name,
+        bluetooth: bluetooth,
+        // Sent only for a keyboard without a name.
+        model: wire['model'] as String?,
+      ),
+    ),
   {'type': 'lost', 'id': final String id, 'timeUs': final int t} =>
     MidiSourceLost(id, t),
   {

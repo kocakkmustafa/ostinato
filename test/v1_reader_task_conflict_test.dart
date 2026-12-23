@@ -14,6 +14,7 @@ import 'package:ostinato/app/practice/loop/practice_progress_store.dart';
 import 'package:ostinato/app/practice/loop/v1_course_catalog.dart';
 import 'package:ostinato/app/practice/loop/v1_course_copy.dart';
 import 'package:ostinato/app/practice/loop/v1_lesson_reader_screen.dart';
+import 'package:ostinato/app/voice/voice_copy.dart';
 
 import 'support/localized_widget_ready.dart';
 
@@ -133,10 +134,19 @@ void main() {
     expect(find.text(lesson.lesson.practice.task.en), findsOneWidget);
   });
 
+  // O2-155: sung on the voice screen, so the banner speaks of that screen.
+  const sung = {
+    'voc-s2-m08-06',
+    'voc-s2-m09-10',
+    'voc-s3-m12-07',
+    'voc-s3-m13-09',
+  };
+
   test('closed-drill lesson sets are pinned (9 D-only, 12 mixed)', () {
     // O2-143 opened five guitar lessons: 13 - 4 = 9 and 13 - 1 = 12.
     expect(onlyDClosed, hasLength(9));
     expect(mixedClosed, hasLength(12));
+    expect(mixedClosed.map((l) => l.id), containsAll(sung));
   });
 
   testWidgets(
@@ -187,7 +197,13 @@ void main() {
         reason: reason,
       );
       expect(find.text(_closedNote), findsOneWidget, reason: reason);
-      expect(_banner(tester), V1CourseCopy.bannerDrill.$1, reason: reason);
+      expect(
+        _banner(tester),
+        sung.contains(lesson.id)
+            ? VoiceCopy.banner.$1
+            : V1CourseCopy.bannerDrill.$1,
+        reason: reason,
+      );
     }
   });
 

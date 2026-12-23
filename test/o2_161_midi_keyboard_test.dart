@@ -445,6 +445,30 @@ void main() {
       );
     });
 
+    test('a keyboard without a name', () {
+      MidiSource read(String name, [Object? model]) =>
+          (midiInputEventFromWire({
+                    'type': 'connected',
+                    'id': 'a',
+                    'name': name,
+                    'bluetooth': false,
+                    'model': ?model,
+                  })
+                  as MidiSourceConnected)
+              .source;
+      expect(
+        read('P-1', 'Maker/P-1'),
+        const MidiSource(id: 'a', name: 'P-1', model: 'Maker/P-1'),
+      );
+      expect(
+        read('Maker', ''),
+        const MidiSource(id: 'a', name: 'Maker', model: ''),
+      );
+      expect(read('  '), const MidiSource(id: 'a', name: ''));
+      expect(read(' Keys '), const MidiSource(id: 'a', name: ' Keys '));
+      expect(() => read('P-1', 5), throwsFormatException);
+    });
+
     testWidgets('the real channel, error included', (t) async {
       MockStreamHandlerEventSink? sink;
       t.binding.defaultBinaryMessenger.setMockStreamHandler(

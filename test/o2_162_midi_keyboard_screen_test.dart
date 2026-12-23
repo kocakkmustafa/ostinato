@@ -215,6 +215,23 @@ void main() {
     await _close(t, rig);
   });
 
+  testWidgets('without a name: product or maker, measured only by model', (
+    t,
+  ) async {
+    final rig = MidiScreenRig();
+    await _open(t, rig);
+    rig.port
+      ..appear('a', name: 'P-1', model: 'Maker/P-1')
+      ..appear('b', name: 'P-1', model: 'Other/P-1')
+      ..appear('c', name: 'Maker', model: '');
+    await _settle(t);
+    expect(find.text('P-1'), findsNWidgets(2));
+    expect(find.text('Maker'), findsOneWidget);
+    expect(_key('midi-measure'), findsNWidgets(2));
+    expect(_key('midi-cannot-measure'), findsOneWidget);
+    await _close(t, rig);
+  });
+
   testWidgets('no keyboard input: said so, with a new try', (t) async {
     final rig = MidiScreenRig();
     await _open(t, rig);

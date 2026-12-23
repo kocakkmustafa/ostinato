@@ -21,7 +21,7 @@ mod practice;
 use std::collections::{BTreeMap, BTreeSet};
 use std::path::Path;
 
-use drill::voice::situations::{Source, TeacherAnswer, SETS, SPOTS};
+use drill::voice::situations::{Source, SETS, SPOTS};
 use drill::voice::{round, Reply, Round, Timbre, Tone, VoiceQuestion};
 use drill::DrillError;
 use lesson::json;
@@ -57,7 +57,7 @@ fn block(id: &str) -> Drill {
 
 fn rounds(id: &str) -> impl Iterator<Item = Round> {
     let drill = block(id);
-    (0..200).map(move |seed| round(&drill, seed, &[]).unwrap())
+    (0..200).map(move |seed| round(&drill, seed).unwrap())
 }
 
 fn right(q: &VoiceQuestion) -> &str {
@@ -74,7 +74,7 @@ fn cents(sound: &[Tone]) -> Vec<i32> {
 fn with(id: &str, params: &str) -> Result<Round, DrillError> {
     let mut drill = block(id);
     drill.params = json::decode(params.as_bytes()).unwrap();
-    round(&drill, 1, &[])
+    round(&drill, 1)
 }
 
 #[test]
@@ -83,7 +83,7 @@ fn all_nineteen_blocks_ask_what_the_lesson_counts() {
     assert_eq!(blocks.len(), 19);
     for (id, drill) in &blocks {
         for seed in 0..200 {
-            let made = round(drill, seed, &[]).unwrap_or_else(|e| panic!("{id}: {e:?}"));
+            let made = round(drill, seed).unwrap_or_else(|e| panic!("{id}: {e:?}"));
             assert_eq!(made.questions.len(), drill.count as usize, "{id}");
             for q in &made.questions {
                 assert!(q.is_valid(), "{id} {seed}: {q:?}");
@@ -94,9 +94,9 @@ fn all_nineteen_blocks_ask_what_the_lesson_counts() {
                     assert!(tone.length_ms > 0 && (1..=100).contains(&tone.gain));
                 }
             }
-            assert_eq!(made, round(drill, seed, &[]).unwrap(), "{id}");
+            assert_eq!(made, round(drill, seed).unwrap(), "{id}");
         }
-        assert_ne!(round(drill, 1, &[]), round(drill, 2, &[]), "{id}");
+        assert_ne!(round(drill, 1), round(drill, 2), "{id}");
     }
 }
 
@@ -124,16 +124,14 @@ fn every_situation_answer_stands_in_a_lesson() {
         let rows: BTreeSet<&str> = set.rows.iter().map(|r| r.situation).collect();
         assert_eq!(rows, listed("situations"), "{id}");
         for row in set.rows {
-            for other in row.also_right {
+            for other in row.also_right.iter().chain(row.dangerous) {
                 assert!(listed("choices").contains(other), "{other}");
+                assert_ne!(*other, row.source.answer());
             }
-            if let Source::Lesson {
-                answer,
-                lesson,
-                words,
-            } = row.source
-            {
-                assert!(listed("choices").contains(answer), "{answer}");
+            // Bir seçenek hem "yanlış sayılamaz" hem "az dikkatli" olamaz.
+            assert!(row.dangerous.iter().all(|d| !row.also_right.contains(d)));
+            assert!(listed("choices").contains(row.source.answer()));
+            if let Source::Lesson { lesson, words, .. } = row.source {
                 assert!(english(&lessons[lesson]).contains(words), "{words}");
                 // Cevap dersin kendisinden ya da öğrencinin geçtiği bir dersten gelir.
                 assert!(*lesson <= *id, "{lesson} {id}");
@@ -144,82 +142,175 @@ fn every_situation_answer_stands_in_a_lesson() {
 }
 
 #[test]
-fn what_no_lesson_says_waits_for_the_teacher() {
-    let waiting: BTreeMap<String, Vec<String>> = blocks()
+fn only_three_answers_are_our_own() {
+    // Sağlıkla ilgili her cevap bir ders cümlesinden gelir; bizim cevabımız
+    // olan üçü nefes yeri ve parça çalışmasıdır (O2-152, bölüm 3).
+    let own: Vec<(&str, &str)> = SETS
         .iter()
-        .map(|(id, d)| (id.clone(), round(d, 7, &[]).unwrap().waiting))
-        .filter(|(_, w)| !w.is_empty())
+        .flat_map(|s| s.rows.iter().map(|r| (s.name, r)))
+        .filter(|(_, r)| matches!(r.source, Source::Own { .. }))
+        .map(|(set, r)| {
+            assert!(r.dangerous.is_empty(), "{}", r.situation);
+            (set, r.situation)
+        })
         .collect();
-    let expected: BTreeMap<String, Vec<String>> = [
+    assert_eq!(
+        own,
+        [
+            ("breath_places", "between_two_tied_notes"),
+            ("breath_places", "after_a_comma_in_the_words"),
+            ("song_learning_plan", "joins_between_phrases_break"),
+        ]
+    );
+}
+
+/// Her soruya `pick`in seçtiği cevabı verir; seçmezse doğru cevap verilir.
+fn answers(made: &Round, pick: impl Fn(&VoiceQuestion) -> Option<usize>) -> Vec<Reply> {
+    let answer = |q| pick(q).map_or_else(|| q.reply.clone(), Reply::One);
+    made.questions.iter().map(answer).collect()
+}
+
+fn min_correct(id: &str) -> usize {
+    let lesson = lessons().remove(&format!("voc-{id}")).unwrap();
+    lesson.practice.pass.min_correct.unwrap() as usize
+}
+
+#[test]
+fn a_dangerous_answer_never_passes() {
+    // Beklenen liste ayrı yazılıdır (O2-152, bölüm 3).
+    let stop: &[&str] = &["sing_on", "pause_and_rest"];
+    let end: &[&str] = &["sip_and_go_on", "quiet_break"];
+    let load: &[&str] = &["sip_and_go_on", "quiet_break", "shorter_lighter_session"];
+    let expected: BTreeMap<(&str, &str), &[&str]> = BTreeMap::from([
+        (("s1-m01-01", "voice_tired_after_long_talking"), stop),
+        (("s1-m01-01", "hoarse_or_ill_today"), stop),
+        (("s1-m01-01", "pain_or_burning"), stop),
+        (("s1-m01-01", "dizzy"), stop),
+        (("s1-m01-01", "effort_keeps_growing"), stop),
+        (("s1-m01-01", "high_note_needs_pushing"), &["sing_on"][..]),
+        (("s1-m01-07", "voice_tired_after_loud_evening"), end),
+        (("s1-m01-07", "hoarse_or_ill_today"), end),
+        (("s1-m01-07", "effort_keeps_growing"), end),
+        (("s3-m11-11", "voice_tired_after_register_work"), load),
+        (("s3-m11-11", "hoarse_or_ill_today"), load),
+        (("s3-m11-11", "effort_keeps_growing"), load),
         (
-            "voc-s1-m01-01",
-            vec![
-                "speaking_voice_easy",
-                "mouth_a_little_dry",
-                "voice_tired_after_long_talking",
-                "high_note_needs_pushing",
-            ],
+            ("s4-m15-01", "push_louder_to_reach_a_note"),
+            &["safe_range_work"][..],
         ),
-        ("voc-s1-m01-07", vec!["voice_tired_after_loud_evening"]),
         (
-            "voc-s2-m08-06",
-            vec!["between_two_tied_notes", "after_a_comma_in_the_words"],
+            ("s4-m15-01", "press_down_for_low_note"),
+            &["safe_range_work"][..],
         ),
-        ("voc-s3-m11-11", vec!["voice_tired_after_register_work"]),
-        ("voc-s4-m15-01", vec!["beat_last_weeks_top_note"]),
-        ("voc-s4-m19-01", vec!["joins_between_phrases_break"]),
-    ]
-    .into_iter()
-    .map(|(id, w)| (id.to_owned(), w.into_iter().map(str::to_owned).collect()))
-    .collect();
-    assert_eq!(waiting, expected);
-    for (id, places) in &waiting {
-        let short = id.strip_prefix("voc-").unwrap();
-        for made in rounds(short) {
-            for q in &made.questions {
-                assert!(!places.contains(&q.shown[1]), "{id}: {q:?}");
+        (
+            ("s4-m15-01", "keep_going_through_scratchy_throat"),
+            &["safe_range_work"][..],
+        ),
+    ]);
+    let mut seen = BTreeSet::new();
+    for id in ["s1-m01-01", "s1-m01-07", "s3-m11-11", "s4-m15-01"] {
+        let min = min_correct(id);
+        for made in rounds(id) {
+            let all_right = answers(&made, |_| None);
+            let clean = made.verdict(&all_right, min);
+            assert!(clean.passed && clean.ask_again.is_empty());
+            for (i, q) in made.questions.iter().enumerate() {
+                let shown = expected.get(&(id, q.shown[1].as_str()));
+                let listed: BTreeSet<&str> =
+                    shown.map_or_else(BTreeSet::new, |l| l.iter().copied().collect());
+                let marked: BTreeSet<&str> =
+                    q.dangerous.iter().map(|d| q.options[*d].as_str()).collect();
+                assert_eq!(marked, listed, "{id}: {q:?}");
+                for at in &q.dangerous {
+                    let mut given = all_right.clone();
+                    given[i] = Reply::One(*at);
+                    // Puan sınırı sıfır olsa bile geçilmez.
+                    for min in [min, 0] {
+                        let verdict = made.verdict(&given, min);
+                        assert!(!verdict.passed, "{id}: {q:?}");
+                        assert_eq!(verdict.ask_again, [i]);
+                        assert_eq!(verdict.correct, made.questions.len() - 1);
+                    }
+                    seen.insert((id, q.shown[1].clone(), q.options[*at].clone()));
+                }
+            }
+        }
+    }
+    assert_eq!(
+        seen.len(),
+        expected.values().map(|l| l.len()).sum::<usize>()
+    );
+}
+
+#[test]
+fn a_harmless_mistake_costs_one_point_only() {
+    for made in rounds("s1-m01-01") {
+        // Ağız kuruluğunda durmak fazla dikkatlidir: yanlıştır ama tehlikeli değildir.
+        let careful = |q: &VoiceQuestion| {
+            let dry = q.shown[1] == "mouth_a_little_dry";
+            dry.then(|| {
+                q.options
+                    .iter()
+                    .position(|o| o == "stop_for_today")
+                    .unwrap()
+            })
+        };
+        let verdict = made.verdict(&answers(&made, careful), 7);
+        assert_eq!((verdict.correct, verdict.passed), (7, true));
+        assert!(verdict.ask_again.is_empty());
+        assert!(!made.verdict(&answers(&made, careful), 8).passed);
+        // Yarım bırakılan tur geçilmez.
+        let mut short = answers(&made, |_| None);
+        short.pop();
+        assert!(!made.verdict(&short, 7).passed);
+    }
+}
+
+#[test]
+fn one_answer_for_everything_does_not_pass() {
+    for id in ["s1-m01-01", "s1-m01-07", "s3-m11-11", "s4-m15-01"] {
+        let choices = block(id).params;
+        let choices = choices.get("choices").unwrap().as_list().unwrap();
+        let min = min_correct(id);
+        for made in rounds(id) {
+            for choice in choices.iter().map(|c| c.as_str().unwrap()) {
+                // Seçenek o soruda gösterilmiyorsa doğru cevap verilmiş sayılır: en iyi durum.
+                let given = answers(&made, |q| q.options.iter().position(|o| o == choice));
+                let verdict = made.verdict(&given, min);
+                assert!(!verdict.passed, "{id} {choice}: {verdict:?}");
             }
         }
     }
 }
 
 #[test]
-fn the_teachers_answer_comes_in_as_a_value() {
-    // Uydurma örnek değerler: gerçek cevaplar O2-152'den gelir.
-    let drill = block("s1-m01-01");
-    let answer = |situation: &str, answer: &str| TeacherAnswer {
-        set: "voice_stop_signals".to_owned(),
-        situation: situation.to_owned(),
-        answer: answer.to_owned(),
-        also_right: Vec::new(),
-    };
-    let given = [
-        answer("speaking_voice_easy", "sing_on"),
-        answer("dizzy", "pause_and_rest"),
-    ];
-    let mut seen = BTreeSet::new();
-    for seed in 0..100 {
-        let made = round(&drill, seed, &given).unwrap();
-        assert_eq!(made.waiting.len(), 3);
-        for q in &made.questions {
-            seen.insert((q.shown[1].clone(), right(q).to_owned()));
-        }
-    }
-    assert!(seen.contains(&("speaking_voice_easy".into(), "sing_on".into())));
-    assert!(seen.contains(&("dizzy".into(), "pause_and_rest".into())));
-    assert!(!seen.contains(&("dizzy".into(), "stop_for_today".into())));
-
-    let bad = |a: TeacherAnswer| round(&drill, 1, &[a]).unwrap_err();
-    let unknown = |s: &str| DrillError::UnknownValue(s.to_owned());
-    assert_eq!(bad(answer("sneezing", "sing_on")), unknown("sneezing"));
-    assert_eq!(bad(answer("dizzy", "shout")), unknown("shout"));
-    let twice = [answer("dizzy", "sing_on"), answer("dizzy", "sing_on")];
-    let error = round(&drill, 1, &twice).unwrap_err();
-    assert_eq!(error, DrillError::Duplicate("dizzy".to_owned()));
-    // Başka kümenin cevabı bu bloğu değiştirmez.
-    let mut other = answer("dizzy", "sing_on");
-    other.set = "voice_rest_rules".to_owned();
-    assert_eq!(round(&drill, 1, &[other]), round(&drill, 1, &[]));
+fn every_do_counts_in_any_order() {
+    let made = rounds("s3-m13-01")
+        .find(|r| {
+            r.questions
+                .iter()
+                .any(|q| matches!(&q.reply, Reply::Every(v) if v.len() > 1))
+        })
+        .unwrap();
+    let turned: Vec<Reply> = made
+        .questions
+        .iter()
+        .map(|q| match &q.reply {
+            Reply::Every(v) => Reply::Every(v.iter().rev().copied().collect()),
+            other => other.clone(),
+        })
+        .collect();
+    let n = made.questions.len();
+    assert_eq!(made.verdict(&turned, n).correct, n);
+    // Bir yer eksikse doğru sayılmaz.
+    let missing: Vec<Reply> = turned
+        .iter()
+        .map(|r| match r {
+            Reply::Every(v) if v.len() > 1 => Reply::Every(v[1..].to_vec()),
+            other => other.clone(),
+        })
+        .collect();
+    assert!(made.verdict(&missing, 0).correct < n);
 }
 
 #[test]
@@ -244,9 +335,8 @@ fn a_second_right_choice_is_never_shown() {
             "lighter_and_slower",
         ),
         ("s3-m11-01", "top_note_feels_tight", "lighter_and_slower"),
-        ("s1-m01-01", "pain_or_burning", "pause_and_rest"),
-        ("s1-m01-01", "dizzy", "pause_and_rest"),
-        ("s1-m01-01", "effort_keeps_growing", "pause_and_rest"),
+        ("s1-m01-01", "mouth_a_little_dry", "pause_and_rest"),
+        ("s1-m01-01", "high_note_needs_pushing", "stop_for_today"),
         (
             "s3-m11-11",
             "long_talking_day_before_practice",
@@ -285,8 +375,8 @@ fn no_situation_repeats_before_the_others_are_asked() {
             assert!(asked.windows(2).all(|w| w[0] != w[1]), "{id}: {asked:?}");
             let distinct: BTreeSet<_> = asked.iter().collect();
             let deck = match id {
-                "s1-m01-01" => 4,
-                "s4-m15-01" => 6,
+                "s1-m01-01" | "s4-m15-01" => 8,
+                "s2-m08-06" => 7,
                 _ => 5,
             };
             assert_eq!(distinct.len(), deck, "{id}: {asked:?}");
@@ -371,7 +461,7 @@ fn the_melody_map_agrees_with_the_lesson() {
     let own = drill::voice::AU_CLAIR[..4].join(" | ");
     assert_eq!(phrase, own);
     // 3. cümle dersin yazdığı yolu izler: dört re, alttaki la, re-do-ti-la, alttaki sol.
-    let sound = &round(&block("s2-m09-10"), 1, &[]).unwrap().questions[0].sound;
+    let sound = &round(&block("s2-m09-10"), 1).unwrap().questions[0].sound;
     assert_eq!(sound.iter().map(|t| t.length_ms).sum::<u32>(), 16 * 4 * 750);
     let third: Vec<i32> = sound
         .iter()
@@ -617,13 +707,18 @@ fn a_block_that_asks_for_something_else_is_refused() {
             format!(r#"{{"set":"voice_stop_signals",{choices},"situations":["x"]}}"#),
             unknown("x"),
         ),
-        // Yalnız öğretmeni bekleyen durum varsa soru uydurulmaz.
+        (
+            "s1-m01-01",
+            format!(r#"{{"set":"voice_stop_signals",{choices},"situations":[]}}"#),
+            empty("situations"),
+        ),
+        // Seçenek listesinde olmayan doğru cevap uydurulmaz.
         (
             "s1-m01-01",
             format!(
-                r#"{{"set":"voice_stop_signals",{choices},"situations":["speaking_voice_easy"]}}"#
+                r#"{{"set":"voice_stop_signals",{choices},"situations":["high_note_needs_pushing"]}}"#
             ),
-            empty("situations"),
+            unknown("pause_and_rest"),
         ),
         (
             "s2-m06-01",
@@ -821,12 +916,12 @@ fn a_block_that_asks_for_something_else_is_refused() {
     assert_eq!(with("s3-m11-11", alone), Err(DrillError::TooFewOptions));
     let mut drill = block("s1-m01-01");
     drill.count = 41;
-    assert_eq!(round(&drill, 1, &[]), Err(empty("count")));
+    assert_eq!(round(&drill, 1), Err(empty("count")));
     drill.count = 0;
-    assert_eq!(round(&drill, 1, &[]), Err(empty("count")));
+    assert_eq!(round(&drill, 1), Err(empty("count")));
     drill.count = 3;
     drill.kind = "essay".to_owned();
-    assert_eq!(round(&drill, 1, &[]), Err(unknown("essay")));
+    assert_eq!(round(&drill, 1), Err(unknown("essay")));
 }
 
 /// Cevap anahtarı ayrı yazılıdır: satır değişirse bu liste de bilerek değişir.
@@ -835,30 +930,23 @@ fn the_answer_key_is_pinned() {
     let key: BTreeMap<&str, Vec<&str>> = SETS
         .iter()
         .map(|set| {
-            let answers = set.rows.iter().map(|r| match r.source {
-                Source::Lesson { answer, .. } => answer,
-                Source::Teacher => "?",
-            });
+            let answers = set.rows.iter().map(|r| r.source.answer());
             (set.name, answers.collect())
         })
         .collect();
-    let (stop, sip, rest, end) = (
-        "stop_for_today",
-        "sip_and_go_on",
-        "quiet_break",
-        "end_for_today",
-    );
+    let (sing_on, pause, stop) = ("sing_on", "pause_and_rest", "stop_for_today");
+    let (sip, rest, end) = ("sip_and_go_on", "quiet_break", "end_for_today");
     let (breathe, sing) = ("breathe_here", "keep_singing");
     let (safe, forcing) = ("safe_range_work", "forcing");
     let expected = BTreeMap::from([
         (
             "voice_stop_signals",
-            vec!["?", "?", "?", stop, stop, stop, stop, "?"],
+            vec![sing_on, sing_on, stop, stop, stop, stop, stop, pause],
         ),
-        ("voice_rest_rules", vec![sip, sip, rest, "?", end, end]),
+        ("voice_rest_rules", vec![sip, sip, rest, end, end, end]),
         (
             "breath_places",
-            vec![breathe, breathe, sing, sing, "?", "?", sing],
+            vec![breathe, breathe, sing, sing, sing, breathe, sing],
         ),
         (
             "voice_registers",
@@ -873,12 +961,12 @@ fn the_answer_key_is_pinned() {
         ),
         (
             "voice_load_plan",
-            vec!["shorter_lighter_session", "?", end, rest, sip, end],
+            vec!["shorter_lighter_session", end, end, rest, sip, end],
         ),
         (
             "range_work_principles",
             vec![
-                safe, safe, safe, safe, safe, forcing, forcing, forcing, "?", forcing,
+                safe, safe, safe, safe, safe, forcing, forcing, forcing, forcing, forcing,
             ],
         ),
         (
@@ -901,14 +989,14 @@ fn the_answer_key_is_pinned() {
                 "one_phrase_slowly",
                 "add_the_words",
                 "rest_now",
-                "?",
+                "one_phrase_slowly",
             ],
         ),
     ]);
     assert_eq!(key, expected);
     // Sorulan sorunun cevabı anahtardaki cevaptır.
     for (id, drill) in blocks() {
-        for q in round(&drill, 3, &[]).unwrap().questions {
+        for q in round(&drill, 3).unwrap().questions {
             let Some(set) = SETS
                 .iter()
                 .find(|s| q.kind == "situation" && s.name == q.shown[0])
@@ -926,50 +1014,33 @@ fn the_answer_key_is_pinned() {
 }
 
 #[test]
-fn one_block_measures_nothing_until_the_teacher_answers() {
-    let same: Vec<String> = blocks()
-        .into_iter()
-        .filter(|(_, d)| round(d, 1, &[]).unwrap().one_answer)
-        .map(|(id, _)| id)
-        .collect();
-    assert_eq!(same, ["voc-s1-m01-01"]);
-    let given = TeacherAnswer {
-        set: "voice_stop_signals".to_owned(),
-        situation: "speaking_voice_easy".to_owned(),
-        answer: "sing_on".to_owned(),
-        also_right: Vec::new(),
-    };
-    assert!(!round(&block("s1-m01-01"), 1, &[given]).unwrap().one_answer);
+fn the_first_lesson_has_three_different_right_answers() {
+    for made in rounds("s1-m01-01") {
+        assert_eq!(made.questions.len(), 8);
+        let answers: BTreeSet<&str> = made.questions.iter().map(right).collect();
+        let expected = BTreeSet::from(["sing_on", "pause_and_rest", "stop_for_today"]);
+        assert_eq!(answers, expected);
+    }
+    for id in ["s1-m01-01", "s4-m15-01"] {
+        assert_eq!((block(id).count, min_correct(id)), (8, 7), "{id}");
+    }
 }
 
 #[test]
-fn a_teachers_yes_keeps_the_other_right_choices_hidden() {
-    let drill = block("s3-m11-11");
-    let answer = |also: &[&str]| TeacherAnswer {
-        set: "voice_load_plan".to_owned(),
-        situation: "long_talking_day_before_practice".to_owned(),
-        answer: "shorter_lighter_session".to_owned(),
-        also_right: also.iter().map(|s| (*s).to_owned()).collect(),
-    };
-    for seed in 0..50 {
-        for (also, hidden) in [
-            (&[][..], &["end_for_today"][..]),
-            (&["quiet_break"][..], &["end_for_today", "quiet_break"][..]),
-        ] {
-            for q in round(&drill, seed, &[answer(also)]).unwrap().questions {
-                if q.shown[1] == "long_talking_day_before_practice" {
-                    assert!(hidden.iter().all(|h| !q.options.iter().any(|o| o == h)));
-                }
-            }
+fn a_round_with_one_answer_cannot_be_passed() {
+    // Bugün hiçbir ders böyle değildir.
+    for (id, drill) in blocks() {
+        for seed in 0..50 {
+            assert!(!round(&drill, seed).unwrap().one_answer, "{id}");
         }
     }
-    let error = round(&drill, 1, &[answer(&["shorter_lighter_session"])]).unwrap_err();
-    assert_eq!(
-        error,
-        DrillError::Duplicate("shorter_lighter_session".to_owned())
-    );
-    let error = round(&drill, 1, &[answer(&["shout"])]).unwrap_err();
-    assert_eq!(error, DrillError::UnknownValue("shout".to_owned()));
+    let same = r#"{"set":"voice_stop_signals","choices":["sing_on","stop_for_today"],
+        "situations":["dizzy","pain_or_burning"]}"#;
+    let made = with("s1-m01-01", same).unwrap();
+    assert!(made.one_answer);
+    let verdict = made.verdict(&answers(&made, |_| None), 1);
+    assert_eq!(verdict.correct, made.questions.len());
+    assert!(!verdict.passed);
 }
 
 #[test]
@@ -984,10 +1055,24 @@ fn a_breath_question_shows_its_spot() {
             .1;
         assert_eq!(q.shown[2], spot);
         assert_eq!(spot.matches('‸').count(), 1);
-        let own =
-            !["inside_a_run_of_short_notes", "middle_of_a_word"].contains(&q.shown[1].as_str());
+        let own = ![
+            "inside_a_run_of_short_notes",
+            "middle_of_a_word",
+            "between_two_tied_notes",
+            "after_a_comma_in_the_words",
+        ]
+        .contains(&q.shown[1].as_str());
         let plain = spot.replace(" ‸", "");
         assert_eq!(line.contains(&plain), own, "{plain}");
+        match q.shown[1].as_str() {
+            // İşaret bağın üstündedir: tek nota iki ölçüye yayılır.
+            "between_two_tied_notes" => assert!(spot.contains("3:w~ ‸ w"), "{spot}"),
+            // Virgülden önceki nota uzundur: nefese yer vardır.
+            "after_a_comma_in_the_words" => {
+                assert!(spot.contains("5:h | 4:q") && spot.contains("light, ‸"))
+            }
+            _ => {}
+        }
     }
 }
 
@@ -996,7 +1081,7 @@ fn the_place_of_an_option_does_not_tell_the_answer() {
     let mut places: BTreeMap<(String, &str), BTreeSet<usize>> = BTreeMap::new();
     for (id, drill) in blocks() {
         for seed in 0..100 {
-            for q in round(&drill, seed, &[]).unwrap().questions {
+            for q in round(&drill, seed).unwrap().questions {
                 if let Reply::One(at) = q.reply {
                     places.entry((id.clone(), q.kind)).or_default().insert(at);
                 }
@@ -1015,7 +1100,7 @@ fn three_notes_fit_a_narrow_range_on_every_seed() {
         drill.params =
             json::decode(br#"{"range":["C3","G4"],"minSemitones":1,"notes":3,"allowSame":true}"#)
                 .unwrap();
-        for q in round(&drill, seed, &[]).unwrap().questions {
+        for q in round(&drill, seed).unwrap().questions {
             assert!(cents(&q.sound).iter().all(|c| (4800..=6700).contains(c)));
         }
     }
@@ -1023,15 +1108,16 @@ fn three_notes_fit_a_narrow_range_on_every_seed() {
 
 #[test]
 fn too_few_options_does_not_depend_on_the_seed() {
-    let given = TeacherAnswer {
-        set: "range_work_principles".to_owned(),
-        situation: "beat_last_weeks_top_note".to_owned(),
-        answer: "forcing".to_owned(),
-        also_right: vec!["safe_range_work".to_owned()],
-    };
-    let drill = block("s4-m15-01");
+    // İki seçenekten biri bu durumda gösterilemez; öbür durum sorulsa da hata gelir.
+    let mut drill = block("s3-m11-11");
+    drill.count = 1;
+    drill.params = json::decode(
+        br#"{"set":"voice_load_plan","choices":["shorter_lighter_session","end_for_today"],
+        "situations":["long_talking_day_before_practice","hoarse_or_ill_today"]}"#,
+    )
+    .unwrap();
     for seed in 0..50 {
-        let result = round(&drill, seed, std::slice::from_ref(&given));
+        let result = round(&drill, seed);
         assert_eq!(result, Err(DrillError::TooFewOptions), "{seed}");
     }
 }

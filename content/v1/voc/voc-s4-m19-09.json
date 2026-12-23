@@ -26,8 +26,8 @@
       "tr": "İtalyanca ünlüler, çalıştığın beş ünlü gibi saftır: 'a', 'e', 'i', 'o', 'u'. Her ünsüzü kısa tut ki ünlüler uzun kalsın."
     },
     {
-      "en": "Sing it on 'ah' until the notes are secure, then add the words. The screen shows them under the notes with the breath marks. If the top notes are not comfortable, sing them an octave lower.",
-      "tr": "Notalar oturana kadar 'a' ile söyle, sonra sözleri ekle. Ekran sözleri notaların altında, nefes işaretleriyle gösterir. Üst notalar rahat değilse onları bir oktav aşağıda söyle."
+      "en": "Sing it on 'ah' until the notes are secure, then add the words. The screen shows them under the notes with the breath marks. If a phrase goes too high, leave it out or sing the whole phrase an octave lower.",
+      "tr": "Notalar oturana kadar 'a' ile söyle, sonra sözleri ekle. Ekran sözleri notaların altında, nefes işaretleriyle gösterir. Bir cümle fazla tizleşiyorsa onu atla ya da cümlenin tamamını bir oktav pes söyle."
     }
   ],
   "referenceAudio": {
@@ -74,8 +74,8 @@
       "tr": "Çizgi ünsüzlerin içinden geçerken bağlı kaldı."
     },
     {
-      "en": "I breathed only at the breath marks.",
-      "tr": "Yalnız nefes işaretlerinde nefes aldım."
+      "en": "I breathed at the marks and wherever else I needed to.",
+      "tr": "İşaretlerde ve ihtiyaç duyduğum her yerde nefes aldım."
     },
     {
       "en": "My line matched the reference at the slow tempo.",
