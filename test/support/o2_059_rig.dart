@@ -90,8 +90,14 @@ class FakeStore implements PurchaseAdapter {
     return answer;
   }
 
+  /// While set, a payment is asked for and does not start.
+  Object? buyError;
+
   @override
-  Future<void> startPurchase(StoreProductRef offer) async => bought.add(offer);
+  Future<void> startPurchase(StoreProductRef offer) async {
+    bought.add(offer);
+    if (buyError case final error?) throw error;
+  }
 
   @override
   Future<void> restore() async {

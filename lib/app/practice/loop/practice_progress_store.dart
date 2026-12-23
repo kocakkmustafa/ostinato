@@ -147,12 +147,12 @@ final class V1PracticeRecord {
       lastRunAt: date('lastRunAt'),
       passedAt: passedAt,
       passedBpm: json['passedBpm'] as int?,
-      passedCriteria: format1 ? null : json['passedCriteria'] as int?,
+      passedCriteria: json['passedCriteria'] as int?,
       completedAt: legacy ? passedAt : date('completedAt'),
       completedBpm: legacy
           ? json['passedBpm'] as int?
           : json['completedBpm'] as int?,
-      completedCriteria: format1 ? null : json['completedCriteria'] as int?,
+      completedCriteria: json['completedCriteria'] as int?,
       generation: format1 ? null : json['generation'] as int?,
     );
   }

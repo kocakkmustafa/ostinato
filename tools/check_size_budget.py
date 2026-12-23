@@ -41,6 +41,14 @@ RENEWAL_FIELDS = ("row", "decision", "ticket", "reason", "date",
                   "previous_bytes", "new_bytes", "ci_run", "ci_job")
 DECISION_RE = re.compile(r"^H-\d+$")
 
+# O2-145: the one agreed raise of the native library (practice judge, piano keys, voice drills):
+# row -> (ceiling before, ceiling after). Exactly this step passes, once: when it is on main, the
+# ceiling before is another one. A test locks the table.
+AGREED_RAISES = {
+    "android.libostinato_native_arm64": (254203, 374374),
+    "ios.ostinato_native_framework": (543498, 744480),
+}
+
 
 class Unreadable(Exception):
     """Girdi okunamadı/bozuk/boş: yeşil sayılmaz (çıkış 2)."""
@@ -289,6 +297,8 @@ def compare_to_base(base_baseline, baseline):
             problems.append(f"CEILING_RAISED: {rid}: tavan hesaplanamadı")
             continue
         if new_eff <= old_eff:
+            continue
+        if AGREED_RAISES.get(rid) == (old_eff, new_eff):
             continue
         brand_new_exception = rid in new_exceptions and rid not in old_exceptions
         if brand_new_exception:
