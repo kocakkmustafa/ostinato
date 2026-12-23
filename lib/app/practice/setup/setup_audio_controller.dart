@@ -189,8 +189,7 @@ final class SetupAudioController extends ChangeNotifier {
         _fail(reason);
       case AudioStopped():
         _fail('stopped');
-      case AudioCalibrating()
-          when _task == _Task.room && isCaptureClockJump(s):
+      case AudioCalibrating() when _task == _Task.room && isCaptureClockJump(s):
         // The room check only reads levels. (The delay measurement looks at
         // the clock itself, chunk by chunk.)
         break;
