@@ -359,13 +359,14 @@ class PianoStaffPainter extends CustomPainter {
   }
 
   void _chord(Canvas canvas, String name, Offset at, double h) {
+    final letterSize = 3.6 * h;
     (TextPainter(
       text: TextSpan(
         text: name,
         style: TextStyle(
           fontFamily: 'Hanken Grotesk',
           color: palette.ink,
-          fontSize: 3.6 * h, // boyut-yok: porteye göre ölçekli yazı
+          fontSize: letterSize, // boyut-yok: porteye göre ölçekli yazı
           fontWeight: FontWeight.w700,
           height: 1,
         ),
