@@ -26,8 +26,8 @@
       "tr": "Re'den la'ya da beşlidir, alttaki sol'den re'ye de."
     },
     {
-      "en": "Use headphones for the drone so the microphone hears only your voice.",
-      "tr": "Dronu kulaklıkla dinle; mikrofon yalnız senin sesini duysun."
+      "en": "The microphone stays off while the drone plays, so nothing is measured then.",
+      "tr": "Dron çalarken mikrofon kapalı kalır; bu yüzden o sırada hiçbir şey ölçülmez."
     }
   ],
   "referenceAudio": {
