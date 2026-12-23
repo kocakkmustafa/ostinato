@@ -69,9 +69,16 @@ void main() {
       expect({for (final op in sent) op['baseTag']}, {base});
       expect(service.runs(anna, lesson1), 2);
 
-      // The same request once more, late: refused by its old base.
-      final late = service.store(anna, sent.last);
-      expect(late['outcome'], 'conflict');
+      expect({
+        for (final op in sent) op['operationId'],
+      }, hasLength(sent.length));
+
+      // The last request once more: known by its id. An earlier one, late: it
+      // was built on an older state. Neither writes anything.
+      final stored = service.of(anna)[lesson1]!['versionTag'];
+      expect(service.store(anna, sent.last)['outcome'], 'applied');
+      expect(service.store(anna, sent.first)['outcome'], 'conflict');
+      expect(service.of(anna)[lesson1]!['versionTag'], stored);
       expect(service.runs(anna, lesson1), 2);
     });
   });
