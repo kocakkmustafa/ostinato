@@ -124,7 +124,7 @@
             "varyVolume": true
           }
         },
-        "source": "Görev metni, bölüm 2: \"or the on-screen 'Same or different?' set instead\"; ayarlar ear-s1-m02-02'den."
+        "source": "Görev metni, bölüm 2: \"plus the on-screen 'Same or different?' set\"; ayarlar ear-s1-m02-02'den."
       },
       {
         "goBack": ["ear-s1-m02-04"],
@@ -140,7 +140,7 @@
             "tr": "6 notayı kendi oktavımda geri söyledim."
           }
         ],
-        "source": "Görev metni, bölüm 2: \"plus 6 notes sung back in your own octave\" (şarkı ölçülmez)."
+        "source": "Görev metni, bölüm 2: \"singing 6 notes back is your own check\" (şarkı ölçülmez)."
       },
       {
         "goBack": ["ear-s1-m03-06"],

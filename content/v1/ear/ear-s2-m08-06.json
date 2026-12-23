@@ -134,7 +134,7 @@
             "tr": "Yeni bir dört ölçülük satırı sabit ♩=60'ta söyledim."
           }
         ],
-        "source": "Görev metni, bölüm 3: \"sight-sing one new four-bar line\" (şarkı ölçülmez)."
+        "source": "Görev metni, bölüm 3: \"sing one new four-bar line\" (şarkı ölçülmez)."
       },
       {
         "goBack": ["ear-s2-m08-05"],
@@ -166,7 +166,7 @@
             "range": "C4-G5"
           }
         },
-        "source": "Görev metni: \"choose the on-screen version: you hear a line and choose which of two staves it matches\"."
+        "source": "Görev metni: \"hear a line and choose which of two staves it matches\"."
       }
     ],
     "pass": { "levelDefault": true, "minCorrect": 7 }
