@@ -59,6 +59,15 @@ class CaptureClockTest {
     assertEquals((1_000_000 + us(index.toLong() * block)).toDouble(), start.toDouble(), 2_000.0)
   }
 
+  /** The first read comes 800 ms late; the sound that waited is then read at once. */
+  @Test fun soundThatWaitedAtTheStartDoesNotMoveTheRecording() {
+    val late = List(60) { maxOf(0L, 800_000L - us(it.toLong() * block)) }
+    val starts = starts(late, settleMs = CaptureClock.SETTLE_MS)
+    assertTrue("${starts.size}", starts.size >= 40)
+    val off = starts.map { (i, start) -> start - 1_000_000 - us(i.toLong() * block) }
+    assertTrue("$off", off.all { it in -2_000..2_000 })
+  }
+
   @Test fun aSlowlyDriftingClockIsFollowed() {
     // 200 µs per second between the two clocks, for ten minutes.
     val late = List(7_000) { us(it.toLong() * block) / 5_000 }

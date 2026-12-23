@@ -50,6 +50,13 @@ internal class PlaybackOverlapTracker(
   companion object { const val DEFAULT_TAIL_NS = 300_000_000L }
 }
 
+/** Until when the queued cues may have been audible. For a recorded buffer that is read late: what
+ * plays now says nothing about the moment it was recorded. */
+internal class CueTimes(private val nowNs: () -> Long = System::nanoTime) {
+  fun queued(frames: Int, sampleRate: Int) {}
+  fun mayBeHeardAt(atUs: Long): Boolean = true
+}
+
 /** Duplex attributes are a deliberate, documented choice (docs/practice/F2.1-ses-oturumu.md):
  * media usage/music content, so the volume keys and focus semantics are those of music. */
 internal fun practiceCueAttributes(): AudioAttributes = AudioAttributes.Builder()
@@ -70,6 +77,7 @@ internal class AndroidDuplexPort(
     Thread(task, "ostinato-cue-writer").apply { isDaemon = true }
   }
   private val pendingCues = AtomicInteger(0)
+  private val cueTimes = CueTimes()
   // F2.2 click stream. While it runs it owns the writer thread; cues are mixed into it instead of
   // being appended (an appended cue would shift every later click).
   private val lock = Any()
@@ -227,7 +235,10 @@ internal class AndroidDuplexPort(
     }
   }
 
+  override fun cueMayBeHeardAt(atUs: Long): Boolean = cueTimes.mayBeHeardAt(atUs)
+
   override fun playCue(pcm: ShortArray) {
+    cueTimes.queued(pcm.size, track.sampleRate)
     synchronized(lock) {
       if (metronomeRunning) {
         if (pendingCues.incrementAndGet() > MAX_PENDING_CUES) {
