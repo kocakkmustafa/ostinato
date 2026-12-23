@@ -234,6 +234,30 @@ void main() {
     expect(shown(t), id);
   });
 
+  testWidgets('the lesson that was just played stays when the answer comes '
+      'by itself', (t) async {
+    final question = _Question();
+    final rig = await show(t, question);
+    final id = shown(t);
+    await t.ensureVisible(find.byKey(const Key('practice-start')));
+    await t.tap(find.byKey(const Key('practice-start')));
+    await frames(t);
+    await t.pump(const Duration(seconds: 3));
+    await frames(t);
+    await t.runAsync(() async => rig.controller!.stop());
+    await frames(t);
+    expect(rig.controller!.running, isFalse);
+    expect(find.byKey(notice), findsOneWidget);
+    await t.tap(find.byKey(retry));
+    await frames(t);
+    expect(shown(t), id);
+    question.answer = true;
+    await t.pump(const Duration(minutes: 1));
+    await frames(t);
+    expect(find.byKey(notice), findsNothing);
+    expect(shown(t), id, reason: 'never under the learner');
+  });
+
   testWidgets('Play refused on a paid lesson: said, no purchase page, and the '
       'line goes by itself', (t) async {
     final question = _Question()..answer = true;

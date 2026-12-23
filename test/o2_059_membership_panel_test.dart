@@ -12,6 +12,7 @@ import 'package:ostinato/app/app_locale.dart';
 import 'package:ostinato/app/app_translation_catalog.dart';
 import 'package:ostinato/app/membership_copy.dart';
 import 'package:ostinato/app/membership_purchase_hub.dart';
+import 'package:ostinato/app/membership_resume.dart';
 import 'package:ostinato/app/ostinato_membership_page.dart';
 import 'package:ostinato/app/ui_copy.dart';
 
@@ -64,7 +65,11 @@ class _Panel {
     return panel;
   }
 
-  Future<void> open({String tag = 'en', double textScale = 1}) => t.pumpWidget(
+  Future<void> open({
+    String tag = 'en',
+    double textScale = 1,
+    MembershipResume? resume,
+  }) => t.pumpWidget(
     MaterialApp(
       key: UniqueKey(),
       theme: ThemeData(platform: TargetPlatform.iOS),
@@ -82,6 +87,7 @@ class _Panel {
       home: OstinatoMembershipPage(
         account: account,
         purchaseHub: hub,
+        resume: resume,
         accountPageBuilder: _accountPage,
       ),
     ),
@@ -507,7 +513,133 @@ void main() {
     });
   });
 
+  group('never a second payment', () {
+    testWidgets('"Choose" while the first purchase is still being '
+        'checked', (t) async {
+      final p = await _Panel.make(t);
+      await p.open();
+      await t.pumpAndSettle();
+      p.server.gate = Completer<void>();
+      p.store.controller.add(event(StorePurchaseKind.purchased));
+      await t.pump();
+      await t.tap(p.choose.last);
+      await t.pump();
+      expect(p.store.bought, isEmpty);
+      p.account.active = true;
+      p.server.gate!.complete();
+      await t.pumpAndSettle();
+      expect(p.store.bought, isEmpty);
+      expect(p.server.asked, hasLength(1));
+      expect(
+        find.text(p.core(MotionAccountString.yourMembershipActive)),
+        findsOneWidget,
+      );
+    });
+
+    for (final (answer, said) in [
+      (Answer.conflict, MembershipCopy.accountConflict.$1),
+      (Answer.ended, MembershipCopy.purchaseEnded.$1),
+      (Answer.refused, null),
+    ]) {
+      testWidgets('the kept purchase is settled as "${answer.name}": the tap '
+          'ends there and says it; the next tap may buy', (t) async {
+        final p = await _Panel.make(t);
+        await p.open();
+        await t.pumpAndSettle();
+        p.server.answer = Answer.offline;
+        await p.deliver(event(StorePurchaseKind.purchased));
+        p.server.answer = answer;
+        await p.tap(p.choose.first);
+        expect(p.store.bought, isEmpty);
+        expect(
+          find.text(
+            said ?? p.core(MotionAccountString.verificationUnavailable),
+          ),
+          findsOneWidget,
+        );
+        expect(p.canChoose, isTrue);
+        await t.tap(p.choose.first);
+        await t.pump();
+        expect(p.store.bought, hasLength(1));
+      });
+    }
+
+    testWidgets('the store names a waiting purchase again: a hold the person '
+        'lifted stays lifted', (t) async {
+      final p = await _Panel.make(t);
+      await p.open();
+      await t.pumpAndSettle();
+      await p.deliver(event(StorePurchaseKind.pending));
+      expect(p.canChoose, isFalse);
+      await p.refresh();
+      await p.deliver(event(StorePurchaseKind.pending));
+      expect(p.canChoose, isTrue);
+      expect(find.byKey(_pending), findsOneWidget);
+      await t.tap(p.choose.first);
+      await t.pump();
+      await p.deliver(event(StorePurchaseKind.pending));
+      expect(p.canChoose, isFalse, reason: 'a new purchase waits');
+    });
+  });
+
   group('the membership could not be checked', () {
+    testWidgets('it fails when a plan is chosen: said, no payment, and none '
+        'starts by itself later', (t) async {
+      final p = await _Panel.make(t);
+      await p.open();
+      await t.pumpAndSettle();
+      p.account.offline = true;
+      await p.tap(p.choose.first);
+      expect(
+        find.text(p.core(MotionAccountString.membershipVerificationFailed)),
+        findsOneWidget,
+      );
+      expect(p.choose, findsNothing);
+      p.account.offline = false;
+      await t.pump(const Duration(seconds: 5));
+      await t.pumpAndSettle();
+      expect(p.choose, findsNWidgets(2));
+      expect(p.store.bought, isEmpty);
+    });
+
+    testWidgets('a plan chosen before the sign-in is let go when nobody can '
+        'say whether the account is a member', (t) async {
+      final resume = MembershipResume()
+        ..hold(
+          const MembershipIntent.purchase(
+            productId: monthly,
+            planId: 'monthly',
+          ),
+        );
+      final p = await _Panel.make(t, before: (p) => p.account.offline = true);
+      await p.open(resume: resume);
+      await t.pumpAndSettle();
+      p.account.offline = false;
+      await t.pump(const Duration(seconds: 5));
+      await t.pumpAndSettle();
+      expect(p.choose, findsNWidgets(2));
+      expect(p.store.bought, isEmpty);
+    });
+
+    testWidgets('an older "no" does not undo a purchase that just '
+        'opened', (t) async {
+      final p = await _Panel.make(t);
+      await p.open();
+      await t.pumpAndSettle();
+      final gate = p.account.gate = Completer<void>();
+      await t.tap(find.text(p.core(_Panel._refreshKey)));
+      await t.pump();
+      p.store.controller.add(event(StorePurchaseKind.purchased));
+      await t.pump();
+      gate.complete();
+      await t.pumpAndSettle();
+      expect(
+        find.text(p.core(MotionAccountString.yourMembershipActive)),
+        findsOneWidget,
+      );
+      expect(p.choose, findsNothing);
+    });
+
     testWidgets('said, no plans, and the page asks again by itself', (t) async {
       final p = await _Panel.make(t, before: (p) => p.account.offline = true);
       await p.open();

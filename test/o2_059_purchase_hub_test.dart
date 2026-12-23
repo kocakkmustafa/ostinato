@@ -198,6 +198,96 @@ void main() {
     });
   });
 
+  group('the check that is running', () {
+    test('counts as unsettled from the first moment', () async {
+      await make();
+      server.gate = Completer<void>();
+      store.controller.add(event(StorePurchaseKind.purchased));
+      await pumpEventQueue();
+      expect(hub.hasUnsettled, isTrue);
+      final waits = hub.sendKept();
+      server.gate!.complete();
+      await waits;
+      expect(server.asked, hasLength(1), reason: 'joined, not sent twice');
+      expect(hub.hasUnsettled, isFalse);
+    });
+
+    test('the age is stated while it runs: sent again', () async {
+      await make();
+      server
+        ..answer = Answer.ageRequired
+        ..gate = Completer<void>();
+      store.controller.add(event(StorePurchaseKind.purchased));
+      await pumpEventQueue();
+      final joined = hub.sendKept();
+      server.answer = Answer.active;
+      final stated = hub.sendKept(again: true);
+      server.gate!.complete();
+      await joined;
+      await stated;
+      expect(hub.ageRequired, isFalse);
+      expect(store.completed, ['local-1']);
+      expect(opened, 1);
+    });
+
+    test('the purchase of another account is offered once to the next '
+        'account that signs in', () async {
+      await make();
+      await client.auth.setInitialSession(sessionOf(bob));
+      server.answer = Answer.conflict;
+      await deliver(event(StorePurchaseKind.purchased));
+      expect(seen.single.conflict, isTrue);
+      expect(hub.hasUnsettled, isFalse);
+      await hub.catchUp();
+      expect(server.asked, hasLength(1), reason: 'bob has heard it');
+      await client.auth.setInitialSession(sessionOf(alice));
+      server.answer = Answer.active;
+      await hub.catchUp(force: true);
+      expect(server.asked, hasLength(2));
+      expect(store.completed, ['local-1']);
+      expect(opened, 1);
+    });
+
+    test('an older purchase that settles leaves the waiting one', () async {
+      await make();
+      await deliver(event(StorePurchaseKind.pending));
+      server.answer = Answer.ended;
+      await deliver(event(StorePurchaseKind.restored));
+      expect(hub.purchasePending, isTrue);
+    });
+  });
+
+  group('the store does not take the "finished"', () {
+    testWidgets('it hangs: nobody waits for ever, the app asks the server, '
+        'the store is told again on the return', (t) async {
+      await make();
+      store.completeGate = Completer<void>();
+      store.controller.add(event(StorePurchaseKind.purchased));
+      await t.pump(const Duration(seconds: 31));
+      await t.pump();
+      expect(hub.hasUnsettled, isFalse);
+      expect(seen.single.ended, isTrue);
+      expect(opened, 1);
+      store.completeGate = null;
+      unawaited(hub.catchUp());
+      await t.pump();
+      expect(store.completed, ['local-1']);
+      unawaited(hub.catchUp());
+      await t.pump();
+      expect(store.completed, hasLength(1));
+    });
+
+    test('it says that it was finished before: not told again', () async {
+      await make();
+      store.completeError = StateError('no longer available');
+      await deliver(event(StorePurchaseKind.purchased));
+      expect(hub.hasUnsettled, isFalse);
+      expect(opened, 1);
+      await hub.catchUp();
+      expect(server.asked, hasLength(1));
+    });
+  });
+
   group('refund and end', () {
     test('the clock of the phone is behind: settled and finished, the app is '
         'told to ask the server', () async {
@@ -221,7 +311,7 @@ void main() {
       server.gate!.complete();
       await pumpEventQueue();
       expect(store.completed, isEmpty);
-      expect(seen.single.ended, isFalse);
+      expect(seen, isEmpty, reason: 'nothing to say to bob');
       expect(opened, 0);
       expect(hub.hasUnsettled, isFalse, reason: 'not the purchase of bob');
       await client.auth.setInitialSession(sessionOf(alice));
@@ -300,11 +390,14 @@ void main() {
       expect(store.restores, 2);
     });
 
-    test('a member and a signed-out phone ask nothing', () async {
+    test('a remembered member is asked for at launch only, a signed-out '
+        'phone never', () async {
       await make(android: true);
       account.remembered = true;
-      await hub.catchUp(force: true);
+      await hub.catchUp();
       expect(store.restores, 0);
+      await hub.catchUp(force: true);
+      expect(store.restores, 1, reason: 'the answer may be days old');
       await client.auth.setInitialSession(sessionOf(bob));
       hub.dispose();
       await client.dispose();
@@ -448,6 +541,11 @@ void main() {
           expect(wiredStore.restores, android ? 1 : 0);
           expect(wiredStore.controller.hasListener, isTrue);
           expect(connection.membershipOpened!.value, 0);
+          server.answer = Answer.offline;
+          wiredStore.controller.add(event(StorePurchaseKind.purchased));
+          await t.runAsync(pumpEventQueue);
+          expect(server.asked, hasLength(1));
+          server.answer = Answer.active;
 
           t.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
           t.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
@@ -457,6 +555,7 @@ void main() {
             android ? 1 : 0,
             reason: 'not asked again within five minutes',
           );
+          expect(server.asked, hasLength(2), reason: 'the kept one is sent');
 
           connection.disposeBinding!();
           expect(wiredStore.controller.hasListener, isFalse);

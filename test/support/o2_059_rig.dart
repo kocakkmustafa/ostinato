@@ -97,9 +97,16 @@ class FakeStore implements PurchaseAdapter {
     held.forEach(controller.add);
   }
 
+  /// While set, the store answers "finished" only after it.
+  Completer<void>? completeGate;
+  Object? completeError;
+
   @override
-  Future<void> complete(StorePurchaseUpdate update) async =>
-      completed.add(update.localHandle);
+  Future<void> complete(StorePurchaseUpdate update) async {
+    await completeGate?.future;
+    if (completeError case final error?) throw error;
+    completed.add(update.localHandle);
+  }
 }
 
 enum Answer { active, ended, ageRequired, offline, refused, conflict }
@@ -192,14 +199,19 @@ class FakeAccount extends MotionAccountClient {
   int refreshed = 0;
   int asked = 0;
 
+  /// While set, the membership answer waits for it.
+  Completer<void>? gate;
+
   @override
   Future<bool> hasActiveMembership() async => (await membershipStatus()).active;
 
   @override
   Future<MotionMembershipStatus> membershipStatus() async {
     asked++;
+    final now = active;
+    await gate?.future;
     if (offline) throw StateError('offline');
-    return MotionMembershipStatus(active: active, anyActive: active);
+    return MotionMembershipStatus(active: now, anyActive: now);
   }
 
   @override

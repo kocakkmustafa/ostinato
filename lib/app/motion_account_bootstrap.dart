@@ -7,6 +7,7 @@ import 'dart:io';
 
 import 'package:flutter/foundation.dart' show defaultTargetPlatform;
 import 'package:flutter/material.dart';
+import 'package:in_app_purchase/in_app_purchase.dart' show InAppPurchase;
 import 'package:motion_account/motion_account.dart';
 import 'package:motion_entitlements/motion_entitlements.dart';
 import 'package:path_provider/path_provider.dart';
@@ -28,6 +29,7 @@ import 'membership_purchase_hub.dart';
 import 'membership_record_store.dart';
 import 'membership_resume.dart';
 import 'ostinato_membership_page.dart';
+import 'play_pending_billing.dart';
 import 'ostinato_paid_access.dart';
 import 'ostinato_release_policy.dart';
 import 'parental_consent/age_rules.dart';
@@ -219,8 +221,7 @@ AccountConnection bindMotionAccountRuntime(
   @visibleForTesting ServerAdapter? purchaseServer,
   @visibleForTesting NewPurchaseCheck? purchaseCheck,
   // O2-088: closed by default. Only tests pass another value.
-  @visibleForTesting
-  bool progressSyncAvailable = ostinatoProgressSyncAvailable,
+  @visibleForTesting bool progressSyncAvailable = ostinatoProgressSyncAvailable,
   // O2-060: without it a sign-out asks nothing and keeps the data.
   AccountRemoval? removal,
 }) {
@@ -323,7 +324,7 @@ AccountConnection bindMotionAccountRuntime(
             hostContext,
             signOut: runtime.account.signOut,
           ).ignore(),
-          onAgeStated: () => unawaited(purchaseHub?.sendKept()),
+          onAgeStated: () => unawaited(purchaseHub?.sendKept(again: true)),
         ),
         initialPasswordRecovery: runtime.isPasswordRecovery,
         clearLocalData: clearLocalData,
@@ -371,6 +372,9 @@ AccountConnection bindMotionAccountRuntime(
         FlutterPurchaseAdapter(
           appId: runtime.account.app.name,
           currentUserId: () => runtime.account.currentUser?.id,
+          billing: defaultTargetPlatform == TargetPlatform.android
+              ? PlayPendingBilling(InAppPurchase.instance)
+              : null,
         ),
     server:
         purchaseServer ??

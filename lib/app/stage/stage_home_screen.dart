@@ -933,13 +933,15 @@ class _StageHomeScreenState extends State<StageHomeScreen>
   }
 
   void _noteUnchecked(bool unknown) {
+    // An answer also ends the notice of a refused Play.
+    if (!unknown) _setStartUnverified(false);
     if (!mounted || unknown == _memberUnchecked) return;
     setState(() => _recheck.wanted = unknown);
   }
 
-  /// One quiet question while the membership could not be checked. The answer
-  /// also ends the notice of a refused Play, which can now be tapped again.
-  Future<void> _askMemberAgain() async {
+  /// One quiet question while the membership could not be checked. [asked]:
+  /// the learner tapped "Try again", so the answer moves the stage at once.
+  Future<void> _askMemberAgain({bool asked = false}) async {
     final check = _paidCheck;
     final id = _accountId;
     if (check == null || _playing) return;
@@ -952,8 +954,7 @@ class _StageHomeScreenState extends State<StageHomeScreen>
     if (!mounted || id != _accountId) return;
     _memberSeen = member;
     _noteUnchecked(false);
-    _setStartUnverified(false);
-    _moveOn();
+    _moveOn(asked: asked);
   }
 
   /// A purchase opened the membership while the stage was there (a parent can
@@ -962,9 +963,11 @@ class _StageHomeScreenState extends State<StageHomeScreen>
     if (mounted) _moveOn();
   }
 
-  /// Reads again, or as soon as a start or a run is over.
-  void _moveOn() {
-    if (_occupied || _startWaits) {
+  /// Reads again. A lesson that is played, listened to or was started in this
+  /// visit stays until its next pause, as in [_afterMerge].
+  void _moveOn({bool asked = false}) {
+    final inUse = _startedHere || _ranThisSession || _listen.busy;
+    if (_occupied || _startWaits || (inUse && !asked)) {
       _owed = true;
     } else {
       unawaited(_refresh());
@@ -984,7 +987,20 @@ class _StageHomeScreenState extends State<StageHomeScreen>
     if (state == AppLifecycleState.resumed && _micOff) {
       unawaited(_recheckMic());
     }
+    if (state == AppLifecycleState.resumed) _endLostStart();
   }
+
+  /// The microphone question can end without a start and without a word (the
+  /// app was away for too long). What waited for that start goes on.
+  void _endLostStart() {
+    _lostStart?.cancel();
+    if (!_startWaits) return;
+    _lostStart = Timer(const Duration(seconds: 10), () {
+      if (mounted && _startWaits && !_busy) _notStarted();
+    });
+  }
+
+  Timer? _lostStart;
 
   /// Read only (never asks): the learner may have allowed the microphone in
   /// the system Settings; then the mode closes.
@@ -1005,6 +1021,7 @@ class _StageHomeScreenState extends State<StageHomeScreen>
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
     _recheck.dispose();
+    _lostStart?.cancel();
     _opened?.removeListener(_afterOpened);
     progressMerged.removeListener(_afterMerge);
     _layers.removeListener(_onLayers);
@@ -1621,7 +1638,7 @@ class _StageHomeScreenState extends State<StageHomeScreen>
         ),
         TextButton(
           key: const Key('stage-member-retry'),
-          onPressed: () => unawaited(_askMemberAgain()),
+          onPressed: () => unawaited(_askMemberAgain(asked: true)),
           child: Text(uiText(context, StageCopy.tryAgain)),
         ),
       ],
@@ -1647,9 +1664,7 @@ class _StageHomeScreenState extends State<StageHomeScreen>
           // OST-205: the update notice (nothing while there is none).
           if (!_busy)
             const Padding(
-              padding: EdgeInsetsDirectional.only(
-                start: OstinatoSpace.lg,
-              ),
+              padding: EdgeInsetsDirectional.only(start: OstinatoSpace.lg),
               child: RecommendedUpdateBanner(),
             ),
           if (!(_micOff && _shelfOpen))
@@ -1666,8 +1681,7 @@ class _StageHomeScreenState extends State<StageHomeScreen>
                 style: hankenText(size: OstinatoType.small),
               ),
             ),
-          if ((_newerFile || _damagedFile || _damagedWeekly) &&
-              !_busy)
+          if ((_newerFile || _damagedFile || _damagedWeekly) && !_busy)
             Padding(
               padding: const EdgeInsets.fromLTRB(
                 OstinatoSpace.lg,
@@ -1683,12 +1697,9 @@ class _StageHomeScreenState extends State<StageHomeScreen>
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: <Widget>[
                     for (final line in <UiCopy>[
-                      if (_newerFile)
-                        ...SettingsCopy.newerVersionLines,
-                      if (_damagedFile)
-                        SettingsCopy.progressQuarantined,
-                      if (_damagedWeekly)
-                        RetentionCopy.goalQuarantined,
+                      if (_newerFile) ...SettingsCopy.newerVersionLines,
+                      if (_damagedFile) SettingsCopy.progressQuarantined,
+                      if (_damagedWeekly) RetentionCopy.goalQuarantined,
                     ])
                       Text(
                         uiText(context, line),
@@ -1740,7 +1751,11 @@ class _StageHomeScreenState extends State<StageHomeScreen>
           // O2-059: the lesson shown is a free one because nobody could say
           // whether the account is a member. Play starts it, so the way to ask
           // again is its own button.
-          if (_memberUnchecked && !_startUnverified && !_startWaits && !_busy && !_inResult)
+          if (_memberUnchecked &&
+              !_startUnverified &&
+              !_startWaits &&
+              !_busy &&
+              !_inResult)
             _uncheckedNotice(context),
           // Keyed: a notice above appears and goes; the practice screen
           // (and its run) must never be rebuilt because of it.
@@ -1757,8 +1772,7 @@ class _StageHomeScreenState extends State<StageHomeScreen>
                 mirrorCamera: widget.mirrorCamera,
                 // OST-UX-05g2: the chosen help level shapes the line and
                 // beat; ear/rhythm-only lessons never enter the Ghost.
-                ghostLevel:
-                    _ghostLoaded && !_isRhythmOnly(data.lesson.id)
+                ghostLevel: _ghostLoaded && !_isRhythmOnly(data.lesson.id)
                     ? _ghost.level
                     : null,
                 onController: _gotController,
@@ -1782,8 +1796,7 @@ class _StageHomeScreenState extends State<StageHomeScreen>
                 beforeStart:
                     isFreeV1Lesson(
                       data.lesson.id,
-                      paidFeaturesAvailable:
-                          widget.paidFeaturesAvailable,
+                      paidFeaturesAvailable: widget.paidFeaturesAvailable,
                     )
                     ? null
                     : () => _admitPaid(data.lesson.id),
@@ -1806,8 +1819,7 @@ class _StageHomeScreenState extends State<StageHomeScreen>
                     ? height * (_micOff ? 0.1 : 0.17)
                     : height * (_micOff ? 0.2 : 0.34),
                 open: _shelfOpen,
-                onToggle: () =>
-                    setState(() => _shelfOpen = !_shelfOpen),
+                onToggle: () => setState(() => _shelfOpen = !_shelfOpen),
                 controller: _pc,
                 listen: _listen,
                 pinned: _pinned,
