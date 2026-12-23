@@ -45,15 +45,15 @@ abstract final class PianoCopy {
   static const UiCopy click = ('Play with a click', 'Klikle çal');
   static const UiCopy clickMicrophone = (
     'The click runs together with the microphone, so your phone may ask for microphone access. Its sound is not used or kept.',
-    'Klik mikrofonla birlikte çalışır; bu yüzden telefonun mikrofon izni isteyebilir. Mikrofonun sesi kullanılmaz, saklanmaz.',
+    'Klik mikrofonla birlikte çalışır; bu yüzden telefonun mikrofon izni isteyebilir. Bu sırada gelen ses değerlendirilmez ve saklanmaz.',
   );
   static const UiCopy noClick = (
     'Without the click the app checks which keys you play, their order, and whether keys written together are pressed together.',
     'Klik olmadan uygulama hangi tuşlara bastığına, sırasına ve birlikte yazılan tuşlara birlikte basılıp basılmadığına bakar.',
   );
   static const UiCopy bar = ('Bar {v0}', '{v0}. ölçü');
-  static const UiCopy rightHand = ('Right hand', 'Sağ el');
-  static const UiCopy leftHand = ('Left hand', 'Sol el');
+  static const UiCopy rightHand = ('Hand: right', 'El: sağ');
+  static const UiCopy leftHand = ('Hand: left', 'El: sol');
   static const UiCopy countIn = ('Get ready: {v0}', 'Hazırlan: {v0}');
   static const UiCopy playing = ('Play now.', 'Şimdi çal.');
   static const UiCopy freePlaying = (
