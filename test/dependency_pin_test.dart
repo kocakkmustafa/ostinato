@@ -43,6 +43,9 @@ import 'package:flutter_test/flutter_test.dart';
 // O2-059: core#118 (ödemeden önce sunucuya sorma, yaşı eksik satın almanın
 // kendi reddi; motion_entitlements) ve core#117 (deneme denetimi); kalanı
 // sunucu, araç, test ve belge; önceki pin 6bcbbda.
+// O2-057: core#122 (Danimarka 15, bilinmeyen ülke 18; yaşını hiç yazmamış
+// hesaba soru; `packages/` altında yalnız motion_account değişir). Bu pinle
+// yayımdan ÖNCE `20261222180000` göçü canlı olmalı; önceki pin a82ccbf.
 const String _corePin = '81ce82bf97b360f116bcb849da814e15e8a47576';
 const String _coreUrl = 'https://github.com/kocakkmustafa/motion-core.git';
 const String _coreVersion = '0.13.0'; // motion_core kilit sürümü

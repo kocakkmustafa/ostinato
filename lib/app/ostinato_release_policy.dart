@@ -75,9 +75,10 @@ const bool ostinatoParentalConsentEnabled = false;
 /// account that never stated its age is asked once at every start until it
 /// answers, and its account page stays limited until then. Practice, progress
 /// and a paid right are not touched. While false (default) the question is
-/// only on the account and membership pages, as before. Opens after the age
-/// table of Core is live (`20261222180000_motion_age_table.sql`). Rollback:
-/// leave this false (or revert the PR); nothing is stored for it.
+/// only on the account and membership pages, as before. Core's age table
+/// (`20261222180000_motion_age_table.sql`) must be live before any build with
+/// this Core is published, also with this switch off. Rollback: leave this
+/// false (or revert the PR); nothing is stored for it.
 const bool ostinatoAgeQuestionAtOpening = false;
 
 /// O2-161: keyboard input by cable (`lib/app/midi/`, `MidiInput.swift`,
