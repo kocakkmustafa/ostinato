@@ -45,8 +45,8 @@
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "The sound never drops into silence between notes, and Level 3 pitch accuracy on every note. A breath is always allowed and never fails the task.",
-        "tr": "Notalar arasında ses hiç sessizliğe düşmez ve her notada Seviye 3 perde ölçütü sağlanır. Nefes almak her zaman serbesttir ve görevi asla bozmaz."
+        "en": "The sound never drops into silence between notes, and Level 3 pitch accuracy on every note. A breath between notes is not a gap and never fails the task.",
+        "tr": "Notalar arasında ses hiç sessizliğe düşmez ve her notada Seviye 3 perde ölçütü sağlanır. Notalar arasında alınan nefes boşluk sayılmaz ve görevi asla bozmaz."
       }
     }
   },
@@ -55,8 +55,8 @@
   "prerequisites": [],
   "selfCheck": [
     {
-      "en": "There was no gap or new start between the notes.",
-      "tr": "Notalar arasında boşluk ya da yeni bir başlangıç yoktu."
+      "en": "Apart from my breaths, there was no gap or new start between the notes.",
+      "tr": "Nefeslerim dışında notalar arasında boşluk ya da yeni bir başlangıç yoktu."
     },
     {
       "en": "The vowel stayed the same from the first note to the last.",

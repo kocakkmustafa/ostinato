@@ -481,8 +481,9 @@ void main() {
     // O2-155 part 1: new wording in five voice lessons: 11902 + 21 - 17,
     // and 9 - 8 after its review = 11907;
     // O2-155 part 2 adds the 72 texts of the voice screen: 11907 + 72 = 11979;
-    // its lesson texts, new less unused: 11979 + 2 = 11981.
-    expect(appMessageIds, hasLength(11981));
+    // its lesson texts, new less unused: 11979 + 2 = 11981;
+    // after its reviews: 28 - 26 lesson texts and one screen text = 11984.
+    expect(appMessageIds, hasLength(11984));
     final ids = appMessageIds.values.toSet();
     for (final locale in ostinatoSupportedLocales) {
       final tag = canonicalLanguageTag(locale);

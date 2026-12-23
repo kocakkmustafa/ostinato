@@ -96,8 +96,8 @@
         "tr": "Farklı nota: üst notalar biraz alçak."
       },
       "fix": {
-        "en": "Lighten the sound and hear each top note a little higher. If they feel tight, turn back lower.",
-        "tr": "Sesi hafiflet ve her üst notayı kafanda biraz daha yüksek duy. Sıkışık gelirlerse daha aşağıda dön."
+        "en": "Lighten the sound and hear each top note a little higher. If a note is not easy, leave it out.",
+        "tr": "Sesi hafiflet ve her üst notayı kafanda biraz daha yüksek duy. Bir nota kolay gelmiyorsa onu atla."
       }
     },
     {

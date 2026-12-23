@@ -48,8 +48,8 @@
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "Each part passes on its own. Range: Level 4 pitch and timing accuracy, and the held note stays within an IQR of 25 cents. Pentatonic: the scale meets Level 4 accuracy and at least 90% of your improvised notes are in the scale pool. Melisma, harmony and repertoire: Level 4 pitch accuracy, and Level 4 timing accuracy where a click or accompaniment plays.",
-        "tr": "Her bölüm kendi başına geçer. Menzil: Seviye 4 perde ve zamanlama ölçütü; tutulan notanın IQR'si 25 cent içinde kalır. Pentatonik: gam Seviye 4 ölçütünü sağlar ve doğaçladığın notaların en az %90'ı gam havuzundan gelir. Melisma, armoni ve repertuvar: Seviye 4 perde ölçütü; klik ya da eşlik çalıyorsa Seviye 4 zamanlama ölçütü."
+        "en": "Each part passes on its own. Range: Level 4 pitch and timing accuracy, and the held note stays within an IQR of 25 cents. Pentatonic: the scale meets Level 4 accuracy and at least 90% of your improvised notes are in the scale pool. Melisma, harmony and repertoire: Level 4 pitch accuracy, and Level 4 timing accuracy where a click or accompaniment plays. The melisma passes at a slower tempo too.",
+        "tr": "Her bölüm kendi başına geçer. Menzil: Seviye 4 perde ve zamanlama ölçütü; tutulan notanın IQR'si 25 cent içinde kalır. Pentatonik: gam Seviye 4 ölçütünü sağlar ve doğaçladığın notaların en az %90'ı gam havuzundan gelir. Melisma, armoni ve repertuvar: Seviye 4 perde ölçütü; klik ya da eşlik çalıyorsa Seviye 4 zamanlama ölçütü. Melisma daha yavaş bir tempoda da geçer."
       }
     }
   },

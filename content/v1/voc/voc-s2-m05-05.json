@@ -42,8 +42,8 @@
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "Pitch and timing at the level default, and no silent gap between notes in the pitch trace. A breath is always allowed and never fails the task.",
-        "tr": "Perde ve zamanlama seviye varsayılanında; perde izinde notalar arasında sessiz boşluk yok. Nefes almak her zaman serbesttir ve görevi asla bozmaz."
+        "en": "Pitch and timing at the level default, and no silent gap between notes in the pitch trace. A breath between notes is not a gap and never fails the task.",
+        "tr": "Perde ve zamanlama seviye varsayılanında; perde izinde notalar arasında sessiz boşluk yok. Notalar arasında alınan nefes boşluk sayılmaz ve görevi asla bozmaz."
       }
     }
   },

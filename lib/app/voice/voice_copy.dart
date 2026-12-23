@@ -19,6 +19,10 @@ abstract final class VoiceCopy {
     'Sing only notes that feel easy. If a note feels tight or needs a push, leave it out.',
     'Yalnızca kolay gelen notaları söyle. Bir nota sıkışık geliyorsa ya da zorlama istiyorsa onu atla.',
   );
+  static const UiCopy safetyV2Range = (
+    'Sing only notes that feel easy. If a note is not easy, leave it out and end the exercise there.',
+    'Yalnızca kolay gelen notaları söyle. Bir nota kolay değilse onu atla ve alıştırmayı orada bitir.',
+  );
   static const UiCopy safetyV3 = (
     'Loud here means the voice you use to talk to someone across a quiet room, not more. Never push and never shout. If you pushed, stop and rest your voice for 30 minutes. A softer version counts the same.',
     'Burada gür, sessiz bir odanın öbür ucundaki biriyle konuşurken kullandığın ses demektir, daha fazlası değil. Asla zorlama, asla bağırma. Zorladıysan dur ve sesini 30 dakika dinlendir. Daha yumuşak söylemek de aynı sayılır.',
@@ -255,6 +259,7 @@ abstract final class VoiceCopy {
     safetyV1,
     doctorList,
     safetyV2,
+    safetyV2Range,
     safetyV3,
     safetyV3Range,
     safetyV4,

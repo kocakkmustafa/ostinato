@@ -27,6 +27,11 @@
       "tr": "Yalnızca kolay gelen notaları söyle. Bir nota sıkışık geliyorsa ya da zorlama istiyorsa onu atla."
     },
     {
+      "id": "safetyV2Range",
+      "en": "Sing only notes that feel easy. If a note is not easy, leave it out and end the exercise there.",
+      "tr": "Yalnızca kolay gelen notaları söyle. Bir nota kolay değilse onu atla ve alıştırmayı orada bitir."
+    },
+    {
       "id": "safetyV3",
       "en": "Loud here means the voice you use to talk to someone across a quiet room, not more. Never push and never shout. If you pushed, stop and rest your voice for 30 minutes. A softer version counts the same.",
       "tr": "Burada gür, sessiz bir odanın öbür ucundaki biriyle konuşurken kullandığın ses demektir, daha fazlası değil. Asla zorlama, asla bağırma. Zorladıysan dur ve sesini 30 dakika dinlendir. Daha yumuşak söylemek de aynı sayılır."

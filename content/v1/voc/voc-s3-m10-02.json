@@ -19,8 +19,8 @@
       "tr": "Uygulama notayı tutarken perdenin ne kadar oynadığını ölçer. Küçük yayılım, ünlü değişiminin notayı oynatmadığını gösterir."
     },
     {
-      "en": "Change the vowels slowly, about one per beat and a half. A quick snap often makes a small bump in the pitch.",
-      "tr": "Ünlüleri yavaş değiştir, aşağı yukarı bir buçuk vuruşta bir. Ani bir geçiş perdede çoğu zaman küçük bir sıçrama yapar."
+      "en": "Change the vowels slowly, about one per second. A quick snap often makes a small bump in the pitch.",
+      "tr": "Ünlüleri yavaş değiştir, aşağı yukarı saniyede bir. Ani bir geçiş perdede çoğu zaman küçük bir sıçrama yapar."
     },
     {
       "en": "If you run short of air, end the note early and breathe. Don't hold your breath to make it last.",
@@ -30,16 +30,16 @@
   "referenceAudio": {
     "kinds": ["S"],
     "brief": {
-      "en": "Do, mi and sol in your range, each held for eight beats while a vowel-formant voice moves 'ah-eh-ee-oh-oo' on one steady pitch.",
-      "tr": "Rahat menzilinde do, mi ve sol; her biri sekiz vuruş tutulur, ünlü-formantlı sentez ses tek ve sabit perdede 'a-e-i-o-u' arasında geçer."
+      "en": "Do, mi and sol in your range, each held for six seconds while a vowel-formant voice moves 'ah-eh-ee-oh-oo' on one steady pitch.",
+      "tr": "Rahat menzilinde do, mi ve sol; her biri altı saniye tutulur, ünlü-formantlı sentez ses tek ve sabit perdede 'a-e-i-o-u' arasında geçer."
     }
   },
   "practice": {
     "measurement": ["M"],
     "engineSteps": ["A5"],
     "task": {
-      "en": "Hold do for eight beats and move slowly through 'ah-eh-ee-oh-oo' without a new start. Breathe, then do the same on mi and on sol. Sing in your own octave. Let a long note go after six seconds at the latest and breathe; it still counts.",
-      "tr": "Do'yu sekiz vuruş tut ve yeni başlangıç yapmadan 'a-e-i-o-u' arasında yavaşça geç. Nefes al, sonra aynısını mi ve sol'de yap. Kendi oktavında söyle. Uzun bir notayı en geç altı saniye sonra bırak ve nefes al; yine sayılır."
+      "en": "Hold do for up to six seconds and move slowly through 'ah-eh-ee-oh-oo' without a new start. Breathe, then do the same on mi and on sol. Sing in your own octave. Let a long note go after six seconds at the latest and breathe; it still counts.",
+      "tr": "Do'yu en çok altı saniye tut ve yeni başlangıç yapmadan 'a-e-i-o-u' arasında yavaşça geç. Nefes al, sonra aynısını mi ve sol'de yap. Kendi oktavında söyle. Uzun bir notayı en geç altı saniye sonra bırak ve nefes al; yine sayılır."
     },
     "sequence": "1:w~w | 3:w~w | 5:w~w",
     "pass": { "levelDefault": true }
@@ -53,8 +53,8 @@
       "tr": "Ünlüler değişti ama nota değişmedi."
     },
     {
-      "en": "I made no new start between the vowels.",
-      "tr": "Ünlüler arasında yeni bir başlangıç yapmadım."
+      "en": "Within one breath I made no new start between the vowels.",
+      "tr": "Aynı nefes içinde ünlüler arasında yeni bir başlangıç yapmadım."
     },
     {
       "en": "The volume stayed even through all five vowels.",

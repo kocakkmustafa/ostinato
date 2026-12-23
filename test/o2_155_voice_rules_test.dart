@@ -491,6 +491,25 @@ void main() {
     });
   });
 
+  test('one note that was not easy ends range work for the day', () {
+    const edge = VoiceTaskRules(lessonId: 'voc-s4-m15-02', safety: ['V2']);
+    final wide = ready.copyWith(
+      low: 50,
+      high: 70,
+      lowOn: voiceDay(noon),
+      highOn: voiceDay(noon),
+    );
+    VoiceGateStep after(VoiceFeeling f) => voiceGate(
+      wide.started(noon, edge).stopped(noon).felt(f, noon, note: 60),
+      edge,
+      noon,
+      accountAdult: true,
+      stopSignalsPassed: true,
+    ).step;
+    expect(after(VoiceFeeling.easy), VoiceGateStep.open);
+    expect(after(VoiceFeeling.oneNote), VoiceGateStep.edgeTomorrow);
+  });
+
   test('the first-time text goes away after it was read again', () {
     final later = noon.add(const Duration(days: 40));
     VoiceGateStep step(VoiceState s, DateTime now) => voiceGate(

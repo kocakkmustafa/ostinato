@@ -10,16 +10,16 @@
   },
   "explanation": [
     {
-      "en": "Use the same method as in “Find your comfortable range”: start from your speaking pitch and move one half step at a time, first down, then up. One direction a day: the low side first, the high side on another day. The first time it goes at most 5 half steps down and 12 up; later a limit widens by at most 2, and only after 7 days.",
-      "tr": "“Rahat menzilini bul” dersindeki yöntemi kullan: konuşma perdenden başla ve her seferinde yarım ses kay, önce aşağı, sonra yukarı. Günde tek yön: önce pes taraf, tiz taraf başka bir gün. İlk seferde en çok 5 yarım ses aşağı ve 12 yarım ses yukarı gider; sonra bir sınır en çok 2 yarım ses ve ancak 7 gün sonra genişler."
+      "en": "Use the same method as in “Find your comfortable range”: start from your speaking pitch and move one half step at a time, in today's direction only. One direction a day: the low side first, the high side on another day. The first time it goes at most 5 half steps down and 12 up; later a limit widens by at most 2, and only after 7 days.",
+      "tr": "“Rahat menzilini bul” dersindeki yöntemi kullan: konuşma perdenden başla ve her seferinde yarım ses kay, yalnız bugünün yönünde. Günde tek yön: önce pes taraf, tiz taraf başka bir gün. İlk seferde en çok 5 yarım ses aşağı ve 12 yarım ses yukarı gider; sonra bir sınır en çok 2 yarım ses ve ancak 7 gün sonra genişler."
     },
     {
       "en": "Stop at the first note that feels tight, scratchy or breathy, or that needs a push. The note before it is your limit.",
       "tr": "Sıkışmış, cızırtılı ya da hışırtılı gelen veya itmeni gerektiren ilk notada dur. Ondan önceki nota sınırındır."
     },
     {
-      "en": "Then the screen shows your new low and high notes and how many half steps lie between them, next to your first measurement. There is no score and no grade.",
-      "tr": "Sonra ekran yeni alt ve üst notanı ve aralarındaki yarım ses sayısını ilk ölçümünün yanında gösterir. Puan ya da not yoktur."
+      "en": "Then the screen shows today's new limit, next to your first measurement. There is no score and no grade.",
+      "tr": "Sonra ekran bugünün yeni sınırını ilk ölçümünün yanında gösterir. Puan ya da not yoktur."
     },
     {
       "en": "The new numbers may be wider, the same or narrower. All three are normal; range changes with the day and with how rested you are.",
@@ -51,8 +51,8 @@
       "A5"
     ],
     "task": {
-      "en": "Hum on 'mm' or sing a soft 'ah' on each note for about two seconds. Go in today's direction by half steps until a note stops feeling easy, then stop. The last easy note is your limit. Then read the two numbers on screen.",
-      "tr": "Her notayı 'mm' ile mırıldan ya da yumuşak bir 'a' ile yaklaşık iki saniye söyle. Bugünün yönünde yarım ses yarım ses git; bir nota kolay gelmediğinde dur. Son kolay nota senin sınırın. Sonra ekrandaki iki sayıya bak."
+      "en": "Hum on 'mm' or sing a soft 'ah' on each note for about two seconds. Go in today's direction by half steps until a note stops feeling easy, then stop. The last easy note is your limit. Then look at today's new limit on screen.",
+      "tr": "Her notayı 'mm' ile mırıldan ya da yumuşak bir 'a' ile yaklaşık iki saniye söyle. Bugünün yönünde yarım ses yarım ses git; bir nota kolay gelmediğinde dur. Son kolay nota senin sınırın. Sonra ekranda bugünün yeni sınırına bak."
     },
     "pass": {
       "levelDefault": false,

@@ -227,9 +227,15 @@ final class VoiceState {
         return next;
       case VoiceFeeling.oneNote:
         final day = voiceDay(now);
+        // R1 in module 15: the exercise ends at that note. No lesson id fits
+        // the empty one, so the gate opens no range work again today.
+        final since = runningSince;
+        final endsRangeWork =
+            runningStrict && since != null && edgeOn == voiceDay(since);
         return next.copyWith(
           leftOutOn: day,
           leftOut: {if (leftOutOn == day) ...leftOut, ?note},
+          edgeLesson: endsRangeWork ? '' : null,
         );
       case VoiceFeeling.tight:
         // A pause that ended today was a tight throat; this is the second one.

@@ -331,8 +331,8 @@ Ek güvenlik: tüm modül **V5**.
 | voc-s4-m17-08 | Fall-offs and releases / Düşüşler ve bırakışlar | Nota sonunda kontrollü düşüş yapar | 6 figür | M | A5 | V2, V5 | — |
 | voc-s4-m17-09 | Grace notes / Süs notaları | Süs notasını kısa söyler | 6 figür | M | A5 | V2, V5 | — |
 | voc-s4-m17-10 | Trill preparation / Tril hazırlığı | İki nota arasında yavaş gidip gelir | 1-2 dönüşümlü · ♩=60→80 sekizlik | M | A3+A5 | KL, V2, V5 | — |
-| voc-s4-m17-11 | Vaccai: an ornamented lesson / Vaccai: süslü bir ders | Vaccai'den süslemeli seçmeyi söyler | Seçme (kamu malı) · ♩=60→72 | M | A3+A5 | SE, V5 | — |
-| voc-s4-m17-12 | Concone: a flowing lesson / Concone: akıcı bir ders | Concone Op. 9'dan akıcı seçmeyi söyler | Seçme (kamu malı) · ♩=60→72 | M | A3+A5 | SE, V4, V5 | — |
+| voc-s4-m17-11 | Vaccai: an ornamented lesson / Vaccai: süslü bir ders | Vaccai'den süslemeli seçmeyi söyler | Seçme (kamu malı) · ♩=60→72 | M | A3+A5 | SE, V2, V5 | — |
+| voc-s4-m17-12 | Concone: a flowing lesson / Concone: akıcı bir ders | Concone Op. 9'dan akıcı seçmeyi söyler | Seçme (kamu malı) · ♩=60→72 | M | A3+A5 | SE, V2, V4, V5 | — |
 | voc-s4-m17-13 | An original melisma study / Özgün melisma etüdü | Koşu ve scoop'u etütte birleştirir | Özgün 8 ölçü · ♩=60→90 | M | A3+A5 | SE, V2, V5 | — |
 | voc-s4-m17-14 | Melisma checkpoint / Melisma geçişi | Melismalı ezgiyi temiz söyler | Özgün 16 ölçü · ♩=60→90, yavaş tempo da geçer · geçiş | M! | A3+A5 | SE, V2, V5 | — |
 

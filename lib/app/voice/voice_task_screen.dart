@@ -391,6 +391,7 @@ class _VoiceTaskScreenState extends State<VoiceTaskScreen> {
     for (final code in _task.rules.shortTexts)
       _p(
         _t(switch (code) {
+          'V2' when _task.rules.isRangeWork => VoiceCopy.safetyV2Range,
           'V2' => VoiceCopy.safetyV2,
           'V3' when _task.rules.isRangeWork => VoiceCopy.safetyV3Range,
           'V3' => VoiceCopy.safetyV3,

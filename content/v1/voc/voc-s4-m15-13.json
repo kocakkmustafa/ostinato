@@ -59,8 +59,8 @@
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "Finish both hums with the notes in order, each within 50 cents, and tick every item on the checklist. The checklist part is marked as self-reported.",
-        "tr": "İki mırıldanmayı da notalar sırayla ve her biri 50 cent içinde gelecek şekilde bitir ve kontrol listesindeki her maddeyi işaretle. Kontrol listesi bölümü kendi beyanı olarak işaretlenir."
+        "en": "Finish both hums with the notes in order, each within 50 cents, and tick every item on the checklist. If you noticed a fatigue sign, skip the hums; the checklist alone completes the lesson. The checklist part is marked as self-reported.",
+        "tr": "İki mırıldanmayı da notalar sırayla ve her biri 50 cent içinde gelecek şekilde bitir ve kontrol listesindeki her maddeyi işaretle. Yorgunluk belirtisi fark ettiysen mırıldanmaları atla; kontrol listesi tek başına dersi tamamlar. Kontrol listesi bölümü kendi beyanı olarak işaretlenir."
       }
     }
   },
@@ -81,12 +81,12 @@
       "tr": "Yorgunluk belirtisi fark ettiysem o gün söylemeyi bıraktım."
     },
     {
-      "en": "The hum stayed soft and easy.",
-      "tr": "Mırıldanma yumuşak ve rahat kaldı."
+      "en": "If I hummed, the hum stayed soft and easy.",
+      "tr": "Mırıldandıysam mırıldanma yumuşak ve rahat kaldı."
     },
     {
-      "en": "My speaking voice felt easy after the cool-down.",
-      "tr": "Soğumadan sonra konuşma sesim rahat geldi."
+      "en": "If I did the cool-down, my speaking voice felt easy after it.",
+      "tr": "Soğumayı yaptıysam ardından konuşma sesim rahat geldi."
     },
     {
       "en": "I sang without straining.",
