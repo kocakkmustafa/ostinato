@@ -66,7 +66,7 @@ class RustLib extends BaseEntrypoint<RustLibApi, RustLibApiImpl, RustLibWire> {
   String get codegenVersion => '2.13.0';
 
   @override
-  int get rustContentHash => -1255618441;
+  int get rustContentHash => 1397347481;
 
   static const kDefaultExternalLibraryLoaderConfig =
       ExternalLibraryLoaderConfig(
@@ -103,6 +103,18 @@ abstract class RustLibApi extends BaseApi {
     required List<SrsReview> reviews,
     required double daysSinceLast,
     required double desiredRetention,
+  });
+
+  List<VoiceDrillQuestion> crateApiVoiceDrillRound({
+    required String drillJson,
+    required PlatformInt64 seed,
+  });
+
+  VoiceDrillVerdict crateApiVoiceDrillVerdict({
+    required String drillJson,
+    required PlatformInt64 seed,
+    required PlatformInt64 minCorrect,
+    required List<Int64List> given,
   });
 }
 
@@ -282,6 +294,68 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   TaskConstMeta get kCrateApiSrsScheduleConstMeta => const TaskConstMeta(
     debugName: "srs_schedule",
     argNames: ["reviews", "daysSinceLast", "desiredRetention"],
+  );
+
+  @override
+  List<VoiceDrillQuestion> crateApiVoiceDrillRound({
+    required String drillJson,
+    required PlatformInt64 seed,
+  }) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_String(drillJson, serializer);
+          sse_encode_i_64(seed, serializer);
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 7)!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_voice_drill_question,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kCrateApiVoiceDrillRoundConstMeta,
+        argValues: [drillJson, seed],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiVoiceDrillRoundConstMeta => const TaskConstMeta(
+    debugName: "voice_drill_round",
+    argNames: ["drillJson", "seed"],
+  );
+
+  @override
+  VoiceDrillVerdict crateApiVoiceDrillVerdict({
+    required String drillJson,
+    required PlatformInt64 seed,
+    required PlatformInt64 minCorrect,
+    required List<Int64List> given,
+  }) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_String(drillJson, serializer);
+          sse_encode_i_64(seed, serializer);
+          sse_encode_i_64(minCorrect, serializer);
+          sse_encode_list_list_prim_i_64_strict(given, serializer);
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 8)!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_voice_drill_verdict,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kCrateApiVoiceDrillVerdictConstMeta,
+        argValues: [drillJson, seed, minCorrect, given],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiVoiceDrillVerdictConstMeta => const TaskConstMeta(
+    debugName: "voice_drill_verdict",
+    argNames: ["drillJson", "seed", "minCorrect", "given"],
   );
 
   @protected
@@ -475,6 +549,12 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  List<String> dco_decode_list_String(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_String).toList();
+  }
+
+  @protected
   List<KeyRunNote> dco_decode_list_key_run_note(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return (raw as List<dynamic>).map(dco_decode_key_run_note).toList();
@@ -493,6 +573,24 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  List<Int64List> dco_decode_list_list_prim_i_64_strict(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>)
+        .map(dco_decode_list_prim_i_64_strict)
+        .toList();
+  }
+
+  @protected
+  List<List<VoiceDrillTone>> dco_decode_list_list_voice_drill_tone(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>)
+        .map(dco_decode_list_voice_drill_tone)
+        .toList();
+  }
+
+  @protected
   Float64List dco_decode_list_prim_f_64_strict(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return raw as Float64List;
@@ -502,6 +600,12 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   Int32List dco_decode_list_prim_i_32_strict(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return raw as Int32List;
+  }
+
+  @protected
+  Int64List dco_decode_list_prim_i_64_strict(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dcoDecodeInt64List(raw);
   }
 
   @protected
@@ -540,6 +644,18 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   List<SrsReview> dco_decode_list_srs_review(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return (raw as List<dynamic>).map(dco_decode_srs_review).toList();
+  }
+
+  @protected
+  List<VoiceDrillQuestion> dco_decode_list_voice_drill_question(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_voice_drill_question).toList();
+  }
+
+  @protected
+  List<VoiceDrillTone> dco_decode_list_voice_drill_tone(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_voice_drill_tone).toList();
   }
 
   @protected
@@ -820,6 +936,57 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  VoiceDrillQuestion dco_decode_voice_drill_question(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 6)
+      throw Exception('unexpected arr length: expect 6 but see ${arr.length}');
+    return VoiceDrillQuestion(
+      kind: dco_decode_String(arr[0]),
+      shown: dco_decode_list_String(arr[1]),
+      options: dco_decode_list_String(arr[2]),
+      reply: dco_decode_voice_drill_reply(arr[3]),
+      sound: dco_decode_list_voice_drill_tone(arr[4]),
+      optionSounds: dco_decode_list_list_voice_drill_tone(arr[5]),
+    );
+  }
+
+  @protected
+  VoiceDrillReply dco_decode_voice_drill_reply(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return VoiceDrillReply.values[raw as int];
+  }
+
+  @protected
+  VoiceDrillTone dco_decode_voice_drill_tone(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 5)
+      throw Exception('unexpected arr length: expect 5 but see ${arr.length}');
+    return VoiceDrillTone(
+      atMs: dco_decode_i_64(arr[0]),
+      lengthMs: dco_decode_i_64(arr[1]),
+      cents: dco_decode_i_64(arr[2]),
+      gain: dco_decode_i_64(arr[3]),
+      voiceLike: dco_decode_bool(arr[4]),
+    );
+  }
+
+  @protected
+  VoiceDrillVerdict dco_decode_voice_drill_verdict(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 4)
+      throw Exception('unexpected arr length: expect 4 but see ${arr.length}');
+    return VoiceDrillVerdict(
+      correct: dco_decode_i_64(arr[0]),
+      passed: dco_decode_bool(arr[1]),
+      askAgain: dco_decode_list_prim_i_64_strict(arr[2]),
+      right: dco_decode_list_list_prim_i_64_strict(arr[3]),
+    );
+  }
+
+  @protected
   String sse_decode_String(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     var inner = sse_decode_list_prim_u_8_strict(deserializer);
@@ -1042,6 +1209,18 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  List<String> sse_decode_list_String(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <String>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_String(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
   List<KeyRunNote> sse_decode_list_key_run_note(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
 
@@ -1082,6 +1261,34 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  List<Int64List> sse_decode_list_list_prim_i_64_strict(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <Int64List>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_list_prim_i_64_strict(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<List<VoiceDrillTone>> sse_decode_list_list_voice_drill_tone(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <List<VoiceDrillTone>>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_list_voice_drill_tone(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
   Float64List sse_decode_list_prim_f_64_strict(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     var len_ = sse_decode_i_32(deserializer);
@@ -1093,6 +1300,13 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     // Codec=Sse (Serialization based), see doc to use other codecs
     var len_ = sse_decode_i_32(deserializer);
     return deserializer.buffer.getInt32List(len_);
+  }
+
+  @protected
+  Int64List sse_decode_list_prim_i_64_strict(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var len_ = sse_decode_i_32(deserializer);
+    return deserializer.buffer.getInt64List(len_);
   }
 
   @protected
@@ -1166,6 +1380,34 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     var ans_ = <SrsReview>[];
     for (var idx_ = 0; idx_ < len_; ++idx_) {
       ans_.add(sse_decode_srs_review(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<VoiceDrillQuestion> sse_decode_list_voice_drill_question(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <VoiceDrillQuestion>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_voice_drill_question(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<VoiceDrillTone> sse_decode_list_voice_drill_tone(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <VoiceDrillTone>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_voice_drill_tone(deserializer));
     }
     return ans_;
   }
@@ -1531,6 +1773,68 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  VoiceDrillQuestion sse_decode_voice_drill_question(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_kind = sse_decode_String(deserializer);
+    var var_shown = sse_decode_list_String(deserializer);
+    var var_options = sse_decode_list_String(deserializer);
+    var var_reply = sse_decode_voice_drill_reply(deserializer);
+    var var_sound = sse_decode_list_voice_drill_tone(deserializer);
+    var var_optionSounds = sse_decode_list_list_voice_drill_tone(deserializer);
+    return VoiceDrillQuestion(
+      kind: var_kind,
+      shown: var_shown,
+      options: var_options,
+      reply: var_reply,
+      sound: var_sound,
+      optionSounds: var_optionSounds,
+    );
+  }
+
+  @protected
+  VoiceDrillReply sse_decode_voice_drill_reply(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var inner = sse_decode_i_32(deserializer);
+    return VoiceDrillReply.values[inner];
+  }
+
+  @protected
+  VoiceDrillTone sse_decode_voice_drill_tone(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_atMs = sse_decode_i_64(deserializer);
+    var var_lengthMs = sse_decode_i_64(deserializer);
+    var var_cents = sse_decode_i_64(deserializer);
+    var var_gain = sse_decode_i_64(deserializer);
+    var var_voiceLike = sse_decode_bool(deserializer);
+    return VoiceDrillTone(
+      atMs: var_atMs,
+      lengthMs: var_lengthMs,
+      cents: var_cents,
+      gain: var_gain,
+      voiceLike: var_voiceLike,
+    );
+  }
+
+  @protected
+  VoiceDrillVerdict sse_decode_voice_drill_verdict(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_correct = sse_decode_i_64(deserializer);
+    var var_passed = sse_decode_bool(deserializer);
+    var var_askAgain = sse_decode_list_prim_i_64_strict(deserializer);
+    var var_right = sse_decode_list_list_prim_i_64_strict(deserializer);
+    return VoiceDrillVerdict(
+      correct: var_correct,
+      passed: var_passed,
+      askAgain: var_askAgain,
+      right: var_right,
+    );
+  }
+
+  @protected
   void sse_encode_String(String self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_list_prim_u_8_strict(utf8.encoder.convert(self), serializer);
@@ -1729,6 +2033,15 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  void sse_encode_list_String(List<String> self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_String(item, serializer);
+    }
+  }
+
+  @protected
   void sse_encode_list_key_run_note(
     List<KeyRunNote> self,
     SseSerializer serializer,
@@ -1765,6 +2078,30 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  void sse_encode_list_list_prim_i_64_strict(
+    List<Int64List> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_list_prim_i_64_strict(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_list_voice_drill_tone(
+    List<List<VoiceDrillTone>> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_list_voice_drill_tone(item, serializer);
+    }
+  }
+
+  @protected
   void sse_encode_list_prim_f_64_strict(
     Float64List self,
     SseSerializer serializer,
@@ -1782,6 +2119,16 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_i_32(self.length, serializer);
     serializer.buffer.putInt32List(self);
+  }
+
+  @protected
+  void sse_encode_list_prim_i_64_strict(
+    Int64List self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    serializer.buffer.putInt64List(self);
   }
 
   @protected
@@ -1851,6 +2198,30 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     sse_encode_i_32(self.length, serializer);
     for (final item in self) {
       sse_encode_srs_review(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_voice_drill_question(
+    List<VoiceDrillQuestion> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_voice_drill_question(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_voice_drill_tone(
+    List<VoiceDrillTone> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_voice_drill_tone(item, serializer);
     }
   }
 
@@ -2156,5 +2527,53 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   void sse_encode_u_8(int self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     serializer.buffer.putUint8(self);
+  }
+
+  @protected
+  void sse_encode_voice_drill_question(
+    VoiceDrillQuestion self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_String(self.kind, serializer);
+    sse_encode_list_String(self.shown, serializer);
+    sse_encode_list_String(self.options, serializer);
+    sse_encode_voice_drill_reply(self.reply, serializer);
+    sse_encode_list_voice_drill_tone(self.sound, serializer);
+    sse_encode_list_list_voice_drill_tone(self.optionSounds, serializer);
+  }
+
+  @protected
+  void sse_encode_voice_drill_reply(
+    VoiceDrillReply self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.index, serializer);
+  }
+
+  @protected
+  void sse_encode_voice_drill_tone(
+    VoiceDrillTone self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_64(self.atMs, serializer);
+    sse_encode_i_64(self.lengthMs, serializer);
+    sse_encode_i_64(self.cents, serializer);
+    sse_encode_i_64(self.gain, serializer);
+    sse_encode_bool(self.voiceLike, serializer);
+  }
+
+  @protected
+  void sse_encode_voice_drill_verdict(
+    VoiceDrillVerdict self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_64(self.correct, serializer);
+    sse_encode_bool(self.passed, serializer);
+    sse_encode_list_prim_i_64_strict(self.askAgain, serializer);
+    sse_encode_list_list_prim_i_64_strict(self.right, serializer);
   }
 }

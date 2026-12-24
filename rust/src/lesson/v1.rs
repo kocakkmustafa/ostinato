@@ -457,7 +457,7 @@ fn pass(value: Option<&Json>) -> Read<Pass> {
     })
 }
 
-fn drill(value: Option<&Json>) -> Read<Drill> {
+pub fn drill(value: Option<&Json>) -> Read<Drill> {
     let m = Fields::read(value, &["type", "count", "params"], &[])?;
     let kind = string(m.get("type"))?;
     if !DRILL_TYPES.contains(&kind.as_str()) {

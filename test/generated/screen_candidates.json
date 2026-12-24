@@ -31,6 +31,8 @@
     "TunerScreen",
     "V1LessonReaderScreen",
     "V1PracticeListScreen",
+    "VoiceDrillScreen",
+    "VoicePartsScreen",
     "VoiceTaskScreen"
   ],
   "rootSurfaces": [

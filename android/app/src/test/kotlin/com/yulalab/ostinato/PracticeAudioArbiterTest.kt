@@ -1485,11 +1485,17 @@ class PracticeAudioArbiterTest {
     val h = Harness(staged = true); val owner = h.bind()
     fun stage(samples: FloatArray, rate: Int) =
       h.arbiter.stageReference(owner, owner.ownerToken, owner.engineGeneration, samples, rate)
+    // Played as 16-bit samples: 90 seconds fit into the 8 MiB of a 2 to 3 GB phone.
+    assertEquals(listOf<Short>(-32767, -8192, 0, 8192, 32767),
+      pcm16(floatArrayOf(-1f, -.25f, 0f, .25f, 1f)).toList())
+    assertTrue(44_100 * PracticeAudioArbiter.MAX_REFERENCE_SECONDS * 2 < 8 * 1024 * 1024)
     expectCode("bad_args") { stage(floatArrayOf(0f, .5f), 22_050) }
     expectCode("bad_args") { stage(floatArrayOf(0f, 1.5f), 48_000) }
     expectCode("bad_args") { stage(floatArrayOf(Float.NaN), 48_000) }
     expectCode("bad_args") { stage(FloatArray(0), 48_000) }
-    expectCode("bad_args") { stage(FloatArray(48_000 * 40 + 1), 48_000) }
+    expectCode("bad_args") { stage(FloatArray(48_000 * 90 + 1), 48_000) }
+    expectCode("bad_args") { stage(FloatArray(44_100 * 90 + 1), 44_100) }
+    assertEquals("ref-3969000-44100", stage(FloatArray(44_100 * 90), 44_100)["assetId"])
     val id = stage(floatArrayOf(0f, .25f, -.25f), 48_000)["assetId"] as String
     assertEquals("ref-3-48000", id)
 
