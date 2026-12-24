@@ -1,19 +1,13 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:ostinato/app/ostinato_release_policy.dart';
 
-/// ANDROID'DE KAMERA İZNİ YOK. Kamera özellik bayrakları kapalı; Android
-/// kamera izni ve zorunlu kamera özelliği bildirmez. iOS'ta kamera eklentileri
-/// bağlı kaldığı için NSCameraUsageDescription DURUR (ayrı bilet
-/// OST-CAM-IOS-01); bayraklar kapalıyken istenmez. Mikrofon izni yerinde.
-///
-/// Android'de kamera eklentileri (camera_android_camerax, motion_camera,
-/// ostinato_posture) kendi manifestlerinde CAMERA iznini ve camera özelliğini
-/// getirir; birleşik manifest bunları geri sokar. Bu yüzden KAYNAK manifestte
-/// `tools:node="remove"` direktifi şarttır; düz `uses-permission` olarak CAMERA
-/// geçemez. Bayrak açılırken izinler yeniden eklenmeli (bkz.
-/// docs/yula-execution/design/camera-izni-kaldirma-notu.md).
+/// O2-078: seven guitar lessons can use the camera (hand mirrors and one
+/// sitting hint), always optional. The source manifest therefore declares
+/// CAMERA once, next to INTERNET and RECORD_AUDIO, and nothing else. Both
+/// camera features stay optional, so a device without a camera can still
+/// install the app, and the storage permissions the camera plug-ins bring
+/// stay removed. The file keeps its old name: the CI lists name it.
 void main() {
   final manifest = File(
     'android/app/src/main/AndroidManifest.xml',
@@ -30,22 +24,21 @@ void main() {
   bool removes(String e) => e.contains('tools:node="remove"');
 
   group('Android kaynak manifesti', () {
-    test('CAMERA yalnız tools:node="remove" ile geçer', () {
+    test('CAMERA is declared once, as a plain permission', () {
       final camera = elements
           .where((e) => names(e, 'android.permission.CAMERA'))
           .toList();
+      expect(camera, hasLength(1));
+      expect(camera.single, startsWith('<uses-permission'));
+      expect(removes(camera.single), isFalse);
+    });
+
+    test('no camera overlay manifest and no build switch are left', () {
+      expect(Directory('android/app/src/cameraLessons').existsSync(), isFalse);
       expect(
-        camera,
-        isNotEmpty,
-        reason: 'remove direktifi şart: eklenti CAMERA getirmesin',
+        File('android/app/build.gradle.kts').readAsStringSync(),
+        isNot(contains('cameraLessons')),
       );
-      for (final e in camera) {
-        expect(
-          removes(e),
-          isTrue,
-          reason: 'CAMERA düz uses-permission olamaz: $e',
-        );
-      }
     });
 
     test('camera.any / autofocus zorunlu değil', () {
@@ -86,15 +79,14 @@ void main() {
     const allowed = <String>{
       'android.permission.INTERNET',
       'android.permission.RECORD_AUDIO',
+      'android.permission.CAMERA',
     };
     const removedExpected = <String>{
-      'android.permission.CAMERA',
       'android.permission.WRITE_EXTERNAL_STORAGE',
       'android.permission.READ_EXTERNAL_STORAGE',
     };
-    String? nameOf(String e) => RegExp(
-      r'android:name="([^"]+)"',
-    ).firstMatch(e)?.group(1);
+    String? nameOf(String e) =>
+        RegExp(r'android:name="([^"]+)"').firstMatch(e)?.group(1);
 
     /// Beyaz listeye uymayan her şeyi yazar; boş liste = uyuyor. Yeni izin
     /// (kaynakta düz uses-permission) ya da beklenmeyen `remove` KIRMIZIdır.
@@ -138,87 +130,21 @@ void main() {
           .where((e) => !names(e, 'android.permission.RECORD_AUDIO'))
           .toList();
       expect(violations(withoutAudio), isNotEmpty);
-      final cameraKept = [
-        ...elements.where((e) => !names(e, 'android.permission.CAMERA')),
-        '<uses-permission android:name="android.permission.CAMERA" />',
+      final withoutCamera = elements
+          .where((e) => !names(e, 'android.permission.CAMERA'))
+          .toList();
+      expect(violations(withoutCamera), isNotEmpty);
+      final storageKept = [
+        ...elements.where(
+          (e) => !names(e, 'android.permission.WRITE_EXTERNAL_STORAGE'),
+        ),
+        '<uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />',
       ];
-      expect(violations(cameraKept), isNotEmpty);
+      expect(violations(storageKept), isNotEmpty);
     });
   });
 
-  // O2-063: the CAMERA permission follows the camera-lesson flag. Gradle reads
-  // the flag from the Dart policy file and, only when it is true, uses the
-  // overlay manifest that declares CAMERA. The merged manifests of both
-  // states were built locally (processReleaseMainManifest and
-  // processDebugMainManifest); CI keeps checking the flag-off release.
-  group('Android: camera-lesson overlay (O2-063)', () {
-    final gradle = File('android/app/build.gradle.kts').readAsStringSync();
-    final policy = File(
-      'lib/app/ostinato_release_policy.dart',
-    ).readAsStringSync();
-    final overlay = File(
-      'android/app/src/cameraLessons/AndroidManifest.xml',
-    ).readAsStringSync().replaceAll(RegExp(r'<!--.*?-->', dotAll: true), '');
-    final overlayElements = RegExp(
-      r'<uses-(?:permission|feature)\b[^>]*?/>',
-      dotAll: true,
-    ).allMatches(overlay).map((m) => m.group(0)!).toList();
-
-    test('the flag is off, and Gradle reads exactly that line', () {
-      expect(ostinatoCameraLessonsOpen, isFalse, reason: 'the compiled flag');
-      final pattern = RegExp(
-        r'Regex\("""(.+?)"""\)',
-      ).firstMatch(gradle)?.group(1);
-      expect(pattern, isNotNull, reason: 'Gradle reads the flag');
-      // Kotlin's inline (?m) is Dart's multiLine.
-      expect(pattern, startsWith('(?m)^const bool '));
-      final flag = RegExp(pattern!.substring(4), multiLine: true);
-      expect(flag.allMatches(policy).single.group(1), 'false');
-      const opened =
-          '// const bool ostinatoCameraLessonsOpen = false;\n'
-          'const bool ostinatoCameraLessonsOpen = true;\n';
-      expect(
-        flag.allMatches(opened).single.group(1),
-        'true',
-        reason: 'a commented-out line does not count',
-      );
-      // An unreadable flag stops the build instead of guessing.
-      expect(gradle, contains('throw GradleException'));
-    });
-
-    test('Gradle uses the overlay only when the flag is true', () {
-      expect(gradle, contains('if (cameraLessonsOpen) {'));
-      expect(
-        gradle,
-        contains('manifest.srcFile("src/cameraLessons/AndroidManifest.xml")'),
-      );
-      expect(gradle, contains('listOf("debug", "profile", "release")'));
-    });
-
-    test('the overlay declares CAMERA, both camera features optional', () {
-      final camera = overlayElements
-          .where((e) => names(e, 'android.permission.CAMERA'))
-          .toList();
-      expect(camera, hasLength(1));
-      expect(camera.single, contains('tools:node="replace"'));
-      for (final f in [
-        'android.hardware.camera',
-        'android.hardware.camera.any',
-      ]) {
-        final e = overlayElements.where((e) => names(e, f)).toList();
-        expect(e, hasLength(1), reason: f);
-        expect(e.single, contains('android:required="false"'), reason: f);
-      }
-      final perms = overlayElements
-          .where((e) => e.startsWith('<uses-permission'))
-          .map((e) => RegExp(r'android:name="([^"]+)"').firstMatch(e)!.group(1))
-          .toSet();
-      expect(perms, {
-        'android.permission.INTERNET',
-        'android.permission.CAMERA',
-      }, reason: 'no storage or other permission comes back with the camera');
-    });
-
+  group('Android: camera hardware stays optional', () {
     test('the main manifest keeps android.hardware.camera optional', () {
       final e = elements
           .where((e) => names(e, 'android.hardware.camera'))
@@ -229,8 +155,7 @@ void main() {
   });
 
   group('iOS', () {
-    // iOS'ta kamera eklentileri bağlı: açıklama metni DURUR, kamera
-    // bayrakları kapalıyken istenmez.
+    // The text is shown when the learner starts the camera part of a lesson.
     final retention = RegExp(
       r'\b(keeps?|kept|retain|stores?|stored)\b',
       caseSensitive: false,
@@ -295,12 +220,15 @@ void main() {
         'ar': ['مرآة', 'الجزء العلوي'],
       };
       for (final MapEntry(key: tag, value: words) in scope.entries) {
-        final line = RegExp(
-          r'^"NSCameraUsageDescription" = "([^"]+)";$',
-          multiLine: true,
-        ).firstMatch(
-          File('ios/Runner/$tag.lproj/InfoPlist.strings').readAsStringSync(),
-        );
+        final line =
+            RegExp(
+              r'^"NSCameraUsageDescription" = "([^"]+)";$',
+              multiLine: true,
+            ).firstMatch(
+              File(
+                'ios/Runner/$tag.lproj/InfoPlist.strings',
+              ).readAsStringSync(),
+            );
         expect(line, isNotNull, reason: tag);
         for (final word in words) {
           expect(line!.group(1), contains(word), reason: tag);

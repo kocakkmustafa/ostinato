@@ -479,8 +479,11 @@ void main() {
           reason: 'not silent: the learner gets a visible notice',
         );
         expect(
-          dir.listSync().whereType<File>().where(
-            (f) => f.path.contains('${V1LessonCheckStore.fileName}.corrupt-'),
+          dir.listSync(recursive: true).whereType<File>().where(
+            (f) => f.path.contains(
+              '/device_only/damaged/local/${V1LessonCheckStore.fileName}'
+              '.corrupt-',
+            ),
           ),
           hasLength(1),
         );

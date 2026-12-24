@@ -6,8 +6,12 @@ import 'dart:io';
 
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ostinato/app/account_data_directory.dart';
+import 'package:ostinato/app/practice/loop/practice_progress_store.dart';
+import 'package:ostinato/app/practice/setup/setup_profile_store.dart';
 import 'package:ostinato/app/session/ostinato_session_storage.dart';
 import 'package:ostinato/app/session/session_install_guard.dart';
+import 'package:ostinato/app/session_store.dart';
 // The plain store of supabase_flutter; tests only, no new package.
 // ignore: depend_on_referenced_packages
 import 'package:shared_preferences/shared_preferences.dart';
@@ -82,6 +86,83 @@ void main() {
     expectExcludesLegacySession(_section(xml, 'cloud-backup'), 'cloud-backup');
     expectExcludesLegacySession(
         _section(xml, 'device-transfer'), 'device-transfer');
+  });
+
+  // O2-078: Settings says the camera summaries are saved on this phone; setup
+  // results and copies of damaged files are of no use on another one. The names
+  // are taken from what the stores really write, for every account.
+  test('what belongs to this phone goes into no backup', () async {
+    final root = Directory.systemTemp.createTempSync('o2078_backup');
+    addTearDown(() => root.deleteSync(recursive: true));
+    const user = '11111111-1111-4111-8111-111111111111';
+    for (final id in [null, user]) {
+      await SessionStore(
+        directoryProvider: () async => root,
+        accountUserId: id,
+      ).save(
+        PersistedSession(
+          schemaVersion: PersistedSession.currentSchemaVersion,
+          disciplineId: 'guitar',
+          lessonId: 'gtr-s1-m01-02',
+          completedAt: DateTime(2026, 12, 24),
+          elapsedSeconds: 60,
+          sampleCount: 40,
+          outCount: 3,
+        ),
+      );
+      final progress = File(
+        '${accountDataDirectory(root, id).path}/v1_practice_progress.v1.json',
+      );
+      progress.parent.createSync(recursive: true);
+      progress.writeAsStringSync('{');
+      await V1PracticeProgressStore(
+        directoryProvider: () async => root,
+        accountUserId: id,
+        now: () => DateTime.utc(2026, 12, 24),
+      ).load();
+    }
+    await FileSetupProfileStore(
+      directoryProvider: () async => root,
+    ).update((profile) => profile);
+    final written = [
+      for (final entry in root.listSync(recursive: true))
+        if (entry is File) entry.path.substring(root.path.length + 1),
+    ]..sort();
+    expect(written, [
+      '$cameraSummaryFolder/$user.jsonl',
+      '$cameraSummaryFolder/local.jsonl',
+      for (final who in [user, 'local'])
+        '$deviceOnlyFolder/damaged/$who/'
+            'v1_practice_progress.v1.json.corrupt-2026-12-24',
+      '$deviceOnlyFolder/setup_profile.v1.json',
+    ]);
+    for (final (file, tag) in const [
+      ('backup_rules.xml', 'full-backup-content'),
+      ('data_extraction_rules.xml', 'cloud-backup'),
+      ('data_extraction_rules.xml', 'device-transfer'),
+    ]) {
+      for (final folder in [cameraSummaryFolder, deviceOnlyFolder]) {
+        expect(
+          _section(_read(file), tag),
+          contains('<exclude domain="file" path="$folder/" />'),
+          reason: '$file, $tag, $folder',
+        );
+      }
+    }
+    final delegate = File('ios/Runner/AppDelegate.swift').readAsStringSync();
+    expect(
+      delegate,
+      contains(
+        'static let names = ["$cameraSummaryFolder", "$deviceOnlyFolder"]',
+      ),
+    );
+    expect(
+      delegate,
+      contains(
+        '    DeviceOnlyFolders.keepOutOfBackup()\n'
+        '    return super.application(',
+      ),
+    );
   });
 
   test('the manifest points at both rule files', () {

@@ -353,8 +353,8 @@
     },
     {
       "id": "savedHere",
-      "en": "Saved on this device only: {v0}",
-      "tr": "Yalnızca bu cihaza kaydedildi: {v0}"
+      "en": "Saved on this device: {v0}",
+      "tr": "Bu cihaza kaydedildi: {v0}"
     },
     {
       "id": "heardTooFew",

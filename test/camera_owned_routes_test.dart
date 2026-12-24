@@ -10,8 +10,8 @@ import 'package:ostinato/app/cue_text.dart';
 import 'package:ostinato/app/design/app_scope.dart';
 import 'package:ostinato/app/design/ostinato_theme.dart';
 import 'package:ostinato/app/onboarding_store.dart';
-import 'package:ostinato/app/screens/live_screen.dart';
-import 'package:ostinato/app/screens/setup_check_screen.dart';
+import 'package:ostinato/app/practice/camera/camera_hold_screen.dart';
+import 'package:ostinato/app/practice/camera/camera_lesson.dart';
 import 'package:ostinato/main.dart';
 import 'package:permission_handler/permission_handler.dart';
 
@@ -21,14 +21,12 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   late ContentRepository repo;
   late CueTextResolver cue;
-  late Discipline guitar;
   late OwnedCameraNativeFixture native;
   late List<CameraPoseSource> sources;
 
   setUpAll(() async {
     repo = await ContentRepository.load();
     cue = await CueTextResolver.load();
-    guitar = repo.disciplines.firstWhere((discipline) => discipline.id == 'guitar');
   });
 
   setUp(() {
@@ -99,85 +97,6 @@ void main() {
     addTearDown(tester.view.resetDevicePixelRatio);
   }
 
-  Future<void> sendDwell(WidgetTester tester) async {
-    for (var frame = 0; frame < 8; frame++) {
-      await native.emit(visible: true, tUs: 100000 * frame + 1);
-      await tester.pump();
-    }
-    await drain(tester);
-  }
-
-  testWidgets('setup dwell awaits exact ACK and fresh readback before lesson handoff', (tester) async {
-    try {
-      prepareView(tester);
-      native.ackGate = Completer<void>();
-      native.readbackGate = Completer<void>();
-      final CameraPoseSource live = source();
-      await tester.pumpWidget(harness(SetupCheckScreenRoute(
-        discipline: guitar,
-        lesson: guitar.starterLesson ?? guitar.lessons.first,
-        hue: InstrumentHues.guitar,
-        controller: native.controller,
-        resolveModelPath: () async => '/synthetic/setup.task',
-        requestPermission: () async => PermissionStatus.granted,
-        liveSource: live,
-      )));
-      await drain(tester);
-      await sendDwell(tester);
-      expect(find.byKey(const Key('setup-room-gap-title')), findsNothing,
-          reason: 'dwell is not proof that native capture/models closed');
-      expect(find.byType(LiveScreenRoute), findsNothing);
-      expect(native.startCalls, hasLength(1));
-      native.ackGate!.complete();
-      await drain(tester);
-      expect(find.byKey(const Key('setup-room-gap-title')), findsNothing,
-          reason: 'ACK alone is not a fresh closure readback');
-      native.readbackGate!.complete();
-      await drain(tester);
-      expect(find.byKey(const Key('setup-room-gap-title')), findsOneWidget);
-      await tester.tap(find.text('Continue'));
-      await tester.pump();
-      await tester.tap(find.text('Start the lesson'));
-      await tester.pumpAndSettle();
-      expect(find.byType(LiveScreenRoute), findsOneWidget);
-      expect(native.calls('startOwned'), hasLength(2));
-      expect(native.activeOwner, live.captureLease.ownerId);
-      expect(native.calls('stopOwned'), hasLength(1),
-          reason: 'dispose repeats the same exact close Future');
-      expect(native.calls('stop'), isEmpty);
-      await tester.pumpWidget(const SizedBox());
-      await drain(tester);
-    } finally {
-      await cleanup(tester);
-    }
-  });
-
-  testWidgets('setup model-close denial never presents calibration or successor action', (tester) async {
-    try {
-      prepareView(tester);
-      native.receiptFault = 'model';
-      await tester.pumpWidget(harness(SetupCheckScreenRoute(
-        discipline: guitar,
-        lesson: guitar.starterLesson ?? guitar.lessons.first,
-        hue: InstrumentHues.guitar,
-        controller: native.controller,
-        resolveModelPath: () async => '/synthetic/setup.task',
-        requestPermission: () async => PermissionStatus.granted,
-      )));
-      await drain(tester);
-      await sendDwell(tester);
-      expect(find.byKey(const Key('setup-camera-failed')), findsOneWidget);
-      expect(find.byKey(const Key('setup-room-gap-title')), findsNothing);
-      expect(find.byKey(const Key('setup-stage-passed')), findsNothing);
-      expect(find.text('Start the lesson'), findsNothing);
-      expect(native.startCalls, hasLength(1));
-      await tester.pumpWidget(const SizedBox());
-      await drain(tester);
-    } finally {
-      await cleanup(tester);
-    }
-  });
-
   testWidgets('same-UUID recovery, UUID ABA and identity notifications retire pending camera before rebuild', (tester) async {
     try {
       prepareView(tester);
@@ -233,12 +152,12 @@ void main() {
     try {
       prepareView(tester);
       final CameraPoseSource live = source();
-      await tester.pumpWidget(harness(LiveScreenRoute(
-        discipline: guitar,
-        lesson: guitar.starterLesson ?? guitar.lessons.first,
-        hue: InstrumentHues.guitar,
-        source: live,
-        skipCountdown: true,
+      await tester.pumpWidget(harness(CameraHoldScreen(
+        title: 'Sitting',
+        holdSeconds: 60,
+        lessonId: kSittingLessonId,
+        source: () => live,
+        contract: Future.value(repo.contractOrNull('guitar')!),
       )));
       await drain(tester);
       expect(live.hasFrameListeners, isTrue);
@@ -287,15 +206,15 @@ void main() {
       await tester.pumpAndSettle();
       final CameraPoseSource fresh = source();
       final NavigatorState navigator = tester.state<NavigatorState>(find.byType(Navigator));
-      unawaited(navigator.push<void>(MaterialPageRoute<void>(builder: (_) => LiveScreenRoute(
-        discipline: guitar,
-        lesson: guitar.starterLesson ?? guitar.lessons.first,
-        hue: InstrumentHues.guitar,
-        source: fresh,
-        skipCountdown: true,
+      unawaited(navigator.push<void>(MaterialPageRoute<void>(builder: (_) => CameraHoldScreen(
+        title: 'Sitting',
+        holdSeconds: 60,
+        lessonId: kSittingLessonId,
+        source: () => fresh,
+        contract: Future.value(repo.contractOrNull('guitar')!),
       ))));
       await drain(tester);
-      expect(find.byType(LiveScreenRoute), findsOneWidget);
+      expect(find.byType(CameraHoldScreen), findsOneWidget);
       expect(native.startCalls, isEmpty,
           reason: 'retiring existing owners cannot admit a fresh camera while cleanup denies resources');
       expect(native.streamCalls.where((call) => call.method == 'listen'), isEmpty);

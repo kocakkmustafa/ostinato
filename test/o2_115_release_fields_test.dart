@@ -8,6 +8,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ostinato/app/app_message_ids.dart';
 import 'package:ostinato/app/course/ear_weak_points_copy.dart';
 import 'package:ostinato/app/ostinato_release_policy.dart';
+import 'package:ostinato/app/practice/camera/camera_lesson.dart';
 import 'package:ostinato/app/stage/stage_copy.dart';
 import 'package:ostinato/app/ui_copy.dart';
 
@@ -34,6 +35,8 @@ const Map<String, String> _headings = <String, String>{
 };
 
 /// Camera, piano, voice as a course, music keyboard and sync, in each language.
+/// All but the camera are closed. The camera part of seven guitar lessons is
+/// open since O2-078; the texts leave it out.
 const Map<String, String> _closedWords = <String, String>{
   'en': r'camera|piano|voice|vocal|singing|sync|keyboard',
   'tr':
@@ -137,7 +140,7 @@ void main() {
         );
       });
 
-      test('names nothing that is closed in this version', () {
+      test('names nothing that is closed in this version, nor the camera', () {
         final hit = RegExp(
           '${_closedWords[tag]!}|midi',
           caseSensitive: false,
@@ -156,8 +159,17 @@ void main() {
   test('what the closed words stand for is still closed', () {
     // When one of these opens, the texts are written again and its words leave
     // the list above.
-    expect(ostinatoCameraLessonsOpen, isFalse);
-    expect(ostinatoCameraPracticeAvailable, isFalse);
+    // O2-078 took the two camera switches out: the camera part is always there.
+    // The paper says so, and says that the texts do not name it.
+    expect(
+      File('lib/app/ostinato_release_policy.dart').readAsStringSync(),
+      isNot(contains('ostinatoCamera')),
+    );
+    expect(v1CameraLessons.length + v1MirrorRehearsals.length, 7);
+    expect(
+      _file,
+      contains('The texts were not changed for it and do not name it.'),
+    );
     expect(ostinatoVoiceAvailable, isFalse);
     expect(ostinatoPianoAvailable, isFalse);
     expect(ostinatoProgressSyncAvailable, isFalse);

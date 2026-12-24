@@ -174,7 +174,7 @@ Ostinato 2.0 增加了更多可练习的内容。
 
 ## The three release fields of 2.0 (O2-115, 2026-12-24)
 
-Read at `1b973163` with every switch of `lib/app/ostinato_release_policy.dart` as it stands (camera, voice, piano, sync and the music keyboard closed).
+Read at `1b973163` with every switch of `lib/app/ostinato_release_policy.dart` as it stands (voice, piano, sync and the music keyboard closed). Since O2-078 (2026-12-24) the camera has no switch: the optional camera part of seven guitar lessons is in every build. The texts were not changed for it and do not name it.
 
 - **App Store "What's New"** and **Google Play "What's new"**: the text of each language above, the same in both stores, without the heading. It stays within the smaller limit, 500 characters of Google Play (App Store: 4,000).
 - **Google Play title**: the App Store name of the listing file, letter for letter (`tools/store_field_limits.v1.md`: no title of its own means `appStore/name`). The listing files therefore hold no `title`; the table shows what to enter. Limit 30.
@@ -206,12 +206,12 @@ Counts below are file counts under `content/v1/<course>/`, test files (`*-test.j
 
 | Claim | 1.0.2 (shipped; how absence was shown) | main (open) |
 |---|---|---|
-| Home opens on your guitar lesson, "Play" starts it | `origin/release/1.0.2` has no `lib/app/stage/` | The main screen is the root of the app (`lib/main.dart:518`); it reads the guitar course (`lib/app/stage/stage_home_screen.dart:680`, default course of `V1CourseCatalog.load`); "Play" is `StageCopy.play`; inventory row "Stage home" (open) |
+| Home opens on your guitar lesson, "Play" starts it | `origin/release/1.0.2` has no `lib/app/stage/` | The main screen is the root of the app (`lib/main.dart:519`); it reads the guitar course (`lib/app/stage/stage_home_screen.dart:678`, default course of `V1CourseCatalog.load`); "Play" is `StageCopy.play`; inventory row "Stage home" (open) |
 | More guitar lessons | `origin/release/1.0.2`: 240 files, 5 are tests, so 235 lessons; the live text says 240 (it counts tests too) | 274 files, 5 tests, 269 lessons (`python3 tool/count_lessons.py`): 34 more lessons. Row "Guitar course" (open) |
 | More ear training lessons | `origin/release/1.0.2`: 50 files, 2 tests, 48 lessons; the live text says 50 | 71 files, 2 tests, 69 lessons: 21 more lessons. Row "Ear course" (open) |
 | Level 1 of each course is longer (so more is free) | Level 1 = `<course>-s1-*` lesson files: guitar 39, ear 24 (`git ls-tree` on the 1.0.2 tree); live text says 40 and 25 lessons | guitar 49, ear 33 (measured by `tools/validate_store_listing_counts.py`, which the description numbers follow); free scope `lib/app/course_access.dart:15-18` |
-| Ear training lists drills you found tricky, with "Practise again" | `git grep -i "found tricky" origin/release/1.0.2 -- lib assets/l10n` finds nothing; `ear_weak_points*` is not in the 1.0.2 `lib` | `lib/app/course/ear_weak_points_copy.dart:14,25`; card shown by `lib/app/practice/loop/v1_practice_list_screen.dart:626`; inventory row "Ear weak points and review due" (open) |
-| Settings "Help and feedback" row opens the support page | `git grep -i "help and feedback" origin/release/1.0.2 -- lib assets/l10n/en.json` finds nothing; no `settings_help_row.dart` | `lib/app/screens/settings_help_row.dart:88`, placed in Settings at `lib/app/screens/settings_screen.dart:188`; string in `assets/l10n/en.json` |
+| Ear training lists drills you found tricky, with "Practise again" | `git grep -i "found tricky" origin/release/1.0.2 -- lib assets/l10n` finds nothing; `ear_weak_points*` is not in the 1.0.2 `lib` | `lib/app/course/ear_weak_points_copy.dart:14,25`; card shown by `lib/app/practice/loop/v1_practice_list_screen.dart:637`; inventory row "Ear weak points and review due" (open) |
+| Settings "Help and feedback" row opens the support page | `git grep -i "help and feedback" origin/release/1.0.2 -- lib assets/l10n/en.json` finds nothing; no `settings_help_row.dart` | `lib/app/screens/settings_help_row.dart:88`, placed in Settings at `lib/app/screens/settings_screen.dart:170`; string in `assets/l10n/en.json` |
 
 Read again 2026-12-23 at `3b91ede1` (O2-115): the two quoted app labels ("Practise again", "Help and feedback") stand in all 14 texts exactly as in `assets/l10n/<lang>.json`; file pointers and quoted strings here and in the table of descriptions are those of that commit. The 1.0.2 column was not read again.
 
@@ -222,7 +222,8 @@ Read again 2026-12-23 at `3b91ede1` (O2-115): the two quoted app labels ("Practi
 - Clearer error and account messages: no single string pair was proven absent in 1.0.2.
 - Per-note marking, ear drills, clapping, level tests, tuner, setup wizard, streak and weekly goal, left-handed and colour-blind display: already in the live 1.0.2 text.
 - Naming an open string by ear, and lessons with chord charts, putting steps in order and chart signs (O2-143, O2-146): they are part of "More lessons"; a line of their own waits for a sound check on a phone.
-- Everything closed by a flag (camera, listen-try-fix-repeat, voice and piano, music keyboard, sync, crash reporting, parental consent). No "coming soon".
+- The optional camera part of seven guitar lessons (O2-078): open, not named here. Whether it gets a line of its own, in 14 languages, is not decided.
+- Everything closed by a flag (listen-try-fix-repeat, voice and piano, music keyboard, sync, crash reporting, parental consent). No "coming soon".
 
 ## Claims in the two descriptions: evidence on main
 
@@ -240,7 +241,7 @@ These are the descriptions' claims, not news. Rows are those of Table B in `docs
 | 8 | Ear drills on intervals, chords, scales, rhythm, melody; clapping lessons | Row "Ear course" (open); `ostinatoEarTrainingOpen` true; clapping measurement on a phone is "device" in the inventory: not verified on a device |
 | 9 | Drills you found tricky are listed and can be practised again | Row "Ear weak points and review due" (open) |
 | 10 | Singing is not measured, self-reported | `assets/l10n/en.json` "SELF-REPORTED" |
-| 11 | Free tuner, auto, manual, chromatic, Drop D, DADGAD | Row "Tuner" (open); `assets/l10n/en.json` "Drop D", "DADGAD"; `lib/app/screens/library_screen.dart:231` ("a free tool") |
+| 11 | Free tuner, auto, manual, chromatic, Drop D, DADGAD | Row "Tuner" (open); `assets/l10n/en.json` "Drop D", "DADGAD"; `lib/app/screens/library_screen.dart:197` ("a free tool") |
 | 12 | Setup wizard (placement, room noise, latency, tuning) | Row "Setup wizard and room calibration" (open) |
 | 13 | Left-handed view, colour-blind-friendly colours, shapes and symbols | Row "Settings: ... left-handed and colour-blind display" (open); `test/practice_display_test.dart` |
 | 14 | App and course text in 14 languages | Row "14 languages" (open) |

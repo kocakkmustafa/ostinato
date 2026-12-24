@@ -41,13 +41,9 @@
   "practice": {
     "measurement": ["K", "D"],
     "engineSteps": ["A7"],
-    "withoutCamera": {
-      "hide": [4, 5],
-      "task": {"en": "Hold the pick and place the fretting hand on the neck for 30 seconds. Compare your hands with the checklist; a mirror helps. Then tick the checklist.", "tr": "Penayı tut ve sol elini 30 saniye sapa koy. Ellerini kontrol listesiyle karşılaştır; ayna yardımcı olur. Sonra listeyi işaretle."}
-    },
     "task": {
-      "en": "Part 1: hold the pick and place the fretting hand on the neck in front of the camera mirror for 30 seconds; compare it with the checklist. Part 2: answer 6 questions on finger numbers.",
-      "tr": "1. bölüm: penayı tut ve sol elini kamera aynasının önünde 30 saniye sapa koy; kontrol listesiyle karşılaştır. 2. bölüm: parmak numaraları üzerine 6 soruyu yanıtla."
+      "en": "Part 1: hold the pick and place the fretting hand on the neck for 30 seconds; compare it with the checklist. The camera mirror is optional. Part 2: answer 6 questions on finger numbers.",
+      "tr": "1. bölüm: penayı tut ve sol elini 30 saniye sapa koy; kontrol listesiyle karşılaştır. Kamera aynası isteğe bağlıdır. 2. bölüm: parmak numaraları üzerine 6 soruyu yanıtla."
     },
     "pass": {
       "levelDefault": false,
