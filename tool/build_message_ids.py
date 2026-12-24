@@ -8,6 +8,8 @@ byte for byte (--check) and can add new pairs from lesson sources.
   python3 tool/build_message_ids.py --check
   python3 tool/build_message_ids.py --pending content/v1   # ids not yet in the table
   python3 tool/build_message_ids.py --add content/v1       # add them to the table
+  python3 tool/build_message_ids.py --pin                  # write the inventory after texts came or went
+  python3 tool/build_message_ids.py --join                 # in a merge: table and catalogs of both sides, by id
   python3 tool/build_message_ids.py --prune --dry-run      # list the orphan clusters A/B/C/D/D?
   python3 tool/build_message_ids.py --prune --clusters A   # OST-137: remove only the approved clusters
   python3 tool/build_message_ids.py --prune --clusters A --ids-file ids.json   # OST-279: only the listed ids
@@ -20,6 +22,13 @@ different sources. Clusters: A nowhere, B nowhere with placeholders, C only in
 tests/docs/tooling (never pruned), D one half revised (a current pair exists),
 D? one half revised, no proof (never pruned). Default runs only ever add;
 --prune writes only what --clusters names, and --dry-run lists without writing.
+
+The inventory (tool/message_id_inventory.txt, O2-JOINFILES) replaces the one
+pinned number of texts, which every branch had to change. It has one line per
+source file with the number of table texts counted there, and one line per text
+no source file carries. A text in several files is counted in the first, so the
+lines add up to the size of the table: whatever changes that number changes a
+line. --check compares; only --pin writes it, and prints what came and went.
 
 Plural sources are hand-reviewed and kept verbatim. Adding a pair only adds
 its id: translations for the 12 other locales are a separate, reviewed step
@@ -39,6 +48,8 @@ from pathlib import Path
 APP = Path(__file__).resolve().parents[1]
 TABLE = APP / 'lib' / 'app' / 'app_message_ids.dart'
 L10N = APP / 'assets' / 'l10n'
+INVENTORY = APP / 'tool' / 'message_id_inventory.txt'
+SOURCE_ROOTS = ('assets/content', 'content/ui', 'content/v1', 'docs/practice/copy')
 APPROVED = APP / 'tools' / 'l10n_promise_approved.v1.json'
 HEADER = ('// Generated from reviewed source pairs; '
           'presentation IDs do not own progress.\n')
@@ -101,7 +112,7 @@ def render(pairs: dict[tuple[str, str], str], plural_block: str) -> str:
 
 
 def source_pairs(root: Path) -> dict[tuple[str, str], str]:
-    """Every {en, tr} object in the JSON files under root."""
+    """Every {en, tr} object in the JSON file `root`, or in the JSON files under it."""
     found: dict[tuple[str, str], str] = {}
 
     def walk(value: object) -> None:
@@ -114,7 +125,7 @@ def source_pairs(root: Path) -> dict[tuple[str, str], str]:
             for child in value:
                 walk(child)
 
-    for path in sorted(root.rglob('*.json')):
+    for path in [root] if root.is_file() else sorted(root.rglob('*.json')):
         walk(json.loads(path.read_text('utf-8')))
     return found
 
@@ -469,6 +480,169 @@ def check(text: str) -> list[str]:
     return errors
 
 
+INVENTORY_HEADER = (
+    '# Written by `python3 tool/build_message_ids.py --pin`; compared by --check.\n'
+    '# <source file> <texts counted there>, then the ids no source file carries.\n'
+    '# The empty lines keep two branches from meeting on neighbouring lines.\n')
+
+
+def inventory(pairs: dict[tuple[str, str], str]) -> list[str]:
+    """One entry per source file, then one per table text without a source file.
+    Every table text is counted exactly once."""
+    left = set(pairs.values())
+    entries = []
+    paths = [p for root in SOURCE_ROOTS for p in (APP / root).rglob('*.json')]
+    for path in sorted(paths, key=lambda p: p.relative_to(APP).as_posix()):
+        found = set(source_pairs(path).values())
+        if found:
+            entries.append(f'{path.relative_to(APP).as_posix()} {len(found & left)}')
+            left -= found
+    return entries + sorted(left)
+
+
+def render_inventory(entries: list[str]) -> str:
+    return INVENTORY_HEADER + ''.join(f'\n{e}\n' for e in entries)
+
+
+def inventory_changes(entries: list[str], text: str) -> list[str]:
+    """What the checked-in inventory `text` has and the sources do not, and the reverse."""
+    had = {line for line in text.split('\n') if line and not line.startswith('#')}
+    return ([f'- {e}' for e in sorted(had - set(entries))]
+            + [f'+ {e}' for e in entries if e not in had])
+
+
+def check_inventory(pairs: dict[tuple[str, str], str]) -> list[str]:
+    text = INVENTORY.read_text('utf-8') if INVENTORY.is_file() else ''
+    entries = inventory(pairs)
+    if render_inventory(entries) == text:
+        return []
+    return ['texts came or went (- pinned, + now); if that is meant, run --pin:',
+            *(inventory_changes(entries, text) or ['order or layout of the inventory'])]
+
+
+_ABSENT = object()
+
+
+def join_maps(bases: list[dict], ours: dict, theirs: dict) -> tuple[dict, list]:
+    """Three-way join by key: (joined, keys both sides changed differently).
+    Such a key keeps the value of ours, or the one of theirs when only they have it.
+    With several merge bases a side counts as unchanged when it equals any one."""
+    # Order: ours, and a new key of theirs behind the neighbour it has there,
+    # so that a file git joins without a conflict comes out the same.
+    behind: dict = {}
+    neighbour = None
+    for key in theirs:
+        if key in ours:
+            neighbour = key
+        else:
+            behind.setdefault(neighbour, []).append(key)
+    order = behind.get(None, []) + [k for key in ours for k in (key, *behind.get(key, []))]
+    out, clash = {}, []
+    for key in order:
+        a, b = ours.get(key, _ABSENT), theirs.get(key, _ABSENT)
+        old = [base.get(key, _ABSENT) for base in bases]
+        a_same, b_same = a in old, b in old
+        if a != b and a_same == b_same:
+            clash.append(key)
+            value = b if a is _ABSENT else a
+        else:
+            value = b if a_same else a
+        if value is not _ABSENT:
+            out[key] = value
+    return out, clash
+
+
+def _git(*args: str) -> str:
+    return subprocess.run(['git', '-C', str(APP), *args], check=True,
+                          capture_output=True, text=True, encoding='utf-8').stdout
+
+
+def join() -> int:
+    """During `git merge`: write the id table and the catalogs with the texts of
+    both sides, from the commits (conflict marks in the files do not matter).
+
+    The table decides which texts there are. A translation is joined per
+    language, not per file: a text may move between the main file and a course
+    file. What the sides changed differently is written as OURS (a text only one
+    side still has is kept) and listed; the exit code is 1 until a person decided."""
+    ours, theirs = 'HEAD', 'MERGE_HEAD'
+    if subprocess.run(['git', '-C', str(APP), 'rev-parse', '-q', '--verify', theirs],
+                      capture_output=True).returncode:
+        print('--join: no merge is open here', file=sys.stderr)
+        return 1
+    refs = [*_git('merge-base', '--all', ours, theirs).split(), ours, theirs]
+    table = TABLE.relative_to(APP).as_posix()
+    tables = {ref: parse(_git('show', f'{ref}:{table}')) for ref in refs}
+    files = {ref: {name: json.loads(_git('show', f'{ref}:{name}'))
+                   for name in _git('ls-tree', '-r', '--name-only', ref, '--', 'assets/l10n').split()}
+             for ref in refs}
+    open_points: list[str] = []
+
+    def three_way(label: str, read, where=lambda key: '') -> dict:
+        joined, clash = join_maps([read(b) for b in refs[:-2]], read(ours), read(theirs))
+        for key in clash:
+            a, b = (json.dumps(read(ref).get(key), ensure_ascii=False) for ref in (ours, theirs))
+            kept = 'ours' if key in read(ours) else 'theirs'
+            open_points.append(f'{label} {key}{where(key)}, written: {kept}\n  ours:   {a}\n  theirs: {b}')
+        return joined
+
+    pairs = three_way(table, lambda ref: tables[ref][0])
+    plural = three_way(table, lambda ref: {'plural sources': tables[ref][1]})['plural sources']
+    ids = set(pairs.values())
+
+    def language(name: str) -> str:
+        return Path(name).name.split('.')[0]
+
+    out: dict[str, dict] = {}
+    names = sorted({*files[ours], *files[theirs]})
+    for tag in sorted({language(n) for n in names}):
+        own = [n for n in names if language(n) == tag]
+        # Main file first, then the course files, as split_l10n_courses.union() reads them.
+        own.sort(key=lambda n: Path(n).name.count('.'))
+        texts: dict[str, dict] = {}
+        for ref in refs:
+            texts[ref] = {}
+            for name in own:
+                for mid, text in files[ref].get(name, {'messages': {}})['messages'].items():
+                    if ref in (ours, theirs) and mid in ids and texts[ref].get(mid, text) != text:
+                        open_points.append(f'{tag} {mid} has two texts in {ref}\n  '
+                                           f'{json.dumps([texts[ref][mid], text], ensure_ascii=False)}')
+                    texts[ref][mid] = text
+        # A text the table keeps is there when either side has it: only changes can clash.
+        both = {mid for mid in ids if mid in texts[ours] and mid in texts[theirs]}
+        value = three_way(tag, lambda ref: {m: t for m, t in texts[ref].items() if m in both},
+                          where=lambda mid: ' in ' + ', '.join(
+                              Path(n).name for n in own
+                              if any(mid in files[ref].get(n, {'messages': {}})['messages'] for ref in (ours, theirs))))
+        value.update({m: t for ref in (ours, theirs) for m, t in texts[ref].items()
+                      if m in ids and m not in both})
+        open_points.extend(f'{tag} {mid} has no text on either side' for mid in sorted(ids - value.keys()))
+        placed: set[str] = set()
+        for name in own:
+            places = {ref: dict.fromkeys(files[ref].get(name, {'messages': {}})['messages'], True) for ref in refs}
+            keys, _ = join_maps([places[b] for b in refs[:-2]], places[ours], places[theirs])
+            fields = three_way(name, lambda ref: {k: v for k, v in files[ref].get(name, {}).items() if k != 'messages'})
+            out[name] = {**fields, 'messages': {m: value[m] for m in keys if m in value}}
+            placed |= keys.keys()
+        out[own[0]]['messages'].update({m: t for m, t in value.items() if m not in placed})
+    TABLE.write_text(render(pairs, plural), 'utf-8')
+    for name, data in out.items():
+        if data['messages'] or name in files[ours].keys() & files[theirs].keys():
+            (APP / name).write_text(dump_catalog(data), 'utf-8')
+    print(f'{len(pairs)} texts in the table; next: solve the other files, then '
+          'tool/split_l10n_courses.py, --pin, --check')
+    gone = {**tables[ours][0], **tables[theirs][0]}.items() - pairs.items()
+    if gone:
+        # The inventory cannot show these: the side that removed them pinned that already.
+        print(f'{len(gone)} texts are out because one side removed them; does the other side use one newly?',
+              *(f'  {mid} {json.dumps(pair, ensure_ascii=False)}' for pair, mid in sorted(gone, key=lambda g: g[1])),
+              sep='\n')
+    if open_points:
+        print(f'{len(open_points)} open: decide each one in every file it names, and do not '
+              'run --join again after that:', *open_points, sep='\n', file=sys.stderr)
+    return 1 if open_points else 0
+
+
 def pending(pairs: dict[tuple[str, str], str], new: dict[tuple[str, str], str]) -> dict:
     """New ids, and for each locale catalog the ids it still lacks."""
     known = set(pairs.values())
@@ -547,6 +721,8 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser()
     mode = ap.add_mutually_exclusive_group(required=True)
     mode.add_argument('--check', action='store_true')
+    mode.add_argument('--pin', action='store_true')
+    mode.add_argument('--join', action='store_true')
     mode.add_argument('--pending', type=Path)
     mode.add_argument('--add', type=Path)
     mode.add_argument('--prune', action='store_true')
@@ -558,6 +734,8 @@ def main(argv: list[str] | None = None) -> int:
                     help='--prune: JSON array of ids; only those are removed, and all must '
                          'belong to the --clusters named (a slice of an approved cluster)')
     args = ap.parse_args(argv)
+    if args.join:
+        return join()
     text = TABLE.read_text('utf-8')
     if args.ids_file is not None and not args.prune:
         ap.error('--ids-file only works with --prune')
@@ -572,11 +750,17 @@ def main(argv: list[str] | None = None) -> int:
         except ValueError as e:
             ap.error(str(e))
     if args.check:
-        errors = check(text)
+        errors = check(text) + check_inventory(parse(text)[0])
         for e in errors:
             print(e, file=sys.stderr)
         return 1 if errors else 0
     pairs, plural = parse(text)
+    if args.pin:
+        entries = inventory(pairs)
+        old = INVENTORY.read_text('utf-8') if INVENTORY.is_file() else ''
+        print(*inventory_changes(entries, old), f'{len(pairs)} texts', sep='\n')
+        INVENTORY.write_text(render_inventory(entries), 'utf-8')
+        return 0
     new = source_pairs(APP / (args.pending or args.add))
     if args.pending:
         json.dump(pending(pairs, new), sys.stdout, ensure_ascii=False, indent=2)

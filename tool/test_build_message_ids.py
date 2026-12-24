@@ -482,5 +482,173 @@ class IdsFilePruneTest(unittest.TestCase):
             ids.select_ids(classes, {'A'}, ['c1'])
 
 
+class InventoryTest(unittest.TestCase):
+    """O2-JOINFILES: the pinned lines that replaced the one pinned number."""
+
+    def setUp(self) -> None:
+        self.pairs = ids.parse(ids.TABLE.read_text('utf-8'))[0]
+        self.by_id = {mid: pair for pair, mid in self.pairs.items()}
+        self.pinned = [line for line in ids.INVENTORY.read_text('utf-8').split('\n')
+                       if line and not line.startswith('#')]
+
+    def test_the_lines_add_up_to_the_table(self) -> None:
+        self.assertEqual(ids.check_inventory(self.pairs), [])
+        total = sum(int(line.split(' ')[1]) if ' ' in line else 1 for line in self.pinned)
+        self.assertEqual(total, len(self.pairs))
+
+    def test_a_lost_text_without_a_source_file_is_named(self) -> None:
+        lost = next(line for line in self.pinned if ' ' not in line)
+        del self.pairs[self.by_id[lost]]
+        self.assertIn(f'- {lost}', ids.check_inventory(self.pairs))
+
+    def test_a_lost_text_of_a_source_file_changes_its_line(self) -> None:
+        pair = next(iter(ids.source_pairs(ids.APP / 'content/ui/tuner.json')))
+        del self.pairs[pair]
+        errors = ids.check_inventory(self.pairs)
+        self.assertEqual(len(errors), 3, errors)  # heading, the old line, the new line
+
+    def test_an_extra_text_is_named(self) -> None:
+        extra = ('Nobody asked for {v0}', 'Kimse {v0} istemedi')
+        self.pairs[extra] = ids.message_id(*extra)
+        self.assertIn(f'+ {ids.message_id(*extra)}', ids.check_inventory(self.pairs))
+
+    def test_one_text_out_and_another_in_is_red_too(self) -> None:
+        lost = next(line for line in self.pinned if ' ' not in line)
+        del self.pairs[self.by_id[lost]]
+        self.pairs[('Extra', 'Fazla')] = ids.message_id('Extra', 'Fazla')
+        self.assertEqual(len(ids.check_inventory(self.pairs)), 3)
+
+    def test_a_missing_or_reordered_inventory_is_red(self) -> None:
+        from unittest import mock
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / 'inventory.txt'
+            with mock.patch.object(ids, 'INVENTORY', path):
+                self.assertTrue(ids.check_inventory(self.pairs))
+                path.write_text(ids.render_inventory(self.pinned[::-1]), 'utf-8')
+                self.assertEqual(ids.check_inventory(self.pairs)[1:],
+                                 ['order or layout of the inventory'])
+
+    def test_check_on_the_command_line_reads_the_inventory(self) -> None:
+        import contextlib
+        import io
+        from unittest import mock
+        with tempfile.TemporaryDirectory() as tmp, contextlib.redirect_stderr(io.StringIO()):
+            self.assertEqual(ids.main(['--check']), 0)
+            with mock.patch.object(ids, 'INVENTORY', Path(tmp) / 'none.txt'):
+                self.assertEqual(ids.main(['--check']), 1)
+
+
+class JoinTest(unittest.TestCase):
+    """--join in a small real repository with a merge that stopped on conflicts."""
+
+    BASE = {('Live', 'Canlı'): 'live', ('Old', 'Eski'): 'old', ('Gone', 'Gitti'): 'gone'}
+
+    def setUp(self) -> None:
+        import contextlib
+        import io
+        from unittest import mock
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        self.table = self.root / 'lib' / 'app' / 'app_message_ids.dart'
+        self.catalog = self.root / 'assets' / 'l10n' / 'de.json'
+        self.table.parent.mkdir(parents=True)
+        self.catalog.parent.mkdir(parents=True)
+        self.plural = ids.parse(ids.TABLE.read_text('utf-8'))[1]
+        for name, value in (('APP', self.root), ('TABLE', self.table)):
+            p = mock.patch.object(ids, name, value)
+            p.start()
+            self.addCleanup(p.stop)
+        self.out = io.StringIO()
+        for redirect in (contextlib.redirect_stdout, contextlib.redirect_stderr):
+            c = redirect(self.out)
+            c.__enter__()
+            self.addCleanup(c.__exit__, None, None, None)
+
+    def _git(self, *args: str, ok: bool = True) -> None:
+        import subprocess
+        subprocess.run(['git', '-C', str(self.root), '-c', 'user.name=t', '-c', 'user.email=t@example.invalid',
+                        '-c', 'commit.gpgsign=false', *args], check=ok, capture_output=True)
+
+    def _commit(self, texts: dict) -> None:
+        self.table.write_text(ids.render({p: ids.message_id(*p) for p in texts}, self.plural), 'utf-8')
+        self.catalog.write_text(ids.dump_catalog(
+            {'schemaVersion': 1, 'locale': 'de',
+             'messages': {ids.message_id(*p): t for p, t in texts.items()}}), 'utf-8')
+        self._git('add', '-A')
+        self._git('commit', '-qm', 'texts')
+
+    def _merge(self, ours: dict, theirs: dict) -> int:
+        self._git('init', '-q', '-b', 'ours')
+        self._commit(self.BASE)
+        self._git('checkout', '-qb', 'theirs')
+        self._commit(theirs)
+        self._git('checkout', '-q', 'ours')
+        self._commit(ours)
+        self._git('merge', '--no-edit', 'theirs', ok=False)
+        self.assertIn('<<<<<<<', self.catalog.read_text('utf-8'))
+        return ids.main(['--join'])
+
+    def test_both_sides_are_kept_and_a_removed_text_stays_out(self) -> None:
+        ours = {('Live', 'Canlı'): 'live', ('Old', 'Eski'): 'old', ('Mine', 'Benim'): 'mine'}
+        theirs = {**self.BASE, ('Old', 'Eski'): 'better', ('Theirs', 'Onların'): 'theirs'}
+        self.assertEqual(self._merge(ours, theirs), 0, self.out.getvalue())
+        want = {('Live', 'Canlı'): 'live', ('Old', 'Eski'): 'better',
+                ('Mine', 'Benim'): 'mine', ('Theirs', 'Onların'): 'theirs'}
+        text = self.table.read_text('utf-8')
+        self.assertEqual(ids.check(text), [])
+        self.assertEqual(set(ids.parse(text)[0]), set(want))
+        self.assertEqual(json.loads(self.catalog.read_text('utf-8'))['messages'],
+                         {ids.message_id(*p): t for p, t in want.items()})
+
+    def test_a_new_text_keeps_the_place_it_has_on_its_side(self) -> None:
+        base = {'a': 1, 'b': 2, 'c': 3}
+        joined, clash = ids.join_maps([base], {**base, 'mine': 4}, {'x': 9, 'a': 1, 'y': 8, 'z': 7, 'b': 2, 'c': 3})
+        self.assertEqual((list(joined), clash), (['x', 'a', 'y', 'z', 'b', 'c', 'mine'], []))
+
+    def test_a_text_changed_on_both_sides_stays_ours_and_is_listed(self) -> None:
+        mine = {**self.BASE, ('Old', 'Eski'): 'a', ('Mine', 'Benim'): 'mine'}
+        self.assertEqual(self._merge(mine, {**self.BASE, ('Old', 'Eski'): 'b'}), 1)
+        old = ids.message_id('Old', 'Eski')
+        self.assertIn(f'de {old} in de.json, written: ours\n  ours:   "a"\n  theirs: "b"', self.out.getvalue())
+        self.assertEqual(json.loads(self.catalog.read_text('utf-8'))['messages'],
+                         {ids.message_id(*p): t for p, t in mine.items()})
+
+    def test_a_translation_corrected_here_and_removed_there_is_no_open_point(self) -> None:
+        ours = {('Live', 'Canlı'): 'live', ('Old', 'Eski'): 'old', ('Mine', 'Benim'): 'mine'}
+        theirs = {**self.BASE, ('Gone', 'Gitti'): 'corrected', ('Theirs', 'Onların'): 'theirs'}
+        self.assertEqual(self._merge(ours, theirs), 0, self.out.getvalue())
+        self.assertNotIn(ids.message_id('Gone', 'Gitti'), self.catalog.read_text('utf-8'))
+        # Named, because the other side may have begun to use it.
+        self.assertIn('1 texts are out because one side removed them', self.out.getvalue())
+        self.assertIn(f'{ids.message_id("Gone", "Gitti")} ["Gone", "Gitti"]', self.out.getvalue())
+
+    def test_a_correction_survives_when_the_other_side_moves_the_text(self) -> None:
+        course = self.catalog.with_name('de.voc.json')
+        moved = ids.message_id('Old', 'Eski')
+        self._git('init', '-q', '-b', 'ours')
+        self._commit(self.BASE)
+        self._git('checkout', '-qb', 'theirs')
+        data = json.loads(self.catalog.read_text('utf-8'))
+        course.write_text(ids.dump_catalog({**data, 'messages': {moved: data['messages'].pop(moved)}}), 'utf-8')
+        self.catalog.write_text(ids.dump_catalog(data), 'utf-8')
+        self._git('add', '-A')
+        self._git('commit', '-qm', 'moved')
+        self._git('checkout', '-q', 'ours')
+        self._commit({**self.BASE, ('Old', 'Eski'): 'better'})
+        self._git('merge', '--no-commit', '--no-ff', 'theirs', ok=False)
+        self.assertEqual(ids.main(['--join']), 0, self.out.getvalue())
+        self.assertNotIn(moved, json.loads(self.catalog.read_text('utf-8'))['messages'])
+        self.assertEqual(json.loads(course.read_text('utf-8'))['messages'], {moved: 'better'})
+
+    def test_without_an_open_merge_nothing_is_written(self) -> None:
+        self._git('init', '-q', '-b', 'ours')
+        self._commit(self.BASE)
+        before = self.catalog.read_bytes()
+        self.assertEqual(ids.main(['--join']), 1)
+        self.assertIn('no merge is open', self.out.getvalue())
+        self.assertEqual(self.catalog.read_bytes(), before)
+
+
 if __name__ == '__main__':
     unittest.main()
