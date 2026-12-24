@@ -2,7 +2,7 @@
 // keep step with the English answers in `docs/support/FAQ.md`: the same 18
 // numbers, paragraphs, lists and addresses, and every quoted button is the
 // app's own text. What is expected is read from the English answers. A changed
-// button, address, number, list or paragraph there turns this red until the 12
+// button, address, number in digits, list or paragraph there turns this red until the 12
 // files follow; other changed words do NOT, they need a reader.
 import 'dart:convert';
 import 'dart:io';
@@ -31,7 +31,24 @@ const String _notRead = 'No native speaker has read this file.';
 
 /// What may follow a quoted piece of a longer app sentence: a cut in the middle
 /// ("processed on this device" without "not uploaded") is not the app's text.
-final RegExp _clauseEnd = RegExp(r'^\s*($|[.,;:。、，；।،؛])');
+final RegExp _clauseEnd = RegExp(r'^\s*($|[.;:。；।؛])');
+final RegExp _clauseStart = RegExp(r'(^|[.;:。；।؛])\s*$');
+
+/// Answer 8, "the first three minutes": the one limit written as a word.
+const Map<String, String> _threeMinutes = <String, String>{
+  'ar': 'الدقائق الثلاث',
+  'de': 'drei Minuten',
+  'es-419': 'tres minutos',
+  'fr': 'trois premières minutes',
+  'hi': 'तीन मिनट',
+  'id': 'tiga menit',
+  'it': 'tre minuti',
+  'ja': '3分',
+  'ko': '3분',
+  'pl': 'trzy minuty',
+  'pt-BR': 'três primeiros minutos',
+  'zh-Hans': '三分钟',
+};
 
 /// Tuner modes: the English answer names them without quotation marks.
 const List<String> _modes = <String>['Auto', 'Manual', 'Chromatic'];
@@ -168,6 +185,8 @@ void main() {
 
       test('same numbers, paragraphs, lists and addresses', () {
         expect(sections.keys, _source.keys);
+        expect(_en(8), contains('first three minutes'));
+        expect(sections[8], contains(_threeMinutes[tag]!));
         expect(
           '\n## '.allMatches(file).length,
           _source.length,
@@ -197,11 +216,16 @@ void main() {
         for (final n in _source.keys) {
           final found = _quotes(sections[n]!);
           final known = <String>{};
+          var at = 0;
           for (final en in _quotes(_en(n))) {
             final labels = _quotedLabels(n, en, catalog, locale);
             final why = '$tag answer $n: "$en" is $labels, quoted: $found';
             if (labels.isNotEmpty) {
-              expect(found.any(labels.contains), isTrue, reason: why);
+              // In the order of the English: "keep my data" and "remove my
+              // data" must not change places.
+              final i = found.indexWhere(labels.contains, at);
+              expect(i, isNot(-1), reason: '$why, in this order');
+              at = i + 1;
               known.addAll(labels);
             } else {
               // A piece of a longer app sentence.
@@ -216,6 +240,7 @@ void main() {
                     whole.any(
                       (w) =>
                           w.contains(q) &&
+                          _clauseStart.hasMatch(w.substring(0, w.indexOf(q))) &&
                           _clauseEnd.hasMatch(
                             w.substring(w.indexOf(q) + q.length),
                           ),
