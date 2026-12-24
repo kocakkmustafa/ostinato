@@ -65,7 +65,7 @@ final class AccountRemoval {
   /// The removals of this run that are not finished, by account.
   final Map<String, _Running> _running = {};
 
-  /// [finish] left a cut sign-out for the next start.
+  /// [finish] left an entry for the next start.
   bool _sessionsLeft = false;
 
   /// The same person signs in again: their results are saved again. Somebody

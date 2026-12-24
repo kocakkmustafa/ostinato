@@ -578,7 +578,10 @@ void main() {
       await storage.accessToken();
       final hold = vault.holdRead = vault.holdWrite = Completer<void>();
       final change = quietly(() => storage.persistSession(recordOf('b')));
-      await Future<void>.delayed(const Duration(milliseconds: 20));
+      // The store is held until below, so waiting cannot hide a late note.
+      for (var i = 0; i < 400 && !await marker.isSignedOut(); i++) {
+        await Future<void>.delayed(const Duration(milliseconds: 5));
+      }
       expect(await marker.isSignedOut(), isTrue);
       vault.holdRead = vault.holdWrite = null;
       hold.complete();
@@ -810,6 +813,7 @@ void main() {
 
   test('memory only: the note is tried again after a failed delete', () async {
     await signedIn(moved: true);
+    await launch(); // Only the vault holds the session now.
     await marker.clear();
     vault.failRead = true;
     final storage = await launch();
@@ -983,6 +987,7 @@ void main() {
     'a sign-out in a launch that could not decide leaves the note',
     () async {
       await signedIn(moved: true);
+      await launch(); // Only the vault holds the session now.
       support.listSync().forEach((f) => f.deleteSync());
       vault.failRead = true;
       final storage = await launch(); // memory only

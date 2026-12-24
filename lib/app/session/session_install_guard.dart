@@ -150,6 +150,7 @@ final class SessionInstallGuard {
 
   bool _markerVouches = false;
   bool _legacyIsEmpty = false;
+  bool _legacyServes = false;
 
   /// After [decide]: the marker is set. When false although the stores may be
   /// used, the marker has to be settled after the next sign-in.
@@ -157,6 +158,11 @@ final class SessionInstallGuard {
 
   /// After [decide]: the legacy store is known to hold nothing.
   bool get legacyIsEmpty => _legacyIsEmpty;
+
+  /// After [decide]: only the vault could not be used, and the legacy store
+  /// holds the record this install would go on with. It may be served without
+  /// the vault; the marker stays absent, so the next launch decides again.
+  bool get legacyServes => _legacyServes;
 
   void _emit(String code) {
     try {
@@ -204,6 +210,7 @@ final class SessionInstallGuard {
     try {
       await primary.initialize();
     } catch (_) {
+      _legacyServes = !signedOut && legacyRecord != null;
       _emit('keychain_unavailable');
       return SessionStorageMode.legacyOnly;
     }
@@ -220,6 +227,7 @@ final class SessionInstallGuard {
       if (!same) await primary.removePersistedSession();
       if (leftover) _emit('stale_keychain_session_removed');
     } catch (_) {
+      _legacyServes = !signedOut && legacyRecord != null;
       _emit('keychain_purge_failed');
       return SessionStorageMode.legacyOnly;
     }

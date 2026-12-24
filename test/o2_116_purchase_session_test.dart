@@ -36,7 +36,7 @@ void main() {
   late MembershipPurchaseHub hub;
   late List<MembershipPurchaseOutcome> seen;
 
-  /// Whose token each request carried, in order, and the replies it waits for.
+  /// The requests in order, and the replies they wait for.
   late List<String> tokens;
   late List<Completer<_Reply>> replies;
   var opened = 0;

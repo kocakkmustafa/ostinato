@@ -56,6 +56,29 @@ class _Disk {
   Completer<void>? holdWrite;
   int waiting = 0;
 
+  /// Store and marker changes that have started and not ended.
+  int running = 0;
+
+  Future<T> track<T>(Future<T> Function() change) async {
+    running++;
+    try {
+      return await change();
+    } finally {
+      running--;
+    }
+  }
+
+  /// Nothing has been running for a while; a held write does not count.
+  Future<void> quiet() async {
+    final clock = Stopwatch()..start();
+    var calm = 0;
+    while (calm < 10) {
+      if (clock.elapsed > const Duration(seconds: 10)) fail('not quiet');
+      await Future<void>.delayed(const Duration(milliseconds: 5));
+      calm = running == 0 ? calm + 1 : 0;
+    }
+  }
+
   void healthy() {
     vaultReadFails = vaultWriteFails = vaultDeleteFails = false;
     plainWriteFails = markerReadFails = markerWriteFails = false;
@@ -120,12 +143,12 @@ class _Marker implements SessionInstallMarkerStore {
 
   Future<T> _read<T>(Future<T> Function() read) async {
     if (disk.markerReadFails) throw const FileSystemException('marker');
-    return read();
+    return disk.track(read);
   }
 
   Future<void> _write(Future<void> Function() write) async {
     if (disk.markerWriteFails) throw const FileSystemException('marker');
-    await write();
+    await disk.track(write);
   }
 
   @override
@@ -247,6 +270,7 @@ void main() {
     );
     await _until(() => connection!.userId.value == id);
     await _settle();
+    await disk.quiet();
   }
 
   Directory accounts() => Directory('${root.path}/accounts');
@@ -255,7 +279,7 @@ void main() {
       for (final entry in accounts().listSync()) entry.path.split('/').last,
   ];
 
-  /// Alice chose "sign out and remove"; the process ends before the sign-out.
+  /// The first start of the restore order cases.
   Future<void> cutRemoval() async {
     File('${accounts().path}/$_alice/results.json')
       ..createSync(recursive: true)
@@ -470,6 +494,67 @@ void main() {
       }
       expect(disk.vault, contains(_bob));
       expect(disk.plain, isNull);
+    });
+  });
+
+  group('the vault stays unreadable:', () {
+    for (final (name, id) in [('the same', _alice), ('the next', _bob)]) {
+      run('$name person stays signed in', () async {
+        disk.vaultReadFails = true;
+        await start();
+        expect(person(), isNull);
+        await signIn(id);
+        for (var i = 0; i < 3; i++) {
+          await start();
+          expect(person(), id);
+          await disk.quiet();
+        }
+        disk.healthy();
+        for (var i = 0; i < 3; i++) {
+          await start();
+          expect(person(), id);
+          await disk.quiet();
+        }
+        expect(disk.vault, contains(id));
+        expect(disk.plain, isNull);
+      });
+    }
+
+    run('and cannot be changed', () async {
+      disk.vaultReadFails = disk.vaultDeleteFails = disk.vaultWriteFails = true;
+      await start();
+      await signIn(_bob);
+      for (var i = 0; i < 2; i++) {
+        await start();
+        expect(person(), _bob);
+        await disk.quiet();
+      }
+      disk.healthy();
+      for (var i = 0; i < 2; i++) {
+        await start();
+        expect(person(), _bob);
+        await disk.quiet();
+      }
+    });
+
+    run('the vault answers again during a start', () async {
+      disk.vaultReadFails = disk.vaultDeleteFails = disk.vaultWriteFails = true;
+      await start();
+      await signIn(_bob);
+      await start();
+      disk.healthy();
+      expect(disk.vault, contains(_alice));
+      await runtime.account.supabase.auth.refreshSession();
+      await _settle();
+      await disk.quiet();
+      expect(person(), _bob);
+      await start();
+      expect(person(), _bob);
+      await runtime.account.signOut();
+      await _settle();
+      await disk.quiet();
+      await start();
+      expect(person(), isNull);
     });
   });
 

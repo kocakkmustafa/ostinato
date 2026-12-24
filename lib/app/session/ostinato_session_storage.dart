@@ -66,7 +66,7 @@ Future<LocalStorage?> createOstinatoSessionStorage({
   // Doubt (YENİ-16): never hand Supabase its plain default store. The session
   // of this launch lives in memory only; the old record is never served, only
   // [_VolatileSessionStorage] may clear it, and the next launch decides again.
-  if (mode == SessionStorageMode.legacyOnly) {
+  if (mode == SessionStorageMode.legacyOnly && !guard.legacyServes) {
     return _VolatileSessionStorage(
       primary: primary,
       openLegacy: openLegacy,
@@ -77,7 +77,7 @@ Future<LocalStorage?> createOstinatoSessionStorage({
   }
 
   return _SignOutSafeStorage(
-    primary: primary,
+    primary: guard.legacyServes ? _ClosedVault(primary) : primary,
     plain: _TrackedPlainStorage(openLegacy(), isEmpty: guard.legacyIsEmpty),
     marker: marker,
     vouched: guard.markerVouches,
@@ -142,6 +142,28 @@ final class PlainSessionStorage extends LocalStorage {
       Error.throwWithStackTrace(SessionStoreException(operation), stack);
     }
   }
+}
+
+/// The vault in a launch that could not clear it (O2-116): what it holds is
+/// not trusted, so it is neither read nor written, only deleted. The plain
+/// store serves the session, as it does whenever the vault fails.
+final class _ClosedVault extends LocalStorage {
+  _ClosedVault(this._vault);
+
+  final LocalStorage _vault;
+
+  static Never _closed() => throw SessionStoreException('closed');
+
+  @override
+  Future<void> initialize() async => _closed();
+  @override
+  Future<bool> hasAccessToken() async => _closed();
+  @override
+  Future<String?> accessToken() async => _closed();
+  @override
+  Future<void> persistSession(String persistSessionString) async => _closed();
+  @override
+  Future<void> removePersistedSession() => _vault.removePersistedSession();
 }
 
 /// Remembers what the plain store is known to hold. After a failed change the
@@ -508,7 +530,7 @@ void _emitTo(void Function(String code)? onEvent, String code) {
 /// In-memory session store for the doubt path: nothing is persisted, so no
 /// session can land in the plain SDK store or an untrusted vault. A sign-out
 /// of a session held here also clears both real stores: otherwise the next
-/// launch would bring the older stored session back after a sign-out. A sign-in
+/// launch could serve an older record. A sign-in
 /// here follows the same rule for another account's record (O2-116); the same
 /// person's own is left for the next launch.
 final class _VolatileSessionStorage extends LocalStorage
