@@ -1,5 +1,7 @@
 # DESIGN-AHEAD-OF-CODE — Ostinato giydirme turu (2026-08-06)
 
+> 2026-12-23 (O2-078): Kurulum Kontrolü ve Live ekranı kaldırıldı; aşağıda onları anlatan satırlar tarihseldir.
+
 > Kaynak: `claude.ai/design` "Ostinato" projesi (`Ostinato.dc.html`, 1195
 > satır, giydirme turunda `DesignSync` ile içe aktarıldı — tam proje UUID'si
 > bu belgede İDDİA EDİLMİYOR, önceki turun aktarım kaydından TEYİTSİZ

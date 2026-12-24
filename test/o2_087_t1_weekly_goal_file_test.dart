@@ -15,7 +15,7 @@ import 'support/practice_host.dart';
 import 'support/pump_until.dart';
 
 const _name = WeeklyGoalStore.fileName;
-const _aside = '$_name.corrupt-2026-11-02';
+const _aside = 'device_only/damaged/local/$_name.corrupt-2026-11-02';
 
 void main() {
   late Directory dir;
@@ -27,8 +27,10 @@ void main() {
   tearDown(() => dir.deleteSync(recursive: true));
 
   File file(String name) => File('${dir.path}/$name');
-  List<String> names() =>
-      dir.listSync().map((e) => e.uri.pathSegments.last).toList()..sort();
+  List<String> names() => [
+    for (final e in dir.listSync(recursive: true))
+      if (e is File) e.path.substring(dir.path.length + 1),
+  ]..sort();
   WeeklyGoalStore store() => WeeklyGoalStore(
     directoryProvider: () async => dir,
     // 22:30 UTC, already 3 November on the learner's own clock: the copy's
@@ -67,7 +69,7 @@ void main() {
       test('$name: a write keeps the bytes aside, then saves', () async {
         file(_name).writeAsBytesSync(bytes);
         await store().recordOffAppPractice();
-        expect(names(), [_name, _aside]);
+        expect(names(), [_aside, _name]);
         expect(file(_aside).readAsBytesSync(), bytes);
         expect((await store().load()).credit, 1);
       });

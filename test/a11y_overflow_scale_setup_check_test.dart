@@ -1,4 +1,6 @@
-// OST-099 (DEN-AE-09, 20, 22): kurulum kontrolü (kamera) ekranının ölçek matrisi.
+// O2-078: the set-up check is removed; this file keeps its fixture and covers
+// `CameraHoldScreen`, the camera screen that stays.
+// OST-099 (DEN-AE-09, 20, 22): oturuş dersinin kamera ekranının ölçek matrisi.
 // Kamera sahte yerel uç (OwnedCameraNativeFixture) ile; ekran ve kamera yaşam
 // döngüsü kodu gerçektir. Temizlik, `a11y_guideline_setup_check_test` ile aynı
 // sırayı izler. Donanım ve bekçiler `a11y_overflow_scale_test.dart` ile aynı.
@@ -10,8 +12,8 @@ import 'package:ostinato/app/camera_pose_source.dart';
 import 'package:ostinato/app/camera_session.dart';
 import 'package:ostinato/app/content.dart';
 import 'package:ostinato/app/cue_text.dart';
-import 'package:ostinato/app/design/ostinato_theme.dart';
-import 'package:ostinato/app/screens/setup_check_screen.dart';
+import 'package:ostinato/app/practice/camera/camera_hold_screen.dart';
+import 'package:ostinato/app/practice/camera/camera_lesson.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 import 'fixtures/owned_camera_native_fixture.dart';
@@ -25,7 +27,6 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   late ContentRepository repo;
   late CueTextResolver cue;
-  late Discipline guitar;
   late OwnedCameraNativeFixture native;
   late List<CameraPoseSource> sources;
 
@@ -34,7 +35,6 @@ void main() {
     await prepareRootTranslations();
     repo = await ContentRepository.load();
     cue = await CueTextResolver.load();
-    guitar = repo.disciplines.firstWhere((d) => d.id == 'guitar');
   });
 
   setUp(() {
@@ -106,7 +106,7 @@ void main() {
 
   for (final lang in overflowLanguages) {
     for (final scale in overflowScales) {
-      final id = 'kurulum-kontrolu [$lang]/${scale}x';
+      final id = 'kamera-tutusu [$lang]/${scale}x';
       testWidgets('$id${_findings.containsKey(id) ? ' [BULGU]' : ''}', (
         t,
       ) async {
@@ -119,14 +119,12 @@ void main() {
           sources.add(live);
           await pumpOverflowScreen(
             t,
-            screen: SetupCheckScreenRoute(
-              discipline: guitar,
-              lesson: guitar.starterLesson ?? guitar.lessons.first,
-              hue: InstrumentHues.guitar,
-              controller: native.controller,
-              resolveModelPath: () async => '/synthetic/setup.task',
-              requestPermission: () async => PermissionStatus.granted,
-              liveSource: live,
+            screen: CameraHoldScreen(
+              title: 'A comfortable sitting position',
+              holdSeconds: 60,
+              lessonId: kSittingLessonId,
+              source: () => live,
+              contract: Future.value(repo.contractOrNull('guitar')!),
             ),
             repo: repo,
             cue: cue,

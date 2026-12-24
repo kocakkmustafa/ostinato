@@ -257,6 +257,14 @@ Future<Map<String, String>> _all(Directory root) async => {
         : '',
 };
 
+/// O2-078: a `sessions.jsonl` of an older build leaves the account folder for
+/// the one that no backup takes.
+Map<String, String> _summaryMoved(Map<String, String> before) => {
+  ...before,
+  'camera_summaries': '',
+  'camera_summaries/$_alice.jsonl': 'history of $_alice',
+}..remove('accounts/$_alice/sessions.jsonl');
+
 Future<void> _expectOnlyOthersLeft(Directory root) async {
   final all = await _all(root);
   expect(all.keys.where((path) => path.contains(_alice)), isEmpty);
@@ -380,7 +388,7 @@ void main() {
       );
       await Process.run('chmod', ['u+w', accounts]);
       expect(launch.signedInAs, _alice);
-      expect(await _all(root), before);
+      expect(await _all(root), _summaryMoved(before));
       expect(launch.receipts.value, isNull);
       await _save(root, _alice); // Results are saved again.
     });
@@ -397,7 +405,7 @@ void main() {
         ),
         throwsStateError,
       );
-      expect(await _all(root), before);
+      expect(await _all(root), _summaryMoved(before));
       expect(launch.receipts.value, isNull);
       await _save(root, _alice);
     });

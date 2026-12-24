@@ -103,10 +103,19 @@ final class AccountRemoval {
     final key = accountUserId.toLowerCase();
     final running = _running[key] = _Running(sameSession);
     try {
-      running.aside = await AccountDataOperations.setAside(
-        directory,
-        await _free(directory),
-      );
+      try {
+        running.aside = await AccountDataOperations.setAside(
+          directory,
+          await _free(directory),
+          gather: () async {
+            await gatherCameraSummaries(root, key);
+            await gatherDamagedCopies(root, key);
+          },
+        );
+      } on Object {
+        await _gatheredBack(key);
+        rethrow;
+      }
       Object? failure;
       StackTrace? trace;
       try {
@@ -118,6 +127,7 @@ final class AccountRemoval {
       if (failure != null && sameSession()) {
         // Not signed out after all: the data comes back as it was.
         await running.aside?.rename(directory.path);
+        await _gatheredBack(key);
         AccountDataOperations.reopen(directory);
         Error.throwWithStackTrace(failure, trace!);
       }
@@ -131,6 +141,21 @@ final class AccountRemoval {
       if (failure != null) Error.throwWithStackTrace(failure, trace!);
     } finally {
       if (identical(_running[key], running)) _running.remove(key);
+    }
+  }
+
+  /// The account stays: its camera summaries and damaged copies leave the
+  /// account folder again, so that no device backup takes them.
+  Future<void> _gatheredBack(String accountUserId) async {
+    try {
+      await AccountDataOperations(
+        () async => accountDataDirectory(root, accountUserId),
+      ).run((directory) async {
+        await cameraSummaryFile(root, accountUserId);
+        await damagedCopies(directory);
+      });
+    } on Object {
+      // Still readable where it is; the next use of the store moves it.
     }
   }
 
