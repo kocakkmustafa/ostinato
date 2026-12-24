@@ -174,6 +174,9 @@ void main() {
     expect(checks.existsSync(), isFalse);
     expect(parts.existsSync(), isFalse, reason: 'O2-087: test parts too');
     expect(sessions.existsSync(), isFalse, reason: 'O2-078: camera summaries');
+    // It was an older file: taken in first, then deleted.
+    final moved = File('${dir.path}/camera_summaries/local.jsonl');
+    expect(moved.existsSync(), isFalse);
     expect(copy.existsSync(), isTrue, reason: 'quarantine copies stay');
   });
 

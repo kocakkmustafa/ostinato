@@ -70,7 +70,7 @@ install`ın VARSAYILANI — ekstra bayrak GEREKMEZ, ama yanlışlıkla
 | 5 | Kamera izni: ver, sonra ikinci bir kurulumda reddet | Önce izin ver; ayrı denemede reddet | İzin verince tutuş ekranı açılır; reddedince ders kontrol listesiyle tamamlanır | Ret sonrası ders tamamlanamıyorsa hata |
 | 6 | Oturuş tutuşu, 60 saniye | Rahat otur, sonra gövdeni belirgin eğ | Eğilince bir ipucu; doğrulup yeniden eğilirsen yeniden çıkabilir. Net göremezse "Kamera seni net göremiyor" der, puan yok | İpucu hareketle hiç değişmiyorsa ölçüm hattı kopuk |
 | 7 | Süre dolar | Bekle | Özet ekranı açılır; dersi kontrol listesi tamamlar | Çökme/boş ekran → oturum kaydı hattı sorunu |
-| 8 | Aynı dersi tekrar yap | 4-7. adımları tekrarla | Özet ekranında "Last session" kartı GÖRÜNÜR; Ayarlar > "Reset lesson progress" sonrası GÖRÜNMEZ | Kart hiç çıkmazsa ya da sıfırlamadan sonra kalırsa `sessions.jsonl` hattı hatalı |
+| 8 | Aynı dersi tekrar yap | 4-7. adımları tekrarla | Özet ekranında "Last session" kartı GÖRÜNÜR; Ayarlar > "Reset lesson progress" sonrası GÖRÜNMEZ | Kart hiç çıkmazsa ya da sıfırlamadan sonra kalırsa `camera_summaries/` hattı hatalı |
 | 9 | Ayarlar | Kütüphaneden dişli ikonuna dokun | Kamera, mikrofon ve sürüm kartları bugünkü gerçeği anlatıyor; Kamera kartında "Delete camera summaries" düğmesi var ve önce sorar | Eski dil ("nothing is stored") görünüyorsa D14 metni geri almış demektir |
 | 10 | Uygulamayı tamamen kapat, YENİDEN aç | Home'a dön, app switcher'dan kapat, yeniden aç | Onboarding TEKRAR ÇIKMAZ (bir kez tamamlandı, hatırlanır), doğrudan kütüphaneye düşer | Onboarding her seferinde çıkıyorsa `onboarding_store.dart` yazmıyor demektir |
 

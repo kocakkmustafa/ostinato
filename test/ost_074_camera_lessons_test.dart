@@ -158,8 +158,8 @@ Future<void> _listening(WidgetTester tester, _ScriptSource source) async {
   expect(source.listening, isTrue);
 }
 
-List<Map<String, Object?>> _lines(Directory dir) {
-  final f = File('${dir.path}/sessions.jsonl');
+List<Map<String, Object?>> _lines(Directory dir, [String id = 'local']) {
+  final f = File('${dir.path}/camera_summaries/$id.jsonl');
   if (!f.existsSync()) return const [];
   return [
     for (final l in const LineSplitter().convert(f.readAsStringSync()))
@@ -339,11 +339,11 @@ void main() {
       await runOut(
         tester,
         source,
-        until: () => _lines(Directory('${dir.path}/accounts/$uid')).length == 1,
+        until: () => _lines(dir, uid).length == 1,
       );
 
       expect(_lines(dir), isEmpty); // not the guest journal
-      final mine = _lines(Directory('${dir.path}/accounts/$uid'));
+      final mine = _lines(dir, uid);
       expect(mine, hasLength(1));
       expect(mine.single['lessonId'], _sitting);
       final others = Directory('${dir.path}/accounts');
@@ -518,7 +518,7 @@ void main() {
   });
 
   group('OST-074: what is stored', () {
-    testWidgets('exact keys; only sessions.jsonl in the directory', (
+    testWidgets('exact keys; only the summary file in the directory', (
       tester,
     ) async {
       _tall(tester);
@@ -550,7 +550,7 @@ void main() {
         for (final e in dir.listSync(recursive: true))
           e.path.substring(dir.path.length + 1),
       ];
-      expect(names, ['sessions.jsonl']);
+      expect(names, ['camera_summaries', 'camera_summaries/local.jsonl']);
     });
   });
 

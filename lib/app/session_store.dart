@@ -12,7 +12,7 @@ import 'screens/review_screen.dart' show SessionSummary;
 ///
 /// KULLANICI ÜRETİMİ — tek yazma yeri. Her pratik oturumunun SONUCU
 /// (`SessionSummary`nin özeti; ham açı örneği taşımaz, bkz.
-/// [PersistedSession.fromSummary]) `sessions.jsonl`e satır olarak eklenir.
+/// [PersistedSession.fromSummary]) hesabın özet dosyasına satır olarak eklenir.
 /// Şema `v` alanı taşır — ileride değişirse eski satırlar hâlâ okunabilir
 /// kalmalı ya da adıyla reddedilmeli, sessizce çökmemeli (`H-21` dersi).
 ///
@@ -109,15 +109,11 @@ class PersistedSession {
   }
 }
 
-/// `sessions.jsonl` — `getApplicationSupportDirectory()` altında, aile
-/// deseniyle aynı (Lissom `attempt_values.jsonl`, `M-F-650`).
+/// One JSONL file per account in [cameraSummaryFolder], which is kept out of
+/// the device backup (O2-078). The queue and the refusal of writes are those of
+/// the account's own folder.
 class SessionStore {
-  SessionStore({this.directoryProvider, this.accountUserId})
-    : _operations = AccountDataOperations(() async {
-        final root =
-            await (directoryProvider ?? getApplicationSupportDirectory)();
-        return accountDataDirectory(root, accountUserId);
-      });
+  SessionStore({this.directoryProvider, this.accountUserId});
 
   /// Testler GERÇEK `getApplicationSupportDirectory()`e (platform kanalı
   /// ister, `flutter test`te YOK) ihtiyaç duymadan geçici bir dizin
@@ -129,11 +125,20 @@ class SessionStore {
   /// Null retains the pre-account local journal. Signed-in accounts never
   /// read or append to that journal or to another account's journal.
   final String? accountUserId;
-  final AccountDataOperations _operations;
+  late Directory _root;
+  late final AccountDataOperations _operations = AccountDataOperations(
+    () async {
+      _root = await (directoryProvider ?? getApplicationSupportDirectory)();
+      return accountDataDirectory(_root, accountUserId);
+    },
+  );
 
   Future<void> save(PersistedSession session) =>
       _operations.run((directory) async {
-        final f = File('${directory.path}/sessions.jsonl');
+        // The deletion check finds an account by its own folder
+        // ([localAccountIds]), also when it has nothing but summaries.
+        await directory.create(recursive: true);
+        final f = await cameraSummaryFile(_root, accountUserId);
         await f.parent.create(recursive: true);
         var separator = '';
         if (await f.exists()) {
@@ -166,8 +171,8 @@ class SessionStore {
   /// dosyayı okunamaz kılmamalı. 0x0a hiçbir çok baytlı dizinin parçası
   /// olamaz, bu yüzden bölme geçerli satırları bozmaz. Bozuk baytlar dosyada
   /// KALIR — okuma onarım yazmaz, yalnız o satırı atlar.
-  Future<PersistedSession?> lastSession() => _operations.run((directory) async {
-    final f = File('${directory.path}/sessions.jsonl');
+  Future<PersistedSession?> lastSession() => _operations.run((_) async {
+    final f = await cameraSummaryFile(_root, accountUserId);
     if (!f.existsSync()) return null;
     final List<int> bytes = await f.readAsBytes();
     var end = bytes.length;
@@ -185,8 +190,8 @@ class SessionStore {
 
   /// O2-078: removes the summaries of this account: by hand in Settings, and
   /// with "Reset lesson progress".
-  Future<void> reset() => _operations.run((directory) async {
-    final f = File('${directory.path}/sessions.jsonl');
+  Future<void> reset() => _operations.run((_) async {
+    final f = await cameraSummaryFile(_root, accountUserId);
     if (await f.exists()) await f.delete();
   }, writing: true);
 

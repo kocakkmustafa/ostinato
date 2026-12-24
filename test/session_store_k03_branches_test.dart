@@ -26,7 +26,9 @@ void main() {
     outCount: 3,
   );
   SessionStore reopen() => SessionStore(directoryProvider: () async => root);
-  File journal() => File('${root.path}/sessions.jsonl');
+  File journal() =>
+      File('${root.path}/camera_summaries/local.jsonl')
+        ..parent.createSync();
   List<int> line(PersistedSession s) =>
       utf8.encode('${jsonEncode(s.toJson())}\n');
 

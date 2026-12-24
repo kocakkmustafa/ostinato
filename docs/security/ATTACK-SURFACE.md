@@ -67,7 +67,7 @@ The app's own code (`app:lib`, excluding the generated notices file) has one `.f
 | Data | Location | Protection | Pointer |
 |---|---|---|---|
 | Auth session | Keychain (iOS, accessible after first unlock, this device only) and Android Keystore-backed secure storage; an in-memory store is used when the install guard is in doubt | Platform secure storage | `app:lib/app/session/flutter_secure_value_store.dart:21-25`, `app:lib/app/session/ostinato_session_storage.dart:14-24` |
-| Android backup | Secure-storage preference files and `FlutterSharedPreferences.xml` are excluded from cloud backup and device transfer | Backup rules | `app:android/app/src/main/res/xml/backup_rules.xml`, `app:android/app/src/main/res/xml/data_extraction_rules.xml` |
+| Android backup | Secure-storage preference files, `FlutterSharedPreferences.xml` and the camera summaries (`camera_summaries/`) are excluded from cloud backup and device transfer | Backup rules | `app:android/app/src/main/res/xml/backup_rules.xml`, `app:android/app/src/main/res/xml/data_extraction_rules.xml` |
 | Age gate | File in the app support directory | Platform app sandbox; no extra encryption | `app:lib/app/age_gate_store.dart:18` |
 | Membership answer cache (answer only; no token or receipt) | File in the app support directory | App sandbox | `app:lib/app/membership_record_store.dart:30` |
 | Practice sessions, onboarding state | Files in the app support directory | App sandbox | `app:lib/app/session_store.dart:136`, `app:lib/app/onboarding_store.dart:29-30` |
@@ -84,7 +84,7 @@ Raw audio and video are not uploaded; this is stated in the usage text (`app:ios
 | Internet (Android) | `app:android/app/src/main/AndroidManifest.xml:3` | n/a | No cleartext-traffic attribute is set in the source manifest; the iOS file has no App Transport Security exception (`app:ios/Runner/Info.plist`, no `NSAppTransportSecurity` key). Merged manifest and device behaviour: not verified. |
 | Microphone | iOS `app:ios/Runner/Info.plist:49-50`; Android `AndroidManifest.xml:4` | When the learner starts a listening exercise, through the gate in `app:lib/app/audio/mic_permission_gate.dart:25` (requests at `:54,68`); the capture controller asks at `app:lib/app/audio/audio_input_controller.dart:500`; the first-minutes screen asks at `app:lib/app/first_minutes/first_minutes_controller.dart:176`, on the first launch only and only after "Use your voice" and "Allow"; it asks for the permission and opens no capture. Further call sites: not verified | Audio is processed on the device |
 | Camera (iOS) | `app:ios/Runner/Info.plist` (`NSCameraUsageDescription`) | Only when the learner starts the camera in one of seven guitar lessons (O2-078). Request calls: `app:lib/app/camera_session.dart` (sitting lesson) and `app:lib/app/practice/camera/mirror_camera.dart` (mirror) | Frames are processed on the device; a network capture on a phone was not made |
-| Camera (Android) | Declared in `AndroidManifest.xml`; both camera features optional; the two storage permissions are removed; CI checks the merged manifest | The same as iOS | The summary of the sitting lesson is a local file (`sessions.jsonl`) |
+| Camera (Android) | Declared in `AndroidManifest.xml`; both camera features optional; the two storage permissions are removed; CI checks the merged manifest | The same as iOS | The summary of the sitting lesson is a local file (`camera_summaries/`), kept out of the device backup |
 | Notifications, location, contacts, photos, storage | none declared | n/a | |
 
 ## 7. Outbound links and platform capabilities
