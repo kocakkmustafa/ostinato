@@ -73,7 +73,9 @@ class PracticeTabStrip extends StatelessWidget {
   String _fitting(String name) {
     if (pixelsPerBeat >= 88) return name;
     final local = RegExp(r'\((.*)\)$').firstMatch(name)?[1] ?? name;
-    return local.replaceFirst(RegExp(r'-?\d+$'), '');
+    final short = local.replaceFirst(RegExp(r'-?\d+$'), '');
+    // Where B is called H (German, Polish), B♭ is called B.
+    return short == 'H♭' || short == 'Hb' ? 'B' : short;
   }
 
   @override

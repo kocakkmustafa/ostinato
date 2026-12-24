@@ -760,6 +760,41 @@ void main() {
       });
     }
 
+    testWidgets('B♭ is called B where B is called H', (t) async {
+      final score = _score('gtr-s4-m18-04');
+      for (final (language, flat, plain) in [
+        ('de', 'B', 'H'),
+        ('pl', 'B', 'H'),
+        ('en', 'B♭', 'B'),
+        ('tr', 'Si♭', 'Si'),
+      ]) {
+        await pumpOverflowScreen(
+          t,
+          screen: Scaffold(
+            key: ValueKey(language),
+            body: PracticeStaffStrip(
+              score: score,
+              bars: score.staffBars!,
+              displayBeat: 0,
+              moving: false,
+              showNoteNames: true,
+            ),
+          ),
+          repo: repo,
+          cue: cue,
+          language: language,
+          scale: 1,
+          brightness: Brightness.light,
+        );
+        final tab = t.widget<CustomPaint>(find.byKey(_tab)).painter!;
+        final names = (tab as TabStripPainter).noteNames;
+        String of(String pitch) =>
+            names[score.events.firstWhere((e) => e.pitchName == pitch).index]!;
+        expect(of('B♭3'), flat, reason: language);
+        expect(of('B3'), plain, reason: language);
+      }
+    });
+
     testWidgets('the notation colours follow the theme', (t) async {
       for (final brightness in Brightness.values) {
         await pumpOverflowScreen(
