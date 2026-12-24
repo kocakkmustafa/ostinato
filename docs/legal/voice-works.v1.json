@@ -157,7 +157,8 @@
       "firstPrint": 1834,
       "edition": "Boston: G. D. Russell, p. 10",
       "editionYear": 1878,
-      "scan": "https://archive.org/details/imslp-pratico-de-canto-vaccai-nicola"
+      "scan": "https://archive.org/details/imslp-pratico-de-canto-vaccai-nicola",
+      "note": "First print: Uniarts Helsinki (web.uniarts.fi/vaccaj) dates the manuscript 1833 and the first print, London, 1834; IMSLP says 1832 without a source, so 1834 is used. Vannini revised the edition of 1878; his death year is from IMSLP alone, which names no source."
     },
     "voc-s3-test": {
       "kind": "pool",
@@ -206,7 +207,8 @@
       "firstPrint": 1834,
       "edition": "Boston: G. D. Russell, p. 20",
       "editionYear": 1878,
-      "scan": "https://archive.org/details/imslp-pratico-de-canto-vaccai-nicola"
+      "scan": "https://archive.org/details/imslp-pratico-de-canto-vaccai-nicola",
+      "note": "First print: Uniarts Helsinki (web.uniarts.fi/vaccaj) dates the manuscript 1833 and the first print, London, 1834; IMSLP says 1832 without a source, so 1834 is used. Vannini revised the edition of 1878; his death year is from IMSLP alone, which names no source."
     },
     "voc-s4-m17-12": {
       "kind": "source",
@@ -326,7 +328,8 @@
       "firstPrint": 1868,
       "edition": "Berlin: N. Simrock, first edition, p. 11",
       "editionYear": 1868,
-      "scan": "https://archive.org/details/imslp-lieder-op49-brahms-johannes"
+      "scan": "https://archive.org/details/imslp-lieder-op49-brahms-johannes",
+      "note": "Words of the first verse: folk poem, Des Knaben Wunderhorn; library catalogues give the heading \"aus Simrock's Kinderbuch\". The second verse is not used."
     },
     "voc-s4-m19-07": {
       "kind": "source",
@@ -343,8 +346,9 @@
       ],
       "firstPrint": 1821,
       "edition": "the composer's manuscript, Staatsbibliothek zu Berlin",
-      "editionYear": 1815,
-      "scan": "https://archive.org/details/imslp-d257-op3-no3-schubert-franz"
+      "editionYear": 1816,
+      "scan": "https://archive.org/details/imslp-d257-op3-no3-schubert-franz",
+      "note": "The song was written in 1815; the Deutsche Digitale Bibliothek dates the manuscript in Berlin 1816."
     },
     "voc-s4-m19-08": {
       "kind": "source",
@@ -384,7 +388,8 @@
       "firstPrint": 1785,
       "edition": "Anthology of Italian Song, vol. 1, New York: G. Schirmer, p. 131",
       "editionYear": 1894,
-      "scan": "https://archive.org/details/anthologyofitali00pari"
+      "scan": "https://archive.org/details/anthologyofitali00pari",
+      "note": "The poet is not known."
     },
     "voc-s4-m19-10": {
       "kind": "source",
@@ -434,7 +439,8 @@
       "firstPrint": 1834,
       "edition": "Boston: G. D. Russell, p. 12",
       "editionYear": 1878,
-      "scan": "https://archive.org/details/imslp-pratico-de-canto-vaccai-nicola"
+      "scan": "https://archive.org/details/imslp-pratico-de-canto-vaccai-nicola",
+      "note": "First print: Uniarts Helsinki (web.uniarts.fi/vaccaj) dates the manuscript 1833 and the first print, London, 1834; IMSLP says 1832 without a source, so 1834 is used. Vannini revised the edition of 1878; his death year is from IMSLP alone, which names no source."
     },
     "voc-s4-m19-13": {
       "kind": "source",
@@ -456,7 +462,8 @@
       "firstPrint": 1834,
       "edition": "Boston: G. D. Russell, p. 14",
       "editionYear": 1878,
-      "scan": "https://archive.org/details/imslp-pratico-de-canto-vaccai-nicola"
+      "scan": "https://archive.org/details/imslp-pratico-de-canto-vaccai-nicola",
+      "note": "First print: Uniarts Helsinki (web.uniarts.fi/vaccaj) dates the manuscript 1833 and the first print, London, 1834; IMSLP says 1832 without a source, so 1834 is used. Vannini revised the edition of 1878; his death year is from IMSLP alone, which names no source."
     },
     "voc-s4-m19-14": {
       "kind": "own",

@@ -495,11 +495,18 @@ void main() {
     // Both together: 12014 + 65 = 12079; three texts of O2-095 that O2-156 had
     // reworded for safety as well are out: 12076.
     // O2-131 adds 3 (UsageEventCopy): 12076 + 3 = 12079.
+    // O2-095/O2-096: 389 new texts, 318 replaced ones out; with main and
+    // O2-155/O2-156 that is 12014 + 62 = 12076.
+    // O2-158: 171 texts of the voice drills, tests and reading, and two part
+    // names with their own words: + 173 = 12249. Ten texts are new for old.
+    // Both together: 12249 + 3 = 12252.
     // O2-078: 19 new texts, 49 of the removed screens out, 4 more for
     // deleting the camera summaries: 12079 + 23 - 49 = 12053.
     // One text left without a user by the removed screens is out: 12052.
+    // Both together (counted): 12252 - 27 = 12225.
     // O2-091: one progress text for sync off and on instead of two: 12051.
-    expect(appMessageIds, hasLength(12051));
+    // With the branch before it (counted): 12224.
+    expect(appMessageIds, hasLength(12224));
     final ids = appMessageIds.values.toSet();
     for (final locale in ostinatoSupportedLocales) {
       final tag = canonicalLanguageTag(locale);
