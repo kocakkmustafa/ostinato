@@ -22,7 +22,8 @@ enum V1LessonAvailability {
   /// A self-check lesson by design (`Ö` only).
   selfCheckLesson,
 
-  /// `K` camera lesson: the camera check is not in this build; checklist.
+  /// `K` camera lesson: the checklist decides; the camera's hint or mirror
+  /// (`v1CameraLessons`) is optional.
   camera,
 
   /// `D` on-screen drill: the drill generator is not built yet; the lesson

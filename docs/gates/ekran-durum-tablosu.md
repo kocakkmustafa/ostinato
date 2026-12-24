@@ -33,9 +33,7 @@ Tanım: **menü derinliği** = kök yüzeyden ayar/gezinme menüsüyle ulaşıla
 | SetupWizardScreen | menü | 1 | - | StageHome > Setup |
 | PracticeLoopScreen | menü | 2 | - | StageHome > list > Practice |
 | OstinatoMembershipPage | menü | 2 | - | StageHome > Settings > Membership |
-| SetupCheckScreenRoute | akış | - | 3 | StageHome > Library > Lesson > Setup check |
-| LiveScreenRoute | akış | - | 4 | StageHome > Library > Lesson > Setup check > Live |
-| ReviewScreenRoute | akış | - | 5 | StageHome > Library > Lesson > Setup check > Live > Review |
+| ReviewScreenRoute | akış | - | 4 | StageHome > list > Reader > Camera hold > Review |
 | PracticeResultScreen | akış | - | 3 | StageHome > list > Practice > Result |
 | CameraHoldScreen | akış | - | 3 | StageHome > list > Reader > Camera hold |
 | MirrorHoldScreen | akış | - | 3 | StageHome > list > Reader > Mirror hold |

@@ -414,7 +414,10 @@ void main() {
           expect(r.runs, 1);
           final kept = name == 'newer'
               ? f
-              : File('${f.path}.corrupt-2026-12-22');
+              : file(
+                  'device_only/damaged/${account ?? 'local'}/'
+                  '$_progressFile.corrupt-2026-12-22',
+                );
           expect(kept.readAsStringSync(), text);
           expect(V1ProgressQuarantineNotice.takePending(), name == 'damaged');
         });

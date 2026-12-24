@@ -1,4 +1,5 @@
-// O2-091: the old, never connected progress sync is removed, not parked. This
+// O2-091: the old, never connected progress sync and its unused design (K16,
+// replaced by O2-086 and O2-088) are removed, not parked. This
 // guard fails while one of its files is back. By file name on purpose: the new
 // sync may add its own files to `lib/app/sync/`.
 import 'dart:io';
@@ -10,6 +11,8 @@ const List<String> _removedPaths = <String>[
   'lib/app/sync/progress_sync_adapter.dart',
   'lib/app/sync/progress_sync_engine.dart',
   'lib/app/guitar_journey_progress.dart',
+  'docs/sync/K16-ilerleme-senkronu.md',
+  'supabase/proposals/K16_ostinato_lesson_progress.sql',
 ];
 
 void main() {

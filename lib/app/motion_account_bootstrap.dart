@@ -33,6 +33,7 @@ import 'ostinato_membership_page.dart';
 import 'play_pending_billing.dart';
 import 'ostinato_paid_access.dart';
 import 'ostinato_release_policy.dart';
+import 'practice/setup/setup_profile_store.dart';
 import 'parental_consent/age_rules.dart';
 import 'parental_consent/consent_token_store.dart';
 import 'recommended_update.dart';
@@ -137,6 +138,8 @@ Future<(MotionAccountRuntime, AccountConnection)> initializeMotionAccount({
   // OST-044 (C), H-28: finish a restriction marker that account deletion could
   // not write (fail-closed retry). Never throws, never invents a marker.
   await settleDeviceRestriction(supportRoot);
+  await settleDamagedCopies(supportRoot);
+  await FileSetupProfileStore.settle(supportRoot);
   final ageBlocked = await ageGate.read();
   final underThirteenStore = UnderThirteenStore(directory: supportRoot);
   final underThirteen = await underThirteenStore.readWith(
@@ -593,14 +596,6 @@ AccountConnection bindMotionAccountRuntime(
         runtime.account,
         salesAvailable: ostinatoPaidFeaturesAvailable,
       ),
-    ),
-    requireCameraAccess: (context) => requireMotionCameraAccess(
-      context,
-      account: runtime.account,
-      accountPageBuilder: accountPage,
-      membershipPageBuilder: membershipPage,
-      cameraCoachingAvailable: ostinatoCameraPracticeAvailable,
-      teenPurchasePolicy: ostinatoTeenPurchasePolicy,
     ),
   );
 }

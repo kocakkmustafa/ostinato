@@ -23,7 +23,8 @@ void main() {
   SessionStore reopen() => SessionStore(directoryProvider: () async => root);
 
   test('successful save after interrupted ASCII append survives reopen', () async {
-    final journal = File('${root.path}/sessions.jsonl');
+    final journal = File('${root.path}/camera_summaries/local.jsonl')
+      ..parent.createSync();
     final committed = jsonEncode(session('committed-before-interruption').toJson());
     final damaged = '$committed\n{"v":1,"lessonId":"interrupted';
     await journal.writeAsString(damaged, flush: true);
@@ -37,7 +38,8 @@ void main() {
   });
 
   test('successful save after newline-less restored valid record survives reopen', () async {
-    final journal = File('${root.path}/sessions.jsonl');
+    final journal = File('${root.path}/camera_summaries/local.jsonl')
+      ..parent.createSync();
     final restored = jsonEncode(session('restored-without-final-newline').toJson());
     await journal.writeAsString(restored, flush: true);
     expect((await reopen().lastSession())?.lessonId, 'restored-without-final-newline');
@@ -53,7 +55,9 @@ void main() {
     expect((await reopen().lastSession())?.lessonId, 'first');
     await reopen().save(session('second'));
     expect((await reopen().lastSession())?.lessonId, 'second');
-    final lines = await File('${root.path}/sessions.jsonl').readAsLines();
+    final lines = await File(
+      '${root.path}/camera_summaries/local.jsonl',
+    ).readAsLines();
     expect(lines.length, 2);
     expect(lines.where((line) => line.trim().isNotEmpty).length, 2);
   });

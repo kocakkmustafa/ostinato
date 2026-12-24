@@ -399,7 +399,7 @@ class _TestFlowScreenState extends State<TestFlowScreen> {
           lesson: widget.lesson.forSection(part),
           progress: capture,
           testTry: _course == PracticeCourse.piano,
-          cameraLessonsOpen: false,
+          mirrorCard: false,
           // O2-144: a measured run, by the same rule as one in a lesson.
           onSessionFinished: (e) => goal
               .recordPracticeSession(

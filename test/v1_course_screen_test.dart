@@ -448,7 +448,9 @@ void main() {
       chip('gtr-s1-m01-01'),
       'On-screen drill',
     );
-    expect(chip('gtr-s1-m01-02'), 'Checklist · no camera check in this lesson');
+    // O2-078: the camera parts are open; the chip says which one it is.
+    expect(chip('gtr-s1-m01-02'), 'Checklist · camera hint');
+    expect(chip('gtr-s1-m01-03'), 'Checklist · camera mirror');
     expect(chip('gtr-s1-m01-04'), 'Tuner');
     expect(
       chip('gtr-s1-m01-06'),

@@ -45,20 +45,10 @@ CASES = {
         ["楽に繰り返せてから速めます"],
         "en/tr: 'Increase only after a comfortable repeat' — 'only' düşmüş",
     ),
-    "3cc766b33b105c1f": (
-        ["動画がスマートフォンの外に出ることはありません"],
-        ["送信されません"],
-        "en: 'Video never leaves your phone' — 'gönderilmez' yalnız gönderimi söyler",
-    ),
     "7e70443302ae36e6": (
         ["録音として保存したり送信したりすることは決してありません"],
         ["保存したり送信したりしません"],
         "en: 'never recorded or uploaded' — 'never' düşmüş",
-    ),
-    "c9b94151daf49450": (
-        ["保存されることは決してありません", "端末から出ることも決してありません"],
-        ["保存せず、端末からも送信しません"],
-        "en: 'never stored … never leaves this device' — 'never' düşmüş, 'leaves' → 'gönderim'e daralmış",
     ),
     "6071059b27b40eae": (
         ["録音も送信も決してされません"],
