@@ -156,6 +156,8 @@ void main() {
         'delete_progress',
         'restart_progress',
         'judge_practice_note',
+        'voice_drill_round',
+        'voice_drill_verdict',
         'judge_key_run',
       ]),
     );
