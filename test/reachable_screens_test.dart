@@ -26,6 +26,8 @@ import 'package:ostinato/app/stage/next_day_repeat.dart';
 import 'package:ostinato/app/stage/stage_home_screen.dart';
 import 'package:ostinato/app/test_flow/test_flow_store.dart';
 import 'package:ostinato/app/session_store.dart';
+import 'package:ostinato/app/voice/voice_drill_copy.dart';
+import 'package:ostinato/app/voice/voice_copy.dart';
 import 'package:ostinato/main.dart';
 import 'package:ostinato_posture/ostinato_posture.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -813,6 +815,44 @@ void main() {
       requireSubstance(t, 'VoiceTask', 'Go on without singing');
     }
 
+    // (B3d) O2-158: the parts of a level test, by the same button, and the
+    // questions of a voice lesson. This test has no folder for the voice notes
+    // and no Rust library of the app: each page says what it cannot do.
+    for (final (id, button, shown, screen, words) in const [
+      (
+        'voc-s1-test',
+        'v1-reader-voice',
+        'voice-unreadable',
+        'VoicePartsScreen',
+        VoiceCopy.unreadable,
+      ),
+      (
+        'voc-s2-m08-06',
+        'v1-reader-drill',
+        'voice-drill-unavailable',
+        'VoiceDrillScreen',
+        VoiceDrillCopy.unavailable,
+      ),
+    ]) {
+      await hostApp(
+        t,
+        V1LessonReaderScreen(
+          key: ValueKey(id),
+          lesson: V1CourseCatalog([
+            voiceLesson(id),
+          ], course: 'voc').lessons.single,
+          checks: _NoChecks(),
+        ),
+      );
+      await waitFor(t, find.byKey(const Key('v1-reader-banner')));
+      if (await reveal(t, find.byKey(Key(button))) &&
+          await tapIfPossible(t, find.byKey(Key(button)))) {
+        await waitFor(t, find.byKey(Key(shown)));
+        noteHost(t, '25 reader → $id', screen);
+        requireSubstance(t, screen, words.$1);
+      }
+    }
+
     // (B4) Pratik sonucu — gerçek bir koşu gerekir: "Başla" → ses.
     // Mikrofonun yerine depodaki SAHTE yakalama kanalı konur (`Rig05f`);
     // sessiz bir koşu sonuna dek yürür ve ürünün KENDİ koşu-sonu yönlendirmesi
@@ -1067,6 +1107,8 @@ void main() {
       'VoiceTaskScreen',
       // O2-079: the bar that comes back, from the stage; its run from there.
       'NextDayRepeatScreen', 'RepeatRunScreen',
+      // O2-158: the parts of a level test and the questions.
+      'VoicePartsScreen', 'VoiceDrillScreen',
     };
     expect(
       handWritten.difference(candidates),

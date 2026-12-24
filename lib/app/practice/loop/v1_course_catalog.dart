@@ -97,7 +97,8 @@ final class V1CourseLesson {
             V1LessonAvailability.selfCheck,
             V1LessonAvailability.held,
           }.contains(availability) &&
-          supportsDrill(drill),
+          // O2-158: every round of the voice course is made in Rust.
+          (lesson.course == 'voc' || supportsDrill(drill)),
     null => false,
   };
 

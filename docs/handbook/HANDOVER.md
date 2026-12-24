@@ -13,7 +13,7 @@ The Core doc `docs/00-AILE-MIMARISI.md` is called the binding family contract (`
 
 ## 2. Environments
 
-- Production Supabase: the repo names one project, "Motion Supabase project", with its reference at `docs/sync/K16-ilerleme-senkronu.md:34`. The reference is not repeated here.
+- Production Supabase: the repo names one project, "Motion Supabase project", reference `aljdbngmeqwmsqhvfeau` (not a secret: it is part of the address the app calls).
 - Test environment: none shown in the repo. Core has a local stack description (`core:docs/80-YEREL-SUPABASE.md`) and a CI workflow that runs migrations and SQL tests (`core:.github/workflows/rls.yml`, not read in detail). A separate cloud test project does not exist yet; what is needed: a project and its keys, created by the founder.
 - App configuration: the Supabase URL and publishable key are build-time defines named `MOTION_SUPABASE_URL` and `MOTION_SUPABASE_PUBLISHABLE_KEY` (`lib/app/motion_account_bootstrap.dart:37-40`). Other defines: `OSTINATO_FAKE_MIC` (`lib/app/practice/practice_audio_input.dart:13`) and the three device-day defines in `lib/app/ostinato_release_policy.dart`. Values are not in the repo.
 - Server settings used by Core functions (names only): `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `MOTION_CONSENT_PAGE_URL`, and `MOTION_SMTP_*` (`core:supabase/functions/motion-verify-purchase/index.ts:47-52`, `core:supabase/functions/motion-parental-consent/index.ts:82-91`, `:30-33`). A complete inventory of production configuration is not in the repo.

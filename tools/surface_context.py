@@ -189,7 +189,40 @@ _TEXT_SIGNATURE = re.compile(
     r"String text\(\s*String english,\s*String turkish,\s*\{\s*"
     r"Map<String, Object\?> values = const \{\},\s*num\? pluralCount,?\s*\}\s*\)\s*\{")
 _TR_BRANCH = re.compile(r"tag == 'tr' \? turkish : english")
-_KEY_LOOKUP = re.compile(r"appMessageIds\[\(english, turkish\)\]")
+_KEY_LOOKUP = re.compile(r"(?<![\w.])appMessageId\(english, turkish\)")
+MESSAGE_ID_RULE_FILE = 'lib/app/app_message_id.dart'
+# The whole code of that file, without its comment lines: it handles and remembers both texts,
+# so any other function, reader or return value in it fails closed.
+MESSAGE_ID_RULE_CODE = r'''
+import 'dart:convert';
+import 'package:crypto/crypto.dart' show sha256;
+import 'package:flutter/foundation.dart';
+String appMessageId(String first, String second) {
+final pair = (first, second);
+final known = _idOfPair[pair];
+if (known != null) return known;
+final digest = sha256.convert(utf8.encode('$first\u0000$second')).bytes;
+final id = [
+for (final byte in digest.take(8)) byte.toRadixString(16).padLeft(2, '0'),
+].join();
+if (_idOfPair.length >= maxKnownMessageIds) _idOfPair.clear();
+return _idOfPair[pair] = id;
+}
+@visibleForTesting
+const maxKnownMessageIds = 4096;
+@visibleForTesting
+int get knownMessageIdCount => _idOfPair.length;
+final _idOfPair = <(String, String), String>{};
+'''
+
+
+def _message_id_rule_pinned(source):
+    def plain(text):
+        kept = [line for line in text.split('\n') if not line.strip().startswith('//')]
+        return ' '.join(' '.join(kept).split())
+    return plain(source) == plain(MESSAGE_ID_RULE_CODE)
+
+
 _PLURAL_LOOKUP = re.compile(
     r"appMessagePluralSources\[id\]\?\[tag == 'tr' \? 'trOne' : 'enOne'\]")
 
@@ -198,10 +231,12 @@ def translation_text_proof(catalog_source, lib_sources=None):
     """True only when `turkish` can reach a rendered template solely on the
     `tag == 'tr'` branch of the one `AppTranslations.text` method.
 
-    The TR argument may also be read as half of the message-ID lookup key;
+    The TR argument may also be read as half of the pair whose message ID is
+    computed (`appMessageId`, one definition in MESSAGE_ID_RULE_FILE);
     that key selects a catalog entry for the device locale and is never
     rendered itself. Any other use of `turkish`, a reassigned `tag`, a second
-    `text` method or another reader of the ID/plural maps fails closed.
+    `text` method, any reader of the ID table, another caller or definition of
+    the ID rule or another reader of the plural map fails closed.
     """
     signatures = list(_TEXT_SIGNATURE.finditer(catalog_source))
     if len(signatures) != 1:
@@ -230,13 +265,20 @@ def translation_text_proof(catalog_source, lib_sources=None):
         if not any(a <= match.start() - opening < b for a, b in plural):
             return False
     if lib_sources is not None:
+        # The rule file is known word for word and has one caller: the proven lookup.
+        if not _message_id_rule_pinned(lib_sources.get(MESSAGE_ID_RULE_FILE, '')):
+            return False
+        uses = [(f, len(re.findall(r'\bappMessageId\b', s))) for f, s in lib_sources.items()]
+        if sorted((f, n) for f, n in uses if n) != [
+                (MESSAGE_ID_RULE_FILE, 1), ('lib/app/app_translation_catalog.dart', 1)]:
+            return False
         readers = []
         for file, source in lib_sources.items():
             if file == 'lib/app/app_message_ids.dart':
                 continue
             readers += [(file, m.start()) for m in re.finditer(
                 r'\bappMessage(?:Ids|PluralSources)\b', source)]
-        expected = len(_KEY_LOOKUP.findall(body)) + len(_PLURAL_LOOKUP.findall(body)) + len(
+        expected = len(_PLURAL_LOOKUP.findall(body)) + len(
             re.findall(r'\bappMessagePluralSources\.containsKey\(entry\.key\)', catalog_source))
         if any(f != 'lib/app/app_translation_catalog.dart' for f, _ in readers) or (
                 len(readers) != expected):

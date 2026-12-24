@@ -27,16 +27,13 @@ abstract final class V1HomeCopy {
     'Kamera isteğe bağlıdır. Birkaç gitar dersinde ellerin için ayna olur; oturuş dersinde, ilk oturuşuna göre eğildiğinde ipucu verebilir. İzni, kamerayı orada başlattığında isteriz. Görüntü bu cihazda işlenir. Her ders kamerasız da yapılabilir.',
   );
   static const UiCopy progressTitle = ('Your progress', 'İlerlemen');
-  static const UiCopy progressBody = (
-    'Your lesson results, streak and weekly goal are kept on this device. If you sign in to a Yula Lab account and agree, they sync to your account so you can continue on another device. LifeOS and Braavolabs accounts are separate.',
-    'Ders sonuçların, serin ve haftalık hedefin bu cihazda tutulur. Yula Lab hesabına giriş yapıp onay verirsen hesabına eşitlenir ve başka cihazda devam edebilirsin. LifeOS ve Braavolabs hesapları ayrıdır.',
-  );
 
-  /// [progressBody] while `ostinatoProgressSyncAvailable` is false: this
-  /// release keeps progress on the device (store review 2026-11-02).
-  static const UiCopy progressBodyLocal = (
-    'Your lesson results, streak and weekly goal are saved on this device and can be in its own backup; this release does not sync them to an account. Your Yula Lab account is used for your membership. LifeOS and Braavolabs accounts are separate.',
-    'Ders sonuçların, serin ve haftalık hedefin bu cihaza kaydedilir ve cihazın kendi yedeğinde bulunabilir; bu sürüm bunları hesaba eşitlemez. Yula Lab hesabın üyeliğin için kullanılır. LifeOS ve Braavolabs hesapları ayrıdır.',
+  /// True with lesson sync off and on: also when it is on, each person turns it
+  /// on for each account on each phone, and the streak and the weekly goal are
+  /// not part of it (O2-091).
+  static const UiCopy progressBody = (
+    'Your lesson results, streak and weekly goal are saved on this device and can be in its own backup. Signing in to a Yula Lab account does not copy them to the account or to another device. LifeOS and Braavolabs accounts are separate.',
+    'Ders sonuçların, serin ve haftalık hedefin bu cihazda saklanır ve cihazın kendi yedeğinde bulunabilir. Yula Lab hesabına giriş yapmak onları hesaba ya da başka bir cihaza kopyalamaz. LifeOS ve Braavolabs hesapları ayrıdır.',
   );
   static const UiCopy homeSubtitle = (
     'Guitar practice. Tuner. Weekly goal.',
@@ -88,7 +85,6 @@ abstract final class V1HomeCopy {
     cameraBody,
     progressTitle,
     progressBody,
-    progressBodyLocal,
     homeSubtitle,
     homeIntro,
     guitarCardOpen,
