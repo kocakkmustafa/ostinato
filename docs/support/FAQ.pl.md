@@ -4,7 +4,7 @@
 
 ## Jak otworzyć Ustawienia
 
-Aby otworzyć Ustawienia, dotknij „Ustawienia” na ekranie głównym, a potem jeszcze raz „Ustawienia”.
+Aby otworzyć Ustawienia, dotknij „Gotowość” na ekranie głównym, a potem „Ustawienia”.
 
 ## 1. Czym jest Ostinato i które instrumenty i kursy są otwarte?
 
@@ -36,7 +36,7 @@ Komunikat brzmi: „Ta subskrypcja jest powiązana z innym kontem. Aby z niej ko
 
 ## 8. Czy mój dźwięk jest gdzieś wysyłany? Kiedy aplikacja używa mikrofonu?
 
-Aplikacja prosi o zgodę na mikrofon, gdy pierwszy raz coś jest mierzone: podczas przygotowania, w stroiku lub w lekcji. Gdy ćwiczysz, mikrofon słucha dźwięków, które grasz, i rytmów, które klaszczesz. W Ustawieniach aplikacja podaje: „Dźwięk jest przetwarzany na tym urządzeniu i nie jest przesyłany”.
+Aplikacja prosi o zgodę na mikrofon, gdy pierwszy raz coś jest mierzone: podczas sprawdzania gotowości, w stroiku lub w lekcji. Gdy ćwiczysz, mikrofon słucha dźwięków, które grasz, i rytmów, które klaszczesz. W Ustawieniach aplikacja podaje: „Dźwięk jest przetwarzany na tym urządzeniu i nie jest przesyłany”.
 
 To, co grasz, nie jest nagrywane, chyba że włączysz w Ustawieniach opcję „Odsłuchaj własne nagranie”. Domyślnie jest ona wyłączona. Gdy jest włączona, aplikacja przechowuje najwyżej pierwsze trzy minuty rundy ćwiczeń jako tymczasowy, niezaszyfrowany plik audio na tym urządzeniu, aby można było go odsłuchać. Aplikacja nie przesyła tego pliku. Usuwa go, gdy zaczynasz następną rundę, gdy runda się nie powiedzie lub zostanie przerwana, gdy wychodzisz z lekcji i gdy aplikacja przechodzi w tło. Jeśli aplikacja zamknie się nieoczekiwanie, usunie plik przy następnym otwarciu.
 
@@ -54,7 +54,7 @@ Otwórz Ustawienia i dotknij „Stan mikrofonu”. Zobaczysz tam, czy dostęp do
 - Jeśli w pomieszczeniu jest głośno, przejdź w cichsze miejsce.
 - Dźwięki szybkie lub bliskie sobie graj pojedynczo.
 
-Podczas przygotowania opóźnienie dźwięku jest mierzone osobno dla głośnika, słuchawek przewodowych i Bluetootha.
+Podczas sprawdzania gotowości opóźnienie dźwięku jest mierzone osobno dla głośnika, słuchawek przewodowych i Bluetootha.
 
 ## 10. Do czego służą lekcje z kamerą? Czy kamera jest potrzebna?
 
@@ -78,7 +78,7 @@ W aplikacji otwórz Ustawienia, dotknij „Konto”, a potem „Usuń konto Yula
 
 Potem aplikacja pokaże potwierdzenie. Zawiera ono datę, informację o tym, co usunięto i co pozostaje na telefonie, oraz numer potwierdzenia. Aplikacja nie zapisuje tego potwierdzenia. Jeśli chcesz je zachować, dotknij „Kopiuj potwierdzenie”. Na telefonie pozostają język i konfiguracja dźwięku, ćwiczenia wykonane bez konta oraz dane innych kont. Usuniętego konta nie da się odzyskać.
 
-Jeśli nie możesz korzystać z aplikacji, strona o prywatności wyjaśnia, jak poprosić o usunięcie konta: https://yulalab.com/privacy/motion#motion-account-deletion. Nie podajemy tutaj, ile trwa usuwanie.
+Jeśli nie możesz korzystać z aplikacji, strona o prywatności wyjaśnia, jak poprosić o usunięcie konta: https://yulalab.com/pl/privacy/motion#motion-account-deletion. Nie podajemy tutaj, ile trwa usuwanie.
 
 ## 14. Kto może korzystać z aplikacji? Czy jest limit wieku?
 

@@ -550,6 +550,9 @@ void main() {
     // three self-check lines out that the app could not keep: + 3 - 3.
     // With the piano stack and the staff (counted): 12379.
     // Joined with the held stack (counted): 12402.
+    // O2-116 texts: the voice course names its own button (+ 1); "Setup" on the
+    // main screen is the "Setup" the wizard has already (- 1).
+    // On top of the held stack with main (counted): 12402.
     expect(appMessageIds, hasLength(12402));
     final ids = appMessageIds.values.toSet();
     for (final locale in ostinatoSupportedLocales) {

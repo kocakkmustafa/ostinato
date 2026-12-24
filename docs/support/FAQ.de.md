@@ -47,7 +47,7 @@ Die App schließt das Mikrofon, wenn du stoppst, den Bildschirm verlässt, das K
 Öffne die Einstellungen und tippe auf „Mikrofonzustand“. Dort siehst du, ob der Mikrofonzugriff an ist und was meistens hilft. Das kannst du versuchen:
 
 - Wenn der Mikrofonzugriff aus ist, erlaube ihn in den Einstellungen des Handys.
-- Auf dem iPhone kann die Sprachisolierung dein Instrument herausfiltern. Stell den Mikrofonmodus im Kontrollzentrum auf Standard.
+- Auf dem iPhone kann die Stimmisolation dein Instrument herausfiltern. Stell den Mikrofonmodus im Kontrollzentrum auf Standard.
 - Wenn ein Headset-Mikrofon verwendet wird, zieh das Headset ab oder schalte Bluetooth aus. Das Mikrofon des Handys selbst hört dich besser.
 - Halte das Handy näher an die Stelle, an der du spielst, und achte darauf, dass nichts das Mikrofon verdeckt. Wenn der Ton verzerrt, halte das Handy etwas weiter weg.
 - Wenn der Ton der App selbst ins Mikrofon gelangt, stell die Lautstärke der App leiser oder nutze Kopfhörer.
@@ -78,7 +78,7 @@ Beim Abmelden fragt die App, was mit den Daten dieses Kontos auf dem Handy gesch
 
 Danach zeigt die App einen Beleg. Darauf stehen das Datum, was gelöscht wurde, was auf dem Handy bleibt und eine Belegnummer. Die App speichert den Beleg nicht. Tippe auf „Beleg kopieren“, wenn du ihn behalten möchtest. Sprache und Toneinrichtung, Übungen ohne Konto und die Daten anderer Konten bleiben auf dem Handy. Ein gelöschtes Konto lässt sich nicht wiederherstellen.
 
-Wenn du die App nicht nutzen kannst, erklärt die Datenschutzseite, wie du die Löschung beantragst: https://yulalab.com/privacy/motion#motion-account-deletion. Wie lange die Löschung dauert, geben wir hier nicht an.
+Wenn du die App nicht nutzen kannst, erklärt die Datenschutzseite, wie du die Löschung beantragst: https://yulalab.com/de/privacy/motion#motion-account-deletion. Wie lange die Löschung dauert, geben wir hier nicht an.
 
 ## 14. Wer kann die App nutzen? Gibt es eine Altersgrenze?
 
