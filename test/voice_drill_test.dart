@@ -20,6 +20,7 @@ import 'package:ostinato/app/voice/voice_drill_copy.dart';
 import 'package:ostinato/app/voice/voice_drill_screen.dart';
 import 'package:ostinato/app/voice/voice_parts_screen.dart';
 import 'package:ostinato/app/voice/voice_rules.dart';
+import 'package:ostinato/app/voice/voice_session.dart' show VoiceOutcome;
 import 'package:ostinato/app/voice/voice_task.dart';
 import 'package:ostinato/app/voice/voice_tone.dart';
 import 'package:ostinato/src/rust/api.dart';
@@ -341,6 +342,7 @@ void main() {
       WidgetTester t,
       String id, {
       required bool? drill,
+      VoiceOutcome? sung,
     }) async {
       t.view.physicalSize = const Size(800, 5000);
       t.view.devicePixelRatio = 1;
@@ -355,6 +357,7 @@ void main() {
             lesson: lesson,
             checks: checks,
             voiceDrillScreen: (_) async => drill,
+            voiceScreen: (_, _) async => sung,
           ),
         ),
       );
@@ -409,6 +412,64 @@ void main() {
       expect(canMark(t), isFalse);
       expect(k('v1-reader-voice-first'), findsOneWidget);
       expect(checks.saved, isNull);
+    });
+
+    // O2-156-READ: "Go on without singing" leaves out the singing only.
+    for (final id in ['voc-s2-m09-10', 'voc-s1-m02-01']) {
+      testWidgets('$id: without singing the questions are still asked', (
+        t,
+      ) async {
+        final checks = await page(
+          t,
+          id,
+          drill: true,
+          sung: VoiceOutcome.withoutSinging,
+        );
+        await tap(t, 'v1-reader-voice');
+        expect(checks.saved, isNull);
+        expect(k('v1-reader-drill-first'), findsOneWidget);
+        expect(k('v1-reader-voice-first'), findsNothing);
+        await tap(t, 'v1-reader-drill');
+        expect(checks.saved, V1CheckEvidence.selfReport);
+      });
+
+      testWidgets('$id: a failed round completes nothing', (t) async {
+        final checks = await page(
+          t,
+          id,
+          drill: false,
+          sung: VoiceOutcome.withoutSinging,
+        );
+        await tap(t, 'v1-reader-voice');
+        await tap(t, 'v1-reader-drill');
+        expect(checks.saved, isNull);
+      });
+
+      testWidgets('$id: the questions first, then without singing', (t) async {
+        final checks = await page(
+          t,
+          id,
+          drill: true,
+          sung: VoiceOutcome.withoutSinging,
+        );
+        await tap(t, 'v1-reader-drill');
+        expect(checks.saved, isNull);
+        await tap(t, 'v1-reader-voice');
+        expect(checks.saved, V1CheckEvidence.selfReport);
+      });
+    }
+
+    testWidgets('a sung lesson without questions is done without singing', (
+      t,
+    ) async {
+      final checks = await page(
+        t,
+        'voc-s1-m04-06',
+        drill: null,
+        sung: VoiceOutcome.withoutSinging,
+      );
+      await tap(t, 'v1-reader-voice');
+      expect(checks.saved, V1CheckEvidence.selfReport);
     });
   });
 }

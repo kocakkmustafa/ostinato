@@ -40,6 +40,7 @@ class VoiceTaskScreen extends StatefulWidget {
     super.key,
     required this.task,
     required this.stopSignalsPassed,
+    this.questionsLeft = false,
     this.session,
     this.port,
   });
@@ -48,6 +49,10 @@ class VoiceTaskScreen extends StatefulWidget {
 
   /// Question 3: the drill on the stop signals has been passed.
   final bool stopSignalsPassed;
+
+  /// The lesson also has questions that are not passed: going on without
+  /// singing leaves them.
+  final bool questionsLeft;
 
   /// Tests bring their own; the screen disposes it.
   final VoiceSession? session;
@@ -282,14 +287,23 @@ class _VoiceTaskScreenState extends State<VoiceTaskScreen> {
   List<Widget> _first(UiCopy copy, [Map<String, Object?> values = const {}]) =>
       [_p(_t(copy, values), key: const Key('voice-first')), ..._without()];
 
-  /// Always offered; the lesson counts as done.
+  /// Always offered; the lesson counts as done, after its questions if it has
+  /// any.
   List<Widget> _without() => [
     _quiet(
       'voice-without',
       _t(VoiceCopy.withoutSinging),
       () => _leave(VoiceOutcome.withoutSinging),
     ),
-    _p(_t(VoiceCopy.withoutNote), style: _small),
+    _p(
+      _t(
+        widget.questionsLeft
+            ? VoiceCopy.withoutNoteQuestions
+            : VoiceCopy.withoutNote,
+      ),
+      key: const Key('voice-without-note'),
+      style: _small,
+    ),
   ];
 
   List<Widget> _closed(VoiceGate gate) => [
@@ -340,6 +354,8 @@ class _VoiceTaskScreenState extends State<VoiceTaskScreen> {
                   ? part.ownWord
                         ? VoicePartsCopy.keptOwnWord
                         : VoicePartsCopy.kept
+                  : !_s.canPassToday
+                  ? VoicePartsCopy.blockedToday
                   : !part.ownWord && _s.withoutMic
                   ? VoicePartsCopy.needsMic
                   : VoicePartsCopy.notYet,
@@ -461,6 +477,12 @@ class _VoiceTaskScreenState extends State<VoiceTaskScreen> {
     }
     return [
       _p(_taskText()),
+      // After a run its result says it.
+      if (_s.feeling == null && !_s.canPassToday)
+        _p(
+          _t(VoicePartsCopy.blockedToday),
+          key: const Key('voice-part-blocked'),
+        ),
       ..._window(),
       if (plan != null) ...[
         _p(_t(VoiceCopy.ownOctave), style: _small),

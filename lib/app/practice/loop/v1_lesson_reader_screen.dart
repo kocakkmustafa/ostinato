@@ -147,6 +147,10 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
   /// It was sung from this page and felt fine.
   bool _sung = false;
 
+  /// "Go on without singing" was chosen: the singing is settled, the questions
+  /// of the lesson are not.
+  bool _withoutSinging = false;
+
   Future<void> _openVoice(VoiceTask task) async {
     final open = widget.voiceScreen;
     final VoiceOutcome? outcome;
@@ -164,7 +168,11 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
                 checks[kVoiceBeforeFirstHum]?.evidence ==
                 V1CheckEvidence.drillPass;
             return VoiceTestPart.of(_l.id).isEmpty
-                ? VoiceTaskScreen(task: task, stopSignalsPassed: signals)
+                ? VoiceTaskScreen(
+                    task: task,
+                    stopSignalsPassed: signals,
+                    questionsLeft: _drillStillNeeded,
+                  )
                 : VoicePartsScreen(
                     lesson: _l.lesson,
                     stopSignalsPassed: signals,
@@ -178,11 +186,17 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
       case VoiceOutcome.sung:
         setState(() => _sung = true);
       case VoiceOutcome.withoutSinging when _check == null:
-        // Question 10: it counts as done, as the person's own word.
-        await _record(V1CheckEvidence.selfReport);
+        setState(() => _withoutSinging = true);
+        await _doneWithoutSinging();
       case _:
         break;
     }
+  }
+
+  /// It counts as done, as the person's own word, once no question is left.
+  Future<void> _doneWithoutSinging() async {
+    if (!_withoutSinging || _drillStillNeeded || _check != null) return;
+    await _record(V1CheckEvidence.selfReport);
   }
 
   V1CourseLesson get _l => widget.lesson;
@@ -344,7 +358,8 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
   Future<void> _drillClosed(bool? passed) async {
     if (passed != true || !mounted) return;
     setState(() => _drillPassed = true);
-    if (_drillIsAll) await _record(V1CheckEvidence.drillPass);
+    if (_drillIsAll) return _record(V1CheckEvidence.drillPass);
+    await _doneWithoutSinging();
   }
 
   /// FK1: only a written single-note line has a reference to synthesize
@@ -987,7 +1002,7 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
               color: palette.textMuted,
             ),
           ),
-        if (_voice != null && !_sung)
+        if (_voice != null && !_sung && !_withoutSinging)
           Text(
             uiText(context, VoiceCopy.openFirst),
             key: const Key('v1-reader-voice-first'),

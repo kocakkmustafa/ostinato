@@ -671,6 +671,21 @@ final class VoiceSession extends ChangeNotifier {
   bool _itemGood(VoiceResult r) =>
       r.passed && (!task.part!.asksInterval || r.judged == r.notes.length);
 
+  /// Whether enough lines of this part still have notes to match with what is
+  /// left out today: a line without any, or an interval without both, cannot
+  /// match, however well the rest is sung.
+  bool get canPassToday {
+    final part = task.part;
+    final out = state!.leftOutToday(clock());
+    if (part == null || part.ownWord || out.isEmpty) return true;
+    final able = task.items.where((line) {
+      final p = voicePlan(line, state!, task.rules, bpm: bpm);
+      final sung = p.sungNotes(out).length;
+      return part.asksInterval ? sung == p.notes.length : sung > 0;
+    }).length;
+    return able >= (part.need ?? task.items.length);
+  }
+
   /// R3: a limit ends the task between two lines, never inside one.
   bool get _timeLeft =>
       clock().difference(state!.runningSince ?? clock()) < _left;
