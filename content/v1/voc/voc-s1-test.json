@@ -48,8 +48,8 @@
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "Each part passes on its own. Pitch matching: at least 6 of 8 notes within 50 cents. Scale and melody: Level 1 pitch and timing accuracy. Holding: a spread (IQR) of 40 cents or less on both notes.",
-        "tr": "Her bölüm kendi başına geçer. Perde eşleştirme: 8 notanın en az 6'sı 50 cent içinde. Gam ve ezgi: Seviye 1 perde ve zamanlama ölçütü. Tutma: iki notada da yayılım (IQR) 40 cent ya da altı."
+        "en": "Each part passes on its own. Pitch matching: at least 6 of 8 notes within 50 cents. Scale and melody: Level 1 pitch and timing accuracy. Holding: a flat pitch line on both notes.",
+        "tr": "Her bölüm kendi başına geçer. Perde eşleştirme: 8 notanın en az 6'sı 50 cent içinde. Gam ve ezgi: Seviye 1 perde ve zamanlama ölçütü. Tutma: iki notada da düz bir perde çizgisi."
       }
     }
   },
@@ -69,14 +69,14 @@
       "error": { "en": "Correct, but late.", "tr": "Doğru, ama geç." },
       "fix": {
         "en": "Take your breath on the beat before and start each note with its click, not after it.",
-        "tr": "Nefesini bir önceki vuruşta al ve her notayı klikinden sonra değil, klikle birlikte başlat."
+        "tr": "Nefesini bir önceki vuruşta al ve her notayı kliğinden sonra değil, klikle birlikte başlat."
       }
     },
     {
       "error": { "en": "Couldn't hear.", "tr": "Duyamadım." },
       "fix": {
-        "en": "Find a quieter spot, keep the phone close and use headphones for the accompaniment.",
-        "tr": "Daha sessiz bir yer bul, telefonu yakın tut ve eşlik için kulaklık kullan."
+        "en": "Find a quieter spot, keep the phone close and sing without headphones.",
+        "tr": "Daha sessiz bir yer bul, telefonu yakın tut ve kulaklıksız söyle."
       }
     }
   ],

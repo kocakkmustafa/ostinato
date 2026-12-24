@@ -38,7 +38,7 @@
 | voc-s1-m02-02 | Find your speaking pitch / Konuşma perdeni bul | Rahat konuşma perdesini belirler | "mm-hm" ×5, medyan f0 kaydedilir (yalnız sayı) | M | A5 | — | — |
 | voc-s1-m02-03 | Match one note (±50 cents) / Tek nota eşleştir (±50 cent) | Duyduğu notayı kendi oktavında söyler | 6 nota, her biri 2 sn · ≥5/6 ≤50 c | M! | A5 | DR | V: f.sustained_note |
 | voc-s1-m02-04 | Matching in your own octave / Kendi oktavında eşleştirmek | Oktav farkını tanır, kendi oktavında söyler | 6 nota farklı oktavda çalınır · ≤50 c (katlanmış) | M | A5 | — | — |
-| voc-s1-m02-05 | Same or different? / Aynı mı farklı mı | İki sesin aynı olup olmadığını ayırır | D: 10 çift | D | A0 | — | — |
+| voc-s1-m02-05 | Same or different? / Aynı mı, farklı mı? | İki sesin aynı olup olmadığını ayırır | D: 10 çift | D | A0 | — | — |
 | voc-s1-m02-06 | Reading the pitch line / Perde çizgisini okumak | "Biraz yukarı/aşağı" geri bildirimine göre düzeltir | 6 nota, ilk denemeden sonra sapma azalır | M | A5 | — | — |
 | voc-s1-m02-07 | Sliding into the target / Hedefe kayarak yerleşmek | Aşağıdan kayarak hedefe yerleşir | 6 nota, yerleşme ≤500 ms | M | A5 | — | — |
 | voc-s1-m02-08 | Match one note (±35 cents) / Tek nota eşleştir (±35 cent) | Eşleştirmeyi daraltır | 8 nota · ≥6/8 ≤35 c | M | A5 | — | — |
@@ -140,14 +140,14 @@ Ek güvenlik: tüm modül **V3**.
 
 | id | Başlık (EN / TR) | Hedef | Ölçülen pratik | Ölçüm | Motor | Ref/Güv | Mevcut |
 |---|---|---|---|---|---|---|---|
-| voc-s2-m08-01 | Expression at a comfortable volume / Rahat seviyede ifade | Rahat gürlükte anlam vurgusu yapar | Özgün 2 ölçü, vurgulu hece göreli ≥+3 dB | M | A3 | V3 | R: vocal-12 |
+| voc-s2-m08-01 | Expression at a comfortable volume / Rahat gürlükte ifade | Rahat gürlükte anlam vurgusu yapar | Özgün 2 ölçü, vurgulu hece göreli ≥+3 dB | M | A3 | V3 | R: vocal-12 |
 | voc-s2-m08-02 | Your soft and your strong / Senin hafif ve güçlü sesin | Kişisel p ve f referansını belirler | p ve f hum, fark ≥5 dB | M | A3+A5 | V3 | — |
 | voc-s2-m08-03 | Growing and fading volume / Gürlüğü artırmak ve azaltmak | Kreşendo ve dekreşendo yapar | 4 sayım, perde ≤40 c | M | A3+A5 | V3 | R: vocal-18 |
 | voc-s2-m08-04 | Volume without pitch drift / Perde kaymadan gürlük | Gürlük değişirken perdeyi korur | 3 nota, p→f→p, perde ≤40 c | M | A3+A5 | V3 | — |
 | voc-s2-m08-05 | Phrase lengths and breathing windows / Cümle süresi ve nefes araları | İşaretli yerlerde nefes alır | Özgün 4 ölçü · ♩=70 | M | A3+A5 | V3, V4 | R: vocal-13 |
 | voc-s2-m08-06 | Planning breaths / Nefes planlamak | Ezgide nefes yerlerini kendisi seçer | D: nefes yerlerini işaretle + 8 ölçü söyle | D+M | A3+A5 | V3, V4 | — |
 | voc-s2-m08-07 | Word stress / Söz vurgusu | Sözdeki vurguyu gürlükle verir | 4 özgün cümle | M | A3 | V3 | — |
-| voc-s2-m08-08 | Soft singing without breathiness / Hafif ama nefessiz olmayan ses | Hafif söylerken perdeyi korur | 4 nota p, perde ≤40 c · Ö kontrol | M+Ö | A5 | V3 | — |
+| voc-s2-m08-08 | Soft singing without breathiness / Hışırtısız hafif ses | Hafif söylerken perdeyi korur | 4 nota p, perde ≤40 c · Ö kontrol | M+Ö | A5 | V3 | — |
 | voc-s2-m08-09 | Shaping a phrase / Cümleye biçim vermek | Yükselen-alçalan cümle kurar | Özgün 4 ölçü, tepe notasında en yüksek dB | M | A3+A5 | V3 | — |
 | voc-s2-m08-10 | Dynamics checkpoint / Dinamik geçişi | Dinamik işaretli ezgiyi söyler | Özgün 8 ölçü · ♩=70 · geçiş | M! | A3+A5 | SE, V3 | — |
 
@@ -205,7 +205,7 @@ Ek güvenlik: tüm modül **V2**.
 | id | Başlık (EN / TR) | Hedef | Ölçülen pratik | Ölçüm | Motor | Ref/Güv | Mevcut |
 |---|---|---|---|---|---|---|---|
 | voc-s3-m11-01 | Chest and head voice / Göğüs ve kafa sesi | Register kavramını zorlamadan tanır | D: 5 soru | D | A0 | V2 | — |
-| voc-s3-m11-02 | Sirens across the break / Kırılmanın üstünden siren | Trill'le kırılmadan kayar | 4 siren, kontur sürekli (>1 yarım ses atlama yok) | M | A5 | V2 | — |
+| voc-s3-m11-02 | Sirens across the break / Geçiş bölgesinin üstünden siren | Trill'le kırılmadan kayar | 4 siren, kontur sürekli (>1 yarım ses atlama yok) | M | A5 | V2 | — |
 | voc-s3-m11-03 | Octave slides on "oo" / "u" ile oktav kaydırma | Oktavı kesintisiz kaydırır | 4 kaydırma | M | A5 | V2 | — |
 | voc-s3-m11-04 | Five-note scales across the passaggio / Geçiş bölgesinde 5 notalık gam | Geçiş bölgesinden gamla geçer | 1-5-1, kişisel geçiş bölgesine yerleştirilmiş · ♩=60 | M | A5 | V2 | — |
 | voc-s3-m11-05 | A light mix on "nay" / "ney" ile hafif karışım | Hafif ve parlak heceyle geçişi yumuşatır | 1-3-5-3-1 "ney" | M | A5 | V2 | — |

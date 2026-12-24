@@ -2,7 +2,7 @@
   "id": "voc-s3-m11-02",
   "title": {
     "en": "Sirens across the break",
-    "tr": "Kırılmanın üstünden siren"
+    "tr": "Geçiş bölgesinin üstünden siren"
   },
   "goal": {
     "en": "Glides on a lip trill from low to high and back across the break, four times, as evenly as possible.",
@@ -57,8 +57,8 @@
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "In at least 3 of 4 sirens the sound does not stop and the pitch curve has no jump larger than a half step. Exact notes are not scored. A jump in the line is only a hint: four calm slides, or stopping early, complete the task.",
-        "tr": "4 sirenin en az 3'ünde ses kesilmez ve perde eğrisi yarım sesten büyük sıçramaz. Notaların tam yeri puanlanmaz. Çizgideki bir sıçrama yalnızca ipucudur: dört sakin kaydırma ya da erken durmak görevi tamamlar."
+        "en": "In at least 3 of 4 sirens the sound does not stop and the pitch curve has no sudden jump. Exact notes are not scored. A jump in the line is only a hint: four calm slides, or stopping early, complete the task.",
+        "tr": "4 sirenin en az 3'ünde ses kesilmez ve perde eğrisi birden sıçramaz. Notaların tam yeri puanlanmaz. Çizgideki bir sıçrama yalnızca ipucudur: dört sakin kaydırma ya da erken durmak görevi tamamlar."
       }
     }
   },

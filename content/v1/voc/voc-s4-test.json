@@ -69,14 +69,14 @@
       "error": { "en": "Correct, but late.", "tr": "Doğru, ama geç." },
       "fix": {
         "en": "Take your breath on the beat before and start each note with its click, not after it.",
-        "tr": "Nefesini bir önceki vuruşta al ve her notayı klikinden sonra değil, klikle birlikte başlat."
+        "tr": "Nefesini bir önceki vuruşta al ve her notayı kliğinden sonra değil, klikle birlikte başlat."
       }
     },
     {
       "error": { "en": "Couldn't hear.", "tr": "Duyamadım." },
       "fix": {
-        "en": "Find a quieter spot, keep the phone close and use headphones for the accompaniment.",
-        "tr": "Daha sessiz bir yer bul, telefonu yakın tut ve eşlik için kulaklık kullan."
+        "en": "Find a quieter spot, keep the phone close and sing without headphones.",
+        "tr": "Daha sessiz bir yer bul, telefonu yakın tut ve kulaklıksız söyle."
       }
     }
   ],

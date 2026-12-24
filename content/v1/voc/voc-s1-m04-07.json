@@ -11,7 +11,7 @@
   "explanation": [
     {
       "en": "\"Ah! vous dirai-je, maman\" is a traditional French melody, first printed in 1761. It has three four-bar parts: A, B, A.",
-      "tr": "\"Ah! vous dirai-je, maman\" ilk kez 1761'de basılmış geleneksel bir Fransız ezgisidir. Üç dört ölçülük bölümü vardır: A, B, A."
+      "tr": "\"Ah! vous dirai-je, maman\" ilk kez 1761'de basılmış geleneksel bir Fransız ezgisidir. Dörder ölçülük üç bölümü vardır: A, B, A."
     },
     {
       "en": "Part A leaps from do up to sol, touches la, then walks down by steps to do: do-do-sol-sol | la-la-sol | fa-fa-mi-mi | re-re-do.",
@@ -84,8 +84,8 @@
     {
       "error": { "en": "Couldn't hear.", "tr": "Duyamadım." },
       "fix": {
-        "en": "Find a quieter spot, keep the phone close and use headphones for the accompaniment.",
-        "tr": "Daha sessiz bir yer bul, telefonu yakın tut ve eşlik için kulaklık kullan."
+        "en": "Find a quieter spot, keep the phone close and sing without headphones.",
+        "tr": "Daha sessiz bir yer bul, telefonu yakın tut ve kulaklıksız söyle."
       }
     }
   ],

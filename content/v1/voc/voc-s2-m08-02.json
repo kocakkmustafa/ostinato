@@ -44,8 +44,8 @@
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "In at least 2 of the 3 pairs, f is clearly louder than p, and both hums stay within 40 cents of the same note. You judge the loudness by ear; the app does not measure it.",
-        "tr": "3 çiftin en az 2'sinde f, p'den belirgin biçimde daha gürdür ve iki mırıldanma da aynı notaya 40 cent içinde kalır. Gürlüğe kulağınla sen karar verirsin; uygulama onu ölçmez."
+        "en": "In at least 2 of the 3 pairs, f is clearly louder than p, and both hums stay on the same note on the pitch line. You judge the loudness by ear; the app does not measure it.",
+        "tr": "3 çiftin en az 2'sinde f, p'den belirgin biçimde daha gürdür ve iki mırıldanma da perde çizgisinde aynı notada kalır. Gürlüğe kulağınla sen karar verirsin; uygulama onu ölçmez."
       }
     }
   },

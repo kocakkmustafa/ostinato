@@ -53,8 +53,8 @@
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "At least 3 of 4 notes held for 2 seconds with a pitch spread (IQR) of 40 cents or less.",
-        "tr": "4 notanın en az 3'ü 2 saniye boyunca, perde yayılımı (IQR) 40 cent ya da altında tutulur."
+        "en": "At least 3 of 4 notes held for 2 seconds within 50 cents, with a flat pitch line.",
+        "tr": "4 notanın en az 3'ü 2 saniye boyunca 50 cent içinde ve düz bir perde çizgisiyle tutulur."
       }
     }
   },

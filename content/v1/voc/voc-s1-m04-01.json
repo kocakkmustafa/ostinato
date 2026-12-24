@@ -51,7 +51,7 @@
   "selfCheck": [
     {
       "en": "Each 'ta' started together with its click.",
-      "tr": "Her 'ta' kendi klikiyle birlikte başladı."
+      "tr": "Her 'ta' kendi kliğiyle birlikte başladı."
     },
     {
       "en": "I held each 'taa' for two full counts.",
@@ -74,8 +74,8 @@
     {
       "error": { "en": "Couldn't hear.", "tr": "Duyamadım." },
       "fix": {
-        "en": "Find a quieter spot, keep the phone close and use headphones for the click.",
-        "tr": "Daha sessiz bir yer bul, telefonu yakın tut ve klik için kulaklık kullan."
+        "en": "Find a quieter spot, keep the phone close and sing without headphones.",
+        "tr": "Daha sessiz bir yer bul, telefonu yakın tut ve kulaklıksız söyle."
       }
     }
   ],

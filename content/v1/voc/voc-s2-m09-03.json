@@ -2,8 +2,8 @@
   "id": "voc-s2-m09-03",
   "title": { "en": "Echo four notes", "tr": "Dört notayı yankıla" },
   "goal": {
-    "en": "Hears a four-note motif on do to la and sings it back in their own octave.",
-    "tr": "Do ile la arasındaki dört notalık bir motifi duyar ve kendi oktavında geri söyler."
+    "en": "Hears a four-note motif on do to sol and sings it back in their own octave.",
+    "tr": "Do ile sol arasındaki dört notalık bir motifi duyar ve kendi oktavında geri söyler."
   },
   "explanation": [
     {
@@ -11,16 +11,16 @@
       "tr": "Dört nota, tek bir resim olarak aklında tutabileceğinden bir fazladır. Onları iki çift olarak duy: ilk iki, sonra son iki."
     },
     {
-      "en": "The motifs use do, re, mi, fa, sol and la, with steps and one skip at most. Do is your home note.",
-      "tr": "Motifler do, re, mi, fa, sol ve la'yı kullanır; basamaklar ve en çok bir atlama vardır. Do ana notandır."
+      "en": "The motifs use do, re, mi, fa and sol, with steps and small skips. Do is your home note.",
+      "tr": "Motifler do, re, mi, fa ve sol'ü kullanır; basamaklar ve küçük atlamalar vardır. Do senin ev notan."
     },
     {
       "en": "Notice the last note. Does it come back home to do, or does it stop somewhere open, like re or sol?",
       "tr": "Son notaya dikkat et. Do'ya, eve mi dönüyor, yoksa re ya da sol gibi açık bir yerde mi duruyor?"
     },
     {
-      "en": "Wait until the motif ends, then sing all four notes on 'la' or in solfège, at your own pace.",
-      "tr": "Motif bitene kadar bekle, sonra dört notanın hepsini kendi hızında 'la' ile ya da solfejle söyle."
+      "en": "Wait until the motif ends, then sing all four notes on 'la' or in solfège, in time with the moving line.",
+      "tr": "Motif bitene kadar bekle, sonra dört notanın hepsini ilerleyen çizgiyle birlikte 'la' ile ya da solfejle söyle."
     },
     {
       "en": "Sing in your own octave. The app compares your notes octave-folded.",
@@ -38,8 +38,8 @@
     "measurement": ["M"],
     "engineSteps": ["A5"],
     "task": {
-      "en": "Listen to 6 motifs. After each one, sing its four notes back in your own octave. You may replay a motif once before you answer. The motifs change on every attempt.",
-      "tr": "6 motif dinle. Her birinin ardından dört notasını kendi oktavında geri söyle. Cevaplamadan önce bir motifi bir kez yeniden dinleyebilirsin. Motifler her denemede değişir."
+      "en": "Listen to 6 motifs. After each one, sing its four notes back in your own octave. You may replay a motif as often as you like before you answer. The motifs change on every attempt.",
+      "tr": "6 motif dinle. Her birinin ardından dört notasını kendi oktavında geri söyle. Cevaplamadan önce bir motifi istediğin kadar yeniden dinleyebilirsin. Motifler her denemede değişir."
     },
     "pass": { "levelDefault": true }
   },

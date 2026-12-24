@@ -26,8 +26,8 @@
       "tr": "Bütün notalar menzilinin ortasında kalsın diye oktav bu geçişte yok."
     },
     {
-      "en": "Rest whenever you need to; the pause between intervals does not count.",
-      "tr": "Gerektiğinde dinlen; aralıklar arasındaki bekleme sayılmaz."
+      "en": "Rest whenever you need to; an interval you leave out does not count against you.",
+      "tr": "Gerektiğinde dinlen; atladığın aralık sana eksi yazılmaz."
     }
   ],
   "referenceAudio": {

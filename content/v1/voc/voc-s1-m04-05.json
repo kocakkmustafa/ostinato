@@ -3,12 +3,12 @@
   "title": { "en": "Singing with the metronome", "tr": "Metronomla söylemek" },
   "goal": {
     "en": "Sings an original four-bar melody with each note on its click at ♩=70.",
-    "tr": "Özgün dört ölçülük bir ezgiyi ♩=70'te her notayı kendi klikine oturtarak söyler."
+    "tr": "Özgün dört ölçülük bir ezgiyi ♩=70'te her notayı kendi kliğine oturtarak söyler."
   },
   "explanation": [
     {
       "en": "The metronome gives one click per beat. In 4/4 the first click of each bar is accented.",
-      "tr": "Metronom her vuruşa bir klik verir. 4/4'te her ölçünün ilk kliki vurguludur."
+      "tr": "Metronom her vuruşa bir klik verir. 4/4'te her ölçünün ilk kliği vurguludur."
     },
     {
       "en": "Listen to one full bar of clicks before you start. Count '1 2 3 4' in your head and come in on the next 1.",
@@ -16,11 +16,11 @@
     },
     {
       "en": "Start each note with the click, not after it. Hear the click as the start of the note.",
-      "tr": "Her notayı klikle birlikte başlat, ondan sonra değil. Kliki notanın başlangıcı gibi duy."
+      "tr": "Her notayı klikle birlikte başlat, ondan sonra değil. Kliği notanın başlangıcı gibi duy."
     },
     {
       "en": "A half note lasts two clicks. Keep it going until the third click, then move on.",
-      "tr": "İkilik nota iki klik sürer. Üçüncü klike kadar sürdür, sonra devam et."
+      "tr": "İkilik nota iki klik sürer. Üçüncü kliğe kadar sürdür, sonra devam et."
     },
     {
       "en": "If you slip, keep counting and come back in on the next beat 1.",
@@ -51,7 +51,7 @@
   "selfCheck": [
     {
       "en": "Each new note started together with its click.",
-      "tr": "Her yeni nota kendi klikiyle birlikte başladı."
+      "tr": "Her yeni nota kendi kliğiyle birlikte başladı."
     },
     {
       "en": "I held the half notes for two full clicks.",
@@ -68,7 +68,7 @@
       "error": { "en": "Correct, but late.", "tr": "Doğru, ama geç." },
       "fix": {
         "en": "You are waiting for the click to start. Take your breath on the beat before and sing with the click.",
-        "tr": "Başlamak için kliki bekliyorsun. Nefesini bir önceki vuruşta al ve klikle birlikte söyle."
+        "tr": "Başlamak için kliği bekliyorsun. Nefesini bir önceki vuruşta al ve klikle birlikte söyle."
       }
     },
     {
@@ -81,14 +81,14 @@
     {
       "error": { "en": "Couldn't hear.", "tr": "Duyamadım." },
       "fix": {
-        "en": "Find a quieter spot, keep the phone close and use headphones for the click.",
-        "tr": "Daha sessiz bir yer bul, telefonu yakın tut ve klik için kulaklık kullan."
+        "en": "Find a quieter spot, keep the phone close and sing without headphones.",
+        "tr": "Daha sessiz bir yer bul, telefonu yakın tut ve kulaklıksız söyle."
       }
     }
   ],
   "adaptation": {
     "en": "Sing at ♩=50 and loop bars 1–2 until each note lands on its click, then add bars 3–4.",
-    "tr": "♩=50'de söyle ve her nota klikine oturana kadar 1–2. ölçüleri döngüle, sonra 3–4. ölçüleri ekle."
+    "tr": "♩=50'de söyle ve her nota kliğine oturana kadar 1–2. ölçüleri döngüle, sonra 3–4. ölçüleri ekle."
   },
   "minutes": 12,
   "expertPending": true

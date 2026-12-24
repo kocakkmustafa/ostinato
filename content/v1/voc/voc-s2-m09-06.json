@@ -44,8 +44,8 @@
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "In each melody, at least 80% of your notes are within 40 cents of the notes you heard, in any octave.",
-        "tr": "Her ezgide notalarının en az %80'i, hangi oktavda olursa olsun, duyduğun notalara 40 cent ya da daha yakın."
+        "en": "Over all 4 melodies together, at least 80% of your notes are within 40 cents of the notes you heard, in any octave.",
+        "tr": "4 ezginin toplamında notalarının en az %80'i, hangi oktavda olursa olsun, duyduğun notalara 40 cent ya da daha yakın."
       }
     }
   },

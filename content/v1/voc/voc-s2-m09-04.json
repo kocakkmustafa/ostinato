@@ -11,12 +11,12 @@
       "tr": "Şimdi çalıştığın iki yankıyı birleştiriyorsun: nota ve ritim birlikte. Örnekte iki ölçü dinle, sonra onları sen söyle."
     },
     {
-      "en": "The melodies use do to sol, with quarters, halves and pairs of eighths. Each one ends on a longer note.",
-      "tr": "Ezgiler do ile sol arasını kullanır; dörtlükler, ikilikler ve ikili sekizliklerle. Her biri daha uzun bir notayla biter."
+      "en": "The melodies use do to sol, with quarter notes only until the end. Each one ends on do, held for two beats.",
+      "tr": "Ezgiler do ile sol arasını kullanır; sona kadar yalnız dörtlüklerle. Her biri iki vuruş tutulan do'yla biter."
     },
     {
-      "en": "Listen for the shape of the line and where it runs fast. Both come back in your answer.",
-      "tr": "Dizinin biçimini ve nerede hızlandığını dinle. İkisi de cevabında geri gelir."
+      "en": "Listen for the shape of the line and for the longer last note. Both come back in your answer.",
+      "tr": "Dizinin biçimini ve daha uzun olan son notayı dinle. İkisi de cevabında geri gelir."
     },
     {
       "en": "If you lose a note, keep the rhythm going and land on the last note. A steady answer with one different note is better than stopping.",
@@ -38,8 +38,8 @@
     "measurement": ["M"],
     "engineSteps": ["A3", "A5"],
     "task": {
-      "en": "Listen to 4 melodies. After each one, sing it back on 'la' in the next two bars, with the click at ♩=70, in your own octave. The melodies are new on every attempt.",
-      "tr": "4 ezgi dinle. Her birinin ardından sonraki iki ölçüde, ♩=70 klikle, kendi oktavında 'la' ile geri söyle. Ezgiler her denemede yenidir."
+      "en": "Listen to 4 melodies. After each one, sing it back on 'la' after the count-in, with the click at ♩=70, in your own octave. The melodies are new on every attempt.",
+      "tr": "4 ezgi dinle. Her birinin ardından, giriş sayımından sonra ♩=70 klikle, kendi oktavında 'la' ile geri söyle. Ezgiler her denemede yenidir."
     },
     "tempo": { "open": 70, "target": 70 },
     "pass": { "levelDefault": true }
@@ -54,7 +54,7 @@
     },
     {
       "en": "I kept going to the last note, even after a slip.",
-      "tr": "Bir kaymadan sonra bile son notaya kadar sürdürdüm."
+      "tr": "Bir hatadan sonra bile son notaya kadar sürdürdüm."
     },
     { "en": "I sang in a comfortable octave.", "tr": "Rahat bir oktavda söyledim." },
     { "en": "I sang without straining.", "tr": "Zorlamadan söyledim." }
@@ -68,17 +68,17 @@
       }
     },
     {
-      "error": { "en": "Correct, but late on the eighths.", "tr": "Doğru, ama sekizliklerde geç." },
+      "error": { "en": "Correct, but late.", "tr": "Doğru, ama geç." },
       "fix": {
-        "en": "Keep the eighths light and short, two to a click. Don't wait for each note to settle.",
-        "tr": "Sekizlikleri hafif ve kısa tut, her klike iki tane. Her notanın oturmasını bekleme."
+        "en": "Keep the syllables short and move on the click; don't wait for the note to settle.",
+        "tr": "Heceleri kısa tut ve klikte geç; notanın oturmasını bekleme."
       }
     },
     {
       "error": { "en": "Couldn't hear.", "tr": "Duyamadım." },
       "fix": {
-        "en": "Turn the click down or use headphones so the microphone hears only your voice.",
-        "tr": "Kliği kıs ya da kulaklık tak; mikrofon yalnız sesini duysun."
+        "en": "Find a quieter spot, keep the phone close and sing without headphones.",
+        "tr": "Daha sessiz bir yer bul, telefonu yakın tut ve kulaklıksız söyle."
       }
     }
   ],

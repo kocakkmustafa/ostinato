@@ -15,12 +15,12 @@
       "tr": "Ritmi tek bir rahat notada 'ta' ile söyle. Burada perde değil, yalnız zamanlama ölçülür."
     },
     {
-      "en": "The rhythms use the values you already sang: quarters, pairs of eighths, dotted quarters and rests.",
-      "tr": "Ritimler daha önce söylediğin değerleri kullanır: dörtlükler, ikili sekizlikler, noktalı dörtlükler ve suslar."
+      "en": "The rhythms use the values you already sang: quarters, pairs of eighths, half notes and rests.",
+      "tr": "Ritimler daha önce söylediğin değerleri kullanır: dörtlükler, ikili sekizlikler, ikilikler ve suslar."
     },
     {
-      "en": "While you listen, don't count every note. Catch the shape: where it runs, where it waits. Your answer starts on the next beat 1.",
-      "tr": "Dinlerken her notayı sayma. Biçimi yakala: nerede koşuyor, nerede bekliyor. Cevabın bir sonraki 1. vuruşta başlar."
+      "en": "While you listen, don't count every note. Catch the shape: where it runs, where it waits. Your answer starts on beat 1 after the count-in.",
+      "tr": "Dinlerken her notayı sayma. Biçimi yakala: nerede koşuyor, nerede bekliyor. Cevabın giriş sayımından sonraki 1. vuruşta başlar."
     },
     {
       "en": "Rests are part of the rhythm. Stay silent for them, and take your breath there.",
@@ -38,8 +38,8 @@
     "measurement": ["M"],
     "engineSteps": ["A3"],
     "task": {
-      "en": "Listen to 6 rhythms. After each one, sing it back on 'ta' on one comfortable note in the next two bars, with the click at ♩=70. The rhythms are new on every attempt.",
-      "tr": "6 ritim dinle. Her birinin ardından, sonraki iki ölçüde ♩=70 klikle, tek bir rahat notada 'ta' ile geri söyle. Ritimler her denemede yenidir."
+      "en": "Listen to 6 rhythms. After each one, sing it back on 'ta' on one comfortable note after the count-in, with the click at ♩=70. The rhythms are new on every attempt.",
+      "tr": "6 ritim dinle. Her birinin ardından, giriş sayımından sonra ♩=70 klikle, tek bir rahat notada 'ta' ile geri söyle. Ritimler her denemede yenidir."
     },
     "tempo": { "open": 70, "target": 70 },
     "pass": { "levelDefault": true }
@@ -66,8 +66,8 @@
     {
       "error": { "en": "Correct, but late at the start of the answer.", "tr": "Doğru, ama cevabın başında geç." },
       "fix": {
-        "en": "Breathe in on the last beat of the example, so your first 'ta' lands on 1.",
-        "tr": "Örneğin son vuruşunda nefes al; ilk 'ta'n 1'e düşsün."
+        "en": "Breathe in on the last beat of the count-in, so your first 'ta' lands on 1.",
+        "tr": "Giriş sayımının son vuruşunda nefes al; ilk 'ta'n 1'e düşsün."
       }
     },
     {
@@ -80,8 +80,8 @@
     {
       "error": { "en": "Couldn't hear.", "tr": "Duyamadım." },
       "fix": {
-        "en": "Turn the click down or use headphones so the microphone hears only your voice.",
-        "tr": "Kliği kıs ya da kulaklık tak; mikrofon yalnız sesini duysun."
+        "en": "Find a quieter spot, keep the phone close and sing without headphones.",
+        "tr": "Daha sessiz bir yer bul, telefonu yakın tut ve kulaklıksız söyle."
       }
     }
   ],

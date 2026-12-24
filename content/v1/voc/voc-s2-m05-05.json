@@ -34,8 +34,8 @@
     "measurement": ["M"],
     "engineSteps": ["A3", "A5"],
     "task": {
-      "en": "Sing along with the reference at ♩=60 on 'la' or 'a'. Give each note two beats and the last do four. Keep the sound going between notes. Sing in your own octave.",
-      "tr": "Referansla birlikte ♩=60'ta 'la' ya da 'a' ile söyle. Her notaya iki vuruş, son do'ya dört vuruş ver. Notalar arasında sesi sürdür. Kendi oktavında söyle."
+      "en": "Listen to the reference, then sing at ♩=60 on 'la' or 'a'. Give each note two beats and the last do four. Keep the sound going between notes. Sing in your own octave.",
+      "tr": "Referansı dinle, sonra ♩=60'ta 'la' ya da 'a' ile söyle. Her notaya iki vuruş, son do'ya dört vuruş ver. Notalar arasında sesi sürdür. Kendi oktavında söyle."
     },
     "sequence": "1:h 3:h | 5:h 3:h | 1:w",
     "tempo": { "open": 60, "target": 60 },

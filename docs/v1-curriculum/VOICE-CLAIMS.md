@@ -159,7 +159,7 @@ Not shown to anybody, and so not in the table: `pass.text`, `commonErrors`, `ada
 | O1 | Over the drone, sing do-mi-sol four times. | s2-m05-01 |
 | O1 | Mi and sol sounded calm over the drone. | s2-m05-01 |
 | M3 | The app places the arpeggio inside your comfortable range. | s2-m05-02 +1 |
-| M3 | The app keeps all five keys inside your comfortable range. | s2-m05-03 |
+| M3 | The app keeps all five rounds inside your comfortable range. | s2-m05-03 |
 | T1 | No hard push from the throat. | s2-m05-06 |
 | M2 | The app places the line inside your comfortable range. | s2-m05-07 |
 | H8 | Warm-up routine 3 | s2-m05-09 |
@@ -221,17 +221,17 @@ Not shown to anybody, and so not in the table: `pass.text`, `commonErrors`, `ada
 | M4 | Part 1, echo: the app plays three new two-bar melodies at ♩=70. | s2-m09-15 |
 | M2 | Sing it from memory if you can; the line on screen is allowed. | s2-m09-15 |
 | M1 | Sings the five vowels 'ah', 'eh', 'ee', 'oh', 'oo' on one note, each one within 35 cents. | s3-m10-01 |
-| M3 | The app picks one comfortable note in the middle of your range. | s3-m10-01 |
+| M3 | The app picks one comfortable note in your range. | s3-m10-01 |
 | M2 | Moves through 'ah-eh-ee-oh-oo' on one held note, on do, mi and sol, with a flat pitch line. | s3-m10-02 |
 | M2 | Watch the pitch line while you hold the note. | s3-m10-02 |
 | T1 | Don't hold your breath to make it last. | s3-m10-02 |
 | M1 | Sings 1-2-3-2-1 on a light "ng" and keeps every note within 35 cents. | s3-m10-03 |
 | M1 | Glide gently from note to note but arrive on each one; the app checks each note's pitch. | s3-m10-03 |
 | M1 | Opens from 'mm' to 'ah' on each note of 5-4-3-2-1 without the pitch moving, every note within 35 cents. | s3-m10-04 |
-| M1 | Sings 1-3-5-3-1 in the upper part of the comfortable range on 'ee', 'ah' and 'oo', easing the vowel on sol, every note within 35 cents. | s3-m10-05 |
+| M1 | Sings 1-3-5-3-1 in the comfortable range on 'ee', 'ah' and 'oo', easing the vowel on sol, every note within 35 cents. | s3-m10-05 |
 | M1 | Sings a four-bar original line with words in a language they speak, keeping that language's vowels clear and every note within 35 cents. | s3-m10-06 |
 | M1 | The app checks your notes. | s3-m10-06 |
-| M1 | Sings 1-2-3-2-1 once with a bright colour and once with a dark colour, compares both with the reference, and keeps every note within 35 cents. | s3-m10-08 |
+| M1 | Sings 1-2-3-2-1 once with a bright colour and once with a dark colour, compares the two by ear, and keeps every note within 35 cents. | s3-m10-08 |
 | M8 | The app does not measure colour. | s3-m10-08 |
 | M1 | Sings 1-2-3-2-1 softly (p), then moderately strong (mf), clearly louder, with every note within 35 cents. | s3-m10-09 |
 | T1 | Keep the throat and neck as loose as in the soft round. | s3-m10-09 |

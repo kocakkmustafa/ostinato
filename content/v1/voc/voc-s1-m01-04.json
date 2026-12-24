@@ -48,8 +48,8 @@
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "Each of the 3 hums stays steady: pitch spread (IQR) within 40 cents. Any pitch counts; there is no target note.",
-        "tr": "3 mırıldanmanın her biri kararlı kalır: perde yayılımı (IQR) 40 cent içinde. Her perde geçerlidir; hedef nota yok."
+        "en": "Each of the 3 hums stays steady: a flat line on the screen. Any pitch counts; there is no target note.",
+        "tr": "3 mırıldanmanın her biri kararlı kalır: ekranda düz bir çizgi. Her perde geçerlidir; hedef nota yok."
       }
     }
   },
@@ -59,7 +59,7 @@
   "selfCheck": [
     { "en": "I hummed at an easy speaking volume.", "tr": "Rahat konuşma seviyesinde mırıldandım." },
     { "en": "My lips touched softly, without pressing.", "tr": "Dudaklarım bastırmadan hafifçe birleşti." },
-    { "en": "My hum sounded as steady as the reference.", "tr": "Mırıldanmam referans kadar kararlı geldi." },
+    { "en": "My hum stayed steady from start to end.", "tr": "Mırıldanmam baştan sona kararlı kaldı." },
     { "en": "I sang without straining.", "tr": "Zorlamadan söyledim." }
   ],
   "commonErrors": [

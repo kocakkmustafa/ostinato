@@ -24,7 +24,7 @@
     },
     {
       "en": "If opening a vowel adds effort, stop, rest and try again later with shorter vowels. If the effort keeps growing, stop for today.",
-      "tr": "Bir ünlüyü açmak efor ekliyorsa dur, dinlen ve daha sonra daha kısa ünlülerle yeniden dene. Çaba artmayı sürdürürse bugünlük dur."
+      "tr": "Bir ünlüyü açmak daha çok çaba istiyorsa dur, dinlen ve daha sonra daha kısa ünlülerle yeniden dene. Çaba artmayı sürdürürse bugünlük dur."
     }
   ],
   "referenceAudio": {
@@ -44,8 +44,8 @@
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "In each round, the pitch stays steady across all five vowels: a spread (IQR) of 40 cents or less.",
-        "tr": "Her turda perde beş ünlü boyunca sabit kalır: yayılım (IQR) 40 cent ya da altı."
+        "en": "In each round, the pitch line stays flat across all five vowels. You judge it by eye; the app does not measure it.",
+        "tr": "Her turda perde çizgisi beş ünlü boyunca düz kalır. Buna gözünle sen karar verirsin; uygulama onu ölçmez."
       }
     }
   },
@@ -62,8 +62,8 @@
       "tr": "Ünlüleri çeneyi aşağı itmeden ve gürleşmeden açtım."
     },
     {
-      "en": "My vowels matched the reference in colour.",
-      "tr": "Ünlülerim renk olarak referansla aynıydı."
+      "en": "Each vowel sounded clear and different from the others.",
+      "tr": "Her ünlü net ve ötekilerden farklı duyuldu."
     },
     { "en": "I sang without straining.", "tr": "Zorlamadan söyledim." }
   ],
