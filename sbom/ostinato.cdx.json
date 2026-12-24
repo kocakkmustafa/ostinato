@@ -1,7 +1,7 @@
 {
  "bomFormat": "CycloneDX",
  "specVersion": "1.6",
- "serialNumber": "urn:uuid:07a78825-85fc-5897-9c5c-5ede8566635c",
+ "serialNumber": "urn:uuid:7d3fb077-76c4-5cc9-b873-9577700bb77a",
  "version": 1,
  "metadata": {
   "component": {
@@ -20,7 +20,7 @@
   "properties": [
    {
     "name": "ostinato:input-sha256:pubspec.lock",
-    "value": "5adc44300f219f3e948cf47d8c475f753db7f1cc545120227582a5f18c033844"
+    "value": "665341480da705d571946866794194be5043dd3a7f0cd4526e38170187785439"
    },
    {
     "name": "ostinato:input-sha256:ios/Podfile.lock",
@@ -1822,10 +1822,10 @@
   },
   {
    "type": "library",
-   "bom-ref": "pkg:pub/in_app_purchase@3.3.1",
+   "bom-ref": "pkg:pub/in_app_purchase@3.3.2",
    "name": "in_app_purchase",
-   "version": "3.3.1",
-   "purl": "pkg:pub/in_app_purchase@3.3.1",
+   "version": "3.3.2",
+   "purl": "pkg:pub/in_app_purchase@3.3.2",
    "scope": "required",
    "properties": [
     {
@@ -1844,7 +1844,7 @@
    "hashes": [
     {
      "alg": "SHA-256",
-     "content": "d8317ec2ed6fe33199957d67ee67e08a4fd4871ef93b91d7611d8ee560892afc"
+     "content": "532151f6cea6a2606f433bf29ef310a6d243a04aae8f8f9becd88edfd56fc225"
     }
    ],
    "licenses": [
@@ -1857,10 +1857,10 @@
   },
   {
    "type": "library",
-   "bom-ref": "pkg:pub/in_app_purchase_android@0.5.3",
+   "bom-ref": "pkg:pub/in_app_purchase_android@0.5.5",
    "name": "in_app_purchase_android",
-   "version": "0.5.3",
-   "purl": "pkg:pub/in_app_purchase_android@0.5.3",
+   "version": "0.5.5",
+   "purl": "pkg:pub/in_app_purchase_android@0.5.5",
    "scope": "required",
    "properties": [
     {
@@ -1879,7 +1879,7 @@
    "hashes": [
     {
      "alg": "SHA-256",
-     "content": "f7327b5fd70d8dc1b419fb4cd5c17520175c4059441afd985e8a9c3fa2cefed9"
+     "content": "b76ab601573f8a848e72d015496257235066ba3479bef6300482239f417e0d72"
     }
    ],
    "licenses": [
@@ -8086,11 +8086,11 @@
   },
   {
    "type": "library",
-   "bom-ref": "pkg:maven/com.android.billingclient/billing@8.0.0",
+   "bom-ref": "pkg:maven/com.android.billingclient/billing@9.1.0",
    "name": "billing",
    "group": "com.android.billingclient",
-   "version": "8.0.0",
-   "purl": "pkg:maven/com.android.billingclient/billing@8.0.0",
+   "version": "9.1.0",
+   "purl": "pkg:maven/com.android.billingclient/billing@9.1.0",
    "scope": "required",
    "properties": [
     {

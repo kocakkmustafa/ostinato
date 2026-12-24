@@ -197,8 +197,8 @@ kendi yazarlarının lisansıyla dağıtılır. Bu dosya hukuki görüş değild
 - hooks 2.2.0 (pub)
 - http 1.7.0 (pub)
 - http_parser 4.1.2 (pub)
-- in_app_purchase 3.3.1 (pub)
-- in_app_purchase_android 0.5.3 (pub)
+- in_app_purchase 3.3.2 (pub)
+- in_app_purchase_android 0.5.5 (pub)
 - in_app_purchase_platform_interface 1.4.1 (pub)
 - in_app_purchase_storekit 0.0.1 (cocoapods)
 - in_app_purchase_storekit 0.4.13 (pub)
@@ -277,7 +277,7 @@ kendi yazarlarının lisansıyla dağıtılır. Bu dosya hukuki görüş değild
 
 ## LicenseRef-Android-SDK-License
 
-- com.android.billingclient:billing 8.0.0 (maven)
+- com.android.billingclient:billing 9.1.0 (maven)
 - com.google.android.gms:play-services-base 18.5.0 (maven)
 - com.google.android.gms:play-services-basement 18.9.0 (maven)
 - com.google.android.gms:play-services-location 19.0.0 (maven)
