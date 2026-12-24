@@ -62,6 +62,10 @@ class _Answer implements ServerAdapter {
   final MotionAccountClient _account;
   EntitlementStatus? status;
 
+  /// The server answered, but the session was renewed under both questions, so
+  /// the answer was not taken: it may have recorded the purchase.
+  bool lost = false;
+
   @override
   Future<EntitlementStatus?> verify(StorePurchaseEvidence evidence) async =>
       status = await _ask(evidence).timeout(_limit);
@@ -76,15 +80,18 @@ class _Answer implements ServerAdapter {
     final userId = _account.currentUser?.id;
     final session = _account.supabase.auth.currentSession;
     bool renewed() =>
-        again &&
         userId != null &&
         _account.currentUser?.id == userId &&
         !identical(_account.supabase.auth.currentSession, session);
     try {
       final answer = await _server.verify(evidence);
       if (answer != null || !renewed()) return answer;
+      if (!again) {
+        lost = true;
+        return null;
+      }
     } on FunctionException {
-      if (!renewed()) rethrow;
+      if (!again || !renewed()) rethrow;
     }
     return _ask(evidence, again: false);
   }
@@ -636,8 +643,9 @@ class MembershipPurchaseHub {
       if (answer.status?.state == PurchaseState.entitled) {
         _pendingFor.remove(owner);
       }
-    } else if (userId != null) {
-      // No usable answer, yet the server may have recorded the purchase.
+    } else if (answer.lost) {
+      // The server may have recorded the purchase. An answer that verified
+      // nothing changes nothing (OST-083).
       account.invalidateMembershipCache();
     }
     // No right on this phone although the server gave its last word: over, or

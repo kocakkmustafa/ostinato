@@ -28,6 +28,9 @@ class _Account extends FakeAccount {
 
 typedef _Reply = ({int status, Map<String, Object?> body});
 
+/// A request of the test itself, see `settled`.
+const _marker = 'test-marker';
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   late SupabaseClient client;
@@ -50,6 +53,14 @@ void main() {
       'public-test-key',
       authOptions: const AuthClientOptions(autoRefreshToken: false),
       httpClient: MockClient((request) async {
+        if (request.url.path.endsWith(_marker)) {
+          return http.Response(
+            '{}',
+            200,
+            headers: {'content-type': 'application/json'},
+            request: request,
+          );
+        }
         tokens.add(
           request.headers.entries
               .firstWhere((e) => e.key.toLowerCase() == 'authorization')
@@ -86,9 +97,21 @@ void main() {
     await store.controller.close();
   });
 
+  /// Every body is written and read in the client's second isolate, one after
+  /// the other. Turns of this event queue do not wait for it on a slow machine;
+  /// an own request that stands behind the others there does. Twice, because an
+  /// answer can start the next question.
+  Future<void> settled() async {
+    for (var i = 0; i < 2; i++) {
+      await pumpEventQueue();
+      await client.functions.invoke(_marker, body: const {});
+    }
+    await pumpEventQueue();
+  }
+
   Future<void> deliver(StorePurchaseUpdate update) async {
     store.controller.add(update);
-    await pumpEventQueue();
+    await settled();
   }
 
   _Reply right(String user) => (
@@ -106,7 +129,7 @@ void main() {
 
   Future<void> reply(int index, _Reply reply) async {
     replies[index].complete(reply);
-    await pumpEventQueue();
+    await settled();
   }
 
   Future<void> signIn(String user, [int turn = 1]) =>
@@ -122,7 +145,7 @@ void main() {
     for (final waiting in replies.skip(1)) {
       waiting.complete(refused);
     }
-    await pumpEventQueue();
+    await settled();
     expect(tokens, ['$alice 1']);
     expect(store.completed, isEmpty);
     expect(seen, isEmpty, reason: 'nothing of it is said to the next person');
@@ -132,7 +155,7 @@ void main() {
     await signIn(alice, 2);
     expect(hub.hasUnsettled, isTrue);
     final sending = hub.sendKept();
-    await pumpEventQueue();
+    await settled();
     expect(tokens.last, '$alice 2');
     await reply(replies.length - 1, right(alice));
     await sending;
@@ -146,13 +169,13 @@ void main() {
     await deliver(event(StorePurchaseKind.purchased, handle: 'local-2'));
     // Not awaited: the logout request waits for a reply too.
     final signOut = client.auth.signOut(scope: SignOutScope.local);
-    await pumpEventQueue();
+    await settled();
     await reply(0, right(alice));
     for (final waiting in replies.skip(1)) {
       if (!waiting.isCompleted) waiting.complete(refused);
     }
     await signOut;
-    await pumpEventQueue();
+    await settled();
     expect(store.completed, isEmpty);
     await signIn(alice, 2);
     expect(hub.hasUnsettled, isTrue);
@@ -209,7 +232,7 @@ void main() {
     expect(opened, 0);
     expect(account.dropped, greaterThan(0));
     final sending = hub.sendKept();
-    await pumpEventQueue();
+    await settled();
     await reply(2, right(alice));
     await sending;
     expect(store.completed, ['local-1']);
