@@ -134,7 +134,7 @@ void main() {
       () {
         final reads = RegExp(
           r'\bstaff\b|bottom number|[Kk]eep reading the page'
-          r'|score and fingering on screen',
+          r'|melody on screen is an Ostinato edition',
         );
         expect([
           for (final id in catalog.orderedIds)
