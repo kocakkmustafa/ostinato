@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart' show BoxParentData, RenderShiftedBox;
 
+import 'large_text.dart';
 import 'ostinato_theme.dart';
 import 'ostinato_tokens.dart';
 import '../app_theme.dart';
@@ -41,7 +42,10 @@ class GlassCard extends StatelessWidget {
     return ClipRRect(
       borderRadius: radius,
       child: Container(
-        padding: padding,
+        padding: switch (padding) {
+          final EdgeInsets room => textRoom(context, room),
+          final room => room,
+        },
         decoration: BoxDecoration(
           borderRadius: radius,
           gradient: LinearGradient(
@@ -387,13 +391,18 @@ class GlassIconButton extends StatelessWidget {
                     ),
                   ),
                   child: Center(
-                    child: Text(
-                      icon,
-                      style: hankenText(
-                        size: OstinatoType.leadPlus,
-                        color: onTap == null
-                            ? OstinatoPalette.of(context).disabledForeground
-                            : OstinatoPalette.of(context).inkSoft,
+                    // O2-080: the sign grows with the text as far as its box
+                    // allows; a taller line was clipped and hid the arrow.
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text(
+                        icon,
+                        style: hankenText(
+                          size: OstinatoType.leadPlus,
+                          color: onTap == null
+                              ? OstinatoPalette.of(context).disabledForeground
+                              : OstinatoPalette.of(context).inkSoft,
+                        ),
                       ),
                     ),
                   ),

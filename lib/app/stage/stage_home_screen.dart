@@ -15,6 +15,7 @@ import '../course_access.dart';
 import '../design/app_scope.dart' show ContentRepositoryScope;
 import '../design/busy.dart';
 import '../design/glass_layer.dart';
+import '../design/large_text.dart';
 import '../design/ostinato_theme.dart';
 import '../design/ostinato_tokens.dart';
 import '../design/widgets.dart' show FocusRing;
@@ -2050,8 +2051,13 @@ class _StageHomeScreenState extends State<StageHomeScreen>
                 key: _shelfKey,
                 // OST-UX-05h1: short screens (<=700): shelf 17% (10% with the
                 // mic band) so the safety line and Play stay whole;
-                // taller screens are unchanged.
-                maxContentHeight: height <= 700
+                // taller screens are unchanged. With large text the page
+                // itself scrolls and the exercise keeps its share, so the
+                // shelf is as high as its rows: in a window of its own, lower
+                // than one row, no control was ever seen whole (O2-080).
+                maxContentHeight: stageLargeText(context)
+                    ? null
+                    : height <= 700
                     ? height * (_micOff ? 0.1 : 0.17)
                     : height * (_micOff ? 0.2 : 0.34),
                 open: _shelfOpen,
@@ -2150,9 +2156,10 @@ class _StageHomeScreenState extends State<StageHomeScreen>
   /// one row, the first button takes its own row, and then each: no word is
   /// broken (O2-072).
   Widget _handles(BuildContext context) {
-    const room = EdgeInsets.symmetric(
+    final room = EdgeInsets.symmetric(
       horizontal: OstinatoSpace.sm,
-      vertical: OstinatoSpace.xs,
+      // Two lines of huge text stay inside the round ends.
+      vertical: hugeText(context) ? OstinatoSpace.sm : OstinatoSpace.xs,
     );
     final style = hankenText(size: OstinatoType.body, weight: FontWeight.w500);
     Widget handle(String key, UiCopy label, StageHandle h) => ConstrainedBox(

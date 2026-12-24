@@ -12,6 +12,7 @@ import '../../camera_pose_source.dart';
 import '../../camera_session.dart';
 import '../../design/ostinato_theme.dart';
 import '../../design/ostinato_tokens.dart';
+import '../../design/text_row.dart';
 import '../../design/widgets.dart';
 import '../../tuner/tuner_copy.dart';
 import '../../ui_copy.dart';
@@ -242,7 +243,7 @@ class _CameraHoldScreenState extends State<CameraHoldScreen>
               OstinatoSpace.xxlMinus,
             ),
             children: [
-              Row(
+              TextRow(
                 children: [
                   GlassIconButton(
                     icon: '‹',

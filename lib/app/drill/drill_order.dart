@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 
 import '../app_theme.dart';
+import '../design/large_text.dart';
 import '../design/ostinato_theme.dart';
 import '../design/ostinato_tokens.dart';
+import '../design/text_row.dart';
 import '../ui_copy.dart';
 import 'drill_copy.dart';
 
@@ -51,7 +53,10 @@ class _OrderInputState extends State<OrderInput> {
               key: Key('drill-step-$i'),
               style: OutlinedButton.styleFrom(
                 alignment: AlignmentDirectional.centerStart,
-                padding: const EdgeInsets.all(OstinatoSpace.mdPlus),
+                padding: textRoom(
+                  context,
+                  const EdgeInsets.all(OstinatoSpace.mdPlus),
+                ),
                 side: _entered.contains(step)
                     ? BorderSide(
                         color: palette.primary,
@@ -112,7 +117,7 @@ class OrderedStep extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final style = hankenText(size: OstinatoType.bodyPlus, height: 1.35);
-    return Row(
+    return TextRow(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         if (number case final n?) ...[

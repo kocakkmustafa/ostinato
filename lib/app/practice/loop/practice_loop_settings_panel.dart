@@ -3,6 +3,7 @@ import '../../app_locale.dart';
 import '../../bidi_notation.dart';
 import '../../design/ostinato_theme.dart';
 import '../../design/ostinato_tokens.dart';
+import '../../design/text_row.dart';
 import '../../design/widgets.dart';
 import '../../stage/stage_copy.dart';
 import '../../ui_copy.dart';
@@ -93,7 +94,8 @@ class PracticeSettingsPanel extends StatelessWidget {
               ],
             ),
             if (ladder.available)
-              SwitchListTile(
+              textSwitchTile(
+                context,
                 key: const Key('practice-tempo-ladder'),
                 contentPadding: EdgeInsets.zero,
                 dense: true,
@@ -119,7 +121,8 @@ class PracticeSettingsPanel extends StatelessWidget {
                 onChanged: onLadderEnabled,
               ),
           ],
-          SwitchListTile(
+          textSwitchTile(
+            context,
             key: const Key('practice-wait-mode'),
             contentPadding: EdgeInsets.zero,
             dense: true,
@@ -136,7 +139,8 @@ class PracticeSettingsPanel extends StatelessWidget {
             onChanged: freeTempo ? null : (v) => c.waitMode = v,
           ),
           if (!freeTempo)
-            SwitchListTile(
+            textSwitchTile(
+              context,
               key: const Key('practice-metronome-sound'),
               contentPadding: EdgeInsets.zero,
               dense: true,
@@ -164,7 +168,8 @@ class PracticeSettingsPanel extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        SwitchListTile(
+        textSwitchTile(
+          context,
           key: const Key('practice-loop'),
           contentPadding: EdgeInsets.zero,
           dense: true,

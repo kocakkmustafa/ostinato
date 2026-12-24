@@ -565,6 +565,7 @@ class _PracticeLoopScreenState extends State<PracticeLoopScreen>
                 rhythm: _criteria.rhythm,
                 listeningOff: widget.listeningOff,
               ),
+              StageSafetyLine.atEnd(c: _c),
               if (!widget.stageMode) ...[
                 const SizedBox(height: OstinatoSpace.md),
                 _primary(),

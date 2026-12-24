@@ -60,6 +60,7 @@ import 'package:ostinato/app/voice/voice_task_screen.dart';
 
 import 'support/fake_midi_bluetooth.dart';
 import 'support/localized_widget_ready.dart';
+import 'support/largest_text.dart';
 import 'support/overflow_rig.dart';
 import 'support/piano_rig.dart';
 import 'support/voice_screen_rig.dart';
@@ -207,8 +208,8 @@ void main() {
 
   for (final s in screens.entries) {
     for (final lang in overflowLanguages) {
-      for (final scale in overflowScales) {
-        final id = '${s.key} [$lang]/${scale}x';
+      for (final (scale, width) in overflowCases) {
+        final id = '${s.key} [$lang]/${scale}x$width';
         testWidgets('$id${_findings.containsKey(id) ? ' [BULGU]' : ''}', (
           t,
         ) async {
@@ -221,6 +222,7 @@ void main() {
             cue: ctx.cue,
             language: lang,
             scale: scale,
+            width: width,
           );
           if (stage) {
             await settleStageRoot(t);
@@ -247,8 +249,9 @@ void main() {
           }
           // Canlı ekranın sahte kaynağı zamanlayıcı bırakmasın.
           if (s.key == 'canli') await t.pump(const Duration(milliseconds: 100));
+          final clipped = clippedParagraphs(t)
+            ..addAll(await faultsToTheEnd(t));
           final error = t.takeException();
-          final clipped = clippedParagraphs(t);
           if (s.key == 'canli') await t.pumpWidget(const SizedBox());
           if (stage) await dropStage(t);
           expect(error, isNull, reason: '$id: taşma/istisna: $error');
@@ -262,7 +265,7 @@ void main() {
   // while ostinatoCrashReportSenderConfigured is false, so the card is drawn
   // here itself, in both states, at every matrix scale and language.
   for (final lang in overflowLanguages) {
-    for (final scale in overflowScales) {
+    for (final (scale, width) in overflowCases) {
       // O2-131: the usage events are the same card with longer texts.
       for (final (on, usage) in [
         (false, false),
@@ -270,7 +273,7 @@ void main() {
         (false, true),
       ]) {
         final id =
-            '${usage ? 'usage-events' : 'crash-report'}-card [$lang]/${scale}x/'
+            '${usage ? 'usage-events' : 'crash-report'}-card [$lang]/${scale}x$width/'
             '${on ? 'on' : 'off'}';
         testWidgets(id, (t) async {
           final choice = _CardChoice(on);
@@ -297,6 +300,7 @@ void main() {
             cue: ctx.cue,
             language: lang,
             scale: scale,
+            width: width,
           );
           await t.pumpAndSettle();
           final sw = find.byType(Switch);
@@ -324,9 +328,9 @@ void main() {
   // is off, so it is drawn here with one keyboard: every Bluetooth answer, and
   // the measurement while it runs and without a microphone.
   for (final lang in overflowLanguages) {
-    for (final scale in overflowScales) {
+    for (final (scale, width) in overflowCases) {
       for (final access in MidiBluetoothAccess.values) {
-        final id = 'midi-keyboard [$lang]/${scale}x/${access.name}';
+        final id = 'midi-keyboard [$lang]/${scale}x$width/${access.name}';
         testWidgets(id, (t) async {
           final rig = MidiScreenRig()
             ..bluetooth!.access = access
@@ -338,6 +342,7 @@ void main() {
             cue: ctx.cue,
             language: lang,
             scale: scale,
+            width: width,
           );
           expect(find.byType(MidiKeyboardScreen), findsOneWidget);
           rig.port.appear('a');
@@ -364,7 +369,7 @@ void main() {
         });
       }
       for (final microphone in [true, false]) {
-        final id = 'midi-keyboard [$lang]/${scale}x/measure $microphone';
+        final id = 'midi-keyboard [$lang]/${scale}x$width/measure $microphone';
         testWidgets(id, (t) async {
           MicPermissionGate.knownGranted = true;
           addTearDown(MicPermissionGate.resetForTest);
@@ -377,6 +382,7 @@ void main() {
             cue: ctx.cue,
             language: lang,
             scale: scale,
+            width: width,
           );
           expect(find.byType(MidiKeyboardScreen), findsOneWidget);
           rig.port.appear('a');
@@ -410,7 +416,7 @@ void main() {
   // choice of the input, a run, its result and a lost keyboard, to the end of
   // the page.
   for (final lang in overflowLanguages) {
-    for (final scale in overflowScales) {
+    for (final (scale, width) in overflowCases) {
       for (final (state, inTest) in const [
         ('choice', false),
         ('run', false),
@@ -423,7 +429,7 @@ void main() {
         ('sheet', false),
       ]) {
         final id =
-            'piano-line [$lang]/${scale}x/$state${inTest ? '-test' : ''}';
+            'piano-line [$lang]/${scale}x$width/$state${inTest ? '-test' : ''}';
         testWidgets(id, (t) async {
           final first = pianoLesson('pno-s1-test');
           final made = state == 'sheet' ? pianoSheet(1) : null;
@@ -458,6 +464,7 @@ void main() {
             cue: ctx.cue,
             language: lang,
             scale: scale,
+            width: width,
           );
           if (state != 'choice' && state != 'sheet') {
             rig.phone.port.plug();
@@ -532,8 +539,8 @@ void main() {
   // O2-089: the sync card with everything it can say at once, and the longest
   // question it asks before a deletion.
   for (final lang in overflowLanguages) {
-    for (final scale in overflowScales) {
-      final id = 'progress-sync-card [$lang]/${scale}x';
+    for (final (scale, width) in overflowCases) {
+      final id = 'progress-sync-card [$lang]/${scale}x$width';
       testWidgets(id, (t) async {
         final sync = ShownProgressSync(fullProgressSyncStatus);
         await pumpOverflowScreen(
@@ -550,6 +557,7 @@ void main() {
           cue: ctx.cue,
           language: lang,
           scale: scale,
+          width: width,
         );
         await t.pumpAndSettle();
         expect(clippedParagraphs(t), isEmpty, reason: id);
@@ -576,7 +584,7 @@ void main() {
         expect(clippedParagraphs(t), isEmpty, reason: id);
       });
 
-      final resetId = 'progress-reset-dialog [$lang]/${scale}x';
+      final resetId = 'progress-reset-dialog [$lang]/${scale}x$width';
       testWidgets(resetId, (t) async {
         final userId = ValueNotifier<String?>('a');
         addTearDown(userId.dispose);
@@ -600,6 +608,7 @@ void main() {
           cue: ctx.cue,
           language: lang,
           scale: scale,
+          width: width,
         );
         await t.pumpAndSettle();
         await t.tap(find.byKey(const Key('settings-progress-reset')));
@@ -625,8 +634,8 @@ void main() {
   // O2-087: the progress copy card with its longest message on screen
   // (copy failed + a newer app's file + damaged course file and test parts).
   for (final lang in overflowLanguages) {
-    for (final scale in overflowScales) {
-      final id = 'progress-export-card [$lang]/${scale}x';
+    for (final (scale, width) in overflowCases) {
+      final id = 'progress-export-card [$lang]/${scale}x$width';
       testWidgets(id, (t) async {
         final dir = Directory.systemTemp.createTempSync('o2087a');
         addTearDown(() => dir.deleteSync(recursive: true));
@@ -654,6 +663,7 @@ void main() {
           cue: ctx.cue,
           language: lang,
           scale: scale,
+          width: width,
         );
         final button = find.byKey(const Key('settings-progress-copy'));
         await t.ensureVisible(button);
@@ -677,8 +687,8 @@ void main() {
   // O2-060: the question at a sign-out, the refusal of a password change and
   // the receipt with every line it can have. Each answer can be reached.
   for (final lang in overflowLanguages) {
-    for (final scale in overflowScales) {
-      final id = 'account-removal [$lang]/${scale}x';
+    for (final (scale, width) in overflowCases) {
+      final id = 'account-removal [$lang]/${scale}x$width';
       testWidgets(id, (t) async {
         final receipts = RemovalReceipts();
         addTearDown(receipts.dispose);
@@ -698,6 +708,7 @@ void main() {
           cue: ctx.cue,
           language: lang,
           scale: scale,
+          width: width,
         );
         Future<void> tap(String key) async {
           await t.pumpAndSettle();

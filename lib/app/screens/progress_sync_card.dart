@@ -3,8 +3,10 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 
 import '../app_theme.dart';
+import '../design/large_text.dart';
 import '../design/ostinato_theme.dart';
 import '../design/ostinato_tokens.dart';
+import '../design/text_row.dart';
 import '../sync/progress_sync.dart';
 import '../sync/progress_sync_copy.dart';
 import '../ui_copy.dart';
@@ -146,7 +148,7 @@ class _ProgressSyncCardState extends State<ProgressSyncCard> {
     return Container(
       key: const Key('settings-progress-sync'),
       width: double.infinity,
-      padding: const EdgeInsets.all(OstinatoSpace.lgPlus),
+      padding: textRoom(context, const EdgeInsets.all(OstinatoSpace.lgPlus)),
       decoration: BoxDecoration(
         color: palette.controlSurface,
         borderRadius: BorderRadius.circular(OstinatoRadius.xlMinus),
@@ -156,7 +158,7 @@ class _ProgressSyncCardState extends State<ProgressSyncCard> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           MergeSemantics(
-            child: Row(
+            child: TextRow(
               children: [
                 Expanded(
                   child: kicker(uiText(context, ProgressSyncCopy.title)),

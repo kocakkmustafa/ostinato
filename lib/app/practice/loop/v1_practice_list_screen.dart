@@ -13,8 +13,10 @@ import '../../course/ear_weak_points_copy.dart';
 import '../../course/ear_weak_points_store.dart';
 import '../../course/rust_ear_review_scheduler.dart';
 import '../../course_access.dart';
+import '../../design/large_text.dart';
 import '../../design/ostinato_theme.dart';
 import '../../design/ostinato_tokens.dart';
+import '../../design/text_row.dart';
 import '../../design/widgets.dart';
 import '../../ostinato_release_policy.dart';
 import '../../screens/settings_copy.dart';
@@ -563,7 +565,7 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
                     OstinatoSpace.xl,
                   ),
                   children: [
-                    Row(
+                    TextRow(
                       children: [
                         GlassIconButton(
                           icon: '‹',
@@ -709,7 +711,7 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
         OstinatoSpace.xs,
         OstinatoSpace.sm,
       ),
-      child: Row(
+      child: TextRow(
         children: [
           Expanded(
             child: Text(
@@ -727,7 +729,9 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
           // Two short lines: beside the title there is no room for one.
           Flexible(
             child: Column(
-              crossAxisAlignment: CrossAxisAlignment.end,
+              crossAxisAlignment: hugeText(context)
+                  ? CrossAxisAlignment.start
+                  : CrossAxisAlignment.end,
               children: [
                 Text(
                   uiText(
@@ -981,7 +985,8 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
     final previewPaid = !open && paid;
     return FocusRing(
       borderRadius: _tileRadius,
-      child: ListTile(
+      child: textTile(
+        context,
         key: Key('v1-practice-${lesson.id}'),
         enabled: open || previewPaid,
         leading: Icon(switch (status) {
@@ -1026,6 +1031,7 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
         // The suggested next lesson ("Start next lesson" rule); the others in
         // an open module stay tappable. A paid lesson also carries its
         // membership mark.
+        wordsAtEnd: true,
         trailing: switch ((isNext, paid)) {
           (true, true) => Column(
             mainAxisSize: MainAxisSize.min,
@@ -1156,7 +1162,8 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
         padding: EdgeInsets.zero,
         child: FocusRing(
           borderRadius: _tileRadius,
-          child: ListTile(
+          child: textTile(
+            context,
             key: const Key('v1-practice-setup'),
             leading: const Icon(Icons.tune),
             title: Text(localized(context, 'Setup', 'Kurulum')),
@@ -1231,7 +1238,8 @@ class _UnitTileState extends State<_UnitTile> {
             onTapHint: _open
                 ? loc.expandedIconTapHint
                 : loc.collapsedIconTapHint,
-            child: ListTile(
+            child: textTile(
+              context,
               textColor: accent,
               iconColor: accent,
               leading: widget.leading,

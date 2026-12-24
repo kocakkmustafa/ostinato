@@ -4,8 +4,10 @@ import '../app_locale.dart';
 import '../app_theme.dart';
 import '../catalog_copy_tr.dart';
 
+import '../design/large_text.dart';
 import '../design/ostinato_theme.dart';
 import '../design/ostinato_tokens.dart';
+import '../design/text_row.dart';
 import '../design/widgets.dart';
 import '../practice/camera/camera_lesson_copy.dart';
 import '../session_store.dart';
@@ -159,7 +161,7 @@ class ReviewScreenRoute extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
-              Row(
+              TextRow(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: <Widget>[
                   GlassIconButton(
@@ -172,7 +174,8 @@ class ReviewScreenRoute extends StatelessWidget {
                   Flexible(
                     child: kicker(localized(context, 'Summary', 'ÖZET')),
                   ),
-                  const SizedBox(width: OstinatoSize.touch),
+                  if (!hugeText(context))
+                    const SizedBox(width: OstinatoSize.touch),
                 ],
               ),
               const SizedBox(height: OstinatoSpace.lgPlus),
@@ -198,7 +201,10 @@ class ReviewScreenRoute extends StatelessWidget {
               ),
               const SizedBox(height: OstinatoSpace.lgPlus),
               Container(
-                padding: const EdgeInsets.all(OstinatoSpace.xlMinus),
+                padding: textRoom(
+                  context,
+                  const EdgeInsets.all(OstinatoSpace.xlMinus),
+                ),
                 decoration: BoxDecoration(
                   gradient: hue.gradient,
                   borderRadius: BorderRadius.circular(OstinatoRadius.xl),
@@ -286,8 +292,9 @@ class ReviewScreenRoute extends StatelessWidget {
                               child: ExcludeSemantics(
                                 child: Container(
                                   width: double.infinity,
-                                  padding: const EdgeInsets.all(
-                                    OstinatoSpace.lg,
+                                  padding: textRoom(
+                                    context,
+                                    const EdgeInsets.all(OstinatoSpace.lg),
                                   ),
                                   decoration: BoxDecoration(
                                     color: p.controlSurface,
@@ -316,7 +323,10 @@ class ReviewScreenRoute extends StatelessWidget {
                           children: <Widget>[
                             const SizedBox(height: OstinatoSpace.lg),
                             Container(
-                              padding: const EdgeInsets.all(OstinatoSpace.lg),
+                              padding: textRoom(
+                                context,
+                                const EdgeInsets.all(OstinatoSpace.lg),
+                              ),
                               decoration: BoxDecoration(
                                 color: p.controlSurface,
                                 borderRadius: BorderRadius.circular(
@@ -429,7 +439,10 @@ class ReviewScreenRoute extends StatelessWidget {
               ),
               const SizedBox(height: OstinatoSpace.lg),
               Container(
-                padding: const EdgeInsets.all(OstinatoSpace.lgPlus),
+                padding: textRoom(
+                  context,
+                  const EdgeInsets.all(OstinatoSpace.lgPlus),
+                ),
                 decoration: BoxDecoration(
                   color: p.controlSurface,
                   borderRadius: BorderRadius.circular(OstinatoRadius.xlMinus),

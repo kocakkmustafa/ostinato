@@ -4,6 +4,7 @@ import 'package:motion_entitlements/motion_entitlements.dart'
     show motionAlpha2Country, motionStorefrontCountry;
 
 import '../design/busy.dart';
+import '../design/large_text.dart';
 import '../design/ostinato_tokens.dart';
 import '../sensitive_screen/sensitive_screen_guard.dart';
 import '../ui_copy.dart';
@@ -118,6 +119,37 @@ class _ParentalConsentPageState extends State<ParentalConsentPage> {
     if (ok && mounted) Navigator.of(context).maybePop();
   }
 
+  /// A field with its name. A name in the field's edge has one line and is cut
+  /// there; with large text it stands above the field (O2-080).
+  List<Widget> _named(
+    String label,
+    Widget Function(InputDecoration decoration) field,
+  ) => largeText(context)
+      ? [
+          const SizedBox(height: OstinatoSpace.md),
+          ExcludeSemantics(child: Text(label)),
+          Semantics(label: label, child: field(const InputDecoration())),
+        ]
+      : [field(InputDecoration(labelText: label))];
+
+  /// A number to choose.
+  List<Widget> _choice({
+    required String label,
+    required int? value,
+    required Iterable<int> values,
+    required ValueChanged<int?> onChanged,
+  }) => _named(
+    label,
+    (decoration) => DropdownButtonFormField<int>(
+      initialValue: value,
+      decoration: decoration,
+      items: [
+        for (final v in values) DropdownMenuItem(value: v, child: Text('$v')),
+      ],
+      onChanged: onChanged,
+    ),
+  );
+
   @override
   Widget build(BuildContext context) {
     final core = MotionAccountLocalizations.of(context);
@@ -182,40 +214,34 @@ class _ParentalConsentPageState extends State<ParentalConsentPage> {
       if (phase == ConsentPhase.approved) ...[
         Text(uiText(context, ParentalConsentCopy.approved)),
         const SizedBox(height: OstinatoSpace.md),
-        TextField(
-          controller: _email,
-          keyboardType: TextInputType.emailAddress,
-          autofillHints: const [AutofillHints.email],
-          decoration: InputDecoration(labelText: t(MotionAccountString.email)),
-        ),
-        TextField(
-          controller: _password,
-          obscureText: true,
-          autofillHints: const [AutofillHints.newPassword],
-          decoration: InputDecoration(
-            labelText: t(MotionAccountString.password),
+        ..._named(
+          t(MotionAccountString.email),
+          (decoration) => TextField(
+            controller: _email,
+            keyboardType: TextInputType.emailAddress,
+            autofillHints: const [AutofillHints.email],
+            decoration: decoration,
           ),
         ),
-        DropdownButtonFormField<int>(
-          initialValue: _month,
-          decoration: InputDecoration(
-            labelText: t(MotionAccountString.birthMonth),
+        ..._named(
+          t(MotionAccountString.password),
+          (decoration) => TextField(
+            controller: _password,
+            obscureText: true,
+            autofillHints: const [AutofillHints.newPassword],
+            decoration: decoration,
           ),
-          items: [
-            for (var m = 1; m <= 12; m++)
-              DropdownMenuItem(value: m, child: Text('$m')),
-          ],
+        ),
+        ..._choice(
+          label: t(MotionAccountString.birthMonth),
+          value: _month,
+          values: [for (var m = 1; m <= 12; m++) m],
           onChanged: (v) => setState(() => _month = v),
         ),
-        DropdownButtonFormField<int>(
-          initialValue: _year,
-          decoration: InputDecoration(
-            labelText: t(MotionAccountString.birthYear),
-          ),
-          items: [
-            for (final y in parentRequestBirthYears(widget.clock()))
-              DropdownMenuItem(value: y, child: Text('$y')),
-          ],
+        ..._choice(
+          label: t(MotionAccountString.birthYear),
+          value: _year,
+          values: parentRequestBirthYears(widget.clock()),
           onChanged: (v) => setState(() => _year = v),
         ),
         if (_dateNotice case final notice?) ...[

@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import '../../app_theme.dart';
 import '../../design/ostinato_theme.dart';
 import '../../design/ostinato_tokens.dart';
+import '../../design/text_row.dart';
 import '../../ui_copy.dart';
 import 'ghost_screen.dart';
 import 'ghost_screen_copy.dart';
@@ -89,7 +90,8 @@ class _PracticeGhostPanelState extends State<PracticeGhostPanel> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          SwitchListTile(
+          textSwitchTile(
+            context,
             key: const Key('ghost-toggle'),
             contentPadding: EdgeInsets.zero,
             title: Text(

@@ -14,6 +14,7 @@ import 'package:ostinato/app/app_locale.dart';
 import 'package:ostinato/app/app_translation_catalog.dart'
     show localeForLanguageTag;
 import 'package:ostinato/app/curriculum/v1_lesson.dart';
+import 'package:ostinato/app/design/ostinato_theme.dart';
 import 'package:ostinato/app/drill/drill_copy.dart';
 import 'package:ostinato/app/drill/drill_figures.dart';
 import 'package:ostinato/app/drill/drill_generator.dart';
@@ -408,8 +409,9 @@ void main() {
       ) async {
         _view(tester, const Size(360, 640));
         for (final tag in overflowLanguages) {
-          for (final scale in overflowScales) {
-            final at = '$id [$tag]/$scale';
+          for (final (scale, width) in overflowCases) {
+            final at = '$id [$tag]/$scale/$width';
+            tester.view.physicalSize = Size(width, 640);
             await tester.pumpWidget(
               MaterialApp(
                 locale: localeForLanguageTag(tag),
@@ -419,7 +421,7 @@ void main() {
                   data: MediaQuery.of(
                     context,
                   ).copyWith(textScaler: TextScaler.linear(scale)),
-                  child: child!,
+                  child: Builder(builder: (c) => ostinatoAppBuilder(c, child)),
                 ),
                 home: DrillScreen(
                   key: ValueKey(at),
