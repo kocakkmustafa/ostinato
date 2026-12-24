@@ -274,7 +274,7 @@ standalone and requires a support library to be linked with it.  This
 support library is itself covered by the above license.''',
   ),
   ThirdPartyNotice(
-    packages: <String>['com.android.billingclient:billing 8.0.0', 'com.google.android.gms:play-services-base 18.5.0', 'com.google.android.gms:play-services-basement 18.9.0', 'com.google.android.gms:play-services-location 19.0.0', 'com.google.android.gms:play-services-places-placereport 17.0.0', 'com.google.android.gms:play-services-tasks 18.2.0', 'com.google.android.play:age-signals 0.0.4', 'com.google.android.play:core-common 2.0.4'],
+    packages: <String>['com.android.billingclient:billing 9.1.0', 'com.google.android.gms:play-services-base 18.5.0', 'com.google.android.gms:play-services-basement 18.9.0', 'com.google.android.gms:play-services-location 19.0.0', 'com.google.android.gms:play-services-places-placereport 17.0.0', 'com.google.android.gms:play-services-tasks 18.2.0', 'com.google.android.play:age-signals 0.0.4', 'com.google.android.play:core-common 2.0.4'],
     text: r'''These components are distributed under Google's own SDK terms (Android Software Development Kit License, or Google Play Core Software Development Kit Terms of Service). Google publishes those terms and distributes the binaries; this app does not modify them. Terms: https://developer.android.com/studio/terms and https://developer.android.com/guide/playcore/license''',
   ),
   ThirdPartyNotice(
