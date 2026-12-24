@@ -26,9 +26,13 @@ class OtherPracticeLayer extends StatelessWidget {
     required this.close,
     required this.openEar,
     required this.openTuner,
+    this.openRepeat,
     this.openLibrary,
     this.openGuitarCourses,
   });
+
+  /// O2-079: the bar that comes back. Null hides the row: there is none.
+  final VoidCallback? openRepeat;
 
   final StageSuggestion? suggestion;
 
@@ -90,6 +94,13 @@ class OtherPracticeLayer extends StatelessWidget {
             ),
           ],
           const SizedBox(height: OstinatoSpace.sm),
+          if (openRepeat case final open?)
+            _row(
+              'stage-repeat-entry',
+              uiText(context, NextDayRepeatCopy.title),
+              open,
+              icon: Icons.replay,
+            ),
           _row('stage-instr-guitar', uiText(context, StageCopy.guitar), close),
           if (ostinatoEarTrainingOpen)
             _row(

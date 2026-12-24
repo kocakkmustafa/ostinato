@@ -14,7 +14,7 @@ Column "where the value lives" uses only: founder's secret store, Supabase dashb
 | `MOTION_SUPABASE_PUBLISHABLE_KEY` | empty string | `lib/app/motion_account_bootstrap.dart:38-40` | Publishable (client) key for the same project. Same empty-value effect. | Supabase dashboard; how the release build receives it is not verified |
 | `OSTINATO_FAKE_MIC` | empty | `lib/app/practice/practice_audio_input.dart:13` | Simulated microphone for the simulator. Only active when `kDebugMode` is true (`:19-20`), so dead code in profile and release builds. | in the repo (public, not a secret) |
 
-Other compile-time switches are plain `const` values in `lib/app/ostinato_release_policy.dart` (for example `ostinatoParentalConsentEnabled` `:114`, `ostinatoProgressSyncAvailable` `:73`, `ostinatoCameraPracticeAvailable` `:24`). They are changed by a code change, not by configuration. The full flag list is in the policy file itself.
+Other compile-time switches are plain `const` values in `lib/app/ostinato_release_policy.dart` (for example `ostinatoParentalConsentEnabled` `:114`, `ostinatoProgressSyncAvailable` `:73`). They are changed by a code change, not by configuration. The full flag list is in the policy file itself.
 
 No `Platform.environment` read exists under `lib/` (searched 2026-12-16).
 

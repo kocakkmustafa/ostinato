@@ -189,6 +189,10 @@ final class SetupAudioController extends ChangeNotifier {
         _fail(reason);
       case AudioStopped():
         _fail('stopped');
+      case AudioCalibrating() when _task == _Task.room && isCaptureClockJump(s):
+        // The room check only reads levels. (The delay measurement looks at
+        // the clock itself, chunk by chunk.)
+        break;
       case AudioCalibrating(:final route):
         if (_anchorUs != null || phase == SetupAudioPhase.roomPlay) {
           _fail('input_changed');
@@ -277,9 +281,12 @@ final class SetupAudioController extends ChangeNotifier {
       return;
     }
     _rate = rate;
-    _recordingStartUs ??= c.tStartUs;
     _nextExpectedUs = c.tStartUs + (c.samples.length * 1e6 / rate).round();
     _recording.addAll(c.samples);
+    // Counted back from the newest buffer: Android puts the first ones right only
+    // while it goes on reading.
+    _recordingStartUs =
+        _nextExpectedUs! - (_recording.length * 1e6 / rate).round();
     levelDb = chunkLevelDb(c.samples);
     if (!_metronomeRequested) {
       _metronomeRequested = true;
@@ -420,6 +427,11 @@ final class SetupAudioController extends ChangeNotifier {
 
   /// Stops a running step (leaving the step or the wizard).
   Future<void> cancel() async {
+    if (phase == SetupAudioPhase.failed) {
+      phase = SetupAudioPhase.idle;
+      failure = null;
+      _notify();
+    }
     if (!busy) return;
     ++_epoch;
     phase = SetupAudioPhase.idle;

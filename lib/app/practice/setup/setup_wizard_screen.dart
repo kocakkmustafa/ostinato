@@ -1,10 +1,13 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:permission_handler/permission_handler.dart'
+    show openAppSettings;
 
 import '../../app_locale.dart';
 import '../../app_theme.dart';
 import '../../audio/audio_input_controller.dart';
+import '../../audio/practice_audio_root.dart';
 import '../../design/ostinato_theme.dart';
 import '../../design/ostinato_tokens.dart';
 import '../../design/widgets.dart';
@@ -12,6 +15,7 @@ import '../../tuner/tuner_check_memory.dart';
 import '../../ui_copy.dart';
 import '../../tuner/tuner_screen.dart';
 import '../../tuner/tunings.dart';
+import '../loop/hearing_hint_copy.dart';
 import '../practice_audio_input.dart';
 import 'audio_environment.dart';
 import 'latency_calibration.dart';
@@ -150,9 +154,35 @@ class _SetupWizardScreenState extends State<SetupWizardScreen> {
     }
   }
 
+  /// O2-065: how often a step was left. A measurement tapped before that and
+  /// still waiting for the permission is dropped.
+  int _left = 0;
+
+  /// The step is being left (its end is still being written): its buttons are
+  /// on the screen but start nothing any more.
+  bool _leaving = false;
+
+  void _capture(Future<void> Function(PracticeAudioCaptureAction? a) start) {
+    if (_leaving) return;
+    final left = _left;
+    unawaited(
+      startPracticeCapture(context, start, wanted: () => left == _left),
+    );
+  }
+
   Future<void> _next({required bool skipped}) async {
     final step = _step;
-    if (step == null) return;
+    if (step == null || _leaving) return;
+    ++_left;
+    _leaving = true;
+    try {
+      await _leave(step, skipped: skipped);
+    } finally {
+      _leaving = false;
+    }
+  }
+
+  Future<void> _leave(SetupStep step, {required bool skipped}) async {
     await _measure.cancel();
     // Measured steps are written by the measurement itself; a skip or a
     // finished-but-unsaved step is recorded here.
@@ -173,6 +203,7 @@ class _SetupWizardScreenState extends State<SetupWizardScreen> {
   }
 
   Future<void> _tune() async {
+    if (_leaving) return;
     final tune =
         widget.tune ??
         (BuildContext c) => openTuner(
@@ -480,15 +511,20 @@ class _SetupWizardScreenState extends State<SetupWizardScreen> {
       if (status.isNotEmpty)
         Padding(
           padding: const EdgeInsets.only(top: OstinatoSpace.sm),
-          child: Text(
-            status,
-            key: const Key('setup-room-status'),
-            style: hankenText(
-              size: OstinatoType.smallPlus,
-              weight: FontWeight.w600,
+          child: Semantics(
+            // Not while it measures: the voice would be measured too.
+            liveRegion: !m.busy,
+            child: Text(
+              status,
+              key: const Key('setup-room-status'),
+              style: hankenText(
+                size: OstinatoType.smallPlus,
+                weight: FontWeight.w600,
+              ),
             ),
           ),
         ),
+      if (m.failure == 'permission') _openSettings(context),
       if (room != null && m.roomNoisy)
         Padding(
           padding: const EdgeInsets.only(top: OstinatoSpace.xs),
@@ -510,12 +546,7 @@ class _SetupWizardScreenState extends State<SetupWizardScreen> {
           primary: localized(context, 'Measure', 'Ölç'),
           onPrimary: running
               ? null
-              : () => unawaited(
-                  startPracticeCapture(
-                    context,
-                    (action) => m.measureRoom(captureAction: action),
-                  ),
-                ),
+              : () => _capture((a) => m.measureRoom(captureAction: a)),
         )
       else
         _buttons(
@@ -523,12 +554,7 @@ class _SetupWizardScreenState extends State<SetupWizardScreen> {
           primary: localized(context, 'Continue', 'Devam'),
           onPrimary: () => _next(skipped: false),
           secondary: localized(context, 'Measure again', 'Tekrar ölç'),
-          onSecondary: () => unawaited(
-            startPracticeCapture(
-              context,
-              (action) => m.measureRoom(captureAction: action),
-            ),
-          ),
+          onSecondary: () => _capture((a) => m.measureRoom(captureAction: a)),
           canSkip: false,
         ),
     ]);
@@ -563,6 +589,20 @@ class _SetupWizardScreenState extends State<SetupWizardScreen> {
     ),
     _ => micFailureText(context, code),
   };
+
+  /// O2-065: after a refusal for good no window comes any more; this is the
+  /// way to the permission.
+  Widget _openSettings(BuildContext context) => Align(
+    alignment: AlignmentDirectional.centerStart,
+    child: FocusRing(
+      borderRadius: _pill,
+      child: TextButton(
+        key: const Key('setup-open-settings'),
+        onPressed: () => unawaited(openAppSettings()),
+        child: Text(uiText(context, HearingHintCopy.openSettings)),
+      ),
+    ),
+  );
 
   Widget _latency(BuildContext context) {
     final m = _measure;
@@ -630,27 +670,28 @@ class _SetupWizardScreenState extends State<SetupWizardScreen> {
       if (status.isNotEmpty)
         Padding(
           padding: const EdgeInsets.only(top: OstinatoSpace.sm),
-          child: Text(
-            status,
-            key: const Key('setup-latency-status'),
-            style: hankenText(
-              size: OstinatoType.smallPlus,
-              weight: FontWeight.w600,
+          child: Semantics(
+            // Not while it measures: the voice would be measured too.
+            liveRegion: !m.busy,
+            child: Text(
+              status,
+              key: const Key('setup-latency-status'),
+              style: hankenText(
+                size: OstinatoType.smallPlus,
+                weight: FontWeight.w600,
+              ),
             ),
           ),
         ),
+      if (m.failure == 'permission') _openSettings(context),
       if (measured)
         _buttons(
           context,
           primary: localized(context, 'Continue', 'Devam'),
           onPrimary: () => _next(skipped: false),
           secondary: localized(context, 'Measure again', 'Tekrar ölç'),
-          onSecondary: () => unawaited(
-            startPracticeCapture(
-              context,
-              (action) => m.calibrateLatency(captureAction: action),
-            ),
-          ),
+          onSecondary: () =>
+              _capture((a) => m.calibrateLatency(captureAction: a)),
           canSkip: false,
         )
       else
@@ -659,12 +700,7 @@ class _SetupWizardScreenState extends State<SetupWizardScreen> {
           primary: localized(context, 'Measure', 'Ölç'),
           onPrimary: running
               ? null
-              : () => unawaited(
-                  startPracticeCapture(
-                    context,
-                    (action) => m.calibrateLatency(captureAction: action),
-                  ),
-                ),
+              : () => _capture((a) => m.calibrateLatency(captureAction: a)),
         ),
     ]);
   }

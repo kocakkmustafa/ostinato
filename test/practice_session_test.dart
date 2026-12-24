@@ -77,16 +77,32 @@ final class Rig {
   late final PracticeSessionController controller;
   int localUs = 0;
 
-  Future<void> play(Float64List audioData, {int anchorUs = 1000000}) async {
+  /// Between [stallFromUs] and [stallToUs] the clock and the frames go on, but
+  /// the recorded chunks arrive only at the end of it, in one burst.
+  Future<void> play(
+    Float64List audioData, {
+    int anchorUs = 1000000,
+    int stallFromUs = 0,
+    int stallToUs = 0,
+  }) async {
+    final late = <void Function()>[];
     await controller.start();
     for (var i = 0; i * chunk < audioData.length; i++) {
       final t = i * chunk * 1000000 ~/ rate;
-      channel.pushChunk(
-        audioData.sublist(i * chunk, (i + 1) * chunk),
-        sampleRate: rate,
-        tNativeUs: t,
+      late.add(
+        () => channel.pushChunk(
+          audioData.sublist(i * chunk, (i + 1) * chunk),
+          sampleRate: rate,
+          tNativeUs: t,
+        ),
       );
       localUs = t + 100000;
+      if (t < stallFromUs || t >= stallToUs) {
+        for (final deliver in late) {
+          deliver();
+        }
+        late.clear();
+      }
       await pumpEventQueue();
       if (i == 0 && controller.metronomeSound) {
         channel.pushMetronomeAnchor(anchorUs);
@@ -142,6 +158,29 @@ void main() {
     expect(rig.channel.isRunning, isFalse);
     await rig.close();
   });
+
+  test(
+    'sound that arrives late, in a burst, is judged once it is there',
+    () async {
+      for (final (from, to) in [
+        (6050000, 7550000), // inside the run
+        (8050000, 9550000), // over the last note
+      ]) {
+        final rig = Rig('E2 F2 G2 F2');
+        await rig.play(
+          performance(11, {5000000: 40, 6000000: 41, 7000000: 43, 8000000: 41}),
+          stallFromUs: from,
+          stallToUs: to,
+        );
+        expect(
+          rig.controller.outcomes.map((o) => o.mark),
+          List.filled(4, PracticeMark.correct),
+          reason: 'stall from $from',
+        );
+        await rig.close();
+      }
+    },
+  );
 
   test('a clean run at the target tempo passes the gate', () async {
     final rig = Rig('E2 F2 G2 F2');

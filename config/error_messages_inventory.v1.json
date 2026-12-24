@@ -83,21 +83,21 @@
   },
   {
    "class": "microphone",
-   "id": "2dee98445e5577c0",
+   "id": "7b6662133c3f03f1",
    "sources": [
     "lib/app/tuner/tuner_copy.dart"
    ],
-   "what": "Microphone permission was declined",
-   "action": "retry only if you choose"
+   "what": "Microphone permission is missing",
+   "action": "allow it when the phone asks"
   },
   {
    "class": "microphone",
-   "id": "16717dd6eda6d21d",
+   "id": "ddc10d8f4dd59d3e",
    "sources": [
-    "lib/app/screens/guitar_note_observation_screen.dart"
+    "lib/app/first_minutes/first_minutes_copy.dart"
    ],
-   "what": "Microphone permission was declined",
-   "action": "retry only if you choose"
+   "what": "Microphone permission is missing",
+   "action": "allow it when the phone asks"
   },
   {
    "class": "microphone",
@@ -200,12 +200,39 @@
   },
   {
    "class": "microphone",
-   "id": "24776b72bbc4006f",
+   "id": "72be255c8b3496a9",
    "sources": [
-    "lib/app/practice/loop/practice_result_screen.dart"
+    "lib/app/practice/loop/result_layer_copy.dart"
    ],
-   "what": "the microphone got stuck",
-   "action": "try again"
+   "what": "No sound at all reached the app",
+   "action": "Check the setup"
+  },
+  {
+   "class": "microphone",
+   "id": "0193a913b7182a2f",
+   "sources": [
+    "lib/app/practice/loop/result_layer_copy.dart"
+   ],
+   "what": "Part of the sound may have been missing",
+   "action": "Try again"
+  },
+  {
+   "class": "microphone",
+   "id": "3776c88854ba968b",
+   "sources": [
+    "lib/app/practice/loop/result_layer_copy.dart"
+   ],
+   "what": "I heard no note or beat",
+   "action": "Try again"
+  },
+  {
+   "class": "microphone",
+   "id": "34ed021e7e8118db",
+   "sources": [
+    "lib/app/practice/loop/result_layer_copy.dart"
+   ],
+   "what": "I did not hear enough of this run",
+   "action": "Check the setup"
   },
   {
    "class": "microphone",
@@ -341,6 +368,15 @@
    ],
    "what": "Observation could not load",
    "action": "open this screen again"
+  },
+  {
+   "class": "microphone",
+   "id": "02f9f1c319f04371",
+   "sources": [
+    "lib/app/stage/stage_copy.dart"
+   ],
+   "what": "I could not hear enough to tell",
+   "action": "Try again, check the setup or practise on your own"
   },
   {
    "class": "subscription",

@@ -65,13 +65,15 @@ const int practiceCriteriaVersion = 1;
 final class PassCriteria {
   const PassCriteria({
     required this.minAccuracy,
-    this.minHeard = .8,
+    this.minHeard = defaultMinHeard,
     this.tempoGate = TempoGate.openingOpensNext,
     this.minCorrect,
     this.customText,
     this.expertPending = true,
     this.onTimeMs,
   });
+
+  static const double defaultMinHeard = .8;
 
   /// For a rhythm-only line ([onTimeMs] set) this is the on-time ratio.
   final double minAccuracy;
@@ -136,10 +138,20 @@ final class GateCheck {
   final GateCheckKind kind;
   final bool ok;
   final double value, threshold;
+
+  /// Says something about the playing (not about the microphone or the tempo
+  /// that was set).
+  bool get judgesPlaying => switch (kind) {
+    GateCheckKind.accuracy ||
+    GateCheckKind.onTime ||
+    GateCheckKind.minCorrect => true,
+    GateCheckKind.heard || GateCheckKind.tempo => false,
+  };
 }
 
 /// Why a run cannot open a lesson even with good numbers.
-enum GateIneligible { stoppedEarly, loopUsed, waitUsed }
+/// [notMeasured]: sound may be missing in more of the run than may go unheard.
+enum GateIneligible { stoppedEarly, notMeasured, loopUsed, waitUsed }
 
 final class PassGate {
   const PassGate({
@@ -178,6 +190,8 @@ enum NextStep {
 final class PracticeRunSummary {
   PracticeRunSummary._({
     required this.outcomes,
+    required this.notJudged,
+    required this.notJudgedEvents,
     required this.correct,
     required this.different,
     required this.unheard,
@@ -190,9 +204,18 @@ final class PracticeRunSummary {
     required this.medianTimingMs,
     required this.timingCalibrated,
     required this.nextStep,
+    required this.loudestDb,
   });
 
   final List<NoteOutcome> outcomes;
+
+  /// Notes that were not judged because sound may be missing there (the
+  /// capture clock jumped). Not right, not wrong, not "could not hear", and in
+  /// no count below; only [heard] is a share of them too.
+  final int notJudged;
+
+  /// Their event indices.
+  final Set<int> notJudgedEvents;
   final int correct, different, unheard;
   final int bpm, openBpm, targetBpm;
   final PassGate gate;
@@ -205,6 +228,10 @@ final class PracticeRunSummary {
   final double? medianTimingMs;
   final bool timingCalibrated;
   final NextStep nextStep;
+
+  /// Loudest block the microphone delivered in this run (dBFS); null when
+  /// nobody measured it. Only [HeardCause] reads it; no note is judged by it.
+  final double? loudestDb;
 
   /// The step shown to the learner. On an unmeasured run (`!gate.eligible`)
   /// no loop / tempo / performance suggestion is made from partial data (it
@@ -222,12 +249,19 @@ final class PracticeRunSummary {
 
   int get total => correct + different + unheard;
 
+  /// O2-070: too little of the run was heard ([PassCriteria.minHeard]). The
+  /// few decided notes say nothing about the whole, so no share, timing or
+  /// "not met" is shown and none becomes a best accuracy.
+  bool get verdictWithheld => gate.heardTooLow;
+
   /// correct / (correct + different); null when nothing was decided.
   double? get accuracy =>
       correct + different == 0 ? null : correct / (correct + different);
 
-  /// (correct + different) / all.
-  double get heard => total == 0 ? 0 : (correct + different) / total;
+  /// (correct + different) / all, the notes not judged included.
+  double get heard => _share(correct + different, total + notJudged);
+
+  static double _share(int n, int of) => of == 0 ? 0 : n / of;
 
   factory PracticeRunSummary.of({
     required PracticeScore score,
@@ -240,6 +274,8 @@ final class PracticeRunSummary {
     required bool waitUsed,
     PassCriteria criteria = const PassCriteria(minAccuracy: .8),
     bool timingCalibrated = false,
+    List<int> notJudged = const [],
+    double? loudestDb,
   }) {
     var c = 0, d = 0, u = 0;
     for (final o in outcomes) {
@@ -259,7 +295,11 @@ final class PracticeRunSummary {
     final gateBpm = criteria.tempoGate == TempoGate.targetOnly
         ? targetBpm
         : math.min(openBpm, targetBpm);
-    final heard = total == 0 ? 0.0 : (c + d) / total;
+    // Unheard and not judged notes together: contract §5 rule 1 asks how much
+    // of the run is known, whatever the reason.
+    final all = total + notJudged.length;
+    final heard = _share(c + d, all);
+    final measured = _share(total, all) >= criteria.minHeard - 1e-9;
     final checks = <GateCheck>[
       GateCheck(
         criteria.rhythm ? GateCheckKind.onTime : GateCheckKind.accuracy,
@@ -290,9 +330,14 @@ final class PracticeRunSummary {
     // A full single run must cover every note once.
     final allCovered =
         completed &&
-        score.events.every((e) => outcomes.any((o) => o.eventIndex == e.index));
+        score.events.every(
+          (e) =>
+              notJudged.contains(e.index) ||
+              outcomes.any((o) => o.eventIndex == e.index),
+        );
     final ineligible = <GateIneligible>[
       if (!allCovered) GateIneligible.stoppedEarly,
+      if (all > 0 && !measured) GateIneligible.notMeasured,
       if (loopUsed) GateIneligible.loopUsed,
       if (waitUsed) GateIneligible.waitUsed,
     ];
@@ -320,7 +365,7 @@ final class PracticeRunSummary {
     NextStep next;
     if (gate.passed) {
       next = NextStep.nextLesson;
-    } else if (total > 0 && heard < criteria.minHeard) {
+    } else if (all > 0 && heard < criteria.minHeard) {
       next = NextStep.checkSetup;
     } else if (!gate.eligible) {
       // OST-UX-16: partial data (stopped early / loop / wait) never yields a
@@ -336,6 +381,8 @@ final class PracticeRunSummary {
     }
     return PracticeRunSummary._(
       outcomes: List.unmodifiable(outcomes),
+      notJudged: notJudged.length,
+      notJudgedEvents: Set.unmodifiable(notJudged),
       correct: c,
       different: d,
       unheard: u,
@@ -348,6 +395,7 @@ final class PracticeRunSummary {
       medianTimingMs: median,
       timingCalibrated: timingCalibrated,
       nextStep: next,
+      loudestDb: loudestDb,
     );
   }
 

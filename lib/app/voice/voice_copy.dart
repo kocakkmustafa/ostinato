@@ -177,6 +177,40 @@ abstract final class VoiceCopy {
     'Sing without the microphone',
     'Mikrofonsuz söyle',
   );
+  static const UiCopy click = ('Click', 'Klik');
+  static const UiCopy hearDrone = (
+    'Hear your part with the drone',
+    'Partini dronla birlikte dinle',
+  );
+  static const UiCopy hearSecond = (
+    'Hear your part with the accompaniment',
+    'Partini eşlikle birlikte dinle',
+  );
+  static const UiCopy singDrone = (
+    'Start the drone and sing',
+    'Dronu başlat ve söyle',
+  );
+  static const UiCopy singSecond = (
+    'Start the accompaniment and sing',
+    'Eşliği başlat ve söyle',
+  );
+  static const UiCopy secondNote = (
+    'The microphone is off then: nothing is measured. Compare by ear.',
+    'O sırada mikrofon kapalıdır, hiçbir şey ölçülmez. Kulağınla karşılaştır.',
+  );
+  static const UiCopy hearDo = ('Hear do', "Do'yu dinle");
+  static const UiCopy hearTried = (
+    'Hear the line you just sang',
+    'Az önce söylediğin satırı dinle',
+  );
+  static const UiCopy staffLabel = (
+    'The line on the staff',
+    'Porte üzerindeki satır',
+  );
+  static const UiCopy interval = (
+    'Sing the starting note, then {v0} above it.',
+    'Başlangıç notasını söyle, sonra onun üstünde {v0} söyle.',
+  );
   static const UiCopy freeTask = (
     'Do the task of the lesson. The app shows your pitch line but does not judge it; compare yourself with the checklist.',
     'Dersin görevini yap. Uygulama ses çizgini gösterir ama yargılamaz; kontrol listesiyle kendini karşılaştır.',
@@ -204,8 +238,8 @@ abstract final class VoiceCopy {
     'Birine hak verir gibi, normal konuşma sesinle beş kez “mm-hm” de. Aralarda dinlen.',
   );
   static const UiCopy savedHere = (
-    'Saved on this device only: {v0}',
-    'Yalnızca bu cihaza kaydedildi: {v0}',
+    'Saved on this device: {v0}',
+    'Bu cihaza kaydedildi: {v0}',
   );
   static const UiCopy heardTooFew = (
     'I heard too few clear sounds to save a pitch. Try again a little closer, or choose the note yourself.',
@@ -310,6 +344,16 @@ abstract final class VoiceCopy {
     notEnough,
     noMic,
     withoutMic,
+    click,
+    hearDrone,
+    hearSecond,
+    singDrone,
+    singSecond,
+    secondNote,
+    hearDo,
+    hearTried,
+    staffLabel,
+    interval,
     freeTask,
     finish,
     slidesTask,

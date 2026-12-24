@@ -287,12 +287,11 @@ void main() {
     );
   });
 
-  test('all seven plural IDs select categories and preserve source fallback', () {
-    expect(appMessagePluralSources.length, 7);
+  test('all six plural IDs select categories and preserve source fallback', () {
+    expect(appMessagePluralSources.length, 6);
     final countNames = <String, String>{
       'd1dd39c6c2708a07': 'v2',
       'bf71276795357a3e': 'v0',
-      'd20233581ed29705': 'v0',
       '1e1a87f93ef87382': 'v0',
       'efc600bca7e1b87c': 'v0',
       'a0d2a51dd25b63d6': 'v2',
@@ -496,9 +495,29 @@ void main() {
     // Both together: 12014 + 65 = 12079; three texts of O2-095 that O2-156 had
     // reworded for safety as well are out: 12076.
     // O2-131 adds 3 (UsageEventCopy): 12076 + 3 = 12079.
+    // O2-095/O2-096: 389 new texts, 318 replaced ones out; with main and
+    // O2-155/O2-156 that is 12014 + 62 = 12076.
+    // O2-158: 171 texts of the voice drills, tests and reading, and two part
+    // names with their own words: + 173 = 12249. Ten texts are new for old.
+    // Both together: 12249 + 3 = 12252.
+    // O2-078: 19 new texts, 49 of the removed screens out, 4 more for
+    // deleting the camera summaries: 12079 + 23 - 49 = 12053.
+    // One text left without a user by the removed screens is out: 12052.
+    // Both together (counted): 12252 - 27 = 12225.
+    // O2-091: one progress text for sync off and on instead of two: 12051.
+    // With the branch before it (counted): 12224.
+    // O2-065: one text for the missing microphone permission replaces two, one pair of the first three minutes replaced: 2 - 3, so 12078.
+    // O2-079 adds 19 (NextDayRepeatCopy, one bar comes back on a later day): 12078 + 19 = 12097.
+    // All of them together: 12070.
+    // With the branch before it (counted): 12242.
+    // O2-096-B: a run without a result says which of four things is known, one
+    // line for a long recording, "tried" for "played": 12097 + 6 - 2 = 12101.
+    // All of them together: 12074.
+    // With the branch before it (counted): 12246.
     // O2-116 adds 1 (the version line) and rewords 1 (when the microphone is
     // asked for): 12079 + 1 + 1 - 1 = 12080.
-    expect(appMessageIds, hasLength(12080));
+    // With the branch before it (counted): 12247.
+    expect(appMessageIds, hasLength(12247));
     final ids = appMessageIds.values.toSet();
     for (final locale in ostinatoSupportedLocales) {
       final tag = canonicalLanguageTag(locale);

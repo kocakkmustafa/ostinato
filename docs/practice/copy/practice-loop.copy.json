@@ -174,10 +174,6 @@
    "tr": "En az {v0} doğru"
   },
   {
-   "en": "Not your score — the microphone got stuck. Let's check the setup and try again.",
-   "tr": "Puanın değil, mikrofonun takıldı. Kurulumu kontrol edip tekrar deneyelim."
-  },
-  {
    "en": "met",
    "tr": "sağlandı"
   },
@@ -274,8 +270,8 @@
    "tr": "İlerleme bilinmiyor"
   },
   {
-   "en": "PLAYED ×{v0}",
-   "tr": "ÇALINDI ×{v0}"
+   "en": "TRIED ×{v0}",
+   "tr": "DENENDİ ×{v0}"
   },
   {
    "en": "OPEN",
@@ -372,6 +368,14 @@
   {
    "en": "Latency not measured on this output: timing is limited until you calibrate.",
    "tr": "Bu çıkışta gecikme ölçülmedi: kalibrasyona kadar zamanlama sınırlı gösterilir."
+  },
+  {
+   "en": "Not measured",
+   "tr": "Ölçülmedi"
+  },
+  {
+   "en": "Could not measure",
+   "tr": "Ölçemedim"
   }
  ]
 }

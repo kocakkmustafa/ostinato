@@ -1,7 +1,5 @@
 import '../app_theme.dart';
 import 'package:flutter/material.dart';
-import 'package:motion_account/motion_account.dart'
-    show motionCameraCoachingAvailable;
 
 import '../app_locale.dart';
 import '../content.dart';
@@ -9,7 +7,6 @@ import '../design/ostinato_theme.dart';
 import '../design/ostinato_tokens.dart';
 import '../design/widgets.dart';
 import '../onboarding_store.dart';
-import '../ostinato_release_policy.dart';
 import '../practice/loop/v1_paywall_copy.dart';
 import '../ui_copy.dart';
 import 'v1_home_copy.dart';
@@ -37,7 +34,7 @@ import 'v1_home_copy.dart';
 ///   yaş kapısı inşa etmek, kararı sessizce vermek olurdu.
 ///
 /// • **İzin BURADA İSTENMEZ, burada AÇIKLANIR.** Gerekçe: kamerayı gerçekten
-///   isteyen tek yer Kurulum Kontrolü'dür (`requestAndStartCamera`), ve o
+///   isteyen tek yer derstir (`requestAndStartCamera`), ve o
 ///   istek zaten orada. İlk açılışta ikinci bir istek yolu açmak (a) iki
 ///   yolun zamanla ayrışacağı bir çatal yaratır, (b) kullanıcı reddederse onu
 ///   kütüphaneyi HİÇ görmeden bir çıkmaz sokağa oturtur. Bu ekran "neden
@@ -253,12 +250,7 @@ class _WelcomeStep extends StatelessWidget {
         key: const Key('onboarding-camera-card'),
         // K8 (kurucu, 2026-11-01): kamera yalnız birkaç S1 kurulum dersinde
         // el/bilek duruşu için; izin o derste istenir, görüntü cihazda kalır.
-        body: uiText(
-          context,
-          ostinatoCameraLessonsOpen || motionCameraCoachingAvailable
-              ? V1HomeCopy.cameraBody
-              : V1HomeCopy.cameraBodyOff,
-        ),
+        body: uiText(context, V1HomeCopy.cameraBody),
       ),
       const SizedBox(height: OstinatoSpace.md),
       // Sıra DEĞİŞTİ (2026-08-07, ekran kanıtı O-046): bu kart en sondaydı
@@ -284,13 +276,7 @@ class _WelcomeStep extends StatelessWidget {
       _SensorCard(
         title: uiText(context, V1HomeCopy.progressTitle),
         key: const Key('onboarding-progress-card'),
-        // Sync is closed in this release: progress stays on the device.
-        body: uiText(
-          context,
-          ostinatoProgressSyncAvailable
-              ? V1HomeCopy.progressBody
-              : V1HomeCopy.progressBodyLocal,
-        ),
+        body: uiText(context, V1HomeCopy.progressBody),
       ),
     ],
   );

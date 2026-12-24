@@ -164,7 +164,8 @@ void main() {
       );
       expect(
         File(
-          '${dir.path}/v1_practice_progress.v1.json.corrupt-2026-12-03',
+          '${dir.path}/device_only/damaged/local/'
+          'v1_practice_progress.v1.json.corrupt-2026-12-03',
         ).existsSync(),
         isTrue,
       );

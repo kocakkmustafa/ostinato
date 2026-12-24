@@ -124,7 +124,7 @@ class OstinatoMembershipPage extends StatefulWidget {
     this.serverAdapter,
     this.purchaseCheck,
     this.teenPurchasePolicy = ostinatoTeenPurchasePolicy,
-    this.parentalConsentOpen = ostinatoParentalConsentEnabled,
+    this.parentalConsentOpen = false,
   });
 
   final MotionAccountClient account;
@@ -145,7 +145,8 @@ class OstinatoMembershipPage extends StatefulWidget {
   final NewPurchaseCheck? purchaseCheck;
   final MotionTeenPurchasePolicy teenPurchasePolicy;
 
-  /// ADR-008: closed by default (under 13 never buys). When open, an
+  /// ADR-008: closed unless the account start hands in the open parent path
+  /// (under 13 never buys). When open, an
   /// under-13 account buys only with parent consent `approved`, and then
   /// only through the store's family approval.
   final bool parentalConsentOpen;

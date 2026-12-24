@@ -7,10 +7,10 @@ Bu belge yerel taslaktır. Şunları yetkilendirmez: App Store Connect/Play Cons
 
 | Parça | Durum |
 |---|---|
-| `lib/app/ostinato_release_policy.dart` | `ostinatoPaidFeaturesAvailable = true`; kamera pratiği kapalı kalır (`ostinatoCameraPracticeAvailable = false`) |
+| `lib/app/ostinato_release_policy.dart` | `ostinatoPaidFeaturesAvailable = true`; kamera bayrağı yok (O2-078) |
 | Hesap sayfası (Core `MotionAccountPage`) | `membershipAvailable: true` → üyelik durumu (`motion-check-membership`), "Abonelik seçenekleri", "Hesabı ve üyeliği yenile" |
 | Ücretli kapı (Core `requireMotionPaidAccess(salesAvailable:)`) | Aynı bayrak; yalnız kilitli derste çağrılır; oturum yoksa hesap sayfası, üyelik yoksa Core `MotionMembershipPage` |
-| Kamera kapısı (Core `requireMotionCameraAccess`) | Duruş dersindeki kurulum denetimi bu kapıdan geçer; `ostinatoCameraPracticeAvailable = false` olduğu için aboneye de kapalıdır, hesap/satın alma adımı açılmaz. Kütüphane metni Core `motionCameraCoachingAvailable`'ı okur |
+| Kamera kapısı (Core `requireMotionCameraAccess`) | Kaldırıldı (O2-078): serbest canlı kamera pratiği yok, bu kapıyı çağıran ekran kalmadı. Derslerin isteğe bağlı kamera bölümü dersin kendi kilidine bağlıdır |
 | 13+ yaş/veli akışı | Core yaş beyanı ve veli onayı hesap sayfasında. 13 altı sonuç `AgeGateStore` ile cihazda tek bir sabit gerçek olarak saklanır (`{"schemaVersion":1,"blocked":true}`; doğum tarihi, ülke ve hesap tutulmaz) ve her sayfaya `ageBlocked` olarak geri verilir |
 | Native | `in_app_purchase_storekit` ve `url_launcher_ios` Podfile.lock'ta. Android BILLING izni eklenti manifestinden birleşir. iOS IAP için ek entitlement gerekmez. Core R3 mağaza yaş sinyali için `ios/Runner/Runner.entitlements` → `com.apple.developer.declared-age-range = true` (App ID capability yönetimde; yoksa sinyal `null`, akış değişmez). Android'de ek satır yok (`age-signals 0.0.4` Gradle ile gelir) |
 

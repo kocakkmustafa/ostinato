@@ -3,7 +3,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ostinato/app/content.dart';
 import 'package:ostinato/app/cue_text.dart';
 import 'package:ostinato/app/design/app_scope.dart';
-import 'package:ostinato/app/design/ostinato_theme.dart';
 import 'package:ostinato/app/screens/review_screen.dart';
 
 import 'support/closed_instruments_fixture.dart';
@@ -46,14 +45,16 @@ void main() {
       cueText: cueText,
       child: MaterialApp(
         home: ReviewScreenRoute(
-          discipline: d,
-          lesson: d.lessons.first,
-          hue: InstrumentHues.of(id),
+          disciplineId: d.id,
+          disciplineName: d.displayName,
+          lessonId: d.lessons.first.id,
+          lessonName: d.lessons.first.displayName,
+          instrumentGap: d.instrumentSpecificGap,
+          onDone: () {},
           summary: const SessionSummary(
               elapsedSeconds: 30,
               sampleCount: 100,
-              outCount: 10,
-              history: <double>[3.0, 3.1, 2.9]),
+              outCount: 10),
         ),
       ),
     ));
@@ -89,8 +90,9 @@ void main() {
       final Discipline d =
           repo.disciplines.firstWhere((Discipline x) => x.id == id);
 
-      // 3 sabit kalem + çalgıya-özel kalem (varsa) — ekranın kendi kuralı.
-      final int expected = 3 + (d.instrumentSpecificGap.isEmpty ? 0 : 1);
+      // 2 sabit kalem + çalgıya-özel kalem (varsa) — ekranın kendi kuralı
+      // (O2-078: kol açısı kalemi, onu gösteren sayfayla birlikte çıktı).
+      final int expected = 2 + (d.instrumentSpecificGap.isEmpty ? 0 : 1);
       // 14 dilli katalog (e703632) sayıyı rakamla ve çoğul kuralıyla yazar:
       // "{v0} thing(s), by name." — sayı yine listenin uzunluğundan türer.
       final String noun = expected == 1 ? 'thing' : 'things';

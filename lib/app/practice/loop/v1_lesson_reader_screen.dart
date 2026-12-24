@@ -17,12 +17,12 @@ import '../../design/ostinato_tokens.dart';
 import '../../retention/weekly_goal.dart';
 import '../../retention/weekly_goal_store.dart';
 import '../../screens/settings_copy.dart';
+import '../../ostinato_release_policy.dart';
 import '../../ui_copy.dart';
 import '../../drill/drill_copy.dart';
 import '../../drill/drill_generator.dart' show supportsDrill;
 import '../../drill/drill_screen.dart';
 import '../../account_connection.dart';
-import '../../ostinato_release_policy.dart';
 import '../camera/camera_hold_screen.dart';
 import '../camera/camera_lesson.dart';
 import '../camera/camera_lesson_copy.dart';
@@ -36,6 +36,10 @@ import '../../test_flow/test_flow_copy.dart';
 import '../../test_flow/test_flow_screen.dart';
 import '../../test_flow/test_flow_store.dart';
 import '../../voice/voice_copy.dart';
+import '../../voice/voice_drill_copy.dart';
+import '../../voice/voice_drill_screen.dart';
+import '../../voice/voice_parts.dart';
+import '../../voice/voice_parts_screen.dart';
 import '../../voice/voice_rules.dart';
 import '../../voice/voice_session.dart' show VoiceOutcome;
 import '../../voice/voice_task.dart';
@@ -66,13 +70,13 @@ class V1LessonReaderScreen extends StatefulWidget {
     this.hasNextLesson = false,
     this.tuner,
     this.testFlow,
-    this.cameraLessonsOpen = ostinatoCameraLessonsOpen,
     this.cameraSource,
     this.mirrorCamera,
     this.sessionStore,
     this.courseState,
     this.wayBack,
     this.voiceScreen,
+    this.voiceDrillScreen,
   });
 
   final V1CourseLesson lesson;
@@ -86,9 +90,6 @@ class V1LessonReaderScreen extends StatefulWidget {
   /// Section progress of test-flow checkpoints; defaults to the account's
   /// local store.
   final TestFlowProgress? testFlow;
-
-  /// K8: whether this build runs the camera part of camera lessons.
-  final bool cameraLessonsOpen;
 
   /// The camera lesson's pose source; defaults to the device camera.
   final PoseSource Function()? cameraSource;
@@ -112,6 +113,10 @@ class V1LessonReaderScreen extends StatefulWidget {
   final Future<VoiceOutcome?> Function(BuildContext context, VoiceTask task)?
   voiceScreen;
 
+  /// Opens the questions of a voice lesson (O2-158) and says whether a round
+  /// was passed; defaults to the real screen.
+  final Future<bool?> Function(BuildContext context)? voiceDrillScreen;
+
   @override
   State<V1LessonReaderScreen> createState() => _V1LessonReaderScreenState();
 }
@@ -133,7 +138,7 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
   bool _saveFailed = false;
   bool _tunerMissed = false;
 
-  /// A camera lesson's question part passed on this screen (K8).
+  /// The question part of a camera (K8) or voice lesson passed here.
   bool _drillPassed = false;
 
   /// O2-155: the sung part of a voice lesson, behind its safety gate.
@@ -147,15 +152,24 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
     final VoiceOutcome? outcome;
     if (open != null) {
       outcome = await open(context, task);
+    } else if (!ostinatoVoiceInBuild) {
+      return;
     } else {
       final checks = await widget.checks.load();
       if (!mounted) return;
       outcome = await Navigator.of(context).push<VoiceOutcome>(
         MaterialPageRoute(
-          builder: (_) => VoiceTaskScreen(
-            task: task,
-            stopSignalsPassed: checks[kVoiceBeforeFirstHum] != null,
-          ),
+          builder: (_) {
+            final signals =
+                checks[kVoiceBeforeFirstHum]?.evidence ==
+                V1CheckEvidence.drillPass;
+            return VoiceTestPart.of(_l.id).isEmpty
+                ? VoiceTaskScreen(task: task, stopSignalsPassed: signals)
+                : VoicePartsScreen(
+                    lesson: _l.lesson,
+                    stopSignalsPassed: signals,
+                  );
+          },
         ),
       );
     }
@@ -197,12 +211,22 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
   /// is one half of the lesson; the checklist is the other, so it does not
   /// complete the lesson on its own.
   bool get _cameraDrill =>
-      widget.cameraLessonsOpen &&
       _l.availability == V1LessonAvailability.camera &&
       switch (_l.lesson.practice.anyDrill) {
         final drill? => supportsDrill(drill),
         null => false,
       };
+
+  /// O2-158: the questions of a voice lesson; ticking its list is not enough.
+  bool get _voiceDrill => _l.lesson.course == 'voc' && _l.drillReady;
+
+  bool get _drillStillNeeded => (_cameraDrill || _voiceDrill) && !_drillPassed;
+
+  /// The questions are the whole lesson: a passed round completes it.
+  bool get _drillIsAll =>
+      !_cameraDrill &&
+      (!_voiceDrill ||
+          _l.lesson.practice.measurement.every((code) => code == 'D'));
 
   /// The page of a camera lesson whose camera part this build does not run.
   V1WithoutCamera? get _withoutCamera =>
@@ -212,9 +236,37 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
 
   /// K8: the camera part this build runs for this lesson, if any.
   CameraLesson? get _camera =>
-      widget.cameraLessonsOpen && _l.availability == V1LessonAvailability.camera
+      _l.availability == V1LessonAvailability.camera
       ? v1CameraLessons[_l.id]
       : null;
+
+  /// The optional mirror rehearsal of a lesson whose practice this build does
+  /// not measure yet: the practice screen, which carries the same card, does
+  /// not open for it (O2-078, `gtr-s2-m06-01`).
+  MirrorRehearsal? get _rehearsal => v1MirrorRehearsals[_l.id];
+  bool _mirrorOpening = false;
+
+  Future<void> _openRehearsal(MirrorRehearsal rehearsal) async {
+    if (_mirrorOpening) return;
+    _mirrorOpening = true;
+    try {
+      // The reference audio and the camera screen never overlap.
+      if (_listen.busy) await _listen.stop();
+      if (!mounted || ModalRoute.of(context)?.isCurrent != true) return;
+      await openMirrorHold(
+        context,
+        title: _l.lesson.title.of(context),
+        holdSeconds: rehearsal.holdSeconds,
+        camera: widget.mirrorCamera,
+        liveLine: rehearsal.focus.liveLine,
+        timeUpLine: CameraLessonCopy.rehearsalTimeUp,
+        deniedLine: CameraLessonCopy.rehearsalDenied,
+        unavailableLine: CameraLessonCopy.rehearsalUnavailable,
+      );
+    } finally {
+      _mirrorOpening = false;
+    }
+  }
 
   /// A lesson that is only a drill: no playing or singing part.
   bool get _drillOnly => _l.lesson.practice.measurement.every((m) => m == 'D');
@@ -255,6 +307,20 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
       _hasDrill && _l.lesson.practice.alternative != null;
 
   Future<void> _openDrill() async {
+    if (_voiceDrill) {
+      final open = widget.voiceDrillScreen;
+      return _drillClosed(
+        await (open != null
+            ? open(context)
+            : !ostinatoVoiceInBuild
+            ? null
+            : Navigator.of(context).push<bool>(
+                MaterialPageRoute(
+                  builder: (_) => VoiceDrillScreen(lesson: _l.lesson),
+                ),
+              )),
+      );
+    }
     final drill = _l.lesson.practice.anyDrill!;
     final passed = await Navigator.of(context).push<bool>(
       MaterialPageRoute(
@@ -272,12 +338,13 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
         ),
       ),
     );
+    await _drillClosed(passed);
+  }
+
+  Future<void> _drillClosed(bool? passed) async {
     if (passed != true || !mounted) return;
-    if (_cameraDrill) {
-      setState(() => _drillPassed = true);
-    } else {
-      await _record(V1CheckEvidence.drillPass);
-    }
+    setState(() => _drillPassed = true);
+    if (_drillIsAll) await _record(V1CheckEvidence.drillPass);
   }
 
   /// FK1: only a written single-note line has a reference to synthesize
@@ -471,6 +538,7 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
           ? TestFlowCopy.bannerAnswers
           : TestFlowCopy.banner,
     _ when _voice != null => VoiceCopy.banner,
+    _ when _voiceDrill => VoiceDrillCopy.banner,
     // Its on-screen questions pass this checkpoint; a tick opens nothing.
     _ when _l.passable => V1CourseCopy.bannerHeldDrill,
     _ when _singingAlternative => DrillCopy.bannerSingingAlternative,
@@ -733,6 +801,24 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
                     ),
                   ]),
               },
+            if (_rehearsal case final rehearsal?)
+              section(uiText(context, CameraLessonCopy.mirrorSection), [
+                Text(
+                  uiText(
+                    context,
+                    rehearsal.focus.intro,
+                    values: {'v0': rehearsal.holdSeconds},
+                  ),
+                  style: body,
+                ),
+                const SizedBox(height: OstinatoSpace.sm),
+                OutlinedButton.icon(
+                  key: const Key('v1-reader-mirror-rehearsal'),
+                  onPressed: () => unawaited(_openRehearsal(rehearsal)),
+                  icon: const Icon(Icons.videocam_outlined),
+                  label: Text(uiText(context, CameraLessonCopy.mirrorStart)),
+                ),
+              ]),
             if (lesson.referenceAudio.kinds.isNotEmpty &&
                 !_isTuner &&
                 _voice == null)
@@ -887,9 +973,14 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
               color: palette.textMuted,
             ),
           ),
-        if (_cameraDrill && !_drillPassed)
+        if (_drillStillNeeded)
           Text(
-            uiText(context, CameraLessonCopy.drillFirst),
+            uiText(
+              context,
+              _voiceDrill
+                  ? VoiceDrillCopy.drillFirst
+                  : CameraLessonCopy.drillFirst,
+            ),
             key: const Key('v1-reader-drill-first'),
             style: hankenText(
               size: OstinatoType.captionPlus,
@@ -908,9 +999,10 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
         const SizedBox(height: OstinatoSpace.sm),
         FilledButton(
           key: const Key('v1-reader-mark-done'),
-          onPressed: allTicked &&
+          onPressed:
+              allTicked &&
                   !_saving &&
-                  (!_cameraDrill || _drillPassed) &&
+                  !_drillStillNeeded &&
                   (_voice == null || _sung)
               ? () => unawaited(_record(V1CheckEvidence.selfReport))
               : null,

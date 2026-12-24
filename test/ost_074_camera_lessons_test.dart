@@ -1,7 +1,6 @@
 // OST-074 (decision B4), result half: the two guitar setup camera lessons
 // write one session summary when the hold time ends and show the review.
-// The release flag `ostinatoCameraLessonsOpen` stays false; these tests
-// inject `cameraLessonsOpen: true` with scripted camera fakes, so the claim
+// The tests inject scripted camera fakes (O2-078: no flag), so the claim
 // is "the path works end to end", never "the camera works".
 import 'dart:async';
 import 'dart:convert';
@@ -14,7 +13,6 @@ import 'package:ostinato/app/account_connection.dart';
 import 'package:ostinato/app/content.dart';
 import 'package:ostinato/app/cue_text.dart';
 import 'package:ostinato/app/design/app_scope.dart';
-import 'package:ostinato/app/ostinato_release_policy.dart';
 import 'package:ostinato/app/practice/camera/camera_hold_screen.dart';
 import 'package:ostinato/app/practice/camera/mirror_camera.dart';
 import 'package:ostinato/app/practice/camera/mirror_hold_screen.dart';
@@ -160,8 +158,8 @@ Future<void> _listening(WidgetTester tester, _ScriptSource source) async {
   expect(source.listening, isTrue);
 }
 
-List<Map<String, Object?>> _lines(Directory dir) {
-  final f = File('${dir.path}/sessions.jsonl');
+List<Map<String, Object?>> _lines(Directory dir, [String id = 'local']) {
+  final f = File('${dir.path}/camera_summaries/$id.jsonl');
   if (!f.existsSync()) return const [];
   return [
     for (final l in const LineSplitter().convert(f.readAsStringSync()))
@@ -193,7 +191,6 @@ void main() {
           V1LessonReaderScreen(
             lesson: gtr.lesson(id)!,
             checks: _MemoryChecks(),
-            cameraLessonsOpen: true,
             cameraSource: source == null ? null : () => source,
             mirrorCamera: mirror == null ? null : () => mirror,
             sessionStore: store ?? (dir == null ? null : _storeIn(dir)),
@@ -210,8 +207,21 @@ void main() {
     await tester.pump();
   }
 
-  Future<void> runOut(WidgetTester tester, {bool Function()? until}) async {
-    await tester.pump(const Duration(seconds: 60));
+  /// A minute with a picture in every second, nobody in view: only a second
+  /// with a picture counts, and an empty one adds no reading.
+  Future<void> minute(WidgetTester tester, _ScriptSource source) async {
+    for (var i = 0; i < 60; i++) {
+      source.push(null);
+      await tester.pump(const Duration(seconds: 1));
+    }
+  }
+
+  Future<void> runOut(
+    WidgetTester tester,
+    _ScriptSource source, {
+    bool Function()? until,
+  }) async {
+    await minute(tester, source);
     await tester.pump();
     await _ioSettle(tester, until: until);
   }
@@ -251,7 +261,7 @@ void main() {
         ..push(25)
         ..push(null);
       await tester.pump();
-      await tester.pump(const Duration(seconds: 60));
+      await minute(tester, source);
       await tester.pump();
       expect(source.stops, 1);
       await _ioSettle(
@@ -328,11 +338,12 @@ void main() {
       await tester.pump();
       await runOut(
         tester,
-        until: () => _lines(Directory('${dir.path}/accounts/$uid')).length == 1,
+        source,
+        until: () => _lines(dir, uid).length == 1,
       );
 
       expect(_lines(dir), isEmpty); // not the guest journal
-      final mine = _lines(Directory('${dir.path}/accounts/$uid'));
+      final mine = _lines(dir, uid);
       expect(mine, hasLength(1));
       expect(mine.single['lessonId'], _sitting);
       final others = Directory('${dir.path}/accounts');
@@ -364,7 +375,7 @@ void main() {
       );
       await tester.pumpAndSettle();
       await openSitting(tester, source);
-      await runOut(tester);
+      await runOut(tester, source);
       expect(find.byType(ReviewScreenRoute), findsOneWidget);
       expect(
         find.textContaining(guitar.displayName.toUpperCase()),
@@ -382,7 +393,7 @@ void main() {
       await tester.pumpWidget(reader(_sitting, source: source, dir: dir));
       await tester.pumpAndSettle();
       await openSitting(tester, source);
-      await runOut(tester);
+      await runOut(tester, source);
       expect(find.byType(ReviewScreenRoute), findsOneWidget);
       expect(find.textContaining('GUITAR'), findsWidgets);
     });
@@ -435,7 +446,7 @@ void main() {
         await tester.pumpAndSettle();
         FlutterError.onError = reported.add;
         await openSitting(tester, source);
-        await runOut(tester, until: () => reported.isNotEmpty);
+        await runOut(tester, source, until: () => reported.isNotEmpty);
       } finally {
         FlutterError.onError = old;
       }
@@ -455,7 +466,7 @@ void main() {
       await openSitting(tester, source);
       source.push(0);
       await tester.pump();
-      await runOut(tester, until: () => _lines(dir).length == 1);
+      await runOut(tester, source, until: () => _lines(dir).length == 1);
       await tester.pump(const Duration(seconds: 120));
       await _ioSettle(tester);
       expect(_lines(dir), hasLength(1));
@@ -485,7 +496,7 @@ void main() {
       await tester.pumpWidget(reader(_sitting, source: source, dir: dir));
       await tester.pumpAndSettle();
       await openSitting(tester, source);
-      await runOut(tester, until: () => _lines(dir).length == 2);
+      await runOut(tester, source, until: () => _lines(dir).length == 2);
       expect(find.byType(ReviewScreenRoute), findsOneWidget);
       expect(find.byKey(const Key('review-last-session-note')), findsNothing);
       expect(_lines(dir), hasLength(2));
@@ -501,13 +512,13 @@ void main() {
       await tester.pumpWidget(reader(_sitting, source: source, dir: dir));
       await tester.pumpAndSettle();
       await openSitting(tester, source);
-      await runOut(tester, until: _lastSessionCardShown);
+      await runOut(tester, source, until: _lastSessionCardShown);
       expect(find.byKey(const Key('review-last-session-note')), findsOneWidget);
     });
   });
 
   group('OST-074: what is stored', () {
-    testWidgets('exact keys; only sessions.jsonl in the directory', (
+    testWidgets('exact keys; only the summary file in the directory', (
       tester,
     ) async {
       _tall(tester);
@@ -520,8 +531,8 @@ void main() {
       await _listening(tester, source);
       source.push(0);
       await tester.pump();
-      await tester.pump(const Duration(seconds: 60));
-      await tester.pump(const Duration(seconds: 60));
+      await minute(tester, source);
+      await minute(tester, source);
       await _ioSettle(tester, until: () => _lines(dir).length == 1);
 
       final saved = _lines(dir);
@@ -539,17 +550,13 @@ void main() {
         for (final e in dir.listSync(recursive: true))
           e.path.substring(dir.path.length + 1),
       ];
-      expect(names, ['sessions.jsonl']);
+      expect(names, ['camera_summaries', 'camera_summaries/local.jsonl']);
     });
   });
 
-  group('OST-074: release flag closed', () {
-    test('the real flag is false', () {
-      expect(ostinatoCameraLessonsOpen, isFalse);
-    });
-
+  group('OST-074: the camera waits for a tap', () {
     for (final id in [_sitting, _hand]) {
-      testWidgets('$id: no camera code, no channel call, nothing saved', (
+      testWidgets('$id: open for 90 s, no camera, no channel call, nothing saved', (
         tester,
       ) async {
         _tall(tester);
@@ -561,7 +568,6 @@ void main() {
             V1LessonReaderScreen(
               lesson: gtr.lesson(id)!,
               checks: _MemoryChecks(),
-              // cameraLessonsOpen left at its real default.
               cameraSource: () {
                 made++;
                 return _ScriptSource();
@@ -575,8 +581,12 @@ void main() {
           ),
         );
         await tester.pumpAndSettle();
-        expect(find.byKey(const Key('v1-reader-camera')), findsNothing);
-        expect(find.byKey(const Key('v1-reader-mirror')), findsNothing);
+        expect(
+          find.byKey(
+            Key(id == _sitting ? 'v1-reader-camera' : 'v1-reader-mirror'),
+          ),
+          findsOneWidget,
+        );
         await tester.pump(const Duration(seconds: 90));
         await _ioSettle(tester);
         expect(made, 0);
