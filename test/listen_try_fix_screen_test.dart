@@ -197,6 +197,7 @@ void main() {
       expect(text, ResultLayerCopy.runTooFew.$2);
       expect(find.byKey(const Key('listen-try-fix-card')), findsNothing);
       for (final copy in ResultLayerCopy.causes) {
+        expect(banned.hasMatch(copy.$1), isFalse, reason: copy.$1);
         expect(banned.hasMatch(copy.$2), isFalse, reason: copy.$2);
       }
     });
