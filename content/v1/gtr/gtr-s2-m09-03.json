@@ -41,7 +41,7 @@
       "en": "Play six octave pairs, low note first: F2–F3, G2–G3, A2–A3 with shape 6→4, then C3–C4, D3–D4, E3–E4 with shape 5→3. No click.",
       "tr": "Altı oktav çiftini pes nota önce çal: 6→4 şekliyle Fa2–Fa3, Sol2–Sol3, La2–La3; sonra 5→3 şekliyle Do3–Do4, Re3–Re4, Mi3–Mi4. Klik yok."
     },
-    "sequence": "F2 F3 | G2 G3 | A2 A3 | C3 C4 | D3 D4 | E3 E4",
+    "sequence": "F2 F3 hr | G2 G3 hr | A2 A3 hr | C3 C4 hr | D3 D4 hr | E3 E4 hr",
     "pass": { "levelDefault": true }
   },
   "fallback": "selfCheck",

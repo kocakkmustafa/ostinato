@@ -1047,7 +1047,6 @@
 "8d01e5e9249a6e13":"Was diese Seite bietet",
 "8da7c231217a2f9a":"Erneut versuchen",
 "8ea264946d750ee2":"LEKTIONEN",
-"8fa8b4d67d64e4b2":"Womit deine Messung verglichen wird",
 "90dc55e8e8a7e604":"Ich habe dies geprüft und kann üben",
 "9185fe0716531d53":"Ellenbogen- und Unterarmwinkel der Lehrkräfte unserer Referenz liegen zwischen 20 und 77 Grad. Eine daraus gebildete Toleranz würde fast nichts als Fehler erkennen, eine engere würde gewöhnlichen Stil zum Fehler machen.",
 "944723dd7ab54e4b":"Ob der Raum ruhig genug und deine Stimme überhaupt laut genug zum Beurteilen ist. Die Schranke, die ablehnt statt zu raten, wurde gebaut und auf Aufnahmen erprobt. Diese Haltungslektionen haben aber keinen Mikrofoneingang, daher läuft sie nie in deinem Raum. Die Vorbereitungsprüfung erklärt dasselbe mit eigenen Worten und zeigt keinen Fortschrittsbalken für eine Aufnahme, die nicht stattfindet.",
@@ -2472,6 +2471,9 @@
 "729edb2cedf471df":"Kamera-Zusammenfassungen löschen",
 "7e5c6f86a4be3266":"Löscht die gespeicherten Kamera-Zusammenfassungen der Sitzlektion von diesem Telefon. Jedes Konto und das Üben ohne Konto haben eigene Zusammenfassungen: Gelöscht werden nur die aktuellen. Dein Lernfortschritt bleibt. Das lässt sich nicht rückgängig machen.",
 "d40ba5baea456ed8":"Kamera-Zusammenfassungen gelöscht.",
-"69b1322b36d9fdaf":"Die Kamera-Zusammenfassungen konnten nicht gelöscht werden. Versuche es noch einmal."
+"69b1322b36d9fdaf":"Die Kamera-Zusammenfassungen konnten nicht gelöscht werden. Versuche es noch einmal.",
+"94000d2aa0512b0d":"Vier Nutzungsereignisse mit Yula Lab teilen",
+"a1505e3dbf71f37e":"Standardmäßig aus. Wenn es an ist, teilt die App Yula Lab mit, dass eines von vier Dingen passiert ist: Du hast deine erste Lektion abgeschlossen, du hast die App am siebten Tag danach geöffnet, ein von dir gewähltes Abo hat begonnen oder „Käufe wiederherstellen“ hat eine Mitgliedschaft zurückgebracht. Jede Nachricht enthält den Namen des Ereignisses, Name und Version der App, iOS oder Android und einen zufälligen Code, der bei jedem Start der App neu erzeugt und nie gespeichert wird. Es werden keine Kontodaten, keine Lektion, kein Ergebnis und keine Aufnahme gesendet. Auf diesem Gerät speichert die App den Tag deiner ersten Lektion, bis du die App an diesem siebten Tag oder später wieder öffnest, und einen Vermerk, damit keine erste Lektion noch einmal gezählt wird. Wenn du dies ausschaltest, wird beides gelöscht. Was in dem Moment nicht gesendet werden kann, wird auch später nicht gesendet. Diese Entscheidung gilt getrennt von den Absturzberichten.",
+"c99d0cec2939fd7f":"Nur für angemeldete Personen ab 18 Jahren. Wenn du dich abmeldest oder das Konto wechselst, wird es ausgeschaltet."
 }
 }

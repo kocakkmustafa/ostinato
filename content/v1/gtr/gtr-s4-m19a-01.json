@@ -41,7 +41,7 @@
       "en": "Tune first. Pluck the six open strings from E2 to E4 one by one in flesh tone and let each ring. Then do the same in nail tone. If more than one of the 12 notes shows 'Couldn't hear', move the phone and try again.",
       "tr": "Önce akort et. Altı açık teli Mi2'den Mi4'e et tonuyla tek tek çek ve her biri çalsın. Sonra aynısını tırnak tonuyla yap. 12 notadan birden fazlası 'Duyamadım' gösterirse telefonu kaydır ve yeniden dene."
     },
-    "sequence": "E2 A2 D3 G3 B3 E4 | E2 A2 D3 G3 B3 E4",
+    "sequence": "E2 A2 D3 G3 | B3 E4 hr | E2 A2 D3 G3 | B3 E4 hr",
     "pass": {
       "levelDefault": false,
       "text": {

@@ -763,7 +763,6 @@
 "8ecb45b4bf554e20":"Hiçbir şeyi çevirmeden burguları ve hedefleri bul; belirsizlik varsa ayarı deneyimli kişiye yaptır.",
 "8ef1bdbd79af1509":"TAB'ın üst çizgisi en pes tel sanılıyor.",
 "8fa28c2d0dcce756":"Şema olmadan altı tel numarasını ve akort adını bul.",
-"8fa8b4d67d64e4b2":"Ölçümün dayandığı aralık",
 "8fba99e24417445e":"Tek sorunu gözle ve aynı görevi karşılaştır",
 "903ebaad94274794":"Görünüm yükleniyor…",
 "908391bd5a1833d7":"Yalnız el benzerliğiyle değil, değişen üçlüyle Sol majör/minör veya Si majör/minörü karşılaştır.",
@@ -12069,6 +12068,9 @@
 "729edb2cedf471df":"Kamera özetlerini sil",
 "7e5c6f86a4be3266":"Oturuş dersinin kayıtlı kamera özetlerini bu telefondan siler. Her hesabın ve hesapsız çalışmanın özetleri ayrıdır; yalnız şu an kullandığının özetleri silinir. Ders ilerlemen kalır. Bu işlem geri alınamaz.",
 "d40ba5baea456ed8":"Kamera özetleri silindi.",
-"69b1322b36d9fdaf":"Kamera özetleri silinemedi. Tekrar dene."
+"69b1322b36d9fdaf":"Kamera özetleri silinemedi. Tekrar dene.",
+"94000d2aa0512b0d":"Dört kullanım olayını Yula Lab'la paylaş",
+"a1505e3dbf71f37e":"Varsayılan olarak kapalı. Açıkken uygulama, şu dört şeyden biri olduğunda bunu Yula Lab'a bildirir: ilk dersini bitirdin, bundan sonraki yedinci günde uygulamayı açtın, seçtiğin abonelik başladı ya da “Satın almaları geri yükle” bir üyeliği geri getirdi. Her iletide olayın adı, uygulamanın adı ve sürümü, iOS ya da Android ve uygulama her baştan başlatıldığında yeniden üretilen, hiç kaydedilmeyen rastgele bir kod bulunur. Hesap bilgisi, ders, sonuç ya da kayıt gönderilmez. Uygulama bu cihazda ilk dersinin gününü, o yedinci günde ya da daha sonra uygulamayı ilk açışına kadar tutar; bir de ilk dersin yeniden sayılmaması için bir not tutar. Bunu kapatınca ikisi de silinir. O anda gönderilemeyen, sonra gönderilmez. Bu seçim çökme raporlarından ayrıdır.",
+"c99d0cec2939fd7f":"Yalnız giriş yapmış, 18 yaşında ya da daha büyük kişiler içindir. Çıkış yapınca ya da hesap değişince kapanır."
 }
 }

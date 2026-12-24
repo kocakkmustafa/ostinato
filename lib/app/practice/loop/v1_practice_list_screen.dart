@@ -854,6 +854,8 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
                     ),
                   ),
                 ),
+            ],
+            lessons: () => [
               for (final lesson in unit.lessons)
                 _tile(context, state, lesson, isNext: lesson.id == nextId),
             ],
@@ -1170,6 +1172,7 @@ class _UnitTile extends StatefulWidget {
     required this.title,
     required this.subtitle,
     required this.children,
+    required this.lessons,
   });
 
   final bool initiallyExpanded;
@@ -1178,6 +1181,9 @@ class _UnitTile extends StatefulWidget {
   final Widget title;
   final Widget subtitle;
   final List<Widget> children;
+
+  /// The lesson rows under [children], built only while the module is open.
+  final List<Widget> Function() lessons;
 
   @override
   State<_UnitTile> createState() => _UnitTileState();
@@ -1230,7 +1236,7 @@ class _UnitTileState extends State<_UnitTile> {
             ),
           ),
         ),
-        if (_open) Column(children: widget.children),
+        if (_open) Column(children: [...widget.children, ...widget.lessons()]),
       ],
     );
   }

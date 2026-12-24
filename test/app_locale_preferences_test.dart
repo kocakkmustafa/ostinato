@@ -494,9 +494,11 @@ void main() {
     // are left without a user, taken out: 12082.
     // Both together: 12014 + 65 = 12079; three texts of O2-095 that O2-156 had
     // reworded for safety as well are out: 12076.
+    // O2-131 adds 3 (UsageEventCopy): 12076 + 3 = 12079.
     // O2-078: 19 new texts, 49 of the removed screens out, 4 more for
-    // deleting the camera summaries: 12076 + 23 - 49 = 12050.
-    expect(appMessageIds, hasLength(12050));
+    // deleting the camera summaries: 12079 + 23 - 49 = 12053.
+    // One text left without a user by the removed screens is out: 12052.
+    expect(appMessageIds, hasLength(12052));
     final ids = appMessageIds.values.toSet();
     for (final locale in ostinatoSupportedLocales) {
       final tag = canonicalLanguageTag(locale);
