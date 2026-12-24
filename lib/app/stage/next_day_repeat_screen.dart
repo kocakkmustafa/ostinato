@@ -123,7 +123,7 @@ class _NextDayRepeatScreenState extends State<NextDayRepeatScreen> {
   Future<void> _run({required bool unaided}) async {
     await Navigator.of(context).push<void>(
       MaterialPageRoute<void>(
-        builder: (_) => _RepeatRun(
+        builder: (_) => _RepeatRunScreen(
           host: widget,
           item: _item,
           unaided: unaided,
@@ -378,8 +378,8 @@ class _RepeatHeader extends StatelessWidget {
 
 /// The practice screen on the one bar. It stops by itself after the first
 /// pass; without help the line and the beat are not drawn.
-class _RepeatRun extends StatefulWidget {
-  const _RepeatRun({
+class _RepeatRunScreen extends StatefulWidget {
+  const _RepeatRunScreen({
     required this.host,
     required this.item,
     required this.unaided,
@@ -392,10 +392,10 @@ class _RepeatRun extends StatefulWidget {
   final ValueChanged<PracticeSessionFinished> onFinished;
 
   @override
-  State<_RepeatRun> createState() => _RepeatRunState();
+  State<_RepeatRunScreen> createState() => _RepeatRunScreenState();
 }
 
-class _RepeatRunState extends State<_RepeatRun> {
+class _RepeatRunScreenState extends State<_RepeatRunScreen> {
   PracticeSessionController? _c;
   bool _stopped = false;
   bool _unverified = false;

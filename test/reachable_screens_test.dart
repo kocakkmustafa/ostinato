@@ -19,6 +19,10 @@ import 'package:ostinato/app/practice/loop/practice_progress_store.dart';
 import 'package:ostinato/app/practice/loop/practice_session_controller.dart';
 import 'package:ostinato/app/practice/loop/v1_course_catalog.dart';
 import 'package:ostinato/app/practice/loop/v1_lesson_reader_screen.dart';
+import 'package:ostinato/app/stage/ghost_policy.dart';
+import 'package:ostinato/app/stage/ghost_store.dart';
+import 'package:ostinato/app/stage/next_day_repeat.dart';
+import 'package:ostinato/app/stage/stage_home_screen.dart';
 import 'package:ostinato/app/test_flow/test_flow_store.dart';
 import 'package:ostinato/main.dart';
 import 'package:ostinato_posture/ostinato_posture.dart' show SurfaceState;
@@ -879,8 +883,48 @@ void main() {
         requireSubstance(t, 'PracticeResult', 'Try again');
       }
     }
+    // (B5) O2-079: the bar that comes back needs a run of an earlier day, so
+    // the stage gets a stored one. Both pages are reached by REAL taps.
+    final Rig05f repeatRig = Rig05f();
+    await hostApp(
+      t,
+      StageHomeScreen(
+        catalog: gtrCatalog,
+        progressFactory: (_) => Mem05f(),
+        checksFactory: (_) => Checks05f(),
+        controllerFactory: repeatRig.factory,
+        weeklyGoalLoader: () async => null,
+        now: () => DateTime(2026, 12, 23, 9),
+        ghostStore: MemoryGhostStore()
+          ..state = GhostState(
+            repeats: RepeatState(
+              item: NextDayRepeat(
+                lessonId: loopLesson.id,
+                bar: 0,
+                bpm: 50,
+                day: '2026-12-22',
+                tries: const <RepeatResult>[RepeatResult.notYet],
+              ),
+            ),
+          ),
+      ),
+    );
+    await waitFor(t, find.byKey(const Key('stage-repeat-due')));
+    if (await tapIfPossible(t, find.byKey(const Key('stage-repeat-due'))) &&
+        await waitFor(t, find.byKey(const Key('repeat-due')))) {
+      noteHost(t, '25 stage → bar again', 'NextDayRepeatScreen');
+      requireSubstance(t, 'NextDayRepeat', 'Not played yet');
+      if (await tapIfPossible(
+            t,
+            find.byKey(const Key('repeat-play-memory')),
+          ) &&
+          await waitFor(t, find.byKey(const Key('repeat-practice-slot')))) {
+        noteHost(t, '26 bar again → bar run', 'RepeatRunScreen');
+      }
+    }
     await t.pumpWidget(const SizedBox());
     await t.runAsync(rig.audio.dispose);
+    await t.runAsync(repeatRig.audio.dispose);
     bind.platformDispatcher.views.first.physicalSize = const Size(375, 812);
 
     // ignore: avoid_print
@@ -1047,6 +1091,8 @@ void main() {
       'MicrophoneHealthScreen',
       // O2-155: the voice screen, from the lesson page.
       'VoiceTaskScreen',
+      // O2-079: the bar that comes back, from the stage; its run from there.
+      'NextDayRepeatScreen', 'RepeatRunScreen',
     };
     expect(
       handWritten.difference(candidates),

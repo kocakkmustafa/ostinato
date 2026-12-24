@@ -195,6 +195,24 @@
    "yükleniyor": "lib/app/practice/loop/practice_loop_screen.dart «_starting = true» başlatma korumalı",
    "çevrimdışı": "YOK — salt yerel ekran: ağ çağrısı yok (çevrimdışı iken davranış değişmez)"
   },
+  "NextDayRepeatScreen": {
+   "dosya": "lib/app/stage/next_day_repeat_screen.dart",
+   "tür": "menü",
+   "yol": "StageHome > Bar again",
+   "boş": "lib/app/stage/next_day_repeat_screen.dart «NextDayRepeatCopy.notPlayed» deneme ve cevap satırları henüz çalınmadı der",
+   "hata": "lib/app/stage/next_day_repeat_screen.dart «NextDayRepeatCopy.unclearHelp» duyulamayan deneme: açıklama + kurulum ve kendim çaldım yolu",
+   "yükleniyor": "YOK — ölçü ve kayıt sahneden hazır gelir, senkron çizilir",
+   "çevrimdışı": "YOK — salt yerel ekran: ağ çağrısı yok (çevrimdışı iken davranış değişmez)"
+  },
+  "RepeatRunScreen": {
+   "dosya": "lib/app/stage/next_day_repeat_screen.dart",
+   "tür": "menü",
+   "yol": "StageHome > Bar again > Bar run",
+   "boş": "YOK — tek ölçü her zaman vardır; pratik düğmeyle başlar",
+   "hata": "lib/app/stage/next_day_repeat_screen.dart «StageCopy.startNotVerified» başlatma denetimi başarısızsa neden yazılır; pratiğin kendi hatası PracticeLoopScreen satırında",
+   "yükleniyor": "lib/app/practice/loop/practice_loop_screen.dart «_starting = true» başlatma korumalı (içindeki PracticeLoopScreen)",
+   "çevrimdışı": "lib/app/stage/next_day_repeat_screen.dart «StageCopy.startNotVerified» ücretli derste sahnenin başlatma denetimi doğrulanamazsa pratik başlamaz ve bunu söyler"
+  },
   "OstinatoMembershipPage": {
    "dosya": "lib/app/ostinato_membership_page.dart",
    "tür": "menü",

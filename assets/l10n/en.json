@@ -12115,6 +12115,9 @@
 "1817e5b42317b232":"The microphone is not allowed, so nothing is measured. The metronome and the reference work; the tuner needs the microphone. You can allow it in Settings.",
 "2c55a889a8d85237":"The checkpoint passes at the target tempo, ♩=80. Slower runs are practice.",
 "4c863e59261916b0":"Each day you practise counts as one session. When the app listens to you play, a run counts if it lasts at least one minute. A finished set of questions, a lesson you mark done and “I played outside the app” count too. A freeze covers a short week automatically; every 5 goal weeks add one. This stays on this device.",
+"94000d2aa0512b0d":"Share four usage events with Yula Lab",
+"a1505e3dbf71f37e":"Off by default. When on, the app tells Yula Lab that one of four things happened: you finished your first lesson, you opened the app on the seventh day after it, a subscription you chose has started, or “Restore purchases” brought a membership back. Each message holds the name of the event, the app name and version, iOS or Android, and a random code that is made new every time the app starts and is never saved. No account detail, lesson, result or recording is sent. On this device the app keeps the day of your first lesson, until you next open the app on or after that seventh day, and a note not to count a first lesson again. Switching this off removes both. What cannot be sent at that moment is not sent later. This choice is separate from crash reports.",
+"c99d0cec2939fd7f":"Only for signed-in people who are 18 or older. Signing out or changing the account switches it off.",
 "7b6662133c3f03f1":"Microphone permission is missing. Tap “Start with permission” and allow it when the phone asks. Lessons work without it.",
 "ddc10d8f4dd59d3e":"Microphone permission is missing. Tap “Allow the microphone” and allow it when the phone asks. You can also do all of this by tapping."
 }

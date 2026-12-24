@@ -18,6 +18,7 @@ import 'package:ostinato/app/account_removal/account_removal_dialogs.dart';
 import 'package:ostinato/app/account_removal/removal_receipt.dart';
 import 'package:ostinato/app/account_removal/removal_receipt_view.dart';
 import 'package:ostinato/app/content.dart';
+import 'package:ostinato/app/crash_report/crash_report_copy.dart';
 import 'package:ostinato/app/crash_report/crash_report_setting_card.dart';
 import 'package:ostinato/app/crash_report/stored_crash_report_consent.dart';
 import 'package:ostinato/app/cue_text.dart';
@@ -47,6 +48,7 @@ import 'package:ostinato/app/stage/stage_intro_screen.dart';
 import 'package:ostinato/app/sync/progress_sync.dart';
 import 'package:ostinato/main.dart' show OstinatoHome;
 import 'package:ostinato_posture/ostinato_posture.dart';
+import 'package:ostinato/app/usage_events/usage_event_copy.dart';
 import 'package:ostinato/app/voice/voice_line.dart';
 import 'package:ostinato/app/voice/voice_rules.dart';
 import 'package:ostinato/app/voice/voice_state.dart';
@@ -251,8 +253,15 @@ void main() {
   // here itself, in both states, at every matrix scale and language.
   for (final lang in overflowLanguages) {
     for (final scale in overflowScales) {
-      for (final on in <bool>[false, true]) {
-        final id = 'crash-report-card [$lang]/${scale}x/${on ? 'on' : 'off'}';
+      // O2-131: the usage events are the same card with longer texts.
+      for (final (on, usage) in [
+        (false, false),
+        (true, false),
+        (false, true),
+      ]) {
+        final id =
+            '${usage ? 'usage-events' : 'crash-report'}-card [$lang]/${scale}x/'
+            '${on ? 'on' : 'off'}';
         testWidgets(id, (t) async {
           final choice = _CardChoice(on);
           await pumpOverflowScreen(
@@ -262,6 +271,15 @@ void main() {
                 child: CrashReportSettingCard(
                   choice: choice,
                   isRestricted: () async => false,
+                  title: usage
+                      ? UsageEventCopy.settingTitle
+                      : CrashReportCopy.settingTitle,
+                  body: usage
+                      ? UsageEventCopy.settingBody
+                      : CrashReportCopy.settingBody,
+                  who: usage
+                      ? UsageEventCopy.settingWho
+                      : CrashReportCopy.settingWho,
                 ),
               ),
             ),
