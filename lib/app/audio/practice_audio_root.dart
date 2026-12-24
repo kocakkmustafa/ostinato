@@ -1271,7 +1271,9 @@ class _OstinatoAudioRootState extends State<OstinatoAudioRoot>
         ? widget.builder?.call(_navigatorHost) ?? widget.child!
         : null;
     return Stack(
-      alignment: Alignment.topLeft,
+      // Above the app there is no reading direction yet, and every child fills
+      // the stack, so the alignment has to be one that needs none.
+      alignment: Alignment.center,
       fit: StackFit.expand,
       children: [
         if (app != null)
