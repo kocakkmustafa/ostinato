@@ -159,16 +159,31 @@ void main() {
   test('what the closed words stand for is still closed', () {
     // When one of these opens, the texts are written again and its words leave
     // the list above.
-    // O2-078 took the two camera switches out: the camera part is always there.
-    // The paper says so, and says that the texts do not name it.
+    // O2-078 took the two camera switches out: the camera part of these seven
+    // lessons is always there. A switch that comes back, or another lesson,
+    // means that the texts are read again. That the texts do not name the
+    // camera is held above, in each language.
     expect(
-      File('lib/app/ostinato_release_policy.dart').readAsStringSync(),
-      isNot(contains('ostinatoCamera')),
+      RegExp(
+        r'^const .*camera',
+        caseSensitive: false,
+        multiLine: true,
+      ).hasMatch(
+        File('lib/app/ostinato_release_policy.dart').readAsStringSync(),
+      ),
+      isFalse,
     );
-    expect(v1CameraLessons.length + v1MirrorRehearsals.length, 7);
     expect(
-      _file,
-      contains('The texts were not changed for it and do not name it.'),
+      <String>{...v1CameraLessons.keys, ...v1MirrorRehearsals.keys},
+      {
+        'gtr-s1-m01-02',
+        'gtr-s1-m01-03',
+        'gtr-s1-m03-07',
+        'gtr-s2-m06-01',
+        'gtr-s2-m06-02',
+        'gtr-s2-m08-05',
+        'gtr-s3-m12-01',
+      },
     );
     expect(ostinatoVoiceAvailable, isFalse);
     expect(ostinatoPianoAvailable, isFalse);

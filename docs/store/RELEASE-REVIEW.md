@@ -111,7 +111,8 @@ open today.
 - Uygulama dışı hesap silme adayı:
   <https://yulalab.com/privacy/motion#motion-account-deletion>
 - Apple source manifesti: EmailAddress, Name, UserID, OtherDiagnosticData,
-  CoarseLocation, OtherDataTypes; altısı AppFunctionality, linked, tracking=false.
+  CoarseLocation, OtherDataTypes, PurchaseHistory, DeviceID, ProductInteraction;
+  dokuzu AppFunctionality, linked, tracking=false.
 - Kamera/mikrofon ve yerel ilerleme için bu yolda cihaz dışına collection
   bildirilmez. Auth/provider günlükleri yerel RAM işlemiyle karıştırılmaz.
 - Tarihsel IPA4 içinde dokuz privacy manifesti vardır; root manifest güncel
