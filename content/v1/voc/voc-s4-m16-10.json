@@ -54,8 +54,8 @@
       "A5"
     ],
     "task": {
-      "en": "First answer 3 on-screen questions about the form: pick the row of chords for a given line, or name the chord in a given bar. Then listen to the sample and sing the 12-bar melody on 'doo' or 'la' at ♩=70, counting the bars in your head.",
-      "tr": "Önce biçimle ilgili ekrandaki 3 soruyu yanıtla: verilen satırın akorlarını seç ya da verilen ölçünün akorunu söyle. Sonra örneği dinle ve ölçüleri kafanda sayarak 12 ölçülük ezgiyi ♩=70'te 'du' ya da 'la' ile söyle."
+      "en": "First answer 3 on-screen questions about the form: put its three lines in order, then name the chord in two given bars. Then listen to the sample and sing the 12-bar melody on 'doo' or 'la' at ♩=70, counting the bars in your head.",
+      "tr": "Önce biçimle ilgili ekrandaki 3 soruyu yanıtla: üç satırı sıraya koy, sonra verilen iki ölçünün akorunu söyle. Sonra örneği dinle ve ölçüleri içinden sayarak 12 ölçülük ezgiyi ♩=70'te 'du' ya da 'la' ile söyle."
     },
     "sequence": "1-b3-1:h | b7,-1:h. | 1-b3-4-5 | 5:w | 4-5-4-b3 | 4:h b3:h | 1-b3-1:h | 1:w | 5:h 4:q 5:q | 4:q b3:q 4:h | b3-1:h. | 5,:h hr",
     "tempo": {

@@ -52,8 +52,8 @@
       "A3"
     ],
     "task": {
-      "en": "Run 1, measured: play the melody on screen alone, the first section twice and then the second section, 16 bars. Work in four-bar phrases with the click, then play all 16 bars at ♩=66. Run 2, not measured: play the 16 bars as written, with the eighth-note accompaniment under the melody.",
-      "tr": "1. çalış, ölçülür: ekrandaki ezgiyi tek başına çal; ilk bölüm iki kez, sonra ikinci bölüm, 16 ölçü. Klikle dört ölçülük cümlelerle çalış, sonra 16 ölçünün tamamını ♩=66'da çal. 2. çalış, ölçülmez: 16 ölçüyü yazıldığı gibi, ezginin altındaki sekizlik eşlikle çal."
+      "en": "Run 1, measured: play the melody on screen alone, the first section twice and then the second section, 16 bars. Work in four-bar phrases with the click, then play all 16 bars at ♩=66. Run 2, not measured: from your own copy of the score, play the 16 bars with the eighth-note accompaniment under the melody.",
+      "tr": "1. çalış, ölçülür: ekrandaki ezgiyi tek başına çal; ilk bölüm iki kez, sonra ikinci bölüm, 16 ölçü. Klikle dört ölçülük cümlelerle çalış, sonra 16 ölçünün tamamını ♩=66'da çal. 2. çalış, ölçülmez: 16 ölçüyü kendi notandan, ezginin altındaki sekizlik eşlikle çal."
     },
     "sequence": "4/4: hr C4 C4 | B3 B3 D4 D4 | C4 C4 E4 E4 | F4 F4 B3 B3 | C4:h C4 C4 | B3 B3 D4 D4 | C4 C4 E4 E4 | F4 F4 B3 B3 | C4:h E4 E4 | F4 F4 E4 E4 | F4 F4 F#4 F#4 | G4 G4 F#4 F#4 | G4:h C4 C4 | B3 B3 D4 D4 | C4 C4 E4 E4 | F4 F4 B3 B3 | C4:h hr",
     "tempo": {
