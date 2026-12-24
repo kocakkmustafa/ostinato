@@ -33,22 +33,22 @@ const Map<String, String> _headings = <String, String>{
   'zh-Hans': '简体中文',
 };
 
-/// Camera, piano, voice as a course, and sync, in each language.
+/// Camera, piano, voice as a course, music keyboard and sync, in each language.
 const Map<String, String> _closedWords = <String, String>{
-  'en': r'camera|piano|voice|vocal|singing|sync',
-  'tr': r'kamera|piyano|vokal|şan |eşitle',
-  'ar': r'كاميرا|بيانو|غناء|مزامنة',
-  'de': r'kamera|klavier|gesang|stimme\b|synchron',
-  'es-419': r'cámara|piano|voz|canto|sincroniz',
-  'fr': r'caméra|piano|voix|chant|synchronis',
-  'hi': r'कैमर|पियानो|गायन|सिंक',
-  'id': r'kamera|piano|vokal|sinkron',
-  'it': r'fotocamera|pianoforte|voce|canto|sincronizz',
-  'ja': r'カメラ|ピアノ|ボーカル|歌|同期',
-  'ko': r'카메라|피아노|보컬|노래|동기화',
-  'pl': r'kamer|aparat|fortepian|pianin|śpiew|synchroniz',
-  'pt-BR': r'câmera|piano|voz|canto|sincroniz',
-  'zh-Hans': r'相机|摄像头|钢琴|声乐|人声|同步',
+  'en': r'camera|piano|voice|vocal|singing|sync|keyboard',
+  'tr': r'kamera|piyano|vokal|şan |\bses\b|eşitle|senkron|klavye',
+  'ar': r'كاميرا|بيانو|غناء|صوت|مزامنة|لوحة مفاتيح|لوحة المفاتيح',
+  'de': r'kamera|klavier|gesang|stimme\b|synchron|keyboard|tastatur',
+  'es-419': r'cámara|piano|\bvoz\b|\bcanto\b|sincroniz|teclado',
+  'fr': r'caméra|piano|\bvoix\b|\bchant\b|synchronis|clavier',
+  'hi': r'कैमर|पियानो|गायन|आवाज़|सिंक|कीबोर्ड',
+  'id': r'kamera|piano|vokal|suara|sinkron|keyboard',
+  'it': r'fotocamera|pianoforte|\bvoce\b|\bcanto\b|sincronizz|tastiera',
+  'ja': r'カメラ|ピアノ|ボーカル|声|歌|同期|キーボード|鍵盤',
+  'ko': r'카메라|피아노|보컬|목소리|노래|동기화|키보드|건반',
+  'pl': r'kamer|aparat|fortepian|pianin|śpiew|\bgłos|synchroniz|klawiatur',
+  'pt-BR': r'câmera|piano|\bvoz\b|\bcanto\b|sincroniz|teclado',
+  'zh-Hans': r'相机|摄像头|钢琴|声乐|人声|同步|键盘',
 };
 
 const UiCopy _help = ('Help and feedback', 'Yardım ve geri bildirim');
@@ -107,31 +107,36 @@ void main() {
         expect('\n• '.allMatches(text).length, 5, reason: 'five points');
       });
 
-      test('the quoted buttons are the app\'s own texts', () {
-        for (final copy in <UiCopy>[
-          StageCopy.play,
-          EarWeakPointsCopy.action,
-          _help,
-        ]) {
-          final label = RegExp.escape(_appText(tag, copy));
-          expect(
-            RegExp('["\'„“«「]\\s?$label\\s?["\'“”»」]').hasMatch(_text(tag)),
-            isTrue,
-            reason: '$tag: ${copy.$1} = $label',
-          );
-        }
+      test('quotes exactly three buttons, the app\'s own texts', () {
+        final quotes = <String>[
+          for (final m in RegExp(
+            '"([^"]+)"|\'([^\']+)\'|„([^“”]+)[“”]|“([^”]+)”|«([^»]+)»|「([^」]+)」',
+          ).allMatches(_text(tag)))
+            <int>[1, 2, 3, 4, 5, 6].map(m.group).nonNulls.single.trim(),
+        ];
+        expect(quotes, <String>[
+          for (final copy in <UiCopy>[
+            StageCopy.play,
+            EarWeakPointsCopy.action,
+            _help,
+          ])
+            _appText(tag, copy),
+        ]);
       });
 
       test('no lesson number: only "2.0" and "level 1"', () {
         expect(
-          RegExp(r'\d+(\.\d+)?').allMatches(_text(tag)).map((m) => m.group(0)),
+          RegExp(
+            r'\p{Nd}+(\.\p{Nd}+)?',
+            unicode: true,
+          ).allMatches(_text(tag)).map((m) => m.group(0)),
           <String>['2.0', '1'],
         );
       });
 
       test('names nothing that is closed in this version', () {
         final hit = RegExp(
-          _closedWords[tag]!,
+          '${_closedWords[tag]!}|midi',
           caseSensitive: false,
         ).firstMatch(_text(tag));
         expect(hit?.group(0), isNull);
@@ -151,6 +156,8 @@ void main() {
     expect(ostinatoCameraLessonsOpen, isFalse);
     expect(ostinatoCameraPracticeAvailable, isFalse);
     expect(ostinatoProgressSyncAvailable, isFalse);
+    expect(ostinatoMidiKeyboardAvailable, isFalse);
+    expect(ostinatoMidiBluetoothAvailable, isFalse);
     expect(ostinatoOpenInstruments, <String>{'guitar'});
   });
 }

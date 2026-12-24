@@ -1,6 +1,6 @@
 # What's new in 2.0: store text draft (OST-081)
 
-**Draft.** Written 2026-12-17 against `main` at `f7090fbe` (app `2.0.0+13`). Nothing was entered in any store panel. The final lesson count belongs to the release candidate: the numbers in the two descriptions are measured by `tool/count_lessons.py` and kept in step by `python3 tool/lesson_tool.py sync`; the what's-new text carries no lesson number on purpose. Only features that are open on this main with every closed flag closed are claimed (`docs/release/FEATURE-INVENTORY-2.0.md`).
+**Draft.** Texts renewed 2026-12-24 (see "The three release fields of 2.0"). First written 2026-12-17 against `main` at `f7090fbe` (app `2.0.0+13`). Nothing was entered in any store panel. The final lesson count belongs to the release candidate: the numbers in the two descriptions are measured by `tool/count_lessons.py` and kept in step by `python3 tool/lesson_tool.py sync`; the what's-new text carries no lesson number on purpose. Only features that are open on this main with every closed flag closed are claimed (`docs/release/FEATURE-INVENTORY-2.0.md`).
 
 **Base for "new".** A line is "new" only if it is absent from what a 1.x user already has: the shipped 1.0.2 tree (`origin/release/1.0.2`; the `docs/store/listing.json` on that branch is an old draft and is not used) and the live App Store 1.0.2 text read on 2026-12-03 (`scratch/2026-12-01-ostinato-orchestration/asc-1.0.2-canli-metin-2026-12-03.json`). The live text already says: 240 guitar and 50 ear training lessons, play along with a click and a scrolling tab with every note marked, ear drills, clapping lessons, level tests part by part, tuner with alternate tunings, setup wizard, streak and weekly goal, left-handed and colour-blind display. None of those is news. What could not be proven absent in 1.0.2 is left out (see the end). The other 12 languages (slice 2, OST-081) carry the same lines in their own words, written from the English text; none was reviewed by a native speaker.
 
@@ -9,7 +9,7 @@
 ```
 Ostinato 2.0 adds more to practise.
 
-• Home now opens on the lesson you continue. Tap "Play" to start.
+• Home now opens on your guitar lesson. Tap "Play" to start.
 • More lessons in both the guitar course and the ear training course.
 • More free lessons: level 1 of each course is longer.
 • Ear training now lists the drills you found tricky, with a "Practise again" button.
@@ -21,7 +21,7 @@ Ostinato 2.0 adds more to practise.
 ```
 Ostinato 2.0 pratik yapacağın daha fazla ders getiriyor.
 
-• Ana ekran artık devam ettiğin dersle açılır. Başlamak için "Çal"a dokun.
+• Ana ekran artık gitar dersinle açılır. Başlamak için "Çal"a dokun.
 • Gitar kursunda da kulak eğitimi kursunda da daha fazla ders var.
 • Daha fazla ücretsiz ders: her kursun 1. seviyesi daha uzun.
 • Kulak eğitimi artık zorlandığın alıştırmaları "Yeniden çalış" düğmesiyle listeliyor.
@@ -33,7 +33,7 @@ Ostinato 2.0 pratik yapacağın daha fazla ders getiriyor.
 ```
 يضيف Ostinato 2.0 المزيد لتتدرّب عليه.
 
-• تفتح الشاشة الرئيسية الآن على الدرس الذي تتابعه. المس «تشغيل» للبدء.
+• تفتح الشاشة الرئيسية الآن على درس الغيتار الخاص بك. المس «تشغيل» للبدء.
 • المزيد من الدروس في دورة الغيتار ودورة تدريب الأذن.
 • المزيد من الدروس المجانية: المستوى 1 في كل دورة أطول الآن.
 • يعرض تدريب الأذن الآن التمارين التي وجدتها صعبة، مع زر «أعد التمرين».
@@ -45,7 +45,7 @@ Ostinato 2.0 pratik yapacağın daha fazla ders getiriyor.
 ```
 Ostinato 2.0 bringt mehr zum Üben.
 
-• Der Startbildschirm öffnet sich jetzt mit der Lektion, die du fortsetzt. Tippe auf „Starten“, um zu beginnen.
+• Der Startbildschirm öffnet sich jetzt mit deiner Gitarrenlektion. Tippe auf „Starten“, um zu beginnen.
 • Mehr Lektionen im Gitarrenkurs und im Kurs Gehörbildung.
 • Mehr kostenlose Lektionen: Stufe 1 jedes Kurses ist länger.
 • Die Gehörbildung listet jetzt die Übungen auf, die dir schwerfielen, mit der Schaltfläche „Noch einmal üben“.
@@ -57,7 +57,7 @@ Ostinato 2.0 bringt mehr zum Üben.
 ```
 Ostinato 2.0 trae más para practicar.
 
-• La pantalla de inicio ahora se abre en la lección que continúas. Toca "Reproducir" para empezar.
+• La pantalla de inicio ahora se abre en tu lección de guitarra. Toca "Reproducir" para empezar.
 • Más lecciones en el curso de guitarra y en el de entrenamiento auditivo.
 • Más lecciones gratis: el nivel 1 de cada curso es más largo.
 • El entrenamiento auditivo ahora enumera los ejercicios que se te hicieron difíciles, con un botón "Practicar de nuevo".
@@ -69,7 +69,7 @@ Ostinato 2.0 trae más para practicar.
 ```
 Ostinato 2.0 apporte plus de choses à pratiquer.
 
-• L’accueil s’ouvre désormais sur la leçon que tu poursuis. Touche « Lancer » pour commencer.
+• L’accueil s’ouvre désormais sur ta leçon de guitare. Touche « Lancer » pour commencer.
 • Plus de leçons dans les cours de guitare et de formation de l’oreille.
 • Plus de leçons gratuites : le niveau 1 de chaque cours est plus long.
 • La formation de l’oreille liste maintenant les exercices qui t’ont posé problème, avec un bouton « Pratiquer à nouveau ».
@@ -81,7 +81,7 @@ Ostinato 2.0 apporte plus de choses à pratiquer.
 ```
 Ostinato 2.0 में अभ्यास के लिए और ज़्यादा सामग्री है।
 
-• होम स्क्रीन अब उसी पाठ पर खुलती है जिसे आप जारी रखते हैं। शुरू करने के लिए "चलाएँ" पर टैप करें।
+• होम स्क्रीन अब आपके गिटार पाठ पर खुलती है। शुरू करने के लिए "चलाएँ" पर टैप करें।
 • गिटार कोर्स और कान के प्रशिक्षण कोर्स, दोनों में और पाठ।
 • और ज़्यादा मुफ़्त पाठ: हर कोर्स का स्तर 1 अब पहले से लंबा है।
 • कान का प्रशिक्षण अब वे अभ्यास सूचीबद्ध करता है जिनमें आपको मुश्किल हुई, साथ में "फिर से अभ्यास करें" बटन।
@@ -93,7 +93,7 @@ Ostinato 2.0 में अभ्यास के लिए और ज़्य�
 ```
 Ostinato 2.0 hadir dengan lebih banyak bahan latihan.
 
-• Layar utama kini terbuka di pelajaran yang kamu lanjutkan. Ketuk "Putar" untuk mulai.
+• Layar utama kini terbuka di pelajaran gitarmu. Ketuk "Putar" untuk mulai.
 • Lebih banyak pelajaran di kursus gitar dan kursus latihan pendengaran.
 • Lebih banyak pelajaran gratis: level 1 setiap kursus kini lebih panjang.
 • Latihan pendengaran kini menampilkan daftar latihan yang terasa sulit bagimu, dengan tombol "Berlatih lagi".
@@ -105,7 +105,7 @@ Ostinato 2.0 hadir dengan lebih banyak bahan latihan.
 ```
 Ostinato 2.0 porta più cose su cui esercitarti.
 
-• La schermata iniziale ora si apre sulla lezione che stai seguendo. Tocca «Avvia» per iniziare.
+• La schermata iniziale ora si apre sulla tua lezione di chitarra. Tocca «Avvia» per iniziare.
 • Più lezioni nel corso di chitarra e in quello di educazione dell’orecchio.
 • Più lezioni gratuite: il livello 1 di ogni corso è più lungo.
 • L’educazione dell’orecchio ora elenca gli esercizi che hai trovato difficili, con un pulsante «Esercitati di nuovo».
@@ -117,7 +117,7 @@ Ostinato 2.0 porta più cose su cui esercitarti.
 ```
 Ostinato 2.0では、練習できる内容が増えました。
 
-• ホーム画面は、続きのレッスンから始まるようになりました。「再生」をタップすると始まります。
+• ホーム画面は、ギターのレッスンから始まるようになりました。「再生」をタップすると始まります。
 • ギターコースと耳のトレーニングコースの、どちらもレッスンが増えました。
 • 無料のレッスンが増えました。各コースのレベル1が長くなっています。
 • 耳のトレーニングに、難しかった練習の一覧と「もう一度練習する」ボタンが加わりました。
@@ -129,7 +129,7 @@ Ostinato 2.0では、練習できる内容が増えました。
 ```
 Ostinato 2.0에는 연습할 내용이 더 많아졌습니다.
 
-• 이제 홈 화면이 이어서 할 레슨으로 열립니다. '재생'을 탭하면 시작합니다.
+• 이제 홈 화면이 기타 레슨으로 열립니다. '재생'을 탭하면 시작합니다.
 • 기타 코스와 청음 훈련 코스 모두 레슨이 늘었습니다.
 • 무료 레슨이 늘었습니다. 각 코스의 레벨 1이 더 길어졌습니다.
 • 청음 훈련에서 어려웠던 연습을 목록으로 보여 주고, '다시 연습' 버튼을 제공합니다.
@@ -141,7 +141,7 @@ Ostinato 2.0에는 연습할 내용이 더 많아졌습니다.
 ```
 Ostinato 2.0 daje więcej do ćwiczenia.
 
-• Ekran główny zaczyna się teraz od lekcji, którą kontynuujesz. Dotknij „Odtwórz”, aby zacząć.
+• Ekran główny zaczyna się teraz od twojej lekcji gitary. Dotknij „Odtwórz”, aby zacząć.
 • Więcej lekcji w kursie gitary i w kursie kształcenia słuchu.
 • Więcej bezpłatnych lekcji: poziom 1 każdego kursu jest dłuższy.
 • Kształcenie słuchu pokazuje teraz listę ćwiczeń, które sprawiły ci trudność, z przyciskiem „Ćwicz jeszcze raz”.
@@ -153,7 +153,7 @@ Ostinato 2.0 daje więcej do ćwiczenia.
 ```
 O Ostinato 2.0 traz mais coisas para praticar.
 
-• A tela inicial agora abre na aula que você continua. Toque em "Tocar" para começar.
+• A tela inicial agora abre na sua aula de violão. Toque em "Tocar" para começar.
 • Mais aulas no curso de violão e no curso de percepção musical.
 • Mais aulas gratuitas: o nível 1 de cada curso ficou mais longo.
 • A percepção musical agora lista os exercícios que foram difíceis para você, com um botão "Praticar de novo".
@@ -165,8 +165,8 @@ O Ostinato 2.0 traz mais coisas para praticar.
 ```
 Ostinato 2.0 增加了更多可练习的内容。
 
-• 首页现在会直接打开你要继续的课程。点按“播放”开始。
-• 吉他课程和练耳课程都有了更多节课。
+• 首页现在会直接打开你的吉他课程。点按“播放”开始。
+• 吉他课程和练耳课程都新增了多节课。
 • 免费课程更多了：每门课程的第 1 级更长。
 • 练耳现在会列出你觉得难的练习，并提供“再练一次”按钮。
 • 设置中新增“帮助与反馈”一行，可打开支持页面。
@@ -198,7 +198,7 @@ Read at `1b973163` with every switch of `lib/app/ostinato_release_policy.dart` a
 | pt-BR | Ostinato: Prática musical |
 | zh-Hans | Ostinato：音乐练习 |
 
-The first point is new since 2026-12-24: it says what the first two sentences of the app's own page "Home has changed" say (`lib/app/first_minutes/first_minutes_copy.dart`, `StageIntroCopy.body`), which a person who updates sees once. The main screen is the root of the app (O2-072, inventory row "Stage home"); `origin/release/1.0.2` has no `lib/app/stage/`. Nothing was entered in a store panel. No native speaker has read the texts.
+The first point is new since 2026-12-24. It says "your guitar lesson" on purpose: the main screen reads the guitar course only, so "the lesson you continue" (the words of the app's own page "Home has changed") is not true for a person who practises only ear training. Nothing was entered in a store panel. No native speaker has read the texts.
 
 ## What's-new claim to evidence (1.0.2 column and main column)
 
@@ -206,11 +206,12 @@ Counts below are file counts under `content/v1/<course>/`, test files (`*-test.j
 
 | Claim | 1.0.2 (shipped; how absence was shown) | main (open) |
 |---|---|---|
+| Home opens on your guitar lesson, "Play" starts it | `origin/release/1.0.2` has no `lib/app/stage/` | The main screen is the root of the app (`lib/main.dart:518`); it reads the guitar course (`lib/app/stage/stage_home_screen.dart:680`, default course of `V1CourseCatalog.load`); "Play" is `StageCopy.play`; inventory row "Stage home" (open) |
 | More guitar lessons | `origin/release/1.0.2`: 240 files, 5 are tests, so 235 lessons; the live text says 240 (it counts tests too) | 273 files, 5 tests, 268 lessons (`python3 tool/count_lessons.py`): 33 more lessons. Row "Guitar course" (open) |
 | More ear training lessons | `origin/release/1.0.2`: 50 files, 2 tests, 48 lessons; the live text says 50 | 71 files, 2 tests, 69 lessons: 21 more lessons. Row "Ear course" (open) |
 | Level 1 of each course is longer (so more is free) | Level 1 = `<course>-s1-*` lesson files: guitar 39, ear 24 (`git ls-tree` on the 1.0.2 tree); live text says 40 and 25 lessons | guitar 48, ear 33 (measured by `tools/validate_store_listing_counts.py`, which the description numbers follow); free scope `lib/app/course_access.dart:15-18` |
-| Ear training lists drills you found tricky, with "Practise again" | `git grep -i "found tricky" origin/release/1.0.2 -- lib assets/l10n` finds nothing; `ear_weak_points*` is not in the 1.0.2 `lib` | `lib/app/course/ear_weak_points_copy.dart:14,25`; card shown by `lib/app/practice/loop/v1_practice_list_screen.dart:519`; inventory row "Ear weak points and review due" (open) |
-| Settings "Help and feedback" row opens the support page | `git grep -i "help and feedback" origin/release/1.0.2 -- lib assets/l10n/en.json` finds nothing; no `settings_help_row.dart` | `lib/app/screens/settings_help_row.dart:88`, placed in Settings at `lib/app/screens/settings_screen.dart:142`; string in `assets/l10n/en.json` |
+| Ear training lists drills you found tricky, with "Practise again" | `git grep -i "found tricky" origin/release/1.0.2 -- lib assets/l10n` finds nothing; `ear_weak_points*` is not in the 1.0.2 `lib` | `lib/app/course/ear_weak_points_copy.dart:14,25`; card shown by `lib/app/practice/loop/v1_practice_list_screen.dart:625`; inventory row "Ear weak points and review due" (open) |
+| Settings "Help and feedback" row opens the support page | `git grep -i "help and feedback" origin/release/1.0.2 -- lib assets/l10n/en.json` finds nothing; no `settings_help_row.dart` | `lib/app/screens/settings_help_row.dart:88`, placed in Settings at `lib/app/screens/settings_screen.dart:188`; string in `assets/l10n/en.json` |
 
 ## Left out of the what's-new text (not provable as new)
 
