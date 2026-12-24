@@ -112,6 +112,27 @@ class _Launch {
   RemovalReceipts get receipts => connection.removalReceipts!;
   String? get signedInAs => client.auth.currentUser?.id;
 
+  /// The start does not wait for the files an earlier run left, and shows the
+  /// receipt when it comes: this waits for the same notification.
+  Future<void> firstReceipt() async {
+    final came = Completer<void>();
+    void look() {
+      if (receipts.value != null && !came.isCompleted) came.complete();
+    }
+
+    receipts.addListener(look);
+    look();
+    await came.future;
+    receipts.removeListener(look);
+  }
+
+  /// The same for somebody else's leftover, of which no receipt is shown.
+  Future<void> leftoverGone(String name) async {
+    while (Directory('${root.path}/accounts/$name').existsSync()) {
+      await Future<void>.delayed(const Duration(milliseconds: 1));
+    }
+  }
+
   static Future<_Launch> start(
     Directory root, {
     _Server? server,
@@ -492,6 +513,7 @@ void main() {
       final next = await _Launch.start(root, signedInAs: null);
       addTearDown(next.close);
       await next.settle();
+      await next.firstReceipt();
       expect(next.receipts.value!.finished, isTrue);
       await _expectOnlyOthersLeft(root);
     });
@@ -505,6 +527,7 @@ void main() {
       final next = await _Launch.start(root, signedInAs: _bob);
       addTearDown(next.close);
       await next.settle();
+      await next.leftoverGone('$_alice.removing-1');
       expect(
         (await OstinatoMembershipRecordStore(directory: root).read())!.userId,
         _bob,
@@ -527,6 +550,7 @@ void main() {
       final next = await _Launch.start(root);
       addTearDown(next.close);
       expect(next.signedInAs, _alice);
+      await next.firstReceipt();
       expect(next.receipts.value!.finished, isTrue);
       await _expectOnlyOthersLeft(root);
     });
@@ -563,6 +587,7 @@ void main() {
       addTearDown(next.close);
       await next.settle();
       expect(next.signedInAs, isNull);
+      await next.firstReceipt();
       await _expectOnlyOthersLeft(root);
       expect(next.receipts.value!.finished, isTrue);
     });
@@ -577,6 +602,7 @@ void main() {
       addTearDown(next.close);
       await next.settle();
       expect(next.signedInAs, isNull);
+      await next.firstReceipt();
       await _expectOnlyOthersLeft(root);
     });
 
@@ -588,6 +614,7 @@ void main() {
       final next = await _Launch.start(root, signedInAs: _bob);
       addTearDown(next.close);
       await next.settle();
+      await next.leftoverGone('$_alice.removing-1');
       expect(next.signedInAs, _bob);
       expect(next.server.calls, isNot(contains('logout')));
       await _expectOnlyOthersLeft(root);
@@ -703,6 +730,7 @@ void main() {
 
       final next = await _Launch.start(root, signedInAs: null);
       addTearDown(next.close);
+      await next.firstReceipt();
       expect(next.receipts.value!.kind, RemovalKind.accountDeleted);
       expect(next.receipts.value!.finished, isTrue);
       await _expectOnlyOthersLeft(root);
@@ -744,6 +772,7 @@ void main() {
         signedInAs: null,
       );
       addTearDown(launch.close);
+      await launch.firstReceipt();
       expect(launch.receipts.value!.kind, RemovalKind.accountDeleted);
       expect(launch.receipts.value!.finished, isFalse);
       launch.server
