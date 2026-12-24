@@ -15,7 +15,6 @@ import 'package:ostinato/app/stage/stage_home_screen.dart';
 import 'package:ostinato/app/screens/v1_home_copy.dart';
 import 'package:ostinato/app/ui_copy.dart';
 import 'package:ostinato/main.dart';
-import 'package:ostinato/app/ostinato_release_policy.dart';
 import 'support/localized_widget_ready.dart';
 import 'support/stage_root.dart';
 
@@ -129,11 +128,11 @@ void main() {
         // YENİ-20: tek perde; veri ve sağlık beyanları aynı ekranda.
         expect(find.text(t(V1HomeCopy.cameraBody)), findsOneWidget);
         expect(find.text(t(V1HomeCopy.micBody)), findsOneWidget);
-        // Store review 2026-11-02 (screen 03): sync is closed in this
-        // release, so the card must not promise account sync.
-        expect(ostinatoProgressSyncAvailable, isFalse);
-        expect(find.text(t(V1HomeCopy.progressBodyLocal)), findsOneWidget);
-        expect(find.text(t(V1HomeCopy.progressBody)), findsNothing);
+        // Store review 2026-11-02 (screen 03): the card must not promise
+        // account sync. One text for sync off and on (O2-091).
+        expect(find.text(t(V1HomeCopy.progressBody)), findsOneWidget);
+        expect(t(V1HomeCopy.progressBody), isNot(contains('sync')));
+        expect(t(V1HomeCopy.progressBody), isNot(contains('eşitle')));
         expect(
           find.textContaining(
             language == 'tr'

@@ -71,7 +71,7 @@ The app's own code (`app:lib`, excluding the generated notices file) has one `.f
 | Age gate | File in the app support directory | Platform app sandbox; no extra encryption | `app:lib/app/age_gate_store.dart:18` |
 | Membership answer cache (answer only; no token or receipt) | File in the app support directory | App sandbox | `app:lib/app/membership_record_store.dart:30` |
 | Practice sessions, onboarding state | Files in the app support directory | App sandbox | `app:lib/app/session_store.dart:136`, `app:lib/app/onboarding_store.dart:29-30` |
-| Parental consent device token | File in the app support directory; the feature is closed (`app:lib/app/ostinato_release_policy.dart:114`) | App sandbox; hardening tracked internally | `app:lib/app/parental_consent/consent_token_store.dart:33` |
+| Parental consent device token | File in the app support directory; the feature is closed (`ostinatoParentalConsentEnabled` in `app:lib/app/ostinato_release_policy.dart`) | App sandbox; hardening tracked internally | `app:lib/app/parental_consent/consent_token_store.dart:33` |
 | Own recording (listen to your own take) | Temporary directory; deleted on leaving and swept at next launch | Temporary storage | `app:lib/app/practice/own_recording/own_recording.dart:27`, `app:lib/main.dart:49` |
 | Crash record | Not sent: with the flag closed consent answers no and the sender sends nothing | n/a (behind the flag: publishable key, never the session) | `app:lib/app/crash_report/crash_report_release.dart` |
 
