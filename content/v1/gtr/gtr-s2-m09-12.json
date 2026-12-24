@@ -23,8 +23,8 @@
       "tr": "2., 4., 6. ve 8. ölçü sonundaki uzun notaları tam süreleri boyunca çınlat. Cümle sonlarını onlar gösterir."
     },
     {
-      "en": "If one two-bar passage comes back with a different note, loop only those two bars, then play all eight again.",
-      "tr": "İki ölçülük bir bölüm farklı notayla dönerse yalnız o iki ölçüyü döngüle, sonra sekiz ölçünün hepsini yeniden çal."
+      "en": "If a try has a different note in one two-bar passage, loop only those two bars, then play all eight again.",
+      "tr": "Bir denemede iki ölçülük bir bölümde farklı nota çıkarsa yalnız o iki ölçüyü döngüle, sonra sekiz ölçünün hepsini yeniden çal."
     }
   ],
   "referenceAudio": {

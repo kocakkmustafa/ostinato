@@ -89,8 +89,8 @@
     }
   ],
   "adaptation": {
-    "en": "Sing each leap with the middle note filled in first, then sing the line as written.",
-    "tr": "Her atlamayı önce aradaki notayı doldurarak söyle, sonra satırı yazıldığı gibi söyle."
+    "en": "Sing each leap with the notes in between filled in first, then sing the line as written.",
+    "tr": "Her atlamayı önce aradaki notaları doldurarak söyle, sonra satırı yazıldığı gibi söyle."
   },
   "minutes": 10,
   "expertPending": true

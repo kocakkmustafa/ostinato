@@ -181,7 +181,6 @@ Not shown to anybody, and so not in the table: `pass.text`, `commonErrors`, `ada
 | M1 | Sings ten mixed intervals up and down, at least eight within 40 cents. | s2-m06-13 |
 | H8 | Warm up with the anchors before you start: do-re, do-mi, mi-sol, do-fa, do-sol. | s2-m06-13 |
 | M1 | The microphone checks your timing here. | s2-m07-01 +3 |
-| M5 | The tempo counts dotted quarters (big beats): ♩.=50; the screen counts quarter notes, so the same speed shows there as 75 BPM. | s2-m07-06 +2 |
 | M5 | The microphone hears where the vowel starts. | s2-m07-10 |
 | H3 | Don't shout or whisper to make the contrast. | s2-m08-01 |
 | M5 | The app follows only your pitch. | s2-m08-01 |
