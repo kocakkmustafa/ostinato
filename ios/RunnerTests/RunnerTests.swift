@@ -2281,8 +2281,9 @@ final class PracticeDuplexSessionTests: XCTestCase {
   }
 }
 
-final class DeviceOnlyFoldersTests: XCTestCase {
-  func testFoldersAreCreatedAndLeftOutOfTheBackup() throws {
+/// The camera summaries' folder and `device_only`.
+final class CameraSummaryFolderTests: XCTestCase {
+  func testFolderIsCreatedAndLeftOutOfTheBackup() throws {
     let support = FileManager.default.temporaryDirectory
       .appendingPathComponent(UUID().uuidString, isDirectory: true)
     defer { try? FileManager.default.removeItem(at: support) }
