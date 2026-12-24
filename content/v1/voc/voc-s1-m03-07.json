@@ -14,8 +14,8 @@
       "tr": "Üstten başlamak yeni bir beceridir: söylemeden önce üst notayı duyman gerekir."
     },
     {
-      "en": "The reference plays the starting note first. Hear it in your head, then start softly right on it.",
-      "tr": "Referans önce başlangıç notasını çalar. Onu kafanda duy, sonra yumuşakça tam üstünden başla."
+      "en": "The sample begins with the starting note. Hear it in your head, then start softly right on it.",
+      "tr": "Örnek, başlangıç notasıyla başlar. Onu kafanda duy, sonra yumuşakça tam üstünden başla."
     },
     {
       "en": "Coming down, the half steps are do–ti and fa–mi. They tend to drift wide, so keep them small.",
@@ -47,8 +47,8 @@
       "A5"
     ],
     "task": {
-      "en": "Hear the starting note, then sing 5-4-3-2-1. Rest, hear 8, then sing 8-7-6-5. About one second per note. Sing in your own octave.",
-      "tr": "Başlangıç notasını dinle, sonra 5-4-3-2-1'i söyle. Dinlen, 8'i dinle, sonra 8-7-6-5'i söyle. Her nota yaklaşık bir saniye. Kendi oktavında söyle."
+      "en": "Listen to the sample, then sing 5-4-3-2-1. Rest, hear 8 in your head, then sing 8-7-6-5. About one second per note. Sing in your own octave.",
+      "tr": "Örneği dinle, sonra 5-4-3-2-1'i söyle. Dinlen, 8'i kafanda duy, sonra 8-7-6-5'i söyle. Her nota yaklaşık bir saniye. Kendi oktavında söyle."
     },
     "sequence": "5-4-3-2-1 | 8-7-6-5",
     "pass": {

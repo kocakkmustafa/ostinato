@@ -37,10 +37,21 @@ abstract interface class SessionInstallMarkerStore {
   Future<void> clear();
 }
 
+/// A marker that also remembers a sign-in the vault did not take (O2-116).
+/// For every decision it counts as absent; it only tells a launch that cannot
+/// use the vault that the plain record is a sign-in of this install.
+abstract interface class SessionPlainMarkerStore
+    implements SessionInstallMarkerStore {
+  Future<bool> isPlain();
+
+  /// Ends the signed-out state without trusting the vault.
+  Future<void> markPlain();
+}
+
 /// The marker as a file in the application support directory. The OS removes
 /// it with the app, so a re-install starts without it; it carries no personal
 /// data.
-final class SessionInstallMarker implements SessionInstallMarkerStore {
+final class SessionInstallMarker implements SessionPlainMarkerStore {
   const SessionInstallMarker({this.directory});
 
   final Directory? directory;
@@ -52,6 +63,7 @@ final class SessionInstallMarker implements SessionInstallMarkerStore {
 
   static final _set = jsonEncode({'schemaVersion': 1});
   static final _signedOut = jsonEncode({'schemaVersion': 1, 'signedOut': true});
+  static final _plain = jsonEncode({'schemaVersion': 1, 'plain': true});
 
   /// Null when there is no file. Never fails on damaged content.
   Future<String?> _read() async {
@@ -79,8 +91,14 @@ final class SessionInstallMarker implements SessionInstallMarkerStore {
   @override
   Future<bool> isSignedOut() async {
     final content = await _read();
-    return content != null && content != _set;
+    return content != null && content != _set && content != _plain;
   }
+
+  @override
+  Future<bool> isPlain() async => await _read() == _plain;
+
+  @override
+  Future<void> markPlain() => _write(_plain);
 
   @override
   Future<void> markSet() => _write(_set);
@@ -150,6 +168,7 @@ final class SessionInstallGuard {
 
   bool _markerVouches = false;
   bool _legacyIsEmpty = false;
+  bool _legacyServes = false;
 
   /// After [decide]: the marker is set. When false although the stores may be
   /// used, the marker has to be settled after the next sign-in.
@@ -157,6 +176,11 @@ final class SessionInstallGuard {
 
   /// After [decide]: the legacy store is known to hold nothing.
   bool get legacyIsEmpty => _legacyIsEmpty;
+
+  /// After [decide]: only the vault could not be used, and the legacy store
+  /// holds the last sign-in of this install. It may be served without the
+  /// vault; the marker stays as it is, so the next launch decides again.
+  bool get legacyServes => _legacyServes;
 
   void _emit(String code) {
     try {
@@ -169,9 +193,14 @@ final class SessionInstallGuard {
   Future<SessionStorageMode> decide() async {
     final bool present;
     final bool signedOut;
+    var plain = false;
     try {
       present = await marker.isSet();
       signedOut = !present && await marker.isSignedOut();
+      if (marker case final SessionPlainMarkerStore store
+          when !present && !signedOut) {
+        plain = await store.isPlain();
+      }
     } catch (_) {
       _emit('marker_read_failed');
       return SessionStorageMode.legacyOnly;
@@ -204,6 +233,7 @@ final class SessionInstallGuard {
     try {
       await primary.initialize();
     } catch (_) {
+      _legacyServes = plain && legacyRecord != null;
       _emit('keychain_unavailable');
       return SessionStorageMode.legacyOnly;
     }
@@ -220,6 +250,7 @@ final class SessionInstallGuard {
       if (!same) await primary.removePersistedSession();
       if (leftover) _emit('stale_keychain_session_removed');
     } catch (_) {
+      _legacyServes = plain && legacyRecord != null;
       _emit('keychain_purge_failed');
       return SessionStorageMode.legacyOnly;
     }

@@ -2,8 +2,8 @@
   "id": "voc-s3-m10-08",
   "title": { "en": "Bright and dark colour", "tr": "Parlak ve koyu renk" },
   "goal": {
-    "en": "Sings 1-2-3-2-1 once with a bright colour and once with a dark colour, compares both with the reference, and keeps every note within 35 cents.",
-    "tr": "1-2-3-2-1'i bir kez parlak, bir kez koyu renkle söyler, ikisini referansla karşılaştırır ve her notayı 35 cent içinde tutar."
+    "en": "Sings 1-2-3-2-1 once with a bright colour and once with a dark colour, compares the two by ear, and keeps every note within 35 cents.",
+    "tr": "1-2-3-2-1'i bir kez parlak, bir kez koyu renkle söyler, ikisini kulakla karşılaştırır ve her notayı 35 cent içinde tutar."
   },
   "explanation": [
     {
@@ -19,8 +19,8 @@
       "tr": "Koyu renk için 'o'yu ağzın içinde daha fazla boşlukla ve dudaklar biraz daha yuvarlak, bir esnemenin başlangıcı gibi söyle."
     },
     {
-      "en": "The app does not measure colour. It checks the pitch; you judge the colour against the reference.",
-      "tr": "Uygulama rengi ölçmez. Perdeye bakar; rengi sen referansla karşılaştırarak değerlendirirsin."
+      "en": "The app does not measure colour. It checks the pitch; you judge the colour by ear.",
+      "tr": "Uygulama rengi ölçmez. Perdeye bakar; rengi sen kulakla değerlendirirsin."
     },
     {
       "en": "Dark is not lower and bright is not higher. Keep the note in the same place in both rounds.",
@@ -38,8 +38,8 @@
     "measurement": ["M", "Ö"],
     "engineSteps": ["A5"],
     "task": {
-      "en": "Listen to the reference. Sing 1-2-3-2-1 on a bright 'eh', breathe, then sing it again on a dark 'oh'. The microphone checks the pitch. Then play the reference again, compare the colours and tick the checklist. Sing in your own octave.",
-      "tr": "Referansı dinle. 1-2-3-2-1'i parlak bir 'e' ile söyle, nefes al, sonra koyu bir 'o' ile yeniden söyle. Mikrofon perdeye bakar. Sonra referansı yeniden çal, renkleri karşılaştır ve kontrol listesini işaretle. Kendi oktavında söyle."
+      "en": "Listen to the reference. Sing 1-2-3-2-1 on a bright 'eh', breathe, then sing it again on a dark 'oh'. The microphone checks the pitch. Then compare your two colours by ear and tick the checklist. Sing in your own octave.",
+      "tr": "Referansı dinle. 1-2-3-2-1'i parlak bir 'e' ile söyle, nefes al, sonra koyu bir 'o' ile yeniden söyle. Mikrofon perdeye bakar. Sonra iki rengini kulakla karşılaştır ve kontrol listesini işaretle. Kendi oktavında söyle."
     },
     "sequence": "1-2-3-2 | 1:h hr | 1-2-3-2 | 1:h hr",
     "pass": { "levelDefault": true }
@@ -51,10 +51,6 @@
     {
       "en": "The bright round sounded brighter than the dark round.",
       "tr": "Parlak tur koyu turdan daha parlak duyuldu."
-    },
-    {
-      "en": "Both colours sounded close to the reference.",
-      "tr": "İki renk de referansa yakın duyuldu."
     },
     {
       "en": "The notes stayed in the same place in both rounds.",

@@ -22,8 +22,8 @@
       "tr": "Her aralıktan önce hedefi içinden duy ve adını söyle."
     },
     {
-      "en": "The octave stays out of this checkpoint so every note sits in the middle of your range.",
-      "tr": "Bütün notalar menzilinin ortasında kalsın diye oktav bu geçişte yok."
+      "en": "The octave stays out of this checkpoint: no interval in it is wider than a fifth.",
+      "tr": "Oktav bu geçişte yok: buradaki hiçbir aralık beşliden geniş değil."
     },
     {
       "en": "Rest whenever you need to; the pause between intervals does not count.",

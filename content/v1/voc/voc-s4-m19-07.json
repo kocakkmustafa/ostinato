@@ -49,8 +49,8 @@
       "A5"
     ],
     "task": {
-      "en": "The app shows the first verse in degrees: 14 bars in 2/4, from the voice entry to the end of the verse. Listen to the sample, then sing it once on 'la', then once with the words, at ♩=76. Start at ♩=52 if you like; the goal is ♩=76. Sing in your own octave.",
-      "tr": "Uygulama ilk kıtayı derecelerle gösterir: sesin girişinden kıtanın sonuna kadar 2/4'lük 14 ölçü. Örneği dinle, sonra onu bir kez 'la' ile, sonra bir kez sözlerle ♩=76'da söyle. İstersen ♩=52'de başla; hedef ♩=76. Kendi oktavında söyle."
+      "en": "The app shows the first verse in degrees: 14 bars in 2/4, from the voice entry to the end of the verse. Listen to the sample, then sing it once on 'la', then once with the words, at ♩=76. Start at ♩=51 if you like; the goal is ♩=76. Sing in your own octave.",
+      "tr": "Uygulama ilk kıtayı derecelerle gösterir: sesin girişinden kıtanın sonuna kadar 2/4'lük 14 ölçü. Örneği dinle, sonra onu bir kez 'la' ile, sonra bir kez sözlerle ♩=76'da söyle. İstersen ♩=51'de başla; hedef ♩=76. Kendi oktavında söyle."
     },
     "tempo": {
       "open": 76,
@@ -78,8 +78,8 @@
       "tr": "Sözleri eklediğimde ünlüler saf kaldı."
     },
     {
-      "en": "My line matched the reference at the slow tempo.",
-      "tr": "Dizim yavaş tempoda referansla aynıydı."
+      "en": "My singing matched the reference at the slow tempo.",
+      "tr": "Söyleyişim yavaş tempoda referansla aynıydı."
     },
     {
       "en": "I sang without straining.",
