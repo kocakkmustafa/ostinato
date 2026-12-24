@@ -300,7 +300,7 @@ Not shown to anybody, and so not in the table: `pass.text`, `commonErrors`, `ada
 | T1 | My throat stayed loose during the slides. | s4-m16-06 |
 | M8 | Time is free here; the app shows your pitch line and judges nothing. | s4-m16-08 |
 | M8 | The app checks your notes here, not how much you swing; you judge the swing by ear. | s4-m16-09 |
-| M5 | First answer 3 on-screen questions about the form: pick the row of chords for a given line, or name the chord in a given bar. | s4-m16-10 |
+| M5 | First answer 3 on-screen questions about the form: put its three lines in order, then name the chord in two given bars. | s4-m16-10 |
 | M8 | The app checks where you land, not how you get there. | s4-m17-01 |
 | M8 | The pitch line shows where you land; nothing is scored here. | s4-m17-09 |
 | T1 | The movement is in the pitch, not in the jaw or the throat. | s4-m17-10 |
