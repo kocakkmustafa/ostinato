@@ -64,7 +64,7 @@ content/ui/v1-home.json 20
 
 content/ui/v1-paywall.json 4
 
-content/ui/voice-drill.json 106
+content/ui/voice-drill.json 105
 
 content/ui/voice-parts.json 58
 
@@ -1528,15 +1528,15 @@ content/v1/voc/voc-s4-m19-05.json 14
 
 content/v1/voc/voc-s4-m19-06.json 13
 
-content/v1/voc/voc-s4-m19-07.json 11
+content/v1/voc/voc-s4-m19-07.json 10
 
 content/v1/voc/voc-s4-m19-08.json 10
 
 content/v1/voc/voc-s4-m19-09.json 11
 
-content/v1/voc/voc-s4-m19-10.json 10
+content/v1/voc/voc-s4-m19-10.json 11
 
-content/v1/voc/voc-s4-m19-11.json 15
+content/v1/voc/voc-s4-m19-11.json 16
 
 content/v1/voc/voc-s4-m19-12.json 12
 

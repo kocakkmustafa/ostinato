@@ -73,8 +73,8 @@
   "commonErrors": [
     {
       "error": {
-        "en": "Different answer: “quiet break” chosen for a hoarse voice.",
-        "tr": "Farklı cevap: kısık ses için “sessiz mola” seçildi."
+        "en": "Different answer: “take a quiet break” chosen for a hoarse voice.",
+        "tr": "Farklı cevap: kısık ses için “sessiz mola ver” seçildi."
       },
       "fix": {
         "en": "A hoarse, ill or tired voice means no singing today; a short break is not enough.",

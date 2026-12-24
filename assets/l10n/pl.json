@@ -2381,9 +2381,8 @@
 "4506c4e18a3cbda7":"Po długiej nucie na końcu frazy",
 "4542f3735278088d":"Śpiewaj głośniej i mocniej",
 "45f6b887c7458f31":"Przednutka",
-"4a54b9f6b6b0df59":"Krok",
 "4ef7607fdc025084":"Gdzie jest miejsce oddechu we frazie {v0}? Na końcu którego taktu?",
-"507279e1a6924bdd":"Bezpieczna praca w skali głosu",
+"507279e1a6924bdd":"Bezpieczna praca nad skalą głosu",
 "53ab9766ed1ca6c1":"Wysoki dźwięk wychodzi tylko wtedy, gdy go wypychasz.",
 "5f94bf2a6d2180c0":"Które frazy mają te same dźwięki?",
 "6008e98e885a4be5":"Masz ochotę odchrząknąć.",
@@ -2809,6 +2808,7 @@
 "9c9fcce21df8f7b2":"Przenieś krótką progresję",
 "8916c82a17f142a5":"Odtwarzaj każdą parę, ile razy chcesz, i zanim odpowiesz, usłysz oba dźwięki w głowie.",
 "128d994909c351b3":"Inny dźwięk, o cały ton za nisko.",
-"372d4a5f8b3a9d14":"Przejdź to krokami: do-re to jeden krok. Dopiero jeśli potrzebujesz drugiego kroku, to M3."
+"372d4a5f8b3a9d14":"Przejdź to krokami: do-re to jeden krok. Dopiero jeśli potrzebujesz drugiego kroku, to M3.",
+"5c9875e50fa2fa74":"Krok"
 }
 }

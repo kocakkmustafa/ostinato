@@ -159,7 +159,7 @@
 "one":"{v0} · {v1} MIN · {v2} LECCIÓN",
 "other":"{v0} · {v1} MIN · {v2} LECCIONES"
 },
-"1a1c09d3d2c50159":"Se elige la pieza solo por prestigio o dificultad. Compara tus acordes cómodos actuales, registro, ritmo y tiempo disponible con la partitura real o el esquema original.",
+"1a1c09d3d2c50159":"Se elige la pieza solo por prestigio o dificultad. Compara tus acordes cómodos actuales, rango, ritmo y tiempo disponible con la partitura real o el esquema original.",
 "1a271372fb11d0c6":"Mejora.",
 "1a389be98c95071e":"Primero recuerda el orden de la tarea anterior o su idea principal sin mirar los detalles. Luego vuelve a abrir las instrucciones y comprueba lo que recordaste; practica solo si es adecuado. Tarea de repaso: En 3/4, toca el bajo de C en 1 y un acorde suave en 2 y 3; nombra las funciones de los tres tiempos. Anota qué recordaste y en qué necesitaste ayuda; ajusta el intervalo según tu tiempo disponible y tu comodidad.",
 "1a619f23eb2325d3":"Traslada las posiciones de fundamental y quinta, apagando las cuerdas excluidas y distinguiendo los símbolos de las octavas de las notas.",
@@ -226,7 +226,7 @@
 "263c71e1841d8918":"Asigna a p i m a funciones en cuerdas separadas sin sacar el instrumento de su apoyo.",
 "267ac5dcd9a101e8":"Di x=no tocar, 0=al aire; sigue la cuerda inicial del bajo antes de rasguear.",
 "267c58c5fe83c182":"Se recuerda la digitación ascendente, pero no el orden descendente de las notas.",
-"267ffd442bfab537":"Compara tus acordes cómodos actuales, registro, ritmo y tiempo disponible con la partitura real o el esquema original.",
+"267ffd442bfab537":"Compara tus acordes cómodos actuales, rango, ritmo y tiempo disponible con la partitura real o el esquema original.",
 "268b71bdc7da817a":"No se califican muñecas, dedos ni forma de las manos. El modelo de postura ofrece un punto de muñeca y tres puntos generales de mano por lado (índice, meñique, pulgar), sin resolver articulaciones de dedos. Una muñeca caída es una forma, no un punto. No hemos construido una métrica de mano sobre esos puntos ni tenemos datos docentes sobre una buena posición de muñeca. Faltan tanto una medición como una referencia.",
 "26cc2a6e2e5a3743":"Repasa las posiciones de A/Am; explora B mayor (x-2-4-4-4-2) y B menor (x-2-4-4-3-2), con disposiciones parciales más sencillas si es necesario. Prueba dos rondas cortas y cómodas y luego haz la tarea de transferencia una vez; descansa y repite en sesiones posteriores en lugar de forzar todo hoy.",
 "2707bba5dc6d2dd7":"Puedo deducir un par mayor/menor móvil y nombrar su fundamental real; el control de la cejilla completa se registra por separado de la comprensión.",
@@ -2246,7 +2246,7 @@
 "8be91819697846dc":"Dolor en el pecho, desmayo o dificultad para respirar: pide ayuda de emergencia ya. Dolor fuerte o dificultad para tragar: busca atención médica hoy. Mareo o falta de aire que vuelve, o un cambio en la voz de más de dos semanas: consulta a un médico.",
 "649105f1a6aece15":"Haz primero la primera lección del curso, sobre cuándo parar. Después se abre el tarareo.",
 "bc60715df55217fe":"Esta tarea parte de tu propio tono al hablar. Encuéntralo primero en el nivel 1, módulo 2.",
-"6e369c49e36700df":"Esta tarea necesita tu registro cómodo, medido en los últimos {v0} días. Mídelo en el nivel 1, módulo 3.",
+"6e369c49e36700df":"Esta tarea necesita tu rango cómodo, medido en los últimos {v0} días. Mídelo en el nivel 1, módulo 3.",
 "3f124be1fa5391e7":"Seguir sin cantar",
 "1f338bc2dbd72b1a":"Lee la lección y escucha; cuenta como hecha. Puedes volver más tarde para cantarla.",
 "b49d9841e402e5df":"Lee la lección y escucha; luego aprueba las preguntas en la página de la lección: después cuenta como hecha. Puedes volver más tarde para cantarla.",
@@ -2263,9 +2263,9 @@
 "dc54c94a4515734b":"Prepárate…",
 "a2bd38ce7bf66972":"Suelta la nota y respira.",
 "7398ba0fe31e7a62":"Aquí solo escucha",
-"37b7ce1ddf3beab0":"Hoy cantas {v0} de {v1} frases, las que caben en tu registro. El ejemplo las toca todas.",
-"01ed6591bd3ca3bc":"Las frases con flecha se movieron una octava entera para caber en tu registro.",
-"40de03aaafad3a7b":"Esta melodía es hoy más amplia que tu registro guardado. Puedes volver a ella.",
+"37b7ce1ddf3beab0":"Hoy cantas {v0} de {v1} frases, las que caben en tu rango. El ejemplo las toca todas.",
+"01ed6591bd3ca3bc":"Las frases con flecha se movieron una octava entera para caber en tu rango.",
+"40de03aaafad3a7b":"Esta melodía es hoy más amplia que tu rango guardado. Puedes volver a ella.",
 "8a58dbc15c88c06a":"{v0} de {v1} notas cantadas coincidieron.",
 "6097cf3d0f70e11f":"Eso cumple el objetivo de la lección.",
 "18c5481732321add":"Este intento no llegó al objetivo de la lección. Cántalo de nuevo con calma o más lento, o sigue.",
@@ -2369,7 +2369,6 @@
 "4506c4e18a3cbda7":"Después de una nota larga al final de una frase",
 "4542f3735278088d":"Cantar más fuerte y más duro",
 "45f6b887c7458f31":"Nota de adorno",
-"4a54b9f6b6b0df59":"Un paso",
 "4ef7607fdc025084":"¿Dónde está el punto de respiración de la frase {v0}? ¿Al final de qué compás?",
 "507279e1a6924bdd":"Trabajo de rango seguro",
 "53ab9766ed1ca6c1":"Una nota aguda solo sale cuando empujas.",
@@ -2797,6 +2796,7 @@
 "9c9fcce21df8f7b2":"Traslada una progresión corta",
 "8916c82a17f142a5":"Repite cada par las veces que quieras y escucha ambas notas en tu cabeza antes de responder.",
 "128d994909c351b3":"Otra nota, un tono por debajo.",
-"372d4a5f8b3a9d14":"Recórrelo por grados: do-re es un grado. Solo si necesitas un segundo grado es M3."
+"372d4a5f8b3a9d14":"Recórrelo por grados: do-re es un grado. Solo si necesitas un segundo grado es M3.",
+"5c9875e50fa2fa74":"Un paso"
 }
 }

@@ -245,7 +245,7 @@ Not shown to anybody, and so not in the table: `pass.text`, `commonErrors`, `ada
 | H8 | Register warm-up | s3-m11-10 |
 | H8 | Completes a register warm-up: lip-trill sirens, octave slides on “oo” and five-note scales. | s3-m11-10 |
 | H4 | Sing in blocks of at most 10 minutes, with at least 15 quiet minutes in between. | s3-m11-11 |
-| H7 | Each shows a practice-day situation; choose what to do: sip water and go on, take a quiet break, plan a shorter and lighter session, or end for today. | s3-m11-11 |
+| H7 | Each shows a practice-day situation; choose what to do: sip water and go on, take a quiet break, plan a shorter, lighter session, or end for today. | s3-m11-11 |
 | M3 | The app places it inside your comfortable range. | s3-m11-12 |
 | O1 | Sings the minor arpeggio 1-♭3-5-♭3-1 four times over a drone, in tune. | s3-m12-02 |
 | O1 | A drone holds 1 underneath. | s3-m12-02 |
@@ -349,6 +349,7 @@ Not shown to anybody, and so not in the table: `pass.text`, `commonErrors`, `ada
 | M5 | Read Vaccai's lesson on fourths on screen: 15 bars in 2/4, eighth notes with a few sixteenths. | s4-m19-12 |
 | M5 | Read Vaccai's lesson on sixths on screen: 17 bars in 6/8 under long slurs. | s4-m19-13 |
 | M1 | The app counts 6/8 in three beats per bar, one beat for every two eighth notes, at ♩=66. | s4-m19-13 |
+| M1 | Only the click counts this way; the music still moves in two groups of three. | s4-m19-13 |
 | M3 | The app moves the vocalise into your personal key. | s4-m19-14 |
 | M5 | This lesson uses an even 2/4 meter and a scale the app can measure. | s4-m19-15 |
 | M5 | The app shows the eight bars in degrees. | s4-m19-15 |
