@@ -606,11 +606,45 @@ class JoinTest(unittest.TestCase):
         joined, clash = ids.join_maps([base], {**base, 'mine': 4}, {'x': 9, 'a': 1, 'y': 8, 'z': 7, 'b': 2, 'c': 3})
         self.assertEqual((list(joined), clash), (['x', 'a', 'y', 'z', 'b', 'c', 'mine'], []))
 
-    def test_one_text_changed_on_both_sides_writes_nothing(self) -> None:
-        code = self._merge({**self.BASE, ('Old', 'Eski'): 'a'}, {**self.BASE, ('Old', 'Eski'): 'b'})
-        self.assertEqual(code, 1)
-        self.assertIn(f"de.json: {ids.message_id('Old', 'Eski')}", self.out.getvalue())
-        self.assertIn('<<<<<<<', self.catalog.read_text('utf-8'))
+    def test_a_text_changed_on_both_sides_stays_ours_and_is_listed(self) -> None:
+        mine = {**self.BASE, ('Old', 'Eski'): 'a', ('Mine', 'Benim'): 'mine'}
+        self.assertEqual(self._merge(mine, {**self.BASE, ('Old', 'Eski'): 'b'}), 1)
+        old = ids.message_id('Old', 'Eski')
+        self.assertIn(f'de {old}\n  ours:   "a"\n  theirs: "b"', self.out.getvalue())
+        self.assertEqual(json.loads(self.catalog.read_text('utf-8'))['messages'],
+                         {ids.message_id(*p): t for p, t in mine.items()})
+
+    def test_a_translation_corrected_here_and_removed_there_is_no_open_point(self) -> None:
+        ours = {('Live', 'Canlı'): 'live', ('Old', 'Eski'): 'old', ('Mine', 'Benim'): 'mine'}
+        theirs = {**self.BASE, ('Gone', 'Gitti'): 'corrected', ('Theirs', 'Onların'): 'theirs'}
+        self.assertEqual(self._merge(ours, theirs), 0, self.out.getvalue())
+        self.assertNotIn(ids.message_id('Gone', 'Gitti'), self.catalog.read_text('utf-8'))
+
+    def test_a_correction_survives_when_the_other_side_moves_the_text(self) -> None:
+        course = self.catalog.with_name('de.voc.json')
+        moved = ids.message_id('Old', 'Eski')
+        self._git('init', '-q', '-b', 'ours')
+        self._commit(self.BASE)
+        self._git('checkout', '-qb', 'theirs')
+        data = json.loads(self.catalog.read_text('utf-8'))
+        course.write_text(ids.dump_catalog({**data, 'messages': {moved: data['messages'].pop(moved)}}), 'utf-8')
+        self.catalog.write_text(ids.dump_catalog(data), 'utf-8')
+        self._git('add', '-A')
+        self._git('commit', '-qm', 'moved')
+        self._git('checkout', '-q', 'ours')
+        self._commit({**self.BASE, ('Old', 'Eski'): 'better'})
+        self._git('merge', '--no-commit', '--no-ff', 'theirs', ok=False)
+        self.assertEqual(ids.main(['--join']), 0, self.out.getvalue())
+        self.assertNotIn(moved, json.loads(self.catalog.read_text('utf-8'))['messages'])
+        self.assertEqual(json.loads(course.read_text('utf-8'))['messages'], {moved: 'better'})
+
+    def test_without_an_open_merge_nothing_is_written(self) -> None:
+        self._git('init', '-q', '-b', 'ours')
+        self._commit(self.BASE)
+        before = self.catalog.read_bytes()
+        self.assertEqual(ids.main(['--join']), 1)
+        self.assertIn('no merge is open', self.out.getvalue())
+        self.assertEqual(self.catalog.read_bytes(), before)
 
 
 if __name__ == '__main__':

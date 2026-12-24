@@ -525,6 +525,7 @@ _ABSENT = object()
 
 def join_maps(bases: list[dict], ours: dict, theirs: dict) -> tuple[dict, list]:
     """Three-way join by key: (joined, keys both sides changed differently).
+    Such a key keeps the value of ours, or the one of theirs when only they have it.
     With several merge bases a side counts as unchanged when it equals any one."""
     # Order: ours, and a new key of theirs behind the neighbour it has there,
     # so that a file git joins without a conflict comes out the same.
@@ -543,8 +544,9 @@ def join_maps(bases: list[dict], ours: dict, theirs: dict) -> tuple[dict, list]:
         a_same, b_same = a in old, b in old
         if a != b and a_same == b_same:
             clash.append(key)
-            continue
-        value = b if a_same else a
+            value = b if a is _ABSENT else a
+        else:
+            value = b if a_same else a
         if value is not _ABSENT:
             out[key] = value
     return out, clash
@@ -558,38 +560,77 @@ def _git(*args: str) -> str:
 def join() -> int:
     """During `git merge`: write the id table and the catalogs with the texts of
     both sides, from the commits (conflict marks in the files do not matter).
-    Nothing is written when the sides changed one text differently."""
+
+    The table decides which texts there are. A translation is joined per
+    language, not per file: a text may move between the main file and a course
+    file. What the sides changed differently is written as OURS (a text only one
+    side still has is kept) and listed; the exit code is 1 until a person decided."""
     ours, theirs = 'HEAD', 'MERGE_HEAD'
-    bases = _git('merge-base', '--all', ours, theirs).split()
-    names = {ref: set(_git('ls-tree', '-r', '--name-only', ref, '--', 'assets/l10n').split())
-             for ref in (*bases, ours, theirs)}
+    if subprocess.run(['git', '-C', str(APP), 'rev-parse', '-q', '--verify', theirs],
+                      capture_output=True).returncode:
+        print('--join: no merge is open here', file=sys.stderr)
+        return 1
+    refs = [*_git('merge-base', '--all', ours, theirs).split(), ours, theirs]
     table = TABLE.relative_to(APP).as_posix()
-    tables = {ref: parse(_git('show', f'{ref}:{table}')) for ref in names}
-    clashes: list[str] = []
+    tables = {ref: parse(_git('show', f'{ref}:{table}')) for ref in refs}
+    files = {ref: {name: json.loads(_git('show', f'{ref}:{name}'))
+                   for name in _git('ls-tree', '-r', '--name-only', ref, '--', 'assets/l10n').split()}
+             for ref in refs}
+    open_points: list[str] = []
 
     def three_way(label: str, read) -> dict:
-        joined, clash = join_maps([read(b) for b in bases], read(ours), read(theirs))
-        clashes.extend(f'{label}: {key}' for key in clash)
+        joined, clash = join_maps([read(b) for b in refs[:-2]], read(ours), read(theirs))
+        for key in clash:
+            a, b = (json.dumps(read(ref).get(key), ensure_ascii=False) for ref in (ours, theirs))
+            open_points.append(f'{label} {key}\n  ours:   {a}\n  theirs: {b}')
         return joined
 
     pairs = three_way(table, lambda ref: tables[ref][0])
-    plural = three_way(table, lambda ref: {'plural sources': tables[ref][1]})
-    out: dict[Path, str] = {}
-    for name in sorted(names[ours] | names[theirs]):
-        data = {ref: json.loads(_git('show', f'{ref}:{name}')) if name in names[ref]
-                else {'messages': {}} for ref in names}
-        messages = three_way(name, lambda ref: data[ref]['messages'])
-        head = data[ours if name in names[ours] else theirs]
-        out[APP / name] = dump_catalog({**head, 'messages': messages})
-    if clashes:
-        print('both sides changed these differently, nothing written:', *clashes,
-              sep='\n', file=sys.stderr)
-        return 1
-    TABLE.write_text(render(pairs, plural['plural sources']), 'utf-8')
-    for path, body in out.items():
-        path.write_text(body, 'utf-8')
-    print(f'{len(pairs)} texts in the table; now solve the other files, then --pin and --check')
-    return 0
+    plural = three_way(table, lambda ref: {'plural sources': tables[ref][1]})['plural sources']
+    ids = set(pairs.values())
+
+    def language(name: str) -> str:
+        return Path(name).name.split('.')[0]
+
+    out: dict[str, dict] = {}
+    names = sorted({*files[ours], *files[theirs]})
+    for tag in sorted({language(n) for n in names}):
+        own = [n for n in names if language(n) == tag]
+        # Main file first, then the course files, as split_l10n_courses.union() reads them.
+        own.sort(key=lambda n: Path(n).name.count('.'))
+        texts: dict[str, dict] = {}
+        for ref in refs:
+            texts[ref] = {}
+            for name in own:
+                for mid, text in files[ref].get(name, {'messages': {}})['messages'].items():
+                    if ref in (ours, theirs) and mid in ids and texts[ref].get(mid, text) != text:
+                        open_points.append(f'{tag} {mid} has two texts in {ref}\n  '
+                                           f'{json.dumps([texts[ref][mid], text], ensure_ascii=False)}')
+                    texts[ref][mid] = text
+        # A text the table keeps is there when either side has it: only changes can clash.
+        both = {mid for mid in ids if mid in texts[ours] and mid in texts[theirs]}
+        value = three_way(tag, lambda ref: {m: t for m, t in texts[ref].items() if m in both})
+        value.update({m: t for ref in (ours, theirs) for m, t in texts[ref].items()
+                      if m in ids and m not in both})
+        open_points.extend(f'{tag} {mid} has no text on either side' for mid in sorted(ids - value.keys()))
+        placed: set[str] = set()
+        for name in own:
+            places = {ref: dict.fromkeys(files[ref].get(name, {'messages': {}})['messages'], True) for ref in refs}
+            keys, _ = join_maps([places[b] for b in refs[:-2]], places[ours], places[theirs])
+            fields = three_way(name, lambda ref: {k: v for k, v in files[ref].get(name, {}).items() if k != 'messages'})
+            out[name] = {**fields, 'messages': {m: value[m] for m in keys if m in value}}
+            placed |= keys.keys()
+        out[own[0]]['messages'].update({m: t for m, t in value.items() if m not in placed})
+    TABLE.write_text(render(pairs, plural), 'utf-8')
+    for name, data in out.items():
+        if data['messages'] or name in files[ours].keys() & files[theirs].keys():
+            (APP / name).write_text(dump_catalog(data), 'utf-8')
+    print(f'{len(pairs)} texts in the table; next: solve the other files, then '
+          'tool/split_l10n_courses.py, --pin, --check')
+    if open_points:
+        print(f'{len(open_points)} open, written as ours: decide each one in the files, and do not '
+              'run --join again after that:', *open_points, sep='\n', file=sys.stderr)
+    return 1 if open_points else 0
 
 
 def pending(pairs: dict[tuple[str, str], str], new: dict[tuple[str, str], str]) -> dict:
