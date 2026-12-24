@@ -280,7 +280,11 @@ List<StaffBar>? engraveStaff(PracticeScore score) {
             ? StaffValue.dottedQuarter
             : pulse == 1 && gap >= 2 && (at - start) % 2 == 0
             ? StaffValue.half
-            : const [StaffValue.quarter, StaffValue.eighth, StaffValue.sixteenth]
+            : const [
+                    StaffValue.quarter,
+                    StaffValue.eighth,
+                    StaffValue.sixteenth,
+                  ]
                   .where(
                     (v) =>
                         v.beats <= gap &&

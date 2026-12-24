@@ -33,17 +33,15 @@ final class ClickBars {
   final List<int> lead;
   final List<int> loop;
 
-  int spacingOf(int bar) => bar < lead.length
-      ? lead[bar]
-      : loop[(bar - lead.length) % loop.length];
+  int spacingOf(int bar) =>
+      bar < lead.length ? lead[bar] : loop[(bar - lead.length) % loop.length];
 
   /// Every bar of [beatsPerBar] quarters is filled exactly.
   bool fits(int beatsPerBar) =>
       loop.isNotEmpty &&
       lead.length + loop.length <= 1024 &&
       [...lead, ...loop].every(
-        (s) =>
-            (s == quarter || s == dottedQuarter) && beatsPerBar * 2 % s == 0,
+        (s) => (s == quarter || s == dottedQuarter) && beatsPerBar * 2 % s == 0,
       );
 }
 

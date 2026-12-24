@@ -248,7 +248,11 @@ void main() {
               s.event!.pitchName!.substring(s.event!.pitchName!.length - 1),
             );
             expect(s.step, letter + 7 * (octave + 1) - (2 + 7 * 4));
-            expect(s.step, inInclusiveRange(-7, 10), reason: 'fits the drawing');
+            expect(
+              s.step,
+              inInclusiveRange(-7, 10),
+              reason: 'fits the drawing',
+            );
           }
         }
       });

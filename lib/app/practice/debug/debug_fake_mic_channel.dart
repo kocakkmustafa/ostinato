@@ -229,8 +229,7 @@ final class DebugFakeMicChannel
         // _nextClickTick counts half beats, as the clicks of 6/8 need.
         final ticks = m.beatsPerBar * 2;
         final inBar = _nextClickTick % ticks;
-        final at =
-            _anchorSample + _nextClickTick * m.framesPerBeat ~/ 2 + lag;
+        final at = _anchorSample + _nextClickTick * m.framesPerBeat ~/ 2 + lag;
         if (at >= horizon) break;
         final click = inBar == 0 ? m.accent : m.beat;
         _voices

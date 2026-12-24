@@ -219,9 +219,7 @@ class _PracticeStaffStripState extends State<PracticeStaffStrip> {
           bar: bar,
           bars: widget.bars.length,
           pickup: widget.score.hasPickup,
-          onTurn: widget.moving
-              ? null
-              : (to) => setState(() => _turnedTo = to),
+          onTurn: widget.moving ? null : (to) => setState(() => _turnedTo = to),
         ),
         TextButton(
           key: const Key('practice-staff-tab-toggle'),

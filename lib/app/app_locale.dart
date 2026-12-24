@@ -78,7 +78,8 @@ String localNoteName(BuildContext context, String letter, String accidental) {
     'B' => localized(context, 'B', 'Si'),
     _ => letter,
   };
-  if (name == 'H' && (accidental.startsWith('b') || accidental.startsWith('♭'))) {
+  if (name == 'H' &&
+      (accidental.startsWith('b') || accidental.startsWith('♭'))) {
     return 'B${accidental.substring(1)}';
   }
   return '$name$accidental';
@@ -98,9 +99,7 @@ String musicPitch(BuildContext context, String pitch) {
 /// where the language names notes that way.
 String shortNoteName(BuildContext context, String pitch) {
   final match = RegExp(r'^([A-G])([#♯b♭]?)-?\d+$').firstMatch(pitch);
-  return match == null
-      ? pitch
-      : localNoteName(context, match[1]!, match[2]!);
+  return match == null ? pitch : localNoteName(context, match[1]!, match[2]!);
 }
 
 String catalogTag(BuildContext context, String source) => switch (source) {

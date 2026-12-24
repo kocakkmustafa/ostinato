@@ -59,10 +59,7 @@ abstract final class PracticeStaffCopy {
     'Donanım: {v0} için diyez',
   );
   static const UiCopy dottedHalf = ('dotted half note', 'noktalı ikilik');
-  static const UiCopy dottedEighth = (
-    'dotted eighth note',
-    'noktalı sekizlik',
-  );
+  static const UiCopy dottedEighth = ('dotted eighth note', 'noktalı sekizlik');
   static const UiCopy sixteenth = ('sixteenth note', 'on altılık');
   static const UiCopy dottedQuarterRest = (
     'dotted quarter rest',

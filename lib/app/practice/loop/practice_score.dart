@@ -89,9 +89,8 @@ final class PracticeScore {
   /// Clicks of one bar: two in 6/8, three in 3/4.
   int clicksInBar(int bar) => beatsPerBar * 2 ~/ _spacing(bar);
 
-  int _spacing(int bar) => isCompound(meterAt(bar))
-      ? ClickBars.dottedQuarter
-      : ClickBars.quarter;
+  int _spacing(int bar) =>
+      isCompound(meterAt(bar)) ? ClickBars.dottedQuarter : ClickBars.quarter;
 
   /// The clicks of a run that counts in one bar and starts at bar [first],
   /// then repeats [loop] or ends with the line; null = every quarter note.
