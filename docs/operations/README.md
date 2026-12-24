@@ -8,6 +8,7 @@ Written 2026-12-16 by one AI session from repository files. The team is one foun
 | [`OPERATIONS-HANDBOOK.md`](OPERATIONS-HANDBOOK.md) | What runs by itself, the weekly read, release day, dependency upkeep, store URL check, lesson count, content corrections, task table |
 | [`STAGED-ROLLOUT-PLAN.md`](STAGED-ROLLOUT-PLAN.md) | Proposed iOS and Play rollout stages for 2.0; the founder decides numbers and dates |
 | [`PROD-CONFIG-INVENTORY.md`](PROD-CONFIG-INVENTORY.md) | Configuration by key name only: build defines, edge-function environment, CI secrets, store identifiers |
+| [`MAINTENANCE-2026-12.md`](MAINTENANCE-2026-12.md) | Maintenance record of four weeks: dependency updates, security findings in dependencies, repaired faults |
 
 Related: `docs/release/YAYIN-DUZENI.md` (release rules), `docs/device-day/README.md` (device evidence day), `SECURITY.md` (how to report a vulnerability), and in the core repo `docs/88-MIGRATION-ILERI-DUZELTME.md`, `docs/89-YEDEK-POLITIKASI.md`, `docs/90-GERI-ALMA-PROVASI.md`.
 

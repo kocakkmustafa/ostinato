@@ -15,30 +15,47 @@ class CrashReportScope extends InheritedWidget {
   const CrashReportScope({
     super.key,
     required this.choice,
+    this.usage,
     required super.child,
   });
   final CrashReportChoice choice;
 
+  /// The choice for the usage events (O2-131); null while they are closed.
+  final CrashReportChoice? usage;
+
   static CrashReportChoice? maybeOf(BuildContext context) =>
       context.dependOnInheritedWidgetOfExactType<CrashReportScope>()?.choice;
 
+  static CrashReportChoice? usageOf(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<CrashReportScope>()?.usage;
+
   @override
   bool updateShouldNotify(CrashReportScope oldWidget) =>
-      !identical(choice, oldWidget.choice);
+      !identical(choice, oldWidget.choice) ||
+      !identical(usage, oldWidget.usage);
 }
 
 /// OST-007 settings row: a switch with a title and a body. Hidden while the
 /// reads are pending, on a restricted device, and for anybody who may not say
 /// yes, unless it is on: whoever has said yes can take it back, also offline.
 /// The switch always shows the stored state: a failed write returns it to what
-/// is stored.
+/// is stored. The usage events have the same row with their own texts and their
+/// own yes ([name], O2-131).
 class CrashReportSettingCard extends StatefulWidget {
   const CrashReportSettingCard({
     super.key,
     required this.choice,
     required this.isRestricted,
+    this.name = 'crash-report',
+    this.title = CrashReportCopy.settingTitle,
+    this.body = CrashReportCopy.settingBody,
+    this.who = CrashReportCopy.settingWho,
   });
   final CrashReportChoice choice;
+  final String name;
+  final UiCopy title;
+  final UiCopy body;
+  final UiCopy who;
   final Future<bool> Function() isRestricted;
 
   @override
@@ -99,7 +116,7 @@ class _CrashReportSettingCardState extends State<CrashReportSettingCard> {
     if (!_visible) return const SizedBox.shrink();
     final palette = OstinatoPalette.of(context);
     return Container(
-      key: const Key('settings-crash-report'),
+      key: Key('settings-${widget.name}'),
       padding: const EdgeInsets.all(OstinatoSpace.lg),
       decoration: BoxDecoration(
         color: palette.controlSurface,
@@ -112,11 +129,9 @@ class _CrashReportSettingCardState extends State<CrashReportSettingCard> {
           MergeSemantics(
             child: Row(
               children: [
-                Expanded(
-                  child: kicker(uiText(context, CrashReportCopy.settingTitle)),
-                ),
+                Expanded(child: kicker(uiText(context, widget.title))),
                 Switch(
-                  key: const Key('settings-crash-report-switch'),
+                  key: Key('settings-${widget.name}-switch'),
                   value: _on,
                   onChanged: _set,
                 ),
@@ -125,7 +140,7 @@ class _CrashReportSettingCardState extends State<CrashReportSettingCard> {
           ),
           const SizedBox(height: OstinatoSpace.sm),
           Text(
-            uiText(context, CrashReportCopy.settingBody),
+            uiText(context, widget.body),
             style: hankenText(
               size: OstinatoType.small,
               height: 1.55,
@@ -134,7 +149,7 @@ class _CrashReportSettingCardState extends State<CrashReportSettingCard> {
           ),
           const SizedBox(height: OstinatoSpace.sm),
           Text(
-            uiText(context, CrashReportCopy.settingWho),
+            uiText(context, widget.who),
             style: hankenText(
               size: OstinatoType.small,
               height: 1.55,
