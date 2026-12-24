@@ -814,16 +814,15 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
               ]),
             if (_hasTestFlow)
               section(uiText(context, TestFlowCopy.title), [
-                if (_playedTest)
-                  if (lesson.practice.pass.text case final rule?)
-                    Padding(
-                      padding: const EdgeInsets.only(bottom: OstinatoSpace.sm),
-                      child: Text(
-                        rule.of(context),
-                        key: const Key('v1-reader-pass-rule'),
-                        style: body,
-                      ),
+                if (pianoTestRule(lesson) case final rule?)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: OstinatoSpace.sm),
+                    child: Text(
+                      rule.of(context),
+                      key: const Key('v1-reader-pass-rule'),
+                      style: body,
                     ),
+                  ),
                 FilledButton.icon(
                   key: const Key('v1-reader-test-flow'),
                   onPressed: () => unawaited(_openTestFlow()),
