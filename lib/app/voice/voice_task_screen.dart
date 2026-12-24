@@ -102,7 +102,7 @@ class _VoiceTaskScreenState extends State<VoiceTaskScreen> {
   ReferencePlaybackPort? get _port =>
       (widget.port ?? ReferenceRoutePort.of)(context);
 
-  TextStyle get _body => hankenText(size: OstinatoType.smallPlus, height: 1.45);
+  TextStyle get _body => hankenText(size: OstinatoType.body, height: 1.45);
   TextStyle get _small => hankenText(
     size: OstinatoType.captionPlus,
     color: OstinatoPalette.of(context).textMuted,

@@ -5,9 +5,11 @@ import 'dart:math' as math;
 import 'dart:ui' show FrameTiming, TimingsCallback;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ostinato/app/app_theme.dart';
 import 'package:ostinato/app/design/glass_layer.dart';
+import 'package:ostinato/app/design/reduce_transparency.dart';
 
 class _FakeMonitor extends ChangeNotifier implements FrameBudgetMonitor {
   bool _over = false;
@@ -176,6 +178,94 @@ void main() {
       await t.pumpWidget(_host(_stack([_layer(b, reduce: true)])));
       await t.pump(const Duration(milliseconds: 300));
       expect(find.byType(BackdropFilter), findsNothing);
+    });
+
+    group('the setting "Reduce Transparency" of the iPhone (O2-080)', () {
+      final setting = ReduceTransparency.instance;
+      late List<String> asked;
+
+      setUp(() => asked = <String>[]);
+      tearDown(() {
+        setting.debugReset();
+        TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+            .setMockMethodCallHandler(ReduceTransparency.channel, null);
+      });
+
+      void answer(Object? Function() reply) => TestDefaultBinaryMessengerBinding
+          .instance
+          .defaultBinaryMessenger
+          .setMockMethodCallHandler(ReduceTransparency.channel, (call) async {
+            asked.add(call.method);
+            return reply();
+          });
+
+      Future<void> changed(WidgetTester t, bool on) async {
+        await t.binding.defaultBinaryMessenger.handlePlatformMessage(
+          ReduceTransparency.channel.name,
+          const StandardMethodCodec().encodeMethodCall(
+            MethodCall('changed', on),
+          ),
+          (_) {},
+        );
+        await t.pump();
+      }
+
+      Future<void> open(WidgetTester t) async {
+        final b = GlassLayerBudget();
+        addTearDown(b.dispose);
+        await t.pumpWidget(_host(_stack([_layer(b)])));
+        await t.pump(const Duration(milliseconds: 300));
+      }
+
+      testWidgets('on: opaque; switched off and on while open', (t) async {
+        answer(() => true);
+        await open(t);
+        expect(asked, ['read']);
+        expect(find.byType(BackdropFilter), findsNothing);
+        await changed(t, false);
+        expect(find.byType(BackdropFilter), findsOneWidget);
+        await changed(t, true);
+        expect(find.byType(BackdropFilter), findsNothing);
+      }, variant: TargetPlatformVariant.only(TargetPlatform.iOS));
+
+      testWidgets('no answer or an error: the glass stays', (t) async {
+        await open(t);
+        expect(find.byType(BackdropFilter), findsOneWidget);
+        await t.pumpWidget(const SizedBox());
+        setting.debugReset();
+        answer(() => throw PlatformException(code: 'x'));
+        await open(t);
+        expect(asked, ['read']);
+        expect(find.byType(BackdropFilter), findsOneWidget);
+        expect(t.takeException(), isNull);
+      }, variant: TargetPlatformVariant.only(TargetPlatform.iOS));
+
+      test('the iPhone app answers on this channel', () {
+        // Without the native side the setting would be lost without a sound.
+        final app = File('ios/Runner/AppDelegate.swift').readAsStringSync();
+        expect(
+          app,
+          allOf(
+            contains(
+              'static let channel = "${ReduceTransparency.channel.name}"',
+            ),
+            matches(
+              RegExp(
+                r'transparencySetting = TransparencySetting\(\s*channel: '
+                r'FlutterMethodChannel\(name: TransparencySetting\.channel, '
+                r'binaryMessenger: messenger\)\)',
+              ),
+            ),
+          ),
+        );
+      });
+
+      testWidgets('Android is not asked', (t) async {
+        answer(() => true);
+        await open(t);
+        expect(asked, isEmpty);
+        expect(find.byType(BackdropFilter), findsOneWidget);
+      }, variant: TargetPlatformVariant.only(TargetPlatform.android));
     });
 
     testWidgets('disableAnimations: shown at once', (t) async {
