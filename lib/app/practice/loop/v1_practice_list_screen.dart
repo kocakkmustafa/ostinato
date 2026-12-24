@@ -61,9 +61,9 @@ class V1PracticeListScreen extends StatefulWidget {
     this.openSetup,
     this.tuner,
     this.startNext = false,
+    this.openLessonId,
     this.paidFeaturesAvailable = ostinatoPaidFeaturesAvailable,
     this.course = 'gtr',
-    this.cameraLessonsOpen = ostinatoCameraLessonsOpen,
     this.listenTryFixRepeat = ostinatoListenTryFixRepeatOpen,
     this.weakPointsStoreFactory,
     this.earReviewScheduler,
@@ -80,9 +80,6 @@ class V1PracticeListScreen extends StatefulWidget {
   /// OST-P0-06: forwarded to every practice screen (release policy flag).
   final bool listenTryFixRepeat;
 
-  /// K8: whether camera lessons run their camera part (release policy).
-  final bool cameraLessonsOpen;
-
   /// The v1 course shown: `gtr` (guitar) or `ear` (ear training).
   final String course;
 
@@ -92,6 +89,10 @@ class V1PracticeListScreen extends StatefulWidget {
   /// Opens the first open lesson not yet done (course order) as soon as the
   /// course loads ("Start next lesson"); the course stays underneath.
   final bool startNext;
+
+  /// Opens this lesson as soon as the course loads (O2-078); the module and
+  /// membership gates still decide. The course stays underneath.
+  final String? openLessonId;
 
   /// F4.2 setup results; defaults to the device store.
   final SetupProfileStore? setupStore;
@@ -321,6 +322,10 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
         _startedNext = true;
         unawaited(_openNext());
       }
+      if (widget.openLessonId case final wanted? when !_startedNext) {
+        _startedNext = true;
+        unawaited(_openLesson(wanted));
+      }
     }
   }
 
@@ -356,6 +361,14 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
     if (!mounted || state == null) return;
     final next = state.startNext;
     if (next != null) await _open(state.catalog, next);
+  }
+
+  Future<void> _openLesson(String wanted) async {
+    final state = await _courseState();
+    if (!mounted || state == null || !state.isOpen(wanted)) return;
+    for (final lesson in state.catalog.lessons) {
+      if (lesson.id == wanted) return _open(state.catalog, lesson);
+    }
   }
 
   void _reload() {
@@ -408,7 +421,6 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
             existing: checks[lesson.id],
             hasNextLesson: next != null,
             tuner: widget.tuner,
-            cameraLessonsOpen: widget.cameraLessonsOpen,
             courseState: courseState,
             wayBack: courseState == null
                 ? null
@@ -460,7 +472,6 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
               setupStore: _setup,
               listenTryFixRepeat: widget.listenTryFixRepeat,
               suggestionPool: _suggestionPool,
-              cameraLessonsOpen: widget.cameraLessonsOpen,
             ),
       ),
     );
@@ -859,13 +870,12 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
     V1LessonAvailability.tuner => V1CourseCopy.chipTuner,
     V1LessonAvailability.selfCheck => V1CourseCopy.chipSelfCheck,
     V1LessonAvailability.selfCheckLesson => V1CourseCopy.chipSelfCheckLesson,
-    V1LessonAvailability.camera when widget.cameraLessonsOpen =>
+    V1LessonAvailability.camera =>
       switch (v1CameraLessons[lesson.id]?.part) {
         CameraPart.trunkHint => CameraLessonCopy.chipHint,
         CameraPart.mirror => CameraLessonCopy.mirrorChip,
         null => V1CourseCopy.chipCamera,
       },
-    V1LessonAvailability.camera => V1CourseCopy.chipCamera,
     V1LessonAvailability.drillSoon =>
       lesson.drillReady ? V1CourseCopy.chipDrillReady : V1CourseCopy.chipDrill,
     V1LessonAvailability.held =>

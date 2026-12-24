@@ -99,7 +99,7 @@ class _PracticeMirrorCardState extends State<PracticeMirrorCard> {
     final rehearsal = v1MirrorRehearsals[screen.lesson.id];
     // Shown only before a run: never while one runs or is paused.
     if (rehearsal == null ||
-        !screen.cameraLessonsOpen ||
+        !screen.mirrorCard ||
         !widget.c.canEditSettings ||
         widget.busy()) {
       return const SizedBox.shrink();

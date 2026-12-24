@@ -44,7 +44,7 @@ Her ders aşağıdaki alanları taşır. "Liste" sütunu, alanın kurs listeleri
 | 16 | `legacy` | Varsa | Evet | Mevcut dersle ilişki: `R:` yeniden kullanıldı, `V:` revize, (emekliler `80-mevcut-ders-eslemesi.md`) | yeni |
 | 17 | `minutes` | Evet | Hayır | Tahmini süre (anlatım + bir pratik seti) | `minutes` |
 | 18 | `practice.goBack`, `practice.sections[].goBack` | Geçiş dersinde ve seviye testinde | Hayır | Bölüm geçilmezse ya da zor gelirse dönülecek derslerin kimliği (1–6). Aynı kurstan olur, dersin kendisi olamaz; uygulama yalnız burada yazan dersi gösterir (O2-096) | yeni |
-| 19 | `practice.withoutCamera` | Kamera derslerinde (`K`) | Hayır | Kamera bu sürümde kapalıyken okunan sayfa: `hide` = gizlenecek anlatım maddelerinin sırası (0’dan), `task` ve gerekirse `goal` = kamerasız metin. Kamera açılınca kullanılmaz (O2-096) | yeni |
+| 19 | `practice.withoutCamera` | Kamera bölümü bu sürümde olmayan `K` derslerinde (bugün piyano ve ses) | Hayır | Kamera bölümü yokken okunan sayfa: `hide` = gizlenecek anlatım maddelerinin sırası (0’dan), `task` ve gerekirse `goal` = kamerasız metin. Kamera bölümü açık olan gitar derslerinde yazılmaz (O2-096, O2-078) | yeni |
 
 **Not:** "Liste" sütununda "Evet" olan alanlar kurs dosyalarında tek satırda yazılır. Satırın sütunları: `id · Başlık (EN / TR) · Hedef · Ölçülen pratik · Ölçüm · Motor · Ref/Güv · Mevcut`.
 

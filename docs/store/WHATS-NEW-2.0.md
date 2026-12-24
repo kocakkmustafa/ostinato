@@ -178,7 +178,7 @@ Counts below are file counts under `content/v1/<course>/`, test files (`*-test.j
 - Large-text layout, keyboard navigation, reduce-motion, contrast work: the inventory lists accessibility as covered by widget tests only, and absence in 1.0.2 was not proven.
 - Clearer error and account messages: no single string pair was proven absent in 1.0.2.
 - Per-note marking, ear drills, clapping, level tests, tuner, setup wizard, streak and weekly goal, left-handed and colour-blind display: already in the live 1.0.2 text.
-- Everything closed by a flag (camera, listen-try-fix-repeat, voice and piano, sync, crash reporting, parental consent). No "coming soon".
+- Everything closed by a flag (listen-try-fix-repeat, voice and piano, sync, crash reporting, parental consent). No "coming soon".
 
 ## Claims in the two descriptions: evidence on main
 

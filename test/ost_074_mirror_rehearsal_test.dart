@@ -1,7 +1,6 @@
 // OST-074 camera step A: a mirror rehearsal card on the practice screen of
-// the three strumming lessons and (O2-076) of m08-05 and m12-01. The release flag
-// `ostinatoCameraLessonsOpen` stays false; these tests inject
-// `cameraLessonsOpen: true` with a scripted mirror camera, so the claim is
+// the three strumming lessons and (O2-076) of m08-05 and m12-01. The tests
+// inject a scripted mirror camera, so the claim is
 // "the path works end to end", never "the camera works".
 //
 // Reused rigs: `Rig05f` (test/support/ux_05f_rig.dart: a real
@@ -20,7 +19,6 @@ import 'package:ostinato/app/app_message_ids.dart';
 import 'package:ostinato/app/app_translation_catalog.dart';
 import 'package:ostinato/app/audio/practice_audio_lease.dart';
 import 'package:ostinato/app/curriculum/v1_lesson.dart';
-import 'package:ostinato/app/ostinato_release_policy.dart';
 import 'package:ostinato/app/tuner/tuner_screen.dart' show TunerScreen;
 import 'package:ostinato/app/practice/camera/camera_lesson_copy.dart';
 import 'package:ostinato/app/practice/camera/mirror_camera.dart';
@@ -192,7 +190,7 @@ void main() {
 
   Widget screen(
     String id, {
-    bool? open,
+    bool card = true,
     _ScriptMirror? mirror,
     bool stage = false,
     ReferenceListenController? listen,
@@ -210,8 +208,7 @@ void main() {
         setupStore: MemorySetupProfileStore(),
         controllerFactory: rig.factory,
         onSessionFinished: (_) => finished++,
-        // `open == null` leaves the real default (the closed release flag).
-        cameraLessonsOpen: open ?? ostinatoCameraLessonsOpen,
+        mirrorCard: card,
         mirrorCamera: mirror == null ? null : () => mirror,
       ),
     );
@@ -222,16 +219,13 @@ void main() {
     finished = 0;
   });
 
-  group('1. release flag closed (the real default)', () {
-    test('the real flag is false', () {
-      expect(ostinatoCameraLessonsOpen, isFalse);
-    });
+  group('1. as part of a level test (mirrorCard: false)', () {
     for (final id in _lessons) {
       testWidgets('$id: no card, no camera channel call', (tester) async {
         _tall(tester);
         final calls = _watchChannels();
         final mirror = _ScriptMirror();
-        await tester.pumpWidget(screen(id, mirror: mirror));
+        await tester.pumpWidget(screen(id, card: false, mirror: mirror));
         await tester.pump();
         await tester.pump();
         expect(_card, findsNothing);
@@ -244,13 +238,13 @@ void main() {
     }
   });
 
-  group('2. flag open: card and Play', () {
+  group('2. card and Play', () {
     for (final id in _lessons) {
       testWidgets('$id: card with the intro and the button, Play enabled', (
         tester,
       ) async {
         _tall(tester);
-        await tester.pumpWidget(screen(id, open: true));
+        await tester.pumpWidget(screen(id));
         await tester.pump();
         await tester.pump();
         expect(_card, findsOneWidget);
@@ -274,9 +268,7 @@ void main() {
         (tester) async {
           _tall(tester);
           final mirror = _ScriptMirror();
-          await tester.pumpWidget(
-            screen(_lessons.first, open: true, mirror: mirror),
-          );
+          await tester.pumpWidget(screen(_lessons.first, mirror: mirror));
           await tester.pump();
           await tester.tap(_button);
           await tester.pumpAndSettle();
@@ -312,7 +304,7 @@ void main() {
       testWidgets(id, (tester) async {
         _tall(tester);
         final mirror = _ScriptMirror();
-        await tester.pumpWidget(screen(id, open: true, mirror: mirror));
+        await tester.pumpWidget(screen(id, mirror: mirror));
         await tester.pump();
         await tester.tap(_button);
         await tester.pumpAndSettle();
@@ -336,9 +328,7 @@ void main() {
     ) async {
       _tall(tester);
       final mirror = _ScriptMirror();
-      await tester.pumpWidget(
-        screen(_lessons.first, open: true, mirror: mirror),
-      );
+      await tester.pumpWidget(screen(_lessons.first, mirror: mirror));
       await tester.pump();
       void noCapture() {
         expect(rig.channel.attemptId, isNull, reason: 'capture never started');
@@ -382,7 +372,7 @@ void main() {
   group('5. the card is absent while a run runs or is paused', () {
     Future<PracticeSessionController> running(WidgetTester tester) async {
       _tall(tester);
-      await tester.pumpWidget(screen(_lessons.first, open: true));
+      await tester.pumpWidget(screen(_lessons.first));
       await tester.pump();
       expect(_card, findsOneWidget);
       await tester.ensureVisible(_play);
@@ -445,7 +435,7 @@ void main() {
   group('6. other cases without a card', () {
     testWidgets('a measured lesson not in the map: no card', (tester) async {
       _tall(tester);
-      await tester.pumpWidget(screen(_notInMap, open: true));
+      await tester.pumpWidget(screen(_notInMap));
       await tester.pump();
       expect(_card, findsNothing);
       await dispose05f(tester, rig);
@@ -453,7 +443,7 @@ void main() {
     // O2-064: the stage shows the card too (test/o2_064_mirror_same_card_test).
     testWidgets('stageMode: the same card', (tester) async {
       _tall(tester);
-      await tester.pumpWidget(screen(_lessons.first, open: true, stage: true));
+      await tester.pumpWidget(screen(_lessons.first, stage: true));
       await tester.pump();
       expect(_card, findsOneWidget);
       await dispose05f(tester, rig);
@@ -466,9 +456,7 @@ void main() {
     ) async {
       _tall(tester);
       final mirror = _ScriptMirror();
-      await tester.pumpWidget(
-        screen(_lessons.first, open: true, mirror: mirror),
-      );
+      await tester.pumpWidget(screen(_lessons.first, mirror: mirror));
       await tester.pump();
       await tester.tap(_button);
       await tester.tap(_button, warnIfMissed: false);
@@ -492,7 +480,7 @@ void main() {
       final listen = ReferenceListenController();
       final mirror = _ScriptMirror();
       await tester.pumpWidget(
-        screen(_lessons.first, open: true, mirror: mirror, listen: listen),
+        screen(_lessons.first, mirror: mirror, listen: listen),
       );
       await tester.pump();
       await tester.runAsync(
@@ -525,7 +513,6 @@ void main() {
       await tester.pumpWidget(
         screen(
           _lessons.first,
-          open: true,
           mirror: mirror,
           listen: listen,
           setup: (_, _) async => setups++,
@@ -583,7 +570,7 @@ void main() {
       final port = _SlowPort(PracticeAudioLease(port: FakePracticeAudioPort()));
       final listen = ReferenceListenController();
       await tester.pumpWidget(
-        screen(_lessons.first, open: true, mirror: mirror, listen: listen),
+        screen(_lessons.first, mirror: mirror, listen: listen),
       );
       await tester.pump();
       await tester.runAsync(
@@ -657,7 +644,7 @@ void main() {
       final listen = ReferenceListenController();
       final mirror = _ScriptMirror();
       await tester.pumpWidget(
-        screen(_lessons.first, open: true, mirror: mirror, listen: listen),
+        screen(_lessons.first, mirror: mirror, listen: listen),
       );
       await tester.pump();
       await tester.runAsync(
@@ -692,9 +679,7 @@ void main() {
 
     Future<void> openWith(WidgetTester tester, _ScriptMirror mirror) async {
       _tall(tester);
-      await tester.pumpWidget(
-        screen(_lessons.first, open: true, mirror: mirror),
-      );
+      await tester.pumpWidget(screen(_lessons.first, mirror: mirror));
       await tester.pump();
       await tester.tap(_button);
       await tester.pumpAndSettle();

@@ -44,7 +44,6 @@ class AccountConnection {
     this.requirePaidAccess,
     this.hasPaidAccess,
     this.membershipOpened,
-    this.requireCameraAccess,
     this.membershipPageBuilder,
     this.membershipResume,
     this.startPurchaseListener,
@@ -99,10 +98,6 @@ class AccountConnection {
   /// parent can approve much later). Whoever shows a lesson picked for "no
   /// membership" reads again. Null when nothing is sold.
   final ValueListenable<int>? membershipOpened;
-
-  /// Camera setup, measurement and scoring (Core `requireMotionCameraAccess`);
-  /// closed in this release whatever the membership.
-  final Future<bool> Function(BuildContext)? requireCameraAccess;
 
   /// The membership page (status, plans, restore) shown from Settings; null
   /// when the account page itself links to it or nothing is sold.

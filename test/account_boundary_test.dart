@@ -37,20 +37,20 @@ void main() {
     expect((await guest.lastSession())?.lessonId, 'guest');
     expect((await one.lastSession())?.lessonId, 'first');
     expect((await two.lastSession())?.lessonId, 'second');
-    expect(await File('${root.path}/sessions.jsonl').exists(), isTrue);
+    expect(await File('${root.path}/camera_summaries/local.jsonl').exists(), isTrue);
     expect(
-      await File('${root.path}/accounts/$first/sessions.jsonl').exists(),
+      await File('${root.path}/camera_summaries/$first.jsonl').exists(),
       isTrue,
     );
     expect(
-      await File('${root.path}/accounts/$second/sessions.jsonl').exists(),
+      await File('${root.path}/camera_summaries/$second.jsonl').exists(),
       isTrue,
     );
 
     await deleteAccountData(root, first);
     await deleteAccountData(root, first); // repeated deletion is harmless
     expect(
-      await File('${root.path}/accounts/$first/sessions.jsonl').exists(),
+      await File('${root.path}/camera_summaries/$first.jsonl').exists(),
       isFalse,
     );
     expect((await guest.lastSession())?.lessonId, 'guest');
