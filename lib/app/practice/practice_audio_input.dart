@@ -76,6 +76,11 @@ Future<void> startPracticeCapture(
 }) async {
   var called = false;
   try {
+    // O2-057: the clip before it is still closing and the root says so. No
+    // system question on top of that page; the next tap asks.
+    if (PracticeAudioCaptureScope.referenceOwnerOf(context)?.blocked ?? false) {
+      return;
+    }
     await MicPermissionGate.startAfterPermission(
       context,
       (action) {

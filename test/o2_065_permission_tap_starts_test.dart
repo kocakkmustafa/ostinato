@@ -86,6 +86,12 @@ final class _Phone {
 
   /// How often an output asked for the audio.
   int reserved = 0;
+
+  /// O2-057: the lease of a clip, while it plays or closes. Null [clipClose]:
+  /// this phone plays nothing.
+  Duration? clipClose;
+  Map<String, Object?>? _clip;
+  bool _clipClosing = false;
   bool readable = true;
   bool foreground = true;
 
@@ -115,16 +121,18 @@ final class _Phone {
     'engineGeneration': 1,
     'contextGeneration': context,
     'stateRevision': revision,
-    'activeSide': null,
-    'activeLeaseGeneration': null,
+    'activeSide': _clip == null ? null : 'output',
+    'activeLeaseGeneration': _clip?['leaseGeneration'],
     'inputPhase': closing ? 'closing' : (running == null ? 'clear' : 'running'),
-    'outputPhase': 'clear',
+    'outputPhase': _clip == null
+        ? 'clear'
+        : (_clipClosing ? 'closing' : 'playing'),
     'inputReleased': running == null && !closing,
-    'outputReleased': true,
-    'sessionReleased': true,
-    'nativeOperationInFlight': closing,
+    'outputReleased': _clip == null,
+    'sessionReleased': _clip == null,
+    'nativeOperationInFlight': closing || _clipClosing,
     'requiresExplicitRetry': false,
-    'allClear': running == null && !closing,
+    'allClear': running == null && !closing && _clip == null,
   };
 
   Future<Object?> _onArbiter(MethodCall call) async {
@@ -160,6 +168,25 @@ final class _Phone {
         return {'assetId': 'ref-1'};
       case 'reserve':
         ++reserved;
+        if (clipClose == null) break;
+        _clip = {
+          'leaseId': (call.arguments as Map)['leaseId'],
+          'leaseGeneration': reserved,
+        };
+        return {..._clip!, 'status': 'reserved', 'stateRevision': ++revision};
+      case 'startOutput':
+        return {..._clip!, 'status': 'playing', 'stateRevision': ++revision};
+      case 'closeAll':
+        // PracticeAudioArbiter: the worker stops the sound, the reply does
+        // not wait for it.
+        _clipClosing = true;
+        ++revision;
+        Timer(clipClose!, () {
+          _clip = null;
+          _clipClosing = false;
+          ++revision;
+        });
+        return {'status': 'pending', 'snapshot': _state()};
     }
     throw PlatformException(code: 'unexpected_${call.method}');
   }
@@ -852,6 +879,56 @@ void main() {
     await _close(tester);
     listen.dispose();
   });
+
+  for (final (name, close, late) in [
+    ('a moment', const Duration(milliseconds: 300), false),
+    ('longer than the app waits', const Duration(seconds: 8), true),
+  ]) {
+    _case('O2-057 practice: Play while the clip needs $name to close: one '
+        'question, and the learner stays where they are', (tester) async {
+      final listen = ReferenceListenController(
+        render: (score, bpm) async => renderReferencePassage(
+          score,
+          bpm: bpm,
+          sampleRate: kReferenceSampleRate,
+        ),
+      );
+      final phone = await _open(
+        tester,
+        () => _practice(listen: listen),
+        output: true,
+      );
+      phone
+        ..clipClose = close
+        ..permissionWindow(PermissionStatus.granted);
+      final screen = tester.state(find.byType(PracticeLoopScreen));
+      await tester.tap(
+        find.byWidgetPredicate((w) => '${w.key}'.contains('reference-listen-')),
+      );
+      await tester.pump(const Duration(milliseconds: 100));
+      expect(listen.state, ReferenceListenState.playing);
+
+      await _tap(tester, 'practice-start');
+      await _settle(tester);
+      if (late) {
+        await _settle(tester);
+        // The page is up; no system question opens on top of it.
+        expect(find.byType(PracticeLoopScreen), findsNothing);
+        expect(phone.windows, 0);
+        expect(phone.starts, isEmpty);
+        await tester.pump(close);
+        await _settle(tester);
+        expect(phone.starts, isEmpty, reason: 'nothing listens unasked');
+        await _tap(tester, 'practice-start');
+        await _settle(tester);
+      }
+      expect(phone.windows, 1);
+      expect(phone.starts, ['playAndRecord']);
+      expect(tester.state(find.byType(PracticeLoopScreen)), same(screen));
+      await _close(tester);
+      listen.dispose();
+    });
+  }
 
   _case('first three minutes: allowed in Settings, the way back says so', (
     tester,
