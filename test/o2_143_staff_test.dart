@@ -12,6 +12,7 @@ import 'package:ostinato/app/audio/audio_input_controller.dart';
 import 'package:ostinato/app/content.dart';
 import 'package:ostinato/app/cue_text.dart';
 import 'package:ostinato/app/curriculum/v1_lesson.dart';
+import 'package:ostinato/app/design/ostinato_tokens.dart';
 import 'package:ostinato/app/practice/loop/practice_loop_screen.dart';
 import 'package:ostinato/app/practice/loop/practice_loop_strip_area.dart';
 import 'package:ostinato/app/practice/loop/practice_marks.dart';
@@ -22,6 +23,7 @@ import 'package:ostinato/app/practice/loop/practice_session_controller.dart';
 import 'package:ostinato/app/practice/loop/practice_staff.dart';
 import 'package:ostinato/app/practice/loop/practice_staff_strip.dart';
 import 'package:ostinato/app/practice/loop/practice_tab_strip.dart';
+import 'package:ostinato/app/practice/loop/practice_visual_theme.dart';
 import 'package:ostinato/app/practice/loop/v1_practice_catalog.dart';
 import 'package:ostinato/app/practice/setup/setup_profile_store.dart';
 import 'package:ostinato/app/stage/ghost_policy.dart';
@@ -509,6 +511,176 @@ void main() {
       controller.loopBars = (first: 2, last: 3);
       await t.pump();
       expect(find.text('Bar 3 of 8'), findsOneWidget);
+      // Also after the learner had turned to another bar.
+      await t.ensureVisible(find.byKey(_next));
+      await t.tap(find.byKey(_next));
+      await t.pump();
+      expect(find.text('Bar 4 of 8'), findsOneWidget);
+      controller.loopBars = (first: 5, last: 5);
+      await t.pump();
+      expect(find.text('Bar 6 of 8'), findsOneWidget);
+    });
+
+    testWidgets('the TAB stays open when a held note is stopped', (t) async {
+      late PracticeSessionController c;
+      Widget screen() => practiceHost(
+        _screen(_lesson('gtr-s4-m18-01'), onController: (it) => c = it),
+      );
+      await t.pumpWidget(screen());
+      await t.pump();
+      await t.ensureVisible(find.byKey(_toggle));
+      await t.tap(find.byKey(_toggle));
+      await t.pump();
+      expect(find.byKey(_tab), findsOneWidget);
+      // Held note: the wait help below, no settings above. Stopped: both turn
+      // round in one frame.
+      c
+        ..phase = PracticePhase.running
+        ..heldEvent = 1;
+      await t.pumpWidget(screen());
+      await t.pump();
+      expect(find.byKey(_tab), findsOneWidget);
+      c
+        ..phase = PracticePhase.finished
+        ..heldEvent = null;
+      await t.pumpWidget(screen());
+      await t.pump();
+      expect(find.byKey(_tab), findsOneWidget);
+    });
+
+    Widget strip(
+      String id, {
+      double width = 308,
+      double beat = 0,
+      double entry = 0,
+      bool moving = false,
+      ({double start, double end})? loop,
+      Map<int, StripMark> marks = const {},
+      Widget? cover,
+    }) {
+      final score = _score(id);
+      return practiceHost(
+        Scaffold(
+          body: SingleChildScrollView(
+            child: Center(
+              child: SizedBox(
+                width: width,
+                child: PracticeStaffStrip(
+                  score: score,
+                  bars: score.staffBars!,
+                  displayBeat: beat,
+                  entryBeat: entry,
+                  moving: moving,
+                  loop: loop,
+                  marks: marks,
+                  showNoteNames: true,
+                  cover: cover,
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+    }
+
+    testWidgets('a count-in shows the bar the run enters at', (t) async {
+      await t.pumpWidget(
+        strip(
+          'gtr-s4-m18-05',
+          beat: 29,
+          entry: 32,
+          moving: true,
+          loop: (start: 32, end: 48),
+        ),
+      );
+      expect(find.text('Bar 9 of 16'), findsOneWidget);
+      expect(_painter(t).barNow.sharps, 2);
+      expect(_spoken(t), startsWith('Staff, bar 9 of 16'));
+    });
+
+    testWidgets('after a run the TAB speaks the bar that is turned to', (
+      t,
+    ) async {
+      await t.pumpWidget(
+        strip(
+          'gtr-s4-m18-03',
+          beat: 32,
+          marks: {
+            for (final e in _score('gtr-s4-m18-03').events)
+              e.index: const StripMark(PracticeMark.correct),
+          },
+        ),
+      );
+      expect(find.bySemanticsLabel(RegExp('^Now: C4')), findsOneWidget);
+      expect(find.bySemanticsLabel('End of the line'), findsNothing);
+    });
+
+    testWidgets('note names on the closer TAB are short', (t) async {
+      Iterable<String> names() =>
+          (t.widget<CustomPaint>(find.byKey(_tab)).painter! as TabStripPainter)
+              .noteNames
+              .values;
+      await t.pumpWidget(strip('gtr-s4-m18-05'));
+      expect(names(), containsAll(['G', 'F♯']));
+      expect(names(), isNot(contains('G3')));
+      await t.pumpWidget(strip('gtr-s4-m18-05', width: 700));
+      expect(names(), containsAll(['G3', 'F♯4']));
+    });
+
+    testWidgets('the hidden-line text keeps the height of the plain strip', (
+      t,
+    ) async {
+      const cover = Key('cover');
+      await t.pumpWidget(
+        strip('gtr-s4-m18-01', cover: const SizedBox(key: cover)),
+      );
+      expect(t.getSize(find.byKey(cover)).height, OstinatoSize.scoreStrip);
+    });
+
+    test('a new key signature stays clear of the note before it', () {
+      final bars = _score('gtr-s4-m18-05').staffBars!;
+      for (final width in [308.0, 335.0, 390.0, 700.0]) {
+        final layout = StaffLayout(
+          width: width,
+          bars: bars,
+          beatsPerBar: 4,
+          moving: false,
+        );
+        final canvas = TestRecordingCanvas();
+        PracticeStaffPainter(
+          bars: bars,
+          layout: layout,
+          displayBeat: 28,
+          barNow: bars[7],
+          marks: const {},
+          heldEvent: null,
+          loop: null,
+          theme: const PracticeVisualTheme(),
+          bold: false,
+          ink: const Color(0xFF000000),
+          paper: const Color(0xFFFFFFFF),
+          now: const Color(0xFF880000),
+        ).paint(canvas, Size(width, OstinatoSize.staffStrip));
+        // The last note of bar 8 (up stem on its right) and bar 9's first.
+        final note = layout.xOf(31, 28), next = layout.xOf(32, 28);
+        final lines = <double>[];
+        for (final call in canvas.invocations) {
+          if (call.invocation.memberName != #drawLine) continue;
+          final a = call.invocation.positionalArguments[0] as Offset;
+          final b = call.invocation.positionalArguments[1] as Offset;
+          if (a.dx == b.dx &&
+              a.dy == layout.yOf(8) &&
+              b.dy == layout.yOf(0) &&
+              a.dx > note &&
+              a.dx < next) {
+            lines.add(a.dx);
+          }
+        }
+        expect(lines, hasLength(2), reason: '$width');
+        for (final x in lines) {
+          expect(x - note, greaterThan(1.7 * StaffLayout.half));
+        }
+      }
     });
 
     testWidgets('a help level that hides the line hides the staff too', (

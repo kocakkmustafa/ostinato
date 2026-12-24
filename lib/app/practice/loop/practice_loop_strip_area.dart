@@ -50,7 +50,9 @@ class PracticeStripArea extends StatelessWidget {
     required SetupProfile? profile,
     required VoidCallback onCalibrate,
   }) => PracticeStripArea(
-    key: key,
+    // Siblings come and go above and below it; the learner's choices on the
+    // staff (O2-143) must outlive that.
+    key: key ?? const Key('practice-strip-area'),
     c: c,
     score: score,
     guides: view.guides,
@@ -284,6 +286,7 @@ class PracticeStripArea extends StatelessWidget {
         score: score,
         bars: staff,
         displayBeat: c.displayBeat,
+        entryBeat: c.entryBeat,
         moving: !c.canEditSettings,
         marks: c.marks,
         heldEvent: c.heldEvent,

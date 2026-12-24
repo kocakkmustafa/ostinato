@@ -28,6 +28,7 @@ class PracticeStaffStrip extends StatefulWidget {
     required this.score,
     required this.bars,
     required this.displayBeat,
+    this.entryBeat = 0,
     required this.moving,
     this.marks = const {},
     this.heldEvent,
@@ -42,6 +43,10 @@ class PracticeStaffStrip extends StatefulWidget {
   /// [engraveStaff] of [score].
   final List<StaffBar> bars;
   final double displayBeat;
+
+  /// First beat the run plays: during the count-in this bar is shown, not the
+  /// ones before it.
+  final double entryBeat;
 
   /// A run is on (or paused): the line follows the click, not the learner.
   final bool moving;
@@ -67,6 +72,15 @@ class _PracticeStaffStripState extends State<PracticeStaffStrip> {
   /// The bar the learner turned to; null = the start of the line or loop.
   int? _turnedTo;
 
+  @override
+  void didUpdateWidget(PracticeStaffStrip old) {
+    super.didUpdateWidget(old);
+    // A new loop or a new run opens at its own bar.
+    if (old.loop != widget.loop || (widget.moving && !old.moving)) {
+      _turnedTo = null;
+    }
+  }
+
   double get _beatsPerBar => widget.score.beatsPerBar.toDouble();
 
   int _barAt(double beat) =>
@@ -75,24 +89,32 @@ class _PracticeStaffStripState extends State<PracticeStaffStrip> {
   @override
   Widget build(BuildContext context) {
     final bar = widget.moving
-        ? _barAt(widget.displayBeat)
+        ? _barAt(math.max(widget.displayBeat, widget.entryBeat))
         : _turnedTo ?? _barAt(widget.loop?.start ?? 0);
     final beat = widget.moving ? widget.displayBeat : bar * _beatsPerBar;
     final cover = widget.cover;
+    // Never lower than the plain strip: the "line is hidden" text needs it.
+    final height = math.max(
+      OstinatoSize.scoreStrip,
+      OstinatoSize.staffStrip +
+          (_tab ? OstinatoSpace.xs + OstinatoSize.scoreStrip : 0),
+    );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       mainAxisSize: MainAxisSize.min,
       children: [
         if (cover != null)
-          SizedBox(
-            height:
-                OstinatoSize.staffStrip +
-                (_tab ? OstinatoSpace.xs + OstinatoSize.scoreStrip : 0),
-            child: cover,
-          )
+          SizedBox(height: height, child: cover)
         else
-          LayoutBuilder(
-            builder: (context, box) => _notes(context, box.maxWidth, bar, beat),
+          ConstrainedBox(
+            // A preview takes the place of the cover without moving the page.
+            constraints: BoxConstraints(
+              minHeight: widget.controls ? 0 : height,
+            ),
+            child: LayoutBuilder(
+              builder: (context, box) =>
+                  _notes(context, box.maxWidth, bar, beat),
+            ),
           ),
         if (widget.controls && cover == null) _controls(context, bar),
       ],
@@ -139,6 +161,7 @@ class _PracticeStaffStripState extends State<PracticeStaffStrip> {
                         bars: widget.bars,
                         layout: layout,
                         displayBeat: beat,
+                        barNow: widget.bars[bar],
                         marks: widget.marks,
                         heldEvent: widget.heldEvent,
                         loop: widget.loop,
@@ -171,6 +194,7 @@ class _PracticeStaffStripState extends State<PracticeStaffStrip> {
                 pixelsPerBeat: layout.pixelsPerBeat,
                 nowFraction: layout.nowX / width,
                 showNoteNames: widget.showNoteNames,
+                reading: !widget.moving,
               ),
             ),
           ),
@@ -206,18 +230,22 @@ class _PracticeStaffStripState extends State<PracticeStaffStrip> {
                   padding: const EdgeInsets.symmetric(
                     horizontal: OstinatoSpace.xs,
                   ),
-                  child: Text(
-                    uiText(
-                      context,
-                      PracticeStaffCopy.barOf,
-                      values: {'v0': bar + 1, 'v1': last + 1},
-                    ),
-                    key: const Key('practice-staff-bar'),
-                    textDirection: direction,
-                    textAlign: TextAlign.center,
-                    style: monoText(
-                      size: OstinatoType.caption,
-                      color: palette.textMuted,
+                  // Turning a bar is spoken; a run is not read out bar by bar.
+                  child: Semantics(
+                    liveRegion: !widget.moving,
+                    child: Text(
+                      uiText(
+                        context,
+                        PracticeStaffCopy.barOf,
+                        values: {'v0': bar + 1, 'v1': last + 1},
+                      ),
+                      key: const Key('practice-staff-bar'),
+                      textDirection: direction,
+                      textAlign: TextAlign.center,
+                      style: monoText(
+                        size: OstinatoType.caption,
+                        color: palette.textMuted,
+                      ),
                     ),
                   ),
                 ),
@@ -349,6 +377,7 @@ class PracticeStaffPainter extends CustomPainter {
     required this.bars,
     required this.layout,
     required this.displayBeat,
+    required this.barNow,
     required this.marks,
     required this.heldEvent,
     required this.loop,
@@ -362,6 +391,9 @@ class PracticeStaffPainter extends CustomPainter {
   final List<StaffBar> bars;
   final StaffLayout layout;
   final double displayBeat;
+
+  /// Its key and time signature stand beside the clef.
+  final StaffBar barNow;
   final Map<int, StripMark> marks;
   final int? heldEvent;
   final ({double start, double end})? loop;
@@ -393,12 +425,12 @@ class PracticeStaffPainter extends CustomPainter {
     canvas.save();
     canvas.clipRect(Rect.fromLTRB(layout.header, 0, size.width, size.height));
     for (final bar in bars) {
-      _barLine(canvas, bar);
-      final x = _x(bar.startBeat);
       final next = bar.startBeat + bar.meter.top * 4 / bar.meter.bottom;
       // A bar that was turned over leaves nothing at the clef.
       if (!layout.moving && next <= displayBeat) continue;
-      if (_x(next) < 0 || x > size.width + 6 * _h) continue;
+      // The line and the signs in front of a bar take up to 12 half spaces.
+      if (_x(next) < 0 || _x(bar.startBeat) > size.width + 12 * _h) continue;
+      _barLine(canvas, bar);
       _bar(canvas, bar, size);
     }
     _endLine(canvas);
@@ -413,11 +445,6 @@ class PracticeStaffPainter extends CustomPainter {
     );
   }
 
-  StaffBar get _barNow {
-    final perBar = bars.first.meter.top * 4 / bars.first.meter.bottom;
-    return bars[(displayBeat / perBar).floor().clamp(0, bars.length - 1)];
-  }
-
   void _staffLines(Canvas canvas, double to) {
     for (var step = 0; step <= 8; step += 2) {
       canvas.drawLine(Offset(0, _y(step)), Offset(to, _y(step)), _line());
@@ -426,7 +453,6 @@ class PracticeStaffPainter extends CustomPainter {
 
   /// Clef, key and time signature in force at the line where notes are played.
   void _header(Canvas canvas) {
-    final bar = _barNow;
     canvas.drawRect(
       Rect.fromLTRB(0, 0, layout.header, _y(-8)),
       Paint()..color = paper,
@@ -438,8 +464,8 @@ class PracticeStaffPainter extends CustomPainter {
     canvas.scale(_h / 5);
     paintStaffClef(canvas, ink, treble: true);
     canvas.restore();
-    _sharps(canvas, 8.6 * _h, bar.sharps, 1);
-    _meter(canvas, layout.header - 2 * _h, bar.meter, 1);
+    _sharps(canvas, 8.6 * _h, barNow.sharps, 1);
+    _meter(canvas, layout.header - 2 * _h, barNow.meter, 1);
   }
 
   void _sharps(Canvas canvas, double x, int count, double scale) {
@@ -490,12 +516,13 @@ class PracticeStaffPainter extends CustomPainter {
     final signed = bar.symbols.first.accidental != null;
     final changed = before.sharps != bar.sharps || before.meter != bar.meter;
     // Once the bar is reached, the signs stand beside the clef.
-    if (changed && bar.index > _barNow.index) {
+    if (changed && bar.index > barNow.index) {
       // The signs take the room between the two notes, smaller if it is short.
       final newKey = before.sharps != bar.sharps;
       final wanted = newKey ? 2.2 * _h * bar.sharps : 3.6 * _h;
-      final room = gap - 3 * _h - (signed ? 2.6 * _h : 0) - .8 * _h;
-      final scale = (room / wanted).clamp(.4, 1.0);
+      // 2 behind it for its stem, 2.5 for the lines and the next note head.
+      final room = gap - 4.5 * _h - (signed ? 2.6 * _h : 0);
+      final scale = (room / wanted).clamp(.3, 1.0);
       final right = first - 1.7 * _h - (signed ? 2.6 * _h : 0);
       final left = right - wanted * scale;
       if (newKey) {
@@ -723,6 +750,7 @@ class PracticeStaffPainter extends CustomPainter {
   @override
   bool shouldRepaint(PracticeStaffPainter old) =>
       old.displayBeat != displayBeat ||
+      old.barNow != barNow ||
       !identical(old.marks, marks) ||
       !identical(old.bars, bars) ||
       old.heldEvent != heldEvent ||

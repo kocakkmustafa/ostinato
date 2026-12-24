@@ -37,6 +37,7 @@ class PracticeTabStrip extends StatelessWidget {
     this.nowFraction = .28,
     this.guitar = true,
     this.showNoteNames = false,
+    this.reading = false,
   });
 
   final PracticeScore score;
@@ -53,13 +54,27 @@ class PracticeTabStrip extends StatelessWidget {
   /// OST-UX-05g3: note-name label above each mark (Learning step only).
   final bool showNoteNames;
 
+  /// O2-143: the learner turns the bars, nothing runs. The spoken note is then
+  /// the one at the line, also when an earlier run judged it.
+  final bool reading;
+
   /// Localized note names by event index (Learning step label).
   Map<int, String> _noteNames(BuildContext context) => {
     for (final e in score.events)
       if (e.kind == PracticeEventKind.pitch &&
           (e.pitchName != null || e.midi != null))
-        e.index: musicPitch(context, e.pitchName ?? midiName(e.midi!)),
+        e.index: _fitting(
+          musicPitch(context, e.pitchName ?? midiName(e.midi!)),
+        ),
   };
+
+  /// `F♯4 (Fa♯4)` needs the full beat width; on the closer beats under a staff
+  /// it is `Fa♯`, and the staff shows the octave.
+  String _fitting(String name) {
+    if (pixelsPerBeat >= 88) return name;
+    final local = RegExp(r'\((.*)\)$').firstMatch(name)?[1] ?? name;
+    return local.replaceFirst(RegExp(r'-?\d+$'), '');
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -70,7 +85,7 @@ class PracticeTabStrip extends StatelessWidget {
         context,
         score: score,
         displayBeat: displayBeat,
-        marks: marks,
+        marks: reading ? const {} : marks,
         guitar: guitar,
       ),
       container: true,
