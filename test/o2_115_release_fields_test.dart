@@ -36,15 +36,18 @@ const Map<String, String> _headings = <String, String>{
 /// Camera, piano, voice as a course, music keyboard and sync, in each language.
 const Map<String, String> _closedWords = <String, String>{
   'en': r'camera|piano|voice|vocal|singing|sync|keyboard',
-  'tr': r'kamera|piyano|vokal|şan |\bses\b|eşitle|senkron|klavye',
-  'ar': r'كاميرا|بيانو|غناء|صوت|مزامنة|لوحة مفاتيح|لوحة المفاتيح',
-  'de': r'kamera|klavier|gesang|stimme\b|synchron|keyboard|tastatur',
+  'tr':
+      r'kamera|piyano|vokal|(^|\s)şan |ses kursu|ses dersi|eşitle|senkron|klavye',
+  'ar':
+      r'كاميرا|بيانو|غناء|دورة الصوت|دروس الصوت|مزامنة|لوحة مفاتيح|لوحة المفاتيح',
+  'de':
+      r'kamera|klavier|gesang|singstimme|stimmbildung|synchron|keyboard|tastatur',
   'es-419': r'cámara|piano|\bvoz\b|\bcanto\b|sincroniz|teclado',
   'fr': r'caméra|piano|\bvoix\b|\bchant\b|synchronis|clavier',
-  'hi': r'कैमर|पियानो|गायन|आवाज़|सिंक|कीबोर्ड',
-  'id': r'kamera|piano|vokal|suara|sinkron|keyboard',
+  'hi': r'कैमर|पियानो|गायन|आवाज़ कोर्स|आवाज़ का कोर्स|सिंक|कीबोर्ड',
+  'id': r'kamera|piano|vokal|kursus suara|sinkron|keyboard',
   'it': r'fotocamera|pianoforte|\bvoce\b|\bcanto\b|sincronizz|tastiera',
-  'ja': r'カメラ|ピアノ|ボーカル|声|歌|同期|キーボード|鍵盤',
+  'ja': r'カメラ|ピアノ|ボーカル|(?<!音)声|歌|同期|キーボード|鍵盤',
   'ko': r'카메라|피아노|보컬|목소리|노래|동기화|키보드|건반',
   'pl': r'kamer|aparat|fortepian|pianin|śpiew|\bgłos|synchroniz|klawiatur',
   'pt-BR': r'câmera|piano|\bvoz\b|\bcanto\b|sincroniz|teclado',

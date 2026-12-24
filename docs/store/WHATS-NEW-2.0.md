@@ -165,7 +165,7 @@ O Ostinato 2.0 traz mais coisas para praticar.
 ```
 Ostinato 2.0 增加了更多可练习的内容。
 
-• 首页现在会直接打开你的吉他课程。点按“播放”开始。
+• 首页现在会直接打开你的吉他课。点按“播放”开始。
 • 吉他课程和练耳课程都新增了多节课。
 • 免费课程更多了：每门课程的第 1 级更长。
 • 练耳现在会列出你觉得难的练习，并提供“再练一次”按钮。
@@ -179,7 +179,7 @@ Read at `1b973163` with every switch of `lib/app/ostinato_release_policy.dart` a
 - **App Store "What's New"** and **Google Play "What's new"**: the text of each language above, the same in both stores, without the heading. It stays within the smaller limit, 500 characters of Google Play (App Store: 4,000).
 - **Google Play title**: the App Store name of the listing file, letter for letter (`tools/store_field_limits.v1.md`: no title of its own means `appStore/name`). The listing files therefore hold no `title`; the table shows what to enter. Limit 30.
 
-`test/o2_115_release_fields_test.dart` holds the limits, the titles, the quoted button names against the app's own texts, and that no lesson number and no closed feature is named.
+`test/o2_115_release_fields_test.dart` holds the limits, the titles, the quoted button names against the app's own texts, that no lesson number is given, and that camera, voice, piano, sync and the music keyboard are not named.
 
 | Language | Google Play title |
 |---|---|
@@ -237,7 +237,7 @@ These are the descriptions' claims, not news. Rows are those of Table B in `docs
 | 8 | Ear drills on intervals, chords, scales, rhythm, melody; clapping lessons | Row "Ear course" (open); `ostinatoEarTrainingOpen` true; clapping measurement on a phone is "device" in the inventory: not verified on a device |
 | 9 | Drills you found tricky are listed and can be practised again | Row "Ear weak points and review due" (open) |
 | 10 | Singing is not measured, self-reported | `assets/l10n/en.json` "SELF-REPORTED" |
-| 11 | Free tuner, auto, manual, chromatic, Drop D, DADGAD | Row "Tuner" (open); `assets/l10n/en.json` "Drop D", "DADGAD"; `lib/app/screens/library_screen.dart:219` ("a free tool") |
+| 11 | Free tuner, auto, manual, chromatic, Drop D, DADGAD | Row "Tuner" (open); `assets/l10n/en.json` "Drop D", "DADGAD"; `lib/app/screens/library_screen.dart:231` ("a free tool") |
 | 12 | Setup wizard (placement, room noise, latency, tuning) | Row "Setup wizard and room calibration" (open) |
 | 13 | Left-handed view, colour-blind-friendly colours, shapes and symbols | Row "Settings: ... left-handed and colour-blind display" (open); `test/practice_display_test.dart` |
 | 14 | App and course text in 14 languages | Row "14 languages" (open) |
