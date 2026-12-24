@@ -227,9 +227,17 @@ final class _SignOutSafeStorage extends MotionMigratingSessionStorage
   /// The marker is set: the next launch will trust the vault.
   bool _vouched;
 
-  /// Whose record the stores hold while the marker is set, when known.
-  String? _owner;
+  /// The signed-out note is there, and no sign-in has lifted it.
+  bool _noted = false;
+
+  /// Whose session was read or given to this store last; null when nobody's.
+  String? _latest;
+
+  /// Counts the ends of a session: a sign-out, or a sign-in of another account.
   int _signOuts = 0;
+
+  /// Records that are still on their way through [_persistAndSettle].
+  int _settling = 0;
 
   /// The last sign-out, or a sign-in the marker does not cover yet.
   Future<void> _lastChange = Future.value();
@@ -251,14 +259,18 @@ final class _SignOutSafeStorage extends MotionMigratingSessionStorage
   Future<void> noteSignedOut() {
     _signOuts++;
     _vouched = false;
-    return _onMarker(() => _noteSignedOut(marker, onEvent));
+    _latest = null;
+    return _leaveNote();
   }
+
+  Future<bool> _leaveNote() =>
+      _onMarker(() async => _noted = await _noteSignedOut(marker, onEvent));
 
   @override
   Future<void> removePersistedSession() {
     _signOuts++;
     _vouched = false;
-    _owner = null;
+    _latest = null;
     final signOut = _signOut();
     _lastChange = signOut.then((_) {}, onError: (_) {});
     return signOut;
@@ -266,7 +278,7 @@ final class _SignOutSafeStorage extends MotionMigratingSessionStorage
 
   Future<void> _signOut() async {
     final signOut = _signOuts;
-    final noted = await _onMarker(() => _noteSignedOut(marker, onEvent));
+    final noted = await _leaveNote();
     try {
       await super.removePersistedSession();
     } catch (_) {
@@ -274,7 +286,7 @@ final class _SignOutSafeStorage extends MotionMigratingSessionStorage
         await _onMarker(() async {
           // A newer sign-out has its own note.
           if (signOut == _signOuts && !_vouched) {
-            await _noteSignedOut(marker, onEvent);
+            _noted = await _noteSignedOut(marker, onEvent);
           }
         });
       }
@@ -284,8 +296,9 @@ final class _SignOutSafeStorage extends MotionMigratingSessionStorage
 
   @override
   Future<String?> accessToken() async {
+    final signOuts = _signOuts;
     final record = await super.accessToken();
-    if (_vouched && record != null) _owner = storedSessionOwner(record);
+    if (signOuts == _signOuts) _latest ??= storedSessionOwner(record);
     return record;
   }
 
@@ -317,44 +330,60 @@ final class _SignOutSafeStorage extends MotionMigratingSessionStorage
   @override
   Future<void> persistSession(String persistSessionString) {
     final owner = storedSessionOwner(persistSessionString);
-    if (_vouched && (owner == null || owner == _owner)) {
-      return super.persistSession(persistSessionString);
+    final before = _latest;
+    if (owner != null) _latest = owner;
+    final Future<void> change;
+    if (_vouched && _settling == 0 && (owner == null || owner == before)) {
+      change = super.persistSession(persistSessionString);
+      // Another account's record waits for it; the next one of this does not.
+      final earlier = _lastChange;
+      _lastChange = change.then((_) {}, onError: (_) {}).then((_) => earlier);
+      return change;
     }
-    final change = _persistAndSettle(persistSessionString, owner, _lastChange);
+    final another = owner != null && before != null && owner != before;
+    if (another) {
+      _signOuts++;
+      _vouched = false;
+      _leaveNote().ignore();
+    }
+    _settling++;
+    change = _persistAndSettle(
+      persistSessionString,
+      _lastChange,
+      replaces: another,
+      unknown: owner != null && before == null ? owner : null,
+    ).whenComplete(() => _settling--);
     _lastChange = change.then((_) {}, onError: (_) {});
     return change;
   }
 
+  /// [replaces]: the stores hold another account's record. [unknown]: whose
+  /// record this is when nobody has looked yet what they hold.
   Future<void> _persistAndSettle(
     String persistSessionString,
-    String? owner,
-    Future<void> previous,
-  ) async {
+    Future<void> previous, {
+    required bool replaces,
+    required String? unknown,
+  }) async {
     final signOuts = _signOuts;
     // A sign-in right after a sign-out: its record must not be caught by the
     // deletes that are still running. Records also keep their order.
     await previous;
     if (signOuts != _signOuts) return;
-    if (_vouched) {
-      final another =
-          owner != null &&
-          owner != _owner &&
-          await _mayHoldAnother(owner, primary, _plain);
+    if (replaces ||
+        unknown != null &&
+            !_noted &&
+            await _mayHoldAnother(unknown, primary, _plain)) {
       if (signOuts != _signOuts) return;
-      if (!another) {
-        await super.persistSession(persistSessionString);
-        if (signOuts == _signOuts) _owner = owner;
-        return;
-      }
       _vouched = false;
-      _owner = null;
       try {
         await _signOut();
       } catch (_) {
         // As after a sign-out: the new record follows.
       }
-      if (signOuts != _signOuts) return;
     }
+    if (signOuts != _signOuts) return;
+    if (_vouched) return super.persistSession(persistSessionString);
     if (!vaultIsDurable) {
       // First, so that the copy the next launch relies on is never the older.
       try {
@@ -372,10 +401,11 @@ final class _SignOutSafeStorage extends MotionMigratingSessionStorage
       final inPlain = _plain.holds(persistSessionString);
       try {
         if (inVault && (inPlain || _plain.isEmpty)) {
+          _noted = false;
           await marker.markSet();
           _vouched = signOuts == _signOuts;
-          if (_vouched) _owner = owner;
         } else if (inPlain) {
+          _noted = false;
           await marker.clear();
         }
       } catch (_) {

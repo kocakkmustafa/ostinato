@@ -90,12 +90,14 @@ class _Vault implements SessionSecureStore {
   bool failWrite = false;
   bool failDelete = false;
   Completer<void>? holdWrite;
+  Completer<void>? holdRead;
 
   /// The platform answers before the change is on disk.
   bool late = false;
 
   @override
   Future<String?> read(String key) async {
+    await holdRead?.future;
     if (failRead) throw StateError('host text SENTINEL');
     return memory[key];
   }
@@ -517,6 +519,121 @@ void main() {
       });
     }
   }
+
+  for (final onDisk in [true, false]) {
+    final kind = onDisk ? 'iOS' : 'Android';
+
+    test('restore order, two changes of account in a slow store, '
+        '$kind', () async {
+      durable = onDisk;
+      await (await launch()).persistSession(recordOf('a'));
+      await launch();
+      final storage = await launch();
+      await storage.accessToken();
+      final hold = vault.holdRead = Completer<void>();
+      final first = quietly(() => storage.persistSession(recordOf('b')));
+      await Future<void>.delayed(const Duration(milliseconds: 20));
+      final second = quietly(() => storage.persistSession(recordOf('a', 2)));
+      await Future<void>.delayed(const Duration(milliseconds: 20));
+      vault.holdRead = null;
+      hold.complete();
+      await Future.wait([first, second]);
+      for (var i = 0; i < 2; i++) {
+        expect(await (await launch()).accessToken(), recordOf('a', 2));
+      }
+    });
+
+    test('restore order, a change of account before the marker is settled, '
+        '$kind', () async {
+      for (final signOutFirst in [true, false]) {
+        for (final apply in writeFaults.values) {
+          reset();
+          durable = onDisk;
+          await (await launch()).persistSession(recordOf('a'));
+          await launch();
+          final storage = await launch();
+          await storage.accessToken();
+          if (signOutFirst) await storage.removePersistedSession();
+          await storage.persistSession(recordOf('b'));
+          apply();
+          if (onDisk) vault.late = false; // By its definition.
+          await quietly(() => storage.persistSession(recordOf('a', 2)));
+          healthy();
+          for (var i = 0; i < 2; i++) {
+            expect(
+              await (await launch()).accessToken(),
+              anyOf(isNull, recordOf('a', 2)),
+            );
+          }
+        }
+      }
+    });
+
+    test('restore order, the note does not wait for a slow store, '
+        '$kind', () async {
+      durable = onDisk;
+      await (await launch()).persistSession(recordOf('a'));
+      await launch();
+      final storage = await launch();
+      await storage.accessToken();
+      final hold = vault.holdRead = vault.holdWrite = Completer<void>();
+      final change = quietly(() => storage.persistSession(recordOf('b')));
+      await Future<void>.delayed(const Duration(milliseconds: 20));
+      expect(await marker.isSignedOut(), isTrue);
+      vault.holdRead = vault.holdWrite = null;
+      hold.complete();
+      await change;
+      expect(await (await launch()).accessToken(), recordOf('b'));
+    });
+  }
+
+  test('changes of account that overlap in any order: the last one or '
+      'nobody', () async {
+    addTearDown(() => _pace = null);
+    for (var seed = 0; seed < 300; seed++) {
+      reset();
+      final random = Random(seed);
+      durable = random.nextBool();
+      await (await launch()).persistSession(recordOf('a'));
+      await launch();
+      final storage = await launch();
+      await storage.accessToken();
+      final faulty = random.nextBool();
+      if (faulty) {
+        vault
+          ..failDelete = random.nextBool()
+          ..failWrite = random.nextBool()
+          ..failRead = random.nextInt(4) == 0;
+        plain
+          ..falseOnDelete = random.nextBool()
+          ..falseOnWrite = random.nextBool();
+      }
+      _pace = random;
+      final log = <String>['a1'];
+      final running = <Future<void>>[];
+      for (var i = 2; i < 4 + random.nextInt(4); i++) {
+        await _dawdle();
+        final person = 'abc'[random.nextInt(3)];
+        log.add('$person$i');
+        running.add(quietly(() => storage.persistSession(recordOf(person, i))));
+      }
+      await Future.wait(running);
+      _pace = null;
+      healthy();
+      final opened = await (await launch()).accessToken();
+      final last = recordOf(log.last[0], int.parse(log.last.substring(1)));
+      if (!faulty) {
+        expect(opened, last, reason: 'seed $seed: $log');
+      } else if (opened != null) {
+        // The same person's older record is no harm.
+        expect(
+          opened,
+          contains('"id":"${log.last[0]}"'),
+          reason: 'seed $seed: $log',
+        );
+      }
+    }
+  }, timeout: const Timeout(Duration(minutes: 3)));
 
   test('two records of the next person right after each other: the last one '
       'is kept', () async {
