@@ -35,6 +35,7 @@ class MainActivity : FlutterActivity() {
     binding.register(engine)
     AudioEnvironmentChannel.register(engine, applicationContext)
     SensitiveScreenChannel.register(engine, this)
+    AppVersionChannel.register(engine, applicationContext)
     midiInput?.detach()
     midiBluetooth?.detach()
     val bluetooth = AndroidMidiBluetooth.register(engine, this)

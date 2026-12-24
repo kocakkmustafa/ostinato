@@ -67,15 +67,46 @@ PracticeAudioCaptureAction? practiceCaptureActionFor(BuildContext context) {
 
 /// Starts practice capture after the microphone permission settles
 /// ([MicPermissionGate]); the debug fake asks nothing and gets no action.
+/// A [host] hears of it when the gate ends the tap without a start.
 Future<void> startPracticeCapture(
   BuildContext context,
-  Future<void> Function(PracticeAudioCaptureAction? action) start,
-) => MicPermissionGate.startAfterPermission(
-  context,
-  start,
-  mint: practiceCaptureActionFor,
-  skip: kFakeMicEnabled,
-);
+  Future<void> Function(PracticeAudioCaptureAction? action) start, {
+  bool Function()? wanted,
+  PracticeStartHost? host,
+}) async {
+  var called = false;
+  try {
+    await MicPermissionGate.startAfterPermission(
+      context,
+      (action) {
+        called = true;
+        return start(action);
+      },
+      mint: practiceCaptureActionFor,
+      wanted: wanted ?? host?.wanted,
+      skip: kFakeMicEnabled,
+    );
+  } finally {
+    if (!called && context.mounted) host?.dropped();
+  }
+}
+
+/// O2-065: what the stage says to a start that waits for an answer.
+class PracticeStartHost {
+  const PracticeStartHost({required this.wanted, required this.dropped});
+
+  /// False: the learner went on (a layer or a page), the start is over.
+  final bool Function() wanted;
+
+  /// Play was tapped, but nothing was started for it.
+  final void Function() dropped;
+
+  bool goOn() {
+    final go = wanted();
+    if (!go) dropped();
+    return go;
+  }
+}
 
 /// A tuner controller on the debug fake, or null (production tuner).
 TunerController? debugFakeTunerController(TuningPreset preset) {

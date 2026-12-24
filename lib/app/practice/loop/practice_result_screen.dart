@@ -12,6 +12,7 @@ import '../display/practice_display_copy.dart';
 import '../../ui_copy.dart';
 import '../own_recording/own_recording.dart';
 import '../own_recording/own_take_player.dart';
+import 'heard_cause.dart';
 import 'listen_try_fix.dart';
 import 'listen_try_fix_card.dart';
 import 'practice_marks.dart';
@@ -21,8 +22,10 @@ import 'practice_score.dart';
 import 'practice_tempo_ladder.dart';
 import 'practice_visual_theme.dart';
 import 'result_layer_copy.dart';
+import 'shown_best.dart';
 import 'tempo_ladder_copy.dart';
 import 'v1_course_copy.dart';
+import 'way_back.dart';
 
 /// What the learner chose on the result screen.
 sealed class ResultAction {
@@ -81,6 +84,7 @@ class PracticeResultScreen extends StatelessWidget {
     this.ladder,
     this.fix,
     this.stage = false,
+    this.wayBack,
   });
 
   final V1Lesson lesson;
@@ -107,6 +111,16 @@ class PracticeResultScreen extends StatelessWidget {
   /// hear", "not measured" label). False = the screen exactly as before.
   final bool stage;
 
+  /// O2-096: opens a lesson the checkpoint names (`goBack`); null = no way.
+  final WayBack? wayBack;
+
+  /// The playing itself was judged and missed the bar. Too slow a tempo, a
+  /// part run or a run hardly heard sends nobody back.
+  bool get _missed =>
+      !_withheld &&
+      summary.gate.eligible &&
+      summary.gate.checks.any((c) => c.judgesPlaying && !c.ok);
+
   /// A lesson without a tempo of its own names none, unless that is what the
   /// run missed.
   bool _named(GateCheck c) =>
@@ -116,6 +130,13 @@ class PracticeResultScreen extends StatelessWidget {
 
   /// Rhythm-only line: "different" means early or late (A3 onset timing).
   bool get _rhythm => summary.gate.criteria.rhythm;
+
+  /// O2-070: too little was heard, so no number that judges the playing is
+  /// shown; only what was heard and the tempo stay.
+  bool get _withheld => summary.verdictWithheld;
+
+  /// O2-096: what is known about why it was too little.
+  HeardCause? get _cause => HeardCause.of(summary);
 
   @override
   Widget build(BuildContext context) {
@@ -156,7 +177,7 @@ class PracticeResultScreen extends StatelessWidget {
               ),
               const SizedBox(height: OstinatoSpace.mdPlus),
               _counters(context),
-              if (fix != null && ListenTryFixCard.shown(fix!)) ...[
+              if (_fixShown) ...[
                 const SizedBox(height: OstinatoSpace.md),
                 ListenTryFixCard(result: fix!),
               ],
@@ -170,7 +191,9 @@ class PracticeResultScreen extends StatelessWidget {
                       _rhythm
                           ? uiText(context, RhythmCopy.onTime)
                           : localized(context, 'Accuracy', 'Doğruluk'),
-                      s.accuracy == null
+                      _withheld
+                          ? uiText(context, ResultLayerCopy.notMeasured)
+                          : s.accuracy == null
                           ? '—'
                           : appPercent(context, s.accuracy!),
                       key: const Key('result-accuracy'),
@@ -178,9 +201,22 @@ class PracticeResultScreen extends StatelessWidget {
                     _line(
                       context,
                       localized(context, 'Heard', 'Duyulma'),
-                      appPercent(context, s.heard),
+                      // Under the bar it never rounds up to the bar.
+                      appPercent(
+                        context,
+                        _withheld
+                            ? ShownBest.heardPercent(s.heard) / 100
+                            : s.heard,
+                      ),
                       key: const Key('result-heard'),
                     ),
+                    if (s.notJudged > 0)
+                      _line(
+                        context,
+                        localized(context, 'Not measured', 'Ölçülmedi'),
+                        '${s.notJudged}',
+                        key: const Key('result-not-judged'),
+                      ),
                     // Free tempo: no click, so neither tempo nor timing exists.
                     if (lesson.practice.tempo != null) ...[
                       _line(
@@ -191,7 +227,9 @@ class PracticeResultScreen extends StatelessWidget {
                       _line(
                         context,
                         localized(context, 'Timing', 'Zamanlama'),
-                        s.medianTimingMs == null
+                        _withheld
+                            ? uiText(context, ResultLayerCopy.notMeasured)
+                            : s.medianTimingMs == null
                             ? localized(
                                 context,
                                 'calibrate first',
@@ -221,6 +259,7 @@ class PracticeResultScreen extends StatelessWidget {
                       ),
                     ),
                     if (_rhythm &&
+                        !_withheld &&
                         !s.timingCalibrated &&
                         lesson.practice.tempo != null)
                       Padding(
@@ -239,6 +278,12 @@ class PracticeResultScreen extends StatelessWidget {
               ),
               const SizedBox(height: OstinatoSpace.md),
               _gate(context, gate),
+              if (_missed)
+                WayBackCard(
+                  wayBack: wayBack,
+                  ids: lesson.practice.goBack,
+                  heading: V1CourseCopy.wayBackFailed,
+                ),
               ..._reasonsSection(context),
               if (ladder != null) ...[
                 const SizedBox(height: OstinatoSpace.md),
@@ -392,6 +437,7 @@ class PracticeResultScreen extends StatelessWidget {
 
   Widget _gate(BuildContext context, PassGate gate) {
     final palette = OstinatoPalette.of(context);
+    bool withheld(GateCheck c) => _withheld && c.judgesPlaying;
     String check(GateCheck c) => switch (c.kind) {
       GateCheckKind.accuracy => localized(
         context,
@@ -449,7 +495,7 @@ class PracticeResultScreen extends StatelessWidget {
             'Açılış temposunda geçtin',
           )
         : !gate.eligible
-        ? (stage
+        ? (stage || gate.ineligible.contains(GateIneligible.notMeasured)
               ? uiText(context, ResultLayerCopy.notMeasured)
               : localized(
                   context,
@@ -457,11 +503,7 @@ class PracticeResultScreen extends StatelessWidget {
                   'Çalışma turu: geçişe tam tur karar verir',
                 ))
         : gate.heardTooLow
-        ? localized(
-            context,
-            "Not your score — the microphone got stuck. Let's check the setup and try again.",
-            'Puanın değil, mikrofonun takıldı. Kurulumu kontrol edip tekrar deneyelim.',
-          )
+        ? uiText(context, ResultLayerCopy.notMeasured)
         : localized(context, 'Not passed this run', 'Bu turda geçilmedi');
     return GlassCard(
       key: const Key('result-gate'),
@@ -478,6 +520,15 @@ class PracticeResultScreen extends StatelessWidget {
               weight: FontWeight.w600,
             ),
           ),
+          if (_cause case final cause?)
+            Padding(
+              padding: const EdgeInsets.only(top: OstinatoSpace.xs),
+              child: Text(
+                uiText(context, ResultLayerCopy.forCause(cause)),
+                key: const Key('result-heard-cause'),
+                style: hankenText(size: OstinatoType.small, height: 1.4),
+              ),
+            ),
           const SizedBox(height: OstinatoSpace.xsPlus),
           for (final c in gate.checks.where(_named))
             Padding(
@@ -485,10 +536,16 @@ class PracticeResultScreen extends StatelessWidget {
               child: Row(
                 children: [
                   Icon(
-                    c.ok ? Icons.check_circle : Icons.radio_button_unchecked,
+                    withheld(c)
+                        ? Icons.help_outline
+                        : c.ok
+                        ? Icons.check_circle
+                        : Icons.radio_button_unchecked,
                     size: 16,
                     color: palette.ink,
-                    semanticLabel: c.ok
+                    semanticLabel: withheld(c)
+                        ? uiText(context, ResultLayerCopy.notMeasured)
+                        : c.ok
                         ? localized(context, 'met', 'sağlandı')
                         : localized(context, 'not met', 'sağlanmadı'),
                   ),
@@ -509,12 +566,16 @@ class PracticeResultScreen extends StatelessWidget {
               child: Row(
                 children: [
                   Icon(
-                    gate.completed
+                    _withheld
+                        ? Icons.help_outline
+                        : gate.completed
                         ? Icons.check_circle
                         : Icons.radio_button_unchecked,
                     size: 16,
                     color: palette.ink,
-                    semanticLabel: gate.completed
+                    semanticLabel: _withheld
+                        ? uiText(context, ResultLayerCopy.notMeasured)
+                        : gate.completed
                         ? localized(context, 'met', 'sağlandı')
                         : localized(context, 'not met', 'sağlanmadı'),
                   ),
@@ -548,13 +609,22 @@ class PracticeResultScreen extends StatelessWidget {
                 style: hankenText(size: OstinatoType.captionPlus),
               ),
             ),
-          for (final reason in gate.ineligible)
+          // With a cause sentence above, "not measured" would only repeat that the
+          // run could not be judged.
+          for (final reason in gate.ineligible.where(
+            (r) => _cause == null || r != GateIneligible.notMeasured,
+          ))
             Text(
               switch (reason) {
                 GateIneligible.stoppedEarly => localized(
                   context,
                   'The run was stopped before the end.',
                   'Tur sonuna kadar çalınmadı.',
+                ),
+                GateIneligible.notMeasured => localized(
+                  context,
+                  'Could not measure',
+                  'Ölçemedim',
                 ),
                 GateIneligible.loopUsed => localized(
                   context,
@@ -649,7 +719,7 @@ class PracticeResultScreen extends StatelessWidget {
         TempoLadderCopy.held,
         values: {'v0': bpm},
       ),
-      TempoLadderAtTarget() when summary.gate.eligible => uiText(
+      TempoLadderAtTarget() when summary.gate.eligible && !_withheld => uiText(
         context,
         TempoLadderCopy.targetReached,
       ),
@@ -839,11 +909,15 @@ class PracticeResultScreen extends StatelessWidget {
                           // FK4: each note's state in words, in playing order.
                           value: [
                             for (final e in byBar[bar]!)
-                              practiceMarkLabel(
-                                context,
-                                summary.lastMarks[e.index]?.mark ??
-                                    PracticeMark.pending,
-                              ),
+                              if (summary.lastMarks[e.index] == null &&
+                                  summary.notJudgedEvents.contains(e.index))
+                                localized(context, 'Not measured', 'Ölçülmedi')
+                              else
+                                practiceMarkLabel(
+                                  context,
+                                  summary.lastMarks[e.index]?.mark ??
+                                      PracticeMark.pending,
+                                ),
                           ].join(', '),
                           button: true,
                           excludeSemantics: true,
@@ -874,9 +948,10 @@ class PracticeResultScreen extends StatelessWidget {
                 ),
             ],
           ),
-          if (_rhythm) _earlyLate(context),
+          if (_rhythm && !_withheld) _earlyLate(context),
           for (final o in summary.lastMarks.values)
-            if (o.mark == PracticeMark.differentNote &&
+            if (!_withheld &&
+                o.mark == PracticeMark.differentNote &&
                 o.observedMidi != null &&
                 o.expectedMidi != null)
               Padding(
@@ -925,13 +1000,17 @@ class PracticeResultScreen extends StatelessWidget {
   }
 
   /// OST-UX-05e2: the shown step (see [PracticeRunSummary.shownStep]).
-  NextStep get _step => summary.shownStep;
+  /// Without a result the step follows from what is known (O2-096).
+  NextStep get _step => _cause?.step ?? summary.shownStep;
+
+  /// Without a result the sentence at the gate is the only explanation; the
+  /// card would give a second one that may not be true.
+  bool get _fixShown =>
+      fix != null && !_withheld && ListenTryFixCard.shown(fix!);
 
   /// OST-P0-06: the card shows its repeat button.
   bool get _cardRepeatShown =>
-      fix != null &&
-      ListenTryFixCard.shown(fix!) &&
-      ListenTryFixCard.repeatBpm(fix!) != null;
+      _fixShown && ListenTryFixCard.repeatBpm(fix!) != null;
 
   /// The main button already reads "Try again" (and retries): a second
   /// button with the same label would only repeat it.

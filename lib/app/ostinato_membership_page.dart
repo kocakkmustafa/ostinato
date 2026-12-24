@@ -6,9 +6,11 @@ import 'package:motion_entitlements/motion_entitlements.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show AuthState;
 import 'package:url_launcher/url_launcher.dart';
 
+import 'app_translation_catalog.dart' show canonicalLanguageTag;
 import 'course_access.dart';
 import 'design/busy.dart';
 import 'design/ostinato_tokens.dart';
+import 'legal_pages.dart';
 import 'membership_copy.dart';
 import 'membership_offers.dart';
 import 'membership_purchase_hub.dart';
@@ -277,6 +279,9 @@ class _OstinatoMembershipPageState extends State<OstinatoMembershipPage> {
     _recheck.dispose();
     super.dispose();
   }
+
+  String get _languageTag =>
+      canonicalLanguageTag(Localizations.maybeLocaleOf(context));
 
   String _text(MotionAccountString key) =>
       MotionAccountLocalizations.of(context).text(key);
@@ -986,14 +991,14 @@ class _OstinatoMembershipPageState extends State<OstinatoMembershipPage> {
             ),
             TextButton(
               onPressed: () => _open(
-                Uri.parse('https://yulalab.com/terms'),
+                termsPageUri(_languageTag),
                 MotionAccountString.linkOpenFailed,
               ),
               child: Text(_text(MotionAccountString.termsOfUse)),
             ),
             TextButton(
               onPressed: () => _open(
-                Uri.parse('https://yulalab.com/privacy/motion'),
+                privacyPageUri(_languageTag),
                 MotionAccountString.linkOpenFailed,
               ),
               child: Text(_text(MotionAccountString.privacyPolicyTitle)),

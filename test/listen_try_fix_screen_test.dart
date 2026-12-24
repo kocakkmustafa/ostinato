@@ -20,6 +20,7 @@ import 'package:ostinato/app/practice/loop/practice_progress_store.dart';
 import 'package:ostinato/app/practice/loop/practice_result_screen.dart';
 import 'package:ostinato/app/practice/loop/practice_score.dart';
 import 'package:ostinato/app/practice/loop/practice_session_controller.dart';
+import 'package:ostinato/app/practice/loop/result_layer_copy.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 import 'support/practice_host.dart';
@@ -176,22 +177,14 @@ void main() {
       final fix = fixFor(s);
       expect(fix, isA<FixUnmeasured>());
       await pumpResult(tester, s, fix: fix);
-      expect(
-        find.text(
-          "I couldn't tell this sound apart with confidence; will you try again?",
-        ),
-        findsOneWidget,
-      );
+      // O2-096: one sentence for the whole run stands where the card stood.
+      final cause = find.byKey(const Key('result-heard-cause'));
+      final text = tester.widget<Text>(cause).data!;
+      expect(text, ResultLayerCopy.runTooFew.$1);
+      expect(find.byKey(const Key('listen-try-fix-card')), findsNothing);
       expect(find.byKey(const Key('listen-try-fix-repeat')), findsNothing);
       expect(find.byKey(const Key('listen-try-fix-steps')), findsNothing);
-      final card = find.byKey(const Key('listen-try-fix-card'));
-      final texts = tester
-          .widgetList<Text>(
-            find.descendant(of: card, matching: find.byType(Text)),
-          )
-          .map((t) => t.data ?? '')
-          .join(' | ');
-      expect(banned.hasMatch(texts), isFalse, reason: texts);
+      expect(banned.hasMatch(text), isFalse, reason: text);
     });
 
     testWidgets('TR: ölçemedim metni ve yargılayıcı kelime yok', (
@@ -199,18 +192,14 @@ void main() {
     ) async {
       final s = pitchSummary([u, u, u, u, u, u, u, u]);
       await pumpResult(tester, s, fix: fixFor(s), locale: 'tr');
-      expect(
-        find.text('Bu sesi güvenle ayırt edemedim; tekrar dener misin?'),
-        findsOneWidget,
-      );
-      final card = find.byKey(const Key('listen-try-fix-card'));
-      final texts = tester
-          .widgetList<Text>(
-            find.descendant(of: card, matching: find.byType(Text)),
-          )
-          .map((t) => t.data ?? '')
-          .join(' | ');
-      expect(banned.hasMatch(texts), isFalse, reason: texts);
+      final cause = find.byKey(const Key('result-heard-cause'));
+      final text = tester.widget<Text>(cause).data!;
+      expect(text, ResultLayerCopy.runTooFew.$2);
+      expect(find.byKey(const Key('listen-try-fix-card')), findsNothing);
+      for (final copy in ResultLayerCopy.causes) {
+        expect(banned.hasMatch(copy.$1), isFalse, reason: copy.$1);
+        expect(banned.hasMatch(copy.$2), isFalse, reason: copy.$2);
+      }
     });
 
     testWidgets('net fark yok: olumlu, hüküm yok', (tester) async {
@@ -377,11 +366,8 @@ void main() {
           channel: channel,
         );
         expect(find.byType(PracticeResultScreen), findsOneWidget);
-        expect(find.byKey(const Key('listen-try-fix-card')), findsOneWidget);
-        expect(
-          find.textContaining("couldn't tell this sound apart"),
-          findsOneWidget,
-        );
+        expect(find.byKey(const Key('result-heard-cause')), findsOneWidget);
+        expect(find.byKey(const Key('listen-try-fix-card')), findsNothing);
         expect(find.byKey(const Key('listen-try-fix-repeat')), findsNothing);
       }
       expect(net.clients, 0);

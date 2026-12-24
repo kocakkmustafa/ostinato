@@ -135,8 +135,8 @@ abstract final class FirstMinutesCopy {
     'Mikrofon izni verildi. Kulak eğitimindeki alkış dersleri onu kullanır.',
   );
   static const UiCopy voiceDenied = (
-    'No problem. The microphone stays off and you can do all of this by tapping.',
-    'Sorun değil. Mikrofon kapalı kalır, bunların hepsini dokunarak yapabilirsin.',
+    'Microphone permission is missing. Tap “Allow the microphone” and allow it when the phone asks. You can also do all of this by tapping.',
+    'Mikrofon izni yok. “Mikrofona izin ver”e dokun, telefon sorunca izin ver. Bunların hepsini dokunarak da yapabilirsin.',
   );
   static const UiCopy voicePermanent = (
     'The microphone is off for this app. On some devices a first refusal stays until you change it in your device settings. Tapping works without it.',

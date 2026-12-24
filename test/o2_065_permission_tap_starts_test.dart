@@ -1,0 +1,1182 @@
+// O2-065: the tap that gives the microphone permission starts listening.
+//
+// The system's permission window takes the foreground for a moment. On Android
+// the native audio owner then moves to a new context (MainActivity.onPause ->
+// PracticeAudioArbiter.foreground), without a fence from Dart. The real root,
+// gate, controllers and channel adapters run here over a native side that does
+// exactly that; a real microphone and a real window are the emulator's part.
+import 'dart:async';
+import 'dart:convert';
+import 'dart:io';
+import 'dart:typed_data';
+
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:motion_account/motion_account.dart';
+import 'package:ostinato/app/app_message_ids.dart';
+import 'package:ostinato/app/app_translation_catalog.dart';
+import 'package:ostinato/app/audio/audio_input_controller.dart';
+import 'package:ostinato/app/audio/guitar_note_observation_controller.dart';
+import 'package:ostinato/app/audio/mic_permission_gate.dart';
+import 'package:ostinato/app/audio/native_audio_arbiter_channel.dart';
+import 'package:ostinato/app/audio/practice_audio_root.dart';
+import 'package:ostinato/app/curriculum/v1_lesson.dart';
+import 'package:ostinato/app/first_minutes/first_minutes_copy.dart';
+import 'package:ostinato/app/first_minutes/first_three_minutes_screen.dart';
+import 'package:ostinato/app/practice/loop/practice_loop_screen.dart';
+import 'package:ostinato/app/practice/loop/practice_progress_store.dart';
+import 'package:ostinato/app/practice/loop/reference_listen.dart';
+import 'package:ostinato/app/practice/loop/reference_passage.dart';
+import 'package:ostinato/app/practice/practice_audio_input.dart';
+import 'package:ostinato/app/practice/setup/audio_environment.dart';
+import 'package:ostinato/app/practice/setup/setup_profile_store.dart';
+import 'package:ostinato/app/practice/setup/setup_wizard_screen.dart';
+import 'package:ostinato/app/screens/guitar_note_observation_screen.dart';
+import 'package:ostinato/app/stage/ghost_policy.dart';
+import 'package:ostinato/app/tuner/tuner_copy.dart';
+import 'package:ostinato/app/tuner/tuner_screen.dart';
+import 'package:permission_handler/permission_handler.dart';
+
+import 'support/practice_host.dart';
+
+const _capture = MethodChannel('com.yulalab.ostinato/audio_capture');
+const _captureEvents = MethodChannel(
+  'com.yulalab.ostinato/audio_capture/events',
+);
+const _arbiter = MethodChannel('com.yulalab.ostinato/practice_audio_v1');
+const _settings = MethodChannel('flutter.baseflow.com/permissions/methods');
+final _token = 'a' * 32;
+
+/// The native side of Android: PracticeAudioArbiter and the capture
+/// coordinator, as far as a start and a loss of foreground touch them.
+final class _Phone {
+  _Phone(this.tester) {
+    final m = tester.binding.defaultBinaryMessenger;
+    m.setMockMethodCallHandler(_arbiter, _onArbiter);
+    m.setMockMethodCallHandler(_captureEvents, (_) async => null);
+    m.setMockMethodCallHandler(_capture, _onCapture);
+    m.setMockMethodCallHandler(_settings, (call) async {
+      switch (call.method) {
+        case 'openAppSettings':
+          ++settingsOpened;
+          return true;
+        case 'requestPermissions':
+          // The controller asks again after a grant: no window, granted.
+          return {
+            for (final p in call.arguments as List)
+              p: PermissionStatus.granted.index,
+          };
+      }
+      return null;
+    });
+    addTearDown(() {
+      for (final c in [_arbiter, _captureEvents, _capture, _settings]) {
+        m.setMockMethodCallHandler(c, null);
+      }
+    });
+  }
+
+  final WidgetTester tester;
+  final phase = ValueNotifier(MotionIdentityPhase.signedOut);
+  int context = 0;
+  int revision = 0;
+  int windows = 0;
+  int settingsOpened = 0;
+
+  /// How often an output asked for the audio.
+  int reserved = 0;
+  bool readable = true;
+  bool foreground = true;
+
+  /// The state is not all-clear: a close is still on its way.
+  bool closing = false;
+
+  /// Runs while a state is read, before its answer.
+  void Function()? duringRead;
+  bool silent = false;
+
+  /// iOS, and a route change on Android: the end of a capture moves the native
+  /// context on, and nobody tells the app.
+  bool contextMovesOnStop = false;
+
+  /// Holds the answer whether an earlier microphone is closed.
+  Completer<void>? closeRead;
+
+  /// How long the microphone takes to close after a stop.
+  Duration closeTime = Duration.zero;
+  String? lastAttempt;
+  final starts = <String>[];
+  String? running;
+
+  Map<String, Object?> _state() => {
+    'schemaVersion': 1,
+    'ownerToken': _token,
+    'engineGeneration': 1,
+    'contextGeneration': context,
+    'stateRevision': revision,
+    'activeSide': null,
+    'activeLeaseGeneration': null,
+    'inputPhase': closing ? 'closing' : (running == null ? 'clear' : 'running'),
+    'outputPhase': 'clear',
+    'inputReleased': running == null && !closing,
+    'outputReleased': true,
+    'sessionReleased': true,
+    'nativeOperationInFlight': closing,
+    'requiresExplicitRetry': false,
+    'allClear': running == null && !closing,
+  };
+
+  Future<Object?> _onArbiter(MethodCall call) async {
+    switch (call.method) {
+      case 'bind':
+        return {
+          'schemaVersion': 1,
+          'ownerToken': _token,
+          'engineGeneration': 1,
+          'contextGeneration': context,
+          'stateRevision': revision,
+        };
+      case 'readAllAudioState':
+        if (silent) return Completer<Object?>().future;
+        if (!readable) throw PlatformException(code: 'audio_state_unknown');
+        final hook = duringRead;
+        duringRead = null;
+        hook?.call();
+        return _state();
+      case 'fenceContext':
+        if ((call.arguments as Map)['contextGeneration'] != context) {
+          throw PlatformException(code: 'stale_audio_context');
+        }
+        ++context;
+        ++revision;
+        return {
+          'status': 'closed',
+          'contextGeneration': context,
+          'stateRevision': revision,
+          'snapshot': _state(),
+        };
+      case 'stageReference':
+        return {'assetId': 'ref-1'};
+      case 'reserve':
+        ++reserved;
+    }
+    throw PlatformException(code: 'unexpected_${call.method}');
+  }
+
+  Future<Object?> _onCapture(MethodCall call) async {
+    final args = call.arguments is Map ? call.arguments as Map : const {};
+    switch (call.method) {
+      case 'ready':
+        return true;
+      case 'start':
+        if (args['contextGeneration'] != context) {
+          throw PlatformException(code: 'capture_context_stale');
+        }
+        if (!foreground) {
+          throw PlatformException(code: 'not_foreground_or_permitted');
+        }
+        running = lastAttempt = args['attemptId'] as String;
+        ++revision;
+        starts.add('${args['sessionMode'] ?? 'record'}');
+        return null;
+      case 'stop':
+        if (running != null) {
+          ++revision;
+          if (contextMovesOnStop) ++context;
+        }
+        running = null;
+        if (closeTime > Duration.zero) {
+          closing = true;
+          await Future<void>.delayed(closeTime);
+          closing = false;
+          ++revision;
+        }
+        return null;
+      case 'closeState':
+        await closeRead?.future;
+        return {
+          'phase': running == null ? 'clear' : 'running',
+          'attemptId': running,
+          'attemptInFlight': false,
+          'resourcesReleased': running == null,
+          'requiresExplicitRetry': false,
+        };
+    }
+    return null;
+  }
+
+  Future<void> _event(Map<String, Object?> event) =>
+      tester.binding.defaultBinaryMessenger.handlePlatformMessage(
+        _captureEvents.name,
+        const StandardMethodCodec().encodeSuccessEnvelope({
+          ...event,
+          'attemptId': lastAttempt,
+        }),
+        (_) {},
+      );
+
+  /// Sound at the microphone: first the quiet room, then a string.
+  Future<void> play({required int silentMs, required int loudMs}) async {
+    for (var ms = 0; ms < silentMs + loudMs; ms += 100) {
+      if (running == null) return;
+      final level = ms < silentMs ? 0.0005 : 0.5;
+      await _event({
+        'type': 'chunk',
+        'samples': Float64List.fromList([
+          for (var i = 0; i < 4800; i++) i.isEven ? level : -level,
+        ]),
+        'sampleRate': 48000,
+        't': 1000000 + ms * 1000,
+      });
+      await tester.pump(const Duration(milliseconds: 10));
+    }
+  }
+
+  /// Activity.onPause, and the lifecycle message Flutter gets for it.
+  void loseForeground() {
+    foreground = false;
+    running = null; // the native owner closes a capture itself
+    ++context;
+    ++revision;
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+  }
+
+  void regainForeground() {
+    foreground = true;
+    ++revision;
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+  }
+
+  /// The permission window. Its answer reaches Dart before the app is in front
+  /// again, as on a phone (onRequestPermissionsResult precedes onResume).
+  void permissionWindow(PermissionStatus answer, {bool silent = false}) {
+    MicPermissionGate.knownGranted = false;
+    // iOS says it from the start once it was refused; Android only after a
+    // request.
+    MicPermissionGate.status = () async =>
+        silent ? answer : PermissionStatus.denied;
+    MicPermissionGate.request = () async {
+      ++windows;
+      loseForeground();
+      await Future<void>.delayed(const Duration(milliseconds: 500));
+      Timer(const Duration(milliseconds: 50), regainForeground);
+      return answer;
+    };
+    addTearDown(() {
+      MicPermissionGate.resetForTest();
+      MicPermissionGate.knownGranted = true;
+    });
+  }
+}
+
+final class _Probe extends AudioEnvironmentProbe {
+  const _Probe();
+  @override
+  Future<AudioEnvironment> read() async => AudioEnvironment.unknown;
+}
+
+/// Longer than the window, the gate's quiet time and every channel call.
+Future<void> _settle(WidgetTester tester) async {
+  for (var i = 0; i < 40; i++) {
+    await tester.pump(const Duration(milliseconds: 50));
+  }
+}
+
+Future<void> _tap(WidgetTester tester, String key) async {
+  final found = find.byKey(Key(key));
+  await tester.ensureVisible(found);
+  await tester.pump();
+  await tester.tap(found);
+}
+
+/// [screen] is built after the native side is there: a controller reads it at
+/// once.
+Future<_Phone> _open(
+  WidgetTester tester,
+  Widget Function() screen, {
+  Completer<void>? closeRead,
+  bool output = false,
+}) async {
+  tester.view.physicalSize = const Size(420, 2400);
+  tester.view.devicePixelRatio = 1;
+  addTearDown(tester.view.reset);
+  final phone = _Phone(tester)..closeRead = closeRead;
+  final home = screen();
+  tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+  final user = ValueNotifier<String?>(null);
+  addTearDown(user.dispose);
+  addTearDown(phone.phase.dispose);
+  await tester.pumpWidget(
+    OstinatoAudioRoot(
+      userId: user,
+      phase: phone.phase,
+      testCaptureArbiter: NativeAudioArbiterChannel(),
+      allowTestAcquisition: output,
+      builder: (host) => host.wrap(
+        builder: (observer) => practiceHost(home, observers: [observer]),
+      ),
+    ),
+  );
+  await _settle(tester);
+  return phone;
+}
+
+Future<void> _close(WidgetTester tester) async {
+  await tester.pumpWidget(const SizedBox());
+  await _settle(tester);
+}
+
+/// Unmounts also after a failed expectation: the audio owner of one test must
+/// not hold up the next one.
+void _case(String name, Future<void> Function(WidgetTester tester) body) =>
+    testWidgets(name, (tester) async {
+      try {
+        await body(tester);
+      } finally {
+        await _close(tester);
+      }
+    });
+
+GuitarNoteObservationController _observer() => GuitarNoteObservationController(
+  config: GuitarObservationConfig.fromJson(
+    jsonDecode(
+          File('assets/config/guitar-observation.v2.json').readAsStringSync(),
+        )
+        as Map<String, dynamic>,
+  ),
+);
+
+Widget _wizard(SetupStep step, {SetupProfileStore? store}) => SetupWizardScreen(
+  start: step,
+  store: store ?? MemorySetupProfileStore(),
+  environment: const _Probe(),
+);
+
+/// A phone whose storage answers late.
+final class _SlowStore implements SetupProfileStore {
+  final _memory = MemorySetupProfileStore();
+  @override
+  Future<SetupProfile> load() => _memory.load();
+  @override
+  Future<SetupProfile> update(
+    SetupProfile Function(SetupProfile) change,
+  ) async {
+    await Future<void>.delayed(const Duration(milliseconds: 400));
+    return _memory.update(change);
+  }
+}
+
+Widget _practice({
+  ReferenceListenController? listen,
+  GhostLevel? help,
+  Future<bool> Function()? beforeStart,
+  PracticeStartHost? startHost,
+  ValueChanged<bool>? onPreview,
+  ValueChanged<bool>? onStarting,
+}) => PracticeLoopScreen(
+  listenController: listen,
+  ghostLevel: help,
+  beforeStart: beforeStart,
+  startHost: startHost,
+  onPreviewChanged: onPreview,
+  onStarting: onStarting,
+  lesson: V1Lesson.fromJson(
+    jsonDecode(File('content/v1/gtr/gtr-s1-m02-02.json').readAsStringSync()),
+  ),
+  progress: _NoProgress(),
+);
+
+final class _NoProgress implements V1PracticeProgress {
+  @override
+  dynamic noSuchMethod(Invocation invocation) =>
+      Future<Map<String, V1PracticeRecord>>.value({});
+}
+
+const _missing = 'Microphone permission is missing.';
+
+void main() {
+  setUp(resetAudioCaptureCoordinatorForTest);
+
+  _case('tuner: the tap that gives the permission starts listening', (
+    tester,
+  ) async {
+    final phone = await _open(tester, TunerScreen.new);
+    phone.permissionWindow(PermissionStatus.granted);
+    await _tap(tester, 'tuner-start-stop');
+    await _settle(tester);
+    expect(phone.starts, ['record']);
+    expect(phone.running, isNotNull);
+    expect(phone.windows, 1);
+    await _close(tester);
+    expect(phone.running, isNull);
+  });
+
+  for (final (step, mode) in [
+    (SetupStep.room, 'record'),
+    (SetupStep.latency, 'playAndRecord'),
+  ]) {
+    _case('setup, ${step.name}: the same tap starts the measurement', (
+      tester,
+    ) async {
+      final phone = await _open(tester, () => _wizard(step));
+      phone.permissionWindow(PermissionStatus.granted);
+      await _tap(tester, 'setup-primary');
+      await _settle(tester);
+      expect(phone.starts, [mode]);
+    });
+  }
+
+  _case('note observer: the same tap starts it', (tester) async {
+    late final GuitarNoteObservationController observer;
+    final phone = await _open(
+      tester,
+      () => GuitarNoteObservationScreen(controller: observer = _observer()),
+    );
+    await _tap(tester, 'note-session-acknowledge');
+    await _settle(tester);
+    phone.permissionWindow(PermissionStatus.granted);
+    await _tap(tester, 'observation-start-stop');
+    await _settle(tester);
+    expect(phone.starts, ['record']);
+    await _close(tester);
+    observer.dispose();
+    await _settle(tester);
+  });
+
+  _case('practice: the same tap starts it; refused for good it names the '
+      'permission and opens Settings', (tester) async {
+    final phone = await _open(tester, _practice);
+    phone.permissionWindow(PermissionStatus.permanentlyDenied);
+    await _tap(tester, 'practice-start');
+    await _settle(tester);
+    expect(phone.starts, isEmpty);
+    expect(find.textContaining('Microphone access is off'), findsOneWidget);
+    await _tap(tester, 'practice-failure-action');
+    await _settle(tester);
+    expect(phone.settingsOpened, 1);
+
+    phone.permissionWindow(PermissionStatus.granted);
+    await _tap(tester, 'practice-start');
+    await _settle(tester);
+    expect(phone.starts, ['playAndRecord']);
+  });
+
+  _case('permission already given: the first tap after another window '
+      'took the foreground starts too', (tester) async {
+    final phone = await _open(tester, TunerScreen.new);
+    phone.loseForeground();
+    await tester.pump(const Duration(milliseconds: 300));
+    phone.regainForeground();
+    await _settle(tester);
+    expect(phone.starts, isEmpty, reason: 'only a tap starts');
+    await _tap(tester, 'tuner-start-stop');
+    // A second tap while the native state is read opens nothing of its own.
+    await tester.tap(find.byKey(const Key('tuner-start-stop')));
+    await _settle(tester);
+    expect(phone.starts, ['record']);
+  });
+
+  _case('a real loss of foreground still closes it and never restarts '
+      'by itself; the next tap works', (tester) async {
+    final phone = await _open(tester, TunerScreen.new);
+    phone.permissionWindow(PermissionStatus.granted);
+    await _tap(tester, 'tuner-start-stop');
+    await _settle(tester);
+    expect(phone.running, isNotNull);
+
+    phone.loseForeground();
+    await _settle(tester);
+    expect(phone.running, isNull);
+    phone.regainForeground();
+    await _settle(tester);
+    await _settle(tester);
+    expect(phone.starts, hasLength(1));
+
+    await _tap(tester, 'tuner-start-stop');
+    await _settle(tester);
+    expect(phone.starts, hasLength(2));
+  });
+
+  _case('the app goes to the background with the window open: nothing '
+      'starts', (tester) async {
+    final phone = await _open(tester, TunerScreen.new);
+    phone.permissionWindow(PermissionStatus.granted);
+    await _tap(tester, 'tuner-start-stop');
+    await tester.pump(const Duration(milliseconds: 100));
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.hidden);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
+    await _settle(tester);
+    phone.regainForeground();
+    await _settle(tester);
+    expect(phone.starts, isEmpty);
+    expect(find.textContaining('could not open'), findsNothing);
+    await _tap(tester, 'tuner-start-stop');
+    await _settle(tester);
+    expect(phone.starts, ['record']);
+  });
+
+  _case('a native state that cannot be read ends the tap with an '
+      'open text, not with a start', (tester) async {
+    final phone = await _open(tester, TunerScreen.new);
+    phone
+      ..loseForeground()
+      ..regainForeground()
+      ..readable = false;
+    await _tap(tester, 'tuner-start-stop');
+    await _settle(tester);
+    expect(phone.starts, isEmpty);
+    expect(
+      find.textContaining('The microphone stopped or could not open'),
+      findsOneWidget,
+    );
+    phone.readable = true; // so that the owner can close
+  });
+
+  _case('tuner refused: says the permission is missing and how to give '
+      'it; refused for good: the way to Settings works', (tester) async {
+    final phone = await _open(tester, TunerScreen.new);
+    phone.permissionWindow(PermissionStatus.denied);
+    await _tap(tester, 'tuner-start-stop');
+    await _settle(tester);
+    expect(phone.starts, isEmpty);
+    expect(phone.windows, 1);
+    expect(find.textContaining(_missing), findsOneWidget);
+    expect(find.text('Open Settings'), findsNothing);
+
+    phone.permissionWindow(PermissionStatus.permanentlyDenied);
+    await _tap(tester, 'tuner-start-stop');
+    await _settle(tester);
+    expect(phone.windows, 2);
+    expect(find.textContaining('Microphone access is off.'), findsOneWidget);
+    await tester.tap(find.text('Open Settings'));
+    await _settle(tester);
+    expect(phone.settingsOpened, 1);
+  });
+
+  _case('note observer refused: says the permission is missing', (
+    tester,
+  ) async {
+    late final GuitarNoteObservationController observer;
+    final phone = await _open(
+      tester,
+      () => GuitarNoteObservationScreen(controller: observer = _observer()),
+    );
+    await _tap(tester, 'note-session-acknowledge');
+    await _settle(tester);
+    phone.permissionWindow(PermissionStatus.denied);
+    await _tap(tester, 'observation-start-stop');
+    await _settle(tester);
+    expect(find.textContaining(_missing), findsOneWidget);
+    expect(phone.starts, isEmpty);
+    phone.permissionWindow(PermissionStatus.permanentlyDenied);
+    await _tap(tester, 'observation-start-stop');
+    await _settle(tester);
+    await tester.tap(find.text('Open Settings'));
+    await _settle(tester);
+    expect(phone.settingsOpened, 1);
+    await _close(tester);
+    observer.dispose();
+    await _settle(tester);
+  });
+
+  for (final step in [SetupStep.room, SetupStep.latency]) {
+    _case('setup, ${step.name}, refused: names the permission and opens '
+        'Settings', (tester) async {
+      final phone = await _open(tester, () => _wizard(step));
+      phone.permissionWindow(PermissionStatus.permanentlyDenied);
+      await _tap(tester, 'setup-primary');
+      await _settle(tester);
+      expect(phone.starts, isEmpty);
+      expect(
+        find.text('Microphone access is off. You can allow it in Settings.'),
+        findsOneWidget,
+      );
+      await _tap(tester, 'setup-open-settings');
+      await _settle(tester);
+      expect(phone.settingsOpened, 1);
+    });
+  }
+
+  _case('the foreground is lost while the state is read: that tap is over, '
+      'nothing starts by itself, the next tap does', (tester) async {
+    final phone = await _open(tester, TunerScreen.new);
+    phone.duringRead = () {
+      phone.loseForeground();
+      phone.regainForeground();
+    };
+    await _tap(tester, 'tuner-start-stop');
+    await _settle(tester);
+    await _settle(tester);
+    expect(phone.starts, isEmpty);
+    expect(find.textContaining('could not open'), findsNothing);
+    await _tap(tester, 'tuner-start-stop');
+    await _settle(tester);
+    expect(phone.starts, ['record']);
+  });
+
+  _case('a close still on its way: the tap says so, the one after it starts', (
+    tester,
+  ) async {
+    final phone = await _open(tester, TunerScreen.new);
+    phone.closing = true;
+    ++phone.revision;
+    await _tap(tester, 'tuner-start-stop');
+    await _settle(tester);
+    expect(phone.starts, isEmpty);
+    expect(find.textContaining('could not open'), findsOneWidget);
+    phone.closing = false;
+    ++phone.revision;
+    await _tap(tester, 'tuner-start-stop');
+    await _settle(tester);
+    expect(phone.starts, ['record']);
+  });
+
+  _case('a headset ended the capture: it stays closed, the next tap starts', (
+    tester,
+  ) async {
+    final phone = await _open(tester, TunerScreen.new);
+    await _tap(tester, 'tuner-start-stop');
+    await _settle(tester);
+    expect(phone.starts, hasLength(1));
+    phone.running = null; // closed by the native owner, no lifecycle message
+    ++phone.context;
+    ++phone.revision;
+    await phone._event({'type': 'interrupted', 'reason': 'route_changed'});
+    await _settle(tester);
+    expect(phone.starts, hasLength(1));
+    expect(find.byIcon(Icons.stop), findsNothing);
+    await _tap(tester, 'tuner-start-stop');
+    await _settle(tester);
+    expect(phone.starts, hasLength(2));
+  });
+
+  _case('the tuner opened as a setup step starts by itself while the route is '
+      'still being fenced', (tester) async {
+    final phone = await _open(
+      tester,
+      () => const TunerScreen(startOnOpen: true),
+    );
+    expect(phone.starts, ['record']);
+  });
+
+  _case('a state that never answers ends the tap after a moment', (
+    tester,
+  ) async {
+    final phone = await _open(tester, TunerScreen.new);
+    phone.silent = true;
+    await _tap(tester, 'tuner-start-stop');
+    await tester.pump(const Duration(seconds: 7));
+    await _settle(tester);
+    expect(phone.starts, isEmpty);
+    expect(find.textContaining('could not open'), findsOneWidget);
+    phone.silent = false;
+  });
+
+  _case('iOS after a refusal: no window, the way to Settings', (tester) async {
+    final phone = await _open(tester, TunerScreen.new);
+    phone.permissionWindow(PermissionStatus.permanentlyDenied, silent: true);
+    await _tap(tester, 'tuner-start-stop');
+    await _settle(tester);
+    expect(phone.windows, 0);
+    expect(find.text('Open Settings'), findsOneWidget);
+  });
+
+  _case('setup: a refusal does not follow into the next step', (tester) async {
+    final phone = await _open(tester, () => _wizard(SetupStep.room));
+    phone.permissionWindow(PermissionStatus.denied);
+    await _tap(tester, 'setup-primary');
+    await _settle(tester);
+    expect(find.byKey(const Key('setup-open-settings')), findsOneWidget);
+    await _tap(tester, 'setup-skip');
+    await _settle(tester);
+    expect(find.byKey(const Key('setup-latency-status')), findsNothing);
+    expect(find.byKey(const Key('setup-open-settings')), findsNothing);
+  });
+
+  _case('first three minutes: a refusal keeps the way to the permission', (
+    tester,
+  ) async {
+    var left = 0;
+    final phone = await _open(
+      tester,
+      () => FirstThreeMinutesScreen(onDone: () => left++),
+    );
+    await _tap(tester, 'fm-choice-voice');
+    await _settle(tester);
+    phone.permissionWindow(PermissionStatus.denied);
+    await _tap(tester, 'fm-voice-allow');
+    await _settle(tester);
+    expect(find.textContaining(_missing), findsOneWidget);
+    // Beside asking again: tapping, and the direct way to practice (O2-074).
+    expect(find.byKey(const Key('fm-voice-fallback')), findsOneWidget);
+    expect(find.byKey(const Key('fm-practice')), findsOneWidget);
+    phone.permissionWindow(PermissionStatus.permanentlyDenied);
+    await _tap(tester, 'fm-voice-allow');
+    await _settle(tester);
+    expect(find.byKey(const Key('fm-voice-allow')), findsNothing);
+    await _tap(tester, 'fm-voice-settings');
+    await _settle(tester);
+    expect(phone.settingsOpened, 1);
+    expect(find.byKey(const Key('fm-voice-fallback')), findsOneWidget);
+    await _tap(tester, 'fm-practice');
+    expect(left, 1);
+  });
+
+  _case('allowed on an earlier day: the first tap after opening the app '
+      'starts', (tester) async {
+    final phone = await _open(tester, TunerScreen.new);
+    MicPermissionGate.knownGranted = false;
+    MicPermissionGate.status = () async => PermissionStatus.granted;
+    addTearDown(() {
+      MicPermissionGate.resetForTest();
+      MicPermissionGate.knownGranted = true;
+    });
+    phone
+      ..loseForeground()
+      ..regainForeground();
+    await _settle(tester);
+    await _tap(tester, 'tuner-start-stop');
+    await _settle(tester);
+    expect(phone.starts, ['record']);
+    expect(phone.windows, 0);
+  });
+
+  _case('a running capture is not disturbed by a read for another start', (
+    tester,
+  ) async {
+    final phone = await _open(tester, TunerScreen.new);
+    await _tap(tester, 'tuner-start-stop');
+    await _settle(tester);
+    expect(phone.running, isNotNull);
+    expect(
+      PracticeAudioCaptureScope.refreshFor(
+        tester.element(find.byType(TunerScreen)),
+      ),
+      isNull,
+    );
+  });
+
+  _case('the account changes while the state is read: that tap is over', (
+    tester,
+  ) async {
+    final phone = await _open(tester, TunerScreen.new);
+    phone.duringRead = () {
+      phone.phase.value = MotionIdentityPhase.verifying;
+      phone.phase.value = MotionIdentityPhase.signedOut;
+    };
+    await _tap(tester, 'tuner-start-stop');
+    await _settle(tester);
+    expect(phone.starts, isEmpty);
+    expect(find.textContaining('could not open'), findsNothing);
+  });
+
+  _case('another page comes and goes while the state is read: that tap is '
+      'over', (tester) async {
+    final phone = await _open(tester, TunerScreen.new);
+    final nav = Navigator.of(tester.element(find.byType(TunerScreen)));
+    phone.duringRead = () {
+      unawaited(
+        nav.push(MaterialPageRoute<void>(builder: (_) => const Scaffold())),
+      );
+      nav.pop();
+    };
+    await _tap(tester, 'tuner-start-stop');
+    await _settle(tester);
+    expect(phone.starts, isEmpty);
+    expect(find.textContaining('could not open'), findsNothing);
+  });
+
+  for (final (name, screen, start, stop) in [
+    ('tuner', TunerScreen.new, 'tuner-start-stop', 'tuner-start-stop'),
+    ('practice', _practice, 'practice-start', 'practice-stop'),
+  ]) {
+    for (final closeTime in [Duration.zero, const Duration(seconds: 1)]) {
+      _case('$name: start, stop and start again on the same screen, three '
+          'times, with a close of ${closeTime.inSeconds} s', (tester) async {
+        final phone = await _open(tester, screen);
+        phone
+          ..contextMovesOnStop = true
+          ..closeTime = closeTime;
+        for (var i = 1; i <= 3; i++) {
+          await _tap(tester, start);
+          await _settle(tester);
+          expect(phone.starts, hasLength(i));
+          expect(phone.running, isNotNull);
+          // Practice waits for its beat first and then runs silently.
+          if (start != stop) {
+            await phone.play(silentMs: 200, loudMs: 0);
+            await _settle(tester);
+          }
+          await _tap(tester, stop);
+          await _settle(tester);
+          expect(phone.running, isNull);
+        }
+      });
+    }
+  }
+
+  _case('practice: no reference sound while the microphone is about to open', (
+    tester,
+  ) async {
+    final listen = ReferenceListenController(
+      render: (score, bpm) async {
+        await Future<void>.delayed(const Duration(milliseconds: 100));
+        return renderReferencePassage(
+          score,
+          bpm: bpm,
+          sampleRate: kReferenceSampleRate,
+        );
+      },
+    );
+    final phone = await _open(
+      tester,
+      () => _practice(listen: listen),
+      output: true,
+    );
+    phone.permissionWindow(PermissionStatus.granted);
+    await _tap(tester, 'practice-start');
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 500));
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(phone.starts, isEmpty, reason: 'the gate still waits');
+    final button = find.byWidgetPredicate(
+      (w) => '${w.key}'.contains('reference-listen-'),
+    );
+    expect(button, findsOneWidget);
+    await tester.tap(button, warnIfMissed: false);
+    await _settle(tester);
+    expect(phone.starts, ['playAndRecord']);
+    expect(phone.reserved, 0, reason: 'one owner');
+    expect(find.byType(PracticeLoopScreen), findsOneWidget);
+    await _close(tester);
+    listen.dispose();
+  });
+
+  _case('first three minutes: allowed in Settings, the way back says so', (
+    tester,
+  ) async {
+    final phone = await _open(
+      tester,
+      () => FirstThreeMinutesScreen(onDone: () {}),
+    );
+    await _tap(tester, 'fm-choice-voice');
+    await _settle(tester);
+    phone.permissionWindow(PermissionStatus.permanentlyDenied);
+    await _tap(tester, 'fm-voice-allow');
+    await _settle(tester);
+    await _tap(tester, 'fm-voice-settings');
+    phone.loseForeground();
+    await _settle(tester);
+    // Back without a change: the text stays.
+    phone.regainForeground();
+    await _settle(tester);
+    expect(find.byKey(const Key('fm-voice-settings')), findsOneWidget);
+    phone.loseForeground();
+    MicPermissionGate.status = () async => PermissionStatus.granted;
+    phone.regainForeground();
+    await _settle(tester);
+    expect(find.byKey(const Key('fm-voice-settings')), findsNothing);
+    expect(find.byKey(const Key('fm-voice-library')), findsOneWidget);
+    expect(phone.starts, isEmpty, reason: 'this screen never listens');
+  });
+
+  _case('setup: Skip during the wait drops the start', (tester) async {
+    final phone = await _open(tester, () => _wizard(SetupStep.room));
+    phone.permissionWindow(PermissionStatus.granted);
+    await _tap(tester, 'setup-primary');
+    await tester.pump(const Duration(milliseconds: 700));
+    await _tap(tester, 'setup-skip');
+    await _settle(tester);
+    expect(phone.starts, isEmpty);
+    expect(find.byKey(const Key('setup-latency-status')), findsNothing);
+    await _tap(tester, 'setup-primary');
+    await _settle(tester);
+    expect(phone.starts, ['playAndRecord']);
+  });
+
+  _case('setup: Continue during the wait of "Measure again" drops the start', (
+    tester,
+  ) async {
+    final phone = await _open(tester, () => _wizard(SetupStep.room));
+    await _tap(tester, 'setup-primary');
+    await _settle(tester);
+    await phone.play(silentMs: 2100, loudMs: 200);
+    await _settle(tester);
+    expect(find.byKey(const Key('setup-secondary')), findsOneWidget);
+    expect(phone.starts, ['record']);
+    phone.permissionWindow(PermissionStatus.granted);
+    await _tap(tester, 'setup-secondary');
+    await tester.pump(const Duration(milliseconds: 700));
+    await _tap(tester, 'setup-primary');
+    await _settle(tester);
+    expect(phone.starts, ['record']);
+    expect(phone.running, isNull);
+  });
+
+  _case('practice: gone elsewhere while the membership is checked: no '
+      'preview and no start; the next Play starts', (tester) async {
+    var asked = Completer<bool>();
+    var wanted = true;
+    var dropped = 0;
+    final previews = <bool>[];
+    final phone = await _open(
+      tester,
+      () => _practice(
+        help: GhostLevel.recall,
+        beforeStart: () => asked.future,
+        startHost: PracticeStartHost(
+          wanted: () => wanted,
+          dropped: () => dropped++,
+        ),
+        onPreview: previews.add,
+      ),
+    );
+    await _tap(tester, 'practice-start');
+    await tester.pump();
+    wanted = false;
+    asked.complete(true);
+    await _settle(tester);
+    await tester.pump(const Duration(seconds: 4));
+    expect(previews, isEmpty);
+    expect(phone.starts, isEmpty);
+    expect(dropped, 1);
+    wanted = true;
+    asked = Completer<bool>()..complete(true);
+    await _tap(tester, 'practice-start');
+    await _settle(tester);
+    await tester.pump(const Duration(seconds: 2));
+    await _settle(tester);
+    expect(previews, [true, false]);
+    expect(phone.starts, ['playAndRecord']);
+    expect(dropped, 1, reason: 'a start that came is not dropped');
+  });
+
+  _case('practice: the app goes away during the preview: the start is told as '
+      'dropped', (tester) async {
+    var dropped = 0;
+    final phone = await _open(
+      tester,
+      () => _practice(
+        help: GhostLevel.recall,
+        startHost: PracticeStartHost(
+          wanted: () => true,
+          dropped: () => dropped++,
+        ),
+      ),
+    );
+    await _tap(tester, 'practice-start');
+    await tester.pump(const Duration(seconds: 1));
+    phone.loseForeground();
+    await tester.pump(const Duration(seconds: 4));
+    expect(phone.starts, isEmpty);
+    expect(dropped, 1);
+    phone.regainForeground();
+    await _settle(tester);
+    expect(phone.starts, isEmpty);
+  });
+
+  _case('practice: a start is told as under way during the membership check '
+      'and the capture, and over after both', (tester) async {
+    final asked = Completer<bool>();
+    final told = <bool>[];
+    final phone = await _open(
+      tester,
+      () => _practice(beforeStart: () => asked.future, onStarting: told.add),
+    );
+    phone.permissionWindow(PermissionStatus.granted);
+    await _tap(tester, 'practice-start');
+    await tester.pump();
+    expect(told, [true], reason: 'the membership is being checked');
+    asked.complete(true);
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(told, [true, false, true], reason: 'the permission window is open');
+    expect(phone.starts, isEmpty);
+    await _settle(tester);
+    expect(phone.starts, ['playAndRecord']);
+    expect(told, [true, false, true, false]);
+  });
+
+  _case('practice: a refused membership ends the report', (tester) async {
+    final told = <bool>[];
+    final phone = await _open(
+      tester,
+      () => _practice(beforeStart: () async => false, onStarting: told.add),
+    );
+    await _tap(tester, 'practice-start');
+    await _settle(tester);
+    expect(phone.starts, isEmpty);
+    expect(told, [true, false]);
+  });
+
+  _case('practice: the start after a pause is told as under way as well', (
+    tester,
+  ) async {
+    final told = <bool>[];
+    final phone = await _open(tester, () => _practice(onStarting: told.add));
+    await _tap(tester, 'practice-start');
+    await _settle(tester);
+    expect(phone.starts, ['playAndRecord']);
+    expect(told, [true, false]);
+    phone.loseForeground();
+    await _settle(tester);
+    phone.regainForeground();
+    await _settle(tester);
+    expect(told, [true, false], reason: 'the pause itself starts nothing');
+    await _tap(tester, 'practice-restart');
+    await _settle(tester);
+    expect(phone.starts, ['playAndRecord', 'playAndRecord']);
+    expect(told, [true, false, true, false]);
+  });
+
+  _case('practice: a second Play while the first waits asks nothing again', (
+    tester,
+  ) async {
+    var asked = 0;
+    final phone = await _open(
+      tester,
+      () => _practice(
+        beforeStart: () async => ++asked == 1, // a second answer would refuse
+      ),
+    );
+    phone.permissionWindow(PermissionStatus.granted);
+    await _tap(tester, 'practice-start');
+    await tester.pump(const Duration(milliseconds: 100));
+    await _tap(tester, 'practice-start');
+    await _settle(tester);
+    expect(asked, 1);
+    expect(phone.windows, 1);
+    expect(phone.starts, ['playAndRecord']);
+  });
+
+  _case('setup: a step that is being left starts nothing any more', (
+    tester,
+  ) async {
+    final phone = await _open(
+      tester,
+      () => _wizard(SetupStep.room, store: _SlowStore()),
+    );
+    await _tap(tester, 'setup-skip');
+    await tester.pump(const Duration(milliseconds: 50));
+    expect(find.byKey(const Key('setup-primary')), findsOneWidget);
+    await _tap(tester, 'setup-primary');
+    await _settle(tester);
+    expect(phone.starts, isEmpty);
+    await _tap(tester, 'setup-primary');
+    await _settle(tester);
+    expect(phone.starts, ['playAndRecord'], reason: 'the next step measures');
+  });
+
+  test('a late end of an old screen does not free the reference sound', () {
+    final listen = ReferenceListenController();
+    final old = Object(), now = Object();
+    listen.microphoneStart(old, underWay: true);
+    listen.microphoneStart(now, underWay: true);
+    listen.microphoneStart(old, underWay: false);
+    expect(listen.microphoneStarting, isTrue);
+    listen.microphoneStart(now, underWay: false);
+    expect(listen.microphoneStarting, isFalse);
+    listen.dispose();
+  });
+
+  for (final again in ['', ', also when it is given again']) {
+    _case('note observer: readiness taken back during the wait drops the '
+        'start$again', (tester) async {
+      late final GuitarNoteObservationController observer;
+      final phone = await _open(
+        tester,
+        () => GuitarNoteObservationScreen(controller: observer = _observer()),
+      );
+      await _tap(tester, 'note-session-acknowledge');
+      await _settle(tester);
+      phone.permissionWindow(PermissionStatus.granted);
+      await _tap(tester, 'observation-start-stop');
+      await tester.pump(const Duration(milliseconds: 700));
+      await _tap(tester, 'note-session-after-break');
+      if (again.isNotEmpty) {
+        await tester.pump();
+        await _tap(tester, 'note-session-acknowledge');
+      }
+      expect(phone.starts, isEmpty, reason: 'the gate still waits');
+      await _settle(tester);
+      expect(phone.starts, isEmpty);
+      await _close(tester);
+      observer.dispose();
+      await _settle(tester);
+    });
+
+    _case('another page opened during the wait: no start and no false fault', (
+      tester,
+    ) async {
+      final phone = await _open(tester, TunerScreen.new);
+      phone.permissionWindow(PermissionStatus.granted);
+      await _tap(tester, 'tuner-start-stop');
+      await tester.pump(const Duration(milliseconds: 700));
+      final nav = Navigator.of(tester.element(find.byType(TunerScreen)));
+      unawaited(
+        nav.push(MaterialPageRoute<void>(builder: (_) => const Scaffold())),
+      );
+      await _settle(tester);
+      nav.pop();
+      await _settle(tester);
+      expect(phone.starts, isEmpty);
+      expect(find.textContaining('could not open'), findsNothing);
+    });
+  }
+
+  _case('the tuner opened as a setup step: a loss of foreground before its '
+      'start ends that start', (tester) async {
+    final read = Completer<void>();
+    final phone = await _open(
+      tester,
+      () => const TunerScreen(startOnOpen: true),
+      closeRead: read,
+    );
+    phone.loseForeground();
+    await tester.pump(const Duration(milliseconds: 50));
+    phone.regainForeground();
+    read.complete();
+    await _settle(tester);
+    expect(phone.starts, isEmpty);
+    await _tap(tester, 'tuner-start-stop');
+    await _settle(tester);
+    expect(phone.starts, ['record']);
+  });
+
+  _case('setup: only an end of the measurement is spoken', (tester) async {
+    final phone = await _open(tester, () => _wizard(SetupStep.room));
+    Finder live() => find.ancestor(
+      of: find.byKey(const Key('setup-room-status')),
+      matching: find.byWidgetPredicate(
+        (w) => w is Semantics && (w.properties.liveRegion ?? false),
+      ),
+    );
+    await _tap(tester, 'setup-primary');
+    await _settle(tester);
+    expect(phone.starts, ['record']);
+    expect(find.byKey(const Key('setup-room-status')), findsOneWidget);
+    expect(live(), findsNothing, reason: 'a voice would be measured');
+    phone.loseForeground();
+    phone.regainForeground();
+    await _settle(tester);
+    expect(live(), findsOneWidget);
+  });
+
+  test('the text names the button by its real label in all 14 languages', () {
+    for (final locale in ostinatoSupportedLocales) {
+      final tag = canonicalLanguageTag(locale);
+      final messages =
+          (jsonDecode(File('assets/l10n/$tag.json').readAsStringSync())
+                  as Map<String, dynamic>)['messages']
+              as Map<String, dynamic>;
+      for (final (text, button) in [
+        (TunerCopy.phaseDenied, TunerCopy.start),
+        (FirstMinutesCopy.voiceDenied, FirstMinutesCopy.voiceAllow),
+      ]) {
+        final shown = messages[appMessageIds[text]] as String;
+        expect(shown, contains(messages[appMessageIds[button]]), reason: tag);
+        if (tag != 'en') expect(shown, isNot(text.$1), reason: tag);
+      }
+    }
+  });
+}

@@ -15,6 +15,7 @@ import '../device_accuracy_copy.dart';
 import '../design/widgets.dart';
 import '../guitar_session_preparation.dart';
 import '../tuner/session_tuning_gate.dart';
+import '../tuner/tuner_copy.dart';
 import '../tuner/tuner_screen.dart';
 import '../ui_copy.dart';
 
@@ -66,7 +67,12 @@ class _GuitarNoteObservationScreenState
     if (mounted) setState(() {});
   }
 
+  /// O2-065: how often readiness was taken back. A start tapped before that is
+  /// over, also when readiness was given again meanwhile.
+  int _withdrawn = 0;
+
   void _preparationChanged() {
+    if (!_preparation.isAcknowledged) ++_withdrawn;
     if (!_preparation.isAcknowledged && (_controller?.isActive ?? false)) {
       unawaited(_controller!.stop());
     }
@@ -209,10 +215,9 @@ class _GuitarNoteObservationScreenState
         'Note observation stopped and the app’s microphone stop request finished while earlier analysis settles. If the device microphone indicator stays on, close the app. No playing result was produced; you can continue the course.',
         'Önceki analiz tamamlanırken nota gözlemi durdu ve uygulamanın mikrofon durdurma isteği tamamlandı. Cihazın mikrofon göstergesi açık kalırsa uygulamayı kapat. Çalma sonucu üretilmedi; kursa devam edebilirsin.',
       ),
-      NoteObservationPhase.permissionDenied => localized(
+      NoteObservationPhase.permissionDenied => uiText(
         context,
-        'Microphone permission was declined. The course works without it; retry only if you choose.',
-        'Mikrofon izni verilmedi. Kurs mikrofonsuz çalışır; istersen yeniden deneyebilirsin.',
+        TunerCopy.phaseDenied,
       ),
       NoteObservationPhase.permissionDeniedPermanent => localized(
         context,
@@ -409,6 +414,7 @@ class _GuitarNoteObservationScreenState
                                 : () {
                                     if (_preparation.isAcknowledged &&
                                         controller.canStart) {
+                                      final withdrawn = _withdrawn;
                                       // Permission first; the action is
                                       // minted for this route afterwards.
                                       unawaited(
@@ -417,6 +423,7 @@ class _GuitarNoteObservationScreenState
                                           (action) => controller.start(
                                             captureAction: action,
                                           ),
+                                          wanted: () => withdrawn == _withdrawn,
                                         ),
                                       );
                                     }

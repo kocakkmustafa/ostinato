@@ -118,6 +118,22 @@ final class PlaybackOverlapTracker {
   }
 }
 
+/// Buffers that wait for the main thread. The practice grid ends on a hole in
+/// the capture clock, so a short stall there may not drop one: the limit is
+/// about 1.4 to 3.2 s of sound, by buffer size. It stays bounded (about 1 MB).
+final class CaptureBacklog {
+  static let limit = 32
+  private let lock = NSLock()
+  private var waiting = 0
+  func take() -> Bool {
+    lock.lock(); defer { lock.unlock() }
+    guard waiting < Self.limit else { return false }
+    waiting += 1
+    return true
+  }
+  func give() { lock.lock(); waiting = max(0, waiting - 1); lock.unlock() }
+}
+
 /// All AVAudioEngine/AVAudioSession calls run on one serial worker.
 final class AVEngineCaptureHardware: MetronomeCaptureHardware {
   private var engine = AVAudioEngine()
@@ -125,7 +141,7 @@ final class AVEngineCaptureHardware: MetronomeCaptureHardware {
   // record-only (`.record`) attempt must not inherit that output graph.
   private var outputGraphUsed = false
   private let sessionPolicy: PracticeAudioSessionPolicy
-  private let pendingBuffer = DispatchSemaphore(value: 1)
+  private let backlog = CaptureBacklog()
   private var tapInstalled = false
   private var player: AVAudioPlayerNode?
   private var playerFormat: AVAudioFormat?
@@ -184,13 +200,13 @@ final class AVEngineCaptureHardware: MetronomeCaptureHardware {
     let duplex = mode == .playAndRecord
     input.installTap(onBus: 0, bufferSize: 2048, format: format) { [weak self] buffer, time in
       guard let self = self, !fence.isCancelled,
-            self.pendingBuffer.wait(timeout: .now()) == .success else { return }
+            self.backlog.take() else { return }
       guard let channelData = buffer.floatChannelData else {
-        self.pendingBuffer.signal(); return
+        self.backlog.give(); return
       }
       let frames = Int(buffer.frameLength), channels = Int(buffer.format.channelCount)
       guard frames > 0 && channels > 0 else {
-        self.pendingBuffer.signal(); return
+        self.backlog.give(); return
       }
       var mono = [Double](repeating: 0, count: frames)
       for channel in 0..<channels {
@@ -203,7 +219,7 @@ final class AVEngineCaptureHardware: MetronomeCaptureHardware {
       let stamp = Int64(AVAudioTime.seconds(forHostTime: time.hostTime) * 1_000_000)
       let playing = duplex && overlap.isActive
       onChunk(data, Int(buffer.format.sampleRate), stamp, playing) {
-        self.pendingBuffer.signal()
+        self.backlog.give()
       }
     }
     tapInstalled = true

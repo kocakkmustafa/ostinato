@@ -77,6 +77,11 @@ class PracticeResultFlow {
     }
     screen.onRunRecorded?.call();
     final host = screen.resultHost;
+    // O2-079: the result page names the notes; the host shows its own words.
+    if (c.fromMemory) {
+      if (context.mounted) host?.onClosed(null);
+      return;
+    }
     final hasNext = host == null
         ? screen.hasNextLesson
         : (record?.passed ?? false) && await host.findNext();
@@ -101,13 +106,16 @@ class PracticeResultFlow {
     }
     ListenTryFixResult? fix;
     if (screen.listenTryFixRepeat) {
-      fix = ListenTryFix.of(
-        summary,
-        lesson: screen.lesson,
-        freeTempo: freeTempo,
-        anchorBpm: fixAnchor(),
-        pool: screen.suggestionPool,
-      );
+      // O2-070: the card names no difference where the result gives none.
+      fix = summary.verdictWithheld
+          ? const FixUnmeasured(CouldNotMeasure.weakSignal)
+          : ListenTryFix.of(
+              summary,
+              lesson: screen.lesson,
+              freeTempo: freeTempo,
+              anchorBpm: fixAnchor(),
+              pool: screen.suggestionPool,
+            );
       final anchor = fixAnchor();
       onFixAnchor(switch (fix) {
         FixCorrection() => anchor ?? summary.bpm,
@@ -128,6 +136,7 @@ class PracticeResultFlow {
           ladder: ladder,
           fix: fix,
           stage: screen.stageMode,
+          wayBack: screen.wayBack,
         ),
       ),
     );
