@@ -348,7 +348,8 @@ final class _Running {
 /// session of these accounts is deleted instead of restored: a sign-out after
 /// the restore is too late, because the restore can save the session again.
 /// Every other session, and any session saved later, passes unchanged.
-final class LeftSessionStorage extends LocalStorage {
+final class LeftSessionStorage extends LocalStorage
+    implements MotionSignOutNote {
   LeftSessionStorage(this._store, Iterable<String> accountUserIds)
     : _left = {...accountUserIds};
 
@@ -375,6 +376,12 @@ final class LeftSessionStorage extends LocalStorage {
 
   @override
   Future<void> removePersistedSession() => _store.removePersistedSession();
+
+  /// A store that keeps no note has nothing to do before the removal.
+  @override
+  Future<void> noteSignedOut() async {
+    if (_store case final MotionSignOutNote store) await store.noteSignedOut();
+  }
 
   /// A session saved in this run comes from a new sign-in.
   @override
