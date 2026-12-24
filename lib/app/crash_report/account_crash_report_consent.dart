@@ -15,8 +15,16 @@ import 'stored_crash_report_consent.dart';
 /// kept in the folder of that account, so the folder names the owner and the
 /// file holds no id. Signing out or changing the account takes it back; a yes
 /// never passes to somebody else and does not return with the next sign-in.
+/// The yes to the usage events (O2-131) follows the same rules in a file of its
+/// own ([fileName]); neither yes counts for the other.
 final class AccountCrashReportConsent implements CrashReportChoice {
-  AccountCrashReportConsent({this.directory, this.today = ageToday});
+  AccountCrashReportConsent({
+    this.directory,
+    this.today = ageToday,
+    this.fileName = FileCrashReportConsent.fileName,
+  });
+
+  final String fileName;
 
   /// The support root; null is the app's own.
   final Directory? directory;
@@ -36,6 +44,26 @@ final class AccountCrashReportConsent implements CrashReportChoice {
   bool _fileCounts = true;
 
   int _change = 0;
+
+  /// Names the time one yes can last: grows when somebody signs in, signs out,
+  /// changes the account or switches the choice off, also when it is switched
+  /// on again right after.
+  int get term => _term;
+  int _term = 0;
+
+  /// Completes when the current [term] is over.
+  Future<void> get ended => _ended.future;
+  Completer<void> _ended = Completer<void>();
+
+  void _endTerm() {
+    _term++;
+    _ended.complete();
+    _ended = Completer<void>();
+  }
+
+  /// Who is signed in, as the folder names it; null: nobody.
+  String? get owner => _owner;
+
   int _writes = 0;
   Future<void> _cleaning = Future<void>.value();
 
@@ -74,6 +102,7 @@ final class AccountCrashReportConsent implements CrashReportChoice {
     _known = true;
     _owner = id;
     _change++;
+    _endTerm();
     _cleaning = _takeBack(keep: keep, left: left);
   }
 
@@ -84,7 +113,12 @@ final class AccountCrashReportConsent implements CrashReportChoice {
       final root = await _root();
       final ids = {...await localAccountIds(root), ?left}..remove(keep);
       await Future.wait([
-        for (final id in ids) _in(root, id, FileCrashReportConsent.clear),
+        for (final id in ids)
+          _in(
+            root,
+            id,
+            (account) => FileCrashReportConsent.clear(account, fileName),
+          ),
       ]);
     } on Object {
       // Memory already says no; the next start tries again.
@@ -103,6 +137,37 @@ final class AccountCrashReportConsent implements CrashReportChoice {
     () async => accountDataDirectory(root, id),
   ).run(action, writing: writing);
 
+  FileCrashReportConsent _file(Directory account) =>
+      FileCrashReportConsent(directory: account, name: fileName);
+
+  static const _nothing = (day: null, firstCounted: false);
+
+  /// What is kept beside the yes; nothing without a yes.
+  Future<({String? day, bool firstCounted})> notes() async {
+    final term = _term;
+    final owner = _owner;
+    if (owner == null || !await granted()) return _nothing;
+    final notes = await _in(
+      await _root(),
+      owner,
+      (account) => _file(account).notes(),
+    );
+    return _fileCounts && term == _term ? notes : _nothing;
+  }
+
+  /// Notes beside the yes of [term] that the first lesson is not counted
+  /// again, and keeps [day] or removes it. When that yes is over nothing is
+  /// written, not even beside a newer one.
+  Future<void> writeDay(String? day, {required int term}) async {
+    final owner = _owner;
+    if (owner == null || term != _term) return;
+    await _in(await _root(), owner, writing: true, (account) async {
+      final file = _file(account);
+      if (term != _term || !_fileCounts || !await file.granted()) return;
+      await file.write(true, day: day, firstCounted: true);
+    });
+  }
+
   @override
   Future<bool> granted() async {
     final change = _change;
@@ -112,7 +177,7 @@ final class AccountCrashReportConsent implements CrashReportChoice {
       final yes = await _in(
         await _root(),
         owner,
-        (account) => FileCrashReportConsent(directory: account).granted(),
+        (account) => _file(account).granted(),
       );
       return yes && _fileCounts && change == _change;
     } on Object {
@@ -147,7 +212,10 @@ final class AccountCrashReportConsent implements CrashReportChoice {
     final owner = _owner;
     if (owner == null) throw StateError('Nobody is signed in');
     // Off counts from the tap on, whatever happens to the file.
-    if (!granted) _fileCounts = false;
+    if (!granted) {
+      _fileCounts = false;
+      _endTerm();
+    }
     if (granted && !await mayGrant()) {
       throw StateError('Only a signed-in adult can switch this on');
     }
@@ -160,9 +228,9 @@ final class AccountCrashReportConsent implements CrashReportChoice {
       if (change != _change || (granted && turn != _writes)) {
         throw StateError('The account or the choice has changed');
       }
-      final file = FileCrashReportConsent(directory: account);
+      final file = _file(account);
       if (granted) return file.write(true);
-      await FileCrashReportConsent.clear(account);
+      await FileCrashReportConsent.clear(account, fileName);
       if (await file.granted()) throw StateError('The choice is still stored');
     });
     if (granted && change == _change && turn == _writes) _fileCounts = true;
