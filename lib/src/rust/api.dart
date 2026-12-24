@@ -6,9 +6,10 @@
 // ignore_for_file: invalid_use_of_internal_member, unused_import, unnecessary_import
 
 import 'frb_generated.dart';
+
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 
-// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`
+// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`
 
 /// Değerlendirme geçmişini FSRS-6 ile baştan oynatır ve bugünkü durumu verir
 /// (OST-080 dilim 2). Saf: saat ve rastgelelik yok; "şimdi" girdidir.
@@ -78,6 +79,35 @@ ProgressRecord? restartProgress({
 /// Geçersiz hız, nota ya da sonlu olmayan ses.
 NoteJudgeAnswer judgePracticeNote({required NoteJudgeInput input}) =>
     RustLib.instance.api.crateApiJudgePracticeNote(input: input);
+
+/// Dersin kendi `drill` bloğundan bir tur. Aynı tohum aynı soruları verir.
+///
+/// # Errors
+/// Okunamayan blok ya da tanınmayan küme.
+List<VoiceDrillQuestion> voiceDrillRound({
+  required String drillJson,
+  required PlatformInt64 seed,
+}) => RustLib.instance.api.crateApiVoiceDrillRound(
+  drillJson: drillJson,
+  seed: seed,
+);
+
+/// Turu aynı tohumdan yeniden kurar ve `given` cevaplarına bakar. Daha az
+/// dikkatli bir cevap olan tur geçilmez; eksik cevap yanlıştır.
+///
+/// # Errors
+/// Okunamayan blok ya da tanınmayan küme.
+VoiceDrillVerdict voiceDrillVerdict({
+  required String drillJson,
+  required PlatformInt64 seed,
+  required PlatformInt64 minCorrect,
+  required List<Int64List> given,
+}) => RustLib.instance.api.crateApiVoiceDrillVerdict(
+  drillJson: drillJson,
+  seed: seed,
+  minCorrect: minCorrect,
+  given: given,
+);
 
 /// Dart `NoteJudgement`.
 class NoteJudgeAnswer {
@@ -561,4 +591,122 @@ class SrsSchedule {
           difficulty == other.difficulty &&
           intervalDays == other.intervalDays &&
           retrievabilityNow == other.retrievabilityNow;
+}
+
+class VoiceDrillQuestion {
+  final String kind;
+
+  /// Ekranda gösterilenler; yalnız duyulan soruda boş.
+  final List<String> shown;
+  final List<String> options;
+  final VoiceDrillReply reply;
+  final List<VoiceDrillTone> sound;
+
+  /// Her seçeneğin sesi; yoksa boş.
+  final List<List<VoiceDrillTone>> optionSounds;
+
+  const VoiceDrillQuestion({
+    required this.kind,
+    required this.shown,
+    required this.options,
+    required this.reply,
+    required this.sound,
+    required this.optionSounds,
+  });
+
+  @override
+  int get hashCode =>
+      kind.hashCode ^
+      shown.hashCode ^
+      options.hashCode ^
+      reply.hashCode ^
+      sound.hashCode ^
+      optionSounds.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is VoiceDrillQuestion &&
+          runtimeType == other.runtimeType &&
+          kind == other.kind &&
+          shown == other.shown &&
+          options == other.options &&
+          reply == other.reply &&
+          sound == other.sound &&
+          optionSounds == other.optionSounds;
+}
+
+/// Soru nasıl cevaplanır: biri, hepsi ya da sıraya dizerek.
+enum VoiceDrillReply { one, every, inOrder }
+
+/// Ses alıştırmasında çalınacak tek nota (O2-158).
+class VoiceDrillTone {
+  final PlatformInt64 atMs;
+  final PlatformInt64 lengthMs;
+
+  /// MIDI × 100.
+  final PlatformInt64 cents;
+
+  /// Yüzde olarak ses şiddeti.
+  final PlatformInt64 gain;
+  final bool voiceLike;
+
+  const VoiceDrillTone({
+    required this.atMs,
+    required this.lengthMs,
+    required this.cents,
+    required this.gain,
+    required this.voiceLike,
+  });
+
+  @override
+  int get hashCode =>
+      atMs.hashCode ^
+      lengthMs.hashCode ^
+      cents.hashCode ^
+      gain.hashCode ^
+      voiceLike.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is VoiceDrillTone &&
+          runtimeType == other.runtimeType &&
+          atMs == other.atMs &&
+          lengthMs == other.lengthMs &&
+          cents == other.cents &&
+          gain == other.gain &&
+          voiceLike == other.voiceLike;
+}
+
+class VoiceDrillVerdict {
+  final PlatformInt64 correct;
+  final bool passed;
+
+  /// Daha az dikkatli cevap verilen sorular: tur geçilmez, yeniden sorulur.
+  final Int64List askAgain;
+
+  /// Soru sırasıyla doğru cevaplar; ekran turdan sonra bunları açıklar.
+  final List<Int64List> right;
+
+  const VoiceDrillVerdict({
+    required this.correct,
+    required this.passed,
+    required this.askAgain,
+    required this.right,
+  });
+
+  @override
+  int get hashCode =>
+      correct.hashCode ^ passed.hashCode ^ askAgain.hashCode ^ right.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is VoiceDrillVerdict &&
+          runtimeType == other.runtimeType &&
+          correct == other.correct &&
+          passed == other.passed &&
+          askAgain == other.askAgain &&
+          right == other.right;
 }
