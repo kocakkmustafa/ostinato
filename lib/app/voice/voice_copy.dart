@@ -102,6 +102,10 @@ abstract final class VoiceCopy {
     'Read the lesson and listen; it counts as done. You can come back to sing it later.',
     'Dersi oku ve dinle; yapılmış sayılır. Söylemek için sonra geri dönebilirsin.',
   );
+  static const UiCopy withoutNoteQuestions = (
+    'Read the lesson and listen, then pass its questions on the lesson page: after that it counts as done. You can come back to sing it later.',
+    'Dersi oku ve dinle, sonra ders sayfasındaki soruları geç: ondan sonra yapılmış sayılır. Söylemek için sonra geri dönebilirsin.',
+  );
   static const UiCopy askFeeling = ('How did that feel?', 'Nasıl hissettirdi?');
   static const UiCopy feltEasy = ('Easy', 'Kolay');
   static const UiCopy feltOneNote = (
@@ -320,6 +324,7 @@ abstract final class VoiceCopy {
     needsRange,
     withoutSinging,
     withoutNote,
+    withoutNoteQuestions,
     askFeeling,
     feltEasy,
     feltOneNote,

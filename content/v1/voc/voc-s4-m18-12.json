@@ -5,8 +5,8 @@
     "tr": "Arka vokal \"u\"ları"
   },
   "goal": {
-    "en": "Holds the eight long notes of an original backing part on 'oo' under a melody, each with a flat pitch line.",
-    "tr": "Bir ezginin altında özgün bir arka vokal partisinin sekiz uzun notasını 'u' ile, her birinde perde çizgisi düz kalarak tutar."
+    "en": "Holds the eight long notes of an original backing part on 'oo', each with a flat pitch line, then under a melody by ear.",
+    "tr": "Özgün bir arka vokal partisinin sekiz uzun notasını 'u' ile, her birinde perde çizgisi düz kalarak tutar; sonra bir ezginin altında kulakla söyler."
   },
   "explanation": [
     {

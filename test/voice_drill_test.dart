@@ -15,12 +15,15 @@ import 'package:ostinato/app/curriculum/v1_lesson.dart';
 import 'package:ostinato/app/practice/loop/practice_progress_store.dart';
 import 'package:ostinato/app/practice/loop/v1_course_catalog.dart';
 import 'package:ostinato/app/practice/loop/v1_lesson_reader_screen.dart';
+import 'package:ostinato/app/voice/voice_copy.dart';
 import 'package:ostinato/app/voice/voice_drill.dart';
 import 'package:ostinato/app/voice/voice_drill_copy.dart';
 import 'package:ostinato/app/voice/voice_drill_screen.dart';
 import 'package:ostinato/app/voice/voice_parts_screen.dart';
 import 'package:ostinato/app/voice/voice_rules.dart';
+import 'package:ostinato/app/voice/voice_session.dart' show VoiceOutcome;
 import 'package:ostinato/app/voice/voice_task.dart';
+import 'package:ostinato/app/voice/voice_task_screen.dart';
 import 'package:ostinato/app/voice/voice_tone.dart';
 import 'package:ostinato/src/rust/api.dart';
 import 'package:ostinato/src/rust/frb_generated.dart';
@@ -341,6 +344,8 @@ void main() {
       WidgetTester t,
       String id, {
       required bool? drill,
+      VoiceOutcome? sung,
+      List<VoiceOutcome>? visits,
     }) async {
       t.view.physicalSize = const Size(800, 5000);
       t.view.devicePixelRatio = 1;
@@ -355,6 +360,7 @@ void main() {
             lesson: lesson,
             checks: checks,
             voiceDrillScreen: (_) async => drill,
+            voiceScreen: (_, _) async => visits?.removeAt(0) ?? sung,
           ),
         ),
       );
@@ -410,11 +416,132 @@ void main() {
       expect(k('v1-reader-voice-first'), findsOneWidget);
       expect(checks.saved, isNull);
     });
+
+    // O2-156-READ: "Go on without singing" leaves out the singing only.
+    for (final id in ['voc-s2-m09-10', 'voc-s1-m02-01']) {
+      testWidgets('$id: without singing the questions are still asked', (
+        t,
+      ) async {
+        final checks = await page(
+          t,
+          id,
+          drill: true,
+          sung: VoiceOutcome.withoutSinging,
+        );
+        await tap(t, 'v1-reader-voice');
+        expect(checks.saved, isNull);
+        expect(k('v1-reader-drill-first'), findsOneWidget);
+        expect(k('v1-reader-voice-first'), findsNothing);
+        await tap(t, 'v1-reader-drill');
+        expect(checks.saved, V1CheckEvidence.selfReport);
+      });
+
+      testWidgets('$id: a failed round completes nothing', (t) async {
+        final checks = await page(
+          t,
+          id,
+          drill: false,
+          sung: VoiceOutcome.withoutSinging,
+        );
+        await tap(t, 'v1-reader-voice');
+        await tap(t, 'v1-reader-drill');
+        expect(checks.saved, isNull);
+      });
+
+      testWidgets('$id: the questions first, then without singing', (t) async {
+        final checks = await page(
+          t,
+          id,
+          drill: true,
+          sung: VoiceOutcome.withoutSinging,
+        );
+        await tap(t, 'v1-reader-drill');
+        expect(checks.saved, isNull);
+        await tap(t, 'v1-reader-voice');
+        expect(checks.saved, V1CheckEvidence.selfReport);
+      });
+    }
+
+    testWidgets('sung after all: the list is asked again', (t) async {
+      final checks = await page(
+        t,
+        'voc-s2-m09-10',
+        drill: true,
+        visits: [VoiceOutcome.withoutSinging, VoiceOutcome.sung],
+      );
+      await tap(t, 'v1-reader-voice');
+      await tap(t, 'v1-reader-voice');
+      await tap(t, 'v1-reader-drill');
+      expect(checks.saved, isNull);
+      expect(canMark(t), isFalse);
+      await tickAll(t);
+      expect(canMark(t), isTrue);
+    });
+
+    testWidgets('a save that fails leaves the way open', (t) async {
+      final checks = await page(
+        t,
+        'voc-s2-m09-10',
+        drill: true,
+        sung: VoiceOutcome.withoutSinging,
+      );
+      checks.fails = true;
+      await tap(t, 'v1-reader-voice');
+      expect(k('v1-reader-voice-first'), findsNothing);
+      await tap(t, 'v1-reader-drill');
+      expect(checks.saved, isNull);
+      expect(k('v1-reader-voice-first'), findsOneWidget);
+      checks.fails = false;
+      await tap(t, 'v1-reader-voice');
+      expect(checks.saved, V1CheckEvidence.selfReport);
+      expect(checks.times, 1);
+    });
+
+    testWidgets('the voice screen names the questions that are left', (
+      t,
+    ) async {
+      for (final left in [true, false]) {
+        await t.pumpWidget(const SizedBox());
+        final r = VoiceScreenRig('voc-s2-m09-10');
+        await t.pumpWidget(
+          MaterialApp(
+            home: VoiceTaskScreen(
+              task: r.session.task,
+              stopSignalsPassed: true,
+              questionsLeft: left,
+              session: r.session,
+              port: (_) => null,
+            ),
+          ),
+        );
+        await t.pumpAndSettle();
+        await t.scrollUntilVisible(k('voice-without-note'), 200);
+        expect(
+          t.widget<Text>(k('voice-without-note')).data,
+          (left ? VoiceCopy.withoutNoteQuestions : VoiceCopy.withoutNote).$1,
+        );
+      }
+    });
+
+    testWidgets('a sung lesson without questions is done without singing', (
+      t,
+    ) async {
+      final checks = await page(
+        t,
+        'voc-s1-m04-06',
+        drill: null,
+        sung: VoiceOutcome.withoutSinging,
+      );
+      await tap(t, 'v1-reader-voice');
+      expect(checks.saved, V1CheckEvidence.selfReport);
+    });
   });
 }
 
 final class _Checks implements V1LessonChecks {
   V1CheckEvidence? saved;
+  bool fails = false;
+  int times = 0;
 
   @override
   Future<Map<String, V1LessonCheck>> load() async => const {};
@@ -425,6 +552,8 @@ final class _Checks implements V1LessonChecks {
     V1CheckEvidence evidence, {
     DateTime? at,
   }) async {
+    if (fails) throw const FileSystemException('full');
+    times++;
     saved = evidence;
     return V1LessonCheck(lessonId: lessonId, evidence: evidence, at: voiceNoon);
   }

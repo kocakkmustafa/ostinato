@@ -10,6 +10,7 @@ import 'package:ostinato/app/practice/loop/reference_listen.dart';
 import 'package:ostinato/app/voice/voice_key.dart';
 import 'package:ostinato/app/voice/voice_marks.dart';
 import 'package:ostinato/app/voice/voice_parts.dart';
+import 'package:ostinato/app/voice/voice_parts_copy.dart';
 import 'package:ostinato/app/voice/voice_parts_screen.dart';
 import 'package:ostinato/app/voice/voice_rules.dart';
 import 'package:ostinato/app/voice/voice_session.dart';
@@ -451,6 +452,74 @@ void main() {
       expect(r.session.partPassed, isFalse);
     }, timeout: const Timeout(Duration(minutes: 4)));
 
+    // O2-156-READ: the held note of the range part is one line of its own, and
+    // a line without a note to sing cannot match.
+    test('range: the held note left out today keeps the part open', () async {
+      final task = make('voc-s4-test', 'range');
+      final held = voicePlan(
+        task.items.last,
+        voiceReady,
+        task.rules,
+        bpm: 76,
+      ).notes.single;
+      final r = rig(
+        'voc-s4-test',
+        'range',
+        state: voiceReady.copyWith(
+          leftOutOn: voiceDay(voiceNoon),
+          leftOut: {held},
+        ),
+      );
+      addTearDown(r.session.dispose);
+      await sing(r);
+      await r.session.answer(VoiceFeeling.easy);
+      expect(r.session.sungWell, isTrue);
+      expect(r.session.partPassed, isFalse);
+      expect(r.session.canPassToday, isFalse);
+      r.now = r.now.add(const Duration(days: 1));
+      expect(r.session.canPassToday, isTrue);
+    }, timeout: _long);
+
+    test('a part can pass while enough lines have their notes', () async {
+      Future<bool> can(
+        String lesson,
+        String key,
+        Set<int> Function(int) out,
+      ) async {
+        final task = make(lesson, key);
+        final first = task.items.isEmpty
+            ? 0
+            : voicePlan(
+                task.items.first,
+                voiceReady,
+                task.rules,
+                bpm: 60,
+              ).notes.first;
+        final r = rig(
+          lesson,
+          key,
+          state: voiceReady.copyWith(
+            leftOutOn: voiceDay(voiceNoon),
+            leftOut: out(first),
+          ),
+        );
+        addTearDown(r.session.dispose);
+        await r.session.load();
+        return r.session.canPassToday;
+      }
+
+      Set<int> none(int _) => const {};
+      Set<int> one(int note) => {note};
+      Set<int> all(int _) => {for (var n = 40; n < 80; n++) n};
+      expect(await can('voc-s1-test', 'holding', none), isTrue);
+      expect(await can('voc-s1-test', 'holding', one), isFalse);
+      expect(await can('voc-s1-test', 'scale', one), isTrue);
+      expect(await can('voc-s2-test', 'echo', one), isTrue);
+      expect(await can('voc-s2-test', 'intervals', all), isFalse);
+      expect(await can('voc-s4-test', 'harmony', all), isTrue);
+      expect(await can('voc-s4-test', 'improvisation', all), isTrue);
+    });
+
     test('a held note has to be held', () async {
       for (final (held, passed) in [(1.0, true), (.45, false)]) {
         final r = rig('voc-s1-test', 'holding');
@@ -683,6 +752,72 @@ void main() {
       await tap(t, 'voice-stop');
       await tap(t, 'voice-felt-easy');
       expect(find.textContaining('nothing is compared'), findsOneWidget);
+    });
+
+    testWidgets('a note left out today: said before the start and at the end', (
+      t,
+    ) async {
+      final task = make('voc-s4-test', 'range');
+      final held = voicePlan(
+        task.items.last,
+        voiceReady,
+        task.rules,
+        bpm: 76,
+      ).notes.single;
+      final r = rig(
+        'voc-s4-test',
+        'range',
+        state: voiceReady.copyWith(
+          leftOutOn: voiceDay(voiceNoon),
+          leftOut: {held},
+        ),
+      );
+      await open(t, r.screen);
+      expect(k('voice-part-blocked'), findsOneWidget);
+      expect(find.text(VoicePartsCopy.blockedToday.$1), findsOneWidget);
+      // It can still be sung.
+      expect(k('voice-start'), findsOneWidget);
+      await tap(t, 'voice-no-mic-start');
+      r.now = r.now.add(const Duration(minutes: 1));
+      await tap(t, 'voice-stop');
+      await tap(t, 'voice-felt-easy');
+      // Both reasons stand there: no microphone, and the note.
+      expect(find.text(VoicePartsCopy.needsMic.$1), findsOneWidget);
+      expect(find.text(VoicePartsCopy.blockedToday.$1), findsOneWidget);
+      // With the microphone the result names the note.
+      r.session.withoutMic = false;
+      r.session.setClick(true);
+      await t.pump();
+      expect(
+        t.widget<Text>(k('voice-part-result')).data,
+        VoicePartsCopy.blockedToday.$1,
+      );
+      expect(k('voice-part-blocked'), findsNothing);
+      expect(find.text(VoicePartsCopy.notYet.$1), findsNothing);
+    });
+
+    testWidgets('it is said also after the answer to an earlier run', (
+      t,
+    ) async {
+      final out = {for (var n = 40; n < 80; n++) n};
+      final r = rig(
+        'voc-s4-test',
+        'range',
+        state: voiceReady.copyWith(
+          leftOutOn: voiceDay(voiceNoon),
+          leftOut: out,
+          runningSince: () => voiceNoon.subtract(const Duration(minutes: 2)),
+        ),
+      );
+      await open(t, r.screen);
+      await tap(t, 'voice-felt-easy');
+      expect(k('voice-part-result'), findsNothing);
+      expect(k('voice-part-blocked'), findsOneWidget);
+    });
+
+    testWidgets('no word of it while every note is sung', (t) async {
+      await open(t, rig('voc-s4-test', 'range').screen);
+      expect(k('voice-part-blocked'), findsNothing);
     });
 
     testWidgets('an interval that goes down says so', (t) async {

@@ -51,8 +51,8 @@
       "A5"
     ],
     "task": {
-      "en": "Sing the scale on “ah” or in solfège, one note per beat, and hold the last do. Before each round, listen to the new do. Go up a half step each round, up to six rounds. Stop at the first round that feels tight. Sing in your own octave.",
-      "tr": "Gamı “a” ile ya da solfejle söyle, her vuruşa bir nota; son do'yu tut. Her turdan önce yeni do'yu dinle. Her turda yarım ses yukarı çık, en fazla altı tur. Sıkışan ilk turda dur. Kendi oktavında söyle."
+      "en": "Sing the scale on “ah” or in solfège, one note per beat, and hold the last do. Before each round, hear the new do in your head. Go up a half step each round, up to six rounds. Stop at the first round that feels tight. Sing in your own octave.",
+      "tr": "Gamı “a” ile ya da solfejle söyle, her vuruşa bir nota; son do'yu tut. Her turdan önce yeni do'yu kafanda duy. Her turda yarım ses yukarı çık, en fazla altı tur. Sıkışan ilk turda dur. Kendi oktavında söyle."
     },
     "sequence": "1-2-3-4 | 5-4-3-2 | 1:h hr | b2-b3-4-b5 | b6-b5-4-b3 | b2:h hr | 2-3-#4-5 | 6-5-#4-3 | 2:h hr | b3-4-5-b6 | b7-b6-5-4 | b3:h hr | 3-#4-#5-6 | 7-6-#5-#4 | 3:h hr | 4-5-6-b7 | 8-b7-6-5 | 4:h hr",
     "pass": {

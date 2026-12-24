@@ -297,7 +297,17 @@ final class VoiceSession extends ChangeNotifier {
       !singing &&
       !task.fixedTempo &&
       tempo > 30 &&
-      _longest(tempo - kVoiceFastStep) <= kMaxStagedSeconds;
+      _longest(_stepped(-kVoiceFastStep)) <= kMaxStagedSeconds;
+
+  /// A step stops at the tempos the lesson names, so 60 to 72 can be reached.
+  int _stepped(int by) {
+    final next = tempo + by;
+    final named = task.lesson.practice.tempo;
+    for (final t in [?named?.open, ?named?.target]) {
+      if ((t - tempo) * by > 0 && (next - t) * by > 0) return t;
+    }
+    return next;
+  }
 
   /// The longest sound of this lesson at [tempo]: a sample cannot be longer
   /// than [kMaxStagedSeconds]. Two bars or six seconds go before the line.
@@ -322,7 +332,7 @@ final class VoiceSession extends ChangeNotifier {
 
   void changeTempo(int by) {
     if (by > 0 ? !canFaster : !canSlower) return;
-    tempo += by;
+    tempo = _stepped(by);
     _easyRuns = _easyBefore = 0;
     result = null;
     _changed();
@@ -670,6 +680,21 @@ final class VoiceSession extends ChangeNotifier {
   /// left out today is no interval.
   bool _itemGood(VoiceResult r) =>
       r.passed && (!task.part!.asksInterval || r.judged == r.notes.length);
+
+  /// Whether enough lines of this part still have notes to match with what is
+  /// left out today: a line without any, or an interval without both, cannot
+  /// match, however well the rest is sung.
+  bool get canPassToday {
+    final part = task.part;
+    final out = state!.leftOutToday(clock());
+    if (part == null || part.ownWord || out.isEmpty) return true;
+    final able = task.items.where((line) {
+      final p = voicePlan(line, state!, task.rules, bpm: bpm);
+      final sung = p.sungNotes(out).length;
+      return part.asksInterval ? sung == p.notes.length : sung > 0;
+    }).length;
+    return able >= (part.need ?? task.items.length);
+  }
 
   /// R3: a limit ends the task between two lines, never inside one.
   bool get _timeLeft =>

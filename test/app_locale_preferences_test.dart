@@ -546,6 +546,10 @@ void main() {
     // With the staff: 12399 + 8 = 12407.
     // On the new main (counted): 12363 + 16 = 12379.
     // The held stack with main 529de0a3 (counted): 12379 + 12247 - 12224 = 12402.
+    // O2-156-READ: two screen texts and an own self-check line for singing,
+    // three self-check lines out that the app could not keep: + 3 - 3.
+    // With the piano stack and the staff (counted): 12379.
+    // Joined with the held stack (counted): 12402.
     expect(appMessageIds, hasLength(12402));
     final ids = appMessageIds.values.toSet();
     for (final locale in ostinatoSupportedLocales) {
