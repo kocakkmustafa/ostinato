@@ -526,8 +526,8 @@ void main() {
       ).rename('${root.path}/accounts/$_alice.removing-1');
       final next = await _Launch.start(root, signedInAs: _bob);
       addTearDown(next.close);
-      await next.settle();
       await next.leftoverGone('$_alice.removing-1');
+      await next.settle();
       expect(
         (await OstinatoMembershipRecordStore(directory: root).read())!.userId,
         _bob,
@@ -613,8 +613,8 @@ void main() {
       ).rename('${root.path}/accounts/$_alice.removing-1');
       final next = await _Launch.start(root, signedInAs: _bob);
       addTearDown(next.close);
-      await next.settle();
       await next.leftoverGone('$_alice.removing-1');
+      await next.settle();
       expect(next.signedInAs, _bob);
       expect(next.server.calls, isNot(contains('logout')));
       await _expectOnlyOthersLeft(root);
