@@ -490,11 +490,10 @@ class PracticeStaffPainter extends CustomPainter {
       final tp = TextPainter(
         text: TextSpan(
           text: '$number',
-          style: TextStyle(
-            fontFamily: 'Hanken Grotesk',
+          style: hankenText(
             color: ink,
-            fontSize: digits, // boyut-yok: porteye göre ölçekli glif
-            fontWeight: FontWeight.w700,
+            size: digits, // boyut-yok: porteye göre ölçekli glif
+            weight: FontWeight.w700,
             height: 1,
           ),
         ),
