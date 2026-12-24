@@ -26,8 +26,8 @@
       "tr": "Oktav sıçramasında eli taşı, germe. Kol eli bir notadan ötekine taşısın."
     },
     {
-      "en": "Each hand is measured on its own. Hands together is a free try: that result is experimental and does not lock your progress.",
-      "tr": "Her el ayrı ölçülür. Eller birlikte serbest bir denemedir: o sonuç deneyseldir ve ilerlemeni kilitlemez."
+      "en": "The app judges each hand on its own. Hands together is a free try that the app does not judge.",
+      "tr": "Uygulama her eli ayrı değerlendirir. Eller birlikte, uygulamanın değerlendirmediği serbest bir denemedir."
     },
     {
       "en": "Practise in two-bar sections at a slow tempo, then join them. The score on screen is the Ostinato engraving, made from a 1906 Munich edition; fingering and tempo are ours.",
@@ -119,7 +119,7 @@
     "en": "Learn the first half of each hand until it passes at ♩=80, then add the second half.",
     "tr": "Her elin önce ilk yarısını ♩=80'de geçene kadar çalış, sonra ikinci yarıyı ekle."
   },
-  "repertoire": "Anonymous, Musette in D major, BWV Anh. 126, from the Notenbüchlein für Anna Magdalena Bach (1725). 2/4, 28 bars (8 + 20), without repeats. Right hand then left hand in one measured line, each hand measured with A6; hands together experimental. The tie from bar 13 into 14 (and 15 into 16) is kept: those bar pairs are written as one four-beat group. Source edition: Johann Sebastian Bachs Notenbüchlein für Anna Magdalena Bach (1725), preface by Richard Batka, München: G. D. W. Callwey, 1906, p. 71, \"Musette\"; scan: University of Toronto Faculty of Music Library, https://archive.org/details/31761108662891 (PDF page 79). Every bar was checked twice against the scan (pitches and rhythm). In bar 17 the edition writes one ♯ before the first D; the later Ds in the bar are read as D♯ (modern accidental rule, which this 1906 edition follows). Public domain: the music dates from 1725; the edition was published in 1906 (before 1931) and Batka died in 1922. Legal review pending. Notation, fingering and tempo by Ostinato.",
+  "repertoire": "Anonymous, Musette in D major, BWV Anh. 126, from the Notenbüchlein für Anna Magdalena Bach (1725). 2/4, 28 bars (8 + 20), without repeats. Right hand then left hand in one measured line, each hand is judged on its own; hands together is a free try. The tie from bar 13 into 14 (and 15 into 16) is kept: those bar pairs are written as one four-beat group. Source edition: Johann Sebastian Bachs Notenbüchlein für Anna Magdalena Bach (1725), preface by Richard Batka, München: G. D. W. Callwey, 1906, p. 71, \"Musette\"; scan: University of Toronto Faculty of Music Library, https://archive.org/details/31761108662891 (PDF page 79). Every bar was checked twice against the scan (pitches and rhythm). In bar 17 the edition writes one ♯ before the first D; the later Ds in the bar are read as D♯ (modern accidental rule, which this 1906 edition follows). Public domain: the music dates from 1725; the edition was published in 1906 (before 1931) and Batka died in 1922. Source and notes checked by Ostinato, no outside person took part; not legal advice. Notation, fingering and tempo by Ostinato.",
   "minutes": 20,
   "expertPending": true
 }

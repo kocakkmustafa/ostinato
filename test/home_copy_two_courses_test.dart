@@ -143,6 +143,16 @@ String _text(String tag, UiCopy pair) {
   return text as String;
 }
 
+/// O2-164: the texts of the piano line page that name the instrument.
+const _pianoLineIds = [
+  'section',
+  'banner',
+  'microphoneHow',
+  'noMicrophone',
+  'soundSynth',
+  'soundSample',
+];
+
 void main() {
   final strings = <String, UiCopy>{
     'welcomeBody': V1HomeCopy.welcomeBody,
@@ -234,7 +244,7 @@ void main() {
     // Every user-visible EN/TR source pair under content/ui that names the
     // voice or piano course, with the reason it may stay. A new hit fails the
     // test; a listed hit that disappears fails it too (remove it here).
-    const known = <String, String>{
+    final known = <String, String>{
       'midi-keyboard.json#intro':
           'O2-162: the piano is the connected instrument, not the course; the '
           'page is closed behind ostinatoMidiKeyboardAvailable',
@@ -247,6 +257,10 @@ void main() {
       'voice.json#closedUntil':
           'O2-155: says that the voice of the person rests, not the course; the '
           'screen belongs to the closed voice course',
+      for (final id in _pianoLineIds)
+        'piano-task.json#$id':
+            'O2-164: the piano is the instrument in the room, not the course; '
+            'the page opens only from a lesson of the closed piano course',
     };
     final enName = RegExp(
       r'\bvoice (course|rest)|\bpiano\b',

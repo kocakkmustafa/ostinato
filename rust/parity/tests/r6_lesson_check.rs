@@ -242,6 +242,24 @@ fn broken_samples() -> Vec<(&'static str, Edit, Rule)> {
             DrillValue,
         ),
         (
+            "gtr-s1-m01-13",
+            Set("/practice/drill/params/reference", json!(7)),
+            DrillValue,
+        ),
+        (
+            "gtr-s1-m01-13",
+            Set("/practice/drill/params/aided", json!("5")),
+            DrillValue,
+        ),
+        (
+            "gtr-s1-m01-13",
+            Set(
+                "/practice/drill/params",
+                json!({"set": "open_string_by_ear", "aided": 5}),
+            ),
+            DrillField,
+        ),
+        (
             "voc-s1-m01-01",
             Set("/practice/drill/params/set", json!("voice_stop_signal")),
             DrillValue,

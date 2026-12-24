@@ -1,7 +1,7 @@
 import 'package:flutter/services.dart';
 
 import '../../curriculum/v1_lesson.dart';
-import '../../drill/drill_generator.dart';
+import '../../drill/rust_drills.dart';
 import 'practice_progress_store.dart';
 import 'v1_practice_catalog.dart';
 
@@ -88,16 +88,19 @@ final class V1CourseLesson {
   /// A checkpoint this build runs and measures part by part.
   bool get hasTestFlow => lesson.practice.sections.isNotEmpty;
 
-  /// F2.6: a lesson whose on-screen drill this build can generate.
+  /// F2.6: a lesson whose on-screen drill this build can generate. The drill
+  /// of a level test is only one of its parts (O2-146): on its own it would
+  /// pass the test and open the next level, so it runs as a part or not at all.
   bool get drillReady => switch (lesson.practice.anyDrill) {
     final drill? =>
-      const {
+      unitId != id &&
+          const {
             V1LessonAvailability.drillSoon,
             V1LessonAvailability.selfCheck,
             V1LessonAvailability.held,
           }.contains(availability) &&
           // O2-158: every round of the voice course is made in Rust.
-          (lesson.course == 'voc' || supportsDrill(drill)),
+          (lesson.course == 'voc' || canRunDrill(drill)),
     null => false,
   };
 
@@ -117,7 +120,7 @@ final class V1CourseLesson {
     int count(V1SectionKind kind) =>
         sections.where((s) => s.required && s.kind == kind).length;
     return (
-      measured: count(V1SectionKind.clap),
+      measured: count(V1SectionKind.clap) + count(V1SectionKind.keys),
       answered: count(V1SectionKind.drill),
     );
   }

@@ -26,8 +26,8 @@
       "tr": "Sol el tuşunu ölçü boyunca basılı tut. Bas, sağ elin altında çınlasın."
     },
     {
-      "en": "Each new note starts alone, so the microphone measures the whole line.",
-      "tr": "Her yeni nota tek başına başlar; bu yüzden mikrofon dizinin tamamını ölçer."
+      "en": "Each new note starts alone, but the left-hand key sounds on under the right hand. The microphone can't judge that; a connected keyboard can.",
+      "tr": "Her yeni nota tek başına başlar, ama sol elin tuşu sağ elin altında tınlamayı sürdürür. Mikrofon bunu değerlendiremez; bağlı bir klavyeyle uygulama değerlendirebilir."
     }
   ],
   "referenceAudio": {

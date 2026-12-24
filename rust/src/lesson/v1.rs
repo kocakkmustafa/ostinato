@@ -138,11 +138,23 @@ pub struct ClapLines {
     pub derived_from: String,
 }
 
+/// Her denemede yeniden yazılan piyano satırı (Dart `V1KeyLine`). Satırı uygulama yazar.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct KeyLine {
+    pub form: String,
+    pub bars: i64,
+    /// Dersin art arda istediği yeni satır sayısı; sınav bölümünde bir.
+    pub lines: i64,
+    pub derived_from: String,
+}
+
 /// Sınav bölümünün türü.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum SectionKind {
     Drill,
     Clap,
+    /// Piyanoda çalınır: yazılı bir satır ya da her denemede yeni satır.
+    Keys,
     SelfCheck,
 }
 
@@ -153,6 +165,7 @@ impl SectionKind {
         match self {
             Self::Drill => "drill",
             Self::Clap => "clap",
+            Self::Keys => "keys",
             Self::SelfCheck => "selfCheck",
         }
     }
@@ -168,6 +181,8 @@ pub struct TestSection {
     pub drill: Option<Drill>,
     pub clap: Option<ClapLines>,
     pub sequence: Option<String>,
+    pub hands: Option<Hands>,
+    pub line: Option<KeyLine>,
     pub tempo: Option<Tempo>,
     pub items: Vec<Text>,
     /// Bu bölüm geçilmediğinde önce çalışılacak dersler (O2-096).
@@ -207,6 +222,8 @@ pub struct Practice {
     pub go_back: Vec<String>,
     pub without_camera: Option<WithoutCamera>,
     pub hands: Option<Hands>,
+    /// Okuma dersinin her denemede yenilenen satırları; o zaman `sequence` yoktur.
+    pub line: Option<KeyLine>,
 }
 
 /// Sık yanlış ve çözümü.
@@ -270,6 +287,25 @@ const CLAP_VALUES: [&str; 8] = [
     "eighth",
     "quarterRest",
     "halfRest",
+];
+/// Üretilen piyano satırlarının biçimleri (Dart `V1KeyForm`).
+const KEY_FORMS: [&str; 16] = [
+    "namedKeys",
+    "rightHand",
+    "handsInTurn",
+    "bassAndMelody",
+    "reading",
+    "accompaniment",
+    "leadSheet",
+    "firstReading",
+    "readingC",
+    "readingG",
+    "readingF",
+    "readingInThree",
+    "readingAcrossHands",
+    "readingCheckpoint",
+    "newLeadSheet",
+    "leadSheetCheckpoint",
 ];
 const DRILL_TYPES: [&str; 16] = [
     "tempo_compare",
@@ -492,23 +528,52 @@ fn clap_lines(value: Option<&Json>) -> Read<ClapLines> {
     })
 }
 
+fn key_line(value: Option<&Json>) -> Read<KeyLine> {
+    let m = Fields::read(value, &["form", "bars", "derivedFrom"], &["lines"])?;
+    let form = string(m.get("form"))?;
+    if !KEY_FORMS.contains(&form.as_str()) {
+        return fail("Unknown key line form");
+    }
+    let Some(bars) = m.int("bars", 4..=16).filter(|bars| bars % 4 == 0) else {
+        return fail("Key line bars must be 4, 8, 12 or 16");
+    };
+    let lines = if m.0.get("lines").is_some() {
+        m.int("lines", 1..=8)
+    } else {
+        Some(1)
+    };
+    let Some(lines) = lines else {
+        return fail("Key lines must be 1–8");
+    };
+    Ok(KeyLine {
+        form,
+        bars,
+        lines,
+        derived_from: string(m.get("derivedFrom"))?,
+    })
+}
+
 fn section(value: Option<&Json>) -> Read<TestSection> {
     let m = Fields::read(
         value,
         &["title", "kind", "source"],
         &[
-            "drill", "clap", "sequence", "tempo", "items", "required", "goBack",
+            "drill", "clap", "sequence", "hands", "line", "tempo", "items", "required", "goBack",
         ],
     )?;
     let kind = match m.get("kind").and_then(Json::as_str) {
         Some("drill") => SectionKind::Drill,
         Some("clap") => SectionKind::Clap,
+        Some("keys") => SectionKind::Keys,
         Some("selfCheck") => SectionKind::SelfCheck,
         _ => return fail("Unknown section kind"),
     };
     let drill = m.optional("drill", drill)?;
     let clap = m.optional("clap", clap_lines)?;
     let sequence = m.optional("sequence", string)?;
+    let hands = m.optional("hands", hands)?;
+    let line = m.optional("line", key_line)?;
+    let tempo = m.optional("tempo", tempo)?;
     let items = match m.get("items") {
         None => Vec::new(),
         Some(v) => cast_list(v, text)?,
@@ -516,9 +581,24 @@ fn section(value: Option<&Json>) -> Read<TestSection> {
     let fits = match kind {
         SectionKind::Drill => drill.is_some() && clap.is_none() && sequence.is_none(),
         SectionKind::Clap => drill.is_none() && clap.is_some() != sequence.is_some(),
+        SectionKind::Keys => drill.is_none() && clap.is_none() && items.is_empty(),
         SectionKind::SelfCheck => drill.is_none() && clap.is_none() && !items.is_empty(),
     };
-    if !fits {
+    let keys = match kind {
+        // Yazılı satırın elleri ve dizisi birlikte gelir. Üretilen satır klikle çalınır; tek tek
+        // aranan tuşların temposu yoktur.
+        SectionKind::Keys => match &line {
+            None => hands.is_some() && sequence.is_some(),
+            Some(l) => {
+                l.lines == 1
+                    && hands.is_none()
+                    && sequence.is_none()
+                    && tempo.is_some() == (l.form != "namedKeys")
+            }
+        },
+        _ => hands.is_none() && line.is_none(),
+    };
+    if !fits || !keys {
         return fail("Section fields do not fit its kind");
     }
     let required = match m.get("required") {
@@ -537,7 +617,9 @@ fn section(value: Option<&Json>) -> Read<TestSection> {
         drill,
         clap,
         sequence,
-        tempo: m.optional("tempo", tempo)?,
+        hands,
+        line,
+        tempo,
         items,
         go_back: go_back(m.get("goBack"))?,
     })
@@ -606,6 +688,7 @@ fn practice(value: Option<&Json>) -> Read<Practice> {
             "sections",
             "goBack",
             "hands",
+            "line",
             "withoutCamera",
         ],
     )?;
@@ -656,6 +739,16 @@ fn practice(value: Option<&Json>) -> Read<Practice> {
     if hands.is_some() && m.get("sequence").is_none() {
         return fail("Hands belong to a written sequence");
     }
+    let line = m.optional("line", key_line)?;
+    if line.as_ref().is_some_and(|l| {
+        !has(&measurement, "M")
+            || m.get("sequence").is_some()
+            || m.get("tempo").is_none()
+            || clap.is_some()
+            || l.form == "namedKeys"
+    }) {
+        return fail("A made line is for M lessons with a tempo and no written line");
+    }
     let without_camera = m.optional("withoutCamera", without_camera)?;
     let go_back = go_back(m.get("goBack"))?;
     Ok(Practice {
@@ -672,6 +765,7 @@ fn practice(value: Option<&Json>) -> Read<Practice> {
         go_back,
         without_camera,
         hands,
+        line,
     })
 }
 

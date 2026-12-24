@@ -87,6 +87,13 @@ const bool ostinatoParentalConsentEnabled = false;
 /// false (or revert the PR); nothing is stored for it.
 const bool ostinatoAgeQuestionAtOpening = false;
 
+/// O2-164: the piano course; the same answer as [ostinatoOpenInstruments] gives
+/// for it. False also leaves its pages out of a release build; tests and debug
+/// builds keep them. Not [ostinatoMidiKeyboardAvailable]: single notes are
+/// also played to the microphone, without any keyboard.
+const bool ostinatoPianoAvailable = false;
+const bool ostinatoPianoInBuild = ostinatoPianoAvailable || !kReleaseMode;
+
 /// O2-161: keyboard input by cable (`lib/app/midi/`, `MidiInput.swift`,
 /// `MidiInput.kt`). While false the app makes no keyboard object and never
 /// touches the phone's MIDI system. The piano course is closed on its own by
@@ -118,6 +125,15 @@ const bool ostinatoMidiBluetoothAvailable = false;
 /// Rollback: leave this false (or revert the PR); the stored choice is only a
 /// yes/no on the device.
 const bool ostinatoCrashReportSenderConfigured = false;
+
+/// O2-168: who judges a practised note, the Dart judge (false, today) or the
+/// Rust judge with the Dart judge behind it (`rust_first_judge.dart`). Both
+/// give the same answer on every shared case, so the learner should notice
+/// nothing. Turned on only when `tool/judge_compare/decide.py` says yes to the
+/// measured logs and the founder agrees to the release that carries it.
+/// Rollback: set this false. The Dart judge stays in the app for at least one
+/// release after the change (O2-169). Nothing is stored for it.
+const bool ostinatoRustNoteJudge = false;
 
 /// O2-131: the four usage events (`usage_events/`). While false the settings
 /// row is hidden, nothing is asked, kept or sent, and a release build leaves

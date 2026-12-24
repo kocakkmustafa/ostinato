@@ -38,7 +38,8 @@ pub struct CourseLesson {
     pub reason: Pending,
     /// Bölüm bölüm ölçülen sınav.
     pub has_test_flow: bool,
-    /// Ekran alıştırması bu sürümde üretilebiliyor.
+    /// Ekran alıştırması bu sürümde üretilebiliyor. Seviye sınavının alıştırması yalnız
+    /// bir bölümüdür, tek başına sınavı geçirmez (O2-146).
     pub drill_ready: bool,
     /// Sınavın zorunlu bir bölümü mikrofonla ölçülüyor (alkış).
     pub measured_part: bool,
@@ -253,10 +254,12 @@ fn course_lesson(lesson: &V1Lesson, supports_drill: &impl Fn(&Drill) -> bool) ->
         availability,
         reason,
         has_test_flow: !practice.sections.is_empty(),
-        drill_ready: matches!(
-            availability,
-            Availability::DrillSoon | Availability::SelfCheck | Availability::Held
-        ) && any_drill(practice).is_some_and(supports_drill),
+        drill_ready: unit_id_of(&lesson.id) != lesson.id
+            && matches!(
+                availability,
+                Availability::DrillSoon | Availability::SelfCheck | Availability::Held
+            )
+            && any_drill(practice).is_some_and(supports_drill),
         measured_part: practice
             .sections
             .iter()

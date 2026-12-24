@@ -30,8 +30,8 @@
       "tr": "Hedef tempo yok. Her notanın net olduğu sakin bir tempo seç."
     },
     {
-      "en": "The microphone result here is experimental: it does not lock your progress. With a MIDI keyboard the result is exact.",
-      "tr": "Buradaki mikrofon sonucu deneyseldir: ilerlemeni kilitlemez. MIDI klavyeyle sonuç kesindir."
+      "en": "The microphone can't judge keys that sound together, so here it gives no result. A connected keyboard lets the app judge this line.",
+      "tr": "Mikrofon birlikte tınlayan tuşları değerlendiremez; bu yüzden burada sonuç vermez. Bağlı bir klavyeyle uygulama bu diziyi değerlendirebilir."
     }
   ],
   "referenceAudio": {
@@ -114,7 +114,7 @@
     "en": "Play the melody with only the first left-hand note of each bar.",
     "tr": "Ezgiyi, her ölçüde sol elin yalnız ilk notasıyla çal."
   },
-  "repertoire": "Robert Schumann (1810–1856), Album für die Jugend, Op. 68 No. 1, \"Melodie\" (composed 1848; C major, 4/4, 20 bars). Source edition: Erstes Album für die Jugend, Op. 68, new teaching edition arranged progressively with fingering by Karl Klauser, Leipzig: J. Schuberth & Co., [1867], plate 4359, p. 3; scan: Gaylord Music Library, Washington University in St. Louis, https://archive.org/details/b26976821 (Public Domain Mark 1.0). Klauser's fingering is not used. Not yet compared with the 1848 Schuberth first edition. Both hands, without the repeat of bars 1–4; the sequence lists every note start, notes starting together joined with '/' (right-hand chords in bars 4, 9, 11, 17 and 19; in bars 8 and 16 the upper F5 is held while the lower voice moves). Every bar was checked twice against the scan (pitches and rhythm). Public domain: composer died 1856; edition published 1867; Klauser died 1905. Legal review pending. Notation, fingering and tempo by Ostinato.",
+  "repertoire": "Robert Schumann (1810–1856), Album für die Jugend, Op. 68 No. 1, \"Melodie\" (composed 1848; C major, 4/4, 20 bars). Source edition: Erstes Album für die Jugend, Op. 68, new teaching edition arranged progressively with fingering by Karl Klauser, Leipzig: J. Schuberth & Co., [1867], plate 4359, p. 3; scan: Gaylord Music Library, Washington University in St. Louis, https://archive.org/details/b26976821 (Public Domain Mark 1.0). Klauser's fingering is not used. The 1848 Schuberth first edition has not been compared. Both hands, without the repeat of bars 1–4; the sequence lists every note start, notes starting together joined with '/' (right-hand chords in bars 4, 9, 11, 17 and 19; in bars 8 and 16 the upper F5 is held while the lower voice moves). Every bar was checked twice against the scan (pitches and rhythm). Public domain: composer died 1856; edition published 1867; Klauser died 1905. Source and notes checked by Ostinato, no outside person took part; not legal advice. Notation, fingering and tempo by Ostinato.",
   "minutes": 20,
   "expertPending": true
 }
