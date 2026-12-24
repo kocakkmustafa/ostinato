@@ -34,8 +34,8 @@
     "measurement": ["D"],
     "engineSteps": ["A0"],
     "task": {
-      "en": "Hear the triad and choose: major or minor. If your answer differs, “your answer” and “correct” appear side by side; listen to both.",
-      "tr": "Üçlüyü dinle ve seç: majör mü, minör mü? Cevabın farklıysa ekranda “senin cevabın” ve “doğrusu” yan yana çıkar; ikisini de dinle."
+      "en": "Hear the triad and choose: major or minor. If your answer differs, “your answer” and “expected” appear side by side; listen to both.",
+      "tr": "Üçlüyü dinle ve seç: majör mü, minör mü? Cevabın farklıysa ekranda “senin cevabın” ve “beklenen” yan yana çıkar; ikisini de dinle."
     },
     "pass": { "levelDefault": true, "minCorrect": 10 },
     "drill": {

@@ -41,8 +41,8 @@
       "A0"
     ],
     "task": {
-      "en": "Hear the chord and choose: major, minor or dominant seventh. If your answer differs, “your answer” and “correct” appear side by side; listen to both.",
-      "tr": "Akoru dinle ve seç: majör mü, minör mü, dominant 7'li mi? Cevabın farklıysa ekranda “senin cevabın” ve “doğrusu” yan yana çıkar; ikisini de dinle."
+      "en": "Hear the chord and choose: major, minor or dominant seventh. If your answer differs, “your answer” and “expected” appear side by side; listen to both.",
+      "tr": "Akoru dinle ve seç: majör mü, minör mü, dominant 7'li mi? Cevabın farklıysa ekranda “senin cevabın” ve “beklenen” yan yana çıkar; ikisini de dinle."
     },
     "pass": {
       "levelDefault": false,

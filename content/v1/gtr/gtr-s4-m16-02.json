@@ -56,8 +56,8 @@
     {
       "error": { "en": "Different chord: string 1 not heard.", "tr": "Farklı akor: 1. tel duyulmadı." },
       "fix": {
-        "en": "The index finger lifts at its tip. Move it closer to the fret and let its edge, not the soft pad, hold string 1.",
-        "tr": "İşaret parmağının ucu kalkıyor. Parmağı perdeye yaklaştır; 1. teli yumuşak iç kısım değil kenar tutsun."
+        "en": "The index finger lifts near its base. Move it closer to the fret and let its edge, not the soft pad, hold string 1.",
+        "tr": "İşaret parmağı dibine yakın yerden kalkıyor. Parmağı perdeye yaklaştır; 1. teli yumuşak iç kısım değil kenar tutsun."
       }
     },
     {

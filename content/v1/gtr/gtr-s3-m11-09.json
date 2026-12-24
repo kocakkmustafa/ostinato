@@ -60,7 +60,7 @@
   "commonErrors": [
     {
       "error": { "en": "Different note, a semitone high.", "tr": "Farklı nota, yarım ses yüksek." },
-      "fix": { "en": "The shape landed one fret too high. Find the root's sounding note on string 6 first, then build the shape from it.", "tr": "Şekil bir perde yukarıya düştü. Önce 6. telde kökün duyulan notasını bul, sonra şekli ondan kur." }
+      "fix": { "en": "The shape landed one fret too high. Find the root on string 6 first, then build the shape from it.", "tr": "Şekil bir perde yukarı kaydı. Önce 6. telde kökü bul, sonra şekli ondan kur." }
     },
     {
       "error": { "en": "Correct note, but late.", "tr": "Doğru nota, ama geç." },

@@ -43,8 +43,8 @@
       "A0"
     ],
     "task": {
-      "en": "Hear each two-bar rhythm and write it with the note buttons, ties included. Six dictations. If your answer differs, “your answer” and “correct” appear side by side; listen to both.",
-      "tr": "Her iki ölçülük ritmi dinle ve bağlarıyla birlikte nota düğmeleriyle yaz. Altı dikte. Cevabın farklıysa ekranda “senin cevabın” ve “doğrusu” yan yana çıkar; ikisini de dinle."
+      "en": "Hear each two-bar rhythm and write it with the note buttons, ties included. Six dictations. If your answer differs, “your answer” and “expected” appear side by side; listen to both.",
+      "tr": "Her iki ölçülük ritmi dinle ve bağlarıyla birlikte nota düğmeleriyle yaz. Altı dikte. Cevabın farklıysa ekranda “senin cevabın” ve “beklenen” yan yana çıkar; ikisini de dinle."
     },
     "pass": {
       "levelDefault": false,

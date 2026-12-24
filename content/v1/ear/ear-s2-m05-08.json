@@ -37,8 +37,8 @@
       "A0"
     ],
     "task": {
-      "en": "Hear one note over the drone and choose its degree, 1 to 6. If your answer differs, “your answer” and “correct” appear side by side; listen to both.",
-      "tr": "Dronun üstünde bir nota dinle ve derecesini seç, 1'den 6'ya. Cevabın farklıysa ekranda “senin cevabın” ve “doğrusu” yan yana çıkar; ikisini de dinle."
+      "en": "Hear one note over the drone and choose its degree, 1 to 6. If your answer differs, “your answer” and “expected” appear side by side; listen to both.",
+      "tr": "Dronun üstünde bir nota dinle ve derecesini seç, 1'den 6'ya. Cevabın farklıysa ekranda “senin cevabın” ve “beklenen” yan yana çıkar; ikisini de dinle."
     },
     "pass": {
       "levelDefault": false,

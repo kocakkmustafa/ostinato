@@ -76,8 +76,8 @@
     {
       "error": { "en": "Correct note, but early.", "tr": "Doğru nota, ama erken." },
       "fix": {
-        "en": "In bars 1 and 3 the right hand starts with the bass. Count \"one\" with the bass and play the right hand on \"two\".",
-        "tr": "1. ve 3. ölçülerde sağ el basla birlikte başlıyor. Basla \"bir\" say ve sağ eli \"iki\"de çal."
+        "en": "In bars 1 and 3 your right hand came in with the bass, too early. Count \"one\" with the bass and play the right hand on \"two\".",
+        "tr": "1. ve 3. ölçülerde sağ elin basla birlikte, erken girdi. Basla \"bir\" say ve sağ eli \"iki\"de çal."
       }
     }
   ],

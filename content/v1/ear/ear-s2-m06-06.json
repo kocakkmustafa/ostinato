@@ -38,8 +38,8 @@
     "measurement": ["D", "M"],
     "engineSteps": ["A5"],
     "task": {
-      "en": "Part 1: hear a cadence and two notes, then name the interval between the two notes (6 questions). If your answer differs, “your answer” and “correct” appear side by side; listen to both. Part 2, your own check: choose a first note, then sing 6 of the intervals you named, both notes each. Sing in your own octave, or leave this part out if you'd rather not sing.",
-      "tr": "1. bölüm: bir kadans ve iki nota dinle, sonra iki nota arasındaki aralığı adlandır (6 soru). Cevabın farklıysa ekranda “senin cevabın” ve “doğrusu” yan yana çıkar; ikisini de dinle. 2. bölüm, kendi kontrolün: bir ilk nota seç, sonra adlandırdığın aralıklardan 6'sını iki notasıyla söyle. Kendi oktavında söyle; söylemek istemiyorsan bu bölümü atla."
+      "en": "Part 1: hear a cadence and two notes, then name the interval between the two notes (6 questions). If your answer differs, “your answer” and “expected” appear side by side; listen to both. Part 2, your own check: choose a first note, then sing 6 of the intervals you named, both notes each. Sing in your own octave, or leave this part out if you'd rather not sing.",
+      "tr": "1. bölüm: bir kadans ve iki nota dinle, sonra iki nota arasındaki aralığı adlandır (6 soru). Cevabın farklıysa ekranda “senin cevabın” ve “beklenen” yan yana çıkar; ikisini de dinle. 2. bölüm, kendi kontrolün: bir ilk nota seç, sonra adlandırdığın aralıklardan 6'sını iki notasıyla söyle. Kendi oktavında söyle; söylemek istemiyorsan bu bölümü atla."
     },
     "pass": { "levelDefault": true, "minCorrect": 5 },
     "drill": {

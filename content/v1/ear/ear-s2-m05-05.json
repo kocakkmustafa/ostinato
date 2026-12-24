@@ -26,8 +26,8 @@
   "referenceAudio": {
     "kinds": [],
     "brief": {
-      "en": "Each question plays a cadence, then a short original melody; the drill synthesizes both.",
-      "tr": "Her soruda bir kadans, ardından kısa özgün bir ezgi çalar; alıştırma ikisini de sentezler."
+      "en": "Each question plays a cadence, then one note; the drill synthesizes both.",
+      "tr": "Her soruda bir kadans, ardından tek bir nota çalar; alıştırma ikisini de sentezler."
     }
   },
   "practice": {

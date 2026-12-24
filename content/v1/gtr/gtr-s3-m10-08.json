@@ -2,8 +2,8 @@
   "id": "gtr-s3-m10-08",
   "title": { "en": "Power-chord riff I", "tr": "Power chord riff I" },
   "goal": {
-    "en": "Plays an original four-bar power-chord riff at ♩=90, muted eighths against open chords.",
-    "tr": "Özgün dört ölçülük power chord riff'ini ♩=90'da, kısık sekizlikleri açık akorlara karşı çalar."
+    "en": "Plays an original four-bar power-chord riff at ♩=90, muted eighths against unmuted chords.",
+    "tr": "Özgün dört ölçülük power chord riff'ini ♩=90'da, kısık sekizlikleri susturulmamış akorlara karşı çalar."
   },
   "explanation": [
     {
@@ -11,8 +11,8 @@
       "tr": "Riff, tekrar eden kısa bir figürdür. Bu riff özgündür ve bu modüldeki şekilleri kullanır."
     },
     {
-      "en": "Bars 1–3 start with four palm-muted E5 eighths on beats 1 and 2. Then lift the palm for the open chords.",
-      "tr": "1–3. ölçüler, 1. ve 2. vuruşta dört palm mute E5 sekizlikle başlar. Sonra açık akorlar için avucu kaldır."
+      "en": "Bars 1–3 start with four palm-muted E5 eighths on beats 1 and 2. Then lift the palm for the unmuted chords.",
+      "tr": "1–3. ölçüler, 1. ve 2. vuruşta dört palm mute E5 sekizlikle başlar. Sonra susturulmamış akorlar için avucu kaldır."
     },
     {
       "en": "Bars 1–2: A5 (x-0-2-x-x-x), then G5 (3-5-x-x-x-x), each held as a half note on beat 3.",
