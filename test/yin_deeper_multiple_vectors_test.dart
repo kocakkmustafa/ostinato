@@ -117,6 +117,31 @@ final Map<String, Json> _cases = {
     '$reader, noise alone': {...base, 'noise': 1.0, 'parts': <Object>[]},
     '$reader, silence': {...base, 'parts': <Object>[]},
   },
+  // Either side of the depth that is believed at once, and of the quarter.
+  for (final (name, gain, noise) in const [
+    ('a little deeper than the limit', .115, 0.0),
+    ('a little less deep than the limit', .12, 0.0),
+    ('multiple under a quarter', .25, .18),
+    ('multiple over a quarter', .25, .2),
+  ])
+    'voice, $name': {
+      ..._voice,
+      'noise': noise,
+      'parts': [
+        [67.0, 1.0],
+        [201.0, gain],
+      ],
+    },
+  // A clean high note whose dip lies between two samples.
+  for (final period in const [25.5, 27.5])
+    'voice, high note, $period samples': {
+      ..._voice,
+      'parts': [
+        [period, 1.0],
+        [period / 2, .6],
+        [period / 3, .4],
+      ],
+    },
   'judge, prior is the note': {
     ..._judge,
     'prior': 110.0,
@@ -138,6 +163,15 @@ final Map<String, Json> _cases = {
 void main() {
   if (writeVectors) {
     test('write', () {
+      // An off answer that is there already is kept: it is the old reader's.
+      final old = {
+        if (File(_file).existsSync())
+          for (final c
+              in ((jsonDecode(File(_file).readAsStringSync()) as Json)['cases']
+                      as List)
+                  .cast<Json>())
+            c['id']: c,
+      };
       writeVectorFile(
         _file,
         {
@@ -151,7 +185,9 @@ void main() {
             {
               'id': id,
               'input': input,
-              'off': _read(input, on: false),
+              'off': jsonEncode(old[id]?['input']) == jsonEncode(input)
+                  ? old[id]!['off']
+                  : _read(input, on: false),
               'on': _read(input, on: true),
             },
         ],
@@ -225,6 +261,8 @@ const _moves = {
   'judge, multiple is at the last lag',
   'judge, two notes',
   'judge, noise over a strong third',
+  'voice, a little less deep than the limit',
+  'voice, multiple under a quarter',
   'judge, prior is the note',
   'judge, prior is the third',
 };

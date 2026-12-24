@@ -39,6 +39,7 @@ pub struct YinConfig {
     /// Önselden bu kadar centten fazla uzak adaylar reddedilir.
     pub prior_tolerance_cents: f64,
     /// İlk çukur derin değilse 2 ve 3 katındaki çok daha derin çukur seçilir (O2-157).
+    /// Sayılar ilk ölçüldükleri kayıtlarda (vocadito 1.0) seçildi; o ölçüm onları kanıtlamaz.
     /// Varsayılan kapalı; Dart'ta yalnız şan çizgisi açar, burada açan yoktur.
     pub deeper_multiple: bool,
 }
@@ -207,11 +208,27 @@ fn absolute_threshold(
     None
 }
 
+/// `tau` çukurunun parabolün en alt noktasındaki derinliği (Dart `_depthBetweenLags`):
+/// tiz notada çukur iki örneğin arasına düşer ve örnekteki değer fazla sığ kalır.
+fn depth_between_lags(cmnd: &[f64], tau: usize) -> f64 {
+    let at = |t: usize| cmnd.get(t).copied().unwrap_or(f64::NAN);
+    if tau == 0 || tau + 1 >= cmnd.len() {
+        return at(tau);
+    }
+    let (s0, s1, s2) = (at(tau - 1), at(tau), at(tau + 1));
+    let bend = s0 - 2.0 * s1 + s2;
+    if bend > 0.0 {
+        (s1 - (s0 - s2) * (s0 - s2) / (8.0 * bend)).max(0.0)
+    } else {
+        s1
+    }
+}
+
 /// 2 ya da 3 kat gecikmedeki çok daha derin çukur; yoksa `first`
 /// (Dart `_atDeeperMultiple`).
 fn at_deeper_multiple(cmnd: &[f64], first: usize, tau_max: usize) -> usize {
     let at = |t: usize| cmnd.get(t).copied().unwrap_or(f64::NAN);
-    let depth = at(first);
+    let depth = depth_between_lags(cmnd, first);
     if depth <= SURE_DIP {
         return first;
     }

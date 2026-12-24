@@ -50,8 +50,11 @@ final class YinPitchSource implements PitchSource {
   /// deeper than [_sureDip], the dips near 2 and 3 times its lag are looked at
   /// too, and the deepest one wins if it is under [_deeperShare] of the first.
   ///
-  /// The three numbers were chosen on the recordings they were first measured
-  /// with (vocadito 1.0, clean), so that measurement does not prove them.
+  /// The numbers were chosen on the recordings they were first measured with
+  /// (vocadito 1.0, clean), so that measurement does not prove them.
+  ///
+  /// For one voice alone: two notes sounding together can be read as a lower
+  /// one that nobody sings. A period longer than [minHz] allows is not found.
   final bool deeperMultiple;
 
   @override
@@ -160,10 +163,24 @@ final class YinPitchSource implements PitchSource {
   /// How far around the exact multiple its dip is looked for.
   static const double _multipleReach = 0.03;
 
+  /// The depth of the dip at [tau] where the parabola of
+  /// [_parabolicInterpolation] is lowest. A high note has few samples in a
+  /// period; when its dip lies between two of them, the value at either one is
+  /// too shallow and the note would be taken for its own octave below.
+  double _depthBetweenLags(List<double> cmnd, int tau) {
+    if (tau >= cmnd.length - 1) return cmnd[tau];
+    final s0 = cmnd[tau - 1];
+    final s1 = cmnd[tau];
+    final s2 = cmnd[tau + 1];
+    final bend = s0 - 2 * s1 + s2;
+    if (!(bend > 0)) return s1;
+    return math.max(0.0, s1 - (s0 - s2) * (s0 - s2) / (8 * bend));
+  }
+
   /// The lag of the dip near 2 or 3 times [first], if it is far deeper; else
   /// [first]. See [deeperMultiple].
   int _atDeeperMultiple(List<double> cmnd, int first, int tauMax) {
-    final depth = cmnd[first];
+    final depth = _depthBetweenLags(cmnd, first);
     if (depth <= _sureDip) return first;
     final lag = _parabolicInterpolation(cmnd, first);
     var pick = first;

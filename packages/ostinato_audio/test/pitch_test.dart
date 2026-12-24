@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:ostinato_audio/ostinato_audio.dart';
 import 'package:test/test.dart';
 
@@ -211,9 +213,16 @@ void main() {
     });
 
     test('changes nothing on an ordinary voice, high or low', () {
-      for (final hz in [82.4, 110.0, 220.0, 440.0, 880.0]) {
-        const partials = [1.0, 0.6, 0.4, 0.2];
-        expect(read(hz, partials, on: true), read(hz, partials, on: false));
+      // Every tenth of a semitone from E2 to about C6: in a high note the dip
+      // often lies between two samples.
+      for (var step = 0; step <= 440; step++) {
+        final hz = 82.4 * math.pow(2, step / 120);
+        for (final partials in const [
+          [1.0, 0.6, 0.4, 0.2],
+          [1.0, 1.0, 0.5, 0.3],
+        ]) {
+          expect(read(hz, partials, on: true), read(hz, partials, on: false), reason: '$hz');
+        }
       }
     });
   });
