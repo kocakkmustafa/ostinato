@@ -8,7 +8,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
-import 'package:flutter/semantics.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ostinato/app/account_connection.dart';
 import 'package:ostinato/app/app_locale.dart';
@@ -273,6 +273,29 @@ void _expectPlayAndSafety(WidgetTester t, String why) {
   expect(play.bottom, lessThanOrEqualTo(640), reason: '$why: Cal ekran icinde');
   expect(play.top, greaterThanOrEqualTo(0), reason: why);
   _expectSafetyVisible(t, why, const Size(360, 640));
+}
+
+/// No word of the three buttons under the lesson goes on in a second line.
+void _expectWholeWords(WidgetTester t, String why) {
+  final texts = t.renderObjectList<RenderParagraph>(
+    find.descendant(
+      of: find.byKey(const Key('stage-handles')),
+      matching: find.byType(RichText),
+    ),
+  );
+  expect(texts, hasLength(3), reason: why);
+  for (final text in texts) {
+    final label = text.text.toPlainText();
+    for (final word in RegExp(r'\S+').allMatches(label)) {
+      final lines = text
+          .getBoxesForSelection(
+            TextSelection(baseOffset: word.start, extentOffset: word.end),
+          )
+          .map((box) => box.top.round())
+          .toSet();
+      expect(lines, hasLength(1), reason: '$why: "${word[0]}" is broken');
+    }
+  }
 }
 
 void main() {
@@ -699,8 +722,9 @@ void main() {
 
   group('F) hata iletisi gövde kaydırılmışken de görünür ve okunur', () {
     // O2-116: with the shipped fonts, as on a phone. In the square test font the
-    // word "Kurulum" breaks the button row, which no phone does. Last group: the
-    // fonts stay loaded for the rest of the file.
+    // word "Kurulum" breaks the button row, which no phone does. A row that is
+    // really too narrow is found by _expectWholeWords. Last group: the fonts
+    // stay loaded for the rest of the file.
     setUpAll(loadRealFonts);
     for (final (name, size) in const <(String, Size)>[
       ('360x640', Size(360, 640)),
@@ -737,6 +761,7 @@ void main() {
                   .descendant(of: body, matching: find.byType(Scrollable))
                   .first,
             );
+            _expectWholeWords(t, name);
             // kardes: govde kaydirilabilir, asagi kaydir
             expect(scrollable.position.maxScrollExtent, greaterThan(0));
             scrollable.position.jumpTo(scrollable.position.maxScrollExtent);
