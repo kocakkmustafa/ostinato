@@ -138,6 +138,11 @@ void main() {
         HeardCause.tooFew,
         reason: 'five notes were not heard, one was missing',
       );
+      expect(
+        HeardCause.of(_run(notJudged: 2)),
+        HeardCause.noNote,
+        reason: 'six of eight simply had no note',
+      );
     });
 
     test('"no note" only when no note was heard and none began', () {

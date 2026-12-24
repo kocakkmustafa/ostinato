@@ -544,8 +544,8 @@ class _TestFlowScreenState extends State<TestFlowScreen> {
 }
 
 /// Records nothing durable: the practice loop's run result for one part. A run
-/// that was hardly heard (O2-070) or cannot count (stopped early, a loop) is no
-/// result: the part stays as it was.
+/// that was hardly heard (O2-070), cannot count (stopped early, a loop) or only
+/// was slower than the part asks for is no result: the part stays as it was.
 final class _CapturedRun implements V1PracticeProgress {
   bool ran = false;
   bool passed = false;
@@ -562,7 +562,11 @@ final class _CapturedRun implements V1PracticeProgress {
     final record = V1PracticeRecord(
       lessonId: id,
     ).withRun(s, at ?? DateTime.now());
-    ran = ran || !s.verdictWithheld && s.gate.eligible;
+    final missed = s.gate.checks.any((c) => c.judgesPlaying && !c.ok);
+    ran =
+        ran ||
+        record.passed ||
+        !s.verdictWithheld && s.gate.eligible && missed;
     passed = passed || record.passed;
     return record;
   }

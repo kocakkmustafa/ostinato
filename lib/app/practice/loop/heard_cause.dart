@@ -35,10 +35,7 @@ enum HeardCause {
     if (!s.verdictWithheld) return null;
     final loudest = s.loudestDb;
     if (loudest != null && loudest < silenceDb) return silent;
-    if (s.gate.ineligible.contains(GateIneligible.notMeasured) ||
-        s.notJudged > 0 && s.notJudged >= s.unheard) {
-      return cut;
-    }
+    if (s.notJudged > 0 && s.notJudged >= s.unheard) return cut;
     final reasons = {
       for (final o in s.outcomes)
         if (o.mark == PracticeMark.couldNotHear) o.reason,

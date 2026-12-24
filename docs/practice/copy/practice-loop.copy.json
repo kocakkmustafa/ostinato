@@ -178,8 +178,8 @@
    "tr": "Mikrofondan uygulamaya hiç ses gelmedi, bu yüzden hiçbir şey değerlendirilmedi. Kurulumu kontrol et."
   },
   {
-   "en": "Part of the sound was missing, so this run was not judged. Try again.",
-   "tr": "Sesin bir bölümü eksikti, bu yüzden bu tur değerlendirilmedi. Tekrar dene."
+   "en": "Part of the sound may have been missing, so this run was not judged. Try again.",
+   "tr": "Sesin bir bölümü eksik kalmış olabilir, bu yüzden bu tur değerlendirilmedi. Tekrar dene."
   },
   {
    "en": "Sound reached the microphone, but I heard no note or beat where one was due, so nothing was judged. Try again; if you did play, move closer to the phone.",

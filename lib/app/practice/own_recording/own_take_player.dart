@@ -11,6 +11,7 @@ import '../../design/ostinato_theme.dart';
 import '../../design/ostinato_tokens.dart';
 import '../../ui_copy.dart';
 import '../loop/reference_listen.dart';
+import '../loop/reference_passage.dart';
 import 'own_recording.dart';
 import 'own_recording_copy.dart';
 import 'own_take_part.dart';
@@ -65,6 +66,10 @@ class _OwnTakePlayerState extends State<_OwnTakePlayer> {
   bool _wanted = false, _failed = false, _inParts = false;
   int _turn = 0;
 
+  /// The clip call before: one that was paused while it opened still gives the
+  /// output back.
+  Future<void> _last = Future<void>.value();
+
   @override
   void initState() {
     super.initState();
@@ -93,13 +98,17 @@ class _OwnTakePlayerState extends State<_OwnTakePlayer> {
     _part = null;
     _sounding.reset();
     // The clip before must be gone, or the output refuses the new one.
+    await _last;
     await _port?.released;
     if (!mounted || turn != _turn) return;
-    await _out.playClip(_port, () async {
+    final clip = _last = _out.playClip(_port, () async {
       final part = await _read(path, from);
       if (turn == _turn) _part = part;
       return (samples: part.samples, sampleRate: part.sampleRate);
     });
+    await clip;
+    // Paused or left while it was being prepared: nothing of it stays behind.
+    if (!mounted || !_wanted) await _port?.wipe();
     // Asked here and not in [_changed]: a second refusal in a row changes no
     // state and tells nobody.
     if (!mounted || turn != _turn) return;
@@ -136,7 +145,8 @@ class _OwnTakePlayerState extends State<_OwnTakePlayer> {
         break;
       case ReferenceListenState.playing:
         _sounding.start();
-        if (part != null && part.end - part.start < part.total) {
+        if (part != null &&
+            part.total > const Duration(seconds: kMaxReferenceSeconds)) {
           setState(() => _inParts = true);
         }
       case ReferenceListenState.idle:
@@ -195,14 +205,20 @@ class _OwnTakePlayerState extends State<_OwnTakePlayer> {
             ),
           ),
           const SizedBox(height: OstinatoSpace.sm),
-          Text(
-            uiText(
-              context,
-              _failed ? OwnRecordingCopy.playFailed : OwnRecordingCopy.takeNote,
-            ),
-            style: hankenText(
-              size: OstinatoType.caption,
-              color: _failed ? palette.warnInk : palette.textMuted,
+          Semantics(
+            liveRegion: _failed,
+            container: true,
+            child: Text(
+              uiText(
+                context,
+                _failed
+                    ? OwnRecordingCopy.playFailed
+                    : OwnRecordingCopy.takeNote,
+              ),
+              style: hankenText(
+                size: OstinatoType.caption,
+                color: _failed ? palette.warnInk : palette.textMuted,
+              ),
             ),
           ),
           if (_inParts)

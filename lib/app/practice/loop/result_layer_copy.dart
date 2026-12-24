@@ -39,8 +39,8 @@ abstract final class ResultLayerCopy {
     'Mikrofondan uygulamaya hiç ses gelmedi, bu yüzden hiçbir şey değerlendirilmedi. Kurulumu kontrol et.',
   );
   static const UiCopy runCut = (
-    'Part of the sound was missing, so this run was not judged. Try again.',
-    'Sesin bir bölümü eksikti, bu yüzden bu tur değerlendirilmedi. Tekrar dene.',
+    'Part of the sound may have been missing, so this run was not judged. Try again.',
+    'Sesin bir bölümü eksik kalmış olabilir, bu yüzden bu tur değerlendirilmedi. Tekrar dene.',
   );
   static const UiCopy runNoNote = (
     'Sound reached the microphone, but I heard no note or beat where one was due, so nothing was judged. Try again; if you did play, move closer to the phone.',

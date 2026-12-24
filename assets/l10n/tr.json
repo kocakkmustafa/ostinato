@@ -1490,7 +1490,7 @@
 "3caf2aa9ac6ebeac":"Duyulamadı",
 "08e525ea97429c36":"En az {v0} doğru",
 "72be255c8b3496a9":"Mikrofondan uygulamaya hiç ses gelmedi, bu yüzden hiçbir şey değerlendirilmedi. Kurulumu kontrol et.",
-"de33e43fc908c9b6":"Sesin bir bölümü eksikti, bu yüzden bu tur değerlendirilmedi. Tekrar dene.",
+"0193a913b7182a2f":"Sesin bir bölümü eksik kalmış olabilir, bu yüzden bu tur değerlendirilmedi. Tekrar dene.",
 "3776c88854ba968b":"Mikrofona ses geldi ama beklenen yerlerde nota ya da vuruş duymadım, bu yüzden hiçbir şey değerlendirilmedi. Tekrar dene; çaldıysan telefona yaklaş.",
 "34ed021e7e8118db":"Bu turu değerlendirecek kadar duymadım. Kurulumu kontrol et, sonra tekrar dene.",
 "cc0a6751e8c2b1f6":"Uzun kayıt parça parça çalar; aralarda kısa bir boşluk olur.",

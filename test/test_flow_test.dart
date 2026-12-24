@@ -139,9 +139,15 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    final score = V1PracticeCatalog.scoreOf(lesson.forSection(parts[clap]))!;
+    final section = lesson.forSection(parts[clap]);
+    final score = V1PracticeCatalog.scoreOf(section)!;
 
-    Future<void> run(PracticeMark mark) async {
+    Future<void> run(
+      PracticeMark mark, {
+      int targetBpm = 60,
+      bool completed = true,
+      bool loopUsed = false,
+    }) async {
       await tester.tap(find.byKey(Key('test-flow-part-$clap')));
       await tester.pumpAndSettle();
       final screen = tester.widget<PracticeLoopScreen>(
@@ -157,10 +163,11 @@ void main() {
           ],
           bpm: 60,
           openBpm: 60,
-          targetBpm: 60,
-          completed: true,
-          loopUsed: false,
+          targetBpm: targetBpm,
+          completed: completed,
+          loopUsed: loopUsed,
           waitUsed: false,
+          criteria: PassCriteria.forLesson(section, score: score),
         ),
       );
       Navigator.of(tester.element(find.byType(PracticeLoopScreen))).pop();
@@ -169,8 +176,16 @@ void main() {
 
     await run(PracticeMark.couldNotHear);
     expect(flow.data[lesson.id]?[clap], isNull);
+    // Nor is a run that cannot count, or one that was right but slower than
+    // the part asks for: nobody is sent back for it (O2-096).
+    await run(PracticeMark.differentNote, completed: false);
+    await run(PracticeMark.differentNote, loopUsed: true);
+    await run(PracticeMark.correct, targetBpm: 100);
+    expect(flow.data[lesson.id]?[clap], isNull);
     await run(PracticeMark.differentNote);
     expect(flow.data[lesson.id]![clap]!.passed, isFalse);
+    await run(PracticeMark.correct);
+    expect(flow.data[lesson.id]![clap]!.passed, isTrue);
   });
 
   testWidgets('flow: continue, repeat only the failed part, pass, resume', (

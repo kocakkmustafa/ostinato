@@ -1490,7 +1490,7 @@
 "3caf2aa9ac6ebeac":"Couldn't hear",
 "08e525ea97429c36":"At least {v0} correct",
 "72be255c8b3496a9":"No sound at all reached the app from the microphone, so nothing was judged. Check the setup.",
-"de33e43fc908c9b6":"Part of the sound was missing, so this run was not judged. Try again.",
+"0193a913b7182a2f":"Part of the sound may have been missing, so this run was not judged. Try again.",
 "3776c88854ba968b":"Sound reached the microphone, but I heard no note or beat where one was due, so nothing was judged. Try again; if you did play, move closer to the phone.",
 "34ed021e7e8118db":"I did not hear enough of this run to judge it. Check the setup, then try again.",
 "cc0a6751e8c2b1f6":"A long recording plays in parts, with a short break between them.",

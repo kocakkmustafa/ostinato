@@ -1,5 +1,6 @@
 // O2-096: "Listen to my own recording" plays the file the recorder wrote,
 // through the one output the audio root permits, and leaves no copy behind.
+import 'dart:async';
 import 'dart:io';
 import 'dart:math' as math;
 import 'dart:typed_data';
@@ -22,7 +23,10 @@ import 'support/practice_host.dart';
 final class _Output implements ReferencePlaybackPort {
   final lease = PracticeAudioLease(port: FakePracticeAudioPort());
   final clips = <(Float32List, int)>[];
-  int opened = 0, released = 0;
+  int asked = 0, opened = 0, released = 0;
+
+  /// Set: opening waits for it.
+  Completer<void>? opening;
   bool refuse = false;
 
   List<(Float32List, int)> get heard => [
@@ -47,13 +51,16 @@ final class _Output implements ReferencePlaybackPort {
 
   @override
   Future<PracticeAudioTicket?> open(String assetId) async {
+    asked++;
     if (refuse || assetId != 'clip-${clips.length}') return null;
+    final wait = opening?.future;
     final r = await lease.acquire(
       PracticeAudioSide.output,
       context: lease.captureContext(),
       assetId: assetId,
     );
     if (r.ticket != null) opened++;
+    if (wait != null) await wait;
     return r.ticket;
   }
 
@@ -206,8 +213,48 @@ void main() {
     final rest = out.heard.last.$1.length;
     expect(rest, lessThanOrEqualTo(144000 - 14000), reason: 'goes on');
     expect(rest, greaterThan(0));
+    await t.pump();
+    expect(
+      find.byKey(const Key('own-take-parts')),
+      findsNothing,
+      reason: 'the rest of a short take is no part of a long one',
+    );
     await t.tap(_button);
     await _until(t, () => out.released == 2);
+  });
+
+  testWidgets('paused before it sounds: nothing stays, and it plays again', (
+    t,
+  ) async {
+    final take = await _record(t, seconds: 2);
+    final out = _Output()..opening = Completer<void>();
+    await _open(t, take.recorder, out);
+    await t.tap(_button);
+    await _until(t, () => out.asked == 1);
+    await t.tap(_button);
+    await t.pump();
+    await t.tap(_button);
+    await t.pump();
+    // The second tap waits until the first clip has given the output back.
+    expect(out.heard, hasLength(1));
+    out.opening!.complete();
+    out.opening = null;
+    await _until(t, () => out.opened == 2);
+    expect(out.released, 1);
+    expect(find.text(OwnRecordingCopy.playFailed.$1), findsNothing);
+    expect(find.text(OwnRecordingCopy.pause.$1), findsOneWidget);
+    await t.tap(_button);
+    await _until(t, () => out.released == 2);
+
+    // Paused for good while it opens.
+    out.opening = Completer<void>();
+    await t.tap(_button);
+    await _until(t, () => out.asked == 3);
+    await t.tap(_button);
+    out.opening!.complete();
+    out.opening = null;
+    await _until(t, () => out.released == 3 && out.clips.last.$1.length == 1);
+    expect(out.lease.phase, PracticeAudioLeasePhase.idle);
   });
 
   testWidgets('leaving the result while it plays stops and clears it', (
@@ -233,6 +280,14 @@ void main() {
     final failed = find.text(OwnRecordingCopy.playFailed.$1);
     await _until(t, () => failed.evaluate().isNotEmpty);
     expect(out.clips.last.$1, [0], reason: 'nothing stays behind either');
+    expect(
+      t.getSemantics(failed),
+      matchesSemantics(
+        label: OwnRecordingCopy.playFailed.$1,
+        isLiveRegion: true,
+      ),
+      reason: 'a screen reader says it by itself',
+    );
     out.refuse = false;
     await t.tap(_button);
     await _until(t, () => out.opened == 1);
