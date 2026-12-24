@@ -45,7 +45,7 @@
   "safety": ["Ç", "G1"],
   "prerequisites": [],
   "selfCheck": [
-    { "en": "I did not speed up or slow down.", "tr": "Hızlanmadım ya da yavaşlamadım." },
+    { "en": "I did not speed up or slow down.", "tr": "Ne hızlandım ne de yavaşladım." },
     { "en": "Each note rang without buzzing.", "tr": "Her nota vızıltısız çaldı." },
     { "en": "My line matched the reference at the slow tempo.", "tr": "Dizim yavaş tempoda referansla aynıydı." }
   ],
@@ -58,7 +58,7 @@
       }
     },
     {
-      "error": { "en": "Different note, a semitone high.", "tr": "Farklı nota, yarım ses yüksek." },
+      "error": { "en": "Different note, a semitone low.", "tr": "Farklı nota, yarım ses alçak." },
       "fix": {
         "en": "A fretting finger is touching string 5. Lift the fretting hand away; this lesson uses the open string.",
         "tr": "Sol eldeki bir parmak 5. tele değiyor. Sol eli telden uzaklaştır; bu ders açık teli kullanır."

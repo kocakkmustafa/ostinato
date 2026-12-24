@@ -16,11 +16,11 @@
     },
     {
       "en": "Before you play, scan the line: the time signature, the first note, the long notes and the rests. Then clap the rhythm once.",
-      "tr": "Çalmadan önce diziye göz at: ölçü sayısını, ilk notayı, uzun notaları ve susları bul. Sonra ritmi bir kez alkışla."
+      "tr": "Çalmadan önce diziye göz at: ölçü işaretini, ilk notayı, uzun notaları ve susları bul. Sonra ritmi bir kez alkışla."
     },
     {
       "en": "Keep going after a slip. Look one bar ahead, not at your hand.",
-      "tr": "Bir kaçıştan sonra devam et. Eline değil, bir ölçü ileriye bak."
+      "tr": "Bir hatadan sonra devam et. Eline değil, bir ölçü ileriye bak."
     },
     {
       "en": "Each line is new and is not played to you before you try it.",
@@ -50,7 +50,7 @@
   "selfCheck": [
     { "en": "I counted three beats in every bar.", "tr": "Her ölçüde üç vuruş saydım." },
     { "en": "Dotted halves lasted the whole bar.", "tr": "Noktalı ikilikler bütün ölçü boyunca sürdü." },
-    { "en": "I kept going after a slip.", "tr": "Bir kaçıştan sonra devam ettim." },
+    { "en": "I kept going after a slip.", "tr": "Bir hatadan sonra devam ettim." },
     { "en": "I looked at the music, not at my hands.", "tr": "Ellerime değil, notaya baktım." }
   ],
   "commonErrors": [

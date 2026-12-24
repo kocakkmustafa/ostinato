@@ -50,7 +50,7 @@
   "selfCheck": [
     { "en": "I scanned each line before I played it.", "tr": "Her diziyi çalmadan önce taradım." },
     { "en": "I counted one bar in aloud.", "tr": "Bir ölçüyü sesli sayarak girdim." },
-    { "en": "I kept going after a slip instead of restarting.", "tr": "Bir kaçıştan sonra baştan başlamak yerine devam ettim." }
+    { "en": "I kept going after a slip instead of restarting.", "tr": "Bir hatadan sonra baştan başlamak yerine devam ettim." }
   ],
   "commonErrors": [
     {
@@ -61,7 +61,7 @@
       }
     },
     {
-      "error": { "en": "Different note, a semitone low.", "tr": "Farklı nota, yarım ses alçak." },
+      "error": { "en": "Different note, a semitone high.", "tr": "Farklı nota, yarım ses yüksek." },
       "fix": {
         "en": "A sharp from the key signature was missed. Name every sharp aloud during the scan.",
         "tr": "Donanımdaki bir diyez gözden kaçtı. Tarama sırasında her diyezi sesli söyle."

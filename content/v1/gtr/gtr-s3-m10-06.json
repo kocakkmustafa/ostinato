@@ -57,7 +57,7 @@
   "selfCheck": [
     { "en": "Beat 4 clearly stood out from the muted beats.", "tr": "4. vuruş kısık vuruşlardan belirgin biçimde ayrıldı." },
     { "en": "The palm landed in the same place on every beat 1.", "tr": "Avuç her 1. vuruşta aynı yere indi." },
-    { "en": "I did not speed up or slow down.", "tr": "Hızlanmadım ya da yavaşlamadım." },
+    { "en": "I did not speed up or slow down.", "tr": "Ne hızlandım ne de yavaşladım." },
     { "en": "My strumming matched the reference at the slow tempo.", "tr": "Vuruşum yavaş tempoda referansla aynıydı." }
   ],
   "commonErrors": [

@@ -64,7 +64,7 @@
   ],
   "commonErrors": [
     {
-      "error": { "en": "Different note, a semitone high.", "tr": "Farklı nota, yarım ses yüksek." },
+      "error": { "en": "Different note, a semitone low.", "tr": "Farklı nota, yarım ses alçak." },
       "fix": { "en": "Check B–C and E–F: they sit on neighbouring frets.", "tr": "Si–Do ve Mi–Fa'yı kontrol et: komşu perdelerdedir." }
     },
     {

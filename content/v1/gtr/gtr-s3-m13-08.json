@@ -56,7 +56,7 @@
   "selfCheck": [
     { "en": "I landed on D in bar 5 and on E in bar 9.", "tr": "5. ölçüde Re'ye, 9. ölçüde Mi'ye indim." },
     { "en": "I left rests between my phrases.", "tr": "Cümlelerimin arasında sus bıraktım." },
-    { "en": "I did not speed up or slow down.", "tr": "Hızlanmadım ya da yavaşlamadım." }
+    { "en": "I did not speed up or slow down.", "tr": "Ne hızlandım ne de yavaşladım." }
   ],
   "commonErrors": [
     {

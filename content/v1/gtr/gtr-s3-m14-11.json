@@ -51,7 +51,7 @@
   "selfCheck": [
     { "en": "The intro sounded different from the loop.", "tr": "Giriş döngüden farklı duyuldu." },
     { "en": "I stopped the strings exactly on beat 2 of the last bar.", "tr": "Son ölçünün 2. vuruşunda telleri tam zamanında durdurdum." },
-    { "en": "I did not speed up or slow down.", "tr": "Hızlanmadım ya da yavaşlamadım." },
+    { "en": "I did not speed up or slow down.", "tr": "Ne hızlandım ne de yavaşladım." },
     { "en": "My strumming stayed even at the tempo I played.", "tr": "Vuruşum çaldığım tempoda eşit kaldı." }
   ],
   "commonErrors": [

@@ -63,7 +63,7 @@
       }
     },
     {
-      "error": { "en": "Different note, a semitone high.", "tr": "Farklı nota, yarım ses yüksek." },
+      "error": { "en": "Different note, a semitone low.", "tr": "Farklı nota, yarım ses alçak." },
       "fix": {
         "en": "A fretting finger is resting on a string. Take the fretting hand off the neck for this test.",
         "tr": "Sol eldeki bir parmak tele değiyor. Bu test için sol elini saptan çek."
@@ -72,8 +72,8 @@
     {
       "error": { "en": "Couldn't hear: only on strings 5 and 6.", "tr": "Duyamadım: yalnız 5. ve 6. tellerde." },
       "fix": {
-        "en": "Low strings fade fast on a solid body. Move the phone a little toward the neck pickup and pick those strings closer to the neck.",
-        "tr": "Gövdesi dolu gitarda pes teller çabuk söner. Telefonu biraz sap manyetiğine doğru kaydır ve bu telleri sapa yakın çek."
+        "en": "On a solid body, low strings are harder for the phone to hear. Move the phone a little toward the neck pickup and pick those strings closer to the neck.",
+        "tr": "Gövdesi dolu gitarda telefon pes telleri daha zor duyar. Telefonu biraz sap manyetiğine doğru kaydır ve bu telleri sapa yakın çek."
       }
     }
   ],

@@ -59,7 +59,7 @@
       "fix": { "en": "The triplets are rushing. Lean on the first note of each group and let it fall exactly on the click.", "tr": "Trioleler acele ediyor. Her grubun ilk notasına yüklen ve tam klike düşmesine izin ver." }
     },
     {
-      "error": { "en": "Different note, a semitone low.", "tr": "Farklı nota, yarım ses alçak." },
+      "error": { "en": "Different note, a semitone high.", "tr": "Farklı nota, yarım ses yüksek." },
       "fix": { "en": "On string 2, G4 is at fret 8. Fret 7 gives F♯4. Use finger 4 there.", "tr": "2. telde Sol4 8. perdededir. 7. perde Fa♯4 verir. Orada 4. parmağı kullan." }
     }
   ],

@@ -50,7 +50,7 @@
   "prerequisites": [],
   "selfCheck": [
     { "en": "Each note rang without buzzing.", "tr": "Her nota vızıltısız çaldı." },
-    { "en": "I did not speed up or slow down.", "tr": "Hızlanmadım ya da yavaşlamadım." },
+    { "en": "I did not speed up or slow down.", "tr": "Ne hızlandım ne de yavaşladım." },
     { "en": "My shoulders and fretting hand stayed loose.", "tr": "Omuzlarım ve sol elim gevşek kaldı." }
   ],
   "commonErrors": [
@@ -62,7 +62,7 @@
       }
     },
     {
-      "error": { "en": "Different note, a semitone low.", "tr": "Farklı nota, yarım ses alçak." },
+      "error": { "en": "Different note, a semitone high.", "tr": "Farklı nota, yarım ses yüksek." },
       "fix": {
         "en": "Finger 4 dropped back to fret 3. Keep the hand open so each finger stays on its fret.",
         "tr": "4. parmak 3. perdeye geri düştü. Her parmak kendi perdesinde kalsın diye eli açık tut."

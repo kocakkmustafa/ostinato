@@ -88,8 +88,8 @@
   "commonErrors": [
     {
       "error": {
-        "en": "Different note, a semitone high.",
-        "tr": "Farklı nota, yarım ses yüksek."
+        "en": "Different note, a semitone low.",
+        "tr": "Farklı nota, yarım ses alçak."
       },
       "fix": {
         "en": "You played the major third: E instead of E♭, B instead of B♭, or F♯ instead of F. Lower finger 3 by one key.",

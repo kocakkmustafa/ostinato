@@ -67,8 +67,8 @@
   "commonErrors": [
     {
       "error": {
-        "en": "Different note, a semitone low.",
-        "tr": "Farklı nota, yarım ses alçak."
+        "en": "Different note, a semitone high.",
+        "tr": "Farklı nota, yarım ses yüksek."
       },
       "fix": {
         "en": "On string 6, C3 is at fret 8, not fret 7. Reach it with finger 4.",

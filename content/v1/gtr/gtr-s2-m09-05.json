@@ -55,7 +55,7 @@
   ],
   "commonErrors": [
     {
-      "error": { "en": "Different note, a semitone low.", "tr": "Farklı nota, yarım ses alçak." },
+      "error": { "en": "Different note, a semitone high.", "tr": "Farklı nota, yarım ses yüksek." },
       "fix": { "en": "That is F instead of F♯. Use 4/4 and 1/2 for the two F♯ notes.", "tr": "Fa♯ yerine Fa çaldın. İki Fa♯ için 4/4 ve 1/2'yi kullan." }
     },
     {

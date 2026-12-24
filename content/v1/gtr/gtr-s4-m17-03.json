@@ -55,7 +55,7 @@
   ],
   "commonErrors": [
     {
-      "error": { "en": "Different note, a semitone high.", "tr": "Farklı nota, yarım ses yüksek." },
+      "error": { "en": "Different note, a semitone low.", "tr": "Farklı nota, yarım ses alçak." },
       "fix": { "en": "On string 4 you played F♯3 at fret 4. In C major, F3 is at fret 3 with finger 2.", "tr": "4. telde 4. perdede Fa♯3 çaldın. Do majörde Fa3, 3. perdede 2. parmakladır." }
     },
     {

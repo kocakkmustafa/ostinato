@@ -81,7 +81,7 @@
     },
     {
       "en": "I did not speed up or slow down.",
-      "tr": "Hızlanmadım ya da yavaşlamadım."
+      "tr": "Ne hızlandım ne de yavaşladım."
     }
   ],
   "commonErrors": [
@@ -97,8 +97,8 @@
     },
     {
       "error": {
-        "en": "Different note, a semitone low.",
-        "tr": "Farklı nota, yarım ses alçak."
+        "en": "Different note, a semitone high.",
+        "tr": "Farklı nota, yarım ses yüksek."
       },
       "fix": {
         "en": "The F♯ in the second section was played as F. Mark the sharps before you play.",

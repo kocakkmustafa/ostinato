@@ -83,8 +83,8 @@
   "commonErrors": [
     {
       "error": {
-        "en": "Different note, a semitone high.",
-        "tr": "Farklı nota, yarım ses yüksek."
+        "en": "Different note, a semitone low.",
+        "tr": "Farklı nota, yarım ses alçak."
       },
       "fix": {
         "en": "Check string 6 and string 1: fret 1 is F, not F sharp.",

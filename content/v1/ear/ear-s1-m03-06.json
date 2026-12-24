@@ -13,7 +13,7 @@
     },
     {
       "en": "Before the count-in, scan the line: find the time signature, the long notes and the rests.",
-      "tr": "Girişten önce satıra göz at: ölçü sayısını, uzun notaları ve susları bul."
+      "tr": "Girişten önce satıra göz at: ölçü işaretini, uzun notaları ve susları bul."
     },
     {
       "en": "Clap every line at ♩=70. The checkpoint is passed at this tempo.",
@@ -24,7 +24,7 @@
     "kinds": ["KL"],
     "brief": {
       "en": "Click at ♩=70 with a count-in that matches each line's time signature.",
-      "tr": "♩=70'te klik; giriş her satırın ölçü sayısına göre."
+      "tr": "♩=70'te klik; giriş her satırın ölçü işaretine göre."
     }
   },
   "practice": {

@@ -46,7 +46,7 @@
         "goBack": ["ear-s2-m05-03"],
         "title": {
           "en": "Scale and solfège: sing the scale and 6 degrees",
-          "tr": "Dizi ve solfej: diziyi ve 6 dereceyi söyle"
+          "tr": "Gam ve solfej: gamı ve 6 dereceyi söyle"
         },
         "kind": "selfCheck",
         "required": false,
@@ -66,7 +66,7 @@
         "goBack": ["ear-s2-m05-07"],
         "title": {
           "en": "Scale: where are the half steps? (on-screen version)",
-          "tr": "Dizi: yarım sesler nerede? (ekran sürümü)"
+          "tr": "Gam: yarım sesler nerede? (ekran sürümü)"
         },
         "kind": "drill",
         "drill": {
@@ -88,7 +88,7 @@
         "goBack": ["ear-s2-m05-08"],
         "title": {
           "en": "Degrees over the drone (on-screen version)",
-          "tr": "Drone üstünde dereceler (ekran sürümü)"
+          "tr": "Dronun üstünde dereceler (ekran sürümü)"
         },
         "kind": "drill",
         "drill": {
@@ -284,7 +284,7 @@
         "goBack": ["ear-s2-m08-05"],
         "title": {
           "en": "Sight-singing: one four-bar line",
-          "tr": "Deşifre şarkı: bir dört ölçülük satır"
+          "tr": "Deşifre: bir dört ölçülük satır"
         },
         "kind": "selfCheck",
         "required": false,
@@ -332,8 +332,8 @@
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "Each component passes on its own. 1: level 2 pitch and timing. 2: at least 10 of 12 named; singing at level 2 pitch. 3: dictation at least 80% of note values; clapping at level 2 timing. 4: at least 80% of the screen items; sight-singing at level 2 pitch and timing.",
-        "tr": "Her bileşen ayrı geçilir. 1: S2 perde ve zamanlama ölçütü. 2: 12 aralıktan en az 10'u doğru; söyleme S2 perde ölçütünde. 3: dikte, nota değerlerinin en az %80'i; alkış S2 zamanlama ölçütünde. 4: ekran maddelerinin en az %80'i; deşifre S2 perde ve zamanlama ölçütünde."
+        "en": "Each component passes on its own. 1: the two on-screen sets. 2: at least 10 of 12 named. 3: dictation at least 80% of note values; clapping at Level 2 timing. 4: at least 80% of the screen items. Singing is your own check.",
+        "tr": "Her bileşen ayrı geçilir. 1: ekrandaki iki set. 2: 12 aralıktan en az 10'u doğru. 3: dikte, nota değerlerinin en az %80'i; alkış Seviye 2 zamanlama ölçütünde. 4: ekran maddelerinin en az %80'i. Söylemeyi kendin kontrol edersin."
       }
     }
   },

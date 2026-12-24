@@ -51,11 +51,11 @@
   "selfCheck": [
     { "en": "My index finger stayed at fret 2 the whole time.", "tr": "İşaret parmağım baştan sona 2. perdede kaldı." },
     { "en": "I let the long notes ring their full length.", "tr": "Uzun notaları tam süreleri boyunca çınlattım." },
-    { "en": "I did not speed up or slow down.", "tr": "Hızlanmadım ya da yavaşlamadım." }
+    { "en": "I did not speed up or slow down.", "tr": "Ne hızlandım ne de yavaşladım." }
   ],
   "commonErrors": [
     {
-      "error": { "en": "Different note, a semitone low.", "tr": "Farklı nota, yarım ses alçak." },
+      "error": { "en": "Different note, a semitone high.", "tr": "Farklı nota, yarım ses yüksek." },
       "fix": { "en": "In bar 6, F♯4 is at 1/2 with finger 1. Do not drop to F4 at fret 1.", "tr": "6. ölçüde Fa♯4, 1/2'de 1. parmakladır. 1. perdedeki Fa4'e düşme." }
     },
     {

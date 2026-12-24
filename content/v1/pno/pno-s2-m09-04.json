@@ -20,7 +20,7 @@
     },
     {
       "en": "Keep going after a slip. Look one bar ahead, not at your hand.",
-      "tr": "Bir kaçıştan sonra devam et. Eline değil, bir ölçü ileriye bak."
+      "tr": "Bir hatadan sonra devam et. Eline değil, bir ölçü ileriye bak."
     },
     {
       "en": "Each line is new and is not played to you before you try it.",
@@ -50,7 +50,7 @@
   "selfCheck": [
     { "en": "I placed the hand in G position before I scanned.", "tr": "Göz atmadan önce eli Sol konumuna yerleştirdim." },
     { "en": "I scanned each line and clapped its rhythm before playing.", "tr": "Çalmadan önce her diziye göz attım ve ritmini alkışladım." },
-    { "en": "I kept going after a slip.", "tr": "Bir kaçıştan sonra devam ettim." },
+    { "en": "I kept going after a slip.", "tr": "Bir hatadan sonra devam ettim." },
     { "en": "I looked at the music, not at my hands.", "tr": "Ellerime değil, notaya baktım." }
   ],
   "commonErrors": [

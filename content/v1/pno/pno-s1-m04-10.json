@@ -11,8 +11,8 @@
       "tr": "Daniel Gottlob Türk (1750–1813), Halle'de çalışan Alman bir öğretmen ve orgcuydu. 1792'de yeni başlayanlar için kısa parçalardan oluşan Handstücke für angehende Klavierspieler'i yayımladı."
     },
     {
-      "en": "This lesson uses No. 1, 'Aller Anfang ist schwer' (Every beginning is hard), in C major, 8 bars. The right hand plays quarter and half notes from C5 to G5, thumb on C5. The left hand holds one long note under each bar.",
-      "tr": "Bu ders 1 numaralı 'Aller Anfang ist schwer' (Her başlangıç zordur) parçasını kullanır: Do majör, 8 ölçü. Sağ el, başparmak Do5'te, Do5 ile Sol5 arasında dörtlük ve ikilikler çalar. Sol el her ölçünün altında tek bir uzun nota tutar."
+      "en": "This lesson uses No. 1, 'Aller Anfang ist schwer' (Every beginning is hard), in C major, 8 bars. The right hand plays quarter and half notes from C5 to G5, thumb on C5. The left hand holds one long note in each of bars 1–6 and two in each of bars 7 and 8.",
+      "tr": "Bu ders 1 numaralı 'Aller Anfang ist schwer' (Her başlangıç zordur) parçasını kullanır: Do majör, 8 ölçü. Sağ el, başparmak Do5'te, Do5 ile Sol5 arasında dörtlük ve ikilikler çalar. Sol el 1–6. ölçülerin her birinde bir, 7. ve 8. ölçülerin her birinde iki uzun nota tutar."
     },
     {
       "en": "Each left-hand note starts together with a right-hand note. So the measured run is the right hand alone, exactly as the line on screen. Then add the left hand in a second run, which is not measured.",
@@ -48,8 +48,8 @@
   "safety": ["Ç", "P1"],
   "prerequisites": [],
   "selfCheck": [
-    { "en": "I kept going after a slip.", "tr": "Bir kaçıştan sonra devam ettim." },
-    { "en": "I did not speed up or slow down.", "tr": "Hızlanmadım ya da yavaşlamadım." },
+    { "en": "I kept going after a slip.", "tr": "Bir hatadan sonra devam ettim." },
+    { "en": "I did not speed up or slow down.", "tr": "Ne hızlandım ne de yavaşladım." },
     { "en": "My line matched the reference at the slow tempo.", "tr": "Dizim yavaş tempoda referansla aynıydı." }
   ],
   "commonErrors": [
@@ -57,7 +57,7 @@
       "error": { "en": "Correct note, but late.", "tr": "Doğru nota, ama geç." },
       "fix": {
         "en": "Late notes gather around the bar lines. Loop the two bars around the slip at ♩=50, then rejoin the piece.",
-        "tr": "Geç notalar ölçü çizgilerinin çevresinde toplanıyor. Kaçışın olduğu iki ölçüyü ♩=50'de döngüle, sonra parçaya dön."
+        "tr": "Geç notalar ölçü çizgilerinin çevresinde toplanıyor. Hatanın olduğu iki ölçüyü ♩=50'de döngüle, sonra parçaya dön."
       }
     },
     {

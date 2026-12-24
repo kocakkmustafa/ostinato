@@ -20,7 +20,7 @@
     },
     {
       "en": "Feel a slight pulse on the first note of each click. Do not push every note.",
-      "tr": "Her klikin ilk notasında hafif bir nabız hisset. Her notayı itme."
+      "tr": "Her kliğin ilk notasında hafif bir nabız hisset. Her notayı itme."
     },
     {
       "en": "Raise the tempo only when the slower one is easy. If the throat tightens or you get tired, end the lesson for today.",
@@ -39,7 +39,7 @@
     "engineSteps": ["A3", "A5"],
     "task": {
       "en": "After the count-in, sing 1-2-3-4-5-4-3-2 in eighth notes on 'ah', two notes per click, land on 1 for two clicks, then rest. Do it four times. Start at ♩=60 or slower and get faster only when that is easy, at most to ♩=80; a slower tempo passes too. Sing in your own octave.",
-      "tr": "Giriş sayımından sonra 1-2-3-4-5-4-3-2'yi 'a' ile sekizliklerle, her klike iki nota söyle; 1'e iki klik in, sonra dinlen. Bunu dört kez yap. ♩=60 ya da daha yavaş başla ve ancak kolaysa hızlan, en fazla ♩=80; daha yavaş tempo da geçer. Kendi oktavında söyle."
+      "tr": "Giriş sayımından sonra 1-2-3-4-5-4-3-2'yi 'a' ile sekizliklerle, her klike iki nota söyle; 1'e in ve iki klik tut, sonra dinlen. Bunu dört kez yap. ♩=60'ta ya da daha yavaş başla ve ancak kolaysa hızlan, en fazla ♩=80; daha yavaş tempo da geçer. Kendi oktavında söyle."
     },
     "sequence": "1:e 2:e 3:e 4:e 5:e 4:e 3:e 2:e | 1:h hr | ×4",
     "tempo": { "open": 60, "target": 80 },
@@ -68,7 +68,7 @@
       },
       "fix": {
         "en": "Feel the first note of each click land with the click. Go back to ♩=60 for a few rounds.",
-        "tr": "Her klikin ilk notasının klikle birlikte oturduğunu hisset. Birkaç tur ♩=60'a dön."
+        "tr": "Her kliğin ilk notasının klikle birlikte oturduğunu hisset. Birkaç tur ♩=60'a dön."
       }
     },
     {

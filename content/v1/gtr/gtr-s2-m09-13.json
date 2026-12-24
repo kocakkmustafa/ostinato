@@ -57,12 +57,12 @@
   "selfCheck": [],
   "commonErrors": [
     {
-      "error": { "en": "Different note, a semitone low.", "tr": "Farklı nota, yarım ses alçak." },
+      "error": { "en": "Different note, a semitone high.", "tr": "Farklı nota, yarım ses yüksek." },
       "fix": { "en": "In G major lines, every F is F♯. Mark the F♯ before you start.", "tr": "Sol majör dizilerde Fa, Fa♯ olur. Başlamadan önce Fa♯'yi işaretle." }
     },
     {
       "error": { "en": "Correct note, but late.", "tr": "Doğru nota, ama geç." },
-      "fix": { "en": "Keep going after a slip. Look one bar ahead, not at your hand.", "tr": "Bir kaçıştan sonra devam et. Eline değil, bir ölçü ileriye bak." }
+      "fix": { "en": "Keep going after a slip. Look one bar ahead, not at your hand.", "tr": "Bir hatadan sonra devam et. Eline değil, bir ölçü ileriye bak." }
     },
     {
       "error": { "en": "Couldn't hear.", "tr": "Duyamadım." },

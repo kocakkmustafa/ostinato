@@ -51,7 +51,7 @@
   ],
   "commonErrors": [
     {
-      "error": { "en": "Different note, a semitone high.", "tr": "Farklı nota, yarım ses yüksek." },
+      "error": { "en": "Different note, a semitone low.", "tr": "Farklı nota, yarım ses alçak." },
       "fix": { "en": "The finger slid one fret up; recheck fret 1 and fret 3.", "tr": "Parmak bir perde yukarı kaymış; 1. ve 3. perdeyi yeniden kontrol et." }
     },
     {

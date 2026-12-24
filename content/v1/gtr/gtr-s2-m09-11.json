@@ -55,7 +55,7 @@
   ],
   "commonErrors": [
     {
-      "error": { "en": "Different note, a semitone low.", "tr": "Farklı nota, yarım ses alçak." },
+      "error": { "en": "Different note, a semitone high.", "tr": "Farklı nota, yarım ses yüksek." },
       "fix": { "en": "Open string 2 (B3) slipped in. On string 2 use frets 1 and 3 only.", "tr": "Açık 2. tel (Si3) karıştı. 2. telde yalnız 1. ve 3. perdeyi kullan." }
     },
     {

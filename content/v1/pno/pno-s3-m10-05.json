@@ -93,8 +93,8 @@
   "commonErrors": [
     {
       "error": {
-        "en": "Different note, a semitone low.",
-        "tr": "Farklı nota, yarım ses alçak."
+        "en": "Different note, a semitone high.",
+        "tr": "Farklı nota, yarım ses yüksek."
       },
       "fix": {
         "en": "C♯ or F♯ became a white key. There are two sharps; look for both black keys before you start.",

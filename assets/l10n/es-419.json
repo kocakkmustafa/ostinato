@@ -1542,7 +1542,6 @@
 "6950749114fbd1d6":"Nota correcta, pero tarde.",
 "802b05f3f34f095c":"Otra nota, un semitono más grave.",
 "5ddb9438694c5760":"Púa alterna",
-"d8bb7bdb7f16f394":"No aceleré ni frené.",
 "bf38ec7b3f6fd3f1":"Este punto de control abre el siguiente módulo.",
 "88fff56ad566bb29":"Si una nota no suena, sigue contando y entra en el siguiente tiempo. No vuelvas al compás 1.",
 "5a58ecae637eb93a":"Para practicar un pasaje difícil, empieza en el compás 3 o en el compás 5 en lugar de siempre en el principio.",
@@ -1571,7 +1570,6 @@
 "99e5e1ed04e1122f":"Pregunta y respuesta",
 "fda1f3098b675659":"Deja un silencio al final de tu respuesta. Un silencio hace que la frase termine con claridad.",
 "735872ad40690d4e":"Otra nota: fuera del grupo.",
-"bea88b65375eebf1":"Sigue adelante después de un tropiezo. Mira un compás adelante, no tu mano.",
 "d0353d6ca2c30d2f":"Busca un lugar más tranquilo y mantén el teléfono a más o menos un brazo de distancia.",
 "10161f9a8b80dbae":"Prueba del Nivel 2",
 "dcd0ea41a6d6a576":"Busca un lugar más tranquilo, mantén el teléfono cerca y usa audífonos para el acompañamiento.",
@@ -1685,13 +1683,10 @@
 "6e93f9db3f4294d6":"Mi respuesta conservó algo de la llamada.",
 "254f90e4bd1e552e":"Terminé cada respuesta con un silencio antes de la siguiente llamada.",
 "550e597c1411b62a":"Punto de control pentatónico",
-"6c85ab16c292d3da":"Seguí adelante después de un tropiezo.",
 "610db78688b8d276":"Si te pierdes, sigue contando y vuelve a entrar en el compás 5 o en el compás 9.",
 "7432cbb03b83d0e8":"Las corcheas rectas dividen cada tiempo en dos mitades iguales: 1-y-2-y.",
 "17c46cdd0504b064":"La proporción de swing es cuánto del tiempo ocupa la primera corchea. Recto es 50%; la sensación de tresillo es de cerca del 67%. Apunta al 60–70%.",
 "22508f4241635c25":"Cada par sonó larga-corta, no parejo.",
-"8d752712c4967547":"Correcta, pero demasiado recta: proporción de swing por debajo del 60%.",
-"4dc3655b8e18cd0f":"Correcta, pero demasiado con puntillo: proporción de swing por encima del 70%.",
 "9028fbe920a00694":"Punto de control de armonía",
 "8ed9be10b3417e48":"Prueba del Nivel 3",
 "660be494755eef6b":"Mueve la fundamental y la forma",
@@ -2504,6 +2499,11 @@
 "a0aebcbbd56f1bef":"Toca los 12 compases con el acompañamiento: el patrón de boogie en A, D o E como indica el esquema, con el cambio rápido a D en el compás 2, en corcheas con swing. Empieza a ♩=70 y sube a ♩=80. Los audífonos ayudan a que el micrófono oiga solo tu guitarra.",
 "94000d2aa0512b0d":"Compartir cuatro eventos de uso con Yula Lab",
 "a1505e3dbf71f37e":"Desactivado por defecto. Si está activado, la app le avisa a Yula Lab que ocurrió una de cuatro cosas: terminaste tu primera lección, abriste la app el séptimo día después de ella, comenzó una suscripción que elegiste o “Restaurar compras” recuperó una membresía. Cada mensaje lleva el nombre del evento, el nombre y la versión de la app, iOS o Android, y un código aleatorio que se genera de nuevo cada vez que la app se inicia desde cero y nunca se guarda. No se envía ningún dato de cuenta, lección, resultado ni grabación. En este dispositivo, la app guarda el día de tu primera lección hasta que vuelvas a abrir la app ese séptimo día o después, y una nota para no contar otra vez una primera lección. Al desactivar esta opción se borran ambas cosas. Lo que no se pueda enviar en ese momento no se envía después. Esta elección es independiente de los informes de fallas.",
-"c99d0cec2939fd7f":"Solo para personas de 18 años o más que hayan iniciado sesión. Al cerrar sesión o cambiar de cuenta, se desactiva."
+"c99d0cec2939fd7f":"Solo para personas de 18 años o más que hayan iniciado sesión. Al cerrar sesión o cambiar de cuenta, se desactiva.",
+"f3cac5c67f9354c8":"No aceleré ni frené.",
+"021da05815b3bf16":"Sigue adelante después de un tropiezo. Mira un compás adelante, no tu mano.",
+"3847682b62720ed4":"Seguí adelante después de un tropiezo.",
+"1fe29deaba490ae5":"Correcta, pero demasiado recta: proporción de swing por debajo del 60%.",
+"5fd0ef577047ac55":"Correcta, pero demasiado con puntillo: proporción de swing por encima del 70%."
 }
 }

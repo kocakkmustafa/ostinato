@@ -1542,7 +1542,6 @@
 "6950749114fbd1d6":"Note juste, mais en retard.",
 "802b05f3f34f095c":"Autre note, un demi-ton plus bas.",
 "5ddb9438694c5760":"Coups alternés",
-"d8bb7bdb7f16f394":"Je n'ai ni accéléré ni ralenti.",
 "bf38ec7b3f6fd3f1":"Ce point de contrôle ouvre le module suivant.",
 "88fff56ad566bb29":"Si une note ne sonne pas, continue de compter et reviens sur le temps suivant. Ne retourne pas à la mesure 1.",
 "5a58ecae637eb93a":"Pour travailler un passage difficile, commence à la mesure 3 ou 5 au lieu de toujours commencer au début.",
@@ -1571,7 +1570,6 @@
 "99e5e1ed04e1122f":"Question et réponse",
 "fda1f3098b675659":"Laisse un silence à la fin de ta réponse. Un silence fait finir la phrase clairement.",
 "735872ad40690d4e":"Autre note : en dehors du groupe.",
-"bea88b65375eebf1":"Continue après un accroc. Regarde une mesure en avance, pas ta main.",
 "d0353d6ca2c30d2f":"Trouve un endroit plus calme et garde le téléphone à peu près à bout de bras.",
 "10161f9a8b80dbae":"Test du niveau 2",
 "dcd0ea41a6d6a576":"Trouve un endroit plus calme, garde le téléphone près de toi et utilise un casque pour l'accompagnement.",
@@ -1685,13 +1683,10 @@
 "6e93f9db3f4294d6":"Ma réponse a gardé un élément de l'appel.",
 "254f90e4bd1e552e":"J'ai terminé chaque réponse par un silence avant l'appel suivant.",
 "550e597c1411b62a":"Point de contrôle pentatonique",
-"6c85ab16c292d3da":"J'ai continué après un accroc.",
 "610db78688b8d276":"Si tu te perds, continue de compter et reviens à la mesure 5 ou à la mesure 9.",
 "7432cbb03b83d0e8":"Les croches droites coupent chaque temps en deux moitiés égales : 1-et-2-et.",
 "17c46cdd0504b064":"Le ratio de swing, c'est la part du temps que prend la première croche. Droit, c'est 50 % ; le feeling de triolet est d'environ 67 %. Vise 60–70 %.",
 "22508f4241635c25":"Chaque paire sonnait longue-courte, pas égale.",
-"8d752712c4967547":"Juste, mais trop droit : ratio de swing inférieur à 60 %.",
-"4dc3655b8e18cd0f":"Juste, mais trop pointé : ratio de swing supérieur à 70 %.",
 "9028fbe920a00694":"Point de contrôle de l'harmonie",
 "8ed9be10b3417e48":"Test du niveau 3",
 "660be494755eef6b":"Déplacer une fondamentale et une position",
@@ -2504,6 +2499,11 @@
 "a0aebcbbd56f1bef":"Joue les 12 mesures avec l'accompagnement : le motif boogie sur A, D ou E comme l'indique la grille, avec le changement rapide vers D à la mesure 2, en croches swinguées. Commence à ♩=70 et monte à ♩=80. Un casque aide le micro à n'entendre que ta guitare.",
 "94000d2aa0512b0d":"Partager quatre événements d’utilisation avec Yula Lab",
 "a1505e3dbf71f37e":"Désactivé par défaut. Lorsque c’est activé, l’app indique à Yula Lab qu’une de ces quatre choses s’est produite : tu as terminé ta première leçon, tu as ouvert l’app le septième jour après celle-ci, un abonnement que tu as choisi a commencé, ou « Restaurer les achats » a rétabli un abonnement. Chaque message contient le nom de l’événement, le nom et la version de l’app, iOS ou Android, et un code aléatoire, renouvelé à chaque démarrage de l’app et jamais enregistré. Aucune information de compte, aucune leçon, aucun résultat ni enregistrement n’est envoyé. Sur cet appareil, l’app garde le jour de ta première leçon jusqu’à ce que tu rouvres l’app ce septième jour ou plus tard, ainsi qu’une note pour ne pas compter une première leçon une nouvelle fois. Désactiver ce réglage efface les deux. Ce qui ne peut pas être envoyé à ce moment-là n’est pas envoyé plus tard. Ce choix est distinct des rapports de plantage.",
-"c99d0cec2939fd7f":"Réservé aux personnes connectées de 18 ans ou plus. La déconnexion ou le changement de compte désactive ce réglage."
+"c99d0cec2939fd7f":"Réservé aux personnes connectées de 18 ans ou plus. La déconnexion ou le changement de compte désactive ce réglage.",
+"f3cac5c67f9354c8":"Je n'ai ni accéléré ni ralenti.",
+"021da05815b3bf16":"Continue après un accroc. Regarde une mesure en avance, pas ta main.",
+"3847682b62720ed4":"J'ai continué après un accroc.",
+"1fe29deaba490ae5":"Juste, mais trop droit : ratio de swing inférieur à 60 %.",
+"5fd0ef577047ac55":"Juste, mais trop pointé : ratio de swing supérieur à 70 %."
 }
 }

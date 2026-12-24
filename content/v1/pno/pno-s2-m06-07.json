@@ -93,8 +93,8 @@
   "commonErrors": [
     {
       "error": {
-        "en": "Different note, a semitone low.",
-        "tr": "Farklı nota, yarım ses alçak."
+        "en": "Different note, a semitone high.",
+        "tr": "Farklı nota, yarım ses yüksek."
       },
       "fix": {
         "en": "In the harmonic form G♯ became G. The second pass of each hand raises G; find the black key first.",
@@ -103,8 +103,8 @@
     },
     {
       "error": {
-        "en": "Different note, a semitone high.",
-        "tr": "Farklı nota, yarım ses yüksek."
+        "en": "Different note, a semitone low.",
+        "tr": "Farklı nota, yarım ses alçak."
       },
       "fix": {
         "en": "In the natural form you played G♯. The first pass of each hand stays on white keys.",

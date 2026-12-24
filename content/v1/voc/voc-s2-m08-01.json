@@ -45,8 +45,8 @@
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "In the second round, the stressed word is at least 3 dB louder than the rest of the line. Loudness is compared within your own line only. The difference in loudness is only a hint and never fails the task.",
-        "tr": "İkinci turda vurgulu sözcük dizinin kalanından en az 3 dB daha gür. Gürlük yalnız kendi dizin içinde karşılaştırılır. Ses yüksekliği farkı yalnızca ipucudur ve görevi asla bozmaz."
+        "en": "In the second round, the stressed word stands out a little from the rest of the line. You judge this by ear; the app does not measure loudness.",
+        "tr": "İkinci turda vurgulu sözcük dizinin kalanından biraz öne çıkar. Buna kulağınla sen karar verirsin; uygulama gürlüğü ölçmez."
       }
     }
   },
@@ -67,8 +67,8 @@
   "commonErrors": [
     {
       "error": {
-        "en": "Correct, but the stressed word is less than 3 dB above the rest.",
-        "tr": "Doğru, ama vurgulu sözcük kalanından 3 dB'den az yüksek."
+        "en": "Correct, but the stressed word hardly stands out from the rest.",
+        "tr": "Doğru, ama vurgulu sözcük kalanından pek öne çıkmıyor."
       },
       "fix": {
         "en": "Keep the other words easy and a little lighter, and lean into “new” as if you mean it.",

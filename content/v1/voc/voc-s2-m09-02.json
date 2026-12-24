@@ -82,8 +82,8 @@
     }
   ],
   "adaptation": {
-    "en": "Replay each motif twice and hum it on 'mm' before you sing it.",
-    "tr": "Her motifi iki kez dinle ve söylemeden önce 'mm' ile mırıldan."
+    "en": "Replay each motif once and hum it on 'mm' before you sing it.",
+    "tr": "Her motifi bir kez yeniden dinle ve söylemeden önce 'mm' ile mırıldan."
   },
   "minutes": 8,
   "expertPending": true

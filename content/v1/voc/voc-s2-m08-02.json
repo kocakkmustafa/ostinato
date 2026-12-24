@@ -44,8 +44,8 @@
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "In at least 2 of the 3 pairs, f is at least 5 dB above p, and both hums stay within 40 cents of the same note. The difference in loudness is only a hint and never fails the task.",
-        "tr": "3 çiftin en az 2'sinde f, p'den en az 5 dB yüksek ve iki mırıldanma da aynı notaya 40 cent içinde kalır. Ses yüksekliği farkı yalnızca ipucudur ve görevi asla bozmaz."
+        "en": "In at least 2 of the 3 pairs, f is clearly louder than p, and both hums stay within 40 cents of the same note. You judge the loudness by ear; the app does not measure it.",
+        "tr": "3 çiftin en az 2'sinde f, p'den belirgin biçimde daha gürdür ve iki mırıldanma da aynı notaya 40 cent içinde kalır. Gürlüğe kulağınla sen karar verirsin; uygulama onu ölçmez."
       }
     }
   },
@@ -71,8 +71,8 @@
     },
     {
       "error": {
-        "en": "Correct, but p and f are less than 5 dB apart.",
-        "tr": "Doğru, ama p ile f arasındaki fark 5 dB'den az."
+        "en": "Correct, but p and f are almost equally loud.",
+        "tr": "Doğru, ama p ile f neredeyse aynı gürlükte."
       },
       "fix": {
         "en": "Make the soft hum softer rather than the strong one stronger.",

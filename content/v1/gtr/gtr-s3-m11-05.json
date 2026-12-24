@@ -59,7 +59,7 @@
       "fix": { "en": "The string change in the middle of a group is slow. Loop that one group until it is even.", "tr": "Grubun ortasındaki tel geçişi yavaş. O tek grubu eşit olana kadar döngüle." }
     },
     {
-      "error": { "en": "Different note, a semitone high.", "tr": "Farklı nota, yarım ses yüksek." },
+      "error": { "en": "Different note, a semitone low.", "tr": "Farklı nota, yarım ses alçak." },
       "fix": { "en": "On strings 5, 4 and 3, the second note is at fret 7. Finger 3 slipped to fret 8.", "tr": "5., 4. ve 3. telde ikinci nota 7. perdededir. 3. parmak 8. perdeye kaymış." }
     }
   ],

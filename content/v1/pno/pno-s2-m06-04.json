@@ -93,8 +93,8 @@
   "commonErrors": [
     {
       "error": {
-        "en": "Different note, a semitone low.",
-        "tr": "Farklı nota, yarım ses alçak."
+        "en": "Different note, a semitone high.",
+        "tr": "Farklı nota, yarım ses yüksek."
       },
       "fix": {
         "en": "You played F instead of F♯. Find the black key with your eyes before the scale reaches it.",

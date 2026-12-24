@@ -55,7 +55,7 @@
   ],
   "commonErrors": [
     {
-      "error": { "en": "Different note, a semitone low.", "tr": "Farklı nota, yarım ses alçak." },
+      "error": { "en": "Different note, a semitone high.", "tr": "Farklı nota, yarım ses yüksek." },
       "fix": { "en": "On the way down, C4 is 2/1, not open 2. Check the B–C step.", "tr": "İnerken Do4 2/1'dedir, açık 2. tel değil. Si–Do adımını kontrol et." }
     },
     {

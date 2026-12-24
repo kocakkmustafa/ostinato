@@ -45,8 +45,8 @@
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "On all 3 notes, the pitch stays within 40 cents through the whole swell, and the middle is at least 5 dB louder than the ends. The difference in loudness is only a hint and never fails the task.",
-        "tr": "3 notanın üçünde de perde şişirme boyunca 40 cent içinde kalır ve orta kısım uçlardan en az 5 dB daha gürdür. Ses yüksekliği farkı yalnızca ipucudur ve görevi asla bozmaz."
+        "en": "On all 3 notes, the pitch stays within 40 cents through the whole swell, and the middle is clearly louder than the ends. You judge the loudness by ear; the app does not measure it.",
+        "tr": "3 notanın üçünde de perde şişirme boyunca 40 cent içinde kalır ve orta kısım uçlardan belirgin biçimde daha gürdür. Gürlüğe kulağınla sen karar verirsin; uygulama onu ölçmez."
       }
     }
   },

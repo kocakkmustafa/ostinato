@@ -38,8 +38,8 @@
     "measurement": ["M"],
     "engineSteps": ["A3", "A4"],
     "task": {
-      "en": "Play I–IV–V–I in G, then A, then B♭, then C, one bar per chord, four downstrokes per bar, at ♩=70. Say the next key's root while you play its last bar.",
-      "tr": "♩=70'te I–IV–V–I'i önce Sol'da, sonra La'da, sonra Si♭'de, sonra Do'da çal; her akora bir ölçü, her ölçüde dört aşağı vuruş. Bir tonun son ölçüsünü çalarken sonraki tonun kökünü söyle."
+      "en": "Play I–IV–V–I in G, then A, then B♭, then C, one bar per chord, four downstrokes per bar, at ♩=70. Say the next key's root while you play the last bar of the current key.",
+      "tr": "♩=70'te I–IV–V–I'i önce Sol'da, sonra La'da, sonra Si♭'de, sonra Do'da çal; her akora bir ölçü, her ölçüde dört aşağı vuruş. Çaldığın tonun son ölçüsünde sonraki tonun kökünü söyle."
     },
     "sequence": "4/4: G | C | D | G | A | D | E | A | B♭ | E♭ | F | B♭ | C | F | G | C",
     "tempo": { "open": 70, "target": 70 },

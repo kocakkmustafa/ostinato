@@ -87,8 +87,8 @@
   "commonErrors": [
     {
       "error": {
-        "en": "Different note, a semitone low.",
-        "tr": "Farklı nota, yarım ses alçak."
+        "en": "Different note, a semitone high.",
+        "tr": "Farklı nota, yarım ses yüksek."
       },
       "fix": {
         "en": "F or C was played natural. The key signature makes them sharp: F♯4 is 1/2, C♯4 is 2/2.",

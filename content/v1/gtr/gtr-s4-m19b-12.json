@@ -63,7 +63,7 @@
       }
     },
     {
-      "error": { "en": "Different note, a semitone low.", "tr": "Farklı nota, yarım ses alçak." },
+      "error": { "en": "Different note, a semitone high.", "tr": "Farklı nota, yarım ses yüksek." },
       "fix": {
         "en": "In lick 4, D♯3 is only a passing note at string 5, fret 6. Move on to E3 at fret 7 right away.",
         "tr": "4. lick'te Re♯3 yalnız 5. telin 6. perdesinde bir geçiş notasıdır. Hemen 7. perdedeki Mi3'e geç."

@@ -93,8 +93,8 @@
   "commonErrors": [
     {
       "error": {
-        "en": "Different note, a semitone high.",
-        "tr": "Farklı nota, yarım ses yüksek."
+        "en": "Different note, a semitone low.",
+        "tr": "Farklı nota, yarım ses alçak."
       },
       "fix": {
         "en": "A semitone was skipped, often after E or B. Say \"E, F\" or \"B, C\" as you play those two white keys.",

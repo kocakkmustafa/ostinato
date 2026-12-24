@@ -54,7 +54,7 @@
   ],
   "commonErrors": [
     {
-      "error": { "en": "Different note, a semitone low.", "tr": "Farklı nota, yarım ses alçak." },
+      "error": { "en": "Different note, a semitone high.", "tr": "Farklı nota, yarım ses yüksek." },
       "fix": {
         "en": "The slide stopped one fret short. Look at the target fret before you move and travel the whole way.",
         "tr": "Kaydırma bir perde erken durdu. Hareketten önce hedef perdeye bak ve yolun tamamını git."

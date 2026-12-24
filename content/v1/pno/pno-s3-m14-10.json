@@ -77,7 +77,7 @@
     },
     {
       "en": "I did not speed up or slow down.",
-      "tr": "Hızlanmadım ya da yavaşlamadım."
+      "tr": "Ne hızlandım ne de yavaşladım."
     },
     {
       "en": "My wrist stayed level and loose.",
@@ -95,8 +95,8 @@
         "tr": "Doğru nota, ama geç."
       },
       "fix": {
-        "en": "A thumb crossing or a hand shift is late. Loop those four notes at ♩=56, then rejoin the study.",
-        "tr": "Bir başparmak geçişi ya da el kayması geç kalıyor. O dört notayı ♩=56'da döngüle, sonra etüde dön."
+        "en": "A note in the run is late. Loop the four notes around it at ♩=56, then rejoin the study.",
+        "tr": "Koşudaki bir nota geç kalıyor. Çevresindeki dört notayı ♩=56'da döngüle, sonra etüde dön."
       }
     },
     {

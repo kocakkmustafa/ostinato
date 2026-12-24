@@ -102,8 +102,8 @@
         "tr": "Doğru, ama sekizliklerde erken."
       },
       "fix": {
-        "en": "The eighths are rushing. Say 'la-la' twice per click at ♩=50, then sing the bar.",
-        "tr": "Sekizlikler acele ediyor. ♩=50'de her klike iki kez 'la-la' de, sonra ölçüyü söyle."
+        "en": "The eighths are rushing. Say 'la-la' once per click at ♩=50, then sing the bar.",
+        "tr": "Sekizlikler acele ediyor. ♩=50'de her klikte bir kez 'la-la' de, sonra ölçüyü söyle."
       }
     },
     {

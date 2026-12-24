@@ -98,8 +98,8 @@
     },
     {
       "error": {
-        "en": "Different note, a semitone high.",
-        "tr": "Farklı nota, yarım ses yüksek."
+        "en": "Different note, a semitone low.",
+        "tr": "Farklı nota, yarım ses alçak."
       },
       "fix": {
         "en": "In bar 3, B3 is open string 2. Lift finger 1 from string 2 after C4.",

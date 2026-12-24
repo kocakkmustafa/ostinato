@@ -1556,7 +1556,6 @@
 "6950749114fbd1d6":"Poprawny dźwięk, ale spóźniony.",
 "802b05f3f34f095c":"Inny dźwięk, o półton niżej.",
 "5ddb9438694c5760":"Uderzenia naprzemienne",
-"d8bb7bdb7f16f394":"Tempo było równe, bez przyspieszania i zwalniania.",
 "bf38ec7b3f6fd3f1":"Ten punkt kontrolny otwiera następny moduł.",
 "88fff56ad566bb29":"Jeśli dźwięk nie zabrzmi, licz dalej i wejdź na następnej mierze. Nie wracaj do taktu 1.",
 "5a58ecae637eb93a":"Aby przećwiczyć trudne miejsce, zacznij od taktu 3 lub 5 zamiast zawsze od początku.",
@@ -1585,7 +1584,6 @@
 "99e5e1ed04e1122f":"Pytanie i odpowiedź",
 "fda1f3098b675659":"Zostaw pauzę na końcu swojej odpowiedzi. Pauza sprawia, że fraza kończy się wyraźnie.",
 "735872ad40690d4e":"Inny dźwięk: poza pulą.",
-"bea88b65375eebf1":"Graj dalej po potknięciu. Patrz o jeden takt do przodu, nie na swoją rękę.",
 "d0353d6ca2c30d2f":"Znajdź cichsze miejsce i trzymaj telefon mniej więcej na wyciągnięcie ręki.",
 "10161f9a8b80dbae":"Test Poziomu 2",
 "dcd0ea41a6d6a576":"Znajdź cichsze miejsce, trzymaj telefon blisko i użyj słuchawek do akompaniamentu.",
@@ -1699,13 +1697,10 @@
 "6e93f9db3f4294d6":"Moja odpowiedź zachowała jedną rzecz z pytania.",
 "254f90e4bd1e552e":"Każdą odpowiedź kończę pauzą przed następnym pytaniem.",
 "550e597c1411b62a":"Punkt kontrolny pentatoniki",
-"6c85ab16c292d3da":"Gram dalej po potknięciu.",
 "610db78688b8d276":"Jeśli się zgubisz, licz dalej i wróć w takcie 5 lub 9.",
 "7432cbb03b83d0e8":"Proste ósemki dzielą każdą miarę na dwie równe połowy: raz-i-dwa-i.",
 "17c46cdd0504b064":"Współczynnik swingu to ta część miary, którą zajmuje pierwsza ósemka. Proste to 50%; feeling trioli to około 67%. Celuj w 60–70%.",
 "22508f4241635c25":"Każda para brzmiała długo-krótko, a nie równo.",
-"8d752712c4967547":"Zgadza się, ale zbyt prosto: współczynnik swingu poniżej 60%.",
-"4dc3655b8e18cd0f":"Zgadza się, ale zbyt nierówno, jak rytm z kropką: współczynnik swingu powyżej 70%.",
 "9028fbe920a00694":"Punkt kontrolny harmonii",
 "8ed9be10b3417e48":"Test poziomu 3",
 "660be494755eef6b":"Przenieś prymę i chwyt",
@@ -2518,6 +2513,11 @@
 "a0aebcbbd56f1bef":"Zagraj 12 taktów z akompaniamentem: wzór boogie na A, D lub E, jak pokazuje schemat, z quick change na D w takcie 2, w swingowanych ósemkach. Zacznij od ♩=70 i dojdź do ♩=80. Słuchawki pomagają mikrofonowi słyszeć tylko twoją gitarę.",
 "94000d2aa0512b0d":"Udostępniaj Yula Lab cztery zdarzenia użycia",
 "a1505e3dbf71f37e":"Domyślnie wyłączone. Gdy opcja jest włączona, aplikacja informuje Yula Lab, że zdarzyła się jedna z czterech rzeczy: ukończono pierwszą lekcję, otwarto aplikację siódmego dnia po niej, rozpoczęła się wybrana przez Ciebie subskrypcja albo „Przywróć zakupy” przywróciło członkostwo. Każda wiadomość zawiera nazwę zdarzenia, nazwę i wersję aplikacji, iOS lub Android oraz losowy kod, który jest tworzony na nowo przy każdym uruchomieniu aplikacji i nigdy nie jest zapisywany. Nie są wysyłane dane konta, lekcje, wyniki ani nagrania. Na tym urządzeniu aplikacja przechowuje dzień Twojej pierwszej lekcji, dopóki nie otworzysz aplikacji ponownie tego siódmego dnia lub później, oraz notatkę, aby nie liczyć pierwszej lekcji jeszcze raz. Wyłączenie tej opcji usuwa jedno i drugie. To, czego nie da się wysłać w danej chwili, nie zostanie wysłane później. Ten wybór jest niezależny od raportów o awariach.",
-"c99d0cec2939fd7f":"Tylko dla zalogowanych osób, które mają co najmniej 18 lat. Wylogowanie lub zmiana konta wyłącza tę opcję."
+"c99d0cec2939fd7f":"Tylko dla zalogowanych osób, które mają co najmniej 18 lat. Wylogowanie lub zmiana konta wyłącza tę opcję.",
+"f3cac5c67f9354c8":"Tempo było równe, bez przyspieszania i zwalniania.",
+"021da05815b3bf16":"Graj dalej po potknięciu. Patrz o jeden takt do przodu, nie na swoją rękę.",
+"3847682b62720ed4":"Gram dalej po potknięciu.",
+"1fe29deaba490ae5":"Zgadza się, ale zbyt prosto: współczynnik swingu poniżej 60%.",
+"5fd0ef577047ac55":"Zgadza się, ale zbyt nierówno, jak rytm z kropką: współczynnik swingu powyżej 70%."
 }
 }

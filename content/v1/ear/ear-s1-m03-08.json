@@ -6,7 +6,7 @@
   },
   "goal": {
     "en": "Names the bar line, the double bar line and the time signature, and says how many beats a 4/4 bar has.",
-    "tr": "Ölçü çizgisini, çift çizgiyi ve ölçü sayısını adlandırır; 4/4'lük bir ölçüde kaç vuruş olduğunu söyler."
+    "tr": "Ölçü çizgisini, çift çizgiyi ve ölçü işaretini adlandırır; 4/4'lük bir ölçüde kaç vuruş olduğunu söyler."
   },
   "explanation": [
     {
@@ -15,7 +15,7 @@
     },
     {
       "en": "The time signature 4/4 sits at the start. The top 4 means four beats in each bar; the bottom 4 means a quarter note gets the beat.",
-      "tr": "Başta 4/4 ölçü sayısı yer alır. Üstteki 4 her ölçüde dört vuruş, alttaki 4 vuruşu dörtlüğün aldığı demektir."
+      "tr": "Başta 4/4 ölçü işareti yer alır. Üstteki 4 her ölçüde dört vuruş, alttaki 4 vuruşu dörtlüğün aldığı demektir."
     },
     {
       "en": "Every bar in 4/4 adds up to four beats: four quarters, two halves, one whole, or a mix.",

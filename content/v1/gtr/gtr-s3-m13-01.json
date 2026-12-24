@@ -91,7 +91,7 @@
   ],
   "adaptation": {
     "en": "Strum once per bar on beat 1 and count the four beats aloud, then return to four strums.",
-    "tr": "Her ölçüde 1. vuruşta bir kez vur ve dört vuruşu sesli say; sonra dört vuruşa dön."
+    "tr": "Her ölçüde 1. vuruşta bir kez vur ve dört vuruşu sesli say; sonra ölçü başına dört aşağı vuruşa dön."
   },
   "legacy": "R: guitar.journey.harmony.blues_form",
   "minutes": 15,

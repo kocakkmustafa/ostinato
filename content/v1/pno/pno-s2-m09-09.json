@@ -50,12 +50,12 @@
   "selfCheck": [
     { "en": "I named the key signature before I played.", "tr": "Çalmadan önce donanımı söyledim." },
     { "en": "Every B I played was B♭.", "tr": "Çaldığım her Si, Si♭ idi." },
-    { "en": "I kept going after a slip.", "tr": "Bir kaçıştan sonra devam ettim." },
+    { "en": "I kept going after a slip.", "tr": "Bir hatadan sonra devam ettim." },
     { "en": "I looked at the music, not at my hands.", "tr": "Ellerime değil, notaya baktım." }
   ],
   "commonErrors": [
     {
-      "error": { "en": "Different note, a semitone high.", "tr": "Farklı nota, yarım ses yüksek." },
+      "error": { "en": "Different note, a semitone low.", "tr": "Farklı nota, yarım ses alçak." },
       "fix": {
         "en": "B was played instead of B♭. The flat in the key signature counts for every B; keep finger 4 of the right hand or finger 2 of the left on the black key.",
         "tr": "Si♭ yerine Si çalınmış. Donanımdaki bemol her Si için geçerlidir; sağ elin 4. ya da sol elin 2. parmağını siyah tuşta tut."

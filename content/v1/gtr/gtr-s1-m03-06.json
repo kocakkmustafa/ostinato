@@ -52,7 +52,7 @@
   "prerequisites": [],
   "selfCheck": [
     { "en": "I could hear groups of three in my playing.", "tr": "Çalışımda üçlü grupları duyabildim." },
-    { "en": "I did not speed up or slow down.", "tr": "Hızlanmadım ya da yavaşlamadım." },
+    { "en": "I did not speed up or slow down.", "tr": "Ne hızlandım ne de yavaşladım." },
     { "en": "My line matched the reference at the slow tempo.", "tr": "Dizim yavaş tempoda referansla aynıydı." }
   ],
   "commonErrors": [

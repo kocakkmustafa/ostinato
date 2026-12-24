@@ -1542,7 +1542,6 @@
 "6950749114fbd1d6":"Nota corretta, ma in ritardo.",
 "802b05f3f34f095c":"Nota diversa, un semitono più bassa.",
 "5ddb9438694c5760":"Colpi alternati",
-"d8bb7bdb7f16f394":"Non ho accelerato né rallentato.",
 "bf38ec7b3f6fd3f1":"Questo punto di controllo apre il modulo successivo.",
 "88fff56ad566bb29":"Se una nota non suona, continua a contare ed entra sul battito successivo. Non tornare alla battuta 1.",
 "5a58ecae637eb93a":"Per esercitare un punto difficile, parti dalla battuta 3 o dalla battuta 5 invece che sempre dall'inizio.",
@@ -1571,7 +1570,6 @@
 "99e5e1ed04e1122f":"Domanda e risposta",
 "fda1f3098b675659":"Lascia una pausa alla fine della tua risposta. Una pausa fa terminare la frase in modo chiaro.",
 "735872ad40690d4e":"Nota diversa: fuori dal gruppo.",
-"bea88b65375eebf1":"Vai avanti anche dopo una scivolata. Guarda una battuta più avanti, non la mano.",
 "d0353d6ca2c30d2f":"Trova un posto più silenzioso e tieni il telefono a circa un braccio di distanza.",
 "10161f9a8b80dbae":"Test del Livello 2",
 "dcd0ea41a6d6a576":"Trova un posto più silenzioso, tieni il telefono vicino e usa le cuffie per l'accompagnamento.",
@@ -1685,13 +1683,10 @@
 "6e93f9db3f4294d6":"La mia risposta ha mantenuto un elemento della domanda.",
 "254f90e4bd1e552e":"Ho concluso ogni risposta con una pausa prima della domanda successiva.",
 "550e597c1411b62a":"Punto di controllo sulla pentatonica",
-"6c85ab16c292d3da":"Sono andato avanti dopo un intoppo.",
 "610db78688b8d276":"Se ti perdi, continua a contare e rientra alla battuta 5 o alla battuta 9.",
 "7432cbb03b83d0e8":"Le crome dritte dividono ogni battito in due metà uguali: 1-e-2-e.",
 "17c46cdd0504b064":"Il rapporto di swing è quanta parte del battito occupa la prima croma. Dritto è il 50%; il feeling di terzina è circa il 67%. Punta al 60–70%.",
 "22508f4241635c25":"Ogni coppia suonava lungo-corto, non uguale.",
-"8d752712c4967547":"Corretto, ma troppo dritto: rapporto di swing sotto il 60%.",
-"4dc3655b8e18cd0f":"Corretto, ma troppo puntato: rapporto di swing sopra il 70%.",
 "9028fbe920a00694":"Punto di controllo sull'armonia",
 "8ed9be10b3417e48":"Test di livello 3",
 "660be494755eef6b":"Sposta fondamentale e forma",
@@ -2504,6 +2499,11 @@
 "a0aebcbbd56f1bef":"Suona le 12 battute con l'accompagnamento: lo schema boogie su A, D o E come indica la griglia, con il quick change a D nella battuta 2, in crome swing. Parti da ♩=70 e sali a ♩=80. Le cuffie aiutano il microfono a sentire solo la tua chitarra.",
 "94000d2aa0512b0d":"Condividi quattro eventi d’uso con Yula Lab",
 "a1505e3dbf71f37e":"Disattivato per impostazione predefinita. Se attivo, l’app comunica a Yula Lab che è successa una di quattro cose: hai finito la tua prima lezione, hai aperto l’app il settimo giorno dopo di essa, è iniziato un abbonamento che hai scelto oppure “Ripristina acquisti” ha recuperato un abbonamento. Ogni messaggio contiene il nome dell’evento, nome e versione dell’app, iOS o Android e un codice casuale, generato di nuovo a ogni avvio dell’app e mai salvato. Non vengono inviati dati dell’account, lezioni, risultati o registrazioni. Su questo dispositivo l’app conserva il giorno della tua prima lezione, finché non riapri l’app in quel settimo giorno o più tardi, e una nota per non contare di nuovo una prima lezione. Disattivando questa opzione vengono eliminati entrambi. Ciò che non si può inviare in quel momento non viene inviato più tardi. Questa scelta è separata dai rapporti sugli arresti anomali.",
-"c99d0cec2939fd7f":"Solo per chi ha effettuato l’accesso e ha almeno 18 anni. Se esci o cambi account, si disattiva."
+"c99d0cec2939fd7f":"Solo per chi ha effettuato l’accesso e ha almeno 18 anni. Se esci o cambi account, si disattiva.",
+"f3cac5c67f9354c8":"Non ho accelerato né rallentato.",
+"021da05815b3bf16":"Vai avanti anche dopo una scivolata. Guarda una battuta più avanti, non la mano.",
+"3847682b62720ed4":"Sono andato avanti dopo un intoppo.",
+"1fe29deaba490ae5":"Corretto, ma troppo dritto: rapporto di swing sotto il 60%.",
+"5fd0ef577047ac55":"Corretto, ma troppo puntato: rapporto di swing sopra il 70%."
 }
 }

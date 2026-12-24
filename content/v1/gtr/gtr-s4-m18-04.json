@@ -55,14 +55,14 @@
   ],
   "commonErrors": [
     {
-      "error": { "en": "Different note, a semitone low.", "tr": "Farklı nota, yarım ses alçak." },
+      "error": { "en": "Different note, a semitone high.", "tr": "Farklı nota, yarım ses yüksek." },
       "fix": {
         "en": "A sharp was dropped inside the bar. In bar 3 the second F♯4 has no sign, but the sharp still holds until the barline.",
         "tr": "Ölçü içinde bir diyez unutuldu. 3. ölçüdeki ikinci Fa♯4'ün işareti yok, ama diyez ölçü çizgisine kadar geçerli."
       }
     },
     {
-      "error": { "en": "Different note, a semitone high.", "tr": "Farklı nota, yarım ses yüksek." },
+      "error": { "en": "Different note, a semitone low.", "tr": "Farklı nota, yarım ses alçak." },
       "fix": {
         "en": "A sharp was carried past the barline. In bar 7, C4 is natural: the sharp from bar 4 ended at its barline.",
         "tr": "Bir diyez ölçü çizgisinin ötesine taşındı. 7. ölçüde Do4 doğaldır: 4. ölçüdeki diyez kendi ölçü çizgisinde bitti."

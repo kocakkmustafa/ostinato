@@ -262,7 +262,7 @@
 | gtr-s3-m13-09 | Twelve-bar call and response / On iki ölçüde soru cevap | Eşlikle soru-cevap doğaçlar | 12 ölçü · ♩=80 | M | A2+A3 | SE | R: j.intermediate.blues_improv |
 | gtr-s3-m13-10 | Slow blues in twelve-eight / 12/8'de yavaş blues | 12/8 hissini korur | 12 ölçü · ♩.=50 | M | A3+A4 | SE | — |
 | gtr-s3-m13-11 | Blues checkpoint / Blues geçişi | Eşlik ve lead'i bir chorus'ta birleştirir | 12 ölçü eşlik + 12 ölçü lead · ♩=90 shuffle · geçiş | M! | A2+A3+A4 | SE | V: j.independent.melody_final |
-| gtr-s3-m13-12 | Twelve bars in E / E'de on iki ölçü | E'deki 12 ölçülük blues'ta herhangi bir ölçünün akorunu ve üç akor satırını söyler. | Ekranda 6 soruyu yanıtla: numaralı ölçünün akorunu söyle ya da numaralı satırın akor dizisini seç. | D | A0 | — | — |
+| gtr-s3-m13-12 | Twelve bars in E / Mi'de on iki ölçü | E'deki 12 ölçülük blues'ta herhangi bir ölçünün akorunu ve üç akor satırını söyler. | Ekranda 6 soruyu yanıtla: numaralı ölçünün akorunu söyle ya da numaralı satırın akor dizisini seç. | D | A0 | — | — |
 | gtr-s3-m13-13 | Boogie with the quick change / Hızlı IV'lü boogie | 2. ölçüde D'ye geçen hızlı IV ile boogie kalıbını 12 ölçü boyunca ♩=80'de çalar. | 12 ölçüyü eşlikle çal: çizelgeye göre A, D ya da E'de boogie kalıbı, 2. ölçüde D'ye hızlı IV geçişiyle, swing'li sekizliklerle. ♩=70'te başla, ♩=80'e çık. Kulaklık, mikrofonun yalnız gitarını duymasına yardım eder. | M | A3+A4 | SE | — |
 
 ### M14 7'li akorlar ve armoni / Seventh chords and harmony (13)

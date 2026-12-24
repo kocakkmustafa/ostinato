@@ -23,7 +23,7 @@
     },
     {
       "en": "F♯ and G♯ are the first two black keys of the group of three. Finger 3 always plays G♯, the middle one.",
-      "tr": "Fa♯ ve Sol♯, üçlü grubun ilk iki siyah tuşudur. Ortadaki Sol♯'yi her zaman 3. parmak çalar."
+      "tr": "Fa♯ ve Sol♯, üçlü grubun ilk iki siyah tuşudur. Ortadaki Sol♯'i her zaman 3. parmak çalar."
     },
     {
       "en": "When the position has a black key, move the whole hand a little forward into the keys so that no finger has to reach.",
@@ -92,8 +92,8 @@
   "commonErrors": [
     {
       "error": {
-        "en": "Different note, a semitone low.",
-        "tr": "Farklı nota, yarım ses alçak."
+        "en": "Different note, a semitone high.",
+        "tr": "Farklı nota, yarım ses yüksek."
       },
       "fix": {
         "en": "You played G instead of G♯. Keep finger 3 on the black key, next to the finger on F♯.",

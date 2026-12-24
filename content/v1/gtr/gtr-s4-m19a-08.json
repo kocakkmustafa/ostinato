@@ -58,11 +58,11 @@
       "fix": { "en": "Pressure dropped during the slide. Keep pressing until the target note rings.", "tr": "Kaydırma sırasında baskı düştü. Hedef nota çalana kadar basmayı sürdür." }
     },
     {
-      "error": { "en": "Different note, a semitone low.", "tr": "Farklı nota, yarım ses alçak." },
+      "error": { "en": "Different note, a semitone high.", "tr": "Farklı nota, yarım ses yüksek." },
       "fix": { "en": "The upward slide stopped one fret short. Look at the target fret before you move.", "tr": "Yukarı kaydırma bir perde önce durdu. Hareket etmeden önce hedef perdeye bak." }
     },
     {
-      "error": { "en": "Different note, a semitone high.", "tr": "Farklı nota, yarım ses yüksek." },
+      "error": { "en": "Different note, a semitone low.", "tr": "Farklı nota, yarım ses alçak." },
       "fix": { "en": "The downward slide stopped one fret early, or the upward one went too far. Slow the last part of the move.", "tr": "Aşağı kaydırma bir perde erken durdu ya da yukarı kaydırma fazla gitti. Hareketin son kısmını yavaşlat." }
     }
   ],

@@ -54,12 +54,12 @@
   "selfCheck": [
     { "en": "I can say the four notes of Dm7, G7 and C7.", "tr": "Dm7, G7 ve C7'nin dört notasını söyleyebiliyorum." },
     { "en": "Finger 5 took the seventh every time.", "tr": "Yedili her seferinde 5. parmağa düştü." },
-    { "en": "I did not speed up or slow down.", "tr": "Hızlanmadım ya da yavaşlamadım." },
+    { "en": "I did not speed up or slow down.", "tr": "Ne hızlandım ne de yavaşladım." },
     { "en": "My line matched the reference at the slow tempo.", "tr": "Dizim yavaş tempoda referansla aynıydı." }
   ],
   "commonErrors": [
     {
-      "error": { "en": "Different note, a semitone high.", "tr": "Farklı nota, yarım ses yüksek." },
+      "error": { "en": "Different note, a semitone low.", "tr": "Farklı nota, yarım ses alçak." },
       "fix": {
         "en": "In C7 you played B instead of B♭. The 7 in C7 is the black key just below B.",
         "tr": "C7'de Si♭ yerine Si çaldın. C7'deki 7, Si'nin hemen altındaki siyah tuştur."

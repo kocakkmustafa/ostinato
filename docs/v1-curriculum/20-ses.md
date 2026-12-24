@@ -284,7 +284,7 @@ Ek güvenlik: tüm modül **V2**.
 | id | Başlık (EN / TR) | Hedef | Ölçülen pratik | Ölçüm | Motor | Ref/Güv | Mevcut |
 |---|---|---|---|---|---|---|---|
 | voc-s4-m15-01 | What range work is (and is not) / Menzil çalışması nedir, ne değildir | Zorlamadan menzil çalışma ilkelerini açıklar | D: 8 soru · ≥7/8 | D | A0 | V2 | — |
-| voc-s4-m15-02 | Full-range lip-trill sirens / Tam menzilde trill sireni | Rahat menzilin tamamında kesintisiz kayar | 4 siren, kontur sürekli | M | A5 | V2 | — |
+| voc-s4-m15-02 | Full-range lip-trill sirens / Tam menzilde dudak titreşimi sirenleri | Rahat menzilin tamamında kesintisiz kayar | 4 siren, kontur sürekli | M | A5 | V2 | — |
 | voc-s4-m15-03 | Upward five-note scales / Yükselen 5 notalık gamlar | Yarım ses adımlarla yükselir; rahatsızlıkta durur | 1-5-1, en fazla 6 ton | M | A5 | V2 | — |
 | voc-s4-m15-04 | Low notes without pressing / Bastırmadan pes notalar | Pes bölgede bastırmadan söyler | 5-1 inişi, en fazla 6 ton | M | A5 | V2 | — |
 | voc-s4-m15-05 | Octave arpeggio / Oktav arpeji | 1-3-5-8 arpeji söyler | ×4 ton | M | A5 | V2 | — |

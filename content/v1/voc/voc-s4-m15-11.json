@@ -58,8 +58,8 @@
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "Each of the three soft notes is at least 6 dB softer than your medium middle note and within 35 cents of its target. The difference in loudness is only a hint and never fails the task.",
-        "tr": "Üç hafif notanın her biri orta gürlükteki orta notandan en az 6 dB hafif ve hedefinin 35 cent içindedir. Ses yüksekliği farkı yalnızca ipucudur ve görevi asla bozmaz."
+        "en": "Each of the three soft notes is clearly softer than your medium middle note and within 35 cents of its target. You judge the loudness by ear; the app does not measure it.",
+        "tr": "Üç hafif notanın her biri orta gürlükteki orta notandan belirgin biçimde hafif ve hedefinin 35 cent içindedir. Gürlüğe kulağınla sen karar verirsin; uygulama onu ölçmez."
       }
     }
   },

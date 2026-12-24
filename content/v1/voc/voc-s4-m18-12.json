@@ -55,8 +55,8 @@
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "Every long note stays steady, with a pitch spread (IQR) of 25 cents or less, and at least 7 of 8 notes are within 30 cents.",
-        "tr": "Her uzun nota sabit kalır, perde yayılımı (IQR) 25 cent ya da altındadır ve 8 notanın en az 7'si 30 cent içindedir."
+        "en": "When you sing your part alone, every long note stays steady, with a pitch spread (IQR) of 25 cents or less, and at least 7 of 8 notes are within 30 cents.",
+        "tr": "Partini tek başına söylediğinde her uzun nota sabit kalır, perde yayılımı (IQR) 25 cent ya da altındadır ve 8 notanın en az 7'si 30 cent içindedir."
       }
     }
   },

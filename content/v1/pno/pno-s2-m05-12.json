@@ -89,8 +89,8 @@
   "commonErrors": [
     {
       "error": {
-        "en": "Different note, a semitone low.",
-        "tr": "Farklı nota, yarım ses alçak."
+        "en": "Different note, a semitone high.",
+        "tr": "Farklı nota, yarım ses yüksek."
       },
       "fix": {
         "en": "A black key became the white key next to it: F instead of F♯, or C instead of C♯. Name the black keys of the next key during the rest.",
@@ -99,8 +99,8 @@
     },
     {
       "error": {
-        "en": "Different note, a semitone high.",
-        "tr": "Farklı nota, yarım ses yüksek."
+        "en": "Different note, a semitone low.",
+        "tr": "Farklı nota, yarım ses alçak."
       },
       "fix": {
         "en": "A minor pentascale kept the major third: E instead of E♭, or G♯ instead of G. In minor, finger 3 goes down a half step.",

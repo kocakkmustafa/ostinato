@@ -47,8 +47,8 @@
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "Scale: Level 3 note and timing accuracy. Improvisation: at least 90% of your notes are in the shape's pool.",
-        "tr": "Gam: Seviye 3 nota ve zamanlama ölçütü. Doğaçlama: notalarının en az %90'ı şeklin havuzundan gelir."
+        "en": "Scale: Level 3 note and timing accuracy. The improvisation is your own check: use only notes of the shape.",
+        "tr": "Gam: Seviye 3 nota ve zamanlama ölçütü. Doğaçlamayı kendin kontrol edersin: yalnız şeklin notalarını kullan."
       }
     }
   },

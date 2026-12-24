@@ -64,8 +64,8 @@
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "Level 4 pitch and timing accuracy on your part across all sixteen bars at ♩=76, measured with headphones.",
-        "tr": "On altı ölçünün tamamında partinde Seviye 4 perde ve zamanlama ölçütü, ♩=76'da ve kulaklıkla ölçülerek."
+        "en": "Level 4 pitch and timing accuracy on your part across all sixteen bars at ♩=76, sung alone.",
+        "tr": "Partini tek başına söylediğinde on altı ölçünün tamamında Seviye 4 perde ve zamanlama ölçütü, ♩=76'da."
       }
     }
   },

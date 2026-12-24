@@ -56,7 +56,7 @@
   ],
   "commonErrors": [
     {
-      "error": { "en": "Different note, a semitone low.", "tr": "Farklı nota, yarım ses alçak." },
+      "error": { "en": "Different note, a semitone high.", "tr": "Farklı nota, yarım ses yüksek." },
       "fix": { "en": "G♯3 became G3. Over the E bass the G is sharp: string 3, fret 1.", "tr": "Sol♯3, Sol3 oldu. Mi basının üstünde Sol diyezdir: 3. tel, 1. perde." }
     },
     {

@@ -66,7 +66,7 @@
       }
     },
     {
-      "error": { "en": "Different note, a semitone low.", "tr": "Farklı nota, yarım ses alçak." },
+      "error": { "en": "Different note, a semitone high.", "tr": "Farklı nota, yarım ses yüksek." },
       "fix": {
         "en": "F2 or F3 came out as E. E–F is one fret: F2 is string 6, fret 1; F3 is string 4, fret 3.",
         "tr": "Fa2 ya da Fa3, Mi olarak çıktı. Mi–Fa bir perdedir: Fa2 6. telde 1. perde, Fa3 4. telde 3. perdedir."

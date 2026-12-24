@@ -86,8 +86,8 @@
   "commonErrors": [
     {
       "error": {
-        "en": "Different note, a semitone high.",
-        "tr": "Farklı nota, yarım ses yüksek."
+        "en": "Different note, a semitone low.",
+        "tr": "Farklı nota, yarım ses alçak."
       },
       "fix": {
         "en": "The middle note went to the black key above. In Am, Dm and Em the third is a white key: C5, F4, G4.",
@@ -100,8 +100,8 @@
         "tr": "Doğru nota, ama geç."
       },
       "fix": {
-        "en": "The first note after the hand move is late. Lift the hand at the end of the held note and land on the new root on beat 1.",
-        "tr": "El taşındıktan sonraki ilk nota geç. Tutulan notanın sonunda eli kaldır ve 1. vuruşta yeni köke kon."
+        "en": "The first note after the hand move is late. Lift the hand at the end of the held note and land on the new bottom note on beat 1.",
+        "tr": "El taşındıktan sonraki ilk nota geç. Tutulan notanın sonunda eli kaldır ve 1. vuruşta yeni en alt notaya kon."
       }
     }
   ],

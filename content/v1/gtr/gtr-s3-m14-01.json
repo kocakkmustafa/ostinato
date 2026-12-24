@@ -65,7 +65,7 @@
   ],
   "commonErrors": [
     {
-      "error": { "en": "Different note, a semitone high.", "tr": "Farklı nota, yarım ses yüksek." },
+      "error": { "en": "Different note, a semitone low.", "tr": "Farklı nota, yarım ses alçak." },
       "fix": {
         "en": "In a minor triad you played the major third. Count 3 frets from the root, not 4.",
         "tr": "Minör üçlüde büyük üçlüyü çaldın. Kökten 4 değil 3 perde say."

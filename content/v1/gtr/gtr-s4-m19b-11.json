@@ -62,7 +62,7 @@
       }
     },
     {
-      "error": { "en": "Different note, a semitone high.", "tr": "Farklı nota, yarım ses yüksek." },
+      "error": { "en": "Different note, a semitone low.", "tr": "Farklı nota, yarım ses alçak." },
       "fix": {
         "en": "After the slide up, E4 is at string 3, fret 9. The finger went to fret 10; in box 2, only string 3 tops out at fret 9.",
         "tr": "Yukarı kaydırmadan sonra Mi4 3. telin 9. perdesindedir. Parmak 10. perdeye gitti; 2. kutuda yalnız 3. tel 9. perdede biter."

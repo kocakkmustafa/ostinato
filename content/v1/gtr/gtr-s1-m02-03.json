@@ -58,7 +58,7 @@
       }
     },
     {
-      "error": { "en": "Different note, a semitone low.", "tr": "Farklı nota, yarım ses alçak." },
+      "error": { "en": "Different note, a semitone high.", "tr": "Farklı nota, yarım ses yüksek." },
       "fix": {
         "en": "C3 is at fret 3, not fret 2. Move finger 3 one fret toward the body.",
         "tr": "Do3 2. perdede değil, 3. perdededir. 3. parmağı bir perde gövdeye doğru kaydır."

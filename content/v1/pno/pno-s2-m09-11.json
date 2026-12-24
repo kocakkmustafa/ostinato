@@ -54,7 +54,7 @@
   "selfCheck": [],
   "commonErrors": [
     {
-      "error": { "en": "Different note, a semitone high.", "tr": "Farklı nota, yarım ses yüksek." },
+      "error": { "en": "Different note, a semitone low.", "tr": "Farklı nota, yarım ses alçak." },
       "fix": {
         "en": "A flat from the key signature was missed. Name the key signature aloud during the scan and find every B.",
         "tr": "Donanımdaki bir bemol gözden kaçtı. Tarama sırasında donanımı sesli söyle ve her Si'yi bul."
@@ -64,7 +64,7 @@
       "error": { "en": "Correct note, but late.", "tr": "Doğru nota, ama geç." },
       "fix": {
         "en": "Keep going after a slip. Look one bar ahead, not at your hand.",
-        "tr": "Bir kaçıştan sonra devam et. Eline değil, bir ölçü ileriye bak."
+        "tr": "Bir hatadan sonra devam et. Eline değil, bir ölçü ileriye bak."
       }
     },
     {
