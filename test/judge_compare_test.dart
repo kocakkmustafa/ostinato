@@ -167,7 +167,8 @@ void main() {
       expect(answer.mark, PracticeMark.correct);
       final r = _record(await line.future);
       expect((r['k'], r['mark']), ('live', 'correct'));
-      expect((r['os'], r['build']), (Platform.operatingSystem, 'debug'));
+      // Flutter names Android in every test; `decide.py` reads this word.
+      expect((r['os'], r['build']), ('android', 'debug'));
       expect(r['kind'], request.kind.name);
       expect(r['diff'], isEmpty);
       expect(r['n'], request.samples.length);

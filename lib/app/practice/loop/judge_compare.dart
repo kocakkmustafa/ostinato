@@ -5,7 +5,6 @@
 // this class. No store or release build sets it (test/judge_compare_test).
 import 'dart:async';
 import 'dart:convert';
-import 'dart:io' show Platform;
 
 import 'package:flutter/foundation.dart';
 
@@ -104,6 +103,6 @@ final class JudgeCompare {
   /// Every line says where it comes from and has its own number, so that no
   /// note is counted twice and none for the wrong system (`decide.py`).
   void _line(Map<String, Object?> record) => _log(
-    '$kJudgeCompareTag ${jsonEncode({'k': 'live', 'os': Platform.operatingSystem, 'build': kProfileMode ? 'profile' : 'debug', 'run': _run, 'line': _lines++, ...record})}',
+    '$kJudgeCompareTag ${jsonEncode({'k': 'live', 'os': defaultTargetPlatform.name.toLowerCase(), 'build': kProfileMode ? 'profile' : 'debug', 'run': _run, 'line': _lines++, ...record})}',
   );
 }
