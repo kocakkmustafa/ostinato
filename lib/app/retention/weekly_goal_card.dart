@@ -6,6 +6,7 @@ import '../app_theme.dart';
 import '../design/app_scope.dart';
 import '../design/ostinato_theme.dart';
 import '../design/ostinato_tokens.dart';
+import '../design/text_row.dart';
 import '../design/widgets.dart';
 import '../ui_copy.dart';
 import 'retention_copy.dart';
@@ -230,7 +231,7 @@ class _WeeklyGoalCardState extends State<WeeklyGoalCard> {
                   ),
                 ),
               ),
-            Row(
+            TextRow(
               children: [
                 Expanded(
                   child: Text(
@@ -246,19 +247,26 @@ class _WeeklyGoalCardState extends State<WeeklyGoalCard> {
                     ),
                   ),
                 ),
-                for (var i = 0; i < status.goal; i++)
-                  Padding(
-                    padding: const EdgeInsetsDirectional.only(start: OstinatoSpace.xsNudge),
-                    child: ExcludeSemantics(
-                      child: Icon(
-                        i < status.credit
-                            ? Icons.circle
-                            : Icons.circle_outlined,
-                        size: 13,
-                        color: ink,
+                Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    for (var i = 0; i < status.goal; i++)
+                      Padding(
+                        padding: const EdgeInsetsDirectional.only(
+                          start: OstinatoSpace.xsNudge,
+                        ),
+                        child: ExcludeSemantics(
+                          child: Icon(
+                            i < status.credit
+                                ? Icons.circle
+                                : Icons.circle_outlined,
+                            size: 13,
+                            color: ink,
+                          ),
+                        ),
                       ),
-                    ),
-                  ),
+                  ],
+                ),
               ],
             ),
             const SizedBox(height: OstinatoSpace.xsPlus),

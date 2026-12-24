@@ -8,6 +8,7 @@ import '../../bidi_notation.dart';
 import '../../curriculum/v1_lesson.dart';
 import '../../design/ostinato_theme.dart';
 import '../../design/ostinato_tokens.dart';
+import '../../design/text_row.dart';
 import '../../design/widgets.dart';
 import '../../ui_copy.dart';
 import '../own_recording/own_recording_copy.dart';
@@ -39,27 +40,90 @@ class PracticeSafetyLine extends StatelessWidget {
 
   final PracticeSessionController c;
 
-  @override
-  Widget build(BuildContext context) {
-    final palette = OstinatoPalette.of(context);
-    // With the own-recording setting on, this run IS kept on the device, so
-    // the "nothing is recorded" line would be false.
-    return Text(
-      key: const Key('practice-safety-line'),
-      c.ownRecorder?.enabled ?? false
-          ? uiText(context, OwnRecordingCopy.practiceFooterOn)
-          : localized(
-              context,
-              'Stop for pain, numbness or tingling. Audio is held only briefly in working memory while you play; nothing is recorded or sent.',
-              'Ağrı, uyuşma ya da karıncalanmada dur. Ses yalnız çalarken kısa süre çalışma belleğinde tutulur; kaydedilmez, gönderilmez.',
-            ),
-      style: hankenText(
-        size: OstinatoType.caption,
-        color: palette.textMuted,
-        height: 1.4,
-      ),
-    );
+  // With the own-recording setting on, this run IS kept on the device, so
+  // the "nothing is recorded" line would be false.
+  String _text(BuildContext context) => c.ownRecorder?.enabled ?? false
+      ? uiText(context, OwnRecordingCopy.practiceFooterOn)
+      : localized(
+          context,
+          'Stop for pain, numbness or tingling. Audio is held only briefly in working memory while you play; nothing is recorded or sent.',
+          'Ağrı, uyuşma ya da karıncalanmada dur. Ses yalnız çalarken kısa süre çalışma belleğinde tutulur; kaydedilmez, gönderilmez.',
+        );
+
+  TextStyle _style(BuildContext context) => hankenText(
+    size: OstinatoType.caption,
+    color: OstinatoPalette.of(context).textMuted,
+    height: 1.4,
+  );
+
+  /// The height of the line in a box of [width], as [build] draws it.
+  double heightAt(BuildContext context, double width) {
+    var style = DefaultTextStyle.of(context).style.merge(_style(context));
+    if (MediaQuery.boldTextOf(context)) {
+      style = style.copyWith(fontWeight: FontWeight.bold);
+    }
+    final painter = TextPainter(
+      text: TextSpan(text: _text(context), style: style),
+      textDirection: Directionality.of(context),
+      textScaler: MediaQuery.textScalerOf(context),
+      locale: Localizations.maybeLocaleOf(context),
+    )..layout(maxWidth: width);
+    final height = painter.height;
+    painter.dispose();
+    return height;
   }
+
+  @override
+  Widget build(BuildContext context) => Text(
+    key: const Key('practice-safety-line'),
+    _text(context),
+    style: _style(context),
+  );
+}
+
+/// The most the pinned safety line may take of the stage's practice window
+/// with large text; a longer one scrolls with the exercise (O2-072, O2-080).
+/// Up to 1.3x it is always pinned.
+const double pinnedSafetyShare = 1 / 3;
+
+/// Tells the scrolling body of the stage that the safety line stands in it.
+class SafetyLineScrolls extends InheritedWidget {
+  const SafetyLineScrolls({
+    super.key,
+    required this.scrolls,
+    required super.child,
+  });
+
+  final bool scrolls;
+
+  static bool of(BuildContext context) =>
+      context
+          .dependOnInheritedWidgetOfExactType<SafetyLineScrolls>()
+          ?.scrolls ??
+      false;
+
+  @override
+  bool updateShouldNotify(SafetyLineScrolls old) => old.scrolls != scrolls;
+}
+
+/// The safety line inside the scrolling body of the stage, when it is too long
+/// to stay pinned above Play ([pinnedSafetyShare]): right under the task before
+/// a run, at the end during one, where it does not push the notes away.
+class StageSafetyLine extends StatelessWidget {
+  const StageSafetyLine({super.key, required this.c}) : _run = false;
+  const StageSafetyLine.atEnd({super.key, required this.c}) : _run = true;
+
+  final PracticeSessionController c;
+  final bool _run;
+
+  @override
+  Widget build(BuildContext context) =>
+      SafetyLineScrolls.of(context) && c.canEditSettings != _run
+      ? Padding(
+          padding: const EdgeInsets.only(bottom: OstinatoSpace.smPlus),
+          child: PracticeSafetyLine(c: c),
+        )
+      : const SizedBox.shrink();
 }
 
 /// The microphone failure text (and its Settings button on the plain screen).
@@ -139,7 +203,7 @@ class PracticeTopBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = c.tempo;
-    return Row(
+    return TextRow(
       children: [
         if (!stageMode) ...[
           GlassIconButton(

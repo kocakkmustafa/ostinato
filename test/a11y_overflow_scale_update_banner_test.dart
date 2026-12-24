@@ -31,8 +31,8 @@ void main() {
 
     final failures = <String>[];
     for (final lang in overflowLanguages) {
-      for (final scale in overflowScales) {
-        final id = '[$lang]/${scale}x';
+      for (final (scale, width) in overflowCases) {
+        final id = '[$lang]/${scale}x$width';
         RecommendedUpdateNotice.resetForTest();
         RecommendedUpdateNotice.consider(
           const MotionMembershipStatus(
@@ -47,13 +47,18 @@ void main() {
         );
         await pumpOverflowScreen(
           t,
+          // Both places that show it scroll (the stage and the library): in
+          // the largest text it is higher than this phone.
           screen: const Scaffold(
-            body: SafeArea(child: RecommendedUpdateBanner()),
+            body: SafeArea(
+              child: SingleChildScrollView(child: RecommendedUpdateBanner()),
+            ),
           ),
           repo: repo,
           cue: cue,
           language: lang,
           scale: scale,
+          width: width,
         );
         if (find.byType(RecommendedUpdateBanner).evaluate().length != 1 ||
             find.byIcon(Icons.close).evaluate().length != 1) {

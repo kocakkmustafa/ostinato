@@ -10,6 +10,7 @@ import '../curriculum/v1_lesson.dart';
 import '../design/busy.dart';
 import '../design/ostinato_theme.dart';
 import '../design/ostinato_tokens.dart';
+import '../design/text_row.dart';
 import '../drill/drill_copy.dart';
 import '../drill/drill_screen.dart';
 import '../midi/midi_keyboard_host.dart';
@@ -541,7 +542,8 @@ class _TestFlowScreenState extends State<TestFlowScreen> {
     // no result (`_CapturedRun`), so nobody is sent away for a silent one.
     final missed = part.required && result != null && !result.passed;
     final tile = Card(
-      child: ListTile(
+      child: textTile(
+        context,
         key: Key('test-flow-part-$i'),
         leading: Icon(switch (part.kind) {
           V1SectionKind.drill => Icons.quiz_outlined,

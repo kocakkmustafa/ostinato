@@ -5,6 +5,7 @@ import 'package:ostinato_posture/ostinato_posture.dart';
 import '../content.dart';
 import '../app_locale.dart';
 import '../design/app_scope.dart';
+import '../design/large_text.dart';
 import '../design/ostinato_theme.dart';
 import '../design/ostinato_tokens.dart';
 import '../design/widgets.dart';
@@ -148,9 +149,12 @@ class LessonScoredScreenRoute extends StatelessWidget {
                 const SizedBox(height: OstinatoSpace.lg),
               ],
               Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: OstinatoSpace.lgPlus,
-                  vertical: OstinatoSpace.lg,
+                padding: textRoom(
+                  context,
+                  const EdgeInsets.symmetric(
+                    horizontal: OstinatoSpace.lgPlus,
+                    vertical: OstinatoSpace.lg,
+                  ),
                 ),
                 decoration: BoxDecoration(
                   color: OstinatoPalette.of(context).controlSurface,

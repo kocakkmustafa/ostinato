@@ -5,8 +5,10 @@ import 'package:flutter/material.dart';
 import '../content.dart';
 import '../app_locale.dart';
 import '../catalog_copy_tr.dart';
+import '../design/large_text.dart';
 import '../design/ostinato_theme.dart';
 import '../design/ostinato_tokens.dart';
+import '../design/text_row.dart';
 import '../design/widgets.dart';
 
 /// Historical teacher-reference notes. This page has no camera input and
@@ -46,9 +48,12 @@ class LessonDemoScreenRoute extends StatelessWidget {
               ),
               const SizedBox(height: OstinatoSpace.xlMid),
               Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: OstinatoSpace.smPlus,
-                  vertical: OstinatoSpace.xsNudge,
+                padding: textRoom(
+                  context,
+                  const EdgeInsets.symmetric(
+                    horizontal: OstinatoSpace.smPlus,
+                    vertical: OstinatoSpace.xsNudge,
+                  ),
                 ),
                 decoration: BoxDecoration(
                   color: hue.chip,
@@ -92,7 +97,10 @@ class LessonDemoScreenRoute extends StatelessWidget {
               ),
               const SizedBox(height: OstinatoSpace.xlMinus),
               Container(
-                padding: const EdgeInsets.all(OstinatoSpace.xlMinus),
+                padding: textRoom(
+                  context,
+                  const EdgeInsets.all(OstinatoSpace.xlMinus),
+                ),
                 decoration: BoxDecoration(
                   gradient: hue.gradient,
                   borderRadius: BorderRadius.circular(OstinatoRadius.xl),
@@ -262,12 +270,15 @@ class LessonDemoScreenRoute extends StatelessWidget {
               ),
               const SizedBox(height: OstinatoSpace.lgPlus),
               Container(
-                padding: const EdgeInsets.all(OstinatoSpace.lg),
+                padding: textRoom(
+                  context,
+                  const EdgeInsets.all(OstinatoSpace.lg),
+                ),
                 decoration: BoxDecoration(
                   color: OstinatoPalette.of(context).controlSurface,
                   borderRadius: BorderRadius.circular(OstinatoRadius.lg),
                 ),
-                child: Row(
+                child: TextRow(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: <Widget>[
                     Icon(

@@ -4,8 +4,10 @@ import '../../app_locale.dart';
 import '../../app_theme.dart';
 import '../../bidi_notation.dart';
 import '../../curriculum/v1_lesson.dart';
+import '../../design/large_text.dart';
 import '../../design/ostinato_theme.dart';
 import '../../design/ostinato_tokens.dart';
+import '../../design/text_row.dart';
 import '../../drill/drill_copy.dart';
 import '../../design/widgets.dart';
 import '../display/practice_display_copy.dart';
@@ -156,7 +158,7 @@ class PracticeResultScreen extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Row(
+              TextRow(
                 children: [
                   GlassIconButton(
                     icon: '‹',
@@ -367,6 +369,9 @@ class PracticeResultScreen extends StatelessWidget {
           label: '$name $n',
           child: ExcludeSemantics(
             child: Column(
+              crossAxisAlignment: hugeText(context)
+                  ? CrossAxisAlignment.start
+                  : CrossAxisAlignment.center,
               children: [
                 Text(
                   '${st.symbol} $n',
@@ -388,7 +393,7 @@ class PracticeResultScreen extends StatelessWidget {
     }
 
     return GlassCard(
-      child: Row(
+      child: TextRow(
         children: [
           cell(
             PracticeMark.correct,
@@ -415,25 +420,31 @@ class PracticeResultScreen extends StatelessWidget {
   Widget _line(BuildContext context, String name, String value, {Key? key}) =>
       Padding(
         padding: const EdgeInsets.symmetric(vertical: OstinatoSpace.hairPlus),
-        child: Row(
-          // Deger her zaman satirin sag kenarinda; 2x yazida ikisi de daralir.
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Flexible(
-              child: Text(name, style: hankenText(size: OstinatoType.body)),
-            ),
-            const SizedBox(width: OstinatoSpace.sm),
-            Flexible(
-              child: Text(
-                value,
-                key: key,
-                textAlign: TextAlign.end,
-                style: monoText(size: OstinatoType.small, letterSpacing: .3),
+        // Deger her zaman satirin sonunda; 2x yazida adin altinda (O2-080).
+        child: hugeText(context)
+            ? Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [_name(name), _value(value, key)],
+              )
+            : Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Flexible(child: _name(name)),
+                  const SizedBox(width: OstinatoSpace.sm),
+                  Flexible(child: _value(value, key)),
+                ],
               ),
-            ),
-          ],
-        ),
       );
+
+  Widget _name(String name) =>
+      Text(name, style: hankenText(size: OstinatoType.body));
+
+  Widget _value(String value, Key? key) => Text(
+    value,
+    key: key,
+    textAlign: TextAlign.end,
+    style: monoText(size: OstinatoType.small, letterSpacing: .3),
+  );
 
   Widget _gate(BuildContext context, PassGate gate) {
     final palette = OstinatoPalette.of(context);

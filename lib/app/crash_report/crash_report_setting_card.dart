@@ -3,8 +3,10 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 
 import '../app_theme.dart';
+import '../design/large_text.dart';
 import '../design/ostinato_theme.dart';
 import '../design/ostinato_tokens.dart';
+import '../design/text_row.dart';
 import '../practice/own_recording/own_recording_copy.dart';
 import '../ui_copy.dart';
 import 'crash_report_copy.dart';
@@ -117,7 +119,7 @@ class _CrashReportSettingCardState extends State<CrashReportSettingCard> {
     final palette = OstinatoPalette.of(context);
     return Container(
       key: Key('settings-${widget.name}'),
-      padding: const EdgeInsets.all(OstinatoSpace.lg),
+      padding: textRoom(context, const EdgeInsets.all(OstinatoSpace.lg)),
       decoration: BoxDecoration(
         color: palette.controlSurface,
         borderRadius: BorderRadius.circular(OstinatoRadius.xl),
@@ -127,7 +129,7 @@ class _CrashReportSettingCardState extends State<CrashReportSettingCard> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
           MergeSemantics(
-            child: Row(
+            child: TextRow(
               children: [
                 Expanded(child: kicker(uiText(context, widget.title))),
                 Switch(

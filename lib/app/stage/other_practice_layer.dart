@@ -5,6 +5,7 @@ import '../design/ostinato_theme.dart';
 import '../content.dart';
 import '../design/app_scope.dart';
 import '../design/ostinato_tokens.dart';
+import '../design/text_row.dart';
 import '../design/widgets.dart' show FocusBleed, FocusRing;
 import '../ostinato_release_policy.dart';
 import '../screens/instrument_screen.dart';
@@ -157,7 +158,8 @@ class OtherPracticeLayer extends StatelessWidget {
               child: FocusBleed.inset(
                 ConstrainedBox(
                   constraints: const BoxConstraints(minHeight: 48),
-                  child: Row(
+                  child: TextRow(
+                    gapBelow: OstinatoSpace.md,
                     children: <Widget>[
                       if (icon != null) ...<Widget>[
                         Icon(icon, size: 20),
