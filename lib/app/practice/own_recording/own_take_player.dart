@@ -238,7 +238,21 @@ class _OwnTakePlayerState extends State<_OwnTakePlayer> {
 
 /// Off the UI isolate. On its own, so the closure carries nothing but these two.
 Future<OwnTakePart> _read(String path, Duration from) =>
-    Isolate.run(() => readOwnTakePart(path, from));
+    Isolate.run(() => readOwnTakeFile(path, from));
+
+/// The part of the local file [path] that begins at [from].
+OwnTakePart readOwnTakeFile(String path, Duration from) {
+  final file = File(path).openSync();
+  try {
+    return readOwnTakePart(
+      file.lengthSync(),
+      (at, count) => (file..setPositionSync(at)).readSync(count),
+      from,
+    );
+  } finally {
+    file.closeSync();
+  }
+}
 
 /// The reference output for a take. It keeps its last clip in memory until the
 /// next one is staged, so a moment of silence replaces the recording as soon

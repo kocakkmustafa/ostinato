@@ -356,12 +356,14 @@ void main() {
       expect(find.byKey(const Key('listen-try-fix-repeat')), findsNothing);
     });
 
-    testWidgets('regresyon: eylemsiz ama bilgi kartları (ölçülemedi) kalır', (
+    testWidgets('regresyon: eylemsiz ama ölçülemedi bilgisi kalır', (
       tester,
     ) async {
+      // O2-096: the reason of the whole run says it, once, instead of the card.
       final s = pitchSummary([c, d, u, u, u, u, c, c]);
       await pump(tester, s, fix: fixFor(s));
-      expect(find.byKey(const Key('listen-try-fix-card')), findsOneWidget);
+      expect(find.byKey(const Key('result-heard-cause')), findsOneWidget);
+      expect(find.byKey(const Key('listen-try-fix-card')), findsNothing);
     });
   });
 }

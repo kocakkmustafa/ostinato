@@ -609,7 +609,8 @@ class PracticeResultScreen extends StatelessWidget {
                 style: hankenText(size: OstinatoType.captionPlus),
               ),
             ),
-          // The sentence above already says that sound was missing.
+          // With a cause sentence above, "not measured" would only repeat that the
+          // run could not be judged.
           for (final reason in gate.ineligible.where(
             (r) => _cause == null || r != GateIneligible.notMeasured,
           ))

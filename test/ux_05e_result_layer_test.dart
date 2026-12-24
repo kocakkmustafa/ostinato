@@ -685,7 +685,9 @@ void main() {
       }
       await t.pumpAndSettle();
       expect(find.byType(PracticeResultScreen), findsOneWidget);
-      await t.tap(find.byKey(const Key('result-retry')));
+      // O2-096: a run without a result offers "Try again" once, as its step.
+      expect(find.byKey(const Key('result-retry')), findsNothing);
+      await t.tap(find.byKey(const Key('result-next-step')));
       await t.pumpAndSettle();
       // Ready to play again on the same section.
       expect(find.byKey(const Key('practice-start')), findsOneWidget);

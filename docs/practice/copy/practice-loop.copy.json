@@ -174,22 +174,6 @@
    "tr": "En az {v0} doğru"
   },
   {
-   "en": "No sound at all reached the app from the microphone, so nothing was judged. Check the setup.",
-   "tr": "Mikrofondan uygulamaya hiç ses gelmedi, bu yüzden hiçbir şey değerlendirilmedi. Kurulumu kontrol et."
-  },
-  {
-   "en": "Part of the sound may have been missing, so this run was not judged. Try again.",
-   "tr": "Sesin bir bölümü eksik kalmış olabilir, bu yüzden bu tur değerlendirilmedi. Tekrar dene."
-  },
-  {
-   "en": "Sound reached the microphone, but I heard no note or beat where one was due, so nothing was judged. Try again; if you did play, move closer to the phone.",
-   "tr": "Mikrofona ses geldi ama beklenen yerlerde nota ya da vuruş duymadım, bu yüzden hiçbir şey değerlendirilmedi. Tekrar dene; çaldıysan telefona yaklaş."
-  },
-  {
-   "en": "I did not hear enough of this run to judge it. Check the setup, then try again.",
-   "tr": "Bu turu değerlendirecek kadar duymadım. Kurulumu kontrol et, sonra tekrar dene."
-  },
-  {
    "en": "met",
    "tr": "sağlandı"
   },

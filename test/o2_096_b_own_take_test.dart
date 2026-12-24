@@ -11,7 +11,6 @@ import 'package:ostinato/app/audio/practice_audio_lease.dart';
 import 'package:ostinato/app/practice/loop/reference_listen.dart';
 import 'package:ostinato/app/practice/own_recording/own_recording.dart';
 import 'package:ostinato/app/practice/own_recording/own_recording_copy.dart';
-import 'package:ostinato/app/practice/own_recording/own_take_part.dart';
 import 'package:ostinato/app/practice/own_recording/own_take_player.dart';
 import 'package:ostinato_audio/ostinato_audio.dart';
 
@@ -319,7 +318,7 @@ void main() {
     }
 
     test('full scale stays inside the limits of the output', () {
-      final p = readOwnTakePart(
+      final p = readOwnTakeFile(
         wav([-32768, 32767, 0], 48000).path,
         Duration.zero,
       );
@@ -329,7 +328,7 @@ void main() {
     test('another rate becomes one the output takes, equally long', () {
       for (final rate in [8000, 16000, 24000, 32000]) {
         final f = wav([for (var i = 0; i < rate; i++) i % 100], rate);
-        final p = readOwnTakePart(f.path, Duration.zero);
+        final p = readOwnTakeFile(f.path, Duration.zero);
         expect(p.sampleRate, 48000, reason: '$rate');
         expect(p.samples, hasLength(48000), reason: '$rate');
         expect(p.end, p.total);
@@ -342,11 +341,11 @@ void main() {
       addTearDown(() => dir.deleteSync(recursive: true));
       final f = File('${dir.path}/x.wav')..writeAsBytesSync(List.filled(90, 7));
       expect(
-        () => readOwnTakePart(f.path, Duration.zero),
+        () => readOwnTakeFile(f.path, Duration.zero),
         throwsFormatException,
       );
       expect(
-        () => readOwnTakePart(wav([], 48000).path, Duration.zero),
+        () => readOwnTakeFile(wav([], 48000).path, Duration.zero),
         throwsFormatException,
       );
     });
