@@ -61,6 +61,11 @@ const MotionTeenPurchasePolicy ostinatoTeenPurchasePolicy =
 /// each person turns it on for each account on each phone.
 const bool ostinatoProgressSyncAvailable = false;
 
+/// O2-158: the singing course. False also leaves its screens out of a release
+/// build; tests and debug builds keep them.
+const bool ostinatoVoiceAvailable = false;
+const bool ostinatoVoiceInBuild = ostinatoVoiceAvailable || !kReleaseMode;
+
 /// ADR-008 (SEC-OST-02, founder decision "b: parental consent flow",
 /// 2026-11-15/16): under-13 children enter through parental approval instead
 /// of the permanent age block. While false (default) the under-13 result is

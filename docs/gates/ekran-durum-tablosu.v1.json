@@ -168,6 +168,24 @@
    "yükleniyor": "lib/app/voice/voice_task_screen.dart «_s.state == null» yerel kayıt okunana dek yalnız başlık ve geri düğmesi",
    "çevrimdışı": "YOK — salt yerel ekran: ağ çağrısı yok (çevrimdışı iken davranış değişmez)"
   },
+  "VoicePartsScreen": {
+   "dosya": "lib/app/voice/voice_parts_screen.dart",
+   "tür": "menü",
+   "yol": "StageHome > list > Reader > Voice parts",
+   "boş": "lib/app/voice/voice_parts_screen.dart «VoicePartsCopy.intro» hiç bölüm geçilmemişken bölümler açık yazar, düğmeleri vardır; ezgisi yüklenemeyen parça listede çıkmaz",
+   "hata": "lib/app/voice/voice_parts_screen.dart «_unreadable» kayıt okunamazsa açıklama; bölüm açılmaz",
+   "yükleniyor": "lib/app/voice/voice_parts_screen.dart «_state != null» yerel kayıt okunana dek yalnız başlık ve geri düğmesi",
+   "çevrimdışı": "YOK — salt yerel ekran: ağ çağrısı yok (çevrimdışı iken davranış değişmez)"
+  },
+  "VoiceDrillScreen": {
+   "dosya": "lib/app/voice/voice_drill_screen.dart",
+   "tür": "menü",
+   "yol": "StageHome > list > Reader > Voice questions",
+   "boş": "YOK — sorular derste sabit",
+   "hata": "lib/app/voice/voice_drill_screen.dart «VoiceDrillCopy.unavailable» sorular açılamazsa bunu söyler, geri dönüp yeniden denemeyi önerir",
+   "yükleniyor": "lib/app/voice/voice_drill_screen.dart «_questions == null» sorular gelene dek yalnız başlık ve geri düğmesi",
+   "çevrimdışı": "YOK — salt yerel ekran: ağ çağrısı yok (çevrimdışı iken davranış değişmez)"
+  },
   "GuitarNoteObservationScreen": {
    "dosya": "lib/app/screens/guitar_note_observation_screen.dart",
    "tür": "menü",

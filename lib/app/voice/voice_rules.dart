@@ -72,6 +72,9 @@ const int kVoiceCracksPerLesson = 2;
 /// Question 19. One held note and one breath, in seconds. Our own cautious
 /// choice.
 const double kVoiceLongestNote = 6;
+
+/// Of a held note of a test, so much has to be heard.
+const double kVoiceHeldShare = 2 / 3;
 const double kVoiceLongestBreath = 10;
 
 /// Question 20. Fast runs (V5): first tempo, step, runs of one figure. Our own

@@ -19,8 +19,8 @@ protocol PracticeStagedOutput: PracticeOutputHardware {
   func isStaged(_ assetId: String) -> Bool
 }
 
-/// The longest staged reference (Dart `kMaxReferenceSeconds`).
-let maxReferenceSeconds = 40
+/// The longest staged reference (Dart `kMaxStagedSeconds`).
+let maxReferenceSeconds = 90
 
 /// F2.1: a capture attempt either only records (legacy note observation and
 /// tuner gate) or records while the same engine may play short app cues
