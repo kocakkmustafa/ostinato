@@ -41,7 +41,7 @@
       "en": "Learn the licks one at a time. Play each lick four times in a row with the click at ♩=70, then move to the next. Headphones help the microphone hear only your guitar.",
       "tr": "Lick'leri tek tek öğren. Her lick'i klikle ♩=70'te arka arkaya dört kez çal, sonra sıradakine geç. Kulaklık, mikrofonun yalnız gitarını duymasına yardım eder."
     },
-    "sequence": "E4 D4 C4 A3 | C4 A3 | A3 C4 D4 E4 | D4 E4 | D3 E3 G3 E3 | D3 C3 A2 | A4 C5 A4 G4 | E4 G4 A4",
+    "sequence": "E4 D4 C4 A3 | C4 A3:h. | A3 C4 D4 E4 | D4 E4:h. | D3 E3 G3 E3 | D3 C3 A2:h | A4 C5 A4 G4 | E4 G4 A4:h",
     "tempo": { "open": 70, "target": 70 },
     "pass": { "levelDefault": true }
   },

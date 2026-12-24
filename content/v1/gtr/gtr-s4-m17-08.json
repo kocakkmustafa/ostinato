@@ -41,7 +41,7 @@
       "en": "Play up through position 1, shift to position 2 on string 3, reach D5, then come back down and shift back to position 1. Quarter notes with the click at ♩=70.",
       "tr": "1. pozisyonda çık, 3. telde 2. pozisyona kay, Re5'e ulaş; sonra in ve 1. pozisyona geri kay. Klikle birlikte ♩=70'te dörtlüklerle çal."
     },
-    "sequence": "A2 C3 D3 E3 | G3 A3 C4 D4 | E4 G4 A4 C5 | D5 C5 A4 G4 | E4 D4 C4 A3 | G3 E3 D3 C3 | A2",
+    "sequence": "A2 C3 D3 E3 | G3 A3 C4 D4 | E4 G4 A4 C5 | D5 C5 A4 G4 | E4 D4 C4 A3 | G3 E3 D3 C3 | A2 qr hr",
     "tempo": { "open": 70, "target": 70 },
     "pass": { "levelDefault": true }
   },
