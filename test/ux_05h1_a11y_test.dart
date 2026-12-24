@@ -778,17 +778,11 @@ void main() {
               greaterThanOrEqualTo(vp.top - 0.5),
               reason: '$name ust',
             );
-            if (size.width < 330) {
-              // 320x568: govde ~35 px; iletinin BASLANGICI pencerede, kalani
-              // kaydirilir (belgede yazili sinir)
-              expect(r.top, lessThan(vp.bottom), reason: '$name baslangic');
-            } else {
-              expect(
-                r.bottom,
-                lessThanOrEqualTo(vp.bottom + 0.5),
-                reason: '$name alt',
-              );
-            }
+            expect(
+              r.bottom,
+              lessThanOrEqualTo(vp.bottom + 0.5),
+              reason: '$name alt',
+            );
             expect(scrollable.position.pixels, 0, reason: 'govde basa kaydi');
             // tek dugumlu canli bolge, etiket bir kez
             final node = t.getSemantics(msg);
