@@ -9,11 +9,11 @@
     { "en": "This checkpoint opens the next module.", "tr": "Bu geçiş sonraki modülü açar." },
     {
       "en": "The melody brings the module together: an upbeat, eighths, a dotted quarter, rests, syncopation and a tie.",
-      "tr": "Ezgi modülü birleştirir: öncü vuruş, sekizlikler, noktalı dörtlük, suslar, senkop ve bağ."
+      "tr": "Ezgi modülü birleştirir: öncü nota, sekizlikler, noktalı dörtlük, suslar, senkop ve bağ."
     },
     {
       "en": "It starts on an upbeat: two eighths, do-re, on beat 4 of bar 1. Bar 4 is syncopated. In bars 5–6, fa is tied across the bar line.",
-      "tr": "Ezgi öncü vuruşla başlar: 1. ölçünün 4. vuruşunda iki sekizlik, do-re. 4. ölçü senkopludur. 5–6. ölçülerde fa ölçü çizgisinin üstünden bağlanır."
+      "tr": "Ezgi öncü notayla başlar: 1. ölçünün 4. vuruşunda iki sekizlik, do-re. 4. ölçü senkopludur. 5–6. ölçülerde fa ölçü çizgisinin üstünden bağlanır."
     },
     {
       "en": "Breathe in the rests at the end of bars 3 and 6.",
@@ -46,7 +46,7 @@
   "safety": ["Ç", "V1"],
   "prerequisites": [],
   "selfCheck": [
-    { "en": "I came in on the upbeat in bar 1.", "tr": "1. ölçüdeki öncü vuruşta girdim." },
+    { "en": "I came in on the upbeat in bar 1.", "tr": "1. ölçüdeki öncü notada girdim." },
     {
       "en": "I held fa across the bar line in bars 5–6.",
       "tr": "5–6. ölçülerde fa'yı ölçü çizgisinin üstünden tuttum."

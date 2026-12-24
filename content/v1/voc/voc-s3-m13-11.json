@@ -39,7 +39,7 @@
     "engineSteps": ["A3", "A5"],
     "task": {
       "en": "Scan the new line for 30 seconds. Hear do and the count-in, then sing all eight bars once with the click at ♩=70 without stopping, on solfège or numbers. Sing in your own octave.",
-      "tr": "Yeni satırı 30 saniye göz gezdir. Do'yu ve giriş sayımını dinle, sonra sekiz ölçünün hepsini ♩=70'te klikle, solfejle ya da derecelerle, durmadan bir kez söyle. Kendi oktavında söyle."
+      "tr": "Yeni satıra 30 saniye göz gezdir. Do'yu ve giriş sayımını dinle, sonra sekiz ölçünün hepsini ♩=70'te klikle, solfejle ya da derecelerle, durmadan bir kez söyle. Kendi oktavında söyle."
     },
     "tempo": { "open": 70, "target": 70 },
     "pass": { "levelDefault": true }

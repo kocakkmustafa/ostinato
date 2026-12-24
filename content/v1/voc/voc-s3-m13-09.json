@@ -11,8 +11,8 @@
       "tr": "Okuduğunu adlandırmanın iki yolu var: heceler (do re mi fa sol la si) ya da numaralar (1'den 7'ye). İkisi de sabit bir notayı değil, dereceyi adlandırır."
     },
     {
-      "en": "Syllables are easy to sing because each ends on a vowel. Numbers show distance at a glance: 1 to 5 is a fifth.",
-      "tr": "Heceler kolay söylenir, çünkü her biri ünlüyle biter. Numaralar mesafeyi bir bakışta gösterir: 1'den 5'e beşlidir."
+      "en": "Syllables are easy to sing because almost every one ends on a vowel. Numbers show distance at a glance: 1 to 5 is a fifth.",
+      "tr": "Heceler kolay söylenir, çünkü neredeyse hepsi ünlüyle biter. Numaralar mesafeyi bir bakışta gösterir: 1'den 5'e beşlidir."
     },
     {
       "en": "In Turkish lessons, lower-case do, re, mi are degrees in the key; a capital with an octave number, like Do4, is a fixed note name.",
@@ -24,7 +24,7 @@
     },
     {
       "en": "The line is in F major: do is the first space. It dips to ti below do in bar 4 before it ends on do.",
-      "tr": "Satır Fa majördedir: do birinci aralıktır. 4. ölçüde do'ya bitmeden önce do'nun altındaki si'ye iner."
+      "tr": "Satır Fa majördedir: do birinci aralıktır. 4. ölçüde do'da bitmeden önce do'nun altındaki si'ye iner."
     }
   ],
   "referenceAudio": {
@@ -38,8 +38,8 @@
     "measurement": ["D", "M"],
     "engineSteps": ["A5"],
     "task": {
-      "en": "Part 1: 4 questions. Match each degree number to its syllable. Part 2: choose syllables or numbers. Hear do, then sing the four bars from the staff in that system, at your own pace. Sing in your own octave.",
-      "tr": "1. bölüm: 4 soru. Her derece numarasını hecesiyle eşleştir. 2. bölüm: heceyi ya da numarayı seç. Do'yu dinle, sonra dört ölçüyü porteden o sistemle, kendi hızında söyle. Kendi oktavında söyle."
+      "en": "Part 1: 4 questions. Match each degree number to its syllable. Part 2: choose syllables or numbers. Hear do, then sing the four bars from the staff in that system, in time with the moving line. Sing in your own octave.",
+      "tr": "1. bölüm: 4 soru. Her derece numarasını hecesiyle eşleştir. 2. bölüm: heceyi ya da numarayı seç. Do'yu dinle, sonra dört ölçüyü porteden o sistemle, ilerleyen çizgiyle birlikte söyle. Kendi oktavında söyle."
     },
     "sequence": "1-2-3-1 | 4-3-2-5 | 6-5-4-3 | 2:q 7,:q 1:h",
     "pass": { "levelDefault": true, "minCorrect": 4 },

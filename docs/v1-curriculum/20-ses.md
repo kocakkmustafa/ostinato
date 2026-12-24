@@ -128,7 +128,7 @@
 | voc-s2-m07-04 | Ties across the bar / Ölçü çizgisinde bağ | Bağlı notayı tutar | 4 ölçü · ♩=70 | M | A3+A5 | KL | — |
 | voc-s2-m07-05 | Singing in three / Üç zamanda söylemek | 3/4 ezgiyi söyler | Özgün 8 ölçü · ♩=80 | M | A3+A5 | SE | — |
 | voc-s2-m07-06 | The six-eight feel / 6/8 hissi | 6/8 ezgiyi söyler | Özgün 4 ölçü · ♩.=50 | M | A3+A5 | SE | — |
-| voc-s2-m07-07 | Upbeats / Öncü vuruş | Öncü vuruşla başlar | 4 özgün giriş · ♩=70 | M | A3+A5 | KL | — |
+| voc-s2-m07-07 | Upbeats / Öncü nota | Öncü vuruşla başlar | 4 özgün giriş · ♩=70 | M | A3+A5 | KL | — |
 | voc-s2-m07-08 | Syncopation / Senkop | Senkoplu ritmi söyler | 4 ölçü · ♩=70 | M | A3 | KL | — |
 | voc-s2-m07-09 | Rhythm and pitch together / Ritim ve perde birlikte | Ritim ve dereceleri birlikte okur | Özgün 4 ölçü · ♩=70 | M | A3+A5 | KL | — |
 | voc-s2-m07-10 | Consonants on the beat / Ünsüzleri vuruşa yerleştirmek | Ünsüzü vuruştan önce yerleştirip ünlüyü vuruşa koyar | "ta/ka/pa" 2 ölçü · ♩=80 | M | A3 | KL | — |
@@ -227,7 +227,7 @@ Ek güvenlik: tüm modül **V2**.
 | voc-s3-m12-04 | Minor third in context / Bağlamda küçük üçlü | Minör tonda küçük üçlüyü söyler | 8 görev | M | A5 | — | — |
 | voc-s3-m12-05 | Perfect fourth in minor / Minörde tam dörtlü | 5→1 dörtlüsünü minörde söyler | 6 görev | M | A5 | — | — |
 | voc-s3-m12-06 | Major sixth / Büyük altılı | Büyük altılıyı söyler | 6 görev | M | A5 | V2 | — |
-| voc-s3-m12-07 | Relative major and minor / Paralel majör ve minör | Aynı notalardan majör ve minör tonu bulur | D: 4 soru + iki gamı ardışık söyle | D+M | A5 | V2 | — |
+| voc-s3-m12-07 | Relative major and minor / İlgili majör ve minör | Aynı notalardan majör ve minör tonu bulur | D: 4 soru + iki gamı ardışık söyle | D+M | A5 | V2 | — |
 | voc-s3-m12-08 | An original minor melody / Özgün minör ezgi | Minör ezgiyi söyler | Özgün 8 ölçü · ♩=70 | M | A3+A5 | SE | — |
 | voc-s3-m12-09 | Greensleeves / Greensleeves | Geleneksel ezgiyi söyler | 16 ölçü · ♩.=50 | M | A3+A5 | SE, V2 | — |
 | voc-s3-m12-10 | God Rest You Merry, Gentlemen / God Rest You Merry, Gentlemen | Doğal minör geleneksel noel ezgisini söyler | Anacrusis + 19 ölçü · ♩=80 (yalnız ezgi; Bramley & Stainer 1871, kamu malı) | M | A3+A5 | SE, V2 | — |
@@ -256,7 +256,7 @@ Ek güvenlik: tüm modül **V2**.
 |---|---|---|---|---|---|---|---|
 | voc-s3-m14-01 | The legato line / Bağlı çizgi | Notaları boşluksuz bağlar | 1→5→1, enerji kesintisi yok | M | A3+A5 | V4 | — |
 | voc-s3-m14-02 | Light staccato / Hafif staccato | Kısa ve hafif notalar söyler | 1-3-5-3-1 · ♩=70 | M | A3+A5 | KL | — |
-| voc-s3-m14-03 | Mixing legato and staccato / Bağlı ve kesiği karıştırmak | İki artikülasyonu cümlede değiştirir | Özgün 4 ölçü · ♩=70 | M | A3+A5 | KL | — |
+| voc-s3-m14-03 | Mixing legato and staccato / Bağlı ve kesik notaları karıştırmak | İki artikülasyonu cümlede değiştirir | Özgün 4 ölçü · ♩=70 | M | A3+A5 | KL | — |
 | voc-s3-m14-04 | Accents without pushing / İtmeden vurgu | Vurguyu itmeden verir | 4 ölçü, vurgu ≥+3 dB | M | A3 | V3 | — |
 | voc-s3-m14-05 | Portamento or clean change / Kaydırma mı temiz geçiş mi | Kaydırmayı bilerek seçer | 4 aralık ×2 (kayarak / temiz) | M | A5 | — | — |
 | voc-s3-m14-06 | First agility / İlk çeviklik | 5 notalık gamı sekizlikle söyler | 1-5-1 · ♩=60→80 sekizlik | M | A3+A5 | KL, V5 | — |
@@ -311,7 +311,7 @@ Ek güvenlik: tüm modül **V2**.
 | voc-s4-m16-07 | Pentatonic call and response / Pentatonik soru-cevap | Eşliğe cevap cümlesi söyler | 4 cevap, havuz ≥%90 | M | A3+A5 | SE | — |
 | voc-s4-m16-08 | Short improvised phrases / Kısa doğaçlama cümleler | Havuzda kendi cümlesini kurar | 4 cümle, havuz ≥%90 | M | A5 | SE | — |
 | voc-s4-m16-09 | Swing eighths / Swing sekizlikler | Swing'li sekizlik söyler | 2 ölçü, oran %60–70 · ♩=80 | M | A3 | KL | — |
-| voc-s4-m16-10 | Twelve-bar blues for singers / Şarkıcılar için 12-bar blues | 12 ölçülük formu sayıp girer | D: 3 soru + 12 ölçü özgün ezgi | D+M | A3+A5 | SE | — |
+| voc-s4-m16-10 | Twelve-bar blues for singers / Şarkıcılar için 12 ölçülük blues | 12 ölçülük formu sayıp girer | D: 3 soru + 12 ölçü özgün ezgi | D+M | A3+A5 | SE | — |
 | voc-s4-m16-11 | An original blues melody / Özgün blues ezgisi | Blues ezgisini söyler | Özgün 12 ölçü · ♩=80 | M | A3+A5 | SE, V2 | — |
 | voc-s4-m16-12 | Amazing Grace (pentatonic) / Amazing Grace (pentatonik) | Pentatonik geleneksel ezgiyi söyler | Anacrusis + 14 ölçü, kişisel ton · ♩=80 (Southern Harmony 1847) | M | A3+A5 | SE, V2 | — |
 | voc-s4-m16-13 | Improvising over twelve bars / On iki ölçüde doğaçlama | Form boyunca doğaçlar | 12 ölçü, havuz ≥%90 | M | A3+A5 | SE | — |

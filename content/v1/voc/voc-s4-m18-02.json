@@ -55,8 +55,8 @@
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "When you sing your part alone, all 4 holds last about 4 seconds with a pitch spread (IQR) of 25 cents or less, each within 30 cents of its note.",
-        "tr": "Partini tek başına söylediğinde 4 tutmanın dördü de yaklaşık 4 saniye sürer; perde yayılımı (IQR) 25 cent ya da altındadır ve her biri notasına 30 cent içinde yakındır."
+        "en": "When you sing your part alone, all 4 holds last about 4 seconds with a flat pitch line, each within 30 cents of its note.",
+        "tr": "Partini tek başına söylediğinde 4 tutmanın dördü de yaklaşık 4 saniye sürer; perde çizgisi düz kalır ve her biri notasına 30 cent içinde yakındır."
       }
     }
   },

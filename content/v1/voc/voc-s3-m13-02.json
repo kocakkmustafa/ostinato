@@ -16,7 +16,7 @@
     },
     {
       "en": "Bar 1 climbs from do to fa. Bar 2 holds sol for two beats, then steps down fa, mi. Bar 3 turns around fa: fa, mi, re, mi. Bar 4 ends re to do.",
-      "tr": "1. ölçü do'dan fa'ya çıkar. 2. ölçü sol'ü iki vuruş tutar, sonra fa, mi diye iner. 3. ölçü fa çevresinde döner: fa, mi, re, mi. 4. ölçü re'den do'ya biter."
+      "tr": "1. ölçü do'dan fa'ya çıkar. 2. ölçü sol'ü iki vuruş tutar, sonra fa, mi diye iner. 3. ölçü fa çevresinde döner: fa, mi, re, mi. 4. ölçü re'den do'ya inerek biter."
     },
     {
       "en": "Mi to fa is the small step (a half step). Keep it close; the other steps here are whole steps.",
@@ -38,8 +38,8 @@
     "measurement": ["M"],
     "engineSteps": ["A5"],
     "task": {
-      "en": "Hear do, then sing the four bars from the staff on solfège or numbers, at your own pace. Only pitch is measured here. Sing in your own octave.",
-      "tr": "Do'yu dinle, sonra dört ölçüyü porteden solfejle ya da derecelerle, kendi hızında söyle. Burada yalnız perde ölçülür. Kendi oktavında söyle."
+      "en": "Hear do, then sing the four bars from the staff on solfège or numbers, in time with the moving line. Only pitch is measured here. Sing in your own octave.",
+      "tr": "Do'yu dinle, sonra dört ölçüyü porteden solfejle ya da derecelerle, ilerleyen çizgiyle birlikte söyle. Burada yalnız perde ölçülür. Kendi oktavında söyle."
     },
     "sequence": "1-2-3-4 | 5:h 4:q 3:q | 4-3-2-3 | 2:h 1:h",
     "pass": { "levelDefault": true }

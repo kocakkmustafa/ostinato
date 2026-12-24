@@ -58,8 +58,8 @@
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "Each of the three soft notes is clearly softer than your medium middle note and within 35 cents of its target. You judge the loudness by ear; the app does not measure it.",
-        "tr": "Üç hafif notanın her biri orta gürlükteki orta notandan belirgin biçimde hafif ve hedefinin 35 cent içindedir. Gürlüğe kulağınla sen karar verirsin; uygulama onu ölçmez."
+        "en": "Each of the three soft notes is clearly softer than your medium middle note and stays on its note on the pitch line. You judge the loudness by ear; the app does not measure it.",
+        "tr": "Üç hafif notanın her biri orta gürlükteki orta notandan belirgin biçimde hafif ve perde çizgisinde kendi notasında kalır. Gürlüğe kulağınla sen karar verirsin; uygulama onu ölçmez."
       }
     }
   },

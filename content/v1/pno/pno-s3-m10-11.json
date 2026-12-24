@@ -11,7 +11,7 @@
   "explanation": [
     {
       "en": "A sequence repeats a small pattern, one step higher each time. Here the pattern is three notes up the scale: C D E, then D E F, then E F G.",
-      "tr": "Sekans küçük bir kalıbı her seferinde bir basamak yukarıda tekrarlar. Burada kalıp gamda üç nota yukarıdır: Do Re Mi, sonra Re Mi Fa, sonra Mi Fa Sol."
+      "tr": "Sekans küçük bir kalıbı her seferinde bir basamak yukarıda tekrarlar. Burada kalıp, gamda yukarı doğru üç notadır: Do Re Mi, sonra Re Mi Fa, sonra Mi Fa Sol."
     },
     {
       "en": "Each note keeps the finger it has in the scale. Right hand: C4 D4 E4 is 1-2-3, D4 E4 F4 is 2-3-1, E4 F4 G4 is 3-1-2.",

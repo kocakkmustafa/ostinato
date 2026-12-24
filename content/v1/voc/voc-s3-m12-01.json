@@ -50,7 +50,7 @@
     ],
     "task": {
       "en": "After the count-in, sing the scale up and down on “la”, one note per click, and hold the last 1 for two clicks. Start at ♩=60 and move up in steps of 5 to ♩=70. Sing in your own octave.",
-      "tr": "Giriş sayımından sonra gamı “la” ile çık ve in, her klike bir nota; son 1'i iki klik tut. ♩=60'tan başla, 5'er adımla ♩=70'e çık. Kendi oktavında söyle."
+      "tr": "Giriş sayımından sonra gamı “la” ile çık ve in, her kliğe bir nota; son 1'i iki klik tut. ♩=60'tan başla, 5'er adımla ♩=70'e çık. Kendi oktavında söyle."
     },
     "sequence": "1-2-b3-4 | 5-b6-b7-8 | b7-b6-5-4 | b3-2-1:h",
     "tempo": {

@@ -38,8 +38,8 @@
     "measurement": ["M"],
     "engineSteps": ["A6"],
     "task": {
-      "en": "Play C3, C4 and C5, one at a time. Then the screen names 4 white keys in random order between C3 and C5, each with its octave number; find and play each one. Take your time; there is no click.",
-      "tr": "Do3, Do4 ve Do5'i tek tek çal. Sonra ekran Do3 ile Do5 arasında rastgele sırayla 4 beyaz tuşu oktav numarasıyla birlikte gösterir; her birini bul ve çal. Acele etme; klik yok."
+      "en": "Play C3, C4 and C5, one at a time. Then choose 4 white keys in random order between C3 and C5, name each one with its octave number, and play it. Take your time; there is no click.",
+      "tr": "Do3, Do4 ve Do5'i tek tek çal. Sonra Do3 ile Do5 arasında rastgele sırayla 4 beyaz tuş seç; her birinin adını oktav numarasıyla söyle ve çal. Acele etme; klik yok."
     },
     "pass": { "levelDefault": true }
   },

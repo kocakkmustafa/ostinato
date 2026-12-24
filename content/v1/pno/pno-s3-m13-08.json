@@ -2,13 +2,13 @@
   "id": "pno-s3-m13-08",
   "title": { "en": "Block comping on beat one", "tr": "Birinci vuruşta blok eşlik" },
   "goal": {
-    "en": "Comps eight bars of chord symbols with left-hand block chords on beat 1, using the nearest inversions, over a backing track.",
-    "tr": "Sekiz ölçülük akor sembollerine eşlik kaydı üstünde, sol elde en yakın çevrimlerle 1. vuruşta blok akor basarak eşlik eder."
+    "en": "Comps eight bars of chord symbols with left-hand block chords on beat 1, using the nearest inversions, with the click.",
+    "tr": "Sekiz ölçülük akor sembollerine klikle, sol elde en yakın çevrimlerle 1. vuruşta blok akor basarak eşlik eder."
   },
   "explanation": [
     {
-      "en": "Comping means accompanying: you play the chords while the melody happens somewhere else. Here the backing track carries the beat.",
-      "tr": "Comping eşlik etmek demektir: melodi başka yerde akarken sen akorları çalarsın. Burada vuruşu eşlik kaydı taşır."
+      "en": "Comping means accompanying: you play the chords while the melody happens somewhere else. Here the click carries the beat.",
+      "tr": "Comping eşlik etmek demektir: melodi başka yerde akarken sen akorları çalarsın. Burada vuruşu klik taşır."
     },
     {
       "en": "Play all three notes of each chord together on beat 1 and hold them for the whole bar. Lift just before the next beat 1.",
@@ -38,8 +38,8 @@
     "measurement": ["M~", "MIDI"],
     "engineSteps": ["A6p"],
     "task": {
-      "en": "Read the chart C | Am | F | G | C | F | G | C and play one left-hand block chord on each beat 1 with the backing track at ♩=70. Hold each chord for four beats.",
-      "tr": "C | Am | F | G | C | F | G | C şemasını oku ve eşlikle ♩=70'te her 1. vuruşta sol elle bir blok akor çal. Her akoru dört vuruş tut."
+      "en": "Read the chart C | Am | F | G | C | F | G | C and play one left-hand block chord on each beat 1 with the click at ♩=70. Hold each chord for four beats.",
+      "tr": "C | Am | F | G | C | F | G | C şemasını oku ve klikle ♩=70'te her 1. vuruşta sol elle bir blok akor çal. Her akoru dört vuruş tut."
     },
     "hands": {
       "left": "4/4: C3/E3/G3:w | C3/E3/A3:w | C3/F3/A3:w | B2/D3/G3:w | C3/E3/G3:w | C3/F3/A3:w | B2/D3/G3:w | C3/E3/G3:w"
@@ -53,7 +53,7 @@
   "prerequisites": [],
   "selfCheck": [
     { "en": "All three notes of each chord sounded together.", "tr": "Her akorun üç notası birlikte duyuldu." },
-    { "en": "Each chord came exactly on beat 1 with the backing.", "tr": "Her akor eşlikle tam 1. vuruşta geldi." },
+    { "en": "Each chord came exactly on beat 1 with the click.", "tr": "Her akor klikle birlikte tam 1. vuruşta geldi." },
     { "en": "Finger 5 stayed on C3 for C, Am and F.", "tr": "5. parmak C, Am ve F'de Do3'te kaldı." },
     { "en": "My shoulders stayed loose.", "tr": "Omuzlarım gevşek kaldı." }
   ],

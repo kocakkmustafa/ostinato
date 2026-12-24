@@ -72,7 +72,7 @@ v1 piyanosu **mikrofonla ölçülebilen seviyelerle** sınırlıdır. Bunu sağl
 |---|---|---|---|---|---|---|---|
 | pno-s1-m04-01 | Quarter, half and whole notes / Dörtlük, ikilik ve birlik | Süreleri alkışla ve çalarak okur | Alkış 2 ölçü + C4 ile 2 ölçü · ♩=60 | M | A3+A6 | KL | — |
 | pno-s1-m04-02 | Reading rhythm with notes / Nota ile ritmi okumak | Perde ve ritmi birlikte okur | Özgün 4 ölçü · ♩=60→70 | M | A6+A3 | KL | R: piano-08 |
-| pno-s1-m04-03 | Counting aloud while playing / Çalarken yüksek sesle saymak | Sayarak çalar (sayım ölçülmez) | Özgün 4 ölçü · ♩=60 | M | A6+A3 | KL | — |
+| pno-s1-m04-03 | Counting aloud while playing / Çalarken sesli saymak | Sayarak çalar (sayım ölçülmez) | Özgün 4 ölçü · ♩=60 | M | A6+A3 | KL | — |
 | pno-s1-m04-04 | Rests in both hands / İki elde sus | Her iki eldeki susları uygular | Özgün 4 ölçü · ♩=60 | M | A6+A3 | KL | — |
 | pno-s1-m04-05 | Three-four time and dotted notes / Üç dörtlük ve noktalı notalar | 3/4'te noktalı ikiliği çalar | Özgün 8 ölçü · ♩=70 | M | A6+A3 | KL | R: piano-20 |
 | pno-s1-m04-06 | Paired eighth notes / Çift sekizlikler | Sekizlik çiftlerini eşit çalar | Özgün 4 ölçü · ♩=60 | M | A6+A3 | KL | — |
@@ -97,13 +97,13 @@ v1 piyanosu **mikrofonla ölçülebilen seviyelerle** sınırlıdır. Bunu sağl
 | id | Başlık (EN / TR) | Hedef | Ölçülen pratik | Ölçüm | Motor | Ref/Güv | Mevcut |
 |---|---|---|---|---|---|---|---|
 | pno-s2-m05-01 | G position and moving the hand / Sol konumu ve eli taşımak | Eli G pozisyonuna taşır | G majör pentaskal sağ el · ♩=70 | M | A6+A3 | KL | R: piano-18 |
-| pno-s2-m05-02 | G pentascale, left hand / Sol el G pentaskal | Sol elle G pentaskal çalar | ♩=70 | M | A6+A3 | KL | — |
+| pno-s2-m05-02 | G pentascale, left hand / Sol elde Sol pentaskal | Sol elle G pentaskal çalar | ♩=70 | M | A6+A3 | KL | — |
 | pno-s2-m05-03 | F pentascale / Fa pentaskal | F pozisyonunu çalar | Eller ayrı · ♩=70 | M | A6+A3 | KL | — |
 | pno-s2-m05-04 | D pentascale / Re pentaskal | F♯'yi doğru yerde çalar | Eller ayrı · ♩=70 | M | A6+A3 | KL | — |
 | pno-s2-m05-05 | A pentascale / La pentaskal | C♯'yi doğru yerde çalar | Eller ayrı · ♩=70 | M | A6+A3 | KL | — |
 | pno-s2-m05-06 | E pentascale / Mi pentaskal | G♯'yi doğru yerde çalar | Eller ayrı · ♩=70 | M | A6+A3 | KL | — |
-| pno-s2-m05-07 | Minor pentascales C, G, D / C, G, D minör pentaskal | Üçüncüyü indirip minör çalar | Eller ayrı · ♩=70 | M | A6+A3 | KL | — |
-| pno-s2-m05-08 | Minor pentascales A, E, D / A, E, D minör pentaskal | Minör pentaskal üç tonda çalar | Eller ayrı · ♩=70 | M | A6+A3 | KL | — |
+| pno-s2-m05-07 | Minor pentascales C, G, D / Do, Sol, Re minör pentaskal | Üçüncüyü indirip minör çalar | Eller ayrı · ♩=70 | M | A6+A3 | KL | — |
+| pno-s2-m05-08 | Minor pentascales A, E, D / La, Mi, Re minör pentaskal | Minör pentaskal üç tonda çalar | Eller ayrı · ♩=70 | M | A6+A3 | KL | — |
 | pno-s2-m05-09 | Transposing a melody / Melodiyi taşımak | Kısa melodiyi yeni pentaskala taşır | Özgün 4 ölçü, 3 tonda · ♩=70 | M | A6+A3 | — | — |
 | pno-s2-m05-10 | Intervals from a second to a fifth / İkiliden beşliye aralıklar | Aralıkları çalar ve adlandırır | D: 8 soru + 8 aralık çal (ardışık) | D+M | A6 | — | R: piano-17 |
 | pno-s2-m05-11 | Pentascales at 100 / ♩=100'de pentaskal | Pentaskalı hızda eşit çalar | 4 ton · ♩=80→100 | M | A6+A3 | KL | — |
@@ -168,13 +168,13 @@ Ek güvenlik: tüm modül **P2**.
 |---|---|---|---|---|---|---|---|
 | pno-s2-m09-01 | Staccato, legato and accents / Staccato, legato ve aksanlar | Artikülasyon işaretlerini çalar | Özgün 4 ölçü, aksan ≥+3 dB · ♩=70 | M | A6+A3 | — | R: piano-21 |
 | pno-s2-m09-02 | Intervals by sight / Görerek aralık | Portede aralığı görüp çalar | D: 8 soru + 8 aralık | D+M | A6 | — | — |
-| pno-s2-m09-03 | Reading in C position / Do pozisyonunda okuma | Görülmemiş satırı okur | 4 görülmemiş 4 ölçü · ♩=60 | M | A6+A3 | KL | — |
-| pno-s2-m09-04 | Reading in G position / Sol pozisyonunda okuma | G pozisyonunda okur | 4 görülmemiş 4 ölçü · ♩=60 | M | A6+A3 | KL | — |
+| pno-s2-m09-03 | Reading in C position / Do konumunda okuma | Görülmemiş satırı okur | 4 görülmemiş 4 ölçü · ♩=60 | M | A6+A3 | KL | — |
+| pno-s2-m09-04 | Reading in G position / Sol konumunda okuma | G pozisyonunda okur | 4 görülmemiş 4 ölçü · ♩=60 | M | A6+A3 | KL | — |
 | pno-s2-m09-05 | Reading with hand changes / El değiştirerek okuma | Eller arasında geçen satırı okur | 4 görülmemiş 4 ölçü · ♩=60 | M | A6+A3 | KL | — |
 | pno-s2-m09-06 | Ledger lines around middle C / Orta Do çevresinde ek çizgiler | Ek çizgili notaları okur | D: 8 soru + 6 nota | D+M | A6 | — | — |
 | pno-s2-m09-07 | Keep going / Durmadan devam | Hata olsa da durmadan okur | 8 ölçü, kesinti yok · ♩=60 | M | A6+A3 | KL | — |
 | pno-s2-m09-08 | Reading in three / Üç zamanda okuma | 3/4 satırı okur | 4 görülmemiş 4 ölçü · ♩=70 | M | A6+A3 | KL | — |
-| pno-s2-m09-09 | Reading in F position / Fa pozisyonunda okuma | B♭'li satırı okur | 4 görülmemiş 4 ölçü · ♩=60 | M | A6+A3 | KL | — |
+| pno-s2-m09-09 | Reading in F position / Fa konumunda okuma | B♭'li satırı okur | 4 görülmemiş 4 ölçü · ♩=60 | M | A6+A3 | KL | — |
 | pno-s2-m09-10 | Your own practice cycle / Kendi çalışma döngün | Haftalık kısa döngü planlar | Ö plan kontrol listesi | Ö | A0 | — | R: piano-24 |
 | pno-s2-m09-11 | Sight-reading checkpoint / Deşifre geçişi | Görülmemiş 8 ölçüyü okur | Görülmemiş 8 ölçü (tek yeni nota) · ♩=66 · geçiş | M! | A6+A3 | KL | — |
 
@@ -220,7 +220,7 @@ Ek güvenlik: tüm modül **P2**.
 | pno-s3-m11-07 | A walking bass line / Yürüyen bas çizgisi | Basamaklı bas çizgisi çalar | Özgün 4 ölçü · ♩=70 | M | A6+A3 | KL | — |
 | pno-s3-m11-08 | Classical-style melody and Alberti / Klasik üslupta melodi ve Alberti | Klasik üslupta özgün parçayı çalar | Özgün 8 ölçü | M~ / MIDI | A6p | — | — |
 | pno-s3-m11-09 | Accompaniment at 80 / ♩=80'de eşlik | Kalıbı hızda sürdürür | Alberti 8 ölçü · ♩=80 | M | A6+A3 | KL | — |
-| pno-s3-m11-10 | Switching patterns through I–IV–V / I–IV–V'de kalıp değiştirmek | Akor değişiminde kalıbı korur | C–F–G–C Alberti · ♩=70 | M | A6+A3 | KL | — |
+| pno-s3-m11-10 | Switching patterns through I–IV–V / I–IV–V'te kalıp değiştirmek | Akor değişiminde kalıbı korur | C–F–G–C Alberti · ♩=70 | M | A6+A3 | KL | — |
 | pno-s3-m11-11 | Gurlitt: an accompaniment study / Gurlitt: eşlik etüdü | Gurlitt'ten seçilmiş parçayı çalar | Seçme (kamu malı) | M~ / MIDI | A6p | — | — |
 | pno-s3-m11-12 | Accompaniment checkpoint / Eşlik geçişi | Sol el kalıplarını tek başına çalar (sağ el isteğe bağlı) | Sol el 16 ölçü, 3 kalıp · ♩=80 · geçiş | M! | A6+A3 | KL | — |
 

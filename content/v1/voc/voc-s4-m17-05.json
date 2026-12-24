@@ -50,7 +50,7 @@
     ],
     "task": {
       "en": "After the count-in, sing 1-2-3-4-5-4-3-2 in eighth notes on one 'ah', two notes per click, land on 1 for two clicks, then rest. Do it four times. Start at ♩=60 or slower and get faster only when that is easy, at most to ♩=70; a slower tempo passes too. Sing in your own octave.",
-      "tr": "Giriş sayımından sonra 1-2-3-4-5-4-3-2'yi tek 'a' ile sekizliklerle, her klike iki nota söyle; 1'e iki klik in, sonra dinlen. Bunu dört kez yap. ♩=60 ya da daha yavaş başla ve ancak kolaysa hızlan, en fazla ♩=70; daha yavaş tempo da geçer. Kendi oktavında söyle."
+      "tr": "Giriş sayımından sonra 1-2-3-4-5-4-3-2'yi tek 'a' ile sekizliklerle, her kliğe iki nota söyle; 1'e iki klik in, sonra dinlen. Bunu dört kez yap. ♩=60'ta ya da daha yavaş başla ve ancak kolaysa hızlan, en fazla ♩=70; daha yavaş tempo da geçer. Kendi oktavında söyle."
     },
     "sequence": "1:e 2:e 3:e 4:e 5:e 4:e 3:e 2:e | 1:h hr | ×4",
     "tempo": {
@@ -95,7 +95,7 @@
       },
       "fix": {
         "en": "After sol, keep each note on its half of the click. Sing a few rounds at ♩=60, then return to ♩=70.",
-        "tr": "Sol'den sonra her notayı klikin kendi yarısında tut. Birkaç tur ♩=60'ta söyle, sonra ♩=70'e dön."
+        "tr": "Sol'den sonra her notayı kliğin kendi yarısında tut. Birkaç tur ♩=60'ta söyle, sonra ♩=70'e dön."
       }
     },
     {

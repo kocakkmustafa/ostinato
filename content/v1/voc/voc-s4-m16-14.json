@@ -55,7 +55,7 @@
     ],
     "task": {
       "en": "Warm up first. Parts 1 and 2: after the count-in sing each scale up and back at ♩=80, one note per click, and hold the last do for two clicks. Part 3: improvise one 12-bar chorus using only the blues scale.",
-      "tr": "Önce ısın. 1. ve 2. bölüm: giriş sayımından sonra her gamı ♩=80'de çık ve geri in, her klike bir nota; son do'yu iki klik tut. 3. bölüm: yalnız blues gamıyla 12 ölçülük bir tur doğaçla."
+      "tr": "Önce ısın. 1. ve 2. bölüm: giriş sayımından sonra her gamı ♩=80'de çık ve geri in, her kliğe bir nota; son do'yu iki klik tut. 3. bölüm: yalnız blues gamıyla 12 ölçülük bir tur doğaçla."
     },
     "sequence": "1-2-3-5 | 6-8-6-5 | 3-2-1:h | 1-b3-4-5 | b7-8-b7-5 | 4-b3-1:h",
     "tempo": {
@@ -65,8 +65,8 @@
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "Each part passes on its own. Scales: Level 4 pitch and timing accuracy. Improvisation: at least 90% of your notes are in the blues scale pool.",
-        "tr": "Her bölüm kendi başına geçer. Gamlar: Seviye 4 perde ve zamanlama ölçütü. Doğaçlama: notalarının en az %90'ı blues gamı havuzundan gelir."
+        "en": "Each part passes on its own. Scales: Level 4 pitch and timing accuracy. Improvisation: nearly all of your notes are in the blues scale pool. You judge the improvisation by ear; the app does not check it.",
+        "tr": "Her bölüm kendi başına geçer. Gamlar: Seviye 4 perde ve zamanlama ölçütü. Doğaçlama: notalarının neredeyse hepsi blues gamı havuzundan gelir. Doğaçlamaya kulağınla sen karar verirsin; uygulama onu denetlemez."
       }
     }
   },

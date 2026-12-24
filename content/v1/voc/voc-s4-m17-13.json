@@ -5,8 +5,8 @@
     "tr": "Özgün melisma etüdü"
   },
   "goal": {
-    "en": "Sings an original eight-bar study that joins eighth-note runs and two scoops, in tune and on time, from ♩=80 up to ♩=90.",
-    "tr": "Sekizlik koşuları ve iki scoop'u birleştiren özgün sekiz ölçülük bir etüdü ♩=80'den ♩=90'a kadar doğru perdede ve zamanında söyler."
+    "en": "Sings an original eight-bar study that joins eighth-note runs and two scoops, in tune and on time, from ♩=60 up to ♩=90.",
+    "tr": "Sekizlik koşuları ve iki scoop'u birleştiren özgün sekiz ölçülük bir etüdü ♩=60'tan ♩=90'a kadar doğru perdede ve zamanında söyler."
   },
   "explanation": [
     {
@@ -50,7 +50,7 @@
     ],
     "task": {
       "en": "Listen to the sample, then sing the eight bars on 'ah', with the scoops in bars 1 and 5. Breathe after bar 4. Start at ♩=60 or slower and get faster only when that is easy, at most to ♩=90; a slower tempo passes too. Sing in your own octave.",
-      "tr": "Örneği dinle, sonra sekiz ölçüyü 1. ve 5. ölçülerdeki scoop'larla 'a' ile söyle. 4. ölçüden sonra nefes al. ♩=60 ya da daha yavaş başla ve ancak kolaysa hızlan, en fazla ♩=90; daha yavaş tempo da geçer. Kendi oktavında söyle."
+      "tr": "Örneği dinle, sonra sekiz ölçüyü 1. ve 5. ölçülerdeki scoop'larla 'a' ile söyle. 4. ölçüden sonra nefes al. ♩=60'ta ya da daha yavaş başla ve ancak kolaysa hızlan, en fazla ♩=90; daha yavaş tempo da geçer. Kendi oktavında söyle."
     },
     "sequence": "1:q 3:q 5:h | 6:e 5:e 4:e 3:e 2:e 3:e 4:e 2:e | 3:q 1:q 2:h | 2:e 3:e 2:e 7,:e 1:h | 3:q 5:q 6:h | 5:e 6:e 5:e 4:e 3:e 4:e 3:e 2:e | 1:e 2:e 3:e 4:e 3:q 2:q | 1:w",
     "tempo": {
@@ -120,8 +120,8 @@
     }
   ],
   "adaptation": {
-    "en": "Sing the study without the scoops at ♩=80 first, then add them.",
-    "tr": "Etüdü önce scoop'suz ♩=80'de söyle, sonra onları ekle."
+    "en": "Sing the study without the scoops at ♩=60 first, then add them.",
+    "tr": "Etüdü önce scoop'suz ♩=60'ta söyle, sonra onları ekle."
   },
   "minutes": 15,
   "expertPending": true

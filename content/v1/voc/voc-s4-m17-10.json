@@ -6,7 +6,7 @@
   },
   "goal": {
     "en": "Alternates do and re evenly in eighth notes on one 'ah', with the click from ♩=60 up to ♩=80.",
-    "tr": "Do ile re'yi tek 'a' ile sekizliklerle, klikle ♩=60'tan ♩=80'e kadar eşit biçimde değiştirir."
+    "tr": "Do ile re'yi tek 'a' ile sekizliklerle, klikle ♩=60'tan ♩=80'e kadar eşit biçimde dönüşümlü söyler."
   },
   "explanation": [
     {
@@ -15,7 +15,7 @@
     },
     {
       "en": "Here you alternate do and re in eighth notes, two notes per click, for one bar, then land on do.",
-      "tr": "Burada do ile re'yi sekizliklerle, her klike iki nota, bir ölçü boyunca değiştirir, sonra do'ya inersin."
+      "tr": "Burada do ile re'yi sekizliklerle, her kliğe iki nota, bir ölçü boyunca dönüşümlü söyler, sonra do'ya inersin."
     },
     {
       "en": "Both notes must be heard. Keep re a full step above do; as the alternation speeds up, re tends to shrink toward do.",
@@ -50,7 +50,7 @@
     ],
     "task": {
       "en": "After the count-in, alternate 1-2 in eighth notes on one 'ah' for one bar, land on 1 for two clicks, then rest. Do it four times. Start at ♩=60 or slower and get faster only when that is easy, at most to ♩=80; a slower tempo passes too. Sing in your own octave.",
-      "tr": "Giriş sayımından sonra 1-2'yi tek 'a' ile bir ölçü boyunca sekizliklerle değiştir; 1'e iki klik in, sonra dinlen. Bunu dört kez yap. ♩=60 ya da daha yavaş başla ve ancak kolaysa hızlan, en fazla ♩=80; daha yavaş tempo da geçer. Kendi oktavında söyle."
+      "tr": "Giriş sayımından sonra 1-2'yi tek 'a' ile bir ölçü boyunca sekizliklerle dönüşümlü söyle; 1'e iki klik in, sonra dinlen. Bunu dört kez yap. ♩=60'ta ya da daha yavaş başla ve ancak kolaysa hızlan, en fazla ♩=80; daha yavaş tempo da geçer. Kendi oktavında söyle."
     },
     "sequence": "1:e 2:e 1:e 2:e 1:e 2:e 1:e 2:e | 1:h hr | ×4",
     "tempo": {
@@ -121,7 +121,7 @@
   ],
   "adaptation": {
     "en": "Alternate in quarter notes at ♩=60 first, then switch to eighths.",
-    "tr": "Önce ♩=60'ta dörtlüklerle değiştir, sonra sekizliklere geç."
+    "tr": "Önce ♩=60'ta dörtlüklerle dönüşümlü söyle, sonra sekizliklere geç."
   },
   "minutes": 10,
   "expertPending": true

@@ -38,11 +38,11 @@
     "measurement": ["M"],
     "engineSteps": ["A3", "A5"],
     "task": {
-      "en": "Listen to the sample, then sing the four bars twice on 'la'. The tempo counts dotted quarters (big beats): ♩.=50. Sing in your own octave.",
-      "tr": "Örneği dinle, sonra dört ölçüyü 'la' ile iki kez söyle. Tempo noktalı dörtlükleri (büyük vuruşları) sayar: ♩.=50. Kendi oktavında söyle."
+      "en": "Listen to the sample, then sing the four bars twice on 'la'. The tempo counts dotted quarters (big beats): ♩.=50; the screen counts quarter notes, so the same speed shows there as 75 BPM. Sing in your own octave.",
+      "tr": "Örneği dinle, sonra dört ölçüyü 'la' ile iki kez söyle. Tempo noktalı dörtlükleri (büyük vuruşları) sayar: ♩.=50; ekran dörtlükleri sayar, bu yüzden aynı hız orada 75 BPM olarak görünür. Kendi oktavında söyle."
     },
     "sequence": "3/4: 1:q 2:e 3:q 4:e | 5:q. 3:q. | 4:e 3:e 2:e 3:q 2:e | 1:q. q.r | ×2",
-    "tempo": { "open": 50, "target": 50 },
+    "tempo": { "open": 75, "target": 75 },
     "pass": { "levelDefault": true }
   },
   "fallback": "selfCheck",

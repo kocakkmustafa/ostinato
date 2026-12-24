@@ -181,6 +181,7 @@ Not shown to anybody, and so not in the table: `pass.text`, `commonErrors`, `ada
 | M1 | Sings ten mixed intervals up and down, at least eight within 40 cents. | s2-m06-13 |
 | H8 | Warm up with the anchors before you start: do-re, do-mi, mi-sol, do-fa, do-sol. | s2-m06-13 |
 | M1 | The microphone checks your timing here. | s2-m07-01 +3 |
+| M5 | The tempo counts dotted quarters (big beats): ♩.=50; the screen counts quarter notes, so the same speed shows there as 75 BPM. | s2-m07-06 +2 |
 | M5 | The microphone hears where the vowel starts. | s2-m07-10 |
 | H3 | Don't shout or whisper to make the contrast. | s2-m08-01 |
 | M5 | The app follows only your pitch. | s2-m08-01 |
@@ -290,8 +291,8 @@ Not shown to anybody, and so not in the table: `pass.text`, `commonErrors`, `ada
 | M3 | The app saves the new notes, and later lessons place exercises inside them. | s4-m15-09 |
 | M3 | Then look at today's new limit on screen. | s4-m15-09 |
 | H3 | My soft notes were clear, not whispered. | s4-m15-11 |
-| M2 | Holds four notes in the middle of the comfortable range for 4 to 6 seconds each, with a flat pitch line. | s4-m15-12 |
-| M3 | The app picks four notes from the middle of your saved range. | s4-m15-12 |
+| M2 | Holds four notes in the comfortable range for 4 to 6 seconds each, with a flat pitch line. | s4-m15-12 |
+| M3 | The app picks four notes in your saved range and keeps away from its edges. | s4-m15-12 |
 | H6 | Fatigue signs and cool-down | s4-m15-13 |
 | H6 | Recognises signs of vocal fatigue and ends a session with a soft humming cool-down. | s4-m15-13 |
 | H6 | Signs of fatigue: a voice that feels heavy, a scratchy throat, notes that need more effort than at the start, or a top note that keeps getting lower. | s4-m15-13 |
@@ -305,7 +306,7 @@ Not shown to anybody, and so not in the table: `pass.text`, `commonErrors`, `ada
 | T1 | My throat stayed loose during the slides. | s4-m16-06 |
 | M8 | Time is free here; the app shows your pitch line and judges nothing. | s4-m16-08 |
 | M8 | The app checks your notes here, not how much you swing; you judge the swing by ear. | s4-m16-09 |
-| M5 | First answer 3 on-screen questions about the form: put the three lines in order, or name the chord in a given bar. | s4-m16-10 |
+| M5 | First answer 3 on-screen questions about the form: pick the row of chords for a given line, or name the chord in a given bar. | s4-m16-10 |
 | M8 | The app checks where you land, not how you get there. | s4-m17-01 |
 | M8 | The pitch line shows where you land; nothing is scored here. | s4-m17-09 |
 | T1 | The movement is in the pitch, not in the jaw or the throat. | s4-m17-10 |

@@ -1,6 +1,6 @@
 {
   "id": "pno-s2-m09-03",
-  "title": { "en": "Reading in C position", "tr": "Do pozisyonunda okuma" },
+  "title": { "en": "Reading in C position", "tr": "Do konumunda okuma" },
   "goal": {
     "en": "Reads four new four-bar lines in C position and plays each one once at ♩=60 without hearing it first.",
     "tr": "Do konumunda dört yeni dört ölçülük diziyi okur ve her birini önceden dinlemeden ♩=60'ta bir kez çalar."

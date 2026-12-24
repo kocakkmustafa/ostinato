@@ -498,8 +498,8 @@ void main() {
     // O2-131 adds 3 (UsageEventCopy): 12076 + 3 = 12079.
     // O2-095, all lesson texts read again: changed texts get new ids, texts
     // that became equal share one: 12079, counted.
-    // O2-095, lesson texts read whole: 12073, counted.
-    expect(appMessageIds, hasLength(12073));
+    // O2-095, lesson texts read whole: 12069, counted.
+    expect(appMessageIds, hasLength(12069));
     final ids = appMessageIds.values.toSet();
     for (final locale in ostinatoSupportedLocales) {
       final tag = canonicalLanguageTag(locale);

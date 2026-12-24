@@ -12,7 +12,7 @@
     },
     {
       "en": "Count one bar in with the click, in your head or quietly aloud, and keep counting while you sing.",
-      "tr": "Klikle bir ölçü say, içinden ya da sessizce sesli, ve söylerken saymaya devam et."
+      "tr": "Klikle bir ölçü say, içinden ya da alçak sesle, ve söylerken saymaya devam et."
     },
     {
       "en": "If a note slips, don't go back. Come in on the next beat with the next note; the next beat is a fresh start.",
@@ -39,7 +39,7 @@
     "engineSteps": ["A3", "A5"],
     "task": {
       "en": "Scan the eight bars for 30 seconds. Hear do and the count-in, then sing all eight bars once with the click at ♩=70 without stopping. Sing in your own octave.",
-      "tr": "Sekiz ölçüyü 30 saniye göz gezdir. Do'yu ve giriş sayımını dinle, sonra sekiz ölçünün hepsini ♩=70'te klikle durmadan bir kez söyle. Kendi oktavında söyle."
+      "tr": "Sekiz ölçüye 30 saniye göz gezdir. Do'yu ve giriş sayımını dinle, sonra sekiz ölçünün hepsini ♩=70'te klikle durmadan bir kez söyle. Kendi oktavında söyle."
     },
     "sequence": "1-2-3-1 | 5:h 4:q 3:q | 2:q 3:e 4:e 5:q 3:q | 2:h hr | 3-4-5-6 | 5:q 3:q 4:q 2:q | 3:q 2:e 1:e 2:q 7,:q | 1:h. qr",
     "tempo": { "open": 70, "target": 70 },
@@ -64,11 +64,11 @@
     {
       "error": {
         "en": "Couldn't hear several notes after a slip.",
-        "tr": "Bir kaymadan sonra birkaç notayı duyamadım."
+        "tr": "Bir hatadan sonra birkaç notayı duyamadım."
       },
       "fix": {
         "en": "You stopped to fix a note. Let it go and come in on the next beat; keep counting through the slip.",
-        "tr": "Bir notayı düzeltmek için durdun. Onu bırak ve sonraki vuruşta gir; kayma sırasında da saymaya devam et."
+        "tr": "Bir notayı düzeltmek için durdun. Onu bırak ve sonraki vuruşta gir; hata sırasında da saymaya devam et."
       }
     },
     {

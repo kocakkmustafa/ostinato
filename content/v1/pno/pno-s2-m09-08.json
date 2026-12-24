@@ -57,8 +57,8 @@
     {
       "error": { "en": "Correct note, but early.", "tr": "Doğru nota, ama erken." },
       "fix": {
-        "en": "The bar was counted in four out of habit, or a dotted half was cut short. Count \"1 2 3\" aloud and hold long notes to the next \"1\".",
-        "tr": "Ölçü alışkanlıkla dörtte sayılmış ya da noktalı ikilik kısa kesilmiş. Sesli \"1 2 3\" say ve uzun notaları sonraki \"1\"e kadar tut."
+        "en": "A dotted half was cut short. Count \"1 2 3\" aloud and hold long notes to the next \"1\".",
+        "tr": "Noktalı ikilik kısa kesilmiş. Sesli \"1 2 3\" say ve uzun notaları sonraki \"1\"e kadar tut."
       }
     },
     {

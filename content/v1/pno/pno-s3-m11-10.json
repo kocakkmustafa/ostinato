@@ -2,7 +2,7 @@
   "id": "pno-s3-m11-10",
   "title": {
     "en": "Switching patterns through I–IV–V",
-    "tr": "I–IV–V'de kalıp değiştirmek"
+    "tr": "I–IV–V'te kalıp değiştirmek"
   },
   "goal": {
     "en": "Keeps the Alberti bass going through C, F, G and C with the left hand at ♩=70, changing chords without a gap.",
@@ -96,8 +96,8 @@
         "tr": "Doğru nota, ama geç."
       },
       "fix": {
-        "en": "The first note of the new chord is late. Move only the fingers that change; finger 5 or the thumb stays where it is.",
-        "tr": "Yeni akorun ilk notası geç. Yalnız değişen parmakları taşı; 5. parmak ya da başparmak yerinde kalır."
+        "en": "The first note of the new chord is late. Move only the fingers that change: from C to F finger 5 stays, from G to C the thumb stays.",
+        "tr": "Yeni akorun ilk notası geç. Yalnız değişen parmakları taşı: C'den F'ye 5. parmak, G'den C'ye başparmak yerinde kalır."
       }
     },
     {

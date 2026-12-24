@@ -73,8 +73,8 @@
   "prerequisites": [],
   "selfCheck": [
     {
-      "en": "Every note was the same length and the same loudness.",
-      "tr": "Her nota aynı uzunlukta ve aynı gürlükteydi."
+      "en": "Every eighth was the same length.",
+      "tr": "Her sekizlik aynı uzunluktaydı."
     },
     {
       "en": "My wrist stayed level and loose.",
@@ -97,7 +97,7 @@
       },
       "fix": {
         "en": "The eighths rush at speed. Lighten the thumb and listen for the click on beats 1 and 3, where the bottom note falls.",
-        "tr": "Hızda sekizlikler aceleye geliyor. Başparmağı hafiflet ve alt notanın düştüğü 1. ve 3. vuruşlarda kliki dinle."
+        "tr": "Hızda sekizlikler aceleye geliyor. Başparmağı hafiflet ve alt notanın düştüğü 1. ve 3. vuruşlarda kliği dinle."
       }
     },
     {

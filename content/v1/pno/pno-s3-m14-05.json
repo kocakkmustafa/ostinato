@@ -11,7 +11,7 @@
   "explanation": [
     {
       "en": "The left hand is a slower bass line below the melody, written in the bass clef.",
-      "tr": "Sol el, ezginin altında daha yavaş ilerleyen bir bas çizgisidir ve fa anahtarında yazılır."
+      "tr": "Sol el, melodinin altında daha yavaş ilerleyen bir bas çizgisidir ve fa anahtarında yazılır."
     },
     {
       "en": "Long notes still need counting. Count 1-2-3 through every dotted half note and release on time.",
@@ -94,8 +94,8 @@
         "tr": "Doğru nota, ama erken."
       },
       "fix": {
-        "en": "A long note was cut short. Count the beats aloud and move only on \"1\".",
-        "tr": "Bir uzun nota kısa kesildi. Vuruşları sesli say ve yalnız \"1\"de ilerle."
+        "en": "A long note was cut short. Count the beats aloud and hold the note to the end of its last beat.",
+        "tr": "Bir uzun nota kısa kesildi. Vuruşları sesli say ve notayı son vuruşunun sonuna kadar tut."
       }
     },
     {

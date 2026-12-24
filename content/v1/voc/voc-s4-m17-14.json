@@ -23,7 +23,7 @@
     },
     {
       "en": "Breathe at the end of each phrase. If you miss a note, keep going and sing the next one on its click. Do not restart.",
-      "tr": "Her cümlenin sonunda nefes al. Bir notayı kaçırırsan devam et ve sonrakini kendi klikinde söyle. Baştan başlama."
+      "tr": "Her cümlenin sonunda nefes al. Bir notayı kaçırırsan devam et ve sonrakini kendi kliğinde söyle. Baştan başlama."
     },
     {
       "en": "Keep the voice light all the way through. If the throat tightens or you get tired, end the lesson for today.",
@@ -54,7 +54,7 @@
     ],
     "task": {
       "en": "Listen to the sample, then sing the sixteen bars on 'ah', with the scoops and fall-offs in the bars named above. Start at ♩=60 or slower and get faster only when that is easy, at most to ♩=90; a slower tempo passes too.",
-      "tr": "Örneği dinle, sonra on altı ölçüyü yukarıda adı geçen ölçülerdeki scoop'lar ve düşüşlerle 'a' ile söyle. ♩=60 ya da daha yavaş başla ve ancak kolaysa hızlan, en fazla ♩=90; daha yavaş tempo da geçer."
+      "tr": "Örneği dinle, sonra on altı ölçüyü yukarıda adı geçen ölçülerdeki scoop'lar ve düşüşlerle 'a' ile söyle. ♩=60'ta ya da daha yavaş başla ve ancak kolaysa hızlan, en fazla ♩=90; daha yavaş tempo da geçer."
     },
     "sequence": "1:q 2:q 3:h | 4:e 3:e 2:e 3:e 4:e 5:e 4:e 3:e | 2:q 3:e 2:e 1:h | 7,:q 2:q 1:h | 3:q 4:q 5:h | 6:e 5:e 4:e 5:e 6:e 5:e 4:e 3:e | 4:q 3:e 2:e 3:h | 2:w | 5:q 6:q 5:h | 4:e 5:e 4:e 3:e 2:e 3:e 4:e 5:e | 6:h 5:e 4:e 3:q | 2:e 3:e 2:e 1:e 2:h | 1:q 3:q 5:h | 6:e 5:e 4:e 3:e 4:e 5:e 6:e 5:e | 4:e 3:e 2:e 3:e 2:q 7,:q | 1:w",
     "tempo": {
@@ -64,8 +64,8 @@
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "Level 4 pitch and timing accuracy. Each scoop settles on its note within 200 ms, and each fall-off starts only after the note's full length.",
-        "tr": "4. seviye perde ve zamanlama ölçütü. Her scoop notasına 200 ms içinde yerleşir ve her düşüş ancak notanın tam süresinden sonra başlar."
+        "en": "Level 4 pitch and timing accuracy. Each scoop settles on its note quickly, and each fall-off starts only after the note's full length. You judge the scoops and fall-offs by ear; the app does not measure them.",
+        "tr": "Seviye 4 perde ve zamanlama ölçütü. Her scoop notasına çabucak yerleşir ve her düşüş ancak notanın tam süresinden sonra başlar. Scoop'lara ve düşüşlere kulağınla sen karar verirsin; uygulama onları ölçmez."
       }
     }
   },
