@@ -1572,7 +1572,6 @@
 "735872ad40690d4e":"Anderer Ton: außerhalb des Vorrats.",
 "d0353d6ca2c30d2f":"Suche einen ruhigeren Ort und halte das Handy etwa eine Armlänge entfernt.",
 "10161f9a8b80dbae":"Test Stufe 2",
-"dcd0ea41a6d6a576":"Suche einen ruhigeren Ort, halte das Handy nah und benutze für die Begleitung Kopfhörer.",
 "4c5ebecb4cb6e0fe":"Hoch und tief meinen hier die Tonhöhe, nicht die Lautstärke. Ein leiser Ton kann hoch sein und ein lauter Ton tief.",
 "f1ffb741b2f5a579":"Andere Antwort: Der lautere Ton wurde als höher gewählt.",
 "8ff9eef9282f8dd0":"Ignoriere die Lautstärke und höre auf dünn oder voll. Spiele beide Töne noch einmal ab.",
@@ -1685,7 +1684,6 @@
 "550e597c1411b62a":"Checkpoint Pentatonik",
 "610db78688b8d276":"Wenn du dich verlierst, zähle weiter und steige in Takt 5 oder Takt 9 wieder ein.",
 "7432cbb03b83d0e8":"Gerade Achtel teilen jeden Schlag in zwei gleiche Hälften: 1-und-2-und.",
-"17c46cdd0504b064":"Das Swing-Verhältnis gibt an, wie viel vom Schlag die erste Achtel einnimmt. Gerade sind 50 %; das Triolen-Feeling liegt bei etwa 67 %. Ziele auf 60–70 %.",
 "22508f4241635c25":"Jedes Paar klang lang-kurz, nicht gleichmäßig.",
 "9028fbe920a00694":"Checkpoint Harmonik",
 "8ed9be10b3417e48":"Test Stufe 3",
@@ -2505,6 +2503,8 @@
 "3847682b62720ed4":"Ich habe nach einem Patzer weitergespielt.",
 "1fe29deaba490ae5":"Richtig, aber zu gerade: Swing-Verhältnis unter 60 %.",
 "5fd0ef577047ac55":"Richtig, aber zu punktiert: Swing-Verhältnis über 70 %.",
-"5a98052c3699bbe0":"Ganz- und Halbtonschritte"
+"5a98052c3699bbe0":"Ganz- und Halbtonschritte",
+"0627a7c6f3b15316":"Das Swing-Verhältnis gibt an, wie viel vom Schlag die erste Achtel einnimmt. Gerade sind 50 %; das Triolen-Feeling liegt bei etwa 67 %. Ziele auf 60–70 %.",
+"9c9fcce21df8f7b2":"Eine kurze Akkordfolge transponieren"
 }
 }

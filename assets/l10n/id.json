@@ -1565,7 +1565,6 @@
 "735872ad40690d4e":"Nada lain: di luar kumpulan.",
 "d0353d6ca2c30d2f":"Cari tempat yang lebih tenang dan jaga ponsel kira-kira sejauh satu lengan.",
 "10161f9a8b80dbae":"Tes Level 2",
-"dcd0ea41a6d6a576":"Cari tempat yang lebih tenang, letakkan ponsel di dekatmu, dan pakai headphone untuk iringan.",
 "4c5ebecb4cb6e0fe":"Tinggi dan rendah di sini berarti tinggi nada, bukan volume. Nada yang lembut bisa tinggi dan nada yang keras bisa rendah.",
 "f1ffb741b2f5a579":"Jawaban lain: nada yang lebih keras dipilih sebagai yang lebih tinggi.",
 "8ff9eef9282f8dd0":"Abaikan volume dan dengarkan apakah tipis atau dalam. Putar ulang kedua nada.",
@@ -1678,7 +1677,6 @@
 "550e597c1411b62a":"Pos pemeriksaan pentatonik",
 "610db78688b8d276":"Jika kamu tersesat, terus hitung dan masuk kembali pada birama 5 atau birama 9.",
 "7432cbb03b83d0e8":"Not seperdelapan lurus membagi setiap ketukan menjadi dua bagian yang sama: 1-dan-2-dan.",
-"17c46cdd0504b064":"Rasio swing adalah seberapa banyak bagian ketukan yang diambil not seperdelapan pertama. Lurus adalah 50%; nuansa triol sekitar 67%. Bidiklah 60–70%.",
 "22508f4241635c25":"Setiap pasang terdengar panjang-pendek, tidak rata.",
 "9028fbe920a00694":"Pos pemeriksaan harmoni",
 "8ed9be10b3417e48":"Tes Level 3",
@@ -2498,6 +2496,8 @@
 "3847682b62720ed4":"Aku terus bermain setelah tergelincir.",
 "1fe29deaba490ae5":"Sudah tepat, tetapi terlalu lurus: rasio swing di bawah 60%.",
 "5fd0ef577047ac55":"Sudah tepat, tetapi terlalu bertitik: rasio swing di atas 70%.",
-"5a98052c3699bbe0":"Satu nada penuh dan setengah nada"
+"5a98052c3699bbe0":"Satu nada penuh dan setengah nada",
+"0627a7c6f3b15316":"Rasio swing adalah seberapa banyak bagian ketukan yang diambil not seperdelapan pertama. Lurus adalah 50%; nuansa triol sekitar 67%. Bidiklah 60–70%.",
+"9c9fcce21df8f7b2":"Pindahkan progresi pendek"
 }
 }

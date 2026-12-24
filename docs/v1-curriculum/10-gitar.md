@@ -239,7 +239,7 @@
 | gtr-s3-m12-04 | Pattern p-i-m-i / p-i-m-i kalıbı | İkinci kalıbı çalar | G ve Em · ♩=50→60 | M | A2+A3 | KL | — |
 | gtr-s3-m12-05 | The pinch / Çimdik | Bas ve üst teli aynı anda çalar | p+a, C ve Am · ♩=60 | M | A3+A4 | KL | — |
 | gtr-s3-m12-06 | Alternating bass / Değişen bas | Başparmakla kök ve beşliyi değiştirir | C, G · ♩=60 | M | A2+A3 | KL | R: j.fingerstyle.alternating_bass |
-| gtr-s3-m12-07 | Broken-chord patterns / Arpej örüntüleri | Klasik sağ el arpejlerini çalar | Giuliani Op. 1'i örnek alan 4 kalıp · ♩=60 | M | A2+A3 | KL | R: j.fingerstyle.arpeggio |
+| gtr-s3-m12-07 | Broken-chord patterns / Arpej kalıpları | Klasik sağ el arpejlerini çalar | Giuliani Op. 1'i örnek alan 4 kalıp · ♩=60 | M | A2+A3 | KL | R: j.fingerstyle.arpeggio |
 | gtr-s3-m12-08 | Fingerpicking through changes / Akor geçişinde parmak | Kalıbı bozmadan akor değiştirir | C–Am–Dm–G · ♩=60 | M | A2+A3 | SE | — |
 | gtr-s3-m12-09 | Melody above bass / Bas üzerinde melodi | Başparmak bası üstünde melodi çalar | Özgün 4 ölçü · ♩=60 | M | A2+A3+A4 | — | R: j.fingerstyle.melody_bass |
 | gtr-s3-m12-10 | Tone and dynamics with fingers / Parmakla ton ve dinamik | Parmakla p ve f arasında geçer | p/f 2'şer ölçü, fark ≥5 dB | M | A3 | — | — |
@@ -274,7 +274,7 @@
 | gtr-s3-m14-03 | Cmaj7, Amaj7 and Dmaj7 / Cmaj7, Amaj7 ve Dmaj7 | Majör 7'lileri çalar | Her biri ×4 tel tel | M | A4 | — | — |
 | gtr-s3-m14-04 | I, IV and V in a key / Tonda I, IV ve V | Dört tonda ana akorları bulup çalar | G, C, D, A tonlarında I–IV–V · ♩=70 | D+M | A3+A4 | — | R: j.harmony.key_chords |
 | gtr-s3-m14-05 | The vi chord and common progressions / vi akoru ve yaygın ilerlemeler | Dört yaygın ilerlemeyi çalar | I–V–vi–IV, I–vi–IV–V, vi–IV–I–V, ii–V–I · ♩=70 | M | A3+A4 | SE | — |
-| gtr-s3-m14-06 | Move a short progression / Kısa diziyi başka tona taşı | İlerlemeyi yeni tona aktarır | G→D, C→A · ♩=70 | M | A3+A4 | — | R: j.harmony.transpose |
+| gtr-s3-m14-06 | Move a short progression / Kısa ilerlemeyi başka tona taşı | İlerlemeyi yeni tona aktarır | G→D, C→A · ♩=70 | M | A3+A4 | — | R: j.harmony.transpose |
 | gtr-s3-m14-07 | Capo and transposition / Kapo ve transpozisyon | Kapoyla hedef tona uyar | Kapo 2, 3, 5; sesli ton doğrulaması | M | A1+A4 | — | — |
 | gtr-s3-m14-08 | Sevenths and your own chart / Yedililer ve kendi çizelgen | 7'li akorlu çizelge yazıp çalar | D: çizelge kur + 8 ölçü · ♩=70 | D+M | A3+A4 | SE | R: j.harmony.sevenths_chart |
 | gtr-s3-m14-09 | Hearing chord quality / Akor rengini duymak | Majör, minör ve 7'liyi kulaktan ayırır, sonra çalar | D: 10 soru + duyduğunu çal | D+M | A4 | — | — |
@@ -298,7 +298,7 @@
 | id | Başlık (EN / TR) | Hedef | Ölçülen pratik | Ölçüm | Motor | Ref/Güv | Mevcut |
 |---|---|---|---|---|---|---|---|
 | gtr-s4-m15-01 | Preparing the barre / Barre hazırlığı | İşaret parmağı ve başparmak dengesini kurar | Ö kontrol listesi + 1. perde barre, tel tel 6 tel | M+Ö | A4 | G2 | — |
-| gtr-s4-m15-02 | Full F major / Tam Fa majör | E-şekli F'yi temiz çalar | F ×4, tel tel (eksik tel geri bildirimi) | M | A4 | G2 | — |
+| gtr-s4-m15-02 | Full F major / Tam F majör | E-şekli F'yi temiz çalar | F ×4, tel tel (eksik tel geri bildirimi) | M | A4 | G2 | — |
 | gtr-s4-m15-03 | E-shape minor / E-şekli minör | Fm, Gm, Am(5) çalar | Her biri ×4 | M | A4 | G2 | — |
 | gtr-s4-m15-04 | E-shape dominant seventh / E-şekli dominant 7'li | F7, G7, A7(5) çalar | Her biri ×4 | M | A4 | G2 | — |
 | gtr-s4-m15-05 | Root names on string six / Altıncı telde kök adları | Kökten barre konumunu bulur | D: 6 soru + G(3), A(5), C(8) | D+M | A4 | — | — |
@@ -378,13 +378,13 @@
 | gtr-s4-m19a-05 | Travis through changes / Geçişlerde Travis | Kalıbı bozmadan akor değiştirir | C–Am–F–G 8 ölçü · ♩=60→70 | M | A2+A3 | SE | — |
 | gtr-s4-m19a-06 | Pinches in Travis / Travis'te çimdik | Kalıba çimdik ekler | 4 ölçü · ♩=60 | M | A3+A4 | KL | — |
 | gtr-s4-m19a-07 | Hammer-ons and pull-offs / Çekiç ve çekme | Fingerstyle'da legato kullanır | 4 özgün figür · ♩=60 | M | A2+A3 | — | — |
-| gtr-s4-m19a-08 | Slides in fingerstyle / Fingerstyle'da kaydırma | Kaydırmayla iki notayı bağlar | 4 figür, başlangıç ve hedef nota | M | A2 | — | — |
+| gtr-s4-m19a-08 | Slides in fingerstyle / Parmak stilinde kaydırma | Kaydırmayla iki notayı bağlar | 4 figür, başlangıç ve hedef nota | M | A2 | — | — |
 | gtr-s4-m19a-09 | Natural harmonics / Doğal flajoleler | 12., 7. ve 5. perde flajoletlerini çalar | 18 flajolet (6 tel × 3 perde) | M | A2 | — | — |
 | gtr-s4-m19a-10 | Rest stroke and free stroke / Dayanarak ve serbest vuruş | İki vuruşu ses rengi ve gürlükle ayırır | Ö + iki vuruş arası göreli dB | M+Ö | A3 | — | — |
 | gtr-s4-m19a-11 | Right-hand studies after Giuliani / Giuliani'yi örnek alan sağ el etütleri | Op. 1'i örnek alan arpej çalışmalarını çalar | 4 arpej · ♩=60→72 | M | A2+A3 | KL | — |
 | gtr-s4-m19a-12 | Greensleeves with thumb bass / Başparmak basıyla Greensleeves | Geleneksel ezgiyi kendi düzenlememizle çalar | 16 ölçü (Ostinato düzenlemesi) · ♩.=40 | M | A2+A3 | — | — |
 | gtr-s4-m19a-13 | Sor: a progressive lesson / Sor: aşamalı bir ders | Sor Op. 60'tan seçilmiş dersi çalar | Op. 60'tan bir ders (kamu malı) · ♩=60 | M | A2+A3 | — | — |
-| gtr-s4-m19a-14 | Drop D tuning / Drop D akort | 6. teli D2'ye indirip bas riff'i çalar | Akort ±5 c + özgün 4 ölçü · ♩=70 | M | A1+A2+A3 | — | — |
+| gtr-s4-m19a-14 | Drop D tuning / Drop D akordu | 6. teli D2'ye indirip bas riff'i çalar | Akort ±5 c + özgün 4 ölçü · ♩=70 | M | A1+A2+A3 | — | — |
 | gtr-s4-m19a-15 | Melody–bass balance / Melodi–bas dengesi | Melodiyi bastan güçlü çalar | Ö denge kontrolü + 8 ölçü zamanlama | M+Ö | A2+A3 | — | — |
 | gtr-s4-m19a-16 | Arranging a folk melody / Halk ezgisi düzenlemek | Geleneksel ezgiye bas ekler | Scarborough Fair ezgisi + bas, 16 ölçü · ♩=70 | M | A2+A3 | — | — |
 | gtr-s4-m19a-17 | Carcassi: an easy piece / Carcassi: kolay bir parça | Carcassi Op. 59'dan seçilmiş parçayı çalar | 16 ölçü (kamu malı) · ♩=66 | M | A2+A3 | — | — |

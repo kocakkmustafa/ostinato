@@ -42,8 +42,8 @@
     "measurement": ["D", "M"],
     "engineSteps": ["A3", "A4"],
     "task": {
-      "en": "First answer 3 on-screen questions about the form: put the three lines in order, or name the chord in a given bar. Then play the 12 bars at a steady tempo, four down strums per bar, and count the bars aloud.",
-      "tr": "Önce biçimle ilgili ekrandaki 3 soruyu yanıtla: üç satırı sıraya koy ya da verilen ölçünün akorunu söyle. Sonra 12 ölçüyü sabit tempoda çal; ölçü başına dört aşağı vuruş yap ve ölçüleri sesli say."
+      "en": "First answer 3 on-screen questions about the form: pick the row of chords for a given line, or name the chord in a given bar. Then play the 12 bars at a steady tempo, four down strums per bar, and count the bars aloud.",
+      "tr": "Önce biçimle ilgili ekrandaki 3 soruyu yanıtla: verilen satırın akorlarını seç ya da verilen ölçünün akorunu söyle. Sonra 12 ölçüyü sabit tempoda çal; ölçü başına dört aşağı vuruş yap ve ölçüleri sesli say."
     },
     "sequence": "4/4: A7 | A7 | A7 | A7 | D7 | D7 | A7 | A7 | E7 | D7 | A7 | E7",
     "tempo": { "open": 70, "target": 70 },
@@ -91,7 +91,7 @@
   ],
   "adaptation": {
     "en": "Strum once per bar on beat 1 and count the four beats aloud, then return to four strums.",
-    "tr": "Her ölçüde 1. vuruşta bir kez vur ve dört vuruşu sesli say; sonra ölçü başına dört aşağı vuruşa dön."
+    "tr": "Her ölçünün 1. vuruşunda akoru bir kez tara ve dört vuruşu sesli say; sonra ölçü başına dört aşağı vuruşa dön."
   },
   "legacy": "R: guitar.journey.harmony.blues_form",
   "minutes": 15,

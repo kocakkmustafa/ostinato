@@ -57,7 +57,7 @@
   "commonErrors": [
     {
       "error": { "en": "Correct note, but early.", "tr": "Doğru nota, ama erken." },
-      "fix": { "en": "At higher tempos you rush ahead of the click. Lean on beats 1 and 3 to lock in.", "tr": "Yüksek tempolarda klikin önüne geçiyorsun. Oturmak için 1. ve 3. vuruşa yüklen." }
+      "fix": { "en": "At higher tempos you rush ahead of the click. Lean on beats 1 and 3 to lock in.", "tr": "Yüksek tempolarda kliğin önüne geçiyorsun. Oturmak için 1. ve 3. vuruşa yüklen." }
     },
     {
       "error": { "en": "Couldn't hear.", "tr": "Duyamadım." },

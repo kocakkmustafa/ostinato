@@ -8,15 +8,15 @@
   "explanation": [
     {
       "en": "The 12-bar form in A: A7 for bars 1–4, D7 for bars 5–6, A7 for bars 7–8, then E7, D7, A7, E7.",
-      "tr": "La'da 12 ölçülük form: 1–4. ölçüler A7, 5–6. ölçüler D7, 7–8. ölçüler A7, sonra E7, D7, A7, E7."
+      "tr": "La'da 12 ölçülük biçim: 1–4. ölçüler A7, 5–6. ölçüler D7, 7–8. ölçüler A7, sonra E7, D7, A7, E7."
     },
     {
       "en": "The solo has three four-bar phrases. Bars 1–4 ask a question with a bend and repeat it with a release. Bars 5–8 climb to C5 and D5 over D7 and come back to A3.",
-      "tr": "Solo üç dört ölçülük cümleden oluşur. 1–4. ölçüler bir bend'le soru sorar ve onu bir bırakmayla tekrarlar. 5–8. ölçüler D7 üstünde Do5 ve Re5'e çıkar ve La3'e döner."
+      "tr": "Solo, her biri dört ölçülük üç cümleden oluşur. 1–4. ölçüler bir bend'le soru sorar ve onu bir bırakmayla tekrarlar. 5–8. ölçüler D7 üstünde Do5 ve Re5'e çıkar ve La3'e döner."
     },
     {
       "en": "Bars 9–12 answer: two bends to E4 over E7, a pull-off back to A3, and a chromatic walk C3–D3–D♯3–E3 that leads back to the top of the form.",
-      "tr": "9–12. ölçüler cevap verir: E7 üstünde Mi4'e iki bend, La3'e dönen bir çekme ve formun başına götüren Do3–Re3–Re♯3–Mi3 kromatik yürüyüşü."
+      "tr": "9–12. ölçüler cevap verir: E7 üstünde Mi4'e iki bend, La3'e dönen bir çekme ve biçimin başına götüren Do3–Re3–Re♯3–Mi3 kromatik yürüyüşü."
     },
     {
       "en": "Notice the target notes. Each phrase ends on a note of the chord under it: A3 over A7 in bars 4 and 8, E3 over E7 in bar 12.",
@@ -78,8 +78,8 @@
     }
   ],
   "adaptation": {
-    "en": "Learn the solo one four-bar phrase at a time at ♩=60, with the backing looped.",
-    "tr": "Soloyu ♩=60'ta, eşliği döngüleyerek her seferinde bir dört ölçülük cümle olarak öğren."
+    "en": "Learn the solo one four-bar phrase at a time at ♩=60.",
+    "tr": "Soloyu ♩=60'ta, her seferinde dört ölçülük bir cümle olarak öğren."
   },
   "minutes": 20,
   "expertPending": true

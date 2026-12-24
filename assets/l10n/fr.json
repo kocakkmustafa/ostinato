@@ -1572,7 +1572,6 @@
 "735872ad40690d4e":"Autre note : en dehors du groupe.",
 "d0353d6ca2c30d2f":"Trouve un endroit plus calme et garde le téléphone à peu près à bout de bras.",
 "10161f9a8b80dbae":"Test du niveau 2",
-"dcd0ea41a6d6a576":"Trouve un endroit plus calme, garde le téléphone près de toi et utilise un casque pour l'accompagnement.",
 "4c5ebecb4cb6e0fe":"Aigu et grave désignent ici la hauteur, pas le volume. Une note douce peut être aiguë et une note forte peut être grave.",
 "f1ffb741b2f5a579":"Réponse différente : la note la plus forte a été choisie comme la plus aiguë.",
 "8ff9eef9282f8dd0":"Ignore le volume et écoute si c'est fin ou profond. Réécoute les deux notes.",
@@ -1685,7 +1684,6 @@
 "550e597c1411b62a":"Point de contrôle pentatonique",
 "610db78688b8d276":"Si tu te perds, continue de compter et reviens à la mesure 5 ou à la mesure 9.",
 "7432cbb03b83d0e8":"Les croches droites coupent chaque temps en deux moitiés égales : 1-et-2-et.",
-"17c46cdd0504b064":"Le ratio de swing, c'est la part du temps que prend la première croche. Droit, c'est 50 % ; le feeling de triolet est d'environ 67 %. Vise 60–70 %.",
 "22508f4241635c25":"Chaque paire sonnait longue-courte, pas égale.",
 "9028fbe920a00694":"Point de contrôle de l'harmonie",
 "8ed9be10b3417e48":"Test du niveau 3",
@@ -2505,6 +2503,8 @@
 "3847682b62720ed4":"J'ai continué après un accroc.",
 "1fe29deaba490ae5":"Juste, mais trop droit : ratio de swing inférieur à 60 %.",
 "5fd0ef577047ac55":"Juste, mais trop pointé : ratio de swing supérieur à 70 %.",
-"5a98052c3699bbe0":"Tons et demi-tons"
+"5a98052c3699bbe0":"Tons et demi-tons",
+"0627a7c6f3b15316":"Le ratio de swing, c'est la part du temps que prend la première croche. Droit, c'est 50 % ; le feeling de triolet est d'environ 67 %. Vise 60–70 %.",
+"9c9fcce21df8f7b2":"Transposer une courte progression"
 }
 }

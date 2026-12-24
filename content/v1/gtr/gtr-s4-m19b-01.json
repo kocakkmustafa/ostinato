@@ -23,8 +23,8 @@
       "tr": "Kulaklık amfisi senin kulağın içindir. Telefon kulaklığını duymaz; yine tellerin sesini dinler. Kulaklık sesini düşük tut."
     },
     {
-      "en": "This test opens measured feedback for the whole electric track. If you change guitar, room or setup later, run it again.",
-      "tr": "Bu test elektro kolun tamamında ölçülü geri bildirimi açar. Sonra gitarı, odayı ya da kurulumu değiştirirsen testi yeniden yap."
+      "en": "This test shows whether the app hears your guitar well enough for the lessons where it listens. If you change guitar, room or setup later, run it again.",
+      "tr": "Bu test, uygulamanın dinlediği dersler için gitarını yeterince iyi duyup duymadığını gösterir. Sonra gitarı, odayı ya da kurulumu değiştirirsen testi yeniden yap."
     }
   ],
   "referenceAudio": {
@@ -45,8 +45,8 @@
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "At most 1 of the 12 plucks is 'Couldn't hear', and every heard string is Correct. If not, the app suggests moving the phone closer or using a small amp at low volume, then you retake the test.",
-        "tr": "12 çekişin en fazla 1'i 'Duyamadım' olur ve duyulan her tel Doğru çıkar. Olmazsa uygulama telefonu yaklaştırmayı ya da düşük seviyede küçük bir amfi kullanmayı önerir, sonra testi yeniden yaparsın."
+        "en": "At most 1 of the 12 plucks is 'Couldn't hear', and every heard string is Correct. If not, move the phone closer or use a small amp at low volume, then retake the test.",
+        "tr": "12 çekişin en fazla 1'i 'Duyamadım' olur ve duyulan her tel Doğru çıkar. Olmazsa telefonu yaklaştır ya da düşük seviyede küçük bir amfi kullan, sonra testi yeniden yap."
       }
     }
   },

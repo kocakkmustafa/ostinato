@@ -1,6 +1,6 @@
 {
   "id": "gtr-s4-m19a-08",
-  "title": { "en": "Slides in fingerstyle", "tr": "Fingerstyle'da kaydırma" },
+  "title": { "en": "Slides in fingerstyle", "tr": "Parmak stilinde kaydırma" },
   "goal": {
     "en": "Joins two notes with a slide in four figures and lands on each target note.",
     "tr": "Dört figürde iki notayı kaydırmayla bağlar ve her hedef notaya ulaşır."
@@ -39,7 +39,7 @@
     "engineSteps": ["A2"],
     "task": {
       "en": "Play each figure twice in your own time. 1 string 3, frets 2→4 (A3 to B3). 2 string 2, frets 3→5 (D4 to E4). 3 string 2, frets 5→3 (E4 to D4). 4 open E2 with the thumb, then string 4, frets 2→5 (E3 to G3). A spaced slash marks a slide.",
-      "tr": "Her figürü kendi hızında iki kez çal. 1 3. tel, 2→4. perde (La3'ten Si3'e). 2 2. tel, 3→5. perde (Re4'ten Mi4'e). 3 2. tel, 5→3. perde (Mi4'ten Re4'e). 4 başparmakla açık Mi2, sonra 4. tel, 2→5. perde (Mi3'ten Sol3'e). Boşluklu eğik çizgi kaydırmayı gösterir."
+      "tr": "Her figürü kendi hızında iki kez çal. 1: 3. tel, 2→4. perde (La3'ten Si3'e). 2: 2. tel, 3→5. perde (Re4'ten Mi4'e). 3: 2. tel, 5→3. perde (Mi4'ten Re4'e). 4: başparmakla açık Mi2, sonra 4. tel, 2→5. perde (Mi3'ten Sol3'e). Boşluklu eğik çizgi kaydırmayı gösterir."
     },
     "sequence": "1: A3 / B3 ×2 · 2: D4 / E4 ×2 · 3: E4 / D4 ×2 · 4: E2 E3 / G3 ×2",
     "pass": { "levelDefault": true }

@@ -56,7 +56,7 @@
   "commonErrors": [
     {
       "error": { "en": "Different note: E3 heard on a beat that needs C3.", "tr": "Farklı nota: Do3 beklenen vuruşta Mi3 duyuldu." },
-      "fix": { "en": "The thumb landed one string too high. Rest it on string 5 just before beat 1 of each bar.", "tr": "Başparmak bir tel yukarı düştü. Her ölçünün 1. vuruşundan hemen önce onu 5. tele dayandır." }
+      "fix": { "en": "The thumb landed one string too high. Rest it on string 5 just before beat 1 of each bar.", "tr": "Başparmak bir ince tele düştü. Her ölçünün 1. vuruşundan hemen önce onu 5. tele dayandır." }
     },
     {
       "error": { "en": "Correct, but early.", "tr": "Doğru, ama erken." },

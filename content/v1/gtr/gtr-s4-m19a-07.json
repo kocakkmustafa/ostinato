@@ -64,7 +64,7 @@
     },
     {
       "error": { "en": "Correct, but late.", "tr": "Doğru, ama geç." },
-      "fix": { "en": "The legato note drags. Count the eighths aloud; the hammered note falls on the beat.", "tr": "Legato notası sürükleniyor. Sekizlikleri sesli say; çekiçle çıkan nota vuruşa düşer." }
+      "fix": { "en": "The legato note drags. Count the eighths aloud; in figures 1 and 2 the legato note falls on the beat, in figures 3 and 4 on the 'and'.", "tr": "Legato notası sürükleniyor. Sekizlikleri sesli say; legato notası 1. ve 2. figürde vuruşa, 3. ve 4. figürde 've'ye düşer." }
     }
   ],
   "adaptation": {

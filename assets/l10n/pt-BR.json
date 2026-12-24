@@ -1572,7 +1572,6 @@
 "735872ad40690d4e":"Outra nota: fora do conjunto.",
 "d0353d6ca2c30d2f":"Procure um lugar mais silencioso e mantenha o celular a mais ou menos um braço de distância.",
 "10161f9a8b80dbae":"Teste do Nível 2",
-"dcd0ea41a6d6a576":"Procure um lugar mais silencioso, mantenha o celular por perto e use fones de ouvido no acompanhamento.",
 "4c5ebecb4cb6e0fe":"Agudo e grave aqui significam altura, não volume. Uma nota suave pode ser aguda e uma nota forte pode ser grave.",
 "f1ffb741b2f5a579":"Outra resposta: a nota mais forte foi escolhida como mais aguda.",
 "8ff9eef9282f8dd0":"Ignore o volume e ouça se é fina ou profunda. Ouça as duas notas de novo.",
@@ -1685,7 +1684,6 @@
 "550e597c1411b62a":"Ponto de controle da pentatônica",
 "610db78688b8d276":"Se você se perder, continue contando e volte no compasso 5 ou no compasso 9.",
 "7432cbb03b83d0e8":"Colcheias retas dividem cada tempo em duas metades iguais: 1-e-2-e.",
-"17c46cdd0504b064":"A proporção de swing é quanto do tempo a primeira colcheia ocupa. Reta é 50%; a sensação de tercina é cerca de 67%. Mire em 60–70%.",
 "22508f4241635c25":"Cada par soou longa-curta, não igual.",
 "9028fbe920a00694":"Ponto de controle de harmonia",
 "8ed9be10b3417e48":"Teste do nível 3",
@@ -2505,6 +2503,8 @@
 "3847682b62720ed4":"Continuei tocando depois de um deslize.",
 "1fe29deaba490ae5":"Certo, mas reto demais: proporção de swing abaixo de 60%.",
 "5fd0ef577047ac55":"Certo, mas pontuado demais: proporção de swing acima de 70%.",
-"5a98052c3699bbe0":"Tons e semitons"
+"5a98052c3699bbe0":"Tons e semitons",
+"0627a7c6f3b15316":"A proporção de swing é quanto do tempo a primeira colcheia ocupa. Reta é 50%; a sensação de tercina é cerca de 67%. Mire em 60–70%.",
+"9c9fcce21df8f7b2":"Transponha uma progressão curta"
 }
 }

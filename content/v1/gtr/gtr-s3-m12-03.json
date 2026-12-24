@@ -98,8 +98,8 @@
         "tr": "Doğru nota, ama geç."
       },
       "fix": {
-        "en": "Finger 3 is needed only for the bass C3. Move it to Am right after the last thumb note of the C bar.",
-        "tr": "3. parmak yalnız bas Do3 için gerekir. C ölçüsündeki son başparmak notasından hemen sonra onu Am'ye taşı."
+        "en": "Finger 3 is needed only for the bass C3. Move it to Am right after the last note of the C bar.",
+        "tr": "3. parmak yalnız bas Do3 için gerekir. C ölçüsünün son notasından hemen sonra onu Am'ye taşı."
       }
     },
     {
