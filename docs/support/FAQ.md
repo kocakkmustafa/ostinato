@@ -3,84 +3,120 @@
 This file is the source text for the public Ostinato support page of Yula Lab. The website team publishes it; the website is built in another repository.
 
 - Languages: English and Turkish are written here. The other 12 app languages are not written in this file.
-- Checked against: `main` `22a0930d`, app version `2.0.0+13` (`pubspec.yaml:19`). The shared account code (repository `motion-core`, pinned at `d8d63cc9` in `pubspec.yaml:45`) is written below as `core:`; the paths after `core:` are inside `packages/motion_account/lib/src/`.
+- Checked against: `main` `74e8b70d`, app version `2.0.0+13` (`pubspec.yaml:19`), as a release build (switches in `lib/app/ostinato_release_policy.dart`). The shared account code (repository `motion-core`, pinned at `81ce82bf` in `pubspec.yaml:50`) is written below as `core:`; the paths after `core:` are inside `packages/motion_account/lib/src/`.
 - The `Source:` lines under each answer are for maintainers. They are not part of the public page. Do not publish them.
 - Rule: an answer is changed in the same pull request as the behaviour it describes.
 - Lesson numbers are not written here on purpose: the count lives in `tool/count_lessons.py` and a gate watches README and store text.
 
 ---
 
+## How to open Settings (shown above the questions)
+
+**EN.** To open Settings, tap "Setup" on the main screen, then "Settings".
+
+**TR.** Ayarlar'ı açmak için ana ekranda "Ayar"a, sonra "Ayarlar"a dokun.
+
+Source: `lib/app/stage/stage_copy.dart:12,141`, `lib/app/stage/device_layer.dart:167-172`. If the answers are ever shown one by one, repeat this line in answers 5, 9, 12, 13 and 17.
+
 ## 1. What is Ostinato, and which instruments and courses are open?
 
-**EN.** Ostinato is a music practice app by Yula Lab. The microphone listens to the notes you play and the rhythms you clap and shows what it heard. In this version the guitar course and the ear training course are open, and the tuner is available. The voice and piano courses are not open in this version. The number of lessons is shown in the app.
+**EN.** Ostinato is a music practice app by Yula Lab. The microphone listens to the notes you play and the rhythms you clap, and the app shows what it heard. In this version the guitar course and the ear training course are open. The tuner is open too. The voice and piano courses are not open in this version. Each course page shows how many lessons the course has.
 
-**TR.** Ostinato, Yula Lab'ın müzik pratiği uygulamasıdır. Mikrofon çaldığın notaları ve alkışladığın ritimleri dinler, ne duyduğunu gösterir. Bu sürümde gitar kursu ve kulak eğitimi kursu açıktır, akort aleti de kullanılabilir. Ses (vokal) ve piyano kursları bu sürümde açık değildir. Ders sayısı uygulamanın içinde gösterilir.
+**TR.** Ostinato, Yula Lab'ın müzik pratiği uygulamasıdır. Mikrofon çaldığın notaları ve alkışladığın ritimleri dinler, uygulama ne duyduğunu gösterir. Bu sürümde gitar kursu ve kulak eğitimi kursu açıktır. Akort aleti de açıktır. Ses (vokal) ve piyano kursları bu sürümde açık değildir. Her kursun sayfası, kursta kaç ders olduğunu gösterir.
 
-Source: `lib/app/ostinato_release_policy.dart:14` (`ostinatoOpenInstruments = {'guitar'}`), `:21` (ear training open), `lib/app/screens/library_screen.dart:219-225` (tuner entry), `lib/app/screens/v1_home_copy.dart:20-23` (what the microphone listens to). Lesson count: `python3 tool/count_lessons.py` run on this main, output not copied here.
+Source: `lib/app/ostinato_release_policy.dart:15` (`ostinatoOpenInstruments = {'guitar'}`), `:22` (ear training open), `lib/app/screens/library_screen.dart:197-206` and `lib/app/stage/other_practice_layer.dart:111-116` (tuner entries), `lib/app/screens/v1_home_copy.dart:20-23` (what the microphone listens to). Lesson count on the course page: `lib/app/practice/loop/v1_course_copy.dart:10-17`, shown at `lib/app/practice/loop/v1_practice_list_screen.dart:585`.
 
 ## 2. Is Ostinato on the App Store and Google Play?
 
-**EN.** Ostinato is offered in the App Store. Whether it is offered for your device and country is shown on the store page of your phone's store.
+**EN.** Ostinato is offered in the App Store. Your phone's store page shows whether it is offered for your device and country.
 
-**TR.** Ostinato App Store'da sunulur. Cihazında ve ülkende sunulup sunulmadığı, telefonunun mağaza sayfasında görünür.
+**TR.** Ostinato App Store'da sunulur. Cihazında ve ülkende sunulup sunulmadığını telefonunun mağaza sayfası gösterir.
 
-Source: `docs/store/listing.json:58` (`$urlWhy`: the live App Store record read back on 2026-12-03, version 1.0.2). Google Play listing state and whether 2.0 is public: not verified.
+Source: `docs/store/listing.json:3` (`$status`) and `:58` (`$urlWhy`: the live App Store record read back on 2026-12-03, version 1.0.2). The stores were not read again for this check. Google Play listing state and whether 2.0 is public: not verified.
 
 ## 3. Does Ostinato replace a teacher?
 
-**EN.** No. Ostinato is a practice tool: it listens to what you play and shows what it heard. No music teacher has signed off the lesson content, and the app says so ("No outside expert has reviewed the lessons."). It works next to lessons with a teacher.
+**EN.** No. Ostinato is a practice tool: it listens to what you play and shows what it heard. No music teacher has approved the lesson content. The app says this too: "No outside expert has reviewed the lessons." You can use it alongside lessons with a teacher.
 
-**TR.** Hayır. Ostinato bir pratik aracıdır: çaldığını dinler ve ne duyduğunu gösterir. Ders içeriğini bir müzik öğretmeni onaylamış değildir ve uygulama bunu söyler ("Dersleri dışarıdan bir uzman gözden geçirmedi."). Bir öğretmenle yapılan çalışmanın yanında kullanılabilir.
+**TR.** Hayır. Ostinato bir pratik aracıdır: çaldığını dinler ve ne duyduğunu gösterir. Ders içeriğini bir müzik öğretmeni onaylamadı. Uygulama da bunu söyler: "Dersleri dışarıdan bir uzman gözden geçirmedi." Bir öğretmenle yaptığın derslerin yanında kullanabilirsin.
 
-Source: `lib/app/screens/settings_copy.dart:14-22` (the honest label), shown in the lesson reader at `lib/app/practice/loop/v1_lesson_reader_screen.dart:391`.
+Source: `lib/app/screens/settings_copy.dart:14-22` (the honest label), shown in the lesson reader at `lib/app/practice/loop/v1_lesson_reader_screen.dart:587-599` and in Settings, "About this build".
 
 ## 4. What is free, and what needs a membership?
 
-**EN.** In the guitar course and the ear training course, level 1 is free. Later levels need a membership. The tuner is free. You can use the free lessons without an account. An account is needed to start a membership or to restore one. A membership belongs to your account, so it is valid on every device where you sign in.
+**EN.** Level 1 of the guitar course and level 1 of the ear training course are free. Later levels need a membership. The tuner is free. You can use the free lessons and the tuner without an account. You need an account to start or restore a membership. The membership is tied to your account, so it works on every device where you sign in.
 
-**TR.** Gitar kursunda ve kulak eğitimi kursunda 1. seviye ücretsizdir. Sonraki seviyeler üyelik ister. Akort aleti ücretsizdir. Ücretsiz dersleri hesapsız kullanabilirsin. Üyelik başlatmak ya da geri yüklemek için hesap gerekir. Üyelik hesabına bağlıdır, bu yüzden giriş yaptığın her cihazda geçerlidir.
+**TR.** Gitar kursunun 1. seviyesi ve kulak eğitimi kursunun 1. seviyesi ücretsizdir. Sonraki seviyeler üyelik ister. Akort aleti ücretsizdir. Ücretsiz dersleri ve akort aletini hesapsız kullanabilirsin. Üyelik başlatmak ya da geri yüklemek için hesap gerekir. Üyelik hesabına bağlıdır, bu yüzden giriş yaptığın her cihazda geçerlidir.
 
-Source: `lib/app/course_access.dart:15-18` (free stage `s1` per course), `:25-33` (a lesson outside the free stages is paid), `lib/app/screens/library_screen.dart:219` (tuner "a free tool"), `lib/app/membership_copy.dart:6-10` (membership tied to the account, works on every device where you sign in). Practice without an account: `lib/app/practice/loop/practice_progress_store.dart:259-268` and `lib/app/screens/settings_screen.dart:506-512` keep a local record when there is no account id. No sign-in is needed before the first screen: the identity gate admits a signed-out user as a guest (`core:motion_identity_gate.dart:250-257,266-269`, wrapped around the app at `lib/main.dart:76`), and free lessons open in that state (`lib/app/course_access.dart:64-66`).
+Source: `lib/app/course_access.dart:15-18` (free stage `s1` per course), `:25-34` (a lesson outside the free stages is paid), `:68-77` (free lessons open without a membership question), `lib/app/screens/library_screen.dart:197` (tuner is free), `lib/app/membership_copy.dart:7-10` (membership tied to the account). Practice without an account: `lib/app/practice/loop/practice_progress_store.dart:450-460` keeps a local record when there is no account id. A signed-out user is admitted as a guest: `core:motion_identity_gate.dart:279-300`.
 
 ## 5. How do I restore a purchase?
 
-**EN.** Open the membership page and tap "Restore purchases". Sign in first with the account you want the membership on: the app asks you to sign in or create an account before it restores. If you deleted the account you bought the membership with, the app may ask you to choose this button to use the store subscription with your account: it moves the membership to the account you are signed in with now.
+**EN.** Open Settings, tap "Membership", then tap "Restore purchases". If you are not signed in, the app first asks you to sign in or create an account. Use the account that should have the membership. The app then looks for your purchases and checks them. If the membership does not appear, tap "Refresh status". If you deleted the account you bought the membership with, the app may ask you to tap "Restore purchases" to use the store subscription with the account you are signed in to now.
 
-**TR.** Üyelik sayfasını aç ve "Satın almaları geri yükle"ye dokun. Önce üyeliğin olmasını istediğin hesapla giriş yap: geri yüklemeden önce giriş yapmanı ya da hesap oluşturmanı ister. Üyeliği satın aldığın hesabı sildiysen uygulama, mağaza aboneliğini hesabında kullanmak için bu düğmeye dokunmanı isteyebilir: düğme üyeliği şu an giriş yaptığın hesaba taşır.
+**TR.** Ayarlar'ı aç, "Üyelik"e dokun, sonra "Satın almaları geri yükle"ye dokun. Giriş yapmadıysan uygulama önce giriş yapmanı ya da hesap oluşturmanı ister. Üyeliğin olmasını istediğin hesabı kullan. Uygulama sonra satın almalarını arar ve doğrular. Üyelik görünmüyorsa "Durumu yenile"ye dokun. Üyeliği satın aldığın hesabı sildiysen uygulama, mağaza aboneliğini şu an giriş yaptığın hesapta kullanmak için "Satın almaları geri yükle"ye dokunmanı isteyebilir.
 
-Source: `lib/app/ostinato_membership_page.dart` (`_restore`, sign-in first; the button is at the end of the plan list), `lib/app/membership_copy.dart` (`restoreRequired`, server answer 409 `purchase_restore_required`). Label text comes from Core (`MotionAccountString.restorePurchases`, Turkish at `core:motion_account_localizations.dart:1427`).
+Source: `lib/app/ostinato_membership_page.dart:689-715` (`_restore`), `:517-564` (sign-in first), `:971-978` (the two buttons), `:870-882` (`restoreRequired` shown), `lib/app/membership_copy.dart:43-48` (`restoreRequired`, server answer 409 `purchase_restore_required`). Texts from Core: `core:motion_account_localizations.dart:1450-1452` (button), `:1466` (refresh), `:1083,1099,1117` (looking, found, failed). What the server does with a restored purchase: edge function not in this repo, not verified.
 
 ## 6. How do I cancel my subscription?
 
-**EN.** Subscriptions are managed by the store, not by the app. On the membership page, tap "Manage subscription in the store": it opens the subscription page of the App Store or Google Play, where you can cancel. Deleting your account does not cancel a store subscription; cancel it in the store as well.
+**EN.** The store manages subscriptions, not the app. On the membership page, tap "Manage subscription in the store". This opens the subscription page of the App Store or Google Play, where you can cancel. Deleting your account does not cancel a store subscription. Cancel it in the store as well.
 
-**TR.** Abonelikleri uygulama değil mağaza yönetir. Üyelik sayfasında "Mağazada aboneliği yönet"e dokun: App Store ya da Google Play'in abonelik sayfasını açar, iptali orada yaparsın. Hesabını silmek mağaza aboneliğini iptal etmez; onu mağazada ayrıca iptal et.
+**TR.** Abonelikleri uygulama değil mağaza yönetir. Üyelik sayfasında "Mağazada aboneliği yönet"e dokun. App Store'un ya da Google Play'in abonelik sayfası açılır, iptali orada yapabilirsin. Hesabını silmek mağaza aboneliğini iptal etmez. Onu mağazada ayrıca iptal et.
 
-Source: `lib/app/ostinato_membership_page.dart:32-39` (store subscription URLs by platform), `:695-700` (button; label `core:motion_account_localizations.dart:1459-1460`); account deletion text `core:motion_account_localizations.dart:1557-1559`.
+Source: `lib/app/ostinato_membership_page.dart:37-41` (store subscription URLs by platform), `:979-985` (button; label `core:motion_account_localizations.dart:1482-1484`); account deletion text `core:motion_account_localizations.dart:1581-1583` and `lib/app/account_removal/account_removal_copy.dart:55-58`.
 
 ## 7. The app says my purchase is linked to another account
 
-**EN.** The message is: "This purchase is linked to another account. To use it, sign in with the account you bought it with." The store purchase was first used on a different Yula Lab account. Sign in with that account and the membership is available there. The app opens nothing else from this message.
+**EN.** The message is: "This purchase is linked to another account. To use it, sign in with the account you bought it with." It means that the store purchase is linked to a different Yula Lab account. Sign in with that account to use the membership. The message does not move the membership to another account.
 
-**TR.** Mesaj şöyle: "Bu abonelik başka bir hesaba bağlı. Kullanmak için satın aldığın hesapla giriş yap." Mağaza satın alımı daha önce başka bir Yula Lab hesabında kullanılmış. O hesapla giriş yaparsan üyelik orada kullanılabilir. Bu mesaj uygulamada başka bir şey açmaz.
+**TR.** Mesaj şöyle: "Bu abonelik başka bir hesaba bağlı. Kullanmak için satın aldığın hesapla giriş yap." Bu, mağazadaki satın almanın başka bir Yula Lab hesabına bağlı olduğu anlamına gelir. Üyeliği kullanmak için o hesapla giriş yap. Bu mesaj üyeliği başka bir hesaba taşımaz.
 
-Source: `lib/app/membership_copy.dart:36-41` (ticket OST-189, server answer 409 `purchase_account_conflict`), shown at `lib/app/ostinato_membership_page.dart:633-634`, set at `:552-556`. How the server picks the "first" account: edge function not in this repo, not verified; the answer keeps to what the message says.
+Source: `lib/app/membership_copy.dart:36-41` (ticket OST-189, server answer 409 `purchase_account_conflict`), shown at `lib/app/ostinato_membership_page.dart:883-889`, set at `:781-788`. How the server links a purchase to an account: edge function not in this repo, not verified; the answer keeps to what the message says.
 
 ## 8. Is my audio sent anywhere? When does the app use the microphone?
 
-**EN.** The app asks for microphone permission the first time something is measured (setup, tuner or lesson). While you practise, the microphone listens to the notes you play and the rhythms you clap. The app's own text says audio is processed on this device and is not uploaded or sent. What you play is not recorded, with one exception that is off by default: in Settings you can turn on listening back to your own recording. If you turn it on, one practice run is saved as a temporary audio file (WAV) in this device's temporary storage. The file is deleted when the next run starts, when a run fails or is abandoned, when you leave the lesson, and when the app goes to the background. If the app closes unexpectedly, leftover files are removed the next time the app opens. The app's own text says the file is not uploaded. The app's own text says that stopping, leaving the screen, changing account or moving the app to the background closes the microphone. If the app cannot confirm that the microphone closed, it says so and asks you to check the phone's microphone indicator and to close the app if the indicator stays on. Without microphone permission you can still read the lessons and use the self-checks.
+**EN.** The app asks for microphone permission the first time something is measured: in setup, in the tuner or in a lesson. While you practise, the microphone listens to the notes you play and the rhythms you clap. In Settings the app says: "Audio is processed on this device and is not uploaded".
 
-**TR.** Uygulama mikrofon iznini, bir şey ilk kez ölçüldüğünde (kurulum, akort aleti ya da ders) ister. Pratik yaparken mikrofon çaldığın notaları ve alkışladığın ritimleri dinler. Uygulamanın kendi metni sesin bu cihazda işlendiğini, yüklenmediğini ve gönderilmediğini söyler. Çaldığın kaydedilmez; varsayılan olarak kapalı tek bir istisna vardır: Ayarlar'dan kendi kaydını dinlemeyi açabilirsin. Açarsan bir pratik turu, bu cihazın geçici alanında geçici bir ses dosyası (WAV) olarak tutulur. Dosya sonraki tur başladığında, bir tur hata verdiğinde ya da yarıda bırakıldığında, dersten çıktığında ve uygulama arka plana alındığında silinir. Uygulama beklenmedik biçimde kapanırsa artakalan dosyalar bir sonraki açılışta silinir. Uygulamanın kendi metni dosyanın yüklenmediğini söyler. Uygulamanın kendi metni, durdurmanın, ekrandan çıkmanın, hesap değiştirmenin ya da uygulamayı arka plana almanın mikrofonu kapattığını söyler. Uygulama mikrofonun kapandığını doğrulayamazsa bunu söyler; telefonun mikrofon göstergesine bakmanı, gösterge açık kalırsa uygulamayı kapatmanı ister. Mikrofon izni olmadan da dersleri okuyabilir ve öz-kontrolleri kullanabilirsin.
+What you play is not recorded unless you turn on "Listen to my own recording" in Settings. It is off by default. When it is on, the app keeps up to the first three minutes of a practice run as a temporary, unencrypted audio file on this device, so you can listen to it. The app does not upload this file. It deletes the file when you start the next run, when a run fails or is abandoned, when you leave the lesson, and when the app goes to the background. If the app closes unexpectedly, it deletes the file the next time it opens.
 
-Source: `lib/app/screens/v1_home_copy.dart:20-23` and `lib/app/screens/settings_copy.dart:9-12` (the app's own wording), `ios/Runner/Info.plist:50` (iOS permission text), `lib/app/audio/mic_permission_gate.dart:53-68` (permission request), `lib/app/practice/own_recording/own_recording.dart:11-20` (temporary WAV, deletion points, sweep at launch, called at `lib/main.dart:50`; the "closure not confirmed" texts are in `lib/app/app_message_ids.dart:767,3516,6632,9408`), `lib/app/practice/own_recording/own_recording_preference.dart:6,22` (off by default), `lib/app/screens/settings_screen.dart:401-410,455-470` (the switch). Limits of the proof, from `docs/store/PRIVACY-DECLARATIONS-2.0.md:28`: the test `test/ost_p0_02_egress_test.dart` finds no network call in the audio and practice sources and none while a fake microphone runs, but it does not cover native code, isolates or plugins, and no on-device capture was done. That is why the answer quotes the app's own statement per item and carries no blanket claim.
+The app closes the microphone when you stop, leave the screen, change account or move the app to the background. If your phone's microphone indicator stays on after that, close the app. Without microphone permission you can still read the lessons and use the self-checks.
+
+**TR.** Uygulama mikrofon iznini, bir şey ilk kez ölçüldüğünde ister: kurulumda, akort aletinde ya da bir derste. Pratik yaparken mikrofon çaldığın notaları ve alkışladığın ritimleri dinler. Uygulama Ayarlar'da şunu söyler: "Ses bu cihazda işlenir ve yüklenmez".
+
+Ayarlar'da "Kendi kaydımı dinle"yi açmadıkça çaldığın kaydedilmez. Bu seçenek varsayılan olarak kapalıdır. Açıkken uygulama, dinleyebilmen için bir pratik turunun en fazla ilk üç dakikasını bu cihazda geçici ve şifresiz bir ses dosyası olarak tutar. Uygulama bu dosyayı yüklemez. Sonraki tura başladığında, bir tur hata verdiğinde ya da yarıda kaldığında, dersten çıktığında ve uygulama arka plana geçtiğinde dosyayı siler. Uygulama beklenmedik biçimde kapanırsa dosyayı bir sonraki açılışta siler.
+
+Durdurduğunda, ekrandan çıktığında, hesap değiştirdiğinde ya da uygulamayı arka plana aldığında uygulama mikrofonu kapatır. Bundan sonra telefonunun mikrofon göstergesi açık kalırsa uygulamayı kapat. Mikrofon izni olmadan da dersleri okuyabilir ve öz-kontrolleri kullanabilirsin.
+
+Source: `lib/app/screens/settings_copy.dart:9-12` and `lib/app/screens/v1_home_copy.dart:20-23` (the app's own wording), `ios/Runner/Info.plist:49-50` (iOS permission text), `lib/app/audio/mic_permission_gate.dart:53-69,87-100` (permission request), `lib/app/practice/own_recording/own_recording.dart:12-21` (temporary WAV, deletion points), `:25,33` (180 seconds), sweep at launch `lib/main.dart:67`, `lib/app/practice/own_recording/own_recording_copy.dart:6-13` (setting text), `lib/app/practice/own_recording/own_recording_preference.dart:22-35` (off by default), `lib/app/screens/settings_screen.dart:213-217,402-502` (the switch). The "closure could not be confirmed" texts belong to one screen only: `lib/app/screens/guitar_note_observation_screen.dart:113,148`. Limits of the proof, from `docs/store/PRIVACY-DECLARATIONS-2.0.md:30`: the test `test/ost_p0_02_egress_test.dart` finds no network call in the audio and practice sources and none while a fake microphone runs, but it does not cover native code, isolates or plugins, and no on-device capture was done. That is why the answer quotes the app for the general statement about audio; keep it as a quote.
 
 ## 9. The app did not hear me
 
-**EN.** Open Settings and tap "Microphone health". It shows whether microphone access is on and what usually helps. Common hints the app gives: if access is off, allow it in the phone's Settings; if Voice Isolation filters your instrument, set Mic Mode to Standard in Control Center (iPhone); if a headset microphone is in use, unplug the headset or turn off Bluetooth, because the phone's own microphone hears you better; bring the phone closer to where you play, or move it a little away if the sound distorts; lower the app volume or use headphones if the app's own sound reaches the microphone; move somewhere quieter if the room is noisy; play fast or close notes one by one. The setup wizard also measures the delay separately for speaker, wired headphones and Bluetooth.
+**EN.** Open Settings and tap "Microphone health". It shows whether microphone access is on and what usually helps. You can try these:
 
-**TR.** Ayarlar'ı aç ve "Mikrofon sağlığı"na dokun. Mikrofon erişiminin açık olup olmadığını ve genellikle neyin işe yaradığını gösterir. Uygulamanın verdiği başlıca ipuçları: erişim kapalıysa telefonun Ayarlar'ından izin ver; Ses Yalıtımı enstrümanını süzüyorsa Denetim Merkezi'nde Mikrofon Modu'nu Standart yap (iPhone); kulaklık mikrofonu kullanılıyorsa kulaklığı çıkar ya da Bluetooth'u kapat, çünkü telefonun kendi mikrofonu seni daha iyi duyar; telefonu çaldığın yere yaklaştır, ses bozuluyorsa biraz uzaklaştır; uygulamanın kendi sesi mikrofona giriyorsa sesi kıs ya da kulaklık tak; ortam gürültülüyse daha sessiz bir yere geç; hızlı ya da birbirine yakın notaları tek tek çal. Kurulum sihirbazı gecikmeyi hoparlör, kablolu kulaklık ve Bluetooth için ayrı ölçer.
+- If microphone access is off, allow it in the phone's Settings.
+- On iPhone, Voice Isolation can filter out your instrument. Set Mic Mode to Standard in Control Center.
+- If a headset microphone is in use, unplug the headset or turn off Bluetooth. The phone's own microphone hears you better.
+- Bring the phone closer to where you play, and make sure nothing covers the microphone. If the sound distorts, move the phone a little away.
+- If the app's own sound reaches the microphone, lower the app volume or use headphones.
+- If the room is noisy, move somewhere quieter.
+- Play fast or close notes one by one.
 
-Source: `lib/app/screens/settings_screen.dart:125-132` (button to `MicrophoneHealthScreen`), `lib/app/practice/setup/mic_health_copy.dart:11-39`, hints in `lib/app/practice/loop/hearing_hint_copy.dart:12-52`, `lib/app/practice/setup/setup_wizard_screen.dart:56-60` (Bluetooth warning), `lib/app/practice/setup/latency_calibration.dart:38` (three routes).
+The setup measures the sound delay separately for the speaker, wired headphones and Bluetooth.
+
+**TR.** Ayarlar'ı aç ve "Mikrofon sağlığı"na dokun. Mikrofon erişiminin açık olup olmadığını ve genellikle neyin işe yaradığını gösterir. Şunları deneyebilirsin:
+
+- Mikrofon erişimi kapalıysa telefonun Ayarlar'ından izin ver.
+- iPhone'da Ses Yalıtımı enstrümanını süzebilir. Denetim Merkezi'nde Mikrofon Modu'nu Standart yap.
+- Kulaklık mikrofonu kullanılıyorsa kulaklığı çıkar ya da Bluetooth'u kapat. Telefonun kendi mikrofonu seni daha iyi duyar.
+- Telefonu çaldığın yere yaklaştır ve mikrofonun üstünü bir şeyin örtmediğinden emin ol. Ses bozuluyorsa telefonu biraz uzaklaştır.
+- Uygulamanın kendi sesi mikrofona giriyorsa uygulama sesini kıs ya da kulaklık tak.
+- Ortam gürültülüyse daha sessiz bir yere geç.
+- Hızlı ya da birbirine yakın notaları tek tek çal.
+
+Kurulum, ses gecikmesini hoparlör, kablolu kulaklık ve Bluetooth için ayrı ölçer.
+
+Source: `lib/app/screens/settings_screen.dart:136-147` (button to `MicrophoneHealthScreen`), `lib/app/practice/setup/mic_health_copy.dart:10-39`, `lib/app/practice/setup/mic_health_screen.dart:117-137` (Mic Mode tip on iOS only), hints in `lib/app/practice/loop/hearing_hint_copy.dart:12-51`, `lib/app/practice/setup/setup_wizard_screen.dart:41-62` (setup warnings), `lib/app/practice/setup/latency_calibration.dart:38` (three routes).
 
 ## 10. What do the camera lessons do? Is the camera needed?
 
@@ -92,77 +128,117 @@ Source: `lib/app/screens/v1_home_copy.dart` (`cameraBody`), `lib/app/screens/set
 
 ## 11. Which languages does Ostinato have?
 
-**EN.** Ostinato has 14 languages. English and Turkish are the source languages. The translations of the other twelve languages have not been reviewed by native speakers. You can change the language in Settings.
+**EN.** Ostinato has 14 languages. English and Turkish are the source languages. The translations into the other twelve languages have not been reviewed by native speakers. If a sentence is unclear, the English text is the reference. You can change the language in Settings.
 
-**TR.** Ostinato 14 dilde sunulur. İngilizce ve Türkçe kaynak dillerdir. Diğer on iki dilin çevirileri, ana dili o dil olan kişiler tarafından gözden geçirilmedi. Dili Ayarlar'dan değiştirebilirsin.
+**TR.** Ostinato 14 dilde sunulur. İngilizce ve Türkçe kaynak dillerdir. Diğer on iki dilin çevirileri, ana dili o dil olan kişiler tarafından gözden geçirilmedi. Bir cümle anlaşılmazsa İngilizce metin esas alınır. Dili Ayarlar'dan değiştirebilirsin.
 
-Source: `lib/app/app_translation_catalog.dart:12-26` (14 tags: tr, en, es-419, pt-BR, de, fr, ja, ar, it, ko, id, pl, hi, zh-Hans), `lib/app/screens/settings_screen.dart:117-118,282-340` (language selector). Review state: no native reader is recorded for the twelve languages; the in-app note and its record are not on this main, so no pointer.
+Source: `lib/app/app_translation_catalog.dart:12-27` (14 tags: tr, en, es-419, pt-BR, de, fr, ja, ar, it, ko, id, pl, hi, zh-Hans), `lib/app/screens/settings_screen.dart:132-135,282-399` (language selector). Review state: `lib/app/translation_review.dart:17-32`, in-app note `lib/app/screens/translation_review_note.dart:15-32`, record `docs/l10n/NATIVE-REVIEW-EXCEPTION.md`.
 
 ## 12. How do I sign in, change language, or sign out?
 
-**EN.** Sign-in is with an e-mail address and a password. Sign-up, password reset and "resend e-mail" use the same e-mail. Open Settings, then the account button, to sign in, sign out, change your password or delete your account. The language is changed separately in Settings, and "system language" is one of the choices. When you sign out, the app asks whether this account's data stays on this phone or is removed. If you keep it, it opens again when you sign in to the same account. If you remove it, practice history cannot be brought back; your account and your membership stay. Data of other accounts, practice done without an account and phone settings are not touched.
+**EN.** Open Settings and tap "Account". You sign in with an e-mail address and a password. If you forgot your password or want to change it, go to the sign-in page, enter your e-mail address and tap "Forgot password". If you are signed in, sign out first. Then open the link in the e-mail right away.
 
-**TR.** Giriş e-posta adresi ve parola iledir. Kayıt, parola sıfırlama ve e-postayı yeniden gönderme aynı e-postayı kullanır. Giriş yapmak, çıkış yapmak, parolanı değiştirmek ya da hesabını silmek için Ayarlar'ı, sonra hesap düğmesini aç. Dil Ayarlar'da ayrıca değiştirilir; "sistem dili" seçeneklerden biridir. Çıkış yaparken uygulama bu hesabın verilerinin telefonda kalmasını mı, kaldırılmasını mı istediğini sorar. Saklarsan aynı hesaba yeniden giriş yaptığında açılır. Kaldırırsan çalışma geçmişi geri getirilemez; hesabın ve üyeliğin kalır. Diğer hesapların verilerine, hesapsız yapılan çalışmalara ve telefon ayarlarına dokunulmaz.
+To change the language, open Settings and choose it under the language setting. "Use device language" is one of the choices.
 
-Source: `core:motion_account_client.dart:483-509` (sign-up), `:513` (`signInWithPassword`), `:525` (reset), `:536` (resend), `:552` (password change), `:558` (`signOut`); no other sign-in method is called in `core:motion_account_client.dart` (searched `signInWith`: only `:513`). Settings account button: `lib/app/screens/settings_screen.dart:135-138`. Language selector with "system": `:282-300` (`_system = 'system'`). Choice at sign-out (O2-060): `lib/app/account_removal/`.
+When you sign out, the app asks what to do with this account's data on the phone. If you choose "Sign out and keep my data", it opens again when you sign in to the same account. If you choose "Sign out and remove my data", the app removes this account's lesson results, practice history, goals and choices from the phone and cannot bring them back. Your account and your membership stay. Language and sound setup, practice done without an account and the data of other accounts also stay on the phone.
+
+**TR.** Ayarlar'ı aç ve "Hesap"a dokun. E-posta adresi ve şifreyle giriş yaparsın. Şifreni unuttuysan ya da değiştirmek istiyorsan giriş sayfasına git, e-posta adresini yaz ve "Şifremi unuttum"a dokun. Giriş yapmış durumdaysan önce çıkış yap. Sonra e-postadaki bağlantıyı hemen aç.
+
+Dili değiştirmek için Ayarlar'ı aç ve dil ayarından seç. "Cihaz dilini kullan" seçeneklerden biridir.
+
+Çıkış yaparken uygulama, bu hesabın telefondaki verilerine ne yapılacağını sorar. "Çıkış yap ve verilerimi sakla"yı seçersen veriler aynı hesaba yeniden giriş yaptığında açılır. "Çıkış yap ve verilerimi kaldır"ı seçersen uygulama bu hesabın ders sonuçlarını, çalışma geçmişini, hedeflerini ve tercihlerini telefondan kaldırır ve geri getiremez. Hesabın ve üyeliğin kalır. Dil ve ses kurulumu, hesapsız yapılan çalışmalar ve diğer hesapların verileri de telefonda kalır.
+
+Source: `lib/app/screens/settings_screen.dart:171-179` (account button), `:415-425` (language selector, device language). Sign-in form with "Forgot password" and, on the create-account form, "Resend verification email": `core:motion_account_page.dart:901-990`; the signed-in page has no password change: `:1157-1244`. Client calls: `core:motion_account_client.dart:486,502` (sign-up), `:516-521` (`signInWithPassword`, the only sign-in method called), `:529` (reset), `:541` (resend), `:558` (new password after the e-mail link), `:566` (`signOut`). A password can be changed only shortly after sign-in: `lib/app/account_removal/account_removal_copy.dart:93-96`. Choice at sign-out (O2-060): `lib/app/account_removal/account_removal_copy.dart:7-30`, what is removed and what stays `:59-70`, `lib/app/ownership_guarded_account_client.dart:87-116`.
 
 ## 13. How do I delete my account?
 
-**EN.** In the app: Settings, account, "Delete Yula Lab account". The dialog says: "This deletes your shared account and access in all five apps, then erases local history in this app. Cancel any store subscription separately in your Apple or Google account." It also says other Yula Lab apps and devices remove this account's history the next time they open online. Afterwards the app shows a receipt with the date, what was deleted, what stays on the phone and a receipt number. The app does not save it: copy it if you want to keep it. A deleted account cannot be brought back. If you cannot use the app, the deletion section of the privacy page explains how to ask for deletion: https://yulalab.com/privacy/motion#motion-account-deletion. How long deletion takes is not stated here.
+**EN.** In the app, open Settings, tap "Account", then "Delete Yula Lab account". The app shows this text: "This deletes your Yula Lab account and your access in every Yula Lab app that uses it, then erases local history in this app. Cancel any store subscription separately in your Apple or Google account." Other Yula Lab apps and devices remove this account's history the next time they open online. To confirm, tap "Delete account".
 
-**TR.** Uygulamada: Ayarlar, hesap, "Yula Lab hesabını sil". Pencere şunu söyler: "Ortak hesabın ve beş uygulamadaki üyelik hakların silinir. Ardından bu uygulamadaki yerel geçmiş temizlenir. Mağaza aboneliğini Apple veya Google hesabından ayrıca iptal etmelisin." Ayrıca diğer Yula Lab uygulamaları ve cihazlar bu hesabın geçmişini bir sonraki çevrimiçi açılışlarında siler. Ardından uygulama tarihi, nelerin silindiğini, telefonda nelerin kaldığını ve bir makbuz numarasını gösteren bir makbuz açar. Uygulama makbuzu saklamaz; saklamak istersen kopyala. Silinen hesap geri getirilemez. Uygulamayı kullanamıyorsan gizlilik sayfasının silme bölümü silme talebinin nasıl yapılacağını anlatır: https://yulalab.com/privacy/motion#motion-account-deletion. Silmenin ne kadar sürdüğü burada belirtilmez.
+Then the app shows a receipt. It has the date, what was deleted, what stays on the phone and a receipt number. The app does not save the receipt. Tap "Copy receipt" if you want to keep it. Language and sound setup, practice done without an account and the data of other accounts stay on the phone. A deleted account cannot be brought back.
 
-Source: `core:motion_account_page.dart:755-790` (dialog), `core:motion_account_localizations.dart:925-927,1557-1559,2102-2104` (texts), `core:motion_account_client.dart:572-640` (`deleteCommonAccount`: function `motion-delete-account`, local cleanup after the server confirms). Receipt (O2-060): `lib/app/account_removal/removal_receipt.dart`; its number is the start of the SHA-256 of the account id, which the server keeps in `motion_deleted_account_receipts`. Web path: `docs/store/account-data-safety-draft.md:190-208` (read of the public page on 2026-10-15, anchor `motion-account-deletion`); the live page content today: not verified. What the server removes beyond what the dialog says: the edge function is not in this repo, not verified. Duration: not stated in code or docs, not verified.
+If you cannot use the app, the privacy page explains how to ask for deletion: https://yulalab.com/privacy/motion#motion-account-deletion. We do not state here how long deletion takes.
+
+**TR.** Uygulamada Ayarlar'ı aç, "Hesap"a, sonra "Yula Lab hesabını sil"e dokun. Uygulama şu metni gösterir: "Bu işlem Yula Lab hesabını ve bu hesabı kullanan tüm Yula Lab uygulamalarındaki erişimini siler, ardından bu uygulamadaki yerel geçmişi temizler. Mağaza aboneliğini Apple veya Google hesabından ayrıca iptal etmelisin." Diğer Yula Lab uygulamaları ve cihazlar, bu hesabın geçmişini bir sonraki çevrimiçi açılışlarında siler. Onaylamak için "Hesabı sil"e dokun.
+
+Sonra uygulama bir makbuz gösterir. Makbuzda tarih, nelerin silindiği, telefonda nelerin kaldığı ve bir makbuz numarası vardır. Uygulama makbuzu saklamaz. Saklamak istersen "Makbuzu kopyala"ya dokun. Dil ve ses kurulumu, hesapsız yapılan çalışmalar ve diğer hesapların verileri telefonda kalır. Silinen hesap geri getirilemez.
+
+Uygulamayı kullanamıyorsan gizlilik sayfası silme talebinin nasıl yapılacağını anlatır: https://yulalab.com/privacy/motion#motion-account-deletion. Silmenin ne kadar sürdüğünü burada belirtmiyoruz.
+
+Source: `core:motion_account_page.dart:800-857` (dialog), `core:motion_account_localizations.dart:949-951,1581-1583,1615-1617,2126-2128` (texts), `core:motion_account_client.dart:580-661` (`deleteCommonAccount`: local cleanup after the server confirms). Receipt (O2-060): `lib/app/account_removal/removal_receipt.dart:38-45`, `lib/app/account_removal/removal_receipt_view.dart:154-183,238-249`, texts `lib/app/account_removal/account_removal_copy.dart:39-88`. If some files could not be removed, the receipt says so and the app removes them at the next opening online. The under-13 marker of answer 14 is a device file and also stays (`lib/app/account_root_files.dart:6-20`). Web path: `docs/store/account-data-safety-draft.md:197-208` (read of the public page on 2026-10-15); the live page content today: not verified. What the server removes beyond what the dialog says: the edge function is not in this repo, not verified. Duration: not stated in code or docs, not verified.
 
 ## 14. Who can use the app? Is there an age limit?
 
-**EN.** Yula Lab accounts are for people aged 13 or older. If a sign-up declares an age under 13, the account is not opened, and the app keeps a marker on that device so entering another age on the same device does not reopen sign-up.
+**EN.** Yula Lab accounts are for people 13 and older. When you create an account, the app asks for your birth month and year, not the day. If they show an age under 13, the account is not created. The app then keeps a marker on that device, so entering another age does not open sign-up again.
 
-**TR.** Yula Lab hesapları 13 yaş ve üzeri içindir. Kayıtta 13 yaşından küçük bir yaş bildirilirse hesap açılmaz; uygulama o cihazda bir işaret tutar, bu yüzden aynı cihazda başka bir yaş girmek kaydı yeniden açmaz.
+**TR.** Yula Lab hesapları 13 yaş ve üzeri içindir. Hesap oluştururken uygulama doğduğun ayı ve yılı sorar, günü sormaz. Bunlar 13 yaşından küçük olduğunu gösterirse hesap oluşturulmaz. Uygulama o cihazda bir işaret tutar, bu yüzden başka bir yaş girmek kaydı yeniden açmaz.
 
-Source: `core:motion_age_policy.dart:7-8,114` (`minimumAge = 13`), `lib/app/age_gate_store.dart:7-9,40-43` (marker `ostinato.age_gate.v1.json`), `lib/app/motion_account_bootstrap.dart:236-249` (under-13 stays the permanent block while `ostinatoParentalConsentEnabled` is false, `lib/app/ostinato_release_policy.dart:118`). Not written on purpose: the rules for ages between 13 and a country's consent age.
+Source: `core:motion_age_policy.dart:120` (`minimumAge = 13`), `core:motion_account_localizations.dart:1889,1955` (texts), `lib/app/age_gate_store.dart:6-10,38-47` (marker), `lib/app/motion_account_bootstrap.dart:259-293,415-417` (under-13 stays blocked while `ostinatoParentalConsentEnabled` is false, `lib/app/ostinato_release_policy.dart:58`). Not written on purpose: the rules for ages between 13 and a country's consent age.
 
 ## 15. Where is my progress kept? What happens on a new phone? Does it work offline?
 
-**EN.** Your lesson results, streak and weekly goal are kept in files on this device. This version does not sync them to an account. On a new phone, or after you delete and reinstall the app, the app does not bring that progress back by itself. Your membership is tied to your account, so signing in and restoring purchases brings the membership back; the lesson progress is not part of it. In Settings you can copy your lesson results, self-checks and test parts as text (JSON) to keep a copy; this version cannot load that copy back. In Settings you can also reset your lesson progress. Offline: the microphone analysis and the lesson progress files do not use the network in the code. A membership answer already received is kept on the device for up to seven days without a connection, so paid lessons can open offline within that time. Signing in, restoring a purchase and deleting an account need a connection.
+**EN.** The app keeps your lesson results, streak and weekly goal in files on this device. This version does not sync them to your account. If your phone makes its own backup, that backup may contain a copy of these files. The app does not control that backup, and removing data in the app does not remove it from a backup.
 
-**TR.** Ders sonuçların, serin ve haftalık hedefin bu cihazdaki dosyalarda tutulur. Bu sürüm onları hesaba eşitlemez. Yeni bir telefonda ya da uygulamayı silip yeniden kurduktan sonra uygulama bu ilerlemeyi kendiliğinden geri getirmez. Üyeliğin hesabına bağlıdır; giriş yapıp satın alımları geri yüklemek üyeliği geri getirir, ders ilerlemesi buna dahil değildir. Ayarlar'dan ders sonuçlarını, öz denetimlerini ve test bölümlerini metin (JSON) olarak kopyalayıp saklayabilirsin; bu sürüm kopyayı geri yükleyemez. Ayarlar'dan ders ilerlemeni de sıfırlayabilirsin. Çevrimdışı: mikrofon analizi ve ilerleme dosyaları kodda ağı kullanmaz. Alınmış bir üyelik cevabı cihazda bağlantısız en fazla yedi gün tutulur; ücretli dersler bu süre içinde çevrimdışı açılabilir. Giriş yapmak, satın alımı geri yüklemek ve hesabı silmek bağlantı ister.
+On a new phone, or after you delete and reinstall the app, the app does not bring your progress back by itself. We have not tested moving progress with a phone backup. Your membership is tied to your account: sign in and, if needed, restore your purchases.
 
-Source: `lib/app/screens/v1_home_copy.dart:37-40` (progress stays on this device, no sync), `lib/app/ostinato_release_policy.dart:46` (`ostinatoProgressSyncAvailable = false`), `lib/app/practice/loop/practice_progress_store.dart:11-14,259-283` (local per-account file, "No audio, no network"), `lib/app/screens/settings_screen.dart` (`ProgressResetSettingCard`, reset), `lib/app/progress_export.dart` and `lib/app/screens/progress_export_card.dart` (copy as text), `lib/app/membership_record_store.dart:6-12` (seven days). The tuner's own network use was not checked, so the public answer does not mention it: not verified. OS backup and restore of app files on a new phone: not verified (`docs/store/PRIVACY-DECLARATIONS-2.0.md:143`); the public answer says only that the app does not do it.
+With "Copy progress" in Settings you can copy your lesson results, self-checks and test parts as text (JSON). The copy does not include your streak or weekly goal. This version cannot load the copy back into the app. "Reset progress" in Settings removes your lesson progress, self-checks, passed test parts, ear-training weak points and the camera summaries of the sitting lesson from this device. Your streak and weekly goal stay. A reset cannot be undone.
+
+Without an account, you can open the app and practise the free lessons offline. If you are signed in, the app needs a connection when it starts, to check your account. Without a connection it offers "Retry" and "Continue as guest". Continuing as a guest signs you out on this phone. That account's progress stays on the phone and opens again when you sign in. If the connection drops while the app is open, paid lessons can stay open for a while. The app may then ask to check your account again, and that needs a connection. Do not count on paid lessons offline. If "Continue as guest" does nothing the first time, tap it again. Signing in, restoring a purchase and deleting an account need a connection.
+
+**TR.** Uygulama ders sonuçlarını, serini ve haftalık hedefini bu cihazdaki dosyalarda tutar. Bu sürüm onları hesabına eşitlemez. Telefonun kendi yedeğini alıyorsa bu yedekte dosyaların bir kopyası bulunabilir. Uygulama o yedeği yönetmez; uygulamada veri kaldırmak onu yedekten kaldırmaz.
+
+Yeni bir telefonda ya da uygulamayı silip yeniden kurduktan sonra uygulama ilerlemeni kendiliğinden geri getirmez. İlerlemeyi telefon yedeğiyle taşımayı denemedik. Üyeliğin hesabına bağlıdır: giriş yap ve gerekirse satın almalarını geri yükle.
+
+Ayarlar'daki "İlerlemeyi kopyala" ile ders sonuçlarını, öz-kontrollerini ve test bölümlerini metin (JSON) olarak kopyalayabilirsin. Kopyada serin ve haftalık hedefin yoktur. Bu sürüm kopyayı uygulamaya geri yükleyemez. Ayarlar'daki "İlerlemeyi sıfırla" ders ilerlemeni, öz-kontrollerini, geçtiğin test bölümlerini, kulak eğitimindeki zayıf noktalarını ve oturuş dersinin kamera özetlerini bu cihazdan siler. Serin ve haftalık hedefin kalır. Sıfırlama geri alınamaz.
+
+Hesapsız kullanıyorsan uygulamayı çevrimdışı açıp ücretsiz derslere çalışabilirsin. Giriş yaptıysan uygulama açılırken hesabını doğrulamak için bağlantı ister. Bağlantı yoksa "Yeniden dene" ve "Misafir olarak devam et" seçeneklerini sunar. Misafir olarak devam etmek bu telefonda hesabından çıkış yapar. O hesabın ilerlemesi telefonda kalır ve giriş yaptığında yeniden açılır. Uygulama açıkken bağlantı kesilirse ücretli dersler bir süre açık kalabilir. Uygulama sonra hesabını yeniden doğrulamak isteyebilir, bunun için bağlantı gerekir. Ücretli derslere çevrimdışıyken güvenme. "Misafir olarak devam et" ilk dokunuşta işe yaramazsa bir kez daha dokun. Giriş yapmak, satın almayı geri yüklemek ve hesabı silmek bağlantı ister.
+
+Source: `lib/app/screens/v1_home_copy.dart:35-40` (no sync), `lib/app/ostinato_release_policy.dart:47` (`ostinatoProgressSyncAvailable = false`), `lib/app/practice/loop/practice_progress_store.dart:14-17,450-460` and `lib/app/retention/weekly_goal_store.dart:72-88` (local files per account). Phone backup: the Android rules exclude only the session and preference files (`android/app/src/main/res/xml/backup_rules.xml`, `data_extraction_rules.xml`), no iOS exclusion was found (`docs/store/PRIVACY-DECLARATIONS-2.0.md:148`); a restore from a backup: not verified. Copy: `lib/app/screens/settings_copy.dart:112-126`, `lib/app/progress_export.dart:46-60`. Reset: `lib/app/screens/settings_copy.dart:34-73`, `lib/app/screens/settings_screen.dart:562-698`. Start without a connection: a stored session opens the app only after the server confirms it (`core:motion_identity_gate.dart:290-303`, `core:motion_account_runtime.dart:680-775`); the two buttons `core:motion_identity_gate.dart:407-463`; guest keeps the account's files `core:motion_account_runtime.dart:421-448`. Read in code, not tried on a device. Seven days: `core:motion_account_client.dart:93-95,1016-1028`, `lib/app/membership_record_store.dart:7-16`, `lib/app/motion_account_bootstrap.dart:656-673`; the answer is forgotten at sign-out. The answer does not promise the seven days: when the session cannot be renewed offline, the login library reports an error and the gate covers the app until the account is checked again (`core:motion_identity_gate.dart:142-156,429-456`). Read in code, not tried on a device.
 
 ## 16. What is the tuner?
 
-**EN.** The tuner is a free tool on the home screen. It has guitar, bass and ukulele presets and listens through the microphone: in Auto mode you play an open string and it guesses which one, in Manual mode you pick the string, and in Chromatic mode it shows the nearest note of any sound.
+**EN.** The tuner is a free tool. On the main screen, open "Another practice" and tap "Tuner". Then tap "Start with permission" and keep the strings silent for a moment. It listens through the phone's own microphone. It has these presets:
 
-**TR.** Akort aleti ana ekrandaki ücretsiz bir araçtır. Gitar, bas ve ukulele ayarları vardır ve mikrofonla dinler: Otomatik modda açık bir teli çalarsın ve hangisi olduğunu tahmin eder, Elle modda teli sen seçersin, Kromatik modda herhangi bir sesin en yakın notasını gösterir.
+- Guitar: Standard, Drop D, Half step down, DADGAD, Open G
+- Bass: 4-string, 5-string
+- Ukulele: Standard (high G), Low G
 
-Source: `lib/app/screens/library_screen.dart:219-225` (entry), `lib/app/tuner/tuner_copy.dart:6` (title "Tuner"/"Akort"), `lib/app/tuner/tuner_screen.dart:49`, modes `lib/app/tuner/tuner_copy.dart:7-9,27-40`. The "listen, try, fix" repeat loop and the ghost screen are closed (`lib/app/ostinato_release_policy.dart:46`, `:60`) and are not described.
+It has three modes. In Auto you play any open string and the tuner guesses which one. In Manual you pick the string first. In Chromatic it shows the nearest note of any sound.
+
+**TR.** Akort aleti ücretsiz bir araçtır. Ana ekranda "Başka çalış"ı aç ve "Akort"a dokun. Sonra "İzinle başlat"a dokun ve telleri bir an sessiz tut. Telefonun kendi mikrofonuyla dinler. Şu hazır ayarları vardır:
+
+- Gitar: Standart, Drop D, Yarım ses aşağı, DADGAD, Open G
+- Bas: 4 telli, 5 telli
+- Ukulele: Standart (yüksek Sol), Alçak Sol
+
+Üç modu vardır. Otomatik modda herhangi bir açık teli çalarsın, akort aleti hangisi olduğunu tahmin eder. Elle modunda önce teli seçersin. Kromatik modda her sesin en yakın notasını gösterir.
+
+Source: `lib/app/stage/other_practice_layer.dart:111-116` and `lib/app/screens/library_screen.dart:197-206` (entries), `lib/app/tuner/tunings.dart:49-116` (presets), `lib/app/tuner/tuner_copy.dart:6` (title), `:12-26` (preset names), `:28-42` (modes), `:122` (start button), `:145-148` (own microphone). The "listen, try, fix" repeat loop is closed (`lib/app/ostinato_release_policy.dart:32`) and is not described.
 
 ## 17. How do I reach support or report a problem?
 
-**EN.** Write to support@yulalab.com. The support page is https://yulalab.com/en/support; it lists the address for support and feedback. Include the product (Ostinato), the app version and the step where you got stuck. Do not send passwords, verification codes or private records. The app has no feedback form inside it.
+**EN.** Write to support@yulalab.com. In the app, you can open Settings and tap "Help and feedback". It opens the support page in your browser: https://yulalab.com/en/support. In your message, write the product (Ostinato) and the step where you got stuck. Add the app version if you know it. The app does not show it, but your phone's settings may. Do not send passwords, verification codes or private records. There is no feedback form inside the app.
 
-**TR.** support@yulalab.com adresine yaz. Destek sayfası https://yulalab.com/en/support; destek ve geri bildirim için adresi orada bulursun. Ürünü (Ostinato), uygulama sürümünü ve takıldığın adımı yaz. Parola, doğrulama kodu ya da özel kayıt gönderme. Uygulamanın içinde geri bildirim formu yoktur.
+**TR.** support@yulalab.com adresine yaz. Uygulamada Ayarlar'ı açıp "Yardım ve geri bildirim"e de dokunabilirsin. Destek sayfası tarayıcında açılır: https://yulalab.com/tr/support. Mesajında ürünü (Ostinato) ve takıldığın adımı yaz. Biliyorsan uygulama sürümünü de ekle. Uygulama onu göstermez ama telefonunun ayarlarında görünebilir. Şifre, doğrulama kodu ya da özel kayıt gönderme. Uygulamanın içinde geri bildirim formu yoktur.
 
-Source: `docs/store/listing.json:56` (`supportUrl`), support page of the website repo `src/app/[locale]/support/page.tsx:47,62` (address and advice text; read only). No feedback form in `lib/app/screens/settings_screen.dart` (rows read: `:100-250`): not exhaustively searched.
+Source: `lib/app/screens/settings_help_row.dart:16-22` (Turkish opens `/tr/support`, every other language `/en/support`), `:83-90` (button), `lib/app/screens/settings_screen.dart:170`, `docs/store/listing.json:56` (`supportUrl`), support page of the website repo `src/app/[locale]/support/page.tsx` (address and advice text; read only). The live page: not verified.
 
 ## 18. Does the app send crash reports?
 
-**EN.** No. The app sends no crash reports. No analytics tool is built into the app.
+**EN.** No. The app does not send crash reports or usage events. It contains no analytics tool. Your phone may share crash data with Apple or Google through its own system setting. The app does not control that.
 
-**TR.** Hayır. Uygulama kilitlenme raporu göndermez. Uygulamaya yerleşik bir analiz aracı yoktur.
+**TR.** Hayır. Uygulama kilitlenme raporu ya da kullanım olayı göndermez. İçinde bir analiz aracı yoktur. Telefonun, kendi sistem ayarı üzerinden kilitlenme verisini Apple ya da Google ile paylaşabilir. Uygulama bunu yönetmez.
 
-Source: `lib/app/crash_report/crash_report_release.dart` (while `ostinatoCrashReportSenderConfigured` is false: consent always "no", sender sends nothing, endpoint is an empty `Uri()`); no analytics package: `docs/store/PRIVACY-DECLARATIONS-2.0.md:31` (row 16, search list); the four usage events (`ostinatoUsageEventsAvailable`, false) are not in a release build, change this answer before they open. The app does call the account backend (sign-in, membership, deletion) and the stores; the answer is about crash and usage data only.
+Source: `lib/app/ostinato_release_policy.dart:100` (`ostinatoCrashReportSenderConfigured = false`), `lib/app/crash_report/crash_report_release.dart:9-38` (while false: consent always "no", the sender sends nothing), `lib/main.dart:57-66`; `lib/app/ostinato_release_policy.dart:123-124` and `lib/main.dart:82-90` (usage events are closed and not in a release build); no analytics package: `docs/store/PRIVACY-DECLARATIONS-2.0.md:34` (row 16, search list). Change this answer before either switch opens. The app does call the account backend (sign-in, membership, deletion) and the stores; the answer is about crash and usage data only.
 
 ---
 
 ## Not answered here
 
 - Prices and the price in your country: the store page shows the price for the user's country. Send the user to the App Store or Google Play page.
-- Refund requests and their result: the store decides. The membership page has a "Request a refund in the store" button that opens the store's refund page (`lib/app/membership_copy.dart:12-24`, `lib/app/ostinato_membership_page.dart:44-48`). Send the user there.
+- Refund requests and their result: the store decides. The membership page has a "Request a refund in the store" ("Mağazada iade iste") button that opens the store's refund page (`lib/app/membership_copy.dart:12-25`, `lib/app/ostinato_membership_page.dart:46-50,1001-1011`). Send the user there.
 - Billing problems, charges, family sharing and Ask to Buy: the store's own support (Apple or Google).
 - Free trial or introductory offers: depend on the store and the account; the offer is shown on the membership page. Send the user to the membership page and the store.
 - When a feature, course or language will be open: not answered; the repo states no dates.
-- A lost password or an e-mail that does not arrive: use "forgot password" and "resend e-mail" in the account page (`core:motion_account_client.dart:525,536`); if that fails, support.
+- A lost password or an e-mail that does not arrive: "Forgot password" is on the sign-in page and "Resend verification email" is on the create-account page (`core:motion_account_page.dart:960-988`); if that fails, support.
 - Whether a particular device is supported: not verified in the repo; the store page lists the requirements.
-- How long account deletion takes and what the provider keeps in its logs: not stated in the repo (`docs/store/PRIVACY-DECLARATIONS-2.0.md:34`); send the user to the privacy page and support.
+- How long account deletion takes and what the provider keeps in its logs: not stated in the repo (`docs/store/PRIVACY-DECLARATIONS-2.0.md:37,140`); send the user to the privacy page and support.
