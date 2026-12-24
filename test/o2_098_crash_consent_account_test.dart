@@ -764,6 +764,38 @@ void main() {
       await gone.future.timeout(const Duration(seconds: 10));
     });
 
+    test('stopped while it waits (O2-131: switched off): closed at '
+        'once', () async {
+      final arrived = Completer<void>();
+      final gone = Completer<void>();
+      final stop = Completer<void>();
+      void close([Object? _]) => gone.isCompleted ? null : gone.complete();
+      answer = (r) async {
+        final socket = await r.response.detachSocket(writeHeaders: false);
+        socket.listen((_) {}, onDone: close, onError: close);
+        arrived.complete();
+        await gone.future;
+        socket.destroy();
+      };
+      await onThisMachine(() async {
+        final sent = expectLater(
+          FunctionCrashReportSender(
+            timeout: const Duration(minutes: 5),
+            stop: () => stop.future,
+          ).send(
+            Uri.parse('http://127.0.0.1:${server.port}/f/observe'),
+            const {},
+            '{}',
+          ),
+          throwsException,
+        );
+        await arrived.future;
+        stop.complete();
+        await sent;
+      });
+      await gone.future.timeout(const Duration(seconds: 10));
+    });
+
     test('closed flag, no key or an unsafe address: no request, and the '
         'consent is no', () async {
       for (final closed in [
