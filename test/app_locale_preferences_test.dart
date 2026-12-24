@@ -506,7 +506,8 @@ void main() {
     // Both together (counted): 12252 - 27 = 12225.
     // O2-091: one progress text for sync off and on instead of two: 12051.
     // With the branch before it (counted): 12224.
-    expect(appMessageIds, hasLength(12224));
+    // O2-156-READ: two screen texts and an own self-check line for singing.
+    expect(appMessageIds, hasLength(12227));
     final ids = appMessageIds.values.toSet();
     for (final locale in ostinatoSupportedLocales) {
       final tag = canonicalLanguageTag(locale);

@@ -216,14 +216,14 @@ Not shown to anybody, and so not in the table: `pass.text`, `commonErrors`, `ada
 | M4 | Part 1, echo: the app plays three new two-bar melodies at ♩=70. | s2-m09-15 |
 | M2 | Sing it from memory if you can; the line on screen is allowed. | s2-m09-15 |
 | M1 | Sings the five vowels 'ah', 'eh', 'ee', 'oh', 'oo' on one note, each one within 35 cents. | s3-m10-01 |
-| M3 | The app picks one comfortable note in the middle of your range. | s3-m10-01 |
+| M3 | The app picks one comfortable note inside your range. | s3-m10-01 |
 | M2 | Moves through 'ah-eh-ee-oh-oo' on one held note, on do, mi and sol, with a flat pitch line. | s3-m10-02 |
 | M2 | Watch the pitch line while you hold the note. | s3-m10-02 |
 | T1 | Don't hold your breath to make it last. | s3-m10-02 |
 | M1 | Sings 1-2-3-2-1 on a light "ng" and keeps every note within 35 cents. | s3-m10-03 |
 | M1 | Glide gently from note to note but arrive on each one; the app checks each note's pitch. | s3-m10-03 |
 | M1 | Opens from 'mm' to 'ah' on each note of 5-4-3-2-1 without the pitch moving, every note within 35 cents. | s3-m10-04 |
-| M1 | Sings 1-3-5-3-1 in the upper part of the comfortable range on 'ee', 'ah' and 'oo', easing the vowel on sol, every note within 35 cents. | s3-m10-05 |
+| M1 | Sings 1-3-5-3-1 in the comfortable range on 'ee', 'ah' and 'oo', easing the vowel on sol, every note within 35 cents. | s3-m10-05 |
 | M1 | Sings a four-bar original line with words in a language they speak, keeping that language's vowels clear and every note within 35 cents. | s3-m10-06 |
 | M1 | The app checks your notes. | s3-m10-06 |
 | M1 | Sings 1-2-3-2-1 once with a bright colour and once with a dark colour, compares both with the reference, and keeps every note within 35 cents. | s3-m10-08 |
@@ -285,8 +285,8 @@ Not shown to anybody, and so not in the table: `pass.text`, `commonErrors`, `ada
 | M3 | The app saves the new notes, and later lessons place exercises inside them. | s4-m15-09 |
 | M3 | Then look at today's new limit on screen. | s4-m15-09 |
 | H3 | My soft notes were clear, not whispered. | s4-m15-11 |
-| M2 | Holds four notes in the middle of the comfortable range for 4 to 6 seconds each, with a flat pitch line. | s4-m15-12 |
-| M3 | The app picks four notes from the middle of your saved range. | s4-m15-12 |
+| M2 | Holds four notes inside the comfortable range for 4 to 6 seconds each, with a flat pitch line. | s4-m15-12 |
+| M3 | The app picks four notes inside your saved range. | s4-m15-12 |
 | H6 | Fatigue signs and cool-down | s4-m15-13 |
 | H6 | Recognises signs of vocal fatigue and ends a session with a soft humming cool-down. | s4-m15-13 |
 | H6 | Signs of fatigue: a voice that feels heavy, a scratchy throat, notes that need more effort than at the start, or a top note that keeps getting lower. | s4-m15-13 |
@@ -323,7 +323,7 @@ Not shown to anybody, and so not in the table: `pass.text`, `commonErrors`, `ada
 | O1 | Then listen to one bar of the accompaniment and sing your four bars on 'la' over the melody at ♩=70. | s4-m18-05 |
 | O1 | Then listen to one bar of the accompaniment and sing your four bars on 'la' above the other voice at ♩=70. | s4-m18-08 |
 | O1 | Then listen to one bar of the accompaniment and sing your eight bars on 'la' under the melody at ♩=70. | s4-m18-09 |
-| M2 | Holds the eight long notes of an original backing part on 'oo' under a melody, each with a flat pitch line. | s4-m18-12 |
+| M2 | Holds the eight long notes of an original backing part on 'oo', each with a flat pitch line, then under a melody by ear. | s4-m18-12 |
 | O1 | Listen to one bar of the accompaniment. | s4-m18-12 |
 | O1 | The screen shows both parts. | s4-m18-13 |
 | M5 | Read your part on screen. | s4-m18-13 |

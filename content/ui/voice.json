@@ -142,6 +142,11 @@
       "tr": "Dersi oku ve dinle; yapılmış sayılır. Söylemek için sonra geri dönebilirsin."
     },
     {
+      "id": "withoutNoteQuestions",
+      "en": "Read the lesson and listen, then pass its questions on the lesson page: after that it counts as done. You can come back to sing it later.",
+      "tr": "Dersi oku ve dinle, sonra ders sayfasındaki soruları geç: ondan sonra yapılmış sayılır. Söylemek için sonra geri dönebilirsin."
+    },
+    {
       "id": "askFeeling",
       "en": "How did that feel?",
       "tr": "Nasıl hissettirdi?"

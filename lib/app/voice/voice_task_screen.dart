@@ -478,9 +478,7 @@ class _VoiceTaskScreenState extends State<VoiceTaskScreen> {
     return [
       _p(_taskText()),
       // After a run with the microphone its result says it.
-      if (!_s.canPassToday &&
-          !_s.partPassed &&
-          (!_s.sungWell || _s.withoutMic))
+      if (!_s.canPassToday && !_s.partPassed && (!_s.sungWell || _s.withoutMic))
         _p(
           _t(VoicePartsCopy.blockedToday),
           key: const Key('voice-part-blocked'),

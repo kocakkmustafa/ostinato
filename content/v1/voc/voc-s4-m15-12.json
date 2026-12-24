@@ -1,12 +1,12 @@
 {
   "id": "voc-s4-m15-12",
   "title": {
-    "en": "Long tones in the middle",
-    "tr": "Orta bölgede uzun notalar"
+    "en": "Long tones inside your range",
+    "tr": "Menzilinin içinde uzun notalar"
   },
   "goal": {
-    "en": "Holds four notes in the middle of the comfortable range for 4 to 6 seconds each, with a flat pitch line.",
-    "tr": "Rahat menzilinin ortasında dört notayı 4–6 saniye tutar; perde çizgisi düz kalır."
+    "en": "Holds four notes inside the comfortable range for 4 to 6 seconds each, with a flat pitch line.",
+    "tr": "Rahat menzilinin içinde dört notayı 4–6 saniye tutar; perde çizgisi düz kalır."
   },
   "explanation": [
     {
@@ -14,8 +14,8 @@
       "tr": "Menzil çalışması, sesin en rahat olduğu ortada kararlı çalışmayla dengelenir."
     },
     {
-      "en": "The app picks four notes from the middle of your saved range. None of them is near an edge.",
-      "tr": "Uygulama sakladığın menzilin ortasından dört nota seçer. Hiçbiri kenara yakın değildir."
+      "en": "The app picks four notes inside your saved range. None of them is near an edge.",
+      "tr": "Uygulama sakladığın menzilin içinden dört nota seçer. Hiçbiri kenara yakın değildir."
     },
     {
       "en": "Keep the air even. Let the breath flow out evenly, without pushing or holding back.",
