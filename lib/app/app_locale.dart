@@ -63,11 +63,12 @@ String appPercent(BuildContext context, num fraction) =>
       intlLocaleName(Localizations.localeOf(context)),
     ).format(fraction);
 
-/// Technical pitch symbols remain explicit when conventional local names differ.
-String musicPitch(BuildContext context, String pitch) {
-  final match = RegExp(r'^([A-G])([#♯b♭]?)(-?\d+)$').firstMatch(pitch);
-  if (match == null) return pitch;
-  final localName = switch (match.group(1)) {
+/// The one place a note gets its name in the learner's language: [letter]
+/// (`A`–`G`) with its written [accidental] (`#`, `♯`, `b`, `♭`, doubled, or
+/// empty), without an octave. Where B is called H (German, Polish), B♭ is
+/// called B and B♭♭ is B♭.
+String localNoteName(BuildContext context, String letter, String accidental) {
+  final name = switch (letter) {
     'C' => localized(context, 'C', 'Do'),
     'D' => localized(context, 'D', 'Re'),
     'E' => localized(context, 'E', 'Mi'),
@@ -75,10 +76,30 @@ String musicPitch(BuildContext context, String pitch) {
     'G' => localized(context, 'G', 'Sol'),
     'A' => localized(context, 'A', 'La'),
     'B' => localized(context, 'B', 'Si'),
-    _ => match.group(1)!,
+    _ => letter,
   };
-  if (localName == match.group(1)) return pitch;
-  return '$pitch ($localName${match.group(2)}${match.group(3)})';
+  if (name == 'H' &&
+      (accidental.startsWith('b') || accidental.startsWith('♭'))) {
+    return 'B${accidental.substring(1)}';
+  }
+  return '$name$accidental';
+}
+
+/// Technical pitch symbols remain explicit when conventional local names differ.
+String musicPitch(BuildContext context, String pitch) {
+  final match = RegExp(r'^([A-G])([#♯b♭]?)(-?\d+)$').firstMatch(pitch);
+  if (match == null) return pitch;
+  final letter = match[1]!, accidental = match[2]!;
+  final local = localNoteName(context, letter, accidental);
+  if (local == '$letter$accidental') return pitch;
+  return '$pitch ($local${match[3]})';
+}
+
+/// The shortest unmistakable name of a pitch such as `F♯4`: `F♯`, or `Fa♯`
+/// where the language names notes that way.
+String shortNoteName(BuildContext context, String pitch) {
+  final match = RegExp(r'^([A-G])([#♯b♭]?)-?\d+$').firstMatch(pitch);
+  return match == null ? pitch : localNoteName(context, match[1]!, match[2]!);
 }
 
 String catalogTag(BuildContext context, String source) => switch (source) {

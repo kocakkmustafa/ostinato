@@ -110,7 +110,7 @@ final class FixCorrection extends ListenTryFixResult {
   final FixKind kind;
 
   /// First bar (0-based, as in `NoteOutcome.bar`) where the kind was measured;
-  /// the card shows `bar + 1`.
+  /// the card shows `PracticeScore.barNumber`.
   final int bar;
   final int count;
   final FixRepeatPlan plan;

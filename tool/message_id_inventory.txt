@@ -38,7 +38,7 @@ content/ui/practice-pause.json 3
 
 content/ui/practice-rhythm.json 7
 
-content/ui/practice-staff.json 8
+content/ui/practice-staff.json 16
 
 content/ui/progress-sync.json 39
 

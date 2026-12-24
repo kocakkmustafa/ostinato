@@ -20,6 +20,7 @@ import '../practice/loop/practice_session_controller.dart';
 import '../practice/loop/practice_transport.dart';
 import '../practice/loop/reference_listen.dart';
 import '../practice/loop/reference_listen_bar.dart';
+import '../practice/loop/v1_practice_catalog.dart';
 import '../practice/setup/setup_profile_store.dart';
 import '../ui_copy.dart';
 import 'ghost_policy.dart' show GhostLevel;
@@ -356,13 +357,15 @@ class _RepeatHeader extends StatelessWidget {
                   ? uiText(
                       context,
                       NextDayRepeatCopy.targetFree,
-                      values: {'v0': item.bar + 1},
+                      values: {
+                        'v0': V1PracticeCatalog.barNumber(lesson, item.bar),
+                      },
                     )
                   : uiText(
                       context,
                       NextDayRepeatCopy.target,
                       values: {
-                        'v0': item.bar + 1,
+                        'v0': V1PracticeCatalog.barNumber(lesson, item.bar),
                         'v1': ltrNotation(context, '♩=${item.bpm}'),
                       },
                     ),

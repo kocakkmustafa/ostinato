@@ -262,6 +262,8 @@ void main() {
     await step();
     await c.stop();
     expect(c.summary!.gate.ineligible, contains(GateIneligible.waitUsed));
+    // The dots of the last bar do not stay after the run.
+    expect(c.beat.clicksInBar, isNull);
     await rig.close();
   });
 

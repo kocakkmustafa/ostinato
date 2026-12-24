@@ -33,6 +33,10 @@ import 'voice_store.dart';
 import 'voice_task.dart';
 import 'voice_tracker.dart';
 
+/// In the learner's language: `B3 (H3)` where B is called H.
+String _noteName(BuildContext context, int midi) =>
+    musicPitch(context, midiNoteName(midi));
+
 /// The voice screen of one sung lesson (O2-155): the safety gate, the sample,
 /// the pitch line and the question after singing. Pops a [VoiceOutcome].
 class VoiceTaskScreen extends StatefulWidget {
@@ -367,7 +371,7 @@ class _VoiceTaskScreenState extends State<VoiceTaskScreen> {
           _p(_t(VoiceCopy.crackHint)),
         if (_s.saved case final note?)
           _p(
-            _t(VoiceCopy.savedHere, {'v0': midiNoteName(note)}),
+            _t(VoiceCopy.savedHere, {'v0': _noteName(context, note)}),
             key: const Key('voice-saved'),
           ),
         if (_s.heardTooFew) _p(_t(VoiceCopy.heardTooFew)),
@@ -395,7 +399,7 @@ class _VoiceTaskScreenState extends State<VoiceTaskScreen> {
                 _choosing = false;
                 _s.answer(VoiceFeeling.oneNote, note: note);
               },
-              child: Text(midiNoteName(note)),
+              child: Text(_noteName(context, note)),
             ),
         ],
       ),
@@ -585,7 +589,7 @@ class _VoiceTaskScreenState extends State<VoiceTaskScreen> {
 
     return [
       _p(_t(VoiceCopy.choosePitch)),
-      _p(midiNoteName(note), key: const Key('voice-picked')),
+      _p(_noteName(context, note), key: const Key('voice-picked')),
       Wrap(
         spacing: OstinatoSpace.sm,
         children: [
@@ -613,7 +617,7 @@ class _VoiceTaskScreenState extends State<VoiceTaskScreen> {
       ),
       if (_s.saved case final saved?) ...[
         _p(
-          _t(VoiceCopy.savedHere, {'v0': midiNoteName(saved)}),
+          _t(VoiceCopy.savedHere, {'v0': _noteName(context, saved)}),
           key: const Key('voice-saved'),
         ),
         _button(
@@ -723,7 +727,7 @@ class _VoiceTaskScreenState extends State<VoiceTaskScreen> {
     if (plan == null || _s.isRhythm) return '';
     return [
       for (final i in _s.sungNotes.toList()..sort())
-        midiNoteName(plan.notes[i]),
+        _noteName(context, plan.notes[i]),
     ].join(', ');
   }
 
@@ -789,15 +793,17 @@ class _VoiceTaskScreenState extends State<VoiceTaskScreen> {
     if (_task.part?.span != null)
       _p(
         _t(VoicePartsCopy.yourNotes, {
-          'v0': [for (final n in _s.fit!.notes) midiNoteName(n)].join(', '),
+          'v0': [
+            for (final n in _s.fit!.notes) _noteName(context, n),
+          ].join(', '),
         }),
         key: const Key('voice-pool'),
       ),
     if (_s.ownWindow case final window?)
       _p(
         _t(VoiceCopy.ownWindow, {
-          'v0': midiNoteName(window.low),
-          'v1': midiNoteName(window.high),
+          'v0': _noteName(context, window.low),
+          'v1': _noteName(context, window.high),
         }),
         key: const Key('voice-window'),
       ),
@@ -915,7 +921,7 @@ class _VoiceTaskScreenState extends State<VoiceTaskScreen> {
     final last = voiceCap(_s.state!, direction, _s.clock());
     final atEnd = (last - note) * step <= 0;
     return [
-      _p(midiNoteName(note), key: const Key('voice-measured-note')),
+      _p(_noteName(context, note), key: const Key('voice-measured-note')),
       _quiet('voice-sample', _t(VoiceCopy.sample), () => unawaited(_hear())),
       _button('voice-note-easy', _t(VoiceCopy.noteEasy), () {
         if (atEnd) {

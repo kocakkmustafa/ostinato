@@ -46,6 +46,7 @@ EXPECTED_TESTS = {
     "MidiInputTest": 22,
     "BluetoothKeyboardsTest": 6,
     "AppVersionChannelTest": 2,
+    "MetronomeStreamTest": 4,
 }
 
 
