@@ -45,10 +45,16 @@ final class AccountDataOperations {
   /// either all here or all set aside. Unlike [delete] this ends with
   /// [reopen], when the same person signs in again. Null: there was nothing.
   /// When the move fails nothing has changed and writers are admitted again.
-  static Future<Directory?> setAside(Directory directory, Directory target) {
+  /// [gather] brings in what the account keeps outside [directory].
+  static Future<Directory?> setAside(
+    Directory directory,
+    Directory target, {
+    Future<void> Function()? gather,
+  }) {
     final owner = _owner(directory)..closed = true;
     return owner.queue.run(() async {
       try {
+        await gather?.call();
         if (!await directory.exists()) return null;
         return await directory.rename(target.path);
       } on Object {

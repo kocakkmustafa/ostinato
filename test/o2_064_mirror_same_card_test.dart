@@ -3,8 +3,7 @@
 // counts in, plays, is paused or shows its result. The camera is released
 // before the microphone can start, and the other way round.
 //
-// The release flag stays false; these tests inject `cameraLessonsOpen: true`
-// with a scripted camera, so the claim is "the path works", never "the camera
+// These tests inject a scripted camera (O2-078: no flag), so the claim is "the path works", never "the camera
 // works on a phone". Every state check also runs on a deliberately BROKEN
 // screen (a card that ignores the run) and must fail there.
 import 'dart:async';
@@ -23,7 +22,6 @@ import 'package:ostinato/app/audio/practice_audio_lease.dart';
 import 'package:ostinato/app/camera_session.dart';
 import 'package:ostinato/app/curriculum/v1_lesson.dart';
 import 'package:ostinato/app/design/ostinato_theme.dart';
-import 'package:ostinato/app/ostinato_release_policy.dart';
 import 'package:ostinato/app/practice/camera/camera_lesson.dart';
 import 'package:ostinato/app/practice/camera/camera_lesson_copy.dart';
 import 'package:ostinato/app/practice/camera/mirror_camera.dart';
@@ -121,7 +119,6 @@ class _World {
           seed: 1,
           setupStore: MemorySetupProfileStore(),
           controllerFactory: rig.factory,
-          cameraLessonsOpen: true,
           mirrorCamera: () => _Mirror(this),
           listenController: listen,
           beforeStart: beforeStart,
@@ -136,7 +133,6 @@ class _World {
           listeningOffStore: MemoryListeningOffStore(),
           micStatus: () async => PermissionStatus.denied,
           tunerOpener: (_) async => tuners++,
-          cameraLessonsOpen: true,
           mirrorCamera: () => _Mirror(this),
         ),
       };
@@ -364,8 +360,7 @@ void main() {
     resetCameraSessionForTesting();
   });
 
-  test('the release flag is closed; exactly these five lessons', () {
-    expect(ostinatoCameraLessonsOpen, isFalse);
+  test('exactly these five lessons', () {
     expect(v1MirrorRehearsals.keys, [
       'gtr-s1-m03-07',
       'gtr-s2-m06-01',
@@ -395,11 +390,11 @@ void main() {
     expect(words[_Where.stage], words[_Where.plain]);
   });
 
-  testWidgets('stage with the real flag: no card', (t) async {
+  testWidgets('stage as the app builds it: the card is there', (t) async {
     final rig = Rig05f();
     await boot05f(t, stage05f(rig, V1CourseCatalog([_lesson()])));
     expect(find.byType(PracticeMirrorCard), findsOneWidget);
-    expect(_card, findsNothing);
+    expect(_card, findsOneWidget);
     await dispose05f(t, rig);
   });
 

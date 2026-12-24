@@ -1,5 +1,5 @@
-// K8 hand lesson mirror (founder 2026-11-04: the `camera` package, now;
-// behind ostinatoCameraLessonsOpen, opens in 1.0.3). The mirror is the live
+// K8 hand lesson mirror (founder 2026-11-04: the `camera` package; O2-078:
+// normal behaviour, no flag). The mirror is the live
 // front-camera preview and nothing else: no hint, no score, no frame read,
 // nothing recorded. Two camera stacks share one device camera, so the tests
 // pin the handoff: the mirror never opens while a motion_camera owner is
@@ -22,6 +22,7 @@ import 'package:ostinato/app/practice/camera/mirror_hold_screen.dart';
 import 'package:ostinato/app/practice/loop/practice_progress_store.dart';
 import 'package:ostinato/app/practice/loop/v1_course_catalog.dart';
 import 'package:ostinato/app/practice/loop/v1_lesson_reader_screen.dart';
+import 'package:ostinato/app/sensitive_screen/sensitive_screen_guard.dart';
 import 'package:ostinato_posture/ostinato_posture.dart';
 import 'package:permission_handler/permission_handler.dart';
 
@@ -189,6 +190,18 @@ void main() {
       await tester.pumpWidget(const SizedBox());
     });
 
+    testWidgets('O2-078: the app switcher shows no mirror picture', (
+      tester,
+    ) async {
+      SensitiveScreen.debugReset();
+      await tester.pumpWidget(host(<String>[]));
+      await tester.pump();
+      expect(find.byKey(const Key('mirror-preview')), findsOneWidget);
+      expect(SensitiveScreen.activeCount, 1);
+      await tester.pumpWidget(const SizedBox());
+      expect(SensitiveScreen.activeCount, 0);
+    });
+
     testWidgets('the hold ends after its seconds and releases once', (
       tester,
     ) async {
@@ -304,7 +317,6 @@ void main() {
           V1LessonReaderScreen(
             lesson: gtr!.lesson(_hand)!,
             checks: _MemoryChecks(),
-            cameraLessonsOpen: true,
             mirrorCamera: () => _ScriptMirror(log, null),
           ),
         ),

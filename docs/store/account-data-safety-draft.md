@@ -24,13 +24,13 @@ satıştaki sürümün aynı Core'u içerdiği ayrıca doğrulanmadı).
 | `OtherDataTypes` | Parola hash'i (sağlayıcıda) ve yaş beyanı: doğum ay/yıl `birth_year_month` (`motion_age_policy.dart:76-83`), veli onay durumu `motion_parental_consents.status` (`motion_account_client.dart:395`); Ostinato'da yalnız 13 yaş altı veli akışı kapalıdır (`ostinatoParentalConsentEnabled = false`, `lib/app/ostinato_release_policy.dart:71`); 13 ile ülkenin rıza yaşı arasındaki hesap için hesap sayfası bayraksız olarak veli e-postası sorabilir ve sunucuya gönderebilir (Core `motion_account_page.dart:1035-1044`, `motion_account_client.dart:763-780`); satıştaki sürümde yaş beyanı çağrısının (`motion_account_page.dart:720`) bulunup bulunmadığı doğrulanmadı |
 | `PurchaseHistory` | `motion-verify-purchase`: `supabase_server_adapter.dart:24-38` (`verificationData`, `productId`, `transactionId`, mağaza adı); deneme defteri `motion_trial_ledger` sunucudadır; onu okuyan Core sayfasını Ostinato açmaz |
 | `DeviceID` | Düzeltme 2026-12-23: Ostinato `motion-offer-eligibility` çağrısını hiç yapmaz; çağrının tek kullanıcısı Core'un kendi üyelik sayfasıdır (`motion_membership_page.dart:88-91`) ve Ostinato onu açmaz (`lib/app/motion_account_bootstrap.dart`). `appTransactionId`, satın almada ve geri yüklemede sunucuya giden Apple imzalı kanıtın içinde yine gidebilir (`flutter_purchase_adapter.dart:87`); gerçek bir kanıt açılmadı, doğrulanmadı. Beyan bu yüzden yerinde kalır. Android'de değer `null` olur ve gönderilmez (`MotionPlatformSignalsPlugin.kt:57`). Apple'ın bunu Device ID mi User ID mi saydığı doğrulanmadı |
-| `ProductInteraction` | Yazılı kaynak K16 ilerleme senkronu tasarımıdır (`docs/sync/K16-ilerleme-senkronu.md:169`); senkron bu kodda KAPALI (`ostinatoProgressSyncAvailable = false`, `lib/app/ostinato_release_policy.dart:61`) ve ağ çağrısı yok → fazla beyan, güvenli taraf; senkron açılana dek kalsın mı kararı hukuk/Kalite teyidine bağlıdır |
+| `ProductInteraction` | Düzeltme 2026-12-24: hesabın hangi Motion uygulamasını en son hangi gün kullandığı. Uygulama bunun için ayrıca bir şey göndermez; sunucu, üyelik sorusu (`motion-check-membership`) geldiğinde yazar (Core `_shared/motion_app_day.ts`, tablo `motion_account_app_days`: hesap, uygulama adı, son gün; geçmiş ve saat yok; hesapla birlikte silinir). Eski istek sayaçlarının temizliği de bu tabloya yazar: silinen sayacın gününü `unknown` uygulama adıyla tutabilir. Gün, altı aydır kullanılmayan hesapların sayımında da okunur (yalnız sayı); bu sayımın "Analytics" amacını ikinci amaç yapıp yapmadığı doğrulanmadı, sayım ilk kez çalıştırılmadan karar verilir. Amaç: kullanılan bir hesabın onaysız hesap temizliğinde silinmemesi. Sunucu parçası 2026-12-24'te canlıda değildir; canlıya çıktığı günden başlayarak bu tür fazla beyan değildir ve kaldırılamaz. İkinci kaynak K16 ilerleme senkronudur (`docs/sync/K16-ilerleme-senkronu.md:179`); senkron bu kodda KAPALI (`ostinatoProgressSyncAvailable = false`, `lib/app/ostinato_release_policy.dart`) |
 
 Play eşlemesi (konsol yanıtı değildir): DeviceID yalnız iOS'ta vardır; Android
 kodunda cihaz kimliği gönderilmez, "Device or other IDs" satırı için sağlayıcı
 günlüğü ayrıca değerlendirilir. Ses ve kamera toplanmaz (cihazda işlenir;
 `Info.plist` mikrofon ve kamera cümleleri aynı ilkeyi söyler; Android'de
-CAMERA izni bilinçli olarak kaldırılmıştır, `AndroidManifest.xml`); gerçek ağ
+CAMERA izni 2.0'da isteğe bağlı ders kamerası için bildirilir, `AndroidManifest.xml`); gerçek ağ
 trafiği ölçülmedi, cihaz testi gerekir. Xcode Privacy Report çıktısı eklenmedi
 (arşiv gerekir; doğrulanmadı). Bu kutu hukuki sebep ya da form beyanı kararı
 değildir; hukuk teyidi OST-018'dedir.
@@ -67,7 +67,7 @@ ve Ostinato çalışma zamanı trafiği bu tarihsel makbuzla kabul edilmiş say�
 | Parola kimlik doğrulama verisi ve saklanan parola hash'i | `NSPrivacyCollectedDataTypeOtherDataTypes` | Hesap doğrulama; App Functionality, kullanıcıya bağlı, tracking yok |
 | Abonelik satın alma kanıtı ve sunucuda doğrulanan hak kaydı (`motion_entitlements`, Motion+ deneme defteri `motion_trial_ledger`) — 2026-10-26 | `NSPrivacyCollectedDataTypePurchaseHistory` | Satın almanın sunucuda doğrulanması ve erişim; App Functionality, kullanıcıya bağlı, tracking yok |
 | iOS `appTransactionId` (ayrı bir çağrıyla gönderilmez; satın alma kanıtının içinde olabilir, doğrulanmadı; Android'de gönderilmez) — 2026-11-02, düzeltme 2026-12-23 | `NSPrivacyCollectedDataTypeDeviceID` | Satın alma kanıtının parçası olabilir; App Functionality, kullanıcıya bağlı, tracking yok; eşleme çıkarımdır (güncel durum kutusu) |
-| Ürün etkileşimi (ders ilerlemesi senkronu için ayrılmış tür; senkron kapalı) — 2026-11-02 | `NSPrivacyCollectedDataTypeProductInteraction` | App Functionality, kullanıcıya bağlı, tracking yok; `main` kodunda cihaz dışına çıkmıyor; satıştaki 1.0.2 sürümünü okumadım, doğrulamadım (güncel durum kutusu) |
+| Ürün etkileşimi: her Motion uygulamasının hesap başına son kullanım günü (düzeltme 2026-12-24); ders ilerlemesi senkronu açılırsa o da (senkron kapalı) | `NSPrivacyCollectedDataTypeProductInteraction` | App Functionality, kullanıcıya bağlı, tracking yok; eşleme çıkarımdır. Kaydı sunucu yazar ve sunucu parçası henüz canlıda değildir; satıştaki 1.0.2 sürümünü okumadım, doğrulamadım (güncel durum kutusu) |
 
 [Supabase Auth](https://supabase.com/docs/guides/auth/password-security)
 parolanın bcrypt hash'ini `auth.users.encrypted_password` alanında tutar;
@@ -101,6 +101,7 @@ akışı ve son paket/SDK gizlilik raporu ayrı kabul kapılarıdır.
 | Görünen ad | Kullanıcı girerse evet, Motion profili | Profil | Evet |
 | Kullanıcı kimliği | Evet, Motion Auth/profil/uygulama üyeliği | Oturum ve hesap veri ayrımı | Evet |
 | Satın alma geçmişi (2026-10-26) | Evet; mağaza satın alma kanıtı Motion sunucusuna (`motion-verify-purchase`) gider, mağaza bildirimleri hak kaydını günceller | Aboneliği doğrulamak, erişim vermek, Motion+ denemesini hesap başına bir kez sunmak | Evet |
+| Uygulama başına son kullanım günü (2026-12-24) | Sunucuda oluşur: üyelik sorusu gelince hesap, uygulama adı ve gün yazılır; canlıda henüz değil | Kullanılan hesabı onaysız hesap temizliğinden korumak | Evet |
 | Şifre | Auth isteğinde sunucuya gider; uygulama geçmişine yazılmaz | Kayıt, giriş, şifre değiştirme | Evet |
 | Kamera görüntüsü ve kare ölçümü | Hayır | Cihazdaki canlı çalışma | Yerel, sunucuda yok |
 | İsteğe bağlı mikrofonun ham sesi | Hayır | Yaklaşık tek gitar notası/Hz/cents gözlemi | Nota gözleminde yalnız sınırlı RAM. İsteğe bağlı "Listen to my own recording" açıksa son ölçülü tur cihazda geçici dosyadır. Upload veya hesap kaydı yok |
@@ -130,6 +131,7 @@ aşağıdaki eşleme [Google'ın kendi tür/amaç tanımları](https://support.g
 | Abonelik satın alma geçmişi (2026-10-26) | Financial info / Purchase history | Ödeme kartı bilgisi uygulamaya/sunucuya gelmez (mağaza işler); yalnız satın alma kanıtı ve hak durumu |
 | Yaş beyanı (doğum ay/yıl) ve mağaza/cihaz bölgesinden türetilen ülke kodu; veli onay durumu (13 yaş altı akışı kapalı; 13 ile rıza yaşı arasında açık) | Personal info / Other info adayı | Ülke kullanıcıdan istenmez; satıştaki sürümde çağrının bulunup bulunmadığı ve nihai form eşlemesi doğrulanacak |
 | iOS `appTransactionId` (yalnız satın alma kanıtının içinde olabilir) | Device or other IDs adayı (yalnız iOS) | Android'de gönderilmez; Play'de ayrı satır gerekmeyebilir, manuel doğrulanacak |
+| Her Motion uygulamasının hesap başına son kullanım günü (2026-12-24; sunucu parçası canlıya çıkınca) | App activity / App interactions adayı | Toplanır, hesaba bağlı, kapatılamaz; amaç App functionality ve Account management. Geçmiş, saat ve ders bilgisi yok. Google bu kayıt için ayrı tür adlandırmaz; kategori adı konsolda doğrulanacak. Form, sunucu parçası canlıya çıkmadan önce güncellenir |
 
 Hesap alanları için App functionality / Account management; güvenlik günlükleri
 için Fraud prevention, security, and compliance amaçları taslak adaylarıdır.
