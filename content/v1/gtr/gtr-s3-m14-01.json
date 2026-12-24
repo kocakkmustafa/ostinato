@@ -41,7 +41,7 @@
       "en": "Part 1: answer 4 questions on a fretboard diagram, tapping the root, third and fifth of a named triad. Part 2: play four triads up and back: C, Cm, A and Am. No click; take your time.",
       "tr": "1. bölüm: klavye şemasında 4 soruyu cevapla; adı verilen üçlünün kökünü, üçlüsünü ve beşlisini işaretle. 2. bölüm: dört üçlüyü çıkıp inerek çal: C, Cm, A ve Am. Klik yok; acele etme."
     },
-    "sequence": "C3 E3 G3 E3 C3 | C3 E♭3 G3 E♭3 C3 | A2 C♯3 E3 C♯3 A2 | A2 C3 E3 C3 A2",
+    "sequence": "C3 E3 G3 E3 | C3 qr hr | C3 E♭3 G3 E♭3 | C3 qr hr | A2 C♯3 E3 C♯3 | A2 qr hr | A2 C3 E3 C3 | A2 qr hr",
     "pass": { "levelDefault": true, "minCorrect": 4 },
     "drill": {
       "type": "diagram_match",

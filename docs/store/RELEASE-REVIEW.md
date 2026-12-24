@@ -62,6 +62,7 @@ part of the note and promise nothing:
 | ACCOUNT | the age question at every start for an account without a stated age (`ostinatoAgeQuestionAtOpening`); today only the account and membership pages ask | O2-057 |
 | WITHOUT AN ACCOUNT | progress sync; today progress stays on the phone (`ostinatoProgressSyncAvailable`) | O2-088, O2-089, O2-091 |
 | MICROPHONE | crash reports, without sound (`ostinatoCrashReportSenderConfigured`) | O2-098 |
+| WITHOUT AN ACCOUNT | the four usage events of a signed-in adult (`ostinatoUsageEventsAvailable`) | O2-131 |
 | ABOUT, BLUETOOTH | piano and the music keyboard by cable and Bluetooth (`ostinatoMidiKeyboardAvailable`, `ostinatoMidiBluetoothAvailable`) | O2-161 to O2-167 |
 | ABOUT | singing course | O2-154 to O2-158 |
 
