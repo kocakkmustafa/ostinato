@@ -2586,6 +2586,9 @@
 "323aab25fe9cefca":"Przedtakt",
 "6c223f06ad07e5c2":"miary: {v0}",
 "550b4b4132fb9265":"staccato",
-"01ef5c376f7c7c24":"akcent"
+"01ef5c376f7c7c24":"akcent",
+"94000d2aa0512b0d":"Udostępniaj Yula Lab cztery zdarzenia użycia",
+"a1505e3dbf71f37e":"Domyślnie wyłączone. Gdy opcja jest włączona, aplikacja informuje Yula Lab, że zdarzyła się jedna z czterech rzeczy: ukończono pierwszą lekcję, otwarto aplikację siódmego dnia po niej, rozpoczęła się wybrana przez Ciebie subskrypcja albo „Przywróć zakupy” przywróciło członkostwo. Każda wiadomość zawiera nazwę zdarzenia, nazwę i wersję aplikacji, iOS lub Android oraz losowy kod, który jest tworzony na nowo przy każdym uruchomieniu aplikacji i nigdy nie jest zapisywany. Nie są wysyłane dane konta, lekcje, wyniki ani nagrania. Na tym urządzeniu aplikacja przechowuje dzień Twojej pierwszej lekcji, dopóki nie otworzysz aplikacji ponownie tego siódmego dnia lub później, oraz notatkę, aby nie liczyć pierwszej lekcji jeszcze raz. Wyłączenie tej opcji usuwa jedno i drugie. To, czego nie da się wysłać w danej chwili, nie zostanie wysłane później. Ten wybór jest niezależny od raportów o awariach.",
+"c99d0cec2939fd7f":"Tylko dla zalogowanych osób, które mają co najmniej 18 lat. Wylogowanie lub zmiana konta wyłącza tę opcję."
 }
 }
