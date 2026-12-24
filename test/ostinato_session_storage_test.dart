@@ -1,6 +1,8 @@
 // OST-058: the launch-time choice of the Supabase session store, end to end
 // with Core's real MotionMigratingSessionStorage and in-memory fakes (no
 // device). Sentinel session values must never appear in any event code.
+import 'dart:async';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:motion_account/motion_account.dart'
     show
@@ -23,12 +25,16 @@ class _Secure implements SessionSecureStore {
   final Map<String, String> values = {};
   Object? failWrite;
 
+  /// While set, a write waits for it before it changes anything.
+  Completer<void>? hold;
+
   @override
   Future<String?> read(String key) async => values[key];
 
   @override
   Future<void> write(String key, String value) async {
     if (failWrite != null) throw failWrite!;
+    await hold?.future;
     values[key] = value;
   }
 
@@ -80,6 +86,18 @@ class _Marker implements SessionInstallMarkerStore {
 
   @override
   Future<void> clear() async => set = signedOut = false;
+}
+
+/// The first note reaches the disk only when the test says so.
+class _SlowFirstNote extends _Marker {
+  final landed = Completer<void>();
+  int notes = 0;
+
+  @override
+  Future<void> markSignedOut() async {
+    if (++notes == 1) await landed.future;
+    await super.markSignedOut();
+  }
 }
 
 class _ThrowingMarker extends _Marker {
@@ -247,6 +265,40 @@ void main() {
     await storage.removePersistedSession();
     expect(await storage.accessToken(), isNull);
     expect(marker.signedOut, isTrue);
+  });
+
+  test('a slow note never lands after a newer sign-in', () async {
+    final slow = _SlowFirstNote()..set = true;
+    marker = slow;
+    final storage = (await choose())!;
+    await storage.initialize();
+    await storage.persistSession(_leftover);
+    final note = (storage as MotionSignOutNote).noteSignedOut();
+    final removal = storage.removePersistedSession();
+    final signIn = storage.persistSession(_session);
+    await pumpEventQueue();
+    slow.landed.complete();
+    await Future.wait([note, removal, signIn]);
+    expect(marker.signedOut, isFalse);
+    expect(marker.set, isTrue);
+    expect(secure.values[_key], _session);
+  });
+
+  test('a sign-in still being stored does not lift a newer note', () async {
+    marker.set = true;
+    final storage = (await choose())!;
+    await storage.initialize();
+    await storage.persistSession(_leftover);
+    await storage.removePersistedSession();
+    final held = secure.hold = Completer<void>();
+    final signIn = storage.persistSession(_session);
+    await pumpEventQueue();
+    await (storage as MotionSignOutNote).noteSignedOut();
+    held.complete();
+    await signIn;
+    // The process may end here, before the removal.
+    expect(marker.signedOut, isTrue);
+    expect(marker.set, isFalse);
   });
 
   test('a second note that fails does not cost the first', () async {

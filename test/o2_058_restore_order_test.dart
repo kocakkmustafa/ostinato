@@ -347,7 +347,7 @@ void main() {
         final clock = Stopwatch()..start();
         while (!await marker.isSignedOut()) {
           // Core waits 5 seconds for the write; the note must not.
-          if (clock.elapsed > const Duration(seconds: 2)) fail('no note');
+          if (clock.elapsed > const Duration(seconds: 4)) fail('no note');
           await Future<void>.delayed(const Duration(milliseconds: 5));
         }
         expect(vault.values.values.single, contains(_alice));

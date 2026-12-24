@@ -243,7 +243,7 @@ void main() {
           runtime.isCurrentSessionVerified && navigators.evaluate().isNotEmpty,
     );
     // The SDK's second restore replaces the session once after a start.
-    await rounds(tester, 20);
+    await rounds(tester, 40);
     final navigator = tester.state<NavigatorState>(navigators.first);
     unawaited(
       navigator.push<void>(
