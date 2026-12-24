@@ -180,8 +180,12 @@ class ProgressSync extends ChangeNotifier with WidgetsBindingObserver {
   DateTime? _lastPass;
   RequiredParts? _required;
 
+  /// The courses in the package that have tests with parts. A course that joins
+  /// the package joins here too (test/o2_166_old_progress_test.dart).
+  static const List<String> coursesWithTests = ['gtr', 'ear'];
+
   static Future<RequiredParts> _catalogParts() async => {
-    for (final course in const ['gtr', 'ear'])
+    for (final course in coursesWithTests)
       for (final l in (await V1CourseCatalog.load(course: course)).lessons)
         if (l.hasTestFlow)
           l.id: [

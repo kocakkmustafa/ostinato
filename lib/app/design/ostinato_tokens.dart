@@ -116,6 +116,9 @@ abstract final class OstinatoSize {
   /// The tuner needle.
   static const double gauge = 120;
 
+  /// One staff of a line to read, with room for ledger lines and a symbol.
+  static const double staff = 104;
+
   /// The moving line of notes in practice; the same when it is hidden, so
   /// nothing below it moves.
   static const double scoreStrip = 190;

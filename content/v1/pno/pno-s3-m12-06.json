@@ -7,8 +7,8 @@
   },
   "explanation": [
     {
-      "en": "The app measures the notes and their timing with the microphone. It does not measure the pedal yet: you check that yourself with the checklist.",
-      "tr": "Uygulama mikrofonla notaları ve zamanlamalarını ölçer. Pedalı henüz ölçmez: onu kontrol listesiyle sen kontrol edersin."
+      "en": "The microphone can't judge this line, because the pedal lets the notes sound into each other. A connected keyboard shows the keys you play. The app doesn't measure the pedal: you check that yourself with the checklist.",
+      "tr": "Mikrofon bu diziyi değerlendiremez, çünkü pedal notaların birbirinin içine tınlamasını sağlar. Bağlı bir klavye çaldığın tuşları gösterir. Uygulama pedalı ölçmez: onu kontrol listesiyle sen kontrol edersin."
     },
     {
       "en": "Each bar is one chord in eight eighth notes: C, Am, F, G, C, F, G, C. The chord rises through both hands and comes back down.",
@@ -38,8 +38,8 @@
     "measurement": ["M", "Ö"],
     "engineSteps": ["A6", "A3"],
     "task": {
-      "en": "Play the 8-bar study in even eighths at ♩=66. Each bar: left hand root and fifth, right hand root, third, fifth, third, root, left hand fifth. Bars 1–4: C, Am, F, G. Bars 5–8: C, F, G, C; the last bar ends on G4, held for two beats. Change the pedal just after each bass note. The microphone checks the notes and their timing. Then tick the pedal checklist.",
-      "tr": "8 ölçülük etüdü eşit sekizliklerle ♩=66'da çal. Her ölçü: sol el kök ve beşli, sağ el kök, üçlü, beşli, üçlü, kök, sol el beşli. 1–4. ölçüler: C, Am, F, G. 5–8. ölçüler: C, F, G, C; son ölçü iki vuruş tutulan Sol4'te biter. Pedalı her bas notasından hemen sonra değiştir. Mikrofon notaları ve zamanlamalarını kontrol eder. Sonra pedal kontrol listesini işaretle."
+      "en": "Play the 8-bar study in even eighths at ♩=66. Each bar: left hand root and fifth, right hand root, third, fifth, third, root, left hand fifth. Bars 1–4: C, Am, F, G. Bars 5–8: C, F, G, C; the last bar ends on G4, held for two beats. Change the pedal just after each bass note. Then tick the pedal checklist.",
+      "tr": "8 ölçülük etüdü eşit sekizliklerle ♩=66'da çal. Her ölçü: sol el kök ve beşli, sağ el kök, üçlü, beşli, üçlü, kök, sol el beşli. 1–4. ölçüler: C, Am, F, G. 5–8. ölçüler: C, F, G, C; son ölçü iki vuruş tutulan Sol4'te biter. Pedalı her bas notasından hemen sonra değiştir. Sonra pedal kontrol listesini işaretle."
     },
     "hands": {
       "right": "4/4: qr C4_:e E4_:e G4_:e E4_:e C4_:e er | qr A3_:e C4_:e E4_:e C4_:e A3_:e er | qr F3_:e A3_:e C4_:e A3_:e F3_:e er | qr G3_:e B3_:e D4_:e B3_:e G3_:e er | qr C4_:e E4_:e G4_:e E4_:e C4_:e er | qr F3_:e A3_:e C4_:e A3_:e F3_:e er | qr G3_:e B3_:e D4_:e B3_:e G3_:e er | qr C4_:e E4_:e G4:h",

@@ -14,8 +14,8 @@
       "tr": "İki el aynı gamı aynı anda, bir oktav arayla çalar. Sağ el Do4'te, sol el Do3'te başlar."
     },
     {
-      "en": "The microphone hears the two hands as one doubled note, so this lesson is measured like a single line.",
-      "tr": "Mikrofon iki eli katlanmış tek nota olarak duyar; bu yüzden ders tek dizi gibi ölçülür."
+      "en": "The microphone can't tell the two hands apart, so it gives no result here. Listen for both hands starting each note together. A connected keyboard lets the app judge this line.",
+      "tr": "Mikrofon iki eli birbirinden ayıramaz; bu yüzden burada sonuç vermez. İki elin her notaya birlikte başlayıp başlamadığını dinle. Bağlı bir klavyeyle uygulama bu diziyi değerlendirebilir."
     },
     {
       "en": "The fingerings are the ones you know, but the hands cross at different moments. Going up in C, the right thumb passes under on F, while the left hand's finger 3 crosses over the thumb on A.",

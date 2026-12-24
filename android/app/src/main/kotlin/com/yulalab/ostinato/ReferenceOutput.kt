@@ -8,8 +8,13 @@ import android.media.AudioManager
 import android.media.AudioTrack
 import android.os.Build
 
-/** FK1 production output: one staged mono float PCM buffer, played once through
- * a static [AudioTrack] with transient media focus. No file, URL or recording. */
+/** FK1 production output: one staged mono PCM buffer, played once through
+ * a static [AudioTrack] with transient media focus. No file, URL or recording.
+ *
+ * A static track lives in the memory that the audio server gives one app: 8 MiB
+ * on a phone with 2 to 3 GB, 4 MiB below that (`AudioFlinger::setLowRamDevice`).
+ * With 16-bit samples 90 seconds take 7.6 MiB; as floats they would take twice
+ * that. A phone that gives less refuses the clip, and the screen says so. */
 internal class ReferenceOutputFactory : PracticeAudioArbiter.StagedOutputFactory {
   private class Staged(val id: String, val samples: FloatArray, val sampleRate: Int)
 
@@ -35,6 +40,10 @@ internal class ReferenceOutputFactory : PracticeAudioArbiter.StagedOutputFactory
     return ReferenceOutputPort(audio, buffer.samples, buffer.sampleRate)
   }
 }
+
+/** Samples from -1 to 1 (checked when staged) as 16-bit PCM. */
+internal fun pcm16(samples: FloatArray) =
+  ShortArray(samples.size) { Math.round(samples[it] * Short.MAX_VALUE).toShort() }
 
 private class ReferenceOutputPort(
   private val audio: AudioManager,
@@ -62,14 +71,15 @@ private class ReferenceOutputPort(
     focused = true
     try {
       val format = AudioFormat.Builder()
-        .setEncoding(AudioFormat.ENCODING_PCM_FLOAT)
+        .setEncoding(AudioFormat.ENCODING_PCM_16BIT)
         .setSampleRate(sampleRate)
         .setChannelMask(AudioFormat.CHANNEL_OUT_MONO)
         .build()
-      val created = AudioTrack(attributes, format, samples.size * 4,
+      val pcm = pcm16(samples)
+      val created = AudioTrack(attributes, format, pcm.size * 2,
         AudioTrack.MODE_STATIC, AudioManager.AUDIO_SESSION_ID_GENERATE)
       track = created
-      check(created.write(samples, 0, samples.size, AudioTrack.WRITE_BLOCKING) == samples.size) {
+      check(created.write(pcm, 0, pcm.size, AudioTrack.WRITE_BLOCKING) == pcm.size) {
         "reference write failed"
       }
       created.play()

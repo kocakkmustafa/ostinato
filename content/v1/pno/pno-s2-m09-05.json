@@ -41,7 +41,13 @@
       "en": "Read four new four-bar lines, one after another. For each line: take 30 seconds to scan it, find every change of staff and clap the rhythm, then play it once with the click at ♩=60. Both hands stay in C position. The hand can change at a bar line or in the middle of a bar.",
       "tr": "Dört yeni dört ölçülük diziyi art arda oku. Her dizide: 30 saniye göz at, her porte değişimini bul ve ritmi alkışla, sonra ♩=60'ta klikle bir kez çal. İki el de Do konumunda kalır. El, ölçü çizgisinde ya da ölçünün ortasında değişebilir."
     },
-    "tempo": { "open": 60, "target": 60 },
+    "tempo": { "open": 50, "target": 60 },
+    "line": {
+      "form": "readingAcrossHands",
+      "bars": 4,
+      "lines": 4,
+      "derivedFrom": "Görev metni: satırın elleri, konumu, ölçüsü ve nota süreleri."
+    },
     "pass": { "levelDefault": true }
   },
   "fallback": "selfCheck",

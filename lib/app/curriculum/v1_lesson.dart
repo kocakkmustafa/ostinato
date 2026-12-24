@@ -64,26 +64,92 @@ final class V1Lesson {
     if (section.kind != V1SectionKind.clap) {
       throw ArgumentError('Only clap sections run in the practice loop');
     }
+    return _with(
+      section,
+      steps: const ['A3'],
+      sequence: section.sequence,
+      clap: section.clap,
+      // The test's own rule text covers all parts; this run is one part.
+      pass: V1Pass(true, null, practice.pass.minCorrect),
+    );
+  }
+
+  /// A test-flow part at the piano as a lesson of its own: [hands] and
+  /// [sequence] are the section's written line or the one just made for it.
+  V1Lesson forKeys(
+    V1TestSection section, {
+    required V1Hands hands,
+    required String sequence,
+  }) {
+    if (section.kind != V1SectionKind.keys) {
+      throw ArgumentError('Not a part at the piano');
+    }
+    return _with(
+      section,
+      steps: section.tempo == null ? const ['A6'] : const ['A6', 'A3'],
+      sequence: sequence,
+      hands: hands,
+      // The count belongs to keys looked for one by one, without a tempo.
+      pass: section.tempo == null
+          ? practice.pass
+          : V1Pass(practice.pass.levelDefault, practice.pass.text, null),
+    );
+  }
+
+  /// A line just made for a reading lesson ([V1Practice.line]), as the lesson
+  /// it belongs to.
+  V1Lesson forMadeLine({required V1Hands hands, required String sequence}) {
+    if (practice.line == null) throw ArgumentError('Not a reading lesson');
+    return _as(
+      title: title,
+      V1Practice(
+        measurement: practice.measurement,
+        engineSteps: practice.engineSteps,
+        task: practice.task,
+        sequence: sequence,
+        tempo: practice.tempo,
+        pass: practice.pass,
+        drill: null,
+        hands: hands,
+      ),
+    );
+  }
+
+  V1Lesson _with(
+    V1TestSection section, {
+    required List<String> steps,
+    required V1Pass pass,
+    String? sequence,
+    V1ClapLines? clap,
+    V1Hands? hands,
+  }) {
+    return _as(
+      title: section.title,
+      V1Practice(
+        measurement: const ['M!'],
+        engineSteps: steps,
+        task: section.title,
+        sequence: sequence,
+        tempo: section.tempo,
+        pass: pass,
+        drill: null,
+        clap: clap,
+        hands: hands,
+        testPart: true,
+      ),
+    );
+  }
+
+  V1Lesson _as(V1Practice practice, {required GuitarText title}) {
     return V1Lesson._(
       id: id,
       course: course,
       level: level,
-      title: section.title,
+      title: title,
       goal: goal,
       explanation: explanation,
       referenceAudio: referenceAudio,
-      practice: V1Practice(
-        measurement: const ['M!'],
-        engineSteps: const ['A3'],
-        task: section.title,
-        sequence: section.sequence,
-        tempo: section.tempo,
-        // The test's own rule text covers all parts; this run is one part.
-        pass: V1Pass(true, null, practice.pass.minCorrect),
-        drill: null,
-        clap: section.clap,
-        testPart: true,
-      ),
+      practice: practice,
       fallback: fallback,
       safety: safety,
       prerequisites: prerequisites,
@@ -276,6 +342,7 @@ final class V1Practice {
     this.testPart = false,
     this.withoutCamera,
     this.hands,
+    this.line,
   });
 
   /// What the page says where the camera part is not in the build (O2-096).
@@ -294,6 +361,9 @@ final class V1Practice {
 
   /// Which hand plays each key of the measured run, and for how long (piano).
   final V1Hands? hands;
+
+  /// The lines a reading lesson gets, new at every try; no [sequence].
+  final V1KeyLine? line;
 
   /// Null = free tempo ("serbest").
   final V1Tempo? tempo;
@@ -345,6 +415,7 @@ final class V1Practice {
         'sections',
         'goBack',
         'hands',
+        'line',
         'withoutCamera',
       },
     );
@@ -403,8 +474,20 @@ final class V1Practice {
     if (hands != null && m['sequence'] == null) {
       throw const FormatException('Hands belong to a written sequence');
     }
+    final line = m['line'] == null ? null : V1KeyLine.fromJson(m['line']);
+    if (line != null &&
+        (!measurement.contains('M') ||
+            m['sequence'] != null ||
+            m['tempo'] == null ||
+            clap != null ||
+            line.form == V1KeyForm.namedKeys)) {
+      throw const FormatException(
+        'A made line is for M lessons with a tempo and no written line',
+      );
+    }
     return V1Practice(
       hands: hands,
+      line: line,
       withoutCamera: m['withoutCamera'] == null
           ? null
           : V1WithoutCamera.fromJson(m['withoutCamera']),
@@ -507,11 +590,79 @@ final class V1ClapLines {
   }
 }
 
-enum V1SectionKind { drill, clap, selfCheck }
+/// The forms of a made piano line (`lib/app/piano/piano_line_maker.dart`).
+enum V1KeyForm {
+  /// Eight keys by name, one after another; no tempo.
+  namedKeys,
+  rightHand,
+  handsInTurn,
+  bassAndMelody,
+  reading,
+  accompaniment,
+  leadSheet,
+
+  // Lines of the reading lessons and of two checkpoints. What each of them
+  // holds is written in its lesson; `_Maker.keepsPromise` makes sure of it.
+  firstReading,
+  readingC,
+  readingG,
+  readingF,
+  readingInThree,
+  readingAcrossHands,
+  readingCheckpoint,
+  newLeadSheet,
+  leadSheetCheckpoint,
+}
+
+/// A piano line that is written anew at every attempt (O2-166), like
+/// [V1ClapLines] for clapping. [derivedFrom] records where the form came from.
+final class V1KeyLine {
+  const V1KeyLine({
+    required this.form,
+    required this.bars,
+    required this.derivedFrom,
+    this.lines = 1,
+  });
+
+  final V1KeyForm form;
+  final int bars;
+
+  /// How many new lines a lesson asks for, one after another; a part of a test
+  /// has one.
+  final int lines;
+  final String derivedFrom;
+
+  factory V1KeyLine.fromJson(Object? json) {
+    final m = _object(
+      json,
+      {'form', 'bars', 'derivedFrom'},
+      optional: {'lines'},
+    );
+    final form = _string(m['form']);
+    final known = V1KeyForm.values.asNameMap()[form];
+    if (known == null) throw const FormatException('Unknown key line form');
+    final bars = m['bars'];
+    if (bars is! int || bars < 4 || bars > 16 || bars % 4 != 0) {
+      throw const FormatException('Key line bars must be 4, 8, 12 or 16');
+    }
+    final lines = m.containsKey('lines') ? m['lines'] : 1;
+    if (lines is! int || lines < 1 || lines > 8) {
+      throw const FormatException('Key lines must be 1–8');
+    }
+    return V1KeyLine(
+      form: known,
+      bars: bars,
+      lines: lines,
+      derivedFrom: _string(m['derivedFrom']),
+    );
+  }
+}
+
+enum V1SectionKind { drill, clap, keys, selfCheck }
 
 /// One part of a test run by the test flow: an on-screen drill, a clapping
-/// line (fixed `sequence` or a generated `clap` block) or an unmeasured
-/// self-check (singing). Only `required` sections decide the test.
+/// line (fixed `sequence` or a generated `clap` block), a line at the piano
+/// (written `hands` or a made [line]) or an unmeasured self-check (singing). Only `required` sections decide the test.
 final class V1TestSection {
   const V1TestSection({
     required this.title,
@@ -521,6 +672,8 @@ final class V1TestSection {
     this.drill,
     this.clap,
     this.sequence,
+    this.hands,
+    this.line,
     this.tempo,
     this.items = const [],
     this.goBack = const [],
@@ -535,6 +688,8 @@ final class V1TestSection {
   final V1Drill? drill;
   final V1ClapLines? clap;
   final String? sequence;
+  final V1Hands? hands;
+  final V1KeyLine? line;
   final V1Tempo? tempo;
 
   /// Self-check items (singing), ticked by the learner.
@@ -551,6 +706,8 @@ final class V1TestSection {
         'drill',
         'clap',
         'sequence',
+        'hands',
+        'line',
         'tempo',
         'items',
         'required',
@@ -560,12 +717,16 @@ final class V1TestSection {
     final kind = switch (m['kind']) {
       'drill' => V1SectionKind.drill,
       'clap' => V1SectionKind.clap,
+      'keys' => V1SectionKind.keys,
       'selfCheck' => V1SectionKind.selfCheck,
       _ => throw const FormatException('Unknown section kind'),
     };
     final drill = m['drill'] == null ? null : V1Drill.fromJson(m['drill']);
     final clap = m['clap'] == null ? null : V1ClapLines.fromJson(m['clap']);
     final sequence = m['sequence'] == null ? null : _string(m['sequence']);
+    final hands = m['hands'] == null ? null : V1Hands.fromJson(m['hands']);
+    final line = m['line'] == null ? null : V1KeyLine.fromJson(m['line']);
+    final tempo = m['tempo'] == null ? null : V1Tempo.fromJson(m['tempo']);
     final items = m['items'] == null
         ? const <GuitarText>[]
         : [for (final x in m['items'] as List<dynamic>) _text(x)];
@@ -573,10 +734,23 @@ final class V1TestSection {
       V1SectionKind.drill => drill != null && clap == null && sequence == null,
       V1SectionKind.clap =>
         drill == null && (clap != null) != (sequence != null),
+      V1SectionKind.keys => drill == null && clap == null && items.isEmpty,
       V1SectionKind.selfCheck =>
         drill == null && clap == null && items.isNotEmpty,
     };
-    if (!ok) throw const FormatException('Section fields do not fit its kind');
+    final keys = kind != V1SectionKind.keys
+        ? hands == null && line == null
+        : line != null && line.lines != 1
+        ? false
+        : line == null
+        ? hands != null && sequence != null
+        // A made line runs with a click; keys looked for one by one do not.
+        : hands == null &&
+              sequence == null &&
+              (tempo != null) == (line.form != V1KeyForm.namedKeys);
+    if (!ok || !keys) {
+      throw const FormatException('Section fields do not fit its kind');
+    }
     final required = m['required'] ?? kind != V1SectionKind.selfCheck;
     if (required is! bool) throw const FormatException('required: boolean');
     if (kind == V1SectionKind.selfCheck && required) {
@@ -590,7 +764,9 @@ final class V1TestSection {
       drill: drill,
       clap: clap,
       sequence: sequence,
-      tempo: m['tempo'] == null ? null : V1Tempo.fromJson(m['tempo']),
+      hands: hands,
+      line: line,
+      tempo: tempo,
       items: items,
       goBack: _goBack(m['goBack']),
     );

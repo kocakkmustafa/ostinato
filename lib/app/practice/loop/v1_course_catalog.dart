@@ -96,7 +96,8 @@ final class V1CourseLesson {
             V1LessonAvailability.selfCheck,
             V1LessonAvailability.held,
           }.contains(availability) &&
-          canRunDrill(drill),
+          // O2-158: every round of the voice course is made in Rust.
+          (lesson.course == 'voc' || canRunDrill(drill)),
     null => false,
   };
 
@@ -116,7 +117,7 @@ final class V1CourseLesson {
     int count(V1SectionKind kind) =>
         sections.where((s) => s.required && s.kind == kind).length;
     return (
-      measured: count(V1SectionKind.clap),
+      measured: count(V1SectionKind.clap) + count(V1SectionKind.keys),
       answered: count(V1SectionKind.drill),
     );
   }
