@@ -68,6 +68,94 @@ Future<void> gatherCameraSummaries(
   await file.rename(target.path);
 }
 
+/// O2-078: kept out of the device backup like [cameraSummaryFolder], for what is
+/// of no use on another phone: the setup results, and the copies of damaged
+/// files (`damaged/<uuid>`, `damaged/local`). The folder is never deleted.
+const deviceOnlyFolder = 'device_only';
+
+/// The name of a damaged file that was set aside: `<name>.corrupt-<date>[-n]`.
+final RegExp damagedCopyName = RegExp(
+  r'\.corrupt-(\d{4}-\d{2}-\d{2})(?:-(\d+))?$',
+);
+
+/// Where the copies of the files in [accountDirectory] belong; that is the
+/// support directory itself or `accounts/<uuid>` ([accountDataDirectory]).
+Directory _damagedCopies(Directory accountDirectory) {
+  final parts = accountDirectory.path.split('/');
+  final account =
+      parts.length > 2 &&
+      parts[parts.length - 2] == 'accounts' &&
+      _canonicalAccountUuid.hasMatch(parts.last);
+  final root = account
+      ? accountDirectory.parent.parent.path
+      : accountDirectory.path;
+  return Directory(
+    '$root/$deviceOnlyFolder/damaged/${account ? parts.last : 'local'}',
+  );
+}
+
+Future<void> _moveDamagedCopies(Directory from, Directory to) async {
+  if (!await from.exists()) return;
+  final copies = [
+    await for (final entry in from.list(followLinks: false))
+      if (entry is File && damagedCopyName.hasMatch(entry.path)) entry,
+  ];
+  if (copies.isEmpty) return;
+  await to.create(recursive: true);
+  for (final copy in copies) {
+    final name = copy.uri.pathSegments.last;
+    var target = File('${to.path}/$name');
+    // An older build, installed again in between, can have used the name too;
+    // then the next free number is taken, never another copy's place.
+    final m = damagedCopyName.firstMatch(name)!;
+    final stem = '${name.substring(0, m.start)}.corrupt-${m[1]}';
+    for (
+      var n = (int.tryParse(m[2] ?? '') ?? 1) + 1;
+      await target.exists();
+      n++
+    ) {
+      target = File('${to.path}/$stem-$n');
+    }
+    await copy.rename(target.path);
+  }
+}
+
+/// The folder with the damaged copies of [accountDirectory]; it may not exist.
+/// Copies next to the files (older builds, or a sign-out that did not happen)
+/// are taken in first. Runs on the account's queue ([AccountDataOperations]).
+Future<Directory> damagedCopies(Directory accountDirectory) async {
+  final copies = _damagedCopies(accountDirectory);
+  await _moveDamagedCopies(accountDirectory, copies);
+  return copies;
+}
+
+/// At every start: what an older build set aside leaves the device backup too.
+/// Never throws; the next start tries again. One account's error does not keep
+/// the copies of the others in the backup.
+Future<void> settleDamagedCopies(Directory root) async {
+  var ids = const <String>[];
+  try {
+    ids = await localAccountIds(root);
+  } on Object {
+    // The copies of the phone itself are still taken.
+  }
+  for (final id in [null, ...ids]) {
+    try {
+      await AccountDataOperations(
+        () async => accountDataDirectory(root, id),
+      ).run(damagedCopies);
+    } on Object {
+      // Still set aside where they are.
+    }
+  }
+}
+
+/// As [gatherCameraSummaries], for the damaged copies of the account.
+Future<void> gatherDamagedCopies(Directory root, String accountUserId) {
+  final directory = accountDataDirectory(root, accountUserId);
+  return _moveDamagedCopies(_damagedCopies(directory), directory);
+}
+
 /// Lists only canonical account directories created by this app. Links and
 /// unrelated files are never offered to the shared deletion-receipt check.
 Future<List<String>> localAccountIds(Directory root) async {
@@ -107,6 +195,8 @@ Future<void> deleteAccountData(
       // so the deletion check finds the account again and repeats it.
       final summaries = _cameraSummaryFile(root, accountUserId);
       if (await summaries.exists()) await summaries.delete();
+      final copies = _damagedCopies(directory);
+      if (await copies.exists()) await copies.delete(recursive: true);
     },
   );
 }

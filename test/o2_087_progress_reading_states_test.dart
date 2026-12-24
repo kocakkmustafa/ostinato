@@ -87,7 +87,7 @@ void main() {
     expect(await progress().load(), isEmpty);
     expect(await checks().load(), isEmpty);
     for (final name in files) {
-      expect(file('$name.corrupt-2026-12-22').readAsBytesSync(), bytes);
+      expect(file('device_only/damaged/local/$name.corrupt-2026-12-22').readAsBytesSync(), bytes);
     }
     expect(V1ProgressQuarantineNotice.takePending(), isTrue);
   });
@@ -106,7 +106,7 @@ void main() {
         expect(await parts.load(_lesson), isEmpty);
         expect(
           file(
-            '${TestFlowStore.fileName}.corrupt-2026-12-22',
+            'device_only/damaged/local/${TestFlowStore.fileName}.corrupt-2026-12-22',
           ).readAsBytesSync(),
           bytes,
         );
@@ -161,7 +161,7 @@ void main() {
       expect(await recordEar(), isTrue);
       expect(
         file(
-          '${EarWeakPointsStore.fileName}.corrupt-2026-12-22',
+          'device_only/damaged/local/${EarWeakPointsStore.fileName}.corrupt-2026-12-22',
         ).readAsStringSync(),
         '{ half',
       );

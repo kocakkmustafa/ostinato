@@ -103,7 +103,7 @@ The boundary test forbids packages from importing the app or each other and from
 ### 2.5 Progress storage on the device
 
 1. Practice progress is one JSON file `v1_practice_progress.v1.json` in the application support directory (`practice/loop/practice_progress_store.dart:263`, `:281`); a file written by a newer app (an integer schema version above 1) is left untouched and is not treated as damage (`:132-136`, `:155-157`); quarantine is only for corrupt files (`:169-174`, `:186-193`).
-2. Camera summaries are lines in `camera_summaries/<account id or local>.jsonl` in the support directory, outside the account folder, because Android's backup rules know no wildcards (`account_data_directory.dart`, `cameraSummaryFolder`).
+2. Camera summaries are lines in `camera_summaries/<account id or local>.jsonl` in the support directory, outside the account folder, because Android's backup rules know no wildcards (`account_data_directory.dart`, `cameraSummaryFolder`). `device_only/` (`deviceOnlyFolder`) is kept out of the backup too: the setup results and the copies of damaged files (`damaged/<account id or local>/`).
 3. Account-scoped data sits under a per-account folder with an ownership epoch (`account_data_directory.dart`, `account_ownership_epoch.dart`).
 4. No server copy: progress sync is closed (`ostinato_release_policy.dart:77`). The old Dart engine was removed (O2-091). Behind that switch, `lib/app/sync/progress_sync.dart` pulls, merges (`rust/src/sync/`) and pushes the account's lessons; rules: `docs/sync/O2-088-D-phone-sync.md`.
 5. The Supabase session is the only credential stored, in Keychain / Keystore-backed storage (`session/keychain_session_storage.dart:5-6`).

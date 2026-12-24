@@ -35,8 +35,8 @@ abstract final class V1HomeCopy {
   /// [progressBody] while `ostinatoProgressSyncAvailable` is false: this
   /// release keeps progress on the device (store review 2026-11-02).
   static const UiCopy progressBodyLocal = (
-    'Your lesson results, streak and weekly goal stay on this device; this release does not sync them to an account. Your Yula Lab account is used for your membership. LifeOS and Braavolabs accounts are separate.',
-    'Ders sonuçların, serin ve haftalık hedefin bu cihazda kalır; bu sürüm bunları hesaba eşitlemez. Yula Lab hesabın üyeliğin için kullanılır. LifeOS ve Braavolabs hesapları ayrıdır.',
+    'Your lesson results, streak and weekly goal are saved on this device and can be in its own backup; this release does not sync them to an account. Your Yula Lab account is used for your membership. LifeOS and Braavolabs accounts are separate.',
+    'Ders sonuçların, serin ve haftalık hedefin bu cihaza kaydedilir ve cihazın kendi yedeğinde bulunabilir; bu sürüm bunları hesaba eşitlemez. Yula Lab hesabın üyeliğin için kullanılır. LifeOS ve Braavolabs hesapları ayrıdır.',
   );
   static const UiCopy homeSubtitle = (
     'Guitar practice. Tuner. Weekly goal.',

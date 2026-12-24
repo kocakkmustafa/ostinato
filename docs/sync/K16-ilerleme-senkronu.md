@@ -178,7 +178,7 @@ edilmez", `docs/store/account-data-safety-draft.md`) o sürümde değişir.
 |---|---|
 | `ios/Runner/PrivacyInfo.xcprivacy` | `NSPrivacyCollectedDataTypeProductInteraction` (Linked=true, Tracking=false, App Functionality) eklenir; yedi tür → sekiz. `tools/validate_privacy_manifest.py` beklentisi aynı PR'da. |
 | App Store Connect App Privacy | Usage Data → Product Interaction; kimliğe bağlı; izleme yok. |
-| Play Data safety | App activity → App interactions; zorunlu değil (senkron isteğe bağlı/hesapla); aktarımda şifreli; silme talep edilebilir. |
+| Play Data safety | App activity → App interactions; zorunlu (son kullanım günü kapatılamaz, PRIVACY-DECLARATIONS-2.0 satır 23; senkronun kendisi isteğe bağlı); aktarımda şifreli; silme talep edilebilir. |
 | `docs/store/account-data-safety-draft.md` | İlerleme satırı "Evet, Motion hesabına" olarak güncellenir; seans geçmişi satırı "Hayır" kalır. |
 | Gizlilik politikası sayfası | Ders ilerlemesi, amaç, saklama ve silme. |
 

@@ -67,7 +67,7 @@ The app's own code (`app:lib`, excluding the generated notices file) has one `.f
 | Data | Location | Protection | Pointer |
 |---|---|---|---|
 | Auth session | Keychain (iOS, accessible after first unlock, this device only) and Android Keystore-backed secure storage; an in-memory store is used when the install guard is in doubt | Platform secure storage | `app:lib/app/session/flutter_secure_value_store.dart:21-25`, `app:lib/app/session/ostinato_session_storage.dart:14-24` |
-| Android backup | Secure-storage preference files, `FlutterSharedPreferences.xml` and the camera summaries (`camera_summaries/`) are excluded from cloud backup and device transfer | Backup rules | `app:android/app/src/main/res/xml/backup_rules.xml`, `app:android/app/src/main/res/xml/data_extraction_rules.xml` |
+| Android backup | Secure-storage preference files, `FlutterSharedPreferences.xml`, the camera summaries (`camera_summaries/`) and the setup results and copies of damaged files (`device_only/`) are excluded from cloud backup and device transfer | Backup rules | `app:android/app/src/main/res/xml/backup_rules.xml`, `app:android/app/src/main/res/xml/data_extraction_rules.xml` |
 | Age gate | File in the app support directory | Platform app sandbox; no extra encryption | `app:lib/app/age_gate_store.dart:18` |
 | Membership answer cache (answer only; no token or receipt) | File in the app support directory | App sandbox | `app:lib/app/membership_record_store.dart:30` |
 | Practice sessions, onboarding state | Files in the app support directory | App sandbox | `app:lib/app/session_store.dart:136`, `app:lib/app/onboarding_store.dart:29-30` |

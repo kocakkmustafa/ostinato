@@ -277,7 +277,7 @@ class _WelcomeStep extends StatelessWidget {
       _SensorCard(
         title: uiText(context, V1HomeCopy.progressTitle),
         key: const Key('onboarding-progress-card'),
-        // Sync is closed in this release: progress stays on the device.
+        // Sync is closed in this release: progress is not synced.
         body: uiText(
           context,
           ostinatoProgressSyncAvailable
