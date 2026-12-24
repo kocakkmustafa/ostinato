@@ -78,12 +78,12 @@
   "commonErrors": [
     {
       "error": {
-        "en": "A busier passage was chosen as faster.",
-        "tr": "Daha kalabalık parça daha hızlı seçildi."
+        "en": "Different answer: the two passages got mixed up.",
+        "tr": "Farklı cevap: iki parça birbiriyle karıştı."
       },
       "fix": {
-        "en": "Tap the beat, not the notes; replay both and count four beats each.",
-        "tr": "Notalara değil vuruşa vur; ikisini de yeniden dinle ve dörder vuruş say."
+        "en": "The question is about the second passage. Replay both and count four beats in each: the one that reaches beat four sooner is faster.",
+        "tr": "Sorulan ikinci parçadır. İkisini de yeniden dinle ve her birinde dört vuruş say: dördüncü vuruşa daha erken varan daha hızlıdır."
       }
     }
   ],

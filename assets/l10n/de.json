@@ -1575,7 +1575,6 @@
 "4c5ebecb4cb6e0fe":"Hoch und tief meinen hier die Tonhöhe, nicht die Lautstärke. Ein leiser Ton kann hoch sein und ein lauter Ton tief.",
 "f1ffb741b2f5a579":"Andere Antwort: Der lautere Ton wurde als höher gewählt.",
 "8ff9eef9282f8dd0":"Ignoriere die Lautstärke und höre auf dünn oder voll. Spiele beide Töne noch einmal ab.",
-"45f52dfcc4ec1a3a":"Spiele jedes Paar so oft ab, wie du magst; die ersten Runden haben größere Abstände.",
 "be406fd0da71752b":"Erkennt, ob zwei Töne gleich oder verschieden sind.",
 "38920aeb467fba85":"Zwei Töne sind gleich, wenn sie genau auf derselben Tonhöhe liegen.",
 "ad9f447dd97d0271":"Halte den ersten Ton im Kopf, während der zweite spielt.",
@@ -1598,9 +1597,7 @@
 "75fcaff90432540e":"Singe 1-2-3-2-1: do, re, mi, re, do. Komme zurück zum selben do, mit dem du begonnen hast.",
 "1403e4aa0be4e57e":"Ich bin zum selben do zurückgekommen, mit dem ich begonnen habe.",
 "6d632cc9d9f9acc8":"Anderer Ton, mi ist ein wenig zu tief.",
-"4ca82edda4d2d8bc":"Mi liegt einen Ganzton über re; spiele die Referenz noch einmal ab und ziele einen Hauch höher.",
 "04122f64a25008ca":"Anderer Ton, das letzte do ist tiefer als das erste.",
-"001495d8cc6c94c1":"Spiele do vor der letzten Runde noch einmal ab und lande sanft darauf.",
 "bfe926c40cb9671d":"Singe nur do-re-do, bis es gelingt, und ergänze dann mi.",
 "5657649e58818992":"Viertel-, halbe und ganze Noten",
 "1041665c1b1c953e":"Zähle „1 und 2 und 3 und 4 und“. Jedes Achtel fällt auf eine Zahl oder auf ein „und“.",
@@ -1625,8 +1622,6 @@
 "9570516d6b38eaff":"Anderer Ton, ti einen Halbton zu tief.",
 "129a6af45d15677f":"Ti liegt einen Halbtonschritt unter do; ziele es dicht an das obere do heran.",
 "ce8c085c65d54c28":"Richtig, aber auf dem Weg nach unten spät.",
-"edfc04101a350db3":"Halte die Silben kurz und gehe auf dem Klick weiter; warte nicht, bis sich der Ton gesetzt hat.",
-"9e0a7301cf520a42":"Mache den Klick leiser oder nutze Kopfhörer, damit das Mikrofon nur deine Stimme hört.",
 "67cd694150c77568":"Die Stufen 1, 3 und 5 (do, mi, sol) bilden den Tonika-Dreiklang, den ruhigsten Klang einer Tonart.",
 "29f2c6c9c919103e":"Der Bordun hält do darunter. Wenn du genau auf mi oder sol landest, wird der Klang weich und ruhig.",
 "90f0240bebf3b90c":"Von do nach mi wird re übersprungen; von mi nach sol wird fa übersprungen. Höre den übersprungenen Ton zuerst im Kopf.",
@@ -2180,7 +2175,6 @@
 "299e189ec2b5364d":"Deine Liste der Gehörübungen, die dir schwerfielen, wurde von einer neueren Version der App geschrieben. Diese Version zeigt sie nicht an und fügt ihr keine neuen Ergebnisse hinzu. Die Liste ist von deinem Lernfortschritt getrennt.",
 "d8045a700277bec5":"Deine Liste der Gehörübungen, die dir schwerfielen, konnte nicht gelesen werden, daher beginnt sie von vorn. Die beschädigte Datei bleibt auf diesem Gerät. Die Liste ist von deinem Lernfortschritt getrennt.",
 "b97f87ce3c5c40da":"Die gespeicherten Daten zu deinem Wochenziel konnten nicht gelesen werden, daher beginnen Ziel und Serie von vorn. Die beschädigte Datei bleibt auf diesem Gerät.",
-"778598f5abcef84d":"Dieser Checkpoint hat zwei Teile. Jeder Teil muss für sich gelingen.",
 "391e698e2efd2842":"Schnellster bestandener Durchgang ♩={v0}",
 "b86c217efbc8445b":"Bisher bester vollständiger Durchgang ♩={v0}, nicht bestanden",
 "1f2d22c10089af56":"Gehört (Höchstwert)",
@@ -2505,6 +2499,7 @@
 "5fd0ef577047ac55":"Richtig, aber zu punktiert: Swing-Verhältnis über 70 %.",
 "5a98052c3699bbe0":"Ganz- und Halbtonschritte",
 "0627a7c6f3b15316":"Das Swing-Verhältnis gibt an, wie viel vom Schlag die erste Achtel einnimmt. Gerade sind 50 %; das Triolen-Feeling liegt bei etwa 67 %. Ziele auf 60–70 %.",
-"9c9fcce21df8f7b2":"Eine kurze Akkordfolge transponieren"
+"9c9fcce21df8f7b2":"Eine kurze Akkordfolge transponieren",
+"8916c82a17f142a5":"Spiele jedes Paar so oft ab, wie du magst; die ersten Runden haben größere Abstände."
 }
 }

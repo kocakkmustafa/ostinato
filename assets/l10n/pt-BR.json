@@ -1575,7 +1575,6 @@
 "4c5ebecb4cb6e0fe":"Agudo e grave aqui significam altura, não volume. Uma nota suave pode ser aguda e uma nota forte pode ser grave.",
 "f1ffb741b2f5a579":"Outra resposta: a nota mais forte foi escolhida como mais aguda.",
 "8ff9eef9282f8dd0":"Ignore o volume e ouça se é fina ou profunda. Ouça as duas notas de novo.",
-"45f52dfcc4ec1a3a":"Ouça cada par de novo quantas vezes quiser; as primeiras rodadas usam intervalos maiores.",
 "be406fd0da71752b":"Diz se duas notas são iguais ou diferentes.",
 "38920aeb467fba85":"Duas notas são iguais quando estão exatamente na mesma altura.",
 "ad9f447dd97d0271":"Guarde a primeira nota na mente enquanto a segunda toca.",
@@ -1598,9 +1597,7 @@
 "75fcaff90432540e":"Cante 1-2-3-2-1: dó, ré, mi, ré, dó. Volte para o mesmo dó em que começou.",
 "1403e4aa0be4e57e":"Voltei ao mesmo dó em que comecei.",
 "6d632cc9d9f9acc8":"Outra nota, o mi está um pouco abaixo.",
-"4ca82edda4d2d8bc":"Mi fica um tom acima de ré; ouça a referência de novo e mire um pouco mais alto.",
 "04122f64a25008ca":"Outra nota, o último dó está mais grave que o primeiro.",
-"001495d8cc6c94c1":"Ouça o dó de novo antes da última rodada e pouse nele com suavidade.",
 "bfe926c40cb9671d":"Cante só dó-ré-dó até passar e depois acrescente o mi.",
 "5657649e58818992":"Semínimas, mínimas e semibreves",
 "1041665c1b1c953e":"Conte '1 e 2 e 3 e 4 e'. Cada colcheia cai em um número ou em um 'e'.",
@@ -1625,8 +1622,6 @@
 "9570516d6b38eaff":"Outra nota, si um semitom abaixo.",
 "129a6af45d15677f":"Si fica um semitom abaixo do dó; mire-o perto do dó de cima.",
 "ce8c085c65d54c28":"Certo, mas atrasado na descida.",
-"edfc04101a350db3":"Mantenha as sílabas curtas e mude no clique; não espere a nota se assentar.",
-"9e0a7301cf520a42":"Abaixe o clique ou use fones de ouvido para o microfone ouvir só a sua voz.",
 "67cd694150c77568":"Os graus 1, 3 e 5 (dó, mi, sol) formam a tríade da tônica, o som mais assentado de uma tonalidade.",
 "29f2c6c9c919103e":"O bordão sustenta o dó por baixo. Quando você pousa exatamente em mi ou sol, o som fica suave e calmo.",
 "90f0240bebf3b90c":"De dó a mi pula o ré; de mi a sol pula o fá. Ouça primeiro a nota pulada na cabeça.",
@@ -2180,7 +2175,6 @@
 "299e189ec2b5364d":"Sua lista de exercícios de ouvido difíceis foi gravada por uma versão mais nova do app. Esta versão não a mostra e não acrescenta resultados novos a ela. A lista é separada do seu progresso nas aulas.",
 "d8045a700277bec5":"Não foi possível ler a sua lista de exercícios de ouvido difíceis, então ela recomeça do zero. O arquivo danificado fica neste aparelho. A lista é separada do seu progresso nas aulas.",
 "b97f87ce3c5c40da":"Não foi possível ler o registro da sua meta semanal, então a meta e a sequência recomeçam do zero. O arquivo danificado fica neste aparelho.",
-"778598f5abcef84d":"Este ponto de controle tem duas partes. Cada parte precisa passar por conta própria.",
 "391e698e2efd2842":"Execução aprovada mais rápida ♩={v0}",
 "b86c217efbc8445b":"Melhor execução completa até agora ♩={v0}, não aprovada",
 "1f2d22c10089af56":"Ouvidas (máximo)",
@@ -2505,6 +2499,7 @@
 "5fd0ef577047ac55":"Certo, mas pontuado demais: proporção de swing acima de 70%.",
 "5a98052c3699bbe0":"Tons e semitons",
 "0627a7c6f3b15316":"A proporção de swing é quanto do tempo a primeira colcheia ocupa. Reta é 50%; a sensação de tercina é cerca de 67%. Mire em 60–70%.",
-"9c9fcce21df8f7b2":"Transponha uma progressão curta"
+"9c9fcce21df8f7b2":"Transponha uma progressão curta",
+"8916c82a17f142a5":"Ouça cada par de novo quantas vezes quiser; as primeiras rodadas usam intervalos maiores."
 }
 }

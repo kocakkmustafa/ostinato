@@ -31,8 +31,8 @@
     "measurement": ["D"],
     "engineSteps": ["A0"],
     "task": {
-      "en": "Listen to two notes and choose which one is higher: the first or the second.",
-      "tr": "İki notayı dinle ve hangisinin daha yüksek olduğunu seç: birincisi mi, ikincisi mi?"
+      "en": "Listen to two notes and choose: is the second note higher or lower than the first?",
+      "tr": "İki notayı dinle ve seç: ikinci nota birincisinden daha yüksek mi, daha alçak mı?"
     },
     "pass": { "levelDefault": true, "minCorrect": 10 },
     "drill": {
@@ -65,8 +65,8 @@
     }
   ],
   "adaptation": {
-    "en": "Replay each pair as often as you like; the first rounds use wider gaps.",
-    "tr": "Her çifti istediğin kadar tekrar dinle; ilk turlarda aralar daha geniştir."
+    "en": "Replay each pair as often as you like and hear both notes in your head before you answer.",
+    "tr": "Her çifti istediğin kadar tekrar dinle; cevaplamadan önce iki notayı da içinden duy."
   },
   "minutes": 6,
   "expertPending": true

@@ -202,8 +202,8 @@
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "Each part passes on its own. Pulse and rhythm reading: Level 1 timing. Pitch: at least 8 of 10 questions, and the on-screen 'Same or different?' set; singing is your own check. Note reading: at least 18 of 20, each within 3 seconds.",
-        "tr": "Her bölüm kendi başına geçer. Vuruş ve ritim okuma: Seviye 1 zamanlama ölçütü. Perde: 10 sorunun en az 8'i ve ekrandaki 'Aynı mı farklı mı?' seti; söylemeyi kendin kontrol edersin. Nota okuma: 20 notanın en az 18'i, her biri 3 saniye içinde."
+        "en": "Each part passes on its own. Pulse and rhythm reading: Level 1 timing. Pitch: at least 8 of 10 questions, and at least 5 of 6 in the on-screen 'Same or different?' set; singing is your own check. Note reading: at least 16 of 20.",
+        "tr": "Her bölüm kendi başına geçer. Vuruş ve ritim okuma: Seviye 1 zamanlama ölçütü. Perde: 10 sorunun en az 8'i ve ekrandaki 'Aynı mı farklı mı?' setinde 6 sorunun en az 5'i; söylemeyi kendin kontrol edersin. Nota okuma: 20 notanın en az 16'sı."
       }
     }
   },

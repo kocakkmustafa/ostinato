@@ -1575,7 +1575,6 @@
 "4c5ebecb4cb6e0fe":"Aigu et grave désignent ici la hauteur, pas le volume. Une note douce peut être aiguë et une note forte peut être grave.",
 "f1ffb741b2f5a579":"Réponse différente : la note la plus forte a été choisie comme la plus aiguë.",
 "8ff9eef9282f8dd0":"Ignore le volume et écoute si c'est fin ou profond. Réécoute les deux notes.",
-"45f52dfcc4ec1a3a":"Réécoute chaque paire autant que tu veux ; les premières séries utilisent des écarts plus larges.",
 "be406fd0da71752b":"Dire si deux notes sont identiques ou différentes.",
 "38920aeb467fba85":"Deux notes sont identiques quand elles ont exactement la même hauteur.",
 "ad9f447dd97d0271":"Garde la première note en tête pendant que la deuxième joue.",
@@ -1598,9 +1597,7 @@
 "75fcaff90432540e":"Chante 1-2-3-2-1 : do, ré, mi, ré, do. Reviens au même do que celui de départ.",
 "1403e4aa0be4e57e":"J'ai retrouvé le même do que celui de départ.",
 "6d632cc9d9f9acc8":"Autre note, mi est un peu bas.",
-"4ca82edda4d2d8bc":"Mi est un ton au-dessus de ré ; réécoute la référence et vise un peu plus haut.",
 "04122f64a25008ca":"Autre note, le dernier do est plus bas que le premier.",
-"001495d8cc6c94c1":"Réécoute do avant le dernier tour et pose-toi doucement dessus.",
 "bfe926c40cb9671d":"Chante seulement do-ré-do jusqu'à ce que ce soit validé, puis ajoute mi.",
 "5657649e58818992":"Noires, blanches et rondes",
 "1041665c1b1c953e":"Compte « 1 et 2 et 3 et 4 et ». Chaque croche tombe sur un chiffre ou sur un « et ».",
@@ -1625,8 +1622,6 @@
 "9570516d6b38eaff":"Autre note, si un demi-ton trop bas.",
 "129a6af45d15677f":"Si est un demi-ton sous do ; vise-le tout près du do du haut.",
 "ce8c085c65d54c28":"Juste, mais en retard à la descente.",
-"edfc04101a350db3":"Garde les syllabes courtes et avance sur le clic ; n'attends pas que la note se stabilise.",
-"9e0a7301cf520a42":"Baisse le clic ou utilise un casque pour que le microphone n'entende que ta voix.",
 "67cd694150c77568":"Les degrés 1, 3 et 5 (do, mi, sol) forment l'accord parfait de tonique, le son le plus stable d'une tonalité.",
 "29f2c6c9c919103e":"Le bourdon tient do en dessous. Quand tu tombes juste sur mi ou sol, le son devient lisse et calme.",
 "90f0240bebf3b90c":"De do à mi, on saute ré ; de mi à sol, on saute fa. Entends d'abord la note sautée dans ta tête.",
@@ -2180,7 +2175,6 @@
 "299e189ec2b5364d":"Ta liste d'exercices d'oreille difficiles a été écrite par une version plus récente de l'appli. Cette version ne l'affiche pas et n'y ajoute pas de nouveaux résultats. Cette liste est distincte de ta progression dans les leçons.",
 "d8045a700277bec5":"Ta liste d'exercices d'oreille difficiles n'a pas pu être lue ; elle repart donc de zéro. Le fichier endommagé reste sur cet appareil. Cette liste est distincte de ta progression dans les leçons.",
 "b97f87ce3c5c40da":"Les données de ton objectif hebdomadaire n'ont pas pu être lues ; l'objectif et la série repartent donc de zéro. Le fichier endommagé reste sur cet appareil.",
-"778598f5abcef84d":"Ce point de contrôle a deux parties. Chaque partie doit être réussie séparément.",
 "391e698e2efd2842":"Passage réussi le plus rapide ♩={v0}",
 "b86c217efbc8445b":"Meilleur passage complet à ce jour ♩={v0}, non réussi",
 "1f2d22c10089af56":"Entendues (maximum)",
@@ -2505,6 +2499,7 @@
 "5fd0ef577047ac55":"Juste, mais trop pointé : ratio de swing supérieur à 70 %.",
 "5a98052c3699bbe0":"Tons et demi-tons",
 "0627a7c6f3b15316":"Le ratio de swing, c'est la part du temps que prend la première croche. Droit, c'est 50 % ; le feeling de triolet est d'environ 67 %. Vise 60–70 %.",
-"9c9fcce21df8f7b2":"Transposer une courte progression"
+"9c9fcce21df8f7b2":"Transposer une courte progression",
+"8916c82a17f142a5":"Réécoute chaque paire autant que tu veux ; les premières séries utilisent des écarts plus larges."
 }
 }

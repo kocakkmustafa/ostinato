@@ -1589,7 +1589,6 @@
 "4c5ebecb4cb6e0fe":"Wysoko i nisko oznaczają tu wysokość dźwięku, nie głośność. Cichy dźwięk może być wysoki, a głośny niski.",
 "f1ffb741b2f5a579":"Inna odpowiedź: głośniejszy dźwięk został wybrany jako wyższy.",
 "8ff9eef9282f8dd0":"Zignoruj głośność i słuchaj, czy brzmi cienko, czy głęboko. Odtwórz oba dźwięki ponownie.",
-"45f52dfcc4ec1a3a":"Odtwarzaj każdą parę, ile razy chcesz; pierwsze rundy mają szersze odstępy.",
 "be406fd0da71752b":"Rozpoznaje, czy dwa dźwięki są takie same, czy różne.",
 "38920aeb467fba85":"Dwa dźwięki są takie same, gdy mają dokładnie tę samą wysokość.",
 "ad9f447dd97d0271":"Trzymaj pierwszy dźwięk w myślach, gdy gra drugi.",
@@ -1612,9 +1611,7 @@
 "75fcaff90432540e":"Zaśpiewaj 1-2-3-2-1: do, re, mi, re, do. Wróć do tego samego do, od którego zaczynasz.",
 "1403e4aa0be4e57e":"Wracam do tego samego do, od którego zaczynam.",
 "6d632cc9d9f9acc8":"Inny dźwięk, mi jest trochę za nisko.",
-"4ca82edda4d2d8bc":"Mi jest o cały ton wyżej niż re; odtwórz wzorzec i celuj odrobinę wyżej.",
 "04122f64a25008ca":"Inny dźwięk, ostatnie do jest niższe niż pierwsze.",
-"001495d8cc6c94c1":"Odtwórz do przed ostatnią rundą i wyląduj na nim miękko.",
 "bfe926c40cb9671d":"Śpiewaj tylko do-re-do, aż zostanie zaliczone, potem dodaj mi.",
 "5657649e58818992":"Ćwierćnuty, półnuty i całe nuty",
 "1041665c1b1c953e":"Licz „1 i 2 i 3 i 4 i”. Każda ósemka wypada na liczbie albo na „i”.",
@@ -1639,8 +1636,6 @@
 "9570516d6b38eaff":"Inny dźwięk, si o półton za nisko.",
 "129a6af45d15677f":"Si jest o półton poniżej do; celuj blisko górnego do.",
 "ce8c085c65d54c28":"Poprawnie, ale za późno w drodze w dół.",
-"edfc04101a350db3":"Trzymaj sylaby krótko i ruszaj na klik; nie czekaj, aż dźwięk się ustabilizuje.",
-"9e0a7301cf520a42":"Ścisz klik albo użyj słuchawek, by mikrofon słyszał tylko Twój głos.",
 "67cd694150c77568":"Stopnie 1, 3 i 5 (do, mi, sol) tworzą trójdźwięk toniczny, najbardziej uspokojone brzmienie w tonacji.",
 "29f2c6c9c919103e":"Burdon trzyma do pod spodem. Gdy trafisz dokładnie w mi lub sol, brzmienie robi się gładkie i spokojne.",
 "90f0240bebf3b90c":"Od do do mi pomija się re; od mi do sol pomija się fa. Najpierw usłysz pominięty dźwięk w myślach.",
@@ -2194,7 +2189,6 @@
 "299e189ec2b5364d":"Twoja lista trudnych ćwiczeń słuchowych została zapisana przez nowszą wersję aplikacji. Ta wersja jej nie pokazuje i nie dodaje do niej nowych wyników. Lista jest niezależna od twoich postępów w lekcjach.",
 "d8045a700277bec5":"Nie udało się odczytać twojej listy trudnych ćwiczeń słuchowych, więc lista zaczyna się od nowa. Uszkodzony plik zostaje na tym urządzeniu. Lista jest niezależna od twoich postępów w lekcjach.",
 "b97f87ce3c5c40da":"Nie udało się odczytać zapisu twojego celu tygodniowego, więc cel i seria zaczynają się od nowa. Uszkodzony plik zostaje na tym urządzeniu.",
-"778598f5abcef84d":"Ten punkt kontrolny ma dwie części. Każda część musi zostać zaliczona osobno.",
 "391e698e2efd2842":"Najszybszy zaliczony przebieg ♩={v0}",
 "b86c217efbc8445b":"Najlepszy pełny przebieg do tej pory ♩={v0}, niezaliczony",
 "1f2d22c10089af56":"Usłyszane (maksimum)",
@@ -2519,6 +2513,7 @@
 "5fd0ef577047ac55":"Zgadza się, ale zbyt nierówno, jak rytm z kropką: współczynnik swingu powyżej 70%.",
 "5a98052c3699bbe0":"Całe tony i półtony",
 "0627a7c6f3b15316":"Współczynnik swingu to ta część miary, którą zajmuje pierwsza ósemka. Proste to 50%; feeling trioli to około 67%. Celuj w 60–70%.",
-"9c9fcce21df8f7b2":"Przenieś krótką progresję"
+"9c9fcce21df8f7b2":"Przenieś krótką progresję",
+"8916c82a17f142a5":"Odtwarzaj każdą parę, ile razy chcesz; pierwsze rundy mają szersze odstępy."
 }
 }

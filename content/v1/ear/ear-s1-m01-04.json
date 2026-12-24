@@ -35,7 +35,7 @@
     "engineSteps": ["A3"],
     "task": {
       "en": "Listen to the two-bar rhythm, then clap it over the click at ♩=70.",
-      "tr": "İki ölçülük ritmi dinle, sonra ♩=70'te klikin üstünde alkışla."
+      "tr": "İki ölçülük ritmi dinle, sonra ♩=70'te kliğin üstünde alkışla."
     },
     "sequence": "4/4: q q ee q | ee q h",
     "tempo": { "open": 70, "target": 70 },

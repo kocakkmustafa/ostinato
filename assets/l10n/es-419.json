@@ -1575,7 +1575,6 @@
 "4c5ebecb4cb6e0fe":"Aquí agudo y grave se refieren a la altura, no al volumen. Una nota suave puede ser aguda y una nota fuerte puede ser grave.",
 "f1ffb741b2f5a579":"Respuesta distinta: se eligió la nota más fuerte como la más aguda.",
 "8ff9eef9282f8dd0":"Ignora el volumen y escucha si es delgada o profunda. Repite ambas notas.",
-"45f52dfcc4ec1a3a":"Repite cada par las veces que quieras; las primeras rondas usan distancias más amplias.",
 "be406fd0da71752b":"Distingue si dos notas son iguales o distintas.",
 "38920aeb467fba85":"Dos notas son iguales cuando están exactamente en la misma altura.",
 "ad9f447dd97d0271":"Mantén la primera nota en tu mente mientras suena la segunda.",
@@ -1598,9 +1597,7 @@
 "75fcaff90432540e":"Canta 1-2-3-2-1: do, re, mi, re, do. Vuelve a bajar al mismo do con el que empezaste.",
 "1403e4aa0be4e57e":"Volví al mismo do con el que empecé.",
 "6d632cc9d9f9acc8":"Otra nota, mi está un poco baja.",
-"4ca82edda4d2d8bc":"Mi está un tono por encima de re; repite la referencia y apunta un poco más alto.",
 "04122f64a25008ca":"Otra nota, el último do está más grave que el primero.",
-"001495d8cc6c94c1":"Repite do antes de la última ronda y apóyate en él con suavidad.",
 "bfe926c40cb9671d":"Canta solo do-re-do hasta superarlo y luego agrega mi.",
 "5657649e58818992":"Negras, blancas y redondas",
 "1041665c1b1c953e":"Cuenta «1 y 2 y 3 y 4 y». Cada corchea cae en un número o en una «y».",
@@ -1625,8 +1622,6 @@
 "9570516d6b38eaff":"Otra nota, el si un semitono bajo.",
 "129a6af45d15677f":"El si está un semitono por debajo de do; apúntalo cerca del do de arriba.",
 "ce8c085c65d54c28":"Correcto, pero tarde al bajar.",
-"edfc04101a350db3":"Mantén las sílabas cortas y avanza con el clic; no esperes a que la nota se asiente.",
-"9e0a7301cf520a42":"Baja el volumen del clic o usa audífonos para que el micrófono oiga solo tu voz.",
 "67cd694150c77568":"Los grados 1, 3 y 5 (do, mi, sol) forman la tríada de tónica, el sonido más asentado de una tonalidad.",
 "29f2c6c9c919103e":"El bordón sostiene do por debajo. Cuando caes justo en mi o en sol, el sonido se vuelve suave y tranquilo.",
 "90f0240bebf3b90c":"De do a mi se salta re; de mi a sol se salta fa. Escucha primero en tu cabeza la nota salteada.",
@@ -2180,7 +2175,6 @@
 "299e189ec2b5364d":"Tu lista de ejercicios de oído difíciles fue escrita por una versión más reciente de la app. Esta versión no la muestra ni le agrega resultados nuevos. La lista es independiente de tu progreso en las lecciones.",
 "d8045a700277bec5":"No se pudo leer tu lista de ejercicios de oído difíciles, por eso empieza de nuevo. El archivo dañado se queda en este dispositivo. La lista es independiente de tu progreso en las lecciones.",
 "b97f87ce3c5c40da":"No se pudo leer el registro de tu meta semanal, por eso la meta y la racha empiezan de nuevo. El archivo dañado se queda en este dispositivo.",
-"778598f5abcef84d":"Este punto de control tiene dos partes. Cada parte debe superarse por separado.",
 "391e698e2efd2842":"Pasada superada más rápida ♩={v0}",
 "b86c217efbc8445b":"Mejor pasada completa hasta ahora ♩={v0}, no superada",
 "1f2d22c10089af56":"Escuchadas (máximo)",
@@ -2505,6 +2499,7 @@
 "5fd0ef577047ac55":"Correcta, pero demasiado con puntillo: proporción de swing por encima del 70%.",
 "5a98052c3699bbe0":"Tonos y semitonos",
 "0627a7c6f3b15316":"La proporción de swing es cuánto del tiempo ocupa la primera corchea. Recto es 50%; la sensación de tresillo es de cerca del 67%. Apunta al 60–70%.",
-"9c9fcce21df8f7b2":"Traslada una progresión corta"
+"9c9fcce21df8f7b2":"Traslada una progresión corta",
+"8916c82a17f142a5":"Repite cada par las veces que quieras; las primeras rondas usan distancias más amplias."
 }
 }

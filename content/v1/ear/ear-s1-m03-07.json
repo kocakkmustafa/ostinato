@@ -2,7 +2,7 @@
   "id": "ear-s1-m03-07",
   "title": {
     "en": "Reading bar symbols",
-    "tr": "Ölçü işaretlerini okumak"
+    "tr": "Ölçü sembollerini okumak"
   },
   "goal": {
     "en": "Names the bar line, the double bar line and the time signature.",
@@ -70,12 +70,12 @@
   "commonErrors": [
     {
       "error": {
-        "en": "Different answer: the top number was read as the note value.",
-        "tr": "Farklı cevap: üstteki sayı nota değeri sanıldı."
+        "en": "Different answer: the time signature was mixed up with a bar line.",
+        "tr": "Farklı cevap: ölçü işareti ile ölçü çizgisi karıştırıldı."
       },
       "fix": {
-        "en": "Top number: how many beats. Bottom number: which note gets the beat.",
-        "tr": "Üst sayı: kaç vuruş. Alt sayı: vuruşu hangi nota alır."
+        "en": "The time signature is two numbers, one above the other, at the start. Bar lines are upright lines.",
+        "tr": "Ölçü işareti, başta üst üste duran iki sayıdır. Ölçü çizgileri dikey çizgilerdir."
       }
     },
     {

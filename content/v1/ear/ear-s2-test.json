@@ -332,8 +332,8 @@
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "Each component passes on its own. 1: the two on-screen sets. 2: at least 10 of 12 named. 3: dictation at least 80% of note values; clapping at Level 2 timing. 4: at least 80% of the screen items. Singing is your own check.",
-        "tr": "Her bileşen ayrı geçilir. 1: ekrandaki iki set. 2: 12 aralıktan en az 10'u doğru. 3: dikte, nota değerlerinin en az %80'i; alkış Seviye 2 zamanlama ölçütünde. 4: ekran maddelerinin en az %80'i. Söylemeyi kendin kontrol edersin."
+        "en": "Each part passes on its own. On-screen sets: at least 80% of the first answers correct; in a set of 4 or fewer questions, all of them. For the 12 intervals that means 10. Clapping: Level 2 timing. Singing is your own check.",
+        "tr": "Her bölüm ayrı geçilir. Ekrandaki setler: ilk cevapların en az %80'i doğru; 4 ya da daha az soruluk sette hepsi. 12 aralıkta bu 10 doğru demektir. Alkış: Seviye 2 zamanlama ölçütü. Söylemeyi kendin kontrol edersin."
       }
     }
   },

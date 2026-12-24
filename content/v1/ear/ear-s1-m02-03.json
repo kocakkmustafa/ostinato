@@ -68,8 +68,8 @@
     }
   ],
   "adaptation": {
-    "en": "Replay each contour as often as you like, at normal or slow speed.",
-    "tr": "Her konturu istediğin kadar, normal ya da yavaş hızda tekrar dinle."
+    "en": "Replay each contour as often as you like.",
+    "tr": "Her konturu istediğin kadar tekrar dinle."
   },
   "minutes": 7,
   "expertPending": true

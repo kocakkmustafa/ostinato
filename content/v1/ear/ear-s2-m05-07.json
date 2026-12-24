@@ -41,8 +41,8 @@
       "A0"
     ],
     "task": {
-      "en": "Hear four neighbouring notes of a major scale and choose where the half step is, or “No half step”. If your answer differs, “your answer” and “correct” appear side by side; listen to both.",
-      "tr": "Bir majör gamın dört komşu notasını dinle ve yarım sesin yerini seç; yoksa “Yarım ses yok”u seç. Cevabın farklıysa ekranda “senin cevabın” ve “doğrusu” yan yana çıkar; ikisini de dinle."
+      "en": "Hear four neighbouring notes of a major scale and choose where the half step is, or “No half step”. If your answer differs, the expected one is shown; play the sound again and compare.",
+      "tr": "Bir majör gamın dört komşu notasını dinle ve yarım sesin yerini seç; yoksa “Yarım ses yok”u seç. Cevabın farklıysa beklenen cevap gösterilir; sesi yeniden çal ve karşılaştır."
     },
     "pass": {
       "levelDefault": false,

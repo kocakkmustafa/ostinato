@@ -39,8 +39,8 @@
       "A0"
     ],
     "task": {
-      "en": "Hear each one-bar rhythm with a dotted quarter and write it with the note buttons. Eight dictations. If your answer differs, “your answer” and “correct” appear side by side; listen to both.",
-      "tr": "Noktalı dörtlüklü her bir ölçülük ritmi dinle ve nota düğmeleriyle yaz. Sekiz dikte. Cevabın farklıysa ekranda “senin cevabın” ve “doğrusu” yan yana çıkar; ikisini de dinle."
+      "en": "Hear each one-bar rhythm and write it with the note buttons. Some have a dotted quarter, some do not. Eight dictations. If your answer differs, “your answer” and “correct” appear side by side; listen to both.",
+      "tr": "Her bir ölçülük ritmi dinle ve nota düğmeleriyle yaz. Bazılarında noktalı dörtlük vardır, bazılarında yoktur. Sekiz dikte. Cevabın farklıysa ekranda “senin cevabın” ve “doğrusu” yan yana çıkar; ikisini de dinle."
     },
     "pass": {
       "levelDefault": false,
@@ -88,8 +88,8 @@
     }
   ],
   "adaptation": {
-    "en": "Replay as often as you like and write the long-short pair first, then the other notes.",
-    "tr": "İstediğin kadar yeniden dinle; önce uzun-kısa çiftini, sonra öbür notaları yaz."
+    "en": "Replay as often as you like. When you hear a long-short pair, write a dotted quarter and an eighth.",
+    "tr": "İstediğin kadar yeniden dinle. Uzun-kısa bir çift duyunca noktalı dörtlük ve sekizlik yaz."
   },
   "minutes": 7,
   "expertPending": true
