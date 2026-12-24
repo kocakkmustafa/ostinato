@@ -5,6 +5,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart' show PredictiveBackEvent;
 import 'package:motion_account/motion_account.dart';
 
 import '../account_connection.dart';
@@ -362,6 +363,7 @@ final class PracticeAudioRootOwner {
       _resourceAdmission?.addListener(_onIdentityBoundaryChanged);
     }
     _registerAccountResource();
+    _lease.onLateCloseEnded = _statusChanged;
   }
 
   /// How long a start waits for the native state. The audio controller bounds
@@ -417,6 +419,35 @@ final class PracticeAudioRootOwner {
   bool get blocked =>
       _lease.phase == PracticeAudioLeasePhase.blockedUnconfirmed ||
       (_videoOwner?.blocked ?? false);
+
+  /// O2-057: blocked only until the native side has finished closing.
+  bool get closingLate =>
+      _lease.closingLate && !(_videoOwner?.blocked ?? false);
+
+  /// O2-057: waits for a sound that is closing right now. False: the app shows
+  /// or is about to show that page; no system question or camera over it.
+  Future<bool> audioClosed() async {
+    const poll = Duration(milliseconds: 50);
+    var waited = Duration.zero;
+    while (!_disposed && !blocked && _closing && waited < captureReadTimeout) {
+      await Future<void>.delayed(poll);
+      waited += poll;
+    }
+    return !_disposed && !_closing && !blocked;
+  }
+
+  /// Also a clip that is still opening: a stop at that moment closes it as
+  /// soon as it is open.
+  bool get _closing =>
+      _barrier ||
+      _lease.phase == PracticeAudioLeasePhase.openingOutput ||
+      _lease.phase == PracticeAudioLeasePhase.closingOutput ||
+      _lease.phase == PracticeAudioLeasePhase.closingInput;
+
+  /// The page stays while its retry works: an app mounted in the middle would
+  /// send a screen change into that retry and block it again.
+  bool get showsBlocked =>
+      blocked || _lease.phase == PracticeAudioLeasePhase.recovering;
   bool get recovering => _recovering;
   bool get nativeReplyPending =>
       _lastRecoveryStatus == PracticeAudioReleaseStatus.pendingNative;
@@ -713,13 +744,14 @@ final class PracticeAudioRootOwner {
     return () async {
       try {
         await () async {
-          if (_barrier) await _lastFence;
+          await audioClosed();
           await arbiter.readAllAudioState();
         }().timeout(captureReadTimeout);
       } on Object {
         // Nothing is granted here: the preflight reads again and refuses.
       }
       return !_disposed &&
+          !blocked &&
           visibility == _visibilityEpoch &&
           route == _routeEpoch &&
           identity == _identityEpoch;
@@ -1007,6 +1039,10 @@ class PracticeAudioCaptureScope extends InheritedWidget {
       ?.owner
       .refreshCaptureSnapshot();
 
+  /// O2-057: see [PracticeAudioRootOwner.audioClosed].
+  static Future<bool>? closedFor(BuildContext context) =>
+      referenceOwnerOf(context)?.audioClosed();
+
   static PracticeAudioCaptureAction? actionFor(BuildContext context) {
     final scope = context
         .dependOnInheritedWidgetOfExactType<PracticeAudioCaptureScope>();
@@ -1157,6 +1193,7 @@ class _OstinatoAudioRootState extends State<OstinatoAudioRoot>
     with WidgetsBindingObserver {
   late final PracticeAudioRootOwner _owner;
   late final PracticeAudioNavigatorHost _navigatorHost;
+  bool _appUp = true;
 
   @override
   void initState() {
@@ -1197,6 +1234,15 @@ class _OstinatoAudioRootState extends State<OstinatoAudioRoot>
   void didChangeAppLifecycleState(AppLifecycleState state) =>
       _owner.lifecycleChanged(state);
 
+  /// The hidden app is asked after this state: "back" must not leave its
+  /// screens unseen while the page is up.
+  @override
+  Future<bool> didPopRoute() async => _owner.closingLate;
+
+  @override
+  bool handleStartBackGesture(PredictiveBackEvent backEvent) =>
+      _owner.closingLate;
+
   void _refreshAfterFrame() {
     // NavigatorObserver callbacks may run while a route is building.
     WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -1216,69 +1262,104 @@ class _OstinatoAudioRootState extends State<OstinatoAudioRoot>
 
   @override
   Widget build(BuildContext context) {
-    if (_owner.blocked) {
-      return MaterialApp(
-        theme: OstinatoThemes.light,
-        darkTheme: OstinatoThemes.dark,
-        themeMode: AppThemeScope.modeOf(context),
-        themeAnimationDuration: Duration.zero,
-        debugShowCheckedModeBanner: false,
-        locale: Localizations.maybeLocaleOf(context),
-        localeListResolutionCallback: resolveAppLocales,
-        supportedLocales: appSupportedLocales,
-        localizationsDelegates: appLocalizationsDelegates,
-        builder: ostinatoAppBuilder,
-        home: Builder(
-          builder: (statusContext) => Scaffold(
-            body: SafeArea(
-              child: Center(
-                child: Padding(
-                  padding: const EdgeInsets.all(OstinatoSpace.xl),
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
+    final blocked = _owner.showsBlocked;
+    // A late close ends by itself: the app waits under the page and the
+    // learner is back in the same place. Any other block takes it down, and
+    // it comes back only when the block is over.
+    _appUp = !blocked || (_appUp && _owner.closingLate);
+    final app = _appUp
+        ? widget.builder?.call(_navigatorHost) ?? widget.child!
+        : null;
+    return Stack(
+      // Above the app there is no reading direction yet, and every child fills
+      // the stack, so the alignment has to be one that needs none.
+      alignment: Alignment.center,
+      fit: StackFit.expand,
+      children: [
+        if (app != null)
+          KeyedSubtree(
+            key: const ValueKey('app'),
+            child: TickerMode(
+              enabled: !blocked,
+              child: Offstage(
+                offstage: blocked,
+                child: ExcludeFocus(excluding: blocked, child: app),
+              ),
+            ),
+          ),
+        if (blocked)
+          KeyedSubtree(
+            key: const ValueKey('blocked'),
+            child: _blockedPage(context),
+          ),
+      ],
+    );
+  }
+
+  Widget _blockedPage(BuildContext context) {
+    return MaterialApp(
+      theme: OstinatoThemes.light,
+      darkTheme: OstinatoThemes.dark,
+      themeMode: AppThemeScope.modeOf(context),
+      themeAnimationDuration: Duration.zero,
+      debugShowCheckedModeBanner: false,
+      // The app under a late close stays the one that told Android whether it
+      // takes "back"; it does not tell again when it is shown.
+      onNavigationNotification: _owner.closingLate ? (_) => true : null,
+      locale: Localizations.maybeLocaleOf(context),
+      localeListResolutionCallback: resolveAppLocales,
+      supportedLocales: appSupportedLocales,
+      localizationsDelegates: appLocalizationsDelegates,
+      builder: ostinatoAppBuilder,
+      home: Builder(
+        builder: (statusContext) => Scaffold(
+          body: SafeArea(
+            child: Center(
+              child: Padding(
+                padding: const EdgeInsets.all(OstinatoSpace.xl),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      localized(
+                        statusContext,
+                        'Audio shutdown could not be confirmed. Tap “Retry shutdown”.',
+                        'Ses kaynağının kapandığı doğrulanamadı. “Kapanmayı yeniden dene”ye dokun.',
+                      ),
+                      textAlign: TextAlign.center,
+                    ),
+                    if (_owner.nativeReplyPending) ...[
+                      const SizedBox(height: OstinatoSpace.md),
                       Text(
                         localized(
                           statusContext,
-                          'Audio shutdown could not be confirmed. Tap “Retry shutdown”.',
-                          'Ses kaynağının kapandığı doğrulanamadı. “Kapanmayı yeniden dene”ye dokun.',
+                          'A previous device reply is still pending. Wait a moment, then tap “Retry shutdown”.',
+                          'Önceki cihaz yanıtı hâlâ bekleniyor. Biraz bekle, sonra “Kapanmayı yeniden dene”ye dokun.',
                         ),
                         textAlign: TextAlign.center,
                       ),
-                      if (_owner.nativeReplyPending) ...[
-                        const SizedBox(height: OstinatoSpace.md),
-                        Text(
-                          localized(
-                            statusContext,
-                            'A previous device reply is still pending. Wait a moment, then tap “Retry shutdown”.',
-                            'Önceki cihaz yanıtı hâlâ bekleniyor. Biraz bekle, sonra “Kapanmayı yeniden dene”ye dokun.',
-                          ),
-                          textAlign: TextAlign.center,
-                        ),
-                      ],
-                      const SizedBox(height: OstinatoSpace.lg),
-                      FilledButton(
-                        key: const Key('ostinato-audio-root-recover'),
-                        onPressed: _owner.recovering
-                            ? null
-                            : () => unawaited(_owner.recover()),
-                        child: Text(
-                          localized(
-                            statusContext,
-                            'Retry shutdown',
-                            'Kapanmayı yeniden dene',
-                          ),
+                    ],
+                    const SizedBox(height: OstinatoSpace.lg),
+                    FilledButton(
+                      key: const Key('ostinato-audio-root-recover'),
+                      onPressed: _owner.recovering
+                          ? null
+                          : () => unawaited(_owner.recover()),
+                      child: Text(
+                        localized(
+                          statusContext,
+                          'Retry shutdown',
+                          'Kapanmayı yeniden dene',
                         ),
                       ),
-                    ],
-                  ),
+                    ),
+                  ],
                 ),
               ),
             ),
           ),
         ),
-      );
-    }
-    return widget.builder?.call(_navigatorHost) ?? widget.child!;
+      ),
+    );
   }
 }

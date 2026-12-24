@@ -5,7 +5,7 @@ import 'practice_score.dart';
 /// F2.3 — where the lesson is, given where the metronome is (pure Dart).
 ///
 /// Lesson beat `L = m − countIn − shift`, with `m` the metronome beat on the
-/// capture clock. `shift` (whole beats) grows when a loop wraps or when
+/// capture clock. `shift` (whole clicks) grows when a loop wraps or when
 /// "Wait for me" releases a held note, so every note still lands on a click.
 final class PracticeTransport {
   PracticeTransport({
@@ -15,6 +15,7 @@ final class PracticeTransport {
     this.waitMode = false,
     this.resumeAtBeat,
     this.startPass = 0,
+    this.pulse = 1,
   }) {
     final l = loop;
     if (l != null &&
@@ -40,6 +41,9 @@ final class PracticeTransport {
   /// OST-159: the pass number the first pass carries (a resumed loop run
   /// keeps counting where it stopped).
   final int startPass;
+
+  /// Quarter notes between two clicks: 1.5 in 6/8.
+  final double pulse;
 
   double _shift = 0;
   bool _started = false;
@@ -131,7 +135,7 @@ final class PracticeTransport {
     final held = _held;
     if (held == null) return;
     final s = score.events[held].startBeat;
-    final needed = (m - countInBeats - s).ceilToDouble();
+    final needed = ((m - countInBeats - s) / pulse).ceil() * pulse;
     _shift = math.max(_shift, needed);
     _floor = s;
     _held = null;

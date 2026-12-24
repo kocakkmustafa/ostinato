@@ -4,6 +4,7 @@ import 'dart:typed_data';
 
 import 'package:flutter/services.dart';
 
+import '../practice/loop/metronome.dart' show ClickBars;
 import 'native_audio_state.dart';
 
 /// The exact native process context observed at the user's capture action.
@@ -80,6 +81,7 @@ final class MetronomeStreamRequest {
     required this.accent,
     required this.beat,
     this.leadInMs = 150,
+    this.clicks,
   });
 
   final int sampleRate;
@@ -90,6 +92,9 @@ final class MetronomeStreamRequest {
 
   /// Delay before frame 0, so the stream can be anchored at a known time.
   final int leadInMs;
+
+  /// Null = one click on every beat. Sent only when a bar differs from that.
+  final ClickBars? clicks;
 
   bool get isValid {
     bool click(Float64List c) =>
@@ -103,6 +108,7 @@ final class MetronomeStreamRequest {
         beatsPerBar <= 12 &&
         leadInMs >= 0 &&
         leadInMs <= 2000 &&
+        (clicks?.fits(beatsPerBar) ?? true) &&
         click(accent) &&
         click(beat);
   }
@@ -114,6 +120,10 @@ final class MetronomeStreamRequest {
     'accent': accent,
     'beat': beat,
     'leadInMs': leadInMs,
+    if (clicks case final c?) ...{
+      'leadClicks': Int32List.fromList(c.lead),
+      'loopClicks': Int32List.fromList(c.loop),
+    },
   };
 }
 

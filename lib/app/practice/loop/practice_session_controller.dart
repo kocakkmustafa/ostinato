@@ -122,12 +122,13 @@ final class PracticeSessionController extends ChangeNotifier {
   MetronomeTimeline? timeline;
   PracticeTransport? _transport;
   double displayBeat = -4;
-  MetronomeBeatState beat = const MetronomeBeatState(
+  static const _noBeat = MetronomeBeatState(
     beat: -1,
     beatInBar: -1,
     phase: 0,
     countInRemaining: 4,
   );
+  MetronomeBeatState beat = _noBeat;
   Map<int, StripMark> marks = const {};
   final List<NoteOutcome> outcomes = [];
   HearingMonitor hearing = HearingMonitor();
@@ -331,6 +332,7 @@ final class PracticeSessionController extends ChangeNotifier {
     _wait = null;
     waitStage = WaitStage.listening;
     displayBeat = -4;
+    beat = _noBeat;
     _stopping = false;
     _listenStartUs = null;
     _activeDuration = Duration.zero;
@@ -476,6 +478,7 @@ final class PracticeSessionController extends ChangeNotifier {
       bpm: _tempo.bpm,
       sampleRate: sampleRate,
       beatsPerBar: score.beatsPerBar,
+      clicks: _clicks(),
     );
     plan = p;
     // Route and stored latency are read while the click stream starts.
@@ -492,6 +495,7 @@ final class PracticeSessionController extends ChangeNotifier {
             beatsPerBar: p.beatsPerBar,
             accent: clicks.accent,
             beat: clicks.beat,
+            clicks: p.clicks,
           ),
         );
         anchor = await waiter.future.timeout(
@@ -560,9 +564,34 @@ final class PracticeSessionController extends ChangeNotifier {
       waitMode: _waitMode,
       resumeAtBeat: _resumeAtBeat,
       startPass: _resumePass,
+      pulse: (p.clicks?.spacingOf(0) ?? ClickBars.quarter) / 2,
     );
     phase = PracticePhase.running;
     _notify();
+  }
+
+  int get _entryBar => _barOf(_resumeAtBeat ?? loopRange?.start ?? 0);
+
+  /// Clicks of the bar a run counts in with, for the dots before it starts.
+  int get clicksAtEntry {
+    final clicks = _clicks();
+    return clicks == null
+        ? score.beatsPerBar
+        : score.beatsPerBar * 2 ~/ clicks.spacingOf(0);
+  }
+
+  /// The clicks of this run. A held note ("Wait for me") moves the line
+  /// against the running stream, so it keeps a steady quarter while a change
+  /// of meter lies ahead; a run that resumes behind it has the meter's click.
+  ClickBars? _clicks() {
+    final loop = loopRange;
+    final clicks = score.clicksFrom(
+      _entryBar,
+      loop: loop == null
+          ? null
+          : (first: _barOf(loop.start), last: _barOf(loop.end - 1)),
+    );
+    return _waitMode && (clicks?.lead.isNotEmpty ?? false) ? null : clicks;
   }
 
   void _onAnchor(MetronomeAnchor a) {
@@ -645,6 +674,7 @@ final class PracticeSessionController extends ChangeNotifier {
       now,
       beatsPerBar: p!.beatsPerBar,
       countInBeats: p.countInBeats,
+      clicks: p.clicks,
     );
     final step = transport.advance(m);
     displayBeat = step.displayBeat;
@@ -1101,6 +1131,7 @@ final class PracticeSessionController extends ChangeNotifier {
       ++_runEpoch;
       unawaited(ownRecorder?.discard());
       phase = PracticePhase.idle;
+      beat = _noBeat;
       await _closeAudio();
       _notify();
       return;
@@ -1110,6 +1141,7 @@ final class PracticeSessionController extends ChangeNotifier {
 
   void _finish({required bool completed}) {
     ++_runEpoch;
+    beat = _noBeat;
     final start = _listenStartUs, now = _clock.nowUs(_localUs());
     _activeDuration =
         _activeBefore +
