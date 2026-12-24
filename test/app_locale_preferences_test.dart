@@ -498,7 +498,9 @@ void main() {
     // O2-131 adds 3 (UsageEventCopy): 12076 + 3 = 12079.
     // O2-143: six drill lessons (figures, ordering, chart signs) add 45; its
     // "part passed" text is the one of O2-096: 12079 + 45 - 1 = 12123.
-    expect(appMessageIds, hasLength(12123));
+    // O2-143, the staff on the practice screen adds 8 (PracticeStaffCopy):
+    // 12123 + 8 = 12131.
+    expect(appMessageIds, hasLength(12131));
     final ids = appMessageIds.values.toSet();
     for (final locale in ostinatoSupportedLocales) {
       final tag = canonicalLanguageTag(locale);

@@ -2546,6 +2546,14 @@
 "2d53872bdea0165d":"Cuerda {v0}: al aire",
 "16b8582f0ac8abf2":"Cuerda {v0}: no se toca",
 "fe3e87ddeb72c2f7":"Cuerda {v0}: traste {v1}",
-"79c7b84b5f3278b4":"Empezar el ejercicio"
+"79c7b84b5f3278b4":"Empezar el ejercicio",
+"bbebc086dda05fdc":"Mostrar la TAB",
+"d72081d6b5d308dd":"Ocultar la TAB",
+"77f9a95523e4eabb":"Compás {v0} de {v1}",
+"48558b28c334ad50":"Compás anterior",
+"ad1ebec0658a0226":"Compás siguiente",
+"5d7d44e8505b25a9":"Pentagrama, compás {v0} de {v1}, indicación de compás {v2}",
+"6cb24ad5b8386538":"Armadura: sostenidos en {v0}",
+"e89462fe3e785b9c":"blanca con puntillo"
 }
 }

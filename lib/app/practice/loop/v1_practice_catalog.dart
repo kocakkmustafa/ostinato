@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import '../../curriculum/v1_lesson.dart';
 import '../../drill/drill_dictation.dart';
 import 'practice_score.dart';
+import 'practice_staff.dart';
 
 /// The v1 guitar lessons the measured practice loop can run: microphone
 /// lessons (`M`, `M!`) with a written pitch sequence, or a rhythm-only line
@@ -42,7 +43,11 @@ final class V1PracticeCatalog {
     final seq = l.practice.sequence ?? clapSequence(l, seed: seed);
     if (seq == null) return null;
     try {
-      return PracticeScore.parse(seq, powerChordLabels: l.course == 'gtr');
+      return PracticeScore.parse(
+        seq,
+        powerChordLabels: l.course == 'gtr',
+        staff: practiceStaffPlans[l.id],
+      );
     } on FormatException {
       return null;
     }

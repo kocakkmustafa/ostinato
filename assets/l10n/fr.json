@@ -2546,6 +2546,14 @@
 "2d53872bdea0165d":"Corde {v0} : à vide",
 "16b8582f0ac8abf2":"Corde {v0} : non jouée",
 "fe3e87ddeb72c2f7":"Corde {v0} : case {v1}",
-"79c7b84b5f3278b4":"Commencer l’exercice"
+"79c7b84b5f3278b4":"Commencer l’exercice",
+"bbebc086dda05fdc":"Afficher la TAB",
+"d72081d6b5d308dd":"Masquer la TAB",
+"77f9a95523e4eabb":"Mesure {v0} sur {v1}",
+"48558b28c334ad50":"Mesure précédente",
+"ad1ebec0658a0226":"Mesure suivante",
+"5d7d44e8505b25a9":"Portée, mesure {v0} sur {v1}, chiffrage de mesure {v2}",
+"6cb24ad5b8386538":"Armature : dièses sur {v0}",
+"e89462fe3e785b9c":"blanche pointée"
 }
 }
