@@ -174,9 +174,11 @@ _HarmonicEnergy? _harmonicEnergy(
   }
   final hzPerBin = rate / n;
   var total = 0.0, residual = 0.0, fundamentalPower = 0.0, oddPower = 0.0;
-  for (var bin = (guard.minAnalysisHz / hzPerBin).ceil();
-      bin <= (math.min(guard.maxAnalysisHz, rate / 2) / hzPerBin).floor();
-      bin++) {
+  for (
+    var bin = (guard.minAnalysisHz / hzPerBin).ceil();
+    bin <= (math.min(guard.maxAnalysisHz, rate / 2) / hzPerBin).floor();
+    bin++
+  ) {
     final power = re[bin] * re[bin] + im[bin] * im[bin];
     total += power;
     final frequency = bin * hzPerBin;

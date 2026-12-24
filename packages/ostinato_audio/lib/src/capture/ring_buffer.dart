@@ -78,6 +78,5 @@ final class AudioRingBuffer {
   /// kırılmaz, MUT-A'nın hayatta kalan bir mutasyonu olurdu). Bu erişimci
   /// olmadan "gerçekten sıfırlıyor" iddiası, ölçülmeden yazılmış bir yorumdan
   /// ibaret kalırdı.
-  List<double> debugRawBackingStoreForTest() =>
-      List<double>.unmodifiable(_data);
+  List<double> debugRawBackingStoreForTest() => List<double>.unmodifiable(_data);
 }

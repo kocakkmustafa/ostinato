@@ -4,10 +4,7 @@ import '../onset/onset_detector.dart';
 
 /// How one played note landed against the beat it belongs to.
 final class TimingDeviation {
-  const TimingDeviation(
-      {required this.onsetTUs,
-      required this.beatTUs,
-      required this.deviationMs});
+  const TimingDeviation({required this.onsetTUs, required this.beatTUs, required this.deviationMs});
   final int onsetTUs;
   final int beatTUs;
 
@@ -61,8 +58,7 @@ final class MetronomeAligner {
   final double matchWindowMs;
   final double biasThresholdMs;
 
-  TimingReport align(
-      {required List<Onset> onsets, required List<int> beatTimesUs}) {
+  TimingReport align({required List<Onset> onsets, required List<int> beatTimesUs}) {
     final deviations = <TimingDeviation>[];
     final usedOnsets = <int>{};
 

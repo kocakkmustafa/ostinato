@@ -93,8 +93,7 @@ final class GuitarChordDrillEvaluator {
       return const DrillInAttackWindow();
     }
 
-    final ChordReading? reading =
-        detector.detect(samples, sampleRate: sampleRate);
+    final ChordReading? reading = detector.detect(samples, sampleRate: sampleRate);
     if (reading == null) {
       return const DrillUnclear();
     }
@@ -104,7 +103,6 @@ final class GuitarChordDrillEvaluator {
     if (nameMatches && scoreOk) {
       return DrillCorrect(score: reading.score);
     }
-    return DrillIncorrect(
-        detectedName: reading.chord.name, score: reading.score);
+    return DrillIncorrect(detectedName: reading.chord.name, score: reading.score);
   }
 }

@@ -81,30 +81,23 @@ final class AudioConfidenceGate {
     // The coach's own voice reaches the microphone. V1 defence is a time gate,
     // not echo cancellation: AEC is tuned for speech and mangles music.
     if (coachSpeaking) {
-      return const AudioGateResult(
-          AudioVerdict.unreliable, AudioGateReason.coachSpeaking);
+      return const AudioGateResult(AudioVerdict.unreliable, AudioGateReason.coachSpeaking);
     }
 
     if (reading.rmsDb < roomFloorDb + config.minLevelAboveFloorDb) {
-      return const AudioGateResult(
-          AudioVerdict.unreliable, AudioGateReason.tooQuiet);
+      return const AudioGateResult(AudioVerdict.unreliable, AudioGateReason.tooQuiet);
     }
 
-    if (lastOnsetTUs != null &&
-        reading.tStartUs - lastOnsetTUs < config.attackWindowUs) {
-      return const AudioGateResult(
-          AudioVerdict.transition, AudioGateReason.attackWindow);
+    if (lastOnsetTUs != null && reading.tStartUs - lastOnsetTUs < config.attackWindowUs) {
+      return const AudioGateResult(AudioVerdict.transition, AudioGateReason.attackWindow);
     }
 
     if (!reading.hasPitch || reading.periodicity < config.minPeriodicity) {
-      return const AudioGateResult(
-          AudioVerdict.unreliable, AudioGateReason.notPeriodic);
+      return const AudioGateResult(AudioVerdict.unreliable, AudioGateReason.notPeriodic);
     }
 
-    if (expectedHz != null &&
-        absCents(reading.f0Hz!, expectedHz) > expectedToleranceCents) {
-      return const AudioGateResult(
-          AudioVerdict.unreliable, AudioGateReason.outOfExpectedRange);
+    if (expectedHz != null && absCents(reading.f0Hz!, expectedHz) > expectedToleranceCents) {
+      return const AudioGateResult(AudioVerdict.unreliable, AudioGateReason.outOfExpectedRange);
     }
 
     return const AudioGateResult(AudioVerdict.reliable, AudioGateReason.ok);
@@ -112,8 +105,7 @@ final class AudioConfidenceGate {
 }
 
 /// Absolute distance between two frequencies in cents.
-double absCents(double a, double b) =>
-    (1200 * math.log(a / b) / math.ln2).abs();
+double absCents(double a, double b) => (1200 * math.log(a / b) / math.ln2).abs();
 
 /// Signed distance in cents: positive means [a] is sharp relative to [b].
 double cents(double a, double b) => 1200 * math.log(a / b) / math.ln2;
