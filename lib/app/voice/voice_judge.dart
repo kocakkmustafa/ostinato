@@ -51,7 +51,8 @@ final class VoiceResult {
 /// Compares the curve with the line, octaves folded ("sing in your own
 /// octave"). A breath never costs a note, and a note counts as complete after
 /// [kVoiceLongestNote] seconds. The person may start a little late: one shift
-/// for the whole line, up to [maxLate] seconds, is found first.
+/// for the whole line, up to [maxLate] seconds, is found first. A note of which
+/// less than [heldShare] was heard is not judged.
 VoiceResult judgeVoice({
   required PracticeScore score,
   required List<int> notes,
@@ -61,12 +62,21 @@ VoiceResult judgeVoice({
   required int level,
   int? cents,
   double maxLate = .45,
+  double heldShare = 1 / 3,
 }) {
   assert(level >= 1 && level <= 4);
   VoiceResult at(double late) => VoiceResult([
     for (final (i, e) in score.events.indexed)
       sung.contains(i)
-          ? _judge(e, notes[i], curve, bpm, late, cents ?? _cents[level - 1])
+          ? _judge(
+              e,
+              notes[i],
+              curve,
+              bpm,
+              late,
+              cents ?? _cents[level - 1],
+              heldShare,
+            )
           : const VoiceNote(VoiceNoteResult.notSung),
   ], level: level);
   var best = at(0);
@@ -84,6 +94,7 @@ VoiceNote _judge(
   int bpm,
   double late,
   int tolerance,
+  double heldShare,
 ) {
   final beat = 60 / bpm;
   final length = math.min(e.durationBeats * beat, kVoiceLongestNote);
@@ -99,7 +110,7 @@ VoiceNote _judge(
     final midi = p.midi;
     if (midi != null) heard.add(foldedCents(midi, note));
   }
-  if (heard.length < 2 || heard.length * 3 < all) {
+  if (heard.length < 2 || heard.length < all * heldShare) {
     return const VoiceNote(VoiceNoteResult.notHeard);
   }
   heard.sort();

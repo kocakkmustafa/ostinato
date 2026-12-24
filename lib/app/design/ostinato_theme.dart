@@ -59,12 +59,6 @@ abstract final class OstinatoColors {
     Color(0xFFDACDF6),
     Color(0xFFC4EADB),
   ];
-
-  /// Camera set-up scene backdrop (dark in both themes).
-  static const List<Color> cameraScene = <Color>[
-    Color(0xFF3A3348),
-    Color(0xFF241F2E),
-  ];
 }
 
 /// Bir çalgının gradyan kimliği — kart yüzeyleri/başlıkları sahiplenir,

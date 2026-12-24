@@ -6,6 +6,7 @@ import 'package:flutter/scheduler.dart';
 
 import '../app_theme.dart';
 import 'ostinato_tokens.dart';
+import 'reduce_transparency.dart';
 
 /// OST-UX-05a: the glass core (04-design.md ADR-UX-001, section 6).
 ///
@@ -200,8 +201,8 @@ class GlassLayer extends StatefulWidget {
   /// Share of host height; clamped to the blur-area ceiling.
   final double areaFraction;
 
-  /// Injectable "reduce transparency" signal (Flutter exposes no separate iOS
-  /// flag; see 04-design deviation note). OR-ed with `MediaQuery.highContrast`.
+  /// Forces the opaque surface. OR-ed with `MediaQuery.highContrast` and the
+  /// iPhone's own setting ([ReduceTransparency]).
   final bool reduceTransparency;
 
   /// Accessibility label supplied by the caller (the layer invents no text).
@@ -215,6 +216,7 @@ class _GlassLayerState extends State<GlassLayer> {
   @override
   void initState() {
     super.initState();
+    ReduceTransparency.instance.follow();
     widget.budget.tryOpen(this);
   }
 
@@ -237,7 +239,11 @@ class _GlassLayerState extends State<GlassLayer> {
   Widget build(BuildContext context) {
     final budget = widget.budget;
     return ListenableBuilder(
-      listenable: Listenable.merge(<Listenable?>[budget, budget.monitor]),
+      listenable: Listenable.merge(<Listenable?>[
+        budget,
+        budget.monitor,
+        ReduceTransparency.instance,
+      ]),
       builder: (context, _) {
         // Standing request: retry admission (no-op while playing or full).
         if (budget.playing || !budget.tryOpen(this)) {
@@ -253,6 +259,7 @@ class _GlassLayerState extends State<GlassLayer> {
     final opaque =
         MediaQuery.highContrastOf(context) ||
         widget.reduceTransparency ||
+        ReduceTransparency.instance.value ||
         budget.lowHardware ||
         !budget.holdsBlur(this);
     final instant = MediaQuery.disableAnimationsOf(context);

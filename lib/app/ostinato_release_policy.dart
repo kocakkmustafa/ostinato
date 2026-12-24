@@ -43,8 +43,15 @@ const MotionTeenPurchasePolicy ostinatoTeenPurchasePolicy =
 /// Lesson progress between two phones (O2-088, O2-089): `lib/app/sync/` and the
 /// card in the settings. While this is false there is no card, no file of it
 /// and no network call. Opened by the founder after the live steps; also then
-/// each person turns it on for each account on each phone.
+/// each person turns it on for each account on each phone. Temporary: only
+/// `motion_account_bootstrap.dart` reads it, and it goes after the opening
+/// (O2-091).
 const bool ostinatoProgressSyncAvailable = false;
+
+/// O2-158: the singing course. False also leaves its screens out of a release
+/// build; tests and debug builds keep them.
+const bool ostinatoVoiceAvailable = false;
+const bool ostinatoVoiceInBuild = ostinatoVoiceAvailable || !kReleaseMode;
 
 /// ADR-008 (SEC-OST-02, founder decision "b: parental consent flow",
 /// 2026-11-15/16): under-13 children enter through parental approval instead
@@ -55,6 +62,8 @@ const bool ostinatoProgressSyncAvailable = false;
 /// updates and Core's server side deployed. Rollback: leave this false (or
 /// revert the PR); a device that already holds the permanent block keeps it,
 /// and one that kept an "under 13" answer gets no ordinary sign-up (O2-057).
+/// Temporary: only `motion_account_bootstrap.dart` reads it, and it goes after
+/// the opening (O2-091).
 const bool ostinatoParentalConsentEnabled = false;
 
 /// O2-057 (legal answer accepted, founder's word 2026-12-22, O1 and O3): an
