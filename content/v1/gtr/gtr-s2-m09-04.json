@@ -41,7 +41,7 @@
       "en": "Play the scale up from C3 to G4 and back down to C3 in quarter notes with the click. Start at ♩=60 and move up in steps of 5 to ♩=70.",
       "tr": "Gamı Do3'ten Sol4'e çık ve Do3'e in; klikle birlikte dörtlüklerle çal. ♩=60'tan başla, 5'er adımla ♩=70'e çık."
     },
-    "sequence": "C3 D3 E3 F3 | G3 A3 B3 C4 | D4 E4 F4 G4 | F4 E4 D4 C4 | B3 A3 G3 F3 | E3 D3 C3",
+    "sequence": "C3 D3 E3 F3 | G3 A3 B3 C4 | D4 E4 F4 G4 | F4 E4 D4 C4 | B3 A3 G3 F3 | E3 D3 C3 qr",
     "tempo": { "open": 60, "target": 70 },
     "pass": { "levelDefault": true }
   },

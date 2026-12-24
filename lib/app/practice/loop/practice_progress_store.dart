@@ -7,6 +7,7 @@ import 'package:path_provider/path_provider.dart';
 
 import '../../account_data_directory.dart';
 import '../../account_data_operations.dart';
+import '../../usage_events/usage_moment.dart';
 import 'practice_outcome.dart';
 import 'practice_record_parts.dart';
 
@@ -522,18 +523,21 @@ final class V1PracticeProgressStore
     final header = PracticeFileHeader();
     final loaded = await _load(file, header);
     final records = loaded.records;
-    final next = (records[lessonId] ?? V1PracticeRecord(lessonId: lessonId))
-        .withRun(
-          summary,
-          at ?? DateTime.now(),
-          deviceId: header.deviceId,
-          generation: header.numberForWriting(lessonId),
-        );
+    final before = records[lessonId];
+    final next = (before ?? V1PracticeRecord(lessonId: lessonId)).withRun(
+      summary,
+      at ?? DateTime.now(),
+      deviceId: header.deviceId,
+      generation: header.numberForWriting(lessonId),
+    );
     records[lessonId] = next;
     // OST-227: a newer app's file is never written; the result stays in memory.
     if (loaded.newerSchema) return next;
     await writeProgressFile(file, encodePracticeFile(records.values, header));
     progressSaved.value++;
+    if (next.passed && !(before?.passed ?? false)) {
+      noteUsage(UsageMoment.lessonDone);
+    }
     return next;
   }, writing: true);
 }
@@ -818,9 +822,11 @@ final class V1LessonCheckStore
     if (loaded.newerSchema) return next;
     final number = await numberForNewRow(file.parent, lessonId);
     if (number != null) next = next.withGeneration(number);
+    final first = !checks.containsKey(lessonId);
     checks[lessonId] = next;
     await writeProgressFile(file, encodeLessonChecks(checks.values));
     progressSaved.value++;
+    if (first) noteUsage(UsageMoment.lessonDone);
     return next;
   }, writing: true);
 }
