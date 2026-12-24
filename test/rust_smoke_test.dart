@@ -156,6 +156,8 @@ void main() {
         'delete_progress',
         'restart_progress',
         'judge_practice_note',
+        'voice_drill_round',
+        'voice_drill_verdict',
       ]),
     );
     // The hash of these function names is also in the built file.

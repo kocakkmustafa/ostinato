@@ -39,7 +39,7 @@ flutter_rust_bridge::frb_generated_boilerplate!(
     default_rust_auto_opaque = RustAutoOpaqueMoi,
 );
 pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_VERSION: &str = "2.13.0";
-pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_CONTENT_HASH: i32 = -1013670045;
+pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_CONTENT_HASH: i32 = -1808270266;
 
 // Section: executor
 
@@ -208,6 +208,75 @@ fn wire__crate__api__srs_schedule_impl(
         },
     )
 }
+fn wire__crate__api__voice_drill_round_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "voice_drill_round",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_drill_json = <String>::sse_decode(&mut deserializer);
+            let api_seed = <i64>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, String>((move || {
+                let output_ok = crate::api::voice_drill_round(api_drill_json, api_seed)?;
+                std::result::Result::Ok(output_ok)
+            })())
+        },
+    )
+}
+fn wire__crate__api__voice_drill_verdict_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "voice_drill_verdict",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_drill_json = <String>::sse_decode(&mut deserializer);
+            let api_seed = <i64>::sse_decode(&mut deserializer);
+            let api_min_correct = <i64>::sse_decode(&mut deserializer);
+            let api_given = <Vec<Vec<i64>>>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, String>((move || {
+                let output_ok = crate::api::voice_drill_verdict(
+                    api_drill_json,
+                    api_seed,
+                    api_min_correct,
+                    api_given,
+                )?;
+                std::result::Result::Ok(output_ok)
+            })())
+        },
+    )
+}
 
 // Section: dart2rust
 
@@ -247,6 +316,42 @@ impl SseDecode for i64 {
     }
 }
 
+impl SseDecode for Vec<String> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = Vec::with_capacity(len_ as usize);
+        for idx_ in 0..len_ {
+            ans_.push(<String>::sse_decode(deserializer));
+        }
+        return ans_;
+    }
+}
+
+impl SseDecode for Vec<Vec<i64>> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = Vec::with_capacity(len_ as usize);
+        for idx_ in 0..len_ {
+            ans_.push(<Vec<i64>>::sse_decode(deserializer));
+        }
+        return ans_;
+    }
+}
+
+impl SseDecode for Vec<Vec<crate::api::VoiceDrillTone>> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = Vec::with_capacity(len_ as usize);
+        for idx_ in 0..len_ {
+            ans_.push(<Vec<crate::api::VoiceDrillTone>>::sse_decode(deserializer));
+        }
+        return ans_;
+    }
+}
+
 impl SseDecode for Vec<f64> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -254,6 +359,18 @@ impl SseDecode for Vec<f64> {
         let mut ans_ = Vec::with_capacity(len_ as usize);
         for idx_ in 0..len_ {
             ans_.push(<f64>::sse_decode(deserializer));
+        }
+        return ans_;
+    }
+}
+
+impl SseDecode for Vec<i64> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = Vec::with_capacity(len_ as usize);
+        for idx_ in 0..len_ {
+            ans_.push(<i64>::sse_decode(deserializer));
         }
         return ans_;
     }
@@ -326,6 +443,30 @@ impl SseDecode for Vec<crate::api::SrsReview> {
         let mut ans_ = Vec::with_capacity(len_ as usize);
         for idx_ in 0..len_ {
             ans_.push(<crate::api::SrsReview>::sse_decode(deserializer));
+        }
+        return ans_;
+    }
+}
+
+impl SseDecode for Vec<crate::api::VoiceDrillQuestion> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = Vec::with_capacity(len_ as usize);
+        for idx_ in 0..len_ {
+            ans_.push(<crate::api::VoiceDrillQuestion>::sse_decode(deserializer));
+        }
+        return ans_;
+    }
+}
+
+impl SseDecode for Vec<crate::api::VoiceDrillTone> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = Vec::with_capacity(len_ as usize);
+        for idx_ in 0..len_ {
+            ans_.push(<crate::api::VoiceDrillTone>::sse_decode(deserializer));
         }
         return ans_;
     }
@@ -695,6 +836,73 @@ impl SseDecode for u8 {
     }
 }
 
+impl SseDecode for crate::api::VoiceDrillQuestion {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_kind = <String>::sse_decode(deserializer);
+        let mut var_shown = <Vec<String>>::sse_decode(deserializer);
+        let mut var_options = <Vec<String>>::sse_decode(deserializer);
+        let mut var_reply = <crate::api::VoiceDrillReply>::sse_decode(deserializer);
+        let mut var_sound = <Vec<crate::api::VoiceDrillTone>>::sse_decode(deserializer);
+        let mut var_optionSounds = <Vec<Vec<crate::api::VoiceDrillTone>>>::sse_decode(deserializer);
+        return crate::api::VoiceDrillQuestion {
+            kind: var_kind,
+            shown: var_shown,
+            options: var_options,
+            reply: var_reply,
+            sound: var_sound,
+            option_sounds: var_optionSounds,
+        };
+    }
+}
+
+impl SseDecode for crate::api::VoiceDrillReply {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <i32>::sse_decode(deserializer);
+        return match inner {
+            0 => crate::api::VoiceDrillReply::One,
+            1 => crate::api::VoiceDrillReply::Every,
+            2 => crate::api::VoiceDrillReply::InOrder,
+            _ => unreachable!("Invalid variant for VoiceDrillReply: {}", inner),
+        };
+    }
+}
+
+impl SseDecode for crate::api::VoiceDrillTone {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_atMs = <i64>::sse_decode(deserializer);
+        let mut var_lengthMs = <i64>::sse_decode(deserializer);
+        let mut var_cents = <i64>::sse_decode(deserializer);
+        let mut var_gain = <i64>::sse_decode(deserializer);
+        let mut var_voiceLike = <bool>::sse_decode(deserializer);
+        return crate::api::VoiceDrillTone {
+            at_ms: var_atMs,
+            length_ms: var_lengthMs,
+            cents: var_cents,
+            gain: var_gain,
+            voice_like: var_voiceLike,
+        };
+    }
+}
+
+impl SseDecode for crate::api::VoiceDrillVerdict {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_correct = <i64>::sse_decode(deserializer);
+        let mut var_passed = <bool>::sse_decode(deserializer);
+        let mut var_askAgain = <Vec<i64>>::sse_decode(deserializer);
+        let mut var_right = <Vec<Vec<i64>>>::sse_decode(deserializer);
+        return crate::api::VoiceDrillVerdict {
+            correct: var_correct,
+            passed: var_passed,
+            ask_again: var_askAgain,
+            right: var_right,
+        };
+    }
+}
+
 fn pde_ffi_dispatcher_primary_impl(
     func_id: i32,
     port: flutter_rust_bridge::for_generated::MessagePort,
@@ -721,6 +929,8 @@ fn pde_ffi_dispatcher_sync_impl(
         3 => wire__crate__api__merge_progress_impl(ptr, rust_vec_len, data_len),
         4 => wire__crate__api__restart_progress_impl(ptr, rust_vec_len, data_len),
         5 => wire__crate__api__srs_schedule_impl(ptr, rust_vec_len, data_len),
+        6 => wire__crate__api__voice_drill_round_impl(ptr, rust_vec_len, data_len),
+        7 => wire__crate__api__voice_drill_verdict_impl(ptr, rust_vec_len, data_len),
         _ => unreachable!(),
     }
 }
@@ -1050,6 +1260,89 @@ impl flutter_rust_bridge::IntoIntoDart<crate::api::SrsSchedule> for crate::api::
         self
     }
 }
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::VoiceDrillQuestion {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.kind.into_into_dart().into_dart(),
+            self.shown.into_into_dart().into_dart(),
+            self.options.into_into_dart().into_dart(),
+            self.reply.into_into_dart().into_dart(),
+            self.sound.into_into_dart().into_dart(),
+            self.option_sounds.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::VoiceDrillQuestion
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::VoiceDrillQuestion>
+    for crate::api::VoiceDrillQuestion
+{
+    fn into_into_dart(self) -> crate::api::VoiceDrillQuestion {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::VoiceDrillReply {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        match self {
+            Self::One => 0.into_dart(),
+            Self::Every => 1.into_dart(),
+            Self::InOrder => 2.into_dart(),
+            _ => unreachable!(),
+        }
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::VoiceDrillReply {}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::VoiceDrillReply>
+    for crate::api::VoiceDrillReply
+{
+    fn into_into_dart(self) -> crate::api::VoiceDrillReply {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::VoiceDrillTone {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.at_ms.into_into_dart().into_dart(),
+            self.length_ms.into_into_dart().into_dart(),
+            self.cents.into_into_dart().into_dart(),
+            self.gain.into_into_dart().into_dart(),
+            self.voice_like.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::VoiceDrillTone {}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::VoiceDrillTone> for crate::api::VoiceDrillTone {
+    fn into_into_dart(self) -> crate::api::VoiceDrillTone {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::VoiceDrillVerdict {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.correct.into_into_dart().into_dart(),
+            self.passed.into_into_dart().into_dart(),
+            self.ask_again.into_into_dart().into_dart(),
+            self.right.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::VoiceDrillVerdict {}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::VoiceDrillVerdict>
+    for crate::api::VoiceDrillVerdict
+{
+    fn into_into_dart(self) -> crate::api::VoiceDrillVerdict {
+        self
+    }
+}
 
 impl SseEncode for String {
     // Codec=Sse (Serialization based), see doc to use other codecs
@@ -1086,12 +1379,52 @@ impl SseEncode for i64 {
     }
 }
 
+impl SseEncode for Vec<String> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <String>::sse_encode(item, serializer);
+        }
+    }
+}
+
+impl SseEncode for Vec<Vec<i64>> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <Vec<i64>>::sse_encode(item, serializer);
+        }
+    }
+}
+
+impl SseEncode for Vec<Vec<crate::api::VoiceDrillTone>> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <Vec<crate::api::VoiceDrillTone>>::sse_encode(item, serializer);
+        }
+    }
+}
+
 impl SseEncode for Vec<f64> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
         <i32>::sse_encode(self.len() as _, serializer);
         for item in self {
             <f64>::sse_encode(item, serializer);
+        }
+    }
+}
+
+impl SseEncode for Vec<i64> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <i64>::sse_encode(item, serializer);
         }
     }
 }
@@ -1152,6 +1485,26 @@ impl SseEncode for Vec<crate::api::SrsReview> {
         <i32>::sse_encode(self.len() as _, serializer);
         for item in self {
             <crate::api::SrsReview>::sse_encode(item, serializer);
+        }
+    }
+}
+
+impl SseEncode for Vec<crate::api::VoiceDrillQuestion> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <crate::api::VoiceDrillQuestion>::sse_encode(item, serializer);
+        }
+    }
+}
+
+impl SseEncode for Vec<crate::api::VoiceDrillTone> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <crate::api::VoiceDrillTone>::sse_encode(item, serializer);
         }
     }
 }
@@ -1439,6 +1792,56 @@ impl SseEncode for u8 {
     }
 }
 
+impl SseEncode for crate::api::VoiceDrillQuestion {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <String>::sse_encode(self.kind, serializer);
+        <Vec<String>>::sse_encode(self.shown, serializer);
+        <Vec<String>>::sse_encode(self.options, serializer);
+        <crate::api::VoiceDrillReply>::sse_encode(self.reply, serializer);
+        <Vec<crate::api::VoiceDrillTone>>::sse_encode(self.sound, serializer);
+        <Vec<Vec<crate::api::VoiceDrillTone>>>::sse_encode(self.option_sounds, serializer);
+    }
+}
+
+impl SseEncode for crate::api::VoiceDrillReply {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(
+            match self {
+                crate::api::VoiceDrillReply::One => 0,
+                crate::api::VoiceDrillReply::Every => 1,
+                crate::api::VoiceDrillReply::InOrder => 2,
+                _ => {
+                    unimplemented!("");
+                }
+            },
+            serializer,
+        );
+    }
+}
+
+impl SseEncode for crate::api::VoiceDrillTone {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i64>::sse_encode(self.at_ms, serializer);
+        <i64>::sse_encode(self.length_ms, serializer);
+        <i64>::sse_encode(self.cents, serializer);
+        <i64>::sse_encode(self.gain, serializer);
+        <bool>::sse_encode(self.voice_like, serializer);
+    }
+}
+
+impl SseEncode for crate::api::VoiceDrillVerdict {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i64>::sse_encode(self.correct, serializer);
+        <bool>::sse_encode(self.passed, serializer);
+        <Vec<i64>>::sse_encode(self.ask_again, serializer);
+        <Vec<Vec<i64>>>::sse_encode(self.right, serializer);
+    }
+}
+
 #[cfg(not(target_family = "wasm"))]
 mod io {
     // This file is automatically generated, so please do not edit it.
@@ -1459,3 +1862,27 @@ mod io {
 }
 #[cfg(not(target_family = "wasm"))]
 pub use io::*;
+
+/// cbindgen:ignore
+#[cfg(target_family = "wasm")]
+mod web {
+    // This file is automatically generated, so please do not edit it.
+    // @generated by `flutter_rust_bridge`@ 2.13.0.
+
+    // Section: imports
+
+    use super::*;
+    use flutter_rust_bridge::for_generated::byteorder::{
+        NativeEndian, ReadBytesExt, WriteBytesExt,
+    };
+    use flutter_rust_bridge::for_generated::wasm_bindgen;
+    use flutter_rust_bridge::for_generated::wasm_bindgen::prelude::*;
+    use flutter_rust_bridge::for_generated::{transform_result_dco, Lifetimeable, Lockable};
+    use flutter_rust_bridge::{Handler, IntoIntoDart};
+
+    // Section: boilerplate
+
+    flutter_rust_bridge::frb_generated_boilerplate_web!();
+}
+#[cfg(target_family = "wasm")]
+pub use web::*;
