@@ -1,9 +1,9 @@
 // O2-122: the support answers in 12 languages (`docs/support/FAQ.<tag>.md`)
 // keep step with the English answers in `docs/support/FAQ.md`: the same 18
 // numbers, paragraphs, lists and addresses, and every quoted button is the
-// app's own text. Nothing here is a list of its own: what is expected is read
-// from the English answers, so a changed answer there asks for the same change
-// in the 12 files.
+// app's own text. What is expected is read from the English answers. A changed
+// button, address, number, list or paragraph there turns this red until the 12
+// files follow; other changed words do NOT, they need a reader.
 import 'dart:convert';
 import 'dart:io';
 
@@ -29,6 +29,10 @@ const Map<String, Locale> _locales = <String, Locale>{
 
 const String _notRead = 'No native speaker has read this file.';
 
+/// What may follow a quoted piece of a longer app sentence: a cut in the middle
+/// ("processed on this device" without "not uploaded") is not the app's text.
+final RegExp _clauseEnd = RegExp(r'^\s*($|[.,;:。、，；।،؛])');
+
 /// Tuner modes: the English answer names them without quotation marks.
 const List<String> _modes = <String>['Auto', 'Manual', 'Chromatic'];
 
@@ -43,6 +47,26 @@ List<String> _quotes(String text) => <String>[
   for (final m in _quoted.allMatches(text))
     <int>[1, 2, 3, 4, 5].map(m.group).nonNulls.single.trim(),
 ];
+
+/// Numbers outside addresses, sorted.
+List<String> _numbers(String text) => <String>[
+  for (final m in RegExp(
+    r'\p{Nd}+',
+    unicode: true,
+  ).allMatches(text.replaceAll(_address, '')))
+    m.group(0)!,
+]..sort();
+
+/// The numbers an English answer writes as a word, and 1: Japanese "once more"
+/// holds it.
+Set<String> _words(String en) => <String>{
+  '1',
+  for (final (word, digits) in <(String, String)>[
+    ('three', '3'),
+    ('twelve', '12'),
+  ])
+    if (RegExp('\\b$word\\b', caseSensitive: false).hasMatch(en)) digits,
+};
 
 List<String> _paragraphs(String text) => text.trim().split(RegExp(r'\n\s*\n'));
 
@@ -144,6 +168,11 @@ void main() {
 
       test('same numbers, paragraphs, lists and addresses', () {
         expect(sections.keys, _source.keys);
+        expect(
+          '\n## '.allMatches(file).length,
+          _source.length,
+          reason: 'a section twice, or one after the last answer',
+        );
         for (final n in _source.keys) {
           final text = sections[n]!, en = _en(n);
           final why = '$tag answer $n';
@@ -154,6 +183,12 @@ void main() {
             _address.allMatches(en).map((m) => m.group(0)),
             reason: why,
           );
+          // Japanese and Korean write "three minutes" and "twelve" as digits.
+          final left = _numbers(text);
+          for (final number in _numbers(en)) {
+            expect(left.remove(number), isTrue, reason: '$why: $number');
+          }
+          expect(left.toSet().difference(_words(en)), isEmpty, reason: why);
           expect(text, isNot(contains('[[')), reason: why);
         }
       });
@@ -176,7 +211,15 @@ void main() {
               ];
               expect(whole, isNotEmpty, reason: 'not in the app: $why');
               final piece = found.where(
-                (q) => q.length > 10 && whole.any((w) => w.contains(q)),
+                (q) =>
+                    q.length > 10 &&
+                    whole.any(
+                      (w) =>
+                          w.contains(q) &&
+                          _clauseEnd.hasMatch(
+                            w.substring(w.indexOf(q) + q.length),
+                          ),
+                    ),
               );
               expect(piece, isNotEmpty, reason: '$why in $whole');
               known.addAll(piece);
@@ -198,16 +241,24 @@ void main() {
       });
 
       test('the tuner presets and modes are the app\'s own names', () {
-        final en = _bullets(_en(16)), text = sections[16]!;
+        final en = _bullets(_en(16)), tr = _bullets(_tr(16));
+        final text = sections[16]!, name = RegExp(': |, ');
         final lines = _bullets(text);
         for (var i = 0; i < en.length; i++) {
-          for (final name in en[i].split(RegExp(': |, '))) {
-            final labels = _labels(name, catalog, locale);
-            expect(labels, isNotEmpty, reason: name);
+          final names = en[i].split(name), turkish = tr[i].split(name);
+          expect(names.length, turkish.length);
+          for (var k = 0; k < names.length; k++) {
+            // Both source languages: "Bass" is the instrument, not the clef.
+            final labels = <String>{
+              for (final e in appMessageIds.entries)
+                if (e.key.$1 == names[k] && e.key.$2 == turkish[k])
+                  catalog[e.value]!,
+            };
+            expect(labels, isNotEmpty, reason: '${names[k]} / ${turkish[k]}');
             expect(
               labels.any(lines[i].contains),
               isTrue,
-              reason: '$tag: $name is $labels in "${lines[i]}"',
+              reason: '$tag: ${names[k]} is $labels in "${lines[i]}"',
             );
           }
         }

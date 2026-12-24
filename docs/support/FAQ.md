@@ -5,7 +5,7 @@ This file is the source text for the public Ostinato support page of Yula Lab. T
 - Languages: English and Turkish are written here. The other 12 app languages are not written in this file.
 - Checked against: `main` `74e8b70d`, app version `2.0.0+13` (`pubspec.yaml:19`), as a release build (switches in `lib/app/ostinato_release_policy.dart`). The shared account code (repository `motion-core`, pinned at `81ce82bf` in `pubspec.yaml:50`) is written below as `core:`; the paths after `core:` are inside `packages/motion_account/lib/src/`.
 - The `Source:` lines under each answer are for maintainers. They are not part of the public page. Do not publish them.
-- Rule: an answer is changed in the same pull request as the behaviour it describes.
+- Rule: an answer is changed in the same pull request as the behaviour it describes, here and in the 12 translations `FAQ.<language>.md` beside this file. `test/o2_122_support_answers_test.dart` compares their numbers, lists, addresses and button names with this file; a change of the other words needs a reader.
 - Lesson numbers are not written here on purpose: the count lives in `tool/count_lessons.py` and a gate watches README and store text.
 
 ---
