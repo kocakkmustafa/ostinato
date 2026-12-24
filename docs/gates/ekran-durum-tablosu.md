@@ -28,6 +28,7 @@ Tanım: **menü derinliği** = kök yüzeyden ayar/gezinme menüsüyle ulaşıla
 | VoiceTaskScreen | menü | 3 | - | StageHome > list > Reader > Voice screen |
 | VoicePartsScreen | menü | 3 | - | StageHome > list > Reader > Voice parts |
 | VoiceDrillScreen | menü | 3 | - | StageHome > list > Reader > Voice questions |
+| PianoTaskScreen | menü | 3 | - | StageHome > list > Reader > Piano line |
 | GuitarNoteObservationScreen | menü | 2 | - | StageHome > Instrument > Note observation |
 | SetupWizardScreen | menü | 1 | - | StageHome > Setup |
 | PracticeLoopScreen | menü | 2 | - | StageHome > list > Practice |

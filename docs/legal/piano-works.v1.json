@@ -1,0 +1,303 @@
+{
+  "about": "Sources of the works in the piano lessons. Facts for credits; no legal statement, and no lawyer or other outside person took part. \"people\" are those whose tune or setting is in the notes. \"firstPrint\" is a year by which the piece was in print; it may be older. A lesson may name an earlier or a rounded year (Beyer: c. 1850, New Britain: 1831); that is no contradiction. \"editionYear\" is the year of the edition that the lesson follows. \"editorNotUsed\" names a person who worked on that edition and what of it the lesson leaves out.",
+  "works": {
+    "pno-s1-m04-10": {
+      "kind": "source",
+      "title": "Aller Anfang ist schwer",
+      "people": [
+        {
+          "name": "Daniel Gottlob Türk",
+          "died": 1813
+        }
+      ],
+      "firstPrint": 1792,
+      "edition": "Sechzig Handstücke für angehende Klavierspieler, Erster Theil, second edition, Leipzig and Halle: Schwickert; Hemmerde und Schwetschke, No. 1, p. 1",
+      "editionYear": 1797,
+      "scan": "https://www.digitale-sammlungen.de/view/bsb00086024"
+    },
+    "pno-s2-m08-11": {
+      "kind": "source",
+      "title": "Ich bin so matt und krank",
+      "people": [
+        {
+          "name": "Daniel Gottlob Türk",
+          "died": 1813
+        }
+      ],
+      "firstPrint": 1792,
+      "edition": "Sechzig Handstücke für angehende Klavierspieler, Erster Theil, second edition, Leipzig and Halle: Schwickert; Hemmerde und Schwetschke, No. 9, p. 3",
+      "editionYear": 1797,
+      "scan": "https://www.digitale-sammlungen.de/view/bsb00086024"
+    },
+    "pno-s2-m08-12": {
+      "kind": "source",
+      "title": "Vorschule im Klavierspiel, No. 17",
+      "people": [
+        {
+          "name": "Ferdinand Beyer",
+          "died": 1863
+        }
+      ],
+      "firstPrint": 1860,
+      "edition": "Vorschule im Klavierspiel, Op. 101, Leipzig: C. F. Peters, plate 8033, No. 17, p. 25",
+      "editionYear": 1895,
+      "editorNotUsed": {
+        "name": "Adolf Ruthardt (fingering)",
+        "died": 1934
+      },
+      "scan": "https://archive.org/details/imslp-im-klavierspiel-op101-beyer-ferdinand"
+    },
+    "pno-s3-m11-11": {
+      "kind": "source",
+      "title": "Sonatina Op. 214 No. 2, Andantino",
+      "people": [
+        {
+          "name": "Cornelius Gurlitt",
+          "died": 1901
+        }
+      ],
+      "firstPrint": 1896,
+      "edition": "Collection Litolff No. 2177, p. 9",
+      "editionYear": 1896,
+      "scan": "https://archive.org/details/imslp-sonatinas-op214-gurlitt-cornelius"
+    },
+    "pno-s3-m13-09": {
+      "kind": "source",
+      "title": "Amazing Grace, tune New Britain",
+      "people": [
+        {
+          "name": "William Walker",
+          "died": 1875
+        }
+      ],
+      "firstPrint": 1835,
+      "edition": "W. Walker, The Southern Harmony, and Musical Companion, new edition, Philadelphia: E. W. Miller, p. 8",
+      "editionYear": 1847,
+      "scan": "https://archive.org/details/southernharmonym00walk"
+    },
+    "pno-s3-m14-04": {
+      "kind": "source",
+      "title": "Menuet in G major, BWV Anh. 114",
+      "people": [
+        {
+          "name": "Christian Petzold",
+          "died": 1733
+        }
+      ],
+      "firstPrint": 1906,
+      "edition": "Johann Sebastian Bachs Notenbüchlein für Anna Magdalena Bach (1725), München: G. D. W. Callwey, p. 44, \"Menuet\"",
+      "editionYear": 1906,
+      "editorNotUsed": {
+        "name": "Richard Batka (preface)",
+        "died": 1922
+      },
+      "scan": "https://archive.org/details/31761108662891"
+    },
+    "pno-s3-m14-05": {
+      "kind": "source",
+      "title": "Menuet in G major, BWV Anh. 114",
+      "people": [
+        {
+          "name": "Christian Petzold",
+          "died": 1733
+        }
+      ],
+      "firstPrint": 1906,
+      "edition": "Johann Sebastian Bachs Notenbüchlein für Anna Magdalena Bach (1725), München: G. D. W. Callwey, p. 44, \"Menuet\"",
+      "editionYear": 1906,
+      "editorNotUsed": {
+        "name": "Richard Batka (preface)",
+        "died": 1922
+      },
+      "scan": "https://archive.org/details/31761108662891"
+    },
+    "pno-s3-m14-06": {
+      "kind": "source",
+      "title": "Menuet in G major, BWV Anh. 114",
+      "people": [
+        {
+          "name": "Christian Petzold",
+          "died": 1733
+        }
+      ],
+      "firstPrint": 1906,
+      "edition": "Johann Sebastian Bachs Notenbüchlein für Anna Magdalena Bach (1725), München: G. D. W. Callwey, p. 44, \"Menuet\"",
+      "editionYear": 1906,
+      "editorNotUsed": {
+        "name": "Richard Batka (preface)",
+        "died": 1922
+      },
+      "scan": "https://archive.org/details/31761108662891"
+    },
+    "pno-s3-m14-07": {
+      "kind": "source",
+      "title": "Musette in D major, BWV Anh. 126",
+      "people": [],
+      "firstPrint": 1906,
+      "edition": "Johann Sebastian Bachs Notenbüchlein für Anna Magdalena Bach (1725), München: G. D. W. Callwey, p. 71, \"Musette\"",
+      "editionYear": 1906,
+      "editorNotUsed": {
+        "name": "Richard Batka (preface)",
+        "died": 1922
+      },
+      "scan": "https://archive.org/details/31761108662891"
+    },
+    "pno-s3-m14-08": {
+      "kind": "source",
+      "title": "Hans ohne Sorgen",
+      "people": [
+        {
+          "name": "Daniel Gottlob Türk",
+          "died": 1813
+        }
+      ],
+      "firstPrint": 1792,
+      "edition": "Sechzig Handstücke für angehende Klavierspieler, Erster Theil, second edition, Leipzig and Halle: Schwickert; Hemmerde und Schwetschke, No. 4, p. 2",
+      "editionYear": 1797,
+      "scan": "https://www.digitale-sammlungen.de/view/bsb00086024"
+    },
+    "pno-s3-m14-09": {
+      "kind": "source",
+      "title": "Morgengruss, Op. 130 No. 1",
+      "people": [
+        {
+          "name": "Cornelius Gurlitt",
+          "died": 1901
+        }
+      ],
+      "firstPrint": 1910,
+      "edition": "Leichte Etüden, Op. 130, London: Augener, plate 6552, p. 1",
+      "editionYear": 1910,
+      "editorNotUsed": {
+        "name": "Otto Thümer (fingering, phrasing)",
+        "died": 1917
+      },
+      "scan": "https://archive.org/details/imslp-leichte-etden-op130-gurlitt-cornelius"
+    },
+    "pno-s3-m14-10": {
+      "kind": "source",
+      "title": "Erster Wiener Lehrmeister, Op. 599 No. 12",
+      "people": [
+        {
+          "name": "Carl Czerny",
+          "died": 1857
+        }
+      ],
+      "firstPrint": 1850,
+      "edition": "Wolfenbüttel: L. Holle, undated, about 1850, p. 4",
+      "editionYear": 1850,
+      "scan": "https://www.digitale-sammlungen.de/view/bsb11155199"
+    },
+    "pno-s3-m14-11": {
+      "kind": "source",
+      "title": "Vorschule im Klavierspiel, No. 61",
+      "people": [
+        {
+          "name": "Ferdinand Beyer",
+          "died": 1863
+        }
+      ],
+      "firstPrint": 1860,
+      "edition": "Vorschule im Klavierspiel, Op. 101, Leipzig: C. F. Peters, plate 8033, No. 61, p. 44",
+      "editionYear": 1895,
+      "editorNotUsed": {
+        "name": "Adolf Ruthardt (fingering)",
+        "died": 1934
+      },
+      "scan": "https://archive.org/details/imslp-im-klavierspiel-op101-beyer-ferdinand"
+    },
+    "pno-s3-m14-12": {
+      "kind": "source",
+      "title": "Melodie, Op. 68 No. 1",
+      "people": [
+        {
+          "name": "Robert Schumann",
+          "died": 1856
+        }
+      ],
+      "firstPrint": 1848,
+      "edition": "Erstes Album für die Jugend, Op. 68, Leipzig: J. Schuberth & Co., plate 4359, p. 3",
+      "editionYear": 1867,
+      "editorNotUsed": {
+        "name": "Karl Klauser (fingering)",
+        "died": 1905
+      },
+      "scan": "https://archive.org/details/b26976821"
+    },
+    "pno-s3-m14-13": {
+      "kind": "source",
+      "title": "Menuet in G minor, BWV Anh. 115",
+      "people": [
+        {
+          "name": "Christian Petzold",
+          "died": 1733
+        }
+      ],
+      "firstPrint": 1906,
+      "edition": "Johann Sebastian Bachs Notenbüchlein für Anna Magdalena Bach (1725), München: G. D. W. Callwey, p. 45, \"Menuet\"",
+      "editionYear": 1906,
+      "editorNotUsed": {
+        "name": "Richard Batka (preface)",
+        "died": 1922
+      },
+      "scan": "https://archive.org/details/31761108662891"
+    },
+    "pno-s3-m14-14": {
+      "kind": "source",
+      "title": "Le Pianiste virtuose, No. 1",
+      "people": [
+        {
+          "name": "Charles-Louis Hanon",
+          "died": 1900
+        }
+      ],
+      "firstPrint": 1873,
+      "edition": "The Virtuoso Pianist in Sixty Exercises, New York: G. Schirmer, copyright 1900, later printing, p. 2",
+      "editionYear": 1900,
+      "editorNotUsed": {
+        "name": "Theodore Baker (English text)",
+        "died": 1934
+      },
+      "scan": "https://archive.org/details/hanonvirtuosopia00unse"
+    },
+    "pno-s3-m14-15": {
+      "kind": "source",
+      "title": "Menuet in G major, BWV Anh. 114",
+      "people": [
+        {
+          "name": "Christian Petzold",
+          "died": 1733
+        }
+      ],
+      "firstPrint": 1906,
+      "edition": "Johann Sebastian Bachs Notenbüchlein für Anna Magdalena Bach (1725), München: G. D. W. Callwey, p. 44, \"Menuet\"",
+      "editionYear": 1906,
+      "editorNotUsed": {
+        "name": "Richard Batka (preface)",
+        "died": 1922
+      },
+      "scan": "https://archive.org/details/31761108662891"
+    },
+    "pno-s3-m14-16": {
+      "kind": "pool",
+      "members": [
+        "pno-s3-m14-04",
+        "pno-s3-m14-05",
+        "pno-s3-m14-06",
+        "pno-s3-m14-07",
+        "pno-s3-m14-08",
+        "pno-s3-m14-09",
+        "pno-s3-m14-10",
+        "pno-s3-m14-11",
+        "pno-s3-m14-12",
+        "pno-s3-m14-13"
+      ]
+    },
+    "pno-s3-test": {
+      "kind": "pool",
+      "members": [
+        "pno-s3-m14-04"
+      ]
+    }
+  }
+}

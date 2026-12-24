@@ -1,4 +1,4 @@
-// O2-092 (YENİ-24b / OST-017): the 344 course files of gtr and ear (337
+// O2-092 (YENİ-24b / OST-017): the 345 course files of gtr and ear (338
 // lessons + 7 level tests) say only what the engine can do. Rules: path and
 // id, schema, a TRUE check label per lesson (measured by the microphone /
 // answered on screen / self-check), the seven tests' parts, the four
@@ -8,10 +8,13 @@
 // my playing" are different events; passed parts are kept).
 import 'dart:convert';
 import 'dart:io';
+import 'dart:math' as math;
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ostinato/app/curriculum/v1_lesson.dart';
 import 'package:ostinato/app/drill/drill_generator.dart';
+import 'package:ostinato/app/piano/piano_line_maker.dart';
+import 'package:ostinato/app/piano/piano_task.dart';
 import 'package:ostinato/app/practice/loop/practice_progress_store.dart';
 import 'package:ostinato/app/practice/loop/v1_course_catalog.dart';
 import 'package:ostinato/app/practice/loop/v1_practice_catalog.dart';
@@ -60,8 +63,8 @@ const Map<String, ({String reason, bool hasCheckpoint})> _exceptions = {
 /// must never promise that passed parts are kept (O2-092-T1).
 const Map<String, String> _noPartFlow = {
   'gtr-s1-test':
-      'part 3 (chords) needs A4 and part 5 drill set open_string_by_ear is '
-      'not generated; A1 and A2 exist',
+      'part 3 (chords) needs A4; A1, A2 and the drill set of part 5 exist, '
+      'but that drill alone never passes the test (O2-146)',
   'gtr-s2-test': 'chord parts need A4; no sections, held',
   'gtr-s3-test': 'chord parts need A4; no sections, held',
   'gtr-s4-test-a':
@@ -74,11 +77,11 @@ const Map<String, String> _noPartFlow = {
 /// number of files. A change in content or engine moves this table.
 const Map<String, int> _labelTable = {
   'gtr mic->mic': 111,
-  'gtr mic->screen': 7,
+  // O2-143: Rust asks five more lessons (one played, four screen-only).
+  'gtr mic->screen': 8,
   'gtr mic->held': 18,
-  'gtr mic->self': 110,
-  'gtr screen->screen': 20,
-  'gtr screen->self': 4,
+  'gtr mic->self': 109,
+  'gtr screen->screen': 25,
   'gtr camera->self': 2,
   'gtr self->self': 1,
   'ear mic->mic': 14,
@@ -310,6 +313,19 @@ List<String> _flowViolations(
         if (!V1PracticeCatalog.isPracticable(l)) {
           out.add('$id: clap part "${p.title.en}" is not runnable');
         }
+      case V1SectionKind.keys:
+        // The written line, or many of the lines the app makes for this part.
+        final line = p.line;
+        for (var seed = 0; seed < (line == null ? 1 : 25); seed++) {
+          final made = line == null
+              ? (hands: p.hands!, sequence: p.sequence!, notation: null)
+              : makePianoLine(line, math.Random(seed));
+          final l = test.forKeys(p, hands: made.hands, sequence: made.sequence);
+          if (PianoTask.of(l) == null) {
+            out.add('$id: piano part "${p.title.en}" is not runnable');
+            break;
+          }
+        }
       case V1SectionKind.selfCheck:
         if (p.required) out.add('$id: a self-check decides the test');
     }
@@ -525,7 +541,7 @@ void main() {
   };
 
   group('path and id', () {
-    test('344 files: file counts equal the generated lesson counts', () {
+    test('345 files: file counts equal the generated lesson counts', () {
       final gen =
           (jsonDecode(
                     File(
@@ -538,7 +554,7 @@ void main() {
         final mine = files.keys.where((p) => p.contains('/$c/')).length;
         expect(mine, gen[c]['lessons'] + gen[c]['tests'], reason: c);
       }
-      expect(files.length, 344);
+      expect(files.length, 345);
     });
 
     test('every id equals its path, shape, markers, the seven tests', () {
@@ -589,7 +605,7 @@ void main() {
   });
 
   group('schema', () {
-    test('all 344 files decode through the strict v1 rules', () {
+    test('all 345 files decode through the strict v1 rules', () {
       expect(_schemaViolations(files), isEmpty);
     });
 
@@ -610,7 +626,7 @@ void main() {
   });
 
   group('true measurement label', () {
-    test('124 of 344 are practicable; Dart and the Python port agree', () {
+    test('124 of 345 are practicable; Dart and the Python port agree', () {
       expect(practicable, hasLength(124));
       expect(lessons.where(V1PracticeCatalog.isPracticable), hasLength(124));
       expect(_labelViolations(lessons, practicable), isEmpty);
@@ -936,7 +952,12 @@ void main() {
         // The Turkish half alone is enough.
         expect(
           _partWordingViolations({
-            'x': withText(gate, 'commonErrors', 'Fine.', 'Geçen bölüm saklanır.'),
+            'x': withText(
+              gate,
+              'commonErrors',
+              'Fine.',
+              'Geçen bölüm saklanır.',
+            ),
           }).join('\n'),
           contains('[kept]'),
         );

@@ -22,7 +22,7 @@ mod practice;
 use std::path::{Path, PathBuf};
 
 use lesson::json::{self, Json};
-use lesson::v1::{ClapLines, Drill, LessonError, Tempo, Text, V1Lesson};
+use lesson::v1::{ClapLines, Drill, KeyLine, LessonError, Tempo, Text, V1Lesson};
 use serde_json::{json, Map, Value};
 
 fn read(reader: &str, bytes: &[u8]) -> Result<V1Lesson, LessonError> {
@@ -121,6 +121,10 @@ fn put(at: &mut Value, key: &str, value: Option<Value>) {
     }
 }
 
+fn key_line(l: &KeyLine) -> Value {
+    json!({"form": l.form, "bars": l.bars, "lines": l.lines, "derivedFrom": l.derived_from})
+}
+
 fn lesson_json(l: &V1Lesson) -> Value {
     let p = &l.practice;
     let sections: Vec<Value> = p
@@ -134,6 +138,17 @@ fn lesson_json(l: &V1Lesson) -> Value {
             put(&mut out, "drill", s.drill.as_ref().map(drill));
             put(&mut out, "clap", s.clap.as_ref().map(clap));
             put(&mut out, "sequence", s.sequence.as_ref().map(|v| json!(v)));
+            put(
+                &mut out,
+                "hands",
+                s.hands.as_ref().map(|h| {
+                    let mut hands = json!({});
+                    put(&mut hands, "right", h.right.as_ref().map(|v| json!(v)));
+                    put(&mut hands, "left", h.left.as_ref().map(|v| json!(v)));
+                    hands
+                }),
+            );
+            put(&mut out, "line", s.line.as_ref().map(key_line));
             put(&mut out, "tempo", s.tempo.as_ref().map(tempo));
             put(
                 &mut out,
@@ -185,6 +200,7 @@ fn lesson_json(l: &V1Lesson) -> Value {
         out
     });
     put(&mut practice, "hands", hands);
+    put(&mut practice, "line", p.line.as_ref().map(key_line));
     put(
         &mut practice,
         "goBack",
@@ -232,6 +248,9 @@ fn with_defaults(source: &Value) -> Value {
             if clap.get("ties").is_none_or(Value::is_null) {
                 clap.insert("ties".to_owned(), json!(false));
             }
+        }
+        if let Some(line) = m.get_mut("line").and_then(Value::as_object_mut) {
+            line.entry("lines").or_insert(json!(1));
         }
     }
     let mut all = source.clone();

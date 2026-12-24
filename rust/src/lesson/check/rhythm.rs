@@ -290,18 +290,52 @@ fn clap_lines(lesson: &V1Lesson, clap: &ClapLines, course: &Course, faults: &mut
 /// Dersin yazılı satırında ya da ritim diktesinde geçen değerler.
 fn taught_values(lesson: &V1Lesson) -> Vec<&str> {
     let written = lesson.practice.sequence.as_deref().unwrap_or("");
-    let mut out: Vec<&str> = split_meter(written)
-        .1
-        .split(|c: char| c.is_whitespace() || c == '|')
-        .filter_map(|t| {
+    let mut out: Vec<&str> = Vec::new();
+    for bar in split_meter(written).1.split('|') {
+        // Piyano satırı değeri notanın arkasına yazar: `C4:e D4:e` da bir sekizlik çiftidir.
+        let notes: Vec<(bool, &str)> = bar
+            .split_whitespace()
+            .map(|t| t.split_once(':').map_or((false, t), |(_, v)| (true, v)))
+            .collect();
+        out.extend(notes.iter().filter_map(|(_, t)| {
             let token = t.trim_end_matches('~');
             WRITTEN.iter().find(|(w, _)| *w == token).map(|(_, v)| *v)
-        })
-        .collect();
+        }));
+        // Çift bir vuruşun başında başlar; `q. e e` içindeki iki sekizlik çift değildir.
+        if has_pair(&notes) {
+            out.push("eighthPair");
+        }
+    }
     if let Some(drill) = dictation(lesson) {
         out.extend(names(drill.get("values")));
     }
     out
+}
+
+fn has_pair(notes: &[(bool, &str)]) -> bool {
+    let mut at = Some(0);
+    for (i, note) in notes.iter().enumerate() {
+        let rest = notes.get(i..).unwrap_or_default();
+        let pair = rest.starts_with(&[(true, "e"), (true, "e")]);
+        if pair && at.is_some_and(|e| e % 2 == 0) {
+            return true;
+        }
+        at = at.zip(eighths(note.1)).map(|(at, length)| at + length);
+    }
+    false
+}
+
+/// Kaç sekizlik sürer; değersiz piyano notası dörtlüktür, üçleme ile onaltılık bilinmez (`None`).
+fn eighths(token: &str) -> Option<i64> {
+    match token.trim_end_matches('~').trim_end_matches('r') {
+        "w" => Some(8),
+        "h." => Some(6),
+        "h" => Some(4),
+        "q." => Some(3),
+        "e" => Some(1),
+        t if t.starts_with(['s', 't']) => None,
+        _ => Some(2),
+    }
 }
 
 fn lowest_tempo(lesson: &V1Lesson) -> Option<i64> {
@@ -334,4 +368,21 @@ fn can_fill(values: &[&str], bars: i64, ties: bool) -> bool {
             .filter(on_beat)
             .any(|v| sounds(v) && beats(v).is_some_and(|b| b < 4.0));
     !alone && sounding && (!ties || bars > 1 || within_bar)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::has_pair;
+
+    #[test]
+    fn an_eighth_pair_starts_on_a_beat() {
+        let (e, q) = ((true, "e"), (false, "C4"));
+        assert!(has_pair(&[e, e, q]));
+        assert!(has_pair(&[(true, "h"), q, e, e]));
+        assert!(has_pair(&[(true, "q."), e, e, e]));
+        assert!(!has_pair(&[(true, "q."), e, q, q]));
+        assert!(!has_pair(&[e, q, e, q]));
+        assert!(!has_pair(&[(true, "q."), e, e, (true, "q.")]));
+        assert!(!has_pair(&[(true, "s"), e, e]), "unknown place");
+    }
 }

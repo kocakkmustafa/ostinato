@@ -11,9 +11,9 @@
 
 ---
 
-## S1 — Temel (49)
+## S1 — Temel (50)
 
-### M01 Çalgı, duruş ve akort / Instrument, posture and tuning (12)
+### M01 Çalgı, duruş ve akort / Instrument, posture and tuning (13)
 
 | id | Başlık (EN / TR) | Hedef | Ölçülen pratik | Ölçüm | Motor | Ref/Güv | Mevcut |
 |---|---|---|---|---|---|---|---|
@@ -29,6 +29,7 @@
 | gtr-s1-m01-10 | Tuning peg direction / Burgu yönü | Burgu çevirmenin sesi hangi yöne götürdüğünü söyler. | Ekranda 8 soruyu yanıtla: her burgu çevirişini daha tiz ya da daha pes sesle eşleştir. | D | A0 | — | — |
 | gtr-s1-m01-11 | Open strings and the first fret / Açık teller ve 1. perde | Açık telleri ve 1. perdedeki notaları klavye şemasında adlandırır. | Klavye şemasında 8 soruyu cevapla: işaretli her notayı adlandır. | D | A0 | — | — |
 | gtr-s1-m01-12 | Fifth-fret names / 5. perde adları | 6.–2. tellerde 4. ve 5. perdedeki notaları adlandırır ve hangilerinin açık telle aynı olduğunu görür. | Klavye şemasında 8 soruyu cevapla: 4. ya da 5. perdedeki işaretli her notayı adlandır. | D | A0 | — | — |
+| gtr-s1-m01-13 | Which open string? / Hangi açık tel? | Duyduğu açık telin numarasını ve notasını söyler. | 8 soruyu kulaktan cevapla. Önce 6. teli, sonra bir açık teli duyarsın. İkincisinin hangi tel olduğunu söyle. | D | A0 | — | — |
 
 ### M02 Tek notalar ve tab / Single notes and TAB (12)
 

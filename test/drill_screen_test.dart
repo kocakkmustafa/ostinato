@@ -201,7 +201,7 @@ void main() {
     expect(status, V1LessonStatus.drillPassed);
   });
 
-  testWidgets('reader: an unsupported drill keeps the "coming soon" banner', (
+  testWidgets('reader: a Rust drill without the bridge keeps the "coming soon" banner', (
     tester,
   ) async {
     _tall(tester);

@@ -356,6 +356,141 @@ pub fn voice_drill_verdict(
     crate::voice_door::verdict(&drill_json, seed, min_correct, &given)
 }
 
+/// Bir çalışın bütün girdisi. Anlar aynı tek yönlü saattendir (ms).
+#[derive(Debug, Clone, PartialEq)]
+pub struct KeyRunInput {
+    /// Dersin `practice.hands` satırları; en az biri dolu.
+    pub right: Option<String>,
+    pub left: Option<String>,
+    pub presses: Vec<KeyRunPress>,
+    /// Boşsa serbest tempo: yalnız sıra ve birliktelik yargılanır.
+    pub bpm: Option<f64>,
+    /// 0. vuruşun anı.
+    pub start_ms: f64,
+    /// Çalma sürüyorsa şimdiki an; bittiyse boş.
+    pub now_ms: Option<f64>,
+    /// 1–4.
+    pub level: i64,
+    /// Ses gecikmesi ölçülmüş mü; ölçülmemişse sabit kayma düşülür.
+    pub calibrated: bool,
+}
+
+/// Bir tuş basışı.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct KeyRunPress {
+    pub midi: i64,
+    pub down_ms: f64,
+    /// Öğrencinin bırakışı. Bırakmayı uygulama yazdıysa BOŞ: süre yargılanmaz.
+    pub up_ms: Option<f64>,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum KeyNoteStatus {
+    Pending,
+    Hit,
+    Missing,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum KeyNoteLength {
+    Right,
+    Short,
+    Long,
+}
+
+/// Dersin bir tuşu ve yargısı.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct KeyRunNote {
+    /// `KeyRunReport::strikes` içindeki sırası.
+    pub strike: i64,
+    pub midi: i64,
+    pub left_hand: bool,
+    pub start_beat: f64,
+    pub hold_beats: f64,
+    pub status: KeyNoteStatus,
+    /// `KeyRunInput::presses` içindeki sırası.
+    pub press: Option<i64>,
+    /// Negatif = erken.
+    pub timing_ms: Option<f64>,
+    pub on_time: Option<bool>,
+    pub held_ms: Option<f64>,
+    pub length: Option<KeyNoteLength>,
+}
+
+/// Birlikte basılacak notalar.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct KeyRunStrike {
+    pub notes: i64,
+    pub hits: i64,
+    pub spread_ms: Option<f64>,
+    pub together: Option<bool>,
+    /// Sol elin sağ elden gecikmesi; negatif = sol önde.
+    pub left_lag_ms: Option<f64>,
+}
+
+#[derive(Debug, Clone, PartialEq)]
+pub struct KeyRunReport {
+    pub notes: Vec<KeyRunNote>,
+    pub strikes: Vec<KeyRunStrike>,
+    /// Hiçbir hedefe uymayan basışların sıraları.
+    pub extra: Vec<i32>,
+    pub beats_per_bar: i64,
+    pub total_beats: f64,
+}
+
+/// Basışları dersin iki el çizelgesine göre yargılar. Basış listesi boşsa rapor
+/// çizelgenin kendisidir (ekran için).
+///
+/// # Errors
+/// Okunmayan el satırı, bozuk basış, tempo ya da düzey: açıklayıcı ileti.
+pub fn judge_key_run(input: KeyRunInput) -> Result<KeyRunReport, String> {
+    crate::key_run::judge(&input)
+}
+
+/// Kalan altı dersin ekran sorusu (O2-143). Türe göre `values`: basış (`022000`), ton + derece, bölüm, tel
+/// numarası, doğru sıra, MIDI numarası ya da işaret.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct LessonDrillQuestion {
+    pub kind: String,
+    pub values: Vec<String>,
+    pub options: Vec<String>,
+    /// `options` içindeki yeri.
+    pub answer: i64,
+}
+
+/// `set` kümesinden `count` soru; parametreler `drill/lesson_sets.rs`.
+///
+/// # Errors
+/// Bu parametrelerle soru kurulamıyor; ileti yalnız geliştirici içindir.
+pub fn lesson_drill(
+    set: String,
+    pool: Vec<String>,
+    keys: Vec<String>,
+    count: i64,
+    seed: i64,
+) -> Result<Vec<LessonDrillQuestion>, String> {
+    let pool: Vec<&str> = pool.iter().map(String::as_str).collect();
+    let keys: Vec<&str> = keys.iter().map(String::as_str).collect();
+    let count = usize::try_from(count).unwrap_or(0);
+    // Tohum yalnız bit deseni: eksi sayı da geçerlidir.
+    let seed = u64::from_ne_bytes(seed.to_ne_bytes());
+    let questions = crate::drill::lesson_sets::lesson_questions(&set, &pool, &keys, count, seed)
+        .map_err(|_| format!("{set}: no questions"))?;
+    Ok(questions
+        .into_iter()
+        .map(|q| LessonDrillQuestion {
+            answer: q
+                .options
+                .iter()
+                .position(|o| *o == q.answer)
+                .map_or(-1, |i| i as i64),
+            kind: q.kind.to_owned(),
+            values: q.values,
+            options: q.options,
+        })
+        .collect())
+}
+
 #[cfg(test)]
 #[allow(clippy::unwrap_used, clippy::indexing_slicing)]
 mod tests {
@@ -487,5 +622,36 @@ mod tests {
         let block = drill_of(include_str!("../../../content/v1/voc/voc-s1-m01-01.json"));
         let e = voice_drill_verdict(block, 1, 0, Vec::new()).unwrap_err();
         assert!(e.contains("min_correct"), "{e}");
+    }
+
+    fn chords(count: i64, seed: i64) -> Result<Vec<LessonDrillQuestion>, String> {
+        let pool = ["Em", "Am", "D"].map(str::to_owned).to_vec();
+        lesson_drill("open_chord_names".to_owned(), pool, vec![], count, seed)
+    }
+
+    #[test]
+    fn the_answer_is_a_place_in_the_options() {
+        for seed in [i64::MIN, -1, 0, 7, i64::MAX] {
+            let qs = chords(8, seed).unwrap();
+            assert_eq!(qs.len(), 8);
+            for q in qs {
+                let shown = match q.options[usize::try_from(q.answer).unwrap()].as_str() {
+                    "Em" => "022000",
+                    "Am" => "x02210",
+                    _ => "xx0232",
+                };
+                assert_eq!(q.values, [shown]);
+            }
+        }
+    }
+
+    #[test]
+    fn a_count_outside_the_range_is_an_error() {
+        for count in [i64::MIN, -1, 0, 65, i64::MAX] {
+            assert_eq!(
+                chords(count, 1).unwrap_err(),
+                "open_chord_names: no questions"
+            );
+        }
     }
 }

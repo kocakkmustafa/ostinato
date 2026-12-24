@@ -410,6 +410,7 @@ void main() {
   test('the example is the bar alone', () {
     final bar = _score.onlyBar(1);
     expect(bar.barCount, 1);
+    expect(bar.meter, _score.meter);
     expect(bar.events.map((e) => (e.index, e.startBeat, e.pitchName)), [
       (0, 0.0, 'E2'),
       (1, 1.0, 'F2'),

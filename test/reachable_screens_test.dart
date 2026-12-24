@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:motion_account/motion_account.dart';
 import 'package:motion_entitlements/motion_entitlements.dart';
+import 'package:ostinato/app/piano/piano_copy.dart';
 import 'package:ostinato/app/account_connection.dart';
 import 'package:ostinato/app/content.dart';
 import 'package:ostinato/app/cue_text.dart';
@@ -32,6 +33,7 @@ import 'package:ostinato/main.dart';
 import 'package:ostinato_posture/ostinato_posture.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import 'support/piano_rig.dart';
 import 'support/voice_screen_rig.dart';
 import 'support/slow_disk.dart' as slow;
 import 'support/stage_root.dart';
@@ -378,7 +380,8 @@ void main() {
     // yorumdur, burada KOD'dur. 26 = 19 açılıştan + 7 kapı/sahte hesap açılarak.
     // O2-072: 25 → 26 (StageIntroScreen).
     // O2-078: still 26 (the setup check is removed, the summary is walked).
-    const int floorAll = 26;
+    // O2-158 and O2-164: 26 → 30 (three voice screens, the piano page).
+    const int floorAll = 30;
     // OST-016 (2.0): 17 → 16. `ComingSoonInstrumentScreen` (voice/piano
     // "Coming soon" page) was no longer reachable with shipped data: exactly
     // one screen fewer. OST-224 deleted the screen; the floor is unchanged.
@@ -853,6 +856,26 @@ void main() {
       }
     }
 
+    // (B3e) O2-164: the piano line page. The piano course is closed as well:
+    // a real lesson in the reader, then a REAL tap on its button. Without the
+    // Rust library of the app the page says that it cannot judge.
+    await hostApp(
+      t,
+      V1LessonReaderScreen(
+        lesson: V1CourseCatalog([
+          pianoLesson('pno-s1-m02-02'),
+        ], course: 'pno').lessons.single,
+        checks: _NoChecks(),
+      ),
+    );
+    await waitFor(t, find.byKey(const Key('v1-reader-banner')));
+    if (await reveal(t, find.byKey(const Key('v1-reader-piano'))) &&
+        await tapIfPossible(t, find.byKey(const Key('v1-reader-piano')))) {
+      await waitFor(t, find.byKey(const Key('piano-unavailable')));
+      noteHost(t, '25 reader → piano line', 'PianoTaskScreen');
+      requireSubstance(t, 'PianoTask', PianoCopy.unavailable.$1);
+    }
+
     // (B4) Pratik sonucu — gerçek bir koşu gerekir: "Başla" → ses.
     // Mikrofonun yerine depodaki SAHTE yakalama kanalı konur (`Rig05f`);
     // sessiz bir koşu sonuna dek yürür ve ürünün KENDİ koşu-sonu yönlendirmesi
@@ -1109,6 +1132,8 @@ void main() {
       'NextDayRepeatScreen', 'RepeatRunScreen',
       // O2-158: the parts of a level test and the questions.
       'VoicePartsScreen', 'VoiceDrillScreen',
+      // O2-164: the piano line page, from the lesson page.
+      'PianoTaskScreen',
     };
     expect(
       handWritten.difference(candidates),

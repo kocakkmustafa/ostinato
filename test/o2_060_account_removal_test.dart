@@ -647,6 +647,13 @@ void main() {
     });
   });
 
+  test('a store without a sign-out note is asked for none', () async {
+    final store = _MemorySession(jsonEncode(_session(_bob)));
+    final left = LeftSessionStorage(store, [_alice]);
+    await left.noteSignedOut();
+    expect(store.session, isNotNull);
+  });
+
   group('account deletion', () {
     test('this person is gone, everybody else stays, one receipt', () async {
       final launch = await _Launch.start(root);
