@@ -11,8 +11,8 @@
       "tr": "Bu geçiş sana yeni bir sekiz ölçülük dizi verir. Dizi denemenden önce çalınmaz."
     },
     {
-      "en": "The line can be in C, G or F position, in 4/4 or 3/4. It can pass between the hands, use ledger notes around middle C, and carry staccato, legato and accents.",
-      "tr": "Dizi Do, Sol ya da Fa konumunda, 4/4 ya da 3/4'te olabilir. Eller arasında geçebilir, orta Do çevresindeki ek çizgili notaları kullanabilir, staccato, legato ve aksan taşıyabilir."
+      "en": "The line can be in C, G or F position, in 4/4 or 3/4. It can pass between the hands, use ledger notes around middle C, and carry staccato, legato and accents. Staccato and accents are written for you to read; the app does not judge how short or loud your notes are.",
+      "tr": "Dizi Do, Sol ya da Fa konumunda, 4/4 ya da 3/4'te olabilir. Eller arasında geçebilir, orta Do çevresindeki ek çizgili notaları kullanabilir, staccato, legato ve aksan taşıyabilir. Staccato ve aksan okuman için yazılır; uygulama notalarını ne kadar kısa ya da güçlü çaldığını değerlendirmez."
     },
     {
       "en": "The hands take turns and never start a note together.",
@@ -46,6 +46,25 @@
       "tr": "Yeni diziye 30 saniye göz at ve ritmini alkışla, sonra sekiz ölçünün tamamını klikle ♩=66'da durmadan bir kez çal."
     },
     "tempo": { "open": 66, "target": 66 },
+    "sections": [
+      {
+        "title": {
+          "en": "Read a new eight-bar line at ♩=66",
+          "tr": "♩=66'da yeni sekiz ölçülük diziyi oku"
+        },
+        "kind": "keys",
+        "line": {
+          "form": "readingCheckpoint",
+          "bars": 8,
+          "derivedFrom": "Görev metni ve anlatım: satırın elleri, konumu ve nota süreleri."
+        },
+        "tempo": {
+          "open": 66,
+          "target": 66
+        },
+        "source": "Görev metni: \"play all eight bars once with the click at ♩=66\"; her denemede yeni satır, tek çalış."
+      }
+    ],
     "pass": { "levelDefault": true }
   },
   "fallback": "held",

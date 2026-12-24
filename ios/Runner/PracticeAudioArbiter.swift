@@ -19,8 +19,8 @@ protocol PracticeStagedOutput: PracticeOutputHardware {
   func isStaged(_ assetId: String) -> Bool
 }
 
-/// The longest staged reference (Dart `kMaxReferenceSeconds`).
-let maxReferenceSeconds = 40
+/// The longest staged reference (Dart `kMaxStagedSeconds`).
+let maxReferenceSeconds = 90
 
 /// F2.1: a capture attempt either only records (legacy note observation and
 /// tuner gate) or records while the same engine may play short app cues
@@ -461,7 +461,7 @@ final class PracticeAudioArbiter {
 
   /// The old capture channel claims this same process owner before it queues
   /// AVAudioEngine work. A legacy start must carry the context captured for
-  /// its original action, even while output reservations remain disabled.
+  /// its original action; its own reservation then keeps every other side out.
   func claimInputStart(
     owner candidate: PracticeAudioOwner?,
     attemptId: String,
@@ -490,12 +490,16 @@ final class PracticeAudioArbiter {
       let legacyKeys: Set<String> = ["ownerToken", "engineGeneration",
                                      "contextGeneration"]
       guard let permit = permit,
-            outputHardware == nil, allowedOutputIds.isEmpty,
             Set(permit.keys) == legacyKeys,
             permit["ownerToken"] as? String == candidate.token,
             permit["engineGeneration"] as? Int == candidate.engineGeneration,
             permit["contextGeneration"] as? Int == contextGeneration else {
         return failure("audio_lease_required")
+      }
+      // Owning an output backend does not hold the session. As in `reserve`,
+      // only a fully released process without a retry mark admits a new side.
+      guard snapshot(candidate)["allClear"] as? Bool == true else {
+        return failure("audio_busy")
       }
       leaseGeneration += 1
       reservation = PracticeAudioReservation(

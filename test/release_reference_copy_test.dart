@@ -147,8 +147,8 @@ void main() {
         final diagnostics = _watchFrameworkErrors();
         final tr = language == 'tr';
         final firstSentence = tr
-            ? 'Yalnız kayıtlı eğitmen referansları; bu sürümde kamera değerlendirmesi kapalıdır.'
-            : 'Recorded teacher references only; camera assessment is disabled in this release.';
+            ? 'Yalnız kayıtlı eğitmen referansları.'
+            : 'Recorded teacher references only.';
         var opened = 0;
         for (final discipline in repo.disciplines) {
           final demos = discipline.lessons.where(
@@ -274,8 +274,8 @@ void main() {
               note,
               contains(
                 tr
-                    ? 'Bu sürümde kamera değerlendirmesi kapalıdır'
-                    : 'Camera assessment is disabled in this release',
+                    ? 'Burada gövde ya da dirsek açın ölçülmez ve gösterilmez'
+                    : 'No trunk or elbow angle of yours is measured or shown here',
               ),
             );
             final text = tester

@@ -49,6 +49,7 @@ class PracticeDuplexCaptureTest {
 
   private open class Port(override val sampleRate: Int = 48000) : AudioCaptureCoordinator.RecorderPort {
     var reads = ArrayDeque<Int>()
+    var beforeReturn: () -> Unit = {}
     var overlap = false
     val cues = mutableListOf<ShortArray>()
     var stops = 0
@@ -59,7 +60,15 @@ class PracticeDuplexCaptureTest {
     override fun read(buffer: ShortArray): Int {
       val next = if (reads.isEmpty()) -1 else reads.removeFirst()
       if (next > 0) buffer.fill(16384, 0, next)
+      beforeReturn()
       return next
+    }
+    /** False: the reader is behind, sound is always waiting. */
+    var empties = true
+    override fun read(buffer: ShortArray, emptied: (Int) -> Unit): Int {
+      val count = read(buffer)
+      if (count > 0 && empties) emptied(count)
+      return count
     }
     override fun stop() { stops++ }
     override fun release() { releases++ }
@@ -68,6 +77,8 @@ class PracticeDuplexCaptureTest {
     override fun unwatchRoute() {}
     override fun playCue(pcm: ShortArray) { cues.add(pcm.copyOf()) }
     override fun playbackActive() = overlap
+    var cueAt: (Long) -> Boolean = { false }
+    override fun cueMayBeHeardAt(atUs: Long) = cueAt(atUs)
     override fun watchInterruption(interrupted: (String) -> Unit) { interruption = interrupted }
     override fun unwatchInterruption() { interruption = null; unwatchedInterruption++ }
   }
@@ -127,6 +138,132 @@ class PracticeDuplexCaptureTest {
     val chunk = output.events.first { it["type"] == "chunk" }
     assertEquals(true, chunk["playbackActive"])
     assertEquals(48000, chunk["sampleRate"])
+  }
+
+  @Test fun aStallOfTheMainThreadLosesNoSoundAndStaysBounded() {
+    for ((read, kept) in listOf(10 to 10, 500 to AudioCaptureCoordinator.MAX_WAITING_CHUNKS)) {
+      val dispatch = Dispatch(); val port = Port(); val coordinator = machine(dispatch, Factory(port))
+      val output = Output()
+      running(dispatch, coordinator, CaptureSessionMode.PLAY_AND_RECORD, output)
+      repeat(read) { port.reads.addLast(4096) }
+      dispatch.readers.single().invoke() // nothing reaches the main thread meanwhile
+      dispatch.drain()
+      assertEquals(kept, output.events.count { it["type"] == "chunk" })
+    }
+    assertTrue(AudioCaptureCoordinator.MAX_WAITING_CHUNKS <= 64)
+    // The main thread catches up: the same attempt hears the next burst as well.
+    val max = AudioCaptureCoordinator.MAX_WAITING_CHUNKS
+    val dispatch = Dispatch(); var done = 0
+    val port = object : Port() {
+      override fun read(buffer: ShortArray): Int {
+        if (done++ == max) dispatch.drain()
+        return super.read(buffer)
+      }
+    }
+    val coordinator = machine(dispatch, Factory(port)); val output = Output()
+    running(dispatch, coordinator, CaptureSessionMode.PLAY_AND_RECORD, output)
+    repeat(2 * max) { port.reads.addLast(4096) }
+    dispatch.readers.single().invoke()
+    dispatch.drain()
+    assertEquals(2 * max, output.events.count { it["type"] == "chunk" })
+  }
+
+  /** Starts of the buffers that reach Dart when read i returns [late] of i µs too late. */
+  private fun deliveredStarts(
+    reads: Int, settleMs: Int, empties: (Int) -> Boolean = { true }, late: (Int) -> Long,
+  ): List<Long> {
+    val dispatch = Dispatch(); val port = Port(); val output = Output()
+    var nowNs = 0L; var done = 0
+    port.beforeReturn = {
+      port.empties = empties(done)
+      nowNs = ((done + 1L) * 4096 * 1_000_000 / 48000 + late(done)) * 1000 + 1_000_000_000; done++
+    }
+    repeat(reads) { port.reads.addLast(4096) }
+    val coordinator = AudioCaptureCoordinator(Factory(port), dispatch, settleMs = settleMs,
+      nowNs = { nowNs }).also { it.foreground(owner, true) }
+    running(dispatch, coordinator, CaptureSessionMode.PLAY_AND_RECORD, output)
+    dispatch.readers.single().invoke(); dispatch.drain()
+    return output.events.filter { it["type"] == "chunk" }.map { it["t"] as Long }
+  }
+
+  @Test fun aReaderThatStaysBehindLeavesNoHole() {
+    for (lost in listOf(false, true)) {
+      val starts = deliveredStarts(32, settleMs = 0, empties = { it < 8 || lost }) {
+        if (it >= 8) 200_000 else 0
+      }
+      val steps = starts.zipWithNext { a, b -> b - a - 4096L * 1_000_000 / 48000 }
+      assertEquals("$lost $steps", if (lost) 1 else 0, steps.count { it > 20_000 })
+    }
+  }
+
+  @Test fun lateReadsReachDartAsOneUnbrokenRecording() {
+    val starts = deliveredStarts(30, settleMs = 0) { if (it % 5 == 2) 36_000 else 0 }
+    assertEquals(30, starts.size)
+    val steps = starts.zipWithNext { a, b -> b - a - 4096L * 1_000_000 / 48000 }
+    assertTrue("$steps", steps.all { kotlin.math.abs(it) <= 2_000 })
+  }
+
+  /** Whether app sound was audible is asked when a buffer is read. For one that waited long, the
+   * answer comes too late, so it must not say "certainly the learner". */
+  @Test fun aBufferThatWaitedLongIsNotCalledFreeOfAppSound() {
+    val dispatch = Dispatch(); val port = Port(); val output = Output()
+    var nowNs = 0L; var done = 0
+    // A cue ended in the middle of the wait; now nothing plays any more.
+    val cueEnd = 1_000_000L + 10 * 4096L * 1_000_000 / 48000
+    port.cueAt = { it < cueEnd - 1_000 }
+    val late = List(20) { if (it in 8..13) 600_000L - (it - 8) * 85_333L else 0L }
+    port.beforeReturn = {
+      nowNs = ((done + 1L) * 4096 * 1_000_000 / 48000 + late[done]) * 1000 + 1_000_000_000; done++
+    }
+    repeat(20) { port.reads.addLast(4096) }
+    val coordinator = AudioCaptureCoordinator(Factory(port), dispatch, settleMs = 0,
+      nowNs = { nowNs }).also { it.foreground(owner, true) }
+    running(dispatch, coordinator, CaptureSessionMode.PLAY_AND_RECORD, output)
+    dispatch.readers.single().invoke(); dispatch.drain()
+    val active = output.events.filter { it["type"] == "chunk" }.map { it["playbackActive"] }
+    assertEquals(List(20) { it == 8 || it == 9 }, active)
+  }
+
+  @Test fun cueTimesKnowUntilWhenACueMayBeHeard() {
+    var now = 5_000_000_000L
+    val cues = CueTimes(nowNs = { now })
+    assertFalse(cues.mayBeHeardAt(5_000_000)) // no cue at all: practice with clicks only
+    cues.queued(48_000, 48_000)
+    cues.queued(48_000, 48_000) // waits for the first
+    assertTrue(cues.mayBeHeardAt(6_900_000))
+    now = 20_000_000_000L
+    assertTrue(cues.mayBeHeardAt(6_900_000)) // also when asked much later
+    assertFalse(cues.mayBeHeardAt(9_000_000))
+    cues.queued(48_000, 48_000)
+    assertTrue(cues.mayBeHeardAt(20_900_000))
+    assertFalse(cues.mayBeHeardAt(23_000_000))
+  }
+
+  @Test fun theFirstMomentIsNotHandedOut() {
+    val starts = deliveredStarts(20, settleMs = CaptureClock.SETTLE_MS) { if (it == 0) 50_000 else 0 }
+    assertTrue("${starts.size}", starts.size in 15..19)
+    val skipped = 20 - starts.size
+    assertEquals(1_000_000.0 + skipped * 4096.0 * 1_000_000 / 48000, starts.first().toDouble(), 2_000.0)
+  }
+
+  @Test fun buffersDroppedInALongStallLeaveAHole() {
+    val dispatch = Dispatch(); val port = Port(); val output = Output()
+    val most = AudioCaptureCoordinator.MAX_WAITING_CHUNKS
+    var nowNs = 1_000_000_000L; var done = 0
+    port.beforeReturn = {
+      done++
+      nowNs += 4096L * 1_000_000_000 / 48000
+      if (done == most + 5) while (dispatch.mains.isNotEmpty()) dispatch.mains.removeFirst().invoke()
+    }
+    repeat(most + 10) { port.reads.addLast(4096) }
+    val coordinator = AudioCaptureCoordinator(Factory(port), dispatch, nowNs = { nowNs })
+      .also { it.foreground(owner, true) }
+    running(dispatch, coordinator, CaptureSessionMode.PLAY_AND_RECORD, output)
+    dispatch.readers.single().invoke(); dispatch.drain()
+    val starts = output.events.filter { it["type"] == "chunk" }.map { it["t"] as Long }
+    val steps = starts.zipWithNext { a, b -> b - a - 4096L * 1_000_000 / 48000 }
+    assertEquals(1, steps.count { it > 20_000 })
+    assertEquals(4 * 4096.0 * 1_000_000 / 48000, steps.max().toDouble(), 2_000.0)
   }
 
   @Test fun duplexOnRecordOnlyFactoryFailsClosed() {
@@ -319,6 +456,36 @@ class PracticeDuplexCaptureTest {
     port.unwatchInterruption()
     callback.value.onRecordingConfigChanged(mutableListOf(taken))
     assertTrue(reasons.isEmpty())
+  }
+
+  /** First what waits, then the rest: only a buffer that was not full of waiting sound was empty. */
+  @Test fun recorderPortSaysWhenNoSoundWaits() {
+    val waits = AudioRecord.READ_NON_BLOCKING; val blocks = AudioRecord.READ_BLOCKING
+    fun read(waiting: Int, rest: Int, stopped: Boolean = false): Triple<Int, List<Int>, AudioRecord> {
+      val record = Mockito.mock(AudioRecord::class.java)
+      val buffer = ShortArray(4096)
+      Mockito.`when`(record.bufferSizeInFrames).thenReturn(48_000)
+      Mockito.`when`(record.read(buffer, 0, 4096, waits)).thenReturn(waiting)
+      Mockito.`when`(record.read(buffer, 1000, 3096, blocks)).thenReturn(rest)
+      val port = AndroidRecorderPort(record, sdkInt = 28)
+      assertEquals(48_000, port.bufferFrames)
+      if (stopped) port.stop()
+      val empty = mutableListOf<Int>()
+      return Triple(port.read(buffer) { empty.add(it) }, empty, record)
+    }
+    val (count, empty, _) = read(waiting = 1000, rest = 3096)
+    assertEquals(4096, count)
+    assertEquals(listOf(1000), empty)
+    val (full, none, _) = read(waiting = 4096, rest = 0)
+    assertEquals(4096, full)
+    assertTrue(none.isEmpty())
+    assertEquals(-6, read(waiting = 1000, rest = -6).first)
+    assertEquals(-3, read(waiting = -3, rest = 0).first)
+    // After a stop nothing more comes: no read that waits for it.
+    val (left, _, record) = read(waiting = 1000, rest = 3096, stopped = true)
+    assertEquals(1000, left)
+    Mockito.verify(record, Mockito.never())
+      .read(Mockito.any() ?: ShortArray(0), Mockito.anyInt(), Mockito.anyInt(), Mockito.eq(blocks))
   }
 
   @Test fun recorderPortSurvivesAFailingAudioService() {

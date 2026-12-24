@@ -150,6 +150,7 @@ void main() {
             h.runtime,
             deletionCoordinator: h.coordinator,
             clearLocalData: (_) async {},
+            parentalConsentEnabled: false,
           ),
         ))!;
         try {

@@ -378,7 +378,7 @@ void main() {
         },
       );
       expect(s.next!.id, 'gtr-s1-m01-03');
-      expect(s.unitProgress(catalog.unit('gtr-s1-m01')!), (2, 12));
+      expect(s.unitProgress(catalog.unit('gtr-s1-m01')!), (2, 13));
       expect(
         s.status(catalog.lesson('gtr-s1-m01-01')!),
         V1LessonStatus.selfReported,
@@ -479,8 +479,11 @@ void main() {
           reason: 'not silent: the learner gets a visible notice',
         );
         expect(
-          dir.listSync().whereType<File>().where(
-            (f) => f.path.contains('${V1LessonCheckStore.fileName}.corrupt-'),
+          dir.listSync(recursive: true).whereType<File>().where(
+            (f) => f.path.contains(
+              '/device_only/damaged/local/${V1LessonCheckStore.fileName}'
+              '.corrupt-',
+            ),
           ),
           hasLength(1),
         );

@@ -49,8 +49,8 @@
       "A5"
     ],
     "task": {
-      "en": "Read the passage the screen shows. Listen to the sample, then sing it on 'ah', phrase by phrase first, then the whole lesson at ♩=72. Breathe at the marks, and anywhere else you need to. Start at ♩=50 if you like; the goal is ♩=72. Sing in your own octave.",
-      "tr": "Ekranın gösterdiği bölümü oku. Örneği dinle, sonra onu 'a' ile, önce cümle cümle, sonra bütün dersi ♩=72'de söyle. İşaretli yerlerde ve ihtiyaç duyduğun her yerde nefes al. İstersen ♩=50'de başla; hedef ♩=72. Kendi oktavında söyle."
+      "en": "Read the passage the screen shows. Listen to the sample, then sing it on 'ah', phrase by phrase first, then the whole lesson at ♩=72. Breathe at the marks, and anywhere else you need to. Start at ♩=52 if you like; the goal is ♩=72. Sing in your own octave.",
+      "tr": "Ekranın gösterdiği bölümü oku. Örneği dinle, sonra onu 'a' ile, önce cümle cümle, sonra bütün dersi ♩=72'de söyle. İşaretli yerlerde ve ihtiyaç duyduğun her yerde nefes al. İstersen ♩=52'de başla; hedef ♩=72. Kendi oktavında söyle."
     },
     "tempo": {
       "open": 72,
@@ -78,8 +78,8 @@
       "tr": "İşaretlerde ve ihtiyaç duyduğum her yerde nefes aldım."
     },
     {
-      "en": "My line matched the reference at the slow tempo.",
-      "tr": "Dizim yavaş tempoda referansla aynıydı."
+      "en": "My singing matched the reference at the slow tempo.",
+      "tr": "Söyleyişim yavaş tempoda referansla aynıydı."
     },
     {
       "en": "I sang without straining.",

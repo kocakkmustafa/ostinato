@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 
 import '../../audio/audio_input_controller.dart';
+import '../../audio/practice_audio_root.dart';
 import '../../curriculum/v1_lesson.dart';
 import '../../design/ostinato_tokens.dart';
 import '../../app_theme.dart';
@@ -24,9 +25,11 @@ import 'practice_loop_guides.dart';
 import 'practice_loop_hints.dart';
 import 'practice_loop_mic_strip.dart';
 import 'practice_loop_mirror_card.dart';
+import 'practice_loop_opening.dart';
 import 'practice_loop_result_flow.dart';
 import 'practice_loop_settings_panel.dart';
 import 'practice_loop_strip_area.dart';
+import 'way_back.dart';
 import 'practice_outcome.dart';
 import 'practice_progress_store.dart';
 import 'practice_score.dart';
@@ -48,6 +51,7 @@ class PracticeLoopScreen extends StatefulWidget {
     required this.lesson,
     required this.progress,
     this.hasNextLesson = false,
+    this.testTry = false,
     this.opensModule = false,
     this.controllerFactory,
     this.onSessionFinished,
@@ -67,24 +71,28 @@ class PracticeLoopScreen extends StatefulWidget {
     this.onStarting,
     this.onPreviewChanged,
     this.beforeStart,
+    this.startHost,
     this.onRunRecorded,
     this.resultHost,
-    this.cameraLessonsOpen = ostinatoCameraLessonsOpen,
+    this.wayBack,
+    this.mirrorCard = true,
     this.mirrorCamera,
   });
 
-  final bool cameraLessonsOpen; // OST-074 mirror card; false = none
+  final bool mirrorCard; // OST-074; false = none (a level test's part)
   final MirrorCameraFactory? mirrorCamera;
 
   /// OST-UX-05d: called once the finished run's store write is over (done or
   /// failed), so a host can re-read the stored records. Null = nothing.
   final VoidCallback? onRunRecorded;
   final PracticeResultHost? resultHost; // stage only
+  final WayBack? wayBack; // O2-096: shown on a missed checkpoint's result
 
   /// OST-UX-05c: asked when Play is tapped, before anything starts. False (or
   /// an error) = the run does not begin (fail closed); the stage re-verifies
   /// the membership here. Null = the screen starts at once, as before.
   final Future<bool> Function()? beforeStart;
+  final PracticeStartHost? startHost; // O2-065: stage only
 
   /// OST-UX-05b2: stage only. True when the stage already showed the tuning
   /// card in this session (a rebuilt screen must not show it again).
@@ -131,6 +139,9 @@ class PracticeLoopScreen extends StatefulWidget {
   final V1PracticeProgress progress;
   final bool hasNextLesson, opensModule; // a pass opens the next module
 
+  /// O2-166: a part of a piano test, see [PracticeOpening.of].
+  final bool testTry;
+
   /// FK2 setting; defaults to the device file (off unless turned on).
   final OwnRecordingPreference? ownRecordingPreference;
 
@@ -170,21 +181,15 @@ class _PracticeLoopScreenState extends State<PracticeLoopScreen>
     widget.lesson,
     seed: widget.seed ?? DateTime.now().microsecondsSinceEpoch,
   )!;
-  late final V1Tempo? _tempo = widget.lesson.practice.practiceTempo;
-  late final bool _freeTempo = _tempo == null;
-  late final PracticeTempo _initialTempo = _freeTempo
-      ? PracticeTempo(openBpm: 60, targetBpm: 60)
-      : PracticeTempo(openBpm: _tempo!.open, targetBpm: _tempo.target);
-  late final PassCriteria _criteria = PassCriteria.forLesson(
+  late final PracticeOpening _opening = PracticeOpening.of(
     widget.lesson,
-    score: _score,
+    _score,
+    testTry: widget.testTry,
   );
+  bool get _freeTempo => _opening.freeTempo;
+  PassCriteria get _criteria => _opening.criteria;
+  TempoLadder get _ladder => _opening.ladder;
 
-  /// FK6: per lesson session, never stored; starts at the current tempo.
-  late final TempoLadder _ladder = TempoLadder.forLesson(
-    freeTempo: _freeTempo,
-    tempo: _initialTempo,
-  );
   late final SetupProfileStore _setup =
       widget.setupStore ?? FileSetupProfileStore.device;
   SetupProfile? _profile;
@@ -242,6 +247,7 @@ class _PracticeLoopScreenState extends State<PracticeLoopScreen>
     _previewTimer?.cancel();
     _previewTimer = null;
     _setPreviewing(false);
+    widget.startHost?.dropped();
   }
 
   /// FK1 "Listen first"; never sounds while the microphone runs.
@@ -253,10 +259,10 @@ class _PracticeLoopScreenState extends State<PracticeLoopScreen>
 
   PracticeSessionController _createController() {
     final factory = widget.controllerFactory;
-    if (factory != null) return factory(_score, _initialTempo, _criteria);
+    if (factory != null) return factory(_score, _opening.tempo, _criteria);
     final live = createLivePracticeController(
       score: _score,
-      tempo: _initialTempo,
+      tempo: _opening.tempo,
       freeTempo: _freeTempo,
       criteria: _criteria,
       setup: _setup,
@@ -355,7 +361,7 @@ class _PracticeLoopScreenState extends State<PracticeLoopScreen>
   bool _starting = false;
 
   void _start() {
-    if (_previewing || _mirrorOpening || _resultDue) return; // not twice
+    if (_previewing || _mirrorOpening || _resultDue || _beginning) return;
     final guard = widget.beforeStart;
     if (guard == null) {
       _beginOrPreview();
@@ -371,7 +377,7 @@ class _PracticeLoopScreenState extends State<PracticeLoopScreen>
       report?.call(false);
       if (!mounted) return;
       setState(() {});
-      if (ok) _beginOrPreview();
+      if (ok && (widget.startHost?.goOn() ?? true)) _beginOrPreview();
     }());
   }
 
@@ -381,13 +387,13 @@ class _PracticeLoopScreenState extends State<PracticeLoopScreen>
       return;
     }
     // Answered in the background: no preview and no run (Recalling only).
-    if (!appInForeground()) return;
+    if (!appInForeground()) return widget.startHost?.dropped();
     _setPreviewing(true);
     _previewTimer = Timer(const Duration(seconds: 3), () {
       _previewTimer = null;
       if (!mounted) return;
       _setPreviewing(false);
-      if (appInForeground()) _begin();
+      appInForeground() ? _begin() : widget.startHost?.dropped();
     });
   }
 
@@ -396,22 +402,27 @@ class _PracticeLoopScreenState extends State<PracticeLoopScreen>
 
   void _begin() {
     if (_beginning) return;
+    _ranOnce = true;
+    widget.onStarted?.call();
+    _capture((action) => _c.start(captureAction: action));
+  }
+
+  /// O2-065: "Listen" is off from here until the start is through.
+  void _capture(Future<void> Function(PracticeAudioCaptureAction? a) start) {
+    if (_beginning) return;
     final report = widget.onStarting;
     setState(() => _beginning = true);
     report?.call(true);
-    _ranOnce = true;
-    widget.onStarted?.call();
+    _listen.microphoneStart(this, underWay: true);
     unawaited(() async {
       try {
         // Output and input never share the session: release the reference
         // before the capture action reads the native all-clear.
         if (_listen.busy) await _listen.stop();
         if (!mounted) return;
-        await startPracticeCapture(
-          context,
-          (action) => _c.start(captureAction: action),
-        );
+        await startPracticeCapture(context, start, host: widget.startHost);
       } finally {
+        _listen.microphoneStart(this, underWay: false);
         _settle(() => _beginning = false);
         report?.call(false);
       }
@@ -472,22 +483,11 @@ class _PracticeLoopScreenState extends State<PracticeLoopScreen>
 
   /// OST-159: "Continue" (from the start of the interrupted bar) or "Start
   /// over" after a background pause, through the same permission gate.
-  void _afterPause(bool restart) {
-    if (_beginning) return;
-    _beginning = true;
-    unawaited(() async {
-      try {
-        await startPracticeCapture(
-          context,
-          (action) => restart
-              ? _c.restartAfterBackground(captureAction: action)
-              : _c.resumeAfterBackground(captureAction: action),
-        );
-      } finally {
-        _settle(() => _beginning = false);
-      }
-    }());
-  }
+  void _afterPause(bool restart) => _capture(
+    (action) => restart
+        ? _c.restartAfterBackground(captureAction: action)
+        : _c.resumeAfterBackground(captureAction: action),
+  );
 
   Widget _primary() => PracticePrimary(
     c: _c,
@@ -511,7 +511,7 @@ class _PracticeLoopScreenState extends State<PracticeLoopScreen>
     }
     _failureSeen = failed;
     // The card keeps the hint it opened with until it closes (no flipping).
-    if (!(_c.hearing.setupCardDue && _c.running)) _cardHint = null;
+    if (!(_c.setupCardDue && _c.running)) _cardHint = null;
     final scroll = LayoutBuilder(
       builder: (context, box) => SingleChildScrollView(
         // Stage only: the normal screen keeps the default (primary) controller.
@@ -540,7 +540,7 @@ class _PracticeLoopScreenState extends State<PracticeLoopScreen>
                 busy: _mirrorBlocked,
                 onOpening: _setMirrorOpening,
               ),
-              if (_c.canEditSettings)
+              if (_c.canEditSettings && !_c.fromMemory)
                 PracticeSettingsPanel(
                   c: _c,
                   score: _score,
@@ -549,7 +549,7 @@ class _PracticeLoopScreenState extends State<PracticeLoopScreen>
                   stageMode: widget.stageMode,
                   onLadderEnabled: (v) => setState(() => _ladder.enabled = v),
                 ),
-              if (_c.hearing.setupCardDue && _c.running) _setupCard(),
+              if (_c.setupCardDue && _c.running) _setupCard(),
               PracticeStripArea.forScreen(
                 c: _c,
                 score: _score,

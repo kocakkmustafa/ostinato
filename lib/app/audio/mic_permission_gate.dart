@@ -18,7 +18,7 @@ import 'practice_audio_root.dart';
 /// [quiet]; minting still goes through the owner's own checks (same top route,
 /// identity and foreground). If the app reached the background while the
 /// prompt was up, or the widget is gone, nothing starts: the learner taps
-/// again. Denials take the old path so the controller reports them. If the
+/// again. A denial is handed to the controller, which reports it. If the
 /// status query itself never returns (OST-271), the claim is released after
 /// [statusTimeout] and the tap ends as a retriable denial; a late answer is
 /// ignored.
@@ -68,6 +68,16 @@ abstract final class MicPermissionGate {
     return Permission.microphone.request();
   }
 
+  /// The denial handed over for this tap, consumed once, or null (O2-065). The
+  /// controller reports it without a capture action: right after "Don't allow"
+  /// the app is not in front yet, so no action exists, and a denial opens
+  /// nothing that would need one.
+  static PermissionStatus? takeHandedDenial() {
+    final handed = _handoff;
+    _handoff = null;
+    return handed;
+  }
+
   @visibleForTesting
   static void resetForTest() {
     status = _status;
@@ -83,32 +93,54 @@ abstract final class MicPermissionGate {
 
   /// Runs [start] with a capture action for [context]; see the class comment.
   /// [mint] defaults to [PracticeAudioCaptureScope.actionFor]. With [skip]
-  /// (the debug fake microphone) no permission is asked.
+  /// (the debug fake microphone) no permission is asked. The learner can go on
+  /// while the gate waits: the tap is over once another page lies on top or
+  /// [wanted] turns false, and nothing starts or is reported for it (O2-065).
   static Future<void> startAfterPermission(
     BuildContext context,
     Future<void> Function(PracticeAudioCaptureAction? action) start, {
     PracticeAudioCaptureAction? Function(BuildContext context)? mint,
+    bool Function()? wanted,
     bool skip = false,
   }) {
     final mintFor = mint ?? PracticeAudioCaptureScope.actionFor;
+    final route = ModalRoute.of(context);
+    final onTop = route?.isCurrent ?? false;
     return run(
-      mounted: () => context.mounted,
+      mounted: () =>
+          context.mounted &&
+          (!onTop || route!.isCurrent) &&
+          (wanted?.call() ?? true),
       mint: () => mintFor(context),
+      refresh: () => PracticeAudioCaptureScope.refreshFor(context),
       start: start,
       skip: skip,
     );
   }
 
-  /// [startAfterPermission] without a [BuildContext].
+  /// [startAfterPermission] without a [BuildContext]. [refresh] reads the state
+  /// a new action needs right before the mint (O2-065); its false ends the tap
+  /// without a start, null means there is nothing to wait for.
   @visibleForTesting
   static Future<void> run({
     required bool Function() mounted,
     required PracticeAudioCaptureAction? Function() mint,
     required Future<void> Function(PracticeAudioCaptureAction? action) start,
+    Future<bool>? Function()? refresh,
     bool skip = false,
   }) async {
     if (_pending) return;
     if (knownGranted || skip) {
+      final read = skip ? null : refresh?.call();
+      if (read != null) {
+        _pending = true;
+        try {
+          if (!await read) return;
+        } finally {
+          _pending = false;
+        }
+        if (!mounted()) return;
+      }
       await start(mint());
       return;
     }
@@ -155,12 +187,19 @@ abstract final class MicPermissionGate {
         await _startWithDenial(PermissionStatus.denied, mint, start);
         return;
       }
-      if (before.isGranted ||
-          before.isPermanentlyDenied ||
-          before.isRestricted) {
+      if (before.isPermanentlyDenied || before.isRestricted) {
+        // iOS after a refusal: no window comes any more. The same way as every
+        // other refusal, so that a native fault cannot hide it (O2-065).
+        await _startWithDenial(before, mint, start);
+        return;
+      }
+      if (before.isGranted) {
         // No prompt is shown on this path, and `start` has always run outside
         // the claim (a tap during a slow `start` is not swallowed): release
         // before it.
+        final read = refresh?.call();
+        if (read != null && !await read) return;
+        if (!mounted()) return;
         _pending = false;
         holding = false;
         await start(mint());
@@ -177,6 +216,9 @@ abstract final class MicPermissionGate {
       }
       knownGranted = true;
       if (!await watch.settled(quiet: quiet, timeout: timeout)) return;
+      if (!mounted()) return;
+      final read = refresh?.call();
+      if (read != null && !await read) return;
       if (!mounted()) return;
       await start(mint());
     } finally {

@@ -72,6 +72,7 @@ void main() {
       'ear/ear-s2-m06-05',
       'ear/ear-s2-m06-07',
       'ear/ear-s2-m08-01',
+      'gtr/gtr-s1-m01-13',
       'gtr/gtr-s3-m14-09',
     ]) {
       final drill = drillOf(path);
@@ -83,6 +84,21 @@ void main() {
           expect(q.options.toSet(), hasLength(q.options.length));
           final p = pitches(q.sound!);
           switch (q.kind) {
+            case DrillPromptKind.openString:
+            case DrillPromptKind.openStringAfter:
+              const open = {
+                '6': 40,
+                '5': 45,
+                '4': 50,
+                '3': 55,
+                '2': 59,
+                '1': 64,
+              };
+              expect(
+                p,
+                hasLength(q.kind == DrillPromptKind.openString ? 1 : 2),
+              );
+              expect(p.last, open[q.expected]);
             case DrillPromptKind.pitchDirection:
               final d = p[1] - p[0];
               expect(

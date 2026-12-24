@@ -380,11 +380,11 @@ void main() {
   });
 
   test(
-    'kalıcı red yolunda start sürerken ikinci dokunuş ELENMEZ (davranış korunur)',
+    'izin verilmişken start sürerken ikinci dokunuş ELENMEZ (davranış korunur)',
     () async {
-      // `_pending`, status()'tan sonra granted/kalıcı/kısıtlı yolunda start'tan
-      // ÖNCE bırakılır: bugün start boyunca kapı kilitli değildir.
-      MicPermissionGate.status = () async => PermissionStatus.permanentlyDenied;
+      // `_pending`, status()'tan sonra granted yolunda start'tan ÖNCE bırakılır:
+      // start boyunca kapı kilitli değildir. (O2-065: ret yolunda kilitlidir.)
+      MicPermissionGate.status = () async => PermissionStatus.granted;
       final releaseA = Completer<void>();
       var starts = 0;
       final a = gateRun(
@@ -405,13 +405,13 @@ void main() {
   test(
     'erken bırakan A, sonradan kapıyı alan B\'nin kilidini silmez (holding)',
     () async {
-      // A: kalıcı red → kapıyı start'tan önce bırakır, start yavaş sürer.
+      // A: izin verilmiş → kapıyı start'tan önce bırakır, start yavaş sürer.
       // B: A'nın start'ı sürerken kapıyı alır (durum artık "denied") ve diyalog
       // isteğinde bekler. A biterken B'nin kilidini silerse C kapıdan geçip
       // ikinci bir istek açardı.
       var statusCalls = 0;
       MicPermissionGate.status = () async => ++statusCalls == 1
-          ? PermissionStatus.permanentlyDenied
+          ? PermissionStatus.granted
           : PermissionStatus.denied;
       final holdB = Completer<PermissionStatus>();
       var requests = 0;
@@ -422,6 +422,7 @@ void main() {
       final releaseA = Completer<void>();
       final a = gateRun(start: () => releaseA.future);
       await pumpEventQueue();
+      MicPermissionGate.knownGranted = false; // B yeniden sorsun
       final b = gateRun(start: () async {});
       await pumpEventQueue();
       expect(requests, 1, reason: 'B kapıyı aldı, diyalog isteğinde bekliyor');

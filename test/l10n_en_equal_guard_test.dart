@@ -21,7 +21,7 @@ import 'package:flutter_test/flutter_test.dart';
 /// translated its row entry goes away and the pinned number is lowered.
 const Map<String, int> pinnedCellCounts = {
   'ad': 151,
-  'ortak': 78,
+  'ortak': 107,
   'vocal': 44,
   'unrun': 0,
 };

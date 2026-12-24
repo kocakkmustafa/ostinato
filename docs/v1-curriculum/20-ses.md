@@ -294,7 +294,7 @@ Ek güvenlik: tüm modül **V2**.
 | voc-s4-m15-09 | Re-measure your comfortable range / Rahat menzilini yeniden ölç | Rahat menzilini S1'le karşılaştırır (yalnız sayı) | voc-s1-m03-02 yöntemi | M | A5 | V2 | — |
 | voc-s4-m15-10 | The nine-note scale / Dokuz notalık gam | 1'den 9'a gam söyler | 1→9→1 · ♩=70 | M | A3+A5 | KL, V2, V4 | — |
 | voc-s4-m15-11 | Soft dynamics at the edges / Kenarlarda hafif dinamik | Menzil kenarlarında yalnız hafif söyler | 3 nota p, perde ≤35 c | M | A3+A5 | V2, V3 | — |
-| voc-s4-m15-12 | Long tones in the middle / Orta bölgede uzun notalar | 4–6 sn kararlı ton tutar | 4 nota, IQR ≤25 c | M | A5 | V2, V4 | — |
+| voc-s4-m15-12 | Long tones inside your range / Menzilinin içinde uzun notalar | 4–6 sn kararlı ton tutar | 4 nota, IQR ≤25 c | M | A5 | V2, V4 | — |
 | voc-s4-m15-13 | Fatigue signs and cool-down / Yorgunluk işaretleri ve soğuma | Soğuma rutinini uygular | Ö kontrol listesi + hafif hum | M+Ö | A5 | V2 | — |
 | voc-s4-m15-14 | Range checkpoint / Menzil geçişi | Rahat menzilde gam ve arpeji bağlar | 1-3-5-8-9-8-5-3-1 · ♩=76 · geçiş | M! | A3+A5 | KL, V2 | — |
 

@@ -41,7 +41,13 @@
       "en": "Read three new four-bar lines, one after another. For each line: take 30 seconds to scan it and clap its rhythm, then play it once with the click at ♩=60. The lines use C position in either hand, with quarter, half and whole notes and rests.",
       "tr": "Üç yeni dört ölçülük diziyi art arda oku. Her dizide: 30 saniye göz at ve ritmini alkışla, sonra ♩=60'ta klikle bir kez çal. Diziler iki elden birinde Do konumunu; dörtlük, ikilik, birlik nota ve susları kullanır."
     },
-    "tempo": { "open": 60, "target": 60 },
+    "tempo": { "open": 50, "target": 60 },
+    "line": {
+      "form": "firstReading",
+      "bars": 4,
+      "lines": 3,
+      "derivedFrom": "Görev metni: satırın elleri, konumu, ölçüsü ve nota süreleri."
+    },
     "pass": { "levelDefault": true }
   },
   "fallback": "selfCheck",

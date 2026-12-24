@@ -49,8 +49,8 @@
       "A5"
     ],
     "task": {
-      "en": "Read Vaccai's lesson on sixths on screen: 17 bars in 6/8 under long slurs. The app counts 6/8 in three beats per bar, one beat for every two eighth notes, at ♩=66. Listen to the sample, then sing it once on 'ah', then once with the words. Start at ♩=45 if you like; the goal is ♩=66. Sing in your own octave.",
-      "tr": "Ekranda Vaccai'nin altılı aralık dersini oku: uzun bağlar altında 6/8'lik 17 ölçü. Uygulama 6/8'i ölçüde üç vuruşla, her iki sekizliğe bir vuruş olarak ♩=66'da sayar. Örneği dinle, sonra onu bir kez 'a' ile, sonra bir kez sözlerle söyle. İstersen ♩=45'te başla; hedef ♩=66. Kendi oktavında söyle."
+      "en": "Read Vaccai's lesson on sixths on screen: 17 bars in 6/8 under long slurs. The app counts 6/8 in three beats per bar, one beat for every two eighth notes, at ♩=66. Listen to the sample, then sing it once on 'ah', then once with the words. Start at ♩=46 if you like; the goal is ♩=66. Sing in your own octave.",
+      "tr": "Ekranda Vaccai'nin altılı aralık dersini oku: uzun bağlar altında 6/8'lik 17 ölçü. Uygulama 6/8'i ölçüde üç vuruşla, her iki sekizliğe bir vuruş olarak ♩=66'da sayar. Örneği dinle, sonra onu bir kez 'a' ile, sonra bir kez sözlerle söyle. İstersen ♩=46'da başla; hedef ♩=66. Kendi oktavında söyle."
     },
     "tempo": {
       "open": 66,
@@ -78,8 +78,8 @@
       "tr": "İşaretlerde ve ihtiyaç duyduğum her yerde nefes aldım."
     },
     {
-      "en": "My line matched the reference at the slow tempo.",
-      "tr": "Dizim yavaş tempoda referansla aynıydı."
+      "en": "My singing matched the reference at the slow tempo.",
+      "tr": "Söyleyişim yavaş tempoda referansla aynıydı."
     },
     {
       "en": "I sang without straining.",
@@ -122,7 +122,7 @@
     "en": "Sing the whole lesson on 'ah' only; add the words on another day.",
     "tr": "Bütün dersi yalnız 'a' ile söyle; sözleri başka bir gün ekle."
   },
-  "repertoire": "Nicola Vaccai (1790–1848), Metodo pratico di canto italiano per camera: Lezione III, Salti di sesta (interval of the sixth; No. 5, Andantino, B-flat major, 6/8), the whole lesson, 17 bars; words by Pietro Metastasio (1698–1782), beginning \"Bella prova\". Source: Boston, G. D. Russell & Co., Russell's New and Improved Edition, revised by Vincenzo Vannini, copyright 1878, p. 14 (https://archive.org/details/imslp-pratico-de-canto-vaccai-nicola, PDF p. 13). Public domain: composer died 1848, poet died 1782; edition published 1878 (before 1931); the edition's English translation and markings are not used. Legal review pending. 6/8 is written as 3/4 with the same beat count (one beat = two eighth notes). Degrees, personal key, accompaniment and tempo by Ostinato.",
+  "repertoire": "Nicola Vaccai (1790–1848), Metodo pratico di canto italiano per camera: Lezione III, Salti di sesta (interval of the sixth; No. 5, Andantino, B-flat major, 6/8), the whole lesson, 17 bars; words by Pietro Metastasio (1698–1782), beginning \"Bella prova\". Source: Boston, G. D. Russell & Co., Russell's New and Improved Edition, revised by Vincenzo Vannini, copyright 1878, p. 14 (https://archive.org/details/imslp-pratico-de-canto-vaccai-nicola, PDF p. 13). Public domain: composer died 1848, poet died 1782; edition published 1878 (before 1931); of the edition's markings only the breath marks and accents are used, its English translation is not. Legal review pending. 6/8 is written as 3/4 with the same beat count (one beat = two eighth notes). Degrees, personal key, accompaniment and tempo by Ostinato.",
   "minutes": 15,
   "expertPending": true
 }

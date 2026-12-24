@@ -31,6 +31,9 @@ import 'package:ostinato/app/screens/lesson_locked_screen.dart';
 import 'package:ostinato/app/screens/library_screen.dart';
 import 'package:ostinato/app/screens/onboarding_screen.dart';
 import 'package:ostinato/app/screens/settings_screen.dart';
+import 'package:ostinato/app/stage/ghost_policy.dart';
+import 'package:ostinato/app/stage/ghost_store.dart';
+import 'package:ostinato/app/stage/next_day_repeat.dart';
 import 'package:ostinato/app/stage/stage_home_screen.dart';
 import 'package:ostinato/app/stage/stage_intro_screen.dart';
 import 'package:ostinato/app/tuner/tuner_screen.dart';
@@ -127,7 +130,9 @@ void main() {
     V1PracticeProgress records, {
     Future<void> Function(BuildContext)? settingsOpener,
     bool openLibraryOnStart = false,
+    GhostStore? ghostStore,
   }) => StageHomeScreen(
+    ghostStore: ghostStore,
     catalog: catalog,
     progressFactory: (_) => records,
     checksFactory: (_) => Checks05f(),
@@ -288,6 +293,40 @@ void main() {
       await dispose05f(t, rig);
     });
   }
+
+  testWidgets('O2-079: a reset in the Settings of the library also takes the '
+      'bar that comes back off the stage', (t) async {
+    view(t);
+    final rig = Rig05f();
+    final ghost = MemoryGhostStore(
+      const GhostState(
+        repeats: RepeatState(
+          item: NextDayRepeat(
+            lessonId: 'gtr-s1-m02-02',
+            bar: 0,
+            bpm: 50,
+            day: '2020-01-01',
+            tries: [],
+          ),
+        ),
+      ),
+    );
+    await t.pumpWidget(app(stage(rig, _Records(), ghostStore: ghost)));
+    await waitForLocalizedFixture(
+      t,
+      languageTag: 'en',
+      anchor: find.byKey(const Key('stage-repeat-due')),
+      reason: 'the bar that comes back',
+    );
+    await tap(t, find.byKey(const Key('stage-handle-other')));
+    await tap(t, find.byKey(const Key('stage-library-entry')));
+    expect(find.byType(LibraryScreen), findsOneWidget);
+    ghost.state = const GhostState(); // what the reset leaves
+    await back(t, 'Back');
+    expect(find.byType(LibraryScreen), findsNothing);
+    expect(find.byKey(const Key('stage-repeat-due')), findsNothing);
+    await dispose05f(t, rig);
+  });
 
   for (final (tag, scale) in const [('en', 1.0), ('en', 3.0), ('ar', 2.0)]) {
     testWidgets('every old guitar lesson is three pages from the stage: the '

@@ -414,7 +414,10 @@ void main() {
           expect(r.runs, 1);
           final kept = name == 'newer'
               ? f
-              : File('${f.path}.corrupt-2026-12-22');
+              : file(
+                  'device_only/damaged/${account ?? 'local'}/'
+                  '$_progressFile.corrupt-2026-12-22',
+                );
           expect(kept.readAsStringSync(), text);
           expect(V1ProgressQuarantineNotice.takePending(), name == 'damaged');
         });
@@ -697,5 +700,29 @@ const _pinnedParts = <String, List<String>>{
     'drill Melody: one three-note dictation',
     'selfCheck? Sight-singing: one four-bar line',
     'drill Sight-singing: which staff matches? (on-screen version)',
+  ],
+  // O2-166: these piano lessons had no parts before, and the piano course has never
+  // been open to a user: no stored pass can name one of these places yet.
+  'pno-s1-test': [
+    'keys Keyboard: 8 named keys',
+    'keys Right hand: a new eight-bar line at ♩=80',
+    'keys Left hand and hands in turn: a new eight-bar line at ♩=76',
+    'clap Rhythm reading: clap a new four-bar line at ♩=70',
+  ],
+  'pno-s2-m09-11': ['keys Read a new eight-bar line at ♩=66'],
+  'pno-s2-test': [
+    'keys Pentascales at ♩=100',
+    'keys Scales at ♩=80',
+    'keys Broken triads at ♩=80',
+    'keys Two hands: a new eight-bar piece at ♩=76',
+    'keys Sight-reading: a new eight-bar line at ♩=66',
+  ],
+  'pno-s3-m13-12': ['keys Play a new sixteen-bar lead sheet at ♩=72'],
+  'pno-s3-test': [
+    'keys Scales over two octaves at ♩=69',
+    'keys Chromatic scale at ♩=60',
+    'keys Accompaniment: a new sixteen-bar left-hand part at ♩=80',
+    'keys Lead sheet: a new sixteen-bar melody with chord roots at ♩=72',
+    'keys Minuet in G, right hand, at ♩=80',
   ],
 };

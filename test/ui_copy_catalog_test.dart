@@ -8,6 +8,7 @@ import 'package:ostinato/app/app_translation_catalog.dart';
 import 'package:ostinato/app/sync/progress_sync_copy.dart';
 import 'package:ostinato/app/course/ear_weak_points_copy.dart';
 import 'package:ostinato/app/crash_report/crash_report_copy.dart';
+import 'package:ostinato/app/piano/piano_copy.dart';
 import 'package:ostinato/app/practice/loop/ear_review_due.dart';
 import 'package:ostinato/app/device_accuracy_copy.dart';
 import 'package:ostinato/app/drill/drill_copy.dart';
@@ -34,6 +35,8 @@ import 'package:ostinato/app/tuner/tuner_copy.dart';
 import 'package:ostinato/app/ui_copy.dart';
 import 'package:ostinato/app/usage_events/usage_event_copy.dart';
 import 'package:ostinato/app/voice/voice_copy.dart';
+import 'package:ostinato/app/voice/voice_drill_copy.dart';
+import 'package:ostinato/app/voice/voice_parts_copy.dart';
 import 'support/l10n_union.dart';
 
 /// New UI copy lives in Dart (`*_copy.dart`) and in a JSON source under
@@ -44,6 +47,8 @@ void main() {
     'content/ui/retention.json': RetentionCopy.all,
     'content/ui/tuner.json': TunerCopy.all,
     'content/ui/voice.json': VoiceCopy.all,
+    'content/ui/voice-drill.json': VoiceDrillCopy.all,
+    'content/ui/voice-parts.json': VoicePartsCopy.all,
     'content/ui/v1-home.json': V1HomeCopy.all,
     'content/ui/own-recording.json': OwnRecordingCopy.all,
     'content/ui/v1-course.json': V1CourseCopy.all,
@@ -51,6 +56,7 @@ void main() {
     'content/ui/practice-display.json': PracticeDisplayCopy.all,
     'content/ui/tempo-ladder.json': TempoLadderCopy.all,
     'content/ui/practice-rhythm.json': RhythmCopy.all,
+    'content/ui/practice-staff.json': PracticeStaffCopy.all,
     'content/ui/membership.json': MembershipCopy.all,
     'content/ui/settings.json': SettingsCopy.all,
     'content/ui/device-accuracy.json': DeviceAccuracyCopy.all,
@@ -70,6 +76,7 @@ void main() {
     'content/ui/progress-sync.json': ProgressSyncCopy.all,
     'content/ui/account-removal.json': AccountRemovalCopy.all,
     'content/ui/midi-keyboard.json': MidiKeyboardCopy.all,
+    'content/ui/piano-task.json': PianoCopy.all,
   };
 
   for (final entry in catalogs.entries) {

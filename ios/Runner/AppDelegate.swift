@@ -22,6 +22,7 @@ import video_player_avfoundation
     _ application: UIApplication,
     didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?
   ) -> Bool {
+    DeviceOnlyFolders.keepOutOfBackup()
     return super.application(application, didFinishLaunchingWithOptions: launchOptions)
   }
 
@@ -107,6 +108,11 @@ import video_player_avfoundation
     // O2-080: a new engine asks again; the old one gets no more calls.
     transparencySetting = TransparencySetting(
       channel: FlutterMethodChannel(name: TransparencySetting.channel, binaryMessenger: messenger))
+    // O2-116: the installed version, for one line in Settings.
+    FlutterMethodChannel(name: AppVersionReport.channel, binaryMessenger: messenger)
+      .setMethodCallHandler { call, result in
+        result(call.method == "read" ? AppVersionReport.read() : FlutterMethodNotImplemented)
+      }
     // O2-161, O2-162: keyboard by cable or Bluetooth. Nothing is opened until Dart listens, and
     // CoreBluetooth is not touched until Dart calls the second channel.
     midiInput?.detach()
@@ -204,6 +210,19 @@ final class TransparencySetting {
   deinit { if let token = token { center.removeObserver(token) } }
 }
 
+/// O2-116: version and build number of the installed app, from its own bundle.
+/// Nil when the bundle names no version; Dart then shows no line.
+enum AppVersionReport {
+  static let channel = "com.yulalab.ostinato/app_version"
+
+  static func read(_ info: [String: Any]? = Bundle.main.infoDictionary) -> [String: String]? {
+    guard let version = info?["CFBundleShortVersionString"] as? String else { return nil }
+    var report = ["version": version]
+    report["build"] = info?["CFBundleVersion"] as? String
+    return report
+  }
+}
+
 /// F4.2: what the setup wizard may warn about. Port names use the capture
 /// route-tag vocabulary of `audio_route_state.dart` (`BuiltInMic`,
 /// `HeadsetMic`, …); anything else is sent raw and maps to unknown in Dart.
@@ -243,6 +262,33 @@ enum AudioEnvironmentReport {
     case .bluetoothLE: return "BluetoothLE"
     case .usbAudio: return "USBAudio"
     default: return port.rawValue
+    }
+  }
+}
+
+/// O2-078: the camera summaries are "saved on this phone", and the setup results
+/// and the copies of damaged files are of no use on another one, so their
+/// folders are left out of the iCloud and computer backup. The mark sits on the
+/// folder and covers what Dart writes into it; it is set again at every start.
+/// The names are `cameraSummaryFolder` and `deviceOnlyFolder` in
+/// lib/app/account_data_directory.dart.
+enum DeviceOnlyFolders {
+  static let names = ["camera_summaries", "device_only"]
+
+  static func keepOutOfBackup(
+    in support: URL? = FileManager.default.urls(for: .applicationSupportDirectory,
+                                                in: .userDomainMask).first
+  ) {
+    for name in names {
+      guard var folder = support?.appendingPathComponent(name, isDirectory: true) else { return }
+      do {
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        var values = URLResourceValues()
+        values.isExcludedFromBackup = true
+        try folder.setResourceValues(values)
+      } catch {
+        NSLog("DeviceOnlyFolders: backup mark not set")
+      }
     }
   }
 }

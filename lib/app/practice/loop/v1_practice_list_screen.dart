@@ -32,6 +32,7 @@ import 'practice_outcome.dart';
 import 'practice_progress_store.dart';
 import 'v1_course_catalog.dart';
 import '../../drill/drill_copy.dart';
+import '../../drill/rust_drills.dart';
 import '../../test_flow/test_flow_copy.dart';
 import '../../test_flow/test_flow_store.dart';
 import 'v1_course_copy.dart';
@@ -61,9 +62,9 @@ class V1PracticeListScreen extends StatefulWidget {
     this.openSetup,
     this.tuner,
     this.startNext = false,
+    this.openLessonId,
     this.paidFeaturesAvailable = ostinatoPaidFeaturesAvailable,
     this.course = 'gtr',
-    this.cameraLessonsOpen = ostinatoCameraLessonsOpen,
     this.listenTryFixRepeat = ostinatoListenTryFixRepeatOpen,
     this.weakPointsStoreFactory,
     this.earReviewScheduler,
@@ -80,9 +81,6 @@ class V1PracticeListScreen extends StatefulWidget {
   /// OST-P0-06: forwarded to every practice screen (release policy flag).
   final bool listenTryFixRepeat;
 
-  /// K8: whether camera lessons run their camera part (release policy).
-  final bool cameraLessonsOpen;
-
   /// The v1 course shown: `gtr` (guitar) or `ear` (ear training).
   final String course;
 
@@ -92,6 +90,10 @@ class V1PracticeListScreen extends StatefulWidget {
   /// Opens the first open lesson not yet done (course order) as soon as the
   /// course loads ("Start next lesson"); the course stays underneath.
   final bool startNext;
+
+  /// Opens this lesson as soon as the course loads (O2-078); the module and
+  /// membership gates still decide. The course stays underneath.
+  final String? openLessonId;
 
   /// F4.2 setup results; defaults to the device store.
   final SetupProfileStore? setupStore;
@@ -321,6 +323,10 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
         _startedNext = true;
         unawaited(_openNext());
       }
+      if (widget.openLessonId case final wanted? when !_startedNext) {
+        _startedNext = true;
+        unawaited(_openLesson(wanted));
+      }
     }
   }
 
@@ -358,6 +364,29 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
     if (next != null) await _open(state.catalog, next);
   }
 
+  Future<void> _openLesson(String wanted) async {
+    final state = await _courseState();
+    if (!mounted || state == null || !state.isOpen(wanted)) return;
+    for (final lesson in state.catalog.lessons) {
+      if (lesson.id == wanted) return _open(state.catalog, lesson);
+    }
+  }
+
+  /// The way from a lesson page to another lesson of this list. Back to the
+  /// list first, so the lesson opens as if it was picked here (membership gate
+  /// included).
+  WayBack? _wayBack(V1CourseState? state) {
+    if (state == null) return null;
+    final list = ModalRoute.of(context);
+    return WayBack(
+      state: state,
+      onOpen: (target) {
+        Navigator.of(context).popUntil((r) => r == list || r.isFirst);
+        unawaited(_open(state.catalog, target));
+      },
+    );
+  }
+
   void _reload() {
     final next = _loadState();
     final weak = _loadWeak();
@@ -392,6 +421,7 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
         lesson.lesson,
         next != null,
         opensModule: state?.passOpensUnit(lesson) ?? false,
+        wayBack: _wayBack(state),
       );
     } else {
       final (_, checks) = await _state!.catchError(
@@ -399,7 +429,7 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
       );
       final courseState = await _courseState();
       if (!mounted) return;
-      final list = ModalRoute.of(context);
+      final wayBack = _wayBack(courseState);
       final exit = await Navigator.of(context).push<V1ReaderExit>(
         MaterialPageRoute(
           builder: (_) => V1LessonReaderScreen(
@@ -408,21 +438,8 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
             existing: checks[lesson.id],
             hasNextLesson: next != null,
             tuner: widget.tuner,
-            cameraLessonsOpen: widget.cameraLessonsOpen,
             courseState: courseState,
-            wayBack: courseState == null
-                ? null
-                : WayBack(
-                    state: courseState,
-                    onOpen: (target) {
-                      // Back to this list first, so the lesson opens as if it
-                      // was picked here (membership gate included).
-                      Navigator.of(
-                        context,
-                      ).popUntil((r) => r == list || r.isFirst);
-                      unawaited(_open(catalog, target));
-                    },
-                  ),
+            wayBack: wayBack,
           ),
         ),
       );
@@ -442,6 +459,7 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
     V1Lesson lesson,
     bool hasNext, {
     required bool opensModule,
+    required WayBack? wayBack,
   }) async {
     // YENİ-20: no wizard in front of the first measured lesson. Setup stays
     // reachable inside the lesson (PracticeLoopScreen's own setup entry) and
@@ -456,11 +474,11 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
               progress: progress,
               hasNextLesson: hasNext,
               opensModule: opensModule,
+              wayBack: wayBack,
               onSessionFinished: widget.onSessionFinished,
               setupStore: _setup,
               listenTryFixRepeat: widget.listenTryFixRepeat,
               suggestionPool: _suggestionPool,
-              cameraLessonsOpen: widget.cameraLessonsOpen,
             ),
       ),
     );
@@ -859,15 +877,17 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
     V1LessonAvailability.tuner => V1CourseCopy.chipTuner,
     V1LessonAvailability.selfCheck => V1CourseCopy.chipSelfCheck,
     V1LessonAvailability.selfCheckLesson => V1CourseCopy.chipSelfCheckLesson,
-    V1LessonAvailability.camera when widget.cameraLessonsOpen =>
+    V1LessonAvailability.camera =>
       switch (v1CameraLessons[lesson.id]?.part) {
         CameraPart.trunkHint => CameraLessonCopy.chipHint,
         CameraPart.mirror => CameraLessonCopy.mirrorChip,
         null => V1CourseCopy.chipCamera,
       },
-    V1LessonAvailability.camera => V1CourseCopy.chipCamera,
     V1LessonAvailability.drillSoon =>
-      lesson.drillReady ? V1CourseCopy.chipDrillReady : V1CourseCopy.chipDrill,
+      lesson.drillReady &&
+              !RustDrills.shared.closes(lesson.lesson.practice.anyDrill)
+          ? V1CourseCopy.chipDrillReady
+          : V1CourseCopy.chipDrill,
     V1LessonAvailability.held =>
       lesson.hasTestFlow
           ? TestFlowCopy.title
@@ -906,8 +926,8 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
               ),
       V1LessonStatus.played => localized(
         context,
-        'PLAYED ×{v0}',
-        'ÇALINDI ×{v0}',
+        'TRIED ×{v0}',
+        'DENENDİ ×{v0}',
         values: {'v0': record?.runs ?? 0},
       ),
       V1LessonStatus.open => localized(context, 'OPEN', 'AÇIK'),

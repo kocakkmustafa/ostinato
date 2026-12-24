@@ -49,8 +49,8 @@
       "A5"
     ],
     "task": {
-      "en": "The app shows the whole melody in degrees: a pickup and 10 bars. Listen to the sample, then sing the melody on 'la' at ♩=66. Start at ♩=45 if you like; the goal is ♩=66. Sing in your own octave.",
-      "tr": "Uygulama ezginin tamamını derecelerle gösterir: bir öncü nota ve 10 ölçü. Örneği dinle, sonra ezgiyi 'la' ile ♩=66'da söyle. İstersen ♩=45'te başla; hedef ♩=66. Kendi oktavında söyle."
+      "en": "The app shows the whole melody in degrees: a pickup and 10 bars. Listen to the sample, then sing the melody on 'la' at ♩=66. Start at ♩=46 if you like; the goal is ♩=66. Sing in your own octave.",
+      "tr": "Uygulama ezginin tamamını derecelerle gösterir: bir öncü nota ve 10 ölçü. Örneği dinle, sonra ezgiyi 'la' ile ♩=66'da söyle. İstersen ♩=46'da başla; hedef ♩=66. Kendi oktavında söyle."
     },
     "tempo": {
       "open": 66,
@@ -79,8 +79,8 @@
       "tr": "Tutulan notalar sonuna kadar kararlı kaldı."
     },
     {
-      "en": "My line matched the reference at the slow tempo.",
-      "tr": "Dizim yavaş tempoda referansla aynıydı."
+      "en": "My singing matched the reference at the slow tempo.",
+      "tr": "Söyleyişim yavaş tempoda referansla aynıydı."
     },
     {
       "en": "I sang without straining.",

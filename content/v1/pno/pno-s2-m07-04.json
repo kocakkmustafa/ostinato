@@ -22,8 +22,8 @@
       "tr": "C Do4 Mi4 Sol4, Am La4 Do5 Mi5, F Fa4 La4 Do5, G Sol4 Si4 Re5'tir. Hep 1-3-5. parmakları kullan."
     },
     {
-      "en": "The broken pass is measured and counts. The blocked pass is experimental and does not lock your progress; with MIDI it is exact.",
-      "tr": "Kırık bölüm ölçülür ve sayılır. Blok bölüm deneyseldir ve ilerlemeni kilitlemez; MIDI'yle kesindir."
+      "en": "The app judges the broken line. It does not judge the blocked pass: listen for all three keys starting together.",
+      "tr": "Uygulama kırık diziyi değerlendirir. Blok bölümü değerlendirmez: üç tuşun da birlikte başlayıp başlamadığını dinle."
     },
     {
       "en": "G leads back to C. Loop the four triads to hear it.",
@@ -48,8 +48,8 @@
       "A6p"
     ],
     "task": {
-      "en": "Right hand, fingers 1-3-5. Part 1, measured: play each triad broken, root-third-fifth, and hold the fifth for two beats: C, Am, F, G. Part 2, experimental: play the same four triads blocked, one per bar, held for four beats. Take your own steady tempo.",
-      "tr": "Sağ el, 1-3-5. parmaklar. 1. bölüm, ölçülür: her üçlüyü kök-üçlü-beşli kırık çal, beşliyi iki vuruş tut: C, Am, F, G. 2. bölüm, deneysel: aynı dört üçlüyü ölçü başına bir tane, dört vuruş tutarak blok çal. Kendi düzenli temponu seç."
+      "en": "Right hand, fingers 1-3-5. Part 1, judged by the app: play each triad broken, root-third-fifth, and hold the fifth for two beats: C, Am, F, G. Part 2, on your own: play the same four triads blocked, one per bar, held for four beats. Take your own steady tempo.",
+      "tr": "Sağ el, 1-3-5. parmaklar. 1. bölüm, uygulama değerlendirir: her üçlüyü kök-üçlü-beşli kırık çal, beşliyi iki vuruş tut: C, Am, F, G. 2. bölüm, kendin için: aynı dört üçlüyü ölçü başına bir tane, dört vuruş tutarak blok çal. Kendi düzenli temponu seç."
     },
     "hands": {
       "right": "4/4: C4 E4 G4:h | A4 C5 E5:h | F4 A4 C5:h | G4 B4 D5:h"

@@ -4,7 +4,7 @@ import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:motion_account/motion_account.dart';
 import 'package:supabase_flutter/supabase_flutter.dart'
-    show AuthChangeEvent, AuthState, Session;
+    show AuthChangeEvent, AuthRetryableFetchException, AuthState, Session;
 
 import 'account_connection.dart';
 import 'account_data_directory.dart';
@@ -286,7 +286,16 @@ final class AccountOwnershipEpoch extends ChangeNotifier
     _runtime.passwordRecovery.addListener(_retireBoundary);
     _authSubscription = (ownerAuthChanges ?? _runtime.account.authChanges).listen(
       _onAuthChanged,
-      onError: (Object _, StackTrace _) => _retireBoundary(),
+      onError: (Object error, StackTrace _) {
+        // No answer is not a refusal: a refused renewal arrives as signedOut.
+        // The runtime listens first, so it has judged this error already; a
+        // person it still holds as verified keeps the running lesson.
+        if (error is AuthRetryableFetchException &&
+            _runtime.isCurrentSessionVerified) {
+          return;
+        }
+        _retireBoundary();
+      },
     );
   }
 

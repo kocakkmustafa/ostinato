@@ -38,8 +38,8 @@
     "measurement": ["M"],
     "engineSteps": ["A3", "A5"],
     "task": {
-      "en": "Read the passage the screen shows. Listen to the sample, then sing it on 'ah', phrase by phrase at ♩=54 first, then the whole passage. Get faster, up to ♩=72, only when that is easy; a slower tempo passes too. Breathe at the marks, and anywhere else you need to. Sing in your own octave.",
-      "tr": "Ekranın gösterdiği bölümü oku. Örneği dinle, sonra onu 'a' ile söyle; önce ♩=54'te cümle cümle, sonra bütün bölümü. Ancak kolaysa ♩=72'ye kadar hızlan; daha yavaş tempo da geçer. İşaretli yerlerde ve ihtiyaç duyduğun her yerde nefes al. Kendi oktavında söyle."
+      "en": "Read the passage the screen shows. Listen to the sample, then sing it on 'ah', phrase by phrase at ♩=55 first, then the whole passage. Get faster, up to ♩=72, only when that is easy; a slower tempo passes too. Breathe at the marks, and anywhere else you need to. Sing in your own octave.",
+      "tr": "Ekranın gösterdiği bölümü oku. Örneği dinle, sonra onu 'a' ile söyle; önce ♩=55'te cümle cümle, sonra bütün bölümü. Ancak kolaysa ♩=72'ye kadar hızlan; daha yavaş tempo da geçer. İşaretli yerlerde ve ihtiyaç duyduğun her yerde nefes al. Kendi oktavında söyle."
     },
     "sequence": "5:h 7:h | 1':h 5:q qr | 2':h 5:h | 3':h 1':q qr | 5:h 7:h | 1':h 5:q qr | 4 5 3 5 | 2:h~q qr | 1:h 2:h | 3:q. 4:e 5:q qr | 6:h 7:h | 1':q. 2':e 3':q qr | 3':h. 2':q | 1':h. 6:q | 5:w | 1:q qr hr",
     "tempo": { "open": 60, "target": 72 },
@@ -58,8 +58,8 @@
       "tr": "Bağlı notalar boşluksuz, birbirine bağlı kaldı."
     },
     {
-      "en": "My line matched the reference at the slow tempo.",
-      "tr": "Dizim yavaş tempoda referansla aynıydı."
+      "en": "My singing matched the reference at the slow tempo.",
+      "tr": "Söyleyişim yavaş tempoda referansla aynıydı."
     },
     { "en": "I sang without straining.", "tr": "Zorlamadan söyledim." }
   ],

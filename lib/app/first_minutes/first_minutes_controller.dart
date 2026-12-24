@@ -188,6 +188,25 @@ final class FirstMinutesController extends ChangeNotifier {
     }
   }
 
+  /// O2-065: back from Settings. The answer is read again after a refusal;
+  /// nothing is asked, and only a grant changes what the screen says.
+  Future<void> rereadVoice() async {
+    bool refused() =>
+        voiceOutcome == VoiceOutcome.denied ||
+        voiceOutcome == VoiceOutcome.permanent;
+    if (voiceBusy || !refused()) return;
+    try {
+      final now = await MicPermissionGate.status().timeout(
+        MicPermissionGate.statusTimeout,
+      );
+      if (!now.isGranted || voiceBusy || !refused()) return;
+    } on Object {
+      return; // unread: the text stays
+    }
+    voiceOutcome = VoiceOutcome.granted;
+    notifyListeners();
+  }
+
   Future<void> startRound(ReferencePlaybackPort? port) async {
     _taps.clear();
     _clipStartUs = null;

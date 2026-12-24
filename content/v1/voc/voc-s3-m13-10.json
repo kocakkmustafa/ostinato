@@ -15,16 +15,16 @@
       "tr": "30 saniye göz gezdir: donanım ve do, ölçü işareti, en yüksek ve en alçak nota, en zor ölçü."
     },
     {
-      "en": "The lines use steps, thirds, fourths and fifths, with quarters, eighths, half notes and rests. They stay between ti below do and la above.",
-      "tr": "Satırlarda basamaklar, üçlüler, dörtlüler ve beşliler; dörtlükler, sekizlikler, ikilikler ve suslar vardır. Satırlar do'nun altındaki si ile üstteki la arasında kalır."
+      "en": "The lines use steps, thirds, fourths and fifths, with quarters, eighths and half notes. They stay between do and sol.",
+      "tr": "Satırlarda basamaklar, üçlüler, dörtlüler ve beşliler; dörtlükler, sekizlikler ve ikilikler vardır. Satırlar do ile sol arasında kalır."
     },
     {
       "en": "Count one bar in and keep going. If a note slips, come in on the next beat with the next note.",
       "tr": "Bir ölçü say ve devam et. Bir nota kayarsa sonraki vuruşta sonraki notayla gir."
     },
     {
-      "en": "After each try the line plays, so you can compare. Then move on to the next new line.",
-      "tr": "Her denemeden sonra satır çalar; böylece karşılaştırabilirsin. Sonra sıradaki yeni satıra geç."
+      "en": "After each try you can play the line and compare. Then move on to the next new line.",
+      "tr": "Her denemeden sonra satırı çalıp karşılaştırabilirsin. Sonra sıradaki yeni satıra geç."
     }
   ],
   "referenceAudio": {

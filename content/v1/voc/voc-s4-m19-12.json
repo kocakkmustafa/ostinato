@@ -49,8 +49,8 @@
       "A5"
     ],
     "task": {
-      "en": "Read Vaccai's lesson on fourths on screen: 15 bars in 2/4, eighth notes with a few sixteenths. Listen to the sample, then sing it once on 'ah', then once with the words, at ♩=72. Start at ♩=50 if you like; the goal is ♩=72. Sing in your own octave.",
-      "tr": "Ekranda Vaccai'nin dörtlü aralık dersini oku: 2/4'lük 15 ölçü, sekizlikler ve birkaç onaltılık. Örneği dinle, sonra onu bir kez 'a' ile, sonra bir kez sözlerle ♩=72'de söyle. İstersen ♩=50'de başla; hedef ♩=72. Kendi oktavında söyle."
+      "en": "Read Vaccai's lesson on fourths on screen: 15 bars in 2/4, eighth notes with a few sixteenths. Listen to the sample, then sing it once on 'ah', then once with the words, at ♩=72. Start at ♩=52 if you like; the goal is ♩=72. Sing in your own octave.",
+      "tr": "Ekranda Vaccai'nin dörtlü aralık dersini oku: 2/4'lük 15 ölçü, sekizlikler ve birkaç onaltılık. Örneği dinle, sonra onu bir kez 'a' ile, sonra bir kez sözlerle ♩=72'de söyle. İstersen ♩=52'de başla; hedef ♩=72. Kendi oktavında söyle."
     },
     "tempo": {
       "open": 72,
@@ -78,8 +78,8 @@
       "tr": "Sözleri eklediğimde ünlüler saf kaldı."
     },
     {
-      "en": "My line matched the reference at the slow tempo.",
-      "tr": "Dizim yavaş tempoda referansla aynıydı."
+      "en": "My singing matched the reference at the slow tempo.",
+      "tr": "Söyleyişim yavaş tempoda referansla aynıydı."
     },
     {
       "en": "I sang without straining.",
@@ -122,7 +122,7 @@
     "en": "Sing the whole lesson on 'ah' only; add the words on another day.",
     "tr": "Bütün dersi yalnız 'a' ile söyle; sözleri başka bir gün ekle."
   },
-  "repertoire": "Nicola Vaccai (1790–1848), Metodo pratico di canto italiano per camera: Lezione II, Salti di quarta (interval of the fourth; No. 3, Adagio, G major, 2/4), the whole lesson, 15 bars; words by Pietro Metastasio (1698–1782), beginning \"Lascia il lido\". Source: Boston, G. D. Russell & Co., Russell's New and Improved Edition, revised by Vincenzo Vannini, copyright 1878, p. 12 (https://archive.org/details/imslp-pratico-de-canto-vaccai-nicola, PDF p. 11). Public domain: composer died 1848, poet died 1782; edition published 1878 (before 1931); the edition's English translation and markings are not used. Legal review pending. Degrees, personal key, accompaniment and tempo by Ostinato.",
+  "repertoire": "Nicola Vaccai (1790–1848), Metodo pratico di canto italiano per camera: Lezione II, Salti di quarta (interval of the fourth; No. 3, Adagio, G major, 2/4), the whole lesson, 15 bars; words by Pietro Metastasio (1698–1782), beginning \"Lascia il lido\". Source: Boston, G. D. Russell & Co., Russell's New and Improved Edition, revised by Vincenzo Vannini, copyright 1878, p. 12 (https://archive.org/details/imslp-pratico-de-canto-vaccai-nicola, PDF p. 11). Public domain: composer died 1848, poet died 1782; edition published 1878 (before 1931); of the edition's markings only the breath marks are used, its English translation is not. Legal review pending. Degrees, personal key, accompaniment and tempo by Ostinato.",
   "minutes": 15,
   "expertPending": true
 }

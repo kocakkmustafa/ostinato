@@ -18,31 +18,22 @@ abstract final class V1HomeCopy {
   );
   static const UiCopy micTitle = ('Microphone', 'Mikrofon');
   static const UiCopy micBody = (
-    'In measured practice the microphone listens to the notes you play and the rhythms you clap. Audio is processed on this device and is not sent. What you play is not recorded unless you turn on listening back to your own recording; then it is kept only in this device\'s temporary storage and deleted when you leave the lesson or the app, or the next time the app opens after an unexpected close. We ask for permission at your first measured lesson. Without it you can still read the lessons and use the self-checks.',
-    'Ölçülü pratikte mikrofon çaldığın notaları ve alkışladığın ritimleri dinler. Ses bu cihazda işlenir; gönderilmez. Kendi kaydını dinleme seçeneğini açmadıkça çaldığın kaydedilmez; açarsan kayıt yalnız bu cihazın geçici alanında tutulur, dersten ya da uygulamadan çıkınca silinir, uygulama beklenmedik biçimde kapanırsa bir sonraki açılışta silinir. İzni ilk ölçülü derste isteriz. Vermezsen dersleri okuyup öz-kontrolle çalışabilirsin.',
+    'In measured practice the microphone listens to the notes you play and the rhythms you clap. Audio is processed on this device and is not sent. What you play is not recorded unless you turn on listening back to your own recording; then it is kept only in this device\'s temporary storage and deleted when you leave the lesson or the app, or the next time the app opens after an unexpected close. We ask for permission the first time something in the app needs the microphone, for example the tuner or a measured lesson. Without it you can still read the lessons and use the self-checks.',
+    'Ölçülü pratikte mikrofon çaldığın notaları ve alkışladığın ritimleri dinler. Ses bu cihazda işlenir; gönderilmez. Kendi kaydını dinleme seçeneğini açmadıkça çaldığın kaydedilmez; açarsan kayıt yalnız bu cihazın geçici alanında tutulur, dersten ya da uygulamadan çıkınca silinir, uygulama beklenmedik biçimde kapanırsa bir sonraki açılışta silinir. İzni, uygulamada bir şey mikrofona ilk kez ihtiyaç duyduğunda isteriz; örneğin akort aletinde ya da ölçülü bir derste. Vermezsen dersleri okuyup öz-kontrolle çalışabilirsin.',
   );
   static const UiCopy cameraTitle = ('Camera', 'Kamera');
   static const UiCopy cameraBody = (
-    'The camera is used only in a few setup lessons: as a mirror for your hands and, in the sitting lesson, for a hint about how far you lean. We ask for permission in that lesson. Video is processed on this device. All other lessons work without the camera.',
-    'Kamera yalnız birkaç kurulum dersinde kullanılır: ellerin için ayna olarak, oturuş dersinde de ne kadar eğildiğine dair ipucu için. İzni o derste isteriz. Görüntü cihazda işlenir. Diğer dersler kamerasız çalışır.',
-  );
-
-  /// [cameraBody] while every camera switch of this build is off.
-  static const UiCopy cameraBodyOff = (
-    'This version does not use the camera.',
-    'Bu sürüm kamerayı kullanmaz.',
+    'The camera is optional. In a few guitar lessons it works as a mirror for your hands; in the sitting lesson it can give a hint when you lean away from how you first sat. We ask for permission when you start it there. The image is processed on this device. Every lesson can also be done without the camera.',
+    'Kamera isteğe bağlıdır. Birkaç gitar dersinde ellerin için ayna olur; oturuş dersinde, ilk oturuşuna göre eğildiğinde ipucu verebilir. İzni, kamerayı orada başlattığında isteriz. Görüntü bu cihazda işlenir. Her ders kamerasız da yapılabilir.',
   );
   static const UiCopy progressTitle = ('Your progress', 'İlerlemen');
-  static const UiCopy progressBody = (
-    'Your lesson results, streak and weekly goal are kept on this device. If you sign in to a Yula Lab account and agree, they sync to your account so you can continue on another device. LifeOS and Braavolabs accounts are separate.',
-    'Ders sonuçların, serin ve haftalık hedefin bu cihazda tutulur. Yula Lab hesabına giriş yapıp onay verirsen hesabına eşitlenir ve başka cihazda devam edebilirsin. LifeOS ve Braavolabs hesapları ayrıdır.',
-  );
 
-  /// [progressBody] while `ostinatoProgressSyncAvailable` is false: this
-  /// release keeps progress on the device (store review 2026-11-02).
-  static const UiCopy progressBodyLocal = (
-    'Your lesson results, streak and weekly goal stay on this device; this release does not sync them to an account. Your Yula Lab account is used for your membership. LifeOS and Braavolabs accounts are separate.',
-    'Ders sonuçların, serin ve haftalık hedefin bu cihazda kalır; bu sürüm bunları hesaba eşitlemez. Yula Lab hesabın üyeliğin için kullanılır. LifeOS ve Braavolabs hesapları ayrıdır.',
+  /// True with lesson sync off and on: also when it is on, each person turns it
+  /// on for each account on each phone, and the streak and the weekly goal are
+  /// not part of it (O2-091).
+  static const UiCopy progressBody = (
+    'Your lesson results, streak and weekly goal are saved on this device and can be in its own backup. Signing in to a Yula Lab account does not copy them to the account or to another device. LifeOS and Braavolabs accounts are separate.',
+    'Ders sonuçların, serin ve haftalık hedefin bu cihazda saklanır ve cihazın kendi yedeğinde bulunabilir. Yula Lab hesabına giriş yapmak onları hesaba ya da başka bir cihaza kopyalamaz. LifeOS ve Braavolabs hesapları ayrıdır.',
   );
   static const UiCopy homeSubtitle = (
     'Guitar practice. Tuner. Weekly goal.',
@@ -92,10 +83,8 @@ abstract final class V1HomeCopy {
     micBody,
     cameraTitle,
     cameraBody,
-    cameraBodyOff,
     progressTitle,
     progressBody,
-    progressBodyLocal,
     homeSubtitle,
     homeIntro,
     guitarCardOpen,

@@ -15,20 +15,20 @@
       "tr": "1. bölüm, pentaskallar: dört majör ve iki minör, eller ayrı, ♩=100. 2. bölüm, gamlar: Do, Sol ve Fa majör ile La minör, bir oktav, eller ayrı, ♩=80."
     },
     {
-      "en": "Part 3, triads: broken triads and the inversion chain at ♩=80. A blocked version is optional and experimental; it never decides the result.",
-      "tr": "3. bölüm, üçlüler: kırık üçlüler ve çevrim zinciri, ♩=80. Blok sürümü isteğe bağlı ve deneyseldir; sonucu hiçbir zaman belirlemez."
+      "en": "Part 3, triads: broken triads and the inversion chain, right hand, at ♩=80.",
+      "tr": "3. bölüm, üçlüler: kırık üçlüler ve çevrim zinciri, sağ el, ♩=80."
     },
     {
       "en": "Part 4, two hands: a new eight-bar piece at ♩=76. Part 5, sight-reading: a new eight-bar line at ♩=66, not played before your try.",
       "tr": "4. bölüm, iki el: yeni bir sekiz ölçülük parça, ♩=76. 5. bölüm, deşifre: denemenden önce çalınmayan yeni bir sekiz ölçülük dizi, ♩=66."
     },
     {
-      "en": "In every part only one new note starts at a time. With a MIDI keyboard connected, MIDI gives the result.",
-      "tr": "Her bölümde aynı anda yalnız bir yeni nota başlar. MIDI klavye bağlıysa sonucu MIDI verir."
+      "en": "In every part only one new note starts at a time. A connected keyboard or the microphone gives the result; you choose on the page.",
+      "tr": "Her bölümde aynı anda yalnız bir yeni nota başlar. Sonucu bağlı klavye ya da mikrofon verir; sayfada sen seçersin."
     },
     {
-      "en": "Every attempt uses new material, and you can take the parts in separate sessions.",
-      "tr": "Her denemede malzeme yenidir; bölümleri ayrı oturumlarda yapabilirsin."
+      "en": "The lines of parts 4 and 5 are new at every attempt, and you can take the parts in separate sessions.",
+      "tr": "4. ve 5. bölümün dizileri her denemede yenidir; bölümleri ayrı oturumlarda yapabilirsin."
     }
   ],
   "referenceAudio": {
@@ -45,11 +45,97 @@
       "en": "Complete five parts. 1 Pentascales: four major and two minor, hands separate, at ♩=100. 2 Scales: C, G, F major and A minor, one octave, hands separate, at ♩=80. 3 Triads: broken triads and the inversion chain at ♩=80. 4 Two hands: a new eight-bar piece at ♩=76. 5 Sight-reading: a new eight-bar line at ♩=66.",
       "tr": "Beş bölümü tamamla. 1 Pentaskallar: dört majör ve iki minör, eller ayrı, ♩=100. 2 Gamlar: Do, Sol, Fa majör ve La minör, bir oktav, eller ayrı, ♩=80. 3 Üçlüler: ♩=80'de kırık üçlüler ve çevrim zinciri. 4 İki el: ♩=76'da yeni bir sekiz ölçülük parça. 5 Deşifre: ♩=66'da yeni bir sekiz ölçülük dizi."
     },
+    "sections": [
+      {
+        "title": {
+          "en": "Pentascales at ♩=100",
+          "tr": "Pentaskallar, ♩=100"
+        },
+        "kind": "keys",
+        "hands": {
+          "right": "4/4: F4 G4 A4 B♭4 | C5 B♭4 A4 G4 | F4:h hr | wr | wr | wr | D4 E4 F♯4 G4 | A4 G4 F♯4 E4 | D4:h hr | wr | wr | wr | A4 B4 C♯5 D5 | E5 D5 C♯5 B4 | A4:h hr | wr | wr | wr | E4 F♯4 G♯4 A4 | B4 A4 G♯4 F♯4 | E4:h hr | wr | wr | wr | C4 D4 E♭4 F4 | G4 F4 E♭4 D4 | C4:h hr | wr | wr | wr | E4 F♯4 G4 A4 | B4 A4 G4 F♯4 | E4:h hr | wr | wr | wr",
+          "left": "4/4: wr | wr | wr | F3 G3 A3 B♭3 | C4 B♭3 A3 G3 | F3:h hr | wr | wr | wr | D3 E3 F♯3 G3 | A3 G3 F♯3 E3 | D3:h hr | wr | wr | wr | A2 B2 C♯3 D3 | E3 D3 C♯3 B2 | A2:h hr | wr | wr | wr | E3 F♯3 G♯3 A3 | B3 A3 G♯3 F♯3 | E3:h hr | wr | wr | wr | C3 D3 E♭3 F3 | G3 F3 E♭3 D3 | C3:h hr | wr | wr | wr | E3 F♯3 G3 A3 | B3 A3 G3 F♯3 | E3:w"
+        },
+        "sequence": "4/4: F4 G4 A4 B♭4 | C5 B♭4 A4 G4 | F4:h hr | F3 G3 A3 B♭3 | C4 B♭3 A3 G3 | F3:h hr | D4 E4 F♯4 G4 | A4 G4 F♯4 E4 | D4:h hr | D3 E3 F♯3 G3 | A3 G3 F♯3 E3 | D3:h hr | A4 B4 C♯5 D5 | E5 D5 C♯5 B4 | A4:h hr | A2 B2 C♯3 D3 | E3 D3 C♯3 B2 | A2:h hr | E4 F♯4 G♯4 A4 | B4 A4 G♯4 F♯4 | E4:h hr | E3 F♯3 G♯3 A3 | B3 A3 G♯3 F♯3 | E3:h hr | C4 D4 E♭4 F4 | G4 F4 E♭4 D4 | C4:h hr | C3 D3 E♭3 F3 | G3 F3 E♭3 D3 | C3:h hr | E4 F♯4 G4 A4 | B4 A4 G4 F♯4 | E4:h hr | E3 F♯3 G3 A3 | B3 A3 G3 F♯3 | E3:w",
+        "tempo": {
+          "open": 100,
+          "target": 100
+        },
+        "source": "Görev metni, bölüm 1; satır pno-s2-m05-12 ile aynı."
+      },
+      {
+        "title": {
+          "en": "Scales at ♩=80",
+          "tr": "Gamlar, ♩=80"
+        },
+        "kind": "keys",
+        "hands": {
+          "right": "C4 D4 E4 F4 | G4 A4 B4 C5 | B4 A4 G4 F4 | E4 D4 C4:h | wr | wr | wr | wr | wr | wr | G4 A4 B4 C5 | D5 E5 F♯5 G5 | F♯5 E5 D5 C5 | B4 A4 G4:h | wr | wr | wr | wr | wr | wr | F4 G4 A4 B♭4 | C5 D5 E5 F5 | E5 D5 C5 B♭4 | A4 G4 F4:h | wr | wr | wr | wr | wr | wr | A4 B4 C5 D5 | E5 F5 G♯5 A5 | G♯5 F5 E5 D5 | C5 B4 A4:h | wr | wr | wr | wr | wr",
+          "left": "wr | wr | wr | wr | wr | C3 D3 E3 F3 | G3 A3 B3 C4 | B3 A3 G3 F3 | E3 D3 C3:h | wr | wr | wr | wr | wr | wr | G3 A3 B3 C4 | D4 E4 F♯4 G4 | F♯4 E4 D4 C4 | B3 A3 G3:h | wr | wr | wr | wr | wr | wr | F3 G3 A3 B♭3 | C4 D4 E4 F4 | E4 D4 C4 B♭3 | A3 G3 F3:h | wr | wr | wr | wr | wr | wr | A3 B3 C4 D4 | E4 F4 G♯4 A4 | G♯4 F4 E4 D4 | C4 B3 A3:h"
+        },
+        "sequence": "C4 D4 E4 F4 | G4 A4 B4 C5 | B4 A4 G4 F4 | E4 D4 C4:h | wr | C3 D3 E3 F3 | G3 A3 B3 C4 | B3 A3 G3 F3 | E3 D3 C3:h | wr | G4 A4 B4 C5 | D5 E5 F♯5 G5 | F♯5 E5 D5 C5 | B4 A4 G4:h | wr | G3 A3 B3 C4 | D4 E4 F♯4 G4 | F♯4 E4 D4 C4 | B3 A3 G3:h | wr | F4 G4 A4 B♭4 | C5 D5 E5 F5 | E5 D5 C5 B♭4 | A4 G4 F4:h | wr | F3 G3 A3 B♭3 | C4 D4 E4 F4 | E4 D4 C4 B♭3 | A3 G3 F3:h | wr | A4 B4 C5 D5 | E5 F5 G♯5 A5 | G♯5 F5 E5 D5 | C5 B4 A4:h | wr | A3 B3 C4 D4 | E4 F4 G♯4 A4 | G♯4 F4 E4 D4 | C4 B3 A3:h",
+        "tempo": {
+          "open": 80,
+          "target": 80
+        },
+        "source": "Görev metni, bölüm 2; satır pno-s2-m06-12 ile aynı."
+      },
+      {
+        "title": {
+          "en": "Broken triads at ♩=80",
+          "tr": "Kırık üçlüler, ♩=80"
+        },
+        "kind": "keys",
+        "hands": {
+          "right": "4/4: C4 E4 G4 qr | D4 F4 A4 qr | E4 G4 B4 qr | F4 A4 C5 qr | G4 B4 D5 qr | A4 C5 E5 qr | C4 E4 G4 qr | E4 G4 C5 qr | G4 C5 E5 qr | C5 E5 G5:h"
+        },
+        "sequence": "4/4: C4 E4 G4 qr | D4 F4 A4 qr | E4 G4 B4 qr | F4 A4 C5 qr | G4 B4 D5 qr | A4 C5 E5 qr | C4 E4 G4 qr | E4 G4 C5 qr | G4 C5 E5 qr | C5 E5 G5:h",
+        "tempo": {
+          "open": 80,
+          "target": 80
+        },
+        "source": "Görev metni, bölüm 3; satır pno-s2-m07-11 ile aynı."
+      },
+      {
+        "title": {
+          "en": "Two hands: a new eight-bar piece at ♩=76",
+          "tr": "İki el: ♩=76'da yeni bir sekiz ölçülük parça"
+        },
+        "kind": "keys",
+        "line": {
+          "form": "bassAndMelody",
+          "bars": 8,
+          "derivedFrom": "Sol elde 1. vuruşta kök, sonra sağ elde ezgi; Do majörde I, IV, V; Seviye 2 iki el modülü (pno-s2-m08)."
+        },
+        "tempo": {
+          "open": 76,
+          "target": 76
+        },
+        "source": "Görev metni, bölüm 4: \"a new eight-bar piece at ♩=76\"."
+      },
+      {
+        "title": {
+          "en": "Sight-reading: a new eight-bar line at ♩=66",
+          "tr": "Deşifre: ♩=66'da yeni bir sekiz ölçülük dizi"
+        },
+        "kind": "keys",
+        "line": {
+          "form": "reading",
+          "bars": 8,
+          "derivedFrom": "Sol ya da Fa konumu, el iki ölçüde bir değişir; Seviye 2 deşifre modülü (pno-s2-m09)."
+        },
+        "tempo": {
+          "open": 66,
+          "target": 66
+        },
+        "source": "Görev metni, bölüm 5: \"a new eight-bar line at ♩=66\"."
+      }
+    ],
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "Each part passes on its own: Level 2 note and timing accuracy at that part's target tempo. The optional blocked triads in part 3 do not count.",
-        "tr": "Her bölüm kendi başına geçer: o bölümün hedef temposunda Seviye 2 nota ve zamanlama ölçütü. 3. bölümdeki isteğe bağlı blok üçlüler sayılmaz."
+        "en": "Each part passes on its own at its target tempo: at least 85% of the notes right. With a connected keyboard whose delay was measured, at least 80% of the notes must also be in time. Notes that are not heard clearly count as missed, and extra keys count as mistakes.",
+        "tr": "Her bölüm kendi hedef temposunda, kendi başına geçer: notaların en az %85'i doğru. Gecikmesi ölçülmüş bağlı bir klavyeyle çalarsan notaların en az %80'i zamanında da olmalı. Net duyulmayan notalar çalınmamış, fazladan basılan tuşlar hata sayılır."
       }
     }
   },

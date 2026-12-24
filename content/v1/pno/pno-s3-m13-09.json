@@ -48,8 +48,8 @@
       "A3"
     ],
     "task": {
-      "en": "Count \"one, two\" and play the pickup D4 on beat 3. Then play the 14 bars with the click, ♩=70 first, then ♩=80. Hold each long melody note while the left hand plays the root under it on beat 2. The microphone measures the melody and the roots. Optional second pass: play the full chord as a left-hand block instead of the root; that result is experimental and does not count.",
-      "tr": "\"Bir, iki\" diye say ve ön çekim Re4'ü 3. vuruşta çal. Sonra 14 ölçüyü klikle, önce ♩=70'te, sonra ♩=80'de çal. Her uzun melodi notasını, sol el altında 2. vuruşta kökü çalarken tut. Mikrofon melodiyi ve kökleri ölçer. İsteğe bağlı ikinci tur: kök yerine akorun tamamını sol elde blok çal; bu sonuç deneyseldir ve sayılmaz."
+      "en": "Count \"one, two\" and play the pickup D4 on beat 3. Then play the 14 bars with the click, ♩=70 first, then ♩=80. Hold each long melody note while the left hand plays the root under it on beat 2. Optional second pass: play the full chord as a left-hand block instead of the root.",
+      "tr": "\"Bir, iki\" diye say ve ön çekim Re4'ü 3. vuruşta çal. Sonra 14 ölçüyü klikle, önce ♩=70'te, sonra ♩=80'de çal. Her uzun melodi notasını, sol el altında 2. vuruşta kökü çalarken tut. İsteğe bağlı ikinci tur: kök yerine akorun tamamını sol elde blok çal."
     },
     "hands": {
       "right": "3/4: hr D4:q | G4:h B4:e G4:e | B4:h A4:q | G4:h E4:q | D4:h D4:q | G4:h B4:e G4:e | B4:h A4:e B4:e | D5:h A4:e B4:e | D5:h B4:e A4:e | G4:h E4:e D4:e | G4:h E4:e D4:e | D4:h D4:q | G4:h B4:e G4:e | B4:h A4:q | G4:h.",
@@ -124,7 +124,7 @@
     "en": "Play the melody alone at ♩=60 until it is fluent. Then add the roots in bars 1–7 only, and later in all 14 bars.",
     "tr": "Akıcı olana kadar melodiyi tek başına ♩=60'ta çal. Sonra kökleri yalnız 1–7. ölçülere, daha sonra 14 ölçünün tamamına ekle."
   },
-  "repertoire": "\"Amazing Grace\", hymn tune \"New Britain\": anonymous American tune; words by John Newton (1725–1807), not used. Melody as printed in William Walker, The Southern Harmony, and Musical Companion, new edition (Philadelphia: E. W. Miller, 1847), p. 8, \"New Britain. C. M.\" (tune in the middle part, key C, 3/4); scan: https://archive.org/details/southernharmonym00walk (scan page 46). Reading taken from the voice lesson voc-s4-m16-12, which checked each pitch against its shape-note syllable, and transposed from C to G. Walker repeats the last two lines with first and second endings; this lesson plays them once and takes the second ending, so the tune is a one-beat pickup and 14 bars. Lead sheet, chord symbols, fingering and tempo by Ostinato. Public domain: published before 1931; Walker (1809–1875). Legal review pending.",
+  "repertoire": "\"Amazing Grace\", hymn tune \"New Britain\": anonymous American tune; words by John Newton (1725–1807), not used. Melody as printed in William Walker, The Southern Harmony, and Musical Companion, new edition (Philadelphia: E. W. Miller, 1847), p. 8, \"New Britain. C. M.\" (tune in the middle part, key C, 3/4); scan: https://archive.org/details/southernharmonym00walk (scan page 46). Reading taken from the voice lesson voc-s4-m16-12, which checked each pitch against its shape-note syllable, and transposed from C to G. Walker repeats the last two lines with first and second endings; this lesson plays them once and takes the second ending, so the tune is a one-beat pickup and 14 bars. Lead sheet, chord symbols, fingering and tempo by Ostinato. Public domain: published before 1931; Walker (1809–1875). Source and notes checked by Ostinato, no outside person took part; not legal advice.",
   "minutes": 20,
   "expertPending": true
 }

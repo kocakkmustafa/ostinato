@@ -1,8 +1,8 @@
 {
   "id": "voc-s4-m15-12",
   "title": {
-    "en": "Long tones in the middle",
-    "tr": "Orta bölgede uzun notalar"
+    "en": "Long tones inside your range",
+    "tr": "Menzilinin içinde uzun notalar"
   },
   "goal": {
     "en": "Holds four notes in the comfortable range for 4 to 6 seconds each, with a flat pitch line.",
@@ -10,8 +10,8 @@
   },
   "explanation": [
     {
-      "en": "Range work is balanced by steady work in the middle, where the voice is easiest.",
-      "tr": "Menzil çalışması, sesin en rahat olduğu ortada kararlı çalışmayla dengelenir."
+      "en": "Range work is balanced by steady work on notes that feel easy.",
+      "tr": "Menzil çalışması, rahat gelen notalarda kararlı çalışmayla dengelenir."
     },
     {
       "en": "The app picks four notes in your saved range and keeps away from its edges.",

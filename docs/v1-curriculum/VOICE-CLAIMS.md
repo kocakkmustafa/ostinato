@@ -8,12 +8,7 @@ Written 2026-12-23 by an AI session (Claude, O2-156). No singer, teacher, speech
 
 ## Said in the lessons, not in the app yet
 
-The course is closed until O2-158 builds these or changes the text:
-
-- drones, chords and second voices (kind O1), and the click;
-- the staff in module s3-m13, degree numbers, words and marks for soft and strong on the note line;
-- the parts of the level tests and of `voc-s4-m19-20` and `-21`: today they run as a free task, nothing is judged and no part is "kept";
-- hearing an unseen line after the try (`voc-s3-m13-10`), and its fourths, fifths and eighth notes; the names M2, M3, P4 and P5 in `voc-s2-m06-08`.
+Nothing. O2-158 built the drills, drones, chords, second voices, staff, marks, the parts of the tests and the words under the notes, or changed the text. The words come from the printed editions named in `docs/legal/voice-works.v1.json`, read on 2026-12-23.
 
 ## Kinds
 
@@ -37,7 +32,7 @@ The course is closed until O2-158 builds these or changes the text:
 | M7 | Built-in microphone only, no headphones while measuring | `lib/app/voice/voice_tracker.dart` (route) |
 | M8 | What the app does **not** measure or judge | the same files: there is no code for it |
 | M9 | The camera hint for posture | camera lesson `voc-s1-m01-02` |
-| O1 | A drone, a chord or a second voice sounds | **Open: no code yet, O2-158 builds it.** The course stays closed until then |
+| O1 | A drone, a chord or a second voice sounds | `lib/app/voice/voice_backing.dart`, only with the microphone off; the click: `voice_tracker.dart`, `voice_session.dart`. |
 
 ## What was wrong and is gone
 
@@ -46,12 +41,12 @@ The course is closed until O2-158 builds these or changes the text:
 - **Loudness.** The app does not measure loudness: every "+3 dB", "clearly louder" or "the app hears" for loudness became "judge by ear".
 - **Steadiness.** The app takes the middle value of a note, not its spread. "Within a 25-cent spread" and similar became "with a flat pitch line".
 - **Headphones.** The voice screen follows only the built-in microphone, so "wear headphones so that the app hears you" was wrong.
-- **Accompaniment.** The sample plays the person's own line. "With the accompaniment" is gone except where O1 stands.
+- **Accompaniment.** The sample plays the person's own line. "With the accompaniment" stands only where the app plays one (O1).
 - **Screen.** A timer, a hidden line, printed accidentals, the first measurement next to the new one: none of them exists; the texts say so no more.
 
 ## How near the app can hear
 
-On 727 sung notes of the free vocadito recordings (CC BY 4.0) the middle value of a note was off by about 3 cents for half of the notes, and by 26 to 32 cents for the worst 5 in 100. The limits 50 and 40 cents are wider than that; 35 and 30 are near it, and 25 cents (`voc-s1-m02-11`) is finer. Whether 25 to 35 stay is decided with the pilot (O2-157). No test with people was done.
+On 727 sung notes of the free vocadito recordings (CC BY 4.0) the middle value of a note was off by about 3 cents for half of the notes, and by 26 to 32 cents for the worst 5 in 100. The limits 50 and 40 cents are wider than that; 35 and 30 are near it, and 25 cents (`voc-s1-m02-11`) is finer. Whether 25 to 35 stay is decided with the pilot (O2-157). These figures are from before the reader looked at a half and a third of the period (O2-157). No test with people was done.
 
 ## Forbidden kinds
 
@@ -328,7 +323,7 @@ Not shown to anybody, and so not in the table: `pass.text`, `commonErrors`, `ada
 | O1 | Then listen to one bar of the accompaniment and sing your four bars on 'la' over the melody at ♩=70. | s4-m18-05 |
 | O1 | Then listen to one bar of the accompaniment and sing your four bars on 'la' above the other voice at ♩=70. | s4-m18-08 |
 | O1 | Then listen to one bar of the accompaniment and sing your eight bars on 'la' under the melody at ♩=70. | s4-m18-09 |
-| M2 | Holds the eight long notes of an original backing part on 'oo' under a melody, each with a flat pitch line. | s4-m18-12 |
+| M2 | Holds the eight long notes of an original backing part on 'oo', each with a flat pitch line, then under a melody by ear. | s4-m18-12 |
 | O1 | Listen to one bar of the accompaniment. | s4-m18-12 |
 | O1 | The screen shows both parts. | s4-m18-13 |
 | M5 | Read your part on screen. | s4-m18-13 |
@@ -338,14 +333,14 @@ Not shown to anybody, and so not in the table: `pass.text`, `commonErrors`, `ada
 | M1 | Read your part, then sing the sixteen bars alone on 'la' at ♩=76; the app checks them. | s4-m18-16 |
 | M5 | The app shows the whole melody in degrees: a pickup and 10 bars. | s4-m19-02 |
 | M5 | The app shows the 16-bar melody in degrees. | s4-m19-03 +3 |
-| M1 | Two small grace notes (before the held note on "geweckt" and on "wieder" at the end) are only a light touch; the app counts the main notes. | s4-m19-06 |
+| M1 | The small grace notes (one before the held note on "geweckt", a quick pair on "wieder" at the end) are only a light touch; the app counts the main notes. | s4-m19-06 |
 | M3 | The app moves the song into your personal key; the screen shows the words under the notes. | s4-m19-06 |
 | M5 | The app shows the first verse in degrees: 17 bars in 3/4, counted in quarter notes. | s4-m19-06 |
 | M5 | The screen shows the words under the notes. | s4-m19-07 +1 |
 | M5 | The app shows the first verse in degrees: 14 bars in 2/4, from the voice entry to the end of the verse. | s4-m19-07 |
 | M1 | The tempo counts the big beats, ♩.=56; the app's click counts quarter notes, so the same speed shows as ♩=84. | s4-m19-08 |
 | M5 | The app shows the first verse in degrees. | s4-m19-08 |
-| M1 | In bar 4 a small grace note leans into the low note on "languisce"; touch it lightly, the app counts the main note. | s4-m19-09 |
+| M1 | In bar 4 two small grace notes lead into the low note on "languisce"; touch them lightly, the app counts the main note. | s4-m19-09 |
 | M5 | The screen shows them under the notes with the breath marks. | s4-m19-09 |
 | M5 | The app shows the first section in degrees: 9 bars in 4/4, from the voice entry to the end of the first section. | s4-m19-09 |
 | M5 | 5 on screen: 32 bars in 4/4, mostly half and whole notes. | s4-m19-10 |

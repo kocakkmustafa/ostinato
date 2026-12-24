@@ -2,7 +2,7 @@
 
 Yayıma hazırlanacak TR/EN metinlerin kaynağı [listing.json](listing.json) ve
 [listing.tr-TR.json](listing.tr-TR.json) dosyalarıdır. Güncel dar kurs kapsamı
-**gitar ve kulak eğitimi: 337 ders ve 7 seviye testi** (H-19 tek tanım; sayım
+**gitar ve kulak eğitimi: 338 ders ve 7 seviye testi** (H-19 tek tanım; sayım
 `tool/count_lessons.py`), ayrıca kurs ders sayısına katılmayan 10 duruş dersi.
 Gitar yolculuğu ("Yolum") 10 modül/60 adımdır; adımlar ders sayılmaz. Piyano,
 ses, ukulele ve bas kursları bu sürümde açık değildir. Kurs varlık kimliği ve
@@ -66,7 +66,7 @@ kapıları bu çalışmada açılmadı. Mağaza gönderimi yapılmadı.
 |---|---|
 | İsteğe bağlı cihaz üstü tek gitar nota gözlemi; eski duruş dersleri ses başlatmaz | `guitar_note_observation_screen.dart`, `guitar_note_observation_controller.dart`, native izin/kanal kayıtları; gerçek telefon kabulü açık |
 | Tek ölçüm: gövde eğimi | `settings_screen.dart` "it measures one thing" + `docs/g1/w1-hasat-nihai.md` (trunk_tilt = W1 omurgası) |
-| İskelet canlı çizilir | `grep SkeletonFigurePainter` → `live_screen.dart`/`setup_check_screen.dart`/`lesson_scored_screen.dart` |
+| İskelet canlı çizilir | KALDIRILDI (O2-078): canlı ekran ve kurulum denetimi yok; bu iddia mağaza metninde kullanılmaz |
 | Video hiç saklanmaz, özet saklanır | `PrivacyInfo.xcprivacy` (H-34/D14) + `session_store.dart` (bugün, D14) |
 | Tıbbi değil | CLAUDE.md kuralı + `onboarding_screen.dart` "does not diagnose anything" + medikal-dil taraması sıfır |
 | 3 çalgı canlı, 39 yakında | `settings_screen.dart:_liveSentence()` (library.json'dan türer) + gate çıktısı |

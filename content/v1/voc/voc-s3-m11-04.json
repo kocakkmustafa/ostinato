@@ -5,8 +5,8 @@
     "tr": "Geçiş bölgesinde 5 notalık gam"
   },
   "goal": {
-    "en": "Sings the five-note scale 1-2-3-4-5-4-3-2-1 through the break at ♩=60 with even, connected notes.",
-    "tr": "♩=60'ta 5 notalık 1-2-3-4-5-4-3-2-1 gamını geçiş bölgesinden eşit ve bağlı notalarla söyler."
+    "en": "Sings the five-note scale 1-2-3-4-5-4-3-2-1 at ♩=60 with even, connected notes.",
+    "tr": "♩=60'ta 5 notalık 1-2-3-4-5-4-3-2-1 gamını eşit ve bağlı notalarla söyler."
   },
   "explanation": [
     {
@@ -76,8 +76,8 @@
       "tr": "Rahat menzilde kaldım."
     },
     {
-      "en": "My line matched the reference at the slow tempo.",
-      "tr": "Dizim yavaş tempoda referansla aynıydı."
+      "en": "My singing matched the reference at the slow tempo.",
+      "tr": "Söyleyişim yavaş tempoda referansla aynıydı."
     },
     {
       "en": "I sang without straining.",

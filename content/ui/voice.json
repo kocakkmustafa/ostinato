@@ -142,6 +142,11 @@
       "tr": "Dersi oku ve dinle; yapılmış sayılır. Söylemek için sonra geri dönebilirsin."
     },
     {
+      "id": "withoutNoteQuestions",
+      "en": "Read the lesson and listen, then pass its questions on the lesson page: after that it counts as done. You can come back to sing it later.",
+      "tr": "Dersi oku ve dinle, sonra ders sayfasındaki soruları geç: ondan sonra yapılmış sayılır. Söylemek için sonra geri dönebilirsin."
+    },
+    {
       "id": "askFeeling",
       "en": "How did that feel?",
       "tr": "Nasıl hissettirdi?"
@@ -257,9 +262,64 @@
       "tr": "Sesin burada izlenemiyor: bunun için kulaklıksız, dahili mikrofon gerekir. Yine de örneği dinleyip yumuşakça söyleyebilirsin; hiçbir şey ölçülmez."
     },
     {
+      "id": "micDenied",
+      "en": "Microphone permission is missing. Tap “Start singing” and allow it when the phone asks. Lessons work without it.",
+      "tr": "Mikrofon izni yok. “Söylemeye başla”ya dokun, telefon sorunca izin ver. Dersler mikrofonsuz da çalışır."
+    },
+    {
       "id": "withoutMic",
       "en": "Sing without the microphone",
       "tr": "Mikrofonsuz söyle"
+    },
+    {
+      "id": "click",
+      "en": "Click",
+      "tr": "Klik"
+    },
+    {
+      "id": "hearDrone",
+      "en": "Hear your part with the drone",
+      "tr": "Partini dronla birlikte dinle"
+    },
+    {
+      "id": "hearSecond",
+      "en": "Hear your part with the accompaniment",
+      "tr": "Partini eşlikle birlikte dinle"
+    },
+    {
+      "id": "singDrone",
+      "en": "Start the drone and sing",
+      "tr": "Dronu başlat ve söyle"
+    },
+    {
+      "id": "singSecond",
+      "en": "Start the accompaniment and sing",
+      "tr": "Eşliği başlat ve söyle"
+    },
+    {
+      "id": "secondNote",
+      "en": "The microphone is off then: nothing is measured. Compare by ear.",
+      "tr": "O sırada mikrofon kapalıdır, hiçbir şey ölçülmez. Kulağınla karşılaştır."
+    },
+    {
+      "id": "hearDo",
+      "en": "Hear do",
+      "tr": "Do'yu dinle"
+    },
+    {
+      "id": "hearTried",
+      "en": "Hear the line you just sang",
+      "tr": "Az önce söylediğin satırı dinle"
+    },
+    {
+      "id": "staffLabel",
+      "en": "The line on the staff",
+      "tr": "Porte üzerindeki satır"
+    },
+    {
+      "id": "interval",
+      "en": "Sing the starting note, then {v0} above it.",
+      "tr": "Başlangıç notasını söyle, sonra onun üstünde {v0} söyle."
     },
     {
       "id": "freeTask",
@@ -303,8 +363,8 @@
     },
     {
       "id": "savedHere",
-      "en": "Saved on this device only: {v0}",
-      "tr": "Yalnızca bu cihaza kaydedildi: {v0}"
+      "en": "Saved on this device: {v0}",
+      "tr": "Bu cihaza kaydedildi: {v0}"
     },
     {
       "id": "heardTooFew",

@@ -16,6 +16,7 @@ v1 piyanosu **mikrofonla ölçülebilen seviyelerle** sınırlıdır. Bunu sağl
 - Her piyano dersinde **MIDI** eşdeğer bir yoldur (USB/BLE). Tabloda MIDI yalnız `M~` derslerinde ayrıca yazılır.
 - Akustik piyano akortsuz olabilir: `pno-s1-m01-06` piyanonun genel sapmasını ölçer ve doğrulayıcıya ofset olarak verir. Notalar arası düzensizlik büyükse ölçüm "duyamadım"a kayar, kullanıcıya akort önerilir.
 - Pes notalar: S1–S3 en pes C2'ye (65,4 Hz) iner. Kurucu kararıyla (1 Kas) dersler yerinde kalır. Akort motorunun bas profili 28 Hz'e iniyor (PR #7). A6 piyano doğrulayıcısı da C2'yi kapsamalı; bu bir A6 gereksinimi, ders engeli değil (`70-motor-bagimliligi.md`).
+- **Üretilen satırlar (O2-166).** "Görülmemiş" satır isteyen dokuz dersin satırını uygulama her denemede yeniden yazar (`practice.line`, geçişlerde `sections`): `pno-s1-m04-09`, `pno-s2-m09-03/04/05/08/09`, `pno-s3-m13-11` ile geçişler `pno-s2-m09-11`, `pno-s3-m13-12`. İki tuş hiç aynı anda basılmaz; lead sheet'te bas hep 1. vuruşta gelir, uzayan notanın altına yazılmaz.
 
 **Mevcut:** `R:`/`V:` kimlikleri `piano-NN` (yazılı kurs, 25 ders) ve `piano.foundations.` (`f.`, kamera kursu).
 

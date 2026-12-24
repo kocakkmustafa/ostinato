@@ -1,5 +1,7 @@
 import 'dart:math' as math;
 
+import 'practice_staff.dart';
+
 /// F2.3 — the expected events of one lesson, parsed from `practice.sequence`
 /// (pure Dart). Positions are in quarter-note beats from the lesson start.
 ///
@@ -58,15 +60,54 @@ final class PracticeScore {
     required this.events,
     required this.beatsPerBar,
     required this.totalBeats,
+    required this.meter,
+    this.staff,
   });
 
   final List<PracticeEvent> events;
+
+  /// The written time signature (`3/4` → 3 over 4); 4/4 without a prefix.
+  final ({int top, int bottom}) meter;
+
+  /// Set when the lesson asks the learner to read from a staff (O2-143).
+  final PracticeStaffPlan? staff;
+
+  /// The line on a staff; null for every other lesson.
+  late final List<StaffBar>? staffBars = engraveStaff(this);
 
   /// Quarter-note beats per bar (`3/4` → 3, `6/8` → 3).
   final int beatsPerBar;
   final double totalBeats;
 
   int get barCount => (totalBeats / beatsPerBar).ceil();
+
+  /// O2-079: [bar] alone, as a line of one bar (for its example).
+  PracticeScore onlyBar(int bar) {
+    final from = bar * beatsPerBar.toDouble();
+    return PracticeScore._(
+      events: [
+        for (final (i, e) in events.where((e) => e.bar == bar).indexed)
+          PracticeEvent(
+            index: i,
+            kind: e.kind,
+            startBeat: e.startBeat - from,
+            durationBeats: math.min(
+              e.durationBeats,
+              beatsPerBar - (e.startBeat - from),
+            ),
+            bar: 0,
+            midi: e.midi,
+            pitchName: e.pitchName,
+            degree: e.degree,
+            degreeShift: e.degreeShift,
+            degreeOctave: e.degreeOctave,
+          ),
+      ],
+      beatsPerBar: beatsPerBar,
+      totalBeats: beatsPerBar.toDouble(),
+      meter: meter,
+    );
+  }
 
   bool get hasPitches => events.any((e) => e.kind == PracticeEventKind.pitch);
 
@@ -104,10 +145,15 @@ final class PracticeScore {
   /// [powerChordLabels]: guitar lines write power chords as `E5 ee ee`; a
   /// `X5` token followed by a bare rhythm token is then a label like `Am h`,
   /// not the pitch X5 (a pitch with a duration is written `E5:h`).
-  static PracticeScore parse(String sequence, {bool powerChordLabels = false}) {
+  static PracticeScore parse(
+    String sequence, {
+    bool powerChordLabels = false,
+    PracticeStaffPlan? staff,
+  }) {
     var text = sequence.trim();
     if (text.isEmpty) throw const FormatException('Empty sequence');
     var beatsPerBar = 4;
+    var written = (top: 4, bottom: 4);
     final meter = _meter.firstMatch(text);
     if (meter != null) {
       final top = int.parse(meter.group(1)!);
@@ -120,6 +166,7 @@ final class PracticeScore {
         throw FormatException('Meter must fill whole beats: $sequence');
       }
       beatsPerBar = quarters.round();
+      written = (top: top, bottom: bottom);
       text = text.substring(meter.end);
     }
 
@@ -248,6 +295,8 @@ final class PracticeScore {
       events: List.unmodifiable(events),
       beatsPerBar: beatsPerBar,
       totalBeats: passBeats * repeats,
+      meter: written,
+      staff: staff,
     );
   }
 

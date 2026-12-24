@@ -33,6 +33,7 @@ import 'ostinato_membership_page.dart';
 import 'play_pending_billing.dart';
 import 'ostinato_paid_access.dart';
 import 'ostinato_release_policy.dart';
+import 'practice/setup/setup_profile_store.dart';
 import 'parental_consent/age_rules.dart';
 import 'parental_consent/consent_token_store.dart';
 import 'recommended_update.dart';
@@ -88,6 +89,7 @@ Future<MotionAccountRuntime> startMotionRuntime({
   required Future<Iterable<String>> Function() localAccountIds,
   required MotionMembershipCache membershipCache,
   Iterable<String> leftSessions = const [],
+  void Function(bool dropped)? onLeftSessions,
   @visibleForTesting LocalStorage? storage,
   MotionRuntimeInitializer initialize = MotionAccountRuntime.initialize,
 }) async {
@@ -98,6 +100,10 @@ Future<MotionAccountRuntime> startMotionRuntime({
         marker: SessionInstallMarker(directory: supportRoot),
         onEvent: logSessionStoreEvent,
       );
+  // Until the store has said so.
+  if (leftSessions.isNotEmpty && sessionStorage != null) {
+    onLeftSessions?.call(false);
+  }
   return initialize(
     url: _url,
     publishableKey: _publishableKey,
@@ -109,7 +115,11 @@ Future<MotionAccountRuntime> startMotionRuntime({
     // O2-060: accounts whose sign-out the last run could not finish.
     sessionStorage: sessionStorage == null || leftSessions.isEmpty
         ? sessionStorage
-        : LeftSessionStorage(sessionStorage, leftSessions),
+        : LeftSessionStorage(
+            sessionStorage,
+            leftSessions,
+            onDropped: onLeftSessions,
+          ),
   );
 }
 
@@ -124,6 +134,10 @@ const _progressSyncInBuild = _progressSyncOpen || !kReleaseMode;
 Future<(MotionAccountRuntime, AccountConnection)> initializeMotionAccount({
   @visibleForTesting Directory? supportDirectory,
   @visibleForTesting MotionRuntimeStarter? startRuntime,
+  // Only tests replace the session store and Core's start behind the app's own.
+  @visibleForTesting LocalStorage? sessionStorage,
+  @visibleForTesting
+  MotionRuntimeInitializer initializeRuntime = MotionAccountRuntime.initialize,
   // O2-090: closed by default. Only tests pass another value.
   @visibleForTesting bool progressSyncAvailable = _progressSyncOpen,
 }) async {
@@ -137,6 +151,8 @@ Future<(MotionAccountRuntime, AccountConnection)> initializeMotionAccount({
   // OST-044 (C), H-28: finish a restriction marker that account deletion could
   // not write (fail-closed retry). Never throws, never invents a marker.
   await settleDeviceRestriction(supportRoot);
+  await settleDamagedCopies(supportRoot);
+  await FileSetupProfileStore.settle(supportRoot);
   final ageBlocked = await ageGate.read();
   final underThirteenStore = UnderThirteenStore(directory: supportRoot);
   final underThirteen = await underThirteenStore.readWith(
@@ -158,6 +174,8 @@ Future<(MotionAccountRuntime, AccountConnection)> initializeMotionAccount({
     membershipCache: membershipCache,
   );
   final leftRemovals = await removal.pending();
+  // O2-116: a store that says nothing is Supabase's own; [finish] signs out.
+  var leftSessionsDropped = true;
   Future<void> clearLocalAccountData(String userId) => receipts.forDeletion(
     userId,
     () => forgetMembershipThen(
@@ -183,6 +201,9 @@ Future<(MotionAccountRuntime, AccountConnection)> initializeMotionAccount({
           for (final left in leftRemovals)
             if (left.step == RemovalStep.removing) left.accountUserId,
         ],
+        onLeftSessions: (dropped) => leftSessionsDropped = dropped,
+        storage: sessionStorage,
+        initialize: initializeRuntime,
       );
   final runtime = await start(
     onDeletedAccount: (userId) => receipts.forDeletion(
@@ -200,7 +221,13 @@ Future<(MotionAccountRuntime, AccountConnection)> initializeMotionAccount({
   );
   receipts.signedIn(runtime.account.currentUser?.id);
   // The files are not waited for.
-  unawaited(removal.finish(leftRemovals, runtime.account));
+  unawaited(
+    removal.finish(
+      leftRemovals,
+      runtime.account,
+      sessionsDropped: leftSessionsDropped,
+    ),
+  );
   return (
     runtime,
     bindMotionAccountRuntime(
@@ -593,14 +620,6 @@ AccountConnection bindMotionAccountRuntime(
         runtime.account,
         salesAvailable: ostinatoPaidFeaturesAvailable,
       ),
-    ),
-    requireCameraAccess: (context) => requireMotionCameraAccess(
-      context,
-      account: runtime.account,
-      accountPageBuilder: accountPage,
-      membershipPageBuilder: membershipPage,
-      cameraCoachingAvailable: ostinatoCameraPracticeAvailable,
-      teenPurchasePolicy: ostinatoTeenPurchasePolicy,
     ),
   );
 }

@@ -752,6 +752,105 @@
       "gerekce": "Endonezyacada \"speaker\" yerleşik ödünç sözcük"
     },
     {
+      "anahtar": "550b4b4132fb9265",
+      "sinif": "ortak",
+      "diller": [
+        "es-419",
+        "fr",
+        "id",
+        "it",
+        "pl",
+        "pt-BR"
+      ],
+      "metin": "staccato",
+      "gerekce": "müzik terimi staccato (İtalyanca kökenli), bu dillerde aynı yazılır; piyano derslerinin metinleri de bu sözcüğü kullanır"
+    },
+    {
+      "anahtar": "01ef5c376f7c7c24",
+      "sinif": "ortak",
+      "diller": [
+        "fr"
+      ],
+      "metin": "accent",
+      "gerekce": "Fransızca \"accent\" müzik terimi, İngilizcesiyle aynı yazılır"
+    },
+    {
+      "anahtar": "4177b53abda6cf3c",
+      "sinif": "ortak",
+      "diller": [
+        "de",
+        "es-419",
+        "id",
+        "it",
+        "pt-BR"
+      ],
+      "metin": "Melisma",
+      "gerekce": "müzik terimi Melisma (Yunanca kökenli), bu dillerde aynı yazılır"
+    },
+    {
+      "anahtar": "fabe5ae8a6986788",
+      "sinif": "ortak",
+      "diller": [
+        "de",
+        "id",
+        "it",
+        "pl"
+      ],
+      "metin": "Arpeggio",
+      "gerekce": "müzik terimi Arpeggio (İtalyanca kökenli), bu dillerde aynı yazılır"
+    },
+    {
+      "anahtar": "f5d0513569917ec2",
+      "sinif": "ortak",
+      "diller": [
+        "de",
+        "fr"
+      ],
+      "metin": "Phrase {v0}",
+      "gerekce": "yerleşik sözcük Phrase (müzik cümlesi), bu dillerde aynı yazılır"
+    },
+    {
+      "anahtar": "f66082550400dc25",
+      "sinif": "ortak",
+      "diller": [
+        "de",
+        "fr"
+      ],
+      "metin": "Note {v0}",
+      "gerekce": "yerleşik sözcük Note (nota), bu dillerde aynı yazılır"
+    },
+    {
+      "anahtar": "7298a704e4e0e7cc",
+      "sinif": "ortak",
+      "diller": [
+        "fr"
+      ],
+      "metin": "Articulation",
+      "gerekce": "Fransızca articulation, kendi yazımı aynı"
+    },
+    {
+      "anahtar": "f7fa83c03dd12bef",
+      "sinif": "ortak",
+      "diller": [
+        "es-419",
+        "fr",
+        "id",
+        "pt-BR"
+      ],
+      "metin": "Scoop",
+      "gerekce": "şan terimi scoop; ses dersleri bu dillerde aynı ödünç sözcüğü öğretir (voc-s4-m17-01), düğme dersle aynı kalır"
+    },
+    {
+      "anahtar": "b49b4c755e76b88e",
+      "sinif": "ortak",
+      "diller": [
+        "de",
+        "id"
+      ],
+      "metin": "Fall-off",
+      "gerekce": "şan terimi fall-off; Almanca ve Endonezce ses dersleri aynı ödünç sözcüğü öğretir (voc-s4-m17-01), düğme dersle aynı kalır"
+    },
+    {
       "anahtar": "dfcee4024c2ffeb4",
       "sinif": "ortak",
       "diller": [
@@ -761,6 +860,16 @@
       ],
       "metin": "Slides",
       "gerekce": "gitar tekniği adı Slides, bu üç dilde aynı yazılır; aynı dilin öteki ders metinleri de böyle: 36e2bfa723146fa8 (Slides im Fingerstyle / Slides en fingerstyle / Slides no fingerstyle) ve 7118cb4885f6b2ff"
+    },
+    {
+      "anahtar": "4701bf4b759afed0",
+      "sinif": "ortak",
+      "diller": [
+        "de",
+        "fr"
+      ],
+      "metin": "Version {v0}",
+      "gerekce": "Almanca ve Fransızca sözcük de 'Version' (Ayarlar sonundaki sürüm satırı)"
     }
   ]
 }

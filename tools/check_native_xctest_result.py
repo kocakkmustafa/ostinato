@@ -37,6 +37,7 @@ _TESTS_BY_CLASS = (
         "testEngineReplacementFencesRunningAttemptAndOnlyNewExplicitRetryClearsLatch",
         "testEngineReplacementWhileStartBlockedKeepsLateStartFenced",
         "testExplicitRetryOnClearOnlyAcknowledgesPreviouslyTombstonedId",
+        "testVersionComesFromTheBundle",
     )),
     ("PracticeAudioArbiterTests", (
         "testOutputReservationBlocksLegacyMicrophoneStartAndCanCloseWithoutHardware",
@@ -49,6 +50,12 @@ _TESTS_BY_CLASS = (
         "testCancelledEventSinkRetainsAuthorityForExplicitInputCloseRetry",
         "testNewOutputRouteFencesReservedInputBeforeCaptureStarts",
         "testLegacyMicrophoneRequiresCurrentThreeFieldContextClaim",
+        "testMicrophoneAndReferenceOutputTakeTurnsInOneProcess",
+        "testReservedReferenceOutputRefusesMicrophoneAndKeepsItsLease",
+        "testPlayingAndClosingReferenceOutputRefuseMicrophoneUntilReleased",
+        "testRefusedOldContextLeavesNoReservationBesideReferenceOutput",
+        "testRetryMarkAfterEngineReplacementRefusesMicrophoneUntilRecovered",
+        "testProcessArbiterAdmitsThreeFieldMicrophoneClaim",
         "testVideoReservationIsDisabledByDefaultAndDisposeAcknowledgementExcludesCapture",
         "testHostVideoBridgeRejectsForeignPermitAndReleasesOnlyRetiredExactClaim",
         "testVideoCreationGateRejectsStalePermitAndReentrantFenceKeepsExactClaim",
@@ -81,6 +88,9 @@ _TESTS_BY_CLASS = (
         "testOverlapTrackerCoversScheduledCuesPlusTail",
         "testRecordOnlyStartKeepsLegacyChunkAndRefusesCue",
         "testDuplexStartReportsOverlapAndPlaysValidatedCues",
+        "testShortStallOfTheMainThreadKeepsEveryBuffer",
+        "testWaitingBuffersStayBoundedAndAreFreedOneByOne",
+        "testRemovedDeviceStillEndsADuplexCapture",
         "testDuplexOnRecordOnlyHardwareFailsClosed",
     )),
     ("MidiInputTests", (
@@ -105,6 +115,9 @@ _TESTS_BY_CLASS = (
         "testLostKeyboardsAreAskedForAgainOnlyWhileTheInputWorks",
         "testAKeyboardDisconnectedInTheListIsLeftAlone",
         "testMidiInputReadsBluetoothOnlyWhenDartAsksForIt",
+    )),
+    ("CameraSummaryFolderTests", (
+        "testFolderIsCreatedAndLeftOutOfTheBackup",
     )),
 )
 EXPECTED_TESTS = tuple(f"RunnerTests/{owner}/{test}" for owner, tests in _TESTS_BY_CLASS for test in tests)

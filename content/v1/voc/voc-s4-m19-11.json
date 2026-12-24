@@ -49,8 +49,8 @@
       "A5"
     ],
     "task": {
-      "en": "Read the first 16 bars of Concone's Lesson No. 6 on screen: 3/4, A minor, long held notes. Listen to the sample, then sing them on 'ah', phrase by phrase first, then all 16 bars at ♩=72. Breathe at the marks, and anywhere else you need to. Let a long note go after six seconds at the latest and breathe; it still counts. Start at ♩=50 if you like; the goal is ♩=72. Sing in your own octave.",
-      "tr": "Ekranda Concone'nin 6 numaralı dersinin ilk 16 ölçüsünü oku: 3/4, La minör, uzun tutulan notalar. Örneği dinle, sonra onları 'a' ile, önce cümle cümle, sonra 16 ölçünün tamamını ♩=72'de söyle. İşaretli yerlerde ve ihtiyaç duyduğun her yerde nefes al. Uzun bir notayı en geç altı saniye sonra bırak ve nefes al; yine sayılır. İstersen ♩=50'de başla; hedef ♩=72. Kendi oktavında söyle."
+      "en": "Read the first 16 bars of Concone's Lesson No. 6 on screen: 3/4, A minor, long held notes. Listen to the sample, then sing them on 'ah', phrase by phrase first, then all 16 bars at ♩=72. Breathe at the marks, and anywhere else you need to. Let a long note go after six seconds at the latest and breathe; it still counts. Start at ♩=52 if you like; the goal is ♩=72. Sing in your own octave.",
+      "tr": "Ekranda Concone'nin 6 numaralı dersinin ilk 16 ölçüsünü oku: 3/4, La minör, uzun tutulan notalar. Örneği dinle, sonra onları 'a' ile, önce cümle cümle, sonra 16 ölçünün tamamını ♩=72'de söyle. İşaretli yerlerde ve ihtiyaç duyduğun her yerde nefes al. Uzun bir notayı en geç altı saniye sonra bırak ve nefes al; yine sayılır. İstersen ♩=52'de başla; hedef ♩=72. Kendi oktavında söyle."
     },
     "tempo": {
       "open": 72,
@@ -79,8 +79,8 @@
       "tr": "Gürlük değişirken perde kararlı kaldı."
     },
     {
-      "en": "My line matched the reference at the slow tempo.",
-      "tr": "Dizim yavaş tempoda referansla aynıydı."
+      "en": "My singing matched the reference at the slow tempo.",
+      "tr": "Söyleyişim yavaş tempoda referansla aynıydı."
     },
     {
       "en": "I sang without straining.",

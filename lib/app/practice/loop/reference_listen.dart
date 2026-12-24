@@ -27,6 +27,11 @@ abstract interface class ReferencePlaybackPort {
 /// Sample rate of the synthesized line; the native mixer resamples.
 const int kReferenceSampleRate = 44100;
 
+/// The longest clip the native player takes (`PracticeAudioArbiter`): a voice
+/// line of 16 bars. A passage of the practice loop stays shorter
+/// (`kMaxReferenceSeconds`).
+const int kMaxStagedSeconds = 90;
+
 final class ReferenceListenController extends ChangeNotifier {
   ReferenceListenController({
     Future<ReferencePassage> Function(PracticeScore score, int bpm)? render,
@@ -51,6 +56,17 @@ final class ReferenceListenController extends ChangeNotifier {
   int _epoch = 0;
   bool _disposed = false;
 
+  /// O2-065: a microphone start is under way, the permission included. One
+  /// owner at a time: nothing plays until it is through. Counted per screen,
+  /// because the stage keeps one controller across rebuilt practice screens
+  /// and a late end of the old one must not free the new one.
+  bool get microphoneStarting => _starting.isNotEmpty;
+  final Set<Object> _starting = Set<Object>.identity();
+  void microphoneStart(Object owner, {required bool underWay}) {
+    final changed = underWay ? _starting.add(owner) : _starting.remove(owner);
+    if (changed && !_disposed) notifyListeners();
+  }
+
   bool get busy =>
       state == ReferenceListenState.preparing ||
       state == ReferenceListenState.playing;
@@ -74,6 +90,7 @@ final class ReferenceListenController extends ChangeNotifier {
     int? bpm,
     Object? tag,
   }) async {
+    if (microphoneStarting) return;
     await stop();
     final epoch = ++_epoch;
     this.bpm = bpm;

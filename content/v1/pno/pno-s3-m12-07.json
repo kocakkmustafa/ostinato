@@ -7,8 +7,8 @@
   },
   "explanation": [
     {
-      "en": "The app measures the notes and their timing with the microphone. It does not measure the pedal yet: you check that yourself with the checklist.",
-      "tr": "Uygulama mikrofonla notaları ve zamanlamalarını ölçer. Pedalı henüz ölçmez: onu kontrol listesiyle sen kontrol edersin."
+      "en": "The microphone can't judge this line, because the pedal lets the notes sound into each other. A connected keyboard shows the keys you play. The app doesn't measure the pedal: you check that yourself with the checklist.",
+      "tr": "Mikrofon bu diziyi değerlendiremez, çünkü pedal notaların birbirinin içine tınlamasını sağlar. Bağlı bir klavye çaldığın tuşları gösterir. Uygulama pedalı ölçmez: onu kontrol listesiyle sen kontrol edersin."
     },
     {
       "en": "Each bar: the left hand plays one bass note on beat 1, and the right hand plays the melody on beats 2 and 3. The chords are C, G, Am, F, C, F, G, C.",
@@ -38,8 +38,8 @@
     "measurement": ["M", "Ö"],
     "engineSteps": ["A6", "A3"],
     "task": {
-      "en": "Play the 8-bar piece in 3/4 at ♩=70. Left hand on beat 1: C3, G2, A2, F2, C3, F2, G2, C3. Right hand on beats 2 and 3: E4 G4 | D4 (two beats) | C4 E4 | F4 (two beats) | E4 G4 | A4 F4 | D4 B3 | C4 (two beats). Change the pedal just after each bass note. The microphone checks the notes and their timing. Then tick the pedal checklist.",
-      "tr": "8 ölçülük parçayı 3/4'te ♩=70'te çal. 1. vuruşta sol el: Do3, Sol2, La2, Fa2, Do3, Fa2, Sol2, Do3. 2. ve 3. vuruşlarda sağ el: Mi4 Sol4 | Re4 (iki vuruş) | Do4 Mi4 | Fa4 (iki vuruş) | Mi4 Sol4 | La4 Fa4 | Re4 Si3 | Do4 (iki vuruş). Pedalı her bas notasından hemen sonra değiştir. Mikrofon notaları ve zamanlamalarını kontrol eder. Sonra pedal kontrol listesini işaretle."
+      "en": "Play the 8-bar piece in 3/4 at ♩=70. Left hand on beat 1: C3, G2, A2, F2, C3, F2, G2, C3. Right hand on beats 2 and 3: E4 G4 | D4 (two beats) | C4 E4 | F4 (two beats) | E4 G4 | A4 F4 | D4 B3 | C4 (two beats). Change the pedal just after each bass note. Then tick the pedal checklist.",
+      "tr": "8 ölçülük parçayı 3/4'te ♩=70'te çal. 1. vuruşta sol el: Do3, Sol2, La2, Fa2, Do3, Fa2, Sol2, Do3. 2. ve 3. vuruşlarda sağ el: Mi4 Sol4 | Re4 (iki vuruş) | Do4 Mi4 | Fa4 (iki vuruş) | Mi4 Sol4 | La4 Fa4 | Re4 Si3 | Do4 (iki vuruş). Pedalı her bas notasından hemen sonra değiştir. Sonra pedal kontrol listesini işaretle."
     },
     "hands": {
       "right": "3/4: qr E4_ G4_ | qr D4_:h | qr C4_ E4_ | qr F4_:h | qr E4_ G4_ | qr A4_ F4_ | qr D4_ B3_ | qr C4_:h",

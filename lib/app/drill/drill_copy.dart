@@ -420,6 +420,137 @@ abstract final class DrillCopy {
   );
   static const UiCopy noHalfStep = ('No half step', 'Yarım ses yok');
   static const UiCopy staffLabel = ('Staff {v0}', '{v0} portesi');
+  static const UiCopy openString = (
+    'Listen. Which open string was it?',
+    'Dinle. Hangi açık teldi?',
+  );
+  static const UiCopy openStringAfter = (
+    'String {v0} sounds first. Which open string do you hear after it?',
+    'Önce {v0}. tel çalar. Ondan sonra hangi açık teli duyuyorsun?',
+  );
+  static const UiCopy openStringOption = (
+    'String {v0} · {v1}',
+    '{v0}. tel · {v1}',
+  );
+
+  // O2-143: the six lessons whose questions come from Rust.
+  static const UiCopy chordDiagram = (
+    'Which chord does this diagram show?',
+    'Bu şema hangi akoru gösteriyor?',
+  );
+  static const UiCopy triadRoman = (
+    'In {v0} major, which quality does the triad on {v1} have?',
+    '{v0} majörde {v1} üzerindeki üçlünün rengi hangisi?',
+  );
+  static const UiCopy qualityDiminished = ('diminished', 'eksik');
+  static const UiCopy guitarPart = (
+    'Tap this part on the guitar: {v0}',
+    'Gitarda bu bölüme dokun: {v0}',
+  );
+  static const UiCopy partHeadstock = ('headstock', 'baş');
+  static const UiCopy partTuningPeg = ('tuning peg', 'burgu');
+  static const UiCopy partNut = ('nut', 'üst eşik');
+  static const UiCopy partNeck = ('neck', 'sap');
+  static const UiCopy partFretWire = ('fret wire', 'perde teli');
+  static const UiCopy partBody = ('body', 'gövde');
+  static const UiCopy partBridge = ('bridge', 'köprü');
+  static const UiCopy pointLabel = ('Point {v0}: {v1}', 'Nokta {v0}: {v1}');
+  static const UiCopy pointHeadstock = (
+    'the flat piece at the far end of the guitar',
+    'gitarın uzak ucundaki yassı parça',
+  );
+  static const UiCopy pointTuningPeg = (
+    'a small knob at the side of the flat end piece',
+    'uçtaki yassı parçanın yanında küçük bir düğme',
+  );
+  static const UiCopy pointNut = (
+    'the small bar where the strings leave the flat end piece',
+    'tellerin uçtaki yassı parçadan çıktığı küçük çubuk',
+  );
+  static const UiCopy pointNeck = (
+    'the long, narrow piece under the strings',
+    'tellerin altındaki uzun, dar parça',
+  );
+  static const UiCopy pointFretWire = (
+    'a thin metal line across the long, narrow piece',
+    'uzun, dar parçayı enine kesen ince metal çizgi',
+  );
+  static const UiCopy pointBody = (
+    'the large, wide piece of the guitar',
+    'gitarın büyük, geniş parçası',
+  );
+  static const UiCopy pointBridge = (
+    'the bar that holds the strings on the large piece',
+    'telleri büyük parçada tutan çubuk',
+  );
+  static const UiCopy stringNote = (
+    'What is the open note of string {v0}?',
+    '{v0}. telin açık sesi hangisi?',
+  );
+  static const UiCopy careOrder = (
+    'Put the steps in order. Tap the first step first.',
+    'Adımları sıraya koy. Önce ilk adıma dokun.',
+  );
+  static const UiCopy careWipe = (
+    'Right after you play: wipe the strings and the neck',
+    'Çalar çalmaz: telleri ve sapı sil',
+  );
+  static const UiCopy careLoosen = (
+    'Before a trip or a long break: loosen the strings a little',
+    'Yolculuktan ya da uzun aradan önce: telleri biraz gevşet',
+  );
+  static const UiCopy careCase = (
+    'Then: put the guitar in its case',
+    'Sonra: gitarı kılıfına koy',
+  );
+  static const UiCopy careHumidity = (
+    'While it is stored: keep the case away from heat and damp',
+    'Kılıfında dururken: sıcaktan ve nemden uzak tut',
+  );
+  static const UiCopy careTuning = (
+    'When you take it out again: check the tuning',
+    'Yeniden çıkarınca: akordu kontrol et',
+  );
+  static const UiCopy orderPlaced = (
+    '{v0} of {v1} steps are in their place. The order is:',
+    '{v1} adımdan {v0} tanesi yerinde. Sıra şöyle:',
+  );
+  static const UiCopy orderScore = (
+    '{v0} of {v1} steps were in their place on the first try. Passing needs {v2}.',
+    'İlk denemede {v1} adımdan {v0} tanesi yerindeydi. Geçmek için {v2} gerekir.',
+  );
+  static const UiCopy repeatStart = ('Repeat start', 'Tekrar başı');
+  static const UiCopy repeatEnd = ('Repeat end', 'Tekrar sonu');
+  static const UiCopy firstEnding = ('1st ending', '1. son');
+  static const UiCopy secondEnding = ('2nd ending', '2. son');
+  static const UiCopy chartRepeatStart = (
+    'Chord chart. Highlighted: a thick line, a thin line and two dots before the first bar.',
+    'Akor çizelgesi. Vurgulanan: ilk ölçüden önce bir kalın çizgi, bir ince çizgi ve iki nokta.',
+  );
+  static const UiCopy chartRepeatEnd = (
+    'Chord chart. Highlighted: two dots, a thin line and a thick line after the fourth bar.',
+    'Akor çizelgesi. Vurgulanan: dördüncü ölçüden sonra iki nokta, bir ince çizgi ve bir kalın çizgi.',
+  );
+  static const UiCopy chartEnding = (
+    'Chord chart. Highlighted: a bracket with the number {v0} over one bar.',
+    'Akor çizelgesi. Vurgulanan: bir ölçünün üstünde {v0} sayılı bir köşeli çizgi.',
+  );
+  static const UiCopy chartDoubleBar = (
+    'Chord chart. Highlighted: two thin lines after the last bar.',
+    'Akor çizelgesi. Vurgulanan: son ölçüden sonra iki ince çizgi.',
+  );
+  static const UiCopy shapeOpen = ('String {v0}: open', '{v0}. tel: açık');
+  static const UiCopy shapeMuted = (
+    'String {v0}: not played',
+    '{v0}. tel: çalınmaz',
+  );
+  static const UiCopy shapeFret = (
+    'String {v0}: fret {v1}',
+    '{v0}. tel: {v1}. perde',
+  );
+
+  /// The ordering drill is one task, not a number of questions.
+  static const UiCopy startOne = ('Start the drill', 'Alıştırmayı başlat');
 
   static const List<UiCopy> all = [
     noteAtFret,
@@ -576,5 +707,48 @@ abstract final class DrillCopy {
     check,
     beatsWritten,
     notesWritten,
+    chordDiagram,
+    triadRoman,
+    qualityDiminished,
+    guitarPart,
+    partHeadstock,
+    partTuningPeg,
+    partNut,
+    partNeck,
+    partFretWire,
+    partBody,
+    partBridge,
+    pointLabel,
+    pointHeadstock,
+    pointTuningPeg,
+    pointNut,
+    pointNeck,
+    pointFretWire,
+    pointBody,
+    pointBridge,
+    stringNote,
+    careOrder,
+    careWipe,
+    careLoosen,
+    careCase,
+    careHumidity,
+    careTuning,
+    orderPlaced,
+    orderScore,
+    repeatStart,
+    repeatEnd,
+    firstEnding,
+    secondEnding,
+    chartRepeatStart,
+    chartRepeatEnd,
+    chartEnding,
+    chartDoubleBar,
+    shapeOpen,
+    shapeMuted,
+    shapeFret,
+    startOne,
+    openString,
+    openStringAfter,
+    openStringOption,
   ];
 }

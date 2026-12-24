@@ -23,9 +23,11 @@ import 'voice_copy.dart';
 import 'voice_gate.dart';
 import 'voice_key.dart';
 import 'voice_line.dart';
+import 'voice_parts_copy.dart';
 import 'voice_range.dart';
 import 'voice_rules.dart';
 import 'voice_session.dart';
+import 'voice_staff.dart';
 import 'voice_state.dart';
 import 'voice_store.dart';
 import 'voice_task.dart';
@@ -38,6 +40,7 @@ class VoiceTaskScreen extends StatefulWidget {
     super.key,
     required this.task,
     required this.stopSignalsPassed,
+    this.questionsLeft = false,
     this.session,
     this.port,
   });
@@ -46,6 +49,10 @@ class VoiceTaskScreen extends StatefulWidget {
 
   /// Question 3: the drill on the stop signals has been passed.
   final bool stopSignalsPassed;
+
+  /// The lesson also has questions that are not passed: going on without
+  /// singing leaves them.
+  final bool questionsLeft;
 
   /// Tests bring their own; the screen disposes it.
   final VoiceSession? session;
@@ -165,6 +172,7 @@ class _VoiceTaskScreenState extends State<VoiceTaskScreen> {
         await _s.tracker.start(
           countIn: _s.countIn,
           length: _s.length,
+          click: _s.click,
           captureAction: action,
         );
       });
@@ -198,7 +206,10 @@ class _VoiceTaskScreenState extends State<VoiceTaskScreen> {
                 const SizedBox(width: OstinatoSpace.md),
                 Expanded(
                   child: Text(
-                    _task.lesson.title.of(context),
+                    _task.part?.piece?.title.of(context) ??
+                        (_task.part == null
+                            ? _task.lesson.title.of(context)
+                            : _t(_task.part!.title)),
                     style: hankenText(
                       size: OstinatoType.titlePlus,
                       weight: FontWeight.w600,
@@ -276,14 +287,23 @@ class _VoiceTaskScreenState extends State<VoiceTaskScreen> {
   List<Widget> _first(UiCopy copy, [Map<String, Object?> values = const {}]) =>
       [_p(_t(copy, values), key: const Key('voice-first')), ..._without()];
 
-  /// Always offered; the lesson counts as done.
+  /// Always offered; the lesson counts as done, after its questions if it has
+  /// any.
   List<Widget> _without() => [
     _quiet(
       'voice-without',
       _t(VoiceCopy.withoutSinging),
       () => _leave(VoiceOutcome.withoutSinging),
     ),
-    _p(_t(VoiceCopy.withoutNote), style: _small),
+    _p(
+      _t(
+        widget.questionsLeft
+            ? VoiceCopy.withoutNoteQuestions
+            : VoiceCopy.withoutNote,
+      ),
+      key: const Key('voice-without-note'),
+      style: _small,
+    ),
   ];
 
   List<Widget> _closed(VoiceGate gate) => [
@@ -324,8 +344,25 @@ class _VoiceTaskScreenState extends State<VoiceTaskScreen> {
             key: const Key('voice-result'),
             live: true,
           ),
-          _p(_t(total.passed ? VoiceCopy.passed : VoiceCopy.again)),
+          if (_task.part == null)
+            _p(_t(total.passed ? VoiceCopy.passed : VoiceCopy.again)),
         ],
+        if (_task.part case final part?)
+          _p(
+            _t(
+              _s.partPassed
+                  ? part.ownWord
+                        ? VoicePartsCopy.keptOwnWord
+                        : VoicePartsCopy.kept
+                  : !part.ownWord && _s.withoutMic
+                  ? VoicePartsCopy.needsMic
+                  : !_s.canPassToday
+                  ? VoicePartsCopy.blockedToday
+                  : VoicePartsCopy.notYet,
+            ),
+            key: const Key('voice-part-result'),
+            live: true,
+          ),
         if (_task.kind == VoiceTaskKind.slides && _s.cracks == 1)
           _p(_t(VoiceCopy.crackHint)),
         if (_s.saved case final note?)
@@ -440,6 +477,12 @@ class _VoiceTaskScreenState extends State<VoiceTaskScreen> {
     }
     return [
       _p(_taskText()),
+      // After a run with the microphone its result says it.
+      if (!_s.canPassToday && !_s.partPassed && (!_s.sungWell || _s.withoutMic))
+        _p(
+          _t(VoicePartsCopy.blockedToday),
+          key: const Key('voice-part-blocked'),
+        ),
       ..._window(),
       if (plan != null) ...[
         _p(_t(VoiceCopy.ownOctave), style: _small),
@@ -454,12 +497,32 @@ class _VoiceTaskScreenState extends State<VoiceTaskScreen> {
         _line(),
         _tempo(),
       ],
-      if (_task.kind != VoiceTaskKind.read) ..._sample(),
-      ..._mic(),
+      ..._task.kind == VoiceTaskKind.read ? _reading() : _sample(),
+      ..._second(),
+      // With a second voice the microphone stays off.
+      if (_task.part?.backing == null) ..._mic(),
     ];
   }
 
+  /// A new line is not played before the try: only do, and the line before.
+  List<Widget> _reading() => [
+    _quiet(
+      'voice-hear-do',
+      _t(VoiceCopy.hearDo),
+      _s.listen.busy ? null : () => unawaited(_s.play(_port, _s.home)),
+    ),
+    if (_s.canCompare)
+      _quiet(
+        'voice-hear-tried',
+        _t(VoiceCopy.hearTried),
+        _s.listen.busy ? null : () => unawaited(_s.play(_port, _s.tried)),
+      ),
+    if (_s.listen.state == ReferenceListenState.unavailable)
+      _p(_t(ReferenceCopy.unavailable), style: _small),
+  ];
+
   String _taskText() => switch (_task.kind) {
+    _ when _task.part != null => _t(_task.part!.text),
     VoiceTaskKind.hums => _t(VoiceCopy.humsTask),
     VoiceTaskKind.speaking => _t(VoiceCopy.speakingTask),
     VoiceTaskKind.slides => _t(VoiceCopy.slidesTask),
@@ -471,7 +534,7 @@ class _VoiceTaskScreenState extends State<VoiceTaskScreen> {
   List<Widget> _mic() {
     final phase = _s.tracker.phase;
     final failure = switch (phase) {
-      VoicePhase.permissionDenied => TunerCopy.phaseDenied,
+      VoicePhase.permissionDenied => VoiceCopy.micDenied,
       VoicePhase.permissionDeniedPermanent => TunerCopy.phaseDeniedPermanent,
       VoicePhase.unsupportedInput => VoiceCopy.noMic,
       VoicePhase.unavailable => TunerCopy.phaseUnavailable,
@@ -562,25 +625,55 @@ class _VoiceTaskScreenState extends State<VoiceTaskScreen> {
     ];
   }
 
+  /// The drone, the chords or the other voice; the microphone is off then.
+  List<Widget> _second() {
+    final backing = _s.backing;
+    if (backing == null || _s.plan == null) return const [];
+    return [
+      _quiet(
+        'voice-hear-both',
+        _t(backing.drone ? VoiceCopy.hearDrone : VoiceCopy.hearSecond),
+        _s.listen.busy ? null : () => unawaited(_s.hearBoth(_port)),
+      ),
+      _quiet(
+        'voice-with-second',
+        _t(backing.drone ? VoiceCopy.singDrone : VoiceCopy.singSecond),
+        _s.resting ? null : () => unawaited(_s.singWithSecond(_port)),
+      ),
+      _p(_t(VoiceCopy.secondNote), style: _small),
+    ];
+  }
+
   Widget _tempo() => Padding(
     padding: const EdgeInsets.only(top: OstinatoSpace.sm),
     child: Wrap(
       spacing: OstinatoSpace.sm,
       crossAxisAlignment: WrapCrossAlignment.center,
       children: [
-        OutlinedButton(
-          key: const Key('voice-slower'),
-          onPressed: _s.canSlower
-              ? () => _s.changeTempo(-kVoiceFastStep)
-              : null,
-          child: Text(_t(DrillCopy.slower)),
-        ),
-        Text('${_s.bpm} BPM', key: const Key('voice-bpm'), style: _body),
-        OutlinedButton(
-          key: const Key('voice-faster'),
-          onPressed: _s.canFaster ? () => _s.changeTempo(kVoiceFastStep) : null,
-          child: Text(_t(DrillCopy.faster)),
-        ),
+        if (!_task.fixedTempo)
+          OutlinedButton(
+            key: const Key('voice-slower'),
+            onPressed: _s.canSlower
+                ? () => _s.changeTempo(-kVoiceFastStep)
+                : null,
+            child: Text(_t(DrillCopy.slower)),
+          ),
+        Text('${_s.tempo} BPM', key: const Key('voice-bpm'), style: _body),
+        if (!_task.fixedTempo)
+          OutlinedButton(
+            key: const Key('voice-faster'),
+            onPressed: _s.canFaster
+                ? () => _s.changeTempo(kVoiceFastStep)
+                : null,
+            child: Text(_t(DrillCopy.faster)),
+          ),
+        if (_task.hasClick)
+          FilterChip(
+            key: const Key('voice-click'),
+            label: Text(_t(VoiceCopy.click)),
+            selected: _s.clickOn,
+            onSelected: _s.setClick,
+          ),
       ],
     ),
   );
@@ -609,6 +702,15 @@ class _VoiceTaskScreenState extends State<VoiceTaskScreen> {
         ),
         style: _small,
       ),
+      if (_s.sampleCut)
+        _p(
+          _t(ReferenceCopy.truncated, {
+            'v0': _s.sampleBars,
+            'v1': _s.score!.barCount,
+          }),
+          key: const Key('voice-sample-cut'),
+          style: _small,
+        ),
     ];
   }
 
@@ -625,7 +727,42 @@ class _VoiceTaskScreenState extends State<VoiceTaskScreen> {
     ].join(', ');
   }
 
-  Widget _line() => Padding(
+  Widget _line() => Column(
+    children: [
+      if (_s.interval case final name?)
+        _p(
+          _t(
+            _s.intervalDown ? VoicePartsCopy.intervalDown : VoiceCopy.interval,
+            {'v0': name},
+          ),
+          key: const Key('voice-interval'),
+        ),
+      if (_s.staffKey case final key?)
+        Padding(
+          padding: const EdgeInsets.only(top: OstinatoSpace.md),
+          child: VoiceStaff(
+            key: const Key('voice-staff'),
+            score: _s.score!,
+            staffKey: key,
+            label: _t(VoiceCopy.staffLabel),
+          ),
+        ),
+      _noteLine(),
+      // While singing they stand under the notes.
+      if (_task.words case final words? when !_s.singing)
+        Padding(
+          padding: const EdgeInsets.only(top: OstinatoSpace.sm),
+          child: Text.rich(
+            TextSpan(text: words.verse, locale: words.language),
+            key: const Key('voice-words'),
+            textAlign: TextAlign.center,
+            style: _small,
+          ),
+        ),
+    ],
+  );
+
+  Widget _noteLine() => Padding(
     padding: const EdgeInsets.only(top: OstinatoSpace.md),
     child: VoiceLine(
       key: const Key('voice-line'),
@@ -636,15 +773,26 @@ class _VoiceTaskScreenState extends State<VoiceTaskScreen> {
       sung: _s.sungNotes,
       bpm: _s.bpm,
       curve: _s.tracker.curve,
-      now: _s.tracker.now,
-      running: _s.tracker.isActive,
+      now: _s.secondNow ?? _s.tracker.now,
+      running: _s.tracker.isActive || _s.secondNow != null,
       result: _s.result,
+      second: _s.secondNotes,
+      marks: _task.marks,
+      words: _task.words,
+      degrees: _task.kind == VoiceTaskKind.line && _s.staffKey == null,
     ),
   );
 
   /// The clock of the sung task runs. The way to stop is always in sight.
   /// Before and while singing: a long piece is not remembered.
   List<Widget> _window() => [
+    if (_task.part?.span != null)
+      _p(
+        _t(VoicePartsCopy.yourNotes, {
+          'v0': [for (final n in _s.fit!.notes) midiNoteName(n)].join(', '),
+        }),
+        key: const Key('voice-pool'),
+      ),
     if (_s.ownWindow case final window?)
       _p(
         _t(VoiceCopy.ownWindow, {
@@ -702,7 +850,17 @@ class _VoiceTaskScreenState extends State<VoiceTaskScreen> {
         () => unawaited(_s.finish(whole: _s.withoutMic)),
       ),
       if (!active) ...[
-        if (_task.kind != VoiceTaskKind.read) ..._sample(),
+        if (_s.withSecond)
+          _p(
+            _t(
+              _s.listen.state == ReferenceListenState.unavailable
+                  ? ReferenceCopy.unavailable
+                  : VoiceCopy.secondNote,
+            ),
+            style: _small,
+          )
+        else
+          ..._task.kind == VoiceTaskKind.read ? _reading() : _sample(),
         if (_s.withoutMic) ...[
           if (_s.item + 1 < _task.items.length)
             _quiet(

@@ -41,7 +41,13 @@
       "en": "Read four new four-bar lines with one flat in the key signature, one after another. For each line: place the hand in F position, take 30 seconds to scan it, find every B and clap the rhythm, then play it once with the click at ♩=60. The lines use F position in either hand, in 4/4, with quarters, halves, a dotted half, eighth pairs and rests.",
       "tr": "Donanımında bir bemol olan dört yeni dört ölçülük diziyi art arda oku. Her dizide: eli Fa konumuna yerleştir, 30 saniye göz at, her Si'yi bul ve ritmi alkışla, sonra ♩=60'ta klikle bir kez çal. Diziler iki elden birinde Fa konumunu, 4/4'ü; dörtlük, ikilik, noktalı ikilik, sekizlik çiftleri ve susları kullanır."
     },
-    "tempo": { "open": 60, "target": 60 },
+    "tempo": { "open": 50, "target": 60 },
+    "line": {
+      "form": "readingF",
+      "bars": 4,
+      "lines": 4,
+      "derivedFrom": "Görev metni: satırın elleri, konumu, ölçüsü ve nota süreleri."
+    },
     "pass": { "levelDefault": true }
   },
   "fallback": "selfCheck",
