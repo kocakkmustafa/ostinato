@@ -20,6 +20,33 @@ const double kMetronomeClickHz = 6000;
 const int kMetronomeMinBpm = 20;
 const int kMetronomeMaxBpm = 300;
 
+/// Which clicks the bars of a stream carry when a line is felt in dotted
+/// quarters (6/8, 12/8). Every bar keeps its length in quarter notes; the
+/// number is the distance between two clicks in half beats (eighths): 2 = a
+/// click on every quarter, 3 = on every dotted quarter. The first click of a
+/// bar is the accent. After [lead] the bars of [loop] repeat without end.
+final class ClickBars {
+  const ClickBars({this.lead = const [], required this.loop});
+
+  static const int quarter = 2, dottedQuarter = 3;
+
+  final List<int> lead;
+  final List<int> loop;
+
+  int spacingOf(int bar) => bar < lead.length
+      ? lead[bar]
+      : loop[(bar - lead.length) % loop.length];
+
+  /// Every bar of [beatsPerBar] quarters is filled exactly.
+  bool fits(int beatsPerBar) =>
+      loop.isNotEmpty &&
+      lead.length + loop.length <= 1024 &&
+      [...lead, ...loop].every(
+        (s) =>
+            (s == quarter || s == dottedQuarter) && beatsPerBar * 2 % s == 0,
+      );
+}
+
 /// One metronome configuration on one output stream.
 final class MetronomePlan {
   MetronomePlan({
@@ -27,6 +54,7 @@ final class MetronomePlan {
     required this.sampleRate,
     this.beatsPerBar = 4,
     this.countInBars = 1,
+    this.clicks,
   }) {
     if (sampleRate != 44100 && sampleRate != 48000) {
       throw ArgumentError.value(sampleRate, 'sampleRate');
@@ -40,6 +68,9 @@ final class MetronomePlan {
     if (countInBars < 0 || countInBars > 2) {
       throw ArgumentError.value(countInBars, 'countInBars');
     }
+    if (clicks case final c? when !c.fits(beatsPerBar)) {
+      throw ArgumentError.value(c, 'clicks');
+    }
   }
 
   final num bpm;
@@ -48,6 +79,9 @@ final class MetronomePlan {
 
   /// 1–2 bars before the lesson's first beat (contract: "ön sayım 1–2 ölçü").
   final int countInBars;
+
+  /// Null = one click on every beat.
+  final ClickBars? clicks;
 
   /// Whole frames per beat. Rounding keeps every beat on an exact frame; the
   /// resulting tempo error is below 0.003 % at 44.1 kHz and the timeline uses
@@ -127,17 +161,20 @@ final class ClickTrackRenderer {
       throw ArgumentError('Negative span');
     }
     final out = Float64List(frameCount);
-    final fpb = plan.framesPerBeat;
+    final ticks = plan.beatsPerBar * 2;
     final end = startFrame + frameCount;
-    // The click of the beat before startFrame may still be sounding.
-    var beat = math.max(0, startFrame ~/ fpb - 1);
-    for (; plan.clickFrame(beat) < end; beat++) {
-      final click = plan.isAccent(beat) ? clicks.accent : clicks.beat;
-      final at = plan.clickFrame(beat);
-      final from = math.max(at, startFrame);
-      final to = math.min(at + click.length, end);
-      for (var f = from; f < to; f++) {
-        out[f - startFrame] += click[f - at];
+    // The last click of the bar before startFrame may still be sounding.
+    var bar = math.max(0, startFrame ~/ plan.clickFrame(plan.beatsPerBar) - 1);
+    for (; plan.clickFrame(bar * plan.beatsPerBar) < end; bar++) {
+      final spacing = plan.clicks?.spacingOf(bar) ?? ClickBars.quarter;
+      for (var tick = 0; tick < ticks; tick += spacing) {
+        final click = tick == 0 ? clicks.accent : clicks.beat;
+        final at = (bar * ticks + tick) * plan.framesPerBeat ~/ 2;
+        final from = math.max(at, startFrame);
+        final to = math.min(at + click.length, end);
+        for (var f = from; f < to; f++) {
+          out[f - startFrame] += click[f - at];
+        }
       }
     }
     return out;
@@ -204,16 +241,22 @@ final class MetronomeBeatState {
     required this.beatInBar,
     required this.phase,
     required this.countInRemaining,
+    this.clicksInBar,
   });
 
-  /// Absolute beat index (−1 before the first click).
+  /// Absolute quarter-note beat index (−1 before the first click).
   final int beat;
+
+  /// Which click of its bar this is; in 6/8 there are two.
   final int beatInBar;
+
+  /// Clicks of the current bar; null before a run.
+  final int? clicksInBar;
 
   /// 0 at the click, rising to 1 just before the next one.
   final double phase;
 
-  /// Count-in beats left including the current one; 0 once the lesson runs.
+  /// Count-in clicks left including the current one; 0 once the lesson runs.
   final int countInRemaining;
 
   bool get inCountIn => countInRemaining > 0;
@@ -223,22 +266,32 @@ final class MetronomeBeatState {
     int nowUs, {
     required int beatsPerBar,
     required int countInBeats,
+    ClickBars? clicks,
   }) {
     final b = timeline.beatAt(nowUs);
-    if (b < 0) {
+    final beat = math.max(-1, b.floor());
+    final bar = math.max(0, beat) ~/ beatsPerBar;
+    final pulse = (clicks?.spacingOf(bar) ?? ClickBars.quarter) / 2;
+    final inBar = (beatsPerBar / pulse).round();
+    final countIn = (countInBeats / pulse).round();
+    if (beat < 0) {
       return MetronomeBeatState(
         beat: -1,
         beatInBar: -1,
         phase: 0,
-        countInRemaining: countInBeats,
+        countInRemaining: countIn,
+        clicksInBar: inBar,
       );
     }
-    final beat = b.floor();
+    final at = (b - bar * beatsPerBar) / pulse;
     return MetronomeBeatState(
       beat: beat,
-      beatInBar: beat % beatsPerBar,
-      phase: b - beat,
-      countInRemaining: math.max(0, countInBeats - beat),
+      beatInBar: at.floor(),
+      phase: at - at.floor(),
+      countInRemaining: beat < countInBeats
+          ? countIn - bar * inBar - at.floor()
+          : 0,
+      clicksInBar: inBar,
     );
   }
 }

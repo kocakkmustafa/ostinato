@@ -40,6 +40,51 @@
       "id": "dottedHalf",
       "en": "dotted half note",
       "tr": "noktalı ikilik"
+    },
+    {
+      "id": "dottedEighth",
+      "en": "dotted eighth note",
+      "tr": "noktalı sekizlik"
+    },
+    {
+      "id": "sixteenth",
+      "en": "sixteenth note",
+      "tr": "on altılık"
+    },
+    {
+      "id": "dottedQuarterRest",
+      "en": "dotted quarter rest",
+      "tr": "noktalı dörtlük sus"
+    },
+    {
+      "id": "eighthRest",
+      "en": "eighth rest",
+      "tr": "sekizlik sus"
+    },
+    {
+      "id": "sixteenthRest",
+      "en": "sixteenth rest",
+      "tr": "on altılık sus"
+    },
+    {
+      "id": "pickup",
+      "en": "Pickup",
+      "tr": "Ön çekim"
+    },
+    {
+      "id": "bothVoices",
+      "en": "Both voices",
+      "tr": "İki ses birlikte"
+    },
+    {
+      "id": "upperVoice",
+      "en": "Upper voice: {v0}",
+      "tr": "Üst ses: {v0}"
+    },
+    {
+      "id": "lowerVoice",
+      "en": "Lower voice: {v0}",
+      "tr": "Alt ses: {v0}"
     }
   ]
 }

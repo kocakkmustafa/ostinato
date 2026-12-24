@@ -2767,6 +2767,14 @@
 "5d7d44e8505b25a9":"Pentagramma, battuta {v0} di {v1}, indicazione di tempo {v2}",
 "6cb24ad5b8386538":"Armatura di chiave: diesis su {v0}",
 "e89462fe3e785b9c":"minima puntata",
-"7acfbc7c301e2070":"Prima suona la corda {v0}. Quale corda a vuoto senti dopo?"
+"7acfbc7c301e2070":"Prima suona la corda {v0}. Quale corda a vuoto senti dopo?",
+"cb9c144b7815cc84":"croma puntata",
+"a41de8e570709a29":"semicroma",
+"8e992c71412aadb8":"pausa di semiminima puntata",
+"3d88bb3614f76340":"pausa di croma",
+"623c95920c98976f":"pausa di semicroma",
+"b2ee251538cd9e2a":"Le due voci",
+"bad5215a43f2cfc2":"Voce superiore: {v0}",
+"5f734955356bb289":"Voce inferiore: {v0}"
 }
 }

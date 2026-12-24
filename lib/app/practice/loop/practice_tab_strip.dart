@@ -63,20 +63,13 @@ class PracticeTabStrip extends StatelessWidget {
     for (final e in score.events)
       if (e.kind == PracticeEventKind.pitch &&
           (e.pitchName != null || e.midi != null))
-        e.index: _fitting(
-          musicPitch(context, e.pitchName ?? midiName(e.midi!)),
+        // `F♯4 (Fa♯4)` needs the full beat width; on the closer beats under a
+        // staff it is `Fa♯`, and the staff shows the octave.
+        e.index: (pixelsPerBeat >= 88 ? musicPitch : shortNoteName)(
+          context,
+          e.pitchName ?? midiName(e.midi!),
         ),
   };
-
-  /// `F♯4 (Fa♯4)` needs the full beat width; on the closer beats under a staff
-  /// it is `Fa♯`, and the staff shows the octave.
-  String _fitting(String name) {
-    if (pixelsPerBeat >= 88) return name;
-    final local = RegExp(r'\((.*)\)$').firstMatch(name)?[1] ?? name;
-    final short = local.replaceFirst(RegExp(r'-?\d+$'), '');
-    // Where B is called H (German, Polish), B♭ is called B.
-    return short == 'H♭' || short == 'Hb' ? 'B' : short;
-  }
 
   @override
   Widget build(BuildContext context) {

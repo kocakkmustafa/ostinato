@@ -158,7 +158,7 @@ class PracticeResultScreen extends StatelessWidget {
               _counters(context),
               if (fix != null && ListenTryFixCard.shown(fix!)) ...[
                 const SizedBox(height: OstinatoSpace.md),
-                ListenTryFixCard(result: fix!),
+                ListenTryFixCard(result: fix!, barNumber: score.barNumber),
               ],
               const SizedBox(height: OstinatoSpace.md),
               GlassCard(
@@ -834,7 +834,7 @@ class PracticeResultScreen extends StatelessWidget {
                             context,
                             'Bar {v0}',
                             '{v0}. ölçü',
-                            values: {'v0': bar + 1},
+                            values: {'v0': score.barNumber(bar)},
                           ),
                           // FK4: each note's state in words, in playing order.
                           value: [
@@ -851,7 +851,7 @@ class PracticeResultScreen extends StatelessWidget {
                             mainAxisSize: MainAxisSize.min,
                             children: [
                               Text(
-                                '${bar + 1} ',
+                                '${score.barNumber(bar)} ',
                                 style: monoText(
                                   size: OstinatoType.caption,
                                   letterSpacing: .2,
@@ -887,7 +887,7 @@ class PracticeResultScreen extends StatelessWidget {
                     'Bar {v0}: heard {v1} · {v2} was expected {v3}',
                     '{v0}. ölçü: {v1} duydum · {v2} bekleniyordu {v3}',
                     values: {
-                      'v0': o.bar + 1,
+                      'v0': score.barNumber(o.bar),
                       'v1': musicPitch(context, midiName(o.observedMidi!)),
                       'v2': musicPitch(context, midiName(o.expectedMidi!)),
                       'v3': o.observedMidi! < o.expectedMidi! ? '↑' : '↓',

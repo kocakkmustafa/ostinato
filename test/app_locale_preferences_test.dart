@@ -534,7 +534,8 @@ void main() {
     // On top of the piano stack: 12383 + 16 = 12399.
     // With the staff: 12399 + 8 = 12407.
     // On the new main (counted): 12363 + 16 = 12379.
-    expect(appMessageIds, hasLength(12379));
+    // O2-143-FIX: short note and rest values and two voices: 12379 + 8 = 12387.
+    expect(appMessageIds, hasLength(12387));
     final ids = appMessageIds.values.toSet();
     for (final locale in ostinatoSupportedLocales) {
       final tag = canonicalLanguageTag(locale);

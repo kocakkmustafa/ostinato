@@ -10,6 +10,7 @@ import '../../audio/audio_capture_channel.dart';
 import '../../audio/audio_input_controller.dart';
 import 'package:permission_handler/permission_handler.dart';
 
+import '../loop/metronome.dart';
 import '../loop/practice_score.dart';
 
 /// DEBUG ONLY — a simulated microphone for the iOS simulator / emulator,
@@ -120,7 +121,7 @@ final class DebugFakeMicChannel
   // Click stream.
   MetronomeStreamRequest? _metronome;
   int _anchorSample = 0;
-  int _nextClickBeat = 0;
+  int _nextClickTick = 0;
   List<_Note> _notes = const [];
   int _nextNote = 0;
   int _nextIdlePluck = 0;
@@ -225,14 +226,19 @@ final class DebugFakeMicChannel
     final m = _metronome;
     if (m != null) {
       while (true) {
-        final at = _anchorSample + _nextClickBeat * m.framesPerBeat + lag;
+        // _nextClickTick counts half beats, as the clicks of 6/8 need.
+        final ticks = m.beatsPerBar * 2;
+        final inBar = _nextClickTick % ticks;
+        final at =
+            _anchorSample + _nextClickTick * m.framesPerBeat ~/ 2 + lag;
         if (at >= horizon) break;
-        final click = _nextClickBeat % m.beatsPerBar == 0 ? m.accent : m.beat;
+        final click = inBar == 0 ? m.accent : m.beat;
         _voices
           ..add(_Voice(at, click, .3))
           // A weaker reflection 9 ms later (the first-arrival rule's case).
           ..add(_Voice(at + (.009 * _rate).round(), click, .1));
-        _nextClickBeat++;
+        _nextClickTick +=
+            m.clicks?.spacingOf(_nextClickTick ~/ ticks) ?? ClickBars.quarter;
       }
       while (_nextNote < _notes.length) {
         final n = _notes[_nextNote];
@@ -356,7 +362,7 @@ final class DebugFakeMicChannel
     final now = ((_clockUs() - _t0Us) * _rate / 1e6).floor();
     _metronome = request;
     _anchorSample = math.max(now, _cursor) + request.leadInMs * _rate ~/ 1000;
-    _nextClickBeat = 0;
+    _nextClickTick = 0;
     final p = performance?.call();
     _notes = p == null ? const [] : _plan(p);
     _nextNote = 0;

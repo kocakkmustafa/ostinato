@@ -2779,6 +2779,14 @@
 "5d7d44e8505b25a9":"Pięciolinia, takt {v0} z {v1}, metrum {v2}",
 "6cb24ad5b8386538":"Znaki przykluczowe, krzyżyki: {v0}",
 "e89462fe3e785b9c":"półnuta z kropką",
-"7acfbc7c301e2070":"Najpierw brzmi struna {v0}. Którą pustą strunę słyszysz po niej?"
+"7acfbc7c301e2070":"Najpierw brzmi struna {v0}. Którą pustą strunę słyszysz po niej?",
+"cb9c144b7815cc84":"ósemka z kropką",
+"a41de8e570709a29":"szesnastka",
+"8e992c71412aadb8":"pauza ćwierćnutowa z kropką",
+"3d88bb3614f76340":"pauza ósemkowa",
+"623c95920c98976f":"pauza szesnastkowa",
+"b2ee251538cd9e2a":"Oba głosy",
+"bad5215a43f2cfc2":"Głos górny: {v0}",
+"5f734955356bb289":"Głos dolny: {v0}"
 }
 }

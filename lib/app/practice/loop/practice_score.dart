@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 
+import 'metronome.dart';
 import 'practice_staff.dart';
 
 /// F2.3 — the expected events of one lesson, parsed from `practice.sequence`
@@ -80,6 +81,45 @@ final class PracticeScore {
   final double totalBeats;
 
   int get barCount => (totalBeats / beatsPerBar).ceil();
+
+  /// The time signature [bar] (0-based) is written in.
+  ({int top, int bottom}) meterAt(int bar) =>
+      staff?.sectionAt(bar).meter ?? meter;
+
+  /// Clicks of one bar: two in 6/8, three in 3/4.
+  int clicksInBar(int bar) => beatsPerBar * 2 ~/ _spacing(bar);
+
+  int _spacing(int bar) => isCompound(meterAt(bar))
+      ? ClickBars.dottedQuarter
+      : ClickBars.quarter;
+
+  /// The clicks of a run that counts in one bar and starts at bar [first],
+  /// then repeats [loop] or ends with the line; null = every quarter note.
+  ClickBars? clicksFrom(int first, {({int first, int last})? loop}) {
+    final end = loop?.last ?? barCount - 1;
+    final lead = [
+      _spacing(first),
+      for (var b = first; b <= end; b++) _spacing(b),
+    ];
+    final again = loop == null
+        ? [lead.last]
+        : [for (var b = loop.first; b <= loop.last; b++) _spacing(b)];
+    final kinds = {...lead, ...again};
+    if (kinds.length > 1) return ClickBars(lead: lead, loop: again);
+    return kinds.single == ClickBars.quarter
+        ? null
+        : ClickBars(loop: [kinds.single]);
+  }
+
+  /// A written line that begins with rests begins with a pickup; lesson texts
+  /// count the bars after it.
+  late final bool hasPickup = hasPitches && events.first.startBeat > 0;
+
+  /// The number lesson texts give [bar] (0-based); a pickup is 0.
+  int barNumber(int bar) => hasPickup ? bar : bar + 1;
+
+  /// How many bars the lesson counts.
+  int get numberedBars => barNumber(barCount - 1);
 
   bool get hasPitches => events.any((e) => e.kind == PracticeEventKind.pitch);
 
@@ -332,6 +372,10 @@ final class _Raw {
   final int degreeShift;
   final int degreeOctave;
 }
+
+/// Felt in dotted quarters: 6/8, 9/8 and 12/8.
+bool isCompound(({int top, int bottom}) meter) =>
+    meter.bottom == 8 && meter.top > 3 && meter.top % 3 == 0;
 
 /// String (1 = high E … 6 = low E) and fret for one sounding pitch.
 final class GuitarTabPosition {

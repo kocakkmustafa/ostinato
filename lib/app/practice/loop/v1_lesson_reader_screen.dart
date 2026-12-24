@@ -51,7 +51,10 @@ import '../../voice/voice_session.dart' show VoiceOutcome;
 import '../../voice/voice_task.dart';
 import '../../voice/voice_task_screen.dart';
 import 'practice_progress_store.dart';
+import 'practice_rhythm_copy.dart';
 import 'practice_score.dart';
+import 'practice_staff.dart';
+import 'practice_staff_strip.dart';
 import 'reference_listen.dart';
 import 'reference_listen_bar.dart';
 import 'v1_practice_catalog.dart';
@@ -662,6 +665,11 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
     V1PendingReason.none => null,
   };
 
+  late final _twoVoices = twoVoiceLine(
+    _l.lesson.id,
+    _l.lesson.practice.sequence,
+  );
+
   @override
   Widget build(BuildContext context) {
     final palette = OstinatoPalette.of(context);
@@ -805,6 +813,10 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
                     ),
                   ),
                 ],
+              ]),
+            if (_twoVoices case final bars?)
+              section(uiText(context, PracticeStaffCopy.bothVoices), [
+                TwoVoiceStaff(bars: bars),
               ]),
             if (_voice case final voice?)
               section(uiText(context, VoiceCopy.section), [

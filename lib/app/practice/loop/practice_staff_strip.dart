@@ -152,7 +152,12 @@ class _PracticeStaffStripState extends State<PracticeStaffStrip> {
                           marks: widget.marks,
                           guitar: false,
                         )
-                      : staffBarLabel(context, widget.bars, bar),
+                      : staffBarLabel(
+                          context,
+                          widget.bars,
+                          bar,
+                          pickup: widget.score.hasPickup,
+                        ),
                   child: ExcludeSemantics(
                     child: CustomPaint(
                       key: const Key('practice-staff'),
@@ -170,6 +175,7 @@ class _PracticeStaffStripState extends State<PracticeStaffStrip> {
                         ink: palette.notationInk,
                         paper: palette.notationPaper,
                         now: palette.guitar.ink,
+                        markSigns: widget.score.staff!.markSigns,
                       ),
                     ),
                   ),
@@ -204,62 +210,18 @@ class _PracticeStaffStripState extends State<PracticeStaffStrip> {
   }
 
   Widget _controls(BuildContext context, int bar) {
-    final palette = OstinatoPalette.of(context);
-    final direction = Directionality.of(context);
-    final last = widget.bars.length - 1;
-    void turn(int to) => setState(() => _turnedTo = to);
     return Wrap(
       alignment: WrapAlignment.spaceBetween,
       crossAxisAlignment: WrapCrossAlignment.center,
       spacing: OstinatoSpace.sm,
       children: [
-        // Music runs left to right in every language, and so do its buttons.
-        Directionality(
-          textDirection: TextDirection.ltr,
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              GlassIconButton(
-                key: const Key('practice-staff-previous'),
-                icon: '‹',
-                semanticLabel: uiText(context, PracticeStaffCopy.previousBar),
-                onTap: widget.moving || bar == 0 ? null : () => turn(bar - 1),
-              ),
-              Flexible(
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: OstinatoSpace.xs,
-                  ),
-                  // Turning a bar is spoken; a run is not read out bar by bar.
-                  child: Semantics(
-                    liveRegion: !widget.moving,
-                    child: Text(
-                      uiText(
-                        context,
-                        PracticeStaffCopy.barOf,
-                        values: {'v0': bar + 1, 'v1': last + 1},
-                      ),
-                      key: const Key('practice-staff-bar'),
-                      textDirection: direction,
-                      textAlign: TextAlign.center,
-                      style: monoText(
-                        size: OstinatoType.caption,
-                        color: palette.textMuted,
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-              GlassIconButton(
-                key: const Key('practice-staff-next'),
-                icon: '›',
-                semanticLabel: uiText(context, PracticeStaffCopy.nextBar),
-                onTap: widget.moving || bar == last
-                    ? null
-                    : () => turn(bar + 1),
-              ),
-            ],
-          ),
+        StaffBarTurner(
+          bar: bar,
+          bars: widget.bars.length,
+          pickup: widget.score.hasPickup,
+          onTurn: widget.moving
+              ? null
+              : (to) => setState(() => _turnedTo = to),
         ),
         TextButton(
           key: const Key('practice-staff-tab-toggle'),
@@ -276,20 +238,178 @@ class _PracticeStaffStripState extends State<PracticeStaffStrip> {
   }
 }
 
+/// Two arrows and the bar between them.
+class StaffBarTurner extends StatelessWidget {
+  const StaffBarTurner({
+    super.key,
+    required this.bar,
+    required this.bars,
+    this.pickup = false,
+    required this.onTurn,
+  });
+
+  /// 0-based.
+  final int bar;
+  final int bars;
+
+  /// The first bar is a pickup; the lesson counts the bars after it.
+  final bool pickup;
+
+  /// Null while a run moves the staff.
+  final void Function(int bar)? onTurn;
+
+  @override
+  Widget build(BuildContext context) {
+    final turn = onTurn;
+    final direction = Directionality.of(context);
+    // Music runs left to right in every language, and so do its buttons.
+    return Directionality(
+      textDirection: TextDirection.ltr,
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          GlassIconButton(
+            key: const Key('practice-staff-previous'),
+            icon: '‹',
+            semanticLabel: uiText(context, PracticeStaffCopy.previousBar),
+            onTap: turn == null || bar == 0 ? null : () => turn(bar - 1),
+          ),
+          Flexible(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: OstinatoSpace.xs),
+              // Turning a bar is spoken; a run is not read out bar by bar.
+              child: Semantics(
+                liveRegion: turn != null,
+                child: Text(
+                  pickup && bar == 0
+                      ? uiText(context, PracticeStaffCopy.pickup)
+                      : uiText(
+                          context,
+                          PracticeStaffCopy.barOf,
+                          values: {
+                            'v0': pickup ? bar : bar + 1,
+                            'v1': pickup ? bars - 1 : bars,
+                          },
+                        ),
+                  key: const Key('practice-staff-bar'),
+                  textDirection: direction,
+                  textAlign: TextAlign.center,
+                  style: monoText(
+                    size: OstinatoType.caption,
+                    color: OstinatoPalette.of(context).textMuted,
+                  ),
+                ),
+              ),
+            ),
+          ),
+          GlassIconButton(
+            key: const Key('practice-staff-next'),
+            icon: '›',
+            semanticLabel: uiText(context, PracticeStaffCopy.nextBar),
+            onTap: turn == null || bar == bars - 1 ? null : () => turn(bar + 1),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// The two voices of a lesson that is read but not measured, bar by bar.
+class TwoVoiceStaff extends StatefulWidget {
+  const TwoVoiceStaff({super.key, required this.bars});
+
+  /// [twoVoiceLine] of the lesson.
+  final List<StaffBar> bars;
+
+  @override
+  State<TwoVoiceStaff> createState() => _TwoVoiceStaffState();
+}
+
+class _TwoVoiceStaffState extends State<TwoVoiceStaff> {
+  int _bar = 0;
+
+  @override
+  Widget build(BuildContext context) {
+    final palette = OstinatoPalette.of(context);
+    final now = widget.bars[_bar];
+    // Room for a stem up from F5 and a stem down from E3.
+    const top = 15.5, height = (top + 15) * StaffLayout.half;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Semantics(
+          container: true,
+          label: staffBarLabel(context, widget.bars, _bar),
+          child: ExcludeSemantics(
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(OstinatoRadius.md),
+              child: SizedBox(
+                height: height,
+                child: LayoutBuilder(
+                  builder: (context, box) => CustomPaint(
+                    key: const Key('two-voice-staff'),
+                    size: Size(box.maxWidth, height),
+                    painter: PracticeStaffPainter(
+                      bars: widget.bars,
+                      layout: StaffLayout(
+                        width: box.maxWidth,
+                        bars: widget.bars,
+                        beatsPerBar: 4,
+                        moving: false,
+                        top: top,
+                      ),
+                      displayBeat: now.startBeat,
+                      barNow: now,
+                      marks: const {},
+                      heldEvent: null,
+                      loop: null,
+                      theme: PracticeVisualThemeScope.of(context),
+                      bold: MediaQuery.boldTextOf(context),
+                      ink: palette.notationInk,
+                      paper: palette.notationPaper,
+                      now: palette.guitar.ink,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+        StaffBarTurner(
+          bar: _bar,
+          bars: widget.bars.length,
+          onTurn: (to) => setState(() => _bar = to),
+        ),
+      ],
+    );
+  }
+}
+
 /// What a screen reader hears for one bar: its place, time and key signature,
 /// then every note and rest with its length.
-String staffBarLabel(BuildContext context, List<StaffBar> bars, int index) {
+String staffBarLabel(
+  BuildContext context,
+  List<StaffBar> bars,
+  int index, {
+  bool pickup = false,
+}) {
   final bar = bars[index];
+  final meter = '${bar.meter.top}/${bar.meter.bottom}';
+  String spoken(Iterable<StaffSymbol> symbols) =>
+      symbols.map((s) => _symbolLabel(context, s)).join(', ');
   final parts = [
-    uiText(
-      context,
-      PracticeStaffCopy.staffBar,
-      values: {
-        'v0': index + 1,
-        'v1': bars.length,
-        'v2': '${bar.meter.top}/${bar.meter.bottom}',
-      },
-    ),
+    if (pickup && index == 0)
+      '${uiText(context, PracticeStaffCopy.pickup)}, $meter'
+    else
+      uiText(
+        context,
+        PracticeStaffCopy.staffBar,
+        values: {
+          'v0': pickup ? index : index + 1,
+          'v1': pickup ? bars.length - 1 : bars.length,
+          'v2': meter,
+        },
+      ),
     if (bar.sharps > 0)
       uiText(
         context,
@@ -301,22 +421,39 @@ String staffBarLabel(BuildContext context, List<StaffBar> bars, int index) {
           ].join(', '),
         },
       ),
-    [
-      for (final s in bar.symbols)
-        if (s.isRest)
-          uiText(
-            context,
-            s.value == StaffValue.half
-                ? DrillCopy.valueHalfRest
-                : DrillCopy.valueQuarterRest,
-          )
-        else
-          '${musicPitch(context, s.event!.pitchName!)} '
-              '${uiText(context, _valueName(s.value))}',
-    ].join(', '),
+    if (bar.symbols.first.voice == null)
+      spoken(bar.symbols)
+    else
+      for (final (voice, copy) in const [
+        (1, PracticeStaffCopy.upperVoice),
+        (0, PracticeStaffCopy.lowerVoice),
+      ])
+        uiText(
+          context,
+          copy,
+          values: {'v0': spoken(bar.symbols.where((s) => s.voice == voice))},
+        ),
   ];
   return parts.join('. ');
 }
+
+String _symbolLabel(BuildContext context, StaffSymbol s) {
+  if (s.isRest) return uiText(context, _restName(s.value));
+  final names = [
+    s.event!.pitchName!,
+    // From the top note down, as the measured run plays the top one.
+    for (final b in s.below.reversed) b.name,
+  ].map((n) => musicPitch(context, n)).join(' + ');
+  return '$names ${uiText(context, _valueName(s.value))}';
+}
+
+UiCopy _restName(StaffValue value) => switch (value) {
+  StaffValue.half => DrillCopy.valueHalfRest,
+  StaffValue.dottedQuarter => PracticeStaffCopy.dottedQuarterRest,
+  StaffValue.eighth => PracticeStaffCopy.eighthRest,
+  StaffValue.sixteenth => PracticeStaffCopy.sixteenthRest,
+  _ => DrillCopy.valueQuarterRest,
+};
 
 /// `F`, or `F (Fa)` where the language names notes that way.
 String localizedLetter(BuildContext context, String letter) =>
@@ -328,7 +465,9 @@ UiCopy _valueName(StaffValue value) => switch (value) {
   StaffValue.half => DrillCopy.valueHalf,
   StaffValue.dottedQuarter => DrillCopy.valueDottedQuarter,
   StaffValue.quarter => DrillCopy.valueQuarter,
+  StaffValue.dottedEighth => PracticeStaffCopy.dottedEighth,
   StaffValue.eighth => DrillCopy.valueEighth,
+  StaffValue.sixteenth => PracticeStaffCopy.sixteenth,
 };
 
 /// Where the staff and the TAB below it put a beat. One bar fits beside the
@@ -340,12 +479,20 @@ final class StaffLayout {
     required List<StaffBar> bars,
     required int beatsPerBar,
     required this.moving,
+    this.top = 12.5,
   }) : header =
            half *
            (12.2 + 2.2 * bars.fold(0, (most, b) => math.max(most, b.sharps))) {
     final standing = header + 4.6 * half;
     nowX = moving ? header + _pastRoom : standing;
-    pixelsPerBeat = ((width - standing) / beatsPerBar).clamp(36.0, 88.0);
+    // Two notes a sixteenth apart keep their heads apart.
+    final short = bars.any(
+      (b) => b.symbols.any((s) => s.value == StaffValue.sixteenth),
+    );
+    pixelsPerBeat = ((width - standing) / beatsPerBar).clamp(
+      short ? 68.0 : 36.0,
+      88.0,
+    );
   }
 
   /// Half a line space.
@@ -358,6 +505,9 @@ final class StaffLayout {
   final double width;
   final bool moving;
 
+  /// Half line spaces from the upper edge to the bottom line.
+  final double top;
+
   /// Clef, key and time signature: they stand still, the notes pass by.
   final double header;
   late final double nowX;
@@ -367,7 +517,7 @@ final class StaffLayout {
       nowX + (beat - displayBeat) * pixelsPerBeat;
 
   /// Bottom line = step 0; three ledger lines fit below, the clef above.
-  double yOf(num step) => (12.5 - step) * half;
+  double yOf(num step) => (top - step) * half;
 }
 
 /// Treble staff of a guitar line, written one octave above the sound. Never
@@ -386,6 +536,7 @@ class PracticeStaffPainter extends CustomPainter {
     required this.ink,
     required this.paper,
     required this.now,
+    this.markSigns = false,
   });
 
   final List<StaffBar> bars;
@@ -400,6 +551,9 @@ class PracticeStaffPainter extends CustomPainter {
   final PracticeVisualTheme theme;
   final bool bold;
   final Color ink, paper, now;
+
+  /// [PracticeStaffPlan.markSigns].
+  final bool markSigns;
 
   static const double _h = StaffLayout.half;
   static const double _headWidth = 2.7 * _h, _headHeight = 1.9 * _h;
@@ -436,6 +590,8 @@ class PracticeStaffPainter extends CustomPainter {
     _endLine(canvas);
     canvas.restore();
     _header(canvas);
+    // Two voices are read, not played along: no line where notes are judged.
+    if (barNow.symbols.first.voice != null) return;
     canvas.drawLine(
       Offset(layout.nowX, 0),
       Offset(layout.nowX, size.height),
@@ -563,12 +719,20 @@ class PracticeStaffPainter extends CustomPainter {
         _rest(canvas, x, s.value);
         continue;
       }
+      for (final b in s.below) {
+        _note(canvas, x, b.step, s.value, ink);
+      }
       _head(canvas, x, s);
       if (s.value.stemmed && !beamed.contains(i)) {
-        final up = s.step! < 4;
-        final end = _stemEnd(s.step!, up);
-        _stem(canvas, x, s.step!, end, up);
-        if (s.value == StaffValue.eighth) _flag(canvas, x, end, up);
+        final low = s.below.isEmpty ? s.step! : s.below.first.step;
+        final up = s.voice == null ? 4 - low > s.step! - 4 : s.voice == 1;
+        final end = s.voice == null
+            ? _stemEnd(up ? s.step! : low, up)
+            : s.step! + (up ? 7.0 : -7.0);
+        _stem(canvas, x, up ? low : s.step!, end, up);
+        for (var f = 0; f < s.value.flags; f++) {
+          _flag(canvas, x, end + (up ? -1.8 : 1.8) * f, up);
+        }
       }
       final mark = marks[s.event!.index]?.mark;
       if (mark == null || mark == PracticeMark.pending) continue;
@@ -589,7 +753,29 @@ class PracticeStaffPainter extends CustomPainter {
   }
 
   void _head(Canvas canvas, double x, StaffSymbol s) {
-    final step = s.step!;
+    final sign = Offset(x - 2.8 * _h, _y(s.step!));
+    final signInk = markSigns ? now : ink;
+    if (markSigns && s.accidental != null) {
+      canvas.drawOval(
+        Rect.fromCenter(center: sign, width: 3 * _h, height: 6.4 * _h),
+        Paint()..color = now.withValues(alpha: .14),
+      );
+    }
+    switch (s.accidental) {
+      case StaffAccidental.sharp:
+        paintStaffSharp(canvas, signInk, sign, _h);
+      case StaffAccidental.flat:
+        paintStaffFlat(canvas, signInk, sign, _h);
+      case StaffAccidental.natural:
+        _natural(canvas, sign, signInk);
+      case null:
+        break;
+    }
+    final held = s.event!.index == heldEvent;
+    _note(canvas, x, s.step!, s.value, held ? now : ink);
+  }
+
+  void _note(Canvas canvas, double x, int step, StaffValue value, Color color) {
     for (var l = -2; l >= step; l -= 2) {
       _ledger(canvas, x, l);
     }
@@ -597,17 +783,6 @@ class PracticeStaffPainter extends CustomPainter {
       _ledger(canvas, x, l);
     }
     final at = Offset(x, _y(step));
-    final sign = Offset(x - 2.8 * _h, at.dy);
-    switch (s.accidental) {
-      case StaffAccidental.sharp:
-        paintStaffSharp(canvas, ink, sign, _h);
-      case StaffAccidental.flat:
-        paintStaffFlat(canvas, ink, sign, _h);
-      case StaffAccidental.natural:
-        _natural(canvas, sign);
-      case null:
-        break;
-    }
     canvas.save();
     canvas.translate(at.dx, at.dy);
     canvas.rotate(-.3);
@@ -616,16 +791,15 @@ class PracticeStaffPainter extends CustomPainter {
       width: _headWidth,
       height: _headHeight,
     );
-    final color = s.event!.index == heldEvent ? now : ink;
     canvas.drawOval(
-      s.value.hollow ? head.deflate(.25 * _h) : head,
+      value.hollow ? head.deflate(.25 * _h) : head,
       Paint()
         ..color = color
-        ..style = s.value.hollow ? PaintingStyle.stroke : PaintingStyle.fill
+        ..style = value.hollow ? PaintingStyle.stroke : PaintingStyle.fill
         ..strokeWidth = .5 * _h,
     );
     canvas.restore();
-    if (s.value.dotted) {
+    if (value.dotted) {
       // On a line the dot moves up into the space.
       final dot = Offset(x + 2.2 * _h, _y(step.isEven ? step + 1 : step));
       canvas.drawCircle(dot, .42 * _h, Paint()..color = ink);
@@ -696,6 +870,24 @@ class PracticeStaffPainter extends CustomPainter {
       Rect.fromPoints(Offset(left - .7, y), Offset(right + .7, y + thick)),
       Paint()..color = ink,
     );
+    // The second beam of the sixteenths: from one to the next, else a stub
+    // towards the note it follows.
+    for (var i = 0; i < notes.length; i++) {
+      if (notes[i].value.flags < 2) continue;
+      final from = _stemX(_x(notes[i].startBeat), up);
+      final joins = i + 1 < notes.length && notes[i + 1].value.flags == 2;
+      if (!joins && i > 0 && notes[i - 1].value.flags == 2) continue;
+      final to = joins
+          ? _stemX(_x(notes[i + 1].startBeat), up)
+          : from + (i > 0 ? -1.8 : 1.8) * _h;
+      canvas.drawRect(
+        Rect.fromPoints(
+          Offset(from, y + 1.6 * thick),
+          Offset(to, y + 2.4 * thick),
+        ),
+        Paint()..color = ink,
+      );
+    }
   }
 
   void _rest(Canvas canvas, double x, StaffValue value) {
@@ -708,6 +900,39 @@ class PracticeStaffPainter extends CustomPainter {
       return;
     }
     final y = _y(4);
+    if (value.flags > 0) {
+      // A slanted stem with one or two balls.
+      final line = _line(.35 * _h);
+      canvas.drawLine(
+        Offset(x + 1.1 * _h, y - 1.4 * _h),
+        Offset(x - .2 * _h, y + (value.flags == 2 ? 3.4 : 2) * _h),
+        line,
+      );
+      for (var f = 0; f < value.flags; f++) {
+        final right = Offset(x + (1.1 - .55 * f) * _h, y + (2 * f - 1.4) * _h);
+        final ball = right + const Offset(-1.8 * _h, .3 * _h);
+        canvas.drawCircle(ball, .5 * _h, Paint()..color = ink);
+        canvas.drawPath(
+          Path()
+            ..moveTo(ball.dx, ball.dy + .4 * _h)
+            ..quadraticBezierTo(
+              ball.dx + 1.2 * _h,
+              ball.dy + .7 * _h,
+              right.dx,
+              right.dy,
+            ),
+          line..style = PaintingStyle.stroke,
+        );
+      }
+      return;
+    }
+    if (value.dotted) {
+      canvas.drawCircle(
+        Offset(x + 2 * _h, _y(5)),
+        .42 * _h,
+        Paint()..color = ink,
+      );
+    }
     Offset p(double dx, double dy) => Offset(x + dx * _h, y + dy * _h);
     final path = Path()..moveTo(p(-.5, -3).dx, p(-.5, -3).dy);
     for (final o in [p(.7, -1.4), p(-.5, 0), p(.8, 1.5)]) {
@@ -725,8 +950,11 @@ class PracticeStaffPainter extends CustomPainter {
     );
   }
 
-  void _natural(Canvas canvas, Offset at) {
-    final thin = _line(.35 * _h), thick = _line(.55 * _h);
+  void _natural(Canvas canvas, Offset at, Color ink) {
+    Paint line(double width) => Paint()
+      ..color = ink
+      ..strokeWidth = width;
+    final thin = line(.35 * _h), thick = line(.55 * _h);
     canvas.drawLine(
       at + const Offset(-.6 * _h, -2.4 * _h),
       at + const Offset(-.6 * _h, 1 * _h),
@@ -761,5 +989,6 @@ class PracticeStaffPainter extends CustomPainter {
       old.bold != bold ||
       old.ink != ink ||
       old.paper != paper ||
-      old.now != now;
+      old.now != now ||
+      old.markSigns != markSigns;
 }

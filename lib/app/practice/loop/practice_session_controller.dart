@@ -358,6 +358,7 @@ final class PracticeSessionController extends ChangeNotifier {
       bpm: _tempo.bpm,
       sampleRate: sampleRate,
       beatsPerBar: score.beatsPerBar,
+      clicks: _clicks(),
     );
     plan = p;
     // Route and stored latency are read while the click stream starts.
@@ -374,6 +375,7 @@ final class PracticeSessionController extends ChangeNotifier {
             beatsPerBar: p.beatsPerBar,
             accent: clicks.accent,
             beat: clicks.beat,
+            clicks: p.clicks,
           ),
         );
         anchor = await waiter.future.timeout(
@@ -442,9 +444,24 @@ final class PracticeSessionController extends ChangeNotifier {
       waitMode: _waitMode,
       resumeAtBeat: _resumeAtBeat,
       startPass: _resumePass,
+      pulse: (p.clicks?.spacingOf(0) ?? ClickBars.quarter) / 2,
     );
     phase = PracticePhase.running;
     _notify();
+  }
+
+  /// The clicks of this run. A held note ("Wait for me") moves the line
+  /// against the running stream, so a line that changes its meter keeps a
+  /// steady quarter there.
+  ClickBars? _clicks() {
+    final loop = loopRange;
+    final clicks = score.clicksFrom(
+      _barOf(_resumeAtBeat ?? loop?.start ?? 0),
+      loop: loop == null
+          ? null
+          : (first: _barOf(loop.start), last: _barOf(loop.end - 1)),
+    );
+    return _waitMode && (clicks?.lead.isNotEmpty ?? false) ? null : clicks;
   }
 
   void _onAnchor(MetronomeAnchor a) {
@@ -527,6 +544,7 @@ final class PracticeSessionController extends ChangeNotifier {
       now,
       beatsPerBar: p!.beatsPerBar,
       countInBeats: p.countInBeats,
+      clicks: p.clicks,
     );
     final step = transport.advance(m);
     displayBeat = step.displayBeat;
