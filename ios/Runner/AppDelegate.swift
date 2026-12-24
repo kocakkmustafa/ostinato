@@ -12,6 +12,7 @@ import video_player_avfoundation
   private var audioEnvironmentMethods: FlutterMethodChannel?
   private var sensitiveScreenMethods: FlutterMethodChannel?
   private let sensitiveCover = SensitiveScreenCover()
+  private var transparencySetting: TransparencySetting?
   private var midiInput: MidiInput?
 #if DEBUG
   private let virtualKeyboard = VirtualKeyboard()
@@ -103,6 +104,9 @@ import video_player_avfoundation
       cover.active = active
       result(nil)
     }
+    // O2-080: a new engine asks again; the old one gets no more calls.
+    transparencySetting = TransparencySetting(
+      channel: FlutterMethodChannel(name: TransparencySetting.channel, binaryMessenger: messenger))
     // O2-116: the installed version, for one line in Settings.
     FlutterMethodChannel(name: AppVersionReport.channel, binaryMessenger: messenger)
       .setMethodCallHandler { call, result in
@@ -180,6 +184,29 @@ final class SensitiveScreenCover {
   private func hide(_ scene: UIScene) {
     covers.removeValue(forKey: ObjectIdentifier(scene))?.removeFromSuperview()
   }
+}
+
+/// O2-080: "Reduce Transparency" of the iPhone, which Flutter does not report.
+/// Dart reads it once ("read") and is told of each change ("changed").
+final class TransparencySetting {
+  static let channel = "com.yulalab.ostinato/reduce_transparency"
+  private let center: NotificationCenter
+  private var token: NSObjectProtocol?
+
+  init(channel: FlutterMethodChannel, center: NotificationCenter = .default,
+       isOn: @escaping () -> Bool = { UIAccessibility.isReduceTransparencyEnabled }) {
+    self.center = center
+    channel.setMethodCallHandler { call, result in
+      guard call.method == "read" else { result(FlutterMethodNotImplemented); return }
+      result(isOn())
+    }
+    token = center.addObserver(forName: UIAccessibility.reduceTransparencyStatusDidChangeNotification,
+                               object: nil, queue: .main) { _ in
+      channel.invokeMethod("changed", arguments: isOn())
+    }
+  }
+
+  deinit { if let token = token { center.removeObserver(token) } }
 }
 
 /// O2-116: version and build number of the installed app, from its own bundle.
