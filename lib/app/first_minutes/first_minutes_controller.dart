@@ -150,7 +150,9 @@ final class FirstMinutesController extends ChangeNotifier {
 
   /// Asked only on the voice path, at the moment of use. A denial is a
   /// normal answer, never an error.
-  Future<void> requestVoice() async {
+  /// [closed] is asked right before the question (O2-057): false, and this tap
+  /// is over without an answer.
+  Future<void> requestVoice({Future<bool>? Function()? closed}) async {
     if (voiceBusy) return;
     voiceBusy = true;
     notifyListeners();
@@ -173,6 +175,7 @@ final class FirstMinutesController extends ChangeNotifier {
           !status.isGranted &&
           !status.isPermanentlyDenied &&
           !status.isRestricted) {
+        if (!(await closed?.call() ?? true)) return;
         status = await MicPermissionGate.request();
       }
       voiceOutcome = status.isGranted
