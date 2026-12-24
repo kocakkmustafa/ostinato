@@ -41,7 +41,7 @@
       "en": "On string 5, play the natural notes from A2 up to A3 at frets 0-2-3-5-7-8-10-12. Say the note name before each one. No click; take your time.",
       "tr": "5. telde La2'den La3'e doğal notaları 0-2-3-5-7-8-10-12. perdelerde çal. Her notadan önce adını söyle. Klik yok; acele etme."
     },
-    "sequence": "A2 B2 C3 D3 E3 F3 G3 A3",
+    "sequence": "A2 B2 C3 D3 | E3 F3 G3 A3",
     "pass": { "levelDefault": true }
   },
   "fallback": "selfCheck",

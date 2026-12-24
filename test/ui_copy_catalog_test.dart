@@ -32,6 +32,7 @@ import 'package:ostinato/app/screens/settings_copy.dart';
 import 'package:ostinato/app/screens/v1_home_copy.dart';
 import 'package:ostinato/app/tuner/tuner_copy.dart';
 import 'package:ostinato/app/ui_copy.dart';
+import 'package:ostinato/app/usage_events/usage_event_copy.dart';
 import 'package:ostinato/app/voice/voice_copy.dart';
 import 'package:ostinato/app/voice/voice_drill_copy.dart';
 import 'package:ostinato/app/voice/voice_parts_copy.dart';
@@ -69,6 +70,7 @@ void main() {
     'content/ui/ear-weak-points.json': EarWeakPointsCopy.all,
     'content/ui/ear-review-due.json': EarReviewDueCopy.all,
     'content/ui/crash-report.json': CrashReportCopy.all,
+    'content/ui/usage-events.json': UsageEventCopy.all,
     'content/ui/progress-sync.json': ProgressSyncCopy.all,
     'content/ui/account-removal.json': AccountRemovalCopy.all,
     'content/ui/midi-keyboard.json': MidiKeyboardCopy.all,

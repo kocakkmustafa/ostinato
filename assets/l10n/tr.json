@@ -12271,6 +12271,9 @@
 "78a1ebb679dc170c":"Sesi çal",
 "1817e5b42317b232":"Mikrofon izni verilmediği için ölçüm yapılmıyor. Metronom ve referans çalışır; akort aleti mikrofon ister. Ayarlar’dan izin verebilirsin.",
 "2c55a889a8d85237":"Geçiş hedef tempoda, ♩=80'de geçilir. Daha yavaş turlar pratik sayılır.",
-"4c863e59261916b0":"Çalıştığın her gün bir oturum sayılır. Uygulamanın dinlediği bir çalış, tek seferde en az bir dakika sürerse sayılır. Bitirdiğin soru seti, “yaptım” diye işaretlediğin ders ve “Uygulama dışında çaldım” işaretin de sayılır. Dondurma hakkı eksik kalan haftayı kendiliğinden korur; hedefi tutan her 5 hafta bir hak ekler. Bu bilgi cihazında kalır."
+"4c863e59261916b0":"Çalıştığın her gün bir oturum sayılır. Uygulamanın dinlediği bir çalış, tek seferde en az bir dakika sürerse sayılır. Bitirdiğin soru seti, “yaptım” diye işaretlediğin ders ve “Uygulama dışında çaldım” işaretin de sayılır. Dondurma hakkı eksik kalan haftayı kendiliğinden korur; hedefi tutan her 5 hafta bir hak ekler. Bu bilgi cihazında kalır.",
+"94000d2aa0512b0d":"Dört kullanım olayını Yula Lab'la paylaş",
+"a1505e3dbf71f37e":"Varsayılan olarak kapalı. Açıkken uygulama, şu dört şeyden biri olduğunda bunu Yula Lab'a bildirir: ilk dersini bitirdin, bundan sonraki yedinci günde uygulamayı açtın, seçtiğin abonelik başladı ya da “Satın almaları geri yükle” bir üyeliği geri getirdi. Her iletide olayın adı, uygulamanın adı ve sürümü, iOS ya da Android ve uygulama her baştan başlatıldığında yeniden üretilen, hiç kaydedilmeyen rastgele bir kod bulunur. Hesap bilgisi, ders, sonuç ya da kayıt gönderilmez. Uygulama bu cihazda ilk dersinin gününü, o yedinci günde ya da daha sonra uygulamayı ilk açışına kadar tutar; bir de ilk dersin yeniden sayılmaması için bir not tutar. Bunu kapatınca ikisi de silinir. O anda gönderilemeyen, sonra gönderilmez. Bu seçim çökme raporlarından ayrıdır.",
+"c99d0cec2939fd7f":"Yalnız giriş yapmış, 18 yaşında ya da daha büyük kişiler içindir. Çıkış yapınca ya da hesap değişince kapanır."
 }
 }
