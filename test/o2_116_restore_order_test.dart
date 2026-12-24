@@ -135,7 +135,7 @@ class _Plain extends LocalStorage {
   Future<void> removePersistedSession() async => disk.plain = null;
 }
 
-class _Marker implements SessionInstallMarkerStore {
+class _Marker implements SessionPlainMarkerStore {
   _Marker(this.disk, Directory root)
     : file = SessionInstallMarker(directory: root);
   final _Disk disk;
@@ -155,6 +155,10 @@ class _Marker implements SessionInstallMarkerStore {
   Future<bool> isSet() => _read(file.isSet);
   @override
   Future<bool> isSignedOut() => _read(file.isSignedOut);
+  @override
+  Future<bool> isPlain() => _read(file.isPlain);
+  @override
+  Future<void> markPlain() => _write(file.markPlain);
   @override
   Future<void> markSet() => _write(file.markSet);
   @override
@@ -519,6 +523,23 @@ void main() {
         expect(disk.plain, isNull);
       });
     }
+
+    run('a sign-out stays', () async {
+      disk.vaultReadFails = disk.vaultDeleteFails = disk.vaultWriteFails = true;
+      await start();
+      await signIn(_bob);
+      await start();
+      expect(person(), _bob);
+      await runtime.account.signOut();
+      await _settle();
+      await disk.quiet();
+      for (var i = 0; i < 4; i++) {
+        if (i == 2) disk.healthy();
+        await start();
+        expect(person(), isNull);
+        await disk.quiet();
+      }
+    });
 
     run('and cannot be changed', () async {
       disk.vaultReadFails = disk.vaultDeleteFails = disk.vaultWriteFails = true;

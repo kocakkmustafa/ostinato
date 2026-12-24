@@ -151,7 +151,7 @@ class _PlainDisk extends InMemorySharedPreferencesStore {
       (await getAll())['flutter.$_key'] as String?;
 }
 
-class _Marker implements SessionInstallMarkerStore {
+class _Marker implements SessionPlainMarkerStore {
   _Marker(this.process, this.file);
 
   final _Process process;
@@ -190,6 +190,15 @@ class _Marker implements SessionInstallMarkerStore {
     await _dawdle();
     _change(failWrite);
     await file.markSignedOut();
+  }
+
+  @override
+  Future<bool> isPlain() => file.isPlain();
+  @override
+  Future<void> markPlain() async {
+    await _settle();
+    _change(failWrite);
+    await file.markPlain();
   }
 
   @override
@@ -813,7 +822,6 @@ void main() {
 
   test('memory only: the note is tried again after a failed delete', () async {
     await signedIn(moved: true);
-    await launch(); // Only the vault holds the session now.
     await marker.clear();
     vault.failRead = true;
     final storage = await launch();
@@ -987,7 +995,6 @@ void main() {
     'a sign-out in a launch that could not decide leaves the note',
     () async {
       await signedIn(moved: true);
-      await launch(); // Only the vault holds the session now.
       support.listSync().forEach((f) => f.deleteSync());
       vault.failRead = true;
       final storage = await launch(); // memory only

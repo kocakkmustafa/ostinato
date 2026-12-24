@@ -428,12 +428,24 @@ final class _SignOutSafeStorage extends MotionMigratingSessionStorage
           _vouched = signOuts == _signOuts;
         } else if (inPlain) {
           _noted = false;
-          await marker.clear();
+          await _notePlain();
         }
       } catch (_) {
         // The note stays: the next launch asks for a new sign-in.
       }
     });
+  }
+
+  /// The next launch looks at both stores again.
+  Future<void> _notePlain() async {
+    if (marker case final SessionPlainMarkerStore store) {
+      try {
+        return await store.markPlain();
+      } catch (_) {
+        // Deleting the marker needs no space and leaves the same decision.
+      }
+    }
+    await marker.clear();
   }
 
   Future<bool> _vaultHolds(String record) async {
