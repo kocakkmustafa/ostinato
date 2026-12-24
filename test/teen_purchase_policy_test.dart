@@ -58,7 +58,7 @@ void main() {
     }
   });
 
-  // The paid and camera gates open the membership page (the app's
+  // The paid gate opens the membership page (the app's
   // OstinatoMembershipPage while Motion+ is not offered, else Core's), which
   // takes the policy from these calls (Core R4 tests that forwarding). Guard
   // the app side: each purchase entry point in the bootstrap passes it.
@@ -70,7 +70,6 @@ void main() {
       'MotionAccountPage(',
       'OstinatoMembershipPage(',
       'requireMotionPaidAccess(',
-      'requireMotionCameraAccess(',
     ]) {
       final start = source.indexOf(entry);
       expect(start, isNonNegative, reason: entry);

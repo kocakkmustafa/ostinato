@@ -4,7 +4,6 @@ import '../app_locale.dart';
 import '../app_theme.dart';
 import '../catalog_copy_tr.dart';
 
-import '../content.dart';
 import '../design/ostinato_theme.dart';
 import '../design/ostinato_tokens.dart';
 import '../design/widgets.dart';
@@ -13,82 +12,24 @@ import '../session_store.dart';
 import '../ui_copy.dart';
 import 'review_copy_tr.dart';
 
-/// Bir oturumun ÖLÇÜLMÜŞ özeti — Live ekranından taşınır, İCAT EDİLMEZ.
-/// `verdict`in "steady/improving/needs_focus" üçlüsü g4-prep ruleset'in
-/// `scoreDisplay.bandsUntilCalibration` ile AYNI sözcükler (K8/M-F-04).
+/// What the camera counted while a position was held (O2-077): the learner is
+/// compared with their OWN first position, so there is no share, no verdict and
+/// nothing about the teachers' band here.
 final class SessionSummary {
   const SessionSummary({
     required this.elapsedSeconds,
     required this.sampleCount,
     required this.outCount,
-    required this.history,
-    this.ownReference = false,
   });
 
   final int elapsedSeconds;
   final int sampleCount;
+
+  /// Kept only so the stored record's fields stay the same; never shown.
   final int outCount;
-  final List<double> history;
 
-  /// O2-077: the hold compared the learner with their OWN first position, so
-  /// the review says nothing about the teachers' band.
-  final bool ownReference;
-
-  /// HİÇ okunabilir kare yoksa oran YOK — `null`.
-  ///
-  /// ⚠️ Önceki hâli `sampleCount == 0 ? 1 : …` idi (O-070). Bir BÖLME-SIFIR
-  /// savunmasıydı ve sessizce **%100 bant-içi** anlamına geliyordu; oradan da
-  /// `verdict` **"Steady."** üretiyordu. Yani kamera hiç okunamadığında
-  /// (izin ortada reddedildi · sürekli karanlık · kadraj dışı) kullanıcı
-  /// SIFIR ölçümle OLUMLU bir hüküm görüyordu.
-  ///
-  /// Bu, ürünün en sert kuralının ihlaliydi: *düşük güvende hüküm yok.*
-  /// Live ekranı bunu zaten doğru yapıyor ("şu an göremiyorum"); Review
-  /// yapmıyordu. Savunmacı bir varsayılan, ölçülmemiş bir iddiaya dönüştü.
-  double? get insideShare =>
-      sampleCount == 0 ? null : 1 - outCount / sampleCount;
-
-  /// Okunabilir tek kare bile yok mu?
+  /// O-070: not one readable frame. The review then says so, never a zero.
   bool get nothingReadable => sampleCount == 0;
-
-  /// Sunum-katmanı özeti — ÖLÇÜM eşiği değil, ekranda üç betimleyici
-  /// arasında seçim yapan bir kural. Değerler (0.66 / 0.6°) tasarım
-  /// panelinin kendi seçimiyle AYNI.
-  ///
-  /// KARAR (koordinatör, 2026-08-06, HÜKÜM 2b): üçüncü kelime önce
-  /// "Needs focus." idi — TÜRETİLMEMİŞ bir kesme noktasının kullanıcıya
-  /// HÜKÜM CÜMLESİ üretmesiydi ve ailenin ton kuralını ("öğretmen gibi,
-  /// hakem gibi değil") ihlal ediyordu: "Steady." ÖLÇÜLEN OLGUYU betimler
-  /// (kabul edildi), "Needs focus." KİŞİYİ yargılar (hakem dili). Eşik
-  /// KALDI (üç betimleyici arasında seçim yapan sunum kuralı olarak), yalnız
-  /// kelime OLGUYA döndü: bandın DIŞINDA geçirilen süre, kullanıcının neye
-  /// "ihtiyacı" olduğuna dair bir hüküm DEĞİL.
-  String get verdict {
-    // DÖRDÜNCÜ HÂL (O-070): hüküm YOK. Üç betimleyici de bir ÖLÇÜME dayanır;
-    // ölçüm yoksa dördüncüsü de bir betimleyici değil, bir YOKLUK beyanıdır.
-    if (nothingReadable) return 'Nothing we could read.';
-    if (insideShare! > 0.66) return 'Steady.';
-    if (_improving()) return 'Improving.';
-    return 'Mostly outside the band.';
-  }
-
-  bool _improving() {
-    // ⚠️ Bu da bir savunma ve bir HÜKME besleniyor (O-071 taraması):
-    // 8 kareden az geçmişte "iyileşiyor mu" sorusu cevaplanamaz, `false`
-    // dönülür ve verdict "Mostly outside the band."a düşer. Yani AZ veriyle
-    // olumsuz bir hükme varılabiliyor. O-070'in tersi yönü ve daha hafifi:
-    // orada sıfır veri OLUMLU hüküm üretiyordu, burada az veri OLUMSUZ
-    // hükmü elemiyor. Sıfır hâli artık `nothingReadable` ile kesiliyor;
-    // 1-8 kare arası hâlâ hüküm alıyor — İSİMLİ SINIR, koordinatöre
-    // taşındı (eşik kararı: kaç kare bir hükmü hak eder?).
-    if (history.length <= 8) return false;
-    final int half = history.length ~/ 2;
-    double avg(List<double> a) => a.isEmpty
-        ? 0
-        : a.map((double v) => v.abs()).reduce((double x, double y) => x + y) /
-              a.length;
-    return avg(history.sublist(half)) < avg(history.sublist(0, half)) - 0.6;
-  }
 }
 
 /// OST-132: how long ago a session was, in the learner's CALENDAR days (the
@@ -112,11 +53,7 @@ final class SessionSummary {
 /// D14 (2026-08-16, O-153): "basit geçmiş listesi yeter" — tek satır,
 /// tek kayıt. Hangi DERS olduğunu adlandırmaz (ContentRepository lookup
 /// gerektirirdi, bu ekran onu almıyor); yalnız NE ZAMAN + NE OLDUĞU.
-String _lastSessionLine(
-  BuildContext context,
-  PersistedSession s, {
-  required bool ownReference,
-}) {
+String _lastSessionLine(BuildContext context, PersistedSession s) {
   final age = reviewAge(s.completedAt, DateTime.now());
   final String when = age.days >= 2
       ? localized(
@@ -145,67 +82,36 @@ String _lastSessionLine(
       <String, Object?>{'when': when},
     );
   }
-  if (ownReference) return when;
-  final int share = ((1 - s.outCount / s.sampleCount) * 100).round();
-  return ReviewCopyTr.template(
-    context,
-    'last.readable',
-    '{when} — inside the band in {share}% of readable samples; '
-        '{secs}s elapsed.',
-    <String, Object?>{'when': when, 'share': share, 'secs': s.elapsedSeconds},
-  );
+  return when;
 }
 
 /// Özet — "neyi ölçemedik" ZORUNLU ve EŞİT AĞIRLIKLI (§6/⑫).
 class ReviewScreenRoute extends StatelessWidget {
   const ReviewScreenRoute({
     super.key,
-    required Discipline discipline,
-    required Lesson lesson,
-    required this.hue,
+    required this.disciplineId,
+    required this.disciplineName,
+    required this.lessonId,
+    required this.lessonName,
+    required this.instrumentGap,
     required this.summary,
+    required this.onDone,
     this.previousSession,
-  }) : disciplineId = null,
-       disciplineName = null,
-       lessonId = null,
-       lessonName = null,
-       _discipline = discipline,
-       _lesson = lesson,
-       instrumentGap = null,
-       onDone = null;
+  });
 
-  /// A v1 course lesson (not in `library.json`): the ids and display names it
-  /// actually uses. [onDone] replaces the default pop-to-root.
-  const ReviewScreenRoute.v1({
-    super.key,
-    required String this.disciplineId,
-    required String this.disciplineName,
-    required String this.lessonId,
-    required String this.lessonName,
-    required String this.instrumentGap,
-    required this.hue,
-    required this.summary,
-    required VoidCallback this.onDone,
-    this.previousSession,
-  }) : _discipline = null,
-       _lesson = null;
-
-  final Discipline? _discipline;
-  final Lesson? _lesson;
-  final String? disciplineId;
-  final String? disciplineName;
-  final String? lessonId;
-  final String? lessonName;
-  final String? instrumentGap;
-  final VoidCallback? onDone;
-  final InstrumentHue hue;
+  final String disciplineId;
+  final String disciplineName;
+  final String lessonId;
+  final String lessonName;
+  final String instrumentGap;
   final SessionSummary summary;
+  final VoidCallback onDone;
 
   /// D14 (2026-08-16, O-153): İLK oturumda `null` çözülür — bir öncekinin
   /// YOKLUĞU, bilinmeyen bir değer DEĞİL, gerçek bir hâl (H-20 dersi:
   /// bu iki durum ekranda AYRI çizilmeli, "0" ile "hiç yok" aynı kutuya
   /// düşmemeli). H-45 (O-154): `Future` — bu ekran artık kendi depo
-  /// okumasını BEKLEMEDEN doğar (`live_screen.dart`), okuma bittiğinde
+  /// okumasını BEKLEMEDEN doğar, okuma bittiğinde
   /// `FutureBuilder` kartı SONRADAN çizer; hata ile biterse kart hiç
   /// çizilmez (çökme yok, yalnız sessiz eksiklik — kabul edilen sınır
   /// aynı: geçmiş kartı SONUÇ yüzeyinin bir eklentisi, önkoşulu değil).
@@ -214,16 +120,7 @@ class ReviewScreenRoute extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final p = OstinatoPalette.of(context);
-    final String discId = _discipline?.id ?? disciplineId!;
-    final String discName = _discipline?.displayName ?? disciplineName!;
-    final String lessId = _lesson?.id ?? lessonId!;
-    final String lessName = _lesson?.displayName ?? lessonName!;
-    final String gap = _discipline?.instrumentSpecificGap ?? instrumentGap!;
-    final hue = p.instrument(discId);
-    void done() => onDone != null
-        ? onDone!()
-        : Navigator.of(context).popUntil((Route<void> r) => r.isFirst);
-    final ownReadable = summary.ownReference && !summary.nothingReadable;
+    final hue = p.instrument(disciplineId);
     final int secs = summary.elapsedSeconds < 1 ? 1 : summary.elapsedSeconds;
     final List<String> gaps = <String>[
       ReviewCopyTr.text(
@@ -235,21 +132,18 @@ class ReviewScreenRoute extends StatelessWidget {
       ReviewCopyTr.text(
         context,
         'gap.scope',
-        'Anything outside what this lesson measures — trunk alignment only; '
-            'no other joint carries a verdict here.',
+        'Anything outside what this lesson watches. The camera only looks '
+            'for a lean from your first position and judges nothing else.',
       ),
-      ReviewCopyTr.text(
-        context,
-        'gap.arms',
-        'Your arms. If shown live elsewhere, they are measured and never '
-            'marked — the teachers we recorded disagree by too much to call '
-            'a difference an error.',
-      ),
-      // 4. kalem ÇALGIYA ÖZEL ve VERİDEN gelir (DESIGN-AHEAD-OF-CODE §2.1'in
+      // Son kalem ÇALGIYA ÖZEL ve VERİDEN gelir (DESIGN-AHEAD-OF-CODE §2.1'in
       // eksik maddesi). Burada elle yazılsaydı üç çalgı için üç `if` olurdu
       // ve dördüncü çalgı eklendiğinde sessizce eksik kalırdı.
-      if (gap.isNotEmpty)
-        catalogCopy(context, '$discId.instrumentSpecificGap', gap),
+      if (instrumentGap.isNotEmpty)
+        catalogCopy(
+          context,
+          '$disciplineId.instrumentSpecificGap',
+          instrumentGap,
+        ),
     ];
 
     return Scaffold(
@@ -271,7 +165,7 @@ class ReviewScreenRoute extends StatelessWidget {
                   GlassIconButton(
                     icon: '✕',
                     semanticLabel: localized(context, 'Done', 'Bitti'),
-                    onTap: done,
+                    onTap: onDone,
                   ),
                   // Flexible: 3,0x ölçekte uzun dil başlığı (de) komşu 48 px'lik
                   // iki kutu arasına sığmayınca satıra bölünür, taşmaz.
@@ -283,7 +177,7 @@ class ReviewScreenRoute extends StatelessWidget {
               ),
               const SizedBox(height: OstinatoSpace.lgPlus),
               Text(
-                catalogName(context, lessId, lessName),
+                catalogName(context, lessonId, lessonName),
                 style: hankenText(
                   size: OstinatoType.headingPlus,
                   weight: FontWeight.w600,
@@ -298,7 +192,7 @@ class ReviewScreenRoute extends StatelessWidget {
                 // ile ÖLÇÜLEN süre farklı şeyler; ikisini tek kelimeyle
                 // ("measured") anlatmak, ölçülmemiş süreyi ölçülmüş
                 // gösteriyordu.
-                '${summary.nothingReadable ? localized(context, "{v0} S ELAPSED · NOTHING READ", "{v0} SN GEÇTİ · ÖLÇÜM YOK", values: {"v0": secs}) : localized(context, "{v0} S ELAPSED · {v1} READABLE SAMPLES", "{v0} SN GEÇTİ · {v1} OKUNABİLİR ÖRNEK", values: {"v0": secs, "v1": summary.sampleCount})} · ${catalogUpperName(context, discId, discName)} · '
+                '${summary.nothingReadable ? localized(context, "{v0} S ELAPSED · NOTHING READ", "{v0} SN GEÇTİ · ÖLÇÜM YOK", values: {"v0": secs}) : localized(context, "{v0} S ELAPSED · {v1} READABLE SAMPLES", "{v0} SN GEÇTİ · {v1} OKUNABİLİR ÖRNEK", values: {"v0": secs, "v1": summary.sampleCount})} · ${catalogUpperName(context, disciplineId, disciplineName)} · '
                 '${localized(context, 'NO SCORE', 'PUAN YOK')}',
                 style: monoText(),
               ),
@@ -318,23 +212,17 @@ class ReviewScreenRoute extends StatelessWidget {
                       color: hue.ink,
                     ),
                     const SizedBox(height: OstinatoSpace.xsPlus),
-                    if (!ownReadable) ...[
+                    if (summary.nothingReadable) ...[
                       Text(
-                        ReviewCopyTr.verdict(context, summary.verdict),
+                        ReviewCopyTr.text(
+                          context,
+                          'verdict.none',
+                          'Nothing we could read.',
+                        ),
                         key: const Key('review-verdict'),
                         style: hankenText(
                           size: OstinatoType.headingPlus,
                           weight: FontWeight.w600,
-                        ),
-                      ),
-                      const SizedBox(height: OstinatoSpace.md),
-                      SizedBox(
-                        height: OstinatoSize.graph,
-                        child: CustomPaint(
-                          painter: _CurvePainter(
-                            history: summary.history,
-                            color: p.ink,
-                          ),
                         ),
                       ),
                       const SizedBox(height: OstinatoSpace.md),
@@ -343,9 +231,7 @@ class ReviewScreenRoute extends StatelessWidget {
                     // Yokluk kendi cümlesini taşır; ölçüm cümlesinin içine
                     // sıfır koymak, ölçülmemiş olanı ölçülmüş gibi biçimler.
                     Text(
-                      ownReadable
-                          ? uiText(context, CameraLessonCopy.reviewOwn)
-                          : summary.nothingReadable
+                      summary.nothingReadable
                           ? ReviewCopyTr.text(
                               context,
                               'body.none',
@@ -354,19 +240,7 @@ class ReviewScreenRoute extends StatelessWidget {
                                   'and not a verdict. The camera never gave us a '
                                   'trunk line we trusted enough to measure.',
                             )
-                          : ReviewCopyTr.template(
-                              context,
-                              'body.readable',
-                              'Your trunk stayed inside the teachers’ band in '
-                                  '{share}% of readable samples. That is the whole '
-                                  'of it: the share of readable samples inside '
-                                  'the band and the shape of the line above. No '
-                                  'weighting, no composite, nothing hidden behind '
-                                  'a single figure.',
-                              <String, Object?>{
-                                'share': (summary.insideShare! * 100).round(),
-                              },
-                            ),
+                          : uiText(context, CameraLessonCopy.reviewOwn),
                       key: const Key('review-measured-body'),
                       style: hankenText(
                         size: OstinatoType.smallPlus,
@@ -463,11 +337,7 @@ class ReviewScreenRoute extends StatelessWidget {
                                   ),
                                   const SizedBox(height: OstinatoSpace.xsPlus),
                                   Text(
-                                    _lastSessionLine(
-                                      context,
-                                      prev,
-                                      ownReference: summary.ownReference,
-                                    ),
+                                    _lastSessionLine(context, prev),
                                     key: const Key('review-last-session-note'),
                                     style: hankenText(
                                       size: OstinatoType.smallPlus,
@@ -599,39 +469,10 @@ class ReviewScreenRoute extends StatelessWidget {
                   ],
                 ),
               ),
-              const SizedBox(height: OstinatoSpace.lg),
-              Container(
-                padding: const EdgeInsets.all(OstinatoSpace.lg),
-                decoration: BoxDecoration(
-                  color: p.controlSurface,
-                  borderRadius: BorderRadius.circular(OstinatoRadius.lg),
-                ),
-                // DÜZELTME (koordinatör, 2026-08-06, M-F-186): "yet"
-                // çıkarıldı — bir zaman taahhüdüydü. Kalan cümle bugünün
-                // OLGUSUNU söylüyor, gelecek vaat etmiyor.
-                child: Text(
-                  ReviewCopyTr.text(
-                    context,
-                    'sharing',
-                    'Sharing a skeleton-render report is not wired in this '
-                        'build. Raw video never leaves this device either way — '
-                        'there is simply no report to send.',
-                  ),
-                  // H-44 (2026-08-16): İNECEK KALEM — bir paylaşım/dışa
-                  // aktarma yolu (skeleton-render'ı PNG/PDF olarak
-                  // biriktirip göndermek) inşa edilirse bu cümle YALAN olur.
-                  // O gün bu metin ADIYLA güncellenmeli, sessizce bırakılmaz.
-                  key: const Key('review-sharing-gap-note'),
-                  style: hankenText(
-                    size: OstinatoType.captionPlus,
-                    color: OstinatoPalette.of(context).textMuted,
-                  ),
-                ),
-              ),
               const SizedBox(height: OstinatoSpace.xlMinus),
               PrimaryButton(
                 label: localized(context, 'Done', 'Bitti'),
-                onPressed: done,
+                onPressed: onDone,
               ),
             ],
           ),
@@ -639,55 +480,4 @@ class ReviewScreenRoute extends StatelessWidget {
       ),
     );
   }
-}
-
-class _CurvePainter extends CustomPainter {
-  const _CurvePainter({required this.history, required this.color});
-  final Color color;
-  final List<double> history;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    // 🔴 O-071: burada `history.isEmpty ? const <double>[3, 3.4, 3.1] : history`
-    // vardı — geçmiş BOŞKEN UYDURMA üç değer çizdiriyordu ve makul görünen
-    // bir eğri üretiyordu. O-070'te "tek kare okuyamadık" cümlesini yazdım,
-    // ve tam üstünde bu eğri çizilmeye devam ediyordu.
-    //
-    // Ailenin EN SERT kuralı: sahte veri YOK. Ve bu, O-070'in verdict
-    // kusuruyla AYNI `? :` savunma deseninden doğdu — *aynı eksik yapı, iki
-    // farklı kusur sınıfı* (koordinatör, J-156 sınıfı): biri ölçülmemişi
-    // HÜKME çevirdi, öteki ölçülmemişi ÇİZGİYE çevirdi.
-    //
-    // Boş geçmiş artık HİÇBİR ŞEY çizmez. Yokluğun görseli boşluktur.
-    if (history.isEmpty) return;
-    final List<double> h = history;
-    final double maxAbs = h
-        .map((double v) => v.abs())
-        .fold(1.0, (double a, double b) => a > b ? a : b);
-    final Path path = Path();
-    for (int i = 0; i < h.length; i++) {
-      final double x = h.length <= 1 ? 0 : (i / (h.length - 1)) * size.width;
-      final double y =
-          size.height -
-          (h[i].abs() / (maxAbs < 1 ? 1 : maxAbs)).clamp(0, 1) * size.height;
-      if (i == 0) {
-        path.moveTo(x, y);
-      } else {
-        path.lineTo(x, y);
-      }
-    }
-    canvas.drawPath(
-      path,
-      Paint()
-        ..color = color
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 2
-        ..strokeCap = StrokeCap.round
-        ..strokeJoin = StrokeJoin.round,
-    );
-  }
-
-  @override
-  bool shouldRepaint(covariant _CurvePainter old) =>
-      old.history != history || old.color != color;
 }

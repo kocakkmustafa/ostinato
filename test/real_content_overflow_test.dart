@@ -10,8 +10,6 @@ import 'package:ostinato/app/screens/lesson_demo_screen.dart';
 import 'package:ostinato/app/screens/lesson_locked_screen.dart';
 import 'package:ostinato/app/screens/lesson_scored_screen.dart';
 import 'package:ostinato/app/screens/library_screen.dart';
-import 'package:ostinato/app/screens/live_screen.dart';
-import 'package:ostinato_posture/ostinato_posture.dart';
 
 /// GERÇEK library.json metniyle taşma (RenderFlex overflow) taraması.
 ///
@@ -103,23 +101,6 @@ void main() {
               LessonScoredScreenRoute(discipline: d, lesson: l, hue: hue),
           };
           await pumpNoOverflow(t, screen, '$id/${l.id} (${l.kind.name})');
-
-          if (l.kind == LessonKind.guide || l.kind == LessonKind.scored) {
-            final FakePoseSource src = FakePoseSource(<double?>[3.0]);
-            await t.pumpWidget(harness(LiveScreenRoute(
-              discipline: d,
-              lesson: l,
-              hue: hue,
-              source: src,
-              skipCountdown: true,
-            )));
-            await t.pump();
-            await t.pump();
-            expect(t.takeException(), isNull,
-                reason: '$id/${l.id} Live başlığı taştı — '
-                    '"${l.displayName}" (${l.displayName.length} karakter)');
-            await src.dispose();
-          }
         }
       }
     });

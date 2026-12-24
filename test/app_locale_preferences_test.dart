@@ -287,12 +287,11 @@ void main() {
     );
   });
 
-  test('all seven plural IDs select categories and preserve source fallback', () {
-    expect(appMessagePluralSources.length, 7);
+  test('all six plural IDs select categories and preserve source fallback', () {
+    expect(appMessagePluralSources.length, 6);
     final countNames = <String, String>{
       'd1dd39c6c2708a07': 'v2',
       'bf71276795357a3e': 'v0',
-      'd20233581ed29705': 'v0',
       '1e1a87f93ef87382': 'v0',
       'efc600bca7e1b87c': 'v0',
       'a0d2a51dd25b63d6': 'v2',
@@ -501,10 +500,17 @@ void main() {
     // O2-158: 171 texts of the voice drills, tests and reading, and two part
     // names with their own words: + 173 = 12249. Ten texts are new for old.
     // Both together: 12249 + 3 = 12252.
+    // O2-078: 19 new texts, 49 of the removed screens out, 4 more for
+    // deleting the camera summaries: 12079 + 23 - 49 = 12053.
+    // One text left without a user by the removed screens is out: 12052.
+    // Both together (counted): 12252 - 27 = 12225.
+    // O2-091: one progress text for sync off and on instead of two: 12051.
+    // With the branch before it (counted): 12224.
     // O2-164 adds 53 (PianoCopy: the piano line page): 12076 + 53 = 12129.
     // Both together: 12129 + 3 = 12132.
     // With O2-158: 12252 + 53 = 12305.
-    expect(appMessageIds, hasLength(12305));
+    // With O2-078 and O2-091 (counted): 12224 + 53 = 12277.
+    expect(appMessageIds, hasLength(12277));
     final ids = appMessageIds.values.toSet();
     for (final locale in ostinatoSupportedLocales) {
       final tag = canonicalLanguageTag(locale);

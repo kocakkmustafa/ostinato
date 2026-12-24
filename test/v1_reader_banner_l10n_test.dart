@@ -11,6 +11,8 @@ import 'package:ostinato/app/app_locale.dart';
 import 'package:ostinato/app/app_translation_catalog.dart';
 import 'package:ostinato/app/app_message_ids.dart';
 import 'package:ostinato/app/curriculum/v1_lesson.dart';
+import 'package:ostinato/app/practice/camera/camera_lesson.dart';
+import 'package:ostinato/app/practice/camera/camera_lesson_copy.dart';
 import 'package:ostinato/app/practice/loop/practice_progress_store.dart';
 import 'package:ostinato/app/practice/loop/v1_course_catalog.dart';
 import 'package:ostinato/app/practice/loop/v1_course_copy.dart';
@@ -43,13 +45,19 @@ List<V1Lesson> _bundled() => [
 
 Map<String, dynamic> _catalog(String tag) => l10nMessages(tag);
 
-const _banners = <V1LessonAvailability, UiCopy>{
-  V1LessonAvailability.selfCheck: V1CourseCopy.bannerSelfCheck,
-  V1LessonAvailability.selfCheckLesson: V1CourseCopy.bannerSelfCheckLesson,
-  V1LessonAvailability.camera: V1CourseCopy.bannerCamera,
-  V1LessonAvailability.drillSoon: V1CourseCopy.bannerDrill,
-  V1LessonAvailability.held: V1CourseCopy.bannerHeld,
-  V1LessonAvailability.tuner: V1CourseCopy.bannerTuner,
+/// The camera lessons have a banner for each part (O2-078); every other
+/// availability has one.
+const _banners = <(V1LessonAvailability, CameraPart?), UiCopy>{
+  (V1LessonAvailability.selfCheck, null): V1CourseCopy.bannerSelfCheck,
+  (V1LessonAvailability.selfCheckLesson, null):
+      V1CourseCopy.bannerSelfCheckLesson,
+  (V1LessonAvailability.camera, CameraPart.trunkHint):
+      CameraLessonCopy.bannerHint,
+  (V1LessonAvailability.camera, CameraPart.mirror):
+      CameraLessonCopy.mirrorBanner,
+  (V1LessonAvailability.drillSoon, null): V1CourseCopy.bannerDrill,
+  (V1LessonAvailability.held, null): V1CourseCopy.bannerHeld,
+  (V1LessonAvailability.tuner, null): V1CourseCopy.bannerTuner,
 };
 
 void main() {
@@ -58,15 +66,24 @@ void main() {
 
   for (final tag in ['de', 'ar']) {
     final messages = _catalog(tag);
-    for (final MapEntry(key: availability, value: banner) in _banners.entries) {
-      testWidgets('${availability.name} banner is translated ($tag)', (
-        tester,
-      ) async {
+    // No bundled lesson shows this one any more; it stays for a camera lesson
+    // without a part in this build.
+    test('camera banner without a part is translated ($tag)', () {
+      final id = appMessageIds[V1CourseCopy.bannerCamera];
+      expect(messages[id], isA<String>());
+      expect(messages[id], isNot(V1CourseCopy.bannerCamera.$1));
+    });
+    for (final MapEntry(key: (availability, part), value: banner)
+        in _banners.entries) {
+      final name = [availability.name, ?part?.name].join(' ');
+      testWidgets('$name banner is translated ($tag)', (tester) async {
         tester.view.physicalSize = const Size(800, 4000);
         tester.view.devicePixelRatio = 1;
         addTearDown(tester.view.reset);
         final lesson = course.lessons.firstWhere(
-          (l) => l.availability == availability,
+          (l) =>
+              l.availability == availability &&
+              v1CameraLessons[l.id]?.part == part,
         );
         await tester.pumpWidget(
           MaterialApp(

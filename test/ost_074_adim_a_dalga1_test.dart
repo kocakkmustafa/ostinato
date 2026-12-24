@@ -31,7 +31,16 @@ void main() {
       final task = (_lesson('gtr-s1-m01-02')['practice'] as Map)['task'] as Map;
       expect(task['en'], isNot(contains('guitar angle')));
       expect(task['tr'], isNot(contains('gitar açısı')));
-      expect(task['en'], contains('hint about your upper body, then tick'));
+      // O2-078: the camera is optional, so the task promises no hint at all.
+      expect(
+        task['en'],
+        isNot(matches(RegExp('hint|camera', caseSensitive: false))),
+      );
+      expect(
+        task['tr'],
+        isNot(matches(RegExp('ipucu|kamera', caseSensitive: false))),
+      );
+      expect(task['en'], endsWith('Then tick the checklist.'));
     });
 
     test('gtr-s1-m01-03 errors promise no hint and no "I can\'t see"', () {

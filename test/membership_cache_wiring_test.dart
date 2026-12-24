@@ -560,27 +560,5 @@ void main() {
       await _untilRenewed(launch);
       await launch.close();
     });
-
-    testWidgets('the camera gate is not bypassed by a remembered answer', (
-      tester,
-    ) async {
-      await tester.runAsync(() => disk.write(_record(at: DateTime.now())));
-      final launch = (await tester.runAsync(() => _Launch.start(dir)))!;
-      await tester.pumpWidget(
-        const MaterialApp(
-          home: Scaffold(body: SizedBox(key: Key('host'))),
-        ),
-      );
-      final context = tester.element(find.byKey(const Key('host')));
-      // Camera practice is closed in this release whatever is remembered, and
-      // the gate never asks the server for it.
-      final camera = await tester.runAsync(
-        () => launch.connection.requireCameraAccess!(context),
-      );
-      expect(camera, isFalse);
-      expect(launch.server.membershipCalls, 0);
-      await tester.pumpWidget(const SizedBox());
-      await tester.runAsync(launch.close);
-    });
   });
 }
