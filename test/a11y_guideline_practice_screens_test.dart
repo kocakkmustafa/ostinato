@@ -168,7 +168,7 @@ void main() {
       title: 'A comfortable sitting position',
       holdSeconds: 60,
       lessonId: 'gtr-s1-m01-02',
-      source: FakePoseSource(<double?>[3.0, 3.0]),
+      source: () => FakePoseSource(<double?>[3.0, 3.0]),
       contract: Future.value(guitar),
     ),
     'ayna-tutma': () => MirrorHoldScreen(
@@ -183,7 +183,6 @@ void main() {
       seed: 1,
       setupStore: MemorySetupProfileStore(),
       controllerFactory: Rig05f().factory,
-      cameraLessonsOpen: true,
       mirrorCamera: _Mirror.new,
     ),
     'ders-okuyucu': () => V1LessonReaderScreen(

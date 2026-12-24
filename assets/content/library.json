@@ -20,9 +20,9 @@
    "status": "live",
    "rulesetId": "guitar",
    "starterLessonId": "guitar.foundations.posture",
-   "_why_starter": "2026-12-11 (YENI-41) DEGISTI: baslangic dersi guitar.foundations.camera_space idi; 2.0'da kamera yolu kapali (ostinatoCameraLessonsOpen=false, ostinatoCameraPracticeAvailable=false), kurulum dersi ise kamera dersi. Acilista kapali bir kamera dersine yonlendirmek yaniltici oldugundan baslangic `posture` (Sitting posture; scored sinif, canli kamera yolu kapaliyken kayitli referans olarak acilir, kurulum/kamera dersi degil) oldu; `teacher_range` 2x yazi olceginde basligi kirpildigi icin secilmedi; testi: test/library_starters_test.dart 'YENI-41'. Asagidaki eski gerekce tarihsel kayit olarak durur. ONAYLI TASARIMDAN, secilmedi: `Ostinato.dc.html` satir 133-145 + 982-986 'START HERE' seridini UC calgidan UCER ders olarak veriyor ve gitarin kalemi 'Camera and space'. Kimlik burada, EKRANDA DEGIL (kapi: validate_starters.py) — cunku hangi dersin giris kapisi oldugu bir ICERIK karari, ve ekran kodunda gomulu olsaydi gozden gecirilemezdi (ayni gerekce: honesty.instrumentSpecificGap).",
+   "_why_starter": "2026-12-11 (YENI-41) DEGISTI: baslangic dersi guitar.foundations.camera_space idi; canli puanlama yolu 2.0'dan cikarildi (O2-078) ve bu sayfalar okunacak notlardir. Baslangic `posture` (Sitting posture): sayfa kayitli referansi gosterir ve gercek oturus dersine (gtr-s1-m01-02) gecirir; `teacher_range` 2x yazi olceginde basligi kirpildigi icin secilmedi; testi: test/library_starters_test.dart 'YENI-41'. Asagidaki eski gerekce tarihsel kayit olarak durur. ONAYLI TASARIMDAN, secilmedi: `Ostinato.dc.html` satir 133-145 + 982-986 'START HERE' seridini UC calgidan UCER ders olarak veriyor ve gitarin kalemi 'Camera and space'. Kimlik burada, EKRANDA DEGIL (kapi: validate_starters.py) — cunku hangi dersin giris kapisi oldugu bir ICERIK karari, ve ekran kodunda gomulu olsaydi gozden gecirilemezdi (ayni gerekce: honesty.instrumentSpecificGap).",
    "_why_starter_kindNote": "Bu ders `guide` sinifinda (focus=setup, olcum iddiasi YOK); san ve piyanonunki `scored`. Uclu AYNI sinifta DEGIL ve bu bir kusur degil tasarimin secimi: ilk adim gitarci icin kurulum, otekiler icin olcumun ne oldugunu gosteren ders. Sinif farki gizlenmedi, yazildi.",
-   "blurb": "Put your phone where it can see you sitting with your guitar. We check your sitting posture against how real teachers sit. These posture lessons do not use microphone input, so every judgement comes from the camera.",
+   "blurb": "Guitar posture references and written lessons. These posture pages do not use the camera or the microphone.",
    "honesty": {
     "measured": [
      "Trunk alignment while sitting — checked against 7 independent guitar teachers who agree to within 2.24 degrees of each other, and that agreement is attested against the recorded reference we built from them"
@@ -50,7 +50,7 @@
      "id": "guitar.foundations",
      "displayName": "Foundations",
      "level": "beginner",
-     "goal": "Set up your space, sit the way real guitar teachers sit, and learn which eight open chords this course covers. Your posture is checked live; the chord work is described, not heard — there is no microphone input in these posture lessons.",
+     "goal": "Set up your space, read the guitar posture references, and learn which eight open chords the notes describe. These posture pages do not use the camera or the microphone.",
      "estimatedMinutes": 61,
      "lessons": [
       {
@@ -152,7 +152,7 @@
        "techniques": [],
        "focus": "setup",
        "minutes": 4,
-       "_why_unlocked": "OLCUM IDDIASI YOK — saf yonerge dersi (camera_space ile ayni sinif). Hicbir metrige, referansa veya kapiya bagli degil. Icerigi UYDURULMADI: setup_check_screen.dart'in GERCEK asamalarini (framingError · lowLight · ok) ve onlarin ekranda yazili gerekcelerini anlatir — yani kullanicinin zaten karsilasacagi davranisin izahi."
+       "_why_unlocked": "OLCUM IDDIASI YOK — saf yonerge dersi (camera_space ile ayni sinif). Hicbir metrige, referansa veya kapiya bagli degil. Telefonun yerini anlatir ve oturus dersine gecirir (O2-078; eski kurulum denetimi ekrani kaldirildi)."
       },
       {
        "id": "guitar.foundations.strum_timing",

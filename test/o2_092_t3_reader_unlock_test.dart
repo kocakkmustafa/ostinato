@@ -69,7 +69,6 @@ Future<void> _pump(
             checks: _Checks(),
             existing: existing,
             courseState: state,
-            cameraLessonsOpen: false,
           ),
         ),
       ),

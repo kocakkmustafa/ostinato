@@ -22,12 +22,12 @@ import '../../piano/piano_task_screen.dart';
 import '../../retention/weekly_goal.dart';
 import '../../retention/weekly_goal_store.dart';
 import '../../screens/settings_copy.dart';
+import '../../ostinato_release_policy.dart';
 import '../../ui_copy.dart';
 import '../../drill/drill_copy.dart';
 import '../../drill/drill_generator.dart' show supportsDrill;
 import '../../drill/drill_screen.dart';
 import '../../account_connection.dart';
-import '../../ostinato_release_policy.dart';
 import '../camera/camera_hold_screen.dart';
 import '../camera/camera_lesson.dart';
 import '../camera/camera_lesson_copy.dart';
@@ -75,7 +75,6 @@ class V1LessonReaderScreen extends StatefulWidget {
     this.hasNextLesson = false,
     this.tuner,
     this.testFlow,
-    this.cameraLessonsOpen = ostinatoCameraLessonsOpen,
     this.cameraSource,
     this.mirrorCamera,
     this.sessionStore,
@@ -96,9 +95,6 @@ class V1LessonReaderScreen extends StatefulWidget {
   /// Section progress of test-flow checkpoints; defaults to the account's
   /// local store.
   final TestFlowProgress? testFlow;
-
-  /// K8: whether this build runs the camera part of camera lessons.
-  final bool cameraLessonsOpen;
 
   /// The camera lesson's pose source; defaults to the device camera.
   final PoseSource Function()? cameraSource;
@@ -259,7 +255,6 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
   /// is one half of the lesson; the checklist is the other, so it does not
   /// complete the lesson on its own.
   bool get _cameraDrill =>
-      widget.cameraLessonsOpen &&
       _l.availability == V1LessonAvailability.camera &&
       switch (_l.lesson.practice.anyDrill) {
         final drill? => supportsDrill(drill),
@@ -285,9 +280,37 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
 
   /// K8: the camera part this build runs for this lesson, if any.
   CameraLesson? get _camera =>
-      widget.cameraLessonsOpen && _l.availability == V1LessonAvailability.camera
+      _l.availability == V1LessonAvailability.camera
       ? v1CameraLessons[_l.id]
       : null;
+
+  /// The optional mirror rehearsal of a lesson whose practice this build does
+  /// not measure yet: the practice screen, which carries the same card, does
+  /// not open for it (O2-078, `gtr-s2-m06-01`).
+  MirrorRehearsal? get _rehearsal => v1MirrorRehearsals[_l.id];
+  bool _mirrorOpening = false;
+
+  Future<void> _openRehearsal(MirrorRehearsal rehearsal) async {
+    if (_mirrorOpening) return;
+    _mirrorOpening = true;
+    try {
+      // The reference audio and the camera screen never overlap.
+      if (_listen.busy) await _listen.stop();
+      if (!mounted || ModalRoute.of(context)?.isCurrent != true) return;
+      await openMirrorHold(
+        context,
+        title: _l.lesson.title.of(context),
+        holdSeconds: rehearsal.holdSeconds,
+        camera: widget.mirrorCamera,
+        liveLine: rehearsal.focus.liveLine,
+        timeUpLine: CameraLessonCopy.rehearsalTimeUp,
+        deniedLine: CameraLessonCopy.rehearsalDenied,
+        unavailableLine: CameraLessonCopy.rehearsalUnavailable,
+      );
+    } finally {
+      _mirrorOpening = false;
+    }
+  }
 
   /// A lesson that is only a drill: no playing or singing part.
   bool get _drillOnly => _l.lesson.practice.measurement.every((m) => m == 'D');
@@ -856,6 +879,24 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
                     ),
                   ]),
               },
+            if (_rehearsal case final rehearsal?)
+              section(uiText(context, CameraLessonCopy.mirrorSection), [
+                Text(
+                  uiText(
+                    context,
+                    rehearsal.focus.intro,
+                    values: {'v0': rehearsal.holdSeconds},
+                  ),
+                  style: body,
+                ),
+                const SizedBox(height: OstinatoSpace.sm),
+                OutlinedButton.icon(
+                  key: const Key('v1-reader-mirror-rehearsal'),
+                  onPressed: () => unawaited(_openRehearsal(rehearsal)),
+                  icon: const Icon(Icons.videocam_outlined),
+                  label: Text(uiText(context, CameraLessonCopy.mirrorStart)),
+                ),
+              ]),
             if (lesson.referenceAudio.kinds.isNotEmpty &&
                 !_isTuner &&
                 _voice == null &&

@@ -66,7 +66,7 @@ Common read-only first checks for every type:
 - Record: migration name, what broke, fix migration name, whether data was lost.
 
 ### 3.5 Parental-consent mail not sending
-- Today: `ostinatoParentalConsentEnabled` is `false` (`lib/app/ostinato_release_policy.dart:114`), so the app makes no consent request and an under-13 sign-up stays blocked. This incident can only occur after the founder opens that flag.
+- Today: `ostinatoParentalConsentEnabled` is `false` (`lib/app/ostinato_release_policy.dart`), so the app makes no consent request and an under-13 sign-up stays blocked. This incident can only occur after the founder opens that flag.
 - Shows up (when open): the parent says no mail came; the function answers 503 `mail_unavailable` (`core:supabase/functions/motion-parental-consent/index.ts:463`) and logs `motion_consent_mail_failed` with the missing variable name, never a value (`:99-106`, `:116-126`).
 - First checks: the function logs (founder, dashboard) for that event; the issue text names the missing key, for example `missing:MOTION_SMTP_HOST` (`core:supabase/functions/_shared/motion_smtp.ts:113-116`). Fixed limits that may answer "too soon" or "daily limit" instead (`index.ts:343-346`).
 - Containment: the founder sets the flag back by a new build only; there is no remote switch. The gate fails closed, so a child is not let in when mail fails.
@@ -106,7 +106,7 @@ A short note in the internal record (not in this public repo if it names a perso
 | No uptime check or alert | An outage is found when a user tells someone; nothing runs against live | no workflow checks live; schedules are only CI (`docs/operations/OPERATIONS-HANDBOOK.md`) |
 | No test environment | Live is the only hosted Supabase project named; testing is the local stack only | `core:docs/80-YEREL-SUPABASE.md` (local, "prod'a hiçbir istek gitmez") |
 | No on-call | Nobody reacts outside a session the founder starts | team shape (one founder plus AI sessions) |
-| No remote kill switch for paid features or consent | Containment of a bad build is a store action plus a new build | `lib/app/ostinato_release_policy.dart:6`, `:114` (build constants) |
+| No remote kill switch for paid features or consent | Containment of a bad build is a store action plus a new build | `ostinatoParentalConsentEnabled` and the paid features in `lib/app/ostinato_release_policy.dart` (build constants) |
 | No function-failure log in verify-purchase | The store-check `catch` returns an error code and writes no log line, so the dashboard shows only response codes | `core:supabase/functions/motion-verify-purchase/index.ts:97-104` (no `console` call in this file or in `_shared/motion_store_provider.ts`) |
 | No documented deploy command for functions | A fix cannot be shipped by following the repo alone | not found in either repo |
 | No user notice channel | No status page and no in-app banner; only store text, support page, and an advisory update notice for signed-in accounts | section 3.3 |
