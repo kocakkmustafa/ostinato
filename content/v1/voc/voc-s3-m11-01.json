@@ -87,8 +87,8 @@
   "commonErrors": [
     {
       "error": {
-        "en": "Different answer: “louder and harder” chosen for a crack.",
-        "tr": "Farklı cevap: çatlama için “daha gür ve daha sert” seçildi."
+        "en": "Different answer: “sing louder and harder” chosen for a crack.",
+        "tr": "Farklı cevap: çatlama için “daha gür ve daha sert söyle” seçildi."
       },
       "fix": {
         "en": "Pushing makes the jump bigger. Make the sound lighter and slower instead.",

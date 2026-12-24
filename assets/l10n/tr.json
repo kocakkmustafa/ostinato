@@ -5924,7 +5924,6 @@
 "32a7b0642f879ab2":"Farklı nota: sonda biraz alçak.",
 "32dd689240277031":"Kaydırma mı temiz geçiş mi",
 "32e6db6569f29702":"Hedefte dur ve orada kal. Hedefi geçip geri inme.",
-"330b1a16a892075d":"Farklı cevap: molasız uzun bir bloktan sonra “yudum al ve devam et” seçildi.",
 "332f1d930cf3e45c":"Parlak tur koyu turdan daha parlak duyuldu.",
 "33345dbee9dbcf96":"Yarım sesler en küçük hareketlerdir. İki notayı yavaşça mırıldan ve sesinin çıktığını ya da indiğini hisset.",
 "33607ce48b44e4cf":"Kaçırırsan saymayı sürdür ve sonraki 1. vuruşta yeniden gir.",
@@ -12075,7 +12074,6 @@
 "de23e1d368fe090f":"5 soruda göğüs sesini, kafa sesini ve geçiş bölgesini ayırır; ses çatlayınca yapılacak nazik hareketi seçer.",
 "29309287b95d6a54":"İkisinin arasında geçiş bölgesi (passaggio) vardır: sesin birden değişebildiği, çatlayabildiği ya da renk değiştirebildiği birkaç nota. Herkesin bir geçiş bölgesi vardır ve yeri kişiseldir.",
 "d08710b2779b9240":"Ses çatlayabilir ya da birden değişebilir; bu bir hata değildir. Sesi daha hafif ve daha yavaş yap, asla daha gür değil. Ses çatlarsa birkaç nefes dinlen, sonra daha küçük, hafif ve yavaş kaydır; ikinci çatlamadan sonra bugün başka kaydırma yok.",
-"e3428a11974899b0":"Farklı cevap: çatlama için “daha gür ve daha sert” seçildi.",
 "5340aa3f17d0b7da":"Geçiş bölgesinin üstünden siren",
 "2472edaba46b77e6":"4 sirenin en az 3'ünde ses kesilmez ve perde eğrisi birden sıçramaz. Notaların tam yeri puanlanmaz. Çizgideki bir sıçrama yalnızca ipucudur: dört sakin kaydırma ya da erken durmak görevi tamamlar.",
 "9507f6834967d4bc":"4 kaymanın en az 3'ünde eğri yaklaşık bir oktav yükselir ve başlangıç notana döner; ses kesilmez, ani sıçrama olmaz. Çizgideki bir sıçrama yalnızca ipucudur: dört sakin kaydırma ya da erken durmak görevi tamamlar.",
@@ -12427,6 +12425,8 @@
 "763b463903231548":"Isın, sonra giriş sayımından sonra 1-3-5-8-9-8-5-3-1'i ♩=76'da söyle, her kliğe bir nota; son 1'i iki klik tut. İki kez söyle. Kendi oktavında söyle. Ses çatlarsa birkaç nefes dinlen, sonra daha yumuşak, hafif ve yavaş söyle; ikinci çatlamadan sonra bu alıştırmayı bugünlük bırak.",
 "d9dfb915114da62e":"Altı asıl nota kendi kulağına doğru perdede gelir; her süs notası, asıl notasına giden kısa bir basamak olarak görünür.",
 "d8574711d7b9bfa2":"Farklı nota: mi alçak.",
-"73ea2e7b7080be83":"Ekranın gösterdiği bölümü oku. Örneği dinle, sonra onu 'a' ile, önce cümle cümle, sonra bütün vokalizi ♩=72'de söyle. İşaretli yerlerde ve ihtiyaç duyduğun her yerde nefes al. İstersen ♩=52'de başla; hedef ♩=72. Kendi oktavında söyle."
+"73ea2e7b7080be83":"Ekranın gösterdiği bölümü oku. Örneği dinle, sonra onu 'a' ile, önce cümle cümle, sonra bütün vokalizi ♩=72'de söyle. İşaretli yerlerde ve ihtiyaç duyduğun her yerde nefes al. İstersen ♩=52'de başla; hedef ♩=72. Kendi oktavında söyle.",
+"9887ea8f03770993":"Farklı cevap: molasız uzun bir bloktan sonra “bir yudum su iç ve devam et” seçildi.",
+"6e5c7b83a649c1f3":"Farklı cevap: çatlama için “daha gür ve daha sert söyle” seçildi."
 }
 }
