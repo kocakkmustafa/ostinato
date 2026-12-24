@@ -46,6 +46,12 @@ class AllowList(unittest.TestCase):
     def test_current_merged_set_is_clean(self):
         self.assertEqual(v.manifest_violations(manifest()), [])
 
+    def test_statistics_service_is_red(self):
+        name = v.FORBIDDEN_SERVICES[0]
+        out = v.manifest_violations(
+            manifest(extra=f'<service android:name="{name}" />'))
+        self.assertEqual(out, [f"servis birleşik manifestte olmamalı: {name}"])
+
     def test_new_permission_is_red(self):
         out = v.manifest_violations(
             manifest(perms=PERMS + ["android.permission.ACCESS_FINE_LOCATION"]))
