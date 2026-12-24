@@ -210,6 +210,8 @@ fn absolute_threshold(
 
 /// `tau` çukurunun parabolün en alt noktasındaki derinliği (Dart `_depthBetweenLags`):
 /// tiz notada çukur iki örneğin arasına düşer ve örnekteki değer fazla sığ kalır.
+/// Neredeyse hepsini onarır, hepsini değil: 4. ve 5. kısmi sesler çok güçlüyse 1000 Hz
+/// dolayında birkaç nota yine bir oktav aşağı okunur.
 fn depth_between_lags(cmnd: &[f64], tau: usize) -> f64 {
     let at = |t: usize| cmnd.get(t).copied().unwrap_or(f64::NAN);
     if tau == 0 || tau + 1 >= cmnd.len() {

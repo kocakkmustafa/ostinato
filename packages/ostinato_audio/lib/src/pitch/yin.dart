@@ -166,7 +166,9 @@ final class YinPitchSource implements PitchSource {
   /// The depth of the dip at [tau] where the parabola of
   /// [_parabolicInterpolation] is lowest. A high note has few samples in a
   /// period; when its dip lies between two of them, the value at either one is
-  /// too shallow and the note would be taken for its own octave below.
+  /// too shallow and the note would be taken for its own octave below. This
+  /// repairs nearly all of it, not all: with very strong fourth and fifth
+  /// partials a few notes near 1000 Hz are still read an octave low.
   double _depthBetweenLags(List<double> cmnd, int tau) {
     if (tau >= cmnd.length - 1) return cmnd[tau];
     final s0 = cmnd[tau - 1];
