@@ -362,6 +362,7 @@ final class PracticeAudioRootOwner {
       _resourceAdmission?.addListener(_onIdentityBoundaryChanged);
     }
     _registerAccountResource();
+    _lease.onLateCloseEnded = _statusChanged;
   }
 
   /// How long a start waits for the native state. The audio controller bounds
@@ -417,6 +418,10 @@ final class PracticeAudioRootOwner {
   bool get blocked =>
       _lease.phase == PracticeAudioLeasePhase.blockedUnconfirmed ||
       (_videoOwner?.blocked ?? false);
+
+  /// O2-057: blocked only until the native side has finished closing.
+  bool get closingLate =>
+      _lease.closingLate && !(_videoOwner?.blocked ?? false);
   bool get recovering => _recovering;
   bool get nativeReplyPending =>
       _lastRecoveryStatus == PracticeAudioReleaseStatus.pendingNative;
@@ -1216,69 +1221,97 @@ class _OstinatoAudioRootState extends State<OstinatoAudioRoot>
 
   @override
   Widget build(BuildContext context) {
-    if (_owner.blocked) {
-      return MaterialApp(
-        theme: OstinatoThemes.light,
-        darkTheme: OstinatoThemes.dark,
-        themeMode: AppThemeScope.modeOf(context),
-        themeAnimationDuration: Duration.zero,
-        debugShowCheckedModeBanner: false,
-        locale: Localizations.maybeLocaleOf(context),
-        localeListResolutionCallback: resolveAppLocales,
-        supportedLocales: appSupportedLocales,
-        localizationsDelegates: appLocalizationsDelegates,
-        builder: ostinatoAppBuilder,
-        home: Builder(
-          builder: (statusContext) => Scaffold(
-            body: SafeArea(
-              child: Center(
-                child: Padding(
-                  padding: const EdgeInsets.all(OstinatoSpace.xl),
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
+    final blocked = _owner.blocked;
+    // A late close ends by itself: the app waits under the page and the
+    // learner is back in the same place. Any other block takes it down.
+    final app = blocked && !_owner.closingLate
+        ? null
+        : widget.builder?.call(_navigatorHost) ?? widget.child!;
+    return Stack(
+      alignment: Alignment.topLeft,
+      fit: StackFit.expand,
+      children: [
+        if (app != null)
+          KeyedSubtree(
+            key: const ValueKey('app'),
+            child: TickerMode(
+              enabled: !blocked,
+              child: Offstage(
+                offstage: blocked,
+                child: ExcludeFocus(excluding: blocked, child: app),
+              ),
+            ),
+          ),
+        if (blocked)
+          KeyedSubtree(
+            key: const ValueKey('blocked'),
+            child: _blockedPage(context),
+          ),
+      ],
+    );
+  }
+
+  Widget _blockedPage(BuildContext context) {
+    return MaterialApp(
+      theme: OstinatoThemes.light,
+      darkTheme: OstinatoThemes.dark,
+      themeMode: AppThemeScope.modeOf(context),
+      themeAnimationDuration: Duration.zero,
+      debugShowCheckedModeBanner: false,
+      locale: Localizations.maybeLocaleOf(context),
+      localeListResolutionCallback: resolveAppLocales,
+      supportedLocales: appSupportedLocales,
+      localizationsDelegates: appLocalizationsDelegates,
+      builder: ostinatoAppBuilder,
+      home: Builder(
+        builder: (statusContext) => Scaffold(
+          body: SafeArea(
+            child: Center(
+              child: Padding(
+                padding: const EdgeInsets.all(OstinatoSpace.xl),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      localized(
+                        statusContext,
+                        'Audio shutdown could not be confirmed. Tap “Retry shutdown”.',
+                        'Ses kaynağının kapandığı doğrulanamadı. “Kapanmayı yeniden dene”ye dokun.',
+                      ),
+                      textAlign: TextAlign.center,
+                    ),
+                    if (_owner.nativeReplyPending) ...[
+                      const SizedBox(height: OstinatoSpace.md),
                       Text(
                         localized(
                           statusContext,
-                          'Audio shutdown could not be confirmed. Tap “Retry shutdown”.',
-                          'Ses kaynağının kapandığı doğrulanamadı. “Kapanmayı yeniden dene”ye dokun.',
+                          'A previous device reply is still pending. Wait a moment, then tap “Retry shutdown”.',
+                          'Önceki cihaz yanıtı hâlâ bekleniyor. Biraz bekle, sonra “Kapanmayı yeniden dene”ye dokun.',
                         ),
                         textAlign: TextAlign.center,
                       ),
-                      if (_owner.nativeReplyPending) ...[
-                        const SizedBox(height: OstinatoSpace.md),
-                        Text(
-                          localized(
-                            statusContext,
-                            'A previous device reply is still pending. Wait a moment, then tap “Retry shutdown”.',
-                            'Önceki cihaz yanıtı hâlâ bekleniyor. Biraz bekle, sonra “Kapanmayı yeniden dene”ye dokun.',
-                          ),
-                          textAlign: TextAlign.center,
-                        ),
-                      ],
-                      const SizedBox(height: OstinatoSpace.lg),
-                      FilledButton(
-                        key: const Key('ostinato-audio-root-recover'),
-                        onPressed: _owner.recovering
-                            ? null
-                            : () => unawaited(_owner.recover()),
-                        child: Text(
-                          localized(
-                            statusContext,
-                            'Retry shutdown',
-                            'Kapanmayı yeniden dene',
-                          ),
+                    ],
+                    const SizedBox(height: OstinatoSpace.lg),
+                    FilledButton(
+                      key: const Key('ostinato-audio-root-recover'),
+                      onPressed: _owner.recovering
+                          ? null
+                          : () => unawaited(_owner.recover()),
+                      child: Text(
+                        localized(
+                          statusContext,
+                          'Retry shutdown',
+                          'Kapanmayı yeniden dene',
                         ),
                       ),
-                    ],
-                  ),
+                    ),
+                  ],
                 ),
               ),
             ),
           ),
         ),
-      );
-    }
-    return widget.builder?.call(_navigatorHost) ?? widget.child!;
+      ),
+    );
   }
 }
