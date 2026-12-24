@@ -11,7 +11,7 @@ import 'package:flutter/foundation.dart' show precisionErrorTolerance;
 import 'package:flutter/rendering.dart';
 import 'package:flutter/widgets.dart';
 
-import '../design/ostinato_tokens.dart';
+import '../design/large_text.dart';
 
 /// The share of the viewport the practice slot is never given less than.
 const double minSlotFraction = 0.25;
@@ -26,10 +26,7 @@ const double largeTextSlotFraction = 0.85;
 const double largeTextSlotHeight = 560;
 
 /// Text scaled above 1.3x.
-bool stageLargeText(BuildContext context) {
-  const size = OstinatoType.body;
-  return MediaQuery.textScalerOf(context).scale(size) > size * 1.3 + 0.05;
-}
+bool stageLargeText(BuildContext context) => largeText(context);
 
 /// Scrolls [child] (a Column with one flexible child) when it does not fit.
 class StageBodyFit extends StatelessWidget {
@@ -150,10 +147,12 @@ class _RenderFit extends RenderProxyBox {
     var height = _viewport;
     c.layout(_box(width, height), parentUsesSize: true);
     var slot = _slot();
-    if (slot != null && slot.$2 <= 0) {
-      // The fixed parts alone fill it: a very tall box tells how tall they
-      // are. Only then: a list in the slot loses its place in such a box.
-      height = 100000;
+    // The fixed parts alone fill it: the box grows until the slot has a
+    // height, in steps no larger than the share it gets in the end. A list in
+    // the slot loses its place in a box that shows more of it than that.
+    final step = math.max(_viewport * minSlotFraction, 40.0);
+    while (slot != null && slot.$2 <= 0 && height < 100000) {
+      height += step;
       c.layout(_box(width, height), parentUsesSize: true);
       slot = _slot();
     }

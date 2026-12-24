@@ -30,6 +30,7 @@ import 'package:ostinato/app/stage/ghost_policy.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 import 'support/localized_widget_ready.dart';
+import 'support/largest_text.dart';
 import 'support/overflow_rig.dart';
 import 'support/practice_host.dart';
 
@@ -718,11 +719,12 @@ void main() {
     });
 
     for (final language in overflowLanguages) {
-      testWidgets('$language: nothing overflows at 1.0, 2.0 and 3.0', (
+      testWidgets('$language: nothing overflows at 1.0, 2.0 and the '
+          'largest size', (
         t,
       ) async {
         for (final id in ['gtr-s4-m18-01', 'gtr-s4-m18-05']) {
-          for (final scale in [1.0, ...overflowScales]) {
+          for (final scale in [1.0, 2.0, iosLargestText]) {
             await pumpOverflowScreen(
               t,
               // PracticeStaffStrip inside the real screen.
@@ -737,6 +739,7 @@ void main() {
               brightness: scale == 2.0 ? Brightness.dark : Brightness.light,
             );
             expect(t.takeException(), isNull, reason: '$id $scale');
+            expect(largestTextFaults(t), isEmpty, reason: '$id $scale');
             expect(find.byType(PracticeStaffStrip), findsOneWidget);
             // A translated label: not the English source.
             if (language != 'en') {

@@ -3,8 +3,10 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:permission_handler/permission_handler.dart';
 
+import '../design/large_text.dart';
 import '../design/ostinato_theme.dart';
 import '../design/ostinato_tokens.dart';
+import '../design/text_row.dart';
 import '../design/widgets.dart' show FocusBleed, FocusRing;
 import '../practice/setup/setup_audio_controller.dart';
 import '../practice/setup/setup_profile_store.dart';
@@ -223,19 +225,36 @@ class _DeviceLayerState extends State<DeviceLayer> with WidgetsBindingObserver {
             ConstrainedBox(
               constraints: const BoxConstraints(minHeight: 48),
               // OST-UX-05h1: the label keeps its natural width; only the hint
-              // wraps, and it never takes more than 40% of the row.
+              // wraps, and it never takes more than 40% of the row. With
+              // large text it stands under the label (O2-080): beside it the
+              // words of both broke inside.
               child: LayoutBuilder(
-                builder: (context, box) => Row(
+                builder: (context, box) => TextRow(
+                  gapBelow: OstinatoSpace.md,
                   children: <Widget>[
                     Icon(icon, size: 20),
                     const SizedBox(width: OstinatoSpace.sm),
                     Expanded(
-                      child: Text(
-                        label,
-                        style: hankenText(size: OstinatoType.bodyPlus, weight: FontWeight.w500),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: <Widget>[
+                          Text(
+                            label,
+                            style: hankenText(
+                              size: OstinatoType.bodyPlus,
+                              weight: FontWeight.w500,
+                            ),
+                          ),
+                          if (hint != null && largeText(context))
+                            Text(
+                              hint,
+                              style: hankenText(size: OstinatoType.small),
+                            ),
+                        ],
                       ),
                     ),
-                    if (hint != null) ...<Widget>[
+                    if (hint != null && !largeText(context)) ...<Widget>[
                       const SizedBox(width: OstinatoSpace.sm),
                       ConstrainedBox(
                         constraints: BoxConstraints(

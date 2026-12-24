@@ -11,6 +11,7 @@ import '../audio/mic_permission_gate.dart';
 import '../crash_report/crash_report_restriction.dart';
 import '../design/ostinato_theme.dart';
 import '../design/ostinato_tokens.dart';
+import '../design/text_row.dart';
 import '../design/widgets.dart';
 import '../drill/drill_copy.dart';
 import '../practice/loop/reference_copy.dart';
@@ -191,7 +192,7 @@ class _VoiceTaskScreenState extends State<VoiceTaskScreen> {
             OstinatoSpace.xxlMinus,
           ),
           children: [
-            Row(
+            TextRow(
               children: [
                 GlassIconButton(
                   icon: '‹',

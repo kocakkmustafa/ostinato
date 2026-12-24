@@ -8,6 +8,7 @@ import '../bidi_notation.dart';
 import '../curriculum/v1_lesson.dart';
 import '../design/ostinato_theme.dart';
 import '../design/ostinato_tokens.dart';
+import '../design/text_row.dart';
 import '../design/widgets.dart';
 import '../practice/loop/practice_loop_result_flow.dart';
 import '../practice/loop/practice_loop_screen.dart';
@@ -321,7 +322,7 @@ class _RepeatHeader extends StatelessWidget {
   final UiCopy title;
 
   @override
-  Widget build(BuildContext context) => Row(
+  Widget build(BuildContext context) => TextRow(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
       GlassIconButton(

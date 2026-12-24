@@ -8,6 +8,7 @@ import '../../app_theme.dart';
 import '../../course_access.dart';
 import '../../curriculum/v1_lesson.dart';
 import '../../design/ostinato_theme.dart';
+import '../../design/text_row.dart';
 import '../../design/widgets.dart';
 import '../../tuner/tuner_check_memory.dart';
 import '../../tuner/tuner_guidance.dart' show kDefaultTunerToleranceCents;
@@ -696,7 +697,7 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
             OstinatoSpace.xxlMinus,
           ),
           children: [
-            Row(
+            TextRow(
               children: [
                 GlassIconButton(
                   icon: '‹',

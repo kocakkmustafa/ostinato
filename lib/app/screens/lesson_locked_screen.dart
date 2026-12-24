@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import '../content.dart';
 import '../app_locale.dart';
 import '../catalog_copy_tr.dart';
+import '../design/large_text.dart';
 import '../design/ostinato_theme.dart';
 import '../design/ostinato_tokens.dart';
 import '../design/widgets.dart';
@@ -45,9 +46,12 @@ class LessonLockedScreenRoute extends StatelessWidget {
               ),
               const SizedBox(height: OstinatoSpace.xlMid),
               Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: OstinatoSpace.smPlus,
-                  vertical: OstinatoSpace.xsNudge,
+                padding: textRoom(
+                  context,
+                  const EdgeInsets.symmetric(
+                    horizontal: OstinatoSpace.smPlus,
+                    vertical: OstinatoSpace.xsNudge,
+                  ),
                 ),
                 decoration: BoxDecoration(
                   color: OstinatoPalette.of(context).controlSurface,
@@ -107,7 +111,10 @@ class LessonLockedScreenRoute extends StatelessWidget {
               if ((lesson.unblockedBy ?? '').trim().isNotEmpty) ...<Widget>[
                 const SizedBox(height: OstinatoSpace.lg),
                 Container(
-                  padding: const EdgeInsets.all(OstinatoSpace.lgPlus),
+                  padding: textRoom(
+                    context,
+                    const EdgeInsets.all(OstinatoSpace.lgPlus),
+                  ),
                   decoration: BoxDecoration(
                     gradient: hue.softGradient,
                     borderRadius: BorderRadius.circular(OstinatoRadius.xlMinus),

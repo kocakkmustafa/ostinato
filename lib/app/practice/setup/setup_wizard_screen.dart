@@ -10,6 +10,7 @@ import '../../audio/audio_input_controller.dart';
 import '../../audio/practice_audio_root.dart';
 import '../../design/ostinato_theme.dart';
 import '../../design/ostinato_tokens.dart';
+import '../../design/text_row.dart';
 import '../../design/widgets.dart';
 import '../../tuner/tuner_check_memory.dart';
 import '../../ui_copy.dart';
@@ -237,7 +238,7 @@ class _SetupWizardScreenState extends State<SetupWizardScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Row(
+              TextRow(
                 children: [
                   GlassIconButton(
                     icon: '‹',

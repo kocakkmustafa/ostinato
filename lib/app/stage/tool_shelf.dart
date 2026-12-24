@@ -4,6 +4,7 @@ import '../app_theme.dart';
 import '../bidi_notation.dart';
 import '../design/ostinato_theme.dart';
 import '../design/ostinato_tokens.dart';
+import '../design/text_row.dart';
 import '../design/widgets.dart' show FocusBleed, FocusRing;
 import '../practice/loop/metronome_beat_view.dart';
 import '../practice/loop/practice_session_controller.dart';
@@ -112,7 +113,8 @@ class ToolShelf extends StatelessWidget {
                   ),
                 ),
               ),
-              SwitchListTile(
+              textSwitchTile(
+                context,
                 key: const Key('stage-pin-metronome'),
                 contentPadding: const EdgeInsets.symmetric(
                   horizontal: OstinatoSpace.lg,
@@ -143,7 +145,8 @@ class ToolShelf extends StatelessWidget {
                     return Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: <Widget>[
-                        SwitchListTile(
+                        textSwitchTile(
+                          context,
                           key: const Key('stage-loop'),
                           contentPadding: const EdgeInsets.symmetric(
                             horizontal: OstinatoSpace.lg,

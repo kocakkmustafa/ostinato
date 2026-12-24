@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'design/large_text.dart';
 import 'design/ostinato_theme.dart'
     show InstrumentHue, InstrumentHues, OstinatoColors;
 import 'design/ostinato_tokens.dart';
@@ -442,7 +443,10 @@ abstract final class OstinatoThemes {
 
   /// OST-105 / OST-101: the single place the OS accessibility settings reach
   /// the theme. High contrast swaps in the AAA palette; bold text lifts every
-  /// text style to at least w600. Returns [theme] itself when neither is on.
+  /// text style to at least w600. Text of twice the size or more takes the
+  /// room for its words (O2-059, O2-080): buttons get [_largeButtonRoom] and
+  /// smaller corners, tiles a smaller gap, dialogs almost the whole width.
+  /// Returns [theme] itself when none is on.
   static ThemeData accessible(ThemeData theme, MediaQueryData media) {
     var result = theme;
     if (media.highContrast) {
@@ -456,8 +460,53 @@ abstract final class OstinatoThemes {
         primaryTextTheme: _boldTextTheme(result.primaryTextTheme),
       );
     }
+    if (isHugeText(media.textScaler)) {
+      result = result.copyWith(
+        filledButtonTheme: FilledButtonThemeData(
+          style: _roomy(result.filledButtonTheme.style),
+        ),
+        outlinedButtonTheme: OutlinedButtonThemeData(
+          style: _roomy(result.outlinedButtonTheme.style),
+        ),
+        listTileTheme: result.listTileTheme.copyWith(
+          horizontalTitleGap: OstinatoSpace.xs,
+        ),
+        dialogTheme: result.dialogTheme.copyWith(
+          insetPadding: const EdgeInsets.symmetric(
+            horizontal: OstinatoSpace.sm,
+            vertical: OstinatoSpace.xl,
+          ),
+        ),
+      );
+    }
     return result;
   }
+
+  /// [style] with the room and the corners for huge text; a theme without a
+  /// style of its own for these buttons gets them too.
+  static ButtonStyle _roomy(ButtonStyle? style) =>
+      (style ?? const ButtonStyle()).copyWith(
+        padding: const WidgetStatePropertyAll(_largeButtonRoom),
+        shape: WidgetStatePropertyAll(
+          RoundedRectangleBorder(
+            borderRadius: OstinatoRadius.all(OstinatoRadius.xl),
+          ),
+        ),
+      );
+
+  /// Flutter takes the room round a button's text away as the text grows; the
+  /// first and the last letter then left the button's round ends.
+  static const EdgeInsets _largeButtonRoom = EdgeInsets.symmetric(
+    horizontal: OstinatoSpace.sm,
+    vertical: OstinatoSpace.sm,
+  );
+
+  /// Round ends as before up to 80 high; a button with several lines of large
+  /// text keeps the same corners instead of ends as round as it is high, which
+  /// cut its first and its last line.
+  static final OutlinedBorder _buttonShape = RoundedRectangleBorder(
+    borderRadius: OstinatoRadius.all(OstinatoRadius.pill),
+  );
 
   static TextStyle? _bold(TextStyle? s) {
     if (s == null) return null;
@@ -567,6 +616,7 @@ abstract final class OstinatoThemes {
       ),
       filledButtonTheme: FilledButtonThemeData(
         style: ButtonStyle(
+          shape: WidgetStatePropertyAll(_buttonShape),
           foregroundColor: stateColor(p.onPrimary, p.disabledForeground),
           backgroundColor: WidgetStateProperty.resolveWith((states) {
             if (states.contains(WidgetState.disabled)) {
@@ -595,6 +645,7 @@ abstract final class OstinatoThemes {
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: ButtonStyle(
+          shape: WidgetStatePropertyAll(_buttonShape),
           foregroundColor: stateColor(p.ink, p.disabledForeground),
           backgroundColor: stateColor(p.controlSurface, p.disabledBackground),
           side: WidgetStateProperty.resolveWith(

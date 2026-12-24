@@ -3,8 +3,10 @@ import 'package:flutter/material.dart';
 
 import '../content.dart';
 import '../app_locale.dart';
+import '../design/large_text.dart';
 import '../design/ostinato_theme.dart';
 import '../design/ostinato_tokens.dart';
+import '../design/text_row.dart';
 import '../design/widgets.dart';
 import '../ostinato_release_policy.dart';
 import 'course_screen.dart';
@@ -47,11 +49,14 @@ class InstrumentScreenRoute extends StatelessWidget {
               DecoratedBox(
                 decoration: BoxDecoration(gradient: hue.gradient),
                 child: Padding(
-                  padding: const EdgeInsets.fromLTRB(
-                    OstinatoSpace.xlMinus,
-                    OstinatoSpace.mdPlus,
-                    OstinatoSpace.xlMinus,
-                    OstinatoSpace.xlMid,
+                  padding: textRoom(
+                    context,
+                    const EdgeInsets.fromLTRB(
+                      OstinatoSpace.xlMinus,
+                      OstinatoSpace.mdPlus,
+                      OstinatoSpace.xlMinus,
+                      OstinatoSpace.xlMid,
+                    ),
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -96,7 +101,10 @@ class InstrumentScreenRoute extends StatelessWidget {
                 ),
               ),
               Padding(
-                padding: const EdgeInsets.all(OstinatoSpace.xlMinus),
+                padding: textRoom(
+                  context,
+                  const EdgeInsets.all(OstinatoSpace.xlMinus),
+                ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: <Widget>[
@@ -134,7 +142,10 @@ class InstrumentScreenRoute extends StatelessWidget {
                               ),
                             ),
                             child: Ink(
-                              padding: const EdgeInsets.all(OstinatoSpace.lg),
+                              padding: textRoom(
+                                context,
+                                const EdgeInsets.all(OstinatoSpace.lg),
+                              ),
                               decoration: BoxDecoration(
                                 borderRadius: BorderRadius.circular(
                                   OstinatoRadius.xlMinus,
@@ -149,7 +160,7 @@ class InstrumentScreenRoute extends StatelessWidget {
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: <Widget>[
-                                  Row(
+                                  TextRow(
                                     mainAxisAlignment:
                                         MainAxisAlignment.spaceBetween,
                                     children: <Widget>[

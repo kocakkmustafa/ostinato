@@ -3,8 +3,10 @@ import 'package:flutter/material.dart';
 import '../app_locale.dart';
 import '../app_theme.dart';
 import '../design/busy.dart';
+import '../design/large_text.dart';
 import '../design/ostinato_theme.dart';
 import '../design/ostinato_tokens.dart';
+import '../design/text_row.dart';
 import '../design/widgets.dart' show FocusBleed, FocusRing;
 import '../drill/drill_copy.dart';
 import '../practice/loop/shown_best.dart';
@@ -278,6 +280,14 @@ class _PathLayerState extends State<PathLayer> {
       ),
     };
     final title = _unitTitle(context, u);
+    final sign = Icon(
+      u.open == V1UnitOpen.locked
+          ? Icons.lock_outline
+          : u.done == u.total
+          ? (u.heldSelfReport ? Icons.task_alt : Icons.check_circle)
+          : Icons.menu_book_outlined,
+    );
+    final huge = hugeText(context);
     return Theme(
       data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
       child: ExpansionTile(
@@ -285,17 +295,21 @@ class _PathLayerState extends State<PathLayer> {
         initiallyExpanded: next?.unitId == u.id,
         tilePadding: EdgeInsets.zero,
         minTileHeight: 48,
-        leading: Icon(
-          u.open == V1UnitOpen.locked
-              ? Icons.lock_outline
-              : u.done == u.total
-              ? (u.heldSelfReport ? Icons.task_alt : Icons.check_circle)
-              : Icons.menu_book_outlined,
-        ),
-        title: Text(
-          title,
-          key: Key('stage-path-unit-title-${u.id}'),
-          style: hankenText(size: OstinatoType.body, weight: FontWeight.w500),
+        leading: huge ? null : sign,
+        title: TextRow(
+          children: <Widget>[
+            if (huge) sign,
+            Expanded(
+              child: Text(
+                title,
+                key: Key('stage-path-unit-title-${u.id}'),
+                style: hankenText(
+                  size: OstinatoType.body,
+                  weight: FontWeight.w500,
+                ),
+              ),
+            ),
+          ],
         ),
         subtitle: Text(
           line,
@@ -383,7 +397,7 @@ class _PathLayerState extends State<PathLayer> {
           constraints: const BoxConstraints(minHeight: 48),
           child: Padding(
             padding: const EdgeInsets.symmetric(vertical: OstinatoSpace.xs),
-            child: Row(
+            child: TextRow(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
                 Icon(

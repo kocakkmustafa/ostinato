@@ -69,7 +69,7 @@ Future<void> _pump(
       localizationsDelegates: appLocalizationsDelegates,
       builder: (c, child) => MediaQuery(
         data: MediaQuery.of(c).copyWith(textScaler: TextScaler.linear(scale)),
-        child: child!,
+        child: Builder(builder: (c) => ostinatoAppBuilder(c, child)),
       ),
       home: home,
     ),

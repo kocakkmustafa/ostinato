@@ -10,6 +10,7 @@ import '../../app_theme.dart';
 import '../../camera_session.dart';
 import '../../design/ostinato_theme.dart';
 import '../../design/ostinato_tokens.dart';
+import '../../design/text_row.dart';
 import '../../design/widgets.dart';
 import '../../sensitive_screen/sensitive_screen_guard.dart';
 import '../../tuner/tuner_copy.dart';
@@ -173,7 +174,7 @@ class _MirrorHoldScreenState extends State<MirrorHoldScreen>
             OstinatoSpace.xxlMinus,
           ),
           children: [
-            Row(
+            TextRow(
               children: [
                 GlassIconButton(
                   icon: '‹',

@@ -326,7 +326,9 @@ void main() {
       expect(targetBounds.bottom, lessThanOrEqualTo(812));
       final brand = tester.getRect(find.text('Ostinato'));
       expect(brand.left, greaterThanOrEqualTo(0));
-      expect(brand.right, lessThanOrEqualTo(targetBounds.left));
+      // At this size they stand under each other (O2-080).
+      expect(brand.right, lessThanOrEqualTo(320));
+      expect(brand.overlaps(targetBounds), isFalse);
       await tester.tapAt(tester.getTopLeft(settings) + const Offset(47, 24));
       await tester.pumpAndSettle();
       _expectNoFrameworkError(
