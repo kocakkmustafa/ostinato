@@ -354,10 +354,10 @@ class _VoiceTaskScreenState extends State<VoiceTaskScreen> {
                   ? part.ownWord
                         ? VoicePartsCopy.keptOwnWord
                         : VoicePartsCopy.kept
-                  : !_s.canPassToday
-                  ? VoicePartsCopy.blockedToday
                   : !part.ownWord && _s.withoutMic
                   ? VoicePartsCopy.needsMic
+                  : !_s.canPassToday
+                  ? VoicePartsCopy.blockedToday
                   : VoicePartsCopy.notYet,
             ),
             key: const Key('voice-part-result'),
@@ -477,8 +477,10 @@ class _VoiceTaskScreenState extends State<VoiceTaskScreen> {
     }
     return [
       _p(_taskText()),
-      // After a run its result says it.
-      if (_s.feeling == null && !_s.canPassToday)
+      // After a run with the microphone its result says it.
+      if (!_s.canPassToday &&
+          !_s.partPassed &&
+          (!_s.sungWell || _s.withoutMic))
         _p(
           _t(VoicePartsCopy.blockedToday),
           key: const Key('voice-part-blocked'),

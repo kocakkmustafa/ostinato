@@ -36,8 +36,8 @@ abstract final class VoicePartsCopy {
     'Bu bölüm geçilmeyi bekliyor. Sakince yeniden söyle ya da önce başka bir bölümü yap.',
   );
   static const UiCopy blockedToday = (
-    'A note this part needs is left out for today, so the part cannot pass with these notes. You can take another part now and open this one again tomorrow.',
-    'Bu bölümün gerektirdiği bir nota bugünlük atlanıyor; bu yüzden bölüm bu notalarla geçilemez. Şimdi başka bir bölümü yapabilir, bunu yarın yeniden açabilirsin.',
+    'A note of this part is left out for today, so the part cannot pass with these notes. You can take another part now, or try this one again tomorrow.',
+    'Bu bölümün bir notası bugünlük atlanıyor; bu yüzden bölüm bu notalarla geçilemez. Şimdi başka bir bölümü yapabilir ya da bunu yarın yeniden deneyebilirsin.',
   );
   static const UiCopy needsMic = (
     'Without the microphone nothing is compared, so this part stays open.',

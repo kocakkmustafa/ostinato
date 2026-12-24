@@ -781,9 +781,38 @@ void main() {
       r.now = r.now.add(const Duration(minutes: 1));
       await tap(t, 'voice-stop');
       await tap(t, 'voice-felt-easy');
-      expect(k('voice-part-result'), findsOneWidget);
+      // Both reasons stand there: no microphone, and the note.
+      expect(find.text(VoicePartsCopy.needsMic.$1), findsOneWidget);
       expect(find.text(VoicePartsCopy.blockedToday.$1), findsOneWidget);
+      // With the microphone the result names the note.
+      r.session.withoutMic = false;
+      r.session.setClick(true);
+      await t.pump();
+      expect(
+        t.widget<Text>(k('voice-part-result')).data,
+        VoicePartsCopy.blockedToday.$1,
+      );
+      expect(k('voice-part-blocked'), findsNothing);
       expect(find.text(VoicePartsCopy.notYet.$1), findsNothing);
+    });
+
+    testWidgets('it is said also after the answer to an earlier run', (
+      t,
+    ) async {
+      final out = {for (var n = 40; n < 80; n++) n};
+      final r = rig(
+        'voc-s4-test',
+        'range',
+        state: voiceReady.copyWith(
+          leftOutOn: voiceDay(voiceNoon),
+          leftOut: out,
+          runningSince: () => voiceNoon.subtract(const Duration(minutes: 2)),
+        ),
+      );
+      await open(t, r.screen);
+      await tap(t, 'voice-felt-easy');
+      expect(k('voice-part-result'), findsNothing);
+      expect(k('voice-part-blocked'), findsOneWidget);
     });
 
     testWidgets('no word of it while every note is sung', (t) async {

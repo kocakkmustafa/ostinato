@@ -103,8 +103,8 @@ abstract final class VoiceCopy {
     'Dersi oku ve dinle; yapılmış sayılır. Söylemek için sonra geri dönebilirsin.',
   );
   static const UiCopy withoutNoteQuestions = (
-    'Read the lesson and listen. Its questions stay: once you pass them, the lesson counts as done. You can come back to sing it later.',
-    'Dersi oku ve dinle. Soruları kalır: onları geçince ders yapılmış sayılır. Söylemek için sonra geri dönebilirsin.',
+    'Read the lesson and listen, then pass its questions on the lesson page: after that it counts as done. You can come back to sing it later.',
+    'Dersi oku ve dinle, sonra ders sayfasındaki soruları geç: ondan sonra yapılmış sayılır. Söylemek için sonra geri dönebilirsin.',
   );
   static const UiCopy askFeeling = ('How did that feel?', 'Nasıl hissettirdi?');
   static const UiCopy feltEasy = ('Easy', 'Kolay');

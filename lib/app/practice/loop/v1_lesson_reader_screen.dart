@@ -171,7 +171,7 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
                 ? VoiceTaskScreen(
                     task: task,
                     stopSignalsPassed: signals,
-                    questionsLeft: _drillStillNeeded,
+                    questionsLeft: _check == null && _drillStillNeeded,
                   )
                 : VoicePartsScreen(
                     lesson: _l.lesson,
@@ -1002,7 +1002,10 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
               color: palette.textMuted,
             ),
           ),
-        if (_voice != null && !_sung && !_withoutSinging)
+        // After a failed save the way there is open again.
+        if (_voice != null &&
+            !_sung &&
+            !(_withoutSinging && _drillStillNeeded))
           Text(
             uiText(context, VoiceCopy.openFirst),
             key: const Key('v1-reader-voice-first'),
