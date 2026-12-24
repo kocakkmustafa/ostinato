@@ -106,6 +106,9 @@ _TESTS_BY_CLASS = (
         "testAKeyboardDisconnectedInTheListIsLeftAlone",
         "testMidiInputReadsBluetoothOnlyWhenDartAsksForIt",
     )),
+    ("CameraSummaryFolderTests", (
+        "testFolderIsCreatedAndLeftOutOfTheBackup",
+    )),
 )
 EXPECTED_TESTS = tuple(f"RunnerTests/{owner}/{test}" for owner, tests in _TESTS_BY_CLASS for test in tests)
 _SUMMARY_KEYS = ("result", "totalTestCount", "passedTests", "failedTests", "skippedTests", "expectedFailures")

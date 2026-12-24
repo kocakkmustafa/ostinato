@@ -74,6 +74,22 @@ void main() {
     },
   );
 
+  test('start-up takes what an older build left out of the backup', () async {
+    const copy = 'v1_practice_progress.v1.json.corrupt-2026-12-03';
+    const profile = 'setup_profile.v1.json';
+    File('${root.path}/$copy').writeAsStringSync('{ broken');
+    File('${root.path}/$profile').writeAsStringSync('{}');
+    File('${root.path}/$profile.tmp').writeAsStringSync('{');
+    await start();
+    String moved(String path) =>
+        File('${root.path}/device_only/$path').readAsStringSync();
+    expect(moved('damaged/local/$copy'), '{ broken');
+    expect(moved(profile), '{}');
+    for (final old in [copy, profile, '$profile.tmp']) {
+      expect(File('${root.path}/$old').existsSync(), isFalse, reason: old);
+    }
+  });
+
   test('start-up never invents a marker', () async {
     await start();
     expect(ageGate().existsSync(), isFalse);

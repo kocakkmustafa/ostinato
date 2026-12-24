@@ -172,7 +172,7 @@ void main() {
         expect(File(path).readAsBytesSync(), before, reason: 'bytes untouched');
         expect(
           Directory(dir.path)
-              .listSync()
+              .listSync(recursive: true)
               .whereType<File>()
               .where((f) => f.path.contains('.corrupt-')),
           isEmpty,

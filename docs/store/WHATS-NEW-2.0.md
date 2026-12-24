@@ -181,7 +181,7 @@ Read again 2026-12-23 at `3b91ede1` (O2-115): the two quoted app labels ("Practi
 - Clearer error and account messages: no single string pair was proven absent in 1.0.2.
 - Per-note marking, ear drills, clapping, level tests, tuner, setup wizard, streak and weekly goal, left-handed and colour-blind display: already in the live 1.0.2 text.
 - Naming an open string by ear, and lessons with chord charts, putting steps in order and chart signs (O2-143, O2-146): they are part of "More lessons"; a line of their own waits for a sound check on a phone.
-- Everything closed by a flag (camera, listen-try-fix-repeat, voice and piano, music keyboard, sync, crash reporting, parental consent). No "coming soon".
+- Everything closed by a flag (listen-try-fix-repeat, voice and piano, music keyboard, sync, crash reporting, parental consent). No "coming soon".
 
 ## Claims in the two descriptions: evidence on main
 

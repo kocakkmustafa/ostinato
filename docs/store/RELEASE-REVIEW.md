@@ -39,15 +39,13 @@ Before it is entered:
 
 - **Limit.** Apple allows 4,000 **bytes** in the Notes field
   ([Platform version information](https://developer.apple.com/help/app-store-connect/reference/platform-version-information/)).
-  This text has 3,829; the line below must fit as well.
+  This text has 3,867; the line below must fit as well.
 - **Demo account: the founder's step.** The line `[DEMO ACCOUNT LINE - founder only]`
   holds the place. Only the founder decides whether an account is given, and
   enters it in App Store Connect. No name and no password in this repository.
 - **Counts** come from `python3 tool/count_lessons.py`; run it again on the final commit.
-- **What the app itself says about the camera.** The welcome page says "This
-  version does not use the camera." The old posture lessons can still be opened up
-  to their closed camera part. The CAMERA section says so openly. If the app text
-  changes, change it here.
+- **What the app itself says about the camera** is the same as the CAMERA section
+  (welcome page, Settings, the seven lessons). If the app text changes, change it here.
 - **The server half** of the restore sentence (O2-052) must be live before the
   note is sent; it is merged, its roll-out is a separate step. The same holds for
   the age table of O2-057, on which the age sentence under MEMBERSHIP PAGE stands.
@@ -57,7 +55,7 @@ part of the note and promise nothing:
 
 | Section | Closed today | Row |
 |---|---|---|
-| CAMERA | camera lessons (`ostinatoCameraLessonsOpen`) and the old posture lessons (`ostinatoCameraPracticeAvailable`) | O2-075 to O2-078 |
+| CAMERA | nothing: the camera part of seven guitar lessons is open and optional; the free live practice is removed | O2-078 |
 | ACCOUNT, "Under 13" | parent path under 13 (`ostinatoParentalConsentEnabled`) | O2-057 |
 | ACCOUNT | the age question at every start for an account without a stated age (`ostinatoAgeQuestionAtOpening`); today only the account and membership pages ask | O2-057 |
 | WITHOUT AN ACCOUNT | progress sync; today progress stays on the phone (`ostinatoProgressSyncAvailable`) | O2-088, O2-089, O2-091 |
@@ -90,22 +88,17 @@ It is used by the tuner, measured lessons, the clapping parts of the ear trainin
 Test without an instrument: Home > "Another practice" > "Ear training" > under "Level 1", in "Module 1" (already open), tap "Clap with the metronome" > "Start". Allow the microphone if asked, and clap with the click.
 
 CAMERA
-Camera practice is switched off in this version, also for members, and the app does not ask for camera access. The welcome page says so. Two setup lessons planned for the camera use a checklist instead. Older posture lessons can still be read, but "Begin the setup check" in them only says that the session will open in a future update. They are under "Another practice" > "Open the library" > "Sitting posture" under "EXPLORE LESSONS", and "Another practice" > "Guitar · Courses" > "Foundations".
+Seven guitar lessons have an optional camera part. In the sitting lesson it can give a hint when the player leans away from the first position; in the others the front camera is only a mirror for the hands. There is no score. iOS asks for permission after a tap on the camera button in the lesson, never before. Images are processed on the device. Every lesson can be finished without the camera.
+To see it: "Another practice" > "Guitar · Courses" > "Foundations" > a posture page > "Open the sitting lesson" > "Start with the camera".
 
 BLUETOOTH
 The permission text is for a music keyboard, a closed feature. The app does not use Bluetooth or ask for it.
 ```
 
-### Prepared for O2-078, not part of the note
+### Not part of the note
 
-The camera lessons are closed on this base. When O2-078 is merged, this text takes
-the place of the CAMERA section above, the CAMERA row leaves the table, the point "What the
-app itself says about the camera" is written again, and the bytes are counted
-again. The text is the one on the O2-078 branch; read it against the merged app
-first, screen by screen.
-
-> Seven guitar lessons have an optional camera part. In the sitting lesson it can give a hint when the player leans away from the first position; in the others the front camera is only a mirror for the hands. There is no score. iOS asks for permission after a tap on the camera button in the lesson, never before. Images are processed on the device. Every lesson can be finished without the camera.
-> To see it: "Another practice" > "Guitar · Courses" > "Foundations" > a posture page > "Open the sitting lesson" > "Start with the camera".
+The camera text prepared here for O2-078 stands in the CAMERA section since 2026-12-24,
+with the merge of O2-078.
 
 The microphone judgement of single notes (O2-070, O2-079) has no prepared text
 here: its limits are not decided yet. The MICROPHONE section says only what is
