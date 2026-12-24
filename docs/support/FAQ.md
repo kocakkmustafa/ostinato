@@ -10,6 +10,14 @@ This file is the source text for the public Ostinato support page of Yula Lab. T
 
 ---
 
+## How to open Settings (shown above the questions)
+
+**EN.** To open Settings, tap "Setup" on the main screen, then "Settings".
+
+**TR.** Ayarlar'ı açmak için ana ekranda "Ayar"a, sonra "Ayarlar"a dokun.
+
+Source: `lib/app/stage/stage_copy.dart:12,141`, `lib/app/stage/device_layer.dart:167-172`. If the answers are ever shown one by one, repeat this line in answers 5, 9, 12, 13 and 17.
+
 ## 1. What is Ostinato, and which instruments and courses are open?
 
 **EN.** Ostinato is a music practice app by Yula Lab. The microphone listens to the notes you play and the rhythms you clap, and the app shows what it heard. In this version the guitar course and the ear training course are open. The tuner is open too. The voice and piano courses are not open in this version. Each course page shows how many lessons the course has.
@@ -172,23 +180,23 @@ Source: `core:motion_age_policy.dart:120` (`minimumAge = 13`), `core:motion_acco
 
 On a new phone, or after you delete and reinstall the app, the app does not bring your progress back by itself. We have not tested moving progress with a phone backup. Your membership is tied to your account: sign in and, if needed, restore your purchases.
 
-With "Copy progress" in Settings you can copy your lesson results, self-checks and test parts as text (JSON). This version cannot load the copy back into the app. "Reset progress" in Settings removes your lesson progress, self-checks, passed test parts and ear-training weak points from this device. Your streak and weekly goal stay. A reset cannot be undone.
+With "Copy progress" in Settings you can copy your lesson results, self-checks and test parts as text (JSON). The copy does not include your streak or weekly goal. This version cannot load the copy back into the app. "Reset progress" in Settings removes your lesson progress, self-checks, passed test parts and ear-training weak points from this device. Your streak and weekly goal stay. A reset cannot be undone.
 
-Without an account, you can open the app and practise the free lessons offline. If you are signed in, the app needs a connection when it starts, to check your account. Without a connection it offers "Retry" and "Continue as guest". Continuing as a guest signs you out on this phone. That account's progress stays on the phone and opens again when you sign in. If the connection drops while the app is open, paid lessons can still open for up to seven days after the last membership check. Signing in, restoring a purchase and deleting an account need a connection.
+Without an account, you can open the app and practise the free lessons offline. If you are signed in, the app needs a connection when it starts, to check your account. Without a connection it offers "Retry" and "Continue as guest". Continuing as a guest signs you out on this phone. That account's progress stays on the phone and opens again when you sign in. If the connection drops while the app is open, paid lessons can stay open for a while. The app may then ask to check your account again, and that needs a connection. Do not count on paid lessons offline. If "Continue as guest" does nothing the first time, tap it again. Signing in, restoring a purchase and deleting an account need a connection.
 
 **TR.** Uygulama ders sonuçlarını, serini ve haftalık hedefini bu cihazdaki dosyalarda tutar. Bu sürüm onları hesabına eşitlemez. Telefonun kendi yedeğini alıyorsa bu yedekte dosyaların bir kopyası bulunabilir. Uygulama o yedeği yönetmez; uygulamada veri kaldırmak onu yedekten kaldırmaz.
 
 Yeni bir telefonda ya da uygulamayı silip yeniden kurduktan sonra uygulama ilerlemeni kendiliğinden geri getirmez. İlerlemeyi telefon yedeğiyle taşımayı denemedik. Üyeliğin hesabına bağlıdır: giriş yap ve gerekirse satın almalarını geri yükle.
 
-Ayarlar'daki "İlerlemeyi kopyala" ile ders sonuçlarını, öz-kontrollerini ve test bölümlerini metin (JSON) olarak kopyalayabilirsin. Bu sürüm kopyayı uygulamaya geri yükleyemez. Ayarlar'daki "İlerlemeyi sıfırla" ders ilerlemeni, öz-kontrollerini, geçtiğin test bölümlerini ve kulak eğitimindeki zayıf noktalarını bu cihazdan siler. Serin ve haftalık hedefin kalır. Sıfırlama geri alınamaz.
+Ayarlar'daki "İlerlemeyi kopyala" ile ders sonuçlarını, öz-kontrollerini ve test bölümlerini metin (JSON) olarak kopyalayabilirsin. Kopyada serin ve haftalık hedefin yoktur. Bu sürüm kopyayı uygulamaya geri yükleyemez. Ayarlar'daki "İlerlemeyi sıfırla" ders ilerlemeni, öz-kontrollerini, geçtiğin test bölümlerini ve kulak eğitimindeki zayıf noktalarını bu cihazdan siler. Serin ve haftalık hedefin kalır. Sıfırlama geri alınamaz.
 
-Hesapsız kullanıyorsan uygulamayı çevrimdışı açıp ücretsiz derslere çalışabilirsin. Giriş yaptıysan uygulama açılırken hesabını doğrulamak için bağlantı ister. Bağlantı yoksa "Yeniden dene" ve "Misafir olarak devam et" seçeneklerini sunar. Misafir olarak devam etmek bu telefonda hesabından çıkış yapar. O hesabın ilerlemesi telefonda kalır ve giriş yaptığında yeniden açılır. Uygulama açıkken bağlantı kesilirse ücretli dersler, son üyelik kontrolünden sonra en fazla yedi gün açılabilir. Giriş yapmak, satın almayı geri yüklemek ve hesabı silmek bağlantı ister.
+Hesapsız kullanıyorsan uygulamayı çevrimdışı açıp ücretsiz derslere çalışabilirsin. Giriş yaptıysan uygulama açılırken hesabını doğrulamak için bağlantı ister. Bağlantı yoksa "Yeniden dene" ve "Misafir olarak devam et" seçeneklerini sunar. Misafir olarak devam etmek bu telefonda hesabından çıkış yapar. O hesabın ilerlemesi telefonda kalır ve giriş yaptığında yeniden açılır. Uygulama açıkken bağlantı kesilirse ücretli dersler bir süre açık kalabilir. Uygulama sonra hesabını yeniden doğrulamak isteyebilir, bunun için bağlantı gerekir. Ücretli derslere çevrimdışıyken güvenme. "Misafir olarak devam et" ilk dokunuşta işe yaramazsa bir kez daha dokun. Giriş yapmak, satın almayı geri yüklemek ve hesabı silmek bağlantı ister.
 
-Source: `lib/app/screens/v1_home_copy.dart:41-46` (no sync), `lib/app/ostinato_release_policy.dart:62` (`ostinatoProgressSyncAvailable = false`), `lib/app/practice/loop/practice_progress_store.dart:14-17,450-460` and `lib/app/retention/weekly_goal_store.dart:72-88` (local files per account). Phone backup: the Android rules exclude only the session and preference files (`android/app/src/main/res/xml/backup_rules.xml`, `data_extraction_rules.xml`), no iOS exclusion was found (`docs/store/PRIVACY-DECLARATIONS-2.0.md:148`); a restore from a backup: not verified. Copy: `lib/app/screens/settings_copy.dart:87-101`, `lib/app/progress_export.dart:46-60`. Reset: `lib/app/screens/settings_copy.dart:35-48`, `lib/app/screens/settings_screen.dart:593-724`. Start without a connection: a stored session opens the app only after the server confirms it (`core:motion_identity_gate.dart:290-303`, `core:motion_account_runtime.dart:680-775`); the two buttons `core:motion_identity_gate.dart:407-463`; guest keeps the account's files `core:motion_account_runtime.dart:421-448`. Read in code, not tried on a device. Seven days: `core:motion_account_client.dart:93-95,1016-1028`, `lib/app/membership_record_store.dart:7-16`, `lib/app/motion_account_bootstrap.dart:664-681`; the answer is forgotten at sign-out.
+Source: `lib/app/screens/v1_home_copy.dart:41-46` (no sync), `lib/app/ostinato_release_policy.dart:62` (`ostinatoProgressSyncAvailable = false`), `lib/app/practice/loop/practice_progress_store.dart:14-17,450-460` and `lib/app/retention/weekly_goal_store.dart:72-88` (local files per account). Phone backup: the Android rules exclude only the session and preference files (`android/app/src/main/res/xml/backup_rules.xml`, `data_extraction_rules.xml`), no iOS exclusion was found (`docs/store/PRIVACY-DECLARATIONS-2.0.md:148`); a restore from a backup: not verified. Copy: `lib/app/screens/settings_copy.dart:87-101`, `lib/app/progress_export.dart:46-60`. Reset: `lib/app/screens/settings_copy.dart:35-48`, `lib/app/screens/settings_screen.dart:593-724`. Start without a connection: a stored session opens the app only after the server confirms it (`core:motion_identity_gate.dart:290-303`, `core:motion_account_runtime.dart:680-775`); the two buttons `core:motion_identity_gate.dart:407-463`; guest keeps the account's files `core:motion_account_runtime.dart:421-448`. Read in code, not tried on a device. Seven days: `core:motion_account_client.dart:93-95,1016-1028`, `lib/app/membership_record_store.dart:7-16`, `lib/app/motion_account_bootstrap.dart:664-681`; the answer is forgotten at sign-out. The answer does not promise the seven days: when the session cannot be renewed offline, the login library reports an error and the gate covers the app until the account is checked again (`core:motion_identity_gate.dart:142-156,429-456`). Read in code, not tried on a device.
 
 ## 16. What is the tuner?
 
-**EN.** The tuner is a free tool. On the main screen, open "Another practice" and tap "Tuner". It listens through the phone's own microphone. It has these presets:
+**EN.** The tuner is a free tool. On the main screen, open "Another practice" and tap "Tuner". Then tap "Start with permission" and keep the strings silent for a moment. It listens through the phone's own microphone. It has these presets:
 
 - Guitar: Standard, Drop D, Half step down, DADGAD, Open G
 - Bass: 4-string, 5-string
@@ -196,7 +204,7 @@ Source: `lib/app/screens/v1_home_copy.dart:41-46` (no sync), `lib/app/ostinato_r
 
 It has three modes. In Auto you play any open string and the tuner guesses which one. In Manual you pick the string first. In Chromatic it shows the nearest note of any sound.
 
-**TR.** Akort aleti ücretsiz bir araçtır. Ana ekranda "Başka çalış"ı aç ve "Akort"a dokun. Telefonun kendi mikrofonuyla dinler. Şu hazır ayarları vardır:
+**TR.** Akort aleti ücretsiz bir araçtır. Ana ekranda "Başka çalış"ı aç ve "Akort"a dokun. Sonra "İzinle başlat"a dokun ve telleri bir an sessiz tut. Telefonun kendi mikrofonuyla dinler. Şu hazır ayarları vardır:
 
 - Gitar: Standart, Drop D, Yarım ses aşağı, DADGAD, Open G
 - Bas: 4 telli, 5 telli
@@ -204,21 +212,21 @@ It has three modes. In Auto you play any open string and the tuner guesses which
 
 Üç modu vardır. Otomatik modda herhangi bir açık teli çalarsın, akort aleti hangisi olduğunu tahmin eder. Elle modunda önce teli seçersin. Kromatik modda her sesin en yakın notasını gösterir.
 
-Source: `lib/app/stage/other_practice_layer.dart:111-116` and `lib/app/screens/library_screen.dart:231-240` (entries), `lib/app/tuner/tunings.dart:49-116` (presets), `lib/app/tuner/tuner_copy.dart:6` (title), `:12-26` (preset names), `:28-42` (modes), `:145-148` (own microphone). The "listen, try, fix" repeat loop is closed (`lib/app/ostinato_release_policy.dart:47`) and is not described.
+Source: `lib/app/stage/other_practice_layer.dart:111-116` and `lib/app/screens/library_screen.dart:231-240` (entries), `lib/app/tuner/tunings.dart:49-116` (presets), `lib/app/tuner/tuner_copy.dart:6` (title), `:12-26` (preset names), `:28-42` (modes), `:122` (start button), `:145-148` (own microphone). The "listen, try, fix" repeat loop is closed (`lib/app/ostinato_release_policy.dart:47`) and is not described.
 
 ## 17. How do I reach support or report a problem?
 
-**EN.** Write to support@yulalab.com. In the app, you can open Settings and tap "Help and feedback". It opens the support page in your browser: https://yulalab.com/en/support. In your message, write the product (Ostinato), the app version and the step where you got stuck. Do not send passwords, verification codes or private records. There is no feedback form inside the app.
+**EN.** Write to support@yulalab.com. In the app, you can open Settings and tap "Help and feedback". It opens the support page in your browser: https://yulalab.com/en/support. In your message, write the product (Ostinato) and the step where you got stuck. Add the app version if you know it. The app does not show it, but your phone's settings may. Do not send passwords, verification codes or private records. There is no feedback form inside the app.
 
-**TR.** support@yulalab.com adresine yaz. Uygulamada Ayarlar'ı açıp "Yardım ve geri bildirim"e de dokunabilirsin. Destek sayfası tarayıcında açılır: https://yulalab.com/tr/support. Mesajında ürünü (Ostinato), uygulama sürümünü ve takıldığın adımı yaz. Şifre, doğrulama kodu ya da özel kayıt gönderme. Uygulamanın içinde geri bildirim formu yoktur.
+**TR.** support@yulalab.com adresine yaz. Uygulamada Ayarlar'ı açıp "Yardım ve geri bildirim"e de dokunabilirsin. Destek sayfası tarayıcında açılır: https://yulalab.com/tr/support. Mesajında ürünü (Ostinato) ve takıldığın adımı yaz. Biliyorsan uygulama sürümünü de ekle. Uygulama onu göstermez ama telefonunun ayarlarında görünebilir. Şifre, doğrulama kodu ya da özel kayıt gönderme. Uygulamanın içinde geri bildirim formu yoktur.
 
 Source: `lib/app/screens/settings_help_row.dart:16-22` (Turkish opens `/tr/support`, every other language `/en/support`), `:83-90` (button), `lib/app/screens/settings_screen.dart:188`, `docs/store/listing.json:56` (`supportUrl`), support page of the website repo `src/app/[locale]/support/page.tsx` (address and advice text; read only). The live page: not verified.
 
 ## 18. Does the app send crash reports?
 
-**EN.** No. The app does not send crash reports or usage events. It contains no analytics tool.
+**EN.** No. The app does not send crash reports or usage events. It contains no analytics tool. Your phone may share crash data with Apple or Google through its own system setting. The app does not control that.
 
-**TR.** Hayır. Uygulama kilitlenme raporu ya da kullanım olayı göndermez. İçinde bir analiz aracı yoktur.
+**TR.** Hayır. Uygulama kilitlenme raporu ya da kullanım olayı göndermez. İçinde bir analiz aracı yoktur. Telefonun, kendi sistem ayarı üzerinden kilitlenme verisini Apple ya da Google ile paylaşabilir. Uygulama bunu yönetmez.
 
 Source: `lib/app/ostinato_release_policy.dart:115` (`ostinatoCrashReportSenderConfigured = false`), `lib/app/crash_report/crash_report_release.dart:9-38` (while false: consent always "no", the sender sends nothing), `lib/main.dart:57-66`; `lib/app/ostinato_release_policy.dart:138-139` and `lib/main.dart:82-90` (usage events are closed and not in a release build); no analytics package: `docs/store/PRIVACY-DECLARATIONS-2.0.md:34` (row 16, search list). Change this answer before either switch opens. The app does call the account backend (sign-in, membership, deletion) and the stores; the answer is about crash and usage data only.
 
