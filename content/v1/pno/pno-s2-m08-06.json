@@ -23,8 +23,8 @@
       "tr": "Başparmaklar Do4'ü paylaşır. Onu sağ başparmakla çal, sol başparmağı yanında hazır tut."
     },
     {
-      "en": "The microphone result for notes that start together is experimental and does not block your progress. With a MIDI keyboard the result is exact.",
-      "tr": "Birlikte başlayan notalar için mikrofon sonucu deneyseldir ve ilerlemeni engellemez. MIDI klavyeyle sonuç kesindir."
+      "en": "The microphone can't judge keys that sound together, so here it gives no result. A connected keyboard lets the app judge this line.",
+      "tr": "Mikrofon birlikte tınlayan tuşları değerlendiremez; bu yüzden burada sonuç vermez. Bağlı bir klavyeyle uygulama bu diziyi değerlendirebilir."
     }
   ],
   "referenceAudio": {

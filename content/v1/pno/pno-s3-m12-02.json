@@ -7,8 +7,8 @@
   },
   "explanation": [
     {
-      "en": "The app measures the notes and their timing with the microphone. It does not measure the pedal yet: you check that yourself with the checklist.",
-      "tr": "Uygulama mikrofonla notaları ve zamanlamalarını ölçer. Pedalı henüz ölçmez: onu kontrol listesiyle sen kontrol edersin."
+      "en": "The microphone can't judge this line, because the pedal lets the notes sound into each other. A connected keyboard shows the keys you play. The app doesn't measure the pedal: you check that yourself with the checklist.",
+      "tr": "Mikrofon bu diziyi değerlendiremez, çünkü pedal notaların birbirinin içine tınlamasını sağlar. Bağlı bir klavye çaldığın tuşları gösterir. Uygulama pedalı ölçmez: onu kontrol listesiyle sen kontrol edersin."
     },
     {
       "en": "Count every beat as \"one-and\". The note starts on the number; the sound stops on \"and\".",
@@ -38,8 +38,8 @@
     "measurement": ["M", "Ö"],
     "engineSteps": ["A6", "A3"],
     "task": {
-      "en": "Play C4 with right-hand finger 3 on every beat for 4 bars with the click at ♩=60. In bars 1–2, finger and pedal go down together on the beat and up together on \"and\". In bars 3–4, lift the finger at once and let the pedal hold each note until \"and\". The microphone checks the notes and their timing. Then tick the pedal checklist.",
-      "tr": "Do4'ü sağ el 3. parmakla 4 ölçü boyunca her vuruşta, klikle ♩=60'ta çal. 1–2. ölçülerde parmak ve pedal vuruşta birlikte iner, \"ve\"de birlikte kalkar. 3–4. ölçülerde parmağı hemen kaldır; her notayı \"ve\"ye kadar pedal tutsun. Mikrofon notaları ve zamanlamalarını kontrol eder. Sonra pedal kontrol listesini işaretle."
+      "en": "Play C4 with right-hand finger 3 on every beat for 4 bars with the click at ♩=60. In bars 1–2, finger and pedal go down together on the beat and up together on \"and\". In bars 3–4, lift the finger at once and let the pedal hold each note until \"and\". Then tick the pedal checklist.",
+      "tr": "Do4'ü sağ el 3. parmakla 4 ölçü boyunca her vuruşta, klikle ♩=60'ta çal. 1–2. ölçülerde parmak ve pedal vuruşta birlikte iner, \"ve\"de birlikte kalkar. 3–4. ölçülerde parmağı hemen kaldır; her notayı \"ve\"ye kadar pedal tutsun. Sonra pedal kontrol listesini işaretle."
     },
     "hands": {
       "right": "4/4: C4:e er C4:e er C4:e er C4:e er | C4:e er C4:e er C4:e er C4:e er | C4_e C4_e C4_e C4_e | C4_e C4_e C4_e C4_e"

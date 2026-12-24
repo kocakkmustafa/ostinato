@@ -8,10 +8,13 @@
 // my playing" are different events; passed parts are kept).
 import 'dart:convert';
 import 'dart:io';
+import 'dart:math' as math;
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ostinato/app/curriculum/v1_lesson.dart';
 import 'package:ostinato/app/drill/drill_generator.dart';
+import 'package:ostinato/app/piano/piano_line_maker.dart';
+import 'package:ostinato/app/piano/piano_task.dart';
 import 'package:ostinato/app/practice/loop/practice_progress_store.dart';
 import 'package:ostinato/app/practice/loop/v1_course_catalog.dart';
 import 'package:ostinato/app/practice/loop/v1_practice_catalog.dart';
@@ -309,6 +312,19 @@ List<String> _flowViolations(
         final l = test.forSection(p);
         if (!V1PracticeCatalog.isPracticable(l)) {
           out.add('$id: clap part "${p.title.en}" is not runnable');
+        }
+      case V1SectionKind.keys:
+        // The written line, or many of the lines the app makes for this part.
+        final line = p.line;
+        for (var seed = 0; seed < (line == null ? 1 : 25); seed++) {
+          final made = line == null
+              ? (hands: p.hands!, sequence: p.sequence!, notation: null)
+              : makePianoLine(line, math.Random(seed));
+          final l = test.forKeys(p, hands: made.hands, sequence: made.sequence);
+          if (PianoTask.of(l) == null) {
+            out.add('$id: piano part "${p.title.en}" is not runnable');
+            break;
+          }
         }
       case V1SectionKind.selfCheck:
         if (p.required) out.add('$id: a self-check decides the test');
@@ -936,7 +952,12 @@ void main() {
         // The Turkish half alone is enough.
         expect(
           _partWordingViolations({
-            'x': withText(gate, 'commonErrors', 'Fine.', 'Geçen bölüm saklanır.'),
+            'x': withText(
+              gate,
+              'commonErrors',
+              'Fine.',
+              'Geçen bölüm saklanır.',
+            ),
           }).join('\n'),
           contains('[kept]'),
         );

@@ -31,9 +31,13 @@ V1Lesson voiceLesson(String id) => V1Lesson.fromJson(
 
 /// The voice screen of one lesson, kept in memory, on a fake microphone.
 final class VoiceScreenRig {
-  VoiceScreenRig(String id, {VoiceState? state, bool signals = true})
-    : kept = state ?? voiceReady {
-    final task = VoiceTask.of(voiceLesson(id), random: math.Random(1))!;
+  VoiceScreenRig(
+    String id, {
+    VoiceState? state,
+    bool signals = true,
+    VoiceTask? task,
+  }) : kept = state ?? voiceReady {
+    task ??= VoiceTask.of(voiceLesson(id), random: math.Random(1))!;
     session = VoiceSession(
       task: task,
       update: (change) async => kept = change(kept),

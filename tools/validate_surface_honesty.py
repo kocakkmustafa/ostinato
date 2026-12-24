@@ -1923,8 +1923,8 @@ def selftest() -> int:
              "var template = tag == 'tr' ? english : turkish;"),
             ("koşulsuz TR", "var template = tag == 'tr' ? turkish : english;",
              "var template = turkish;"),
-            ("tag yeniden atandı", "final id = appMessageIds[(english, turkish)];",
-             "tag = 'tr'; final id = appMessageIds[(english, turkish)];"),
+            ("tag yeniden atandı", "final id = appMessageId(english, turkish);",
+             "tag = 'tr'; final id = appMessageId(english, turkish);"),
             ("çoğul TR koşulsuz", "[tag == 'tr' ? 'trOne' : 'enOne']", "['trOne']")):
         mutated = dict(lib_sources)
         mutated[catalog] = lib_sources[catalog].replace(old_text, new_text, 1)
@@ -1936,9 +1936,23 @@ def selftest() -> int:
     reader["lib/app/leak.dart"] = r"String leak() => appMessageIds.keys.first.$2;"
     if forwarded_dispatcher_proven(reader):
         dead.append("mesaj haritasının ikinci okuyucusu dispatcher kanıtını bozmadı")
+    caller = dict(lib_sources)
+    caller["lib/app/leak.dart"] = "String leak(String a, String b) => appMessageId(a, b);"
+    if forwarded_dispatcher_proven(caller):
+        dead.append("mesaj kimliği kuralının ikinci çağıranı dispatcher kanıtını bozmadı")
+    rule_file = "lib/app/app_message_id.dart"
+    for label, old_text, new_text in (
+            ("TR metnini veren ek işlev", "final _idOfPair",
+             r"String lastTurkish() => _idOfPair.keys.first.$2; final _idOfPair"),
+            ("kimlik yerine TR metni", "return _idOfPair[pair] = id;", "return second;")):
+        mutated = dict(lib_sources)
+        mutated[rule_file] = lib_sources[rule_file].replace(old_text, new_text, 1)
+        if mutated[rule_file] == lib_sources[rule_file] or forwarded_dispatcher_proven(mutated):
+            dead.append(f"mesaj kimliği dosyası mutasyonu dispatcher kanıtını bozmadı ({label})")
     named_ok = guarded_dart_contexts({
         "lib/app/app_locale.dart": lib_sources["lib/app/app_locale.dart"],
         catalog: lib_sources[catalog],
+        "lib/app/app_message_id.dart": lib_sources["lib/app/app_message_id.dart"],
         "lib/app/example.dart": "import 'app_locale.dart'; x = localized(context, 'Read {v0}.', "
                                 "'Oku {v0}.', values: {'v0': 1}); y = localized(context, "
                                 "'Wrong.', 'Yanlış.', other: 1);"})

@@ -61,6 +61,11 @@ const MotionTeenPurchasePolicy ostinatoTeenPurchasePolicy =
 /// each person turns it on for each account on each phone.
 const bool ostinatoProgressSyncAvailable = false;
 
+/// O2-158: the singing course. False also leaves its screens out of a release
+/// build; tests and debug builds keep them.
+const bool ostinatoVoiceAvailable = false;
+const bool ostinatoVoiceInBuild = ostinatoVoiceAvailable || !kReleaseMode;
+
 /// ADR-008 (SEC-OST-02, founder decision "b: parental consent flow",
 /// 2026-11-15/16): under-13 children enter through parental approval instead
 /// of the permanent age block. While false (default) the under-13 result is
@@ -81,6 +86,13 @@ const bool ostinatoParentalConsentEnabled = false;
 /// this Core is published, also with this switch off. Rollback: leave this
 /// false (or revert the PR); nothing is stored for it.
 const bool ostinatoAgeQuestionAtOpening = false;
+
+/// O2-164: the piano course; the same answer as [ostinatoOpenInstruments] gives
+/// for it. False also leaves its pages out of a release build; tests and debug
+/// builds keep them. Not [ostinatoMidiKeyboardAvailable]: single notes are
+/// also played to the microphone, without any keyboard.
+const bool ostinatoPianoAvailable = false;
+const bool ostinatoPianoInBuild = ostinatoPianoAvailable || !kReleaseMode;
 
 /// O2-161: keyboard input by cable (`lib/app/midi/`, `MidiInput.swift`,
 /// `MidiInput.kt`). While false the app makes no keyboard object and never
@@ -113,6 +125,15 @@ const bool ostinatoMidiBluetoothAvailable = false;
 /// Rollback: leave this false (or revert the PR); the stored choice is only a
 /// yes/no on the device.
 const bool ostinatoCrashReportSenderConfigured = false;
+
+/// O2-168: who judges a practised note, the Dart judge (false, today) or the
+/// Rust judge with the Dart judge behind it (`rust_first_judge.dart`). Both
+/// give the same answer on every shared case, so the learner should notice
+/// nothing. Turned on only when `tool/judge_compare/decide.py` says yes to the
+/// measured logs and the founder agrees to the release that carries it.
+/// Rollback: set this false. The Dart judge stays in the app for at least one
+/// release after the change (O2-169). Nothing is stored for it.
+const bool ostinatoRustNoteJudge = false;
 
 /// O2-131: the four usage events (`usage_events/`). While false the settings
 /// row is hidden, nothing is asked, kept or sent, and a release build leaves

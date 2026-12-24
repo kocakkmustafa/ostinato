@@ -7,8 +7,8 @@
   },
   "explanation": [
     {
-      "en": "The app measures the notes and their timing with the microphone. It does not measure the pedal yet: you check that yourself with the checklist.",
-      "tr": "Uygulama mikrofonla notaları ve zamanlamalarını ölçer. Pedalı henüz ölçmez: onu kontrol listesiyle sen kontrol edersin."
+      "en": "The microphone can't judge this line, because the pedal lets the notes sound into each other. A connected keyboard shows the keys you play. The app doesn't measure the pedal: you check that yourself with the checklist.",
+      "tr": "Mikrofon bu diziyi değerlendiremez, çünkü pedal notaların birbirinin içine tınlamasını sağlar. Bağlı bir klavye çaldığın tuşları gösterir. Uygulama pedalı ölçmez: onu kontrol listesiyle sen kontrol edersin."
     },
     {
       "en": "Inside one chord, the pedal can stay down. All the notes belong together, so they ring as one rich sound.",
@@ -38,8 +38,8 @@
     "measurement": ["M", "Ö"],
     "engineSteps": ["A6", "A3"],
     "task": {
-      "en": "Play with the left hand, fingers 5-3-1-3, at ♩=60: C3 E3 G3 E3 | F3 A3 C4 A3 | G3 B3 D4 B3 | C3 E3 G3 E3. Press the pedal after the first C3. At each new bar: play the bass note, lift the pedal, press it again. Lift it at the end. The microphone checks the notes and their timing. Then tick the pedal checklist.",
-      "tr": "Sol elle, 5-3-1-3 parmaklarıyla ♩=60'ta çal: Do3 Mi3 Sol3 Mi3 | Fa3 La3 Do4 La3 | Sol3 Si3 Re4 Si3 | Do3 Mi3 Sol3 Mi3. İlk Do3'ten sonra pedala bas. Her yeni ölçüde: bas notasını çal, pedalı kaldır, yeniden bas. Sonda kaldır. Mikrofon notaları ve zamanlamalarını kontrol eder. Sonra pedal kontrol listesini işaretle."
+      "en": "Play with the left hand, fingers 5-3-1-3, at ♩=60: C3 E3 G3 E3 | F3 A3 C4 A3 | G3 B3 D4 B3 | C3 E3 G3 E3. Press the pedal after the first C3. At each new bar: play the bass note, lift the pedal, press it again. Lift it at the end. Then tick the pedal checklist.",
+      "tr": "Sol elle, 5-3-1-3 parmaklarıyla ♩=60'ta çal: Do3 Mi3 Sol3 Mi3 | Fa3 La3 Do4 La3 | Sol3 Si3 Re4 Si3 | Do3 Mi3 Sol3 Mi3. İlk Do3'ten sonra pedala bas. Her yeni ölçüde: bas notasını çal, pedalı kaldır, yeniden bas. Sonda kaldır. Sonra pedal kontrol listesini işaretle."
     },
     "hands": {
       "left": "4/4: C3_ E3_ G3_ E3_ | F3_ A3_ C4_ A3_ | G3_ B3_ D4_ B3_ | C3_ E3_ G3_ E3_"

@@ -292,6 +292,161 @@ pub fn judge_practice_note(input: NoteJudgeInput) -> Result<NoteJudgeAnswer, Str
     crate::note_run::judge(&input)
 }
 
+/// Ses alıştırmasında çalınacak tek nota (O2-158).
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct VoiceDrillTone {
+    pub at_ms: i64,
+    pub length_ms: i64,
+    /// MIDI × 100.
+    pub cents: i64,
+    /// Yüzde olarak ses şiddeti.
+    pub gain: i64,
+    pub voice_like: bool,
+}
+
+/// Soru nasıl cevaplanır: biri, hepsi ya da sıraya dizerek.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum VoiceDrillReply {
+    One,
+    Every,
+    InOrder,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct VoiceDrillQuestion {
+    pub kind: String,
+    /// Ekranda gösterilenler; yalnız duyulan soruda boş.
+    pub shown: Vec<String>,
+    pub options: Vec<String>,
+    pub reply: VoiceDrillReply,
+    pub sound: Vec<VoiceDrillTone>,
+    /// Her seçeneğin sesi; yoksa boş.
+    pub option_sounds: Vec<Vec<VoiceDrillTone>>,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct VoiceDrillVerdict {
+    pub correct: i64,
+    pub passed: bool,
+    /// Daha az dikkatli cevap verilen sorular: tur geçilmez, yeniden sorulur.
+    pub ask_again: Vec<i64>,
+    /// Soru sırasıyla doğru cevaplar; ekran turdan sonra bunları açıklar.
+    pub right: Vec<Vec<i64>>,
+}
+
+/// Dersin kendi `drill` bloğundan bir tur. Aynı tohum aynı soruları verir.
+///
+/// # Errors
+/// Okunamayan blok ya da tanınmayan küme.
+pub fn voice_drill_round(drill_json: String, seed: i64) -> Result<Vec<VoiceDrillQuestion>, String> {
+    crate::voice_door::round(&drill_json, seed)
+}
+
+/// Turu aynı tohumdan yeniden kurar ve `given` cevaplarına bakar. Daha az
+/// dikkatli bir cevap olan tur geçilmez; eksik cevap yanlıştır.
+///
+/// # Errors
+/// Okunamayan blok ya da tanınmayan küme.
+pub fn voice_drill_verdict(
+    drill_json: String,
+    seed: i64,
+    min_correct: i64,
+    given: Vec<Vec<i64>>,
+) -> Result<VoiceDrillVerdict, String> {
+    crate::voice_door::verdict(&drill_json, seed, min_correct, &given)
+}
+
+/// Bir çalışın bütün girdisi. Anlar aynı tek yönlü saattendir (ms).
+#[derive(Debug, Clone, PartialEq)]
+pub struct KeyRunInput {
+    /// Dersin `practice.hands` satırları; en az biri dolu.
+    pub right: Option<String>,
+    pub left: Option<String>,
+    pub presses: Vec<KeyRunPress>,
+    /// Boşsa serbest tempo: yalnız sıra ve birliktelik yargılanır.
+    pub bpm: Option<f64>,
+    /// 0. vuruşun anı.
+    pub start_ms: f64,
+    /// Çalma sürüyorsa şimdiki an; bittiyse boş.
+    pub now_ms: Option<f64>,
+    /// 1–4.
+    pub level: i64,
+    /// Ses gecikmesi ölçülmüş mü; ölçülmemişse sabit kayma düşülür.
+    pub calibrated: bool,
+}
+
+/// Bir tuş basışı.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct KeyRunPress {
+    pub midi: i64,
+    pub down_ms: f64,
+    /// Öğrencinin bırakışı. Bırakmayı uygulama yazdıysa BOŞ: süre yargılanmaz.
+    pub up_ms: Option<f64>,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum KeyNoteStatus {
+    Pending,
+    Hit,
+    Missing,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum KeyNoteLength {
+    Right,
+    Short,
+    Long,
+}
+
+/// Dersin bir tuşu ve yargısı.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct KeyRunNote {
+    /// `KeyRunReport::strikes` içindeki sırası.
+    pub strike: i64,
+    pub midi: i64,
+    pub left_hand: bool,
+    pub start_beat: f64,
+    pub hold_beats: f64,
+    pub status: KeyNoteStatus,
+    /// `KeyRunInput::presses` içindeki sırası.
+    pub press: Option<i64>,
+    /// Negatif = erken.
+    pub timing_ms: Option<f64>,
+    pub on_time: Option<bool>,
+    pub held_ms: Option<f64>,
+    pub length: Option<KeyNoteLength>,
+}
+
+/// Birlikte basılacak notalar.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct KeyRunStrike {
+    pub notes: i64,
+    pub hits: i64,
+    pub spread_ms: Option<f64>,
+    pub together: Option<bool>,
+    /// Sol elin sağ elden gecikmesi; negatif = sol önde.
+    pub left_lag_ms: Option<f64>,
+}
+
+#[derive(Debug, Clone, PartialEq)]
+pub struct KeyRunReport {
+    pub notes: Vec<KeyRunNote>,
+    pub strikes: Vec<KeyRunStrike>,
+    /// Hiçbir hedefe uymayan basışların sıraları.
+    pub extra: Vec<i32>,
+    pub beats_per_bar: i64,
+    pub total_beats: f64,
+}
+
+/// Basışları dersin iki el çizelgesine göre yargılar. Basış listesi boşsa rapor
+/// çizelgenin kendisidir (ekran için).
+///
+/// # Errors
+/// Okunmayan el satırı, bozuk basış, tempo ya da düzey: açıklayıcı ileti.
+pub fn judge_key_run(input: KeyRunInput) -> Result<KeyRunReport, String> {
+    crate::key_run::judge(&input)
+}
+
 /// Kalan altı dersin ekran sorusu (O2-143). Türe göre `values`: basış (`022000`), ton + derece, bölüm, tel
 /// numarası, doğru sıra, MIDI numarası ya da işaret.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -407,6 +562,66 @@ mod tests {
         assert!(srs_schedule(golden_reviews(), f64::NAN, 0.9).is_err());
         assert!(srs_schedule(golden_reviews(), 0.0, 1.0).is_err());
         assert!(srs_schedule(golden_reviews(), 0.0, 0.0).is_err());
+    }
+
+    /// Dersin dosyasındaki `drill` bloğu, Dart'ın gönderdiği gibi JSON olarak.
+    fn drill_of(lesson: &str) -> String {
+        let from = lesson.find("\"drill\":").unwrap() + 8;
+        let text = lesson[from..].trim_start();
+        let mut depth = 0;
+        for (i, c) in text.char_indices() {
+            depth += i32::from(c == '{') - i32::from(c == '}');
+            if depth == 0 {
+                return text[..=i].to_owned();
+            }
+        }
+        unreachable!("the block has no end")
+    }
+
+    #[test]
+    fn voice_drill_answers_of_the_round_pass_and_a_changed_one_is_counted() {
+        for lesson in [
+            include_str!("../../../content/v1/voc/voc-s1-m02-01.json"),
+            include_str!("../../../content/v1/voc/voc-s1-m02-05.json"),
+            include_str!("../../../content/v1/voc/voc-s3-m13-01.json"),
+            include_str!("../../../content/v1/voc/voc-s4-m16-10.json"),
+        ] {
+            let block = drill_of(lesson);
+            let asked = voice_drill_round(block.clone(), 7).unwrap();
+            assert_eq!(asked, voice_drill_round(block.clone(), 7).unwrap());
+            let all = i64::try_from(asked.len()).unwrap();
+            let look = |given| voice_drill_verdict(block.clone(), 7, all, given).unwrap();
+            let right = look(Vec::new()).right;
+            for (question, places) in asked.iter().zip(&right) {
+                assert!(question.reply != VoiceDrillReply::One || places.len() == 1);
+                let options = i64::try_from(question.options.len()).unwrap();
+                assert!(places.iter().all(|p| (0..options).contains(p)));
+            }
+            let passed = look(right.clone());
+            assert!(passed.passed && passed.correct == all);
+            let mut one_wrong = right;
+            one_wrong[0] = vec![-1];
+            let failed = look(one_wrong);
+            assert!(!failed.passed && failed.correct == all - 1);
+        }
+    }
+
+    #[test]
+    fn voice_drill_sounds_reach_the_app_with_their_length_and_colour() {
+        let block = drill_of(include_str!("../../../content/v1/voc/voc-s1-m02-05.json"));
+        let asked = voice_drill_round(block, 7).unwrap();
+        let sounds: Vec<_> = asked.iter().flat_map(|q| &q.sound).collect();
+        assert!(asked.iter().all(|q| q.sound.len() >= 2));
+        assert!(sounds.iter().all(|t| t.length_ms > 0 && t.gain > 0));
+        assert!(sounds.iter().any(|t| t.voice_like));
+    }
+
+    #[test]
+    fn voice_drill_bad_input_is_an_error_with_words() {
+        assert!(!voice_drill_round("{".to_owned(), 1).unwrap_err().is_empty());
+        let block = drill_of(include_str!("../../../content/v1/voc/voc-s1-m01-01.json"));
+        let e = voice_drill_verdict(block, 1, 0, Vec::new()).unwrap_err();
+        assert!(e.contains("min_correct"), "{e}");
     }
 
     fn chords(count: i64, seed: i64) -> Result<Vec<LessonDrillQuestion>, String> {
