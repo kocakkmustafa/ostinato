@@ -21,7 +21,7 @@ const _settingsFiles = <String>[
   'ostinato.locale.v1.json',
   'ostinato.practice_display.v1.json',
   'ostinato.own_recording.v1.json',
-  'setup_profile.v1.json',
+  'device_only/setup_profile.v1.json',
   'tuner_check.v1.json',
   'onboarding-v1.done',
   'stage-settings-hint.muted',
@@ -192,7 +192,9 @@ void main() {
           'sessions.jsonl',
           'weekly_goal.v1.json',
         ]) {
-          final f = File('${root.path}/$name')..writeAsStringSync('keep:$name');
+          final f = File('${root.path}/$name')
+            ..parent.createSync(recursive: true)
+            ..writeAsStringSync('keep:$name');
           before[f.path] = f.readAsStringSync();
         }
         seedAccount(_other);

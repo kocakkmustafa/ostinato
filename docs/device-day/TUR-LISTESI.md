@@ -4,8 +4,8 @@ Her cihazda aynı tur, sırayla. Sonuçlar [`CIHAZ-TABLOSU.md`](CIHAZ-TABLOSU.md
 
 ## Başlamadan önce (kod okumasından çıkan sınırlar)
 
-1. **Tek derleme.** Sahne, azalan rehberler ve ilk üç dakika her derlemede açıktır (O2-072, O2-073, O2-074). Temiz kurulumda kök: karşılama → ilk üç dakika (bir kez) → **sahne**. `ostinatoListenTryFixRepeatOpen` ve kamera kapalıdır.
-2. **Eski kamera yüzeyi tur dışıdır.** `lib/app/screens/live_screen.dart` ve `lesson_scored_screen.dart` eski duruş/kamera akışıdır (Kurulum Kontrolü → "Start the lesson" → canlı kamera; `setup_check_screen.dart:641`). Kamera bayrakları kapalıdır (`ostinatoCameraPracticeAvailable`, `ostinatoCameraLessonsOpen`) ve gitar v1 kursunun mikrofon pratiği bu ekranlardan geçmez. Turda açılmaz; görünürse not et (B-bulgusu).
+1. **Tek derleme.** Sahne, azalan rehberler ve ilk üç dakika her derlemede açıktır (O2-072, O2-073, O2-074). Temiz kurulumda kök: karşılama → ilk üç dakika (bir kez) → **sahne**. `ostinatoListenTryFixRepeatOpen` kapalıdır.
+2. **Kamera yalnız derste (O2-078).** Yedi gitar dersinde isteğe bağlı kamera bölümü vardır; izin, kullanıcı onu başlatınca istenir. Eski Kurulum Kontrolü ve canlı kamera ekranları kaldırıldı; görünürlerse not et (B-bulgusu).
 3. Mikrofon izni ayrı bir ekran değildir: ilk **Başlat** dokunuşunda sistem penceresi çıkar (`MicPermissionGate`, `lib/app/audio/mic_permission_gate.dart`).
 
 ## Adımlar

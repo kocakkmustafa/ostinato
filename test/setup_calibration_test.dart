@@ -270,7 +270,7 @@ void main() {
         expect(p.latencyFor(CalibrationRoute.speaker)!.roundTripUs, 64000);
         expect(p.latencyFor(CalibrationRoute.bluetooth), isNull);
         final raw = File(
-          '${dir.path}/setup_profile.v1.json',
+          '${dir.path}/device_only/setup_profile.v1.json',
         ).readAsStringSync();
         expect(jsonDecode(raw)['schemaVersion'], 1);
         expect(raw, isNot(contains('samples')));
@@ -278,9 +278,29 @@ void main() {
     );
 
     test('a damaged file reads as uncalibrated', () async {
-      File('${dir.path}/setup_profile.v1.json').writeAsStringSync('{"x":');
+      File('${dir.path}/device_only/setup_profile.v1.json')
+        ..parent.createSync(recursive: true)
+        ..writeAsStringSync('{"x":');
       final store = FileSetupProfileStore(directoryProvider: () async => dir);
       expect((await store.load()).latency, isEmpty);
+    });
+
+    test('O2-078: the file of an older build is taken in first', () async {
+      final store = FileSetupProfileStore(directoryProvider: () async => dir);
+      final file = File('${dir.path}/device_only/setup_profile.v1.json');
+      final old = File('${dir.path}/setup_profile.v1.json');
+      await store.update(
+        (p) => p.withLatency(CalibrationRoute.speaker, latencyOf(64)),
+      );
+      file.renameSync(old.path);
+      final read = await store.load();
+      expect(read.latencyFor(CalibrationRoute.speaker)!.roundTripUs, 64000);
+      expect((old.existsSync(), file.existsSync()), (false, true));
+
+      old.writeAsStringSync('{}');
+      final again = await store.load();
+      expect(again.latencyFor(CalibrationRoute.speaker)!.roundTripUs, 64000);
+      expect(old.existsSync(), isFalse, reason: 'the newer place counts');
     });
   });
 

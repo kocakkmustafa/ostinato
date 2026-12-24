@@ -131,7 +131,7 @@ class ScreenStateTable(unittest.TestCase):
         "TestFlowScreen": "StageHome > ear course > Reader > Test flow",
         "SelfCheckPart": "StageHome > ear course > Reader > Test flow > Self-check",
     }
-    MAX_FLOW_DEPTH = 5  # bilgi amaçlı sabit: artarsa kırmızı, bilerek yükseltilir
+    MAX_FLOW_DEPTH = 4  # O2-078: 5 → 4; bilgi amaçlı sabit: artarsa kırmızı, bilerek yükseltilir
 
     def test_flow_paths_match_walk(self):
         rows = _load()

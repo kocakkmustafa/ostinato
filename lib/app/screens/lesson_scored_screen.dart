@@ -1,21 +1,20 @@
 import '../app_theme.dart';
 import 'package:flutter/material.dart';
-import 'package:motion_account/motion_account.dart'
-    show motionCameraCoachingAvailable;
 import 'package:ostinato_posture/ostinato_posture.dart';
 
 import '../content.dart';
-import '../account_connection.dart';
 import '../app_locale.dart';
 import '../design/app_scope.dart';
 import '../design/ostinato_theme.dart';
 import '../design/ostinato_tokens.dart';
 import '../design/widgets.dart';
-import 'setup_check_screen.dart';
+import '../practice/camera/camera_lesson.dart' show kSittingLessonId;
+import 'guitar_practice_cards.dart' show openGuitarLesson;
 
-/// Skorlu/guide ders — ölçüm oturumundan ÖNCEKİ bilgi ekranı. Guide sınıfı
-/// (`focus == 'setup'`) ölçüm iddiası TAŞIMAZ; bant kartı yalnız skorlu
-/// derslerde gösterilir.
+/// A posture page of the old catalogue: notes to read, nothing is measured
+/// here (O2-078). A guide says where the phone stands, a reference shows the
+/// recorded band; both lead to the course's real sitting lesson, where the
+/// camera hint is.
 class LessonScoredScreenRoute extends StatelessWidget {
   const LessonScoredScreenRoute({
     super.key,
@@ -34,6 +33,8 @@ class LessonScoredScreenRoute extends StatelessWidget {
       context,
     ).contractOrNull(discipline.id);
     final bool isGuide = lesson.kind == LessonKind.guide;
+    // Only the guitar course has the lesson; voice and piano are not open.
+    final bool hasLesson = discipline.id == 'guitar';
 
     return Scaffold(
       backgroundColor: OstinatoPalette.of(context).surface,
@@ -78,8 +79,8 @@ class LessonScoredScreenRoute extends StatelessWidget {
                       kicker(
                         localized(
                           context,
-                          'What to aim for',
-                          'Neyi hedeflemeli',
+                          'Recorded from teachers',
+                          'Eğitmenlerden kaydedilen aralık',
                         ),
                         color: hue.ink,
                       ),
@@ -129,54 +130,16 @@ class LessonScoredScreenRoute extends StatelessWidget {
                         ),
                       ),
                       const SizedBox(height: OstinatoSpace.sm),
-                      // DÜZELTME-2 (O-099, koordinatör hükmü 2026-08-12):
-                      // "Nine upper-body landmarks" OKUMA iddiasıydı ve
-                      // ölçüme uymuyordu — kamera DÖRT landmark okur (iki
-                      // omuz + iki kalça), TEK açı ölçer. Dokuz, BU
-                      // FİGÜRÜN düğüm sayısı; bu yüzden sayı yalnız burada
-                      // kalıyor ve fiili "çizer". Her sayı saydığı şeyin
-                      // yanında durur (08-06 netleştirmesi figürü tarif
-                      // ederken doğruydu, okunan veriye sızması yanlıştı).
+                      // The drawing measures nobody: solid trunk, dashed arms.
                       Text(
                         localized(
                           context,
-                          'Your two shoulders and your two hips are what the '
-                              'camera reads; this figure draws nine points. No '
-                              'head node — our reference does not carry one, so '
-                              'nothing about your chin or jaw is read.',
-                          'Kamera iki omzunu ve iki kalçanı okur; bu çizim '
-                              'dokuz nokta gösterir. Referansta baş noktası '
-                              'olmadığı için çene konumun okunmaz.',
+                          'The dashed arms are shown for shape only.',
+                          'Kesikli kollar yalnız biçimi gösterir.',
                         ),
                         style: hankenText(
                           size: OstinatoType.captionPlus,
                           color: OstinatoPalette.of(context).textMuted,
-                        ),
-                      ),
-                      const SizedBox(height: OstinatoSpace.xs),
-                      // İSİMLİ NETLEŞTİRME (koordinatör, 2026-08-06, M-F-287
-                      // ikizi): "dokuz" sayısı figürün SOLID (canlı, kalça+
-                      // omuz+boyun) beş noktasıyla YAN YANA okununca dar
-                      // görünebilirdi — dört tanesi (dirsek/bilek) neden
-                      // KESİKLİ olduğunu bu cümle olmadan açıklamıyordu.
-                      //
-                      // DÜZELTME (koordinatör, 2026-08-06): ilk metin "not
-                      // tracked YET" diyordu — M-F-186 vaat dili ihlali
-                      // ("yet" bir zaman taahhüdü) VE yanlış: kollar
-                      // ÖLÇÜLÜYOR (demoOnly ders gösteriyor), izlenmeyen
-                      // ölçüm değil bu FİGÜR. "Şu an" olguyu söylüyor,
-                      // gelecek zaman kipi yok.
-                      Text(
-                        localized(
-                          context,
-                          'The solid points are what this figure tracks; the '
-                              'dashed arms are shown for shape — this figure '
-                              'follows your trunk.',
-                          'Düz çizgili noktalar çizimin izlediği kısımlardır. Kesikli kollar yalnız biçimi gösterir; bu çizim gövdeni izler.',
-                        ),
-                        style: hankenText(
-                          size: OstinatoType.caption,
-                          color: OstinatoPalette.of(context).textFaint,
                         ),
                       ),
                     ],
@@ -184,81 +147,71 @@ class LessonScoredScreenRoute extends StatelessWidget {
                 ),
                 const SizedBox(height: OstinatoSpace.lg),
               ],
-              // With the camera closed no setup check runs before this lesson.
-              if (isGuide || motionCameraCoachingAvailable)
-                Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: OstinatoSpace.lgPlus,
-                    vertical: OstinatoSpace.lg,
+              Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: OstinatoSpace.lgPlus,
+                  vertical: OstinatoSpace.lg,
+                ),
+                decoration: BoxDecoration(
+                  color: OstinatoPalette.of(context).controlSurface,
+                  borderRadius: BorderRadius.circular(OstinatoRadius.lgPlus),
+                  border: Border.all(
+                    color: OstinatoPalette.of(context).glassBorder,
                   ),
-                  decoration: BoxDecoration(
-                    color: OstinatoPalette.of(context).controlSurface,
-                    borderRadius: BorderRadius.circular(OstinatoRadius.lgPlus),
-                    border: Border.all(
-                      color: OstinatoPalette.of(context).glassBorder,
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: <Widget>[
+                    kicker(
+                      localized(context, 'About this page', 'Bu sayfa hakkında'),
                     ),
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: <Widget>[
-                      kicker(
-                        localized(
-                          context,
-                          'Before you start',
-                          'Başlamadan önce',
-                        ),
+                    const SizedBox(height: OstinatoSpace.sm),
+                    Text(
+                      isGuide
+                          ? localized(
+                              context,
+                              'Put the phone to your side at chest height, about two metres away. Both shoulders and both hips should be in view, with light in front of you.',
+                              'Telefonu yanına, göğüs hizasına, yaklaşık iki metre uzağa koy. İki omzun ve iki kalçan görüntüde, ışık önünde olsun.',
+                            )
+                          : localized(
+                              context,
+                              'These are notes to read; nothing is measured here.',
+                              'Bunlar okuma notları; burada hiçbir şey ölçülmez.',
+                            ),
+                      style: hankenText(
+                        size: OstinatoType.smallPlus,
+                        height: 1.55,
                       ),
+                    ),
+                    if (hasLesson) ...<Widget>[
                       const SizedBox(height: OstinatoSpace.sm),
                       Text(
-                        isGuide
-                            ? localized(
-                                context,
-                                'This lesson is instruction only — it makes no measurement claim.',
-                                'Bu ders yalnız yönlendirme sunar; ölçüm iddiası taşımaz.',
-                              )
-                            : localized(
-                                context,
-                                'A setup check runs first: your frame and the light. Measuring does not begin until both pass.',
-                                'Önce kadraj ve ışık denetlenir. İkisi de uygun olmadan ölçüm başlamaz.',
-                              ),
+                        localized(
+                          context,
+                          'In the sitting lesson you set up your own position. The camera can give a hint there; you can also do the lesson without it.',
+                          'Oturuş dersinde kendi oturuşunu kurarsın. Kamera orada ipucu verebilir; dersi kamerasız da yapabilirsin.',
+                        ),
                         style: hankenText(
                           size: OstinatoType.smallPlus,
                           height: 1.55,
                         ),
                       ),
                     ],
-                  ),
+                  ],
                 ),
-              const SizedBox(height: OstinatoSpace.xlMinus),
-              PrimaryButton(
-                label: isGuide
-                    ? localized(context, 'Continue', 'Devam et')
-                    : localized(
-                        context,
-                        'Begin the setup check',
-                        'Kurulum denetimini başlat',
-                      ),
-                onPressed: () async {
-                  // Camera setup and measurement follow the camera gate, not
-                  // the subscription gate: closed in this release for members
-                  // too. Production always binds an account connection; only
-                  // test shells run without one.
-                  final guard = AccountScope.maybeOf(
-                    context,
-                  )?.connection?.requireCameraAccess;
-                  if (guard != null && !await guard(context)) return;
-                  if (!context.mounted) return;
-                  Navigator.of(context).push(
-                    MaterialPageRoute<void>(
-                      builder: (_) => SetupCheckScreenRoute(
-                        discipline: discipline,
-                        lesson: lesson,
-                        hue: hue,
-                      ),
-                    ),
-                  );
-                },
               ),
+              if (hasLesson) ...<Widget>[
+                const SizedBox(height: OstinatoSpace.xlMinus),
+                PrimaryButton(
+                  key: const Key('open-sitting-lesson'),
+                  label: localized(
+                    context,
+                    'Open the sitting lesson',
+                    'Oturuş dersini aç',
+                  ),
+                  onPressed: () => openGuitarLesson(context, kSittingLessonId),
+                ),
+              ],
             ],
           ),
         ),
