@@ -6,14 +6,11 @@
 // ignore_for_file: unused_import, unused_element, unnecessary_import, duplicate_ignore, invalid_use_of_internal_member, annotate_overrides, non_constant_identifier_names, curly_braces_in_flow_control_structures, prefer_const_literals_to_create_immutables, unused_field
 
 import 'api.dart';
-
 import 'dart:async';
 import 'dart:convert';
-
 import 'frb_generated.dart';
 import 'frb_generated.io.dart'
     if (dart.library.js_interop) 'frb_generated.web.dart';
-
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 
 /// Main entrypoint of the Rust API
@@ -69,7 +66,7 @@ class RustLib extends BaseEntrypoint<RustLibApi, RustLibApiImpl, RustLibWire> {
   String get codegenVersion => '2.13.0';
 
   @override
-  int get rustContentHash => -1808270266;
+  int get rustContentHash => 2061232903;
 
   static const kDefaultExternalLibraryLoaderConfig =
       ExternalLibraryLoaderConfig(
@@ -87,7 +84,17 @@ abstract class RustLibApi extends BaseApi {
     required String deviceId,
   });
 
+  KeyRunReport crateApiJudgeKeyRun({required KeyRunInput input});
+
   NoteJudgeAnswer crateApiJudgePracticeNote({required NoteJudgeInput input});
+
+  List<LessonDrillQuestion> crateApiLessonDrill({
+    required String set_,
+    required List<String> pool,
+    required List<String> keys,
+    required PlatformInt64 count,
+    required PlatformInt64 seed,
+  });
 
   ProgressLedger crateApiMergeProgress({
     required ProgressLedger mine,
@@ -159,13 +166,36 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   );
 
   @override
+  KeyRunReport crateApiJudgeKeyRun({required KeyRunInput input}) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_box_autoadd_key_run_input(input, serializer);
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 2)!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_key_run_report,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kCrateApiJudgeKeyRunConstMeta,
+        argValues: [input],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiJudgeKeyRunConstMeta =>
+      const TaskConstMeta(debugName: "judge_key_run", argNames: ["input"]);
+
+  @override
   NoteJudgeAnswer crateApiJudgePracticeNote({required NoteJudgeInput input}) {
     return handler.executeSync(
       SyncTask(
         callFfi: () {
           final serializer = SseSerializer(generalizedFrbRustBinding);
           sse_encode_box_autoadd_note_judge_input(input, serializer);
-          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 2)!;
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 3)!;
         },
         codec: SseCodec(
           decodeSuccessData: sse_decode_note_judge_answer,
@@ -184,6 +214,41 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   );
 
   @override
+  List<LessonDrillQuestion> crateApiLessonDrill({
+    required String set_,
+    required List<String> pool,
+    required List<String> keys,
+    required PlatformInt64 count,
+    required PlatformInt64 seed,
+  }) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_String(set_, serializer);
+          sse_encode_list_String(pool, serializer);
+          sse_encode_list_String(keys, serializer);
+          sse_encode_i_64(count, serializer);
+          sse_encode_i_64(seed, serializer);
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 4)!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_lesson_drill_question,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kCrateApiLessonDrillConstMeta,
+        argValues: [set_, pool, keys, count, seed],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiLessonDrillConstMeta => const TaskConstMeta(
+    debugName: "lesson_drill",
+    argNames: ["set_", "pool", "keys", "count", "seed"],
+  );
+
+  @override
   ProgressLedger crateApiMergeProgress({
     required ProgressLedger mine,
     required ProgressLedger theirs,
@@ -194,7 +259,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           final serializer = SseSerializer(generalizedFrbRustBinding);
           sse_encode_box_autoadd_progress_ledger(mine, serializer);
           sse_encode_box_autoadd_progress_ledger(theirs, serializer);
-          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 3)!;
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 5)!;
         },
         codec: SseCodec(
           decodeSuccessData: sse_decode_progress_ledger,
@@ -225,7 +290,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           sse_encode_box_autoadd_progress_record(record, serializer);
           sse_encode_i_64(at, serializer);
           sse_encode_String(deviceId, serializer);
-          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 4)!;
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 6)!;
         },
         codec: SseCodec(
           decodeSuccessData: sse_decode_opt_box_autoadd_progress_record,
@@ -256,7 +321,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           sse_encode_list_srs_review(reviews, serializer);
           sse_encode_f_64(daysSinceLast, serializer);
           sse_encode_f_64(desiredRetention, serializer);
-          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 5)!;
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 7)!;
         },
         codec: SseCodec(
           decodeSuccessData: sse_decode_srs_schedule,
@@ -285,7 +350,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           final serializer = SseSerializer(generalizedFrbRustBinding);
           sse_encode_String(drillJson, serializer);
           sse_encode_i_64(seed, serializer);
-          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 6)!;
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 8)!;
         },
         codec: SseCodec(
           decodeSuccessData: sse_decode_list_voice_drill_question,
@@ -318,7 +383,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           sse_encode_i_64(seed, serializer);
           sse_encode_i_64(minCorrect, serializer);
           sse_encode_list_list_prim_i_64_strict(given, serializer);
-          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 7)!;
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 9)!;
         },
         codec: SseCodec(
           decodeSuccessData: sse_decode_voice_drill_verdict,
@@ -349,6 +414,12 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  bool dco_decode_box_autoadd_bool(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw as bool;
+  }
+
+  @protected
   double dco_decode_box_autoadd_f_64(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return raw as double;
@@ -358,6 +429,18 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   PlatformInt64 dco_decode_box_autoadd_i_64(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return dco_decode_i_64(raw);
+  }
+
+  @protected
+  KeyNoteLength dco_decode_box_autoadd_key_note_length(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_key_note_length(raw);
+  }
+
+  @protected
+  KeyRunInput dco_decode_box_autoadd_key_run_input(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_key_run_input(raw);
   }
 
   @protected
@@ -415,9 +498,143 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  KeyNoteLength dco_decode_key_note_length(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return KeyNoteLength.values[raw as int];
+  }
+
+  @protected
+  KeyNoteStatus dco_decode_key_note_status(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return KeyNoteStatus.values[raw as int];
+  }
+
+  @protected
+  KeyRunInput dco_decode_key_run_input(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 8)
+      throw Exception('unexpected arr length: expect 8 but see ${arr.length}');
+    return KeyRunInput(
+      right: dco_decode_opt_String(arr[0]),
+      left: dco_decode_opt_String(arr[1]),
+      presses: dco_decode_list_key_run_press(arr[2]),
+      bpm: dco_decode_opt_box_autoadd_f_64(arr[3]),
+      startMs: dco_decode_f_64(arr[4]),
+      nowMs: dco_decode_opt_box_autoadd_f_64(arr[5]),
+      level: dco_decode_i_64(arr[6]),
+      calibrated: dco_decode_bool(arr[7]),
+    );
+  }
+
+  @protected
+  KeyRunNote dco_decode_key_run_note(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 11)
+      throw Exception('unexpected arr length: expect 11 but see ${arr.length}');
+    return KeyRunNote(
+      strike: dco_decode_i_64(arr[0]),
+      midi: dco_decode_i_64(arr[1]),
+      leftHand: dco_decode_bool(arr[2]),
+      startBeat: dco_decode_f_64(arr[3]),
+      holdBeats: dco_decode_f_64(arr[4]),
+      status: dco_decode_key_note_status(arr[5]),
+      press: dco_decode_opt_box_autoadd_i_64(arr[6]),
+      timingMs: dco_decode_opt_box_autoadd_f_64(arr[7]),
+      onTime: dco_decode_opt_box_autoadd_bool(arr[8]),
+      heldMs: dco_decode_opt_box_autoadd_f_64(arr[9]),
+      length: dco_decode_opt_box_autoadd_key_note_length(arr[10]),
+    );
+  }
+
+  @protected
+  KeyRunPress dco_decode_key_run_press(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 3)
+      throw Exception('unexpected arr length: expect 3 but see ${arr.length}');
+    return KeyRunPress(
+      midi: dco_decode_i_64(arr[0]),
+      downMs: dco_decode_f_64(arr[1]),
+      upMs: dco_decode_opt_box_autoadd_f_64(arr[2]),
+    );
+  }
+
+  @protected
+  KeyRunReport dco_decode_key_run_report(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 5)
+      throw Exception('unexpected arr length: expect 5 but see ${arr.length}');
+    return KeyRunReport(
+      notes: dco_decode_list_key_run_note(arr[0]),
+      strikes: dco_decode_list_key_run_strike(arr[1]),
+      extra: dco_decode_list_prim_i_32_strict(arr[2]),
+      beatsPerBar: dco_decode_i_64(arr[3]),
+      totalBeats: dco_decode_f_64(arr[4]),
+    );
+  }
+
+  @protected
+  KeyRunStrike dco_decode_key_run_strike(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 5)
+      throw Exception('unexpected arr length: expect 5 but see ${arr.length}');
+    return KeyRunStrike(
+      notes: dco_decode_i_64(arr[0]),
+      hits: dco_decode_i_64(arr[1]),
+      spreadMs: dco_decode_opt_box_autoadd_f_64(arr[2]),
+      together: dco_decode_opt_box_autoadd_bool(arr[3]),
+      leftLagMs: dco_decode_opt_box_autoadd_f_64(arr[4]),
+    );
+  }
+
+  @protected
+  LessonDrillQuestion dco_decode_lesson_drill_question(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 4)
+      throw Exception('unexpected arr length: expect 4 but see ${arr.length}');
+    return LessonDrillQuestion(
+      kind: dco_decode_String(arr[0]),
+      values: dco_decode_list_String(arr[1]),
+      options: dco_decode_list_String(arr[2]),
+      answer: dco_decode_i_64(arr[3]),
+    );
+  }
+
+  @protected
   List<String> dco_decode_list_String(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return (raw as List<dynamic>).map(dco_decode_String).toList();
+  }
+
+  @protected
+  List<KeyRunNote> dco_decode_list_key_run_note(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_key_run_note).toList();
+  }
+
+  @protected
+  List<KeyRunPress> dco_decode_list_key_run_press(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_key_run_press).toList();
+  }
+
+  @protected
+  List<KeyRunStrike> dco_decode_list_key_run_strike(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_key_run_strike).toList();
+  }
+
+  @protected
+  List<LessonDrillQuestion> dco_decode_list_lesson_drill_question(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>)
+        .map(dco_decode_lesson_drill_question)
+        .toList();
   }
 
   @protected
@@ -442,6 +659,12 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   Float64List dco_decode_list_prim_f_64_strict(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return raw as Float64List;
+  }
+
+  @protected
+  Int32List dco_decode_list_prim_i_32_strict(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw as Int32List;
   }
 
   @protected
@@ -558,6 +781,18 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  String? dco_decode_opt_String(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null ? null : dco_decode_String(raw);
+  }
+
+  @protected
+  bool? dco_decode_opt_box_autoadd_bool(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null ? null : dco_decode_box_autoadd_bool(raw);
+  }
+
+  @protected
   double? dco_decode_opt_box_autoadd_f_64(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return raw == null ? null : dco_decode_box_autoadd_f_64(raw);
@@ -567,6 +802,12 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   PlatformInt64? dco_decode_opt_box_autoadd_i_64(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return raw == null ? null : dco_decode_box_autoadd_i_64(raw);
+  }
+
+  @protected
+  KeyNoteLength? dco_decode_opt_box_autoadd_key_note_length(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null ? null : dco_decode_box_autoadd_key_note_length(raw);
   }
 
   @protected
@@ -824,6 +1065,12 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  bool sse_decode_box_autoadd_bool(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_bool(deserializer));
+  }
+
+  @protected
   double sse_decode_box_autoadd_f_64(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     return (sse_decode_f_64(deserializer));
@@ -833,6 +1080,22 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   PlatformInt64 sse_decode_box_autoadd_i_64(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     return (sse_decode_i_64(deserializer));
+  }
+
+  @protected
+  KeyNoteLength sse_decode_box_autoadd_key_note_length(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_key_note_length(deserializer));
+  }
+
+  @protected
+  KeyRunInput sse_decode_box_autoadd_key_run_input(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_key_run_input(deserializer));
   }
 
   @protected
@@ -902,6 +1165,132 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  KeyNoteLength sse_decode_key_note_length(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var inner = sse_decode_i_32(deserializer);
+    return KeyNoteLength.values[inner];
+  }
+
+  @protected
+  KeyNoteStatus sse_decode_key_note_status(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var inner = sse_decode_i_32(deserializer);
+    return KeyNoteStatus.values[inner];
+  }
+
+  @protected
+  KeyRunInput sse_decode_key_run_input(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_right = sse_decode_opt_String(deserializer);
+    var var_left = sse_decode_opt_String(deserializer);
+    var var_presses = sse_decode_list_key_run_press(deserializer);
+    var var_bpm = sse_decode_opt_box_autoadd_f_64(deserializer);
+    var var_startMs = sse_decode_f_64(deserializer);
+    var var_nowMs = sse_decode_opt_box_autoadd_f_64(deserializer);
+    var var_level = sse_decode_i_64(deserializer);
+    var var_calibrated = sse_decode_bool(deserializer);
+    return KeyRunInput(
+      right: var_right,
+      left: var_left,
+      presses: var_presses,
+      bpm: var_bpm,
+      startMs: var_startMs,
+      nowMs: var_nowMs,
+      level: var_level,
+      calibrated: var_calibrated,
+    );
+  }
+
+  @protected
+  KeyRunNote sse_decode_key_run_note(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_strike = sse_decode_i_64(deserializer);
+    var var_midi = sse_decode_i_64(deserializer);
+    var var_leftHand = sse_decode_bool(deserializer);
+    var var_startBeat = sse_decode_f_64(deserializer);
+    var var_holdBeats = sse_decode_f_64(deserializer);
+    var var_status = sse_decode_key_note_status(deserializer);
+    var var_press = sse_decode_opt_box_autoadd_i_64(deserializer);
+    var var_timingMs = sse_decode_opt_box_autoadd_f_64(deserializer);
+    var var_onTime = sse_decode_opt_box_autoadd_bool(deserializer);
+    var var_heldMs = sse_decode_opt_box_autoadd_f_64(deserializer);
+    var var_length = sse_decode_opt_box_autoadd_key_note_length(deserializer);
+    return KeyRunNote(
+      strike: var_strike,
+      midi: var_midi,
+      leftHand: var_leftHand,
+      startBeat: var_startBeat,
+      holdBeats: var_holdBeats,
+      status: var_status,
+      press: var_press,
+      timingMs: var_timingMs,
+      onTime: var_onTime,
+      heldMs: var_heldMs,
+      length: var_length,
+    );
+  }
+
+  @protected
+  KeyRunPress sse_decode_key_run_press(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_midi = sse_decode_i_64(deserializer);
+    var var_downMs = sse_decode_f_64(deserializer);
+    var var_upMs = sse_decode_opt_box_autoadd_f_64(deserializer);
+    return KeyRunPress(midi: var_midi, downMs: var_downMs, upMs: var_upMs);
+  }
+
+  @protected
+  KeyRunReport sse_decode_key_run_report(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_notes = sse_decode_list_key_run_note(deserializer);
+    var var_strikes = sse_decode_list_key_run_strike(deserializer);
+    var var_extra = sse_decode_list_prim_i_32_strict(deserializer);
+    var var_beatsPerBar = sse_decode_i_64(deserializer);
+    var var_totalBeats = sse_decode_f_64(deserializer);
+    return KeyRunReport(
+      notes: var_notes,
+      strikes: var_strikes,
+      extra: var_extra,
+      beatsPerBar: var_beatsPerBar,
+      totalBeats: var_totalBeats,
+    );
+  }
+
+  @protected
+  KeyRunStrike sse_decode_key_run_strike(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_notes = sse_decode_i_64(deserializer);
+    var var_hits = sse_decode_i_64(deserializer);
+    var var_spreadMs = sse_decode_opt_box_autoadd_f_64(deserializer);
+    var var_together = sse_decode_opt_box_autoadd_bool(deserializer);
+    var var_leftLagMs = sse_decode_opt_box_autoadd_f_64(deserializer);
+    return KeyRunStrike(
+      notes: var_notes,
+      hits: var_hits,
+      spreadMs: var_spreadMs,
+      together: var_together,
+      leftLagMs: var_leftLagMs,
+    );
+  }
+
+  @protected
+  LessonDrillQuestion sse_decode_lesson_drill_question(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_kind = sse_decode_String(deserializer);
+    var var_values = sse_decode_list_String(deserializer);
+    var var_options = sse_decode_list_String(deserializer);
+    var var_answer = sse_decode_i_64(deserializer);
+    return LessonDrillQuestion(
+      kind: var_kind,
+      values: var_values,
+      options: var_options,
+      answer: var_answer,
+    );
+  }
+
+  @protected
   List<String> sse_decode_list_String(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
 
@@ -909,6 +1298,60 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     var ans_ = <String>[];
     for (var idx_ = 0; idx_ < len_; ++idx_) {
       ans_.add(sse_decode_String(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<KeyRunNote> sse_decode_list_key_run_note(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <KeyRunNote>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_key_run_note(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<KeyRunPress> sse_decode_list_key_run_press(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <KeyRunPress>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_key_run_press(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<KeyRunStrike> sse_decode_list_key_run_strike(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <KeyRunStrike>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_key_run_strike(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<LessonDrillQuestion> sse_decode_list_lesson_drill_question(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <LessonDrillQuestion>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_lesson_drill_question(deserializer));
     }
     return ans_;
   }
@@ -946,6 +1389,13 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     // Codec=Sse (Serialization based), see doc to use other codecs
     var len_ = sse_decode_i_32(deserializer);
     return deserializer.buffer.getFloat64List(len_);
+  }
+
+  @protected
+  Int32List sse_decode_list_prim_i_32_strict(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var len_ = sse_decode_i_32(deserializer);
+    return deserializer.buffer.getInt32List(len_);
   }
 
   @protected
@@ -1132,6 +1582,28 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  String? sse_decode_opt_String(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_String(deserializer));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  bool? sse_decode_opt_box_autoadd_bool(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_bool(deserializer));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
   double? sse_decode_opt_box_autoadd_f_64(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
 
@@ -1148,6 +1620,19 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
     if (sse_decode_bool(deserializer)) {
       return (sse_decode_box_autoadd_i_64(deserializer));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  KeyNoteLength? sse_decode_opt_box_autoadd_key_note_length(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_key_note_length(deserializer));
     } else {
       return null;
     }
@@ -1458,6 +1943,12 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  void sse_encode_box_autoadd_bool(bool self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_bool(self, serializer);
+  }
+
+  @protected
   void sse_encode_box_autoadd_f_64(double self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_f_64(self, serializer);
@@ -1470,6 +1961,24 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_i_64(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_key_note_length(
+    KeyNoteLength self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_key_note_length(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_key_run_input(
+    KeyRunInput self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_key_run_input(self, serializer);
   }
 
   @protected
@@ -1545,11 +2054,146 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  void sse_encode_key_note_length(
+    KeyNoteLength self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.index, serializer);
+  }
+
+  @protected
+  void sse_encode_key_note_status(
+    KeyNoteStatus self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.index, serializer);
+  }
+
+  @protected
+  void sse_encode_key_run_input(KeyRunInput self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_opt_String(self.right, serializer);
+    sse_encode_opt_String(self.left, serializer);
+    sse_encode_list_key_run_press(self.presses, serializer);
+    sse_encode_opt_box_autoadd_f_64(self.bpm, serializer);
+    sse_encode_f_64(self.startMs, serializer);
+    sse_encode_opt_box_autoadd_f_64(self.nowMs, serializer);
+    sse_encode_i_64(self.level, serializer);
+    sse_encode_bool(self.calibrated, serializer);
+  }
+
+  @protected
+  void sse_encode_key_run_note(KeyRunNote self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_64(self.strike, serializer);
+    sse_encode_i_64(self.midi, serializer);
+    sse_encode_bool(self.leftHand, serializer);
+    sse_encode_f_64(self.startBeat, serializer);
+    sse_encode_f_64(self.holdBeats, serializer);
+    sse_encode_key_note_status(self.status, serializer);
+    sse_encode_opt_box_autoadd_i_64(self.press, serializer);
+    sse_encode_opt_box_autoadd_f_64(self.timingMs, serializer);
+    sse_encode_opt_box_autoadd_bool(self.onTime, serializer);
+    sse_encode_opt_box_autoadd_f_64(self.heldMs, serializer);
+    sse_encode_opt_box_autoadd_key_note_length(self.length, serializer);
+  }
+
+  @protected
+  void sse_encode_key_run_press(KeyRunPress self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_64(self.midi, serializer);
+    sse_encode_f_64(self.downMs, serializer);
+    sse_encode_opt_box_autoadd_f_64(self.upMs, serializer);
+  }
+
+  @protected
+  void sse_encode_key_run_report(KeyRunReport self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_list_key_run_note(self.notes, serializer);
+    sse_encode_list_key_run_strike(self.strikes, serializer);
+    sse_encode_list_prim_i_32_strict(self.extra, serializer);
+    sse_encode_i_64(self.beatsPerBar, serializer);
+    sse_encode_f_64(self.totalBeats, serializer);
+  }
+
+  @protected
+  void sse_encode_key_run_strike(KeyRunStrike self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_64(self.notes, serializer);
+    sse_encode_i_64(self.hits, serializer);
+    sse_encode_opt_box_autoadd_f_64(self.spreadMs, serializer);
+    sse_encode_opt_box_autoadd_bool(self.together, serializer);
+    sse_encode_opt_box_autoadd_f_64(self.leftLagMs, serializer);
+  }
+
+  @protected
+  void sse_encode_lesson_drill_question(
+    LessonDrillQuestion self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_String(self.kind, serializer);
+    sse_encode_list_String(self.values, serializer);
+    sse_encode_list_String(self.options, serializer);
+    sse_encode_i_64(self.answer, serializer);
+  }
+
+  @protected
   void sse_encode_list_String(List<String> self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_i_32(self.length, serializer);
     for (final item in self) {
       sse_encode_String(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_key_run_note(
+    List<KeyRunNote> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_key_run_note(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_key_run_press(
+    List<KeyRunPress> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_key_run_press(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_key_run_strike(
+    List<KeyRunStrike> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_key_run_strike(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_lesson_drill_question(
+    List<LessonDrillQuestion> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_lesson_drill_question(item, serializer);
     }
   }
 
@@ -1585,6 +2229,16 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_i_32(self.length, serializer);
     serializer.buffer.putFloat64List(self);
+  }
+
+  @protected
+  void sse_encode_list_prim_i_32_strict(
+    Int32List self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    serializer.buffer.putInt32List(self);
   }
 
   @protected
@@ -1754,6 +2408,26 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  void sse_encode_opt_String(String? self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_String(self, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_opt_box_autoadd_bool(bool? self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_bool(self, serializer);
+    }
+  }
+
+  @protected
   void sse_encode_opt_box_autoadd_f_64(double? self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
 
@@ -1773,6 +2447,19 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     sse_encode_bool(self != null, serializer);
     if (self != null) {
       sse_encode_box_autoadd_i_64(self, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_opt_box_autoadd_key_note_length(
+    KeyNoteLength? self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_key_note_length(self, serializer);
     }
   }
 

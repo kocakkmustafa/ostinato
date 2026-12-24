@@ -25,6 +25,7 @@ import 'practice_loop_guides.dart';
 import 'practice_loop_hints.dart';
 import 'practice_loop_mic_strip.dart';
 import 'practice_loop_mirror_card.dart';
+import 'practice_loop_opening.dart';
 import 'practice_loop_result_flow.dart';
 import 'practice_loop_settings_panel.dart';
 import 'practice_loop_strip_area.dart';
@@ -50,6 +51,7 @@ class PracticeLoopScreen extends StatefulWidget {
     required this.lesson,
     required this.progress,
     this.hasNextLesson = false,
+    this.testTry = false,
     this.opensModule = false,
     this.controllerFactory,
     this.onSessionFinished,
@@ -137,6 +139,9 @@ class PracticeLoopScreen extends StatefulWidget {
   final V1PracticeProgress progress;
   final bool hasNextLesson, opensModule; // a pass opens the next module
 
+  /// O2-166: a part of a piano test, see [PracticeOpening.of].
+  final bool testTry;
+
   /// FK2 setting; defaults to the device file (off unless turned on).
   final OwnRecordingPreference? ownRecordingPreference;
 
@@ -176,21 +181,15 @@ class _PracticeLoopScreenState extends State<PracticeLoopScreen>
     widget.lesson,
     seed: widget.seed ?? DateTime.now().microsecondsSinceEpoch,
   )!;
-  late final V1Tempo? _tempo = widget.lesson.practice.practiceTempo;
-  late final bool _freeTempo = _tempo == null;
-  late final PracticeTempo _initialTempo = _freeTempo
-      ? PracticeTempo(openBpm: 60, targetBpm: 60)
-      : PracticeTempo(openBpm: _tempo!.open, targetBpm: _tempo.target);
-  late final PassCriteria _criteria = PassCriteria.forLesson(
+  late final PracticeOpening _opening = PracticeOpening.of(
     widget.lesson,
-    score: _score,
+    _score,
+    testTry: widget.testTry,
   );
+  bool get _freeTempo => _opening.freeTempo;
+  PassCriteria get _criteria => _opening.criteria;
+  TempoLadder get _ladder => _opening.ladder;
 
-  /// FK6: per lesson session, never stored; starts at the current tempo.
-  late final TempoLadder _ladder = TempoLadder.forLesson(
-    freeTempo: _freeTempo,
-    tempo: _initialTempo,
-  );
   late final SetupProfileStore _setup =
       widget.setupStore ?? FileSetupProfileStore.device;
   SetupProfile? _profile;
@@ -260,10 +259,10 @@ class _PracticeLoopScreenState extends State<PracticeLoopScreen>
 
   PracticeSessionController _createController() {
     final factory = widget.controllerFactory;
-    if (factory != null) return factory(_score, _initialTempo, _criteria);
+    if (factory != null) return factory(_score, _opening.tempo, _criteria);
     final live = createLivePracticeController(
       score: _score,
-      tempo: _initialTempo,
+      tempo: _opening.tempo,
       freeTempo: _freeTempo,
       criteria: _criteria,
       setup: _setup,

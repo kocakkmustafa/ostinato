@@ -26,8 +26,8 @@
       "tr": "Sol'de: Sol3 Si3 Re4 (1-3-5), Sol3 Do4 Mi4 (1-3-5), Fa♯3 La3 Re4 (1-2-5). Fa♯ tek siyah tuştur."
     },
     {
-      "en": "The broken pass is measured and counts. The blocked pass is experimental and does not lock your progress; with MIDI it is exact.",
-      "tr": "Kırık bölüm ölçülür ve sayılır. Blok bölüm deneyseldir ve ilerlemeni kilitlemez; MIDI'yle kesindir."
+      "en": "The app judges the broken line. It does not judge the blocked pass: listen for all three keys starting together.",
+      "tr": "Uygulama kırık diziyi değerlendirir. Blok bölümü değerlendirmez: üç tuşun da birlikte başlayıp başlamadığını dinle."
     }
   ],
   "referenceAudio": {
@@ -48,8 +48,8 @@
       "A6p"
     ],
     "task": {
-      "en": "Right hand. Part 1, measured: play each chord broken, bottom to top, and hold the top note for two beats: I–IV–V–I in C, then in G. Part 2, experimental: play the same eight chords blocked, one per bar. Take your own steady tempo.",
-      "tr": "Sağ el. 1. bölüm, ölçülür: her akoru alttan üste kırık çal, üst notayı iki vuruş tut: Do'da I–IV–V–I, sonra Sol'de. 2. bölüm, deneysel: aynı sekiz akoru ölçü başına bir tane blok çal. Kendi düzenli temponu seç."
+      "en": "Right hand. Part 1, judged by the app: play each chord broken, bottom to top, and hold the top note for two beats: I–IV–V–I in C, then in G. Part 2, on your own: play the same eight chords blocked, one per bar. Take your own steady tempo.",
+      "tr": "Sağ el. 1. bölüm, uygulama değerlendirir: her akoru alttan üste kırık çal, üst notayı iki vuruş tut: Do'da I–IV–V–I, sonra Sol'de. 2. bölüm, kendin için: aynı sekiz akoru ölçü başına bir tane blok çal. Kendi düzenli temponu seç."
     },
     "hands": {
       "right": "4/4: C4 E4 G4:h | C4 F4 A4:h | B3 D4 G4:h | C4 E4 G4:h | G3 B3 D4:h | G3 C4 E4:h | F#3 A3 D4:h | G3 B3 D4:h"

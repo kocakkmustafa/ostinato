@@ -184,6 +184,15 @@ final class PracticeSessionController extends ChangeNotifier {
   WaitStage waitStage = WaitStage.listening;
   bool get running =>
       phase == PracticePhase.running || phase == PracticePhase.starting;
+
+  /// First beat this pass plays: a resume point, the loop start or 0. Only
+  /// during a count-in is [displayBeat] before it.
+  double get entryBeat {
+    final t = _transport, start = loopRange?.start ?? 0.0;
+    if (t != null && t.pass > t.startPass) return start;
+    return _resumeAtBeat ?? start;
+  }
+
   ({double start, double end})? get loopRange => _loopBars == null
       ? null
       : barRange(score, _loopBars!.first, _loopBars!.last);

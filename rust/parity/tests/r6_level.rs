@@ -249,3 +249,22 @@ fn a_lesson_id_without_a_unit_is_refused() {
     list[0].id = "ear-x".into();
     assert_eq!(Catalog::new(&list, "ear", |_| true), Err("ear-x".into()));
 }
+
+/// O2-146: tek bir alıştırma seviye testini geçiremez; üretici hepsini tanısa bile.
+#[test]
+fn no_single_drill_passes_a_level_test() {
+    let content = fixture("level_content.v1.json");
+    for name in content["content"].as_object().unwrap().keys() {
+        let list = lessons(&content, name);
+        let own_drill = |id: &str| {
+            let test = list.iter().find(|l| l.id == id).unwrap();
+            test.practice.drill.is_some()
+        };
+        assert!(own_drill("gtr-s1-test"), "{name}");
+        let catalog = Catalog::new(&list, "gtr", |_| true).unwrap();
+        assert!(catalog.lessons().any(|l| l.drill_ready));
+        for unit in catalog.units.iter().filter(|u| u.module.is_none()) {
+            assert!(!unit.gate().unwrap().drill_ready, "{}", unit.id);
+        }
+    }
+}
