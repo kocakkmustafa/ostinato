@@ -496,11 +496,6 @@ void main() {
     // Both together: 12014 + 65 = 12079; three texts of O2-095 that O2-156 had
     // reworded for safety as well are out: 12076.
     // O2-131 adds 3 (UsageEventCopy): 12076 + 3 = 12079.
-    // O2-065: one text for the missing microphone permission replaces two, one pair of the first three minutes replaced: 2 - 3, so 12078 in all.
-    // O2-131 adds 3 (UsageEventCopy): 12076 + 3 = 12079.
-    // O2-065: one text for the missing microphone permission replaces two, one pair of the first three minutes replaced: 2 - 3, so 12078.
-    // O2-079 adds 19 (NextDayRepeatCopy, one bar comes back on a later day): 12078 + 19 = 12097.
-    // O2-131 adds 3 (UsageEventCopy): 12076 + 3 = 12079.
     // O2-065: one text for the missing microphone permission replaces two, one pair of the first three minutes replaced: 2 - 3, so 12078.
     // O2-079 adds 19 (NextDayRepeatCopy, one bar comes back on a later day): 12078 + 19 = 12097.
     // O2-096-B: a run without a result says which of four things is known, one
