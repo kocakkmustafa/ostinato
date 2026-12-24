@@ -63,7 +63,7 @@
       "error": { "en": "Different chord: string 3 not heard.", "tr": "Farklı akor: 3. tel duyulmadı." },
       "fix": {
         "en": "In C, finger 2 leans on open string 3. Arch the finger and press with the tip.",
-        "tr": "C'de 2. parmak açık 3. tele yaslanıyor. Parmağı kemerle ve ucuyla bas."
+        "tr": "C'de 2. parmak açık 3. tele yaslanıyor. Parmağı kavisli tut ve ucuyla bas."
       }
     },
     {

@@ -8,7 +8,7 @@
   "explanation": [
     {
       "en": "Syncopation puts an attack on an 'and' and holds it over the next beat. The beat is felt, not played.",
-      "tr": "Senkop, vuruşu bir 've'ye koyar ve sonraki vuruşun üstünden tutar. Vuruş çalınmaz, hissedilir."
+      "tr": "Senkop, akoru bir 've'de başlatır ve sonraki vuruşun üstünden tutar. O vuruş çalınmaz, hissedilir."
     },
     {
       "en": "Bars 1 and 3: E5 on 1 and its 'and', rest on 2, G5 on the 'and' of 2. Let G5 ring through beat 3, then strike it again on 4.",
@@ -49,7 +49,7 @@
   "safety": ["Ç", "G1"],
   "prerequisites": [],
   "selfCheck": [
-    { "en": "The syncopated chords rang over beat 3 without a new strike.", "tr": "Senkoplu akorlar yeni vuruş olmadan 3. vuruşun üstünden çaldı." },
+    { "en": "The syncopated chords rang over beat 3 without a new strike.", "tr": "Senkoplu akorlar yeniden vurulmadan 3. vuruş boyunca çaldı." },
     { "en": "I kept counting through the rests.", "tr": "Suslarda da saymayı sürdürdüm." },
     { "en": "I did not speed up or slow down.", "tr": "Ne hızlandım ne de yavaşladım." },
     { "en": "My strumming stayed even at the slow tempo.", "tr": "Vuruşum yavaş tempoda eşit kaldı." }
@@ -63,7 +63,7 @@
       }
     },
     {
-      "error": { "en": "Different: a strum was heard on a held beat.", "tr": "Farklı: tutulan vuruşta tel sesi duyuldu." },
+      "error": { "en": "Different: a strum was heard on a held beat.", "tr": "Farklı: tutulan vuruşta akorun yeniden çalındığı duyuldu." },
       "fix": {
         "en": "The hand struck again on beat 3. Keep it moving, but just above the strings.",
         "tr": "El 3. vuruşta yeniden vurdu. Hareket etmeyi sürdürsün ama tellerin hemen üstünden."

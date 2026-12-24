@@ -1,9 +1,9 @@
 {
   "id": "gtr-s2-m09-01",
-  "title": { "en": "Whole and half steps", "tr": "Tam ve yarım aralıklar" },
+  "title": { "en": "Whole and half steps", "tr": "Tam ve yarım sesler" },
   "goal": {
     "en": "Plays whole and half steps on one string and names the natural notes from A2 to A3.",
-    "tr": "Tek telde tam ve yarım aralıkları çalar, La2'den La3'e doğal notaları adlandırır."
+    "tr": "Tek telde tam ve yarım sesleri çalar, La2'den La3'e doğal notaları adlandırır."
   },
   "explanation": [
     {

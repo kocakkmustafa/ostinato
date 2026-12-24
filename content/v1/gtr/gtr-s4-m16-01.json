@@ -57,7 +57,7 @@
       "error": { "en": "Different chord: string 1 not heard.", "tr": "Farklı akor: 1. tel duyulmadı." },
       "fix": {
         "en": "A finger at the higher fret is touching string 1. Arch finger 4, or with the ring-finger option bend its first joint back. If string 1 still stops, use x-1-3-3-3-x and pluck strings 5 to 2.",
-        "tr": "Üst perdedeki bir parmak 1. tele değiyor. 4. parmağı kemerle ya da yüzük parmağı seçeneğinde ilk eklemini geriye bük. 1. tel yine susarsa x-1-3-3-3-x kullan ve 5. telden 2. tele kadar çek."
+        "tr": "Üst perdedeki bir parmak 1. tele değiyor. 4. parmağı kavisli tut ya da yüzük parmağı seçeneğinde ilk eklemini geriye bük. 1. tel yine susarsa x-1-3-3-3-x kullan ve 5. telden 2. tele kadar çek."
       }
     },
     {

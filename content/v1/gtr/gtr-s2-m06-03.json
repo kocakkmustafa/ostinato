@@ -23,8 +23,8 @@
       "tr": "Vurguyu daha büyük ve gergin bir hareketle değil, biraz daha hızlı bir vuruşla yap."
     },
     {
-      "en": "Loudness here is relative. The app compares your accented and plain strokes; there is no loudness target.",
-      "tr": "Buradaki ses düzeyi görelidir. Uygulama vurgulu ve sade vuruşlarını karşılaştırır; mutlak bir ses hedefi yok."
+      "en": "Loudness here is relative. Compare your accented and plain strokes by ear; there is no loudness target.",
+      "tr": "Buradaki gürlük görelidir. Vurgulu ve sade vuruşlarını kulağınla karşılaştır; mutlak bir gürlük hedefi yok."
     }
   ],
   "referenceAudio": {
@@ -39,15 +39,15 @@
     "engineSteps": ["A3"],
     "task": {
       "en": "Strum Am in quarter-note downstrokes for 4 bars at ♩=70. Accent beats 2 and 4; keep beats 1 and 3 gentle.",
-      "tr": "Am'i ♩=70'te 4 ölçü dörtlük aşağı vuruşla çal. 2. ve 4. vuruşu vurgula; 1. ve 3. vuruş hafif kalsın."
+      "tr": "Am'yi ♩=70'te 4 ölçü dörtlük aşağı vuruşla çal. 2. ve 4. vuruşu vurgula; 1. ve 3. vuruş hafif kalsın."
     },
     "sequence": "4/4: q q q q | q q q q | q q q q | q q q q",
     "tempo": { "open": 70, "target": 70 },
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "Level 2 timing, and beats 2 and 4 at least 4 dB stronger than beats 1 and 3.",
-        "tr": "Seviye 2 zamanlama ölçütü; 2. ve 4. vuruş, 1. ve 3. vuruştan en az 4 dB güçlü."
+        "en": "Level 2 timing, and beats 2 and 4 clearly stronger than beats 1 and 3. You judge the loudness by ear; the app does not measure it.",
+        "tr": "Seviye 2 zamanlama ölçütü; 2. ve 4. vuruş 1. ve 3. vuruştan belirgin biçimde daha güçlü. Gürlüğe kulağınla sen karar verirsin; uygulama onu ölçmez."
       }
     }
   },
@@ -61,7 +61,7 @@
   ],
   "commonErrors": [
     {
-      "error": { "en": "Different: the accent was under 4 dB.", "tr": "Farklı: vurgu 4 dB'nin altında kaldı." },
+      "error": { "en": "Different: the accent hardly stands out.", "tr": "Farklı: vurgu pek öne çıkmıyor." },
       "fix": { "en": "Strike beats 2 and 4 a little faster and keep beats 1 and 3 softer.", "tr": "2. ve 4. vuruşa biraz daha hızlı vur, 1. ve 3. vuruşu daha yumuşak tut." }
     },
     {

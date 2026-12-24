@@ -16,7 +16,7 @@
     },
     {
       "en": "Accent beat 1 of each phrase lightly. End bar 16 with one strum and a clean stop on beat 3.",
-      "tr": "Her cümlenin 1. vuruşunu hafifçe vurgula. 16. ölçüyü tek vuruş ve 3. vuruşta temiz susturmayla bitir."
+      "tr": "Her cümlenin 1. vuruşunu hafifçe vurgula. 16. ölçüde akoru bir kez tara ve 3. vuruşta temizce sustur."
     },
     {
       "en": "If a bar slips, keep counting and come back in on the next beat 1. Do not restart.",
@@ -38,8 +38,8 @@
     "measurement": ["M"],
     "engineSteps": ["A3", "A4"],
     "task": {
-      "en": "Play all 16 bars with a metronome or counting aloud: D-DU-UDU in bars 1–8 and 13–16, down-up eighths in bars 9–12. Start at ♩=70 and move up to ♩=76.",
-      "tr": "16 ölçünün tamamını metronomla ya da sesli sayarak çal: 1–8. ve 13–16. ölçülerde D-DU-UDU, 9–12. ölçülerde aşağı-yukarı sekizlik. ♩=70'ten başla, ♩=76'ya çık."
+      "en": "Play all 16 bars with a metronome or counting aloud: D-DU-UDU in bars 1–8 and 13–15, down-up eighths in bars 9–12, one strum in bar 16. Start at ♩=70 and move up to ♩=76.",
+      "tr": "16 ölçünün tamamını metronomla ya da sesli sayarak çal: 1–8. ve 13–15. ölçülerde D-DU-UDU, 9–12. ölçülerde aşağı-yukarı sekizlik, 16. ölçüde tek tarama. ♩=70'ten başla, ♩=76'ya çık."
     },
     "sequence": "4/4: G | D | Em | C | G | D | Em | C | Em | C | G | D | G | D | C | G",
     "tempo": { "open": 70, "target": 76 },

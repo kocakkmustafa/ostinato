@@ -44,7 +44,7 @@
       "levelDefault": false,
       "text": {
         "en": "At least 4 of 5 answers correct.",
-        "tr": "5 cevabın en az 4'i doğru."
+        "tr": "5 cevabın en az 4'ü doğru."
       },
       "minCorrect": 4
     },
@@ -77,7 +77,7 @@
       },
       "fix": {
         "en": "Wipe first so dirt does not stay on the strings, then check the tuning.",
-        "tr": "Önce sil ki kir tellerde kalmasın, sonra akortu kontrol et."
+        "tr": "Önce sil ki kir tellerde kalmasın, sonra akordu kontrol et."
       }
     }
   ],

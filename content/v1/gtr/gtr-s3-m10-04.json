@@ -66,7 +66,7 @@
       "error": { "en": "Correct, but late.", "tr": "Doğru, ama geç." },
       "fix": {
         "en": "Keeping the palm down slows the pick. Move only the wrist and start the stroke with the click.",
-        "tr": "Avucu tutmak penayı yavaşlatıyor. Yalnız bileği oynat ve vuruşa kliğe birlikte başla."
+        "tr": "Avucu tutmak penayı yavaşlatıyor. Yalnız bileği oynat ve vuruşa klikle birlikte başla."
       }
     }
   ],

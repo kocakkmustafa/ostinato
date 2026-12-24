@@ -55,7 +55,7 @@
   ],
   "commonErrors": [
     {
-      "error": { "en": "Different: the B section was under 5 dB stronger.", "tr": "Farklı: B bölümü 5 dB'den az güçlüydü." },
+      "error": { "en": "Different: section B hardly stands out from section A.", "tr": "Farklı: B bölümü A bölümünden pek ayrılmıyor." },
       "fix": { "en": "Pick a little deeper into the string in B, not faster. Keep A truly soft.", "tr": "B'de teli daha hızlı değil, biraz daha derin çek. A'yı gerçekten yumuşak tut." }
     },
     {

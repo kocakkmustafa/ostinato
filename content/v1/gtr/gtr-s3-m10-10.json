@@ -46,8 +46,8 @@
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "Level 3 chord and timing accuracy, and at each rest the sound falls by at least 20 dB within 100 ms.",
-        "tr": "Seviye 3 akor ve zamanlama ölçütü; her susta ses 100 ms içinde en az 20 dB düşer."
+        "en": "Level 3 chord and timing accuracy, and the sound stops fully at each rest. You judge the stop by ear; the app does not measure it.",
+        "tr": "Seviye 3 akor ve zamanlama ölçütü; her susta ses tamamen kesilir. Susturmaya kulağınla sen karar verirsin; uygulama onu ölçmez."
       }
     }
   },

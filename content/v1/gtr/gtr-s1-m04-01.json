@@ -57,7 +57,7 @@
       "error": { "en": "Different chord: string 3 not heard.", "tr": "Farklı akor: 3. tel duyulmadı." },
       "fix": {
         "en": "Finger 3 is leaning on string 3. Arch the finger so only its tip touches string 4.",
-        "tr": "3. parmak 3. tele yaslanıyor. Parmağı kavisle; yalnız ucu 4. tele değsin."
+        "tr": "3. parmak 3. tele yaslanıyor. Parmağı kavisli tut; yalnız ucu 4. tele değsin."
       }
     },
     {

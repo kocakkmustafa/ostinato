@@ -135,8 +135,8 @@
 | gtr-s2-m07-01 | E7 and A7 / E7 ve A7 | Açık dominant 7'lileri çalar | E7 ×4, A7 ×4, tel tel | M | A4 | — | V: f.chords_beyond_eight |
 | gtr-s2-m07-02 | D7 and B7 / D7 ve B7 | D7 ve B7'yi kurar | Her biri ×4; B7–E 60 sn ≥10 | M | A3+A4 | — | — |
 | gtr-s2-m07-03 | Sus2 and sus4 / Sus2 ve sus4 | Askılı akorla renk değiştirir | D–Dsus4–D–Dsus2, A–Asus4 · ♩=60 | M | A3+A4 | — | — |
-| gtr-s2-m07-04 | A small F: Fmaj7 / Küçük Fa: Fmaj7 | Barre'sız Fa sesini çalar | Fmaj7 ×4; C–Fmaj7 60 sn ≥12 | M | A3+A4 | — | V: j.intermediate.f_chord |
-| gtr-s2-m07-05 | F with a partial barre / Kısmi barre ile Fa | Üst dört telde F çalar | F (4 tel) ×4 tel tel | M | A4 | G2 | V: j.intermediate.partial_barre |
+| gtr-s2-m07-04 | A small F: Fmaj7 / Küçük bir F: Fmaj7 | Barre'sız Fa sesini çalar | Fmaj7 ×4; C–Fmaj7 60 sn ≥12 | M | A3+A4 | — | V: j.intermediate.f_chord |
+| gtr-s2-m07-05 | F with a partial barre / Kısmi barre ile F | Üst dört telde F çalar | F (4 tel) ×4 tel tel | M | A4 | G2 | V: j.intermediate.partial_barre |
 | gtr-s2-m07-06 | Cadd9 and G shapes / Cadd9 ve G şekilleri | Ortak parmaklı G–Cadd9–Dsus4 çalar | 8 ölçü · ♩=70 | M | A3+A4 | SE | — |
 | gtr-s2-m07-07 | Slash chords and a walking bass / Bölü akorlar ve yürüyen bas | G–G/B–C bas yürüyüşünü çalar | G G/B C D/F♯ · ♩=60 | M | A2+A4 | — | — |
 | gtr-s2-m07-08 | Reading a chord chart / Akor çizelgesi okuma | Tekrar ve 1./2. son işaretlerini izler | D: 4 soru + 8 ölçü çizelge · ♩=70 | D+M | A3+A4 | SE | — |
@@ -168,7 +168,7 @@
 
 | id | Başlık (EN / TR) | Hedef | Ölçülen pratik | Ölçüm | Motor | Ref/Güv | Mevcut |
 |---|---|---|---|---|---|---|---|
-| gtr-s2-m09-01 | Whole and half steps / Tam ve yarım aralıklar | Tek telde tam ve yarım sesi çalar | 5. tel A2→A3 doğal notalar · serbest | M | A2 | — | R: j.melody.interval_map |
+| gtr-s2-m09-01 | Whole and half steps / Tam ve yarım sesler | Tek telde tam ve yarım sesi çalar | 5. tel A2→A3 doğal notalar · serbest | M | A2 | — | R: j.melody.interval_map |
 | gtr-s2-m09-02 | Natural notes on strings 6 and 5 / 6. ve 5. telde doğal notalar | Doğal notaları klavyede bulur | D: 8 soru + istenen 7 notayı çal | D+M | A2 | — | — |
 | gtr-s2-m09-03 | Octave shapes / Oktav şekilleri | 6→4 ve 5→3 oktav şekillerini çalar | 6 nota çifti | M | A2 | — | — |
 | gtr-s2-m09-04 | C major across open strings / Açık tellerde Do majör | Birinci pozisyonda Do majörü çalar | C3→G4 çıkış-iniş · ♩=60→70 | M | A2+A3 | — | R: j.melody.c_major |
@@ -202,7 +202,7 @@
 | gtr-s3-m10-03 | Moving power chords / Power chord kaydırma | Şekli bozmadan kaydırır | E5–G5–A5 dörtlük · ♩=70→80 | M | A3+A4 | KL | — |
 | gtr-s3-m10-04 | Palm mute basics / Palm mute temeli | Avuçla teli kısarak boğuk ses çıkarır | E2 palm mute dörtlük · ♩=70 (yalnız ritim; perde kararı yok) | M | A3 | KL | — |
 | gtr-s3-m10-05 | Chugging eighths / Palm mute sekizlikler | Eşit palm mute sekizlik çalar | E5 sekizlik 4 ölçü · ♩=80→90 | M | A3 | KL | — |
-| gtr-s3-m10-06 | Open versus muted / Açık ve susturulmuş | Açık ve kısık vuruşu zıtlaştırır | 3 kısık + 1 açık vurgulu, fark ≥5 dB · ♩=80 | M | A3 | KL | — |
+| gtr-s3-m10-06 | Open versus muted / Açık ve kısık | Açık ve kısık vuruşu zıtlaştırır | 3 kısık + 1 açık vurgulu, fark ≥5 dB · ♩=80 | M | A3 | KL | — |
 | gtr-s3-m10-07 | Three-note power chords / Üç notalı power chord | Oktav eklenmiş şekli çalar | E5, A5, D5 (kök-5-8) ×4 | M | A4 | — | — |
 | gtr-s3-m10-08 | Power-chord riff I / Power chord riff I | Özgün riff'i çalar | Özgün 4 ölçü · ♩=80→90 | M | A3+A4 | SE | — |
 | gtr-s3-m10-09 | Downpicking endurance / Aşağı pena dayanıklılığı | Gerilmeden aşağı pena sürdürür | E5 sekizlik 30 sn · ♩=90→100 | M | A3 | KL, G2 | — |

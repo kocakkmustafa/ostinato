@@ -3,7 +3,7 @@
   "title": { "en": "String skipping", "tr": "Tel atlama" },
   "goal": {
     "en": "Plays a pattern that skips one string (6→4, 5→3) cleanly at ♩=60.",
-    "tr": "Bir tel atlayan deseni (6→4, 5→3) ♩=60'ta temiz çalar."
+    "tr": "Bir tel atlayan kalıbı (6→4, 5→3) ♩=60'ta temiz çalar."
   },
   "explanation": [
     {
@@ -20,14 +20,14 @@
     },
     {
       "en": "Pattern: G2 E3 F2 D3 on strings 6 and 4, then C3 A3 B2 G3 on strings 5 and 3.",
-      "tr": "Desen: 6. ve 4. telde Sol2 Mi3 Fa2 Re3, sonra 5. ve 3. telde Do3 La3 Si2 Sol3."
+      "tr": "Kalıp: 6. ve 4. telde Sol2 Mi3 Fa2 Re3, sonra 5. ve 3. telde Do3 La3 Si2 Sol3."
     }
   ],
   "referenceAudio": {
     "kinds": ["S", "KL"],
     "brief": {
       "en": "The skipping pattern G2 E3 F2 D3 | C3 A3 B2 G3 twice, quarter notes with a click at ♩=60 and ♩=40.",
-      "tr": "Atlama deseni Sol2 Mi3 Fa2 Re3 | Do3 La3 Si2 Sol3 iki kez, klikle dörtlük; ♩=60 ve ♩=40."
+      "tr": "Atlama kalıbı Sol2 Mi3 Fa2 Re3 | Do3 La3 Si2 Sol3 iki kez, klikle dörtlük; ♩=60 ve ♩=40."
     }
   },
   "practice": {
