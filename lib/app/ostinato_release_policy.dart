@@ -21,21 +21,6 @@ const Set<String> ostinatoOpenInstruments = {'guitar'};
 /// (`ostinatoV1FreeStages`).
 const bool ostinatoEarTrainingOpen = true;
 
-/// Live camera practice stays closed in this release (unchanged).
-const bool ostinatoCameraPracticeAvailable = false;
-
-/// K8 (founder 2026-11-01, scope approved 2026-11-04): the camera part of
-/// the v1 camera lessons (`camera_lesson.dart`). Decision B4, widened by the
-/// founder on 2026-12-16: the camera is used for posture and for hand or arm
-/// placement; a trunk-lean hint only in the sitting lesson; elsewhere a mirror
-/// that measures nothing and gives no hint; mirror rehearsals also in stages 2
-/// and 3 (`v1MirrorRehearsals`); no score; nothing from the mirror is stored.
-/// Tickets OST-074 and OST-019. No release is promised here. While false the
-/// lessons stay checklist-only and the practice screens carry no mirror card,
-/// exactly as before. Independent of Core's
-/// `motionCameraCoachingAvailable` and of the live camera practice above.
-const bool ostinatoCameraLessonsOpen = false;
-
 /// OST-P0-06 (founder, 2026-11-08, "Dört ürün ana talimatı" §7.1–§7.4):
 /// the "listen → try → fix → repeat" loop inside the existing measured
 /// lessons. When true the practice result shows ONE measured correction (or
@@ -50,15 +35,17 @@ const bool ostinatoListenTryFixRepeatOpen = false;
 /// parental consent sees the subscription offers, and the purchase itself is
 /// left to the store's family controls (Ask to Buy / Google Play parental
 /// approval). Core R4 keeps its own default closed; Ostinato opts in here for
-/// the account page, the paid-access gate and the camera gate. Account
-/// features stay closed until consent and under-13 accounts cannot buy.
+/// the account page and the paid-access gate. Account features stay closed
+/// until consent and under-13 accounts cannot buy.
 const MotionTeenPurchasePolicy ostinatoTeenPurchasePolicy =
     MotionTeenPurchasePolicy.storeFamilyControls;
 
 /// Lesson progress between two phones (O2-088, O2-089): `lib/app/sync/` and the
 /// card in the settings. While this is false there is no card, no file of it
 /// and no network call. Opened by the founder after the live steps; also then
-/// each person turns it on for each account on each phone.
+/// each person turns it on for each account on each phone. Temporary: only
+/// `motion_account_bootstrap.dart` reads it, and it goes after the opening
+/// (O2-091).
 const bool ostinatoProgressSyncAvailable = false;
 
 /// O2-158: the singing course. False also leaves its screens out of a release
@@ -75,6 +62,8 @@ const bool ostinatoVoiceInBuild = ostinatoVoiceAvailable || !kReleaseMode;
 /// updates and Core's server side deployed. Rollback: leave this false (or
 /// revert the PR); a device that already holds the permanent block keeps it,
 /// and one that kept an "under 13" answer gets no ordinary sign-up (O2-057).
+/// Temporary: only `motion_account_bootstrap.dart` reads it, and it goes after
+/// the opening (O2-091).
 const bool ostinatoParentalConsentEnabled = false;
 
 /// O2-057 (legal answer accepted, founder's word 2026-12-22, O1 and O3): an

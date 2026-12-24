@@ -8,6 +8,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ostinato/app/account_data_directory.dart';
 import 'package:ostinato/app/practice/loop/practice_outcome.dart';
 import 'package:ostinato/app/practice/loop/practice_progress_store.dart';
 import 'package:ostinato/app/practice/loop/practice_score.dart';
@@ -100,13 +101,11 @@ void main() {
       });
       tearDown(() async => dir.delete(recursive: true));
 
-      List<String> corruptCopies() =>
-          dir
-              .listSync()
-              .map((e) => e.path.split('/').last)
-              .where((n) => n.startsWith('${spec.file}.corrupt-'))
-              .toList()
-            ..sort();
+      Directory copies() => Directory('${dir.path}/device_only/damaged/local');
+      List<String> corruptCopies() => copies().existsSync()
+          ? ([for (final e in copies().listSync()) e.path.split('/').last]
+              ..sort())
+          : [];
 
       Future<void> expectQuarantined(String content) async {
         file.writeAsStringSync(content);
@@ -116,7 +115,7 @@ void main() {
         expect(corruptCopies(), ['${spec.file}.corrupt-2026-12-03']);
         expect(
           File(
-            '${dir.path}/${spec.file}.corrupt-2026-12-03',
+            '${copies().path}/${spec.file}.corrupt-2026-12-03',
           ).readAsStringSync(),
           content,
           reason: 'bytes kept untouched on the device',
@@ -244,7 +243,7 @@ void main() {
           ]);
           expect(
             File(
-              '${dir.path}/${spec.file}.corrupt-2026-12-03-4',
+              '${copies().path}/${spec.file}.corrupt-2026-12-03-4',
             ).readAsStringSync(),
             '{ broken 3',
             reason: 'newest copy is the latest bad file',
@@ -256,9 +255,13 @@ void main() {
         file.writeAsStringSync(_envelope([spec.good]));
         File('${file.path}.tmp').writeAsStringSync('half');
         File('${file.path}.corrupt-2026-11-01').writeAsStringSync('old');
+        final aside = File('${copies().path}/${spec.file}.corrupt-2026-11-02')
+          ..parent.createSync(recursive: true)
+          ..writeAsStringSync('old');
         final other = File('${dir.path}/unrelated.txt')
           ..writeAsStringSync('keep');
         await spec.make(dir).reset();
+        expect(aside.existsSync(), isTrue, reason: 'in their own folder too');
         expect(file.existsSync(), isFalse);
         expect(File('${file.path}.tmp').existsSync(), isFalse);
         expect(
@@ -268,6 +271,20 @@ void main() {
         );
         expect(other.existsSync(), isTrue);
         expect(await spec.make(dir).load(), isEmpty);
+      });
+
+      test('a folder that cannot be made does not close the course', () async {
+        // A plain file stands where the folder has to be.
+        final blocked = File('${dir.path}/device_only')..writeAsStringSync('x');
+        file.writeAsStringSync('{ broken');
+        expect(await spec.make(dir).load(), isEmpty);
+        final beside = File('${file.path}.corrupt-2026-12-03');
+        expect(beside.readAsStringSync(), '{ broken');
+        expect(file.existsSync(), isFalse);
+        blocked.deleteSync();
+        await settleDamagedCopies(dir);
+        expect(beside.existsSync(), isFalse);
+        expect(corruptCopies(), ['${spec.file}.corrupt-2026-12-03']);
       });
 
       test('reset on an empty directory is a no-op, not an error', () async {
@@ -310,7 +327,8 @@ void main() {
       expect(next.runs, 1);
       expect(
         File(
-          '${dir.path}/v1_practice_progress.v1.json.corrupt-2026-12-03',
+          '${dir.path}/device_only/damaged/local/'
+          'v1_practice_progress.v1.json.corrupt-2026-12-03',
         ).existsSync(),
         isTrue,
       );
@@ -341,7 +359,9 @@ void main() {
       expect((await store.load()).keys, ['a']);
       expect(V1ProgressQuarantineNotice.takePending(), isFalse);
       expect(
-        dir.listSync().where((e) => e.path.contains('.corrupt-')),
+        dir
+            .listSync(recursive: true)
+            .where((e) => e.path.contains('.corrupt-')),
         isEmpty,
       );
     });

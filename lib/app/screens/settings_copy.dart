@@ -21,12 +21,11 @@ abstract final class SettingsCopy {
     'Dersleri dışarıdan bir uzman gözden geçirmedi.',
   );
 
-  /// Settings → About this build, after the live-instrument sentence
-  /// ({v0}); followed by [DeviceAccuracyCopy.note]. Carries
+  /// Settings → About this build; followed by [DeviceAccuracyCopy.note]. Carries
   /// [expertReviewPending] word for word (test-bound, 14 languages).
   static const UiCopy aboutPosture = (
-    '{v0} No outside expert has reviewed the lessons. Every posture reference is built from teaching footage filmed waist-up, which is why nothing below your hips is read.',
-    '{v0} Dersleri dışarıdan bir uzman gözden geçirmedi. Tüm duruş referansları belden yukarı çekilmiş eğitim görüntülerine dayanır; bu yüzden kalçanın altı okunmaz.',
+    'No outside expert has reviewed the lessons. Every posture reference is built from teaching footage filmed waist-up, which is why nothing below your hips is read.',
+    'Dersleri dışarıdan bir uzman gözden geçirmedi. Tüm duruş referansları belden yukarı çekilmiş eğitim görüntülerine dayanır; bu yüzden kalçanın altı okunmaz.',
   );
 
   /// OST-131 — Settings → reset lesson progress (card, confirm dialog,
@@ -38,8 +37,34 @@ abstract final class SettingsCopy {
   );
 
   static const UiCopy progressResetBody = (
-    'Removes your lesson progress, self-checks, passed test parts and ear-training weak points from this device. Your streak and weekly goal stay. This cannot be undone. Your account is not affected.',
-    'Ders ilerlemeni, öz-kontrollerini, geçtiğin test bölümlerini ve kulak eğitimindeki zayıf noktalarını bu cihazdan siler. Serin ve haftalık hedefin kalır. Bu işlem geri alınamaz. Hesabın etkilenmez.',
+    'Removes your lesson progress, self-checks, passed test parts, ear-training weak points and the camera summaries of the sitting lesson from this device. Your streak and weekly goal stay. This cannot be undone. Your account is not affected.',
+    'Ders ilerlemeni, öz-kontrollerini, geçtiğin test bölümlerini, kulak eğitimindeki zayıf noktalarını ve oturuş dersinin kamera özetlerini bu cihazdan siler. Serin ve haftalık hedefin kalır. Bu işlem geri alınamaz. Hesabın etkilenmez.',
+  );
+
+  static const UiCopy cameraBody = (
+    'The camera is optional and opens only when you start it in a guitar lesson. The image is processed on this device; Ostinato never saves it and never sends it. When the camera part of the sitting lesson runs to its end, a short summary is saved on this phone and is not synced: the date, the length, how many readings were taken and how many of them showed a lean. You can delete these summaries here; “Reset lesson progress” removes them too.',
+    'Kamera isteğe bağlıdır; yalnız bir gitar dersinde sen başlatınca açılır. Görüntü bu cihazda işlenir; Ostinato onu asla kaydetmez, asla göndermez. Oturuş dersinin kamera bölümü sonuna kadar çalışınca kısa bir özet bu telefona kaydedilir ve eşitlenmez: tarihi, süresi, kaç okuma yapıldığı ve bunların kaçında eğilme görüldüğü. Bu özetleri buradan silebilirsin; “Ders ilerlemesini sıfırla” da siler.',
+  );
+
+  /// O2-078: the learner deletes only the camera summaries.
+  static const UiCopy cameraDelete = (
+    'Delete camera summaries',
+    'Kamera özetlerini sil',
+  );
+
+  static const UiCopy cameraDeleteBody = (
+    'Deletes the saved camera summaries of the sitting lesson from this phone. Each account, and practice without an account, has its own summaries: only the current ones are deleted. Your lesson progress stays. This cannot be undone.',
+    'Oturuş dersinin kayıtlı kamera özetlerini bu telefondan siler. Her hesabın ve hesapsız çalışmanın özetleri ayrıdır; yalnız şu an kullandığının özetleri silinir. Ders ilerlemen kalır. Bu işlem geri alınamaz.',
+  );
+
+  static const UiCopy cameraDeleteDone = (
+    'Camera summaries deleted.',
+    'Kamera özetleri silindi.',
+  );
+
+  static const UiCopy cameraDeleteFailed = (
+    'Camera summaries could not be deleted. Try again.',
+    'Kamera özetleri silinemedi. Tekrar dene.',
   );
 
   static const UiCopy progressResetConfirm = (
@@ -118,6 +143,11 @@ abstract final class SettingsCopy {
   static const List<UiCopy> progressCopy = [
     progressResetTitle,
     progressResetBody,
+    cameraBody,
+    cameraDelete,
+    cameraDeleteBody,
+    cameraDeleteDone,
+    cameraDeleteFailed,
     progressResetConfirm,
     progressResetCancel,
     progressResetDone,

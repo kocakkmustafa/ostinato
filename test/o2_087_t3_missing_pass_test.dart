@@ -332,7 +332,10 @@ void main() {
         await open(t, partsView);
         expect(checksFile().existsSync(), isFalse, reason: 'opening $opening');
       }
-      final copy = File('${checksFile().path}.corrupt-2026-12-22');
+      final copy = File(
+        '${checksFile().parent.path}/device_only/damaged/local/'
+        '${V1LessonCheckStore.fileName}.corrupt-2026-12-22',
+      );
       expect(copy.readAsStringSync(), '{');
       expect(
         V1ProgressQuarantineNotice.takePending(),

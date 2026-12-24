@@ -11,6 +11,7 @@ import '../../camera_session.dart';
 import '../../design/ostinato_theme.dart';
 import '../../design/ostinato_tokens.dart';
 import '../../design/widgets.dart';
+import '../../sensitive_screen/sensitive_screen_guard.dart';
 import '../../tuner/tuner_copy.dart';
 import '../../ui_copy.dart';
 import 'camera_hold_screen.dart' show cameraHoldStatusCopy;
@@ -247,7 +248,11 @@ class _MirrorHoldScreenState extends State<MirrorHoldScreen>
         ),
       ),
     );
-    return PopScope<void>(onPopInvokedWithResult: _onPop, child: screen);
+    // The system keeps a picture of the last screen for the app switcher; the
+    // guard keeps the mirror out of it (O2-078: the image is never saved).
+    return SensitiveScreenGuard(
+      child: PopScope<void>(onPopInvokedWithResult: _onPop, child: screen),
+    );
   }
 }
 

@@ -154,7 +154,8 @@ void main() {
 
   File file(String name) => File('${dir.path}/$name');
   List<String> names() => [
-    for (final e in dir.listSync().whereType<File>()) e.uri.pathSegments.last,
+    for (final e in dir.listSync(recursive: true).whereType<File>())
+      e.path.substring(dir.path.length + 1),
   ];
   String setAsideCopy() => names().singleWhere((n) => n.contains('.corrupt-'));
   EarWeakPointsStore earStore([String? id]) =>
