@@ -13,7 +13,7 @@ Second reading 2026-12-23 (O2-115), at `3b91ede1` and its Core pin `81ce82bf`: t
 
 ## 1. Data flows found in the code
 
-Backend: one Supabase project, URL and publishable key come from build defines `MOTION_SUPABASE_URL` and `MOTION_SUPABASE_PUBLISHABLE_KEY` (`lib/app/motion_account_bootstrap.dart:37-40`); values not in the repo. Host name is therefore "the Supabase project of the build; not verified which". Every `core:` call below goes there through `supabase_flutter`.
+Backend: one Supabase project, URL and publishable key come from build defines `MOTION_SUPABASE_URL` and `MOTION_SUPABASE_PUBLISHABLE_KEY` (`lib/app/motion_account_bootstrap.dart`); values not in the repo. Host name is therefore "the Supabase project of the build; not verified which". Every `core:` call below goes there through `supabase_flutter`.
 
 | # | Data | Produced at | Stays on device, or sent (to what) | Linked to account | Flag (today / if opened) | Purpose in code |
 |---|---|---|---|---|---|---|
@@ -50,7 +50,7 @@ Third-party code with its own network or identifier access (from `pubspec.yaml` 
 | `com.google.android.play:age-signals:0.0.4` (Android, via `motion_platform_signals`) | Play services call | Row 6; data the library sends to Google: not verified. |
 | Apple `DeclaredAgeRange` (iOS 26+, framework, `core:...Plugin.swift:5-6`) | System framework | Row 6. |
 | `url_launcher 6.3.3` | Opens URLs in other apps | Row 17. |
-| `app_links` (transitive) | Receives the sign-in callback URL `com.yulalab.ostinato://auth/callback` (`lib/app/motion_account_bootstrap.dart:41`, `android/.../AndroidManifest.xml:62`) | Dart/native sources of the package not opened; its iOS manifest is reported as declaring zero collected data in the comment at `ios/Runner/PrivacyInfo.xcprivacy:142-146`. |
+| `app_links` (transitive) | Receives the sign-in callback URL `com.yulalab.ostinato://auth/callback` (`_redirect` in `lib/app/motion_account_bootstrap.dart`, `android/.../AndroidManifest.xml:62`) | Dart/native sources of the package not opened; its iOS manifest is reported as declaring zero collected data in the comment at `ios/Runner/PrivacyInfo.xcprivacy:142-146`. |
 | `flutter_secure_storage ^11.2.0`, `shared_preferences` (transitive), `path_provider` | Local storage only | Not opened beyond use sites. |
 | `permission_handler 13.0.2` | Permission prompts | Not opened. |
 | `camera 0.12.2`, `motion_camera` (MediaPipe `tasks-vision`, CameraX) | Local camera access; the manifest comment says `MediaPipeTasksVision` and `MediaPipeTasksCommon` have no `PrivacyInfo.xcprivacy` found (`ios/Runner/PrivacyInfo.xcprivacy:147-150`) | Network text search in Core `motion_camera` sources: none. Binary behaviour: not verified. |
