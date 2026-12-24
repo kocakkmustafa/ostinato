@@ -2,21 +2,18 @@
 
 `python3 tools/gen_placeholder_register.py` ile üretilir. Kaynak: `lib/**/*.dart`taki `PLACEHOLDER(kategori): ... — unblocked by: ...` işaretleri + `assets/content/library.json`daki `locked`/`demoOnly` dersler. Bu dosyayı ELLE DÜZENLEME — kaynağı düzenle, betiği koş.
 
-**Toplam: 10 kalem.**
+**Toplam: 7 kalem.**
 
-## asset — görsel/foto (1)
+## asset — görsel/foto (0)
 
-- **`lib/app/screens/setup_check_screen.dart:538`**
-  KAMERA ÖNİZLEMESİ YOK — bu ekran kadraj rehberi olarak canlı görüntü yerine yukarıdaki STATİK iskeleti çiziyor. Sınıf: ERTELENMİŞ (yapılabilir, biz yapmadık) — `Texture(`/`textureId`/`registrar.textures` ölçüldü: sevk edilen kodda SIFIR; pozitif kontrol `motion_camera| CameraSession` 8 satır, yani kamerayı GERÇEKTEN kullanıyoruz, göstermiyoruz. unblocked by: `motion_camera`nın `registrar.textures` yolunun bu ekrana bağlanması (JabLab `skeleton_overlay.dart` ile AYNI sınıf ve AYNI pin — iki hattın farklı sınıflandırması tek kısıtı iki şeymiş gibi okuturdu). source-only: kullanıcıya "kameranı göstermiyoruz" diyen bir cümle YOK. ⚠️ DÜZELTME (O-109, ölçümle): önceki not "kişi kendi kadrajını göremiyor, yalnız 'kalçandan omzuna görünmelisin' okuyor" diyordu. O cümle YALNIZ `_Stage.starting`i okuyup GENELLEMİŞTİ. Ölçüldü: poz akışı bu ekranda CANLI (`_camera.frames().listen(_onEnvelope)`) ve kalite sinyali zaten durum makinesini SÜRÜYOR — kullanıcı onayı ve adlı teşhisi ZATEN alıyor: · `_Stage.ok`           → "Frame and light look right. Hold still…" · `_Stage.framingError` → "Your hips are outside the frame." (HANGİ landmark eksik, adıyla) · `_Stage.lowLight`     → "Landmark confidence is below what we measure" Yani eksik olan GÖRÜNTÜ; ONAY değil. Kullanıcının ihtiyacı olan "seni görüyorum" bugünkü kodla SÖYLENİYOR. ⛔ Sınır: bu üç hâl gerçek cihazda HİÇ doğrulanmadı (yayın engeli ⑩) — kod-gerçeği var, cihaz-gerçeği yok. closedPaths: ["kullanıcıya 'kadrajını göremiyorsun' cümlesi yazmak — ÖLÇÜLDÜ ve ELENDİ (O-109): poz akışı bu ekranda CANLI ve kullanıcı ZATEN adlı teşhis alıyor (`_Stage.framingError` HANGİ landmark eksik diyor · `_Stage.lowLight` güven eşiğini söylüyor · `_Stage.ok` onaylıyor). Eksik olan GÖRÜNTÜ, ONAY değil; cümle GÜRÜLTÜ olurdu. Bir eksiği bildirmek, ardındaki ihtiyaç zaten karşılanıyorsa dürüstlük değildir."]
+_Kayıtlı kalem yok._
 
 ## copy — metin (0)
 
 _Kayıtlı kalem yok._
 
-## data — içerik/ölçüm (6)
+## data — içerik/ölçüm (5)
 
-- **`lib/app/screens/lesson_demo_screen.dart:270`**
-  yalnız statik kayıtlı referans aralığı. Kamera kapalıdır; kullanıcıya ait ölçüm veya imleyici yoktur. unblocked by: motion_core'daki StandardJoints.leftElbow/ rightElbow CameraPostureAdapter'a bağlanıp gerçek zamanlı bir açı üretilince (canlı kamera pratiği `ostinatoCameraPracticeAvailable` şimdilik kapalı). closedPaths: none-known user-surface: demo-live-gap-note
 - **`library.json: guitar.foundations.arms`**
   You see the range the teachers we recorded occupy for elbows and forearms, next to a figure of your own trunk. What you do NOT see is your own elbow angle: there is no live elbow measurement in this build, which is also why the arms in that figure are drawn as dashed lines and carry no joint dots. And even with it you would not get a mark, because there is nothing honest to mark you against. unblocked by: A measurement that separates style from mistake on this joint chain — e.g. a harvest where takes are labelled by teaching intent, so agreement can be computed within intent rather than across it.
 - **`library.json: guitar.foundations.foot_support`**
@@ -28,11 +25,9 @@ _Kayıtlı kalem yok._
 - **`library.json: guitar.foundations.chords_beyond_eight`**
   This course teaches eight open chords, and the engine now refuses anything else by name. It did not always. Until 2026-08-04 a played Bb came back as 'Dm' in 28 of 29 windows — confidently — because the engine was only allowed to consider the eight chords of the drill, so the nearest of the eight always won. It now also weighs chords outside the drill and refuses when the winner is not one this lesson teaches. Opening a lesson on the other chords would mean grading you against a recogniser we have not measured on them. unblocked by: gerekçenin kendisi (yukarıdaki cümle eksik ölçümün adını taşır)
 
-## flow — kapalı adım (3)
+## flow — kapalı adım (2)
 
-- **`lib/app/screens/onboarding_screen.dart:46`**
+- **`lib/app/screens/onboarding_screen.dart:44`**
   yaş bandı / vasi onayı (O4) — bu akışta YOK. unblocked by: çocuk rejiminin tasarlanıp tasarlanmayacağına dair kurucu kararı; karar "evet" olursa kapı BURAYA girer (karşılamadan sonra, kütüphaneden önce), çünkü akışı durdurabilecek tek nokta burasıdır. source-only: adım AKIŞTA HİÇ YOK — var olmayan bir adımın kullanıcı cümlesi de olamaz; çocuk rejimi tasarlanırsa yüzey O ZAMAN doğar. closedPaths: none-known
 - **`lib/app/screens/settings_screen.dart:51`**
-  çocuk rejimi (ayrı akış/izin/UI) bu ekranda YOK — unblocked by: kurucu ürün kararı (tasarlanıp tasarlanmayacağı bile henüz KARARLAŞTIRILMADI, bu yüzden burada bir toggle/iskele de YOK — var olmayan bir karara sahte bir yer tutucu inşa etmek kendisi bir taklit olurdu). source-only: ekranda çocuk rejimine dair kullanıcı cümlesi YOK ve olmamalı — olmayan bir rejimi anlatmak onu varmış gibi gösterirdi. closedPaths: none-known / Canlı çalgı cümlesi — SAYI ve ADLAR `library.json`dan TÜRER. / Elle yazılmış bir "üç çalgı" cümlesi, dördüncüsü eklendiği gün sessizce / yanlış olur ve hiçbir test kırılmaz (O-068).
-- **`lib/app/screens/setup_check_screen.dart:568`**
-  oda gürültü-tabanı yakalama adımı KAPALI — tasarım 3-5sn sessizlik ölçen bir kalibrasyon gösterir, bu ekran onun yerine dürüst bir "henüz yok" kartı gösterir (aşağıda). unblocked by: gerçek bir mikrofon-giriş eklentisi `ostinato_audio`nun var olan `AudioConfidenceGate`ine bağlanıp bu ekranın state machine'ine (_Stage.room) gerçek bir örnekleme/geri-sayım aşaması eklenince. closedPaths: none-known user-surface: setup-room-gap-body (O-107: bu beyanın KULLANICI cümlesi silinse iki kapı da yeşil kalıyordu — sabotajla ölçüldü; artık `validate_placeholder_surface.py` onu koruyor.)
+  çocuk rejimi (ayrı akış/izin/UI) bu ekranda YOK — unblocked by: kurucu ürün kararı (tasarlanıp tasarlanmayacağı bile henüz KARARLAŞTIRILMADI, bu yüzden burada bir toggle/iskele de YOK — var olmayan bir karara sahte bir yer tutucu inşa etmek kendisi bir taklit olurdu). source-only: ekranda çocuk rejimine dair kullanıcı cümlesi YOK ve olmamalı — olmayan bir rejimi anlatmak onu varmış gibi gösterirdi. closedPaths: none-known

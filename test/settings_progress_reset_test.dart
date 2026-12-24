@@ -34,12 +34,12 @@ const _tags = <String>[
 
 const _enTitle = 'Reset lesson progress';
 const _enBody =
-    'Removes your lesson progress, self-checks, passed test parts and ear-training weak points from this device. Your streak and weekly goal stay. This cannot be undone. Your account is not affected.';
+    'Removes your lesson progress, self-checks, passed test parts, ear-training weak points and the camera summaries of the sitting lesson from this device. Your streak and weekly goal stay. This cannot be undone. Your account is not affected.';
 const _enConfirm = 'Reset progress';
 const _enFailed = 'Progress could not be reset. Try again.';
 const _trTitle = 'Ders ilerlemesini sıfırla';
 const _trBody =
-    'Ders ilerlemeni, öz-kontrollerini, geçtiğin test bölümlerini ve kulak eğitimindeki zayıf noktalarını bu cihazdan siler. Serin ve haftalık hedefin kalır. Bu işlem geri alınamaz. Hesabın etkilenmez.';
+    'Ders ilerlemeni, öz-kontrollerini, geçtiğin test bölümlerini, kulak eğitimindeki zayıf noktalarını ve oturuş dersinin kamera özetlerini bu cihazdan siler. Serin ve haftalık hedefin kalır. Bu işlem geri alınamaz. Hesabın etkilenmez.';
 const _trConfirm = 'İlerlemeyi sıfırla';
 const _trFailed = 'İlerleme sıfırlanamadı. Tekrar dene.';
 
@@ -159,7 +159,9 @@ void main() {
     final copy = File(
       '${dir.path}/v1_practice_progress.v1.json.corrupt-2026-12-03',
     );
-    for (final f in [progress, checks, parts, copy]) {
+    // O2-078: the summaries of the sitting lesson's camera part.
+    final sessions = File('${dir.path}/sessions.jsonl');
+    for (final f in [progress, checks, parts, copy, sessions]) {
       f.writeAsStringSync('{}');
     }
     await t.runAsync(
@@ -171,6 +173,7 @@ void main() {
     expect(progress.existsSync(), isFalse);
     expect(checks.existsSync(), isFalse);
     expect(parts.existsSync(), isFalse, reason: 'O2-087: test parts too');
+    expect(sessions.existsSync(), isFalse, reason: 'O2-078: camera summaries');
     expect(copy.existsSync(), isTrue, reason: 'quarantine copies stay');
   });
 
@@ -180,7 +183,9 @@ void main() {
     // no-promise scan (the list grows by one; the scan is not loosened).
     // O2-087 adds progressUpdateToSee under the same scan: 8 + 1 = 9;
     // and the 6 texts of the progress copy card: 9 + 6 = 15.
-    expect(pairs, hasLength(15));
+    // O2-078: the camera card of Settings and its delete question,
+    // 15 + 1 + 4 = 20.
+    expect(pairs, hasLength(20));
     final forbidden = RegExp(
       r'\b(soon|coming|will|guarantee|forever)\b|yakında|garanti|sonsuza',
       caseSensitive: false,
@@ -192,6 +197,8 @@ void main() {
     final body = SettingsCopy.progressResetBody;
     expect(body.$1, contains('passed test parts'));
     expect(body.$2, contains('test bölümlerini'));
+    expect(body.$1, contains('camera summaries'));
+    expect(body.$2, contains('kamera özetlerini'));
     expect(body.$1, contains('cannot be undone'));
     expect(body.$2, contains('geri alınamaz'));
   });

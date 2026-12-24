@@ -137,42 +137,10 @@ android {
     }
 }
 
-// O2-063 (OST-019): the CAMERA permission follows the camera-lesson flag.
-// The flag `ostinatoCameraLessonsOpen` in lib/app/ostinato_release_policy.dart
-// is read here, so the permission and the feature can never drift apart:
-//   false (today) → main manifest only; its `tools:node="remove"` keeps the
-//                   plugins' CAMERA out of every build (release checked in CI
-//                   by tools/verify_merged_manifest_no_camera.py);
-//   true          → src/cameraLessons/AndroidManifest.xml is the debug,
-//                   profile and release overlay and declares CAMERA, with
-//                   both camera features optional.
-// A device trial with the permission = set the flag to true locally and
-// build; nothing else to change. If the line cannot be read the build stops.
-val cameraLessonsOpen: Boolean = run {
-    val policy = rootProject.file("../lib/app/ostinato_release_policy.dart")
-    // Anchored to the line start: a commented-out copy never counts.
-    val m = Regex("""(?m)^const bool ostinatoCameraLessonsOpen = (true|false);""")
-        .findAll(policy.readText()).toList()
-    if (m.size != 1) {
-        throw GradleException(
-            "O2-063: expected one ostinatoCameraLessonsOpen line in $policy, " +
-                "found ${m.size}"
-        )
-    }
-    m.single().groupValues[1] == "true"
-}
-if (cameraLessonsOpen) {
-    listOf("debug", "profile", "release").forEach { name ->
-        android.sourceSets.maybeCreate(name)
-            .manifest.srcFile("src/cameraLessons/AndroidManifest.xml")
-    }
-    logger.lifecycle("O2-063: camera lessons flag ON, CAMERA permission declared")
-}
-
 // O2-162: the Bluetooth permissions follow `ostinatoMidiBluetoothAvailable` in
-// the same way. While it is false nothing is merged. The file is added, not put
-// in the place of a build type's manifest, so it also fits beside the overlay
-// above. If the line cannot be read the build stops.
+// lib/app/ostinato_release_policy.dart, read here so the two can never drift
+// apart. While it is false nothing is merged. The file is added, not put in the
+// place of a build type's manifest. If the line cannot be read the build stops.
 androidComponents {
     val policy = rootProject.file("../lib/app/ostinato_release_policy.dart")
     val flags = Regex("(?m)^const bool ostinatoMidiBluetoothAvailable = (true|false);")

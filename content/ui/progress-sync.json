@@ -143,8 +143,8 @@
     },
     {
       "id": "resetEverywhereBody",
-      "en": "Deletes your lesson progress, self-checks and passed test parts from this phone, from your account and from your other phones that sync. This cannot be undone. Your account itself stays.",
-      "tr": "Ders ilerlemeni, öz-kontrollerini ve geçtiğin test bölümlerini bu telefondan, hesabından ve eşitlenen diğer telefonlarından siler. Bu işlem geri alınamaz. Hesabının kendisi kalır."
+      "en": "Deletes your lesson progress, self-checks and passed test parts from this phone, from your account and from your other phones that sync. The camera summaries of the sitting lesson on this phone are deleted too. This cannot be undone. Your account itself stays.",
+      "tr": "Ders ilerlemeni, öz-kontrollerini ve geçtiğin test bölümlerini bu telefondan, hesabından ve eşitlenen diğer telefonlarından siler. Bu telefondaki oturuş dersi kamera özetleri de silinir. Bu işlem geri alınamaz. Hesabının kendisi kalır."
     },
     {
       "id": "resetAnswerBody",

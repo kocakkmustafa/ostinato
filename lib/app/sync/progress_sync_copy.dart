@@ -96,8 +96,8 @@ abstract final class ProgressSyncCopy {
     'Her yerden sil',
   );
   static const UiCopy resetEverywhereBody = (
-    'Deletes your lesson progress, self-checks and passed test parts from this phone, from your account and from your other phones that sync. This cannot be undone. Your account itself stays.',
-    'Ders ilerlemeni, öz-kontrollerini ve geçtiğin test bölümlerini bu telefondan, hesabından ve eşitlenen diğer telefonlarından siler. Bu işlem geri alınamaz. Hesabının kendisi kalır.',
+    'Deletes your lesson progress, self-checks and passed test parts from this phone, from your account and from your other phones that sync. The camera summaries of the sitting lesson on this phone are deleted too. This cannot be undone. Your account itself stays.',
+    'Ders ilerlemeni, öz-kontrollerini ve geçtiğin test bölümlerini bu telefondan, hesabından ve eşitlenen diğer telefonlarından siler. Bu telefondaki oturuş dersi kamera özetleri de silinir. Bu işlem geri alınamaz. Hesabının kendisi kalır.',
   );
 
   /// The same answer, given to [resetQuestion]: practice after the reset stays.

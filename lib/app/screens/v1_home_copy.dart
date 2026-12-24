@@ -23,14 +23,8 @@ abstract final class V1HomeCopy {
   );
   static const UiCopy cameraTitle = ('Camera', 'Kamera');
   static const UiCopy cameraBody = (
-    'The camera is used only in a few setup lessons: as a mirror for your hands and, in the sitting lesson, for a hint about how far you lean. We ask for permission in that lesson. Video is processed on this device. All other lessons work without the camera.',
-    'Kamera yalnız birkaç kurulum dersinde kullanılır: ellerin için ayna olarak, oturuş dersinde de ne kadar eğildiğine dair ipucu için. İzni o derste isteriz. Görüntü cihazda işlenir. Diğer dersler kamerasız çalışır.',
-  );
-
-  /// [cameraBody] while every camera switch of this build is off.
-  static const UiCopy cameraBodyOff = (
-    'This version does not use the camera.',
-    'Bu sürüm kamerayı kullanmaz.',
+    'The camera is optional. In a few guitar lessons it works as a mirror for your hands; in the sitting lesson it can give a hint when you lean away from how you first sat. We ask for permission when you start it there. The image is processed on this device. Every lesson can also be done without the camera.',
+    'Kamera isteğe bağlıdır. Birkaç gitar dersinde ellerin için ayna olur; oturuş dersinde, ilk oturuşuna göre eğildiğinde ipucu verebilir. İzni, kamerayı orada başlattığında isteriz. Görüntü bu cihazda işlenir. Her ders kamerasız da yapılabilir.',
   );
   static const UiCopy progressTitle = ('Your progress', 'İlerlemen');
   static const UiCopy progressBody = (
@@ -92,7 +86,6 @@ abstract final class V1HomeCopy {
     micBody,
     cameraTitle,
     cameraBody,
-    cameraBodyOff,
     progressTitle,
     progressBody,
     progressBodyLocal,

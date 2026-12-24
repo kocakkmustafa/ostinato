@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Birleşik (merged) Android manifestinde CAMERA izni ve zorunlu kamera
-özelliği olmadığını doğrular. Kaynak manifestin `tools:node="remove"`
-direktifi eklentilerin geri getirmesini engeller; bu betik BİRLEŞİK sonucu
-okur.
+"""Birleşik (merged) Android manifestinin izin ve özellik kümesini tam
+beyaz listeyle karşılaştırır. O2-078: CAMERA beklenen izindir (yedi gitar
+dersinin isteğe bağlı kamera bölümü); kamera özelliği zorunlu OLAMAZ. Dosya
+adı eski hâliyle kalır (CI adımı onu çağırır).
 
 Kullanım (önce manifesti üret):
   (cd android && ./gradlew :app:processReleaseMainManifest)
@@ -25,6 +25,7 @@ DEFAULT = ("build/app/intermediates/merged_manifest/release/"
 ALLOWED_PERMISSIONS = frozenset({
     "android.permission.INTERNET",
     "android.permission.RECORD_AUDIO",
+    "android.permission.CAMERA",
     "android.permission.ACCESS_NETWORK_STATE",
     "android.permission.WAKE_LOCK",
     "com.android.vending.BILLING",
@@ -92,8 +93,8 @@ def main() -> int:
         for b in bad:
             print("  -", b)
         return 1
-    print(f"✅ {path}: CAMERA yok, zorunlu kamera özelliği yok, "
-          f"RECORD_AUDIO var")
+    print(f"✅ {path}: izinler beyaz listeyle birebir, zorunlu "
+          f"kamera özelliği yok")
     return 0
 
 

@@ -2,11 +2,9 @@
 // scales of `ostinato_tokens.dart`. The screens with a changed size of their
 // own are drawn here with the real fonts, theme and content on a small phone
 // and on a tablet, at normal and at double text size: nothing overflows and no
-// text is cut. The setup check is not among them:
-// `a11y_overflow_scale_setup_check_test.dart` draws it on one phone size, at
-// double and triple text size. Screens that only carry the shared button
-// (first minutes, stage welcome) are not here either. The number itself is
-// held at 0 by `tools/validate_layout_tokens.py`.
+// text is cut. The setup check is not among them: O2-078 removed it.
+// Screens that only carry the shared button (first minutes, stage welcome)
+// are not here either. The number itself is held at 0 by `tools/validate_layout_tokens.py`.
 //
 // UX_RENDER=<folder> also writes one PNG per case (for a before/after look):
 //   UX_RENDER=/tmp/x flutter test test/o2_080_design_values_test.dart
@@ -34,7 +32,8 @@ import 'package:ostinato/app/screens/lesson_demo_screen.dart';
 import 'package:ostinato/app/screens/lesson_locked_screen.dart';
 import 'package:ostinato/app/screens/lesson_scored_screen.dart';
 import 'package:ostinato/app/screens/library_screen.dart';
-import 'package:ostinato/app/screens/live_screen.dart';
+import 'package:ostinato/app/practice/camera/camera_hold_screen.dart';
+import 'package:ostinato/app/practice/camera/camera_lesson.dart';
 import 'package:ostinato/app/screens/onboarding_screen.dart';
 import 'package:ostinato/app/screens/review_screen.dart';
 import 'package:ostinato/app/tuner/tuner_controller.dart';
@@ -116,14 +115,16 @@ void main() {
       hue: hue,
     ),
     'review': () => ReviewScreenRoute(
-      discipline: guitar,
-      lesson: lesson(LessonKind.scored),
-      hue: hue,
+      disciplineId: guitar.id,
+      disciplineName: guitar.displayName,
+      lessonId: lesson(LessonKind.scored).id,
+      lessonName: lesson(LessonKind.scored).displayName,
+      instrumentGap: guitar.instrumentSpecificGap,
+      onDone: () {},
       summary: const SessionSummary(
         elapsedSeconds: 30,
         sampleCount: 100,
         outCount: 10,
-        history: <double>[3.0],
       ),
     ),
     'onboarding': () => OnboardingScreen(
@@ -131,11 +132,12 @@ void main() {
       store: InMemoryOnboardingStore(),
       onFinished: () {},
     ),
-    'live': () => LiveScreenRoute(
-      discipline: guitar,
-      lesson: lesson(LessonKind.scored),
-      hue: hue,
-      source: FakePoseSource(<double?>[3.0]),
+    'live': () => CameraHoldScreen(
+      title: 'A comfortable sitting position',
+      holdSeconds: 60,
+      lessonId: kSittingLessonId,
+      source: () => FakePoseSource(<double?>[3.0]),
+      contract: Future.value(repo.contractOrNull('guitar')!),
     ),
     'drill-hand': () => DrillScreen(
       drill: _lesson('gtr-s1-m01-03').practice.drill!,

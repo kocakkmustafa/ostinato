@@ -1,7 +1,5 @@
 import '../app_theme.dart';
 import 'package:flutter/material.dart';
-import 'package:motion_account/motion_account.dart'
-    show motionCameraCoachingAvailable;
 
 import '../app_locale.dart';
 import '../content.dart';
@@ -37,7 +35,7 @@ import 'v1_home_copy.dart';
 ///   yaş kapısı inşa etmek, kararı sessizce vermek olurdu.
 ///
 /// • **İzin BURADA İSTENMEZ, burada AÇIKLANIR.** Gerekçe: kamerayı gerçekten
-///   isteyen tek yer Kurulum Kontrolü'dür (`requestAndStartCamera`), ve o
+///   isteyen tek yer derstir (`requestAndStartCamera`), ve o
 ///   istek zaten orada. İlk açılışta ikinci bir istek yolu açmak (a) iki
 ///   yolun zamanla ayrışacağı bir çatal yaratır, (b) kullanıcı reddederse onu
 ///   kütüphaneyi HİÇ görmeden bir çıkmaz sokağa oturtur. Bu ekran "neden
@@ -253,12 +251,7 @@ class _WelcomeStep extends StatelessWidget {
         key: const Key('onboarding-camera-card'),
         // K8 (kurucu, 2026-11-01): kamera yalnız birkaç S1 kurulum dersinde
         // el/bilek duruşu için; izin o derste istenir, görüntü cihazda kalır.
-        body: uiText(
-          context,
-          ostinatoCameraLessonsOpen || motionCameraCoachingAvailable
-              ? V1HomeCopy.cameraBody
-              : V1HomeCopy.cameraBodyOff,
-        ),
+        body: uiText(context, V1HomeCopy.cameraBody),
       ),
       const SizedBox(height: OstinatoSpace.md),
       // Sıra DEĞİŞTİ (2026-08-07, ekran kanıtı O-046): bu kart en sondaydı

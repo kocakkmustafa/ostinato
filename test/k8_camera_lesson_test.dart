@@ -15,13 +15,11 @@ import 'package:ostinato/app/curriculum/v1_lesson.dart';
 import 'package:ostinato/app/drill/drill_generator.dart';
 import 'package:ostinato/app/drill/drill_hand.dart';
 import 'package:ostinato/app/drill/drill_screen.dart';
-import 'package:ostinato/app/ostinato_release_policy.dart';
 import 'package:ostinato/app/practice/camera/camera_hold_screen.dart';
 import 'package:ostinato/app/practice/camera/camera_lesson.dart';
 import 'package:ostinato/app/practice/camera/camera_lesson_copy.dart';
 import 'package:ostinato/app/practice/loop/practice_progress_store.dart';
 import 'package:ostinato/app/practice/loop/v1_course_catalog.dart';
-import 'package:ostinato/app/practice/loop/v1_course_copy.dart';
 import 'package:ostinato/app/practice/loop/v1_lesson_reader_screen.dart';
 import 'package:ostinato/app/practice/loop/v1_practice_list_screen.dart';
 import 'package:ostinato/app/practice/loop/practice_outcome.dart';
@@ -113,12 +111,48 @@ final class _ScriptSource implements PoseSource {
   }
 
   void emit(SurfaceState s) => _status.add(s);
+
+  /// [seconds] pass, with a picture in each of them.
+  Future<void> run(WidgetTester tester, int seconds) async {
+    for (var i = 0; i < seconds; i++) {
+      push(3);
+      await tester.pump(const Duration(seconds: 1));
+    }
+  }
 }
 
 void _tall(WidgetTester tester) {
   tester.view.physicalSize = const Size(900, 4000);
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
+}
+
+void _toBackground(WidgetTester tester) {
+  for (final s in const [
+    AppLifecycleState.inactive,
+    AppLifecycleState.hidden,
+    AppLifecycleState.paused,
+  ]) {
+    tester.binding.handleAppLifecycleStateChanged(s);
+  }
+}
+
+void _toForeground(WidgetTester tester) {
+  for (final s in const [
+    AppLifecycleState.hidden,
+    AppLifecycleState.inactive,
+    AppLifecycleState.resumed,
+  ]) {
+    tester.binding.handleAppLifecycleStateChanged(s);
+  }
+}
+
+final class _UnreadableSessions extends SessionStore {
+  final saved = <PersistedSession>[];
+  @override
+  Future<PersistedSession?> lastSession() async => throw StateError('disk');
+  @override
+  Future<void> save(PersistedSession session) async => saved.add(session);
 }
 
 /// Every call on the camera and permission channels; a closed flag means
@@ -169,7 +203,7 @@ void main() {
           title: 'A comfortable sitting position',
           holdSeconds: seconds,
           lessonId: 'gtr-s1-m01-02',
-          source: source,
+          source: () => source,
           contract: Future.value(guitar),
           // A hold that runs out saves its summary (OST-074): never into the
           // real store from a test.
@@ -182,11 +216,9 @@ void main() {
         ),
       );
 
-  group('flag closed: today\'s camera lessons are unchanged', () {
-    test('release gates are closed', () {
+  group('the camera lessons', () {
+    test('the live practice gate of Core stays closed', () {
       expect(motionCameraCoachingAvailable, isFalse, reason: 'Core pin');
-      expect(ostinatoCameraPracticeAvailable, isFalse);
-      expect(ostinatoCameraLessonsOpen, isFalse, reason: 'opens in 1.0.3');
     });
 
     test('exactly two camera lessons, both with a checklist', () {
@@ -215,7 +247,7 @@ void main() {
     });
 
     for (final id in const [_sitting, _hand]) {
-      testWidgets('reader $id: banner and checklist, no camera, no channel', (
+      testWidgets('reader $id: the checklist stands alone, camera never asked', (
         tester,
       ) async {
         _tall(tester);
@@ -227,10 +259,8 @@ void main() {
         );
         await tester.pumpAndSettle();
 
-        expect(find.text(V1CourseCopy.bannerCamera.$1), findsOneWidget);
-        expect(find.byKey(const Key('v1-reader-camera')), findsNothing);
-        expect(find.byKey(const Key('v1-reader-mirror')), findsNothing);
-        expect(find.byKey(const Key('v1-reader-drill')), findsNothing);
+        final part = id == _sitting ? 'v1-reader-camera' : 'v1-reader-mirror';
+        expect(find.byKey(Key(part)), findsOneWidget);
         for (final item in l.lesson.selfCheck) {
           expect(find.text(item.en), findsOneWidget);
         }
@@ -239,6 +269,12 @@ void main() {
           await tester.tap(find.byKey(Key('v1-reader-check-$i')));
         }
         await tester.pump();
+        if (id == _hand) {
+          // Its finger questions come first; the test of that part ends it.
+          expect(find.text(CameraLessonCopy.drillFirst.$1), findsOneWidget);
+          expect(calls, isEmpty, reason: 'no camera or permission call');
+          return;
+        }
         await tester.tap(find.byKey(const Key('v1-reader-mark-done')));
         await tester.pumpAndSettle();
 
@@ -290,7 +326,6 @@ void main() {
             checksFactory: (_) => _MemoryChecks(),
             setupStore: MemorySetupProfileStore(),
             paidFeaturesAvailable: false,
-            cameraLessonsOpen: true,
           ),
         ),
       );
@@ -312,7 +347,6 @@ void main() {
           V1LessonReaderScreen(
             lesson: gtr.lesson(_sitting)!,
             checks: _MemoryChecks(),
-            cameraLessonsOpen: true,
             cameraSource: () => source,
           ),
         ),
@@ -339,7 +373,6 @@ void main() {
           V1LessonReaderScreen(
             lesson: gtr.lesson(_hand)!,
             checks: _MemoryChecks(),
-            cameraLessonsOpen: true,
           ),
         ),
       );
@@ -515,7 +548,7 @@ void main() {
       expect(hint, findsNothing);
       await tester.pump(const Duration(seconds: 1));
       expect(find.text('2 s left'), findsOneWidget);
-      await tester.pump(const Duration(seconds: 2));
+      await source.run(tester, 2);
       expect(find.text(CameraLessonCopy.timeUp.$1), findsOneWidget);
       expect(source.stops, 1);
       // Frames after the end change nothing.
@@ -540,11 +573,167 @@ void main() {
         '${dir.path}/sessions.jsonl',
       ).readAsLinesSync().where((l) => l.trim().isNotEmpty);
       expect(lines, hasLength(1));
-      expect(lines.single, contains('"sampleCount":51'));
+      expect(lines.single, contains('"sampleCount":53'));
       // The review speaks of the own position, not of the teachers' band.
       expect(find.text(CameraLessonCopy.reviewOwn.$1), findsOneWidget);
       expect(find.byKey(const Key('review-verdict')), findsNothing);
       expect(find.textContaining('band'), findsNothing);
+    });
+
+    testWidgets('a first refusal: says so, not asked again on return', (
+      tester,
+    ) async {
+      final source = _ScriptSource();
+      await tester.pumpWidget(hold(source));
+      await tester.pumpAndSettle();
+      source.emit(const PermissionDeniedRetriable());
+      await tester.pump();
+      expect(find.text(CameraLessonCopy.denied.$1), findsOneWidget);
+      expect(find.byKey(const Key('camera-hold-settings')), findsNothing);
+      _toBackground(tester);
+      _toForeground(tester);
+      await tester.pumpAndSettle();
+      expect(find.text(CameraLessonCopy.denied.$1), findsOneWidget);
+      expect(source.starts, 1);
+    });
+
+    testWidgets('in the background the camera is let go and time stands still; '
+        'back in the app it opens again', (tester) async {
+      final made = <_ScriptSource>[];
+      await tester.pumpWidget(
+        practiceHost(
+          CameraHoldScreen(
+            title: 'Sitting',
+            holdSeconds: 60,
+            lessonId: _sitting,
+            source: () {
+              made.add(_ScriptSource());
+              return made.last;
+            },
+            contract: Future.value(guitar),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await made.single.run(tester, 10);
+      expect(find.text('50 s left'), findsOneWidget);
+
+      _toBackground(tester);
+      await tester.pump(const Duration(seconds: 90));
+      expect(made.single.stops, 1);
+      expect(find.byType(CameraHoldScreen), findsOneWidget);
+
+      _toForeground(tester);
+      await tester.pumpAndSettle();
+      expect(made, hasLength(2), reason: 'a new camera');
+      expect(made.last.starts, 1);
+      expect(find.text('50 s left'), findsOneWidget);
+      expect(find.text(CameraLessonCopy.starting.$1), findsOneWidget);
+      await tester.pump(const Duration(seconds: 5));
+      expect(
+        find.text('50 s left'),
+        findsOneWidget,
+        reason: 'no picture yet, so no time either',
+      );
+      made.first.push(3); // a late frame of the closed camera
+      await tester.pump();
+      expect(find.text(CameraLessonCopy.starting.$1), findsOneWidget);
+      made.last.push(3);
+      await tester.pump(const Duration(seconds: 1));
+      expect(find.text('49 s left'), findsOneWidget);
+      expect(made.first.stops, 1);
+      expect(made.last.stops, 0);
+    });
+
+    testWidgets('no picture, no time: Control Center or a failed camera does not '
+        'end the lesson', (tester) async {
+      final source = _ScriptSource();
+      await tester.pumpWidget(hold(source, seconds: 5));
+      await tester.pumpAndSettle();
+      await source.run(tester, 2);
+      expect(find.text('3 s left'), findsOneWidget);
+
+      // Inactive only: the camera stays, but no picture comes.
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+      await tester.pump(const Duration(seconds: 30));
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+      await tester.pump();
+      expect(find.text('3 s left'), findsOneWidget);
+      expect(source.starts, 1);
+      expect(source.stops, 0);
+
+      source.emit(const CameraUnavailable('stream'));
+      await tester.pump(const Duration(seconds: 30));
+      expect(find.text('3 s left'), findsOneWidget);
+      expect(find.text(CameraLessonCopy.unavailable.$1), findsOneWidget);
+      expect(find.byType(ReviewScreenRoute), findsNothing);
+
+      await source.run(tester, 1); // pictures again: it goes on
+      expect(find.text('2 s left'), findsOneWidget);
+    });
+
+    testWidgets('going back as the time ends does not open a summary', (
+      tester,
+    ) async {
+      final source = _ScriptSource();
+      await tester.pumpWidget(practiceHost(const Text('lesson page')));
+      final navigator = tester.state<NavigatorState>(find.byType(Navigator));
+      unawaited(
+        navigator.push<void>(
+          MaterialPageRoute(
+            builder: (_) => CameraHoldScreen(
+              title: 'Sitting',
+              holdSeconds: 2,
+              lessonId: _sitting,
+              source: () => source,
+              contract: Future.value(guitar),
+              sessionStore: (_) => throw StateError('nothing may be saved'),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await source.run(tester, 1);
+      source.push(3);
+      await tester.pump(const Duration(milliseconds: 950));
+      await tester.tap(find.byKey(const Key('camera-hold-back')));
+      await tester.pump(); // the page starts to slide away
+      expect(find.byType(CameraHoldScreen), findsOneWidget);
+      await tester.pump(const Duration(milliseconds: 100)); // time is up
+      await tester.pumpAndSettle();
+      expect(find.byType(CameraHoldScreen), findsNothing);
+      expect(find.byType(ReviewScreenRoute), findsNothing);
+      expect(find.text('lesson page'), findsOneWidget);
+      expect(source.stops, 1);
+    });
+
+    testWidgets('an unreadable earlier summary does not stop the new one', (
+      tester,
+    ) async {
+      final store = _UnreadableSessions();
+      final source = _ScriptSource();
+      await tester.pumpWidget(
+        practiceHost(
+          CameraHoldScreen(
+            title: 'Sitting',
+            holdSeconds: 1,
+            lessonId: _sitting,
+            source: () => source,
+            contract: Future.value(guitar),
+            sessionStore: (_) => store,
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      source.push(3);
+      await tester.pump(const Duration(seconds: 1));
+      await tester.pumpAndSettle();
+      expect(store.saved.single.lessonId, _sitting);
+      expect(find.byType(ReviewScreenRoute), findsOneWidget);
+      expect(
+        find.byKey(const Key('review-last-session-error')),
+        findsOneWidget,
+      );
     });
 
     testWidgets('leaving mid-hold stops the camera', (tester) async {
@@ -559,7 +748,7 @@ void main() {
                     title: 'Sitting',
                     holdSeconds: 60,
                     lessonId: 'gtr-s1-m01-02',
-                    source: source,
+                    source: () => source,
                     contract: Future.value(guitar),
                   ),
                 ),
@@ -626,16 +815,11 @@ void main() {
       tester,
     ) async {
       _tall(tester);
+      final calls = _watchCameraChannels();
       final checks = _MemoryChecks();
       final l = gtr.lesson(_hand)!;
       await tester.pumpWidget(
-        practiceHost(
-          V1LessonReaderScreen(
-            lesson: l,
-            checks: checks,
-            cameraLessonsOpen: true,
-          ),
-        ),
+        practiceHost(V1LessonReaderScreen(lesson: l, checks: checks)),
       );
       await tester.pumpAndSettle();
       expect(find.byKey(const Key('v1-reader-camera')), findsNothing);
@@ -678,6 +862,7 @@ void main() {
       await tester.tap(find.byKey(const Key('v1-reader-mark-done')));
       await tester.pumpAndSettle();
       expect(checks.saved.single.evidence, V1CheckEvidence.selfReport);
+      expect(calls, isEmpty, reason: 'no camera or permission call');
     });
   });
 }
