@@ -18,6 +18,7 @@ import 'package:ostinato/app/audio/practice_audio_root.dart';
 
 import 'support/fake_practice_audio_port.dart';
 import 'support/largest_text.dart';
+import 'support/localized_widget_ready.dart';
 import 'support/overflow_rig.dart' show loadRealFonts;
 
 const _ms20 = Duration(milliseconds: 20);
@@ -629,10 +630,14 @@ void main() {
       await tester.pumpAndSettle();
     });
 
+    setUpAll(() async {
+      await loadRealFonts();
+      await prepareRootTranslations();
+    });
+
     testWidgets('at the largest text the page scrolls to its button (O2-080)', (
       tester,
     ) async {
-      await loadRealFonts();
       tester.view.devicePixelRatio = 1;
       tester.view.physicalSize = const Size(320, 480);
       addTearDown(tester.view.reset);
@@ -640,6 +645,7 @@ void main() {
       addTearDown(tester.platformDispatcher.clearAllTestValues);
       final slow = _Slow();
       await endClip(tester, slow.lease);
+      final words = <String>{};
       for (final tag in ['en', 'tr', 'de', 'fr', 'pl']) {
         tester.platformDispatcher.localesTestValue = [Locale(tag)];
         await tester.pump();
@@ -649,9 +655,12 @@ void main() {
         expect(largestTextFaults(tester), isEmpty, reason: tag);
         await tester.ensureVisible(retry);
         await tester.pump();
+        final word = find.descendant(of: retry, matching: find.byType(Text));
+        words.add(tester.widget<Text>(word).data!);
         expect(tester.getRect(retry).bottom, lessThanOrEqualTo(480));
         expect(retry.hitTestable(), findsOneWidget, reason: tag);
       }
+      expect(words, hasLength(5), reason: 'each in its own language');
       slow.closing = false;
       await tester.pump(const Duration(milliseconds: 50));
       await shown(tester);

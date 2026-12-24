@@ -425,6 +425,7 @@ void main() {
         await t.pump();
         await t.tap(tools);
         await t.pumpAndSettle();
+        expect(find.byKey(const Key('stage-pin-metronome')), findsOneWidget);
         await whole('band and Tools');
         expect(t.takeException(), isNull, reason: tag);
         await _drop(t, rig);
