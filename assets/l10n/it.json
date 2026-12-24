@@ -2572,6 +2572,9 @@
 "323aab25fe9cefca":"Levare",
 "6c223f06ad07e5c2":"tempi: {v0}",
 "550b4b4132fb9265":"staccato",
-"01ef5c376f7c7c24":"accento"
+"01ef5c376f7c7c24":"accento",
+"94000d2aa0512b0d":"Condividi quattro eventi d’uso con Yula Lab",
+"a1505e3dbf71f37e":"Disattivato per impostazione predefinita. Se attivo, l’app comunica a Yula Lab che è successa una di quattro cose: hai finito la tua prima lezione, hai aperto l’app il settimo giorno dopo di essa, è iniziato un abbonamento che hai scelto oppure “Ripristina acquisti” ha recuperato un abbonamento. Ogni messaggio contiene il nome dell’evento, nome e versione dell’app, iOS o Android e un codice casuale, generato di nuovo a ogni avvio dell’app e mai salvato. Non vengono inviati dati dell’account, lezioni, risultati o registrazioni. Su questo dispositivo l’app conserva il giorno della tua prima lezione, finché non riapri l’app in quel settimo giorno o più tardi, e una nota per non contare di nuovo una prima lezione. Disattivando questa opzione vengono eliminati entrambi. Ciò che non si può inviare in quel momento non viene inviato più tardi. Questa scelta è separata dai rapporti sugli arresti anomali.",
+"c99d0cec2939fd7f":"Solo per chi ha effettuato l’accesso e ha almeno 18 anni. Se esci o cambi account, si disattiva."
 }
 }

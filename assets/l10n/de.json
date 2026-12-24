@@ -2572,6 +2572,9 @@
 "323aab25fe9cefca":"Auftakt",
 "6c223f06ad07e5c2":"Schläge: {v0}",
 "550b4b4132fb9265":"Staccato",
-"01ef5c376f7c7c24":"Akzent"
+"01ef5c376f7c7c24":"Akzent",
+"94000d2aa0512b0d":"Vier Nutzungsereignisse mit Yula Lab teilen",
+"a1505e3dbf71f37e":"Standardmäßig aus. Wenn es an ist, teilt die App Yula Lab mit, dass eines von vier Dingen passiert ist: Du hast deine erste Lektion abgeschlossen, du hast die App am siebten Tag danach geöffnet, ein von dir gewähltes Abo hat begonnen oder „Käufe wiederherstellen“ hat eine Mitgliedschaft zurückgebracht. Jede Nachricht enthält den Namen des Ereignisses, Name und Version der App, iOS oder Android und einen zufälligen Code, der bei jedem Start der App neu erzeugt und nie gespeichert wird. Es werden keine Kontodaten, keine Lektion, kein Ergebnis und keine Aufnahme gesendet. Auf diesem Gerät speichert die App den Tag deiner ersten Lektion, bis du die App an diesem siebten Tag oder später wieder öffnest, und einen Vermerk, damit keine erste Lektion noch einmal gezählt wird. Wenn du dies ausschaltest, wird beides gelöscht. Was in dem Moment nicht gesendet werden kann, wird auch später nicht gesendet. Diese Entscheidung gilt getrennt von den Absturzberichten.",
+"c99d0cec2939fd7f":"Nur für angemeldete Personen ab 18 Jahren. Wenn du dich abmeldest oder das Konto wechselst, wird es ausgeschaltet."
 }
 }

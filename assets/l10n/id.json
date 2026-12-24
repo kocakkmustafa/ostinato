@@ -2565,6 +2565,9 @@
 "323aab25fe9cefca":"Anakrusis",
 "6c223f06ad07e5c2":"ketukan: {v0}",
 "550b4b4132fb9265":"staccato",
-"01ef5c376f7c7c24":"aksen"
+"01ef5c376f7c7c24":"aksen",
+"94000d2aa0512b0d":"Bagikan empat peristiwa penggunaan ke Yula Lab",
+"a1505e3dbf71f37e":"Mati secara default. Saat aktif, aplikasi memberi tahu Yula Lab bahwa salah satu dari empat hal terjadi: kamu menyelesaikan pelajaran pertamamu, kamu membuka aplikasi pada hari ketujuh setelahnya, langganan yang kamu pilih dimulai, atau “Pulihkan pembelian” mengembalikan keanggotaan. Setiap pesan memuat nama peristiwa, nama dan versi aplikasi, iOS atau Android, dan kode acak yang dibuat baru setiap aplikasi dimulai dari awal dan tidak pernah disimpan. Tidak ada data akun, pelajaran, hasil, atau rekaman yang dikirim. Di perangkat ini aplikasi menyimpan tanggal pelajaran pertamamu sampai kamu membuka aplikasi lagi pada hari ketujuh itu atau sesudahnya, dan sebuah catatan agar pelajaran pertama tidak dihitung lagi. Mematikan ini menghapus keduanya. Yang tidak bisa dikirim pada saat itu tidak dikirim kemudian. Pilihan ini terpisah dari laporan crash.",
+"c99d0cec2939fd7f":"Hanya untuk orang berusia 18 tahun ke atas yang sudah masuk. Keluar atau berganti akun akan mematikannya."
 }
 }

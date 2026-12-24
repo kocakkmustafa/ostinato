@@ -12185,6 +12185,9 @@
 "550b4b4132fb9265":"staccato",
 "01ef5c376f7c7c24":"aksan",
 "b5279d63b24b9a19":"♩=66'da yeni sekiz ölçülük diziyi oku",
-"c8a2ae68e2a13e77":"♩=72'de yeni on altı ölçülük lead sheet'i çal"
+"c8a2ae68e2a13e77":"♩=72'de yeni on altı ölçülük lead sheet'i çal",
+"94000d2aa0512b0d":"Dört kullanım olayını Yula Lab'la paylaş",
+"a1505e3dbf71f37e":"Varsayılan olarak kapalı. Açıkken uygulama, şu dört şeyden biri olduğunda bunu Yula Lab'a bildirir: ilk dersini bitirdin, bundan sonraki yedinci günde uygulamayı açtın, seçtiğin abonelik başladı ya da “Satın almaları geri yükle” bir üyeliği geri getirdi. Her iletide olayın adı, uygulamanın adı ve sürümü, iOS ya da Android ve uygulama her baştan başlatıldığında yeniden üretilen, hiç kaydedilmeyen rastgele bir kod bulunur. Hesap bilgisi, ders, sonuç ya da kayıt gönderilmez. Uygulama bu cihazda ilk dersinin gününü, o yedinci günde ya da daha sonra uygulamayı ilk açışına kadar tutar; bir de ilk dersin yeniden sayılmaması için bir not tutar. Bunu kapatınca ikisi de silinir. O anda gönderilemeyen, sonra gönderilmez. Bu seçim çökme raporlarından ayrıdır.",
+"c99d0cec2939fd7f":"Yalnız giriş yapmış, 18 yaşında ya da daha büyük kişiler içindir. Çıkış yapınca ya da hesap değişince kapanır."
 }
 }

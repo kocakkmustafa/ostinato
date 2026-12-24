@@ -767,6 +767,29 @@
       "gerekce": "Endonezyacada \"speaker\" yerleşik ödünç sözcük"
     },
     {
+      "anahtar": "550b4b4132fb9265",
+      "sinif": "ortak",
+      "diller": [
+        "es-419",
+        "fr",
+        "id",
+        "it",
+        "pl",
+        "pt-BR"
+      ],
+      "metin": "staccato",
+      "gerekce": "müzik terimi staccato (İtalyanca kökenli), bu dillerde aynı yazılır; piyano derslerinin metinleri de bu sözcüğü kullanır"
+    },
+    {
+      "anahtar": "01ef5c376f7c7c24",
+      "sinif": "ortak",
+      "diller": [
+        "fr"
+      ],
+      "metin": "accent",
+      "gerekce": "Fransızca \"accent\" müzik terimi, İngilizcesiyle aynı yazılır"
+    },
+    {
       "anahtar": "dfcee4024c2ffeb4",
       "sinif": "unrun",
       "diller": [

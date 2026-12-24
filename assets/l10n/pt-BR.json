@@ -2572,6 +2572,9 @@
 "323aab25fe9cefca":"Anacruse",
 "6c223f06ad07e5c2":"tempos: {v0}",
 "550b4b4132fb9265":"staccato",
-"01ef5c376f7c7c24":"acento"
+"01ef5c376f7c7c24":"acento",
+"94000d2aa0512b0d":"Compartilhar quatro eventos de uso com a Yula Lab",
+"a1505e3dbf71f37e":"Desativado por padrão. Quando ativado, o app avisa a Yula Lab que uma de quatro coisas aconteceu: você terminou sua primeira lição, abriu o app no sétimo dia depois dela, uma assinatura que você escolheu começou ou “Restaurar compras” trouxe uma assinatura de volta. Cada mensagem leva o nome do evento, o nome e a versão do app, iOS ou Android, e um código aleatório que é gerado de novo a cada vez que o app é iniciado do zero e nunca é salvo. Nenhum dado de conta, lição, resultado ou gravação é enviado. Neste aparelho, o app guarda o dia da sua primeira lição até você abrir o app de novo nesse sétimo dia ou depois, e uma nota para não contar uma primeira lição outra vez. Desativar esta opção apaga os dois. O que não puder ser enviado naquele momento não é enviado depois. Esta escolha é separada dos relatórios de falhas.",
+"c99d0cec2939fd7f":"Só para pessoas de 18 anos ou mais que entraram na conta. Ao sair ou trocar de conta, a opção é desativada."
 }
 }

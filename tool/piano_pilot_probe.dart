@@ -43,8 +43,7 @@ import 'package:ostinato/app/midi/midi_input_port.dart';
 import 'package:ostinato/app/midi/midi_keyboard.dart';
 import 'package:ostinato/app/piano/piano_task.dart';
 import 'package:ostinato/app/piano/piano_task_screen.dart';
-import 'package:ostinato/app/practice/loop/rust_note_judge.dart'
-    show loadNoteJudge;
+import 'package:ostinato/app/practice/loop/rust_bridge_loader.dart';
 import 'package:ostinato/src/rust/api.dart';
 
 import 'piano_pilot/pilot.dart';
@@ -76,7 +75,7 @@ Future<void> _run(_Device stage) async {
 
   say('${Platform.operatingSystem} ${Platform.operatingSystemVersion}');
   try {
-    await loadNoteJudge();
+    await loadRustBridge();
     await PianoPilot(stage, say).run();
   } on Object catch (e) {
     say('FAIL the pilot broke off · $e');
