@@ -179,4 +179,42 @@ void main() {
       expect(r.hasPitch, isFalse);
     });
   });
+
+  group('a strong second or third partial', () {
+    // The reading window of the voice line: 2048 samples at 22,050 Hz.
+    double? read(double hz, List<double> partials, {required bool on}) =>
+        YinPitchSource(minHz: 60, maxHz: 1100, deeperMultiple: on)
+            .analyze(
+              SyntheticTone.harmonic(
+                f0Hz: hz,
+                sampleRate: 22050,
+                seconds: 0.1,
+                partials: partials,
+                attackSeconds: 0,
+                noiseAmplitude: 0,
+              ).sublist(0, 2048),
+              sampleRate: 22050,
+              tStartUs: 0,
+            )
+            .f0Hz;
+
+    test('is read as the note only with deeperMultiple', () {
+      for (final hz in [82.4, 110.0, 146.8]) {
+        for (final (times, partials) in [
+          (2, [0.2, 1.0]),
+          (3, [0.2, 0.0, 1.0]),
+        ]) {
+          expect(absCents(read(hz, partials, on: false)!, hz * times), lessThan(60));
+          expect(absCents(read(hz, partials, on: true)!, hz), lessThan(10));
+        }
+      }
+    });
+
+    test('changes nothing on an ordinary voice, high or low', () {
+      for (final hz in [82.4, 110.0, 220.0, 440.0, 880.0]) {
+        const partials = [1.0, 0.6, 0.4, 0.2];
+        expect(read(hz, partials, on: true), read(hz, partials, on: false));
+      }
+    });
+  });
 }
