@@ -62,6 +62,9 @@ const Set<String> _allowedPackages = <String>{
   'flutter',
   'flutter_localizations',
   'intl',
+  // O2-113, Git yöneticisinin kabulü 2026-12-24: metin kimliği hesaplanır
+  // (`app_message_id.dart`). Saf özet; dosya, saat, ağ yok.
+  'crypto',
 };
 
 const List<String> _forbiddenDartLibs = <String>[
@@ -602,6 +605,7 @@ void main() {
           'camera/camera.dart',
           'flutter_secure_storage/flutter_secure_storage.dart',
           'motion_entitlements/motion_entitlements.dart',
+          'cryptography/cryptography.dart',
         ]) {
           final w = _fixtureViolations(<String, String>{
             'lib/app/b.dart': "import 'package:$pkg';\n",
@@ -616,6 +620,7 @@ void main() {
           'flutter/material.dart',
           'flutter_localizations/flutter_localizations.dart',
           'intl/intl.dart',
+          'crypto/crypto.dart',
         ]) {
           expect(
             _fixtureViolations(<String, String>{
