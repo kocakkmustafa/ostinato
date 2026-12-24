@@ -47,6 +47,8 @@ const List<String> kNoAnswerFiles = [
   'lib/app/inference_manifest.dart',
   // Chooses words after the answer; the judge only takes the reason's name.
   'lib/app/practice/loop/hearing_hint.dart',
+  // Draws the notes of the score on a staff; the judge never reads it.
+  'lib/app/practice/loop/practice_staff.dart',
   'lib/app/tuner/tuner_copy.dart',
   'lib/app/ui_copy.dart',
   // This list, and the check sums of files.

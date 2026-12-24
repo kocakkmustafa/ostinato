@@ -1,6 +1,6 @@
 {
   "schema": "ost009-verdict/1",
-  "engine": "c01a51d3099393e2a64daaa5824c1ce745f4bbbc18937c4551cc9fc6588aabe7",
+  "engine": "b505f4d83efe9a917d0091af3ab61337332a6adc05024b2c7e9cbd2ffcc910b8",
   "card": {
     "rule": "H-10",
     "decision": "notMeasured",
@@ -4107,7 +4107,7 @@
   "information": [
     {
       "run": "guitarset",
-      "speaksForThisEngine": true,
+      "speaksForThisEngine": false,
       "seenBefore": true,
       "cell": "GuitarSet-mono-mic·GTR·studyo",
       "drift": false,
@@ -4254,7 +4254,7 @@
     },
     {
       "run": "samples-drift",
-      "speaksForThisEngine": true,
+      "speaksForThisEngine": false,
       "seenBefore": true,
       "cell": "PC-A·GTR·O2-m20c",
       "drift": true,
@@ -4401,7 +4401,7 @@
     },
     {
       "run": "samples-drift",
-      "speaksForThisEngine": true,
+      "speaksForThisEngine": false,
       "seenBefore": true,
       "cell": "PC-A·GTR·O2-m35c",
       "drift": true,
@@ -4548,7 +4548,7 @@
     },
     {
       "run": "samples-drift",
-      "speaksForThisEngine": true,
+      "speaksForThisEngine": false,
       "seenBefore": true,
       "cell": "PC-A·GTR·O2-p20c",
       "drift": true,
@@ -4695,7 +4695,7 @@
     },
     {
       "run": "samples-drift",
-      "speaksForThisEngine": true,
+      "speaksForThisEngine": false,
       "seenBefore": true,
       "cell": "PC-A·GTR·O2-p35c",
       "drift": true,
@@ -4842,7 +4842,7 @@
     },
     {
       "run": "samples-rooms-pc-a",
-      "speaksForThisEngine": true,
+      "speaksForThisEngine": false,
       "seenBefore": true,
       "cell": "PC-A·GTR·O1",
       "drift": false,
@@ -4989,7 +4989,7 @@
     },
     {
       "run": "samples-rooms-pc-a",
-      "speaksForThisEngine": true,
+      "speaksForThisEngine": false,
       "seenBefore": true,
       "cell": "PC-A·GTR·O2",
       "drift": false,
@@ -5136,7 +5136,7 @@
     },
     {
       "run": "samples-rooms-pc-a",
-      "speaksForThisEngine": true,
+      "speaksForThisEngine": false,
       "seenBefore": true,
       "cell": "PC-A·GTR·O3",
       "drift": false,
@@ -5294,7 +5294,7 @@
     },
     {
       "run": "samples-rooms-pc-b",
-      "speaksForThisEngine": true,
+      "speaksForThisEngine": false,
       "seenBefore": true,
       "cell": "PC-B·GTR·O1",
       "drift": false,
@@ -5441,7 +5441,7 @@
     },
     {
       "run": "samples-rooms-pc-b",
-      "speaksForThisEngine": true,
+      "speaksForThisEngine": false,
       "seenBefore": true,
       "cell": "PC-B·GTR·O2",
       "drift": false,
@@ -5588,7 +5588,7 @@
     },
     {
       "run": "samples-rooms-pc-b",
-      "speaksForThisEngine": true,
+      "speaksForThisEngine": false,
       "seenBefore": true,
       "cell": "PC-B·GTR·O3",
       "drift": false,
