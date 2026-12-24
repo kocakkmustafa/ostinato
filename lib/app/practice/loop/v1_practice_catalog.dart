@@ -36,13 +36,13 @@ final class V1PracticeCatalog {
     r'(?:^|\s)(?:h|p|b|pb|r|vib|/)(?=\s|$)|[A-G][#b♯♭]?\d/[A-G]',
   );
 
-  /// The lesson's line as the practice screen runs it (guitar power chords
-  /// before a rhythm are labels); null without a sequence or when the line
-  /// does not parse.
   /// The number the texts of [l] give [bar] (0-based).
   static int barNumber(V1Lesson l, int bar) =>
       scoreOf(l)?.barNumber(bar) ?? bar + 1;
 
+  /// The lesson's line as the practice screen runs it (guitar power chords
+  /// before a rhythm are labels); null without a sequence or when the line
+  /// does not parse.
   static PracticeScore? scoreOf(V1Lesson l, {int seed = 0}) {
     final seq = l.practice.sequence ?? clapSequence(l, seed: seed);
     if (seq == null) return null;

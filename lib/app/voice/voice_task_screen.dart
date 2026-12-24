@@ -771,7 +771,9 @@ class _VoiceTaskScreenState extends State<VoiceTaskScreen> {
     if (_task.part?.span != null)
       _p(
         _t(VoicePartsCopy.yourNotes, {
-          'v0': [for (final n in _s.fit!.notes) _noteName(context, n)].join(', '),
+          'v0': [
+            for (final n in _s.fit!.notes) _noteName(context, n),
+          ].join(', '),
         }),
         key: const Key('voice-pool'),
       ),

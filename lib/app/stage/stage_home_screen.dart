@@ -2139,10 +2139,8 @@ class _StageHomeScreenState extends State<StageHomeScreen>
       color: palette.surface,
       child: ListenableBuilder(
         listenable: c,
-        builder: (context, _) => MetronomeBeatView(
-          state: c.beat,
-          beatsPerBar: c.clicksAtEntry,
-        ),
+        builder: (context, _) =>
+            MetronomeBeatView(state: c.beat, beatsPerBar: c.clicksAtEntry),
       ),
     );
   }

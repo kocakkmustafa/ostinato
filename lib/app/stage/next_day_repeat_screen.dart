@@ -357,7 +357,9 @@ class _RepeatHeader extends StatelessWidget {
                   ? uiText(
                       context,
                       NextDayRepeatCopy.targetFree,
-                      values: {'v0': V1PracticeCatalog.barNumber(lesson, item.bar)},
+                      values: {
+                        'v0': V1PracticeCatalog.barNumber(lesson, item.bar),
+                      },
                     )
                   : uiText(
                       context,
