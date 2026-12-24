@@ -153,7 +153,11 @@ abstract final class ListenTryFix {
     }
     final decided = correct + different;
     final total = decided + unheard;
-    final heard = total == 0 ? 0.0 : decided / total;
+    // A note that was not judged is no evidence of a clear run either.
+    final notJudged = summary.notJudgedEvents
+        .where((e) => !summary.lastMarks.containsKey(e))
+        .length;
+    final heard = total == 0 ? 0.0 : decided / (total + notJudged);
     if (total == 0 || heard < FixThresholds.minHeard) {
       return const FixUnmeasured(CouldNotMeasure.weakSignal);
     }

@@ -2,7 +2,7 @@
 
 Makine okunur kaynak: `ekran-durum-tablosu.v1.json`; kapı: `tools/test_screen_state_table.py` (aday kümesi `test/generated/screen_candidates.json`, `tools/gen_screen_candidates.py`; üyelik kanıtı `test/reachable_screens_test.dart`).
 
-Hücre: `dosya:satır` (durumun çizildiği yer) · `YOK — gerekçe` · `EKSİK — ne`. Çevrimdışı: yalnız üyelik ekranı ağa çıkar; diğerleri salt yerel.
+Hücre: `dosya:satır` (durumun çizildiği yer) · `YOK — gerekçe` · `EKSİK — ne`. Çevrimdışı: yalnız üyelik ekranı ağa çıkar; diğerleri salt yerel (ücretli derste ölçü tekrarının başlatma denetimi sahneden gelir).
 
 Tanım: **menü derinliği** = kök yüzeyden ayar/gezinme menüsüyle ulaşılan (`kök`/`menü`) ekranların kökten adım sayısı; tavan 3. **Görev akışı derinliği** = bir derse/akışa girdikten sonraki adımlar (`akış`: kurulum kontrolü → canlı → gözden geçirme, sonuç, kamera/ayna, test akışı); gerçek derinlik yazılır, tavan yok, bilgi olarak raporlanır. Derinlik elle yazılmaz: `yol`dan türetilir (kapı yazılı değeri sınar). Akış ekranının yolu `akışBaşlangıçları` (Lesson, Reader, Practice) ekranından geçmeli; üst ekranın derinliği +1 olmalı.
 
@@ -31,14 +31,14 @@ Tanım: **menü derinliği** = kök yüzeyden ayar/gezinme menüsüyle ulaşıla
 | GuitarNoteObservationScreen | menü | 2 | - | StageHome > Instrument > Note observation |
 | SetupWizardScreen | menü | 1 | - | StageHome > Setup |
 | PracticeLoopScreen | menü | 2 | - | StageHome > list > Practice |
+| NextDayRepeatScreen | menü | 1 | - | StageHome > Bar again |
+| RepeatRunScreen | menü | 2 | - | StageHome > Bar again > Bar run |
 | OstinatoMembershipPage | menü | 2 | - | StageHome > Settings > Membership |
-| SetupCheckScreenRoute | akış | - | 3 | StageHome > Library > Lesson > Setup check |
-| LiveScreenRoute | akış | - | 4 | StageHome > Library > Lesson > Setup check > Live |
-| ReviewScreenRoute | akış | - | 5 | StageHome > Library > Lesson > Setup check > Live > Review |
+| ReviewScreenRoute | akış | - | 4 | StageHome > list > Reader > Camera hold > Review |
 | PracticeResultScreen | akış | - | 3 | StageHome > list > Practice > Result |
 | CameraHoldScreen | akış | - | 3 | StageHome > list > Reader > Camera hold |
 | MirrorHoldScreen | akış | - | 3 | StageHome > list > Reader > Mirror hold |
 | TestFlowScreen | akış | - | 3 | StageHome > ear course > Reader > Test flow |
 | SelfCheckPart | akış | - | 4 | StageHome > ear course > Reader > Test flow > Self-check |
 
-Durum hücreleri için JSON dosyasına bakın (29 ekran × 4 durum).
+Durum hücreleri için JSON dosyasına bakın (32 ekran × 4 durum).

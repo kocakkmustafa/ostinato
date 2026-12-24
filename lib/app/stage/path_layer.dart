@@ -15,16 +15,26 @@ import '../retention/weekly_goal.dart';
 import '../screens/v1_home_copy.dart';
 import '../test_flow/test_flow_copy.dart';
 import '../ui_copy.dart';
+import 'next_day_repeat.dart';
+import 'next_day_repeat_screen.dart' show repeatResultCopy;
 import 'path_summary.dart';
 import 'stage_copy.dart';
 
 /// What the "My path" layer shows: the summary of the stored records and the
 /// weekly goal (null = no weekly row).
 final class PathLayerData {
-  const PathLayerData(this.catalog, this.summary, this.weekly);
+  const PathLayerData(
+    this.catalog,
+    this.summary,
+    this.weekly, {
+    this.repeats = const [],
+  });
   final V1CourseCatalog catalog;
   final PathSummary summary;
   final WeeklyGoalStatus? weekly;
+
+  /// O2-079: the bars played again on a later day, newest last.
+  final List<RepeatLogEntry> repeats;
 }
 
 /// OST-UX-05d: "My path" (design 04, section 5.2): one scrolling, linear
@@ -318,8 +328,8 @@ class _PathLayerState extends State<PathLayer> {
       V1LessonStatus.passed => localized(context, 'PASSED', 'GEÇİLDİ'),
       V1LessonStatus.played => localized(
         context,
-        'PLAYED ×{v0}',
-        'ÇALINDI ×{v0}',
+        'TRIED ×{v0}',
+        'DENENDİ ×{v0}',
         values: {'v0': l.runs},
       ),
       V1LessonStatus.open => localized(context, 'OPEN', 'AÇIK'),
@@ -420,6 +430,8 @@ class _PathLayerState extends State<PathLayer> {
   }
 
   String _pct(double? v) => v == null ? '–' : '${ShownBest.percent(v)}%';
+  String _heardPct(double? v) =>
+      v == null ? '–' : '${ShownBest.heardPercent(v)}%';
 
   /// Text scaled above 1.3x (the largest size the columns are made for).
   static bool _largeText(BuildContext context) =>
@@ -440,7 +452,7 @@ class _PathLayerState extends State<PathLayer> {
     double? accuracy,
     Color muted,
   ) {
-    Widget pair(String label, String key, double? v) => Column(
+    Widget pair(String label, String key, String value) => Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
@@ -449,7 +461,7 @@ class _PathLayerState extends State<PathLayer> {
           style: monoText(size: OstinatoType.caption, color: muted),
         ),
         Text(
-          _pct(v),
+          value,
           key: Key(key),
           style: hankenText(size: OstinatoType.body),
         ),
@@ -475,12 +487,12 @@ class _PathLayerState extends State<PathLayer> {
                     pair(
                       heardLabel,
                       'stage-history-heard-${r.lessonId}',
-                      heard,
+                      _heardPct(heard),
                     ),
                     pair(
                       accuracyLabel,
                       'stage-history-accuracy-${r.lessonId}',
-                      accuracy,
+                      _pct(accuracy),
                     ),
                   ],
                 ),
@@ -586,8 +598,8 @@ class _PathLayerState extends State<PathLayer> {
         String details(UiCopy? tempo, int? bpm) => <String>[
           localized(
             context,
-            'PLAYED ×{v0}',
-            'ÇALINDI ×{v0}',
+            'TRIED ×{v0}',
+            'DENENDİ ×{v0}',
             values: {'v0': r.runs},
           ),
           if (tempo != null) uiText(context, tempo, values: {'v0': bpm}),
@@ -664,8 +676,8 @@ class _PathLayerState extends State<PathLayer> {
                     SizedBox(
                       width: OstinatoSize.columnNarrow,
                       child: Text(
-                        _pct(best.heard),
-                        semanticsLabel: '$heard: ${_pct(best.heard)}',
+                        _heardPct(best.heard),
+                        semanticsLabel: '$heard: ${_heardPct(best.heard)}',
                         key: Key('stage-history-heard-${r.lessonId}'),
                         textAlign: TextAlign.end,
                         style: hankenText(size: OstinatoType.body),
@@ -701,6 +713,60 @@ class _PathLayerState extends State<PathLayer> {
             ),
             key: const Key('stage-history-weekly'),
             style: hankenText(size: OstinatoType.body),
+          ),
+        ),
+      );
+    }
+    final repeats = [
+      for (final r in d.repeats.reversed)
+        if (d.catalog.lesson(r.lessonId)?.lesson case final lesson?)
+          (lesson.title.of(context), r),
+    ];
+    if (repeats.isNotEmpty) {
+      out.add(
+        Padding(
+          padding: const EdgeInsets.only(top: OstinatoSpace.lg),
+          child: Semantics(
+            header: true,
+            child: Text(
+              uiText(context, NextDayRepeatCopy.logTitle),
+              key: const Key('stage-history-repeat-title'),
+              style: hankenText(
+                size: OstinatoType.bodyPlus,
+                weight: FontWeight.w600,
+              ),
+            ),
+          ),
+        ),
+      );
+    }
+    for (final (i, (title, r)) in repeats.indexed) {
+      final bar = uiText(
+        context,
+        NextDayRepeatCopy.logRow,
+        values: {'v0': title, 'v1': r.bar + 1},
+      );
+      out.add(
+        Padding(
+          padding: const EdgeInsets.only(top: OstinatoSpace.sm),
+          child: MergeSemantics(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: <Widget>[
+                Text(bar, style: hankenText(size: OstinatoType.body)),
+                Text(
+                  uiText(
+                    context,
+                    repeatResultCopy(r.result),
+                  ),
+                  key: Key('stage-history-repeat-$i'),
+                  style: hankenText(
+                    size: OstinatoType.body,
+                    color: palette.textMuted,
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       );

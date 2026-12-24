@@ -564,6 +564,58 @@ void defineOst009Tests(EngineFn engine) {
       expect(rej.bandRight, isNull);
     });
 
+    test('O2-068: aynı dosyanın aynı anı ikinci kez girilirse sayılır', () {
+      const note = ManifestEvent(
+        id: 'n',
+        type: EventType.note,
+        targetMidi: 64,
+        refOnsetMs: 100,
+      );
+      const beat = ManifestEvent(
+        id: 'v',
+        type: EventType.rhythm,
+        refOnsetMs: 900,
+      );
+      Map<String, int> repeated(List<ManifestRecording> recs) {
+        final out = EvalOutput();
+        for (final r in recs) {
+          out.recordings[r.id] = r;
+          out.failed.add((recording: r.id, event: '*onset*', error: 'x'));
+        }
+        final cells = aggregate(out, label: 'TEST')['hucreler']! as List;
+        for (final c in cells.cast<Map<String, Object?>>()) {
+          final onset = (c['kapsam']! as Map)['onset_kayit'] as Map;
+          expect(onset['hatali'], onset['manifest']);
+          expect(c['ses'], ['0' * 16]);
+        }
+        return {
+          for (final c in cells.cast<Map<String, Object?>>())
+            c['ortam']! as String: c['yinelenen']! as int,
+        };
+      }
+
+      expect(
+        repeated([
+          _rec('a', const [note, beat]),
+        ]),
+        {'O1': 0},
+      );
+      expect(
+        repeated([
+          _rec('a', const [note]),
+          _rec('b', const [note], environment: 'O2'),
+        ]),
+        {'O1': 1, 'O2': 1},
+      );
+      expect(
+        repeated([
+          _rec('a', const [beat]),
+          _rec('b', const [beat]),
+        ]),
+        {'O1': 2},
+      );
+    });
+
     test('nota: birleşik yanlış kabul ve "duyulamadı" nedeni elle hesaplı', () {
       final out = EvalOutput()..recordings['r'] = _rec('r', const []);
       NoteResult n(

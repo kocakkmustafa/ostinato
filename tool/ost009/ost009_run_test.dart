@@ -3,7 +3,7 @@
 //
 //   OST009_MANIFEST=<manifest.json> OST009_OUT=<çıktı dizini, depo DIŞI> \
 //   [OST009_MODE=urun|k6] [OST009_MAX_NOTES=<n>] [OST009_LABEL=<etiket>] \
-//   [OST009_TITLE=<başlık>] [OST009_GATE_CONFIG=<yol>] \
+//   [OST009_TITLE=<başlık>] [OST009_GATE_CONFIG=<yol>] [OST009_RUN=<koşu adı>] \
 //     flutter test tool/ost009/ost009_run_test.dart
 //
 // Neden `flutter test`: ürün yolu `tunings.dart` → `ui_copy.dart` →
@@ -23,6 +23,7 @@ import 'package:flutter_test/flutter_test.dart';
 import '../audio_fixture_io.dart';
 import 'aggregate.dart';
 import 'engine.dart';
+import 'engine_identity.dart';
 import 'evaluate.dart';
 import 'gate_replay.dart';
 import 'manifest.dart';
@@ -142,13 +143,33 @@ void main() {
     final obs = GuitarObservationConfig.fromJson(
       jsonDecode(File(obsPath).readAsStringSync()) as Map<String, dynamic>,
     );
+    final engine = engineIdentity();
     final out = runEvaluation(
       manifest,
       loadAudio: load,
       observationConfig: obs,
       maxNotesPerRecording: maxNotes,
     );
-    final result = aggregate(out, label: label);
+    // O2-068: sayı, onu üreten motora aittir (engine_identity.dart).
+    if (engineIdentity() != engine) {
+      throw StateError('motor dosyası koşu sürerken değişti; yeniden ölç');
+    }
+    final phones = _env('OST009_PHONES', or: '');
+    final sessions = _env('OST009_SESSIONS', or: '');
+    final result = {
+      ...aggregate(out, label: label),
+      'ad': _env('OST009_RUN', or: outDir.split('/').last),
+      'motor': engine,
+      // Yalnız gerçek telefon kaydında: "C1=old iPhone;C2=mid-range Android"
+      // (ön kayıt §2, §7.2 sınıfı) ve oturum sayısı (plan §4). Bunlar yoksa
+      // karar C1/C2/C3 hücresini kabul etmez.
+      if (phones.isNotEmpty)
+        'telefon': {
+          for (final p in phones.split(';'))
+            p.split('=').first.trim(): p.split('=').skip(1).join('=').trim(),
+        },
+      if (sessions.isNotEmpty) 'oturum': int.parse(sessions),
+    };
     File(
       '$outDir/sonuc.json',
     ).writeAsStringSync(const JsonEncoder.withIndent('  ').convert(result));

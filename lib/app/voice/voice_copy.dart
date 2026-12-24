@@ -238,8 +238,8 @@ abstract final class VoiceCopy {
     'Birine hak verir gibi, normal konuşma sesinle beş kez “mm-hm” de. Aralarda dinlen.',
   );
   static const UiCopy savedHere = (
-    'Saved on this device only: {v0}',
-    'Yalnızca bu cihaza kaydedildi: {v0}',
+    'Saved on this device: {v0}',
+    'Bu cihaza kaydedildi: {v0}',
   );
   static const UiCopy heardTooFew = (
     'I heard too few clear sounds to save a pitch. Try again a little closer, or choose the note yourself.',

@@ -221,14 +221,13 @@ void main() {
     }
   });
 
-  testWidgets('a failed answered part names its lesson; tapping opens it', (
+  testWidgets('a missed part names its lesson; tapping opens it', (
     tester,
   ) async {
     _tall(tester);
     final test = _lesson('ear-s1-test');
     final parts = test.practice.sections;
     final failed = parts.indexWhere((p) => p.kind == V1SectionKind.drill);
-    final clap = parts.indexWhere((p) => p.kind == V1SectionKind.clap);
     final passed = parts.lastIndexWhere((p) => p.kind == V1SectionKind.drill);
     final catalog = _catalog([...parts[failed].goBack, 'ear-s1-test']);
     final opened = <String>[];
@@ -236,7 +235,7 @@ void main() {
       practiceHost(
         TestFlowScreen(
           lesson: test,
-          store: _Flow({failed: false, clap: false, passed: true}),
+          store: _Flow({failed: false, passed: true}),
           checks: _Checks(),
           wayBack: WayBack(
             state: _state(catalog),
@@ -249,16 +248,40 @@ void main() {
     expect(find.text(V1CourseCopy.wayBackFailed.$1), findsOneWidget);
     expect(find.byKey(Key('test-flow-way-back-$failed')), findsOneWidget);
     expect(
-      find.byKey(Key('test-flow-way-back-$clap')),
-      findsNothing,
-      reason: 'a clapped part waits for the microphone verdicts (O2-070)',
-    );
-    expect(
       _text(tester, 'test-flow-status-$passed'),
       DrillCopy.statusPassed.$1,
       reason: 'an answered part is not called measured',
     );
     final id = parts[failed].goBack.first;
+    await tester.tap(find.byKey(Key('way-back-$id')));
+    expect(opened, [id]);
+  });
+
+  testWidgets('a clapped part that was missed names its lesson too', (
+    tester,
+  ) async {
+    _tall(tester);
+    final test = _lesson('ear-s1-test');
+    final parts = test.practice.sections;
+    final clap = parts.indexWhere((p) => p.kind == V1SectionKind.clap);
+    final id = parts[clap].goBack.first;
+    final catalog = _catalog([id, 'ear-s1-test']);
+    final opened = <String>[];
+    await tester.pumpWidget(
+      practiceHost(
+        TestFlowScreen(
+          lesson: test,
+          store: _Flow({clap: false}),
+          checks: _Checks(),
+          wayBack: WayBack(
+            state: _state(catalog),
+            onOpen: (l) => opened.add(l.id),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text(V1CourseCopy.wayBackFailed.$1), findsOneWidget);
     await tester.tap(find.byKey(Key('way-back-$id')));
     expect(opened, [id]);
   });

@@ -378,7 +378,6 @@ void main() {
             V1LessonReaderScreen(
               lesson: lesson,
               checks: checks,
-              cameraLessonsOpen: true,
               mirrorCamera: () => _ScriptMirror(log, state),
             ),
           ),
@@ -411,7 +410,6 @@ void main() {
               V1LessonReaderScreen(
                 lesson: lesson,
                 checks: checks,
-                cameraLessonsOpen: true,
                 cameraSource: () => source,
               ),
             ),
@@ -448,7 +446,6 @@ void main() {
               key: ValueKey(id),
               lesson: lesson,
               checks: checks,
-              cameraLessonsOpen: true,
               cameraSource: () => source,
               mirrorCamera: () => _ScriptMirror(log, null),
             ),

@@ -50,10 +50,6 @@ const Map<String, (String, String)> _covered = <String, (String, String)>{
     'a11y_guideline_content_screens_test.dart',
     'ReviewScreenRoute(',
   ),
-  'LiveScreenRoute': (
-    'a11y_guideline_content_screens_test.dart',
-    'LiveScreenRoute(',
-  ),
   'OnboardingScreen': (
     'a11y_guideline_content_screens_test.dart',
     'OnboardingScreen(',
@@ -127,10 +123,6 @@ const Map<String, (String, String)> _covered = <String, (String, String)>{
     'a11y_guideline_account_screens_test.dart',
     'AccountStartupFailure(',
   ),
-  'SetupCheckScreenRoute': (
-    'a11y_guideline_setup_check_test.dart',
-    'SetupCheckScreenRoute(',
-  ),
   // YENI-21: Mikrofon sağlığı (Ayarlar'dan; izin açık/kapalı, açık + koyu).
   'MicrophoneHealthScreen': (
     'a11y_guideline_mic_health_test.dart',
@@ -140,6 +132,16 @@ const Map<String, (String, String)> _covered = <String, (String, String)>{
   'MidiKeyboardScreen': (
     'a11y_guideline_midi_keyboard_test.dart',
     'MidiScreenRig(',
+  ),
+  // O2-079: the bar that comes back, and the run on that one bar.
+  'NextDayRepeatScreen': (
+    'a11y_guideline_next_day_repeat_test.dart',
+    'NextDayRepeatScreen(',
+  ),
+  // Private class; opened from the page above by a real tap.
+  'RepeatRunScreen': (
+    'a11y_guideline_next_day_repeat_test.dart',
+    "Key('repeat-play-memory')",
   ),
 };
 

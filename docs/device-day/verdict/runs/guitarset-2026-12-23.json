@@ -1,0 +1,530 @@
+{
+  "schema": "ost009-sonuc/1",
+  "etiket": "ÖN · görülmüş veri · cihaz değil",
+  "sayim": {
+    "islenen_kayit": 60,
+    "islenen_olay": {
+      "akort_ve_referans_ton": 0,
+      "nota": 2397
+    },
+    "onset_olculen_kayit": 60,
+    "oda_tabani_yontemi": {
+      "tüm kayıt p10 (yedek)": 60
+    },
+    "atlanan": [
+      {
+        "kayit": "gs-02-BN1-129-Eb",
+        "olay": "n0055",
+        "neden": "dosya sonu: pencere 22326037 µs, kayıt 984506 örnek"
+      },
+      {
+        "kayit": "gs-03-Jazz1-200-B",
+        "olay": "n0041",
+        "neden": "dosya sonu: pencere 14408362 µs, kayıt 635040 örnek"
+      },
+      {
+        "kayit": "gs-04-Jazz1-200-B",
+        "olay": "n0063",
+        "neden": "dosya sonu: pencere 14450854 µs, kayıt 635040 örnek"
+      }
+    ],
+    "hatali": []
+  },
+  "bootstrap": {
+    "cekim": 10000,
+    "tohum": 20261202,
+    "kume": "kayıt (alış)"
+  },
+  "hucreler": [
+    {
+      "etiket": "ÖN · görülmüş veri · cihaz değil",
+      "cihaz": "GuitarSet-mono-mic",
+      "enstruman": "GTR",
+      "ortam": "studyo",
+      "kaynak": "GuitarSet 1.1.0",
+      "lisans": [
+        "CC-BY-4.0"
+      ],
+      "kayit": 60,
+      "kapsam": {
+        "nota": {
+          "manifest": 5504,
+          "olculen": 2397,
+          "atlanan": 3,
+          "hatali": 0,
+          "secilmedi": 3104
+        },
+        "onset_kayit": {
+          "manifest": 60,
+          "olculen": 60,
+          "hatali": 0
+        }
+      },
+      "yinelenen": 6,
+      "ses": [
+        "02fa4e4d3d42a746",
+        "0499a36847ede38f",
+        "0ba930e658dba87c",
+        "120d5955fae86806",
+        "12f5257558ebe95f",
+        "158a42a533aca9d8",
+        "1bc53f0d2132e1d4",
+        "2a6057d0485d8ee2",
+        "2de4774b7b3005e9",
+        "2e969753898c731a",
+        "3003186fc9122d51",
+        "32862cde85f0a3f1",
+        "32e3ffb4de68f197",
+        "355011d9d666875b",
+        "3a1c3c0af24807eb",
+        "42251765d19c8da0",
+        "4f567c6c6501ae25",
+        "5194998c80ed7460",
+        "51ec6f1d43b4866a",
+        "57574b363a2a277e",
+        "5beca829247e8af9",
+        "607c7ab4221495ed",
+        "62dd76b1551d8148",
+        "688898f2eb793127",
+        "6e92a265dc0e22d9",
+        "7027f166d92969ef",
+        "71fc3ccc8b5eba4a",
+        "76330537c6a88df5",
+        "763f20dbe21e478a",
+        "7c10e95b9d378a4b",
+        "80be5dc8887231d3",
+        "874905a621edb1bf",
+        "8768a9309b9b7265",
+        "8b217d43c99a8fbb",
+        "8e301305985cf6d2",
+        "973969ded4b47878",
+        "978ac8c3e925704f",
+        "9a99f25ef470da34",
+        "9e56cd2f1659e4a3",
+        "a3de6523399ff052",
+        "a49c56e71e5fc71f",
+        "a738c0a3a2934d40",
+        "b0caf1c81ca1e978",
+        "b7a8821cbf4bc1d1",
+        "b89fb546ac6e2327",
+        "ba093583329bf60c",
+        "baf346f568302a18",
+        "bd0ee85baf2aa03e",
+        "c375ae8564920ad6",
+        "ccf801f3a6e7b1ab",
+        "d55cb5f934c763a9",
+        "d8df477ac8d17da5",
+        "e4edcc321fc3540d",
+        "e8601f8b91451704",
+        "f17cdd6926e19848",
+        "f69c5fb997091ffb",
+        "f902e9e99de4fe98",
+        "fad305d82f5ec985",
+        "fdcf68211a04118e",
+        "fe4d7483648c925c"
+      ],
+      "baslangic": {
+        "dosyanin_ilk_notasi": {
+          "duyulamadi": {
+            "basari": 41,
+            "n": 60,
+            "oran": 0.683333,
+            "ga_alt": 0.557662,
+            "ga_ust": 0.786941
+          },
+          "atak_bulunamadi": {
+            "basari": 35,
+            "n": 60,
+            "oran": 0.583333,
+            "ga_alt": 0.457281,
+            "ga_ust": 0.699357
+          }
+        },
+        "ayrik": {
+          "duyulamadi": {
+            "basari": 5,
+            "n": 24,
+            "oran": 0.208333,
+            "ga_alt": 0.092448,
+            "ga_ust": 0.404705
+          },
+          "atak_bulunamadi": {
+            "basari": 2,
+            "n": 24,
+            "oran": 0.083333,
+            "ga_alt": 0.023159,
+            "ga_ust": 0.258488
+          }
+        },
+        "bagli": {
+          "duyulamadi": {
+            "basari": 1142,
+            "n": 2313,
+            "oran": 0.493731,
+            "ga_alt": 0.473383,
+            "ga_ust": 0.5141
+          },
+          "atak_bulunamadi": {
+            "basari": 690,
+            "n": 2313,
+            "oran": 0.298314,
+            "ga_alt": 0.280015,
+            "ga_ust": 0.317281
+          }
+        }
+      },
+      "nota_pratik": {
+        "olay": 2397,
+        "kume": 60,
+        "hedef_perde": 38,
+        "yanlis_kabul_perde": 24,
+        "dogru": {
+          "basari": 1147,
+          "n": 2397,
+          "oran": 0.478515,
+          "ga_alt": 0.458567,
+          "ga_ust": 0.498531
+        },
+        "farkli_nota": {
+          "basari": 62,
+          "n": 2397,
+          "oran": 0.025866,
+          "ga_alt": 0.02023,
+          "ga_ust": 0.033019
+        },
+        "duyulamadi": {
+          "basari": 1188,
+          "n": 2397,
+          "oran": 0.49562,
+          "ga_alt": 0.475627,
+          "ga_ust": 0.515626
+        },
+        "duyulamadi_nedeni": {
+          "noAttack": 727,
+          "tooLoud": 2,
+          "tooQuiet": 59,
+          "unclear": 400
+        },
+        "yanlis_kabul_(ayni_ses,_yanlis_hedef)": {
+          "-12": {
+            "basari": 15,
+            "n": 2397,
+            "oran": 0.006258,
+            "ga_alt": 0.003796,
+            "ga_ust": 0.0103
+          },
+          "-1": {
+            "basari": 6,
+            "n": 2397,
+            "oran": 0.002503,
+            "ga_alt": 0.001148,
+            "ga_ust": 0.005451
+          },
+          "+1": {
+            "basari": 29,
+            "n": 2397,
+            "oran": 0.012098,
+            "ga_alt": 0.008437,
+            "ga_ust": 0.017321
+          },
+          "+12": {
+            "basari": 14,
+            "n": 2397,
+            "oran": 0.005841,
+            "ga_alt": 0.003482,
+            "ga_ust": 0.00978
+          }
+        },
+        "yanlis_kabul_birlesik": {
+          "basari": 59,
+          "n": 2397,
+          "oran": 0.024614,
+          "ga_alt": 0.01913,
+          "ga_ust": 0.031619
+        },
+        "yanlis_hukum_(o3)": {
+          "basari": 94,
+          "n": 2397,
+          "oran": 0.039216,
+          "ga_alt": 0.032154,
+          "ga_ust": 0.047752
+        },
+        "yanlis_hukum_dokumu": {
+          "yanlis_ret": 62,
+          "yanlis_kabul_birlesik": 59,
+          "ikisi_birden": 27
+        }
+      },
+      "nota_gozlem": {
+        "olay": 2397,
+        "kume": 60,
+        "dogru_gozlem": {
+          "basari": 311,
+          "n": 2397,
+          "oran": 0.129746,
+          "ga_alt": 0.116884,
+          "ga_ust": 0.143792
+        },
+        "farkli_gozlem": {
+          "basari": 30,
+          "n": 2397,
+          "oran": 0.012516,
+          "ga_alt": 0.008781,
+          "ga_ust": 0.01781
+        },
+        "gozlem_yok": {
+          "basari": 2056,
+          "n": 2397,
+          "oran": 0.857739,
+          "ga_alt": 0.843182,
+          "ga_ust": 0.871151
+        }
+      },
+      "nota_pratik_izole": {
+        "olay": 40,
+        "kume": 28,
+        "hedef_perde": 16,
+        "yanlis_kabul_perde": 0,
+        "dogru": {
+          "basari": 22,
+          "n": 40,
+          "oran": 0.55,
+          "ga_alt": 0.398291,
+          "ga_ust": 0.692947
+        },
+        "farkli_nota": {
+          "basari": 0,
+          "n": 40,
+          "oran": 0.0,
+          "ga_alt": 0.0,
+          "ga_ust": 0.087622
+        },
+        "duyulamadi": {
+          "basari": 18,
+          "n": 40,
+          "oran": 0.45,
+          "ga_alt": 0.307053,
+          "ga_ust": 0.601709
+        },
+        "duyulamadi_nedeni": {
+          "noAttack": 15,
+          "tooQuiet": 2,
+          "unclear": 1
+        },
+        "yanlis_kabul_(ayni_ses,_yanlis_hedef)": {
+          "-12": {
+            "basari": 0,
+            "n": 40,
+            "oran": 0.0,
+            "ga_alt": 0.0,
+            "ga_ust": 0.087622
+          },
+          "-1": {
+            "basari": 0,
+            "n": 40,
+            "oran": 0.0,
+            "ga_alt": 0.0,
+            "ga_ust": 0.087622
+          },
+          "+1": {
+            "basari": 0,
+            "n": 40,
+            "oran": 0.0,
+            "ga_alt": 0.0,
+            "ga_ust": 0.087622
+          },
+          "+12": {
+            "basari": 0,
+            "n": 40,
+            "oran": 0.0,
+            "ga_alt": 0.0,
+            "ga_ust": 0.087622
+          }
+        },
+        "yanlis_kabul_birlesik": {
+          "basari": 0,
+          "n": 40,
+          "oran": 0.0,
+          "ga_alt": 0.0,
+          "ga_ust": 0.087622
+        },
+        "yanlis_hukum_(o3)": {
+          "basari": 0,
+          "n": 40,
+          "oran": 0.0,
+          "ga_alt": 0.0,
+          "ga_ust": 0.087622
+        },
+        "yanlis_hukum_dokumu": {
+          "yanlis_ret": 0,
+          "yanlis_kabul_birlesik": 0,
+          "ikisi_birden": 0
+        }
+      },
+      "nota_gozlem_izole": {
+        "olay": 40,
+        "kume": 28,
+        "dogru_gozlem": {
+          "basari": 29,
+          "n": 40,
+          "oran": 0.725,
+          "ga_alt": 0.57165,
+          "ga_ust": 0.83892
+        },
+        "farkli_gozlem": {
+          "basari": 0,
+          "n": 40,
+          "oran": 0.0,
+          "ga_alt": 0.0,
+          "ga_ust": 0.087622
+        },
+        "gozlem_yok": {
+          "basari": 11,
+          "n": 40,
+          "oran": 0.275,
+          "ga_alt": 0.16108,
+          "ga_ust": 0.42835
+        }
+      },
+      "nota_pratik_yakin": {
+        "olay": 2357,
+        "kume": 60,
+        "hedef_perde": 38,
+        "yanlis_kabul_perde": 24,
+        "dogru": {
+          "basari": 1125,
+          "n": 2357,
+          "oran": 0.477302,
+          "ga_alt": 0.45719,
+          "ga_ust": 0.497487
+        },
+        "farkli_nota": {
+          "basari": 62,
+          "n": 2357,
+          "oran": 0.026305,
+          "ga_alt": 0.020574,
+          "ga_ust": 0.033577
+        },
+        "duyulamadi": {
+          "basari": 1170,
+          "n": 2357,
+          "oran": 0.496394,
+          "ga_alt": 0.476231,
+          "ga_ust": 0.516568
+        },
+        "duyulamadi_nedeni": {
+          "noAttack": 712,
+          "tooLoud": 2,
+          "tooQuiet": 57,
+          "unclear": 399
+        },
+        "yanlis_kabul_(ayni_ses,_yanlis_hedef)": {
+          "-12": {
+            "basari": 15,
+            "n": 2357,
+            "oran": 0.006364,
+            "ga_alt": 0.003861,
+            "ga_ust": 0.010474
+          },
+          "-1": {
+            "basari": 6,
+            "n": 2357,
+            "oran": 0.002546,
+            "ga_alt": 0.001167,
+            "ga_ust": 0.005543
+          },
+          "+1": {
+            "basari": 29,
+            "n": 2357,
+            "oran": 0.012304,
+            "ga_alt": 0.00858,
+            "ga_ust": 0.017614
+          },
+          "+12": {
+            "basari": 14,
+            "n": 2357,
+            "oran": 0.00594,
+            "ga_alt": 0.003542,
+            "ga_ust": 0.009946
+          }
+        },
+        "yanlis_kabul_birlesik": {
+          "basari": 59,
+          "n": 2357,
+          "oran": 0.025032,
+          "ga_alt": 0.019456,
+          "ga_ust": 0.032154
+        },
+        "yanlis_hukum_(o3)": {
+          "basari": 94,
+          "n": 2357,
+          "oran": 0.039881,
+          "ga_alt": 0.032701,
+          "ga_ust": 0.048559
+        },
+        "yanlis_hukum_dokumu": {
+          "yanlis_ret": 62,
+          "yanlis_kabul_birlesik": 59,
+          "ikisi_birden": 27
+        }
+      },
+      "nota_gozlem_yakin": {
+        "olay": 2357,
+        "kume": 60,
+        "dogru_gozlem": {
+          "basari": 282,
+          "n": 2357,
+          "oran": 0.119644,
+          "ga_alt": 0.107156,
+          "ga_ust": 0.133369
+        },
+        "farkli_gozlem": {
+          "basari": 30,
+          "n": 2357,
+          "oran": 0.012728,
+          "ga_alt": 0.00893,
+          "ga_ust": 0.018112
+        },
+        "gozlem_yok": {
+          "basari": 2045,
+          "n": 2357,
+          "oran": 0.867628,
+          "ga_alt": 0.853347,
+          "ga_ust": 0.880714
+        }
+      },
+      "onset": {
+        "kayit": 60,
+        "referans": 5603,
+        "eslesen": 3318,
+        "kacan": 2285,
+        "fazla": 127,
+        "F": {
+          "n": 5603,
+          "kume": 60,
+          "deger": 0.733422,
+          "ga_alt": 0.696084,
+          "ga_ust": 0.769616
+        },
+        "hata_ms_mutlak": {
+          "medyan": {
+            "n": 3318,
+            "kume": 60,
+            "deger": 11.69807,
+            "ga_alt": 11.095229,
+            "ga_ust": 12.370304
+          },
+          "p95": {
+            "n": 3318,
+            "kume": 60,
+            "deger": 17.278714,
+            "ga_alt": 16.550968,
+            "ga_ust": 17.868744
+          }
+        }
+      }
+    }
+  ],
+  "ad": "guitarset",
+  "motor": "c01a51d3099393e2a64daaa5824c1ce745f4bbbc18937c4551cc9fc6588aabe7"
+}

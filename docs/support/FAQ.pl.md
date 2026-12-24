@@ -58,7 +58,7 @@ Podczas przygotowania opóźnienie dźwięku jest mierzone osobno dla głośnika
 
 ## 10. Do czego służą lekcje z kamerą? Czy kamera jest potrzebna?
 
-Kamera nie jest potrzebna. Aplikacja podaje: „Ta wersja nie używa kamery.” Kilka lekcji o przygotowaniu, na przykład o tym, jak siedzieć, to listy kontrolne: czytasz każdy krok i sprawdzasz się samodzielnie. Wszystkie otwarte lekcje działają bez kamery.
+Kamera jest opcjonalna i każdą lekcję można zrobić bez niej. W kilku lekcjach gitary działa jak lustro dla Twoich dłoni. W lekcji o siedzeniu może dać podpowiedź, gdy tułów odchyla się od pozycji, w której siedzisz na początku. Aplikacja prosi o zgodę, gdy uruchamiasz kamerę w takiej lekcji. Obraz jest przetwarzany na Twoim telefonie; Ostinato nigdy go nie zapisuje i nigdy go nie wysyła. Gdy część lekcji o siedzeniu z kamerą dobiegnie końca, na telefonie zapisuje się krótkie podsumowanie, które nie jest synchronizowane: data, czas trwania, liczba wykonanych odczytów i liczba tych, które pokazały odchylenie. W Ustawieniach „Usuń podsumowania z kamery” usuwa te podsumowania; „Zresetuj postępy w lekcjach” też je usuwa. Jeśli nie wyrazisz zgody, zaznacz zamiast tego punkty na liście kontrolnej; zgodę możesz zmienić w ustawieniach telefonu.
 
 ## 11. W jakich językach jest Ostinato?
 
@@ -90,7 +90,7 @@ Aplikacja przechowuje wyniki lekcji, serię i cel tygodniowy w plikach na tym ur
 
 Na nowym telefonie albo po usunięciu i ponownym zainstalowaniu aplikacji Twoje postępy nie wracają same. Nie testowaliśmy przenoszenia postępów za pomocą kopii zapasowej telefonu. Członkostwo jest powiązane z Twoim kontem: zaloguj się i w razie potrzeby przywróć zakupy.
 
-Za pomocą „Skopiuj postępy” w Ustawieniach możesz skopiować wyniki lekcji, samokontrole i części testów jako tekst (JSON). Kopia nie zawiera serii ani celu tygodniowego. Ta wersja nie może wczytać kopii z powrotem do aplikacji. „Zresetuj postępy” w Ustawieniach usuwa z tego urządzenia postępy w lekcjach, samokontrole, zaliczone części testów i słabe punkty z kształcenia słuchu. Seria i cel tygodniowy zostają. Zresetowania nie można cofnąć.
+Za pomocą „Skopiuj postępy” w Ustawieniach możesz skopiować wyniki lekcji, samokontrole i części testów jako tekst (JSON). Kopia nie zawiera serii ani celu tygodniowego. Ta wersja nie może wczytać kopii z powrotem do aplikacji. „Zresetuj postępy” w Ustawieniach usuwa z tego urządzenia postępy w lekcjach, samokontrole, zaliczone części testów, słabe punkty z kształcenia słuchu i podsumowania z kamery z lekcji o siedzeniu. Seria i cel tygodniowy zostają. Zresetowania nie można cofnąć.
 
 Bez konta możesz otworzyć aplikację i ćwiczyć bezpłatne lekcje offline. Jeśli konto jest zalogowane, aplikacja przy uruchamianiu potrzebuje połączenia, aby sprawdzić Twoje konto. Bez połączenia proponuje „Spróbuj ponownie” i „Kontynuuj jako gość”. Kontynuowanie jako gość wylogowuje Cię na tym telefonie. Postępy z tamtego konta zostają na telefonie i otworzą się ponownie, gdy się zalogujesz. Jeśli połączenie zniknie, gdy aplikacja jest otwarta, płatne lekcje mogą przez jakiś czas pozostać otwarte. Aplikacja może potem chcieć ponownie sprawdzić Twoje konto, a to wymaga połączenia. Nie licz na płatne lekcje offline. Jeśli „Kontynuuj jako gość” za pierwszym razem nic nie zrobi, dotknij jeszcze raz. Logowanie, przywracanie zakupu i usuwanie konta wymagają połączenia.
 

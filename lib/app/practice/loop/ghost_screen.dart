@@ -126,7 +126,9 @@ abstract final class GhostScreenPolicy {
   static GhostAttempt classifyRun(
     PracticeRunSummary summary,
     ListenTryFixResult fix,
-  ) => summary.gate.eligible ? classify(fix) : GhostAttempt.unmeasured;
+  ) => summary.gate.eligible && !summary.verdictWithheld
+      ? classify(fix)
+      : GhostAttempt.unmeasured;
 
   /// A finished run → one of the three attempts. Anything not clearly
   /// measured is [GhostAttempt.unmeasured] or not-clear, never clear.

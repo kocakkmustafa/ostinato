@@ -27,6 +27,12 @@ abstract final class OwnRecordingCopy {
     'Kayıt çalınamadı. Tekrar denemek için “Dinle”ye dokun.',
   );
 
+  /// Shown once a take longer than one clip of the output plays (O2-096).
+  static const UiCopy inParts = (
+    'A long recording plays in parts, with a short break between them.',
+    'Uzun kayıt parça parça çalar; aralarda kısa bir boşluk olur.',
+  );
+
   /// The practice screen's footer while the setting is on; off, the footer
   /// says nothing is recorded (practice_loop_screen.dart).
   static const UiCopy practiceFooterOn = (
@@ -43,6 +49,7 @@ abstract final class OwnRecordingCopy {
     listen,
     pause,
     playFailed,
+    inParts,
     practiceFooterOn,
   ];
 }

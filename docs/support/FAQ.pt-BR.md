@@ -58,7 +58,7 @@ A preparação mede o atraso do som separadamente para o alto-falante, os fones 
 
 ## 10. O que fazem as aulas com câmera? A câmera é necessária?
 
-A câmera não é necessária. O app diz: “Esta versão não usa a câmera.” Algumas aulas sobre preparação, como a forma de se sentar, são listas de verificação: você lê cada passo e confere por conta própria. Todas as aulas abertas funcionam sem câmera.
+A câmera é opcional, e todas as aulas podem ser feitas sem ela. Em algumas aulas de violão, ela funciona como espelho para as suas mãos. Na aula sobre como se sentar, ela pode dar uma dica quando o seu tronco se inclina em relação à posição em que você se sentou no começo. O app pede permissão quando você inicia a câmera em uma dessas aulas. A imagem é processada no seu celular; o Ostinato nunca a salva e nunca a envia. Quando a parte com câmera da aula sobre como se sentar vai até o fim, um breve resumo é salvo no seu celular e não é sincronizado: a data, a duração, quantas leituras foram feitas e quantas delas mostraram uma inclinação. Nos Ajustes, “Apagar os resumos da câmera” remove esses resumos; “Redefinir o progresso das aulas” também os remove. Se você negou a permissão, marque os itens da lista de verificação; você pode mudar a permissão nos ajustes do celular.
 
 ## 11. Em quais idiomas o Ostinato está disponível?
 
@@ -90,7 +90,7 @@ O app guarda os resultados das aulas, sua sequência e sua meta semanal em arqui
 
 Em um celular novo, ou depois de você apagar e reinstalar o app, ele não traz seu progresso de volta sozinho. Não testamos a transferência do progresso com um backup do celular. Sua assinatura fica vinculada à sua conta: entre nela e, se for preciso, restaure suas compras.
 
-Com “Copiar progresso”, nos Ajustes, você pode copiar os resultados das aulas, as autoavaliações e as partes dos testes como texto (JSON). A cópia não inclui sua sequência nem sua meta semanal. Esta versão não consegue carregar a cópia de volta no app. “Redefinir progresso”, nos Ajustes, remove deste aparelho o seu progresso nas aulas, as autoavaliações, as partes de teste aprovadas e os pontos fracos da percepção musical. Sua sequência e sua meta semanal ficam. Não é possível desfazer essa ação.
+Com “Copiar progresso”, nos Ajustes, você pode copiar os resultados das aulas, as autoavaliações e as partes dos testes como texto (JSON). A cópia não inclui sua sequência nem sua meta semanal. Esta versão não consegue carregar a cópia de volta no app. “Redefinir progresso”, nos Ajustes, remove deste aparelho o seu progresso nas aulas, as autoavaliações, as partes de teste aprovadas, os pontos fracos da percepção musical e os resumos da câmera da aula sobre como se sentar. Sua sequência e sua meta semanal ficam. Não é possível desfazer essa ação.
 
 Sem uma conta, você pode abrir o app e praticar as aulas gratuitas sem conexão. Se você entrou na conta, o app precisa de conexão ao iniciar, para verificar sua conta. Sem conexão, ele oferece “Tentar novamente” e “Continuar como visitante”. Continuar como visitante faz você sair da conta neste celular. O progresso dessa conta fica no celular e abre de novo quando você entrar. Se a conexão cair com o app aberto, as aulas pagas podem continuar abertas por algum tempo. Depois, o app pode pedir para verificar sua conta de novo, e isso exige conexão. Não conte com as aulas pagas sem conexão. Se “Continuar como visitante” não fizer nada na primeira vez, toque de novo. Entrar na conta, restaurar uma compra e excluir uma conta exigem conexão.
 
