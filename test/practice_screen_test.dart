@@ -17,6 +17,7 @@ import 'package:ostinato/app/practice/loop/practice_outcome.dart';
 import 'package:ostinato/app/practice/loop/practice_progress_store.dart';
 import 'package:ostinato/app/practice/loop/practice_result_screen.dart';
 import 'package:ostinato/app/practice/loop/practice_session_controller.dart';
+import 'package:ostinato/app/practice/loop/result_layer_copy.dart';
 import 'package:ostinato/app/practice/loop/v1_practice_catalog.dart';
 import 'package:permission_handler/permission_handler.dart';
 
@@ -277,15 +278,21 @@ void main() {
     await tester.pumpAndSettle();
     expect(c.phase, PracticePhase.finished);
     expect(c.countOf(PracticeMark.couldNotHear), 10);
-    // Result screen with the setup-first message, and progress recorded.
+    // Result screen names the cause: the room was heard, no note was (O2-096).
+    // One next step, "try again", offered once; and progress recorded.
     expect(find.byType(PracticeResultScreen), findsOneWidget);
-    expect(find.text('Kurulumu kontrol et'), findsOneWidget);
+    expect(
+      tester.widget<Text>(find.byKey(const Key('result-heard-cause'))).data,
+      ResultLayerCopy.runNoNote.$2,
+    );
+    expect(find.text('Kurulumu kontrol et'), findsNothing);
+    expect(find.text('Tekrar dene'), findsOneWidget);
     expect(progress.records['gtr-s1-m02-02']!.runs, 1);
     expect(finished.single.lessonId, 'gtr-s1-m02-02');
     expect(finished.single.course, 'guitar');
     expect(finished.single.heardEvents, 0);
     expect(finished.single.activeDuration.inSeconds, greaterThan(10));
-    await tester.tap(find.byKey(const Key('result-retry')));
+    await tester.tap(find.byKey(const Key('result-next-step')));
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('practice-start')), findsOneWidget);
     await tester.pumpWidget(const SizedBox());
