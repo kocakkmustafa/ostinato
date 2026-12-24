@@ -9,8 +9,8 @@ import '../practice/loop/practice_progress_store.dart' show isNewerSchema;
 import 'voice_rules.dart';
 import 'voice_state.dart';
 
-/// O2-155 — the singing rules' memory, ONLY on this device, in the folder of
-/// the account (`accountUserId == null`: the local root). One file:
+/// O2-155 — the singing rules' memory, on this device, never synced (a device
+/// backup can hold it), in the folder of the account (`accountUserId == null`: the local root). One file:
 /// `{schemaVersion: 1, voice: {...}}`, see [VoiceState] for the fields. It is
 /// never sent and goes into no statistics and no crash report. "Reset my
 /// progress" and the removal of the account delete it; a reset

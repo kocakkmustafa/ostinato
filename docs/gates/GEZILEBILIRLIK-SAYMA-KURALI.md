@@ -91,6 +91,10 @@ raporlanmış bir metriği değiştirir ve o karar koordinatördedir.
 
 ## Kamera arkasındaki üç ekran — sayının yanına YAZILMAK ZORUNDA
 
+> 2026-12-23 (O2-078): tarihsel. `SetupCheck` ve `Live` kaldırıldı; `Review`
+> oturuş dersinin özetidir ve betikli kare kaynağıyla dokunarak yürünür
+> (`test/reachable_screens_test.dart`, 23b).
+
 `SetupCheck` · `Live` · `Review` hiçbir otomatik yürüyüşle gezilemiyor:
 `SetupCheckScreenRoute` `initState`te gerçek `MotionCameraController` kurar,
 widget testinde platform kanalı yanıt vermez, ekran asılı kalır (O-036/O-037

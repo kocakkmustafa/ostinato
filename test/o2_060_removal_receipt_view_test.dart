@@ -530,6 +530,7 @@ void main() {
       ))!;
       final connection = bindMotionAccountRuntime(
         runtime,
+        parentalConsentEnabled: false,
         clearLocalData: (_) async {},
         deletionCoordinator: AccountDeletionCoordinator.forRoot(root),
       );

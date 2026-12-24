@@ -18,6 +18,7 @@ PKG = "com.yulalab.ostinato"
 PERMS = [
     "android.permission.INTERNET",
     "android.permission.RECORD_AUDIO",
+    "android.permission.CAMERA",
     "android.permission.ACCESS_NETWORK_STATE",
     "android.permission.WAKE_LOCK",
     "com.android.vending.BILLING",
@@ -45,6 +46,12 @@ class AllowList(unittest.TestCase):
     def test_current_merged_set_is_clean(self):
         self.assertEqual(v.manifest_violations(manifest()), [])
 
+    def test_statistics_service_is_red(self):
+        name = v.FORBIDDEN_SERVICES[0]
+        out = v.manifest_violations(
+            manifest(extra=f'<service android:name="{name}" />'))
+        self.assertEqual(out, [f"servis birleşik manifestte olmamalı: {name}"])
+
     def test_new_permission_is_red(self):
         out = v.manifest_violations(
             manifest(perms=PERMS + ["android.permission.ACCESS_FINE_LOCATION"]))
@@ -60,10 +67,15 @@ class AllowList(unittest.TestCase):
             manifest(perms=[p for p in PERMS if "RECORD_AUDIO" not in p]))
         self.assertTrue(any("RECORD_AUDIO" in b for b in out), out)
 
-    def test_camera_permission_is_red(self):
+    def test_missing_camera_permission_is_red(self):
         out = v.manifest_violations(
-            manifest(perms=PERMS + ["android.permission.CAMERA"]))
+            manifest(perms=[p for p in PERMS if "CAMERA" not in p]))
         self.assertTrue(any("CAMERA" in b for b in out), out)
+
+    def test_storage_permission_is_red(self):
+        out = v.manifest_violations(manifest(
+            perms=PERMS + ["android.permission.WRITE_EXTERNAL_STORAGE"]))
+        self.assertTrue(any("WRITE_EXTERNAL" in b for b in out), out)
 
     def test_required_camera_feature_is_red(self):
         out = v.manifest_violations(manifest(features=[
@@ -84,7 +96,7 @@ class AllowList(unittest.TestCase):
 
     def test_comments_do_not_count(self):
         xml = manifest(extra='<!-- <uses-permission android:name='
-                       '"android.permission.CAMERA" /> -->')
+                       '"android.permission.READ_CONTACTS" /> -->')
         self.assertEqual(v.manifest_violations(xml), [])
 
 

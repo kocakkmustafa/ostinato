@@ -2,7 +2,10 @@ import 'dart:io';
 
 import 'package:flutter/foundation.dart';
 import 'package:motion_account/motion_account.dart'
-    show MotionMigratingSessionStorage, motionLegacySessionKey;
+    show
+        MotionMigratingSessionStorage,
+        MotionSignOutNote,
+        motionLegacySessionKey;
 // The plain store Supabase itself uses; it comes with supabase_flutter, which
 // is pinned exactly. No package is added for it.
 // ignore: depend_on_referenced_packages
@@ -197,7 +200,8 @@ final class _TrackedPlainStorage extends LocalStorage {
 /// false), the sign-in goes to the plain store too and the marker becomes
 /// absent: the next launch compares both (see [SessionInstallGuard]), then
 /// trusts the vault and removes the plain copy.
-final class _SignOutSafeStorage extends MotionMigratingSessionStorage {
+final class _SignOutSafeStorage extends MotionMigratingSessionStorage
+    implements MotionSignOutNote {
   _SignOutSafeStorage({
     required super.primary,
     required _TrackedPlainStorage plain,
@@ -230,6 +234,16 @@ final class _SignOutSafeStorage extends MotionMigratingSessionStorage {
     final result = _markerQueue.then((_) => change());
     _markerQueue = result.then((_) {}, onError: (_) {});
     return result;
+  }
+
+  /// Core calls this at once, the removal only after a write that is still
+  /// running. That write counts as older than the sign-out: it cannot set the
+  /// marker any more.
+  @override
+  Future<void> noteSignedOut() {
+    _signOuts++;
+    _vouched = false;
+    return _onMarker(() => _noteSignedOut(marker, onEvent));
   }
 
   @override
@@ -315,11 +329,17 @@ final class _SignOutSafeStorage extends MotionMigratingSessionStorage {
 
 /// Leaves the signed-out note. When it cannot be written (a full disk) the
 /// marker is deleted instead, so at least the vault is purged. False when there
-/// is no note; the caller tries again if a delete fails too.
+/// is no note; the caller tries again if a delete fails too. A note that is
+/// there already stays untouched: a failed second write must not cost it.
 Future<bool> _noteSignedOut(
   SessionInstallMarkerStore marker,
   void Function(String code)? onEvent,
 ) async {
+  try {
+    if (await marker.isSignedOut()) return true;
+  } catch (_) {
+    // Unreadable: write it.
+  }
   try {
     await marker.markSignedOut();
     return true;
@@ -346,7 +366,8 @@ void _emitTo(void Function(String code)? onEvent, String code) {
 /// session can land in the plain SDK store or an untrusted vault. A sign-out
 /// of a session held here also clears both real stores: otherwise the next
 /// launch would bring the older stored session back after a sign-out.
-final class _VolatileSessionStorage extends LocalStorage {
+final class _VolatileSessionStorage extends LocalStorage
+    implements MotionSignOutNote {
   _VolatileSessionStorage({
     required this.primary,
     required this.openLegacy,
@@ -359,6 +380,17 @@ final class _VolatileSessionStorage extends LocalStorage {
   final SessionInstallMarkerStore marker;
   final void Function(String code)? onEvent;
   String? _value;
+
+  /// Notes run one after another; no sign-in lifts them in this launch.
+  Future<bool> _lastNote = Future.value(false);
+
+  Future<bool> _leaveNote() =>
+      _lastNote = _lastNote.then((_) => _noteSignedOut(marker, onEvent));
+
+  @override
+  Future<void> noteSignedOut() async {
+    if (_value != null) await _leaveNote(); // Else: nobody signed in here.
+  }
 
   @override
   Future<void> initialize() async {}
@@ -373,7 +405,7 @@ final class _VolatileSessionStorage extends LocalStorage {
   Future<void> removePersistedSession() async {
     if (_value == null) return; // Nobody signed in here: not a sign-out.
     _value = null;
-    final noted = await _noteSignedOut(marker, onEvent);
+    final noted = await _leaveNote();
     var deleted = true;
     try {
       await primary.removePersistedSession();
@@ -389,6 +421,6 @@ final class _VolatileSessionStorage extends LocalStorage {
       deleted = false;
       _emitTo(onEvent, 'legacy_cleanup_failed');
     }
-    if (!noted && !deleted) await _noteSignedOut(marker, onEvent);
+    if (!noted && !deleted) await _leaveNote();
   }
 }

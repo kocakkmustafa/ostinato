@@ -24,6 +24,6 @@ Bu bölümler Codex ve diğer kod ajanları içindir; kısa tutulur. Çelişkide
 - İmzalama yapılandırması, fiyat/abonelik kimlikleri, Supabase göçleri ve şeması — yalnız görev emriyle. Fiyat/abonelik değişikliği ve canlı veride geri alınamaz silme kurucu sözü ister.
 - Mağaza meta verisi ve sürüm numarası (`pubspec.yaml` `version`) — yalnız görev emriyle. Mağazaya yazma ve 2.0'ın halka açılması kurucu sözü ister.
 - Motion Core pini (`pubspec.yaml` ve alt paketlerdeki git `ref`) — yalnız görev emriyle; pin güncellemesinde Core PR'ı normal merge commit ile alınır (squash yasak).
-- Kamera ve sürüm bayrakları (`lib/app/ostinato_release_policy.dart`: `ostinatoCameraLessonsOpen`, `ostinatoCameraPracticeAvailable`, `ostinatoMotionPlusOffered`) açılmaz.
+- Sürüm bayrakları (`lib/app/ostinato_release_policy.dart`) görev emri olmadan değişmez. Kamera bayrağı kalmadı: yedi gitar dersinin isteğe bağlı kamera bölümü olağan davranıştır (O2-078).
 - Kayıtlı ders içeriği ve ders sırası (`content/`) — yalnız görev emriyle.
 - Burun Farkı ve Iron Bank projelerine dokunulmaz.
