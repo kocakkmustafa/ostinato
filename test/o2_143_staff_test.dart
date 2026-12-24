@@ -283,7 +283,7 @@ void main() {
           'F♯4@1.0:sharp',
           'C♯4@2.0:sharp',
           'G♯3@1.0:sharp B♭3@3.0:flat',
-          'B♭3@0.0:flat G♯3@2.0:sharp',
+          'B♭3@0.0:flat B3@2.0:natural',
           // "In bar 7, C4 is natural".
           'E♭4@1.0:flat',
           'B♭3@0.0:flat G♯3@2.0:sharp',

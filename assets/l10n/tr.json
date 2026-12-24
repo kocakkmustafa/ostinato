@@ -2543,7 +2543,6 @@
 "25bfc1565678d4d4":"Parmaklar dört akorda da 2. ve 1. telde kaldı.",
 "25d02903e793e76e":"Fmaj7'ye geçiş genelde en yavaş olanıdır. 4. ve 5. ölçüyü ♩=60'ta döngüle, sonra bütün diziye dön.",
 "25f3a761bb9baa76":"4. parmak 4. teli 3. perdede basmıyor. Perdeye daha yakın bas ya da dört telli F kullan.",
-"25fe18b26b0b9399":"Bu ders La minör, 6/8'lik 20 numaralı Andantino'yu kullanır: bir sekizlik öncüyle başlayan ilk bölüm, 1–10. ölçüler. Andantino, yumuşak bir yürüyüş hızı demektir.",
 "261af2f98059dd7c":"İlk notayı tek nota dersindeki gibi bul. Diğerleri için dayanak odur.",
 "266ff2e9d4dac9f5":"Özgün dört ölçülük melodi, ♩=70 ve ♩=45, tel modeli sentezi.",
 "26768994d4803be7":"Çekiç ve çekme",
@@ -11930,7 +11929,6 @@
 "4e631df682f274ee":"İki turda oku. Önce sayarak ritmi elinle vur. Sonra perdeleri o ritimle çal.",
 "7a16b3ad44f6d77e":"Önce sekiz ölçünün ritmini klikle birlikte elinle vur. Sonra ölçüleri porteden çal; ♩=60'tan başla, 5'er adımla ♩=70'e çık.",
 "8980cbf209de43f9":"Çalmadan önce ritmi bir kez elimle vurdum.",
-"4c6713072d6e6eb3":"Dörtlük iki dizide de ♩=60'ta kalır, böylece sekizlikler aynı hızda gider. 6/8'de de klik dörtlükleri verir; ♩.=40'taki iki büyük vuruşu kendin hisset.",
 "0cef2d7971dd7bd5":"Tara, say ve devam et adımlarıyla dört ölçülük dört yeni diziyi birer kez ♩=60'ta çalar.",
 "e25e2dc5f510e817":"İlk denemeden önce ölçü işaretini, notaları, susları ve en zor tel geçişini tara.",
 "96a4ba7b9faffa27":"Diyezleri say: hiç yoksa Do, bir ise Sol, iki ise Re, üç ise La.",
@@ -12422,6 +12420,8 @@
 "a63ed2cb49dd8e59":"Buluşma noktalarını bul: iki 3. parmak Mi'yi ve La'yı, iki başparmak gamın ortasındaki Do'yu çalar. Sol majörde parmaklar aynıdır; buluşma noktaları Si, Mi ve gamın ortasındaki Sol'dür.",
 "5b01063c4a42d505":"Geleneksel Shenandoah ezgisinin tamamını (öncü notalar ve 10 ölçü) kişisel tonda ♩=66'da uzun ve sakin cümlelerle söyler.",
 "6886af4e326beaa0":"Uygulama ezginin tamamını derecelerle gösterir: öncü notalar ve 10 ölçü. Örneği dinle, sonra ezgiyi 'la' ile ♩=66'da söyle. İstersen ♩=46'da başla; hedef ♩=66. Kendi oktavında söyle.",
-"3a91d309416c7c89":"Ekranda Concone'nin 5 numaralı dersini oku: 4/4'lük 32 ölçü, çoğu ikilik ve birlik nota. Örneği dinle, sonra onu 'a' ile, önce cümle cümle, sonra bütün dersi ♩=72'de söyle. İşaretli yerlerde ve ihtiyaç duyduğun her yerde nefes al. Hedef ♩=72. Kendi oktavında söyle."
+"3a91d309416c7c89":"Ekranda Concone'nin 5 numaralı dersini oku: 4/4'lük 32 ölçü, çoğu ikilik ve birlik nota. Örneği dinle, sonra onu 'a' ile, önce cümle cümle, sonra bütün dersi ♩=72'de söyle. İşaretli yerlerde ve ihtiyaç duyduğun her yerde nefes al. Hedef ♩=72. Kendi oktavında söyle.",
+"6bf1773b466233ca":"Bu ders La minör, 6/8'lik 20 numaralı Andantino'yu kullanır: bir sekizlik öncüyle başlayan ilk bölüm, 1–10. ölçüler. Andantino, yumuşak bir yürüyüş hızı demektir. Dörtlük ♩=60'tır; klik her ölçünün iki büyük vuruşunu ♩.=40'ta verir.",
+"d6006f48654fd4f4":"Dörtlük iki dizide de ♩=60'ta kalır, böylece sekizlikler aynı hızda gider. 6/8'de klik iki büyük vuruşu ♩.=40'ta verir."
 }
 }

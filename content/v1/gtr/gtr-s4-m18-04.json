@@ -41,7 +41,7 @@
       "en": "Before you play, find every accidental and say its note name and fret. Then play the eight bars in quarter notes with the click at ♩=60.",
       "tr": "Çalmadan önce her değiştirici işareti bul, notanın adını ve perdesini söyle. Sonra sekiz ölçüyü klikle ♩=60'ta dörtlüklerle çal."
     },
-    "sequence": "A3 B3 C4 C♯4 | D4 C♯4 D4 E4 | F4 F♯4 G4 F♯4 | E4 D4 C♯4 A3 | G3 G♯3 A3 B♭3 | B♭3 A3 G♯3 A3 | C4 E♭4 D4 C4 | B♭3 G3 G♯3 A3",
+    "sequence": "A3 B3 C4 C♯4 | D4 C♯4 D4 E4 | F4 F♯4 G4 F♯4 | E4 D4 C♯4 A3 | G3 G♯3 A3 B♭3 | B♭3 A3 B3 A3 | C4 E♭4 D4 C4 | B♭3 G3 G♯3 A3",
     "tempo": { "open": 60, "target": 60 },
     "pass": { "levelDefault": true }
   },
