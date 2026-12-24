@@ -40,10 +40,23 @@ String _session(String id) => jsonEncode({
 
 class _Vault implements SessionSecureStore {
   final values = <String, String>{};
+
+  /// While set, a write waits for it before it changes anything.
+  Completer<void>? hold;
+  int waiting = 0;
+
   @override
   Future<String?> read(String key) async => values[key];
   @override
-  Future<void> write(String key, String value) async => values[key] = value;
+  Future<void> write(String key, String value) async {
+    final held = hold;
+    if (held != null) {
+      waiting++;
+      await held.future;
+    }
+    values[key] = value;
+  }
+
   @override
   Future<void> delete(String key) async => values.remove(key);
 }
@@ -122,6 +135,7 @@ void main() {
   late AccountConnection connection;
   late List<String?> opened;
   late bool logoutFails;
+  late bool renewsAlice;
 
   Future<http.Response> answer(http.Request request) async {
     final path = request.url.path;
@@ -133,7 +147,7 @@ void main() {
           .value;
       body = _user(token.endsWith(_bob) ? _bob : _alice);
     } else if (path.endsWith('/token')) {
-      body = jsonDecode(_session(_bob)) as Object;
+      body = jsonDecode(_session(renewsAlice ? _alice : _bob)) as Object;
     } else if (path.endsWith('/logout') && logoutFails) {
       status = 500;
     }
@@ -158,10 +172,12 @@ void main() {
     vault = _Vault();
     vault.values[motionLegacySessionKey(_url)] = _session(_alice);
     logoutFails = false;
+    renewsAlice = false;
     opened = [];
   });
 
   tearDown(() async {
+    vault.hold?.complete();
     store.release();
     connection.disposeBinding!();
     await Supabase.instance.dispose();
@@ -172,7 +188,13 @@ void main() {
   });
 
   /// Starts as Alice; the second read of her record is still on its way.
-  Future<void> startAsAlice({bool durable = true}) async {
+  /// [bare]: Core gets the app's own store itself, as in the app. [left]: as
+  /// after a sign-out of these accounts that the last run could not finish.
+  Future<void> startAsAlice({
+    bool durable = true,
+    bool bare = false,
+    Iterable<String> left = const [],
+  }) async {
     final chosen = await createOstinatoSessionStorage(
       supabaseUrl: _url,
       secureStore: vault,
@@ -194,7 +216,8 @@ void main() {
             onDeletedAccount: onDeletedAccount,
             localAccountIds: localAccountIds,
             membershipCache: membershipCache,
-            storage: store,
+            leftSessions: left,
+            storage: bare ? chosen : store,
             initialize:
                 ({
                   required url,
@@ -217,7 +240,9 @@ void main() {
                 ),
           ),
     );
-    await _until(() => runtime.isCurrentSessionVerified && store.reads == 2);
+    await _until(
+      () => runtime.isCurrentSessionVerified && (bare || store.reads == 2),
+    );
     expect(connection.userId.value, _alice);
     connection.userId.addListener(() => opened.add(connection.userId.value));
   }
@@ -298,5 +323,80 @@ void main() {
     expect(connection.userId.value, _alice);
     expect(opened, isEmpty);
     expect(vault.values.values.single, contains(_alice));
+  });
+
+  // Core tells the store at once that somebody signed out; the removal waits
+  // for a running write. The process may end before that write does.
+  for (final left in [
+    const <String>[],
+    const [_bob],
+  ]) {
+    for (final durable in [true, false]) {
+      final kind = durable ? 'iOS' : 'Android';
+      final start = left.isEmpty ? '' : ', a start with an unfinished sign-out';
+      run('restore order: sign-out during a store write that does not end, '
+          'then a new start, $kind store$start', () async {
+        await startAsAlice(durable: durable, bare: true, left: left);
+        await _settle(); // The SDK's own second read is over.
+        renewsAlice = true;
+        vault.hold = Completer<void>();
+        await runtime.account.supabase.auth.refreshSession();
+        await _until(() => vault.waiting > 0);
+
+        await runtime.account.signOut();
+        final clock = Stopwatch()..start();
+        while (!await marker.isSignedOut()) {
+          // Core waits 5 seconds for the write; the note must not.
+          if (clock.elapsed > const Duration(seconds: 2)) fail('no note');
+          await Future<void>.delayed(const Duration(milliseconds: 5));
+        }
+        expect(vault.values.values.single, contains(_alice));
+
+        // The process ends here: only what is on the disk goes on.
+        final next = await createOstinatoSessionStorage(
+          supabaseUrl: _url,
+          secureStore: _Vault()..values.addAll(vault.values),
+          marker: marker,
+          secureStorePlatform: true,
+          vaultIsDurable: durable,
+          legacyFactory: (_) => _NoPlainRecord(),
+        );
+        await next!.initialize();
+        expect(await next.accessToken(), isNull);
+
+        // Should the process live on, the late write does not lift the note.
+        vault.hold!.complete();
+        vault.hold = null;
+        await _until(() => vault.values.isEmpty);
+        await _settle();
+        expect(await marker.isSignedOut(), isTrue);
+      });
+    }
+  }
+
+  run('restore order: a sign-in after such a sign-out stays', () async {
+    await startAsAlice(bare: true);
+    await _settle();
+    renewsAlice = true;
+    vault.hold = Completer<void>();
+    await runtime.account.supabase.auth.refreshSession();
+    await _until(() => vault.waiting > 0);
+    await runtime.account.signOut();
+    renewsAlice = false;
+    await runtime.account.supabase.auth.signInWithPassword(
+      email: 'b@example.invalid',
+      password: 'synthetic',
+    );
+    vault.hold!.complete();
+    vault.hold = null;
+    await _until(() => vault.values.values.join().contains(_bob));
+    final clock = Stopwatch()..start();
+    while (!await marker.isSet()) {
+      if (clock.elapsed > const Duration(seconds: 10)) fail('not trusted');
+      await Future<void>.delayed(const Duration(milliseconds: 5));
+    }
+    expect(vault.values.values.single, contains(_bob));
+    await _until(() => runtime.isCurrentSessionVerified);
+    expect(runtime.account.currentUser?.id, _bob);
   });
 }

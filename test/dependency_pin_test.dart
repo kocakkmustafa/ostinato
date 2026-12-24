@@ -49,7 +49,7 @@ import 'package:flutter_test/flutter_test.dart';
 // O2-058: core#134 (oturum geri yükleme sırası; `packages/` altında yalnız
 // motion_account değişir); arada core#120, #126, #129 ve #131-#133 yalnız
 // sunucu, araç, test ve belge. Göç koşulu aynen geçerli; önceki pin 81ce82b.
-const String _corePin = 'f48b17cf5966b72b047b355652a068ef8e27289f';
+const String _corePin = '7a9ff8bf3225ac4ce7de0069f7efde6d94484416';
 const String _coreUrl = 'https://github.com/kocakkmustafa/motion-core.git';
 const String _coreVersion = '0.13.0'; // motion_core kilit sürümü
 const String _contentVersion = '0.1.0'; // motion_content kilit sürümü

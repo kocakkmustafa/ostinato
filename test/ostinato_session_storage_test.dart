@@ -3,7 +3,10 @@
 // device). Sentinel session values must never appear in any event code.
 import 'package:flutter_test/flutter_test.dart';
 import 'package:motion_account/motion_account.dart'
-    show MotionMigratingSessionStorage, MotionSessionMigrationOutcome;
+    show
+        MotionMigratingSessionStorage,
+        MotionSessionMigrationOutcome,
+        MotionSignOutNote;
 import 'package:ostinato/app/session/ostinato_session_storage.dart';
 import 'package:ostinato/app/session/session_install_guard.dart';
 import 'package:ostinato/app/session/session_secure_store.dart';
@@ -227,6 +230,36 @@ void main() {
     await storage.removePersistedSession();
     expect(await storage.hasAccessToken(), isFalse);
     expect(await storage.accessToken(), isNull);
+  });
+
+  test('a note is left at once in a launch in doubt, but only when somebody '
+      'was signed in there', () async {
+    marker = _ThrowingMarker()..set = true;
+    final storage = (await choose())!;
+    final note = storage as MotionSignOutNote;
+    await storage.initialize();
+    await note.noteSignedOut();
+    expect(marker.signedOut, isFalse, reason: 'nobody signed in here');
+    await storage.persistSession(_session);
+    await note.noteSignedOut();
+    expect(marker.signedOut, isTrue);
+    expect(await storage.accessToken(), _session, reason: 'removed later');
+    await storage.removePersistedSession();
+    expect(await storage.accessToken(), isNull);
+    expect(marker.signedOut, isTrue);
+  });
+
+  test('a second note that cannot be written does not cost the first', () async {
+    marker.set = true;
+    final storage = (await choose())!;
+    await storage.initialize();
+    await storage.persistSession(_session);
+    await (storage as MotionSignOutNote).noteSignedOut();
+    marker.failSet = StateError('disk');
+    await storage.removePersistedSession();
+    expect(marker.signedOut, isTrue);
+    expect(secure.values, isEmpty);
+    expect(events, isNot(contains('signed_out_note_failed')));
   });
 
   test('events never carry a session value', () async {
