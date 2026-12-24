@@ -79,6 +79,9 @@ _TESTS_BY_CLASS = (
         "testBridgeRebindRejectsChangedCallbacksFailedPortsAndStaleHandlers",
         "testExactRetiredUserRetryDispatchesCloseThenSettlesOnlyAfterReadback",
     )),
+    ("TransparencySettingTests", (
+        "testReadsTheSettingAndTellsEveryChangeUntilItGoes",
+    )),
     ("PracticeDuplexSessionTests", (
         "testSessionModeConfigurationsAndWire",
         "testOverlapTrackerCoversScheduledCuesPlusTail",

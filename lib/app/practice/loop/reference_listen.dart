@@ -27,6 +27,11 @@ abstract interface class ReferencePlaybackPort {
 /// Sample rate of the synthesized line; the native mixer resamples.
 const int kReferenceSampleRate = 44100;
 
+/// The longest clip the native player takes (`PracticeAudioArbiter`): a voice
+/// line of 16 bars. A passage of the practice loop stays shorter
+/// (`kMaxReferenceSeconds`).
+const int kMaxStagedSeconds = 90;
+
 final class ReferenceListenController extends ChangeNotifier {
   ReferenceListenController({
     Future<ReferencePassage> Function(PracticeScore score, int bpm)? render,
