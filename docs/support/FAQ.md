@@ -216,9 +216,9 @@ Source: `lib/app/stage/other_practice_layer.dart:111-116` and `lib/app/screens/l
 
 ## 17. How do I reach support or report a problem?
 
-**EN.** Write to support@yulalab.com. In the app, you can open Settings and tap "Help and feedback". It opens the support page in your browser: https://yulalab.com/en/support. In your message, write the product (Ostinato) and the step where you got stuck. Add the app version if you know it. The app does not show it, but your phone's settings may. Do not send passwords, verification codes or private records. There is no feedback form inside the app.
+**EN.** Write to support@yulalab.com. In the app, you can open Settings and tap "Help and feedback". It opens the support page in your browser: https://yulalab.com/en/support. In your message, write the product (Ostinato) and the step where you got stuck. Add the app version: it stands at the end of Settings. Do not send passwords, verification codes or private records. There is no feedback form inside the app.
 
-**TR.** support@yulalab.com adresine yaz. Uygulamada Ayarlar'ı açıp "Yardım ve geri bildirim"e de dokunabilirsin. Destek sayfası tarayıcında açılır: https://yulalab.com/tr/support. Mesajında ürünü (Ostinato) ve takıldığın adımı yaz. Biliyorsan uygulama sürümünü de ekle. Uygulama onu göstermez ama telefonunun ayarlarında görünebilir. Şifre, doğrulama kodu ya da özel kayıt gönderme. Uygulamanın içinde geri bildirim formu yoktur.
+**TR.** support@yulalab.com adresine yaz. Uygulamada Ayarlar'ı açıp "Yardım ve geri bildirim"e de dokunabilirsin. Destek sayfası tarayıcında açılır: https://yulalab.com/tr/support. Mesajında ürünü (Ostinato) ve takıldığın adımı yaz. Uygulama sürümünü de ekle: Ayarlar'ın sonunda yazar. Şifre, doğrulama kodu ya da özel kayıt gönderme. Uygulamanın içinde geri bildirim formu yoktur.
 
 Source: `lib/app/screens/settings_help_row.dart:16-22` (Turkish opens `/tr/support`, every other language `/en/support`), `:83-90` (button), `lib/app/screens/settings_screen.dart:188`, `docs/store/listing.json:56` (`supportUrl`), support page of the website repo `src/app/[locale]/support/page.tsx` (address and advice text; read only). The live page: not verified.
 

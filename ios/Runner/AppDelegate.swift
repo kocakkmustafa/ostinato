@@ -103,6 +103,11 @@ import video_player_avfoundation
       cover.active = active
       result(nil)
     }
+    // O2-116: the installed version, for one line in Settings.
+    FlutterMethodChannel(name: AppVersionReport.channel, binaryMessenger: messenger)
+      .setMethodCallHandler { call, result in
+        result(call.method == "read" ? AppVersionReport.read() : FlutterMethodNotImplemented)
+      }
     // O2-161, O2-162: keyboard by cable or Bluetooth. Nothing is opened until Dart listens, and
     // CoreBluetooth is not touched until Dart calls the second channel.
     midiInput?.detach()
@@ -174,6 +179,19 @@ final class SensitiveScreenCover {
 
   private func hide(_ scene: UIScene) {
     covers.removeValue(forKey: ObjectIdentifier(scene))?.removeFromSuperview()
+  }
+}
+
+/// O2-116: version and build number of the installed app, from its own bundle.
+/// Nil when the bundle names no version; Dart then shows no line.
+enum AppVersionReport {
+  static let channel = "com.yulalab.ostinato/app_version"
+
+  static func read(_ info: [String: Any]? = Bundle.main.infoDictionary) -> [String: String]? {
+    guard let version = info?["CFBundleShortVersionString"] as? String else { return nil }
+    var report = ["version": version]
+    report["build"] = info?["CFBundleVersion"] as? String
+    return report
   }
 }
 

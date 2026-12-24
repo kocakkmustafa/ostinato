@@ -496,7 +496,9 @@ void main() {
     // Both together: 12014 + 65 = 12079; three texts of O2-095 that O2-156 had
     // reworded for safety as well are out: 12076.
     // O2-131 adds 3 (UsageEventCopy): 12076 + 3 = 12079.
-    expect(appMessageIds, hasLength(12079));
+    // O2-116 adds 1 (the version line) and rewords 1 (when the microphone is
+    // asked for): 12079 + 1 + 1 - 1 = 12080.
+    expect(appMessageIds, hasLength(12080));
     final ids = appMessageIds.values.toSet();
     for (final locale in ostinatoSupportedLocales) {
       final tag = canonicalLanguageTag(locale);

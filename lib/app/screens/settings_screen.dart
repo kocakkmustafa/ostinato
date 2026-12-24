@@ -38,6 +38,7 @@ import '../ui_copy.dart';
 import '../usage_events/usage_event_copy.dart';
 import '../usage_events/usage_moment.dart';
 import '../voice/voice_store.dart';
+import 'app_version_line.dart';
 import 'progress_export_card.dart';
 import 'progress_sync_card.dart';
 import 'settings_copy.dart';
@@ -357,6 +358,7 @@ class SettingsScreen extends StatelessWidget {
                   uiText(context, DeviceAccuracyCopy.note),
                 ),
               ),
+              const AppVersionLine(),
               const OstinatoLicensesEntry(),
             ],
           ),

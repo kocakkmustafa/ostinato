@@ -2154,7 +2154,7 @@
 "97786b8f15dbdbd3":"Varsayılan olarak kapalı. Açıkken ölçülü pratik turunda çaldığın, sonuç ekranında dinleyebilmen için yalnız bu cihazın geçici alanında şifresiz bir ses dosyası olarak tutulur. Sonraki tura başlayınca, dersten çıkınca ya da uygulama arka plana geçince silinir; uygulama beklenmedik biçimde kapanırsa bir sonraki açılışta silinir. Yüklenmez; analiz ya da eğitim için kullanılmaz.",
 "bf6a6d47142c94c5":"Yalnız bu cihazda · sonraki tur başlayınca, dersten ya da uygulamadan çıkınca silinir",
 "a808c712bf953aef":"Ağrı, uyuşma ya da karıncalanmada dur. Ses bu cihazda işlenir, gönderilmez. \"Kendi kaydımı dinle\" açık: bu tur, geçici bir ses dosyası olarak bu cihazda tutulur; sonraki tur başlayana, dersten çıkana ya da uygulama arka plana geçene kadar, beklenmedik bir kapanıştan sonra ise uygulama bir sonraki açılana kadar kalır.",
-"6d309a32b9cb1aa9":"Ölçülü pratikte mikrofon çaldığın notaları ve alkışladığın ritimleri dinler. Ses bu cihazda işlenir; gönderilmez. Kendi kaydını dinleme seçeneğini açmadıkça çaldığın kaydedilmez; açarsan kayıt yalnız bu cihazın geçici alanında tutulur, dersten ya da uygulamadan çıkınca silinir, uygulama beklenmedik biçimde kapanırsa bir sonraki açılışta silinir. İzni ilk ölçülü derste isteriz. Vermezsen dersleri okuyup öz-kontrolle çalışabilirsin.",
+"d8a4fa86d9e39188":"Ölçülü pratikte mikrofon çaldığın notaları ve alkışladığın ritimleri dinler. Ses bu cihazda işlenir; gönderilmez. Kendi kaydını dinleme seçeneğini açmadıkça çaldığın kaydedilmez; açarsan kayıt yalnız bu cihazın geçici alanında tutulur, dersten ya da uygulamadan çıkınca silinir, uygulama beklenmedik biçimde kapanırsa bir sonraki açılışta silinir. İzni, uygulamanın dinlemesi ilk gerektiğinde isteriz; örneğin akort yaparken ya da ölçülü bir derste. Vermezsen dersleri okuyup öz-kontrolle çalışabilirsin.",
 "5b8399654150300d":"Tur duraklatıldı. Uzakta geçen süre sayılmaz.",
 "5725c634121545bf":"Bu ölçünün başından sürdür",
 "d6afd29f1b1cdfbe":"Baştan başla",
@@ -12101,6 +12101,7 @@
 "4c863e59261916b0":"Çalıştığın her gün bir oturum sayılır. Uygulamanın dinlediği bir çalış, tek seferde en az bir dakika sürerse sayılır. Bitirdiğin soru seti, “yaptım” diye işaretlediğin ders ve “Uygulama dışında çaldım” işaretin de sayılır. Dondurma hakkı eksik kalan haftayı kendiliğinden korur; hedefi tutan her 5 hafta bir hak ekler. Bu bilgi cihazında kalır.",
 "94000d2aa0512b0d":"Dört kullanım olayını Yula Lab'la paylaş",
 "a1505e3dbf71f37e":"Varsayılan olarak kapalı. Açıkken uygulama, şu dört şeyden biri olduğunda bunu Yula Lab'a bildirir: ilk dersini bitirdin, bundan sonraki yedinci günde uygulamayı açtın, seçtiğin abonelik başladı ya da “Satın almaları geri yükle” bir üyeliği geri getirdi. Her iletide olayın adı, uygulamanın adı ve sürümü, iOS ya da Android ve uygulama her baştan başlatıldığında yeniden üretilen, hiç kaydedilmeyen rastgele bir kod bulunur. Hesap bilgisi, ders, sonuç ya da kayıt gönderilmez. Uygulama bu cihazda ilk dersinin gününü, o yedinci günde ya da daha sonra uygulamayı ilk açışına kadar tutar; bir de ilk dersin yeniden sayılmaması için bir not tutar. Bunu kapatınca ikisi de silinir. O anda gönderilemeyen, sonra gönderilmez. Bu seçim çökme raporlarından ayrıdır.",
-"c99d0cec2939fd7f":"Yalnız giriş yapmış, 18 yaşında ya da daha büyük kişiler içindir. Çıkış yapınca ya da hesap değişince kapanır."
+"c99d0cec2939fd7f":"Yalnız giriş yapmış, 18 yaşında ya da daha büyük kişiler içindir. Çıkış yapınca ya da hesap değişince kapanır.",
+"4701bf4b759afed0":"Sürüm {v0}"
 }
 }

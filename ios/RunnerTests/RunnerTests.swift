@@ -78,6 +78,14 @@ private final class FakeCaptureHardware: CaptureHardware {
 }
 
 final class RunnerTests: XCTestCase {
+  func testVersionComesFromTheBundle() {
+    XCTAssertEqual(AppVersionReport.read(["CFBundleShortVersionString": "3.4.5", "CFBundleVersion": "67"]),
+                   ["version": "3.4.5", "build": "67"])
+    XCTAssertNil(AppVersionReport.read(["CFBundleVersion": "67"]))
+    XCTAssertEqual(AppVersionReport.read()?["version"],
+                   Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String)
+  }
+
   private let a = String(repeating: "a", count: 32)
   private let b = String(repeating: "b", count: 32)
 
