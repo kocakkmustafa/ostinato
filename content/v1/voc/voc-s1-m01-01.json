@@ -80,7 +80,7 @@
     {
       "error": {
         "en": "Different answer: “sing on” chosen for growing effort.",
-        "tr": "Farklı cevap: artan zorlanma için “devam” seçildi."
+        "tr": "Farklı cevap: artan zorlanma için “söylemeye devam et” seçildi."
       },
       "fix": {
         "en": "Effort that keeps growing is a stop signal, even without pain. Stop for today.",
@@ -90,7 +90,7 @@
     {
       "error": {
         "en": "Different answer: “pause and rest” chosen for a hoarse voice.",
-        "tr": "Farklı cevap: kısık ses için “ara ver” seçildi."
+        "tr": "Farklı cevap: kısık ses için “ara ver ve dinlen” seçildi."
       },
       "fix": {
         "en": "A hoarse, ill or tired voice means no singing today; a short break is not enough.",

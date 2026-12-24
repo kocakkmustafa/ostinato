@@ -81,6 +81,14 @@ const Map<String, (String, String)> _covered = <String, (String, String)>{
     'a11y_guideline_practice_screens_test.dart',
     'VoiceScreenRig(',
   ),
+  'VoiceDrillScreen': (
+    'a11y_guideline_voice_screens_test.dart',
+    'VoiceDrillScreen(',
+  ),
+  'VoicePartsScreen': (
+    'a11y_guideline_voice_screens_test.dart',
+    'VoicePartsScreen(',
+  ),
   'V1PracticeListScreen': (
     'a11y_guideline_practice_screens_test.dart',
     'V1PracticeListScreen(',
