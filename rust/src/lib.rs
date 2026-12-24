@@ -18,6 +18,9 @@ mod progress;
 // Dart nota yargısı isteği ↔ `judge` türleri: çeviri (O2-145).
 mod note_run;
 
+// Piyano çalışı ↔ `practice` türleri: çeviri (O2-163).
+mod key_run;
+
 // OST-080 saf FSRS-6 zamanlayıcı çekirdeği: Dart'a AÇILMAZ.
 pub mod srs;
 
@@ -41,6 +44,9 @@ pub mod sound;
 
 // OST-067 R5 (O2-139): pratik ekranının nota yargısı ve ipuçları: Dart'a yalnız `api` ile, yalnız nota yargısı açılır (O2-145).
 pub mod judge;
+
+// O2-158: ses alıştırmalarının Dart kapısı; yalnız `api` çağırır.
+mod voice_door;
 
 // Üretilen kod unsafe/panic içerir; yazılan koddaki katı kuralları (Cargo.toml
 // `[lints.clippy]`) bu modüle uygulamıyoruz. `api/` unsafe-yasaklıdır.

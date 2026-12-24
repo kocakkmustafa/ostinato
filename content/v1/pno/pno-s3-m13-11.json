@@ -41,7 +41,13 @@
       "en": "Scan the new lead sheet for 30 seconds and say its chord symbols aloud, then play all eight bars once with the click at ♩=66: melody in the right hand, bass notes in the left hand.",
       "tr": "Yeni lead sheet'e 30 saniye göz at ve akor sembollerini sesli söyle, sonra sekiz ölçünün tamamını klikle ♩=66'da bir kez çal: melodi sağ elde, bas notaları sol elde."
     },
-    "tempo": { "open": 66, "target": 66 },
+    "tempo": { "open": 56, "target": 66 },
+    "line": {
+      "form": "newLeadSheet",
+      "bars": 8,
+      "lines": 1,
+      "derivedFrom": "Görev metni: satırın elleri, konumu, ölçüsü ve nota süreleri."
+    },
     "pass": { "levelDefault": true }
   },
   "fallback": "selfCheck",

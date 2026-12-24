@@ -6,6 +6,7 @@ import unittest
 from unittest.mock import patch
 
 import validate_surface_honesty as gate
+import surface_context
 from surface_context import (
     arguments, body_side_allowed, guarded_dart_contexts,
     hand_context, historical_body_report, instructional_promise_word,
@@ -364,6 +365,7 @@ FORWARDED_LOCALE = """String localized(
               const {},
             ))
         .text(english, turkish, values: values, pluralCount: pluralCount);"""
+ID_RULE = surface_context.MESSAGE_ID_RULE_CODE
 CATALOG = """final class AppTranslations {
   String text(
     String english,
@@ -372,9 +374,9 @@ CATALOG = """final class AppTranslations {
     num? pluralCount,
   }) {
     final tag = canonicalLanguageTag(locale);
-    final id = appMessageIds[(english, turkish)];
+    final id = appMessageId(english, turkish);
     var template = tag == 'tr' ? turkish : english;
-    if (pluralCount == 1 && id != null) {
+    if (pluralCount == 1) {
       template = appMessagePluralSources[id]?[tag == 'tr' ? 'trOne' : 'enOne'] ?? template;
     }
     return template;
@@ -386,6 +388,7 @@ def forwarded(source, catalog=CATALOG, extra=None):
     return texts(guarded_dart_contexts({
         'lib/app/app_locale.dart': FORWARDED_LOCALE,
         'lib/app/app_translation_catalog.dart': catalog,
+        'lib/app/app_message_id.dart': ID_RULE,
         FILE: source, **(extra or {})}))
 
 

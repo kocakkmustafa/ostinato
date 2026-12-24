@@ -23,8 +23,8 @@
       "tr": "Bir ölçü say ve devam et. Bir nota kayarsa sonraki vuruşta sonraki notayla gir."
     },
     {
-      "en": "After each try the line plays, so you can compare. Then move on to the next new line.",
-      "tr": "Her denemeden sonra satır çalar; böylece karşılaştırabilirsin. Sonra sıradaki yeni satıra geç."
+      "en": "After each try you can play the line and compare. Then move on to the next new line.",
+      "tr": "Her denemeden sonra satırı çalıp karşılaştırabilirsin. Sonra sıradaki yeni satıra geç."
     }
   ],
   "referenceAudio": {
