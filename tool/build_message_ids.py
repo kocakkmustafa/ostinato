@@ -578,11 +578,12 @@ def join() -> int:
              for ref in refs}
     open_points: list[str] = []
 
-    def three_way(label: str, read) -> dict:
+    def three_way(label: str, read, where=lambda key: '') -> dict:
         joined, clash = join_maps([read(b) for b in refs[:-2]], read(ours), read(theirs))
         for key in clash:
             a, b = (json.dumps(read(ref).get(key), ensure_ascii=False) for ref in (ours, theirs))
-            open_points.append(f'{label} {key}\n  ours:   {a}\n  theirs: {b}')
+            kept = 'ours' if key in read(ours) else 'theirs'
+            open_points.append(f'{label} {key}{where(key)}, written: {kept}\n  ours:   {a}\n  theirs: {b}')
         return joined
 
     pairs = three_way(table, lambda ref: tables[ref][0])
@@ -609,7 +610,10 @@ def join() -> int:
                     texts[ref][mid] = text
         # A text the table keeps is there when either side has it: only changes can clash.
         both = {mid for mid in ids if mid in texts[ours] and mid in texts[theirs]}
-        value = three_way(tag, lambda ref: {m: t for m, t in texts[ref].items() if m in both})
+        value = three_way(tag, lambda ref: {m: t for m, t in texts[ref].items() if m in both},
+                          where=lambda mid: ' in ' + ', '.join(
+                              Path(n).name for n in own
+                              if any(mid in files[ref].get(n, {'messages': {}})['messages'] for ref in (ours, theirs))))
         value.update({m: t for ref in (ours, theirs) for m, t in texts[ref].items()
                       if m in ids and m not in both})
         open_points.extend(f'{tag} {mid} has no text on either side' for mid in sorted(ids - value.keys()))
@@ -627,8 +631,14 @@ def join() -> int:
             (APP / name).write_text(dump_catalog(data), 'utf-8')
     print(f'{len(pairs)} texts in the table; next: solve the other files, then '
           'tool/split_l10n_courses.py, --pin, --check')
+    gone = {**tables[ours][0], **tables[theirs][0]}.items() - pairs.items()
+    if gone:
+        # The inventory cannot show these: the side that removed them pinned that already.
+        print(f'{len(gone)} texts are out because one side removed them; does the other side use one newly?',
+              *(f'  {mid} {json.dumps(pair, ensure_ascii=False)}' for pair, mid in sorted(gone, key=lambda g: g[1])),
+              sep='\n')
     if open_points:
-        print(f'{len(open_points)} open, written as ours: decide each one in the files, and do not '
+        print(f'{len(open_points)} open: decide each one in every file it names, and do not '
               'run --join again after that:', *open_points, sep='\n', file=sys.stderr)
     return 1 if open_points else 0
 

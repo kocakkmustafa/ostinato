@@ -610,7 +610,7 @@ class JoinTest(unittest.TestCase):
         mine = {**self.BASE, ('Old', 'Eski'): 'a', ('Mine', 'Benim'): 'mine'}
         self.assertEqual(self._merge(mine, {**self.BASE, ('Old', 'Eski'): 'b'}), 1)
         old = ids.message_id('Old', 'Eski')
-        self.assertIn(f'de {old}\n  ours:   "a"\n  theirs: "b"', self.out.getvalue())
+        self.assertIn(f'de {old} in de.json, written: ours\n  ours:   "a"\n  theirs: "b"', self.out.getvalue())
         self.assertEqual(json.loads(self.catalog.read_text('utf-8'))['messages'],
                          {ids.message_id(*p): t for p, t in mine.items()})
 
@@ -619,6 +619,9 @@ class JoinTest(unittest.TestCase):
         theirs = {**self.BASE, ('Gone', 'Gitti'): 'corrected', ('Theirs', 'Onların'): 'theirs'}
         self.assertEqual(self._merge(ours, theirs), 0, self.out.getvalue())
         self.assertNotIn(ids.message_id('Gone', 'Gitti'), self.catalog.read_text('utf-8'))
+        # Named, because the other side may have begun to use it.
+        self.assertIn('1 texts are out because one side removed them', self.out.getvalue())
+        self.assertIn(f'{ids.message_id("Gone", "Gitti")} ["Gone", "Gitti"]', self.out.getvalue())
 
     def test_a_correction_survives_when_the_other_side_moves_the_text(self) -> None:
         course = self.catalog.with_name('de.voc.json')
