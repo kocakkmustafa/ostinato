@@ -407,8 +407,14 @@ void main() {
 
   test('all fourteen packaged catalogs retain every exact source contract', () {
     expect(ostinatoSupportedLocales, hasLength(14));
-    // How many texts there are is pinned line by line in
-    // tool/message_id_inventory.txt (`tool/build_message_ids.py --check`, CI).
+    // Which texts there are is pinned line by line in
+    // tool/message_id_inventory.txt. CI runs the same command on its own too;
+    // here it also holds in the local gate, as the pinned number did.
+    final pinned = Process.runSync('python3', [
+      'tool/build_message_ids.py',
+      '--check',
+    ]);
+    expect(pinned.exitCode, 0, reason: '${pinned.stderr}');
     final ids = appMessageIds.values.toSet();
     for (final locale in ostinatoSupportedLocales) {
       final tag = canonicalLanguageTag(locale);
