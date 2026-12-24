@@ -495,9 +495,10 @@ void main() {
     // are left without a user, taken out: 12082.
     // Both together: 12014 + 65 = 12079; three texts of O2-095 that O2-156 had
     // reworded for safety as well are out: 12076.
+    // O2-131 adds 3 (UsageEventCopy): 12076 + 3 = 12079.
     // O2-091: one progress text for sync off and on instead of two:
-    // 12076 + 1 - 2 = 12075.
-    expect(appMessageIds, hasLength(12075));
+    // 12079 + 1 - 2 = 12078.
+    expect(appMessageIds, hasLength(12078));
     final ids = appMessageIds.values.toSet();
     for (final locale in ostinatoSupportedLocales) {
       final tag = canonicalLanguageTag(locale);

@@ -657,7 +657,7 @@ class _OstinatoMembershipPageState extends State<OstinatoMembershipPage> {
         return;
       }
       _buying = true;
-      await _store.startPurchase(offer);
+      await _hub.startPurchase(offer);
     } catch (_) {
       _buying = false;
       if (!mounted) return;
@@ -699,7 +699,7 @@ class _OstinatoMembershipPageState extends State<OstinatoMembershipPage> {
     });
     final answers = _answers;
     try {
-      await _hub.restore().timeout(_restoreLimit);
+      await _hub.restore(member: _active).timeout(_restoreLimit);
       if (!mounted || !_sameUser) return;
       setState(() {
         _busy = false;
