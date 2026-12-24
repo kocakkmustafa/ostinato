@@ -533,7 +533,7 @@ class _TunerScreenState extends State<TunerScreen> {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Text(
-                    midiNoteName(preset.midis[i], flats: preset.preferFlats),
+                    _note(preset.midis[i], flats: preset.preferFlats),
                     style: hankenText(
                       size: OstinatoType.bodyPlus,
                       weight: FontWeight.w600,

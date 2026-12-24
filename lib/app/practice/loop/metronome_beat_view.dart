@@ -18,6 +18,8 @@ class MetronomeBeatView extends StatelessWidget {
   });
 
   final MetronomeBeatState state;
+
+  /// Dots before a run; a running bar brings its own number.
   final int beatsPerBar;
 
   @override
@@ -61,7 +63,7 @@ class MetronomeBeatView extends StatelessWidget {
                   ),
                 ),
               ),
-            for (var b = 0; b < beatsPerBar; b++)
+            for (var b = 0; b < (state.clicksInBar ?? beatsPerBar); b++)
               Padding(
                 padding: const EdgeInsets.symmetric(
                   horizontal: OstinatoSpace.hairPlus,

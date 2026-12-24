@@ -134,13 +134,14 @@ void main() {
       'every practice lesson whose text reads from written music, no more',
       () {
         final reads = RegExp(
-          r'\bstaff\b|bottom number|[Kk]eep reading the page',
+          r'\bstaff\b|bottom number|[Kk]eep reading the page'
+          r'|score and fingering on screen',
         );
         expect([
           for (final id in catalog.orderedIds)
             if (reads.hasMatch(_english(jsonDecode(_raw(id))))) id,
         ], practiceStaffPlans.keys.toList());
-        expect(practiceStaffPlans, hasLength(10));
+        expect(practiceStaffPlans, hasLength(11));
       },
     );
 
@@ -205,7 +206,8 @@ void main() {
   group('the notes', () {
     // The lesson file read once more, on its own: `C4:h`, `G3`, `qr`, `hr`.
     const beats = {
-      'w': 4.0, 'h.': 3.0, 'h': 2.0, 'q.': 1.5, 'q': 1.0, 'e': .5, //
+      'w': 4.0, 'h.': 3.0, 'h': 2.0, 'q.': 1.5, 'q': 1.0, //
+      'e.': .75, 'e': .5, 's': .25,
     };
     for (final id in practiceStaffPlans.keys) {
       test('$id: every note, rest, length and bar of the lesson file', () {
@@ -216,8 +218,8 @@ void main() {
           for (final bar in sequence.split('|'))
             [
               for (final token in bar.trim().split(RegExp(r'\s+')))
-                if (RegExp(r'^[hq]r$').hasMatch(token))
-                  ('rest', beats[token[0]]!)
+                if (RegExp(r'^[hqes]\.?r$').hasMatch(token))
+                  ('rest', beats[token.substring(0, token.length - 1)]!)
                 else
                   (
                     token.split(':').first,
@@ -247,7 +249,11 @@ void main() {
               s.event!.pitchName!.substring(s.event!.pitchName!.length - 1),
             );
             expect(s.step, letter + 7 * (octave + 1) - (2 + 7 * 4));
-            expect(s.step, inInclusiveRange(-7, 9), reason: 'fits the drawing');
+            expect(
+              s.step,
+              inInclusiveRange(-7, 10),
+              reason: 'fits the drawing',
+            );
           }
         }
       });
@@ -339,7 +345,6 @@ void main() {
 
     test('what cannot be written faithfully gives no staff', () {
       expect(_line('A2:t C3:t D3:t E3:q G3:h').staffBars, isNull);
-      expect(_line('C4:s C4:s C4:e C4:q C4:h').staffBars, isNull);
       expect(_line('q q h').staffBars, isNull);
     });
   });

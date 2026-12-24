@@ -6,6 +6,7 @@ import 'package:permission_handler/permission_handler.dart'
     show openAppSettings;
 
 import '../app_theme.dart';
+import '../audio/practice_audio_root.dart';
 import '../design/ostinato_theme.dart';
 import '../design/ostinato_tokens.dart';
 import '../design/widgets.dart';
@@ -249,7 +250,13 @@ class _FirstThreeMinutesScreenState extends State<FirstThreeMinutesScreen> {
           PrimaryButton(
             key: const Key('fm-voice-allow'),
             label: uiText(context, FirstMinutesCopy.voiceAllow),
-            onPressed: _c.voiceBusy ? null : _c.requestVoice,
+            onPressed: _c.voiceBusy
+                ? null
+                : () => _c.requestVoice(
+                    closed: () => context.mounted
+                        ? PracticeAudioCaptureScope.closedFor(context)
+                        : null,
+                  ),
           )
         else if (outcome == VoiceOutcome.granted)
           PrimaryButton(

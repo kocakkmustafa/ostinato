@@ -340,8 +340,14 @@ internal class AudioCaptureStreamer(
         val accent = args?.get("accent") as? DoubleArray
         val beat = args?.get("beat") as? DoubleArray
         val leadInMs = args?.get("leadInMs") as? Int
+        // Only a line in 6/8 and the like says which clicks its bars carry.
+        val hasClicks = args?.containsKey("loopClicks") == true
+        val leadClicks = args?.get("leadClicks") as? IntArray
+        val loopClicks = args?.get("loopClicks") as? IntArray
         if (id == null || rate == null || framesPerBeat == null || beatsPerBar == null ||
-          accent == null || beat == null || leadInMs == null || args?.size != 7) {
+          accent == null || beat == null || leadInMs == null ||
+          args?.size != (if (hasClicks) 9 else 7) ||
+          (hasClicks && (leadClicks == null || loopClicks == null))) {
           result.error("bad_args", null, null); return
         }
         if (id != ids.current || sink == null) {
@@ -349,7 +355,8 @@ internal class AudioCaptureStreamer(
         }
         val spec = MetronomeStreamSpec(rate, framesPerBeat, beatsPerBar,
           FloatArray(accent.size) { accent[it].toFloat() },
-          FloatArray(beat.size) { beat[it].toFloat() }, leadInMs)
+          FloatArray(beat.size) { beat[it].toFloat() }, leadInMs,
+          leadClicks ?: IntArray(0), loopClicks ?: intArrayOf(2))
         coordinator.startMetronome(owner, id, spec, methodReply(result))
       }
       "stopMetronome" -> {

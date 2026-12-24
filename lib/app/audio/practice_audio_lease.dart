@@ -140,7 +140,8 @@ typedef PracticeVideoFenceSettler =
     Future<NativeAllAudioState> Function(NativeAllAudioState fenceReceipt);
 
 /// Reserves a side synchronously before its first asynchronous platform call.
-/// Unknown release remains sticky until [recover] is explicitly requested.
+/// Unknown release remains sticky until [recover] is explicitly requested. A
+/// close that is only slow is no unknown release, see [closingLate].
 /// The shared owner covers this Dart isolate only, not another Flutter engine,
 /// isolate, or native process. This is not an audio player or lesson result.
 final class PracticeAudioLease {
@@ -149,6 +150,7 @@ final class PracticeAudioLease {
     this.operationTimeout = const Duration(seconds: 3),
     this.closeSettle = const Duration(seconds: 2),
     this.closeSettlePoll = const Duration(milliseconds: 50),
+    this.lateClosePoll = const Duration(milliseconds: 250),
   }) : _port = port {
     if (operationTimeout <= Duration.zero) {
       throw ArgumentError.value(operationTimeout, 'operationTimeout');
@@ -168,6 +170,23 @@ final class PracticeAudioLease {
   /// unconfirmed; a close that needs an explicit retry is never waited on.
   final Duration closeSettle;
   final Duration closeSettlePoll;
+
+  /// How often a close that outlasted [closeSettle] is looked at again.
+  final Duration lateClosePoll;
+
+  /// Told once when a late close ended: confirmed, or blocked for good.
+  void Function()? onLateCloseEnded;
+
+  /// O2-057: identifies the late close being followed. The lease is blocked
+  /// and opens nothing, but native still works on the close and asked for no
+  /// retry, so its own all-clear lifts the block. Every other block is sticky.
+  Object? _lateClose;
+
+  /// The late close was asked for by [recover], see [_retryReceipt].
+  bool _lateRetry = false;
+  bool get closingLate =>
+      phase == PracticeAudioLeasePhase.blockedUnconfirmed &&
+      (_isolateOwner ?? this)._lateClose != null;
   static PracticeAudioLease? _isolateOwner;
   static int _isolateEpoch = 0;
   PracticeAudioLeasePhase _phase = PracticeAudioLeasePhase.idle;
@@ -226,6 +245,7 @@ final class PracticeAudioLease {
     ++_generation;
     ++_contextEpoch;
     ++_isolateEpoch;
+    _lateClose = null;
     _phase = PracticeAudioLeasePhase.recovering;
     _idle();
   }
@@ -342,9 +362,12 @@ final class PracticeAudioLease {
     late NativeAllAudioState preflight;
     try {
       preflight = await _native(_port.readAllAudioState);
+      // A microphone that has just been stopped may still be closing.
+      final closing = preflight.inputPhase == 'closing';
+      if (closing) preflight = await _settleClosing(preflight);
       _lastNativeState = preflight;
       if (!preflight.allClear) {
-        _block();
+        closing ? _blockAfter(preflight) : _block();
         return const PracticeAudioAcquireResult._(
           PracticeAudioAcquireStatus.blockedUnconfirmed,
           null,
@@ -574,31 +597,104 @@ final class PracticeAudioLease {
     return completion.future;
   }
 
-  /// [receipt] itself, or the first fresh state of the same context in which
+  /// A non-video close that native still works on and that needs no retry.
+  /// During a [retry] iOS keeps saying that one is required until it is done.
+  static bool _stillClosing(NativeAllAudioState s, {bool retry = false}) =>
+      !s.allClear &&
+      s.nativeOperationInFlight &&
+      (retry || !s.requiresExplicitRetry) &&
+      s.activeSide != PracticeAudioSide.video;
+
+  /// Whether [fresh] can speak for the close that [before] belongs to. A newer
+  /// context is fine: a screen change moves it on, opens nothing, and all-clear
+  /// covers the whole process.
+  static bool _follows(NativeAllAudioState fresh, NativeAllAudioState before) =>
+      fresh.ownerToken == before.ownerToken &&
+      fresh.engineGeneration == before.engineGeneration &&
+      fresh.contextGeneration >= before.contextGeneration &&
+      fresh.stateRevision >= before.stateRevision;
+
+  /// [receipt] itself, or the first fresh state of the same owner in which
   /// a non-video close is no longer in flight (bounded by [closeSettle]).
   Future<NativeAllAudioState> _settleClosing(
-    NativeAllAudioState receipt,
-  ) async {
-    bool closing(NativeAllAudioState s) =>
-        !s.allClear &&
-        s.nativeOperationInFlight &&
-        !s.requiresExplicitRetry &&
-        s.activeSide != PracticeAudioSide.video;
+    NativeAllAudioState receipt, {
+    bool retry = false,
+  }) async {
     var state = receipt;
     var waited = Duration.zero;
-    while (closing(state) && waited < closeSettle) {
+    while (_stillClosing(state, retry: retry) && waited < closeSettle) {
       await Future<void>.delayed(closeSettlePoll);
       waited += closeSettlePoll;
       final fresh = await _native(_port.readAllAudioState);
-      if (fresh.ownerToken != receipt.ownerToken ||
-          fresh.engineGeneration != receipt.engineGeneration ||
-          fresh.contextGeneration != receipt.contextGeneration ||
-          fresh.stateRevision < receipt.stateRevision) {
-        return receipt;
-      }
+      if (!_follows(fresh, receipt)) return receipt;
       state = fresh;
     }
     return state;
+  }
+
+  /// Blocks because of [state]: until native has closed when it still works on
+  /// it, for good otherwise.
+  void _blockAfter(NativeAllAudioState state, {bool retry = false}) =>
+      _stillClosing(state, retry: retry) ? _blockLate(retry: retry) : _block();
+
+  void _blockLate({bool retry = false}) {
+    _phase = PracticeAudioLeasePhase.blockedUnconfirmed;
+    if (_lateClose != null) return;
+    _lateRetry = retry;
+    final late = _lateClose = Object();
+    unawaited(_followLateClose(late));
+  }
+
+  Future<void> _followLateClose(Object late) async {
+    while (identical(_lateClose, late)) {
+      await Future<void>.delayed(lateClosePoll);
+      await _readLateClose(late);
+    }
+  }
+
+  /// A retry that ended after its own reply. The channel gives up a failed
+  /// fence only for a retry that answers "closed", so it is asked once more;
+  /// native has nothing left to close then.
+  Future<NativeAllAudioState> _retryReceipt(NativeAllAudioState clear) =>
+      _native(() => _port.recoverAll(clear.stateRevision));
+
+  /// Only reads, one call at a time, and leaves a running fence alone.
+  Future<void> _readLateClose(Object late) async {
+    bool over() => !identical(_lateClose, late) || _fencingActive;
+    if (over() || _nativePending != 0) return;
+    NativeAllAudioState fresh;
+    try {
+      fresh = await _native(_port.readAllAudioState);
+      if (_lateRetry && fresh.allClear && !over()) {
+        fresh = await _retryReceipt(fresh);
+      }
+    } on TimeoutException {
+      return; // The next read waits for this reply.
+    } on Object {
+      if (!over()) _endLateClose(confirmed: false);
+      return;
+    }
+    if (over()) return;
+    final previous = _lastNativeState;
+    if (previous != null && !_follows(fresh, previous)) {
+      return _endLateClose(confirmed: false);
+    }
+    _lastNativeState = fresh;
+    if (!_stillClosing(fresh, retry: _lateRetry)) {
+      _endLateClose(confirmed: fresh.allClear);
+    }
+  }
+
+  void _endLateClose({required bool confirmed}) {
+    _block();
+    if (confirmed) {
+      ++_contextEpoch;
+      ++_isolateEpoch;
+      ++_generation;
+      _phase = PracticeAudioLeasePhase.recovering;
+      _idle();
+    }
+    onLateCloseEnded?.call();
   }
 
   Future<PracticeAudioReleaseStatus> _fenceAndVerify({
@@ -606,7 +702,9 @@ final class PracticeAudioLease {
     required Future<PracticeAudioReleaseStatus>? closing,
     required bool wasBlocked,
   }) async {
-    var mustRemainBlocked = wasBlocked;
+    // Late only: every close behind this fence is one native still works on.
+    var late = wasBlocked && _lateClose != null;
+    var mustRemainBlocked = wasBlocked && !late;
     try {
       // Native closeAll validates its exact permit and old context. A context
       // event must fence immediately, even when that close later times out;
@@ -623,7 +721,11 @@ final class PracticeAudioLease {
           if (!receipt.allClear && !videoPending) {
             // Existing capture/output uncertainty remains sticky. Only the
             // exact video owner may turn a pending video close into a clear.
-            mustRemainBlocked = true;
+            if (_stillClosing(receipt)) {
+              late = true;
+            } else {
+              mustRemainBlocked = true;
+            }
             continue;
           }
           if (videoPending && videoSettler == null) {
@@ -662,7 +764,11 @@ final class PracticeAudioLease {
       await drainFences();
       if (closing != null &&
           await closing != PracticeAudioReleaseStatus.confirmedClosed) {
-        mustRemainBlocked = true;
+        if (_lateClose != null) {
+          late = true;
+        } else {
+          mustRemainBlocked = true;
+        }
       }
       if (opening != null) await opening;
       // A new route/account event can enqueue a reason between an async
@@ -672,9 +778,14 @@ final class PracticeAudioLease {
         await drainFences();
       } while (_fenceQueue.isNotEmpty);
       if (mustRemainBlocked ||
-          _phase == PracticeAudioLeasePhase.blockedUnconfirmed ||
-          _nativePending != 0) {
+          (_phase == PracticeAudioLeasePhase.blockedUnconfirmed &&
+              _lateClose == null) ||
+          (_nativePending != 0 && !late)) {
         _block();
+        return PracticeAudioReleaseStatus.blockedUnconfirmed;
+      }
+      if (late || _phase == PracticeAudioLeasePhase.blockedUnconfirmed) {
+        _blockLate();
         return PracticeAudioReleaseStatus.blockedUnconfirmed;
       }
       _fencingActive = false;
@@ -781,6 +892,8 @@ final class PracticeAudioLease {
     if (_phase != PracticeAudioLeasePhase.blockedUnconfirmed) {
       return Future.value(PracticeAudioReleaseStatus.busy);
     }
+    final late = _lateClose;
+    if (late != null) return _awaitLateClose(late);
     if (_nativePending != 0) {
       return Future.value(PracticeAudioReleaseStatus.pendingNative);
     }
@@ -788,6 +901,25 @@ final class PracticeAudioLease {
     ++_isolateEpoch;
     ++_generation;
     return _beginClose(recovery: true);
+  }
+
+  /// A retry during a late close: native already works on it, a second request
+  /// adds nothing. Waits up to [closeSettle], and retries when it failed.
+  Future<PracticeAudioReleaseStatus> _awaitLateClose(Object late) async {
+    var waited = Duration.zero;
+    while (true) {
+      await _readLateClose(late);
+      if (!identical(_lateClose, late) || waited >= closeSettle) break;
+      await Future<void>.delayed(closeSettlePoll);
+      waited += closeSettlePoll;
+    }
+    if (_phase != PracticeAudioLeasePhase.blockedUnconfirmed) {
+      return PracticeAudioReleaseStatus.confirmedClosed;
+    }
+    if (_lateClose == null) return recover();
+    return _nativePending != 0
+        ? PracticeAudioReleaseStatus.pendingNative
+        : PracticeAudioReleaseStatus.blockedUnconfirmed;
   }
 
   Future<bool> _closeAndVerify({
@@ -809,12 +941,17 @@ final class PracticeAudioLease {
           return false;
         }
         _lastNativeState = before;
-        final receipt = await _native(
+        // The retry may close on the native worker again, like closeAll.
+        final reply = await _native(
           () => _port.recoverAll(before.stateRevision),
         );
+        var receipt = await _settleClosing(reply, retry: true);
+        if (receipt.allClear && !reply.allClear) {
+          receipt = await _retryReceipt(receipt);
+        }
         _lastNativeState = receipt;
         if (!receipt.allClear) {
-          _block();
+          _blockAfter(receipt, retry: true);
           return false;
         }
       } else {
@@ -829,11 +966,14 @@ final class PracticeAudioLease {
           await _native(() => _port.closeAll(permit, reason)),
         );
         _lastNativeState = receipt;
-        if (!receipt.allClear ||
-            receipt.ownerToken != permit.ownerToken ||
+        if (receipt.ownerToken != permit.ownerToken ||
             receipt.engineGeneration != permit.engineGeneration ||
             receipt.stateRevision <= permit.stateRevision) {
           _block();
+          return false;
+        }
+        if (!receipt.allClear) {
+          _blockAfter(receipt);
           return false;
         }
       }
@@ -878,7 +1018,10 @@ final class PracticeAudioLease {
     if (identical(_isolateOwner, this)) _isolateOwner = null;
   }
 
-  void _block() => _phase = PracticeAudioLeasePhase.blockedUnconfirmed;
+  void _block() {
+    _phase = PracticeAudioLeasePhase.blockedUnconfirmed;
+    _lateClose = null;
+  }
 }
 
 String _newLeaseId() {

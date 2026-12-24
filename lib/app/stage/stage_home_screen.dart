@@ -2146,7 +2146,7 @@ class _StageHomeScreenState extends State<StageHomeScreen>
       child: ListenableBuilder(
         listenable: c,
         builder: (context, _) =>
-            MetronomeBeatView(state: c.beat, beatsPerBar: c.score.beatsPerBar),
+            MetronomeBeatView(state: c.beat, beatsPerBar: c.clicksAtEntry),
       ),
     );
   }

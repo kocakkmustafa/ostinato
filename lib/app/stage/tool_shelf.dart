@@ -109,7 +109,7 @@ class ToolShelf extends StatelessWidget {
                   listenable: c,
                   builder: (context, _) => MetronomeBeatView(
                     state: c.beat,
-                    beatsPerBar: c.score.beatsPerBar,
+                    beatsPerBar: c.clicksAtEntry,
                   ),
                 ),
               ),
@@ -158,7 +158,7 @@ class ToolShelf extends StatelessWidget {
                               : Text(
                                   ltrRun(
                                     context,
-                                    '${loop.first + 1}–${loop.last + 1}',
+                                    '${c.score.barNumber(loop.first)}–${c.score.barNumber(loop.last)}',
                                   ),
                                 ),
                           value: loop != null,
@@ -182,7 +182,7 @@ class ToolShelf extends StatelessWidget {
                                 divisions: bars - 1,
                                 semanticFormatterCallback: (v) =>
                                     '${uiText(context, StageCopy.loop)} '
-                                    '${v.round() + 1}',
+                                    '${c.score.barNumber(v.round())}',
                                 values: RangeValues(
                                   loop.first.toDouble(),
                                   loop.last.toDouble(),
