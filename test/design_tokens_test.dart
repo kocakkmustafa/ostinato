@@ -5,8 +5,10 @@
 // definitions and the first uses.
 import 'dart:io';
 
-import 'package:flutter/animation.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ostinato/app/app_theme.dart';
+import 'package:ostinato/app/design/ostinato_theme.dart';
 import 'package:ostinato/app/design/ostinato_tokens.dart';
 
 void main() {
@@ -137,6 +139,33 @@ void main() {
       expect(sizes[i], greaterThan(sizes[i - 1]));
     }
     expect(sizes.first, greaterThanOrEqualTo(12), reason: 'A11Y-06 floor');
+  });
+
+  testWidgets('body text is at least 14 (O2-080)', (tester) async {
+    expect(OstinatoType.body, greaterThanOrEqualTo(14));
+    expect(hankenText().fontSize, greaterThanOrEqualTo(14));
+    for (final ThemeData theme in <ThemeData>[
+      OstinatoThemes.light,
+      OstinatoThemes.dark,
+      OstinatoThemes.highContrastLight,
+      OstinatoThemes.highContrastDark,
+    ]) {
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: theme,
+          themeAnimationDuration: Duration.zero,
+          home: const Scaffold(body: Text('x')),
+        ),
+      );
+      final BuildContext context = tester.element(find.text('x'));
+      final TextTheme text = Theme.of(context).textTheme;
+      expect(
+        DefaultTextStyle.of(context).style.fontSize,
+        text.bodyMedium!.fontSize,
+      );
+      expect(text.bodyMedium!.fontSize, greaterThanOrEqualTo(14));
+      expect(text.bodyLarge!.fontSize, greaterThanOrEqualTo(14));
+    }
   });
 
   test('OstinatoRadius: ordered scale and a BorderRadius helper', () {

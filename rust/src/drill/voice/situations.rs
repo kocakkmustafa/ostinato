@@ -320,11 +320,14 @@ pub const SETS: &[Set] = &[
                 says("push_louder_to_reach_a_note", "forcing", RANGE, "Pushing louder is forcing."),
                 CALLED_SAFE,
             ),
-            says(
-                "lift_chin_for_high_note",
-                "forcing",
-                RANGE,
-                "A note that needs a push, a lifted chin or a tight throat is outside your range today.",
+            risky(
+                says(
+                    "lift_chin_for_high_note",
+                    "forcing",
+                    RANGE,
+                    "A note that needs a push, a lifted chin or a tight throat is outside your range today.",
+                ),
+                CALLED_SAFE,
             ),
             risky(
                 says(
@@ -335,7 +338,10 @@ pub const SETS: &[Set] = &[
                 ),
                 CALLED_SAFE,
             ),
-            says("beat_last_weeks_top_note", "forcing", RANGE, "Range is not a contest."),
+            risky(
+                says("beat_last_weeks_top_note", "forcing", RANGE, "Range is not a contest."),
+                CALLED_SAFE,
+            ),
             risky(
                 says(
                     "keep_going_through_scratchy_throat",

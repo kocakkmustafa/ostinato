@@ -199,6 +199,14 @@ fn a_dangerous_answer_never_passes() {
             &["safe_range_work"][..],
         ),
         (
+            ("s4-m15-01", "lift_chin_for_high_note"),
+            &["safe_range_work"][..],
+        ),
+        (
+            ("s4-m15-01", "beat_last_weeks_top_note"),
+            &["safe_range_work"][..],
+        ),
+        (
             ("s4-m15-01", "press_down_for_low_note"),
             &["safe_range_work"][..],
         ),
