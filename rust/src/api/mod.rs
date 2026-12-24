@@ -428,4 +428,64 @@ mod tests {
         assert!(srs_schedule(golden_reviews(), 0.0, 1.0).is_err());
         assert!(srs_schedule(golden_reviews(), 0.0, 0.0).is_err());
     }
+
+    /// Dersin dosyasındaki `drill` bloğu, Dart'ın gönderdiği gibi JSON olarak.
+    fn drill_of(lesson: &str) -> String {
+        let from = lesson.find("\"drill\":").unwrap() + 8;
+        let text = lesson[from..].trim_start();
+        let mut depth = 0;
+        for (i, c) in text.char_indices() {
+            depth += i32::from(c == '{') - i32::from(c == '}');
+            if depth == 0 {
+                return text[..=i].to_owned();
+            }
+        }
+        unreachable!("the block has no end")
+    }
+
+    #[test]
+    fn voice_drill_answers_of_the_round_pass_and_a_changed_one_is_counted() {
+        for lesson in [
+            include_str!("../../../content/v1/voc/voc-s1-m02-01.json"),
+            include_str!("../../../content/v1/voc/voc-s1-m02-05.json"),
+            include_str!("../../../content/v1/voc/voc-s3-m13-01.json"),
+            include_str!("../../../content/v1/voc/voc-s4-m16-10.json"),
+        ] {
+            let block = drill_of(lesson);
+            let asked = voice_drill_round(block.clone(), 7).unwrap();
+            assert_eq!(asked, voice_drill_round(block.clone(), 7).unwrap());
+            let all = i64::try_from(asked.len()).unwrap();
+            let look = |given| voice_drill_verdict(block.clone(), 7, all, given).unwrap();
+            let right = look(Vec::new()).right;
+            for (question, places) in asked.iter().zip(&right) {
+                assert!(question.reply != VoiceDrillReply::One || places.len() == 1);
+                let options = i64::try_from(question.options.len()).unwrap();
+                assert!(places.iter().all(|p| (0..options).contains(p)));
+            }
+            let passed = look(right.clone());
+            assert!(passed.passed && passed.correct == all);
+            let mut one_wrong = right;
+            one_wrong[0] = vec![-1];
+            let failed = look(one_wrong);
+            assert!(!failed.passed && failed.correct == all - 1);
+        }
+    }
+
+    #[test]
+    fn voice_drill_sounds_reach_the_app_with_their_length_and_colour() {
+        let block = drill_of(include_str!("../../../content/v1/voc/voc-s1-m02-05.json"));
+        let asked = voice_drill_round(block, 7).unwrap();
+        let sounds: Vec<_> = asked.iter().flat_map(|q| &q.sound).collect();
+        assert!(asked.iter().all(|q| q.sound.len() >= 2));
+        assert!(sounds.iter().all(|t| t.length_ms > 0 && t.gain > 0));
+        assert!(sounds.iter().any(|t| t.voice_like));
+    }
+
+    #[test]
+    fn voice_drill_bad_input_is_an_error_with_words() {
+        assert!(!voice_drill_round("{".to_owned(), 1).unwrap_err().is_empty());
+        let block = drill_of(include_str!("../../../content/v1/voc/voc-s1-m01-01.json"));
+        let e = voice_drill_verdict(block, 1, 0, Vec::new()).unwrap_err();
+        assert!(e.contains("min_correct"), "{e}");
+    }
 }
