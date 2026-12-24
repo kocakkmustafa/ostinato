@@ -51,7 +51,7 @@
   "selfCheck": [],
   "commonErrors": [
     {
-      "error": { "en": "On time, but early after the half note.", "tr": "Zamanında, ama ikilikten sonra erken." },
+      "error": { "en": "Correct, but early after the half note.", "tr": "Doğru, ama ikilikten sonra erken." },
       "fix": {
         "en": "Say 'two' out loud on the second beat of the half note before you clap again.",
         "tr": "Yeniden alkışlamadan önce ikiliğin ikinci vuruşunda sesli olarak 'iki' de."
@@ -65,7 +65,7 @@
       }
     },
     {
-      "error": { "en": "On time, but late on the second eighth.", "tr": "Zamanında, ama ikinci sekizlikte geç." },
+      "error": { "en": "Correct, but late on the second eighth.", "tr": "Doğru, ama ikinci sekizlikte geç." },
       "fix": {
         "en": "Say 'and' out loud and clap on it; it sits exactly halfway between two clicks.",
         "tr": "'Ve'yi yüksek sesle söyle ve üstüne alkışla; tam iki klik arasının ortasındadır."

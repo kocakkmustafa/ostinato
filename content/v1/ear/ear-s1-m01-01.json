@@ -47,7 +47,7 @@
   ],
   "commonErrors": [
     {
-      "error": { "en": "On time, but early on most beats.", "tr": "Zamanında, ama çoğu vuruşta erken." },
+      "error": { "en": "Correct, but early on most beats.", "tr": "Doğru, ama çoğu vuruşta erken." },
       "fix": { "en": "You are anticipating the beat; wait for it and clap right on it.", "tr": "Vuruştan önce davranıyorsun; onu bekle ve tam üstüne alkışla." }
     },
     {

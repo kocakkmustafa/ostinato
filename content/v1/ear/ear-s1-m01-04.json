@@ -57,14 +57,14 @@
   ],
   "commonErrors": [
     {
-      "error": { "en": "On time, but early after the long sound.", "tr": "Zamanında, ama uzun sesten sonra erken." },
+      "error": { "en": "Correct, but early after the long sound.", "tr": "Doğru, ama uzun sesten sonra erken." },
       "fix": {
         "en": "Count the long sound out loud, 'three, four', then clap on the next 'one'.",
         "tr": "Uzun sesi yüksek sesle say, 'üç, dört', sonra sıradaki 'bir'de alkışla."
       }
     },
     {
-      "error": { "en": "On time, but late on the two quick claps.", "tr": "Zamanında, ama iki hızlı alkışta geç." },
+      "error": { "en": "Correct, but late on the two quick claps.", "tr": "Doğru, ama iki hızlı alkışta geç." },
       "fix": {
         "en": "Think 'one-and': the second clap lands exactly halfway to the next click.",
         "tr": "'Bir-ve' diye düşün: ikinci alkış sonraki kliğe giden yolun tam ortasına düşer."

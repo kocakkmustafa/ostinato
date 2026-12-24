@@ -56,7 +56,7 @@
     },
     {
       "error": { "en": "Different chord: one string not heard.", "tr": "Farklı akor: bir tel duyulmadı." },
-      "fix": { "en": "The fingers landed late on beat 1. Move on the 'and' of 4 and place the root finger first.", "tr": "Parmaklar 1. vuruşa geç yetişti. 4'ün 've'sinde hareket et ve önce kök parmağını yerleştir." }
+      "fix": { "en": "The fingers landed late on beat 1. Move on the 'and' of 4; for G and C, place the root finger first.", "tr": "Parmaklar 1. vuruşa geç yetişti. 4'ün 've'sinde hareket et; G ve C'de önce kök parmağını yerleştir." }
     }
   ],
   "adaptation": {

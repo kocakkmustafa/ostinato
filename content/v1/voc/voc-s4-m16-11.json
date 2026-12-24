@@ -97,8 +97,8 @@
         "tr": "Farklı nota: ♭5 yarım ses yüksek."
       },
       "fix": {
-        "en": "In bars 3 and 9, ♭5 sits between 4 and 5. Take the smallest step from 4.",
-        "tr": "3. ve 9. ölçüde ♭5, 4 ile 5 arasındadır. 4'ten en küçük adımı at."
+        "en": "♭5 sits between 4 and 5. In bar 3, take the smallest step up from 4; in bar 9, the smallest step down from 5.",
+        "tr": "♭5, 4 ile 5 arasındadır. 3. ölçüde 4'ten en küçük adımla çık, 9. ölçüde 5'ten en küçük adımla in."
       }
     },
     {

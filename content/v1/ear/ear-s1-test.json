@@ -213,7 +213,7 @@
   "selfCheck": [],
   "commonErrors": [
     {
-      "error": { "en": "On time, but early at ♩=60.", "tr": "Zamanında, ama ♩=60'ta erken." },
+      "error": { "en": "Correct, but early at ♩=60.", "tr": "Doğru, ama ♩=60'ta erken." },
       "fix": {
         "en": "Slow tempos invite rushing. Count '1-and' inside each beat and clap on the number.",
         "tr": "Yavaş tempo acele ettirir. Her vuruşun içinde '1-ve' say ve sayıda alkışla."

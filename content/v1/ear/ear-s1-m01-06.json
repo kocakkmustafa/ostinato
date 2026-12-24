@@ -53,14 +53,14 @@
   "selfCheck": [],
   "commonErrors": [
     {
-      "error": { "en": "On time, but early at ♩=60.", "tr": "Zamanında, ama ♩=60'ta erken." },
+      "error": { "en": "Correct, but early at ♩=60.", "tr": "Doğru, ama ♩=60'ta erken." },
       "fix": {
         "en": "Slow tempos invite rushing. Count '1-and' inside each beat and clap on the number.",
         "tr": "Yavaş tempo acele ettirir. Her vuruşun içinde '1-ve' say ve sayıda alkışla."
       }
     },
     {
-      "error": { "en": "On time, but late on the two quick claps.", "tr": "Zamanında, ama iki hızlı alkışta geç." },
+      "error": { "en": "Correct, but late on the two quick claps.", "tr": "Doğru, ama iki hızlı alkışta geç." },
       "fix": {
         "en": "Think 'one-and': the second clap lands exactly halfway to the next click.",
         "tr": "'Bir-ve' diye düşün: ikinci alkış sonraki kliğe giden yolun tam ortasına düşer."

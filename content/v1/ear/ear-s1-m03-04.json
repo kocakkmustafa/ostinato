@@ -69,7 +69,7 @@
       }
     },
     {
-      "error": { "en": "On time, but early at the start of a new bar.", "tr": "Zamanında, ama yeni ölçünün başında erken." },
+      "error": { "en": "Correct, but early at the start of a new bar.", "tr": "Doğru, ama yeni ölçünün başında erken." },
       "fix": {
         "en": "A bar line is not a pause or a jump; the count simply goes '4, 1'.",
         "tr": "Ölçü çizgisi bir duraklama ya da atlama değildir; sayım yalnızca '4, 1' diye sürer."
