@@ -47,7 +47,7 @@ void main() {
       'transport-api': '3.0.0',
       'transport-runtime': '3.1.8',
       'transport-backend-cct': '3.1.8',
-      'billing': '8.0.0',
+      'billing': '9.1.0',
       'tasks-core': '0.10.29',
     });
   });
