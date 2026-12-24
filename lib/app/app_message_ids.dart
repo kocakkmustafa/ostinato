@@ -4449,6 +4449,7 @@ const appMessageIds = <(String, String), String>{
   ("Split the triad between the hands: the left hand plays the root low, the right hand plays the third and the fifth.", "Üçlüyü eller arasında paylaştır: sol el kökü pesten, sağ el üçlüyü ve beşliyi çalar."): "5c886380c59f65e9",
   ("Chromatic across six strings", "Altı telde kromatik"): "5c8f36b3371f0ba5",
   ("This checkpoint joins the barre chords from this module in one original 16-bar progression.", "Bu geçiş, bu modülün barre akorlarını özgün 16 ölçülük bir ilerlemede birleştirir."): "5c95fedf5ab786ad",
+  ("A step", "Basamak"): "5c9875e50fa2fa74",
   ("Every attempt uses new material, and you can take the parts in separate sessions.", "Her denemede malzeme yenidir; bölümleri ayrı oturumlarda yapabilirsin."): "5c9dfa1796123032",
   ("Connect a keyboard over Bluetooth", "Bluetooth ile klavye bağla"): "5ca392d6c19d1276",
   ("Palm-muted eighths, two bars of B♭ and two bars of C, at ♩=90 and ♩=55, with click.", "Palm mute sekizlikler, iki ölçü B♭ ve iki ölçü C, ♩=90 ve ♩=55, klikle."): "5ca8638f1bf72e96",

@@ -64,7 +64,7 @@ content/ui/v1-home.json 20
 
 content/ui/v1-paywall.json 4
 
-content/ui/voice-drill.json 105
+content/ui/voice-drill.json 106
 
 content/ui/voice-parts.json 58
 
