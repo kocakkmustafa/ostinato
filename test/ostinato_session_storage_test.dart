@@ -249,7 +249,7 @@ void main() {
     expect(marker.signedOut, isTrue);
   });
 
-  test('a second note that cannot be written does not cost the first', () async {
+  test('a second note that fails does not cost the first', () async {
     marker.set = true;
     final storage = (await choose())!;
     await storage.initialize();
