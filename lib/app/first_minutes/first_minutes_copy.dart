@@ -205,8 +205,8 @@ abstract final class FirstMinutesCopy {
 abstract final class StageIntroCopy {
   static const UiCopy title = ('Home has changed', 'Ana ekran değişti');
   static const UiCopy body = (
-    'Home now opens on the lesson you continue. Tap “Play” to start. Other practice is under “Another practice”, your progress under “My path”, and the metronome and loop under “Tools”.',
-    'Ana ekran artık devam ettiğin dersle açılır. Başlamak için “Çal”a dokun. Diğer çalışmalar “Başka çalış”ta, ilerlemen “Yolum”da, metronom ve döngü “Araçlar”da.',
+    'Home now opens on a guitar lesson. Tap “Play” to start. Other practice, including ear training, is under “Another practice”, your guitar progress under “My path”, and the metronome and loop under “Tools”.',
+    'Ana ekran artık bir gitar dersiyle açılır. Başlamak için “Çal”a dokun. Kulak eğitimi ve diğer çalışmalar “Başka çalış”ta, gitar ilerlemen “Yolum”da, metronom ve döngü “Araçlar”da.',
   );
   static const UiCopy dismiss = ('Got it', 'Anladım');
 

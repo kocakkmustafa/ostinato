@@ -19,8 +19,8 @@
       "tr": "Basamaklar ilk do'ndan sayılır; bu yüzden yeni tonlarda arızalar olur (b2-4-b6). Sen her yeni tonda yine do-mi-sol diye düşün."
     },
     {
-      "en": "In the rest between rounds, listen to the new do and hum it once.",
-      "tr": "Turlar arasındaki susta yeni do'yu dinle ve bir kez mırıldan."
+      "en": "Before each new round, hear the new do in your head.",
+      "tr": "Her yeni turdan önce yeni do'yu kafanda duy."
     },
     {
       "en": "The app keeps all five keys inside your comfortable range. If a round feels high, skip it and sing the next one.",
@@ -38,8 +38,8 @@
     "measurement": ["M"],
     "engineSteps": ["A5"],
     "task": {
-      "en": "Sing 1-3-5-3-1 on 'la' or in solfège. Before each round, listen to the new do. Five rounds: up a half step twice, then back down twice. Sing in your own octave.",
-      "tr": "1-3-5-3-1'i 'la' ile ya da solfejle söyle. Her turdan önce yeni do'yu dinle. Beş tur: iki kez yarım ses yukarı, sonra iki kez geri aşağı. Kendi oktavında söyle."
+      "en": "Sing 1-3-5-3-1 on 'la' or in solfège. Before each round, hear the new do in your head. Five rounds: up a half step twice, then back down twice. Sing in your own octave.",
+      "tr": "1-3-5-3-1'i 'la' ile ya da solfejle söyle. Her turdan önce yeni do'yu kafanda duy. Beş tur: iki kez yarım ses yukarı, sonra iki kez geri aşağı. Kendi oktavında söyle."
     },
     "sequence": "1-3-5-3-1 | b2-4-b6-4-b2 | 2-#4-6-#4-2 | b2-4-b6-4-b2 | 1-3-5-3-1",
     "pass": { "levelDefault": true }

@@ -57,6 +57,11 @@
       "tr": "Bu bölüm geçilmeyi bekliyor. Sakince yeniden söyle ya da önce başka bir bölümü yap."
     },
     {
+      "id": "blockedToday",
+      "en": "A note of this part is left out for today, so the part cannot pass with these notes. You can take another part now, or try this one again tomorrow.",
+      "tr": "Bu bölümün bir notası bugünlük atlanıyor; bu yüzden bölüm bu notalarla geçilemez. Şimdi başka bir bölümü yapabilir ya da bunu yarın yeniden deneyebilirsin."
+    },
+    {
       "id": "needsMic",
       "en": "Without the microphone nothing is compared, so this part stays open.",
       "tr": "Mikrofon olmadan karşılaştırma yapılmaz; bu yüzden bu bölüm açık kalır."

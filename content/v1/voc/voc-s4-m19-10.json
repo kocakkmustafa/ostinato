@@ -49,8 +49,8 @@
       "A5"
     ],
     "task": {
-      "en": "Read Concone's Lesson No. 5 on screen: 32 bars in 4/4, mostly half and whole notes. Listen to the sample, then sing it on 'ah', phrase by phrase first, then the whole lesson at ♩=72. Breathe at the marks, and anywhere else you need to. Start at ♩=50 if you like; the goal is ♩=72. Sing in your own octave.",
-      "tr": "Ekranda Concone'nin 5 numaralı dersini oku: 4/4'lük 32 ölçü, çoğu ikilik ve birlik nota. Örneği dinle, sonra onu 'a' ile, önce cümle cümle, sonra bütün dersi ♩=72'de söyle. İşaretli yerlerde ve ihtiyaç duyduğun her yerde nefes al. İstersen ♩=50'de başla; hedef ♩=72. Kendi oktavında söyle."
+      "en": "Read Concone's Lesson No. 5 on screen: 32 bars in 4/4, mostly half and whole notes. Listen to the sample, then sing it on 'ah', phrase by phrase first, then the whole lesson at ♩=72. Breathe at the marks, and anywhere else you need to. The goal is ♩=72. Sing in your own octave.",
+      "tr": "Ekranda Concone'nin 5 numaralı dersini oku: 4/4'lük 32 ölçü, çoğu ikilik ve birlik nota. Örneği dinle, sonra onu 'a' ile, önce cümle cümle, sonra bütün dersi ♩=72'de söyle. İşaretli yerlerde ve ihtiyaç duyduğun her yerde nefes al. Hedef ♩=72. Kendi oktavında söyle."
     },
     "tempo": {
       "open": 72,
@@ -76,10 +76,6 @@
     {
       "en": "The last phrases stayed as easy as the first ones.",
       "tr": "Son cümleler ilk cümleler kadar rahat kaldı."
-    },
-    {
-      "en": "My line matched the reference at the slow tempo.",
-      "tr": "Dizim yavaş tempoda referansla aynıydı."
     },
     {
       "en": "I sang without straining.",

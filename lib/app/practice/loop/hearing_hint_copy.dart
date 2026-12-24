@@ -15,7 +15,7 @@ abstract final class HearingHintCopy {
   );
   static const UiCopy micMode = (
     'Voice Isolation may be filtering your instrument out: set Mic Mode to Standard in Control Center.',
-    'Ses Yalıtımı enstrümanını süzüyor olabilir: Denetim Merkezi’nde Mikrofon Modu’nu Standart yap.',
+    'Ses İzolasyonu enstrümanını süzüyor olabilir: Denetim Merkezi’nde Mikrofon Modu’nu Standart yap.',
   );
   static const UiCopy headsetMic = (
     "A headset microphone is in use, and the phone's own microphone hears you better · unplug the headset or turn off Bluetooth.",

@@ -47,7 +47,7 @@ String setupWarningText(BuildContext context, SetupWarning w) => switch (w) {
   SetupWarning.voiceIsolation => localized(
     context,
     'Mic Mode is Voice Isolation: it filters the guitar out. Control Center › Mic Mode › Standard.',
-    'Mikrofon Modu Ses Yalıtımı: gitarı süzüp atar. Denetim Merkezi › Mikrofon Modu › Standart.',
+    'Mikrofon Modu Ses İzolasyonu: gitarı süzüp atar. Denetim Merkezi › Mikrofon Modu › Standart.',
   ),
   SetupWarning.wideSpectrum => localized(
     context,

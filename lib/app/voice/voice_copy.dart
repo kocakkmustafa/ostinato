@@ -102,6 +102,10 @@ abstract final class VoiceCopy {
     'Read the lesson and listen; it counts as done. You can come back to sing it later.',
     'Dersi oku ve dinle; yapılmış sayılır. Söylemek için sonra geri dönebilirsin.',
   );
+  static const UiCopy withoutNoteQuestions = (
+    'Read the lesson and listen, then pass its questions on the lesson page: after that it counts as done. You can come back to sing it later.',
+    'Dersi oku ve dinle, sonra ders sayfasındaki soruları geç: ondan sonra yapılmış sayılır. Söylemek için sonra geri dönebilirsin.',
+  );
   static const UiCopy askFeeling = ('How did that feel?', 'Nasıl hissettirdi?');
   static const UiCopy feltEasy = ('Easy', 'Kolay');
   static const UiCopy feltOneNote = (
@@ -172,6 +176,12 @@ abstract final class VoiceCopy {
   static const UiCopy noMic = (
     'Your voice cannot be followed here: this needs the built-in microphone, without headphones. You can still hear the sample and sing along softly; nothing is measured.',
     'Sesin burada izlenemiyor: bunun için kulaklıksız, dahili mikrofon gerekir. Yine de örneği dinleyip yumuşakça söyleyebilirsin; hiçbir şey ölçülmez.',
+  );
+
+  /// As `TunerCopy.phaseDenied`, with the button of this page ([start]).
+  static const UiCopy micDenied = (
+    'Microphone permission is missing. Tap “Start singing” and allow it when the phone asks. Lessons work without it.',
+    'Mikrofon izni yok. “Söylemeye başla”ya dokun, telefon sorunca izin ver. Dersler mikrofonsuz da çalışır.',
   );
   static const UiCopy withoutMic = (
     'Sing without the microphone',
@@ -320,6 +330,7 @@ abstract final class VoiceCopy {
     needsRange,
     withoutSinging,
     withoutNote,
+    withoutNoteQuestions,
     askFeeling,
     feltEasy,
     feltOneNote,
@@ -343,6 +354,7 @@ abstract final class VoiceCopy {
     again,
     notEnough,
     noMic,
+    micDenied,
     withoutMic,
     click,
     hearDrone,
