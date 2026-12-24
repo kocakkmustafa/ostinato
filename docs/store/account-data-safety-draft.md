@@ -103,7 +103,7 @@ akışı ve son paket/SDK gizlilik raporu ayrı kabul kapılarıdır.
 | Satın alma geçmişi (2026-10-26) | Evet; mağaza satın alma kanıtı Motion sunucusuna (`motion-verify-purchase`) gider, mağaza bildirimleri hak kaydını günceller | Aboneliği doğrulamak, erişim vermek, Motion+ denemesini hesap başına bir kez sunmak | Evet |
 | Uygulama başına son kullanım günü (2026-12-24) | Sunucuda oluşur: üyelik sorusu gelince hesap, uygulama adı ve gün yazılır; canlıda henüz değil | Kullanılan hesabı onaysız hesap temizliğinden korumak | Evet |
 | Şifre | Auth isteğinde sunucuya gider; uygulama geçmişine yazılmaz | Kayıt, giriş, şifre değiştirme | Evet |
-| Kamera görüntüsü ve kare ölçümü | Hayır | Cihazdaki canlı çalışma | Yerel, sunucuda yok |
+| Kamera görüntüsü ve kare ölçümü | Hayır | Yedi gitar dersinin isteğe bağlı kamera bölümü, cihazda | Yerel, sunucuda yok |
 | İsteğe bağlı mikrofonun ham sesi | Hayır | Yaklaşık tek gitar notası/Hz/cents gözlemi | Nota gözleminde yalnız sınırlı RAM. İsteğe bağlı "Listen to my own recording" açıksa son ölçülü tur cihazda geçici dosyadır. Upload veya hesap kaydı yok |
 | Gitar kursu ilerlemesi | Hayır | Görüldü, çalışıldı ve kullanıcı beyanıyla tamamlandı durumları | Konuk/hesap kapsamına ayrılmış yerel JSON; Motion hesabına senkronize edilmez |
 | Seans özeti/geçmişi | Hayır | Bu cihazdaki geçmiş | Yerel, hesap dizinine ayrılmış |

@@ -544,6 +544,7 @@ class CheckCoverageTest(unittest.TestCase):
         "lib/app/membership_copy.dart",
         "lib/app/midi/midi_keyboard_copy.dart",
         "lib/app/parental_consent/parental_consent_copy.dart",
+        "lib/app/piano/piano_copy.dart",
         "lib/app/practice/camera/camera_lesson_copy.dart",
         "lib/app/practice/loop/ghost_screen_copy.dart",
         "lib/app/practice/loop/listen_try_fix_copy.dart",

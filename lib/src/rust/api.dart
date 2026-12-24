@@ -6,10 +6,9 @@
 // ignore_for_file: invalid_use_of_internal_member, unused_import, unnecessary_import
 
 import 'frb_generated.dart';
-
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 
-// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`
+// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`
 
 /// Değerlendirme geçmişini FSRS-6 ile baştan oynatır ve bugünkü durumu verir
 /// (OST-080 dilim 2). Saf: saat ve rastgelelik yok; "şimdi" girdidir.
@@ -108,6 +107,290 @@ VoiceDrillVerdict voiceDrillVerdict({
   minCorrect: minCorrect,
   given: given,
 );
+
+/// Basışları dersin iki el çizelgesine göre yargılar. Basış listesi boşsa rapor
+/// çizelgenin kendisidir (ekran için).
+///
+/// # Errors
+/// Okunmayan el satırı, bozuk basış, tempo ya da düzey: açıklayıcı ileti.
+KeyRunReport judgeKeyRun({required KeyRunInput input}) =>
+    RustLib.instance.api.crateApiJudgeKeyRun(input: input);
+
+/// `set` kümesinden `count` soru; parametreler `drill/lesson_sets.rs`.
+///
+/// # Errors
+/// Bu parametrelerle soru kurulamıyor; ileti yalnız geliştirici içindir.
+List<LessonDrillQuestion> lessonDrill({
+  required String set_,
+  required List<String> pool,
+  required List<String> keys,
+  required PlatformInt64 count,
+  required PlatformInt64 seed,
+}) => RustLib.instance.api.crateApiLessonDrill(
+  set_: set_,
+  pool: pool,
+  keys: keys,
+  count: count,
+  seed: seed,
+);
+
+enum KeyNoteLength { right, short, long }
+
+enum KeyNoteStatus { pending, hit, missing }
+
+/// Bir çalışın bütün girdisi. Anlar aynı tek yönlü saattendir (ms).
+class KeyRunInput {
+  /// Dersin `practice.hands` satırları; en az biri dolu.
+  final String? right;
+  final String? left;
+  final List<KeyRunPress> presses;
+
+  /// Boşsa serbest tempo: yalnız sıra ve birliktelik yargılanır.
+  final double? bpm;
+
+  /// 0. vuruşun anı.
+  final double startMs;
+
+  /// Çalma sürüyorsa şimdiki an; bittiyse boş.
+  final double? nowMs;
+
+  /// 1–4.
+  final PlatformInt64 level;
+
+  /// Ses gecikmesi ölçülmüş mü; ölçülmemişse sabit kayma düşülür.
+  final bool calibrated;
+
+  const KeyRunInput({
+    this.right,
+    this.left,
+    required this.presses,
+    this.bpm,
+    required this.startMs,
+    this.nowMs,
+    required this.level,
+    required this.calibrated,
+  });
+
+  @override
+  int get hashCode =>
+      right.hashCode ^
+      left.hashCode ^
+      presses.hashCode ^
+      bpm.hashCode ^
+      startMs.hashCode ^
+      nowMs.hashCode ^
+      level.hashCode ^
+      calibrated.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is KeyRunInput &&
+          runtimeType == other.runtimeType &&
+          right == other.right &&
+          left == other.left &&
+          presses == other.presses &&
+          bpm == other.bpm &&
+          startMs == other.startMs &&
+          nowMs == other.nowMs &&
+          level == other.level &&
+          calibrated == other.calibrated;
+}
+
+/// Dersin bir tuşu ve yargısı.
+class KeyRunNote {
+  /// `KeyRunReport::strikes` içindeki sırası.
+  final PlatformInt64 strike;
+  final PlatformInt64 midi;
+  final bool leftHand;
+  final double startBeat;
+  final double holdBeats;
+  final KeyNoteStatus status;
+
+  /// `KeyRunInput::presses` içindeki sırası.
+  final PlatformInt64? press;
+
+  /// Negatif = erken.
+  final double? timingMs;
+  final bool? onTime;
+  final double? heldMs;
+  final KeyNoteLength? length;
+
+  const KeyRunNote({
+    required this.strike,
+    required this.midi,
+    required this.leftHand,
+    required this.startBeat,
+    required this.holdBeats,
+    required this.status,
+    this.press,
+    this.timingMs,
+    this.onTime,
+    this.heldMs,
+    this.length,
+  });
+
+  @override
+  int get hashCode =>
+      strike.hashCode ^
+      midi.hashCode ^
+      leftHand.hashCode ^
+      startBeat.hashCode ^
+      holdBeats.hashCode ^
+      status.hashCode ^
+      press.hashCode ^
+      timingMs.hashCode ^
+      onTime.hashCode ^
+      heldMs.hashCode ^
+      length.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is KeyRunNote &&
+          runtimeType == other.runtimeType &&
+          strike == other.strike &&
+          midi == other.midi &&
+          leftHand == other.leftHand &&
+          startBeat == other.startBeat &&
+          holdBeats == other.holdBeats &&
+          status == other.status &&
+          press == other.press &&
+          timingMs == other.timingMs &&
+          onTime == other.onTime &&
+          heldMs == other.heldMs &&
+          length == other.length;
+}
+
+/// Bir tuş basışı.
+class KeyRunPress {
+  final PlatformInt64 midi;
+  final double downMs;
+
+  /// Öğrencinin bırakışı. Bırakmayı uygulama yazdıysa BOŞ: süre yargılanmaz.
+  final double? upMs;
+
+  const KeyRunPress({required this.midi, required this.downMs, this.upMs});
+
+  @override
+  int get hashCode => midi.hashCode ^ downMs.hashCode ^ upMs.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is KeyRunPress &&
+          runtimeType == other.runtimeType &&
+          midi == other.midi &&
+          downMs == other.downMs &&
+          upMs == other.upMs;
+}
+
+class KeyRunReport {
+  final List<KeyRunNote> notes;
+  final List<KeyRunStrike> strikes;
+
+  /// Hiçbir hedefe uymayan basışların sıraları.
+  final Int32List extra;
+  final PlatformInt64 beatsPerBar;
+  final double totalBeats;
+
+  const KeyRunReport({
+    required this.notes,
+    required this.strikes,
+    required this.extra,
+    required this.beatsPerBar,
+    required this.totalBeats,
+  });
+
+  @override
+  int get hashCode =>
+      notes.hashCode ^
+      strikes.hashCode ^
+      extra.hashCode ^
+      beatsPerBar.hashCode ^
+      totalBeats.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is KeyRunReport &&
+          runtimeType == other.runtimeType &&
+          notes == other.notes &&
+          strikes == other.strikes &&
+          extra == other.extra &&
+          beatsPerBar == other.beatsPerBar &&
+          totalBeats == other.totalBeats;
+}
+
+/// Birlikte basılacak notalar.
+class KeyRunStrike {
+  final PlatformInt64 notes;
+  final PlatformInt64 hits;
+  final double? spreadMs;
+  final bool? together;
+
+  /// Sol elin sağ elden gecikmesi; negatif = sol önde.
+  final double? leftLagMs;
+
+  const KeyRunStrike({
+    required this.notes,
+    required this.hits,
+    this.spreadMs,
+    this.together,
+    this.leftLagMs,
+  });
+
+  @override
+  int get hashCode =>
+      notes.hashCode ^
+      hits.hashCode ^
+      spreadMs.hashCode ^
+      together.hashCode ^
+      leftLagMs.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is KeyRunStrike &&
+          runtimeType == other.runtimeType &&
+          notes == other.notes &&
+          hits == other.hits &&
+          spreadMs == other.spreadMs &&
+          together == other.together &&
+          leftLagMs == other.leftLagMs;
+}
+
+/// Kalan altı dersin ekran sorusu (O2-143). Türe göre `values`: basış (`022000`), ton + derece, bölüm, tel
+/// numarası, doğru sıra, MIDI numarası ya da işaret.
+class LessonDrillQuestion {
+  final String kind;
+  final List<String> values;
+  final List<String> options;
+
+  /// `options` içindeki yeri.
+  final PlatformInt64 answer;
+
+  const LessonDrillQuestion({
+    required this.kind,
+    required this.values,
+    required this.options,
+    required this.answer,
+  });
+
+  @override
+  int get hashCode =>
+      kind.hashCode ^ values.hashCode ^ options.hashCode ^ answer.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is LessonDrillQuestion &&
+          runtimeType == other.runtimeType &&
+          kind == other.kind &&
+          values == other.values &&
+          options == other.options &&
+          answer == other.answer;
+}
 
 /// Dart `NoteJudgement`.
 class NoteJudgeAnswer {

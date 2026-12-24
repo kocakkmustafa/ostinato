@@ -18,6 +18,9 @@ mod progress;
 // Dart nota yargısı isteği ↔ `judge` türleri: çeviri (O2-145).
 mod note_run;
 
+// Piyano çalışı ↔ `practice` türleri: çeviri (O2-163).
+mod key_run;
+
 // OST-080 saf FSRS-6 zamanlayıcı çekirdeği: Dart'a AÇILMAZ.
 pub mod srs;
 

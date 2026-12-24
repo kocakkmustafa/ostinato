@@ -724,7 +724,9 @@ class PracticeResultScreen extends StatelessWidget {
               if (counts[r] != null)
                 Padding(
                   key: Key('result-reason-${r.name}'),
-                  padding: const EdgeInsets.symmetric(vertical: OstinatoSpace.hairPlus),
+                  padding: const EdgeInsets.symmetric(
+                    vertical: OstinatoSpace.hairPlus,
+                  ),
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [

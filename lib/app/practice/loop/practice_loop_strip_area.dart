@@ -16,6 +16,7 @@ import 'metronome_beat_view.dart';
 import 'practice_loop_guides.dart';
 import 'practice_score.dart';
 import 'practice_session_controller.dart';
+import 'practice_staff_strip.dart';
 import 'practice_tab_strip.dart';
 
 /// The beat view, calibration badge and flowing TAB card. View only.
@@ -49,7 +50,9 @@ class PracticeStripArea extends StatelessWidget {
     required SetupProfile? profile,
     required VoidCallback onCalibrate,
   }) => PracticeStripArea(
-    key: key,
+    // Siblings come and go above and below it; the learner's choices on the
+    // staff (O2-143) must outlive that.
+    key: key ?? const Key('practice-strip-area'),
     c: c,
     score: score,
     guides: view.guides,
@@ -214,48 +217,7 @@ class PracticeStripArea extends StatelessWidget {
             },
           ),
           const SizedBox(height: OstinatoSpace.sm),
-          if (stepHidesLine)
-            // 05h-3: yer tutucu dekoratiftir; ekran okuyucu bos alani hicbir
-            // sey olarak okumaz (gorsel olarak da bos). Basamak durumu ayri
-            // etiketli Hayalet kontrolunden okunur.
-            const ExcludeSemantics(
-              child: SizedBox(
-                key: Key('ghost-step-line-hidden'),
-                height: OstinatoSize.scoreStrip,
-              ),
-            )
-          else if (!guides.contains(Guide.notation) && !previewing)
-            Container(
-              key: const Key('ghost-line-hidden'),
-              height: OstinatoSize.scoreStrip,
-              alignment: Alignment.center,
-              padding: const EdgeInsets.all(OstinatoSpace.lg),
-              child: Text(
-                uiText(context, GhostScreenCopy.hiddenLine),
-                textAlign: TextAlign.center,
-                style: hankenText(
-                  size: OstinatoType.small,
-                  color: palette.textMuted,
-                ),
-              ),
-            )
-          else
-            SizedBox(
-              height: OstinatoSize.scoreStrip,
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(OstinatoRadius.md),
-                child: PracticeTabStrip(
-                  score: score,
-                  displayBeat: c.displayBeat,
-                  marks: c.marks,
-                  heldEvent: c.heldEvent,
-                  loop: c.loopRange,
-                  // A rhythm-only line is one lane of strokes, not six strings.
-                  guitar: !score.isRhythmOnly,
-                  showNoteNames: showNoteNames,
-                ),
-              ),
-            ),
+          _notation(context, palette),
           // Fixed height while the Recalling step is on, so the preview text
           // coming and going does not move what is below.
           if (previewWanted)
@@ -284,6 +246,71 @@ class PracticeStripArea extends StatelessWidget {
                   : null,
             ),
         ],
+      ),
+    );
+  }
+
+  /// The line of notes, or what stands in its place while the help level
+  /// hides it. Lessons read from a staff get the staff above the TAB.
+  Widget _notation(BuildContext context, OstinatoPalette palette) {
+    Widget? cover;
+    if (stepHidesLine) {
+      // 05h-3: yer tutucu dekoratiftir; ekran okuyucu bos alani hicbir
+      // sey olarak okumaz (gorsel olarak da bos). Basamak durumu ayri
+      // etiketli Hayalet kontrolunden okunur.
+      cover = const ExcludeSemantics(
+        child: SizedBox(
+          key: Key('ghost-step-line-hidden'),
+          height: OstinatoSize.scoreStrip,
+        ),
+      );
+    } else if (!guides.contains(Guide.notation) && !previewing) {
+      cover = Container(
+        key: const Key('ghost-line-hidden'),
+        height: OstinatoSize.scoreStrip,
+        alignment: Alignment.center,
+        padding: const EdgeInsets.all(OstinatoSpace.lg),
+        child: Text(
+          uiText(context, GhostScreenCopy.hiddenLine),
+          textAlign: TextAlign.center,
+          style: hankenText(
+            size: OstinatoType.small,
+            color: palette.textMuted,
+          ),
+        ),
+      );
+    }
+    final staff = score.staffBars;
+    if (staff != null) {
+      return PracticeStaffStrip(
+        score: score,
+        bars: staff,
+        displayBeat: c.displayBeat,
+        entryBeat: c.entryBeat,
+        moving: !c.canEditSettings,
+        marks: c.marks,
+        heldEvent: c.heldEvent,
+        loop: c.loopRange,
+        showNoteNames: showNoteNames,
+        controls: !previewing,
+        cover: cover,
+      );
+    }
+    if (cover != null) return cover;
+    return SizedBox(
+      height: OstinatoSize.scoreStrip,
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(OstinatoRadius.md),
+        child: PracticeTabStrip(
+          score: score,
+          displayBeat: c.displayBeat,
+          marks: c.marks,
+          heldEvent: c.heldEvent,
+          loop: c.loopRange,
+          // A rhythm-only line is one lane of strokes, not six strings.
+          guitar: !score.isRhythmOnly,
+          showNoteNames: showNoteNames,
+        ),
       ),
     );
   }

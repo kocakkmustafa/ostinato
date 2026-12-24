@@ -9,22 +9,27 @@ import '../app_theme.dart';
 import '../course/ear_weak_points.dart';
 import '../course/ear_weak_points_store.dart';
 import '../curriculum/v1_lesson.dart';
+import '../design/busy.dart';
 import '../design/ostinato_theme.dart';
 import '../design/ostinato_tokens.dart';
 import '../ui_copy.dart';
 import 'drill_copy.dart';
 import 'drill_dictation.dart';
+import 'drill_figures.dart';
 import 'drill_hand.dart';
 import 'drill_keyboard.dart';
+import 'drill_order.dart';
 import 'drill_theory.dart';
 import 'drill_generator.dart';
 import '../practice/loop/reference_copy.dart';
 import '../practice/loop/reference_listen.dart';
+import '../practice/loop/v1_course_copy.dart';
 import '../retention/weekly_goal.dart';
 import '../retention/weekly_goal_store.dart';
 import 'drill_session.dart';
 import 'drill_sound.dart';
 import 'drill_staff.dart';
+import 'rust_drills.dart';
 
 /// What a passed drill says about its lesson (O2-096): it never claims more
 /// than was saved, and names an unmeasured part only where there is one.
@@ -103,11 +108,26 @@ class DrillScreen extends StatefulWidget {
 
 class DrillScreenState extends State<DrillScreen> {
   late int _seed = widget.seed ?? DateTime.now().microsecondsSinceEpoch;
-  late DrillSession _s = _newSession();
+
+  /// Null while the Rust bridge loads, and when it gives no questions.
+  DrillSession? _session;
+  DrillSession get _s => _session!;
   bool _everPassed = false;
 
   @visibleForTesting
   DrillSession get session => _s;
+
+  @override
+  void initState() {
+    super.initState();
+    _session = _newSession();
+    if (_session != null || RustDrills.shared.down) return;
+    unawaited(
+      RustDrills.shared.load().then((_) {
+        if (mounted) setState(() => _session = _newSession());
+      }),
+    );
+  }
 
   /// F2.6b: heard questions play through the FK1 reference output.
   final ReferenceListenController _listen = ReferenceListenController();
@@ -180,13 +200,17 @@ class DrillScreenState extends State<DrillScreen> {
     },
   );
 
-  DrillSession _newSession() =>
-      DrillSession(generateDrill(widget.drill, seed: _seed));
+  DrillSession? _newSession() {
+    final questions = isRustDrill(widget.drill)
+        ? RustDrills.shared.questions(widget.drill, seed: _seed)
+        : generateDrill(widget.drill, seed: _seed);
+    return questions == null ? null : DrillSession(questions);
+  }
 
   void _newSet() => setState(() {
     unawaited(_listen.stop());
     _seed++;
-    _s = _newSession();
+    _session = _newSession();
     _recorded = false;
   });
 
@@ -248,12 +272,26 @@ class DrillScreenState extends State<DrillScreen> {
               OstinatoSpace.lg,
               OstinatoSpace.xl,
             ),
-            child: _s.finished ? _result(context) : _question(context),
+            child: switch (_session) {
+              null => _noQuestions(context),
+              final s when s.finished => _result(context),
+              _ => _question(context),
+            },
           ),
         ),
       ),
     );
   }
+
+  /// O2-143: the Rust bridge is loading, or it has no questions for us.
+  Widget _noQuestions(BuildContext context) =>
+      RustDrills.shared.closes(widget.drill)
+      ? Text(
+          uiText(context, V1CourseCopy.bannerDrill),
+          key: const Key('drill-unavailable'),
+          style: hankenText(size: OstinatoType.body, height: 1.4),
+        )
+      : const Center(child: OstinatoBusy());
 
   Widget _question(BuildContext context) {
     final palette = OstinatoPalette.of(context);
@@ -261,18 +299,24 @@ class DrillScreenState extends State<DrillScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(
-          _s.isReview
-              ? uiText(context, DrillCopy.review)
-              : uiText(
-                  context,
-                  DrillCopy.progress,
-                  values: {'v0': _s.number, 'v1': _s.total},
-                ),
-          key: const Key('drill-progress'),
-          style: monoText(size: OstinatoType.caption, color: palette.textMono),
-        ),
-        const SizedBox(height: OstinatoSpace.md),
+        // One ordering task is not "question 1 of 1".
+        if (_s.isReview || _s.questionCount > 1) ...[
+          Text(
+            _s.isReview
+                ? uiText(context, DrillCopy.review)
+                : uiText(
+                    context,
+                    DrillCopy.progress,
+                    values: {'v0': _s.number, 'v1': _s.questionCount},
+                  ),
+            key: const Key('drill-progress'),
+            style: monoText(
+              size: OstinatoType.caption,
+              color: palette.textMono,
+            ),
+          ),
+          const SizedBox(height: OstinatoSpace.md),
+        ],
         Text(
           uiText(context, _promptCopy(q.kind), values: _values(context, q)),
           key: const Key('drill-prompt'),
@@ -366,8 +410,34 @@ class DrillScreenState extends State<DrillScreen> {
             ),
           ),
         ],
+        switch (q.figure) {
+          ChordShapeFigure(:final frets) => Padding(
+            padding: const EdgeInsets.only(top: OstinatoSpace.mdPlus),
+            child: ChordDiagram(frets: frets),
+          ),
+          ChordChartFigure(:final sign) => Padding(
+            padding: const EdgeInsets.only(top: OstinatoSpace.mdPlus),
+            child: ChordChart(sign: sign),
+          ),
+          // The guitar's points are the answers, below.
+          GuitarPartsFigure() || null => const SizedBox.shrink(),
+        },
         const SizedBox(height: OstinatoSpace.lg),
-        if (q.entry case final entry?)
+        if (q.order.isNotEmpty)
+          OrderInput(
+            key: ValueKey('${identityHashCode(q)} ${_s.isReview}'),
+            steps: q.options,
+            enabled: !_s.answered,
+            onSubmit: (entered) => setState(() => _s.submitOrder(entered)),
+          )
+        else if (q.figure is GuitarPartsFigure)
+          GuitarPartsAnswer(
+            parts: q.options,
+            expected: q.answer,
+            chosen: _s.chosen,
+            onChoose: (i) => setState(() => _s.choose(i)),
+          )
+        else if (q.entry case final entry?)
           DictationInput(
             key: ValueKey(identityHashCode(q)),
             entry: entry,
@@ -385,6 +455,12 @@ class DrillScreenState extends State<DrillScreen> {
           Text(
             _s.matchedCurrent
                 ? uiText(context, DrillCopy.matches)
+                : q.order.isNotEmpty
+                ? uiText(
+                    context,
+                    DrillCopy.orderPlaced,
+                    values: {'v0': _s.placed(_s.written!), 'v1': q.points},
+                  )
                 : uiText(
                     context,
                     DrillCopy.differs,
@@ -400,6 +476,13 @@ class DrillScreenState extends State<DrillScreen> {
             key: const Key('drill-feedback'),
             style: hankenText(size: OstinatoType.body, height: 1.4),
           ),
+          if (!_s.matchedCurrent)
+            for (final (i, step) in q.order.indexed)
+              Padding(
+                key: Key('drill-order-$i'),
+                padding: const EdgeInsets.only(top: OstinatoSpace.sm),
+                child: OrderedStep(number: i + 1, step: step),
+              ),
           const SizedBox(height: OstinatoSpace.md),
           FilledButton(
             key: const Key('drill-next'),
@@ -478,7 +561,9 @@ class DrillScreenState extends State<DrillScreen> {
         Text(
           uiText(
             context,
-            DrillCopy.resultScore,
+            _s.total > _s.questionCount
+                ? DrillCopy.orderScore
+                : DrillCopy.resultScore,
             values: {'v0': _s.matched, 'v1': _s.total, 'v2': _s.needed},
           ),
           key: const Key('drill-score'),
@@ -574,6 +659,14 @@ class DrillScreenState extends State<DrillScreen> {
       (_s.current.entry?.given.isNotEmpty ?? false)
           ? DrillCopy.melodicDictationGiven
           : DrillCopy.melodicDictation,
+    DrillPromptKind.chordDiagram => DrillCopy.chordDiagram,
+    DrillPromptKind.triadRoman => DrillCopy.triadRoman,
+    DrillPromptKind.guitarPart => DrillCopy.guitarPart,
+    DrillPromptKind.stringNote => DrillCopy.stringNote,
+    DrillPromptKind.careOrder => DrillCopy.careOrder,
+    DrillPromptKind.openString => DrillCopy.openString,
+    DrillPromptKind.openStringAfter => DrillCopy.openStringAfter,
+    DrillPromptKind.chartSign => DrillCopy.staffSymbol,
   };
 
   /// Note names in values get the local name in Turkish (`C# (Do#)`).
@@ -589,10 +682,15 @@ class DrillScreenState extends State<DrillScreen> {
         (DrillPromptKind.stepSize, 'v0') ||
         (DrillPromptKind.halfStepPlace, 'v0') ||
         (DrillPromptKind.degreeOverDrone, 'v0') ||
+        (DrillPromptKind.triadRoman, 'v0') ||
         (
           DrillPromptKind.romanNumeral,
           'v0',
         ) => drillNoteName(context, e.value as String),
+        (DrillPromptKind.guitarPart, 'v0') => uiText(
+          context,
+          guitarPartCopy(e.value as String),
+        ),
         _ => e.value,
       },
   };
@@ -622,7 +720,19 @@ class DrillScreenState extends State<DrillScreen> {
         DrillPromptKind.pitchDirection ||
         DrillPromptKind.sameDifferent ||
         DrillPromptKind.intervalName ||
-        DrillPromptKind.chordQuality => uiText(context, _heardWord(option)),
+        DrillPromptKind.chordQuality ||
+        DrillPromptKind.triadRoman => uiText(context, _heardWord(option)),
+        DrillPromptKind.chordDiagram => option,
+        DrillPromptKind.guitarPart => uiText(context, guitarPartCopy(option)),
+        DrillPromptKind.stringNote => musicPitch(context, option),
+        DrillPromptKind.careOrder => uiText(context, careStepCopy(option)),
+        DrillPromptKind.chartSign => uiText(context, switch (option) {
+          'repeat_start' => DrillCopy.repeatStart,
+          'repeat_end' => DrillCopy.repeatEnd,
+          'first_ending' => DrillCopy.firstEnding,
+          'second_ending' => DrillCopy.secondEnding,
+          _ => DrillCopy.doubleBarLine,
+        }),
         DrillPromptKind.staffNote => drillNoteName(context, option),
         DrillPromptKind.keySignature => uiText(
           context,
@@ -676,6 +786,8 @@ class DrillScreenState extends State<DrillScreen> {
           values: {'v0': option},
         ),
         DrillPromptKind.fingerNumber => option,
+        DrillPromptKind.openString ||
+        DrillPromptKind.openStringAfter => _stringLabel(context, option),
         // Italian tempo words and the strum name D DU UDU stay as written.
         DrillPromptKind.tempoWord =>
           option[0].toUpperCase() + option.substring(1),
@@ -715,6 +827,16 @@ class DrillScreenState extends State<DrillScreen> {
               .join(' → '),
       };
 
+  /// "String 6 · E".
+  String _stringLabel(BuildContext context, String string) {
+    final note = sharpName(fretMidi(int.parse(string), 0)).name;
+    return uiText(
+      context,
+      DrillCopy.openStringOption,
+      values: {'v0': string, 'v1': drillNoteName(context, note)},
+    );
+  }
+
   static UiCopy _heardWord(String key) => switch (key) {
     'faster' => DrillCopy.faster,
     'slower' => DrillCopy.slower,
@@ -739,6 +861,7 @@ class DrillScreenState extends State<DrillScreen> {
     'major' => DrillCopy.qualityMajor,
     'minor' => DrillCopy.qualityMinor,
     'dominant7' => DrillCopy.qualityDominant7,
+    'diminished' => DrillCopy.qualityDiminished,
     _ => throw ArgumentError.value(key, 'key'),
   };
 }

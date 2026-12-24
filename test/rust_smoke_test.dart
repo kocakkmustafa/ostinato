@@ -158,6 +158,8 @@ void main() {
         'judge_practice_note',
         'voice_drill_round',
         'voice_drill_verdict',
+        'judge_key_run',
+        'lesson_drill',
       ]),
     );
     // The hash of these function names is also in the built file.

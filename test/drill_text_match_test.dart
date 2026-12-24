@@ -9,6 +9,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ostinato/app/curriculum/v1_lesson.dart';
 import 'package:ostinato/app/drill/drill_generator.dart';
 import 'package:ostinato/app/drill/drill_screen.dart';
+import 'package:ostinato/app/drill/rust_drills.dart';
 import 'package:ostinato/app/practice/loop/v1_course_catalog.dart';
 
 import 'support/practice_host.dart';
@@ -304,21 +305,26 @@ void main() {
     );
   });
 
-  // Closed on purpose: the six lessons the scope note names.
-  const stayClosed = <String, String>{
-    'gtr-s1-m04-12': 'chord diagram (Rust slice 1, not bridged)',
-    'gtr-s3-m14-13': 'diminished roman numerals (not bridged)',
+  // The six lessons the scope note names have no Dart producer. O2-143: Rust
+  // asks them (test/o2_143_six_lessons_test.dart); the Level 1 test stays held.
+  const fromRust = <String, String>{
+    'gtr-s1-m04-12': 'chord diagram',
+    'gtr-s3-m14-13': 'diminished roman numerals',
     'gtr-s1-m01-01': 'guitar parts illustration',
-    'gtr-s1-m01-09': 'ordering without a form',
+    'gtr-s1-m01-09': 'ordering',
     'gtr-s1-test': 'open strings by ear (held)',
     'gtr-s2-m07-08': 'repeat-sign glyphs',
   };
-  for (final MapEntry(key: id, value: why) in stayClosed.entries) {
-    test('$id ($why) stays closed', () {
+  for (final MapEntry(key: id, value: why) in fromRust.entries) {
+    test('$id ($why) comes from Rust', () {
       final drill = lesson(id).practice.drill!;
       expect(supportsDrill(drill), isFalse, reason: id);
       expect(() => generateDrill(drill, seed: 1), throwsUnsupportedError);
-      expect(catalog.lessons.firstWhere((l) => l.id == id).drillReady, isFalse);
+      expect(isRustDrill(drill), isTrue, reason: id);
+      expect(
+        catalog.lessons.firstWhere((l) => l.id == id).drillReady,
+        id != 'gtr-s1-test',
+      );
     });
   }
 }

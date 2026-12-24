@@ -11,12 +11,12 @@
       "tr": "Bu geçiş sana yeni bir on altı ölçülük lead sheet verir. Lead sheet denemenden önce çalınmaz."
     },
     {
-      "en": "The lead sheet is in C, G or F, in 4/4 or 3/4. It can use major and minor triads, slash chords, C7, G7 and Dm7, and a pickup before bar 1.",
-      "tr": "Lead sheet Do, Sol ya da Fa'da, 4/4 ya da 3/4'tedir. Majör ve minör üçlüler, bölü akorlar, C7, G7 ve Dm7 ile 1. ölçüden önce bir ön çekim içerebilir."
+      "en": "The lead sheet is in C, G or F, in 4/4 or 3/4. It can use major and minor triads, slash chords, C7, G7 and Dm7, and a pickup before bar 1. The pickup is an extra bar that stays silent until its last beat; it is not one of the sixteen.",
+      "tr": "Lead sheet Do, Sol ya da Fa'da, 4/4 ya da 3/4'tedir. Majör ve minör üçlüler, bölü akorlar, C7, G7 ve Dm7 ile 1. ölçüden önce bir ön çekim içerebilir. Ön çekim, son vuruşuna kadar sessiz geçen ek bir ölçüdür; on altı ölçüye dahil değildir."
     },
     {
-      "en": "The left hand plays the bass: the root, or the letter after the slash. It comes on beat 1 or under a held melody note, never together with a new melody note.",
-      "tr": "Sol el bası çalar: kökü ya da bölüden sonraki harfi. Bas 1. vuruşta ya da tutulan bir melodi notasının altında gelir, hiçbir zaman yeni bir melodi notasıyla birlikte gelmez."
+      "en": "The left hand plays the bass: the root, or the letter after the slash. It comes on beat 1, before the melody note of that bar, never together with it.",
+      "tr": "Sol el bası çalar: kökü ya da bölüden sonraki harfi. Bas 1. vuruşta, o ölçünün melodi notasından önce gelir, hiçbir zaman onunla birlikte gelmez."
     },
     {
       "en": "Use the routine: scan for 30 seconds, name the key, say the chord symbols in order, count one bar in, and play once without stopping.",
@@ -46,6 +46,25 @@
       "tr": "Yeni lead sheet'e 30 saniye göz at ve akor sembollerini sesli söyle, sonra on altı ölçünün tamamını klikle ♩=72'de durmadan bir kez çal: melodi sağ elde, bas notaları sol elde."
     },
     "tempo": { "open": 72, "target": 72 },
+    "sections": [
+      {
+        "title": {
+          "en": "Play a new sixteen-bar lead sheet at ♩=72",
+          "tr": "♩=72'de yeni on altı ölçülük lead sheet'i çal"
+        },
+        "kind": "keys",
+        "line": {
+          "form": "leadSheetCheckpoint",
+          "bars": 16,
+          "derivedFrom": "Görev metni ve anlatım: satırın elleri, konumu ve nota süreleri."
+        },
+        "tempo": {
+          "open": 72,
+          "target": 72
+        },
+        "source": "Görev metni: \"play all sixteen bars once with the click at ♩=72\"; her denemede yeni satır, tek çalış."
+      }
+    ],
     "pass": { "levelDefault": true }
   },
   "fallback": "held",

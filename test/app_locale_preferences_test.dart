@@ -506,7 +506,35 @@ void main() {
     // Both together (counted): 12252 - 27 = 12225.
     // O2-091: one progress text for sync off and on instead of two: 12051.
     // With the branch before it (counted): 12224.
-    expect(appMessageIds, hasLength(12224));
+    // O2-164 adds 53 (PianoCopy: the piano line page): 12076 + 53 = 12129.
+    // Both together: 12129 + 3 = 12132.
+    // With O2-158: 12252 + 53 = 12305.
+    // With O2-078 and O2-091 (counted): 12224 + 53 = 12277.
+    // O2-166: the piano level tests as played parts and true microphone notes in
+    // the lessons, 49 new and 33 unused pairs: 12129 + 49 - 33 = 12145. Its
+    // reviews: 13 new and 7 unused pairs, 12145 + 13 - 7 = 12151.
+    // All together: 12151 + 3 = 12154.
+    // With O2-158: 12305 + 22 = 12327.
+    // With O2-164 on the new main (counted): 12277 + 22 = 12299.
+    // O2-166, the reading page: 12 new pairs, 12151 + 12 = 12163.
+    // With main: 12163 + 3 = 12166.
+    // With O2-158: 12327 + 12 = 12339.
+    // On the new main (counted): 12299 + 12 = 12311.
+    // O2-143: six drill lessons (figures, ordering, chart signs) add 45; its
+    // "part passed" text is the one of O2-096: 12079 + 45 - 1 = 12123.
+    // On top of the piano stack: 12339 + 44 = 12383.
+    // On the new main (counted): 12311 + 44 = 12355.
+    // O2-143, the staff on the practice screen adds 8 (PracticeStaffCopy):
+    // 12123 + 8 = 12131.
+    // On top of the piano stack: 12383 + 8 = 12391.
+    // On the new main (counted): 12355 + 8 = 12363.
+    // O2-146 (naming an open string by ear): 16 lesson texts and two questions,
+    // one of them already here with O2-143, whose short answer label is out:
+    // 12123 + 18 - 1 - 1 = 12139.
+    // On top of the piano stack: 12383 + 16 = 12399.
+    // With the staff: 12399 + 8 = 12407.
+    // On the new main (counted): 12363 + 16 = 12379.
+    expect(appMessageIds, hasLength(12379));
     final ids = appMessageIds.values.toSet();
     for (final locale in ostinatoSupportedLocales) {
       final tag = canonicalLanguageTag(locale);
