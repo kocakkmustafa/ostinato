@@ -123,6 +123,10 @@ abstract final class OstinatoSize {
   /// nothing below it moves.
   static const double scoreStrip = 190;
 
+  /// The staff above the moving line, for lessons read from a staff: twenty
+  /// half line spaces and a lane for the marks.
+  static const double staffStrip = 154;
+
   /// Number columns of a history table.
   static const double columnNarrow = 76;
   static const double columnWide = 84;

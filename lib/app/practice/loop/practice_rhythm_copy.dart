@@ -38,3 +38,36 @@ abstract final class RhythmCopy {
     earlyLate,
   ];
 }
+
+/// O2-143: the staff above the TAB. Mirrored in
+/// `content/ui/practice-staff.json`; see `test/ui_copy_catalog_test.dart`.
+/// The names of the note values are those of `DrillCopy`.
+abstract final class PracticeStaffCopy {
+  static const UiCopy showTab = ('Show the TAB', 'Tabı göster');
+  static const UiCopy hideTab = ('Hide the TAB', 'Tabı gizle');
+  static const UiCopy barOf = ('Bar {v0} of {v1}', 'Ölçü {v0} / {v1}');
+  static const UiCopy previousBar = ('Previous bar', 'Önceki ölçü');
+  static const UiCopy nextBar = ('Next bar', 'Sonraki ölçü');
+
+  /// Spoken: bar, bar count, time signature.
+  static const UiCopy staffBar = (
+    'Staff, bar {v0} of {v1}, time signature {v2}',
+    'Porte, ölçü {v0} / {v1}, ölçü işareti {v2}',
+  );
+  static const UiCopy keySharps = (
+    'Key signature: sharps on {v0}',
+    'Donanım: {v0} için diyez',
+  );
+  static const UiCopy dottedHalf = ('dotted half note', 'noktalı ikilik');
+
+  static const List<UiCopy> all = [
+    showTab,
+    hideTab,
+    barOf,
+    previousBar,
+    nextBar,
+    staffBar,
+    keySharps,
+    dottedHalf,
+  ];
+}

@@ -12405,6 +12405,14 @@
 "fe3e87ddeb72c2f7":"String {v0}: fret {v1}",
 "20d35086b0bf6b7f":"The order: wipe the strings, loosen them before a trip or a long break, put the guitar in its case, keep the case away from heat and damp, and check the tuning when you take it out.",
 "79c7b84b5f3278b4":"Start the drill",
-"3c9780c0dc993b5f":"The double bar line || is two thin lines. It marks the end of the chart."
+"3c9780c0dc993b5f":"The double bar line || is two thin lines. It marks the end of the chart.",
+"bbebc086dda05fdc":"Show the TAB",
+"d72081d6b5d308dd":"Hide the TAB",
+"77f9a95523e4eabb":"Bar {v0} of {v1}",
+"48558b28c334ad50":"Previous bar",
+"ad1ebec0658a0226":"Next bar",
+"5d7d44e8505b25a9":"Staff, bar {v0} of {v1}, time signature {v2}",
+"6cb24ad5b8386538":"Key signature: sharps on {v0}",
+"e89462fe3e785b9c":"dotted half note"
 }
 }

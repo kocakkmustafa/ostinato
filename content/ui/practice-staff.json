@@ -1,0 +1,45 @@
+{
+  "$about": "O2-143 staff above the TAB strip (lib/app/practice/loop/practice_rhythm_copy.dart): buttons and spoken text. EN+TR source pairs; all 14 catalogs carry them.",
+  "messages": [
+    {
+      "id": "showTab",
+      "en": "Show the TAB",
+      "tr": "Tabı göster"
+    },
+    {
+      "id": "hideTab",
+      "en": "Hide the TAB",
+      "tr": "Tabı gizle"
+    },
+    {
+      "id": "barOf",
+      "en": "Bar {v0} of {v1}",
+      "tr": "Ölçü {v0} / {v1}"
+    },
+    {
+      "id": "previousBar",
+      "en": "Previous bar",
+      "tr": "Önceki ölçü"
+    },
+    {
+      "id": "nextBar",
+      "en": "Next bar",
+      "tr": "Sonraki ölçü"
+    },
+    {
+      "id": "staffBar",
+      "en": "Staff, bar {v0} of {v1}, time signature {v2}",
+      "tr": "Porte, ölçü {v0} / {v1}, ölçü işareti {v2}"
+    },
+    {
+      "id": "keySharps",
+      "en": "Key signature: sharps on {v0}",
+      "tr": "Donanım: {v0} için diyez"
+    },
+    {
+      "id": "dottedHalf",
+      "en": "dotted half note",
+      "tr": "noktalı ikilik"
+    }
+  ]
+}
