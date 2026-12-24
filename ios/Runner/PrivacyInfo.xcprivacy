@@ -20,7 +20,7 @@
 	     geldiğinde hesabın bu uygulamayı kullandığı son günü yazar (Core
 	     motion_account_app_days; geçmiş yok). Sunucu parçası henüz canlıda
 	     değil; canlıya çıkınca bu tür fazla beyan olmaz. İkinci kaynak K16
-	     senkronudur (docs/sync/K16-ilerleme-senkronu.md:169), bu kodda KAPALI
+	     senkronudur (docs/sync/K16-ilerleme-senkronu.md:179), bu kodda KAPALI
 	     (ostinatoProgressSyncAvailable, lib/app/ostinato_release_policy.dart).
 	     Deneme defteri (motion_trial_ledger) satın alma kaydı olarak
 	     PurchaseHistory altında beyanlıdır. Türü kaldırmak Apple sınıflandırma

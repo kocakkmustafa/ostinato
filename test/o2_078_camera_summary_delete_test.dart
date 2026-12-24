@@ -293,6 +293,35 @@ void main() {
       await settleDamagedCopies(Directory('${root.path}/none')); // no error
     });
 
+    test('one account that fails does not hold the others back', () async {
+      seedCopies([_a2, _b, null]);
+      // A plain file stands where the folder of the first account has to be.
+      File('${root.path}/device_only/damaged/$_a2')
+        ..parent.createSync(recursive: true)
+        ..writeAsStringSync('x');
+      await settleDamagedCopies(root);
+      expect(files(), [
+        'accounts/$_a2/$name',
+        'device_only/damaged/$_a2',
+        copy(_b),
+        copy('local'),
+      ]);
+    });
+
+    test('a copy never takes the place of another one', () async {
+      seedCopies([null]);
+      await settleDamagedCopies(root);
+      seedCopies([_b]);
+      File('${root.path}/$name').writeAsStringSync('second');
+      await settleDamagedCopies(root);
+      expect(files(), [copy(_b), copy('local'), '${copy('local')}-2']);
+      expect(File('${root.path}/${copy('local')}').readAsStringSync(), 'null');
+      expect(
+        File('${root.path}/${copy('local')}-2').readAsStringSync(),
+        'second',
+      );
+    });
+
     test('damaged copies go with their account, the others stay', () async {
       const gone = '44444444-4444-4444-8444-444444444444';
       seedCopies([gone, _b, null]);

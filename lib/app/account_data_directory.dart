@@ -103,8 +103,20 @@ Future<void> _moveDamagedCopies(Directory from, Directory to) async {
   if (copies.isEmpty) return;
   await to.create(recursive: true);
   for (final copy in copies) {
-    // The name holds the day and a number; the same one twice is the same copy.
-    await copy.rename('${to.path}/${copy.uri.pathSegments.last}');
+    final name = copy.uri.pathSegments.last;
+    var target = File('${to.path}/$name');
+    // An older build, installed again in between, can have used the name too;
+    // then the next free number is taken, never another copy's place.
+    final m = damagedCopyName.firstMatch(name)!;
+    final stem = '${name.substring(0, m.start)}.corrupt-${m[1]}';
+    for (
+      var n = (int.tryParse(m[2] ?? '') ?? 1) + 1;
+      await target.exists();
+      n++
+    ) {
+      target = File('${to.path}/$stem-$n');
+    }
+    await copy.rename(target.path);
   }
 }
 
@@ -118,16 +130,23 @@ Future<Directory> damagedCopies(Directory accountDirectory) async {
 }
 
 /// At every start: what an older build set aside leaves the device backup too.
-/// Never throws; the next start tries again.
+/// Never throws; the next start tries again. One account's error does not keep
+/// the copies of the others in the backup.
 Future<void> settleDamagedCopies(Directory root) async {
+  var ids = const <String>[];
   try {
-    for (final id in [null, ...await localAccountIds(root)]) {
+    ids = await localAccountIds(root);
+  } on Object {
+    // The copies of the phone itself are still taken.
+  }
+  for (final id in [null, ...ids]) {
+    try {
       await AccountDataOperations(
         () async => accountDataDirectory(root, id),
       ).run(damagedCopies);
+    } on Object {
+      // Still set aside where they are.
     }
-  } on Object {
-    // Still set aside where they are.
   }
 }
 

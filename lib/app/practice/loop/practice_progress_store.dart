@@ -395,8 +395,15 @@ Future<void> _quarantine(File file, DateTime at) async {
   final stamp =
       '${u.year.toString().padLeft(4, '0')}-${two(u.month)}-${two(u.day)}';
   final base = file.uri.pathSegments.last;
-  final folder = await damagedCopies(file.parent);
-  await folder.create(recursive: true);
+  Directory folder;
+  try {
+    folder = await damagedCopies(file.parent);
+    await folder.create(recursive: true);
+  } on FileSystemException {
+    // The course must open: set aside next to the file, as older builds did.
+    // The next start moves it (`settleDamagedCopies`).
+    folder = file.parent;
+  }
   final copies = <(String, int, File)>[];
   await for (final entry in folder.list(followLinks: false)) {
     if (entry is! File) continue;
@@ -763,6 +770,8 @@ final class V1LessonCheckStore
   /// file can be trusted: not a newer app's, not damaged now, and never set
   /// aside before (the newest `.corrupt-*` copy always stays on the device).
   /// [record] would not write a newer file either; this says it first.
+  /// The copies are not in a device backup: on a restored phone a file set
+  /// aside before counts as never damaged, and a missing pass can be written.
   Future<bool> lacksMeasuredCheck(String lessonId) => _run((file) async {
     final loaded = await _load(file);
     if (loaded.newerSchema || loaded.quarantined) return false;

@@ -8,6 +8,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ostinato/app/account_data_directory.dart';
 import 'package:ostinato/app/practice/loop/practice_outcome.dart';
 import 'package:ostinato/app/practice/loop/practice_progress_store.dart';
 import 'package:ostinato/app/practice/loop/practice_score.dart';
@@ -254,9 +255,13 @@ void main() {
         file.writeAsStringSync(_envelope([spec.good]));
         File('${file.path}.tmp').writeAsStringSync('half');
         File('${file.path}.corrupt-2026-11-01').writeAsStringSync('old');
+        final aside = File('${copies().path}/${spec.file}.corrupt-2026-11-02')
+          ..parent.createSync(recursive: true)
+          ..writeAsStringSync('old');
         final other = File('${dir.path}/unrelated.txt')
           ..writeAsStringSync('keep');
         await spec.make(dir).reset();
+        expect(aside.existsSync(), isTrue, reason: 'in their own folder too');
         expect(file.existsSync(), isFalse);
         expect(File('${file.path}.tmp').existsSync(), isFalse);
         expect(
@@ -266,6 +271,20 @@ void main() {
         );
         expect(other.existsSync(), isTrue);
         expect(await spec.make(dir).load(), isEmpty);
+      });
+
+      test('a folder that cannot be made does not close the course', () async {
+        // A plain file stands where the folder has to be.
+        final blocked = File('${dir.path}/device_only')..writeAsStringSync('x');
+        file.writeAsStringSync('{ broken');
+        expect(await spec.make(dir).load(), isEmpty);
+        final beside = File('${file.path}.corrupt-2026-12-03');
+        expect(beside.readAsStringSync(), '{ broken');
+        expect(file.existsSync(), isFalse);
+        blocked.deleteSync();
+        await settleDamagedCopies(dir);
+        expect(beside.existsSync(), isFalse);
+        expect(corruptCopies(), ['${spec.file}.corrupt-2026-12-03']);
       });
 
       test('reset on an empty directory is a no-op, not an error', () async {

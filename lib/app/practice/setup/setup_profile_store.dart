@@ -217,6 +217,23 @@ final class FileSetupProfileStore implements SetupProfileStore {
   /// same values.
   static final FileSetupProfileStore device = FileSetupProfileStore();
 
+  /// O2-078: at every start, so that the file of an older build leaves the
+  /// device backup before any screen reads it. Never throws; the next start or
+  /// the next use tries again.
+  static Future<void> settle(Directory root) async {
+    final store = FileSetupProfileStore(directoryProvider: () async => root);
+    try {
+      await store._operations.run((dir) async {
+        await store._file(dir);
+        // Half-written by an older build; nothing reads it.
+        final half = File('${dir.path}/$fileName.tmp');
+        if (await half.exists()) await half.delete();
+      });
+    } on Object {
+      // Still readable where it is.
+    }
+  }
+
   @override
   Future<SetupProfile> load() =>
       _operations.run((dir) async => _load(await _file(dir)));

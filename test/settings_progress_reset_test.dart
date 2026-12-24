@@ -161,8 +161,14 @@ void main() {
     );
     // O2-078: the summaries of the sitting lesson's camera part.
     final sessions = File('${dir.path}/sessions.jsonl');
-    for (final f in [progress, checks, parts, copy, sessions]) {
-      f.writeAsStringSync('{}');
+    final aside = File(
+      '${dir.path}/device_only/damaged/local/'
+      'v1_practice_progress.v1.json.corrupt-2026-12-04',
+    );
+    for (final f in [progress, checks, parts, copy, aside, sessions]) {
+      f
+        ..parent.createSync(recursive: true)
+        ..writeAsStringSync('{}');
     }
     await t.runAsync(
       () => ProgressResetSettingCard.resetDevice(
@@ -178,6 +184,7 @@ void main() {
     final moved = File('${dir.path}/camera_summaries/local.jsonl');
     expect(moved.existsSync(), isFalse);
     expect(copy.existsSync(), isTrue, reason: 'quarantine copies stay');
+    expect(aside.existsSync(), isTrue, reason: 'in their own folder too');
   });
 
   test('no promise or "soon" wording in the new source copy (EN/TR)', () {
