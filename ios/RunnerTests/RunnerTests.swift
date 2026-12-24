@@ -77,6 +77,46 @@ private final class FakeCaptureHardware: CaptureHardware {
   }
 }
 
+/// O2-143: the click of a line in 6/8. Dart reference: `metronome.dart`.
+final class MetronomeStreamSpecTests: XCTestCase {
+  private func spec(beatsPerBar: Int = 3, lead: [Int] = [], loop: [Int] = [2]) -> MetronomeStreamSpec {
+    MetronomeStreamSpec(framesPerBeat: 10, beatsPerBar: beatsPerBar, accent: [1], beat: [0.5],
+                        leadInSeconds: 0.15, leadClicks: lead, loopClicks: loop)
+  }
+
+  /// Half beat → level of every click.
+  private func clicks(_ spec: MetronomeStreamSpec, _ bars: [Int]) -> [Int: Float] {
+    var out = [Float](repeating: 0, count: bars.count * spec.framesPerBar)
+    out.withUnsafeMutableBufferPointer { spec.render(bars, into: $0) }
+    var found: [Int: Float] = [:]
+    for (frame, level) in out.enumerated() where level != 0 {
+      XCTAssertEqual(frame % 5, 0)
+      found[frame / 5] = level
+    }
+    return found
+  }
+
+  func testEveryQuarterWithoutAPattern() {
+    let s = spec()
+    XCTAssertTrue(s.isValid)
+    XCTAssertEqual(clicks(s, s.loopClicks), [0: 1, 2: 0.5, 4: 0.5])
+  }
+
+  func testBarsOfThreeFourAndSixEight() {
+    let s = spec(lead: [2], loop: [3])
+    XCTAssertTrue(s.isValid)
+    XCTAssertEqual(clicks(s, s.leadClicks + s.loopClicks),
+                   [0: 1, 2: 0.5, 4: 0.5, 6: 1, 9: 0.5])
+  }
+
+  func testPatternsThatDoNotFillABarAreRefused() {
+    XCTAssertFalse(spec(loop: []).isValid)
+    XCTAssertFalse(spec(loop: [0]).isValid)
+    XCTAssertFalse(spec(loop: [4]).isValid)
+    XCTAssertFalse(spec(beatsPerBar: 4, loop: [3]).isValid)
+  }
+}
+
 final class RunnerTests: XCTestCase {
   private let a = String(repeating: "a", count: 32)
   private let b = String(repeating: "b", count: 32)
