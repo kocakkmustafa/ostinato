@@ -41,7 +41,7 @@
       "en": "Play from A2 up to A3 and back down to A2 in quarter notes with the click at ♩=60. Use finger 1 on fret 5, finger 3 on fret 7 and finger 4 on fret 8.",
       "tr": "La2'den La3'e çık ve La2'ye in; klikle ♩=60'ta dörtlüklerle çal. 5. perdede 1., 7. perdede 3., 8. perdede 4. parmağı kullan."
     },
-    "sequence": "A2 C3 D3 E3 | G3 A3 G3 E3 | D3 C3 A2",
+    "sequence": "A2 C3 D3 E3 | G3 A3 G3 E3 | D3 C3 A2 qr",
     "tempo": { "open": 60, "target": 60 },
     "pass": { "levelDefault": true }
   },

@@ -27,7 +27,7 @@ import '../practice/loop/practice_session_controller.dart';
 import '../practice/loop/practice_transport.dart';
 import '../practice/loop/reference_copy.dart';
 import '../practice/loop/reference_listen.dart';
-import '../practice/loop/rust_note_judge.dart' show loadNoteJudge;
+import '../practice/loop/rust_bridge_loader.dart';
 import '../practice/practice_audio_input.dart';
 import '../practice/setup/audio_environment.dart';
 import '../practice/setup/setup_profile_store.dart';
@@ -96,7 +96,7 @@ class PianoTaskScreen extends StatefulWidget {
     this.store,
     this.environment = const AudioEnvironmentProbe(),
     this.createAudio,
-    this.loadJudge = loadNoteJudge,
+    this.loadJudge = loadRustBridge,
     this.judge = judgeKeyRun,
     this.micSession = _micSession,
     this.port,

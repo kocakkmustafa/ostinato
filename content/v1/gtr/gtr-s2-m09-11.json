@@ -41,7 +41,7 @@
       "en": "Play the pentatonic up from E2 to G4 and back down to E2 in quarter notes with the click. Start at ♩=60 and move up in steps of 5 to ♩=70.",
       "tr": "Pentatoniği Mi2'den Sol4'e çık ve Mi2'ye in; klikle birlikte dörtlüklerle çal. ♩=60'tan başla, 5'er adımla ♩=70'e çık."
     },
-    "sequence": "E2 G2 A2 C3 | D3 E3 G3 A3 | C4 D4 E4 G4 | E4 D4 C4 A3 | G3 E3 D3 C3 | A2 G2 E2",
+    "sequence": "E2 G2 A2 C3 | D3 E3 G3 A3 | C4 D4 E4 G4 | E4 D4 C4 A3 | G3 E3 D3 C3 | A2 G2 E2 qr",
     "tempo": { "open": 60, "target": 70 },
     "pass": { "levelDefault": true }
   },

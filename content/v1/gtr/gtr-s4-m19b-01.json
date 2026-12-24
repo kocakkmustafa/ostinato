@@ -41,7 +41,7 @@
       "en": "Tune first. Place the phone, then pluck the six open strings from string 6 to string 1 and back, 12 plucks in your own time. Let each string ring for about one second.",
       "tr": "Önce akort et. Telefonu yerleştir, sonra altı açık teli 6. telden 1. tele ve geri, kendi hızında 12 kez çek. Her tel yaklaşık bir saniye çalsın."
     },
-    "sequence": "E2 A2 D3 G3 B3 E4 | E4 B3 G3 D3 A2 E2",
+    "sequence": "E2 A2 D3 G3 | B3 E4 hr | E4 B3 G3 D3 | A2 E2 hr",
     "pass": {
       "levelDefault": false,
       "text": {

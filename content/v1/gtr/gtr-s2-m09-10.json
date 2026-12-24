@@ -41,7 +41,7 @@
       "en": "Tune first. Then, string by string from 6 to 1, play the open string and let it ring, then play fret 12 on the same string. Read the cent difference after each pair.",
       "tr": "Önce akort et. Sonra 6. telden 1. tele, tel tel: açık teli çal ve çınlat, ardından aynı telde 12. perdeyi çal. Her çiftten sonra cent farkını oku."
     },
-    "sequence": "E2 E3 | A2 A3 | D3 D4 | G3 G4 | B3 B4 | E4 E5",
+    "sequence": "E2 E3 hr | A2 A3 hr | D3 D4 hr | G3 G4 hr | B3 B4 hr | E4 E5:q hr",
     "pass": {
       "levelDefault": false,
       "text": {
