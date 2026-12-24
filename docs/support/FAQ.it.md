@@ -1,0 +1,113 @@
+# Ostinato · Aiuto
+
+> For maintainers, not part of the page: Italian translation of the English answers in `docs/support/FAQ.md`. Sources and rules stand there; an answer changes here in the same pull request as there. Button names are the app's own texts. No native speaker has read this file.
+
+## Come aprire le Impostazioni
+
+Per aprire le Impostazioni, tocca «Impostazione» nella schermata principale, poi «Impostazioni».
+
+## 1. Che cos’è Ostinato, e quali strumenti e corsi sono aperti?
+
+Ostinato è un’app di Yula Lab per esercitarsi con la musica. Il microfono ascolta le note che suoni e i ritmi che batti con le mani, e l’app mostra ciò che ha sentito. In questa versione sono aperti il corso di chitarra e il corso di educazione dell’orecchio. È aperto anche l’accordatore. I corsi di canto e di pianoforte non sono aperti in questa versione. La pagina di ogni corso mostra quante lezioni contiene.
+
+## 2. Ostinato è sull’App Store e su Google Play?
+
+Ostinato è disponibile sull’App Store. La pagina dello store sul tuo telefono mostra se è disponibile per il tuo dispositivo e il tuo Paese.
+
+## 3. Ostinato sostituisce un insegnante?
+
+No. Ostinato è uno strumento per esercitarsi: ascolta ciò che suoni e mostra ciò che ha sentito. Nessun insegnante di musica ha approvato il contenuto delle lezioni. Lo dice anche l’app: «Nessun esperto esterno ha revisionato le lezioni.» Puoi usarlo accanto alle lezioni con un insegnante.
+
+## 4. Che cosa è gratuito e per che cosa serve un abbonamento?
+
+Il livello 1 del corso di chitarra e il livello 1 del corso di educazione dell’orecchio sono gratuiti. I livelli successivi richiedono un abbonamento. L’accordatore è gratuito. Puoi usare le lezioni gratuite e l’accordatore senza account. Per iniziare o ripristinare un abbonamento serve un account. L’abbonamento è legato al tuo account, quindi funziona su ogni dispositivo in cui accedi.
+
+## 5. Come ripristino un acquisto?
+
+Apri le Impostazioni, tocca «Abbonamento», poi «Ripristina acquisti». Se non hai effettuato l’accesso, l’app ti chiede prima di accedere o di creare un account. Usa l’account che deve avere l’abbonamento. Poi l’app cerca i tuoi acquisti e li verifica. Se l’abbonamento non compare, tocca «Aggiorna stato». Se hai eliminato l’account con cui avevi acquistato l’abbonamento, l’app potrebbe chiederti di toccare «Ripristina acquisti» per usare l’abbonamento dello store con l’account con cui hai effettuato l’accesso ora.
+
+## 6. Come annullo il mio abbonamento?
+
+Gli abbonamenti sono gestiti dallo store, non dall’app. Nella pagina dell’abbonamento tocca «Gestisci l'abbonamento nello store». Si apre la pagina degli abbonamenti dell’App Store o di Google Play, dove puoi annullare. Eliminare il tuo account non annulla un abbonamento dello store. Annullalo anche nello store.
+
+## 7. L’app dice che il mio acquisto è collegato a un altro account
+
+Il messaggio è: «Questo abbonamento è collegato a un altro account. Per usarlo, accedi con l'account con cui lo hai acquistato.» Significa che l’acquisto fatto nello store è collegato a un altro account Yula Lab. Accedi con quell’account per usare l’abbonamento. Il messaggio non sposta l’abbonamento su un altro account.
+
+## 8. Il mio audio viene inviato da qualche parte? Quando l’app usa il microfono?
+
+L’app chiede il permesso di usare il microfono la prima volta che si misura qualcosa: nella configurazione, nell’accordatore o in una lezione. Mentre ti eserciti, il microfono ascolta le note che suoni e i ritmi che batti con le mani. Nelle Impostazioni l’app dice: «L’audio viene elaborato su questo dispositivo e non viene caricato».
+
+Ciò che suoni non viene registrato, a meno che tu non attivi «Ascolta la mia registrazione» nelle Impostazioni. Questa opzione è disattivata per impostazione predefinita. Quando è attiva, l’app conserva al massimo i primi tre minuti di un giro di pratica come file audio temporaneo e non cifrato su questo dispositivo, così puoi ascoltarlo. L’app non carica questo file. Lo elimina quando avvii il giro successivo, quando un giro non riesce o viene interrotto, quando esci dalla lezione e quando l’app passa in secondo piano. Se l’app si chiude in modo imprevisto, elimina il file alla sua apertura successiva.
+
+L’app chiude il microfono quando ti fermi, esci dalla schermata, cambi account o porti l’app in secondo piano. Se anche dopo resta acceso l’indicatore del microfono del telefono, chiudi l’app. Senza il permesso del microfono puoi comunque leggere le lezioni e usare le autoverifiche.
+
+## 9. L’app non mi ha sentito
+
+Apri le Impostazioni e tocca «Stato del microfono». Mostra se l’accesso al microfono è attivo e che cosa aiuta di solito. Puoi provare così:
+
+- Se l’accesso al microfono è disattivato, consentilo nelle impostazioni del telefono.
+- Su iPhone, l’Isolamento vocale può filtrare il tuo strumento. Imposta la Modalità microfono su Standard nel Centro di Controllo.
+- Se è in uso il microfono delle cuffie, scollega le cuffie o disattiva il Bluetooth. Il microfono del telefono ti sente meglio.
+- Avvicina il telefono al punto in cui suoni e controlla che nulla copra il microfono. Se il suono distorce, allontana un po’ il telefono.
+- Se il suono dell’app stessa arriva al microfono, abbassa il volume dell’app o usa le cuffie.
+- Se l’ambiente è rumoroso, spostati in un posto più tranquillo.
+- Suona una alla volta le note veloci o vicine.
+
+La configurazione misura il ritardo del suono separatamente per l’altoparlante, le cuffie con filo e il Bluetooth.
+
+## 10. Che cosa fanno le lezioni con la fotocamera? La fotocamera è necessaria?
+
+La fotocamera non è necessaria. L’app dice: «Questa versione non usa la fotocamera.» Alcune lezioni di impostazione, per esempio su come sederti, sono liste di controllo: leggi ogni passaggio e verifichi da te. Tutte le lezioni aperte funzionano senza fotocamera.
+
+## 11. In quali lingue è disponibile Ostinato?
+
+Ostinato è disponibile in 14 lingue. L’inglese e il turco sono le lingue di partenza. Le traduzioni nelle altre dodici lingue non sono state revisionate da madrelingua. Se una frase non è chiara, fa fede il testo inglese. Puoi cambiare lingua nelle Impostazioni.
+
+## 12. Come accedo, cambio lingua o esco dall’account?
+
+Apri le Impostazioni e tocca «Account». Si accede con un indirizzo e-mail e una password. Se hai dimenticato la password o vuoi cambiarla, vai alla pagina di accesso, inserisci il tuo indirizzo e-mail e tocca «Password dimenticata». Se hai effettuato l’accesso, prima esci dall’account. Poi apri subito il link che trovi nell’e-mail.
+
+Per cambiare lingua, apri le Impostazioni e sceglila nell’impostazione della lingua. Una delle scelte è «Usa la lingua del dispositivo».
+
+Quando esci dall’account, l’app chiede che cosa fare dei dati di questo account sul telefono. Se scegli «Esci e conserva i miei dati», si riaprono quando accedi di nuovo allo stesso account. Se scegli «Esci e rimuovi i miei dati», l’app rimuove dal telefono i risultati delle lezioni, la cronologia degli esercizi, gli obiettivi e le scelte di questo account e non può recuperarli. Il tuo account e il tuo abbonamento restano. Restano sul telefono anche la lingua e la configurazione dell’audio, gli esercizi fatti senza account e i dati di altri account.
+
+## 13. Come elimino il mio account?
+
+Nell’app apri le Impostazioni, tocca «Account», poi «Elimina account Yula Lab». L’app mostra questo testo: «Questa operazione elimina il tuo account Yula Lab e il tuo accesso in tutte le app Yula Lab che lo usano, poi cancella la cronologia locale di questa app. Annulla separatamente eventuali abbonamenti dello store dal tuo account Apple o Google.» Le altre app Yula Lab e gli altri dispositivi rimuovono la cronologia di questo account alla loro prossima apertura online. Per confermare, tocca «Elimina account».
+
+Poi l’app mostra una ricevuta. Contiene la data, che cosa è stato eliminato, che cosa resta sul telefono e un numero di ricevuta. L’app non salva la ricevuta. Tocca «Copia ricevuta» se vuoi conservarla. La lingua e la configurazione dell’audio, gli esercizi fatti senza account e i dati di altri account restano sul telefono. Un account eliminato non si può recuperare.
+
+Se non puoi usare l’app, la pagina sulla privacy spiega come chiedere l’eliminazione: https://yulalab.com/privacy/motion#motion-account-deletion. Qui non indichiamo quanto tempo richiede l’eliminazione.
+
+## 14. Chi può usare l’app? C’è un limite di età?
+
+Gli account Yula Lab sono per chi ha almeno 13 anni. Quando crei un account, l’app chiede il mese e l’anno di nascita, non il giorno. Se indicano un’età inferiore a 13 anni, l’account non viene creato. In quel caso l’app conserva un contrassegno su quel dispositivo, quindi inserire un’altra età non riapre la registrazione.
+
+## 15. Dove sono conservati i miei progressi? Che cosa succede su un telefono nuovo? L’app funziona offline?
+
+L’app conserva i risultati delle lezioni, la serie e l’obiettivo settimanale in file su questo dispositivo. Questa versione non li sincronizza con il tuo account. Se il telefono fa un proprio backup, quel backup può contenere una copia di questi file. L’app non ha alcun controllo su quel backup, e rimuovere dati nell’app non li rimuove da un backup.
+
+Su un telefono nuovo, o dopo che hai eliminato e reinstallato l’app, l’app non recupera i tuoi progressi da sola. Non abbiamo provato a trasferire i progressi con un backup del telefono. L’abbonamento è legato al tuo account: accedi e, se serve, ripristina i tuoi acquisti.
+
+Con «Copia i progressi» nelle Impostazioni puoi copiare i risultati delle lezioni, le autoverifiche e le parti dei test come testo (JSON). La copia non contiene la serie né l’obiettivo settimanale. Questa versione non può ricaricare la copia nell’app. «Reimposta i progressi» nelle Impostazioni rimuove da questo dispositivo i tuoi progressi nelle lezioni, le autoverifiche, le parti dei test superate e i punti deboli dell’educazione dell’orecchio. La serie e l’obiettivo settimanale restano. L’operazione non può essere annullata.
+
+Senza account puoi aprire l’app ed esercitarti con le lezioni gratuite offline. Se hai effettuato l’accesso, all’avvio l’app ha bisogno di una connessione per verificare il tuo account. Senza connessione propone «Riprova» e «Continua come ospite». Continuare come ospite comporta l’uscita dall’account su questo telefono. I progressi di quell’account restano sul telefono e si riaprono quando accedi. Se la connessione cade mentre l’app è aperta, le lezioni a pagamento possono restare aperte per un po’. Poi l’app può chiedere di verificare di nuovo il tuo account, e per questo serve una connessione. Non fare affidamento sulle lezioni a pagamento offline. Se «Continua come ospite» non fa nulla la prima volta, toccalo di nuovo. Per accedere, ripristinare un acquisto ed eliminare un account serve una connessione.
+
+## 16. Che cos’è l’accordatore?
+
+L’accordatore è uno strumento gratuito. Nella schermata principale apri «Altro esercizio» e tocca «Accordatore». Poi tocca «Inizia con il permesso» e tieni le corde in silenzio per un momento. L’accordatore ascolta con il microfono del telefono stesso. Ha queste accordature predefinite:
+
+- Chitarra: Standard, Drop D, Mezzo tono sotto, DADGAD, Open G
+- Basso: 4 corde, 5 corde
+- Ukulele: Standard (G acuto), G grave
+
+Ha tre modalità. In «Auto» suoni una corda a vuoto qualsiasi e l’accordatore indovina qual è. In «Manuale» scegli prima la corda. In «Cromatico» mostra la nota più vicina a qualsiasi suono.
+
+## 17. Come contatto l’assistenza o segnalo un problema?
+
+Scrivi a support@yulalab.com. Nell’app puoi anche aprire le Impostazioni e toccare «Aiuto e feedback». Si apre la pagina di assistenza nel browser: https://yulalab.com/en/support. Nel messaggio scrivi il prodotto (Ostinato) e il passaggio in cui ti sei bloccato. Aggiungi la versione dell’app, se la conosci. L’app non la mostra, ma potresti trovarla nelle impostazioni del telefono. Non inviare password, codici di verifica o documenti privati. Nell’app non c’è un modulo per il feedback.
+
+## 18. L’app invia segnalazioni di arresto anomalo?
+
+No. L’app non invia segnalazioni di arresto anomalo né eventi di utilizzo. Non contiene strumenti di analisi. Il tuo telefono può condividere dati sugli arresti anomali con Apple o Google in base a una propria impostazione di sistema. L’app non ha alcun controllo su questa condivisione.
