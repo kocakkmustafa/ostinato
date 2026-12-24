@@ -9,6 +9,7 @@ import 'dart:typed_data';
 
 import 'package:ostinato/app/practice/loop/practice_judge.dart';
 import 'package:ostinato/app/practice/loop/practice_score.dart';
+import 'package:ostinato/app/practice/loop/rust_bridge_loader.dart';
 import 'package:ostinato/app/practice/loop/rust_note_judge.dart';
 import 'package:ostinato_audio/ostinato_audio.dart';
 
@@ -174,7 +175,7 @@ Future<Map<String, List<List<int>>>> _bareCalls(
   List<NoteJudgeRequest> requests,
   int warmup,
   int rounds,
-  NoteJudgeLoader loader,
+  RustBridgeLoader loader,
 ) => Isolate.run(() async {
   await loader();
   final bridge = [for (final r in requests) bridgeOnly(r)];
@@ -205,7 +206,7 @@ Future<void> runJudgeBench({
   required void Function(Map<String, Object?>) log,
   required Future<NoteJudgement> Function(NoteJudgeRequest) product,
   required String build,
-  NoteJudgeLoader loader = loadNoteJudge,
+  RustBridgeLoader loader = loadRustBridge,
   int warmup = kWarmupRounds,
   int rounds = kRounds,
   int memoryCalls = kMemoryCalls,
