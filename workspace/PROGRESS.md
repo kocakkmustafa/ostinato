@@ -39,7 +39,7 @@ reviewed/published immutableSHA ve `runtime.passwordRecovery` binder yok;
 WIP/path override tüketilmedi. Yeni camera owned lease/native adoption da
 aynı Core paketinin sonraki consumer işidir.
 
-Kanıt lane'i: `<holding>/scratch/2026-10-01-release-week-dispatch/lanes/ostinato/`.
+Kanıt lane'i: `<holding>/scratch/2026-10-01-release-week-dispatch/lanes/ostinato/` [no longer available (2026-12-25)].
 `STATUS.md`, `ACCOUNT-PRIVACY-RECEIPT.json`, `ACCOUNT-RECOVERY-RECEIPT.json`,
 `NATIVE-EXACT-ONE-RECEIPT.json` ve hash'li log/xcresult çıktıları.
 Core/provider/strict-delete UUID echo, güncel signed candidate/current-SHA CI,
@@ -60,7 +60,7 @@ Canlı uygulamaya aktarılmamış izole Android V4c adayında test makbuzu ve
 sahte native ACK sözleşmesi onarıldı; ilgili Dart **29/29**, aynı ürün
 kaynaklı V4b JVM **23/23** odak test geçti. Cached-engine quiescent A→B
 Dart binding yenilemesi ve gerçek cihaz kabulü açık; video gate false.
-Kanıt: `scratch/2026-10-01-ostinato-android-cached-engine-rebind-v4c-harness-repair/REPORT.md`.
+Kanıt: `scratch/2026-10-01-ostinato-android-cached-engine-rebind-v4c-harness-repair/REPORT.md` [no longer available (2026-12-25)].
 
 
 ## 2026-09-30 — yalnız QA sessiz video adaptörü; native cihaz kabulü açık
@@ -74,7 +74,7 @@ ses izini görmediği için iOS/macOS factory controller oluşturmadan reddediyo
 değişmedi. Odak test **9/9**, tam Flutter **370/370**, analiz temiz;
 Android debug APK ve iOS simülatör Runner.app derlendi. Bu derlemeler gerçek
 cihazda mikrofon/video oturumu uyumunu, medya kabulünü veya mağazayı
-kanıtlamıyor. Makbuz: `scratch/2026-09-30-ostinato-native-video-adapter/RESULT.md`.
+kanıtlamıyor. Makbuz: `scratch/2026-09-30-ostinato-native-video-adapter/RESULT.md` [no longer available (2026-12-25)].
 
 ## 2026-09-30 — sentetik tek-nota yanlışlaması ve dürüst kullanıcı metni
 
@@ -83,7 +83,7 @@ kanıtlamıyor. Makbuz: `scratch/2026-09-30-ostinato-native-video-adapter/RESULT
 dönüştü (iki yanlış pozitif); 48 kHz 10 dB gürültülü A3 25 cent bütçesini
 29,68 centle aştı. Temiz zorunlu 6/6 doğru; tek sesli yanlış nota/oktav
 yok. Bu gerçek gitar veya telefon kabulü değildir; eşik ayarı, tekrar,
-model fit yapılmadı. Kaynak/config SHA ve sonuç `scratch/2026-09-30-ostinato-yin-stress/REPORT.md`.
+model fit yapılmadı. Kaynak/config SHA ve sonuç `scratch/2026-09-30-ostinato-yin-stress/REPORT.md` [no longer available (2026-12-25)].
 Gözlem ekranına karma sesin makul ama yanıltıcı nota gösterebileceği
 TR/EN uyarısı eklendi; hedefli Flutter ekran testi **26/26**, analiz ve
 diff kontrolü temiz. Mevcut Gate D/medya WIP korunuyor; commit/push,
@@ -91,7 +91,7 @@ gerçek cihaz/bağımsız nota kabulü açık.
 
 ## 2026-09-29 — Gate D yerel kaynak/test; fiziksel kabul açık
 
-Boş görünen Dart lease'de bile hesap, rota veya arka plan değişimi aynı native proses hakemine çit gönderiyor ve taze tüm-ses kapanışını okuyor. Aktif sesin kapanışında yeni çit eski permit ile yarışmıyor. Eski mikrofonun izin bekleyen/gecikmiş açılışı, dokunuşta yakalanan üç alanlı native bağlam iddiası ve iOS/Android donanım-öncesi denetimiyle sınırlandı. Bağımsız incelemenin bulduğu son kuyruk yarışı eski davranışta kırmızı, düzeltmeyle yeşil test verdi. Flutter **127/127**, Android hakem JVM **17/17**, iOS simülatör **16/16**, hedefli analiz ve diff denetimi temiz. Bu **yerel WIP**; HEAD `ba0f29ce`, commit/push/yararlı son-baş CI, gerçek iPhone/Android mikrofon, onaylı örnek ses ve kullanıcı fiziksel kabulü yok. Üretim practice lease edinimi kapalı. `scratch/2026-09-29-ostinato-gate-d/RESULT.md`.
+Boş görünen Dart lease'de bile hesap, rota veya arka plan değişimi aynı native proses hakemine çit gönderiyor ve taze tüm-ses kapanışını okuyor. Aktif sesin kapanışında yeni çit eski permit ile yarışmıyor. Eski mikrofonun izin bekleyen/gecikmiş açılışı, dokunuşta yakalanan üç alanlı native bağlam iddiası ve iOS/Android donanım-öncesi denetimiyle sınırlandı. Bağımsız incelemenin bulduğu son kuyruk yarışı eski davranışta kırmızı, düzeltmeyle yeşil test verdi. Flutter **127/127**, Android hakem JVM **17/17**, iOS simülatör **16/16**, hedefli analiz ve diff denetimi temiz. Bu **yerel WIP**; HEAD `ba0f29ce`, commit/push/yararlı son-baş CI, gerçek iPhone/Android mikrofon, onaylı örnek ses ve kullanıcı fiziksel kabulü yok. Üretim practice lease edinimi kapalı. `scratch/2026-09-29-ostinato-gate-d/RESULT.md` [no longer available (2026-12-25)].
 
 ## 2026-09-28 — ortak ses hakemi Gate B/C yerel native doğrulama
 
@@ -105,7 +105,7 @@ Bu dört bulgu dar regresyonla düzeltildi. Son kaynakta iOS simülatörü
 **15/15** XCTests, Android JVM **14/14** yeni hakem + **21/21** eski
 kayıt testi ve `assembleDebug` geçti. APK yalnız debug derlemedir; SHA
 `deb1da6b13cdc52430f46ffc579510a85d1ff948039cdba56367c916cac46ee9`.
-Makbuz: `scratch/2026-09-28-ostinato-native-arbiter-build/RESULT.md`.
+Makbuz: `scratch/2026-09-28-ostinato-native-arbiter-build/RESULT.md` [no longer available (2026-12-25)].
 Üretim `_NoNativeAudioArbiter` ve `allowAcquisition=false` kalır.
 Gate D root'un boş lease için native bağlam çiti, Gate E onaylı örnek ses,
 Gate F fiziksel cihaz ve kurucu kabulü açıktır. Tam kurs nota/form modeli
@@ -139,7 +139,7 @@ göstermiyor. Üretici `--check` hem CI hem yerel kapıya bağlandı.
 
 Bağımsız kaynak incelemesinin ilk P2 kullanıcı metni bulgusu düzeltildi;
 son dar inceleme P0/P1/P2 bırakmadı
-(`scratch/2026-09-28-ostinato-runtime-integrity-peer/ADDENDUM.md`).
+(`scratch/2026-09-28-ostinato-runtime-integrity-peer/ADDENDUM.md` [no longer available (2026-12-25)]).
 Son biçimlendirme sonrası manifest kontrolü, yeni test dosyasının **5/5**
 testi ve iki dosyanın hedefli analizi geçti. Bu paket bütünlüğü kanıtı
 gerçek ders videosu, kişi-ayrık nota/form modeli, cihaz veya kurucu fiziksel
@@ -173,7 +173,7 @@ eğitmen onaylı video **0** ve tam-kurs nota/form modeli **0**. Mikrofon
 yalnız kullanıcının isteğe bağlı izniyle cihaz üstünde; ürün düzeyi nota
 doğruluğu ve fiziksel ses kabulü yapılmadı. Sticky kapanışın iki-engine
 taklit sınırı Android **21/21** ve Dart **31/31** geçti
-(`scratch/2026-09-28-ostinato-cross-isolate-proof/REPORT.md`); gerçek iki
+(`scratch/2026-09-28-ostinato-cross-isolate-proof/REPORT.md` [no longer available (2026-12-25)]); gerçek iki
 Activity/MethodChannel, ortak giriş/çıkış hakemi ve iPhone mikrofon deneyi
 açık. Motion Content için kaynak düzeyinde Flutter `AssetBundle` okuyucusu
 eklendi; 60 derslik mevcut JSON'un SHA bağlı okuma ve güvenli yol testleri

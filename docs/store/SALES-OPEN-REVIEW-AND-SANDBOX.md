@@ -72,7 +72,7 @@ Tek yer: [RELEASE-REVIEW.md](RELEASE-REVIEW.md), "EN reviewer notes: App Review 
 
 ### 5.1 Ön koşullar (kullanıcı/servis girdisi; bu oturum yapmaz)
 
-1. **Supabase (Core R4 `0d29d1b019033f00828be741aa3e23e3923841be`'ten deploy — R3→R4 `supabase/` değişmedi; paket: Core `scratch/2026-10-25-motion-core-packages/CORE-07-CANLI-DEPLOY.tr.md`):**
+1. **Supabase (Core R4 `0d29d1b019033f00828be741aa3e23e3923841be`'ten deploy — R3→R4 `supabase/` değişmedi; paket: Core `scratch/2026-10-25-motion-core-packages/CORE-07-CANLI-DEPLOY.tr.md` [no longer available (2026-12-25)]):**
    - Migration'lar: `20261021190000_motion_age_consent_retention`, `20261023120000_motion_age_metadata_strip`, `20261025120000_motion_trial_ledger`.
    - Fonksiyonlar: `motion-check-membership`, `motion-verify-purchase`, `motion-parental-consent` (`verify_jwt=false`), `motion-offer-eligibility`, `motion-store-notifications` (`verify_jwt=false`).
    - Function secret **adları** (değerler girilmez, okunmaz):
@@ -100,7 +100,7 @@ Tek yer: [RELEASE-REVIEW.md](RELEASE-REVIEW.md), "EN reviewer notes: App Review 
 | S9 | Ödeme reddi / Ask to Buy bekleyen | Erişim açılmaz; bekleyen durum dürüst gösterilir |
 | S10 | Ağ kesik / function 5xx | "Üyelik doğrulanamadı"; erişim verilmez, sahte başarı yok |
 | S11 | 13 altı beyan | Kayıt engellenir; uygulama yeniden açılınca da engel sürer (`AgeGateStore`); satın alma yüzeyi oturumsuz kalır |
-| S12 | 13 ≤ yaş < rıza yaşı, veli onayı **bekleniyor** | Kısıtlı hesap, veli e-postası gönderilir; hesap özellikleri (profil, veli formu dışı) onaya kadar kapalı. **OST-K1 (kurucu kararı 2026-10-25), Core R4 `teenPurchasePolicy: storeFamilyControls`:** üyelik sayfası bireysel + Motion+ tekliflerini ve 14 dilde "18 yaş altı satın almalar mağazanın aile/ebeveyn denetimlerine tabidir" notunu gösterir; ödeme kararı mağazada (iOS Ask to Buy / Play ebeveyn onayı), bekleyen satın alma aktif sayılmaz; sunucu doğrulaması aynı. Ayrıntılı adımlar: Core `scratch/2026-10-25-motion-core-packages/CORE-R3-KABUL-KONTROLLERI.tr.md` "R4 eki" S-R4-1/2/3/5 (S-R4-4 varsayılan politikalı başka app) |
+| S12 | 13 ≤ yaş < rıza yaşı, veli onayı **bekleniyor** | Kısıtlı hesap, veli e-postası gönderilir; hesap özellikleri (profil, veli formu dışı) onaya kadar kapalı. **OST-K1 (kurucu kararı 2026-10-25), Core R4 `teenPurchasePolicy: storeFamilyControls`:** üyelik sayfası bireysel + Motion+ tekliflerini ve 14 dilde "18 yaş altı satın almalar mağazanın aile/ebeveyn denetimlerine tabidir" notunu gösterir; ödeme kararı mağazada (iOS Ask to Buy / Play ebeveyn onayı), bekleyen satın alma aktif sayılmaz; sunucu doğrulaması aynı. Ayrıntılı adımlar: Core `scratch/2026-10-25-motion-core-packages/CORE-R3-KABUL-KONTROLLERI.tr.md` [no longer available (2026-12-25)] "R4 eki" S-R4-1/2/3/5 (S-R4-4 varsayılan politikalı başka app) |
 | S13 | Hesap silme (aktif abonelikle) | Silme uyarısı aboneliğin mağazadan iptal edilmesi gerektiğini söyler; abonelik mağazada sürer |
 | S14 | 14 dilde membership sayfası, 320 pt genişlik, %200 metin | Fiyat, yenileme metni, restore ve bağlantılar görünür, taşma yok |
 | S15 | Yeni sandbox abonesi deneme ile başlar | 14 günlük tanıtım teklifi mağaza ekranında görünür (sandbox'ta hızlandırılmış); deneme süresince `active=true`; deneme sonunda ücret veya iptal sunucuya yansır |
