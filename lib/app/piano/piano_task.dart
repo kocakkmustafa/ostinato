@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import '../../src/rust/api.dart';
 import '../curriculum/v1_lesson.dart';
 import '../drill/drill_sound.dart';
+import '../guitar_journey.dart' show GuitarText;
 import '../practice/loop/practice_score.dart';
 import '../practice/loop/reference_passage.dart' show kMaxReferenceSeconds;
 import '../tuner/tunings.dart' show midiNoteName;
@@ -28,6 +29,15 @@ enum PianoSound {
 
 /// The judge of `rust/src/practice/key_judge.rs`; tests bring their own.
 typedef KeyJudge = KeyRunReport Function({required KeyRunInput input});
+
+/// O2-166: what it takes to pass a piano test played at the keys, in the words
+/// of the lesson; null for every other lesson. Only these rules are written for
+/// the learner: in a voice lesson the same field holds the author's notes.
+GuitarText? pianoTestRule(V1Lesson lesson) =>
+    lesson.course == 'pno' &&
+        lesson.practice.sections.any((s) => s.kind == V1SectionKind.keys)
+    ? lesson.practice.pass.text
+    : null;
 
 /// The written run of a piano lesson: which keys, which hand, how long.
 final class PianoTask {
