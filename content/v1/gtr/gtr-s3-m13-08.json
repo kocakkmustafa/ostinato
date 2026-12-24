@@ -39,7 +39,7 @@
     "engineSteps": ["A2", "A3"],
     "task": {
       "en": "Play one 12-bar chorus at a steady ♩=80, with a metronome or tapping your foot, using only A minor pentatonic at fret 5. Follow the A blues form in your head, and on beat 1 of each chord change play that chord's root.",
-      "tr": "Sabit ♩=80'de, metronomla ya da ayağınla tempo tutarak 12 ölçülük bir tur çal; yalnız 5. perdedeki La minör pentatoniği kullan. La blues formunu içinden izle ve her akor değişiminin 1. vuruşunda o akorun kökünü çal."
+      "tr": "Sabit ♩=80'de, metronomla ya da ayağınla tempo tutarak 12 ölçülük bir tur çal; yalnız 5. perdedeki La minör pentatoniği kullan. La blues biçimini içinden izle ve her akor değişiminin 1. vuruşunda o akorun kökünü çal."
     },
     "tempo": { "open": 80, "target": 80 },
     "pass": {
@@ -56,7 +56,7 @@
   "selfCheck": [
     { "en": "I landed on D in bar 5 and on E in bar 9.", "tr": "5. ölçüde Re'ye, 9. ölçüde Mi'ye indim." },
     { "en": "I left rests between my phrases.", "tr": "Cümlelerimin arasında sus bıraktım." },
-    { "en": "I did not speed up or slow down.", "tr": "Hızlanmadım ya da yavaşlamadım." }
+    { "en": "I did not speed up or slow down.", "tr": "Ne hızlandım ne de yavaşladım." }
   ],
   "commonErrors": [
     {

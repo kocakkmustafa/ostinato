@@ -6,7 +6,7 @@
   },
   "goal": {
     "en": "Plays Melodie, Op. 68 No. 1, by Robert Schumann with a singing melody over a quiet accompaniment.",
-    "tr": "Robert Schumann'ın Melodie'sini (Op. 68 No. 1) sessiz bir eşlik üstünde şarkı söyler gibi bir ezgiyle çalar."
+    "tr": "Robert Schumann'ın Melodie'sini (Op. 68 No. 1) sessiz bir eşlik üstünde şarkı söyler gibi bir melodiyle çalar."
   },
   "explanation": [
     {
@@ -15,7 +15,7 @@
     },
     {
       "en": "The right hand sings the melody. The left hand plays a calm line below it, and the hands often start notes together.",
-      "tr": "Sağ el ezgiyi söyler. Sol el altında sakin bir çizgi çalar; eller sık sık birlikte nota başlatır."
+      "tr": "Sağ el melodiyi söyler. Sol el altında sakin bir çizgi çalar; eller sık sık birlikte nota başlatır."
     },
     {
       "en": "It is in C major and 4/4, 20 bars long. The left hand plays eighth notes almost all the way; the right hand mostly plays quarter notes, with a few two-note chords.",
@@ -23,7 +23,7 @@
     },
     {
       "en": "Play legato and let the melody sound above the left hand.",
-      "tr": "Legato çal ve ezginin sol elin üstünde duyulmasını sağla."
+      "tr": "Legato çal ve melodinin sol elin üstünde duyulmasını sağla."
     },
     {
       "en": "There is no target tempo. Choose a calm tempo at which every note is clear.",
@@ -73,7 +73,7 @@
   "selfCheck": [
     {
       "en": "The melody was louder than the accompaniment.",
-      "tr": "Ezgi eşlikten daha güçlüydü."
+      "tr": "Melodi eşlikten daha gürdü."
     },
     {
       "en": "The notes were connected, with no gaps.",
@@ -96,7 +96,7 @@
       },
       "fix": {
         "en": "The hands drift apart. Play the two bars around the slip slowly and press both keys at the same moment.",
-        "tr": "Eller birbirinden kayıyor. Kaçışın çevresindeki iki ölçüyü yavaş çal ve iki tuşa aynı anda bas."
+        "tr": "Eller birbirinden kayıyor. Hatanın çevresindeki iki ölçüyü yavaş çal ve iki tuşa aynı anda bas."
       }
     },
     {
@@ -112,7 +112,7 @@
   ],
   "adaptation": {
     "en": "Play the melody with only the first left-hand note of each bar.",
-    "tr": "Ezgiyi, her ölçüde sol elin yalnız ilk notasıyla çal."
+    "tr": "Melodiyi, her ölçüde sol elin yalnız ilk notasıyla çal."
   },
   "repertoire": "Robert Schumann (1810–1856), Album für die Jugend, Op. 68 No. 1, \"Melodie\" (composed 1848; C major, 4/4, 20 bars). Source edition: Erstes Album für die Jugend, Op. 68, new teaching edition arranged progressively with fingering by Karl Klauser, Leipzig: J. Schuberth & Co., [1867], plate 4359, p. 3; scan: Gaylord Music Library, Washington University in St. Louis, https://archive.org/details/b26976821 (Public Domain Mark 1.0). Klauser's fingering is not used. The 1848 Schuberth first edition has not been compared. Both hands, without the repeat of bars 1–4; the sequence lists every note start, notes starting together joined with '/' (right-hand chords in bars 4, 9, 11, 17 and 19; in bars 8 and 16 the upper F5 is held while the lower voice moves). Every bar was checked twice against the scan (pitches and rhythm). Public domain: composer died 1856; edition published 1867; Klauser died 1905. Source and notes checked by Ostinato, no outside person took part; not legal advice. Notation, fingering and tempo by Ostinato.",
   "minutes": 20,

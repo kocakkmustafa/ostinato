@@ -53,8 +53,8 @@
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "At least 5 of 6 notes settle within 50 cents in 500 ms or less, then stay there.",
-        "tr": "6 notanın en az 5'i 500 ms ya da daha kısa sürede 50 cent içine yerleşir ve orada kalır."
+        "en": "At least 5 of 6 notes settle within 50 cents after a short slide, then stay there.",
+        "tr": "6 notanın en az 5'i kısa bir kaydırmadan sonra 50 cent içine yerleşir ve orada kalır."
       }
     }
   },

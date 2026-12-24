@@ -22,8 +22,8 @@
       "tr": "Partin sekiz birlik notadır: mi, mi, fa, re, mi, fa, re, mi. Her biri o ölçüdeki akorun bir sesidir."
     },
     {
-      "en": "The notes move by small steps. Keep 'oo' round and soft, and move to the next note without a scoop.",
-      "tr": "Notalar küçük adımlarla ilerler. 'U'yu yuvarlak ve yumuşak tut, sonraki notaya kaydırmadan geç."
+      "en": "The notes lie close together. Keep 'oo' round and soft, and move to the next note without a scoop.",
+      "tr": "Notalar birbirine yakındır. 'U'yu yuvarlak ve yumuşak tut, sonraki notaya kaydırmadan geç."
     },
     {
       "en": "Each note lasts four beats. Breathe quickly at the end of the bar, between notes.",
@@ -55,8 +55,8 @@
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "Every long note stays steady, with a pitch spread (IQR) of 25 cents or less, and at least 7 of 8 notes are within 30 cents.",
-        "tr": "Her uzun nota sabit kalır, perde yayılımı (IQR) 25 cent ya da altındadır ve 8 notanın en az 7'si 30 cent içindedir."
+        "en": "When you sing your part alone, every long note stays steady, with a flat pitch line, and at least 7 of 8 notes are within 30 cents.",
+        "tr": "Partini tek başına söylediğinde her uzun nota sabit kalır, perde çizgisi düz kalır ve 8 notanın en az 7'si 30 cent içindedir."
       }
     }
   },
@@ -101,8 +101,8 @@
         "tr": "Duyamadım."
       },
       "fix": {
-        "en": "Find a quieter spot, keep the phone close and use headphones for the accompaniment.",
-        "tr": "Daha sessiz bir yer bul, telefonu yakın tut ve eşlik için kulaklık kullan."
+        "en": "Find a quieter spot, keep the phone close and sing without headphones.",
+        "tr": "Daha sessiz bir yer bul, telefonu yakın tut ve kulaklıksız söyle."
       }
     }
   ],

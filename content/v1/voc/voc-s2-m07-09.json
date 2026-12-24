@@ -74,14 +74,14 @@
     {
       "error": { "en": "Couldn't hear.", "tr": "Duyamadım." },
       "fix": {
-        "en": "Turn the click down or use headphones so the microphone hears only your voice.",
-        "tr": "Kliği kıs ya da kulaklık tak; mikrofon yalnız sesini duysun."
+        "en": "Find a quieter spot, keep the phone close and sing without headphones.",
+        "tr": "Daha sessiz bir yer bul, telefonu yakın tut ve kulaklıksız söyle."
       }
     }
   ],
   "adaptation": {
     "en": "Sing the degrees in steady quarter notes first, one per click, then add the rhythm.",
-    "tr": "Dereceleri önce düz dörtlüklerle, her klike bir tane söyle; sonra ritmi ekle."
+    "tr": "Dereceleri önce düz dörtlüklerle, her kliğe bir tane söyle; sonra ritmi ekle."
   },
   "minutes": 10,
   "expertPending": true

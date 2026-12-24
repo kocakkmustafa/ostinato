@@ -6,7 +6,7 @@
   },
   "goal": {
     "en": "Sings one whole selected lesson from Concone's Op. 9, start to finish, on one vowel at ♩=72, with easy breaths.",
-    "tr": "Concone Op. 9'dan seçilmiş bir dersi baştan sona, tek sesli harfle, ♩=72'de, rahat nefeslerle söyler."
+    "tr": "Concone Op. 9'dan seçilmiş bir dersi baştan sona, tek ünlüyle, ♩=72'de, rahat nefeslerle söyler."
   },
   "explanation": [
     {
@@ -109,8 +109,8 @@
         "tr": "Duyamadım."
       },
       "fix": {
-        "en": "Find a quieter spot, keep the phone close and use headphones for the accompaniment.",
-        "tr": "Daha sessiz bir yer bul, telefonu yakın tut ve eşlik için kulaklık kullan."
+        "en": "Find a quieter spot, keep the phone close and sing without headphones.",
+        "tr": "Daha sessiz bir yer bul, telefonu yakın tut ve kulaklıksız söyle."
       }
     }
   ],

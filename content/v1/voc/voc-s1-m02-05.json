@@ -2,7 +2,7 @@
   "id": "voc-s1-m02-05",
   "title": {
     "en": "Same or different?",
-    "tr": "Aynı mı farklı mı"
+    "tr": "Aynı mı, farklı mı?"
   },
   "goal": {
     "en": "Tells whether two notes are the same or different.",
@@ -96,8 +96,8 @@
     }
   ],
   "adaptation": {
-    "en": "Replay each pair as often as you like; the first rounds use wider gaps.",
-    "tr": "Her çifti istediğin kadar tekrar dinle; ilk turlarda aralar daha geniştir."
+    "en": "Replay each pair as often as you like and hear both notes in your head before you answer.",
+    "tr": "Her çifti istediğin kadar tekrar dinle; cevaplamadan önce iki notayı da içinden duy."
   },
   "minutes": 6,
   "expertPending": true

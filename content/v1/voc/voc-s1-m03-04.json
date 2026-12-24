@@ -23,7 +23,7 @@
     },
     {
       "en": "One syllable per click. Breathe before you start and, if needed, once more after the top do. A breath is always allowed and never fails the task.",
-      "tr": "Her klike bir hece. Başlamadan nefes al; gerekirse üstteki do'dan sonra bir kez daha. Nefes almak her zaman serbesttir ve görevi asla bozmaz."
+      "tr": "Her kliğe bir hece. Başlamadan nefes al; gerekirse üstteki do'dan sonra bir kez daha. Nefes almak her zaman serbesttir ve görevi asla bozmaz."
     },
     {
       "en": "The app places the scale inside your comfortable range. If a note is not easy, leave it out. If your throat feels tight, stop and rest your voice for 30 minutes.",
@@ -50,7 +50,7 @@
     ],
     "task": {
       "en": "After the count-in, sing the scale up and down, one syllable per click, and hold the last 1 for two clicks. Start at ♩=50 and move up in steps of 5 to ♩=60. Sing in your own octave.",
-      "tr": "Giriş sayımından sonra gamı çık ve in, her klike bir hece; son 1'i iki klik tut. ♩=50'den başla, 5'er adımla ♩=60'a çık. Kendi oktavında söyle."
+      "tr": "Giriş sayımından sonra gamı çık ve in, her kliğe bir hece; son 1'i iki klik tut. ♩=50'den başla, 5'er adımla ♩=60'a çık. Kendi oktavında söyle."
     },
     "sequence": "1-2-3-4 | 5-6-7-8 | 7-6-5-4 | 3-2-1:h",
     "tempo": {
@@ -113,8 +113,8 @@
         "tr": "Duyamadım."
       },
       "fix": {
-        "en": "Turn the click down or use headphones so the microphone hears only your voice.",
-        "tr": "Kliği kıs ya da kulaklık tak; mikrofon yalnız sesini duysun."
+        "en": "Find a quieter spot, keep the phone close and sing without headphones.",
+        "tr": "Daha sessiz bir yer bul, telefonu yakın tut ve kulaklıksız söyle."
       }
     }
   ],

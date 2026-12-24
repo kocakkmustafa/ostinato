@@ -6,7 +6,7 @@
   },
   "goal": {
     "en": "Tells chest voice, head voice and the break apart, and picks the gentle response to a crack, in 5 questions.",
-    "tr": "5 soruda göğüs sesini, kafa sesini ve geçiş bölgesini ayırır; ses kırılınca yapılacak nazik hareketi seçer."
+    "tr": "5 soruda göğüs sesini, kafa sesini ve geçiş bölgesini ayırır; ses çatlayınca yapılacak nazik hareketi seçer."
   },
   "explanation": [
     {
@@ -19,7 +19,7 @@
     },
     {
       "en": "Between them lies the break, or passaggio: a few notes where the voice may flip, crack or change colour. Everyone has one, and its place is personal.",
-      "tr": "İkisinin arasında geçiş bölgesi (passaggio) vardır: sesin birden değişebildiği, kırılabildiği ya da renk değiştirebildiği birkaç nota. Herkesin bir geçiş bölgesi vardır ve yeri kişiseldir."
+      "tr": "İkisinin arasında geçiş bölgesi (passaggio) vardır: sesin birden değişebildiği, çatlayabildiği ya da renk değiştirebildiği birkaç nota. Herkesin bir geçiş bölgesi vardır ve yeri kişiseldir."
     },
     {
       "en": "This module teaches you to cross the break smoothly with a light, blended sound, often called mix. It never tests how high you can sing.",
@@ -27,7 +27,7 @@
     },
     {
       "en": "A crack or a sudden flip can happen; it is not a mistake. Make the sound lighter and slower, never louder. If the voice cracks, rest a few breaths, then slide smaller, lighter and slower; after the second crack, no more slides today.",
-      "tr": "Ses kırılabilir ya da birden değişebilir; bu bir hata değildir. Sesi daha hafif ve daha yavaş yap, asla daha gür değil. Ses çatlarsa birkaç nefes dinlen, sonra daha küçük, hafif ve yavaş kaydır; ikinci çatlamadan sonra bugün başka kaydırma yok."
+      "tr": "Ses çatlayabilir ya da birden değişebilir; bu bir hata değildir. Sesi daha hafif ve daha yavaş yap, asla daha gür değil. Ses çatlarsa birkaç nefes dinlen, sonra daha küçük, hafif ve yavaş kaydır; ikinci çatlamadan sonra bugün başka kaydırma yok."
     }
   ],
   "referenceAudio": {
@@ -88,7 +88,7 @@
     {
       "error": {
         "en": "Different answer: “louder and harder” chosen for a crack.",
-        "tr": "Farklı cevap: kırılma için “daha gür ve daha sert” seçildi."
+        "tr": "Farklı cevap: çatlama için “daha gür ve daha sert” seçildi."
       },
       "fix": {
         "en": "Pushing makes the jump bigger. Make the sound lighter and slower instead.",

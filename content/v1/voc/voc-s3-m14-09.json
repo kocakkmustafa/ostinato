@@ -43,7 +43,7 @@
     "engineSteps": ["A3", "A5"],
     "task": {
       "en": "Read the passage the screen shows. Listen to the sample, sing it once on 'ah', then once with the words. Start at ♩=60 or slower and get faster only when that is easy, at most to ♩=72; a slower tempo passes too. Sing in your own octave.",
-      "tr": "Ekranın gösterdiği bölümü oku. Örneği dinle, bir kez 'a' ile, sonra bir kez sözlerle söyle. ♩=60 ya da daha yavaş başla ve ancak kolaysa hızlan, en fazla ♩=72; daha yavaş tempo da geçer. Kendi oktavında söyle."
+      "tr": "Ekranın gösterdiği bölümü oku. Örneği dinle, bir kez 'a' ile, sonra bir kez sözlerle söyle. ♩=60'ta ya da daha yavaş başla ve ancak kolaysa hızlan, en fazla ♩=72; daha yavaş tempo da geçer. Kendi oktavında söyle."
     },
     "sequence": "1:h 2 3 | 4 5 6 qr | 2:h 3 #4 | 5 6 b7 qr | 2':h 1' b7 | 6 5 4 qr | 6:h 5 4 | 3 2 1 qr | 1:h 2 3 | 4 5 6 7 | 1':h 2':q. 2':e | 3':h hr | 3':h 2' 1' | 7 6 5 4 | 3:h 2:q. 2:e | 1:h hr",
     "tempo": { "open": 60, "target": 72 },
@@ -75,7 +75,7 @@
       },
       "fix": {
         "en": "Put the consonant just before the click so the vowel lands on it. Speak the words in rhythm once, then sing.",
-        "tr": "Ünsüzü klikten hemen önce yerleştir ki ünlü tam klike otursun. Sözleri bir kez ritimle konuş, sonra söyle."
+        "tr": "Ünsüzü klikten hemen önce yerleştir ki ünlü tam kliğe otursun. Sözleri bir kez ritimle konuş, sonra söyle."
       }
     },
     {
@@ -94,8 +94,8 @@
         "tr": "Duyamadım."
       },
       "fix": {
-        "en": "Find a quieter spot, keep the phone close and use headphones for the accompaniment.",
-        "tr": "Daha sessiz bir yer bul, telefonu yakın tut ve eşlik için kulaklık kullan."
+        "en": "Find a quieter spot, keep the phone close and sing without headphones.",
+        "tr": "Daha sessiz bir yer bul, telefonu yakın tut ve kulaklıksız söyle."
       }
     }
   ],

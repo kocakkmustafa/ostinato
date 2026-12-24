@@ -39,7 +39,7 @@
     "engineSteps": ["A3", "A5"],
     "task": {
       "en": "Part 1: answer 6 questions (major or minor triad; key from the signature). Part 2: write 2 three-note dictations. Part 3: hear a line and choose which of two staves it matches. Each part is passed on its own; the chord, key and dictation parts are short, so every first answer there must be correct. Your own check: sing one new four-bar line from sheet music you have at a steady ♩=60, in your own octave.",
-      "tr": "1. bölüm: 6 soruyu cevapla (majör mü minör mü üçlü; donanımdan ton). 2. bölüm: üç notalık 2 dikte yaz. 3. bölüm: bir satır dinle ve iki porteden hangisine uyduğunu seç. Her bölüm ayrı geçilir; akor, ton ve dikte bölümleri kısa olduğu için oralarda ilk cevapların hepsi doğru olmalı. Kendi kontrolün: elindeki notalardan yeni bir dört ölçülük satırı sabit ♩=60'ta, kendi oktavında söyle."
+      "tr": "1. bölüm: 6 soruyu cevapla (üçlü majör mü, minör mü; donanımdan ton). 2. bölüm: üç notalık 2 dikte yaz. 3. bölüm: bir satır dinle ve iki porteden hangisine uyduğunu seç. Her bölüm ayrı geçilir; akor, ton ve dikte bölümleri kısa olduğu için oralarda ilk cevapların hepsi doğru olmalı. Kendi kontrolün: elindeki notalardan yeni bir dört ölçülük satırı sabit ♩=60'ta, kendi oktavında söyle."
     },
     "tempo": { "open": 60, "target": 60 },
     "sections": [
@@ -124,7 +124,7 @@
         "goBack": ["ear-s2-m08-05"],
         "title": {
           "en": "Sight-singing: one four-bar line",
-          "tr": "Deşifre şarkı: bir dört ölçülük satır"
+          "tr": "Deşifre: bir dört ölçülük satır"
         },
         "kind": "selfCheck",
         "required": false,

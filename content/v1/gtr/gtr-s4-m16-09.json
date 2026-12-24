@@ -46,8 +46,8 @@
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "Level 4 timing, and after each chord the sound falls by at least 20 dB within 100 ms.",
-        "tr": "Seviye 4 zamanlama ölçütü; her akordan sonra ses 100 ms içinde en az 20 dB düşer."
+        "en": "Level 4 timing, and the sound stops fully after each chord. You judge the stop by ear; the app does not measure it.",
+        "tr": "Seviye 4 zamanlama ölçütü; her akordan sonra ses tamamen kesilir. Susturmaya kulağınla sen karar verirsin; uygulama onu ölçmez."
       }
     }
   },

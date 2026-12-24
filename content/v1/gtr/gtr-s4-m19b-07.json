@@ -24,7 +24,7 @@
     },
     {
       "en": "In the task, 'pb' marks a pre-bend to the note after it, and 'r' a release. Listen to the starting pitch and the ending pitch.",
-      "tr": "Görevde 'pb' kendisinden sonraki notaya ön bend'i, 'r' bırakmayı gösterir. Başlangıç ve bitiş perdesini dinle."
+      "tr": "Görevde 'pb' kendisinden sonraki notaya ön bend'i, 'r' bırakmayı gösterir. Başlangıç ve bitiş sesini dinle."
     }
   ],
   "referenceAudio": {
@@ -39,14 +39,14 @@
     "engineSteps": ["A5"],
     "task": {
       "en": "Play the six figures in your own time. 1 string 3, fret 7 (whole step). 2 string 2, fret 8 (whole). 3 string 1, fret 8 (whole). 4 string 3, fret 4 (half). 5 string 2, fret 5 (half). 6 string 3, fret 7: bend and release.",
-      "tr": "Altı figürü kendi hızında çal. 1 3. tel, 7. perde (tam ses). 2 2. tel, 8. perde (tam). 3 1. tel, 8. perde (tam). 4 3. tel, 4. perde (yarım). 5 2. tel, 5. perde (yarım). 6 3. tel, 7. perde: bend ve bırakma."
+      "tr": "Altı figürü kendi hızında çal. 1: 3. tel, 7. perde (tam ses). 2: 2. tel, 8. perde (tam). 3: 1. tel, 8. perde (tam). 4: 3. tel, 4. perde (yarım). 5: 2. tel, 5. perde (yarım). 6: 3. tel, 7. perde: bend ve bırakma."
     },
     "sequence": "1: pb E4 r D4 · 2: pb A4 r G4 · 3: pb D5 r C5 · 4: pb C4 r B3 · 5: pb F4 r E4 · 6: D4 b E4 r D4",
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "A figure is Correct when both the starting pitch and the ending pitch are within ±25 cents. Pass: at least 5 of 6 figures.",
-        "tr": "Bir figür, başlangıç ve bitiş perdesi ±25 cent içindeyse Doğru sayılır. Geçiş: 6 figürün en az 5'i."
+        "en": "At least 5 of 6 figures start and end on the right pitch. You judge the pitch by ear; the app does not measure it.",
+        "tr": "6 figürün en az 5'i doğru sesle başlar ve doğru sesle biter. Sese kulağınla sen karar verirsin; uygulama onu ölçmez."
       }
     }
   },

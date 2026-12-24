@@ -14,16 +14,16 @@
       "tr": "Eşit bir gam tek çizgi gibi duyulur: her nota aynı uzunlukta ve aynı gürlükte."
     },
     {
-      "en": "After you play, the screen shows two numbers. Timing spread: how much the gaps between notes differ, in milliseconds. Loudness spread: how much the notes differ in level, in decibels.",
-      "tr": "Çaldıktan sonra ekran iki sayı gösterir. Zaman yayılımı: notalar arasındaki boşlukların ne kadar farklı olduğu, milisaniye olarak. Gürlük yayılımı: notaların düzeyinin ne kadar farklı olduğu, desibel olarak."
+      "en": "After you play, judge two things by ear. Timing: are the gaps between the notes equal? Loudness: are all the notes equally loud? The app does not measure evenness.",
+      "tr": "Çaldıktan sonra iki şeye kulağınla karar ver. Zamanlama: notalar arasındaki boşluklar eşit mi? Gürlük: notaların hepsi aynı gürlükte mi? Uygulama eşitliği ölçmez."
     },
     {
-      "en": "Smaller numbers mean a more even scale. They are for you; the lesson passes on the usual note and timing marks.",
-      "tr": "Küçük sayı daha eşit bir gam demektir. Bu sayılar senin için; ders olağan nota ve zaman ölçütleriyle geçilir."
+      "en": "Smaller differences mean a more even scale. This check is for you; the lesson passes on the usual note and timing marks.",
+      "tr": "Küçük fark daha eşit bir gam demektir. Bu kontrol senin için; ders olağan nota ve zaman ölçütleriyle geçilir."
     },
     {
-      "en": "The bumps usually sit at the crossings: the note after the thumb lands late or too loud. The screen marks the notes that stand out.",
-      "tr": "Pürüzler çoğunlukla geçişlerdedir: başparmaktan sonraki nota geç ya da fazla gür düşer. Ekran öne çıkan notaları işaretler."
+      "en": "The bumps usually sit at the crossings: the note after the thumb lands late or too loud. Listen for the notes that stand out.",
+      "tr": "Pürüzler çoğunlukla geçişlerdedir: başparmaktan sonraki nota geç ya da fazla gür düşer. Öne çıkan nota var mı, dinle."
     },
     {
       "en": "Play from the arm, not from a single finger: the same small weight into every key.",
@@ -49,8 +49,8 @@
       "A6"
     ],
     "task": {
-      "en": "Play the right hand from C4 to C5 and back. Use the empty bar to move to the left hand and play C3 to C4 and back. One note per beat at ♩=70. Read the two spread numbers, then play again and try to lower them.",
-      "tr": "Sağ elle Do4'ten Do5'e çık ve geri in. Boş ölçüde sol ele geç ve Do3'ten Do4'e çık ve geri in. ♩=70'te vuruş başına bir nota. İki yayılım sayısını oku, sonra yeniden çal ve onları düşürmeye çalış."
+      "en": "Play the right hand from C4 to C5 and back. Use the empty bar to move to the left hand and play C3 to C4 and back. One note per beat at ♩=70. Listen for uneven gaps and notes that stand out, then play again and try to even them out.",
+      "tr": "Sağ elle Do4'ten Do5'e çık ve geri in. Boş ölçüde sol ele geç ve Do3'ten Do4'e çık ve geri in. ♩=70'te vuruş başına bir nota. Eşit olmayan boşlukları ve öne çıkan notaları dinle, sonra yeniden çal ve onları eşitlemeye çalış."
     },
     "hands": {
       "right": "C4 D4 E4 F4 | G4 A4 B4 C5 | B4 A4 G4 F4 | E4 D4 C4:h | wr | wr | wr | wr | wr",
@@ -83,7 +83,7 @@
     },
     {
       "en": "I did not speed up or slow down.",
-      "tr": "Hızlanmadım ya da yavaşlamadım."
+      "tr": "Ne hızlandım ne de yavaşladım."
     },
     {
       "en": "My line matched the reference at the slow tempo.",
@@ -113,8 +113,8 @@
     }
   ],
   "adaptation": {
-    "en": "Play only bars 1–2 of each hand (the way up) at ♩=60 and watch the two numbers, then add the way down.",
-    "tr": "♩=60'ta her elin yalnız 1–2. ölçülerini (çıkışı) çal ve iki sayıyı izle, sonra inişi ekle."
+    "en": "Play only bars 1–2 of each hand (the way up) at ♩=60 and listen for evenness, then add the way down.",
+    "tr": "♩=60'ta her elin yalnız 1–2. ölçülerini (çıkışı) çal ve eşitliği dinle, sonra inişi ekle."
   },
   "minutes": 12,
   "expertPending": true

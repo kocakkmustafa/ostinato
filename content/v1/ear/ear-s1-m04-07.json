@@ -71,8 +71,8 @@
   "commonErrors": [
     {
       "error": {
-        "en": "Different answer: a space was named by the number of the line below it.",
-        "tr": "Farklı cevap: aralık, altındaki çizginin numarasıyla adlandırıldı."
+        "en": "Different answer: a space was named by the number of the line above it.",
+        "tr": "Farklı cevap: aralık, üstündeki çizginin numarasıyla adlandırıldı."
       },
       "fix": {
         "en": "Count the spaces on their own, from the bottom up: space 1, 2, 3, 4. Space 1 sits just above line 1.",

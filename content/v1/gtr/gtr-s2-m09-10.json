@@ -8,15 +8,15 @@
   "explanation": [
     {
       "en": "A unison is two sounds on the same pitch. An octave is the same note one register higher.",
-      "tr": "Unison, aynı perdedeki iki sestir. Oktav, aynı notanın bir bölge yukarıdaki hâlidir."
+      "tr": "Unison, aynı yükseklikteki iki sestir. Oktav, aynı notanın bir bölge yukarıdaki hâlidir."
     },
     {
       "en": "Fret 12 halves the string, so the note there is one octave above the open string: E2 open, E3 at fret 12.",
       "tr": "12. perde teli ikiye böler; oradaki nota açık telin bir oktav üstüdür: açık Mi2, 12. perdede Mi3."
     },
     {
-      "en": "Play the open string, then fret 12. The app shows how many cents the octave is above or below a perfect octave.",
-      "tr": "Önce açık teli, sonra 12. perdeyi çal. Uygulama oktavın tam oktavdan kaç cent yukarıda ya da aşağıda olduğunu gösterir."
+      "en": "Play the open string, then fret 12. In Chromatic mode the tuner shows how many cents each note is above or below the nearest note. Compare the two numbers.",
+      "tr": "Önce açık teli, sonra 12. perdeyi çal. Akort aleti Kromatik modda her notanın en yakın notadan kaç cent yukarıda ya da aşağıda olduğunu gösterir. İki sayıyı karşılaştır."
     },
     {
       "en": "A high fret-12 note often means too much pressure or a sideways push. Press lightly, straight down, just behind the fret.",
@@ -38,15 +38,15 @@
     "measurement": ["M"],
     "engineSteps": ["A1", "A2"],
     "task": {
-      "en": "Tune first. Then, string by string from 6 to 1, play the open string and let it ring, then play fret 12 on the same string. Read the cent difference after each pair.",
-      "tr": "Önce akort et. Sonra 6. telden 1. tele, tel tel: açık teli çal ve çınlat, ardından aynı telde 12. perdeyi çal. Her çiftten sonra cent farkını oku."
+      "en": "Tune first. Then, string by string from 6 to 1, play the open string and let it ring, then play fret 12 on the same string. Afterwards check each pair with the tuner in Chromatic mode and compare the cent numbers.",
+      "tr": "Önce akort et. Sonra 6. telden 1. tele, tel tel: açık teli çal ve çınlat, ardından aynı telde 12. perdeyi çal. Sonra her çifti Kromatik moddaki akort aletiyle kontrol et ve cent sayılarını karşılaştır."
     },
     "sequence": "E2 E3 hr | A2 A3 hr | D3 D4 hr | G3 G4 hr | B3 B4 hr | E4 E5:q hr",
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "On all 6 strings, the fret-12 note is within 10 cents of a perfect octave above the open string.",
-        "tr": "6 telin hepsinde 12. perdedeki nota, açık telin tam oktavına 10 cent içinde yakındır."
+        "en": "On all 6 strings, the fret-12 note is within 10 cents of a perfect octave above the open string. You check this with the tuner; the lesson does not measure it.",
+        "tr": "6 telin hepsinde 12. perdedeki nota, açık telin tam oktavına 10 cent içinde yakındır. Bunu akort aletiyle sen kontrol edersin; ders bunu ölçmez."
       }
     }
   },

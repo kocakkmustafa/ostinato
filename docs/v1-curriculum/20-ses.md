@@ -38,7 +38,7 @@
 | voc-s1-m02-02 | Find your speaking pitch / Konuşma perdeni bul | Rahat konuşma perdesini belirler | "mm-hm" ×5, medyan f0 kaydedilir (yalnız sayı) | M | A5 | — | — |
 | voc-s1-m02-03 | Match one note (±50 cents) / Tek nota eşleştir (±50 cent) | Duyduğu notayı kendi oktavında söyler | 6 nota, her biri 2 sn · ≥5/6 ≤50 c | M! | A5 | DR | V: f.sustained_note |
 | voc-s1-m02-04 | Matching in your own octave / Kendi oktavında eşleştirmek | Oktav farkını tanır, kendi oktavında söyler | 6 nota farklı oktavda çalınır · ≤50 c (katlanmış) | M | A5 | — | — |
-| voc-s1-m02-05 | Same or different? / Aynı mı farklı mı | İki sesin aynı olup olmadığını ayırır | D: 10 çift | D | A0 | — | — |
+| voc-s1-m02-05 | Same or different? / Aynı mı, farklı mı? | İki sesin aynı olup olmadığını ayırır | D: 10 çift | D | A0 | — | — |
 | voc-s1-m02-06 | Reading the pitch line / Perde çizgisini okumak | "Biraz yukarı/aşağı" geri bildirimine göre düzeltir | 6 nota, ilk denemeden sonra sapma azalır | M | A5 | — | — |
 | voc-s1-m02-07 | Sliding into the target / Hedefe kayarak yerleşmek | Aşağıdan kayarak hedefe yerleşir | 6 nota, yerleşme ≤500 ms | M | A5 | — | — |
 | voc-s1-m02-08 | Match one note (±35 cents) / Tek nota eşleştir (±35 cent) | Eşleştirmeyi daraltır | 8 nota · ≥6/8 ≤35 c | M | A5 | — | — |
@@ -128,7 +128,7 @@
 | voc-s2-m07-04 | Ties across the bar / Ölçü çizgisinde bağ | Bağlı notayı tutar | 4 ölçü · ♩=70 | M | A3+A5 | KL | — |
 | voc-s2-m07-05 | Singing in three / Üç zamanda söylemek | 3/4 ezgiyi söyler | Özgün 8 ölçü · ♩=80 | M | A3+A5 | SE | — |
 | voc-s2-m07-06 | The six-eight feel / 6/8 hissi | 6/8 ezgiyi söyler | Özgün 4 ölçü · ♩.=50 | M | A3+A5 | SE | — |
-| voc-s2-m07-07 | Upbeats / Öncü vuruş | Öncü vuruşla başlar | 4 özgün giriş · ♩=70 | M | A3+A5 | KL | — |
+| voc-s2-m07-07 | Upbeats / Öncü nota | Öncü vuruşla başlar | 4 özgün giriş · ♩=70 | M | A3+A5 | KL | — |
 | voc-s2-m07-08 | Syncopation / Senkop | Senkoplu ritmi söyler | 4 ölçü · ♩=70 | M | A3 | KL | — |
 | voc-s2-m07-09 | Rhythm and pitch together / Ritim ve perde birlikte | Ritim ve dereceleri birlikte okur | Özgün 4 ölçü · ♩=70 | M | A3+A5 | KL | — |
 | voc-s2-m07-10 | Consonants on the beat / Ünsüzleri vuruşa yerleştirmek | Ünsüzü vuruştan önce yerleştirip ünlüyü vuruşa koyar | "ta/ka/pa" 2 ölçü · ♩=80 | M | A3 | KL | — |
@@ -140,14 +140,14 @@ Ek güvenlik: tüm modül **V3**.
 
 | id | Başlık (EN / TR) | Hedef | Ölçülen pratik | Ölçüm | Motor | Ref/Güv | Mevcut |
 |---|---|---|---|---|---|---|---|
-| voc-s2-m08-01 | Expression at a comfortable volume / Rahat seviyede ifade | Rahat gürlükte anlam vurgusu yapar | Özgün 2 ölçü, vurgulu hece göreli ≥+3 dB | M | A3 | V3 | R: vocal-12 |
+| voc-s2-m08-01 | Expression at a comfortable volume / Rahat gürlükte ifade | Rahat gürlükte anlam vurgusu yapar | Özgün 2 ölçü, vurgulu hece göreli ≥+3 dB | M | A3 | V3 | R: vocal-12 |
 | voc-s2-m08-02 | Your soft and your strong / Senin hafif ve güçlü sesin | Kişisel p ve f referansını belirler | p ve f hum, fark ≥5 dB | M | A3+A5 | V3 | — |
 | voc-s2-m08-03 | Growing and fading volume / Gürlüğü artırmak ve azaltmak | Kreşendo ve dekreşendo yapar | 4 sayım, perde ≤40 c | M | A3+A5 | V3 | R: vocal-18 |
 | voc-s2-m08-04 | Volume without pitch drift / Perde kaymadan gürlük | Gürlük değişirken perdeyi korur | 3 nota, p→f→p, perde ≤40 c | M | A3+A5 | V3 | — |
 | voc-s2-m08-05 | Phrase lengths and breathing windows / Cümle süresi ve nefes araları | İşaretli yerlerde nefes alır | Özgün 4 ölçü · ♩=70 | M | A3+A5 | V3, V4 | R: vocal-13 |
 | voc-s2-m08-06 | Planning breaths / Nefes planlamak | Ezgide nefes yerlerini kendisi seçer | D: nefes yerlerini işaretle + 8 ölçü söyle | D+M | A3+A5 | V3, V4 | — |
 | voc-s2-m08-07 | Word stress / Söz vurgusu | Sözdeki vurguyu gürlükle verir | 4 özgün cümle | M | A3 | V3 | — |
-| voc-s2-m08-08 | Soft singing without breathiness / Hafif ama nefessiz olmayan ses | Hafif söylerken perdeyi korur | 4 nota p, perde ≤40 c · Ö kontrol | M+Ö | A5 | V3 | — |
+| voc-s2-m08-08 | Soft singing without breathiness / Hışırtısız hafif ses | Hafif söylerken perdeyi korur | 4 nota p, perde ≤40 c · Ö kontrol | M+Ö | A5 | V3 | — |
 | voc-s2-m08-09 | Shaping a phrase / Cümleye biçim vermek | Yükselen-alçalan cümle kurar | Özgün 4 ölçü, tepe notasında en yüksek dB | M | A3+A5 | V3 | — |
 | voc-s2-m08-10 | Dynamics checkpoint / Dinamik geçişi | Dinamik işaretli ezgiyi söyler | Özgün 8 ölçü · ♩=70 · geçiş | M! | A3+A5 | SE, V3 | — |
 
@@ -205,7 +205,7 @@ Ek güvenlik: tüm modül **V2**.
 | id | Başlık (EN / TR) | Hedef | Ölçülen pratik | Ölçüm | Motor | Ref/Güv | Mevcut |
 |---|---|---|---|---|---|---|---|
 | voc-s3-m11-01 | Chest and head voice / Göğüs ve kafa sesi | Register kavramını zorlamadan tanır | D: 5 soru | D | A0 | V2 | — |
-| voc-s3-m11-02 | Sirens across the break / Kırılmanın üstünden siren | Trill'le kırılmadan kayar | 4 siren, kontur sürekli (>1 yarım ses atlama yok) | M | A5 | V2 | — |
+| voc-s3-m11-02 | Sirens across the break / Geçiş bölgesinin üstünden siren | Trill'le kırılmadan kayar | 4 siren, kontur sürekli (>1 yarım ses atlama yok) | M | A5 | V2 | — |
 | voc-s3-m11-03 | Octave slides on "oo" / "u" ile oktav kaydırma | Oktavı kesintisiz kaydırır | 4 kaydırma | M | A5 | V2 | — |
 | voc-s3-m11-04 | Five-note scales across the passaggio / Geçiş bölgesinde 5 notalık gam | Geçiş bölgesinden gamla geçer | 1-5-1, kişisel geçiş bölgesine yerleştirilmiş · ♩=60 | M | A5 | V2 | — |
 | voc-s3-m11-05 | A light mix on "nay" / "ney" ile hafif karışım | Hafif ve parlak heceyle geçişi yumuşatır | 1-3-5-3-1 "ney" | M | A5 | V2 | — |
@@ -227,7 +227,7 @@ Ek güvenlik: tüm modül **V2**.
 | voc-s3-m12-04 | Minor third in context / Bağlamda küçük üçlü | Minör tonda küçük üçlüyü söyler | 8 görev | M | A5 | — | — |
 | voc-s3-m12-05 | Perfect fourth in minor / Minörde tam dörtlü | 5→1 dörtlüsünü minörde söyler | 6 görev | M | A5 | — | — |
 | voc-s3-m12-06 | Major sixth / Büyük altılı | Büyük altılıyı söyler | 6 görev | M | A5 | V2 | — |
-| voc-s3-m12-07 | Relative major and minor / Paralel majör ve minör | Aynı notalardan majör ve minör tonu bulur | D: 4 soru + iki gamı ardışık söyle | D+M | A5 | V2 | — |
+| voc-s3-m12-07 | Relative major and minor / İlgili majör ve minör | Aynı notalardan majör ve minör tonu bulur | D: 4 soru + iki gamı ardışık söyle | D+M | A5 | V2 | — |
 | voc-s3-m12-08 | An original minor melody / Özgün minör ezgi | Minör ezgiyi söyler | Özgün 8 ölçü · ♩=70 | M | A3+A5 | SE | — |
 | voc-s3-m12-09 | Greensleeves / Greensleeves | Geleneksel ezgiyi söyler | 16 ölçü · ♩.=50 | M | A3+A5 | SE, V2 | — |
 | voc-s3-m12-10 | God Rest You Merry, Gentlemen / God Rest You Merry, Gentlemen | Doğal minör geleneksel noel ezgisini söyler | Anacrusis + 19 ölçü · ♩=80 (yalnız ezgi; Bramley & Stainer 1871, kamu malı) | M | A3+A5 | SE, V2 | — |
@@ -256,7 +256,7 @@ Ek güvenlik: tüm modül **V2**.
 |---|---|---|---|---|---|---|---|
 | voc-s3-m14-01 | The legato line / Bağlı çizgi | Notaları boşluksuz bağlar | 1→5→1, enerji kesintisi yok | M | A3+A5 | V4 | — |
 | voc-s3-m14-02 | Light staccato / Hafif staccato | Kısa ve hafif notalar söyler | 1-3-5-3-1 · ♩=70 | M | A3+A5 | KL | — |
-| voc-s3-m14-03 | Mixing legato and staccato / Bağlı ve kesiği karıştırmak | İki artikülasyonu cümlede değiştirir | Özgün 4 ölçü · ♩=70 | M | A3+A5 | KL | — |
+| voc-s3-m14-03 | Mixing legato and staccato / Bağlı ve kesik notaları karıştırmak | İki artikülasyonu cümlede değiştirir | Özgün 4 ölçü · ♩=70 | M | A3+A5 | KL | — |
 | voc-s3-m14-04 | Accents without pushing / İtmeden vurgu | Vurguyu itmeden verir | 4 ölçü, vurgu ≥+3 dB | M | A3 | V3 | — |
 | voc-s3-m14-05 | Portamento or clean change / Kaydırma mı temiz geçiş mi | Kaydırmayı bilerek seçer | 4 aralık ×2 (kayarak / temiz) | M | A5 | — | — |
 | voc-s3-m14-06 | First agility / İlk çeviklik | 5 notalık gamı sekizlikle söyler | 1-5-1 · ♩=60→80 sekizlik | M | A3+A5 | KL, V5 | — |
@@ -284,7 +284,7 @@ Ek güvenlik: tüm modül **V2**.
 | id | Başlık (EN / TR) | Hedef | Ölçülen pratik | Ölçüm | Motor | Ref/Güv | Mevcut |
 |---|---|---|---|---|---|---|---|
 | voc-s4-m15-01 | What range work is (and is not) / Menzil çalışması nedir, ne değildir | Zorlamadan menzil çalışma ilkelerini açıklar | D: 8 soru · ≥7/8 | D | A0 | V2 | — |
-| voc-s4-m15-02 | Full-range lip-trill sirens / Tam menzilde trill sireni | Rahat menzilin tamamında kesintisiz kayar | 4 siren, kontur sürekli | M | A5 | V2 | — |
+| voc-s4-m15-02 | Full-range lip-trill sirens / Tam menzilde dudak titreşimi sirenleri | Rahat menzilin tamamında kesintisiz kayar | 4 siren, kontur sürekli | M | A5 | V2 | — |
 | voc-s4-m15-03 | Upward five-note scales / Yükselen 5 notalık gamlar | Yarım ses adımlarla yükselir; rahatsızlıkta durur | 1-5-1, en fazla 6 ton | M | A5 | V2 | — |
 | voc-s4-m15-04 | Low notes without pressing / Bastırmadan pes notalar | Pes bölgede bastırmadan söyler | 5-1 inişi, en fazla 6 ton | M | A5 | V2 | — |
 | voc-s4-m15-05 | Octave arpeggio / Oktav arpeji | 1-3-5-8 arpeji söyler | ×4 ton | M | A5 | V2 | — |
@@ -311,7 +311,7 @@ Ek güvenlik: tüm modül **V2**.
 | voc-s4-m16-07 | Pentatonic call and response / Pentatonik soru-cevap | Eşliğe cevap cümlesi söyler | 4 cevap, havuz ≥%90 | M | A3+A5 | SE | — |
 | voc-s4-m16-08 | Short improvised phrases / Kısa doğaçlama cümleler | Havuzda kendi cümlesini kurar | 4 cümle, havuz ≥%90 | M | A5 | SE | — |
 | voc-s4-m16-09 | Swing eighths / Swing sekizlikler | Swing'li sekizlik söyler | 2 ölçü, oran %60–70 · ♩=80 | M | A3 | KL | — |
-| voc-s4-m16-10 | Twelve-bar blues for singers / Şarkıcılar için 12-bar blues | 12 ölçülük formu sayıp girer | D: 3 soru + 12 ölçü özgün ezgi | D+M | A3+A5 | SE | — |
+| voc-s4-m16-10 | Twelve-bar blues for singers / Şarkıcılar için 12 ölçülük blues | 12 ölçülük formu sayıp girer | D: 3 soru + 12 ölçü özgün ezgi | D+M | A3+A5 | SE | — |
 | voc-s4-m16-11 | An original blues melody / Özgün blues ezgisi | Blues ezgisini söyler | Özgün 12 ölçü · ♩=80 | M | A3+A5 | SE, V2 | — |
 | voc-s4-m16-12 | Amazing Grace (pentatonic) / Amazing Grace (pentatonik) | Pentatonik geleneksel ezgiyi söyler | Anacrusis + 14 ölçü, kişisel ton · ♩=80 (Southern Harmony 1847) | M | A3+A5 | SE, V2 | — |
 | voc-s4-m16-13 | Improvising over twelve bars / On iki ölçüde doğaçlama | Form boyunca doğaçlar | 12 ölçü, havuz ≥%90 | M | A3+A5 | SE | — |

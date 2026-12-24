@@ -23,8 +23,8 @@
       "tr": "2., 4., 6. ve 8. ölçü sonundaki uzun notaları tam süreleri boyunca çınlat. Cümle sonlarını onlar gösterir."
     },
     {
-      "en": "If one two-bar passage comes back with a different note, loop only those two bars, then play all eight again.",
-      "tr": "İki ölçülük bir bölüm farklı notayla dönerse yalnız o iki ölçüyü döngüle, sonra sekiz ölçünün hepsini yeniden çal."
+      "en": "If a try has a different note in one two-bar passage, loop only those two bars, then play all eight again.",
+      "tr": "Bir denemede iki ölçülük bir bölümde farklı nota çıkarsa yalnız o iki ölçüyü döngüle, sonra sekiz ölçünün hepsini yeniden çal."
     }
   ],
   "referenceAudio": {
@@ -51,11 +51,11 @@
   "selfCheck": [
     { "en": "Section B was clearly stronger than section A.", "tr": "B bölümü A bölümünden belirgin biçimde daha güçlüydü." },
     { "en": "I let the long notes ring their full length.", "tr": "Uzun notaları tam süreleri boyunca çınlattım." },
-    { "en": "I did not speed up or slow down.", "tr": "Hızlanmadım ya da yavaşlamadım." }
+    { "en": "I did not speed up or slow down.", "tr": "Ne hızlandım ne de yavaşladım." }
   ],
   "commonErrors": [
     {
-      "error": { "en": "Different: the B section was under 5 dB stronger.", "tr": "Farklı: B bölümü 5 dB'den az güçlüydü." },
+      "error": { "en": "Different: section B hardly stands out from section A.", "tr": "Farklı: B bölümü A bölümünden pek ayrılmıyor." },
       "fix": { "en": "Pick a little deeper into the string in B, not faster. Keep A truly soft.", "tr": "B'de teli daha hızlı değil, biraz daha derin çek. A'yı gerçekten yumuşak tut." }
     },
     {

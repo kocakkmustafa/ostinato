@@ -55,9 +55,9 @@
   "prerequisites": [],
   "selfCheck": [
     { "en": "I said all the chord symbols before I played.", "tr": "Çalmadan önce bütün akor sembollerini söyledim." },
-    { "en": "I kept going after a slip.", "tr": "Bir kaçıştan sonra devam ettim." },
+    { "en": "I kept going after a slip.", "tr": "Bir hatadan sonra devam ettim." },
     { "en": "The left hand played the letter after the slash in every slash chord.", "tr": "Sol el her bölü akorda bölüden sonraki harfi çaldı." },
-    { "en": "I did not speed up or slow down.", "tr": "Hızlanmadım ya da yavaşlamadım." }
+    { "en": "I did not speed up or slow down.", "tr": "Ne hızlandım ne de yavaşladım." }
   ],
   "commonErrors": [
     {

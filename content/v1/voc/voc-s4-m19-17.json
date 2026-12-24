@@ -15,7 +15,7 @@
     },
     {
       "en": "It uses a five-note scale with two half steps. In movable do, its notes are la, ti, do, mi and fa; the app writes them as degrees 1, 2, b3, 5 and b6, with la as 1.",
-      "tr": "Ezgi iki yarım sesli beş notalık bir dizi kullanır. Hareketli do ile notaları la, si, do, mi ve fa'dır; uygulama onları la'yı 1 alarak 1, 2, b3, 5 ve b6 dereceleriyle yazar."
+      "tr": "Ezgi iki yarım sesli beş notalık bir gam kullanır. Hareketli do ile notaları la, si, do, mi ve fa'dır; uygulama onları la'yı 1 alarak 1, 2, ♭3, 5 ve ♭6 dereceleriyle yazar."
     },
     {
       "en": "The half steps are ti–do and mi–fa. Keep them small; these two pairs give the tune its colour.",
@@ -117,8 +117,8 @@
         "tr": "Duyamadım."
       },
       "fix": {
-        "en": "Find a quieter spot, keep the phone close and use headphones for the accompaniment.",
-        "tr": "Daha sessiz bir yer bul, telefonu yakın tut ve eşlik için kulaklık kullan."
+        "en": "Find a quieter spot, keep the phone close and sing without headphones.",
+        "tr": "Daha sessiz bir yer bul, telefonu yakın tut ve kulaklıksız söyle."
       }
     }
   ],

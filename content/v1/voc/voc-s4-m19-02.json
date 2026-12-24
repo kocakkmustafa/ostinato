@@ -6,7 +6,7 @@
   },
   "goal": {
     "en": "Sings the traditional melody Shenandoah, the whole song (a pickup and 10 bars), in a personal key at ♩=66, with long, calm phrases.",
-    "tr": "Geleneksel Shenandoah ezgisinin tamamını (ön vuruş ve 10 ölçü) kişisel tonda ♩=66'da uzun ve sakin cümlelerle söyler."
+    "tr": "Geleneksel Shenandoah ezgisinin tamamını (öncü notalar ve 10 ölçü) kişisel tonda ♩=66'da uzun ve sakin cümlelerle söyler."
   },
   "explanation": [
     {
@@ -50,7 +50,7 @@
     ],
     "task": {
       "en": "The app shows the whole melody in degrees: a pickup and 10 bars. Listen to the sample, then sing the melody on 'la' at ♩=66. Start at ♩=46 if you like; the goal is ♩=66. Sing in your own octave.",
-      "tr": "Uygulama ezginin tamamını derecelerle gösterir: bir ön vuruş ve 10 ölçü. Örneği dinle, sonra ezgiyi 'la' ile ♩=66'da söyle. İstersen ♩=46'da başla; hedef ♩=66. Kendi oktavında söyle."
+      "tr": "Uygulama ezginin tamamını derecelerle gösterir: öncü notalar ve 10 ölçü. Örneği dinle, sonra ezgiyi 'la' ile ♩=66'da söyle. İstersen ♩=46'da başla; hedef ♩=66. Kendi oktavında söyle."
     },
     "tempo": {
       "open": 66,
@@ -114,8 +114,8 @@
         "tr": "Duyamadım."
       },
       "fix": {
-        "en": "Find a quieter spot, keep the phone close and use headphones for the accompaniment.",
-        "tr": "Daha sessiz bir yer bul, telefonu yakın tut ve eşlik için kulaklık kullan."
+        "en": "Find a quieter spot, keep the phone close and sing without headphones.",
+        "tr": "Daha sessiz bir yer bul, telefonu yakın tut ve kulaklıksız söyle."
       }
     }
   ],

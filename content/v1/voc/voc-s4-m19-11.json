@@ -5,8 +5,8 @@
     "tr": "Concone Op. 9: ders B"
   },
   "goal": {
-    "en": "Sings a second, contrasting lesson from Concone's Op. 9 on one vowel at ♩=72, with the dynamics of the Ostinato edition.",
-    "tr": "Concone'nin Op. 9'undan ikinci ve karşıt bir dersi tek ünlüyle ♩=72'de, Ostinato baskısının dinamikleriyle söyler."
+    "en": "Sings the first 16 bars of a second, contrasting lesson from Concone's Op. 9 on one vowel at ♩=72, with the dynamics of the Ostinato edition.",
+    "tr": "Concone'nin Op. 9'undan ikinci ve karşıt bir dersin ilk 16 ölçüsünü tek ünlüyle ♩=72'de, Ostinato baskısının dinamikleriyle söyler."
   },
   "explanation": [
     {
@@ -23,7 +23,7 @@
     },
     {
       "en": "Keep the pitch steady when the volume changes. A note sung softer should not sink, and a note sung stronger should not rise.",
-      "tr": "Ses düzeyi değişirken perdeyi kararlı tut. Daha yumuşak söylenen nota düşmemeli, daha güçlü söylenen nota yükselmemeli."
+      "tr": "Gürlük değişirken perdeyi kararlı tut. Daha yumuşak söylenen nota düşmemeli, daha güçlü söylenen nota yükselmemeli."
     },
     {
       "en": "Sing on 'ah', or on 'oo' if 'ah' feels spread. If a phrase goes too high, leave it out or sing the whole phrase an octave lower.",
@@ -49,8 +49,8 @@
       "A5"
     ],
     "task": {
-      "en": "Read the first 16 bars of Concone's Lesson No. 6 on screen: 3/4, A minor, long held notes. Listen to the sample, then sing them on 'ah', phrase by phrase first, then all 16 bars at ♩=72. Breathe at the marks, and anywhere else you need to. Start at ♩=52 if you like; the goal is ♩=72. Sing in your own octave.",
-      "tr": "Ekranda Concone'nin 6 numaralı dersinin ilk 16 ölçüsünü oku: 3/4, la minör, uzun tutulan notalar. Örneği dinle, sonra onları 'a' ile, önce cümle cümle, sonra 16 ölçünün tamamını ♩=72'de söyle. İşaretli yerlerde ve ihtiyaç duyduğun her yerde nefes al. İstersen ♩=52'de başla; hedef ♩=72. Kendi oktavında söyle."
+      "en": "Read the first 16 bars of Concone's Lesson No. 6 on screen: 3/4, A minor, long held notes. Listen to the sample, then sing them on 'ah', phrase by phrase first, then all 16 bars at ♩=72. Breathe at the marks, and anywhere else you need to. Let a long note go after six seconds at the latest and breathe; it still counts. Start at ♩=52 if you like; the goal is ♩=72. Sing in your own octave.",
+      "tr": "Ekranda Concone'nin 6 numaralı dersinin ilk 16 ölçüsünü oku: 3/4, La minör, uzun tutulan notalar. Örneği dinle, sonra onları 'a' ile, önce cümle cümle, sonra 16 ölçünün tamamını ♩=72'de söyle. İşaretli yerlerde ve ihtiyaç duyduğun her yerde nefes al. Uzun bir notayı en geç altı saniye sonra bırak ve nefes al; yine sayılır. İstersen ♩=52'de başla; hedef ♩=72. Kendi oktavında söyle."
     },
     "tempo": {
       "open": 72,
@@ -76,7 +76,7 @@
     },
     {
       "en": "The pitch stayed steady when the volume changed.",
-      "tr": "Ses düzeyi değişirken perde kararlı kaldı."
+      "tr": "Gürlük değişirken perde kararlı kaldı."
     },
     {
       "en": "My singing matched the reference at the slow tempo.",
@@ -114,14 +114,14 @@
         "tr": "Duyamadım."
       },
       "fix": {
-        "en": "Find a quieter spot, keep the phone close and use headphones for the accompaniment.",
-        "tr": "Daha sessiz bir yer bul, telefonu yakın tut ve eşlik için kulaklık kullan."
+        "en": "Find a quieter spot, keep the phone close and sing without headphones.",
+        "tr": "Daha sessiz bir yer bul, telefonu yakın tut ve kulaklıksız söyle."
       }
     }
   ],
   "adaptation": {
     "en": "Sing the lesson at one even volume first; add the soft and strong places when the notes are secure.",
-    "tr": "Önce dersi tek ve eşit bir ses düzeyinde söyle; notalar oturunca yumuşak ve güçlü yerleri ekle."
+    "tr": "Önce dersi tek ve eşit bir gürlükte söyle; notalar oturunca yumuşak ve güçlü yerleri ekle."
   },
   "repertoire": "Giuseppe Concone (1801–1861), 50 Leçons de chant pour le médium de la voix, Op. 9: Lesson No. 6 (Andante sostenuto, A minor, 3/4), bars 1–16, ending on the tonic (Ostinato abridgement; the lesson continues with a major-key section). Source: Leipzig, C. F. Peters, Edition Peters No. 980, plate 6437 (catalogued 1880), p. 7 (https://archive.org/details/50leconsdechantp00conc, PDF p. 9). Public domain: composer died 1861; edition published before 1931; no editorial markings taken. Vocalise, no words. Legal review pending. Degrees, personal key, accompaniment, dynamics and tempo by Ostinato.",
   "minutes": 15,

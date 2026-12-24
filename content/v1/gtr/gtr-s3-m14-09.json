@@ -70,8 +70,8 @@
     {
       "error": { "en": "Different chord: major heard, minor expected.", "tr": "Farklı akor: minör beklenirken majör duyuldu." },
       "fix": {
-        "en": "The third is one fret too high. In Am, Dm and Em, check the finger that makes the minor third.",
-        "tr": "Üçlü bir perde yüksek. Am, Dm ve Em'de minör üçlüyü yapan parmağı kontrol et."
+        "en": "The third is one fret too high. In Am and Dm, check the finger that makes the minor third. In Em, leave string 3 open.",
+        "tr": "Üçlü bir perde yüksek. Am ve Dm'de küçük üçlüyü yapan parmağı kontrol et. Em'de 3. teli açık bırak."
       }
     }
   ],

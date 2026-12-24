@@ -15,7 +15,7 @@
     },
     {
       "en": "Read in two passes. First tap the rhythm while counting. Then play the pitches in that rhythm.",
-      "tr": "İki turda oku. Önce sayarak ritmi tıkla. Sonra perdeleri o ritimle çal."
+      "tr": "İki turda oku. Önce sayarak ritmi elinle vur. Sonra perdeleri o ritimle çal."
     },
     {
       "en": "A dot adds half the value: a dotted half lasts three beats, a dotted quarter one and a half.",
@@ -50,7 +50,7 @@
     ],
     "task": {
       "en": "First tap the rhythm of the eight bars with the click. Then play them from the staff, starting at ♩=60 and moving up in steps of 5 to ♩=70.",
-      "tr": "Önce sekiz ölçünün ritmini klikle tıkla. Sonra ölçüleri porteden çal; ♩=60'tan başla, 5'er adımla ♩=70'e çık."
+      "tr": "Önce sekiz ölçünün ritmini klikle birlikte elinle vur. Sonra ölçüleri porteden çal; ♩=60'tan başla, 5'er adımla ♩=70'e çık."
     },
     "sequence": "4/4: C4:q E4:q G4:h | F4:e E4:e D4:q E4:h | C4:q qr A3:q B3:q | C4:h. qr | G3:e A3:e B3:e C4:e D4:q B3:q | E4:q. D4:e C4:h | D4:q F4:q E4:e D4:e B3:q | C4:w",
     "tempo": {
@@ -70,7 +70,7 @@
   "selfCheck": [
     {
       "en": "I tapped the rhythm once before playing.",
-      "tr": "Çalmadan önce ritmi bir kez tıkladım."
+      "tr": "Çalmadan önce ritmi bir kez elimle vurdum."
     },
     {
       "en": "Half and dotted notes rang for their full length.",

@@ -7,8 +7,8 @@
   },
   "explanation": [
     {
-      "en": "This checkpoint has two parts. Each part must pass on its own.",
-      "tr": "Bu geçişin iki bölümü var. Her bölüm kendi başına geçmeli."
+      "en": "This checkpoint has two parts. The app measures part 2 here; part 1 is measured in 'Clap with the metronome'.",
+      "tr": "Bu geçişin iki bölümü var. Uygulama burada 2. bölümü ölçer; 1. bölüm 'Metronomla alkışla' dersinde ölçülür."
     },
     {
       "en": "Part 1: clap 8 beats with the click at ♩=60, 80 and 100.",
@@ -35,8 +35,8 @@
     "measurement": ["M!"],
     "engineSteps": ["A3"],
     "task": {
-      "en": "Part 1: clap 8 beats with the click at ♩=60, then 80, then 100. Part 2: listen to a new four-bar line once, then clap it with the click at ♩=70.",
-      "tr": "1. bölüm: klikle ♩=60'ta, sonra 80'de, sonra 100'de 8'er vuruş alkışla. 2. bölüm: yeni bir dört ölçülük diziyi bir kez dinle, sonra ♩=70'te klikle birlikte alkışla."
+      "en": "Part 1, in 'Clap with the metronome': clap 8 beats with the click at ♩=60, then 80, then 100. Part 2, here: listen to a new four-bar line once, then clap it with the click at ♩=70.",
+      "tr": "1. bölüm, 'Metronomla alkışla' dersinde: klikle ♩=60'ta, sonra 80'de, sonra 100'de 8'er vuruş alkışla. 2. bölüm, burada: yeni bir dört ölçülük diziyi bir kez dinle, sonra ♩=70'te klikle birlikte alkışla."
     },
     "clap": {
       "values": ["quarter", "eighthPair", "half"],
@@ -53,14 +53,14 @@
   "selfCheck": [],
   "commonErrors": [
     {
-      "error": { "en": "On time, but early at ♩=60.", "tr": "Zamanında, ama ♩=60'ta erken." },
+      "error": { "en": "Correct, but early at ♩=60.", "tr": "Doğru, ama ♩=60'ta erken." },
       "fix": {
         "en": "Slow tempos invite rushing. Count '1-and' inside each beat and clap on the number.",
         "tr": "Yavaş tempo acele ettirir. Her vuruşun içinde '1-ve' say ve sayıda alkışla."
       }
     },
     {
-      "error": { "en": "On time, but late on the two quick claps.", "tr": "Zamanında, ama iki hızlı alkışta geç." },
+      "error": { "en": "Correct, but late on the two quick claps.", "tr": "Doğru, ama iki hızlı alkışta geç." },
       "fix": {
         "en": "Think 'one-and': the second clap lands exactly halfway to the next click.",
         "tr": "'Bir-ve' diye düşün: ikinci alkış sonraki kliğe giden yolun tam ortasına düşer."

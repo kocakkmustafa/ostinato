@@ -48,8 +48,8 @@
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "Each part passes on its own. Arpeggio and piece: Level 2 pitch and timing accuracy. Intervals: at least 6 of 8 within 40 cents. Rhythm and dynamics: Level 2 pitch and timing accuracy, with f at least 5 dB above p. Echo: at least 2 of 3 melodies at Level 2 accuracy. The difference in loudness is only a hint and never fails the task.",
-        "tr": "Her bölüm kendi başına geçer. Arpej ve parça: Seviye 2 perde ve zamanlama ölçütü. Aralıklar: 8 görevin en az 6'sı 40 cent içinde. Ritim ve dinamik: Seviye 2 perde ve zamanlama ölçütü; f, p'den en az 5 dB yüksek. Yankı: 3 ezginin en az 2'si Seviye 2 ölçütünde. Ses yüksekliği farkı yalnızca ipucudur ve görevi asla bozmaz."
+        "en": "Each part passes on its own. Arpeggio and piece: Level 2 pitch and timing accuracy. Intervals: at least 6 of 8 within 40 cents. Rhythm and dynamics: Level 2 pitch and timing accuracy, with f clearly louder than p. Echo: at least 2 of 3 melodies at Level 2 accuracy. You judge the loudness by ear; the app does not measure it.",
+        "tr": "Her bölüm kendi başına geçer. Arpej ve parça: Seviye 2 perde ve zamanlama ölçütü. Aralıklar: 8 görevin en az 6'sı 40 cent içinde. Ritim ve dinamik: Seviye 2 perde ve zamanlama ölçütü; f, p'den belirgin biçimde daha gür. Yankı: 3 ezginin en az 2'si Seviye 2 ölçütünde. Gürlüğe kulağınla sen karar verirsin; uygulama onu ölçmez."
       }
     }
   },
@@ -69,14 +69,14 @@
       "error": { "en": "Correct, but late.", "tr": "Doğru, ama geç." },
       "fix": {
         "en": "Take your breath on the beat before and start each note with its click, not after it.",
-        "tr": "Nefesini bir önceki vuruşta al ve her notayı klikinden sonra değil, klikle birlikte başlat."
+        "tr": "Nefesini bir önceki vuruşta al ve her notayı kliğinden sonra değil, klikle birlikte başlat."
       }
     },
     {
       "error": { "en": "Couldn't hear.", "tr": "Duyamadım." },
       "fix": {
-        "en": "Find a quieter spot, keep the phone close and use headphones for the accompaniment.",
-        "tr": "Daha sessiz bir yer bul, telefonu yakın tut ve eşlik için kulaklık kullan."
+        "en": "Find a quieter spot, keep the phone close and sing without headphones.",
+        "tr": "Daha sessiz bir yer bul, telefonu yakın tut ve kulaklıksız söyle."
       }
     }
   ],

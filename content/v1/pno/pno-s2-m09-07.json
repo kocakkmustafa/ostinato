@@ -3,7 +3,7 @@
   "title": { "en": "Keep going", "tr": "Durmadan devam" },
   "goal": {
     "en": "Plays an original eight-bar line once at ♩=60 from start to finish without stopping, even after a slip.",
-    "tr": "Özgün sekiz ölçülük diziyi ♩=60'ta baştan sona bir kez, bir kaçıştan sonra bile durmadan çalar."
+    "tr": "Özgün sekiz ölçülük diziyi ♩=60'ta baştan sona bir kez, bir hatadan sonra bile durmadan çalar."
   },
   "explanation": [
     {
@@ -12,7 +12,7 @@
     },
     {
       "en": "After a slip, do not go back to fix it. Let the note go and play the next beat on time.",
-      "tr": "Bir kaçıştan sonra düzeltmek için geri dönme. O notayı bırak ve sonraki vuruşu zamanında çal."
+      "tr": "Bir hatadan sonra düzeltmek için geri dönme. O notayı bırak ve sonraki vuruşu zamanında çal."
     },
     {
       "en": "If you get lost, find beat 1 of the next bar and come back in there. A missed note costs less than a stop.",
@@ -20,7 +20,7 @@
     },
     {
       "en": "Keep going after a slip. Look one bar ahead, not at your hand.",
-      "tr": "Bir kaçıştan sonra devam et. Eline değil, bir ölçü ileriye bak."
+      "tr": "Bir hatadan sonra devam et. Eline değil, bir ölçü ileriye bak."
     },
     {
       "en": "The line is not played to you before your first try. Play it once, then compare it with the reference.",
@@ -69,7 +69,7 @@
       "error": { "en": "Correct note, but late, and every note after it late too.", "tr": "Doğru nota, ama geç; ondan sonraki her nota da geç." },
       "fix": {
         "en": "You stopped after a slip and the click moved on. Drop the missed note and join the click on the next beat.",
-        "tr": "Bir kaçıştan sonra durdun ve klik ilerledi. Kaçan notayı bırak ve sonraki vuruşta kliğe katıl."
+        "tr": "Bir hatadan sonra durdun ve klik ilerledi. Kaçan notayı bırak ve sonraki vuruşta kliğe katıl."
       }
     },
     {

@@ -6,7 +6,7 @@
   },
   "goal": {
     "en": "Names the I, IV and V chords in C, D, F and G major.",
-    "tr": "C, D, F ve G majörde I, IV ve V akorlarını söyler."
+    "tr": "Do, Re, Fa ve Sol majörde I, IV ve V akorlarını söyler."
   },
   "explanation": [
     {
@@ -15,7 +15,7 @@
     },
     {
       "en": "In C: C F G. In G: G C D. In D: D G A. In F: F B♭ C.",
-      "tr": "C'de: C F G. G'de: G C D. D'de: D G A. F'de: F B♭ C."
+      "tr": "Do'da: C F G. Sol'de: G C D. Re'de: D G A. Fa'da: F B♭ C."
     },
     {
       "en": "To find them, count up the scale: IV is its 4th note, V is its 5th. The F major scale is F G A B♭ C D E, so IV is B♭ and V is C.",
@@ -42,7 +42,7 @@
     ],
     "task": {
       "en": "Answer 8 questions on the screen: pick the chord that a Roman numeral names in the major key shown.",
-      "tr": "Ekranda 8 soruyu yanıtla: gösterilen majör tonda bir Romen rakamının işaret ettiği akoru seç."
+      "tr": "Ekranda 8 soruyu yanıtla: gösterilen majör tonda bir Romen sayısının işaret ettiği akoru seç."
     },
     "pass": {
       "levelDefault": false,
@@ -102,7 +102,7 @@
   ],
   "adaptation": {
     "en": "Work in C and G first, then add D and F.",
-    "tr": "Önce C ve G'de çalış, sonra D ve F'yi ekle."
+    "tr": "Önce Do ve Sol majörde çalış, sonra Re ve Fa majörü ekle."
   },
   "minutes": 5,
   "expertPending": true

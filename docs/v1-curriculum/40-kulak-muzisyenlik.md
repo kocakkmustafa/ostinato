@@ -50,8 +50,8 @@
 | ear-s1-m03-04 | Bars and four-four / Ölçüler ve 4/4 | Ölçü çizgisini ve 4/4'ü okur | D: 4 soru + 4 ölçü alkış | D+M | A3 | KL | — |
 | ear-s1-m03-05 | Three-four / Üç dörtlük | 3/4 satırı alkışlar | 4 ölçü · ♩=80 | M | A3 | KL | — |
 | ear-s1-m03-06 | Rhythm-reading checkpoint / Ritim okuma geçişi | Görülmemiş satırları alkışlar | 4 görülmemiş 2 ölçü · ♩=70 · geçiş | M! | A3 | KL | — |
-| ear-s1-m03-07 | Reading bar symbols / Ölçü işaretlerini okumak | Ölçü çizgisini, çift çizgiyi ve ölçü sayısını adlandırır. | Portede vurgulanan işarete bak ve adını seç: ölçü çizgisi, çift çizgi ya da ölçü sayısı. | D | A0 | — | — |
-| ear-s1-m03-08 | Bar symbols and beats in a bar / Ölçü işaretleri ve ölçüdeki vuruşlar | Ölçü çizgisini, çift çizgiyi ve ölçü sayısını adlandırır; 4/4'lük bir ölçüde kaç vuruş olduğunu söyler. | Porteye bak ve cevapla: vurgulanan işaretin adını seç ya da 4/4'lük her ölçüde kaç vuruş olduğunu seç. | D | A0 | — | — |
+| ear-s1-m03-07 | Reading bar symbols / Ölçü sembollerini okumak | Ölçü çizgisini, çift çizgiyi ve ölçü sayısını adlandırır. | Portede vurgulanan işarete bak ve adını seç: ölçü çizgisi, çift çizgi ya da ölçü sayısı. | D | A0 | — | — |
+| ear-s1-m03-08 | Bar symbols and beats in a bar / Ölçü sembolleri ve ölçüdeki vuruşlar | Ölçü çizgisini, çift çizgiyi ve ölçü sayısını adlandırır; 4/4'lük bir ölçüde kaç vuruş olduğunu söyler. | Porteye bak ve cevapla: vurgulanan işaretin adını seç ya da 4/4'lük her ölçüde kaç vuruş olduğunu seç. | D | A0 | — | — |
 
 ### M04 Porte ve anahtarlar / Staff and clefs (8)
 
@@ -99,7 +99,7 @@
 | ear-s2-m06-03 | Sing M2 and M3 / B2 ve B3 söyle | İki aralığı söyler | 8 görev | M | A5 | — | — |
 | ear-s2-m06-04 | Sing P5 and P8 / T5 ve T8 söyle | İki aralığı rahat menzilde söyler | 8 görev | M | A5 | V2 | — |
 | ear-s2-m06-05 | Mixed recognition / Karışık tanıma | Dört aralığı karışık ayırır | D: 16 soru | D | A0 | — | — |
-| ear-s2-m06-06 | Intervals inside melodies / Ezgi içindeki aralıklar | Ezgideki aralığı bulup söyler | D: 6 soru + 6 söyleme | D+M | A5 | — | — |
+| ear-s2-m06-06 | Intervals in a key / Ton içindeki aralıklar | Ezgideki aralığı bulup söyler | D: 6 soru + 6 söyleme | D+M | A5 | — | — |
 | ear-s2-m06-07 | Interval checkpoint / Aralık geçişi | Aralıkları duyar ve söyler | D 12 soru + 8 söyleme · geçiş | M! | A5 | — | — |
 | ear-s2-m06-08 | Hearing P4 and m3 / T4 ve K3'ü duymak | Tam dörtlüyü küçük üçlüden kulaktan ayırt eder. | İki notayı dinle ve seç: tam dörtlü mü, küçük üçlü mü? Cevabın farklıysa ekranda “senin cevabın” ve “doğrusu” yan yana çıkar; ikisini de dinle. | D | A0 | — | — |
 | ear-s2-m06-09 | Hearing P4 and P5 / T4 ve T5'i duymak | Tam dörtlüyü tam beşliden kulaktan ayırt eder. | İki notayı dinle ve seç: tam dörtlü mü, tam beşli mi? Cevabın farklıysa ekranda “senin cevabın” ve “doğrusu” yan yana çıkar; ikisini de dinle. | D | A0 | — | — |
@@ -112,7 +112,7 @@
 | ear-s2-m07-02 | Two-bar dictation / İki ölçülük dikte | Uzun ritmi yazar | D: 6 dikte | D | A0 | KL | — |
 | ear-s2-m07-03 | Dotted quarter / Noktalı dörtlük | Noktalı ritmi alkışlar ve yazar | 4 alkış + D 4 dikte | M+D | A3 | KL | — |
 | ear-s2-m07-04 | Ties / Bağlar | Bağlı ritmi alkışlar ve yazar | 4 alkış + D 4 dikte | M+D | A3 | KL | — |
-| ear-s2-m07-05 | Clap back from memory / Hafızadan geri alkışla | İki ölçülük ritmi duyup geri alkışlar | 6 ritim · ♩=70 | M | A3 | KL | — |
+| ear-s2-m07-05 | Listen, then clap / Dinle, sonra alkışla | İki ölçülük ritmi duyup geri alkışlar | 6 ritim · ♩=70 | M | A3 | KL | — |
 | ear-s2-m07-06 | Dotted quarter in two bars / İki ölçüde noktalı dörtlük | Duyduğu noktalı dörtlüklü iki ölçülük ritmi yazar. | Noktalı dörtlüklü her iki ölçülük ritmi dinle ve nota düğmeleriyle yaz. Altı dikte. Cevabın farklıysa ekranda “senin cevabın” ve “doğrusu” yan yana çıkar; ikisini de dinle. | D | A0 | KL | — |
 | ear-s2-m07-07 | Ties in two bars / İki ölçüde bağlar | Duyduğu bağlı iki ölçülük ritmi yazar. | Her iki ölçülük ritmi dinle ve bağlarıyla birlikte nota düğmeleriyle yaz. Altı dikte. Cevabın farklıysa ekranda “senin cevabın” ve “doğrusu” yan yana çıkar; ikisini de dinle. | D | A0 | KL | — |
 | ear-s2-m07-08 | Dotted quarter in one bar / Bir ölçüde noktalı dörtlük | Duyduğu noktalı dörtlüklü bir ölçülük ritmi yazar. | Noktalı dörtlüklü her bir ölçülük ritmi dinle ve nota düğmeleriyle yaz. Sekiz dikte. Cevabın farklıysa ekranda “senin cevabın” ve “doğrusu” yan yana çıkar; ikisini de dinle. | D | A0 | KL | — |
@@ -122,9 +122,9 @@
 
 | id | Başlık (EN / TR) | Hedef | Ölçülen pratik | Ölçüm | Motor | Ref/Güv | Mevcut |
 |---|---|---|---|---|---|---|---|
-| ear-s2-m08-01 | Major or minor triad? / Majör mü minör mü üçlü? | Üçlünün rengini ayırır | D: 12 soru | D | A0 | — | — |
+| ear-s2-m08-01 | Major or minor triad? / Üçlü majör mü, minör mü? | Üçlünün rengini ayırır | D: 12 soru | D | A0 | — | — |
 | ear-s2-m08-02 | Sing a major arpeggio / Majör arpej söyle | 1-3-5-8 arpeji söyler | ×4 ton | M | A5 | V2 | — |
-| ear-s2-m08-03 | Key signatures C, G and F / C, G ve F donanımları | Donanımdan tonu bulur | D: 9 soru | D | A0 | — | — |
+| ear-s2-m08-03 | Key signatures C, G and F / Do, Sol ve Fa donanımları | Donanımdan tonu bulur | D: 9 soru | D | A0 | — | — |
 | ear-s2-m08-04 | Three-note melodic dictation / Üç notalık ezgi diktesi | Duyduğu üç notayı porteye yazar | D: 8 dikte | D | A0 | — | — |
 | ear-s2-m08-05 | Sight-sing four bars / Dört ölçü deşifre | Basamaklı 4 ölçüyü porteden söyler | 4 görülmemiş satır · ♩=60 | M | A3+A5 | KL | — |
 | ear-s2-m08-06 | Musicianship checkpoint / Müzisyenlik geçişi | Dikte, tanıma ve deşifreyi birleştirir | D 6 soru + 2 dikte + 4 ölçü deşifre · geçiş | M! | A3+A5 | KL | — |

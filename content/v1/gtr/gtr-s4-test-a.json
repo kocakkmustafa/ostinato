@@ -39,8 +39,8 @@
     "measurement": ["M!"],
     "engineSteps": ["A2", "A3", "A4"],
     "task": {
-      "en": "Complete five parts. 1 Barre: 16 bars of E-shape and A-shape chords at ♩=80. 2 Scale: G major two octaves, eighths at ♩=80, plus a sequence in thirds. 3 Reading: a new eight-bar line at ♩=66. 4 Travis: a new 16-bar piece with the p-i-p-m pattern, pinches and chord changes at ♩=72. 5 Study: play the study the screen shows at the tempo marked on it.",
-      "tr": "Beş bölümü tamamla. 1 Barre: ♩=80'de E- ve A-şekli akorlarla 16 ölçü. 2 Gam: Sol majör iki oktav, ♩=80'de sekizlik, artı üçlü sekans. 3 Okuma: ♩=66'da yeni bir sekiz ölçülük dizi. 4 Travis: ♩=72'de p-i-p-m kalıbı, çimdik ve akor geçişli yeni bir 16 ölçülük parça. 5 Etüt: ekrandaki etüdü üzerinde yazan tempoda çal."
+      "en": "Complete five parts. 1 Barre: 16 bars of E-shape and A-shape chords at ♩=80. 2 Scale: G major two octaves, eighths at ♩=80, plus a sequence in thirds. 3 Reading: a new eight-bar line at ♩=66. 4 Travis: a new 16-bar piece with the p-i-p-m pattern, pinches and chord changes at ♩=72. 5 Study: play the Sor or the Carcassi study from the acoustic track at its own tempo.",
+      "tr": "Beş bölümü tamamla. 1 Barre: ♩=80'de E- ve A-şekli akorlarla 16 ölçü. 2 Gam: Sol majör iki oktav, ♩=80'de sekizlik, artı üçlü sekans. 3 Okuma: ♩=66'da yeni bir sekiz ölçülük dizi. 4 Travis: ♩=72'de p-i-p-m kalıbı, çimdik ve akor geçişli yeni bir 16 ölçülük parça. 5 Etüt: akustik koldaki Sor ya da Carcassi etüdünü kendi temposunda çal."
     },
     "pass": {
       "levelDefault": false,
@@ -72,8 +72,8 @@
     {
       "error": { "en": "Couldn't hear.", "tr": "Duyamadım." },
       "fix": {
-        "en": "Find a quieter spot, keep the phone close and use headphones for the accompaniment.",
-        "tr": "Daha sessiz bir yer bul, telefonu yakın tut ve eşlik için kulaklık kullan."
+        "en": "Find a quieter spot, keep the phone close and use headphones for the click.",
+        "tr": "Daha sessiz bir yer bul, telefonu yakın tut ve klik için kulaklık kullan."
       }
     }
   ],

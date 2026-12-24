@@ -42,8 +42,8 @@
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "Level 1 timing, and beat 1 at least 4 dB stronger than beats 2 and 3.",
-        "tr": "Seviye 1 zamanlama ölçütü; 1. vuruş 2. ve 3. vuruştan en az 4 dB güçlü."
+        "en": "Level 1 timing, and beat 1 clearly stronger than beats 2 and 3. You judge the loudness by ear; the app does not measure it.",
+        "tr": "Seviye 1 zamanlama ölçütü; 1. vuruş 2. ve 3. vuruştan belirgin biçimde daha güçlü. Gürlüğe kulağınla sen karar verirsin; uygulama onu ölçmez."
       }
     }
   },
@@ -52,12 +52,12 @@
   "prerequisites": [],
   "selfCheck": [
     { "en": "I could hear groups of three in my playing.", "tr": "Çalışımda üçlü grupları duyabildim." },
-    { "en": "I did not speed up or slow down.", "tr": "Hızlanmadım ya da yavaşlamadım." },
+    { "en": "I did not speed up or slow down.", "tr": "Ne hızlandım ne de yavaşladım." },
     { "en": "My line matched the reference at the slow tempo.", "tr": "Dizim yavaş tempoda referansla aynıydı." }
   ],
   "commonErrors": [
     {
-      "error": { "en": "Different: the accent was under 4 dB.", "tr": "Farklı: vurgu 4 dB'nin altında kaldı." },
+      "error": { "en": "Different: the accent hardly stands out.", "tr": "Farklı: vurgu pek öne çıkmıyor." },
       "fix": {
         "en": "Play beats 2 and 3 softer instead of forcing beat 1. The difference is what counts.",
         "tr": "1. vuruşu zorlamak yerine 2. ve 3. vuruşu daha yumuşak çal. Önemli olan farktır."
@@ -67,7 +67,7 @@
       "error": { "en": "Correct, but early.", "tr": "Doğru, ama erken." },
       "fix": {
         "en": "The accented beat is rushing. Keep the bigger stroke but start it with the click.",
-        "tr": "Vurgulu vuruş acele ediyor. Büyük hareketi koru ama kliğe birlikte başla."
+        "tr": "Vurgulu vuruş acele ediyor. Büyük hareketi koru ama klikle birlikte başla."
       }
     }
   ],

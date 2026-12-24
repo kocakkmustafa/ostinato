@@ -6,16 +6,16 @@
   },
   "goal": {
     "en": "Reads an eight-bar line in D major in 3/4 and plays every F and C as the key signature says, at ♩=60.",
-    "tr": "3/4'te Re majör sekiz ölçülük bir dizeyi okur ve her Fa ile Do'yu donanımın dediği gibi çalar, ♩=60'ta."
+    "tr": "3/4'te, Re majörde sekiz ölçülük bir diziyi okur ve her Fa ile Do'yu donanımın dediği gibi ♩=60'ta çalar."
   },
   "explanation": [
     {
       "en": "This line joins two skills of this module at a slower tempo than the checkpoint (♩=66): reading a key signature and reading in 3/4.",
-      "tr": "Bu dize, modülün iki becerisini geçişten (♩=66) daha yavaş bir tempoda birleştirir: donanımı okumak ve 3/4'te okumak."
+      "tr": "Bu dizi, modülün iki becerisini geçişten (♩=66) daha yavaş bir tempoda birleştirir: donanımı okumak ve 3/4'te okumak."
     },
     {
       "en": "D major has two sharps, F♯ and C♯. Every F and every C in this line is sharp; there is no natural F or C.",
-      "tr": "Re majörün iki diyezi var: Fa♯ ve Do♯. Bu dizedeki her Fa ve her Do diyezlidir; doğal Fa ya da Do yok."
+      "tr": "Re majörün iki diyezi var: Fa♯ ve Do♯. Bu dizideki her Fa ve her Do diyezlidir; doğal Fa ya da Do yok."
     },
     {
       "en": "Count 1-2-3 in every bar. Bars 2 and 4 start with a half note of two beats, then a quarter note on beat 3. Bar 8 is one held note for the whole bar.",
@@ -72,7 +72,7 @@
       },
       "fix": {
         "en": "Before you play, point at every F and C on the staff and say it as F♯ or C♯. Then play the line again.",
-        "tr": "Çalmadan önce porte üzerindeki her Fa ve Do'yu göster ve Fa♯ ya da Do♯ diye söyle. Sonra dizeyi yeniden çal."
+        "tr": "Çalmadan önce porte üzerindeki her Fa ve Do'yu göster ve Fa♯ ya da Do♯ diye söyle. Sonra diziyi yeniden çal."
       }
     },
     {

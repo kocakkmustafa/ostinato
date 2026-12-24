@@ -1,6 +1,6 @@
 {
   "id": "gtr-s3-m14-06",
-  "title": { "en": "Move a short progression", "tr": "Kısa diziyi başka tona taşı" },
+  "title": { "en": "Move a short progression", "tr": "Kısa ilerlemeyi başka tona taşı" },
   "goal": {
     "en": "Moves a four-bar I–V–IV–I progression from G to D and from C to A and plays both versions at ♩=70.",
     "tr": "Dört ölçülük I–V–IV–I ilerlemesini Sol'den Re'ye ve Do'dan La'ya taşır; iki sürümü de ♩=70'te çalar."
@@ -71,7 +71,7 @@
   ],
   "adaptation": {
     "en": "Move only G to D first, as 8 bars with two strums per bar, then add C to A.",
-    "tr": "Önce yalnız Sol'den Re'ye taşı, ölçü başına iki vuruşla 8 ölçü; sonra Do'dan La'ya ekle."
+    "tr": "Önce yalnız Sol'den Re'ye taşı, ölçü başına iki vuruşla 8 ölçü; sonra Do'dan La'ya taşımayı ekle."
   },
   "legacy": "R: guitar.journey.harmony.transpose",
   "minutes": 14,

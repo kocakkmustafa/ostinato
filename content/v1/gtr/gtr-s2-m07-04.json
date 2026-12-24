@@ -1,6 +1,6 @@
 {
   "id": "gtr-s2-m07-04",
-  "title": { "en": "A small F: Fmaj7", "tr": "Küçük Fa: Fmaj7" },
+  "title": { "en": "A small F: Fmaj7", "tr": "Küçük bir F: Fmaj7" },
   "goal": {
     "en": "Plays Fmaj7 without a barre and changes from C to Fmaj7 at least 12 times in 60 seconds.",
     "tr": "Fmaj7'yi barre'sız çalar ve C'den Fmaj7'ye 60 saniyede en az 12 kez geçer."
@@ -8,7 +8,7 @@
   "explanation": [
     {
       "en": "A full F chord needs a barre. Fmaj7 gives an F sound with no barre.",
-      "tr": "Tam F akoru barre ister. Fmaj7, barre olmadan Fa sesi verir."
+      "tr": "Tam F akoru barre ister. Fmaj7, barre olmadan F sesi verir."
     },
     {
       "en": "Fmaj7: x-x-3-2-1-0. Fingers 3, 2 and 1 on strings 4, 3 and 2. String 1 stays open. Play strings 4 to 1.",

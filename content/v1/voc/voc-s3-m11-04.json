@@ -27,7 +27,7 @@
     },
     {
       "en": "A crack or a sudden flip can happen; it is not a mistake. Make the sound lighter and slower, never louder. If the voice cracks, rest a few breaths, then slide smaller, lighter and slower; after the second crack, no more slides today. A jump in the line is only a hint and never fails the task.",
-      "tr": "Ses kırılabilir ya da birden değişebilir; bu bir hata değildir. Sesi daha hafif ve daha yavaş yap, asla daha gür değil. Ses çatlarsa birkaç nefes dinlen, sonra daha küçük, hafif ve yavaş kaydır; ikinci çatlamadan sonra bugün başka kaydırma yok. Çizgideki bir sıçrama yalnızca ipucudur ve görevi asla bozmaz."
+      "tr": "Ses çatlayabilir ya da birden değişebilir; bu bir hata değildir. Sesi daha hafif ve daha yavaş yap, asla daha gür değil. Ses çatlarsa birkaç nefes dinlen, sonra daha küçük, hafif ve yavaş kaydır; ikinci çatlamadan sonra bugün başka kaydırma yok. Çizgideki bir sıçrama yalnızca ipucudur ve görevi asla bozmaz."
     }
   ],
   "referenceAudio": {
@@ -48,7 +48,7 @@
     ],
     "task": {
       "en": "Sing the scale 4 times on “oo” or “ah” at ♩=60, one note per click, holding the last 1 for two clicks. Rest between rounds. If a note is not easy, leave it out. If your throat feels tight, stop and rest your voice for 30 minutes.",
-      "tr": "Gamı ♩=60'ta “u” ya da “a” ile 4 kez söyle; her klike bir nota, son 1'i iki klik tut. Turlar arasında dinlen. Bir nota kolay gelmiyorsa onu atla. Boğazın sıkışırsa dur ve sesini 30 dakika dinlendir."
+      "tr": "Gamı ♩=60'ta “u” ya da “a” ile 4 kez söyle; her kliğe bir nota, son 1'i iki klik tut. Turlar arasında dinlen. Bir nota kolay gelmiyorsa onu atla. Boğazın sıkışırsa dur ve sesini 30 dakika dinlendir."
     },
     "sequence": "1-2-3-4 | 5-4-3-2 | 1:h hr | ×4",
     "tempo": {

@@ -11,7 +11,7 @@
   "explanation": [
     {
       "en": "This line joins three skills of this module at a slower tempo than the checkpoint (♩=80): the A-shape major, minor and seventh barre chords, moved along the neck.",
-      "tr": "Bu akış, modülün üç becerisini geçişten (♩=80) daha yavaş bir tempoda birleştirir: perde boyunca kaydırılan A şekli majör, minör ve yedili barre akorları."
+      "tr": "Bu akış, modülün üç becerisini geçişten (♩=80) daha yavaş bir tempoda birleştirir: sap boyunca kaydırılan A şekli majör, minör ve yedili barre akorları."
     },
     {
       "en": "Bars 1–4: major chords B♭, B, C, B. The root is on string 5 at fret 1, 2, 3, then back at fret 2.",
@@ -91,8 +91,8 @@
         "tr": "Duyamadım."
       },
       "fix": {
-        "en": "Lower the accompaniment or use headphones.",
-        "tr": "Eşliğin sesini kıs ya da kulaklık kullan."
+        "en": "Find a quieter spot, keep the phone close and use headphones for the click.",
+        "tr": "Daha sessiz bir yer bul, telefonu yakın tut ve klik için kulaklık kullan."
       }
     }
   ],

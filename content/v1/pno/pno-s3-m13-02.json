@@ -54,7 +54,7 @@
   "selfCheck": [
     { "en": "I found each root before the bar began.", "tr": "Her kökü ölçü başlamadan buldum." },
     { "en": "My thumb took the root in every chord.", "tr": "Başparmağım her akorda kökü aldı." },
-    { "en": "I did not speed up or slow down.", "tr": "Hızlanmadım ya da yavaşlamadım." },
+    { "en": "I did not speed up or slow down.", "tr": "Ne hızlandım ne de yavaşladım." },
     { "en": "My line matched the reference at the slow tempo.", "tr": "Dizim yavaş tempoda referansla aynıydı." }
   ],
   "commonErrors": [

@@ -54,7 +54,7 @@
   ],
   "commonErrors": [
     {
-      "error": { "en": "On time, but late on the second eighth.", "tr": "Zamanında, ama ikinci sekizlikte geç." },
+      "error": { "en": "Correct, but late on the second eighth.", "tr": "Doğru, ama ikinci sekizlikte geç." },
       "fix": {
         "en": "Say 'and' out loud and clap on it; it sits exactly halfway between two clicks.",
         "tr": "'Ve'yi yüksek sesle söyle ve üstüne alkışla; tam iki klik arasının ortasındadır."
@@ -62,8 +62,8 @@
     },
     {
       "error": {
-        "en": "On time, but early when eighths turn back into quarters.",
-        "tr": "Zamanında, ama sekizlikten dörtlüğe dönerken erken."
+        "en": "Correct, but early when eighths turn back into quarters.",
+        "tr": "Doğru, ama sekizlikten dörtlüğe dönerken erken."
       },
       "fix": {
         "en": "After the quick claps, wait one full beat; the quarter feels slow on purpose.",
