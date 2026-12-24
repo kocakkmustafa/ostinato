@@ -222,8 +222,8 @@ class _WelcomeStep extends StatelessWidget {
         ),
       ),
       // YENİ-20: the data and wellness statements stay on the one welcome
-      // page (scrolling, no extra tap); permission itself is asked in the
-      // first measured lesson.
+      // page (scrolling, no extra tap); permission itself is asked when
+      // something first needs the microphone.
       const SizedBox(height: OstinatoSpace.xlMid),
       kicker(
         localized(context, 'Sensors and your data', 'Sensörler ve verilerin'),

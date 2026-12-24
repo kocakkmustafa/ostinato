@@ -601,6 +601,11 @@ class JoinTest(unittest.TestCase):
         self.assertEqual(json.loads(self.catalog.read_text('utf-8'))['messages'],
                          {ids.message_id(*p): t for p, t in want.items()})
 
+    def test_a_new_text_keeps_the_place_it_has_on_its_side(self) -> None:
+        base = {'a': 1, 'b': 2, 'c': 3}
+        joined, clash = ids.join_maps([base], {**base, 'mine': 4}, {'x': 9, 'a': 1, 'y': 8, 'z': 7, 'b': 2, 'c': 3})
+        self.assertEqual((list(joined), clash), (['x', 'a', 'y', 'z', 'b', 'c', 'mine'], []))
+
     def test_one_text_changed_on_both_sides_writes_nothing(self) -> None:
         code = self._merge({**self.BASE, ('Old', 'Eski'): 'a'}, {**self.BASE, ('Old', 'Eski'): 'b'})
         self.assertEqual(code, 1)

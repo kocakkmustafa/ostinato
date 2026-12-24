@@ -16,6 +16,15 @@ use super::pitch_source::{PitchReading, PitchSource};
 /// Bir tam oktavdan en çok bu kadar sapan tahmin "oktav hatası" sayılır (bir yarım ton).
 const OCTAVE_SNAP_TOLERANCE_CENTS: f64 = 100.0;
 
+/// Bu kadar derin bir ilk çukur periyodun kendisidir (Dart `_sureDip`).
+const SURE_DIP: f64 = 0.02;
+
+/// Kat, ilk çukurun bu payından derin olmalıdır (Dart `_deeperShare`).
+const DEEPER_SHARE: f64 = 0.25;
+
+/// Katın çukuru tam katın bu kadar çevresinde aranır (Dart `_multipleReach`).
+const MULTIPLE_REACH: f64 = 0.03;
+
 /// YIN yapılandırması (Dart kurucu parametreleri).
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct YinConfig {
@@ -29,6 +38,10 @@ pub struct YinConfig {
     pub expected_hz_prior: Option<f64>,
     /// Önselden bu kadar centten fazla uzak adaylar reddedilir.
     pub prior_tolerance_cents: f64,
+    /// İlk çukur derin değilse 2 ve 3 katındaki çok daha derin çukur seçilir (O2-157).
+    /// Sayılar ilk ölçüldükleri kayıtlarda (vocadito 1.0) seçildi; o ölçüm onları kanıtlamaz.
+    /// Varsayılan kapalı; Dart'ta yalnız şan çizgisi açar, burada açan yoktur.
+    pub deeper_multiple: bool,
 }
 
 impl Default for YinConfig {
@@ -39,6 +52,7 @@ impl Default for YinConfig {
             threshold: 0.15,
             expected_hz_prior: None,
             prior_tolerance_cents: 700.0,
+            deeper_multiple: false,
         }
     }
 }
@@ -110,8 +124,13 @@ impl PitchSource for YinPitchSource {
 
         let d = difference_function(samples, tau_max);
         let cmnd = cumulative_mean_normalized(&d);
-        let Some(tau) = absolute_threshold(&cmnd, cfg.threshold, tau_min, tau_max) else {
+        let Some(first) = absolute_threshold(&cmnd, cfg.threshold, tau_min, tau_max) else {
             return Ok(reading(None, 0.0));
+        };
+        let tau = if cfg.deeper_multiple {
+            at_deeper_multiple(&cmnd, first, tau_max)
+        } else {
+            first
         };
         let Some(&cmnd_tau) = cmnd.get(tau) else {
             return Ok(reading(None, 0.0));
@@ -187,6 +206,62 @@ fn absolute_threshold(
         }
     }
     None
+}
+
+/// `tau` çukurunun parabolün en alt noktasındaki derinliği (Dart `_depthBetweenLags`):
+/// tiz notada çukur iki örneğin arasına düşer ve örnekteki değer fazla sığ kalır.
+/// Neredeyse hepsini onarır, hepsini değil: 4. ve 5. kısmi sesler çok güçlüyse 1000 Hz
+/// dolayında birkaç nota yine bir oktav aşağı okunur.
+fn depth_between_lags(cmnd: &[f64], tau: usize) -> f64 {
+    let at = |t: usize| cmnd.get(t).copied().unwrap_or(f64::NAN);
+    if tau == 0 || tau + 1 >= cmnd.len() {
+        return at(tau);
+    }
+    let (s0, s1, s2) = (at(tau - 1), at(tau), at(tau + 1));
+    let bend = s0 - 2.0 * s1 + s2;
+    if bend > 0.0 {
+        (s1 - (s0 - s2) * (s0 - s2) / (8.0 * bend)).max(0.0)
+    } else {
+        s1
+    }
+}
+
+/// 2 ya da 3 kat gecikmedeki çok daha derin çukur; yoksa `first`
+/// (Dart `_atDeeperMultiple`).
+fn at_deeper_multiple(cmnd: &[f64], first: usize, tau_max: usize) -> usize {
+    let at = |t: usize| cmnd.get(t).copied().unwrap_or(f64::NAN);
+    let depth = depth_between_lags(cmnd, first);
+    if depth <= SURE_DIP {
+        return first;
+    }
+    let lag = parabolic_interpolation(cmnd, first);
+    let mut pick = first;
+    for times in [2.0_f64, 3.0] {
+        let centre = lag * times;
+        // NaN da buradan geçmez (Dart'ta yuvarlanamazdı).
+        if !(centre > 0.0 && centre < 2.0 * tau_max as f64) {
+            continue;
+        }
+        let middle = centre.round() as usize;
+        let reach = ((middle as f64 * MULTIPLE_REACH).round() as usize).max(2);
+        // Son gecikmenin arkasında değer yoktur; çukur olduğu söylenemez.
+        let end = (middle + reach).min(tau_max.saturating_sub(1));
+        let mut best = middle.saturating_sub(reach).max(first + 1);
+        if best > end {
+            continue;
+        }
+        for t in best + 1..=end {
+            if at(t) < at(best) {
+                best = t;
+            }
+        }
+        let depth_here = at(best);
+        let is_dip = depth_here <= at(best - 1) && depth_here <= at(best + 1);
+        if is_dip && depth_here < depth * DEEPER_SHARE && depth_here < at(pick) {
+            pick = best;
+        }
+    }
+    pick
 }
 
 /// YIN adım 4: seçilen gecikme etrafında parabolik enterpolasyon.

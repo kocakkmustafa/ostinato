@@ -496,6 +496,73 @@ void main() {
       await dispose05f(t, rig);
     });
 
+    // O2-065: the learner goes on while the microphone question is open. The
+    // start is dropped; the answer that Play held back is read all the same.
+    for (final way in ['a layer', 'a page', 'another app']) {
+      testWidgets('O2-065: a start dropped because of $way lets the stage move '
+          'on', (t) async {
+        final rig = Rig05f();
+        final slow = Completer<bool>();
+        var member = Future<bool>.value(false);
+        final ask = Completer<PermissionStatus>();
+        askForMicrophone(ask);
+        var questions = 0;
+        MicPermissionGate.request = () {
+          questions++;
+          return ask.future;
+        };
+        await show(
+          t,
+          stage(rig, _Records(before(firstPaid.id)), paid: () => member),
+        );
+        final during = shown(t);
+        member = slow.future;
+        await openSettingsFromStage(t);
+        await closePage(t);
+        await tap(t, find.byKey(const Key('stage-layer-close')));
+        await t.tap(find.byKey(const Key('practice-start')));
+        await t.pump();
+        member = Future<bool>.value(true);
+        slow.complete(true);
+        await frames(t, 3);
+        expect(shown(t), during, reason: 'held back');
+        final app = t.binding;
+        switch (way) {
+          case 'a layer':
+            await t.tap(find.byKey(const Key('stage-handle-setup')));
+          case 'a page':
+            unawaited(
+              Navigator.of(
+                t.element(find.byType(StageHomeScreen)),
+              ).push(MaterialPageRoute<void>(builder: (_) => const Scaffold())),
+            );
+          default:
+            app.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+            app.handleAppLifecycleStateChanged(AppLifecycleState.hidden);
+            app.handleAppLifecycleStateChanged(AppLifecycleState.paused);
+        }
+        await frames(t, 3);
+        ask.complete(PermissionStatus.granted);
+        await frames(t, 12); // the gate waits for a quiet moment
+        await t.pump(const Duration(seconds: 5));
+        if (way == 'a page') await closePage(t);
+        if (way == 'another app') {
+          app.handleAppLifecycleStateChanged(AppLifecycleState.hidden);
+          app.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+          app.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+        }
+        await frames(t);
+        expect(rig.controller?.running ?? false, isFalse);
+        expect(questions, 1);
+        expect(shown(t), firstPaid.id);
+        if (way == 'a layer') {
+          await tap(t, find.byKey(const Key('stage-layer-close')));
+          expect(shown(t), firstPaid.id);
+        }
+        await dispose05f(t, rig);
+      });
+    }
+
     testWidgets('an answer that Play held back does not end a paused run', (
       t,
     ) async {
@@ -530,6 +597,20 @@ void main() {
       await tap(t, find.byKey(const Key('stage-layer-close')));
       expect(shown(t), during);
       expect(identical(rig.controller, c), isTrue, reason: 'the same run');
+      expect(find.byKey(const Key('practice-resume')), findsOneWidget);
+      // O2-065: Continue, dropped because a layer opens, leaves it paused.
+      final ask = Completer<PermissionStatus>();
+      askForMicrophone(ask);
+      await t.tap(find.byKey(const Key('practice-resume')));
+      await t.pump();
+      await t.tap(find.byKey(const Key('stage-handle-setup')));
+      await frames(t, 3);
+      ask.complete(PermissionStatus.granted);
+      await frames(t, 12);
+      await tap(t, find.byKey(const Key('stage-layer-close')));
+      expect(shown(t), during);
+      expect(identical(rig.controller, c), isTrue, reason: 'the same run');
+      expect(c.phase, PracticePhase.paused);
       expect(find.byKey(const Key('practice-resume')), findsOneWidget);
       await dispose05f(t, rig);
     });

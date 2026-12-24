@@ -21,6 +21,7 @@ final class YinPitchSource implements PitchSource {
     this.threshold = 0.15,
     this.expectedHzPrior,
     this.priorToleranceCents = 700.0,
+    this.deeperMultiple = false,
   })  : assert(minHz > 0 && maxHz > minHz),
         assert(threshold > 0 && threshold < 1);
 
@@ -40,6 +41,21 @@ final class YinPitchSource implements PitchSource {
   /// rejected before they can become a confident wrong answer.
   final double? expectedHzPrior;
   final double priorToleranceCents;
+
+  /// Off by default; only the voice line turns it on (O2-157).
+  ///
+  /// Some sung vowels put so much sound into the second or third partial that
+  /// the first dip under [threshold] is a half or a third of the period, and
+  /// the reading is 12 or 19 semitones too high. When the first dip is not
+  /// deeper than [_sureDip], the dips near 2 and 3 times its lag are looked at
+  /// too, and the deepest one wins if it is under [_deeperShare] of the first.
+  ///
+  /// The numbers were chosen on the recordings they were first measured with
+  /// (vocadito 1.0, clean), so that measurement does not prove them.
+  ///
+  /// For one voice alone: two notes sounding together can be read as a lower
+  /// one that nobody sings. A period longer than [minHz] allows is not found.
+  final bool deeperMultiple;
 
   @override
   ({double minHz, double maxHz}) get range => (minHz: minHz, maxHz: maxHz);
@@ -62,12 +78,13 @@ final class YinPitchSource implements PitchSource {
     final d = _differenceFunction(samples, tauMax);
     final cmnd = _cumulativeMeanNormalized(d, tauMax);
 
-    final tau = _absoluteThreshold(cmnd, tauMin, tauMax);
-    if (tau == null) {
+    final first = _absoluteThreshold(cmnd, tauMin, tauMax);
+    if (first == null) {
       return PitchReading(
           tStartUs: tStartUs, tEndUs: tEndUs, f0Hz: null, periodicity: 0, rmsDb: rmsDb);
     }
 
+    final tau = deeperMultiple ? _atDeeperMultiple(cmnd, first, tauMax) : first;
     final refined = _parabolicInterpolation(cmnd, tau);
     var f0 = sampleRate / refined;
     final periodicity = (1.0 - cmnd[tau]).clamp(0.0, 1.0);
@@ -135,6 +152,59 @@ final class YinPitchSource implements PitchSource {
       }
     }
     return null;
+  }
+
+  /// A first dip this deep is the period itself.
+  static const double _sureDip = 0.02;
+
+  /// A multiple has to be this much deeper than the first dip.
+  static const double _deeperShare = 0.25;
+
+  /// How far around the exact multiple its dip is looked for.
+  static const double _multipleReach = 0.03;
+
+  /// The depth of the dip at [tau] where the parabola of
+  /// [_parabolicInterpolation] is lowest. A high note has few samples in a
+  /// period; when its dip lies between two of them, the value at either one is
+  /// too shallow and the note would be taken for its own octave below. This
+  /// repairs nearly all of it, not all: with very strong fourth and fifth
+  /// partials a few notes near 1000 Hz are still read an octave low.
+  double _depthBetweenLags(List<double> cmnd, int tau) {
+    if (tau >= cmnd.length - 1) return cmnd[tau];
+    final s0 = cmnd[tau - 1];
+    final s1 = cmnd[tau];
+    final s2 = cmnd[tau + 1];
+    final bend = s0 - 2 * s1 + s2;
+    if (!(bend > 0)) return s1;
+    return math.max(0.0, s1 - (s0 - s2) * (s0 - s2) / (8 * bend));
+  }
+
+  /// The lag of the dip near 2 or 3 times [first], if it is far deeper; else
+  /// [first]. See [deeperMultiple].
+  int _atDeeperMultiple(List<double> cmnd, int first, int tauMax) {
+    final depth = _depthBetweenLags(cmnd, first);
+    if (depth <= _sureDip) return first;
+    final lag = _parabolicInterpolation(cmnd, first);
+    var pick = first;
+    for (final times in const [2, 3]) {
+      final centre = lag * times;
+      // Also false for NaN, which could not be rounded.
+      if (!(centre > 0 && centre < 2.0 * tauMax)) continue;
+      final middle = centre.round();
+      final reach = math.max(2, (middle * _multipleReach).round());
+      // The last lag has nothing behind it, so it cannot be told to be a dip.
+      final end = math.min(middle + reach, tauMax - 1);
+      var best = math.max(middle - reach, first + 1);
+      if (best > end) continue;
+      for (var t = best + 1; t <= end; t++) {
+        if (cmnd[t] < cmnd[best]) best = t;
+      }
+      final isDip = cmnd[best] <= cmnd[best - 1] && cmnd[best] <= cmnd[best + 1];
+      if (isDip && cmnd[best] < depth * _deeperShare && cmnd[best] < cmnd[pick]) {
+        pick = best;
+      }
+    }
+    return pick;
   }
 
   /// YIN step 4: parabolic interpolation around the chosen lag.

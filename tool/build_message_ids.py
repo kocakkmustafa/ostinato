@@ -526,8 +526,18 @@ _ABSENT = object()
 def join_maps(bases: list[dict], ours: dict, theirs: dict) -> tuple[dict, list]:
     """Three-way join by key: (joined, keys both sides changed differently).
     With several merge bases a side counts as unchanged when it equals any one."""
+    # Order: ours, and a new key of theirs behind the neighbour it has there,
+    # so that a file git joins without a conflict comes out the same.
+    behind: dict = {}
+    neighbour = None
+    for key in theirs:
+        if key in ours:
+            neighbour = key
+        else:
+            behind.setdefault(neighbour, []).append(key)
+    order = behind.get(None, []) + [k for key in ours for k in (key, *behind.get(key, []))]
     out, clash = {}, []
-    for key in [*ours, *(k for k in theirs if k not in ours)]:
+    for key in order:
         a, b = ours.get(key, _ABSENT), theirs.get(key, _ABSENT)
         old = [base.get(key, _ABSENT) for base in bases]
         a_same, b_same = a in old, b in old

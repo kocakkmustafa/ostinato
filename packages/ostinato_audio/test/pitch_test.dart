@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:ostinato_audio/ostinato_audio.dart';
 import 'package:test/test.dart';
 
@@ -177,6 +179,51 @@ void main() {
       // 512 samples at 44.1 kHz is 11.6 ms — less than one period of C2.
       final r = source.analyze(signal.sublist(10000, 10512), sampleRate: sampleRate, tStartUs: 0);
       expect(r.hasPitch, isFalse);
+    });
+  });
+
+  group('a strong second or third partial', () {
+    // The reading window of the voice line: 2048 samples at 22,050 Hz.
+    double? read(double hz, List<double> partials, {required bool on}) =>
+        YinPitchSource(minHz: 60, maxHz: 1100, deeperMultiple: on)
+            .analyze(
+              SyntheticTone.harmonic(
+                f0Hz: hz,
+                sampleRate: 22050,
+                seconds: 0.1,
+                partials: partials,
+                attackSeconds: 0,
+                noiseAmplitude: 0,
+              ).sublist(0, 2048),
+              sampleRate: 22050,
+              tStartUs: 0,
+            )
+            .f0Hz;
+
+    test('is read as the note only with deeperMultiple', () {
+      for (final hz in [82.4, 110.0, 146.8]) {
+        for (final (times, partials) in [
+          (2, [0.2, 1.0]),
+          (3, [0.2, 0.0, 1.0]),
+        ]) {
+          expect(absCents(read(hz, partials, on: false)!, hz * times), lessThan(60));
+          expect(absCents(read(hz, partials, on: true)!, hz), lessThan(10));
+        }
+      }
+    });
+
+    test('changes nothing on an ordinary voice, high or low', () {
+      // Every tenth of a semitone from E2 to about C6: in a high note the dip
+      // often lies between two samples.
+      for (var step = 0; step <= 440; step++) {
+        final hz = 82.4 * math.pow(2, step / 120);
+        for (final partials in const [
+          [1.0, 0.6, 0.4, 0.2],
+          [1.0, 1.0, 0.5, 0.3],
+        ]) {
+          expect(read(hz, partials, on: true), read(hz, partials, on: false), reason: '$hz');
+        }
+      }
     });
   });
 }

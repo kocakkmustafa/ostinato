@@ -537,10 +537,9 @@ class _TestFlowScreenState extends State<TestFlowScreen> {
               : TestFlowCopy.partPassed)
         : TestFlowCopy.partNotYet;
     final passed = part.required && (result?.passed ?? false);
-    // A clapping part gets its way back with the microphone verdicts
-    // (O2-070): until then a part that was not heard would send people away.
-    final failedAnswers =
-        part.kind == V1SectionKind.drill && result != null && !result.passed;
+    // Answered and clapped parts alike: a clapped run that was hardly heard is
+    // no result (`_CapturedRun`), so nobody is sent away for a silent one.
+    final missed = part.required && result != null && !result.passed;
     final tile = Card(
       child: ListTile(
         key: Key('test-flow-part-$i'),
@@ -566,7 +565,7 @@ class _TestFlowScreenState extends State<TestFlowScreen> {
         onTap: passed ? null : () => unawaited(_run(i)),
       ),
     );
-    if (!failedAnswers) return tile;
+    if (!missed) return tile;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -588,7 +587,9 @@ class _TestFlowScreenState extends State<TestFlowScreen> {
   }
 }
 
-/// Records nothing durable: the practice loop's run result for one part.
+/// Records nothing durable: the practice loop's run result for one part. A run
+/// that was hardly heard (O2-070), cannot count (stopped early, a loop) or only
+/// was slower than the part asks for is no result: the part stays as it was.
 final class _CapturedRun implements V1PracticeProgress {
   bool ran = false;
   bool passed = false;
@@ -605,7 +606,11 @@ final class _CapturedRun implements V1PracticeProgress {
     final record = V1PracticeRecord(
       lessonId: id,
     ).withRun(s, at ?? DateTime.now());
-    ran = true;
+    final missed = s.gate.checks.any((c) => c.judgesPlaying && !c.ok);
+    ran =
+        ran ||
+        record.passed ||
+        !s.verdictWithheld && s.gate.eligible && missed;
     passed = passed || record.passed;
     return record;
   }

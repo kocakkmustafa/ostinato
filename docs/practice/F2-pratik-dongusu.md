@@ -138,7 +138,8 @@ yakalamayı durdurmaz. Native yoksa ya da çapa gelmezse pratik **sessiz
   "tamamlandı" yapar; açılışın altı pratiktir. `M!` dersleri yalnız hedef
   tempoda geçer. Ayrıntı: `F4.2-kurulum-sihirbazi.md`.
 - Önerilen tek adım: geçti → "Sonraki derse geç"; duyulma düşük →
-  "Kurulumu kontrol et" ("Puanın değil, mikrofonun takıldı…"); doğruluk
+  bilinen nedene göre tek cümle ve tek adım (`heard_cause.dart`, O2-096: hiç
+  ses gelmedi, ses kesildi, ses var ama nota yok, yeterince duyulmadı); doğruluk
   düşük → "Bu ölçüleri %70 tempoda döngüle"; tempo altında → "+5"; pratik
   turu → "Tüm diziyi hedef tempoda çal".
 - Hata haritası: ölçü başına işaretler; ölçüye dokununca o ölçü döngülenir;

@@ -42,6 +42,11 @@
       "tr": "Kayıt çalınamadı. Tekrar denemek için “Dinle”ye dokun."
     },
     {
+      "id": "inParts",
+      "en": "A long recording plays in parts, with a short break between them.",
+      "tr": "Uzun kayıt parça parça çalar; aralarda kısa bir boşluk olur."
+    },
+    {
       "id": "practiceFooterOn",
       "en": "Stop for pain, numbness or tingling. Audio is processed on this device and not sent. \"Listen to my own recording\" is on: this run is kept on this device as a temporary audio file until the next run starts, until you leave the lesson or move the app to the background, or, after an unexpected close, until the app next opens.",
       "tr": "Ağrı, uyuşma ya da karıncalanmada dur. Ses bu cihazda işlenir, gönderilmez. \"Kendi kaydımı dinle\" açık: bu tur, geçici bir ses dosyası olarak bu cihazda tutulur; sonraki tur başlayana, dersten çıkana ya da uygulama arka plana geçene kadar, beklenmedik bir kapanıştan sonra ise uygulama bir sonraki açılana kadar kalır."

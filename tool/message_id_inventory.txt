@@ -26,7 +26,7 @@ content/ui/mic-health.json 9
 
 content/ui/midi-keyboard.json 30
 
-content/ui/own-recording.json 9
+content/ui/own-recording.json 10
 
 content/ui/parental-consent.json 6
 
@@ -1574,9 +1574,13 @@ docs/practice/copy/setup-wizard.copy.json 46
 
 014e954bf60e274b
 
+0193a913b7182a2f
+
 01df1d8335e7a299
 
 02c2e2ee41c277db
+
+02f9f1c319f04371
 
 0317e47a3f13eedb
 
@@ -1597,6 +1601,8 @@ docs/practice/copy/setup-wizard.copy.json 46
 05c92d2a0424fe04
 
 05efa4a4ce1289ce
+
+07177422c7507b87
 
 0874775f5f34ea21
 
@@ -1653,8 +1659,6 @@ docs/practice/copy/setup-wizard.copy.json 46
 160312991ccc5ace
 
 160358f6a645d612
-
-16717dd6eda6d21d
 
 16aa6d254c8c19da
 
@@ -1724,6 +1728,8 @@ docs/practice/copy/setup-wizard.copy.json 46
 
 21c3778091c4662a
 
+21f4e98b099ddc05
+
 22540e4124cf871e
 
 232fe4a287e6a045
@@ -1778,6 +1784,8 @@ docs/practice/copy/setup-wizard.copy.json 46
 
 2b0d37dfe0b580b8
 
+2bb5ecca5e17a374
+
 2bf035767254d0a6
 
 2c63adf422b543f8
@@ -1816,11 +1824,15 @@ docs/practice/copy/setup-wizard.copy.json 46
 
 33992ffdc56434de
 
+34ed021e7e8118db
+
 35de60a485087746
 
 3605cde42ac1d3c2
 
 375a06ad4f045473
+
+3776c88854ba968b
 
 389d023653709030
 
@@ -1886,6 +1898,8 @@ docs/practice/copy/setup-wizard.copy.json 46
 
 465d0c3024d0479b
 
+4701bf4b759afed0
+
 47dda59cccc8ce1d
 
 47f10d19f2c9feb6
@@ -1903,6 +1917,8 @@ docs/practice/copy/setup-wizard.copy.json 46
 4a379b139a38f403
 
 4a6b3cdbb4a185c2
+
+4af51304f686cbff
 
 4b245fddd3c00cf1
 
@@ -1975,6 +1991,8 @@ docs/practice/copy/setup-wizard.copy.json 46
 5811943f3e136319
 
 585cf129ac91484c
+
+5886082c228c86a8
 
 5896ac60782d9e0c
 
@@ -2084,6 +2102,8 @@ docs/practice/copy/setup-wizard.copy.json 46
 
 7285764d37c8aa5c
 
+72be255c8b3496a9
+
 72d7923066470f8b
 
 7337d838ff151067
@@ -2096,9 +2116,9 @@ docs/practice/copy/setup-wizard.copy.json 46
 
 746b352730221f48
 
-746c2a86fa44b4e5
-
 74ce2d858330e01e
+
+75551874f3ccd973
 
 75a306f24f8a26af
 
@@ -2120,6 +2140,8 @@ docs/practice/copy/setup-wizard.copy.json 46
 
 7a1246a8f87076f3
 
+7a54c80e4d1a537e
+
 7c2ba6005d909b34
 
 7c6b381eab980b04
@@ -2133,6 +2155,8 @@ docs/practice/copy/setup-wizard.copy.json 46
 7d9f301037a81443
 
 7dc1a303a7e566f4
+
+7ddc868221444ce7
 
 7e1d907f888ecd43
 
@@ -2172,6 +2196,8 @@ docs/practice/copy/setup-wizard.copy.json 46
 
 86c01fd7aeb1b35b
 
+87298b4ca1c2aefc
+
 88d2d75f57bff6e4
 
 892b82e46cfa25df
@@ -2194,6 +2220,8 @@ docs/practice/copy/setup-wizard.copy.json 46
 
 8d01e5e9249a6e13
 
+8d28855cd33067f2
+
 8ea264946d750ee2
 
 8ecf8f029ffde9a3
@@ -2208,11 +2236,15 @@ docs/practice/copy/setup-wizard.copy.json 46
 
 9072cd2ec94a7a9d
 
+90c6cecc59d23dd9
+
 90dc55e8e8a7e604
 
 9185fe0716531d53
 
 91b575ca4975938d
+
+92e4850eb1b73c70
 
 944723dd7ab54e4b
 
@@ -2348,6 +2380,8 @@ b0b2bffbfa315c21
 
 b17b63ccf42baffe
 
+b199d1c0c970aa78
+
 b2bcfbdc65dfa563
 
 b2e36efb5c2a33aa
@@ -2458,6 +2492,8 @@ c82988b65e4aadaa
 
 c8d4d93244d24b85
 
+c8f23d49a5290228
+
 c98cfe9126b4e708
 
 c9914bd9caad7a7f
@@ -2479,6 +2515,8 @@ ce0ecc84043c5047
 ce452998f1522538
 
 ce86276bc809cc67
+
+ceb931ca3202cc99
 
 cff49b29fa43a644
 
@@ -2542,6 +2580,8 @@ dd8c01a029448810
 
 dd937fd32af9f52f
 
+ddc10d8f4dd59d3e
+
 de34c646b7ee11c9
 
 df2eab617453f934
@@ -2570,6 +2610,8 @@ e27331aef8bf5f09
 
 e2b7e755f1959257
 
+e3a055fb5eb212b0
+
 e4732514c13d0fb4
 
 e4e11e613090299f
@@ -2589,6 +2631,8 @@ e645b7dffc5b9384
 e66a86ab6dc1ca33
 
 e722dfff7bd41c80
+
+e7c0ed4bc163b440
 
 e9173fbc974c5035
 
@@ -2660,9 +2704,9 @@ fb138d6a139b5a65
 
 fb2469157c0b4677
 
-fb7cdee663aec5b6
+fb642f4b7c8ecc28
 
-fbd7b7fd664642c1
+fb7cdee663aec5b6
 
 fbe949384fb519fd
 

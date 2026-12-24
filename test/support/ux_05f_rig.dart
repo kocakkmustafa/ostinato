@@ -23,7 +23,7 @@ import 'package:permission_handler/permission_handler.dart';
 import 'practice_host.dart';
 import 'slow_disk.dart';
 
-final class Mem05f implements V1PracticeProgress {
+class Mem05f implements V1PracticeProgress {
   @override
   Future<Map<String, V1PracticeRecord>> load() async {
     await slowDisk();

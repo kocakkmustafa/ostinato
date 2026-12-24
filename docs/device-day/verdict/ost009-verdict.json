@@ -1,0 +1,5748 @@
+{
+  "schema": "ost009-verdict/1",
+  "engine": "b505f4d83efe9a917d0091af3ab61337332a6adc05024b2c7e9cbd2ffcc910b8",
+  "card": {
+    "rule": "H-10",
+    "decision": "notMeasured",
+    "ANA-1": "not measured",
+    "ANA-2": "not measured"
+  },
+  "phoneCells": [
+    {
+      "cell": "C1·GTR·O1",
+      "support": "notMeasured",
+      "denominators": {
+        "notes": {
+          "planned": 32,
+          "measured": 0,
+          "skipped": 0,
+          "failed": 0,
+          "notSampled": 0,
+          "notDelivered": 32
+        },
+        "tuning": {
+          "planned": 54,
+          "measured": 0,
+          "skipped": 0,
+          "failed": 0,
+          "notSampled": 0,
+          "notDelivered": 54
+        }
+      },
+      "criteria": [
+        {
+          "id": "N1",
+          "title": "right note called correct",
+          "state": "notMeasured",
+          "planned": 32,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "N2",
+          "title": "right note called different",
+          "state": "notMeasured",
+          "planned": 32,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "N3",
+          "title": "right note not heard",
+          "state": "notMeasured",
+          "planned": 32,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "N4",
+          "title": "wrong target called correct (one of four)",
+          "state": "notMeasured",
+          "planned": 32,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "A1",
+          "title": "tuner error, 95th percentile (cents)",
+          "state": "notMeasured",
+          "planned": 54,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null,
+          "rule": {
+            "limit": 5.0,
+            "on": "confidenceLimit",
+            "state": "notMeasured"
+          }
+        },
+        {
+          "id": "A2",
+          "title": "tuner gave no safe reading",
+          "state": "notMeasured",
+          "planned": 54,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "A3",
+          "title": "first safe reading, 95th percentile (ms)",
+          "state": "notMeasured",
+          "planned": 54,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "A4a",
+          "title": "in-tune string called in tune",
+          "state": "notMeasured",
+          "planned": 18,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "A4b",
+          "title": "string that is off called in tune",
+          "state": "notMeasured",
+          "planned": 36,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "A4c",
+          "title": "wrong direction shown",
+          "state": "notMeasured",
+          "planned": 36,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "A5",
+          "title": "right string chosen",
+          "state": "notMeasured",
+          "planned": 54,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "ON1",
+          "title": "onsets, F1 within 50 ms",
+          "state": "notMeasured",
+          "planned": 48,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "ON2",
+          "title": "onset time error, 95th percentile (ms)",
+          "state": "notMeasured",
+          "planned": 48,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "ON3a",
+          "title": "onsets missed, of the real ones",
+          "state": "notMeasured",
+          "planned": 48,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "ON3b",
+          "title": "extra onsets, of the detected ones",
+          "state": "notMeasured",
+          "planned": 48,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        }
+      ],
+      "startLosses": {
+        "firstNoteOfTheFile": null,
+        "separateNotes": null,
+        "connectedPlaying": null,
+        "onsets": null
+      }
+    },
+    {
+      "cell": "C1·GTR·O2",
+      "mainCell": "ANA-1",
+      "support": "notMeasured",
+      "denominators": {
+        "notes": {
+          "planned": 96,
+          "measured": 0,
+          "skipped": 0,
+          "failed": 0,
+          "notSampled": 0,
+          "notDelivered": 96
+        },
+        "tuning": {
+          "planned": 162,
+          "measured": 0,
+          "skipped": 0,
+          "failed": 0,
+          "notSampled": 0,
+          "notDelivered": 162
+        }
+      },
+      "criteria": [
+        {
+          "id": "N1",
+          "title": "right note called correct",
+          "state": "notMeasured",
+          "planned": 96,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null,
+          "proposal": {
+            "limit": 0.8,
+            "on": "observed",
+            "state": "notMeasured"
+          }
+        },
+        {
+          "id": "N2",
+          "title": "right note called different",
+          "state": "notMeasured",
+          "planned": 96,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null,
+          "proposal": {
+            "limit": 0.03,
+            "on": "observed",
+            "state": "notMeasured"
+          }
+        },
+        {
+          "id": "N3",
+          "title": "right note not heard",
+          "state": "notMeasured",
+          "planned": 96,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null,
+          "proposal": {
+            "limit": 0.17,
+            "on": "observed",
+            "state": "notMeasured"
+          }
+        },
+        {
+          "id": "N4",
+          "title": "wrong target called correct (one of four)",
+          "state": "notMeasured",
+          "planned": 96,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null,
+          "rule": {
+            "limit": 0.05,
+            "on": "confidenceLimit",
+            "state": "notMeasured"
+          },
+          "proposal": {
+            "limit": 0.03,
+            "on": "observed",
+            "state": "notMeasured"
+          }
+        },
+        {
+          "id": "A1",
+          "title": "tuner error, 95th percentile (cents)",
+          "state": "notMeasured",
+          "planned": 162,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null,
+          "rule": {
+            "limit": 5.0,
+            "on": "confidenceLimit",
+            "state": "notMeasured"
+          }
+        },
+        {
+          "id": "A2",
+          "title": "tuner gave no safe reading",
+          "state": "notMeasured",
+          "planned": 162,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "A3",
+          "title": "first safe reading, 95th percentile (ms)",
+          "state": "notMeasured",
+          "planned": 162,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null,
+          "proposal": {
+            "limit": 2000.0,
+            "on": "observed",
+            "state": "notMeasured"
+          }
+        },
+        {
+          "id": "A4a",
+          "title": "in-tune string called in tune",
+          "state": "notMeasured",
+          "planned": 54,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "A4b",
+          "title": "string that is off called in tune",
+          "state": "notMeasured",
+          "planned": 108,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "A4c",
+          "title": "wrong direction shown",
+          "state": "notMeasured",
+          "planned": 108,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "A5",
+          "title": "right string chosen",
+          "state": "notMeasured",
+          "planned": 162,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null,
+          "proposal": {
+            "limit": 0.98,
+            "on": "observed",
+            "state": "notMeasured"
+          }
+        },
+        {
+          "id": "ON1",
+          "title": "onsets, F1 within 50 ms",
+          "state": "notMeasured",
+          "planned": 144,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null,
+          "proposal": {
+            "limit": 0.9,
+            "on": "observed",
+            "state": "notMeasured"
+          }
+        },
+        {
+          "id": "ON2",
+          "title": "onset time error, 95th percentile (ms)",
+          "state": "notMeasured",
+          "planned": 144,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null,
+          "proposal": {
+            "limit": 40.0,
+            "on": "observed",
+            "state": "notMeasured"
+          }
+        },
+        {
+          "id": "ON3a",
+          "title": "onsets missed, of the real ones",
+          "state": "notMeasured",
+          "planned": 144,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null,
+          "proposal": {
+            "limit": 0.1,
+            "on": "observed",
+            "state": "notMeasured"
+          }
+        },
+        {
+          "id": "ON3b",
+          "title": "extra onsets, of the detected ones",
+          "state": "notMeasured",
+          "planned": 144,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null,
+          "proposal": {
+            "limit": 0.1,
+            "on": "observed",
+            "state": "notMeasured"
+          }
+        }
+      ],
+      "startLosses": {
+        "firstNoteOfTheFile": null,
+        "separateNotes": null,
+        "connectedPlaying": null,
+        "onsets": null
+      }
+    },
+    {
+      "cell": "C1·GTR·O3",
+      "support": "notMeasured",
+      "denominators": {
+        "notes": {
+          "planned": 32,
+          "measured": 0,
+          "skipped": 0,
+          "failed": 0,
+          "notSampled": 0,
+          "notDelivered": 32
+        },
+        "tuning": {
+          "planned": 54,
+          "measured": 0,
+          "skipped": 0,
+          "failed": 0,
+          "notSampled": 0,
+          "notDelivered": 54
+        }
+      },
+      "criteria": [
+        {
+          "id": "N1",
+          "title": "right note called correct",
+          "state": "notMeasured",
+          "planned": 32,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "N2",
+          "title": "right note called different",
+          "state": "notMeasured",
+          "planned": 32,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "N3",
+          "title": "right note not heard",
+          "state": "notMeasured",
+          "planned": 32,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "N4",
+          "title": "wrong target called correct (one of four)",
+          "state": "notMeasured",
+          "planned": 32,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "A1",
+          "title": "tuner error, 95th percentile (cents)",
+          "state": "notMeasured",
+          "planned": 54,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "A2",
+          "title": "tuner gave no safe reading",
+          "state": "notMeasured",
+          "planned": 54,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "A3",
+          "title": "first safe reading, 95th percentile (ms)",
+          "state": "notMeasured",
+          "planned": 54,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "A4a",
+          "title": "in-tune string called in tune",
+          "state": "notMeasured",
+          "planned": 18,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "A4b",
+          "title": "string that is off called in tune",
+          "state": "notMeasured",
+          "planned": 36,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "A4c",
+          "title": "wrong direction shown",
+          "state": "notMeasured",
+          "planned": 36,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "A5",
+          "title": "right string chosen",
+          "state": "notMeasured",
+          "planned": 54,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "ON1",
+          "title": "onsets, F1 within 50 ms",
+          "state": "notMeasured",
+          "planned": 48,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "ON2",
+          "title": "onset time error, 95th percentile (ms)",
+          "state": "notMeasured",
+          "planned": 48,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "ON3a",
+          "title": "onsets missed, of the real ones",
+          "state": "notMeasured",
+          "planned": 48,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "ON3b",
+          "title": "extra onsets, of the detected ones",
+          "state": "notMeasured",
+          "planned": 48,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "O3-N",
+          "title": "noise: wrong verdict on a note",
+          "state": "notMeasured",
+          "planned": 32,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null,
+          "proposal": {
+            "limit": 0.05,
+            "on": "observed",
+            "state": "notMeasured"
+          }
+        },
+        {
+          "id": "O3-A",
+          "title": "noise: wrong verdict of the tuner",
+          "state": "notMeasured",
+          "planned": 54,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null,
+          "proposal": {
+            "limit": 0.05,
+            "on": "observed",
+            "state": "notMeasured"
+          }
+        }
+      ],
+      "startLosses": {
+        "firstNoteOfTheFile": null,
+        "separateNotes": null,
+        "connectedPlaying": null,
+        "onsets": null
+      }
+    },
+    {
+      "cell": "C1·NYL·O1",
+      "support": "notMeasured",
+      "denominators": {
+        "notes": {
+          "planned": 32,
+          "measured": 0,
+          "skipped": 0,
+          "failed": 0,
+          "notSampled": 0,
+          "notDelivered": 32
+        },
+        "tuning": {
+          "planned": 54,
+          "measured": 0,
+          "skipped": 0,
+          "failed": 0,
+          "notSampled": 0,
+          "notDelivered": 54
+        }
+      },
+      "criteria": [
+        {
+          "id": "N1",
+          "title": "right note called correct",
+          "state": "notMeasured",
+          "planned": 32,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "N2",
+          "title": "right note called different",
+          "state": "notMeasured",
+          "planned": 32,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "N3",
+          "title": "right note not heard",
+          "state": "notMeasured",
+          "planned": 32,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "N4",
+          "title": "wrong target called correct (one of four)",
+          "state": "notMeasured",
+          "planned": 32,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "A1",
+          "title": "tuner error, 95th percentile (cents)",
+          "state": "notMeasured",
+          "planned": 54,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null,
+          "rule": {
+            "limit": 5.0,
+            "on": "confidenceLimit",
+            "state": "notMeasured"
+          }
+        },
+        {
+          "id": "A2",
+          "title": "tuner gave no safe reading",
+          "state": "notMeasured",
+          "planned": 54,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "A3",
+          "title": "first safe reading, 95th percentile (ms)",
+          "state": "notMeasured",
+          "planned": 54,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "A4a",
+          "title": "in-tune string called in tune",
+          "state": "notMeasured",
+          "planned": 18,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "A4b",
+          "title": "string that is off called in tune",
+          "state": "notMeasured",
+          "planned": 36,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "A4c",
+          "title": "wrong direction shown",
+          "state": "notMeasured",
+          "planned": 36,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "A5",
+          "title": "right string chosen",
+          "state": "notMeasured",
+          "planned": 54,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "ON1",
+          "title": "onsets, F1 within 50 ms",
+          "state": "notMeasured",
+          "planned": 48,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "ON2",
+          "title": "onset time error, 95th percentile (ms)",
+          "state": "notMeasured",
+          "planned": 48,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "ON3a",
+          "title": "onsets missed, of the real ones",
+          "state": "notMeasured",
+          "planned": 48,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "ON3b",
+          "title": "extra onsets, of the detected ones",
+          "state": "notMeasured",
+          "planned": 48,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        }
+      ],
+      "startLosses": {
+        "firstNoteOfTheFile": null,
+        "separateNotes": null,
+        "connectedPlaying": null,
+        "onsets": null
+      }
+    },
+    {
+      "cell": "C1·NYL·O2",
+      "support": "notMeasured",
+      "denominators": {
+        "notes": {
+          "planned": 32,
+          "measured": 0,
+          "skipped": 0,
+          "failed": 0,
+          "notSampled": 0,
+          "notDelivered": 32
+        },
+        "tuning": {
+          "planned": 54,
+          "measured": 0,
+          "skipped": 0,
+          "failed": 0,
+          "notSampled": 0,
+          "notDelivered": 54
+        }
+      },
+      "criteria": [
+        {
+          "id": "N1",
+          "title": "right note called correct",
+          "state": "notMeasured",
+          "planned": 32,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "N2",
+          "title": "right note called different",
+          "state": "notMeasured",
+          "planned": 32,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "N3",
+          "title": "right note not heard",
+          "state": "notMeasured",
+          "planned": 32,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "N4",
+          "title": "wrong target called correct (one of four)",
+          "state": "notMeasured",
+          "planned": 32,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "A1",
+          "title": "tuner error, 95th percentile (cents)",
+          "state": "notMeasured",
+          "planned": 54,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null,
+          "rule": {
+            "limit": 5.0,
+            "on": "confidenceLimit",
+            "state": "notMeasured"
+          }
+        },
+        {
+          "id": "A2",
+          "title": "tuner gave no safe reading",
+          "state": "notMeasured",
+          "planned": 54,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "A3",
+          "title": "first safe reading, 95th percentile (ms)",
+          "state": "notMeasured",
+          "planned": 54,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "A4a",
+          "title": "in-tune string called in tune",
+          "state": "notMeasured",
+          "planned": 18,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "A4b",
+          "title": "string that is off called in tune",
+          "state": "notMeasured",
+          "planned": 36,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "A4c",
+          "title": "wrong direction shown",
+          "state": "notMeasured",
+          "planned": 36,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "A5",
+          "title": "right string chosen",
+          "state": "notMeasured",
+          "planned": 54,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "ON1",
+          "title": "onsets, F1 within 50 ms",
+          "state": "notMeasured",
+          "planned": 48,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "ON2",
+          "title": "onset time error, 95th percentile (ms)",
+          "state": "notMeasured",
+          "planned": 48,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "ON3a",
+          "title": "onsets missed, of the real ones",
+          "state": "notMeasured",
+          "planned": 48,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "ON3b",
+          "title": "extra onsets, of the detected ones",
+          "state": "notMeasured",
+          "planned": 48,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        }
+      ],
+      "startLosses": {
+        "firstNoteOfTheFile": null,
+        "separateNotes": null,
+        "connectedPlaying": null,
+        "onsets": null
+      }
+    },
+    {
+      "cell": "C1·NYL·O3",
+      "support": "notMeasured",
+      "denominators": {
+        "notes": {
+          "planned": 32,
+          "measured": 0,
+          "skipped": 0,
+          "failed": 0,
+          "notSampled": 0,
+          "notDelivered": 32
+        },
+        "tuning": {
+          "planned": 54,
+          "measured": 0,
+          "skipped": 0,
+          "failed": 0,
+          "notSampled": 0,
+          "notDelivered": 54
+        }
+      },
+      "criteria": [
+        {
+          "id": "N1",
+          "title": "right note called correct",
+          "state": "notMeasured",
+          "planned": 32,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "N2",
+          "title": "right note called different",
+          "state": "notMeasured",
+          "planned": 32,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "N3",
+          "title": "right note not heard",
+          "state": "notMeasured",
+          "planned": 32,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "N4",
+          "title": "wrong target called correct (one of four)",
+          "state": "notMeasured",
+          "planned": 32,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "A1",
+          "title": "tuner error, 95th percentile (cents)",
+          "state": "notMeasured",
+          "planned": 54,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "A2",
+          "title": "tuner gave no safe reading",
+          "state": "notMeasured",
+          "planned": 54,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "A3",
+          "title": "first safe reading, 95th percentile (ms)",
+          "state": "notMeasured",
+          "planned": 54,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "A4a",
+          "title": "in-tune string called in tune",
+          "state": "notMeasured",
+          "planned": 18,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "A4b",
+          "title": "string that is off called in tune",
+          "state": "notMeasured",
+          "planned": 36,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "A4c",
+          "title": "wrong direction shown",
+          "state": "notMeasured",
+          "planned": 36,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "A5",
+          "title": "right string chosen",
+          "state": "notMeasured",
+          "planned": 54,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "ON1",
+          "title": "onsets, F1 within 50 ms",
+          "state": "notMeasured",
+          "planned": 48,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "ON2",
+          "title": "onset time error, 95th percentile (ms)",
+          "state": "notMeasured",
+          "planned": 48,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "ON3a",
+          "title": "onsets missed, of the real ones",
+          "state": "notMeasured",
+          "planned": 48,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "ON3b",
+          "title": "extra onsets, of the detected ones",
+          "state": "notMeasured",
+          "planned": 48,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "O3-N",
+          "title": "noise: wrong verdict on a note",
+          "state": "notMeasured",
+          "planned": 32,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null,
+          "proposal": {
+            "limit": 0.05,
+            "on": "observed",
+            "state": "notMeasured"
+          }
+        },
+        {
+          "id": "O3-A",
+          "title": "noise: wrong verdict of the tuner",
+          "state": "notMeasured",
+          "planned": 54,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null,
+          "proposal": {
+            "limit": 0.05,
+            "on": "observed",
+            "state": "notMeasured"
+          }
+        }
+      ],
+      "startLosses": {
+        "firstNoteOfTheFile": null,
+        "separateNotes": null,
+        "connectedPlaying": null,
+        "onsets": null
+      }
+    },
+    {
+      "cell": "C2·GTR·O1",
+      "support": "notMeasured",
+      "denominators": {
+        "notes": {
+          "planned": 32,
+          "measured": 0,
+          "skipped": 0,
+          "failed": 0,
+          "notSampled": 0,
+          "notDelivered": 32
+        },
+        "tuning": {
+          "planned": 54,
+          "measured": 0,
+          "skipped": 0,
+          "failed": 0,
+          "notSampled": 0,
+          "notDelivered": 54
+        }
+      },
+      "criteria": [
+        {
+          "id": "N1",
+          "title": "right note called correct",
+          "state": "notMeasured",
+          "planned": 32,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "N2",
+          "title": "right note called different",
+          "state": "notMeasured",
+          "planned": 32,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "N3",
+          "title": "right note not heard",
+          "state": "notMeasured",
+          "planned": 32,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "N4",
+          "title": "wrong target called correct (one of four)",
+          "state": "notMeasured",
+          "planned": 32,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "A1",
+          "title": "tuner error, 95th percentile (cents)",
+          "state": "notMeasured",
+          "planned": 54,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null,
+          "rule": {
+            "limit": 5.0,
+            "on": "confidenceLimit",
+            "state": "notMeasured"
+          }
+        },
+        {
+          "id": "A2",
+          "title": "tuner gave no safe reading",
+          "state": "notMeasured",
+          "planned": 54,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "A3",
+          "title": "first safe reading, 95th percentile (ms)",
+          "state": "notMeasured",
+          "planned": 54,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "A4a",
+          "title": "in-tune string called in tune",
+          "state": "notMeasured",
+          "planned": 18,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "A4b",
+          "title": "string that is off called in tune",
+          "state": "notMeasured",
+          "planned": 36,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "A4c",
+          "title": "wrong direction shown",
+          "state": "notMeasured",
+          "planned": 36,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "A5",
+          "title": "right string chosen",
+          "state": "notMeasured",
+          "planned": 54,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "ON1",
+          "title": "onsets, F1 within 50 ms",
+          "state": "notMeasured",
+          "planned": 48,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "ON2",
+          "title": "onset time error, 95th percentile (ms)",
+          "state": "notMeasured",
+          "planned": 48,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "ON3a",
+          "title": "onsets missed, of the real ones",
+          "state": "notMeasured",
+          "planned": 48,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "ON3b",
+          "title": "extra onsets, of the detected ones",
+          "state": "notMeasured",
+          "planned": 48,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        }
+      ],
+      "startLosses": {
+        "firstNoteOfTheFile": null,
+        "separateNotes": null,
+        "connectedPlaying": null,
+        "onsets": null
+      }
+    },
+    {
+      "cell": "C2·GTR·O2",
+      "mainCell": "ANA-2",
+      "support": "notMeasured",
+      "denominators": {
+        "notes": {
+          "planned": 96,
+          "measured": 0,
+          "skipped": 0,
+          "failed": 0,
+          "notSampled": 0,
+          "notDelivered": 96
+        },
+        "tuning": {
+          "planned": 162,
+          "measured": 0,
+          "skipped": 0,
+          "failed": 0,
+          "notSampled": 0,
+          "notDelivered": 162
+        }
+      },
+      "criteria": [
+        {
+          "id": "N1",
+          "title": "right note called correct",
+          "state": "notMeasured",
+          "planned": 96,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null,
+          "proposal": {
+            "limit": 0.8,
+            "on": "observed",
+            "state": "notMeasured"
+          }
+        },
+        {
+          "id": "N2",
+          "title": "right note called different",
+          "state": "notMeasured",
+          "planned": 96,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null,
+          "proposal": {
+            "limit": 0.03,
+            "on": "observed",
+            "state": "notMeasured"
+          }
+        },
+        {
+          "id": "N3",
+          "title": "right note not heard",
+          "state": "notMeasured",
+          "planned": 96,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null,
+          "proposal": {
+            "limit": 0.17,
+            "on": "observed",
+            "state": "notMeasured"
+          }
+        },
+        {
+          "id": "N4",
+          "title": "wrong target called correct (one of four)",
+          "state": "notMeasured",
+          "planned": 96,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null,
+          "rule": {
+            "limit": 0.05,
+            "on": "confidenceLimit",
+            "state": "notMeasured"
+          },
+          "proposal": {
+            "limit": 0.03,
+            "on": "observed",
+            "state": "notMeasured"
+          }
+        },
+        {
+          "id": "A1",
+          "title": "tuner error, 95th percentile (cents)",
+          "state": "notMeasured",
+          "planned": 162,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null,
+          "rule": {
+            "limit": 5.0,
+            "on": "confidenceLimit",
+            "state": "notMeasured"
+          }
+        },
+        {
+          "id": "A2",
+          "title": "tuner gave no safe reading",
+          "state": "notMeasured",
+          "planned": 162,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "A3",
+          "title": "first safe reading, 95th percentile (ms)",
+          "state": "notMeasured",
+          "planned": 162,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null,
+          "proposal": {
+            "limit": 2000.0,
+            "on": "observed",
+            "state": "notMeasured"
+          }
+        },
+        {
+          "id": "A4a",
+          "title": "in-tune string called in tune",
+          "state": "notMeasured",
+          "planned": 54,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "A4b",
+          "title": "string that is off called in tune",
+          "state": "notMeasured",
+          "planned": 108,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "A4c",
+          "title": "wrong direction shown",
+          "state": "notMeasured",
+          "planned": 108,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "A5",
+          "title": "right string chosen",
+          "state": "notMeasured",
+          "planned": 162,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null,
+          "proposal": {
+            "limit": 0.98,
+            "on": "observed",
+            "state": "notMeasured"
+          }
+        },
+        {
+          "id": "ON1",
+          "title": "onsets, F1 within 50 ms",
+          "state": "notMeasured",
+          "planned": 144,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null,
+          "proposal": {
+            "limit": 0.9,
+            "on": "observed",
+            "state": "notMeasured"
+          }
+        },
+        {
+          "id": "ON2",
+          "title": "onset time error, 95th percentile (ms)",
+          "state": "notMeasured",
+          "planned": 144,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null,
+          "proposal": {
+            "limit": 40.0,
+            "on": "observed",
+            "state": "notMeasured"
+          }
+        },
+        {
+          "id": "ON3a",
+          "title": "onsets missed, of the real ones",
+          "state": "notMeasured",
+          "planned": 144,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null,
+          "proposal": {
+            "limit": 0.1,
+            "on": "observed",
+            "state": "notMeasured"
+          }
+        },
+        {
+          "id": "ON3b",
+          "title": "extra onsets, of the detected ones",
+          "state": "notMeasured",
+          "planned": 144,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null,
+          "proposal": {
+            "limit": 0.1,
+            "on": "observed",
+            "state": "notMeasured"
+          }
+        }
+      ],
+      "startLosses": {
+        "firstNoteOfTheFile": null,
+        "separateNotes": null,
+        "connectedPlaying": null,
+        "onsets": null
+      }
+    },
+    {
+      "cell": "C2·GTR·O3",
+      "support": "notMeasured",
+      "denominators": {
+        "notes": {
+          "planned": 32,
+          "measured": 0,
+          "skipped": 0,
+          "failed": 0,
+          "notSampled": 0,
+          "notDelivered": 32
+        },
+        "tuning": {
+          "planned": 54,
+          "measured": 0,
+          "skipped": 0,
+          "failed": 0,
+          "notSampled": 0,
+          "notDelivered": 54
+        }
+      },
+      "criteria": [
+        {
+          "id": "N1",
+          "title": "right note called correct",
+          "state": "notMeasured",
+          "planned": 32,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "N2",
+          "title": "right note called different",
+          "state": "notMeasured",
+          "planned": 32,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "N3",
+          "title": "right note not heard",
+          "state": "notMeasured",
+          "planned": 32,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "N4",
+          "title": "wrong target called correct (one of four)",
+          "state": "notMeasured",
+          "planned": 32,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "A1",
+          "title": "tuner error, 95th percentile (cents)",
+          "state": "notMeasured",
+          "planned": 54,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "A2",
+          "title": "tuner gave no safe reading",
+          "state": "notMeasured",
+          "planned": 54,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "A3",
+          "title": "first safe reading, 95th percentile (ms)",
+          "state": "notMeasured",
+          "planned": 54,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "A4a",
+          "title": "in-tune string called in tune",
+          "state": "notMeasured",
+          "planned": 18,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "A4b",
+          "title": "string that is off called in tune",
+          "state": "notMeasured",
+          "planned": 36,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "A4c",
+          "title": "wrong direction shown",
+          "state": "notMeasured",
+          "planned": 36,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "A5",
+          "title": "right string chosen",
+          "state": "notMeasured",
+          "planned": 54,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "ON1",
+          "title": "onsets, F1 within 50 ms",
+          "state": "notMeasured",
+          "planned": 48,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "ON2",
+          "title": "onset time error, 95th percentile (ms)",
+          "state": "notMeasured",
+          "planned": 48,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "ON3a",
+          "title": "onsets missed, of the real ones",
+          "state": "notMeasured",
+          "planned": 48,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "ON3b",
+          "title": "extra onsets, of the detected ones",
+          "state": "notMeasured",
+          "planned": 48,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "O3-N",
+          "title": "noise: wrong verdict on a note",
+          "state": "notMeasured",
+          "planned": 32,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null,
+          "proposal": {
+            "limit": 0.05,
+            "on": "observed",
+            "state": "notMeasured"
+          }
+        },
+        {
+          "id": "O3-A",
+          "title": "noise: wrong verdict of the tuner",
+          "state": "notMeasured",
+          "planned": 54,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null,
+          "proposal": {
+            "limit": 0.05,
+            "on": "observed",
+            "state": "notMeasured"
+          }
+        }
+      ],
+      "startLosses": {
+        "firstNoteOfTheFile": null,
+        "separateNotes": null,
+        "connectedPlaying": null,
+        "onsets": null
+      }
+    },
+    {
+      "cell": "C2·NYL·O1",
+      "support": "notMeasured",
+      "denominators": {
+        "notes": {
+          "planned": 32,
+          "measured": 0,
+          "skipped": 0,
+          "failed": 0,
+          "notSampled": 0,
+          "notDelivered": 32
+        },
+        "tuning": {
+          "planned": 54,
+          "measured": 0,
+          "skipped": 0,
+          "failed": 0,
+          "notSampled": 0,
+          "notDelivered": 54
+        }
+      },
+      "criteria": [
+        {
+          "id": "N1",
+          "title": "right note called correct",
+          "state": "notMeasured",
+          "planned": 32,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "N2",
+          "title": "right note called different",
+          "state": "notMeasured",
+          "planned": 32,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "N3",
+          "title": "right note not heard",
+          "state": "notMeasured",
+          "planned": 32,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "N4",
+          "title": "wrong target called correct (one of four)",
+          "state": "notMeasured",
+          "planned": 32,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "A1",
+          "title": "tuner error, 95th percentile (cents)",
+          "state": "notMeasured",
+          "planned": 54,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null,
+          "rule": {
+            "limit": 5.0,
+            "on": "confidenceLimit",
+            "state": "notMeasured"
+          }
+        },
+        {
+          "id": "A2",
+          "title": "tuner gave no safe reading",
+          "state": "notMeasured",
+          "planned": 54,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "A3",
+          "title": "first safe reading, 95th percentile (ms)",
+          "state": "notMeasured",
+          "planned": 54,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "A4a",
+          "title": "in-tune string called in tune",
+          "state": "notMeasured",
+          "planned": 18,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "A4b",
+          "title": "string that is off called in tune",
+          "state": "notMeasured",
+          "planned": 36,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "A4c",
+          "title": "wrong direction shown",
+          "state": "notMeasured",
+          "planned": 36,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "A5",
+          "title": "right string chosen",
+          "state": "notMeasured",
+          "planned": 54,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "ON1",
+          "title": "onsets, F1 within 50 ms",
+          "state": "notMeasured",
+          "planned": 48,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "ON2",
+          "title": "onset time error, 95th percentile (ms)",
+          "state": "notMeasured",
+          "planned": 48,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "ON3a",
+          "title": "onsets missed, of the real ones",
+          "state": "notMeasured",
+          "planned": 48,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "ON3b",
+          "title": "extra onsets, of the detected ones",
+          "state": "notMeasured",
+          "planned": 48,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        }
+      ],
+      "startLosses": {
+        "firstNoteOfTheFile": null,
+        "separateNotes": null,
+        "connectedPlaying": null,
+        "onsets": null
+      }
+    },
+    {
+      "cell": "C2·NYL·O2",
+      "support": "notMeasured",
+      "denominators": {
+        "notes": {
+          "planned": 32,
+          "measured": 0,
+          "skipped": 0,
+          "failed": 0,
+          "notSampled": 0,
+          "notDelivered": 32
+        },
+        "tuning": {
+          "planned": 54,
+          "measured": 0,
+          "skipped": 0,
+          "failed": 0,
+          "notSampled": 0,
+          "notDelivered": 54
+        }
+      },
+      "criteria": [
+        {
+          "id": "N1",
+          "title": "right note called correct",
+          "state": "notMeasured",
+          "planned": 32,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "N2",
+          "title": "right note called different",
+          "state": "notMeasured",
+          "planned": 32,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "N3",
+          "title": "right note not heard",
+          "state": "notMeasured",
+          "planned": 32,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "N4",
+          "title": "wrong target called correct (one of four)",
+          "state": "notMeasured",
+          "planned": 32,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "A1",
+          "title": "tuner error, 95th percentile (cents)",
+          "state": "notMeasured",
+          "planned": 54,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null,
+          "rule": {
+            "limit": 5.0,
+            "on": "confidenceLimit",
+            "state": "notMeasured"
+          }
+        },
+        {
+          "id": "A2",
+          "title": "tuner gave no safe reading",
+          "state": "notMeasured",
+          "planned": 54,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "A3",
+          "title": "first safe reading, 95th percentile (ms)",
+          "state": "notMeasured",
+          "planned": 54,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "A4a",
+          "title": "in-tune string called in tune",
+          "state": "notMeasured",
+          "planned": 18,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "A4b",
+          "title": "string that is off called in tune",
+          "state": "notMeasured",
+          "planned": 36,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "A4c",
+          "title": "wrong direction shown",
+          "state": "notMeasured",
+          "planned": 36,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "A5",
+          "title": "right string chosen",
+          "state": "notMeasured",
+          "planned": 54,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "ON1",
+          "title": "onsets, F1 within 50 ms",
+          "state": "notMeasured",
+          "planned": 48,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "ON2",
+          "title": "onset time error, 95th percentile (ms)",
+          "state": "notMeasured",
+          "planned": 48,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "ON3a",
+          "title": "onsets missed, of the real ones",
+          "state": "notMeasured",
+          "planned": 48,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "ON3b",
+          "title": "extra onsets, of the detected ones",
+          "state": "notMeasured",
+          "planned": 48,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        }
+      ],
+      "startLosses": {
+        "firstNoteOfTheFile": null,
+        "separateNotes": null,
+        "connectedPlaying": null,
+        "onsets": null
+      }
+    },
+    {
+      "cell": "C2·NYL·O3",
+      "support": "notMeasured",
+      "denominators": {
+        "notes": {
+          "planned": 32,
+          "measured": 0,
+          "skipped": 0,
+          "failed": 0,
+          "notSampled": 0,
+          "notDelivered": 32
+        },
+        "tuning": {
+          "planned": 54,
+          "measured": 0,
+          "skipped": 0,
+          "failed": 0,
+          "notSampled": 0,
+          "notDelivered": 54
+        }
+      },
+      "criteria": [
+        {
+          "id": "N1",
+          "title": "right note called correct",
+          "state": "notMeasured",
+          "planned": 32,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "N2",
+          "title": "right note called different",
+          "state": "notMeasured",
+          "planned": 32,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "N3",
+          "title": "right note not heard",
+          "state": "notMeasured",
+          "planned": 32,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "N4",
+          "title": "wrong target called correct (one of four)",
+          "state": "notMeasured",
+          "planned": 32,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "A1",
+          "title": "tuner error, 95th percentile (cents)",
+          "state": "notMeasured",
+          "planned": 54,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "A2",
+          "title": "tuner gave no safe reading",
+          "state": "notMeasured",
+          "planned": 54,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "A3",
+          "title": "first safe reading, 95th percentile (ms)",
+          "state": "notMeasured",
+          "planned": 54,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "A4a",
+          "title": "in-tune string called in tune",
+          "state": "notMeasured",
+          "planned": 18,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "A4b",
+          "title": "string that is off called in tune",
+          "state": "notMeasured",
+          "planned": 36,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "A4c",
+          "title": "wrong direction shown",
+          "state": "notMeasured",
+          "planned": 36,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "A5",
+          "title": "right string chosen",
+          "state": "notMeasured",
+          "planned": 54,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "ON1",
+          "title": "onsets, F1 within 50 ms",
+          "state": "notMeasured",
+          "planned": 48,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "ON2",
+          "title": "onset time error, 95th percentile (ms)",
+          "state": "notMeasured",
+          "planned": 48,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "ON3a",
+          "title": "onsets missed, of the real ones",
+          "state": "notMeasured",
+          "planned": 48,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "ON3b",
+          "title": "extra onsets, of the detected ones",
+          "state": "notMeasured",
+          "planned": 48,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "O3-N",
+          "title": "noise: wrong verdict on a note",
+          "state": "notMeasured",
+          "planned": 32,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null,
+          "proposal": {
+            "limit": 0.05,
+            "on": "observed",
+            "state": "notMeasured"
+          }
+        },
+        {
+          "id": "O3-A",
+          "title": "noise: wrong verdict of the tuner",
+          "state": "notMeasured",
+          "planned": 54,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null,
+          "proposal": {
+            "limit": 0.05,
+            "on": "observed",
+            "state": "notMeasured"
+          }
+        }
+      ],
+      "startLosses": {
+        "firstNoteOfTheFile": null,
+        "separateNotes": null,
+        "connectedPlaying": null,
+        "onsets": null
+      }
+    },
+    {
+      "cell": "C3·GTR·O1",
+      "support": "notMeasured",
+      "denominators": {
+        "notes": {
+          "planned": 32,
+          "measured": 0,
+          "skipped": 0,
+          "failed": 0,
+          "notSampled": 0,
+          "notDelivered": 32
+        },
+        "tuning": {
+          "planned": 54,
+          "measured": 0,
+          "skipped": 0,
+          "failed": 0,
+          "notSampled": 0,
+          "notDelivered": 54
+        }
+      },
+      "criteria": [
+        {
+          "id": "N1",
+          "title": "right note called correct",
+          "state": "notMeasured",
+          "planned": 32,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "N2",
+          "title": "right note called different",
+          "state": "notMeasured",
+          "planned": 32,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "N3",
+          "title": "right note not heard",
+          "state": "notMeasured",
+          "planned": 32,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "N4",
+          "title": "wrong target called correct (one of four)",
+          "state": "notMeasured",
+          "planned": 32,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "A1",
+          "title": "tuner error, 95th percentile (cents)",
+          "state": "notMeasured",
+          "planned": 54,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null,
+          "rule": {
+            "limit": 5.0,
+            "on": "confidenceLimit",
+            "state": "notMeasured"
+          }
+        },
+        {
+          "id": "A2",
+          "title": "tuner gave no safe reading",
+          "state": "notMeasured",
+          "planned": 54,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "A3",
+          "title": "first safe reading, 95th percentile (ms)",
+          "state": "notMeasured",
+          "planned": 54,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "A4a",
+          "title": "in-tune string called in tune",
+          "state": "notMeasured",
+          "planned": 18,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "A4b",
+          "title": "string that is off called in tune",
+          "state": "notMeasured",
+          "planned": 36,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "A4c",
+          "title": "wrong direction shown",
+          "state": "notMeasured",
+          "planned": 36,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "A5",
+          "title": "right string chosen",
+          "state": "notMeasured",
+          "planned": 54,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "ON1",
+          "title": "onsets, F1 within 50 ms",
+          "state": "notMeasured",
+          "planned": 48,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "ON2",
+          "title": "onset time error, 95th percentile (ms)",
+          "state": "notMeasured",
+          "planned": 48,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "ON3a",
+          "title": "onsets missed, of the real ones",
+          "state": "notMeasured",
+          "planned": 48,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "ON3b",
+          "title": "extra onsets, of the detected ones",
+          "state": "notMeasured",
+          "planned": 48,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        }
+      ],
+      "startLosses": {
+        "firstNoteOfTheFile": null,
+        "separateNotes": null,
+        "connectedPlaying": null,
+        "onsets": null
+      }
+    },
+    {
+      "cell": "C3·GTR·O2",
+      "support": "notMeasured",
+      "denominators": {
+        "notes": {
+          "planned": 96,
+          "measured": 0,
+          "skipped": 0,
+          "failed": 0,
+          "notSampled": 0,
+          "notDelivered": 96
+        },
+        "tuning": {
+          "planned": 162,
+          "measured": 0,
+          "skipped": 0,
+          "failed": 0,
+          "notSampled": 0,
+          "notDelivered": 162
+        }
+      },
+      "criteria": [
+        {
+          "id": "N1",
+          "title": "right note called correct",
+          "state": "notMeasured",
+          "planned": 96,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "N2",
+          "title": "right note called different",
+          "state": "notMeasured",
+          "planned": 96,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "N3",
+          "title": "right note not heard",
+          "state": "notMeasured",
+          "planned": 96,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "N4",
+          "title": "wrong target called correct (one of four)",
+          "state": "notMeasured",
+          "planned": 96,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "A1",
+          "title": "tuner error, 95th percentile (cents)",
+          "state": "notMeasured",
+          "planned": 162,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null,
+          "rule": {
+            "limit": 5.0,
+            "on": "confidenceLimit",
+            "state": "notMeasured"
+          }
+        },
+        {
+          "id": "A2",
+          "title": "tuner gave no safe reading",
+          "state": "notMeasured",
+          "planned": 162,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "A3",
+          "title": "first safe reading, 95th percentile (ms)",
+          "state": "notMeasured",
+          "planned": 162,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "A4a",
+          "title": "in-tune string called in tune",
+          "state": "notMeasured",
+          "planned": 54,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "A4b",
+          "title": "string that is off called in tune",
+          "state": "notMeasured",
+          "planned": 108,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "A4c",
+          "title": "wrong direction shown",
+          "state": "notMeasured",
+          "planned": 108,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "A5",
+          "title": "right string chosen",
+          "state": "notMeasured",
+          "planned": 162,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "ON1",
+          "title": "onsets, F1 within 50 ms",
+          "state": "notMeasured",
+          "planned": 144,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "ON2",
+          "title": "onset time error, 95th percentile (ms)",
+          "state": "notMeasured",
+          "planned": 144,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "ON3a",
+          "title": "onsets missed, of the real ones",
+          "state": "notMeasured",
+          "planned": 144,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "ON3b",
+          "title": "extra onsets, of the detected ones",
+          "state": "notMeasured",
+          "planned": 144,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        }
+      ],
+      "startLosses": {
+        "firstNoteOfTheFile": null,
+        "separateNotes": null,
+        "connectedPlaying": null,
+        "onsets": null
+      }
+    },
+    {
+      "cell": "C3·GTR·O3",
+      "support": "notMeasured",
+      "denominators": {
+        "notes": {
+          "planned": 32,
+          "measured": 0,
+          "skipped": 0,
+          "failed": 0,
+          "notSampled": 0,
+          "notDelivered": 32
+        },
+        "tuning": {
+          "planned": 54,
+          "measured": 0,
+          "skipped": 0,
+          "failed": 0,
+          "notSampled": 0,
+          "notDelivered": 54
+        }
+      },
+      "criteria": [
+        {
+          "id": "N1",
+          "title": "right note called correct",
+          "state": "notMeasured",
+          "planned": 32,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "N2",
+          "title": "right note called different",
+          "state": "notMeasured",
+          "planned": 32,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "N3",
+          "title": "right note not heard",
+          "state": "notMeasured",
+          "planned": 32,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "N4",
+          "title": "wrong target called correct (one of four)",
+          "state": "notMeasured",
+          "planned": 32,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "A1",
+          "title": "tuner error, 95th percentile (cents)",
+          "state": "notMeasured",
+          "planned": 54,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "A2",
+          "title": "tuner gave no safe reading",
+          "state": "notMeasured",
+          "planned": 54,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "A3",
+          "title": "first safe reading, 95th percentile (ms)",
+          "state": "notMeasured",
+          "planned": 54,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "A4a",
+          "title": "in-tune string called in tune",
+          "state": "notMeasured",
+          "planned": 18,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "A4b",
+          "title": "string that is off called in tune",
+          "state": "notMeasured",
+          "planned": 36,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "A4c",
+          "title": "wrong direction shown",
+          "state": "notMeasured",
+          "planned": 36,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "A5",
+          "title": "right string chosen",
+          "state": "notMeasured",
+          "planned": 54,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "ON1",
+          "title": "onsets, F1 within 50 ms",
+          "state": "notMeasured",
+          "planned": 48,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "ON2",
+          "title": "onset time error, 95th percentile (ms)",
+          "state": "notMeasured",
+          "planned": 48,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "ON3a",
+          "title": "onsets missed, of the real ones",
+          "state": "notMeasured",
+          "planned": 48,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "ON3b",
+          "title": "extra onsets, of the detected ones",
+          "state": "notMeasured",
+          "planned": 48,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "O3-N",
+          "title": "noise: wrong verdict on a note",
+          "state": "notMeasured",
+          "planned": 32,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null,
+          "proposal": {
+            "limit": 0.05,
+            "on": "observed",
+            "state": "notMeasured"
+          }
+        },
+        {
+          "id": "O3-A",
+          "title": "noise: wrong verdict of the tuner",
+          "state": "notMeasured",
+          "planned": 54,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null,
+          "proposal": {
+            "limit": 0.05,
+            "on": "observed",
+            "state": "notMeasured"
+          }
+        }
+      ],
+      "startLosses": {
+        "firstNoteOfTheFile": null,
+        "separateNotes": null,
+        "connectedPlaying": null,
+        "onsets": null
+      }
+    },
+    {
+      "cell": "C3·NYL·O1",
+      "support": "notMeasured",
+      "denominators": {
+        "notes": {
+          "planned": 32,
+          "measured": 0,
+          "skipped": 0,
+          "failed": 0,
+          "notSampled": 0,
+          "notDelivered": 32
+        },
+        "tuning": {
+          "planned": 54,
+          "measured": 0,
+          "skipped": 0,
+          "failed": 0,
+          "notSampled": 0,
+          "notDelivered": 54
+        }
+      },
+      "criteria": [
+        {
+          "id": "N1",
+          "title": "right note called correct",
+          "state": "notMeasured",
+          "planned": 32,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "N2",
+          "title": "right note called different",
+          "state": "notMeasured",
+          "planned": 32,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "N3",
+          "title": "right note not heard",
+          "state": "notMeasured",
+          "planned": 32,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "N4",
+          "title": "wrong target called correct (one of four)",
+          "state": "notMeasured",
+          "planned": 32,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "A1",
+          "title": "tuner error, 95th percentile (cents)",
+          "state": "notMeasured",
+          "planned": 54,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null,
+          "rule": {
+            "limit": 5.0,
+            "on": "confidenceLimit",
+            "state": "notMeasured"
+          }
+        },
+        {
+          "id": "A2",
+          "title": "tuner gave no safe reading",
+          "state": "notMeasured",
+          "planned": 54,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "A3",
+          "title": "first safe reading, 95th percentile (ms)",
+          "state": "notMeasured",
+          "planned": 54,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "A4a",
+          "title": "in-tune string called in tune",
+          "state": "notMeasured",
+          "planned": 18,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "A4b",
+          "title": "string that is off called in tune",
+          "state": "notMeasured",
+          "planned": 36,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "A4c",
+          "title": "wrong direction shown",
+          "state": "notMeasured",
+          "planned": 36,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "A5",
+          "title": "right string chosen",
+          "state": "notMeasured",
+          "planned": 54,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "ON1",
+          "title": "onsets, F1 within 50 ms",
+          "state": "notMeasured",
+          "planned": 48,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "ON2",
+          "title": "onset time error, 95th percentile (ms)",
+          "state": "notMeasured",
+          "planned": 48,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "ON3a",
+          "title": "onsets missed, of the real ones",
+          "state": "notMeasured",
+          "planned": 48,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "ON3b",
+          "title": "extra onsets, of the detected ones",
+          "state": "notMeasured",
+          "planned": 48,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        }
+      ],
+      "startLosses": {
+        "firstNoteOfTheFile": null,
+        "separateNotes": null,
+        "connectedPlaying": null,
+        "onsets": null
+      }
+    },
+    {
+      "cell": "C3·NYL·O2",
+      "support": "notMeasured",
+      "denominators": {
+        "notes": {
+          "planned": 32,
+          "measured": 0,
+          "skipped": 0,
+          "failed": 0,
+          "notSampled": 0,
+          "notDelivered": 32
+        },
+        "tuning": {
+          "planned": 54,
+          "measured": 0,
+          "skipped": 0,
+          "failed": 0,
+          "notSampled": 0,
+          "notDelivered": 54
+        }
+      },
+      "criteria": [
+        {
+          "id": "N1",
+          "title": "right note called correct",
+          "state": "notMeasured",
+          "planned": 32,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "N2",
+          "title": "right note called different",
+          "state": "notMeasured",
+          "planned": 32,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "N3",
+          "title": "right note not heard",
+          "state": "notMeasured",
+          "planned": 32,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "N4",
+          "title": "wrong target called correct (one of four)",
+          "state": "notMeasured",
+          "planned": 32,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "A1",
+          "title": "tuner error, 95th percentile (cents)",
+          "state": "notMeasured",
+          "planned": 54,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null,
+          "rule": {
+            "limit": 5.0,
+            "on": "confidenceLimit",
+            "state": "notMeasured"
+          }
+        },
+        {
+          "id": "A2",
+          "title": "tuner gave no safe reading",
+          "state": "notMeasured",
+          "planned": 54,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "A3",
+          "title": "first safe reading, 95th percentile (ms)",
+          "state": "notMeasured",
+          "planned": 54,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "A4a",
+          "title": "in-tune string called in tune",
+          "state": "notMeasured",
+          "planned": 18,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "A4b",
+          "title": "string that is off called in tune",
+          "state": "notMeasured",
+          "planned": 36,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "A4c",
+          "title": "wrong direction shown",
+          "state": "notMeasured",
+          "planned": 36,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "A5",
+          "title": "right string chosen",
+          "state": "notMeasured",
+          "planned": 54,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "ON1",
+          "title": "onsets, F1 within 50 ms",
+          "state": "notMeasured",
+          "planned": 48,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "ON2",
+          "title": "onset time error, 95th percentile (ms)",
+          "state": "notMeasured",
+          "planned": 48,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "ON3a",
+          "title": "onsets missed, of the real ones",
+          "state": "notMeasured",
+          "planned": 48,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "ON3b",
+          "title": "extra onsets, of the detected ones",
+          "state": "notMeasured",
+          "planned": 48,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        }
+      ],
+      "startLosses": {
+        "firstNoteOfTheFile": null,
+        "separateNotes": null,
+        "connectedPlaying": null,
+        "onsets": null
+      }
+    },
+    {
+      "cell": "C3·NYL·O3",
+      "support": "notMeasured",
+      "denominators": {
+        "notes": {
+          "planned": 32,
+          "measured": 0,
+          "skipped": 0,
+          "failed": 0,
+          "notSampled": 0,
+          "notDelivered": 32
+        },
+        "tuning": {
+          "planned": 54,
+          "measured": 0,
+          "skipped": 0,
+          "failed": 0,
+          "notSampled": 0,
+          "notDelivered": 54
+        }
+      },
+      "criteria": [
+        {
+          "id": "N1",
+          "title": "right note called correct",
+          "state": "notMeasured",
+          "planned": 32,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "N2",
+          "title": "right note called different",
+          "state": "notMeasured",
+          "planned": 32,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "N3",
+          "title": "right note not heard",
+          "state": "notMeasured",
+          "planned": 32,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "N4",
+          "title": "wrong target called correct (one of four)",
+          "state": "notMeasured",
+          "planned": 32,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "A1",
+          "title": "tuner error, 95th percentile (cents)",
+          "state": "notMeasured",
+          "planned": 54,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "A2",
+          "title": "tuner gave no safe reading",
+          "state": "notMeasured",
+          "planned": 54,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "A3",
+          "title": "first safe reading, 95th percentile (ms)",
+          "state": "notMeasured",
+          "planned": 54,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "A4a",
+          "title": "in-tune string called in tune",
+          "state": "notMeasured",
+          "planned": 18,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "A4b",
+          "title": "string that is off called in tune",
+          "state": "notMeasured",
+          "planned": 36,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "A4c",
+          "title": "wrong direction shown",
+          "state": "notMeasured",
+          "planned": 36,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "A5",
+          "title": "right string chosen",
+          "state": "notMeasured",
+          "planned": 54,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "ON1",
+          "title": "onsets, F1 within 50 ms",
+          "state": "notMeasured",
+          "planned": 48,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "ON2",
+          "title": "onset time error, 95th percentile (ms)",
+          "state": "notMeasured",
+          "planned": 48,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "ON3a",
+          "title": "onsets missed, of the real ones",
+          "state": "notMeasured",
+          "planned": 48,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "ON3b",
+          "title": "extra onsets, of the detected ones",
+          "state": "notMeasured",
+          "planned": 48,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null
+        },
+        {
+          "id": "O3-N",
+          "title": "noise: wrong verdict on a note",
+          "state": "notMeasured",
+          "planned": 32,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null,
+          "proposal": {
+            "limit": 0.05,
+            "on": "observed",
+            "state": "notMeasured"
+          }
+        },
+        {
+          "id": "O3-A",
+          "title": "noise: wrong verdict of the tuner",
+          "state": "notMeasured",
+          "planned": 54,
+          "n": null,
+          "blocks": null,
+          "value": null,
+          "lower95": null,
+          "upper95": null,
+          "proposal": {
+            "limit": 0.05,
+            "on": "observed",
+            "state": "notMeasured"
+          }
+        }
+      ],
+      "startLosses": {
+        "firstNoteOfTheFile": null,
+        "separateNotes": null,
+        "connectedPlaying": null,
+        "onsets": null
+      }
+    }
+  ],
+  "negativeSets": [
+    {
+      "cell": "C1·NEG·KON",
+      "planned": 30,
+      "denominators": {
+        "planned": 30,
+        "measured": 0,
+        "skipped": 0,
+        "failed": 0,
+        "notSampled": 0,
+        "notDelivered": 30
+      },
+      "n": null,
+      "calledCorrect": null,
+      "upper95": null,
+      "proposal": {
+        "limit": 0,
+        "on": "observed",
+        "state": "notMeasured"
+      }
+    },
+    {
+      "cell": "C1·NEG·SES",
+      "planned": 30,
+      "denominators": {
+        "planned": 30,
+        "measured": 0,
+        "skipped": 0,
+        "failed": 0,
+        "notSampled": 0,
+        "notDelivered": 30
+      },
+      "n": null,
+      "calledCorrect": null,
+      "upper95": null,
+      "proposal": {
+        "limit": 0,
+        "on": "observed",
+        "state": "notMeasured"
+      }
+    },
+    {
+      "cell": "C1·NEG·ORN",
+      "planned": 30,
+      "denominators": {
+        "planned": 30,
+        "measured": 0,
+        "skipped": 0,
+        "failed": 0,
+        "notSampled": 0,
+        "notDelivered": 30
+      },
+      "n": null,
+      "calledCorrect": null,
+      "upper95": null,
+      "proposal": {
+        "limit": 0,
+        "on": "observed",
+        "state": "notMeasured"
+      }
+    },
+    {
+      "cell": "C1·NEG·MET",
+      "planned": 30,
+      "denominators": {
+        "planned": 30,
+        "measured": 0,
+        "skipped": 0,
+        "failed": 0,
+        "notSampled": 0,
+        "notDelivered": 30
+      },
+      "n": null,
+      "calledCorrect": null,
+      "upper95": null,
+      "proposal": {
+        "limit": 0,
+        "on": "observed",
+        "state": "notMeasured"
+      }
+    },
+    {
+      "cell": "C2·NEG·KON",
+      "planned": 30,
+      "denominators": {
+        "planned": 30,
+        "measured": 0,
+        "skipped": 0,
+        "failed": 0,
+        "notSampled": 0,
+        "notDelivered": 30
+      },
+      "n": null,
+      "calledCorrect": null,
+      "upper95": null,
+      "proposal": {
+        "limit": 0,
+        "on": "observed",
+        "state": "notMeasured"
+      }
+    },
+    {
+      "cell": "C2·NEG·SES",
+      "planned": 30,
+      "denominators": {
+        "planned": 30,
+        "measured": 0,
+        "skipped": 0,
+        "failed": 0,
+        "notSampled": 0,
+        "notDelivered": 30
+      },
+      "n": null,
+      "calledCorrect": null,
+      "upper95": null,
+      "proposal": {
+        "limit": 0,
+        "on": "observed",
+        "state": "notMeasured"
+      }
+    },
+    {
+      "cell": "C2·NEG·ORN",
+      "planned": 30,
+      "denominators": {
+        "planned": 30,
+        "measured": 0,
+        "skipped": 0,
+        "failed": 0,
+        "notSampled": 0,
+        "notDelivered": 30
+      },
+      "n": null,
+      "calledCorrect": null,
+      "upper95": null,
+      "proposal": {
+        "limit": 0,
+        "on": "observed",
+        "state": "notMeasured"
+      }
+    },
+    {
+      "cell": "C2·NEG·MET",
+      "planned": 30,
+      "denominators": {
+        "planned": 30,
+        "measured": 0,
+        "skipped": 0,
+        "failed": 0,
+        "notSampled": 0,
+        "notDelivered": 30
+      },
+      "n": null,
+      "calledCorrect": null,
+      "upper95": null,
+      "proposal": {
+        "limit": 0,
+        "on": "observed",
+        "state": "notMeasured"
+      }
+    }
+  ],
+  "stressRound": [
+    {
+      "row": "old iPhone near the oldest supported system",
+      "state": "notMeasured"
+    },
+    {
+      "row": "low-memory Android phone",
+      "state": "notMeasured"
+    },
+    {
+      "row": "nylon-string guitar",
+      "state": "notMeasured"
+    },
+    {
+      "row": "electric guitar, clean amplifier",
+      "state": "notMeasured"
+    },
+    {
+      "row": "electric guitar without amplifier",
+      "state": "notMeasured"
+    },
+    {
+      "row": "A = 440 Hz and 442 Hz",
+      "state": "notMeasured"
+    },
+    {
+      "row": "10, 25 and 50 cents off",
+      "state": "notMeasured"
+    },
+    {
+      "row": "Drop D",
+      "state": "notMeasured"
+    },
+    {
+      "row": "neighbouring string ringing",
+      "state": "notMeasured"
+    },
+    {
+      "row": "thick strings",
+      "state": "notMeasured"
+    },
+    {
+      "row": "two notes at once",
+      "state": "notMeasured"
+    },
+    {
+      "row": "speech in the room (licensed recording)",
+      "state": "notMeasured"
+    },
+    {
+      "row": "first 100 ms",
+      "state": "notMeasured"
+    },
+    {
+      "row": "wired and wireless sound route",
+      "state": "notMeasured"
+    }
+  ],
+  "suggestedLimits": [],
+  "information": [
+    {
+      "run": "guitarset",
+      "speaksForThisEngine": false,
+      "seenBefore": true,
+      "cell": "GuitarSet-mono-mic·GTR·studyo",
+      "drift": false,
+      "recordings": 60,
+      "source": "GuitarSet 1.1.0",
+      "licence": [
+        "CC-BY-4.0"
+      ],
+      "denominators": {
+        "notes": {
+          "measured": 2397,
+          "skipped": 3,
+          "failed": 0,
+          "notSampled": 3104
+        },
+        "tuning": {
+          "measured": 0,
+          "skipped": 0,
+          "failed": 0,
+          "notSampled": 0
+        },
+        "onsetRecordings": {
+          "measured": 60,
+          "withoutResult": 0
+        }
+      },
+      "criteria": [
+        {
+          "id": "N1",
+          "title": "right note called correct",
+          "state": "reported",
+          "n": 2397,
+          "blocks": 60,
+          "events": 1147,
+          "value": 0.478515,
+          "lower95": 0.458567,
+          "upper95": 0.498531
+        },
+        {
+          "id": "N2",
+          "title": "right note called different",
+          "state": "reported",
+          "n": 2397,
+          "blocks": 60,
+          "events": 62,
+          "value": 0.025866,
+          "lower95": 0.02023,
+          "upper95": 0.033019
+        },
+        {
+          "id": "N3",
+          "title": "right note not heard",
+          "state": "reported",
+          "n": 2397,
+          "blocks": 60,
+          "events": 1188,
+          "value": 0.49562,
+          "lower95": 0.475627,
+          "upper95": 0.515626
+        },
+        {
+          "id": "N4",
+          "title": "wrong target called correct (one of four)",
+          "state": "reported",
+          "n": 2397,
+          "blocks": 60,
+          "events": 59,
+          "value": 0.024614,
+          "lower95": 0.01913,
+          "upper95": 0.031619
+        },
+        {
+          "id": "ON1",
+          "title": "onsets, F1 within 50 ms",
+          "state": "reported",
+          "n": 5603,
+          "blocks": 60,
+          "value": 0.733422,
+          "lower95": 0.696084,
+          "upper95": 0.769616
+        },
+        {
+          "id": "ON2",
+          "title": "onset time error, 95th percentile (ms)",
+          "state": "reported",
+          "n": 3318,
+          "blocks": 60,
+          "value": 17.278714,
+          "lower95": 16.550968,
+          "upper95": 17.868744
+        },
+        {
+          "id": "ON3a",
+          "title": "onsets missed, of the real ones",
+          "state": "reported",
+          "n": 5603,
+          "blocks": 60,
+          "events": 2285,
+          "value": 0.4078172407638765,
+          "lower95": 0.3950170257903403,
+          "upper95": 0.4207437715165137
+        },
+        {
+          "id": "ON3b",
+          "title": "extra onsets, of the detected ones",
+          "state": "reported",
+          "n": 3445,
+          "blocks": 60,
+          "events": 127,
+          "value": 0.03686502177068215,
+          "lower95": 0.031071037347637272,
+          "upper95": 0.04369072305780077
+        }
+      ],
+      "startLosses": {
+        "firstNoteOfTheFile": {
+          "n": 60,
+          "notHeard": 41,
+          "lower95": 0.557662,
+          "upper95": 0.786941,
+          "noOnsetFound": 35
+        },
+        "separateNotes": {
+          "n": 24,
+          "notHeard": 5,
+          "lower95": 0.092448,
+          "upper95": 0.404705,
+          "noOnsetFound": 2
+        },
+        "connectedPlaying": {
+          "n": 2313,
+          "notHeard": 1142,
+          "lower95": 0.473383,
+          "upper95": 0.5141,
+          "noOnsetFound": 690
+        },
+        "onsets": {
+          "real": 5603,
+          "matched": 3318,
+          "missed": 2285,
+          "extra": 127
+        }
+      }
+    },
+    {
+      "run": "samples-drift",
+      "speaksForThisEngine": false,
+      "seenBefore": true,
+      "cell": "PC-A·GTR·O2-m20c",
+      "drift": true,
+      "recordings": 4,
+      "source": "GuitarSet 1.1.0 + PhoneChannel + OpenSLR 28 (sample, no phone)",
+      "licence": [
+        "CC-BY-4.0; rooms Apache-2.0"
+      ],
+      "denominators": {
+        "notes": {
+          "measured": 93,
+          "skipped": 0,
+          "failed": 0,
+          "notSampled": 0
+        },
+        "tuning": {
+          "measured": 0,
+          "skipped": 0,
+          "failed": 0,
+          "notSampled": 0
+        },
+        "onsetRecordings": {
+          "measured": 4,
+          "withoutResult": 0
+        }
+      },
+      "criteria": [
+        {
+          "id": "N1",
+          "title": "right note called correct",
+          "state": "reported",
+          "n": 93,
+          "blocks": 4,
+          "events": 77,
+          "value": 0.827957,
+          "lower95": 0.738661,
+          "upper95": 0.891234
+        },
+        {
+          "id": "N2",
+          "title": "right note called different",
+          "state": "reported",
+          "n": 93,
+          "blocks": 4,
+          "events": 1,
+          "value": 0.010753,
+          "lower95": 0.001901,
+          "upper95": 0.058419
+        },
+        {
+          "id": "N3",
+          "title": "right note not heard",
+          "state": "reported",
+          "n": 93,
+          "blocks": 4,
+          "events": 15,
+          "value": 0.16129,
+          "lower95": 0.100251,
+          "upper95": 0.249201
+        },
+        {
+          "id": "N4",
+          "title": "wrong target called correct (one of four)",
+          "state": "reported",
+          "n": 93,
+          "blocks": 4,
+          "events": 4,
+          "value": 0.043011,
+          "lower95": 0.016851,
+          "upper95": 0.105426
+        },
+        {
+          "id": "ON1",
+          "title": "onsets, F1 within 50 ms",
+          "state": "insufficient",
+          "n": 416,
+          "blocks": 4,
+          "value": 0.693374,
+          "lower95": 0.559892,
+          "upper95": 0.8583
+        },
+        {
+          "id": "ON2",
+          "title": "onset time error, 95th percentile (ms)",
+          "state": "insufficient",
+          "n": 225,
+          "blocks": 4,
+          "value": 14.436158,
+          "lower95": 12.607969,
+          "upper95": 17.805277
+        },
+        {
+          "id": "ON3a",
+          "title": "onsets missed, of the real ones",
+          "state": "reported",
+          "n": 416,
+          "blocks": 4,
+          "events": 191,
+          "value": 0.45913461538461536,
+          "lower95": 0.4118398144684555,
+          "upper95": 0.5071772352161952
+        },
+        {
+          "id": "ON3b",
+          "title": "extra onsets, of the detected ones",
+          "state": "reported",
+          "n": 233,
+          "blocks": 4,
+          "events": 8,
+          "value": 0.034334763948497854,
+          "lower95": 0.017498725708461896,
+          "upper95": 0.06627655130380952
+        }
+      ],
+      "startLosses": {
+        "firstNoteOfTheFile": {
+          "n": 2,
+          "notHeard": 0,
+          "lower95": 0.0,
+          "upper95": 0.65762,
+          "noOnsetFound": 0
+        },
+        "separateNotes": {
+          "n": 5,
+          "notHeard": 0,
+          "lower95": 0.0,
+          "upper95": 0.434482,
+          "noOnsetFound": 0
+        },
+        "connectedPlaying": {
+          "n": 86,
+          "notHeard": 15,
+          "lower95": 0.108648,
+          "upper95": 0.268032,
+          "noOnsetFound": 6
+        },
+        "onsets": {
+          "real": 416,
+          "matched": 225,
+          "missed": 191,
+          "extra": 8
+        }
+      }
+    },
+    {
+      "run": "samples-drift",
+      "speaksForThisEngine": false,
+      "seenBefore": true,
+      "cell": "PC-A·GTR·O2-m35c",
+      "drift": true,
+      "recordings": 4,
+      "source": "GuitarSet 1.1.0 + PhoneChannel + OpenSLR 28 (sample, no phone)",
+      "licence": [
+        "CC-BY-4.0; rooms Apache-2.0"
+      ],
+      "denominators": {
+        "notes": {
+          "measured": 91,
+          "skipped": 0,
+          "failed": 0,
+          "notSampled": 0
+        },
+        "tuning": {
+          "measured": 0,
+          "skipped": 0,
+          "failed": 0,
+          "notSampled": 0
+        },
+        "onsetRecordings": {
+          "measured": 4,
+          "withoutResult": 0
+        }
+      },
+      "criteria": [
+        {
+          "id": "N1",
+          "title": "right note called correct",
+          "state": "reported",
+          "n": 91,
+          "blocks": 4,
+          "events": 69,
+          "value": 0.758242,
+          "lower95": 0.660982,
+          "upper95": 0.834582
+        },
+        {
+          "id": "N2",
+          "title": "right note called different",
+          "state": "reported",
+          "n": 91,
+          "blocks": 4,
+          "events": 2,
+          "value": 0.021978,
+          "lower95": 0.006048,
+          "upper95": 0.076632
+        },
+        {
+          "id": "N3",
+          "title": "right note not heard",
+          "state": "reported",
+          "n": 91,
+          "blocks": 4,
+          "events": 20,
+          "value": 0.21978,
+          "lower95": 0.147021,
+          "upper95": 0.315239
+        },
+        {
+          "id": "N4",
+          "title": "wrong target called correct (one of four)",
+          "state": "reported",
+          "n": 91,
+          "blocks": 4,
+          "events": 2,
+          "value": 0.021978,
+          "lower95": 0.006048,
+          "upper95": 0.076632
+        },
+        {
+          "id": "ON1",
+          "title": "onsets, F1 within 50 ms",
+          "state": "insufficient",
+          "n": 416,
+          "blocks": 4,
+          "value": 0.683153,
+          "lower95": 0.53022,
+          "upper95": 0.86747
+        },
+        {
+          "id": "ON2",
+          "title": "onset time error, 95th percentile (ms)",
+          "state": "insufficient",
+          "n": 221,
+          "blocks": 4,
+          "value": 15.10721,
+          "lower95": 12.555787,
+          "upper95": 21.070191
+        },
+        {
+          "id": "ON3a",
+          "title": "onsets missed, of the real ones",
+          "state": "reported",
+          "n": 416,
+          "blocks": 4,
+          "events": 195,
+          "value": 0.46875,
+          "lower95": 0.4213013257637169,
+          "upper95": 0.5167705357598394
+        },
+        {
+          "id": "ON3b",
+          "title": "extra onsets, of the detected ones",
+          "state": "reported",
+          "n": 231,
+          "blocks": 4,
+          "events": 10,
+          "value": 0.04329004329004329,
+          "lower95": 0.023681592206580556,
+          "upper95": 0.0778399148578834
+        }
+      ],
+      "startLosses": {
+        "firstNoteOfTheFile": {
+          "n": 2,
+          "notHeard": 0,
+          "lower95": 0.0,
+          "upper95": 0.65762,
+          "noOnsetFound": 0
+        },
+        "separateNotes": {
+          "n": 7,
+          "notHeard": 3,
+          "lower95": 0.15822,
+          "upper95": 0.749542,
+          "noOnsetFound": 0
+        },
+        "connectedPlaying": {
+          "n": 82,
+          "notHeard": 17,
+          "lower95": 0.133664,
+          "upper95": 0.307166,
+          "noOnsetFound": 7
+        },
+        "onsets": {
+          "real": 416,
+          "matched": 221,
+          "missed": 195,
+          "extra": 10
+        }
+      }
+    },
+    {
+      "run": "samples-drift",
+      "speaksForThisEngine": false,
+      "seenBefore": true,
+      "cell": "PC-A·GTR·O2-p20c",
+      "drift": true,
+      "recordings": 4,
+      "source": "GuitarSet 1.1.0 + PhoneChannel + OpenSLR 28 (sample, no phone)",
+      "licence": [
+        "CC-BY-4.0; rooms Apache-2.0"
+      ],
+      "denominators": {
+        "notes": {
+          "measured": 92,
+          "skipped": 0,
+          "failed": 0,
+          "notSampled": 0
+        },
+        "tuning": {
+          "measured": 0,
+          "skipped": 0,
+          "failed": 0,
+          "notSampled": 0
+        },
+        "onsetRecordings": {
+          "measured": 4,
+          "withoutResult": 0
+        }
+      },
+      "criteria": [
+        {
+          "id": "N1",
+          "title": "right note called correct",
+          "state": "reported",
+          "n": 92,
+          "blocks": 4,
+          "events": 74,
+          "value": 0.804348,
+          "lower95": 0.711797,
+          "upper95": 0.872502
+        },
+        {
+          "id": "N2",
+          "title": "right note called different",
+          "state": "reported",
+          "n": 92,
+          "blocks": 4,
+          "events": 1,
+          "value": 0.01087,
+          "lower95": 0.001921,
+          "upper95": 0.059028
+        },
+        {
+          "id": "N3",
+          "title": "right note not heard",
+          "state": "reported",
+          "n": 92,
+          "blocks": 4,
+          "events": 17,
+          "value": 0.184783,
+          "lower95": 0.118693,
+          "upper95": 0.276141
+        },
+        {
+          "id": "N4",
+          "title": "wrong target called correct (one of four)",
+          "state": "reported",
+          "n": 92,
+          "blocks": 4,
+          "events": 3,
+          "value": 0.032609,
+          "lower95": 0.011151,
+          "upper95": 0.091534
+        },
+        {
+          "id": "ON1",
+          "title": "onsets, F1 within 50 ms",
+          "state": "insufficient",
+          "n": 414,
+          "blocks": 4,
+          "value": 0.678125,
+          "lower95": 0.511111,
+          "upper95": 0.854839
+        },
+        {
+          "id": "ON2",
+          "title": "onset time error, 95th percentile (ms)",
+          "state": "insufficient",
+          "n": 217,
+          "blocks": 4,
+          "value": 14.433416,
+          "lower95": 12.658529,
+          "upper95": 16.455107
+        },
+        {
+          "id": "ON3a",
+          "title": "onsets missed, of the real ones",
+          "state": "reported",
+          "n": 414,
+          "blocks": 4,
+          "events": 197,
+          "value": 0.4758454106280193,
+          "lower95": 0.42818135934529106,
+          "upper95": 0.5239535962035253
+        },
+        {
+          "id": "ON3b",
+          "title": "extra onsets, of the detected ones",
+          "state": "reported",
+          "n": 226,
+          "blocks": 4,
+          "events": 9,
+          "value": 0.03982300884955752,
+          "lower95": 0.021090120105497254,
+          "upper95": 0.07393824828705314
+        }
+      ],
+      "startLosses": {
+        "firstNoteOfTheFile": {
+          "n": 2,
+          "notHeard": 0,
+          "lower95": 0.0,
+          "upper95": 0.65762,
+          "noOnsetFound": 0
+        },
+        "separateNotes": {
+          "n": 3,
+          "notHeard": 2,
+          "lower95": 0.20766,
+          "upper95": 0.938508,
+          "noOnsetFound": 1
+        },
+        "connectedPlaying": {
+          "n": 87,
+          "notHeard": 15,
+          "lower95": 0.107363,
+          "upper95": 0.26517,
+          "noOnsetFound": 7
+        },
+        "onsets": {
+          "real": 414,
+          "matched": 217,
+          "missed": 197,
+          "extra": 9
+        }
+      }
+    },
+    {
+      "run": "samples-drift",
+      "speaksForThisEngine": false,
+      "seenBefore": true,
+      "cell": "PC-A·GTR·O2-p35c",
+      "drift": true,
+      "recordings": 4,
+      "source": "GuitarSet 1.1.0 + PhoneChannel + OpenSLR 28 (sample, no phone)",
+      "licence": [
+        "CC-BY-4.0; rooms Apache-2.0"
+      ],
+      "denominators": {
+        "notes": {
+          "measured": 77,
+          "skipped": 0,
+          "failed": 0,
+          "notSampled": 0
+        },
+        "tuning": {
+          "measured": 0,
+          "skipped": 0,
+          "failed": 0,
+          "notSampled": 0
+        },
+        "onsetRecordings": {
+          "measured": 4,
+          "withoutResult": 0
+        }
+      },
+      "criteria": [
+        {
+          "id": "N1",
+          "title": "right note called correct",
+          "state": "reported",
+          "n": 77,
+          "blocks": 4,
+          "events": 58,
+          "value": 0.753247,
+          "lower95": 0.646466,
+          "upper95": 0.835959
+        },
+        {
+          "id": "N2",
+          "title": "right note called different",
+          "state": "reported",
+          "n": 77,
+          "blocks": 4,
+          "events": 2,
+          "value": 0.025974,
+          "lower95": 0.007152,
+          "upper95": 0.089846
+        },
+        {
+          "id": "N3",
+          "title": "right note not heard",
+          "state": "reported",
+          "n": 77,
+          "blocks": 4,
+          "events": 17,
+          "value": 0.220779,
+          "lower95": 0.142664,
+          "upper95": 0.325431
+        },
+        {
+          "id": "N4",
+          "title": "wrong target called correct (one of four)",
+          "state": "reported",
+          "n": 77,
+          "blocks": 4,
+          "events": 6,
+          "value": 0.077922,
+          "lower95": 0.036201,
+          "upper95": 0.159756
+        },
+        {
+          "id": "ON1",
+          "title": "onsets, F1 within 50 ms",
+          "state": "insufficient",
+          "n": 414,
+          "blocks": 4,
+          "value": 0.687307,
+          "lower95": 0.542234,
+          "upper95": 0.8583
+        },
+        {
+          "id": "ON2",
+          "title": "onset time error, 95th percentile (ms)",
+          "state": "insufficient",
+          "n": 222,
+          "blocks": 4,
+          "value": 15.501312,
+          "lower95": 12.98491,
+          "upper95": 16.780653
+        },
+        {
+          "id": "ON3a",
+          "title": "onsets missed, of the real ones",
+          "state": "reported",
+          "n": 414,
+          "blocks": 4,
+          "events": 192,
+          "value": 0.463768115942029,
+          "lower95": 0.4162845139881554,
+          "upper95": 0.5119179193350691
+        },
+        {
+          "id": "ON3b",
+          "title": "extra onsets, of the detected ones",
+          "state": "reported",
+          "n": 232,
+          "blocks": 4,
+          "events": 10,
+          "value": 0.04310344827586207,
+          "lower95": 0.023578789466866954,
+          "upper95": 0.07751225254038396
+        }
+      ],
+      "startLosses": {
+        "firstNoteOfTheFile": {
+          "n": 1,
+          "notHeard": 0,
+          "lower95": 0.0,
+          "upper95": 0.793451,
+          "noOnsetFound": 0
+        },
+        "separateNotes": {
+          "n": 2,
+          "notHeard": 0,
+          "lower95": 0.0,
+          "upper95": 0.65762,
+          "noOnsetFound": 0
+        },
+        "connectedPlaying": {
+          "n": 74,
+          "notHeard": 17,
+          "lower95": 0.148672,
+          "upper95": 0.337463,
+          "noOnsetFound": 6
+        },
+        "onsets": {
+          "real": 414,
+          "matched": 222,
+          "missed": 192,
+          "extra": 10
+        }
+      }
+    },
+    {
+      "run": "samples-rooms-pc-a",
+      "speaksForThisEngine": false,
+      "seenBefore": true,
+      "cell": "PC-A·GTR·O1",
+      "drift": false,
+      "recordings": 4,
+      "source": "GuitarSet 1.1.0 + PhoneChannel + OpenSLR 28 (sample, no phone)",
+      "licence": [
+        "CC-BY-4.0; rooms Apache-2.0"
+      ],
+      "denominators": {
+        "notes": {
+          "measured": 92,
+          "skipped": 0,
+          "failed": 0,
+          "notSampled": 0
+        },
+        "tuning": {
+          "measured": 0,
+          "skipped": 0,
+          "failed": 0,
+          "notSampled": 0
+        },
+        "onsetRecordings": {
+          "measured": 4,
+          "withoutResult": 0
+        }
+      },
+      "criteria": [
+        {
+          "id": "N1",
+          "title": "right note called correct",
+          "state": "reported",
+          "n": 92,
+          "blocks": 4,
+          "events": 82,
+          "value": 0.891304,
+          "lower95": 0.811362,
+          "upper95": 0.939878
+        },
+        {
+          "id": "N2",
+          "title": "right note called different",
+          "state": "reported",
+          "n": 92,
+          "blocks": 4,
+          "events": 1,
+          "value": 0.01087,
+          "lower95": 0.001921,
+          "upper95": 0.059028
+        },
+        {
+          "id": "N3",
+          "title": "right note not heard",
+          "state": "reported",
+          "n": 92,
+          "blocks": 4,
+          "events": 9,
+          "value": 0.097826,
+          "lower95": 0.052324,
+          "upper95": 0.175568
+        },
+        {
+          "id": "N4",
+          "title": "wrong target called correct (one of four)",
+          "state": "reported",
+          "n": 92,
+          "blocks": 4,
+          "events": 1,
+          "value": 0.01087,
+          "lower95": 0.001921,
+          "upper95": 0.059028
+        },
+        {
+          "id": "ON1",
+          "title": "onsets, F1 within 50 ms",
+          "state": "insufficient",
+          "n": 414,
+          "blocks": 4,
+          "value": 0.689335,
+          "lower95": 0.564384,
+          "upper95": 0.853659
+        },
+        {
+          "id": "ON2",
+          "title": "onset time error, 95th percentile (ms)",
+          "state": "insufficient",
+          "n": 223,
+          "blocks": 4,
+          "value": 14.668588,
+          "lower95": 13.103769,
+          "upper95": 16.530245
+        },
+        {
+          "id": "ON3a",
+          "title": "onsets missed, of the real ones",
+          "state": "reported",
+          "n": 414,
+          "blocks": 4,
+          "events": 191,
+          "value": 0.4613526570048309,
+          "lower95": 0.41390849247316563,
+          "upper95": 0.5095074364049405
+        },
+        {
+          "id": "ON3b",
+          "title": "extra onsets, of the detected ones",
+          "state": "reported",
+          "n": 233,
+          "blocks": 4,
+          "events": 10,
+          "value": 0.04291845493562232,
+          "lower95": 0.023476875474258904,
+          "upper95": 0.07718733652396143
+        }
+      ],
+      "startLosses": {
+        "firstNoteOfTheFile": {
+          "n": 2,
+          "notHeard": 0,
+          "lower95": 0.0,
+          "upper95": 0.65762,
+          "noOnsetFound": 0
+        },
+        "separateNotes": {
+          "n": 3,
+          "notHeard": 0,
+          "lower95": 0.0,
+          "upper95": 0.561497,
+          "noOnsetFound": 0
+        },
+        "connectedPlaying": {
+          "n": 87,
+          "notHeard": 9,
+          "lower95": 0.055385,
+          "upper95": 0.18505,
+          "noOnsetFound": 6
+        },
+        "onsets": {
+          "real": 414,
+          "matched": 223,
+          "missed": 191,
+          "extra": 10
+        }
+      }
+    },
+    {
+      "run": "samples-rooms-pc-a",
+      "speaksForThisEngine": false,
+      "seenBefore": true,
+      "cell": "PC-A·GTR·O2",
+      "drift": false,
+      "recordings": 12,
+      "source": "GuitarSet 1.1.0 + PhoneChannel + OpenSLR 28 (sample, no phone)",
+      "licence": [
+        "CC-BY-4.0; rooms Apache-2.0"
+      ],
+      "denominators": {
+        "notes": {
+          "measured": 234,
+          "skipped": 0,
+          "failed": 0,
+          "notSampled": 0
+        },
+        "tuning": {
+          "measured": 0,
+          "skipped": 0,
+          "failed": 0,
+          "notSampled": 0
+        },
+        "onsetRecordings": {
+          "measured": 12,
+          "withoutResult": 0
+        }
+      },
+      "criteria": [
+        {
+          "id": "N1",
+          "title": "right note called correct",
+          "state": "reported",
+          "n": 234,
+          "blocks": 12,
+          "events": 180,
+          "value": 0.769231,
+          "lower95": 0.711161,
+          "upper95": 0.818604
+        },
+        {
+          "id": "N2",
+          "title": "right note called different",
+          "state": "reported",
+          "n": 234,
+          "blocks": 12,
+          "events": 3,
+          "value": 0.012821,
+          "lower95": 0.00437,
+          "upper95": 0.037009
+        },
+        {
+          "id": "N3",
+          "title": "right note not heard",
+          "state": "reported",
+          "n": 234,
+          "blocks": 12,
+          "events": 51,
+          "value": 0.217949,
+          "lower95": 0.169838,
+          "upper95": 0.27517
+        },
+        {
+          "id": "N4",
+          "title": "wrong target called correct (one of four)",
+          "state": "reported",
+          "n": 234,
+          "blocks": 12,
+          "events": 6,
+          "value": 0.025641,
+          "lower95": 0.011803,
+          "upper95": 0.054802
+        },
+        {
+          "id": "ON1",
+          "title": "onsets, F1 within 50 ms",
+          "state": "reported",
+          "n": 1161,
+          "blocks": 12,
+          "value": 0.761317,
+          "lower95": 0.685929,
+          "upper95": 0.828866
+        },
+        {
+          "id": "ON2",
+          "title": "onset time error, 95th percentile (ms)",
+          "state": "reported",
+          "n": 740,
+          "blocks": 12,
+          "value": 17.527896,
+          "lower95": 15.753078,
+          "upper95": 18.248084
+        },
+        {
+          "id": "ON3a",
+          "title": "onsets missed, of the real ones",
+          "state": "reported",
+          "n": 1161,
+          "blocks": 12,
+          "events": 421,
+          "value": 0.36261843238587427,
+          "lower95": 0.3354594962066041,
+          "upper95": 0.3906834929663936
+        },
+        {
+          "id": "ON3b",
+          "title": "extra onsets, of the detected ones",
+          "state": "reported",
+          "n": 783,
+          "blocks": 12,
+          "events": 43,
+          "value": 0.05491698595146871,
+          "lower95": 0.041024151833536776,
+          "upper95": 0.0731557224137444
+        }
+      ],
+      "startLosses": {
+        "firstNoteOfTheFile": {
+          "n": 7,
+          "notHeard": 1,
+          "lower95": 0.02568,
+          "upper95": 0.513128,
+          "noOnsetFound": 0
+        },
+        "separateNotes": {
+          "n": 13,
+          "notHeard": 1,
+          "lower95": 0.01371,
+          "upper95": 0.33314,
+          "noOnsetFound": 0
+        },
+        "connectedPlaying": {
+          "n": 214,
+          "notHeard": 49,
+          "lower95": 0.177751,
+          "upper95": 0.289752,
+          "noOnsetFound": 17
+        },
+        "onsets": {
+          "real": 1161,
+          "matched": 740,
+          "missed": 421,
+          "extra": 43
+        }
+      }
+    },
+    {
+      "run": "samples-rooms-pc-a",
+      "speaksForThisEngine": false,
+      "seenBefore": true,
+      "cell": "PC-A·GTR·O3",
+      "drift": false,
+      "recordings": 4,
+      "source": "GuitarSet 1.1.0 + PhoneChannel + OpenSLR 28 (sample, no phone)",
+      "licence": [
+        "CC-BY-4.0; rooms Apache-2.0"
+      ],
+      "denominators": {
+        "notes": {
+          "measured": 92,
+          "skipped": 0,
+          "failed": 0,
+          "notSampled": 0
+        },
+        "tuning": {
+          "measured": 0,
+          "skipped": 0,
+          "failed": 0,
+          "notSampled": 0
+        },
+        "onsetRecordings": {
+          "measured": 4,
+          "withoutResult": 0
+        }
+      },
+      "criteria": [
+        {
+          "id": "N1",
+          "title": "right note called correct",
+          "state": "reported",
+          "n": 92,
+          "blocks": 4,
+          "events": 3,
+          "value": 0.032609,
+          "lower95": 0.011151,
+          "upper95": 0.091534
+        },
+        {
+          "id": "N2",
+          "title": "right note called different",
+          "state": "reported",
+          "n": 92,
+          "blocks": 4,
+          "events": 0,
+          "value": 0.0,
+          "lower95": 0.0,
+          "upper95": 0.040081
+        },
+        {
+          "id": "N3",
+          "title": "right note not heard",
+          "state": "reported",
+          "n": 92,
+          "blocks": 4,
+          "events": 89,
+          "value": 0.967391,
+          "lower95": 0.908466,
+          "upper95": 0.988849
+        },
+        {
+          "id": "N4",
+          "title": "wrong target called correct (one of four)",
+          "state": "reported",
+          "n": 92,
+          "blocks": 4,
+          "events": 0,
+          "value": 0.0,
+          "lower95": 0.0,
+          "upper95": 0.040081
+        },
+        {
+          "id": "ON1",
+          "title": "onsets, F1 within 50 ms",
+          "state": "insufficient",
+          "n": 414,
+          "blocks": 4,
+          "value": 0.452297,
+          "lower95": 0.337386,
+          "upper95": 0.553991
+        },
+        {
+          "id": "ON2",
+          "title": "onset time error, 95th percentile (ms)",
+          "state": "insufficient",
+          "n": 128,
+          "blocks": 4,
+          "value": 16.370843,
+          "lower95": 11.748937,
+          "upper95": 39.633032
+        },
+        {
+          "id": "ON3a",
+          "title": "onsets missed, of the real ones",
+          "state": "reported",
+          "n": 414,
+          "blocks": 4,
+          "events": 286,
+          "value": 0.6908212560386473,
+          "lower95": 0.6447193315181939,
+          "upper95": 0.7334145196461578
+        },
+        {
+          "id": "ON3b",
+          "title": "extra onsets, of the detected ones",
+          "state": "reported",
+          "n": 152,
+          "blocks": 4,
+          "events": 24,
+          "value": 0.15789473684210525,
+          "lower95": 0.10846006761932553,
+          "upper95": 0.22419505004317747
+        },
+        {
+          "id": "O3-N",
+          "title": "noise: wrong verdict on a note",
+          "state": "reported",
+          "n": 92,
+          "blocks": 4,
+          "events": 0,
+          "value": 0.0,
+          "lower95": 0.0,
+          "upper95": 0.040081
+        }
+      ],
+      "startLosses": {
+        "firstNoteOfTheFile": {
+          "n": 2,
+          "notHeard": 2,
+          "lower95": 0.34238,
+          "upper95": 1.0,
+          "noOnsetFound": 2
+        },
+        "separateNotes": {
+          "n": 3,
+          "notHeard": 3,
+          "lower95": 0.438503,
+          "upper95": 1.0,
+          "noOnsetFound": 0
+        },
+        "connectedPlaying": {
+          "n": 87,
+          "notHeard": 84,
+          "lower95": 0.903459,
+          "upper95": 0.988204,
+          "noOnsetFound": 26
+        },
+        "onsets": {
+          "real": 414,
+          "matched": 128,
+          "missed": 286,
+          "extra": 24
+        }
+      }
+    },
+    {
+      "run": "samples-rooms-pc-b",
+      "speaksForThisEngine": false,
+      "seenBefore": true,
+      "cell": "PC-B·GTR·O1",
+      "drift": false,
+      "recordings": 4,
+      "source": "GuitarSet 1.1.0 + PhoneChannel + OpenSLR 28 (sample, no phone)",
+      "licence": [
+        "CC-BY-4.0; rooms Apache-2.0"
+      ],
+      "denominators": {
+        "notes": {
+          "measured": 92,
+          "skipped": 0,
+          "failed": 0,
+          "notSampled": 0
+        },
+        "tuning": {
+          "measured": 0,
+          "skipped": 0,
+          "failed": 0,
+          "notSampled": 0
+        },
+        "onsetRecordings": {
+          "measured": 4,
+          "withoutResult": 0
+        }
+      },
+      "criteria": [
+        {
+          "id": "N1",
+          "title": "right note called correct",
+          "state": "reported",
+          "n": 92,
+          "blocks": 4,
+          "events": 82,
+          "value": 0.891304,
+          "lower95": 0.811362,
+          "upper95": 0.939878
+        },
+        {
+          "id": "N2",
+          "title": "right note called different",
+          "state": "reported",
+          "n": 92,
+          "blocks": 4,
+          "events": 1,
+          "value": 0.01087,
+          "lower95": 0.001921,
+          "upper95": 0.059028
+        },
+        {
+          "id": "N3",
+          "title": "right note not heard",
+          "state": "reported",
+          "n": 92,
+          "blocks": 4,
+          "events": 9,
+          "value": 0.097826,
+          "lower95": 0.052324,
+          "upper95": 0.175568
+        },
+        {
+          "id": "N4",
+          "title": "wrong target called correct (one of four)",
+          "state": "reported",
+          "n": 92,
+          "blocks": 4,
+          "events": 1,
+          "value": 0.01087,
+          "lower95": 0.001921,
+          "upper95": 0.059028
+        },
+        {
+          "id": "ON1",
+          "title": "onsets, F1 within 50 ms",
+          "state": "insufficient",
+          "n": 414,
+          "blocks": 4,
+          "value": 0.631068,
+          "lower95": 0.501333,
+          "upper95": 0.831276
+        },
+        {
+          "id": "ON2",
+          "title": "onset time error, 95th percentile (ms)",
+          "state": "insufficient",
+          "n": 195,
+          "blocks": 4,
+          "value": 17.123973,
+          "lower95": 13.829645,
+          "upper95": 23.923336
+        },
+        {
+          "id": "ON3a",
+          "title": "onsets missed, of the real ones",
+          "state": "reported",
+          "n": 414,
+          "blocks": 4,
+          "events": 219,
+          "value": 0.5289855072463768,
+          "lower95": 0.4808573311056327,
+          "upper95": 0.5765807222357877
+        },
+        {
+          "id": "ON3b",
+          "title": "extra onsets, of the detected ones",
+          "state": "reported",
+          "n": 204,
+          "blocks": 4,
+          "events": 9,
+          "value": 0.04411764705882353,
+          "lower95": 0.02338137999728914,
+          "upper95": 0.08170573276945131
+        }
+      ],
+      "startLosses": {
+        "firstNoteOfTheFile": {
+          "n": 2,
+          "notHeard": 1,
+          "lower95": 0.094531,
+          "upper95": 0.905469,
+          "noOnsetFound": 0
+        },
+        "separateNotes": {
+          "n": 3,
+          "notHeard": 0,
+          "lower95": 0.0,
+          "upper95": 0.561497,
+          "noOnsetFound": 0
+        },
+        "connectedPlaying": {
+          "n": 87,
+          "notHeard": 8,
+          "lower95": 0.047333,
+          "upper95": 0.171086,
+          "noOnsetFound": 7
+        },
+        "onsets": {
+          "real": 414,
+          "matched": 195,
+          "missed": 219,
+          "extra": 9
+        }
+      }
+    },
+    {
+      "run": "samples-rooms-pc-b",
+      "speaksForThisEngine": false,
+      "seenBefore": true,
+      "cell": "PC-B·GTR·O2",
+      "drift": false,
+      "recordings": 12,
+      "source": "GuitarSet 1.1.0 + PhoneChannel + OpenSLR 28 (sample, no phone)",
+      "licence": [
+        "CC-BY-4.0; rooms Apache-2.0"
+      ],
+      "denominators": {
+        "notes": {
+          "measured": 234,
+          "skipped": 0,
+          "failed": 0,
+          "notSampled": 0
+        },
+        "tuning": {
+          "measured": 0,
+          "skipped": 0,
+          "failed": 0,
+          "notSampled": 0
+        },
+        "onsetRecordings": {
+          "measured": 12,
+          "withoutResult": 0
+        }
+      },
+      "criteria": [
+        {
+          "id": "N1",
+          "title": "right note called correct",
+          "state": "reported",
+          "n": 234,
+          "blocks": 12,
+          "events": 124,
+          "value": 0.529915,
+          "lower95": 0.465999,
+          "upper95": 0.592863
+        },
+        {
+          "id": "N2",
+          "title": "right note called different",
+          "state": "reported",
+          "n": 234,
+          "blocks": 12,
+          "events": 2,
+          "value": 0.008547,
+          "lower95": 0.002347,
+          "upper95": 0.030622
+        },
+        {
+          "id": "N3",
+          "title": "right note not heard",
+          "state": "reported",
+          "n": 234,
+          "blocks": 12,
+          "events": 108,
+          "value": 0.461538,
+          "lower95": 0.398801,
+          "upper95": 0.525518
+        },
+        {
+          "id": "N4",
+          "title": "wrong target called correct (one of four)",
+          "state": "reported",
+          "n": 234,
+          "blocks": 12,
+          "events": 2,
+          "value": 0.008547,
+          "lower95": 0.002347,
+          "upper95": 0.030622
+        },
+        {
+          "id": "ON1",
+          "title": "onsets, F1 within 50 ms",
+          "state": "reported",
+          "n": 1161,
+          "blocks": 12,
+          "value": 0.770097,
+          "lower95": 0.701392,
+          "upper95": 0.835185
+        },
+        {
+          "id": "ON2",
+          "title": "onset time error, 95th percentile (ms)",
+          "state": "reported",
+          "n": 752,
+          "blocks": 12,
+          "value": 18.025759,
+          "lower95": 16.767176,
+          "upper95": 19.233322
+        },
+        {
+          "id": "ON3a",
+          "title": "onsets missed, of the real ones",
+          "state": "reported",
+          "n": 1161,
+          "blocks": 12,
+          "events": 409,
+          "value": 0.35228251507321273,
+          "lower95": 0.3253336184835205,
+          "upper95": 0.38020570843290014
+        },
+        {
+          "id": "ON3b",
+          "title": "extra onsets, of the detected ones",
+          "state": "reported",
+          "n": 792,
+          "blocks": 12,
+          "events": 40,
+          "value": 0.050505050505050504,
+          "lower95": 0.0373066159833771,
+          "upper95": 0.06804283256751059
+        }
+      ],
+      "startLosses": {
+        "firstNoteOfTheFile": {
+          "n": 7,
+          "notHeard": 3,
+          "lower95": 0.15822,
+          "upper95": 0.749542,
+          "noOnsetFound": 0
+        },
+        "separateNotes": {
+          "n": 13,
+          "notHeard": 4,
+          "lower95": 0.126807,
+          "upper95": 0.576307,
+          "noOnsetFound": 2
+        },
+        "connectedPlaying": {
+          "n": 214,
+          "notHeard": 101,
+          "lower95": 0.406163,
+          "upper95": 0.538751,
+          "noOnsetFound": 17
+        },
+        "onsets": {
+          "real": 1161,
+          "matched": 752,
+          "missed": 409,
+          "extra": 40
+        }
+      }
+    },
+    {
+      "run": "samples-rooms-pc-b",
+      "speaksForThisEngine": false,
+      "seenBefore": true,
+      "cell": "PC-B·GTR·O3",
+      "drift": false,
+      "recordings": 4,
+      "source": "GuitarSet 1.1.0 + PhoneChannel + OpenSLR 28 (sample, no phone)",
+      "licence": [
+        "CC-BY-4.0; rooms Apache-2.0"
+      ],
+      "denominators": {
+        "notes": {
+          "measured": 92,
+          "skipped": 0,
+          "failed": 0,
+          "notSampled": 0
+        },
+        "tuning": {
+          "measured": 0,
+          "skipped": 0,
+          "failed": 0,
+          "notSampled": 0
+        },
+        "onsetRecordings": {
+          "measured": 4,
+          "withoutResult": 0
+        }
+      },
+      "criteria": [
+        {
+          "id": "N1",
+          "title": "right note called correct",
+          "state": "reported",
+          "n": 92,
+          "blocks": 4,
+          "events": 0,
+          "value": 0.0,
+          "lower95": 0.0,
+          "upper95": 0.040081
+        },
+        {
+          "id": "N2",
+          "title": "right note called different",
+          "state": "reported",
+          "n": 92,
+          "blocks": 4,
+          "events": 0,
+          "value": 0.0,
+          "lower95": 0.0,
+          "upper95": 0.040081
+        },
+        {
+          "id": "N3",
+          "title": "right note not heard",
+          "state": "reported",
+          "n": 92,
+          "blocks": 4,
+          "events": 92,
+          "value": 1.0,
+          "lower95": 0.959919,
+          "upper95": 1.0
+        },
+        {
+          "id": "N4",
+          "title": "wrong target called correct (one of four)",
+          "state": "reported",
+          "n": 92,
+          "blocks": 4,
+          "events": 0,
+          "value": 0.0,
+          "lower95": 0.0,
+          "upper95": 0.040081
+        },
+        {
+          "id": "ON1",
+          "title": "onsets, F1 within 50 ms",
+          "state": "insufficient",
+          "n": 414,
+          "blocks": 4,
+          "value": 0.310484,
+          "lower95": 0.196552,
+          "upper95": 0.449438
+        },
+        {
+          "id": "ON2",
+          "title": "onset time error, 95th percentile (ms)",
+          "state": "insufficient",
+          "n": 77,
+          "blocks": 4,
+          "value": 13.443674,
+          "lower95": 8.159044,
+          "upper95": 25.69127
+        },
+        {
+          "id": "ON3a",
+          "title": "onsets missed, of the real ones",
+          "state": "reported",
+          "n": 414,
+          "blocks": 4,
+          "events": 337,
+          "value": 0.8140096618357487,
+          "lower95": 0.7737032350038795,
+          "upper95": 0.8485423428615095
+        },
+        {
+          "id": "ON3b",
+          "title": "extra onsets, of the detected ones",
+          "state": "reported",
+          "n": 82,
+          "blocks": 4,
+          "events": 5,
+          "value": 0.06097560975609756,
+          "lower95": 0.02632395506781607,
+          "upper95": 0.1349204950015403
+        },
+        {
+          "id": "O3-N",
+          "title": "noise: wrong verdict on a note",
+          "state": "reported",
+          "n": 92,
+          "blocks": 4,
+          "events": 0,
+          "value": 0.0,
+          "lower95": 0.0,
+          "upper95": 0.040081
+        }
+      ],
+      "startLosses": {
+        "firstNoteOfTheFile": {
+          "n": 2,
+          "notHeard": 2,
+          "lower95": 0.34238,
+          "upper95": 1.0,
+          "noOnsetFound": 0
+        },
+        "separateNotes": {
+          "n": 3,
+          "notHeard": 3,
+          "lower95": 0.438503,
+          "upper95": 1.0,
+          "noOnsetFound": 3
+        },
+        "connectedPlaying": {
+          "n": 87,
+          "notHeard": 87,
+          "lower95": 0.957712,
+          "upper95": 1.0,
+          "noOnsetFound": 51
+        },
+        "onsets": {
+          "real": 414,
+          "matched": 77,
+          "missed": 337,
+          "extra": 5
+        }
+      }
+    }
+  ]
+}
