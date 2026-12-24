@@ -37,6 +37,7 @@ _TESTS_BY_CLASS = (
         "testEngineReplacementFencesRunningAttemptAndOnlyNewExplicitRetryClearsLatch",
         "testEngineReplacementWhileStartBlockedKeepsLateStartFenced",
         "testExplicitRetryOnClearOnlyAcknowledgesPreviouslyTombstonedId",
+        "testVersionComesFromTheBundle",
     )),
     ("PracticeAudioArbiterTests", (
         "testOutputReservationBlocksLegacyMicrophoneStartAndCanCloseWithoutHardware",

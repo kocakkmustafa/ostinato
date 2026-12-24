@@ -45,6 +45,7 @@ EXPECTED_TESTS = {
     "PracticeAudioArbiterChannelVendorIntegrationTest": 2,
     "MidiInputTest": 22,
     "BluetoothKeyboardsTest": 6,
+    "AppVersionChannelTest": 2,
 }
 
 

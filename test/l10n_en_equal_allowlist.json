@@ -864,6 +864,16 @@
       "metin": "Double stops",
       "gerekce": "Double stops: anadil gözden geçiren olmadan çevrilmez; çeviri adayı",
       "bilet": "OST-261"
+    },
+    {
+      "anahtar": "4701bf4b759afed0",
+      "sinif": "ortak",
+      "diller": [
+        "de",
+        "fr"
+      ],
+      "metin": "Version {v0}",
+      "gerekce": "Almanca ve Fransızca sözcük de 'Version' (Ayarlar sonundaki sürüm satırı)"
     }
   ]
 }
