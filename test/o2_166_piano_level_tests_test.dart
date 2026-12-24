@@ -1,5 +1,7 @@
 // O2-166: the three piano level tests as parts that are played. The judge is
 // the real one; keyboard and microphone are stand-ins.
+import 'dart:convert';
+import 'dart:io';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
@@ -614,6 +616,26 @@ void main() {
     expect(criteria!.minCorrect, (notes! * .75).ceil());
     await t.pumpWidget(const SizedBox());
     await audio.dispose();
+  });
+
+  test('only a piano test played at the keys shows its pass rule', () {
+    for (final id in _tests) {
+      final lesson = pianoLesson(id);
+      expect(pianoTestRule(lesson), same(lesson.practice.pass.text));
+      expect(pianoTestRule(lesson), isNotNull);
+    }
+    // In a voice lesson the same field holds the author's notes.
+    var notes = 0;
+    for (final file in Directory(
+      'content/v1/voc',
+    ).listSync().whereType<File>().where((f) => f.path.endsWith('.json'))) {
+      final lesson = V1Lesson.fromJson(
+        jsonDecode(file.readAsStringSync()) as Map<String, dynamic>,
+      );
+      if (lesson.practice.pass.text != null) notes++;
+      expect(pianoTestRule(lesson), isNull, reason: lesson.id);
+    }
+    expect(notes, greaterThan(0));
   });
 
   testWidgets('the reader names the test as one that is played', (t) async {
