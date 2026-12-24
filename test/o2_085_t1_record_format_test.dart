@@ -698,4 +698,26 @@ const _pinnedParts = <String, List<String>>{
     'selfCheck? Sight-singing: one four-bar line',
     'drill Sight-singing: which staff matches? (on-screen version)',
   ],
+  // O2-166: the piano tests had no parts before, and the piano course has never
+  // been open to a user: no stored pass can name one of these places yet.
+  'pno-s1-test': [
+    'keys Keyboard: 8 named keys',
+    'keys Right hand: a new eight-bar line at ♩=80',
+    'keys Left hand and hands in turn: a new eight-bar line at ♩=76',
+    'clap Rhythm reading: clap a new four-bar line at ♩=70',
+  ],
+  'pno-s2-test': [
+    'keys Pentascales at ♩=100',
+    'keys Scales at ♩=80',
+    'keys Broken triads at ♩=80',
+    'keys Two hands: a new eight-bar piece at ♩=76',
+    'keys Sight-reading: a new eight-bar line at ♩=66',
+  ],
+  'pno-s3-test': [
+    'keys Scales over two octaves at ♩=69',
+    'keys Chromatic scale at ♩=60',
+    'keys Accompaniment: a new sixteen-bar left-hand part at ♩=80',
+    'keys Lead sheet: a new sixteen-bar melody with chord roots at ♩=72',
+    'keys Minuet in G, right hand, at ♩=80',
+  ],
 };
