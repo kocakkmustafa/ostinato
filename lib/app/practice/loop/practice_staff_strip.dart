@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../../app_locale.dart';
 import '../../app_theme.dart';
+import '../../design/large_text.dart';
 import '../../design/ostinato_theme.dart';
 import '../../design/ostinato_tokens.dart';
 import '../../design/widgets.dart';
@@ -260,54 +261,65 @@ class StaffBarTurner extends StatelessWidget {
   Widget build(BuildContext context) {
     final turn = onTurn;
     final direction = Directionality.of(context);
+    final previous = GlassIconButton(
+      key: const Key('practice-staff-previous'),
+      icon: '‹',
+      semanticLabel: uiText(context, PracticeStaffCopy.previousBar),
+      onTap: turn == null || bar == 0 ? null : () => turn(bar - 1),
+    );
+    final next = GlassIconButton(
+      key: const Key('practice-staff-next'),
+      icon: '›',
+      semanticLabel: uiText(context, PracticeStaffCopy.nextBar),
+      onTap: turn == null || bar == bars - 1 ? null : () => turn(bar + 1),
+    );
+    final place = Padding(
+      padding: const EdgeInsets.symmetric(horizontal: OstinatoSpace.xs),
+      // Turning a bar is spoken; a run is not read out bar by bar.
+      child: Semantics(
+        liveRegion: turn != null,
+        child: Text(
+          pickup && bar == 0
+              ? uiText(context, PracticeStaffCopy.pickup)
+              : uiText(
+                  context,
+                  PracticeStaffCopy.barOf,
+                  values: {
+                    'v0': pickup ? bar : bar + 1,
+                    'v1': pickup ? bars - 1 : bars,
+                  },
+                ),
+          key: const Key('practice-staff-bar'),
+          textDirection: direction,
+          textAlign: TextAlign.center,
+          style: monoText(
+            size: OstinatoType.caption,
+            color: OstinatoPalette.of(context).textMuted,
+          ),
+        ),
+      ),
+    );
     // Music runs left to right in every language, and so do its buttons.
     return Directionality(
       textDirection: TextDirection.ltr,
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          GlassIconButton(
-            key: const Key('practice-staff-previous'),
-            icon: '‹',
-            semanticLabel: uiText(context, PracticeStaffCopy.previousBar),
-            onTap: turn == null || bar == 0 ? null : () => turn(bar - 1),
-          ),
-          Flexible(
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: OstinatoSpace.xs),
-              // Turning a bar is spoken; a run is not read out bar by bar.
-              child: Semantics(
-                liveRegion: turn != null,
-                child: Text(
-                  pickup && bar == 0
-                      ? uiText(context, PracticeStaffCopy.pickup)
-                      : uiText(
-                          context,
-                          PracticeStaffCopy.barOf,
-                          values: {
-                            'v0': pickup ? bar : bar + 1,
-                            'v1': pickup ? bars - 1 : bars,
-                          },
-                        ),
-                  key: const Key('practice-staff-bar'),
-                  textDirection: direction,
-                  textAlign: TextAlign.center,
-                  style: monoText(
-                    size: OstinatoType.caption,
-                    color: OstinatoPalette.of(context).textMuted,
-                  ),
-                ),
-              ),
+      // Between the buttons a word of huge text was broken inside (O2-080).
+      child: hugeText(context)
+          ? Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                place,
+                Row(mainAxisSize: MainAxisSize.min, children: [previous, next]),
+              ],
+            )
+          : Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                previous,
+                Flexible(child: place),
+                next,
+              ],
             ),
-          ),
-          GlassIconButton(
-            key: const Key('practice-staff-next'),
-            icon: '›',
-            semanticLabel: uiText(context, PracticeStaffCopy.nextBar),
-            onTap: turn == null || bar == bars - 1 ? null : () => turn(bar + 1),
-          ),
-        ],
-      ),
     );
   }
 }

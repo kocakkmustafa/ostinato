@@ -524,6 +524,10 @@ void main() {
       lesson: catalog.lesson('gtr-s1-m01-02')!,
       checks: Checks05f(),
     ),
+    'two voices on a staff': () => V1LessonReaderScreen(
+      lesson: catalog.lesson('gtr-s4-m18-07')!,
+      checks: Checks05f(),
+    ),
     'result': () => PracticeResultScreen(
       lesson: catalog.lesson('gtr-s1-m03-01')!.lesson,
       score: PracticeScore.parse('4/4: q q q q | q q q q'),

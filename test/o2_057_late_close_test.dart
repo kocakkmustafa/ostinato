@@ -17,6 +17,8 @@ import 'package:ostinato/app/audio/practice_audio_lease.dart';
 import 'package:ostinato/app/audio/practice_audio_root.dart';
 
 import 'support/fake_practice_audio_port.dart';
+import 'support/largest_text.dart';
+import 'support/overflow_rig.dart' show loadRealFonts;
 
 const _ms20 = Duration(milliseconds: 20);
 const _blocked = PracticeAudioLeasePhase.blockedUnconfirmed;
@@ -623,6 +625,36 @@ void main() {
       await tester.tap(find.byKey(_recover));
       await tester.pumpAndSettle();
       expect(find.byKey(_recover), findsNothing);
+      await tester.pumpWidget(const SizedBox());
+      await tester.pumpAndSettle();
+    });
+
+    testWidgets('at the largest text the page scrolls to its button (O2-080)', (
+      tester,
+    ) async {
+      await loadRealFonts();
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = const Size(320, 480);
+      addTearDown(tester.view.reset);
+      tester.platformDispatcher.textScaleFactorTestValue = iosLargestText;
+      addTearDown(tester.platformDispatcher.clearAllTestValues);
+      final slow = _Slow();
+      await endClip(tester, slow.lease);
+      for (final tag in ['en', 'tr', 'de', 'fr', 'pl']) {
+        tester.platformDispatcher.localesTestValue = [Locale(tag)];
+        await tester.pump();
+        await shown(tester);
+        final retry = find.byKey(_recover);
+        expect(tester.takeException(), isNull, reason: tag);
+        expect(largestTextFaults(tester), isEmpty, reason: tag);
+        await tester.ensureVisible(retry);
+        await tester.pump();
+        expect(tester.getRect(retry).bottom, lessThanOrEqualTo(480));
+        expect(retry.hitTestable(), findsOneWidget, reason: tag);
+      }
+      slow.closing = false;
+      await tester.pump(const Duration(milliseconds: 50));
+      await shown(tester);
       await tester.pumpWidget(const SizedBox());
       await tester.pumpAndSettle();
     });
