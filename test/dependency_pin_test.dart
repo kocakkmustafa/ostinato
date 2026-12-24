@@ -46,7 +46,10 @@ import 'package:flutter_test/flutter_test.dart';
 // O2-057: core#122 (Danimarka 15, bilinmeyen ülke 18; yaşını hiç yazmamış
 // hesaba soru; `packages/` altında yalnız motion_account değişir). Bu pinle
 // yayımdan ÖNCE `20261222180000` göçü canlı olmalı; önceki pin a82ccbf.
-const String _corePin = '81ce82bf97b360f116bcb849da814e15e8a47576';
+// O2-058: core#134 (oturum geri yükleme sırası; `packages/` altında yalnız
+// motion_account değişir); arada core#120, #126, #129 ve #131-#133 yalnız
+// sunucu, araç, test ve belge. Göç koşulu aynen geçerli; önceki pin 81ce82b.
+const String _corePin = 'f48b17cf5966b72b047b355652a068ef8e27289f';
 const String _coreUrl = 'https://github.com/kocakkmustafa/motion-core.git';
 const String _coreVersion = '0.13.0'; // motion_core kilit sürümü
 const String _contentVersion = '0.1.0'; // motion_content kilit sürümü
