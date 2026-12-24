@@ -22,8 +22,6 @@ CASES = [
      "akor tidak tersedia, dan tidak ada data guru", "akor belum dibuat, dan belum ada data guru"),
     ("ko", "232fe4a287e6a045", "화음에 맞추는 단계가 없고", "화음에 맞추는 단계가 아직 없고"),
     ("zh-Hans", "232fe4a287e6a045", "未建立扫弦到和弦的对齐步骤", "尚未建立扫弦到和弦的对齐步骤"),
-    ("id", "8986dec9db2141dd", "tidak terhubung dalam versi ini", "belum dihubungkan dalam versi ini"),
-    ("zh-Hans", "8986dec9db2141dd", "本版本未连接骨架", "本版本尚未连接骨架"),
     ("id", "d3671006de7d2426", "peristiwa akor tidak ada", "peristiwa akor belum ada"),
     ("zh-Hans", "d3671006de7d2426", "没有步骤将它们映射为一个和弦事件", "尚无步骤将它们映射为一个和弦事件"),
     ("id", "dcc80d521759d7d1", "Latensi tidak dikalibrasi untuk", "Latensi belum dikalibrasi untuk"),

@@ -34,7 +34,8 @@ import 'package:ostinato/app/screens/lesson_demo_screen.dart';
 import 'package:ostinato/app/screens/lesson_locked_screen.dart';
 import 'package:ostinato/app/screens/lesson_scored_screen.dart';
 import 'package:ostinato/app/screens/library_screen.dart';
-import 'package:ostinato/app/screens/live_screen.dart';
+import 'package:ostinato/app/practice/camera/camera_hold_screen.dart';
+import 'package:ostinato/app/practice/camera/camera_lesson.dart';
 import 'package:ostinato/app/screens/onboarding_screen.dart';
 import 'package:ostinato/app/screens/review_screen.dart';
 import 'package:ostinato/app/tuner/tuner_controller.dart';
@@ -116,14 +117,16 @@ void main() {
       hue: hue,
     ),
     'review': () => ReviewScreenRoute(
-      discipline: guitar,
-      lesson: lesson(LessonKind.scored),
-      hue: hue,
+      disciplineId: guitar.id,
+      disciplineName: guitar.displayName,
+      lessonId: lesson(LessonKind.scored).id,
+      lessonName: lesson(LessonKind.scored).displayName,
+      instrumentGap: guitar.instrumentSpecificGap,
+      onDone: () {},
       summary: const SessionSummary(
         elapsedSeconds: 30,
         sampleCount: 100,
         outCount: 10,
-        history: <double>[3.0],
       ),
     ),
     'onboarding': () => OnboardingScreen(
@@ -131,11 +134,12 @@ void main() {
       store: InMemoryOnboardingStore(),
       onFinished: () {},
     ),
-    'live': () => LiveScreenRoute(
-      discipline: guitar,
-      lesson: lesson(LessonKind.scored),
-      hue: hue,
-      source: FakePoseSource(<double?>[3.0]),
+    'live': () => CameraHoldScreen(
+      title: 'A comfortable sitting position',
+      holdSeconds: 60,
+      lessonId: kSittingLessonId,
+      source: () => FakePoseSource(<double?>[3.0]),
+      contract: Future.value(repo.contractOrNull('guitar')!),
     ),
     'drill-hand': () => DrillScreen(
       drill: _lesson('gtr-s1-m01-03').practice.drill!,

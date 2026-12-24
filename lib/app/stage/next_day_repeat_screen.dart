@@ -496,7 +496,7 @@ class _RepeatRunScreenState extends State<_RepeatRunScreen> {
                   progress: host.progress,
                   stageMode: true,
                   tuningCardSeen: true,
-                  cameraLessonsOpen: false,
+                  mirrorCard: false,
                   ghostLevel: widget.unaided ? GhostLevel.independent : null,
                   controllerFactory: host.controllerFactory,
                   setupStore: host.setupStore,

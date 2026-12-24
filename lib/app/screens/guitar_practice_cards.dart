@@ -57,27 +57,39 @@ class NoteObservationCard extends StatelessWidget {
   );
 }
 
+/// Opens one lesson of the guitar course over its list, with the same weekly
+/// goal wiring as the course itself (O2-078: the posture pages end here).
+Future<void> openGuitarLesson(BuildContext context, String lessonId) =>
+    Navigator.of(context).push<void>(
+      MaterialPageRoute<void>(
+        builder: (_) => V1PracticeListScreen(
+          openLessonId: lessonId,
+          onSessionFinished: _weeklyGoal(
+            AccountScope.maybeOf(context)?.currentUserId,
+          ),
+        ),
+      ),
+    );
+
+/// F5.2: a measured run counts toward the weekly goal (≥60 s listening,
+/// ≥1 heard note). A failed write must not interrupt the result screen.
+void Function(PracticeSessionFinished) _weeklyGoal(String? accountId) =>
+    (e) => WeeklyGoalStore(accountUserId: accountId)
+        .recordPracticeSession(
+          MeasuredPracticeSession(
+            course: PracticeCourse.guitar,
+            activeDuration: e.activeDuration,
+            heardEvents: e.heardEvents,
+            lessonId: e.lessonId,
+          ),
+        )
+        .then<void>((_) {}, onError: (_) {});
+
 /// Ölçülü pratik kartı (v1 metni C1, kurucu 2026-11-01): gitar sayfasının
 /// birincil kartı. Düğme ilk geçilmemiş açık dersi doğrudan açar; ikinci
 /// düğme v1 kursunun tam listesini (seviye → modül → ders) açar.
 class MeasuredPracticeCard extends StatelessWidget {
   const MeasuredPracticeCard({super.key});
-
-  /// F5.2: a measured run counts toward the weekly goal (≥60 s listening,
-  /// ≥1 heard note). A failed write must not interrupt the result screen.
-  static void Function(PracticeSessionFinished) _weeklyGoal(
-    String? accountId,
-  ) =>
-      (e) => WeeklyGoalStore(accountUserId: accountId)
-          .recordPracticeSession(
-            MeasuredPracticeSession(
-              course: PracticeCourse.guitar,
-              activeDuration: e.activeDuration,
-              heardEvents: e.heardEvents,
-              lessonId: e.lessonId,
-            ),
-          )
-          .then<void>((_) {}, onError: (_) {});
 
   @override
   Widget build(BuildContext context) {

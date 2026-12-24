@@ -60,7 +60,7 @@ APK yolu Flutter varsayılanıdır; çıktıda görülen yol kullanılır. APK c
 
 ## 4. Bayraklar (K1): artık cihaz günü bayrağı yok
 
-O2-072, O2-073 ve O2-074 ile sahne, azalan rehberler ve ilk üç dakika ürünün kendisidir; üç anahtar ve üç `--dart-define` silindi. Tek profil derlemesi mağazaya gidenle aynı yüzeyleri gösterir. `lib/app/ostinato_release_policy.dart` içinde kapalı kalanlar (`ostinatoListenTryFixRepeatOpen`, kamera, eşitleme, veli izni) define ile açılmaz. Kodda kalan `fromEnvironment` kullanımları Supabase adresi/anahtarı ve `OSTINATO_FAKE_MIC`'tir.
+O2-072, O2-073 ve O2-074 ile sahne, azalan rehberler ve ilk üç dakika ürünün kendisidir; üç anahtar ve üç `--dart-define` silindi. Tek profil derlemesi mağazaya gidenle aynı yüzeyleri gösterir. `lib/app/ostinato_release_policy.dart` içinde kapalı kalanlar (`ostinatoListenTryFixRepeatOpen`, eşitleme, veli izni) define ile açılmaz. Kodda kalan `fromEnvironment` kullanımları Supabase adresi/anahtarı ve `OSTINATO_FAKE_MIC`'tir.
 
 ## 5. ENGEL listesi (imza / hesap gerektiren adımlar)
 

@@ -71,11 +71,11 @@ class PracticeLoopScreen extends StatefulWidget {
     this.startHost,
     this.onRunRecorded,
     this.resultHost,
-    this.cameraLessonsOpen = ostinatoCameraLessonsOpen,
+    this.mirrorCard = true,
     this.mirrorCamera,
   });
 
-  final bool cameraLessonsOpen; // OST-074 mirror card; false = none
+  final bool mirrorCard; // OST-074; false = none (a level test's part)
   final MirrorCameraFactory? mirrorCamera;
 
   /// OST-UX-05d: called once the finished run's store write is over (done or

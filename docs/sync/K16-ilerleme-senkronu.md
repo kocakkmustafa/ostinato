@@ -11,7 +11,7 @@ canlı deploy görev emri bekler.
 | Veri | Yer ve biçim | Kapsam |
 |---|---|---|
 | Gitar kursu ilerlemesi | `lib/app/guitar_journey_progress.dart` → `<AppSupport>/accounts/<uuid>/guitar_journey_progress.v1.json` (`schemaVersion: 1`, `records[]`) | Anahtar `contentVersion\|lessonId` (`progressVersionFor` revizyonu dahil). Alanlar: `seenAt`, `practicedAt`, `practiceCount`, `selfReportedCompletedAt`, `evidence: self_report_only`. Tek yazma yeri `record()`; tamamlama için en az bir pratik şart. |
-| Seans geçmişi | `lib/app/session_store.dart` → aynı dizinde `sessions.jsonl` (`v: 1`) | Kamera oturumu özeti (`elapsedSeconds`, `sampleCount`, `outCount`). Kamera pratiği bu sürümde kapalı. |
+| Seans geçmişi | `lib/app/session_store.dart` → `camera_summaries/<hesap ya da local>.jsonl` (`v: 1`; O2-078: cihaz yedeği dışında) | Kamera oturumu özeti (`elapsedSeconds`, `sampleCount`, `outCount`). Yalnız oturuş dersinin kamera bölümü yazar (O2-078). |
 | Seri (streak) | **Yok.** | Yalnız son `practicedAt` tutuluyor; gün geçmişi yok. |
 | Ayarlar | `ostinato.theme.v1.json`, `ostinato.locale.v1.json`, `onboarding-v1.done`, `ostinato.age_gate.v1.json` | Cihaz düzeyi, hesapsız kök dizin. |
 | Üyelik cevabı (OST-083) | `lib/app/membership_record_store.dart` → `<AppSupport>/ostinato.membership.v1.json` (`schemaVersion: 1`, `record{userId, app, active, anyActive, verifiedAt}`) | Core'un son sunucu-doğrulamalı cevabı; ağa çıkmaz, ilerleme değildir. Çıkışta, hesap değişiminde ve hesap silmede silinir. |
@@ -67,7 +67,7 @@ girmeyeceği ⚠️ kurucu kararıdır (öneri: v1'de yok, konuk verisi yerelde 
 pratik sayacı, §3).
 
 **Asla senkronlanmaz:** ses, video, kamera karesi, ham açı/Hz/cents ölçümü,
-`sessions.jsonl` seans özetleri (`sampleCount`/`outCount` ölçümden türer),
+`camera_summaries/` kamera özetleri (`sampleCount`/`outCount` ölçümden türer),
 yaş kapısı, tema/dil/onboarding ayarları, cihaz modeli, reklam kimliği.
 Seri yok; ileride eklenirse senkronlanan `practicedAt`'ten değil, ayrıca
 onaylanacak bir "pratik günleri" kümesinden türetilir.
@@ -178,7 +178,7 @@ edilmez", `docs/store/account-data-safety-draft.md`) o sürümde değişir.
 |---|---|
 | `ios/Runner/PrivacyInfo.xcprivacy` | `NSPrivacyCollectedDataTypeProductInteraction` (Linked=true, Tracking=false, App Functionality) eklenir; yedi tür → sekiz. `tools/validate_privacy_manifest.py` beklentisi aynı PR'da. |
 | App Store Connect App Privacy | Usage Data → Product Interaction; kimliğe bağlı; izleme yok. |
-| Play Data safety | App activity → App interactions; zorunlu değil (senkron isteğe bağlı/hesapla); aktarımda şifreli; silme talep edilebilir. |
+| Play Data safety | App activity → App interactions; zorunlu (son kullanım günü kapatılamaz, PRIVACY-DECLARATIONS-2.0 satır 23; senkronun kendisi isteğe bağlı); aktarımda şifreli; silme talep edilebilir. |
 | `docs/store/account-data-safety-draft.md` | İlerleme satırı "Evet, Motion hesabına" olarak güncellenir; seans geçmişi satırı "Hayır" kalır. |
 | Gizlilik politikası sayfası | Ders ilerlemesi, amaç, saklama ve silme. |
 

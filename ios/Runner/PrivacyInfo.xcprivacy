@@ -16,12 +16,12 @@
 	     2026-11-02 (v1 mağaza gönderimi): cihaz kimliği (DeviceID) ve ürün
 	     etkileşimi (ProductInteraction) de beyanlı — kullanıcıya bağlı, izleme
 	     yok, yalnız uygulama işlevi.
-	     2026-12-02 (OST-164) ProductInteraction GEREKÇESİ: bu tür bilinçli
-	     FAZLA beyandır (eksik beyan ret nedeni, fazla beyan zarar vermez).
-	     Yazılı kaynak K16 tasarımıdır (docs/sync/K16-ilerleme-senkronu.md:169,
-	     ders ilerlemesi senkronu açılınca eklenecek). Bu kodda senkron KAPALI
-	     (ostinatoProgressSyncAvailable=false, lib/app/ostinato_release_policy.dart)
-	     ve ağ çağrısı yok; yani bugün ürün etkileşimi cihaz dışına çıkmıyor.
+	     2026-12-24 (O2-078) ProductInteraction GEREKÇESİ: sunucu, üyelik sorusu
+	     geldiğinde hesabın bu uygulamayı kullandığı son günü yazar (Core
+	     motion_account_app_days; geçmiş yok). Sunucu parçası henüz canlıda
+	     değil; canlıya çıkınca bu tür fazla beyan olmaz. İkinci kaynak K16
+	     senkronudur (docs/sync/K16-ilerleme-senkronu.md:179), bu kodda KAPALI
+	     (ostinatoProgressSyncAvailable, lib/app/ostinato_release_policy.dart).
 	     Deneme defteri (motion_trial_ledger) satın alma kaydı olarak
 	     PurchaseHistory altında beyanlıdır. Türü kaldırmak Apple sınıflandırma
 	     ve hukuk (OST-018) kararıdır, bu yorumun işi değil: kaldırılırsa

@@ -1,7 +1,8 @@
-// O2-096: guitar lessons 2 and 3 (and every other camera lesson) explained
-// where to put the phone while this build does not run the camera part. The
-// page now fits the build: with the camera part closed nothing on it speaks of
-// the camera or the phone, except the one line that says the check is not here.
+// O2-096: a camera lesson whose camera part this build does not run says
+// nothing about the camera or the phone, except the one line that says the
+// check is not here. Since O2-078 the two guitar lessons run their camera
+// part; their page names the camera as optional. The piano and voice lessons
+// (written, not bundled) keep the page without the camera.
 import 'dart:convert';
 import 'dart:io';
 
@@ -53,7 +54,6 @@ void main() {
   Future<List<String>> texts(
     WidgetTester tester,
     V1CourseLesson lesson, {
-    required bool open,
     required String locale,
   }) async {
     tester.view.physicalSize = const Size(1200, 6000);
@@ -62,10 +62,9 @@ void main() {
     await tester.pumpWidget(
       practiceHost(
         V1LessonReaderScreen(
-          key: ValueKey('${lesson.id}$open$locale'),
+          key: ValueKey('${lesson.id}$locale'),
           lesson: lesson,
           checks: _NoChecks(),
-          cameraLessonsOpen: open,
         ),
         locale: locale,
       ),
@@ -77,23 +76,28 @@ void main() {
     ];
   }
 
-  test('every camera lesson has a page without the camera', () {
-    expect(
-      lessons.map((l) => l.id),
-      containsAll(['gtr-s1-m01-02', 'gtr-s1-m01-03']),
-    );
+  List<V1CourseLesson> closed() => [
+    for (final l in lessons)
+      if (!v1CameraLessons.containsKey(l.id)) l,
+  ];
+
+  test('a camera lesson has a page without the camera exactly when the build '
+      'does not run its camera part', () {
     expect(lessons, hasLength(5));
+    expect(closed(), hasLength(3));
     for (final l in lessons) {
-      expect(l.lesson.practice.withoutCamera, isNotNull, reason: l.id);
+      expect(
+        l.lesson.practice.withoutCamera,
+        v1CameraLessons.containsKey(l.id) ? isNull : isNotNull,
+        reason: l.id,
+      );
     }
   });
 
   for (final locale in ['en', 'tr']) {
-    testWidgets('$locale, camera part closed: no phone, no camera', (
-      tester,
-    ) async {
-      for (final l in lessons) {
-        final shown = await texts(tester, l, open: false, locale: locale);
+    testWidgets('$locale, no camera part: no phone, no camera', (tester) async {
+      for (final l in closed()) {
+        final shown = await texts(tester, l, locale: locale);
         final about = [
           for (final t in shown)
             if (_device[locale]!.hasMatch(t)) t,
@@ -108,42 +112,44 @@ void main() {
       }
     });
 
-    testWidgets('$locale, camera part open: the page explains the phone', (
+    testWidgets('$locale, guitar: the camera is there and optional', (
       tester,
     ) async {
-      // Only a lesson whose camera part the build can run has an open page.
-      final run = [
+      final guitar = [
         for (final l in lessons)
           if (v1CameraLessons.containsKey(l.id)) l,
       ];
-      expect(run, hasLength(2));
-      // The others keep the page without the camera, also with the part open.
-      for (final l in lessons.where((l) => !run.contains(l))) {
-        final shown = await texts(tester, l, open: true, locale: locale);
-        final task = l.lesson.practice.withoutCamera!.task;
+      expect(guitar.map((l) => l.id).toSet(), {
+        'gtr-s1-m01-02',
+        'gtr-s1-m01-03',
+      });
+      for (final l in guitar) {
+        final shown = await texts(tester, l, locale: locale);
         expect(
-          shown,
-          contains(locale == 'en' ? task.en : task.tr),
+          shown.where(
+            (t) => t.contains(
+              locale == 'en' ? 'not in this build' : 'sürümde yok',
+            ),
+          ),
+          isEmpty,
           reason: l.id,
         );
-      }
-      for (final l in run) {
-        final shown = await texts(tester, l, open: true, locale: locale);
-        for (final i in l.lesson.practice.withoutCamera!.hide) {
-          final p = l.lesson.explanation[i];
-          expect(
-            shown.any((t) => t.contains(locale == 'en' ? p.en : p.tr)),
-            isTrue,
-            reason: '${l.id} $i',
-          );
-        }
+        expect(
+          shown.where(
+            (t) => t.contains(locale == 'en' ? 'optional' : 'isteğe'),
+          ),
+          isNotEmpty,
+          reason: l.id,
+        );
+        final task = l.lesson.practice.task;
+        expect(shown, contains(locale == 'en' ? task.en : task.tr));
       }
     });
   }
 
   test('a lesson that names a line it does not have is refused', () {
     Map<String, dynamic> raw() =>
-        jsonDecode(File('content/v1/gtr/gtr-s1-m01-02.json').readAsStringSync())
+        jsonDecode(File('content/v1/pno/pno-s1-m01-01.json').readAsStringSync())
             as Map<String, dynamic>;
     expect(V1Lesson.fromJson(raw()).practice.withoutCamera!.hide, [3, 4, 5]);
 

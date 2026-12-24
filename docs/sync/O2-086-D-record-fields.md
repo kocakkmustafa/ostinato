@@ -46,7 +46,7 @@ At most one entry per `criteria` (int, from 1); `bpm` in beats per minute; count
 | Case | Result |
 |---|---|
 | Reinstall, file lost or damaged, guest reset | New id. A count that was sent before comes back with the server record. |
-| Backup restored on a second phone (the Android rules do not exclude this file: `backup_rules.xml:12-19`, `data_extraction_rules.xml`, both in `android/app/src/main/res/xml/`; iOS not verified) | Both phones have one id. The larger count wins: a lower limit, never too many. A phone that receives a higher count for its own id than it holds takes a new id for later runs. |
+| Backup restored on a second phone (the Android rules do not exclude this file: `backup_rules.xml:15-23`, `data_extraction_rules.xml`, both in `android/app/src/main/res/xml/`; iOS not verified) | Both phones have one id. The larger count wins: a lower limit, never too many. A phone that receives a higher count for its own id than it holds takes a new id for later runs. |
 | Account change | The other folder, the other id. Nothing moves. |
 | Guest work added to an account | The guest id's entries join the map; adding twice changes nothing. Two bases give the larger. Limit: guest work added to two accounts puts the same guest id in both. |
 | Missing or malformed id | New id. Never a reason to set the file aside. |

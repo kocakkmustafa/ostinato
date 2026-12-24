@@ -153,7 +153,7 @@ void main() {
       file(name).writeAsStringSync('{ half');
       await open(t, app());
       expectLines([SettingsCopy.progressQuarantined]);
-      expect(file('$name.corrupt-2026-12-22').readAsStringSync(), '{ half');
+      expect(file('device_only/damaged/local/$name.corrupt-2026-12-22').readAsStringSync(), '{ half');
       await dispose05f(t, rig);
     });
   }
@@ -298,7 +298,7 @@ void main() {
       ),
     );
     await pumpUntilTrue(t, () => asked == 1, 'the membership is asked');
-    expect(file('$_progressFile.corrupt-2026-12-22').existsSync(), isTrue);
+    expect(file('device_only/damaged/local/$_progressFile.corrupt-2026-12-22').existsSync(), isTrue);
     user.value = 'u1';
     await t.pump();
     answer.complete(true);

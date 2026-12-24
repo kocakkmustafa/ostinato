@@ -127,7 +127,7 @@ void main() {
         expect(find.textContaining('does not grade'), findsNothing);
         expect(find.textContaining('puanlamaz'), findsNothing);
         // YENİ-20: tek perde; veri ve sağlık beyanları aynı ekranda.
-        expect(find.text(t(V1HomeCopy.cameraBodyOff)), findsOneWidget);
+        expect(find.text(t(V1HomeCopy.cameraBody)), findsOneWidget);
         expect(find.text(t(V1HomeCopy.micBody)), findsOneWidget);
         // Store review 2026-11-02 (screen 03): sync is closed in this
         // release, so the card must not promise account sync.
@@ -168,18 +168,18 @@ void main() {
         expect(
           find.textContaining(
             language == 'tr'
-                ? 'canlı kamera duruş pratiği kapalıdır'
-                : 'Live camera posture practice is closed',
+                ? 'canlı kamera duruş pratiği'
+                : 'Live camera posture practice',
           ),
-          findsOneWidget,
+          findsNothing,
         );
         expect(
           find.textContaining(
             language == 'tr'
-                ? 'Ham video bu cihazda saklanmaz ve cihazdan çıkmaz'
-                : 'Raw video is never stored on this device',
+                ? 'Ham video'
+                : 'Raw video',
           ),
-          findsOneWidget,
+          findsNothing,
         );
         expect(tester.takeException(), isNull);
       },
