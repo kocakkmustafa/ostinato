@@ -3,7 +3,12 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ostinato/app/app_message_ids.dart';
+import 'package:ostinato/app/curriculum/v1_lesson.dart';
+import 'package:ostinato/app/voice/voice_backing.dart';
 import 'package:ostinato/app/voice/voice_copy.dart';
+import 'package:ostinato/app/voice/voice_drill_copy.dart';
+import 'package:ostinato/app/voice/voice_parts.dart';
+import 'package:ostinato/app/voice/voice_task.dart';
 
 import 'support/l10n_union.dart';
 
@@ -184,7 +189,8 @@ const Map<String, (String, Map<String, String>)> _words = {
       'tr': r'iyileştir|tedavi|sağlık|sesi(ni)? (koru|güçlendir)',
       'de': r'\bheil(t|en|ung)|gesund|schütz|vorbeug|\bstärk(t|en)\b',
       'es-419': r'\bcura|sanar|salud|proteg|previen|fortalec',
-      'fr': r'guéri|santé|protèg|protég|prévien|renforce[rz]? (ta|la|votre) voix',
+      'fr':
+          r'guéri|santé|protèg|protég|prévien|renforce[rz]? (ta|la|votre) voix',
       'it': r'guari|\bcura\b|salute|protegg|previen|rafforz',
       'pt-BR': r'\bcura|saúde|proteg|previn|previne|fortalec',
       'pl': r'leczy|zdrow|chroni|zapobieg|wzmacni',
@@ -216,8 +222,7 @@ const Map<String, (String, Map<String, String>)> _words = {
   ),
 };
 
-/// These still wait for the second voice of O2-158; the course is closed until
-/// then. The number may only fall.
+/// The number may only fall. Each of them has its second sound, see below.
 const _openAccompaniment = 7;
 
 void main() {
@@ -233,6 +238,8 @@ void main() {
   ];
   final screen = <_Text>[
     for (final (en, tr) in VoiceCopy.all) (where: 'VoiceCopy', en: en, tr: tr),
+    for (final (en, tr) in VoiceDrillCopy.all)
+      (where: 'VoiceDrillCopy', en: en, tr: tr),
   ];
   final all = [...lessons, ...sungEar, ...screen];
 
@@ -260,7 +267,11 @@ void main() {
       'Vibrato follows by itself.',
       'The peak is at least 3 dB louder.',
     ]) {
-      expect(english([(where: 'old', en: old, tr: '')]), isNotEmpty, reason: old);
+      expect(
+        english([(where: 'old', en: old, tr: '')]),
+        isNotEmpty,
+        reason: old,
+      );
     }
   });
 
@@ -309,12 +320,44 @@ void main() {
     );
   });
 
+  test('a second sound or a click is only named where the app plays one', () {
+    final second = RegExp(r'\b(drone|accompaniment|other voice)\b');
+    // Not the sound: "no click", a hard click at the start of a note.
+    final click = RegExp(r'(?<![Nn]o |hard )\bclicks?\b(?! at the start)');
+    for (final t in lessons) {
+      final id = t.where.split(' ').first;
+      final lesson = V1Lesson.fromJson(
+        jsonDecode(File('content/v1/voc/$id.json').readAsStringSync()),
+      );
+      // The parts of a test have their own sounds.
+      final parts = VoiceTestPart.of(id);
+      if (second.hasMatch(t.en)) {
+        expect(
+          VoiceBacking.of(id) != null || parts.any((p) => p.key == 'harmony'),
+          isTrue,
+          reason: '${t.where}: ${t.en}',
+        );
+      }
+      if (click.hasMatch(t.en)) {
+        expect(
+          parts.isEmpty
+              ? VoiceTask.of(lesson)?.hasClick
+              : parts.any((p) => p.click && p.kind == VoiceTaskKind.line),
+          isTrue,
+          reason: '${t.where}: ${t.en}',
+        );
+      }
+    }
+  });
+
   test('every claim that stays has its source written down', () {
     final written = {
       for (final line in File(
         'docs/v1-curriculum/VOICE-CLAIMS.md',
       ).readAsLinesSync())
-        if (RegExp(r'^\| [HTMO]\d \| (.+) \| s\d-\S+( \+\d+)? \|$').firstMatch(line)
+        if (RegExp(
+              r'^\| [HTMO]\d \| (.+) \| s\d-\S+( \+\d+)? \|$',
+            ).firstMatch(line)
             case final m?)
           m[1]!.replaceAll(r'\|', '|'),
     };
@@ -326,8 +369,10 @@ void main() {
     final rows = File('docs/v1-curriculum/VOICE-CLAIMS.md').readAsLinesSync();
     final kinds = {
       for (final line in rows)
-        if (RegExp(r'^\| ([HTMO]\d) \| .+ \| .*(\[S\d+\]|own|lib/|same files|'
-                r'lesson `|Open)').firstMatch(line)
+        if (RegExp(
+              r'^\| ([HTMO]\d) \| .+ \| .*(\[S\d+\]|own|lib/|same files|'
+              r'lesson `|Open)',
+            ).firstMatch(line)
             case final m? when !line.contains(RegExp(r'\| s\d-')))
           m[1]!,
     };

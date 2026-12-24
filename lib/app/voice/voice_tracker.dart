@@ -4,9 +4,11 @@ import 'dart:math' as math;
 import 'package:flutter/foundation.dart';
 import 'package:ostinato_audio/ostinato_audio.dart';
 
+import '../audio/audio_capture_channel.dart';
 import '../audio/audio_continuity.dart';
 import '../audio/audio_input_controller.dart';
 import '../audio/practice_audio_root.dart';
+import '../practice/loop/metronome.dart';
 import 'voice_judge.dart';
 
 enum VoicePhase {
@@ -27,6 +29,9 @@ enum VoicePhase {
   unavailable,
 }
 
+/// Beats per minute, and beats in a bar.
+typedef VoiceTrackerClick = ({double bpm, int perBar});
+
 /// The pitch line of a singing voice, on the microphone path of the tuner
 /// (`lib/app/audio/`). Sound lives only in a small buffer in memory and is
 /// zeroed when dropped; nothing is recorded, stored or sent. The clock of the
@@ -42,6 +47,9 @@ final class VoiceTracker extends ChangeNotifier {
 
   static const int sampleRate = 44100;
   static const int routeResolveMs = 2000;
+
+  /// Without an answer of the click by then the line goes on in silence.
+  static const Duration clickTimeout = Duration(seconds: 2);
 
   /// Readings are taken at half the rate, over 93 ms every 23 ms.
   static const int _window = 2048;
@@ -70,6 +78,13 @@ final class VoiceTracker extends ChangeNotifier {
   double? _carry;
   int? _firstUs;
   int _halfStart = 0;
+  VoiceTrackerClick? _click;
+
+  /// When the first click is heard, on the clock of the sound; the line starts
+  /// there, not at the first chunk.
+  int? _clickUs;
+  bool _clickAsked = false;
+  int _run = 0;
   bool _active = false, _routeKnown = false, _disposed = false;
 
   bool get isActive => _active;
@@ -99,6 +114,7 @@ final class VoiceTracker extends ChangeNotifier {
   Future<void> start({
     required double countIn,
     double? length,
+    VoiceTrackerClick? click,
     PracticeAudioCaptureAction? captureAction,
   }) async {
     if (!canStart) {
@@ -109,6 +125,11 @@ final class VoiceTracker extends ChangeNotifier {
     _curve.clear();
     _countIn = countIn;
     _length = length;
+    // Only the app's own microphone can play a click while it listens.
+    _click = _source is AudioInputController ? click : null;
+    _clickAsked = false;
+    _clickUs = null;
+    _run++;
     now = -countIn;
     _routeKnown = false;
     _active = true;
@@ -117,7 +138,13 @@ final class VoiceTracker extends ChangeNotifier {
     _status ??= _source.status.listen(_onStatus);
     _chunks ??= _source.chunks.listen(_onChunk);
     if (_source case final AudioInputController own) {
-      await own.start(sampleRate: sampleRate, captureAction: captureAction);
+      await own.start(
+        sampleRate: sampleRate,
+        captureAction: captureAction,
+        sessionMode: _click == null
+            ? AudioSessionMode.recordOnly
+            : AudioSessionMode.playAndRecord,
+      );
     } else {
       captureAction?.retire();
       await _source.start(sampleRate: sampleRate);
@@ -192,9 +219,17 @@ final class VoiceTracker extends ChangeNotifier {
       }
       return;
     }
+    if (_click case final click?) {
+      if (!_clickAsked) {
+        _clickAsked = true;
+        unawaited(_startClick(click, rate));
+      }
+      // The line starts with the first click.
+      if (phase == VoicePhase.starting && _clickUs == null) return;
+    }
     if (phase == VoicePhase.starting) {
       phase = VoicePhase.countIn;
-      _firstUs = null;
+      _firstUs = _clickUs;
     }
     final first = _firstUs ??= chunk.tStartUs;
     final half = rate / 2;
@@ -231,6 +266,46 @@ final class VoiceTracker extends ChangeNotifier {
       phase = VoicePhase.singing;
     }
     _notify();
+  }
+
+  Future<void> _startClick(VoiceTrackerClick click, int rate) async {
+    final run = _run;
+    final own = _source as AudioInputController;
+    final plan = MetronomePlan(
+      bpm: click.bpm,
+      sampleRate: rate,
+      beatsPerBar: click.perBar,
+    );
+    final clicks = MetronomeClicks.forSampleRate(rate);
+    MetronomeAnchor? anchor;
+    try {
+      // Not waited for when the click cannot start: no error of its own.
+      final first = own.metronomeAnchors.first..ignore();
+      await own.startMetronome(
+        MetronomeStreamRequest(
+          sampleRate: rate,
+          framesPerBeat: plan.framesPerBeat,
+          beatsPerBar: plan.beatsPerBar,
+          accent: clicks.accent,
+          beat: clicks.beat,
+        ),
+      );
+      anchor = await first.timeout(clickTimeout);
+    } on Object {
+      // No click: the line and the count-in go on without it.
+    }
+    if (_disposed || !_active || run != _run) return;
+    if (anchor == null) {
+      _click = null;
+      // One that did start, but told no time, would tick beside the line.
+      try {
+        await own.stopMetronome();
+      } on Object {
+        // It was not running.
+      }
+    } else {
+      _clickUs = anchor.anchorUs + anchor.outputLatencyUs;
+    }
   }
 
   void _read(List<double> samples, int rate) {

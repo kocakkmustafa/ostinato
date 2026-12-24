@@ -41,7 +41,13 @@
       "en": "Read four new four-bar lines, one after another. For each line: place the hand in G position, take 30 seconds to scan it and clap its rhythm, then play it once with the click at ♩=60. The lines use G position in either hand, in 4/4, with quarters, halves, a dotted half, eighth pairs and rests.",
       "tr": "Dört yeni dört ölçülük diziyi art arda oku. Her dizide: eli Sol konumuna yerleştir, 30 saniye göz at ve ritmini alkışla, sonra ♩=60'ta klikle bir kez çal. Diziler iki elden birinde Sol konumunu, 4/4'ü; dörtlük, ikilik, noktalı ikilik, sekizlik çiftleri ve susları kullanır."
     },
-    "tempo": { "open": 60, "target": 60 },
+    "tempo": { "open": 50, "target": 60 },
+    "line": {
+      "form": "readingG",
+      "bars": 4,
+      "lines": 4,
+      "derivedFrom": "Görev metni: satırın elleri, konumu, ölçüsü ve nota süreleri."
+    },
     "pass": { "levelDefault": true }
   },
   "fallback": "selfCheck",

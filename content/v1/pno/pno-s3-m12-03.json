@@ -7,8 +7,8 @@
   },
   "explanation": [
     {
-      "en": "The app measures the notes and their timing with the microphone. It does not measure the pedal yet: you check that yourself with the checklist.",
-      "tr": "Uygulama mikrofonla notaları ve zamanlamalarını ölçer. Pedalı henüz ölçmez: onu kontrol listesiyle sen kontrol edersin."
+      "en": "The microphone can't judge this line, because the pedal lets the notes sound into each other. A connected keyboard shows the keys you play. The app doesn't measure the pedal: you check that yourself with the checklist.",
+      "tr": "Mikrofon bu diziyi değerlendiremez, çünkü pedal notaların birbirinin içine tınlamasını sağlar. Bağlı bir klavye çaldığın tuşları gösterir. Uygulama pedalı ölçmez: onu kontrol listesiyle sen kontrol edersin."
     },
     {
       "en": "Legato pedalling joins notes your fingers cannot join. The pedal changes just after the new note, not with it.",
@@ -38,8 +38,8 @@
     "measurement": ["M", "Ö"],
     "engineSteps": ["A6", "A3"],
     "task": {
-      "en": "Play C4 D4 | E4 F4 | G4 E4 | D4 C4 in half notes with right-hand finger 3 only, at ♩=60. Press the pedal after the first note. On every next note: play, lift the pedal, press it again. Lift the pedal at the end of bar 4. The microphone checks the notes and their timing. Then tick the pedal checklist.",
-      "tr": "Do4 Re4 | Mi4 Fa4 | Sol4 Mi4 | Re4 Do4'ü ikiliklerle, yalnız sağ el 3. parmakla ♩=60'ta çal. İlk notadan sonra pedala bas. Sonraki her notada: çal, pedalı kaldır, yeniden bas. 4. ölçünün sonunda pedalı kaldır. Mikrofon notaları ve zamanlamalarını kontrol eder. Sonra pedal kontrol listesini işaretle."
+      "en": "Play C4 D4 | E4 F4 | G4 E4 | D4 C4 in half notes with right-hand finger 3 only, at ♩=60. Press the pedal after the first note. On every next note: play, lift the pedal, press it again. Lift the pedal at the end of bar 4. Then tick the pedal checklist.",
+      "tr": "Do4 Re4 | Mi4 Fa4 | Sol4 Mi4 | Re4 Do4'ü ikiliklerle, yalnız sağ el 3. parmakla ♩=60'ta çal. İlk notadan sonra pedala bas. Sonraki her notada: çal, pedalı kaldır, yeniden bas. 4. ölçünün sonunda pedalı kaldır. Sonra pedal kontrol listesini işaretle."
     },
     "hands": {
       "right": "4/4: C4_:h D4_:h | E4_:h F4_:h | G4_:h E4_:h | D4_:h C4_:h"

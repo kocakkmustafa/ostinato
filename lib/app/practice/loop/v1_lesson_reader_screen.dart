@@ -14,6 +14,11 @@ import '../../tuner/tuner_guidance.dart' show kDefaultTunerToleranceCents;
 import '../../tuner/tuner_screen.dart' show openTuner;
 import '../../tuner/tunings.dart';
 import '../../design/ostinato_tokens.dart';
+import '../../midi/midi_keyboard_host.dart';
+import '../../piano/piano_copy.dart';
+import '../../piano/piano_reading_lines.dart';
+import '../../piano/piano_task.dart';
+import '../../piano/piano_task_screen.dart';
 import '../../retention/weekly_goal.dart';
 import '../../retention/weekly_goal_store.dart';
 import '../../screens/settings_copy.dart';
@@ -37,6 +42,10 @@ import '../../test_flow/test_flow_copy.dart';
 import '../../test_flow/test_flow_screen.dart';
 import '../../test_flow/test_flow_store.dart';
 import '../../voice/voice_copy.dart';
+import '../../voice/voice_drill_copy.dart';
+import '../../voice/voice_drill_screen.dart';
+import '../../voice/voice_parts.dart';
+import '../../voice/voice_parts_screen.dart';
 import '../../voice/voice_rules.dart';
 import '../../voice/voice_session.dart' show VoiceOutcome;
 import '../../voice/voice_task.dart';
@@ -74,6 +83,7 @@ class V1LessonReaderScreen extends StatefulWidget {
     this.courseState,
     this.wayBack,
     this.voiceScreen,
+    this.voiceDrillScreen,
   });
 
   final V1CourseLesson lesson;
@@ -113,6 +123,10 @@ class V1LessonReaderScreen extends StatefulWidget {
   final Future<VoiceOutcome?> Function(BuildContext context, VoiceTask task)?
   voiceScreen;
 
+  /// Opens the questions of a voice lesson (O2-158) and says whether a round
+  /// was passed; defaults to the real screen.
+  final Future<bool?> Function(BuildContext context)? voiceDrillScreen;
+
   @override
   State<V1LessonReaderScreen> createState() => _V1LessonReaderScreenState();
 }
@@ -142,7 +156,7 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
   bool _saveFailed = false;
   bool _tunerMissed = false;
 
-  /// A camera lesson's question part passed on this screen (K8).
+  /// The question part of a camera (K8) or voice lesson passed here.
   bool _drillPassed = false;
 
   /// O2-155: the sung part of a voice lesson, behind its safety gate.
@@ -156,15 +170,24 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
     final VoiceOutcome? outcome;
     if (open != null) {
       outcome = await open(context, task);
+    } else if (!ostinatoVoiceInBuild) {
+      return;
     } else {
       final checks = await widget.checks.load();
       if (!mounted) return;
       outcome = await Navigator.of(context).push<VoiceOutcome>(
         MaterialPageRoute(
-          builder: (_) => VoiceTaskScreen(
-            task: task,
-            stopSignalsPassed: checks[kVoiceBeforeFirstHum] != null,
-          ),
+          builder: (_) {
+            final signals =
+                checks[kVoiceBeforeFirstHum]?.evidence ==
+                V1CheckEvidence.drillPass;
+            return VoiceTestPart.of(_l.id).isEmpty
+                ? VoiceTaskScreen(task: task, stopSignalsPassed: signals)
+                : VoicePartsScreen(
+                    lesson: _l.lesson,
+                    stopSignalsPassed: signals,
+                  );
+          },
         ),
       );
     }
@@ -180,16 +203,56 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
     }
   }
 
+  /// O2-164: the written keys of a piano lesson, played on a page of their own.
+  late final PianoTask? _piano = ostinatoPianoInBuild
+      ? PianoTask.of(_l.lesson)
+      : null;
+
+  /// O2-166: a lesson that asks for new lines to read.
+  late final bool _reads =
+      ostinatoPianoInBuild && _l.lesson.practice.line != null;
+
+  void _openReading() {
+    if (!ostinatoPianoInBuild) return;
+    unawaited(
+      Navigator.of(context).push<void>(
+        MaterialPageRoute(
+          builder: (context) => PianoReadingLines(
+            lesson: _l.lesson,
+            keyboard: MidiKeyboardHost.maybeOf(context),
+            bluetooth: MidiKeyboardHost.bluetoothOf(context),
+          ),
+        ),
+      ),
+    );
+  }
+
+  void _openPiano(PianoTask task) {
+    if (!ostinatoPianoInBuild) return;
+    unawaited(
+      Navigator.of(context).push<void>(
+        MaterialPageRoute(
+          builder: (context) => PianoTaskScreen(
+            task: task,
+            keyboard: MidiKeyboardHost.maybeOf(context),
+            bluetooth: MidiKeyboardHost.bluetoothOf(context),
+          ),
+        ),
+      ),
+    );
+  }
+
   V1CourseLesson get _l => widget.lesson;
   bool get _isTuner => _l.availability == V1LessonAvailability.tuner;
 
   /// F2.6: a `D` lesson whose drill this build can generate.
   bool get _hasDrill =>
       (_l.drillReady || _cameraDrill || _partDrill) &&
-      !RustDrills.shared.closes(_l.lesson.practice.anyDrill);
+      !(_rustDrill && RustDrills.shared.closes(_l.lesson.practice.anyDrill));
 
+  /// The questions of a voice lesson have a page of their own (O2-158).
   bool get _rustDrill => switch (_l.lesson.practice.anyDrill) {
-    final drill? => isRustDrill(drill),
+    final drill? => _l.lesson.course != 'voc' && isRustDrill(drill),
     null => false,
   };
 
@@ -230,6 +293,17 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
         null => false,
       };
 
+  /// O2-158: the questions of a voice lesson; ticking its list is not enough.
+  bool get _voiceDrill => _l.lesson.course == 'voc' && _l.drillReady;
+
+  bool get _drillStillNeeded => (_cameraDrill || _voiceDrill) && !_drillPassed;
+
+  /// The questions are the whole lesson: a passed round completes it.
+  bool get _drillIsAll =>
+      !_cameraDrill &&
+      (!_voiceDrill ||
+          _l.lesson.practice.measurement.every((code) => code == 'D'));
+
   /// The page of a camera lesson whose camera part this build does not run.
   V1WithoutCamera? get _withoutCamera =>
       _l.availability == V1LessonAvailability.camera && _camera == null
@@ -258,6 +332,11 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
   /// A checkpoint run part by part by the test flow.
   bool get _hasTestFlow => _l.lesson.practice.sections.isNotEmpty;
 
+  /// O2-166: a test the app judges at the keys. Its parts bring their own
+  /// listening, and no checklist can stand in for playing them.
+  bool get _playedTest =>
+      _l.lesson.practice.sections.any((s) => s.kind == V1SectionKind.keys);
+
   Future<void> _openTestFlow() async {
     final store =
         widget.testFlow ??
@@ -283,6 +362,20 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
       _hasDrill && _l.lesson.practice.alternative != null;
 
   Future<void> _openDrill() async {
+    if (_voiceDrill) {
+      final open = widget.voiceDrillScreen;
+      return _drillClosed(
+        await (open != null
+            ? open(context)
+            : !ostinatoVoiceInBuild
+            ? null
+            : Navigator.of(context).push<bool>(
+                MaterialPageRoute(
+                  builder: (_) => VoiceDrillScreen(lesson: _l.lesson),
+                ),
+              )),
+      );
+    }
     final drill = _l.lesson.practice.anyDrill!;
     final passed = await Navigator.of(context).push<bool>(
       MaterialPageRoute(
@@ -303,15 +396,16 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
         ),
       ),
     );
+    await _drillClosed(passed);
+  }
+
+  Future<void> _drillClosed(bool? passed) async {
     if (!mounted) return;
     // The bridge may have failed on the way: show the closed state then.
     if (passed != true) return setState(() {});
     if (_partDrill) return;
-    if (_cameraDrill) {
-      setState(() => _drillPassed = true);
-    } else {
-      await _record(V1CheckEvidence.drillPass);
-    }
+    setState(() => _drillPassed = true);
+    if (_drillIsAll) await _record(V1CheckEvidence.drillPass);
   }
 
   /// FK1: only a written single-note line has a reference to synthesize
@@ -500,11 +594,14 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
 
   UiCopy get _banner => switch (_l.availability) {
     // Test flow and singing alternatives come before the generic banners.
+    _ when _playedTest => TestFlowCopy.bannerPlayed,
     _ when _hasTestFlow =>
       _l.requiredParts.measured == 0
           ? TestFlowCopy.bannerAnswers
           : TestFlowCopy.banner,
     _ when _voice != null => VoiceCopy.banner,
+    _ when _voiceDrill => VoiceDrillCopy.banner,
+    _ when _piano != null || _reads => PianoCopy.banner,
     // Its on-screen questions pass this checkpoint; a tick opens nothing.
     _ when _l.passable => V1CourseCopy.bannerHeldDrill,
     _ when _singingAlternative => DrillCopy.bannerSingingAlternative,
@@ -530,7 +627,7 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
 
   UiCopy? get _reason => switch (_l.reason) {
     // Its banner says how the lesson runs; the others speak of a guitar line.
-    _ when _voice != null => null,
+    _ when _voice != null || _piano != null || _reads || _playedTest => null,
     V1PendingReason.chords => V1CourseCopy.reasonChords,
     V1PendingReason.pitchTrack => V1CourseCopy.reasonPitchTrack,
     V1PendingReason.piano => V1CourseCopy.reasonPiano,
@@ -697,8 +794,36 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
                   label: Text(uiText(context, VoiceCopy.open)),
                 ),
               ]),
+            if (_reads)
+              section(uiText(context, PianoCopy.section), [
+                FilledButton.icon(
+                  key: const Key('v1-reader-piano-lines'),
+                  onPressed: _saving ? null : _openReading,
+                  icon: const Icon(Icons.piano),
+                  label: Text(uiText(context, PianoCopy.openLines)),
+                ),
+              ]),
+            if (_piano case final piano?)
+              section(uiText(context, PianoCopy.section), [
+                FilledButton.icon(
+                  key: const Key('v1-reader-piano'),
+                  onPressed: _saving ? null : () => _openPiano(piano),
+                  icon: const Icon(Icons.piano),
+                  label: Text(uiText(context, PianoCopy.open)),
+                ),
+              ]),
             if (_hasTestFlow)
               section(uiText(context, TestFlowCopy.title), [
+                if (_playedTest)
+                  if (lesson.practice.pass.text case final rule?)
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: OstinatoSpace.sm),
+                      child: Text(
+                        rule.of(context),
+                        key: const Key('v1-reader-pass-rule'),
+                        style: body,
+                      ),
+                    ),
                 FilledButton.icon(
                   key: const Key('v1-reader-test-flow'),
                   onPressed: () => unawaited(_openTestFlow()),
@@ -713,7 +838,7 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
                   onPressed: _saving ? null : () => unawaited(_openDrill()),
                   icon: const Icon(Icons.quiz_outlined),
                   label: Text(
-                    lesson.practice.anyDrill!.type == 'ordering'
+                    !_voiceDrill && lesson.practice.anyDrill!.type == 'ordering'
                         ? uiText(context, DrillCopy.startOne)
                         : uiText(
                             context,
@@ -771,7 +896,10 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
               },
             if (lesson.referenceAudio.kinds.isNotEmpty &&
                 !_isTuner &&
-                _voice == null)
+                _voice == null &&
+                _piano == null &&
+                !_reads &&
+                !_playedTest)
               section(uiText(context, V1CourseCopy.readerReference), [
                 if (_referenceScore case final score?)
                   ReferenceListenBar(
@@ -875,6 +1003,16 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
     final palette = OstinatoPalette.of(context);
     final keys = _itemKeys;
     final allTicked = _ticked.containsAll(keys);
+    final status = Text(
+      _doneText(context),
+      key: const Key('v1-reader-status'),
+      style: hankenText(
+        size: OstinatoType.small,
+        color: palette.textMuted,
+        height: 1.4,
+      ),
+    );
+    if (_playedTest) return [if (done) status];
     // Passed by answers or a test: no list of ticks the learner never made.
     final passed =
         _check?.evidence == V1CheckEvidence.drillPass ||
@@ -909,15 +1047,7 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
           title: Text(items[i], style: body),
         ),
       if (done)
-        Text(
-          _doneText(context),
-          key: const Key('v1-reader-status'),
-          style: hankenText(
-            size: OstinatoType.small,
-            color: palette.textMuted,
-            height: 1.4,
-          ),
-        )
+        status
       else ...[
         if (!allTicked)
           Text(
@@ -927,9 +1057,14 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
               color: palette.textMuted,
             ),
           ),
-        if (_cameraDrill && !_drillPassed)
+        if (_drillStillNeeded)
           Text(
-            uiText(context, CameraLessonCopy.drillFirst),
+            uiText(
+              context,
+              _voiceDrill
+                  ? VoiceDrillCopy.drillFirst
+                  : CameraLessonCopy.drillFirst,
+            ),
             key: const Key('v1-reader-drill-first'),
             style: hankenText(
               size: OstinatoType.captionPlus,
@@ -951,7 +1086,7 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
           onPressed:
               allTicked &&
                   !_saving &&
-                  (!_cameraDrill || _drillPassed) &&
+                  !_drillStillNeeded &&
                   (_voice == null || _sung)
               ? () => unawaited(_record(V1CheckEvidence.selfReport))
               : null,

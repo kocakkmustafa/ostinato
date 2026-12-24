@@ -7,8 +7,8 @@
   },
   "explanation": [
     {
-      "en": "Nicola Vaccai published his practical method of Italian singing in London in 1832. Its first lesson is built on the steps of the major scale.",
-      "tr": "Nicola Vaccai, İtalyan şarkı söyleme üzerine pratik yöntemini 1832'de Londra'da yayımladı. İlk dersi majör gamın basamakları üzerine kuruludur."
+      "en": "Nicola Vaccai published his practical method of Italian singing in London in 1834. Its first lesson is built on the steps of the major scale.",
+      "tr": "Nicola Vaccai, İtalyan şarkı söyleme üzerine pratik yöntemini 1834'te Londra'da yayımladı. İlk dersi majör gamın basamakları üzerine kuruludur."
     },
     {
       "en": "The words are a short Italian verse by Pietro Metastasio, starting \"Manca sollecita\". Italian vowels are pure, like the five vowels you practised: 'a', 'e', 'i', 'o', 'u'.",
@@ -27,8 +27,8 @@
       "tr": "İki adımda öğren. Notalar oturana kadar bölümü 'a' ile söyle, sonra sözleri ekle."
     },
     {
-      "en": "The app moves the lesson into your personal key. The screen shows the words under the notes with the breath marks.",
-      "tr": "Uygulama dersi kişisel tonuna taşır. Ekran sözleri notaların altında, nefes işaretleriyle birlikte gösterir."
+      "en": "The app moves the lesson into your personal key. The screen shows the words under the notes with the breath marks. The words are divided the way Vaccai prints them: the vowel fills the note, and the consonant goes to the next one.",
+      "tr": "Uygulama dersi kişisel tonuna taşır. Ekran sözleri notaların altında, nefes işaretleriyle birlikte gösterir. Sözler Vaccai'nin yazdığı gibi bölünür: ünlü notayı doldurur, ünsüz sonraki notaya geçer."
     }
   ],
   "referenceAudio": {
@@ -103,7 +103,7 @@
     "en": "Sing the whole passage on 'ah' only; add the words on another day.",
     "tr": "Bütün bölümü yalnız 'a' ile söyle; sözleri başka bir gün ekle."
   },
-  "repertoire": "Nicola Vaccai (1790–1848), Metodo pratico di canto italiano per camera (first published London, 1832): Lesson I, \"La Scala\" (No. 1), complete, 16 bars, Adagio, C major. Words by Pietro Metastasio (1698–1782). Notes checked against: A Practical Method of Italian Singing, Russell's New and Improved Edition, revised by Vincenzo Vannini, English translation by Henry Badger (Boston: G. D. Russell, 1878), p. 10; scan https://archive.org/details/imslp-pratico-de-canto-vaccai-nicola (IMSLP PMLP85474), scan page 9. Public domain: composer and poet died before 1850; the edition was published in 1878 (before 1930); only Vaccai's vocal line and Metastasio's Italian words are used, not the edition's translation or accompaniment. Legal review pending. Degrees, personal key, accompaniment and tempo by Ostinato.",
+  "repertoire": "Nicola Vaccai (1790–1848), Metodo pratico di canto italiano per camera (first published London, 1834): Lesson I, \"La Scala\" (No. 1), complete, 16 bars, Adagio, C major. Words by Pietro Metastasio (1698–1782). Notes checked against: A Practical Method of Italian Singing, Russell's New and Improved Edition, revised by Vincenzo Vannini, English translation by Henry Badger (Boston: G. D. Russell, 1878), p. 10; scan https://archive.org/details/imslp-pratico-de-canto-vaccai-nicola (IMSLP PMLP85474), scan page 9. Public domain: composer and poet died before 1850; the edition was published in 1878 (before 1930); only Vaccai's vocal line and Metastasio's Italian words are used, not the edition's translation or accompaniment. Legal review pending. Degrees, personal key, accompaniment and tempo by Ostinato.",
   "minutes": 15,
   "expertPending": true
 }

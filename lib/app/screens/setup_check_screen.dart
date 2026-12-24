@@ -250,7 +250,7 @@ class _SetupCheckScreenRouteState extends State<SetupCheckScreenRoute> {
               textAlign: TextAlign.center,
               style: hankenText(
                 size: OstinatoType.bodyPlus,
-                color: Colors.white,
+                color: OstinatoColors.cameraInk,
                 height: 1.5,
               ),
             ),
@@ -467,7 +467,7 @@ class _CameraStage extends StatelessWidget {
                             OstinatoRadius.cameraFrame,
                           ),
                           border: Border.all(
-                            color: Colors.white.withValues(alpha: .22),
+                            color: OstinatoColors.cameraInk.withValues(alpha: .22),
                             width: 1.4,
                             style: BorderStyle.solid,
                           ),
@@ -530,7 +530,7 @@ class _Skeleton extends StatelessWidget {
     width: OstinatoSize.figureSmallWidth,
     height: OstinatoSize.figureSmallHeight,
     child: CustomPaint(
-      painter: SkeletonFigurePainter(color: Colors.white, dim: dim),
+      painter: SkeletonFigurePainter(color: OstinatoColors.cameraInk, dim: dim),
     ),
   );
 }

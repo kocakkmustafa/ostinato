@@ -1,24 +1,14 @@
 // O2-145: the practice judge in Rust (`judge_practice_note`), asked with the
-// same request as the Dart judge. Conversion and loading only. Asked by the
-// measuring mode (`judge_compare.dart`) and, closed, by `rust_first_judge.dart`.
+// same request as the Dart judge. Conversion only. Asked by the measuring
+// mode (`judge_compare.dart`) and, closed, by `rust_first_judge.dart`.
 import 'dart:isolate';
 
 import 'package:ostinato/src/rust/api.dart';
-import 'package:ostinato/src/rust/frb_generated.dart';
 
 import 'practice_judge.dart';
 import 'practice_marks.dart';
 import 'practice_score.dart';
-
-/// Loads the Rust bridge in the running isolate. Throws when it cannot.
-typedef NoteJudgeLoader = Future<void> Function();
-
-/// `RustLib` lives once per isolate and refuses a second `init` there.
-Future<void> loadNoteJudge() async {
-  // ignore: invalid_use_of_internal_member
-  if (RustLib.instance.initialized) return;
-  await RustLib.init();
-}
+import 'rust_bridge_loader.dart';
 
 /// Needs a loaded bridge. Throws what the boundary throws (error, panic).
 NoteJudgement judgeNoteInRust(NoteJudgeRequest r) {
@@ -71,7 +61,7 @@ typedef TimedRustJudgement = ({NoteJudgement answer, int loadUs, int callUs});
 /// A new isolate has to load the bridge again.
 Future<TimedRustJudgement> judgeNoteInRustOffMain(
   NoteJudgeRequest r, {
-  NoteJudgeLoader loader = loadNoteJudge,
+  RustBridgeLoader loader = loadRustBridge,
 }) => Isolate.run(() async {
   final watch = Stopwatch()..start();
   await loader();
