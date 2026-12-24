@@ -315,7 +315,8 @@ fn taught_values(lesson: &V1Lesson) -> Vec<&str> {
 fn has_pair(notes: &[(bool, &str)]) -> bool {
     let mut at = Some(0);
     for (i, note) in notes.iter().enumerate() {
-        let pair = notes[i..].starts_with(&[(true, "e"), (true, "e")]);
+        let rest = notes.get(i..).unwrap_or_default();
+        let pair = rest.starts_with(&[(true, "e"), (true, "e")]);
         if pair && at.is_some_and(|e| e % 2 == 0) {
             return true;
         }
