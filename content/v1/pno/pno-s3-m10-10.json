@@ -107,8 +107,8 @@
     },
     {
       "error": {
-        "en": "Different note, a semitone high.",
-        "tr": "Farklı nota, yarım ses yüksek."
+        "en": "Different note, a semitone low.",
+        "tr": "Farklı nota, yarım ses alçak."
       },
       "fix": {
         "en": "In G major, one hand played F instead of F♯. Both hands play F♯ together: right finger 4, left finger 2.",

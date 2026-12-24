@@ -56,7 +56,7 @@
   ],
   "commonErrors": [
     {
-      "error": { "en": "Different note, a semitone high.", "tr": "Farklı nota, yarım ses yüksek." },
+      "error": { "en": "Different note, a semitone low.", "tr": "Farklı nota, yarım ses alçak." },
       "fix": { "en": "On string 2, D4 is at fret 3 and E4 at fret 5. The habit from string 3 pulls the finger one fret too low.", "tr": "2. telde Re4 3. perdede, Mi4 5. perdededir. 3. teldeki alışkanlık parmağı bir perde fazla aşağı çeker." }
     },
     {

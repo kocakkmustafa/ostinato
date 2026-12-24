@@ -59,7 +59,7 @@
       }
     },
     {
-      "error": { "en": "Different note, a semitone low.", "tr": "Farklı nota, yarım ses alçak." },
+      "error": { "en": "Different note, a semitone high.", "tr": "Farklı nota, yarım ses yüksek." },
       "fix": {
         "en": "In bar 7, F3 is string 4 at fret 3 and B2 is string 5 at fret 2. Check the string before the fret.",
         "tr": "7. ölçüde Fa3 4. telin 3. perdesi, Si2 5. telin 2. perdesidir. Perdeden önce teli kontrol et."

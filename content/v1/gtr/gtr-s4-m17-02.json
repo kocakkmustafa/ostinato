@@ -55,7 +55,7 @@
   ],
   "commonErrors": [
     {
-      "error": { "en": "Different note, a semitone high.", "tr": "Farklı nota, yarım ses yüksek." },
+      "error": { "en": "Different note, a semitone low.", "tr": "Farklı nota, yarım ses alçak." },
       "fix": { "en": "That is F3 instead of F♯3. Use finger 3 on 4/4.", "tr": "Fa♯3 yerine Fa3 çaldın. 4/4'te 3. parmağı kullan." }
     },
     {

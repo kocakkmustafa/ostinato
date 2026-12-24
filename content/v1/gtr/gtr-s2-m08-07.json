@@ -51,7 +51,7 @@
   ],
   "commonErrors": [
     {
-      "error": { "en": "Different note, a semitone high.", "tr": "Farklı nota, yarım ses yüksek." },
+      "error": { "en": "Different note, a semitone low.", "tr": "Farklı nota, yarım ses alçak." },
       "fix": {
         "en": "Finger 4 landed on fret 3. Open the hand from the base of the fingers, not by pulling the wrist.",
         "tr": "4. parmak 3. perdeye düştü. Eli bileği çekerek değil, parmak köklerinden açarak genişlet."

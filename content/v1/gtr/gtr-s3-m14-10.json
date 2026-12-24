@@ -55,7 +55,7 @@
   ],
   "commonErrors": [
     {
-      "error": { "en": "Different note, a semitone low.", "tr": "Farklı nota, yarım ses alçak." },
+      "error": { "en": "Different note, a semitone high.", "tr": "Farklı nota, yarım ses yüksek." },
       "fix": {
         "en": "On beat 4 of the G bar you played G2 again. Move the bass finger back to string 6, fret 2 for F♯2.",
         "tr": "G ölçüsünün 4. vuruşunda yine Sol2 çaldın. Fa♯2 için bas parmağını 6. telin 2. perdesine geri çek."

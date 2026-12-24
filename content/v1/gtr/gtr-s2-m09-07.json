@@ -55,7 +55,7 @@
   ],
   "commonErrors": [
     {
-      "error": { "en": "Different note, a semitone low.", "tr": "Farklı nota, yarım ses alçak." },
+      "error": { "en": "Different note, a semitone high.", "tr": "Farklı nota, yarım ses yüksek." },
       "fix": { "en": "You are one fret past it. Move one fret toward the nut.", "tr": "Bir perde geçmişsin. Bir perde üst eşiğe doğru kay." }
     },
     {

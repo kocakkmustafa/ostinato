@@ -59,7 +59,7 @@
   ],
   "commonErrors": [
     {
-      "error": { "en": "Different note, a semitone high.", "tr": "Farklı nota, yarım ses yüksek." },
+      "error": { "en": "Different note, a semitone low.", "tr": "Farklı nota, yarım ses alçak." },
       "fix": {
         "en": "C4 or F4 was played open. B–C and E–F are one fret apart: press fret 1.",
         "tr": "Do4 ya da Fa4 açık tel olarak çalındı. Si–Do ve Mi–Fa arasında bir perde var: 1. perdeye bas."

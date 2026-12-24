@@ -55,7 +55,7 @@
   ],
   "commonErrors": [
     {
-      "error": { "en": "Different note, a semitone high.", "tr": "Farklı nota, yarım ses yüksek." },
+      "error": { "en": "Different note, a semitone low.", "tr": "Farklı nota, yarım ses alçak." },
       "fix": { "en": "A finger slipped back towards the old position. Check finger 1: fret 4 for A, fret 9 for D.", "tr": "Bir parmak eski pozisyona doğru kaydı. 1. parmağı kontrol et: La için 4., Re için 9. perde." }
     },
     {

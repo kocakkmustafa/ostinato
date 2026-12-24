@@ -97,8 +97,8 @@
     },
     {
       "error": {
-        "en": "Different note, a semitone high.",
-        "tr": "Farklı nota, yarım ses yüksek."
+        "en": "Different note, a semitone low.",
+        "tr": "Farklı nota, yarım ses alçak."
       },
       "fix": {
         "en": "The F♯ in the second section was played as F. Mark the sharps before you play.",

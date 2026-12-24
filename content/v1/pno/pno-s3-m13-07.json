@@ -59,7 +59,7 @@
   ],
   "commonErrors": [
     {
-      "error": { "en": "Different note, a semitone low.", "tr": "Farklı nota, yarım ses alçak." },
+      "error": { "en": "Different note, a semitone high.", "tr": "Farklı nota, yarım ses yüksek." },
       "fix": {
         "en": "In C7 you played B instead of B♭. The 7 in C7 is the black key just below B.",
         "tr": "C7'de Si♭ yerine Si çaldın. C7'deki 7, Si'nin hemen altındaki siyah tuştur."

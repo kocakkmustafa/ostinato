@@ -59,7 +59,7 @@
       "fix": { "en": "Replay only the last two notes. Is it a step or a leap?", "tr": "Yalnız son iki notayı yeniden dinle. Adım mı, atlama mı?" }
     },
     {
-      "error": { "en": "Different note, a semitone low.", "tr": "Farklı nota, yarım ses alçak." },
+      "error": { "en": "Different note, a semitone high.", "tr": "Farklı nota, yarım ses yüksek." },
       "fix": { "en": "Check E4–F4: it is a half step, open string 1 to fret 1.", "tr": "Mi4–Fa4'ü kontrol et: yarım sestir, açık 1. telden 1. perdeye." }
     }
   ],

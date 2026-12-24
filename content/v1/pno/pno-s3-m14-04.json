@@ -104,8 +104,8 @@
     },
     {
       "error": {
-        "en": "Different note, a semitone high.",
-        "tr": "Farklı nota, yarım ses yüksek."
+        "en": "Different note, a semitone low.",
+        "tr": "Farklı nota, yarım ses alçak."
       },
       "fix": {
         "en": "In the second half C♯ became C, or F♯ became F. Mark the black keys of bars 17 to 24 before you start.",

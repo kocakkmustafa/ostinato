@@ -63,7 +63,7 @@
       }
     },
     {
-      "error": { "en": "Different note, a semitone low.", "tr": "Farklı nota, yarım ses alçak." },
+      "error": { "en": "Different note, a semitone high.", "tr": "Farklı nota, yarım ses yüksek." },
       "fix": {
         "en": "A fretting finger is resting on a string. Take the fretting hand off the neck for this test.",
         "tr": "Sol eldeki bir parmak tele değiyor. Bu test için sol elini saptan çek."

@@ -55,7 +55,7 @@
   ],
   "commonErrors": [
     {
-      "error": { "en": "Different note, a semitone low.", "tr": "Farklı nota, yarım ses alçak." },
+      "error": { "en": "Different note, a semitone high.", "tr": "Farklı nota, yarım ses yüksek." },
       "fix": {
         "en": "A flat from the key signature was missed. Name the key during the scan and find every B in F major.",
         "tr": "Donanımdaki bir bemol gözden kaçtı. Tarama sırasında tonu söyle ve Fa majörde her Si'yi bul."

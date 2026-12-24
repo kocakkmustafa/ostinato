@@ -84,8 +84,8 @@
   "commonErrors": [
     {
       "error": {
-        "en": "Different note, a semitone high.",
-        "tr": "Farklı nota, yarım ses yüksek."
+        "en": "Different note, a semitone low.",
+        "tr": "Farklı nota, yarım ses alçak."
       },
       "fix": {
         "en": "In G7, a played E4 instead of F4. Keep finger 1 on string 1, fret 1 for the whole bar.",

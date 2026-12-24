@@ -61,7 +61,7 @@
       }
     },
     {
-      "error": { "en": "Different note, a semitone high.", "tr": "Farklı nota, yarım ses yüksek." },
+      "error": { "en": "Different note, a semitone low.", "tr": "Farklı nota, yarım ses alçak." },
       "fix": {
         "en": "A sharp from the key signature was missed. Name every sharp aloud during the scan.",
         "tr": "Donanımdaki bir diyez gözden kaçtı. Tarama sırasında her diyezi sesli söyle."

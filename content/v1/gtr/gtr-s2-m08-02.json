@@ -62,7 +62,7 @@
       }
     },
     {
-      "error": { "en": "Different note, a semitone high.", "tr": "Farklı nota, yarım ses yüksek." },
+      "error": { "en": "Different note, a semitone low.", "tr": "Farklı nota, yarım ses alçak." },
       "fix": {
         "en": "Finger 4 dropped back to fret 3. Keep the hand open so each finger stays on its fret.",
         "tr": "4. parmak 3. perdeye geri düştü. Her parmak kendi perdesinde kalsın diye eli açık tut."

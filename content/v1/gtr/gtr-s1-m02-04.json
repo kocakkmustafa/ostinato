@@ -58,7 +58,7 @@
       }
     },
     {
-      "error": { "en": "Different note, a semitone low.", "tr": "Farklı nota, yarım ses alçak." },
+      "error": { "en": "Different note, a semitone high.", "tr": "Farklı nota, yarım ses yüksek." },
       "fix": {
         "en": "E3 is at fret 2. Finger 3 may be landing at fret 3 too early; place finger 2 first.",
         "tr": "Mi3 2. perdededir. 3. parmak 3. perdeye erken iniyor olabilir; önce 2. parmağı koy."

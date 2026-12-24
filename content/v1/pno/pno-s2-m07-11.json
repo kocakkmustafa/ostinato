@@ -102,8 +102,8 @@
     },
     {
       "error": {
-        "en": "Different note, a semitone low.",
-        "tr": "Farklı nota, yarım ses alçak."
+        "en": "Different note, a semitone high.",
+        "tr": "Farklı nota, yarım ses yüksek."
       },
       "fix": {
         "en": "A minor triad got a major third. In Dm, Em and Am the middle note is a white key: F4, G4, C5.",

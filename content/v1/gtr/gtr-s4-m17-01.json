@@ -69,11 +69,11 @@
   ],
   "commonErrors": [
     {
-      "error": { "en": "Different note, a semitone high.", "tr": "Farklı nota, yarım ses yüksek." },
+      "error": { "en": "Different note, a semitone low.", "tr": "Farklı nota, yarım ses alçak." },
       "fix": { "en": "That is F4 instead of F♯4. Play fret 11, not fret 10.", "tr": "Fa♯4 yerine Fa4 çaldın. 10. değil, 11. perdeyi bas." }
     },
     {
-      "error": { "en": "Different note, a semitone low.", "tr": "Farklı nota, yarım ses alçak." },
+      "error": { "en": "Different note, a semitone high.", "tr": "Farklı nota, yarım ses yüksek." },
       "fix": { "en": "You took a whole step between B3 and C4. Move only one fret there, from fret 4 to fret 5.", "tr": "Si3 ile Do4 arasında tam ses atladın. Orada yalnız bir perde kay, 4. perdeden 5. perdeye." }
     }
   ],

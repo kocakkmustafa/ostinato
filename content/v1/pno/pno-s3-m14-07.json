@@ -106,8 +106,8 @@
     },
     {
       "error": {
-        "en": "Different note, a semitone high.",
-        "tr": "Farklı nota, yarım ses yüksek."
+        "en": "Different note, a semitone low.",
+        "tr": "Farklı nota, yarım ses alçak."
       },
       "fix": {
         "en": "F♯ or C♯ became a white key, or a G♯ or D♯ in bars 13–20 was missed. D major has two sharps; name them before you start.",

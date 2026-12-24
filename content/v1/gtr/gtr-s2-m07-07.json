@@ -55,7 +55,7 @@
   ],
   "commonErrors": [
     {
-      "error": { "en": "Different note, a semitone high.", "tr": "Farklı nota, yarım ses yüksek." },
+      "error": { "en": "Different note, a semitone low.", "tr": "Farklı nota, yarım ses alçak." },
       "fix": {
         "en": "On G/B the bass is B2 on string 5, fret 2, not A♯2 at fret 1. Recheck finger 1.",
         "tr": "G/B'de bas 5. tel 2. perdedeki Si2'dir, 1. perdedeki La♯2 değil. 1. parmağı yeniden kontrol et."

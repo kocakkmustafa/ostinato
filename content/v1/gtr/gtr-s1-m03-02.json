@@ -58,7 +58,7 @@
       }
     },
     {
-      "error": { "en": "Different note, a semitone low.", "tr": "Farklı nota, yarım ses alçak." },
+      "error": { "en": "Different note, a semitone high.", "tr": "Farklı nota, yarım ses yüksek." },
       "fix": {
         "en": "A fretting finger is touching string 5. Lift the fretting hand away; this lesson uses the open string.",
         "tr": "Sol eldeki bir parmak 5. tele değiyor. Sol eli telden uzaklaştır; bu ders açık teli kullanır."

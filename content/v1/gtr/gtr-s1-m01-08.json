@@ -63,7 +63,7 @@
   ],
   "commonErrors": [
     {
-      "error": { "en": "Different note, a semitone low.", "tr": "Farklı nota, yarım ses alçak." },
+      "error": { "en": "Different note, a semitone high.", "tr": "Farklı nota, yarım ses yüksek." },
       "fix": {
         "en": "Two fingers moved together. Keep finger 1 at fret 1 and give each fret its own finger.",
         "tr": "İki parmak birlikte kaymış. 1. parmağı 1. perdede tut ve her perdeye kendi parmağını ver."

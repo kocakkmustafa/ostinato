@@ -51,7 +51,7 @@
   ],
   "commonErrors": [
     {
-      "error": { "en": "Different note, a semitone low.", "tr": "Farklı nota, yarım ses alçak." },
+      "error": { "en": "Different note, a semitone high.", "tr": "Farklı nota, yarım ses yüksek." },
       "fix": {
         "en": "Finger 3 played where finger 2 was due. Slow down and name each finger before it lands.",
         "tr": "2. parmağın sırasında 3. parmak çaldı. Yavaşla ve her parmağı basmadan önce adlandır."

@@ -55,7 +55,7 @@
   ],
   "commonErrors": [
     {
-      "error": { "en": "Different note, a semitone high.", "tr": "Farklı nota, yarım ses yüksek." },
+      "error": { "en": "Different note, a semitone low.", "tr": "Farklı nota, yarım ses alçak." },
       "fix": { "en": "In bar 6, F♯4 is at 1/2 with finger 1. Do not drop to F4 at fret 1.", "tr": "6. ölçüde Fa♯4, 1/2'de 1. parmakladır. 1. perdedeki Fa4'e düşme." }
     },
     {

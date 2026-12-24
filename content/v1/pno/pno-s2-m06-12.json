@@ -80,8 +80,8 @@
   "commonErrors": [
     {
       "error": {
-        "en": "Different note, a semitone high.",
-        "tr": "Farklı nota, yarım ses yüksek."
+        "en": "Different note, a semitone low.",
+        "tr": "Farklı nota, yarım ses alçak."
       },
       "fix": {
         "en": "A sharp became a white key: F♯ in G major or G♯ in A minor. Say the black key aloud in the empty bar before the scale.",
@@ -90,8 +90,8 @@
     },
     {
       "error": {
-        "en": "Different note, a semitone low.",
-        "tr": "Farklı nota, yarım ses alçak."
+        "en": "Different note, a semitone high.",
+        "tr": "Farklı nota, yarım ses yüksek."
       },
       "fix": {
         "en": "In F major, B♭ became B. The right hand changes fingering here; finger 4 lands on the black key.",

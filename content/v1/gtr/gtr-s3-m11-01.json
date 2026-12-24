@@ -55,11 +55,11 @@
   ],
   "commonErrors": [
     {
-      "error": { "en": "Different note, a semitone high.", "tr": "Farklı nota, yarım ses yüksek." },
+      "error": { "en": "Different note, a semitone low.", "tr": "Farklı nota, yarım ses alçak." },
       "fix": { "en": "On string 6, C3 is at fret 8, not fret 7. Reach it with finger 4.", "tr": "6. telde Do3, 7. perdede değil 8. perdededir. Ona 4. parmakla uzan." }
     },
     {
-      "error": { "en": "Different note, a semitone low.", "tr": "Farklı nota, yarım ses alçak." },
+      "error": { "en": "Different note, a semitone high.", "tr": "Farklı nota, yarım ses yüksek." },
       "fix": { "en": "On strings 5 and 4, the second note is at fret 7. Finger 3 slipped to fret 8.", "tr": "5. ve 4. telde ikinci nota 7. perdededir. 3. parmak 8. perdeye kaymış." }
     }
   ],

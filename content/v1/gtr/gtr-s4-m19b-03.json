@@ -69,7 +69,7 @@
       }
     },
     {
-      "error": { "en": "Different note, a semitone high.", "tr": "Farklı nota, yarım ses yüksek." },
+      "error": { "en": "Different note, a semitone low.", "tr": "Farklı nota, yarım ses alçak." },
       "fix": {
         "en": "On A2 h C3 the finger lands at fret 7. C3 is fret 8 on string 6; stretch with finger 4.",
         "tr": "La2 h Do3'te parmak 7. perdeye iniyor. Do3, 6. telin 8. perdesidir; 4. parmakla uzan."

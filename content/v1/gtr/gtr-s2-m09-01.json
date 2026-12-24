@@ -54,11 +54,11 @@
   ],
   "commonErrors": [
     {
-      "error": { "en": "Different note, a semitone low.", "tr": "Farklı nota, yarım ses alçak." },
+      "error": { "en": "Different note, a semitone high.", "tr": "Farklı nota, yarım ses yüksek." },
       "fix": { "en": "You took a whole step at B–C or E–F. Move only one fret there.", "tr": "Si–Do ya da Mi–Fa'da tam ses atladın. Orada yalnız bir perde kay." }
     },
     {
-      "error": { "en": "Different note, a semitone high.", "tr": "Farklı nota, yarım ses yüksek." },
+      "error": { "en": "Different note, a semitone low.", "tr": "Farklı nota, yarım ses alçak." },
       "fix": { "en": "A whole step became a half step. Count two frets between all other letters.", "tr": "Tam ses yarım sese dönmüş. Diğer harfler arasında iki perde say." }
     }
   ],

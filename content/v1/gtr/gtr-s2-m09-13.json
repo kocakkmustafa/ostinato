@@ -57,7 +57,7 @@
   "selfCheck": [],
   "commonErrors": [
     {
-      "error": { "en": "Different note, a semitone high.", "tr": "Farklı nota, yarım ses yüksek." },
+      "error": { "en": "Different note, a semitone low.", "tr": "Farklı nota, yarım ses alçak." },
       "fix": { "en": "In G major lines, every F is F♯. Mark the F♯ before you start.", "tr": "Sol majör dizilerde Fa, Fa♯ olur. Başlamadan önce Fa♯'yi işaretle." }
     },
     {

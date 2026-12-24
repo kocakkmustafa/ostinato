@@ -55,7 +55,7 @@
   ],
   "commonErrors": [
     {
-      "error": { "en": "Different note, a semitone low.", "tr": "Farklı nota, yarım ses alçak." },
+      "error": { "en": "Different note, a semitone high.", "tr": "Farklı nota, yarım ses yüksek." },
       "fix": {
         "en": "B was played instead of B♭. The flat in the key signature counts for every B; keep finger 4 of the right hand or finger 2 of the left on the black key.",
         "tr": "Si♭ yerine Si çalınmış. Donanımdaki bemol her Si için geçerlidir; sağ elin 4. ya da sol elin 2. parmağını siyah tuşta tut."
