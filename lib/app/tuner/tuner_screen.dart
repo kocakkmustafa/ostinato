@@ -470,10 +470,13 @@ class _TunerScreenState extends State<TunerScreen> {
   Widget _modePicker() => SegmentedButton<TunerMode>(
     key: const Key('tuner-mode'),
     direction: _choices,
-    // Three words share the width: at 320 "Chromatisch" was broken inside.
-    style: SegmentedButton.styleFrom(
-      padding: const EdgeInsets.symmetric(horizontal: OstinatoSpace.xs),
-    ),
+    // Three words share the width: at 320, and in large text, "Chromatisch"
+    // was broken inside. A normal phone keeps the usual room.
+    style: MediaQuery.sizeOf(context).width < 360 || largeText(context)
+        ? SegmentedButton.styleFrom(
+            padding: const EdgeInsets.symmetric(horizontal: OstinatoSpace.xs),
+          )
+        : null,
     showSelectedIcon: false,
     segments: [
       ButtonSegment(value: TunerMode.auto, label: Text(_t(TunerCopy.modeAuto))),

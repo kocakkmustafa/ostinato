@@ -328,7 +328,11 @@ void main() {
       expect(brand.left, greaterThanOrEqualTo(0));
       // At this size they stand under each other (O2-080).
       expect(brand.right, lessThanOrEqualTo(320));
-      expect(brand.overlaps(targetBounds), isFalse);
+      expect(
+        brand.bottom <= targetBounds.top || targetBounds.bottom <= brand.top,
+        isTrue,
+        reason: 'one under the other',
+      );
       await tester.tapAt(tester.getTopLeft(settings) + const Offset(47, 24));
       await tester.pumpAndSettle();
       _expectNoFrameworkError(

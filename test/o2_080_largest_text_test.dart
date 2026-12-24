@@ -51,6 +51,7 @@ import 'package:permission_handler/permission_handler.dart';
 import 'support/largest_text.dart';
 import 'support/localized_widget_ready.dart';
 import 'support/overflow_rig.dart';
+import 'support/pump_until.dart';
 import 'support/ux_05f_rig.dart';
 import 'support/voice_screen_rig.dart';
 
@@ -350,7 +351,7 @@ void main() {
 
   // The open Tools had a window of their own that was lower than one row.
   for (final size in [..._phones, const Size(693, 320)]) {
-    testWidgets('every control of Tools can be seen whole, '
+    testWidgets('the switches and the help row of Tools can be seen whole, '
         '${size.width.round()} wide', (t) async {
       for (final tag in ['en', 'tr', 'ar', 'de']) {
         final rig = await _stage(t, tag: tag, size: size, catalog: catalog);
@@ -376,6 +377,55 @@ void main() {
             reason: '$tag $key',
           );
         }
+        expect(t.takeException(), isNull, reason: tag);
+        await _drop(t, rig);
+      }
+    });
+  }
+
+  for (final size in [..._phones, const Size(693, 320)]) {
+    testWidgets('Play can be seen whole with the "listening is off" band, '
+        'Tools closed and open, ${size.width.round()} wide', (t) async {
+      for (final tag in ['en', 'tr', 'ar', 'de']) {
+        final rig = await _stage(
+          t,
+          tag: tag,
+          size: size,
+          catalog: catalog,
+          mic: PermissionStatus.permanentlyDenied,
+        );
+        final play = find.byKey(const Key('practice-start'));
+        Future<void> whole(String when) async {
+          await t.ensureVisible(play);
+          await t.pump();
+          final button = t.getRect(play);
+          final window = t
+              .getRect(
+                find
+                    .ancestor(of: play, matching: find.byType(Scrollable))
+                    .first,
+              )
+              .intersect(Rect.fromLTRB(0, 62, size.width, size.height - 34))
+              .inflate(0.5);
+          expect(
+            button.top >= window.top && button.bottom <= window.bottom,
+            isTrue,
+            reason: '$tag $when: $button in $window',
+          );
+        }
+
+        await whole('before');
+        await t.tap(play);
+        final band = find.byKey(const Key('stage-listening-off'));
+        await pumpUntilTrue(t, () => band.evaluate().isNotEmpty, 'band $tag');
+        await t.pumpAndSettle();
+        await whole('band');
+        final tools = find.byKey(const Key('stage-shelf-toggle'));
+        await t.ensureVisible(tools);
+        await t.pump();
+        await t.tap(tools);
+        await t.pumpAndSettle();
+        await whole('band and Tools');
         expect(t.takeException(), isNull, reason: tag);
         await _drop(t, rig);
       }
