@@ -9,21 +9,29 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ostinato/app/app_locale.dart';
 import 'package:ostinato/app/audio/audio_capture_channel.dart';
+import 'package:ostinato/app/audio/audio_input_controller.dart';
 import 'package:ostinato/app/content.dart';
 import 'package:ostinato/app/cue_text.dart';
 import 'package:ostinato/app/curriculum/v1_lesson.dart';
 import 'package:ostinato/app/drill/drill_screen.dart' show drillNoteName;
 import 'package:ostinato/app/practice/loop/metronome.dart';
 import 'package:ostinato/app/practice/loop/metronome_beat_view.dart';
+import 'package:ostinato/app/practice/loop/practice_marks.dart';
+import 'package:ostinato/app/practice/loop/practice_outcome.dart';
+import 'package:ostinato/app/practice/loop/practice_result_screen.dart';
 import 'package:ostinato/app/practice/loop/practice_score.dart';
+import 'package:ostinato/app/practice/loop/practice_session_controller.dart';
 import 'package:ostinato/app/practice/loop/practice_staff.dart';
 import 'package:ostinato/app/practice/loop/practice_staff_strip.dart';
 import 'package:ostinato/app/practice/loop/practice_transport.dart';
+import 'package:ostinato/app/practice/loop/practice_visual_theme.dart';
 import 'package:ostinato/app/practice/loop/reference_passage.dart';
 import 'package:ostinato/app/practice/loop/v1_course_catalog.dart';
 import 'package:ostinato/app/practice/loop/practice_progress_store.dart';
 import 'package:ostinato/app/practice/loop/v1_lesson_reader_screen.dart';
 import 'package:ostinato/app/practice/loop/v1_practice_catalog.dart';
+
+import 'package:permission_handler/permission_handler.dart';
 
 import 'support/localized_widget_ready.dart';
 import 'support/overflow_rig.dart';
@@ -147,19 +155,31 @@ void main() {
       });
     }
 
-    test('no other file turns a letter into a note name', () {
-      final makes = RegExp(r"""\(\s*context,\s*'B',\s*'Si'""");
-      expect(
-        [
-          for (final f in Directory(
-            'lib',
-          ).listSync(recursive: true).whereType<File>())
-            if (f.path.endsWith('.dart') &&
-                makes.hasMatch(f.readAsStringSync()))
-              f.path,
-        ],
-        ['lib/app/app_locale.dart'],
-      );
+    test('every note name on a screen goes through musicPitch', () {
+      final own = RegExp(r"\(\s*context,\s*'B',\s*'Si'");
+      final raw = RegExp(r'\b(?:midiNoteName|midiName)\(');
+      final makers = <String>[], unnamed = <String>[];
+      for (final f in Directory(
+        'lib',
+      ).listSync(recursive: true).whereType<File>()) {
+        if (!f.path.endsWith('.dart')) continue;
+        final source = f.readAsStringSync();
+        if (own.hasMatch(source)) makers.add(f.path);
+        for (final m in raw.allMatches(source)) {
+          final before = source.substring(math.max(0, m.start - 260), m.start);
+          if (!before.contains('musicPitch(') && !before.endsWith('String ')) {
+            unnamed.add(f.path);
+          }
+        }
+      }
+      expect(makers, ['lib/app/app_locale.dart']);
+      // They hand the name on to musicPitch: a tuning, the names a piano line
+      // is spelled with, the notes of the TAB.
+      expect(unnamed.toSet(), {
+        'lib/app/tuner/tunings.dart',
+        'lib/app/piano/piano_task.dart',
+        'lib/app/practice/loop/practice_tab_strip.dart',
+      });
     });
   });
 
@@ -198,6 +218,32 @@ void main() {
         for (final b in [27.0, 28.5, 30.0, 31.5]) closeTo(b, .01),
       ]);
       expect((s.clicksInBar(0), s.clicksInBar(8)), (3, 2));
+    });
+
+    test('before a run the dots show the bar it counts in with', () {
+      PracticeSessionController of(String id) {
+        final c = PracticeSessionController(
+          score: _score(id),
+          tempo: PracticeTempo(openBpm: 40, targetBpm: 60),
+          audio: AudioInputController(
+            channel: FakeAudioCaptureChannel(),
+            requestMicrophonePermission: () async => PermissionStatus.granted,
+          ),
+        );
+        addTearDown(c.dispose);
+        return c;
+      }
+
+      expect(of('gtr-s3-m12-11').clicksAtEntry, 2);
+      final c = of('gtr-s4-m18-06');
+      expect(c.clicksAtEntry, 3);
+      c.loopBars = (first: 8, last: 15);
+      expect(c.clicksAtEntry, 2);
+      // "Wait for me" across both meters keeps the quarters; inside 6/8 not.
+      c.waitMode = true;
+      expect(c.clicksAtEntry, 2);
+      c.loopBars = (first: 7, last: 8);
+      expect(c.clicksAtEntry, 3);
     });
 
     test('a loop repeats the clicks of its own bars', () {
@@ -386,6 +432,61 @@ void main() {
       expect((plain.hasPickup, plain.numberedBars), (false, 16));
     });
 
+    testWidgets('the result names it, and a flat stays a flat', (t) async {
+      PracticeResultScreen result(String id, int event, int heard) {
+        final s = _score(id), l = _lesson(id);
+        return PracticeResultScreen(
+          lesson: l,
+          score: s,
+          summary: PracticeRunSummary.of(
+            score: s,
+            outcomes: [
+              for (final e in s.events)
+                NoteOutcome(
+                  eventIndex: e.index,
+                  bar: e.bar,
+                  pass: 0,
+                  mark: e.index == event
+                      ? PracticeMark.differentNote
+                      : PracticeMark.correct,
+                  expectedMidi: e.midi,
+                  observedMidi: e.index == event ? heard : e.midi,
+                ),
+            ],
+            bpm: 60,
+            openBpm: 40,
+            targetBpm: 60,
+            completed: true,
+            loopUsed: false,
+            waitUsed: false,
+            timingCalibrated: false,
+            criteria: PassCriteria.forLesson(l, score: s),
+          ),
+        );
+      }
+
+      t.view.physicalSize = const Size(420, 4000);
+      t.view.devicePixelRatio = 1;
+      addTearDown(t.view.reset);
+      await t.pumpWidget(practiceHost(result('gtr-s4-m19a-17', 0, 62)));
+      await t.pumpAndSettle();
+      expect(find.bySemanticsLabel('Pickup'), findsOneWidget);
+      expect(find.bySemanticsLabel('Bar 0'), findsNothing);
+      final flat = _score(
+        'gtr-s4-m18-04',
+      ).events.firstWhere((e) => e.pitchName == 'B♭3');
+      await t.pumpWidget(
+        practiceHost(
+          KeyedSubtree(
+            key: UniqueKey(),
+            child: result('gtr-s4-m18-04', flat.index, 57),
+          ),
+        ),
+      );
+      await t.pumpAndSettle();
+      expect(find.textContaining('B♭3 was expected'), findsOneWidget);
+    });
+
     testWidgets('it is named, not numbered', (t) async {
       final s = _score('gtr-s4-m19a-17');
       await t.pumpWidget(
@@ -426,6 +527,16 @@ void main() {
         StaffValue.eighth,
       ]);
       expect(bars[2].beams.first, [0, 1, 2]);
+      final signs = [
+        for (final b in bars)
+          for (final s in b.symbols)
+            if (s.accidental != null)
+              (b.index, s.event!.pitchName, s.accidental),
+      ];
+      expect(signs, [
+        (7, 'G#3', StaffAccidental.sharp),
+        (9, 'G#3', StaffAccidental.sharp),
+      ]);
     });
 
     test('18-04: the bar proposed to O2-095 needs a natural', () {
@@ -456,6 +567,14 @@ void main() {
         (true, StaffValue.sixteenth),
         (false, StaffValue.eighth),
         (false, StaffValue.half),
+      ]);
+      // In 6/8 a rest ends with the big beat it stands in.
+      expect(of('6/8: C4:e qr er C4:q'), [
+        (false, StaffValue.eighth),
+        (true, StaffValue.eighth),
+        (true, StaffValue.eighth),
+        (true, StaffValue.eighth),
+        (false, StaffValue.quarter),
       ]);
     });
 
@@ -539,6 +658,46 @@ void main() {
       expect(voice(0, 1), ['E4', 'C4', 'D4', 'C4'].map((n) => '$n:quarter'));
       expect(voice(0, 0), ['A2:half', 'A2:half']);
       expect([...voice(7, 1), ...voice(7, 0)], ['A3:whole', 'A2:whole']);
+    });
+
+    test('stems of the melody go up, of the bass down', () {
+      final layout = StaffLayout(
+        width: 340,
+        bars: bars,
+        beatsPerBar: 4,
+        moving: false,
+        top: 15.5,
+      );
+      final canvas = TestRecordingCanvas();
+      PracticeStaffPainter(
+        bars: bars,
+        layout: layout,
+        displayBeat: 0,
+        barNow: bars[0],
+        marks: const {},
+        heldEvent: null,
+        loop: null,
+        theme: const PracticeVisualTheme(),
+        bold: false,
+        ink: const Color(0xFF000000),
+        paper: const Color(0xFFFFFFFF),
+        now: const Color(0xFF880000),
+      ).paint(canvas, const Size(340, 190));
+      final upright = <(double, double)>{
+        for (final call in canvas.invocations)
+          if (call.invocation.memberName == #drawLine)
+            if (call.invocation.positionalArguments case [
+              final Offset a,
+              final Offset b,
+              ...,
+            ] when a.dx == b.dx)
+              (math.min(a.dy, b.dy), math.max(a.dy, b.dy)),
+      };
+      // Bar 1: E4 in the top space, A2 on the second ledger line.
+      expect(upright.any((l) => l.$1 == layout.yOf(14)), isTrue);
+      expect(upright.any((l) => l.$2 == layout.yOf(-11)), isTrue);
+      // No line where notes are judged: nothing is judged here.
+      expect(upright.any((l) => l.$1 == 0), isFalse);
     });
 
     test('anything else gives no staff', () {
