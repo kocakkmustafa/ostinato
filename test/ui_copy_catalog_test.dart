@@ -56,6 +56,7 @@ void main() {
     'content/ui/practice-display.json': PracticeDisplayCopy.all,
     'content/ui/tempo-ladder.json': TempoLadderCopy.all,
     'content/ui/practice-rhythm.json': RhythmCopy.all,
+    'content/ui/practice-staff.json': PracticeStaffCopy.all,
     'content/ui/membership.json': MembershipCopy.all,
     'content/ui/settings.json': SettingsCopy.all,
     'content/ui/device-accuracy.json': DeviceAccuracyCopy.all,

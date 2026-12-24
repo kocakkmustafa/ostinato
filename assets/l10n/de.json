@@ -2790,6 +2790,14 @@
 "16b8582f0ac8abf2":"Saite {v0}: nicht gespielt",
 "fe3e87ddeb72c2f7":"Saite {v0}: Bund {v1}",
 "79c7b84b5f3278b4":"Übung starten",
+"bbebc086dda05fdc":"TAB einblenden",
+"d72081d6b5d308dd":"TAB ausblenden",
+"77f9a95523e4eabb":"Takt {v0} von {v1}",
+"48558b28c334ad50":"Vorheriger Takt",
+"ad1ebec0658a0226":"Nächster Takt",
+"5d7d44e8505b25a9":"Notensystem, Takt {v0} von {v1}, Taktart {v2}",
+"6cb24ad5b8386538":"Vorzeichen: Kreuze für {v0}",
+"e89462fe3e785b9c":"punktierte halbe Note",
 "7acfbc7c301e2070":"Zuerst erklingt Saite {v0}. Welche leere Saite hörst du danach?"
 }
 }
