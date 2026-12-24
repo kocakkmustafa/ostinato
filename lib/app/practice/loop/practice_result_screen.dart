@@ -830,12 +830,14 @@ class PracticeResultScreen extends StatelessWidget {
                       child: Center(
                         widthFactor: 1,
                         child: Semantics(
-                          label: localized(
-                            context,
-                            'Bar {v0}',
-                            '{v0}. ölçü',
-                            values: {'v0': score.barNumber(bar)},
-                          ),
+                          label: score.barNumber(bar) == 0
+                              ? uiText(context, PracticeStaffCopy.pickup)
+                              : localized(
+                                  context,
+                                  'Bar {v0}',
+                                  '{v0}. ölçü',
+                                  values: {'v0': score.barNumber(bar)},
+                                ),
                           // FK4: each note's state in words, in playing order.
                           value: [
                             for (final e in byBar[bar]!)
@@ -889,7 +891,12 @@ class PracticeResultScreen extends StatelessWidget {
                     values: {
                       'v0': score.barNumber(o.bar),
                       'v1': musicPitch(context, midiName(o.observedMidi!)),
-                      'v2': musicPitch(context, midiName(o.expectedMidi!)),
+                      'v2': musicPitch(
+                        context,
+                        // As the lesson writes it: B♭, not A♯.
+                        score.events[o.eventIndex].pitchName ??
+                            midiName(o.expectedMidi!),
+                      ),
                       'v3': o.observedMidi! < o.expectedMidi! ? '↑' : '↓',
                     },
                   ),

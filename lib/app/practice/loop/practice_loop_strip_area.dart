@@ -148,7 +148,7 @@ class PracticeStripArea extends StatelessWidget {
                   else if (c.plan != null && c.timeline != null)
                     MetronomeBeatView(
                       state: c.beat,
-                      beatsPerBar: score.clicksInBar(0),
+                      beatsPerBar: c.clicksAtEntry,
                     )
                   else
                     // Natural width while it fits; wraps instead of overflowing

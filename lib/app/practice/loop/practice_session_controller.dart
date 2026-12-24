@@ -121,12 +121,13 @@ final class PracticeSessionController extends ChangeNotifier {
   MetronomeTimeline? timeline;
   PracticeTransport? _transport;
   double displayBeat = -4;
-  MetronomeBeatState beat = const MetronomeBeatState(
+  static const _noBeat = MetronomeBeatState(
     beat: -1,
     beatInBar: -1,
     phase: 0,
     countInRemaining: 4,
   );
+  MetronomeBeatState beat = _noBeat;
   Map<int, StripMark> marks = const {};
   final List<NoteOutcome> outcomes = [];
   HearingMonitor hearing = HearingMonitor();
@@ -284,6 +285,7 @@ final class PracticeSessionController extends ChangeNotifier {
     _wait = null;
     waitStage = WaitStage.listening;
     displayBeat = -4;
+    beat = _noBeat;
     _stopping = false;
     _listenStartUs = null;
     _activeDuration = Duration.zero;
@@ -450,13 +452,23 @@ final class PracticeSessionController extends ChangeNotifier {
     _notify();
   }
 
+  int get _entryBar => _barOf(_resumeAtBeat ?? loopRange?.start ?? 0);
+
+  /// Clicks of the bar a run counts in with, for the dots before it starts.
+  int get clicksAtEntry {
+    final clicks = _clicks();
+    return clicks == null
+        ? score.beatsPerBar
+        : score.beatsPerBar * 2 ~/ clicks.spacingOf(0);
+  }
+
   /// The clicks of this run. A held note ("Wait for me") moves the line
   /// against the running stream, so a line that changes its meter keeps a
   /// steady quarter there.
   ClickBars? _clicks() {
     final loop = loopRange;
     final clicks = score.clicksFrom(
-      _barOf(_resumeAtBeat ?? loop?.start ?? 0),
+      _entryBar,
       loop: loop == null
           ? null
           : (first: _barOf(loop.start), last: _barOf(loop.end - 1)),

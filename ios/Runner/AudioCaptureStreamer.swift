@@ -872,7 +872,12 @@ final class AudioCaptureStreamer: NSObject, FlutterStreamHandler {
           result(FlutterError(code: "bad_args", message: nil, details: nil)); return
         }
         func ints(_ typed: FlutterStandardTypedData) -> [Int] {
-          typed.data.withUnsafeBytes { raw in raw.bindMemory(to: Int32.self).map { Int($0) } }
+          // A few values may sit in `Data` itself, on any byte.
+          typed.data.withUnsafeBytes { raw in
+            stride(from: 0, to: raw.count - 3, by: 4).map {
+              Int(raw.loadUnaligned(fromByteOffset: $0, as: Int32.self))
+            }
+          }
         }
         spec.leadClicks = ints(lead)
         spec.loopClicks = ints(loop)
