@@ -2,13 +2,14 @@
 
 **Draft.** Written 2026-12-17 against `main` at `f7090fbe` (app `2.0.0+13`). Nothing was entered in any store panel. The final lesson count belongs to the release candidate: the numbers in the two descriptions are measured by `tool/count_lessons.py` and kept in step by `python3 tool/lesson_tool.py sync`; the what's-new text carries no lesson number on purpose. Only features that are open on this main with every closed flag closed are claimed (`docs/release/FEATURE-INVENTORY-2.0.md`).
 
-**Base for "new".** A line is "new" only if it is absent from what a 1.x user already has: the shipped 1.0.2 tree (`origin/release/1.0.2`; the `docs/store/listing.json` on that branch is an old draft and is not used) and the live App Store 1.0.2 text read on 2026-12-03 (`scratch/2026-12-01-ostinato-orchestration/asc-1.0.2-canli-metin-2026-12-03.json`). The live text already says: 240 guitar and 50 ear training lessons, play along with a click and a scrolling tab with every note marked, ear drills, clapping lessons, level tests part by part, tuner with alternate tunings, setup wizard, streak and weekly goal, left-handed and colour-blind display. None of those is news. What could not be proven absent in 1.0.2 is left out (see the end). The other 12 languages (slice 2, OST-081) carry the same four lines in their own words, written from the English text; none was reviewed by a native speaker.
+**Base for "new".** A line is "new" only if it is absent from what a 1.x user already has: the shipped 1.0.2 tree (`origin/release/1.0.2`; the `docs/store/listing.json` on that branch is an old draft and is not used) and the live App Store 1.0.2 text read on 2026-12-03 (`scratch/2026-12-01-ostinato-orchestration/asc-1.0.2-canli-metin-2026-12-03.json`). The live text already says: 240 guitar and 50 ear training lessons, play along with a click and a scrolling tab with every note marked, ear drills, clapping lessons, level tests part by part, tuner with alternate tunings, setup wizard, streak and weekly goal, left-handed and colour-blind display. None of those is news. What could not be proven absent in 1.0.2 is left out (see the end). The other 12 languages (slice 2, OST-081) carry the same lines in their own words, written from the English text; none was reviewed by a native speaker.
 
 ## English (what's new)
 
 ```
-Ostinato 2.0 adds more to practise and a few things to make practice easier.
+Ostinato 2.0 adds more to practise.
 
+• Home now opens on the lesson you continue. Tap "Play" to start.
 • More lessons in both the guitar course and the ear training course.
 • More free lessons: level 1 of each course is longer.
 • Ear training now lists the drills you found tricky, with a "Practise again" button.
@@ -18,8 +19,9 @@ Ostinato 2.0 adds more to practise and a few things to make practice easier.
 ## Türkçe (yenilikler)
 
 ```
-Ostinato 2.0 pratik yapacağın daha fazla ders ve işini kolaylaştıran birkaç yenilik getiriyor.
+Ostinato 2.0 pratik yapacağın daha fazla ders getiriyor.
 
+• Ana ekran artık devam ettiğin dersle açılır. Başlamak için "Çal"a dokun.
 • Gitar kursunda da kulak eğitimi kursunda da daha fazla ders var.
 • Daha fazla ücretsiz ders: her kursun 1. seviyesi daha uzun.
 • Kulak eğitimi artık zorlandığın alıştırmaları "Yeniden çalış" düğmesiyle listeliyor.
@@ -29,8 +31,9 @@ Ostinato 2.0 pratik yapacağın daha fazla ders ve işini kolaylaştıran birka�
 ## العربية (ما الجديد)
 
 ```
-يضيف Ostinato 2.0 المزيد لتتدرّب عليه وبعض الأشياء التي تسهّل التدريب.
+يضيف Ostinato 2.0 المزيد لتتدرّب عليه.
 
+• تفتح الشاشة الرئيسية الآن على الدرس الذي تتابعه. المس «تشغيل» للبدء.
 • المزيد من الدروس في دورة الغيتار ودورة تدريب الأذن.
 • المزيد من الدروس المجانية: المستوى 1 في كل دورة أطول الآن.
 • يعرض تدريب الأذن الآن التمارين التي وجدتها صعبة، مع زر «أعد التمرين».
@@ -40,8 +43,9 @@ Ostinato 2.0 pratik yapacağın daha fazla ders ve işini kolaylaştıran birka�
 ## Deutsch (Neuigkeiten)
 
 ```
-Ostinato 2.0 bringt mehr zum Üben und ein paar Dinge, die das Üben leichter machen.
+Ostinato 2.0 bringt mehr zum Üben.
 
+• Der Startbildschirm öffnet sich jetzt mit der Lektion, die du fortsetzt. Tippe auf „Starten“, um zu beginnen.
 • Mehr Lektionen im Gitarrenkurs und im Kurs Gehörbildung.
 • Mehr kostenlose Lektionen: Stufe 1 jedes Kurses ist länger.
 • Die Gehörbildung listet jetzt die Übungen auf, die dir schwerfielen, mit der Schaltfläche „Noch einmal üben“.
@@ -51,8 +55,9 @@ Ostinato 2.0 bringt mehr zum Üben und ein paar Dinge, die das Üben leichter ma
 ## Español, Latinoamérica (novedades)
 
 ```
-Ostinato 2.0 trae más para practicar y algunas cosas que hacen la práctica más fácil.
+Ostinato 2.0 trae más para practicar.
 
+• La pantalla de inicio ahora se abre en la lección que continúas. Toca "Reproducir" para empezar.
 • Más lecciones en el curso de guitarra y en el de entrenamiento auditivo.
 • Más lecciones gratis: el nivel 1 de cada curso es más largo.
 • El entrenamiento auditivo ahora enumera los ejercicios que se te hicieron difíciles, con un botón "Practicar de nuevo".
@@ -62,21 +67,23 @@ Ostinato 2.0 trae más para practicar y algunas cosas que hacen la práctica má
 ## Français (nouveautés)
 
 ```
-Ostinato 2.0 apporte plus de choses à pratiquer et quelques nouveautés qui facilitent la pratique.
+Ostinato 2.0 apporte plus de choses à pratiquer.
 
-• Plus de leçons dans le cours de guitare et dans celui de formation de l’oreille.
+• L’accueil s’ouvre désormais sur la leçon que tu poursuis. Touche « Lancer » pour commencer.
+• Plus de leçons dans les cours de guitare et de formation de l’oreille.
 • Plus de leçons gratuites : le niveau 1 de chaque cours est plus long.
 • La formation de l’oreille liste maintenant les exercices qui t’ont posé problème, avec un bouton « Pratiquer à nouveau ».
-• Dans les réglages, une nouvelle ligne « Aide et commentaires » ouvre la page d’assistance.
+• Dans les réglages, une nouvelle ligne « Aide et commentaires » ouvre la page d’aide.
 ```
 
 ## हिन्दी (नया क्या है)
 
 ```
-Ostinato 2.0 में अभ्यास के लिए और ज़्यादा सामग्री है और अभ्यास को आसान बनाने वाली कुछ नई चीज़ें हैं।
+Ostinato 2.0 में अभ्यास के लिए और ज़्यादा सामग्री है।
 
+• होम स्क्रीन अब उसी पाठ पर खुलती है जिसे आप जारी रखते हैं। शुरू करने के लिए "चलाएँ" पर टैप करें।
 • गिटार कोर्स और कान के प्रशिक्षण कोर्स, दोनों में और पाठ।
-• और ज़्यादा मुफ़्त पाठ: हर कोर्स का स्तर 1 अब लंबा है।
+• और ज़्यादा मुफ़्त पाठ: हर कोर्स का स्तर 1 अब पहले से लंबा है।
 • कान का प्रशिक्षण अब वे अभ्यास सूचीबद्ध करता है जिनमें आपको मुश्किल हुई, साथ में "फिर से अभ्यास करें" बटन।
 • सेटिंग्स में "सहायता और प्रतिक्रिया" नाम की नई पंक्ति सहायता पेज खोलती है।
 ```
@@ -84,8 +91,9 @@ Ostinato 2.0 में अभ्यास के लिए और ज़्य�
 ## Bahasa Indonesia (yang baru)
 
 ```
-Ostinato 2.0 menambah lebih banyak untuk dilatih dan beberapa hal yang membuat latihan lebih mudah.
+Ostinato 2.0 hadir dengan lebih banyak bahan latihan.
 
+• Layar utama kini terbuka di pelajaran yang kamu lanjutkan. Ketuk "Putar" untuk mulai.
 • Lebih banyak pelajaran di kursus gitar dan kursus latihan pendengaran.
 • Lebih banyak pelajaran gratis: level 1 setiap kursus kini lebih panjang.
 • Latihan pendengaran kini menampilkan daftar latihan yang terasa sulit bagimu, dengan tombol "Berlatih lagi".
@@ -95,19 +103,21 @@ Ostinato 2.0 menambah lebih banyak untuk dilatih dan beberapa hal yang membuat l
 ## Italiano (novità)
 
 ```
-Ostinato 2.0 porta più cose da esercitare e alcune novità che rendono la pratica più semplice.
+Ostinato 2.0 porta più cose su cui esercitarti.
 
+• La schermata iniziale ora si apre sulla lezione che stai seguendo. Tocca «Avvia» per iniziare.
 • Più lezioni nel corso di chitarra e in quello di educazione dell’orecchio.
 • Più lezioni gratuite: il livello 1 di ogni corso è più lungo.
 • L’educazione dell’orecchio ora elenca gli esercizi che hai trovato difficili, con un pulsante «Esercitati di nuovo».
-• Nelle impostazioni c’è una nuova riga «Aiuto e feedback» che apre la pagina di supporto.
+• Nelle impostazioni c’è una nuova riga «Aiuto e feedback» che apre la pagina di assistenza.
 ```
 
 ## 日本語 (新機能)
 
 ```
-Ostinato 2.0 では練習できる内容が増え、練習をラクにする機能がいくつか加わりました。
+Ostinato 2.0では、練習できる内容が増えました。
 
+• ホーム画面は、続きのレッスンから始まるようになりました。「再生」をタップすると始まります。
 • ギターコースと耳のトレーニングコースの、どちらもレッスンが増えました。
 • 無料のレッスンが増えました。各コースのレベル1が長くなっています。
 • 耳のトレーニングに、難しかった練習の一覧と「もう一度練習する」ボタンが加わりました。
@@ -117,30 +127,33 @@ Ostinato 2.0 では練習できる内容が増え、練習をラクにする機�
 ## 한국어 (새로운 기능)
 
 ```
-Ostinato 2.0은 연습할 내용이 더 늘었고, 연습을 편하게 해 주는 기능이 몇 가지 추가되었습니다.
+Ostinato 2.0에는 연습할 내용이 더 많아졌습니다.
 
-• 기타 과정과 청음 훈련 과정 모두 레슨이 늘었습니다.
-• 무료 레슨이 늘었습니다. 각 과정의 레벨 1이 더 길어졌습니다.
+• 이제 홈 화면이 이어서 할 레슨으로 열립니다. '재생'을 탭하면 시작합니다.
+• 기타 코스와 청음 훈련 코스 모두 레슨이 늘었습니다.
+• 무료 레슨이 늘었습니다. 각 코스의 레벨 1이 더 길어졌습니다.
 • 청음 훈련에서 어려웠던 연습을 목록으로 보여 주고, '다시 연습' 버튼을 제공합니다.
-• 설정에 새로운 '도움말 및 의견 보내기' 항목이 생겼고, 지원 페이지를 엽니다.
+• 설정에 새로운 '도움말 및 의견 보내기' 항목이 생겼습니다. 탭하면 지원 페이지가 열립니다.
 ```
 
 ## Polski (nowości)
 
 ```
-Ostinato 2.0 daje więcej do ćwiczenia i kilka rzeczy, które ułatwiają ćwiczenie.
+Ostinato 2.0 daje więcej do ćwiczenia.
 
+• Ekran główny zaczyna się teraz od lekcji, którą kontynuujesz. Dotknij „Odtwórz”, aby zacząć.
 • Więcej lekcji w kursie gitary i w kursie kształcenia słuchu.
 • Więcej bezpłatnych lekcji: poziom 1 każdego kursu jest dłuższy.
 • Kształcenie słuchu pokazuje teraz listę ćwiczeń, które sprawiły ci trudność, z przyciskiem „Ćwicz jeszcze raz”.
-• W ustawieniach jest nowy wiersz „Pomoc i opinie”, który otwiera stronę wsparcia.
+• W ustawieniach jest nowy wiersz „Pomoc i opinie”, który otwiera stronę pomocy.
 ```
 
 ## Português do Brasil (novidades)
 
 ```
-O Ostinato 2.0 traz mais coisas para praticar e algumas novidades que facilitam a prática.
+O Ostinato 2.0 traz mais coisas para praticar.
 
+• A tela inicial agora abre na aula que você continua. Toque em "Tocar" para começar.
 • Mais aulas no curso de violão e no curso de percepção musical.
 • Mais aulas gratuitas: o nível 1 de cada curso ficou mais longo.
 • A percepção musical agora lista os exercícios que foram difíceis para você, com um botão "Praticar de novo".
@@ -150,15 +163,42 @@ O Ostinato 2.0 traz mais coisas para praticar e algumas novidades que facilitam 
 ## 简体中文 (新增内容)
 
 ```
-Ostinato 2.0 增加了更多可练习的内容，也加入了几项让练习更轻松的功能。
+Ostinato 2.0 增加了更多可练习的内容。
 
-• 吉他课程和练耳课程都增加了课程。
-• 免费课程更多了：每个课程的第 1 级更长。
+• 首页现在会直接打开你要继续的课程。点按“播放”开始。
+• 吉他课程和练耳课程都有了更多节课。
+• 免费课程更多了：每门课程的第 1 级更长。
 • 练耳现在会列出你觉得难的练习，并提供“再练一次”按钮。
 • 设置中新增“帮助与反馈”一行，可打开支持页面。
 ```
 
-Each text is about 350 characters (limit 4000).
+## The three release fields of 2.0 (O2-115, 2026-12-24)
+
+Read at `1b973163` with every switch of `lib/app/ostinato_release_policy.dart` as it stands (camera, voice, piano, sync and the music keyboard closed).
+
+- **App Store "What's New"** and **Google Play "What's new"**: the text of each language above, the same in both stores, without the heading. It stays within the smaller limit, 500 characters of Google Play (App Store: 4,000).
+- **Google Play title**: the App Store name of the listing file, letter for letter (`tools/store_field_limits.v1.md`: no title of its own means `appStore/name`). The listing files therefore hold no `title`; the table shows what to enter. Limit 30.
+
+`test/o2_115_release_fields_test.dart` holds the limits, the titles, the quoted button names against the app's own texts, and that no lesson number and no closed feature is named.
+
+| Language | Google Play title |
+|---|---|
+| en | Ostinato: Music Practice |
+| tr | Ostinato: Müzik Pratiği |
+| ar | Ostinato: تدريب موسيقي |
+| de | Ostinato: Musik üben |
+| es-419 | Ostinato: Práctica musical |
+| fr | Ostinato : pratique musicale |
+| hi | Ostinato: संगीत अभ्यास |
+| id | Ostinato: Latihan Musik |
+| it | Ostinato: pratica musicale |
+| ja | Ostinato: 音楽の練習 |
+| ko | Ostinato: 음악 연습 |
+| pl | Ostinato: ćwiczenia muzyczne |
+| pt-BR | Ostinato: Prática musical |
+| zh-Hans | Ostinato：音乐练习 |
+
+The first point is new since 2026-12-24: it says what the first two sentences of the app's own page "Home has changed" say (`lib/app/first_minutes/first_minutes_copy.dart`, `StageIntroCopy.body`), which a person who updates sees once. The main screen is the root of the app (O2-072, inventory row "Stage home"); `origin/release/1.0.2` has no `lib/app/stage/`. Nothing was entered in a store panel. No native speaker has read the texts.
 
 ## What's-new claim to evidence (1.0.2 column and main column)
 
