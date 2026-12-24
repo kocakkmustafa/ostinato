@@ -36,6 +36,7 @@ import 'package:ostinato/app/screens/guitar_note_observation_screen.dart';
 import 'package:ostinato/app/stage/ghost_policy.dart';
 import 'package:ostinato/app/tuner/tuner_copy.dart';
 import 'package:ostinato/app/tuner/tuner_screen.dart';
+import 'package:ostinato/app/voice/voice_copy.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 import 'support/practice_host.dart';
@@ -1171,6 +1172,7 @@ void main() {
               as Map<String, dynamic>;
       for (final (text, button) in [
         (TunerCopy.phaseDenied, TunerCopy.start),
+        (VoiceCopy.micDenied, VoiceCopy.start),
         (FirstMinutesCopy.voiceDenied, FirstMinutesCopy.voiceAllow),
       ]) {
         final shown = messages[appMessageIds[text]] as String;

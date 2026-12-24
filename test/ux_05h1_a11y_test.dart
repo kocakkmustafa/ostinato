@@ -8,7 +8,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
-import 'package:flutter/semantics.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ostinato/app/account_connection.dart';
 import 'package:ostinato/app/app_locale.dart';
@@ -28,6 +28,7 @@ import 'package:ostinato/app/stage/stage_home_screen.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 import 'support/localized_widget_ready.dart';
+import 'support/overflow_rig.dart' show loadRealFonts;
 import 'support/practice_host.dart';
 import 'support/slow_disk.dart';
 import 'support/ux_05f_rig.dart';
@@ -272,6 +273,29 @@ void _expectPlayAndSafety(WidgetTester t, String why) {
   expect(play.bottom, lessThanOrEqualTo(640), reason: '$why: Cal ekran icinde');
   expect(play.top, greaterThanOrEqualTo(0), reason: why);
   _expectSafetyVisible(t, why, const Size(360, 640));
+}
+
+/// No word of the three buttons under the lesson goes on in a second line.
+void _expectWholeWords(WidgetTester t, String why) {
+  final texts = t.renderObjectList<RenderParagraph>(
+    find.descendant(
+      of: find.byKey(const Key('stage-handles')),
+      matching: find.byType(RichText),
+    ),
+  );
+  expect(texts, hasLength(3), reason: why);
+  for (final text in texts) {
+    final label = text.text.toPlainText();
+    for (final word in RegExp(r'\S+').allMatches(label)) {
+      final lines = text
+          .getBoxesForSelection(
+            TextSelection(baseOffset: word.start, extentOffset: word.end),
+          )
+          .map((box) => box.top.round())
+          .toSet();
+      expect(lines, hasLength(1), reason: '$why: "${word[0]}" is broken');
+    }
+  }
 }
 
 void main() {
@@ -667,7 +691,41 @@ void main() {
     }
   });
 
+  group('D) 14 dilde 360x640 + 1.3 sahne ilk ekrani', () {
+    for (final tag in _tags) {
+      testWidgets('D $tag', (t) async {
+        final rig = Rig05f(permission: PermissionStatus.denied);
+        await _boot(t, rig, catalog, tag: tag);
+        expect(find.byKey(const Key('stage-play-pending')), findsNothing);
+        expect(t.takeException(), isNull, reason: '$tag raf kapali');
+        _expectPlayAndSafety(t, '$tag raf kapali');
+        await _toggleShelf(t);
+        expect(t.takeException(), isNull, reason: '$tag raf acik');
+        _expectPlayAndSafety(t, '$tag raf acik');
+        await _openHelp(t);
+        expect(find.byKey(const Key('ghost-help-surface')), findsOneWidget);
+        expect(t.takeException(), isNull, reason: '$tag Yardim yuzeyi');
+        await _toggleShelf(t);
+        await _play(t);
+        expect(find.byKey(const Key('stage-listening-off')), findsOneWidget);
+        expect(t.takeException(), isNull, reason: '$tag Dinleme kapali bandi');
+        await _toggleShelf(t);
+        expect(t.takeException(), isNull, reason: '$tag bant + raf acik');
+        await _toggleShelf(t);
+        await _openSetup(t);
+        expect(find.byKey(const Key('stage-device-settings')), findsOneWidget);
+        expect(t.takeException(), isNull, reason: '$tag Ayar/Cihaz katmani');
+        await dispose05f(t, rig);
+      });
+    }
+  });
+
   group('F) hata iletisi gövde kaydırılmışken de görünür ve okunur', () {
+    // O2-116: with the shipped fonts, as on a phone. In the square test font the
+    // word "Kurulum" breaks the button row, which no phone does. A row that is
+    // really too narrow is found by _expectWholeWords. Last group: the fonts
+    // stay loaded for the rest of the file.
+    setUpAll(loadRealFonts);
     for (final (name, size) in const <(String, Size)>[
       ('360x640', Size(360, 640)),
       ('320x568', Size(320, 568)),
@@ -703,6 +761,7 @@ void main() {
                   .descendant(of: body, matching: find.byType(Scrollable))
                   .first,
             );
+            _expectWholeWords(t, name);
             // kardes: govde kaydirilabilir, asagi kaydir
             expect(scrollable.position.maxScrollExtent, greaterThan(0));
             scrollable.position.jumpTo(scrollable.position.maxScrollExtent);
@@ -719,17 +778,11 @@ void main() {
               greaterThanOrEqualTo(vp.top - 0.5),
               reason: '$name ust',
             );
-            if (size.width < 330) {
-              // 320x568: govde ~35 px; iletinin BASLANGICI pencerede, kalani
-              // kaydirilir (belgede yazili sinir)
-              expect(r.top, lessThan(vp.bottom), reason: '$name baslangic');
-            } else {
-              expect(
-                r.bottom,
-                lessThanOrEqualTo(vp.bottom + 0.5),
-                reason: '$name alt',
-              );
-            }
+            expect(
+              r.bottom,
+              lessThanOrEqualTo(vp.bottom + 0.5),
+              reason: '$name alt',
+            );
             expect(scrollable.position.pixels, 0, reason: 'govde basa kaydi');
             // tek dugumlu canli bolge, etiket bir kez
             final node = t.getSemantics(msg);
@@ -750,35 +803,6 @@ void main() {
           },
         );
       }
-    }
-  });
-
-  group('D) 14 dilde 360x640 + 1.3 sahne ilk ekrani', () {
-    for (final tag in _tags) {
-      testWidgets('D $tag', (t) async {
-        final rig = Rig05f(permission: PermissionStatus.denied);
-        await _boot(t, rig, catalog, tag: tag);
-        expect(find.byKey(const Key('stage-play-pending')), findsNothing);
-        expect(t.takeException(), isNull, reason: '$tag raf kapali');
-        _expectPlayAndSafety(t, '$tag raf kapali');
-        await _toggleShelf(t);
-        expect(t.takeException(), isNull, reason: '$tag raf acik');
-        _expectPlayAndSafety(t, '$tag raf acik');
-        await _openHelp(t);
-        expect(find.byKey(const Key('ghost-help-surface')), findsOneWidget);
-        expect(t.takeException(), isNull, reason: '$tag Yardim yuzeyi');
-        await _toggleShelf(t);
-        await _play(t);
-        expect(find.byKey(const Key('stage-listening-off')), findsOneWidget);
-        expect(t.takeException(), isNull, reason: '$tag Dinleme kapali bandi');
-        await _toggleShelf(t);
-        expect(t.takeException(), isNull, reason: '$tag bant + raf acik');
-        await _toggleShelf(t);
-        await _openSetup(t);
-        expect(find.byKey(const Key('stage-device-settings')), findsOneWidget);
-        expect(t.takeException(), isNull, reason: '$tag Ayar/Cihaz katmani');
-        await dispose05f(t, rig);
-      });
     }
   });
 }

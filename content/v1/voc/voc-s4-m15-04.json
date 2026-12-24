@@ -51,8 +51,8 @@
       "A5"
     ],
     "task": {
-      "en": "Sing 5-4-3-2-1 on “ah” or in solfège, one note per beat, and hold the last do. Before each round, listen to the new do. Go down a half step each round, up to six rounds. Stop at the first round that feels pressed. Sing in your own octave.",
-      "tr": "5-4-3-2-1'i “a” ile ya da solfejle söyle, her vuruşa bir nota; son do'yu tut. Her turdan önce yeni do'yu dinle. Her turda yarım ses aşağı in, en fazla altı tur. Bastırılmış gelen ilk turda dur. Kendi oktavında söyle."
+      "en": "Sing 5-4-3-2-1 on “ah” or in solfège, one note per beat, and hold the last do. Before each round, hear the new do in your head. Go down a half step each round, up to six rounds. Stop at the first round that feels pressed. Sing in your own octave.",
+      "tr": "5-4-3-2-1'i “a” ile ya da solfejle söyle, her vuruşa bir nota; son do'yu tut. Her turdan önce yeni do'yu kafanda duy. Her turda yarım ses aşağı in, en fazla altı tur. Bastırılmış gelen ilk turda dur. Kendi oktavında söyle."
     },
     "sequence": "5-4-3-2 | 1:h hr | b5-3-b3-b2 | 7,:h hr | 4-b3-2-1 | b7,:h hr | 3-2-b2-7, | 6,:h hr | b3-b2-1-b7, | b6,:h hr | 2-1-7,-6, | 5,:h hr",
     "pass": {

@@ -11,8 +11,8 @@
       "tr": "Bu geçiş sana yeni bir sekiz ölçülük satır verir. Satır denemenden önce çalınmaz."
     },
     {
-      "en": "The line is in C, G or F major and spans up to one octave. It uses steps, thirds, fourths and fifths, with quarters, eighths, half and dotted notes, and rests.",
-      "tr": "Satır Do, Sol ya da Fa majördedir ve en çok bir oktav genişliğindedir. Basamaklar, üçlüler, dörtlüler ve beşliler; dörtlükler, sekizlikler, ikilikler, noktalı notalar ve suslar kullanır."
+      "en": "The line is in C, G or F major and stays between do and sol. It uses steps, thirds, fourths and fifths, with quarters, eighths, half and dotted notes, and rests.",
+      "tr": "Satır Do, Sol ya da Fa majördedir ve do ile sol arasında kalır. Basamaklar, üçlüler, dörtlüler ve beşliler; dörtlükler, sekizlikler, ikilikler, noktalı notalar ve suslar kullanır."
     },
     {
       "en": "Use the strategy: scan for 30 seconds, find do, count one bar in and sing once without stopping.",

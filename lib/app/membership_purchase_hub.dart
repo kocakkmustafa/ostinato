@@ -53,17 +53,48 @@ class MembershipPurchaseOutcome {
 /// Keeps what the server answered for one purchase: the coordinator gives null
 /// both for "it is over" and for "not verified".
 class _Answer implements ServerAdapter {
-  _Answer(this._server);
+  _Answer(this._server, this._account);
 
   /// Longer than any sound answer. The purchase is kept and sent again.
   static const _limit = Duration(seconds: 30);
 
   final ServerAdapter _server;
+  final MotionAccountClient _account;
   EntitlementStatus? status;
+
+  /// The server answered, but the session was renewed under both questions, so
+  /// the answer was not taken: it may have recorded the purchase.
+  bool lost = false;
 
   @override
   Future<EntitlementStatus?> verify(StorePurchaseEvidence evidence) async =>
-      status = await _server.verify(evidence).timeout(_limit);
+      status = await _ask(evidence).timeout(_limit);
+
+  /// Core's adapter takes an answer only for the session that asked. When the
+  /// same person has a renewed one by then, it asks once more (O2-116); the
+  /// server gives the same answer to the same proof.
+  Future<EntitlementStatus?> _ask(
+    StorePurchaseEvidence evidence, {
+    bool again = true,
+  }) async {
+    final userId = _account.currentUser?.id;
+    final session = _account.supabase.auth.currentSession;
+    bool renewed() =>
+        userId != null &&
+        _account.currentUser?.id == userId &&
+        !identical(_account.supabase.auth.currentSession, session);
+    try {
+      final answer = await _server.verify(evidence);
+      if (answer != null || !renewed()) return answer;
+      if (!again) {
+        lost = true;
+        return null;
+      }
+    } on FunctionException {
+      if (!again || !renewed()) rethrow;
+    }
+    return _ask(evidence, again: false);
+  }
 }
 
 /// The store as the coordinator sees it. It asks to finish a purchase only
@@ -514,6 +545,8 @@ class MembershipPurchaseHub {
         _pendingFor.contains(owner) ||
         kept[key]?.kind == StorePurchaseKind.purchased;
     kept[key] = update;
+    // A check runs only for the account it was started for; else it is kept.
+    if (account.currentUser?.id != userId) return;
     final asked = _answersRestore(update);
     bool unasked() =>
         asksStoreForUnfinished &&
@@ -525,7 +558,7 @@ class MembershipPurchaseHub {
       if (account.currentUser?.id == userId) _emit(outcome);
     }
 
-    final answer = _Answer(_server);
+    final answer = _Answer(_server, account);
     final finish = _Finish(store);
     final coordinator = PurchaseCoordinator(
       appId: account.app.name,
@@ -610,6 +643,10 @@ class MembershipPurchaseHub {
       if (answer.status?.state == PurchaseState.entitled) {
         _pendingFor.remove(owner);
       }
+    } else if (answer.lost) {
+      // The server may have recorded the purchase. An answer that verified
+      // nothing changes nothing (OST-083).
+      account.invalidateMembershipCache();
     }
     // No right on this phone although the server gave its last word: over, or
     // the phone's clock runs behind the server's, or the store hung.

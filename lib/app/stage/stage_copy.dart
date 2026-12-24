@@ -9,7 +9,7 @@ abstract final class StageCopy {
   static const UiCopy play = ('Play', 'Çal');
   static const UiCopy handleOther = ('Another practice', 'Başka çalış');
   static const UiCopy handlePath = ('My path', 'Yolum');
-  static const UiCopy handleSetup = ('Setup', 'Ayar');
+  static const UiCopy handleSetup = ('Setup', 'Kurulum');
   static const UiCopy continueLine = (
     'Continue: level {v0}, module {v1}',
     'Devam: {v0}. seviye, {v1}. modül',
@@ -156,7 +156,7 @@ abstract final class StageCopy {
   );
   static const UiCopy goToSettings = ('Go to Settings', 'Ayarlara git');
   static const UiCopy muteHint = ('Hide', 'Gizle');
-  static const UiCopy deviceTitle = ('Setup and device', 'Ayar ve cihaz');
+  static const UiCopy deviceTitle = ('Setup and device', 'Kurulum ve cihaz');
   static const UiCopy micAllowed = ('Microphone: allowed', 'Mikrofon: izin verildi');
   static const UiCopy micDenied = (
     'Microphone: no permission',

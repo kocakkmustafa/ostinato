@@ -40,7 +40,7 @@ const _en = <String, String>{
 const _tr = <String, String>{
   'other': 'Başka çalış',
   'path': 'Yolum',
-  'setup': 'Ayar ve cihaz',
+  'setup': 'Kurulum ve cihaz',
 };
 
 Future<void> _boot(

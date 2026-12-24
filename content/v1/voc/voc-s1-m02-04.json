@@ -14,8 +14,8 @@
       "tr": "Bir oktav aralıklı iki nota aynı adı taşır ve neredeyse tek ses gibi kaynaşır. Biri yalnızca daha yüksektir."
     },
     {
-      "en": "Voices differ. Many people speak and sing about an octave apart, so you will often hear a note outside your own octave.",
-      "tr": "Sesler farklıdır. Birçok kişi yaklaşık bir oktav arayla konuşur ve söyler; bu yüzden çoğu zaman kendi oktavının dışında bir nota duyarsın."
+      "en": "Voices differ. Many people speak and sing about an octave apart, so a note you hear may lie outside your own octave.",
+      "tr": "Sesler farklıdır. Birçok kişi yaklaşık bir oktav arayla konuşur ve söyler; bu yüzden duyduğun bir nota kendi oktavının dışında kalabilir."
     },
     {
       "en": "The octave does not matter here: find the same note where your voice is easy.",
@@ -47,8 +47,8 @@
       "A5"
     ],
     "task": {
-      "en": "Six notes play, some in a low octave and some in a high one. Sing each back in your own octave for about two seconds.",
-      "tr": "Altı nota çalar; kimi alçak, kimi yüksek oktavda. Her birini kendi oktavında yaklaşık iki saniye geri söyle."
+      "en": "Listen to each of six notes. Sing each back in your own octave for about two seconds.",
+      "tr": "Altı notanın her birini dinle. Her birini kendi oktavında yaklaşık iki saniye geri söyle."
     },
     "pass": {
       "levelDefault": true
@@ -62,8 +62,8 @@
   "prerequisites": [],
   "selfCheck": [
     {
-      "en": "I sang where my voice was easy, not in the octave I heard.",
-      "tr": "Duyduğum oktavda değil, sesimin rahat olduğu yerde söyledim."
+      "en": "I sang where my voice was easy.",
+      "tr": "Sesimin rahat olduğu yerde söyledim."
     },
     {
       "en": "Sung right after the reference, my note felt like the same note.",

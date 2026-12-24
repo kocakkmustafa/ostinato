@@ -4,7 +4,7 @@
 
 ## Como abrir os Ajustes
 
-Para abrir os Ajustes, toque em “Ajuste” na tela principal e depois em “Ajustes”.
+Para abrir os Ajustes, toque em “Preparação” na tela principal e depois em “Ajustes”.
 
 ## 1. O que é o Ostinato e quais instrumentos e cursos estão abertos?
 
@@ -78,7 +78,7 @@ No app, abra os Ajustes, toque em “Conta” e depois em “Excluir conta Yula 
 
 Em seguida, o app mostra um comprovante. Ele traz a data, o que foi excluído, o que continua no celular e um número de comprovante. O app não salva o comprovante. Toque em “Copiar comprovante” se quiser guardá-lo. O idioma e a configuração de som, a prática feita sem conta e os dados de outras contas continuam no celular. Uma conta excluída não pode ser recuperada.
 
-Se você não consegue usar o app, a página de privacidade explica como pedir a exclusão: https://yulalab.com/privacy/motion#motion-account-deletion. Não informamos aqui quanto tempo a exclusão leva.
+Se você não consegue usar o app, a página de privacidade explica como pedir a exclusão: https://yulalab.com/pt-BR/privacy/motion#motion-account-deletion. Não informamos aqui quanto tempo a exclusão leva.
 
 ## 14. Quem pode usar o app? Existe um limite de idade?
 
