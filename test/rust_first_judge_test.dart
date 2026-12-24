@@ -289,6 +289,11 @@ void main() {
       ),
       ('a hang in the lesson', [_log('android', skipped: 1)], [ios]),
       (
+        'a question without an answer',
+        [_bench('android'), _lesson('android', unanswered: 1)],
+        [ios],
+      ),
+      (
         'no comparison in a line',
         [android.replaceFirst('"diff":[],"mark"', '"mark"')],
         [ios],
@@ -420,32 +425,43 @@ String _bench(
   ]);
 }
 
+/// The lines of [JudgeCompare]: `asked` before every answer or failure.
 String _lesson(
   String os, {
   int live = 40,
   int diff = 0,
   int failed = 0,
   int skipped = 0,
+  int unanswered = 0,
   int? lateUs,
   String mark = 'correct',
   int run = 1,
-}) => _lines([
-  for (var n = 0; n < live + failed + skipped; n++)
-    {
-      'k': 'live',
-      'os': os,
-      'build': os == 'android' ? 'profile' : 'debug',
-      'run': run,
-      'line': n,
-      if (n >= live + failed)
-        'skipped': n
-      else if (n >= live)
-        'failed': 'StateError'
-      else ...{
-        'kind': 'pitch',
-        'diff': n < diff ? ['cents'] : <String>[],
-        'mark': mark,
-        'rustIsolate': lateUs ?? 1000,
+}) {
+  final rows = <Map<String, Object?>>[
+    for (var n = 0; n < live + failed; n++) ...[
+      {'asked': n + 1},
+      if (n >= live)
+        {'failed': 'StateError'}
+      else
+        {
+          'kind': 'pitch',
+          'diff': n < diff ? ['cents'] : <String>[],
+          'mark': mark,
+          'rustIsolate': lateUs ?? 1000,
+        },
+    ],
+    for (var n = 0; n < unanswered; n++) {'asked': live + failed + n + 1},
+    for (var n = 0; n < skipped; n++) {'skipped': n + 1},
+  ];
+  return _lines([
+    for (final (n, row) in rows.indexed)
+      {
+        'k': 'live',
+        'os': os,
+        'build': os == 'android' ? 'profile' : 'debug',
+        'run': run,
+        'line': n,
+        ...row,
       },
-    },
-]);
+  ]);
+}
