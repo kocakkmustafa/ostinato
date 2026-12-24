@@ -11,6 +11,7 @@ import '../practice/loop/shown_best.dart';
 import '../practice/loop/v1_course_catalog.dart';
 import '../practice/loop/v1_course_copy.dart';
 import '../practice/loop/v1_paywall_copy.dart';
+import '../practice/loop/v1_practice_catalog.dart';
 import '../retention/weekly_goal.dart';
 import '../screens/v1_home_copy.dart';
 import '../test_flow/test_flow_copy.dart';
@@ -720,7 +721,11 @@ class _PathLayerState extends State<PathLayer> {
     final repeats = [
       for (final r in d.repeats.reversed)
         if (d.catalog.lesson(r.lessonId)?.lesson case final lesson?)
-          (lesson.title.of(context), r),
+          (
+            lesson.title.of(context),
+            V1PracticeCatalog.barNumber(lesson, r.bar),
+            r,
+          ),
     ];
     if (repeats.isNotEmpty) {
       out.add(
@@ -740,11 +745,11 @@ class _PathLayerState extends State<PathLayer> {
         ),
       );
     }
-    for (final (i, (title, r)) in repeats.indexed) {
+    for (final (i, (title, number, r)) in repeats.indexed) {
       final bar = uiText(
         context,
         NextDayRepeatCopy.logRow,
-        values: {'v0': title, 'v1': r.bar + 1},
+        values: {'v0': title, 'v1': number},
       );
       out.add(
         Padding(

@@ -99,9 +99,18 @@ ReferencePassage renderReferencePassage(
 
   final clicks = MetronomeClicks.forSampleRate(sampleRate);
   final clickedBeats = click ? countInBeats + lineBeats.ceil() : countInBeats;
-  for (var b = 0; b < clickedBeats; b++) {
-    final shape = b % perBar == 0 ? clicks.accent : clicks.beat;
-    add(shape, (b * framesPerBeat).round(), gain: b < countInBeats ? 0.6 : 0.3);
+  final clickBars = score.clicksFrom(0);
+  for (var bar = 0; bar * perBar < clickedBeats; bar++) {
+    final spacing = clickBars?.spacingOf(bar) ?? ClickBars.quarter;
+    for (var tick = 0; tick < perBar * 2; tick += spacing) {
+      final beat = bar * perBar + tick / 2;
+      if (beat >= clickedBeats) break;
+      add(
+        tick == 0 ? clicks.accent : clicks.beat,
+        (beat * framesPerBeat).round(),
+        gain: beat < countInBeats ? 0.6 : 0.3,
+      );
+    }
   }
 
   final cache = <(int, int), Float64List>{};
@@ -135,8 +144,9 @@ ReferencePassage renderReferencePassage(
     samples: out,
     sampleRate: sampleRate,
     bpm: bpm,
-    barsPlayed: barsPlayed,
-    barCount: score.barCount,
+    // As the lesson counts them: a pickup is not a bar.
+    barsPlayed: score.barNumber(barsPlayed - 1),
+    barCount: score.numberedBars,
   );
 }
 

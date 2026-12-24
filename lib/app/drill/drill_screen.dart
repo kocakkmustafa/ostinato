@@ -871,19 +871,9 @@ class DrillScreenState extends State<DrillScreen> {
 String drillNoteName(BuildContext context, String note) {
   final m = RegExp(r'^([A-G])(#{0,2}|b{0,2})$').firstMatch(note);
   if (m == null) return note;
-  final local = switch (m.group(1)) {
-    'C' => localized(context, 'C', 'Do'),
-    'D' => localized(context, 'D', 'Re'),
-    'E' => localized(context, 'E', 'Mi'),
-    'F' => localized(context, 'F', 'Fa'),
-    'G' => localized(context, 'G', 'Sol'),
-    'A' => localized(context, 'A', 'La'),
-    'B' => localized(context, 'B', 'Si'),
-    _ => m.group(1)!,
-  };
   final shown = note.replaceAll('#', '♯').replaceAll('b', '♭');
-  if (local == m.group(1)) return shown;
-  return '$shown ($local${shown.substring(1)})';
+  final local = localNoteName(context, m[1]!, shown.substring(1));
+  return local == shown ? shown : '$shown ($local)';
 }
 
 /// Six strings across (string 1 on top, as in tab), the fret window along,

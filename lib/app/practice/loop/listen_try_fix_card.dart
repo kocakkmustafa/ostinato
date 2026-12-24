@@ -12,7 +12,14 @@ import 'practice_result_screen.dart';
 /// OST-P0-06: the one measured difference, the one correction and the
 /// stepped repeat, on the result screen. Plain colors, no verdict word.
 class ListenTryFixCard extends StatelessWidget {
-  const ListenTryFixCard({super.key, required this.result});
+  const ListenTryFixCard({
+    super.key,
+    required this.result,
+    required this.barNumber,
+  });
+
+  /// [PracticeScore.barNumber]: the number the lesson gives a bar.
+  final int Function(int bar) barNumber;
 
   final ListenTryFixResult result;
 
@@ -48,7 +55,7 @@ class ListenTryFixCard extends StatelessWidget {
           FixKind.missed => ListenTryFixCopy.missed,
           FixKind.pitchOff => ListenTryFixCopy.pitch,
         },
-        values: {'v0': bar + 1},
+        values: {'v0': barNumber(bar)},
       ),
     };
     final title = uiText(context, ListenTryFixCopy.title);
