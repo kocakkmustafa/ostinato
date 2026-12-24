@@ -36,7 +36,7 @@
     },
     "pass": {
       "levelDefault": false,
-      "minCorrect": 18,
+      "minCorrect": 16,
       "text": {
         "en": "At least 16 of 20 answers correct. The app does not measure the time.",
         "tr": "20 cevabın en az 16'sı doğru. Uygulama süreyi ölçmez."

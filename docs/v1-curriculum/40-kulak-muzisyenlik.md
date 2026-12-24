@@ -61,7 +61,7 @@
 | ear-s1-m04-02 | Treble-clef notes / Sol anahtarı notaları | Sol anahtarında notaları okur | D: 15 soru | D | A0 | — | — |
 | ear-s1-m04-03 | Bass-clef notes / Fa anahtarı notaları | Fa anahtarında notaları okur | D: 15 soru | D | A0 | — | — |
 | ear-s1-m04-04 | Middle C and ledger lines / Orta Do ve ek çizgiler | Ek çizgili notaları okur | D: 10 soru | D | A0 | — | — |
-| ear-s1-m04-05 | Note-reading speed check / Nota okuma hız kontrolü | Notaları hızlı ve doğru adlandırır | D: 20 nota, nota başına ≤3 sn, ≥%90 | D | A0 | — | — |
+| ear-s1-m04-05 | Note-reading speed check / Nota okuma hız kontrolü | Notaları hızlı ve doğru adlandırır | D: 20 nota, nota başına yaklaşık 3 sn hedef (ölçülmez), 20 cevabın en az 16’sı (≥%80) | D | A0 | — | — |
 | ear-s1-m04-06 | Both clefs mixed / İki anahtar karışık | Sol ve fa anahtarındaki notaları karışık sırayla okur. | Her notaya bak, anahtarını kontrol et ve adını seç. Sol ve fa anahtarı karışık gelir. | D | A0 | — | — |
 | ear-s1-m04-07 | Notes in the spaces / Aralıklardaki notalar | Notanın hangi aralıkta durduğunu adlandırır. | Notaya bak ve hangi aralıkta durduğunu seç. | D | A0 | — | — |
 | ear-s1-m04-08 | Notes on the lines / Çizgilerdeki notalar | Notanın hangi çizgide durduğunu adlandırır. | Notaya bak ve hangi çizgide durduğunu seç. | D | A0 | — | — |
