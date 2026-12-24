@@ -91,6 +91,7 @@ Platform notes found by that search: store product ids and store links differ (`
 | Terms and privacy links (membership page, Core account page) | open; pages are on yulalab.com | same | `lib/app/ostinato_membership_page.dart:703-713` | none found | live (site text equals app, not checked) |
 | **Crash reporting** | | | | | |
 | Crash record hooks | built, switched off (`ostinatoCrashReportSenderConfigured`): consent answers no, nothing is sent; consent of one signed-in adult and the real sender exist behind the flag (O2-098) | same (platform name only is added) | `lib/app/crash_report/` | `test/crash_report_test.dart`, `test/ost_007_crash_consent_test.dart`, `test/o2_098_crash_consent_account_test.dart` | live, founder (server switch, store declarations, his word) |
+| Four usage events | built, closed (`ostinatoUsageEventsAvailable`) and left out of a release build; own yes of one signed-in adult, nothing queued (O2-131) | same (platform name only is added) | `lib/app/usage_events/` | `test/o2_131_usage_events_test.dart` | live, founder (server mode `all`, store declarations, privacy page, his word) |
 | **Recording of own playing** | | | | | |
 | Listen to my own take (off by default, one run, temporary file deleted on leaving) | open as a setting | same | `lib/app/practice/own_recording/` | `test/own_recording_test.dart`, `test/recorder_background_guard_test.dart` | device |
 
