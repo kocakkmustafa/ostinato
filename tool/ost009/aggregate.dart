@@ -9,6 +9,9 @@
 //  • Akort "ret" = güvenli (sayı gösteren) okuma üretilemeyen olay payı;
 //    "yanlış akortlu" = |ref| ≥ 8 c olan ve güvenli okuması olan olaylarda
 //    "akortlu" denen pay.
+import 'package:ostinato/app/practice/loop/practice_marks.dart'
+    show HearingReason;
+
 import 'engine.dart';
 import 'evaluate.dart';
 import 'manifest.dart';
@@ -186,6 +189,11 @@ Map<String, Object?> _noteJudgeBlock(List<NoteResult> rs) {
   return {
     'olay': rs.length,
     'kume': _clusters(rs.map((r) => r.recordingId)),
+    'hedef_perde': {for (final r in rs) r.targetMidi}.length,
+    'yanlis_kabul_perde': {
+      for (final r in tried)
+        if (r.wrongAccepted) r.targetMidi,
+    }.length,
     'dogru': _rate(count(PracticeMark.correct), rs.length),
     'farkli_nota': _rate(count(PracticeMark.differentNote), rs.length),
     'duyulamadi': _rate(count(PracticeMark.couldNotHear), rs.length),
@@ -239,6 +247,122 @@ Map<String, Object?> _onsetBlock(List<OnsetCounts> perRec) {
   };
 }
 
+const _notSampled = 'secilmedi';
+
+/// O2-068: aynı dosyanın (SHA-256) aynı anındaki aynı hedef koşuda iki kez
+/// girilmişse (aynı ya da başka hücrede) sayılır; kararda reddedilir
+/// (`verdict.dart`).
+int _repeated(
+  Iterable<ManifestRecording> cell,
+  Iterable<ManifestRecording> run,
+) {
+  (String, EventType, double, int?) key(ManifestRecording r, ManifestEvent e) =>
+      (r.sha256.toLowerCase(), e.type, e.refOnsetMs!, e.targetMidi);
+  final times = <(String, EventType, double, int?), int>{};
+  for (final r in run) {
+    for (final e in r.events) {
+      if (e.refOnsetMs == null) continue;
+      times.update(key(r, e), (n) => n + 1, ifAbsent: () => 1);
+    }
+  }
+  return [
+    for (final r in cell)
+      for (final e in r.events)
+        if (e.refOnsetMs != null && times[key(r, e)]! > 1) e,
+  ].length;
+}
+
+/// O2-068: hücrenin TAM paydası. Manifestteki her olay tam bir satırdadır:
+/// ölçülen + atlanan + hatalı + seçilmeyen (kayıt başına nota sınırı) = manifest.
+Map<String, Object?> _coverage(
+  Iterable<ManifestRecording> recs,
+  EvalOutput out,
+) {
+  final ids = {for (final r in recs) r.id};
+  final typeOf = {
+    for (final r in recs)
+      for (final e in r.events) (r.id, e.id): e.type,
+  };
+  Map<String, Object?> of(EventType t, int measured) {
+    final total = typeOf.values.where((x) => x == t).length;
+    final skipped = out.skipped
+        .where((s) => typeOf[(s.recording, s.event)] == t)
+        .length;
+    final failed = out.failed
+        .where((f) => typeOf[(f.recording, f.event)] == t)
+        .length;
+    return {
+      'manifest': total,
+      'olculen': measured,
+      'atlanan': skipped,
+      'hatali': failed,
+      _notSampled: total - measured - skipped - failed,
+    };
+  }
+
+  int tuned(EventType t) => out.tuning
+      .where((r) => ids.contains(r.recordingId) && r.type == t)
+      .length;
+  final parts = {
+    'nota': of(
+      EventType.note,
+      out.notes.where((r) => ids.contains(r.recordingId)).length,
+    ),
+    'akort': of(EventType.tuning, tuned(EventType.tuning)),
+    'referans_ton': of(EventType.referenceTone, tuned(EventType.referenceTone)),
+  };
+  parts.removeWhere((_, v) => v['manifest'] == 0);
+  final withOnsets = recs.where(
+    (r) => r.events.any(
+      (e) => e.type == EventType.note || e.type == EventType.rhythm,
+    ),
+  );
+  return {
+    ...parts,
+    if (withOnsets.isNotEmpty)
+      'onset_kayit': {
+        'manifest': withOnsets.length,
+        'olculen': withOnsets.where((r) => out.onsets.containsKey(r.id)).length,
+        'hatali': withOnsets.where((r) => !out.onsets.containsKey(r.id)).length,
+      },
+  };
+}
+
+/// O2-068: başlangıç kayıpları. Bir WAV'ın İLK notası, ayrık notalar ve bağlı
+/// çalım ayrı satırdır; bir alışın blokları aynı WAV'ı gösterir, bu yüzden
+/// "ilk" kayıt girdisine göre değil dosyaya göre aranır.
+Map<String, Object?> _startLosses(List<NoteResult> notes, EvalOutput out) {
+  final first = <String, (double, String, String)>{};
+  for (final r in out.recordings.values) {
+    for (final e in r.events) {
+      if (e.type != EventType.note && e.type != EventType.rhythm) continue;
+      final old = first[r.path];
+      if (old == null || e.refOnsetMs! < old.$1) {
+        first[r.path] = (e.refOnsetMs!, r.id, e.id);
+      }
+    }
+  }
+  final firstIds = {for (final f in first.values) (f.$2, f.$3)};
+  bool isFirst(NoteResult r) => firstIds.contains((r.recordingId, r.eventId));
+  Map<String, Object?> row(Iterable<NoteResult> rs) {
+    final all = rs.toList();
+    final lost = all.where((r) => r.mark == PracticeMark.couldNotHear);
+    return {
+      'duyulamadi': _rate(lost.length, all.length),
+      'atak_bulunamadi': _rate(
+        lost.where((r) => r.reasonName == HearingReason.noAttack.name).length,
+        all.length,
+      ),
+    };
+  }
+
+  return {
+    'dosyanin_ilk_notasi': row(notes.where(isFirst)),
+    'ayrik': row(notes.where((r) => !isFirst(r) && r.isolated)),
+    'bagli': row(notes.where((r) => !isFirst(r) && !r.isolated)),
+  };
+}
+
 /// Koşunun hücre tablosunu üretir (JSON'a yazılabilir nesne).
 Map<String, Object?> aggregate(EvalOutput out, {required String label}) {
   final keys = <TableKey>{};
@@ -256,6 +380,13 @@ Map<String, Object?> aggregate(EvalOutput out, {required String label}) {
   for (final id in out.onsets.keys) {
     keys.add(keyOf(id));
   }
+  // Hiçbir olayı ölçülemeyen hücre de tabloda durur (O2-068).
+  for (final s in out.skipped) {
+    if (out.recordings.containsKey(s.recording)) keys.add(keyOf(s.recording));
+  }
+  for (final f in out.failed) {
+    if (out.recordings.containsKey(f.recording)) keys.add(keyOf(f.recording));
+  }
   final sorted = keys.toList()..sort();
   final cells = <Map<String, Object?>>[];
   for (final k in sorted) {
@@ -271,7 +402,8 @@ Map<String, Object?> aggregate(EvalOutput out, {required String label}) {
       ...out.onsets.keys.where((id) => keyOf(id) == k),
     };
     final licenses = {
-      for (final id in recIds) out.recordings[id]!.source.license,
+      for (final r in out.recordings.values)
+        if (keyOf(r.id) == k) r.source.license,
     };
     cells.add({
       'etiket': label,
@@ -281,6 +413,20 @@ Map<String, Object?> aggregate(EvalOutput out, {required String label}) {
       'kaynak': k.source,
       'lisans': licenses.toList()..sort(),
       'kayit': recIds.length,
+      'kapsam': _coverage(
+        out.recordings.values.where((r) => keyOf(r.id) == k),
+        out,
+      ),
+      'yinelenen': _repeated(
+        out.recordings.values.where((r) => keyOf(r.id) == k),
+        out.recordings.values,
+      ),
+      // Aynı ses iki telefonun ya da iki koşunun yerine geçemez.
+      'ses': {
+        for (final r in out.recordings.values)
+          if (keyOf(r.id) == k) r.sha256.toLowerCase().substring(0, 16),
+      }.toList()..sort(),
+      if (not.isNotEmpty) 'baslangic': _startLosses(not, out),
       // Akort (harici cihaz referanslı) ve R tonu (bilinen frekans) AYRI satır.
       if (tun.any((r) => r.type == EventType.tuning))
         'akort': _tuningBlock([

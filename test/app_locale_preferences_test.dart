@@ -506,6 +506,17 @@ void main() {
     // Both together (counted): 12252 - 27 = 12225.
     // O2-091: one progress text for sync off and on instead of two: 12051.
     // With the branch before it (counted): 12224.
+    // O2-065: one text for the missing microphone permission replaces two, one pair of the first three minutes replaced: 2 - 3, so 12078.
+    // O2-079 adds 19 (NextDayRepeatCopy, one bar comes back on a later day): 12078 + 19 = 12097.
+    // All of them together: 12070.
+    // With the branch before it (counted): 12242.
+    // O2-096-B: a run without a result says which of four things is known, one
+    // line for a long recording, "tried" for "played": 12097 + 6 - 2 = 12101.
+    // All of them together: 12074.
+    // With the branch before it (counted): 12246.
+    // O2-116 adds 1 (the version line) and rewords 1 (when the microphone is
+    // asked for): 12079 + 1 + 1 - 1 = 12080.
+    // With the branch before it (counted): 12247.
     // O2-164 adds 53 (PianoCopy: the piano line page): 12076 + 53 = 12129.
     // Both together: 12129 + 3 = 12132.
     // With O2-158: 12252 + 53 = 12305.
@@ -534,8 +545,9 @@ void main() {
     // On top of the piano stack: 12383 + 16 = 12399.
     // With the staff: 12399 + 8 = 12407.
     // On the new main (counted): 12363 + 16 = 12379.
-    // O2-143-FIX: short note and rest values and two voices: 12379 + 8 = 12387.
-    expect(appMessageIds, hasLength(12387));
+    // The held stack with main 529de0a3 (counted): 12379 + 12247 - 12224 = 12402.
+    // O2-143-FIX: short note and rest values and two voices: 12402 + 8 = 12410.
+    expect(appMessageIds, hasLength(12410));
     final ids = appMessageIds.values.toSet();
     for (final locale in ostinatoSupportedLocales) {
       final tag = canonicalLanguageTag(locale);

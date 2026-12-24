@@ -218,6 +218,9 @@ void main() {
         for (final b in [27.0, 28.5, 30.0, 31.5]) closeTo(b, .01),
       ]);
       expect((s.clicksInBar(0), s.clicksInBar(8)), (3, 2));
+      // One bar that comes back on the next day keeps its own click.
+      expect(s.onlyBar(1).clicksInBar(0), 3);
+      expect(s.onlyBar(9).clicksInBar(0), 2);
     });
 
     test('before a run the dots show the bar it counts in with', () {
@@ -430,6 +433,8 @@ void main() {
       expect(_score('gtr-s3-m12-11').numberedBars, 10);
       final plain = _score('gtr-s4-m18-05');
       expect((plain.hasPickup, plain.numberedBars), (false, 16));
+      expect(V1PracticeCatalog.barNumber(_lesson('gtr-s4-m19a-17'), 5), 5);
+      expect(V1PracticeCatalog.barNumber(_lesson('gtr-s4-m18-05'), 5), 6);
     });
 
     testWidgets('the result names it, and a flat stays a flat', (t) async {

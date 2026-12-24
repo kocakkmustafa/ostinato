@@ -59,17 +59,18 @@ class PracticeWaitHelp extends StatelessWidget {
                     onPressed: c.skipHeld,
                     child: Text(localized(context, 'Skip', 'Atla')),
                   ),
-                  TextButton(
-                    key: const Key('practice-wait-listen'),
-                    onPressed: () => unawaited(c.listenHeld()),
-                    child: Text(
-                      localized(
-                        context,
-                        'Listen to this note',
-                        'Bu notayı dinle',
+                  if (!c.fromMemory)
+                    TextButton(
+                      key: const Key('practice-wait-listen'),
+                      onPressed: () => unawaited(c.listenHeld()),
+                      child: Text(
+                        localized(
+                          context,
+                          'Listen to this note',
+                          'Bu notayı dinle',
+                        ),
                       ),
                     ),
-                  ),
                 ],
               ),
           ],

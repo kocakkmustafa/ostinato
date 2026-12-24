@@ -120,6 +120,34 @@ final class PracticeScore {
   /// How many bars the lesson counts.
   int get numberedBars => barNumber(barCount - 1);
 
+  /// O2-079: [bar] alone, as a line of one bar (for its example).
+  PracticeScore onlyBar(int bar) {
+    final from = bar * beatsPerBar.toDouble();
+    return PracticeScore._(
+      events: [
+        for (final (i, e) in events.where((e) => e.bar == bar).indexed)
+          PracticeEvent(
+            index: i,
+            kind: e.kind,
+            startBeat: e.startBeat - from,
+            durationBeats: math.min(
+              e.durationBeats,
+              beatsPerBar - (e.startBeat - from),
+            ),
+            bar: 0,
+            midi: e.midi,
+            pitchName: e.pitchName,
+            degree: e.degree,
+            degreeShift: e.degreeShift,
+            degreeOctave: e.degreeOctave,
+          ),
+      ],
+      beatsPerBar: beatsPerBar,
+      totalBeats: beatsPerBar.toDouble(),
+      meter: meterAt(bar),
+    );
+  }
+
   bool get hasPitches => events.any((e) => e.kind == PracticeEventKind.pitch);
 
   /// Every event is a rhythm onset (`4/4: q q ee q | h h`, chord labels

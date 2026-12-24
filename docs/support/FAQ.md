@@ -5,7 +5,7 @@ This file is the source text for the public Ostinato support page of Yula Lab. T
 - Languages: English and Turkish are written here. The other 12 app languages are not written in this file.
 - Checked against: `main` `74e8b70d`, app version `2.0.0+13` (`pubspec.yaml:19`), as a release build (switches in `lib/app/ostinato_release_policy.dart`). The shared account code (repository `motion-core`, pinned at `81ce82bf` in `pubspec.yaml:50`) is written below as `core:`; the paths after `core:` are inside `packages/motion_account/lib/src/`.
 - The `Source:` lines under each answer are for maintainers. They are not part of the public page. Do not publish them.
-- Rule: an answer is changed in the same pull request as the behaviour it describes.
+- Rule: an answer is changed in the same pull request as the behaviour it describes, here and in the 12 translations `FAQ.<language>.md` beside this file. `test/o2_122_support_answers_test.dart` compares their numbers, lists, addresses and button names with this file; a change of the other words needs a reader.
 - Lesson numbers are not written here on purpose: the count lives in `tool/count_lessons.py` and a gate watches README and store text.
 
 ---
@@ -216,9 +216,9 @@ Source: `lib/app/stage/other_practice_layer.dart:111-116` and `lib/app/screens/l
 
 ## 17. How do I reach support or report a problem?
 
-**EN.** Write to support@yulalab.com. In the app, you can open Settings and tap "Help and feedback". It opens the support page in your browser: https://yulalab.com/en/support. In your message, write the product (Ostinato) and the step where you got stuck. Add the app version if you know it. The app does not show it, but your phone's settings may. Do not send passwords, verification codes or private records. There is no feedback form inside the app.
+**EN.** Write to support@yulalab.com. In the app, you can open Settings and tap "Help and feedback". It opens the support page in your browser: https://yulalab.com/en/support. In your message, write the product (Ostinato) and the step where you got stuck. Add the app version: it stands at the end of Settings. Do not send passwords, verification codes or private records. There is no feedback form inside the app.
 
-**TR.** support@yulalab.com adresine yaz. Uygulamada Ayarlar'ı açıp "Yardım ve geri bildirim"e de dokunabilirsin. Destek sayfası tarayıcında açılır: https://yulalab.com/tr/support. Mesajında ürünü (Ostinato) ve takıldığın adımı yaz. Biliyorsan uygulama sürümünü de ekle. Uygulama onu göstermez ama telefonunun ayarlarında görünebilir. Şifre, doğrulama kodu ya da özel kayıt gönderme. Uygulamanın içinde geri bildirim formu yoktur.
+**TR.** support@yulalab.com adresine yaz. Uygulamada Ayarlar'ı açıp "Yardım ve geri bildirim"e de dokunabilirsin. Destek sayfası tarayıcında açılır: https://yulalab.com/tr/support. Mesajında ürünü (Ostinato) ve takıldığın adımı yaz. Uygulama sürümünü de ekle: Ayarlar'ın sonunda yazar. Şifre, doğrulama kodu ya da özel kayıt gönderme. Uygulamanın içinde geri bildirim formu yoktur.
 
 Source: `lib/app/screens/settings_help_row.dart:16-22` (Turkish opens `/tr/support`, every other language `/en/support`), `:83-90` (button), `lib/app/screens/settings_screen.dart:170`, `docs/store/listing.json:56` (`supportUrl`), support page of the website repo `src/app/[locale]/support/page.tsx` (address and advice text; read only). The live page: not verified.
 

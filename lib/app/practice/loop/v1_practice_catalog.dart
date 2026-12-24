@@ -39,6 +39,10 @@ final class V1PracticeCatalog {
   /// The lesson's line as the practice screen runs it (guitar power chords
   /// before a rhythm are labels); null without a sequence or when the line
   /// does not parse.
+  /// The number the texts of [l] give [bar] (0-based).
+  static int barNumber(V1Lesson l, int bar) =>
+      scoreOf(l)?.barNumber(bar) ?? bar + 1;
+
   static PracticeScore? scoreOf(V1Lesson l, {int seed = 0}) {
     final seq = l.practice.sequence ?? clapSequence(l, seed: seed);
     if (seq == null) return null;

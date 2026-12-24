@@ -78,6 +78,14 @@ private final class FakeCaptureHardware: CaptureHardware {
 }
 
 final class RunnerTests: XCTestCase {
+  func testVersionComesFromTheBundle() {
+    XCTAssertEqual(AppVersionReport.read(["CFBundleShortVersionString": "3.4.5", "CFBundleVersion": "67"]),
+                   ["version": "3.4.5", "build": "67"])
+    XCTAssertNil(AppVersionReport.read(["CFBundleVersion": "67"]))
+    XCTAssertEqual(AppVersionReport.read()?["version"],
+                   Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String)
+  }
+
   private let a = String(repeating: "a", count: 32)
   private let b = String(repeating: "b", count: 32)
 
@@ -554,7 +562,11 @@ private final class FakeStagedOutput: PracticeStagedOutput {
 
   func isStaged(_ assetId: String) -> Bool { stagedId == assetId }
   func start(assetId: String) throws { startedIds.append(assetId) }
-  func stop() throws { stopCalls += 1 }
+  var stopGate: DispatchSemaphore?
+  func stop() throws {
+    stopCalls += 1
+    stopGate?.wait()
+  }
 }
 
 private final class FakePracticeOutput: PracticeOutputHardware {
@@ -1165,6 +1177,202 @@ final class PracticeAudioArbiterTests: XCTestCase {
     }
     wait(for: [stopped], timeout: 2)
     waitForPhase("clear", coordinator)
+  }
+
+  /// A process that owns a reference output, as the app's one arbiter does.
+  private struct ReferenceOutputFixture {
+    let hardware: FakeCaptureHardware
+    let coordinator: AudioCaptureCoordinator
+    let output: FakeStagedOutput
+    let arbiter: PracticeAudioArbiter
+    let owner: PracticeAudioOwner
+    let capture: AudioCaptureStreamer
+  }
+
+  private func makeReferenceOutputFixture() -> ReferenceOutputFixture {
+    let hardware = FakeCaptureHardware()
+    let coordinator = AudioCaptureCoordinator(hardware: hardware, canCapture: { true })
+    let output = FakeStagedOutput()
+    let arbiter = PracticeAudioArbiter(coordinator: coordinator, canAcquire: { true },
+                                       outputHardware: output)
+    let owner = onMain { arbiter.replaceEngine() }
+    let capture = AudioCaptureStreamer(coordinator: coordinator, arbiter: arbiter, owner: owner)
+    onMain { XCTAssertNil(capture.onListen(withArguments: ["attemptId": attempt], eventSink: { _ in })) }
+    return ReferenceOutputFixture(hardware: hardware, coordinator: coordinator, output: output,
+                                  arbiter: arbiter, owner: owner, capture: capture)
+  }
+
+  private func audioState(_ arbiter: PracticeAudioArbiter,
+                          _ owner: PracticeAudioOwner) -> [String: Any] {
+    call(arbiter, owner, "readAllAudioState", ownerFields(owner)) as! [String: Any]
+  }
+
+  /// Waits for the one answer of a capture call; nil is success.
+  private func captureAnswer(_ capture: AudioCaptureStreamer, _ method: String,
+                             _ arguments: [String: Any]) -> Any? {
+    let answered = expectation(description: "capture \(method) answered")
+    var answer: Any?
+    onMain {
+      capture.handle(FlutterMethodCall(methodName: method, arguments: arguments)) {
+        answer = $0
+        answered.fulfill()
+      }
+    }
+    wait(for: [answered], timeout: 2)
+    return answer
+  }
+
+  private func reserveOutput(_ arbiter: PracticeAudioArbiter,
+                             _ owner: PracticeAudioOwner) -> Any? {
+    call(arbiter, owner, "reserve", ownerFields(owner).merging([
+      "contextGeneration": audioState(arbiter, owner)["contextGeneration"]!,
+      "leaseId": outputLease, "side": "output"
+    ]) { _, rhs in rhs })
+  }
+
+  /// Reserves the output and plays one staged buffer; returns the lease fields.
+  private func playReference(_ arbiter: PracticeAudioArbiter, _ owner: PracticeAudioOwner,
+                             _ output: FakeStagedOutput) -> [String: Any] {
+    let assetId = output.stage(samples: [0, 0.25], sampleRate: 48000)
+    let context = audioState(arbiter, owner)["contextGeneration"]!
+    let reserved = reserveOutput(arbiter, owner) as? [String: Any]
+    XCTAssertEqual(reserved?["status"] as? String, "reserved")
+    let lease = ownerFields(owner).merging([
+      "contextGeneration": context, "leaseId": outputLease,
+      "leaseGeneration": reserved?["leaseGeneration"] ?? 0
+    ]) { _, rhs in rhs }
+    let playing = expectation(description: "reference playing")
+    onMain {
+      arbiter.handle(FlutterMethodCall(methodName: "startOutput",
+        arguments: lease.merging(["assetId": assetId]) { _, rhs in rhs }), owner: owner) { answer in
+        XCTAssertEqual((answer as? [String: Any])?["status"] as? String, "playing")
+        playing.fulfill()
+      }
+    }
+    wait(for: [playing], timeout: 2)
+    return lease
+  }
+
+  func testMicrophoneAndReferenceOutputTakeTurnsInOneProcess() {
+    let f = makeReferenceOutputFixture()
+    XCTAssertNil(captureAnswer(f.capture, "start", legacyStartArguments(f.arbiter, f.owner)))
+    waitForPhase("running", f.coordinator)
+    XCTAssertEqual(f.hardware.startCalls, 1)
+    XCTAssertEqual(audioState(f.arbiter, f.owner)["activeSide"] as? String, "input")
+
+    // No output while the microphone runs.
+    XCTAssertEqual((reserveOutput(f.arbiter, f.owner) as? FlutterError)?.code, "audio_busy")
+    XCTAssertEqual(f.output.startedIds, [])
+
+    XCTAssertNil(captureAnswer(f.capture, "stop", ["attemptId": attempt]))
+    waitForPhase("clear", f.coordinator)
+    XCTAssertEqual(audioState(f.arbiter, f.owner)["allClear"] as? Bool, true)
+
+    // The closed microphone leaves nothing behind that blocks the output.
+    _ = playReference(f.arbiter, f.owner, f.output)
+    XCTAssertEqual(f.output.startedIds.count, 1)
+    XCTAssertEqual(f.hardware.startCalls, 1)
+  }
+
+  func testReservedReferenceOutputRefusesMicrophoneAndKeepsItsLease() {
+    let f = makeReferenceOutputFixture()
+    let reserved = reserveOutput(f.arbiter, f.owner) as! [String: Any]
+    let arguments = legacyStartArguments(f.arbiter, f.owner)
+    XCTAssertEqual((captureAnswer(f.capture, "start", arguments) as? FlutterError)?.code, "audio_busy")
+    XCTAssertEqual(f.hardware.startCalls, 0)
+    let held = audioState(f.arbiter, f.owner)
+    XCTAssertEqual(held["activeSide"] as? String, "output")
+    XCTAssertEqual(held["activeLeaseGeneration"] as? Int, reserved["leaseGeneration"] as? Int)
+
+    let closed = call(f.arbiter, f.owner, "closeAll", ownerFields(f.owner).merging([
+      "contextGeneration": arguments["contextGeneration"]!, "leaseId": outputLease,
+      "leaseGeneration": reserved["leaseGeneration"]!, "reason": "userStop"
+    ]) { _, rhs in rhs }) as? [String: Any]
+    XCTAssertEqual(closed?["status"] as? String, "closed")
+    XCTAssertNil(captureAnswer(f.capture, "start", legacyStartArguments(f.arbiter, f.owner)))
+    XCTAssertEqual(f.hardware.startCalls, 1)
+  }
+
+  func testPlayingAndClosingReferenceOutputRefuseMicrophoneUntilReleased() {
+    let f = makeReferenceOutputFixture()
+    let lease = playReference(f.arbiter, f.owner, f.output)
+    XCTAssertEqual((captureAnswer(f.capture, "start",
+      legacyStartArguments(f.arbiter, f.owner)) as? FlutterError)?.code, "audio_busy")
+
+    let gate = DispatchSemaphore(value: 0)
+    f.output.stopGate = gate
+    let closing = call(f.arbiter, f.owner, "closeAll",
+                       lease.merging(["reason": "userStop"]) { _, rhs in rhs }) as? [String: Any]
+    XCTAssertEqual(closing?["status"] as? String, "pending")
+    XCTAssertEqual(audioState(f.arbiter, f.owner)["outputPhase"] as? String, "closing")
+    XCTAssertEqual((captureAnswer(f.capture, "start",
+      legacyStartArguments(f.arbiter, f.owner)) as? FlutterError)?.code, "audio_busy")
+    XCTAssertEqual(f.hardware.startCalls, 0)
+
+    gate.signal()
+    waitForOutputPhase("clear", f.arbiter, f.owner)
+    XCTAssertNil(captureAnswer(f.capture, "start", legacyStartArguments(f.arbiter, f.owner)))
+    XCTAssertEqual(f.hardware.startCalls, 1)
+    XCTAssertEqual(f.output.stopCalls, 1)
+  }
+
+  func testRefusedOldContextLeavesNoReservationBesideReferenceOutput() {
+    let f = makeReferenceOutputFixture()
+    let old = legacyStartArguments(f.arbiter, f.owner)
+    _ = call(f.arbiter, f.owner, "fenceContext", ownerFields(f.owner).merging([
+      "contextGeneration": old["contextGeneration"]!, "reason": "routeChange"
+    ]) { _, rhs in rhs })
+    let before = audioState(f.arbiter, f.owner)
+    XCTAssertEqual((captureAnswer(f.capture, "start", old) as? FlutterError)?.code,
+                   "audio_lease_required")
+    XCTAssertEqual(f.hardware.startCalls, 0)
+    // The refusal changed nothing: no holder, no new revision.
+    let after = audioState(f.arbiter, f.owner)
+    XCTAssertTrue((before as NSDictionary).isEqual(after as NSDictionary))
+    XCTAssertEqual(after["allClear"] as? Bool, true)
+    XCTAssertNil(captureAnswer(f.capture, "start", legacyStartArguments(f.arbiter, f.owner)))
+  }
+
+  /// The one refusal without a holder: the output is released, but the retry
+  /// mark of an engine replaced during playback still stands.
+  func testRetryMarkAfterEngineReplacementRefusesMicrophoneUntilRecovered() {
+    let f = makeReferenceOutputFixture()
+    _ = playReference(f.arbiter, f.owner, f.output)
+    let next = onMain { f.arbiter.replaceEngine() }
+    waitForOutputPhase("clear", f.arbiter, next)
+    let capture = AudioCaptureStreamer(coordinator: f.coordinator, arbiter: f.arbiter, owner: next)
+    onMain { XCTAssertNil(capture.onListen(withArguments: ["attemptId": attempt], eventSink: { _ in })) }
+    let marked = audioState(f.arbiter, next)
+    XCTAssertTrue(marked["activeSide"] is NSNull)
+    XCTAssertEqual(marked["requiresExplicitRetry"] as? Bool, true)
+    XCTAssertEqual((captureAnswer(capture, "start",
+      legacyStartArguments(f.arbiter, next)) as? FlutterError)?.code, "audio_busy")
+    XCTAssertEqual(f.hardware.startCalls, 0)
+    XCTAssertTrue(audioState(f.arbiter, next)["activeSide"] is NSNull)
+
+    let recovered = call(f.arbiter, next, "recoverAll", ownerFields(next).merging([
+      "expectedStateRevision": marked["stateRevision"]!, "reason": "userRetry"
+    ]) { _, rhs in rhs }) as? [String: Any]
+    XCTAssertEqual(recovered?["status"] as? String, "closed")
+    XCTAssertNil(captureAnswer(capture, "start", legacyStartArguments(f.arbiter, next)))
+    XCTAssertEqual(f.hardware.startCalls, 1)
+  }
+
+  /// The object the app really uses must admit the claim the app really sends.
+  /// Only the claim is made and released; no audio hardware is opened.
+  func testProcessArbiterAdmitsThreeFieldMicrophoneClaim() {
+    let arbiter = PracticeAudioArbiter.shared
+    let owner = onMain { arbiter.replaceEngine() }
+    let state = audioState(arbiter, owner)
+    XCTAssertEqual(state["allClear"] as? Bool, true)
+    let permit = ownerFields(owner).merging([
+      "contextGeneration": state["contextGeneration"]!
+    ]) { _, rhs in rhs }
+    let refused = onMain { arbiter.claimInputStart(owner: owner, attemptId: attempt, permit: permit) }
+    XCTAssertNil(refused, refused?.code ?? "")
+    XCTAssertEqual(audioState(arbiter, owner)["activeSide"] as? String, "input")
+    onMain { arbiter.closeAllGlobal(reason: "test") }
+    XCTAssertEqual(audioState(arbiter, owner)["allClear"] as? Bool, true)
   }
 
   func testVideoReservationIsDisabledByDefaultAndDisposeAcknowledgementExcludesCapture() {
@@ -2317,6 +2525,46 @@ final class PracticeDuplexSessionTests: XCTestCase {
     XCTAssertEqual(hardware.stopCalls, 1)
     XCTAssertEqual(code(call(handler, "playCue", cue([0.1]))), "playback_unavailable")
     XCTAssertEqual(hardware.cues.count, 1)
+  }
+
+  func testShortStallOfTheMainThreadKeepsEveryBuffer() {
+    let backlog = CaptureBacklog()
+    for buffer in 1...10 { XCTAssertTrue(backlog.take(), "buffer \(buffer) of a one second stall") }
+  }
+
+  func testWaitingBuffersStayBoundedAndAreFreedOneByOne() {
+    let backlog = CaptureBacklog()
+    var kept = 0
+    while kept <= 64, backlog.take() { kept += 1 }
+    XCTAssertEqual(kept, CaptureBacklog.limit)
+    XCTAssertLessThanOrEqual(CaptureBacklog.limit, 64)
+    backlog.give()
+    XCTAssertTrue(backlog.take())
+    XCTAssertFalse(backlog.take())
+  }
+
+  func testRemovedDeviceStillEndsADuplexCapture() {
+    let hardware = FakeDuplexHardware()
+    var reasons: [String] = []
+    let (coordinator, _) = running(hardware, mode: "playAndRecord") { event in
+      if let map = event as? [String: Any], map["type"] as? String == "interrupted" {
+        reasons.append(map["reason"] as? String ?? "")
+      }
+    }
+    onMain {
+      NotificationCenter.default.post(name: AVAudioSession.routeChangeNotification,
+        object: nil, userInfo: [AVAudioSessionRouteChangeReasonKey:
+          AVAudioSession.RouteChangeReason.oldDeviceUnavailable.rawValue])
+    }
+    let closed = expectation(description: "capture closed")
+    func poll() {
+      if coordinator.closeState()["phase"] as? String == "clear" { closed.fulfill() }
+      else { DispatchQueue.main.asyncAfter(deadline: .now() + 0.01, execute: poll) }
+    }
+    onMain(poll)
+    wait(for: [closed], timeout: 2)
+    XCTAssertEqual(reasons, ["input_changed"])
+    XCTAssertEqual(hardware.stopCalls, 1)
   }
 
   func testDuplexOnRecordOnlyHardwareFailsClosed() {

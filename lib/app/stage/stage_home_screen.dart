@@ -36,6 +36,7 @@ import '../practice/loop/reference_listen.dart';
 import '../practice/loop/v1_course_catalog.dart';
 import '../practice/loop/v1_practice_catalog.dart';
 import '../practice/loop/v1_practice_list_screen.dart';
+import '../practice/loop/way_back.dart';
 import '../recommended_update.dart' show RecommendedUpdateBanner;
 import '../retention/retention_copy.dart';
 import '../retention/weekly_goal.dart';
@@ -44,6 +45,7 @@ import '../tuner/tuner_screen.dart' as tuner;
 import '../practice/setup/setup_profile_store.dart';
 import '../ui_copy.dart';
 import '../audio/mic_permission_gate.dart';
+import '../practice/practice_audio_input.dart' show PracticeStartHost;
 import '../practice/setup/setup_wizard_screen.dart';
 import '../screens/instrument_screen.dart';
 import '../screens/library_screen.dart';
@@ -55,6 +57,8 @@ import 'device_layer.dart';
 import 'ghost_policy.dart';
 import 'ghost_store.dart';
 import 'listening_off_store.dart';
+import 'next_day_repeat.dart';
+import 'next_day_repeat_screen.dart';
 import 'other_practice_layer.dart';
 
 import 'package:permission_handler/permission_handler.dart'
@@ -130,7 +134,11 @@ class StageHomeScreen extends StatefulWidget {
     this.ghostStoreFactory,
     this.mirrorCamera,
     this.openLibraryOnStart = false,
+    this.now = DateTime.now,
   });
+
+  /// O2-079: decides whether the bar of an earlier day is due.
+  final DateTime Function() now;
 
   /// O2-072: the "Home has changed" page's "Open the library": the library
   /// opens over the stage, so back leads to the stage.
@@ -230,10 +238,12 @@ class _StageData {
     this.unit,
     this.miss,
     this.nextId, {
+    required this.state,
     required this.done,
     required this.opensModule,
   });
   final V1CourseCatalog catalog;
+  final V1CourseState state;
   final V1CourseLesson lesson;
 
   /// The lesson has been passed: it is here to be played again.
@@ -436,6 +446,14 @@ class _StageHomeScreenState extends State<StageHomeScreen>
     });
   }
 
+  /// Settings were within reach: "Reset lesson progress" also clears the bar
+  /// that comes back.
+  Future<void> _rereadGhost() async {
+    if (_ghostStore case final store? when mounted) {
+      await _readGhost(store, _ghostEpoch);
+    }
+  }
+
   bool _isRhythmOnly(String lessonId) {
     final catalog = _ghostCatalog;
     if (catalog == null) return false;
@@ -500,14 +518,112 @@ class _StageHomeScreenState extends State<StageHomeScreen>
     final epoch = _ghostEpoch;
     await _ghostReady;
     if (!mounted || epoch != _ghostEpoch) return;
-    final next = GhostPolicy.afterRun(
-      _ghost,
+    final next = _repeatAfterRun(
+      GhostPolicy.afterRun(_ghost, e, rhythmOnly: _isRhythmOnly(e.lessonId)),
       e,
-      rhythmOnly: _isRhythmOnly(e.lessonId),
     );
     if (identical(next, _ghost)) return;
     setState(() => _ghost = next);
     await store.save(next);
+  }
+
+  String get _today => NextDayRepeatPolicy.dayOf(widget.now());
+
+  /// The line of a lesson one bar can come back from: a written guitar line.
+  PracticeScore? _repeatScore(String lessonId) {
+    final lesson = _ghostCatalog?.lesson(lessonId)?.lesson;
+    if (lesson == null || _isRhythmOnly(lessonId)) return null;
+    return V1PracticeCatalog.scoreOf(lesson);
+  }
+
+  /// O2-079: the run may set or go on with the bar that comes back.
+  GhostState _repeatAfterRun(GhostState s, PracticeSessionFinished e) {
+    final score = e.course == 'ear' ? null : _repeatScore(e.lessonId);
+    if (score == null) return s;
+    final repeats = NextDayRepeatPolicy.afterRun(
+      s.repeats,
+      e.summary,
+      lessonId: e.lessonId,
+      score: score,
+      today: _today,
+    );
+    return identical(repeats, s.repeats) ? s : s.copyWith(repeats: repeats);
+  }
+
+  /// The waiting bar, when this build still has its lesson and the bar.
+  NextDayRepeat? get _repeatItem {
+    final item = _ghost.repeats.item;
+    if (item == null) return null;
+    final score = _repeatScore(item.lessonId);
+    final there = score?.events.any((e) => e.bar == item.bar) ?? false;
+    return there ? item : null;
+  }
+
+  /// O2-079: opens the bar that comes back. While nothing can be measured it
+  /// begins one with the lesson on the stage, for "I practised on my own".
+  Future<void> _openRepeat(_StageData data) async {
+    // A start of the stage that still waits would open its microphone below.
+    if (_busy || _startWaits || _finding || !_ghostLoaded) return;
+    if (_listen.busy) unawaited(_listen.stop());
+    var repeats = _ghost.repeats;
+    if (_micOff && (_repeatItem?.closed ?? true)) {
+      final score = _repeatScore(data.lesson.id);
+      if (score == null) return;
+      repeats = NextDayRepeatPolicy.startWithoutMeasure(
+        _repeatItem == null ? RepeatState(log: repeats.log) : repeats,
+        lessonId: data.lesson.id,
+        score: score,
+        bpm: data.lesson.lesson.practice.practiceTempo?.open ?? 60,
+        today: _today,
+      );
+    }
+    final item = repeats.item;
+    final lesson = item == null
+        ? null
+        : _ghostCatalog?.lesson(item.lessonId)?.lesson;
+    final score = item == null ? null : _repeatScore(item.lessonId);
+    if (lesson == null || score == null) return;
+    final epoch = _ghostEpoch;
+    final store = _ghostStore;
+    void keep(RepeatState next) {
+      // Another account now: its own file stays as it is.
+      if (!mounted || epoch != _ghostEpoch) return;
+      setState(() => _ghost = _ghost.copyWith(repeats: next));
+      if (store != null) unawaited(store.save(_ghost));
+    }
+
+    if (!identical(repeats, _ghost.repeats)) keep(repeats);
+    await _openAbove(
+      (_) => NextDayRepeatScreen(
+        lesson: lesson,
+        score: score,
+        state: repeats,
+        onChanged: keep,
+        progress: _progress!,
+        controllerFactory: widget.controllerFactory,
+        setupStore: widget.setupStore,
+        beforeStart: _isFree(lesson.id) ? null : () => _admitRepeat(lesson.id),
+        onSessionFinished: (e) {
+          if (epoch == _ghostEpoch) _recordWeekly(e, PracticeCourse.guitar);
+        },
+        openSetup:
+            widget.setupOpener ??
+            (c) => openSetupWizard(c, store: widget.setupStore),
+        now: widget.now,
+      ),
+    );
+  }
+
+  /// As [_admitPaid], for a run away from the stage: a check that fails or
+  /// hangs throws, and the page there says so.
+  Future<bool> _admitRepeat(String lessonId) async {
+    await _paidCheck?.call().timeout(widget.paidCheckTimeout);
+    if (!mounted) return false;
+    return admitV1Lesson(
+      context,
+      lessonId,
+      paidFeaturesAvailable: widget.paidFeaturesAvailable,
+    );
   }
 
   Future<void> _selectGhost(GhostLevel l) async {
@@ -768,6 +884,7 @@ class _StageHomeScreenState extends State<StageHomeScreen>
           unit,
           missFromRecord(lastRunRecord(records.values)),
           next?.id,
+          state: state,
           done: state.isDone(pick),
           opensModule: state.passOpensUnit(pick),
         ),
@@ -1003,10 +1120,11 @@ class _StageHomeScreenState extends State<StageHomeScreen>
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (state == AppLifecycleState.resumed && _micOff) {
-      unawaited(_recheckMic());
-    }
-    if (state == AppLifecycleState.resumed) _endLostStart();
+    if (state != AppLifecycleState.resumed) return;
+    if (_micOff) unawaited(_recheckMic());
+    _endLostStart();
+    // The day may have changed: the bar that comes back is due now.
+    if (mounted && _repeatItem != null) setState(() {});
   }
 
   /// The microphone question can end without a start and without a word (the
@@ -1173,10 +1291,12 @@ class _StageHomeScreenState extends State<StageHomeScreen>
     }
   }
 
-  /// The start was refused: nothing runs, so what it held back is read now.
+  /// The start was refused, or dropped because the learner went on (O2-065):
+  /// nothing runs, so what it held back is read now.
   void _notStarted() {
     _lostStart?.cancel();
     _startedHere = _startWaits = false;
+    if (mounted) setState(() {}); // what waited for the start is shown again
     _settleOwed();
   }
 
@@ -1220,6 +1340,13 @@ class _StageHomeScreenState extends State<StageHomeScreen>
         );
         if (mounted) await _refresh();
       },
+      openRepeat:
+          data != null &&
+              _ghostLoaded &&
+              (_repeatItem != null ||
+                  _micOff && _repeatScore(data.lesson.id) != null)
+          ? () => _openRepeat(data)
+          : null,
       openLibrary: _library() == null ? null : _openLibrary,
       openGuitarCourses: _guitar() == null ? null : _openGuitarCourses,
       openTuner: () =>
@@ -1252,6 +1379,7 @@ class _StageHomeScreenState extends State<StageHomeScreen>
               MaterialPageRoute<void>(builder: (_) => const SettingsScreen()),
             ))(context);
         await _recheckFiles();
+        await _rereadGhost();
         if (mounted) await _refresh();
       },
       openAccount: accountOpen == null
@@ -1428,6 +1556,7 @@ class _StageHomeScreenState extends State<StageHomeScreen>
         paidFeaturesAvailable: widget.paidFeaturesAvailable,
       ),
       weekly,
+      repeats: _ghost.repeats.log,
     );
   }
 
@@ -1435,11 +1564,13 @@ class _StageHomeScreenState extends State<StageHomeScreen>
   /// (the list the library path uses); the layer closes behind it and back
   /// returns to the stage. Runs from the list count toward the weekly goal like
   /// stage runs, and the stage re-reads its progress on return.
-  Future<void> _openLessonList() async {
+  /// O2-096: [startWith] opens that lesson on top of the list.
+  Future<void> _openLessonList({String? startWith}) async {
     final catalog = widget.catalog;
     await _openAbove(
       (_) => V1PracticeListScreen(
         catalog: catalog == null ? null : Future.value(catalog),
+        openLessonId: startWith,
         progressFactory: widget.progressFactory,
         checksFactory: widget.checksFactory,
         setupStore: widget.setupStore,
@@ -1456,7 +1587,10 @@ class _StageHomeScreenState extends State<StageHomeScreen>
   /// there: closing it first would throw the focus back to the covered stage.
   /// On the way back the focus is on the layer's handle and the progress is
   /// read again.
-  Future<void> _openAbove(WidgetBuilder page) async {
+  Future<void> _openAbove(
+    WidgetBuilder page, {
+    bool withSettings = false,
+  }) async {
     final closed = Navigator.of(
       context,
     ).push<void>(MaterialPageRoute<void>(builder: page));
@@ -1470,7 +1604,8 @@ class _StageHomeScreenState extends State<StageHomeScreen>
     if (left != null && !_layers.isOpen && !_busy) {
       _handleFocus[left]!.requestFocus();
     }
-    await _refresh();
+    if (withSettings) await _rereadGhost();
+    if (mounted) await _refresh();
   }
 
   ContentRepositoryScope? _library() =>
@@ -1483,6 +1618,7 @@ class _StageHomeScreenState extends State<StageHomeScreen>
     if (content == null || _busy) return;
     await _openAbove(
       (_) => LibraryScreen(repo: content.repo, cueText: content.cueText),
+      withSettings: true,
     );
   }
 
@@ -1742,6 +1878,28 @@ class _StageHomeScreenState extends State<StageHomeScreen>
                 style: hankenText(size: OstinatoType.small),
               ),
             ),
+          // O2-079: one bar of an earlier day, only when it is due.
+          if (!_busy &&
+              !_startWaits &&
+              !_shelfOpen &&
+              _ghostLoaded &&
+              NextDayRepeatPolicy.due(_ghost.repeats.item, _today) &&
+              _repeatItem != null)
+            Padding(
+              padding: const EdgeInsets.symmetric(
+                horizontal: OstinatoSpace.sm,
+              ),
+              child: Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: TextButton.icon(
+                  key: const Key('stage-repeat-due'),
+                  style: TextButton.styleFrom(minimumSize: const Size(48, 48)),
+                  onPressed: () => unawaited(_openRepeat(data)),
+                  icon: const Icon(Icons.replay, size: 20),
+                  label: Text(uiText(context, NextDayRepeatCopy.title)),
+                ),
+              ),
+            ),
           if ((_newerFile || _damagedFile || _damagedWeekly) && !_busy)
             Padding(
               padding: const EdgeInsets.fromLTRB(
@@ -1856,7 +2014,20 @@ class _StageHomeScreenState extends State<StageHomeScreen>
                   findNext: _findNext,
                   onClosed: _onResultClosed,
                 ),
+                wayBack: WayBack(
+                  state: data.state,
+                  onOpen: (l) {
+                    Navigator.of(context).pop(); // the result page
+                    unawaited(_openLessonList(startWith: l.id));
+                  },
+                ),
                 onSessionFinished: _onSessionFinished,
+                startHost: PracticeStartHost(
+                  wanted: () =>
+                      !_layers.isOpen &&
+                      (ModalRoute.of(context)?.isCurrent ?? true),
+                  dropped: _notStarted,
+                ),
                 beforeStart:
                     isFreeV1Lesson(
                       data.lesson.id,

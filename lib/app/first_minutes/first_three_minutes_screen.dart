@@ -1,10 +1,15 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:permission_handler/permission_handler.dart'
+    show openAppSettings;
 
 import '../app_theme.dart';
 import '../design/ostinato_theme.dart';
 import '../design/ostinato_tokens.dart';
 import '../design/widgets.dart';
+import '../practice/loop/hearing_hint_copy.dart';
 import '../practice/loop/reference_listen.dart';
 import '../ui_copy.dart';
 import 'first_minutes_controller.dart';
@@ -56,7 +61,10 @@ class _FirstThreeMinutesScreenState extends State<FirstThreeMinutesScreen> {
   void initState() {
     super.initState();
     _c.addListener(_rebuild);
+    _life = AppLifecycleListener(onResume: () => unawaited(_c.rereadVoice()));
   }
+
+  late final AppLifecycleListener _life;
 
   void _rebuild() {
     if (mounted) setState(() {});
@@ -64,6 +72,7 @@ class _FirstThreeMinutesScreenState extends State<FirstThreeMinutesScreen> {
 
   @override
   void dispose() {
+    _life.dispose();
     _c.removeListener(_rebuild);
     _c.dispose();
     super.dispose();
@@ -234,7 +243,9 @@ class _FirstThreeMinutesScreenState extends State<FirstThreeMinutesScreen> {
           ),
           _gap(OstinatoSpace.lgPlus),
         ],
-        if (outcome == VoiceOutcome.none)
+        // O2-065: after a refusal the way to the permission stays: asking
+        // again, or Settings where the phone asks no more.
+        if (outcome == VoiceOutcome.none || outcome == VoiceOutcome.denied)
           PrimaryButton(
             key: const Key('fm-voice-allow'),
             label: uiText(context, FirstMinutesCopy.voiceAllow),
@@ -248,10 +259,19 @@ class _FirstThreeMinutesScreenState extends State<FirstThreeMinutesScreen> {
           )
         else
           PrimaryButton(
+            key: const Key('fm-voice-settings'),
+            label: uiText(context, HearingHintCopy.openSettings),
+            onPressed: () => unawaited(openAppSettings()),
+          ),
+        if (outcome == VoiceOutcome.denied ||
+            outcome == VoiceOutcome.permanent) ...<Widget>[
+          _gap(),
+          PrimaryButton(
             key: const Key('fm-voice-fallback'),
             label: uiText(context, FirstMinutesCopy.continueTapping),
             onPressed: _c.chooseTap,
           ),
+        ],
         if (outcome != VoiceOutcome.granted) _toPractice(context),
       ],
     );

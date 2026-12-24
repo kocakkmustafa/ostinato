@@ -46,7 +46,7 @@ Nothing. O2-158 built the drills, drones, chords, second voices, staff, marks, t
 
 ## How near the app can hear
 
-On 727 sung notes of the free vocadito recordings (CC BY 4.0) the middle value of a note was off by about 3 cents for half of the notes, and by 26 to 32 cents for the worst 5 in 100. The limits 50 and 40 cents are wider than that; 35 and 30 are near it, and 25 cents (`voc-s1-m02-11`) is finer. Whether 25 to 35 stay is decided with the pilot (O2-157). No test with people was done.
+On 727 sung notes of the free vocadito recordings (CC BY 4.0) the middle value of a note was off by about 3 cents for half of the notes, and by 26 to 32 cents for the worst 5 in 100. The limits 50 and 40 cents are wider than that; 35 and 30 are near it, and 25 cents (`voc-s1-m02-11`) is finer. Whether 25 to 35 stay is decided with the pilot (O2-157). These figures are from before the reader looked at a half and a third of the period (O2-157). No test with people was done.
 
 ## Forbidden kinds
 

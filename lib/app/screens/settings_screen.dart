@@ -32,12 +32,14 @@ import '../practice/setup/mic_health_screen.dart';
 import '../practice/own_recording/own_recording_preference.dart';
 import '../device_accuracy_copy.dart';
 import '../session_store.dart';
+import '../stage/ghost_store.dart';
 import '../sync/account_progress.dart';
 import '../sync/progress_sync_copy.dart';
 import '../ui_copy.dart';
 import '../usage_events/usage_event_copy.dart';
 import '../usage_events/usage_moment.dart';
 import '../voice/voice_store.dart';
+import 'app_version_line.dart';
 import 'progress_export_card.dart';
 import 'progress_sync_card.dart';
 import 'settings_copy.dart';
@@ -269,6 +271,7 @@ class SettingsScreen extends StatelessWidget {
                 ),
               ),
               const OstinatoLicensesEntry(),
+              const AppVersionLine(),
             ],
           ),
         ),
@@ -580,6 +583,11 @@ class ProgressResetSettingCard extends StatelessWidget {
       accountUserId,
       directoryProvider: directoryProvider,
     ).reset(everywhere: everywhere);
+    // O2-079: so do the bar that comes back and its results.
+    await FileGhostStore(
+      accountUserId: accountUserId,
+      directoryProvider: directoryProvider,
+    ).forgetRepeats();
     if (accountUserId != null) noteUsage(UsageMoment.progressDeleted);
     // OST-080: the local ear weak-point record goes with the progress.
     await EarWeakPointsStore(
