@@ -76,9 +76,7 @@ void main() {
     for (final MapEntry(key: (availability, part), value: banner)
         in _banners.entries) {
       final name = [availability.name, ?part?.name].join(' ');
-      testWidgets('$name banner is translated ($tag)', (
-        tester,
-      ) async {
+      testWidgets('$name banner is translated ($tag)', (tester) async {
         tester.view.physicalSize = const Size(800, 4000);
         tester.view.devicePixelRatio = 1;
         addTearDown(tester.view.reset);
