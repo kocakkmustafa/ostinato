@@ -41,7 +41,7 @@
       "en": "Play the harmonics at fret 12 on strings 6 to 1, then at fret 7, then at fret 5. Let each one ring for about a second. Take your time.",
       "tr": "Flajoleleri önce 12. perdede 6. telden 1. tele, sonra 7. perdede, sonra 5. perdede çal. Her biri yaklaşık bir saniye çalsın. Acele etme."
     },
-    "sequence": "E3 A3 D4 G4 B4 E5 | B3 E4 A4 D5 F♯5 B5 | E4 A4 D5 G5 B5 E6",
+    "sequence": "E3 A3 D4 G4 | B4 E5:q hr | B3 E4 A4 D5 | F♯5 B5:q hr | E4 A4 D5 G5 | B5 E6 hr",
     "pass": { "levelDefault": true }
   },
   "fallback": "selfCheck",

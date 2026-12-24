@@ -34,7 +34,9 @@ import 'app/first_minutes/first_three_minutes_screen.dart';
 import 'app/practice/loop/reference_listen.dart' show ReferencePlaybackPort;
 import 'app/stage/stage_home_screen.dart';
 import 'app/stage/stage_intro_screen.dart';
+import 'app/ostinato_release_policy.dart' show ostinatoUsageEventsInBuild;
 import 'app/recommended_update.dart';
+import 'app/usage_events/usage_event_release.dart';
 import 'app/screens/onboarding_screen.dart';
 
 /// Kabuk YALNIZ kablolama (Gravita G-100 deseni). Burada hüküm yok: eşik,
@@ -77,6 +79,15 @@ Future<void> startOstinato({
       sessionUserId: () => runtime.account.currentUser?.id,
       ageStatus: runtime.account.ageStatus,
     );
+    // O2-131: closed; a release build leaves it out.
+    final usageConsent = ostinatoUsageEventsInBuild
+        ? startUsageEvents(
+            userId: runtime.userId,
+            phase: runtime.phase,
+            sessionUserId: () => runtime.account.currentUser?.id,
+            ageStatus: runtime.account.ageStatus,
+          )
+        : null;
     bindCameraResourceAdmission(accountConnection.resourceAdmission);
     // OST-119 (b): the app's single purchase listener lives from launch.
     accountConnection.startPurchaseListener?.call();
@@ -100,6 +111,7 @@ Future<void> startOstinato({
                 removalReceipts: accountConnection.removalReceipts,
                 child: CrashReportScope(
                   choice: crashConsent,
+                  usage: usageConsent,
                   child: MidiKeyboardHost(
                     child: OstinatoApp(
                       accountConnection: accountConnection,

@@ -57,6 +57,7 @@ part of the note and promise nothing:
 | ACCOUNT, "Under 13" | parent path under 13 (`ostinatoParentalConsentEnabled`) | O2-057 |
 | WITHOUT AN ACCOUNT | progress sync; today progress stays on the phone (`ostinatoProgressSyncAvailable`) | O2-088, O2-089, O2-091 |
 | MICROPHONE | crash reports, without sound (`ostinatoCrashReportSenderConfigured`) | O2-098 |
+| WITHOUT AN ACCOUNT | the four usage events of a signed-in adult (`ostinatoUsageEventsAvailable`) | O2-131 |
 | MEMBERSHIP PAGE | purchase cases still being worked on | O2-059 |
 | ABOUT | piano and the MIDI keyboard (`ostinatoMidiKeyboardAvailable`) | O2-161 to O2-167 |
 

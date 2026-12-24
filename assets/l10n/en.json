@@ -763,7 +763,6 @@
 "8ecb45b4bf554e20":"Identify pegs and targets without turning anything; ask an experienced person to perform adjustments if uncertain.",
 "8ef1bdbd79af1509":"TAB's top line is treated as the lowest-pitched string.",
 "8fa28c2d0dcce756":"Locate six string numbers and their tuning names without a diagram.",
-"8fa8b4d67d64e4b2":"What you’re measured against",
 "8fba99e24417445e":"Observe one issue and compare the same task",
 "903ebaad94274794":"Loading appearance…",
 "908391bd5a1833d7":"Compare G major with G minor, or B major with B minor, by the changed third rather than by hand-shape resemblance alone.",
@@ -12069,6 +12068,9 @@
 "729edb2cedf471df":"Delete camera summaries",
 "7e5c6f86a4be3266":"Deletes the saved camera summaries of the sitting lesson from this phone. Each account, and practice without an account, has its own summaries: only the current ones are deleted. Your lesson progress stays. This cannot be undone.",
 "d40ba5baea456ed8":"Camera summaries deleted.",
-"69b1322b36d9fdaf":"Camera summaries could not be deleted. Try again."
+"69b1322b36d9fdaf":"Camera summaries could not be deleted. Try again.",
+"94000d2aa0512b0d":"Share four usage events with Yula Lab",
+"a1505e3dbf71f37e":"Off by default. When on, the app tells Yula Lab that one of four things happened: you finished your first lesson, you opened the app on the seventh day after it, a subscription you chose has started, or “Restore purchases” brought a membership back. Each message holds the name of the event, the app name and version, iOS or Android, and a random code that is made new every time the app starts and is never saved. No account detail, lesson, result or recording is sent. On this device the app keeps the day of your first lesson, until you next open the app on or after that seventh day, and a note not to count a first lesson again. Switching this off removes both. What cannot be sent at that moment is not sent later. This choice is separate from crash reports.",
+"c99d0cec2939fd7f":"Only for signed-in people who are 18 or older. Signing out or changing the account switches it off."
 }
 }

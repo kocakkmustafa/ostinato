@@ -739,7 +739,6 @@
 "8ecb45b4bf554e20":"Identifica le meccaniche e le note di accordatura previste senza girare nulla; chiedi a una persona esperta di fare le regolazioni se non sei sicuro.",
 "8ef1bdbd79af1509":"La linea superiore della TAB viene trattata come la corda più grave.",
 "8fa28c2d0dcce756":"Trova i sei numeri delle corde e i loro nomi di accordatura senza uno schema.",
-"8fa8b4d67d64e4b2":"Il riferimento con cui vieni confrontato",
 "8fba99e24417445e":"Osserva un problema e confronta lo stesso compito",
 "903ebaad94274794":"Caricamento dell'aspetto…",
 "908391bd5a1833d7":"Confronta G maggiore con G minore, oppure B maggiore con B minore, in base alla terza cambiata e non soltanto alla somiglianza delle forme della mano.",
@@ -2472,6 +2471,9 @@
 "729edb2cedf471df":"Elimina i riepiloghi della fotocamera",
 "7e5c6f86a4be3266":"Elimina da questo telefono i riepiloghi della fotocamera salvati della lezione su come sederti. Ogni account, e la pratica senza account, ha i propri riepiloghi: vengono eliminati solo quelli in uso ora. I tuoi progressi restano. L’operazione non può essere annullata.",
 "d40ba5baea456ed8":"Riepiloghi della fotocamera eliminati.",
-"69b1322b36d9fdaf":"Impossibile eliminare i riepiloghi della fotocamera. Riprova."
+"69b1322b36d9fdaf":"Impossibile eliminare i riepiloghi della fotocamera. Riprova.",
+"94000d2aa0512b0d":"Condividi quattro eventi d’uso con Yula Lab",
+"a1505e3dbf71f37e":"Disattivato per impostazione predefinita. Se attivo, l’app comunica a Yula Lab che è successa una di quattro cose: hai finito la tua prima lezione, hai aperto l’app il settimo giorno dopo di essa, è iniziato un abbonamento che hai scelto oppure “Ripristina acquisti” ha recuperato un abbonamento. Ogni messaggio contiene il nome dell’evento, nome e versione dell’app, iOS o Android e un codice casuale, generato di nuovo a ogni avvio dell’app e mai salvato. Non vengono inviati dati dell’account, lezioni, risultati o registrazioni. Su questo dispositivo l’app conserva il giorno della tua prima lezione, finché non riapri l’app in quel settimo giorno o più tardi, e una nota per non contare di nuovo una prima lezione. Disattivando questa opzione vengono eliminati entrambi. Ciò che non si può inviare in quel momento non viene inviato più tardi. Questa scelta è separata dai rapporti sugli arresti anomali.",
+"c99d0cec2939fd7f":"Solo per chi ha effettuato l’accesso e ha almeno 18 anni. Se esci o cambi account, si disattiva."
 }
 }
