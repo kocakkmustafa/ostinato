@@ -226,7 +226,7 @@ Not shown to anybody, and so not in the table: `pass.text`, `commonErrors`, `ada
 | M1 | Sings 1-3-5-3-1 in the comfortable range on 'ee', 'ah' and 'oo', easing the vowel on sol, every note within 35 cents. | s3-m10-05 |
 | M1 | Sings a four-bar original line with words in a language they speak, keeping that language's vowels clear and every note within 35 cents. | s3-m10-06 |
 | M1 | The app checks your notes. | s3-m10-06 |
-| M1 | Sings 1-2-3-2-1 once with a bright colour and once with a dark colour, compares both with the reference, and keeps every note within 35 cents. | s3-m10-08 |
+| M1 | Sings 1-2-3-2-1 once with a bright colour and once with a dark colour, compares the two by ear, and keeps every note within 35 cents. | s3-m10-08 |
 | M8 | The app does not measure colour. | s3-m10-08 |
 | M1 | Sings 1-2-3-2-1 softly (p), then moderately strong (mf), clearly louder, with every note within 35 cents. | s3-m10-09 |
 | T1 | Keep the throat and neck as loose as in the soft round. | s3-m10-09 |

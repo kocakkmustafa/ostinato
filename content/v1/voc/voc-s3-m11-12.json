@@ -5,13 +5,13 @@
     "tr": "Register geçişi kontrolü"
   },
   "goal": {
-    "en": "Sings an original 8-bar melody that crosses the break going up and coming down, in tune and on time at ♩=70.",
-    "tr": "Geçiş bölgesinden çıkarken ve inerken geçen özgün 8 ölçülük bir ezgiyi ♩=70'te doğru perdede ve zamanında söyler."
+    "en": "Sings an original 8-bar melody that climbs to the top do and comes back down, in tune and on time at ♩=70.",
+    "tr": "Üst do'ya çıkıp geri inen özgün 8 ölçülük bir ezgiyi ♩=70'te doğru perdede ve zamanında söyler."
   },
   "explanation": [
     {
-      "en": "This checkpoint brings the module together: crossing the break going up and coming down, inside a melody.",
-      "tr": "Bu geçiş modülü birleştirir: bir ezginin içinde geçiş bölgesinden çıkarken ve inerken geçmek."
+      "en": "This checkpoint brings the module together: a light sound going up and a soft change coming down, inside a melody.",
+      "tr": "Bu geçiş modülü birleştirir: bir ezginin içinde çıkarken hafif bir ses, inerken yumuşak bir geçiş."
     },
     {
       "en": "The melody is an original 8-bar line from do up to the top do and back. The app places it inside your comfortable range.",
@@ -78,8 +78,8 @@
       "tr": "Üst notalar zorlamadan, rahat geldi."
     },
     {
-      "en": "I crossed the break without pushing, going up and coming down.",
-      "tr": "Geçiş bölgesinden çıkarken de inerken de zorlamadan geçtim."
+      "en": "I went up and came down without pushing.",
+      "tr": "Çıkarken de inerken de zorlamadım."
     },
     {
       "en": "I sang without straining.",

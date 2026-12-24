@@ -297,7 +297,17 @@ final class VoiceSession extends ChangeNotifier {
       !singing &&
       !task.fixedTempo &&
       tempo > 30 &&
-      _longest(tempo - kVoiceFastStep) <= kMaxStagedSeconds;
+      _longest(_stepped(-kVoiceFastStep)) <= kMaxStagedSeconds;
+
+  /// A step stops at the tempos the lesson names, so 60 to 72 can be reached.
+  int _stepped(int by) {
+    final next = tempo + by;
+    final named = task.lesson.practice.tempo;
+    for (final t in [?named?.open, ?named?.target]) {
+      if ((t - tempo) * by > 0 && (next - t) * by > 0) return t;
+    }
+    return next;
+  }
 
   /// The longest sound of this lesson at [tempo]: a sample cannot be longer
   /// than [kMaxStagedSeconds]. Two bars or six seconds go before the line.
@@ -322,7 +332,7 @@ final class VoiceSession extends ChangeNotifier {
 
   void changeTempo(int by) {
     if (by > 0 ? !canFaster : !canSlower) return;
-    tempo += by;
+    tempo = _stepped(by);
     _easyRuns = _easyBefore = 0;
     result = null;
     _changed();

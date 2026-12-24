@@ -184,7 +184,11 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
     if (!mounted) return;
     switch (outcome) {
       case VoiceOutcome.sung:
-        setState(() => _sung = true);
+        // Sung after all: the earlier "without singing" no longer counts.
+        setState(() {
+          _sung = true;
+          _withoutSinging = false;
+        });
       case VoiceOutcome.withoutSinging when _check == null:
         setState(() => _withoutSinging = true);
         await _doneWithoutSinging();

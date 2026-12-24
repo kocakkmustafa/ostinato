@@ -345,6 +345,7 @@ void main() {
       String id, {
       required bool? drill,
       VoiceOutcome? sung,
+      List<VoiceOutcome>? visits,
     }) async {
       t.view.physicalSize = const Size(800, 5000);
       t.view.devicePixelRatio = 1;
@@ -359,7 +360,7 @@ void main() {
             lesson: lesson,
             checks: checks,
             voiceDrillScreen: (_) async => drill,
-            voiceScreen: (_, _) async => sung,
+            voiceScreen: (_, _) async => visits?.removeAt(0) ?? sung,
           ),
         ),
       );
@@ -460,6 +461,22 @@ void main() {
         expect(checks.saved, V1CheckEvidence.selfReport);
       });
     }
+
+    testWidgets('sung after all: the list is asked again', (t) async {
+      final checks = await page(
+        t,
+        'voc-s2-m09-10',
+        drill: true,
+        visits: [VoiceOutcome.withoutSinging, VoiceOutcome.sung],
+      );
+      await tap(t, 'v1-reader-voice');
+      await tap(t, 'v1-reader-voice');
+      await tap(t, 'v1-reader-drill');
+      expect(checks.saved, isNull);
+      expect(canMark(t), isFalse);
+      await tickAll(t);
+      expect(canMark(t), isTrue);
+    });
 
     testWidgets('a save that fails leaves the way open', (t) async {
       final checks = await page(
