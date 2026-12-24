@@ -378,7 +378,7 @@ void main() {
         },
       );
       expect(s.next!.id, 'gtr-s1-m01-03');
-      expect(s.unitProgress(catalog.unit('gtr-s1-m01')!), (2, 12));
+      expect(s.unitProgress(catalog.unit('gtr-s1-m01')!), (2, 13));
       expect(
         s.status(catalog.lesson('gtr-s1-m01-01')!),
         V1LessonStatus.selfReported,

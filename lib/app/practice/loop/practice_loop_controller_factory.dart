@@ -2,7 +2,7 @@ import 'package:flutter/widgets.dart';
 
 import '../../audio/audio_input_controller.dart';
 import '../../curriculum/v1_lesson.dart';
-import '../../drill/drill_generator.dart';
+import '../../drill/rust_drills.dart';
 import '../own_recording/own_recording.dart';
 import '../own_recording/own_recording_preference.dart';
 import '../practice_audio_input.dart';
@@ -12,6 +12,7 @@ import 'practice_outcome.dart';
 import 'practice_score.dart';
 import 'practice_session_controller.dart';
 import 'practice_transport.dart';
+import 'rust_first_judge.dart';
 
 /// The real controller with its own audio input and recorder (tests inject a
 /// controller through `controllerFactory` instead).
@@ -50,8 +51,9 @@ createLivePracticeController({
       criteria: criteria,
       setup: setup,
       ownRecorder: recorder,
-      // Null, except in a measuring build (O2-145).
-      analyzer: liveJudgeAnalyzer(),
+      // Null, except in a measuring build (O2-145) and while the Rust judge
+      // is chosen (O2-168, closed). Measuring wins: there Dart decides.
+      analyzer: liveJudgeAnalyzer() ?? rustFirstAnalyzer(),
     ),
     audio: audio,
     recorder: recorder,
@@ -79,7 +81,7 @@ Future<SetupProfile?> loadSetupProfileOrNull(SetupProfileStore store) async {
 /// The lesson's drill, when this build can generate it on the screen.
 V1Drill? supportedDrillOf(V1Lesson lesson) =>
     switch (lesson.practice.anyDrill) {
-      final d? when supportsDrill(d) => d,
+      final d? when canRunDrill(d) => d,
       _ => null,
     };
 

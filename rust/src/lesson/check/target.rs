@@ -44,8 +44,16 @@ const SHORT_SET: i64 = 5;
 
 fn pass(lesson: &V1Lesson, faults: &mut Faults) {
     let practice = &lesson.practice;
-    let sections = practice.sections.iter();
-    let in_sections: i64 = sections.filter_map(|s| Some(s.drill.as_ref()?.count)).sum();
+    // Adıyla aranan tuşlar da soru sayılır: ölçü başına iki tuş.
+    let in_sections: i64 = practice
+        .sections
+        .iter()
+        .map(|s| match (&s.drill, &s.line) {
+            (Some(drill), _) => drill.count,
+            (None, Some(line)) if line.form == "namedKeys" => line.bars * 2,
+            _ => 0,
+        })
+        .sum();
     let asked = practice.drill.as_ref().map_or(in_sections, |d| d.count);
     let text = practice.pass.text.as_ref().map_or("", |t| t.en.as_str());
     let pairs = scored(text);
@@ -273,6 +281,8 @@ fn fields(kind: &str) -> &'static [&'static str] {
             "names",
             "range",
             "accidentals",
+            "reference",
+            "aided",
         ],
         "melodic_dictation" => &[
             "notes",
@@ -455,6 +465,9 @@ fn is_valid(kind: &str, name: &str, value: &Json) -> bool {
                         .map_or(d.as_str().is_some(), |n| (1..=8).contains(&n))
                 })
             }),
+            // Duyulan açık telden önceki tel ve onun kaç soruda duyulduğu.
+            "reference" => value.as_int().is_some_and(|n| (1..=6).contains(&n)),
+            "aided" => value.as_int().is_some(),
             "baseBpm" => rising(value, 30, 240),
             "deltaPercent" => rising(value, 1, 100),
             // Şema en çok 15 perde çizer (Dart `fretboard`).
@@ -498,6 +511,9 @@ fn params(drill: &Drill, faults: &mut Faults) {
             Rule::DrillField,
             format!("{kind}: choices and situations go together"),
         );
+    }
+    if get("aided").is_some() && get("reference").is_none() {
+        faults.add(Rule::DrillField, format!("{kind}: aided needs reference"));
     }
     let cents = |name: &str| get(name).and_then(Json::as_int);
     if cents("minCents")

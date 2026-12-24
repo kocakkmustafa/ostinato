@@ -120,6 +120,18 @@ final class PassCriteria {
       expertPending: lesson.expertPending,
     );
   }
+
+  /// O2-166: [minAccuracy] of all [notes], so that a note nobody heard counts
+  /// as missed and is not asked for a second time by [minHeard].
+  PassCriteria ofAll(int notes) => PassCriteria(
+    minAccuracy: minAccuracy,
+    minHeard: math.min(minHeard, minAccuracy),
+    tempoGate: tempoGate,
+    minCorrect: (minAccuracy * notes - 1e-9).ceil(),
+    customText: customText,
+    expertPending: expertPending,
+    onTimeMs: onTimeMs,
+  );
 }
 
 /// EN/TR pair without a Flutter dependency.

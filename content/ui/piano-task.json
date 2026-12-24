@@ -1,0 +1,375 @@
+{
+  "$about": "O2-164: copy of the piano line page (lib/app/piano/piano_copy.dart). EN+TR source pairs; ids via tool/build_message_ids.py; all 14 catalogs carry them. Every result names what it was judged by and where the piano sound comes from.",
+  "messages": [
+    {
+      "id": "section",
+      "en": "At the piano",
+      "tr": "Piyanoda"
+    },
+    {
+      "id": "open",
+      "en": "Play this line",
+      "tr": "Bu satırı çal"
+    },
+    {
+      "id": "banner",
+      "en": "Play the line at your piano. The next page shows whether the app can check it, and with what. You tick the lesson off yourself.",
+      "tr": "Satırı piyanonda çal. Sonraki sayfa, uygulamanın bunu denetleyip denetleyemeyeceğini ve neyle denetleyeceğini gösterir. Dersi tamamlandı diye kendin işaretlersin."
+    },
+    {
+      "id": "inputTitle",
+      "en": "What tells the app which keys you play?",
+      "tr": "Uygulama hangi tuşlara bastığını nereden öğrensin?"
+    },
+    {
+      "id": "microphone",
+      "en": "Microphone",
+      "tr": "Mikrofon"
+    },
+    {
+      "id": "cable",
+      "en": "Keyboard with a cable",
+      "tr": "Kablolu klavye"
+    },
+    {
+      "id": "bluetooth",
+      "en": "Keyboard over Bluetooth",
+      "tr": "Bluetooth klavye"
+    },
+    {
+      "id": "inUse",
+      "en": "In use now: {v0}",
+      "tr": "Şu an kullanılan: {v0}"
+    },
+    {
+      "id": "noneInUse",
+      "en": "In use now: nothing. You can listen to the line and play along; nothing is judged.",
+      "tr": "Şu an hiçbiri kullanılmıyor. Satırı dinleyip birlikte çalabilirsin; hiçbir şey değerlendirilmez."
+    },
+    {
+      "id": "microphoneHow",
+      "en": "The microphone hears one key at a time. Play clearly and put the phone close to the piano.",
+      "tr": "Mikrofon tuşları tek tek duyar. Net çal ve telefonu piyanoya yakın koy."
+    },
+    {
+      "id": "microphoneNot",
+      "en": "The microphone can't judge this line. It only recognises single keys that don't overlap.",
+      "tr": "Mikrofon bu satırı değerlendiremez. Yalnız üst üste binmeyen tek tuşları tanır."
+    },
+    {
+      "id": "goesAwayKeyboard",
+      "en": "If the keyboard disconnects while you play, the run stops and nothing is judged. The app doesn't switch to the microphone by itself.",
+      "tr": "Çalarken klavyenin bağlantısı koparsa deneme durur ve hiçbir şey değerlendirilmez. Uygulama kendiliğinden mikrofona geçmez."
+    },
+    {
+      "id": "goesAwayMicrophone",
+      "en": "If the microphone stops while you play, the run ends and nothing is judged.",
+      "tr": "Çalarken mikrofon durursa deneme biter ve hiçbir şey değerlendirilmez."
+    },
+    {
+      "id": "notConnected",
+      "en": "Not connected",
+      "tr": "Bağlı değil"
+    },
+    {
+      "id": "connect",
+      "en": "Connect a keyboard",
+      "tr": "Klavye bağla"
+    },
+    {
+      "id": "click",
+      "en": "Play with a click",
+      "tr": "Klikle çal"
+    },
+    {
+      "id": "clickMicrophone",
+      "en": "The click runs together with the microphone, so your phone may ask for microphone access. Its sound is not used or kept.",
+      "tr": "Klik mikrofonla birlikte çalışır; bu yüzden telefonun mikrofon izni isteyebilir. Bu sırada gelen ses değerlendirilmez ve saklanmaz."
+    },
+    {
+      "id": "noClick",
+      "en": "Without the click the app checks which keys you play, their order, and whether keys written together are pressed together.",
+      "tr": "Klik olmadan uygulama hangi tuşlara bastığına, sırasına ve birlikte yazılan tuşlara birlikte basılıp basılmadığına bakar."
+    },
+    {
+      "id": "bar",
+      "en": "Bar {v0}",
+      "tr": "{v0}. ölçü"
+    },
+    {
+      "id": "rightHand",
+      "en": "Hand: right",
+      "tr": "El: sağ"
+    },
+    {
+      "id": "leftHand",
+      "en": "Hand: left",
+      "tr": "El: sol"
+    },
+    {
+      "id": "countIn",
+      "en": "Get ready: {v0}",
+      "tr": "Hazırlan: {v0}"
+    },
+    {
+      "id": "playing",
+      "en": "Play now.",
+      "tr": "Şimdi çal."
+    },
+    {
+      "id": "freePlaying",
+      "en": "Play the line at your own pace.",
+      "tr": "Satırı kendi hızında çal."
+    },
+    {
+      "id": "done",
+      "en": "I'm done",
+      "tr": "Bitirdim"
+    },
+    {
+      "id": "keyboardLost",
+      "en": "The keyboard has disconnected. The run stopped and nothing was judged.",
+      "tr": "Klavyenin bağlantısı koptu. Deneme durdu, hiçbir şey değerlendirilmedi."
+    },
+    {
+      "id": "interrupted",
+      "en": "The run was interrupted and nothing was judged. You can start again.",
+      "tr": "Deneme yarıda kesildi, hiçbir şey değerlendirilmedi. Yeniden başlayabilirsin."
+    },
+    {
+      "id": "noMicrophone",
+      "en": "Without microphone access the app can't hear the piano. You can still listen to the line and play along.",
+      "tr": "Mikrofon izni olmadan uygulama piyanoyu duyamaz. Yine de satırı dinleyip birlikte çalabilirsin."
+    },
+    {
+      "id": "noMicrophoneClick",
+      "en": "Without microphone access the click can't run. You can play without the click.",
+      "tr": "Mikrofon izni olmadan klik çalışmaz. Klik olmadan çalabilirsin."
+    },
+    {
+      "id": "resultTitle",
+      "en": "This run",
+      "tr": "Bu deneme"
+    },
+    {
+      "id": "judgedBy",
+      "en": "Judged by: {v0}",
+      "tr": "Değerlendiren: {v0}"
+    },
+    {
+      "id": "rightKeys",
+      "en": "Right keys: {v0} of {v1}",
+      "tr": "Doğru tuş: {v0} / {v1}"
+    },
+    {
+      "id": "otherNotes",
+      "en": "Another note heard: {v0}",
+      "tr": "Başka nota duyuldu: {v0}"
+    },
+    {
+      "id": "extraKeys",
+      "en": "Extra keys: {v0}",
+      "tr": "Fazladan tuş: {v0}"
+    },
+    {
+      "id": "together",
+      "en": "Pressed together: {v0} of {v1}",
+      "tr": "Birlikte basılan: {v0} / {v1}"
+    },
+    {
+      "id": "lengths",
+      "en": "Held as long as written: {v0} of {v1}",
+      "tr": "Yazıldığı kadar basılı tutulan: {v0} / {v1}"
+    },
+    {
+      "id": "onTime",
+      "en": "In time with the click: {v0} of {v1}",
+      "tr": "Klikle aynı anda: {v0} / {v1}"
+    },
+    {
+      "id": "notJudgedMicrophone",
+      "en": "Not judged: timing, how long you hold the keys, loudness, pedal and fingering.",
+      "tr": "Değerlendirilmedi: zamanlama, tuşları ne kadar tuttuğun, ses gücü, pedal ve parmak numaraları."
+    },
+    {
+      "id": "notJudgedKeyboard",
+      "en": "Not judged: loudness, pedal and fingering.",
+      "tr": "Değerlendirilmedi: ses gücü, pedal ve parmak numaraları."
+    },
+    {
+      "id": "soundSynth",
+      "en": "The piano sound of the app is made by a synthesizer. It is not a recording of a real piano.",
+      "tr": "Uygulamanın piyano sesini bir sentezleyici üretir. Gerçek bir piyanonun kaydı değildir."
+    },
+    {
+      "id": "soundSample",
+      "en": "The piano sound of the app is a recording of a real piano.",
+      "tr": "Uygulamanın piyano sesi gerçek bir piyanonun kaydıdır."
+    },
+    {
+      "id": "notSaved",
+      "en": "This result is not saved. Go back and tick the lesson off yourself when you're ready.",
+      "tr": "Bu sonuç saklanmaz. Hazır olduğunda geri dönüp dersi tamamlandı diye kendin işaretle."
+    },
+    {
+      "id": "unavailable",
+      "en": "This line can't be judged on this phone right now.",
+      "tr": "Bu satır şu an bu telefonda değerlendirilemiyor."
+    },
+    {
+      "id": "noteRight",
+      "en": "{v0}: right",
+      "tr": "{v0}: doğru"
+    },
+    {
+      "id": "noteMissed",
+      "en": "{v0}: not played",
+      "tr": "{v0}: çalınmadı"
+    },
+    {
+      "id": "noteOther",
+      "en": "{v0}: another note heard",
+      "tr": "{v0}: başka nota duyuldu"
+    },
+    {
+      "id": "noteUnheard",
+      "en": "{v0}: not heard clearly",
+      "tr": "{v0}: net duyulmadı"
+    },
+    {
+      "id": "micOpen",
+      "en": "The microphone is open only from Start to the end of the run.",
+      "tr": "Mikrofon yalnız Başlat’tan denemenin sonuna kadar açıktır."
+    },
+    {
+      "id": "waiting",
+      "en": "Waiting for this key: {v0}",
+      "tr": "Beklenen tuş: {v0}"
+    },
+    {
+      "id": "firstCounts",
+      "en": "For each note, the first key heard clearly counts. Correcting it afterwards doesn't change the result.",
+      "tr": "Her nota için net duyulan ilk tuş sayılır. Sonradan düzeltmek sonucu değiştirmez."
+    },
+    {
+      "id": "heard",
+      "en": "Heard clearly: {v0} of {v1}. Only these are judged.",
+      "tr": "Net duyulan: {v0} / {v1}. Yalnız bunlar değerlendirildi."
+    },
+    {
+      "id": "heardTip",
+      "en": "Move the phone closer or play a little stronger, then try again.",
+      "tr": "Telefonu yaklaştır ya da biraz daha güçlü çal, sonra yeniden dene."
+    },
+    {
+      "id": "marks",
+      "en": "✓ right · ◆ another note · ◯ not played or not heard clearly",
+      "tr": "✓ doğru · ◆ başka nota · ◯ çalınmadı ya da net duyulmadı"
+    },
+    {
+      "id": "lengthsKey",
+      "en": "The number after a note is how many beats it lasts; no number means one beat. A dash is a rest.",
+      "tr": "Notanın yanındaki sayı kaç vuruş sürdüğünü gösterir; sayı yoksa bir vuruştur. Çizgi sus demektir."
+    },
+    {
+      "id": "micClick",
+      "en": "You hear one bar of clicks first, then you play along with the click. Your timing is not judged.",
+      "tr": "Önce bir ölçü klik duyarsın, sonra klikle birlikte çalarsın. Zamanlaman değerlendirilmez."
+    },
+    {
+      "id": "backToTest",
+      "en": "Back to the test",
+      "tr": "Teste dön"
+    },
+    {
+      "id": "oneTry",
+      "en": "This is one try. When it ends, go back to the test; for another try, start the part again.",
+      "tr": "Bu tek bir deneme. Bitince teste dön; yeni bir deneme için bölümü yeniden başlat."
+    },
+    {
+      "id": "testNotCounted",
+      "en": "This try doesn't count. Go back to the test and start the part again.",
+      "tr": "Bu deneme sayılmaz. Teste dön ve bölümü yeniden başlat."
+    },
+    {
+      "id": "testMicrophone",
+      "en": "This part can't run without microphone access. Allow it in Settings, then press Start again. Nothing was judged.",
+      "tr": "Bu bölüm mikrofon izni olmadan çalışmaz. Ayarlar'dan izin ver, sonra yeniden Başlat'a bas. Hiçbir şey değerlendirilmedi."
+    },
+    {
+      "id": "testNoneInUse",
+      "en": "In use now: nothing. Connect a keyboard or choose the microphone to start.",
+      "tr": "Şu an hiçbiri kullanılmıyor. Başlamak için klavye bağla ya da mikrofonu seç."
+    },
+    {
+      "id": "eitherHand",
+      "en": "Play the keys one after another, with either hand. There is no beat to follow.",
+      "tr": "Tuşları birer birer, istediğin elle çal. Uyman gereken bir vuruş yok."
+    },
+    {
+      "id": "testHeard",
+      "en": "Heard clearly: {v0} of {v1}. In a test the others count as missed.",
+      "tr": "Net duyulan: {v0} / {v1}. Testte ötekiler çalınmamış sayılır."
+    },
+    {
+      "id": "lineOf",
+      "en": "Line {v0} of {v1}",
+      "tr": "Satır {v0} / {v1}"
+    },
+    {
+      "id": "nextLine",
+      "en": "Next line",
+      "tr": "Sonraki satır"
+    },
+    {
+      "id": "newLine",
+      "en": "Get a new line",
+      "tr": "Yeni bir satır al"
+    },
+    {
+      "id": "readingNotCounted",
+      "en": "This try doesn't count. You get a new line for the next one.",
+      "tr": "Bu deneme sayılmaz. Sonraki deneme için yeni bir satır alırsın."
+    },
+    {
+      "id": "chordHint",
+      "en": "Bass: one note on beat 1 of each bar that has a chord symbol, the letter of the symbol or the letter after the slash. Play it on the left, from {v0} up to {v1}. You see the bass notes after the try.",
+      "tr": "Bas: akor sembolü olan her ölçünün 1. vuruşunda tek nota; sembolün harfi ya da eğik çizgiden sonraki harf. Onu solda, {v0} ile {v1} arasında çal. Bas notalarını denemeden sonra görürsün."
+    },
+    {
+      "id": "openLines",
+      "en": "Read new lines",
+      "tr": "Yeni satırlar oku"
+    },
+    {
+      "id": "backToLesson",
+      "en": "Back to the lesson",
+      "tr": "Derse dön"
+    },
+    {
+      "id": "pickup",
+      "en": "Pickup",
+      "tr": "Ön çekim"
+    },
+    {
+      "id": "spokenRest",
+      "en": "rest",
+      "tr": "sus"
+    },
+    {
+      "id": "spokenBeats",
+      "en": "beats: {v0}",
+      "tr": "vuruş: {v0}"
+    },
+    {
+      "id": "spokenStaccato",
+      "en": "staccato",
+      "tr": "staccato"
+    },
+    {
+      "id": "spokenAccent",
+      "en": "accent",
+      "tr": "aksan"
+    }
+  ]
+}
