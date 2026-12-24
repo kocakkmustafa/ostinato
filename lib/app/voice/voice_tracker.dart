@@ -55,8 +55,13 @@ final class VoiceTracker extends ChangeNotifier {
   static const int _window = 2048;
   static const int _hop = 512;
 
-  /// From about C2 to C6.
-  static final YinPitchSource _yin = YinPitchSource(minHz: 60, maxHz: 1100);
+  /// From about C2 to C6. A sung vowel can hide its note behind a strong
+  /// second or third partial, so its multiples are looked at (O2-157).
+  static final YinPitchSource _yin = YinPitchSource(
+    minHz: 60,
+    maxHz: 1100,
+    deeperMultiple: true,
+  );
 
   final AudioSource _source;
   final bool _ownsSource;
