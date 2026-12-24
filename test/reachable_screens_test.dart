@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
@@ -20,8 +21,9 @@ import 'package:ostinato/app/practice/loop/practice_session_controller.dart';
 import 'package:ostinato/app/practice/loop/v1_course_catalog.dart';
 import 'package:ostinato/app/practice/loop/v1_lesson_reader_screen.dart';
 import 'package:ostinato/app/test_flow/test_flow_store.dart';
+import 'package:ostinato/app/session_store.dart';
 import 'package:ostinato/main.dart';
-import 'package:ostinato_posture/ostinato_posture.dart' show SurfaceState;
+import 'package:ostinato_posture/ostinato_posture.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'support/voice_screen_rig.dart';
@@ -98,6 +100,36 @@ final class _NoFlow implements TestFlowProgress {
 /// Ayna kamerası: önizleme çizer, kare OKUMAZ (ürünün kendi sözleşmesi:
 /// `mirror_camera.dart` — "image never read by app code"). Gerçek kamera
 /// kapısı bu yüzden MirrorHoldScreen'e uygulanmaz.
+/// Frames for the sitting hold; the camera hardware is not part of this walk.
+final class _ScriptPose implements PoseSource {
+  final _frames = StreamController<PoseFrame>.broadcast(sync: true);
+  int _tUs = 0;
+  bool get listening => _frames.hasListener;
+  @override
+  Stream<PoseFrame> get frames => _frames.stream;
+  @override
+  Stream<SurfaceState> get status => const Stream.empty();
+  @override
+  Future<void> start() async {}
+  @override
+  Future<void> stop() async {}
+  void push(double tiltDeg) => _frames.add(
+    PoseFrame(
+      tUs: _tUs += 100000,
+      trunkTiltDeg: tiltDeg,
+      torso: TorsoView.clear,
+    ),
+  );
+}
+
+/// The walk writes no file.
+final class _MemorySessions extends SessionStore {
+  @override
+  Future<PersistedSession?> lastSession() async => null;
+  @override
+  Future<void> save(PersistedSession session) async {}
+}
+
 final class _ScriptMirror implements MirrorCamera {
   @override
   Future<SurfaceState?> open() async => null;
@@ -339,6 +371,7 @@ void main() {
     // TABANLAR (OST-139): sonda `expect`lenir; yazıldığı yerde sayılar
     // yorumdur, burada KOD'dur. 26 = 19 açılıştan + 7 kapı/sahte hesap açılarak.
     // O2-072: 25 → 26 (StageIntroScreen).
+    // O2-078: still 26 (the setup check is removed, the summary is walked).
     const int floorAll = 26;
     // OST-016 (2.0): 17 → 16. `ComingSoonInstrumentScreen` (voice/piano
     // "Coming soon" page) was no longer reachable with shipped data: exactly
@@ -346,7 +379,8 @@ void main() {
     // YENİ-21: 16 → 17 (Ayarlar → Mikrofon sağlığı, enjeksiyonsuz dokunuş).
     // O2-072: 17 → 18 (sahne artık bayraksız kök).
     // O2-074: 18 → 19 (ilk üç dakika artık bayraksız).
-    const int floorFromLaunch = 19;
+    // O2-078: 19 → 18, the setup check does not exist any more.
+    const int floorFromLaunch = 18;
     void noteHost(
       WidgetTester t,
       String where,
@@ -398,13 +432,7 @@ void main() {
       // TÜRETİLMİŞ aday kümesi (sözleşme (a)) bunu ilk koşumda
       // yakaladı: elle yazılan kimlik, koddan türetilenle ayrıştı.
       note(t, '3 Settings', 'SettingsScreen');
-      // OST-016 (2.0): one live instrument → the singular catalog form
-      // ("1 instrument preview …"; was "3 instrument previews …").
-      requireSubstance(
-        t,
-        'Settings',
-        '1 instrument preview in the posture catalogue: Guitar',
-      );
+      requireSubstance(t, 'Settings', 'The camera is optional');
       // YENİ-21: Ayarlar → Mikrofon sağlığı (salt-okur ekran; açılırken
       // izin sorulmaz, kayıt başlamaz). Gerçek dokunuşla varılır.
       if (await reveal(t, find.byKey(const Key('settings-mic-health'))) &&
@@ -469,19 +497,11 @@ void main() {
       await goBack(t);
     }
 
-    // ⭐ Kurulum kontrolüne YALNIZ BİR KEZ girilir: aynı ekrana ikinci varış
-    // sayıyı değiştirmez (küme), yalnız yürüyüşü uzatır.
-    bool setupVisited = false;
-
     // Çalgı → Kurs → Ders sınıfları
     if (await tapIfPossible(t, find.text('Guitar'))) {
       note(t, '4 Instrument', 'InstrumentScreenRoute');
       // Store build (2026-11-02): one short line.
-      requireSubstance(
-        t,
-        'Instrument',
-        'Guitar practice. Tuner. Weekly goal.',
-      );
+      requireSubstance(t, 'Instrument', 'Guitar practice. Tuner. Weekly goal.');
       // ── OST-139: gitar sayfasındaki kartlar ──────────────────────────
       if (await tapIfPossible(
         t,
@@ -587,36 +607,6 @@ void main() {
                   ? match.first.lockedReason!.split('.').first
                   : lessonTitle,
             );
-            // ⭐ KURULUM KONTROLÜ — 2026-08-13'te ÖLÇÜLDÜ, VARILIYOR (O-121).
-            //
-            // 🔴 Burada YILLARCA duracak bir yanlış vardı: aşağıdaki (c)
-            // bloğu `SetupCheckScreenRoute`u *"kamera kurar, widget testinde
-            // ekran ASILI KALIR"* diye dışlıyordu. Bir prob bunu çürüttü —
-            // `camera_session.dart:109` `on Object catch` eksik platform
-            // kanalını `CameraStartFailed`e çevirir; ekran asılmaz, ilk
-            // perdesini çizer ve tanık push'u GÖRÜR.
-            //
-            // ⚠️ Ve asıl ders yürüyüşteydi, yüklemde değil: bu düğmeye HİÇ
-            // BASILMIYORDU. İki taraf (yürüyüş ↔ kaynak beklentisi) ölçümle
-            // değil İHMALLE uzlaşıyordu.
-            // > ***BİR DENETİMİN İKİ TARAFI DA AYNI ŞEYİ DENEMİYORSA,
-            // > UZLAŞMALARI BİR ÖLÇÜM DEĞİL BİR SESSİZLİKTİR.***
-            if (!setupVisited &&
-                (match.first.kind == LessonKind.guide ||
-                    match.first.kind == LessonKind.scored)) {
-              final Finder go =
-                  find.text('Begin the setup check').evaluate().isNotEmpty
-                  ? find.text('Begin the setup check')
-                  : find.text('Continue');
-              if (await tapIfPossible(t, go)) {
-                setupVisited = true;
-                note(t, '9 SetupCheck (dersten)', 'SetupCheckScreenRoute');
-                requireSubstance(t, 'SetupCheck', 'Find your frame');
-                // Ürünün KENDİ kapatma kontrolü — '✕', `BackButton` değil.
-                await tapIfPossible(t, find.text('✕'));
-                await t.pump(const Duration(milliseconds: 400));
-              }
-            }
             // ⚠️ `t.pageBack()` KULLANILAMAZ: geri düğmesi standart
             // `BackButton` değil, `GlassIconButton` (metin glifi) — yani
             // ÜRÜNÜN kendi kontrolü. Kullanıcı ona basar; test de basmalı.
@@ -741,17 +731,9 @@ void main() {
       }
     }
 
-    // (B3) El dersi aynası — `ostinatoCameraLessonsOpen` (varsayılan false,
-    // ostinato_release_policy.dart:29) KAPALI; ayrıca kamerayı açmak ister.
-    // Ayna kare OKUMAZ (yalnız önizleme): sahte `MirrorCamera` ile açılır.
-    // ⚠️ `CameraHoldScreen` GÖZLEMİ (OST-139 gözden geçirme): AYNI okuyucuda
-    // `gtr-s1-m01-02` (`trunkHint`) + `cameraLessonsOpen: true` ile
-    // `v1-reader-camera`ya (v1_lesson_reader_screen.dart:426) GERÇEK dokunuşla
-    // ekranın kendisi AÇILIYOR (ölçüldü: "Opening the camera…", `CameraHoldScreen`
-    // ağaçta). Yani JSON'daki `behindCameraGate` gerekçesi ("onu push eden her
-    // yer kare ZORUNLU tüketir") ekranın KENDİSİ için fazla geniş: kare yalnız
-    // sonraki düğmeleri doğurur. OST-143: gerekçe üreticiden kalktı; ekran aşağıda
-    // (B3b) `v1-reader-camera` dokunuşuyla yürünüyor.
+    // (B3) The hand mirror and the camera hold (O2-078: normal behaviour, no
+    // flag). The fakes stand in for the camera hardware only: the mirror reads
+    // no frame, and the hold gets its frames from a scripted source.
     final V1CourseCatalog gtrCatalog = (await t.runAsync(
       () => V1CourseCatalog.load(course: 'gtr'),
     ))!;
@@ -760,7 +742,6 @@ void main() {
       V1LessonReaderScreen(
         lesson: gtrCatalog.lesson('gtr-s1-m01-03')!,
         checks: _NoChecks(),
-        cameraLessonsOpen: true,
         mirrorCamera: _ScriptMirror.new,
       ),
     );
@@ -774,16 +755,16 @@ void main() {
       await t.pump(const Duration(milliseconds: 400));
     }
 
-    // (B3b) Kamera tutuşu — OST-143: üretici artık `openCameraHold` yardımcısının gerçek
-    // pusher'ını (`v1_lesson_reader_screen.dart`) görüyor ve `CameraHoldScreen`in "kapı
-    // arkasında" gerekçesi kalktı; ekran AÇILIYOR ("Opening the camera…", ölçüldü) ve burada
-    // `v1-reader-camera` GERÇEK dokunuşuyla yürünür (kare yalnız sonraki düğmeleri doğurur).
+    // (B3b) The sitting hold and, when its time is over, the summary. Both are
+    // reached from the lesson page by a REAL tap; the frames are scripted.
+    final holdSource = _ScriptPose();
     await hostApp(
       t,
       V1LessonReaderScreen(
         lesson: gtrCatalog.lesson('gtr-s1-m01-02')!,
         checks: _NoChecks(),
-        cameraLessonsOpen: true,
+        cameraSource: () => holdSource,
+        sessionStore: (_) => _MemorySessions(),
       ),
     );
     await waitFor(t, find.byKey(const Key('v1-reader-banner')));
@@ -791,7 +772,20 @@ void main() {
         await tapIfPossible(t, find.byKey(const Key('v1-reader-camera')))) {
       await t.pump(const Duration(milliseconds: 400));
       noteHost(t, '23 reader → camera hold', 'CameraHoldScreen');
-      await t.pageBack();
+      for (var i = 0; i < 100 && !holdSource.listening; i++) {
+        await t.runAsync(() => Future<void>.delayed(Duration.zero));
+        await t.pump();
+      }
+      for (var i = 0; i < 60; i++) {
+        holdSource.push(0);
+        await t.pump(const Duration(seconds: 1));
+      }
+      await t.pump(const Duration(milliseconds: 400));
+      await t.pump(const Duration(milliseconds: 400));
+      noteHost(t, '23b hold → summary', 'ReviewScreenRoute');
+      requireSubstance(t, 'Review', 'A comfortable sitting position');
+      final done = find.text('Done');
+      if (await reveal(t, done)) await tapIfPossible(t, done);
       await t.pump(const Duration(milliseconds: 400));
     }
 
@@ -916,24 +910,10 @@ void main() {
 
     // ⚠️ YÜRÜNEMEYEN EKRANLAR ve SEBEBİ — sayının yanına yazılmazsa
     // "23 ekran" iddiası GEVŞEK okuma olur. Kaynak iki ayrı yerdir:
-    //   · `behindCameraGate` (türetilmiş JSON): CameraHold · Live · Review
-    //   · `notWalked` (aşağıda, test içinde, ADLI ve GEREKÇELİ): StageHome
-    //
-    // (O-121 notu, tarihsel — Live · Review yalnız bu ikisiydi:)
-    //
-    // 🔻 ÜÇTEN İKİYE DÜŞTÜ (O-121, 2026-08-13) ve sebebi bir ÖLÇÜM:
-    // `SetupCheckScreenRoute` bu listedeydi, çünkü yüklem *"kamerayı kendisi
-    // kullanıyor"*du. Yürüyüş artık ona GERÇEKTEN dokunuyor (yukarıda) ve
-    // varıyor. Kalan ikisi kamerayı kullandıkları için değil, kamera
-    // KAPISININ ARKASINDA oldukları için varılamaz: `LiveScreenRoute`a ancak
-    // kurulum kontrolü GEÇİNCE gidilir ve o geçiş GERÇEK KARE ister.
-    //
-    // Ve bu, sayının kendisinden daha önemli bir olgu: ÜRÜNÜN ASIL ÖLÇÜM
-    // DENEYİMİNİ oluşturan iki ekran (canlı ölçüm · özet) tam da dokunarak
-    // GEZİLEBİLİR OLDUĞU KANITLANAMAYAN ikisi. Kod olarak varlar, rota olarak
-    // bağlılar; `test/full_flow_test.dart` onları ZERK EDİLMİŞ bir kaynakla
-    // yürür — ama bu bir DOKUNMA kanıtı değildir ve orada adıyla yazılıdır.
-    // Gerçek cihazda hiçbir insan henüz gitmedi (A12).
+    //   · `behindCameraGate` (türetilmiş JSON): O2-078'den beri BOŞ
+    //   · `notWalked` (aşağıda, test içinde, ADLI ve GEREKÇELİ)
+    // O2-078: the setup check and the free live screen were removed. The
+    // summary now follows the sitting hold and is walked (23b).
     // ── (a)(c)(d) SÖZLEŞME: aday = varılan ⊎ VARILAMAYAN ──────────────
     // Aday küme TÜRETİLMİŞ (tools/gen_screen_candidates.py), elle YAZILMAZ.
     final Map<String, dynamic> gen =
@@ -959,12 +939,6 @@ void main() {
     // YÜRÜYÜŞ, öteki KAYNAK TÜRETİMİ. Artık iki yönde de gerçek bulgu mümkün:
     //   · kapı arkasında sanılan bir ekrana VARILDIYSA → beklenti yanlış
     //   · kapısız bir ekrana VARILAMADIYSA → NAVİGASYON REGRESYONU
-    //
-    // ⚠️ Ve bu denetim 2026-08-13'te İLK KEZ gerçekten yanlış çıkabildi:
-    // yüklem `cameraDependency`den `behindCameraGate`e taşındığında
-    // `SetupCheckScreenRoute` beklenen-varılamaz kümesinden ÇIKTI ve
-    // yürüyüş onu bulmak ZORUNDA kaldı. Öncesinde ikisi de o düğmeye
-    // dokunmadığı için assert TANIM gibi davranıyordu.
     //
     // ── OST-139: `notWalked` — kamera kapısı OLMAYAN ama bu yürüyüşte
     // dokunularak gidilemeyen adaylar, TEST İÇİNDE ADLI ve her biri SOMUT
@@ -1029,8 +1003,8 @@ void main() {
       'InstrumentScreenRoute', 'CourseScreenRoute',
       'LessonScoredScreenRoute', 'LessonDemoScreenRoute',
       'LessonLockedScreenRoute',
-      // ⬆ TABAN YÜKSELTİLDİ (O-121): dokunarak varıldığı ÖLÇÜLDÜ.
-      'SetupCheckScreenRoute',
+      // O2-078: the setup check is removed; hold and summary are walked.
+      'CameraHoldScreen', 'ReviewScreenRoute',
       // ⬆ TABAN YÜKSELTİLDİ (OST-139): 9 → 23. Aşağıdakiler bu yürüyüşte
       // GERÇEK dokunuşla + tanıkla varıldığı ÖLÇÜLDÜ. Açılıştan enjeksiyonsuz:
       // OST-016: 'ComingSoonInstrumentScreen' left this hand-written floor

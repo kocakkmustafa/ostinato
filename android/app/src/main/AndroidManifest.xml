@@ -2,22 +2,14 @@
     xmlns:tools="http://schemas.android.com/tools">
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
-    <!-- Camera: no camera permission ships in this build (camera features
-         are flag-off). Seen in the Gradle plugin manifests under
-         build/<plugin>/intermediates/aapt_friendly_merged_manifests/debug:
-         camera_android_camerax declares CAMERA and the camera.any feature,
-         motion_camera declares CAMERA (ostinato_posture was not checked), so
-         the merger would bring them back: the `remove` directives below keep
-         them out. When the camera-lesson flag opens
-         (`ostinatoCameraLessonsOpen`), app/build.gradle.kts adds the overlay
-         src/cameraLessons/AndroidManifest.xml, which declares CAMERA again
-         (O2-063); this file does not change.
+    <!-- O2-078: the camera is an optional part of seven guitar lessons (a
+         hand mirror and one sitting hint). It is asked for when the learner
+         starts it; both features stay optional, so a device without a camera
+         can install the app and do every lesson by its checklist.
          camera_android_camerax also declares legacy storage (video saving,
-         API <= 28; the merger then implies the read permission). Nothing is
-         saved, and the app runs without a camera (checklist path). -->
-    <uses-permission
-        android:name="android.permission.CAMERA"
-        tools:node="remove" />
+         API <= 28; the merger then implies the read permission). No picture
+         or video is saved, so both stay removed. -->
+    <uses-permission android:name="android.permission.CAMERA" />
     <uses-permission
         android:name="android.permission.WRITE_EXTERNAL_STORAGE"
         tools:node="remove" />
@@ -68,6 +60,15 @@
                 <data android:scheme="com.yulalab.ostinato" android:host="auth" android:path="/callback"/>
             </intent-filter>
         </activity>
+        <!-- O2-078: Google's camera library (MediaPipe tasks-core) and Play
+             Billing hand usage statistics to Google's datatransport library.
+             It finds the part that sends them only through this service
+             entry; without it a new record is dropped before it is stored. Read in the byte code of the shipped versions; see
+             docs/store/PRIVACY-DECLARATIONS-2.0.md. The library's job service
+             stays: when it runs, it deletes records an older version left. -->
+        <service
+            android:name="com.google.android.datatransport.runtime.backends.TransportBackendDiscovery"
+            tools:node="remove" />
         <!-- Don't delete the meta-data below.
              This is used by the Flutter tool to generate GeneratedPluginRegistrant.java -->
         <meta-data

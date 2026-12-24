@@ -84,7 +84,7 @@ void main() {
         'off',
         const ProgressSyncStatus(phase: _Phase.off),
         [
-          'Off. New results are saved on this phone only. Turning this off does not delete what is already in your account.',
+          'Off. New results are saved on this phone and are not synced. Turning this off does not delete what is already in your account.',
         ],
         {},
       ),
@@ -359,7 +359,7 @@ void main() {
         ),
         (
           'older-drop',
-          'Deletes these results from this phone. They are in no other place, and this cannot be undone.',
+          'Deletes these results from this phone. They are not in your account, and this cannot be undone.',
           'older keep false a b c',
         ),
         (

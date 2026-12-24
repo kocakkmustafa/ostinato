@@ -495,9 +495,9 @@ jobs:
           build_tools="$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -n 1)"
           tool/check_16kb_package.sh build/app/outputs/bundle/release/app-release.aab "$jar" "$ANDROID_HOME/build-tools/$build_tools/zipalign"
 
-      - name: Birleşik release manifest — CAMERA yok (OST-CI-MANIFEST-01)
+      - name: Birleşik release manifest — izin beyaz listesi (OST-CI-MANIFEST-01, O2-078)
         # Yukarıdaki derleme processReleaseMainManifest'i zaten koşturdu;
-        # ek gradle YOK. Betik yol yoksa 2, CAMERA/zorunlu kamera varsa 1
+        # ek gradle YOK. Betik yol yoksa 2, beyaz liste dışı izin/zorunlu kamera varsa 1
         # ile çıkar → bu mevcut iş kırılır (yeni zorunlu kontrol açılmadı).
         run: python3 tools/verify_merged_manifest_no_camera.py
 

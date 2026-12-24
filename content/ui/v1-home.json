@@ -33,8 +33,8 @@
     },
     {
       "id": "cameraBody",
-      "en": "The camera is used only in a few setup lessons: as a mirror for your hands and, in the sitting lesson, for a hint about how far you lean. We ask for permission in that lesson. Video is processed on this device. All other lessons work without the camera.",
-      "tr": "Kamera yalnız birkaç kurulum dersinde kullanılır: ellerin için ayna olarak, oturuş dersinde de ne kadar eğildiğine dair ipucu için. İzni o derste isteriz. Görüntü cihazda işlenir. Diğer dersler kamerasız çalışır."
+      "en": "The camera is optional. In a few guitar lessons it works as a mirror for your hands; in the sitting lesson it can give a hint when you lean away from how you first sat. We ask for permission when you start it there. The image is processed on this device. Every lesson can also be done without the camera.",
+      "tr": "Kamera isteğe bağlıdır. Birkaç gitar dersinde ellerin için ayna olur; oturuş dersinde, ilk oturuşuna göre eğildiğinde ipucu verebilir. İzni, kamerayı orada başlattığında isteriz. Görüntü bu cihazda işlenir. Her ders kamerasız da yapılabilir."
     },
     {
       "id": "progressTitle",
@@ -43,8 +43,8 @@
     },
     {
       "id": "progressBody",
-      "en": "Your lesson results, streak and weekly goal are saved on this device. Signing in to a Yula Lab account does not copy them to the account or to another device. LifeOS and Braavolabs accounts are separate.",
-      "tr": "Ders sonuçların, serin ve haftalık hedefin bu cihazda saklanır. Yula Lab hesabına giriş yapmak onları hesaba ya da başka bir cihaza kopyalamaz. LifeOS ve Braavolabs hesapları ayrıdır."
+      "en": "Your lesson results, streak and weekly goal are saved on this device and can be in its own backup. Signing in to a Yula Lab account does not copy them to the account or to another device. LifeOS and Braavolabs accounts are separate.",
+      "tr": "Ders sonuçların, serin ve haftalık hedefin bu cihazda saklanır ve cihazın kendi yedeğinde bulunabilir. Yula Lab hesabına giriş yapmak onları hesaba ya da başka bir cihaza kopyalamaz. LifeOS ve Braavolabs hesapları ayrıdır."
     },
     {
       "id": "homeSubtitle",
@@ -105,11 +105,6 @@
       "id": "noteToolBody",
       "en": "Check the pitch of a single note with the microphone. It doesn’t count toward a lesson.",
       "tr": "Mikrofonla tek bir notanın perdesine bak. Derse sayılmaz."
-    },
-    {
-      "id": "cameraBodyOff",
-      "en": "This version does not use the camera.",
-      "tr": "Bu sürüm kamerayı kullanmaz."
     }
   ]
 }
