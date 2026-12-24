@@ -5,7 +5,7 @@ import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart'
 import 'package:ostinato/src/rust/api.dart';
 
 import '../curriculum/v1_lesson.dart';
-import '../practice/loop/rust_note_judge.dart' show loadNoteJudge;
+import '../practice/loop/rust_bridge_loader.dart';
 import 'voice_tone.dart';
 
 /// O2-158: the questions of the voice course come from Rust, and so does the
@@ -31,7 +31,7 @@ final class RustVoiceDrill implements VoiceDrillPort {
 
   @override
   Future<List<VoiceDrillQuestion>> round(V1Drill drill, int seed) async {
-    await loadNoteJudge();
+    await loadRustBridge();
     return voiceDrillRound(drillJson: _json(drill), seed: seed);
   }
 
@@ -42,7 +42,7 @@ final class RustVoiceDrill implements VoiceDrillPort {
     int minCorrect,
     List<List<int>> given,
   ) async {
-    await loadNoteJudge();
+    await loadRustBridge();
     return voiceDrillVerdict(
       drillJson: _json(drill),
       seed: seed,
