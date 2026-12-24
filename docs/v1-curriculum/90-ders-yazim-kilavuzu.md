@@ -84,7 +84,7 @@ Sorular çalışma anında `params`'tan üretilir. Dosyada cevap anahtarı yoktu
 | `degree_over_drone` | Drone (durak + beşli) üstünde çalınan notanın derecesi | `key`, `degrees` |
 | `staff_match` | Duyulan satır iki porteden hangisi (A/B) | `key`, `notes`, `degrees` |
 
-**Rakip kanıtından gelen kurallar** (`scratch/2026-10-31-rakip-analizi/ostinato/RAPOR.tr.md` (f)):
+**Rakip kanıtından gelen kurallar** (`scratch/2026-10-31-rakip-analizi/ostinato/RAPOR.tr.md` [archived, Drive folder Yula Lab/20 Projeler/Mac arşivi 2026-12-23/] (f)):
 - Tonal alıştırmada kadans **her soruda** çalınır (S1 varsayılanı; `cadenceEachQuestion: true`).
 - Yanlış seçimde "senin cevabın / doğrusu" metni gösterilir ve iki ses de dinletilir. Bu davranışın ekran metni de "farklı" dilini kullanır.
 - Süre puanı yok (S1).
@@ -177,7 +177,7 @@ Hangi derslerin bu gruba girdiğini test listeler. Motor tarafı (A2'de legato/b
    - Dördüncüsü ritim ve hedefi, iki dilin sayı ve notalarını, kaynak kaydını denetler (kurallar: `rust/src/lesson/check/`).
 4. Bir dalga (modül ya da seviye) bitince:
    - örneklem okuması: dersin %10'u, en az 3 ders;
-   - rapor satırı: `scratch/2026-10-23-ekip-dagitimi/raporlar/ostinato.tr.md`.
+   - rapor satırı: `scratch/2026-10-23-ekip-dagitimi/raporlar/ostinato.tr.md` [no longer available (2026-12-25)].
 5. Açık sorulara bağlı dersler (`README.md` "Açık sorular") kurucu kararına kadar yazılmaz.
 
 ### 4.1 Tek komutla yeni ders (YENİ-11)

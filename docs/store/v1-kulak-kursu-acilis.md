@@ -28,7 +28,7 @@ uygulama metnini ve aynı işle gelen mağaza ve site metnini en/tr olarak bir a
 
 ## 2. Mağaza metni (14 dil)
 
-Kaynak: `scratch/2026-11-02-ostinato-magaza/listing-v1/` (konsola giren taslak; değişiklik
+Kaynak: `scratch/2026-11-02-ostinato-magaza/listing-v1/` [archived, Drive folder Yula Lab/20 Projeler/Mac arşivi 2026-12-23/] (konsola giren taslak; değişiklik
 öncesi kopya `listing-v1.before-ear-2026-11-03/`). `check.py` PASS (uzunluk, zorunlu ve yasak
 sözcükler). Ad, alt başlık ve anahtar kelimeler değişmedi.
 

@@ -2,7 +2,7 @@
 
 **Tarih:** 2026-10-31 · **Durum:** kurucu kararları işlendi (1 Kas); müzik öğretmeni incelemesi bekliyor
 **Dayanak:** Kurucu kararları (31 Eki 2026): tek uygulama odağı Ostinato; v1 kapsamı ~690 ders; birinci taraf kayıt yok; kamera yalnız S1 duruş; pratik ekranda, nota başına mikrofon geri bildirimi (doğru / farklı nota / duyamadım).
-**Kaynak araştırma:** `scratch/2026-10-31-ostinato-derin/` (0 ürün önerisi, 1 talep ve müfredat §2–§5, 3 teknoloji §4). Mevcut dersler: `assets/content/*.v1.json`, `assets/content/library.json`.
+**Kaynak araştırma:** `scratch/2026-10-31-ostinato-derin/` [no longer available (2026-12-25)] (0 ürün önerisi, 1 talep ve müfredat §2–§5, 3 teknoloji §4). Mevcut dersler: `assets/content/*.v1.json`, `assets/content/library.json`.
 
 Bu klasör yalnız **plan ve sözleşme** içerir: ders gövde metni, uygulama kodu ve içerik JSON'u yok.
 

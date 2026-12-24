@@ -35,7 +35,7 @@ check them while streaming small blocks and retain only selected original-format
 time crops. P1/P2 single-note micamp compressed entries plus P1 Set1major micamp
 and MIDI total approximately62.4MB; full archives never enter RAM or disk.
 Store temporary inputs only under
-`scratch/2026-09-26-motion-device-release/note-corpus/`. Record source/version,
+`scratch/2026-09-26-motion-device-release/note-corpus/` [no longer available (2026-12-25)]. Record source/version,
 license/authors, exact entry/path/size/SHA256 and network bytes. Check these
 before deleting only listed downloaded files; keep small JSON/text receipts.
 
@@ -84,4 +84,4 @@ acquisition evidence; that old/new tool hash is declared in the report. Data
 selection, replay and production DSP were unchanged.
 
 Evidence: `docs/evidence/production-line/guitar-techs-independent-observation-2026-09-26.json`.
-Small receipts/manifests/results/logs remain in the owned task scratch directory.
+Small receipts/manifests/results/logs remain in the owned task scratch directory [no longer available (2026-12-25)].

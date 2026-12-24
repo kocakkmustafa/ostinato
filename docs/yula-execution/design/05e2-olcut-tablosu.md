@@ -1,7 +1,7 @@
 # OST-UX-05e2 ölçüt tablosu (aşama 1 + 2)
 
-Aşama 2 koşusu: 12 dosya, `+295: All tests passed` (`scratch/2026-11-12-ostinato-05e2/raw2.txt`); analyze 0; validate_surface_honesty rc 0; build_message_ids --check rc 0.
-Kırmızı kanıt (aşama 1): `scratch/2026-11-12-ostinato-05e2/05e2-kirmizi-kanit.md` (27 kırmızı / 27 yeşil; kırmızılar assertion, derleme hatası yok).
+Aşama 2 koşusu: 12 dosya, `+295: All tests passed` (`scratch/2026-11-12-ostinato-05e2/raw2.txt` [archived, Drive folder Yula Lab/20 Projeler/Mac arşivi 2026-12-23/]); analyze 0; validate_surface_honesty rc 0; build_message_ids --check rc 0.
+Kırmızı kanıt (aşama 1): `scratch/2026-11-12-ostinato-05e2/05e2-kirmizi-kanit.md` [archived, Drive folder Yula Lab/20 Projeler/Mac arşivi 2026-12-23/] (27 kırmızı / 27 yeşil; kırmızılar assertion, derleme hatası yok).
 Test dosyası: `test/ux_05e2_nextstep_honesty_test.dart`.
 
 | Ölçüt | Test (dosya: ad) | Kırmızı koşu (kanıt) | Durum |
