@@ -8,6 +8,8 @@ byte for byte (--check) and can add new pairs from lesson sources.
   python3 tool/build_message_ids.py --check
   python3 tool/build_message_ids.py --pending content/v1   # ids not yet in the table
   python3 tool/build_message_ids.py --add content/v1       # add them to the table
+  python3 tool/build_message_ids.py --pin                  # write the inventory after texts came or went
+  python3 tool/build_message_ids.py --join                 # in a merge: table and catalogs of both sides, by id
   python3 tool/build_message_ids.py --prune --dry-run      # list the orphan clusters A/B/C/D/D?
   python3 tool/build_message_ids.py --prune --clusters A   # OST-137: remove only the approved clusters
   python3 tool/build_message_ids.py --prune --clusters A --ids-file ids.json   # OST-279: only the listed ids
@@ -20,6 +22,13 @@ different sources. Clusters: A nowhere, B nowhere with placeholders, C only in
 tests/docs/tooling (never pruned), D one half revised (a current pair exists),
 D? one half revised, no proof (never pruned). Default runs only ever add;
 --prune writes only what --clusters names, and --dry-run lists without writing.
+
+The inventory (tool/message_id_inventory.txt, O2-JOINFILES) replaces the one
+pinned number of texts, which every branch had to change. It has one line per
+source file with the number of table texts counted there, and one line per text
+no source file carries. A text in several files is counted in the first, so the
+lines add up to the size of the table: whatever changes that number changes a
+line. --check compares; only --pin writes it, and prints what came and went.
 
 Plural sources are hand-reviewed and kept verbatim. Adding a pair only adds
 its id: translations for the 12 other locales are a separate, reviewed step
@@ -39,6 +48,8 @@ from pathlib import Path
 APP = Path(__file__).resolve().parents[1]
 TABLE = APP / 'lib' / 'app' / 'app_message_ids.dart'
 L10N = APP / 'assets' / 'l10n'
+INVENTORY = APP / 'tool' / 'message_id_inventory.txt'
+SOURCE_ROOTS = ('assets/content', 'content/ui', 'content/v1', 'docs/practice/copy')
 APPROVED = APP / 'tools' / 'l10n_promise_approved.v1.json'
 HEADER = ('// Generated from reviewed source pairs; '
           'presentation IDs do not own progress.\n')
@@ -101,7 +112,7 @@ def render(pairs: dict[tuple[str, str], str], plural_block: str) -> str:
 
 
 def source_pairs(root: Path) -> dict[tuple[str, str], str]:
-    """Every {en, tr} object in the JSON files under root."""
+    """Every {en, tr} object in the JSON file `root`, or in the JSON files under it."""
     found: dict[tuple[str, str], str] = {}
 
     def walk(value: object) -> None:
@@ -114,7 +125,7 @@ def source_pairs(root: Path) -> dict[tuple[str, str], str]:
             for child in value:
                 walk(child)
 
-    for path in sorted(root.rglob('*.json')):
+    for path in [root] if root.is_file() else sorted(root.rglob('*.json')):
         walk(json.loads(path.read_text('utf-8')))
     return found
 
@@ -469,6 +480,108 @@ def check(text: str) -> list[str]:
     return errors
 
 
+INVENTORY_HEADER = (
+    '# Written by `python3 tool/build_message_ids.py --pin`; compared by --check.\n'
+    '# <source file> <texts counted there>, then the ids no source file carries.\n'
+    '# The empty lines keep two branches from meeting on neighbouring lines.\n')
+
+
+def inventory(pairs: dict[tuple[str, str], str]) -> list[str]:
+    """One entry per source file, then one per table text without a source file.
+    Every table text is counted exactly once."""
+    left = set(pairs.values())
+    entries = []
+    paths = [p for root in SOURCE_ROOTS for p in (APP / root).rglob('*.json')]
+    for path in sorted(paths, key=lambda p: p.relative_to(APP).as_posix()):
+        found = set(source_pairs(path).values())
+        if found:
+            entries.append(f'{path.relative_to(APP).as_posix()} {len(found & left)}')
+            left -= found
+    return entries + sorted(left)
+
+
+def render_inventory(entries: list[str]) -> str:
+    return INVENTORY_HEADER + ''.join(f'\n{e}\n' for e in entries)
+
+
+def inventory_changes(entries: list[str], text: str) -> list[str]:
+    """What the checked-in inventory `text` has and the sources do not, and the reverse."""
+    had = {line for line in text.split('\n') if line and not line.startswith('#')}
+    return ([f'- {e}' for e in sorted(had - set(entries))]
+            + [f'+ {e}' for e in entries if e not in had])
+
+
+def check_inventory(pairs: dict[tuple[str, str], str]) -> list[str]:
+    text = INVENTORY.read_text('utf-8') if INVENTORY.is_file() else ''
+    entries = inventory(pairs)
+    if render_inventory(entries) == text:
+        return []
+    return ['texts came or went (- pinned, + now); if that is meant, run --pin:',
+            *(inventory_changes(entries, text) or ['order or layout of the inventory'])]
+
+
+_ABSENT = object()
+
+
+def join_maps(bases: list[dict], ours: dict, theirs: dict) -> tuple[dict, list]:
+    """Three-way join by key: (joined, keys both sides changed differently).
+    With several merge bases a side counts as unchanged when it equals any one."""
+    out, clash = {}, []
+    for key in [*ours, *(k for k in theirs if k not in ours)]:
+        a, b = ours.get(key, _ABSENT), theirs.get(key, _ABSENT)
+        old = [base.get(key, _ABSENT) for base in bases]
+        a_same, b_same = a in old, b in old
+        if a != b and a_same == b_same:
+            clash.append(key)
+            continue
+        value = b if a_same else a
+        if value is not _ABSENT:
+            out[key] = value
+    return out, clash
+
+
+def _git(*args: str) -> str:
+    return subprocess.run(['git', '-C', str(APP), *args], check=True,
+                          capture_output=True, text=True, encoding='utf-8').stdout
+
+
+def join() -> int:
+    """During `git merge`: write the id table and the catalogs with the texts of
+    both sides, from the commits (conflict marks in the files do not matter).
+    Nothing is written when the sides changed one text differently."""
+    ours, theirs = 'HEAD', 'MERGE_HEAD'
+    bases = _git('merge-base', '--all', ours, theirs).split()
+    names = {ref: set(_git('ls-tree', '-r', '--name-only', ref, '--', 'assets/l10n').split())
+             for ref in (*bases, ours, theirs)}
+    table = TABLE.relative_to(APP).as_posix()
+    tables = {ref: parse(_git('show', f'{ref}:{table}')) for ref in names}
+    clashes: list[str] = []
+
+    def three_way(label: str, read) -> dict:
+        joined, clash = join_maps([read(b) for b in bases], read(ours), read(theirs))
+        clashes.extend(f'{label}: {key}' for key in clash)
+        return joined
+
+    pairs = three_way(table, lambda ref: tables[ref][0])
+    plural = three_way(table, lambda ref: {'plural sources': tables[ref][1]})
+    out: dict[Path, str] = {}
+    for name in sorted(names[ours] | names[theirs]):
+        data = {ref: json.loads(_git('show', f'{ref}:{name}')) if name in names[ref]
+                else {'messages': {}} for ref in names}
+        messages = three_way(name, lambda ref: data[ref]['messages'])
+        head = data[ours if name in names[ours] else theirs]
+        out[APP / name] = dump_catalog({**head, 'messages': messages})
+    if clashes:
+        print('both sides changed these differently, nothing written:', *clashes,
+              sep='\n', file=sys.stderr)
+        return 1
+    TABLE.write_text(render(pairs, plural['plural sources']), 'utf-8')
+    for path, body in out.items():
+        path.write_text(body, 'utf-8')
+    print(f'{len(pairs)} texts in the table; now solve the other files, then --pin and --check')
+    return 0
+
+
 def pending(pairs: dict[tuple[str, str], str], new: dict[tuple[str, str], str]) -> dict:
     """New ids, and for each locale catalog the ids it still lacks."""
     known = set(pairs.values())
@@ -547,6 +660,8 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser()
     mode = ap.add_mutually_exclusive_group(required=True)
     mode.add_argument('--check', action='store_true')
+    mode.add_argument('--pin', action='store_true')
+    mode.add_argument('--join', action='store_true')
     mode.add_argument('--pending', type=Path)
     mode.add_argument('--add', type=Path)
     mode.add_argument('--prune', action='store_true')
@@ -558,6 +673,8 @@ def main(argv: list[str] | None = None) -> int:
                     help='--prune: JSON array of ids; only those are removed, and all must '
                          'belong to the --clusters named (a slice of an approved cluster)')
     args = ap.parse_args(argv)
+    if args.join:
+        return join()
     text = TABLE.read_text('utf-8')
     if args.ids_file is not None and not args.prune:
         ap.error('--ids-file only works with --prune')
@@ -572,11 +689,17 @@ def main(argv: list[str] | None = None) -> int:
         except ValueError as e:
             ap.error(str(e))
     if args.check:
-        errors = check(text)
+        errors = check(text) + check_inventory(parse(text)[0])
         for e in errors:
             print(e, file=sys.stderr)
         return 1 if errors else 0
     pairs, plural = parse(text)
+    if args.pin:
+        entries = inventory(pairs)
+        old = INVENTORY.read_text('utf-8') if INVENTORY.is_file() else ''
+        print(*inventory_changes(entries, old), f'{len(pairs)} texts', sep='\n')
+        INVENTORY.write_text(render_inventory(entries), 'utf-8')
+        return 0
     new = source_pairs(APP / (args.pending or args.add))
     if args.pending:
         json.dump(pending(pairs, new), sys.stdout, ensure_ascii=False, indent=2)

@@ -14,6 +14,8 @@ Bu bölümler Codex ve diğer kod ajanları içindir; kısa tutulur. Çelişkide
 ## Kurallar
 - **Minimal diff:** yalnız istenen dosyalara dokun; biçimlendirme ya da yeniden adlandırma turu yapma.
 - Yerelleştirme: metinler `assets/l10n/<dil>.json` (14 katalog); anahtar, EN+TR kaynak çiftinin message id'sidir. Yeni UI metnini id'ye bağla, 14 kataloğa çevirisiyle ekle; ardından `python3 tool/build_message_ids.py --check` geçmeli. Tek yerelleştirme mekanizması bu JSON katalogları ve message id tablosudur.
+- Metin eklenince ya da çıkınca: `python3 tool/build_message_ids.py --pin` (`tool/message_id_inventory.txt` yazılır, gelen ve giden metinler basılır; oku, sonra commit et).
+- Dal birleştirirken çakışan üretilmiş dosyalar elle çözülmez. `lib/app/app_message_ids.dart` ve `assets/l10n/`: birleştirme açıkken `python3 tool/build_message_ids.py --join` iki tarafın metinlerini alır (tek tarafı alıp `--add` koşmak Dart'taki metinleri kaybeder), öbür dosyalar çözülünce `--pin`, sonra `--check`. Köprü (`lib/src/rust/api.dart`, `frb_generated.*`): önce `rust/src/api/` elle birleştirilir, köprü dosyaları iki taraftan herhangi birinden alınır ve `rust/README.md`deki komutla yeniden üretilir.
 - Testler: uygulama testleri `test/*_test.dart`, alt paketlerde `packages/*/test/`, betik testleri `tool/test_*.py` ve `tools/test_*.py`. Yeni davranışa test ekle; mevcut testi silme ya da atlatma.
 - Kullanıcıya "yanlış/wrong" gösterilmez. Düşük güvende hüküm verilmez; tıbbi iddia yoktur; ham video cihazda kalır (CLAUDE.md).
 - Bitirmeden: analiz ve test temiz olmalı; çıktının son 5 satırını rapora koy.
