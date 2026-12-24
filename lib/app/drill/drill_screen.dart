@@ -9,6 +9,7 @@ import '../app_theme.dart';
 import '../course/ear_weak_points.dart';
 import '../course/ear_weak_points_store.dart';
 import '../curriculum/v1_lesson.dart';
+import '../design/busy.dart';
 import '../design/ostinato_theme.dart';
 import '../design/ostinato_tokens.dart';
 import '../ui_copy.dart';
@@ -290,7 +291,7 @@ class DrillScreenState extends State<DrillScreen> {
           key: const Key('drill-unavailable'),
           style: hankenText(size: OstinatoType.body, height: 1.4),
         )
-      : const Center(child: CircularProgressIndicator());
+      : const Center(child: OstinatoBusy());
 
   Widget _question(BuildContext context) {
     final palette = OstinatoPalette.of(context);
