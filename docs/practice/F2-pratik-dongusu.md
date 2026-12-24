@@ -11,6 +11,10 @@ ekran kararları `RAPOR.tr.md` (f), yerleşim `4-rakip-arayuzleri.md` §6.5–6.
 - `MetronomePlan`: vuruş `n` = akışın `n * framesPerBeat` numaralı örneği.
   `framesPerBeat` tam sayıya yuvarlanır (tempo hatası < %0,003); zaman
   çizelgesi aynı tam sayıyı kullandığı için ızgara ile akış hiç kaymaz.
+- `ClickBars` (O2-143): 6/8 ve 12/8 noktalı dörtlükte tıklar (6/8 ölçüde iki),
+  diğer ölçüler dörtlükte. Tempo her zaman dörtlük sayısıdır. Dizi içinde ölçü
+  değişirse her ölçü kendi klikini alır (`PracticeScore.clicksFrom`); "Beni
+  bekle" açıkken böyle bir dizi düz dörtlükte kalır.
 - Klik: 6 kHz, zarflı kısa patlama (vurgu 22 ms / 0,8; vuruş 14 ms / 0,5).
   E50 M1 kararı: dedektör bandının (≤4 kHz) **üstünde** klik. Testte enerjinin
   >%97'si 6±1,5 kHz'de, `OnsetDetector` klik akışında hiç atak bulmuyor.
@@ -34,13 +38,14 @@ kesinti, motor değişimi) akışı da durdurur.
 
 | | iOS | Android |
 |---|---|---|
-| Yöntem | Ayrı `AVAudioPlayerNode`, tek ölçülük tampon `.loops`, `play(at: hostTime)` | Yazıcı iş parçacığında sürekli 256 örneklik bloklar (`MetronomeStreamRenderer`) |
+| Yöntem | Ayrı `AVAudioPlayerNode`, (varsa) giriş ölçülerinin tamponu, ardından döngü ölçülerininki `.loops`, `play(at: hostTime)` | Yazıcı iş parçacığında sürekli 256 örneklik bloklar (`MetronomeStreamRenderer`) |
 | Çapa | `play(at:)` host zamanı (yakalama ile aynı saat) + `outputLatency` ayrı alan | `AudioTrack.getTimestamp` → frame 0'ın sunum zamanı (`System.nanoTime`) |
 | İpucu (`playCue`) | Ayrı düğüm, karışır | Metronom çalarken kuyruğa **eklenmez**, akışa **karıştırılır** (ekleme sonraki klikleri kaydırırdı) |
 | `playbackActive` | Klik işaretlemez (bant dışı); ipuçları işaretler | Aynı; karışan ipucu bitişi + 300 ms |
 
 Tel: `startMetronome {attemptId, sampleRate, framesPerBeat, beatsPerBar,
-accent, beat, leadInMs}`, `stopMetronome {attemptId}`; olay
+accent, beat, leadInMs}` (6/8 varsa ayrıca `leadClicks`, `loopClicks`),
+`stopMetronome {attemptId}`; olay
 `{type: metronomeAnchor, attemptId, anchorUs, sampleRate, framesPerBeat,
 outputLatencyUs}`. Hata kodları ipucu kodlarıyla aynı; metronom hatası
 yakalamayı durdurmaz. Native yoksa ya da çapa gelmezse pratik **sessiz

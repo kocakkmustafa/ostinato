@@ -14,6 +14,7 @@ import 'package:ostinato/app/cue_text.dart';
 import 'package:ostinato/app/curriculum/v1_lesson.dart';
 import 'package:ostinato/app/drill/drill_screen.dart' show drillNoteName;
 import 'package:ostinato/app/practice/loop/metronome.dart';
+import 'package:ostinato/app/practice/loop/metronome_beat_view.dart';
 import 'package:ostinato/app/practice/loop/practice_score.dart';
 import 'package:ostinato/app/practice/loop/practice_staff.dart';
 import 'package:ostinato/app/practice/loop/practice_staff_strip.dart';
@@ -313,6 +314,34 @@ void main() {
       expect(at(2.25).phase, closeTo(.5, 1e-9));
     });
 
+    testWidgets('one dot for every click of the bar', (t) async {
+      for (final (clicks, dots) in [(2, 2), (null, 3)]) {
+        await t.pumpWidget(
+          practiceHost(
+            Scaffold(
+              body: MetronomeBeatView(
+                state: MetronomeBeatState(
+                  beat: 0,
+                  beatInBar: 0,
+                  phase: 0,
+                  countInRemaining: 0,
+                  clicksInBar: clicks,
+                ),
+                beatsPerBar: 3,
+              ),
+            ),
+          ),
+        );
+        expect(
+          find.descendant(
+            of: find.byType(MetronomeBeatView),
+            matching: find.byType(AnimatedContainer),
+          ),
+          findsNWidgets(dots),
+        );
+      }
+    });
+
     test('a held note goes on at a click of 6/8', () {
       final t = PracticeTransport(
         score: _score('gtr-s3-m12-11'),
@@ -397,6 +426,19 @@ void main() {
         StaffValue.eighth,
       ]);
       expect(bars[2].beams.first, [0, 1, 2]);
+    });
+
+    test('18-04: the bar proposed to O2-095 needs a natural', () {
+      final bar = PracticeScore.parse(
+        'B♭3 A3 B3 A3',
+        staff: practiceStaffPlans['gtr-s4-m18-04'],
+      ).staffBars!.single;
+      expect(bar.symbols.map((s) => s.accidental), [
+        StaffAccidental.flat,
+        null,
+        StaffAccidental.natural,
+        null,
+      ]);
     });
 
     test('short rests stand on their own grid', () {
