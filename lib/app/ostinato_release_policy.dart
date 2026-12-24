@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show kReleaseMode;
 import 'package:motion_account/motion_account.dart';
 
 /// Founder decision 2026-10-23: subscriptions are sold in the first release.
@@ -121,3 +122,28 @@ const bool ostinatoCrashReportSenderConfigured = false;
 /// Rollback: set this false. The Dart judge stays in the app for at least one
 /// release after the change (O2-169). Nothing is stored for it.
 const bool ostinatoRustNoteJudge = false;
+
+/// O2-131: the four usage events (`usage_events/`). While false the settings
+/// row is hidden, nothing is asked, kept or sent, and a release build leaves
+/// the code out; tests and debug builds keep it.
+/// Before this opens:
+/// - the founder has given his word;
+/// - the receiving side runs with mode `all` (Core O2-097), and its daily
+///   deletion after 30 days is scheduled and has answered;
+/// - the legal paper says what the code does: a token of this start and no
+///   install mark, the app version and platform, the two notes on the device,
+///   the 30 days;
+/// - it was tried on a phone that a backup of before a switch-off does not
+///   bring the yes back;
+/// - both store privacy panels declare the events with the purpose analytics,
+///   and the privacy page names them (`docs/store/PRIVACY-DECLARATIONS-2.0.md`,
+///   row 15b), the 30 days, and that a sent event cannot be found and deleted
+///   for one person.
+/// Rollback: first the server's mode, which stops the counting at once and
+/// leaves everybody the switch. False again only in a version that also removes
+/// `ostinato.usage_events.v1.json` from every account folder: while this is
+/// false nobody follows the account, so signing out would leave the yes and the
+/// day behind.
+const bool ostinatoUsageEventsAvailable = false;
+const bool ostinatoUsageEventsInBuild =
+    ostinatoUsageEventsAvailable || !kReleaseMode;

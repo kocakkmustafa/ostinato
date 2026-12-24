@@ -495,9 +495,10 @@ void main() {
     // are left without a user, taken out: 12082.
     // Both together: 12014 + 65 = 12079; three texts of O2-095 that O2-156 had
     // reworded for safety as well are out: 12076.
+    // O2-131 adds 3 (UsageEventCopy): 12076 + 3 = 12079.
     // O2-143: six drill lessons (figures, ordering, chart signs) add 45; its
-    // "part passed" text is the one of O2-096: 12076 + 45 - 1 = 12120.
-    expect(appMessageIds, hasLength(12120));
+    // "part passed" text is the one of O2-096: 12079 + 45 - 1 = 12123.
+    expect(appMessageIds, hasLength(12123));
     final ids = appMessageIds.values.toSet();
     for (final locale in ostinatoSupportedLocales) {
       final tag = canonicalLanguageTag(locale);
