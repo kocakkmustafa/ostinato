@@ -845,7 +845,11 @@ final class PracticeAudioArbiterTests: XCTestCase {
     XCTAssertEqual((stage([0, 1.5], rate: 48000) as? FlutterError)?.code, "bad_args")
     XCTAssertEqual((stage([Float.nan], rate: 48000) as? FlutterError)?.code, "bad_args")
     XCTAssertEqual((stage([], rate: 48000) as? FlutterError)?.code, "bad_args")
+    let silence = [Float](repeating: 0, count: 44100 * 90 + 1)
+    XCTAssertEqual((stage(silence, rate: 44100) as? FlutterError)?.code, "bad_args")
     XCTAssertNil(output.stagedId)
+    let longest = stage(Array(silence.dropLast()), rate: 44100) as? [String: Any]
+    XCTAssertEqual(longest?["assetId"] as? String, "ref-3969000-44100")
     let assetId = (stage([0, 0.25, -0.25], rate: 48000) as? [String: Any])?["assetId"] as? String
     XCTAssertEqual(assetId, "ref-3-48000")
 
@@ -2117,8 +2121,55 @@ final class PracticeAudioArbiterTests: XCTestCase {
   }
 }
 
-// MARK: - F2.1 play + record practice session
+/// O2-080: keeps the handler and what the native side sends.
+private final class FakeMessenger: NSObject, FlutterBinaryMessenger {
+  var handler: FlutterBinaryMessageHandler?
+  var sent: [Data?] = []
+  func send(onChannel channel: String, message: Data?) { sent.append(message) }
+  func send(onChannel channel: String, message: Data?, binaryReply callback: FlutterBinaryReply?) {
+    sent.append(message)
+  }
+  func setMessageHandlerOnChannel(_ channel: String,
+                                  binaryMessageHandler handler: FlutterBinaryMessageHandler?)
+    -> FlutterBinaryMessengerConnection {
+    self.handler = handler
+    return 1
+  }
+  func cleanUpConnection(_ connection: FlutterBinaryMessengerConnection) {}
+}
 
+final class TransparencySettingTests: XCTestCase {
+  private let codec = FlutterStandardMethodCodec.sharedInstance()
+
+  func testReadsTheSettingAndTellsEveryChangeUntilItGoes() {
+    let messenger = FakeMessenger()
+    let center = NotificationCenter()
+    var on = true
+    var setting: TransparencySetting? = TransparencySetting(
+      channel: FlutterMethodChannel(name: TransparencySetting.channel, binaryMessenger: messenger),
+      center: center, isOn: { on })
+    XCTAssertNotNil(setting)
+
+    var reply: Data?
+    messenger.handler?(codec.encode(FlutterMethodCall(methodName: "read", arguments: nil))) { reply = $0 }
+    XCTAssertEqual(reply.map(codec.decodeEnvelope) as? Bool, true)
+    XCTAssertTrue(messenger.sent.isEmpty)
+
+    let change = UIAccessibility.reduceTransparencyStatusDidChangeNotification
+    on = false
+    center.post(name: change, object: nil)
+    XCTAssertEqual(messenger.sent.count, 1)
+    let call = messenger.sent.first.flatMap { $0 }.map(codec.decodeMethodCall)
+    XCTAssertEqual(call?.method, "changed")
+    XCTAssertEqual(call?.arguments as? Bool, false)
+
+    setting = nil
+    center.post(name: change, object: nil)
+    XCTAssertEqual(messenger.sent.count, 1)
+  }
+}
+
+// MARK: - F2.1 play + record practice session
 private final class FakeDuplexHardware: DuplexCaptureHardware {
   private(set) var modes: [PracticeAudioSessionMode] = []
   private(set) var cues: [[Float]] = []

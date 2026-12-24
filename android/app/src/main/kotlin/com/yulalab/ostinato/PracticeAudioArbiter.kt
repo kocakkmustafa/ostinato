@@ -1140,7 +1140,7 @@ internal class PracticeAudioArbiter(
   class AudioFault(val code: String) : RuntimeException(code)
 
   companion object {
-    /** Dart `kMaxReferenceSeconds`. */
-    const val MAX_REFERENCE_SECONDS = 40
+    /** Dart `kMaxStagedSeconds`. */
+    const val MAX_REFERENCE_SECONDS = 90
   }
 }

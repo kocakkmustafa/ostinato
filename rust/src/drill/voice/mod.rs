@@ -1,5 +1,6 @@
 //! Ses kursunun alıştırmaları (O2-154): `content/v1/voc` içindeki 19 `drill`
-//! bloğunun hepsi soru üretir. Dart'a AÇILMAZ; ekran O2-155'in işidir.
+//! bloğunun hepsi soru üretir. Dart'a yalnız `api` ile, `voice_door` üzerinden
+//! açılır (O2-158).
 //!
 //! Girdi dersin kendi `Drill` bloğudur; tanınmayan küme, soru ya da değer
 //! hata döner, sessizce atlanmaz. Duyulan sorular nota listesi verir

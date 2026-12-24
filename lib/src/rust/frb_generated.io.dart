@@ -90,6 +90,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   KeyRunStrike dco_decode_key_run_strike(dynamic raw);
 
   @protected
+  List<String> dco_decode_list_String(dynamic raw);
+
+  @protected
   List<KeyRunNote> dco_decode_list_key_run_note(dynamic raw);
 
   @protected
@@ -99,10 +102,19 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   List<KeyRunStrike> dco_decode_list_key_run_strike(dynamic raw);
 
   @protected
+  List<Int64List> dco_decode_list_list_prim_i_64_strict(dynamic raw);
+
+  @protected
+  List<List<VoiceDrillTone>> dco_decode_list_list_voice_drill_tone(dynamic raw);
+
+  @protected
   Float64List dco_decode_list_prim_f_64_strict(dynamic raw);
 
   @protected
   Int32List dco_decode_list_prim_i_32_strict(dynamic raw);
+
+  @protected
+  Int64List dco_decode_list_prim_i_64_strict(dynamic raw);
 
   @protected
   Uint8List dco_decode_list_prim_u_8_strict(dynamic raw);
@@ -121,6 +133,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   List<SrsReview> dco_decode_list_srs_review(dynamic raw);
+
+  @protected
+  List<VoiceDrillQuestion> dco_decode_list_voice_drill_question(dynamic raw);
+
+  @protected
+  List<VoiceDrillTone> dco_decode_list_voice_drill_tone(dynamic raw);
 
   @protected
   NoteJudgeAnswer dco_decode_note_judge_answer(dynamic raw);
@@ -202,6 +220,18 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   int dco_decode_u_8(dynamic raw);
+
+  @protected
+  VoiceDrillQuestion dco_decode_voice_drill_question(dynamic raw);
+
+  @protected
+  VoiceDrillReply dco_decode_voice_drill_reply(dynamic raw);
+
+  @protected
+  VoiceDrillTone dco_decode_voice_drill_tone(dynamic raw);
+
+  @protected
+  VoiceDrillVerdict dco_decode_voice_drill_verdict(dynamic raw);
 
   @protected
   String sse_decode_String(SseDeserializer deserializer);
@@ -289,6 +319,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   KeyRunStrike sse_decode_key_run_strike(SseDeserializer deserializer);
 
   @protected
+  List<String> sse_decode_list_String(SseDeserializer deserializer);
+
+  @protected
   List<KeyRunNote> sse_decode_list_key_run_note(SseDeserializer deserializer);
 
   @protected
@@ -300,10 +333,23 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  List<Int64List> sse_decode_list_list_prim_i_64_strict(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<List<VoiceDrillTone>> sse_decode_list_list_voice_drill_tone(
+    SseDeserializer deserializer,
+  );
+
+  @protected
   Float64List sse_decode_list_prim_f_64_strict(SseDeserializer deserializer);
 
   @protected
   Int32List sse_decode_list_prim_i_32_strict(SseDeserializer deserializer);
+
+  @protected
+  Int64List sse_decode_list_prim_i_64_strict(SseDeserializer deserializer);
 
   @protected
   Uint8List sse_decode_list_prim_u_8_strict(SseDeserializer deserializer);
@@ -330,6 +376,16 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   List<SrsReview> sse_decode_list_srs_review(SseDeserializer deserializer);
+
+  @protected
+  List<VoiceDrillQuestion> sse_decode_list_voice_drill_question(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<VoiceDrillTone> sse_decode_list_voice_drill_tone(
+    SseDeserializer deserializer,
+  );
 
   @protected
   NoteJudgeAnswer sse_decode_note_judge_answer(SseDeserializer deserializer);
@@ -429,6 +485,22 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   int sse_decode_u_8(SseDeserializer deserializer);
 
   @protected
+  VoiceDrillQuestion sse_decode_voice_drill_question(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  VoiceDrillReply sse_decode_voice_drill_reply(SseDeserializer deserializer);
+
+  @protected
+  VoiceDrillTone sse_decode_voice_drill_tone(SseDeserializer deserializer);
+
+  @protected
+  VoiceDrillVerdict sse_decode_voice_drill_verdict(
+    SseDeserializer deserializer,
+  );
+
+  @protected
   void sse_encode_String(String self, SseSerializer serializer);
 
   @protected
@@ -525,6 +597,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void sse_encode_key_run_strike(KeyRunStrike self, SseSerializer serializer);
 
   @protected
+  void sse_encode_list_String(List<String> self, SseSerializer serializer);
+
+  @protected
   void sse_encode_list_key_run_note(
     List<KeyRunNote> self,
     SseSerializer serializer,
@@ -543,6 +618,18 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  void sse_encode_list_list_prim_i_64_strict(
+    List<Int64List> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_list_voice_drill_tone(
+    List<List<VoiceDrillTone>> self,
+    SseSerializer serializer,
+  );
+
+  @protected
   void sse_encode_list_prim_f_64_strict(
     Float64List self,
     SseSerializer serializer,
@@ -551,6 +638,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   void sse_encode_list_prim_i_32_strict(
     Int32List self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_prim_i_64_strict(
+    Int64List self,
     SseSerializer serializer,
   );
 
@@ -587,6 +680,18 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   void sse_encode_list_srs_review(
     List<SrsReview> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_voice_drill_question(
+    List<VoiceDrillQuestion> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_voice_drill_tone(
+    List<VoiceDrillTone> self,
     SseSerializer serializer,
   );
 
@@ -715,6 +820,30 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void sse_encode_u_8(int self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_voice_drill_question(
+    VoiceDrillQuestion self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_voice_drill_reply(
+    VoiceDrillReply self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_voice_drill_tone(
+    VoiceDrillTone self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_voice_drill_verdict(
+    VoiceDrillVerdict self,
+    SseSerializer serializer,
+  );
 }
 
 // Section: wire_class

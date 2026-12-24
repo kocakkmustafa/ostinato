@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
 
+import 'app_message_id.dart';
 import 'app_message_ids.dart';
 import 'bidi_notation.dart';
 
@@ -193,10 +194,10 @@ final class AppTranslations {
     num? pluralCount,
   }) {
     final tag = canonicalLanguageTag(locale);
-    final id = appMessageIds[(english, turkish)];
-    final translated = id == null ? null : messages[id] ?? courseMessages?[id];
+    final id = appMessageId(english, turkish);
+    final translated = messages[id] ?? courseMessages?[id];
     var template = tag == 'tr' ? turkish : english;
-    if (pluralCount == 1 && id != null) {
+    if (pluralCount == 1) {
       template =
           appMessagePluralSources[id]?[tag == 'tr' ? 'trOne' : 'enOne'] ??
           template;
