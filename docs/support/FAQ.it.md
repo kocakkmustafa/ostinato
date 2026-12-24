@@ -4,7 +4,7 @@
 
 ## Come aprire le Impostazioni
 
-Per aprire le Impostazioni, tocca «Impostazione» nella schermata principale, poi «Impostazioni».
+Per aprire le Impostazioni, tocca «Preparazione» nella schermata principale, poi «Impostazioni».
 
 ## 1. Che cos’è Ostinato, e quali strumenti e corsi sono aperti?
 
@@ -36,7 +36,7 @@ Il messaggio è: «Questo abbonamento è collegato a un altro account. Per usarl
 
 ## 8. Il mio audio viene inviato da qualche parte? Quando l’app usa il microfono?
 
-L’app chiede il permesso di usare il microfono la prima volta che si misura qualcosa: nella configurazione, nell’accordatore o in una lezione. Mentre ti eserciti, il microfono ascolta le note che suoni e i ritmi che batti con le mani. Nelle Impostazioni l’app dice: «L’audio viene elaborato su questo dispositivo e non viene caricato».
+L’app chiede il permesso di usare il microfono la prima volta che si misura qualcosa: nella preparazione, nell’accordatore o in una lezione. Mentre ti eserciti, il microfono ascolta le note che suoni e i ritmi che batti con le mani. Nelle Impostazioni l’app dice: «L’audio viene elaborato su questo dispositivo e non viene caricato».
 
 Ciò che suoni non viene registrato, a meno che tu non attivi «Ascolta la mia registrazione» nelle Impostazioni. Questa opzione è disattivata per impostazione predefinita. Quando è attiva, l’app conserva al massimo i primi tre minuti di un giro di pratica come file audio temporaneo e non cifrato su questo dispositivo, così puoi ascoltarlo. L’app non carica questo file. Lo elimina quando avvii il giro successivo, quando un giro non riesce o viene interrotto, quando esci dalla lezione e quando l’app passa in secondo piano. Se l’app si chiude in modo imprevisto, elimina il file alla sua apertura successiva.
 
@@ -54,7 +54,7 @@ Apri le Impostazioni e tocca «Stato del microfono». Mostra se l’accesso al m
 - Se l’ambiente è rumoroso, spostati in un posto più tranquillo.
 - Suona una alla volta le note veloci o vicine.
 
-La configurazione misura il ritardo del suono separatamente per l’altoparlante, le cuffie con filo e il Bluetooth.
+La preparazione misura il ritardo del suono separatamente per l’altoparlante, le cuffie con filo e il Bluetooth.
 
 ## 10. Che cosa fanno le lezioni con la fotocamera? La fotocamera è necessaria?
 
@@ -78,7 +78,7 @@ Nell’app apri le Impostazioni, tocca «Account», poi «Elimina account Yula L
 
 Poi l’app mostra una ricevuta. Contiene la data, che cosa è stato eliminato, che cosa resta sul telefono e un numero di ricevuta. L’app non salva la ricevuta. Tocca «Copia ricevuta» se vuoi conservarla. La lingua e la configurazione dell’audio, gli esercizi fatti senza account e i dati di altri account restano sul telefono. Un account eliminato non si può recuperare.
 
-Se non puoi usare l’app, la pagina sulla privacy spiega come chiedere l’eliminazione: https://yulalab.com/privacy/motion#motion-account-deletion. Qui non indichiamo quanto tempo richiede l’eliminazione.
+Se non puoi usare l’app, la pagina sulla privacy spiega come chiedere l’eliminazione: https://yulalab.com/it/privacy/motion#motion-account-deletion. Qui non indichiamo quanto tempo richiede l’eliminazione.
 
 ## 14. Chi può usare l’app? C’è un limite di età?
 

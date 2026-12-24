@@ -447,6 +447,40 @@ void main() {
       s.dispose();
     });
 
+    // O2-156-READ: the texts say "up to ♩=72" and "♩=55 first".
+    test('the tempo buttons reach the tempos a lesson names', () async {
+      for (final id in [
+        'voc-s3-m14-08',
+        'voc-s3-m14-09',
+        'voc-s4-m17-11',
+        'voc-s4-m17-12',
+      ]) {
+        final r = _Rig(id);
+        final s = r.session;
+        await s.load();
+        expect(s.tempo, 60, reason: id);
+        s.tempo = 70;
+        if (s.task.rules.isFast) {
+          // Question 20: faster only after two easy runs.
+          s.withoutMic = true;
+          for (var i = 0; i < 2; i++) {
+            expect(await s.open(), isTrue, reason: id);
+            r.now = r.now.add(Duration(seconds: s.length!.ceil()));
+            await s.finish();
+            await s.answer(VoiceFeeling.easy);
+            r.now = r.now.add(const Duration(minutes: 2));
+          }
+        }
+        s.changeTempo(kVoiceFastStep);
+        expect(s.tempo, 72, reason: id);
+        final down = [
+          for (var i = 0; i < 4; i++) (s..changeTempo(-kVoiceFastStep)).tempo,
+        ];
+        expect(down, [67, 62, 60, 55], reason: id);
+        s.dispose();
+      }
+    });
+
     test('the microphone goes away while singing: the time counts', () async {
       final r = _Rig('voc-s1-m02-01');
       final s = r.session;

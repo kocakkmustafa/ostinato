@@ -4,7 +4,7 @@
 
 ## Cara membuka Pengaturan
 
-Untuk membuka Pengaturan, ketuk “Penyiapan” di layar utama, lalu “Pengaturan”.
+Untuk membuka Pengaturan, ketuk “Persiapan” di layar utama, lalu “Pengaturan”.
 
 ## 1. Apa itu Ostinato, dan instrumen serta kursus apa yang tersedia?
 
@@ -36,7 +36,7 @@ Pesannya: “Langganan ini terhubung ke akun lain. Untuk memakainya, masuk denga
 
 ## 8. Apakah audioku dikirim ke suatu tempat? Kapan aplikasi memakai mikrofon?
 
-Aplikasi meminta izin mikrofon saat pertama kali ada yang diukur: di penyiapan, di penyetem, atau di pelajaran. Saat kamu berlatih, mikrofon mendengarkan nada yang kamu mainkan dan ritme yang kamu tepukkan. Di Pengaturan, aplikasi mengatakan: “Audio diproses di perangkat ini dan tidak diunggah”.
+Aplikasi meminta izin mikrofon saat pertama kali ada yang diukur: di persiapan, di penyetem, atau di pelajaran. Saat kamu berlatih, mikrofon mendengarkan nada yang kamu mainkan dan ritme yang kamu tepukkan. Di Pengaturan, aplikasi mengatakan: “Audio diproses di perangkat ini dan tidak diunggah”.
 
 Permainanmu tidak direkam kecuali kamu menyalakan “Dengarkan rekamanku sendiri” di Pengaturan. Opsi ini mati secara default. Saat dinyalakan, aplikasi menyimpan paling banyak tiga menit pertama dari satu putaran latihan sebagai berkas audio sementara tanpa enkripsi di perangkat ini, agar kamu bisa mendengarkannya. Aplikasi tidak mengunggah berkas ini. Aplikasi menghapusnya saat kamu memulai putaran berikutnya, saat sebuah putaran gagal atau ditinggalkan, saat kamu keluar dari pelajaran, dan saat aplikasi berpindah ke latar belakang. Jika aplikasi tertutup secara tak terduga, berkas itu dihapus saat aplikasi dibuka berikutnya.
 
@@ -54,7 +54,7 @@ Buka Pengaturan dan ketuk “Kondisi mikrofon”. Di sana terlihat apakah akses 
 - Jika ruangan bising, pindah ke tempat yang lebih tenang.
 - Mainkan nada yang cepat atau rapat satu per satu.
 
-Penyiapan mengukur jeda suara secara terpisah untuk speaker, headphone berkabel, dan Bluetooth.
+Persiapan mengukur jeda suara secara terpisah untuk speaker, headphone berkabel, dan Bluetooth.
 
 ## 10. Apa fungsi pelajaran kamera? Apakah kamera diperlukan?
 
@@ -78,7 +78,7 @@ Di aplikasi, buka Pengaturan, ketuk “Akun”, lalu “Hapus akun Yula Lab”. 
 
 Lalu aplikasi menampilkan bukti. Isinya tanggal, apa yang dihapus, apa yang tetap ada di ponsel, dan nomor bukti. Aplikasi tidak menyimpan bukti ini. Ketuk “Salin bukti” jika kamu ingin menyimpannya. Bahasa dan penyiapan suara, latihan tanpa akun, dan data akun lain tetap ada di ponsel. Akun yang sudah dihapus tidak dapat dikembalikan.
 
-Jika kamu tidak bisa memakai aplikasi, halaman privasi menjelaskan cara meminta penghapusan: https://yulalab.com/privacy/motion#motion-account-deletion. Kami tidak menyebutkan di sini berapa lama penghapusan berlangsung.
+Jika kamu tidak bisa memakai aplikasi, halaman privasi menjelaskan cara meminta penghapusan: https://yulalab.com/id/privacy/motion#motion-account-deletion. Kami tidak menyebutkan di sini berapa lama penghapusan berlangsung.
 
 ## 14. Siapa yang boleh memakai aplikasi? Apakah ada batas usia?
 

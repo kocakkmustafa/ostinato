@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/foundation.dart';
@@ -9,6 +8,7 @@ import 'package:supabase_flutter/supabase_flutter.dart' show LocalStorage;
 import '../account_data_directory.dart';
 import '../account_data_operations.dart';
 import '../practice/own_recording/own_recording.dart';
+import '../session/stored_session_owner.dart';
 import 'removal_receipt.dart';
 
 /// The person's answer to "sign out".
@@ -65,6 +65,9 @@ final class AccountRemoval {
   /// The removals of this run that are not finished, by account.
   final Map<String, _Running> _running = {};
 
+  /// [finish] left an entry for the next start.
+  bool _sessionsLeft = false;
+
   /// The same person signs in again: their results are saved again. Somebody
   /// else signs in: another person's receipt is not for them.
   void follow(ValueListenable<String?> userId) {
@@ -88,7 +91,24 @@ final class AccountRemoval {
       if (running.sameSession()) return;
       running.signedOut();
     }
+    if (_sessionsLeft) _backAgain(id.toLowerCase());
     AccountDataOperations.reopen(accountDataDirectory(root, id));
+  }
+
+  /// A new sign-in of [accountUserId]: the next start only deletes the files
+  /// that were set aside, it does not end this session.
+  void _backAgain(String accountUserId) {
+    for (final left in _pendingNow()) {
+      if (left.accountUserId != accountUserId ||
+          left.step != RemovalStep.removing) {
+        continue;
+      }
+      try {
+        left.directory.renameSync(_named(left.directory, RemovalStep.removed));
+      } on FileSystemException {
+        // The next start asks for a new sign-in.
+      }
+    }
   }
 
   /// Offline the sign-out is still done on this phone and [signOut] throws;
@@ -191,10 +211,14 @@ final class AccountRemoval {
   /// Finishes [left]. In the app [LeftSessionStorage] has already dropped the
   /// session of such an account; one that is signed in all the same (another
   /// session store) is signed out first. Never throws.
+  ///
+  /// [sessionsDropped] false: the session store is not done with such an
+  /// account; files and receipt wait for a start in which it is.
   Future<void> finish(
     List<PendingRemoval> left,
-    MotionAccountClient account,
-  ) async {
+    MotionAccountClient account, {
+    bool sessionsDropped = true,
+  }) async {
     final signedIn = left.any(
       (removal) =>
           removal.step == RemovalStep.removing &&
@@ -207,8 +231,10 @@ final class AccountRemoval {
         // Offline: signed out on this phone, which is what counts here.
       }
     }
+    _sessionsLeft = !sessionsDropped;
     await _oneByOne(() async {
       for (final removal in left) {
+        if (!sessionsDropped && removal.step == RemovalStep.removing) continue;
         // Gone or renamed: the account was deleted meanwhile, and [eraseDeleted]
         // reports that.
         if (!await removal.directory.exists()) continue;
@@ -350,14 +376,38 @@ final class _Running {
 /// Every other session, and any session saved later, passes unchanged.
 final class LeftSessionStorage extends LocalStorage
     implements MotionSignOutNote {
-  LeftSessionStorage(this._store, Iterable<String> accountUserIds)
-    : _left = {...accountUserIds};
+  LeftSessionStorage(
+    this._store,
+    Iterable<String> accountUserIds, {
+    this.onDropped,
+  }) : _left = {...accountUserIds};
 
   final LocalStorage _store;
   final Set<String> _left;
 
+  /// Told once at the start: whether the store is done with these sessions.
+  final void Function(bool dropped)? onDropped;
+
   @override
-  Future<void> initialize() => _store.initialize();
+  Future<void> initialize() async {
+    await _store.initialize();
+    final store = _store;
+    onDropped?.call(
+      store is SessionOwnerStore
+          ? await (store as SessionOwnerStore).dropSessionsOf({..._left})
+          : await _drop(),
+    );
+  }
+
+  /// For a store that is only what it serves.
+  Future<bool> _drop() async {
+    try {
+      await accessToken();
+      return !_left.contains(storedSessionOwner(await _store.accessToken()));
+    } on Object {
+      return false;
+    }
+  }
 
   @override
   Future<bool> hasAccessToken() async => await accessToken() != null;
@@ -365,7 +415,7 @@ final class LeftSessionStorage extends LocalStorage
   @override
   Future<String?> accessToken() async {
     final session = await _store.accessToken();
-    if (session == null || !_left.contains(_owner(session))) return session;
+    if (!_left.contains(storedSessionOwner(session))) return session;
     try {
       await _store.removePersistedSession();
     } on Object {
@@ -388,14 +438,5 @@ final class LeftSessionStorage extends LocalStorage
   Future<void> persistSession(String persistSessionString) {
     _left.clear();
     return _store.persistSession(persistSessionString);
-  }
-
-  static String? _owner(String session) {
-    try {
-      final json = jsonDecode(session) as Map;
-      return ((json['user'] as Map)['id'] as String).toLowerCase();
-    } on Object {
-      return null;
-    }
   }
 }

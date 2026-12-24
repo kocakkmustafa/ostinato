@@ -4,7 +4,7 @@
 
 ## Cómo abrir Ajustes
 
-Para abrir Ajustes, toca «Ajuste» en la pantalla principal y luego «Ajustes».
+Para abrir Ajustes, toca «Preparación» en la pantalla principal y luego «Ajustes».
 
 ## 1. ¿Qué es Ostinato y qué instrumentos y cursos están abiertos?
 
@@ -78,7 +78,7 @@ En la app, abre Ajustes, toca «Cuenta» y luego «Eliminar cuenta de Yula Lab»
 
 Después, la app muestra un comprobante. Tiene la fecha, lo que se eliminó, lo que se queda en el teléfono y un número de comprobante. La app no guarda el comprobante. Toca «Copiar comprobante» si quieres conservarlo. El idioma y la configuración de sonido, la práctica hecha sin cuenta y los datos de otras cuentas se quedan en el teléfono. Una cuenta eliminada no se puede recuperar.
 
-Si no puedes usar la app, la página de privacidad explica cómo pedir la eliminación: https://yulalab.com/privacy/motion#motion-account-deletion. Aquí no indicamos cuánto tarda la eliminación.
+Si no puedes usar la app, la página de privacidad explica cómo pedir la eliminación: https://yulalab.com/es-419/privacy/motion#motion-account-deletion. Aquí no indicamos cuánto tarda la eliminación.
 
 ## 14. ¿Quién puede usar la app? ¿Hay un límite de edad?
 

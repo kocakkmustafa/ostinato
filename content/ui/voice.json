@@ -142,6 +142,11 @@
       "tr": "Dersi oku ve dinle; yapılmış sayılır. Söylemek için sonra geri dönebilirsin."
     },
     {
+      "id": "withoutNoteQuestions",
+      "en": "Read the lesson and listen, then pass its questions on the lesson page: after that it counts as done. You can come back to sing it later.",
+      "tr": "Dersi oku ve dinle, sonra ders sayfasındaki soruları geç: ondan sonra yapılmış sayılır. Söylemek için sonra geri dönebilirsin."
+    },
+    {
       "id": "askFeeling",
       "en": "How did that feel?",
       "tr": "Nasıl hissettirdi?"
@@ -255,6 +260,11 @@
       "id": "noMic",
       "en": "Your voice cannot be followed here: this needs the built-in microphone, without headphones. You can still hear the sample and sing along softly; nothing is measured.",
       "tr": "Sesin burada izlenemiyor: bunun için kulaklıksız, dahili mikrofon gerekir. Yine de örneği dinleyip yumuşakça söyleyebilirsin; hiçbir şey ölçülmez."
+    },
+    {
+      "id": "micDenied",
+      "en": "Microphone permission is missing. Tap “Start singing” and allow it when the phone asks. Lessons work without it.",
+      "tr": "Mikrofon izni yok. “Söylemeye başla”ya dokun, telefon sorunca izin ver. Dersler mikrofonsuz da çalışır."
     },
     {
       "id": "withoutMic",

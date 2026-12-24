@@ -66,9 +66,9 @@ content/ui/v1-paywall.json 4
 
 content/ui/voice-drill.json 106
 
-content/ui/voice-parts.json 57
+content/ui/voice-parts.json 58
 
-content/ui/voice.json 84
+content/ui/voice.json 86
 
 content/v1/ear/ear-s1-m01-01.json 15
 
@@ -1086,7 +1086,7 @@ content/v1/voc/voc-s1-m01-02.json 20
 
 content/v1/voc/voc-s1-m01-03.json 20
 
-content/v1/voc/voc-s1-m01-04.json 19
+content/v1/voc/voc-s1-m01-04.json 18
 
 content/v1/voc/voc-s1-m01-05.json 18
 
@@ -1146,9 +1146,9 @@ content/v1/voc/voc-s1-m04-01.json 15
 
 content/v1/voc/voc-s1-m04-02.json 15
 
-content/v1/voc/voc-s1-m04-03.json 18
+content/v1/voc/voc-s1-m04-03.json 17
 
-content/v1/voc/voc-s1-m04-04.json 15
+content/v1/voc/voc-s1-m04-04.json 16
 
 content/v1/voc/voc-s1-m04-05.json 15
 
@@ -1294,7 +1294,7 @@ content/v1/voc/voc-s3-m10-06.json 13
 
 content/v1/voc/voc-s3-m10-07.json 15
 
-content/v1/voc/voc-s3-m10-08.json 17
+content/v1/voc/voc-s3-m10-08.json 16
 
 content/v1/voc/voc-s3-m10-09.json 17
 
@@ -2252,8 +2252,6 @@ docs/practice/copy/setup-wizard.copy.json 46
 
 9598983d76602722
 
-95e66e171893830f
-
 96720e2fa22f8a0c
 
 96a8eeae66ed7663
@@ -2299,6 +2297,8 @@ docs/practice/copy/setup-wizard.copy.json 46
 9f6c4fb43572258f
 
 9f978090559f3086
+
+9faef41378872b95
 
 9fed3c1929d07deb
 
@@ -2433,8 +2433,6 @@ bc32f961c9b40219
 bc449ffd834637db
 
 bc814786316a4ba3
-
-bd61ef7fa80d6a8f
 
 be0112f9795f9ccc
 

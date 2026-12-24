@@ -293,7 +293,7 @@ void main() {
         expect(en, contains('Voice Isolation'));
         expect(en, contains('Control Center'));
         expect(en, isNot(contains('Bluetooth')));
-        expect(tr, contains('Ses Yalıtımı'));
+        expect(tr, contains('Ses İzolasyonu'));
         expect(tr, contains('Denetim Merkezi'));
         expect(tr, isNot(contains('Bluetooth')));
       },
