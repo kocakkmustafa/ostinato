@@ -62,7 +62,7 @@
           "open": 66,
           "target": 66
         },
-        "source": "Görev metni: her denemede yeni satır, tek çalış."
+        "source": "Görev metni: \"play all eight bars once with the click at ♩=66\"; her denemede yeni satır, tek çalış."
       }
     ],
     "pass": { "levelDefault": true }

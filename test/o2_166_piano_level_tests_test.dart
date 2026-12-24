@@ -581,7 +581,7 @@ void main() {
     await t.pump(const Duration(seconds: 1));
     final page = t.widget<PracticeLoopScreen>(find.byType(PracticeLoopScreen));
     expect(page.testTry, isTrue);
-    expect(page.lesson.practice.practiceTempo!.open, 60);
+    expect(page.lesson.practice.practiceTempo!.open, 50);
 
     PracticeTempo? tempo;
     PassCriteria? criteria;

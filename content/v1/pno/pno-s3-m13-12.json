@@ -62,7 +62,7 @@
           "open": 72,
           "target": 72
         },
-        "source": "Görev metni: her denemede yeni satır, tek çalış."
+        "source": "Görev metni: \"play all sixteen bars once with the click at ♩=72\"; her denemede yeni satır, tek çalış."
       }
     ],
     "pass": { "levelDefault": true }
