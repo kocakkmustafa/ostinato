@@ -294,15 +294,15 @@ void main() {
     });
 
     test('one account that fails does not hold the others back', () async {
-      seedCopies([_a2, _b, null]);
+      seedCopies([_a, _b, null]);
       // A plain file stands where the folder of the first account has to be.
-      File('${root.path}/device_only/damaged/$_a2')
+      File('${root.path}/device_only/damaged/$_a')
         ..parent.createSync(recursive: true)
         ..writeAsStringSync('x');
       await settleDamagedCopies(root);
       expect(files(), [
-        'accounts/$_a2/$name',
-        'device_only/damaged/$_a2',
+        'accounts/$_a/$name',
+        'device_only/damaged/$_a',
         copy(_b),
         copy('local'),
       ]);
