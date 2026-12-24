@@ -152,7 +152,7 @@ Source: `docs/store/listing.json:56` (`supportUrl`), support page of the website
 
 **TR.** Hayır. Uygulama kilitlenme raporu göndermez. Uygulamaya yerleşik bir analiz aracı yoktur.
 
-Source: `lib/app/crash_report/crash_report_release.dart` (while `ostinatoCrashReportSenderConfigured` is false: consent always "no", sender sends nothing, endpoint is an empty `Uri()`); no analytics package: `docs/store/PRIVACY-DECLARATIONS-2.0.md:31` (row 16, search list). The app does call the account backend (sign-in, membership, deletion) and the stores; the answer is about crash and usage data only.
+Source: `lib/app/crash_report/crash_report_release.dart` (while `ostinatoCrashReportSenderConfigured` is false: consent always "no", sender sends nothing, endpoint is an empty `Uri()`); no analytics package: `docs/store/PRIVACY-DECLARATIONS-2.0.md:31` (row 16, search list); the four usage events (`ostinatoUsageEventsAvailable`, false) are not in a release build, change this answer before they open. The app does call the account backend (sign-in, membership, deletion) and the stores; the answer is about crash and usage data only.
 
 ---
 

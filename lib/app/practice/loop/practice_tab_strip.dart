@@ -351,6 +351,8 @@ class TabStripPainter extends CustomPainter {
       textDirection: TextDirection.ltr,
     )..layout();
     tp.paint(canvas, c - Offset(tp.width / 2, tp.height / 2));
+    // Laid out again on every frame of a run: freed here, not by the collector.
+    tp.dispose();
   }
 
   void _drawPending(
