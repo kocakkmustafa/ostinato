@@ -212,6 +212,7 @@ class GuitarPartsAnswer extends StatelessWidget {
                 ),
                 for (var i = 0; i < parts.length; i++)
                   Positioned(
+                    // fiziksel-yön: the drawing is not mirrored, its points follow it
                     left: x(guitarSpots[parts[i]]!) - half,
                     top: top(guitarSpots[parts[i]]!),
                     width: OstinatoSize.touch,
