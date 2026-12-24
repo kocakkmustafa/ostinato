@@ -158,6 +158,8 @@ void main() {
     // the list above.
     expect(ostinatoCameraLessonsOpen, isFalse);
     expect(ostinatoCameraPracticeAvailable, isFalse);
+    expect(ostinatoVoiceAvailable, isFalse);
+    expect(ostinatoPianoAvailable, isFalse);
     expect(ostinatoProgressSyncAvailable, isFalse);
     expect(ostinatoMidiKeyboardAvailable, isFalse);
     expect(ostinatoMidiBluetoothAvailable, isFalse);

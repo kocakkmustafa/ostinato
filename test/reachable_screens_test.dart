@@ -343,7 +343,8 @@ void main() {
     // TABANLAR (OST-139): sonda `expect`lenir; yazıldığı yerde sayılar
     // yorumdur, burada KOD'dur. 26 = 19 açılıştan + 7 kapı/sahte hesap açılarak.
     // O2-072: 25 → 26 (StageIntroScreen).
-    const int floorAll = 26;
+    // O2-158 and O2-164: 26 → 30 (three voice screens, the piano page).
+    const int floorAll = 30;
     // OST-016 (2.0): 17 → 16. `ComingSoonInstrumentScreen` (voice/piano
     // "Coming soon" page) was no longer reachable with shipped data: exactly
     // one screen fewer. OST-224 deleted the screen; the floor is unchanged.
