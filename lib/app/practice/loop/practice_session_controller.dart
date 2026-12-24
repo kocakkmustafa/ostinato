@@ -581,8 +581,8 @@ final class PracticeSessionController extends ChangeNotifier {
   }
 
   /// The clicks of this run. A held note ("Wait for me") moves the line
-  /// against the running stream, so a line that changes its meter keeps a
-  /// steady quarter there.
+  /// against the running stream, so it keeps a steady quarter while a change
+  /// of meter lies ahead; a run that resumes behind it has the meter's click.
   ClickBars? _clicks() {
     final loop = loopRange;
     final clicks = score.clicksFrom(
@@ -1131,6 +1131,7 @@ final class PracticeSessionController extends ChangeNotifier {
       ++_runEpoch;
       unawaited(ownRecorder?.discard());
       phase = PracticePhase.idle;
+      beat = _noBeat;
       await _closeAudio();
       _notify();
       return;
@@ -1140,6 +1141,7 @@ final class PracticeSessionController extends ChangeNotifier {
 
   void _finish({required bool completed}) {
     ++_runEpoch;
+    beat = _noBeat;
     final start = _listenStartUs, now = _clock.nowUs(_localUs());
     _activeDuration =
         _activeBefore +

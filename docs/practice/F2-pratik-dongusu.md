@@ -13,8 +13,9 @@ ekran kararları `RAPOR.tr.md` (f), yerleşim `4-rakip-arayuzleri.md` §6.5–6.
   çizelgesi aynı tam sayıyı kullandığı için ızgara ile akış hiç kaymaz.
 - `ClickBars` (O2-143): 6/8 ve 12/8 noktalı dörtlükte tıklar (6/8 ölçüde iki),
   diğer ölçüler dörtlükte. Tempo her zaman dörtlük sayısıdır. Dizi içinde ölçü
-  değişirse her ölçü kendi klikini alır (`PracticeScore.clicksFrom`); "Beni
-  bekle" açıkken böyle bir dizi düz dörtlükte kalır.
+  değişirse her ölçü kendi klikini alır (`PracticeScore.clicksFrom`). "Beni
+  bekle" açıkken, önünde ölçü değişimi olan koşu düz dörtlükte kalır;
+  değişimden sonraki bir yerden sürdürülen koşu o ölçünün klikini alır.
 - Klik: 6 kHz, zarflı kısa patlama (vurgu 22 ms / 0,8; vuruş 14 ms / 0,5).
   E50 M1 kararı: dedektör bandının (≤4 kHz) **üstünde** klik. Testte enerjinin
   >%97'si 6±1,5 kHz'de, `OnsetDetector` klik akışında hiç atak bulmuyor.
