@@ -2792,6 +2792,14 @@
 "5d7d44e8505b25a9":"Portée, mesure {v0} sur {v1}, chiffrage de mesure {v2}",
 "6cb24ad5b8386538":"Armature : dièses sur {v0}",
 "e89462fe3e785b9c":"blanche pointée",
-"7acfbc7c301e2070":"La corde {v0} sonne en premier. Quelle corde à vide entends-tu ensuite ?"
+"7acfbc7c301e2070":"La corde {v0} sonne en premier. Quelle corde à vide entends-tu ensuite ?",
+"cb9c144b7815cc84":"croche pointée",
+"a41de8e570709a29":"double croche",
+"8e992c71412aadb8":"soupir pointé",
+"3d88bb3614f76340":"demi-soupir",
+"623c95920c98976f":"quart de soupir",
+"b2ee251538cd9e2a":"Les deux voix",
+"bad5215a43f2cfc2":"Voix supérieure : {v0}",
+"5f734955356bb289":"Voix inférieure : {v0}"
 }
 }

@@ -12421,6 +12421,14 @@
 "56dd96e006cd29a2":"Couldn't hear the low string well.",
 "174342da1bfac5e8":"Phone speakers play low notes softly. Use headphones or raise the volume a little.",
 "e33b30bca7bfd9b5":"First play strings 6 and 1 on your guitar and say their numbers aloud. Add string 5, then one more string at a time.",
-"7acfbc7c301e2070":"String {v0} sounds first. Which open string do you hear after it?"
+"7acfbc7c301e2070":"String {v0} sounds first. Which open string do you hear after it?",
+"cb9c144b7815cc84":"dotted eighth note",
+"a41de8e570709a29":"sixteenth note",
+"8e992c71412aadb8":"dotted quarter rest",
+"3d88bb3614f76340":"eighth rest",
+"623c95920c98976f":"sixteenth rest",
+"b2ee251538cd9e2a":"Both voices",
+"bad5215a43f2cfc2":"Upper voice: {v0}",
+"5f734955356bb289":"Lower voice: {v0}"
 }
 }

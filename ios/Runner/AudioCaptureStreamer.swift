@@ -50,24 +50,37 @@ struct MetronomeStreamSpec {
   let accent: [Float]
   let beat: [Float]
   let leadInSeconds: Double
+  /// Distance between the clicks of each bar in half beats: 2 = every quarter,
+  /// 3 = every dotted quarter (6/8). After `leadClicks` the bars of
+  /// `loopClicks` repeat without end.
+  var leadClicks: [Int] = []
+  var loopClicks: [Int] = [2]
 
   var isValid: Bool {
     func click(_ c: [Float]) -> Bool {
       !c.isEmpty && c.count < framesPerBeat && c.allSatisfy { $0.isFinite && abs($0) <= 1 }
     }
     return framesPerBeat > 0 && (1...12).contains(beatsPerBar) &&
+      !loopClicks.isEmpty && leadClicks.count + loopClicks.count <= 1024 &&
+      (leadClicks + loopClicks).allSatisfy {
+        ($0 == 2 || $0 == 3) && beatsPerBar * 2 % $0 == 0
+      } &&
       leadInSeconds >= 0 && leadInSeconds <= 2 && click(accent) && click(beat)
   }
 
-  /// One bar, looped by the player: sample-exact beat spacing by construction.
-  func renderBar() -> [Float] {
-    var bar = [Float](repeating: 0, count: framesPerBeat * beatsPerBar)
-    for b in 0..<beatsPerBar {
-      let click = b == 0 ? accent : beat
-      let at = b * framesPerBeat
-      for (k, v) in click.enumerated() where at + k < bar.count { bar[at + k] += v }
+  var framesPerBar: Int { framesPerBeat * beatsPerBar }
+
+  /// Whole bars one after the other, played or looped by the player:
+  /// sample-exact click spacing by construction. `out` starts silent and holds
+  /// `clicks.count * framesPerBar` frames.
+  func render(_ clicks: [Int], into out: UnsafeMutableBufferPointer<Float>) {
+    for (bar, spacing) in clicks.enumerated() {
+      for tick in stride(from: 0, to: beatsPerBar * 2, by: spacing) {
+        let click = tick == 0 ? accent : beat
+        let at = bar * framesPerBar + tick * framesPerBeat / 2
+        for (k, v) in click.enumerated() where at + k < out.count { out[at + k] += v }
+      }
     }
-    return bar
   }
 }
 
@@ -257,14 +270,18 @@ final class AVEngineCaptureHardware: MetronomeCaptureHardware {
     }
     guard Int(format.sampleRate) == sampleRate else { throw CuePlaybackError.unsupportedRate }
     stopMetronome()
-    let bar = spec.renderBar()
-    guard let buffer = AVAudioPCMBuffer(pcmFormat: format,
-                                        frameCapacity: AVAudioFrameCount(bar.count)),
-          let channel = buffer.floatChannelData?[0] else { throw CuePlaybackError.unavailable }
-    buffer.frameLength = AVAudioFrameCount(bar.count)
-    bar.withUnsafeBufferPointer { source in
-      channel.update(from: source.baseAddress!, count: bar.count)
+    func bars(_ clicks: [Int]) throws -> AVAudioPCMBuffer {
+      let frames = clicks.count * spec.framesPerBar
+      guard let buffer = AVAudioPCMBuffer(pcmFormat: format,
+                                          frameCapacity: AVAudioFrameCount(frames)),
+            let channel = buffer.floatChannelData?[0] else { throw CuePlaybackError.unavailable }
+      buffer.frameLength = AVAudioFrameCount(frames)
+      channel.update(repeating: 0, count: frames)
+      spec.render(clicks, into: UnsafeMutableBufferPointer(start: channel, count: frames))
+      return buffer
     }
+    let lead = spec.leadClicks.isEmpty ? nil : try bars(spec.leadClicks)
+    let loop = try bars(spec.loopClicks)
     let node = AVAudioPlayerNode()
     engine.attach(node)
     engine.connect(node, to: engine.mainMixerNode, format: format)
@@ -275,7 +292,9 @@ final class AVEngineCaptureHardware: MetronomeCaptureHardware {
       engine.detach(node)
       throw CuePlaybackError.unavailable
     }
-    node.scheduleBuffer(buffer, at: nil, options: .loops, completionHandler: nil)
+    // Buffers play without a gap, one after the other.
+    if let lead { node.scheduleBuffer(lead, at: nil, options: [], completionHandler: nil) }
+    node.scheduleBuffer(loop, at: nil, options: .loops, completionHandler: nil)
     let startHost = rendered.hostTime + AVAudioTime.hostTime(forSeconds: spec.leadInSeconds)
     node.play(at: AVAudioTime(hostTime: startHost))
     metronome = node
@@ -842,7 +861,8 @@ final class AudioCaptureStreamer: NSObject, FlutterStreamHandler {
       }
       coordinator.playCue(id: id, samples: samples, sampleRate: rate, result: result)
     case "startMetronome":
-      guard let args = call.arguments as? [String: Any], args.count == 7,
+      guard let args = call.arguments as? [String: Any],
+            args.count == (args["loopClicks"] == nil ? 7 : 9),
             let id = args["attemptId"] as? String,
             let rate = args["sampleRate"] as? Int,
             let framesPerBeat = args["framesPerBeat"] as? Int,
@@ -858,9 +878,26 @@ final class AudioCaptureStreamer: NSObject, FlutterStreamHandler {
       func floats(_ typed: FlutterStandardTypedData) -> [Float] {
         typed.data.withUnsafeBytes { raw in raw.bindMemory(to: Double.self).map { Float($0) } }
       }
-      let spec = MetronomeStreamSpec(framesPerBeat: framesPerBeat, beatsPerBar: beatsPerBar,
+      var spec = MetronomeStreamSpec(framesPerBeat: framesPerBeat, beatsPerBar: beatsPerBar,
                                      accent: floats(accent), beat: floats(beat),
                                      leadInSeconds: Double(leadInMs) / 1000)
+      // Only a line in 6/8 and the like says which clicks its bars carry.
+      if args["loopClicks"] != nil {
+        guard let lead = args["leadClicks"] as? FlutterStandardTypedData, lead.type == .int32,
+              let loop = args["loopClicks"] as? FlutterStandardTypedData, loop.type == .int32 else {
+          result(FlutterError(code: "bad_args", message: nil, details: nil)); return
+        }
+        func ints(_ typed: FlutterStandardTypedData) -> [Int] {
+          // A few values may sit in `Data` itself, on any byte.
+          typed.data.withUnsafeBytes { raw in
+            stride(from: 0, to: raw.count - 3, by: 4).map {
+              Int(raw.loadUnaligned(fromByteOffset: $0, as: Int32.self))
+            }
+          }
+        }
+        spec.leadClicks = ints(lead)
+        spec.loopClicks = ints(loop)
+      }
       coordinator.startMetronome(id: id, spec: spec, sampleRate: rate, result: result)
     case "stopMetronome":
       guard let id = (call.arguments as? [String: Any])?["attemptId"] as? String else {

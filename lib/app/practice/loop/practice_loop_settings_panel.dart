@@ -175,7 +175,10 @@ class PracticeSettingsPanel extends StatelessWidget {
                     context,
                     'Loop: bars {v0}–{v1}',
                     'Döngü: {v0}–{v1}. ölçüler',
-                    values: {'v0': loop.first + 1, 'v1': loop.last + 1},
+                    values: {
+                      'v0': score.barNumber(loop.first),
+                      'v1': score.barNumber(loop.last),
+                    },
                   ),
           ),
           value: loop != null,
@@ -195,7 +198,8 @@ class PracticeSettingsPanel extends StatelessWidget {
               divisions: bars - 1,
               values: RangeValues(loop.first.toDouble(), loop.last.toDouble()),
               semanticFormatterCallback: (v) =>
-                  '${uiText(context, StageCopy.loop)} ${v.round() + 1}',
+                  '${uiText(context, StageCopy.loop)} '
+                  '${score.barNumber(v.round())}',
               onChanged: (v) =>
                   c.loopBars = (first: v.start.round(), last: v.end.round()),
             ),

@@ -59,6 +59,24 @@ abstract final class PracticeStaffCopy {
     'Donanım: {v0} için diyez',
   );
   static const UiCopy dottedHalf = ('dotted half note', 'noktalı ikilik');
+  static const UiCopy dottedEighth = ('dotted eighth note', 'noktalı sekizlik');
+  static const UiCopy sixteenth = ('sixteenth note', 'on altılık');
+  static const UiCopy dottedQuarterRest = (
+    'dotted quarter rest',
+    'noktalı dörtlük sus',
+  );
+  static const UiCopy eighthRest = ('eighth rest', 'sekizlik sus');
+  static const UiCopy sixteenthRest = ('sixteenth rest', 'on altılık sus');
+
+  /// The incomplete bar before bar 1.
+  static const UiCopy pickup = ('Pickup', 'Ön çekim');
+
+  /// Heading on the page of a lesson with two voices on one staff.
+  static const UiCopy bothVoices = ('Both voices', 'İki ses birlikte');
+
+  /// Spoken: the notes of one voice.
+  static const UiCopy upperVoice = ('Upper voice: {v0}', 'Üst ses: {v0}');
+  static const UiCopy lowerVoice = ('Lower voice: {v0}', 'Alt ses: {v0}');
 
   static const List<UiCopy> all = [
     showTab,
@@ -69,5 +87,14 @@ abstract final class PracticeStaffCopy {
     staffBar,
     keySharps,
     dottedHalf,
+    dottedEighth,
+    sixteenth,
+    dottedQuarterRest,
+    eighthRest,
+    sixteenthRest,
+    pickup,
+    bothVoices,
+    upperVoice,
+    lowerVoice,
   ];
 }
