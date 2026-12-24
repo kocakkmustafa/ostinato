@@ -441,6 +441,100 @@ void main() {
     }
   }
 
+  String recordOf(String person, [int turn = 1]) =>
+      '{"access_token":"T-$person$turn","expires_at":${9000 - turn},'
+      '"user":{"id":"$person"}}';
+
+  final writeFaults = <String, void Function()>{
+    ...faults,
+    'the vault takes nothing': () => vault.failWrite = vault.failDelete = true,
+    'the plain store takes nothing': () =>
+        plain.falseOnWrite = plain.falseOnDelete = true,
+    'no store takes anything': () {
+      vault.failWrite = vault.failDelete = true;
+      plain.falseOnWrite = plain.falseOnDelete = true;
+    },
+    'the vault cannot be read': () => vault.failRead = true,
+  };
+
+  for (final MapEntry(key: name, value: apply) in writeFaults.entries) {
+    for (final onDisk in [true, false]) {
+      final kind = onDisk ? 'iOS' : 'Android';
+      test('restore order, next person, $name, $kind', () async {
+        for (var kill = 0; ; kill++) {
+          reset();
+          durable = onDisk;
+          await (await launch()).persistSession(recordOf('a'));
+          await launch();
+          final storage = await launch();
+          expect(await storage.accessToken(), recordOf('a'));
+          expect(await marker.isSet(), isTrue);
+          apply();
+          if (onDisk) vault.late = false; // By its definition.
+          process.stepsLeft = kill;
+          await quietly(() => storage.persistSession(recordOf('b')));
+          final complete = !process.died;
+          healthy();
+          for (var i = 0; i < 3; i++) {
+            final opened = await (await launch()).accessToken();
+            expect(
+              opened,
+              kill == 0
+                  ? recordOf('a')
+                  : complete && name == 'no fault'
+                  ? recordOf('b')
+                  : anyOf(isNull, recordOf('b')),
+              reason: 'ended after step $kill, launch $i',
+            );
+          }
+          if (complete) break;
+        }
+      });
+
+      test('restore order, same person, $name, $kind', () async {
+        for (var kill = 0; ; kill++) {
+          reset();
+          durable = onDisk;
+          await (await launch()).persistSession(recordOf('a'));
+          await launch();
+          final storage = await launch();
+          expect(await storage.accessToken(), recordOf('a'));
+          apply();
+          if (onDisk) vault.late = false; // By its definition.
+          process.stepsLeft = kill;
+          await quietly(() => storage.persistSession(recordOf('a', 2)));
+          final complete = !process.died;
+          healthy();
+          for (var i = 0; i < 2; i++) {
+            expect(
+              await (await launch()).accessToken(),
+              contains('"id":"a"'),
+              reason: 'ended after step $kill, launch $i',
+            );
+          }
+          if (complete) break;
+        }
+      });
+    }
+  }
+
+  test('two records of the next person right after each other: the last one '
+      'is kept', () async {
+    for (final onDisk in [true, false]) {
+      reset();
+      durable = onDisk;
+      await (await launch()).persistSession(recordOf('a'));
+      await launch();
+      final storage = await launch();
+      await storage.accessToken();
+      await Future.wait([
+        storage.persistSession(recordOf('b')),
+        storage.persistSession(recordOf('b', 2)),
+      ]);
+      expect(await (await launch()).accessToken(), recordOf('b', 2));
+    }
+  });
+
   test('the discarding launch ends before its delete is on disk: the next one '
       'discards again', () async {
     final storage = await signedIn(moved: true);

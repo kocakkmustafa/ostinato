@@ -16,6 +16,7 @@ import 'flutter_secure_value_store.dart';
 import 'keychain_session_storage.dart';
 import 'session_install_guard.dart';
 import 'session_secure_store.dart';
+import 'stored_session_owner.dart';
 
 /// Picks the Supabase session store for this launch (OST-058).
 ///
@@ -63,13 +64,14 @@ Future<LocalStorage?> createOstinatoSessionStorage({
   );
   final mode = await guard.decide();
   // Doubt (YENİ-16): never hand Supabase its plain default store. The session
-  // of this launch lives in memory only; the old record is neither read nor
-  // written (only a sign-out clears it), and the next launch decides again.
+  // of this launch lives in memory only; the old record is never served, only
+  // [_VolatileSessionStorage] may clear it, and the next launch decides again.
   if (mode == SessionStorageMode.legacyOnly) {
     return _VolatileSessionStorage(
       primary: primary,
       openLegacy: openLegacy,
       marker: marker,
+      vaultIsDurable: durable,
       onEvent: onEvent,
     );
   }
@@ -200,8 +202,11 @@ final class _TrackedPlainStorage extends LocalStorage {
 /// false), the sign-in goes to the plain store too and the marker becomes
 /// absent: the next launch compares both (see [SessionInstallGuard]), then
 /// trusts the vault and removes the plain copy.
+///
+/// A sign-in of another account runs in the same order (O2-116): note,
+/// deletes, then the new record.
 final class _SignOutSafeStorage extends MotionMigratingSessionStorage
-    implements MotionSignOutNote {
+    implements MotionSignOutNote, SessionOwnerStore {
   _SignOutSafeStorage({
     required super.primary,
     required _TrackedPlainStorage plain,
@@ -221,6 +226,9 @@ final class _SignOutSafeStorage extends MotionMigratingSessionStorage
 
   /// The marker is set: the next launch will trust the vault.
   bool _vouched;
+
+  /// Whose record the stores hold while the marker is set, when known.
+  String? _owner;
   int _signOuts = 0;
 
   /// The last sign-out, or a sign-in the marker does not cover yet.
@@ -250,6 +258,7 @@ final class _SignOutSafeStorage extends MotionMigratingSessionStorage
   Future<void> removePersistedSession() {
     _signOuts++;
     _vouched = false;
+    _owner = null;
     final signOut = _signOut();
     _lastChange = signOut.then((_) {}, onError: (_) {});
     return signOut;
@@ -274,15 +283,51 @@ final class _SignOutSafeStorage extends MotionMigratingSessionStorage
   }
 
   @override
+  Future<String?> accessToken() async {
+    final record = await super.accessToken();
+    if (_vouched && record != null) _owner = storedSessionOwner(record);
+    return record;
+  }
+
+  @override
+  Future<bool> dropSessionsOf(Set<String> accounts) async {
+    final vault = await _look(primary);
+    final plain = await _look(_plain);
+    final served = await _look(this);
+    if (served.isOf(accounts) ||
+        served.record == null &&
+            (vault.isOf(accounts) || plain.isOf(accounts))) {
+      var deleted = true;
+      try {
+        await removePersistedSession();
+      } catch (_) {
+        deleted = false;
+      }
+      return deleted && vaultIsDurable || await _isNoted(marker);
+    }
+    // Somebody else's session is served, or nobody's.
+    var clean = vault.known && plain.known;
+    if (vault.isOf(accounts)) {
+      clean &= await _deletes(primary) && vaultIsDurable;
+    }
+    if (plain.isOf(accounts)) clean &= await _deletes(_plain);
+    return clean;
+  }
+
+  @override
   Future<void> persistSession(String persistSessionString) {
-    if (_vouched) return super.persistSession(persistSessionString);
-    final change = _persistAndSettle(persistSessionString, _lastChange);
+    final owner = storedSessionOwner(persistSessionString);
+    if (_vouched && (owner == null || owner == _owner)) {
+      return super.persistSession(persistSessionString);
+    }
+    final change = _persistAndSettle(persistSessionString, owner, _lastChange);
     _lastChange = change.then((_) {}, onError: (_) {});
     return change;
   }
 
   Future<void> _persistAndSettle(
     String persistSessionString,
+    String? owner,
     Future<void> previous,
   ) async {
     final signOuts = _signOuts;
@@ -290,6 +335,26 @@ final class _SignOutSafeStorage extends MotionMigratingSessionStorage
     // deletes that are still running. Records also keep their order.
     await previous;
     if (signOuts != _signOuts) return;
+    if (_vouched) {
+      final another =
+          owner != null &&
+          owner != _owner &&
+          await _mayHoldAnother(owner, primary, _plain);
+      if (signOuts != _signOuts) return;
+      if (!another) {
+        await super.persistSession(persistSessionString);
+        if (signOuts == _signOuts) _owner = owner;
+        return;
+      }
+      _vouched = false;
+      _owner = null;
+      try {
+        await _signOut();
+      } catch (_) {
+        // As after a sign-out: the new record follows.
+      }
+      if (signOuts != _signOuts) return;
+    }
     if (!vaultIsDurable) {
       // First, so that the copy the next launch relies on is never the older.
       try {
@@ -309,6 +374,7 @@ final class _SignOutSafeStorage extends MotionMigratingSessionStorage
         if (inVault && (inPlain || _plain.isEmpty)) {
           await marker.markSet();
           _vouched = signOuts == _signOuts;
+          if (_vouched) _owner = owner;
         } else if (inPlain) {
           await marker.clear();
         }
@@ -324,6 +390,53 @@ final class _SignOutSafeStorage extends MotionMigratingSessionStorage
     } catch (_) {
       return false;
     }
+  }
+}
+
+/// What one store holds. [known] is false when it could not be read.
+typedef _Look = ({bool known, String? record});
+
+extension on _Look {
+  bool isOf(Set<String> accounts) =>
+      accounts.contains(storedSessionOwner(record));
+}
+
+Future<_Look> _look(LocalStorage store) async {
+  try {
+    return (known: true, record: await store.accessToken());
+  } catch (_) {
+    return (known: false, record: null);
+  }
+}
+
+Future<bool> _deletes(LocalStorage store) async {
+  try {
+    await store.removePersistedSession();
+    return true;
+  } catch (_) {
+    return false;
+  }
+}
+
+/// Whether a store holds, or may hold, a session that is not [owner]'s.
+Future<bool> _mayHoldAnother(
+  String owner,
+  LocalStorage vault,
+  LocalStorage plain,
+) async {
+  for (final store in [vault, plain]) {
+    final held = await _look(store);
+    if (!held.known) return true;
+    if (held.record != null && !held.isOf({owner})) return true;
+  }
+  return false;
+}
+
+Future<bool> _isNoted(SessionInstallMarkerStore marker) async {
+  try {
+    return await marker.isSignedOut();
+  } catch (_) {
+    return false;
   }
 }
 
@@ -365,21 +478,28 @@ void _emitTo(void Function(String code)? onEvent, String code) {
 /// In-memory session store for the doubt path: nothing is persisted, so no
 /// session can land in the plain SDK store or an untrusted vault. A sign-out
 /// of a session held here also clears both real stores: otherwise the next
-/// launch would bring the older stored session back after a sign-out.
+/// launch would bring the older stored session back after a sign-out. A sign-in
+/// here follows the same rule for another account's record (O2-116); the same
+/// person's own is left for the next launch.
 final class _VolatileSessionStorage extends LocalStorage
-    implements MotionSignOutNote {
+    implements MotionSignOutNote, SessionOwnerStore {
   _VolatileSessionStorage({
     required this.primary,
     required this.openLegacy,
     required this.marker,
+    required this.vaultIsDurable,
     this.onEvent,
   });
 
   final LocalStorage primary;
   final LocalStorage Function() openLegacy;
   final SessionInstallMarkerStore marker;
+  final bool vaultIsDurable;
   final void Function(String code)? onEvent;
   String? _value;
+
+  /// Who signed in here last; the stores were looked at for them.
+  String? _owner;
 
   /// Notes run one after another; no sign-in lifts them in this launch.
   Future<bool> _lastNote = Future.value(false);
@@ -399,13 +519,52 @@ final class _VolatileSessionStorage extends LocalStorage
   @override
   Future<String?> accessToken() async => _value;
   @override
-  Future<void> persistSession(String persistSessionString) async =>
-      _value = persistSessionString;
+  Future<void> persistSession(String persistSessionString) async {
+    _value = persistSessionString;
+    final owner = storedSessionOwner(persistSessionString);
+    if (owner == null || owner == _owner) return;
+    _owner = owner;
+    final legacy = await _openStores();
+    if (legacy == null || await _mayHoldAnother(owner, primary, legacy)) {
+      await _clearStores();
+    }
+  }
+
   @override
   Future<void> removePersistedSession() async {
     if (_value == null) return; // Nobody signed in here: not a sign-out.
-    _value = null;
-    final noted = await _leaveNote();
+    _value = _owner = null;
+    await _clearStores();
+  }
+
+  /// Which of two people would be served is decided by the next launch, so
+  /// here a session is deleted only when nobody else's is stored.
+  @override
+  Future<bool> dropSessionsOf(Set<String> accounts) async {
+    final legacy = await _openStores();
+    if (legacy == null) return false;
+    final held = [await _look(primary), await _look(legacy)];
+    if (held.any((look) => !look.known)) return false;
+    final records = held.where((look) => look.record != null);
+    if (!records.any((look) => look.isOf(accounts))) return true;
+    return records.every((look) => look.isOf(accounts)) && await _clearStores();
+  }
+
+  /// The plain store, once both are ready to be read; else null.
+  Future<LocalStorage?> _openStores() async {
+    try {
+      final legacy = openLegacy();
+      await primary.initialize();
+      await legacy.initialize();
+      return legacy;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  /// True when no later launch can restore what the stores held.
+  Future<bool> _clearStores() async {
+    var noted = await _leaveNote();
     var deleted = true;
     try {
       await primary.removePersistedSession();
@@ -421,6 +580,7 @@ final class _VolatileSessionStorage extends LocalStorage
       deleted = false;
       _emitTo(onEvent, 'legacy_cleanup_failed');
     }
-    if (!noted && !deleted) await _leaveNote();
+    if (!noted && !deleted) noted = await _leaveNote();
+    return noted || deleted && vaultIsDurable;
   }
 }
