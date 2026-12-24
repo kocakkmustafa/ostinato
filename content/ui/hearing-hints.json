@@ -9,7 +9,7 @@
     {
       "id": "hearingHintMicMode",
       "en": "Voice Isolation may be filtering your instrument out: set Mic Mode to Standard in Control Center.",
-      "tr": "Ses Yalıtımı enstrümanını süzüyor olabilir: Denetim Merkezi’nde Mikrofon Modu’nu Standart yap."
+      "tr": "Ses İzolasyonu enstrümanını süzüyor olabilir: Denetim Merkezi’nde Mikrofon Modu’nu Standart yap."
     },
     {
       "id": "hearingHintHeadsetMic",

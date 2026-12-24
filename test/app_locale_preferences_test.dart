@@ -517,6 +517,8 @@ void main() {
     // O2-116 adds 1 (the version line) and rewords 1 (when the microphone is
     // asked for): 12079 + 1 + 1 - 1 = 12080.
     // With the branch before it (counted): 12247.
+    // O2-116 texts: the voice course names its own button (+ 1); "Setup" on the
+    // main screen is the "Setup" the wizard has already (- 1): 12247.
     expect(appMessageIds, hasLength(12247));
     final ids = appMessageIds.values.toSet();
     for (final locale in ostinatoSupportedLocales) {

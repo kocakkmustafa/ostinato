@@ -4,7 +4,7 @@
 
 ## Comment ouvrir les Réglages
 
-Pour ouvrir les Réglages, touche « Réglage » sur l’écran principal, puis « Réglages ».
+Pour ouvrir les Réglages, touche « Préparation » sur l’écran principal, puis « Réglages ».
 
 ## 1. Qu’est-ce qu’Ostinato, et quels instruments et cours sont ouverts ?
 
@@ -36,7 +36,7 @@ Le message est : « Cet abonnement est lié à un autre compte. Pour l'utiliser,
 
 ## 8. Mon audio est-il envoyé quelque part ? Quand l’appli utilise-t-elle le micro ?
 
-L’appli demande l’autorisation d’utiliser le micro la première fois que quelque chose est mesuré : dans la configuration, dans l’accordeur ou dans une leçon. Pendant que tu pratiques, le micro écoute les notes que tu joues et les rythmes que tu frappes dans tes mains. Dans les Réglages, l’appli dit : « L’audio est traité sur cet appareil et n’est pas envoyé ».
+L’appli demande l’autorisation d’utiliser le micro la première fois que quelque chose est mesuré : pendant la préparation, dans l’accordeur ou dans une leçon. Pendant que tu pratiques, le micro écoute les notes que tu joues et les rythmes que tu frappes dans tes mains. Dans les Réglages, l’appli dit : « L’audio est traité sur cet appareil et n’est pas envoyé ».
 
 Ce que tu joues n’est pas enregistré, sauf si tu actives « Écouter mon propre enregistrement » dans les Réglages. Cette option est désactivée par défaut. Quand elle est activée, l’appli garde au maximum les trois premières minutes d’un tour de pratique dans un fichier audio temporaire et non chiffré sur cet appareil, pour que tu puisses l’écouter. L’appli n’envoie pas ce fichier. Elle le supprime quand tu lances le tour suivant, quand un tour échoue ou est abandonné, quand tu quittes la leçon et quand l’appli passe en arrière-plan. Si l’appli se ferme de façon inattendue, elle supprime le fichier à sa prochaine ouverture.
 
@@ -47,14 +47,14 @@ L’appli ferme le micro quand tu arrêtes, quittes l’écran, changes de compt
 Ouvre les Réglages et touche « État du micro ». Tu y vois si l’accès au micro est activé et ce qui aide en général. Voici ce que tu peux essayer :
 
 - Si l’accès au micro est désactivé, autorise-le dans les réglages du téléphone.
-- Sur iPhone, l’Isolation de la voix peut filtrer ton instrument. Passe le mode micro sur Standard dans le Centre de contrôle.
+- Sur iPhone, l’Isolement de la voix peut filtrer ton instrument. Passe le mode micro sur Standard dans le Centre de contrôle.
 - Si le micro d’un casque est utilisé, débranche le casque ou désactive le Bluetooth. Le micro du téléphone t’entend mieux.
 - Rapproche le téléphone de l’endroit où tu joues et vérifie que rien ne couvre le micro. Si le son sature, éloigne un peu le téléphone.
 - Si le son de l’appli elle-même arrive au micro, baisse le volume de l’appli ou mets un casque.
 - Si la pièce est bruyante, va dans un endroit plus calme.
 - Joue une par une les notes rapides ou rapprochées.
 
-La configuration mesure le retard du son séparément pour le haut-parleur, le casque filaire et le Bluetooth.
+La préparation mesure le retard du son séparément pour le haut-parleur, le casque filaire et le Bluetooth.
 
 ## 10. À quoi servent les leçons avec caméra ? La caméra est-elle nécessaire ?
 
@@ -78,7 +78,7 @@ Dans l’appli, ouvre les Réglages, touche « Compte », puis « Supprimer le c
 
 L’appli affiche ensuite un reçu. Il indique la date, ce qui a été supprimé, ce qui reste sur le téléphone et un numéro de reçu. L’appli n’enregistre pas le reçu. Touche « Copier le reçu » si tu veux le garder. La langue et la configuration du son, la pratique faite sans compte et les données des autres comptes restent sur le téléphone. Un compte supprimé ne peut pas être récupéré.
 
-Si tu ne peux pas utiliser l’appli, la page de confidentialité explique comment demander la suppression : https://yulalab.com/privacy/motion#motion-account-deletion. Nous n’indiquons pas ici combien de temps prend la suppression.
+Si tu ne peux pas utiliser l’appli, la page de confidentialité explique comment demander la suppression : https://yulalab.com/fr/privacy/motion#motion-account-deletion. Nous n’indiquons pas ici combien de temps prend la suppression.
 
 ## 14. Qui peut utiliser l’appli ? Y a-t-il un âge minimum ?
 

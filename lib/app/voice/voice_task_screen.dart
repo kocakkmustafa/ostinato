@@ -512,7 +512,7 @@ class _VoiceTaskScreenState extends State<VoiceTaskScreen> {
   List<Widget> _mic() {
     final phase = _s.tracker.phase;
     final failure = switch (phase) {
-      VoicePhase.permissionDenied => TunerCopy.phaseDenied,
+      VoicePhase.permissionDenied => VoiceCopy.micDenied,
       VoicePhase.permissionDeniedPermanent => TunerCopy.phaseDeniedPermanent,
       VoicePhase.unsupportedInput => VoiceCopy.noMic,
       VoicePhase.unavailable => TunerCopy.phaseUnavailable,

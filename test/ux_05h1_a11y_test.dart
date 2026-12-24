@@ -28,6 +28,7 @@ import 'package:ostinato/app/stage/stage_home_screen.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 import 'support/localized_widget_ready.dart';
+import 'support/overflow_rig.dart' show loadRealFonts;
 import 'support/practice_host.dart';
 import 'support/slow_disk.dart';
 import 'support/ux_05f_rig.dart';
@@ -667,7 +668,40 @@ void main() {
     }
   });
 
+  group('D) 14 dilde 360x640 + 1.3 sahne ilk ekrani', () {
+    for (final tag in _tags) {
+      testWidgets('D $tag', (t) async {
+        final rig = Rig05f(permission: PermissionStatus.denied);
+        await _boot(t, rig, catalog, tag: tag);
+        expect(find.byKey(const Key('stage-play-pending')), findsNothing);
+        expect(t.takeException(), isNull, reason: '$tag raf kapali');
+        _expectPlayAndSafety(t, '$tag raf kapali');
+        await _toggleShelf(t);
+        expect(t.takeException(), isNull, reason: '$tag raf acik');
+        _expectPlayAndSafety(t, '$tag raf acik');
+        await _openHelp(t);
+        expect(find.byKey(const Key('ghost-help-surface')), findsOneWidget);
+        expect(t.takeException(), isNull, reason: '$tag Yardim yuzeyi');
+        await _toggleShelf(t);
+        await _play(t);
+        expect(find.byKey(const Key('stage-listening-off')), findsOneWidget);
+        expect(t.takeException(), isNull, reason: '$tag Dinleme kapali bandi');
+        await _toggleShelf(t);
+        expect(t.takeException(), isNull, reason: '$tag bant + raf acik');
+        await _toggleShelf(t);
+        await _openSetup(t);
+        expect(find.byKey(const Key('stage-device-settings')), findsOneWidget);
+        expect(t.takeException(), isNull, reason: '$tag Ayar/Cihaz katmani');
+        await dispose05f(t, rig);
+      });
+    }
+  });
+
   group('F) hata iletisi gövde kaydırılmışken de görünür ve okunur', () {
+    // O2-116: with the shipped fonts, as on a phone. In the square test font the
+    // word "Kurulum" breaks the button row, which no phone does. Last group: the
+    // fonts stay loaded for the rest of the file.
+    setUpAll(loadRealFonts);
     for (final (name, size) in const <(String, Size)>[
       ('360x640', Size(360, 640)),
       ('320x568', Size(320, 568)),
@@ -750,35 +784,6 @@ void main() {
           },
         );
       }
-    }
-  });
-
-  group('D) 14 dilde 360x640 + 1.3 sahne ilk ekrani', () {
-    for (final tag in _tags) {
-      testWidgets('D $tag', (t) async {
-        final rig = Rig05f(permission: PermissionStatus.denied);
-        await _boot(t, rig, catalog, tag: tag);
-        expect(find.byKey(const Key('stage-play-pending')), findsNothing);
-        expect(t.takeException(), isNull, reason: '$tag raf kapali');
-        _expectPlayAndSafety(t, '$tag raf kapali');
-        await _toggleShelf(t);
-        expect(t.takeException(), isNull, reason: '$tag raf acik');
-        _expectPlayAndSafety(t, '$tag raf acik');
-        await _openHelp(t);
-        expect(find.byKey(const Key('ghost-help-surface')), findsOneWidget);
-        expect(t.takeException(), isNull, reason: '$tag Yardim yuzeyi');
-        await _toggleShelf(t);
-        await _play(t);
-        expect(find.byKey(const Key('stage-listening-off')), findsOneWidget);
-        expect(t.takeException(), isNull, reason: '$tag Dinleme kapali bandi');
-        await _toggleShelf(t);
-        expect(t.takeException(), isNull, reason: '$tag bant + raf acik');
-        await _toggleShelf(t);
-        await _openSetup(t);
-        expect(find.byKey(const Key('stage-device-settings')), findsOneWidget);
-        expect(t.takeException(), isNull, reason: '$tag Ayar/Cihaz katmani');
-        await dispose05f(t, rig);
-      });
     }
   });
 }

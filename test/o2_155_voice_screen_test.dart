@@ -4,6 +4,7 @@ import 'package:ostinato/app/audio/mic_permission_gate.dart';
 import 'package:ostinato/app/practice/loop/practice_progress_store.dart';
 import 'package:ostinato/app/practice/loop/v1_course_catalog.dart';
 import 'package:ostinato/app/practice/loop/v1_lesson_reader_screen.dart';
+import 'package:ostinato/app/voice/voice_copy.dart';
 import 'package:ostinato/app/voice/voice_rules.dart';
 import 'package:ostinato/app/voice/voice_session.dart';
 import 'package:ostinato/app/voice/voice_state.dart';
@@ -264,6 +265,22 @@ void main() {
     expect(k('voice-no-mic'), findsOneWidget);
     expect(find.text('Open Settings'), findsOneWidget);
     expect(k('voice-no-mic-start'), findsOneWidget);
+  });
+
+  testWidgets('a permission that can be asked again names the button of this '
+      'page', (t) async {
+    final rig = VoiceScreenRig('voc-s1-m02-03')
+      ..source.permissionGranted = false;
+    await open(t, rig);
+    final start = find.descendant(
+      of: k('voice-start'),
+      matching: find.byType(Text),
+    );
+    await tap(t, 'voice-start');
+    expect(find.text(VoiceCopy.micDenied.$1), findsOneWidget);
+    // Read after the refusal: this is the button the sentence sends to.
+    final label = t.widget<Text>(start).data!;
+    expect(VoiceCopy.micDenied.$1, contains('“$label”'));
   });
 
   group('the lesson page', () {

@@ -9,6 +9,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ostinato/app/app_message_ids.dart';
 import 'package:ostinato/app/app_translation_catalog.dart';
 import 'package:ostinato/app/first_minutes/first_minutes_copy.dart';
+import 'package:ostinato/app/screens/v1_home_copy.dart';
 import 'package:ostinato/app/stage/stage_copy.dart';
 import 'package:ostinato/app/ui_copy.dart';
 
@@ -81,6 +82,13 @@ void main() {
         }
       });
 
+      test('says where ear training is, in the words of its card', () {
+        expect(
+          _shown(tag, StageIntroCopy.body).toLowerCase(),
+          contains(_shown(tag, V1HomeCopy.earCardTitle).toLowerCase()),
+        );
+      });
+
       test('promises nothing: no number, percent, soon or expert', () {
         for (final pair in StageIntroCopy.all) {
           final text = _shown(tag, pair);
@@ -116,6 +124,15 @@ void main() {
       expect(banned.hasMatch(en), isFalse, reason: en);
       expect(banned.hasMatch(tr), isFalse, reason: tr);
     }
+  });
+
+  test('does not promise the lesson the learner continues', () {
+    // The stage reads the guitar course only (O2-116).
+    final (en, tr) = StageIntroCopy.body;
+    expect(en, contains('a guitar lesson'));
+    expect(en.toLowerCase(), isNot(contains('continue')));
+    expect(tr, contains('bir gitar dersi'));
+    expect(tr.toLowerCase(), isNot(contains('devam')));
   });
 
   test('names no "library" (the stage has none)', () {

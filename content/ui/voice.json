@@ -257,6 +257,11 @@
       "tr": "Sesin burada izlenemiyor: bunun için kulaklıksız, dahili mikrofon gerekir. Yine de örneği dinleyip yumuşakça söyleyebilirsin; hiçbir şey ölçülmez."
     },
     {
+      "id": "micDenied",
+      "en": "Microphone permission is missing. Tap “Start singing” and allow it when the phone asks. Lessons work without it.",
+      "tr": "Mikrofon izni yok. “Söylemeye başla”ya dokun, telefon sorunca izin ver. Dersler mikrofonsuz da çalışır."
+    },
+    {
       "id": "withoutMic",
       "en": "Sing without the microphone",
       "tr": "Mikrofonsuz söyle"

@@ -173,6 +173,12 @@ abstract final class VoiceCopy {
     'Your voice cannot be followed here: this needs the built-in microphone, without headphones. You can still hear the sample and sing along softly; nothing is measured.',
     'Sesin burada izlenemiyor: bunun için kulaklıksız, dahili mikrofon gerekir. Yine de örneği dinleyip yumuşakça söyleyebilirsin; hiçbir şey ölçülmez.',
   );
+
+  /// As `TunerCopy.phaseDenied`, with the button of this page ([start]).
+  static const UiCopy micDenied = (
+    'Microphone permission is missing. Tap “Start singing” and allow it when the phone asks. Lessons work without it.',
+    'Mikrofon izni yok. “Söylemeye başla”ya dokun, telefon sorunca izin ver. Dersler mikrofonsuz da çalışır.',
+  );
   static const UiCopy withoutMic = (
     'Sing without the microphone',
     'Mikrofonsuz söyle',
@@ -343,6 +349,7 @@ abstract final class VoiceCopy {
     again,
     notEnough,
     noMic,
+    micDenied,
     withoutMic,
     click,
     hearDrone,

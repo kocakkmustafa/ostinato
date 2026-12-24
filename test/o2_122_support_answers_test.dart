@@ -6,11 +6,14 @@
 // files follow; other changed words do NOT, they need a reader.
 import 'dart:convert';
 import 'dart:io';
+import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:motion_account/motion_account.dart';
 import 'package:ostinato/app/app_message_ids.dart';
+import 'package:ostinato/app/legal_pages.dart';
+import 'package:ostinato/app/stage/stage_copy.dart';
 
 const Map<String, Locale> _locales = <String, Locale>{
   'ar': Locale('ar'),
@@ -137,7 +140,7 @@ Set<String> _labels(String en, Map<String, String> catalog, Locale locale) => {
 };
 
 /// As [_labels], narrowed by the Turkish answer when one English word stands
-/// for two things ("Setup", "Tuner").
+/// for two things ("Tuner").
 Set<String> _quotedLabels(
   int n,
   String en,
@@ -159,7 +162,102 @@ Set<String> _quotedLabels(
   return narrowed.isEmpty ? _labels(en, catalog, locale) : narrowed;
 }
 
+/// The English answer with the privacy page of [tag], as the app opens it. The
+/// support page has English and Turkish only, so it stays.
+String _inLanguage(String en, String tag) =>
+    en.replaceAll('${privacyPageUri('en')}', '${privacyPageUri(tag)}');
+
+int _distance(String a, String b) {
+  var row = List<int>.generate(b.length + 1, (i) => i);
+  for (var i = 0; i < a.length; i++) {
+    final next = <int>[i + 1];
+    for (var j = 0; j < b.length; j++) {
+      final swap = row[j] + (a[i] == b[j] ? 0 : 1);
+      next.add([swap, row[j + 1] + 1, next[j] + 1].reduce(math.min));
+    }
+    row = next;
+  }
+  return row.last;
+}
+
+/// Pointers in [file] whose name is not in the file they point at. `core:` and
+/// shortened paths ("...") are outside this repo or not whole, so not checked.
+List<String> _lostPointers(String file) {
+  final lost = <String>[];
+  final tracked = <String>[
+    for (final root in ['lib', 'docs/store', 'tools', 'test', 'ios/Runner'])
+      for (final f in Directory(root).listSync(recursive: true))
+        if (f is File) f.path,
+    'android/app/src/main/AndroidManifest.xml',
+    'android/app/src/main/res/xml/backup_rules.xml',
+    'pubspec.yaml',
+    'pubspec.lock',
+  ];
+  for (final line in File(file).readAsLinesSync()) {
+    String? path;
+    for (final m in RegExp(r'`([^`\s#]*)(?:#([^`]+))?`').allMatches(line)) {
+      final name = m.group(2);
+      final written = m.group(1)!;
+      if (written.contains(RegExp(r'\.[a-z]+$'))) path = written;
+      if (name == null || path == null || written == 'path') continue;
+      if (path.startsWith('core:') || path.contains('...')) continue;
+      final targets = tracked.where((p) => p == path || p.endsWith('/$path'));
+      // "Class.member": both words are there.
+      final words = path.endsWith('.dart') ? name.split('.') : [name];
+      final found = targets.any((p) {
+        final text = File(p).readAsStringSync();
+        return words.every(
+          (w) => RegExp(
+            '(?<![A-Za-z0-9_])${RegExp.escape(w)}(?![A-Za-z0-9_])',
+          ).hasMatch(text),
+        );
+      });
+      if (!found) lost.add('$path#$name');
+    }
+  }
+  return lost;
+}
+
 void main() {
+  for (final file in [
+    'docs/support/FAQ.md',
+    'docs/store/PRIVACY-DECLARATIONS-2.0.md',
+  ]) {
+    test('$file points at names, not at line numbers, and those of this repo '
+        'exist', () {
+      final text = File(file).readAsStringSync();
+      expect(
+        RegExp(
+          r'`[^`\s]*(\.[a-z]+)?:\d+(-\d+)?(,\d+(-\d+)?)*`',
+        ).allMatches(text).map((m) => m.group(0)),
+        isEmpty,
+      );
+      expect(
+        RegExp(r'`[^`\s]*#[^`]+`').allMatches(text).length,
+        greaterThan(50),
+      );
+      expect(_lostPointers(file), isEmpty);
+    });
+  }
+
+  test('the Turkish answer on deletion opens the Turkish privacy page', () {
+    expect(_tr(13), contains('${privacyPageUri('tr')}#'));
+    expect(_en(13), contains('${privacyPageUri('en')}#'));
+  });
+
+  test('"Setup" and "Settings" are clearly different words everywhere', () {
+    for (final tag in ['en', 'tr', ..._locales.keys]) {
+      final catalog = _catalog(tag);
+      final setup = catalog[appMessageIds[StageCopy.handleSetup]]!;
+      final settings = catalog[appMessageIds[StageCopy.settings]]!;
+      expect(
+        _distance(setup, settings),
+        greaterThan(math.min(setup.length, settings.length) ~/ 2),
+        reason: '$tag: $setup / $settings',
+      );
+    }
+  });
+
   test('the source has the 18 answers and the line on Settings', () {
     expect(_source.keys, List<int>.generate(19, (i) => i));
   });
@@ -199,7 +297,7 @@ void main() {
           expect(_bullets(text).length, _bullets(en).length, reason: why);
           expect(
             _address.allMatches(text).map((m) => m.group(0)),
-            _address.allMatches(en).map((m) => m.group(0)),
+            _address.allMatches(_inLanguage(en, tag)).map((m) => m.group(0)),
             reason: why,
           );
           // Japanese and Korean write "three minutes" and "twelve" as digits.

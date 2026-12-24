@@ -431,7 +431,7 @@ void main() {
       for (final (key, label) in [
         ('stage-handle-other', 'Başka çalış'),
         ('stage-handle-path', 'Yolum'),
-        ('stage-handle-setup', 'Ayar'),
+        ('stage-handle-setup', 'Kurulum'),
       ]) {
         final f = find.byKey(Key(key));
         expect(f, findsOneWidget);
