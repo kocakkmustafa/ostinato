@@ -149,10 +149,10 @@
    "598885d28741b8c7": "तारों को सबसे पतले, तार 1, से सबसे मोटे, तार 6, तक गिनें।",
    "2efe731bf86d89c7": "तार 6 से 1 तक खुले तार: E2, A2, D3, G3, B3, E4। अक्षर नोट का नाम बताता है; संख्या उसका सप्तक।",
    "9b7422703a4428a5": "कोई तार-नंबर चुनें और उसके खुले नोट का नाम बताएँ। फिर उलटा करें: कोई नोट चुनें और उसका तार खोजें।",
-   "4b6eb094ddd3113c": "धड़कन खोजें",
-   "3fd73d2ce9a8c11d": "धड़कन वह स्थिर बीट है जिस पर आप पैर थपथपाते। धुन के रुकने पर भी वह चलती रहती है।",
+   "4b6eb094ddd3113c": "पल्स खोजें",
+   "3fd73d2ce9a8c11d": "पल्स वह स्थिर बीट है जिस पर आप पैर से थाप देते हैं। धुन के रुकने पर भी वह चलती रहती है।",
    "6ef76d5ff73df091": "पहले चार बीट सुनें, फिर हर बीट पर एक ताली के साथ जुड़ें।",
-   "dc9720bef95a4438": "ताली छोटी और तेज़ बजाएँ, हथेलियाँ सीधी रखकर; हल्की ताली सुनना मुश्किल होता है।"
+   "dc9720bef95a4438": "ताली छोटी और साफ़ बजाएँ, हथेलियाँ सीधी रखकर; हल्की ताली सुनना मुश्किल होता है।"
   },
   "id": {
    "933782eb35efd343": "Bagian dan senar",
@@ -207,12 +207,12 @@
    "76a9ca07fc4f390d": "Znajdź główkę z kluczami do strojenia, gryf i korpus. Wskaż każdą część, nie obracając żadnego klucza.",
    "95289db92d22062b": "Siodełko to mała poprzeczka, przez którą struny przechodzą z główki na gryf. Mostek mocuje je do korpusu. Metalowe progi biegną w poprzek gryfu.",
    "598885d28741b8c7": "Numeruj struny od najcieńszej, struny 1, do najgrubszej, struny 6.",
-   "2efe731bf86d89c7": "Otwarte struny od 6 do 1: E2, A2, D3, G3, B3, E4. Litera nazywa dźwięk; numer nazywa jego oktawę.",
-   "9b7422703a4428a5": "Wybierz numer struny i nazwij jej otwarty dźwięk. Potem w drugą stronę: wybierz dźwięk i znajdź jego strunę.",
+   "2efe731bf86d89c7": "Puste struny od 6 do 1: E2, A2, D3, G3, B3, E4. Litera nazywa dźwięk; cyfra oznacza jego oktawę.",
+   "9b7422703a4428a5": "Wybierz numer struny i nazwij dźwięk pustej struny. Potem w drugą stronę: wybierz dźwięk i znajdź jego strunę.",
    "4b6eb094ddd3113c": "Znajdź puls",
-   "3fd73d2ce9a8c11d": "Puls to równa miara, do której stukałbyś stopą. Trwa nawet wtedy, gdy melodia milknie.",
+   "3fd73d2ce9a8c11d": "Puls to równa miara, do której można stukać stopą. Trwa nawet wtedy, gdy melodia milknie.",
    "6ef76d5ff73df091": "Najpierw posłuchaj czterech miar, potem dołącz jednym klaśnięciem na miarę.",
-   "dc9720bef95a4438": "Klaszcz krótko i wyraźnie, dłońmi płasko; ciche klaśnięcie trudno usłyszeć."
+   "dc9720bef95a4438": "Klaszcz krótko i wyraźnie, płaskimi dłońmi; ciche klaśnięcie trudno usłyszeć."
   },
   "pt-BR": {
    "933782eb35efd343": "Partes e cordas",
