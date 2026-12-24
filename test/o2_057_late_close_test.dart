@@ -6,10 +6,13 @@
 // confirmed", threw the first run away and stayed closed although the native
 // side had finished by itself.
 import 'dart:async';
+import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:motion_account/motion_account.dart';
+import 'package:ostinato/app/audio/native_audio_arbiter_channel.dart';
 import 'package:ostinato/app/audio/practice_audio_lease.dart';
 import 'package:ostinato/app/audio/practice_audio_root.dart';
 
@@ -66,6 +69,177 @@ final class _Slow {
 
 Future<void> _wait([int ms = 150]) =>
     Future<void>.delayed(Duration(milliseconds: ms));
+
+/// The output side of ios/Runner/PracticeAudioArbiter.swift behind the real
+/// channel adapter: exact contexts, a revision for every change, and a retry
+/// that keeps "retry required" until the new stop is done.
+final class _Native {
+  _Native() {
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(_channel, _answer);
+    addTearDown(() async {
+      stopFails = false;
+      finish();
+      for (var i = 0; i < 3 && lease.phase == _blocked; i++) {
+        await lease.recover();
+        finish();
+      }
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(_channel, null);
+    });
+  }
+  static const _channel = MethodChannel(
+    'com.yulalab.ostinato/practice_audio_v1',
+  );
+  int context = 0, revision = 0, lost = 0;
+  String phase = 'clear';
+  Object? leaseId;
+  bool retry = false, stopFails = false;
+
+  late final lease = PracticeAudioLease(
+    port: NativeAudioArbiterChannel(),
+    closeSettle: const Duration(milliseconds: 100),
+    closeSettlePoll: _ms20,
+    lateClosePoll: _ms20,
+  );
+
+  /// The worker's answer on the main thread.
+  void finish() {
+    if (phase != 'closing') return;
+    phase = stopFails ? 'unconfirmedQuiescent' : 'clear';
+    retry = stopFails;
+    if (!stopFails) leaseId = null;
+    ++revision;
+  }
+
+  /// UIApplication.didEnterBackground: native closes, Dart hears it later.
+  void background() {
+    ++context;
+    ++revision;
+  }
+
+  void stop() {
+    if (phase == 'clear' || phase == 'closing') return;
+    phase = 'closing';
+    ++revision;
+  }
+
+  Map<String, Object?> get _state => {
+    'schemaVersion': 1,
+    'ownerToken': 'a' * 32,
+    'engineGeneration': 1,
+    'contextGeneration': context,
+    'stateRevision': revision,
+    'activeSide': leaseId == null ? null : 'output',
+    'activeLeaseGeneration': leaseId == null ? null : 1,
+    'inputPhase': 'clear',
+    'outputPhase': phase,
+    'inputReleased': true,
+    'outputReleased': phase == 'clear',
+    'sessionReleased': phase == 'clear',
+    'nativeOperationInFlight': phase == 'closing',
+    'requiresExplicitRetry': retry,
+    'allClear': phase == 'clear',
+  };
+
+  Map<String, Object?> get _receipt => {
+    'status': phase == 'clear'
+        ? 'closed'
+        : phase == 'closing'
+        ? 'pending'
+        : 'blocked',
+    'snapshot': _state,
+  };
+
+  Future<Object?> _answer(MethodCall call) async {
+    final args = call.arguments is Map ? call.arguments as Map : const {};
+    switch (call.method) {
+      case 'bind':
+        return {
+          for (final k in [
+            'schemaVersion',
+            'ownerToken',
+            'engineGeneration',
+            'contextGeneration',
+            'stateRevision',
+          ])
+            k: _state[k],
+        };
+      case 'readAllAudioState':
+        return _state;
+      case 'stageReference':
+        return {'assetId': 'ref-1'};
+      case 'reserve':
+        leaseId = args['leaseId'];
+        phase = 'reserved';
+      case 'startOutput':
+        phase = 'playing';
+      case 'closeAll':
+        stop();
+        return _receipt;
+      case 'fenceContext':
+        if (lost > 0) {
+          --lost;
+          throw PlatformException(code: 'lost');
+        }
+        if (args['contextGeneration'] != context) {
+          throw PlatformException(code: 'stale_audio_context');
+        }
+        ++context;
+        ++revision;
+        stop();
+        return {
+          ..._receipt,
+          'contextGeneration': context,
+          'stateRevision': revision,
+        };
+      case 'recoverAll':
+        if (args['expectedStateRevision'] != revision) {
+          throw PlatformException(code: 'stale_audio_state');
+        }
+        if (phase == 'unconfirmedQuiescent') stop();
+        if (phase == 'clear') ++revision;
+        return _receipt;
+    }
+    return {
+      'status': phase,
+      'leaseId': leaseId,
+      'leaseGeneration': 1,
+      'stateRevision': ++revision,
+    };
+  }
+
+  Future<PracticeAudioTicket> play() async {
+    // The app fences once when it is built; that also reads the first state.
+    expect(await fence(), PracticeAudioReleaseStatus.confirmedClosed);
+    await (lease.port as NativeAudioArbiterChannel).stageReference(
+      Float32List(1),
+      44100,
+    );
+    final opened = await lease.acquire(
+      PracticeAudioSide.output,
+      context: lease.captureContext(),
+      assetId: 'ref-1',
+    );
+    expect(opened.status, PracticeAudioAcquireStatus.acquired);
+    return opened.ticket!;
+  }
+
+  Future<PracticeAudioReleaseStatus> fence([
+    PracticeAudioInvalidationReason reason =
+        PracticeAudioInvalidationReason.routeChange,
+  ]) => lease.invalidateAndFence(reason);
+
+  /// After it all, the next clip plays and the next screen opens.
+  Future<void> works() async {
+    expect(lease.phase, PracticeAudioLeasePhase.idle);
+    final ticket = await play();
+    final closed = lease.release(ticket);
+    await _wait(30);
+    finish();
+    expect(await closed, PracticeAudioReleaseStatus.confirmedClosed);
+  }
+}
 
 /// A learner's place in the app, lost when the screen is thrown away.
 class _Place extends StatefulWidget {
@@ -263,6 +437,93 @@ void main() {
     });
   });
 
+  group('with the real channel', () {
+    TestWidgetsFlutterBinding.ensureInitialized();
+
+    test('a slow close clears by itself and the next clip plays', () async {
+      final native = _Native();
+      final ticket = await native.play();
+      expect(
+        await native.lease.release(ticket),
+        PracticeAudioReleaseStatus.blockedUnconfirmed,
+      );
+      native.finish();
+      await _wait();
+      await native.works();
+    });
+
+    test('to the background during a slow close: still only slow', () async {
+      final native = _Native();
+      final ticket = await native.play();
+      await native.lease.release(ticket);
+      native.background();
+      expect(
+        await native.fence(PracticeAudioInvalidationReason.background),
+        PracticeAudioReleaseStatus.blockedUnconfirmed,
+      );
+      expect(native.lease.closingLate, isTrue);
+      native.finish();
+      await _wait();
+      await native.works();
+    });
+
+    test('to the background during a usual close: no block at all', () async {
+      final native = _Native();
+      final closed = native.lease.release(await native.play());
+      await _wait(10);
+      native.background();
+      final fenced = native.fence(PracticeAudioInvalidationReason.background);
+      await _wait(30);
+      native.finish();
+      expect(await fenced, PracticeAudioReleaseStatus.confirmedClosed);
+      expect(await closed, PracticeAudioReleaseStatus.confirmedClosed);
+      await native.works();
+    });
+
+    for (final (name, ms, first) in [
+      ('usual', 30, PracticeAudioReleaseStatus.confirmedClosed),
+      ('slow', 180, PracticeAudioReleaseStatus.blockedUnconfirmed),
+    ]) {
+      test('a stop that failed: one retry is enough, $name', () async {
+        final native = _Native()..stopFails = true;
+        final closed = native.lease.release(await native.play());
+        await _wait(30);
+        native.finish();
+        expect(await closed, PracticeAudioReleaseStatus.blockedUnconfirmed);
+        expect(native.lease.closingLate, isFalse);
+        await _wait();
+        expect(native.lease.phase, _blocked, reason: 'waits for the learner');
+        native.stopFails = false;
+        final retry = native.lease.recover();
+        Timer(Duration(milliseconds: ms), native.finish);
+        expect(await retry, first);
+        await _wait(250);
+        await native.works();
+      });
+    }
+
+    test(
+      'a lost screen change: the retry frees the next one as well',
+      () async {
+        final native = _Native();
+        await native.play();
+        native.lost = 1;
+        expect(
+          await native.fence(),
+          PracticeAudioReleaseStatus.blockedUnconfirmed,
+        );
+        expect(native.lease.closingLate, isFalse);
+        native
+          ..background()
+          ..stop();
+        final retry = native.lease.recover();
+        Timer(const Duration(milliseconds: 40), native.finish);
+        expect(await retry, PracticeAudioReleaseStatus.confirmedClosed);
+        await native.works();
+      },
+    );
+  });
+
   group('app', () {
     late PracticeAudioRootOwner owner;
     late PracticeAudioTicket ticket;
@@ -293,7 +554,11 @@ void main() {
           builder: (host) => host.wrap(
             builder: (observer) => MaterialApp(
               navigatorObservers: [observer],
-              home: const Scaffold(body: _Place()),
+              initialRoute: '/place',
+              routes: {
+                '/': (_) => const Text('home'),
+                '/place': (_) => const Scaffold(body: _Place()),
+              },
             ),
           ),
         ),
@@ -323,6 +588,9 @@ void main() {
     ) async {
       final slow = _Slow();
       await endClip(tester, slow);
+      // "Back" under the page leaves no screen unseen.
+      expect(await tester.binding.handlePopRoute(), isTrue);
+      await tester.pump();
       slow.closing = false;
       await tester.pump(const Duration(milliseconds: 50));
       await shown(tester);
@@ -349,7 +617,9 @@ void main() {
       await tester.pumpAndSettle();
     });
 
-    testWidgets('nothing runs on after the app is gone', (tester) async {
+    testWidgets('a slow close ends quietly after the app is gone', (
+      tester,
+    ) async {
       final slow = _Slow();
       await endClip(tester, slow);
       await tester.pumpWidget(const SizedBox());

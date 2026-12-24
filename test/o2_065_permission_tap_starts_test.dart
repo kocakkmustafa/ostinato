@@ -22,6 +22,7 @@ import 'package:ostinato/app/audio/mic_permission_gate.dart';
 import 'package:ostinato/app/audio/native_audio_arbiter_channel.dart';
 import 'package:ostinato/app/audio/practice_audio_root.dart';
 import 'package:ostinato/app/curriculum/v1_lesson.dart';
+import 'package:ostinato/app/first_minutes/first_minutes_controller.dart';
 import 'package:ostinato/app/first_minutes/first_minutes_copy.dart';
 import 'package:ostinato/app/first_minutes/first_three_minutes_screen.dart';
 import 'package:ostinato/app/practice/loop/practice_loop_screen.dart';
@@ -929,6 +930,70 @@ void main() {
       listen.dispose();
     });
   }
+
+  _case('O2-057 practice: Play right after the clip has ended by itself: no '
+      'question over the page of a slow close', (tester) async {
+    final listen = ReferenceListenController(
+      render: (score, bpm) async => renderReferencePassage(
+        score,
+        bpm: bpm,
+        sampleRate: kReferenceSampleRate,
+      ),
+    );
+    final phone = await _open(
+      tester,
+      () => _practice(listen: listen),
+      output: true,
+    );
+    phone
+      ..clipClose = const Duration(seconds: 8)
+      ..permissionWindow(PermissionStatus.granted);
+    await tester.tap(
+      find.byWidgetPredicate((w) => '${w.key}'.contains('reference-listen-')),
+    );
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(listen.state, ReferenceListenState.playing);
+    unawaited(listen.stop());
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(listen.busy, isFalse);
+
+    await _tap(tester, 'practice-start');
+    await _settle(tester);
+    await _settle(tester);
+    expect(find.byType(PracticeLoopScreen), findsNothing);
+    expect(phone.windows, 0);
+    await tester.pump(const Duration(seconds: 8));
+    await _settle(tester);
+    expect(find.byType(PracticeLoopScreen), findsOneWidget);
+    expect(find.byKey(const Key('practice-failure-action')), findsNothing);
+    await _tap(tester, 'practice-start');
+    await _settle(tester);
+    expect(phone.windows, 1);
+    expect(phone.starts, ['playAndRecord']);
+    await _close(tester);
+    listen.dispose();
+  });
+
+  _case('O2-057 first three minutes: no question while the clip closes', (
+    tester,
+  ) async {
+    MicPermissionGate.status = () async => PermissionStatus.denied;
+    var asked = 0;
+    MicPermissionGate.request = () async {
+      ++asked;
+      return PermissionStatus.granted;
+    };
+    addTearDown(MicPermissionGate.resetForTest);
+    final c = FirstMinutesController();
+    await c.requestVoice(closed: () async => false);
+    expect(asked, 0);
+    expect(c.voiceBusy, isFalse);
+    expect(c.voiceOutcome, VoiceOutcome.none);
+    await c.requestVoice(closed: () async => true);
+    expect(asked, 1);
+    expect(c.voiceOutcome, VoiceOutcome.granted);
+    c.dispose();
+  });
 
   _case('first three minutes: allowed in Settings, the way back says so', (
     tester,

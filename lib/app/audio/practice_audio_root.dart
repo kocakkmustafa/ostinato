@@ -5,6 +5,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart' show PredictiveBackEvent;
 import 'package:motion_account/motion_account.dart';
 
 import '../account_connection.dart';
@@ -422,6 +423,22 @@ final class PracticeAudioRootOwner {
   /// O2-057: blocked only until the native side has finished closing.
   bool get closingLate =>
       _lease.closingLate && !(_videoOwner?.blocked ?? false);
+
+  /// O2-057: waits for a sound that is closing right now. False: the app shows
+  /// or is about to show that page; no system question or camera over it.
+  Future<bool> audioClosed() async {
+    try {
+      if (_closing) await _lastFence?.timeout(captureReadTimeout);
+    } on Object {
+      // Not closed in time: decided by the state below.
+    }
+    return !_disposed && !_closing && !blocked;
+  }
+
+  bool get _closing =>
+      _barrier ||
+      _lease.phase == PracticeAudioLeasePhase.closingOutput ||
+      _lease.phase == PracticeAudioLeasePhase.closingInput;
   bool get recovering => _recovering;
   bool get nativeReplyPending =>
       _lastRecoveryStatus == PracticeAudioReleaseStatus.pendingNative;
@@ -718,13 +735,14 @@ final class PracticeAudioRootOwner {
     return () async {
       try {
         await () async {
-          if (_barrier) await _lastFence;
+          if (_closing) await _lastFence;
           await arbiter.readAllAudioState();
         }().timeout(captureReadTimeout);
       } on Object {
         // Nothing is granted here: the preflight reads again and refuses.
       }
       return !_disposed &&
+          !blocked &&
           visibility == _visibilityEpoch &&
           route == _routeEpoch &&
           identity == _identityEpoch;
@@ -1012,6 +1030,10 @@ class PracticeAudioCaptureScope extends InheritedWidget {
       ?.owner
       .refreshCaptureSnapshot();
 
+  /// O2-057: see [PracticeAudioRootOwner.audioClosed].
+  static Future<bool>? closedFor(BuildContext context) =>
+      referenceOwnerOf(context)?.audioClosed();
+
   static PracticeAudioCaptureAction? actionFor(BuildContext context) {
     final scope = context
         .dependOnInheritedWidgetOfExactType<PracticeAudioCaptureScope>();
@@ -1202,6 +1224,15 @@ class _OstinatoAudioRootState extends State<OstinatoAudioRoot>
   void didChangeAppLifecycleState(AppLifecycleState state) =>
       _owner.lifecycleChanged(state);
 
+  /// The hidden app is asked after this state: "back" must not leave its
+  /// screens unseen while the page is up.
+  @override
+  Future<bool> didPopRoute() async => _owner.closingLate;
+
+  @override
+  bool handleStartBackGesture(PredictiveBackEvent backEvent) =>
+      _owner.closingLate;
+
   void _refreshAfterFrame() {
     // NavigatorObserver callbacks may run while a route is building.
     WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -1258,6 +1289,9 @@ class _OstinatoAudioRootState extends State<OstinatoAudioRoot>
       themeMode: AppThemeScope.modeOf(context),
       themeAnimationDuration: Duration.zero,
       debugShowCheckedModeBanner: false,
+      // The app under a late close stays the one that told Android whether it
+      // takes "back"; it does not tell again when it is shown.
+      onNavigationNotification: _owner.closingLate ? (_) => true : null,
       locale: Localizations.maybeLocaleOf(context),
       localeListResolutionCallback: resolveAppLocales,
       supportedLocales: appSupportedLocales,

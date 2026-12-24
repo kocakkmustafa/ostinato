@@ -791,10 +791,21 @@ final class NativeAudioArbiterChannel
       }
       if (error.code != 'stale_audio_context') rethrow;
       // A native route/lifecycle observer can close first. Retry exactly
-      // once only if a new read proves the process empty and context newer.
+      // once only if a new read proves the context newer and the process empty
+      // or, O2-057, on the way there: a sound that is still closing when the
+      // app leaves the foreground has not failed to close.
       // Any held or ambiguous resource stays behind the failed-fence latch.
       final fresh = await readAllAudioState();
-      if (!fresh.allClear || fresh.contextGeneration <= previous) rethrow;
+      const over = {'clear', 'closing'};
+      final closing =
+          fresh.nativeOperationInFlight &&
+          !fresh.requiresExplicitRetry &&
+          over.contains(fresh.inputPhase) &&
+          over.contains(fresh.outputPhase) &&
+          fresh.videoPhase == 'clear';
+      if (!(fresh.allClear || closing) || fresh.contextGeneration <= previous) {
+        rethrow;
+      }
       previous = fresh.contextGeneration;
       wire = await send();
     }

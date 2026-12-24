@@ -113,6 +113,7 @@ abstract final class MicPermissionGate {
           (wanted?.call() ?? true),
       mint: () => mintFor(context),
       refresh: () => PracticeAudioCaptureScope.refreshFor(context),
+      closed: () => PracticeAudioCaptureScope.closedFor(context),
       start: start,
       skip: skip,
     );
@@ -120,13 +121,15 @@ abstract final class MicPermissionGate {
 
   /// [startAfterPermission] without a [BuildContext]. [refresh] reads the state
   /// a new action needs right before the mint (O2-065); its false ends the tap
-  /// without a start, null means there is nothing to wait for.
+  /// without a start, null means there is nothing to wait for. [closed] is
+  /// asked right before the question (O2-057): false, and nothing is asked.
   @visibleForTesting
   static Future<void> run({
     required bool Function() mounted,
     required PracticeAudioCaptureAction? Function() mint,
     required Future<void> Function(PracticeAudioCaptureAction? action) start,
     Future<bool>? Function()? refresh,
+    Future<bool>? Function()? closed,
     bool skip = false,
   }) async {
     if (_pending) return;
@@ -205,6 +208,7 @@ abstract final class MicPermissionGate {
         await start(mint());
         return;
       }
+      if (!(await closed?.call() ?? true) || !mounted()) return;
       watch = _LifecycleWatch()..attach();
       final after = await request();
       if (!mounted()) return;

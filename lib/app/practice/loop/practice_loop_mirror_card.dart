@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:ostinato_posture/ostinato_posture.dart';
 
+import '../../audio/practice_audio_root.dart';
 import '../../design/ostinato_theme.dart';
 import '../../design/ostinato_tokens.dart';
 import '../../design/widgets.dart';
@@ -64,9 +65,11 @@ class _PracticeMirrorCardState extends State<PracticeMirrorCard> {
     if (_opening || !widget.c.canEditSettings || widget.busy()) return;
     _opening = true;
     widget.onOpening(true);
+    final audio = PracticeAudioCaptureScope.referenceOwnerOf(context);
     try {
       if (widget.listen.busy) await widget.listen.stop();
       final micClosed = await widget.c.microphoneClosed();
+      if (!(await audio?.audioClosed() ?? true)) return;
       // These were awaits: nothing may have changed meanwhile.
       final life = WidgetsBinding.instance.lifecycleState;
       if (!mounted ||

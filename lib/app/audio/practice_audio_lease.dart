@@ -181,6 +181,9 @@ final class PracticeAudioLease {
   /// and opens nothing, but native still works on the close and asked for no
   /// retry, so its own all-clear lifts the block. Every other block is sticky.
   Object? _lateClose;
+
+  /// The late close was asked for by [recover], see [_retryReceipt].
+  bool _lateRetry = false;
   bool get closingLate =>
       phase == PracticeAudioLeasePhase.blockedUnconfirmed &&
       (_isolateOwner ?? this)._lateClose != null;
@@ -359,9 +362,12 @@ final class PracticeAudioLease {
     late NativeAllAudioState preflight;
     try {
       preflight = await _native(_port.readAllAudioState);
+      // A microphone that has just been stopped may still be closing.
+      final closing = preflight.inputPhase == 'closing';
+      if (closing) preflight = await _settleClosing(preflight);
       _lastNativeState = preflight;
       if (!preflight.allClear) {
-        _block();
+        closing ? _blockAfter(preflight) : _block();
         return const PracticeAudioAcquireResult._(
           PracticeAudioAcquireStatus.blockedUnconfirmed,
           null,
@@ -592,10 +598,11 @@ final class PracticeAudioLease {
   }
 
   /// A non-video close that native still works on and that needs no retry.
-  static bool _stillClosing(NativeAllAudioState s) =>
+  /// During a [retry] iOS keeps saying that one is required until it is done.
+  static bool _stillClosing(NativeAllAudioState s, {bool retry = false}) =>
       !s.allClear &&
       s.nativeOperationInFlight &&
-      !s.requiresExplicitRetry &&
+      (retry || !s.requiresExplicitRetry) &&
       s.activeSide != PracticeAudioSide.video;
 
   /// Whether [fresh] can speak for the close that [before] belongs to. A newer
@@ -610,11 +617,12 @@ final class PracticeAudioLease {
   /// [receipt] itself, or the first fresh state of the same owner in which
   /// a non-video close is no longer in flight (bounded by [closeSettle]).
   Future<NativeAllAudioState> _settleClosing(
-    NativeAllAudioState receipt,
-  ) async {
+    NativeAllAudioState receipt, {
+    bool retry = false,
+  }) async {
     var state = receipt;
     var waited = Duration.zero;
-    while (_stillClosing(state) && waited < closeSettle) {
+    while (_stillClosing(state, retry: retry) && waited < closeSettle) {
       await Future<void>.delayed(closeSettlePoll);
       waited += closeSettlePoll;
       final fresh = await _native(_port.readAllAudioState);
@@ -626,12 +634,13 @@ final class PracticeAudioLease {
 
   /// Blocks because of [state]: until native has closed when it still works on
   /// it, for good otherwise.
-  void _blockAfter(NativeAllAudioState state) =>
-      _stillClosing(state) ? _blockLate() : _block();
+  void _blockAfter(NativeAllAudioState state, {bool retry = false}) =>
+      _stillClosing(state, retry: retry) ? _blockLate(retry: retry) : _block();
 
-  void _blockLate() {
+  void _blockLate({bool retry = false}) {
     _phase = PracticeAudioLeasePhase.blockedUnconfirmed;
     if (_lateClose != null) return;
+    _lateRetry = retry;
     final late = _lateClose = Object();
     unawaited(_followLateClose(late));
   }
@@ -643,13 +652,22 @@ final class PracticeAudioLease {
     }
   }
 
+  /// A retry that ended after its own reply. The channel gives up a failed
+  /// fence only for a retry that answers "closed", so it is asked once more;
+  /// native has nothing left to close then.
+  Future<NativeAllAudioState> _retryReceipt(NativeAllAudioState clear) =>
+      _native(() => _port.recoverAll(clear.stateRevision));
+
   /// Only reads, one call at a time, and leaves a running fence alone.
   Future<void> _readLateClose(Object late) async {
     bool over() => !identical(_lateClose, late) || _fencingActive;
     if (over() || _nativePending != 0) return;
-    final NativeAllAudioState fresh;
+    NativeAllAudioState fresh;
     try {
       fresh = await _native(_port.readAllAudioState);
+      if (_lateRetry && fresh.allClear && !over()) {
+        fresh = await _retryReceipt(fresh);
+      }
     } on TimeoutException {
       return; // The next read waits for this reply.
     } on Object {
@@ -662,7 +680,9 @@ final class PracticeAudioLease {
       return _endLateClose(confirmed: false);
     }
     _lastNativeState = fresh;
-    if (!_stillClosing(fresh)) _endLateClose(confirmed: fresh.allClear);
+    if (!_stillClosing(fresh, retry: _lateRetry)) {
+      _endLateClose(confirmed: fresh.allClear);
+    }
   }
 
   void _endLateClose({required bool confirmed}) {
@@ -872,11 +892,11 @@ final class PracticeAudioLease {
     if (_phase != PracticeAudioLeasePhase.blockedUnconfirmed) {
       return Future.value(PracticeAudioReleaseStatus.busy);
     }
+    final late = _lateClose;
+    if (late != null) return _awaitLateClose(late);
     if (_nativePending != 0) {
       return Future.value(PracticeAudioReleaseStatus.pendingNative);
     }
-    final late = _lateClose;
-    if (late != null) return _awaitLateClose(late);
     ++_contextEpoch;
     ++_isolateEpoch;
     ++_generation;
@@ -896,8 +916,9 @@ final class PracticeAudioLease {
     if (_phase != PracticeAudioLeasePhase.blockedUnconfirmed) {
       return PracticeAudioReleaseStatus.confirmedClosed;
     }
-    return _lateClose == null
-        ? recover()
+    if (_lateClose == null) return recover();
+    return _nativePending != 0
+        ? PracticeAudioReleaseStatus.pendingNative
         : PracticeAudioReleaseStatus.blockedUnconfirmed;
   }
 
@@ -921,12 +942,16 @@ final class PracticeAudioLease {
         }
         _lastNativeState = before;
         // The retry may close on the native worker again, like closeAll.
-        final receipt = await _settleClosing(
-          await _native(() => _port.recoverAll(before.stateRevision)),
+        final reply = await _native(
+          () => _port.recoverAll(before.stateRevision),
         );
+        var receipt = await _settleClosing(reply, retry: true);
+        if (receipt.allClear && !reply.allClear) {
+          receipt = await _retryReceipt(receipt);
+        }
         _lastNativeState = receipt;
         if (!receipt.allClear) {
-          _blockAfter(receipt);
+          _blockAfter(receipt, retry: true);
           return false;
         }
       } else {
