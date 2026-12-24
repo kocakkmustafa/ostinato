@@ -1047,7 +1047,6 @@
 "8d01e5e9249a6e13":"O que esta página oferece",
 "8da7c231217a2f9a":"Tentar novamente",
 "8ea264946d750ee2":"AULAS",
-"8fa8b4d67d64e4b2":"Sua referência de comparação",
 "90dc55e8e8a7e604":"Conferi e posso praticar",
 "9185fe0716531d53":"Os cotovelos e antebraços dos professores da referência variam de 20 a 77 graus. Uma tolerância baseada nessa variação quase não classificaria nada como erro; uma mais estreita classificaria estilo comum como erro.",
 "944723dd7ab54e4b":"Se a sala está silenciosa e sua voz forte o suficiente para avaliar. A condição que recusa em vez de adivinhar foi construída e testada em gravações, mas não há entrada de microfone nestas aulas de postura, então nunca roda na sua sala. A checagem de preparação diz o mesmo com suas palavras e não mostra barra de progresso para uma captura que não acontece.",
@@ -2472,6 +2471,9 @@
 "729edb2cedf471df":"Apagar os resumos da câmera",
 "7e5c6f86a4be3266":"Apaga deste celular os resumos da câmera salvos da aula sobre como se sentar. Cada conta, e a prática sem conta, tem seus próprios resumos: só os atuais são apagados. Seu progresso nas aulas continua. Isso não pode ser desfeito.",
 "d40ba5baea456ed8":"Resumos da câmera apagados.",
-"69b1322b36d9fdaf":"Não foi possível apagar os resumos da câmera. Tente de novo."
+"69b1322b36d9fdaf":"Não foi possível apagar os resumos da câmera. Tente de novo.",
+"94000d2aa0512b0d":"Compartilhar quatro eventos de uso com a Yula Lab",
+"a1505e3dbf71f37e":"Desativado por padrão. Quando ativado, o app avisa a Yula Lab que uma de quatro coisas aconteceu: você terminou sua primeira lição, abriu o app no sétimo dia depois dela, uma assinatura que você escolheu começou ou “Restaurar compras” trouxe uma assinatura de volta. Cada mensagem leva o nome do evento, o nome e a versão do app, iOS ou Android, e um código aleatório que é gerado de novo a cada vez que o app é iniciado do zero e nunca é salvo. Nenhum dado de conta, lição, resultado ou gravação é enviado. Neste aparelho, o app guarda o dia da sua primeira lição até você abrir o app de novo nesse sétimo dia ou depois, e uma nota para não contar uma primeira lição outra vez. Desativar esta opção apaga os dois. O que não puder ser enviado naquele momento não é enviado depois. Esta escolha é separada dos relatórios de falhas.",
+"c99d0cec2939fd7f":"Só para pessoas de 18 anos ou mais que entraram na conta. Ao sair ou trocar de conta, a opção é desativada."
 }
 }

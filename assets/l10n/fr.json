@@ -1047,7 +1047,6 @@
 "8d01e5e9249a6e13":"Ce que propose cette page",
 "8da7c231217a2f9a":"Réessayer",
 "8ea264946d750ee2":"LEÇONS",
-"8fa8b4d67d64e4b2":"La base de comparaison de ta mesure",
 "90dc55e8e8a7e604":"J'ai vérifié et je peux pratiquer",
 "9185fe0716531d53":"Les angles de coudes et d'avant-bras des professeurs de notre référence s'étalent de 20 à 77 degrés. Une tolérance fondée sur cette étendue ne considérerait presque rien comme une erreur ; une plus étroite traiterait le style ordinaire comme une erreur.",
 "944723dd7ab54e4b":"La pièce est-elle assez calme et ta voix assez forte pour permettre une évaluation ? La condition qui refuse au lieu de deviner est construite et testée sur des enregistrements, mais ces leçons de posture n'utilisent pas le microphone ; elle ne s'exécute donc jamais dans ta pièce. La vérification d'installation le dit aussi et n'affiche aucune barre de progression pour une capture qui n'a pas lieu.",
@@ -2472,6 +2471,9 @@
 "729edb2cedf471df":"Supprimer les résumés caméra",
 "7e5c6f86a4be3266":"Supprime de ce téléphone les résumés caméra enregistrés de la leçon sur la position assise. Chaque compte, ainsi que la pratique sans compte, a ses propres résumés : seuls ceux en cours d’utilisation sont supprimés. Ta progression reste. C’est irréversible.",
 "d40ba5baea456ed8":"Résumés caméra supprimés.",
-"69b1322b36d9fdaf":"Impossible de supprimer les résumés caméra. Réessaie."
+"69b1322b36d9fdaf":"Impossible de supprimer les résumés caméra. Réessaie.",
+"94000d2aa0512b0d":"Partager quatre événements d’utilisation avec Yula Lab",
+"a1505e3dbf71f37e":"Désactivé par défaut. Lorsque c’est activé, l’app indique à Yula Lab qu’une de ces quatre choses s’est produite : tu as terminé ta première leçon, tu as ouvert l’app le septième jour après celle-ci, un abonnement que tu as choisi a commencé, ou « Restaurer les achats » a rétabli un abonnement. Chaque message contient le nom de l’événement, le nom et la version de l’app, iOS ou Android, et un code aléatoire, renouvelé à chaque démarrage de l’app et jamais enregistré. Aucune information de compte, aucune leçon, aucun résultat ni enregistrement n’est envoyé. Sur cet appareil, l’app garde le jour de ta première leçon jusqu’à ce que tu rouvres l’app ce septième jour ou plus tard, ainsi qu’une note pour ne pas compter une première leçon une nouvelle fois. Désactiver ce réglage efface les deux. Ce qui ne peut pas être envoyé à ce moment-là n’est pas envoyé plus tard. Ce choix est distinct des rapports de plantage.",
+"c99d0cec2939fd7f":"Réservé aux personnes connectées de 18 ans ou plus. La déconnexion ou le changement de compte désactive ce réglage."
 }
 }

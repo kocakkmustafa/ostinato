@@ -734,7 +734,6 @@
 "8ecb45b4bf554e20":"Identifica clavijas y objetivos sin girar nada; pide a una persona con experiencia que haga los ajustes si no estás seguro.",
 "8ef1bdbd79af1509":"Se interpreta la línea superior de TAB como la cuerda más grave.",
 "8fa28c2d0dcce756":"Ubica los números de las seis cuerdas y sus nombres de afinación sin un diagrama.",
-"8fa8b4d67d64e4b2":"Con qué se compara la medición",
 "8fba99e24417445e":"Observa un problema y compara la misma tarea",
 "908391bd5a1833d7":"Compara G mayor con G menor o B mayor con B menor por la tercera que cambia, además del parecido de las posiciones de mano.",
 "909591e36c535956":"Haz una pausa si aparece incomodidad en mano, cuello u hombro, hormigueo o molestia auditiva; busca orientación individual si persisten los síntomas.",
@@ -2472,6 +2471,9 @@
 "729edb2cedf471df":"Borrar los resúmenes de cámara",
 "7e5c6f86a4be3266":"Borra de este teléfono los resúmenes de cámara guardados de la lección de sentarse. Cada cuenta, y la práctica sin cuenta, tiene sus propios resúmenes: solo se borran los actuales. Tu progreso en las lecciones se conserva. No se puede deshacer.",
 "d40ba5baea456ed8":"Resúmenes de cámara borrados.",
-"69b1322b36d9fdaf":"No se pudieron borrar los resúmenes de cámara. Inténtalo de nuevo."
+"69b1322b36d9fdaf":"No se pudieron borrar los resúmenes de cámara. Inténtalo de nuevo.",
+"94000d2aa0512b0d":"Compartir cuatro eventos de uso con Yula Lab",
+"a1505e3dbf71f37e":"Desactivado por defecto. Si está activado, la app le avisa a Yula Lab que ocurrió una de cuatro cosas: terminaste tu primera lección, abriste la app el séptimo día después de ella, comenzó una suscripción que elegiste o “Restaurar compras” recuperó una membresía. Cada mensaje lleva el nombre del evento, el nombre y la versión de la app, iOS o Android, y un código aleatorio que se genera de nuevo cada vez que la app se inicia desde cero y nunca se guarda. No se envía ningún dato de cuenta, lección, resultado ni grabación. En este dispositivo, la app guarda el día de tu primera lección hasta que vuelvas a abrir la app ese séptimo día o después, y una nota para no contar otra vez una primera lección. Al desactivar esta opción se borran ambas cosas. Lo que no se pueda enviar en ese momento no se envía después. Esta elección es independiente de los informes de fallas.",
+"c99d0cec2939fd7f":"Solo para personas de 18 años o más que hayan iniciado sesión. Al cerrar sesión o cambiar de cuenta, se desactiva."
 }
 }

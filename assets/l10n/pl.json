@@ -743,7 +743,6 @@
 "8ecb45b4bf554e20":"Rozpoznaj klucze i cele bez obracania czegokolwiek; przy niepewności poproś doświadczoną osobę o regulację.",
 "8ef1bdbd79af1509":"Górna linia TAB jest traktowana jako najniżej brzmiąca struna.",
 "8fa28c2d0dcce756":"Znajdź numery sześciu strun i ich nazwy stroju bez schematu.",
-"8fa8b4d67d64e4b2":"Z czym porównujemy pomiar",
 "8fba99e24417445e":"Zaobserwuj jeden problem i porównaj to samo zadanie",
 "903ebaad94274794":"Wczytywanie wyglądu…",
 "908391bd5a1833d7":"Porównaj G-dur z g-moll albo durowy B (H) z molowym B (H) przez zmienioną tercję, nie tylko podobieństwo chwytu.",
@@ -2484,6 +2483,9 @@
 "729edb2cedf471df":"Usuń podsumowania z kamery",
 "7e5c6f86a4be3266":"Usuwa z tego telefonu zapisane podsumowania z kamery z lekcji o siedzeniu. Każde konto oraz ćwiczenie bez konta ma własne podsumowania: usuwane są tylko te używane teraz. Postępy w lekcjach pozostają. Nie można tego cofnąć.",
 "d40ba5baea456ed8":"Podsumowania z kamery usunięte.",
-"69b1322b36d9fdaf":"Nie udało się usunąć podsumowań z kamery. Spróbuj ponownie."
+"69b1322b36d9fdaf":"Nie udało się usunąć podsumowań z kamery. Spróbuj ponownie.",
+"94000d2aa0512b0d":"Udostępniaj Yula Lab cztery zdarzenia użycia",
+"a1505e3dbf71f37e":"Domyślnie wyłączone. Gdy opcja jest włączona, aplikacja informuje Yula Lab, że zdarzyła się jedna z czterech rzeczy: ukończono pierwszą lekcję, otwarto aplikację siódmego dnia po niej, rozpoczęła się wybrana przez Ciebie subskrypcja albo „Przywróć zakupy” przywróciło członkostwo. Każda wiadomość zawiera nazwę zdarzenia, nazwę i wersję aplikacji, iOS lub Android oraz losowy kod, który jest tworzony na nowo przy każdym uruchomieniu aplikacji i nigdy nie jest zapisywany. Nie są wysyłane dane konta, lekcje, wyniki ani nagrania. Na tym urządzeniu aplikacja przechowuje dzień Twojej pierwszej lekcji, dopóki nie otworzysz aplikacji ponownie tego siódmego dnia lub później, oraz notatkę, aby nie liczyć pierwszej lekcji jeszcze raz. Wyłączenie tej opcji usuwa jedno i drugie. To, czego nie da się wysłać w danej chwili, nie zostanie wysłane później. Ten wybór jest niezależny od raportów o awariach.",
+"c99d0cec2939fd7f":"Tylko dla zalogowanych osób, które mają co najmniej 18 lat. Wylogowanie lub zmiana konta wyłącza tę opcję."
 }
 }
