@@ -931,48 +931,56 @@ void main() {
     });
   }
 
-  _case('O2-057 practice: Play right after the clip has ended by itself: no '
-      'question over the page of a slow close', (tester) async {
-    final listen = ReferenceListenController(
-      render: (score, bpm) async => renderReferencePassage(
-        score,
-        bpm: bpm,
-        sampleRate: kReferenceSampleRate,
-      ),
-    );
-    final phone = await _open(
-      tester,
-      () => _practice(listen: listen),
-      output: true,
-    );
-    phone
-      ..clipClose = const Duration(seconds: 8)
-      ..permissionWindow(PermissionStatus.granted);
-    await tester.tap(
-      find.byWidgetPredicate((w) => '${w.key}'.contains('reference-listen-')),
-    );
-    await tester.pump(const Duration(milliseconds: 100));
-    expect(listen.state, ReferenceListenState.playing);
-    unawaited(listen.stop());
-    await tester.pump(const Duration(milliseconds: 100));
-    expect(listen.busy, isFalse);
+  for (final (name, close, late) in [
+    ('a usual', const Duration(milliseconds: 300), false),
+    ('a slow', const Duration(seconds: 8), true),
+  ]) {
+    _case('O2-057 practice: Play right after the clip has ended by itself, '
+        '$name close: one question, never over the page', (tester) async {
+      final listen = ReferenceListenController(
+        render: (score, bpm) async => renderReferencePassage(
+          score,
+          bpm: bpm,
+          sampleRate: kReferenceSampleRate,
+        ),
+      );
+      final phone = await _open(
+        tester,
+        () => _practice(listen: listen),
+        output: true,
+      );
+      phone
+        ..clipClose = close
+        ..permissionWindow(PermissionStatus.granted);
+      await tester.tap(
+        find.byWidgetPredicate((w) => '${w.key}'.contains('reference-listen-')),
+      );
+      await tester.pump(const Duration(milliseconds: 100));
+      expect(listen.state, ReferenceListenState.playing);
+      unawaited(listen.stop());
+      await tester.pump(const Duration(milliseconds: 100));
+      expect(listen.busy, isFalse);
 
-    await _tap(tester, 'practice-start');
-    await _settle(tester);
-    await _settle(tester);
-    expect(find.byType(PracticeLoopScreen), findsNothing);
-    expect(phone.windows, 0);
-    await tester.pump(const Duration(seconds: 8));
-    await _settle(tester);
-    expect(find.byType(PracticeLoopScreen), findsOneWidget);
-    expect(find.byKey(const Key('practice-failure-action')), findsNothing);
-    await _tap(tester, 'practice-start');
-    await _settle(tester);
-    expect(phone.windows, 1);
-    expect(phone.starts, ['playAndRecord']);
-    await _close(tester);
-    listen.dispose();
-  });
+      await _tap(tester, 'practice-start');
+      expect(phone.windows, 0, reason: 'the clip is still closing');
+      await _settle(tester);
+      if (late) {
+        await _settle(tester);
+        expect(find.byType(PracticeLoopScreen), findsNothing);
+        expect(phone.windows, 0);
+        await tester.pump(close);
+        await _settle(tester);
+        expect(find.byType(PracticeLoopScreen), findsOneWidget);
+        expect(find.byKey(const Key('practice-failure-action')), findsNothing);
+        await _tap(tester, 'practice-start');
+        await _settle(tester);
+      }
+      expect(phone.windows, 1);
+      expect(phone.starts, ['playAndRecord']);
+      await _close(tester);
+      listen.dispose();
+    });
+  }
 
   _case('O2-057 first three minutes: no question while the clip closes', (
     tester,

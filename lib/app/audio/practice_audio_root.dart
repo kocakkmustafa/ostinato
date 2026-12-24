@@ -427,18 +427,27 @@ final class PracticeAudioRootOwner {
   /// O2-057: waits for a sound that is closing right now. False: the app shows
   /// or is about to show that page; no system question or camera over it.
   Future<bool> audioClosed() async {
-    try {
-      if (_closing) await _lastFence?.timeout(captureReadTimeout);
-    } on Object {
-      // Not closed in time: decided by the state below.
+    const poll = Duration(milliseconds: 50);
+    var waited = Duration.zero;
+    while (!_disposed && !blocked && _closing && waited < captureReadTimeout) {
+      await Future<void>.delayed(poll);
+      waited += poll;
     }
     return !_disposed && !_closing && !blocked;
   }
 
+  /// Also a clip that is still opening: a stop at that moment closes it as
+  /// soon as it is open.
   bool get _closing =>
       _barrier ||
+      _lease.phase == PracticeAudioLeasePhase.openingOutput ||
       _lease.phase == PracticeAudioLeasePhase.closingOutput ||
       _lease.phase == PracticeAudioLeasePhase.closingInput;
+
+  /// The page stays while its retry works: an app mounted in the middle would
+  /// send a screen change into that retry and block it again.
+  bool get showsBlocked =>
+      blocked || _lease.phase == PracticeAudioLeasePhase.recovering;
   bool get recovering => _recovering;
   bool get nativeReplyPending =>
       _lastRecoveryStatus == PracticeAudioReleaseStatus.pendingNative;
@@ -735,7 +744,7 @@ final class PracticeAudioRootOwner {
     return () async {
       try {
         await () async {
-          if (_closing) await _lastFence;
+          await audioClosed();
           await arbiter.readAllAudioState();
         }().timeout(captureReadTimeout);
       } on Object {
@@ -1184,6 +1193,7 @@ class _OstinatoAudioRootState extends State<OstinatoAudioRoot>
     with WidgetsBindingObserver {
   late final PracticeAudioRootOwner _owner;
   late final PracticeAudioNavigatorHost _navigatorHost;
+  bool _appUp = true;
 
   @override
   void initState() {
@@ -1252,12 +1262,14 @@ class _OstinatoAudioRootState extends State<OstinatoAudioRoot>
 
   @override
   Widget build(BuildContext context) {
-    final blocked = _owner.blocked;
+    final blocked = _owner.showsBlocked;
     // A late close ends by itself: the app waits under the page and the
-    // learner is back in the same place. Any other block takes it down.
-    final app = blocked && !_owner.closingLate
-        ? null
-        : widget.builder?.call(_navigatorHost) ?? widget.child!;
+    // learner is back in the same place. Any other block takes it down, and
+    // it comes back only when the block is over.
+    _appUp = !blocked || (_appUp && _owner.closingLate);
+    final app = _appUp
+        ? widget.builder?.call(_navigatorHost) ?? widget.child!
+        : null;
     return Stack(
       alignment: Alignment.topLeft,
       fit: StackFit.expand,

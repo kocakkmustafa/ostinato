@@ -538,7 +538,13 @@ void main() {
       await tester.pump();
     }
 
-    Future<void> endClip(WidgetTester tester, _Slow slow) async {
+    Future<void> endClip(
+      WidgetTester tester,
+      PracticeAudioLease lease, {
+      String clip = 'clip',
+      Future<void> Function()? ready,
+      VoidCallback? closing,
+    }) async {
       tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
       final user = ValueNotifier<String?>(null);
       final phase = ValueNotifier(MotionIdentityPhase.signedOut);
@@ -548,7 +554,7 @@ void main() {
         OstinatoAudioRoot(
           userId: user,
           phase: phase,
-          testLease: slow.lease,
+          testLease: lease,
           allowTestAcquisition: true,
           onTestOwnerCreated: (created) => owner = created,
           builder: (host) => host.wrap(
@@ -566,14 +572,16 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.text('step 0'));
       await tester.pump();
+      await ready?.call();
       final opened = await owner.acquire(
         owner.grantFor(owner.topRoute!)!,
         PracticeAudioSide.output,
-        assetId: 'clip',
+        assetId: clip,
       );
       ticket = opened.ticket!;
       final released = owner.release(ticket);
       await tester.pump(const Duration(milliseconds: 10));
+      closing?.call();
       for (var i = 0; i < 10; i++) {
         await tester.pump(_ms20);
       }
@@ -587,10 +595,12 @@ void main() {
       tester,
     ) async {
       final slow = _Slow();
-      await endClip(tester, slow);
+      await endClip(tester, slow.lease);
       // "Back" under the page leaves no screen unseen.
+      final place = owner.topRoute;
       expect(await tester.binding.handlePopRoute(), isTrue);
       await tester.pump();
+      expect(owner.topRoute, same(place));
       slow.closing = false;
       await tester.pump(const Duration(milliseconds: 50));
       await shown(tester);
@@ -603,7 +613,7 @@ void main() {
 
     testWidgets('a close that fails after all keeps the page', (tester) async {
       final slow = _Slow();
-      await endClip(tester, slow);
+      await endClip(tester, slow.lease);
       slow.port.requireExplicitRetryWithoutLeaseForTest();
       slow.closing = false;
       await tester.pump(const Duration(milliseconds: 50));
@@ -617,11 +627,82 @@ void main() {
       await tester.pumpAndSettle();
     });
 
+    for (final (name, polls) in [('usual', 2), ('slow', 12)]) {
+      testWidgets('a retry of a failed stop, $name: the app comes back once, '
+          'after it', (tester) async {
+        final native = _Native()..stopFails = true;
+        await endClip(
+          tester,
+          native.lease,
+          clip: 'ref-1',
+          ready: () async {
+            await (native.lease.port as NativeAudioArbiterChannel)
+                .stageReference(Float32List(1), 44100);
+          },
+          closing: native.finish,
+        );
+        native.stopFails = false;
+        await tester.tap(find.byKey(_recover));
+        for (var i = 0; i < polls; i++) {
+          await tester.pump(_ms20);
+        }
+        expect(find.byKey(_recover), findsOneWidget);
+        expect(find.text('step 0', skipOffstage: false), findsNothing);
+        native.finish();
+        for (var i = 0; i < 5; i++) {
+          await tester.pump(_ms20);
+        }
+        await shown(tester);
+        expect(find.byKey(_recover), findsNothing);
+        expect(find.text('step 0'), findsOneWidget);
+        expect(owner.blocked, isFalse);
+        expect(owner.grantFor(owner.topRoute!), isNotNull);
+        await tester.pumpWidget(const SizedBox());
+        await tester.pumpAndSettle();
+      });
+    }
+
+    testWidgets('a clip that is closing or still opening is waited for', (
+      tester,
+    ) async {
+      final slow = _Slow()..closes = false;
+      final user = ValueNotifier<String?>(null);
+      final phase = ValueNotifier(MotionIdentityPhase.signedOut);
+      addTearDown(user.dispose);
+      addTearDown(phase.dispose);
+      final audio = PracticeAudioRootOwner(
+        userId: user,
+        phase: phase,
+        lease: slow.lease,
+        allowAcquisition: true,
+        initialLifecycleState: AppLifecycleState.resumed,
+      );
+      expect(await audio.audioClosed(), isTrue);
+      final opened = slow.acquire();
+      expect(slow.lease.phase, PracticeAudioLeasePhase.openingOutput);
+      final asked = <bool>[];
+      unawaited(audio.audioClosed().then(asked.add));
+      slow.closes = true;
+      final closed = opened.then((o) => slow.lease.release(o.ticket!));
+      await tester.pump(_ms20);
+      expect(slow.lease.phase, PracticeAudioLeasePhase.closingOutput);
+      expect(asked, isEmpty);
+      await tester.pump(const Duration(milliseconds: 40));
+      expect(asked, isEmpty);
+      slow.closing = false;
+      await tester.pump(_ms20);
+      await tester.pump(const Duration(milliseconds: 50));
+      expect(await closed, PracticeAudioReleaseStatus.confirmedClosed);
+      expect(asked, [true]);
+      audio.dispose();
+      await tester.pumpAndSettle();
+    });
+
     testWidgets('a slow close ends quietly after the app is gone', (
       tester,
     ) async {
       final slow = _Slow();
-      await endClip(tester, slow);
+      await endClip(tester, slow.lease);
       await tester.pumpWidget(const SizedBox());
       for (var i = 0; i < 20; i++) {
         await tester.pump(_ms20);
