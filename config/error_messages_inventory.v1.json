@@ -37,40 +37,40 @@
   },
   {
    "class": "microphone",
-   "id": "cea0ad6272b67875",
+   "id": "de75f3b07683e634",
    "sources": [
     "lib/app/tuner/tuner_copy.dart",
     "lib/app/practice/setup/setup_wizard_screen.dart"
    ],
    "what": "Microphone access is off",
-   "action": "allow it in Settings"
+   "action": "allow it in the phone's settings"
   },
   {
    "class": "microphone",
-   "id": "1b69de14b6c12434",
+   "id": "c273d895afff5f1c",
    "sources": [
     "lib/app/practice/loop/hearing_hint_copy.dart"
    ],
    "what": "Microphone access is off",
-   "action": "allow it in Settings"
+   "action": "allow it in the phone's settings"
   },
   {
    "class": "microphone",
-   "id": "8c3400426e2fc91a",
+   "id": "2f56e409fc5782cd",
    "sources": [
     "lib/app/screens/guitar_note_observation_screen.dart"
    ],
    "what": "Microphone access is off",
-   "action": "allow it in Settings"
+   "action": "allow it in the phone's settings"
   },
   {
    "class": "microphone",
-   "id": "1817e5b42317b232",
+   "id": "013d7f8303107c26",
    "sources": [
     "lib/app/stage/stage_copy.dart"
    ],
    "what": "The microphone is not allowed",
-   "action": "allow it in Settings"
+   "action": "allow it in the phone's settings"
   },
   {
    "class": "microphone",

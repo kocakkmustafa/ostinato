@@ -78,7 +78,10 @@ abstract final class ProgressSyncCopy {
     'Bu telefonda, ilerlemesi hesabından silinmiş dersler için hesabında olmayan sonuçlar var. Ders: {v0}. Sen karar verene kadar gönderilmezler.',
   );
   static const UiCopy olderKeep = ('Add them to my account', 'Hesabıma ekle');
-  static const UiCopy olderDrop = ('Delete them from this phone', 'Bu telefondan sil');
+  static const UiCopy olderDrop = (
+    'Delete them from this phone',
+    'Bu telefondan sil',
+  );
   static const UiCopy olderDropConfirm = (
     'Deletes these results from this phone. They are not in your account, and this cannot be undone.',
     'Bu sonuçları bu telefondan siler. Hesabında yoklar ve bu işlem geri alınamaz.',
@@ -102,8 +105,8 @@ abstract final class ProgressSyncCopy {
 
   /// Shown only while `ostinatoVoiceAvailable` is true (`docs/openings/README.md`).
   static const UiCopy resetEverywhereBodyVoice = (
-    'Deletes your lesson progress, self-checks and passed test parts from this phone, from your account and from your other phones that sync. The ear-training weak points, the bar waiting to be played again, the camera summaries of the sitting lesson and the speaking pitch, the range and the age answer saved for the voice course are deleted from this phone too. If singing is closed, for example for a rest, the reset does not open it earlier. This cannot be undone. Your account itself stays.',
-    'Ders ilerlemeni, öz-kontrollerini ve geçtiğin test bölümlerini bu telefondan, hesabından ve eşitlenen diğer telefonlarından siler. Kulak eğitimindeki zayıf noktaların, yeniden çalınmayı bekleyen ölçü, oturuş dersinin kamera özetleri ve ses kursu için kaydedilen konuşma perden, ses aralığın ve yaş yanıtın da bu telefondan silinir. Söyleme şu an kapalıysa, örneğin dinlenme için, sıfırlama onu daha erken açmaz. Bu işlem geri alınamaz. Hesabının kendisi kalır.',
+    'Deletes your lesson progress, self-checks and passed test parts from this phone, from your account and from your other phones that sync. The ear-training weak points, the bar waiting to be played again, the camera summaries of the sitting lesson and the comfortable pitch, the speaking pitch, the range and the age answer saved for the voice course are deleted from this phone too. If singing is closed, for example for a rest, the reset does not open it earlier. This cannot be undone. Your account itself stays.',
+    'Ders ilerlemeni, öz-kontrollerini ve geçtiğin test bölümlerini bu telefondan, hesabından ve eşitlenen diğer telefonlarından siler. Kulak eğitimindeki zayıf noktaların, yeniden çalınmayı bekleyen ölçü, oturuş dersinin kamera özetleri ve ses kursu için kaydedilen rahat perden, konuşma perden, ses aralığın ve yaş yanıtın da bu telefondan silinir. Söyleme şu an kapalıysa, örneğin dinlenme için, sıfırlama onu daha erken açmaz. Bu işlem geri alınamaz. Hesabının kendisi kalır.',
   );
 
   /// The same answer, given to [resetQuestion]: practice after the reset stays.

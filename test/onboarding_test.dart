@@ -173,11 +173,7 @@ void main() {
           findsNothing,
         );
         expect(
-          find.textContaining(
-            language == 'tr'
-                ? 'Ham video'
-                : 'Raw video',
-          ),
+          find.textContaining(language == 'tr' ? 'Ham video' : 'Raw video'),
           findsNothing,
         );
         expect(tester.takeException(), isNull);
@@ -216,38 +212,31 @@ void main() {
       expect(t.takeException(), isNull);
     });
 
-    testWidgets(
-      'tek perde: tek dokunuşla işaret KAYDEDİLİR, sahne açılır',
-      (WidgetTester t) async {
-        final InMemoryOnboardingStore store = InMemoryOnboardingStore();
-        await boot(t, store);
+    testWidgets('tek perde: tek dokunuşla işaret KAYDEDİLİR, sahne açılır', (
+      WidgetTester t,
+    ) async {
+      final InMemoryOnboardingStore store = InMemoryOnboardingStore();
+      await boot(t, store);
 
-        expect(
-          find.byKey(const Key('onboarding-welcome-title')),
-          findsOneWidget,
-        );
-        expect(find.byKey(const Key('onboarding-scope-title')), findsNothing);
-        expect(
-          find.byKey(const Key('onboarding-sensors-title')),
-          findsOneWidget,
-        );
-        expect(
-          store.markCalls,
-          0,
-          reason: 'işaret ancak kullanıcı akışı kapatınca yazılmalı',
-        );
+      expect(find.byKey(const Key('onboarding-welcome-title')), findsOneWidget);
+      expect(find.byKey(const Key('onboarding-scope-title')), findsNothing);
+      expect(find.byKey(const Key('onboarding-sensors-title')), findsOneWidget);
+      expect(
+        store.markCalls,
+        0,
+        reason: 'işaret ancak kullanıcı akışı kapatınca yazılmalı',
+      );
 
-        await t.tap(find.byKey(const Key('onboarding-primary')));
-        await settle(t);
+      await t.tap(find.byKey(const Key('onboarding-primary')));
+      await settle(t);
 
-        expect(store.markCalls, 1);
-        await skipFirstMinutes(t);
-        await settleStageRoot(t);
+      expect(store.markCalls, 1);
+      await skipFirstMinutes(t);
+      await settleStageRoot(t);
       expect(find.byType(StageHomeScreen), findsOneWidget);
-        expect(find.byType(OnboardingScreen), findsNothing);
-        expect(t.takeException(), isNull);
-      },
-    );
+      expect(find.byType(OnboardingScreen), findsNothing);
+      expect(t.takeException(), isNull);
+    });
 
     testWidgets(
       'depo YAZAMASA bile aynı oturumda karşılama tekrar GÖSTERİLMEZ',
@@ -260,7 +249,7 @@ void main() {
         await settle(t);
         await skipFirstMinutes(t);
         await settleStageRoot(t);
-      expect(find.byType(StageHomeScreen), findsOneWidget);
+        expect(find.byType(StageHomeScreen), findsOneWidget);
         expect(t.takeException(), isNull);
       },
     );
@@ -301,10 +290,7 @@ void main() {
             final String d = (w.data ?? '').toLowerCase();
             return d == en.toLowerCase() || d == tr.toLowerCase();
           });
-      expect(
-        shown('Sensors and your data', 'Sensörler ve verilerin'),
-        isTrue,
-      );
+      expect(shown('Sensors and your data', 'Sensörler ve verilerin'), isTrue);
       expect(shown('Not a medical tool', 'Tıbbi araç değil'), isTrue);
       expect(find.textContaining('does not diagnose or treat'), findsOneWidget);
     });

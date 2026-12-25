@@ -167,7 +167,11 @@ class LessonScoredScreenRoute extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: <Widget>[
                     kicker(
-                      localized(context, 'About this page', 'Bu sayfa hakkında'),
+                      localized(
+                        context,
+                        'About this page',
+                        'Bu sayfa hakkında',
+                      ),
                     ),
                     const SizedBox(height: OstinatoSpace.sm),
                     Text(

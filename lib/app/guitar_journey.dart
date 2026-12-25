@@ -9,8 +9,7 @@ final class GuitarText {
   final String tr;
   final Map<String, Object?> values;
 
-  String of(BuildContext context) =>
-      localized(context, en, tr, values: values);
+  String of(BuildContext context) => localized(context, en, tr, values: values);
 
   factory GuitarText.fromJson(Map<String, dynamic> json) =>
       GuitarText(json['en'] as String, json['tr'] as String);

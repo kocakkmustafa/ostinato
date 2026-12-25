@@ -58,8 +58,9 @@ final RegExp _conditional = RegExp(
 );
 
 List<String> _uris(String raw) {
-  final String source =
-      raw.replaceAll(_blockComment, ' ').replaceAll(_lineComment, '');
+  final String source = raw
+      .replaceAll(_blockComment, ' ')
+      .replaceAll(_lineComment, '');
   return <String>[
     for (final RegExpMatch m in _directive.allMatches(source)) m.group(1)!,
     for (final RegExpMatch m in _conditional.allMatches(source)) m.group(1)!,
@@ -86,11 +87,12 @@ List<String> _fileViolations(String path, String source) {
   void bad(String uri, String rule) => out.add('$path: $rule → $uri');
 
   final RegExpMatch? pkgScope = RegExp(
-          r'^packages/([^/]+)/(lib|test|tool|bin|example|benchmark)/')
-      .firstMatch(path);
+    r'^packages/([^/]+)/(lib|test|tool|bin|example|benchmark)/',
+  ).firstMatch(path);
   // Kabuk tarafı: lib/ ile kökteki tool/ ve integration_test/ (aynı K-A).
-  final RegExpMatch? appScope =
-      RegExp(r'^(lib|tool|integration_test)/').firstMatch(path);
+  final RegExpMatch? appScope = RegExp(
+    r'^(lib|tool|integration_test)/',
+  ).firstMatch(path);
   final bool app = appScope != null;
   final bool pilot = path.startsWith('tools/dart_pilot/');
   if (!app && pkgScope == null && !pilot) return out;
@@ -99,8 +101,8 @@ List<String> _fileViolations(String path, String source) {
   final List<String> allowedPrefix = app
       ? (appScope.group(1) == 'lib' ? <String>['lib/'] : _appTree)
       : pilot
-          ? <String>['tools/dart_pilot/']
-          : <String>[pkgLib ? 'packages/$pkg/lib/' : 'packages/$pkg/'];
+      ? <String>['tools/dart_pilot/']
+      : <String>[pkgLib ? 'packages/$pkg/lib/' : 'packages/$pkg/'];
 
   if (pkg != null && !_packageCoreInLib.containsKey(pkg)) {
     out.add('$path: K-D paket sınır kuralı tanımsız ($pkg)');
@@ -163,9 +165,9 @@ List<String> _fileViolations(String path, String source) {
 }
 
 List<String> _violations(Map<String, String> files) => <String>[
-      for (final MapEntry<String, String> e in files.entries)
-        ..._fileViolations(e.key, e.value),
-    ];
+  for (final MapEntry<String, String> e in files.entries)
+    ..._fileViolations(e.key, e.value),
+];
 
 /// Taranan dosyalar. `OST_ARCH_ROOT` yalnız KASITLI-KIRMIZI kanıtı için ayrı
 /// bir kopyayı gösterir (CI'da tanımsızdır; varsayılan = depo kökü).
@@ -208,9 +210,9 @@ Map<String, String> _scan(String root) {
 }
 
 Set<String> _packageNames(String root) => <String>{
-      for (final FileSystemEntity e in Directory('$root/packages').listSync())
-        if (e is Directory) e.uri.pathSegments.where((s) => s.isNotEmpty).last,
-    };
+  for (final FileSystemEntity e in Directory('$root/packages').listSync())
+    if (e is Directory) e.uri.pathSegments.where((s) => s.isNotEmpty).last,
+};
 
 void main() {
   final String root = Platform.environment['OST_ARCH_ROOT'] ?? '.';
@@ -218,12 +220,16 @@ void main() {
   test('gerçek ağaç: lib ↔ packages ↔ Core import sınırları temiz', () {
     final Map<String, String> files = _scan(root);
     // Tarama boş kalıp sessizce geçmesin (dizin taşınırsa kırmızı).
-    expect(files.keys.where((String k) => k.startsWith('lib/app/')).length,
-        greaterThan(100));
+    expect(
+      files.keys.where((String k) => k.startsWith('lib/app/')).length,
+      greaterThan(100),
+    );
     for (final String p in _packageCoreInLib.keys) {
-      expect(files.keys.where((String k) => k.startsWith('packages/$p/lib/')),
-          isNotEmpty,
-          reason: '$p/lib taranmadı');
+      expect(
+        files.keys.where((String k) => k.startsWith('packages/$p/lib/')),
+        isNotEmpty,
+        reason: '$p/lib taranmadı',
+      );
     }
     final List<String> violations = _violations(files);
     expect(violations, isEmpty, reason: violations.join('\n'));
@@ -242,119 +248,201 @@ void main() {
     }
 
     test('K-A kabuk', () {
-      red('lib/app/x.dart',
-          "import 'package:ostinato_audio/src/pitch/yin.dart';", 'K-A');
-      red('lib/app/x.dart',
-          "import 'package:ostinato_posture/src/contract.dart';", 'K-A');
-      red('lib/app/x.dart',
-          "import 'package:motion_core/src/clock.dart';", 'K-A');
-      red('lib/app/x.dart',
-          "import 'package:motion_platform_signals/motion_platform_signals.dart';",
-          'K-A');
-      red('lib/app/x.dart',
-          "import 'package:ostinato_extra/ostinato_extra.dart';", 'K-A');
-      red('lib/app/x.dart', "import '../../../motion-core/a.dart';",
-          'dışına');
+      red(
+        'lib/app/x.dart',
+        "import 'package:ostinato_audio/src/pitch/yin.dart';",
+        'K-A',
+      );
+      red(
+        'lib/app/x.dart',
+        "import 'package:ostinato_posture/src/contract.dart';",
+        'K-A',
+      );
+      red(
+        'lib/app/x.dart',
+        "import 'package:motion_core/src/clock.dart';",
+        'K-A',
+      );
+      red(
+        'lib/app/x.dart',
+        "import 'package:motion_platform_signals/motion_platform_signals.dart';",
+        'K-A',
+      );
+      red(
+        'lib/app/x.dart',
+        "import 'package:ostinato_extra/ostinato_extra.dart';",
+        'K-A',
+      );
+      red('lib/app/x.dart', "import '../../../motion-core/a.dart';", 'dışına');
       red('lib/app/x.dart', "export 'file:///elsewhere/a.dart';", 'mutlak');
       red(
-          'lib/app/x.dart',
-          "import 'stub.dart'\n"
-              "    if (dart.library.io) 'package:motion_core/src/io.dart';",
-          'K-A');
+        'lib/app/x.dart',
+        "import 'stub.dart'\n"
+            "    if (dart.library.io) 'package:motion_core/src/io.dart';",
+        'K-A',
+      );
     });
 
     test('K-B paket lib', () {
-      red('packages/ostinato_audio/lib/a.dart',
-          "import 'package:ostinato/app/content.dart';", 'K-B');
-      red('packages/ostinato_audio/lib/a.dart',
-          "import 'package:ostinato_posture/ostinato_posture.dart';", 'K-B');
-      red('packages/ostinato_posture/lib/a.dart',
-          "import 'package:ostinato_audio/ostinato_audio.dart';", 'K-B');
-      red('packages/ostinato_audio/lib/a.dart',
-          "import 'package:flutter/widgets.dart';", 'K-B');
+      red(
+        'packages/ostinato_audio/lib/a.dart',
+        "import 'package:ostinato/app/content.dart';",
+        'K-B',
+      );
+      red(
+        'packages/ostinato_audio/lib/a.dart',
+        "import 'package:ostinato_posture/ostinato_posture.dart';",
+        'K-B',
+      );
+      red(
+        'packages/ostinato_posture/lib/a.dart',
+        "import 'package:ostinato_audio/ostinato_audio.dart';",
+        'K-B',
+      );
+      red(
+        'packages/ostinato_audio/lib/a.dart',
+        "import 'package:flutter/widgets.dart';",
+        'K-B',
+      );
       red('packages/ostinato_posture/lib/a.dart', "import 'dart:ui';", 'K-B');
-      red('packages/ostinato_audio/lib/a.dart',
-          "import 'package:motion_core/motion_core.dart';", 'K-B');
-      red('packages/ostinato_posture/lib/a.dart',
-          "import 'package:motion_camera/motion_camera.dart';", 'K-B');
-      red('packages/ostinato_posture/lib/a.dart',
-          "import 'package:motion_core/src/x.dart';", 'K-B');
-      red('packages/ostinato_audio/lib/a.dart',
-          "import '../../ostinato_posture/lib/ostinato_posture.dart';",
-          'dışına');
+      red(
+        'packages/ostinato_audio/lib/a.dart',
+        "import 'package:motion_core/motion_core.dart';",
+        'K-B',
+      );
+      red(
+        'packages/ostinato_posture/lib/a.dart',
+        "import 'package:motion_camera/motion_camera.dart';",
+        'K-B',
+      );
+      red(
+        'packages/ostinato_posture/lib/a.dart',
+        "import 'package:motion_core/src/x.dart';",
+        'K-B',
+      );
+      red(
+        'packages/ostinato_audio/lib/a.dart',
+        "import '../../ostinato_posture/lib/ostinato_posture.dart';",
+        'dışına',
+      );
     });
 
     test('K-C paket test/tool ve pilot', () {
-      red('packages/ostinato_audio/test/a_test.dart',
-          "import 'package:ostinato/app/content.dart';", 'K-C');
-      red('packages/ostinato_audio/tool/a.dart',
-          "import 'package:ostinato_posture/ostinato_posture.dart';", 'K-C');
-      red('tools/dart_pilot/bin/a.dart',
-          "import 'package:ostinato/app/content.dart';", 'K-C');
-      red('packages/ostinato_audio/test/a_test.dart',
-          "import 'package:motion_camera/motion_camera.dart';", 'K-C');
+      red(
+        'packages/ostinato_audio/test/a_test.dart',
+        "import 'package:ostinato/app/content.dart';",
+        'K-C',
+      );
+      red(
+        'packages/ostinato_audio/tool/a.dart',
+        "import 'package:ostinato_posture/ostinato_posture.dart';",
+        'K-C',
+      );
+      red(
+        'tools/dart_pilot/bin/a.dart',
+        "import 'package:ostinato/app/content.dart';",
+        'K-C',
+      );
+      red(
+        'packages/ostinato_audio/test/a_test.dart',
+        "import 'package:motion_camera/motion_camera.dart';",
+        'K-C',
+      );
     });
 
-    test('kaçırma biçimleri: satır içi ikinci import, yorum içi blok, tool/', () {
-      red(
+    test(
+      'kaçırma biçimleri: satır içi ikinci import, yorum içi blok, tool/',
+      () {
+        red(
           'lib/app/x.dart',
           "import 'package:ostinato_audio/ostinato_audio.dart'; "
               "import 'package:motion_platform_signals/x.dart';",
-          'K-A');
-      red(
+          'K-A',
+        );
+        red(
           'lib/app/x.dart',
           "/* eski */ import 'package:ostinato_posture/src/contract.dart';",
-          'K-A');
-      red('tool/replay.dart',
-          "import 'package:ostinato_audio/src/pitch/yin.dart';", 'K-A');
-      red('integration_test/boot_test.dart',
-          "import 'package:motion_core/src/clock.dart';", 'K-A');
-      red('packages/ostinato_audio/example/a.dart',
-          "import 'package:ostinato/app/content.dart';", 'K-C');
-      red('packages/ostinato_audio/benchmark/a.dart',
-          "import 'package:ostinato_posture/ostinato_posture.dart';", 'K-C');
-    });
+          'K-A',
+        );
+        red(
+          'tool/replay.dart',
+          "import 'package:ostinato_audio/src/pitch/yin.dart';",
+          'K-A',
+        );
+        red(
+          'integration_test/boot_test.dart',
+          "import 'package:motion_core/src/clock.dart';",
+          'K-A',
+        );
+        red(
+          'packages/ostinato_audio/example/a.dart',
+          "import 'package:ostinato/app/content.dart';",
+          'K-C',
+        );
+        red(
+          'packages/ostinato_audio/benchmark/a.dart',
+          "import 'package:ostinato_posture/ostinato_posture.dart';",
+          'K-C',
+        );
+      },
+    );
 
     test('K-D tanımsız paket', () {
       final List<String> v = _fileViolations(
-          'packages/ostinato_yeni/lib/a.dart', "import 'dart:async';\n");
+        'packages/ostinato_yeni/lib/a.dart',
+        "import 'dart:async';\n",
+      );
       expect(v.single, contains('K-D'));
     });
   });
 
   group('izinli kullanım yeşil (kural fazla geniş kapatmaz)', () {
-    void green(String path, String source) =>
-        expect(_fileViolations(path, source), isEmpty, reason: '$path\n$source');
+    void green(String path, String source) => expect(
+      _fileViolations(path, source),
+      isEmpty,
+      reason: '$path\n$source',
+    );
 
     test('kabuk', () {
       green(
-          'lib/app/x.dart',
-          "import 'package:motion_account/motion_account.dart' show A;\n"
-              "import 'package:motion_core/motion_core.dart' as core;\n"
-              "import 'package:ostinato_audio/ostinato_audio.dart';\n"
-              "import 'package:ostinato/app/y.dart';\n"
-              "import '../y.dart';\n"
-              "export 'z.dart';\n");
+        'lib/app/x.dart',
+        "import 'package:motion_account/motion_account.dart' show A;\n"
+            "import 'package:motion_core/motion_core.dart' as core;\n"
+            "import 'package:ostinato_audio/ostinato_audio.dart';\n"
+            "import 'package:ostinato/app/y.dart';\n"
+            "import '../y.dart';\n"
+            "export 'z.dart';\n",
+      );
     });
 
     test('paket kendi iç dosyası ve izinli Core', () {
-      green('packages/ostinato_audio/test/a_test.dart',
-          "import 'package:ostinato_audio/src/harmony/chord_string_checker.dart';\n"
-              "import 'package:motion_core/motion_core.dart';\n");
-      green('packages/ostinato_posture/lib/a.dart',
-          "import 'package:motion_core/motion_core.dart' as core;\n"
-              "import 'dart:async';\nimport 'b.dart';\n");
-      green('tools/dart_pilot/bin/a.dart',
-          "import 'package:ostinato_audio/ostinato_audio.dart';\n"
-              "import 'package:motion_core/motion_core.dart';\n");
+      green(
+        'packages/ostinato_audio/test/a_test.dart',
+        "import 'package:ostinato_audio/src/harmony/chord_string_checker.dart';\n"
+            "import 'package:motion_core/motion_core.dart';\n",
+      );
+      green(
+        'packages/ostinato_posture/lib/a.dart',
+        "import 'package:motion_core/motion_core.dart' as core;\n"
+            "import 'dart:async';\nimport 'b.dart';\n",
+      );
+      green(
+        'tools/dart_pilot/bin/a.dart',
+        "import 'package:ostinato_audio/ostinato_audio.dart';\n"
+            "import 'package:motion_core/motion_core.dart';\n",
+      );
     });
 
     test('tool/ uygulamanın kendi test/ ağacını göreli import edebilir', () {
-      green('tool/ux_render_test.dart',
-          "import '../test/support/localized_widget_ready.dart';\n");
+      green(
+        'tool/ux_render_test.dart',
+        "import '../test/support/localized_widget_ready.dart';\n",
+      );
       expect(
-        _fileViolations('tool/x.dart',
-            "import '../packages/ostinato_audio/lib/ostinato_audio.dart';\n"),
+        _fileViolations(
+          'tool/x.dart',
+          "import '../packages/ostinato_audio/lib/ostinato_audio.dart';\n",
+        ),
         hasLength(1),
         reason: 'packages/ içine göreli sızma yasak kalır',
       );
@@ -362,17 +450,22 @@ void main() {
 
     test('yorum satırındaki ve blok yorumdaki import sayılmaz', () {
       green(
-          'lib/app/x.dart',
-          "// import 'package:motion_core/src/clock.dart';\n"
-              "/* import 'package:ostinato_audio/src/pitch/yin.dart'; */\n"
-              "import 'package:motion_core/motion_core.dart'; // not\n");
-      green('tool/replay.dart',
-          "import 'package:ostinato_audio/ostinato_audio.dart';\n");
+        'lib/app/x.dart',
+        "// import 'package:motion_core/src/clock.dart';\n"
+            "/* import 'package:ostinato_audio/src/pitch/yin.dart'; */\n"
+            "import 'package:motion_core/motion_core.dart'; // not\n",
+      );
+      green(
+        'tool/replay.dart',
+        "import 'package:ostinato_audio/ostinato_audio.dart';\n",
+      );
     });
 
     test('kapsam dışı dosya yok sayılır', () {
-      green('test/x_test.dart',
-          "import 'package:ostinato_audio/src/pitch/yin.dart';\n");
+      green(
+        'test/x_test.dart',
+        "import 'package:ostinato_audio/src/pitch/yin.dart';\n",
+      );
     });
   });
 }

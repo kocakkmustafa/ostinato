@@ -62,7 +62,10 @@ void main() {
     });
 
     test('$tag: the next-step card promises no duration', () {
-      for (final pair in [FirstMinutesCopy.nextTitle, FirstMinutesCopy.nextBody]) {
+      for (final pair in [
+        FirstMinutesCopy.nextTitle,
+        FirstMinutesCopy.nextBody,
+      ]) {
         final text = _shown(tag, pair)!;
         expect(
           RegExp(r'[0-9０-９٠-٩०-९]').hasMatch(text),

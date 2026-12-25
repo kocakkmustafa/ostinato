@@ -168,10 +168,7 @@ void main() {
   });
 
   group('05g2 sahne: depodaki basamak pratik ekranina yansir', () {
-    Future<Rig05f> stage(
-      WidgetTester t,
-      GhostLevel level,
-    ) async {
+    Future<Rig05f> stage(WidgetTester t, GhostLevel level) async {
       final rig = Rig05f();
       await boot05f(
         t,
@@ -189,9 +186,7 @@ void main() {
     }
 
     for (final level in GhostLevel.values) {
-      testWidgets('${level.name}: sahnede serit/vurus', (
-        t,
-      ) async {
+      testWidgets('${level.name}: sahnede serit/vurus', (t) async {
         final rig = await stage(t, level);
         expect(
           _strip,

@@ -158,26 +158,29 @@ final class _UiCloseChannel
 void main() {
   setUpAll(prepareRootTranslations);
   setUp(resetAudioCaptureCoordinatorForTest);
-  test('session preparation resets after a date change, background and break', () {
-    // Moved from the removed guitar journey test (OST-070 PR 2): the class
-    // is live (note observation card and screen), its unit test was not.
-    var now = DateTime(2026, 9, 28, 9);
-    final preparation = GuitarSessionPreparation(now: () => now);
-    addTearDown(preparation.dispose);
+  test(
+    'session preparation resets after a date change, background and break',
+    () {
+      // Moved from the removed guitar journey test (OST-070 PR 2): the class
+      // is live (note observation card and screen), its unit test was not.
+      var now = DateTime(2026, 9, 28, 9);
+      final preparation = GuitarSessionPreparation(now: () => now);
+      addTearDown(preparation.dispose);
 
-    expect(preparation.isAcknowledged, isFalse);
-    preparation.acknowledge();
-    expect(preparation.isAcknowledged, isTrue);
-    now = DateTime(2026, 9, 29, 9);
-    expect(preparation.isAcknowledged, isFalse);
-    preparation.didChangeAppLifecycleState(AppLifecycleState.resumed);
-    preparation.acknowledge();
-    preparation.didChangeAppLifecycleState(AppLifecycleState.paused);
-    expect(preparation.isAcknowledged, isFalse);
-    preparation.acknowledge();
-    preparation.afterBreak();
-    expect(preparation.isAcknowledged, isFalse);
-  });
+      expect(preparation.isAcknowledged, isFalse);
+      preparation.acknowledge();
+      expect(preparation.isAcknowledged, isTrue);
+      now = DateTime(2026, 9, 29, 9);
+      expect(preparation.isAcknowledged, isFalse);
+      preparation.didChangeAppLifecycleState(AppLifecycleState.resumed);
+      preparation.acknowledge();
+      preparation.didChangeAppLifecycleState(AppLifecycleState.paused);
+      expect(preparation.isAcknowledged, isFalse);
+      preparation.acknowledge();
+      preparation.afterBreak();
+      expect(preparation.isAcknowledged, isFalse);
+    },
+  );
   testWidgets('route disposal cancels an unanswered closeState deadline', (
     t,
   ) async {
@@ -1164,7 +1167,7 @@ void main() {
     );
     await acknowledgeSession(t);
     await startObservation(t);
-    expect(find.text('Open Settings'), findsOneWidget);
+    expect(find.text('Open phone settings'), findsOneWidget);
     expect(source.isRunning, isFalse);
     await t.pumpWidget(const MaterialApp(home: SizedBox()));
     controller.dispose();

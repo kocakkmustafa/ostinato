@@ -10,19 +10,26 @@ import 'package:ostinato/app/stage/stage_intro_screen.dart';
 /// (`test/integration_host/`) passes its own start with a closed account server.
 void main({Future<void> Function() boot = production.main}) {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
-  testWidgets('production main guest boot reaches usable ostinato screen', (tester) async {
+  testWidgets('production main guest boot reaches usable ostinato screen', (
+    tester,
+  ) async {
     await boot();
-    bool ready() => find.byType(OnboardingScreen).evaluate().isNotEmpty ||
+    bool ready() =>
+        find.byType(OnboardingScreen).evaluate().isNotEmpty ||
         find.byType(StageIntroScreen).evaluate().isNotEmpty ||
         find.byType(StageHomeScreen).evaluate().isNotEmpty;
     for (var i = 0; i < 600 && !ready(); i++) {
-      await tester.runAsync(() => Future<void>.delayed(
-          const Duration(milliseconds: 100)));
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 100)),
+      );
       await tester.pump(const Duration(milliseconds: 100));
     }
     expect(find.byType(production.OstinatoApp), findsOneWidget);
-    expect(ready(), isTrue,
-        reason: 'Production main must reach interactive onboarding or content');
+    expect(
+      ready(),
+      isTrue,
+      reason: 'Production main must reach interactive onboarding or content',
+    );
     expect(find.byType(CircularProgressIndicator), findsNothing);
     expect(tester.takeException(), isNull);
     debugPrint('MOTION_MAIN_BOOT_READY_ostinato');

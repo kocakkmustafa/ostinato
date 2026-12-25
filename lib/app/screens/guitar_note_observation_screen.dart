@@ -222,8 +222,8 @@ class _GuitarNoteObservationScreenState
       ),
       NoteObservationPhase.permissionDeniedPermanent => localized(
         context,
-        'Microphone access is off. You can allow it in Settings, or continue the course without it.',
-        'Mikrofon erişimi kapalı. Ayarlar’dan izin verebilir ya da kursa mikrofonsuz devam edebilirsin.',
+        "Microphone access is off. You can allow it in the phone's settings, or continue the course without it.",
+        'Mikrofon erişimi kapalı. Telefonun ayarlarından izin verebilir ya da kursa mikrofonsuz devam edebilirsin.',
       ),
       NoteObservationPhase.unsupportedInput => localized(
         context,
@@ -456,8 +456,8 @@ class _GuitarNoteObservationScreenState
                               child: Text(
                                 localized(
                                   context,
-                                  'Open Settings',
-                                  'Ayarları aç',
+                                  'Open phone settings',
+                                  'Telefon ayarlarını aç',
                                 ),
                               ),
                             ),

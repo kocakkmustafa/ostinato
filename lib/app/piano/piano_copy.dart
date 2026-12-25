@@ -176,8 +176,8 @@ abstract final class PianoCopy {
     'Bu deneme sayılmaz. Teste dön ve bölümü yeniden başlat.',
   );
   static const UiCopy testMicrophone = (
-    'This part can\'t run without microphone access. Allow it in Settings, then press Start again. Nothing was judged.',
-    'Bu bölüm mikrofon izni olmadan çalışmaz. Ayarlar\'dan izin ver, sonra yeniden Başlat\'a bas. Hiçbir şey değerlendirilmedi.',
+    "This part can't run without microphone access. Allow it in the phone's settings, then press Start again. Nothing was judged.",
+    "Bu bölüm mikrofon izni olmadan çalışmaz. Telefonun ayarlarından izin ver, sonra Başlat'a tekrar bas. Hiçbir şey değerlendirilmedi.",
   );
   static const UiCopy testNoneInUse = (
     'In use now: nothing. Connect a keyboard or choose the microphone to start.',

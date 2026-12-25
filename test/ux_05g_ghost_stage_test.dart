@@ -80,9 +80,7 @@ void main() {
   setUp(resetAudioCaptureCoordinatorForTest);
 
   group('05g-1 Yardim', () {
-    testWidgets('05g-1: Yardim satiri gorunur, yuzey acilir', (
-      t,
-    ) async {
+    testWidgets('05g-1: Yardim satiri gorunur, yuzey acilir', (t) async {
       final rig = Rig05f();
       await boot05f(t, stage05g(rig, catalog));
       await _openShelf(t);

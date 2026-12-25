@@ -361,11 +361,7 @@ class _TestFlowScreenState extends State<TestFlowScreen> {
     if (!ostinatoPianoInBuild) return null;
     final made = switch (part.line) {
       final line? => makePianoLine(line, math.Random()),
-      null => (
-        hands: part.hands!,
-        sequence: part.sequence!,
-        notation: null,
-      ),
+      null => (hands: part.hands!, sequence: part.sequence!, notation: null),
     };
     final task = PianoTask.of(
       widget.lesson.forKeys(part, hands: made.hands, sequence: made.sequence),
@@ -610,9 +606,7 @@ final class _CapturedRun implements V1PracticeProgress {
     ).withRun(s, at ?? DateTime.now());
     final missed = s.gate.checks.any((c) => c.judgesPlaying && !c.ok);
     ran =
-        ran ||
-        record.passed ||
-        !s.verdictWithheld && s.gate.eligible && missed;
+        ran || record.passed || !s.verdictWithheld && s.gate.eligible && missed;
     passed = passed || record.passed;
     return record;
   }

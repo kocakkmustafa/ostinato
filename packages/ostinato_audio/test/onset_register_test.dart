@@ -26,7 +26,8 @@ void main() {
   group('a sustained note produces no onsets', () {
     register.forEach((name, f0) {
       test(name, () {
-        final tone = SyntheticTone.harmonic(f0Hz: f0, sampleRate: sampleRate, seconds: 3.0);
+        final tone = SyntheticTone.harmonic(
+            f0Hz: f0, sampleRate: sampleRate, seconds: 3.0);
         expect(
           detector.detect(tone, sampleRate: sampleRate, tStartUs: 0),
           isEmpty,
@@ -39,10 +40,12 @@ void main() {
 
       test('$name survives a phone microphone highpass', () {
         final tone = SyntheticTone.phoneHighpass(
-          SyntheticTone.harmonic(f0Hz: f0, sampleRate: sampleRate, seconds: 3.0),
+          SyntheticTone.harmonic(
+              f0Hz: f0, sampleRate: sampleRate, seconds: 3.0),
           sampleRate: sampleRate,
         );
-        expect(detector.detect(tone, sampleRate: sampleRate, tStartUs: 0), isEmpty);
+        expect(detector.detect(tone, sampleRate: sampleRate, tStartUs: 0),
+            isEmpty);
       });
     });
   });
@@ -58,7 +61,8 @@ void main() {
           sampleRate: sampleRate,
           totalSeconds: 3.2,
         );
-        final got = detector.detect(signal, sampleRate: sampleRate, tStartUs: 0);
+        final got =
+            detector.detect(signal, sampleRate: sampleRate, tStartUs: 0);
         expect(got, hasLength(onsetsMs.length));
 
         for (var i = 0; i < onsetsMs.length; i++) {
@@ -105,11 +109,13 @@ void main() {
     );
     for (final frameMs in [23.0, 46.0, 93.0]) {
       final wide = OnsetDetector(frameMs: frameMs);
-      final ceilingHz =
-          wide.bandEdges(sampleRate).last * sampleRate / wide.frameSizeFor(sampleRate);
+      final ceilingHz = wide.bandEdges(sampleRate).last *
+          sampleRate /
+          wide.frameSizeFor(sampleRate);
       expect(ceilingHz, greaterThan(1000),
           reason: 'frameMs $frameMs analyses only up to $ceilingHz Hz.');
-      expect(wide.detect(treble, sampleRate: sampleRate, tStartUs: 0), hasLength(3),
+      expect(wide.detect(treble, sampleRate: sampleRate, tStartUs: 0),
+          hasLength(3),
           reason: 'Treble onsets lost at frameMs $frameMs.');
     }
   });

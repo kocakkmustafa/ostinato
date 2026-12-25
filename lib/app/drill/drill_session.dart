@@ -9,10 +9,9 @@ final class DrillSession {
     List<DrillQuestion> questions, {
     this.passShare = 0.8,
     this.minCorrect,
-  })
-    : _queue = List.of(questions),
-      questionCount = questions.length,
-      total = questions.fold(0, (sum, q) => sum + q.points) {
+  }) : _queue = List.of(questions),
+       questionCount = questions.length,
+       total = questions.fold(0, (sum, q) => sum + q.points) {
     if (questions.isEmpty) throw ArgumentError('A drill needs questions');
   }
 

@@ -60,10 +60,7 @@ abstract final class TunerCopy {
     'Dinliyorum. Tek bir teli bir kez çal ve tınlamasını bekle.',
   );
   static const UiCopy inTune = ('In tune', 'Akortlu');
-  static const UiCopy tighten = (
-    'Tighten slowly',
-    'Yavaşça sık',
-  );
+  static const UiCopy tighten = ('Tighten slowly', 'Yavaşça sık');
   static const UiCopy loosen = ('Loosen', 'Gevşet');
   static const UiCopy above = ('Above the note', 'Notanın üstünde');
   static const UiCopy below = ('Below the note', 'Notanın altında');
@@ -92,10 +89,7 @@ abstract final class TunerCopy {
     'The octave was unclear, so no direction is shown.',
     'Oktav belirsizdi; bu yüzden yön gösterilmiyor.',
   );
-  static const UiCopy playAgain = (
-    'Play again',
-    'Tekrar çal',
-  );
+  static const UiCopy playAgain = ('Play again', 'Tekrar çal');
   static const UiCopy playAgainHint = (
     'The reading was not steady enough to show a number. Pluck once and let the string ring.',
     'Okuma sayı gösterecek kadar kararlı değildi. Bir kez çal ve telin tınlamasını bekle.',
@@ -117,11 +111,17 @@ abstract final class TunerCopy {
     'In tune: {v0} of {v1} strings',
     'Akortlu: {v1} telden {v0}',
   );
-  static const UiCopy trace = ('Pitch trace · last 3 s', 'Perde izi · son 3 sn');
+  static const UiCopy trace = (
+    'Pitch trace · last 3 s',
+    'Perde izi · son 3 sn',
+  );
 
   static const UiCopy start = ('Start with permission', 'İzinle başlat');
   static const UiCopy stop = ('Stop microphone', 'Mikrofonu durdur');
-  static const UiCopy openSettings = ('Open Settings', 'Ayarları aç');
+  static const UiCopy openSettings = (
+    'Open phone settings',
+    'Telefon ayarlarını aç',
+  );
   static const UiCopy phaseIdle = (
     'The tuner is stopped. Start it when you are ready to play.',
     'Akort aleti durdu. Çalmaya hazır olduğunda başlat.',
@@ -139,8 +139,8 @@ abstract final class TunerCopy {
     'Mikrofon izni yok. “İzinle başlat”a dokun, telefon sorunca izin ver. Dersler mikrofonsuz da çalışır.',
   );
   static const UiCopy phaseDeniedPermanent = (
-    'Microphone access is off. You can allow it in Settings.',
-    'Mikrofon erişimi kapalı. Ayarlar’dan izin verebilirsin.',
+    "Microphone access is off. You can allow it in the phone's settings.",
+    'Mikrofon erişimi kapalı. Telefonun ayarlarından izin verebilirsin.',
   );
   static const UiCopy phaseUnsupported = (
     'The tuner supports the built-in microphone only. Change the input, then start again.',
@@ -154,6 +154,7 @@ abstract final class TunerCopy {
     'Audio stays in temporary memory on this device. It is never recorded or uploaded. Leaving this screen stops the microphone.',
     'Ses bu cihazda geçici bellekte kalır; kaydedilmez veya yüklenmez. Ekrandan çıkınca mikrofon durur.',
   );
+
   /// Shown after [DeviceAccuracyCopy.note] on the tuner.
   static const UiCopy newString = (
     'A new string stretches: check it again after a few minutes.',

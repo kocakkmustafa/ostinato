@@ -50,25 +50,34 @@ void main() {
     resetCameraSessionForTesting();
   });
 
-  test('no camera: no permission prompt, no native start, no-camera state',
-      () async {
-    final CameraPoseSource s =
-        source(() async => false, PermissionStatus.permanentlyDenied);
-    final List<SurfaceState> states = <SurfaceState>[];
-    final StreamSubscription<SurfaceState> sub = s.status.listen(states.add);
-    await s.start();
-    await flushCameraCallbacks();
-    expect(asked, 0, reason: 'the permission is not asked on this device');
-    expect(native.startCalls, isEmpty);
-    expect(states, <SurfaceState>[const CameraUnavailable('no-camera')]);
-    expect(states.single, isNot(isA<PermissionDeniedPermanent>()),
-        reason: 'no pointer to Settings');
-    await sub.cancel();
-  });
+  test(
+    'no camera: no permission prompt, no native start, no-camera state',
+    () async {
+      final CameraPoseSource s = source(
+        () async => false,
+        PermissionStatus.permanentlyDenied,
+      );
+      final List<SurfaceState> states = <SurfaceState>[];
+      final StreamSubscription<SurfaceState> sub = s.status.listen(states.add);
+      await s.start();
+      await flushCameraCallbacks();
+      expect(asked, 0, reason: 'the permission is not asked on this device');
+      expect(native.startCalls, isEmpty);
+      expect(states, <SurfaceState>[const CameraUnavailable('no-camera')]);
+      expect(
+        states.single,
+        isNot(isA<PermissionDeniedPermanent>()),
+        reason: 'no pointer to Settings',
+      );
+      await sub.cancel();
+    },
+  );
 
   test('a camera is there: the permission is asked as before', () async {
-    final CameraPoseSource s =
-        source(() async => true, PermissionStatus.permanentlyDenied);
+    final CameraPoseSource s = source(
+      () async => true,
+      PermissionStatus.permanentlyDenied,
+    );
     final List<SurfaceState> states = <SurfaceState>[];
     final StreamSubscription<SurfaceState> sub = s.status.listen(states.add);
     await s.start();
@@ -78,15 +87,17 @@ void main() {
     await sub.cancel();
   });
 
-  test('the no-camera state shows the unavailable line, not the denied one',
-      () {
-    expect(
-      cameraHoldStatusCopy(const CameraUnavailable('no-camera')),
-      CameraLessonCopy.unavailable,
-    );
-    expect(
-      cameraHoldStatusCopy(const CameraUnavailable('no-camera')),
-      isNot(CameraLessonCopy.denied),
-    );
-  });
+  test(
+    'the no-camera state shows the unavailable line, not the denied one',
+    () {
+      expect(
+        cameraHoldStatusCopy(const CameraUnavailable('no-camera')),
+        CameraLessonCopy.unavailable,
+      );
+      expect(
+        cameraHoldStatusCopy(const CameraUnavailable('no-camera')),
+        isNot(CameraLessonCopy.denied),
+      );
+    },
+  );
 }

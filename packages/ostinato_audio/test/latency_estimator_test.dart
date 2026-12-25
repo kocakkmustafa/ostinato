@@ -64,8 +64,8 @@ void main() {
         y[c + lat + 1200 + i] += 0.12 * click[i];
       }
     }
-    final e = const LoopbackLatencyEstimator(firstArrivalRatio: 0.5).estimate(
-        y, template: click, clickTimes: clicks, maxLagSamples: sr ~/ 2)!;
+    final e = const LoopbackLatencyEstimator(firstArrivalRatio: 0.5).estimate(y,
+        template: click, clickTimes: clicks, maxLagSamples: sr ~/ 2)!;
     expect(e.latencySamples, lat);
   });
 }

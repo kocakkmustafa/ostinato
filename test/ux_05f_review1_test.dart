@@ -87,7 +87,7 @@ void main() {
         find.text(
           'Mikrofon izni verilmediği için ölçüm yapılmıyor. '
           'Metronom ve referans çalışır; akort aleti mikrofon ister. '
-          'Ayarlar’dan izin verebilirsin.',
+          'Telefonun ayarlarından izin verebilirsin.',
         ),
         findsOneWidget,
       );
@@ -103,26 +103,27 @@ void main() {
         find.text(
           'The microphone is not allowed, so nothing is measured. '
           'The metronome and the reference work; the tuner needs the microphone. '
-          'You can allow it in Settings.',
+          'You can allow it in the phone\'s settings.',
         ),
         findsOneWidget,
       );
       await dispose05f(t, rig);
     });
 
-    testWidgets('D-R1c: tuning card and Go to Settings are both in view', (
-      t,
-    ) async {
-      final rig = await deniedStage(t);
-      const screen = Rect.fromLTWH(0, 0, 390, 844);
-      for (final k in ['session-tuning-gate', 'stage-open-settings']) {
-        final f = find.byKey(Key(k));
-        expect(f, findsOneWidget, reason: k);
-        final r = t.getRect(f);
-        expect(screen.contains(r.center), isTrue, reason: '$k on screen');
-      }
-      await dispose05f(t, rig);
-    });
+    testWidgets(
+      'D-R1c: tuning card and Go to phone settings are both in view',
+      (t) async {
+        final rig = await deniedStage(t);
+        const screen = Rect.fromLTWH(0, 0, 390, 844);
+        for (final k in ['session-tuning-gate', 'stage-open-settings']) {
+          final f = find.byKey(Key(k));
+          expect(f, findsOneWidget, reason: k);
+          final r = t.getRect(f);
+          expect(screen.contains(r.center), isTrue, reason: '$k on screen');
+        }
+        await dispose05f(t, rig);
+      },
+    );
   });
 
   group('D-R2 neutral mic row wording', () {
@@ -157,7 +158,7 @@ void main() {
         ),
       );
       await openLayer(t);
-      expect(find.text('Ayarlara git'), findsWidgets);
+      expect(find.text('Telefon ayarlarına git'), findsWidgets);
       await t.tap(find.byKey(const Key('stage-device-mic')));
       await t.pump();
       expect(hooks.appSettingsOpened, 1);
@@ -180,7 +181,7 @@ void main() {
       await t.tap(find.byKey(const Key('stage-device-mic')));
       await t.pump();
       expect(hooks.appSettingsOpened, 0);
-      expect(find.text('Ayarlara git'), findsNothing);
+      expect(find.text('Telefon ayarlarına git'), findsNothing);
       await dispose05f(t, rig);
     });
 

@@ -16,8 +16,7 @@ final class ChordTemplate {
   /// Semitone offsets from the root that belong to the chord.
   final List<int> intervals;
 
-  String get name =>
-      '${Chromagram.pitchClassNames[rootPitchClass]}'
+  String get name => '${Chromagram.pitchClassNames[rootPitchClass]}'
       '${switch (quality) {
         ChordQuality.major => '',
         ChordQuality.minor => 'm',
@@ -156,7 +155,9 @@ final class ChordDetector {
     // dersin kapsamı ancak ondan sonra uygulanır. Sıra tersine dönerse
     // (aday kümesini daraltmak) sözlük-dışı her akor en yakın komşusuna
     // GÜVENLE etiketlenir — ölçüldü: %65,5.
-    if (acceptedNames != null && !acceptedNames!.contains(best.name)) return null;
+    if (acceptedNames != null && !acceptedNames!.contains(best.name)) {
+      return null;
+    }
     return ChordReading(
       chord: best,
       score: bestScore,

@@ -8,7 +8,7 @@ import '../account_connection.dart';
 import '../app_locale.dart';
 import '../app_theme.dart';
 import '../audio/mic_permission_gate.dart';
-import '../design/large_text.dart';
+import '../design/choice_row.dart';
 import '../design/ostinato_theme.dart';
 import '../design/ostinato_tokens.dart';
 import '../design/widgets.dart';
@@ -435,20 +435,12 @@ class _TunerScreenState extends State<TunerScreen> {
     );
   }
 
-  /// Beside each other, and with large text under each other (O2-080).
-  Axis get _choices => largeText(context) ? Axis.vertical : Axis.horizontal;
-
-  Widget _instrumentPicker() => SegmentedButton<TunerInstrument>(
+  Widget _instrumentPicker() => ChoiceRow<TunerInstrument>(
     key: const Key('tuner-instrument'),
-    direction: _choices,
-    showSelectedIcon: false,
-    segments: [
-      for (final i in TunerInstrument.values)
-        ButtonSegment(value: i, label: Text(_t(i.name))),
-    ],
-    selected: {_controller.preset.instrument},
-    onSelectionChanged: (s) =>
-        _controller.setPreset(TuningPresets.forInstrument(s.first).first),
+    choices: [for (final i in TunerInstrument.values) (i, _t(i.name))],
+    selected: _controller.preset.instrument,
+    onSelected: (i) =>
+        _controller.setPreset(TuningPresets.forInstrument(i).first),
   );
 
   Widget _presetPicker() => Wrap(
@@ -458,39 +450,24 @@ class _TunerScreenState extends State<TunerScreen> {
       for (final preset in TuningPresets.forInstrument(
         _controller.preset.instrument,
       ))
-        ChoiceChip(
+        ChoiceWord(
           key: Key('tuner-preset-${preset.id}'),
-          label: Text(_t(preset.name)),
+          label: _t(preset.name),
           selected: preset.id == _controller.preset.id,
           onSelected: (_) => _controller.setPreset(preset),
         ),
     ],
   );
 
-  Widget _modePicker() => SegmentedButton<TunerMode>(
+  Widget _modePicker() => ChoiceRow<TunerMode>(
     key: const Key('tuner-mode'),
-    direction: _choices,
-    // Three words share the width: at 320, and in large text, "Chromatisch"
-    // was broken inside. A normal phone keeps the usual room.
-    style: MediaQuery.sizeOf(context).width < 360 || largeText(context)
-        ? SegmentedButton.styleFrom(
-            padding: const EdgeInsets.symmetric(horizontal: OstinatoSpace.xs),
-          )
-        : null,
-    showSelectedIcon: false,
-    segments: [
-      ButtonSegment(value: TunerMode.auto, label: Text(_t(TunerCopy.modeAuto))),
-      ButtonSegment(
-        value: TunerMode.manual,
-        label: Text(_t(TunerCopy.modeManual)),
-      ),
-      ButtonSegment(
-        value: TunerMode.chromatic,
-        label: Text(_t(TunerCopy.modeChromatic)),
-      ),
+    choices: [
+      (TunerMode.auto, _t(TunerCopy.modeAuto)),
+      (TunerMode.manual, _t(TunerCopy.modeManual)),
+      (TunerMode.chromatic, _t(TunerCopy.modeChromatic)),
     ],
-    selected: {_controller.mode},
-    onSelectionChanged: (s) => _controller.setMode(s.first),
+    selected: _controller.mode,
+    onSelected: _controller.setMode,
   );
 
   Widget _strings(TuningPreset preset) {

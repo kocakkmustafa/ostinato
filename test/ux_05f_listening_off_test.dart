@@ -1,5 +1,5 @@
 // OST-UX-05f criteria 1, 2 and (iii): microphone refusal -> "Listening is
-// off" mode on the stage, the Go to Settings link and its local mute.
+// off" mode on the stage, the Go to phone settings link and its local mute.
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -176,12 +176,12 @@ void main() {
     });
 
     testWidgets(
-      '05f-iii2: refusal shows Go to Settings + a visible tuner path',
+      '05f-iii2: refusal shows Go to phone settings + a visible tuner path',
       (t) async {
         final hooks = Hooks05f();
         final rig = await denied(t, hooks: hooks);
         expect(find.byKey(const Key('stage-open-settings')), findsOneWidget);
-        expect(find.text('Ayarlara git'), findsOneWidget);
+        expect(find.text('Telefon ayarlarına git'), findsOneWidget);
         // The tuning card stays, and its tune button opens the tuner.
         final card = find.byKey(const Key('session-tuning-gate-tune'));
         expect(card, findsOneWidget);
@@ -196,7 +196,7 @@ void main() {
     );
   });
 
-  group('05f-2 Go to Settings link and its local mute', () {
+  group('05f-2 Go to phone settings link and its local mute', () {
     testWidgets('05f-2a: link calls the injected hook once per tap', (t) async {
       final hooks = Hooks05f();
       final rig = await denied(t, hooks: hooks);

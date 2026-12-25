@@ -55,14 +55,17 @@ void main() {
     expect(EarWeakPointsStore.fileName, 'v1_ear_weak_points.v1.json');
   });
 
-  test('yalnız kulak kaydı tutulur; gitar/ses/piyano dosya OLUŞTURMAZ', () async {
-    final s = _store();
-    for (final course in ['gtr', 'voc', 'pno', '', 'EAR']) {
-      expect(await _rec(s, 1, 3, course: course), isFalse, reason: course);
-    }
-    expect(_file().existsSync(), isFalse);
-    expect(await s.weakPoints(), isEmpty);
-  });
+  test(
+    'yalnız kulak kaydı tutulur; gitar/ses/piyano dosya OLUŞTURMAZ',
+    () async {
+      final s = _store();
+      for (final course in ['gtr', 'voc', 'pno', '', 'EAR']) {
+        expect(await _rec(s, 1, 3, course: course), isFalse, reason: course);
+      }
+      expect(_file().existsSync(), isFalse);
+      expect(await s.weakPoints(), isEmpty);
+    },
+  );
 
   test('geçersiz girdi yazmaz', () async {
     final s = _store();
@@ -101,17 +104,21 @@ void main() {
     expect(await s.weakPoints(knownLessonIds: {'ear-other'}), isEmpty);
   });
 
-  test('dosya yalnız ders kimliği, sayılar, zaman ve geçti bilgisi taşır', () async {
-    final s = _store();
-    await _rec(s, 1, 4, passed: false);
-    final json = jsonDecode(_file().readAsStringSync()) as Map<String, Object?>;
-    expect(json.keys.toSet(), {'schemaVersion', 'records'});
-    expect(json['schemaVersion'], 1);
-    final rec = (json['records'] as List).single as Map<String, Object?>;
-    expect(rec.keys.toSet(), {'lessonId', 'results'});
-    final res = (rec['results'] as List).single as Map<String, Object?>;
-    expect(res.keys.toSet(), {'at', 'firstTries', 'matched', 'passed'});
-  });
+  test(
+    'dosya yalnız ders kimliği, sayılar, zaman ve geçti bilgisi taşır',
+    () async {
+      final s = _store();
+      await _rec(s, 1, 4, passed: false);
+      final json =
+          jsonDecode(_file().readAsStringSync()) as Map<String, Object?>;
+      expect(json.keys.toSet(), {'schemaVersion', 'records'});
+      expect(json['schemaVersion'], 1);
+      final rec = (json['records'] as List).single as Map<String, Object?>;
+      expect(rec.keys.toSet(), {'lessonId', 'results'});
+      final res = (rec['results'] as List).single as Map<String, Object?>;
+      expect(res.keys.toSet(), {'at', 'firstTries', 'matched', 'passed'});
+    },
+  );
 
   test('hesap yalıtımı: A hesabının kaydını B görmez', () async {
     await _rec(_store(account: _alice), 1, 4);
@@ -151,27 +158,33 @@ void main() {
       expect(await _rec(s, 1, 4, lesson: maxId), isTrue);
     });
 
-    test('dosyadaki sınır dışı kimlik dosyayı bozuk sayar (boş, çökmez)', () async {
-      final f = _file()..createSync(recursive: true);
-      f.writeAsStringSync(
-        '{"schemaVersion":1,"records":[{"lessonId":"gtr-x","results":'
-        '[{"at":"2026-12-01T09:00:00.000Z","firstTries":10,"matched":3,"passed":false}]}]}',
-      );
-      expect(await _store().load(), isEmpty);
-      expect(await _rec(_store(), 2, 4), isTrue); // sonraki kayıt onarır
-    });
+    test(
+      'dosyadaki sınır dışı kimlik dosyayı bozuk sayar (boş, çökmez)',
+      () async {
+        final f = _file()..createSync(recursive: true);
+        f.writeAsStringSync(
+          '{"schemaVersion":1,"records":[{"lessonId":"gtr-x","results":'
+          '[{"at":"2026-12-01T09:00:00.000Z","firstTries":10,"matched":3,"passed":false}]}]}',
+        );
+        expect(await _store().load(), isEmpty);
+        expect(await _rec(_store(), 2, 4), isTrue); // sonraki kayıt onarır
+      },
+    );
   });
 
   group('gelecek tarihli kayıt pencereyi kilitlemez', () {
-    Future<bool> future(EarWeakPointsStore s, {bool passed = false, int matched = 2}) =>
-        s.record(
-          course: earCourseId,
-          lessonId: 'ear-s1-m01-01',
-          firstTries: 10,
-          matched: matched,
-          passed: passed,
-          at: _now.add(const Duration(days: 400)),
-        );
+    Future<bool> future(
+      EarWeakPointsStore s, {
+      bool passed = false,
+      int matched = 2,
+    }) => s.record(
+      course: earCourseId,
+      lessonId: 'ear-s1-m01-01',
+      firstTries: 10,
+      matched: matched,
+      passed: passed,
+      at: _now.add(const Duration(days: 400)),
+    );
 
     test('yazma: gelecekteki "at" şimdiye kırpılır', () async {
       final s = _store();
@@ -197,15 +210,18 @@ void main() {
       expect(await s.weakPoints(), isEmpty);
     });
 
-    test('dosyada gelecek tarihli kayıt varsa dosya bozuk sayılır (boş)', () async {
-      final f = _file()..createSync(recursive: true);
-      f.writeAsStringSync(
-        '{"schemaVersion":1,"records":[{"lessonId":"ear-s1-m01-01","results":'
-        '[{"at":"2030-01-01T09:00:00.000Z","firstTries":10,"matched":3,"passed":false}]}]}',
-      );
-      expect(await _store().load(), isEmpty);
-      expect(await _store().weakPoints(), isEmpty);
-    });
+    test(
+      'dosyada gelecek tarihli kayıt varsa dosya bozuk sayılır (boş)',
+      () async {
+        final f = _file()..createSync(recursive: true);
+        f.writeAsStringSync(
+          '{"schemaVersion":1,"records":[{"lessonId":"ear-s1-m01-01","results":'
+          '[{"at":"2030-01-01T09:00:00.000Z","firstTries":10,"matched":3,"passed":false}]}]}',
+        );
+        expect(await _store().load(), isEmpty);
+        expect(await _store().weakPoints(), isEmpty);
+      },
+    );
 
     test('küçük saat sapması (1 dakika) hata sayılmaz', () async {
       final f = _file()..createSync(recursive: true);
@@ -258,37 +274,49 @@ void main() {
   });
 
   group('silme', () {
-    test('reset dosyayı ve yarım .tmp dosyasını siler; tekrar güvenli', () async {
-      final s = _store(account: _alice);
-      await _rec(s, 1, 4);
-      File('${_file(account: _alice).path}.tmp').writeAsStringSync('{}');
-      await s.reset();
-      expect(_file(account: _alice).existsSync(), isFalse);
-      expect(File('${_file(account: _alice).path}.tmp').existsSync(), isFalse);
-      await s.reset(); // idempotent
-    });
+    test(
+      'reset dosyayı ve yarım .tmp dosyasını siler; tekrar güvenli',
+      () async {
+        final s = _store(account: _alice);
+        await _rec(s, 1, 4);
+        File('${_file(account: _alice).path}.tmp').writeAsStringSync('{}');
+        await s.reset();
+        expect(_file(account: _alice).existsSync(), isFalse);
+        expect(
+          File('${_file(account: _alice).path}.tmp').existsSync(),
+          isFalse,
+        );
+        await s.reset(); // idempotent
+      },
+    );
 
-    test('cihaz sıfırlama (resetDevice) kayıt dosyasını siler — hesaplı', () async {
-      final s = _store(account: _alice);
-      await _rec(s, 1, 4);
-      expect(_file(account: _alice).existsSync(), isTrue);
-      await ProgressResetSettingCard.resetDevice(
-        _alice,
-        directoryProvider: () async => _root,
-      );
-      expect(_file(account: _alice).existsSync(), isFalse);
-    });
+    test(
+      'cihaz sıfırlama (resetDevice) kayıt dosyasını siler — hesaplı',
+      () async {
+        final s = _store(account: _alice);
+        await _rec(s, 1, 4);
+        expect(_file(account: _alice).existsSync(), isTrue);
+        await ProgressResetSettingCard.resetDevice(
+          _alice,
+          directoryProvider: () async => _root,
+        );
+        expect(_file(account: _alice).existsSync(), isFalse);
+      },
+    );
 
-    test('cihaz sıfırlama (resetDevice) kayıt dosyasını siler — misafir', () async {
-      final s = _store();
-      await _rec(s, 1, 4);
-      expect(_file().existsSync(), isTrue);
-      await ProgressResetSettingCard.resetDevice(
-        null,
-        directoryProvider: () async => _root,
-      );
-      expect(_file().existsSync(), isFalse);
-    });
+    test(
+      'cihaz sıfırlama (resetDevice) kayıt dosyasını siler — misafir',
+      () async {
+        final s = _store();
+        await _rec(s, 1, 4);
+        expect(_file().existsSync(), isTrue);
+        await ProgressResetSettingCard.resetDevice(
+          null,
+          directoryProvider: () async => _root,
+        );
+        expect(_file().existsSync(), isFalse);
+      },
+    );
 
     test('resetDevice başka hesabın kaydına dokunmaz', () async {
       await _rec(_store(account: _bob), 1, 4);
@@ -299,17 +327,20 @@ void main() {
       expect(_file(account: _bob).existsSync(), isTrue);
     });
 
-    test('hesap silme (deleteAccountData) kayıt dosyasını ve klasörü siler', () async {
-      final s = _store(account: _alice);
-      await _rec(s, 1, 4);
-      await _rec(_store(account: _bob), 1, 4);
-      expect(_file(account: _alice).existsSync(), isTrue);
-      await deleteAccountData(_root, _alice);
-      expect(_file(account: _alice).existsSync(), isFalse);
-      expect(accountDataDirectory(_root, _alice).existsSync(), isFalse);
-      // Silinen hesap bir daha yazamaz (hesap emekli); başka hesap etkilenmez.
-      expect(await _rec(s, 2, 4), isFalse);
-      expect(_file(account: _bob).existsSync(), isTrue);
-    });
+    test(
+      'hesap silme (deleteAccountData) kayıt dosyasını ve klasörü siler',
+      () async {
+        final s = _store(account: _alice);
+        await _rec(s, 1, 4);
+        await _rec(_store(account: _bob), 1, 4);
+        expect(_file(account: _alice).existsSync(), isTrue);
+        await deleteAccountData(_root, _alice);
+        expect(_file(account: _alice).existsSync(), isFalse);
+        expect(accountDataDirectory(_root, _alice).existsSync(), isFalse);
+        // Silinen hesap bir daha yazamaz (hesap emekli); başka hesap etkilenmez.
+        expect(await _rec(s, 2, 4), isFalse);
+        expect(_file(account: _bob).existsSync(), isTrue);
+      },
+    );
   });
 }

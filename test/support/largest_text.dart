@@ -109,47 +109,121 @@ List<String> outsideButtons(WidgetTester t, [Finder? under]) {
       (Offset.zero & box.size).inflate(0.5),
       textDirection: Directionality.of(element),
     );
-    void visit(RenderObject o) {
-      if (o is RenderParagraph && o.text.toPlainText().trim().length > 1) {
-        final size = o.textScaler.scale(o.text.style?.fontSize ?? 14);
-        final painter = TextPainter(
-          text: o.text,
-          textDirection: o.textDirection,
-          textAlign: o.textAlign,
-          textScaler: o.textScaler,
-          locale: o.locale,
-        )..layout(minWidth: o.size.width, maxWidth: o.size.width);
-        for (final l in painter.computeLineMetrics()) {
-          final ink = Rect.fromLTRB(
-            l.left,
-            l.baseline - size * 0.68,
-            l.left + l.width,
-            l.baseline + size * 0.2,
-          );
-          for (final corner in [
-            ink.topLeft,
-            ink.topRight,
-            ink.bottomLeft,
-            ink.bottomRight,
-          ]) {
-            final at = o.localToGlobal(corner, ancestor: box);
-            if (!shape.contains(at)) {
-              out.add(
-                '"${o.text.toPlainText()}" line ${l.lineNumber + 1} '
-                'leaves ${box.size} at $at',
-              );
-              break;
-            }
-          }
-        }
-        painter.dispose();
-      }
-      o.visitChildren(visit);
-    }
-
-    visit(box);
+    out.addAll(_leaves(box, box, shape));
   }
   return out;
+}
+
+/// Lines of the texts below [from] that leave [shape], which is drawn in the
+/// coordinates of [box].
+List<String> _leaves(RenderObject from, RenderBox box, Path shape) {
+  final out = <String>[];
+  void visit(RenderObject o) {
+    if (o is RenderParagraph && o.text.toPlainText().trim().length > 1) {
+      final size = o.textScaler.scale(o.text.style?.fontSize ?? 14);
+      final painter = TextPainter(
+        text: o.text,
+        textDirection: o.textDirection,
+        textAlign: o.textAlign,
+        textScaler: o.textScaler,
+        locale: o.locale,
+      )..layout(minWidth: o.size.width, maxWidth: o.size.width);
+      for (final l in painter.computeLineMetrics()) {
+        final ink = Rect.fromLTRB(
+          l.left,
+          l.baseline - size * 0.68,
+          l.left + l.width,
+          l.baseline + size * 0.2,
+        );
+        for (final corner in [
+          ink.topLeft,
+          ink.topRight,
+          ink.bottomLeft,
+          ink.bottomRight,
+        ]) {
+          final at = o.localToGlobal(corner, ancestor: box);
+          if (!shape.contains(at)) {
+            out.add(
+              '"${o.text.toPlainText()}" line ${l.lineNumber + 1} '
+              'leaves ${box.size} at $at',
+            );
+            break;
+          }
+        }
+      }
+      painter.dispose();
+    }
+    o.visitChildren(visit);
+  }
+
+  visit(from);
+  return out;
+}
+
+/// The rows of choices ([SegmentedButton]) below [under]: a label that leaves
+/// its own segment, the shape drawn round the row, or the screen. The row
+/// clips its labels to that shape without any error (desk 15: "Ukulele" and
+/// "Chromatic" in a round pill).
+List<String> outsideSegments(WidgetTester t, [Finder? under]) {
+  final out = <String>[];
+  final rows = find.byWidgetPredicate((w) => w is SegmentedButton);
+  final all = under == null ? rows : find.descendant(of: under, matching: rows);
+  for (final row in all.evaluate()) {
+    late final RenderBox box;
+    void search(Element e) {
+      if ('${e.widget.runtimeType}'.startsWith('_SegmentedButtonRender')) {
+        box = e.renderObject! as RenderBox;
+      } else {
+        e.visitChildren(search);
+      }
+    }
+
+    row.visitChildren(search);
+    // The render object of Flutter is private, what it draws with is not.
+    final drawn = box as dynamic;
+    final room = drawn.tapTargetVerticalPadding as double;
+    final shape = (drawn.enabledBorder as OutlinedBorder).getInnerPath(
+      Rect.fromLTWH(0, room / 2, box.size.width, box.size.height - room),
+      textDirection: Directionality.of(row),
+    );
+    final screen = t.view.physicalSize.width / t.view.devicePixelRatio;
+    final segments = find.descendant(
+      of: find.byElementPredicate((e) => e == row),
+      matching: find.byType(TextButton),
+    );
+    for (final segment in segments.evaluate()) {
+      final own = segment.renderObject! as RenderBox;
+      final at = own.localToGlobal(Offset.zero) & own.size;
+      if (at.left < -0.01 || at.right > screen + 0.01) {
+        out.add('a segment leaves the screen: $at');
+      }
+      final ownShape = Path()..addRect((Offset.zero & own.size).inflate(0.01));
+      out
+        ..addAll(_leaves(own, box, shape))
+        ..addAll(_leaves(own, own, ownShape));
+    }
+  }
+  return out;
+}
+
+/// Chips keep their word on one line and let it fade out at their end.
+List<String> fadedChips(WidgetTester t, [Finder? under]) {
+  final chips = find.byType(RawChip);
+  final all = under == null
+      ? chips
+      : find.descendant(of: under, matching: chips);
+  return [
+    for (final chip in all.evaluate())
+      for (final p in shownParagraphs(
+        t,
+        find.byElementPredicate((e) => e == chip),
+      ))
+        if (!p.softWrap || p.maxLines == 1)
+          if (p.getMaxIntrinsicWidth(double.infinity) case final needed
+              when needed > p.size.width + 0.5)
+            '"${p.text.toPlainText()}" needs ${needed.round()}, '
+                'has ${p.size.width.round()}',
+  ];
 }
 
 /// Everything above in one list.
@@ -161,6 +235,8 @@ List<String> largestTextFaults(
   for (final f in cutParagraphs(t, under)) 'cut: $f',
   for (final f in brokenWords(t, under: under, widest: widest)) 'broken: $f',
   for (final f in outsideButtons(t, under)) 'outside: $f',
+  for (final f in outsideSegments(t, under)) 'segment: $f',
+  for (final f in fadedChips(t, under)) 'chip: $f',
 ];
 
 /// Looks at the page from its start to its end, one screen after the other:

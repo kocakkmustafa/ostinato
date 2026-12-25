@@ -1407,7 +1407,7 @@ class _StageHomeScreenState extends State<StageHomeScreen>
   }
 
   /// 05f: "Listening is off". Says plainly that nothing is measured and why,
-  /// keeps Go to Settings in view (until hidden) and the tuning card in
+  /// keeps Go to phone settings in view (until hidden) and the tuning card in
   /// reach. With the tool shelf open it shrinks to one line so the play area
   /// keeps its room; otherwise the block scrolls inside a bounded height.
   Widget _listeningOff(BuildContext context, _StageData data) {
@@ -1457,7 +1457,7 @@ class _StageHomeScreenState extends State<StageHomeScreen>
         child: compact
             ? ExcludeSemantics(
                 // Tool shelf open: the title takes the headline's one line
-                // (no extra height); Go to Settings and the tuning card are
+                // (no extra height); Go to phone settings and the tuning card are
                 // in the band (shelf closed) and in the Setup layer.
                 child: Text(
                   uiText(context, StageCopy.listeningOff),
@@ -1896,9 +1896,7 @@ class _StageHomeScreenState extends State<StageHomeScreen>
               NextDayRepeatPolicy.due(_ghost.repeats.item, _today) &&
               _repeatItem != null)
             Padding(
-              padding: const EdgeInsets.symmetric(
-                horizontal: OstinatoSpace.sm,
-              ),
+              padding: const EdgeInsets.symmetric(horizontal: OstinatoSpace.sm),
               child: Align(
                 alignment: AlignmentDirectional.centerStart,
                 child: TextButton.icon(
@@ -1997,7 +1995,7 @@ class _StageHomeScreenState extends State<StageHomeScreen>
                 lesson: data.lesson.lesson,
                 progress: _progress!,
                 stageMode: true,
-                 opensModule: data.opensModule,
+                opensModule: data.opensModule,
                 mirrorCamera: widget.mirrorCamera,
                 // OST-UX-05g2: the chosen help level shapes the line and
                 // beat; ear/rhythm-only lessons never enter the Ghost.
@@ -2222,10 +2220,7 @@ class _StageHomeScreenState extends State<StageHomeScreen>
             children: <Widget>[
               for (var i = from; i < handles.length; i++) ...<Widget>[
                 if (i > from) const SizedBox(width: gap),
-                Expanded(
-                  flex: thirds ? 1 : needs[i].ceil(),
-                  child: handles[i],
-                ),
+                Expanded(flex: thirds ? 1 : needs[i].ceil(), child: handles[i]),
               ],
             ],
           );

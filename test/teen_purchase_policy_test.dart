@@ -62,26 +62,29 @@ void main() {
   // OstinatoMembershipPage while Motion+ is not offered, else Core's), which
   // takes the policy from these calls (Core R4 tests that forwarding). Guard
   // the app side: each purchase entry point in the bootstrap passes it.
-  test('every Core purchase entry point in the bootstrap passes the policy', () {
-    final source = File(
-      'lib/app/motion_account_bootstrap.dart',
-    ).readAsStringSync();
-    for (final entry in [
-      'MotionAccountPage(',
-      'OstinatoMembershipPage(',
-      'requireMotionPaidAccess(',
-    ]) {
-      final start = source.indexOf(entry);
-      expect(start, isNonNegative, reason: entry);
-      final call = source.substring(start, _closingParen(source, start));
-      expect(
-        call,
-        contains('teenPurchasePolicy: ostinatoTeenPurchasePolicy'),
-        reason: entry,
-      );
-    }
-    expect(source, isNot(contains('MotionMembershipPage(')));
-  });
+  test(
+    'every Core purchase entry point in the bootstrap passes the policy',
+    () {
+      final source = File(
+        'lib/app/motion_account_bootstrap.dart',
+      ).readAsStringSync();
+      for (final entry in [
+        'MotionAccountPage(',
+        'OstinatoMembershipPage(',
+        'requireMotionPaidAccess(',
+      ]) {
+        final start = source.indexOf(entry);
+        expect(start, isNonNegative, reason: entry);
+        final call = source.substring(start, _closingParen(source, start));
+        expect(
+          call,
+          contains('teenPurchasePolicy: ostinatoTeenPurchasePolicy'),
+          reason: entry,
+        );
+      }
+      expect(source, isNot(contains('MotionMembershipPage(')));
+    },
+  );
 }
 
 int _closingParen(String source, int from) {

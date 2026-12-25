@@ -353,7 +353,7 @@ void main() {
       await _boot(t, rig, catalog);
       await _play(t);
       expect(find.byKey(const Key('stage-listening-off')), findsOneWidget);
-      // bant: baslik + neden + (Ayarlara git, Gizle) dugumleri; baslik
+      // bant: baslik + neden + (Telefon ayarlarına git, Gizle) dugumleri; baslik
       // etiketli dugum canli bolge ve tek.
       final nodes = _withLabel(t, RegExp('^$_listeningOff'));
       expect(nodes, hasLength(1), reason: 'baslik tek dugum');
@@ -495,13 +495,13 @@ void main() {
         expect(nodes, hasLength(1), reason: label);
         expect(nodes.single.flagsCollection.isButton, isTrue, reason: label);
       }
-      // izin yok satiri: etiket + ipucu tek dugum; "Ayarlara git" ayrica
+      // izin yok satiri: etiket + ipucu tek dugum; "Telefon ayarlarına git" ayrica
       // okunmaz (yalniz bu dugumun icinde).
-      final mic = _withLabel(t, 'Mikrofon: izin yok, Ayarlara git');
+      final mic = _withLabel(t, 'Mikrofon: izin yok, Telefon ayarlarına git');
       expect(mic, hasLength(1));
       expect(mic.single.flagsCollection.isButton, isTrue);
       expect(
-        _withLabel(t, 'Ayarlara git').where((n) => n != mic.single),
+        _withLabel(t, 'Telefon ayarlarına git').where((n) => n != mic.single),
         isEmpty,
         reason: 'ipucu ayri okunmaz',
       );

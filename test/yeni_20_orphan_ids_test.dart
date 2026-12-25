@@ -38,10 +38,7 @@ void main() {
         .where((f) => f.path.endsWith('.json'))
         .toList();
     expect(files, isNotEmpty);
-    expect(
-      files.length,
-      greaterThanOrEqualTo(supportedLanguageTags.length),
-    );
+    expect(files.length, greaterThanOrEqualTo(supportedLanguageTags.length));
     for (final f in files) {
       final data = jsonDecode(f.readAsStringSync()) as Map<String, dynamic>;
       for (final id in _orphans) {

@@ -71,16 +71,13 @@ Future<void> _staysThere(File f, String what) async {
 }
 
 /// A 44-byte WAV header with 100 bytes of data.
-List<int> _wav() => encodeWav(
-  Uint8List.fromList(List<int>.filled(100, 1)),
-  48000,
-);
+List<int> _wav() =>
+    encodeWav(Uint8List.fromList(List<int>.filled(100, 1)), 48000);
 
 /// The source of [path] without comment lines.
-String _code(String path) => File(path)
-    .readAsLinesSync()
-    .where((l) => !l.trimLeft().startsWith('//'))
-    .join('\n');
+String _code(String path) => File(
+  path,
+).readAsLinesSync().where((l) => !l.trimLeft().startsWith('//')).join('\n');
 
 const _screen = 'lib/app/practice/loop/practice_loop_screen.dart';
 
@@ -308,10 +305,7 @@ void main() {
           expect(rec.take, isNull);
           final sealed = file;
           if (sealed != null) expect(sealed.existsSync(), isFalse);
-          expect(
-            takes.existsSync() ? takes.listSync() : const [],
-            isEmpty,
-          );
+          expect(takes.existsSync() ? takes.listSync() : const [], isEmpty);
         },
       );
     });
@@ -349,10 +343,14 @@ void main() {
     test('the screen attaches the guard with no condition on the setting or '
         'an audience', () {
       final lines = File(_screen).readAsLinesSync();
-      final at = lines.indexWhere((l) => l.contains('RecorderBackgroundGuard('));
+      final at = lines.indexWhere(
+        (l) => l.contains('RecorderBackgroundGuard('),
+      );
       expect(at, greaterThan(2), reason: 'guard is not wired in $_screen');
-      final bare = RegExp(r'retention|audience|enabled|preference',
-          caseSensitive: false);
+      final bare = RegExp(
+        r'retention|audience|enabled|preference',
+        caseSensitive: false,
+      );
       for (var i = at - 3; i <= at; i++) {
         expect(bare.hasMatch(lines[i]), isFalse, reason: '$_screen:${i + 1}');
       }
@@ -366,20 +364,19 @@ void main() {
 
   group('age band rule (wired by OST-085, not here)', () {
     test('under 13 sees no card; nobody starts with it on', () {
-      expect(
-        ownRecordingCardFor(OwnRecordingAgeBand.under13),
-        (cardVisible: false, defaultOn: false),
-      );
+      expect(ownRecordingCardFor(OwnRecordingAgeBand.under13), (
+        cardVisible: false,
+        defaultOn: false,
+      ));
       for (final band in [
         OwnRecordingAgeBand.teen13to17,
         OwnRecordingAgeBand.adult,
         OwnRecordingAgeBand.unknown,
       ]) {
-        expect(
-          ownRecordingCardFor(band),
-          (cardVisible: true, defaultOn: false),
-          reason: '$band',
-        );
+        expect(ownRecordingCardFor(band), (
+          cardVisible: true,
+          defaultOn: false,
+        ), reason: '$band');
       }
       for (final band in OwnRecordingAgeBand.values) {
         expect(ownRecordingCardFor(band).defaultOn, isFalse, reason: '$band');

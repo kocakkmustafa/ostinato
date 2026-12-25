@@ -128,30 +128,35 @@ void main() {
     },
   );
 
-  test('settled X and cancelled unclaimed Y leave no local video claim', () async {
-    final h = _Harness(allowVideo: true);
-    await h.ready();
-    expect(
-      await h.video.open(_Player(), isCurrent: () => true),
-      PracticeVideoOpenStatus.ready,
-    );
-    expect(await h.video.close(), isTrue);
-    expect(h.video.canRefreshQuiescentOwner, isTrue);
+  test(
+    'settled X and cancelled unclaimed Y leave no local video claim',
+    () async {
+      final h = _Harness(allowVideo: true);
+      await h.ready();
+      expect(
+        await h.video.open(_Player(), isCurrent: () => true),
+        PracticeVideoOpenStatus.ready,
+      );
+      expect(await h.video.close(), isTrue);
+      expect(h.video.canRefreshQuiescentOwner, isTrue);
 
-    final unclaimed = _Player(onInitialize: (_) async => throw StateError('init'));
-    expect(
-      await h.video.open(unclaimed, isCurrent: () => true),
-      PracticeVideoOpenStatus.blockedUnconfirmed,
-    );
-    expect(h.video.canRefreshQuiescentOwner, isFalse);
-    expect(
-      await h.video.recover(),
-      PracticeVideoRecoveryStatus.confirmedClosed,
-    );
-    expect(h.video.canRefreshQuiescentOwner, isTrue);
-    expect((await h.port.readAllAudioState()).allClear, isTrue);
-    await h.dispose();
-  });
+      final unclaimed = _Player(
+        onInitialize: (_) async => throw StateError('init'),
+      );
+      expect(
+        await h.video.open(unclaimed, isCurrent: () => true),
+        PracticeVideoOpenStatus.blockedUnconfirmed,
+      );
+      expect(h.video.canRefreshQuiescentOwner, isFalse);
+      expect(
+        await h.video.recover(),
+        PracticeVideoRecoveryStatus.confirmedClosed,
+      );
+      expect(h.video.canRefreshQuiescentOwner, isTrue);
+      expect((await h.port.readAllAudioState()).allClear, isTrue);
+      await h.dispose();
+    },
+  );
 
   test(
     'account fence waits pending video dispose then fresh all-clear',
@@ -433,5 +438,4 @@ void main() {
     h.user.dispose();
     h.identity.dispose();
   });
-
 }

@@ -444,10 +444,7 @@ void main() {
     // Module 1 (the next lesson's) is expanded.
     String chip(String id) =>
         tester.widget<Text>(find.byKey(Key('v1-course-chip-$id'))).data!;
-    expect(
-      chip('gtr-s1-m01-01'),
-      'On-screen drill',
-    );
+    expect(chip('gtr-s1-m01-01'), 'On-screen drill');
     // O2-078: the camera parts are open; the chip says which one it is.
     expect(chip('gtr-s1-m01-02'), 'Checklist · camera hint');
     expect(chip('gtr-s1-m01-03'), 'Checklist · camera mirror');

@@ -5,7 +5,8 @@ import 'support/account_drain_fixture.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  test('thrown typed A close preserves files and propagates cleanupPending after admitted IO',
+  test(
+    'thrown typed A close preserves files and propagates cleanupPending after admitted IO',
     () => requireBlockedAccountClose(throwStop: true),
     timeout: drainTestBound,
   );

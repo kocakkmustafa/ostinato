@@ -177,9 +177,9 @@ void main() {
       });
 
       test('the same seed replays the same session', () {
-        String key(List<DrillQuestion> qs) =>
-            [for (final q in qs) '${q.kind}${q.values}${q.options}${q.answer}']
-                .join('|');
+        String key(List<DrillQuestion> qs) => [
+          for (final q in qs) '${q.kind}${q.values}${q.options}${q.answer}',
+        ].join('|');
         expect(
           key(generateDrill(drill, seed: 11)),
           key(generateDrill(drill, seed: 11)),

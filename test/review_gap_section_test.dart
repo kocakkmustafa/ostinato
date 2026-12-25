@@ -35,29 +35,36 @@ void main() {
     addTearDown(b.platformDispatcher.views.first.resetDevicePixelRatio);
   });
 
-  Future<List<String>> pumpReview(WidgetTester t, String id,
-      {ContentRepository? from}) async {
+  Future<List<String>> pumpReview(
+    WidgetTester t,
+    String id, {
+    ContentRepository? from,
+  }) async {
     final ContentRepository source = from ?? repo;
-    final Discipline d =
-        source.disciplines.firstWhere((Discipline x) => x.id == id);
-    await t.pumpWidget(ContentRepositoryScope(
-      repo: source,
-      cueText: cueText,
-      child: MaterialApp(
-        home: ReviewScreenRoute(
-          disciplineId: d.id,
-          disciplineName: d.displayName,
-          lessonId: d.lessons.first.id,
-          lessonName: d.lessons.first.displayName,
-          instrumentGap: d.instrumentSpecificGap,
-          onDone: () {},
-          summary: const SessionSummary(
+    final Discipline d = source.disciplines.firstWhere(
+      (Discipline x) => x.id == id,
+    );
+    await t.pumpWidget(
+      ContentRepositoryScope(
+        repo: source,
+        cueText: cueText,
+        child: MaterialApp(
+          home: ReviewScreenRoute(
+            disciplineId: d.id,
+            disciplineName: d.displayName,
+            lessonId: d.lessons.first.id,
+            lessonName: d.lessons.first.displayName,
+            instrumentGap: d.instrumentSpecificGap,
+            onDone: () {},
+            summary: const SessionSummary(
               elapsedSeconds: 30,
               sampleCount: 100,
-              outCount: 10),
+              outCount: 10,
+            ),
+          ),
         ),
       ),
-    ));
+    );
     await t.pump();
     await t.pump();
     expect(t.takeException(), isNull, reason: '$id Review taştı');
@@ -84,11 +91,13 @@ void main() {
   // instrument differs" rule below keeps being exercised with >= 2
   // instruments through a test-only repository.
   for (final String id in const <String>['guitar']) {
-    testWidgets('$id — başlıktaki sayı GERÇEK kalem sayısıyla aynı',
-        (WidgetTester t) async {
+    testWidgets('$id — başlıktaki sayı GERÇEK kalem sayısıyla aynı', (
+      WidgetTester t,
+    ) async {
       final List<String> texts = await pumpReview(t, id);
-      final Discipline d =
-          repo.disciplines.firstWhere((Discipline x) => x.id == id);
+      final Discipline d = repo.disciplines.firstWhere(
+        (Discipline x) => x.id == id,
+      );
 
       // 2 sabit kalem + çalgıya-özel kalem (varsa) — ekranın kendi kuralı
       // (O2-078: kol açısı kalemi, onu gösteren sayfayla birlikte çıktı).
@@ -96,8 +105,11 @@ void main() {
       // 14 dilli katalog (e703632) sayıyı rakamla ve çoğul kuralıyla yazar:
       // "{v0} thing(s), by name." — sayı yine listenin uzunluğundan türer.
       final String noun = expected == 1 ? 'thing' : 'things';
-      expect(headline(t), '$expected $noun, by name.',
-          reason: 'başlık listeden TÜREMİYOR — sayı elle yazılmış olabilir');
+      expect(
+        headline(t),
+        '$expected $noun, by name.',
+        reason: 'başlık listeden TÜREMİYOR — sayı elle yazılmış olabilir',
+      );
 
       // Sayının SAYDIĞI şey gerçekten ekranda mı? Başlık türerken liste boş
       // kalsaydı ikisi de "tutarlı" görünürdü.
@@ -105,7 +117,9 @@ void main() {
     });
   }
 
-  testWidgets('çalgıya-özel kalem HER canlı çalgıda FARKLI', (WidgetTester t) async {
+  testWidgets('çalgıya-özel kalem HER canlı çalgıda FARKLI', (
+    WidgetTester t,
+  ) async {
     // ⚠️ SAYI DEĞİL KURAL ölçülüyor (JabLab dersi, koordinatör 2026-08-07:
     // "fazla geniş bir test, ürün doğru genişlerken kırmızıya döner").
     // Önceki hâli `expect(seen.length, 3)` idi ve çalgı listesi de elle
@@ -115,21 +129,30 @@ void main() {
     // OST-016: the shipped library has ONE live instrument, so the rule is
     // exercised on a test-only repository with three (guitar + two closed
     // ones); the shipped set itself is pinned by the next test.
-    final ContentRepository many =
-        (await t.runAsync(loadRepoWithClosedInstruments))!;
-    final List<Discipline> live =
-        many.disciplines.where((Discipline d) => d.status == 'live').toList();
+    final ContentRepository many = (await t.runAsync(
+      loadRepoWithClosedInstruments,
+    ))!;
+    final List<Discipline> live = many.disciplines
+        .where((Discipline d) => d.status == 'live')
+        .toList();
     final Set<String> seen = <String>{};
     for (final Discipline d in live) {
       await pumpReview(t, d.id, from: many);
       seen.add(d.instrumentSpecificGap);
     }
-    expect(seen.length, live.length,
-        reason: 'çalgıya-özel kalem çalgıya göre DEĞİŞMİYOR — türetim kopmuş '
-            've ekran genel bir metne düşmüş olabilir');
+    expect(
+      seen.length,
+      live.length,
+      reason:
+          'çalgıya-özel kalem çalgıya göre DEĞİŞMİYOR — türetim kopmuş '
+          've ekran genel bir metne düşmüş olabilir',
+    );
     expect(seen.any((String s) => s.isEmpty), isFalse);
-    expect(live.length, greaterThan(1),
-        reason: 'tek çalgıyla "her çalgıda farklı" iddiası vakum-doğru olur');
+    expect(
+      live.length,
+      greaterThan(1),
+      reason: 'tek çalgıyla "her çalgıda farklı" iddiası vakum-doğru olur',
+    );
   });
 
   test('gönderilen kütüphanede canlı çalgılar tam olarak {guitar}', () {
@@ -145,14 +168,22 @@ void main() {
   });
 
   test('her canlı disiplin çalgıya-özel boşluğunu ve KAYNAĞINI taşır', () {
-    for (final Discipline d
-        in repo.disciplines.where((Discipline x) => x.status == 'live')) {
-      expect(d.instrumentSpecificGap, isNotEmpty,
-          reason: '${d.id}: Review 4. kalemi boş — ekran sessizce 3 kaleme '
-              'düşer ve başlık da onunla birlikte küçülür, yani kayıp '
-              'GÖRÜNMEZ olur');
-      expect(d.instrumentSpecificGap.length, greaterThan(60),
-          reason: '${d.id}: yer-tutucu görünüyor (kural 10 ile aynı ruh)');
+    for (final Discipline d in repo.disciplines.where(
+      (Discipline x) => x.status == 'live',
+    )) {
+      expect(
+        d.instrumentSpecificGap,
+        isNotEmpty,
+        reason:
+            '${d.id}: Review 4. kalemi boş — ekran sessizce 3 kaleme '
+            'düşer ve başlık da onunla birlikte küçülür, yani kayıp '
+            'GÖRÜNMEZ olur',
+      );
+      expect(
+        d.instrumentSpecificGap.length,
+        greaterThan(60),
+        reason: '${d.id}: yer-tutucu görünüyor (kural 10 ile aynı ruh)',
+      );
     }
   });
 }
