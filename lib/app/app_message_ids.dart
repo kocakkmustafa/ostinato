@@ -3593,6 +3593,7 @@ const appMessageIds = <(String, String), String>{
   ("Play the sequence in fours in eighth notes with the click at ♩=60: up from 1-2-3-4 to 9-10-11-12, then down from 12-11-10-9 to 4-3-2-1. Use alternate picking.", "Dörtlü sekansı klikle ♩=60'ta sekizliklerle çal: 1-2-3-4'ten 9-10-11-12'ye çık, sonra 12-11-10-9'dan 4-3-2-1'e in. Alternatif pena kullan."): "4b20850d3bc14cdd",
   ("Theme", "Tema"): "4b245fddd3c00cf1",
   ("Strumming in six-eight", "6/8'de vuruş"): "4b2e3834f245d726",
+  ("Only 3 minutes of this run were kept.", "Bu turun yalnız 3 dakikası tutuldu."): "4b304b4bf410f466",
   ("Reading in F position", "Fa konumunda okuma"): "4b3de538761aa0d7",
   ("Finger 2 stayed on string 5 in both chords.", "2. parmak iki akorda da 5. telde kaldı."): "4b41282ff0f80742",
   ("Microphone closure could not be confirmed. Observation cannot restart from this screen. Check the device microphone indicator; if it remains on, close the app. You can continue the course without the microphone.", "Mikrofonun kapatıldığı doğrulanamadı. Bu ekranda gözlem yeniden başlatılamaz. Cihazın mikrofon göstergesini denetle; açık kalırsa uygulamayı kapat. Kursa mikrofon olmadan devam edebilirsin."): "4b51cc99ac649f96",

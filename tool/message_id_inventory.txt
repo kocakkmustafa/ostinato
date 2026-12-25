@@ -26,7 +26,7 @@ content/ui/mic-health.json 9
 
 content/ui/midi-keyboard.json 30
 
-content/ui/own-recording.json 10
+content/ui/own-recording.json 11
 
 content/ui/parental-consent.json 6
 
