@@ -5,6 +5,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ostinato/app/app_translation_catalog.dart';
 import 'package:ostinato/app/curriculum/v1_lesson.dart';
 import 'package:ostinato/app/onboarding_store.dart';
 import 'package:ostinato/app/ostinato_release_policy.dart';
@@ -39,6 +40,16 @@ String _trialIn(List<String> defines) {
   return (r.stdout as String).trim();
 }
 
+class _Disk extends CachingAssetBundle {
+  final asked = <String>{};
+
+  @override
+  Future<ByteData> load(String key) async {
+    asked.add(key);
+    return ByteData.sublistView(await File(key).readAsBytes());
+  }
+}
+
 Future<V1CourseCatalog> _fromFolder(String course) async => V1CourseCatalog([
   for (final f in Directory('content/v1/$course').listSync().whereType<File>())
     if (f.path.endsWith('.json'))
@@ -65,7 +76,6 @@ void main() {
         'tool/desk/desk.py',
       });
       expect(_filesWith('ostinatoTrialBuild'), {
-        'lib/app/app_translation_catalog.dart',
         'lib/app/midi/midi_keyboard_host.dart',
         'lib/app/trial_build.dart',
         'test/course_trial_test.dart',
@@ -78,6 +88,12 @@ void main() {
         File('tool/course_trial/app.dart').readAsStringSync(),
         contains('if (!ostinatoTrialBuild) return production.main();'),
       );
+      expect(_filesWith('trialCourseCatalogs = '), {
+        'lib/app/app_translation_catalog.dart',
+        'test/course_trial_test.dart',
+        'tool/course_trial/app.dart',
+      }, reason: 'empty in the app, filled only behind that line');
+      expect(AppTranslationsDelegate.trialCourseCatalogs, isEmpty);
     });
 
     test('the courses stay closed and their lessons out of the package', () {
@@ -94,6 +110,29 @@ void main() {
       expect(spec, contains('content/v1/ear/'));
       expect(spec, contains('.ear.json'));
     });
+  });
+
+  test('the words of the closed courses load only when handed in', () async {
+    addTearDown(() => AppTranslationsDelegate.trialCourseCatalogs = const {});
+    for (final courses in [
+      const <String>{},
+      const {'voc', 'pno'},
+    ]) {
+      AppTranslationsDelegate.trialCourseCatalogs = courses;
+      final disk = _Disk();
+      final words = await AppTranslationsDelegate(
+        bundle: disk,
+      ).load(const Locale('de'));
+      expect(disk.asked, contains('assets/l10n/de.ear.json'));
+      for (final course in ['voc', 'pno']) {
+        final file = 'assets/l10n/de.$course.json';
+        final own = jsonDecode(File(file).readAsStringSync()) as Map;
+        final id = (own['messages'] as Map).keys.first as String;
+        expect(disk.asked.contains(file), courses.isNotEmpty);
+        expect(words.messages.containsKey(id), isFalse);
+        expect(words.courseMessages!.containsKey(id), courses.isNotEmpty);
+      }
+    }
   });
 
   group('in the real app', () {
@@ -186,7 +225,10 @@ void main() {
       for (var i = 0; i < 400 && checks == null; i++) {
         await pass(const Duration(milliseconds: 20));
       }
-      expect(checks?[kVoiceBeforeFirstHum]?.evidence, V1CheckEvidence.drillPass);
+      expect(
+        checks?[kVoiceBeforeFirstHum]?.evidence,
+        V1CheckEvidence.drillPass,
+      );
       await openLesson('voc-s1-m02-03', 'v1-reader-voice');
       // The button stays above every page.
       expect(find.byKey(const Key('trial-panel')).hitTestable(), findsOne);

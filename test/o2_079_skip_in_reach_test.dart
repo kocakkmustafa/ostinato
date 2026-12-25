@@ -136,12 +136,17 @@ void main() {
         await held(null, WaitStage.listening);
         expect(page.pixels, 1);
 
-        // Closed while the page still moves: that is no scroll of the learner.
+        // At once, there and back: nothing moves on the practice page, and a
+        // card that closes in the next frame leaves the page where it was.
         page.jumpTo(0);
-        await held(3, WaitStage.actions, steps: 2);
-        expect(page.pixels, greaterThan(0));
-        expect(page.isScrollingNotifier.value, isTrue);
-        await held(null, WaitStage.listening);
+        await held(3, WaitStage.actions, steps: 0);
+        final there = page.pixels;
+        expect(there, greaterThan(0));
+        expect(page.isScrollingNotifier.value, isFalse);
+        await t.pump();
+        expect(skip.hitTestable(), findsOneWidget);
+        expect(page.pixels, there);
+        await held(null, WaitStage.listening, steps: 0);
         expect(page.pixels, 0);
         await dispose05f(t, rig);
       });
