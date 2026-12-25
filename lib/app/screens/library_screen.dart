@@ -532,7 +532,9 @@ class _MeasuredNextLineState extends State<_MeasuredNextLine> {
       records,
       checks,
       startedTests: catalog.hasTestFlows
-          ? await TestFlowStore(accountUserId: accountId).startedTests(peek: true)
+          ? await TestFlowStore(
+              accountUserId: accountId,
+            ).startedTests(peek: true)
           : const {},
     ).startNext?.lesson;
   }

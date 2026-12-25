@@ -336,11 +336,7 @@ void main() {
       await openSitting(tester, source);
       source.push(0);
       await tester.pump();
-      await runOut(
-        tester,
-        source,
-        until: () => _lines(dir, uid).length == 1,
-      );
+      await runOut(tester, source, until: () => _lines(dir, uid).length == 1);
 
       expect(_lines(dir), isEmpty); // not the guest journal
       final mine = _lines(dir, uid);
@@ -556,43 +552,44 @@ void main() {
 
   group('OST-074: the camera waits for a tap', () {
     for (final id in [_sitting, _hand]) {
-      testWidgets('$id: open for 90 s, no camera, no channel call, nothing saved', (
-        tester,
-      ) async {
-        _tall(tester);
-        final calls = _watchChannels();
-        final dir = _tempDir();
-        var made = 0;
-        await tester.pumpWidget(
-          practiceHost(
-            V1LessonReaderScreen(
-              lesson: gtr.lesson(id)!,
-              checks: _MemoryChecks(),
-              cameraSource: () {
-                made++;
-                return _ScriptSource();
-              },
-              mirrorCamera: () {
-                made++;
-                return _ScriptMirror();
-              },
-              sessionStore: _storeIn(dir),
+      testWidgets(
+        '$id: open for 90 s, no camera, no channel call, nothing saved',
+        (tester) async {
+          _tall(tester);
+          final calls = _watchChannels();
+          final dir = _tempDir();
+          var made = 0;
+          await tester.pumpWidget(
+            practiceHost(
+              V1LessonReaderScreen(
+                lesson: gtr.lesson(id)!,
+                checks: _MemoryChecks(),
+                cameraSource: () {
+                  made++;
+                  return _ScriptSource();
+                },
+                mirrorCamera: () {
+                  made++;
+                  return _ScriptMirror();
+                },
+                sessionStore: _storeIn(dir),
+              ),
             ),
-          ),
-        );
-        await tester.pumpAndSettle();
-        expect(
-          find.byKey(
-            Key(id == _sitting ? 'v1-reader-camera' : 'v1-reader-mirror'),
-          ),
-          findsOneWidget,
-        );
-        await tester.pump(const Duration(seconds: 90));
-        await _ioSettle(tester);
-        expect(made, 0);
-        expect(calls, isEmpty);
-        expect(dir.listSync(), isEmpty);
-      });
+          );
+          await tester.pumpAndSettle();
+          expect(
+            find.byKey(
+              Key(id == _sitting ? 'v1-reader-camera' : 'v1-reader-mirror'),
+            ),
+            findsOneWidget,
+          );
+          await tester.pump(const Duration(seconds: 90));
+          await _ioSettle(tester);
+          expect(made, 0);
+          expect(calls, isEmpty);
+          expect(dir.listSync(), isEmpty);
+        },
+      );
     }
   });
 }

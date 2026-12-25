@@ -86,10 +86,7 @@ class ProgressExportCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final palette = OstinatoPalette.of(context);
     return Container(
-      padding: textRoom(
-        context,
-        const EdgeInsets.all(OstinatoSpace.lgPlus),
-      ),
+      padding: textRoom(context, const EdgeInsets.all(OstinatoSpace.lgPlus)),
       decoration: BoxDecoration(
         color: palette.controlSurface,
         borderRadius: BorderRadius.circular(OstinatoRadius.xlMinus),

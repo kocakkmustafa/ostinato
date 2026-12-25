@@ -162,7 +162,10 @@ final class AccountDeleteTransport {
       final current = client?.auth.currentSession;
       return _json(
         jsonDecode(
-          _session(current?.user.id ?? aliceUuid, current?.accessToken ?? 'A-refreshed'),
+          _session(
+            current?.user.id ?? aliceUuid,
+            current?.accessToken ?? 'A-refreshed',
+          ),
         ),
       );
     }

@@ -28,8 +28,7 @@ void main() {
     final manifest = await AssetManifest.loadFromAssetBundle(rootBundle);
     final shipped = <String>{
       for (final p in manifest.listAssets())
-        if (p.startsWith('content/v1/') && p.endsWith('.json'))
-          p.split('/')[2],
+        if (p.startsWith('content/v1/') && p.endsWith('.json')) p.split('/')[2],
     };
     expect(
       shipped,

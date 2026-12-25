@@ -40,12 +40,12 @@ void main() {
     expect(await owner.close(), isFalse);
     expect(owner.blocked, isTrue);
     expect(receivedAcks, 1);
-    expect((await port.readAllAudioState()).activeSide, PracticeAudioSide.video);
-
     expect(
-      await owner.recover(),
-      PracticeVideoRecoveryStatus.confirmedClosed,
+      (await port.readAllAudioState()).activeSide,
+      PracticeAudioSide.video,
     );
+
+    expect(await owner.recover(), PracticeVideoRecoveryStatus.confirmedClosed);
     expect(receivedAcks, 2);
     expect(port.videoDisposeConfirmations, [true, true]);
     expect(

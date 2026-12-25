@@ -273,10 +273,7 @@ class PracticeStripArea extends StatelessWidget {
         child: Text(
           uiText(context, GhostScreenCopy.hiddenLine),
           textAlign: TextAlign.center,
-          style: hankenText(
-            size: OstinatoType.small,
-            color: palette.textMuted,
-          ),
+          style: hankenText(size: OstinatoType.small, color: palette.textMuted),
         ),
       );
     }

@@ -242,34 +242,40 @@ void main() {
     });
 
     for (final failed in [false, true]) {
-      test('sign-out with removal, ${failed ? 'failed: back' : 'gone'}', () async {
-        for (final id in [_a2, _b, null]) {
-          await store(id).save(_summary());
-        }
-        final removal = AccountRemoval(
-          root: root,
-          receipts: RemovalReceipts(),
-          sweepRecordings: () async {},
-        );
-        final done = removal.signOutAndRemove(
-          accountUserId: _a2,
-          sameSession: () => failed,
-          signOut: () async {
-            // Set aside with the account folder, so one start can finish it.
-            expect(files(), contains('accounts/$_a2.removing-1/sessions.jsonl'));
-            expect(files(), isNot(contains('camera_summaries/$_a2.jsonl')));
-            if (failed) throw const SocketException('offline');
-          },
-        );
-        await (failed
-            ? expectLater(done, throwsA(isA<SocketException>()))
-            : done);
-        expect(files(), [
-          'camera_summaries/$_b.jsonl',
-          if (failed) 'camera_summaries/$_a2.jsonl',
-          'camera_summaries/local.jsonl',
-        ]);
-      });
+      test(
+        'sign-out with removal, ${failed ? 'failed: back' : 'gone'}',
+        () async {
+          for (final id in [_a2, _b, null]) {
+            await store(id).save(_summary());
+          }
+          final removal = AccountRemoval(
+            root: root,
+            receipts: RemovalReceipts(),
+            sweepRecordings: () async {},
+          );
+          final done = removal.signOutAndRemove(
+            accountUserId: _a2,
+            sameSession: () => failed,
+            signOut: () async {
+              // Set aside with the account folder, so one start can finish it.
+              expect(
+                files(),
+                contains('accounts/$_a2.removing-1/sessions.jsonl'),
+              );
+              expect(files(), isNot(contains('camera_summaries/$_a2.jsonl')));
+              if (failed) throw const SocketException('offline');
+            },
+          );
+          await (failed
+              ? expectLater(done, throwsA(isA<SocketException>()))
+              : done);
+          expect(files(), [
+            'camera_summaries/$_b.jsonl',
+            if (failed) 'camera_summaries/$_a2.jsonl',
+            'camera_summaries/local.jsonl',
+          ]);
+        },
+      );
     }
 
     // The copies of damaged files are of no use on another phone.
@@ -283,15 +289,18 @@ void main() {
       }
     }
 
-    test('damaged copies of an older build leave the backup at the start', () async {
-      seedCopies([_b, null]);
-      await settleDamagedCopies(root);
-      expect(files(), [copy(_b), copy('local')]);
-      expect(File('${root.path}/${copy(_b)}').readAsStringSync(), _b);
-      await settleDamagedCopies(root); // nothing left to do
-      expect(files(), [copy(_b), copy('local')]);
-      await settleDamagedCopies(Directory('${root.path}/none')); // no error
-    });
+    test(
+      'damaged copies of an older build leave the backup at the start',
+      () async {
+        seedCopies([_b, null]);
+        await settleDamagedCopies(root);
+        expect(files(), [copy(_b), copy('local')]);
+        expect(File('${root.path}/${copy(_b)}').readAsStringSync(), _b);
+        await settleDamagedCopies(root); // nothing left to do
+        expect(files(), [copy(_b), copy('local')]);
+        await settleDamagedCopies(Directory('${root.path}/none')); // no error
+      },
+    );
 
     test('one account that fails does not hold the others back', () async {
       seedCopies([_a, _b, null]);
@@ -331,28 +340,31 @@ void main() {
     });
 
     for (final failed in [false, true]) {
-      test('damaged copies at a sign-out with removal, failed: $failed', () async {
-        const id = '55555555-5555-4555-8555-555555555555';
-        seedCopies([id, _b]);
-        await settleDamagedCopies(root);
-        final done =
-            AccountRemoval(
-              root: root,
-              receipts: RemovalReceipts(),
-              sweepRecordings: () async {},
-            ).signOutAndRemove(
-              accountUserId: id,
-              sameSession: () => failed,
-              signOut: () async {
-                expect(files(), ['accounts/$id.removing-1/$name', copy(_b)]);
-                if (failed) throw const SocketException('offline');
-              },
-            );
-        await (failed
-            ? expectLater(done, throwsA(isA<SocketException>()))
-            : done);
-        expect(files(), [copy(_b), if (failed) copy(id)]);
-      });
+      test(
+        'damaged copies at a sign-out with removal, failed: $failed',
+        () async {
+          const id = '55555555-5555-4555-8555-555555555555';
+          seedCopies([id, _b]);
+          await settleDamagedCopies(root);
+          final done =
+              AccountRemoval(
+                root: root,
+                receipts: RemovalReceipts(),
+                sweepRecordings: () async {},
+              ).signOutAndRemove(
+                accountUserId: id,
+                sameSession: () => failed,
+                signOut: () async {
+                  expect(files(), ['accounts/$id.removing-1/$name', copy(_b)]);
+                  if (failed) throw const SocketException('offline');
+                },
+              );
+          await (failed
+              ? expectLater(done, throwsA(isA<SocketException>()))
+              : done);
+          expect(files(), [copy(_b), if (failed) copy(id)]);
+        },
+      );
     }
 
     test('with "Reset lesson progress": gone too, others stay', () async {

@@ -65,7 +65,8 @@ final class PostureEvaluator {
 
     _consecutiveOut++;
     final bool sustained = _consecutiveOut >= consecutiveOutOfBandBeforeCue;
-    final bool cooled = _lastCueUs == null || frame.tUs - _lastCueUs! >= cooldownUs;
+    final bool cooled =
+        _lastCueUs == null || frame.tUs - _lastCueUs! >= cooldownUs;
     if (!(sustained && cooled)) {
       return Measuring(trunkTiltDeg: tilt, inBand: inBand);
     }

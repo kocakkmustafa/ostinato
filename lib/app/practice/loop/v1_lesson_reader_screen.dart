@@ -328,8 +328,7 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
       : null;
 
   /// K8: the camera part this build runs for this lesson, if any.
-  CameraLesson? get _camera =>
-      _l.availability == V1LessonAvailability.camera
+  CameraLesson? get _camera => _l.availability == V1LessonAvailability.camera
       ? v1CameraLessons[_l.id]
       : null;
 
@@ -1145,9 +1144,7 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
             ),
           ),
         // After a failed save the way there is open again.
-        if (_voice != null &&
-            !_sung &&
-            !(_withoutSinging && _drillStillNeeded))
+        if (_voice != null && !_sung && !(_withoutSinging && _drillStillNeeded))
           Text(
             uiText(context, VoiceCopy.openFirst),
             key: const Key('v1-reader-voice-first'),

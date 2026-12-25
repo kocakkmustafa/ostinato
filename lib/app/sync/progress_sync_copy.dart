@@ -78,7 +78,10 @@ abstract final class ProgressSyncCopy {
     'Bu telefonda, ilerlemesi hesabından silinmiş dersler için hesabında olmayan sonuçlar var. Ders: {v0}. Sen karar verene kadar gönderilmezler.',
   );
   static const UiCopy olderKeep = ('Add them to my account', 'Hesabıma ekle');
-  static const UiCopy olderDrop = ('Delete them from this phone', 'Bu telefondan sil');
+  static const UiCopy olderDrop = (
+    'Delete them from this phone',
+    'Bu telefondan sil',
+  );
   static const UiCopy olderDropConfirm = (
     'Deletes these results from this phone. They are not in your account, and this cannot be undone.',
     'Bu sonuçları bu telefondan siler. Hesabında yoklar ve bu işlem geri alınamaz.',

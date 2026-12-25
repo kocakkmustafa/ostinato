@@ -157,7 +157,10 @@ abstract final class StageCopy {
   static const UiCopy goToSettings = ('Go to Settings', 'Ayarlara git');
   static const UiCopy muteHint = ('Hide', 'Gizle');
   static const UiCopy deviceTitle = ('Setup and device', 'Kurulum ve cihaz');
-  static const UiCopy micAllowed = ('Microphone: allowed', 'Mikrofon: izin verildi');
+  static const UiCopy micAllowed = (
+    'Microphone: allowed',
+    'Mikrofon: izin verildi',
+  );
   static const UiCopy micDenied = (
     'Microphone: no permission',
     'Mikrofon: izin yok',

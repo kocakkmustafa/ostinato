@@ -971,10 +971,7 @@ void main() {
         await waitFor(t, find.byKey(const Key('repeat-due')))) {
       noteHost(t, '25 stage → bar again', 'NextDayRepeatScreen');
       requireSubstance(t, 'NextDayRepeat', 'Not played yet');
-      if (await tapIfPossible(
-            t,
-            find.byKey(const Key('repeat-play-memory')),
-          ) &&
+      if (await tapIfPossible(t, find.byKey(const Key('repeat-play-memory'))) &&
           await waitFor(t, find.byKey(const Key('repeat-practice-slot')))) {
         noteHost(t, '26 bar again → bar run', 'RepeatRunScreen');
       }

@@ -1896,9 +1896,7 @@ class _StageHomeScreenState extends State<StageHomeScreen>
               NextDayRepeatPolicy.due(_ghost.repeats.item, _today) &&
               _repeatItem != null)
             Padding(
-              padding: const EdgeInsets.symmetric(
-                horizontal: OstinatoSpace.sm,
-              ),
+              padding: const EdgeInsets.symmetric(horizontal: OstinatoSpace.sm),
               child: Align(
                 alignment: AlignmentDirectional.centerStart,
                 child: TextButton.icon(
@@ -1997,7 +1995,7 @@ class _StageHomeScreenState extends State<StageHomeScreen>
                 lesson: data.lesson.lesson,
                 progress: _progress!,
                 stageMode: true,
-                 opensModule: data.opensModule,
+                opensModule: data.opensModule,
                 mirrorCamera: widget.mirrorCamera,
                 // OST-UX-05g2: the chosen help level shapes the line and
                 // beat; ear/rhythm-only lessons never enter the Ghost.
@@ -2222,10 +2220,7 @@ class _StageHomeScreenState extends State<StageHomeScreen>
             children: <Widget>[
               for (var i = from; i < handles.length; i++) ...<Widget>[
                 if (i > from) const SizedBox(width: gap),
-                Expanded(
-                  flex: thirds ? 1 : needs[i].ceil(),
-                  child: handles[i],
-                ),
+                Expanded(flex: thirds ? 1 : needs[i].ceil(), child: handles[i]),
               ],
             ],
           );

@@ -725,9 +725,7 @@ void main() {
 
     for (final language in overflowLanguages) {
       testWidgets('$language: nothing overflows at 1.0, 2.0 and the '
-          'largest size', (
-        t,
-      ) async {
+          'largest size', (t) async {
         for (final id in ['gtr-s4-m18-01', 'gtr-s4-m18-05']) {
           for (final scale in [1.0, 2.0, iosLargestText]) {
             await pumpOverflowScreen(

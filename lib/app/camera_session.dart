@@ -92,8 +92,11 @@ bool get cameraClosingPending => _closing != null;
 void holdCameraUntil(Future<void> released, VoidCallback release) {
   _foreignHolders.add(release);
   _noteClosing(released);
-  unawaited(released.then<void>((_) {}, onError: (Object _, StackTrace _) {})
-      .whenComplete(() => _foreignHolders.remove(release)));
+  unawaited(
+    released
+        .then<void>((_) {}, onError: (Object _, StackTrace _) {})
+        .whenComplete(() => _foreignHolders.remove(release)),
+  );
 }
 
 /// Observe errors without replacing the original failing close Future.
@@ -108,9 +111,14 @@ void _noteClosing(Future<void> closing) {
       ? closing
       : Future.wait<void>(<Future<void>>[previous, closing]).then<void>((_) {});
   _closing = joined;
-  unawaited(joined.then<void>((_) {}, onError: (Object _, StackTrace _) {
-    if (isolation == _cameraTestIsolation) _cameraUncertain = true;
-  }));
+  unawaited(
+    joined.then<void>(
+      (_) {},
+      onError: (Object _, StackTrace _) {
+        if (isolation == _cameraTestIsolation) _cameraUncertain = true;
+      },
+    ),
+  );
 }
 
 @visibleForTesting
@@ -125,8 +133,10 @@ Future<void> awaitPendingClose() async {
     if (identical(_closing, observed)) _closing = null;
   }
   if (_cameraUncertain) {
-    throw const CameraException(CameraFailure.closeUncertain,
-        'an earlier camera closure remains uncertain');
+    throw const CameraException(
+      CameraFailure.closeUncertain,
+      'an earlier camera closure remains uncertain',
+    );
   }
 }
 
@@ -150,12 +160,13 @@ void resetCameraSessionForTesting() {
 }
 
 /// App ownership includes permission/model work that has no native session yet.
-final class CameraCaptureOwner with WidgetsBindingObserver
+final class CameraCaptureOwner
+    with WidgetsBindingObserver
     implements AccountResourceDrain {
   CameraCaptureOwner._(MotionCameraController controller, this._lifecycle)
-      : lease = controller.createCaptureLease(),
-        _boundaryRevision = _cameraBoundaryRevision,
-        _testIsolation = _cameraTestIsolation {
+    : lease = controller.createCaptureLease(),
+      _boundaryRevision = _cameraBoundaryRevision,
+      _testIsolation = _cameraTestIsolation {
     _cameraOwners.add(this);
     if (_lifecycle != null) {
       _lifecycle.addListener(_onInjectedLifecycle);
@@ -167,7 +178,9 @@ final class CameraCaptureOwner with WidgetsBindingObserver
       // This registry captures immutable namespace metadata before any await.
       // It can synchronously deny and retire this owner during registration.
       final AccountResourceDrainRegistration registration =
-          (admission as AccountResourceDrainRegistry).registerResource(resource: this);
+          (admission as AccountResourceDrainRegistry).registerResource(
+            resource: this,
+          );
       _resourceRegistration = registration;
       if (_retired) _observeResourceRetirement();
     }
@@ -190,20 +203,29 @@ final class CameraCaptureOwner with WidgetsBindingObserver
   bool _failureReported = false;
   AppLifecycleState _lastLifecycle = AppLifecycleState.resumed;
 
-  bool get isContextCurrent => _boundaryRevision == _cameraBoundaryRevision &&
+  bool get isContextCurrent =>
+      _boundaryRevision == _cameraBoundaryRevision &&
       _testIsolation == _cameraTestIsolation;
   bool get isRetired => _retired || lease.isRetired;
-  AppLifecycleState get lifecycleState => _lifecycle?.value ??
-      WidgetsBinding.instance.lifecycleState ?? _lastLifecycle;
+  AppLifecycleState get lifecycleState =>
+      _lifecycle?.value ??
+      WidgetsBinding.instance.lifecycleState ??
+      _lastLifecycle;
   bool get isForeground => lifecycleState == AppLifecycleState.resumed;
-  bool get canObserveFrames => !_retired && !lease.isRetired &&
-      !lease.isUncertain && isContextCurrent && isForeground &&
-      (_resourceAdmission?.value ?? true) && identical(_activeCameraOwner, this);
+  bool get canObserveFrames =>
+      !_retired &&
+      !lease.isRetired &&
+      !lease.isUncertain &&
+      isContextCurrent &&
+      isForeground &&
+      (_resourceAdmission?.value ?? true) &&
+      identical(_activeCameraOwner, this);
 
   void _onInjectedLifecycle() => _onLifecycle(_lifecycle!.value);
 
   @override
-  void didChangeAppLifecycleState(AppLifecycleState state) => _onLifecycle(state);
+  void didChangeAppLifecycleState(AppLifecycleState state) =>
+      _onLifecycle(state);
 
   void _onLifecycle(AppLifecycleState state) {
     _lastLifecycle = state;
@@ -222,16 +244,22 @@ final class CameraCaptureOwner with WidgetsBindingObserver
 
   void ensureAdmission() {
     if (isRetired || !isContextCurrent) {
-      throw const CameraException(CameraFailure.sessionInterrupted,
-          'the captured camera lifetime has retired');
+      throw const CameraException(
+        CameraFailure.sessionInterrupted,
+        'the captured camera lifetime has retired',
+      );
     }
     if (_cameraUncertain) {
-      throw const CameraException(CameraFailure.closeUncertain,
-          'the process camera remains quarantined');
+      throw const CameraException(
+        CameraFailure.closeUncertain,
+        'the process camera remains quarantined',
+      );
     }
     if (!(_resourceAdmission?.value ?? true)) {
-      throw const CameraException(CameraFailure.sessionInterrupted,
-          'app resource admission is denied');
+      throw const CameraException(
+        CameraFailure.sessionInterrupted,
+        'app resource admission is denied',
+      );
     }
   }
 
@@ -239,7 +267,10 @@ final class CameraCaptureOwner with WidgetsBindingObserver
     while (!isForeground) {
       ensureAdmission();
       final Completer<void> wake = _foregroundWake ??= Completer<void>();
-      await Future.any<void>(<Future<void>>[wake.future, _retiredSignal.future]);
+      await Future.any<void>(<Future<void>>[
+        wake.future,
+        _retiredSignal.future,
+      ]);
     }
     ensureAdmission();
   }
@@ -257,7 +288,8 @@ final class CameraCaptureOwner with WidgetsBindingObserver
   /// Core v2 retires before delivering its transport error. App retirement is
   /// separate so the current owner can surface that typed denial exactly once.
   void failTransport(Object error) {
-    if (_retired || !isContextCurrent || !identical(_activeCameraOwner, this)) return;
+    if (_retired || !isContextCurrent || !identical(_activeCameraOwner, this))
+      return;
     _cameraUncertain = true;
     fail(const SetupFailed('close-uncertain'));
   }
@@ -283,17 +315,23 @@ final class CameraCaptureOwner with WidgetsBindingObserver
     final Future<void> closing = lease.close();
     _closeFuture = closing;
     _noteClosing(closing);
-    unawaited(closing.then<void>((_) {
-      _cameraOwners.remove(this);
-    }, onError: (Object _, StackTrace _) {
-      if (_testIsolation == _cameraTestIsolation) _cameraUncertain = true;
-    }));
+    unawaited(
+      closing.then<void>(
+        (_) {
+          _cameraOwners.remove(this);
+        },
+        onError: (Object _, StackTrace _) {
+          if (_testIsolation == _cameraTestIsolation) _cameraUncertain = true;
+        },
+      ),
+    );
     // Cache the exact original close before forwarding any reentrant hook.
     _observeResourceRetirement();
   }
 
   void _observeResourceRetirement() {
-    final AccountResourceDrainRegistration? registration = _resourceRegistration;
+    final AccountResourceDrainRegistration? registration =
+        _resourceRegistration;
     if (registration != null) {
       observeCameraWork(Future<void>.sync(registration.retireAndDrain));
     }
@@ -310,11 +348,16 @@ final class CameraCaptureOwner with WidgetsBindingObserver
     observeCameraWork(work);
     try {
       final Future<void> exactClose = close();
-      unawaited(_verifyResourceClosure(exactClose).then<void>((_) {
-        proof.complete();
-      }, onError: (Object error, StackTrace stack) {
-        proof.completeError(error, stack);
-      }));
+      unawaited(
+        _verifyResourceClosure(exactClose).then<void>(
+          (_) {
+            proof.complete();
+          },
+          onError: (Object error, StackTrace stack) {
+            proof.completeError(error, stack);
+          },
+        ),
+      );
     } on Object catch (error, stack) {
       proof.completeError(error, stack);
     }
@@ -324,8 +367,10 @@ final class CameraCaptureOwner with WidgetsBindingObserver
   Future<void> _verifyResourceClosure(Future<void> exactClose) async {
     await exactClose;
     if (lease.isUncertain || _cameraUncertain) {
-      throw const CameraException(CameraFailure.closeUncertain,
-          'the captured camera resource closure remains uncertain');
+      throw const CameraException(
+        CameraFailure.closeUncertain,
+        'the captured camera resource closure remains uncertain',
+      );
     }
   }
 
@@ -358,8 +403,8 @@ SurfaceState permissionState(PermissionStatus perm) {
 
 SurfaceState cameraFailureState(CameraFailure failure) =>
     failure == CameraFailure.permissionDenied
-        ? const PermissionDeniedRetriable()
-        : SetupFailed(failure.code);
+    ? const PermissionDeniedRetriable()
+    : SetupFailed(failure.code);
 
 Future<CameraStartResult> requestAndStartCamera(
   CameraCaptureOwner owner, {
@@ -406,7 +451,10 @@ Future<CameraStartResult> requestAndStartCamera(
       }
       if (_closing != null) continue;
       final CameraSessionInfo info = await owner.lease.start(
-        modelPath: modelPath, modelId: modelId, lens: lens, initialPlan: initialPlan,
+        modelPath: modelPath,
+        modelId: modelId,
+        lens: lens,
+        initialPlan: initialPlan,
       );
       // Native ACK may arrive during a transient OS permission interruption.
       // Keep this original start pending; background retirement still denies it.

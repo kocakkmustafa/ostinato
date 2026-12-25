@@ -11,93 +11,98 @@ import 'support/localized_widget_ready.dart';
 
 void main() {
   setUpAll(prepareRootTranslations);
-  test('retirement epoch invalidates audio without an identity value change', (
-  ) async {
-    final user = ValueNotifier<String?>('A');
-    final phase = ValueNotifier(MotionIdentityPhase.verified);
-    final boundary = ValueNotifier<int>(0);
-    final port = FakePracticeAudioPort();
-    final owner = PracticeAudioRootOwner(
-      userId: user,
-      phase: phase,
-      identityBoundary: boundary,
-      lease: PracticeAudioLease(port: port),
-      initialLifecycleState: AppLifecycleState.resumed,
-      allowDetachedRouteEventsForTest: true,
-      allowAcquisition: true,
-    );
-    addTearDown(() async {
-      owner.dispose();
+  test(
+    'retirement epoch invalidates audio without an identity value change',
+    () async {
+      final user = ValueNotifier<String?>('A');
+      final phase = ValueNotifier(MotionIdentityPhase.verified);
+      final boundary = ValueNotifier<int>(0);
+      final port = FakePracticeAudioPort();
+      final owner = PracticeAudioRootOwner(
+        userId: user,
+        phase: phase,
+        identityBoundary: boundary,
+        lease: PracticeAudioLease(port: port),
+        initialLifecycleState: AppLifecycleState.resumed,
+        allowDetachedRouteEventsForTest: true,
+        allowAcquisition: true,
+      );
+      addTearDown(() async {
+        owner.dispose();
+        await owner.lastFenceForTest;
+        boundary.dispose();
+        phase.dispose();
+        user.dispose();
+      });
+      final observer = PracticeAudioRouteObserver(owner);
+      final route = MaterialPageRoute<void>(builder: (_) => const SizedBox());
+      owner.attachNavigator(observer);
+      observer.didPush(route, null);
       await owner.lastFenceForTest;
-      boundary.dispose();
-      phase.dispose();
-      user.dispose();
-    });
-    final observer = PracticeAudioRouteObserver(owner);
-    final route = MaterialPageRoute<void>(builder: (_) => const SizedBox());
-    owner.attachNavigator(observer);
-    observer.didPush(route, null);
-    await owner.lastFenceForTest;
-    final grant = owner.grantFor(route)!;
-    ++boundary.value;
-    expect(user.value, 'A');
-    expect(phase.value, MotionIdentityPhase.verified);
-    expect(owner.grantFor(route), isNull);
-    expect(
-      (await owner.acquire(grant, PracticeAudioSide.input)).status,
-      AudioRouteAcquireStatus.staleGrant,
-    );
-    expect(port.opens, isEmpty);
-  });
-
-  test('late audio open cannot attach after retirement-only boundary', () async {
-    final opening = Completer<void>();
-    final closing = Completer<void>();
-    final port = FakePracticeAudioPort();
-    port.start = (_) => opening.future;
-    port.stop = () => closing.future;
-    final user = ValueNotifier<String?>('A');
-    final phase = ValueNotifier(MotionIdentityPhase.verified);
-    final boundary = ValueNotifier<int>(0);
-    final owner = PracticeAudioRootOwner(
-      userId: user,
-      phase: phase,
-      identityBoundary: boundary,
-      lease: PracticeAudioLease(port: port),
-      initialLifecycleState: AppLifecycleState.resumed,
-      allowDetachedRouteEventsForTest: true,
-      allowAcquisition: true,
-    );
-    final observer = PracticeAudioRouteObserver(owner);
-    final route = MaterialPageRoute<void>(builder: (_) => const SizedBox());
-    owner.attachNavigator(observer);
-    observer.didPush(route, null);
-    await owner.lastFenceForTest;
-    final starting = owner.acquire(
-      owner.grantFor(route)!,
-      PracticeAudioSide.input,
-    );
-    await Future<void>.delayed(Duration.zero);
-    expect(port.opens, [PracticeAudioSide.input]);
-    try {
+      final grant = owner.grantFor(route)!;
       ++boundary.value;
-      opening.complete();
-      await Future<void>.delayed(Duration.zero);
-      expect(port.closeCalls, 1);
-      closing.complete();
-      expect((await starting).status, AudioRouteAcquireStatus.staleGrant);
+      expect(user.value, 'A');
+      expect(phase.value, MotionIdentityPhase.verified);
       expect(owner.grantFor(route), isNull);
-    } finally {
-      if (!opening.isCompleted) opening.complete();
-      if (!closing.isCompleted) closing.complete();
-      await starting;
-      owner.dispose();
+      expect(
+        (await owner.acquire(grant, PracticeAudioSide.input)).status,
+        AudioRouteAcquireStatus.staleGrant,
+      );
+      expect(port.opens, isEmpty);
+    },
+  );
+
+  test(
+    'late audio open cannot attach after retirement-only boundary',
+    () async {
+      final opening = Completer<void>();
+      final closing = Completer<void>();
+      final port = FakePracticeAudioPort();
+      port.start = (_) => opening.future;
+      port.stop = () => closing.future;
+      final user = ValueNotifier<String?>('A');
+      final phase = ValueNotifier(MotionIdentityPhase.verified);
+      final boundary = ValueNotifier<int>(0);
+      final owner = PracticeAudioRootOwner(
+        userId: user,
+        phase: phase,
+        identityBoundary: boundary,
+        lease: PracticeAudioLease(port: port),
+        initialLifecycleState: AppLifecycleState.resumed,
+        allowDetachedRouteEventsForTest: true,
+        allowAcquisition: true,
+      );
+      final observer = PracticeAudioRouteObserver(owner);
+      final route = MaterialPageRoute<void>(builder: (_) => const SizedBox());
+      owner.attachNavigator(observer);
+      observer.didPush(route, null);
       await owner.lastFenceForTest;
-      boundary.dispose();
-      phase.dispose();
-      user.dispose();
-    }
-  });
+      final starting = owner.acquire(
+        owner.grantFor(route)!,
+        PracticeAudioSide.input,
+      );
+      await Future<void>.delayed(Duration.zero);
+      expect(port.opens, [PracticeAudioSide.input]);
+      try {
+        ++boundary.value;
+        opening.complete();
+        await Future<void>.delayed(Duration.zero);
+        expect(port.closeCalls, 1);
+        closing.complete();
+        expect((await starting).status, AudioRouteAcquireStatus.staleGrant);
+        expect(owner.grantFor(route), isNull);
+      } finally {
+        if (!opening.isCompleted) opening.complete();
+        if (!closing.isCompleted) closing.complete();
+        await starting;
+        owner.dispose();
+        await owner.lastFenceForTest;
+        boundary.dispose();
+        phase.dispose();
+        user.dispose();
+      }
+    },
+  );
 
   testWidgets('root removes the shared boundary before disposing its binding', (
     tester,

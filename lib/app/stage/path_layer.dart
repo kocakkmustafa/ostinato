@@ -229,7 +229,10 @@ class _PathLayerState extends State<PathLayer> {
           '${uiText(context, V1CourseCopy.levelTitle, values: {'v0': level.level})}'
           ' · ${uiText(context, V1CourseCopy.levelProgress, values: {'v0': level.done, 'v1': level.total})}',
           key: Key('stage-path-level-${level.level}'),
-          style: hankenText(size: OstinatoType.bodyPlus, weight: FontWeight.w600),
+          style: hankenText(
+            size: OstinatoType.bodyPlus,
+            weight: FontWeight.w600,
+          ),
         ),
       ),
     ),
@@ -774,10 +777,7 @@ class _PathLayerState extends State<PathLayer> {
               children: <Widget>[
                 Text(bar, style: hankenText(size: OstinatoType.body)),
                 Text(
-                  uiText(
-                    context,
-                    repeatResultCopy(r.result),
-                  ),
+                  uiText(context, repeatResultCopy(r.result)),
                   key: Key('stage-history-repeat-$i'),
                   style: hankenText(
                     size: OstinatoType.body,
@@ -799,7 +799,10 @@ class _PathLayerState extends State<PathLayer> {
             child: Text(
               uiText(context, V1HomeCopy.earCardTitle),
               key: const Key('stage-history-ear-title'),
-              style: hankenText(size: OstinatoType.bodyPlus, weight: FontWeight.w600),
+              style: hankenText(
+                size: OstinatoType.bodyPlus,
+                weight: FontWeight.w600,
+              ),
             ),
           ),
         )

@@ -40,8 +40,11 @@ void _expectNoFrameworkError(
   List<String> diagnostics,
   String phase,
 ) {
-  expect(tester.takeException(), isNull,
-      reason: '$phase\n${diagnostics.join("\n")}');
+  expect(
+    tester.takeException(),
+    isNull,
+    reason: '$phase\n${diagnostics.join("\n")}',
+  );
   diagnostics.clear();
 }
 
@@ -62,9 +65,9 @@ void main() {
         supportedLocales: appSupportedLocales,
         localizationsDelegates: appLocalizationsDelegates,
         builder: (context, child) => MediaQuery(
-          data: MediaQuery.of(context).copyWith(
-            textScaler: TextScaler.linear(textScale),
-          ),
+          data: MediaQuery.of(
+            context,
+          ).copyWith(textScaler: TextScaler.linear(textScale)),
           child: child!,
         ),
         home: child,
@@ -85,7 +88,8 @@ void main() {
             ),
           ),
         );
-        await waitForLocalizedFixture(tester,
+        await waitForLocalizedFixture(
+          tester,
           languageTag: language,
           anchor: find.byType(OnboardingScreen),
           reason: 'Onboarding must publish its actual packaged translations',
@@ -165,10 +169,12 @@ void main() {
                   textScale: textScale,
                 ),
               );
-              await waitForLocalizedFixture(tester,
+              await waitForLocalizedFixture(
+                tester,
                 languageTag: language,
                 anchor: find.byKey(Key('lesson-${lesson.id}')),
-                reason: 'Course ${lesson.id} must render before reading its copy',
+                reason:
+                    'Course ${lesson.id} must render before reading its copy',
               );
               await tester.pumpAndSettle();
               final row = find.byKey(Key('lesson-${lesson.id}'));
@@ -181,16 +187,22 @@ void main() {
               expect(rowCopy, contains(firstSentence));
               expect(rowCopy, isNot(contains('your own trunk')));
               expect(rowCopy, isNot(contains('gövdenizin çizimiyle')));
-              _expectNoFrameworkError(tester, diagnostics,
-                  'Course ${lesson.id} ($language) at 320px/${textScale}x');
+              _expectNoFrameworkError(
+                tester,
+                diagnostics,
+                'Course ${lesson.id} ($language) at 320px/${textScale}x',
+              );
             }
             final row = find.byKey(Key('lesson-${lesson.id}'));
             await tester.ensureVisible(row);
             await tester.tap(row);
             await tester.pumpAndSettle();
             expect(find.byType(LessonDemoScreenRoute), findsOneWidget);
-            _expectNoFrameworkError(tester, diagnostics,
-                'Demo ${lesson.id} ($language) immediately after route push');
+            _expectNoFrameworkError(
+              tester,
+              diagnostics,
+              'Demo ${lesson.id} ($language) immediately after route push',
+            );
             final reason = find.byKey(const Key('demo-reason'));
             expect(tester.widget<Text>(reason).data, contains(firstSentence));
 
@@ -225,8 +237,11 @@ void main() {
             await tester.pumpAndSettle();
             expect(find.byType(CourseScreenRoute), findsOneWidget);
             expect(find.byType(LessonDemoScreenRoute), findsNothing);
-            _expectNoFrameworkError(tester, diagnostics,
-                'Demo ${lesson.id} ($language) return to course');
+            _expectNoFrameworkError(
+              tester,
+              diagnostics,
+              'Demo ${lesson.id} ($language) return to course',
+            );
 
             await tester.pumpWidget(
               host(
@@ -250,7 +265,8 @@ void main() {
                 textScale: 2,
               ),
             );
-            await waitForLocalizedFixture(tester,
+            await waitForLocalizedFixture(
+              tester,
               languageTag: language,
               anchor: find.text('Open test reference'),
               reason: 'The direct demo fixture must render before a real tap',
@@ -258,8 +274,11 @@ void main() {
             await tester.tap(find.text('Open test reference'));
             await tester.pumpAndSettle();
             expect(find.byType(LessonDemoScreenRoute), findsOneWidget);
-            _expectNoFrameworkError(tester, diagnostics,
-                'Demo ${lesson.id} ($language) immediately after route push');
+            _expectNoFrameworkError(
+              tester,
+              diagnostics,
+              'Demo ${lesson.id} ($language) immediately after route push',
+            );
             opened++;
             expect(
               tester
@@ -267,9 +286,9 @@ void main() {
                   .data,
               tr ? 'REFERANS · PUAN YOK' : 'REFERENCE · NO SCORING',
             );
-            final note = tester.widget<Text>(
-              find.byKey(const Key('demo-live-gap-note')),
-            ).data!;
+            final note = tester
+                .widget<Text>(find.byKey(const Key('demo-live-gap-note')))
+                .data!;
             expect(
               note,
               contains(
@@ -306,17 +325,27 @@ void main() {
             );
             expect(range.youDeg, isNull);
             expect(find.byKey(const Key('you-marker')), findsNothing);
-            for (final key in ['demo-scale-min', 'demo-range-value', 'demo-scale-max']) {
+            for (final key in [
+              'demo-scale-min',
+              'demo-range-value',
+              'demo-scale-max',
+            ]) {
               final label = find.byKey(Key(key));
               expect(label, findsOneWidget);
               final bounds = tester.getRect(label);
               expect(bounds.left, greaterThanOrEqualTo(0));
               expect(bounds.right, lessThanOrEqualTo(320));
               expect(tester.widget<Text>(label).maxLines, isNull);
-              expect(Directionality.of(tester.element(label)), TextDirection.ltr);
+              expect(
+                Directionality.of(tester.element(label)),
+                TextDirection.ltr,
+              );
             }
-            _expectNoFrameworkError(tester, diagnostics,
-                'Demo ${lesson.id} ($language) reference legend at 320px/2x');
+            _expectNoFrameworkError(
+              tester,
+              diagnostics,
+              'Demo ${lesson.id} ($language) reference legend at 320px/2x',
+            );
             final back = find.byType(GlassIconButton);
             await tester.ensureVisible(back);
             await tester.pumpAndSettle();

@@ -108,9 +108,7 @@ void main() {
       )
       .data!;
 
-  testWidgets('the last button says "Start", no library', (
-    t,
-  ) async {
+  testWidgets('the last button says "Start", no library', (t) async {
     await toLastStep(t);
     expect(primaryLabel(t), _start.$1);
     expect(find.textContaining('library'), findsNothing);

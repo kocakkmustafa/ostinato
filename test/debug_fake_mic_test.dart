@@ -190,10 +190,7 @@ void main() {
     );
     expect(c.failure, isNull);
     expect(c.phase, PracticePhase.finished);
-    expect(
-      c.outcomes.map((o) => o.mark),
-      everyElement(PracticeMark.correct),
-    );
+    expect(c.outcomes.map((o) => o.mark), everyElement(PracticeMark.correct));
     c.dispose();
     await audio.dispose();
   }, timeout: const Timeout(Duration(minutes: 3)));

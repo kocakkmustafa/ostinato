@@ -60,7 +60,9 @@ void main() {
 
   Future<void> drain(WidgetTester tester) async {
     for (var turn = 0; turn < 6; turn++) {
-      await tester.runAsync(() async { await Future<void>.delayed(Duration.zero); });
+      await tester.runAsync(() async {
+        await Future<void>.delayed(Duration.zero);
+      });
       await tester.pump();
     }
   }
@@ -72,21 +74,40 @@ void main() {
     for (final CameraPoseSource owner in sources) {
       final Future<void> closing = owner.stop();
       unawaited(closing.catchError((Object _) {}));
-      await settleWidgetCameraWork(tester,
-          (owner.startSettlementForTesting ?? Future<void>.value()).catchError((Object _) {}),
-          label: 'pending source start');
-      await settleWidgetCameraWork(tester, closing.catchError((Object _) {}),
-          label: 'first source stop');
-      await settleWidgetCameraWork(tester, owner.stop().catchError((Object _) {}),
-          label: 'late source stop');
+      await settleWidgetCameraWork(
+        tester,
+        (owner.startSettlementForTesting ?? Future<void>.value()).catchError(
+          (Object _) {},
+        ),
+        label: 'pending source start',
+      );
+      await settleWidgetCameraWork(
+        tester,
+        closing.catchError((Object _) {}),
+        label: 'first source stop',
+      );
+      await settleWidgetCameraWork(
+        tester,
+        owner.stop().catchError((Object _) {}),
+        label: 'late source stop',
+      );
       owner.captureLease.retire();
-      await settleWidgetCameraWork(tester, owner.captureLease.close().catchError((Object _) {}),
-          label: 'exact lease cleanup');
-      await settleWidgetCameraWork(tester, cleanupAfterCameraFault(owner.dispose()),
-          label: 'source buses');
+      await settleWidgetCameraWork(
+        tester,
+        owner.captureLease.close().catchError((Object _) {}),
+        label: 'exact lease cleanup',
+      );
+      await settleWidgetCameraWork(
+        tester,
+        cleanupAfterCameraFault(owner.dispose()),
+        label: 'source buses',
+      );
     }
-    await settleWidgetCameraWork(tester, awaitPendingClose().catchError((Object _) {}),
-        label: 'legacy close barrier cleanup');
+    await settleWidgetCameraWork(
+      tester,
+      awaitPendingClose().catchError((Object _) {}),
+      label: 'legacy close barrier cleanup',
+    );
     resetCameraSessionForTesting();
   }
 
@@ -97,130 +118,196 @@ void main() {
     addTearDown(tester.view.resetDevicePixelRatio);
   }
 
-  testWidgets('same-UUID recovery, UUID ABA and identity notifications retire pending camera before rebuild', (tester) async {
-    try {
-      prepareView(tester);
-      const String id = '11111111-1111-4111-8111-111111111111';
-      final ValueNotifier<String?> userId = ValueNotifier(id);
-      final ValueNotifier<bool> recovery = ValueNotifier(false);
-      final ValueNotifier<int> identity = ValueNotifier(0);
-      addTearDown(userId.dispose);
-      addTearDown(recovery.dispose);
-      addTearDown(identity.dispose);
-      await tester.pumpWidget(OstinatoApp(
-        store: InMemoryOnboardingStore(complete: true),
-        accountConnection: AccountConnection(
-          userId: userId,
-          passwordRecovery: recovery,
-          identityBoundary: identity,
-          pageBuilder: (_) => const Scaffold(body: Text('RECOVERY_FORM')),
-        ),
-      ));
-      for (var attempt = 0; attempt < 60 && find.byType(CircularProgressIndicator).evaluate().isNotEmpty; attempt++) {
-        await tester.runAsync(() async { await Future<void>.delayed(const Duration(milliseconds: 5)); });
-        await tester.pump();
-      }
-      await tester.pumpAndSettle();
-
-      for (final String boundary in <String>['recovery', 'uuid-aba', 'identity']) {
-        final Completer<String> model = Completer<String>();
-        native.extraCleanup.add(() { if (!model.isCompleted) model.complete('/synthetic/$boundary.task'); });
-        final CameraPoseSource old = source(model: () => model.future);
-        final Future<void> pending = old.start();
-        unawaited(pending.catchError((Object _) {}));
-        switch (boundary) {
-          case 'recovery': recovery.value = true; recovery.value = false;
-          case 'uuid-aba': userId.value = null; userId.value = id;
-          case 'identity': identity.value++;
+  testWidgets(
+    'same-UUID recovery, UUID ABA and identity notifications retire pending camera before rebuild',
+    (tester) async {
+      try {
+        prepareView(tester);
+        const String id = '11111111-1111-4111-8111-111111111111';
+        final ValueNotifier<String?> userId = ValueNotifier(id);
+        final ValueNotifier<bool> recovery = ValueNotifier(false);
+        final ValueNotifier<int> identity = ValueNotifier(0);
+        addTearDown(userId.dispose);
+        addTearDown(recovery.dispose);
+        addTearDown(identity.dispose);
+        await tester.pumpWidget(
+          OstinatoApp(
+            store: InMemoryOnboardingStore(complete: true),
+            accountConnection: AccountConnection(
+              userId: userId,
+              passwordRecovery: recovery,
+              identityBoundary: identity,
+              pageBuilder: (_) => const Scaffold(body: Text('RECOVERY_FORM')),
+            ),
+          ),
+        );
+        for (
+          var attempt = 0;
+          attempt < 60 &&
+              find.byType(CircularProgressIndicator).evaluate().isNotEmpty;
+          attempt++
+        ) {
+          await tester.runAsync(() async {
+            await Future<void>.delayed(const Duration(milliseconds: 5));
+          });
+          await tester.pump();
         }
-        expect(old.captureLease.isRetired, isTrue,
-            reason: '$boundary must retire synchronously before any widget pump');
-        model.complete('/synthetic/$boundary.task');
-        await tester.pump();
-        await pending;
+        await tester.pumpAndSettle();
+
+        for (final String boundary in <String>[
+          'recovery',
+          'uuid-aba',
+          'identity',
+        ]) {
+          final Completer<String> model = Completer<String>();
+          native.extraCleanup.add(() {
+            if (!model.isCompleted) model.complete('/synthetic/$boundary.task');
+          });
+          final CameraPoseSource old = source(model: () => model.future);
+          final Future<void> pending = old.start();
+          unawaited(pending.catchError((Object _) {}));
+          switch (boundary) {
+            case 'recovery':
+              recovery.value = true;
+              recovery.value = false;
+            case 'uuid-aba':
+              userId.value = null;
+              userId.value = id;
+            case 'identity':
+              identity.value++;
+          }
+          expect(
+            old.captureLease.isRetired,
+            isTrue,
+            reason:
+                '$boundary must retire synchronously before any widget pump',
+          );
+          model.complete('/synthetic/$boundary.task');
+          await tester.pump();
+          await pending;
+          await drain(tester);
+          expect(
+            native.startCalls,
+            isEmpty,
+            reason: '$boundary late model cannot reacquire',
+          );
+        }
+        await tester.pumpWidget(const SizedBox());
         await drain(tester);
-        expect(native.startCalls, isEmpty, reason: '$boundary late model cannot reacquire');
+      } finally {
+        await cleanup(tester);
       }
-      await tester.pumpWidget(const SizedBox());
-      await drain(tester);
-    } finally {
-      await cleanup(tester);
-    }
-  });
+    },
+  );
 
-  testWidgets('live retirement removes both retained subscriptions before late native events', (tester) async {
-    try {
-      prepareView(tester);
-      final CameraPoseSource live = source();
-      await tester.pumpWidget(harness(CameraHoldScreen(
-        title: 'Sitting',
-        holdSeconds: 60,
-        lessonId: kSittingLessonId,
-        source: () => live,
-        contract: Future.value(repo.contractOrNull('guitar')!),
-      )));
-      await drain(tester);
-      expect(live.hasFrameListeners, isTrue);
-      expect(live.hasStatusListeners, isTrue);
-      await native.emit(visible: true, tUs: 100);
-      await tester.pump();
-      await tester.pumpWidget(const SizedBox());
-      expect(live.captureLease.isRetired, isTrue);
-      await drain(tester);
-      expect(live.hasFrameListeners, isFalse);
-      expect(live.hasStatusListeners, isFalse);
-      await native.emit(tUs: 200);
-      await native.emitError();
-      await drain(tester);
-      expect(tester.takeException(), isNull);
-      expect(native.calls('stopOwned'), hasLength(1));
-      expect(native.calls('stop'), isEmpty);
-    } finally {
-      await cleanup(tester);
-    }
-  });
-
-  testWidgets('denied account resource admission blocks a newly pushed real camera route', (tester) async {
-    try {
-      prepareView(tester);
-      final ValueNotifier<String?> userId = ValueNotifier<String?>(
-          '11111111-1111-4111-8111-111111111111');
-      final ValueNotifier<bool> resourceAdmission = ValueNotifier(true);
-      addTearDown(userId.dispose);
-      addTearDown(resourceAdmission.dispose);
-      await tester.pumpWidget(OstinatoApp(
-        store: InMemoryOnboardingStore(complete: true),
-        accountConnection: AccountConnection(
-          userId: userId,
-          identityBoundary: resourceAdmission,
-          resourceAdmission: resourceAdmission,
-          pageBuilder: (_) => const Scaffold(body: Text('ACCOUNT_FORM')),
-        ),
-      ));
-      for (var attempt = 0; attempt < 60 && find.byType(CircularProgressIndicator).evaluate().isNotEmpty; attempt++) {
-        await tester.runAsync(() async { await Future<void>.delayed(const Duration(milliseconds: 5)); });
+  testWidgets(
+    'live retirement removes both retained subscriptions before late native events',
+    (tester) async {
+      try {
+        prepareView(tester);
+        final CameraPoseSource live = source();
+        await tester.pumpWidget(
+          harness(
+            CameraHoldScreen(
+              title: 'Sitting',
+              holdSeconds: 60,
+              lessonId: kSittingLessonId,
+              source: () => live,
+              contract: Future.value(repo.contractOrNull('guitar')!),
+            ),
+          ),
+        );
+        await drain(tester);
+        expect(live.hasFrameListeners, isTrue);
+        expect(live.hasStatusListeners, isTrue);
+        await native.emit(visible: true, tUs: 100);
         await tester.pump();
+        await tester.pumpWidget(const SizedBox());
+        expect(live.captureLease.isRetired, isTrue);
+        await drain(tester);
+        expect(live.hasFrameListeners, isFalse);
+        expect(live.hasStatusListeners, isFalse);
+        await native.emit(tUs: 200);
+        await native.emitError();
+        await drain(tester);
+        expect(tester.takeException(), isNull);
+        expect(native.calls('stopOwned'), hasLength(1));
+        expect(native.calls('stop'), isEmpty);
+      } finally {
+        await cleanup(tester);
       }
-      await tester.pumpAndSettle();
-      resourceAdmission.value = false;
-      await tester.pumpAndSettle();
-      final CameraPoseSource fresh = source();
-      final NavigatorState navigator = tester.state<NavigatorState>(find.byType(Navigator));
-      unawaited(navigator.push<void>(MaterialPageRoute<void>(builder: (_) => CameraHoldScreen(
-        title: 'Sitting',
-        holdSeconds: 60,
-        lessonId: kSittingLessonId,
-        source: () => fresh,
-        contract: Future.value(repo.contractOrNull('guitar')!),
-      ))));
-      await drain(tester);
-      expect(find.byType(CameraHoldScreen), findsOneWidget);
-      expect(native.startCalls, isEmpty,
-          reason: 'retiring existing owners cannot admit a fresh camera while cleanup denies resources');
-      expect(native.streamCalls.where((call) => call.method == 'listen'), isEmpty);
-      expect(fresh.captureLease.isRetired, isTrue);
-    } finally {
-      await cleanup(tester);
-    }
-  });
+    },
+  );
+
+  testWidgets(
+    'denied account resource admission blocks a newly pushed real camera route',
+    (tester) async {
+      try {
+        prepareView(tester);
+        final ValueNotifier<String?> userId = ValueNotifier<String?>(
+          '11111111-1111-4111-8111-111111111111',
+        );
+        final ValueNotifier<bool> resourceAdmission = ValueNotifier(true);
+        addTearDown(userId.dispose);
+        addTearDown(resourceAdmission.dispose);
+        await tester.pumpWidget(
+          OstinatoApp(
+            store: InMemoryOnboardingStore(complete: true),
+            accountConnection: AccountConnection(
+              userId: userId,
+              identityBoundary: resourceAdmission,
+              resourceAdmission: resourceAdmission,
+              pageBuilder: (_) => const Scaffold(body: Text('ACCOUNT_FORM')),
+            ),
+          ),
+        );
+        for (
+          var attempt = 0;
+          attempt < 60 &&
+              find.byType(CircularProgressIndicator).evaluate().isNotEmpty;
+          attempt++
+        ) {
+          await tester.runAsync(() async {
+            await Future<void>.delayed(const Duration(milliseconds: 5));
+          });
+          await tester.pump();
+        }
+        await tester.pumpAndSettle();
+        resourceAdmission.value = false;
+        await tester.pumpAndSettle();
+        final CameraPoseSource fresh = source();
+        final NavigatorState navigator = tester.state<NavigatorState>(
+          find.byType(Navigator),
+        );
+        unawaited(
+          navigator.push<void>(
+            MaterialPageRoute<void>(
+              builder: (_) => CameraHoldScreen(
+                title: 'Sitting',
+                holdSeconds: 60,
+                lessonId: kSittingLessonId,
+                source: () => fresh,
+                contract: Future.value(repo.contractOrNull('guitar')!),
+              ),
+            ),
+          ),
+        );
+        await drain(tester);
+        expect(find.byType(CameraHoldScreen), findsOneWidget);
+        expect(
+          native.startCalls,
+          isEmpty,
+          reason:
+              'retiring existing owners cannot admit a fresh camera while cleanup denies resources',
+        );
+        expect(
+          native.streamCalls.where((call) => call.method == 'listen'),
+          isEmpty,
+        );
+        expect(fresh.captureLease.isRetired, isTrue);
+      } finally {
+        await cleanup(tester);
+      }
+    },
+  );
 }

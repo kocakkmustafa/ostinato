@@ -332,8 +332,7 @@ void main() {
   test('pubspec shape: guitar course listed exactly once, one assets section', () {
     // Carried over from the removed v2l checker (PUBSPEC_EXACT_ASSET for the
     // guitar course, PUBSPEC_ASSET_SECTION). Synthetic sabotage in temp trees.
-    const guitarProblem =
-        'pubspec.yaml: PUBSPEC_EXACT_ASSET:$_guitarAsset';
+    const guitarProblem = 'pubspec.yaml: PUBSPEC_EXACT_ASSET:$_guitarAsset';
     const sectionProblem = 'pubspec.yaml: PUBSPEC_ASSET_SECTION';
 
     final good = _tempTree();
@@ -377,7 +376,11 @@ void main() {
     expect(_pubspecShapeProblems(twoFlutter), contains(sectionProblem));
 
     final noAssets = _tempTree();
-    _write(noAssets, 'pubspec.yaml', 'flutter:\n  uses-material-design: true\n');
+    _write(
+      noAssets,
+      'pubspec.yaml',
+      'flutter:\n  uses-material-design: true\n',
+    );
     expect(_pubspecShapeProblems(noAssets), contains(sectionProblem));
 
     final noFile = _tempTree();

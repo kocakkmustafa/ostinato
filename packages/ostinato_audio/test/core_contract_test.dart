@@ -13,7 +13,8 @@ void main() {
   const sampleRate = 44100;
 
   group('Single clock contract (MotionClock ↔ audio timestamps)', () {
-    test('audio windows are stamped from the core clock, not an invented zero', () {
+    test('audio windows are stamped from the core clock, not an invented zero',
+        () {
       final clock = ManualMotionClock();
       final source = YinPitchSource();
       final signal = SyntheticTone.harmonic(
@@ -39,7 +40,8 @@ void main() {
       expect(reading.tEndUs, greaterThan(reading.tStartUs));
     });
 
-    test('onsets land on the same timeline as the clock that scheduled them', () {
+    test('onsets land on the same timeline as the clock that scheduled them',
+        () {
       final clock = ManualMotionClock();
       clock.advanceUs(5000000); // session has been running 5 s
       final captureStart = clock.nowUs();
@@ -52,8 +54,8 @@ void main() {
         totalSeconds: 1.6,
       );
 
-      final onsets =
-          OnsetDetector().detect(signal, sampleRate: sampleRate, tStartUs: captureStart);
+      final onsets = OnsetDetector()
+          .detect(signal, sampleRate: sampleRate, tStartUs: captureStart);
 
       expect(onsets.length, playedSeconds.length);
       for (var i = 0; i < onsets.length; i++) {
@@ -63,7 +65,8 @@ void main() {
       }
     });
 
-    test('a metronome judged against HEARD time forgives a Bluetooth listener', () {
+    test('a metronome judged against HEARD time forgives a Bluetooth listener',
+        () {
       // The failure this prevents: the engine schedules a beat at t, the user
       // hears it 180 ms later over Bluetooth, plays exactly on what they heard,
       // and a naive engine reports them 180 ms late on every single beat. No
@@ -87,10 +90,11 @@ void main() {
       // them late, or the notes fall outside the match window and it reports
       // that they played nothing at all. Both are wrong; both are prevented by
       // using the core's latency profile.
-      final naiveIsWrong =
-          naive.bias == TimingBias.dragging || naive.matchedBeats < scheduledBeats.length;
+      final naiveIsWrong = naive.bias == TimingBias.dragging ||
+          naive.matchedBeats < scheduledBeats.length;
       expect(naiveIsWrong, isTrue,
-          reason: 'uncorrected grid must visibly misjudge a latent audio route');
+          reason:
+              'uncorrected grid must visibly misjudge a latent audio route');
     });
   });
 
@@ -105,7 +109,8 @@ void main() {
       expect(beats, [0, 500000, 1000000, 1500000]);
 
       final onsets = [for (final b in beats) Onset(tUs: b + 3000, strength: 1)];
-      final report = const MetronomeAligner().align(onsets: onsets, beatTimesUs: beats);
+      final report =
+          const MetronomeAligner().align(onsets: onsets, beatTimesUs: beats);
       expect(report.coverage, 1.0);
       expect(report.bias, TimingBias.centred);
     });

@@ -29,8 +29,8 @@ void main() {
             : AuthChangeEvent.tokenRefreshed;
         final h = await AccountDeleteFixture.create(
           delayed: true,
-          ownerAuthChanges: (runtime) => runtime.account.authChanges
-              .asyncMap<AuthState>((state) {
+          ownerAuthChanges: (runtime) =>
+              runtime.account.authChanges.asyncMap<AuthState>((state) {
                 if (state.event != lagEvent) return state;
                 if (!lagEntered.isCompleted) lagEntered.complete();
                 // Hold only this app owner's observation of the exact genuine
@@ -133,7 +133,10 @@ void main() {
           expect(releaseCleanup.isCompleted, isFalse);
           expect(releaseOwnerDelivery.isCompleted, isFalse);
           await erased.future.timeout(const Duration(seconds: 2));
-          expect(await accountDataDirectory(h.root, aliceUuid).exists(), isFalse);
+          expect(
+            await accountDataDirectory(h.root, aliceUuid).exists(),
+            isFalse,
+          );
 
           releaseOwnerDelivery.complete();
           await Future<void>.delayed(Duration.zero);
@@ -145,7 +148,9 @@ void main() {
             expect(h.ownership.revision, capturedEpoch + 1);
           }
           final nextObserver = PracticeAudioRouteObserver(owner);
-          final nextRoute = MaterialPageRoute<void>(builder: (_) => const SizedBox());
+          final nextRoute = MaterialPageRoute<void>(
+            builder: (_) => const SizedBox(),
+          );
           owner.attachNavigator(nextObserver);
           nextObserver.didPush(nextRoute, null);
           await owner.lastFenceForTest;
@@ -159,7 +164,9 @@ void main() {
           expect(port.closeCalls, closesBeforeCompletion);
           expect(h.client.auth.currentSession?.accessToken, nextToken);
           expect(
-            await File('${accountDataDirectory(h.root, bobUuid).path}/sentinel.txt').readAsString(),
+            await File(
+              '${accountDataDirectory(h.root, bobUuid).path}/sentinel.txt',
+            ).readAsString(),
             bobUuid,
           );
           expect(
@@ -169,7 +176,8 @@ void main() {
           await expectLater(retained.save(saved), throwsStateError);
           expect(owner.grantFor(nextRoute), isNull);
         } finally {
-          if (!releaseOwnerDelivery.isCompleted) releaseOwnerDelivery.complete();
+          if (!releaseOwnerDelivery.isCompleted)
+            releaseOwnerDelivery.complete();
           h.transport.confirm();
           if (!releaseCleanup.isCompleted) releaseCleanup.complete();
           await deletion;

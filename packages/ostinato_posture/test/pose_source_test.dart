@@ -63,7 +63,8 @@ void main() {
       await src.dispose();
     });
 
-    test('başlamamış kaynakta stop zararsız ve tekrarlanabilir; kaynak yine '
+    test(
+        'başlamamış kaynakta stop zararsız ve tekrarlanabilir; kaynak yine '
         'kullanılabilir kalır (stop dispose DEĞİL)', () async {
       final FakePoseSource src = FakePoseSource(<double?>[1.0]);
       final List<PoseFrame> got = <PoseFrame>[];
@@ -87,7 +88,8 @@ void main() {
       // izin/kurulum hâli UYDURMAZ.
       final FakePoseSource src = FakePoseSource(<double?>[3.0], stepUs: 1000);
       final List<SurfaceState> states = <SurfaceState>[];
-      final StreamSubscription<SurfaceState> sub = src.status.listen(states.add);
+      final StreamSubscription<SurfaceState> sub =
+          src.status.listen(states.add);
 
       await src.start();
       src.pushOne();
@@ -114,7 +116,8 @@ void main() {
 
   group('StaticStatusSource — kurulum/izin yolunu kamerasız sınama', () {
     test('start yalnız verilen hâli yayar ve HİÇ kare üretmez', () async {
-      final StaticStatusSource src = StaticStatusSource(PermissionDeniedPermanent());
+      final StaticStatusSource src =
+          StaticStatusSource(PermissionDeniedPermanent());
       final List<SurfaceState> states = <SurfaceState>[];
       int frames = 0;
       final StreamSubscription<SurfaceState> s1 = src.status.listen(states.add);
@@ -136,7 +139,8 @@ void main() {
     });
 
     test('kurulum hatasının İSİMLİ sebebi yüzeye bozulmadan taşınır', () async {
-      final StaticStatusSource src = StaticStatusSource(SetupFailed('modelYok'));
+      final StaticStatusSource src =
+          StaticStatusSource(SetupFailed('modelYok'));
       final Future<SurfaceState> first = src.status.first;
 
       await src.start();
@@ -169,7 +173,8 @@ void main() {
           CameraUnavailable(:final String reason) => 'kamera yok: $reason',
           SetupFailed(:final String reason) => 'kurulum patladı: $reason',
           NoPersonVisible() => 'kimse görünmüyor',
-          Measuring(:final bool inBand) => inBand ? 'ölçüm: bantta' : 'ölçüm: dışında',
+          Measuring(:final bool inBand) =>
+            inBand ? 'ölçüm: bantta' : 'ölçüm: dışında',
         };
 
     test('her hâl farklı bir etiket üretir (hiçbiri bir diğerine çökmez)', () {
@@ -200,7 +205,8 @@ void main() {
           reason: 'yüzey iki hâle iki ayrı eylem sunar: tekrar dene ≠ ayarlar');
     });
 
-    test('ölçüm hâli gözlem işaretini yalnız taşıdığı kadar taşır; skor alanı yok',
+    test(
+        'ölçüm hâli gözlem işaretini yalnız taşıdığı kadar taşır; skor alanı yok',
         () {
       final Measuring inside = Measuring(trunkTiltDeg: 5.0, inBand: true);
       expect(inside.cue, isNull, reason: 'bandın içinde işaret SUSAR');

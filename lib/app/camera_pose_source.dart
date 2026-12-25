@@ -50,8 +50,10 @@ final class CameraPoseSource implements PoseSource {
   @visibleForTesting
   CameraCaptureLease get captureLease => _owner.lease;
 
-  bool get canObserveFrames => !_stopRequested && !_disposed && _owner.canObserveFrames;
-  bool get canObserveStatus => !_stopRequested && !_disposed && _owner.isContextCurrent;
+  bool get canObserveFrames =>
+      !_stopRequested && !_disposed && _owner.canObserveFrames;
+  bool get canObserveStatus =>
+      !_stopRequested && !_disposed && _owner.isContextCurrent;
 
   @visibleForTesting
   bool get hasFrameListeners => _frames.hasListener;

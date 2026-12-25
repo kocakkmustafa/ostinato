@@ -13,13 +13,15 @@ const _sr = corpusSampleRate;
 const _detector = OnsetDetector();
 const _f0 = 196.0; // G3, açık tel
 
-List<double> _render(
-        {required List<double> onsetSeconds, required double totalSeconds}) =>
-    SyntheticTone.notesAt(
-        onsetSeconds: onsetSeconds,
-        f0Hz: _f0,
-        sampleRate: _sr,
-        totalSeconds: totalSeconds);
+List<double> _render({
+  required List<double> onsetSeconds,
+  required double totalSeconds,
+}) => SyntheticTone.notesAt(
+  onsetSeconds: onsetSeconds,
+  f0Hz: _f0,
+  sampleRate: _sr,
+  totalSeconds: totalSeconds,
+);
 
 List<int> _detect(List<double> x) => _detector
     .detect(x, sampleRate: _sr, tStartUs: 0)
@@ -75,8 +77,10 @@ void main() {
         print(a.line('temiz $bpm BPM'));
         expect(a.missed, 0);
         expect(a.extra, 0);
-        expect(percentile(a.errs.map((e) => e.abs()).toList(), 0.95),
-            lessThan(45));
+        expect(
+          percentile(a.errs.map((e) => e.abs()).toList(), 0.95),
+          lessThan(45),
+        );
         expect(a.tempoErr.single, lessThan(1.0));
       });
     }
@@ -91,8 +95,12 @@ void main() {
           for (final bpm in bpms) {
             for (final seed in [1, 2, 3]) {
               final c = buildRhythm(bpm: bpm, render: _render);
-              final noisy = addNoiseSnr(c.samples,
-                  kind: kind, snrDb: snr, seed: seed * 100 + bpm);
+              final noisy = addNoiseSnr(
+                c.samples,
+                kind: kind,
+                snrDb: snr,
+                seed: seed * 100 + bpm,
+              );
               a.add(c, _detect(noisy.mixed));
             }
           }
@@ -101,8 +109,10 @@ void main() {
           final bound = _bounds['${kind.name}$snr']!;
           expect(a.missRate, lessThanOrEqualTo(bound.miss));
           expect(a.extraRate, lessThanOrEqualTo(bound.extra));
-          expect(percentile(a.errs.map((e) => e.abs()).toList(), 0.95),
-              lessThanOrEqualTo(bound.p95));
+          expect(
+            percentile(a.errs.map((e) => e.abs()).toList(), 0.95),
+            lessThanOrEqualTo(bound.p95),
+          );
         });
       }
     }
@@ -131,13 +141,17 @@ void main() {
       var total = 0;
       for (final kind in NoiseKind.values) {
         for (final seed in [1, 2, 3]) {
-          final n = unitNoise(kind, _sr * 4, seed: seed)
-              .map((v) => v * 0.01)
-              .toList();
+          final n = unitNoise(
+            kind,
+            _sr * 4,
+            seed: seed,
+          ).map((v) => v * 0.01).toList();
           final c = _detect(n).length;
           total += c;
-          print('[OST-P0-03] sessiz/oda ${kind.name} seed=$seed '
-              '4 s içinde sahte vuruş=$c');
+          print(
+            '[OST-P0-03] sessiz/oda ${kind.name} seed=$seed '
+            '4 s içinde sahte vuruş=$c',
+          );
         }
       }
       expect(total, lessThanOrEqualTo(_bounds['silenceNoise']!.maxCount));
@@ -148,26 +162,27 @@ void main() {
     test('±ms kayma: onset hatası kaymayı değil algıyı ölçer; '
         'MetronomeAligner kaymayı işaretler', () {
       for (final shift in [-60.0, -30.0, 0.0, 30.0, 60.0]) {
-        final c = buildRhythm(
-            bpm: 90, render: _render, uniformShiftMs: shift);
+        final c = buildRhythm(bpm: 90, render: _render, uniformShiftMs: shift);
         final det = _detect(c.samples);
         final m = matchOnsets(c.playedUs, det);
         expect(m.missed, 0);
         final report = const MetronomeAligner().align(
-            onsets: _detector.detect(c.samples, sampleRate: _sr, tStartUs: 0),
-            beatTimesUs: c.gridUs);
+          onsets: _detector.detect(c.samples, sampleRate: _sr, tStartUs: 0),
+          beatTimesUs: c.gridUs,
+        );
         // Referans vuruş = ızgara + shift; detektörün sabit gecikmesi
         // (yanlılık) ölçülüp çıkarılır, kalan kayma ±15 ms içinde bulunmalı.
         final bias = percentile(m.errorsMs, 0.5);
-        final signed =
-            report.deviations.map((d) => d.deviationMs).toList();
+        final signed = report.deviations.map((d) => d.deviationMs).toList();
         final recovered = percentile(signed, 0.5) - bias;
-        print('[OST-P0-03] kayma=${shift.toInt()}ms → aligner med işaretli='
-            '${percentile(signed, 0.5).toStringAsFixed(1)} '
-            'detektör_yanlılığı=${bias.toStringAsFixed(1)} '
-            'geri_çıkarılan=${recovered.toStringAsFixed(1)} '
-            'bias=${report.bias.name} kapsam=${report.matchedBeats}/'
-            '${report.totalBeats}');
+        print(
+          '[OST-P0-03] kayma=${shift.toInt()}ms → aligner med işaretli='
+          '${percentile(signed, 0.5).toStringAsFixed(1)} '
+          'detektör_yanlılığı=${bias.toStringAsFixed(1)} '
+          'geri_çıkarılan=${recovered.toStringAsFixed(1)} '
+          'bias=${report.bias.name} kapsam=${report.matchedBeats}/'
+          '${report.totalBeats}',
+        );
         expect((recovered - shift).abs(), lessThan(15));
         expect(report.matchedBeats, report.totalBeats);
         if (shift <= -60) expect(report.bias, TimingBias.rushing);
@@ -177,14 +192,17 @@ void main() {
     });
 
     test('kaçan vuruşlar: ızgarada var, çalınmamış → kapsam düşer', () {
-      final c = buildRhythm(
-          bpm: 90, render: _render, skipBeats: const {2, 5});
+      final c = buildRhythm(bpm: 90, render: _render, skipBeats: const {2, 5});
       final det = _detector.detect(c.samples, sampleRate: _sr, tStartUs: 0);
-      final report = const MetronomeAligner()
-          .align(onsets: det, beatTimesUs: c.gridUs);
-      print('[OST-P0-03] kaçan vuruş 2 → aligner kapsam='
-          '${report.matchedBeats}/${report.totalBeats} '
-          'tespit=${det.length}');
+      final report = const MetronomeAligner().align(
+        onsets: det,
+        beatTimesUs: c.gridUs,
+      );
+      print(
+        '[OST-P0-03] kaçan vuruş 2 → aligner kapsam='
+        '${report.matchedBeats}/${report.totalBeats} '
+        'tespit=${det.length}',
+      );
       expect(det.length, 6);
       expect(report.matchedBeats, 6);
       expect(report.totalBeats, 8);
@@ -195,17 +213,22 @@ void main() {
         'sayılmaz', () {
       // 90 BPM: periyot 0.667 s; ofsetler iki vuruşun tam ortası (333 ms > 150 ms).
       final c = buildRhythm(
-          bpm: 90,
-          render: _render,
-          extraOffsetsSeconds: const [0.3333 + 0.6667 * 2, 0.3333 + 0.6667 * 4]);
+        bpm: 90,
+        render: _render,
+        extraOffsetsSeconds: const [0.3333 + 0.6667 * 2, 0.3333 + 0.6667 * 4],
+      );
       final det = _detector.detect(c.samples, sampleRate: _sr, tStartUs: 0);
       final m = matchOnsets(c.playedUs, det.map((o) => o.tUs).toList());
-      final report = const MetronomeAligner()
-          .align(onsets: det, beatTimesUs: c.gridUs);
-      print('[OST-P0-03] fazla vuruş 2 → tespit=${det.length} '
-          'kaçan=${m.missed} fazla=${m.extra} '
-          'aligner kapsam=${report.matchedBeats}/${report.totalBeats} '
-          'medAbs=${report.medianMs.toStringAsFixed(1)}');
+      final report = const MetronomeAligner().align(
+        onsets: det,
+        beatTimesUs: c.gridUs,
+      );
+      print(
+        '[OST-P0-03] fazla vuruş 2 → tespit=${det.length} '
+        'kaçan=${m.missed} fazla=${m.extra} '
+        'aligner kapsam=${report.matchedBeats}/${report.totalBeats} '
+        'medAbs=${report.medianMs.toStringAsFixed(1)}',
+      );
       expect(det.length, c.playedUs.length);
       expect(m.missed, 0);
       expect(report.matchedBeats, report.totalBeats);
@@ -224,18 +247,21 @@ void main() {
             for (var b = 0; b < 8; b++) b: (rng.nextDouble() * 2 - 1) * 25,
           };
           final c = buildRhythm(
-              bpm: bpm, render: _render, shiftMsByBeat: jitter);
-          final det =
-              _detector.detect(c.samples, sampleRate: _sr, tStartUs: 0);
+            bpm: bpm,
+            render: _render,
+            shiftMsByBeat: jitter,
+          );
+          final det = _detector.detect(c.samples, sampleRate: _sr, tStartUs: 0);
           a.add(c, det.map((o) => o.tUs).toList());
-          final rep = const MetronomeAligner()
-              .align(onsets: det, beatTimesUs: c.gridUs);
+          final rep = const MetronomeAligner().align(
+            onsets: det,
+            beatTimesUs: c.gridUs,
+          );
           expect(rep.matchedBeats, rep.totalBeats);
           // Planlanan işaretli jitter ile aligner'ın işaretli sapması
           // (yanlılık çıkarılmış) arasındaki fark.
           final planned = jitter.values.toList()..sort();
-          final got = rep.deviations.map((d) => d.deviationMs).toList()
-            ..sort();
+          final got = rep.deviations.map((d) => d.deviationMs).toList()..sort();
           for (var i = 0; i < 8; i++) {
             spreads.add((got[i] - planned[i]).abs());
           }
@@ -243,30 +269,51 @@ void main() {
       }
       print(a.line('jitter ±25ms (9 koşu)'));
       final resid = percentile(spreads, 0.95);
-      print('[OST-P0-03] jitter: sıralı sapma − planlanan |fark| p95='
-          '${resid.toStringAsFixed(1)} ms (sabit ~7-8 ms erken yanlılık dahil)');
+      print(
+        '[OST-P0-03] jitter: sıralı sapma − planlanan |fark| p95='
+        '${resid.toStringAsFixed(1)} ms (sabit ~7-8 ms erken yanlılık dahil)',
+      );
       expect(a.missed, 0);
       expect(a.extra, 0);
-      expect(percentile(a.errs.map((e) => e.abs()).toList(), 0.95),
-          lessThanOrEqualTo(13));
+      expect(
+        percentile(a.errs.map((e) => e.abs()).toList(), 0.95),
+        lessThanOrEqualTo(13),
+      );
       expect(resid, lessThanOrEqualTo(13));
     });
   });
 
   test('corpus deterministik: aynı tohum, aynı örnekler', () {
-    final a = addNoiseSnr(buildRhythm(bpm: 60, render: _render).samples,
-        kind: NoiseKind.pink, snrDb: 10, seed: 5);
-    final b = addNoiseSnr(buildRhythm(bpm: 60, render: _render).samples,
-        kind: NoiseKind.pink, snrDb: 10, seed: 5);
+    final a = addNoiseSnr(
+      buildRhythm(bpm: 60, render: _render).samples,
+      kind: NoiseKind.pink,
+      snrDb: 10,
+      seed: 5,
+    );
+    final b = addNoiseSnr(
+      buildRhythm(bpm: 60, render: _render).samples,
+      kind: NoiseKind.pink,
+      snrDb: 10,
+      seed: 5,
+    );
     expect(a.mixed, b.mixed);
-    final c = addNoiseSnr(buildRhythm(bpm: 60, render: _render).samples,
-        kind: NoiseKind.pink, snrDb: 10, seed: 6);
+    final c = addNoiseSnr(
+      buildRhythm(bpm: 60, render: _render).samples,
+      kind: NoiseKind.pink,
+      snrDb: 10,
+      seed: 6,
+    );
     expect(a.mixed, isNot(c.mixed));
   });
 }
 
 class _Bound {
-  const _Bound({this.miss = 1, this.extra = 100, this.p95 = 1000, this.maxCount = 1000});
+  const _Bound({
+    this.miss = 1,
+    this.extra = 100,
+    this.p95 = 1000,
+    this.maxCount = 1000,
+  });
   final double miss, extra, p95;
   final int maxCount;
 }

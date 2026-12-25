@@ -32,7 +32,8 @@ void main() {
               'sıfıra yakın olmalı, ölçüldü: $deg°');
     });
 
-    test('öne eğik gövde (omuz kalçadan yatay kayık) belirgin ve dikten '
+    test(
+        'öne eğik gövde (omuz kalçadan yatay kayık) belirgin ve dikten '
         'BÜYÜK bir açı döner', () {
       final CameraPostureAdapter a = CameraPostureAdapter();
       final core.PoseFrame upright = _frame(<int, core.PoseLandmark>{
@@ -55,8 +56,7 @@ void main() {
               'eğik: $tiltedDeg°)');
     });
 
-    test('gövde landmarkları düşük-güvende: NULL döner (uydurma sayı YOK)',
-        () {
+    test('gövde landmarkları düşük-güvende: NULL döner (uydurma sayı YOK)', () {
       final CameraPostureAdapter a = CameraPostureAdapter();
       final core.PoseFrame f = _frame(<int, core.PoseLandmark>{
         core.Lm.leftShoulder: const core.PoseLandmark(0.45, 0.3, 0, 0.9),
@@ -87,7 +87,8 @@ void main() {
               'reddetti — kapsam M-F-30 ile tutarsız');
     });
 
-    test('reset() ölçek EMA\'sını sıfırlar — yeni oturum eskisinin '
+    test(
+        'reset() ölçek EMA\'sını sıfırlar — yeni oturum eskisinin '
         'kalıntısını taşımaz', () {
       final CameraPostureAdapter a = CameraPostureAdapter();
       final core.PoseFrame f = _frame(<int, core.PoseLandmark>{

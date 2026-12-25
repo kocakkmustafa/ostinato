@@ -28,8 +28,10 @@ void main() {
 }
 ''';
 
-  test('fromJson TÜM alanları GERÇEK JSON değerleriyle doldurur (sabit YOK)', () {
-    final GuitarChordDrillContract c = GuitarChordDrillContract.fromJson(sample);
+  test('fromJson TÜM alanları GERÇEK JSON değerleriyle doldurur (sabit YOK)',
+      () {
+    final GuitarChordDrillContract c =
+        GuitarChordDrillContract.fromJson(sample);
     expect(c.chordCorrectnessThreshold, 0.8);
     expect(c.levelAboveRoomFloorDbThreshold, 6.0);
     expect(c.playTimeoutMs, 20000);
@@ -46,16 +48,21 @@ void main() {
     expect(c.onsetMaxAnalysisHz, 4000.0);
   });
 
-  test('int-şekilli JSON sayıları (6, 40, 4000) DOĞRU şekilde double\'a çevrilir', () {
+  test(
+      'int-şekilli JSON sayıları (6, 40, 4000) DOĞRU şekilde double\'a çevrilir',
+      () {
     // JSON'da "levelAboveRoomFloorDbThreshold": 6 (ondalık YOK) — Dart'ın
     // jsonDecode'u bunu `int` olarak parse eder, `num.toDouble()` şart.
-    final GuitarChordDrillContract c = GuitarChordDrillContract.fromJson(sample);
+    final GuitarChordDrillContract c =
+        GuitarChordDrillContract.fromJson(sample);
     expect(c.levelAboveRoomFloorDbThreshold, isA<double>());
     expect(c.onsetMinAnalysisHz, isA<double>());
   });
 
-  test('toYinPitchSource() PitchSource\'ı GERÇEK config değerleriyle kurar', () {
-    final GuitarChordDrillContract c = GuitarChordDrillContract.fromJson(sample);
+  test('toYinPitchSource() PitchSource\'ı GERÇEK config değerleriyle kurar',
+      () {
+    final GuitarChordDrillContract c =
+        GuitarChordDrillContract.fromJson(sample);
     final YinPitchSource source = c.toYinPitchSource(expectedHzPrior: 440.0);
     // YinPitchSource'ın kendi alanları private DEĞİL — threshold/minHz/maxHz
     // public, ama pitchWindow/hopMs kendisi taşımıyor (çağıran pencereyi
@@ -66,7 +73,9 @@ void main() {
     expect(source.threshold, 0.15);
   });
 
-  test('farklı bir yinThreshold GERÇEKTEN motoru DEĞİŞTİRİR (sabit-kopyalama değil)', () {
+  test(
+      'farklı bir yinThreshold GERÇEKTEN motoru DEĞİŞTİRİR (sabit-kopyalama değil)',
+      () {
     const String customThreshold = '''
 {"guitar": {"chordCorrectnessThreshold": 0.8, "levelAboveRoomFloorDbThreshold": 6,
  "playTimeoutMs": 20000, "playMinDurationMs": 800, "onsetNoVerdictHoldMs": 100,
@@ -75,7 +84,8 @@ void main() {
  "onsetMinAnalysisHz": 40, "onsetMaxAnalysisHz": 4000,
  "_derivedFrom": {"ruleset": "x", "rulesetVersion": "x", "technique": "x"}}}
 ''';
-    final GuitarChordDrillContract c = GuitarChordDrillContract.fromJson(customThreshold);
+    final GuitarChordDrillContract c =
+        GuitarChordDrillContract.fromJson(customThreshold);
     expect(c.yinThreshold, 0.33);
     expect(c.toYinPitchSource().threshold, 0.33,
         reason: 'sözleşme farklı bir eşik taşıyorsa motor da onu YANSITMALI '

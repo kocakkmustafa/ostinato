@@ -48,7 +48,8 @@ abstract interface class PitchSource {
   ///
   /// [tStartUs] is the capture timestamp of `samples[0]` on the shared
   /// monotonic clock.
-  PitchReading analyze(List<double> samples, {required int sampleRate, required int tStartUs});
+  PitchReading analyze(List<double> samples,
+      {required int sampleRate, required int tStartUs});
 
   /// Lowest and highest fundamental this source will report, in Hz.
   ///

@@ -280,18 +280,19 @@ void main() {
     });
   }
 
-  testWidgets('reader: a Rust drill without the bridge keeps the "coming soon" banner', (
-    tester,
-  ) async {
-    _tall(tester);
-    final course = V1CourseCatalog([lesson('gtr-s1-m01-01')]);
-    final l = course.lesson('gtr-s1-m01-01')!;
-    await tester.pumpWidget(
-      practiceHost(V1LessonReaderScreen(lesson: l, checks: _Checks())),
-    );
-    await tester.pumpAndSettle();
-    expect(find.byKey(const Key('v1-reader-drill')), findsNothing);
-  });
+  testWidgets(
+    'reader: a Rust drill without the bridge keeps the "coming soon" banner',
+    (tester) async {
+      _tall(tester);
+      final course = V1CourseCatalog([lesson('gtr-s1-m01-01')]);
+      final l = course.lesson('gtr-s1-m01-01')!;
+      await tester.pumpWidget(
+        practiceHost(V1LessonReaderScreen(lesson: l, checks: _Checks())),
+      );
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('v1-reader-drill')), findsNothing);
+    },
+  );
 
   test('a passed drill replaces a self-report; not the other way round', () {
     V1LessonCheck c(V1CheckEvidence e) =>

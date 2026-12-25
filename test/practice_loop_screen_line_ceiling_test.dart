@@ -13,8 +13,7 @@ void main() {
         .whereType<File>()
         .where((f) {
           final name = f.path.split('/').last;
-          return name.startsWith('practice_loop_') &&
-              name.endsWith('.dart');
+          return name.startsWith('practice_loop_') && name.endsWith('.dart');
         })
         .toList();
     expect(files, isNotEmpty);

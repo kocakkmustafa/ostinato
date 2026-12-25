@@ -451,7 +451,10 @@ void main() {
       Switch sw(String key) => tester.widget<Switch>(find.byKey(Key(key)));
       expect(sw('settings-left-handed-switch').value, isFalse);
       expect(sw('settings-color-blind-switch').value, isFalse);
-      expect(find.text(PracticeDisplayCopy.leftHandedTitle.$1.toUpperCase()), findsOneWidget);
+      expect(
+        find.text(PracticeDisplayCopy.leftHandedTitle.$1.toUpperCase()),
+        findsOneWidget,
+      );
 
       await tester.tap(find.byKey(const Key('settings-left-handed-switch')));
       await tester.pumpAndSettle();
