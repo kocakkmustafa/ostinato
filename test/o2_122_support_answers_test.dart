@@ -4,6 +4,8 @@
 // app's own text. What is expected is read from the English answers. A changed
 // button, address, number in digits, list or paragraph there turns this red until the 12
 // files follow; other changed words do NOT, they need a reader.
+// The same is asked of the answers that wait for an opening (`docs/openings/`),
+// put in their place: they go out on the day a switch is turned on.
 import 'dart:convert';
 import 'dart:io';
 import 'dart:math' as math;
@@ -14,6 +16,8 @@ import 'package:motion_account/motion_account.dart';
 import 'package:ostinato/app/app_message_ids.dart';
 import 'package:ostinato/app/legal_pages.dart';
 import 'package:ostinato/app/stage/stage_copy.dart';
+
+import '../tool/opening_texts.dart';
 
 const Map<String, Locale> _locales = <String, Locale>{
   'ar': Locale('ar'),
@@ -84,6 +88,9 @@ Set<String> _words(String en) => <String>{
   for (final (word, digits) in <(String, String)>[
     ('three', '3'),
     ('twelve', '12'),
+    ('four', '4'),
+    ('seventh', '7'),
+    ('second switch', '2'),
   ])
     if (RegExp('\\b$word\\b', caseSensitive: false).hasMatch(en)) digits,
 };
@@ -107,9 +114,19 @@ Map<int, String> _sections(String file) {
   return out;
 }
 
-final Map<int, String> _source = _sections(
+/// The English and Turkish answers: today's, or those of an edition while its
+/// group runs.
+Map<int, String> _source = _today;
+final Map<int, String> _today = _sections(
   File('docs/support/FAQ.md').readAsStringSync(),
 );
+
+/// Sets of switches that together show every waiting text once.
+const List<Set<String>> _editions = <Set<String>>[
+  <String>{'voice', 'piano', 'sync', 'parent', 'crash', 'usage'},
+  <String>{'voice', 'crash'},
+  <String>{'piano', 'sync', 'usage'},
+];
 
 String _between(String text, String from, String to) =>
     text.split(from)[1].split(to).first.trim();
@@ -119,7 +136,11 @@ String _en(int n) => _between(_source[n]!, '**EN.**', '**TR.**');
 String _tr(int n) => _between(_source[n]!, '**TR.**', '\nSource:');
 
 /// The plain messages of one language (plural forms are maps, left out).
-Map<String, String> _catalog(String tag) {
+Map<String, String> _catalog(String tag) =>
+    _catalogs[tag] ??= _readCatalog(tag);
+final Map<String, Map<String, String>> _catalogs = {};
+
+Map<String, String> _readCatalog(String tag) {
   final file =
       jsonDecode(File('assets/l10n/$tag.json').readAsStringSync())
           as Map<String, dynamic>;
@@ -271,9 +292,40 @@ void main() {
     expect(files, <String>{for (final tag in _locales.keys) 'FAQ.$tag.md'});
   });
 
+  test('the editions show every waiting support answer', () {
+    final openings = Openings.read();
+    for (final MapEntry(key: slot, value: it) in openings.slots.entries) {
+      if (it.kind != 'support') continue;
+      expect(
+        <String>{
+          'closed',
+          for (final on in _editions) openings.variant(slot, on),
+        },
+        containsAll(openings.variants(slot)),
+        reason: slot,
+      );
+    }
+  });
+
+  _languages((file) => File(file).readAsStringSync());
+  for (final on in _editions) {
+    final problems = <String>[];
+    final files = Openings.read().state(on, problems);
+    group('with ${on.join(', ')} open:', () {
+      final open = _sections(files['docs/support/FAQ.md']!);
+      setUp(() => _source = open);
+      tearDown(() => _source = _today);
+
+      test('every text is found', () => expect(problems, isEmpty));
+      _languages((file) => files[file]!);
+    });
+  }
+}
+
+void _languages(String Function(String file) read) {
   for (final MapEntry(key: tag, value: locale) in _locales.entries) {
     group(tag, () {
-      final file = File('docs/support/FAQ.$tag.md').readAsStringSync();
+      final file = read('docs/support/FAQ.$tag.md');
       final sections = _sections(file);
       final catalog = _catalog(tag);
 

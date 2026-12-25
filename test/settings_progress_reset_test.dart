@@ -195,7 +195,8 @@ void main() {
     // and the 6 texts of the progress copy card: 9 + 6 = 15.
     // O2-078: the camera card of Settings and its delete question,
     // 15 + 1 + 4 = 20.
-    expect(pairs, hasLength(20));
+    // Openings: the reset text that waits for the voice course, 20 + 1 = 21.
+    expect(pairs, hasLength(21));
     final forbidden = RegExp(
       r'\b(soon|coming|will|guarantee|forever)\b|yakında|garanti|sonsuza',
       caseSensitive: false,

@@ -37,6 +37,7 @@ void main() {
     );
     expect(_filesWith(_define), {
       'test/speed_check_test.dart',
+      'tool/desk/desk.py',
       'tool/speed_check/README.md',
       'tool/speed_check/app.dart',
       'tool/speed_check/run.py',

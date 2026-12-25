@@ -8,6 +8,7 @@ import '../design/ostinato_theme.dart';
 import '../design/ostinato_tokens.dart';
 import '../design/widgets.dart';
 import '../onboarding_store.dart';
+import '../opening_copy.dart';
 import '../practice/loop/v1_paywall_copy.dart';
 import '../ui_copy.dart';
 import 'v1_home_copy.dart';
@@ -199,7 +200,7 @@ class _WelcomeStep extends StatelessWidget {
       ),
       const SizedBox(height: OstinatoSpace.md),
       Text(
-        uiText(context, V1HomeCopy.welcomeBody),
+        uiText(context, OpeningCopy.welcome()),
         style: hankenText(
           size: OstinatoType.bodyPlus,
           height: 1.55,
@@ -243,7 +244,7 @@ class _WelcomeStep extends StatelessWidget {
       _SensorCard(
         title: uiText(context, V1HomeCopy.micTitle),
         key: const Key('onboarding-microphone-card'),
-        body: uiText(context, V1HomeCopy.micBody),
+        body: uiText(context, OpeningCopy.startMicrophone()),
       ),
       const SizedBox(height: OstinatoSpace.md),
       _SensorCard(

@@ -1,0 +1,82 @@
+{
+  "faq-1": {
+    "closed": "Le micro écoute les notes que tu joues et les rythmes que tu frappes dans tes mains, et l’appli montre ce qu’elle a entendu. Dans cette version, le cours de guitare et le cours de formation de l’oreille sont ouverts. L’accordeur est ouvert aussi. Les cours de chant et de piano ne sont pas ouverts dans cette version.",
+    "voice": "Le micro écoute les notes que tu joues ou chantes et les rythmes que tu frappes dans tes mains, et l’appli montre ce qu’elle a entendu. Dans cette version, le cours de guitare, le cours de formation de l’oreille et le cours de chant sont ouverts. Les exercices chantés et fredonnés du cours de chant sont pour les personnes de 18 ans ou plus. Ses leçons de lecture, d’écoute, de rythme et de questions sont pour tous les âges. L’accordeur est ouvert aussi. Le cours de piano n’est pas ouvert dans cette version.",
+    "piano": "Le micro écoute les notes que tu joues et les rythmes que tu frappes dans tes mains, et l’appli montre ce qu’elle a entendu. Dans cette version, le cours de guitare, le cours de formation de l’oreille et le cours de piano sont ouverts. L’accordeur est ouvert aussi. Le cours de chant n’est pas ouvert dans cette version.",
+    "voice+piano": "Le micro écoute les notes que tu joues ou chantes et les rythmes que tu frappes dans tes mains, et l’appli montre ce qu’elle a entendu. Dans cette version, le cours de guitare, le cours de formation de l’oreille, le cours de chant et le cours de piano sont ouverts. Les exercices chantés et fredonnés du cours de chant sont pour les personnes de 18 ans ou plus. Ses leçons de lecture, d’écoute, de rythme et de questions sont pour tous les âges. L’accordeur est ouvert aussi."
+  },
+  "faq-4": {
+    "closed": "Le niveau 1 du cours de guitare et le niveau 1 du cours de formation de l’oreille sont gratuits.",
+    "voice": "Le niveau 1 du cours de guitare, du cours de formation de l’oreille et du cours de chant est gratuit.",
+    "piano": "Le niveau 1 du cours de guitare, du cours de formation de l’oreille et du cours de piano est gratuit.",
+    "voice+piano": "Le niveau 1 du cours de guitare, du cours de formation de l’oreille, du cours de chant et du cours de piano est gratuit."
+  },
+  "faq-8-listens": {
+    "closed": "Pendant que tu pratiques, le micro écoute les notes que tu joues et les rythmes que tu frappes dans tes mains.",
+    "voice": "Pendant que tu pratiques, le micro écoute les notes que tu joues ou chantes et les rythmes que tu frappes dans tes mains."
+  },
+  "faq-8-recorded": {
+    "closed": "Ce que tu joues n’est pas enregistré, sauf si tu actives « Écouter mon propre enregistrement » dans les Réglages.",
+    "voice": "Les exercices chantés ne sont pas enregistrés. Ce que tu joues n’est pas enregistré, sauf si tu actives « Écouter mon propre enregistrement » dans les Réglages."
+  },
+  "faq-12-removed": {
+    "closed": "l’appli supprime du téléphone les résultats de leçons, l’historique de pratique, les objectifs et les choix de ce compte, et elle ne peut pas les récupérer.",
+    "sync": "l’appli supprime du téléphone les résultats de leçons, l’historique de pratique, les objectifs et les choix de ce compte. Si « Synchroniser la progression des leçons » était activé, la progression des leçons, les auto-vérifications et les parties de test déjà synchronisées reviennent quand tu te reconnectes et que tu actives ce réglage. L’appli ne peut rien récupérer d’autre."
+  },
+  "faq-14": {
+    "closed": "Les comptes Yula Lab sont réservés aux personnes de 13 ans et plus. Quand tu crées un compte, l’appli demande ton mois et ton année de naissance, pas le jour. S’ils indiquent un âge inférieur à 13 ans, le compte n’est pas créé. L’appli garde alors un marqueur sur cet appareil : saisir un autre âge ne rouvre donc pas l’inscription.",
+    "parent": "Tu peux avoir un compte Yula Lab à partir de 13 ans. Avant 13 ans, un parent ou un tuteur doit d’abord donner son accord ; dans certains pays, c’est aussi nécessaire à 13 ans ou plus. Quand tu crées un compte, l’appli demande ton mois et ton année de naissance, pas le jour. S’ils indiquent un âge inférieur à 13 ans, l’appli demande l’adresse e-mail d’un parent ou d’un tuteur et lui envoie une demande. Le compte ne peut être créé qu’après son accord. Après une réponse indiquant moins de 13 ans, l’appli garde un marqueur sur cet appareil : saisir un autre âge n’ouvre donc pas l’inscription ordinaire."
+  },
+  "faq-15-kept": {
+    "closed": "L’appli conserve tes résultats de leçons, ta série et ton objectif hebdomadaire dans des fichiers sur cet appareil. Cette version ne les synchronise pas avec ton compte.",
+    "sync": "L’appli conserve tes résultats de leçons, ta série et ton objectif hebdomadaire dans des fichiers sur cet appareil. Si tu es connecté à ton compte, tu peux activer « Synchroniser la progression des leçons » dans les Réglages. Tes résultats de leçons, tes auto-vérifications et tes parties de test sont alors aussi enregistrés dans ton compte Yula Lab. Ce réglage est désactivé tant que tu ne l’actives pas, pour chaque compte et sur chaque téléphone. La synchronisation n’est pas ouverte à tous les comptes. Ta série et ton objectif hebdomadaire ne sont pas synchronisés."
+  },
+  "faq-15-new-phone": {
+    "closed": "Sur un nouveau téléphone, ou si tu supprimes puis réinstalles l’appli, elle ne récupère pas ta progression d’elle-même.",
+    "sync": "Sur un nouveau téléphone, ou si tu supprimes puis réinstalles l’appli, connecte-toi et active « Synchroniser la progression des leçons » : la progression déjà synchronisée revient. Sans ce réglage, l’appli ne récupère pas ta progression d’elle-même."
+  },
+  "faq-15-reset": {
+    "closed": "« Réinitialiser la progression » dans les Réglages supprime de cet appareil ta progression dans les leçons, tes auto-vérifications, les parties de test réussies, tes points faibles en formation de l’oreille et les résumés de caméra de la leçon sur la position assise.",
+    "sync": "« Réinitialiser la progression » dans les Réglages supprime de cet appareil ta progression dans les leçons, tes auto-vérifications, les parties de test réussies, tes points faibles en formation de l’oreille, la mesure qui attend d’être rejouée et les résumés de caméra de la leçon sur la position assise. Si « Synchroniser la progression des leçons » est activé, cela supprime aussi ta progression dans les leçons, tes auto-vérifications et les parties de test réussies de ton compte et de tes autres téléphones synchronisés.",
+    "voice": "« Réinitialiser la progression » dans les Réglages supprime de cet appareil ta progression dans les leçons, tes auto-vérifications, les parties de test réussies, tes points faibles en formation de l’oreille, la mesure qui attend d’être rejouée, les résumés de caméra de la leçon sur la position assise, ainsi que ta hauteur de parole, ta tessiture et ta réponse sur l’âge enregistrées pour le cours de chant. Si le chant est fermé, par exemple pour un repos, la réinitialisation ne l’ouvre pas plus tôt.",
+    "sync+voice": "« Réinitialiser la progression » dans les Réglages supprime de cet appareil ta progression dans les leçons, tes auto-vérifications, les parties de test réussies, tes points faibles en formation de l’oreille, la mesure qui attend d’être rejouée, les résumés de caméra de la leçon sur la position assise, ainsi que ta hauteur de parole, ta tessiture et ta réponse sur l’âge enregistrées pour le cours de chant. Si le chant est fermé, par exemple pour un repos, la réinitialisation ne l’ouvre pas plus tôt. Si « Synchroniser la progression des leçons » est activé, cela supprime aussi ta progression dans les leçons, tes auto-vérifications et les parties de test réussies de ton compte et de tes autres téléphones synchronisés."
+  },
+  "faq-18": {
+    "closed": "Non. L’appli n’envoie ni rapports de plantage ni événements d’utilisation. Elle ne contient aucun outil d’analyse. Ton téléphone peut partager des données de plantage avec Apple ou Google selon son propre réglage système. L’appli n’a aucun contrôle là-dessus.",
+    "crash": "Seulement si tu le souhaites. Les rapports de plantage sont désactivés par défaut. Une personne connectée de 18 ans ou plus peut activer « Envoyer les rapports de plantage à Yula Lab » dans les Réglages. La déconnexion ou le changement de compte désactive ce réglage. Tant qu’il est activé, l’appli peut envoyer un court rapport quand elle plante ou rencontre une erreur inattendue. Le rapport contient le nom et la version de l’appli, iOS ou Android, le type d’erreur, l’endroit du code de l’appli où elle s’est produite et un code aléatoire, nouveau à chaque démarrage. Il ne contient aucune donnée de compte ni aucun enregistrement. Yula Lab peut le transmettre à un service de rapports d’erreurs, sans le code aléatoire. L’appli n’envoie aucun événement d’utilisation et ne contient aucun outil d’analyse. Ton téléphone peut partager des données de plantage avec Apple ou Google selon son propre réglage système. L’appli n’a aucun contrôle là-dessus.",
+    "usage": "Non, l’appli n’envoie pas de rapports de plantage. Elle envoie quatre événements d’utilisation, mais seulement si tu le souhaites. Ils sont désactivés par défaut. Une personne connectée de 18 ans ou plus peut activer « Partager quatre événements d’utilisation avec Yula Lab » dans les Réglages. La déconnexion ou le changement de compte désactive ce réglage. Tant qu’il est activé, l’appli indique à Yula Lab quand une de ces quatre choses s’est produite : tu as terminé ta première leçon, tu as ouvert l’appli le septième jour après celle-ci, un abonnement que tu as choisi a commencé, ou « Restaurer les achats » a rétabli un abonnement. Un message contient le nom de l’événement, le nom et la version de l’appli, iOS ou Android, et un code aléatoire, nouveau à chaque démarrage. Il ne contient aucune donnée de compte, aucune leçon, aucun résultat ni aucun enregistrement. L’appli ne contient aucun outil d’analyse d’une autre entreprise. Ton téléphone peut partager des données de plantage avec Apple ou Google selon son propre réglage système. L’appli n’a aucun contrôle là-dessus.",
+    "crash+usage": "Seulement si tu le souhaites. Les rapports de plantage sont désactivés par défaut. Une personne connectée de 18 ans ou plus peut activer « Envoyer les rapports de plantage à Yula Lab » dans les Réglages. La déconnexion ou le changement de compte désactive ce réglage. Tant qu’il est activé, l’appli peut envoyer un court rapport quand elle plante ou rencontre une erreur inattendue. Le rapport contient le nom et la version de l’appli, iOS ou Android, le type d’erreur, l’endroit du code de l’appli où elle s’est produite et un code aléatoire, nouveau à chaque démarrage. Il ne contient aucune donnée de compte ni aucun enregistrement. Yula Lab peut le transmettre à un service de rapports d’erreurs, sans le code aléatoire. Un deuxième réglage, « Partager quatre événements d’utilisation avec Yula Lab », est lui aussi désactivé par défaut. Il est lui aussi réservé aux personnes connectées de 18 ans ou plus, et la déconnexion ou le changement de compte le désactive. Tant qu’il est activé, l’appli indique à Yula Lab quand une de ces quatre choses s’est produite : tu as terminé ta première leçon, tu as ouvert l’appli le septième jour après celle-ci, un abonnement que tu as choisi a commencé, ou « Restaurer les achats » a rétabli un abonnement. Un message contient le nom de l’événement, le nom et la version de l’appli, iOS ou Android, et un code aléatoire, nouveau à chaque démarrage. Il ne contient aucune donnée de compte, aucune leçon, aucun résultat ni aucun enregistrement. L’appli ne contient aucun outil d’analyse d’une autre entreprise. Ton téléphone peut partager des données de plantage avec Apple ou Google selon son propre réglage système. L’appli n’a aucun contrôle là-dessus."
+  },
+  "listing-count": {
+    "closed": "Dans cette version, Ostinato propose 338 leçons et 7 tests de niveau : guitare 269 leçons et 5 tests de niveau, formation de l’oreille 69 leçons et 2 tests de niveau.",
+    "voice": "Dans cette version, Ostinato propose 574 leçons et 11 tests de niveau : guitare 269 leçons et 5 tests de niveau, formation de l’oreille 69 leçons et 2 tests de niveau, chant 236 leçons et 4 tests de niveau. Les exercices chantés et fredonnés du cours de chant sont pour les personnes de 18 ans ou plus.",
+    "piano": "Dans cette version, Ostinato propose 495 leçons et 10 tests de niveau : guitare 269 leçons et 5 tests de niveau, formation de l’oreille 69 leçons et 2 tests de niveau, piano 157 leçons et 3 tests de niveau.",
+    "voice+piano": "Dans cette version, Ostinato propose 731 leçons et 14 tests de niveau : guitare 269 leçons et 5 tests de niveau, formation de l’oreille 69 leçons et 2 tests de niveau, chant 236 leçons et 4 tests de niveau, piano 157 leçons et 3 tests de niveau. Les exercices chantés et fredonnés du cours de chant sont pour les personnes de 18 ans ou plus."
+  },
+  "listing-sync": {
+    "closed": "tes résultats sont enregistrés sur ce téléphone, sans synchronisation entre appareils.",
+    "sync": "tes résultats sont enregistrés sur ce téléphone. Si tu te connectes au même compte et actives « Synchroniser la progression des leçons » sur chacun de tes téléphones, tes résultats de leçons y restent les mêmes. La synchronisation n’est pas ouverte à tous les comptes."
+  },
+  "listing-free": {
+    "closed": "Le niveau 1 du cours de guitare (49 leçons et un test de niveau) et le niveau 1 de formation de l’oreille (33 leçons et un test de niveau) sont gratuits, sans compte.",
+    "voice": "Le niveau 1 du cours de guitare (49 leçons et un test de niveau), le niveau 1 de formation de l’oreille (33 leçons et un test de niveau) et le niveau 1 du cours de chant (39 leçons et un test de niveau) sont gratuits, sans compte.",
+    "piano": "Le niveau 1 du cours de guitare (49 leçons et un test de niveau), le niveau 1 de formation de l’oreille (33 leçons et un test de niveau) et le niveau 1 du cours de piano (39 leçons et un test de niveau) sont gratuits, sans compte.",
+    "voice+piano": "Le niveau 1 du cours de guitare (49 leçons et un test de niveau), le niveau 1 de formation de l’oreille (33 leçons et un test de niveau), le niveau 1 du cours de chant (39 leçons et un test de niveau) et le niveau 1 du cours de piano (39 leçons et un test de niveau) sont gratuits, sans compte."
+  },
+  "listing-promo": {
+    "closed": "En leçon mesurée, chaque note est marquée : juste, autre note ou pas entendue. 338 leçons et 7 tests de niveau en guitare et formation de l’oreille. Niveau 1 gratuit.",
+    "voice": "En leçon mesurée, chaque note est marquée : juste, autre note ou pas entendue. 574 leçons, 11 tests de niveau : guitare, formation de l’oreille, chant. Niveau 1 gratuit.",
+    "piano": "En leçon mesurée, chaque note est marquée : juste, autre note ou pas entendue. 495 leçons, 10 tests de niveau : guitare, formation de l’oreille, piano. Niveau 1 gratuit.",
+    "voice+piano": "En leçon mesurée, chaque note est marquée : juste, autre note ou pas entendue. 731 leçons, 14 tests : guitare, formation de l’oreille, chant, piano. Niveau 1 gratuit."
+  },
+  "listing-short": {
+    "closed": "Guitare et formation de l’oreille : 338 leçons, 7 tests. L’app t’écoute.",
+    "voice": "Guitare, formation de l’oreille, chant : 574 leçons, 11 tests. L’app t’écoute.",
+    "piano": "Guitare, formation de l’oreille, piano : 495 leçons, 10 tests. L’app t’écoute.",
+    "voice+piano": "Guitare, oreille, chant, piano : 731 leçons, 14 tests de niveau. L’app t’écoute."
+  },
+  "ios-microphone": {
+    "closed": "L'accès au micro sert à entendre les notes que tu joues et les rythmes que tu frappes pendant l'entraînement et l'accordage.",
+    "voice": "L'accès au micro sert à entendre les notes que tu joues ou chantes et les rythmes que tu frappes pendant l'entraînement et l'accordage."
+  }
+}

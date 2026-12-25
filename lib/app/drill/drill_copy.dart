@@ -107,8 +107,8 @@ abstract final class DrillCopy {
     'Alıştırmayı başlat ({v0} soru)',
   );
   static const UiCopy bannerSingingAlternative = (
-    'Singing is not measured in this build; check your singing yourself. Answer the on-screen version below: passing it saves the lesson as done.',
-    'Şarkı söyleme bu sürümde ölçülmüyor; şarkını kendin kontrol et. Aşağıdaki ekran sürümünü cevapla: geçersen ders yapıldı olarak kaydedilir.',
+    'Singing is not measured in this lesson; check your singing yourself. Answer the on-screen version below: passing it saves the lesson as done.',
+    'Şarkı söyleme bu derste ölçülmüyor; şarkını kendin kontrol et. Aşağıdaki ekran sürümünü cevapla: geçersen ders yapıldı olarak kaydedilir.',
   );
   static const UiCopy statusPassed = (
     'ANSWERED · PASSED',

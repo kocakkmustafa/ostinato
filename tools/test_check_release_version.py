@@ -254,7 +254,7 @@ class AutoCandidateTest(GitReleaseBranchesTest):
     def run_main(self, r, env=None, extra=()):
         # CI'ın dal değişkenleri testi etkilemesin (release/* dalında ya da ona açılan PR'da koşabilir).
         old = {k: os.environ.get(k) for k in ("STORE_BUILDS_JSON", "OSTINATO_RELEASE_CANDIDATE",
-                                              "GITHUB_REF_NAME", "GITHUB_BASE_REF")}
+                                              "GITHUB_REF_NAME", "GITHUB_BASE_REF", "GITHUB_HEAD_REF")}
         for k in old:
             os.environ.pop(k, None)
         os.environ.update(env or {})

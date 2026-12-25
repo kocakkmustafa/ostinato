@@ -1,0 +1,82 @@
+{
+  "faq-1": {
+    "closed": "Das Mikrofon hört die Töne, die du spielst, und die Rhythmen, die du klatschst, und die App zeigt, was sie gehört hat. In dieser Version sind der Gitarrenkurs und der Kurs für Gehörbildung offen. Auch das Stimmgerät ist offen. Die Kurse für Gesang und Klavier sind in dieser Version nicht offen.",
+    "voice": "Das Mikrofon hört die Töne, die du spielst oder singst, und die Rhythmen, die du klatschst, und die App zeigt, was sie gehört hat. In dieser Version sind der Gitarrenkurs, der Kurs für Gehörbildung und der Gesangskurs offen. Die Sing- und Summaufgaben des Gesangskurses sind für Menschen ab 18 Jahren. Seine Lese-, Hör-, Rhythmus- und Quizlektionen sind für jedes Alter. Auch das Stimmgerät ist offen. Der Klavierkurs ist in dieser Version nicht offen.",
+    "piano": "Das Mikrofon hört die Töne, die du spielst, und die Rhythmen, die du klatschst, und die App zeigt, was sie gehört hat. In dieser Version sind der Gitarrenkurs, der Kurs für Gehörbildung und der Klavierkurs offen. Auch das Stimmgerät ist offen. Der Gesangskurs ist in dieser Version nicht offen.",
+    "voice+piano": "Das Mikrofon hört die Töne, die du spielst oder singst, und die Rhythmen, die du klatschst, und die App zeigt, was sie gehört hat. In dieser Version sind der Gitarrenkurs, der Kurs für Gehörbildung, der Gesangskurs und der Klavierkurs offen. Die Sing- und Summaufgaben des Gesangskurses sind für Menschen ab 18 Jahren. Seine Lese-, Hör-, Rhythmus- und Quizlektionen sind für jedes Alter. Auch das Stimmgerät ist offen."
+  },
+  "faq-4": {
+    "closed": "Stufe 1 des Gitarrenkurses und Stufe 1 des Kurses für Gehörbildung sind kostenlos.",
+    "voice": "Stufe 1 des Gitarrenkurses, des Kurses für Gehörbildung und des Gesangskurses ist kostenlos.",
+    "piano": "Stufe 1 des Gitarrenkurses, des Kurses für Gehörbildung und des Klavierkurses ist kostenlos.",
+    "voice+piano": "Stufe 1 des Gitarrenkurses, des Kurses für Gehörbildung, des Gesangskurses und des Klavierkurses ist kostenlos."
+  },
+  "faq-8-listens": {
+    "closed": "Während du übst, hört das Mikrofon die Töne, die du spielst, und die Rhythmen, die du klatschst.",
+    "voice": "Während du übst, hört das Mikrofon die Töne, die du spielst oder singst, und die Rhythmen, die du klatschst."
+  },
+  "faq-8-recorded": {
+    "closed": "Was du spielst, wird nicht aufgenommen, solange du in den Einstellungen nicht „Meine eigene Aufnahme anhören“ einschaltest.",
+    "voice": "Die Singaufgaben werden nicht aufgenommen. Was du spielst, wird nicht aufgenommen, solange du in den Einstellungen nicht „Meine eigene Aufnahme anhören“ einschaltest."
+  },
+  "faq-12-removed": {
+    "closed": "entfernt die App die Lektionsergebnisse, den Übungsverlauf, die Ziele und die gewählten Einstellungen dieses Kontos vom Handy und kann sie nicht wiederherstellen.",
+    "sync": "entfernt die App die Lektionsergebnisse, den Übungsverlauf, die Ziele und die gewählten Einstellungen dieses Kontos vom Handy. Wenn „Lernfortschritt synchronisieren“ an war, kommen der Lernfortschritt, die Selbstkontrollen und die Testteile, die bereits synchronisiert waren, zurück, sobald du dich wieder anmeldest und diese Option einschaltest. Alles andere kann die App nicht wiederherstellen."
+  },
+  "faq-14": {
+    "closed": "Yula Lab-Konten gibt es ab 13 Jahren. Wenn du ein Konto erstellst, fragt die App nach deinem Geburtsmonat und deinem Geburtsjahr, nicht nach dem Tag. Ergibt sich daraus ein Alter unter 13, wird das Konto nicht erstellt. Die App behält dann eine Markierung auf diesem Gerät. Ein anderes Alter einzugeben öffnet die Registrierung deshalb nicht wieder.",
+    "parent": "Ab 13 Jahren kannst du ein Yula Lab-Konto haben. Unter 13 muss zuerst ein Elternteil oder eine erziehungsberechtigte Person zustimmen; in manchen Ländern ist das auch ab 13 Jahren nötig. Wenn du ein Konto erstellst, fragt die App nach deinem Geburtsmonat und deinem Geburtsjahr, nicht nach dem Tag. Ergibt sich daraus ein Alter unter 13, fragt die App nach der E-Mail-Adresse eines Elternteils oder einer erziehungsberechtigten Person und sendet dieser Person eine Anfrage. Das Konto kann erst erstellt werden, wenn sie zugestimmt hat. Nach einer Angabe unter 13 behält die App eine Markierung auf diesem Gerät. Ein anderes Alter einzugeben öffnet die normale Registrierung deshalb nicht."
+  },
+  "faq-15-kept": {
+    "closed": "Die App speichert deine Lektionsergebnisse, deine Serie und dein Wochenziel in Dateien auf diesem Gerät. Diese Version synchronisiert sie nicht mit deinem Konto.",
+    "sync": "Die App speichert deine Lektionsergebnisse, deine Serie und dein Wochenziel in Dateien auf diesem Gerät. Wenn du angemeldet bist, kannst du in den Einstellungen „Lernfortschritt synchronisieren“ einschalten. Deine Lektionsergebnisse, Selbstkontrollen und Testteile werden dann auch in deinem Yula Lab-Konto gespeichert. Diese Option ist aus, bis du sie einschaltest, und zwar für jedes Konto und auf jedem Handy einzeln. Die Synchronisierung ist nicht für jedes Konto offen. Deine Serie und dein Wochenziel werden nicht synchronisiert."
+  },
+  "faq-15-new-phone": {
+    "closed": "Auf einem neuen Handy oder nachdem du die App gelöscht und neu installiert hast, holt die App deinen Fortschritt nicht von selbst zurück.",
+    "sync": "Auf einem neuen Handy oder nachdem du die App gelöscht und neu installiert hast, melde dich an und schalte „Lernfortschritt synchronisieren“ ein: Der bereits synchronisierte Lernfortschritt kommt dann zurück. Ohne diese Option holt die App deinen Fortschritt nicht von selbst zurück."
+  },
+  "faq-15-reset": {
+    "closed": "„Fortschritt zurücksetzen“ in den Einstellungen entfernt deinen Lernfortschritt, deine Selbstkontrollen, die bestandenen Testteile, deine Schwachstellen in der Gehörbildung und die Kamera-Zusammenfassungen der Sitzlektion von diesem Gerät.",
+    "sync": "„Fortschritt zurücksetzen“ in den Einstellungen entfernt deinen Lernfortschritt, deine Selbstkontrollen, die bestandenen Testteile, deine Schwachstellen in der Gehörbildung, den Takt, der auf das Wiederspielen wartet, und die Kamera-Zusammenfassungen der Sitzlektion von diesem Gerät. Wenn „Lernfortschritt synchronisieren“ an ist, löscht es deinen Lernfortschritt, deine Selbstkontrollen und die bestandenen Testteile auch aus deinem Konto und von deinen anderen synchronisierten Handys.",
+    "voice": "„Fortschritt zurücksetzen“ in den Einstellungen entfernt deinen Lernfortschritt, deine Selbstkontrollen, die bestandenen Testteile, deine Schwachstellen in der Gehörbildung, den Takt, der auf das Wiederspielen wartet, die Kamera-Zusammenfassungen der Sitzlektion sowie die Sprechtonhöhe, den Stimmumfang und die Altersangabe, die für den Gesangskurs gespeichert sind, von diesem Gerät. Wenn das Singen gerade geschlossen ist, zum Beispiel für eine Ruhepause, öffnet das Zurücksetzen es nicht früher.",
+    "sync+voice": "„Fortschritt zurücksetzen“ in den Einstellungen entfernt deinen Lernfortschritt, deine Selbstkontrollen, die bestandenen Testteile, deine Schwachstellen in der Gehörbildung, den Takt, der auf das Wiederspielen wartet, die Kamera-Zusammenfassungen der Sitzlektion sowie die Sprechtonhöhe, den Stimmumfang und die Altersangabe, die für den Gesangskurs gespeichert sind, von diesem Gerät. Wenn das Singen gerade geschlossen ist, zum Beispiel für eine Ruhepause, öffnet das Zurücksetzen es nicht früher. Wenn „Lernfortschritt synchronisieren“ an ist, löscht es deinen Lernfortschritt, deine Selbstkontrollen und die bestandenen Testteile auch aus deinem Konto und von deinen anderen synchronisierten Handys."
+  },
+  "faq-18": {
+    "closed": "Nein. Die App sendet weder Absturzberichte noch Nutzungsereignisse. Sie enthält kein Analysewerkzeug. Dein Handy gibt möglicherweise über seine eigene Systemeinstellung Absturzdaten an Apple oder Google weiter. Darauf hat die App keinen Einfluss.",
+    "crash": "Nur, wenn du das möchtest. Absturzberichte sind standardmäßig aus. Wer angemeldet und mindestens 18 Jahre alt ist, kann in den Einstellungen „Absturzberichte an Yula Lab senden“ einschalten. Wenn du dich abmeldest oder das Konto wechselst, wird die Option ausgeschaltet. Solange sie an ist, kann die App einen kurzen Bericht senden, wenn sie abstürzt oder ein unerwarteter Fehler auftritt. Der Bericht enthält Name und Version der App, iOS oder Android, die Art des Fehlers, die Stelle im Code der App, an der er aufgetreten ist, und einen zufälligen Code, der bei jedem Start neu ist. Er enthält keine Kontodaten und keine Aufnahme. Yula Lab kann ihn an einen Dienst für Fehlerberichte weitergeben, ohne den zufälligen Code. Die App sendet keine Nutzungsereignisse und enthält kein Analysewerkzeug. Dein Handy gibt möglicherweise über seine eigene Systemeinstellung Absturzdaten an Apple oder Google weiter. Darauf hat die App keinen Einfluss.",
+    "usage": "Nein, die App sendet keine Absturzberichte. Sie sendet vier Nutzungsereignisse, aber nur, wenn du das möchtest. Sie sind standardmäßig aus. Wer angemeldet und mindestens 18 Jahre alt ist, kann in den Einstellungen „Vier Nutzungsereignisse mit Yula Lab teilen“ einschalten. Wenn du dich abmeldest oder das Konto wechselst, wird die Option ausgeschaltet. Solange sie an ist, teilt die App Yula Lab mit, wenn eines von vier Dingen passiert ist: Du hast deine erste Lektion abgeschlossen, du hast die App am siebten Tag danach geöffnet, ein von dir gewähltes Abo hat begonnen oder „Käufe wiederherstellen“ hat eine Mitgliedschaft zurückgebracht. Eine Nachricht enthält den Namen des Ereignisses, Name und Version der App, iOS oder Android und einen zufälligen Code, der bei jedem Start neu ist. Sie enthält keine Kontodaten, keine Lektion, kein Ergebnis und keine Aufnahme. Die App enthält kein Analysewerkzeug eines anderen Unternehmens. Dein Handy gibt möglicherweise über seine eigene Systemeinstellung Absturzdaten an Apple oder Google weiter. Darauf hat die App keinen Einfluss.",
+    "crash+usage": "Nur, wenn du das möchtest. Absturzberichte sind standardmäßig aus. Wer angemeldet und mindestens 18 Jahre alt ist, kann in den Einstellungen „Absturzberichte an Yula Lab senden“ einschalten. Wenn du dich abmeldest oder das Konto wechselst, wird die Option ausgeschaltet. Solange sie an ist, kann die App einen kurzen Bericht senden, wenn sie abstürzt oder ein unerwarteter Fehler auftritt. Der Bericht enthält Name und Version der App, iOS oder Android, die Art des Fehlers, die Stelle im Code der App, an der er aufgetreten ist, und einen zufälligen Code, der bei jedem Start neu ist. Er enthält keine Kontodaten und keine Aufnahme. Yula Lab kann ihn an einen Dienst für Fehlerberichte weitergeben, ohne den zufälligen Code. Eine zweite Option, „Vier Nutzungsereignisse mit Yula Lab teilen“, ist ebenfalls standardmäßig aus. Auch sie ist nur für angemeldete Personen ab 18 Jahren, und wenn du dich abmeldest oder das Konto wechselst, wird sie ausgeschaltet. Solange sie an ist, teilt die App Yula Lab mit, wenn eines von vier Dingen passiert ist: Du hast deine erste Lektion abgeschlossen, du hast die App am siebten Tag danach geöffnet, ein von dir gewähltes Abo hat begonnen oder „Käufe wiederherstellen“ hat eine Mitgliedschaft zurückgebracht. Eine Nachricht enthält den Namen des Ereignisses, Name und Version der App, iOS oder Android und einen zufälligen Code, der bei jedem Start neu ist. Sie enthält keine Kontodaten, keine Lektion, kein Ergebnis und keine Aufnahme. Die App enthält kein Analysewerkzeug eines anderen Unternehmens. Dein Handy gibt möglicherweise über seine eigene Systemeinstellung Absturzdaten an Apple oder Google weiter. Darauf hat die App keinen Einfluss."
+  },
+  "listing-count": {
+    "closed": "Ostinato bietet in dieser Version 338 Lektionen und 7 Stufentests: Gitarre 269 Lektionen und 5 Stufentests, Gehörbildung 69 Lektionen und 2 Stufentests.",
+    "voice": "Ostinato bietet in dieser Version 574 Lektionen und 11 Stufentests: Gitarre 269 Lektionen und 5 Stufentests, Gehörbildung 69 Lektionen und 2 Stufentests, Gesang 236 Lektionen und 4 Stufentests. Die Sing- und Summaufgaben des Gesangskurses sind für Menschen ab 18 Jahren.",
+    "piano": "Ostinato bietet in dieser Version 495 Lektionen und 10 Stufentests: Gitarre 269 Lektionen und 5 Stufentests, Gehörbildung 69 Lektionen und 2 Stufentests, Klavier 157 Lektionen und 3 Stufentests.",
+    "voice+piano": "Ostinato bietet in dieser Version 731 Lektionen und 14 Stufentests: Gitarre 269 Lektionen und 5 Stufentests, Gehörbildung 69 Lektionen und 2 Stufentests, Gesang 236 Lektionen und 4 Stufentests, Klavier 157 Lektionen und 3 Stufentests. Die Sing- und Summaufgaben des Gesangskurses sind für Menschen ab 18 Jahren."
+  },
+  "listing-sync": {
+    "closed": "deine Ergebnisse werden auf diesem Handy gespeichert und nicht zwischen Geräten synchronisiert.",
+    "sync": "deine Ergebnisse werden auf diesem Handy gespeichert. Wenn du dich auf jedem deiner Handys bei demselben Konto anmeldest und „Lernfortschritt synchronisieren“ einschaltest, werden deine Lektionsergebnisse auf allen gleich gehalten. Die Synchronisierung ist nicht für jedes Konto offen."
+  },
+  "listing-free": {
+    "closed": "Stufe 1 des Gitarrenkurses (49 Lektionen und ein Stufentest) und Stufe 1 der Gehörbildung (33 Lektionen und ein Stufentest) sind kostenlos, ganz ohne Konto.",
+    "voice": "Stufe 1 des Gitarrenkurses (49 Lektionen und ein Stufentest), Stufe 1 der Gehörbildung (33 Lektionen und ein Stufentest) und Stufe 1 des Gesangskurses (39 Lektionen und ein Stufentest) sind kostenlos, ganz ohne Konto.",
+    "piano": "Stufe 1 des Gitarrenkurses (49 Lektionen und ein Stufentest), Stufe 1 der Gehörbildung (33 Lektionen und ein Stufentest) und Stufe 1 des Klavierkurses (39 Lektionen und ein Stufentest) sind kostenlos, ganz ohne Konto.",
+    "voice+piano": "Stufe 1 des Gitarrenkurses (49 Lektionen und ein Stufentest), Stufe 1 der Gehörbildung (33 Lektionen und ein Stufentest), Stufe 1 des Gesangskurses (39 Lektionen und ein Stufentest) und Stufe 1 des Klavierkurses (39 Lektionen und ein Stufentest) sind kostenlos, ganz ohne Konto."
+  },
+  "listing-promo": {
+    "closed": "In gemessenen Lektionen wird jeder Ton markiert: richtig, anderer Ton oder nicht gehört. 338 Lektionen und 7 Stufentests in Gitarre und Gehörbildung. Stufe 1 ist gratis.",
+    "voice": "In gemessenen Lektionen wird jeder Ton markiert: richtig, anderer Ton oder nicht gehört. 574 Lektionen, 11 Stufentests: Gitarre, Gehörbildung, Gesang. Stufe 1 gratis.",
+    "piano": "In gemessenen Lektionen wird jeder Ton markiert: richtig, anderer Ton oder nicht gehört. 495 Lektionen, 10 Stufentests: Gitarre, Gehörbildung, Klavier. Stufe 1 gratis.",
+    "voice+piano": "In gemessenen Lektionen wird jeder Ton markiert: richtig, anderer Ton oder nicht gehört. 731 Lektionen, 14 Tests: Gitarre, Gehörbildung, Gesang, Klavier. Stufe 1 gratis."
+  },
+  "listing-short": {
+    "closed": "Gitarre und Gehörbildung: 338 Lektionen, 7 Stufentests. Die App hört zu.",
+    "voice": "Gitarre, Gehörbildung, Gesang: 574 Lektionen, 11 Stufentests. Hört dir zu.",
+    "piano": "Gitarre, Gehörbildung, Klavier: 495 Lektionen, 10 Stufentests. Hört dir zu.",
+    "voice+piano": "Gitarre, Gehörbildung, Gesang, Klavier: 731 Lektionen, 14 Tests. Hört dir zu."
+  },
+  "ios-microphone": {
+    "closed": "Der Mikrofonzugriff dient dazu, die Töne, die du spielst, und die Rhythmen, die du klatschst, beim Üben und Stimmen zu hören.",
+    "voice": "Der Mikrofonzugriff dient dazu, die Töne, die du spielst oder singst, und die Rhythmen, die du klatschst, beim Üben und Stimmen zu hören."
+  }
+}

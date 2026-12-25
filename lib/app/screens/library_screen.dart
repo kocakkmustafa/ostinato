@@ -7,6 +7,7 @@ import '../app_locale.dart';
 import '../design/large_text.dart';
 import '../design/ostinato_tokens.dart';
 import '../design/text_row.dart';
+import '../opening_copy.dart';
 import '../ostinato_release_policy.dart';
 import '../content.dart';
 import '../cue_text.dart';
@@ -160,7 +161,7 @@ class LibraryScreen extends StatelessWidget {
                       ),
                       const SizedBox(height: OstinatoSpace.smMinus),
                       Text(
-                        uiText(context, V1HomeCopy.homeIntro),
+                        uiText(context, OpeningCopy.homeIntro()),
                         style: hankenText(
                           size: OstinatoType.small,
                           color: OstinatoPalette.of(context).textMuted,

@@ -2697,6 +2697,36 @@ final class PracticeDuplexSessionTests: XCTestCase {
     XCTAssertEqual(hardware.stopCalls, 1)
   }
 
+  /// O2-162: the same as `foreground_lost` on Android. Coming back opens
+  /// nothing by itself.
+  func testLeavingTheForegroundEndsADuplexCaptureAndComingBackDoesNotReopenIt() {
+    let hardware = FakeDuplexHardware()
+    var reasons: [String] = []
+    let (coordinator, _) = running(hardware, mode: "playAndRecord") { event in
+      if let map = event as? [String: Any], map["type"] as? String == "interrupted" {
+        reasons.append(map["reason"] as? String ?? "")
+      }
+    }
+    onMain {
+      NotificationCenter.default.post(name: UIApplication.willResignActiveNotification, object: nil)
+    }
+    let closed = expectation(description: "capture closed")
+    func poll() {
+      if coordinator.closeState()["phase"] as? String == "clear" { closed.fulfill() }
+      else { DispatchQueue.main.asyncAfter(deadline: .now() + 0.01, execute: poll) }
+    }
+    onMain(poll)
+    wait(for: [closed], timeout: 2)
+    onMain {
+      NotificationCenter.default.post(name: UIApplication.didBecomeActiveNotification, object: nil)
+    }
+    drainMain()
+    XCTAssertEqual(reasons, ["foreground_lost"])
+    XCTAssertEqual(hardware.stopCalls, 1)
+    XCTAssertEqual(hardware.modes, [.playAndRecord])
+    XCTAssertEqual(coordinator.closeState()["phase"] as? String, "clear")
+  }
+
   func testDuplexOnRecordOnlyHardwareFailsClosed() {
     let coordinator = AudioCaptureCoordinator(hardware: FakeCaptureHardware(), deadline: 1,
                                               canCapture: { true })

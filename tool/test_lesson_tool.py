@@ -39,6 +39,7 @@ def sandbox() -> Path:
     shutil.copytree(APP / 'docs' / 'store', root / 'docs' / 'store', ignore=shutil.ignore_patterns('*.md', 'feature-graphics', 'icon-candidates', 'screenshots'))
     (root / 'lib' / 'app').mkdir(parents=True)
     shutil.copy(APP / 'lib' / 'app' / 'course_access.dart', root / 'lib' / 'app' / 'course_access.dart')
+    shutil.copy(APP / 'lib' / 'app' / 'ostinato_release_policy.dart', root / 'lib' / 'app' / 'ostinato_release_policy.dart')
     (root / 'lib' / 'app' / 'curriculum').mkdir()
     shutil.copy(APP / 'lib' / 'app' / 'curriculum' / 'v1_lesson.dart', root / 'lib' / 'app' / 'curriculum' / 'v1_lesson.dart')
     return root
@@ -173,6 +174,18 @@ class LessonToolTest(unittest.TestCase):
         (self.root / 'lib/app/course_access.dart').write_text(
             (self.root / 'lib/app/course_access.dart').read_text('utf-8').replace("'gtr': {'s1'},", ''), 'utf-8')
         self.assertFalse(lt.evidence(self.root, 'gtr-s1-m02-13', sha='b' * 40)['proofs']['entitlement']['ok'])
+
+    def test_a_course_behind_a_switch_is_free_only_when_it_is_on(self) -> None:
+        policy = self.root / 'lib/app/ostinato_release_policy.dart'
+        today = policy.read_text('utf-8')
+        for constant, course in (('ostinatoVoiceAvailable', 'voc'), ('ostinatoPianoAvailable', 'pno')):
+            for value in ('false', 'true'):
+                text, n = re.subn(rf'const bool {constant} = \w+;', f'const bool {constant} = {value};', today)
+                self.assertEqual(n, 1)
+                policy.write_text(text, 'utf-8')
+                free = lt._free_stages(self.root)
+                self.assertEqual(free.get(course), ['s1'] if value == 'true' else None)
+                self.assertEqual(free['gtr'], ['s1'])
 
     def test_cli_help_runs(self) -> None:
         r = subprocess.run([sys.executable, str(APP / 'tool' / 'lesson_tool.py'), '--help'],

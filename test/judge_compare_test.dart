@@ -69,6 +69,7 @@ void main() {
       expect(_filesWith(_define), {
         'lib/app/practice/loop/judge_compare.dart',
         'test/judge_compare_test.dart',
+        'tool/desk/desk.py',
         'tool/judge_compare/README.md',
         'tool/judge_compare/app.dart',
       });

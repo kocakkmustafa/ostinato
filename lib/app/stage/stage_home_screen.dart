@@ -1341,6 +1341,12 @@ class _StageHomeScreenState extends State<StageHomeScreen>
         );
         if (mounted) await _refresh();
       },
+      openCourse: (course) async {
+        await Navigator.of(context).push<void>(
+          MaterialPageRoute<void>(builder: (_) => _courseScreen(course)),
+        );
+        if (mounted) await _refresh();
+      },
       openRepeat:
           data != null &&
               _ghostLoaded &&
@@ -1637,15 +1643,18 @@ class _StageHomeScreenState extends State<StageHomeScreen>
     );
   }
 
-  Widget _earScreen() => V1PracticeListScreen(
-    course: 'ear',
+  Widget _earScreen() => _courseScreen('ear');
+
+  Widget _courseScreen(String course) => V1PracticeListScreen(
+    course: course,
     // The stage's own stores (when injected) like the guitar list: without
     // them the list opens the device's real stores, whose async failure in a
     // test lands in whatever case runs at that moment.
     progressFactory: widget.progressFactory,
     checksFactory: widget.checksFactory,
     setupStore: widget.setupStore,
-    onSessionFinished: (e) => _recordWeekly(e, PracticeCourse.ear),
+    onSessionFinished: (e) =>
+        _recordWeekly(e, PracticeCourse.forLessonCourse(course)),
   );
 
   /// Back: a layer closes first, then the open Tools; during a run the run

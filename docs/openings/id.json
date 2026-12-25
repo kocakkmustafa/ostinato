@@ -1,0 +1,88 @@
+{
+  "faq-1": {
+    "closed": "Mikrofon mendengarkan nada yang kamu mainkan dan ritme yang kamu tepukkan, lalu aplikasi menunjukkan apa yang didengarnya. Di versi ini, kursus gitar dan kursus latihan pendengaran tersedia. Penyetem juga tersedia. Kursus vokal dan piano tidak tersedia di versi ini.",
+    "voice": "Mikrofon mendengarkan nada yang kamu mainkan atau nyanyikan dan ritme yang kamu tepukkan, lalu aplikasi menunjukkan apa yang didengarnya. Di versi ini, kursus gitar, kursus latihan pendengaran, dan kursus vokal tersedia. Tugas bernyanyi dan bersenandung di kursus vokal ditujukan untuk orang berusia 18 tahun ke atas. Pelajaran membaca, mendengar, ritme, dan kuisnya untuk segala usia. Penyetem juga tersedia. Kursus piano tidak tersedia di versi ini.",
+    "piano": "Mikrofon mendengarkan nada yang kamu mainkan dan ritme yang kamu tepukkan, lalu aplikasi menunjukkan apa yang didengarnya. Di versi ini, kursus gitar, kursus latihan pendengaran, dan kursus piano tersedia. Penyetem juga tersedia. Kursus vokal tidak tersedia di versi ini.",
+    "voice+piano": "Mikrofon mendengarkan nada yang kamu mainkan atau nyanyikan dan ritme yang kamu tepukkan, lalu aplikasi menunjukkan apa yang didengarnya. Di versi ini, kursus gitar, kursus latihan pendengaran, kursus vokal, dan kursus piano tersedia. Tugas bernyanyi dan bersenandung di kursus vokal ditujukan untuk orang berusia 18 tahun ke atas. Pelajaran membaca, mendengar, ritme, dan kuisnya untuk segala usia. Penyetem juga tersedia."
+  },
+  "faq-4": {
+    "closed": "Level 1 kursus gitar dan level 1 kursus latihan pendengaran gratis.",
+    "voice": "Level 1 kursus gitar, level 1 kursus latihan pendengaran, dan level 1 kursus vokal gratis.",
+    "piano": "Level 1 kursus gitar, level 1 kursus latihan pendengaran, dan level 1 kursus piano gratis.",
+    "voice+piano": "Level 1 kursus gitar, level 1 kursus latihan pendengaran, level 1 kursus vokal, dan level 1 kursus piano gratis."
+  },
+  "faq-8-listens": {
+    "closed": "Saat kamu berlatih, mikrofon mendengarkan nada yang kamu mainkan dan ritme yang kamu tepukkan.",
+    "voice": "Saat kamu berlatih, mikrofon mendengarkan nada yang kamu mainkan atau nyanyikan dan ritme yang kamu tepukkan."
+  },
+  "faq-8-recorded": {
+    "closed": "Permainanmu tidak direkam kecuali kamu menyalakan “Dengarkan rekamanku sendiri” di Pengaturan.",
+    "voice": "Tugas bernyanyi tidak direkam. Permainanmu tidak direkam kecuali kamu menyalakan “Dengarkan rekamanku sendiri” di Pengaturan."
+  },
+  "faq-12-removed": {
+    "closed": "aplikasi menghapus hasil pelajaran, riwayat latihan, target, dan pilihan akun ini dari ponsel dan tidak dapat mengembalikannya.",
+    "sync": "aplikasi menghapus hasil pelajaran, riwayat latihan, target, dan pilihan akun ini dari ponsel. Jika “Sinkronkan kemajuan pelajaran” tadinya menyala, kemajuan pelajaran, cek mandiri, dan bagian tes yang sudah disinkronkan akan kembali setelah kamu masuk lagi dan menyalakan opsi itu. Selain itu, aplikasi tidak dapat mengembalikan apa pun."
+  },
+  "faq-14": {
+    "closed": "Akun Yula Lab untuk orang berusia 13 tahun ke atas. Saat kamu membuat akun, aplikasi menanyakan bulan dan tahun lahirmu, bukan tanggalnya. Jika hasilnya menunjukkan usia di bawah 13 tahun, akun tidak dibuat. Aplikasi lalu menyimpan penanda di perangkat itu, jadi mengisi usia lain tidak membuka pendaftaran lagi.",
+    "parent": "Kamu bisa memiliki akun Yula Lab mulai usia 13 tahun. Di bawah 13 tahun, orang tua atau wali harus menyetujuinya lebih dulu; di beberapa negara, persetujuan ini juga diperlukan pada usia 13 tahun ke atas. Saat kamu membuat akun, aplikasi menanyakan bulan dan tahun lahirmu, bukan tanggalnya. Jika hasilnya menunjukkan usia di bawah 13 tahun, aplikasi meminta alamat email orang tua atau wali dan mengirim permintaan kepada mereka. Akun baru bisa dibuat setelah mereka menyetujuinya. Setelah jawaban usia di bawah 13 tahun, aplikasi menyimpan penanda di perangkat itu, jadi mengisi usia lain tidak membuka pendaftaran biasa."
+  },
+  "faq-15-kept": {
+    "closed": "Aplikasi menyimpan hasil pelajaran, runtutan, dan target mingguanmu dalam berkas di perangkat ini. Versi ini tidak menyinkronkannya ke akunmu.",
+    "sync": "Aplikasi menyimpan hasil pelajaran, runtutan, dan target mingguanmu dalam berkas di perangkat ini. Jika kamu sudah masuk, kamu bisa menyalakan “Sinkronkan kemajuan pelajaran” di Pengaturan. Hasil pelajaran, cek mandiri, dan bagian tesmu lalu juga disimpan di akun Yula Lab-mu. Opsi ini mati sampai kamu menyalakannya, untuk setiap akun dan di setiap ponsel. Tidak semua akun dapat memakai sinkronisasi. Runtutan dan target mingguanmu tidak disinkronkan."
+  },
+  "faq-15-new-phone": {
+    "closed": "Di ponsel baru, atau setelah kamu menghapus dan memasang ulang aplikasi, aplikasi tidak mengembalikan kemajuanmu dengan sendirinya.",
+    "sync": "Di ponsel baru, atau setelah kamu menghapus dan memasang ulang aplikasi, masuklah dan nyalakan “Sinkronkan kemajuan pelajaran”: kemajuan pelajaran yang sudah disinkronkan akan kembali. Tanpa itu, aplikasi tidak mengembalikan kemajuanmu dengan sendirinya."
+  },
+  "faq-15-reset": {
+    "closed": "“Setel ulang kemajuan” di Pengaturan menghapus kemajuan pelajaran, cek mandiri, bagian tes yang sudah lulus, titik lemah latihan pendengaranmu, dan ringkasan kamera pelajaran duduk dari perangkat ini.",
+    "sync": "“Setel ulang kemajuan” di Pengaturan menghapus kemajuan pelajaran, cek mandiri, bagian tes yang sudah lulus, titik lemah latihan pendengaranmu, birama yang menunggu dimainkan lagi, dan ringkasan kamera pelajaran duduk dari perangkat ini. Jika “Sinkronkan kemajuan pelajaran” menyala, kemajuan pelajaran, cek mandiri, dan bagian tes yang sudah lulus juga dihapus dari akunmu dan dari ponselmu yang lain yang disinkronkan.",
+    "voice": "“Setel ulang kemajuan” di Pengaturan menghapus kemajuan pelajaran, cek mandiri, bagian tes yang sudah lulus, titik lemah latihan pendengaranmu, birama yang menunggu dimainkan lagi, ringkasan kamera pelajaran duduk, serta nada bicara, rentang suara, dan jawaban usia yang disimpan untuk kursus vokal dari perangkat ini. Jika bernyanyi sedang ditutup untuk sementara, misalnya untuk istirahat, setel ulang ini tidak membukanya lebih awal.",
+    "sync+voice": "“Setel ulang kemajuan” di Pengaturan menghapus kemajuan pelajaran, cek mandiri, bagian tes yang sudah lulus, titik lemah latihan pendengaranmu, birama yang menunggu dimainkan lagi, ringkasan kamera pelajaran duduk, serta nada bicara, rentang suara, dan jawaban usia yang disimpan untuk kursus vokal dari perangkat ini. Jika bernyanyi sedang ditutup untuk sementara, misalnya untuk istirahat, setel ulang ini tidak membukanya lebih awal. Jika “Sinkronkan kemajuan pelajaran” menyala, kemajuan pelajaran, cek mandiri, dan bagian tes yang sudah lulus juga dihapus dari akunmu dan dari ponselmu yang lain yang disinkronkan."
+  },
+  "faq-18-heading": {
+    "closed": "Apakah aplikasi mengirim laporan kerusakan?",
+    "crash": "Apakah aplikasi mengirim laporan error?",
+    "crash+usage": "Apakah aplikasi mengirim laporan error?",
+    "usage": "Apakah aplikasi mengirim laporan kerusakan?"
+  },
+  "faq-18": {
+    "closed": "Tidak. Aplikasi tidak mengirim laporan kerusakan atau data peristiwa penggunaan. Tidak ada alat analitik di dalamnya. Ponselmu mungkin membagikan data kerusakan kepada Apple atau Google lewat pengaturan sistemnya sendiri. Aplikasi tidak mengendalikan hal itu.",
+    "crash": "Hanya jika kamu mau. Laporan error mati secara default. Orang berusia 18 tahun ke atas yang sudah masuk dapat mengaktifkan “Kirim laporan error ke Yula Lab” di Pengaturan. Keluar atau berganti akun akan mematikannya. Selama opsi ini aktif, aplikasi dapat mengirim laporan singkat ketika mengalami crash atau menemui error tak terduga. Laporan itu berisi nama dan versi aplikasi, iOS atau Android, jenis error, letaknya di kode aplikasi, dan kode acak yang dibuat baru setiap kali aplikasi dibuka. Laporan tidak berisi data akun atau rekaman. Yula Lab dapat meneruskannya ke layanan pelaporan error, tanpa kode acak. Aplikasi tidak mengirim data peristiwa penggunaan dan tidak ada alat analitik di dalamnya. Ponselmu mungkin membagikan data error kepada Apple atau Google lewat pengaturan sistemnya sendiri. Aplikasi tidak mengendalikan hal itu.",
+    "usage": "Tidak, aplikasi tidak mengirim laporan kerusakan. Aplikasi mengirim empat peristiwa penggunaan, tetapi hanya jika kamu mau. Pengiriman ini mati secara default. Orang berusia 18 tahun ke atas yang sudah masuk dapat mengaktifkan “Bagikan empat peristiwa penggunaan ke Yula Lab” di Pengaturan. Keluar atau berganti akun akan mematikannya. Selama opsi ini aktif, aplikasi memberi tahu Yula Lab ketika salah satu dari empat hal terjadi: kamu menyelesaikan pelajaran pertamamu, kamu membuka aplikasi pada hari ketujuh setelahnya, langganan yang kamu pilih dimulai, atau “Pulihkan pembelian” mengembalikan keanggotaan. Pesannya berisi nama peristiwa, nama dan versi aplikasi, iOS atau Android, dan kode acak yang dibuat baru setiap kali aplikasi dibuka. Pesan tidak berisi data akun, pelajaran, hasil, atau rekaman. Tidak ada alat analitik dari perusahaan lain di dalam aplikasi. Ponselmu mungkin membagikan data kerusakan kepada Apple atau Google lewat pengaturan sistemnya sendiri. Aplikasi tidak mengendalikan hal itu.",
+    "crash+usage": "Hanya jika kamu mau. Laporan error mati secara default. Orang berusia 18 tahun ke atas yang sudah masuk dapat mengaktifkan “Kirim laporan error ke Yula Lab” di Pengaturan. Keluar atau berganti akun akan mematikannya. Selama opsi ini aktif, aplikasi dapat mengirim laporan singkat ketika mengalami crash atau menemui error tak terduga. Laporan itu berisi nama dan versi aplikasi, iOS atau Android, jenis error, letaknya di kode aplikasi, dan kode acak yang dibuat baru setiap kali aplikasi dibuka. Laporan tidak berisi data akun atau rekaman. Yula Lab dapat meneruskannya ke layanan pelaporan error, tanpa kode acak. Opsi kedua, “Bagikan empat peristiwa penggunaan ke Yula Lab”, juga mati secara default. Opsi ini pun hanya untuk orang berusia 18 tahun ke atas yang sudah masuk, dan keluar atau berganti akun akan mematikannya. Selama opsi ini aktif, aplikasi memberi tahu Yula Lab ketika salah satu dari empat hal terjadi: kamu menyelesaikan pelajaran pertamamu, kamu membuka aplikasi pada hari ketujuh setelahnya, langganan yang kamu pilih dimulai, atau “Pulihkan pembelian” mengembalikan keanggotaan. Pesannya berisi nama peristiwa, nama dan versi aplikasi, iOS atau Android, dan kode acak yang dibuat baru setiap kali aplikasi dibuka. Pesan tidak berisi data akun, pelajaran, hasil, atau rekaman. Tidak ada alat analitik dari perusahaan lain di dalam aplikasi. Ponselmu mungkin membagikan data error kepada Apple atau Google lewat pengaturan sistemnya sendiri. Aplikasi tidak mengendalikan hal itu."
+  },
+  "listing-count": {
+    "closed": "Di versi ini Ostinato membuka 338 pelajaran dan 7 tes level: gitar 269 pelajaran dan 5 tes level, latihan pendengaran 69 pelajaran dan 2 tes level.",
+    "voice": "Di versi ini Ostinato membuka 574 pelajaran dan 11 tes level: gitar 269 pelajaran dan 5 tes level, latihan pendengaran 69 pelajaran dan 2 tes level, vokal 236 pelajaran dan 4 tes level. Tugas bernyanyi dan bersenandung di kursus vokal ditujukan untuk orang berusia 18 tahun ke atas.",
+    "piano": "Di versi ini Ostinato membuka 495 pelajaran dan 10 tes level: gitar 269 pelajaran dan 5 tes level, latihan pendengaran 69 pelajaran dan 2 tes level, piano 157 pelajaran dan 3 tes level.",
+    "voice+piano": "Di versi ini Ostinato membuka 731 pelajaran dan 14 tes level: gitar 269 pelajaran dan 5 tes level, latihan pendengaran 69 pelajaran dan 2 tes level, vokal 236 pelajaran dan 4 tes level, piano 157 pelajaran dan 3 tes level. Tugas bernyanyi dan bersenandung di kursus vokal ditujukan untuk orang berusia 18 tahun ke atas."
+  },
+  "listing-sync": {
+    "closed": "hasilmu disimpan di ponsel ini serta tidak disinkronkan antarperangkat.",
+    "sync": "hasilmu disimpan di ponsel ini. Jika kamu masuk ke akun yang sama dan menyalakan \"Sinkronkan kemajuan pelajaran\" di setiap ponselmu, hasil pelajaranmu dijaga tetap sama di semua ponsel itu. Tidak semua akun dapat memakai sinkronisasi."
+  },
+  "listing-free": {
+    "closed": "Level 1 kursus gitar (49 pelajaran dan satu tes level) dan level 1 latihan pendengaran (33 pelajaran dan satu tes level) gratis, tanpa perlu akun.",
+    "voice": "Level 1 kursus gitar (49 pelajaran dan satu tes level), level 1 latihan pendengaran (33 pelajaran dan satu tes level), dan level 1 kursus vokal (39 pelajaran dan satu tes level) gratis, tanpa perlu akun.",
+    "piano": "Level 1 kursus gitar (49 pelajaran dan satu tes level), level 1 latihan pendengaran (33 pelajaran dan satu tes level), dan level 1 kursus piano (39 pelajaran dan satu tes level) gratis, tanpa perlu akun.",
+    "voice+piano": "Level 1 kursus gitar (49 pelajaran dan satu tes level), level 1 latihan pendengaran (33 pelajaran dan satu tes level), level 1 kursus vokal (39 pelajaran dan satu tes level), dan level 1 kursus piano (39 pelajaran dan satu tes level) gratis, tanpa perlu akun."
+  },
+  "listing-promo": {
+    "closed": "Di pelajaran terukur, setiap nada ditandai: benar, nada lain, atau tidak terdengar. 338 pelajaran dan 7 tes level di gitar dan latihan pendengaran. Level 1 gratis.",
+    "voice": "Di pelajaran terukur, setiap nada ditandai: benar, nada lain, atau tidak terdengar. 574 pelajaran, 11 tes level di gitar, latihan pendengaran, dan vokal. Level 1 gratis.",
+    "piano": "Di pelajaran terukur, setiap nada ditandai: benar, nada lain, atau tidak terdengar. 495 pelajaran, 10 tes level di gitar, latihan pendengaran, dan piano. Level 1 gratis.",
+    "voice+piano": "Di pelajaran terukur, tiap nada ditandai: benar, nada lain, atau tidak terdengar. 731 pelajaran, 14 tes level: gitar, latihan pendengaran, vokal, piano. Level 1 gratis."
+  },
+  "listing-short": {
+    "closed": "Gitar dan latihan pendengaran: 338 pelajaran, 7 tes. Aplikasi mendengarkan.",
+    "voice": "Gitar, latihan pendengaran, vokal: 574 pelajaran, 11 tes. Mendengarkanmu.",
+    "piano": "Gitar, latihan pendengaran, piano: 495 pelajaran, 10 tes. Mendengarkanmu.",
+    "voice+piano": "Gitar, latihan pendengaran, vokal, piano: 731 pelajaran, 14 tes. Mendengarkanmu."
+  },
+  "ios-microphone": {
+    "closed": "Akses mikrofon dipakai untuk mendengar nada yang kamu mainkan dan ritme yang kamu tepuk saat latihan dan penyetelan.",
+    "voice": "Akses mikrofon dipakai untuk mendengar nada yang kamu mainkan atau nyanyikan dan ritme yang kamu tepuk saat latihan dan penyetelan."
+  }
+}
