@@ -107,7 +107,9 @@ class DrillStaffPainter extends CustomPainter {
       for (var b = 1; b <= staff.bars; b++) {
         final bx = x + 2 * h + barW * b;
         final last = b == staff.bars;
-        if (last && staff.doubleBarEnd) {
+        if (last && staff.sign != null) {
+          _paintSigns(canvas, x + 1.5 * h, bx, h, y, ink, highlight);
+        } else if (last && staff.doubleBarEnd) {
           canvas.drawLine(
             Offset(bx - 1.1 * h, y(8)),
             Offset(bx - 1.1 * h, y(0)),
@@ -125,7 +127,7 @@ class DrillStaffPainter extends CustomPainter {
           }
         } else {
           canvas.drawLine(Offset(bx, y(8)), Offset(bx, y(0)), ink);
-          if (staff.highlight == 'bar_line') {
+          if (staff.highlight == 'bar_line' || staff.sign == 'bar_line') {
             highlight(Rect.fromLTRB(bx - 1.2 * h, y(9), bx + 1.2 * h, y(-1)));
           }
         }
@@ -179,6 +181,49 @@ class DrillStaffPainter extends CustomPainter {
           ..style = PaintingStyle.stroke
           ..strokeWidth = 0.55 * h,
       );
+    }
+  }
+
+  /// The lines at both ends of a line with [DrillStaff.sign]: two thin lines, a
+  /// thin and a thick one, or a pair of repeat signs.
+  void _paintSigns(
+    Canvas canvas,
+    double start,
+    double end,
+    double h,
+    double Function(int step) y,
+    Paint ink,
+    void Function(Rect) highlight,
+  ) {
+    final sign = staff.sign;
+    final thickInk = Paint()
+      ..color = palette.ink
+      ..strokeWidth = 0.8 * h;
+    void line(double x, Paint paint) =>
+        canvas.drawLine(Offset(x, y(8)), Offset(x, y(0)), paint);
+    void dots(double x) {
+      for (final step in const [3, 5]) {
+        canvas.drawCircle(Offset(x, y(step)), 0.42 * h, thickInk);
+      }
+    }
+
+    void box(double from, double to) =>
+        highlight(Rect.fromLTRB(from, y(9), to, y(-1)));
+    if (sign == 'repeat_start' || sign == 'repeat_end') {
+      line(start, thickInk);
+      line(start + 1.1 * h, ink);
+      dots(start + 2.2 * h);
+      dots(end - 2.2 * h);
+    }
+    line(end - 1.1 * h, ink);
+    line(end, sign == 'double_bar_line' ? ink : thickInk);
+    switch (sign) {
+      case 'repeat_start':
+        box(start - 1.2 * h, start + 3.3 * h);
+      case 'repeat_end':
+        box(end - 3.3 * h, end + 1.2 * h);
+      case 'double_bar_line' || 'final_bar_line':
+        box(end - 2.2 * h, end + 1.2 * h);
     }
   }
 

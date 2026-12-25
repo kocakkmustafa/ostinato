@@ -22,7 +22,7 @@
 | ear-s1-m01-03 | Faster or slower? / Hızlı mı yavaş mı? | Tempo değişimini kulaktan ayırır | D: 10 soru | D | A0 | — | — |
 | ear-s1-m01-04 | Beat and rhythm / Vuruş ve ritim | Vuruş ile ritmin farkını alkışla gösterir | Vuruş üstünde 2 ölçü ritim alkışı · ♩=70 | M | A3 | KL | — |
 | ear-s1-m01-05 | Quarters and eighths by clapping / Alkışla dörtlük ve sekizlik | İki süreyi alkışla ayırır | 4 ölçü · ♩=70 | M | A3 | KL | — |
-| ear-s1-m01-06 | Pulse checkpoint / Vuruş geçişi | Tempo ve ritmi alkışla tutar | 3 tempo + 4 ölçü ritim · geçiş | M! | A3 | KL | — |
+| ear-s1-m01-06 | Pulse checkpoint / Vuruş geçiş dersi | Tempo ve ritmi alkışla tutar | 3 tempo + 4 ölçü ritim · geçiş | M! | A3 | KL | — |
 | ear-s1-m01-07 | Close tempos / Yakın tempolar | Küçük bir tempo değişimini duyar. | Hızı birbirine yakın iki parçayı dinle ve seç: daha hızlı, daha yavaş ya da aynı. | D | A0 | — | — |
 | ear-s1-m01-08 | Faster or slower? Two choices / Hızlı mı yavaş mı? İki seçenek | İlk parça dakikada 60 ile 100 vuruş arasında başlarken hızlıyı yavaştan ayırt eder. | İki parçayı dinle ve seç: daha hızlı ya da daha yavaş. İkisi asla aynı değildir. | D | A0 | — | — |
 
@@ -36,7 +36,7 @@
 | ear-s1-m02-04 | Sing back one note / Tek notayı geri söyle | Duyduğu notayı kendi oktavında söyler | 6 nota, ≤50 c (D alternatifi: aynı mı farklı mı) | M | A5 | — | — |
 | ear-s1-m02-05 | Sing back a contour / Konturu geri söyle | Üç notalık konturu söyler | 6 kontur, yön doğru | M | A5 | — | — |
 | ear-s1-m02-06 | Do-re-mi / Do-re-mi | İlk üç basamağı söyler | 1-2-3-2-1 ×3 | M | A5 | — | — |
-| ear-s1-m02-07 | Pitch checkpoint / Perde geçişi | Duyma ve söylemeyi birleştirir | D 10 soru + 6 nota söyle · geçiş | M! | A5 | — | — |
+| ear-s1-m02-07 | Pitch checkpoint / Perde geçiş dersi | Duyma ve söylemeyi birleştirir | D 10 soru + 6 nota söyle · geçiş | M! | A5 | — | — |
 | ear-s1-m02-08 | High or low, closer pairs / Yüksek mi alçak mı, yakın çiftler | Birbirine yakın olsa da iki sesten hangisinin daha yüksek olduğunu bulur. | İki notayı dinle; bazıları yalnız yarım ses arayla durur. Hangisinin daha yüksek olduğunu seç: birincisi mi, ikincisi mi? | D | A0 | — | — |
 | ear-s1-m02-09 | Contours with closer notes / Yakın notalarla kontur | Küçük hareketli üç notalık konturun biçimini seçer. | Üç notayı dinle ve uyan biçimi seç: her hareket için yukarı, aşağı ya da aynı. | D | A0 | — | — |
 
@@ -49,7 +49,7 @@
 | ear-s1-m03-03 | Rests / Suslar | Susta alkışlamaz | 2 ölçü · ♩=70 | M | A3 | KL | — |
 | ear-s1-m03-04 | Bars and four-four / Ölçüler ve 4/4 | Ölçü çizgisini ve 4/4'ü okur | D: 4 soru + 4 ölçü alkış | D+M | A3 | KL | — |
 | ear-s1-m03-05 | Three-four / Üç dörtlük | 3/4 satırı alkışlar | 4 ölçü · ♩=80 | M | A3 | KL | — |
-| ear-s1-m03-06 | Rhythm-reading checkpoint / Ritim okuma geçişi | Görülmemiş satırları alkışlar | 4 görülmemiş 2 ölçü · ♩=70 · geçiş | M! | A3 | KL | — |
+| ear-s1-m03-06 | Rhythm-reading checkpoint / Ritim okuma geçiş dersi | Görülmemiş satırları alkışlar | 4 görülmemiş 2 ölçü · ♩=70 · geçiş | M! | A3 | KL | — |
 | ear-s1-m03-07 | Reading bar symbols / Ölçü sembollerini okumak | Ölçü çizgisini, çift çizgiyi ve ölçü sayısını adlandırır. | Portede vurgulanan işarete bak ve adını seç: ölçü çizgisi, çift çizgi ya da ölçü sayısı. | D | A0 | — | — |
 | ear-s1-m03-08 | Bar symbols and beats in a bar / Ölçü sembolleri ve ölçüdeki vuruşlar | Ölçü çizgisini, çift çizgiyi ve ölçü sayısını adlandırır; 4/4'lük bir ölçüde kaç vuruş olduğunu söyler. | Porteye bak ve cevapla: vurgulanan işaretin adını seç ya da 4/4'lük her ölçüde kaç vuruş olduğunu seç. | D | A0 | — | — |
 
@@ -100,7 +100,7 @@
 | ear-s2-m06-04 | Sing P5 and P8 / T5 ve T8 söyle | İki aralığı rahat menzilde söyler | 8 görev | M | A5 | V2 | — |
 | ear-s2-m06-05 | Mixed recognition / Karışık tanıma | Dört aralığı karışık ayırır | D: 16 soru | D | A0 | — | — |
 | ear-s2-m06-06 | Intervals in a key / Ton içindeki aralıklar | Ezgideki aralığı bulup söyler | D: 6 soru + 6 söyleme | D+M | A5 | — | — |
-| ear-s2-m06-07 | Interval checkpoint / Aralık geçişi | Aralıkları duyar ve söyler | D 12 soru + 8 söyleme · geçiş | M! | A5 | — | — |
+| ear-s2-m06-07 | Interval checkpoint / Aralık geçiş dersi | Aralıkları duyar ve söyler | D 12 soru + 8 söyleme · geçiş | M! | A5 | — | — |
 | ear-s2-m06-08 | Hearing P4 and m3 / T4 ve K3'ü duymak | Tam dörtlüyü küçük üçlüden kulaktan ayırt eder. | İki notayı dinle ve seç: tam dörtlü mü, küçük üçlü mü? Cevabın farklıysa ekranda “senin cevabın” ve “beklenen” yan yana çıkar; ikisini de dinle. | D | A0 | — | — |
 | ear-s2-m06-09 | Hearing P4 and P5 / T4 ve T5'i duymak | Tam dörtlüyü tam beşliden kulaktan ayırt eder. | İki notayı dinle ve seç: tam dörtlü mü, tam beşli mi? Cevabın farklıysa ekranda “senin cevabın” ve “beklenen” yan yana çıkar; ikisini de dinle. | D | A0 | — | — |
 
@@ -127,7 +127,7 @@
 | ear-s2-m08-03 | Key signatures C, G and F / Do, Sol ve Fa donanımları | Donanımdan tonu bulur | D: 9 soru | D | A0 | — | — |
 | ear-s2-m08-04 | Three-note melodic dictation / Üç notalık ezgi diktesi | Duyduğu üç notayı porteye yazar | D: 8 dikte | D | A0 | — | — |
 | ear-s2-m08-05 | Sight-sing four bars / Dört ölçü deşifre | Basamaklı 4 ölçüyü porteden söyler | 4 görülmemiş satır · ♩=60 | M | A3+A5 | KL | — |
-| ear-s2-m08-06 | Musicianship checkpoint / Müzisyenlik geçişi | Dikte, tanıma ve deşifreyi birleştirir | D 6 soru + 2 dikte + 4 ölçü deşifre · geçiş | M! | A3+A5 | KL | — |
+| ear-s2-m08-06 | Musicianship checkpoint / Müzisyenlik geçiş dersi | Dikte, tanıma ve deşifreyi birleştirir | D 6 soru + 2 dikte + 4 ölçü deşifre · geçiş | M! | A3+A5 | KL | — |
 | ear-s2-m08-07 | Major, minor or dominant seventh? / Majör mü, minör mü, dominant 7'li mi? | Majör, minör ve dominant 7'li akorları kulaktan ayırt eder. | Akoru dinle ve seç: majör mü, minör mü, dominant 7'li mi? Cevabın farklıysa ekranda “senin cevabın” ve “beklenen” yan yana çıkar; ikisini de dinle. | D | A0 | — | — |
 | ear-s2-m08-08 | Key signatures in the bass clef / Fa anahtarında donanımlar | Fa anahtarında yazılan donanıma bakarak tonu bulur: Do, Sol ya da Fa majör. | Fa anahtarındaki donanıma bak ve tonu seç: Do, Sol ya da Fa majör. | D | A0 | — | — |
 | ear-s2-m08-09 | Dictation on do, mi and sol / Do, mi ve sol üzerinde dikte | Do, mi ve sol'den oluşan üç notalık ezgiyi porteye yazar. | Kadansı ve üç notayı dinle, sonra 2. ve 3. notayı porteye yerleştir. Her nota do, mi ya da sol'dür. Sekiz dikte. Cevabın farklıysa ekranda “senin cevabın” ve “beklenen” yan yana çıkar; ikisini de dinle. | D | A0 | — | — |

@@ -47,7 +47,7 @@
       "count": 4,
       "params": {
         "set": "pedal_or_dry",
-        "items": ["scale_steps", "staccato", "rests", "one_chord_broken", "chord_change"],
+        "items": ["scale_steps", "staccato", "rests", "one_chord_broken"],
         "playBothVersions": true
       }
     }

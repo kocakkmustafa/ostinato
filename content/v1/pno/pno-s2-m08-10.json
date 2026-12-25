@@ -52,7 +52,7 @@
       "type": "ordering",
       "count": 5,
       "params": {
-        "items": ["key_and_accidentals", "time_signature", "hand_positions", "sections", "hardest_bars", "practice_order"]
+        "items": ["key_and_time_signature", "hand_positions", "sections", "hardest_bars", "practice_order"]
       }
     }
   },

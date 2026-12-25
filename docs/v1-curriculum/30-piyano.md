@@ -50,7 +50,7 @@ v1 piyanosu **mikrofonla ölçülebilen seviyelerle** sınırlıdır. Bunu sağl
 | pno-s1-m02-07 | Five-finger pattern in C / Do'da beş parmak kalıbı | Kalıbı tempoda çalar | 1-2-3-4-5-4-3-2-1 · ♩=60→80 | M | A6+A3 | KL | V: f.five_finger |
 | pno-s1-m02-08 | Legato: connecting keys / Legato: tuşları bağlamak | Bir tuştan diğerine boşluksuz geçer | 5 nota legato + Ö bağlılık kontrolü | M+Ö | A6 | — | — |
 | pno-s1-m02-09 | An original right-hand melody / Özgün sağ el melodisi | Kısa melodiyi çalar | Özgün 4 ölçü · ♩=70 | M | A6+A3 | — | — |
-| pno-s1-m02-10 | Right-hand checkpoint / Sağ el geçişi | Sağ el becerilerini birleştirir | Özgün 8 ölçü · ♩=80 · geçiş | M! | A6+A3 | — | — |
+| pno-s1-m02-10 | Right-hand checkpoint / Sağ el geçiş dersi | Sağ el becerilerini birleştirir | Özgün 8 ölçü · ♩=80 · geçiş | M! | A6+A3 | — | — |
 
 ### M03 Sol el ve fa anahtarı / Left hand and bass clef (10)
 
@@ -65,7 +65,7 @@ v1 piyanosu **mikrofonla ölçülebilen seviyelerle** sınırlıdır. Bunu sağl
 | pno-s1-m03-07 | Question and answer between hands / Eller arasında soru-cevap | Sağ el sorar, sol el cevaplar | Özgün 4 ölçü · ♩=70 | M | A6+A3 | — | — |
 | pno-s1-m03-08 | Low notes / Pes notalar | C2–G2 bölgesini çalar | C2→G2→C2 · ♩=60 | M | A6+A3 | — | — |
 | pno-s1-m03-09 | An original left-hand melody / Özgün sol el melodisi | Sol elle melodi çalar | Özgün 4 ölçü · ♩=70 | M | A6+A3 | — | — |
-| pno-s1-m03-10 | Left-hand checkpoint / Sol el geçişi | Sol el ve eller arası geçişi birleştirir | Özgün 8 ölçü · ♩=76 · geçiş | M! | A6+A3 | — | — |
+| pno-s1-m03-10 | Left-hand checkpoint / Sol el geçiş dersi | Sol el ve eller arası geçişi birleştirir | Özgün 8 ölçü · ♩=76 · geçiş | M! | A6+A3 | — | — |
 
 ### M04 Ritim okuma / Reading rhythm (11)
 
@@ -81,7 +81,7 @@ v1 piyanosu **mikrofonla ölçülebilen seviyelerle** sınırlıdır. Bunu sağl
 | pno-s1-m04-08 | Phrasing and dynamics / Cümleleme ve gürlük | p ve f arasında cümle kurar | Özgün 4 ölçü, p/f fark ≥4 dB | M | A3+A6 | — | R: piano-13 |
 | pno-s1-m04-09 | First independent reading / İlk bağımsız okuma | Görülmemiş satırı okur | 3 görülmemiş 4 ölçü · ♩=60 | M | A6+A3 | KL | R: piano-14 |
 | pno-s1-m04-10 | Türk: a first Handstück / Türk: ilk el parçası | Kamu malı bir başlangıç parçasını çalar | Türk, Handstücke'den seçme (tek yeni nota uyumlu) · ♩=72 | M | A6+A3 | — | — |
-| pno-s1-m04-11 | Rhythm-reading checkpoint / Ritim okuma geçişi | Karışık ritimli parçayı okur | Özgün 8 ölçü · ♩=80 · geçiş | M! | A6+A3 | KL | — |
+| pno-s1-m04-11 | Rhythm-reading checkpoint / Ritim okuma geçiş dersi | Karışık ritimli parçayı okur | Özgün 8 ölçü · ♩=80 · geçiş | M! | A6+A3 | KL | — |
 
 ### S1 seviye testi
 
@@ -108,7 +108,7 @@ v1 piyanosu **mikrofonla ölçülebilen seviyelerle** sınırlıdır. Bunu sağl
 | pno-s2-m05-09 | Transposing a melody / Melodiyi taşımak | Kısa melodiyi yeni pentaskala taşır | Özgün 4 ölçü, 3 tonda · ♩=70 | M | A6+A3 | — | — |
 | pno-s2-m05-10 | Intervals from a second to a fifth / İkiliden beşliye aralıklar | Aralıkları çalar ve adlandırır | D: 8 soru + 8 aralık çal (ardışık) | D+M | A6 | — | R: piano-17 |
 | pno-s2-m05-11 | Pentascales at 100 / ♩=100'de pentaskal | Pentaskalı hızda eşit çalar | 4 ton · ♩=80→100 | M | A6+A3 | KL | — |
-| pno-s2-m05-12 | Pentascale checkpoint / Pentaskal geçişi | Majör ve minör pentaskalları çalar | 4 majör + 2 minör, eller ayrı · ♩=100 · geçiş | M! | A6+A3 | KL | — |
+| pno-s2-m05-12 | Pentascale checkpoint / Pentaskal geçiş dersi | Majör ve minör pentaskalları çalar | 4 majör + 2 minör, eller ayrı · ♩=100 · geçiş | M! | A6+A3 | KL | — |
 
 ### M06 Bir oktav gam, eller ayrı / One-octave scales, hands separate (12)
 
@@ -127,7 +127,7 @@ Ek güvenlik: tüm modül **P2**.
 | pno-s2-m06-09 | Evenness / Eşitlik | Eşit zaman ve gürlükte gam çalar | C majör, IOI sapması ve dB yayılımı raporlanır · ♩=70 | M | A3+A6 | KL, P2 | — |
 | pno-s2-m06-10 | Scales in eighth notes / Sekizlik gamlar | Gamı sekizlikle çalar | C, G · ♩=60 sekizlik | M | A6+A3 | KL, P2 | — |
 | pno-s2-m06-11 | Scale fingering maps / Gam parmak haritaları | Parmak numaralarını tonlara göre eşleştirir | D: 8 soru | D | A0 | — | — |
-| pno-s2-m06-12 | Scale checkpoint / Gam geçişi | Dört tonda gamı eller ayrı çalar | C, G, F, Am · ♩=80 · geçiş | M! | A6+A3 | KL, P2 | — |
+| pno-s2-m06-12 | Scale checkpoint / Gam geçiş dersi | Dört tonda gamı eller ayrı çalar | C, G, F, Am · ♩=80 · geçiş | M! | A6+A3 | KL, P2 | — |
 
 ### M07 Üçlüler ve çevrimler / Triads and inversions (11)
 
@@ -143,7 +143,7 @@ Ek güvenlik: tüm modül **P2**.
 | pno-s2-m07-08 | Left-hand C, F and G7 / Sol elde C, F ve G7 | Sol elde temel akorları blok çalar | C–F–G7–C blok | M~ / MIDI | A6p | — | R: piano-22 |
 | pno-s2-m07-09 | Primary chords in C and G / Do ve Sol'de ana akorlar | I–IV–V'i kırık ve blok çalar | Kırık (ölçülür) + blok (deneysel) | M | A6+A6p | — | — |
 | pno-s2-m07-10 | Triads across the hands / Eller arasında üçlü | Kökü sol, 3-5'i sağ elle ardışık çalar | 4 üçlü · ♩=70 | M | A6+A3 | — | — |
-| pno-s2-m07-11 | Triads checkpoint / Üçlüler geçişi | Kırık üçlü ve çevrimleri çalar | 6 üçlü + zincir · ♩=80 · geçiş (blok kısmı isteğe bağlı) | M! | A6+A3 | KL | — |
+| pno-s2-m07-11 | Triads checkpoint / Üçlüler geçiş dersi | Kırık üçlü ve çevrimleri çalar | 6 üçlü + zincir · ♩=80 · geçiş (blok kısmı isteğe bağlı) | M! | A6+A3 | KL | — |
 
 ### M08 Basit iki el / Simple two hands (13)
 
@@ -161,7 +161,7 @@ Ek güvenlik: tüm modül **P2**.
 | pno-s2-m08-10 | Map a new piece on your own / Yeni parçayı kendin haritala | Parçayı bölümlere ayırıp ilk bölümü öğrenir | D: bölümleri işaretle + 4 ölçü çal | D+M | A6+A3 | — | R: piano-23 |
 | pno-s2-m08-11 | Türk: a two-hand Handstück / Türk: iki elli el parçası | Kamu malı iki elli parçayı çalar | Türk No. 9 (1797), anacrusis + 8 ölçü (tek yeni nota uyumlu) · ♩=60 (Largo molto) | M | A6+A3 | — | — |
 | pno-s2-m08-12 | Beyer: a first study / Beyer: ilk etüt | Beyer Op. 101'den bir etüdü çalar | Seçme · ♩=72 (çakışan ataklar deneysel) | M | A6+A3 | — | — |
-| pno-s2-m08-13 | Two-hand checkpoint / İki el geçişi | İki elli parçayı çalar | Özgün 8 ölçü (tek yeni nota) · ♩=76 · geçiş | M! | A6+A3 | — | — |
+| pno-s2-m08-13 | Two-hand checkpoint / İki el geçiş dersi | İki elli parçayı çalar | Özgün 8 ölçü (tek yeni nota) · ♩=76 · geçiş | M! | A6+A3 | — | — |
 
 ### M09 Deşifre I / Sight-reading I (11)
 
@@ -177,7 +177,7 @@ Ek güvenlik: tüm modül **P2**.
 | pno-s2-m09-08 | Reading in three / Üç zamanda okuma | 3/4 satırı okur | 4 görülmemiş 4 ölçü · ♩=70 | M | A6+A3 | KL | — |
 | pno-s2-m09-09 | Reading in F position / Fa konumunda okuma | B♭'li satırı okur | 4 görülmemiş 4 ölçü · ♩=60 | M | A6+A3 | KL | — |
 | pno-s2-m09-10 | Your own practice cycle / Kendi çalışma döngün | Haftalık kısa döngü planlar | Ö plan kontrol listesi | Ö | A0 | — | R: piano-24 |
-| pno-s2-m09-11 | Sight-reading checkpoint / Deşifre geçişi | Görülmemiş 8 ölçüyü okur | Görülmemiş 8 ölçü (tek yeni nota) · ♩=66 · geçiş | M! | A6+A3 | KL | — |
+| pno-s2-m09-11 | Sight-reading checkpoint / Deşifre geçiş dersi | Görülmemiş 8 ölçüyü okur | Görülmemiş 8 ölçü (tek yeni nota) · ♩=66 · geçiş | M! | A6+A3 | KL | — |
 
 ### S2 seviye testi
 
@@ -206,7 +206,7 @@ Ek güvenlik: tüm modül **P2**.
 | pno-s3-m10-09 | Even eighths at 69 / ♩=69'da eşit sekizlikler | Gamı sekizlikle eşit çalar | C, G iki oktav · ♩=60→69 sekizlik | M | A6+A3 | KL, P2 | — |
 | pno-s3-m10-10 | Hands together in octaves / Oktav aralıkla eller birlikte | Gamı iki elle oktav paralel çalar | C, G bir oktav · ♩=60 | M | A6+A3 | KL, P2 | — |
 | pno-s3-m10-11 | Scale sequences / Gam sekansları | Üçlü gruplarla gamda ilerler | C majör 1-2-3, 2-3-4… · ♩=60 | M | A6+A3 | KL, P2 | — |
-| pno-s3-m10-12 | Scale checkpoint / Gam geçişi | İki oktav gamları eller ayrı çalar | C, G, F, D, Am · ♩=69 sekizlik · geçiş | M! | A6+A3 | KL, P2 | — |
+| pno-s3-m10-12 | Scale checkpoint / Gam geçiş dersi | İki oktav gamları eller ayrı çalar | C, G, F, D, Am · ♩=69 sekizlik · geçiş | M! | A6+A3 | KL, P2 | — |
 
 ### M11 Sol el eşlik kalıpları / Left-hand accompaniment patterns (12)
 
@@ -223,7 +223,7 @@ Ek güvenlik: tüm modül **P2**.
 | pno-s3-m11-09 | Accompaniment at 80 / ♩=80'de eşlik | Kalıbı hızda sürdürür | Alberti 8 ölçü · ♩=80 | M | A6+A3 | KL | — |
 | pno-s3-m11-10 | Switching patterns through I–IV–V / I–IV–V'te kalıp değiştirmek | Akor değişiminde kalıbı korur | C–F–G–C Alberti · ♩=70 | M | A6+A3 | KL | — |
 | pno-s3-m11-11 | Gurlitt: an accompaniment study / Gurlitt: eşlik etüdü | Gurlitt'ten seçilmiş parçayı çalar | Seçme (kamu malı) | M~ / MIDI | A6p | — | — |
-| pno-s3-m11-12 | Accompaniment checkpoint / Eşlik geçişi | Sol el kalıplarını tek başına çalar (sağ el isteğe bağlı) | Sol el 16 ölçü, 3 kalıp · ♩=80 · geçiş | M! | A6+A3 | KL | — |
+| pno-s3-m11-12 | Accompaniment checkpoint / Eşlik geçiş dersi | Sol el kalıplarını tek başına çalar (sağ el isteğe bağlı) | Sol el 16 ölçü, 3 kalıp · ♩=80 · geçiş | M! | A6+A3 | KL | — |
 
 ### M12 Pedal (7)
 
@@ -237,7 +237,7 @@ Mikrofon pedalı doğrudan ölçmez; pedal **Ö** ile, notalar **A6** ile değer
 | pno-s3-m12-04 | Pedal changes with chords / Akor değişiminde pedal | Akor değişiminde pedalı temizler | Ö + kırık C–F–G–C | M+Ö | A6+A3 | — | — |
 | pno-s3-m12-05 | When not to pedal / Ne zaman pedalsız | Pedalsız netliği seçer | D: 4 soru + Ö | D+Ö | A0 | — | — |
 | pno-s3-m12-06 | A pedalled broken-chord study / Pedallı kırık akor etüdü | Pedalla kırık akor etüdü çalar | Özgün 8 ölçü · ♩=66 | M+Ö | A6+A3 | — | — |
-| pno-s3-m12-07 | Pedal checkpoint / Pedal geçişi | Pedallı parçayı çalar | Özgün 8 ölçü · ♩=70 (notalar ölçülür, pedal Ö) | M+Ö | A6+A3 | — | — |
+| pno-s3-m12-07 | Pedal checkpoint / Pedal geçiş dersi | Pedallı parçayı çalar | Özgün 8 ölçü · ♩=70 (notalar ölçülür, pedal Ö) | M+Ö | A6+A3 | — | — |
 
 ### M13 Akor sembolleri ve lead sheet / Chord symbols and lead sheets (12)
 
@@ -254,7 +254,7 @@ Mikrofon pedalı doğrudan ölçmez; pedal **Ö** ile, notalar **A6** ile değer
 | pno-s3-m13-09 | Amazing Grace from a lead sheet / Lead sheet'ten Amazing Grace | Geleneksel ezgiyi semboller üstünden çalar | Anacrusis + 14 ölçü (Southern Harmony 1847); melodi + kök (ölçülür), blok (deneysel) | M | A6+A3 | — | — |
 | pno-s3-m13-10 | Transposing a lead sheet / Lead sheet'i taşımak | Kısa lead sheet'i yeni tona taşır | Özgün 8 ölçü, C→G | M | A6+A3 | — | — |
 | pno-s3-m13-11 | An unseen lead sheet / Görülmemiş lead sheet | İlk görüşte melodi + kök çalar | Görülmemiş 8 ölçü · ♩=66 | M | A6+A3 | — | — |
-| pno-s3-m13-12 | Lead-sheet checkpoint / Lead sheet geçişi | Lead sheet'ten melodi ve kök çalar | Görülmemiş 16 ölçü · ♩=72 · geçiş | M! | A6+A3 | — | — |
+| pno-s3-m13-12 | Lead-sheet checkpoint / Lead sheet geçiş dersi | Lead sheet'ten melodi ve kök çalar | Görülmemiş 16 ölçü · ♩=72 · geçiş | M! | A6+A3 | — | — |
 
 ### M14 Kromatik, zıt hareket ve ilk eserler / Chromatic, contrary motion and first pieces (16)
 
@@ -275,7 +275,7 @@ Mikrofon pedalı doğrudan ölçmez; pedal **Ö** ile, notalar **A6** ile değer
 | pno-s3-m14-13 | Minuet in G minor (Notebook for Anna Magdalena) / Sol minör Menuet (Anna Magdalena için Defter) | Anna Magdalena defterinden sol minör menueti çalar (BWV Anh. 115; Callwey 1906) | 32 ölçü, sağ el ölçülür · ♩=80 | M | A6+A3 | — | — |
 | pno-s3-m14-14 | Hanon No. 1, carefully / Dikkatle Hanon No. 1 | Hanon No. 1'i eller ayrı, gerilimsiz çalar | İlk 4 ölçü ×2 el · ♩=60 | M | A6+A3 | KL, P2 | — |
 | pno-s3-m14-15 | Preparing a performance / Performansa hazırlık | Harita, yavaş tempo, döngü ve tempo merdivenini uygular | Ö plan + seçilen parçanın 8 ölçüsü | M+Ö | A6+A3 | — | — |
-| pno-s3-m14-16 | Repertoire checkpoint / Repertuvar geçişi | Bir kamu malı eseri çalar | Seçilen eser, tek yeni nota sürümü ölçülür (tam sürüm MIDI/deneysel) · geçiş | M! | A6+A3 | — | — |
+| pno-s3-m14-16 | Repertoire checkpoint / Repertuvar geçiş dersi | Bir kamu malı eseri çalar | Seçilen eser, tek yeni nota sürümü ölçülür (tam sürüm MIDI/deneysel) · geçiş | M! | A6+A3 | — | — |
 
 ### S3 seviye testi
 

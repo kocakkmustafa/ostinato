@@ -801,7 +801,7 @@ void main() {
           drillWith({'set': 'piano_finger_numbers', 'diagram': 'hand'}),
         ),
         isFalse,
-        reason: 'piano numbers (thumb = 1) are another set',
+        reason: 'piano numbers (thumb = 1) name their fingers and hands',
       );
     });
 

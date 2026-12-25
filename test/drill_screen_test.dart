@@ -17,7 +17,9 @@ import 'package:ostinato/app/practice/loop/v1_lesson_reader_screen.dart';
 import 'support/practice_host.dart';
 
 V1Lesson lesson(String id) => V1Lesson.fromJson(
-  jsonDecode(File('content/v1/gtr/$id.json').readAsStringSync()),
+  jsonDecode(
+    File('content/v1/${id.split('-').first}/$id.json').readAsStringSync(),
+  ),
 );
 
 final class _Checks implements V1LessonChecks {
@@ -201,11 +203,17 @@ void main() {
     expect(status, V1LessonStatus.drillPassed);
   });
 
-  // Contract §6.2: questions of level 3 and 4 need 85 %, so these three ask for
+  // Contract §6.2: questions of level 3 and 4 need 85 %, so these five ask for
   // more than the 80 % of the drill.
-  const own = {'gtr-s3-m14-09': 9, 'gtr-s4-m15-05': 6, 'gtr-s4-m16-04': 6};
+  const own = {
+    'gtr-s3-m14-09': 9,
+    'gtr-s4-m15-05': 6,
+    'gtr-s4-m16-04': 6,
+    'pno-s3-m12-01': 5,
+    'pno-s3-m13-01': 9,
+  };
 
-  test('no lesson but these three asks for another number than 80 %', () {
+  test('no lesson but these five asks for another number than 80 %', () {
     final other = <String, int>{};
     for (final file in Directory('content/v1').listSync(recursive: true)) {
       if (file is! File || !file.path.endsWith('.json')) continue;
@@ -238,7 +246,8 @@ void main() {
   for (final MapEntry(key: id, value: need) in own.entries) {
     testWidgets('$id: its own number is applied and shown', (tester) async {
       _tall(tester);
-      final l = V1CourseCatalog([lesson(id)]).lesson(id)!;
+      final course = id.split('-').first;
+      final l = V1CourseCatalog([lesson(id)], course: course).lesson(id)!;
       final checks = _Checks();
       await tester.pumpWidget(
         practiceHost(V1LessonReaderScreen(lesson: l, checks: checks)),

@@ -985,6 +985,266 @@
       "id": "openStringOption",
       "en": "String {v0} · {v1}",
       "tr": "{v0}. tel · {v1}"
+    },
+    {
+      "id": "keyTap",
+      "en": "Tap the {v0} key. Choose one of the numbered keys.",
+      "tr": "{v0} tuşuna dokun. Numaralı tuşlardan birini seç."
+    },
+    {
+      "id": "keyName",
+      "en": "Which name fits the marked key?",
+      "tr": "İşaretli tuşa hangi ad uyar?"
+    },
+    {
+      "id": "keyN",
+      "en": "Key {v0}",
+      "tr": "Tuş {v0}"
+    },
+    {
+      "id": "keyLeftOfGroup",
+      "en": "white key just left of a group of {v0} black keys",
+      "tr": "beyaz tuş, {v0} siyah tuşluk grubun hemen solunda"
+    },
+    {
+      "id": "keyRightOfGroup",
+      "en": "white key just right of a group of {v0} black keys",
+      "tr": "beyaz tuş, {v0} siyah tuşluk grubun hemen sağında"
+    },
+    {
+      "id": "keyInGroup",
+      "en": "white key between black keys {v1} and {v2} of a group of {v0}",
+      "tr": "beyaz tuş, {v0} siyah tuşluk grubun {v1}. ve {v2}. tuşu arasında"
+    },
+    {
+      "id": "keyBlack",
+      "en": "black key {v1} of a group of {v0}",
+      "tr": "siyah tuş, {v0} siyah tuşluk grubun {v1}. tuşu"
+    },
+    {
+      "id": "handRight",
+      "en": "Hand: right",
+      "tr": "El: sağ"
+    },
+    {
+      "id": "handLeft",
+      "en": "Hand: left",
+      "tr": "El: sol"
+    },
+    {
+      "id": "scaleFinger",
+      "en": "{v0} scale going up. Which finger plays the marked key?",
+      "tr": "Çıkıcı {v0} gamı. İşaretli tuşu hangi parmak çalar?"
+    },
+    {
+      "id": "scaleKey",
+      "en": "{v0} scale going up. Tap the key that finger {v1} plays. Choose one of the marked keys.",
+      "tr": "Çıkıcı {v0} gamı. {v1}. parmağın çaldığı tuşa dokun. İşaretli tuşlardan birini seç."
+    },
+    {
+      "id": "handFinger",
+      "en": "What is the number of the marked finger?",
+      "tr": "İşaretli parmak kaç numara?"
+    },
+    {
+      "id": "harmonicMinor",
+      "en": "{v0} harmonic minor",
+      "tr": "{v0} armonik minör"
+    },
+    {
+      "id": "fingerThumb",
+      "en": "thumb",
+      "tr": "başparmak"
+    },
+    {
+      "id": "fingerIndex",
+      "en": "index finger",
+      "tr": "işaret parmağı"
+    },
+    {
+      "id": "fingerMiddle",
+      "en": "middle finger",
+      "tr": "orta parmak"
+    },
+    {
+      "id": "fingerRing",
+      "en": "ring finger",
+      "tr": "yüzük parmağı"
+    },
+    {
+      "id": "fingerLittle",
+      "en": "little finger",
+      "tr": "serçe parmak"
+    },
+    {
+      "id": "symbolOfNotes",
+      "en": "Which chord symbol stands for these notes? {v0}",
+      "tr": "Bu notaları hangi akor sembolü gösterir? {v0}"
+    },
+    {
+      "id": "doubleBarSection",
+      "en": "Double bar line (end of a section)",
+      "tr": "Çift ölçü çizgisi (bölüm sonu)"
+    },
+    {
+      "id": "finalBarLine",
+      "en": "Final bar line (end of the piece)",
+      "tr": "Bitiş çizgisi (parça sonu)"
+    },
+    {
+      "id": "staffOneThin",
+      "en": "Staff. Highlighted: one thin line.",
+      "tr": "Porte. Vurgulanan: bir ince çizgi."
+    },
+    {
+      "id": "staffTwoThin",
+      "en": "Staff. Highlighted: two thin lines.",
+      "tr": "Porte. Vurgulanan: iki ince çizgi."
+    },
+    {
+      "id": "staffThinThick",
+      "en": "Staff. Highlighted: a thin line, then a thick line.",
+      "tr": "Porte. Vurgulanan: bir ince çizgi, ardından bir kalın çizgi."
+    },
+    {
+      "id": "staffDotsAfter",
+      "en": "Staff. Highlighted: a thick line, a thin line and two dots.",
+      "tr": "Porte. Vurgulanan: bir kalın çizgi, bir ince çizgi ve iki nokta."
+    },
+    {
+      "id": "staffDotsBefore",
+      "en": "Staff. Highlighted: two dots, a thin line and a thick line.",
+      "tr": "Porte. Vurgulanan: iki nokta, bir ince çizgi ve bir kalın çizgi."
+    },
+    {
+      "id": "pedalWhich",
+      "en": "Which pedal is the sustain pedal?",
+      "tr": "Uzatma pedalı hangisi?"
+    },
+    {
+      "id": "pedalLeft",
+      "en": "The left one",
+      "tr": "Soldaki"
+    },
+    {
+      "id": "pedalMiddle",
+      "en": "The middle one",
+      "tr": "Ortadaki"
+    },
+    {
+      "id": "pedalRight",
+      "en": "The right one",
+      "tr": "Sağdaki"
+    },
+    {
+      "id": "pedalDoes",
+      "en": "What does the sustain pedal do inside the instrument?",
+      "tr": "Uzatma pedalı çalgının içinde ne yapar?"
+    },
+    {
+      "id": "pedalLifts",
+      "en": "It lifts all the dampers, so the strings keep ringing",
+      "tr": "Bütün susturucuları kaldırır, teller çınlamayı sürdürür"
+    },
+    {
+      "id": "pedalPresses",
+      "en": "It presses all the dampers down, so the strings stop",
+      "tr": "Bütün susturucuları indirir, teller susar"
+    },
+    {
+      "id": "pedalSoftens",
+      "en": "It only makes the sound softer",
+      "tr": "Yalnızca sesi yumuşatır"
+    },
+    {
+      "id": "pedalSign",
+      "en": "What does this sign mean in a score? {v0}",
+      "tr": "Notada bu işaret ne demek? {v0}"
+    },
+    {
+      "id": "pedalNotch",
+      "en": "What does a notch in a pedal line mean?",
+      "tr": "Pedal çizgisindeki çentik ne demek?"
+    },
+    {
+      "id": "pedalDown",
+      "en": "Pedal down",
+      "tr": "Pedala bas"
+    },
+    {
+      "id": "pedalUp",
+      "en": "Pedal up",
+      "tr": "Pedalı kaldır"
+    },
+    {
+      "id": "pedalAgain",
+      "en": "Pedal up and quickly down again",
+      "tr": "Pedalı kaldır ve hemen yeniden bas"
+    },
+    {
+      "id": "pedalChoice",
+      "en": "{v0}. Listen: first without pedal, then with pedal. What fits here?",
+      "tr": "{v0}. Dinle: önce pedalsız, sonra pedallı. Buraya hangisi uyar?"
+    },
+    {
+      "id": "passageSteps",
+      "en": "Scale steps",
+      "tr": "Gam basamakları"
+    },
+    {
+      "id": "passageStaccato",
+      "en": "Short notes (staccato)",
+      "tr": "Kısa notalar (staccato)"
+    },
+    {
+      "id": "passageRests",
+      "en": "Notes with rests between them",
+      "tr": "Aralarında sus olan notalar"
+    },
+    {
+      "id": "passageChord",
+      "en": "One chord, note by note",
+      "tr": "Tek akor, notaları sırayla"
+    },
+    {
+      "id": "withPedalChord",
+      "en": "With pedal: the notes of one chord may ring together",
+      "tr": "Pedallı: tek akorun notaları birlikte çınlayabilir"
+    },
+    {
+      "id": "withoutPedalBlur",
+      "en": "Without pedal: neighbouring notes would blur",
+      "tr": "Pedalsız: komşu notalar birbirine karışır"
+    },
+    {
+      "id": "withoutPedalSilence",
+      "en": "Without pedal: the pedal would fill the silences",
+      "tr": "Pedalsız: pedal sessizlikleri doldurur"
+    },
+    {
+      "id": "mapKeyAndTime",
+      "en": "Find the key with its sharps or flats, and the time signature",
+      "tr": "Tonu, diyez ya da bemolleri ve ölçü işaretini bul"
+    },
+    {
+      "id": "mapHands",
+      "en": "Mark the hand positions and where they move",
+      "tr": "El konumlarını ve nerede değiştiklerini işaretle"
+    },
+    {
+      "id": "mapSections",
+      "en": "Mark the sections",
+      "tr": "Bölümleri işaretle"
+    },
+    {
+      "id": "mapHardest",
+      "en": "Find the hardest two bars",
+      "tr": "En zor iki ölçüyü bul"
+    },
+    {
+      "id": "mapOrder",
+      "en": "Choose the practice order, starting with the hardest bars",
+      "tr": "Çalışma sırasını seç; en zor ölçülerle başla"
     }
   ]
 }

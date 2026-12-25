@@ -549,6 +549,171 @@ abstract final class DrillCopy {
     '{v0}. tel: {v1}. perde',
   );
 
+  // ---- the nine piano lessons (drill_generator_piano.dart) ----
+  static const UiCopy keyTap = (
+    'Tap the {v0} key. Choose one of the numbered keys.',
+    '{v0} tuşuna dokun. Numaralı tuşlardan birini seç.',
+  );
+  static const UiCopy keyName = (
+    'Which name fits the marked key?',
+    'İşaretli tuşa hangi ad uyar?',
+  );
+  static const UiCopy keyN = ('Key {v0}', 'Tuş {v0}');
+  static const UiCopy keyLeftOfGroup = (
+    'white key just left of a group of {v0} black keys',
+    'beyaz tuş, {v0} siyah tuşluk grubun hemen solunda',
+  );
+  static const UiCopy keyRightOfGroup = (
+    'white key just right of a group of {v0} black keys',
+    'beyaz tuş, {v0} siyah tuşluk grubun hemen sağında',
+  );
+  static const UiCopy keyInGroup = (
+    'white key between black keys {v1} and {v2} of a group of {v0}',
+    'beyaz tuş, {v0} siyah tuşluk grubun {v1}. ve {v2}. tuşu arasında',
+  );
+  static const UiCopy keyBlack = (
+    'black key {v1} of a group of {v0}',
+    'siyah tuş, {v0} siyah tuşluk grubun {v1}. tuşu',
+  );
+  static const UiCopy handRight = ('Hand: right', 'El: sağ');
+  static const UiCopy handLeft = ('Hand: left', 'El: sol');
+  static const UiCopy scaleFinger = (
+    '{v0} scale going up. Which finger plays the marked key?',
+    'Çıkıcı {v0} gamı. İşaretli tuşu hangi parmak çalar?',
+  );
+  static const UiCopy scaleKey = (
+    '{v0} scale going up. Tap the key that finger {v1} plays. Choose one of the marked keys.',
+    'Çıkıcı {v0} gamı. {v1}. parmağın çaldığı tuşa dokun. İşaretli tuşlardan birini seç.',
+  );
+  static const UiCopy handFinger = (
+    'What is the number of the marked finger?',
+    'İşaretli parmak kaç numara?',
+  );
+  static const UiCopy harmonicMinor = (
+    '{v0} harmonic minor',
+    '{v0} armonik minör',
+  );
+  static const UiCopy fingerThumb = ('thumb', 'başparmak');
+  static const UiCopy fingerIndex = ('index finger', 'işaret parmağı');
+  static const UiCopy fingerMiddle = ('middle finger', 'orta parmak');
+  static const UiCopy fingerRing = ('ring finger', 'yüzük parmağı');
+  static const UiCopy fingerLittle = ('little finger', 'serçe parmak');
+  static const UiCopy symbolOfNotes = (
+    'Which chord symbol stands for these notes? {v0}',
+    'Bu notaları hangi akor sembolü gösterir? {v0}',
+  );
+  static const UiCopy doubleBarSection = (
+    'Double bar line (end of a section)',
+    'Çift ölçü çizgisi (bölüm sonu)',
+  );
+  static const UiCopy finalBarLine = (
+    'Final bar line (end of the piece)',
+    'Bitiş çizgisi (parça sonu)',
+  );
+  static const UiCopy staffOneThin = (
+    'Staff. Highlighted: one thin line.',
+    'Porte. Vurgulanan: bir ince çizgi.',
+  );
+  static const UiCopy staffTwoThin = (
+    'Staff. Highlighted: two thin lines.',
+    'Porte. Vurgulanan: iki ince çizgi.',
+  );
+  static const UiCopy staffThinThick = (
+    'Staff. Highlighted: a thin line, then a thick line.',
+    'Porte. Vurgulanan: bir ince çizgi, ardından bir kalın çizgi.',
+  );
+  static const UiCopy staffDotsAfter = (
+    'Staff. Highlighted: a thick line, a thin line and two dots.',
+    'Porte. Vurgulanan: bir kalın çizgi, bir ince çizgi ve iki nokta.',
+  );
+  static const UiCopy staffDotsBefore = (
+    'Staff. Highlighted: two dots, a thin line and a thick line.',
+    'Porte. Vurgulanan: iki nokta, bir ince çizgi ve bir kalın çizgi.',
+  );
+  static const UiCopy pedalWhich = (
+    'Which pedal is the sustain pedal?',
+    'Uzatma pedalı hangisi?',
+  );
+  static const UiCopy pedalLeft = ('The left one', 'Soldaki');
+  static const UiCopy pedalMiddle = ('The middle one', 'Ortadaki');
+  static const UiCopy pedalRight = ('The right one', 'Sağdaki');
+  static const UiCopy pedalDoes = (
+    'What does the sustain pedal do inside the instrument?',
+    'Uzatma pedalı çalgının içinde ne yapar?',
+  );
+  static const UiCopy pedalLifts = (
+    'It lifts all the dampers, so the strings keep ringing',
+    'Bütün susturucuları kaldırır, teller çınlamayı sürdürür',
+  );
+  static const UiCopy pedalPresses = (
+    'It presses all the dampers down, so the strings stop',
+    'Bütün susturucuları indirir, teller susar',
+  );
+  static const UiCopy pedalSoftens = (
+    'It only makes the sound softer',
+    'Yalnızca sesi yumuşatır',
+  );
+  static const UiCopy pedalSign = (
+    'What does this sign mean in a score? {v0}',
+    'Notada bu işaret ne demek? {v0}',
+  );
+  static const UiCopy pedalNotch = (
+    'What does a notch in a pedal line mean?',
+    'Pedal çizgisindeki çentik ne demek?',
+  );
+  static const UiCopy pedalDown = ('Pedal down', 'Pedala bas');
+  static const UiCopy pedalUp = ('Pedal up', 'Pedalı kaldır');
+  static const UiCopy pedalAgain = (
+    'Pedal up and quickly down again',
+    'Pedalı kaldır ve hemen yeniden bas',
+  );
+  static const UiCopy pedalChoice = (
+    '{v0}. Listen: first without pedal, then with pedal. What fits here?',
+    '{v0}. Dinle: önce pedalsız, sonra pedallı. Buraya hangisi uyar?',
+  );
+  static const UiCopy passageSteps = ('Scale steps', 'Gam basamakları');
+  static const UiCopy passageStaccato = (
+    'Short notes (staccato)',
+    'Kısa notalar (staccato)',
+  );
+  static const UiCopy passageRests = (
+    'Notes with rests between them',
+    'Aralarında sus olan notalar',
+  );
+  static const UiCopy passageChord = (
+    'One chord, note by note',
+    'Tek akor, notaları sırayla',
+  );
+  static const UiCopy withPedalChord = (
+    'With pedal: the notes of one chord may ring together',
+    'Pedallı: tek akorun notaları birlikte çınlayabilir',
+  );
+  static const UiCopy withoutPedalBlur = (
+    'Without pedal: neighbouring notes would blur',
+    'Pedalsız: komşu notalar birbirine karışır',
+  );
+  static const UiCopy withoutPedalSilence = (
+    'Without pedal: the pedal would fill the silences',
+    'Pedalsız: pedal sessizlikleri doldurur',
+  );
+  static const UiCopy mapKeyAndTime = (
+    'Find the key with its sharps or flats, and the time signature',
+    'Tonu, diyez ya da bemolleri ve ölçü işaretini bul',
+  );
+  static const UiCopy mapHands = (
+    'Mark the hand positions and where they move',
+    'El konumlarını ve nerede değiştiklerini işaretle',
+  );
+  static const UiCopy mapSections = ('Mark the sections', 'Bölümleri işaretle');
+  static const UiCopy mapHardest = (
+    'Find the hardest two bars',
+    'En zor iki ölçüyü bul',
+  );
+  static const UiCopy mapOrder = (
+    'Choose the practice order, starting with the hardest bars',
+    'Çalışma sırasını seç; en zor ölçülerle başla',
+  );
+
   /// The ordering drill is one task, not a number of questions.
   static const UiCopy startOne = ('Start the drill', 'Alıştırmayı başlat');
 
@@ -750,5 +915,57 @@ abstract final class DrillCopy {
     openString,
     openStringAfter,
     openStringOption,
+    keyTap,
+    keyName,
+    keyN,
+    keyLeftOfGroup,
+    keyRightOfGroup,
+    keyInGroup,
+    keyBlack,
+    handRight,
+    handLeft,
+    scaleFinger,
+    scaleKey,
+    handFinger,
+    harmonicMinor,
+    fingerThumb,
+    fingerIndex,
+    fingerMiddle,
+    fingerRing,
+    fingerLittle,
+    symbolOfNotes,
+    doubleBarSection,
+    finalBarLine,
+    staffOneThin,
+    staffTwoThin,
+    staffThinThick,
+    staffDotsAfter,
+    staffDotsBefore,
+    pedalWhich,
+    pedalLeft,
+    pedalMiddle,
+    pedalRight,
+    pedalDoes,
+    pedalLifts,
+    pedalPresses,
+    pedalSoftens,
+    pedalSign,
+    pedalNotch,
+    pedalDown,
+    pedalUp,
+    pedalAgain,
+    pedalChoice,
+    passageSteps,
+    passageStaccato,
+    passageRests,
+    passageChord,
+    withPedalChord,
+    withoutPedalBlur,
+    withoutPedalSilence,
+    mapKeyAndTime,
+    mapHands,
+    mapSections,
+    mapHardest,
+    mapOrder,
   ];
 }

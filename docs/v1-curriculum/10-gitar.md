@@ -61,7 +61,7 @@
 | gtr-s1-m03-07 | Muted strum in time / Susturulmuş vuruşla zaman | Yalnız ritme odaklanarak susturulmuş vuruş yapar | Sol el susturma, dörtlük aşağı vuruş 4 ölçü · ♩=60→70 | M | A3 | KL | V: f.strum_timing |
 | gtr-s1-m03-08 | The tempo ladder / Tempo merdiveni | Bir riff'i adım adım hızlandırır | gtr-s1-m02-07 riff'i ♩=60, 65, 70, 75, 80 | M | A2+A3 | KL | — |
 | gtr-s1-m03-09 | Ties and held notes / Bağlar ve uzatmalar | Bağlı notayı sayarak tutar | 4 ölçü bağlı ritim, B3 · ♩=60 | M | A2+A3 | KL | V: j.reading.rests_ties |
-| gtr-s1-m03-10 | Rhythm checkpoint / Ritim geçişi | Dörtlük, sekizlik ve susu tek parçada okur | Özgün 8 ölçü karışık ritim · ♩=72 · geçiş | M! | A2+A3 | KL | — |
+| gtr-s1-m03-10 | Rhythm checkpoint / Ritim geçiş dersi | Dörtlük, sekizlik ve susu tek parçada okur | Özgün 8 ölçü karışık ritim · ♩=72 · geçiş | M! | A2+A3 | KL | — |
 | gtr-s1-m03-11 | Tempo words, Largo to Allegro / Tempo sözcükleri, Largo'dan Allegro'ya | Beş tempo sözcüğünü hızlarıyla eşleştirir. | Ekranda 8 soruyu yanıtla: her tempo sözcüğünü hızıyla eşleştir. | D | A0 | — | — |
 | gtr-s1-m03-12 | Open strings of the rhythm studies / Ritim çalışmalarının açık telleri | Ritim çalışmalarının kullandığı açık 5., 4. ve 3. telleri adlandırır. | Klavye şemasında 8 soruyu cevapla: saymadan önce işaretli her açık teli adlandır. | D | A0 | — | — |
 
@@ -108,7 +108,7 @@
 | gtr-s2-m05-10 | Three chords: A–D–E / Üç akor: A–D–E | A tonunda I–IV–V çalar | 8 ölçü · ♩=70 | M | A3+A4 | SE | — |
 | gtr-s2-m05-11 | A minor progression / La minör ilerleme | Am–Dm–E ilerlemesini çalar | 8 ölçü · ♩=70 | M | A3+A4 | SE | — |
 | gtr-s2-m05-12 | The change ladder / Geçiş merdiveni | Aynı geçişi tempo artırarak korur | G–Em, ♩=60→90 (+5) | M | A3+A4 | KL | — |
-| gtr-s2-m05-13 | Changes checkpoint / Geçiş kontrol noktası | Sekiz akoru 16 ölçüde zamanında değiştirir | Özgün 16 ölçü · ♩=80 · geçiş | M! | A3+A4 | SE | — |
+| gtr-s2-m05-13 | Changes checkpoint / Akor değişimi geçiş dersi | Sekiz akoru 16 ölçüde zamanında değiştirir | Özgün 16 ölçü · ♩=80 · geçiş | M! | A3+A4 | SE | — |
 
 ### M06 Ritim II: sekizlik ve aşağı-yukarı / Rhythm II: eighths and down-up (14)
 
@@ -126,7 +126,7 @@
 | gtr-s2-m06-10 | Soft and strong strumming / Yumuşak ve güçlü vuruş | Göreli p ve f arasında geçer | 2 ölçü p + 2 ölçü f, fark ≥5 dB | M | A3 | — | — |
 | gtr-s2-m06-11 | Sixteen-bar accompaniment / On altı ölçülük eşlik | Uzun eşliği kesintisiz sürdürür | Özgün 16 ölçü · ♩=70→76 | M | A3+A4 | SE | R: j.strum.accompaniment |
 | gtr-s2-m06-12 | Strumming in six-eight / 6/8'de vuruş | 6/8'i iki büyük vuruşla hisseder | Am–E · ♩.=40→50 | M | A3+A4 | SE | — |
-| gtr-s2-m06-13 | Rhythm II checkpoint / Ritim II geçişi | İki kalıbı geçişlerle birleştirir | Özgün 16 ölçü · ♩=80 · geçiş | M! | A3+A4 | SE | — |
+| gtr-s2-m06-13 | Rhythm II checkpoint / Ritim II geçiş dersi | İki kalıbı geçişlerle birleştirir | Özgün 16 ölçü · ♩=80 · geçiş | M! | A3+A4 | SE | — |
 | gtr-s2-m06-14 | Strum arrows to pattern names / Vuruş okları ve kalıp adları | Vuruş oklarını kalıp adlarıyla eşleştirir. | Ekranda 8 soruyu yanıtla: her vuruş oku dizisini kalıp adıyla eşleştir. | D | A0 | — | — |
 
 ### M07 Yeni akorlar / New chords (13)
@@ -142,7 +142,7 @@
 | gtr-s2-m07-07 | Slash chords and a walking bass / Bölü akorlar ve yürüyen bas | G–G/B–C bas yürüyüşünü çalar | G G/B C D/F♯ · ♩=60 | M | A2+A4 | — | — |
 | gtr-s2-m07-08 | Reading a chord chart / Akor çizelgesi okuma | Tekrar ve 1./2. son işaretlerini izler | D: 4 soru + 8 ölçü çizelge · ♩=70 | D+M | A3+A4 | SE | — |
 | gtr-s2-m07-09 | Capo basics / Kapo temeli | Kapoyla tonu taşır | Kapo 2, G-şekli → sesli A; sesli tona göre doğrulama | M | A1+A4 | — | — |
-| gtr-s2-m07-10 | New chords checkpoint / Yeni akorlar geçişi | Yeni akorları ilerlemede kullanır | E7–A7–D7–Fmaj7 özgün 8 ölçü · ♩=72 · geçiş | M! | A3+A4 | SE | — |
+| gtr-s2-m07-10 | New chords checkpoint / Yeni akorlar geçiş dersi | Yeni akorları ilerlemede kullanır | E7–A7–D7–Fmaj7 özgün 8 ölçü · ♩=72 · geçiş | M! | A3+A4 | SE | — |
 | gtr-s2-m07-11 | Sus, 7th and add9 symbols / Sus, 7 ve add9 simgeleri | Akor simgesindeki sus, 7 ve add9'u okur. | Ekranda 8 soruyu yanıtla: her akor simgesini sus, yedili ya da add9 ile eşleştir. | D | A0 | — | — |
 | gtr-s2-m07-12 | Spelling dominant 7th chords / Dominant yedili akorların notaları | E7, A7, D7 ve B7'yi akor simgesinden nota nota yazar. | Ekranda 6 soruyu yanıtla: her dominant yedili akorun dört notasını seç. | D | A0 | — | — |
 | gtr-s2-m07-13 | Slow changes: B7 and sus / Yavaş geçişler: B7 ve sus | B7 ile sus akorlarını birleştiren özgün 8 ölçülük akış ♩=60'ta çalar, akoru 1. vuruşta değiştirir. | 8 ölçüyü eşlikle çal, ölçü başına dört aşağı vuruş, akoru 1. vuruşta değiştir. ♩=60'ta çal. Kulaklık, mikrofonun yalnız gitarını duymasına yardım eder. | M | A3+A4 | SE | — |
@@ -160,7 +160,7 @@
 | gtr-s2-m08-07 | The spider exercise / Örümcek egzersizi | İki parmak çifti dönüşümlü çalar | 1-3 / 2-4 komşu tellerde · ♩=50→60 | M | A2+A3 | KL, G2 | — |
 | gtr-s2-m08-08 | Speed ladder method / Hız merdiveni yöntemi | Temizliği koruyarak hızlanır | Kromatik ♩=60→90 (+5) | M | A2+A3 | KL, G2 | — |
 | gtr-s2-m08-09 | Hand care and stretch limits / El bakımı ve esneme sınırları | Ağrı/yorgunluk ayrımını ve molayı uygular | 2 dk gevşeme rutini; kontrol listesi | Ö | A0 | —, G2 | — |
-| gtr-s2-m08-10 | Chromatic checkpoint / Kromatik geçişi | Kromatik çıkış-inişi altı telde çalar | 1–4. perde, 6 tel çıkış-iniş · ♩=80 sekizlik · geçiş | M! | A2+A3 | KL | — |
+| gtr-s2-m08-10 | Chromatic checkpoint / Kromatik geçiş dersi | Kromatik çıkış-inişi altı telde çalar | 1–4. perde, 6 tel çıkış-iniş · ♩=80 sekizlik · geçiş | M! | A2+A3 | KL | — |
 | gtr-s2-m08-11 | Chromatic names: strings 6 and 5 / Kromatik adlar: 6. ve 5. teller | 6. ve 5. tellerde açık telden 4. perdeye kromatik notaları adlandırır. | Klavye şemasında 8 soruyu cevapla: işaretli notayı adlandır ya da adı verilen notanın perdesine dokun. | D | A0 | — | — |
 | gtr-s2-m08-12 | Chromatic names: strings 4 to 1 / Kromatik adlar: 4.–1. teller | 4.–1. tellerde açık telden 4. perdeye kromatik notaları adlandırır. | Klavye şemasında 8 soruyu cevapla: işaretli notayı adlandır ya da adı verilen notanın perdesine dokun. | D | A0 | — | — |
 | gtr-s2-m08-13 | Permutation with a skip / Atlamalı permütasyon | 1-3-2-4 kalıbını tek telde, sonra atlanan telin üstünden tek yavaş dizide ♩=60'ta çalar. | Dört ölçüyü klikle dörtlük olarak çal. ♩=50'den başla, 5'er adımla ♩=60'a çık. En çok üç set çal. | M | A2+A3 | KL | — |
@@ -181,7 +181,7 @@
 | gtr-s2-m09-10 | Unison and octave checks / Unison ve oktav kontrolü | 12. perde ile açık teli karşılaştırır | 6 tel, fark ±10 c | M | A1+A2 | — | — |
 | gtr-s2-m09-11 | A minor pentatonic, open position / Açık pozisyonda La minör pentatonik | Açık pozisyonda pentatoniği çalar | E2→G4 çıkış-iniş · ♩=60→70 | M | A2+A3 | — | R: j.melody.a_minor_pent |
 | gtr-s2-m09-12 | Original eight-bar melody / Özgün sekiz ölçülük melodi | Melodik cümleyi dinamikle çalar | Özgün 8 ölçü · ♩=70→76 | M | A2+A3 | SE | R: j.melody.melody_capstone |
-| gtr-s2-m09-13 | Fretboard checkpoint / Klavye geçişi | Okuma ve kulaktan çalmayı birleştirir | 8 ölçü okuma ♩=76 + 3 motif kulaktan · geçiş | M! | A2+A3 | — | — |
+| gtr-s2-m09-13 | Fretboard checkpoint / Klavye geçiş dersi | Okuma ve kulaktan çalmayı birleştirir | 8 ölçü okuma ♩=76 + 3 motif kulaktan · geçiş | M! | A2+A3 | — | — |
 | gtr-s2-m09-14 | Natural notes on strings 4 and 3 / 4. ve 3. telde doğal notalar | 4. ve 3. teldeki doğal notaları adlandırır. | Ekranda 8 soruyu yanıtla: 4. ya da 3. telde işaretli doğal notanın adını söyle. | D | A0 | — | — |
 
 ### S2 seviye testi
@@ -209,7 +209,7 @@
 | gtr-s3-m10-09 | Downpicking endurance / Aşağı pena dayanıklılığı | Gerilmeden aşağı pena sürdürür | E5 sekizlik 30 sn · ♩=90→100 | M | A3 | KL, G2 | — |
 | gtr-s3-m10-10 | Stops and rests in riffs / Riff'lerde durak ve sus | Durakları susturarak keskinleştirir | Özgün 4 ölçü, duraklarda enerji düşüşü · ♩=90 | M | A3+A4 | SE | — |
 | gtr-s3-m10-11 | Syncopated riff II / Senkoplu riff II | Senkoplu power chord riff'i çalar | Özgün 4 ölçü · ♩=80→90 | M | A3+A4 | SE | — |
-| gtr-s3-m10-12 | Power-chord checkpoint / Power chord geçişi | Riff, palm mute ve durakları birleştirir | Özgün 16 ölçü · ♩=100 · geçiş | M! | A3+A4 | SE | — |
+| gtr-s3-m10-12 | Power-chord checkpoint / Power chord geçiş dersi | Riff, palm mute ve durakları birleştirir | Özgün 16 ölçü · ♩=100 · geçiş | M! | A3+A4 | SE | — |
 | gtr-s3-m10-13 | Slow riff: muted, open, stopped / Yavaş riff: kısık, açık, durak | Palm mute sekizliklerini, açık akorları ve durakları birleştiren özgün sekiz ölçülük riff'i ♩=80'de çalar. | Sekiz ölçülük riff'i eşlikle çal, hepsi aşağı pena. ♩=70'te başla, ♩=80'e çık. Kulaklık, mikrofonun yalnız gitarını duymasına yardım eder. | M | A3+A4 | SE | — |
 
 ### M11 Minör pentatonik, 1. pozisyon / Minor pentatonic, position 1 (13)
@@ -227,7 +227,7 @@
 | gtr-s3-m11-09 | Moving the shape / Şekli taşımak | Şekli E, G, D minöre taşır | Her tonda 1 oktav · ♩=60 | M | A2+A3 | — | V: j.intermediate.movable_shape |
 | gtr-s3-m11-10 | Pentatonic speed ladder / Pentatonik hız merdiveni | Temiz kalarak hızlanır | 2 oktav · ♩=60→100 (+5) | M | A2+A3 | KL, G2 | — |
 | gtr-s3-m11-11 | Improvising with three notes / Üç notayla doğaçlama | Az notayla anlamlı cümle kurar | 3 notalık havuz, 8 ölçü · havuz ≥%90 | M | A2+A3 | SE | — |
-| gtr-s3-m11-12 | Pentatonic checkpoint / Pentatonik geçişi | Gam ve kısa doğaçlamayı birleştirir | 2 oktav ♩=90 sekizlik + 4 ölçü doğaçlama · geçiş | M! | A2+A3 | SE | — |
+| gtr-s3-m11-12 | Pentatonic checkpoint / Pentatonik geçiş dersi | Gam ve kısa doğaçlamayı birleştirir | 2 oktav ♩=90 sekizlik + 4 ölçü doğaçlama · geçiş | M! | A2+A3 | SE | — |
 | gtr-s3-m11-13 | The shape with held roots / Köklerde tutulan şekil | İki oktavlık La minör pentatonik şekli, her kökü bir vuruş tutarak sekizliklerle çıkıp inerek ♩=60'ta çalar. | Dört ölçüyü klikle çal: her kökü (La2, La3, La4) bir vuruş tut ve kökler arasındaki dört notayı sekizlik çal; vuruşta aşağı, vuruşlar arasında yukarı. ♩=50'de başla, ♩=60'a çık. | M | A2+A3 | KL | — |
 
 ### M12 Fingerpicking kalıpları / Fingerpicking patterns (13)
@@ -262,7 +262,7 @@
 | gtr-s3-m13-08 | Pentatonic over twelve bars / On iki ölçüde pentatonik | Form boyunca pentatonik cümle çalar | Havuz ≥%90, akor değişiminde kök hedefi · ♩=80 | M | A2+A3 | SE | — |
 | gtr-s3-m13-09 | Twelve-bar call and response / On iki ölçüde soru cevap | Eşlikle soru-cevap doğaçlar | 12 ölçü · ♩=80 | M | A2+A3 | SE | R: j.intermediate.blues_improv |
 | gtr-s3-m13-10 | Slow blues in twelve-eight / 12/8'de yavaş blues | 12/8 hissini korur | 12 ölçü · ♩.=50 | M | A3+A4 | SE | — |
-| gtr-s3-m13-11 | Blues checkpoint / Blues geçişi | Eşlik ve lead'i bir chorus'ta birleştirir | 12 ölçü eşlik + 12 ölçü lead · ♩=90 shuffle · geçiş | M! | A2+A3+A4 | SE | V: j.independent.melody_final |
+| gtr-s3-m13-11 | Blues checkpoint / Blues geçiş dersi | Eşlik ve lead'i bir chorus'ta birleştirir | 12 ölçü eşlik + 12 ölçü lead · ♩=90 shuffle · geçiş | M! | A2+A3+A4 | SE | V: j.independent.melody_final |
 | gtr-s3-m13-12 | Twelve bars in E / Mi'de on iki ölçü | E'deki 12 ölçülük blues'ta herhangi bir ölçünün akorunu ve üç akor satırını söyler. | Ekranda 6 soruyu yanıtla: numaralı ölçünün akorunu söyle ya da numaralı satırın akor dizisini seç. | D | A0 | — | — |
 | gtr-s3-m13-13 | Boogie with the quick change / Hızlı IV'lü boogie | 2. ölçüde D'ye geçen hızlı IV ile boogie kalıbını 12 ölçü boyunca ♩=80'de çalar. | 12 ölçüyü eşlikle çal: çizelgeye göre A, D ya da E'de boogie kalıbı, 2. ölçüde D'ye hızlı IV geçişiyle, swing'li sekizliklerle. ♩=70'te başla, ♩=80'e çık. Kulaklık, mikrofonun yalnız gitarını duymasına yardım eder. | M | A3+A4 | SE | — |
 
@@ -281,7 +281,7 @@
 | gtr-s3-m14-09 | Hearing chord quality / Akor rengini duymak | Majör, minör ve 7'liyi kulaktan ayırır, sonra çalar | D: 10 soru + duyduğunu çal | D+M | A4 | — | — |
 | gtr-s3-m14-10 | Bass walks between chords / Akorlar arası bas yürüyüşü | Akorları bas geçişiyle bağlar | G–Em–C–D bas yürüyüşü · ♩=70 | M | A2+A4 | — | — |
 | gtr-s3-m14-11 | Build an introduction and ending / Giriş ve bitiş kur | Bir ilerlemeye giriş ve bitiş ekler | Özgün 4+4 ölçü · ♩=70 | M | A3+A4 | SE | R: j.independent.arrange |
-| gtr-s3-m14-12 | Harmony checkpoint / Armoni geçişi | 7'li ilerlemeyi ve kapo görevini çalar | Özgün 16 ölçü ♩=80 + kapo görevi · geçiş | M! | A3+A4 | SE | — |
+| gtr-s3-m14-12 | Harmony checkpoint / Armoni geçiş dersi | 7'li ilerlemeyi ve kapo görevini çalar | Özgün 16 ölçü ♩=80 + kapo görevi · geçiş | M! | A3+A4 | SE | — |
 | gtr-s3-m14-13 | Triad quality of ii, iii, vii in a major key / Majör tonda ii, iii ve vii'nin rengi | ii, iii ve vii üçlülerinin rengini söyler. | Ekranda 8 soruyu yanıtla: ii, iii ya da vii üzerindeki üçlü minör mü, eksik mi? | D | A0 | — | — |
 
 ### S3 seviye testi
@@ -308,7 +308,7 @@
 | gtr-s4-m15-08 | Barre with strum patterns / Barre ile vuruş kalıbı | Barre akorla kalıp çalar | F–Gm "D-DU-UDU" · ♩=70→80 | M | A3+A4 | SE, G2 | — |
 | gtr-s4-m15-09 | Partial barres / Kısmi barre'lar | Üst 3–4 telde kısmi barre kullanır | F, G, A (üst 4 tel) ×4 | M | A4 | — | — |
 | gtr-s4-m15-10 | A barre progression / Barre'lı ilerleme | Açık ve barre akoru karıştırır | F–Am–Gm–C 8 ölçü · ♩=70 | M | A3+A4 | SE | — |
-| gtr-s4-m15-11 | E-shape checkpoint / E-şekli geçişi | E-şekli barre'ı ilerlemede akıcı kullanır | Özgün 16 ölçü · ♩=80 · geçiş | M! | A3+A4 | SE, G2 | — |
+| gtr-s4-m15-11 | E-shape checkpoint / E-şekli geçiş dersi | E-şekli barre'ı ilerlemede akıcı kullanır | Özgün 16 ölçü · ♩=80 · geçiş | M! | A3+A4 | SE, G2 | — |
 | gtr-s4-m15-12 | E-shape chord tones / E şeklinin akor notaları | F, G, A ve B köklü E şekli barre akorlarının üç notasını, majör ve minör olarak söyler. | Ekranda 6 soruyu yanıtla: F, Gm, A ya da Bm gibi bir barre akoru simgesinin üç notasını seç. | D | A0 | — | — |
 | gtr-s4-m15-13 | Slide the E shape: major to minor / E şeklini kaydır: majörden minöre | E şekli barre'ın perde boyunca kaydığı özgün 8 ölçülük akışı, önce majör sonra minör, ♩=60'ta çalar. | 8 ölçüyü eşlikle çal, ölçü başına dört aşağı vuruş, akoru 1. vuruşta değiştir. ♩=60'ta başla. Denemeler arasında eli gevşet. Kulaklık, mikrofonun yalnız gitarını duymasına yardım eder. | M | A3+A4 | SE, G2 | — |
 
@@ -326,7 +326,7 @@
 | gtr-s4-m16-08 | Move a root and shape / Kök ve şekli taşı | Tek şekli tüm kökler için kullanır | 4 tonda aynı ilerleme · ♩=70 | M | A3+A4 | — | V: j.intermediate.movable_shape |
 | gtr-s4-m16-09 | Staccato barre accents / Kesik barre vurguları | Barre'ı bırakıp kesik vurgu yapar | 2 ve 4'te kesik akor, sus anında enerji düşüşü · ♩=80 | M | A3 | KL | — |
 | gtr-s4-m16-10 | Transposing with barre shapes / Barre şekilleriyle transpozisyon | İlerlemeyi barre ile yeni tona taşır | I–vi–IV–V üç tonda · ♩=70 | M | A3+A4 | SE | — |
-| gtr-s4-m16-11 | A-shape checkpoint / A-şekli geçişi | İki şekli ilerlemede karıştırır | Özgün 16 ölçü · ♩=80 · geçiş | M! | A3+A4 | SE, G2 | — |
+| gtr-s4-m16-11 | A-shape checkpoint / A-şekli geçiş dersi | İki şekli ilerlemede karıştırır | Özgün 16 ölçü · ♩=80 · geçiş | M! | A3+A4 | SE, G2 | — |
 | gtr-s4-m16-12 | Chords I, IV and V in four keys / Dört tonda I, IV ve V akorları | C, D, F ve G majörde I, IV ve V akorlarını söyler. | Ekranda 8 soruyu yanıtla: gösterilen majör tonda bir Romen rakamının işaret ettiği akoru seç. | D | A0 | — | — |
 | gtr-s4-m16-13 | Slide the A shape: major, minor, seventh / A şeklini kaydır: majör, minör, yedili | B, B♭, C ve Cm üzerinde A şekli majör, minör ve yedili barre akorlarını içeren özgün 8 ölçülük akışı ♩=60'ta çalar. | 8 ölçüyü eşlikle çal, ölçü başına dört aşağı vuruş, akoru 1. vuruşta değiştir. ♩=60'ta başla. Denemeler arasında eli gevşet. Kulaklık, mikrofonun yalnız gitarını duymasına yardım eder. | M | A3+A4 | SE, G2 | — |
 
@@ -343,7 +343,7 @@
 | gtr-s4-m17-07 | Major scale in A and D / La ve Re majör | Şekli iki tona taşır | Her ton 2 oktav · ♩=60 | M | A2+A3 | KL | — |
 | gtr-s4-m17-08 | Link two pentatonic areas / İki pentatonik bölgeyi bağla | İki pozisyonu kaydırarak bağlar | Am pentatonik 1→2. pozisyon · ♩=70 | M | A2+A3 | — | R: j.intermediate.pentatonic_link |
 | gtr-s4-m17-09 | A melody in position / Pozisyonda melodi | Pozisyondan çıkmadan melodi çalar | Özgün 8 ölçü · ♩=70 | M | A2+A3 | SE | — |
-| gtr-s4-m17-10 | Major-scale checkpoint / Majör gam geçişi | İki oktav gam ve sekansı çalar | G majör 2 oktav ♩=80 sekizlik + üçlü sekans · geçiş | M! | A2+A3 | KL | — |
+| gtr-s4-m17-10 | Major-scale checkpoint / Majör gam geçiş dersi | İki oktav gam ve sekansı çalar | G majör 2 oktav ♩=80 sekizlik + üçlü sekans · geçiş | M! | A2+A3 | KL | — |
 | gtr-s4-m17-11 | Degrees on strings 6 and 5 / 6. ve 5. tellerde dereceler | 6. ve 5. tellerde işaretli bir notanın Sol ve Do majör gamındaki derecesini söyler. | Klavye şemasında 8 soruyu yanıtla: işaretli notanın gösterilen tondaki derecesini söyle. | D | A0 | — | — |
 | gtr-s4-m17-12 | Degrees in D and A / Re ve La majörde dereceler | 4. ve 3. tellerde işaretli bir notanın Re ve La majör gamındaki derecesini söyler. | Klavye şemasında 8 soruyu yanıtla: işaretli notanın gösterilen tondaki derecesini söyle. | D | A0 | — | — |
 | gtr-s4-m17-13 | Slow thirds in C major / Do majörde yavaş üçlüler | Do majörü Do3'ten üçlülerle Do4'e çıkıp geri iner, dörtlüklerle ♩=60'ta çalar. | Altı ölçüyü klikle dörtlük olarak çal. ♩=50'den başla, 5'er adımla ♩=60'a çık. | M | A2+A3 | KL | — |
@@ -361,7 +361,7 @@
 | gtr-s4-m18-07 | Two voices on one staff / Tek portede iki ses | Bas ve melodiyi ayrı saplardan okur | Özgün 8 ölçü · ♩=50 | M | A2+A3+A4 | — | — |
 | gtr-s4-m18-08 | Sight-reading strategy / Deşifre stratejisi | Tara-say-durma stratejisini uygular | 4 görülmemiş 4 ölçü · ♩=60 | M | A2+A3 | KL | — |
 | gtr-s4-m18-09 | Read and revise a short score / Kısa notayı oku ve düzelt | Nota sonuçlarından tek düzeltme seçip tekrar ölçer | 8 ölçü, ikinci denemede "farklı nota" sayısı azalır | M | A2+A3 | — | V: j.reading.reading_checkpoint |
-| gtr-s4-m18-10 | Sight-reading checkpoint / Deşifre geçişi | Görülmemiş 8 ölçüyü okur | Görülmemiş 8 ölçü · ♩=66 · geçiş | M! | A2+A3 | KL | — |
+| gtr-s4-m18-10 | Sight-reading checkpoint / Deşifre geçiş dersi | Görülmemiş 8 ölçüyü okur | Görülmemiş 8 ölçü · ♩=66 · geçiş | M! | A2+A3 | KL | — |
 | gtr-s4-m18-11 | Key signature names / Donanımdan ton adı | En çok üç diyezli bir donanımdan majör tonu söyler. | Portede 8 soruyu yanıtla: donanımdan majör tonun adını söyle. | D | A0 | — | — |
 | gtr-s4-m18-12 | Natural notes in first position / İlk pozisyonda doğal notalar | İlk pozisyonda, 0–3. perdelerde altı telin doğal notalarını söyler. | Klavye şemasında 8 soruyu cevapla: işaretli notayı adlandır ya da adı verilen notanın perdesine dokun. | D | A0 | — | — |
 | gtr-s4-m18-13 | Slow reading: D major in 3/4 / Yavaş okuma: 3/4'te Re majör | 3/4'te Re majör sekiz ölçülük bir dizeyi okur ve her Fa ile Do'yu donanımın dediği gibi çalar, ♩=60'ta. | Önce donanımdaki iki diyezi söyle ve bir ölçüyü yüksek sesle say. Sonra sekiz ölçüyü porteden 3/4'te klikle çal. ♩=50'den başla, 5'er adımla ♩=60'a çık. | M | A2+A3 | KL | — |
