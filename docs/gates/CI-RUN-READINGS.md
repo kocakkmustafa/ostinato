@@ -27,7 +27,7 @@ Core, the last five mains at that hour (`ci.yml` named here; `rls` and `security
 | `d4e9ef14` | 51490850730 | green, first attempt |
 | `8a4fcc8e` | 51490805447 | green, first attempt |
 
-Every run with a second attempt among the last 200 pull request runs of each repository, and the older ones the Git manager wrote down (those without a run number):
+Every run with a second attempt among the last 200 pull request runs of each repository, and the older reruns of failed tests and downloads the Git manager wrote down (those without a run number):
 
 | Repository | Run | Branch, head | What happened |
 |---|---|---|---|
@@ -40,7 +40,7 @@ Every run with a second attempt among the last 200 pull request runs of each rep
 | app, 2026-12-23 | pull request #530 (into `release/1.0.3`) | - | a timing failure in `own_recording_test`, seen before on #507; run again |
 | app, 2026-12-22 | main `2189f55e` | - | one failed part run again; the cause was not written down |
 
-So three kinds come back: a test that watches the clock, a test that reaches a real plugin, and a download that fails.
+Three kinds are known: a test that watches the clock, a test that reaches a real plugin, and a download that fails.
 Runs older than these windows were not read one by one, so there may be more.
 
 ## K10 · Does every job end within 10 minutes?
