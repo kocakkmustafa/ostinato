@@ -349,7 +349,6 @@ Not shown to anybody, and so not in the table: `pass.text`, `commonErrors`, `ada
 | M5 | Read Vaccai's lesson on fourths on screen: 15 bars in 2/4, eighth notes with a few sixteenths. | s4-m19-12 |
 | M5 | Read Vaccai's lesson on sixths on screen: 17 bars in 6/8 under long slurs. | s4-m19-13 |
 | M1 | The app counts 6/8 in three beats per bar, one beat for every two eighth notes, at ♩=66. | s4-m19-13 |
-| M1 | Only the click counts this way; the music still moves in two groups of three. | s4-m19-13 |
 | M3 | The app moves the vocalise into your personal key. | s4-m19-14 |
 | M5 | This lesson uses an even 2/4 meter and a scale the app can measure. | s4-m19-15 |
 | M5 | The app shows the eight bars in degrees. | s4-m19-15 |

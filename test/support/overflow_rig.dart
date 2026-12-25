@@ -19,8 +19,11 @@ import 'package:ostinato/app/app_translation_catalog.dart'
 import 'package:ostinato/app/content.dart';
 import 'package:ostinato/app/cue_text.dart';
 import 'package:ostinato/app/design/app_scope.dart';
+import 'package:ostinato/app/design/ostinato_theme.dart'
+    show ostinatoAppBuilder;
 
 import 'em_wide_signs.dart';
+import 'largest_text.dart';
 
 /// Gerçek paketlenmiş yazı tipleri (pubspec `fonts:` ile aynı dosyalar).
 Future<void> loadRealFonts() async {
@@ -67,8 +70,14 @@ final class _MemoryTheme implements AppThemePreferences {
   Future<void> write(AppThemePreference preference) async => value = preference;
 }
 
-/// Taşma matrisinin ölçekleri (KABUL: 2,0 ve 3,0).
-const List<double> overflowScales = <double>[2.0, 3.0];
+/// Text scale and width of the phone in the overflow matrices: twice the size,
+/// and the largest size an iPhone has, there also on the narrowest phone
+/// (O2-080: 3.0 was not the largest).
+const List<(double, double)> overflowCases = <(double, double)>[
+  (2.0, 360),
+  (iosLargestText, 360),
+  (iosLargestText, 320),
+];
 
 /// KABUL dilleri: en, de, fr, ar.
 const List<String> coreLanguages = <String>['en', 'de', 'fr', 'ar'];
@@ -135,7 +144,9 @@ Future<void> pumpOverflowScreen(
   required String language,
   required double scale,
   Brightness brightness = Brightness.light,
+  double? width,
 }) async {
+  if (width != null) t.view.physicalSize = Size(width, 640);
   final locale = AppLocaleController(preferences: _MemoryLocale());
   final theme = AppThemeController(preferences: _MemoryTheme());
   addTearDown(locale.dispose);
@@ -162,7 +173,8 @@ Future<void> pumpOverflowScreen(
               data: MediaQuery.of(
                 context,
               ).copyWith(textScaler: TextScaler.linear(scale)),
-              child: child!,
+              // The app's own builder: the theme follows the phone's text.
+              child: Builder(builder: (c) => ostinatoAppBuilder(c, child)),
             ),
             home: screen,
           ),
@@ -176,6 +188,8 @@ Future<void> pumpOverflowScreen(
 
 /// Çizilen metinlerden `maxLines` yüzünden kırpılanlar (KABUL: kırpılma 0).
 /// `overflow: ellipsis` ve `maxLines` ile kesilen her `RenderParagraph`.
+/// O2-080: and every text its box, its line or its button is too small for;
+/// none of that throws (see `largest_text.dart`).
 List<String> clippedParagraphs(WidgetTester t) {
   final out = <String>[];
   void visit(RenderObject o) {
@@ -188,5 +202,5 @@ List<String> clippedParagraphs(WidgetTester t) {
   for (final view in t.binding.renderViews) {
     visit(view);
   }
-  return out;
+  return out..addAll(largestTextFaults(t));
 }

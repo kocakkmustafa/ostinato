@@ -1,3 +1,4 @@
+import '../../design/large_text.dart';
 import '../../design/ostinato_theme.dart';
 import '../../design/ostinato_tokens.dart';
 import 'practice_loop_chrome.dart';
@@ -96,7 +97,7 @@ class PracticeLoopBody extends StatelessWidget {
 
   final bool stageMode;
   final Widget scroll;
-  final Widget safetyLine;
+  final PracticeSafetyLine safetyLine;
   final Widget primary;
 
   @override
@@ -106,39 +107,55 @@ class PracticeLoopBody extends StatelessWidget {
       // scrolling body, so it is on the first screen at every size.
       child: stageMode
           ? LayoutBuilder(
-              builder: (context, box) => Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Expanded(child: scroll),
-                  // OST-UX-05h1: the fixed area is only the safety line and
-                  // Play (the failure text lives in the body). It is whole
-                  // unless even 85% of the height cannot hold it (landscape);
-                  // then it scrolls from the bottom so Play stays in view.
-                  ConstrainedBox(
-                    constraints: BoxConstraints(
-                      maxHeight: box.maxHeight * 0.85,
+              builder: (context, box) {
+                final scrolls =
+                    largeText(context) &&
+                    safetyLine.heightAt(
+                          context,
+                          box.maxWidth - 2 * OstinatoSpace.lg,
+                        ) >
+                        box.maxHeight * pinnedSafetyShare;
+                return Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Expanded(
+                      child: SafetyLineScrolls(scrolls: scrolls, child: scroll),
                     ),
-                    child: SingleChildScrollView(
-                      // Reversed: if it ever scrolls, Play stays in view.
-                      reverse: true,
-                      padding: const EdgeInsets.fromLTRB(
-                        OstinatoSpace.lg,
-                        OstinatoSpace.hair,
-                        OstinatoSpace.lg,
-                        OstinatoSpace.xsPlus,
+                    // OST-UX-05h1: the fixed area is only the safety line and
+                    // Play (the failure text lives in the body). It is whole
+                    // unless even 85% of the height cannot hold it (landscape);
+                    // then it scrolls from the bottom so Play stays in view.
+                    ConstrainedBox(
+                      constraints: BoxConstraints(
+                        maxHeight: box.maxHeight * 0.85,
                       ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          safetyLine,
-                          const SizedBox(height: OstinatoSpace.xs),
-                          primary,
-                        ],
+                      child: SingleChildScrollView(
+                        // Reversed: if it ever scrolls, Play stays in view.
+                        reverse: true,
+                        padding: const EdgeInsets.fromLTRB(
+                          OstinatoSpace.lg,
+                          OstinatoSpace.hair,
+                          OstinatoSpace.lg,
+                          OstinatoSpace.xsPlus,
+                        ),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            // Large text: a line that would take more than a
+                            // third of this window scrolls with the exercise
+                            // ([StageSafetyLine]).
+                            if (!scrolls) ...[
+                              safetyLine,
+                              const SizedBox(height: OstinatoSpace.xs),
+                            ],
+                            primary,
+                          ],
+                        ),
                       ),
                     ),
-                  ),
-                ],
-              ),
+                  ],
+                );
+              },
             )
           : scroll,
     );
@@ -193,6 +210,7 @@ class PracticeLoopHeader extends StatelessWidget {
           ),
           const SizedBox(height: OstinatoSpace.smPlus),
         ],
+        StageSafetyLine(c: c),
         // A clapping lesson whose task also has a question part
         // (ear-s1-m03-04, ear-s2-m07-03/04): the drill opens from here.
         // Clapping alone decides the pass.

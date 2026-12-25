@@ -4,7 +4,9 @@ import 'package:flutter/material.dart';
 import 'package:ostinato_posture/ostinato_posture.dart';
 
 import '../app_locale.dart';
+import '../design/large_text.dart';
 import '../design/ostinato_tokens.dart';
+import '../design/text_row.dart';
 import '../ostinato_release_policy.dart';
 import '../content.dart';
 import '../cue_text.dart';
@@ -83,7 +85,7 @@ class LibraryScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
-                Row(
+                TextRow(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: <Widget>[
                     if (Navigator.of(context).canPop()) ...<Widget>[
@@ -271,13 +273,19 @@ class _StarterRow extends StatelessWidget {
           ),
         ),
         child: Ink(
-          padding: const EdgeInsets.symmetric(horizontal: OstinatoSpace.lgMinus, vertical: OstinatoSpace.mdNudge),
+          padding: textRoom(
+            context,
+            const EdgeInsets.symmetric(
+              horizontal: OstinatoSpace.lgMinus,
+              vertical: OstinatoSpace.mdNudge,
+            ),
+          ),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(OstinatoRadius.lg),
             color: hue.soft.first,
             border: Border.all(color: OstinatoPalette.of(context).glassBorder),
           ),
-          child: Row(
+          child: TextRow(
             children: <Widget>[
               Expanded(
                 child: Column(
@@ -341,7 +349,10 @@ class _InstrumentCard extends StatelessWidget {
           ),
         ),
         child: Ink(
-          padding: const EdgeInsets.all(OstinatoSpace.lgPlus),
+          padding: textRoom(
+            context,
+            const EdgeInsets.all(OstinatoSpace.lgPlus),
+          ),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(OstinatoRadius.xl),
             gradient: hue.gradient,
@@ -350,7 +361,7 @@ class _InstrumentCard extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
-              Row(
+              TextRow(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: <Widget>[
@@ -420,7 +431,10 @@ class _EarTrainingCard extends StatelessWidget {
           ),
         ),
         child: Ink(
-          padding: const EdgeInsets.all(OstinatoSpace.lgPlus),
+          padding: textRoom(
+            context,
+            const EdgeInsets.all(OstinatoSpace.lgPlus),
+          ),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(OstinatoRadius.xl),
             gradient: LinearGradient(
@@ -431,7 +445,7 @@ class _EarTrainingCard extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
-              Row(
+              TextRow(
                 children: <Widget>[
                   Expanded(
                     child: Text(

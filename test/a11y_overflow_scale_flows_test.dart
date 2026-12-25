@@ -25,6 +25,7 @@ import 'package:ostinato/app/test_flow/test_flow_screen.dart';
 import 'package:ostinato/app/test_flow/test_flow_store.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import 'support/largest_text.dart';
 import 'support/localized_widget_ready.dart';
 import 'support/overflow_rig.dart';
 
@@ -155,9 +156,13 @@ StoreProductRef _ios(String id) => StoreProductRef(
   platform: StorePlatform.ios,
   planId: id.endsWith('.yearly') ? 'yearly' : 'monthly',
   localizedPrice: id.endsWith('.yearly') ? '₺999,99' : '₺149,99',
+  // O2-059: the longer sentence, with the days that are free.
+  freeTrialPeriod: id.endsWith('.yearly') ? 'P7D' : null,
 );
 
 class _Gateway implements ParentalConsentGateway {
+  _Gateway([this.answer = MotionParentalConsent.denied]);
+  final MotionParentalConsent answer;
   @override
   Future<MotionDeviceConsentStatus> request({
     required String deviceToken,
@@ -167,7 +172,7 @@ class _Gateway implements ParentalConsentGateway {
       const MotionDeviceConsentStatus(state: MotionParentalConsent.pending);
   @override
   Future<MotionDeviceConsentStatus> status(String deviceToken) async =>
-      const MotionDeviceConsentStatus(state: MotionParentalConsent.denied);
+      MotionDeviceConsentStatus(state: answer);
   @override
   Future<void> signUpUnderThirteen({
     required String email,
@@ -225,6 +230,29 @@ void main() {
         countryCode: 'tr',
       );
     },
+    // O2-080: the parent has said yes, so the form with its two boxes is open.
+    'ebeveyn-izni-onayli': (t) async {
+      final dir = Directory.systemTemp.createTempSync('o2-080-consent-');
+      addTearDown(() => dir.deleteSync(recursive: true));
+      final tokens = ConsentTokenStore(directory: dir);
+      final c = ParentalConsentController(
+        gateway: _Gateway(MotionParentalConsent.approved),
+        tokenStore: tokens,
+        markBlocked: () => AgeGateStore(directory: dir).markBlocked(),
+        locale: 'tr',
+      );
+      addTearDown(c.dispose);
+      await t.runAsync(() async {
+        await tokens.readOrCreate();
+        await c.refresh();
+      });
+      expect(c.phase, ConsentPhase.approved);
+      return ParentalConsentPage(
+        controller: c,
+        clock: () => DateTime(2026, 11, 16),
+        countryCode: 'tr',
+      );
+    },
     'uyelik-teklif': (t) async {
       final account = (await t.runAsync(_account))!;
       return OstinatoMembershipPage(
@@ -250,8 +278,8 @@ void main() {
 
   for (final s in screens.entries) {
     for (final lang in overflowLanguages) {
-      for (final scale in overflowScales) {
-        final id = '${s.key} [$lang]/${scale}x';
+      for (final (scale, width) in overflowCases) {
+        final id = '${s.key} [$lang]/${scale}x$width';
         testWidgets('$id${_findings.containsKey(id) ? ' [BULGU]' : ''}', (
           t,
         ) async {
@@ -263,6 +291,7 @@ void main() {
             cue: cue,
             language: lang,
             scale: scale,
+            width: width,
           );
           // Asenkron yükleme (ürünler, durum) gerçek IO ile bitsin.
           await t.runAsync(
@@ -270,6 +299,26 @@ void main() {
           );
           await t.pump();
           await t.pump(const Duration(milliseconds: 300));
+          if (s.key == 'ebeveyn-izni-onayli') {
+            // A chosen month and year, shown in their boxes.
+            for (final (value, isMonth) in [(11, true), (2014, false)]) {
+              final box = find.byWidgetPredicate(
+                (w) =>
+                    w is DropdownButton<int> &&
+                    (w.items!.first.value == 1) == isMonth,
+              );
+              // The list builds only what is near the screen.
+              await t.scrollUntilVisible(
+                box,
+                200,
+                scrollable: find.byType(Scrollable).first,
+              );
+              expect(box, findsOneWidget, reason: id);
+              t.widget<DropdownButton<int>>(box).onChanged!(value);
+              await t.pump();
+              expect(t.widget<DropdownButton<int>>(box).value, value);
+            }
+          }
           final error = t.takeException();
           final clipped = clippedParagraphs(t);
           if (s.key == 'uyelik-yas-once') {
@@ -280,6 +329,7 @@ void main() {
               reason: id,
             );
           }
+          clipped.addAll(await faultsToTheEnd(t));
           await t.pumpWidget(const SizedBox());
           await t.pump();
           expect(error, isNull, reason: '$id: taşma/istisna: $error');

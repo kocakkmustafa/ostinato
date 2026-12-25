@@ -1315,7 +1315,8 @@ class _OstinatoAudioRootState extends State<OstinatoAudioRoot>
         builder: (statusContext) => Scaffold(
           body: SafeArea(
             child: Center(
-              child: Padding(
+              // Large text is higher than a small phone (O2-080).
+              child: SingleChildScrollView(
                 padding: const EdgeInsets.all(OstinatoSpace.xl),
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
