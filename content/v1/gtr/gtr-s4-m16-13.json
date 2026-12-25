@@ -11,7 +11,7 @@
   "explanation": [
     {
       "en": "This line joins three skills of this module at a slower tempo than the checkpoint (♩=80): the A-shape major, minor and seventh barre chords, moved along the neck.",
-      "tr": "Bu akış, modülün üç becerisini geçişten (♩=80) daha yavaş bir tempoda birleştirir: sap boyunca kaydırılan A şekli majör, minör ve yedili barre akorları."
+      "tr": "Bu akış, modülün üç becerisini geçiş dersinden (♩=80) daha yavaş bir tempoda birleştirir: sap boyunca kaydırılan A şekli majör, minör ve yedili barre akorları."
     },
     {
       "en": "Bars 1–4: major chords B♭, B, C, B. The root is on string 5 at fret 1, 2, 3, then back at fret 2.",
@@ -82,7 +82,7 @@
       },
       "fix": {
         "en": "Late at the move from Bm to Cm in bar 6 and from B7 to Bm in bar 8. Loop those changes alone and set the shape during the last beat before.",
-        "tr": "6. ölçüde Bm'den Cm'ye ve 8. ölçüde B7'den Bm'ye geçişte geç. Bu geçişleri tek başına döngüle ve şekli önceki son vuruşta yerleştir."
+        "tr": "6. ölçüde Bm'den Cm'ye ve 8. ölçüde B7'den Bm'ye geçişte geç. Bu geçişleri tek başına döngüle ve şekli geçişten önceki son vuruşta yerleştir."
       }
     },
     {

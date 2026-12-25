@@ -93,12 +93,12 @@
     },
     {
       "error": {
-        "en": "Couldn't hear.",
-        "tr": "Duyamadım."
+        "en": "The three keys were not pressed together.",
+        "tr": "Üç tuşa birlikte basılmadı."
       },
       "fix": {
-        "en": "Soft or rolled chords are hard to separate. Play a little louder and start all three fingers together.",
-        "tr": "Hafif ya da dağınık akorlar zor ayrılır. Biraz daha güçlü çal, üç parmağı birlikte başlat."
+        "en": "Rest all three fingers on their keys first, then press them at the same moment.",
+        "tr": "Önce üç parmağı da tuşlarına yerleştir, sonra aynı anda bas."
       }
     }
   ],

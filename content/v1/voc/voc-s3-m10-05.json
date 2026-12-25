@@ -30,8 +30,8 @@
   "referenceAudio": {
     "kinds": ["S"],
     "brief": {
-      "en": "1-3-5-3-1 in the upper part of your comfortable range, three times: on 'ee', 'ah' and 'oo', with the vowel eased on sol; vowel-formant voice.",
-      "tr": "Rahat menzilinin üst bölgesinde 1-3-5-3-1, üç kez: 'i', 'a' ve 'u' ile; sol'de ünlü hafifçe değişir; ünlü-formantlı sentez ses."
+      "en": "1-3-5-3-1 in your comfortable range, three times: on 'ee', 'ah' and 'oo', with the vowel eased on sol; vowel-formant voice.",
+      "tr": "Rahat menzilinde 1-3-5-3-1, üç kez: 'i', 'a' ve 'u' ile; sol'de ünlü hafifçe değişir; ünlü-formantlı sentez ses."
     }
   },
   "practice": {
@@ -63,8 +63,8 @@
     {
       "error": { "en": "Different note, sol a little low on 'ah'.", "tr": "Farklı nota: 'a'da sol biraz alçak." },
       "fix": {
-        "en": "Opening to 'ah' can pull the note down. Hear sol first, then open the vowel without changing the note.",
-        "tr": "'A'ya açılmak notayı aşağı çekebilir. Önce sol'ü duy, sonra notayı değiştirmeden ünlüyü aç."
+        "en": "Rounding 'ah' toward 'oh' can pull the note down. Hear sol first, then ease the vowel without changing the note.",
+        "tr": "'A'yı 'o'ya doğru yuvarlamak notayı aşağı çekebilir. Önce sol'ü duy, sonra notayı değiştirmeden ünlüyü hafifçe değiştir."
       }
     },
     {

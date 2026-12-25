@@ -15,8 +15,8 @@
       "tr": "Bağ ölçü çizgisini geçebilir. 4. vuruştaki nota 1. vuruşa bağlıysa yeni ölçüye taşar."
     },
     {
-      "en": "Keep counting \"4 | 1 2 3 4\" while the tied note rings. The count tells you when the next note comes.",
-      "tr": "Bağlı nota çalarken \"4 | 1 2 3 4\" saymayı sürdür. Sonraki notanın ne zaman geleceğini sayım söyler."
+      "en": "Keep counting \"4 | 1\" while the tied note rings. The count tells you when the next note comes.",
+      "tr": "Bağlı nota çalarken \"4 | 1\" saymayı sürdür. Sonraki notanın ne zaman geleceğini sayım söyler."
     },
     {
       "en": "A tie is not a rest: the note keeps sounding. A rest is silence.",
@@ -51,7 +51,7 @@
   ],
   "commonErrors": [
     {
-      "error": { "en": "Different: an extra note was heard on a tie.", "tr": "Farklı: bağda fazladan bir nota duyuldu." },
+      "error": { "en": "Checklist: you plucked the tied note again.", "tr": "Kontrol listesi: bağlı notayı yeniden çaldın." },
       "fix": {
         "en": "The tied note was plucked again. Circle each tied pair and say \"hold\" on the second note.",
         "tr": "Bağlı nota yeniden çalındı. Her bağlı çifti daire içine al ve ikinci notada \"tut\" de."
@@ -66,8 +66,8 @@
     }
   ],
   "adaptation": {
-    "en": "Practise bars 1 and 2 only, with the tie inside the bar, before the tie across the barline.",
-    "tr": "Ölçü çizgisini geçen bağdan önce yalnız ölçü içindeki bağı olan 1. ve 2. ölçüleri çalış."
+    "en": "Practise bars 1 and 4 only, with the tie inside the bar, before the tie across the barline.",
+    "tr": "Ölçü çizgisini geçen bağdan önce yalnız ölçü içindeki bağı olan 1. ve 4. ölçüleri çalış."
   },
   "legacy": "V: guitar.journey.reading.rests_ties",
   "minutes": 12,

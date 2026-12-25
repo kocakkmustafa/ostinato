@@ -26,8 +26,8 @@
       "tr": "Yumuşak notalarını kulağınla orta gürlükteki do'nla karşılaştır; uygulama gürlüğü değil, her perdeyi denetler. Yumuşak notalar çoğu zaman biraz düşer; onları kafanda biraz daha yüksek duy."
     },
     {
-      "en": "Never shout. Strong here means the voice you use to talk to someone across a quiet room, never a shout.",
-      "tr": "Asla bağırma. Burada güçlü, sessiz bir odanın öbür ucundaki biriyle konuşurken kullandığın ses demektir, asla bağırma değil."
+      "en": "Never shout. Medium here is no louder than the voice you use to talk to someone across a quiet room.",
+      "tr": "Asla bağırma. Burada orta gürlük, sessiz bir odanın öbür ucundaki biriyle konuşurken kullandığın sesten daha gür değildir."
     }
   ],
   "referenceAudio": {
@@ -35,8 +35,8 @@
       "S"
     ],
     "brief": {
-      "en": "Do at a medium volume, then 1-2-3 softly, in your range, climbing into your break.",
-      "tr": "Rahat menzilinde, orta gürlükte bir do, ardından geçiş bölgene çıkan yumuşak 1-2-3."
+      "en": "Do at a medium volume, then 1-2-3 softly, in your comfortable range.",
+      "tr": "Rahat menzilinde, orta gürlükte bir do, ardından yumuşak 1-2-3."
     }
   },
   "practice": {
@@ -89,8 +89,8 @@
   "commonErrors": [
     {
       "error": {
-        "en": "Correct, but not soft enough: almost as loud as your medium do.",
-        "tr": "Doğru, ama yeterince yumuşak değil: neredeyse orta gürlükteki do'n kadar gür."
+        "en": "Checklist: not soft enough, almost as loud as your medium do.",
+        "tr": "Kontrol listesi: yeterince yumuşak değil, neredeyse orta gürlükteki do'n kadar gür."
       },
       "fix": {
         "en": "Keep the medium do as it was, then let the soft notes really back off, as if singing to someone close by.",

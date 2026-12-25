@@ -69,7 +69,7 @@
 | voc-s1-m04-01 | Read a four-count rhythm / Dört sayımlı ritmi oku | Dörtlük ve ikilikleri "ta" ile söyler | 2 ölçü · ♩=60→70 | M | A3 | KL | R: vocal-06 |
 | voc-s1-m04-02 | Read a two-bar contour / İki ölçülük çizgiyi oku | Kontur çizgisini derecelere çevirip söyler | 2 ölçü, dereceler 1–5 | M | A5 | — | V: vocal-09 |
 | voc-s1-m04-03 | Open a vowel without forcing / Ünlüyü zorlamadan aç | Tek perdede ünlü değiştirir | a-e-i-o-u tek perdede, perde ≤40 c | M | A5 | — | R: vocal-10 |
-| voc-s1-m04-04 | Clear original words / Açık özgün sözler | Özgün sözleri ritimde söyler | Özgün 4 ölçü · ♩=60 | M | A3+A5 | — | R: vocal-11 |
+| voc-s1-m04-04 | Clear original words / Anlaşılır özgün sözler | Özgün sözleri ritimde söyler | Özgün 4 ölçü · ♩=60 | M | A3+A5 | — | R: vocal-11 |
 | voc-s1-m04-05 | Singing with the metronome / Metronomla söylemek | Metronoma göre ezgi söyler | Özgün 4 ölçü · ♩=70 | M | A3+A5 | KL | — |
 | voc-s1-m04-06 | Folk melody: Frère Jacques / Halk ezgisi: Frère Jacques | Geleneksel ezgiyi söyler | İlk 8 ölçü, kişisel ton · ♩=80 | M | A3+A5 | SE, V2 | — |
 | voc-s1-m04-07 | Folk melody: "Ah! vous dirai-je, maman" / Halk ezgisi: "Ah! vous dirai-je, maman" | Geleneksel ezgiyi söyler | 12 ölçü, kişisel ton · ♩=80 | M | A3+A5 | SE | — |
@@ -195,7 +195,7 @@ Ek güvenlik: tüm modül **V3**.
 | voc-s3-m10-08 | Bright and dark colour / Parlak ve koyu renk | Ses rengini bilinçli değiştirir (tını ölçülmez) | Ö karşılaştırma + perde ≤35 c | M+Ö | A5 | — | — |
 | voc-s3-m10-09 | Resonance without pushing / İtmeden rezonans | Gürlüğü itmeden artırır | p→mf, fark ≥4 dB, perde ≤35 c | M | A3+A5 | V3 | — |
 | voc-s3-m10-10 | Vowel scales / Ünlü gamları | Her ünlüde 5 notalık gam söyler | 5 ünlü × 1-5-1 · ♩=70 | M | A3+A5 | KL | — |
-| voc-s3-m10-11 | Clear text on an original lyric / Özgün sözde açık metin | Özgün sözü anlaşılır söyler | Özgün 8 ölçü · ♩=70 | M | A3+A5 | SE | — |
+| voc-s3-m10-11 | Clear text on an original lyric / Özgün sözde anlaşılır metin | Özgün sözü anlaşılır söyler | Özgün 8 ölçü · ♩=70 | M | A3+A5 | SE | — |
 | voc-s3-m10-12 | Vowels checkpoint / Ünlüler geçişi | Ünlü ve perde kararlılığını birleştirir | Özgün 8 ölçü vokaliz · geçiş | M! | A5 | SE | — |
 
 ### M11 Register geçişi / Register transitions (12)

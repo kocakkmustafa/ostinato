@@ -1167,7 +1167,7 @@ void main() {
     );
     await acknowledgeSession(t);
     await startObservation(t);
-    expect(find.text('Open Settings'), findsOneWidget);
+    expect(find.text('Open phone settings'), findsOneWidget);
     expect(source.isRunning, isFalse);
     await t.pumpWidget(const MaterialApp(home: SizedBox()));
     controller.dispose();

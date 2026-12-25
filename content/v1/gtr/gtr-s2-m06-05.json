@@ -55,7 +55,7 @@
       "fix": { "en": "The offbeat slid toward the next number. Say 'and' aloud and strum exactly on it.", "tr": "Ara vuruş sonraki sayıya kaydı. 've'yi sesli söyle ve tam onun üstünde vur." }
     },
     {
-      "error": { "en": "Different: sound still heard during the rest.", "tr": "Farklı: susta ses hâlâ duyuldu." },
+      "error": { "en": "Checklist: the sound goes on during the rest.", "tr": "Kontrol listesi: susta ses sürüyor." },
       "fix": { "en": "Lay the side of your strumming hand on the strings as the rest begins.", "tr": "Sus başlarken sağ elinin yanını tellerin üstüne koy." }
     }
   ],

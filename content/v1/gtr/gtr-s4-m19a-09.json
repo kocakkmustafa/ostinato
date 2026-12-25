@@ -12,7 +12,7 @@
     },
     {
       "en": "Place the fingertip directly above the fret wire, not behind it. Pluck firmly near the bridge, then lift the finger.",
-      "tr": "Parmak ucunu perde telinin tam üstüne koy, arkasına değil. Köprüye yakın net çek, sonra parmağı kaldır."
+      "tr": "Parmak ucunu perde telinin tam üstüne koy, arkasına değil. Köprüye yakın yerden güçlü çek, sonra parmağı kaldır."
     },
     {
       "en": "Fret 12 sounds one octave above the open string: E3 on string 6, E5 on string 1.",
@@ -23,8 +23,8 @@
       "tr": "7. perde bir oktav ve bir beşli üstü verir: 6. telde Si3. 5. perde iki oktav üstü verir: 6. telde Mi4."
     },
     {
-      "en": "Fret 7 needs the most exact spot. If the harmonic buzzes or dies, move the finger a little until it rings.",
-      "tr": "7. perde en hassas yeri ister. Flajolet vızıldar ya da sönerse parmağı çalana kadar azıcık kaydır."
+      "en": "Fret 5 needs the most exact spot. If the harmonic buzzes or dies, move the finger a little until it rings.",
+      "tr": "5. perde en hassas yeri ister. Flajolet vızıldar ya da sönerse parmağı çalana kadar azıcık kaydır."
     }
   ],
   "referenceAudio": {
@@ -50,7 +50,7 @@
   "selfCheck": [
     { "en": "My finger touched the string right above the fret wire without pressing.", "tr": "Parmağım teli perde telinin tam üstünde, bastırmadan tuttu." },
     { "en": "Each harmonic rang for about a second.", "tr": "Her flajolet yaklaşık bir saniye çaldı." },
-    { "en": "My line matched the reference at the slow tempo.", "tr": "Dizim yavaş tempoda referansla aynıydı." }
+    { "en": "Each harmonic sounded clear and bell-like, as in the reference.", "tr": "Her flajolet referanstaki gibi net ve çan gibi duyuldu." }
   ],
   "commonErrors": [
     {
@@ -63,8 +63,8 @@
     }
   ],
   "adaptation": {
-    "en": "Start with fret 12 on all six strings; add fret 5, then fret 7.",
-    "tr": "Önce altı telde 12. perdeyle başla; sonra 5. perdeyi, en son 7. perdeyi ekle."
+    "en": "Start with fret 12 on all six strings; add fret 7, then fret 5.",
+    "tr": "Önce altı telde 12. perdeyle başla; sonra 7. perdeyi, en son 5. perdeyi ekle."
   },
   "minutes": 12,
   "expertPending": true

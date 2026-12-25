@@ -155,8 +155,9 @@ final class ChordDetector {
     // dersin kapsamı ancak ondan sonra uygulanır. Sıra tersine dönerse
     // (aday kümesini daraltmak) sözlük-dışı her akor en yakın komşusuna
     // GÜVENLE etiketlenir — ölçüldü: %65,5.
-    if (acceptedNames != null && !acceptedNames!.contains(best.name))
+    if (acceptedNames != null && !acceptedNames!.contains(best.name)) {
       return null;
+    }
     return ChordReading(
       chord: best,
       score: bestScore,

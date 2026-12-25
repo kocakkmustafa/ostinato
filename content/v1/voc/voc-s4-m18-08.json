@@ -36,8 +36,8 @@
       "S"
     ],
     "brief": {
-      "en": "Your part alone on 'la' in your comfortable range, soft synthesized voice, at ♩=70 and ♩=50. Then the other voice (1-7,-6,-4, | 3,:w | 3,-4,-5,-7, | 1:w) on a second synthesized voice over soft original chords with a click, once with your part and once without. Headphones recommended.",
-      "tr": "Partin tek başına, rahat menzilinde 'la' ile, yumuşak sentez ses, ♩=70 ve ♩=50. Sonra diğer ses (1-7,-6,-4, | 3,:w | 3,-4,-5,-7, | 1:w) ikinci bir sentez seste, yumuşak özgün akorlar ve klikle; bir kez partinle, bir kez partin olmadan. Kulaklık önerilir."
+      "en": "Your part alone on 'la' in your comfortable range, soft synthesized voice, at ♩=70 and ♩=50. Then the other voice (1-7,-6,-4, | 3,:w | 3,-4,-5,-7, | 1:w) on a second synthesized voice over soft original chords with a click, once with your part and once without.",
+      "tr": "Partin tek başına, rahat menzilinde 'la' ile, yumuşak sentez ses, ♩=70 ve ♩=50. Sonra diğer ses (1-7,-6,-4, | 3,:w | 3,-4,-5,-7, | 1:w) ikinci bir sentez seste, yumuşak özgün akorlar ve klikle; bir kez partinle, bir kez partin olmadan."
     }
   },
   "practice": {
@@ -88,8 +88,8 @@
   "commonErrors": [
     {
       "error": {
-        "en": "Different note: your step went the other voice's way.",
-        "tr": "Farklı nota: adımın diğer sesin yönüne gitti."
+        "en": "Checklist: your step went the other voice's way.",
+        "tr": "Kontrol listesi: adımın diğer sesin yönüne gitti."
       },
       "fix": {
         "en": "Sing your part alone once, then sing it with the other voice at ♩=50.",

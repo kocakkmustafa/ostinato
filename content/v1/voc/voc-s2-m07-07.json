@@ -3,7 +3,7 @@
   "title": { "en": "Upbeats", "tr": "Öncü nota" },
   "goal": {
     "en": "Starts four short original phrases on an upbeat, on time with the click at ♩=70.",
-    "tr": "Dört kısa özgün cümleye öncü notayla, ♩=70'te klikle zamanında başlar."
+    "tr": "Dört kısa özgün cümleye öncü notayla, ♩=70'te kliğe göre zamanında başlar."
   },
   "explanation": [
     {
@@ -60,15 +60,15 @@
     {
       "error": { "en": "Correct, but early on the upbeat.", "tr": "Doğru, ama öncü notada erken." },
       "fix": {
-        "en": "You come in before beat 4. Count '1 2 3' while you breathe and sing on '4'.",
-        "tr": "4. vuruştan önce giriyorsun. Nefes alırken '1 2 3' diye say ve '4'te söyle."
+        "en": "You come in too soon. Count '1 2 3' while you breathe and sing on '4'. In phrase 4, count '1 2' and sing on '3'.",
+        "tr": "Fazla erken giriyorsun. Nefes alırken '1 2 3' diye say ve '4'te söyle. 4. cümlede '1 2' diye say ve '3'te söyle."
       }
     },
     {
       "error": { "en": "Correct, but late on the upbeat.", "tr": "Doğru, ama öncü notada geç." },
       "fix": {
-        "en": "Start the breath on beat 3, not on beat 4.",
-        "tr": "Nefese 4. vuruşta değil, 3. vuruşta başla."
+        "en": "Start the breath one beat before the upbeat, not on it.",
+        "tr": "Nefese öncü notada değil, ondan bir vuruş önce başla."
       }
     },
     {

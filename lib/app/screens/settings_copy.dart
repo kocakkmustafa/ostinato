@@ -49,8 +49,8 @@ abstract final class SettingsCopy {
 
   /// Shown only while `ostinatoVoiceAvailable` is true (`docs/openings/README.md`).
   static const UiCopy progressResetBodyVoice = (
-    'Removes your lesson progress, self-checks, passed test parts, ear-training weak points, the bar waiting to be played again, the camera summaries of the sitting lesson and the speaking pitch, the range and the age answer saved for the voice course from this device. If singing is closed, for example for a rest, the reset does not open it earlier. Your streak and weekly goal stay. This cannot be undone. Your account is not affected.',
-    'Ders ilerlemeni, öz-kontrollerini, geçtiğin test bölümlerini, kulak eğitimindeki zayıf noktalarını, yeniden çalınmayı bekleyen ölçüyü, oturuş dersinin kamera özetlerini ve ses kursu için kaydedilen konuşma perdeni, ses aralığını ve yaş yanıtını bu cihazdan siler. Söyleme şu an kapalıysa, örneğin dinlenme için, sıfırlama onu daha erken açmaz. Serin ve haftalık hedefin kalır. Bu işlem geri alınamaz. Hesabın etkilenmez.',
+    'Removes your lesson progress, self-checks, passed test parts, ear-training weak points, the bar waiting to be played again, the camera summaries of the sitting lesson and the comfortable pitch, the speaking pitch, the range and the age answer saved for the voice course from this device. If singing is closed, for example for a rest, the reset does not open it earlier. Your streak and weekly goal stay. This cannot be undone. Your account is not affected.',
+    'Ders ilerlemeni, öz-kontrollerini, geçtiğin test bölümlerini, kulak eğitimindeki zayıf noktalarını, yeniden çalınmayı bekleyen ölçüyü, oturuş dersinin kamera özetlerini ve ses kursu için kaydedilen rahat perdeni, konuşma perdeni, ses aralığını ve yaş yanıtını bu cihazdan siler. Söyleme şu an kapalıysa, örneğin dinlenme için, sıfırlama onu daha erken açmaz. Serin ve haftalık hedefin kalır. Bu işlem geri alınamaz. Hesabın etkilenmez.',
   );
 
   static const UiCopy cameraBody = (

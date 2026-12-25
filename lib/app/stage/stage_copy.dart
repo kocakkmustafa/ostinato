@@ -147,14 +147,17 @@ abstract final class StageCopy {
   // statements of what is and is not measured; no blame, no future promise.
   static const UiCopy listeningOff = ('Listening is off', 'Dinleme kapalı');
   static const UiCopy listeningOffWhy = (
-    'The microphone is not allowed, so nothing is measured. The metronome and the reference work; the tuner needs the microphone. You can allow it in Settings.',
-    'Mikrofon izni verilmediği için ölçüm yapılmıyor. Metronom ve referans çalışır; akort aleti mikrofon ister. Ayarlar’dan izin verebilirsin.',
+    "The microphone is not allowed, so nothing is measured. The metronome and the reference work; the tuner needs the microphone. You can allow it in the phone's settings.",
+    'Mikrofon izni verilmediği için ölçüm yapılmıyor. Metronom ve referans çalışır; akort aleti mikrofon ister. Telefonun ayarlarından izin verebilirsin.',
   );
   static const UiCopy counterOff = (
     'Counter: not measured',
     'Sayaç: ölçülmüyor',
   );
-  static const UiCopy goToSettings = ('Go to Settings', 'Ayarlara git');
+  static const UiCopy goToSettings = (
+    'Go to phone settings',
+    'Telefon ayarlarına git',
+  );
   static const UiCopy muteHint = ('Hide', 'Gizle');
   static const UiCopy deviceTitle = ('Setup and device', 'Kurulum ve cihaz');
   static const UiCopy micAllowed = (

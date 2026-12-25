@@ -476,27 +476,28 @@ void main() {
     final failure = find.byKey(const Key('practice-failure'));
     final action = find.byKey(const Key('practice-failure-action'));
 
-    testWidgets('denied: neutral text + Open Settings really opens settings', (
-      t,
-    ) async {
-      final rig = Rig05f(permission: PermissionStatus.denied);
-      await boot05f(t, _host(rig), size: _tall);
-      await _play(t);
-      expect(rig.controller!.failure, 'permission');
-      expect(t.widget<Text>(failure).data, HearingHintCopy.permission.$1);
-      expect(action, findsOneWidget);
-      expect(
-        t.widget<TextButton>(action).child is Text,
-        isTrue,
-        reason: 'the label is plain text',
-      );
-      expect(find.text(HearingHintCopy.openSettings.$1), findsOneWidget);
-      await t.tap(action);
-      await t.pump();
-      expect(opened, 1, reason: 'the button reaches the platform');
-      expect(t.takeException(), isNull);
-      await dispose05f(t, rig);
-    });
+    testWidgets(
+      'denied: neutral text + Open phone settings really opens settings',
+      (t) async {
+        final rig = Rig05f(permission: PermissionStatus.denied);
+        await boot05f(t, _host(rig), size: _tall);
+        await _play(t);
+        expect(rig.controller!.failure, 'permission');
+        expect(t.widget<Text>(failure).data, HearingHintCopy.permission.$1);
+        expect(action, findsOneWidget);
+        expect(
+          t.widget<TextButton>(action).child is Text,
+          isTrue,
+          reason: 'the label is plain text',
+        );
+        expect(find.text(HearingHintCopy.openSettings.$1), findsOneWidget);
+        await t.tap(action);
+        await t.pump();
+        expect(opened, 1, reason: 'the button reaches the platform');
+        expect(t.takeException(), isNull);
+        await dispose05f(t, rig);
+      },
+    );
 
     testWidgets('another failure keeps its own text and has no button', (
       t,

@@ -51,7 +51,7 @@
   "selfCheck": [
     { "en": "I played B7 in bars 9 and 12.", "tr": "9. ve 12. ölçüde B7 çaldım." },
     { "en": "Only the two strings of each pattern rang.", "tr": "Her kalıbın yalnız iki teli çaldı." },
-    { "en": "My strumming stayed even at the tempo I played.", "tr": "Vuruşum çaldığım tempoda eşit kaldı." }
+    { "en": "My strumming stayed steady at the tempo I played.", "tr": "Vuruşum çaldığım tempoda düzenli kaldı." }
   ],
   "commonErrors": [
     {
@@ -78,7 +78,7 @@
   ],
   "adaptation": {
     "en": "Strum B5 (x-2-4-x-x-x) on two strings instead of B7 until the change feels smooth, then return to B7.",
-    "tr": "Geçiş rahatlayana kadar B7 yerine iki telde B5 (x-2-4-x-x-x) vur; sonra B7'ye dön."
+    "tr": "Geçiş rahatlayana kadar B7 yerine iki telde B5 (x-2-4-x-x-x) çal; sonra B7'ye dön."
   },
   "minutes": 15,
   "expertPending": true

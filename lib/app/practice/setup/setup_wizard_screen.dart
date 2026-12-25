@@ -414,8 +414,8 @@ class _SetupWizardScreenState extends State<SetupWizardScreen> {
           child: Text(
             localized(
               context,
-              'If Sound Recognition is on (Settings › Accessibility), turn it off while you practise; it can take the microphone.',
-              'Ses Tanıma açıksa (Ayarlar › Erişilebilirlik), pratik sırasında kapat; mikrofonu kullanabilir.',
+              'If Sound Recognition is on (phone settings › Accessibility), turn it off while you practise; it can take the microphone.',
+              'Ses Tanıma açıksa (telefon ayarları › Erişilebilirlik), çalışırken kapat; mikrofonu meşgul edebilir.',
             ),
             key: const Key('setup-sound-recognition'),
             style: hankenText(
@@ -575,8 +575,8 @@ class _SetupWizardScreenState extends State<SetupWizardScreen> {
   String _failure(BuildContext context, String? code) => switch (code) {
     'permission' => localized(
       context,
-      'Microphone access is off. You can allow it in Settings.',
-      'Mikrofon erişimi kapalı. Ayarlar’dan izin verebilirsin.',
+      "Microphone access is off. You can allow it in the phone's settings.",
+      'Mikrofon erişimi kapalı. Telefonun ayarlarından izin verebilirsin.',
     ),
     'no_clicks' => localized(
       context,

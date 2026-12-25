@@ -73,7 +73,7 @@
       }
     },
     {
-      "error": { "en": "Different: the accent hardly stands out.", "tr": "Farklı: aksan pek öne çıkmıyor." },
+      "error": { "en": "Checklist: the accent hardly stands out.", "tr": "Kontrol listesi: aksan pek belli olmuyor." },
       "fix": {
         "en": "Play the notes around the accent a little softer instead of hitting the accent harder.",
         "tr": "Aksana daha sert vurmak yerine çevresindeki notaları biraz daha hafif çal."

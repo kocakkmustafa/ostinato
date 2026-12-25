@@ -51,7 +51,7 @@
   "selfCheck": [
     { "en": "I changed to D7 in bar 2 and back to A7 in bar 3.", "tr": "2. ölçüde D7'ye geçtim, 3. ölçüde A7'ye döndüm." },
     { "en": "The new chord sounded on beat 1.", "tr": "Yeni akor 1. vuruşta çaldı." },
-    { "en": "My strumming stayed even at the tempo I played.", "tr": "Vuruşum çaldığım tempoda eşit kaldı." }
+    { "en": "My strumming stayed steady at the tempo I played.", "tr": "Vuruşum çaldığım tempoda düzenli kaldı." }
   ],
   "commonErrors": [
     {

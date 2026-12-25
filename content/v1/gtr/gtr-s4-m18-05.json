@@ -26,8 +26,8 @@
       "tr": "Donanımın değiştirdiği notaların portede işareti yoktur. Çalmadan önce onları bul: her Fa'yı, Re majörde her Do'yu."
     },
     {
-      "en": "A natural sign inside a bar cancels the key signature until the barline.",
-      "tr": "Ölçü içindeki natürel işareti donanımı ölçü çizgisine kadar iptal eder."
+      "en": "A natural sign inside a bar cancels the sharp or flat of that one note until the barline.",
+      "tr": "Ölçü içindeki natürel işareti yalnız o notanın diyezini ya da bemolünü ölçü çizgisine kadar iptal eder."
     }
   ],
   "referenceAudio": {

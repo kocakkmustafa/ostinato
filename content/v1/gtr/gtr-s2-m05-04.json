@@ -51,7 +51,7 @@
   "prerequisites": [],
   "selfCheck": [
     { "en": "I used the same G shape for the whole minute.", "tr": "Bütün dakika boyunca aynı G biçimini kullandım." },
-    { "en": "Every string of the chord rang when I plucked them one by one.", "tr": "Akorun tellerini tek tek çekince hepsi çaldı." },
+    { "en": "Every string of each new chord rang.", "tr": "Her yeni akorun bütün telleri çaldı." },
     { "en": "My shoulders and fretting hand stayed loose.", "tr": "Omuzlarım ve sol elim gevşek kaldı." }
   ],
   "commonErrors": [

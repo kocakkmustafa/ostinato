@@ -27,7 +27,7 @@
     "kinds": ["S"],
     "brief": {
       "en": "Am strummed once from string 5, then plucked string by string from 5 to 1, slowly.",
-      "tr": "Am 5. telden bir kez vurulur, sonra 5'ten 1'e tel tel yavaşça çekilir."
+      "tr": "Am 5. telden bir kez taranır, sonra 5'ten 1'e tel tel yavaşça çekilir."
     }
   },
   "practice": {
@@ -35,7 +35,7 @@
     "engineSteps": ["A4"],
     "task": {
       "en": "Strum Am four times from string 5, in your own time. Then pluck the chord string by string; listen to each string yourself.",
-      "tr": "Am'yi kendi hızında 5. telden dört kez vur. Sonra akoru tel tel çek; her teli kendin dinle."
+      "tr": "Am'yi kendi hızında 5. telden dört kez tara. Sonra akoru tel tel çek; her teli kendin dinle."
     },
     "sequence": "Am | Am | Am | Am",
     "pass": { "levelDefault": true }
@@ -66,7 +66,7 @@
   ],
   "adaptation": {
     "en": "Pluck strings 5 to 1 one by one instead of strumming until all five ring.",
-    "tr": "Beşi de çalana kadar vurmak yerine 5'ten 1'e telleri tek tek çek."
+    "tr": "Beşi de çalana kadar taramak yerine 5'ten 1'e telleri tek tek çek."
   },
   "legacy": "V: guitar.journey.chords.diagrams_em_am",
   "minutes": 10,

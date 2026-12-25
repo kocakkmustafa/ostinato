@@ -31,7 +31,7 @@
     "kinds": ["S"],
     "brief": {
       "en": "A5, C5 and D5 on strings 5 and 4, each struck and then plucked string by string, slowly.",
-      "tr": "5. ve 4. telde A5, C5 ve D5; her biri vurulur, sonra tel tel yavaşça çekilir."
+      "tr": "5. ve 4. telde A5, C5 ve D5; her birine vurulur, sonra tel tel yavaşça çekilir."
     }
   },
   "practice": {
@@ -39,7 +39,7 @@
     "engineSteps": ["A4"],
     "task": {
       "en": "Strike A5 four times, then C5 four times, then D5 four times, in your own time. Then pluck each chord string by string; listen to each string yourself.",
-      "tr": "Kendi hızında A5'i dört kez, sonra C5'i dört kez, sonra D5'i dört kez vur. Sonra her akoru tel tel çek; her teli kendin dinle."
+      "tr": "Kendi hızında A5'e dört kez, sonra C5'e dört kez, sonra D5'e dört kez vur. Sonra her akoru tel tel çek; her teli kendin dinle."
     },
     "sequence": "A5 A5 A5 A5 | C5 C5 C5 C5 | D5 D5 D5 D5",
     "pass": { "levelDefault": true }
@@ -71,7 +71,7 @@
   ],
   "adaptation": {
     "en": "Start with open A5 only, then add C5. Pluck the two strings one after the other before striking them together.",
-    "tr": "Önce yalnız açık A5'le başla, sonra C5'i ekle. İki teli birlikte vurmadan önce art arda çek."
+    "tr": "Önce yalnız açık A5'le başla, sonra C5'i ekle. İki tele birlikte vurmadan önce onları art arda çek."
   },
   "minutes": 12,
   "expertPending": true

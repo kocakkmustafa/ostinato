@@ -30,8 +30,8 @@
   "referenceAudio": {
     "kinds": ["SE", "S"],
     "brief": {
-      "en": "The full sixteen bars in your comfortable range, soft synthesized voice, at ♩=80, with each phrase highlighted on screen; then phrase 1 alone at ♩=80 and ♩=55 over an original simple chord accompaniment (I, V). Headphones recommended.",
-      "tr": "On altı ölçünün tamamı rahat menzilinde, yumuşak sentez ses, ♩=80, her cümle ekranda vurgulanarak; ardından yalnız 1. cümle ♩=80 ve ♩=55'te, özgün basit akor eşliğiyle (I, V). Kulaklık önerilir."
+      "en": "The full sixteen bars in your comfortable range, soft synthesized voice, at ♩=80, with each phrase highlighted on screen; then phrase 1 alone at ♩=80 and ♩=55 over an original simple chord accompaniment (I, V).",
+      "tr": "On altı ölçünün tamamı rahat menzilinde, yumuşak sentez ses, ♩=80, her cümle ekranda vurgulanarak; ardından yalnız 1. cümle ♩=80 ve ♩=55'te, özgün basit akor eşliğiyle (I, V)."
     }
   },
   "practice": {

@@ -34,8 +34,8 @@
   "referenceAudio": {
     "kinds": ["SE", "S", "KL"],
     "brief": {
-      "en": "Click at ♩=80 for the arpeggio; a root note, then the interval, for part 2; an original soft chord accompaniment with click for parts 3 and 5; original two-bar melodies for the echo. Headphones recommended.",
-      "tr": "Arpej için ♩=80'de klik; 2. bölümde önce kök nota, sonra aralık; 3. ve 5. bölümler için klikli özgün yumuşak akor eşliği; yankı için özgün iki ölçülük ezgiler. Kulaklık önerilir."
+      "en": "Click at ♩=80 for the arpeggio; only the starting note of each interval for part 2; an original soft chord accompaniment with click for parts 3 and 5; original two-bar melodies for the echo.",
+      "tr": "Arpej için ♩=80'de klik; 2. bölümde her aralığın yalnız başlangıç notası; 3. ve 5. bölümler için klikli özgün yumuşak akor eşliği; yankı için özgün iki ölçülük ezgiler."
     }
   },
   "practice": {
@@ -82,7 +82,7 @@
   ],
   "adaptation": {
     "en": "For a part that did not pass, redo its module checkpoint, then retake only that part.",
-    "tr": "Geçmeyen bölüm için ilgili modül geçişini tekrarla, sonra yalnız o bölümü yeniden dene."
+    "tr": "Geçmeyen bölüm için ilgili modülün geçiş dersini tekrarla, sonra yalnız o bölümü yeniden dene."
   },
   "legacy": "V: vocal-22",
   "minutes": 15,

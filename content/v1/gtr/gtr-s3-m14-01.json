@@ -72,10 +72,10 @@
       }
     },
     {
-      "error": { "en": "Different answer: inversion named as a new chord.", "tr": "Farklı cevap: çevrim yeni akor sanıldı." },
+      "error": { "en": "Different answer: the notes of another triad.", "tr": "Farklı cevap: başka bir üçlünün notaları." },
       "fix": {
-        "en": "List the three note names first. If they match, it is the same chord; the bass note only names the inversion.",
-        "tr": "Önce üç nota adını yaz. Aynıysa akor aynıdır; bas notası yalnız çevrimi adlandırır."
+        "en": "Start from the root in the chord's name. Then count up to the third: 4 frets for major, 3 for minor.",
+        "tr": "Akorun adındaki kökten başla. Sonra üçlüye kadar say: majörde 4, minörde 3 perde yukarı."
       }
     }
   ],

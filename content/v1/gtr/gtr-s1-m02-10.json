@@ -8,7 +8,7 @@
   "explanation": [
     {
       "en": "This checkpoint opens the next module.",
-      "tr": "Bu geçiş sonraki modülü açar."
+      "tr": "Bu geçiş dersi sonraki modülü açar."
     },
     {
       "en": "The study climbs from E2 on string 6 to G4 on string 1 at the start of bar 4, then works back down to E2 by bar 8.",
@@ -40,7 +40,7 @@
     "engineSteps": ["A2", "A3"],
     "task": {
       "en": "Play the eight-bar study along with the click at ♩=72, one note per beat. Practise slower first if you like; the checkpoint counts at ♩=72.",
-      "tr": "Sekiz ölçülük çalışmayı ♩=72'de klikle birlikte çal; her vuruşa bir nota. İstersen önce yavaş çalış; geçiş ♩=72'de sayılır."
+      "tr": "Sekiz ölçülük çalışmayı ♩=72'de klikle birlikte çal; her vuruşa bir nota. İstersen önce yavaş çalış; geçiş dersi ♩=72'de sayılır."
     },
     "sequence": "E2 G2 A2 C3 | D3 E3 G3 A3 | B3 C4 D4 E4 | G4 E4 C4 A3 | G3 E3 D3 C3 | A2 C3 E3 G3 | F3 D3 B2 G2 | A2 G2 E2 E2",
     "tempo": { "open": 72, "target": 72 },
@@ -54,8 +54,8 @@
     {
       "error": { "en": "Correct note, but late.", "tr": "Doğru nota, ama geç." },
       "fix": {
-        "en": "Bar 4 has the widest moves. Loop bars 3–4 at ♩=55, then go back to ♩=72.",
-        "tr": "En geniş hareketler 4. ölçüde. 3–4. ölçüleri ♩=55'te döngüle, sonra ♩=72'ye dön."
+        "en": "Bar 4 has wide moves. Loop bars 3–4 at ♩=55, then go back to ♩=72.",
+        "tr": "4. ölçüde hareketler geniş. 3–4. ölçüleri ♩=55'te döngüle, sonra ♩=72'ye dön."
       }
     },
     {
@@ -69,7 +69,7 @@
       "error": { "en": "Couldn't hear.", "tr": "Duyamadım." },
       "fix": {
         "en": "Low notes are harder for the phone to hear. Pluck strings 5 and 6 a little firmer and keep the phone close to the guitar.",
-        "tr": "Telefon pes notaları daha zor duyar. 5. ve 6. telleri biraz daha net çek ve telefonu gitara yakın tut."
+        "tr": "Telefon pes notaları daha zor duyar. 5. ve 6. telleri biraz daha güçlü çek ve telefonu gitara yakın tut."
       }
     }
   ],

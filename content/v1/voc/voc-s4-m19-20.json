@@ -36,8 +36,8 @@
       "S"
     ],
     "brief": {
-      "en": "Each chosen piece in your comfortable range over its original accompaniment at its target tempo, with a short pause between them. Headphones recommended.",
-      "tr": "Seçilen her parça rahat menzilinde, kendi özgün eşliğiyle hedef temposunda; aralarında kısa bir arayla. Kulaklık önerilir."
+      "en": "Each chosen piece in your comfortable range over its original accompaniment at its target tempo, with a short pause between them.",
+      "tr": "Seçilen her parça rahat menzilinde, kendi özgün eşliğiyle hedef temposunda; aralarında kısa bir arayla."
     }
   },
   "practice": {
@@ -92,8 +92,8 @@
         "tr": "İkinci parçanın başında farklı nota."
       },
       "fix": {
-        "en": "The first key is still in your ear. In the pause, listen to the first bar of the new accompaniment and hum the first note before you sing.",
-        "tr": "İlk parçanın tonu hâlâ kulağında. Arada yeni eşliğin ilk ölçüsünü dinle ve söylemeden önce ilk notayı mırıldan."
+        "en": "The first key is still in your ear. In the pause, listen to the start of the new sample and hum the first note before you sing.",
+        "tr": "İlk parçanın tonu hâlâ kulağında. Arada yeni örneğin başını dinle ve söylemeden önce ilk notayı mırıldan."
       }
     },
     {

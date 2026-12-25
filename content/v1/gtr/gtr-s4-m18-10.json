@@ -8,7 +8,7 @@
   "explanation": [
     {
       "en": "For this checkpoint, choose an eight-bar line in first position that you have not played or heard.",
-      "tr": "Bu geçiş için birinci pozisyonda, çalmadığın ve duymadığın sekiz ölçülük bir dizi seç."
+      "tr": "Bu geçiş dersi için birinci pozisyonda, çalmadığın ve duymadığın sekiz ölçülük bir dizi seç."
     },
     {
       "en": "The line can be in C, G or D major or A minor, in 4/4 or 3/4. It can use quarters, eighths, half and dotted notes, rests and accidentals.",
@@ -24,14 +24,14 @@
     },
     {
       "en": "This checkpoint completes the reading module.",
-      "tr": "Bu geçiş okuma modülünü tamamlar."
+      "tr": "Bu geçiş dersi okuma modülünü tamamlar."
     }
   ],
   "referenceAudio": {
     "kinds": ["S", "KL"],
     "brief": {
-      "en": "Click at ♩=66 with a one-bar count-in. The new line is played only after your try.",
-      "tr": "Bir ölçü girişli ♩=66 klik. Yeni dizi yalnız denemenden sonra çalınır."
+      "en": "Click at ♩=66 with a one-bar count-in. The line you choose is not played.",
+      "tr": "Bir ölçü girişli ♩=66 klik. Seçtiğin dizi çalınmaz."
     }
   },
   "practice": {

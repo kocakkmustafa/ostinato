@@ -36,8 +36,8 @@
       "S"
     ],
     "brief": {
-      "en": "A soft synthesized voice sings do, mi, sol, fa, re and do, each for about two seconds with a rest after. Notes 1–3 are in your comfortable range; notes 4–6 are an octave above or below it. Headphones recommended.",
-      "tr": "Yumuşak bir sentez ses do, mi, sol, fa, re ve do'yu söyler; her biri yaklaşık iki saniye, ardından sus. 1–3. notalar rahat menzilindedir; 4–6. notalar bir oktav üstünde ya da altındadır. Kulaklık önerilir."
+      "en": "A soft synthesized voice sings do, mi, sol, fa, re and do, each for about two seconds with a rest after. Notes 1–3 are in your comfortable range; notes 4–6 are an octave above or below it.",
+      "tr": "Yumuşak bir sentez ses do, mi, sol, fa, re ve do'yu söyler; her biri yaklaşık iki saniye, ardından sus. 1–3. notalar rahat menzilindedir; 4–6. notalar bir oktav üstünde ya da altındadır."
     }
   },
   "practice": {
@@ -79,8 +79,8 @@
   "commonErrors": [
     {
       "error": {
-        "en": "Different note, a step away from the voice.",
-        "tr": "Farklı nota: sesin bir basamak uzağında."
+        "en": "Checklist: your note is a step away from the voice.",
+        "tr": "Kontrol listesi: notan sesin bir basamak uzağında."
       },
       "fix": {
         "en": "Listen to the first second of the note before you join. Then move gently until the two sounds melt.",

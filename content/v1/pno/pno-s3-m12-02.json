@@ -59,7 +59,7 @@
   ],
   "commonErrors": [
     {
-      "error": { "en": "Couldn't hear.", "tr": "Duyamadım." },
+      "error": { "en": "Checklist: the sound does not stop on \"and\".", "tr": "Kontrol listesi: ses \"ve\"de durmuyor." },
       "fix": {
         "en": "The pedal was still down, so the next C4 did not start fresh. Lift the foot fully on \"and\" before the next beat.",
         "tr": "Pedal hâlâ basılıydı, bu yüzden sonraki Do4 yeniden başlamadı. Sonraki vuruştan önce \"ve\"de ayağı tam kaldır."

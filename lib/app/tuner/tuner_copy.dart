@@ -118,7 +118,10 @@ abstract final class TunerCopy {
 
   static const UiCopy start = ('Start with permission', 'İzinle başlat');
   static const UiCopy stop = ('Stop microphone', 'Mikrofonu durdur');
-  static const UiCopy openSettings = ('Open Settings', 'Ayarları aç');
+  static const UiCopy openSettings = (
+    'Open phone settings',
+    'Telefon ayarlarını aç',
+  );
   static const UiCopy phaseIdle = (
     'The tuner is stopped. Start it when you are ready to play.',
     'Akort aleti durdu. Çalmaya hazır olduğunda başlat.',
@@ -136,8 +139,8 @@ abstract final class TunerCopy {
     'Mikrofon izni yok. “İzinle başlat”a dokun, telefon sorunca izin ver. Dersler mikrofonsuz da çalışır.',
   );
   static const UiCopy phaseDeniedPermanent = (
-    'Microphone access is off. You can allow it in Settings.',
-    'Mikrofon erişimi kapalı. Ayarlar’dan izin verebilirsin.',
+    "Microphone access is off. You can allow it in the phone's settings.",
+    'Mikrofon erişimi kapalı. Telefonun ayarlarından izin verebilirsin.',
   );
   static const UiCopy phaseUnsupported = (
     'The tuner supports the built-in microphone only. Change the input, then start again.',

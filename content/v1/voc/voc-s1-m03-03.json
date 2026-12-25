@@ -19,7 +19,7 @@
     },
     {
       "en": "Returning to 1 after a skip shows whether your home note stayed the same.",
-      "tr": "Atlamadan sonra 1'e dönmek, ev sesinin aynı kalıp kalmadığını gösterir."
+      "tr": "Atlamadan sonra 1'e dönmek, ev notanın aynı kalıp kalmadığını gösterir."
     },
     {
       "en": "If a leap feels unsure, go through the steps in your head (do-re-mi), then sing the leap.",
@@ -103,7 +103,7 @@
       },
       "fix": {
         "en": "Your home note drifted. Replay 1 before you start and listen for it at the end.",
-        "tr": "Ev sesin kaymış. Başlamadan 1'i yeniden dinle ve sonda onu ara."
+        "tr": "Ev notan kaymış. Başlamadan 1'i yeniden dinle ve sonda onu ara."
       }
     }
   ],

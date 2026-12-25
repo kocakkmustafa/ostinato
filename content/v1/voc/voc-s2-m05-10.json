@@ -8,7 +8,7 @@
   "explanation": [
     {
       "en": "This checkpoint brings the module together: the triad, the leap to the top do and the way back down.",
-      "tr": "Bu geçiş modülü birleştirir: üçlü, üst do'ya atlama ve geri iniş."
+      "tr": "Bu geçiş dersi modülü birleştirir: üçlü, üst do'ya atlama ve geri iniş."
     },
     {
       "en": "One syllable per click. Breathe before you start; hold the last do for two clicks. A breath is always allowed and never fails the task.",
@@ -22,7 +22,7 @@
       "en": "The app places the arpeggio inside your comfortable range. If a note is not easy, leave it out. If your throat feels tight, stop and rest your voice for 30 minutes.",
       "tr": "Uygulama arpeji rahat menzilinin içine yerleştirir. Bir nota kolay gelmiyorsa onu atla. Boğazın sıkışırsa dur ve sesini 30 dakika dinlendir."
     },
-    { "en": "This checkpoint opens the next module.", "tr": "Bu geçiş sonraki modülü açar." }
+    { "en": "This checkpoint opens the next module.", "tr": "Bu geçiş dersi sonraki modülü açar." }
   ],
   "referenceAudio": {
     "kinds": ["KL", "S"],
@@ -81,7 +81,7 @@
   ],
   "adaptation": {
     "en": "Practise at ♩=60 and ♩=70 first, then take the checkpoint at ♩=80.",
-    "tr": "Önce ♩=60 ve ♩=70'te çalış, sonra geçişi ♩=80'de dene."
+    "tr": "Önce ♩=60 ve ♩=70'te çalış, sonra geçiş dersini ♩=80'de dene."
   },
   "minutes": 10,
   "expertPending": true

@@ -11,7 +11,7 @@
   "explanation": [
     {
       "en": "This checkpoint opens the next module.",
-      "tr": "Bu geçiş sonraki modülü açar."
+      "tr": "Bu geçiş dersi sonraki modülü açar."
     },
     {
       "en": "Bars 1–6 climb through the white-key triads: C, Dm, Em, F, G, Am. Use fingers 1-3-5 throughout.",
@@ -54,7 +54,7 @@
     ],
     "task": {
       "en": "Right hand. Play the ten-bar line with the click at ♩=80. In each bar play three notes bottom to top, then rest on beat 4. In the last bar, hold G5 for two beats. Practise slower first if you like; the checkpoint counts at ♩=80.",
-      "tr": "Sağ el. On ölçülük diziyi ♩=80'de klikle çal. Her ölçüde üç notayı alttan üste çal, sonra 4. vuruşta sus. Son ölçüde Sol5'i iki vuruş tut. İstersen önce yavaş çalış; geçiş ♩=80'de sayılır."
+      "tr": "Sağ el. On ölçülük diziyi ♩=80'de klikle çal. Her ölçüde üç notayı alttan üste çal, sonra 4. vuruşta sus. Son ölçüde Sol5'i iki vuruş tut. İstersen önce yavaş çalış; geçiş dersi ♩=80'de sayılır."
     },
     "hands": {
       "right": "4/4: C4 E4 G4 qr | D4 F4 A4 qr | E4 G4 B4 qr | F4 A4 C5 qr | G4 B4 D5 qr | A4 C5 E5 qr | C4 E4 G4 qr | E4 G4 C5 qr | G4 C5 E5 qr | C5 E5 G5:h"

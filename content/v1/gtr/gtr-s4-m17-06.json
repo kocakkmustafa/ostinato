@@ -7,8 +7,8 @@
   },
   "explanation": [
     {
-      "en": "A sequence repeats one small pattern from each scale note. Here the pattern is a third: play a note, skip one, then start again from the next note.",
-      "tr": "Sekans, küçük bir kalıbı her gam notasından tekrarlar. Burada kalıp üçlüdür: bir nota çal, birini atla, sonra bir sonraki notadan yeniden başla."
+      "en": "A sequence repeats one small pattern from each scale note. Here the pattern is a third: play a note, skip one, play the next, then start again from the note you skipped.",
+      "tr": "Sekans, küçük bir kalıbı her gam notasından tekrarlar. Burada kalıp üçlüdür: bir nota çal, birini atla, sonrakini çal, sonra atladığın notadan yeniden başla."
     },
     {
       "en": "Up: G2–B2, A2–C3, B2–D3, C3–E3, D3–F♯3, E3–G3, F♯3–A3.",

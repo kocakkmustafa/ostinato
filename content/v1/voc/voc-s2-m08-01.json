@@ -67,8 +67,8 @@
   "commonErrors": [
     {
       "error": {
-        "en": "Correct, but the stressed word hardly stands out from the rest.",
-        "tr": "Doğru, ama vurgulu sözcük kalanından pek öne çıkmıyor."
+        "en": "Checklist: the stressed word hardly stands out from the rest.",
+        "tr": "Kontrol listesi: vurgulu sözcük kalanından pek öne çıkmıyor."
       },
       "fix": {
         "en": "Keep the other words easy and a little lighter, and lean into “new” as if you mean it.",
@@ -77,8 +77,8 @@
     },
     {
       "error": {
-        "en": "Correct, but the whole line got louder.",
-        "tr": "Doğru, ama bütün dizi gürleşti."
+        "en": "Checklist: the whole line got louder.",
+        "tr": "Kontrol listesi: bütün dizi gürleşti."
       },
       "fix": {
         "en": "Only one word changes. Sing the first round again, then copy it exactly except for “new”.",

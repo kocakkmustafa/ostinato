@@ -63,8 +63,8 @@
     {
       "error": { "en": "Correct, but early on the eighth.", "tr": "Doğru, ama sekizlikte erken." },
       "fix": {
-        "en": "The long note is cut short. Count the 'and' silently before you sing the eighth.",
-        "tr": "Uzun nota kısalıyor. Sekizliği söylemeden önce 've'yi içinden say."
+        "en": "The long note is cut short. Hold it through the next beat and sing the eighth on the 'and' after it.",
+        "tr": "Uzun nota kısalıyor. Onu sonraki vuruş boyunca tut, sekizliği ardından gelen 've'de söyle."
       }
     },
     {

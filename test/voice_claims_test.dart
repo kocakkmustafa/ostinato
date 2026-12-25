@@ -44,11 +44,18 @@ List<_Text> _lesson(File file) {
     );
   }
 
+  // Shown instead of the task and the goal while the camera is not offered.
+  final without =
+      (d['practice'] as Map)['withoutCamera'] as Map<String, dynamic>?;
   return [
     text('title', d['title']),
     text('goal', d['goal']),
     for (final e in d['explanation'] as List) text('explanation', e),
     text('task', (d['practice'] as Map)['task']),
+    if (without != null) ...[
+      if (without['goal'] != null) text('withoutCamera.goal', without['goal']),
+      text('withoutCamera.task', without['task']),
+    ],
     for (final e in d['selfCheck'] as List? ?? const []) text('selfCheck', e),
   ];
 }
@@ -251,6 +258,14 @@ void main() {
 
   test('no forbidden kind of claim in English', () {
     expect(lessons.length, greaterThan(2000));
+    // The camera lesson has a second goal and task for the closed camera.
+    expect(
+      lessons.map((t) => t.where),
+      containsAll([
+        'voc-s1-m01-02 withoutCamera.goal',
+        'voc-s1-m01-02 withoutCamera.task',
+      ]),
+    );
     expect(english(all), isEmpty);
   });
 

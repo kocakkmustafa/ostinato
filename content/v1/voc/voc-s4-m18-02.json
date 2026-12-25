@@ -36,8 +36,8 @@
       "S"
     ],
     "brief": {
-      "en": "Each note you hold, sung once alone by a soft synthesized voice in your comfortable range. Then a second synthesized voice moves in one-second steps while you hold: over do it sings 3-4-5-3, over mi 5-6-5-4, over sol 1'-7-6-7, and under the last do 5,-6,-7,-6,. Headphones recommended.",
-      "tr": "Tutacağın her nota, rahat menzilinde yumuşak bir sentez sesle önce tek başına bir kez. Sonra sen tutarken ikinci bir sentez ses bir saniyelik adımlarla hareket eder: do üzerinde 3-4-5-3, mi üzerinde 5-6-5-4, sol üzerinde 1'-7-6-7, son do'nun altında 5,-6,-7,-6,. Kulaklık önerilir."
+      "en": "Each note you hold, sung once alone by a soft synthesized voice in your comfortable range. Then a second synthesized voice moves in one-second steps while you hold: over do it sings 3-4-5-3, over mi 5-6-5-4, over sol 1'-7-6-7, and under the last do 5,-6,-7,-6,.",
+      "tr": "Tutacağın her nota, rahat menzilinde yumuşak bir sentez sesle önce tek başına bir kez. Sonra sen tutarken ikinci bir sentez ses bir saniyelik adımlarla hareket eder: do üzerinde 3-4-5-3, mi üzerinde 5-6-5-4, sol üzerinde 1'-7-6-7, son do'nun altında 5,-6,-7,-6,."
     }
   },
   "practice": {
@@ -83,8 +83,8 @@
   "commonErrors": [
     {
       "error": {
-        "en": "Different note: your note drifted toward the other voice.",
-        "tr": "Farklı nota: notan diğer sese doğru kaydı."
+        "en": "Checklist: your note drifted toward the other voice.",
+        "tr": "Kontrol listesi: notan diğer sese doğru kaydı."
       },
       "fix": {
         "en": "Before the hold, hum your note softly and settle on it. Listen to the other voice less and feel your own note more.",

@@ -36,8 +36,8 @@
       "S"
     ],
     "brief": {
-      "en": "The melody alone in your comfortable range, soft synthesized voice, at ♩.=50 and ♩.=35. Then the round: a second synthesized voice starts alone and you enter after two bars; when it finishes, it holds do while you sing your last two bars. Soft original tonic-chord accompaniment with a click on the big beats. Headphones recommended.",
-      "tr": "Ezgi tek başına rahat menzilinde, yumuşak sentez ses, ♩.=50 ve ♩.=35. Sonra kanon: ikinci bir sentez ses tek başına başlar, sen iki ölçü sonra girersin; o bitirince sen son iki ölçünü söylerken do'yu tutar. Yumuşak özgün tonik akor eşliği ve büyük vuruşlarda klik. Kulaklık önerilir."
+      "en": "The melody alone in your comfortable range, soft synthesized voice, at ♩.=50 and ♩.=35. Then the round: a second synthesized voice starts alone and you enter after two bars; when it finishes, it holds do while you sing your last two bars. Soft original tonic-chord accompaniment with a click on the big beats.",
+      "tr": "Ezgi tek başına rahat menzilinde, yumuşak sentez ses, ♩.=50 ve ♩.=35. Sonra kanon: ikinci bir sentez ses tek başına başlar, sen iki ölçü sonra girersin; o bitirince sen son iki ölçünü söylerken do'yu tutar. Yumuşak özgün tonik akor eşliği ve büyük vuruşlarda klik."
     }
   },
   "practice": {
@@ -99,8 +99,8 @@
     },
     {
       "error": {
-        "en": "Different note: you switched to the other voice's line.",
-        "tr": "Farklı nota: diğer sesin partisine geçtin."
+        "en": "Checklist: you switched to the other voice's line.",
+        "tr": "Kontrol listesi: diğer sesin partisine geçtin."
       },
       "fix": {
         "en": "Sing the melody alone once, then the round at ♩.=40, keeping your eyes on your own bar.",

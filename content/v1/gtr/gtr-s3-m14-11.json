@@ -56,7 +56,7 @@
   ],
   "commonErrors": [
     {
-      "error": { "en": "Different: sound still heard during the rest.", "tr": "Farklı: susta ses hâlâ duyuldu." },
+      "error": { "en": "Checklist: the sound goes on during the rest.", "tr": "Kontrol listesi: susta ses sürüyor." },
       "fix": {
         "en": "The last G kept ringing past the cutoff. Lay the side of your strumming hand on the strings on beat 2.",
         "tr": "Son G kesişten sonra da çaldı. 2. vuruşta sağ elinin yanını tellerin üstüne koy."

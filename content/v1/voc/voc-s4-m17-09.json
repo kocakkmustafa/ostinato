@@ -83,8 +83,8 @@
   "commonErrors": [
     {
       "error": {
-        "en": "Correct, but late: the grace note is too long.",
-        "tr": "Doğru, ama geç: süs notası çok uzun."
+        "en": "Checklist: the grace note is too long.",
+        "tr": "Kontrol listesi: süs notası çok uzun."
       },
       "fix": {
         "en": "Think of the grace note as a quick flick into the main note. Put the weight on the second sound.",
@@ -93,8 +93,8 @@
     },
     {
       "error": {
-        "en": "Different note on the main note, a little low.",
-        "tr": "Asıl notada farklı nota, biraz alçak."
+        "en": "Checklist: the main note is a little low.",
+        "tr": "Kontrol listesi: asıl nota biraz alçak."
       },
       "fix": {
         "en": "After a grace note from above, the main note can sag. Replay the figure and hear the main note before you sing.",

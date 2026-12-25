@@ -36,8 +36,8 @@
       "S"
     ],
     "brief": {
-      "en": "An original soft backing on the tonic minor chord in your key, in free time, plus two example phrases on a soft synthesized voice. Headphones recommended.",
-      "tr": "Kişisel tonunda, tonik minör akor üstünde serbest zamanlı özgün yumuşak bir eşlik ve yumuşak sentez sesle iki örnek cümle. Kulaklık önerilir."
+      "en": "An original soft backing on the tonic minor chord in your key, in free time, plus two example phrases on a soft synthesized voice.",
+      "tr": "Kişisel tonunda, tonik minör akor üstünde serbest zamanlı özgün yumuşak bir eşlik ve yumuşak sentez sesle iki örnek cümle."
     }
   },
   "practice": {
@@ -86,12 +86,12 @@
   "commonErrors": [
     {
       "error": {
-        "en": "Different note: outside the pool.",
-        "tr": "Farklı nota: havuzun dışında."
+        "en": "Checklist: a note outside the pool.",
+        "tr": "Kontrol listesi: havuzun dışında bir nota."
       },
       "fix": {
-        "en": "The major mi or ti crept in. Sing the minor pentatonic once over the backing, then start again.",
-        "tr": "Majör mi ya da si karışmış. Eşlik üstünde minör pentatoniği bir kez söyle, sonra yeniden başla."
+        "en": "The major mi or ti crept in. Sing the minor pentatonic once slowly, then start again.",
+        "tr": "Majör mi ya da si karışmış. Minör pentatoniği bir kez yavaşça söyle, sonra yeniden başla."
       }
     },
     {

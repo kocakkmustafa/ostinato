@@ -59,7 +59,7 @@
   "selfCheck": [
     { "en": "I checked the clef before naming each note.", "tr": "Her notayı adlandırmadan önce anahtara baktım." },
     { "en": "I played upper-staff notes with the right hand and lower-staff notes with the left.", "tr": "Üst porte notalarını sağ elle, alt porte notalarını sol elle çaldım." },
-    { "en": "I found middle C on its ledger line in both clefs.", "tr": "Orta Do'yu iki anahtarda da ek çizgisinde buldum." }
+    { "en": "I found middle C on its ledger line.", "tr": "Orta Do'yu ek çizgisinde buldum." }
   ],
   "commonErrors": [
     {

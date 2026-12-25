@@ -40,8 +40,8 @@
       "S"
     ],
     "brief": {
-      "en": "An original twelve-bar shuffle backing on I, IV and V in your key at ♩=80 with a one-bar count-in, plus one example chorus on a soft synthesized voice. Headphones recommended.",
-      "tr": "Kişisel tonunda I, IV ve V üstünde özgün 12 ölçülük shuffle eşlik, bir ölçü sayma girişiyle ♩=80; yumuşak sentez sesle bir örnek tur. Kulaklık önerilir."
+      "en": "An original twelve-bar shuffle backing on I, IV and V in your key at ♩=80 with a one-bar count-in, plus one example chorus on a soft synthesized voice.",
+      "tr": "Kişisel tonunda I, IV ve V üstünde özgün 12 ölçülük shuffle eşlik, bir ölçü sayma girişiyle ♩=80; yumuşak sentez sesle bir örnek tur."
     }
   },
   "practice": {
@@ -95,8 +95,8 @@
   "commonErrors": [
     {
       "error": {
-        "en": "Different note: outside the pool.",
-        "tr": "Farklı nota: havuzun dışında."
+        "en": "Checklist: a note outside the pool.",
+        "tr": "Kontrol listesi: havuzun dışında bir nota."
       },
       "fix": {
         "en": "The major mi slipped in, often over IV. Keep 3 flat; aim for ♭3 or 4 instead.",
@@ -105,8 +105,8 @@
     },
     {
       "error": {
-        "en": "Correct, but early: the chorus ended before bar 12.",
-        "tr": "Doğru, ama erken: tur 12. ölçüden önce bitti."
+        "en": "Checklist: the chorus ended before bar 12.",
+        "tr": "Kontrol listesi: tur 12. ölçüden önce bitti."
       },
       "fix": {
         "en": "You lost a bar in the first line. Count the four I bars 1 to 4 and listen for IV in bar 5.",

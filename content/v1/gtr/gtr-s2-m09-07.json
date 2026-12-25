@@ -26,8 +26,8 @@
   "referenceAudio": {
     "kinds": ["S"],
     "brief": {
-      "en": "One target note per question from B2 to G4, string-model synthesis, replayable.",
-      "tr": "Her soruda Si2 ile Sol4 arasından bir hedef nota, tel modeli sentezi, yeniden dinlenebilir."
+      "en": "Single notes from B2 to G4, recorded earlier or played by someone. Replay each one as often as you need.",
+      "tr": "Si2 ile Sol4 arasından, önceden kaydedilmiş ya da birinin çaldığı tek notalar. Her birini istediğin kadar yeniden dinle."
     }
   },
   "practice": {

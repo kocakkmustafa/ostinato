@@ -543,7 +543,7 @@ void main() {
         await _reach(
           t,
           find.byKey(const Key('stage-open-settings')),
-          'Go to Settings, $tag',
+          'Go to phone settings, $tag',
         );
         await t.ensureVisible(play);
         await t.pump();

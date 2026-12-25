@@ -19,8 +19,8 @@
       "tr": "Perde telinin hemen arkasına bas; telin üstüne ya da aralığın ortasına değil."
     },
     {
-      "en": "Before the next note, lift the finger only enough to release the string; the open E then rings on its own.",
-      "tr": "Sonraki notadan önce parmağı yalnız teli bırakacak kadar kaldır; açık Mi kendiliğinden çalar."
+      "en": "Before the next note, lift the finger only enough to release the string. The open E needs no finger; pluck it like the other notes.",
+      "tr": "Sonraki notadan önce parmağı yalnız teli bırakacak kadar kaldır. Açık Mi için parmak gerekmez; teli diğer notalardaki gibi çek."
     }
   ],
   "referenceAudio": {
@@ -56,7 +56,7 @@
     },
     {
       "error": { "en": "Couldn't hear.", "tr": "Duyamadım." },
-      "fix": { "en": "The fretted string is not pressed fully or is muted by another finger; press closer to the fret and pluck a little firmer.", "tr": "Basılan tel tam basılmıyor ya da başka bir parmak susturuyor; perdeye daha yakın bas ve biraz daha net çek." }
+      "fix": { "en": "The fretted string is not pressed fully or is muted by another finger; press closer to the fret and pluck a little firmer.", "tr": "Basılan tel tam basılmıyor ya da başka bir parmak susturuyor; perdeye daha yakın bas ve biraz daha güçlü çek." }
     }
   ],
   "adaptation": {

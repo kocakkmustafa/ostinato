@@ -667,7 +667,7 @@ void main() {
   group('12. rehearsal lines (no checklist words)', () {
     const timeUp = 'Time is up. Go back and start your practice.';
     const denied =
-        'Camera access is off. You can turn it on in Settings, or go back '
+        'Camera access is off. You can turn it on in the phone\'s settings, or go back '
         'and practise without the mirror.';
     const unavailable =
         'The camera could not start. You can go back and practise without '

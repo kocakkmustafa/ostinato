@@ -68,8 +68,8 @@
     {
       "error": { "en": "Different note: the string is more than 5 cents low.", "tr": "Farklı nota: tel 5 centten fazla alçak." },
       "fix": {
-        "en": "Tune up from below: loosen a little past the note, then tighten slowly to it.",
-        "tr": "Aşağıdan yukarı akort et: notanın biraz altına gevşet, sonra yavaşça notaya kadar ger."
+        "en": "Tighten the string a little at a time until it reaches the note. If you go past it, loosen to just below the note and come up again.",
+        "tr": "Teli notaya ulaşana kadar azar azar ger. Notayı geçersen biraz altına gevşet ve yeniden yukarı çık."
       }
     },
     {
@@ -89,7 +89,7 @@
   ],
   "adaptation": {
     "en": "For a part that did not pass, redo its module checkpoint.",
-    "tr": "Geçmeyen bölüm için ilgili modül geçişini tekrarla."
+    "tr": "Geçmeyen bölüm için ilgili modülün geçiş dersini tekrarla."
   },
   "minutes": 15,
   "expertPending": true

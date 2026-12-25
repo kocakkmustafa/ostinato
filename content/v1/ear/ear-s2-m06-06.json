@@ -30,8 +30,8 @@
   "referenceAudio": {
     "kinds": ["S"],
     "brief": {
-      "en": "Cadence, then six short original melodies in your range; the marked pair plays again before each singing task.",
-      "tr": "Kadans, ardından rahat menzilinde altı kısa özgün ezgi; her söyleme görevinden önce işaretli çift yeniden çalar."
+      "en": "Each question plays a cadence, then two notes, up or down; the drill synthesizes them.",
+      "tr": "Her soru bir kadans, ardından yukarı ya da aşağı iki nota çalar; alıştırma bunları sentezler."
     }
   },
   "practice": {
@@ -71,12 +71,12 @@
   "commonErrors": [
     {
       "error": {
-        "en": "Different answer: the interval was counted from do, not from its own first note.",
-        "tr": "Farklı cevap: aralık kendi ilk notasından değil, do'dan sayıldı."
+        "en": "Different answer: the interval was counted from do, not from its own lower note.",
+        "tr": "Farklı cevap: aralık kendi alt notasından değil, do'dan sayıldı."
       },
       "fix": {
-        "en": "Start counting on the first note you hear: re to mi is one step, so M2.",
-        "tr": "Saymaya duyduğun ilk notadan başla: re'den mi'ye tek basamak, yani B2."
+        "en": "Start counting on the lower of the two notes: re to mi is one step, so M2.",
+        "tr": "Saymaya iki notanın alttakinden başla: re'den mi'ye tek basamak, yani B2."
       }
     },
     {

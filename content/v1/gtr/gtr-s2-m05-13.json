@@ -8,7 +8,7 @@
   "explanation": [
     {
       "en": "This checkpoint opens the next module.",
-      "tr": "Bu geçiş sonraki modülü açar."
+      "tr": "Bu geçiş dersi sonraki modülü açar."
     },
     {
       "en": "The chart uses eight chords: G, C, D, Em, Am, A, E and Dm. Each chord lasts one bar.",
@@ -69,7 +69,7 @@
       "error": { "en": "Couldn't hear.", "tr": "Duyamadım." },
       "fix": {
         "en": "Strum a little firmer and keep the phone about one metre away.",
-        "tr": "Biraz daha net vur ve telefonu yaklaşık bir metre uzakta tut."
+        "tr": "Biraz daha güçlü vur ve telefonu yaklaşık bir metre uzakta tut."
       }
     }
   ],

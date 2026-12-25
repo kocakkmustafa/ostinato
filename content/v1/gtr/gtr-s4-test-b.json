@@ -59,7 +59,7 @@
       "error": { "en": "Different chord: string 2 not heard.", "tr": "Farklı akor: 2. tel duyulmadı." },
       "fix": {
         "en": "In the A-shape, press string 2 down fully and check that no other finger touches it. Redo the A-shape checkpoint.",
-        "tr": "A-şeklinde 2. teli tam bas ve başka bir parmağın ona değmediğine bak. A-şekli geçişini tekrarla."
+        "tr": "A-şeklinde 2. teli tam bas ve başka bir parmağın ona değmediğine bak. A-şekli geçiş dersini tekrarla."
       }
     },
     {
@@ -73,13 +73,13 @@
       "error": { "en": "Couldn't hear.", "tr": "Duyamadım." },
       "fix": {
         "en": "An unplugged electric guitar is quiet. Put the phone 15–20 cm from the strings and pick a little firmer.",
-        "tr": "Amfisiz elektro gitarın sesi kısıktır. Telefonu tellere 15–20 cm uzaklığa koy ve penayla biraz daha net vur."
+        "tr": "Amfisiz elektro gitarın sesi kısıktır. Telefonu tellere 15–20 cm uzaklığa koy ve penayla biraz daha güçlü vur."
       }
     }
   ],
   "adaptation": {
     "en": "For a part that did not pass, redo its module checkpoint.",
-    "tr": "Geçmeyen bölüm için ilgili modül geçişini tekrarla."
+    "tr": "Geçmeyen bölüm için ilgili modülün geçiş dersini tekrarla."
   },
   "minutes": 15,
   "expertPending": true

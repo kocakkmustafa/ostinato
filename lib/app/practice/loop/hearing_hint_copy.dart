@@ -10,8 +10,8 @@ import 'hearing_hint.dart';
 /// `lib/app/app_message_ids.dart` and the 14 catalogs hold the translations.
 abstract final class HearingHintCopy {
   static const UiCopy permission = (
-    "Microphone access is off, so I can't hear you. You can allow it in Settings.",
-    'Mikrofon erişimi kapalı, bu yüzden seni duyamıyorum. Ayarlar’dan izin verebilirsin.',
+    "Microphone access is off, so I can't hear you. You can allow it in the phone's settings.",
+    'Mikrofon erişimi kapalı, bu yüzden seni duyamıyorum. Telefonun ayarlarından izin verebilirsin.',
   );
   static const UiCopy micMode = (
     'Voice Isolation may be filtering your instrument out: set Mic Mode to Standard in Control Center.',
@@ -51,9 +51,12 @@ abstract final class HearingHintCopy {
   );
 
   /// The label of the permission hint's action button. This is the pair the
-  /// app already has for "Open Settings" (see `TunerCopy.openSettings`), so
+  /// app already has for "Open phone settings" (see `TunerCopy.openSettings`), so
   /// it is not part of [all] and has no entry in `hearing-hints.json`.
-  static const UiCopy openSettings = ('Open Settings', 'Ayarları aç');
+  static const UiCopy openSettings = (
+    'Open phone settings',
+    'Telefon ayarlarını aç',
+  );
 
   /// OST-150: the label of the live card's button for the silent-microphone
   /// and noisy-room hints. It names what happens (the run stops, the setup

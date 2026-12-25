@@ -87,8 +87,8 @@
   "commonErrors": [
     {
       "error": {
-        "en": "Correct, but too straight.",
-        "tr": "Doğru, ama fazla düz."
+        "en": "Checklist: the eighths sound too straight.",
+        "tr": "Kontrol listesi: sekizlikler fazla düz duyuluyor."
       },
       "fix": {
         "en": "Say 1-ta-ta aloud and sing on 1 and the last ta. Let the long 'doo' last longer.",
@@ -97,8 +97,8 @@
     },
     {
       "error": {
-        "en": "Correct, but too dotted.",
-        "tr": "Doğru, ama fazla noktalı."
+        "en": "Checklist: the eighths sound too dotted.",
+        "tr": "Kontrol listesi: sekizlikler fazla noktalı duyuluyor."
       },
       "fix": {
         "en": "The short note comes too late and sounds like a dotted rhythm. Sing it right on the last triplet count.",

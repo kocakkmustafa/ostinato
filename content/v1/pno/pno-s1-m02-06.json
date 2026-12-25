@@ -101,8 +101,8 @@
         "tr": "Doğru nota, ama geç."
       },
       "fix": {
-        "en": "You waited too long after the half note. The next note comes right on the next 1.",
-        "tr": "İkilikten sonra fazla bekledin. Sonraki nota tam bir sonraki 1'de gelir."
+        "en": "You waited too long after the half note. Count its two beats; the next note comes right on the next click.",
+        "tr": "İkilikten sonra fazla bekledin. İki vuruşunu say; sonraki nota tam bir sonraki klikte gelir."
       }
     }
   ],

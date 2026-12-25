@@ -57,14 +57,14 @@
     { "en": "The waves were even from start to end.", "tr": "Dalgalar baştan sona eşitti." },
     { "en": "The movement came from my wrist, not from squeezing.", "tr": "Hareket sıkmaktan değil, bileğimden geldi." },
     { "en": "Each note kept sounding for the full 4 seconds.", "tr": "Her nota 4 saniyenin tamamında çalmayı sürdürdü." },
-    { "en": "My vibrato stayed even in speed and width.", "tr": "Vibratomun hızı ve genişliği sabit kaldı." }
+    { "en": "After each push the string came back to the fret pitch.", "tr": "Her itişten sonra tel perde sesine döndü." }
   ],
   "commonErrors": [
     {
       "error": { "en": "Couldn't hear: the note dies before 4 seconds.", "tr": "Duyamadım: nota 4 saniyeden önce sönüyor." },
       "fix": {
         "en": "Pick a little firmer and keep pressing into the fret during the vibrato. Start the waves after the attack.",
-        "tr": "Biraz daha net vur ve vibrato sırasında perdeye basmayı sürdür. Dalgaları ataktan sonra başlat."
+        "tr": "Biraz daha güçlü vur ve vibrato sırasında perdeye basmayı sürdür. Dalgaları ataktan sonra başlat."
       }
     },
     {

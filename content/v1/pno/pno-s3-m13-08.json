@@ -30,8 +30,8 @@
   "referenceAudio": {
     "kinds": ["S", "SE"],
     "brief": {
-      "en": "C | Am | F | G | C | F | G | C as left-hand block chords on beat 1 in close inversions, piano synthesis at ♩=70 and ♩=50, over a soft drum and bass loop.",
-      "tr": "C | Am | F | G | C | F | G | C, sol elde yakın çevrimlerle 1. vuruşta blok akor, piyano sentezi, ♩=70 ve ♩=50, yumuşak davul ve bas döngüsü üstünde."
+      "en": "C | Am | F | G | C | F | G | C as left-hand block chords on beat 1 in close inversions, with a click, at ♩=70 and ♩=50, piano synthesis.",
+      "tr": "C | Am | F | G | C | F | G | C, sol elde yakın çevrimlerle 1. vuruşta blok akor, klikle, ♩=70 ve ♩=50, piyano sentezi."
     }
   },
   "practice": {

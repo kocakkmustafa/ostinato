@@ -81,8 +81,8 @@
     },
     {
       "error": {
-        "en": "Correct, but the last note runs into the rest bar.",
-        "tr": "Doğru, ama son nota sus ölçüsüne taşıyor."
+        "en": "Checklist: the last note runs into the rest bar.",
+        "tr": "Kontrol listesi: son nota sus ölçüsüne taşıyor."
       },
       "fix": {
         "en": "Count the two beats of the last note and stop on the next count.",

@@ -27,8 +27,8 @@
   "referenceAudio": {
     "kinds": [],
     "brief": {
-      "en": "Screen only; after each answer the key's tonic chord plays.",
-      "tr": "Yalnız ekran; her cevaptan sonra tonun tonik akoru çalar."
+      "en": "No sound; each question is shown on the staff.",
+      "tr": "Ses yok; her soru portede gösterilir."
     }
   },
   "practice": {

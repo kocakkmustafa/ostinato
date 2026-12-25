@@ -11,7 +11,7 @@
   "explanation": [
     {
       "en": "This checkpoint opens the next module.",
-      "tr": "Bu geçiş sonraki modülü açar."
+      "tr": "Bu geçiş dersi sonraki modülü açar."
     },
     {
       "en": "Three patterns in a row, left hand alone: bars 1–4 root-fifth-octave on C, F, G, C; bars 5–8 the walking bass; bars 9–16 Alberti on C, F, G, C, C, F, G7, C.",
@@ -19,7 +19,7 @@
     },
     {
       "en": "The checkpoint measures the left hand. The right hand is optional: add a melody of your own afterwards if you like, outside the measured run.",
-      "tr": "Geçiş sol eli ölçer. Sağ el isteğe bağlıdır: istersen ölçülen turdan sonra kendi melodini ekle."
+      "tr": "Geçiş dersi sol eli ölçer. Sağ el isteğe bağlıdır: istersen ölçülen turdan sonra kendi melodini ekle."
     },
     {
       "en": "Bar 8 ends with a half rest. Use it to place the hand for the Alberti: finger 5 on C3, thumb on G3.",
@@ -50,7 +50,7 @@
     ],
     "task": {
       "en": "Play the 16 bars with the left hand along with the click at ♩=80: bars 1–8 in quarters, bars 9–16 in eighths. Practise slower first if you like; the checkpoint counts at ♩=80.",
-      "tr": "16 ölçüyü sol elle ♩=80'de klikle birlikte çal: 1–8. ölçüler dörtlük, 9–16. ölçüler sekizlik. İstersen önce yavaş çalış; geçiş ♩=80'de sayılır."
+      "tr": "16 ölçüyü sol elle ♩=80'de klikle birlikte çal: 1–8. ölçüler dörtlük, 9–16. ölçüler sekizlik. İstersen önce yavaş çalış; geçiş dersi ♩=80'de sayılır."
     },
     "hands": {
       "left": "4/4: C3_:q G3 C4 G3 | F2_:q C3 F3 C3 | G2_:q D3 G3 D3 | C3_:q G3 C4 G3 | C3 D3 E3 G3 | F3 E3 D3 C3 | B2 C3 D3 B2 | C3:h hr | C3:e G3:e E3:e G3:e C3:e G3:e E3:e G3:e | C3:e A3:e F3:e A3:e C3:e A3:e F3:e A3:e | B2:e G3:e D3:e G3:e B2:e G3:e D3:e G3:e | C3:e G3:e E3:e G3:e C3:e G3:e E3:e G3:e | C3:e G3:e E3:e G3:e C3:e G3:e E3:e G3:e | C3:e A3:e F3:e A3:e C3:e A3:e F3:e A3:e | B2:e G3:e F3:e G3:e B2:e G3:e F3:e G3:e | C3:e G3:e E3:e G3:e C3:h"

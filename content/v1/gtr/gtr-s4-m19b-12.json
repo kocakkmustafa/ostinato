@@ -52,7 +52,7 @@
     { "en": "The last note of each lick rang clearly.", "tr": "Her lick'in son notası net çaldı." },
     { "en": "I stayed silent in the rest bars.", "tr": "Sus ölçülerinde sessiz kaldım." },
     { "en": "My eighths had the long-short shuffle feel.", "tr": "Sekizliklerimde uzun-kısa shuffle hissi vardı." },
-    { "en": "My line stayed even and clear at the slow tempo.", "tr": "Çaldığım dizi yavaş tempoda eşit ve net kaldı." }
+    { "en": "My beat stayed steady and every note was clear at the slow tempo.", "tr": "Yavaş tempoda vuruşum sabit kaldı ve her nota net duyuldu." }
   ],
   "commonErrors": [
     {
@@ -73,7 +73,7 @@
       "error": { "en": "Couldn't hear.", "tr": "Duyamadım." },
       "fix": {
         "en": "An unplugged electric guitar is quiet. Put the phone 15–20 cm from the strings and pick a little firmer.",
-        "tr": "Amfisiz elektro gitarın sesi kısıktır. Telefonu tellere 15–20 cm uzaklığa koy ve penayla biraz daha net vur."
+        "tr": "Amfisiz elektro gitarın sesi kısıktır. Telefonu tellere 15–20 cm uzaklığa koy ve penayla biraz daha güçlü vur."
       }
     }
   ],

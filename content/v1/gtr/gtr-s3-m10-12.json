@@ -8,7 +8,7 @@
   "explanation": [
     {
       "en": "This checkpoint joins the riff skills of this module in one original 16-bar piece, all downstrokes.",
-      "tr": "Bu geçiş, bu modülün riff becerilerini özgün 16 ölçülük bir parçada birleştirir; hepsi aşağı pena."
+      "tr": "Bu geçiş dersi, bu modülün riff becerilerini özgün 16 ölçülük bir parçada birleştirir; hepsi aşağı pena."
     },
     {
       "en": "Bars 1–4 and 13–15: palm-muted E5 eighths, opened up for the held chords. Bars 5–7: two eighths and a stop, twice per bar. Bar 8: D5, C5 and a held D5. Bar 16: D5, C5, E5 and a stop.",
@@ -24,7 +24,7 @@
     },
     {
       "en": "This checkpoint opens the next module.",
-      "tr": "Bu geçiş sonraki modülü açar."
+      "tr": "Bu geçiş dersi sonraki modülü açar."
     }
   ],
   "referenceAudio": {
@@ -59,7 +59,7 @@
       }
     },
     {
-      "error": { "en": "Different: sound still heard during the rest.", "tr": "Farklı: susta ses hâlâ duyuldu." },
+      "error": { "en": "The sound goes on during the rest.", "tr": "Susta ses sürüyor." },
       "fix": {
         "en": "Loop bars 5–8 alone at ♩=70. Ease the fretting fingers and bring the palm down at each stop.",
         "tr": "♩=70'te yalnız 5–8. ölçüleri döngüle. Her durakta sol el parmaklarını gevşet ve avucu tellere indir."

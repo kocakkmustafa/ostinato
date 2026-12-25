@@ -3,7 +3,7 @@
   "title": { "en": "Pentatonic speed ladder", "tr": "Pentatonik hız merdiveni" },
   "goal": {
     "en": "Raises the two-octave A minor pentatonic shape from ♩=60 to ♩=100 in steps of 5 while every step stays clean.",
-    "tr": "İki oktavlık La minör pentatonik şeklini, her basamak temiz kalarak 5'er adımla ♩=60'tan ♩=100'e çıkarır."
+    "tr": "İki oktavlık La minör pentatonik şeklini, her basamağı temiz tutarak 5'er adımla ♩=60'tan ♩=100'e çıkarır."
   },
   "explanation": [
     {

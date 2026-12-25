@@ -60,7 +60,7 @@
   ],
   "commonErrors": [
     {
-      "error": { "en": "Different note: the octave is more than 10 cents high.", "tr": "Farklı nota: oktav 10 centten fazla yüksek." },
+      "error": { "en": "On the tuner, the octave is more than 10 cents high.", "tr": "Akort aletinde oktav 10 centten fazla yüksek." },
       "fix": { "en": "Press with less force and do not push the string sideways. Measure again.", "tr": "Daha az kuvvetle bas ve teli yana itme. Yeniden ölç." }
     },
     {

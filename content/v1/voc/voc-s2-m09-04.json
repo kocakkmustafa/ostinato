@@ -30,8 +30,8 @@
   "referenceAudio": {
     "kinds": ["S", "KL"],
     "brief": {
-      "en": "One bar of click, then four generated two-bar melodies on degrees 1–5 in your comfortable range at ♩=70, soft synthesized voice, each followed by two bars of click for your answer.",
-      "tr": "Bir ölçü klik, ardından rahat menzilinde 1–5. derecelerden üretilmiş dört iki ölçülük ezgi, ♩=70, yumuşak sentez ses; her birinin ardından cevabın için iki ölçü klik."
+      "en": "One bar of click, then a generated two-bar melody on degrees 1–5 in your comfortable range at ♩=70, soft synthesized voice; four melodies in all. Each answer comes after a one-bar count-in.",
+      "tr": "Bir ölçü klik, ardından rahat menzilinde 1–5. derecelerden üretilmiş iki ölçülük bir ezgi, ♩=70, yumuşak sentez ses; toplam dört ezgi. Her cevap bir ölçülük giriş sayımından sonra gelir."
     }
   },
   "practice": {

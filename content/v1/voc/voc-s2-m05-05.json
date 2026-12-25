@@ -34,7 +34,7 @@
     "measurement": ["M"],
     "engineSteps": ["A3", "A5"],
     "task": {
-      "en": "Listen to the reference, then sing at ♩=60 on 'la' or 'a'. Give each note two beats and the last do four. Keep the sound going between notes. Sing in your own octave.",
+      "en": "Listen to the reference, then sing at ♩=60 on 'la' or 'ah'. Give each note two beats and the last do four. Keep the sound going between notes. Sing in your own octave.",
       "tr": "Referansı dinle, sonra ♩=60'ta 'la' ya da 'a' ile söyle. Her notaya iki vuruş, son do'ya dört vuruş ver. Notalar arasında sesi sürdür. Kendi oktavında söyle."
     },
     "sequence": "1:h 3:h | 5:h 3:h | 1:w",
@@ -42,8 +42,8 @@
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "Pitch and timing at the level default, and no silent gap between notes in the pitch trace. A breath between notes is not a gap and never fails the task.",
-        "tr": "Perde ve zamanlama seviye varsayılanında; perde izinde notalar arasında sessiz boşluk yok. Notalar arasında alınan nefes boşluk sayılmaz ve görevi asla bozmaz."
+        "en": "Level 2 pitch and timing accuracy, and no silent gap between notes in the pitch trace. A breath between notes is not a gap and never fails the task.",
+        "tr": "Seviye 2 perde ve zamanlama ölçütü; perde izinde notalar arasında sessiz boşluk yok. Notalar arasında alınan nefes boşluk sayılmaz ve görevi asla bozmaz."
       }
     }
   },

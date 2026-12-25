@@ -10,8 +10,8 @@
   },
   "explanation": [
     {
-      "en": "First position covers the open strings and frets 1 to 3, with one finger for each fret.",
-      "tr": "İlk pozisyon açık telleri ve 1–3. perdeleri kapsar; her perde için bir parmak kullanılır."
+      "en": "First position covers the open strings and frets 1 to 4, with one finger for each fret. Here you use the open strings and frets 1 to 3.",
+      "tr": "İlk pozisyon açık telleri ve 1–4. perdeleri kapsar; her perde için bir parmak kullanılır. Burada açık telleri ve 1–3. perdeleri kullanırsın."
     },
     {
       "en": "String 6: E open, F at fret 1, G at fret 3. String 5: A open, B at fret 2, C at fret 3. String 4: D open, E at fret 2, F at fret 3.",
@@ -94,8 +94,8 @@
     },
     {
       "error": {
-        "en": "Different note: a sharp named as a natural note.",
-        "tr": "Farklı nota: diyezli nota doğal nota diye adlandırılmış."
+        "en": "Different note: the fret of a sharp chosen for a natural note.",
+        "tr": "Farklı nota: doğal nota için diyezli bir perde seçilmiş."
       },
       "fix": {
         "en": "Count the frets from the open string. Only E–F and B–C have no sharp between them.",

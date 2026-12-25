@@ -263,7 +263,7 @@ void main() {
     await open(t, rig);
     await tap(t, 'voice-start');
     expect(k('voice-no-mic'), findsOneWidget);
-    expect(find.text('Open Settings'), findsOneWidget);
+    expect(find.text('Open phone settings'), findsOneWidget);
     expect(k('voice-no-mic-start'), findsOneWidget);
   });
 

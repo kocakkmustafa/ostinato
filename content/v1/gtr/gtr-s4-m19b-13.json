@@ -7,12 +7,12 @@
   },
   "explanation": [
     {
-      "en": "Each lick starts with a bend from lessons 6 and 7. The bend is the strongest note of the phrase; the rest of the lick walks down from it.",
-      "tr": "Her lick 6. ve 7. derslerdeki bir bend'le başlar. Bend cümlenin en güçlü notasıdır; lick'in geri kalanı ondan aşağı iner."
+      "en": "Each lick starts with a whole-step bend; in lick 3 you also release it. The bend is the strongest note of the phrase; the rest of the lick walks down from it.",
+      "tr": "Her lick tam ses bir bend'le başlar; 3. lick'te bend'i geri de bırakırsın. Bend cümlenin en güçlü notasıdır; lick'in geri kalanı ondan aşağı iner."
     },
     {
-      "en": "In time, a bend must arrive on the beat. Start the push as you pick, and reach the target before the next eighth.",
-      "tr": "Tempoyla çalarken bend vuruşa yetişmelidir. İtişi penayla birlikte başlat ve hedefe bir sonraki sekizlikten önce ulaş."
+      "en": "In time, a bend has to be quick. Pick on the beat, start the push as you pick, and reach the target before the next eighth.",
+      "tr": "Tempoyla çalarken bend hızlı olmalıdır. Notayı vuruşta penayla çal, itişi aynı anda başlat ve hedefe bir sonraki sekizlikten önce ulaş."
     },
     {
       "en": "Licks 1 and 2 bend a whole step and hold for one beat. Lick 3 bends up and releases over two beats. Lick 4 bends on string 1 over the E7 chord.",
@@ -55,10 +55,10 @@
   "safety": ["Ç", "G1", "G3"],
   "prerequisites": [],
   "selfCheck": [
-    { "en": "Each bend reached the target on the beat.", "tr": "Her bend hedefe vuruşta ulaştı." },
+    { "en": "Each bend reached the target before the next eighth.", "tr": "Her bend hedefe bir sonraki sekizlikten önce ulaştı." },
     { "en": "The note after each bend was not bent.", "tr": "Her bend'den sonraki nota bükülmüş değildi." },
     { "en": "I stayed silent in the rest bars.", "tr": "Sus ölçülerinde sessiz kaldım." },
-    { "en": "My line stayed even and clear at the slow tempo.", "tr": "Çaldığım dizi yavaş tempoda eşit ve net kaldı." }
+    { "en": "My beat stayed steady and every note was clear at the slow tempo.", "tr": "Yavaş tempoda vuruşum sabit kaldı ve her nota net duyuldu." }
   ],
   "commonErrors": [
     {

@@ -63,11 +63,11 @@
       "error": { "en": "Couldn't hear: the trill breaks off.", "tr": "Duyamadım: titreşim kesiliyor." },
       "fix": {
         "en": "Let a little more gentle breath through, or switch to “mm” for now.",
-        "tr": "Biraz daha hafif nefes ver ya da şimdilik “mm”e geç."
+        "tr": "Nazikçe biraz daha fazla nefes ver ya da şimdilik “mm”e geç."
       }
     },
     {
-      "error": { "en": "Different note: the curve goes up but does not come back down.", "tr": "Farklı nota: eğri yükseliyor ama geri inmiyor." },
+      "error": { "en": "On the screen: the curve goes up but does not come back down.", "tr": "Ekranda: eğri yükseliyor ama geri inmiyor." },
       "fix": {
         "en": "Picture the whole shape before you start: up, then straight back home to 1.",
         "tr": "Başlamadan önce bütün biçimi düşün: yukarı, sonra doğrudan 1'e, eve dönüş."

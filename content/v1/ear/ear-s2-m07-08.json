@@ -82,8 +82,8 @@
         "tr": "Farklı cevap: noktalı dörtlük, düz dörtlük yazıldı."
       },
       "fix": {
-        "en": "Count the length: does the sound last into beat 2? Then it needs the dot.",
-        "tr": "Süreyi say: ses 2. vuruşa taşıyor mu? Taşıyorsa nokta gerekir."
+        "en": "Count the length: does the sound last into the next beat and end on its “and”? Then it needs the dot.",
+        "tr": "Süreyi say: ses bir sonraki vuruşa taşıp onun “ve”sinde mi bitiyor? Öyleyse nokta gerekir."
       }
     }
   ],

@@ -94,12 +94,12 @@
     },
     {
       "error": {
-        "en": "Couldn't hear.",
-        "tr": "Duyamadım."
+        "en": "The two keys were not pressed together.",
+        "tr": "İki tuşa birlikte basılmadı."
       },
       "fix": {
-        "en": "Two soft notes together are hard to separate. Play a little louder and press both keys at the same moment.",
-        "tr": "Birlikte çalan iki hafif nota zor ayrılır. Biraz daha güçlü çal, iki tuşa aynı anda bas."
+        "en": "Rest both fingers on their keys first, then press them at the same moment.",
+        "tr": "Önce iki parmağı da tuşlarına yerleştir, sonra aynı anda bas."
       }
     }
   ],
