@@ -208,6 +208,50 @@ void main() {
     expect(ostinatoPianoInBuild, isTrue);
   });
 
+  test('every way into the piano pages asks the switch first', () {
+    final way = RegExp(
+      r'\b(PianoTaskScreen|PianoReadingLines|makePianoLine)\(',
+    );
+    final method = RegExp(r'^  (?:void|Future<\S+) \w+\(', multiLine: true);
+    final ways = <String>{};
+    for (final f in Directory('lib').listSync(recursive: true)) {
+      if (f is! File || !f.path.endsWith('.dart')) continue;
+      // The pages themselves are only reached through the ways found here.
+      if (f.path.startsWith('lib/app/piano/')) continue;
+      final code = f.readAsStringSync();
+      for (final m in way.allMatches(code)) {
+        final before = code.substring(0, m.start);
+        final name = '${f.path} ${m[1]}';
+        ways.add(name);
+        expect(
+          before.substring(method.allMatches(before).last.start),
+          contains('if (!ostinatoPianoInBuild) return'),
+          reason: name,
+        );
+      }
+    }
+    expect(ways, {
+      'lib/app/practice/loop/v1_lesson_reader_screen.dart PianoReadingLines',
+      'lib/app/practice/loop/v1_lesson_reader_screen.dart PianoTaskScreen',
+      'lib/app/test_flow/test_flow_screen.dart PianoTaskScreen',
+      'lib/app/test_flow/test_flow_screen.dart makePianoLine',
+    });
+  });
+
+  test('the page says "synthesizer" while it plays the synthesizer', () {
+    for (final lesson in course) {
+      final task = PianoTask.of(lesson);
+      if (task == null) continue;
+      expect(task.sound, PianoSound.synthesized, reason: lesson.id);
+    }
+    // Whoever brings recordings changes the sound and the label together.
+    final page = File(
+      'lib/app/piano/piano_task_screen.dart',
+    ).readAsStringSync();
+    expect('playClip('.allMatches(page), hasLength(1));
+    expect(page, contains('() => renderDrillSound(sound,'));
+  });
+
   test('no other door leads a piano lesson to the microphone', () {
     // The practice loop runs measured lessons; the piano has none there.
     for (final l in V1CourseCatalog(course, course: 'pno').lessons) {
