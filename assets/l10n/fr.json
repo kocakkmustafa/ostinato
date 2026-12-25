@@ -1664,7 +1664,7 @@
 "181f09892f0ca02b":"La note après une note longue se précipite. Compte à voix haute chaque temps de la note longue.",
 "1dcde1ae00026f11":"En 6/8, une noire pointée remplit un grand temps. Une noire plus une croche en remplit aussi un : long-court.",
 "86d117eca137bab8":"Point de contrôle du déchiffrage",
-"d793558da3d89717":"Deuxième note pas entendue.",
+"d793558da3d89717":"Pas entendue : la deuxième note.",
 "bccd22b9e74e71dc":"Glisse sur la corde 1 de 5 à 7 (A4→B4) lentement, puis joue B4 directement au médiator pour comparer la cible.",
 "f6fb46c585363d67":"Cours de guitare",
 "c7abb382b9457efe":"Les {v0} leçons du cours de guitare, par niveau et par module. Les leçons mesurées écoutent chaque note. Les autres sont des auto-vérifications : tu coches une liste et la leçon est enregistrée comme « travaillée par moi-même », non mesurée. Un module s’ouvre quand le point de contrôle du module précédent est validé ; dans un module, fais les leçons dans l’ordre que tu veux.",
