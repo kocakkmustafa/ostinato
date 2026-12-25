@@ -26,6 +26,8 @@ const _pending = Key('ostinato-membership-pending');
 const _ageSentence = Key('ostinato-membership-age-first');
 const _ageButton = Key('ostinato-membership-age-first-button');
 
+const _yearly = MembershipIntent.purchase(productId: yearly, planId: 'yearly');
+
 class _Panel {
   _Panel(this.t, this.account, this.store, this.server, this.check, this.hub);
 
@@ -792,10 +794,12 @@ void main() {
   // O2-116: the sign-in library reports a renewal without a network as an error
   // of its stream, and hands every later listener the last event again.
   group('the sign-in stream reports an error', () {
-    void fail(_Panel p) => p.account.supabase.auth
+    void fail(_Panel p) =>
+        p.account.supabase.auth
         // ignore: invalid_use_of_internal_member
         .notifyException(AuthRetryableFetchException());
-    void renewed(_Panel p) => p.account.supabase.auth
+    void renewed(_Panel p) =>
+        p.account.supabase.auth
         // ignore: invalid_use_of_internal_member
         .notifyAllSubscribers(AuthChangeEvent.tokenRefreshed);
     Finder reopen(_Panel p) =>
@@ -850,17 +854,36 @@ void main() {
       expect(p.choose, findsNWidgets(2));
     });
 
-    testWidgets('signed out: the plans come back too', (t) async {
-      final p = await _Panel.make(t, signedIn: false);
-      await p.open();
-      await t.pumpAndSettle();
-      fail(p);
-      await t.pumpAndSettle();
-      expect(p.choose, findsNothing);
-      await p.refresh();
-      expect(reopen(p), findsNothing);
-      expect(p.choose, findsNWidgets(2));
-    });
+    for (final when in ['before the page', 'during the load', 'after it']) {
+      testWidgets('signed out, $when: no plan that does nothing; the plans '
+          'come back too', (t) async {
+        final p = await _Panel.make(t, signedIn: false);
+        if (when == 'before the page') {
+          fail(p);
+          await t.pump();
+        }
+        final gate = Completer<void>();
+        if (when == 'during the load') p.store.priceGate = gate;
+        await p.open();
+        if (when == 'during the load') {
+          await t.pump();
+          fail(p);
+          await t.pump();
+          gate.complete();
+        }
+        await t.pumpAndSettle();
+        if (when == 'after it') {
+          expect(p.choose, findsNWidgets(2));
+          fail(p);
+          await t.pumpAndSettle();
+        }
+        expect(reopen(p), findsOneWidget);
+        expect(p.choose, findsNothing);
+        await p.refresh();
+        expect(reopen(p), findsNothing);
+        expect(p.choose, findsNWidgets(2));
+      });
+    }
 
     testWidgets('another person signed in meanwhile: the page stays '
         'closed', (t) async {
@@ -955,6 +978,88 @@ void main() {
       await t.pump(const Duration(minutes: 5));
       renewed(p);
       await t.pumpAndSettle();
+      expect(p.choose, findsNWidgets(2));
+      expect(p.store.bought, isEmpty);
+    });
+
+    for (final fails in [false, true]) {
+      testWidgets('a restore asked for before it ${fails ? 'fails' : 'ends'} '
+          'late: a payment open since then keeps the page', (t) async {
+        final p = await _Panel.make(t);
+        await p.open();
+        await t.pumpAndSettle();
+        final gate = p.store.restoreGate = Completer<void>();
+        await t.tap(find.text('Restore purchases'));
+        await t.pump();
+        fail(p);
+        renewed(p);
+        await t.pumpAndSettle();
+        await t.tap(p.choose.last);
+        await t.pump();
+        expect(p.store.bought, hasLength(1));
+        fails ? gate.completeError(StateError('store')) : gate.complete();
+        // Not pumpAndSettle: the page shows that it is busy.
+        await t.pump();
+        await t.pump();
+        expect(p.canChoose, isFalse);
+        expect(p.canRestore, isFalse);
+        await p.deliver(event(StorePurchaseKind.canceled));
+        expect(p.canChoose, isTrue);
+      });
+    }
+
+    testWidgets('a "Choose" from before it fails late: a payment open since '
+        'then keeps the page', (t) async {
+      final p = await _Panel.make(t);
+      await p.open();
+      await t.pumpAndSettle();
+      final gate = p.check.gate = Completer<void>();
+      await t.tap(p.choose.first);
+      await t.pump();
+      fail(p);
+      renewed(p);
+      await t.pumpAndSettle();
+      p.check.gate = null;
+      await t.tap(p.choose.last);
+      await t.pump();
+      expect(p.store.bought.single.planId, 'yearly');
+      gate.completeError(StateError('offline'));
+      await t.pump();
+      await t.pump();
+      expect(p.canChoose, isFalse);
+      expect(p.store.bought, hasLength(1));
+    });
+
+    for (final (name, signedIn, intent, kept) in [
+      ('signed out, a chosen plan', false, _yearly, true),
+      ('signed out, a restore', false, const MembershipIntent.restore(), true),
+      ('signed in, a chosen plan', true, _yearly, false),
+      ('signed in, a restore', true, const MembershipIntent.restore(), true),
+    ]) {
+      testWidgets('$name: ${kept ? 'still waits' : 'is let go'}', (t) async {
+        final resume = MembershipResume();
+        final p = await _Panel.make(t, signedIn: signedIn);
+        await p.open(resume: resume);
+        await t.pumpAndSettle();
+        resume.hold(intent);
+        fail(p);
+        await t.pumpAndSettle();
+        expect(resume.pending, kept ? same(intent) : isNull);
+      });
+    }
+
+    testWidgets('while the age is stated on the account page: the plan chosen '
+        'before does not pay by itself', (t) async {
+      final p = await _Panel.make(t);
+      await p.open();
+      await t.pumpAndSettle();
+      p.check.answer = NewPurchasePermission.ageRequired;
+      await p.tap(p.choose.last);
+      await p.tap(find.byKey(_ageButton));
+      fail(p);
+      renewed(p);
+      await t.pumpAndSettle();
+      await p.tap(find.byKey(const Key('fake-declare')));
       expect(p.choose, findsNWidgets(2));
       expect(p.store.bought, isEmpty);
     });
