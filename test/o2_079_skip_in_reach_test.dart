@@ -138,8 +138,9 @@ void main() {
 
         // Closed while the page still moves: that is no scroll of the learner.
         page.jumpTo(0);
-        await held(3, WaitStage.actions, steps: 1);
+        await held(3, WaitStage.actions, steps: 2);
         expect(page.pixels, greaterThan(0));
+        expect(page.isScrollingNotifier.value, isTrue);
         await held(null, WaitStage.listening);
         expect(page.pixels, 0);
         await dispose05f(t, rig);
