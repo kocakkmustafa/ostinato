@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../app_theme.dart';
 import '../design/ostinato_theme.dart';
+import '../design/widgets.dart' show FocusRing;
 import '../ui_copy.dart';
 import 'drill_copy.dart';
 import 'drill_generator.dart' show KeyboardFigure;
@@ -37,15 +38,6 @@ final class KeyboardPlaces {
       midi += black(midi + 1) ? 2 : 1;
     }
     return [...under, ...over];
-  }
-
-  /// The key under [at], or null beside the keyboard.
-  int? keyAt(Offset at, Size size) {
-    if (!size.contains(at)) return null;
-    for (final (midi, place) in keys(size).reversed) {
-      if (place.contains(at)) return midi;
-    }
-    return null;
   }
 }
 
@@ -172,8 +164,9 @@ String keyPlace(BuildContext context, int midi) {
   );
 }
 
-/// The keyboard of a piano question. A tap on one of its choices answers; the
-/// buttons under it give the same choices, so a screen reader needs only those.
+/// The keyboard of a piano question. One of its choices answers, by touch
+/// or from a hardware keyboard; the buttons under it give the same choices, so a
+/// screen reader needs only those.
 class DrillKeyboard extends StatelessWidget {
   const DrillKeyboard({
     super.key,
@@ -201,37 +194,54 @@ class DrillKeyboard extends StatelessWidget {
         final size = Size(box.maxWidth, (box.maxWidth / 2.6).clamp(0, 220));
         final places = KeyboardPlaces(figure.first, figure.whites);
         final digit = size.width / figure.whites * 0.46;
-        return GestureDetector(
-          excludeFromSemantics: true,
-          onTapUp: choices.isEmpty || answered
-              ? null
-              : (tap) {
-                  final key = places.keyAt(tap.localPosition, size);
-                  if (key != null && choices.contains(key)) {
-                    onChoose(choices.indexOf(key));
-                  }
-                },
-          child: CustomPaint(
-            key: const Key('drill-piano-keys'),
-            size: size,
-            painter: DrillKeyboardPainter(
-              palette: palette,
-              lowest: figure.first,
-              whites: figure.whites,
-              marked: [?figure.marked],
-              scale: figure.scale,
-              choices: choices,
-              numberStyle: figure.numbered
-                  ? monoText(
-                      size: digit, // boyut-yok: tuşa göre ölçekli
-                      weight: FontWeight.w700,
-                      color: palette.onPrimary,
-                    )
-                  : null,
-              expected: answered ? choices[expected] : null,
-              chosen: answered ? choices[chosen!] : null,
-            ),
+        final drawing = CustomPaint(
+          key: const Key('drill-piano-keys'),
+          size: size,
+          painter: DrillKeyboardPainter(
+            palette: palette,
+            lowest: figure.first,
+            whites: figure.whites,
+            marked: [?figure.marked],
+            scale: figure.scale,
+            choices: choices,
+            numberStyle: figure.numbered
+                ? monoText(
+                    size: digit, // boyut-yok: tuşa göre ölçekli
+                    weight: FontWeight.w700,
+                    color: palette.onPrimary,
+                  )
+                : null,
+            expected: answered ? choices[expected] : null,
+            chosen: answered ? choices[chosen!] : null,
           ),
+        );
+        if (choices.isEmpty || answered) return drawing;
+        return Stack(
+          children: [
+            drawing,
+            // The black keys come last: they lie over the white ones and take
+            // the touch there.
+            for (final (midi, place) in places.keys(size))
+              if (choices.contains(midi))
+                Positioned.fromRect(
+                  rect: place,
+                  child: Material(
+                    type: MaterialType.transparency,
+                    child: FocusRing(
+                      child: InkWell(
+                        key: Key('drill-piano-key-$midi'),
+                        excludeFromSemantics: true,
+                        onTap: () => onChoose(choices.indexOf(midi)),
+                      ),
+                    ),
+                  ),
+                )
+              else if (KeyboardPlaces.black(midi))
+                Positioned.fromRect(
+                  rect: place,
+                  child: const AbsorbPointer(child: SizedBox.expand()),
+                ),
+          ],
         );
       },
     );

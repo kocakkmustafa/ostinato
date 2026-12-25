@@ -638,8 +638,8 @@ abstract final class DrillCopy {
   static const UiCopy pedalMiddle = ('The middle one', 'Ortadaki');
   static const UiCopy pedalRight = ('The right one', 'Sağdaki');
   static const UiCopy pedalDoes = (
-    'What does the sustain pedal do inside the piano?',
-    'Uzatma pedalı piyanonun içinde ne yapar?',
+    'What does the sustain pedal do inside the instrument?',
+    'Uzatma pedalı çalgının içinde ne yapar?',
   );
   static const UiCopy pedalLifts = (
     'It lifts all the dampers, so the strings keep ringing',

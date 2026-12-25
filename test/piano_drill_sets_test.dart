@@ -4,6 +4,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart'
     show ExternalLibrary;
 import 'package:flutter_test/flutter_test.dart';
@@ -448,7 +449,7 @@ void main() {
   });
 
   group('keyboard', () {
-    test('every point belongs to the key drawn there', () {
+    test('the keys lie where a real keyboard has them', () {
       const size = Size(320, 120);
       // From F4: a black key on the left edge would be E♯, so there is none.
       const from5 = KeyboardPlaces(65, 10);
@@ -456,15 +457,12 @@ void main() {
       expect(keys, [for (var m = 65; m <= 82; m++) m]);
       // From D4 the C♯ beside it shows half.
       const from2 = KeyboardPlaces(62, 8);
-      expect(from2.keyAt(const Offset(1, 5), size), 61);
-      expect(from2.keyAt(const Offset(1, 100), size), 62);
-      expect(from2.keyAt(const Offset(-1, 5), size), isNull);
-      for (final (midi, place) in from5.keys(size)) {
-        // The last black key shows half: only that half can be touched.
-        final shown = place.intersect(Offset.zero & size);
-        final low = Offset(shown.center.dx, shown.bottom - 2);
-        expect(from5.keyAt(low, size), midi);
-      }
+      final at2 = {for (final (m, r) in from2.keys(size)) m: r};
+      expect(at2.keys.where((m) => m < 62), [61]);
+      expect(at2[61]!.left, isNegative);
+      expect(at2[61]!.right, isPositive);
+      // Black keys come last; D♯5 shows half on the right.
+      expect(from2.keys(size).last.$1, 75);
     });
 
     testWidgets('a tap on a key answers, a tap beside the choices does not', (
@@ -500,6 +498,54 @@ void main() {
       expect(find.text('Key ${q.answer + 1} · ${q.expected}'), findsOneWidget);
       // The answer stands.
       await tester.tapAt(on(f.choices[(q.answer + 1) % 4]));
+      await tester.pumpAndSettle();
+      expect(_session(tester).chosen, q.answer);
+    });
+
+    testWidgets('a black key over a choice takes the touch', (tester) async {
+      _view(tester, const Size(400, 900));
+      await _open(tester, _white);
+      final f = _session(tester).current.figure! as KeyboardFigure;
+      final box = tester.getRect(find.byKey(const Key('drill-piano-keys')));
+      final keys = {
+        for (final (m, r) in KeyboardPlaces(f.first, f.whites).keys(box.size))
+          m: r,
+      };
+      final black = keys.keys.firstWhere(
+        (m) =>
+            KeyboardPlaces.black(m) &&
+            keys[m]!.left > 0 &&
+            (f.choices.contains(m - 1) || f.choices.contains(m + 1)),
+      );
+      final white = f.choices.contains(black - 1) ? black - 1 : black + 1;
+      final over = keys[black]!.intersect(keys[white]!).center;
+      await tester.tapAt(box.topLeft + over);
+      await tester.pumpAndSettle();
+      expect(_session(tester).answered, isFalse);
+    });
+
+    testWidgets('a hardware keyboard reaches and answers with a key', (
+      tester,
+    ) async {
+      _view(tester, const Size(400, 900));
+      await _open(tester, _white);
+      final q = _session(tester).current;
+      final f = q.figure! as KeyboardFigure;
+      final key = find.byKey(Key('drill-piano-key-${f.choices[q.answer]}'));
+      bool focused() => find
+          .descendant(of: key, matching: find.byType(Focus))
+          .evaluate()
+          .any(
+            (e) => Focus.of(
+              tester.element(find.byWidget((e.widget as Focus).child)),
+            ).hasPrimaryFocus,
+          );
+      for (var i = 0; i < 30 && !focused(); i++) {
+        await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+        await tester.pump();
+      }
+      expect(focused(), isTrue);
+      await tester.sendKeyEvent(LogicalKeyboardKey.enter);
       await tester.pumpAndSettle();
       expect(_session(tester).chosen, q.answer);
     });
