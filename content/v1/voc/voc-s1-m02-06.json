@@ -99,8 +99,8 @@
         "tr": "Farklı nota, biraz yüksek."
       },
       "fix": {
-        "en": "You corrected too far. Aim for half the change you made.",
-        "tr": "Fazla düzelttin. Yaptığın değişikliğin yarısını hedefle."
+        "en": "The line ran above the middle of the bar. Think the note a touch lower. If you corrected too far, aim for half the change you made.",
+        "tr": "Çizgi çubuğun ortasının üstünde kaldı. Notayı biraz daha aşağıda düşün. Fazla düzelttiysen yaptığın değişikliğin yarısını hedefle."
       }
     },
     {

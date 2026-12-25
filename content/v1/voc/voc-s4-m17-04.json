@@ -14,8 +14,8 @@
       "tr": "Koşu, basamakla ilerleyen bir melismadır. Burada dokuz nota tek bir 'a'yı paylaşır: 1-2-3-4-5-4-3-2-1."
     },
     {
-      "en": "Each note is an eighth: two notes per click. The run is connected, but every note must still be heard on its own.",
-      "tr": "Her nota bir sekizliktir: her kliğe iki nota. Koşu bağlıdır ama her nota yine de tek başına duyulmalıdır."
+      "en": "The first eight notes are eighths: two notes per click. The last 1 lasts two clicks. The run is connected, but every note must still be heard on its own.",
+      "tr": "İlk sekiz nota sekizliktir: her kliğe iki nota. Sondaki 1, iki klik sürer. Koşu bağlıdır ama her nota yine de tek başına duyulmalıdır."
     },
     {
       "en": "Keep the sound small, like singing to someone next to you. A big sound makes a fast run heavy and blurred.",

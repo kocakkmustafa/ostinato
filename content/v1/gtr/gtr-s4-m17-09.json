@@ -16,7 +16,7 @@
     },
     {
       "en": "There are two four-bar phrases. The first ends on A3 and sounds open, like a question. The second ends on G3, the home note.",
-      "tr": "Dört ölçülük iki cümle var. İlki La3'te biter ve soru gibi açık kalır. İkincisi merkez nota Sol3'te biter."
+      "tr": "Dört ölçülük iki cümle var. İlki La3'te biter ve soru gibi açık kalır. İkincisi ev notası Sol3'te biter."
     },
     {
       "en": "Rhythm: quarter notes, with a half note at the end of bar 2 and whole notes in bars 4 and 8. Let those long notes ring their full length.",
@@ -60,7 +60,7 @@
     },
     {
       "error": { "en": "Correct note, but early.", "tr": "Doğru nota, ama erken." },
-      "fix": { "en": "You moved on before the long notes ended. Count all four beats in bars 4 and 8.", "tr": "Uzun notalar bitmeden devam ettin. 4. ve 8. ölçülerde dört vuruşun hepsini say." }
+      "fix": { "en": "You moved on before the long notes ended. Count both beats of the half note in bar 2 and all four beats in bar 4.", "tr": "Uzun notalar bitmeden devam ettin. 2. ölçüdeki ikiliğin iki vuruşunu ve 4. ölçüde dört vuruşun hepsini say." }
     }
   ],
   "adaptation": {

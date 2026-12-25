@@ -50,7 +50,7 @@
   "prerequisites": [],
   "selfCheck": [
     { "en": "The bass on beat 1 was clearer than the strums.", "tr": "1. vuruştaki bas, vuruşlardan daha belirgindi." },
-    { "en": "The new chord sounded on beat 1.", "tr": "Yeni akor 1. vuruşta çaldı." },
+    { "en": "The bass of the new chord sounded on beat 1.", "tr": "Yeni akorun bas notası 1. vuruşta çaldı." },
     { "en": "My strumming stayed even at the slow tempo.", "tr": "Vuruşum yavaş tempoda eşit kaldı." }
   ],
   "commonErrors": [

@@ -34,8 +34,8 @@
   "referenceAudio": {
     "kinds": ["SE", "S", "KL"],
     "brief": {
-      "en": "Single notes from your comfortable range for parts 1 and 3; click at ♩=70 for the scale; an original soft chord accompaniment with click for the melody. Headphones recommended.",
-      "tr": "1. ve 3. bölümler için rahat menzilinden tek notalar; gam için ♩=70'te klik; ezgi için klikli özgün yumuşak akor eşliği. Kulaklık önerilir."
+      "en": "Single notes from your comfortable range for parts 1 and 3; click at ♩=70 for the scale; an original soft chord accompaniment with click for the melody.",
+      "tr": "1. ve 3. bölümler için rahat menzilinden tek notalar; gam için ♩=70'te klik; ezgi için klikli özgün yumuşak akor eşliği."
     }
   },
   "practice": {
@@ -82,7 +82,7 @@
   ],
   "adaptation": {
     "en": "For a part that did not pass, redo its module checkpoint, then retake only that part.",
-    "tr": "Geçmeyen bölüm için ilgili modül geçişini tekrarla, sonra yalnız o bölümü yeniden dene."
+    "tr": "Geçmeyen bölüm için ilgili modülün geçiş dersini tekrarla, sonra yalnız o bölümü yeniden dene."
   },
   "minutes": 15,
   "expertPending": true

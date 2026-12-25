@@ -40,8 +40,8 @@
       "S"
     ],
     "brief": {
-      "en": "An original twelve-bar backing on I, IV and V in your key at ♩=70 and ♩=55 with a one-bar count-in, and the melody on a soft synthesized voice. Headphones recommended.",
-      "tr": "Kişisel tonunda I, IV ve V üstünde özgün 12 ölçülük eşlik, bir ölçü sayma girişiyle ♩=70 ve ♩=55; ezgi yumuşak sentez sesle. Kulaklık önerilir."
+      "en": "An original twelve-bar backing on I, IV and V in your key at ♩=70 and ♩=55 with a one-bar count-in, and the melody on a soft synthesized voice.",
+      "tr": "Kişisel tonunda I, IV ve V üstünde özgün 12 ölçülük eşlik, bir ölçü sayma girişiyle ♩=70 ve ♩=55; ezgi yumuşak sentez sesle."
     }
   },
   "practice": {
@@ -137,8 +137,8 @@
     }
   ],
   "adaptation": {
-    "en": "Sing only the first line, bars 1–4, three times with the backing, then the whole form.",
-    "tr": "Önce eşlikle yalnız ilk satırı, 1–4. ölçüleri, üç kez söyle; sonra bütün biçimi."
+    "en": "Sing only the first line, bars 1–4, three times, then the whole form.",
+    "tr": "Önce yalnız ilk satırı, 1–4. ölçüleri, üç kez söyle; sonra bütün biçimi."
   },
   "minutes": 15,
   "expertPending": true

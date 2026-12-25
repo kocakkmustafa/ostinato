@@ -79,7 +79,8 @@ Not shown to anybody, and so not in the table: `pass.text`, `commonErrors`, `ada
 | T1 | My neck and throat stayed loose. | s1-m01-03 |
 | H5 | I felt no dizziness. | s1-m01-03 |
 | M2 | The screen draws your pitch as a line. | s1-m01-04 |
-| H9 | I sang without straining. | s1-m01-04 +178 |
+| H9 | I sang without straining. | s1-m01-04 +177 |
+| H9 | I spoke without straining. | s1-m02-02 |
 | M2 | The screen draws your pitch as a curve. | s1-m01-05 |
 | M1 | The app only counts your slides; look at the shape yourself: up first, then back down. | s1-m01-05 |
 | T1 | Avoid a hard click in the throat at the start, and avoid a big puff of air before the tone. | s1-m01-06 |
@@ -271,6 +272,7 @@ Not shown to anybody, and so not in the table: `pass.text`, `commonErrors`, `ada
 | M5 | Read the passage the screen shows. | s3-m14-08 +4 |
 | M3 | The app moves the lesson into your personal key. | s3-m14-09 +4 |
 | M5 | The screen shows the words under the notes with the breath marks. | s3-m14-09 +1 |
+| M5 | The small commas on the screen show places to breathe. | s3-m14-08 |
 | M1 | Sings four short original phrases and ends each one gently, with the last note within 35 cents. | s3-m14-10 |
 | H9 | A note that needs a push, a lifted chin or a tight throat is outside your range today. | s4-m15-01 |
 | M8 | The app never scores how high or how low you go, and it does not sort voices into types. | s4-m15-01 |

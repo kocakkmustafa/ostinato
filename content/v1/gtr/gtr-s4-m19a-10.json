@@ -18,7 +18,7 @@
       "tr": "Dayanarak vuruş: parmak telin içinden geçerek çeker ve bir kalın tele dayanıp durur."
     },
     {
-      "en": "The rest stroke pushes the string toward the top of the guitar. The tone is fuller and louder; use it for melody notes.",
+      "en": "The rest stroke pushes the string in toward the body of the guitar. The tone is fuller and louder; use it for melody notes.",
       "tr": "Dayanarak vuruş teli gövdeye doğru iter. Ton daha dolgun ve gürdür; melodi notalarında kullan."
     },
     {
@@ -87,11 +87,11 @@
   "commonErrors": [
     {
       "error": {
-        "en": "Different: the rest stroke hardly stands out.",
-        "tr": "Farklı: dayanarak vuruş pek öne çıkmıyor."
+        "en": "Checklist: the rest stroke hardly stands out.",
+        "tr": "Kontrol listesi: dayanarak vuruş pek öne çıkmıyor."
       },
       "fix": {
-        "en": "The rest stroke is too shallow. Push the string slightly toward the top before it leaves the finger.",
+        "en": "The rest stroke is too shallow. Push the string slightly in toward the body of the guitar before it leaves the finger.",
         "tr": "Dayanarak vuruş çok yüzeysel. Tel parmaktan çıkmadan önce onu gövdeye doğru hafifçe it."
       }
     },

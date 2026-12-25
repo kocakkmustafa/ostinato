@@ -22,8 +22,8 @@
       "tr": "Hızlı notaları eşit ve hafif tut; uzun notalar şarkı söylesin. Çizgi bir cümlenin içinde hiç durmaz."
     },
     {
-      "en": "Breathe at the marks, and anywhere else you need to. In bars 2 and 6 the mark comes right after the tied note, before the eighths. Take an easy breath, not a big one. The passage ends on low ♭7, a half close; the lesson continues in the book. Let a long note go after six seconds at the latest and breathe; it still counts.",
-      "tr": "İşaretli yerlerde ve ihtiyaç duyduğun her yerde nefes al. 2. ve 6. ölçülerde işaret bağlı notanın hemen ardından, sekizliklerden önce gelir. Büyük değil, rahat bir nefes al. Bölüm alttaki ♭7'de, yarım bir duruşla biter; ders kitapta devam eder. Uzun bir notayı en geç altı saniye sonra bırak ve nefes al; yine sayılır."
+      "en": "Breathe at the marks, and anywhere else you need to. In bars 2 and 6 you can breathe right after the tied note, before the eighths. Take an easy breath, not a big one. The passage ends on low ♭7, a half close; the lesson continues in the book. Let a long note go after six seconds at the latest and breathe; it still counts.",
+      "tr": "İşaretli yerlerde ve ihtiyaç duyduğun her yerde nefes al. 2. ve 6. ölçülerde bağlı notanın hemen ardından, sekizliklerden önce nefes alabilirsin. Büyük değil, rahat bir nefes al. Bölüm alttaki ♭7'de, yarım bir duruşla biter; ders kitapta devam eder. Uzun bir notayı en geç altı saniye sonra bırak ve nefes al; yine sayılır."
     },
     {
       "en": "The app moves the passage into your personal key. Sing on 'ah'. If the throat tightens or you get tired, end the lesson for today.",
@@ -36,8 +36,8 @@
       "S"
     ],
     "brief": {
-      "en": "The selected passage from the Ostinato edition in your comfortable range, soft synthesized voice on 'ah', at ♩=72 and ♩=55, over a soft accompaniment with a click. Headphones recommended.",
-      "tr": "Ostinato baskısından seçilen bölüm rahat menzilinde, 'a' ile yumuşak sentez ses, ♩=72 ve ♩=55; klikli yumuşak eşlikle. Kulaklık önerilir."
+      "en": "The selected passage from the Ostinato edition in your comfortable range, soft synthesized voice on 'ah', at ♩=72 and ♩=55, over a soft accompaniment with a click.",
+      "tr": "Ostinato baskısından seçilen bölüm rahat menzilinde, 'a' ile yumuşak sentez ses, ♩=72 ve ♩=55; klikli yumuşak eşlikle."
     }
   },
   "practice": {
@@ -95,8 +95,8 @@
         "tr": "Doğru, ama hızlı notalarda erken."
       },
       "fix": {
-        "en": "Feel the first note of each group on its click. Sing that bar at ♩=55, then return to ♩=72.",
-        "tr": "Her grubun ilk notasını kendi kliğinde hisset. O ölçüyü ♩=55'te söyle, sonra ♩=72'ye dön."
+        "en": "Each group of quick notes starts halfway between two clicks, not on a click. Hear the click, then sing them. Practise that bar at ♩=55, then return to ♩=72.",
+        "tr": "Her hızlı nota grubu kliğin üstünde değil, iki kliğin tam ortasında başlar. Kliği duy, sonra söyle. O ölçüyü ♩=55'te çalış, sonra ♩=72'ye dön."
       }
     },
     {

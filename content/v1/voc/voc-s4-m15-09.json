@@ -39,8 +39,8 @@
       "S"
     ],
     "brief": {
-      "en": "Single notes starting at your speaking pitch, moving by half steps down, then up; soft vocal or sine tone.",
-      "tr": "Konuşma perdenden başlayan tek notalar, yarım ses adımlarla önce aşağı, sonra yukarı; yumuşak vokal ya da sinüs tını."
+      "en": "Single notes starting at your speaking pitch, moving by half steps in today's direction, down or up; soft vocal or sine tone.",
+      "tr": "Konuşma perdenden başlayan tek notalar, yarım ses adımlarla bugünün yönünde, aşağı ya da yukarı; yumuşak vokal ya da sinüs tını."
     }
   },
   "practice": {
@@ -110,8 +110,8 @@
     }
   ],
   "adaptation": {
-    "en": "Find only the low limit today and the high limit on another day.",
-    "tr": "Bugün yalnız alt sınırı, başka bir gün üst sınırı bul."
+    "en": "If today feels like too much, stop here and measure on another day.",
+    "tr": "Bugün fazla gelirse burada dur ve başka bir gün ölç."
   },
   "minutes": 10,
   "expertPending": true

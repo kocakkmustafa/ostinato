@@ -31,7 +31,7 @@
     "kinds": ["S"],
     "brief": {
       "en": "B♭, B and C as A-shape barre chords, each strummed and then plucked string by string, slowly.",
-      "tr": "A-şekli barre ile B♭, B ve C; her biri vurulur, sonra tel tel yavaşça çekilir."
+      "tr": "A-şekli barre ile B♭, B ve C; her biri taranır, sonra tel tel yavaşça çekilir."
     }
   },
   "practice": {
@@ -39,7 +39,7 @@
     "engineSteps": ["A4"],
     "task": {
       "en": "Strum B♭ four times, then B four times, then C four times, in your own time. Then pluck each chord string by string from string 5; listen to each string yourself. With the ring-finger option, pluck strings 5 to 2.",
-      "tr": "Kendi hızında B♭'yi dört kez, sonra B'yi dört kez, sonra C'yi dört kez vur. Sonra her akoru 5. telden başlayarak tel tel çek; her teli kendin dinle. Yüzük parmağı seçeneğinde 5. telden 2. tele kadar çek."
+      "tr": "Kendi hızında B♭'yi dört kez, sonra B'yi dört kez, sonra C'yi dört kez tara. Sonra her akoru 5. telden başlayarak tel tel çek; her teli kendin dinle. Yüzük parmağı seçeneğinde 5. telden 2. tele kadar çek."
     },
     "sequence": "B♭ | B♭ | B♭ | B♭ | B | B | B | B | C | C | C | C",
     "pass": { "levelDefault": true }

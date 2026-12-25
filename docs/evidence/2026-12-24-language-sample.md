@@ -2,6 +2,8 @@
 
 Written 2026-12-25 by Claude (acc4). Every reader was one of our own fresh reading sessions that wrote none of the texts. **No outside person took part, and none is claimed.**
 
+Round 3, the last draw, its result and the repairs after it: `2026-12-25-language-sample-round-3.md`.
+
 ## Rule (written before anything was drawn)
 
 - Frame: every lesson file in `content/v1/{gtr,ear,voc,pno}/` (745 files at the draw of round 2).

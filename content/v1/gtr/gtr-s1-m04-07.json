@@ -3,7 +3,7 @@
   "title": { "en": "Changing Em to Am", "tr": "Em'den Am'ye geçiş" },
   "goal": {
     "en": "Changes between Em and Am at least 15 times in 60 seconds with every string ringing.",
-    "tr": "Em ile Am arasında 60 saniyede en az 15 kez, bütün teller çalarak geçer."
+    "tr": "Em ile Am arasında 60 saniyede en az 15 kez, bütün telleri çınlatarak geçer."
   },
   "explanation": [
     {
@@ -35,7 +35,7 @@
     "engineSteps": ["A3", "A4"],
     "task": {
       "en": "Strum Em, then Am, once each. Change back and forth for 60 seconds. Count a change yourself when every string of the new chord rings.",
-      "tr": "Em'i, sonra Am'yi birer kez vur. 60 saniye boyunca ileri geri geç. Yeni akorun bütün telleri tınladığında geçişi kendin say."
+      "tr": "Em'i, sonra Am'yi birer kez tara. 60 saniye boyunca ileri geri geç. Yeni akorun bütün telleri tınladığında geçişi kendin say."
     },
     "pass": {
       "levelDefault": false,
@@ -50,7 +50,7 @@
   "prerequisites": [],
   "selfCheck": [
     { "en": "Fingers 2 and 3 moved together as one block.", "tr": "2. ve 3. parmak tek blok olarak birlikte hareket etti." },
-    { "en": "Every string of the chord rang when I plucked them one by one.", "tr": "Akorun tellerini tek tek çekince hepsi çaldı." },
+    { "en": "Every string of each new chord rang.", "tr": "Her yeni akorun bütün telleri çaldı." },
     { "en": "My shoulders and fretting hand stayed loose.", "tr": "Omuzlarım ve sol elim gevşek kaldı." }
   ],
   "commonErrors": [
@@ -71,7 +71,7 @@
   ],
   "adaptation": {
     "en": "Change without strumming for 30 seconds, looking at the fingers, then add the strum.",
-    "tr": "30 saniye vurmadan, parmaklarına bakarak geç; sonra vuruşu ekle."
+    "tr": "30 saniye akoru taramadan, parmaklarına bakarak geç; sonra vuruşu ekle."
   },
   "legacy": "V: guitar.journey.chords.two_chord_changes",
   "minutes": 10,

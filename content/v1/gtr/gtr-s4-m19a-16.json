@@ -15,15 +15,15 @@
     },
     {
       "en": "Find the home note first: the last note of the melody. The bass of the home chord is your main bass note; use an open string (E2, A2 or D3) when it fits.",
-      "tr": "Önce ana notayı bul: ezginin son notası. Ana akorun bası senin temel bas notandır; uyduğunda açık tel kullan (Mi2, La2 ya da Re3)."
+      "tr": "Önce ev notasını bul: ezginin son notası. Ev akorunun bası senin temel bas notandır; uyduğunda açık tel kullan (Mi2, La2 ya da Re3)."
     },
     {
       "en": "The task lists one chord for each bar. Play the root of that chord with the thumb on beat 1, in the low register (strings 6–4).",
       "tr": "Görev metni her ölçü için bir akor verir. O akorun kökünü 1. vuruşta başparmakla, pes bölgede (6–4. teller) çal."
     },
     {
-      "en": "Keep the bass below the melody and simple. One note per bar is enough; add a second on the middle beat only where the melody holds a long note.",
-      "tr": "Bası melodinin altında ve sade tut. Ölçü başına bir nota yeter; ikinci notayı yalnız melodinin uzun nota tuttuğu yerde orta vuruşa ekle."
+      "en": "Keep the bass below the melody and simple. One note per bar is enough; add a second on the middle beat only where the melody holds a long note. In bar 8 the root and the melody note are the same D3, so play it once.",
+      "tr": "Bası melodinin altında ve sade tut. Ölçü başına bir nota yeter; ikinci notayı yalnız melodinin uzun nota tuttuğu yerde orta vuruşa ekle. 8. ölçüde kök ile melodi notası aynı Re3'tür; onu bir kez çal."
     },
     {
       "en": "Play melody alone, then bass alone, then both. Only the melody alone is measured. The melody stays louder than the bass.",
@@ -87,8 +87,8 @@
         "tr": "Doğru, ama geç."
       },
       "fix": {
-        "en": "The thumb waits for the melody. Place the bass on beat 1 and let the melody note join it.",
-        "tr": "Başparmak melodiyi bekliyor. Bası 1. vuruşa yerleştir, melodi notası ona katılsın."
+        "en": "The next melody note comes late. Loop that bar with the bar before it at ♩=55, then play the whole melody again.",
+        "tr": "Sonraki ezgi notası geç geliyor. O ölçüyü bir önceki ölçüyle ♩=55'te döngüle, sonra ezginin tamamını yeniden çal."
       }
     },
     {
@@ -97,8 +97,8 @@
         "tr": "Duyamadım."
       },
       "fix": {
-        "en": "The bass covers the melody. Play the bass lighter and the melody with rest stroke.",
-        "tr": "Bas melodiyi örtüyor. Bası daha hafif, melodiyi dayanarak vuruşla çal."
+        "en": "The melody is too soft. Play it with rest stroke and keep the phone close.",
+        "tr": "Ezgi çok zayıf. Onu dayanarak vuruşla çal ve telefonu yakın tut."
       }
     }
   ],

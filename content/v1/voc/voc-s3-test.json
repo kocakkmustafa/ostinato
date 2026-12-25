@@ -34,8 +34,8 @@
   "referenceAudio": {
     "kinds": ["SE", "S", "KL"],
     "brief": {
-      "en": "Click at ♩=76 for the minor scale and arpeggio; a slow click and an original soft accompaniment for the register part; click only for sight-singing, with the line not played before you try it; an original soft chord accompaniment with click for parts 4 and 5. Headphones recommended.",
-      "tr": "Minör gam ve arpej için ♩=76'da klik; register bölümü için yavaş klik ve özgün yumuşak eşlik; deşifre için yalnız klik, dizi sen denemeden önce çalınmaz; 4. ve 5. bölümler için klikli özgün yumuşak akor eşliği. Kulaklık önerilir."
+      "en": "Click at ♩=76 for the minor scale and arpeggio; a slow click and an original soft accompaniment for the register part; click only for sight-singing, with the line not played before you try it; an original soft chord accompaniment with click for parts 4 and 5.",
+      "tr": "Minör gam ve arpej için ♩=76'da klik; register bölümü için yavaş klik ve özgün yumuşak eşlik; deşifre için yalnız klik, dizi sen denemeden önce çalınmaz; 4. ve 5. bölümler için klikli özgün yumuşak akor eşliği."
     }
   },
   "practice": {
@@ -82,7 +82,7 @@
   ],
   "adaptation": {
     "en": "For a part that did not pass, redo its module checkpoint, then retake only that part.",
-    "tr": "Geçmeyen bölüm için ilgili modül geçişini tekrarla, sonra yalnız o bölümü yeniden dene."
+    "tr": "Geçmeyen bölüm için ilgili modülün geçiş dersini tekrarla, sonra yalnız o bölümü yeniden dene."
   },
   "repertoire": "Part 5 pool: Nicola Vaccai, Metodo pratico, Lesson I (see voc-s3-m14-09); Giuseppe Concone, Op. 9 No. 1 (see voc-s3-m14-08); or Greensleeves or God Rest You Merry, Gentlemen (see voc-s3-m12-09 and 10). Sources stand in those lessons. Public domain, legal review pending. Degrees, personal key, accompaniment and tempo by Ostinato.",
   "minutes": 15,

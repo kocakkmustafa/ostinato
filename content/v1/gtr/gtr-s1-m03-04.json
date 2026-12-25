@@ -57,7 +57,7 @@
   ],
   "commonErrors": [
     {
-      "error": { "en": "Different: sound still heard during the rest.", "tr": "Farklı: susta ses hâlâ duyuldu." },
+      "error": { "en": "Checklist: the sound goes on during the rest.", "tr": "Kontrol listesi: susta ses sürüyor." },
       "fix": {
         "en": "Touch the string on the rest beat itself, not later. A light touch is enough.",
         "tr": "Teli tam sus vuruşunda durdur, sonra değil. Hafif bir dokunuş yeter."

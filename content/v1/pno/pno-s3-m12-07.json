@@ -61,7 +61,7 @@
   ],
   "commonErrors": [
     {
-      "error": { "en": "Different note on the first beat of a bar.", "tr": "Ölçünün ilk vuruşunda farklı nota." },
+      "error": { "en": "Checklist: the old chord still sounds over the new bass.", "tr": "Kontrol listesi: eski akor yeni basın üstünde hâlâ çınlıyor." },
       "fix": {
         "en": "The old chord was still ringing over the new bass. Lift the foot right after the new bass note sounds.",
         "tr": "Eski akor yeni basın üstünde hâlâ çınlıyordu. Yeni bas notası çalar çalmaz ayağı kaldır."

@@ -30,8 +30,8 @@
   "referenceAudio": {
     "kinds": ["S"],
     "brief": {
-      "en": "Do, then six generated four-note motifs on degrees 1–6 in your comfortable range, soft synthesized voice. Each motif can be replayed once.",
-      "tr": "Do, ardından rahat menzilinde 1–6. derecelerden üretilmiş altı dört notalık motif, yumuşak sentez ses. Her motif bir kez yeniden dinlenebilir."
+      "en": "Do, then six generated four-note motifs on degrees 1–5 in your comfortable range, soft synthesized voice. You can replay each motif as often as you like.",
+      "tr": "Do, ardından rahat menzilinde 1–5. derecelerden üretilmiş altı dört notalık motif, yumuşak sentez ses. Her motifi istediğin kadar yeniden dinleyebilirsin."
     }
   },
   "practice": {

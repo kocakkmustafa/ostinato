@@ -15,8 +15,8 @@
       "tr": "Dört cümle iki çift hâlinde gelir. Her çiftte sözcükler aynıdır, vurgu büyük harfle gösterilen farklı bir sözcüktedir."
     },
     {
-      "en": "Sing every sentence on your comfortable do, in an easy speaking rhythm. With the pitch fixed, only loudness carries the stress.",
-      "tr": "Her cümleyi rahat do'nda, rahat bir konuşma ritmiyle söyle. Perde sabit kalınca vurguyu yalnız gürlük taşır."
+      "en": "Sing every sentence on your comfortable do, in an easy speaking rhythm. The pitch stays the same, so here you show the stress with loudness.",
+      "tr": "Her cümleyi rahat do'nda, rahat bir konuşma ritmiyle söyle. Perde aynı kalır; burada vurguyu gürlükle gösterirsin."
     },
     {
       "en": "Give the stressed word a small lift and keep the other words easy and a little lighter. The lift is still your comfortable voice.",
@@ -66,8 +66,8 @@
   "commonErrors": [
     {
       "error": {
-        "en": "Correct, but the first word is the loudest even when the stress comes later.",
-        "tr": "Doğru, ama vurgu sonra gelse de ilk sözcük en gür."
+        "en": "Checklist: the first word is the loudest even when the stress comes later.",
+        "tr": "Kontrol listesi: vurgu sonra gelse de ilk sözcük en gür."
       },
       "fix": {
         "en": "Start each sentence lightly. Ask yourself the question it answers, then sing the answer.",
@@ -76,8 +76,8 @@
     },
     {
       "error": {
-        "en": "Correct, but the stressed word hardly stands out from the rest.",
-        "tr": "Doğru, ama vurgulu sözcük kalanından pek öne çıkmıyor."
+        "en": "Checklist: the stressed word hardly stands out from the rest.",
+        "tr": "Kontrol listesi: vurgulu sözcük kalanından pek öne çıkmıyor."
       },
       "fix": {
         "en": "Make the other words lighter instead of pushing the stressed one.",

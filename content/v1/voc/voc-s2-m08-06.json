@@ -72,7 +72,7 @@
   "safety": ["Ç", "V1", "V3", "V4"],
   "prerequisites": [],
   "selfCheck": [
-    { "en": "I breathed at the marks and wherever else I needed to.", "tr": "İşaretlerde ve ihtiyaç duyduğum her yerde nefes aldım." },
+    { "en": "I breathed at the places I chose and wherever else I needed to.", "tr": "Seçtiğim yerlerde ve ihtiyaç duyduğum her yerde nefes aldım." },
     { "en": "No phrase ran out of breath.", "tr": "Hiçbir cümlede nefesim tükenmedi." },
     { "en": "Each note after a breath started on time.", "tr": "Nefesten sonraki her nota zamanında başladı." },
     { "en": "I sang without straining.", "tr": "Zorlamadan söyledim." }
@@ -90,12 +90,12 @@
     },
     {
       "error": {
-        "en": "Correct, but a silence fell where nothing was marked.",
-        "tr": "Doğru, ama işaret olmayan bir yerde sessizlik oldu."
+        "en": "On the pitch line: a gap where you had planned no breath.",
+        "tr": "Perde çizgisinde: nefes planlamadığın bir yerde boşluk var."
       },
       "fix": {
-        "en": "Your plan needs one more breath. Add a mark at the end of the phrase before that spot.",
-        "tr": "Planın bir nefes daha istiyor. O yerden önceki cümle sonuna bir işaret ekle."
+        "en": "Your plan needs one more breath. Add it at the end of the phrase before that spot.",
+        "tr": "Planın bir nefes daha istiyor. Onu o yerden önceki cümle sonuna ekle."
       }
     },
     {

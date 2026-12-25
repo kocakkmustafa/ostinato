@@ -93,12 +93,12 @@
     },
     {
       "error": {
-        "en": "Couldn't hear the fall.",
-        "tr": "Düşüşü duyamadım."
+        "en": "Checklist: the fall is missing.",
+        "tr": "Kontrol listesi: düşüş yok."
       },
       "fix": {
         "en": "The sound stopped before it could fall. Keep a little air flowing while the pitch drops.",
-        "tr": "Ses düşemeden kesildi. Perde inerken biraz havayı akıtmaya devam et."
+        "tr": "Ses düşemeden kesildi. Perde inerken biraz hava akıtmaya devam et."
       }
     }
   ],

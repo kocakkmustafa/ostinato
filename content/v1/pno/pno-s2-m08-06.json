@@ -60,7 +60,7 @@
   ],
   "commonErrors": [
     {
-      "error": { "en": "Different note, one white key away.", "tr": "Farklı nota, bir beyaz tuş ötede." },
+      "error": { "en": "Different note, in the other direction.", "tr": "Farklı nota, ters yönde." },
       "fix": {
         "en": "One hand moved the same way as the other. Say \"out\" while the hands move away from C4 and \"in\" on the way back.",
         "tr": "Bir el ötekiyle aynı yöne gitti. Eller Do4'ten uzaklaşırken \"dışarı\", dönüşte \"içeri\" de."

@@ -61,8 +61,8 @@
   "commonErrors": [
     {
       "error": {
-        "en": "Different note: the f hum goes sharp.",
-        "tr": "Farklı nota: f mırıldanması tizleşiyor."
+        "en": "On the pitch line: the f hum goes sharp.",
+        "tr": "Perde çizgisinde: f mırıldanması tizleşiyor."
       },
       "fix": {
         "en": "Start the strong hum from the soft one's note. Think “more sound”, not “higher”.",
@@ -71,8 +71,8 @@
     },
     {
       "error": {
-        "en": "Correct, but p and f are almost equally loud.",
-        "tr": "Doğru, ama p ile f neredeyse aynı gürlükte."
+        "en": "Checklist: p and f are almost equally loud.",
+        "tr": "Kontrol listesi: p ile f neredeyse aynı gürlükte."
       },
       "fix": {
         "en": "Make the soft hum softer rather than the strong one stronger.",

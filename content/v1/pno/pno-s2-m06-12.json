@@ -11,7 +11,7 @@
   "explanation": [
     {
       "en": "This checkpoint opens the next module.",
-      "tr": "Bu geçiş sonraki modülü açar."
+      "tr": "Bu geçiş dersi sonraki modülü açar."
     },
     {
       "en": "You play four scales, each hand separately: C, G and F major, then A harmonic minor.",
@@ -54,7 +54,7 @@
     ],
     "task": {
       "en": "Play the four scales in order, right hand then left hand, along with the click at ♩=80. Practise slower first if you like; the checkpoint counts at ♩=80.",
-      "tr": "Dört gamı sırayla, önce sağ sonra sol elle, ♩=80'de klikle birlikte çal. İstersen önce yavaş çalış; geçiş ♩=80'de sayılır."
+      "tr": "Dört gamı sırayla, önce sağ sonra sol elle, ♩=80'de klikle birlikte çal. İstersen önce yavaş çalış; geçiş dersi ♩=80'de sayılır."
     },
     "hands": {
       "right": "C4 D4 E4 F4 | G4 A4 B4 C5 | B4 A4 G4 F4 | E4 D4 C4:h | wr | wr | wr | wr | wr | wr | G4 A4 B4 C5 | D5 E5 F♯5 G5 | F♯5 E5 D5 C5 | B4 A4 G4:h | wr | wr | wr | wr | wr | wr | F4 G4 A4 B♭4 | C5 D5 E5 F5 | E5 D5 C5 B♭4 | A4 G4 F4:h | wr | wr | wr | wr | wr | wr | A4 B4 C5 D5 | E5 F5 G♯5 A5 | G♯5 F5 E5 D5 | C5 B4 A4:h | wr | wr | wr | wr | wr",

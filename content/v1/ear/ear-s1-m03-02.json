@@ -60,15 +60,15 @@
         "tr": "Doğru, ama sekizlikten dörtlüğe dönerken erken."
       },
       "fix": {
-        "en": "After the quick claps, wait one full beat; the quarter feels slow on purpose.",
-        "tr": "Hızlı alkışlardan sonra tam bir vuruş bekle; dörtlük bilerek yavaş gelir."
+        "en": "After the quick claps, clap the quarter on the next click, then give it one full beat; it feels slow on purpose.",
+        "tr": "Hızlı alkışlardan sonra dörtlüğü bir sonraki klikte alkışla, sonra ona tam bir vuruş ver; dörtlük bilerek yavaş gelir."
       }
     },
     {
       "error": { "en": "Couldn't hear.", "tr": "Duyamadım." },
       "fix": {
         "en": "Some quick claps were too soft; clap the eighths as firmly as the quarters.",
-        "tr": "Bazı hızlı alkışlar çok yumuşak kaldı; sekizlikleri de dörtlükler kadar net alkışla."
+        "tr": "Bazı hızlı alkışlar çok yumuşak kaldı; sekizlikleri de dörtlükler kadar güçlü alkışla."
       }
     }
   ],

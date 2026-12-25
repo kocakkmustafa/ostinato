@@ -57,7 +57,7 @@
   ],
   "commonErrors": [
     {
-      "error": { "en": "Correct note, but too short.", "tr": "Doğru nota, ama çok kısa." },
+      "error": { "en": "Checklist: the note is too short.", "tr": "Kontrol listesi: nota çok kısa." },
       "fix": {
         "en": "A hand is resting on the string. Keep both hands clear until the next note.",
         "tr": "Bir el tele dayanıyor. Sonraki notaya kadar iki eli de telden uzak tut."

@@ -50,7 +50,7 @@
   "selfCheck": [
     { "en": "The high note was always two frets above the low note.", "tr": "Tiz nota hep pes notanın iki perde yukarısındaydı." },
     { "en": "The string in between stayed silent.", "tr": "Aradaki tel sessiz kaldı." },
-    { "en": "My line matched the reference at the slow tempo.", "tr": "Dizim yavaş tempoda referansla aynıydı." }
+    { "en": "My notes sounded the same as the reference.", "tr": "Notalarım referansla aynı duyuldu." }
   ],
   "commonErrors": [
     {

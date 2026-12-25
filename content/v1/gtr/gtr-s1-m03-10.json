@@ -8,7 +8,7 @@
   "explanation": [
     {
       "en": "This checkpoint brings the module together: quarters, eighths, half notes, rests and a tie.",
-      "tr": "Bu geçiş modülü birleştirir: dörtlük, sekizlik, ikilik, sus ve bir bağ."
+      "tr": "Bu geçiş dersi modülü birleştirir: dörtlük, sekizlik, ikilik, sus ve bir bağ."
     },
     {
       "en": "The line uses three open strings: bars 1–2 on A2, bars 3–5 on D3, bars 6–8 on G3.",
@@ -24,7 +24,7 @@
     },
     {
       "en": "This checkpoint opens the next module.",
-      "tr": "Bu geçiş sonraki modülü açar."
+      "tr": "Bu geçiş dersi sonraki modülü açar."
     }
   ],
   "referenceAudio": {
@@ -40,7 +40,7 @@
     "engineSteps": ["A2", "A3"],
     "task": {
       "en": "Play the eight bars with the click at ♩=72. Practise at a slower tempo first if you need to; the checkpoint passes at ♩=72.",
-      "tr": "Klikle ♩=72'de sekiz ölçüyü çal. Gerekirse önce daha yavaş tempoda çalış; geçiş ♩=72'de geçilir."
+      "tr": "Klikle ♩=72'de sekiz ölçüyü çal. Gerekirse önce daha yavaş tempoda çalış; geçiş dersi ♩=72'de geçilir."
     },
     "sequence": "4/4: q q q q | ee ee q qr | h q qr | ee q q q~ | q q h | ee ee ee q | q qr ee q | w",
     "tempo": { "open": 72, "target": 72 },
@@ -59,7 +59,7 @@
       }
     },
     {
-      "error": { "en": "Different: sound still heard during the rest.", "tr": "Farklı: susta ses hâlâ duyuldu." },
+      "error": { "en": "The sound goes on during the rest.", "tr": "Susta ses sürüyor." },
       "fix": {
         "en": "Stop the string with a light touch exactly on the rest beat.",
         "tr": "Teli tam sus vuruşunda hafif bir dokunuşla durdur."

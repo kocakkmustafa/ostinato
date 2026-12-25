@@ -12,8 +12,8 @@
       "tr": "Önce yönü duy: yukarı, aşağı ya da aynı; Seviye 1'deki konturlar gibi."
     },
     {
-      "en": "Then the size: a step (the next line or space) or a skip (one line or space in between).",
-      "tr": "Sonra büyüklüğü: basamak mı (bir sonraki çizgi ya da aralık), atlama mı (arada bir çizgi ya da aralık)?"
+      "en": "Then the size: a step (the next line or space), a skip (one line or space in between) or a wider leap.",
+      "tr": "Sonra büyüklüğü: basamak mı (bir sonraki çizgi ya da aralık), atlama mı (arada bir çizgi ya da aralık), yoksa daha geniş bir sıçrama mı?"
     },
     {
       "en": "Sing the notes back in your head as degrees: do-re-mi, mi-re-do, do-mi-sol.",
@@ -60,8 +60,8 @@
         "tr": "Farklı cevap: ikinci nota bir basamak yüksek."
       },
       "fix": {
-        "en": "Count the steps from the first note in your head: re is one step up, mi two.",
-        "tr": "İlk notadan basamakları içinden say: re bir basamak, mi iki basamak yukarıdadır."
+        "en": "Count the steps from the first note in your head: from do, re is one step up, mi two.",
+        "tr": "İlk notadan basamakları içinden say: do'dan re bir basamak, mi iki basamak yukarıdadır."
       }
     },
     {

@@ -8,7 +8,7 @@
   "explanation": [
     {
       "en": "This checkpoint opens the Level 2 test.",
-      "tr": "Bu geçiş Seviye 2 testini açar."
+      "tr": "Bu geçiş dersi Seviye 2 testini açar."
     },
     {
       "en": "Part 1, echo: the app plays three new two-bar melodies at ♩=70. Sing each one back with its notes and rhythm, in your own octave.",
@@ -30,8 +30,8 @@
   "referenceAudio": {
     "kinds": ["SE", "S", "KL"],
     "brief": {
-      "en": "Part 1: three generated two-bar melodies on degrees 1–5 at ♩=70 over the click, each followed by two bars for your answer. Part 2: the Ode to Joy theme in your comfortable range at ♩=90, over an original simple chord accompaniment (I, IV, V). Headphones recommended.",
-      "tr": "1. bölüm: ♩=70'te klik üzerinde 1–5. derecelerden üretilmiş üç iki ölçülük ezgi; her birinin ardından cevabın için iki ölçü. 2. bölüm: Neşeye Övgü teması rahat menzilinde ♩=90'da, özgün basit akor eşliğiyle (I, IV, V). Kulaklık önerilir."
+      "en": "Part 1: three generated two-bar melodies on degrees 1–5 at ♩=70 over the click, each followed by two bars for your answer. Part 2: the Ode to Joy theme in your comfortable range at ♩=90, over an original simple chord accompaniment (I, IV, V).",
+      "tr": "1. bölüm: ♩=70'te klik üzerinde 1–5. derecelerden üretilmiş üç iki ölçülük ezgi; her birinin ardından cevabın için iki ölçü. 2. bölüm: Neşeye Övgü teması rahat menzilinde ♩=90'da, özgün basit akor eşliğiyle (I, IV, V)."
     }
   },
   "practice": {

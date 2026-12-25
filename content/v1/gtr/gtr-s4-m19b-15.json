@@ -88,8 +88,8 @@
   "commonErrors": [
     {
       "error": {
-        "en": "Correct, but the levels are too close.",
-        "tr": "Doğru, ama düzeyler birbirine çok yakın."
+        "en": "Checklist: the levels are too close.",
+        "tr": "Kontrol listesi: düzeyler birbirine çok yakın."
       },
       "fix": {
         "en": "Make p softer rather than f harder. A very light p leaves room for the other two levels.",
@@ -113,7 +113,7 @@
       },
       "fix": {
         "en": "Your p is too soft for an unplugged guitar. Play it a little firmer and keep the phone 15–20 cm from the strings.",
-        "tr": "p'n amfisiz gitar için fazla hafif. Biraz daha net çal ve telefonu tellere 15–20 cm uzaklıkta tut."
+        "tr": "p düzeyin amfisiz gitar için fazla hafif. Biraz daha güçlü çal ve telefonu tellere 15–20 cm uzaklıkta tut."
       }
     }
   ],

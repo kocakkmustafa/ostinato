@@ -11,7 +11,7 @@
   "explanation": [
     {
       "en": "This checkpoint opens the next module.",
-      "tr": "Bu geçiş sonraki modülü açar."
+      "tr": "Bu geçiş dersi sonraki modülü açar."
     },
     {
       "en": "Ten notes come in random order, all between do and sol in your key. Some are close together, some a little further apart.",
@@ -48,7 +48,7 @@
     ],
     "task": {
       "en": "Listen to each of 10 notes and sing it back in your own octave for about two seconds. The checkpoint counts all 10 notes.",
-      "tr": "10 notanın her birini dinle ve kendi oktavında yaklaşık iki saniye geri söyle. Geçiş 10 notanın hepsini sayar."
+      "tr": "10 notanın her birini dinle ve kendi oktavında yaklaşık iki saniye geri söyle. Geçiş dersi 10 notanın hepsini sayar."
     },
     "pass": {
       "levelDefault": false,

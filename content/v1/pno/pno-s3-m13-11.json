@@ -3,7 +3,7 @@
   "title": { "en": "An unseen lead sheet", "tr": "Görülmemiş lead sheet" },
   "goal": {
     "en": "Reads a new eight-bar lead sheet at sight and plays the melody with the chord roots once at ♩=66, with only one new note starting at a time.",
-    "tr": "Yeni bir sekiz ölçülük lead sheet'i ilk görüşte okur ve melodiyi akor kökleriyle, her an yalnız bir yeni nota başlayarak ♩=66'da bir kez çalar."
+    "tr": "Yeni bir sekiz ölçülük lead sheet'i ilk görüşte okur ve melodiyi akor kökleriyle, her an yalnız bir yeni nota başlatarak ♩=66'da bir kez çalar."
   },
   "explanation": [
     {

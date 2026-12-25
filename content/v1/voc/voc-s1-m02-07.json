@@ -81,8 +81,8 @@
   "commonErrors": [
     {
       "error": {
-        "en": "Correct, but late: the slide took too long.",
-        "tr": "Doğru, ama geç: kaydırma çok uzun sürdü."
+        "en": "On the pitch line: the slide took too long.",
+        "tr": "Perde çizgisinde: kaydırma çok uzun sürdü."
       },
       "fix": {
         "en": "Start closer to the target, about a half step below, and move quickly.",

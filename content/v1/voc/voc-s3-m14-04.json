@@ -7,8 +7,8 @@
   },
   "explanation": [
     {
-      "en": "An accent (>) gives one note a little more weight at its start. The note right after it goes back to your easy volume.",
-      "tr": "Vurgu (>) bir notanın başına biraz daha ağırlık verir. Hemen sonraki nota rahat gürlüğüne geri döner."
+      "en": "An accent (>) gives one note a little more weight at its start. The next note without a mark goes back to your easy volume.",
+      "tr": "Vurgu (>) bir notanın başına biraz daha ağırlık verir. Sonraki işaretsiz nota rahat gürlüğüne geri döner."
     },
     {
       "en": "Make the accent with a little more air, not with a tighter throat or a hard click at the start.",
@@ -55,8 +55,8 @@
   "prerequisites": [],
   "selfCheck": [
     {
-      "en": "The note after each accent went back to my easy volume.",
-      "tr": "Her vurgudan sonraki nota rahat gürlüğüme döndü."
+      "en": "After each accent, the next note without a mark went back to my easy volume.",
+      "tr": "Her vurgudan sonraki işaretsiz nota rahat gürlüğüme döndü."
     },
     {
       "en": "My throat stayed easy on the accents.",
@@ -71,8 +71,8 @@
   "commonErrors": [
     {
       "error": {
-        "en": "Correct, but the accent hardly stands out from the notes around it.",
-        "tr": "Doğru, ama vurgu çevresindeki notalardan pek öne çıkmıyor."
+        "en": "Checklist: the accent hardly stands out from the notes around it.",
+        "tr": "Kontrol listesi: vurgu çevresindeki notalardan pek öne çıkmıyor."
       },
       "fix": {
         "en": "Make the other notes a little lighter instead of making the accent bigger.",
@@ -81,8 +81,8 @@
     },
     {
       "error": {
-        "en": "Correct, but the whole line got louder.",
-        "tr": "Doğru, ama bütün dizi gürleşti."
+        "en": "Checklist: the whole line got louder.",
+        "tr": "Kontrol listesi: bütün dizi gürleşti."
       },
       "fix": {
         "en": "Return to your easy volume right after each accent. Only one note per bar gets the extra air.",

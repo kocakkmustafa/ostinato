@@ -65,8 +65,8 @@
   "commonErrors": [
     {
       "error": {
-        "en": "Correct, but the pitch wobbles at the vowel changes.",
-        "tr": "Doğru, ama ünlü geçişlerinde perde oynuyor."
+        "en": "On the pitch line: the note wobbles at the vowel changes.",
+        "tr": "Perde çizgisinde: ünlü geçişlerinde nota oynuyor."
       },
       "fix": {
         "en": "Slow the change down. Let the mouth move gently from one shape to the next while the breath keeps flowing.",

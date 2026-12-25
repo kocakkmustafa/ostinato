@@ -3,12 +3,12 @@
   "title": { "en": "Musicianship checkpoint", "tr": "Müzisyenlik geçişi" },
   "goal": {
     "en": "Completes recognition, dictation and four-bar sight-singing at the checkpoint standard.",
-    "tr": "Tanıma, dikte ve dört ölçü deşifreyi geçiş ölçütünde yapar."
+    "tr": "Tanıma, dikte ve dört ölçü deşifreyi geçiş dersinin ölçütünde yapar."
   },
   "explanation": [
     {
       "en": "This checkpoint has three parts: 6 recognition questions, 2 dictations and matching a line to its staff. Sight-singing is your own check.",
-      "tr": "Bu geçişin üç bölümü var: 6 tanıma sorusu, 2 dikte ve bir satırı portesiyle eşleştirme. Deşifreyi kendin kontrol edersin."
+      "tr": "Bu geçiş dersinin üç bölümü var: 6 tanıma sorusu, 2 dikte ve bir satırı portesiyle eşleştirme. Deşifreyi kendin kontrol edersin."
     },
     {
       "en": "Recognition mixes major and minor triads with key signatures (C, G, F).",

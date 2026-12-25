@@ -41,11 +41,11 @@
   "selfCheck": [
     { "en": "I made no sound on the rests.", "tr": "Suslarda hiç ses çıkarmadım." },
     { "en": "I kept counting through the rests.", "tr": "Suslarda saymayı sürdürdüm." },
-    { "en": "The clap after each rest came on its click.", "tr": "Her sustan sonraki alkış kendi kliğine denk geldi." }
+    { "en": "The clap after the quarter rest came on its click.", "tr": "Dörtlük sustan sonraki alkış kendi kliğine denk geldi." }
   ],
   "commonErrors": [
     {
-      "error": { "en": "Different: a clap was heard on a rest.", "tr": "Farklı: susta alkış duyuldu." },
+      "error": { "en": "Checklist: you clapped on a rest.", "tr": "Kontrol listesi: susta alkışladın." },
       "fix": {
         "en": "Whisper 'sh' on each rest; it keeps your hands still.",
         "tr": "Her susta fısıltıyla 'şş' de; ellerin böylece durur."

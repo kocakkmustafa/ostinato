@@ -71,8 +71,8 @@
   "commonErrors": [
     {
       "error": {
-        "en": "Correct, but the sound drops between notes.",
-        "tr": "Doğru, ama ses notalar arasında düşüyor."
+        "en": "On the pitch line: a gap between the notes.",
+        "tr": "Perde çizgisinde: notalar arasında boşluk var."
       },
       "fix": {
         "en": "Keep the air flowing as you change note. Sing the line once on a hum, then open to the vowel.",

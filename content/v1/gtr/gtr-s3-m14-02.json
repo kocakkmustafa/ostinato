@@ -3,7 +3,7 @@
   "title": { "en": "Am7, Em7 and Dm7", "tr": "Am7, Em7 ve Dm7" },
   "goal": {
     "en": "Plays Am7, Em7 and Dm7 with every string ringing and names the added seventh in each.",
-    "tr": "Am7, Em7 ve Dm7'yi bütün teller çalarak çalar ve her birine eklenen yediliyi adlandırır."
+    "tr": "Am7, Em7 ve Dm7'yi bütün telleri çınlatarak çalar ve her birine eklenen yediliyi adlandırır."
   },
   "explanation": [
     {
@@ -71,7 +71,7 @@
       "error": { "en": "Different chord: string 5 also heard.", "tr": "Farklı akor: 5. tel de duyuldu." },
       "fix": {
         "en": "Dm7 starts on string 4. Aim the pick at string 4 before you strum.",
-        "tr": "Dm7 4. telden başlar. Vurmadan önce penayı 4. tele hizala."
+        "tr": "Dm7 4. telden başlar. Taramadan önce penayı 4. tele hizala."
       }
     }
   ],

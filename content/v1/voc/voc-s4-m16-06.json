@@ -5,8 +5,8 @@
     "tr": "Blues perdeleri"
   },
   "goal": {
-    "en": "Sings four figures that approach ♭3 on purpose, each sliding in the direction the figure asks for.",
-    "tr": "♭3'e bilerek yaklaşan dört figürü, her birini figürün istediği yönde kaydırarak söyler."
+    "en": "Sings four figures around ♭3, each sliding on purpose in the direction the figure asks for.",
+    "tr": "♭3'ün çevresindeki dört figürü, her birini bilerek figürün istediği yönde kaydırarak söyler."
   },
   "explanation": [
     {
@@ -86,8 +86,8 @@
   "commonErrors": [
     {
       "error": {
-        "en": "Different note: the slide goes the other way.",
-        "tr": "Farklı nota: kayma ters yöne gidiyor."
+        "en": "On the pitch line: the slide goes the other way.",
+        "tr": "Perde çizgisinde: kayma ters yöne gidiyor."
       },
       "fix": {
         "en": "Hear the figure again and trace it with your hand: up for figures 1 and 2, down for figures 3 and 4.",

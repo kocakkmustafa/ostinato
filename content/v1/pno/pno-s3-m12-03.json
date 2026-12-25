@@ -59,7 +59,7 @@
   ],
   "commonErrors": [
     {
-      "error": { "en": "Correct, but the old note still sounds over the new one.", "tr": "Doğru, ama eski nota yenisinin üstünde hâlâ çınlıyor." },
+      "error": { "en": "Checklist: the old note still sounds over the new one.", "tr": "Kontrol listesi: eski nota yenisinin üstünde hâlâ çınlıyor." },
       "fix": {
         "en": "The pedal stayed down and the old note blurred into the new one. Lift the foot right after the new note sounds.",
         "tr": "Pedal basılı kaldı ve eski nota yenisine karıştı. Yeni nota çalar çalmaz ayağı kaldır."

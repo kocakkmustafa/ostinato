@@ -8,7 +8,7 @@
   "explanation": [
     {
       "en": "This checkpoint brings the module together: connected lines, short light notes and accents without pushing, in one melody.",
-      "tr": "Bu geçiş modülü birleştirir: bağlı çizgiler, kısa ve hafif notalar ve itmeden vurgular, tek bir ezgide."
+      "tr": "Bu geçiş dersi modülü birleştirir: bağlı çizgiler, kısa ve hafif notalar ve itmeden vurgular, tek bir ezgide."
     },
     {
       "en": "The melody has four phrases of four bars. Phrases 1, 2 and 4 start with a slurred do-re-mi-fa; phrase 3 starts with staccato notes climbing to la.",
@@ -28,14 +28,14 @@
     },
     {
       "en": "This checkpoint opens the next module.",
-      "tr": "Bu geçiş sonraki modülü açar."
+      "tr": "Bu geçiş dersi sonraki modülü açar."
     }
   ],
   "referenceAudio": {
     "kinds": ["SE", "S"],
     "brief": {
-      "en": "The original melody in your comfortable range on 'la', soft synthesized voice, at ♩=80 and ♩=60, over an original soft chord accompaniment (I, IV, V) with a click. Headphones recommended.",
-      "tr": "Özgün ezgi rahat menzilinde 'la' ile, yumuşak sentez ses, ♩=80 ve ♩=60; özgün yumuşak akor eşliği (I, IV, V) ve klikle. Kulaklık önerilir."
+      "en": "The original melody in your comfortable range on 'la', soft synthesized voice, at ♩=80 and ♩=60, over an original soft chord accompaniment (I, IV, V) with a click.",
+      "tr": "Özgün ezgi rahat menzilinde 'la' ile, yumuşak sentez ses, ♩=80 ve ♩=60; özgün yumuşak akor eşliği (I, IV, V) ve klikle."
     }
   },
   "practice": {
@@ -86,8 +86,8 @@
     },
     {
       "error": {
-        "en": "Correct, but the notes run together.",
-        "tr": "Doğru, ama notalar birbirine karışıyor."
+        "en": "Checklist: the notes run together.",
+        "tr": "Kontrol listesi: notalar birbirine karışıyor."
       },
       "fix": {
         "en": "Stop the air right after each note so the gap is clear. Think 'la' and then quiet.",
@@ -107,7 +107,7 @@
   ],
   "adaptation": {
     "en": "Practise at ♩=60 and ♩=70 first, then take the checkpoint at ♩=80.",
-    "tr": "Önce ♩=60 ve ♩=70'te çalış, sonra geçişi ♩=80'de dene."
+    "tr": "Önce ♩=60 ve ♩=70'te çalış, sonra geçiş dersini ♩=80'de dene."
   },
   "minutes": 15,
   "expertPending": true

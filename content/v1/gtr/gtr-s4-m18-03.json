@@ -98,8 +98,8 @@
     },
     {
       "error": {
-        "en": "Different: sound still heard during the rest.",
-        "tr": "Farklı: susta ses hâlâ duyuldu."
+        "en": "Checklist: the sound goes on during the rest.",
+        "tr": "Kontrol listesi: susta ses sürüyor."
       },
       "fix": {
         "en": "Stop the string with a light touch exactly on the rest beat.",

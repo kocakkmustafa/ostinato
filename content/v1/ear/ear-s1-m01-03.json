@@ -22,8 +22,8 @@
   "referenceAudio": {
     "kinds": [],
     "brief": {
-      "en": "Each question plays two short original passages; the drill synthesizes them.",
-      "tr": "Her soruda iki kısa özgün parça çalınır; alıştırma bunları sentezler."
+      "en": "Each question plays four clicks at one tempo, then four clicks again; the drill synthesizes them.",
+      "tr": "Her soruda bir tempoda dört klik, ardından yeniden dört klik çalınır; alıştırma bunları sentezler."
     }
   },
   "practice": {

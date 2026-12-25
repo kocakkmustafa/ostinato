@@ -30,8 +30,8 @@
   "referenceAudio": {
     "kinds": ["S", "KL"],
     "brief": {
-      "en": "Click at ♩=60 with a one-bar count-in. Each new line is played only after your try, so you can compare; it is not played before.",
-      "tr": "Bir ölçü girişli ♩=60 klik. Her yeni dizi yalnız denemenden sonra çalınır, böylece karşılaştırabilirsin; önceden çalınmaz."
+      "en": "Click at ♩=60 with a one-bar count-in. The lines you choose are not played.",
+      "tr": "Bir ölçü girişli ♩=60 klik. Seçtiğin diziler çalınmaz."
     }
   },
   "practice": {

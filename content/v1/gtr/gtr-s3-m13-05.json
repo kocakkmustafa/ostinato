@@ -14,8 +14,8 @@
       "tr": "Dönüş cümlesi 11. ve 12. ölçüyü doldurur ve biçimi 1. ölçüye geri götürür."
     },
     {
-      "en": "Bar 11, over A7, walks down from A3: A3, G3, F♯3, F3, one note per beat. The last three are half steps.",
-      "tr": "11. ölçü, A7 üstünde La3'ten aşağı yürür: La3, Sol3, Fa♯3, Fa3, her vuruşta bir nota. Son üçü yarım sestir."
+      "en": "Bar 11, over A7, walks down from A3: A3, G3, F♯3, F3, one note per beat. The last three notes move by half steps.",
+      "tr": "11. ölçü, A7 üstünde La3'ten aşağı yürür: La3, Sol3, Fa♯3, Fa3, her vuruşta bir nota. Son üç nota yarım seslerle iner."
     },
     {
       "en": "Bar 11 fingering: A3 on string 3, fret 2; G3 on open string 3; F♯3 on string 4, fret 4; F3 on string 4, fret 3.",

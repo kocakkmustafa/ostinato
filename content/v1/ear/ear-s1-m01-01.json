@@ -22,8 +22,8 @@
   "referenceAudio": {
     "kinds": ["SE"],
     "brief": {
-      "en": "Original accompaniment loop at ♩=80 with a light click on the first bar.",
-      "tr": "♩=80'de özgün eşlik döngüsü, ilk ölçüde hafif klik."
+      "en": "Original accompaniment loop at ♩=80 with a light click on every beat.",
+      "tr": "♩=80'de özgün eşlik döngüsü, her vuruşta hafif klik."
     }
   },
   "practice": {

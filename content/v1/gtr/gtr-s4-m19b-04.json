@@ -50,7 +50,7 @@
   "selfCheck": [
     { "en": "The string kept sounding all the way to the target.", "tr": "Tel hedefe kadar çalmayı sürdürdü." },
     { "en": "My slide stopped on the target fret, not one fret before or after.", "tr": "Kaydırmam bir perde önce ya da sonra değil, hedef perdede durdu." },
-    { "en": "My line stayed even and clear at the slow tempo.", "tr": "Çaldığım dizi yavaş tempoda eşit ve net kaldı." }
+    { "en": "The target note matched the same note picked directly.", "tr": "Hedef nota, doğrudan penayla çalınan aynı notayla eşleşti." }
   ],
   "commonErrors": [
     {

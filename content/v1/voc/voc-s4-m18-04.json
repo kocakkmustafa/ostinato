@@ -36,8 +36,8 @@
       "S"
     ],
     "brief": {
-      "en": "Your part alone on 'la' in your comfortable range, soft synthesized voice, at ♩=70 and ♩=50. Then the melody (3-4-5-3 | 4-5 6:h | 5-4-3-2 | 3:w) on a second synthesized voice over soft original chords with a click, once with your part and once without. Headphones recommended.",
-      "tr": "Partin tek başına, rahat menzilinde 'la' ile, yumuşak sentez ses, ♩=70 ve ♩=50. Sonra ezgi (3-4-5-3 | 4-5 6:h | 5-4-3-2 | 3:w) ikinci bir sentez seste, yumuşak özgün akorlar ve klikle; bir kez partinle, bir kez partin olmadan. Kulaklık önerilir."
+      "en": "Your part alone on 'la' in your comfortable range, soft synthesized voice, at ♩=70 and ♩=50. Then the melody (3-4-5-3 | 4-5 6:h | 5-4-3-2 | 3:w) on a second synthesized voice over soft original chords with a click, once with your part and once without.",
+      "tr": "Partin tek başına, rahat menzilinde 'la' ile, yumuşak sentez ses, ♩=70 ve ♩=50. Sonra ezgi (3-4-5-3 | 4-5 6:h | 5-4-3-2 | 3:w) ikinci bir sentez seste, yumuşak özgün akorlar ve klikle; bir kez partinle, bir kez partin olmadan."
     }
   },
   "practice": {
@@ -88,8 +88,8 @@
   "commonErrors": [
     {
       "error": {
-        "en": "Different note: you jumped up to the melody.",
-        "tr": "Farklı nota: ezgiye atladın."
+        "en": "Checklist: you jumped up to the melody.",
+        "tr": "Kontrol listesi: ezgiye atladın."
       },
       "fix": {
         "en": "Hum your first note, do, before you start. Sing your part alone once, then add the melody again.",
@@ -102,8 +102,8 @@
         "tr": "Doğru, ama geç."
       },
       "fix": {
-        "en": "Breathe in the beat before, and start together with the other voice, not after it.",
-        "tr": "Bir önceki vuruşta nefes al ve diğer sesle birlikte başla, ondan sonra değil."
+        "en": "Breathe in the beat before, and start on the click, not after it.",
+        "tr": "Bir önceki vuruşta nefes al ve klikle birlikte başla, ondan sonra değil."
       }
     }
   ],

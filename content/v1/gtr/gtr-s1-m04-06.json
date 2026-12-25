@@ -3,7 +3,7 @@
   "title": { "en": "C major", "tr": "Do majör" },
   "goal": {
     "en": "Plays C cleanly on five strings, with open G3 and E4 ringing.",
-    "tr": "C'yi açık Sol3 ve Mi4 de çalarak beş telde temiz çalar."
+    "tr": "C'yi beş telde, açık Sol3 ve Mi4 de çınlayacak şekilde temiz çalar."
   },
   "explanation": [
     {
@@ -27,7 +27,7 @@
     "kinds": ["S"],
     "brief": {
       "en": "C strummed once from string 5, then plucked string by string from 5 to 1, slowly.",
-      "tr": "C 5. telden bir kez vurulur, sonra 5'ten 1'e tel tel yavaşça çekilir."
+      "tr": "C 5. telden bir kez taranır, sonra 5'ten 1'e tel tel yavaşça çekilir."
     }
   },
   "practice": {
@@ -35,7 +35,7 @@
     "engineSteps": ["A4"],
     "task": {
       "en": "Strum C four times from string 5, in your own time. Then pluck the chord string by string; listen to each string yourself.",
-      "tr": "C'yi kendi hızında 5. telden dört kez vur. Sonra akoru tel tel çek; her teli kendin dinle."
+      "tr": "C'yi kendi hızında 5. telden dört kez tara. Sonra akoru tel tel çek; her teli kendin dinle."
     },
     "sequence": "C | C | C | C",
     "pass": { "levelDefault": true }

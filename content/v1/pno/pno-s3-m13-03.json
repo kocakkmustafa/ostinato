@@ -30,8 +30,8 @@
   "referenceAudio": {
     "kinds": ["S", "SE"],
     "brief": {
-      "en": "C–G–Am–F twice, left-hand root held and right hand third-fifth-third, piano synthesis at ♩=70 and ♩=50, over a soft drum and bass loop.",
-      "tr": "C–G–Am–F iki kez, sol el kökü tutar ve sağ el üçlü-beşli-üçlü çalar, piyano sentezi, ♩=70 ve ♩=50, yumuşak davul ve bas döngüsü üstünde."
+      "en": "C–G–Am–F twice, left-hand root held and right hand third-fifth-third, with a click, at ♩=70 and ♩=50, piano synthesis.",
+      "tr": "C–G–Am–F iki kez, sol el kökü tutar ve sağ el üçlü-beşli-üçlü çalar, klikle, ♩=70 ve ♩=50, piyano sentezi."
     }
   },
   "practice": {
@@ -74,10 +74,10 @@
       }
     },
     {
-      "error": { "en": "Couldn't hear.", "tr": "Duyamadım." },
+      "error": { "en": "A note was not played.", "tr": "Bir nota çalınmadı." },
       "fix": {
-        "en": "Find a quieter spot and keep the phone about an arm's length away.",
-        "tr": "Daha sessiz bir yer bul ve telefonu yaklaşık bir kol boyu uzakta tut."
+        "en": "A key was skipped or not pressed all the way down. Loop that bar slowly and take each key to the bottom.",
+        "tr": "Bir tuş atlandı ya da dibine kadar basılmadı. O ölçüyü yavaşça döngüle ve her tuşa dibine kadar bas."
       }
     }
   ],

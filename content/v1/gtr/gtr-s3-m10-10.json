@@ -62,7 +62,7 @@
   ],
   "commonErrors": [
     {
-      "error": { "en": "Different: sound still heard during the rest.", "tr": "Farklı: susta ses hâlâ duyuldu." },
+      "error": { "en": "Checklist: the sound goes on during the rest.", "tr": "Kontrol listesi: susta ses sürüyor." },
       "fix": {
         "en": "Usually open string 6 after E5. Bring the palm down at the same moment as the rest begins.",
         "tr": "Çoğu zaman E5'ten sonra açık 6. tel. Sus başladığı anda avucu tellere indir."

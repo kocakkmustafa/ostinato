@@ -64,8 +64,8 @@
     }
   ],
   "adaptation": {
-    "en": "Play the top octave only, A3 to C5 and back, at ♩=50.",
-    "tr": "Yalnız üst oktavı, La3'ten Do5'e çıkıp inerek ♩=50'de çal."
+    "en": "Play only from A3 to C5 and back, at ♩=50.",
+    "tr": "♩=50'de yalnız La3'ten Do5'e çıkıp in."
   },
   "minutes": 14,
   "expertPending": true

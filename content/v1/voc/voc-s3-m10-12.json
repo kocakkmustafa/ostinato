@@ -8,7 +8,7 @@
   "explanation": [
     {
       "en": "This checkpoint opens the next module.",
-      "tr": "Bu geçiş sonraki modülü açar."
+      "tr": "Bu geçiş dersi sonraki modülü açar."
     },
     {
       "en": "The vocalise joins the module: pure vowels, vowel changes on one note, the hum and a steady pitch.",
@@ -30,8 +30,8 @@
   "referenceAudio": {
     "kinds": ["SE", "S"],
     "brief": {
-      "en": "The original eight-bar vocalise in your range, vowel-formant voice with the written vowel changes, at ♩=60 and ♩=45, over an original soft chord accompaniment (I, IV, V) with a click. Headphones recommended.",
-      "tr": "Özgün sekiz ölçülük vokaliz rahat menzilinde, yazılı ünlü değişimleriyle ünlü-formantlı sentez ses, ♩=60 ve ♩=45; özgün yumuşak akor eşliği (I, IV, V) ve klikle. Kulaklık önerilir."
+      "en": "The original eight-bar vocalise in your range, vowel-formant voice with the written vowel changes, at ♩=60 and ♩=45, over an original soft chord accompaniment (I, IV, V) with a click.",
+      "tr": "Özgün sekiz ölçülük vokaliz rahat menzilinde, yazılı ünlü değişimleriyle ünlü-formantlı sentez ses, ♩=60 ve ♩=45; özgün yumuşak akor eşliği (I, IV, V) ve klikle."
     }
   },
   "practice": {
@@ -62,8 +62,8 @@
   "commonErrors": [
     {
       "error": {
-        "en": "Correct, but the pitch wobbles at the vowel changes.",
-        "tr": "Doğru, ama ünlü geçişlerinde perde oynuyor."
+        "en": "On the pitch line: the note wobbles at the vowel changes.",
+        "tr": "Perde çizgisinde: ünlü geçişlerinde nota oynuyor."
       },
       "fix": {
         "en": "Slow the change down. Let the mouth move gently from one shape to the next while the breath keeps flowing.",

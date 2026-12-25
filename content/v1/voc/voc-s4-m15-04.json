@@ -26,8 +26,8 @@
       "tr": "Alttaki do'nun gıcırtılı, hışırtılı ya da bastırılmış geldiği ilk turda dur. Orada durmak bu dersin hedefidir, başarısızlık değil."
     },
     {
-      "en": "The steps are counted from your first do, so the new keys have accidentals. You still think sol-fa-mi-re-do in each new key.",
-      "tr": "Basamaklar ilk do'ndan sayılır; bu yüzden yeni tonlarda arızalar olur. Sen her yeni tonda yine sol-fa-mi-re-do diye düşün."
+      "en": "The steps are counted from your first do, so most of the new keys have accidentals. You still think sol-fa-mi-re-do in each new key.",
+      "tr": "Basamaklar ilk do'ndan sayılır; bu yüzden yeni tonların çoğunda arızalar olur. Sen her yeni tonda yine sol-fa-mi-re-do diye düşün."
     },
     {
       "en": "Work only in your comfortable range. If a note is not easy, leave it out and end the exercise there. Extending range is never forcing. If your throat feels tight, stop singing for today.",
@@ -111,8 +111,8 @@
     },
     {
       "error": {
-        "en": "Different note, the round a semitone low: it stayed in the old key.",
-        "tr": "Farklı nota, tur yarım ses alçak: eski tonda kaldı."
+        "en": "Different note, the round a semitone high: it stayed in the old key.",
+        "tr": "Farklı nota, tur yarım ses yüksek: eski tonda kaldı."
       },
       "fix": {
         "en": "Hum the new do before you start the round, and begin from that note.",

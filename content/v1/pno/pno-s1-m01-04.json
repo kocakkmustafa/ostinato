@@ -55,8 +55,8 @@
     {
       "error": { "en": "Different note, an octave away.", "tr": "Farklı nota, bir oktav uzakta." },
       "fix": {
-        "en": "Find C4 again by counting Cs from the left. If the key is right, check transpose and octave shift on your keyboard.",
-        "tr": "Do4'ü soldan Do sayarak yeniden bul. Tuş doğruysa klavyende transpoze ve oktav kaydırmayı kontrol et."
+        "en": "Find C4 again by counting Cs from the left; on a shorter keyboard, use its key map. If the key is right, check transpose and octave shift on your keyboard.",
+        "tr": "Do4'ü soldan Do sayarak yeniden bul; daha kısa bir klavyede tuş haritasına bak. Tuş doğruysa klavyende transpoze ve oktav kaydırmayı kontrol et."
       }
     },
     {

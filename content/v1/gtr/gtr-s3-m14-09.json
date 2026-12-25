@@ -19,8 +19,8 @@
       "tr": "Üstteki notaları dinle. Gitardaki A, Am ve A7'de değişim 3. ve 2. teldedir."
     },
     {
-      "en": "Each question keeps the same root, so only the quality changes. Sing the chord's lowest note first; it helps you hold the root.",
-      "tr": "Her soruda kök aynı kalır; yalnız akorun rengi değişir. Önce akorun en pes notasını söyle; kökü tutmana yardım eder."
+      "en": "The root can change from question to question: A, D or E. Sing the chord's lowest note first; it helps you hold the root.",
+      "tr": "Kök sorudan soruya değişebilir: A, D ya da E. Önce akorun en pes notasını söyle; kökü tutmana yardım eder."
     }
   ],
   "referenceAudio": {
@@ -57,7 +57,7 @@
   "selfCheck": [
     { "en": "I can say which string changes between A, Am and A7.", "tr": "A, Am ve A7 arasında hangi telin değiştiğini söyleyebiliyorum." },
     { "en": "Every string of the chord rang when I plucked them one by one.", "tr": "Akorun tellerini tek tek çekince hepsi çaldı." },
-    { "en": "Every string of my chord sounded clear.", "tr": "Akorumun her teli net duyuldu." }
+    { "en": "I named each chord I played as major, minor or seventh.", "tr": "Çaldığım her akora majör, minör ya da yedili dedim." }
   ],
   "commonErrors": [
     {

@@ -26,8 +26,8 @@
   "referenceAudio": {
     "kinds": [],
     "brief": {
-      "en": "Each question plays a root-position triad, first as a block, then note by note; the drill synthesizes them.",
-      "tr": "Her soruda kök durumunda bir üçlü önce blok, sonra nota nota çalar; alıştırma bunları sentezler."
+      "en": "Each question plays a root-position triad, first note by note, then as a block; the drill synthesizes them.",
+      "tr": "Her soruda kök durumunda bir üçlü önce nota nota, sonra blok çalar; alıştırma bunları sentezler."
     }
   },
   "practice": {

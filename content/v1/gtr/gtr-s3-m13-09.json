@@ -30,8 +30,8 @@
   "referenceAudio": {
     "kinds": ["SE"],
     "brief": {
-      "en": "Original two-bar calls over a 12-bar A blues loop at ♩=80 and ♩=55, each followed by two open bars for your answer.",
-      "tr": "♩=80 ve ♩=55'te 12 ölçülük La blues döngüsü üstünde özgün iki ölçülük sorular, her birinin ardından cevabın için iki boş ölçü."
+      "en": "A 12-bar A blues loop at ♩=80 and ♩=55. Each line has two bars for your call, then two bars for your answer.",
+      "tr": "♩=80 ve ♩=55'te 12 ölçülük La blues döngüsü. Her satırda iki ölçü soru, sonraki iki ölçü cevap için."
     }
   },
   "practice": {
@@ -55,8 +55,8 @@
   "prerequisites": [],
   "selfCheck": [
     { "en": "I used only the five pool notes.", "tr": "Yalnız havuzdaki beş notayı kullandım." },
-    { "en": "My answer kept one thing from the question.", "tr": "Cevabım sorudan bir şeyi korudu." },
-    { "en": "I ended each answer with a rest before the next question.", "tr": "Her cevabı sonraki sorudan önce bir susla bitirdim." },
+    { "en": "My answer kept one thing from the call.", "tr": "Cevabım sorudan bir şeyi korudu." },
+    { "en": "I ended each answer with a rest before the next call.", "tr": "Her cevabı sonraki sorudan önce bir susla bitirdim." },
     { "en": "I ended the last answer of each chorus on E.", "tr": "Her turun son cevabını Mi'de bitirdim." }
   ],
   "commonErrors": [

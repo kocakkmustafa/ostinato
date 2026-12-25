@@ -11,7 +11,7 @@
   "explanation": [
     {
       "en": "This checkpoint has three parts. Each part must pass on its own; a passed part is kept.",
-      "tr": "Bu geçişin üç bölümü var. Her bölüm kendi başına geçmeli; geçtiğin bölüm saklanır."
+      "tr": "Bu geçiş dersinin üç bölümü var. Her bölüm kendi başına geçmeli; geçtiğin bölüm saklanır."
     },
     {
       "en": "Part 1: the major pentatonic, 1-2-3-5-6-8 and back, with the click at ♩=80.",
@@ -31,7 +31,7 @@
     },
     {
       "en": "This checkpoint opens the next module.",
-      "tr": "Bu geçiş sonraki modülü açar."
+      "tr": "Bu geçiş dersi sonraki modülü açar."
     }
   ],
   "referenceAudio": {
@@ -41,8 +41,8 @@
       "S"
     ],
     "brief": {
-      "en": "Click at ♩=80 with a one-bar count-in for parts 1 and 2; an original twelve-bar shuffle backing in your key at ♩=80 for part 3. Headphones recommended.",
-      "tr": "1. ve 2. bölüm için bir ölçü sayma girişiyle ♩=80'de klik; 3. bölüm için kişisel tonunda ♩=80'de özgün 12 ölçülük shuffle eşlik. Kulaklık önerilir."
+      "en": "Click at ♩=80 with a one-bar count-in for parts 1 and 2; an original twelve-bar shuffle backing in your key at ♩=80 for part 3.",
+      "tr": "1. ve 2. bölüm için bir ölçü sayma girişiyle ♩=80'de klik; 3. bölüm için kişisel tonunda ♩=80'de özgün 12 ölçülük shuffle eşlik."
     }
   },
   "practice": {
@@ -91,8 +91,8 @@
     },
     {
       "error": {
-        "en": "Different note: outside the pool.",
-        "tr": "Farklı nota: havuzun dışında."
+        "en": "A note outside the pool in part 3.",
+        "tr": "3. bölümde havuzun dışında bir nota."
       },
       "fix": {
         "en": "In part 3 keep 3 and 7 flat. When unsure, land on 1 or 5.",

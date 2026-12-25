@@ -17,14 +17,14 @@
     },
     {
       "en": "Clap every line at ♩=70. The checkpoint is passed at this tempo.",
-      "tr": "Her satırı ♩=70'te alkışla. Geçiş bu tempoda geçilir."
+      "tr": "Her satırı ♩=70'te alkışla. Geçiş dersi bu tempoda geçilir."
     }
   ],
   "referenceAudio": {
     "kinds": ["KL"],
     "brief": {
-      "en": "Click at ♩=70 with a count-in that matches each line's time signature.",
-      "tr": "♩=70'te klik; giriş her satırın ölçü işaretine göre."
+      "en": "Click at ♩=70 with a four-click count-in.",
+      "tr": "♩=70'te klik, dört kliklik girişle."
     }
   },
   "practice": {
@@ -58,7 +58,7 @@
       }
     },
     {
-      "error": { "en": "Different: a clap was heard on a rest.", "tr": "Farklı: susta alkış duyuldu." },
+      "error": { "en": "You clapped on a rest.", "tr": "Susta alkışladın." },
       "fix": {
         "en": "Whisper 'sh' on each rest; it keeps your hands still.",
         "tr": "Her susta fısıltıyla 'şş' de; ellerin böylece durur."

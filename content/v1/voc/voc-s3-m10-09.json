@@ -16,7 +16,7 @@
     },
     {
       "en": "To grow, give a little more steady breath and let the 'ah' open. Keep the throat and neck as loose as in the soft round.",
-      "tr": "Büyümek için biraz daha düzenli nefes ver ve 'a'nın açılmasına izin ver. Boğazını ve boynunu hafif turdaki kadar gevşek tut."
+      "tr": "Büyümek için düzenli nefesini biraz artır ve 'a'nın açılmasına izin ver. Boğazını ve boynunu hafif turdaki kadar gevşek tut."
     },
     {
       "en": "Compare your two rounds by ear. The app checks the pitch; it does not measure loudness.",
@@ -71,8 +71,8 @@
   "commonErrors": [
     {
       "error": {
-        "en": "Correct, but the two rounds are almost equally loud.",
-        "tr": "Doğru, ama iki tur neredeyse aynı gürlükte."
+        "en": "Checklist: the two rounds are almost equally loud.",
+        "tr": "Kontrol listesi: iki tur neredeyse aynı gürlükte."
       },
       "fix": {
         "en": "Make the first round softer rather than the second one harder. The difference counts, not the loudness.",

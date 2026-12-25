@@ -11,7 +11,7 @@
   "explanation": [
     {
       "en": "This checkpoint brings the module together: runs, turns, scoops and fall-offs, in one melody.",
-      "tr": "Bu geçiş modülü birleştirir: koşular, dönüşler, scoop'lar ve düşüşler, tek bir ezgide."
+      "tr": "Bu geçiş dersi modülü birleştirir: koşular, dönüşler, scoop'lar ve düşüşler, tek bir ezgide."
     },
     {
       "en": "The melody has four phrases of four bars. Bars 2, 6, 10, 14 and 15 are eighth-note runs on one 'ah'; bars 3, 7 and 12 hold small turns.",
@@ -31,7 +31,7 @@
     },
     {
       "en": "This checkpoint opens the next module.",
-      "tr": "Bu geçiş sonraki modülü açar."
+      "tr": "Bu geçiş dersi sonraki modülü açar."
     }
   ],
   "referenceAudio": {
@@ -40,8 +40,8 @@
       "S"
     ],
     "brief": {
-      "en": "The original melody in your comfortable range on 'ah', soft synthesized voice, at ♩=90 and ♩=60, over an original soft chord accompaniment (I, IV, V) with a click. Headphones recommended.",
-      "tr": "Özgün ezgi rahat menzilinde 'a' ile, yumuşak sentez ses, ♩=90 ve ♩=60; özgün yumuşak akor eşliği (I, IV, V) ve klikle. Kulaklık önerilir."
+      "en": "The original melody in your comfortable range on 'ah', soft synthesized voice, at ♩=90 and ♩=60, over an original soft chord accompaniment (I, IV, V) with a click.",
+      "tr": "Özgün ezgi rahat menzilinde 'a' ile, yumuşak sentez ses, ♩=90 ve ♩=60; özgün yumuşak akor eşliği (I, IV, V) ve klikle."
     }
   },
   "practice": {
@@ -129,7 +129,7 @@
   ],
   "adaptation": {
     "en": "Practise slowly first, then take the checkpoint at the fastest tempo that is easy.",
-    "tr": "Önce yavaş çalış, sonra geçişi kolay gelen en hızlı tempoda dene."
+    "tr": "Önce yavaş çalış, sonra geçiş dersini kolay gelen en hızlı tempoda dene."
   },
   "minutes": 15,
   "expertPending": true

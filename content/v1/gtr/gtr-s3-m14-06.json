@@ -8,11 +8,11 @@
   "explanation": [
     {
       "en": "To move a progression, turn every chord into a Roman numeral first. G–D–C–G in G is I–V–IV–I.",
-      "tr": "Bir ilerlemeyi taşımak için önce her akoru Romen sayısına çevir. Sol tonunda G–D–C–G, I–V–IV–I'dir."
+      "tr": "Bir ilerlemeyi taşımak için önce her akoru Romen rakamına çevir. Sol tonunda G–D–C–G, I–V–IV–I'dir."
     },
     {
       "en": "Then rebuild every numeral in the new key. In D, I–V–IV–I is D–A–G–D.",
-      "tr": "Sonra her sayıyı yeni tonda yeniden kur. Re tonunda I–V–IV–I, D–A–G–D'dir."
+      "tr": "Sonra her rakamı yeni tonda yeniden kur. Re tonunda I–V–IV–I, D–A–G–D'dir."
     },
     {
       "en": "Check by distance: every chord moves the same number of frets. G to D is 7 frets up, so D becomes A and C becomes G.",
@@ -31,7 +31,7 @@
     "kinds": ["S"],
     "brief": {
       "en": "I–V–IV–I in G, D, C and A, four downstrokes per bar, at ♩=70 and ♩=45; the key and the numerals are shown above the bars.",
-      "tr": "Sol, Re, Do ve La'da I–V–IV–I, ölçü başına dört aşağı vuruş, ♩=70 ve ♩=45; ton ve sayılar ölçülerin üstünde gösterilir."
+      "tr": "Sol, Re, Do ve La'da I–V–IV–I, ölçü başına dört aşağı vuruş, ♩=70 ve ♩=45; ton ve rakamlar ölçülerin üstünde gösterilir."
     }
   },
   "practice": {
@@ -39,7 +39,7 @@
     "engineSteps": ["A3", "A4"],
     "task": {
       "en": "Play I–V–IV–I in G, then the same in D, then in C, then in A, with a metronome or counting aloud at ♩=70: 16 bars, four downstrokes per bar. Say the numeral of each chord before you play it.",
-      "tr": "Metronomla ya da sesli sayarak ♩=70'te I–V–IV–I'yi önce Sol'de, sonra Re'de, sonra Do'da, sonra La'da çal: 16 ölçü, ölçü başına dört aşağı vuruş. Her akoru çalmadan önce sayısını söyle."
+      "tr": "Metronomla ya da sesli sayarak ♩=70'te I–V–IV–I'yi önce Sol'de, sonra Re'de, sonra Do'da, sonra La'da çal: 16 ölçü, ölçü başına dört aşağı vuruş. Her akoru çalmadan önce Romen rakamını söyle."
     },
     "sequence": "4/4: G | D | C | G | D | A | G | D | C | G | F | C | A | E | D | A",
     "tempo": { "open": 70, "target": 70 },
@@ -49,7 +49,7 @@
   "safety": ["Ç", "G1"],
   "prerequisites": [],
   "selfCheck": [
-    { "en": "I wrote each new key from the numerals before I played it.", "tr": "Her yeni tonu çalmadan önce sayılardan yazdım." },
+    { "en": "I wrote each new key from the numerals before I played it.", "tr": "Her yeni tonu çalmadan önce Romen rakamlarından yazdım." },
     { "en": "The new chord sounded on beat 1.", "tr": "Yeni akor 1. vuruşta çaldı." },
     { "en": "My strumming stayed even at the tempo I played.", "tr": "Vuruşum çaldığım tempoda eşit kaldı." }
   ],
@@ -58,7 +58,7 @@
       "error": { "en": "Different chord: chord from the old key.", "tr": "Farklı akor: eski tondan akor." },
       "fix": {
         "en": "One chord stayed in the old key. Turn every chord into a numeral, then rebuild all of them in the new key.",
-        "tr": "Bir akor eski tonda kaldı. Her akoru sayıya çevir, sonra hepsini yeni tonda yeniden kur."
+        "tr": "Bir akor eski tonda kaldı. Her akoru Romen rakamına çevir, sonra hepsini yeni tonda yeniden kur."
       }
     },
     {

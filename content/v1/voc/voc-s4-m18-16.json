@@ -15,7 +15,7 @@
     },
     {
       "en": "This checkpoint brings the module together: thirds, sixths, a held note, contrary motion and fifths, in one sixteen-bar study.",
-      "tr": "Bu geçiş modülü birleştirir: üçlüler, altılılar, tutulan nota, zıt hareket ve beşliler, on altı ölçülük tek bir etütte."
+      "tr": "Bu geçiş dersi modülü birleştirir: üçlüler, altılılar, tutulan nota, zıt hareket ve beşliler, on altı ölçülük tek bir etütte."
     },
     {
       "en": "You sing the lower part. Bars 1–4: thirds. Bars 5–8: sixths, ending on re. Bars 9–12: you hold do, rise against the falling melody, then sing fifths.",
@@ -31,7 +31,7 @@
     },
     {
       "en": "This checkpoint opens the next module.",
-      "tr": "Bu geçiş sonraki modülü açar."
+      "tr": "Bu geçiş dersi sonraki modülü açar."
     }
   ],
   "referenceAudio": {
@@ -40,8 +40,8 @@
       "S"
     ],
     "brief": {
-      "en": "Your part alone on 'la' in your comfortable range, soft synthesized voice, at ♩=76 and ♩=55. Then the upper part (5-6-5-3 | 4-3 2:h | 3-4-5-4 | 3:w | 1'-7-6-5 | 4-5 6:h | 5-6-7-1' | 7:w | 3-4-5-3 | 1'-7 5:h | 5-6-5-2 | 3-2 5:h | 3:e 4:e 5:q 6:q 5:q | 1':h 7:q 6:q | 5:q 4:q 2:h | 3:w) on a second synthesized voice over soft original chords with a click, once with your part and once without. Headphones recommended.",
-      "tr": "Partin tek başına, rahat menzilinde 'la' ile, yumuşak sentez ses, ♩=76 ve ♩=55. Sonra üst parti (5-6-5-3 | 4-3 2:h | 3-4-5-4 | 3:w | 1'-7-6-5 | 4-5 6:h | 5-6-7-1' | 7:w | 3-4-5-3 | 1'-7 5:h | 5-6-5-2 | 3-2 5:h | 3:e 4:e 5:q 6:q 5:q | 1':h 7:q 6:q | 5:q 4:q 2:h | 3:w) ikinci bir sentez seste, yumuşak özgün akorlar ve klikle; bir kez partinle, bir kez partin olmadan. Kulaklık önerilir."
+      "en": "Your part alone on 'la' in your comfortable range, soft synthesized voice, at ♩=76 and ♩=55. Then the upper part (5-6-5-3 | 4-3 2:h | 3-4-5-4 | 3:w | 1'-7-6-5 | 4-5 6:h | 5-6-7-1' | 7:w | 3-4-5-3 | 1'-7 5:h | 5-6-5-2 | 3-2 5:h | 3:e 4:e 5:q 6:q 5:q | 1':h 7:q 6:q | 5:q 4:q 2:h | 3:w) on a second synthesized voice over soft original chords with a click, once with your part and once without.",
+      "tr": "Partin tek başına, rahat menzilinde 'la' ile, yumuşak sentez ses, ♩=76 ve ♩=55. Sonra üst parti (5-6-5-3 | 4-3 2:h | 3-4-5-4 | 3:w | 1'-7-6-5 | 4-5 6:h | 5-6-7-1' | 7:w | 3-4-5-3 | 1'-7 5:h | 5-6-5-2 | 3-2 5:h | 3:e 4:e 5:q 6:q 5:q | 1':h 7:q 6:q | 5:q 4:q 2:h | 3:w) ikinci bir sentez seste, yumuşak özgün akorlar ve klikle; bir kez partinle, bir kez partin olmadan."
     }
   },
   "practice": {
@@ -96,8 +96,8 @@
   "commonErrors": [
     {
       "error": {
-        "en": "Different note in bar 9: your held do moved with the melody.",
-        "tr": "Farklı nota: 9. ölçüde tuttuğun do ezgiyle kaydı."
+        "en": "Checklist: in bar 9 your held do moved with the melody.",
+        "tr": "Kontrol listesi: 9. ölçüde tuttuğun do ezgiyle kaydı."
       },
       "fix": {
         "en": "Step from re down to do at the bar line, settle on it and keep the air even while the melody moves.",
@@ -127,7 +127,7 @@
   ],
   "adaptation": {
     "en": "Practise each four-bar phrase at ♩=60 first, then join them and take the checkpoint at ♩=76.",
-    "tr": "Önce her dört ölçülük cümleyi ♩=60'ta çalış, sonra birleştir ve geçişi ♩=76'da dene."
+    "tr": "Önce her dört ölçülük cümleyi ♩=60'ta çalış, sonra birleştir ve geçiş dersini ♩=76'da dene."
   },
   "minutes": 18,
   "expertPending": true

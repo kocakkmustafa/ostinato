@@ -24,14 +24,14 @@
     },
     {
       "en": "Pluck each string from 6 to 1 before you strum. A string that does not ring tells you which finger to adjust.",
-      "tr": "Vurmadan önce her teli 6'dan 1'e tek tek çek. Çalmayan tel hangi parmağı düzelteceğini söyler."
+      "tr": "Taramadan önce her teli 6'dan 1'e tek tek çek. Çalmayan tel hangi parmağı düzelteceğini söyler."
     }
   ],
   "referenceAudio": {
     "kinds": ["S"],
     "brief": {
       "en": "Em strummed once, then plucked string by string from 6 to 1, slowly.",
-      "tr": "Em bir kez vurulur, sonra 6'dan 1'e tel tel yavaşça çekilir."
+      "tr": "Em bir kez taranır, sonra 6'dan 1'e tel tel yavaşça çekilir."
     }
   },
   "practice": {
@@ -39,7 +39,7 @@
     "engineSteps": ["A4"],
     "task": {
       "en": "Strum Em four times, in your own time. Then pluck the chord string by string; listen to each string yourself.",
-      "tr": "Em'i kendi hızında dört kez vur. Sonra akoru tel tel çek; her teli kendin dinle."
+      "tr": "Em'i kendi hızında dört kez tara. Sonra akoru tel tel çek; her teli kendin dinle."
     },
     "sequence": "Em | Em | Em | Em",
     "pass": { "levelDefault": true }

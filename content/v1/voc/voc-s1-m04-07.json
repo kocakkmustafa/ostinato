@@ -33,8 +33,8 @@
   "referenceAudio": {
     "kinds": ["SE", "S"],
     "brief": {
-      "en": "The twelve bars in your comfortable range, soft synthesized voice, at ♩=80 and ♩=55, over an original simple chord accompaniment (I, IV, V) with a soft beat. Headphones recommended.",
-      "tr": "On iki ölçü rahat menzilinde, yumuşak sentez ses, ♩=80 ve ♩=55; özgün basit akor eşliği (I, IV, V) ve hafif vuruşla. Kulaklık önerilir."
+      "en": "The twelve bars in your comfortable range, soft synthesized voice, at ♩=80 and ♩=55, over an original simple chord accompaniment (I, IV, V) with a soft beat.",
+      "tr": "On iki ölçü rahat menzilinde, yumuşak sentez ses, ♩=80 ve ♩=55; özgün basit akor eşliği (I, IV, V) ve hafif vuruşla."
     }
   },
   "practice": {

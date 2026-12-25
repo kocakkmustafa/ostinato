@@ -31,7 +31,7 @@
     "kinds": ["S"],
     "brief": {
       "en": "Em then E, Am then A, each strummed and then plucked string by string, slowly.",
-      "tr": "Önce Em sonra E, önce Am sonra A; her biri vurulur, sonra tel tel yavaşça çekilir."
+      "tr": "Önce Em sonra E, önce Am sonra A; her biri taranır, sonra tel tel yavaşça çekilir."
     }
   },
   "practice": {
@@ -39,7 +39,7 @@
     "engineSteps": ["A4"],
     "task": {
       "en": "Strum E four times, then A four times, in your own time. Then pluck each chord string by string; listen to each string yourself.",
-      "tr": "Kendi hızında E'yi dört kez, sonra A'yı dört kez vur. Sonra her akoru tel tel çek; her teli kendin dinle."
+      "tr": "Kendi hızında E'yi dört kez, sonra A'yı dört kez tara. Sonra her akoru tel tel çek; her teli kendin dinle."
     },
     "sequence": "E | E | E | E | A | A | A | A",
     "pass": { "levelDefault": true }
@@ -64,7 +64,7 @@
       "error": { "en": "Different chord: string 6 also heard.", "tr": "Farklı akor: 6. tel de duyuldu." },
       "fix": {
         "en": "A starts on string 5. Aim the pick at string 5 before you strum.",
-        "tr": "A 5. telden başlar. Vurmadan önce penayı 5. tele hizala."
+        "tr": "A 5. telden başlar. Taramadan önce penayı 5. tele hizala."
       }
     }
   ],

@@ -92,8 +92,8 @@
   "commonErrors": [
     {
       "error": {
-        "en": "Different note: the soft note sinks.",
-        "tr": "Farklı nota: hafif nota düşüyor."
+        "en": "On the pitch line: the soft note sinks.",
+        "tr": "Perde çizgisinde: hafif nota düşüyor."
       },
       "fix": {
         "en": "Think the note a touch higher and keep the “oo” bright, as if smiling slightly.",
@@ -112,8 +112,8 @@
     },
     {
       "error": {
-        "en": "Correct, but not softer: the high note is as loud as the middle note.",
-        "tr": "Doğru, ama hafif değil: üst nota orta nota kadar gür."
+        "en": "Checklist: the high note is as loud as the middle note.",
+        "tr": "Kontrol listesi: üst nota orta nota kadar gür."
       },
       "fix": {
         "en": "Near the top the voice wants to grow. Let it be smaller, as if the note were far away.",

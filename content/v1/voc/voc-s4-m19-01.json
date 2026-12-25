@@ -125,8 +125,8 @@
     },
     {
       "error": {
-        "en": "Different answer: the whole piece at the target tempo chosen as the first step.",
-        "tr": "Farklı cevap: ilk adım olarak parçanın tamamı hedef tempoda seçildi."
+        "en": "Different answer: “practise one phrase slowly” chosen for a piece you have never heard.",
+        "tr": "Farklı cevap: hiç duymadığın bir parça için “tek cümleyi yavaş çalış” seçildi."
       },
       "fix": {
         "en": "Start with the map. Knowing the phrases first makes every later step shorter.",

@@ -75,8 +75,8 @@
     {
       "error": { "en": "Different note: the line drifts lower note by note.", "tr": "Farklı nota: dizi nota nota alçalıyor." },
       "fix": {
-        "en": "Your first note is your anchor. Keep it in your head and measure each move from the note before.",
-        "tr": "İlk notan çapandır. Onu içinden tut ve her hareketi bir önceki notadan ölç."
+        "en": "Your first note is your anchor. Keep it in your head and check each note against it, not only against the note before.",
+        "tr": "İlk notan çapandır. Onu içinden tut ve her notayı yalnız bir önceki notayla değil, onunla da karşılaştır."
       }
     },
     {

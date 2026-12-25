@@ -3,7 +3,7 @@
   "title": { "en": "Cmaj7, Amaj7 and Dmaj7", "tr": "Cmaj7, Amaj7 ve Dmaj7" },
   "goal": {
     "en": "Plays Cmaj7, Amaj7 and Dmaj7 with every string ringing and names the added major seventh in each.",
-    "tr": "Cmaj7, Amaj7 ve Dmaj7'yi bütün teller çalarak çalar ve her birine eklenen büyük yediliyi adlandırır."
+    "tr": "Cmaj7, Amaj7 ve Dmaj7'yi bütün telleri çınlatarak çalar ve her birine eklenen büyük yediliyi adlandırır."
   },
   "explanation": [
     {
@@ -71,7 +71,7 @@
       "error": { "en": "Different chord: string 6 also heard.", "tr": "Farklı akor: 6. tel de duyuldu." },
       "fix": {
         "en": "Cmaj7 and Amaj7 start on string 5, Dmaj7 on string 4. Aim the pick before you strum.",
-        "tr": "Cmaj7 ve Amaj7 5. telden, Dmaj7 4. telden başlar. Vurmadan önce penayı hizala."
+        "tr": "Cmaj7 ve Amaj7 5. telden, Dmaj7 4. telden başlar. Taramadan önce penayı hizala."
       }
     }
   ],

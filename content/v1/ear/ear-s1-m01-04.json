@@ -57,10 +57,10 @@
   ],
   "commonErrors": [
     {
-      "error": { "en": "Correct, but early after the long sound.", "tr": "Doğru, ama uzun sesten sonra erken." },
+      "error": { "en": "Correct, but early on the long sound.", "tr": "Doğru, ama uzun seste erken." },
       "fix": {
-        "en": "Count the long sound out loud, 'three, four', then clap on the next 'one'.",
-        "tr": "Uzun sesi yüksek sesle say, 'üç, dört', sonra sıradaki 'bir'de alkışla."
+        "en": "Count 'one-and, two' first, then clap the long sound on 'three'.",
+        "tr": "Önce 'bir-ve, iki' diye say, sonra uzun sesi 'üç'te alkışla."
       }
     },
     {

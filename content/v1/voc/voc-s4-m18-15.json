@@ -36,8 +36,8 @@
       "S"
     ],
     "brief": {
-      "en": "The I, IV, V and I chords as soft sustained accompaniment in your personal key. A soft synthesized voice holds each chord's third once over it before you sing. Headphones recommended.",
-      "tr": "I, IV, V ve I akorları kişisel tonunda yumuşak, uzun süren eşlik olarak. Sen söylemeden önce yumuşak bir sentez ses her akorun 3'lüsünü üstünde bir kez tutar. Kulaklık önerilir."
+      "en": "The I, IV, V and I chords as soft sustained accompaniment in your personal key. A soft synthesized voice holds each chord's third once over it before you sing.",
+      "tr": "I, IV, V ve I akorları kişisel tonunda yumuşak, uzun süren eşlik olarak. Sen söylemeden önce yumuşak bir sentez ses her akorun 3'lüsünü üstünde bir kez tutar."
     }
   },
   "practice": {
@@ -88,8 +88,8 @@
   "commonErrors": [
     {
       "error": {
-        "en": "Different note, the third is high.",
-        "tr": "Farklı nota: 3'lü tiz."
+        "en": "Checklist: the third is high.",
+        "tr": "Kontrol listesi: 3'lü tiz."
       },
       "fix": {
         "en": "Let the third relax down a little. Listen for the wobble to slow down and stop.",

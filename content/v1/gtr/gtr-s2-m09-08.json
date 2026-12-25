@@ -26,8 +26,8 @@
   "referenceAudio": {
     "kinds": ["S"],
     "brief": {
-      "en": "Original three-note motifs from C4 to G4, string-model synthesis at ♩=70, replayable.",
-      "tr": "Do4 ile Sol4 arasında özgün üç notalık motifler, ♩=70'te tel modeli sentezi, yeniden dinlenebilir."
+      "en": "Three-note motifs from C4 to G4, recorded earlier or played by someone. Replay each one as often as you need.",
+      "tr": "Do4 ile Sol4 arasında, önceden kaydedilmiş ya da birinin çaldığı üç notalık motifler. Her birini istediğin kadar yeniden dinle."
     }
   },
   "practice": {

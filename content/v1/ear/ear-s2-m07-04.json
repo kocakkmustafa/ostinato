@@ -81,8 +81,8 @@
     {
       "error": { "en": "Different answer: a tie was left out.", "tr": "Farklı cevap: bağ unutuldu." },
       "fix": {
-        "en": "If a sound lasts across a beat or bar line with no new attack, write it with a tie.",
-        "tr": "Yeni bir ses başlamadan süren ses bir vuruşu ya da ölçü çizgisini aşıyorsa onu bağla yaz."
+        "en": "If a sound with no new attack crosses the bar line, or no single note button has its length, write it with a tie.",
+        "tr": "Yeni bir ses başlamadan süren ses ölçü çizgisini aşıyorsa ya da uzunluğu tek bir nota düğmesinde yoksa onu bağla yaz."
       }
     },
     {

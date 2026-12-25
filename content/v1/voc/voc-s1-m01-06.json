@@ -66,14 +66,14 @@
   ],
   "commonErrors": [
     {
-      "error": { "en": "Correct note, but late.", "tr": "Doğru nota, ama geç." },
+      "error": { "en": "On the screen: the tone starts after the beat line.", "tr": "Ekranda: ses vuruş çizgisinden sonra başlıyor." },
       "fix": {
         "en": "Breathe in during the last beat of the rest so the tone is ready on the click.",
         "tr": "Susun son vuruşunda nefes al; ses kliğe hazır olsun."
       }
     },
     {
-      "error": { "en": "Correct note, but early.", "tr": "Doğru nota, ama erken." },
+      "error": { "en": "On the screen: the tone starts before the beat line.", "tr": "Ekranda: ses vuruş çizgisinden önce başlıyor." },
       "fix": {
         "en": "Wait for the click and let it start the tone; don't guess ahead of it.",
         "tr": "Kliği bekle ve sesi onunla başlat; önceden tahmin etme."

@@ -27,7 +27,7 @@
     "kinds": ["S"],
     "brief": {
       "en": "G in the chosen shape, strummed once from string 6, then plucked string by string, slowly.",
-      "tr": "Seçilen şekilde G, 6. telden bir kez vurulur, sonra tel tel yavaşça çekilir."
+      "tr": "Seçilen şekilde G, 6. telden bir kez taranır, sonra tel tel yavaşça çekilir."
     }
   },
   "practice": {
@@ -35,7 +35,7 @@
     "engineSteps": ["A4"],
     "task": {
       "en": "Choose the three- or four-finger G. Strum it four times, in your own time. Then pluck the chord string by string; listen to each string yourself.",
-      "tr": "Üç ya da dört parmaklı G'yi seç. Kendi hızında dört kez vur. Sonra akoru tel tel çek; her teli kendin dinle."
+      "tr": "Üç ya da dört parmaklı G'yi seç. Kendi hızında dört kez tara. Sonra akoru tel tel çek; her teli kendin dinle."
     },
     "sequence": "G | G | G | G",
     "pass": { "levelDefault": true }
@@ -66,7 +66,7 @@
   ],
   "adaptation": {
     "en": "Build the three-finger G one finger at a time: finger 3 first, then finger 2, then finger 1. Strum only when all three are down.",
-    "tr": "Üç parmaklı G'yi parmak parmak kur: önce 3., sonra 2., sonra 1. parmak. Üçü de yerindeyken vur."
+    "tr": "Üç parmaklı G'yi parmak parmak kur: önce 3., sonra 2., sonra 1. parmak. Akoru ancak üçü de yerindeyken tara."
   },
   "legacy": "V: guitar.journey.chords.d_g",
   "minutes": 12,

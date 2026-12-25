@@ -106,8 +106,8 @@
     },
     {
       "error": {
-        "en": "Different direction: the hum went down instead of up.",
-        "tr": "Farklı yön: mırıldanma yukarı yerine aşağı gitti."
+        "en": "On the pitch line: the hum went down instead of up.",
+        "tr": "Perde çizgisinde: mırıldanma yukarı yerine aşağı gitti."
       },
       "fix": {
         "en": "Think of a small step up, as if asking a question: 'mm?'",

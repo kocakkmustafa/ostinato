@@ -95,8 +95,8 @@
     },
     {
       "error": {
-        "en": "Different note: the slide stopped below 5.",
-        "tr": "Farklı nota: kaydırma 5'in altında kaldı."
+        "en": "On the pitch line: the slide stopped below 5.",
+        "tr": "Perde çizgisinde: kaydırma 5'in altında kaldı."
       },
       "fix": {
         "en": "Hear 5 in your head first, then glide all the way up to it.",

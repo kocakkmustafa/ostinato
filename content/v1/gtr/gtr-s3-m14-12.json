@@ -8,7 +8,7 @@
   "explanation": [
     {
       "en": "This checkpoint opens the next module.",
-      "tr": "Bu geçiş sonraki modülü açar."
+      "tr": "Bu geçiş dersi sonraki modülü açar."
     },
     {
       "en": "Part 1, the progression: Dmaj7 | Em7 | A7 | Dmaj7 | D7 | G | E7 | A7 | Dmaj7 | Em7 | A7 | D | G | A7 | D | D. Each chord lasts one bar.",
@@ -24,14 +24,14 @@
     },
     {
       "en": "The checkpoint is played at the target tempo, ♩=80. Practise slower first if you need to.",
-      "tr": "Geçiş hedef tempoda, ♩=80'de çalınır. Gerekirse önce daha yavaş çalış."
+      "tr": "Geçiş dersi hedef tempoda, ♩=80'de çalınır. Gerekirse önce daha yavaş çalış."
     }
   ],
   "referenceAudio": {
     "kinds": ["SE"],
     "brief": {
       "en": "The 16 bars with the \"D-DU-UDU\" strum over an original bass and drum loop at ♩=80 and ♩=55, then the four capo bars at sounding pitch in F.",
-      "tr": "16 ölçü, \"D-DU-UDU\" vuruşuyla; ♩=80 ve ♩=55'te özgün bas ve davul döngüsü üstünde; ardından dört kapo ölçüsü Fa'da sesli perdede."
+      "tr": "16 ölçü, \"D-DU-UDU\" vuruşuyla; ♩=80 ve ♩=55'te özgün bas ve davul döngüsü üstünde; ardından dört kapo ölçüsü, duyulduğu ton olan Fa'da."
     }
   },
   "practice": {
@@ -75,7 +75,7 @@
   ],
   "adaptation": {
     "en": "Practise the progression at ♩=65 with four down strums per bar, then return to the checkpoint at ♩=80.",
-    "tr": "İlerlemeyi ♩=65'te, ölçü başına dört aşağı vuruşla çalış; sonra ♩=80'de geçişe dön."
+    "tr": "İlerlemeyi ♩=65'te, ölçü başına dört aşağı vuruşla çalış; sonra ♩=80'de geçiş dersine dön."
   },
   "minutes": 15,
   "expertPending": true

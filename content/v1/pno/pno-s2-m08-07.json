@@ -56,7 +56,7 @@
   ],
   "commonErrors": [
     {
-      "error": { "en": "Couldn't hear.", "tr": "Duyamadım." },
+      "error": { "en": "Checklist: the melody is hard to hear.", "tr": "Kontrol listesi: melodi zor duyuluyor." },
       "fix": {
         "en": "The melody note on beat 1 is lost under the fifth. Play the fifth softer and the melody note a little stronger.",
         "tr": "1. vuruştaki melodi notası beşlinin altında kayboluyor. Beşliyi daha yumuşak, melodi notasını biraz daha güçlü çal."
