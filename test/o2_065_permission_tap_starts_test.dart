@@ -571,14 +571,14 @@ void main() {
     expect(phone.starts, isEmpty);
     expect(phone.windows, 1);
     expect(find.textContaining(_missing), findsOneWidget);
-    expect(find.text('Open Settings'), findsNothing);
+    expect(find.text('Open phone settings'), findsNothing);
 
     phone.permissionWindow(PermissionStatus.permanentlyDenied);
     await _tap(tester, 'tuner-start-stop');
     await _settle(tester);
     expect(phone.windows, 2);
     expect(find.textContaining('Microphone access is off.'), findsOneWidget);
-    await tester.tap(find.text('Open Settings'));
+    await tester.tap(find.text('Open phone settings'));
     await _settle(tester);
     expect(phone.settingsOpened, 1);
   });
@@ -601,7 +601,7 @@ void main() {
     phone.permissionWindow(PermissionStatus.permanentlyDenied);
     await _tap(tester, 'observation-start-stop');
     await _settle(tester);
-    await tester.tap(find.text('Open Settings'));
+    await tester.tap(find.text('Open phone settings'));
     await _settle(tester);
     expect(phone.settingsOpened, 1);
     await _close(tester);
@@ -618,7 +618,9 @@ void main() {
       await _settle(tester);
       expect(phone.starts, isEmpty);
       expect(
-        find.text('Microphone access is off. You can allow it in Settings.'),
+        find.text(
+          "Microphone access is off. You can allow it in the phone's settings.",
+        ),
         findsOneWidget,
       );
       await _tap(tester, 'setup-open-settings');
@@ -708,7 +710,7 @@ void main() {
     await _tap(tester, 'tuner-start-stop');
     await _settle(tester);
     expect(phone.windows, 0);
-    expect(find.text('Open Settings'), findsOneWidget);
+    expect(find.text('Open phone settings'), findsOneWidget);
   });
 
   _case('setup: a refusal does not follow into the next step', (tester) async {

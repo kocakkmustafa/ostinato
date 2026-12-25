@@ -293,8 +293,8 @@
     },
     {
       "id": "testMicrophone",
-      "en": "This part can't run without microphone access. Allow it in Settings, then press Start again. Nothing was judged.",
-      "tr": "Bu bölüm mikrofon izni olmadan çalışmaz. Ayarlar'dan izin ver, sonra yeniden Başlat'a bas. Hiçbir şey değerlendirilmedi."
+      "en": "This part can't run without microphone access. Allow it in the phone's settings, then press Start again. Nothing was judged.",
+      "tr": "Bu bölüm mikrofon izni olmadan çalışmaz. Telefonun ayarlarından izin ver, sonra Başlat'a tekrar bas. Hiçbir şey değerlendirilmedi."
     },
     {
       "id": "testNoneInUse",

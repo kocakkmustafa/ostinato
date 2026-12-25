@@ -87,7 +87,7 @@ void main() {
         find.text(
           'Mikrofon izni verilmediği için ölçüm yapılmıyor. '
           'Metronom ve referans çalışır; akort aleti mikrofon ister. '
-          'Ayarlar’dan izin verebilirsin.',
+          'Telefonun ayarlarından izin verebilirsin.',
         ),
         findsOneWidget,
       );
@@ -103,7 +103,7 @@ void main() {
         find.text(
           'The microphone is not allowed, so nothing is measured. '
           'The metronome and the reference work; the tuner needs the microphone. '
-          'You can allow it in Settings.',
+          'You can allow it in the phone\'s settings.',
         ),
         findsOneWidget,
       );
@@ -157,7 +157,7 @@ void main() {
         ),
       );
       await openLayer(t);
-      expect(find.text('Ayarlara git'), findsWidgets);
+      expect(find.text('Telefon ayarlarına git'), findsWidgets);
       await t.tap(find.byKey(const Key('stage-device-mic')));
       await t.pump();
       expect(hooks.appSettingsOpened, 1);
@@ -180,7 +180,7 @@ void main() {
       await t.tap(find.byKey(const Key('stage-device-mic')));
       await t.pump();
       expect(hooks.appSettingsOpened, 0);
-      expect(find.text('Ayarlara git'), findsNothing);
+      expect(find.text('Telefon ayarlarına git'), findsNothing);
       await dispose05f(t, rig);
     });
 

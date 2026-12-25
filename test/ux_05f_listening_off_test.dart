@@ -181,7 +181,7 @@ void main() {
         final hooks = Hooks05f();
         final rig = await denied(t, hooks: hooks);
         expect(find.byKey(const Key('stage-open-settings')), findsOneWidget);
-        expect(find.text('Ayarlara git'), findsOneWidget);
+        expect(find.text('Telefon ayarlarına git'), findsOneWidget);
         // The tuning card stays, and its tune button opens the tuner.
         final card = find.byKey(const Key('session-tuning-gate-tune'));
         expect(card, findsOneWidget);

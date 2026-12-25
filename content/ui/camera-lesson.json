@@ -73,8 +73,8 @@
     },
     {
       "id": "Akses kamera nonaktif. Kamu bisa mengaktifkannya di Pengaturan, atau memakai daftar periksa tanpa kamera.",
-      "en": "Camera access is off. You can turn it on in Settings, or use the checklist without the camera.",
-      "tr": "Kamera izni kapalı. Ayarlar’dan açabilir ya da kontrol listesini kamerasız kullanabilirsin."
+      "en": "Camera access is off. You can turn it on in the phone's settings, or use the checklist without the camera.",
+      "tr": "Kamera izni kapalı. Telefonun ayarlarından açabilir ya da kontrol listesini kamerasız kullanabilirsin."
     },
     {
       "id": "Kamera tidak bisa dimulai. Kamu bisa memakai daftar periksa tanpa kamera.",
@@ -158,8 +158,8 @@
     },
     {
       "id": "mirrorRehearsalDenied",
-      "en": "Camera access is off. You can turn it on in Settings, or go back and practise without the mirror.",
-      "tr": "Kamera izni kapalı. Ayarlar’dan açabilir ya da geri dönüp aynasız çalışabilirsin."
+      "en": "Camera access is off. You can turn it on in the phone's settings, or go back and practise without the mirror.",
+      "tr": "Kamera izni kapalı. Telefonun ayarlarından açabilir ya da geri dönüp aynasız çalışabilirsin."
     },
     {
       "id": "mirrorRehearsalUnavailable",

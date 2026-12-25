@@ -56,8 +56,8 @@ abstract final class CameraLessonCopy {
     'Süre doldu. Derse dönüp kontrol listesini işaretle.',
   );
   static const UiCopy denied = (
-    'Camera access is off. You can turn it on in Settings, or use the checklist without the camera.',
-    'Kamera izni kapalı. Ayarlar’dan açabilir ya da kontrol listesini kamerasız kullanabilirsin.',
+    "Camera access is off. You can turn it on in the phone's settings, or use the checklist without the camera.",
+    'Kamera izni kapalı. Telefonun ayarlarından açabilir ya da kontrol listesini kamerasız kullanabilirsin.',
   );
   static const UiCopy unavailable = (
     'The camera could not start. You can use the checklist without the camera.',
@@ -121,8 +121,8 @@ abstract final class CameraLessonCopy {
     'Süre doldu. Geri dön ve çalışmana başla.',
   );
   static const UiCopy rehearsalDenied = (
-    'Camera access is off. You can turn it on in Settings, or go back and practise without the mirror.',
-    'Kamera izni kapalı. Ayarlar’dan açabilir ya da geri dönüp aynasız çalışabilirsin.',
+    "Camera access is off. You can turn it on in the phone's settings, or go back and practise without the mirror.",
+    'Kamera izni kapalı. Telefonun ayarlarından açabilir ya da geri dönüp aynasız çalışabilirsin.',
   );
   static const UiCopy rehearsalUnavailable = (
     'The camera could not start. You can go back and practise without the mirror.',
