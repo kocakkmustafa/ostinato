@@ -3,7 +3,7 @@
   "title": { "en": "Pedal checkpoint", "tr": "Pedal geçişi" },
   "goal": {
     "en": "Plays an original 8-bar piece in 3/4 at ♩=70, a bass note on beat 1 and a melody above it, with one clean pedal per bar.",
-    "tr": "Özgün 8 ölçülük 3/4'lük parçayı ♩=70'te, 1. vuruşta bas notası ve üstünde ezgiyle, ölçü başına bir temiz pedalla çalar."
+    "tr": "Özgün 8 ölçülük 3/4'lük parçayı ♩=70'te, 1. vuruşta bas notası ve üstünde melodiyle, ölçü başına bir temiz pedalla çalar."
   },
   "explanation": [
     {
@@ -12,11 +12,11 @@
     },
     {
       "en": "Each bar: the left hand plays one bass note on beat 1, and the right hand plays the melody on beats 2 and 3. The chords are C, G, Am, F, C, F, G, C.",
-      "tr": "Her ölçü: sol el 1. vuruşta tek bas notası çalar, sağ el ezgiyi 2. ve 3. vuruşlarda çalar. Akorlar C, G, Am, F, C, F, G, C."
+      "tr": "Her ölçü: sol el 1. vuruşta tek bas notası çalar, sağ el melodiyi 2. ve 3. vuruşlarda çalar. Akorlar C, G, Am, F, C, F, G, C."
     },
     {
-      "en": "Your left hand leaves the bass at once. The pedal keeps it ringing under the melody until the next bar.",
-      "tr": "Sol elin bastan hemen kalkar. Pedal onu sonraki ölçüye kadar ezginin altında çınlatır."
+      "en": "Your left hand leaves the bass only when the pedal is down again. The pedal keeps it ringing under the melody until the next bar.",
+      "tr": "Sol elin bastan ancak pedal yeniden basıldıktan sonra kalkar. Pedal onu sonraki ölçüye kadar melodinin altında çınlatır."
     },
     {
       "en": "Change the pedal just after each new bass note: play, up, down. Lift it at the end of bar 8.",
@@ -24,7 +24,7 @@
     },
     {
       "en": "Keep the melody a little louder than the bass. The pedal adds sound, so the bass needs only a light touch.",
-      "tr": "Ezgiyi bastan biraz daha gür tut. Pedal ses ekler; bas için hafif bir dokunuş yeterlidir."
+      "tr": "Melodiyi bastan biraz daha gür tut. Pedal ses ekler; bas için hafif bir dokunuş yeterlidir."
     }
   ],
   "referenceAudio": {
@@ -53,10 +53,10 @@
   "safety": ["Ç", "P1"],
   "prerequisites": [],
   "selfCheck": [
-    { "en": "Each bass note rang under the melody until the next bar.", "tr": "Her bas notası sonraki ölçüye kadar ezginin altında çınladı." },
+    { "en": "Each bass note rang under the melody until the next bar.", "tr": "Her bas notası sonraki ölçüye kadar melodinin altında çınladı." },
     { "en": "At each bar line the old chord stopped and the new one rang alone.", "tr": "Her ölçü çizgisinde eski akor durdu ve yenisi tek başına çınladı." },
     { "en": "The foot came up after the new bass note, not before it.", "tr": "Ayak yeni bas notasından önce değil, sonra kalktı." },
-    { "en": "The melody stayed louder than the bass.", "tr": "Ezgi bastan daha gür kaldı." },
+    { "en": "The melody stayed louder than the bass.", "tr": "Melodi bastan daha gür kaldı." },
     { "en": "My line matched the reference at the slow tempo.", "tr": "Dizim yavaş tempoda referansla aynıydı." }
   ],
   "commonErrors": [
@@ -71,7 +71,7 @@
       "error": { "en": "Correct, but early.", "tr": "Doğru, ama erken." },
       "fix": {
         "en": "The right hand came in with the bass. Count \"one\" with the bass and play the melody on \"two\".",
-        "tr": "Sağ el basla birlikte girdi. Basla \"bir\" say ve ezgiyi \"iki\"de çal."
+        "tr": "Sağ el basla birlikte girdi. Basla \"bir\" say ve melodiyi \"iki\"de çal."
       }
     }
   ],

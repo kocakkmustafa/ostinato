@@ -51,7 +51,7 @@
   "selfCheck": [
     { "en": "The left-hand note kept sounding while the right hand moved.", "tr": "Sağ el hareket ederken sol eldeki nota sürdü." },
     { "en": "The right hand started on beat 2, after the bass.", "tr": "Sağ el 2. vuruşta, bastan sonra başladı." },
-    { "en": "I did not speed up or slow down.", "tr": "Hızlanmadım ya da yavaşlamadım." },
+    { "en": "I did not speed up or slow down.", "tr": "Ne hızlandım ne de yavaşladım." },
     { "en": "My line matched the reference at the slow tempo.", "tr": "Dizim yavaş tempoda referansla aynıydı." }
   ],
   "commonErrors": [

@@ -88,7 +88,7 @@
         "tr": "Farklı nota, küçük üçlü alçak."
       },
       "fix": {
-        "en": "In G, the thumb heard open E2. Press the finger on string 6, fret 3 before beat 1.",
+        "en": "In G, the thumb played open E2. Press the finger on string 6, fret 3 before beat 1.",
         "tr": "G'de başparmak açık Mi2'yi çaldı. 1. vuruştan önce 6. telin 3. perdesine parmağını bas."
       }
     },
@@ -108,8 +108,8 @@
         "tr": "Duyamadım."
       },
       "fix": {
-        "en": "Low notes fade quickly. Pluck strings 5 and 6 a little firmer and keep the phone close to the guitar.",
-        "tr": "Pes notalar çabuk söner. 5. ve 6. telleri biraz daha net çek ve telefonu gitara yakın tut."
+        "en": "Low notes are harder for the phone to hear. Pluck strings 5 and 6 a little firmer and keep the phone close to the guitar.",
+        "tr": "Telefon pes notaları daha zor duyar. 5. ve 6. telleri biraz daha net çek ve telefonu gitara yakın tut."
       }
     }
   ],

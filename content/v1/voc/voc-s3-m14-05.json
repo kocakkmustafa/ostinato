@@ -45,8 +45,8 @@
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "Both notes of every interval within 35 cents. In slide rounds the pitch line moves without a break between the notes; in clean rounds the second note settles within 150 ms.",
-        "tr": "Her aralığın iki notası da 35 cent içinde. Kaydırma turlarında perde çizgisi notalar arasında kesintisiz ilerler; temiz turlarda ikinci nota 150 ms içinde yerleşir."
+        "en": "Both notes of every interval within 35 cents. In slide rounds the pitch line moves without a break between the notes; in clean rounds it goes straight to the second note. You judge the slide yourself; the app checks only the notes.",
+        "tr": "Her aralığın iki notası da 35 cent içinde. Kaydırma turlarında perde çizgisi notalar arasında kesintisiz ilerler; temiz turlarda doğrudan ikinci notaya gider. Kaydırmaya kendin karar verirsin; uygulama yalnız notaları denetler."
       }
     }
   },

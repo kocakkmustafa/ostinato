@@ -20,7 +20,7 @@
     },
     {
       "en": "Play each group as a triplet: three even notes in one beat. Lean a little on the first note so it lands on the click.",
-      "tr": "Her grubu triole olarak çal: bir vuruşta üç eşit nota. İlk notaya hafifçe yüklen ki tam klike otursun."
+      "tr": "Her grubu triole olarak çal: bir vuruşta üç eşit nota. İlk notaya hafifçe yüklen ki tam kliğe otursun."
     },
     {
       "en": "Sequences make the shape sound like music and teach you each note's neighbours.",
@@ -56,7 +56,7 @@
   "commonErrors": [
     {
       "error": { "en": "Correct note, but early.", "tr": "Doğru nota, ama erken." },
-      "fix": { "en": "The triplets are rushing. Lean on the first note of each group and let it fall exactly on the click.", "tr": "Trioleler acele ediyor. Her grubun ilk notasına yüklen ve tam klike düşmesine izin ver." }
+      "fix": { "en": "The triplets are rushing. Lean on the first note of each group and let it fall exactly on the click.", "tr": "Trioleler acele ediyor. Her grubun ilk notasına yüklen ve tam kliğe düşmesine izin ver." }
     },
     {
       "error": { "en": "Different note, a semitone low.", "tr": "Farklı nota, yarım ses alçak." },

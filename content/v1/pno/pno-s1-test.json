@@ -137,7 +137,7 @@
       "error": { "en": "Correct note, but late.", "tr": "Doğru nota, ama geç." },
       "fix": {
         "en": "Keep going after a slip. Look one bar ahead, not at your hand.",
-        "tr": "Bir kaçıştan sonra devam et. Eline değil, bir ölçü ileriye bak."
+        "tr": "Bir hatadan sonra devam et. Eline değil, bir ölçü ileriye bak."
       }
     },
     {

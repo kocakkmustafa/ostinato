@@ -54,8 +54,8 @@
       "tr": "B cümlesindeki dört tekrarlanan nota aynı perdede kaldı."
     },
     {
-      "en": "Phrase A' landed on the same do I started from.",
-      "tr": "A' cümlesi başladığım do'ya indi."
+      "en": "Phrase A' landed on do and held it for the whole bar.",
+      "tr": "A' cümlesi do'ya indi ve onu bütün ölçü boyunca tuttu."
     },
     {
       "en": "My singing matched the reference at the slow tempo.",
@@ -81,8 +81,8 @@
     {
       "error": { "en": "Couldn't hear.", "tr": "Duyamadım." },
       "fix": {
-        "en": "Find a quieter spot, keep the phone close and use headphones for the accompaniment.",
-        "tr": "Daha sessiz bir yer bul, telefonu yakın tut ve eşlik için kulaklık kullan."
+        "en": "Find a quieter spot, keep the phone close and sing without headphones.",
+        "tr": "Daha sessiz bir yer bul, telefonu yakın tut ve kulaklıksız söyle."
       }
     }
   ],

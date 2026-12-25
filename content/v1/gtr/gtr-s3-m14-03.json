@@ -54,10 +54,10 @@
   ],
   "commonErrors": [
     {
-      "error": { "en": "Different chord: string 2 not heard.", "tr": "Farklı akor: 2. tel duyulmadı." },
+      "error": { "en": "Different chord: string 3 not heard.", "tr": "Farklı akor: 3. tel duyulmadı." },
       "fix": {
-        "en": "In Cmaj7, finger 2 leans on the open B string. Arch it and press with the very tip.",
-        "tr": "Cmaj7'de 2. parmak açık Si teline yaslanıyor. Parmağı kavisli tut ve tam uçtan bas."
+        "en": "In Cmaj7, finger 2 leans on the open G string. Arch it and press with the very tip.",
+        "tr": "Cmaj7'de 2. parmak açık Sol teline yaslanıyor. Parmağı kavisli tut ve tam uçtan bas."
       }
     },
     {

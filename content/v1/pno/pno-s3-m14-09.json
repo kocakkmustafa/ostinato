@@ -23,7 +23,7 @@
     },
     {
       "en": "The left hand plays short chords that start with melody notes. So the measured run is the melody alone, exactly as the line on screen; in bar 8 play only the top note of the two-note group. Then play both hands in a second run, which is not measured, with the accompaniment softer than the melody.",
-      "tr": "Sol el, ezgi notalarıyla birlikte başlayan kısa akorlar çalar. Bu yüzden ölçülen çalış, ekrandaki dizi gibi, yalnız ezgidir; 8. ölçüde iki sesli grubun yalnız üst notasını çal. Sonra iki eli ölçülmeyen ikinci bir çalışta, eşliği ezgiden hafif tutarak çal."
+      "tr": "Sol el, melodi notalarıyla birlikte başlayan kısa akorlar çalar. Bu yüzden ölçülen çalış, ekrandaki dizi gibi, yalnız melodidir; 8. ölçüde iki sesli grubun yalnız üst notasını çal. Sonra iki eli ölçülmeyen ikinci bir çalışta, eşliği melodiden hafif tutarak çal."
     },
     {
       "en": "Practise in two-bar sections at a slow tempo, then join them. The score and fingering on screen are an Ostinato edition, made from the 1910 Augener edition.",
@@ -49,7 +49,7 @@
     ],
     "task": {
       "en": "Run 1, measured: play the melody alone, bars 1–8, with the click: first in two-bar sections, then all 8 bars at ♩=76 (one click per quarter, so each eighth note is half a click). In bar 8 play only E5 of the E5–B4 pair. Run 2, not measured: play both hands as written.",
-      "tr": "1. çalış, ölçülür: ezgiyi tek başına 1–8. ölçüler boyunca klikle çal: önce iki ölçülük bölümlerle, sonra 8 ölçünün tamamını ♩=76'da (her dörtlükte bir klik, yani her sekizlik yarım klik). 8. ölçüde Mi5–Si4 çiftinin yalnız Mi5'ini çal. 2. çalış, ölçülmez: iki eli yazıldığı gibi çal."
+      "tr": "1. çalış, ölçülür: melodiyi tek başına 1–8. ölçüler boyunca klikle çal: önce iki ölçülük bölümlerle, sonra 8 ölçünün tamamını ♩=76'da (her dörtlükte bir klik, yani her sekizlik yarım klik). 8. ölçüde Mi5–Si4 çiftinin yalnız Mi5'ini çal. 2. çalış, ölçülmez: iki eli yazıldığı gibi çal."
     },
     "hands": {
       "right": "3/4: C5:e. B4:s C5:e G4:q G4:e | D5:e. C♯5:s D5:e G4:q G4:e | E5:e D5:e E5:e G5:e F5:e D5:e | C5:q. B4:q er | C5:e. B4:s C5:e G4:q G4:e | D5:e. C♯5:s D5:e G4:q G4:e | E5:e D5:e E5:e G5:e F5:e D5:e | C5:q E5:s D5:s C5:q er"
@@ -72,7 +72,7 @@
   "selfCheck": [
     {
       "en": "The melody was louder than the accompaniment.",
-      "tr": "Ezgi eşlikten daha güçlüydü."
+      "tr": "Melodi eşlikten daha gürdü."
     },
     {
       "en": "Each phrase had a high point and a soft ending.",
@@ -80,7 +80,7 @@
     },
     {
       "en": "I did not speed up or slow down.",
-      "tr": "Hızlanmadım ya da yavaşlamadım."
+      "tr": "Ne hızlandım ne de yavaşladım."
     },
     {
       "en": "My line matched the reference at the slow tempo.",
@@ -95,7 +95,7 @@
       },
       "fix": {
         "en": "Late notes gather around the bar lines. Loop the two bars around the slip at ♩=50, then rejoin the piece.",
-        "tr": "Geç notalar ölçü çizgilerinin çevresinde toplanıyor. Kaçışın olduğu iki ölçüyü ♩=50'de döngüle, sonra parçaya dön."
+        "tr": "Geç notalar ölçü çizgilerinin çevresinde toplanıyor. Hatanın olduğu iki ölçüyü ♩=50'de döngüle, sonra parçaya dön."
       }
     },
     {

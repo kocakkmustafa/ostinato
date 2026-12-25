@@ -61,7 +61,7 @@
       "error": { "en": "Correct, but early.", "tr": "Doğru, ama erken." },
       "fix": {
         "en": "You are cutting the rest short. Let the silence last until the next click.",
-        "tr": "Susu kısaltıyorsun. Sessizliği bir sonraki klike kadar sürdür."
+        "tr": "Susu kısaltıyorsun. Sessizliği bir sonraki kliğe kadar sürdür."
       }
     },
     {
@@ -77,14 +77,14 @@
     {
       "error": { "en": "Couldn't hear.", "tr": "Duyamadım." },
       "fix": {
-        "en": "Turn the click down or use headphones so the microphone hears only your voice.",
-        "tr": "Kliği kıs ya da kulaklık tak; mikrofon yalnız sesini duysun."
+        "en": "Find a quieter spot, keep the phone close and sing without headphones.",
+        "tr": "Daha sessiz bir yer bul, telefonu yakın tut ve kulaklıksız söyle."
       }
     }
   ],
   "adaptation": {
     "en": "Sing the same line in quarter notes first, one note per click, then shorten each one.",
-    "tr": "Aynı diziyi önce dörtlüklerle söyle, her klike bir nota; sonra her notayı kısalt."
+    "tr": "Aynı diziyi önce dörtlüklerle söyle, her kliğe bir nota; sonra her notayı kısalt."
   },
   "minutes": 8,
   "expertPending": true

@@ -38,8 +38,8 @@
     "measurement": ["M"],
     "engineSteps": ["A5"],
     "task": {
-      "en": "Find do from the key signature. Hear do, then sing the four bars from the staff on solfège or numbers, at your own pace. Only pitch is measured here. Sing in your own octave.",
-      "tr": "Donanımdan do'yu bul. Do'yu dinle, sonra dört ölçüyü porteden solfejle ya da derecelerle, kendi hızında söyle. Burada yalnız perde ölçülür. Kendi oktavında söyle."
+      "en": "Find do from the key signature. Hear do, then sing the four bars from the staff on solfège or numbers, in time with the moving line. Only pitch is measured here. Sing in your own octave.",
+      "tr": "Donanımdan do'yu bul. Do'yu dinle, sonra dört ölçüyü porteden solfejle ya da derecelerle, ilerleyen çizgiyle birlikte söyle. Burada yalnız perde ölçülür. Kendi oktavında söyle."
     },
     "sequence": "1-2-3-1 | 5-4-3-2 | 1-7,-1-2 | 3:h 1:h",
     "pass": { "levelDefault": true }

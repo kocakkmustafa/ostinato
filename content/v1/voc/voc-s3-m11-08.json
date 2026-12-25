@@ -55,8 +55,8 @@
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "Each of the three soft notes is at least 6 dB softer than your medium do and within 35 cents of its target. The difference in loudness is only a hint and never fails the task.",
-        "tr": "Üç yumuşak notanın her biri orta gürlükteki do'ndan en az 6 dB hafif ve hedefinin 35 cent içindedir. Ses yüksekliği farkı yalnızca ipucudur ve görevi asla bozmaz."
+        "en": "Each of the three soft notes is clearly softer than your medium do and within 35 cents of its target. You judge the loudness by ear; the app does not measure it.",
+        "tr": "Üç yumuşak notanın her biri orta gürlükteki do'ndan belirgin biçimde hafif ve hedefinin 35 cent içindedir. Gürlüğe kulağınla sen karar verirsin; uygulama onu ölçmez."
       }
     }
   },
@@ -75,7 +75,7 @@
     },
     {
       "en": "I got softer, not harder, going up.",
-      "tr": "Yukarı çıkarken zorlanmadım, hafifledim."
+      "tr": "Yukarı çıkarken sesimi zorlamadım, hafiflettim."
     },
     {
       "en": "I stayed in a comfortable range.",
@@ -89,8 +89,8 @@
   "commonErrors": [
     {
       "error": {
-        "en": "Correct, but not soft enough: less than 6 dB below your medium do.",
-        "tr": "Doğru, ama yeterince yumuşak değil: orta gürlükteki do'nun 6 dB altına inmiyor."
+        "en": "Correct, but not soft enough: almost as loud as your medium do.",
+        "tr": "Doğru, ama yeterince yumuşak değil: neredeyse orta gürlükteki do'n kadar gür."
       },
       "fix": {
         "en": "Keep the medium do as it was, then let the soft notes really back off, as if singing to someone close by.",

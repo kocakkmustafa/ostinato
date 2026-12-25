@@ -15,7 +15,7 @@
     },
     {
       "en": "You met the slide as a practice tool in level 1. Now it is a style choice, so it must be short: under 200 ms, a fifth of a second.",
-      "tr": "Kaydırmayı 1. seviyede bir çalışma aracı olarak tanıdın. Şimdi bir üslup seçimidir; bu yüzden kısa olmalı: 200 ms'nin, yani saniyenin beşte birinin altında."
+      "tr": "Kaydırmayı Seviye 1'de bir çalışma aracı olarak tanıdın. Şimdi bir üslup seçimidir; bu yüzden kısa olmalı: 200 ms'nin, yani saniyenin beşte birinin altında."
     },
     {
       "en": "Start about a half step below. A deeper scoop sounds heavy and takes too long.",
@@ -53,8 +53,8 @@
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "Level 4 pitch accuracy on the held notes, and each scoop settles on its note within 200 ms.",
-        "tr": "Tutulan notalarda 4. seviye perde ölçütü; her scoop notasına 200 ms içinde yerleşir."
+        "en": "Level 4 pitch accuracy on the held notes, and each scoop settles on its note quickly. You judge the scoops by ear; the app does not measure them.",
+        "tr": "Tutulan notalarda Seviye 4 perde ölçütü; her scoop notasına çabucak yerleşir. Scoop'lara kulağınla sen karar verirsin; uygulama onları ölçmez."
       }
     }
   },

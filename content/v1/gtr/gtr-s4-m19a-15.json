@@ -46,8 +46,8 @@
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "Level 4 note and timing accuracy, and the balance self-check is complete.",
-        "tr": "Seviye 4 nota ve zamanlama ölçütü ve denge kontrol listesi tamam."
+        "en": "Play the eight bars and tick every item on the checklist. Progress is marked as self-reported.",
+        "tr": "Sekiz ölçüyü çal ve kontrol listesindeki her maddeyi işaretle. İlerleme kendi beyanı olarak işaretlenir."
       }
     }
   },

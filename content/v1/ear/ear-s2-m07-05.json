@@ -1,26 +1,26 @@
 {
   "id": "ear-s2-m07-05",
-  "title": { "en": "Clap back from memory", "tr": "Hafızadan geri alkışla" },
+  "title": { "en": "Listen, then clap", "tr": "Dinle, sonra alkışla" },
   "goal": {
-    "en": "Claps back a heard two-bar rhythm from memory, in time.",
-    "tr": "Duyduğu iki ölçülük ritmi hafızadan, zamanında geri alkışlar."
+    "en": "Claps six two-bar rhythms in a row, in time with the click.",
+    "tr": "Altı iki ölçülük ritmi art arda, klikle zamanında alkışlar."
   },
   "explanation": [
     {
-      "en": "Call and response: the app plays two bars, then you clap the same two bars right after.",
-      "tr": "Soru-cevap: uygulama iki ölçü çalar, hemen ardından sen aynı iki ölçüyü alkışlarsın."
+      "en": "Listen first: the app plays the start of the line with the click. Then start the exercise and clap the whole line yourself.",
+      "tr": "Önce dinle: uygulama satırın başını klikle birlikte çalar. Sonra alıştırmayı başlat ve satırın tamamını kendin alkışla."
     },
     {
-      "en": "The click does not stop between call and response, so there is no pause to think. Keep counting.",
-      "tr": "Klik soru ile cevap arasında durmaz; düşünmek için ara yok. Saymaya devam et."
+      "en": "The click does not stop between the rhythms, so there is no pause to think. Keep counting.",
+      "tr": "Klik ritimler arasında durmaz; düşünmek için ara yok. Saymaya devam et."
     },
     {
       "en": "Hold the rhythm in your memory as syllables, for example “ta ta ti-ti ta”.",
       "tr": "Ritmi hecelerle aklında tut, örneğin “ta ta ti-ti ta”."
     },
     {
-      "en": "If you lose it, don't stop: clap the beat until the next call.",
-      "tr": "Kaybedersen durma: bir sonraki soruya kadar vuruşu alkışla."
+      "en": "If you lose your place, don't stop: keep counting and join in again at the next bar.",
+      "tr": "Yerini kaybedersen durma: saymaya devam et ve sonraki ölçüde yeniden katıl."
     }
   ],
   "referenceAudio": {
@@ -35,8 +35,8 @@
     "measurement": ["M"],
     "engineSteps": ["A3"],
     "task": {
-      "en": "Six rhythms: hear two bars, then clap them back in the next two bars. Headphones help the microphone hear only your claps.",
-      "tr": "Altı ritim: iki ölçüyü dinle, sonraki iki ölçüde geri alkışla. Kulaklık, mikrofonun yalnız alkışını duymasına yardım eder."
+      "en": "Six two-bar rhythms in one line: listen first, then clap them with the click. Headphones help the microphone hear only your claps.",
+      "tr": "Tek satırda altı iki ölçülük ritim: önce dinle, sonra klikle birlikte alkışla. Kulaklık, mikrofonun yalnız alkışını duymasına yardım eder."
     },
     "tempo": { "open": 70, "target": 70 },
     "clap": {
@@ -52,25 +52,25 @@
   "safety": ["Ç", "E1"],
   "prerequisites": [],
   "selfCheck": [
-    { "en": "I started my response right on beat 1.", "tr": "Cevabıma tam 1. vuruşta başladım." },
+    { "en": "I started right on beat 1.", "tr": "Tam 1. vuruşta başladım." },
     {
-      "en": "I kept counting between call and response.",
-      "tr": "Soru ile cevap arasında saymaya devam ettim."
+      "en": "I kept counting from one rhythm to the next.",
+      "tr": "Bir ritimden ötekine geçerken saymaya devam ettim."
     },
     {
-      "en": "My response had as many claps as the call.",
-      "tr": "Cevabımda soruyla aynı sayıda alkış vardı."
+      "en": "I clapped once for each note and stayed silent on the rests.",
+      "tr": "Her notada bir kez alkışladım, suslarda sessiz kaldım."
     }
   ],
   "commonErrors": [
     {
       "error": {
-        "en": "Correct, but late at the start of the response.",
-        "tr": "Doğru, ama cevabın başında geç."
+        "en": "Correct, but late at the start of a new rhythm.",
+        "tr": "Doğru, ama yeni bir ritmin başında geç."
       },
       "fix": {
-        "en": "Count “1-2-3-4” through the call so you are ready on beat 1.",
-        "tr": "Soru boyunca “1-2-3-4” diye say; böylece 1. vuruşta hazır olursun."
+        "en": "Count “1-2-3-4” through the bar before it so you are ready on beat 1.",
+        "tr": "Ondan önceki ölçü boyunca “1-2-3-4” diye say; böylece 1. vuruşta hazır olursun."
       }
     },
     {
@@ -82,8 +82,8 @@
     }
   ],
   "adaptation": {
-    "en": "Clap the call along with the app once, then respond.",
-    "tr": "Soruyu önce uygulamayla birlikte alkışla, sonra cevap ver."
+    "en": "Clap along once while the app plays the start of the line, then clap the whole line on your own.",
+    "tr": "Uygulama satırın başını çalarken bir kez birlikte alkışla, sonra satırın tamamını kendin alkışla."
   },
   "minutes": 10,
   "expertPending": true

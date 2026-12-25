@@ -62,7 +62,7 @@
   "commonErrors": [
     {
       "error": { "en": "Different note: outside the pool.", "tr": "Farklı nota: havuzun dışında." },
-      "fix": { "en": "Usually G3 or E4 slipped in from a neighbouring string. Keep the pick on strings 4 and 3 only.", "tr": "Genelde komşu telden Sol3 ya da Mi4 karışıyor. Penayı yalnız 4. ve 3. telde tut." }
+      "fix": { "en": "Usually G3 (string 4, fret 5) or E4 (string 2, fret 5) slipped in. Use only fret 7 on string 4 and frets 5 and 7 on string 3.", "tr": "Genelde Sol3 (4. tel, 5. perde) ya da Mi4 (2. tel, 5. perde) karışıyor. 4. telde yalnız 7. perdeyi, 3. telde yalnız 5. ve 7. perdeyi kullan." }
     },
     {
       "error": { "en": "Couldn't hear.", "tr": "Duyamadım." },

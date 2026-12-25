@@ -60,7 +60,7 @@
       "error": { "en": "Different chord: string 1 not heard.", "tr": "Farklı akor: 1. tel duyulmadı." },
       "fix": {
         "en": "The underside of finger 1 is touching string 1. Arch it more and press with the tip.",
-        "tr": "1. parmağın alt kısmı 1. tele değiyor. Daha çok kavisle ve uçla bas."
+        "tr": "1. parmağın alt kısmı 1. tele değiyor. Parmağı daha kavisli tut ve uçla bas."
       }
     }
   ],

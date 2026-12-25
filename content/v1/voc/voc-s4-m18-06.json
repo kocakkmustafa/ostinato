@@ -15,7 +15,7 @@
     },
     {
       "en": "A sixth is five scale steps apart, like low sol and mi. A third turned upside down becomes a sixth, so sixths sound as sweet as thirds.",
-      "tr": "Altılı, dizide beş basamak uzaklıktır; alçak sol ile mi gibi. Ters çevrilmiş üçlü altılı olur; bu yüzden altılılar da üçlüler kadar tatlı duyulur."
+      "tr": "Altılı, gamda beş basamak uzaklıktır; alçak sol ile mi gibi. Ters çevrilmiş üçlü altılı olur; bu yüzden altılılar da üçlüler kadar tatlı duyulur."
     },
     {
       "en": "The melody sits high: top do-ti-la-sol, la-sol-fa, mi-fa-sol-ti, top do. You sing under it, dipping below do: mi-re-do-ti, do-ti-la, sol-la-ti-re, mi.",
@@ -102,8 +102,8 @@
         "tr": "Duyamadım."
       },
       "fix": {
-        "en": "Find a quieter spot, keep the phone close and use headphones for the accompaniment.",
-        "tr": "Daha sessiz bir yer bul, telefonu yakın tut ve eşlik için kulaklık kullan."
+        "en": "Find a quieter spot, keep the phone close and sing without headphones.",
+        "tr": "Daha sessiz bir yer bul, telefonu yakın tut ve kulaklıksız söyle."
       }
     }
   ],

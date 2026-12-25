@@ -11,8 +11,8 @@
       "tr": "C: x-3-2-0-1-0. 3. parmak 5. telin 3. perdesinde, 2. parmak 4. telin 2. perdesinde, 1. parmak 2. telin 1. perdesinde."
     },
     {
-      "en": "Strings 3 and 1 stay open: G3 and E4. They sit between fretted notes, so every finger must stand on its tip.",
-      "tr": "3. ve 1. tel açık kalır: Sol3 ve Mi4. Basılan notaların arasında durdukları için her parmak ucunun üstünde durmalı."
+      "en": "Strings 3 and 1 stay open: G3 and E4. They sit next to fretted notes, so every finger must stand on its tip.",
+      "tr": "3. ve 1. tel açık kalır: Sol3 ve Mi4. Basılan notaların yanında durdukları için her parmak ucunun üstünde durmalı."
     },
     {
       "en": "Start the strum on string 5. String 6 is not played.",
@@ -53,7 +53,7 @@
       "error": { "en": "Different chord: string 3 not heard.", "tr": "Farklı akor: 3. tel duyulmadı." },
       "fix": {
         "en": "Finger 2 on string 4 is leaning on string 3. Arch it so the open G rings.",
-        "tr": "4. teldeki 2. parmak 3. tele yaslanıyor. Açık Sol çalsın diye parmağı kavisle."
+        "tr": "4. teldeki 2. parmak 3. tele yaslanıyor. Açık Sol çalsın diye parmağı kavisli tut."
       }
     },
     {

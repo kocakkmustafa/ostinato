@@ -54,8 +54,8 @@
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "Finish all three steps. In steps 1 and 2 the curve has no jump larger than a half step; in step 3 the notes come in order within the level's pitch criteria. A jump in the line is only a hint and never fails the task.",
-        "tr": "Üç adımı da bitir. 1. ve 2. adımda eğri yarım sesten büyük sıçramaz; 3. adımda notalar sırayla ve seviyenin perde ölçütü içinde gelir. Çizgideki bir sıçrama yalnızca ipucudur ve görevi asla bozmaz."
+        "en": "Finish all three steps. In steps 1 and 2 the curve has no sudden jump; in step 3 the notes come in order within the level's pitch criteria. A jump in the line is only a hint and never fails the task.",
+        "tr": "Üç adımı da bitir. 1. ve 2. adımda eğri birden sıçramaz; 3. adımda notalar sırayla ve seviyenin perde ölçütü içinde gelir. Çizgideki bir sıçrama yalnızca ipucudur ve görevi asla bozmaz."
       }
     }
   },

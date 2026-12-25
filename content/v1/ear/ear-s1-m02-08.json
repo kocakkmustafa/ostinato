@@ -37,8 +37,8 @@
       "A0"
     ],
     "task": {
-      "en": "Listen to two notes, some only a half step apart, and choose which one is higher: the first or the second.",
-      "tr": "İki notayı dinle; bazıları yalnız yarım ses arayla durur. Hangisinin daha yüksek olduğunu seç: birincisi mi, ikincisi mi?"
+      "en": "Listen to two notes, some only a half step apart, and choose: is the second note higher or lower than the first?",
+      "tr": "İki notayı dinle; bazıları yalnız yarım ses arayla durur. Seç: ikinci nota birincisinden daha yüksek mi, daha alçak mı?"
     },
     "pass": {
       "levelDefault": false,

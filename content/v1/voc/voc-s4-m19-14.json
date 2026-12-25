@@ -36,8 +36,8 @@
       "S"
     ],
     "brief": {
-      "en": "The whole vocalise in your comfortable range, soft synthesized voice on 'ah', at ♩=72 and ♩=50, over a soft accompaniment with a click. Headphones recommended.",
-      "tr": "Vokalizin tamamı rahat menzilinde, 'a' ile yumuşak sentez ses, ♩=72 ve ♩=50; klikli yumuşak eşlikle. Kulaklık önerilir."
+      "en": "The whole vocalise in your comfortable range, soft synthesized voice on 'ah', at ♩=72 and ♩=52, over a soft accompaniment with a click. Headphones recommended.",
+      "tr": "Vokalizin tamamı rahat menzilinde, 'a' ile yumuşak sentez ses, ♩=72 ve ♩=52; klikli yumuşak eşlikle. Kulaklık önerilir."
     }
   },
   "practice": {
@@ -93,8 +93,8 @@
         "tr": "En üst notalarda farklı nota, biraz alçak."
       },
       "fix": {
-        "en": "Don't push up to them. Sing that phrase at ♩=50 with the same easy space you use lower down. If a note is not easy, leave it out.",
-        "tr": "Onlara doğru itme. O cümleyi ♩=50'de, alt notalardaki rahat açıklıkla söyle. Bir nota kolay gelmiyorsa onu atla."
+        "en": "Don't push up to them. Sing that phrase at ♩=52 with the same easy space you use lower down. If a note is not easy, leave it out.",
+        "tr": "Onlara doğru itme. O cümleyi ♩=52'de, alt notalardaki rahat açıklıkla söyle. Bir nota kolay gelmiyorsa onu atla."
       }
     },
     {
@@ -113,14 +113,14 @@
         "tr": "Duyamadım."
       },
       "fix": {
-        "en": "Find a quieter spot, keep the phone close and use headphones for the accompaniment.",
-        "tr": "Daha sessiz bir yer bul, telefonu yakın tut ve eşlik için kulaklık kullan."
+        "en": "Find a quieter spot, keep the phone close and sing without headphones.",
+        "tr": "Daha sessiz bir yer bul, telefonu yakın tut ve kulaklıksız söyle."
       }
     }
   ],
   "adaptation": {
-    "en": "Sing only the first phrase at ♩=50 until it feels easy, then add one phrase at a time.",
-    "tr": "İlk cümleyi rahat gelene kadar ♩=50'de tek başına söyle, sonra her seferinde bir cümle ekle."
+    "en": "Sing only the first phrase at ♩=52 until it feels easy, then add one phrase at a time.",
+    "tr": "İlk cümleyi rahat gelene kadar ♩=52'de tek başına söyle, sonra her seferinde bir cümle ekle."
   },
   "minutes": 14,
   "expertPending": true

@@ -38,8 +38,8 @@
     "measurement": ["M"],
     "engineSteps": ["A2", "A3"],
     "task": {
-      "en": "Play the eight bars at ♩=60 with the loop: two bars each of C, Am, F and G. Keep the thumb going through every change. When it holds, move up to ♩=70 in steps of 5.",
-      "tr": "Sekiz ölçüyü döngüyle ♩=60'ta çal: C, Am, F ve G'de ikişer ölçü. Her geçişte başparmak devam etsin. Oturunca 5'er adımla ♩=70'e çık."
+      "en": "Play the eight bars at ♩=60 with the click: two bars each of C, Am, F and G. Keep the thumb going through every change. When it holds, move up to ♩=70 in steps of 5.",
+      "tr": "Sekiz ölçüyü klikle ♩=60'ta çal: C, Am, F ve G'de ikişer ölçü. Her geçişte başparmak devam etsin. Oturunca 5'er adımla ♩=70'e çık."
     },
     "sequence": "C3:e C4:e E3:e E4:e C3:e C4:e E3:e E4:e | C3:e C4:e E3:e E4:e C3:e C4:e E3:e E4:e | A2:e C4:e E3:e E4:e A2:e C4:e E3:e E4:e | A2:e C4:e E3:e E4:e A2:e C4:e E3:e E4:e | F2:e C4:e F3:e F4:e F2:e C4:e F3:e F4:e | F2:e C4:e F3:e F4:e F2:e C4:e F3:e F4:e | G2:e B3:e D3:e G4:e G2:e B3:e D3:e G4:e | G2:e B3:e D3:e G4:e G2:e B3:e D3:e G4:e",
     "tempo": { "open": 60, "target": 70 },

@@ -8,11 +8,11 @@
   "explanation": [
     {
       "en": "On an electric guitar, a string you do not play can still ring. The microphone hears it as an extra pitch and may report a Different note.",
-      "tr": "Elektro gitarda çalmadığın bir tel de titreşebilir. Mikrofon bunu fazladan bir perde olarak duyar ve Farklı nota diyebilir."
+      "tr": "Elektro gitarda çalmadığın bir tel de titreşebilir. Mikrofon bunu fazladan bir ses olarak duyar ve Farklı nota diyebilir."
     },
     {
-      "en": "Picking hand: rest the side of your palm lightly on the strings below the one you play, the thicker ones. Move the palm along as you cross strings.",
-      "tr": "Sağ el: avucunun yanını çaldığın telin altındaki, daha kalın tellere hafifçe koy. Tel değiştirdikçe avucu da kaydır."
+      "en": "Picking hand: rest the side of your palm lightly on the strings thicker than the one you play. Move the palm along as you cross strings.",
+      "tr": "Sağ el: avucunun yanını çaldığın telden daha kalın tellere hafifçe koy. Tel değiştirdikçe avucu da kaydır."
     },
     {
       "en": "Fretting hand: let the underside of the fretting finger touch the thinner strings just enough to stop them.",
@@ -57,7 +57,7 @@
   "selfCheck": [
     { "en": "After each note, the string I left stopped ringing.", "tr": "Her notadan sonra bıraktığım tel çalmayı kesti." },
     { "en": "On string skips, the skipped string stayed silent.", "tr": "Tel atlamalarında atlanan tel sessiz kaldı." },
-    { "en": "My picking-hand palm moved with me across the strings.", "tr": "Sağ avucum teller boyunca benimle birlikte kaydı." },
+    { "en": "My picking-hand palm moved with me across the strings.", "tr": "Tel değiştirdikçe sağ avucum da benimle birlikte kaydı." },
     { "en": "My shoulders and fretting hand stayed loose.", "tr": "Omuzlarım ve sol elim gevşek kaldı." }
   ],
   "commonErrors": [

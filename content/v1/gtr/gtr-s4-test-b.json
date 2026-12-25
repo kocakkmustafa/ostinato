@@ -45,8 +45,8 @@
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "Barre: Level 4 chord and timing accuracy. Scale and reading: Level 4 note and timing accuracy. Bends: at least 5 of 6 within ±25 cents of the target. Solo: Level 4 note and timing accuracy, with bends within ±25 cents.",
-        "tr": "Barre: Seviye 4 akor ve zamanlama ölçütü. Gam ve okuma: Seviye 4 nota ve zamanlama ölçütü. Bend'ler: 6 bend'in en az 5'i hedefin ±25 cent içinde. Solo: Seviye 4 nota ve zamanlama ölçütü, bend'ler ±25 cent içinde."
+        "en": "Barre: Level 4 chord and timing accuracy. Scale and reading: Level 4 note and timing accuracy. Bends: at least 5 of 6 reach the target pitch. Solo: Level 4 note and timing accuracy, with each bend on its target pitch. You judge the pitch of the bends by ear; the app does not measure it.",
+        "tr": "Barre: Seviye 4 akor ve zamanlama ölçütü. Gam ve okuma: Seviye 4 nota ve zamanlama ölçütü. Bend'ler: 6 bend'in en az 5'i hedef sese ulaşır. Solo: Seviye 4 nota ve zamanlama ölçütü, her bend hedef sesinde. Bend'lerin sesine kulağınla sen karar verirsin; uygulama onu ölçmez."
       }
     }
   },

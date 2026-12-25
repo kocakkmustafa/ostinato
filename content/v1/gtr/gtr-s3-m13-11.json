@@ -47,8 +47,8 @@
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "Each chorus passes on its own. Accompaniment: Level 3 chord and timing accuracy, with a swing ratio of 60–70%. Lead: Level 3 note and timing accuracy.",
-        "tr": "Her tur kendi başına geçer. Eşlik: Seviye 3 akor ve zamanlama ölçütü, %60–70 swing oranıyla. Lead: Seviye 3 nota ve zamanlama ölçütü."
+        "en": "Each chorus passes on its own. Accompaniment: Level 3 chord and timing accuracy; you judge the swing by ear. Lead: Level 3 note and timing accuracy.",
+        "tr": "Her tur kendi başına geçer. Eşlik: Seviye 3 akor ve zamanlama ölçütü; swing'e kulağınla sen karar verirsin. Lead: Seviye 3 nota ve zamanlama ölçütü."
       }
     }
   },
@@ -65,7 +65,7 @@
       }
     },
     {
-      "error": { "en": "Correct, but too straight: swing ratio below 60%.", "tr": "Doğru, ama fazla düz: swing oranı %60'ın altında." },
+      "error": { "en": "Correct, but too straight.", "tr": "Doğru, ama fazla düz." },
       "fix": {
         "en": "Say 1-ta-ta aloud for one bar before you start, then play on 1 and the last ta.",
         "tr": "Başlamadan önce bir ölçü boyunca 1-ta-ta'yı sesli söyle, sonra 1'de ve son 'ta'da çal."
@@ -74,8 +74,8 @@
     {
       "error": { "en": "Couldn't hear.", "tr": "Duyamadım." },
       "fix": {
-        "en": "Lower the accompaniment or use headphones, and keep the phone close to the guitar.",
-        "tr": "Eşliğin sesini kıs ya da kulaklık kullan; telefonu gitara yakın tut."
+        "en": "Find a quieter spot, keep the phone close and use headphones for the click.",
+        "tr": "Daha sessiz bir yer bul, telefonu yakın tut ve klik için kulaklık kullan."
       }
     }
   ],

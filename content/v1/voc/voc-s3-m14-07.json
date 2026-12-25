@@ -20,7 +20,7 @@
     },
     {
       "en": "The groups are do, mi, re and do: four of each, one per click.",
-      "tr": "Gruplar do, mi, re ve do'dur: her birinden dört tane, her klike bir."
+      "tr": "Gruplar do, mi, re ve do'dur: her birinden dört tane, her kliğe bir."
     },
     {
       "en": "Keep the vowel the same on every repeat and the volume even. No note is pushed.",
@@ -39,7 +39,7 @@
     "engineSteps": ["A3", "A5"],
     "task": {
       "en": "After the count-in, sing the four groups on 'da', one note per click: four do's, four mi's, four re's, four do's. Start at ♩=50 if you like; the goal is ♩=70. Sing in your own octave.",
-      "tr": "Giriş sayımından sonra dört grubu 'da' ile, her klike bir nota söyle: dört do, dört mi, dört re, dört do. İstersen ♩=50'de başla; hedef ♩=70. Kendi oktavında söyle."
+      "tr": "Giriş sayımından sonra dört grubu 'da' ile, her kliğe bir nota söyle: dört do, dört mi, dört re, dört do. İstersen ♩=50'de başla; hedef ♩=70. Kendi oktavında söyle."
     },
     "sequence": "1-1-1-1 | 3-3-3-3 | 2-2-2-2 | 1-1-1-1",
     "tempo": { "open": 70, "target": 70 },

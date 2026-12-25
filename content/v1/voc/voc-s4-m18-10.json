@@ -19,7 +19,7 @@
     },
     {
       "en": "You know the melody from Level 1: do-re-mi-do twice, mi-fa-sol twice, sol-la-sol-fa-mi-do twice, do-low sol-do twice.",
-      "tr": "Ezgiyi 1. seviyeden biliyorsun: iki kez do-re-mi-do, iki kez mi-fa-sol, iki kez sol-la-sol-fa-mi-do, iki kez do-alçak sol-do."
+      "tr": "Ezgiyi Seviye 1'den biliyorsun: iki kez do-re-mi-do, iki kez mi-fa-sol, iki kez sol-la-sol-fa-mi-do, iki kez do-alçak sol-do."
     },
     {
       "en": "The other voice starts alone. You come in after two bars, when it reaches mi-fa-sol.",
@@ -54,7 +54,7 @@
     ],
     "task": {
       "en": "Listen to the count-in. Wait two bars while the other voice starts, then sing the melody on 'la'. Start at ♩=60 if you like; the goal is ♩=90. Sing in your own octave.",
-      "tr": "Sayışı dinle. Diğer ses başlarken iki ölçü bekle, sonra ezgiyi 'la' ile söyle. İstersen ♩=60'ta başla; hedef ♩=90. Kendi oktavında söyle."
+      "tr": "Giriş sayımını dinle. Diğer ses başlarken iki ölçü bekle, sonra ezgiyi 'la' ile söyle. İstersen ♩=60'ta başla; hedef ♩=90. Kendi oktavında söyle."
     },
     "sequence": "wr | wr | 1-2-3-1 | 1-2-3-1 | 3-4 5:h | 3-4 5:h | 5:e 6:e 5:e 4:e 3:q 1:q | 5:e 6:e 5:e 4:e 3:q 1:q | 1-5, 1:h | 1-5, 1:h",
     "tempo": {
@@ -117,8 +117,8 @@
         "tr": "Duyamadım."
       },
       "fix": {
-        "en": "Find a quieter spot, keep the phone close and use headphones for the accompaniment.",
-        "tr": "Daha sessiz bir yer bul, telefonu yakın tut ve eşlik için kulaklık kullan."
+        "en": "Find a quieter spot, keep the phone close and sing without headphones.",
+        "tr": "Daha sessiz bir yer bul, telefonu yakın tut ve kulaklıksız söyle."
       }
     }
   ],

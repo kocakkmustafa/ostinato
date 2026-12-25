@@ -11,8 +11,8 @@
       "tr": "Akustik piyanoda üç pedala kadar olabilir. Sağdaki uzatma pedalıdır. Soldaki sesi yumuşatır. Ortadaki piyanodan piyanoya değişir."
     },
     {
-      "en": "Inside the piano, a damper rests on each string and stops it when you let go of the key. The sustain pedal lifts all the dampers at once.",
-      "tr": "Piyanonun içinde her telin üstünde bir susturucu durur ve tuşu bıraktığında teli durdurur. Uzatma pedalı bütün susturucuları birden kaldırır."
+      "en": "Inside the piano, most strings have a damper that stops them when you let go of the key. The sustain pedal lifts all the dampers at once.",
+      "tr": "Piyanonun içinde tellerin çoğunda, tuşu bıraktığında teli durduran bir susturucu vardır. Uzatma pedalı bütün susturucuları birden kaldırır."
     },
     {
       "en": "So with the pedal down, a note keeps ringing after your finger leaves the key. Lift the pedal and the sound stops.",
@@ -24,7 +24,7 @@
     },
     {
       "en": "In a score, \"Ped.\" means pedal down and \"*\" means pedal up. A bracket line under the bass staff shows the same thing; a notch in the line means up and down again quickly.",
-      "tr": "Notada \"Ped.\" pedal bas, \"*\" pedal kaldır demektir. Fa portesinin altındaki köşeli çizgi de aynısını gösterir; çizgideki çentik hızlıca kaldırıp yeniden basmak demektir."
+      "tr": "Notada \"Ped.\" pedal bas, \"*\" pedal kaldır demektir. Fa anahtarı portesinin altındaki köşeli çizgi de aynısını gösterir; çizgideki çentik hızlıca kaldırıp yeniden basmak demektir."
     },
     {
       "en": "On a digital piano, plug a sustain pedal into the pedal or sustain socket. If it works in reverse, switch the keyboard off, plug the pedal in, and switch on without pressing the pedal.",

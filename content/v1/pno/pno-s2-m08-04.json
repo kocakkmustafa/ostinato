@@ -51,7 +51,7 @@
   "selfCheck": [
     { "en": "The bass sounded alone on every beat 1.", "tr": "Bas her 1. vuruşta tek başına duyuldu." },
     { "en": "The bass kept ringing under the melody.", "tr": "Bas melodinin altında çınlamayı sürdürdü." },
-    { "en": "I did not speed up or slow down.", "tr": "Hızlanmadım ya da yavaşlamadım." },
+    { "en": "I did not speed up or slow down.", "tr": "Ne hızlandım ne de yavaşladım." },
     { "en": "My line matched the reference at the slow tempo.", "tr": "Dizim yavaş tempoda referansla aynıydı." }
   ],
   "commonErrors": [

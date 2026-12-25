@@ -38,8 +38,8 @@
     "measurement": ["M"],
     "engineSteps": ["A5"],
     "task": {
-      "en": "Hear do, then sing the four bars from the staff on solfège or numbers, at your own pace. Only pitch is measured here. Sing in your own octave.",
-      "tr": "Do'yu dinle, sonra dört ölçüyü porteden solfejle ya da derecelerle, kendi hızında söyle. Burada yalnız perde ölçülür. Kendi oktavında söyle."
+      "en": "Hear do, then sing the four bars from the staff on solfège or numbers, in time with the moving line. Only pitch is measured here. Sing in your own octave.",
+      "tr": "Do'yu dinle, sonra dört ölçüyü porteden solfejle ya da derecelerle, ilerleyen çizgiyle birlikte söyle. Burada yalnız perde ölçülür. Kendi oktavında söyle."
     },
     "sequence": "1-5-2-6 | 3-6-5-2 | 5-1-4-1 | 5:h 1:h",
     "pass": { "levelDefault": true }
@@ -89,8 +89,8 @@
     }
   ],
   "adaptation": {
-    "en": "Sing each leap with the middle note filled in first, then sing the line as written.",
-    "tr": "Her atlamayı önce aradaki notayı doldurarak söyle, sonra satırı yazıldığı gibi söyle."
+    "en": "Sing each leap with the notes in between filled in first, then sing the line as written.",
+    "tr": "Her atlamayı önce aradaki notaları doldurarak söyle, sonra satırı yazıldığı gibi söyle."
   },
   "minutes": 10,
   "expertPending": true

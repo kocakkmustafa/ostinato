@@ -54,7 +54,7 @@
       "levelDefault": false,
       "text": {
         "en": "Level 4 pitch accuracy on the held part of each note; each fall starts only after the held part and moves down.",
-        "tr": "Her notanın tutulan bölümünde 4. seviye perde ölçütü; her düşüş ancak tutulan bölümden sonra başlar ve aşağı iner."
+        "tr": "Her notanın tutulan bölümünde Seviye 4 perde ölçütü; her düşüş ancak tutulan bölümden sonra başlar ve aşağı iner."
       }
     }
   },

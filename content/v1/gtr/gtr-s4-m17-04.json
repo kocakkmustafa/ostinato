@@ -51,7 +51,7 @@
   "selfCheck": [
     { "en": "My hand stayed in position II from G2 to G4.", "tr": "Elim Sol2'den Sol4'e kadar II. pozisyonda kaldı." },
     { "en": "I alternated down and up picks the whole way.", "tr": "Baştan sona aşağı ve yukarı çekişi sırayla kullandım." },
-    { "en": "I did not speed up or slow down.", "tr": "Hızlanmadım ya da yavaşlamadım." },
+    { "en": "I did not speed up or slow down.", "tr": "Ne hızlandım ne de yavaşladım." },
     { "en": "My line matched the reference at the slow tempo.", "tr": "Dizim yavaş tempoda referansla aynıydı." }
   ],
   "commonErrors": [

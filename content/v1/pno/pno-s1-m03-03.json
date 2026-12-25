@@ -7,8 +7,8 @@
   },
   "explanation": [
     {
-      "en": "A step moves to the next key and the next letter: C3 to D3. On the staff it goes from a line to the next space.",
-      "tr": "Basamak bir sonraki tuşa ve bir sonraki harfe gider: Do3'ten Re3'e. Portede bir çizgiden komşu aralığa geçer."
+      "en": "A step moves to the next key and the next letter: C3 to D3. On the staff it goes from a line to the next space, or from a space to the next line.",
+      "tr": "Basamak bir sonraki tuşa ve bir sonraki harfe gider: Do3'ten Re3'e. Portede bir çizgiden komşu aralığa ya da bir aralıktan komşu çizgiye geçer."
     },
     {
       "en": "A skip jumps over one key: C3 to E3. On the staff it goes from space to space or from line to line.",
@@ -53,7 +53,7 @@
   "prerequisites": [],
   "selfCheck": [
     { "en": "My hand stayed in C position; only the fingers moved.", "tr": "Elim Do konumunda kaldı; yalnız parmaklar hareket etti." },
-    { "en": "I did not speed up or slow down.", "tr": "Hızlanmadım ya da yavaşlamadım." },
+    { "en": "I did not speed up or slow down.", "tr": "Ne hızlandım ne de yavaşladım." },
     { "en": "My line matched the reference at the slow tempo.", "tr": "Dizim yavaş tempoda referansla aynıydı." }
   ],
   "commonErrors": [
