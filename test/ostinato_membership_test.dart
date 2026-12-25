@@ -42,12 +42,16 @@ class _Store implements PurchaseAdapter {
   StoreProductRef? purchased;
   var restored = 0;
 
+  /// The store is away: asking it ends with this.
+  Object? away;
+
   @override
   Stream<StorePurchaseUpdate> get updates => const Stream.empty();
 
   @override
   Future<List<StoreProductRef>> fetchProducts(List<String> productIds) async {
     requested.add(productIds);
+    if (away case final error?) throw error;
     return offers;
   }
 
@@ -410,6 +414,60 @@ void main() {
     expect(find.byType(OstinatoMembershipPage), findsOneWidget);
     expect(store.purchased?.productId, _monthly);
     expect(resume.pending, isNull);
+    await tester.pumpWidget(const MaterialApp(home: SizedBox()));
+    account.supabase.dispose();
+  });
+
+  testWidgets('a store that was away: said, there again after "Refresh '
+      'status", and the plan chosen before starts no payment', (tester) async {
+    final account = await _account();
+    final store = _Store([_ios(_monthly), _ios(_yearly)])
+      ..away = StateError('no connection');
+    final resume = MembershipResume()
+      ..hold(
+        const MembershipIntent.purchase(productId: _monthly, planId: 'monthly'),
+      );
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: ThemeData(platform: TargetPlatform.iOS),
+        home: OstinatoMembershipPage(
+          account: account,
+          resume: resume,
+          purchaseAdapter: store,
+          serverAdapter: _Server(),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(store.requested, hasLength(1), reason: 'no retry by itself');
+    final page = MotionAccountLocalizations.of(
+      tester.element(find.byType(OstinatoMembershipPage)),
+    );
+    String words(MotionAccountString key) => page.text(key);
+    expect(
+      find.text(words(MotionAccountString.membershipDetailsUnavailable)),
+      findsOneWidget,
+    );
+
+    store.away = null;
+    final refresh = find.text(words(MotionAccountString.refreshStatus));
+    await tester.scrollUntilVisible(
+      refresh,
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.tap(refresh);
+    await tester.pumpAndSettle();
+    expect(store.requested, hasLength(2));
+    expect(
+      find.text(words(MotionAccountString.membershipDetailsUnavailable)),
+      findsNothing,
+    );
+    expect(
+      find.text(words(MotionAccountString.storeMembershipsUnavailable)),
+      findsNothing,
+    );
+    expect(store.purchased, isNull);
     await tester.pumpWidget(const MaterialApp(home: SizedBox()));
     account.supabase.dispose();
   });
