@@ -1,4 +1,3 @@
-import '../ostinato_release_policy.dart';
 import '../ui_copy.dart';
 
 /// v1 copy of the onboarding, home and guitar pages (approved by the founder
@@ -13,6 +12,12 @@ abstract final class V1HomeCopy {
     'In lessons with the microphone you play along with a click and a scrolling tab; the app listens to each note and marks it correct, different note or couldn’t hear. Guitar and ear training are open.',
     'Mikrofonlu derslerde klik ve akan tabla çalarsın; uygulama çaldığın her notayı dinler ve doğru, farklı nota ya da duyamadım diye işaretler. Gitar ve kulak eğitimi açık.',
   );
+
+  /// Shown only while `ostinatoOpenedCourses` names a course (`docs/openings/README.md`).
+  static const UiCopy welcomeBodyMore = (
+    'In lessons with the microphone you play along with a click and a scrolling tab; the app listens to each note and marks it correct, different note or couldn’t hear. Guitar, ear training and more are open.',
+    'Mikrofonlu derslerde klik ve akan tabla çalarsın; uygulama çaldığın her notayı dinler ve doğru, farklı nota ya da duyamadım diye işaretler. Gitar, kulak eğitimi ve daha fazlası açık.',
+  );
   static const UiCopy welcomeNote = (
     'To pass a measured lesson, enough of its notes or beats must be correct. Level 1 needs the smallest share, level 4 the largest. Level 1 of each course is free; later levels need an Ostinato or Motion+ subscription.',
     'Ölçülen bir dersi geçmek için notalarının ya da vuruşlarının yeterli bir kısmı doğru olmalı. En düşük oran 1. seviyede, en yüksek oran 4. seviyede istenir. Her kursun 1. seviyesi ücretsizdir; sonraki seviyeler Ostinato veya Motion+ aboneliği gerektirir.',
@@ -23,7 +28,7 @@ abstract final class V1HomeCopy {
     'Ölçülü pratikte mikrofon çaldığın notaları ve alkışladığın ritimleri dinler. Ses bu cihazda işlenir; gönderilmez. Kendi kaydını dinleme seçeneğini açmadıkça çaldığın kaydedilmez; açarsan kayıt yalnız bu cihazın geçici alanında tutulur, dersten ya da uygulamadan çıkınca silinir, uygulama beklenmedik biçimde kapanırsa bir sonraki açılışta silinir. İzni, uygulamada bir şey mikrofona ilk kez ihtiyaç duyduğunda isteriz; örneğin akort aletinde ya da ölçülü bir derste. Vermezsen dersleri okuyup öz-kontrolle çalışabilirsin.',
   );
 
-  /// Shown only while [ostinatoVoiceAvailable] is true (`docs/openings/README.md`).
+  /// Shown only while `ostinatoVoiceAvailable` is true (`docs/openings/README.md`).
   static const UiCopy micBodyVoice = (
     'In measured practice the microphone listens to the notes you play or sing and the rhythms you clap. Audio is processed on this device and is not sent. The singing tasks are not recorded. What you play is not recorded unless you turn on listening back to your own recording; then it is kept only in this device\'s temporary storage and deleted when you leave the lesson or the app, or the next time the app opens after an unexpected close. We ask for permission the first time something in the app needs the microphone, for example the tuner or a measured lesson. Without it you can still read the lessons and use the self-checks.',
     'Ölçülü pratikte mikrofon çaldığın ya da söylediğin notaları ve alkışladığın ritimleri dinler. Ses bu cihazda işlenir; gönderilmez. Söyleme görevleri kaydedilmez. Kendi kaydını dinleme seçeneğini açmadıkça çaldığın da kaydedilmez; açarsan kayıt yalnız bu cihazın geçici alanında tutulur, dersten ya da uygulamadan çıkınca silinir, uygulama beklenmedik biçimde kapanırsa bir sonraki açılışta silinir. İzni, uygulamada bir şey mikrofona ilk kez ihtiyaç duyduğunda isteriz; örneğin akort aletinde ya da ölçülü bir derste. Vermezsen dersleri okuyup öz-kontrolle çalışabilirsin.',
@@ -49,6 +54,12 @@ abstract final class V1HomeCopy {
   static const UiCopy homeIntro = (
     'In lessons with the microphone we show what we heard on every note. Ear training is open too.',
     'Mikrofonlu derslerde her notada ne duyduğumuzu gösteririz. Kulak eğitimi de açık.',
+  );
+
+  /// Shown only while `ostinatoOpenedCourses` names a course (`docs/openings/README.md`).
+  static const UiCopy homeIntroMore = (
+    'In lessons with the microphone we show what we heard on every note. Ear training and more are open too.',
+    'Mikrofonlu derslerde her notada ne duyduğumuzu gösteririz. Kulak eğitimi ve daha fazlası da açık.',
   );
   static const UiCopy guitarCardOpen = (
     'Guitar course open',
@@ -82,12 +93,10 @@ abstract final class V1HomeCopy {
     'Mikrofonla tek bir notanın perdesine bak. Derse sayılmaz.',
   );
 
-  static UiCopy micNow({bool voice = ostinatoVoiceAvailable}) =>
-      voice ? micBodyVoice : micBody;
-
   static const List<UiCopy> all = [
     welcomeTitle,
     welcomeBody,
+    welcomeBodyMore,
     welcomeNote,
     micTitle,
     micBody,
@@ -98,6 +107,7 @@ abstract final class V1HomeCopy {
     progressBody,
     homeSubtitle,
     homeIntro,
+    homeIntroMore,
     guitarCardOpen,
     guitarCardNext,
     earCardTitle,

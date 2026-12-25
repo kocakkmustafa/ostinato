@@ -22,6 +22,7 @@ import '../course/ear_weak_points_store.dart';
 import '../crash_report/crash_report_restriction.dart';
 import '../crash_report/crash_report_setting_card.dart';
 import '../crash_report/stored_crash_report_consent.dart';
+import '../opening_copy.dart';
 import '../ostinato_release_policy.dart';
 import '../midi/midi_keyboard_copy.dart';
 import '../midi/midi_keyboard_host.dart';
@@ -209,7 +210,7 @@ class SettingsScreen extends StatelessWidget {
                 title: uiText(context, V1HomeCopy.micTitle),
                 body: joinSentences(
                   context,
-                  uiText(context, SettingsCopy.micNow()),
+                  uiText(context, OpeningCopy.settingsMicrophone()),
                   uiText(context, DeviceAccuracyCopy.note),
                 ),
               ),
@@ -627,8 +628,8 @@ class ProgressResetSettingCard extends StatelessWidget {
           uiText(
             dialog,
             everywhere
-                ? ProgressSyncCopy.resetEverywhereNow()
-                : SettingsCopy.progressResetNow(),
+                ? OpeningCopy.resetEverywhere()
+                : OpeningCopy.progressReset(),
           ),
           key: const Key('progress-reset-body'),
         ),

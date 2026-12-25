@@ -1,6 +1,6 @@
 # What changes on the day a switch opens
 
-Some parts of the app are built and closed. Each has one switch in `lib/app/ostinato_release_policy.dart`. When a switch is turned on, some of our texts stop being true. The texts for that day are written here beforehand, in 14 languages, so that nobody has to write them in a hurry. Nothing in this folder is shown to anyone while the switch is off.
+Some parts of the app are built and closed. Each has one switch in `lib/app/ostinato_release_policy.dart`. When a switch is turned on, some of our texts stop being true. The texts for that day are written here beforehand, in 14 languages, so that nobody has to write them in a hurry. Nothing in this folder is shown in the app or the stores while the switch is off.
 
 - `slots.json`: the switches by a short name, and for each text the kind of file it stands in and the switches it follows.
 - `<language>.json`: each text as it stands today (`closed`) and as it will stand (`voice`, `voice+piano`, ...).
@@ -13,9 +13,12 @@ These texts were written and read by our own sessions. No person outside read th
 
 1. Turn the switch on in `lib/app/ostinato_release_policy.dart`. `test/openings_test.dart` turns red.
 2. `dart run tool/opening_texts.dart --write`. The support answers, the store texts and the iOS microphone text now fit the switch.
-3. The app's own texts follow the switch by themselves (`V1HomeCopy.micNow`, `SettingsCopy.micNow` and `progressResetNow`, `ProgressSyncCopy.resetEverywhereNow`, `V1CourseCopy.reasonPianoNow`, the titles and intros of the voice and piano lists).
+3. The app's own texts follow the switch by themselves (`lib/app/opening_copy.dart`, `V1CourseCopy.reasonPianoNow`, the titles and intros of the voice and piano lists). These waiting texts are part of the app package today, shown nowhere.
 4. Update the `Source:` lines of the changed answers in `docs/support/FAQ.md`, `docs/store/PRIVACY-DECLARATIONS-2.0.md` and `docs/store/RELEASE-REVIEW.md`. They are written for us, not for users, and name the switch they depend on.
 5. Publish the support page and the store texts together with the version that carries the open switch, not before it.
+6. Turn the pins of the closed state around: `o2_115_release_fields_test` (courses, sync, keyboard), `o2_091_temporary_switches_test` and `o2_057_age_question_test` (sync, parent), and the test file of the part itself.
+
+When a switch is taken out for good later, its texts here have done their work: take its name out of `slots.json` with it, and the variants without it out of the language files.
 
 If a text here is changed by hand in its public file, change `closed` here too: the test says which one.
 
@@ -25,6 +28,7 @@ The lesson files are not in the package while the courses are closed. Together w
 
 - `pubspec.yaml`: `content/v1/voc/` or `content/v1/pno/`, and the 12 files `assets/l10n/<language>.voc.json` or `.pno.json` beside the ones of the open courses, with the same transformer.
 - `voc` or `pno` in `SHIPPED` of `tool/split_l10n_courses.py`, then `python3 tool/split_l10n_courses.py`, `python3 tool/count_lessons.py`, and the tests that name exactly the two open courses: `two_courses_only_test`, `v1_paywall_test`, `v1_store_scope_test`, `l10n_course_files_test`, `o2_166_old_progress_test`.
-- The piano course opens only together with the keyboard by cable and by Bluetooth (`ostinatoMidiKeyboardAvailable`, `ostinatoMidiBluetoothAvailable`): its lessons say that a connected keyboard can be used. `test/openings_test.dart` holds this.
+- The piano course and the keyboard by cable and by Bluetooth (`ostinatoMidiKeyboardAvailable`, `ostinatoMidiBluetoothAvailable`) open together, never one without the others: the piano lessons say that a connected keyboard can be used, and no other lesson takes one. `test/openings_test.dart` holds this.
+- `pno-s1-m01-06` (microphone and piano check) promises that the app measures and keeps the tuning offset of the piano. No code does that. Build it, or rewrite the lesson, before the piano course opens.
 
 If a course gains or loses a lesson before it opens, `test/openings_test.dart` turns red until the numbers in the waiting store texts follow.

@@ -1928,7 +1928,7 @@
 "ba989be6d5ba56e9":"Görevi baştan sona yaptım.",
 "c6974974513f8778":"Kulak eğitimi açık · sıradaki ders: {v0}",
 "5f3058d78884fd92":"Bu dersin ekran alıştırması var. Geçince ders yapıldı olarak kaydedilir; şarkı söyleme bölümü ölçülmez, onu kendin kontrol et.",
-"f5767a8eb5ad7adb":"Ölçülü pratikte mikrofon çaldığın notaları ve alkışladığın ritimleri dinler. Notalarının yeterli bir kısmı doğru duyulduğunda ders geçilir; gereken oran seviyeyle artar. İzin, ilk ölçümde istenir. Ses bu cihazda işlenir ve yüklenmez; kendi kaydını dinleme seçeneğini açmadıkça çaldığın kaydedilmez. Durdurmak, ekrandan çıkmak, hesap değiştirmek veya uygulamayı arka plana almak mikrofonu kapatır.",
+"ccf3c7fb0022aa58":"Ölçülü pratikte mikrofon çaldığın notaları ve alkışladığın ritimleri dinler. Ölçülen bir gitar ya da alkış dersi, notalarının ya da vuruşlarının yeterli bir kısmı doğru duyulduğunda geçilir; gereken oran seviyeyle artar. İzin, ilk ölçümde istenir. Ses bu cihazda işlenir ve yüklenmez; kendi kaydını dinleme seçeneğini açmadıkça çaldığın kaydedilmez. Durdurmak, ekrandan çıkmak, hesap değiştirmek veya uygulamayı arka plana almak mikrofonu kapatır.",
 "bc30695b79fb0840":"Kamera ipucu",
 "6a56da078e9e5fd2":"Konumu korurken kamera, ilk oturuşuna göre eğildiğinde ipucu verebilir. Puan vermez. Görüntü bu cihazda işlenir.",
 "dd51c85917a02386":"Kamerayla başla",
@@ -11293,7 +11293,7 @@
 "b2d95518ac3743f8":"Hedefe ulaşıldı: bu tur geçiş için sayılır",
 "871e8a4954535430":"Hedefe ulaşıldı: bu tempoda tam bir tur geçiş için sayılır",
 "6e8f5f9159534127":"Soruları geçtin. Geri dönünce ders yapıldı olarak kaydedilir.",
-"0fd00d8f34e59eba":"Şarkı söyleme bu sürümde ölçülmüyor; şarkını kendin kontrol et. Aşağıdaki ekran sürümünü cevapla: geçersen ders yapıldı olarak kaydedilir.",
+"4eb3e5e91f261811":"Şarkı söyleme bu derste ölçülmüyor; şarkını kendin kontrol et. Aşağıdaki ekran sürümünü cevapla: geçersen ders yapıldı olarak kaydedilir.",
 "473cf8f9350f091b":"CEVAPLANDI · GEÇİLDİ",
 "646be064dbdad6a8":"Soruları geçtin. Geri dönünce ders yapıldı olarak kaydedilir; çalma bölümü ölçülmez.",
 "b38bd95948243916":"Soruları geçtin. Geri dönünce ders yapıldı olarak kaydedilir; söyleme bölümünü kendin kontrol edersin.",
@@ -12432,13 +12432,15 @@
 "f65de5e923fe8bb6":"Ostinato baskısından seçilen ders rahat menzilinde, 'a' ile yumuşak sentez ses, ♩=72 ve ♩=52; klikli yumuşak eşlikle. Kulaklık önerilir.",
 "e3e007f2127e2bcd":"Ses çatlayabilir ya da birden değişebilir; bu bir hata değildir. Sesi daha hafif ve daha yavaş yap, asla daha gür değil. Ses çatlarsa birkaç nefes dinlen, sonra daha yumuşak, hafif ve yavaş söyle; ikinci çatlamadan sonra bu alıştırmayı bugünlük bırak.",
 "3e0e5eb98bbd42f5":"Ölçülü pratikte mikrofon çaldığın ya da söylediğin notaları ve alkışladığın ritimleri dinler. Ses bu cihazda işlenir; gönderilmez. Söyleme görevleri kaydedilmez. Kendi kaydını dinleme seçeneğini açmadıkça çaldığın da kaydedilmez; açarsan kayıt yalnız bu cihazın geçici alanında tutulur, dersten ya da uygulamadan çıkınca silinir, uygulama beklenmedik biçimde kapanırsa bir sonraki açılışta silinir. İzni, uygulamada bir şey mikrofona ilk kez ihtiyaç duyduğunda isteriz; örneğin akort aletinde ya da ölçülü bir derste. Vermezsen dersleri okuyup öz-kontrolle çalışabilirsin.",
-"12a7558d998e9523":"Ölçülü pratikte mikrofon çaldığın ya da söylediğin notaları ve alkışladığın ritimleri dinler. Notalarının yeterli bir kısmı doğru duyulduğunda ders geçilir; gereken oran seviyeyle artar. İzin, ilk ölçümde istenir. Ses bu cihazda işlenir ve yüklenmez; söyleme görevleri kaydedilmez, kendi kaydını dinleme seçeneğini açmadıkça çaldığın da kaydedilmez. Durdurmak, ekrandan çıkmak, hesap değiştirmek veya uygulamayı arka plana almak mikrofonu kapatır.",
+"6b000230f571afa1":"Ölçülü pratikte mikrofon çaldığın ya da söylediğin notaları ve alkışladığın ritimleri dinler. Ölçülen bir gitar ya da alkış dersi, notalarının ya da vuruşlarının yeterli bir kısmı doğru duyulduğunda geçilir; gereken oran seviyeyle artar. İzin, ilk ölçümde istenir. Ses bu cihazda işlenir ve yüklenmez; söyleme görevleri kaydedilmez, kendi kaydını dinleme seçeneğini açmadıkça çaldığın da kaydedilmez. Durdurmak, ekrandan çıkmak, hesap değiştirmek veya uygulamayı arka plana almak mikrofonu kapatır.",
 "94a09e6fa5088a9f":"Ders ilerlemeni, öz-kontrollerini, geçtiğin test bölümlerini, kulak eğitimindeki zayıf noktalarını, yeniden çalınmayı bekleyen ölçüyü, oturuş dersinin kamera özetlerini ve ses kursu için kaydedilen konuşma perdeni, ses aralığını ve yaş yanıtını bu cihazdan siler. Söyleme şu an kapalıysa, örneğin dinlenme için, sıfırlama onu daha erken açmaz. Serin ve haftalık hedefin kalır. Bu işlem geri alınamaz. Hesabın etkilenmez.",
 "5b38900b0bcdf0a6":"Ders ilerlemeni, öz-kontrollerini ve geçtiğin test bölümlerini bu telefondan, hesabından ve eşitlenen diğer telefonlarından siler. Kulak eğitimindeki zayıf noktaların, yeniden çalınmayı bekleyen ölçü, oturuş dersinin kamera özetleri ve ses kursu için kaydedilen konuşma perden, ses aralığın ve yaş yanıtın da bu telefondan silinir. Söyleme şu an kapalıysa, örneğin dinlenme için, sıfırlama onu daha erken açmaz. Bu işlem geri alınamaz. Hesabının kendisi kalır.",
 "3e8255e52e39174a":"Ses (vokal) kursu",
 "2f4b88f363f53376":"Ses kursunda {v0} ders ve {v1} seviye testi var, seviye ve modüle göre. Söyleme ve mırıldanma görevlerinde mikrofon sesini dinler; bu görevler 18 yaş ve üzeri içindir ve söylemeden de devam edebilirsin. Diğer dersler okuma, dinleme, alkış ya da ekran sorularıyla yapılır. Bir modül, önceki modülün geçiş dersi tamamlanınca açılır; modül içinde dersleri istediğin sırayla al.",
 "ea270464b682100f":"Piyano kursu",
 "796c470ea8cbcd93":"Piyano kursunda {v0} ders ve {v1} seviye testi var, seviye ve modüle göre. Çalma derslerini kendi piyanonda yaparsın: her satırın sayfası, uygulamanın onu denetleyip denetleyemeyeceğini söyler. Diğerleri ekran soruları ya da kendi kontrolünle yapılır; kendi kontrolün ölçülmüş değil \"kendim çalıştım\" olarak kaydedilir. Bir modül, önceki modülün geçiş dersi tamamlanınca açılır; modül içinde dersleri istediğin sırayla al.",
-"1f7974dd091700d0":"Uygulama bu piyano satırını denetleyemez. Kendi piyanonda çal ve kendin kontrol et."
+"1f7974dd091700d0":"Uygulama bu piyano satırını denetleyemez. Kendi piyanonda çal ve kendin kontrol et.",
+"b6394baf897d7bef":"Mikrofonlu derslerde klik ve akan tabla çalarsın; uygulama çaldığın her notayı dinler ve doğru, farklı nota ya da duyamadım diye işaretler. Gitar, kulak eğitimi ve daha fazlası açık.",
+"01d54908b13751f7":"Mikrofonlu derslerde her notada ne duyduğumuzu gösteririz. Kulak eğitimi ve daha fazlası da açık."
 }
 }

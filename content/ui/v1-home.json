@@ -12,6 +12,11 @@
       "tr": "Mikrofonlu derslerde klik ve akan tabla çalarsın; uygulama çaldığın her notayı dinler ve doğru, farklı nota ya da duyamadım diye işaretler. Gitar ve kulak eğitimi açık."
     },
     {
+      "id": "welcomeBodyMore",
+      "en": "In lessons with the microphone you play along with a click and a scrolling tab; the app listens to each note and marks it correct, different note or couldn’t hear. Guitar, ear training and more are open.",
+      "tr": "Mikrofonlu derslerde klik ve akan tabla çalarsın; uygulama çaldığın her notayı dinler ve doğru, farklı nota ya da duyamadım diye işaretler. Gitar, kulak eğitimi ve daha fazlası açık."
+    },
+    {
       "id": "welcomeNote",
       "en": "To pass a measured lesson, enough of its notes or beats must be correct. Level 1 needs the smallest share, level 4 the largest. Level 1 of each course is free; later levels need an Ostinato or Motion+ subscription.",
       "tr": "Ölçülen bir dersi geçmek için notalarının ya da vuruşlarının yeterli bir kısmı doğru olmalı. En düşük oran 1. seviyede, en yüksek oran 4. seviyede istenir. Her kursun 1. seviyesi ücretsizdir; sonraki seviyeler Ostinato veya Motion+ aboneliği gerektirir."
@@ -60,6 +65,11 @@
       "id": "homeIntro",
       "en": "In lessons with the microphone we show what we heard on every note. Ear training is open too.",
       "tr": "Mikrofonlu derslerde her notada ne duyduğumuzu gösteririz. Kulak eğitimi de açık."
+    },
+    {
+      "id": "homeIntroMore",
+      "en": "In lessons with the microphone we show what we heard on every note. Ear training and more are open too.",
+      "tr": "Mikrofonlu derslerde her notada ne duyduğumuzu gösteririz. Kulak eğitimi ve daha fazlası da açık."
     },
     {
       "id": "guitarCardOpen",

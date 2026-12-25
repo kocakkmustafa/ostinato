@@ -2,6 +2,7 @@
 // languages fit the switches of the release policy, the waiting ones can be put
 // in their place and taken back, and the app shows its own waiting texts only
 // while their switch is on.
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -9,6 +10,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ostinato/app/app_translation_catalog.dart';
 import 'package:ostinato/app/course_access.dart';
 import 'package:ostinato/app/crash_report/crash_report_copy.dart';
+import 'package:ostinato/app/opening_copy.dart';
 import 'package:ostinato/app/ostinato_release_policy.dart';
 import 'package:ostinato/app/practice/loop/practice_outcome.dart';
 import 'package:ostinato/app/practice/loop/practice_progress_store.dart';
@@ -100,14 +102,24 @@ void main() {
     });
 
     test('can be put in their place and taken back, letter by letter', () {
-      for (final on in <Set<String>>[
-        all,
-        for (final one in all) <String>{one},
-      ]) {
+      final names = all.toList();
+      for (var bits = 0; bits < 1 << names.length; bits++) {
+        final on = <String>{
+          for (var i = 0; i < names.length; i++)
+            if (bits >> i & 1 == 1) names[i],
+        };
         final problems = <String>[];
         final open = openings.state(on, problems);
         expect(problems, isEmpty);
         for (final MapEntry(key: file, value: text) in open.entries) {
+          if (file.contains('/listing')) {
+            final page = jsonDecode(text) as Map<String, dynamic>;
+            expect(
+              (page['description'] as String).length,
+              lessThanOrEqualTo(4000),
+              reason: '$file $on',
+            );
+          }
           var back = text;
           for (final tag in openingTags) {
             back = openings.fit(
@@ -256,9 +268,37 @@ void main() {
             n,
       ];
       expect(speaks, isNotEmpty);
-      if (!ostinatoPianoAvailable) return;
-      expect(ostinatoMidiKeyboardAvailable, isTrue, reason: '$speaks');
-      expect(ostinatoMidiBluetoothAvailable, isTrue, reason: '$speaks');
+      // The other way round too: only the piano pages take a keyboard, and the
+      // Android package asks for Bluetooth as soon as that switch is on.
+      expect(
+        {
+          ostinatoPianoAvailable,
+          ostinatoMidiKeyboardAvailable,
+          ostinatoMidiBluetoothAvailable,
+        },
+        hasLength(1),
+        reason: '$speaks',
+      );
+    });
+
+    test('a course is in the package exactly when it is open', () {
+      final pubspec = File('pubspec.yaml').readAsStringSync();
+      for (final course in ['gtr', 'ear', 'voc', 'pno']) {
+        final open = {'gtr', 'ear', ...ostinatoOpenedCourses}.contains(course);
+        expect(
+          pubspec.contains('- content/v1/$course/\n'),
+          open,
+          reason: 'lessons of $course',
+        );
+        for (final tag in openingTags) {
+          if (tag == 'en' || tag == 'tr') continue;
+          expect(
+            pubspec.contains('- path: assets/l10n/$tag.$course.json\n'),
+            open,
+            reason: '$tag texts of $course',
+          );
+        }
+      }
     });
 
     test('a closed course is nowhere in the lists of open ones', () {
@@ -319,31 +359,37 @@ void main() {
   group('in the app', () {
     test('the microphone and reset texts speak of the voice course only while '
         'it is open', () {
-      expect(V1HomeCopy.micNow(voice: false), V1HomeCopy.micBody);
-      expect(V1HomeCopy.micNow(voice: true), V1HomeCopy.micBodyVoice);
-      expect(SettingsCopy.micNow(voice: false), SettingsCopy.micBody);
-      expect(SettingsCopy.micNow(voice: true), SettingsCopy.micBodyVoice);
+      expect(OpeningCopy.startMicrophone(voice: false), V1HomeCopy.micBody);
+      expect(OpeningCopy.startMicrophone(voice: true), V1HomeCopy.micBodyVoice);
       expect(
-        SettingsCopy.progressResetNow(voice: false),
+        OpeningCopy.settingsMicrophone(voice: false),
+        SettingsCopy.micBody,
+      );
+      expect(
+        OpeningCopy.settingsMicrophone(voice: true),
+        SettingsCopy.micBodyVoice,
+      );
+      expect(
+        OpeningCopy.progressReset(voice: false),
         SettingsCopy.progressResetBody,
       );
       expect(
-        SettingsCopy.progressResetNow(voice: true),
+        OpeningCopy.progressReset(voice: true),
         SettingsCopy.progressResetBodyVoice,
       );
       expect(
-        ProgressSyncCopy.resetEverywhereNow(voice: false),
+        OpeningCopy.resetEverywhere(voice: false),
         ProgressSyncCopy.resetEverywhereBody,
       );
       expect(
-        ProgressSyncCopy.resetEverywhereNow(voice: true),
+        OpeningCopy.resetEverywhere(voice: true),
         ProgressSyncCopy.resetEverywhereBodyVoice,
       );
       for (final now in <UiCopy>[
-        V1HomeCopy.micNow(),
-        SettingsCopy.micNow(),
-        SettingsCopy.progressResetNow(),
-        ProgressSyncCopy.resetEverywhereNow(),
+        OpeningCopy.startMicrophone(),
+        OpeningCopy.settingsMicrophone(),
+        OpeningCopy.progressReset(),
+        OpeningCopy.resetEverywhere(),
       ]) {
         expect(
           now.$1.contains(RegExp('play or sing|voice course')),
@@ -352,6 +398,73 @@ void main() {
         );
       }
     });
+
+    test('the start and home texts say more is open only when it is', () {
+      expect(OpeningCopy.welcome(opened: const []), V1HomeCopy.welcomeBody);
+      expect(OpeningCopy.homeIntro(opened: const []), V1HomeCopy.homeIntro);
+      for (final opened in const [
+        ['voc'],
+        ['pno'],
+        ['voc', 'pno'],
+      ]) {
+        expect(OpeningCopy.welcome(opened: opened), V1HomeCopy.welcomeBodyMore);
+        expect(OpeningCopy.homeIntro(opened: opened), V1HomeCopy.homeIntroMore);
+      }
+      expect(
+        OpeningCopy.welcome().$1.contains('and more'),
+        ostinatoOpenedCourses.isNotEmpty,
+      );
+    });
+
+    test(
+      'the screens ask for the text that fits, never for the closed one',
+      () {
+        const closed = [
+          'V1HomeCopy.welcomeBody',
+          'V1HomeCopy.homeIntro',
+          'V1HomeCopy.micBody',
+          'SettingsCopy.micBody',
+          'SettingsCopy.progressResetBody',
+          'ProgressSyncCopy.resetEverywhereBody',
+          'V1CourseCopy.reasonPiano',
+        ];
+        const asked = [
+          'OpeningCopy.welcome()',
+          'OpeningCopy.homeIntro()',
+          'OpeningCopy.startMicrophone()',
+          'OpeningCopy.settingsMicrophone()',
+          'OpeningCopy.progressReset()',
+          'OpeningCopy.resetEverywhere()',
+          'V1CourseCopy.reasonPianoNow()',
+        ];
+        final code = <String, String>{
+          for (final f in Directory(
+            'lib',
+          ).listSync(recursive: true).whereType<File>())
+            if (f.path.endsWith('.dart') &&
+                !f.path.endsWith('opening_copy.dart'))
+              f.path: f.readAsStringSync(),
+        };
+        for (final name in closed) {
+          final word = RegExp('\\b${RegExp.escape(name)}\\b');
+          expect(
+            [
+              for (final e in code.entries)
+                if (word.hasMatch(e.value)) e.key,
+            ],
+            isEmpty,
+            reason: name,
+          );
+        }
+        for (final call in asked) {
+          expect(code.values.where((s) => s.contains(call)), isNotEmpty);
+        }
+        expect(
+          code['lib/app/stage/stage_home_screen.dart'],
+          contains('openCourse: '),
+        );
+      },
+    );
 
     test('a piano line without a judge says so without "in this build"', () {
       expect(

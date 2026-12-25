@@ -1,4 +1,3 @@
-import '../ostinato_release_policy.dart';
 import '../ui_copy.dart';
 
 /// Settings copy. Mirrored in `content/ui/settings.json`; see
@@ -8,14 +7,14 @@ abstract final class SettingsCopy {
   /// uses the share of notes heard as correct, and permission is asked at
   /// the first measurement (setup, tuner or lesson).
   static const UiCopy micBody = (
-    'In measured practice the microphone listens to the notes you play and the rhythms you clap. A lesson is passed when a high enough share of its notes is heard as correct; the share needed rises with the level. Permission is asked the first time something is measured. Audio is processed on this device and is not uploaded; what you play is not recorded unless you turn on listening back to your own recording. Stopping, leaving the screen, changing account or moving the app to the background closes the microphone.',
-    'Ölçülü pratikte mikrofon çaldığın notaları ve alkışladığın ritimleri dinler. Notalarının yeterli bir kısmı doğru duyulduğunda ders geçilir; gereken oran seviyeyle artar. İzin, ilk ölçümde istenir. Ses bu cihazda işlenir ve yüklenmez; kendi kaydını dinleme seçeneğini açmadıkça çaldığın kaydedilmez. Durdurmak, ekrandan çıkmak, hesap değiştirmek veya uygulamayı arka plana almak mikrofonu kapatır.',
+    'In measured practice the microphone listens to the notes you play and the rhythms you clap. A measured guitar or clapping lesson is passed when a high enough share of its notes or beats is heard as correct; the share needed rises with the level. Permission is asked the first time something is measured. Audio is processed on this device and is not uploaded; what you play is not recorded unless you turn on listening back to your own recording. Stopping, leaving the screen, changing account or moving the app to the background closes the microphone.',
+    'Ölçülü pratikte mikrofon çaldığın notaları ve alkışladığın ritimleri dinler. Ölçülen bir gitar ya da alkış dersi, notalarının ya da vuruşlarının yeterli bir kısmı doğru duyulduğunda geçilir; gereken oran seviyeyle artar. İzin, ilk ölçümde istenir. Ses bu cihazda işlenir ve yüklenmez; kendi kaydını dinleme seçeneğini açmadıkça çaldığın kaydedilmez. Durdurmak, ekrandan çıkmak, hesap değiştirmek veya uygulamayı arka plana almak mikrofonu kapatır.',
   );
 
-  /// Shown only while [ostinatoVoiceAvailable] is true (`docs/openings/README.md`).
+  /// Shown only while `ostinatoVoiceAvailable` is true (`docs/openings/README.md`).
   static const UiCopy micBodyVoice = (
-    'In measured practice the microphone listens to the notes you play or sing and the rhythms you clap. A lesson is passed when a high enough share of its notes is heard as correct; the share needed rises with the level. Permission is asked the first time something is measured. Audio is processed on this device and is not uploaded; the singing tasks are not recorded, and what you play is not recorded unless you turn on listening back to your own recording. Stopping, leaving the screen, changing account or moving the app to the background closes the microphone.',
-    'Ölçülü pratikte mikrofon çaldığın ya da söylediğin notaları ve alkışladığın ritimleri dinler. Notalarının yeterli bir kısmı doğru duyulduğunda ders geçilir; gereken oran seviyeyle artar. İzin, ilk ölçümde istenir. Ses bu cihazda işlenir ve yüklenmez; söyleme görevleri kaydedilmez, kendi kaydını dinleme seçeneğini açmadıkça çaldığın da kaydedilmez. Durdurmak, ekrandan çıkmak, hesap değiştirmek veya uygulamayı arka plana almak mikrofonu kapatır.',
+    'In measured practice the microphone listens to the notes you play or sing and the rhythms you clap. A measured guitar or clapping lesson is passed when a high enough share of its notes or beats is heard as correct; the share needed rises with the level. Permission is asked the first time something is measured. Audio is processed on this device and is not uploaded; the singing tasks are not recorded, and what you play is not recorded unless you turn on listening back to your own recording. Stopping, leaving the screen, changing account or moving the app to the background closes the microphone.',
+    'Ölçülü pratikte mikrofon çaldığın ya da söylediğin notaları ve alkışladığın ritimleri dinler. Ölçülen bir gitar ya da alkış dersi, notalarının ya da vuruşlarının yeterli bir kısmı doğru duyulduğunda geçilir; gereken oran seviyeyle artar. İzin, ilk ölçümde istenir. Ses bu cihazda işlenir ve yüklenmez; söyleme görevleri kaydedilmez, kendi kaydını dinleme seçeneğini açmadıkça çaldığın da kaydedilmez. Durdurmak, ekrandan çıkmak, hesap değiştirmek veya uygulamayı arka plana almak mikrofonu kapatır.',
   );
 
   /// OST-017: the honest label. All 690 lessons carry `expertPending: true`
@@ -48,7 +47,7 @@ abstract final class SettingsCopy {
     'Ders ilerlemeni, öz-kontrollerini, geçtiğin test bölümlerini, kulak eğitimindeki zayıf noktalarını ve oturuş dersinin kamera özetlerini bu cihazdan siler. Serin ve haftalık hedefin kalır. Bu işlem geri alınamaz. Hesabın etkilenmez.',
   );
 
-  /// Shown only while [ostinatoVoiceAvailable] is true (`docs/openings/README.md`).
+  /// Shown only while `ostinatoVoiceAvailable` is true (`docs/openings/README.md`).
   static const UiCopy progressResetBodyVoice = (
     'Removes your lesson progress, self-checks, passed test parts, ear-training weak points, the bar waiting to be played again, the camera summaries of the sitting lesson and the speaking pitch, the range and the age answer saved for the voice course from this device. If singing is closed for now, for example for a rest, the reset does not open it earlier. Your streak and weekly goal stay. This cannot be undone. Your account is not affected.',
     'Ders ilerlemeni, öz-kontrollerini, geçtiğin test bölümlerini, kulak eğitimindeki zayıf noktalarını, yeniden çalınmayı bekleyen ölçüyü, oturuş dersinin kamera özetlerini ve ses kursu için kaydedilen konuşma perdeni, ses aralığını ve yaş yanıtını bu cihazdan siler. Söyleme şu an kapalıysa, örneğin dinlenme için, sıfırlama onu daha erken açmaz. Serin ve haftalık hedefin kalır. Bu işlem geri alınamaz. Hesabın etkilenmez.',
@@ -182,12 +181,6 @@ abstract final class SettingsCopy {
     'A new version is available. We recommend updating the app. You can keep using it as before.',
     'Yeni bir sürüm var; uygulamayı güncellemeni öneririz. Eskisi gibi kullanmaya devam edebilirsin.',
   );
-
-  static UiCopy micNow({bool voice = ostinatoVoiceAvailable}) =>
-      voice ? micBodyVoice : micBody;
-
-  static UiCopy progressResetNow({bool voice = ostinatoVoiceAvailable}) =>
-      voice ? progressResetBodyVoice : progressResetBody;
 
   static const List<UiCopy> all = [
     micBody,

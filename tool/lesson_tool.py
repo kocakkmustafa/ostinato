@@ -408,8 +408,13 @@ def _free_stages(root: Path) -> dict[str, list[str]]:
     src = (root / 'lib' / 'app' / 'course_access.dart').read_text('utf-8')
     block = src[src.index('ostinatoV1FreeStages'):]
     block = block[:block.index('};')]
-    # A course behind a switch (`if (...) 'voc': ...`) is not free, it is closed.
-    block = re.sub(r'^\s*if \(.*$', '', block, flags=re.M)
+    # A course behind a switch (`if (ostinatoVoiceAvailable) 'voc': ...`) counts
+    # only when that switch is on in the release policy.
+    policy = (root / 'lib' / 'app' / 'ostinato_release_policy.dart').read_text('utf-8')
+
+    def behind(m: re.Match) -> str:
+        return m[2] if re.search(rf'const bool {m[1]} = true;', policy) else ''
+    block = re.sub(r'^\s*if \((\w+)\)(.*)$', behind, block, flags=re.M)
     return {m[1]: re.findall(r"'(s\d+)'", m[2]) for m in re.finditer(r"'(\w+)':\s*\{([^}]*)\}", block)}
 
 

@@ -60,7 +60,7 @@ content/ui/usage-events.json 3
 
 content/ui/v1-course.json 83
 
-content/ui/v1-home.json 21
+content/ui/v1-home.json 23
 
 content/ui/v1-paywall.json 4
 

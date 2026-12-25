@@ -157,6 +157,8 @@ void main() {
   final strings = <String, UiCopy>{
     'welcomeBody': V1HomeCopy.welcomeBody,
     'homeIntro': V1HomeCopy.homeIntro,
+    'welcomeBodyMore': V1HomeCopy.welcomeBodyMore,
+    'homeIntroMore': V1HomeCopy.homeIntroMore,
   };
 
   test('the scan covers all 14 languages', () {
@@ -250,6 +252,18 @@ void main() {
           'page is closed behind ostinatoMidiKeyboardAvailable',
       'v1-course.json#reasonPiano':
           'reason text of the closed piano course, unreachable while it is closed',
+      for (final id in [
+        'v1-course.json#voiceTitle',
+        'v1-course.json#voiceIntro',
+        'v1-course.json#pianoTitle',
+        'v1-course.json#pianoIntro',
+        'v1-course.json#reasonPianoOpen',
+        'settings.json#progressResetBodyVoice',
+        'progress-sync.json#resetEverywhereBodyVoice',
+      ])
+        id:
+            'waits for the opening of its course; test/openings_test.dart holds '
+            'that it is shown only then',
       'retention.json#voiceRest':
           'OST-178 (UI owner): voice rest day sentence, open ticket',
       'retention.json#voiceRestNote':
