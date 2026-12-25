@@ -7,7 +7,7 @@
 > gözlemidir. Aşağıdaki profil, cihaz, izin ve ekran ölçümleri güncel kabul
 > sayılmaz; provisioning güncellemesi veya kurulum yetkisi vermez. Yayın haftası
 > güncel source/native/provider/signed/store kapıları `workspace/PROGRESS.md`
-> ve `scratch/2026-10-01-release-week-dispatch/lanes/ostinato/STATUS.md` içinde
+> ve `scratch/2026-10-01-release-week-dispatch/lanes/ostinato/STATUS.md` [no longer available (2026-12-25)] içinde
 > ayrı kaydedilir. Gerçek medya ve kurucunun tüm-ders kamera/mikrofon kabulü
 > son toplu aşamadadır.
 

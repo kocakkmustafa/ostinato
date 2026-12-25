@@ -1,4 +1,5 @@
 {
+  "$note_2026-12-25": "The raw receipts and logs named below are neither in the repository nor in the archive any more. The numbers in this file were copied from them on 2026-09-26 and cannot be checked again from those raw files. Still here: the hashes of the raw files, source, size and SHA-256 of the 16 public recordings ('cleanup.files'), and in commit 91ea6271 the configuration, the native sources and the tools tool/guitar_single_note_corpus.py and tool/guitar_single_note_replay.dart. The recordings were deleted on purpose; a new measurement would download them again and has not been made. No number, hash or conclusion was changed.",
   "date": "2026-09-26",
   "state": "opt_in_target_free_observation_and_native_course_bridge_smokes_accepted_physical_microphone_acceptance_open",
   "scope": "on-device optional single guitar note only; no target match/tuning success/chord/timing/loudness/mastery grade; no course progress write",

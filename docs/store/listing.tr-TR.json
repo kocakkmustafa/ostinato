@@ -160,7 +160,7 @@
     "status": "local_draft_not_provider_write_or_physical_acceptance"
   },
   "$descriptionPlayPaymentParagraph": {
-    "$doc": "2026-12-17 (OST-081): description is now the 2.0 DRAFT text; the payment paragraph is still the App Store (ASC) one and the Play text differs only in this paragraph (the 'Payment is charged' paragraph at the end of MEMBERSHIP); replace it with the 'play' value when uploading to Play. Earlier note: description = App Store (ASC) 1.0.3 metni; Play metni yalnız bu paragrafta ayrışır (satır 26). Play yüklenirken o satır bununla değiştirilir. Kaynak: scratch/2026-12-01-ostinato-magaza/1.0.3-aciklama-*-14dil.json (OST-003, Orchestration); anadil incelemesi yok.",
+    "$doc": "2026-12-17 (OST-081): description is now the 2.0 DRAFT text; the payment paragraph is still the App Store (ASC) one and the Play text differs only in this paragraph (the 'Payment is charged' paragraph at the end of MEMBERSHIP); replace it with the 'play' value when uploading to Play. Earlier note: description = App Store (ASC) 1.0.3 metni; Play metni yalnız bu paragrafta ayrışır (satır 26). Play yüklenirken o satır bununla değiştirilir. Kaynak: scratch/2026-12-01-ostinato-magaza/1.0.3-aciklama-*-14dil.json [archived, Drive folder Yula Lab/20 Projeler/Mac arşivi 2026-12-23/] (OST-003, Orchestration); anadil incelemesi yok.",
     "asc": "Ödeme Apple Hesabından alınır. Üyelik, mevcut dönemin bitiminden en az 24 saat önce iptal edilmezse otomatik olarak yenilenir. Apple Hesabı ayarlarından yönetebilir veya iptal edebilirsin.",
     "play": "Ödeme Google Play hesabından alınır. Üyelik, iptal edene kadar otomatik olarak yenilenir. Google Play'de Abonelikler bölümünden istediğin zaman yönetebilir veya iptal edebilirsin."
   }
