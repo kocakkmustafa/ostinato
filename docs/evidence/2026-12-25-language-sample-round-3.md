@@ -327,6 +327,275 @@ Lessons: gtr-s2-m09-01, gtr-s2-m09-08, gtr-s4-m16-03, gtr-s1-m02-08, gtr-s1-m03-
 | gtr-s2-m09-09 selfCheck.2 | SMALL, carried in | reported in the sheet of ja, not by this reader | counted by the rule |
 | gtr-s2-m09-09 selfCheck.3 | SMALL, carried in | reported in the sheet of ja, not by this reader | counted by the rule |
 
-## Repairs
+## Repairs, after the count
 
-Not yet written: the result above was committed before any repair.
+The result above stays as it is. For a language over a limit the rule asks: name the kind of each fault, search that kind through all 745 lessons of the language by script and reader, repair, and write the search down. All 14 are over. **This search is the proof for a language; it is not a new sample, and no share of faults is claimed for the repaired state.**
+
+### The English (and with it the Turkish) source
+
+Nine fresh readers read all 745 lessons in English, every text with its notes data beside it, looking for the six kinds below; a script had put the known faults and the texts that share a line in front of them. Four other fresh readers then checked every proposal but the headphones lines against lesson and code: 316 proposals, 299 taken as they were, 14 with another text, 3 refused. They named three more lines of kind S2; one lesson more of kind S5 (`pno-s2-m08-12`, the same fault as `pno-s3-m14-11`) was found while the texts were put in.
+
+| Kind | Lines repaired |
+|---|---|
+| S1: the sound description or the easier variant says something else than task and explanation (with it: headphones) | 40 and 71 times the headphones sentence |
+| S2: an error line the app cannot report, or a fix that does not answer its error | 149 |
+| S3: a sentence that is false in music or on the instrument as it is written | 33 |
+| S4: two self-checks that say the same, or one for something the lesson does not have | 21 |
+| S5: a bar, count, string, fret, finger or note that does not fit the lesson's own data | 47 |
+| S6: words that can be taken in another sense, internal wording | 29 |
+| all | 390 in 265 lessons |
+
+The heaviest: many error lines said "Different: ..." for things the app does not measure (loudness, tone, damping, pedal, an extra attack); they now start with "Checklist:" or "On the pitch line:". "Headphones recommended" is gone from every voice sound description, in 14 languages.
+
+### The languages
+
+One reader per language wrote the new texts for the changed English lines, repaired the findings and made the search; a second fresh reader then read every changed text of the language against its English. "Hits" are the lines the patterns found; "read" are those read by eye. Where "read" is smaller, the common form was sampled.
+
+#### tr
+
+| Kind of fault | Hits | Read | Repaired | Example |
+|---|---|---|---|---|
+| "sesli perde" for sounding pitch | 216 | 216 | 2 | Üç ilerleme sesli perdede, A–D–E–A, C–F–G–C ve Dm–Gm–A–Dm, akor başına dört vuruş; şekiller ve kapo perdesi ekranda gösterilir. -> Üç ilerleme, duyulan akorlarıyla: A–D–E–A, C–F–G–C ve Dm–Gm–A–Dm; akor başına dört vuruş; şekiller ve kapo perdesi ekranda göster |
+| "net" (clear) for firm, stronger | 129 | 129 | 20 | Biraz daha net çek ve telefonu gitara yakın tut. -> Biraz daha güçlü çek ve telefonu gitara yakın tut. |
+| bare "geçiş" (chord change) for checkpoint | 135 | 135 | 82 | Bu akış, modülün üç becerisini geçişten (♩=80) daha yavaş bir tempoda birleştirir: sap boyunca kaydırılan A şekli majör, minör ve yedili barre akorları. -> Bu akış, modülün üç becerisini geçiş dersinden (♩=80) daha yavaş bir tempoda birleştirir: sap boyunca ka |
+| incomplete time phrase "önceki son vuruşta" | 55 | 55 | 2 | 6. ölçüde Bm'den Cm'ye ve 8. ölçüde B7'den Bm'ye geçişte geç. Bu geçişleri tek başına döngüle ve şekli önceki son vuruşta yerleştir. -> 6. ölçüde Bm'den Cm'ye ve 8. ölçüde B7'den Bm'ye geçişte geç. Bu geçişleri tek başına döngüle ve şekli geçişten önceki son v |
+| -arak/-erek with another subject than the main verb | 491 | 284 | 20 | Am7, Em7 ve Dm7'yi bütün teller çalarak çalar ve her birine eklenen yediliyi adlandırır. -> Am7, Em7 ve Dm7'yi bütün telleri çınlatarak çalar ve her birine eklenen yediliyi adlandırır. |
+| two verbs for strum; "vurmak" with the accusative | 460 | 277 | 38 | Dm7 4. telden başlar. Vurmadan önce penayı 4. tele hizala. -> Dm7 4. telden başlar. Taramadan önce penayı 4. tele hizala. |
+| "Romen sayısı" for Roman numeral | 14 | 14 | 13 | Ekranda 8 soruyu yanıtla: gösterilen majör tonda bir Romen sayısının işaret ettiği akoru seç. -> Ekranda 8 soruyu yanıtla: gösterilen majör tonda bir Romen rakamının işaret ettiği akoru seç. |
+| speak/sing contrast lost; "açık/açıkça" for clear words | 122 | 122 | 11 | Sözleri söylemeden önce açıkça konuş. Çeneyi kilitleyerek aşırı telaffuz etme. -> Sözleri şarkı olarak söylemeden önce anlaşılır biçimde konuşarak oku. Çeneyi kilitleyerek aşırı telaffuz etme. |
+| "a little more" turned into "lighter / more regular" | 68 | 68 | 2 | Biraz daha hafif nefes ver ya da şimdilik “mm”e geç. -> Nazikçe biraz daha fazla nefes ver ya da şimdilik “mm”e geç. |
+| several terms for the home note | 110 | 110 | 9 | Ev sesin kaymış. Başlamadan 1'i yeniden dinle ve sonda onu ara. -> Ev notan kaymış. Başlamadan 1'i yeniden dinle ve sonda onu ara. |
+| number of replays differs from the English | 103 | 103 | 0 | Her motif bir kez yeniden dinlenebilir. -> Her motifi istediğin kadar yeniden dinleyebilirsin. (already in the table) |
+| "biraz" with a definite object | 48 | 48 | 1 | Ses düşemeden kesildi. Perde inerken biraz havayı akıtmaya devam et. -> Ses düşemeden kesildi. Perde inerken biraz hava akıtmaya devam et. |
+| "in time with the click" as "together with a click" | 437 | 84 | 5 | ♩=70'te bütün alkışların en az %75'i klikle aynı anda. -> ♩=70'te bütün alkışların en az %75'i kliğe göre zamanında. |
+| seen on the way | 1 | 1 | 1 | Sustan sonra hızlanıyorsun. Tuşlara geçmeden sayarak vur. Ölçü başında yeniden başla. -> Sustan sonra hızlanıyorsun. Tuşlara dokunmadan önce sayımı sesli söyle ve elinle vur. Ölçü başında yeniden başla. |
+
+Changed texts: 206. Second reader: 206 read, 9 corrected, 4 of these faults of meaning.
+
+#### de
+
+| Kind of fault | Hits | Read | Repaired | Example |
+|---|---|---|---|---|
+| interval word for a chord type (Septime / Septakkord) | 111 | 111 | 2 | sus, Septime oder add9 -> sus, Septakkord oder add9 |
+| "rejoin the whole" written as "put it together again" | 165 | 165 | 10 | füge dann die ganze Form wieder zusammen -> kehre dann zur ganzen Form zurück |
+| soft onset written as low volume (leise / weich) | 109 | 109 | 6 | beginne dann leise genau auf ihm -> beginne dann weich genau darauf |
+| unnatural verbal noun: counted Gleiten / Summen, Gipfel for the top | 232 | 232 | 4 | Bei mindestens 3 von 4 Malen Gleiten -> Bei mindestens 3 von 4 Gleitbewegungen |
+| word with a second reading: ruhig (feel free / still / silent), unten (below / held down) | 275 | 275 | 7 | Lass Finger 5 rechts unten -> Halte Finger 5 der rechten Hand gedrückt |
+| unnatural article or number form (zur einen Oktave) | 16 | 16 | 1 | in der Lektion zur einen Oktave -> in der Lektion über eine Oktave |
+| two self-checks of a lesson say the same | 2 | 2 | 0 | none outside the new translations |
+| rule for a sign stated too widely (natural sign) | 56 | 56 | 0 | none outside the new translations |
+| "first / top string" can mean the wrong string | 16 | 16 | 1 | die beiden obersten Saiten -> die beiden höchsten Saiten |
+| harmonics: which fret is harder, order of practice | 45 | 45 | 0 | none outside the new translations |
+| "hear back / sing back" reads the wrong way | 51 | 51 | 2 | singt es in der eigenen Oktave zurück -> singt es in der eigenen Oktave nach |
+| "even" used for an uneven rhythm | 9 | 9 | 0 | none outside the new translations |
+| staff: line and space distance between degrees | 4 | 4 | 0 | none outside the new translations |
+| headphone advice that contradicts the lesson | 36 | 36 | 0 | none outside the new translations |
+| "a half step up" for "by half steps" | 92 | 92 | 1 | Findet in Halbtönen -> Findet in Halbtonschritten |
+| size word (small, wide) for a pitch | 25 | 25 | 0 | none outside the new translations |
+| range test: both directions on one day | 8 | 8 | 0 | none outside the new translations |
+| vowel written as English 'ah' in German | 20 | 20 | 17 | auf 'ah' -> auf 'a' |
+| internal wording (level default, tolerance) | 19 | 19 | 0 | none outside the new translations |
+| one form for "Checklist:", "On the pitch line:" and the flat pitch line | 164 | 164 | 2 | Die Tonhöhenlinie blieb flach -> Die Tonhöhenlinie blieb gerade |
+| seen on the way | 49 | 49 | 12 | deutlich leiser als dein mittleres do -> deutlich leiser als dein mittellautes do |
+
+Changed texts: 322, 257 of them for changed English lines (two more, `pno-s2-m08-12`, by the second reader). Second reader: 324 read, 6 corrected, 0 of these faults of meaning.
+
+#### fr
+
+| Kind of fault | Hits | Read | Repaired | Example |
+|---|---|---|---|---|
+| present tense that reads as a general rule instead of one fault happening now | 749 | 749 | 3 | Un doigt en suspension touche la corde et l'étouffe. Garde-le proche, mais pas sur la corde. -> Un doigt qui devrait rester en suspension touche la corde et l'étouffe. Garde-le proche, mais pas sur la corde. |
+| range or voice-limit text that gives both directions against the one-direction-a-day rule | 22 | 22 | 2 | Notes seules à partir de ta hauteur de parole, descendant par demi-tons, puis montant ; voix douce ou son sinusoïdal. -> Notes seules à partir de ta hauteur de parole, par demi-tons dans la direction du jour, vers le bas ou vers le haut ; voix douce ou son sin |
+| 'note' for a grade next to the musical 'note' | 81 | 81 | 1 | Ensuite, l'écran affiche ta nouvelle limite du jour, sous forme de nom de note. Il n'y a ni score ni note. -> Ensuite, l'écran affiche ta nouvelle limite du jour, sous forme de nom de note. Il n'y a ni score ni évaluation. |
+| 'battement' for the musical beat | 32 | 32 | 4 | ...ds simple et original (I, IV, V) avec un battement doux.... -> ...ds simple et original (I, IV, V) avec une pulsation légère.... |
+| label 'Couldn't hear' in more than one wording or agreement | 50 | 50 | 14 | Pas entendu : la note répétée. -> Pas entendue : la note répétée. |
+| English vowel spelling left in ('ah', 'oh') | 46 | 46 | 35 | ...ardant la ligne continue, d'abord sur 'ah', puis avec les paroles italiennes.... -> ...ardant la ligne continue, d'abord sur 'a', puis avec les paroles italiennes.... |
+| word-for-word copy of 'keep X -ing' ('garde X qui', 'garde X en marche') | 151 | 151 | 7 | Garde le souffle qui coule à travers la phrase, pas par à-coups. Un flux régulier garde les notes longues stables. -> Laisse le souffle couler tout au long de la phrase, sans à-coups. Un flux régulier garde les notes longues stables. |
+| 'comme écrit(e)' as a copy of 'as written' | 12 | 12 | 4 | ...s huit mesures à ♩=60 avec les voyelles comme écrites. Respire après les mesures 2, 4 et 6. Travaill... -> ...s huit mesures à ♩=60 avec les voyelles telles qu'elles sont écrites. Respire après les mesures 2, 4... |
+| seen on the way | 139 | 139 | 8 | Grandis moins dans la montée. Chante le la légèrement et laisse-le résonner plutôt que de le pousser. -> Enfle moins le son dans la montée. Chante le la légèrement et laisse-le résonner plutôt que de le pousser. |
+
+Changed texts: 333, 257 of them for changed English lines (two more, `pno-s2-m08-12`, by the second reader). Second reader: 335 read, 8 corrected, 0 of these faults of meaning.
+
+#### it
+
+| Kind of fault | Hits | Read | Repaired | Example |
+|---|---|---|---|---|
+| 'until' written as 'finché' + indicative without 'non' (reads as 'as long as') | 190 | 190 | 64 | Suona solo C, D ed E con entrambe le mani, poi pausa di un battito. Ripeti in loop questa battuta finché ogni coppia arriva insieme, poi aggiungi F e G. -> Suona solo C, D ed E con entrambe le mani, poi pausa di un battito. Ripeti in loop questa battuta finché |
+| 'rejoin the piece' written as 'riunisci il brano' (reunite) | 29 | 29 | 5 | In ritardo all'ingresso della battuta 9. Ripeti le battute 8 e 9 a ♩=60, poi riunisci la forma intera. -> In ritardo all'ingresso della battuta 9. Ripeti le battute 8 e 9 a ♩=60, poi torna alla forma intera. |
+| 'easy' of volume, breath, air, space copied as 'facile' | 242 | 242 | 34 | Tieni il volume facile in salita. Più acuto non significa più forte. -> Mantieni un volume comodo in salita. Più acuto non significa più forte. |
+| seventh degree written with the English syllable 'ti' instead of 'si' | 81 | 81 | 56 | Conta salendo da sol: sol è 5, la è 6, ti è 7. -> Conta salendo dal sol: il sol è 5, il la è 6, il si è 7. |
+| the learner's own pitch written as 'la tua altezza' (body height) | 20 | 20 | 8 | Un dolce esempio a bocca chiusa di circa tre secondi; tu canti alla tua altezza. -> Un dolce esempio a bocca chiusa di circa tre secondi; tu canti all'altezza della tua voce. |
+| two words for one register of a degree ('alto / in alto / basso' beside 'acuto / grave') | 148 | 148 | 36 | Il si tendeva verso il do in alto. -> Il si tendeva verso il do acuto. |
+| degree name 'la' (and its neighbours) without its article, so that it reads as the article | 67 | 67 | 10 | Canta prima 1-2-3-5 e ritorno, poi aggiungi la e il do acuto. -> Canta prima 1-2-3-5 e ritorno, poi aggiungi il la e il do acuto. |
+| 'the attempt that counts' written as 'tentativo contato' | 44 | 44 | 2 | Ho cantato il tentativo contato senza guardare la linea. -> Ho cantato il tentativo che conta senza guardare la linea. |
+| seen on the way | 56 | 56 | 27 | Nota diversa, ♭3 un semitono alto. -> Nota diversa, ♭3 un semitono sopra. |
+
+Changed texts: 494, 257 of them for changed English lines (two more, `pno-s2-m08-12`, by the second reader). Second reader: 496 read, 8 corrected, 0 of these faults of meaning.
+
+#### es-419
+
+| Kind of fault | Hits | Read | Repaired | Example |
+|---|---|---|---|---|
+| headphones recommended in a sung lesson the microphone measures | 36 | 36 | 3 | Llamadas cantadas originales de dos compases en tu rango sobre un bucle de acompañamiento original en la tónica a ♩=70, cada una seguida de dos compases libres para tu respuesta. Se recomiendan audífonos. -> Un bucle de acompañamiento original en la tónica a ♩ |
+| 'Replay' (listen again) as 'Repite' (sing or play it again) | 83 | 83 | 38 | Repite la nota, tararéala suavemente primero y luego cántala con un poco más de energía. -> Vuelve a escuchar la nota, tararéala suavemente primero y luego cántala con un poco más de energía. |
+| a name explained word for word, false in Spanish | 269 | 269 | 2 | La clave de sol se enrosca alrededor de la línea 2 y la convierte en G4. Por eso también se llama clave de G. -> La clave de sol se enrosca alrededor de la línea 2 y la convierte en G4. De ahí su nombre: sol es G. |
+| two words for the loop: 'bucle' and 'ciclo' | 191 | 191 | 129 | Toca A2 y B2 como un ciclo de dos notas a ♩=40; agrega C3 cuando ambas suenen con claridad. -> Toca A2 y B2 como un bucle de dos notas a ♩=40; agrega C3 cuando ambas suenen con claridad. |
+| sentence opening 'De X a Y' with no subject for the verb | 210 | 210 | 12 | De fa a mi al bajar se mantuvo pequeño. -> El paso de fa a mi al bajar se mantuvo pequeño. |
+| 'land' word for word as 'aterrizar' | 49 | 49 | 27 | Canta una de las lecciones de intervalos de Vaccai en una tonalidad personal a ♩=72, aterrizando cada salto en su afinación, primero con 'a' y luego con la letra en italiano. -> Canta una de las lecciones de intervalos de Vaccai en una tonalidad personal a ♩=7 |
+| regional 'de a una ... por vez' for one at a time | 170 | 170 | 7 | Después de la lección de escala, el método de Vaccai recorre los intervalos de a una lección por vez: terceras, cuartas, quintas y más amplios. Cada lección es una canción corta construida sobre un intervalo. -> Después de la lección de escala, el método de Va |
+| adjective that does not agree with its list or noun | 112 | 112 | 3 | Rasguea larga-corta en cada pulso grande: hacia abajo en la primera corchea, hacia arriba en la tercera. -> Rasguea largo-corto en cada pulso grande: hacia abajo en la primera corchea, hacia arriba en la tercera. |
+| 'tap' and 'play' both 'toca' | 63 | 63 | 9 | Responde 8 preguntas. La pantalla muestra una escala en el teclado con una tecla marcada; elige el dedo que la toca. Algunas preguntas piden lo contrario: toca la tecla que toca un dedo dado. -> Responde 8 preguntas. La pantalla muestra una escala en el teclad |
+| 'pitch line' in two wordings | 47 | 47 | 2 | Crece menos. Deja que el crescendo llegue solo a la mitad de tu f hasta que la línea de afinación quede plana. -> Crece menos. Deja que el crescendo llegue solo a la mitad de tu f hasta que la línea de altura quede plana. |
+| seen on the way | 24 | 24 | 10 | Las notas tardías se agrupan alrededor de las barras de compás. Repite en ciclo los dos compases donde ocurrió el tropiezo a ♩=50 y luego vuelve a unir la pieza. -> Las notas tardías se agrupan alrededor de las barras de compás. Repite en bucle los dos compase |
+
+Changed texts: 491, 257 of them for changed English lines (two more, `pno-s2-m08-12`, by the second reader). Second reader: 493 read, 4 corrected, 0 of these faults of meaning.
+
+#### pt-BR
+
+| Kind of fault | Hits | Read | Repaired | Example |
+|---|---|---|---|---|
+| "até" (up to) where the sound goes into or through the beat | 85 | 85 | 1 | A mão esquerda segurou a nota até o tempo 2. Deixe a tecla subir assim que soar. -> A mão esquerda ainda segurava a nota no tempo 2. Deixe a tecla subir assim que soar. |
+| wrong preposition between a backing, loop or piece and its key | 82 | 82 | 1 | Base original de A menor de 8 compassos com baixo e bateria a ♩=80: Am, Am, Dm, Dm, Am, Am, Dm, Am. Uma frase de exemplo tocada sobre ela com pausas claras. Fones de ouvido recomendados. -> Base original em A menor de 8 compassos com baixo e bateria a ♩=80: Am |
+| word-for-word "tempos are open/free for practice" | 34 | 34 | 4 | Toque os 16 compassos com metrônomo ou contando em voz alta a ♩=80. Andamentos mais lentos estão livres para praticar; a meta é ♩=80. -> Toque os 16 compassos com metrônomo ou contando em voz alta a ♩=80. Você pode praticar em andamentos mais lentos; a meta é  |
+| literal "através de" for across/through | 92 | 92 | 15 | Pratique os compassos 1–8 e os compassos 9–16 separadamente a ♩=60 e depois junte-os através dos compassos 8 e 9. -> Pratique os compassos 1–8 e os compassos 9–16 separadamente a ♩=60 e depois junte-os na passagem do compasso 8 para o 9. |
+| two words for one shape: forma / formato / desenho | 346 | 346 | 19 | Compassos 4–6: A, Asus4, A. Mantenha a forma do A e mova só o dedo 4 para o sus do compasso 5. -> Compassos 4–6: A, Asus4, A. Mantenha o desenho do A e mova só o dedo 4 para o sus do compasso 5. |
+| joining verb without its object | 3086 | 487 | 3 | Pratique dois compassos de cada vez a ♩=50 e depois una de quatro em quatro. -> Pratique dois compassos de cada vez a ♩=50 e depois junte-os de quatro em quatro. |
+| finger letter "a" that reads as the article or pronoun "a" | 82 | 82 | 14 | Use a última nota de cada compasso para a troca. Enquanto a a toca, comece a mover os dedos que pressionam. -> Use a última nota de cada compasso para a troca. Enquanto o dedo a toca essa nota, comece a mover os dedos que pressionam. |
+| "step" of the scale: passo / grau / grau conjunto | 295 | 295 | 43 | Este ponto de controle reúne o módulo: passos, semitons e tempo constante. -> Este ponto de controle reúne o módulo: graus, semitons e tempo constante. |
+| two words for one thing in the same or neighbouring lessons (carol, downstroke, published lesson, art song) | 317 | 233 | 18 | Cante primeiro apenas os compassos 1–8 a ♩=55, depois os compassos 9–19, depois a canção natalina inteira. -> Cante primeiro apenas os compassos 1–8 a ♩=55, depois os compassos 9–19 e então o cântico inteiro. |
+| seen on the way | 3 | 3 | 3 | A culminante é o seu f confortável, nunca um grito. Não force a nota aguda para soar mais forte; cante-a com liberdade e deixe a forma fazer o trabalho. -> O ponto culminante é o seu f confortável, nunca um grito. Não force a nota aguda para soar mais forte; c |
+
+Changed texts: 378, 257 of them for changed English lines (two more, `pno-s2-m08-12`, by the second reader). Second reader: 380 read, 6 corrected, 1 of these faults of meaning.
+
+#### pl
+
+| Kind of fault | Hits | Read | Repaired | Example |
+|---|---|---|---|---|
+| movement or place "za próg / za progiem" reads as past the fret | 104 | 104 | 8 | Palec 4 dociska słabo. Przysuń go tuż za próg 4 i trzymaj zaokrąglony. -> Palec 4 dociska słabo. Przysuń go blisko progu 4, od strony siodełka, i trzymaj zaokrąglony. |
+| replay once or as often as you like (source) | 96 | 96 | 2 | Do, potem sześć wygenerowanych motywów trzydźwiękowych na stopniach 1–5 w twojej wygodnej skali głosu, miękki głos syntezowany. Każdy motyw można raz odtworzyć ponownie. -> Do, potem sześć wygenerowanych motywów trzydźwiękowych na stopniach 1–5 w twojej wygodn |
+| headphones advice (source) | 33 | 33 | 3 | Klik w tempie ♩=76 do linii na skalę głosu; klik w tempie ♩=80 do skali pentatonicznej, potem oryginalny podkład w stylu bluesa do improwizacji; oryginalny cichy akompaniament akordowy z klikiem do linii z melizmatem; górna partia syntezowanym głosem do części |
+| line of a verse called "linia" instead of "wers" | 105 | 105 | 2 | Takty 11–14 powtarzają takty 4–5 i 2–3 i kończą się długim do. W książce Walkera ostatnie dwie linie każdej zwrotki są powtarzane; tutaj śpiewasz je raz. -> Takty 11–14 powtarzają takty 4–5 i 2–3 i kończą się długim do. W książce Walkera dwa ostatnie wersy każ |
+| two names for the reference audio | 169 | 19 | 4 | Brak nagrania odniesienia; każde pytanie pokazuje krótki opis zaśpiewanej figury. -> Brak nagrania wzorcowego; każde pytanie pokazuje krótki opis zaśpiewanej figury. |
+| adjective after "brzmieć" where Polish needs an adverb | 230 | 136 | 2 | Re-fa i mi-sol brzmiały mniejsze niż do-mi. -> Re-fa i mi-sol brzmiały węziej niż do-mi. |
+| clumsy definition ("to to, jak jest ...") | 7 | 7 | 1 | Wysokość dźwięku to to, jak wysoko lub nisko brzmi dźwięk. Głośność to to, jak jest głośny. To dwie osobne rzeczy. -> Wysokość mówi, jak wysoko lub nisko brzmi dźwięk. Głośność mówi, jak głośno brzmi. To dwie osobne rzeczy. |
+| shoulders called "ramiona" (arms) instead of "barki" | 90 | 90 | 25 | Ramiona i nadgarstki pozostają rozluźnione. -> Barki i nadgarstki pozostają rozluźnione. |
+| seen on the way | 171 | 171 | 18 | Odtwórz dźwięk ponownie i pozwól mu osiąść nieco niżej. Utrzymuj łatwą głośność; naciskanie zwykle podnosi wysokość dźwięku. -> Odtwórz dźwięk ponownie i pozwól mu osiąść nieco niżej. Utrzymuj swobodną głośność; forsowanie zwykle podnosi wysokość dźwięku. |
+
+Changed texts: 317, 257 of them for changed English lines (two more, `pno-s2-m08-12`, by the second reader). Second reader: 319 read, 8 corrected, 2 of these faults of meaning.
+
+#### id
+
+| Kind of fault | Hits | Read | Repaired | Example |
+|---|---|---|---|---|
+| "line" of music said as a drawn line, and the reverse; two terms for the pitch line | 781 | 407 | 14 | Permainan yang diukur memainkan melodi saja, persis seperti garis di layar. Lalu mainkan tekstur penuh dengan bas dan akor; permainan kedua itu tidak diukur. -> Permainan yang diukur memainkan melodi saja, persis seperti baris di layar. Lalu mainkan tekstur pe |
+| a slip in playing said as a physical slide or stumble | 101 | 101 | 18 | Teruslah bermain setelah tergelincir. Lihat satu birama ke depan, bukan ke tanganmu. -> Teruslah bermain setelah membuat kesalahan. Lihat satu birama ke depan, bukan ke tanganmu. |
+| a note value without the word "not", so that it reads as a fraction | 1100 | 180 | 42 | Setiap birama dalam 4/4 berjumlah empat ketukan: empat seperempat, dua setengah, satu penuh, atau campuran. -> Setiap birama dalam 4/4 berjumlah empat ketukan: empat not seperempat, dua not setengah, satu not penuh, atau campurannya. |
+| tone (sound colour) said as "nada" (pitch) | 97 | 97 | 5 | Setiap pertanyaan memutar tiga nada berturut-turut dalam nada acuan pilihanmu. -> Setiap pertanyaan memutar tiga nada berturut-turut dengan warna bunyi acuan pilihanmu. |
+| two words for one thing: a piece as both "lagu" and "karya" | 218 | 218 | 44 | Untuk bagian yang tidak lulus, ulangi pelajaran lagu tersebut, lalu ambil ulang hanya bagian itu. -> Untuk bagian yang tidak lulus, ulangi pelajaran karya tersebut, lalu ambil ulang hanya bagian itu. |
+| level or matching said as "sejajar" with no word for what it is parallel to | 36 | 36 | 3 | Daguku tetap sejajar pada nada rendah. -> Daguku tetap lurus pada nada rendah. |
+| seen on the way | 9 | 9 | 4 | Bagian 3: satu chorus 12 birama pada ♩=80, dengan nada dari tangga nada blues: 1, ♭3, 4, ♭5, 5, dan ♭7. Bagian ini adalah pemeriksaan mandiri. -> Bagian 3: satu chorus 12 birama pada ♩=80, dengan nada dari tangga nada blues: 1, ♭3, 4, ♭5, 5, dan ♭7. Bagian ini |
+
+Changed texts: 383, 257 of them for changed English lines (two more, `pno-s2-m08-12`, by the second reader). Second reader: 385 read, 10 corrected, 1 of these faults of meaning.
+
+#### hi
+
+| Kind of fault | Hits | Read | Repaired | Example |
+|---|---|---|---|---|
+| bar number does not fit the line of the lesson | 107 | 107 | 1 | माप-रेखा के पार की टाई से पहले केवल माप 1 और 2 का अभ्यास करें, जिनमें टाई माप के भीतर है। -> माप-रेखा के पार की टाई से पहले केवल माप 1 और 4 का अभ्यास करें, जिनमें टाई माप के भीतर है। |
+| gender of verb, pronoun or possessive points to the wrong noun | 1040 | 627 | 8 | Franz Schubert ने Goethe की कविता को 1815 में संगीतबद्ध किया; यह पहली बार 1821 में छपी। यह एक Lied है, आवाज़ और पियानो के लिए जर्मन कला-गीत। -> फ़्रांत्स शूबर्ट ने गेटे की कविता को 1815 में संगीतबद्ध किया; यह गीत पहली बार 1821 में छपा। यह एक Lied है, आवाज़ और  |
+| person, publisher or place name in Latin script | 57 | 57 | 57 | Schubert के Heidenröslein, D 257 का पहला पद अपनी की में ♩=76 पर गाता है, पहले 'ला' पर, फिर Goethe के जर्मन शब्दों के साथ। -> शूबर्ट के Heidenröslein, D 257 का पहला पद अपनी की में ♩=76 पर गाता है, पहले 'ला' पर, फिर गेटे के जर्मन शब्दों के साथ। |
+| broken participle after a possessive | 131 | 131 | 1 | जर्मन स्वर-ध्वनियाँ शुद्ध होती हैं, आपके अभ्यास की हुई पाँचों की तरह। Röslein का 'ö' गोल होंठों से गाया गया 'e' है; उसे स्थिर रखें। -> जर्मन स्वर-ध्वनियाँ शुद्ध होती हैं, उन पाँचों की तरह जिनका आपने अभ्यास किया है। Röslein का 'ö' गोल होंठों से गाया गया 'ए' है; |
+| sung or spoken syllable in Latin script | 23 | 23 | 22 | चरण 3, लगभग एक मिनट: “no” पर 1-2-3-2-1 (do re mi re do) दो बार गाएँ, कदमों को सहजता से जोड़ते हुए। -> चरण 3, लगभग एक मिनट: “नो” पर 1-2-3-2-1 (do re mi re do) दो बार गाएँ, कदमों को सहजता से जोड़ते हुए। |
+| wrong postposition with a verb of blending or matching | 725 | 651 | 4 | आप लक्ष्य से आगे सरक गए। सरक का अंत धीमा करें और जब वह संदर्भ से घुल जाए तब रुकें। -> आप लक्ष्य से आगे सरक गए। सरक का अंत धीमा करें और जब वह संदर्भ में घुल जाए तब रुकें। |
+| seen on the way | 31 | 31 | 4 | यह लाइन इस मॉड्यूल की तीन कुशलताओं को चेकपॉइंट (♩=80) से धीमे टेम्पो पर जोड़ती है: गर्दन पर खिसकाए गए A आकार के मेजर, माइनर और सातवें बार कॉर्ड। -> यह लाइन इस मॉड्यूल की तीन कुशलताओं को चेकपॉइंट (♩=80) से धीमे टेम्पो पर जोड़ती है: नेक पर खिसकाए गए A आकृति वाले |
+
+Changed texts: 349, 257 of them for changed English lines (two more, `pno-s2-m08-12`, by the second reader). Second reader: 351 read, 10 corrected, 0 of these faults of meaning.
+
+#### ja
+
+| Kind of fault | Hits | Read | Repaired | Example |
+|---|---|---|---|---|
+| five-note (1-2-3-4-5) scale called 五音音階, the word for the pentatonic scale | 40 | 40 | 2 | ステップ3、約一分：五音音階1-2-3-4-5-4-3-2-1を二回。 -> ステップ3、約一分：五音の音階1-2-3-4-5-4-3-2-1を二回。 |
+| key names: letter mixed with 長調 (C長調), and ハ長調 in guitar lessons, where the buttons and the rest of the course say Cメジャー | 85 | 85 | 20 | ♯がなければC長調。♯が1つ（F♯）ならG長調。♯が2つ（F♯、C♯）ならD長調。♯が3つ（F♯、C♯、G♯）ならA長調です。 -> シャープがなければCメジャー。シャープが1つ（F♯）ならGメジャー。シャープが2つ（F♯、C♯）ならDメジャー。シャープが3つ（F♯、C♯、G♯）ならAメジャーです。 |
+| accuracy as 精度 while the app says 正確さ | 42 | 42 | 16 | 音階：レベル3の音とタイミングの精度。即興はセルフチェックです。形の中の音だけを使いましょう。 -> 音階：レベル3の音とタイミングの正確さ。即興はセルフチェックです。形の中の音だけを使いましょう。 |
+| self-check in the first person with 私の / 私たち instead of 自分の | 20 | 20 | 17 | 私のマップには、調、拍子記号、手のポジションが書かれています。 -> 自分のマップには、調、拍子記号、手のポジションが書かれています。 |
+| drill item or on-screen item called 質問 instead of 問 | 12 | 12 | 5 | 各質問は、新しいキーで三和音または五音の音階を鳴らします。ドリルが合成します。 -> 各問で、新しいキーの三和音または五音の音階が鳴ります。音はドリルが合成します。 |
+| call called 問い in a call-and-response lesson (source findings, repaired in the new translations) | 73 | 73 | 2 | 応答に、コールから1つのことを引き継ぎました。 -> 自分の応答は、コールから1つのことを引き継ぎました。 |
+| finger crossing told only as passing under (くぐる) where over and under are both meant | 89 | 89 | 7 | くぐる音も、隣の音と同じように均等でした。 -> 交差する音も、隣の音と同じように均等でした。 |
+| soft = low volume written as やわらかい (soft touch or tone) | 472 | 472 | 89 | 強いハミングを強くするより、やわらかいハミングをもっとやわらかくしましょう。 -> 強いハミングを強くするより、弱いハミングをもっと弱くしましょう。 |
+| let a phrase grow / a change, written with a wrong literal word (育てる, 替わり) | 79 | 79 | 4 | 各フレーズを、歌うラインのように形づくりましょう。頂点へ向けて育て、終わりで力を抜きます。 -> 各フレーズを、歌うラインのように形づくりましょう。頂点へ向けて音を大きくし、終わりで力を抜きます。 |
+| answer buttons major / minor called 長三和音 / 短三和音 or 長調 / 短調 | 33 | 33 | 4 | 別の答え：長三和音なのに、短三和音が選ばれました。 -> 別の答え：メジャーなのに、マイナーが選ばれました。 |
+| hear in the head written as 聴く, as if a note sounds | 179 | 179 | 34 | レからファは跳躍です。間にミを聴いてから、レ-ファを歌いましょう。 -> レからファは跳躍です。頭の中で間のミを聴いてから、レ-ファを歌いましょう。 |
+| fretting finger told to 弾く (sound the string) instead of 押さえる | 166 | 166 | 1 | E7で、2の指が開放のD弦にもたれています。指を丸めて、ほんの先端で弾きましょう。 -> E7で、2の指が開放のD弦にもたれています。指を丸めて、ごく先端で押さえましょう。 |
+| a duration of the whole move given to one part of it | 191 | 191 | 2 | リック1と2は、全音をチョーキングして1拍保ちます。リック3は、チョーキングで上げ、2拍かけてリリースします。リック4は、E7のコードの上で、1弦でチョーキングします。 -> リック1と2は、全音をチョーキングして1拍保ちます。リック3は、チョーキングで上げてリリースするまでを、合わせて2拍で行います。リック4は、E7のコードの上で、1弦でチョーキングします。 |
+| adjective and note name put together without grammar (高い音ソ) | 59 | 59 | 1 | 高い音ソをねらい、下りは自然についてくるようにしましょう。ランは、最高音のあとの音で最も急ぎがちです。 -> 最高音のソをねらい、下りは自然についてくるようにしましょう。ランは、最高音のあとの音で最も急ぎがちです。 |
+| seen on the way: pitch line under other names (ピッチのライン, ピッチの線, 音高の軌跡) and the over-polite ご自分 | 4 | 4 | 4 | 音はそのままにして、口の形だけを動かします。画面ではピッチのラインが平らなままになるはずです。 -> 音はそのままにして、口の形だけを動かします。画面では音の高さの線が平らなままになるはずです。 |
+
+Changed texts: 453, 257 of them for changed English lines (two more, `pno-s2-m08-12`, by the second reader). Second reader: 455 read, 8 corrected, 2 of these faults of meaning.
+
+#### ko
+
+| Kind of fault | Hits | Read | Repaired | Example |
+|---|---|---|---|---|
+| staff distance between line and space given as the wrong interval | 30 | 30 | 1 | 줄에서 칸으로 가면 4도 -> 줄에서 바로 다음 칸을 건너뛰어 그다음 칸으로 … 가면 4도 |
+| feedback state written as an instruction (higher / lower) | 130 | 130 | 1 | 조금 더 높게 / 조금 더 낮게 -> 조금 높아요 / 조금 낮아요 |
+| sight-singing written as 초견 (sight-reading) | 36 | 36 | 14 | 초견 노래 -> 시창 |
+| "keep going / go on" written as walking on (계속 가다) | 54 | 54 | 15 | 계속 갔어요 -> 계속 불렀어요 |
+| scale step, interval or correction written as a footstep (걸음, 걸어) | 195 | 195 | 41 | 한 걸음이 반음이고, 12걸음이 -> 한 단계가 반음이고, 12단계가 |
+| two words for the test (시험 / 테스트) | 35 | 35 | 2 | 시험 -> 테스트 |
+| two words for a round (회차 / 라운드) | 36 | 36 | 26 | 회차 -> 라운드 |
+| playing word (연주) for singing | 70 | 70 | 3 | 즉흥 연주 -> 즉흥 노래 |
+| literal "note pool" and "open the pool" | 49 | 49 | 12 | 음 풀의 음으로 -> 쓸 수 있는 음으로 |
+| left-over Latin sung syllable | 22 | 22 | 1 | 'la' -> '라' |
+| dotted / long-short rhythm translated word by word | 132 | 132 | 11 | 점 리듬은 고르지 않고 긴-짧은 리듬이었어요 -> 점음표 리듬은 고르지 않고 길고 짧게 이어졌어요 |
+| particle 로 on a chord row reads as the result of the change | 60 | 60 | 1 | I–IV–V로 -> I–IV–V를 따라 |
+| seen on the way | 15 | 15 | 7 | 조금 낮음 -> 조금 낮아요 |
+
+Changed texts: 386, 257 of them for changed English lines (two more, `pno-s2-m08-12`, by the second reader). Second reader: 388 read, 15 corrected, 2 of these faults of meaning.
+
+#### zh-Hans
+
+| Kind of fault | Hits | Read | Repaired | Example |
+|---|---|---|---|---|
+| state of the note written as an instruction ("sing higher" for "a little higher") | 216 | 216 | 1 | 借助“再高一点 / 再低一点”的反馈，在第二轮让音更接近。 -> 借助“稍高 / 稍低”的反馈，在第二轮让音更接近。 |
+| muted, open, "rings open" and "ends open" translated word for word | 106 | 106 | 30 | E5 八分音符被制住了，其他和弦开放地响。 -> E5 八分音符是闷音，其他和弦自由地响。 |
+| other unnatural passives and literal images ("counted silence", "pressed", "walks to it") | 1255 | 1255 | 26 | 在随机起始音上方唱出被要求的音程。 -> 在随机起始音上方唱出指定的音程。 |
+| ungrammatical 落在到, doubled particles, and counting that mixes Chinese numerals with "and" | 37 | 37 | 2 | 数 1 & 2 & 3 & 4 &。数字落在节拍音上；“&”正好落在到下一声节拍音的中间。 -> 数 1 & 2 & 3 & 4 &。数字落在节拍音上；“&”正好落在两声节拍音的正中间。 |
+| composer name left in Latin letters | 133 | 133 | 21 | Schubert：Heidenröslein -> 舒伯特：《Heidenröslein》 |
+| "next + superlative" translated word for word | 1 | 1 | 1 | Do 融入持续音。Sol 是下一个最顺的。Mi 听起来甜美而饱满。 -> Do 融入持续音。Sol 的融合程度仅次于 do。Mi 听起来甜美而饱满。 |
+| size of a melodic step translated word for word ("small footsteps", "keep it small") | 279 | 279 | 18 | 下行时 fa 到 mi 保持了小的步子。 -> 下行时，fa 到 mi 的音距保持得很小。 |
+| the line on screen called 旋律 (melody) when it is not the melody | 161 | 161 | 10 | 第 1 小节以一个由三个音组成的和弦开始（G3、B3、D4）；Ostinato 版本只保留低音 G3。在第 25、26 和 29 小节，左手有两个声部：屏幕上的旋律列出每个音的起音位置，没有两个音同时起音。 -> 第 1 小节以一个由三个音组成的和弦开始（G3、B3、D4）；Ostinato 版本只保留低音 G3。在第 25、26 和 29 小节，左手有两个声部：屏幕上的左手声部线列出每个音的起音位置，没有两个音同时起音。 |
+| seen on the way | 3 | 3 | 3 | 跳过一个音后回到 1，能看出你的主音是否保持不变。 -> 跳进之后回到 1，能看出你的主音是否保持不变。 |
+
+Changed texts: 369, 257 of them for changed English lines (two more, `pno-s2-m08-12`, by the second reader). Second reader: 371 read, 9 corrected, 2 of these faults of meaning.
+
+#### ar
+
+| Kind of fault | Hits | Read | Repaired | Example |
+|---|---|---|---|---|
+| "Different note" on a line where the app cannot have heard a different note | 582 | 87 | 87 | نغمة مختلفة على النبضة الأولى من مازورة. -> قائمة التحقق: يُسمع تآلفان معاً على النبضة الأولى من مازورة. |
+| written-text word سطر for a melodic line (خط) | 749 | 156 | 3 | طابق سطري المرجع بالتمبو البطيء. -> طابق خطي المرجع بالتمبو البطيء. |
+| English figure of speech copied word for word (belong together, home, lean on, sit, speak, alive, blur) | 751 | 751 | 35 | الفكرة اللحنية فكرة قصيرة تتعرف عليها حين تعود. والسؤال والجواب فكرتان لحنيتان تنتميان معاً. -> الفكرة اللحنية فكرة قصيرة تتعرف عليها حين تعود. والسؤال والجواب فكرتان لحنيتان تكمّل إحداهما الأخرى. |
+| anchor in several words (مراجع، مرساة) instead of مرتكز / نقاط ارتكاز | 37 | 37 | 16 | استخدم المراجع: «مي» و«صول» من ثلاثي القرار؛ و«فا» نصف درجة فوق «مي»، و«لا» درجة كاملة فوق «صول». -> استخدم نقاط ارتكاز: «مي» و«صول» من ثلاثي القرار؛ و«فا» نصف درجة فوق «مي»، و«لا» درجة كاملة فوق «صول». |
+| sung sound left in Latin letters and Latin quote marks | 67 | 67 | 15 | إذا لم تهتز شفتاك بالرفرفة، فدندن على «مم» أو 'vv' في الخطوتين 1 و2. -> إذا لم تهتز شفتاك بالرفرفة، فدندن على «مم» أو «ڤڤ» في الخطوتين 1 و2. |
+| نتوء (a physical lump) for a bump in the sound | 11 | 11 | 7 | صول (5) خامسة فوق دو (1). عند صول قد يميل الصوت إلى تغيير الطبقة بنتوء. -> صول (5) خامسة فوق دو (1). عند صول قد يميل الصوت إلى تغيير الطبقة بقفزة مفاجئة. |
+| ملء / املأ where a note is added | 40 | 40 | 6 | غنِّ 1-3-5-3-1 أولاً، مع ملء مي، ثم جرّب القفزة مرة أخرى. -> غنِّ 1-3-5-3-1 أولاً، مع إضافة مي في الوسط، ثم جرّب القفزة مرة أخرى. |
+| correction as تعديل instead of تصحيح | 6 | 6 | 2 | غنِّ الخط ذا الأربع موازير مرة واحدة على «لا». انظر إلى النتيجة واختر نقطة واحدة. أجرِ تعديلاً واحداً، ثم غنِّ الخط نفسه مرة أخرى من نغمة البداية نفسها. -> غنِّ الخط ذا الأربع موازير مرة واحدة على «لا». انظر إلى النتيجة واختر نقطة واحدة. أجرِ تصحيحاً واحداً، ث |
+| grow / fade copied as growing in body or vanishing, not as louder / softer | 63 | 63 | 15 | كل نغمة تصاعد واحد: ابدأ بـ p، وانمُ إلى f المريحة لك عند المنتصف، ثم عد إلى p. أربع عدّات لكل نغمة. -> كل نغمة تصاعد ثم خفوت: ابدأ بـ p، وارفع الصوت تدريجياً إلى f المريحة لك عند المنتصف، ثم عد إلى p. أربع عدّات لكل نغمة. |
+| slip as انزلق, the word for a slide | 90 | 90 | 7 | واصلت حين انزلقت نغمة. -> واصلت حين فلتت نغمة. |
+| seen on the way | 3 | 3 | 3 | كانت خطوة التمبو كبيرة حالياً. ارجع 5 واعزف الخطوة مرتين أخريين. -> كانت خطوة التمبو أكبر من اللازم. ارجع 5 واعزف الخطوة مرتين أخريين. |
+
+Changed texts: 366, 257 of them for changed English lines (two more, `pno-s2-m08-12`, by the second reader). Second reader: 368 read, 15 corrected, 10 of these faults of meaning.
+
+Together: 4847 changed texts in 13 languages; the second readers corrected 116, 24 of them faults of meaning.
+
+### What this does and does not show
+
+- Our own reading sessions wrote, searched and read all of this. No outside person and no native speaker took part, and none is claimed.
+- The search finds the kinds of fault the three samples showed. A kind nobody has named is not searched. The repaired state has no sample number: there is no fourth draw.
+- Where a kind had very many hits, the common form was read as a sample; the table says how many lines were read. Some long lines were read cut off in the search lists; the changed texts themselves were read whole by the second reader.
+- "Repaired" can count one text under two kinds, so the numbers of a language do not add up to its changed texts.
+- Not changed, because they are sentences of the app and not of a lesson: a few labels still use another word than the lessons (for example the loop and the self-check list in es-419, the pitch line in de and pl, "Romen sayısı" in the older Turkish guitar course).
+- The Turkish titles of the checkpoint lessons still say "geçişi" where the texts now say "geçiş dersi".
+- Two drills are written in the data but asked by no code of this build: the finger order in `pno-s2-m06-11` and the ordering in `pno-s2-m08-10`. That is a matter for the app, not for the texts.
+- Nothing of this was looked at on a device.
