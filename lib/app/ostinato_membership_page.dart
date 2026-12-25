@@ -246,10 +246,23 @@ class _OstinatoMembershipPageState extends State<OstinatoMembershipPage> {
       },
     );
     _authSubscription = widget.account.authChanges.listen(
-      (_) {
+      (state) {
+        if (!mounted) return;
+        if (_authStreamFailed) {
+          // A good answer for the person of this page ends the stop. While a
+          // payment is open in the store only the person goes on.
+          if (_buying ||
+              state.session?.user.id != _openingUserId ||
+              widget.account.currentUser?.id != _openingUserId) {
+            return;
+          }
+          _endAuthStop();
+          unawaited(_load());
+          return;
+        }
         // Signed out, the page shows only store offers; a sign-in started
         // here is adopted when the account page returns.
-        if (!mounted || _authStreamFailed || _sameUser || _signedOut) return;
+        if (_sameUser || _signedOut) return;
         setState(() {
           _offers = const [];
           _active = _buying = false;
@@ -266,6 +279,10 @@ class _OstinatoMembershipPageState extends State<OstinatoMembershipPage> {
           _busy = false;
           _message = MotionAccountString.membershipReopen;
         });
+        // No payment on its way to the store, and no plan chosen before,
+        // starts by itself once the page is back.
+        _answers++;
+        _letPlanGo();
       },
     );
     unawaited(_load());
@@ -286,6 +303,13 @@ class _OstinatoMembershipPageState extends State<OstinatoMembershipPage> {
 
   String _text(MotionAccountString key) =>
       MotionAccountLocalizations.of(context).text(key);
+
+  /// What opening this page again would do. Opening it again is not enough by
+  /// itself: a new listener gets the last event of the stream, also an error.
+  void _endAuthStop() {
+    _authStreamFailed = _buying = false;
+    _waitForApproval = _pendingSeen = _hub.purchasePending;
+  }
 
   /// The newest load; an older one that answers late changes nothing.
   int _loadTurn = 0;
@@ -407,8 +431,7 @@ class _OstinatoMembershipPageState extends State<OstinatoMembershipPage> {
   /// Neither a member nor "not a member": nothing is offered for sale. A plan
   /// chosen before is let go; no payment may start by itself later on.
   void _noteUnknown() {
-    final held = widget.resume?.take() ?? _localIntent;
-    _localIntent = (held?.restore ?? false) ? held : null;
+    _letPlanGo();
     setState(() {
       _statusUnknown = true;
       _offers = const [];
@@ -417,12 +440,21 @@ class _OstinatoMembershipPageState extends State<OstinatoMembershipPage> {
     _recheck.wanted = true;
   }
 
+  void _letPlanGo() {
+    final held = widget.resume?.take() ?? _localIntent;
+    _localIntent = (held?.restore ?? false) ? held : null;
+  }
+
   /// "Refresh status": the way on after every trouble on this page. It also
   /// lets the person choose again while an earlier purchase still waits for
   /// approval (a refused one is never announced by the store).
   Future<void> _refresh() async {
     if (_busy) return;
-    _waitForApproval = false;
+    if (_authStreamFailed) {
+      _endAuthStop();
+    } else {
+      _waitForApproval = false;
+    }
     if (_sameUser && _hub.hasUnsettled) {
       setState(() => _busy = true);
       await _hub.sendKept(person: true);

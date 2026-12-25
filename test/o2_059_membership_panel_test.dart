@@ -16,6 +16,8 @@ import 'package:ostinato/app/membership_resume.dart';
 import 'package:ostinato/app/ostinato_membership_page.dart';
 import 'package:ostinato/app/ui_copy.dart';
 import 'package:ostinato/app/usage_events/usage_moment.dart';
+import 'package:supabase_flutter/supabase_flutter.dart'
+    show AuthChangeEvent, AuthRetryableFetchException;
 
 import 'support/localized_widget_ready.dart';
 import 'support/o2_059_rig.dart';
@@ -784,6 +786,177 @@ void main() {
         findsOneWidget,
       );
       expect(p.choose, findsNothing);
+    });
+  });
+
+  // O2-116: the sign-in library reports a renewal without a network as an error
+  // of its stream, and hands every later listener the last event again.
+  group('the sign-in stream reports an error', () {
+    void fail(_Panel p) => p.account.supabase.auth
+        // ignore: invalid_use_of_internal_member
+        .notifyException(AuthRetryableFetchException());
+    void renewed(_Panel p) => p.account.supabase.auth
+        // ignore: invalid_use_of_internal_member
+        .notifyAllSubscribers(AuthChangeEvent.tokenRefreshed);
+    Finder reopen(_Panel p) =>
+        find.text(p.core(MotionAccountString.membershipReopen));
+
+    testWidgets('while the page is open: said, nothing is sold; the next good '
+        'answer brings the page back', (t) async {
+      final p = await _Panel.make(t);
+      await p.open();
+      await t.pumpAndSettle();
+      fail(p);
+      await t.pumpAndSettle();
+      expect(reopen(p), findsOneWidget);
+      expect(p.choose, findsNothing);
+      expect(p.canRestore, isFalse);
+      renewed(p);
+      await t.pumpAndSettle();
+      expect(reopen(p), findsNothing);
+      expect(p.choose, findsNWidgets(2));
+      expect(p.canChoose, isTrue);
+      expect(p.store.bought, isEmpty);
+    });
+
+    testWidgets('"Refresh status" is a way on and asks the server', (t) async {
+      final p = await _Panel.make(t);
+      await p.open();
+      await t.pumpAndSettle();
+      fail(p);
+      await t.pumpAndSettle();
+      p.account.active = true;
+      await p.refresh();
+      expect(p.account.refreshed, 1);
+      expect(reopen(p), findsNothing);
+      expect(
+        find.text(p.core(MotionAccountString.yourMembershipActive)),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('an error before the page was opened: opening it again does '
+        'not help, "Refresh status" does', (t) async {
+      final p = await _Panel.make(t);
+      fail(p);
+      await t.pump();
+      for (var i = 0; i < 2; i++) {
+        await p.open();
+        await t.pumpAndSettle();
+        expect(reopen(p), findsOneWidget);
+      }
+      await p.refresh();
+      expect(reopen(p), findsNothing);
+      expect(p.choose, findsNWidgets(2));
+    });
+
+    testWidgets('signed out: the plans come back too', (t) async {
+      final p = await _Panel.make(t, signedIn: false);
+      await p.open();
+      await t.pumpAndSettle();
+      fail(p);
+      await t.pumpAndSettle();
+      expect(p.choose, findsNothing);
+      await p.refresh();
+      expect(reopen(p), findsNothing);
+      expect(p.choose, findsNWidgets(2));
+    });
+
+    testWidgets('another person signed in meanwhile: the page stays '
+        'closed', (t) async {
+      final p = await _Panel.make(t);
+      await p.open();
+      await t.pumpAndSettle();
+      fail(p);
+      await t.pumpAndSettle();
+      await p.account.supabase.auth.setInitialSession(sessionOf(bob));
+      renewed(p);
+      await t.pumpAndSettle();
+      expect(reopen(p), findsOneWidget);
+      await p.refresh();
+      expect(p.choose, findsNothing);
+      expect(p.canRestore, isFalse);
+      expect(p.account.refreshed, 0);
+    });
+
+    testWidgets('between "Choose" and the payment: the payment does not '
+        'start, also not after the page is back', (t) async {
+      final p = await _Panel.make(t);
+      await p.open();
+      await t.pumpAndSettle();
+      final gate = p.check.gate = Completer<void>();
+      await t.tap(p.choose.last);
+      await t.pump();
+      fail(p);
+      renewed(p);
+      await t.pumpAndSettle();
+      expect(p.canChoose, isTrue);
+      gate.complete();
+      await t.pumpAndSettle();
+      expect(p.store.bought, isEmpty);
+      expect(p.canChoose, isTrue);
+    });
+
+    testWidgets('a payment is open in the store: the plans do not come back '
+        'by themselves', (t) async {
+      final p = await _Panel.make(t);
+      await p.open();
+      await t.pumpAndSettle();
+      await t.tap(p.choose.last);
+      await t.pump();
+      expect(p.store.bought, hasLength(1));
+      fail(p);
+      renewed(p);
+      await t.pumpAndSettle();
+      expect(p.choose, findsNothing);
+      p.account.active = true;
+      await p.deliver(event(StorePurchaseKind.purchased));
+      expect(p.store.completed, ['local-1']);
+      await p.refresh();
+      expect(
+        find.text(p.core(MotionAccountString.yourMembershipActive)),
+        findsOneWidget,
+      );
+      expect(p.store.bought, hasLength(1));
+    });
+
+    testWidgets('a purchase waits for approval: it still holds the plans after '
+        'the page is back', (t) async {
+      final p = await _Panel.make(t);
+      await p.open();
+      await t.pumpAndSettle();
+      await p.deliver(event(StorePurchaseKind.pending));
+      fail(p);
+      await t.pumpAndSettle();
+      expect(find.byKey(_pending), findsNothing);
+      await p.refresh();
+      expect(find.byKey(_pending), findsOneWidget);
+      expect(p.canChoose, isFalse);
+      await p.refresh();
+      expect(p.canChoose, isTrue, reason: 'now the person has seen it');
+    });
+
+    testWidgets('a plan chosen before the sign-in does not pay by itself '
+        'later', (t) async {
+      final resume = MembershipResume()
+        ..hold(
+          const MembershipIntent.purchase(
+            productId: monthly,
+            planId: 'monthly',
+          ),
+        );
+      final p = await _Panel.make(t);
+      final gate = p.account.gate = Completer<void>();
+      await p.open(resume: resume);
+      await t.pump();
+      fail(p);
+      await t.pump();
+      gate.complete();
+      await t.pump(const Duration(minutes: 5));
+      renewed(p);
+      await t.pumpAndSettle();
+      expect(p.choose, findsNWidgets(2));
+      expect(p.store.bought, isEmpty);
     });
   });
 
