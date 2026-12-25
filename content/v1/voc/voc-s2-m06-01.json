@@ -45,8 +45,8 @@
       "A0"
     ],
     "task": {
-      "en": "Six questions. Some show two degrees on screen, some play two notes. Choose the interval number (second, third, fourth, fifth or octave), or say whether it is a step or a skip. If your answer differs, “your answer” and “correct” appear side by side; listen to both.",
-      "tr": "Altı soru. Bazıları ekranda iki derece gösterir, bazıları iki nota çalar. Aralığın numarasını seç (ikili, üçlü, dörtlü, beşli ya da oktav) ya da basamak mı atlama mı olduğunu söyle. Cevabın farklıysa ekranda “senin cevabın” ve “doğrusu” yan yana çıkar; ikisini de dinle."
+      "en": "Six questions. Some show two degrees on screen, some play two notes. Choose the interval number (second, third, fourth, fifth or octave), or say whether it is a step or a skip. If your answer differs, “your answer” and “expected” appear side by side; listen to both.",
+      "tr": "Altı soru. Bazıları ekranda iki derece gösterir, bazıları iki nota çalar. Aralığın numarasını seç (ikili, üçlü, dörtlü, beşli ya da oktav) ya da basamak mı atlama mı olduğunu söyle. Cevabın farklıysa ekranda “senin cevabın” ve “beklenen” yan yana çıkar; ikisini de dinle."
     },
     "pass": {
       "levelDefault": true,

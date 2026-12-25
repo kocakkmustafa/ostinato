@@ -80,8 +80,8 @@
     {
       "error": { "en": "Different chord: string 2 not heard.", "tr": "Farklı akor: 2. tel duyulmadı." },
       "fix": {
-        "en": "In A7 and Amaj7, the finger on string 3 leans on string 2. Arch it and press with the tip.",
-        "tr": "A7 ve Amaj7'de 3. teldeki parmak 2. tele yaslanıyor. Parmağı kavisli tut ve uçtan bas."
+        "en": "In E and E7, the finger on string 3 leans on string 2. Arch it and press with the tip.",
+        "tr": "E ve E7'de 3. teldeki parmak 2. tele yaslanıyor. Parmağı kavisli tut ve uçtan bas."
       }
     },
     {

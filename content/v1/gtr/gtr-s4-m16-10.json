@@ -8,7 +8,7 @@
   "explanation": [
     {
       "en": "Transposing moves a progression to a new key. The roman numerals stay the same; only the chord names change.",
-      "tr": "Transpozisyon bir ilerlemeyi yeni bir tona taşır. Romen rakamları aynı kalır; yalnız akor adları değişir."
+      "tr": "Transpozisyon bir ilerlemeyi yeni bir tona taşır. Romen sayıları aynı kalır; yalnız akor adları değişir."
     },
     {
       "en": "The pattern: I is the A shape at fret n. vi is the E-shape minor two frets higher. IV is the E shape two frets lower. V is the E shape at fret n.",
@@ -71,8 +71,8 @@
     {
       "error": { "en": "Couldn't hear.", "tr": "Duyamadım." },
       "fix": {
-        "en": "Use headphones for the accompaniment and keep the phone close to the guitar.",
-        "tr": "Eşlik için kulaklık kullan ve telefonu gitara yakın tut."
+        "en": "Find a quieter spot, keep the phone close and use headphones for the click.",
+        "tr": "Daha sessiz bir yer bul, telefonu yakın tut ve klik için kulaklık kullan."
       }
     }
   ],

@@ -5,8 +5,8 @@
     "tr": "Pena atağı ve dinamik"
   },
   "goal": {
-    "en": "Plays a two-bar figure three times at ♩=70, soft, medium and loud, with each level at least 4 dB louder than the one before.",
-    "tr": "İki ölçülük bir figürü ♩=70'te üç kez, hafif, orta ve güçlü çalar; her düzey bir öncekinden en az 4 dB daha güçlüdür."
+    "en": "Plays a two-bar figure three times at ♩=70, soft, medium and loud, with each level clearly louder than the one before.",
+    "tr": "İki ölçülük bir figürü ♩=70'te üç kez, hafif, orta ve güçlü çalar; her düzey bir öncekinden belirgin biçimde daha güçlüdür."
   },
   "explanation": [
     {
@@ -26,8 +26,8 @@
       "tr": "Her düzeyde tempoyu aynı tut. Güçlü çalım çoğu zaman acele eder; hafif çalım çoğu zaman geride kalır."
     },
     {
-      "en": "The app compares your three levels with each other, not with a fixed number. Keep the phone in the same place for all six bars.",
-      "tr": "Uygulama üç düzeyini sabit bir sayıyla değil, birbiriyle karşılaştırır. Altı ölçü boyunca telefonu aynı yerde tut."
+      "en": "Compare your three levels with each other by ear, not with a fixed number. Keep the phone in the same place for all six bars.",
+      "tr": "Üç düzeyini sabit bir sayıya göre değil, kulağınla birbiriyle karşılaştır. Altı ölçü boyunca telefonu aynı yerde tut."
     }
   ],
   "referenceAudio": {
@@ -59,8 +59,8 @@
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "mf is at least 4 dB louder than p, and f at least 4 dB louder than mf, on average. Timing: Level 4 default.",
-        "tr": "Ortalamada mf p'den, f de mf'den en az 4 dB daha güçlüdür. Zamanlama: Seviye 4 varsayılanı."
+        "en": "Level 4 timing, with mf clearly louder than p and f clearly louder than mf. You judge the loudness by ear; the app does not measure it.",
+        "tr": "Seviye 4 zamanlama ölçütü; mf p'den, f de mf'den belirgin biçimde daha güçlü. Gürlüğe kulağınla sen karar verirsin; uygulama onu ölçmez."
       }
     }
   },

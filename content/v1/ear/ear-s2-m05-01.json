@@ -34,8 +34,8 @@
     "measurement": ["D"],
     "engineSteps": ["A0"],
     "task": {
-      "en": "Look at the two marked keys in the scale and choose: whole step or half step. If your answer differs, “your answer” and “correct” appear side by side; listen to both.",
-      "tr": "Gamda işaretli iki tuşa bak ve seç: tam ses mi, yarım ses mi? Cevabın farklıysa ekranda “senin cevabın” ve “doğrusu” yan yana çıkar; ikisini de dinle."
+      "en": "Look at the two marked keys in the scale and choose: whole step or half step. If your answer differs, “your answer” and “expected” appear side by side; listen to both.",
+      "tr": "Gamda işaretli iki tuşa bak ve seç: tam ses mi, yarım ses mi? Cevabın farklıysa ekranda “senin cevabın” ve “beklenen” yan yana çıkar; ikisini de dinle."
     },
     "pass": { "levelDefault": true, "minCorrect": 7 },
     "drill": {

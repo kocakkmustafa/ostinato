@@ -42,8 +42,8 @@
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "Level 1 note and timing rules, and the sound drops clearly at the start of every rest.",
-        "tr": "Seviye 1 nota ve zamanlama ölçütü; her susun başında ses belirgin biçimde düşer."
+        "en": "Level 1 note and timing rules, and the sound drops clearly at the start of every rest. You judge the silence by ear; the app does not measure it.",
+        "tr": "Seviye 1 nota ve zamanlama ölçütü; her susun başında ses belirgin biçimde düşer. Sessizliğe kulağınla sen karar verirsin; uygulama onu ölçmez."
       }
     }
   },

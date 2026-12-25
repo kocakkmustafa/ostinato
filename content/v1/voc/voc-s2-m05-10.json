@@ -12,11 +12,11 @@
     },
     {
       "en": "One syllable per click. Breathe before you start; hold the last do for two clicks. A breath is always allowed and never fails the task.",
-      "tr": "Her klike bir hece. Başlamadan nefes al; son do'yu iki klik tut. Nefes almak her zaman serbesttir ve görevi asla bozmaz."
+      "tr": "Her kliğe bir hece. Başlamadan nefes al; son do'yu iki klik tut. Nefes almak her zaman serbesttir ve görevi asla bozmaz."
     },
     {
       "en": "If you miss a note, keep going and sing the next one on its click. Do not restart.",
-      "tr": "Bir notayı kaçırırsan devam et ve sonrakini kendi klikinde söyle. Baştan başlama."
+      "tr": "Bir notayı kaçırırsan devam et ve sonrakini kendi kliğinde söyle. Baştan başlama."
     },
     {
       "en": "The app places the arpeggio inside your comfortable range. If a note is not easy, leave it out. If your throat feels tight, stop and rest your voice for 30 minutes.",
@@ -74,8 +74,8 @@
     {
       "error": { "en": "Couldn't hear.", "tr": "Duyamadım." },
       "fix": {
-        "en": "Turn the click down or use headphones so the microphone hears only your voice.",
-        "tr": "Kliği kıs ya da kulaklık tak; mikrofon yalnız sesini duysun."
+        "en": "Find a quieter spot, keep the phone close and sing without headphones.",
+        "tr": "Daha sessiz bir yer bul, telefonu yakın tut ve kulaklıksız söyle."
       }
     }
   ],

@@ -12,7 +12,7 @@
     },
     {
       "en": "With the capo at fret 2, the G shape sounds A. The TAB counts frets from the capo; the sounding key is A.",
-      "tr": "Kapo 2. perdedeyken G şekli A olarak duyulur. TAB perdeleri kapodan sayar; duyulan ton La'dır."
+      "tr": "Kapo 2. perdedeyken G şekli A olarak duyulur. Tab, perdeleri kapodan sayar; duyulan ton La'dır."
     },
     {
       "en": "Place the capo just behind fret 2, straight across the neck. Tight enough for clean notes, no tighter.",
@@ -69,8 +69,8 @@
     }
   ],
   "adaptation": {
-    "en": "Play only strings 4 to 1 of the G shape (x-x-0-0-0-3); the app checks those four strings.",
-    "tr": "G şeklinin yalnız 4.–1. tellerini çal (x-x-0-0-0-3); uygulama bu dört teli kontrol eder."
+    "en": "Play only strings 4 to 1 of the G shape (x-x-0-0-0-3); listen to those four strings yourself.",
+    "tr": "G şeklinin yalnız 4.–1. tellerini çal (x-x-0-0-0-3); bu dört teli kendin dinle."
   },
   "minutes": 10,
   "expertPending": true

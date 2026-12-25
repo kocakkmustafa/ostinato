@@ -8,7 +8,7 @@
   "explanation": [
     {
       "en": "Shoulder tension is a habit piano teachers often point out. Shoulders creep up toward the ears while you concentrate.",
-      "tr": "Omuz gerginliği, piyano eğitmenlerinin sık gösterdiği bir alışkanlıktır. Dikkatini toplarken omuzlar sessizce kulaklara doğru yükselir."
+      "tr": "Omuz gerginliği, piyano eğitmenlerinin sık sık dikkat çektiği bir alışkanlıktır. Dikkatini toplarken omuzlar sessizce kulaklara doğru yükselir."
     },
     {
       "en": "Check three places while you play: are the shoulders down, is the wrist mobile, are you breathing?",
@@ -38,8 +38,8 @@
     "measurement": ["Ö"],
     "engineSteps": ["A0"],
     "task": {
-      "en": "Take your hands off the keys. Do the 1-minute loosening routine with the on-screen timer, then put your right thumb on C4 and play C4 to G4 slowly once, checking your shoulders. Tick the checklist.",
-      "tr": "Ellerini tuşlardan çek. Ekrandaki zamanlayıcıyla 1 dakikalık gevşeme rutinini yap, sonra sağ başparmağını Do4'e koy ve omuzlarını kontrol ederek Do4'ten Sol4'e bir kez yavaşça çal. Kontrol listesini işaretle."
+      "en": "Take your hands off the keys. Do the 1-minute loosening routine, then put your right thumb on C4 and play C4 to G4 slowly once, checking your shoulders. Tick the checklist.",
+      "tr": "Ellerini tuşlardan çek. 1 dakikalık gevşeme rutinini yap, sonra sağ başparmağını Do4'e koy ve omuzlarını kontrol ederek Do4'ten Sol4'e bir kez yavaşça çal. Kontrol listesini işaretle."
     },
     "pass": {
       "levelDefault": false,

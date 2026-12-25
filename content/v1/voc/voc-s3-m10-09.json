@@ -45,8 +45,8 @@
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "The mf round is at least 4 dB louder than the p round, and at least 80% of the notes are within 35 cents (octave-folded). The difference in loudness is only a hint and never fails the task.",
-        "tr": "mf turu p turundan en az 4 dB daha gürdür ve notaların en az %80'i 35 cent içindedir (oktav katlanmış). Ses yüksekliği farkı yalnızca ipucudur ve görevi asla bozmaz."
+        "en": "The mf round is clearly louder than the p round, and at least 80% of the notes are within 35 cents (octave-folded). You judge the loudness by ear; the app does not measure it.",
+        "tr": "mf turu p turundan belirgin biçimde daha gürdür ve notaların en az %80'i 35 cent içindedir (oktav katlanmış). Gürlüğe kulağınla sen karar verirsin; uygulama onu ölçmez."
       }
     }
   },

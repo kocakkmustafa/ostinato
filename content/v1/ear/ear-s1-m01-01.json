@@ -41,18 +41,18 @@
   "safety": ["Ç", "E1"],
   "prerequisites": [],
   "selfCheck": [
-    { "en": "My claps landed with the click in the first bar.", "tr": "İlk ölçüde alkışlarım klikle aynı anda geldi." },
-    { "en": "I kept clapping when the click stopped.", "tr": "Klik durunca da alkışlamaya devam ettim." },
+    { "en": "My claps landed with the click.", "tr": "Alkışlarım klikle aynı anda geldi." },
+    { "en": "I kept clapping to the end without a gap.", "tr": "Sonuna kadar ara vermeden alkışladım." },
     { "en": "I did not speed up over the 16 beats.", "tr": "16 vuruş boyunca hızlanmadım." }
   ],
   "commonErrors": [
     {
-      "error": { "en": "On time, but early on most beats.", "tr": "Zamanında, ama çoğu vuruşta erken." },
-      "fix": { "en": "You are anticipating the beat; wait for it and clap right on it.", "tr": "Vuruşu önceden bekliyorsun; onu bekle ve tam üstüne alkışla." }
+      "error": { "en": "Correct, but early on most beats.", "tr": "Doğru, ama çoğu vuruşta erken." },
+      "fix": { "en": "You are anticipating the beat; wait for it and clap right on it.", "tr": "Vuruştan önce davranıyorsun; onu bekle ve tam üstüne alkışla." }
     },
     {
       "error": { "en": "Couldn't hear.", "tr": "Duyamadım." },
-      "fix": { "en": "Clap closer to the phone or lower the accompaniment volume.", "tr": "Telefona daha yakın alkışla ya da eşliğin sesini kıs." }
+      "fix": { "en": "Clap closer to the phone or lower the click volume.", "tr": "Telefona daha yakın alkışla ya da klik sesini kıs." }
     }
   ],
   "adaptation": {

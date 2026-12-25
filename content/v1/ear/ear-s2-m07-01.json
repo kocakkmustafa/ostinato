@@ -38,8 +38,8 @@
     "measurement": ["D"],
     "engineSteps": ["A0"],
     "task": {
-      "en": "Hear each one-bar rhythm and write it with the note buttons. Eight dictations. If your answer differs, “your answer” and “correct” appear side by side; listen to both.",
-      "tr": "Her bir ölçülük ritmi dinle ve nota düğmeleriyle yaz. Sekiz dikte. Cevabın farklıysa ekranda “senin cevabın” ve “doğrusu” yan yana çıkar; ikisini de dinle."
+      "en": "Hear each one-bar rhythm and write it with the note buttons. Eight dictations. If your answer differs, “your answer” and “expected” appear side by side; listen to both.",
+      "tr": "Her bir ölçülük ritmi dinle ve nota düğmeleriyle yaz. Sekiz dikte. Cevabın farklıysa ekranda “senin cevabın” ve “beklenen” yan yana çıkar; ikisini de dinle."
     },
     "pass": { "levelDefault": true, "minCorrect": 7 },
     "drill": {
@@ -65,7 +65,7 @@
       },
       "fix": {
         "en": "Listen for a new attack: two quarters are two sounds, a half note is one long sound.",
-        "tr": "Yeni bir vuruş sesi var mı, dinle: iki dörtlük iki sestir, ikilik tek uzun sestir."
+        "tr": "Yeni bir ses başlıyor mu, dinle: iki dörtlük iki sestir, ikilik tek uzun sestir."
       }
     },
     {

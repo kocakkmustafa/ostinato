@@ -59,8 +59,8 @@
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "At least 90% of your notes are in the pool, and your answers start and end inside their two bars.",
-        "tr": "Notalarının en az %90'ı havuzdan gelir; cevapların kendi iki ölçüsü içinde başlar ve biter."
+        "en": "Nearly all of your notes are in the pool, and your answers start and end inside their two bars. You judge this by ear; the app does not check it.",
+        "tr": "Notalarının neredeyse hepsi havuzdan gelir; cevapların kendi iki ölçüsü içinde başlar ve biter. Buna kulağınla sen karar verirsin; uygulama onu denetlemez."
       }
     }
   },
@@ -105,8 +105,8 @@
         "tr": "Doğru, ama geç."
       },
       "fix": {
-        "en": "Start your answer on the first beat after the call. Choose your first note while the call plays.",
-        "tr": "Cevabına sorudan sonraki ilk vuruşta başla. İlk notanı soru çalarken seç."
+        "en": "Start your answer on the first beat after the call. Choose your first note while you sing the call.",
+        "tr": "Cevabına sorudan sonraki ilk vuruşta başla. İlk notanı soruyu söylerken seç."
       }
     },
     {
@@ -115,8 +115,8 @@
         "tr": "Duyamadım."
       },
       "fix": {
-        "en": "Find a quieter spot, keep the phone close and use headphones for the accompaniment.",
-        "tr": "Daha sessiz bir yer bul, telefonu yakın tut ve eşlik için kulaklık kullan."
+        "en": "Find a quieter spot, keep the phone close and sing without headphones.",
+        "tr": "Daha sessiz bir yer bul, telefonu yakın tut ve kulaklıksız söyle."
       }
     }
   ],

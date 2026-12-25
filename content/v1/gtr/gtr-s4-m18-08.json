@@ -3,7 +3,7 @@
   "title": { "en": "Sight-reading strategy", "tr": "Deşifre stratejisi" },
   "goal": {
     "en": "Uses scan, count and keep going to play four new four-bar lines once each at ♩=60.",
-    "tr": "Tara, say ve durma adımlarıyla dört yeni dört ölçülük diziyi birer kez ♩=60'ta çalar."
+    "tr": "Tara, say ve devam et adımlarıyla dört ölçülük dört yeni diziyi birer kez ♩=60'ta çalar."
   },
   "explanation": [
     {
@@ -50,7 +50,7 @@
   "selfCheck": [
     { "en": "I scanned each line before I played it.", "tr": "Her diziyi çalmadan önce taradım." },
     { "en": "I counted one bar in aloud.", "tr": "Bir ölçüyü sesli sayarak girdim." },
-    { "en": "I kept going after a slip instead of restarting.", "tr": "Bir kaçıştan sonra baştan başlamak yerine devam ettim." }
+    { "en": "I kept going after a slip instead of restarting.", "tr": "Bir hatadan sonra baştan başlamak yerine devam ettim." }
   ],
   "commonErrors": [
     {

@@ -8,11 +8,11 @@
   "explanation": [
     {
       "en": "A bend raises the pitch by pushing the string across the fret. A half-step bend reaches the note one fret higher.",
-      "tr": "Bend, teli perde boyunca iterek perdeyi yükseltir. Yarım ses bend bir perde yukarıdaki notaya ulaşır."
+      "tr": "Bend, teli perde boyunca iterek sesi yükseltir. Yarım ses bend bir perde yukarıdaki notaya ulaşır."
     },
     {
       "en": "Hear the target first. Pick the fret above, then go back one fret and bend up until the pitch matches.",
-      "tr": "Önce hedefi duy. Bir üst perdeyi çal, sonra bir perde geri gel ve perde eşleşene kadar yukarı çek."
+      "tr": "Önce hedefi duy. Bir üst perdeyi çal, sonra bir perde geri gel ve ses eşleşene kadar yukarı çek."
     },
     {
       "en": "Bend with finger 3 and put fingers 1 and 2 behind it on the same string. Three fingers push together.",
@@ -39,14 +39,14 @@
     "engineSteps": ["A2", "A5"],
     "task": {
       "en": "Play each bend twice, 8 bends in all, in your own time. Hold each target for about one second. 1 string 3, fret 4. 2 string 3, fret 9. 3 string 2, fret 5. 4 string 1, fret 7.",
-      "tr": "Her bend'i kendi hızında iki kez çal, toplam 8 bend. Her hedefi yaklaşık bir saniye tut. 1 3. tel, 4. perde. 2 3. tel, 9. perde. 3 2. tel, 5. perde. 4 1. tel, 7. perde."
+      "tr": "Her bend'i kendi hızında iki kez çal, toplam 8 bend. Her hedefi yaklaşık bir saniye tut. 1: 3. tel, 4. perde. 2: 3. tel, 9. perde. 3: 2. tel, 5. perde. 4: 1. tel, 7. perde."
     },
     "sequence": "1: B3 b C4 ×2 · 2: E4 b F4 ×2 · 3: E4 b F4 ×2 · 4: B4 b C5 ×2",
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "A bend is Correct when it settles within ±20 cents of the target. Pass: at least 7 of 8 bends.",
-        "tr": "Bend, hedefin ±20 cent içine oturunca Doğru sayılır. Geçiş: 8 bend'in en az 7'si."
+        "en": "At least 7 of 8 bends reach the pitch of the target fret and hold it. You judge the pitch by ear; the app does not measure it.",
+        "tr": "8 bend'in en az 7'si hedef perdenin sesine ulaşır ve onu tutar. Sese kulağınla sen karar verirsin; uygulama onu ölçmez."
       }
     }
   },
@@ -71,7 +71,7 @@
       "error": { "en": "Different note: the bend goes above the target.", "tr": "Farklı nota: bend hedefin üstüne çıkıyor." },
       "fix": {
         "en": "A half step is a short push. Bend slowly and stop as soon as the pitch matches the target.",
-        "tr": "Yarım ses kısa bir itiştir. Yavaş çek ve perde hedefle eşleşir eşleşmez dur."
+        "tr": "Yarım ses kısa bir itiştir. Yavaş çek ve ses hedefle eşleşir eşleşmez dur."
       }
     },
     {

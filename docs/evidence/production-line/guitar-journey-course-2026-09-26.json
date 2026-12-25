@@ -1,4 +1,5 @@
 {
+  "$note_2026-12-25": "The download receipt named below, and the logs of the runs summarised under 'verification', are neither in the repository nor in the archive any more. The numbers in this file were copied from them on 2026-09-26 and cannot be checked again from those raw files. Still here: the hash of the receipt, the course file with assetSha256 and the tests, all in commit 91ea6271; size and SHA-256 of the 16 downloaded files stand in guitar-single-note-gate-2026-09-26.json. No number, hash or conclusion was changed.",
   "date": "2026-09-26",
   "state": "original_text_course_and_self_report_ui_locally_verified_media_device_teacher_acceptance_open",
   "courseId": "guitar.journey",

@@ -85,7 +85,7 @@ support directory and only prepare/stop; it never asks permission or opens captu
 
 The second licensed replay downloaded16files/29,334,966bytes; all hashes/sizes were
 verified and all16 exact downloads deleted. The receipt and results remain in the
-owned scratch path. The original16files/29,542,721bytes also remain deleted.
+owned scratch path [no longer available (2026-12-25)]. The original16files/29,542,721bytes also remain deleted.
 Full implementation evidence: `docs/evidence/production-line/guitar-note-observation-2026-09-26.json`.
 Root's serial native course/bridge test passed on both platforms:
 iOS19.3s build/4s test and Android13.1s build/6s test. It loads the actual

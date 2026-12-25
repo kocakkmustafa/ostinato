@@ -148,7 +148,7 @@
       "error": { "en": "Correct note, but late.", "tr": "Doğru nota, ama geç." },
       "fix": {
         "en": "The thumb crossing is slow. Move the thumb under while the finger before it is still down.",
-        "tr": "Başparmak geçişi yavaş. Başparmağı, ondan önceki parmak hâlâ bastayken alttan geçir."
+        "tr": "Başparmak geçişi yavaş. Başparmağı, ondan önceki parmak hâlâ basılıyken alttan geçir."
       }
     },
     {

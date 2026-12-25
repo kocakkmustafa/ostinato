@@ -22,8 +22,8 @@
       "tr": "Tam beşli (T5) yedi yarım sestir: do'dan sol'e. T4'ten iki yarım ses geniştir."
     },
     {
-      "en": "To check, step up in your head: do-re-mi-fa-sol. Reach the second note on step four and it is a fourth; on step five, a fifth.",
-      "tr": "Kontrol için içinden basamakla: do-re-mi-fa-sol. İkinci notaya dördüncü basamakta varıyorsan dörtlü, beşincide varıyorsan beşlidir."
+      "en": "To check, count up in your head with do as one: do-re-mi-fa-sol. Reach the second note on four and it is a fourth; on five, a fifth.",
+      "tr": "Kontrol için do'yu bir sayıp içinden yukarı doğru say: do-re-mi-fa-sol. İkinci notaya dörtte varıyorsan dörtlü, beşte varıyorsan beşlidir."
     }
   ],
   "referenceAudio": {
@@ -41,8 +41,8 @@
       "A0"
     ],
     "task": {
-      "en": "Hear the two notes and choose: perfect fourth or perfect fifth. If your answer differs, “your answer” and “correct” appear side by side; listen to both.",
-      "tr": "İki notayı dinle ve seç: tam dörtlü mü, tam beşli mi? Cevabın farklıysa ekranda “senin cevabın” ve “doğrusu” yan yana çıkar; ikisini de dinle."
+      "en": "Hear the two notes and choose: perfect fourth or perfect fifth. If your answer differs, “your answer” and “expected” appear side by side; listen to both.",
+      "tr": "İki notayı dinle ve seç: tam dörtlü mü, tam beşli mi? Cevabın farklıysa ekranda “senin cevabın” ve “beklenen” yan yana çıkar; ikisini de dinle."
     },
     "pass": {
       "levelDefault": false,
@@ -80,8 +80,8 @@
         "tr": "Farklı cevap: T4 yerine T5 seçildi."
       },
       "fix": {
-        "en": "Step through it: do-re-mi-fa is four notes. If the second note comes on step four, it is a fourth.",
-        "tr": "Basamakla: do-re-mi-fa dört notadır. İkinci nota dördüncü basamaktaysa bu bir dörtlüdür."
+        "en": "Count through it: do-re-mi-fa is four notes. If the second note is the fourth one you count, it is a fourth.",
+        "tr": "Yukarı doğru say: do-re-mi-fa dört notadır. İkinci nota saydığın dördüncü notaysa bu bir dörtlüdür."
       }
     }
   ],

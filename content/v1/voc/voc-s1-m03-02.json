@@ -58,7 +58,7 @@
       "levelDefault": false,
       "text": {
         "en": "Complete when the limit of today's direction is saved by your own answers. The width of the range is not scored.",
-        "tr": "Bugünkü yönün sınırı kendi yanıtlarınla kaydedilince tamamlanır. Aralığın genişliği puanlanmaz."
+        "tr": "Bugünkü yönün sınırı kendi yanıtlarınla kaydedilince tamamlanır. Menzilin genişliği puanlanmaz."
       }
     }
   },
@@ -110,8 +110,8 @@
     }
   ],
   "adaptation": {
-    "en": "Find only the low limit today and the high limit in another session.",
-    "tr": "Bugün yalnız alt sınırı, başka bir oturumda üst sınırı bul."
+    "en": "Find only the low limit today and the high limit on another day.",
+    "tr": "Bugün yalnız alt sınırı, başka bir gün üst sınırı bul."
   },
   "minutes": 10,
   "expertPending": true

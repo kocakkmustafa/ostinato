@@ -12,7 +12,7 @@
     },
     {
       "en": "Change the texture so the intro sounds different: one strum per bar, let it ring. The D in bar 4 gets two strums and pulls into G.",
-      "tr": "Giriş farklı duyulsun diye dokuyu değiştir: ölçü başına bir vuruş, çalmasına izin ver. 4. ölçüdeki D iki vuruş alır ve G'ye çeker."
+      "tr": "Giriş farklı duyulsun diye dokuyu değiştir: akoru ölçü başına bir kez tara, çalmasına izin ver. 4. ölçüdeki D iki kez taranır ve G'ye çeker."
     },
     {
       "en": "The loop in the middle is G | D | Em | C with four downstrokes per bar.",
@@ -20,7 +20,7 @@
     },
     {
       "en": "A planned ending names its last chord and its cutoff beat. Ours: G | C | D7 | G, with one strum on beat 1 of the last bar and a stop on beat 2.",
-      "tr": "Planlı bitiş son akorunu ve kesiş vuruşunu belirtir. Bizimki: G | C | D7 | G; son ölçünün 1. vuruşunda tek vuruş, 2. vuruşta duruş."
+      "tr": "Planlı bitiş son akorunu ve kesiş vuruşunu belirtir. Bizimki: G | C | D7 | G; son ölçünün 1. vuruşunda akoru bir kez tara, 2. vuruşunda sustur."
     },
     {
       "en": "Count the cutoff aloud before you play. Stop the strings with the side of your strumming hand exactly on beat 2.",
@@ -38,8 +38,8 @@
     "measurement": ["M"],
     "engineSteps": ["A3", "A4"],
     "task": {
-      "en": "Play the 12 bars with a metronome or counting aloud at ♩=70: the 4-bar intro with one strum per bar, the loop with four downstrokes, and the 4-bar ending with the cutoff on beat 2.",
-      "tr": "12 ölçüyü metronomla ya da sesli sayarak ♩=70'te çal: ölçü başına bir vuruşla 4 ölçülük giriş, dört aşağı vuruşla döngü ve 2. vuruşta kesişli 4 ölçülük bitiş."
+      "en": "Play the 12 bars with a metronome or counting aloud at ♩=70: the 4-bar intro with one strum per bar and two in bar 4, the loop with four downstrokes, and the 4-bar ending with the cutoff on beat 2.",
+      "tr": "12 ölçüyü metronomla ya da sesli sayarak ♩=70'te çal: ölçü başına bir, 4. ölçüde iki taramayla 4 ölçülük giriş, dört aşağı vuruşla döngü ve 2. vuruşta kesişli 4 ölçülük bitiş."
     },
     "sequence": "4/4: Em7 w | Cmaj7 w | Em7 w | D h h | G q q q q | D q q q q | Em q q q q | C q q q q | G q q q q | C q q q q | D7 q q q q | G q qr hr",
     "tempo": { "open": 70, "target": 70 },
@@ -51,7 +51,7 @@
   "selfCheck": [
     { "en": "The intro sounded different from the loop.", "tr": "Giriş döngüden farklı duyuldu." },
     { "en": "I stopped the strings exactly on beat 2 of the last bar.", "tr": "Son ölçünün 2. vuruşunda telleri tam zamanında durdurdum." },
-    { "en": "I did not speed up or slow down.", "tr": "Hızlanmadım ya da yavaşlamadım." },
+    { "en": "I did not speed up or slow down.", "tr": "Ne hızlandım ne de yavaşladım." },
     { "en": "My strumming stayed even at the tempo I played.", "tr": "Vuruşum çaldığım tempoda eşit kaldı." }
   ],
   "commonErrors": [
@@ -66,7 +66,7 @@
       "error": { "en": "Correct, but early.", "tr": "Doğru, ama erken." },
       "fix": {
         "en": "The intro's long notes made you rush. Count all four beats of each ringing bar before the next strum.",
-        "tr": "Girişin uzun sesleri seni aceleye itti. Sonraki vuruştan önce çalan her ölçünün dört vuruşunu da say."
+        "tr": "Girişin uzun sesleri seni aceleye itti. Akoru yeniden taramadan önce, çınlayan her ölçünün dört vuruşunu da say."
       }
     }
   ],

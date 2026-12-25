@@ -197,7 +197,7 @@
     "status": "local_draft_not_provider_write_or_physical_acceptance"
   },
   "$descriptionPlayPaymentParagraph": {
-    "$doc": "2026-12-17 (OST-081): description is now the 2.0 DRAFT text; the payment paragraph is still the App Store (ASC) one and the Play text differs only in this paragraph (the 'Payment is charged' paragraph at the end of MEMBERSHIP); replace it with the 'play' value when uploading to Play. Earlier note: description = App Store (ASC) 1.0.3 metni; Play metni yalnız bu paragrafta ayrışır (satır 26). Play yüklenirken o satır bununla değiştirilir. Kaynak: scratch/2026-12-01-ostinato-magaza/1.0.3-aciklama-*-14dil.json (OST-003, Orchestration); anadil incelemesi yok.",
+    "$doc": "2026-12-17 (OST-081): description is now the 2.0 DRAFT text; the payment paragraph is still the App Store (ASC) one and the Play text differs only in this paragraph (the 'Payment is charged' paragraph at the end of MEMBERSHIP); replace it with the 'play' value when uploading to Play. Earlier note: description = App Store (ASC) 1.0.3 metni; Play metni yalnız bu paragrafta ayrışır (satır 26). Play yüklenirken o satır bununla değiştirilir. Kaynak: scratch/2026-12-01-ostinato-magaza/1.0.3-aciklama-*-14dil.json [archived, Drive folder Yula Lab/20 Projeler/Mac arşivi 2026-12-23/] (OST-003, Orchestration); anadil incelemesi yok.",
     "asc": "Payment is charged to your Apple Account. The membership renews automatically unless you cancel it at least 24 hours before the end of the current period. You can manage or cancel it in your Apple Account settings.",
     "play": "Payment is charged to your Google Play account. The membership renews automatically until you cancel it. You can manage or cancel it at any time in Google Play under Subscriptions."
   }

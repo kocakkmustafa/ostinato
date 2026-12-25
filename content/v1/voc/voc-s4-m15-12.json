@@ -5,8 +5,8 @@
     "tr": "Menzilinin içinde uzun notalar"
   },
   "goal": {
-    "en": "Holds four notes inside the comfortable range for 4 to 6 seconds each, with a flat pitch line.",
-    "tr": "Rahat menzilinin içinde dört notayı 4–6 saniye tutar; perde çizgisi düz kalır."
+    "en": "Holds four notes in the comfortable range for 4 to 6 seconds each, with a flat pitch line.",
+    "tr": "Rahat menzilinde dört notayı 4–6 saniye tutar; perde çizgisi düz kalır."
   },
   "explanation": [
     {
@@ -14,8 +14,8 @@
       "tr": "Menzil çalışması, rahat gelen notalarda kararlı çalışmayla dengelenir."
     },
     {
-      "en": "The app picks four notes inside your saved range. None of them is near an edge.",
-      "tr": "Uygulama sakladığın menzilin içinden dört nota seçer. Hiçbiri kenara yakın değildir."
+      "en": "The app picks four notes in your saved range and keeps away from its edges.",
+      "tr": "Uygulama sakladığın menzilden dört nota seçer ve kenarlarından uzak durur."
     },
     {
       "en": "Keep the air even. Let the breath flow out evenly, without pushing or holding back.",
@@ -57,8 +57,8 @@
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "All 4 notes held for at least 4 seconds with a pitch spread (IQR) of 25 cents or less. Holding longer is not scored.",
-        "tr": "4 notanın dördü de en az 4 saniye, perde yayılımı (IQR) 25 cent ya da altında tutulur. Daha uzun tutmak puanlanmaz."
+        "en": "All 4 notes held for at least 4 seconds with a flat pitch line. Holding longer is not scored.",
+        "tr": "4 notanın dördü de en az 4 saniye, düz bir perde çizgisiyle tutulur. Daha uzun tutmak puanlanmaz."
       }
     }
   },

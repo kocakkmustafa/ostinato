@@ -55,7 +55,7 @@
   "selfCheck": [
     { "en": "Both hands started each note together.", "tr": "İki el her notaya birlikte başladı." },
     { "en": "Both hands released each note together.", "tr": "İki el her notayı birlikte bıraktı." },
-    { "en": "I did not speed up or slow down.", "tr": "Hızlanmadım ya da yavaşlamadım." },
+    { "en": "I did not speed up or slow down.", "tr": "Ne hızlandım ne de yavaşladım." },
     { "en": "My line matched the reference at the slow tempo.", "tr": "Dizim yavaş tempoda referansla aynıydı." }
   ],
   "commonErrors": [
@@ -63,7 +63,7 @@
       "error": { "en": "Correct note, but late.", "tr": "Doğru nota, ama geç." },
       "fix": {
         "en": "One hand lands after the other, so each pair sounds like two taps. Play bar 1 at ♩=40 and listen for one sound per beat.",
-        "tr": "Bir el ötekinden sonra iniyor, bu yüzden her çift iki vuruş gibi duyuluyor. 1. ölçüyü ♩=40'ta çal ve her vuruşta tek ses duymaya çalış."
+        "tr": "Bir el ötekinden sonra iniyor, bu yüzden her çift iki ayrı ses gibi duyuluyor. 1. ölçüyü ♩=40'ta çal ve her vuruşta tek ses duymaya çalış."
       }
     },
     {

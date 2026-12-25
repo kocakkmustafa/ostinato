@@ -63,7 +63,8 @@ enum DrillPassNote {
 }
 
 /// F2.6 on-screen drill: one question at a time, immediate feedback, a
-/// second try for mixed-up questions, a result with the 80% first-try rule.
+/// second try for mixed-up questions, a result with the first-try rule (80%, or
+/// the lesson's own number).
 /// Pops `true` when a session passed.
 class DrillScreen extends StatefulWidget {
   const DrillScreen({
@@ -74,6 +75,7 @@ class DrillScreen extends StatefulWidget {
     this.port,
     this.lessonId,
     this.course,
+    this.minCorrect,
     this.weakPointsStore,
     this.passNote = DrillPassNote.lesson,
     this.wayBack,
@@ -92,6 +94,10 @@ class DrillScreen extends StatefulWidget {
   /// leaves none. A finished set of any [course] counts as practice.
   final String? lessonId;
   final String? course;
+
+  /// The first tries [drill] needs (`pass.minCorrect`). Null = 80 %, also for
+  /// the parts of a level test.
+  final int? minCorrect;
 
   /// Tests pass a store on a temporary directory; the app uses the account's.
   final EarWeakPointsStore? weakPointsStore;
@@ -204,7 +210,9 @@ class DrillScreenState extends State<DrillScreen> {
     final questions = isRustDrill(widget.drill)
         ? RustDrills.shared.questions(widget.drill, seed: _seed)
         : generateDrill(widget.drill, seed: _seed);
-    return questions == null ? null : DrillSession(questions);
+    return questions == null
+        ? null
+        : DrillSession(questions, minCorrect: widget.minCorrect);
   }
 
   void _newSet() => setState(() {

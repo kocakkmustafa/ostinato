@@ -2,8 +2,8 @@
   "id": "pno-s2-m09-01",
   "title": { "en": "Staccato, legato and accents", "tr": "Staccato, legato ve aksanlar" },
   "goal": {
-    "en": "Reads legato, staccato and accent marks in an original four-bar line and plays them at ♩=70, each accent at least 3 dB above its neighbours.",
-    "tr": "Özgün dört ölçülük dizideki legato, staccato ve aksan işaretlerini okur ve ♩=70'te çalar; her aksan komşularından en az 3 dB gür olur."
+    "en": "Reads legato, staccato and accent marks in an original four-bar line and plays them at ♩=70, each accent clearly stronger than its neighbours.",
+    "tr": "Özgün dört ölçülük dizideki legato, staccato ve aksan işaretlerini okur ve ♩=70'te çalar; her aksan komşularından belirgin biçimde daha güçlü olur."
   },
   "explanation": [
     {
@@ -15,8 +15,8 @@
       "tr": "Staccato, notanın üstünde ya da altında nokta, kısa ve ayrık demektir. Tuş hızla kalkar ama vuruş tam süresini korur."
     },
     {
-      "en": "An accent > asks for one note a little stronger than its neighbours. The screen shows how many decibels the accented note stands out.",
-      "tr": "Aksan > bir notanın komşularından biraz daha güçlü olmasını ister. Ekran, aksanlı notanın kaç desibel öne çıktığını gösterir."
+      "en": "An accent > asks for one note stronger than its neighbours. You judge the loudness by ear; the app does not measure it.",
+      "tr": "Aksan > bir notanın komşularından daha güçlü olmasını ister. Gürlüğe kulağınla sen karar verirsin; uygulama onu ölçmez."
     },
     {
       "en": "These are touch choices, not force. Keep the hand loose and let a little more arm weight into the accented key.",
@@ -49,8 +49,8 @@
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "Level 2 note and timing accuracy at ♩=70, and each accented note at least 3 dB louder than the notes next to it.",
-        "tr": "♩=70'te Seviye 2 nota ve zamanlama ölçütü; her aksanlı nota yanındaki notalardan en az 3 dB gür."
+        "en": "Level 2 note and timing accuracy at ♩=70, and each accented note clearly stronger than the notes next to it. You judge the loudness by ear; the app does not measure it.",
+        "tr": "♩=70'te Seviye 2 nota ve zamanlama ölçütü; her aksanlı nota yanındaki notalardan belirgin biçimde daha güçlü. Gürlüğe kulağınla sen karar verirsin; uygulama onu ölçmez."
       }
     }
   },
@@ -60,7 +60,7 @@
   "selfCheck": [
     { "en": "Staccato notes left a short silence, but the count went on.", "tr": "Staccato notalar kısa bir sessizlik bıraktı ama sayım sürdü." },
     { "en": "Legato notes joined without a gap or an overlap.", "tr": "Legato notalar boşluksuz ve üst üste binmeden bağlandı." },
-    { "en": "Every beat 1 stood out a little from its neighbours.", "tr": "Her 1. vuruş komşularından biraz öne çıktı." },
+    { "en": "Every beat 1 clearly stood out from its neighbours.", "tr": "Her 1. vuruş komşularından belirgin biçimde öne çıktı." },
     { "en": "I kept the same tempo while changing only the touch.", "tr": "Yalnız dokunuşu değiştirirken aynı tempoyu korudum." },
     { "en": "My line matched the reference at the slow tempo.", "tr": "Dizim yavaş tempoda referansla aynıydı." }
   ],
@@ -73,7 +73,7 @@
       }
     },
     {
-      "error": { "en": "Correct, but the accent is less than 3 dB.", "tr": "Doğru, ama aksan 3 dB'den az." },
+      "error": { "en": "Different: the accent hardly stands out.", "tr": "Farklı: aksan pek öne çıkmıyor." },
       "fix": {
         "en": "Play the notes around the accent a little softer instead of hitting the accent harder.",
         "tr": "Aksana daha sert vurmak yerine çevresindeki notaları biraz daha hafif çal."

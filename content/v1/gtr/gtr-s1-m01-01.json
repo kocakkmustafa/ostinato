@@ -68,8 +68,8 @@
     {
       "error": { "en": "Different answer: string 1 and string 6 swapped.", "tr": "Farklı cevap: 1. ve 6. tel yer değiştirmiş." },
       "fix": {
-        "en": "String 1 is the thinnest and highest-sounding string. Count from it toward string 6; do not count from the floor.",
-        "tr": "1. tel en ince ve en tiz teldir. Ondan 6. tele doğru say; yerden başlayarak sayma."
+        "en": "String 1 is the thinnest and highest-sounding string. Count from it toward string 6; do not count from the ceiling.",
+        "tr": "1. tel en ince ve en tiz teldir. Ondan 6. tele doğru say; tavan tarafından başlayarak sayma."
       }
     },
     {

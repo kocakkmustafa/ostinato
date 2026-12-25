@@ -36,8 +36,8 @@
       "S"
     ],
     "brief": {
-      "en": "The first verse in your comfortable range, soft synthesized voice, at ♩=66 and ♩=45, over an original simple accompaniment. Headphones recommended.",
-      "tr": "İlk kıta rahat menzilinde, yumuşak sentez ses, ♩=66 ve ♩=45; özgün basit eşlikle. Kulaklık önerilir."
+      "en": "The first verse in your comfortable range, soft synthesized voice, at ♩=66 and ♩=46, over an original simple accompaniment. Headphones recommended.",
+      "tr": "İlk kıta rahat menzilinde, yumuşak sentez ses, ♩=66 ve ♩=46; özgün basit eşlikle. Kulaklık önerilir."
     }
   },
   "practice": {
@@ -104,7 +104,7 @@
       },
       "fix": {
         "en": "Put the consonant just before the click so the vowel lands on it. Speak the words in rhythm once, then sing.",
-        "tr": "Ünsüzü klikten hemen önce yerleştir ki ünlü tam klike otursun. Sözleri bir kez ritimle konuş, sonra söyle."
+        "tr": "Ünsüzü klikten hemen önce yerleştir ki ünlü tam kliğe otursun. Sözleri bir kez ritimle konuş, sonra söyle."
       }
     },
     {
@@ -113,8 +113,8 @@
         "tr": "Duyamadım."
       },
       "fix": {
-        "en": "Find a quieter spot, keep the phone close and use headphones for the accompaniment.",
-        "tr": "Daha sessiz bir yer bul, telefonu yakın tut ve eşlik için kulaklık kullan."
+        "en": "Find a quieter spot, keep the phone close and sing without headphones.",
+        "tr": "Daha sessiz bir yer bul, telefonu yakın tut ve kulaklıksız söyle."
       }
     }
   ],

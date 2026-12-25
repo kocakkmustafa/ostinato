@@ -51,7 +51,7 @@
   "selfCheck": [
     { "en": "The resting hand stayed easy and ready on its keys.", "tr": "Bekleyen el tuşlarının üstünde rahat ve hazır kaldı." },
     { "en": "Each new hand started on beat 1, with no gap.", "tr": "Her yeni el boşluk bırakmadan 1. vuruşta başladı." },
-    { "en": "I did not speed up or slow down.", "tr": "Hızlanmadım ya da yavaşlamadım." },
+    { "en": "I did not speed up or slow down.", "tr": "Ne hızlandım ne de yavaşladım." },
     { "en": "My line matched the reference at the slow tempo.", "tr": "Dizim yavaş tempoda referansla aynıydı." }
   ],
   "commonErrors": [

@@ -36,8 +36,8 @@
       "S"
     ],
     "brief": {
-      "en": "The selected lesson from the Ostinato edition in your comfortable range, soft synthesized voice, once on 'ah' and once with the words, at ♩=66 and ♩=45, over a soft accompaniment with a click. Headphones recommended.",
-      "tr": "Ostinato baskısından seçilen ders rahat menzilinde, yumuşak sentez ses, bir kez 'a' ile ve bir kez sözlerle, ♩=66 ve ♩=45; klikli yumuşak eşlikle. Kulaklık önerilir."
+      "en": "The selected lesson from the Ostinato edition in your comfortable range, soft synthesized voice, once on 'ah' and once with the words, at ♩=66 and ♩=46, over a soft accompaniment with a click. Headphones recommended.",
+      "tr": "Ostinato baskısından seçilen ders rahat menzilinde, yumuşak sentez ses, bir kez 'a' ile ve bir kez sözlerle, ♩=66 ve ♩=46; klikli yumuşak eşlikle. Kulaklık önerilir."
     }
   },
   "practice": {
@@ -49,8 +49,8 @@
       "A5"
     ],
     "task": {
-      "en": "Read Vaccai's lesson on sixths on screen: 17 bars in 6/8 under long slurs. The app counts 6/8 in three beats per bar, one beat for every two eighth notes, at ♩=66. Listen to the sample, then sing it once on 'ah', then once with the words. Start at ♩=46 if you like; the goal is ♩=66. Sing in your own octave.",
-      "tr": "Ekranda Vaccai'nin altılı aralık dersini oku: uzun bağlar altında 6/8'lik 17 ölçü. Uygulama 6/8'i ölçüde üç vuruşla, her iki sekizliğe bir vuruş olarak ♩=66'da sayar. Örneği dinle, sonra onu bir kez 'a' ile, sonra bir kez sözlerle söyle. İstersen ♩=46'da başla; hedef ♩=66. Kendi oktavında söyle."
+      "en": "Read Vaccai's lesson on sixths on screen: 17 bars in 6/8 under long slurs. The app counts 6/8 in three beats per bar, one beat for every two eighth notes, at ♩=66. Only the click counts this way; the music still moves in two groups of three. Listen to the sample, then sing it once on 'ah', then once with the words. Start at ♩=46 if you like; the goal is ♩=66. Sing in your own octave.",
+      "tr": "Ekranda Vaccai'nin altılı aralık dersini oku: uzun bağlar altında 6/8'lik 17 ölçü. Uygulama 6/8'i ölçüde üç vuruşla, her iki sekizliğe bir vuruş olarak ♩=66'da sayar. Yalnız klik böyle sayar; müzik yine iki üçlü grup hâlinde akar. Örneği dinle, sonra onu bir kez 'a' ile, sonra bir kez sözlerle söyle. İstersen ♩=46'da başla; hedef ♩=66. Kendi oktavında söyle."
     },
     "tempo": {
       "open": 66,
@@ -93,8 +93,8 @@
         "tr": "Uzun cümlenin sonunda farklı nota, biraz alçak."
       },
       "fix": {
-        "en": "Keep the energy to the last note. Sing the phrase at ♩=45 and think 'up' on the final note.",
-        "tr": "Enerjiyi son notaya kadar koru. Cümleyi ♩=45'te söyle ve son notada 'yukarı' diye düşün."
+        "en": "Keep the energy to the last note. Sing the phrase at ♩=46 and think 'up' on the final note.",
+        "tr": "Enerjiyi son notaya kadar koru. Cümleyi ♩=46'da söyle ve son notada 'yukarı' diye düşün."
       }
     },
     {
@@ -104,7 +104,7 @@
       },
       "fix": {
         "en": "Put the consonant just before the click so the vowel lands on it. Speak the words in rhythm once, then sing.",
-        "tr": "Ünsüzü klikten hemen önce yerleştir ki ünlü tam klike otursun. Sözleri bir kez ritimle konuş, sonra söyle."
+        "tr": "Ünsüzü klikten hemen önce yerleştir ki ünlü tam kliğe otursun. Sözleri bir kez ritimle konuş, sonra söyle."
       }
     },
     {
@@ -113,8 +113,8 @@
         "tr": "Duyamadım."
       },
       "fix": {
-        "en": "Find a quieter spot, keep the phone close and use headphones for the accompaniment.",
-        "tr": "Daha sessiz bir yer bul, telefonu yakın tut ve eşlik için kulaklık kullan."
+        "en": "Find a quieter spot, keep the phone close and sing without headphones.",
+        "tr": "Daha sessiz bir yer bul, telefonu yakın tut ve kulaklıksız söyle."
       }
     }
   ],

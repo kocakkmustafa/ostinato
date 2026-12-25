@@ -3,7 +3,7 @@
   "title": { "en": "Bars and four-four", "tr": "Ölçüler ve 4/4" },
   "goal": {
     "en": "Reads bar lines and the 4/4 time signature, then claps four bars.",
-    "tr": "Ölçü çizgilerini ve 4/4 ölçü sayısını okur, ardından dört ölçü alkışlar."
+    "tr": "Ölçü çizgilerini ve 4/4 ölçü işaretini okur, ardından dört ölçü alkışlar."
   },
   "explanation": [
     {
@@ -12,7 +12,7 @@
     },
     {
       "en": "The time signature 4/4 sits at the start. The top 4 means four beats in each bar; the bottom 4 means a quarter note gets the beat.",
-      "tr": "Başta 4/4 ölçü sayısı yer alır. Üstteki 4 her ölçüde dört vuruş, alttaki 4 vuruşu dörtlüğün aldığı demektir."
+      "tr": "Başta 4/4 ölçü işareti yer alır. Üstteki 4 her ölçüde dört vuruş, alttaki 4 vuruşu dörtlüğün aldığı demektir."
     },
     {
       "en": "Every bar in 4/4 adds up to four beats: four quarters, two halves, one whole, or a mix.",
@@ -69,7 +69,7 @@
       }
     },
     {
-      "error": { "en": "On time, but early at the start of a new bar.", "tr": "Zamanında, ama yeni ölçünün başında erken." },
+      "error": { "en": "Correct, but early at the start of a new bar.", "tr": "Doğru, ama yeni ölçünün başında erken." },
       "fix": {
         "en": "A bar line is not a pause or a jump; the count simply goes '4, 1'.",
         "tr": "Ölçü çizgisi bir duraklama ya da atlama değildir; sayım yalnızca '4, 1' diye sürer."

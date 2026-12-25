@@ -36,8 +36,8 @@
       "S"
     ],
     "brief": {
-      "en": "The first section in your comfortable range, soft synthesized voice, at ♩=60 and ♩=42, over an original simple accompaniment. Headphones recommended.",
-      "tr": "İlk bölüm rahat menzilinde, yumuşak sentez ses, ♩=60 ve ♩=42; özgün basit eşlikle. Kulaklık önerilir."
+      "en": "The first section in your comfortable range, soft synthesized voice, at ♩=60 and ♩=40, over an original simple accompaniment. Headphones recommended.",
+      "tr": "İlk bölüm rahat menzilinde, yumuşak sentez ses, ♩=60 ve ♩=40; özgün basit eşlikle. Kulaklık önerilir."
     }
   },
   "practice": {
@@ -93,8 +93,8 @@
         "tr": "Uzun cümlenin sonunda farklı nota, biraz alçak."
       },
       "fix": {
-        "en": "Keep the energy to the last note. Sing the phrase at ♩=42 and think 'up' on the final note.",
-        "tr": "Enerjiyi son notaya kadar koru. Cümleyi ♩=42'de söyle ve son notada 'yukarı' diye düşün."
+        "en": "Keep the energy to the last note. Sing the phrase at ♩=40 and think 'up' on the final note.",
+        "tr": "Enerjiyi son notaya kadar koru. Cümleyi ♩=40'ta söyle ve son notada 'yukarı' diye düşün."
       }
     },
     {
@@ -104,7 +104,7 @@
       },
       "fix": {
         "en": "Put the consonant just before the click so the vowel lands on it. Speak the words in rhythm once, then sing.",
-        "tr": "Ünsüzü klikten hemen önce yerleştir ki ünlü tam klike otursun. Sözleri bir kez ritimle konuş, sonra söyle."
+        "tr": "Ünsüzü klikten hemen önce yerleştir ki ünlü tam kliğe otursun. Sözleri bir kez ritimle konuş, sonra söyle."
       }
     },
     {
@@ -113,8 +113,8 @@
         "tr": "Duyamadım."
       },
       "fix": {
-        "en": "Find a quieter spot, keep the phone close and use headphones for the accompaniment.",
-        "tr": "Daha sessiz bir yer bul, telefonu yakın tut ve eşlik için kulaklık kullan."
+        "en": "Find a quieter spot, keep the phone close and sing without headphones.",
+        "tr": "Daha sessiz bir yer bul, telefonu yakın tut ve kulaklıksız söyle."
       }
     }
   ],

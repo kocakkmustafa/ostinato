@@ -24,7 +24,7 @@
     },
     {
       "en": "Comfort decides the length. If a session feels effortful, end it at once and stop for today.",
-      "tr": "Uzunluğa rahatlık karar verir. Bir çalışma zorluyorsa onu hemen bitir ve bugünlük dur."
+      "tr": "Uzunluğa rahatlık karar verir. Bir oturum zorluyorsa onu hemen bitir ve bugünlük dur."
     }
   ],
   "referenceAudio": {
@@ -67,7 +67,7 @@
     },
     {
       "en": "I know I may stop any session at any moment.",
-      "tr": "Her çalışmayı istediğim anda bırakabileceğimi biliyorum."
+      "tr": "Her oturumu istediğim anda bırakabileceğimi biliyorum."
     }
   ],
   "commonErrors": [
@@ -82,7 +82,7 @@
       "error": { "en": "Checklist: one long session instead of short ones.", "tr": "Kontrol listesi: kısa oturumlar yerine tek uzun oturum." },
       "fix": {
         "en": "Split it into three sessions on different days, each with at most ten minutes of singing.",
-        "tr": "Bunu farklı günlerde üç çalışmaya böl; her birinde en çok on dakika söyle."
+        "tr": "Bunu farklı günlerde üç oturuma böl; her birinde en çok on dakika söyle."
       }
     }
   ],

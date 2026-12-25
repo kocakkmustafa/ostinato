@@ -38,15 +38,28 @@ class OwnTakeSection extends StatelessWidget {
       if (take == null) return const SizedBox.shrink();
       return Padding(
         padding: const EdgeInsets.only(top: OstinatoSpace.md),
-        child: _OwnTakePlayer(key: ValueKey(take.path), take: take, port: port),
+        child: _OwnTakePlayer(
+          key: ValueKey(take.path),
+          take: take,
+          cut: recorder.cut,
+          port: port,
+        ),
       );
     },
   );
 }
 
 class _OwnTakePlayer extends StatefulWidget {
-  const _OwnTakePlayer({super.key, required this.take, this.port});
+  const _OwnTakePlayer({
+    super.key,
+    required this.take,
+    required this.cut,
+    this.port,
+  });
   final File take;
+
+  /// The run was longer than the take.
+  final bool cut;
   final ReferencePlaybackPort? port;
 
   @override
@@ -221,7 +234,19 @@ class _OwnTakePlayerState extends State<_OwnTakePlayer> {
               ),
             ),
           ),
-          if (_inParts)
+          if (widget.cut) ...[
+            const SizedBox(height: OstinatoSpace.sm),
+            Text(
+              uiText(context, OwnRecordingCopy.cut),
+              key: const Key('own-take-cut'),
+              style: hankenText(
+                size: OstinatoType.caption,
+                color: palette.textMuted,
+              ),
+            ),
+          ],
+          if (_inParts) ...[
+            const SizedBox(height: OstinatoSpace.sm),
             Text(
               uiText(context, OwnRecordingCopy.inParts),
               key: const Key('own-take-parts'),
@@ -230,6 +255,7 @@ class _OwnTakePlayerState extends State<_OwnTakePlayer> {
                 color: palette.textMuted,
               ),
             ),
+          ],
         ],
       ),
     );

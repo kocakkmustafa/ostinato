@@ -23,7 +23,7 @@
     },
     {
       "en": "A tie has no new attack: listen for a sound that keeps going across a beat or the bar line.",
-      "tr": "Bağda yeni bir vuruş sesi yoktur: bir vuruşu ya da ölçü çizgisini aşarak süren sesi dinle."
+      "tr": "Bağda yeni bir ses başlamaz: bir vuruşu ya da ölçü çizgisini aşarak süren sesi dinle."
     }
   ],
   "referenceAudio": {
@@ -43,8 +43,8 @@
       "A0"
     ],
     "task": {
-      "en": "Hear each two-bar rhythm and write it with the note buttons, ties included. Six dictations. If your answer differs, “your answer” and “correct” appear side by side; listen to both.",
-      "tr": "Her iki ölçülük ritmi dinle ve bağlarıyla birlikte nota düğmeleriyle yaz. Altı dikte. Cevabın farklıysa ekranda “senin cevabın” ve “doğrusu” yan yana çıkar; ikisini de dinle."
+      "en": "Hear each two-bar rhythm and write it with the note buttons, ties included. Six dictations. If your answer differs, “your answer” and “expected” appear side by side; listen to both.",
+      "tr": "Her iki ölçülük ritmi dinle ve bağlarıyla birlikte nota düğmeleriyle yaz. Altı dikte. Cevabın farklıysa ekranda “senin cevabın” ve “beklenen” yan yana çıkar; ikisini de dinle."
     },
     "pass": {
       "levelDefault": false,
@@ -86,7 +86,7 @@
       },
       "fix": {
         "en": "If a sound lasts across a beat or bar line with no new attack, write it with a tie.",
-        "tr": "Ses yeni bir vuruş sesi olmadan bir vuruşa ya da ölçü çizgisine taşıyorsa bağla yaz."
+        "tr": "Yeni bir ses başlamadan süren ses bir vuruşu ya da ölçü çizgisini aşıyorsa onu bağla yaz."
       }
     },
     {
@@ -101,8 +101,8 @@
     }
   ],
   "adaptation": {
-    "en": "Write the notes first, then replay and add the ties where a sound lasts on.",
-    "tr": "Önce notaları yaz, sonra yeniden dinle ve sesin sürüp gittiği yerlere bağları ekle."
+    "en": "Write one note at a time; where a sound lasts on, add the tie before the next note.",
+    "tr": "Notaları teker teker yaz; ses sürüp gidiyorsa sonraki notadan önce bağı ekle."
   },
   "minutes": 9,
   "expertPending": true

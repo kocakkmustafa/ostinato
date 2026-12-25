@@ -60,7 +60,7 @@
   ],
   "commonErrors": [
     {
-      "error": { "en": "Different note, one white key away.", "tr": "Farklı nota, bir beyaz tuş ötede." },
+      "error": { "en": "Different note on the first beat of a bar.", "tr": "Ölçünün ilk vuruşunda farklı nota." },
       "fix": {
         "en": "The left hand played the melody's first note instead of the root. Look at the letter above the bar, not at the staff, for the left hand.",
         "tr": "Sol el kök yerine melodinin ilk notasını çaldı. Sol el için porteye değil, ölçünün üstündeki harfe bak."

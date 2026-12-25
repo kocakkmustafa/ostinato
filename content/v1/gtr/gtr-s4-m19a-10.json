@@ -26,8 +26,8 @@
       "tr": "İki vuruşta da i ile m'yi sırayla kullan. Eli sabit tut; yalnız parmaklar hareket etsin."
     },
     {
-      "en": "The app compares the level of the two groups in dB. You judge the tone with the self-check and the reference.",
-      "tr": "Uygulama iki grubun gürlüğünü dB olarak karşılaştırır. Tonu kontrol listesi ve referansla sen değerlendirirsin."
+      "en": "Compare the loudness and the tone of the two groups yourself, with the self-check and the reference.",
+      "tr": "İki grubun gürlüğünü ve tonunu kontrol listesi ve referansla kendin karşılaştır."
     }
   ],
   "referenceAudio": {
@@ -55,8 +55,8 @@
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "The rest-stroke notes are on average at least 3 dB louder than the free-stroke notes, and the self-check is complete.",
-        "tr": "Dayanarak vuruş notaları ortalamada serbest vuruş notalarından en az 3 dB daha gür ve kontrol listesi tamam."
+        "en": "The rest-stroke notes are clearly louder than the free-stroke notes, and the self-check is complete. You judge the loudness by ear; the app does not measure it.",
+        "tr": "Dayanarak vuruş notaları serbest vuruş notalarından belirgin biçimde daha gür ve kontrol listesi tamam. Gürlüğe kulağınla sen karar verirsin; uygulama onu ölçmez."
       }
     }
   },
@@ -87,8 +87,8 @@
   "commonErrors": [
     {
       "error": {
-        "en": "Level difference: below 3 dB.",
-        "tr": "Gürlük farkı: 3 dB'nin altında."
+        "en": "Different: the rest stroke hardly stands out.",
+        "tr": "Farklı: dayanarak vuruş pek öne çıkmıyor."
       },
       "fix": {
         "en": "The rest stroke is too shallow. Push the string slightly toward the top before it leaves the finger.",

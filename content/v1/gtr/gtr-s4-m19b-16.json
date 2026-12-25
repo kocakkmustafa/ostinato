@@ -45,8 +45,8 @@
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "At least 90% of your notes come from A minor pentatonic, and at least 2 of the 8 bars are silent. Timing is shown as information.",
-        "tr": "Notalarının en az %90'ı La minör pentatonikten gelir ve 8 ölçünün en az 2'si sessizdir. Zamanlama bilgi olarak gösterilir."
+        "en": "At least 90% of your notes come from A minor pentatonic, and at least 2 of the 8 bars are silent. You check this yourself; the app does not measure it.",
+        "tr": "Notalarının en az %90'ı La minör pentatonikten gelir ve 8 ölçünün en az 2'si sessizdir. Bunu kendin kontrol edersin; uygulama ölçmez."
       }
     }
   },

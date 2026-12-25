@@ -47,8 +47,8 @@
       "A5"
     ],
     "task": {
-      "en": "Listen to each of six notes. Sing each back in your own octave for about two seconds.",
-      "tr": "Altı notanın her birini dinle. Her birini kendi oktavında yaklaşık iki saniye geri söyle."
+      "en": "Listen to each of 6 notes and sing it back in your own octave for about two seconds.",
+      "tr": "6 notanın her birini dinle ve kendi oktavında yaklaşık iki saniye geri söyle."
     },
     "pass": {
       "levelDefault": true
@@ -62,8 +62,8 @@
   "prerequisites": [],
   "selfCheck": [
     {
-      "en": "I sang where my voice was easy.",
-      "tr": "Sesimin rahat olduğu yerde söyledim."
+      "en": "I sang in a comfortable octave.",
+      "tr": "Rahat bir oktavda söyledim."
     },
     {
       "en": "Sung right after the reference, my note felt like the same note.",
@@ -107,8 +107,8 @@
     }
   ],
   "adaptation": {
-    "en": "Before you sing, play the comparison note in your octave, then match that.",
-    "tr": "Söylemeden önce karşılaştırma notasını kendi oktavında dinle, sonra onu eşleştir."
+    "en": "Hum on 'mm' instead of singing a vowel, and replay the note before each try.",
+    "tr": "Ünlü yerine 'mm' ile mırıldan ve her denemeden önce notayı yeniden dinle."
   },
   "minutes": 8,
   "expertPending": true

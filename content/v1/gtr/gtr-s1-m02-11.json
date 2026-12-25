@@ -83,7 +83,7 @@
       },
       "fix": {
         "en": "A number on a string line is TAB. A name such as E or G is a note.",
-        "tr": "Tel çizgisi üstündeki sayı tabdır. Mi ya da Sol gibi ad notadır."
+        "tr": "Tel çizgisi üstündeki sayı tab'dır. Mi ya da Sol gibi ad notadır."
       }
     }
   ],

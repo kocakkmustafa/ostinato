@@ -1,26 +1,26 @@
 {
   "id": "ear-s2-m06-06",
-  "title": { "en": "Intervals inside melodies", "tr": "Ezgi içindeki aralıklar" },
+  "title": { "en": "Intervals in a key", "tr": "Ton içindeki aralıklar" },
   "goal": {
-    "en": "Finds a marked interval in a short melody, names it and sings it.",
-    "tr": "Kısa bir ezgide işaretli aralığı bulur, adlandırır ve söyler."
+    "en": "Names an interval heard after a cadence and sings it.",
+    "tr": "Kadanstan sonra duyduğu aralığı adlandırır ve söyler."
   },
   "explanation": [
     {
-      "en": "Intervals live inside melodies. Each melody here has two neighbouring notes marked on screen.",
-      "tr": "Aralıklar ezgilerin içinde yaşar. Buradaki her ezgide yan yana iki nota ekranda işaretlidir."
+      "en": "Intervals live inside melodies. Here you hear just two notes, the smallest piece of a melody.",
+      "tr": "Aralıklar ezgilerin içinde yaşar. Burada yalnız iki nota duyarsın: bir ezginin en küçük parçası."
     },
     {
-      "en": "A cadence sets the key first, so you can hear the marked notes as degrees.",
-      "tr": "Önce bir kadans tonu kurar; böylece işaretli notaları derece olarak duyabilirsin."
+      "en": "A cadence sets the key first, so you can hear the two notes as degrees.",
+      "tr": "Önce bir kadans tonu kurar; böylece iki notayı derece olarak duyabilirsin."
     },
     {
       "en": "Not every interval starts on do. Re to mi is also M2; fa up to the top do is P5.",
       "tr": "Her aralık do'dan başlamaz. Re'den mi'ye de B2'dir; fa'dan yukarı, üst do'ya da T5'tir."
     },
     {
-      "en": "Count from the first marked note: call it do in your head, then use the anchors.",
-      "tr": "İşaretli ilk notadan say: içinden ona do de, sonra dayanakları kullan."
+      "en": "Count from the lower note: call it do in your head, then use the anchors.",
+      "tr": "Alttaki notadan say: içinden ona do de, sonra dayanakları kullan."
     },
     {
       "en": "In the singing part, choose a first note and sing both notes of the interval.",
@@ -38,8 +38,8 @@
     "measurement": ["D", "M"],
     "engineSteps": ["A5"],
     "task": {
-      "en": "Part 1: hear each melody and name the marked interval (6 questions). If your answer differs, “your answer” and “correct” appear side by side; listen to both. Part 2, your own check: choose a first note, then sing 6 of the intervals you named, both notes each. Sing in your own octave, or leave this part out if you'd rather not sing.",
-      "tr": "1. bölüm: her ezgiyi dinle ve işaretli aralığı adlandır (6 soru). Cevabın farklıysa ekranda “senin cevabın” ve “doğrusu” yan yana çıkar; ikisini de dinle. 2. bölüm, kendi kontrolün: bir ilk nota seç, sonra adlandırdığın aralıklardan 6'sını iki notasıyla söyle. Kendi oktavında söyle; söylemek istemiyorsan bu bölümü atla."
+      "en": "Part 1: hear a cadence and two notes, then name the interval between the two notes (6 questions). If your answer differs, “your answer” and “expected” appear side by side; listen to both. Part 2, your own check: choose a first note, then sing 6 of the intervals you named, both notes each. Sing in your own octave, or leave this part out if you'd rather not sing.",
+      "tr": "1. bölüm: bir kadans ve iki nota dinle, sonra iki nota arasındaki aralığı adlandır (6 soru). Cevabın farklıysa ekranda “senin cevabın” ve “beklenen” yan yana çıkar; ikisini de dinle. 2. bölüm, kendi kontrolün: bir ilk nota seç, sonra adlandırdığın aralıklardan 6'sını iki notasıyla söyle. Kendi oktavında söyle; söylemek istemiyorsan bu bölümü atla."
     },
     "pass": { "levelDefault": true, "minCorrect": 5 },
     "drill": {
@@ -59,8 +59,8 @@
   "prerequisites": [],
   "selfCheck": [
     {
-      "en": "I heard the marked notes as degrees in the key.",
-      "tr": "İşaretli notaları tonun içinde derece olarak duydum."
+      "en": "I heard the two notes as degrees in the key.",
+      "tr": "İki notayı tonun içinde derece olarak duydum."
     },
     { "en": "I sang the first note before the second.", "tr": "İkinci notadan önce ilkini söyledim." },
     {
@@ -75,8 +75,8 @@
         "tr": "Farklı cevap: aralık kendi ilk notasından değil, do'dan sayıldı."
       },
       "fix": {
-        "en": "Start counting on the first marked note: re to mi is one step, so M2.",
-        "tr": "Saymaya işaretli ilk notadan başla: re'den mi'ye tek basamak, yani B2."
+        "en": "Start counting on the first note you hear: re to mi is one step, so M2.",
+        "tr": "Saymaya duyduğun ilk notadan başla: re'den mi'ye tek basamak, yani B2."
       }
     },
     {
@@ -91,8 +91,8 @@
     }
   ],
   "adaptation": {
-    "en": "Play the melody at the slow tempo and sing only the marked pair along with it first.",
-    "tr": "Ezgiyi yavaş tempoda çal; önce yalnız işaretli çifti onunla birlikte söyle."
+    "en": "Replay the question and sing the two notes along with it before you answer.",
+    "tr": "Soruyu yeniden dinle ve cevaplamadan önce iki notayı onunla birlikte söyle."
   },
   "minutes": 12,
   "expertPending": true

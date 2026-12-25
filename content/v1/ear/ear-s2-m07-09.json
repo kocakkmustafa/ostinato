@@ -23,7 +23,7 @@
     },
     {
       "en": "A tie has no new attack: listen for a sound that keeps going through beat 3.",
-      "tr": "Bağda yeni bir vuruş sesi yoktur: 3. vuruşu aşarak süren sesi dinle."
+      "tr": "Bağda yeni bir ses başlamaz: 3. vuruşu aşarak süren sesi dinle."
     }
   ],
   "referenceAudio": {
@@ -43,8 +43,8 @@
       "A0"
     ],
     "task": {
-      "en": "Hear each one-bar rhythm and write it with the note buttons, tie included. Eight dictations. If your answer differs, “your answer” and “correct” appear side by side; listen to both.",
-      "tr": "Her bir ölçülük ritmi dinle ve bağıyla birlikte nota düğmeleriyle yaz. Sekiz dikte. Cevabın farklıysa ekranda “senin cevabın” ve “doğrusu” yan yana çıkar; ikisini de dinle."
+      "en": "Hear each one-bar rhythm and write it with the note buttons, tie included. Eight dictations. If your answer differs, “your answer” and “expected” appear side by side; listen to both.",
+      "tr": "Her bir ölçülük ritmi dinle ve bağıyla birlikte nota düğmeleriyle yaz. Sekiz dikte. Cevabın farklıysa ekranda “senin cevabın” ve “beklenen” yan yana çıkar; ikisini de dinle."
     },
     "pass": {
       "levelDefault": false,

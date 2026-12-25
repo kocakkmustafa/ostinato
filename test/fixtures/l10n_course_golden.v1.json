@@ -90,7 +90,7 @@
    "2efe731bf86d89c7": "الأوتار المفتوحة من 6 إلى 1: E2 وA2 وD3 وG3 وB3 وE4. يسمّي الحرف النغمة؛ ويسمّي الرقم أوكتافها.",
    "9b7422703a4428a5": "اختر رقم وتر وسمِّ نغمته المفتوحة. ثم اعكس الاتجاه: اختر نغمة وابحث عن وترها.",
    "4b6eb094ddd3113c": "اعثر على النبض",
-   "3fd73d2ce9a8c11d": "النبض هو الإيقاع المنتظم الذي تنقر عليه بقدمك. يستمر حتى حين يتوقف اللحن.",
+   "3fd73d2ce9a8c11d": "النبض هو النبضة المنتظمة التي تنقر معها بقدمك. يستمر حتى حين يتوقف اللحن.",
    "6ef76d5ff73df091": "استمع إلى أربع نبضات أولاً، ثم انضم بتصفيقة واحدة لكل نبضة.",
    "dc9720bef95a4438": "صفّق تصفيقاً قصيراً وواضحاً بكفين مسطحتين؛ فالتصفيق الخافت يصعب سماعه."
   },
@@ -149,10 +149,10 @@
    "598885d28741b8c7": "तारों को सबसे पतले, तार 1, से सबसे मोटे, तार 6, तक गिनें।",
    "2efe731bf86d89c7": "तार 6 से 1 तक खुले तार: E2, A2, D3, G3, B3, E4। अक्षर नोट का नाम बताता है; संख्या उसका सप्तक।",
    "9b7422703a4428a5": "कोई तार-नंबर चुनें और उसके खुले नोट का नाम बताएँ। फिर उलटा करें: कोई नोट चुनें और उसका तार खोजें।",
-   "4b6eb094ddd3113c": "धड़कन खोजें",
-   "3fd73d2ce9a8c11d": "धड़कन वह स्थिर बीट है जिस पर आप पैर थपथपाते। धुन के रुकने पर भी वह चलती रहती है।",
+   "4b6eb094ddd3113c": "पल्स खोजें",
+   "3fd73d2ce9a8c11d": "पल्स वह स्थिर बीट है जिस पर आप पैर से थाप देते हैं। धुन के रुकने पर भी वह चलती रहती है।",
    "6ef76d5ff73df091": "पहले चार बीट सुनें, फिर हर बीट पर एक ताली के साथ जुड़ें।",
-   "dc9720bef95a4438": "ताली छोटी और तेज़ बजाएँ, हथेलियाँ सीधी रखकर; हल्की ताली सुनना मुश्किल होता है।"
+   "dc9720bef95a4438": "ताली छोटी और साफ़ बजाएँ, हथेलियाँ सीधी रखकर; हल्की ताली सुनना मुश्किल होता है।"
   },
   "id": {
    "933782eb35efd343": "Bagian dan senar",
@@ -186,9 +186,9 @@
    "2efe731bf86d89c7": "6弦から1弦までの開放弦：E2、A2、D3、G3、B3、E4。アルファベットは音名、数字はオクターブを表します。",
    "9b7422703a4428a5": "弦の番号を選んで、その開放弦の音名を答えましょう。次は逆に、音名を選んで、その弦を探します。",
    "4b6eb094ddd3113c": "拍を見つける",
-   "3fd73d2ce9a8c11d": "拍とは、足でとるような一定のビートのことです。メロディが休んでいても続いていきます。",
-   "6ef76d5ff73df091": "まず四拍聴き、その後、1拍につき1回の手拍子で加わりましょう。",
-   "dc9720bef95a4438": "手のひらを平らにして、短く歯切れよく打ちましょう。弱い手拍子は聞き取りにくくなります。"
+   "3fd73d2ce9a8c11d": "拍とは、足でとりたくなるような一定の刻みのことです。メロディが休んでいても続いていきます。",
+   "6ef76d5ff73df091": "まず4拍聴き、その後、1拍につき1回の手拍子で加わりましょう。",
+   "dc9720bef95a4438": "手のひらを平らにして、短く歯切れよく打ちましょう。弱い手拍子は聴き取りにくくなります。"
   },
   "ko": {
    "933782eb35efd343": "부품과 줄",
@@ -198,7 +198,7 @@
    "2efe731bf86d89c7": "6번 줄부터 1번 줄까지의 개방현: E2, A2, D3, G3, B3, E4. 글자는 음 이름이고 숫자는 옥타브예요.",
    "9b7422703a4428a5": "줄 번호를 하나 고르고 그 개방현의 음을 말하세요. 그런 다음 반대로 음을 고르고 그 줄을 찾으세요.",
    "4b6eb094ddd3113c": "박 찾기",
-   "3fd73d2ce9a8c11d": "박은 발로 맞춰 두드릴 만한 일정한 박자예요. 선율이 쉬어도 계속돼요.",
+   "3fd73d2ce9a8c11d": "박은 발로 맞춰 두드리게 되는 일정한 맥박이에요. 선율이 쉬어도 계속돼요.",
    "6ef76d5ff73df091": "먼저 네 박을 들은 뒤, 박마다 손뼉을 한 번씩 치며 함께하세요.",
    "dc9720bef95a4438": "손뼉은 짧고 또렷하게, 손바닥을 펴서 치세요. 약한 손뼉은 잘 들리지 않아요."
   },
@@ -207,12 +207,12 @@
    "76a9ca07fc4f390d": "Znajdź główkę z kluczami do strojenia, gryf i korpus. Wskaż każdą część, nie obracając żadnego klucza.",
    "95289db92d22062b": "Siodełko to mała poprzeczka, przez którą struny przechodzą z główki na gryf. Mostek mocuje je do korpusu. Metalowe progi biegną w poprzek gryfu.",
    "598885d28741b8c7": "Numeruj struny od najcieńszej, struny 1, do najgrubszej, struny 6.",
-   "2efe731bf86d89c7": "Otwarte struny od 6 do 1: E2, A2, D3, G3, B3, E4. Litera nazywa dźwięk; numer nazywa jego oktawę.",
-   "9b7422703a4428a5": "Wybierz numer struny i nazwij jej otwarty dźwięk. Potem w drugą stronę: wybierz dźwięk i znajdź jego strunę.",
+   "2efe731bf86d89c7": "Puste struny od 6 do 1: E2, A2, D3, G3, B3, E4. Litera nazywa dźwięk; cyfra oznacza jego oktawę.",
+   "9b7422703a4428a5": "Wybierz numer struny i nazwij dźwięk pustej struny. Potem w drugą stronę: wybierz dźwięk i znajdź jego strunę.",
    "4b6eb094ddd3113c": "Znajdź puls",
-   "3fd73d2ce9a8c11d": "Puls to równa miara, do której stukałbyś stopą. Trwa nawet wtedy, gdy melodia milknie.",
+   "3fd73d2ce9a8c11d": "Puls to równa miara, do której można stukać stopą. Trwa nawet wtedy, gdy melodia milknie.",
    "6ef76d5ff73df091": "Najpierw posłuchaj czterech miar, potem dołącz jednym klaśnięciem na miarę.",
-   "dc9720bef95a4438": "Klaszcz krótko i wyraźnie, dłońmi płasko; ciche klaśnięcie trudno usłyszeć."
+   "dc9720bef95a4438": "Klaszcz krótko i wyraźnie, płaskimi dłońmi; ciche klaśnięcie trudno usłyszeć."
   },
   "pt-BR": {
    "933782eb35efd343": "Partes e cordas",

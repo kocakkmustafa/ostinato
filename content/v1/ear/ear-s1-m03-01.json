@@ -51,7 +51,7 @@
   ],
   "commonErrors": [
     {
-      "error": { "en": "On time, but early after the half note.", "tr": "Zamanında, ama ikilikten sonra erken." },
+      "error": { "en": "Correct, but early after the half note.", "tr": "Doğru, ama ikilikten sonra erken." },
       "fix": {
         "en": "Say 'two' out loud on the second beat of the half note before you clap again.",
         "tr": "Yeniden alkışlamadan önce ikiliğin ikinci vuruşunda sesli olarak 'iki' de."

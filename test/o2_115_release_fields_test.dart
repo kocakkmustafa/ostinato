@@ -156,6 +156,31 @@ void main() {
     });
   }
 
+  test('the Google Play long text: its own payment paragraph, no Apple', () {
+    // The listing files hold the App Store text; for Google Play this one
+    // paragraph is exchanged when the text is entered.
+    final files = <File>[
+      for (final f in Directory('docs/store').listSync().whereType<File>())
+        if (RegExp(r'^listing(\..+)?\.json$').hasMatch(f.uri.pathSegments.last))
+          f,
+    ];
+    expect(files.length, 14);
+    for (final file in files) {
+      final listing =
+          jsonDecode(file.readAsStringSync()) as Map<String, dynamic>;
+      final appStore = listing['description'] as String;
+      final paragraph =
+          listing[r'$descriptionPlayPaymentParagraph'] as Map<String, dynamic>;
+      final asc = paragraph['asc'] as String;
+      expect(asc.allMatches(appStore).length, 1, reason: file.path);
+      expect(appStore, isNot(contains('Google')), reason: file.path);
+      final play = appStore.replaceFirst(asc, paragraph['play'] as String);
+      expect(play, contains('Google Play'), reason: file.path);
+      expect(play, isNot(contains('Apple')), reason: file.path);
+      expect(play.length, lessThanOrEqualTo(4000), reason: file.path);
+    }
+  });
+
   test('what the closed words stand for is still closed', () {
     // When one of these opens, the texts are written again and its words leave
     // the list above.

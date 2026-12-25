@@ -39,7 +39,7 @@
     "engineSteps": ["A3"],
     "task": {
       "en": "After the count-in, sing the two bars twice on your comfortable do: 'ta ka pa ta | ta-ka pa-ta ka', then rest. The second bar has eighths: two syllables per click. Put each vowel on its beat.",
-      "tr": "Giriş sayımından sonra iki ölçüyü rahat do'nda iki kez söyle: 'ta ka pa ta | ta-ka pa-ta ka', ardından sus. İkinci ölçüde sekizlikler var: her klike iki hece. Her ünlüyü kendi vuruşuna koy."
+      "tr": "Giriş sayımından sonra iki ölçüyü rahat do'nda iki kez söyle: 'ta ka pa ta | ta-ka pa-ta ka', ardından sus. İkinci ölçüde sekizlikler var: her kliğe iki hece. Her ünlüyü kendi vuruşuna koy."
     },
     "sequence": "4/4: q q q q | ee ee q qr | ×2",
     "tempo": { "open": 80, "target": 80 },
@@ -74,8 +74,8 @@
     {
       "error": { "en": "Couldn't hear.", "tr": "Duyamadım." },
       "fix": {
-        "en": "Turn the click down or use headphones so the microphone hears only your voice.",
-        "tr": "Kliği kıs ya da kulaklık tak; mikrofon yalnız sesini duysun."
+        "en": "Find a quieter spot, keep the phone close and sing without headphones.",
+        "tr": "Daha sessiz bir yer bul, telefonu yakın tut ve kulaklıksız söyle."
       }
     }
   ],

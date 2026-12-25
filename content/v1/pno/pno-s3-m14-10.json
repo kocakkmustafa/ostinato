@@ -77,7 +77,7 @@
     },
     {
       "en": "I did not speed up or slow down.",
-      "tr": "Hızlanmadım ya da yavaşlamadım."
+      "tr": "Ne hızlandım ne de yavaşladım."
     },
     {
       "en": "My wrist stayed level and loose.",
@@ -95,8 +95,8 @@
         "tr": "Doğru nota, ama geç."
       },
       "fix": {
-        "en": "A thumb crossing or a hand shift is late. Loop those four notes at ♩=56, then rejoin the study.",
-        "tr": "Bir başparmak geçişi ya da el kayması geç kalıyor. O dört notayı ♩=56'da döngüle, sonra etüde dön."
+        "en": "A note in the run is late. Loop the four notes around it at ♩=56, then rejoin the study.",
+        "tr": "Koşudaki bir nota geç kalıyor. Çevresindeki dört notayı ♩=56'da döngüle, sonra etüde dön."
       }
     },
     {
@@ -111,8 +111,8 @@
     }
   ],
   "adaptation": {
-    "en": "Play the study at ♩=66 until it passes, then go up in steps of 5 to ♩=80.",
-    "tr": "Etüdü geçene kadar ♩=66'da çal, sonra 5'er adımlarla ♩=80'e çık."
+    "en": "Play the study at ♩=65 until it passes, then go up in steps of 5 to ♩=80.",
+    "tr": "Etüdü geçene kadar ♩=65'te çal, sonra 5'er adımlarla ♩=80'e çık."
   },
   "repertoire": "Carl Czerny (1791–1857), Erster Wiener Lehrmeister im Pianoforte-Spiel (Practical Method for Beginners), Op. 599, No. 12 (C major, 4/4; from 'Uebungen für die Finger mit ruhig stillstehender Hand'), bars 1–16 without repeats. Source edition: Wolfenbüttel: L. Holle, n.d. (ca. 1850), p. 4; scan: Bayerische Staatsbibliothek, 4 Mus.pr. 67071, https://www.digitale-sammlungen.de/view/bsb11155199 (urn:nbn:de:bvb:12-bsb11155199-9). Checked note for note against New York: G. Schirmer, 1893 (Library of Musical Classics 146, plate 11038, ed. Giuseppe Buonamici), p. 6, IMSLP scan mirrored at https://archive.org/details/imslp-exercises-for-beginners-op599-czerny-carl (that file is a later reprint of the 1893 plates). Measured run: the right hand alone; the left-hand chords start with right-hand notes and are played in a second, unmeasured run. Composer died 1857; public domain. Source and notes checked by Ostinato, no outside person took part; not legal advice. Notation, fingering and tempo by Ostinato.",
   "minutes": 15,

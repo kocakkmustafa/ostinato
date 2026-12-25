@@ -33,6 +33,13 @@ abstract final class OwnRecordingCopy {
     'Uzun kayıt parça parça çalar; aralarda kısa bir boşluk olur.',
   );
 
+  /// A run longer than [OwnRecorder.maxSeconds]. Not "the first 3 minutes":
+  /// after a pause and "Continue" the take begins where the run went on.
+  static const UiCopy cut = (
+    'Only 3 minutes of this run were kept.',
+    'Bu turun yalnız 3 dakikası tutuldu.',
+  );
+
   /// The practice screen's footer while the setting is on; off, the footer
   /// says nothing is recorded (practice_loop_screen.dart).
   static const UiCopy practiceFooterOn = (
@@ -50,6 +57,7 @@ abstract final class OwnRecordingCopy {
     pause,
     playFailed,
     inParts,
+    cut,
     practiceFooterOn,
   ];
 }

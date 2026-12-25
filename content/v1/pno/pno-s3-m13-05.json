@@ -19,8 +19,8 @@
       "tr": "F/C, en pes notası Do olan bir F akoru demektir: ikinci çevrim. G/B, en pes notası Si olan bir G akorudur: birinci çevrim."
     },
     {
-      "en": "Right-hand fingers: C4-E4-G4 with 1-3-5, C4-F4-A4 with 1-3-5, B3-D4-G4 with 1-2-5. The other fingers move only one or two keys.",
-      "tr": "Sağ el parmakları: Do4-Mi4-Sol4 1-3-5 ile, Do4-Fa4-La4 1-3-5 ile, Si3-Re4-Sol4 1-2-5 ile. Diğer parmaklar yalnız bir iki tuş hareket eder."
+      "en": "Right-hand fingers: C4-E4-G4 with 1-3-5, C4-F4-A4 with 1-3-5, B3-D4-G4 with 1-2-5. From chord to chord no note moves more than two white keys.",
+      "tr": "Sağ el parmakları: Do4-Mi4-Sol4 1-3-5 ile, Do4-Fa4-La4 1-3-5 ile, Si3-Re4-Sol4 1-2-5 ile. Akordan akora hiçbir nota iki beyaz tuştan fazla yer değiştirmez."
     },
     {
       "en": "Compare with root position: F would jump up to F4-A4-C5 and G to G4-B4-D5. The inversions keep the hand still and the sound smooth.",
@@ -66,7 +66,7 @@
       }
     },
     {
-      "error": { "en": "Different note, a whole step low.", "tr": "Farklı nota, bir tam ses pes." },
+      "error": { "en": "Different note, a whole step low.", "tr": "Farklı nota, bir tam ses alçak." },
       "fix": {
         "en": "In F/C the top note fell back to G4. Stretch finger 5 to A4 and let finger 3 find F4.",
         "tr": "F/C'de üst nota Sol4'e geri düştü. 5. parmağı La4'e uzat, 3. parmak Fa4'ü bulsun."

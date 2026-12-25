@@ -54,14 +54,14 @@
   ],
   "commonErrors": [
     {
-      "error": { "en": "On time, but early at ♩=60.", "tr": "Zamanında, ama ♩=60'ta erken." },
+      "error": { "en": "Correct, but early at ♩=60.", "tr": "Doğru, ama ♩=60'ta erken." },
       "fix": {
         "en": "Slow tempos invite rushing. Count '1-and' inside each beat and clap on the number.",
         "tr": "Yavaş tempo acele ettirir. Her vuruşun içinde '1-ve' say ve sayıda alkışla."
       }
     },
     {
-      "error": { "en": "On time, but late at ♩=100.", "tr": "Zamanında, ama ♩=100'de geç." },
+      "error": { "en": "Correct, but late at ♩=100.", "tr": "Doğru, ama ♩=100'de geç." },
       "fix": {
         "en": "Make the clap smaller and keep your hands close together.",
         "tr": "Alkışı küçült, ellerini birbirine yakın tut."

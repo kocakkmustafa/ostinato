@@ -52,7 +52,7 @@
       }
     },
     {
-      "error": { "en": "On time, but early after the rest.", "tr": "Zamanında, ama sustan sonra erken." },
+      "error": { "en": "Correct, but early after the rest.", "tr": "Doğru, ama sustan sonra erken." },
       "fix": {
         "en": "Count the rest out loud, then clap on the next number.",
         "tr": "Susu yüksek sesle say, sonra sıradaki sayıda alkışla."

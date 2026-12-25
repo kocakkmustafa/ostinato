@@ -65,7 +65,7 @@
     },
     {
       "error": { "en": "Correct note, but late.", "tr": "Doğru nota, ama geç." },
-      "fix": { "en": "Start your answer on beat 1 of bar 3. Plan the first note while the question plays.", "tr": "Cevabına 3. ölçünün 1. vuruşunda başla. Soru çalarken ilk notanı planla." }
+      "fix": { "en": "Start your answer on beat 1 of bar 3. Plan the first note while you play the question.", "tr": "Cevabına 3. ölçünün 1. vuruşunda başla. Soruyu çalarken ilk notanı planla." }
     }
   ],
   "adaptation": {

@@ -3,7 +3,7 @@
   "title": { "en": "Capo and transposition", "tr": "Kapo ve transpozisyon" },
   "goal": {
     "en": "Chooses capo frets 2, 3 and 5 to reach a target key and plays I–IV–V–I so that it sounds in that key.",
-    "tr": "Hedef tona ulaşmak için kapoyu 2., 3. ve 5. perdeye seçer ve I–IV–V–I'yi o tonda duyulacak şekilde çalar."
+    "tr": "Hedef tona ulaşmak için kapo perdesini (2., 3. ve 5.) seçer ve I–IV–V–I'yi o tonda duyulacak şekilde çalar."
   },
   "explanation": [
     {

@@ -56,7 +56,7 @@
   "prerequisites": [],
   "selfCheck": [
     { "en": "I breathed in the rests, and anywhere else I needed to.", "tr": "Nefesi suslarda ve ihtiyaç duyduğum her yerde aldım." },
-    { "en": "I breathed normally in the rests.", "tr": "Suslarda normal nefes aldım." },
+    { "en": "I did not hold my breath while singing.", "tr": "Söylerken nefesimi tutmadım." },
     { "en": "The second phrase started on time after the breath.", "tr": "İkinci cümle nefesten sonra zamanında başladı." },
     { "en": "I sang without straining.", "tr": "Zorlamadan söyledim." }
   ],
@@ -93,8 +93,8 @@
     }
   ],
   "adaptation": {
-    "en": "If a phrase uses up your breath, slow to ♩=50, or stop sooner and sing only the first phrase. Take a full breath in every rest.",
-    "tr": "Bir cümle nefesini bitiriyorsa ♩=50'ye yavaşla ya da daha erken dur ve yalnız ilk cümleyi söyle. Her susta tam nefes al."
+    "en": "If a phrase uses up your breath, slow to ♩=50, or stop sooner and sing only the first phrase. Breathe normally in every rest.",
+    "tr": "Bir cümle nefesini bitiriyorsa ♩=50'ye yavaşla ya da daha erken dur ve yalnız ilk cümleyi söyle. Her susta normal nefes al."
   },
   "legacy": "R: vocal-13",
   "minutes": 10,

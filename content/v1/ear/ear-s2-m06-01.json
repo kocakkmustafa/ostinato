@@ -20,7 +20,7 @@
     },
     {
       "en": "To check, call the first note do and step up in your head: one step to reach the second note means M2; two steps, M3.",
-      "tr": "Kontrol için ilk notaya do de ve içinden basamakla: ikinci notaya bir basamakta varıyorsan B2, ikide varıyorsan B3."
+      "tr": "Kontrol için ilk notaya do de ve içinden basamak basamak yukarı doğru söyle: ikinci notaya bir basamakta varıyorsan B2, iki basamakta varıyorsan B3."
     }
   ],
   "referenceAudio": {
@@ -34,8 +34,8 @@
     "measurement": ["D"],
     "engineSteps": ["A0"],
     "task": {
-      "en": "Hear the two notes and choose: major second or major third. If your answer differs, “your answer” and “correct” appear side by side; listen to both.",
-      "tr": "İki notayı dinle ve seç: büyük ikili mi, büyük üçlü mü? Cevabın farklıysa ekranda “senin cevabın” ve “doğrusu” yan yana çıkar; ikisini de dinle."
+      "en": "Hear the two notes and choose: major second or major third. If your answer differs, “your answer” and “expected” appear side by side; listen to both.",
+      "tr": "İki notayı dinle ve seç: büyük ikili mi, büyük üçlü mü? Cevabın farklıysa ekranda “senin cevabın” ve “beklenen” yan yana çıkar; ikisini de dinle."
     },
     "pass": { "levelDefault": true, "minCorrect": 10 },
     "drill": {
@@ -58,7 +58,7 @@
       "error": { "en": "Different answer: M3 chosen for M2.", "tr": "Farklı cevap: B2 yerine B3 seçildi." },
       "fix": {
         "en": "Step through it: do-re is one step. Only if you need a second step is it M3.",
-        "tr": "Basamakla: do-re tek adımdır. İkinci bir adım gerekiyorsa ancak o zaman B3'tür."
+        "tr": "Basamak basamak söyle: do-re tek basamaktır. İkinci bir basamak gerekiyorsa ancak o zaman B3'tür."
       }
     }
   ],
