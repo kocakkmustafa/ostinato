@@ -58,8 +58,8 @@
     {
       "error": { "en": "Different chord: string 2 not heard.", "tr": "Farklı akor: 2. tel duyulmadı." },
       "fix": {
-        "en": "In the A-shape, the barre finger is not reaching string 2 or finger 3 is muting it. Redo the A-shape checkpoint.",
-        "tr": "A-şeklinde barre parmağı 2. tele ulaşmıyor ya da 3. parmak onu susturuyor. A-şekli geçişini tekrarla."
+        "en": "In the A-shape, press string 2 down fully and check that no other finger touches it. Redo the A-shape checkpoint.",
+        "tr": "A-şeklinde 2. teli tam bas ve başka bir parmağın ona değmediğine bak. A-şekli geçişini tekrarla."
       }
     },
     {

@@ -86,9 +86,9 @@
 | ear-s2-m05-04 | Degrees 1, 3 and 5 / 1, 3 ve 5. dereceler | Üçlünün derecelerini söyler | 1-3-5-3-1 ×3 | M | A5 | DR | — |
 | ear-s2-m05-05 | Hearing home / Evi duymak | Tonik notayı kulaktan bulur | D: 10 soru | D | A0 | — | — |
 | ear-s2-m05-06 | Degrees from the tonic / Tonikten dereceler | Tonikten istenen dereceyi söyler | 8 görev (1–6) | M | A5 | DR | — |
-| ear-s2-m05-07 | Half steps by ear / Yarım sesleri kulaktan | Yükselen dört gam notasında yarım sesin yerini bulur. | Bir majör gamın dört komşu notasını dinle ve yarım sesin yerini seç; yoksa “Yarım ses yok”u seç. Cevabın farklıysa ekranda “senin cevabın” ve “doğrusu” yan yana çıkar; ikisini de dinle. | D | A0 | — | — |
-| ear-s2-m05-08 | Degrees 1 to 6 over a drone / Dron üstünde 1–6. dereceler | Dron üstünde duyduğu notanın derecesini adlandırır. | Dronun üstünde bir nota dinle ve derecesini seç, 1'den 6'ya. Cevabın farklıysa ekranda “senin cevabın” ve “doğrusu” yan yana çıkar; ikisini de dinle. | D | A0 | — | — |
-| ear-s2-m05-09 | Degrees 1, 3 and 5 over a drone / Dron üstünde 1, 3 ve 5. dereceler | Dron üstünde duyduğu notanın derecesini adlandırır: 1, 3 ya da 5. | Dronun üstünde bir nota dinle ve derecesini seç: 1, 3 ya da 5. Cevabın farklıysa ekranda “senin cevabın” ve “doğrusu” yan yana çıkar; ikisini de dinle. | D | A0 | — | — |
+| ear-s2-m05-07 | Half steps by ear / Yarım sesleri kulaktan | Yükselen dört gam notasında yarım sesin yerini bulur. | Bir majör gamın dört komşu notasını dinle ve yarım sesin yerini seç; yoksa “Yarım ses yok”u seç. Cevabın farklıysa ekranda “senin cevabın” ve “beklenen” yan yana çıkar; ikisini de dinle. | D | A0 | — | — |
+| ear-s2-m05-08 | Degrees 1 to 6 over a drone / Dron üstünde 1–6. dereceler | Dron üstünde duyduğu notanın derecesini adlandırır. | Dronun üstünde bir nota dinle ve derecesini seç, 1'den 6'ya. Cevabın farklıysa ekranda “senin cevabın” ve “beklenen” yan yana çıkar; ikisini de dinle. | D | A0 | — | — |
+| ear-s2-m05-09 | Degrees 1, 3 and 5 over a drone / Dron üstünde 1, 3 ve 5. dereceler | Dron üstünde duyduğu notanın derecesini adlandırır: 1, 3 ya da 5. | Dronun üstünde bir nota dinle ve derecesini seç: 1, 3 ya da 5. Cevabın farklıysa ekranda “senin cevabın” ve “beklenen” yan yana çıkar; ikisini de dinle. | D | A0 | — | — |
 
 ### M06 Aralıklar I / Intervals I (9)
 
@@ -101,8 +101,8 @@
 | ear-s2-m06-05 | Mixed recognition / Karışık tanıma | Dört aralığı karışık ayırır | D: 16 soru | D | A0 | — | — |
 | ear-s2-m06-06 | Intervals in a key / Ton içindeki aralıklar | Ezgideki aralığı bulup söyler | D: 6 soru + 6 söyleme | D+M | A5 | — | — |
 | ear-s2-m06-07 | Interval checkpoint / Aralık geçişi | Aralıkları duyar ve söyler | D 12 soru + 8 söyleme · geçiş | M! | A5 | — | — |
-| ear-s2-m06-08 | Hearing P4 and m3 / T4 ve K3'ü duymak | Tam dörtlüyü küçük üçlüden kulaktan ayırt eder. | İki notayı dinle ve seç: tam dörtlü mü, küçük üçlü mü? Cevabın farklıysa ekranda “senin cevabın” ve “doğrusu” yan yana çıkar; ikisini de dinle. | D | A0 | — | — |
-| ear-s2-m06-09 | Hearing P4 and P5 / T4 ve T5'i duymak | Tam dörtlüyü tam beşliden kulaktan ayırt eder. | İki notayı dinle ve seç: tam dörtlü mü, tam beşli mi? Cevabın farklıysa ekranda “senin cevabın” ve “doğrusu” yan yana çıkar; ikisini de dinle. | D | A0 | — | — |
+| ear-s2-m06-08 | Hearing P4 and m3 / T4 ve K3'ü duymak | Tam dörtlüyü küçük üçlüden kulaktan ayırt eder. | İki notayı dinle ve seç: tam dörtlü mü, küçük üçlü mü? Cevabın farklıysa ekranda “senin cevabın” ve “beklenen” yan yana çıkar; ikisini de dinle. | D | A0 | — | — |
+| ear-s2-m06-09 | Hearing P4 and P5 / T4 ve T5'i duymak | Tam dörtlüyü tam beşliden kulaktan ayırt eder. | İki notayı dinle ve seç: tam dörtlü mü, tam beşli mi? Cevabın farklıysa ekranda “senin cevabın” ve “beklenen” yan yana çıkar; ikisini de dinle. | D | A0 | — | — |
 
 ### M07 Ritim dikte / Rhythm dictation (9)
 
@@ -113,10 +113,10 @@
 | ear-s2-m07-03 | Dotted quarter / Noktalı dörtlük | Noktalı ritmi alkışlar ve yazar | 4 alkış + D 4 dikte | M+D | A3 | KL | — |
 | ear-s2-m07-04 | Ties / Bağlar | Bağlı ritmi alkışlar ve yazar | 4 alkış + D 4 dikte | M+D | A3 | KL | — |
 | ear-s2-m07-05 | Listen, then clap / Dinle, sonra alkışla | İki ölçülük ritmi duyup geri alkışlar | 6 ritim · ♩=70 | M | A3 | KL | — |
-| ear-s2-m07-06 | Dotted quarter in two bars / İki ölçüde noktalı dörtlük | Duyduğu noktalı dörtlüklü iki ölçülük ritmi yazar. | Noktalı dörtlüklü her iki ölçülük ritmi dinle ve nota düğmeleriyle yaz. Altı dikte. Cevabın farklıysa ekranda “senin cevabın” ve “doğrusu” yan yana çıkar; ikisini de dinle. | D | A0 | KL | — |
-| ear-s2-m07-07 | Ties in two bars / İki ölçüde bağlar | Duyduğu bağlı iki ölçülük ritmi yazar. | Her iki ölçülük ritmi dinle ve bağlarıyla birlikte nota düğmeleriyle yaz. Altı dikte. Cevabın farklıysa ekranda “senin cevabın” ve “doğrusu” yan yana çıkar; ikisini de dinle. | D | A0 | KL | — |
-| ear-s2-m07-08 | Dotted quarter in one bar / Bir ölçüde noktalı dörtlük | Duyduğu noktalı dörtlüklü bir ölçülük ritmi yazar. | Noktalı dörtlüklü her bir ölçülük ritmi dinle ve nota düğmeleriyle yaz. Sekiz dikte. Cevabın farklıysa ekranda “senin cevabın” ve “doğrusu” yan yana çıkar; ikisini de dinle. | D | A0 | KL | — |
-| ear-s2-m07-09 | Ties in one bar / Bir ölçüde bağlar | Duyduğu bağlı bir ölçülük ritmi yazar. | Her bir ölçülük ritmi dinle ve bağıyla birlikte nota düğmeleriyle yaz. Sekiz dikte. Cevabın farklıysa ekranda “senin cevabın” ve “doğrusu” yan yana çıkar; ikisini de dinle. | D | A0 | KL | — |
+| ear-s2-m07-06 | Dotted quarter in two bars / İki ölçüde noktalı dörtlük | Duyduğu noktalı dörtlüklü iki ölçülük ritmi yazar. | Noktalı dörtlüklü her iki ölçülük ritmi dinle ve nota düğmeleriyle yaz. Altı dikte. Cevabın farklıysa ekranda “senin cevabın” ve “beklenen” yan yana çıkar; ikisini de dinle. | D | A0 | KL | — |
+| ear-s2-m07-07 | Ties in two bars / İki ölçüde bağlar | Duyduğu bağlı iki ölçülük ritmi yazar. | Her iki ölçülük ritmi dinle ve bağlarıyla birlikte nota düğmeleriyle yaz. Altı dikte. Cevabın farklıysa ekranda “senin cevabın” ve “beklenen” yan yana çıkar; ikisini de dinle. | D | A0 | KL | — |
+| ear-s2-m07-08 | Dotted quarter in one bar / Bir ölçüde noktalı dörtlük | Duyduğu noktalı dörtlüklü bir ölçülük ritmi yazar. | Noktalı dörtlüklü her bir ölçülük ritmi dinle ve nota düğmeleriyle yaz. Sekiz dikte. Cevabın farklıysa ekranda “senin cevabın” ve “beklenen” yan yana çıkar; ikisini de dinle. | D | A0 | KL | — |
+| ear-s2-m07-09 | Ties in one bar / Bir ölçüde bağlar | Duyduğu bağlı bir ölçülük ritmi yazar. | Her bir ölçülük ritmi dinle ve bağıyla birlikte nota düğmeleriyle yaz. Sekiz dikte. Cevabın farklıysa ekranda “senin cevabın” ve “beklenen” yan yana çıkar; ikisini de dinle. | D | A0 | KL | — |
 
 ### M08 Akor ve tonaliteye giriş / Chords and keys (9)
 
@@ -128,9 +128,9 @@
 | ear-s2-m08-04 | Three-note melodic dictation / Üç notalık ezgi diktesi | Duyduğu üç notayı porteye yazar | D: 8 dikte | D | A0 | — | — |
 | ear-s2-m08-05 | Sight-sing four bars / Dört ölçü deşifre | Basamaklı 4 ölçüyü porteden söyler | 4 görülmemiş satır · ♩=60 | M | A3+A5 | KL | — |
 | ear-s2-m08-06 | Musicianship checkpoint / Müzisyenlik geçişi | Dikte, tanıma ve deşifreyi birleştirir | D 6 soru + 2 dikte + 4 ölçü deşifre · geçiş | M! | A3+A5 | KL | — |
-| ear-s2-m08-07 | Major, minor or dominant seventh? / Majör mü, minör mü, dominant 7'li mi? | Majör, minör ve dominant 7'li akorları kulaktan ayırt eder. | Akoru dinle ve seç: majör mü, minör mü, dominant 7'li mi? Cevabın farklıysa ekranda “senin cevabın” ve “doğrusu” yan yana çıkar; ikisini de dinle. | D | A0 | — | — |
+| ear-s2-m08-07 | Major, minor or dominant seventh? / Majör mü, minör mü, dominant 7'li mi? | Majör, minör ve dominant 7'li akorları kulaktan ayırt eder. | Akoru dinle ve seç: majör mü, minör mü, dominant 7'li mi? Cevabın farklıysa ekranda “senin cevabın” ve “beklenen” yan yana çıkar; ikisini de dinle. | D | A0 | — | — |
 | ear-s2-m08-08 | Key signatures in the bass clef / Fa anahtarında donanımlar | Fa anahtarında yazılan donanıma bakarak tonu bulur: Do, Sol ya da Fa majör. | Fa anahtarındaki donanıma bak ve tonu seç: Do, Sol ya da Fa majör. | D | A0 | — | — |
-| ear-s2-m08-09 | Dictation on do, mi and sol / Do, mi ve sol üzerinde dikte | Do, mi ve sol'den oluşan üç notalık ezgiyi porteye yazar. | Kadansı ve üç notayı dinle, sonra 2. ve 3. notayı porteye yerleştir. Her nota do, mi ya da sol'dür. Sekiz dikte. Cevabın farklıysa ekranda “senin cevabın” ve “doğrusu” yan yana çıkar; ikisini de dinle. | D | A0 | — | — |
+| ear-s2-m08-09 | Dictation on do, mi and sol / Do, mi ve sol üzerinde dikte | Do, mi ve sol'den oluşan üç notalık ezgiyi porteye yazar. | Kadansı ve üç notayı dinle, sonra 2. ve 3. notayı porteye yerleştir. Her nota do, mi ya da sol'dür. Sekiz dikte. Cevabın farklıysa ekranda “senin cevabın” ve “beklenen” yan yana çıkar; ikisini de dinle. | D | A0 | — | — |
 
 ### S2 seviye testi
 

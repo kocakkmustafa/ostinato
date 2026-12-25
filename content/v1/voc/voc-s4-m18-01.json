@@ -80,7 +80,7 @@
     {
       "error": {
         "en": "Different note, mi is low.",
-        "tr": "Farklı nota: mi pes."
+        "tr": "Farklı nota: mi alçak."
       },
       "fix": {
         "en": "The drone pulls you back to do. Think do-re-mi on the way up so mi lands higher.",

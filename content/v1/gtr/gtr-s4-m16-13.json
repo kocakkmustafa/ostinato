@@ -5,8 +5,8 @@
     "tr": "A şeklini kaydır: majör, minör, yedili"
   },
   "goal": {
-    "en": "Plays an original 8-bar line with A-shape major, minor and seventh barre chords on B, B♭, C and Cm at ♩=60.",
-    "tr": "B, B♭, C ve Cm üzerinde A şekli majör, minör ve yedili barre akorlarını içeren özgün 8 ölçülük akışı ♩=60'ta çalar."
+    "en": "Plays an original 8-bar line with A-shape major, minor and seventh barre chords on B♭, B and C at ♩=60.",
+    "tr": "B♭, B ve C kökleri üzerinde A şekli majör, minör ve yedili barre akorlarını içeren özgün 8 ölçülük akışı ♩=60'ta çalar."
   },
   "explanation": [
     {

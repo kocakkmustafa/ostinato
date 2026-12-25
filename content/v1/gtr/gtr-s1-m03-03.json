@@ -70,8 +70,8 @@
     }
   ],
   "adaptation": {
-    "en": "Clap the eighths on one repeated sound first, then play them on the guitar at ♩=40.",
-    "tr": "Önce sekizlikleri tek bir sesle alkışla, sonra gitarda ♩=40'ta çal."
+    "en": "Clap the eighths first, then play them on the guitar at ♩=40.",
+    "tr": "Önce sekizlikleri alkışla, sonra gitarda ♩=40'ta çal."
   },
   "legacy": "V: guitar.journey.reading.quarters_eighths",
   "minutes": 10,

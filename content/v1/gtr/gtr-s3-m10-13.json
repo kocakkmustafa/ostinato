@@ -5,13 +5,13 @@
     "tr": "Yavaş riff: kısık, açık, durak"
   },
   "goal": {
-    "en": "Plays an original eight-bar riff at ♩=80 that joins palm-muted eighths, open chords and stops.",
-    "tr": "Palm mute sekizliklerini, açık akorları ve durakları birleştiren özgün sekiz ölçülük riff'i ♩=80'de çalar."
+    "en": "Plays an original eight-bar riff at ♩=80 that joins palm-muted eighths, unmuted chords and stops.",
+    "tr": "Palm mute sekizliklerini, susturulmamış akorları ve durakları birleştiren özgün sekiz ölçülük riff'i ♩=80'de çalar."
   },
   "explanation": [
     {
-      "en": "This riff joins three skills of this module at a slower tempo than the checkpoint: muted eighths, open chords and stops.",
-      "tr": "Bu riff, modülün üç becerisini geçişten daha yavaş bir tempoda birleştirir: kısık sekizlikler, açık akorlar ve duraklar."
+      "en": "This riff joins three skills of this module at a slower tempo than the checkpoint: muted eighths, unmuted chords and stops.",
+      "tr": "Bu riff, modülün üç becerisini geçişten daha yavaş bir tempoda birleştirir: kısık sekizlikler, susturulmamış akorlar ve duraklar."
     },
     {
       "en": "Bars 1–4: palm-muted E5 eighths, opened up for the held A5 in bar 2 and G5 in bar 4.",

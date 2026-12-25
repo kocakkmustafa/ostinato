@@ -68,8 +68,8 @@
     {
       "error": { "en": "Different chord: string 4 not heard.", "tr": "Farklı akor: 4. tel duyulmadı." },
       "fix": {
-        "en": "The palm is still on the strings on the accents. Lift it a little for the open chords.",
-        "tr": "Vurgularda avuç hâlâ tellerin üstünde. Açık akorlar için biraz kaldır."
+        "en": "The palm is still on the strings on the accents. Lift it a little for the unmuted chords.",
+        "tr": "Vurgularda avuç hâlâ tellerin üstünde. Susturulmamış akorlar için biraz kaldır."
       }
     },
     {

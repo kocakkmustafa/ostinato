@@ -41,8 +41,8 @@
       "A0"
     ],
     "task": {
-      "en": "Hear the two notes and choose: perfect fourth or minor third. If your answer differs, “your answer” and “correct” appear side by side; listen to both.",
-      "tr": "İki notayı dinle ve seç: tam dörtlü mü, küçük üçlü mü? Cevabın farklıysa ekranda “senin cevabın” ve “doğrusu” yan yana çıkar; ikisini de dinle."
+      "en": "Hear the two notes and choose: perfect fourth or minor third. If your answer differs, “your answer” and “expected” appear side by side; listen to both.",
+      "tr": "İki notayı dinle ve seç: tam dörtlü mü, küçük üçlü mü? Cevabın farklıysa ekranda “senin cevabın” ve “beklenen” yan yana çıkar; ikisini de dinle."
     },
     "pass": {
       "levelDefault": false,
