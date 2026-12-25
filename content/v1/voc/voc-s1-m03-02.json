@@ -90,8 +90,8 @@
   "commonErrors": [
     {
       "error": {
-        "en": "Checklist: a low note sinks a little.",
-        "tr": "Kontrol listesi: pes bir nota biraz düşüyor."
+        "en": "A low note sinks a little.",
+        "tr": "Pes bir nota biraz düşüyor."
       },
       "fix": {
         "en": "Near the bottom, notes tend to sag. That is a sign you are close to your limit; mark the note before it as your limit.",

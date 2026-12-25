@@ -25,12 +25,12 @@ Written 2026-12-25 by Claude (acc4). Every reader was one of our own fresh readi
 
 - Counted as round 2 counted (only what the reader of that language reported, without the carried-in faults), 1 of 14 (de) would be inside. That is not the rule of this round.
 - Without the one refused finding, 0 of 14 would be inside.
-- A language with few findings is not free of the faults the others show: "Headphones recommended" stands in the sound descriptions of 74 voice texts in every language, against the rule of the app that a voice is followed only without headphones. Only the readers of es-419 and pl reported it. It stood this often in the sheets: en 2, tr 1, de 1, fr 5, it 4, es-419 6, pt-BR 3, pl 3, id 2, hi 4, ja 2, ko 5, zh-Hans 5, ar 3. In the table it counts only where it was reported or where the same text was carried in.
+- A language with few findings is not free of the faults the others show: "Headphones recommended" stands in the sound descriptions of 74 voice lessons (72 different texts) in every language, against the rule of the app that a voice is followed only without headphones. Only the readers of es-419 and pl reported it. It stood this often in the sheets: en 2, tr 1, de 1, fr 5, it 4, es-419 6, pt-BR 3, pl 3, id 2, hi 4, ja 2, ko 5, zh-Hans 5, ar 3. In the table it counts only where it was reported or where the same text was carried in.
 - The numbers describe the texts before the repairs below. There is no sample number for the repaired state.
 
 ## Disputed findings
 
-Seven findings about headphones were disputed, because they contradicted each other: the English reader wanted headphones in an error line, the readers of es-419 and pl wanted them out of the sound descriptions. A second fresh reader saw only lesson and finding. Refused: one (en voc-s1-m04-08). Holds: es-419 voc-s3-test and pl voc-s3-m14-12. For the other four the second reader said "not from the lesson alone; it holds if the app cannot follow a voice with headphones". The code and `docs/v1-curriculum/VOICE-CLAIMS.md` (M7) say exactly that, so these four were taken as holding, the stricter reading. Round 2 had refused the same finding three times; that decision is withdrawn.
+Seven findings about headphones were disputed, because they contradicted each other: the English reader wanted headphones in an error line, the readers of es-419 and pl wanted them out of the sound descriptions. A second fresh reader saw only lesson and finding. Refused: one (en voc-s1-m04-08). Holds: es-419 voc-s3-test and pl voc-s3-m14-12. For the other four (two in es-419, two in pl; the rule carries them into the sheets of it and pt-BR as well) the second reader answered that the finding does not hold from the lesson alone. The session that leads this round overruled that answer, because the code and `docs/v1-curriculum/VOICE-CLAIMS.md` (M7) say that the app follows a voice only without headphones; it is the stricter reading. Without these four and without the refused finding the MEANING numbers would be es-419 2, it 4, pl 3 and pt-BR 4, and all four languages would still be over. Round 2 had refused the same finding three times; that decision is withdrawn.
 
 ## Every finding
 
@@ -349,7 +349,7 @@ The heaviest: many error lines said "Different: ..." for things the app does not
 
 ### The languages
 
-One reader per language wrote the new texts for the changed English lines, repaired the findings and made the search; a second fresh reader then read every changed text of the language against its English. "Hits" are the lines the patterns found; "read" are those read by eye. Where "read" is smaller, the common form was sampled.
+One reader per language wrote the new texts for the changed English lines, repaired the findings and made the search; a second fresh reader then read every text on the sheet of that language against its English. Not on that sheet: about 69 texts per language in which a script only took out the headphones sentence, and the few texts changed after it (rewordings for the promise gate, one comma, the answers to the final reviews). "Hits" are the lines the patterns found; "read" are those read by eye. Where "read" is smaller, the common form was sampled or only sorted by script.
 
 #### tr
 
@@ -370,7 +370,7 @@ One reader per language wrote the new texts for the changed English lines, repai
 | "in time with the click" as "together with a click" | 437 | 84 | 5 | ♩=70'te bütün alkışların en az %75'i klikle aynı anda. -> ♩=70'te bütün alkışların en az %75'i kliğe göre zamanında. |
 | seen on the way | 1 | 1 | 1 | Sustan sonra hızlanıyorsun. Tuşlara geçmeden sayarak vur. Ölçü başında yeniden başla. -> Sustan sonra hızlanıyorsun. Tuşlara dokunmadan önce sayımı sesli söyle ve elinle vur. Ölçü başında yeniden başla. |
 
-Changed texts: 206. Second reader: 206 read, 9 corrected, 4 of these faults of meaning.
+Texts in the repair file: 206. Different lesson texts that no longer read as in the base, with everything a script changed or carried over: 536. Second reader: 206 read, 9 corrected, 4 of these faults of meaning.
 
 #### de
 
@@ -398,7 +398,7 @@ Changed texts: 206. Second reader: 206 read, 9 corrected, 4 of these faults of m
 | one form for "Checklist:", "On the pitch line:" and the flat pitch line | 164 | 164 | 2 | Die Tonhöhenlinie blieb flach -> Die Tonhöhenlinie blieb gerade |
 | seen on the way | 49 | 49 | 12 | deutlich leiser als dein mittleres do -> deutlich leiser als dein mittellautes do |
 
-Changed texts: 322, 257 of them for changed English lines (two more, `pno-s2-m08-12`, by the second reader). Second reader: 324 read, 6 corrected, 0 of these faults of meaning.
+Texts in the repair file: 322, 257 of them for changed English lines (two more, `pno-s2-m08-12`, by the second reader). Different lesson texts that no longer read as in the base, with everything a script changed or carried over: 392. Second reader: 324 read, 6 corrected, 0 of these faults of meaning.
 
 #### fr
 
@@ -414,7 +414,7 @@ Changed texts: 322, 257 of them for changed English lines (two more, `pno-s2-m08
 | 'comme écrit(e)' as a copy of 'as written' | 12 | 12 | 4 | ...s huit mesures à ♩=60 avec les voyelles comme écrites. Respire après les mesures 2, 4 et 6. Travaill... -> ...s huit mesures à ♩=60 avec les voyelles telles qu'elles sont écrites. Respire après les mesures 2, 4... |
 | seen on the way | 139 | 139 | 8 | Grandis moins dans la montée. Chante le la légèrement et laisse-le résonner plutôt que de le pousser. -> Enfle moins le son dans la montée. Chante le la légèrement et laisse-le résonner plutôt que de le pousser. |
 
-Changed texts: 333, 257 of them for changed English lines (two more, `pno-s2-m08-12`, by the second reader). Second reader: 335 read, 8 corrected, 0 of these faults of meaning.
+Texts in the repair file: 333, 257 of them for changed English lines (two more, `pno-s2-m08-12`, by the second reader). Different lesson texts that no longer read as in the base, with everything a script changed or carried over: 399. Second reader: 335 read, 8 corrected, 0 of these faults of meaning.
 
 #### it
 
@@ -430,7 +430,7 @@ Changed texts: 333, 257 of them for changed English lines (two more, `pno-s2-m08
 | 'the attempt that counts' written as 'tentativo contato' | 44 | 44 | 2 | Ho cantato il tentativo contato senza guardare la linea. -> Ho cantato il tentativo che conta senza guardare la linea. |
 | seen on the way | 56 | 56 | 27 | Nota diversa, ♭3 un semitono alto. -> Nota diversa, ♭3 un semitono sopra. |
 
-Changed texts: 494, 257 of them for changed English lines (two more, `pno-s2-m08-12`, by the second reader). Second reader: 496 read, 8 corrected, 0 of these faults of meaning.
+Texts in the repair file: 494, 257 of them for changed English lines (two more, `pno-s2-m08-12`, by the second reader). Different lesson texts that no longer read as in the base, with everything a script changed or carried over: 573. Second reader: 496 read, 8 corrected, 0 of these faults of meaning.
 
 #### es-419
 
@@ -448,7 +448,7 @@ Changed texts: 494, 257 of them for changed English lines (two more, `pno-s2-m08
 | 'pitch line' in two wordings | 47 | 47 | 2 | Crece menos. Deja que el crescendo llegue solo a la mitad de tu f hasta que la línea de afinación quede plana. -> Crece menos. Deja que el crescendo llegue solo a la mitad de tu f hasta que la línea de altura quede plana. |
 | seen on the way | 24 | 24 | 10 | Las notas tardías se agrupan alrededor de las barras de compás. Repite en ciclo los dos compases donde ocurrió el tropiezo a ♩=50 y luego vuelve a unir la pieza. -> Las notas tardías se agrupan alrededor de las barras de compás. Repite en bucle los dos compase |
 
-Changed texts: 491, 257 of them for changed English lines (two more, `pno-s2-m08-12`, by the second reader). Second reader: 493 read, 4 corrected, 0 of these faults of meaning.
+Texts in the repair file: 491, 257 of them for changed English lines (two more, `pno-s2-m08-12`, by the second reader). Different lesson texts that no longer read as in the base, with everything a script changed or carried over: 569. Second reader: 493 read, 4 corrected, 0 of these faults of meaning.
 
 #### pt-BR
 
@@ -465,7 +465,7 @@ Changed texts: 491, 257 of them for changed English lines (two more, `pno-s2-m08
 | two words for one thing in the same or neighbouring lessons (carol, downstroke, published lesson, art song) | 317 | 233 | 18 | Cante primeiro apenas os compassos 1–8 a ♩=55, depois os compassos 9–19, depois a canção natalina inteira. -> Cante primeiro apenas os compassos 1–8 a ♩=55, depois os compassos 9–19 e então o cântico inteiro. |
 | seen on the way | 3 | 3 | 3 | A culminante é o seu f confortável, nunca um grito. Não force a nota aguda para soar mais forte; cante-a com liberdade e deixe a forma fazer o trabalho. -> O ponto culminante é o seu f confortável, nunca um grito. Não force a nota aguda para soar mais forte; c |
 
-Changed texts: 378, 257 of them for changed English lines (two more, `pno-s2-m08-12`, by the second reader). Second reader: 380 read, 6 corrected, 1 of these faults of meaning.
+Texts in the repair file: 378, 257 of them for changed English lines (two more, `pno-s2-m08-12`, by the second reader). Different lesson texts that no longer read as in the base, with everything a script changed or carried over: 455. Second reader: 380 read, 6 corrected, 1 of these faults of meaning.
 
 #### pl
 
@@ -481,7 +481,7 @@ Changed texts: 378, 257 of them for changed English lines (two more, `pno-s2-m08
 | shoulders called "ramiona" (arms) instead of "barki" | 90 | 90 | 25 | Ramiona i nadgarstki pozostają rozluźnione. -> Barki i nadgarstki pozostają rozluźnione. |
 | seen on the way | 171 | 171 | 18 | Odtwórz dźwięk ponownie i pozwól mu osiąść nieco niżej. Utrzymuj łatwą głośność; naciskanie zwykle podnosi wysokość dźwięku. -> Odtwórz dźwięk ponownie i pozwól mu osiąść nieco niżej. Utrzymuj swobodną głośność; forsowanie zwykle podnosi wysokość dźwięku. |
 
-Changed texts: 317, 257 of them for changed English lines (two more, `pno-s2-m08-12`, by the second reader). Second reader: 319 read, 8 corrected, 2 of these faults of meaning.
+Texts in the repair file: 317, 257 of them for changed English lines (two more, `pno-s2-m08-12`, by the second reader). Different lesson texts that no longer read as in the base, with everything a script changed or carried over: 393. Second reader: 319 read, 8 corrected, 2 of these faults of meaning.
 
 #### id
 
@@ -495,7 +495,7 @@ Changed texts: 317, 257 of them for changed English lines (two more, `pno-s2-m08
 | level or matching said as "sejajar" with no word for what it is parallel to | 36 | 36 | 3 | Daguku tetap sejajar pada nada rendah. -> Daguku tetap lurus pada nada rendah. |
 | seen on the way | 9 | 9 | 4 | Bagian 3: satu chorus 12 birama pada ♩=80, dengan nada dari tangga nada blues: 1, ♭3, 4, ♭5, 5, dan ♭7. Bagian ini adalah pemeriksaan mandiri. -> Bagian 3: satu chorus 12 birama pada ♩=80, dengan nada dari tangga nada blues: 1, ♭3, 4, ♭5, 5, dan ♭7. Bagian ini |
 
-Changed texts: 383, 257 of them for changed English lines (two more, `pno-s2-m08-12`, by the second reader). Second reader: 385 read, 10 corrected, 1 of these faults of meaning.
+Texts in the repair file: 383, 257 of them for changed English lines (two more, `pno-s2-m08-12`, by the second reader). Different lesson texts that no longer read as in the base, with everything a script changed or carried over: 462. Second reader: 385 read, 10 corrected, 1 of these faults of meaning.
 
 #### hi
 
@@ -509,7 +509,7 @@ Changed texts: 383, 257 of them for changed English lines (two more, `pno-s2-m08
 | wrong postposition with a verb of blending or matching | 725 | 651 | 4 | आप लक्ष्य से आगे सरक गए। सरक का अंत धीमा करें और जब वह संदर्भ से घुल जाए तब रुकें। -> आप लक्ष्य से आगे सरक गए। सरक का अंत धीमा करें और जब वह संदर्भ में घुल जाए तब रुकें। |
 | seen on the way | 31 | 31 | 4 | यह लाइन इस मॉड्यूल की तीन कुशलताओं को चेकपॉइंट (♩=80) से धीमे टेम्पो पर जोड़ती है: गर्दन पर खिसकाए गए A आकार के मेजर, माइनर और सातवें बार कॉर्ड। -> यह लाइन इस मॉड्यूल की तीन कुशलताओं को चेकपॉइंट (♩=80) से धीमे टेम्पो पर जोड़ती है: नेक पर खिसकाए गए A आकृति वाले |
 
-Changed texts: 349, 257 of them for changed English lines (two more, `pno-s2-m08-12`, by the second reader). Second reader: 351 read, 10 corrected, 0 of these faults of meaning.
+Texts in the repair file: 349, 257 of them for changed English lines (two more, `pno-s2-m08-12`, by the second reader). Different lesson texts that no longer read as in the base, with everything a script changed or carried over: 428. Second reader: 351 read, 10 corrected, 0 of these faults of meaning.
 
 #### ja
 
@@ -531,7 +531,7 @@ Changed texts: 349, 257 of them for changed English lines (two more, `pno-s2-m08
 | adjective and note name put together without grammar (高い音ソ) | 59 | 59 | 1 | 高い音ソをねらい、下りは自然についてくるようにしましょう。ランは、最高音のあとの音で最も急ぎがちです。 -> 最高音のソをねらい、下りは自然についてくるようにしましょう。ランは、最高音のあとの音で最も急ぎがちです。 |
 | seen on the way: pitch line under other names (ピッチのライン, ピッチの線, 音高の軌跡) and the over-polite ご自分 | 4 | 4 | 4 | 音はそのままにして、口の形だけを動かします。画面ではピッチのラインが平らなままになるはずです。 -> 音はそのままにして、口の形だけを動かします。画面では音の高さの線が平らなままになるはずです。 |
 
-Changed texts: 453, 257 of them for changed English lines (two more, `pno-s2-m08-12`, by the second reader). Second reader: 455 read, 8 corrected, 2 of these faults of meaning.
+Texts in the repair file: 453, 257 of them for changed English lines (two more, `pno-s2-m08-12`, by the second reader). Different lesson texts that no longer read as in the base, with everything a script changed or carried over: 534. Second reader: 455 read, 8 corrected, 2 of these faults of meaning.
 
 #### ko
 
@@ -551,7 +551,7 @@ Changed texts: 453, 257 of them for changed English lines (two more, `pno-s2-m08
 | particle 로 on a chord row reads as the result of the change | 60 | 60 | 1 | I–IV–V로 -> I–IV–V를 따라 |
 | seen on the way | 15 | 15 | 7 | 조금 낮음 -> 조금 낮아요 |
 
-Changed texts: 386, 257 of them for changed English lines (two more, `pno-s2-m08-12`, by the second reader). Second reader: 388 read, 15 corrected, 2 of these faults of meaning.
+Texts in the repair file: 386, 257 of them for changed English lines (two more, `pno-s2-m08-12`, by the second reader). Different lesson texts that no longer read as in the base, with everything a script changed or carried over: 458. Second reader: 388 read, 15 corrected, 2 of these faults of meaning.
 
 #### zh-Hans
 
@@ -567,7 +567,7 @@ Changed texts: 386, 257 of them for changed English lines (two more, `pno-s2-m08
 | the line on screen called 旋律 (melody) when it is not the melody | 161 | 161 | 10 | 第 1 小节以一个由三个音组成的和弦开始（G3、B3、D4）；Ostinato 版本只保留低音 G3。在第 25、26 和 29 小节，左手有两个声部：屏幕上的旋律列出每个音的起音位置，没有两个音同时起音。 -> 第 1 小节以一个由三个音组成的和弦开始（G3、B3、D4）；Ostinato 版本只保留低音 G3。在第 25、26 和 29 小节，左手有两个声部：屏幕上的左手声部线列出每个音的起音位置，没有两个音同时起音。 |
 | seen on the way | 3 | 3 | 3 | 跳过一个音后回到 1，能看出你的主音是否保持不变。 -> 跳进之后回到 1，能看出你的主音是否保持不变。 |
 
-Changed texts: 369, 257 of them for changed English lines (two more, `pno-s2-m08-12`, by the second reader). Second reader: 371 read, 9 corrected, 2 of these faults of meaning.
+Texts in the repair file: 369, 257 of them for changed English lines (two more, `pno-s2-m08-12`, by the second reader). Different lesson texts that no longer read as in the base, with everything a script changed or carried over: 449. Second reader: 371 read, 9 corrected, 2 of these faults of meaning.
 
 #### ar
 
@@ -585,15 +585,19 @@ Changed texts: 369, 257 of them for changed English lines (two more, `pno-s2-m08
 | slip as انزلق, the word for a slide | 90 | 90 | 7 | واصلت حين انزلقت نغمة. -> واصلت حين فلتت نغمة. |
 | seen on the way | 3 | 3 | 3 | كانت خطوة التمبو كبيرة حالياً. ارجع 5 واعزف الخطوة مرتين أخريين. -> كانت خطوة التمبو أكبر من اللازم. ارجع 5 واعزف الخطوة مرتين أخريين. |
 
-Changed texts: 366, 257 of them for changed English lines (two more, `pno-s2-m08-12`, by the second reader). Second reader: 368 read, 15 corrected, 10 of these faults of meaning.
+Texts in the repair file: 366, 257 of them for changed English lines (two more, `pno-s2-m08-12`, by the second reader). Different lesson texts that no longer read as in the base, with everything a script changed or carried over: 443. Second reader: 368 read, 15 corrected, 10 of these faults of meaning.
 
-Together: 4847 changed texts in 13 languages; the second readers corrected 116, 24 of them faults of meaning.
+Together: 4847 texts in the repair files of 13 languages, and 6091 different lesson texts that no longer read as in the base (English: 335); the second readers corrected 116, 24 of them faults of meaning.
+
+### The two final reviews
+
+Two fresh readers then read the difference without changing anything. The first read every changed English and Turkish line and found one fault of meaning: `voc-s3-m14-08` spoke of "the only breath mark", while the screen draws a small comma at every phrase end; the lesson now speaks of the marks. It also named four Turkish lines with the word for hitting where the lesson says strumming, and seven error lines with the label "Checklist:" in lessons whose list has no such item. All are repaired, the label and the breath marks in all 14 languages. The second ran scripts over the 12 other languages and read 225 texts in de, it, es-419, pl and ja by eye; it found no fault in them and asked for corrections of this record, which are made. Both then read the lines changed after them: nothing left in English and Turkish, one capital letter in Japanese, repaired. The lines changed after the reviews are not in the table of kinds above.
 
 ### What this does and does not show
 
 - Our own reading sessions wrote, searched and read all of this. No outside person and no native speaker took part, and none is claimed.
 - The search finds the kinds of fault the three samples showed. A kind nobody has named is not searched. The repaired state has no sample number: there is no fourth draw.
-- Where a kind had very many hits, the common form was read as a sample; the table says how many lines were read. Some long lines were read cut off in the search lists; the changed texts themselves were read whole by the second reader.
+- Where a kind had very many hits, the common form was read as a sample or only sorted by script; the table says how many lines were read. Some long lines were read cut off in the search lists; the texts on the sheet of the second reader were there in full.
 - "Repaired" can count one text under two kinds, so the numbers of a language do not add up to its changed texts.
 - Not changed, because they are sentences of the app and not of a lesson: a few labels still use another word than the lessons (for example the loop and the self-check list in es-419, the pitch line in de and pl, "Romen sayısı" in the older Turkish guitar course).
 - The Turkish titles of the checkpoint lessons still say "geçişi" where the texts now say "geçiş dersi".

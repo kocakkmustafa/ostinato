@@ -53,7 +53,7 @@
       "error": { "en": "Different chord: string 5 also heard.", "tr": "Farklı akor: 5. tel de duyuldu." },
       "fix": {
         "en": "The strum starts on string 5. Rest the pick on string 4 first, then strum down from there.",
-        "tr": "Vuruş 5. telden başlıyor. Önce penayı 4. tele koy, sonra oradan aşağı vur."
+        "tr": "Vuruş 5. telden başlıyor. Önce penayı 4. tele koy, sonra oradan aşağı tara."
       }
     },
     {

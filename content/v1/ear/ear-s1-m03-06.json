@@ -58,7 +58,7 @@
       }
     },
     {
-      "error": { "en": "Checklist: you clapped on a rest.", "tr": "Kontrol listesi: susta alkışladın." },
+      "error": { "en": "You clapped on a rest.", "tr": "Susta alkışladın." },
       "fix": {
         "en": "Whisper 'sh' on each rest; it keeps your hands still.",
         "tr": "Her susta fısıltıyla 'şş' de; ellerin böylece durur."

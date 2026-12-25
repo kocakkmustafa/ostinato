@@ -68,8 +68,8 @@
     },
     {
       "error": {
-        "en": "Checklist: the f bars are hardly louder than the p bars.",
-        "tr": "Kontrol listesi: f ölçüleri p ölçülerinden pek daha gür değil."
+        "en": "The f bars are hardly louder than the p bars.",
+        "tr": "f ölçüleri p ölçülerinden pek daha gür değil."
       },
       "fix": {
         "en": "Make bars 1–2 and 7–8 softer rather than pushing bars 4–5.",

@@ -59,7 +59,7 @@
       }
     },
     {
-      "error": { "en": "Checklist: the sound goes on during the rest.", "tr": "Kontrol listesi: susta ses sürüyor." },
+      "error": { "en": "The sound goes on during the rest.", "tr": "Susta ses sürüyor." },
       "fix": {
         "en": "Loop bars 5–8 alone at ♩=70. Ease the fretting fingers and bring the palm down at each stop.",
         "tr": "♩=70'te yalnız 5–8. ölçüleri döngüle. Her durakta sol el parmaklarını gevşet ve avucu tellere indir."

@@ -272,6 +272,7 @@ Not shown to anybody, and so not in the table: `pass.text`, `commonErrors`, `ada
 | M5 | Read the passage the screen shows. | s3-m14-08 +4 |
 | M3 | The app moves the lesson into your personal key. | s3-m14-09 +4 |
 | M5 | The screen shows the words under the notes with the breath marks. | s3-m14-09 +1 |
+| M5 | The small commas on the screen show places to breathe. | s3-m14-08 |
 | M1 | Sings four short original phrases and ends each one gently, with the last note within 35 cents. | s3-m14-10 |
 | H9 | A note that needs a push, a lifted chin or a tight throat is outside your range today. | s4-m15-01 |
 | M8 | The app never scores how high or how low you go, and it does not sort voices into types. | s4-m15-01 |
