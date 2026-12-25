@@ -30,7 +30,58 @@ def lesson(notes=NOTES, result=RESULT, end=True, **more):
     return "".join(f"     1.0 I flutter : OSTINATO_LESSON {json.dumps(r, separators=(',', ':'))}\n" for r in records)
 
 
+def heard(half=None, whole=None, end=True):
+    records = [{"k": "half", "phase": "finished", "correct": 4, "differentNote": 0, "couldNotHear": 4,
+                "accuracy": "Accuracy Not measured", "why": "Too little was heard.", "corrections": [], **(half or {})},
+               {"k": "clean", "phase": "finished", "correct": 8, "differentNote": 0, "couldNotHear": 0,
+                "accuracy": "Accuracy 100%", "why": None, "corrections": [], **(whole or {})}]
+    return "".join(f"OSTINATO_HEARD {json.dumps(r, separators=(',', ':'))}\n" for r in records + [{"k": "end"}] * end)
+
+
+def runs(change=(), end=True):
+    records = [{"k": "run", "n": n, "held": 60, "phase": "running", "why": None, "notJudged": 0} for n in (1, 2, 3)] + [
+        {"k": "leave", "phase": "running"}, {"k": "back", "phase": "paused", "why": None},
+        {"k": "on", "held": 60, "phase": "running", "why": None, "notJudged": 0}]
+    for at, new in change:
+        records[at] = {**records[at], **new}
+    return "".join(f"OSTINATO_RUNS {json.dumps(r, separators=(',', ':'))}\n" for r in records + [{"k": "end"}] * end)
+
+
 class VerdictTest(unittest.TestCase):
+    def test_practices_that_go_on(self):
+        self.assertEqual(desk.runs_verdict(runs()), (
+            desk.PASS, "60, 60, 60 s, background: paused, then 60 s; notes not judged: 0, 0, 0"))
+        ended = {"held": 12, "phase": "failed", "why": "clock_jump"}
+        for text, wanted, words in [
+                (runs(end=False), desk.INCOMPLETE, "no whole log"),
+                ('OSTINATO_RUNS {"k":"failed","error":"x"}\n', desk.INCOMPLETE, "broke off: x"),
+                (runs([(3, {"phase": "failed"})]), desk.INCOMPLETE, "over before"),
+                (runs([(1, ended)]), desk.FAIL, "run 2 ended by itself after 12 s (failed, clock_jump)"),
+                (runs([(4, {"phase": "running"})]), desk.FAIL, "it is running"),
+                (runs([(5, ended)]), desk.FAIL, "after the background ended by itself")]:
+            code, seen = desk.runs_verdict(text)
+            self.assertEqual(code, wanted, seen)
+            self.assertIn(words, seen)
+
+    def test_half_heard_and_whole(self):
+        code, seen = desk.heard_verdict(heard())
+        self.assertEqual(code, desk.PASS)
+        self.assertIn("Accuracy 100%", seen)
+        for text, wanted, words in [
+                (heard(end=False), desk.INCOMPLETE, "no whole log"),
+                ('OSTINATO_HEARD {"k":"failed","error":"x"}\n', desk.INCOMPLETE, "broke off: x"),
+                (heard(half={"couldNotHear": 0}), desk.INCOMPLETE, "did not play it as planned"),
+                (heard(whole={"couldNotHear": 1}), desk.INCOMPLETE, "did not play it as planned"),
+                (heard(half={"accuracy": "Accuracy 50%"}), desk.FAIL, "50%"),
+                (heard(half={"accuracy": None}), desk.FAIL, "half heard shows"),
+                (heard(half={"why": None}), desk.FAIL, "does not say"),
+                (heard(half={"corrections": ["result-early-late"]}), desk.FAIL, "corrects: result-early-late"),
+                (heard(whole={"accuracy": "Accuracy Not measured"}), desk.FAIL, "has no result"),
+                (heard(whole={"corrections": ["listen-try-fix-card"]}), desk.FAIL, "closed card")]:
+            code, seen = desk.heard_verdict(text)
+            self.assertEqual(code, wanted, seen)
+            self.assertIn(words, seen)
+
     def test_a_lesson(self):
         self.assertEqual(desk.lesson_verdict(lesson(), new=False), (desk.PASS, "49 notes heard, last run finished"))
         self.assertEqual(desk.lesson_verdict(lesson(end=False), new=False)[0], desk.INCOMPLETE)
@@ -162,6 +213,14 @@ elif args[0] == "uninstall":
     here.unlink()
 elif args[:2] == ["shell", "pidof"]:
     sys.exit(0 if not (state / "dead").exists() else 1)
+elif args[:2] == ["shell", "nproc"]:
+    print(2)
+elif args[:2] == ["shell", "cat"]:
+    print("MemTotal:        2048000 kB")
+elif args[:3] == ["shell", "dumpsys", "meminfo"]:
+    print("           TOTAL PSS:   312345            TOTAL RSS:   400000")
+elif args[:3] == ["shell", "dumpsys", "gfxinfo"]:
+    print("Janky frames: 12 (3.00%)")
 elif args[0] == "exec-out":
     sys.stdout.write("picture")
 elif args[:2] == ["logcat", "-d"]:
@@ -273,6 +332,29 @@ class RoundTest(unittest.TestCase):
         self.assertEqual(self.round("trial", "--android", "emulator-5554", "--app", f"android-trial={app}"), 3)
         self.assertNotIn("adb shell am force-stop com.yulalab.ostinato", self.calls())
 
+    def test_the_made_up_guitar_leaves_the_normal_app_open(self):
+        app = self.log("a.apk", 'OSTINATO_GUITAR {"k":"ready"}\n')
+        self.assertEqual(self.round("guitar", "--android", "emulator-5554", "--app", f"android-guitar={app}"), 3)
+        self.assertNotIn("adb shell am force-stop com.yulalab.ostinato", self.calls())
+
+    def test_the_app_is_taken_away_and_brought_back(self):
+        app = self.log("a.apk", runs())
+        self.assertEqual(self.round("runs", "--android", "emulator-5554", "--app", f"android-runs={app}"), 0)
+        calls = self.calls()
+        grant = calls.index("adb shell pm grant com.yulalab.ostinato android.permission.RECORD_AUDIO")
+        start = "com.yulalab.ostinato/.MainActivity"
+        first, gone = calls.index(f"adb shell am start -W -n {start}"), calls.index("adb shell input keyevent KEYCODE_HOME")
+        self.assertLess(grant, first)
+        self.assertLess(gone, calls.index(f"adb shell am start -n {start}"))
+        self.assertIn("2 cores, 2048000 kB; app 312345 kB, janky frames 12 (3.00%)", self.result())
+        self.assertEqual((self.dir / "out/android-runs-back.png").read_text(), "picture")
+
+    def test_half_and_whole_with_a_picture_each(self):
+        app = self.log("a.apk", heard())
+        self.assertEqual(self.round("heard", "--android", "emulator-5554", "--app", f"android-heard={app}"), 0)
+        for name in ("half", "whole"):
+            self.assertEqual((self.dir / f"out/android-heard-{name}.png").read_text(), "picture")
+
     def test_speed_uses_the_scripts_that_are_there(self):
         app = self.log("a.apk", "")
         ran = mock.Mock(returncode=0, stderr="")
@@ -303,10 +385,15 @@ class RoundTest(unittest.TestCase):
         """A renamed line in an app would let the script wait for nothing."""
         ends = {k: v[0] for k, v in desk.ENDS.items()}
         text = {k: (ROOT / k).read_text(encoding="utf-8") for k in (
-            "tool/course_trial/panel.dart", "tool/judge_compare/lesson_run.dart", "tool/judge_compare/bench.dart",
+            "tool/course_trial/panel.dart", "tool/guitar/app.dart", "tool/heard_check/run.dart", "tool/practice_runs/runs.dart", "tool/judge_compare/lesson_run.dart", "tool/judge_compare/bench.dart",
             "tool/piano_pilot/pilot.dart", "tool/piano_pilot_probe.dart")}
         ready = re.search(r"trialReady = '(.*)';", text["tool/course_trial/panel.dart"])[1]
         self.assertRegex(ready, ends["trial"])
+        self.assertIn("runsTag = 'OSTINATO_RUNS'", text["tool/practice_runs/runs.dart"])
+        self.assertIn("{'k': 'end'}", text["tool/practice_runs/runs.dart"])
+        self.assertRegex(text["tool/guitar/app.dart"], ends["guitar"])
+        self.assertIn("heardTag = 'OSTINATO_HEARD'", text["tool/heard_check/run.dart"])
+        self.assertIn("{'k': 'end'}", text["tool/heard_check/run.dart"])
         self.assertIn("lessonTag = 'OSTINATO_LESSON'", text["tool/judge_compare/lesson_run.dart"])
         self.assertIn("{'k': 'end'}", text["tool/judge_compare/lesson_run.dart"])
         self.assertIn("'k': 'end'", text["tool/judge_compare/bench.dart"])

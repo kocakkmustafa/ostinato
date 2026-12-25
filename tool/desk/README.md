@@ -4,6 +4,7 @@
 python3 tool/desk/desk.py speed --android emulator-5554 --ios <simulator id> --out <new folder>
 ```
 `speed` (O2-113), `judge` (O2-145 and O2-168), `piano` (O2-165), `voice` (O2-157, no device),
+`runs` (O2-067, O2-065: does a practice go on), `heard` (O2-070), `guitar` (O2-079, O2-096, O2-143, the app by hand with a made-up guitar),
 `trial` (O2-155, O2-158, O2-162, O2-164: the closed courses to try by hand). One system alone is
 allowed. The result is `RESULT.md` in the new folder, beside the logs, the tables and the pictures.
 
@@ -25,7 +26,8 @@ allowed. The result is `RESULT.md` in the new folder, beside the logs, the table
   with its data only with `--wipe`.
 - It builds from a clean worktree with 25 GB free. To measure a package that is there already:
   `--app <part>=<path>` (`android-speed`, `ios-speed`, `android-bench`, `android-lesson`, `android-new`,
-  the same with `ios-`, `android-piano`, `ios-piano`, `android-trial`, `ios-trial`).
+  the same with `ios-`, `android-piano`, `ios-piano`, `android-runs`, `ios-runs`, `android-heard`, `ios-heard`, `android-guitar`, `ios-guitar`,
+  `android-trial`, `ios-trial`).
 - Never a release build. Afterwards one ordinary `flutter build` before anything is archived in Xcode.
 
 ## What a build changes, and what is put back
@@ -38,6 +40,19 @@ allowed. The result is `RESULT.md` in the new folder, beside the logs, the table
 - `judge` runs three parts on each system: the bench, a lesson that plays itself until 48 notes were
   heard with both judges, and the same lesson judged in the new way, with a picture of the result; in
   the new way no note may have been answered by the Dart judge instead. Then `decide.py`.
+- `runs` uses the real microphone and click: three practices of 60 s, then one that the script takes to
+  the background for ten seconds. None may end by itself, the last has to wait paused and go on after
+  "Continue". For the slow phone start the emulator with `-cores 2 -memory 2048`: the result names the
+  cores and the memory it saw. A changed sound input is not tried: no command can do that.
+- `heard` plays one lesson twice by itself: with every second note missing (the page may show no
+  number about the playing, no correction, and says that too little was heard) and whole (a result).
+  It reads the words off the result page and takes a picture of both.
+- `guitar` is the normal app in debug with the made-up guitar (`OSTINATO_FAKE_MIC=1`), the welcome
+  done and no server: start any timed lesson by hand and it plays along, one note in eight wrong and
+  one missing. One bar of `gtr-s1-m02-02` is stored as left over from yesterday, so the stage offers
+  it "from memory" at once, without changing the date of the device. The button TRIAL opens any
+  guitar or ear lesson in the library itself; only on that page the lessons before it count as passed,
+  nothing of it is stored, and the lesson keeps its real state. The device's own microphone is not used, so it proves nothing about listening.
 - `trial` ends with the app open. The violet button TRIAL (it can be moved) opens every voice and piano
   lesson without locks, counts the lesson about stop signals as passed, connects a virtual keyboard with
   eight keys, and hides for 20 seconds for a picture. No account, no server.

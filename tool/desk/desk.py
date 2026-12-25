@@ -5,6 +5,9 @@
   desk.py judge --android emulator-5554 --ios <simulator id> --out <new folder>   O2-145, O2-168
   desk.py piano --android emulator-5554 --ios <simulator id> --out <new folder>   O2-165
   desk.py voice --data vocadito.zip --out <new folder>                            O2-157, no device
+  desk.py runs --android emulator-5554 --ios <simulator id> --out <new folder>    O2-067, O2-065
+  desk.py heard --android emulator-5554 --ios <simulator id> --out <new folder>   O2-070
+  desk.py guitar --android emulator-5554 --ios <simulator id> --out <new folder>  O2-079, 096, 143, by hand
   desk.py trial --android emulator-5554 --ios <simulator id> --out <new folder>   O2-155, 158, 162, 164
 
 It builds (or takes a package: --app <part>=<path>), installs, starts, follows the log and holds the
@@ -83,6 +86,12 @@ PARTS = {
                    ("OSTINATO_RUST_JUDGE=true",) + FAKE)],
     "piano": [Part("android-piano", "android", "debug", "tool/piano_pilot_probe.dart"),
               Part("ios-piano", "ios", "debug", "tool/piano_pilot_probe.dart", keyboard=True)],
+    "runs": [Part("android-runs", "android", "debug", "tool/practice_runs/app.dart"),
+             Part("ios-runs", "ios", "debug", "tool/practice_runs/app.dart")],
+    "heard": [Part("android-heard", "android", "debug", "tool/heard_check/app.dart", FAKE),
+              Part("ios-heard", "ios", "debug", "tool/heard_check/app.dart", FAKE)],
+    "guitar": [Part("android-guitar", "android", "debug", "tool/guitar/app.dart", FAKE),
+               Part("ios-guitar", "ios", "debug", "tool/guitar/app.dart", FAKE)],
     "trial": [Part("android-trial", "android", "debug", "tool/course_trial/app.dart",
                    ("OSTINATO_COURSE_TRIAL=true",), lessons=True),
               Part("ios-trial", "ios", "debug", "tool/course_trial/app.dart",
@@ -94,6 +103,9 @@ ENDS = {
     "lesson": (r'OSTINATO_LESSON \{"k":"(end|failed)"', 1800),
     "new": (r'OSTINATO_LESSON \{"k":"(end|failed)"', 1800),
     "piano": (r"PIANO_PILOT DONE passed=\d+ failed=\d+", 1500),
+    "runs": (r'OSTINATO_RUNS \{"k":"(end|failed)"', 900),
+    "heard": (r'OSTINATO_HEARD \{"k":"(end|failed)"', 900),
+    "guitar": (r'OSTINATO_GUITAR \{"k":"ready"', 300),
     "trial": (r'OSTINATO_TRIAL \{"k":"ready"', 300),
 }
 
@@ -278,6 +290,20 @@ class Android:
     def alive(self):
         return subprocess.run([*self.adb, "shell", "pidof", PACKAGE], capture_output=True).returncode == 0
 
+    def allow_microphone(self):
+        sh(*self.adb, "shell", "pm", "grant", PACKAGE, "android.permission.RECORD_AUDIO")
+
+    def leave(self):
+        sh(*self.adb, "shell", "input", "keyevent", "KEYCODE_HOME")
+
+    def facts(self):
+        """What STEPS 4 of O2-067 asks to be written down; no limit exists for it."""
+        shell = lambda *cmd: sh(*self.adb, "shell", *cmd)
+        first = lambda pattern, text: (re.search(pattern, text) or [None, "?"])[1]
+        return (f"{shell('nproc').strip()} cores, {first(r'MemTotal: *([0-9]+ kB)', shell('cat', '/proc/meminfo'))}; "
+                f"app {first(r'TOTAL(?: PSS:)? +([0-9]+)', shell('dumpsys', 'meminfo', PACKAGE))} kB, "
+                f"janky frames {first(r'Janky frames: *(.+)', shell('dumpsys', 'gfxinfo', PACKAGE)).strip()}")
+
     def picture(self, file):
         file.write_bytes(sh(*self.adb, "exec-out", "screencap", "-p", binary=True))
 
@@ -321,6 +347,15 @@ class Ios:
     def alive(self):
         return self.console.poll() is None
 
+    def allow_microphone(self):
+        sh(*self.simctl, "privacy", self.id, "grant", "microphone", PACKAGE)
+
+    def leave(self):
+        sh(*self.simctl, "launch", self.id, "com.apple.Preferences")
+
+    def facts(self):
+        return ""
+
     def picture(self, file):
         sh(*self.simctl, "io", self.id, "screenshot", file)
 
@@ -331,20 +366,26 @@ class Ios:
         sh(*self.simctl, "launch", self.id, PACKAGE)
 
 
-def follow(device, log, end, limit, picture=None, step=3):
-    """The whole log up to the app's last line. [picture]: (line it waits for, file)."""
+def away(device):
+    """The app goes to the background for ten seconds."""
+    device.leave()
+    time.sleep(10)
+    device.open()
+
+
+def follow(device, log, end, limit, moments=(), step=3):
+    """The whole log up to the app's last line. [moments]: (line it waits for, what is done then) each."""
     with device.started(log) as text:
-        until, taken = time.time() + limit, False
+        until, waiting = time.time() + limit, list(moments)
         while time.time() < until:
             time.sleep(step)
             alive = device.alive()
             now = text()
-            if picture and not taken and re.search(picture[0], now):
-                device.picture(picture[1])
-                taken = True
+            while waiting and re.search(waiting[0][0], now):
+                waiting.pop(0)[1]()
             if re.search(end, now):
-                if picture and not taken:
-                    raise Stop("the app ended before the picture was taken")
+                if waiting:
+                    raise Stop("the app ended before its picture was taken or it was taken away")
                 return now
             if not alive:
                 raise Stop(f"the app ended by itself: {log.name}")
@@ -381,6 +422,53 @@ def lesson_verdict(text, new):
         seen += f", {result['fallbacks']} answered by Dart instead"
         return (FAIL if result["fallbacks"] else PASS), seen
     return PASS, seen
+
+
+def runs_verdict(text):
+    """O2-067: no practice ends by itself; after the background it waits for the learner and then goes on."""
+    records = said(text, "OSTINATO_RUNS")
+    by = {r["k"]: r for r in records}
+    if "failed" in by:
+        return INCOMPLETE, f"the runs broke off: {by['failed']['error']}"
+    runs = [r for r in records if r["k"] == "run"]
+    if len(runs) != 3 or not {"leave", "back", "on", "end"} <= by.keys():
+        return INCOMPLETE, "the runs have no whole log"
+    if by["leave"]["phase"] != "running":
+        return INCOMPLETE, "the practice was over before the app was taken away"
+    wrong = [f"{name} ended by itself after {r['held']} s ({r['phase']}, {r['why']})"
+             for name, r in [*((f"run {r['n']}", r) for r in runs), ("the run after the background", by["on"])]
+             if r["phase"] != "running"]
+    if by["back"]["phase"] != "paused":
+        wrong.append(f"back from the background it is {by['back']['phase']} ({by['back']['why']}), not paused")
+    seen = (f"{', '.join(str(r['held']) for r in runs)} s, background: paused, then {by['on']['held']} s; "
+            f"notes not judged: {', '.join(str(r['notJudged']) for r in runs)}")
+    return (FAIL, "; ".join(wrong)) if wrong else (PASS, seen)
+
+
+def heard_verdict(text):
+    """O2-070: half heard gives no number about the playing and no correction, the whole line gives one."""
+    records = {r["k"]: r for r in said(text, "OSTINATO_HEARD")}
+    if "failed" in records:
+        return INCOMPLETE, f"the lesson broke off: {records['failed']['error']}"
+    if not {"half", "clean", "end"} <= records.keys():
+        return INCOMPLETE, "the two runs have no whole log"
+    half, full = records["half"], records["clean"]
+    if not half["couldNotHear"] or full["couldNotHear"] or not full["correct"]:
+        return INCOMPLETE, (f"the Mac did not play it as planned: {half['couldNotHear']} notes missing in the half run, "
+                            f"{full['couldNotHear']} in the whole one. No result about the page")
+    wrong = []
+    if re.search(r"\d", half["accuracy"] or "") or not half["accuracy"]:
+        wrong.append(f"half heard shows \"{half['accuracy']}\"")
+    if not half["why"]:
+        wrong.append("half heard does not say that too little was heard")
+    if half["corrections"]:
+        wrong.append(f"half heard corrects: {', '.join(half['corrections'])}")
+    if not re.search(r"\d", full["accuracy"] or ""):
+        wrong.append(f"the whole line has no result: \"{full['accuracy']}\"")
+    if "listen-try-fix-card" in half["corrections"] + full["corrections"]:
+        wrong.append("the closed card \"listen, try, fix, repeat\" is there")
+    seen = f"half: \"{half['accuracy']}\", \"{half['why']}\"; whole: \"{full['accuracy']}\""
+    return (FAIL, "; ".join(wrong)) if wrong else (PASS, seen)
 
 
 def piano_verdict(text):
@@ -461,11 +549,25 @@ class Round:
             what = part.name.split("-")[1]
             end, limit = ENDS[what]
             log = self.out / f"{part.name}.log"
-            picture = (r'OSTINATO_LESSON \{"k":"result"', self.out / f"{part.name}.png") if what in ("new", "lesson") else None
+            if what == "runs":
+                device.allow_microphone()
+
+            def picture(name):
+                return lambda: device.picture(self.out / f"{name}.png")
+            moments = {
+                "lesson": [(r'OSTINATO_LESSON \{"k":"result"', picture(part.name))],
+                "new": [(r'OSTINATO_LESSON \{"k":"result"', picture(part.name))],
+                "heard": [(r'OSTINATO_HEARD \{"k":"half"', picture(f"{part.name}-half")),
+                          (r'OSTINATO_HEARD \{"k":"clean"', picture(f"{part.name}-whole"))],
+                "runs": [(r'OSTINATO_RUNS \{"k":"leave"', lambda: away(device)),
+                         (r'OSTINATO_RUNS \{"k":"back"', picture(f"{part.name}-back"))],
+            }.get(what, [])
             with LoadWatch() as watch:
-                text = follow(device, log, end, limit, picture)
+                text = follow(device, log, end, limit, moments)
             code, seen = self.judged(what, text)
-            if what == "trial":
+            if what == "runs" and (facts := device.facts()):
+                seen += f". {facts}"
+            if what in ("trial", "guitar"):
                 device.open()
             else:
                 device.stop()
@@ -479,6 +581,12 @@ class Round:
             return lesson_verdict(text, new=what == "new")
         if what == "piano":
             return piano_verdict(text)
+        if what == "runs":
+            return runs_verdict(text)
+        if what == "heard":
+            return heard_verdict(text)
+        if what == "guitar":
+            return NO_VERDICT, "the app stands and stays open: the made-up guitar plays whatever timed lesson is started, a bar of yesterday waits"
         if what == "trial":
             return NO_VERDICT, "the app stands and stays open: the button TRIAL opens the lessons"
         if '"k":"failed"' in text:

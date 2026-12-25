@@ -15,18 +15,20 @@ Future<NavigatorState> appNavigator({
 }
 
 NavigatorState? _find() {
-  NavigatorState? found;
-  void visit(Element e) {
-    if (found != null) return;
-    if (e is StatefulElement && e.state is NavigatorState) {
-      if (e.getInheritedWidgetOfExactType<AccountScope>() != null) {
-        found = e.state as NavigatorState;
-        return;
-      }
-    }
-    e.visitChildren(visit);
-  }
+  final at = elementUnder(
+    WidgetsBinding.instance.rootElement,
+    (e) =>
+        e is StatefulElement &&
+        e.state is NavigatorState &&
+        e.getInheritedWidgetOfExactType<AccountScope>() != null,
+  );
+  return (at as StatefulElement?)?.state as NavigatorState?;
+}
 
-  WidgetsBinding.instance.rootElement?.visitChildren(visit);
+/// The first element from [from] down that is [wanted], itself included.
+Element? elementUnder(Element? from, bool Function(Element) wanted) {
+  if (from == null || wanted(from)) return from;
+  Element? found;
+  from.visitChildren((e) => found ??= elementUnder(e, wanted));
   return found;
 }

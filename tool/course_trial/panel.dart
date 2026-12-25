@@ -26,19 +26,43 @@ Future<V1CourseCatalog> _packaged(String course) =>
 Future<void> showTrialPanel({
   Future<void> Function(Duration) wait = Future<void>.delayed,
   TrialCourse course = _packaged,
+}) => showPanel(
+  (stage) => TrialPanel(
+    stage,
+    lessonsName: 'Voice and piano lessons',
+    lessons: (_) => TrialLessons(course),
+    keyboard: true,
+  ),
+  ready: trialReady,
+  wait: wait,
+);
+
+/// Any such button; [ready] is the line the desk script waits for.
+Future<void> showPanel(
+  Widget Function(NavigatorState stage) panel, {
+  required String ready,
+  Future<void> Function(Duration) wait = Future<void>.delayed,
 }) async {
   final stage = await appNavigator(wait: wait);
-  stage.overlay!.insert(
-    OverlayEntry(builder: (_) => TrialPanel(stage, course)),
-  );
-  debugPrintSynchronously(trialReady);
+  stage.overlay!.insert(OverlayEntry(builder: (_) => panel(stage)));
+  debugPrintSynchronously(ready);
 }
 
 class TrialPanel extends StatefulWidget {
-  const TrialPanel(this.navigator, this.course, {super.key});
+  const TrialPanel(
+    this.navigator, {
+    super.key,
+    required this.lessonsName,
+    required this.lessons,
+    this.keyboard = false,
+  });
 
   final NavigatorState navigator;
-  final TrialCourse course;
+  final String lessonsName;
+  final WidgetBuilder lessons;
+
+  /// With the virtual piano keyboard.
+  final bool keyboard;
 
   @override
   State<TrialPanel> createState() => _TrialPanelState();
@@ -72,9 +96,7 @@ class _TrialPanelState extends State<TrialPanel> {
   void _lessons() {
     setState(() => _open = false);
     unawaited(
-      widget.navigator.push<void>(
-        MaterialPageRoute(builder: (_) => TrialLessons(widget.course)),
-      ),
+      widget.navigator.push<void>(MaterialPageRoute(builder: widget.lessons)),
     );
   }
 
@@ -152,12 +174,13 @@ class _TrialPanelState extends State<TrialPanel> {
               ),
             ),
             if (_open) ...[
-              _button('trial-lessons', 'Voice and piano lessons', _lessons),
-              _button(
-                'trial-keyboard',
-                _plugged ? 'Keyboard out' : 'Keyboard in',
-                _plug,
-              ),
+              _button('trial-lessons', widget.lessonsName, _lessons),
+              if (widget.keyboard)
+                _button(
+                  'trial-keyboard',
+                  _plugged ? 'Keyboard out' : 'Keyboard in',
+                  _plug,
+                ),
               if (_plugged)
                 SizedBox(
                   width: 240,
