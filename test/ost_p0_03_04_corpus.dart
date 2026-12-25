@@ -68,8 +68,8 @@ enum NoiseKind { white, pink }
 
 List<double> unitNoise(NoiseKind kind, int n, {required int seed}) =>
     kind == NoiseKind.white
-        ? whiteNoise(n, seed: seed)
-        : pinkNoise(n, seed: seed);
+    ? whiteNoise(n, seed: seed)
+    : pinkNoise(n, seed: seed);
 
 /// [signal] + gürültü, nota-aktif RMS'e göre [snrDb]. Döner: karışım ve
 /// yalnız-gürültü kesiti (oda tabanını kalibre etmek için, Setup Check gibi).
@@ -104,7 +104,8 @@ List<double> addEcho(
   final gains = <double>[];
   for (var k = 0; k < taps; k++) {
     final dMs = 20 + rng.nextDouble() * (maxDelayMs - 20);
-    final g = math.pow(10, -3 * (dMs / 1000) / rt60Seconds).toDouble() *
+    final g =
+        math.pow(10, -3 * (dMs / 1000) / rt60Seconds).toDouble() *
         (rng.nextBool() ? 1 : -1) *
         (0.3 + 0.7 * rng.nextDouble()) /
         math.sqrt(taps / 8);
@@ -164,7 +165,7 @@ double mean(List<double> v) =>
   return (
     errorsMs: errs,
     missed: missed,
-    extra: detectedUs.length - used.length
+    extra: detectedUs.length - used.length,
   );
 }
 
@@ -191,9 +192,11 @@ final class RhythmCase {
 
 RhythmCase buildRhythm({
   required int bpm,
-  required List<double> Function(
-          {required List<double> onsetSeconds, required double totalSeconds})
-      render,
+  required List<double> Function({
+    required List<double> onsetSeconds,
+    required double totalSeconds,
+  })
+  render,
   int beats = 8,
   double leadSeconds = 0.5,
   Map<int, double> shiftMsByBeat = const {},

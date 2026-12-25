@@ -37,15 +37,17 @@ void main() {
           );
         }))!;
         final ownership = connection.identityBoundary! as AccountOwnershipEpoch;
-        Widget host() => MaterialApp(
-          home: Builder(builder: connection.pageBuilder),
-        );
+        Widget host() =>
+            MaterialApp(home: Builder(builder: connection.pageBuilder));
         try {
           await tester.pumpWidget(host());
           await tester.pumpAndSettle();
           final oldState = tester.state(find.byType(MotionAccountPage));
           final before = ownership.revision;
-          await tester.enterText(find.byType(TextField).first, 'Retained draft');
+          await tester.enterText(
+            find.byType(TextField).first,
+            'Retained draft',
+          );
           await tester.tap(find.text('Delete Yula Lab account'));
           await tester.pumpAndSettle();
           expect(find.byType(AlertDialog), findsOneWidget);
@@ -70,7 +72,10 @@ void main() {
               same(oldState),
             );
             expect(
-              tester.widget<TextField>(find.byType(TextField).first).controller!.text,
+              tester
+                  .widget<TextField>(find.byType(TextField).first)
+                  .controller!
+                  .text,
               'Retained draft',
             );
           }

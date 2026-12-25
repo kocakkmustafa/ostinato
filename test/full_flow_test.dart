@@ -71,8 +71,9 @@ void main() {
     addTearDown(b.platformDispatcher.views.first.resetDevicePixelRatio);
   });
 
-  testWidgets('A1 — taze kurulumdan gerçek oturuş dersine tek TAM AKIŞ',
-      (WidgetTester t) async {
+  testWidgets('A1 — taze kurulumdan gerçek oturuş dersine tek TAM AKIŞ', (
+    WidgetTester t,
+  ) async {
     final _FlowWitness w = _FlowWitness();
     final List<String> leg = <String>[];
 
@@ -81,7 +82,9 @@ void main() {
       try {
         await t.ensureVisible(f.first);
         await t.pump();
-      } on Object {/* kaydırılabilir ata yok — zaten görünür olabilir */}
+      } on Object {
+        /* kaydırılabilir ata yok — zaten görünür olabilir */
+      }
       await t.tap(f.first, warnIfMissed: true);
       await t.pump();
       await t.pump(const Duration(milliseconds: 500));
@@ -90,37 +93,50 @@ void main() {
 
     /// Ekranın KENDİ ÖZÜNDEN bir cümle — *ulaşmak ≠ çalışmak.*
     void substance(String where, Pattern must) {
-      final Iterable<String> texts =
-          t.widgetList<Text>(find.byType(Text)).map((Text x) => x.data ?? '');
-      expect(texts.any((String x) => x.contains(must)), isTrue,
-          reason: '$where yüzeyine varıldı ama ÖZÜ yok — kabuk çizilmiş, '
-              'içerik boş');
+      final Iterable<String> texts = t
+          .widgetList<Text>(find.byType(Text))
+          .map((Text x) => x.data ?? '');
+      expect(
+        texts.any((String x) => x.contains(must)),
+        isTrue,
+        reason:
+            '$where yüzeyine varıldı ama ÖZÜ yok — kabuk çizilmiş, '
+            'içerik boş',
+      );
       leg.add('   ✓ $where: özü var');
     }
 
     // ── ① TAZE KURULUM ────────────────────────────────────────────────
     // `alreadyOnboarded: false` + boş depo = ilk açılış. Onboarding
     // BAYRAK SET EDİLEREK değil, DÜĞMEYE BASILARAK geçilecek (A2).
-    await t.pumpWidget(ContentRepositoryScope(
-      repo: repo,
-      cueText: cueText,
-      child: MaterialApp(
-        navigatorObservers: <NavigatorObserver>[w],
-        home: OstinatoHome(
-          repo: repo,
-          cueText: cueText,
-          store: InMemoryOnboardingStore(),
-          alreadyOnboarded: false,
+    await t.pumpWidget(
+      ContentRepositoryScope(
+        repo: repo,
+        cueText: cueText,
+        child: MaterialApp(
+          navigatorObservers: <NavigatorObserver>[w],
+          home: OstinatoHome(
+            repo: repo,
+            cueText: cueText,
+            store: InMemoryOnboardingStore(),
+            alreadyOnboarded: false,
+          ),
         ),
       ),
-    ));
+    );
     await t.pump();
-    expect(find.byKey(const Key('onboarding-primary')), findsOneWidget,
-        reason: 'taze kurulumda onboarding AÇILMADI — akışın başı yok');
+    expect(
+      find.byKey(const Key('onboarding-primary')),
+      findsOneWidget,
+      reason: 'taze kurulumda onboarding AÇILMADI — akışın başı yok',
+    );
     leg.add('① taze kurulum → Onboarding');
 
     // YENİ-20: karşılama tek perde.
-    await tap(find.byKey(const Key('onboarding-primary')), 'onboarding perde 1');
+    await tap(
+      find.byKey(const Key('onboarding-primary')),
+      'onboarding perde 1',
+    );
     await skipFirstMinutes(t);
     leg.add('👆 İlk üç dakika: Atla');
     // O2-072: kök sahnedir; eski duruş dersine kütüphaneden gidilir.
@@ -137,8 +153,9 @@ void main() {
     final Course course = guitar.courses.first;
     await tap(find.text(course.displayName), 'kurs: ${course.displayName}');
 
-    final Lesson lesson = course.lessons
-        .firstWhere((Lesson l) => l.kind == LessonKind.scored);
+    final Lesson lesson = course.lessons.firstWhere(
+      (Lesson l) => l.kind == LessonKind.scored,
+    );
     await tap(find.text(lesson.displayName), 'ders: ${lesson.displayName}');
     substance('Ders', lesson.displayName);
 
@@ -146,22 +163,33 @@ void main() {
     // düğmesi kursun oturuş dersine götürür, çıkmaz sokak yoktur.
     substance('Ders', 'nothing is measured here');
     await tap(find.byKey(const Key('open-sitting-lesson')), 'oturuş dersi');
-    for (int i = 0; i < 60 && find.byType(V1LessonReaderScreen).evaluate().isEmpty; i++) {
-      await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 20)));
+    for (
+      int i = 0;
+      i < 60 && find.byType(V1LessonReaderScreen).evaluate().isEmpty;
+      i++
+    ) {
+      await t.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 20)),
+      );
       await t.pump(const Duration(milliseconds: 50));
     }
     await t.pump(const Duration(milliseconds: 500));
     expect(
-      t.widget<V1LessonReaderScreen>(find.byType(V1LessonReaderScreen)).lesson.id,
+      t
+          .widget<V1LessonReaderScreen>(find.byType(V1LessonReaderScreen))
+          .lesson
+          .id,
       kSittingLessonId,
     );
     await t.scrollUntilVisible(
       find.byKey(const Key('v1-reader-camera')),
       200,
-      scrollable: find.descendant(
-        of: find.byType(V1LessonReaderScreen),
-        matching: find.byType(Scrollable),
-      ).first,
+      scrollable: find
+          .descendant(
+            of: find.byType(V1LessonReaderScreen),
+            matching: find.byType(Scrollable),
+          )
+          .first,
     );
     expect(find.byKey(const Key('v1-reader-camera')), findsOneWidget);
 
@@ -173,7 +201,6 @@ void main() {
       print('   $l');
     }
     // ignore: avoid_print
-    print('   tanık: ${w.events.length} rota olayı ${w.events}\n'
-        );
+    print('   tanık: ${w.events.length} rota olayı ${w.events}\n');
   });
 }

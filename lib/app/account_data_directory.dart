@@ -57,10 +57,7 @@ Future<File> cameraSummaryFile(Directory root, String? accountUserId) async {
 /// Before `accounts/<uuid>` is set aside (O2-060): the summaries go into it, so
 /// that the one rename takes them too, and brings them back when the sign-out
 /// did not happen.
-Future<void> gatherCameraSummaries(
-  Directory root,
-  String accountUserId,
-) async {
+Future<void> gatherCameraSummaries(Directory root, String accountUserId) async {
   final file = _cameraSummaryFile(root, accountUserId);
   if (!await file.exists()) return;
   final target = _accountCameraSummaryFile(root, accountUserId);

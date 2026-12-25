@@ -247,41 +247,42 @@ void main() {
     });
 
     for (final id in const [_sitting, _hand]) {
-      testWidgets('reader $id: the checklist stands alone, camera never asked', (
-        tester,
-      ) async {
-        _tall(tester);
-        final calls = _watchCameraChannels();
-        final checks = _MemoryChecks();
-        final l = gtr.lesson(id)!;
-        await tester.pumpWidget(
-          practiceHost(V1LessonReaderScreen(lesson: l, checks: checks)),
-        );
-        await tester.pumpAndSettle();
+      testWidgets(
+        'reader $id: the checklist stands alone, camera never asked',
+        (tester) async {
+          _tall(tester);
+          final calls = _watchCameraChannels();
+          final checks = _MemoryChecks();
+          final l = gtr.lesson(id)!;
+          await tester.pumpWidget(
+            practiceHost(V1LessonReaderScreen(lesson: l, checks: checks)),
+          );
+          await tester.pumpAndSettle();
 
-        final part = id == _sitting ? 'v1-reader-camera' : 'v1-reader-mirror';
-        expect(find.byKey(Key(part)), findsOneWidget);
-        for (final item in l.lesson.selfCheck) {
-          expect(find.text(item.en), findsOneWidget);
-        }
+          final part = id == _sitting ? 'v1-reader-camera' : 'v1-reader-mirror';
+          expect(find.byKey(Key(part)), findsOneWidget);
+          for (final item in l.lesson.selfCheck) {
+            expect(find.text(item.en), findsOneWidget);
+          }
 
-        for (var i = 0; i < l.lesson.selfCheck.length; i++) {
-          await tester.tap(find.byKey(Key('v1-reader-check-$i')));
-        }
-        await tester.pump();
-        if (id == _hand) {
-          // Its finger questions come first; the test of that part ends it.
-          expect(find.text(CameraLessonCopy.drillFirst.$1), findsOneWidget);
+          for (var i = 0; i < l.lesson.selfCheck.length; i++) {
+            await tester.tap(find.byKey(Key('v1-reader-check-$i')));
+          }
+          await tester.pump();
+          if (id == _hand) {
+            // Its finger questions come first; the test of that part ends it.
+            expect(find.text(CameraLessonCopy.drillFirst.$1), findsOneWidget);
+            expect(calls, isEmpty, reason: 'no camera or permission call');
+            return;
+          }
+          await tester.tap(find.byKey(const Key('v1-reader-mark-done')));
+          await tester.pumpAndSettle();
+
+          expect(checks.saved.single.lessonId, id);
+          expect(checks.saved.single.evidence, V1CheckEvidence.selfReport);
           expect(calls, isEmpty, reason: 'no camera or permission call');
-          return;
-        }
-        await tester.tap(find.byKey(const Key('v1-reader-mark-done')));
-        await tester.pumpAndSettle();
-
-        expect(checks.saved.single.lessonId, id);
-        expect(checks.saved.single.evidence, V1CheckEvidence.selfReport);
-        expect(calls, isEmpty, reason: 'no camera or permission call');
-      });
+        },
+      );
     }
   });
 
@@ -645,32 +646,39 @@ void main() {
       expect(made.last.stops, 0);
     });
 
-    testWidgets('no picture, no time: Control Center or a failed camera does not '
-        'end the lesson', (tester) async {
-      final source = _ScriptSource();
-      await tester.pumpWidget(hold(source, seconds: 5));
-      await tester.pumpAndSettle();
-      await source.run(tester, 2);
-      expect(find.text('3 s left'), findsOneWidget);
+    testWidgets(
+      'no picture, no time: Control Center or a failed camera does not '
+      'end the lesson',
+      (tester) async {
+        final source = _ScriptSource();
+        await tester.pumpWidget(hold(source, seconds: 5));
+        await tester.pumpAndSettle();
+        await source.run(tester, 2);
+        expect(find.text('3 s left'), findsOneWidget);
 
-      // Inactive only: the camera stays, but no picture comes.
-      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
-      await tester.pump(const Duration(seconds: 30));
-      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
-      await tester.pump();
-      expect(find.text('3 s left'), findsOneWidget);
-      expect(source.starts, 1);
-      expect(source.stops, 0);
+        // Inactive only: the camera stays, but no picture comes.
+        tester.binding.handleAppLifecycleStateChanged(
+          AppLifecycleState.inactive,
+        );
+        await tester.pump(const Duration(seconds: 30));
+        tester.binding.handleAppLifecycleStateChanged(
+          AppLifecycleState.resumed,
+        );
+        await tester.pump();
+        expect(find.text('3 s left'), findsOneWidget);
+        expect(source.starts, 1);
+        expect(source.stops, 0);
 
-      source.emit(const CameraUnavailable('stream'));
-      await tester.pump(const Duration(seconds: 30));
-      expect(find.text('3 s left'), findsOneWidget);
-      expect(find.text(CameraLessonCopy.unavailable.$1), findsOneWidget);
-      expect(find.byType(ReviewScreenRoute), findsNothing);
+        source.emit(const CameraUnavailable('stream'));
+        await tester.pump(const Duration(seconds: 30));
+        expect(find.text('3 s left'), findsOneWidget);
+        expect(find.text(CameraLessonCopy.unavailable.$1), findsOneWidget);
+        expect(find.byType(ReviewScreenRoute), findsNothing);
 
-      await source.run(tester, 1); // pictures again: it goes on
-      expect(find.text('2 s left'), findsOneWidget);
-    });
+        await source.run(tester, 1); // pictures again: it goes on
+        expect(find.text('2 s left'), findsOneWidget);
+      },
+    );
 
     testWidgets('going back as the time ends does not open a summary', (
       tester,

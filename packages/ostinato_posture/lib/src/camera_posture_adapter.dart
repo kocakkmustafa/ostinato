@@ -59,7 +59,8 @@ final class CameraPostureAdapter {
   /// kapıyı kullanır — iki farklı eşik icat edilmedi.
   core.FrameQuality frameQuality(core.PoseFrame raw, core.FrameSize size) {
     final core.PoseFrame iso = raw.toIsotropic(size);
-    return _gate.evaluate(iso, required: core.LmRegion.torso, xExtent: size.aspect);
+    return _gate.evaluate(iso,
+        required: core.LmRegion.torso, xExtent: size.aspect);
   }
 
   /// Where the torso is and how clearly it is seen, for `LeanHintRule`.

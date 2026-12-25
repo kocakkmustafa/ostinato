@@ -315,9 +315,7 @@ void main() {
     expect(find.byKey(const Key('fm-start-beat')), findsOneWidget);
   });
 
-  testWidgets('I have an instrument and Skip leave for the lesson', (
-    t,
-  ) async {
+  testWidgets('I have an instrument and Skip leave for the lesson', (t) async {
     await boot(t, host());
     await t.tap(find.byKey(const Key('fm-choice-instrument')));
     await t.ensureVisible(find.byKey(const Key('fm-skip')));

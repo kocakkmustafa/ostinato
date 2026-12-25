@@ -20,7 +20,12 @@ final class AccountPageOwnership {
 
 /// Captured before the shared client dispatches its account deletion.
 final class AccountDeletionOwnership {
-  AccountDeletionOwnership._(this.owner, this.epoch, this.userId, this.accessToken);
+  AccountDeletionOwnership._(
+    this.owner,
+    this.epoch,
+    this.userId,
+    this.accessToken,
+  );
 
   final AccountOwnershipEpoch owner;
   final int epoch;
@@ -36,7 +41,9 @@ final class AccountDeletionCoordinator {
   static final Map<String, AccountDeletionCoordinator> _roots = {};
 
   static AccountDeletionCoordinator forRoot(Directory supportRoot) {
-    final path = supportRoot.absolute.uri.normalizePath().toFilePath()
+    final path = supportRoot.absolute.uri
+        .normalizePath()
+        .toFilePath()
         .replaceAll(RegExp(r'/+'), '/')
         .replaceFirst(RegExp(r'/+$'), '');
     return _roots.putIfAbsent(
@@ -123,13 +130,15 @@ final class AccountDeletionCoordinator {
     // D is started and observed before invoking F. F may join Q, but D must
     // never wait for F/Q/T, including when a callback fails or reenters.
     final mediaOutcome = _observe(ticket.drainResources());
-    unawaited(mediaOutcome.then<void>((outcome) {
-      if (outcome.error == null) {
-        ticket.media.complete();
-      } else {
-        ticket.media.completeError(outcome.error!, outcome.stack!);
-      }
-    }));
+    unawaited(
+      mediaOutcome.then<void>((outcome) {
+        if (outcome.error == null) {
+          ticket.media.complete();
+        } else {
+          ticket.media.completeError(outcome.error!, outcome.stack!);
+        }
+      }),
+    );
     final files = Future<void>.sync(
       () => filesOnlyCleanup?.call(id) ?? Future<void>.value(),
     );
@@ -151,7 +160,9 @@ final class AccountDeletionCoordinator {
     final filesResult = await files;
     final result = mediaResult.error != null
         ? mediaResult
-        : eraseResult.error != null ? eraseResult : filesResult;
+        : eraseResult.error != null
+        ? eraseResult
+        : filesResult;
     ticket.settled = true;
     if (result.error != null) {
       ticket.failed = true;
@@ -208,13 +219,16 @@ final class _DeletionTicket {
       seen.addAll(batch);
       // One failed batch must not skip a late/reentrant registered close.
       // Retain its first error/stack while every new exact proof is joined.
-      await Future.wait(batch.map((drain) =>
-        AccountDeletionCoordinator._observe(drain).then<void>((outcome) {
-          if (firstFailure == null && outcome.error != null) {
-            firstFailure = outcome;
-          }
-        }),
-      ));
+      await Future.wait(
+        batch.map(
+          (drain) =>
+              AccountDeletionCoordinator._observe(drain).then<void>((outcome) {
+                if (firstFailure == null && outcome.error != null) {
+                  firstFailure = outcome;
+                }
+              }),
+        ),
+      );
     }
   }
 }
@@ -254,14 +268,16 @@ final class _ResourceRegistration implements AccountResourceDrainRegistration {
     }
     // Wait only after the synchronous retirement hook has returned. Failed or
     // pending records remain remembered across binding/epoch disposal.
-    unawaited(Future<void>.sync(resource.waitForClosed).then<void>(
-      (_) {
-        coordinator._resources.remove(this);
-        _completion.complete();
-      },
-      onError: (Object error, StackTrace stack) =>
-          _completion.completeError(error, stack),
-    ));
+    unawaited(
+      Future<void>.sync(resource.waitForClosed).then<void>(
+        (_) {
+          coordinator._resources.remove(this);
+          _completion.complete();
+        },
+        onError: (Object error, StackTrace stack) =>
+            _completion.completeError(error, stack),
+      ),
+    );
     return _completion.future;
   }
 }
@@ -311,10 +327,9 @@ final class AccountOwnershipEpoch extends ChangeNotifier
 
   int get revision => _epoch;
 
-  String? get _accountNamespace =>
-      _runtime.isCurrentSessionVerified
-          ? _runtime.userId.value?.toLowerCase()
-          : null;
+  String? get _accountNamespace => _runtime.isCurrentSessionVerified
+      ? _runtime.userId.value?.toLowerCase()
+      : null;
   bool get _guestNamespace =>
       !_runtime.isDisposed &&
       _runtime.phase.value == MotionIdentityPhase.signedOut &&
@@ -344,16 +359,15 @@ final class AccountOwnershipEpoch extends ChangeNotifier
       isGuest: guest,
       hasNamespace: id != null || guest,
       hostEpoch: _epoch,
-      denied: _disposed || (id == null && !guest) ||
+      denied:
+          _disposed ||
+          (id == null && !guest) ||
           (id != null && _coordinator.isDenied(id)),
     );
   }
 
-  AccountPageOwnership capturePage() => AccountPageOwnership._(
-    this,
-    _epoch,
-    _runtime.account.currentUser?.id,
-  );
+  AccountPageOwnership capturePage() =>
+      AccountPageOwnership._(this, _epoch, _runtime.account.currentUser?.id);
 
   /// The SDK can put an equal Session in place without an event, at every start
   /// with a stored session. The proof below belongs to exactly that object;
@@ -383,7 +397,9 @@ final class AccountOwnershipEpoch extends ChangeNotifier
   }) {
     if (!identical(action.owner, this) ||
         action.userId?.toLowerCase() != confirmedUserId.toLowerCase()) {
-      return Future<void>.error(StateError('Confirmed account does not own this request'));
+      return Future<void>.error(
+        StateError('Confirmed account does not own this request'),
+      );
     }
     // Strict Core receipt remains authoritative after E changes or disposal.
     // Every resource/data epoch of that UUID belongs to the same local erase.
@@ -402,7 +418,8 @@ final class AccountOwnershipEpoch extends ChangeNotifier
     final id = state.session?.user.id;
     final token = state.session?.accessToken;
     final first = !_authObserved;
-    final seedReplay = first &&
+    final seedReplay =
+        first &&
         (state.event == AuthChangeEvent.initialSession ||
             state.event == AuthChangeEvent.signedIn) &&
         identical(state.session, _seedSession);

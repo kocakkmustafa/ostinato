@@ -87,7 +87,12 @@ void main() {
     expect(await progress().load(), isEmpty);
     expect(await checks().load(), isEmpty);
     for (final name in files) {
-      expect(file('device_only/damaged/local/$name.corrupt-2026-12-22').readAsBytesSync(), bytes);
+      expect(
+        file(
+          'device_only/damaged/local/$name.corrupt-2026-12-22',
+        ).readAsBytesSync(),
+        bytes,
+      );
     }
     expect(V1ProgressQuarantineNotice.takePending(), isTrue);
   });

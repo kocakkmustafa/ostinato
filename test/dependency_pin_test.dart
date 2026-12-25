@@ -77,7 +77,12 @@ const List<String> _rootLockPackages = <String>[
 const List<String> _forbiddenOverrides = _rootLockPackages;
 
 class _Project {
-  const _Project(this.name, this.dir, this.descriptorPackages, this.lockPackages);
+  const _Project(
+    this.name,
+    this.dir,
+    this.descriptorPackages,
+    this.lockPackages,
+  );
 
   final String name;
   final String dir;
@@ -178,25 +183,31 @@ List<String> _lockProblems(String lock, String package, {String? version}) {
 }
 
 List<String> _overrideProblems(String overrides) => <String>[
-      for (final String package in _forbiddenOverrides)
-        if (RegExp('^  ${RegExp.escape(package)}:', multiLine: true)
-            .hasMatch(overrides))
-          '$package: yayımlanmış Core paketi override edilemez',
-    ];
+  for (final String package in _forbiddenOverrides)
+    if (RegExp(
+      '^  ${RegExp.escape(package)}:',
+      multiLine: true,
+    ).hasMatch(overrides))
+      '$package: yayımlanmış Core paketi override edilemez',
+];
 
 String _read(String path) {
   final File file = File(path);
-  expect(file.existsSync(), isTrue,
-      reason: '$path yok — önce ilgili klasörde `dart pub get` koştur');
+  expect(
+    file.existsSync(),
+    isTrue,
+    reason: '$path yok — önce ilgili klasörde `dart pub get` koştur',
+  );
   return file.readAsStringSync();
 }
 
 String? _lockField(String lock, String package, String field) {
   final String? block = _block(lock, package);
   if (block == null) return null;
-  return RegExp('^\\s*$field:\\s*"?([^"\\s]+)"?', multiLine: true)
-      .firstMatch(block)
-      ?.group(1);
+  return RegExp(
+    '^\\s*$field:\\s*"?([^"\\s]+)"?',
+    multiLine: true,
+  ).firstMatch(block)?.group(1);
 }
 
 void main() {
@@ -235,7 +246,9 @@ void main() {
       test('Core paketleri yerel yola override edilmemiş', () {
         final File file = File(project.overrides);
         if (!file.existsSync()) return;
-        final List<String> problems = _overrideProblems(file.readAsStringSync());
+        final List<String> problems = _overrideProblems(
+          file.readAsStringSync(),
+        );
         expect(problems, isEmpty, reason: problems.join('\n'));
       });
     });
@@ -250,10 +263,14 @@ void main() {
       for (final _Project p in _projects)
         _lockField(_read(p.lock), 'motion_core', 'ref'),
     };
-    expect(resolved, <String?>{_corePin},
-        reason: 'dört kilit AYNI ve mühürlenen resolved-ref\'e çözülmeli '
-            '(pin yükseltmesi her pubspec.yaml\'da, sonra her klasörde '
-            '`pub get`; M-F-82 / J-030 nüksü)');
+    expect(
+      resolved,
+      <String?>{_corePin},
+      reason:
+          'dört kilit AYNI ve mühürlenen resolved-ref\'e çözülmeli '
+          '(pin yükseltmesi her pubspec.yaml\'da, sonra her klasörde '
+          '`pub get`; M-F-82 / J-030 nüksü)',
+    );
     expect(declared, <String?>{_corePin});
   });
 
@@ -287,8 +304,11 @@ void main() {
     test('doğru kilit ve descriptor temiz; tırnak biçimleri kabul', () {
       for (final String quote in <String>['', '"', "'"]) {
         expect(
-          _lockProblems(lockBlock(quote: quote), 'motion_core',
-              version: _coreVersion),
+          _lockProblems(
+            lockBlock(quote: quote),
+            'motion_core',
+            version: _coreVersion,
+          ),
           isEmpty,
         );
       }
@@ -299,21 +319,34 @@ void main() {
       final String wrong = '1' * 40;
       expect(_lockProblems(lockBlock(ref: wrong), 'motion_core'), isNotEmpty);
       expect(
-          _lockProblems(lockBlock(resolved: wrong), 'motion_core'), isNotEmpty);
-      expect(_lockProblems(lockBlock(ref: _corePin.substring(0, 7)),
-          'motion_core'), isNotEmpty);
-      expect(_lockProblems(lockBlock(source: 'path'), 'motion_core'),
-          isNotEmpty);
-      expect(
-        _lockProblems(lockBlock(version: '0.0.1'), 'motion_core',
-            version: _coreVersion),
+        _lockProblems(lockBlock(resolved: wrong), 'motion_core'),
         isNotEmpty,
       );
-      expect(_descriptorProblems(descriptor(ref: wrong), 'motion_core'),
-          isNotEmpty);
+      expect(
+        _lockProblems(lockBlock(ref: _corePin.substring(0, 7)), 'motion_core'),
+        isNotEmpty,
+      );
+      expect(
+        _lockProblems(lockBlock(source: 'path'), 'motion_core'),
+        isNotEmpty,
+      );
+      expect(
+        _lockProblems(
+          lockBlock(version: '0.0.1'),
+          'motion_core',
+          version: _coreVersion,
+        ),
+        isNotEmpty,
+      );
+      expect(
+        _descriptorProblems(descriptor(ref: wrong), 'motion_core'),
+        isNotEmpty,
+      );
       expect(
         _descriptorProblems(
-            descriptor(ref: _corePin.substring(0, 7)), 'motion_core'),
+          descriptor(ref: _corePin.substring(0, 7)),
+          'motion_core',
+        ),
         isNotEmpty,
       );
     });
@@ -343,8 +376,10 @@ void main() {
         expect(_lockProblems(bad, package), isNotEmpty);
         expect(
           _descriptorProblems(
-            descriptor(ref: '2' * 40, path: package)
-                .replaceAll('  motion_core:', '  $package:'),
+            descriptor(
+              ref: '2' * 40,
+              path: package,
+            ).replaceAll('  motion_core:', '  $package:'),
             package,
           ),
           isNotEmpty,
@@ -357,7 +392,8 @@ void main() {
       for (final String package in _forbiddenOverrides) {
         expect(
           _overrideProblems(
-              'dependency_overrides:\n  $package:\n    path: ../motion-core\n'),
+            'dependency_overrides:\n  $package:\n    path: ../motion-core\n',
+          ),
           isNotEmpty,
           reason: package,
         );

@@ -59,26 +59,36 @@ void main() {
     });
 
     test('low periodicity is refused rather than guessed', () {
-      final r = gate.evaluate(reading(f0: 220, periodicity: 0.2), roomFloorDb: floor);
+      final r =
+          gate.evaluate(reading(f0: 220, periodicity: 0.2), roomFloorDb: floor);
       expect(r.reason, AudioGateReason.notPeriodic);
     });
 
-    test('the coach speaking silences judgement (V1 defence is a time gate, not AEC)', () {
-      final r = gate.evaluate(reading(f0: 220), roomFloorDb: floor, coachSpeaking: true);
+    test(
+        'the coach speaking silences judgement (V1 defence is a time gate, not AEC)',
+        () {
+      final r = gate.evaluate(reading(f0: 220),
+          roomFloorDb: floor, coachSpeaking: true);
       expect(r.reason, AudioGateReason.coachSpeaking);
     });
 
-    test('a note far from what the drill asked for is refused, not scored as wrong', () {
-      final r = gate.evaluate(reading(f0: 440), roomFloorDb: floor, expectedHz: 220);
+    test(
+        'a note far from what the drill asked for is refused, not scored as wrong',
+        () {
+      final r =
+          gate.evaluate(reading(f0: 440), roomFloorDb: floor, expectedHz: 220);
       expect(r.reason, AudioGateReason.outOfExpectedRange);
     });
 
-    test('the gate is relative to the measured room, not an absolute level', () {
+    test('the gate is relative to the measured room, not an absolute level',
+        () {
       // Same signal level, two rooms. A quiet room lets it through; a noisy one
       // does not. A fixed dBFS threshold could not express this, and phone
       // microphones vary by more than any fixed number could survive.
-      final quiet = gate.evaluate(reading(f0: 220, rmsDb: -40), roomFloorDb: -60);
-      final noisy = gate.evaluate(reading(f0: 220, rmsDb: -40), roomFloorDb: -38);
+      final quiet =
+          gate.evaluate(reading(f0: 220, rmsDb: -40), roomFloorDb: -60);
+      final noisy =
+          gate.evaluate(reading(f0: 220, rmsDb: -40), roomFloorDb: -38);
       expect(quiet.mayJudge, isTrue);
       expect(noisy.mayJudge, isFalse);
     });
@@ -108,8 +118,10 @@ void main() {
     });
 
     test('silence produces no onsets', () {
-      final noise = SyntheticTone.roomNoise(sampleRate: sampleRate, seconds: 1.5);
-      final onsets = OnsetDetector().detect(noise, sampleRate: sampleRate, tStartUs: 0);
+      final noise =
+          SyntheticTone.roomNoise(sampleRate: sampleRate, seconds: 1.5);
+      final onsets =
+          OnsetDetector().detect(noise, sampleRate: sampleRate, tStartUs: 0);
       expect(onsets, isEmpty);
     });
   });
@@ -143,7 +155,8 @@ void main() {
       );
       expect(report.bias, TimingBias.rushing);
       expect(report.medianMs, greaterThan(30));
-      expect(report.spreadMs, lessThan(15), reason: 'a steady bias is not a spread');
+      expect(report.spreadMs, lessThan(15),
+          reason: 'a steady bias is not a spread');
     });
 
     test('a scattered student shows a wide spread even when centred', () {
@@ -155,7 +168,8 @@ void main() {
       expect(report.spreadMs, greaterThan(40));
     });
 
-    test('a stray sound far from any beat is ignored, not counted as very late', () {
+    test('a stray sound far from any beat is ignored, not counted as very late',
+        () {
       // A cough between beats would otherwise be matched to the nearest beat
       // and poison the median with a 200 ms "error" the student never played.
       final report = aligner.align(
@@ -167,7 +181,8 @@ void main() {
     });
 
     test('missed beats lower coverage instead of being scored as perfect', () {
-      final report = aligner.align(onsets: onsetsAtMs([500, 1500]), beatTimesUs: beats);
+      final report =
+          aligner.align(onsets: onsetsAtMs([500, 1500]), beatTimesUs: beats);
       expect(report.matchedBeats, 2);
       expect(report.coverage, 0.5);
     });
@@ -190,7 +205,8 @@ void main() {
         totalSeconds: 2.5,
       );
 
-      final onsets = OnsetDetector().detect(signal, sampleRate: sampleRate, tStartUs: 0);
+      final onsets =
+          OnsetDetector().detect(signal, sampleRate: sampleRate, tStartUs: 0);
       final report = const MetronomeAligner().align(
         onsets: onsets,
         beatTimesUs: [for (final s in played) (s * 1000000).round()],

@@ -65,21 +65,25 @@ void main() {
           reason: 'sürdürülen sapmada işaret HER karede doğdu — cooldown ölü; '
               'sürekli konuşan bir gözlem, gözlem değil arka plan gürültüsüdür');
       expect(cue!.templateId, 'OBS_TRUNK_OUTSIDE_RANGE');
-      expect(cue.slots.keys,
-          containsAll(<String>['n', 'sourceClass', 'thresholdDeg', 'measuredDeg']));
+      expect(
+          cue.slots.keys,
+          containsAll(
+              <String>['n', 'sourceClass', 'thresholdDeg', 'measuredDeg']));
       // Motor kullanıcı metni ÜRETMEZ: yükte cümle olacak bir alan yok.
       expect(cue.slots['n'], '6');
       expect(cue.slots['sourceClass'], 'voice teachers');
     });
 
-    test('sapma kesilince sayaç sıfırlanır — eski sapma yeni işaret üretmez', () {
+    test('sapma kesilince sayaç sıfırlanır — eski sapma yeni işaret üretmez',
+        () {
       final e = PostureEvaluator(contract: _contract('piano'));
       e.evaluate(_f(25.0, tUs: 0));
       e.evaluate(_f(25.0, tUs: 33333));
       e.evaluate(_f(1.0, tUs: 66666)); // düzeldi
       final s = e.evaluate(_f(25.0, tUs: 99999)) as Measuring;
       expect(s.cue, isNull,
-          reason: 'sayaç sıfırlanmadı — kesintili sapmalar birikip işaret üretiyor');
+          reason:
+              'sayaç sıfırlanmadı — kesintili sapmalar birikip işaret üretiyor');
     });
   });
 
@@ -164,8 +168,9 @@ void _fakeSourceClockTests() {
     // İki tur: her turda 3 ardışık sapma → 2 işaret beklenir.
     for (int cycle = 0; cycle < 2; cycle++) {
       for (int i = 0; i < 3; i++) {
-        final s = e.evaluate(PoseFrame(
-            tUs: (cycle * 10 + i) * 2000, trunkTiltDeg: 25.0)) as Measuring;
+        final s = e.evaluate(
+                PoseFrame(tUs: (cycle * 10 + i) * 2000, trunkTiltDeg: 25.0))
+            as Measuring;
         if (s.cue != null) cues++;
       }
       e.evaluate(PoseFrame(tUs: (cycle * 10 + 5) * 2000, trunkTiltDeg: 2.0));

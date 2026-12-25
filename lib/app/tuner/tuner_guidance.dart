@@ -104,7 +104,8 @@ TunerReadout guideTuner({
 }) {
   if (reading == null) {
     return switch (refusal) {
-      null || TunerRefusal.insufficientSamples => const TunerReadout.listening(),
+      null ||
+      TunerRefusal.insufficientSamples => const TunerReadout.listening(),
       TunerRefusal.tooQuiet => const TunerReadout._(
         kind: TunerReadoutKind.couldNotMeasure,
         reason: CouldNotMeasureReason.tooQuiet,
@@ -150,7 +151,8 @@ TunerReadout guideTuner({
   } else {
     var best = 0;
     for (var i = 1; i < preset.stringCount; i++) {
-      if ((exact - preset.midis[i]).abs() < (exact - preset.midis[best]).abs()) {
+      if ((exact - preset.midis[i]).abs() <
+          (exact - preset.midis[best]).abs()) {
         best = i;
       }
     }
@@ -163,10 +165,7 @@ TunerReadout guideTuner({
   // doubt. Auto: any string's octave could be the real source, and a
   // "tighten" on the wrong octave is how strings break.
   if (semitones.abs() > kTooHighSemitones &&
-      _nearOctave(
-        exact,
-        mode == TunerMode.manual ? [target] : preset.midis,
-      )) {
+      _nearOctave(exact, mode == TunerMode.manual ? [target] : preset.midis)) {
     return TunerReadout._(
       kind: TunerReadoutKind.octaveUnclear,
       stringIndex: mode == TunerMode.manual ? index : null,
@@ -255,8 +254,7 @@ final class TunerSessionState {
           _streakString = i;
           _streak = 1;
         }
-        if (_streak >= confirmations &&
-            _states[i] != StringTuneState.inTune) {
+        if (_streak >= confirmations && _states[i] != StringTuneState.inTune) {
           _states[i] = StringTuneState.inTune;
           _moveFocusFrom(i);
           return true;

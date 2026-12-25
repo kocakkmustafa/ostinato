@@ -285,29 +285,30 @@ void main() {
       cueText = await CueTextResolver.load();
     });
 
-    Widget home({bool stub = false, bool onboarded = true}) => ContentRepositoryScope(
-      repo: repo,
-      cueText: cueText,
-      child: MaterialApp(
-        locale: const Locale('en'),
-        supportedLocales: appSupportedLocales,
-        localizationsDelegates: appLocalizationsDelegates,
-        home: !stub
-            ? OstinatoHome(
-                repo: repo,
-                cueText: cueText,
-                store: InMemoryOnboardingStore(),
-                alreadyOnboarded: onboarded,
-              )
-            : OstinatoHome(
-                repo: repo,
-                cueText: cueText,
-                store: InMemoryOnboardingStore(),
-                alreadyOnboarded: onboarded,
-                stageHomeBuilder: (_) => const Text('stage-stub'),
-              ),
-      ),
-    );
+    Widget home({bool stub = false, bool onboarded = true}) =>
+        ContentRepositoryScope(
+          repo: repo,
+          cueText: cueText,
+          child: MaterialApp(
+            locale: const Locale('en'),
+            supportedLocales: appSupportedLocales,
+            localizationsDelegates: appLocalizationsDelegates,
+            home: !stub
+                ? OstinatoHome(
+                    repo: repo,
+                    cueText: cueText,
+                    store: InMemoryOnboardingStore(),
+                    alreadyOnboarded: onboarded,
+                  )
+                : OstinatoHome(
+                    repo: repo,
+                    cueText: cueText,
+                    store: InMemoryOnboardingStore(),
+                    alreadyOnboarded: onboarded,
+                    stageHomeBuilder: (_) => const Text('stage-stub'),
+                  ),
+          ),
+        );
 
     Future<void> ready(WidgetTester t, Finder anchor) =>
         waitForLocalizedFixture(
@@ -2227,8 +2228,7 @@ void main() {
             u.requiredGateIds.isNotEmpty &&
             u.requiredGateIds.every(
               (id) =>
-                  catalog.lesson(id)!.availability ==
-                  V1LessonAvailability.held,
+                  catalog.lesson(id)!.availability == V1LessonAvailability.held,
             ),
       );
       final recs = <String, V1PracticeRecord>{};

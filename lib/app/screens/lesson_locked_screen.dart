@@ -141,7 +141,10 @@ class LessonLockedScreenRoute extends StatelessWidget {
                           lesson.unblockedBy!,
                         ),
                         key: const Key('locked-what-would-open-it'),
-                        style: hankenText(size: OstinatoType.bodyNudge, height: 1.55),
+                        style: hankenText(
+                          size: OstinatoType.bodyNudge,
+                          height: 1.55,
+                        ),
                       ),
                     ],
                   ),

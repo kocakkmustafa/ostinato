@@ -152,12 +152,7 @@ String practiceNowLabel(
         values: {'v0': name, 'v1': tab.fret, 'v2': tab.string},
       );
     }
-    return localized(
-      context,
-      'Now: {v0}',
-      'Şimdi: {v0}',
-      values: {'v0': name},
-    );
+    return localized(context, 'Now: {v0}', 'Şimdi: {v0}', values: {'v0': name});
   }
   if (e.degree != null) {
     return localized(
@@ -192,10 +187,7 @@ class LastMarkRegion extends StatelessWidget {
           PracticeDisplayCopy.lastNote,
           values: {'v0': practiceMarkLabel(context, marks[last]!.mark)},
         ),
-        child: const SizedBox(
-          width: double.infinity,
-          height: OstinatoSpace.xl,
-        ),
+        child: const SizedBox(width: double.infinity, height: OstinatoSpace.xl),
       ),
     );
   }

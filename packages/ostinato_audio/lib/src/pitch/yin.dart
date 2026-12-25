@@ -61,7 +61,8 @@ final class YinPitchSource implements PitchSource {
   ({double minHz, double maxHz}) get range => (minHz: minHz, maxHz: maxHz);
 
   @override
-  PitchReading analyze(List<double> samples, {required int sampleRate, required int tStartUs}) {
+  PitchReading analyze(List<double> samples,
+      {required int sampleRate, required int tStartUs}) {
     final n = samples.length;
     final tEndUs = tStartUs + (n * 1000000 / sampleRate).round();
     final rmsDb = _rmsDb(samples);
@@ -72,7 +73,11 @@ final class YinPitchSource implements PitchSource {
       // Window is too short to hold two periods of the lowest note we accept.
       // Reporting "no pitch" is correct here; guessing is not.
       return PitchReading(
-          tStartUs: tStartUs, tEndUs: tEndUs, f0Hz: null, periodicity: 0, rmsDb: rmsDb);
+          tStartUs: tStartUs,
+          tEndUs: tEndUs,
+          f0Hz: null,
+          periodicity: 0,
+          rmsDb: rmsDb);
     }
 
     final d = _differenceFunction(samples, tauMax);
@@ -81,7 +86,11 @@ final class YinPitchSource implements PitchSource {
     final first = _absoluteThreshold(cmnd, tauMin, tauMax);
     if (first == null) {
       return PitchReading(
-          tStartUs: tStartUs, tEndUs: tEndUs, f0Hz: null, periodicity: 0, rmsDb: rmsDb);
+          tStartUs: tStartUs,
+          tEndUs: tEndUs,
+          f0Hz: null,
+          periodicity: 0,
+          rmsDb: rmsDb);
     }
 
     final tau = deeperMultiple ? _atDeeperMultiple(cmnd, first, tauMax) : first;
@@ -96,17 +105,29 @@ final class YinPitchSource implements PitchSource {
         // Inside the search range but nowhere near what this drill asked for:
         // most likely a harmonic lock or a neighbouring instrument. Stay quiet.
         return PitchReading(
-            tStartUs: tStartUs, tEndUs: tEndUs, f0Hz: null, periodicity: periodicity, rmsDb: rmsDb);
+            tStartUs: tStartUs,
+            tEndUs: tEndUs,
+            f0Hz: null,
+            periodicity: periodicity,
+            rmsDb: rmsDb);
       }
     }
 
     if (f0 < minHz || f0 > maxHz) {
       return PitchReading(
-          tStartUs: tStartUs, tEndUs: tEndUs, f0Hz: null, periodicity: periodicity, rmsDb: rmsDb);
+          tStartUs: tStartUs,
+          tEndUs: tEndUs,
+          f0Hz: null,
+          periodicity: periodicity,
+          rmsDb: rmsDb);
     }
 
     return PitchReading(
-        tStartUs: tStartUs, tEndUs: tEndUs, f0Hz: f0, periodicity: periodicity, rmsDb: rmsDb);
+        tStartUs: tStartUs,
+        tEndUs: tEndUs,
+        f0Hz: f0,
+        periodicity: periodicity,
+        rmsDb: rmsDb);
   }
 
   /// Squared difference function, YIN step 1.
@@ -199,8 +220,11 @@ final class YinPitchSource implements PitchSource {
       for (var t = best + 1; t <= end; t++) {
         if (cmnd[t] < cmnd[best]) best = t;
       }
-      final isDip = cmnd[best] <= cmnd[best - 1] && cmnd[best] <= cmnd[best + 1];
-      if (isDip && cmnd[best] < depth * _deeperShare && cmnd[best] < cmnd[pick]) {
+      final isDip =
+          cmnd[best] <= cmnd[best - 1] && cmnd[best] <= cmnd[best + 1];
+      if (isDip &&
+          cmnd[best] < depth * _deeperShare &&
+          cmnd[best] < cmnd[pick]) {
         pick = best;
       }
     }
@@ -244,10 +268,13 @@ final class YinPitchSource implements PitchSource {
       return f0;
     }
     final snapped = f0 / math.pow(2, octaves);
-    return _absCents(snapped, prior) < _absCents(f0, prior) ? snapped.toDouble() : f0;
+    return _absCents(snapped, prior) < _absCents(f0, prior)
+        ? snapped.toDouble()
+        : f0;
   }
 
-  double _absCents(double a, double b) => (1200 * math.log(a / b) / math.ln2).abs();
+  double _absCents(double a, double b) =>
+      (1200 * math.log(a / b) / math.ln2).abs();
 
   double _rmsDb(List<double> x) {
     if (x.isEmpty) return -160;

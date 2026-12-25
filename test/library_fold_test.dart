@@ -68,21 +68,26 @@ void main() {
   setUp(() {
     final TestWidgetsFlutterBinding binding =
         TestWidgetsFlutterBinding.ensureInitialized();
-    binding.platformDispatcher.views.first.physicalSize =
-        const Size(375, kFold);
+    binding.platformDispatcher.views.first.physicalSize = const Size(
+      375,
+      kFold,
+    );
     binding.platformDispatcher.views.first.devicePixelRatio = 1.0;
     addTearDown(binding.platformDispatcher.views.first.resetPhysicalSize);
     addTearDown(binding.platformDispatcher.views.first.resetDevicePixelRatio);
   });
 
   Widget harness() => ContentRepositoryScope(
-        repo: repo,
-        cueText: cueText,
-        child: MaterialApp(home: LibraryScreen(repo: repo, cueText: cueText)),
-      );
+    repo: repo,
+    cueText: cueText,
+    child: MaterialApp(
+      home: LibraryScreen(repo: repo, cueText: cueText),
+    ),
+  );
 
-  testWidgets('ilk ders şeridinin katlama mesafesi BEYANLA uyuşuyor',
-      (WidgetTester t) async {
+  testWidgets('ilk ders şeridinin katlama mesafesi BEYANLA uyuşuyor', (
+    WidgetTester t,
+  ) async {
     await t.pumpWidget(harness());
     await t.pump();
     await t.pump();
@@ -97,41 +102,57 @@ void main() {
         .toList();
     // VAKUM: hiç starter yoksa bu testin ölçtüğü şey YOKTUR — sessizce
     // yeşil geçemez. (`starters` boşken ekran şeridi hiç çizmez.)
-    expect(withStarter, isNotEmpty,
-        reason: 'VAKUM: hiçbir disiplinin starter dersi yok — bu test '
-            'ölçecek bir şey bulamadı, "geçti" demesi YANILTICI olurdu');
+    expect(
+      withStarter,
+      isNotEmpty,
+      reason:
+          'VAKUM: hiçbir disiplinin starter dersi yok — bu test '
+          'ölçecek bir şey bulamadı, "geçti" demesi YANILTICI olurdu',
+    );
 
     final List<double> belowFold = <double>[];
     for (final Discipline d in withStarter) {
       final Finder f = find.byKey(Key('starter-${d.id}'));
-      expect(f, findsOneWidget,
-          reason: '${d.id}: starter kalemi ağaçta yok — şerit türetimi '
-              'kırılmış olabilir (bkz. library_starters_test.dart)');
+      expect(
+        f,
+        findsOneWidget,
+        reason:
+            '${d.id}: starter kalemi ağaçta yok — şerit türetimi '
+            'kırılmış olabilir (bkz. library_starters_test.dart)',
+      );
       belowFold.add(t.getRect(f).top - kFold);
     }
     belowFold.sort();
     final double first = belowFold.first;
 
     // ignore: avoid_print
-    print('\n📏 KATLAMA: şeridin ilk kalemi katlamadan '
-        '${first.toStringAsFixed(0)}pt AŞAĞIDA '
-        '(beyan ${kDeclaredFirstItemBelowFold.toStringAsFixed(0)}pt · '
-        '${withStarter.length} kalem · en uzağı '
-        '${belowFold.last.toStringAsFixed(0)}pt).');
+    print(
+      '\n📏 KATLAMA: şeridin ilk kalemi katlamadan '
+      '${first.toStringAsFixed(0)}pt AŞAĞIDA '
+      '(beyan ${kDeclaredFirstItemBelowFold.toStringAsFixed(0)}pt · '
+      '${withStarter.length} kalem · en uzağı '
+      '${belowFold.last.toStringAsFixed(0)}pt).',
+    );
     if (first > 0) {
       // ignore: avoid_print
-      print('   ⏳ TASARIM YÖNÜ KURUCUDA: yönlendirme şeridi, yönlendirdiği '
-          'seçimin ALTINDA. Test bu kararı VERMEZ, görünür tutar.\n');
+      print(
+        '   ⏳ TASARIM YÖNÜ KURUCUDA: yönlendirme şeridi, yönlendirdiği '
+        'seçimin ALTINDA. Test bu kararı VERMEZ, görünür tutar.\n',
+      );
     }
 
-    expect((first - kDeclaredFirstItemBelowFold).abs() <= kTolerance, isTrue,
-        reason: 'KATLAMA MESAFESİ BEYANDAN SAPTI: ölçüm '
-            '${first.toStringAsFixed(1)}pt, beyan '
-            '${kDeclaredFirstItemBelowFold.toStringAsFixed(1)}pt '
-            '(tolerans ${kTolerance.toStringAsFixed(0)}pt).\n'
-            'Yerleşim değişmiş olabilir — İKİ YÖNDE de anlamlı:\n'
-            '  · sayı BÜYÜDÜYSE şerit daha da gömüldü (kötüleşme, sessiz kalamaz)\n'
-            '  · sayı KÜÇÜLDÜYSE düzeltme inmiş demektir — beyanı tazele ve '
-            'DEFTER\'e yaz (iyileşme de bir olaydır).');
+    expect(
+      (first - kDeclaredFirstItemBelowFold).abs() <= kTolerance,
+      isTrue,
+      reason:
+          'KATLAMA MESAFESİ BEYANDAN SAPTI: ölçüm '
+          '${first.toStringAsFixed(1)}pt, beyan '
+          '${kDeclaredFirstItemBelowFold.toStringAsFixed(1)}pt '
+          '(tolerans ${kTolerance.toStringAsFixed(0)}pt).\n'
+          'Yerleşim değişmiş olabilir — İKİ YÖNDE de anlamlı:\n'
+          '  · sayı BÜYÜDÜYSE şerit daha da gömüldü (kötüleşme, sessiz kalamaz)\n'
+          '  · sayı KÜÇÜLDÜYSE düzeltme inmiş demektir — beyanı tazele ve '
+          'DEFTER\'e yaz (iyileşme de bir olaydır).',
+    );
   });
 }

@@ -19,9 +19,12 @@ final class ContentRepository {
   PostureContract? contractOrNull(String instrument) => _contracts[instrument];
 
   static Future<ContentRepository> load() async {
-    final String libRaw = await rootBundle.loadString('assets/content/library.json');
-    final String contractRaw =
-        await rootBundle.loadString('assets/config/posture-contract.json');
+    final String libRaw = await rootBundle.loadString(
+      'assets/content/library.json',
+    );
+    final String contractRaw = await rootBundle.loadString(
+      'assets/config/posture-contract.json',
+    );
     final Map<String, dynamic> lib = jsonDecode(libRaw) as Map<String, dynamic>;
     final List<Discipline> ds = <Discipline>[
       for (final dynamic d in lib['disciplines'] as List<dynamic>)
@@ -36,9 +39,18 @@ final class ContentRepository {
 }
 
 final class Discipline {
-  const Discipline._(this.id, this.displayName, this.status, this.blurb,
-      this.measured, this.notMeasured, this.instrumentSpecificGap,
-      this.outOfScopeDerived, this.courses, this.starterLessonId);
+  const Discipline._(
+    this.id,
+    this.displayName,
+    this.status,
+    this.blurb,
+    this.measured,
+    this.notMeasured,
+    this.instrumentSpecificGap,
+    this.outOfScopeDerived,
+    this.courses,
+    this.starterLessonId,
+  );
 
   final String id;
   final String displayName;
@@ -73,8 +85,9 @@ final class Discipline {
   final String? starterLessonId;
 
   /// Geriye-uyum: tek kursluk bugünkü yapıda düz liste isteyen çağıranlar için.
-  List<Lesson> get lessons =>
-      <Lesson>[for (final Course c in courses) ...c.lessons];
+  List<Lesson> get lessons => <Lesson>[
+    for (final Course c in courses) ...c.lessons,
+  ];
 
   /// [starterLessonId]'nin çözülmüş hâli — BULUNAMAZSA `null`, ve o durumda
   /// şerit bu çalgı için ÇİZİLMEZ. Sessiz bir yer tutucu göstermek, olmayan
@@ -101,10 +114,13 @@ final class Discipline {
       m['status'] as String,
       m['blurb'] as String? ?? '',
       List<String>.from(honesty['measured'] as List<dynamic>? ?? <dynamic>[]),
-      List<String>.from(honesty['notMeasured'] as List<dynamic>? ?? <dynamic>[]),
+      List<String>.from(
+        honesty['notMeasured'] as List<dynamic>? ?? <dynamic>[],
+      ),
       honesty['instrumentSpecificGap'] as String? ?? '',
       List<String>.from(
-          honesty['outOfScopeDerived'] as List<dynamic>? ?? <dynamic>[]),
+        honesty['outOfScopeDerived'] as List<dynamic>? ?? <dynamic>[],
+      ),
       courses,
       m['starterLessonId'] as String?,
     );
@@ -112,8 +128,14 @@ final class Discipline {
 }
 
 final class Course {
-  const Course._(this.id, this.displayName, this.level, this.goal,
-      this.estimatedMinutes, this.lessons);
+  const Course._(
+    this.id,
+    this.displayName,
+    this.level,
+    this.goal,
+    this.estimatedMinutes,
+    this.lessons,
+  );
 
   final String id;
   final String displayName;
@@ -123,16 +145,16 @@ final class Course {
   final List<Lesson> lessons;
 
   static Course _fromJson(Map<String, dynamic> m) => Course._(
-        m['id'] as String,
-        m['displayName'] as String,
-        m['level'] as String? ?? '',
-        m['goal'] as String? ?? '',
-        m['estimatedMinutes'] as int? ?? 0,
-        <Lesson>[
-          for (final dynamic l in m['lessons'] as List<dynamic>)
-            Lesson._fromJson(l as Map<String, dynamic>),
-        ],
-      );
+    m['id'] as String,
+    m['displayName'] as String,
+    m['level'] as String? ?? '',
+    m['goal'] as String? ?? '',
+    m['estimatedMinutes'] as int? ?? 0,
+    <Lesson>[
+      for (final dynamic l in m['lessons'] as List<dynamic>)
+        Lesson._fromJson(l as Map<String, dynamic>),
+    ],
+  );
 }
 
 /// Bir dersin gösterebileceği DÖRT görsel sınıf — tasarım paneli §4.

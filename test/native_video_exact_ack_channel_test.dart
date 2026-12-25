@@ -117,12 +117,11 @@ void main() {
           expect(args['confirmed'], true);
           return _recorded();
         case 'rebindVideoPermitBridge':
-          expect((call.arguments as Map<Object?, Object?>)['leaseId'], _leaseId);
-          return {
-            'schemaVersion': 1,
-            'bridgeReady': true,
-            'ack': _recorded(),
-          };
+          expect(
+            (call.arguments as Map<Object?, Object?>)['leaseId'],
+            _leaseId,
+          );
+          return {'schemaVersion': 1, 'bridgeReady': true, 'ack': _recorded()};
       }
       throw StateError('Unexpected ${call.method}');
     });
@@ -147,108 +146,112 @@ void main() {
     expect(reads, 4);
   });
 
-  test('native release without an ACK cannot refresh the cached owner', () async {
-    var reads = 0;
-    messenger.setMockMethodCallHandler(_channel, (call) async {
-      switch (call.method) {
-        case 'bind':
-          return _binding(_oldOwner, 2, 4);
-        case 'readAllAudioState':
-          ++reads;
-          return _clear(_oldOwner, 2, 4);
-        case 'reserve':
-          return {
-            'status': 'reserved',
-            'leaseId': _leaseId,
-            'leaseGeneration': 1,
-            'stateRevision': 5,
-          };
-        case 'readVideoDisposeReceipt':
-          return {
-            'schemaVersion': 1,
-            'ownerToken': _oldOwner,
-            'engineGeneration': 2,
-            'contextGeneration': 3,
-            'leaseId': _leaseId,
-            'leaseGeneration': 1,
-            'playerId': 7,
-            'ackStatus': 'NOT_RECORDED',
-            'nativeReleaseRecorded': true,
-            'leaseSettled': false,
-            'snapshot': _clear(_newOwner, 3, 9),
-          };
-      }
-      throw StateError('Unexpected ${call.method}');
-    });
-    final port = NativeAudioArbiterChannel(channel: _channel);
-    await port.readAllAudioState();
-    final permit = await port.reserve(PracticeAudioSide.video, _leaseId);
-    final receipt = await port.readVideoDisposeReceipt(permit);
-    expect(receipt.ackRecorded, isFalse);
-    await expectLater(
-      port.refreshOwnerAfterExactVideoDispose(receipt),
-      throwsA(isA<NativeAudioProtocolException>()),
-    );
-    expect(reads, 1);
-  });
+  test(
+    'native release without an ACK cannot refresh the cached owner',
+    () async {
+      var reads = 0;
+      messenger.setMockMethodCallHandler(_channel, (call) async {
+        switch (call.method) {
+          case 'bind':
+            return _binding(_oldOwner, 2, 4);
+          case 'readAllAudioState':
+            ++reads;
+            return _clear(_oldOwner, 2, 4);
+          case 'reserve':
+            return {
+              'status': 'reserved',
+              'leaseId': _leaseId,
+              'leaseGeneration': 1,
+              'stateRevision': 5,
+            };
+          case 'readVideoDisposeReceipt':
+            return {
+              'schemaVersion': 1,
+              'ownerToken': _oldOwner,
+              'engineGeneration': 2,
+              'contextGeneration': 3,
+              'leaseId': _leaseId,
+              'leaseGeneration': 1,
+              'playerId': 7,
+              'ackStatus': 'NOT_RECORDED',
+              'nativeReleaseRecorded': true,
+              'leaseSettled': false,
+              'snapshot': _clear(_newOwner, 3, 9),
+            };
+        }
+        throw StateError('Unexpected ${call.method}');
+      });
+      final port = NativeAudioArbiterChannel(channel: _channel);
+      await port.readAllAudioState();
+      final permit = await port.reserve(PracticeAudioSide.video, _leaseId);
+      final receipt = await port.readVideoDisposeReceipt(permit);
+      expect(receipt.ackRecorded, isFalse);
+      await expectLater(
+        port.refreshOwnerAfterExactVideoDispose(receipt),
+        throwsA(isA<NativeAudioProtocolException>()),
+      );
+      expect(reads, 1);
+    },
+  );
 
-  test('exact ACK plus release uses current handler revision before readback', () async {
-    var binds = 0;
-    var recovered = false;
-    messenger.setMockMethodCallHandler(_channel, (call) async {
-      switch (call.method) {
-        case 'bind':
-          ++binds;
-          return binds == 1
-              ? _binding(_oldOwner, 2, 4)
-              : _binding(_newOwner, 3, 9);
-        case 'readAllAudioState':
-          return binds == 1
-              ? _clear(_oldOwner, 2, 4)
-              : _retryClear(9);
-        case 'reserve':
-          return {
-            'status': 'reserved',
-            'leaseId': _leaseId,
-            'leaseGeneration': 1,
-            'stateRevision': 5,
-          };
-        case 'readVideoDisposeReceipt':
-          return recovered
-              ? {..._recorded(), 'snapshot': _clear(_newOwner, 3, 10)}
-              : _unsettledReceipt(released: true);
-        case 'recoverAll':
-          final args = call.arguments as Map<Object?, Object?>;
-          expect(args['ownerToken'], _newOwner);
-          expect(args['engineGeneration'], 3);
-          expect(args['expectedStateRevision'], 9);
-          expect(args['reason'], 'userRetry');
-          final claim = args['exactVideoClaim'] as Map<Object?, Object?>;
-          expect(claim['ownerToken'], _oldOwner);
-          expect(claim['engineGeneration'], 2);
-          expect(claim['leaseId'], _leaseId);
-          recovered = true;
-          return {'status': 'closed', 'snapshot': _clear(_newOwner, 3, 10)};
-      }
-      throw StateError('Unexpected ${call.method}');
-    });
-    final port = NativeAudioArbiterChannel(
-      channel: _channel,
-      platform: TargetPlatform.iOS,
-    );
-    await port.readAllAudioState();
-    final permit = await port.reserve(PracticeAudioSide.video, _leaseId);
-    final first = await port.readVideoDisposeReceipt(permit);
-    expect(first.ackRecorded, isTrue);
-    expect(first.nativeReleaseRecorded, isTrue);
-    expect(first.leaseSettled, isFalse);
-    final current = await port.recoverRetiredVideo(first);
-    expect(current.allClear, isTrue);
-    final second = await port.readVideoDisposeReceipt(permit);
-    expect(second.leaseSettled, isTrue);
-    expect(second.snapshot.allClear, isTrue);
-    expect(binds, 2);
-  });
+  test(
+    'exact ACK plus release uses current handler revision before readback',
+    () async {
+      var binds = 0;
+      var recovered = false;
+      messenger.setMockMethodCallHandler(_channel, (call) async {
+        switch (call.method) {
+          case 'bind':
+            ++binds;
+            return binds == 1
+                ? _binding(_oldOwner, 2, 4)
+                : _binding(_newOwner, 3, 9);
+          case 'readAllAudioState':
+            return binds == 1 ? _clear(_oldOwner, 2, 4) : _retryClear(9);
+          case 'reserve':
+            return {
+              'status': 'reserved',
+              'leaseId': _leaseId,
+              'leaseGeneration': 1,
+              'stateRevision': 5,
+            };
+          case 'readVideoDisposeReceipt':
+            return recovered
+                ? {..._recorded(), 'snapshot': _clear(_newOwner, 3, 10)}
+                : _unsettledReceipt(released: true);
+          case 'recoverAll':
+            final args = call.arguments as Map<Object?, Object?>;
+            expect(args['ownerToken'], _newOwner);
+            expect(args['engineGeneration'], 3);
+            expect(args['expectedStateRevision'], 9);
+            expect(args['reason'], 'userRetry');
+            final claim = args['exactVideoClaim'] as Map<Object?, Object?>;
+            expect(claim['ownerToken'], _oldOwner);
+            expect(claim['engineGeneration'], 2);
+            expect(claim['leaseId'], _leaseId);
+            recovered = true;
+            return {'status': 'closed', 'snapshot': _clear(_newOwner, 3, 10)};
+        }
+        throw StateError('Unexpected ${call.method}');
+      });
+      final port = NativeAudioArbiterChannel(
+        channel: _channel,
+        platform: TargetPlatform.iOS,
+      );
+      await port.readAllAudioState();
+      final permit = await port.reserve(PracticeAudioSide.video, _leaseId);
+      final first = await port.readVideoDisposeReceipt(permit);
+      expect(first.ackRecorded, isTrue);
+      expect(first.nativeReleaseRecorded, isTrue);
+      expect(first.leaseSettled, isFalse);
+      final current = await port.recoverRetiredVideo(first);
+      expect(current.allClear, isTrue);
+      final second = await port.readVideoDisposeReceipt(permit);
+      expect(second.leaseSettled, isTrue);
+      expect(second.snapshot.allClear, isTrue);
+      expect(binds, 2);
+    },
+  );
 
   test('blocked exact close dispatch is not native release proof', () async {
     var binds = 0;
@@ -261,9 +264,7 @@ void main() {
               ? _binding(_oldOwner, 2, 4)
               : _binding(_newOwner, 3, 9);
         case 'readAllAudioState':
-          return binds == 1
-              ? _clear(_oldOwner, 2, 4)
-              : _retryHeld(9);
+          return binds == 1 ? _clear(_oldOwner, 2, 4) : _retryHeld(9);
         case 'reserve':
           return {
             'status': 'reserved',
@@ -277,8 +278,10 @@ void main() {
           final args = call.arguments as Map<Object?, Object?>;
           expect(args['expectedStateRevision'], 9);
           expect(args['ownerToken'], _newOwner);
-          expect((args['exactVideoClaim'] as Map<Object?, Object?>)['leaseId'],
-              _leaseId);
+          expect(
+            (args['exactVideoClaim'] as Map<Object?, Object?>)['leaseId'],
+            _leaseId,
+          );
           ++dispatches;
           return {
             'status': 'blocked',
@@ -357,9 +360,7 @@ void main() {
               ? _binding(_oldOwner, 2, 4)
               : _binding(_newOwner, 3, 9);
         case 'readAllAudioState':
-          return binds == 1
-              ? _clear(_oldOwner, 2, 4)
-              : _retryHeld(9);
+          return binds == 1 ? _clear(_oldOwner, 2, 4) : _retryHeld(9);
         case 'reserve':
           return {
             'status': 'reserved',
@@ -371,8 +372,15 @@ void main() {
           return _unsettledReceipt(released: false);
         case 'recoverAll':
           final args = call.arguments as Map<Object?, Object?>;
-          expect(args.keys, containsAll(['ownerToken', 'engineGeneration',
-            'expectedStateRevision', 'reason']));
+          expect(
+            args.keys,
+            containsAll([
+              'ownerToken',
+              'engineGeneration',
+              'expectedStateRevision',
+              'reason',
+            ]),
+          );
           expect(args.containsKey('exactVideoClaim'), isFalse);
           expect(args['expectedStateRevision'], 9);
           return {
@@ -411,9 +419,7 @@ void main() {
               ? _binding(_oldOwner, 2, 4)
               : _binding(_newOwner, 3, 9);
         case 'readAllAudioState':
-          return binds == 1
-              ? _clear(_oldOwner, 2, 4)
-              : _retryHeld(9);
+          return binds == 1 ? _clear(_oldOwner, 2, 4) : _retryHeld(9);
         case 'reserve':
           return {
             'status': 'reserved',
@@ -428,7 +434,10 @@ void main() {
           };
         case 'recoverAll':
           ++recoverCalls;
-          expect((call.arguments as Map<Object?, Object?>)['expectedStateRevision'], 9);
+          expect(
+            (call.arguments as Map<Object?, Object?>)['expectedStateRevision'],
+            9,
+          );
           return {'status': 'closed', 'snapshot': _clear(_newOwner, 3, 10)};
       }
       throw StateError('Unexpected ${call.method}');

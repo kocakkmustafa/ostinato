@@ -881,12 +881,11 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
     V1LessonAvailability.tuner => V1CourseCopy.chipTuner,
     V1LessonAvailability.selfCheck => V1CourseCopy.chipSelfCheck,
     V1LessonAvailability.selfCheckLesson => V1CourseCopy.chipSelfCheckLesson,
-    V1LessonAvailability.camera =>
-      switch (v1CameraLessons[lesson.id]?.part) {
-        CameraPart.trunkHint => CameraLessonCopy.chipHint,
-        CameraPart.mirror => CameraLessonCopy.mirrorChip,
-        null => V1CourseCopy.chipCamera,
-      },
+    V1LessonAvailability.camera => switch (v1CameraLessons[lesson.id]?.part) {
+      CameraPart.trunkHint => CameraLessonCopy.chipHint,
+      CameraPart.mirror => CameraLessonCopy.mirrorChip,
+      null => V1CourseCopy.chipCamera,
+    },
     V1LessonAvailability.drillSoon =>
       lesson.drillReady &&
               !RustDrills.shared.closes(lesson.lesson.practice.anyDrill)

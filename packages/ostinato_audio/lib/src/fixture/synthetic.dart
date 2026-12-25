@@ -36,7 +36,11 @@ final class SyntheticTone {
       final t = i / sampleRate;
       final inst = vibratoCents == 0
           ? f0Hz
-          : f0Hz * math.pow(2, (vibratoCents / 1200) * math.sin(2 * math.pi * vibratoHz * t));
+          : f0Hz *
+              math.pow(
+                  2,
+                  (vibratoCents / 1200) *
+                      math.sin(2 * math.pi * vibratoHz * t));
       phase += 2 * math.pi * inst / sampleRate;
 
       var sample = 0.0;
@@ -148,14 +152,16 @@ final class SyntheticTone {
         // it tests" lesson.)
         final decay = 1.0 - (i / note.length) * 0.8;
         final remaining = note.length - i;
-        final release = remaining >= releaseSamples ? 1.0 : remaining / releaseSamples;
+        final release =
+            remaining >= releaseSamples ? 1.0 : remaining / releaseSamples;
         out[offset + i] += note[i] * decay * release;
       }
     }
     return _normalize(out);
   }
 
-  static List<double> addNoise(List<double> x, {required double snrDb, int seed = 11}) {
+  static List<double> addNoise(List<double> x,
+      {required double snrDb, int seed = 11}) {
     final rng = math.Random(seed);
     var power = 0.0;
     for (final v in x) {
@@ -164,7 +170,8 @@ final class SyntheticTone {
     power /= x.length;
     final noisePower = power / math.pow(10, snrDb / 10);
     final amp = math.sqrt(noisePower * 3); // uniform noise variance = a^2/3
-    return List<double>.generate(x.length, (i) => x[i] + amp * (rng.nextDouble() * 2 - 1));
+    return List<double>.generate(
+        x.length, (i) => x[i] + amp * (rng.nextDouble() * 2 - 1));
   }
 
   /// Second-order high-pass at 120 Hz — a cheap phone microphone.
@@ -173,7 +180,8 @@ final class SyntheticTone {
   /// contact with real hardware: it weakens the fundamental and leaves the
   /// harmonics, so anything that secretly depends on seeing the fundamental
   /// fails here.
-  static List<double> phoneHighpass(List<double> x, {required int sampleRate, double cutoffHz = 120}) {
+  static List<double> phoneHighpass(List<double> x,
+      {required int sampleRate, double cutoffHz = 120}) {
     final rc = 1 / (2 * math.pi * cutoffHz);
     final dt = 1 / sampleRate;
     final alpha = rc / (rc + dt);

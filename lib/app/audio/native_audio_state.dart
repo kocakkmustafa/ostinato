@@ -146,17 +146,16 @@ final class NativeVideoDisposeReceipt {
         status != 'UNKNOWN') {
       throw const NativeAudioProtocolException('Invalid video ACK status');
     }
-    final playerId = map['playerId'] == null
-        ? null
-        : _integer(map, 'playerId');
+    final playerId = map['playerId'] == null ? null : _integer(map, 'playerId');
     final release = _boolean(map, 'nativeReleaseRecorded');
     final settled = _boolean(map, 'leaseSettled');
     final snapshot = NativeAllAudioState.fromWire(map['snapshot']);
     if ((status != 'UNKNOWN' && playerId == null) ||
         snapshot.engineGeneration < permit.engineGeneration ||
-        (settled &&
-            (status != 'RECORDED' || !release || !snapshot.allClear))) {
-      throw const NativeAudioProtocolException('Contradictory video ACK receipt');
+        (settled && (status != 'RECORDED' || !release || !snapshot.allClear))) {
+      throw const NativeAudioProtocolException(
+        'Contradictory video ACK receipt',
+      );
     }
     return NativeVideoDisposeReceipt._(
       permit: permit,
@@ -199,11 +198,7 @@ final class NativeQuiescentOwnerHandoff {
     final map = _wireMap(outer['handoff']);
     _version(map);
     final oldToken = _token(map, 'retiredOwnerToken');
-    final oldGeneration = _integer(
-      map,
-      'retiredEngineGeneration',
-      minimum: 1,
-    );
+    final oldGeneration = _integer(map, 'retiredEngineGeneration', minimum: 1);
     final oldContext = _integer(map, 'retiredContextGeneration');
     final oldRevision = _integer(map, 'retiredStateRevision');
     final snapshot = NativeAllAudioState.fromWire(map['snapshot']);

@@ -115,10 +115,11 @@ void lowStringTests() {
   GuitarNoteObservationResult observeWith(
     GuitarObservationGuardConfig g,
     List<double> samples,
-  ) => GuitarPitchObserver(
-    config: fixture.config,
-    guard: g,
-  ).observe(samples, sampleRate: 44100, tStartUs: 200000, roomFloorDb: -60);
+  ) =>
+      GuitarPitchObserver(
+        config: fixture.config,
+        guard: g,
+      ).observe(samples, sampleRate: 44100, tStartUs: 200000, roomFloorDb: -60);
   double hzOf(int midi) => (440 * math.pow(2, (midi - 69) / 12)).toDouble();
 
   test(
@@ -160,7 +161,8 @@ void lowStringTests() {
   test('an even-harmonic tone is never labelled an octave low', () {
     // Energy only at even multiples of E2 is an E3 tone; a sub-octave label
     // would have almost no power at its odd harmonics and must stay refused.
-    final samples = partials(hzOf(40), <double>[.01, 1, 0, .8, 0, .6, 0, .4, 0, .2]);
+    final samples =
+        partials(hzOf(40), <double>[.01, 1, 0, .8, 0, .6, 0, .4, 0, .2]);
     final result = observeWith(lowStringGuard, samples);
     expect(result.observation?.midi, isNot(40));
   });

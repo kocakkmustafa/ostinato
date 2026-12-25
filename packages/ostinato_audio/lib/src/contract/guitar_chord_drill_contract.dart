@@ -54,12 +54,13 @@ final class GuitarChordDrillContract {
   final double onsetMaxAnalysisHz;
 
   static GuitarChordDrillContract fromJson(String source) {
-    final Map<String, dynamic> m =
-        (jsonDecode(source) as Map<String, dynamic>)['guitar']
-            as Map<String, dynamic>;
+    final Map<String, dynamic> m = (jsonDecode(source)
+        as Map<String, dynamic>)['guitar'] as Map<String, dynamic>;
     return GuitarChordDrillContract(
-      chordCorrectnessThreshold: (m['chordCorrectnessThreshold'] as num).toDouble(),
-      levelAboveRoomFloorDbThreshold: (m['levelAboveRoomFloorDbThreshold'] as num).toDouble(),
+      chordCorrectnessThreshold:
+          (m['chordCorrectnessThreshold'] as num).toDouble(),
+      levelAboveRoomFloorDbThreshold:
+          (m['levelAboveRoomFloorDbThreshold'] as num).toDouble(),
       playTimeoutMs: m['playTimeoutMs'] as int,
       playMinDurationMs: m['playMinDurationMs'] as int,
       onsetNoVerdictHoldMs: m['onsetNoVerdictHoldMs'] as int,
