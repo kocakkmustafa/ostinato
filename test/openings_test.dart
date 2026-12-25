@@ -14,7 +14,6 @@ import 'package:ostinato/app/opening_copy.dart';
 import 'package:ostinato/app/ostinato_release_policy.dart';
 import 'package:ostinato/app/practice/loop/practice_outcome.dart';
 import 'package:ostinato/app/practice/loop/practice_progress_store.dart';
-import 'package:ostinato/app/practice/loop/v1_course_catalog.dart';
 import 'package:ostinato/app/practice/loop/v1_course_copy.dart';
 import 'package:ostinato/app/practice/loop/v1_lesson_reader_screen.dart';
 import 'package:ostinato/app/practice/loop/v1_practice_list_screen.dart';
@@ -271,12 +270,8 @@ void main() {
       // The other way round too: only the piano pages take a keyboard, and the
       // Android package asks for Bluetooth as soon as that switch is on.
       expect(
-        {
-          ostinatoPianoAvailable,
-          ostinatoMidiKeyboardAvailable,
-          ostinatoMidiBluetoothAvailable,
-        },
-        hasLength(1),
+        [ostinatoMidiKeyboardAvailable, ostinatoMidiBluetoothAvailable],
+        everyElement(ostinatoPianoAvailable),
         reason: '$speaks',
       );
     });

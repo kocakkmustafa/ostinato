@@ -37,7 +37,6 @@ import '../device_accuracy_copy.dart';
 import '../session_store.dart';
 import '../stage/ghost_store.dart';
 import '../sync/account_progress.dart';
-import '../sync/progress_sync_copy.dart';
 import '../ui_copy.dart';
 import '../usage_events/usage_event_copy.dart';
 import '../usage_events/usage_moment.dart';
