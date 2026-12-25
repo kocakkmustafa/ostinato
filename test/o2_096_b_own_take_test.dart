@@ -192,6 +192,19 @@ void main() {
     await _until(t, () => out.released == 3);
   });
 
+  testWidgets('a run longer than the take says how much was kept', (t) async {
+    // The sentence names the number.
+    final most = OwnRecorder().maxSeconds;
+    expect(OwnRecordingCopy.cut.$1, contains('Only ${most ~/ 60} minutes'));
+    final whole = await _record(t, seconds: most, rate: 100);
+    await _open(t, whole.recorder, _Output());
+    expect(find.byKey(const Key('own-take-cut')), findsNothing);
+    final long = await _record(t, seconds: most + 1, rate: 100);
+    await t.pumpWidget(const SizedBox());
+    await _open(t, long.recorder, _Output());
+    expect(find.text(OwnRecordingCopy.cut.$1), findsOneWidget);
+  });
+
   testWidgets('pause stops the sound and "Listen" goes on from there', (
     t,
   ) async {
