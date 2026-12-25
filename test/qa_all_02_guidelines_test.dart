@@ -312,7 +312,10 @@ void main() {
           for (final k in const ['result-accuracy', 'result-heard']) {
             final v = find.byKey(Key(k));
             expect(v, findsOneWidget, reason: k);
-            final row = find.ancestor(of: v, matching: find.byType(Row)).first;
+            // The line itself: at 2x the value stands under its name.
+            final row = find
+                .ancestor(of: v, matching: find.byType(Padding))
+                .first;
             expect(
               t.getTopRight(v).dx,
               closeTo(t.getTopRight(row).dx, 0.5),

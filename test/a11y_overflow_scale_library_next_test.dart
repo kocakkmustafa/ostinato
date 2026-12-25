@@ -55,8 +55,8 @@ void main() {
 
     final failures = <String>[];
     for (final lang in overflowLanguages) {
-      for (final scale in overflowScales) {
-        final id = '[$lang]/${scale}x';
+      for (final (scale, width) in overflowCases) {
+        final id = '[$lang]/${scale}x$width';
         await pumpOverflowScreen(
           t,
           screen: LibraryScreen(repo: repo, cueText: cue),
@@ -64,6 +64,7 @@ void main() {
           cue: cue,
           language: lang,
           scale: scale,
+          width: width,
         );
         final line = find.byKey(const Key('guitar-card-measured'));
         if (line.evaluate().length != 1) {

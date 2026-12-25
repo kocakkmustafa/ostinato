@@ -61,6 +61,8 @@ final class AppAppearancePicker extends StatelessWidget {
                 child: DropdownButton<AppThemePreference>(
                   value: controller.preference,
                   isExpanded: true,
+                  // The value is as high as its text (O2-080), not 48.
+                  itemHeight: null,
                   items: [
                     DropdownMenuItem(
                       value: AppThemePreference.system,

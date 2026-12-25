@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 
 import '../account_connection.dart';
 import '../app_theme.dart';
+import '../design/large_text.dart';
 import '../design/ostinato_theme.dart';
 import '../design/ostinato_tokens.dart';
 import '../practice/loop/practice_progress_store.dart';
@@ -85,7 +86,10 @@ class ProgressExportCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final palette = OstinatoPalette.of(context);
     return Container(
-      padding: const EdgeInsets.all(OstinatoSpace.lgPlus),
+      padding: textRoom(
+        context,
+        const EdgeInsets.all(OstinatoSpace.lgPlus),
+      ),
       decoration: BoxDecoration(
         color: palette.controlSurface,
         borderRadius: BorderRadius.circular(OstinatoRadius.xlMinus),

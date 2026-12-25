@@ -12,8 +12,10 @@ import '../app_locale.dart';
 import '../app_locale_preferences.dart';
 import '../app_translation_catalog.dart' show supportedLanguageTags;
 import '../account_connection.dart';
+import '../design/large_text.dart';
 import '../design/ostinato_theme.dart';
 import '../design/ostinato_tokens.dart';
+import '../design/text_row.dart';
 import '../design/widgets.dart';
 import '../licenses/ostinato_licenses.dart';
 import '../course/ear_weak_points_store.dart';
@@ -454,7 +456,7 @@ class OwnRecordingSettingCardState extends State<OwnRecordingSettingCard> {
     final palette = OstinatoPalette.of(context);
     return Container(
       key: const Key('settings-own-recording'),
-      padding: const EdgeInsets.all(OstinatoSpace.lgPlus),
+      padding: textRoom(context, const EdgeInsets.all(OstinatoSpace.lgPlus)),
       decoration: BoxDecoration(
         color: palette.controlSurface,
         borderRadius: BorderRadius.circular(OstinatoRadius.xlMinus),
@@ -466,7 +468,7 @@ class OwnRecordingSettingCardState extends State<OwnRecordingSettingCard> {
           // DEN-AE-28: title and switch are one control for a screen reader
           // (same pattern as the display switches below).
           MergeSemantics(
-            child: Row(
+            child: TextRow(
               children: [
                 Expanded(
                   child: kicker(uiText(context, OwnRecordingCopy.settingTitle)),
@@ -673,7 +675,7 @@ class ProgressResetSettingCard extends StatelessWidget {
     final palette = OstinatoPalette.of(context);
     return Container(
       key: const Key('settings-progress-reset-card'),
-      padding: const EdgeInsets.all(OstinatoSpace.lgPlus),
+      padding: textRoom(context, const EdgeInsets.all(OstinatoSpace.lgPlus)),
       decoration: BoxDecoration(
         color: palette.controlSurface,
         borderRadius: BorderRadius.circular(OstinatoRadius.xlMinus),
@@ -728,7 +730,7 @@ class PracticeDisplaySettingCard extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             MergeSemantics(
-              child: Row(
+              child: TextRow(
                 children: [
                   Expanded(child: kicker(uiText(context, title))),
                   Switch(
@@ -752,7 +754,10 @@ class PracticeDisplaySettingCard extends StatelessWidget {
         );
         return Container(
           key: const Key('settings-practice-display'),
-          padding: const EdgeInsets.all(OstinatoSpace.lgPlus),
+          padding: textRoom(
+            context,
+            const EdgeInsets.all(OstinatoSpace.lgPlus),
+          ),
           decoration: BoxDecoration(
             color: palette.controlSurface,
             borderRadius: BorderRadius.circular(OstinatoRadius.xlMinus),
@@ -803,7 +808,7 @@ class _SettingsCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Container(
-    padding: const EdgeInsets.all(OstinatoSpace.lgPlus),
+    padding: textRoom(context, const EdgeInsets.all(OstinatoSpace.lgPlus)),
     decoration: BoxDecoration(
       color: OstinatoPalette.of(context).controlSurface,
       borderRadius: BorderRadius.circular(OstinatoRadius.xlMinus),

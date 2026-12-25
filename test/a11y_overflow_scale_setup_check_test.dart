@@ -105,8 +105,8 @@ void main() {
   }
 
   for (final lang in overflowLanguages) {
-    for (final scale in overflowScales) {
-      final id = 'kamera-tutusu [$lang]/${scale}x';
+    for (final (scale, width) in overflowCases) {
+      final id = 'kamera-tutusu [$lang]/${scale}x$width';
       testWidgets('$id${_findings.containsKey(id) ? ' [BULGU]' : ''}', (
         t,
       ) async {
@@ -130,6 +130,7 @@ void main() {
             cue: cue,
             language: lang,
             scale: scale,
+            width: width,
           );
           await drain(t);
           final error = t.takeException();

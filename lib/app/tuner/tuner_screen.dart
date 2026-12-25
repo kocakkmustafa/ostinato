@@ -8,6 +8,7 @@ import '../account_connection.dart';
 import '../app_locale.dart';
 import '../app_theme.dart';
 import '../audio/mic_permission_gate.dart';
+import '../design/large_text.dart';
 import '../design/ostinato_theme.dart';
 import '../design/ostinato_tokens.dart';
 import '../design/widgets.dart';
@@ -434,8 +435,12 @@ class _TunerScreenState extends State<TunerScreen> {
     );
   }
 
+  /// Beside each other, and with large text under each other (O2-080).
+  Axis get _choices => largeText(context) ? Axis.vertical : Axis.horizontal;
+
   Widget _instrumentPicker() => SegmentedButton<TunerInstrument>(
     key: const Key('tuner-instrument'),
+    direction: _choices,
     showSelectedIcon: false,
     segments: [
       for (final i in TunerInstrument.values)
@@ -464,6 +469,14 @@ class _TunerScreenState extends State<TunerScreen> {
 
   Widget _modePicker() => SegmentedButton<TunerMode>(
     key: const Key('tuner-mode'),
+    direction: _choices,
+    // Three words share the width: at 320, and in large text, "Chromatisch"
+    // was broken inside. A normal phone keeps the usual room.
+    style: MediaQuery.sizeOf(context).width < 360 || largeText(context)
+        ? SegmentedButton.styleFrom(
+            padding: const EdgeInsets.symmetric(horizontal: OstinatoSpace.xs),
+          )
+        : null,
     showSelectedIcon: false,
     segments: [
       ButtonSegment(value: TunerMode.auto, label: Text(_t(TunerCopy.modeAuto))),

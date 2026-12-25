@@ -9,6 +9,7 @@ import '../app_theme.dart';
 import '../audio/audio_capture_channel.dart';
 import '../audio/guitar_note_observation_controller.dart';
 import '../audio/mic_permission_gate.dart';
+import '../design/large_text.dart';
 import '../design/ostinato_theme.dart';
 import '../design/ostinato_tokens.dart';
 import '../device_accuracy_copy.dart';
@@ -266,11 +267,14 @@ class _GuitarNoteObservationScreenState
       backgroundColor: OstinatoPalette.of(context).surface,
       body: SafeArea(
         child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(
-            OstinatoSpace.xlMinus,
-            OstinatoSpace.mdPlus,
-            OstinatoSpace.xlMinus,
-            OstinatoSpace.xxl,
+          padding: textRoom(
+            context,
+            const EdgeInsets.fromLTRB(
+              OstinatoSpace.xlMinus,
+              OstinatoSpace.mdPlus,
+              OstinatoSpace.xlMinus,
+              OstinatoSpace.xxl,
+            ),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,

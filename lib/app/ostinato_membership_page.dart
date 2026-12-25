@@ -9,6 +9,7 @@ import 'package:url_launcher/url_launcher.dart';
 import 'app_translation_catalog.dart' show canonicalLanguageTag;
 import 'course_access.dart';
 import 'design/busy.dart';
+import 'design/large_text.dart';
 import 'design/ostinato_tokens.dart';
 import 'legal_pages.dart';
 import 'membership_copy.dart';
@@ -840,26 +841,43 @@ class _OstinatoMembershipPageState extends State<OstinatoMembershipPage> {
   Widget _offer(StoreProductRef offer) {
     final yearly = offer.planId == 'yearly';
     final trialDays = offer.freeTrialDays;
+    final terms = Text(
+      trialDays == null
+          ? offer.localizedPrice
+          : MotionAccountLocalizations.of(context).trialThenPrice(
+              yearly: yearly,
+              days: trialDays,
+              price: offer.localizedPrice,
+            ),
+    );
+    final choose = FilledButton(
+      onPressed: _busy || _mustWait ? null : () => _buy(offer),
+      child: Text(_text(MotionAccountString.choose)),
+    );
+    // O2-059: a ListTile gives its end 56 of height, less than a button with
+    // large text needs; the button stands under the price then.
+    final under = largeText(context);
     return ListTile(
+      contentPadding: hugeText(context)
+          ? const EdgeInsets.symmetric(horizontal: OstinatoSpace.sm)
+          : null,
       key: Key('ostinato-offer-${offer.productId}-${offer.planId}'),
       title: Text(
         _text(
           yearly ? MotionAccountString.yearly : MotionAccountString.monthly,
         ),
       ),
-      subtitle: Text(
-        trialDays == null
-            ? offer.localizedPrice
-            : MotionAccountLocalizations.of(context).trialThenPrice(
-                yearly: yearly,
-                days: trialDays,
-                price: offer.localizedPrice,
-              ),
-      ),
-      trailing: FilledButton(
-        onPressed: _busy || _mustWait ? null : () => _buy(offer),
-        child: Text(_text(MotionAccountString.choose)),
-      ),
+      subtitle: under
+          ? Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                terms,
+                const SizedBox(height: OstinatoSpace.sm),
+                choose,
+              ],
+            )
+          : terms,
+      trailing: under ? null : choose,
     );
   }
 

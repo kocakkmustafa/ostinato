@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import '../content.dart';
 import '../app_locale.dart';
 import '../catalog_copy_tr.dart';
+import '../design/large_text.dart';
 import '../design/ostinato_theme.dart';
 import '../design/ostinato_tokens.dart';
 import '../design/widgets.dart';
@@ -208,9 +209,12 @@ class _LessonRow extends StatelessWidget {
           ).push(MaterialPageRoute<void>(builder: (_) => screen));
         },
         child: Ink(
-          padding: const EdgeInsets.symmetric(
-            horizontal: OstinatoSpace.lg,
-            vertical: OstinatoSpace.lgMinus,
+          padding: textRoom(
+            context,
+            const EdgeInsets.symmetric(
+              horizontal: OstinatoSpace.lg,
+              vertical: OstinatoSpace.lgMinus,
+            ),
           ),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(OstinatoRadius.lgPlus),
@@ -240,9 +244,12 @@ class _LessonRow extends StatelessWidget {
                   ),
                   const SizedBox(height: OstinatoSpace.smPlus),
                   Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: OstinatoSpace.smNudge,
-                      vertical: OstinatoSpace.xs,
+                    padding: textRoom(
+                      context,
+                      const EdgeInsets.symmetric(
+                        horizontal: OstinatoSpace.smNudge,
+                        vertical: OstinatoSpace.xs,
+                      ),
                     ),
                     decoration: BoxDecoration(
                       color: chipBg,

@@ -9,6 +9,7 @@ import '../app_theme.dart';
 import '../curriculum/v1_lesson.dart';
 import '../design/ostinato_theme.dart';
 import '../design/ostinato_tokens.dart';
+import '../design/text_row.dart';
 import '../design/widgets.dart';
 import '../ui_copy.dart';
 import 'voice_copy.dart';
@@ -236,7 +237,7 @@ class _VoicePartsScreenState extends State<VoicePartsScreen> {
           OstinatoSpace.xxlMinus,
         ),
         children: [
-          Row(
+          TextRow(
             children: [
               GlassIconButton(
                 icon: '‹',

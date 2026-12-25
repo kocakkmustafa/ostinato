@@ -13,6 +13,7 @@ import '../app_theme.dart';
 import '../audio/audio_input_controller.dart';
 import '../design/ostinato_theme.dart';
 import '../design/ostinato_tokens.dart';
+import '../design/text_row.dart';
 import '../design/widgets.dart';
 import '../drill/drill_sound.dart' show renderDrillSound;
 import '../midi/midi_bluetooth_port.dart';
@@ -562,7 +563,7 @@ class _PianoTaskScreenState extends State<PianoTaskScreen>
             OstinatoSpace.xxlMinus,
           ),
           children: [
-            Row(
+            TextRow(
               children: [
                 GlassIconButton(
                   icon: '‹',
@@ -764,7 +765,8 @@ class _PianoTaskScreenState extends State<PianoTaskScreen>
         if (tempo != null && _oneRun)
           _p(_t(PianoCopy.clickMicrophone), style: _small)
         else if (tempo != null)
-          SwitchListTile(
+          textSwitchTile(
+            context,
             key: const Key('piano-click'),
             contentPadding: EdgeInsets.zero,
             value: _click,

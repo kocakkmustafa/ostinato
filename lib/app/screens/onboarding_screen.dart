@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 
 import '../app_locale.dart';
 import '../content.dart';
+import '../design/large_text.dart';
 import '../design/ostinato_theme.dart';
 import '../design/ostinato_tokens.dart';
 import '../design/widgets.dart';
@@ -290,7 +291,7 @@ class _SensorCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Container(
     width: double.infinity,
-    padding: const EdgeInsets.all(OstinatoSpace.lg),
+    padding: textRoom(context, const EdgeInsets.all(OstinatoSpace.lg)),
     decoration: BoxDecoration(
       color: OstinatoPalette.of(context).controlSurface,
       borderRadius: BorderRadius.circular(OstinatoRadius.lgPlus),
