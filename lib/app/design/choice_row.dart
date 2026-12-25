@@ -25,14 +25,15 @@ class ChoiceRow<T extends Object> extends StatelessWidget {
   /// Material's own room beside a label.
   static const double _usualRoom = OstinatoSpace.md;
 
-  /// The widest label on one line, as the button draws it.
+  /// The widest word, as the button draws it: a label of several words may go
+  /// on in a second line.
   double _widest(BuildContext context) {
     final style = Theme.of(context).textTheme.labelLarge;
     var widest = 0.0;
-    for (final (_, label) in choices) {
+    for (final word in choices.expand((c) => c.$2.split(' '))) {
       final painter = TextPainter(
         text: TextSpan(
-          text: label,
+          text: word,
           style: MediaQuery.boldTextOf(context)
               ? style?.copyWith(fontWeight: FontWeight.bold)
               : style,
@@ -51,14 +52,14 @@ class ChoiceRow<T extends Object> extends StatelessWidget {
   Widget build(BuildContext context) => LayoutBuilder(
     builder: (context, box) {
       final spare = box.maxWidth / choices.length - _widest(context);
-      final stacked = largeText(context) || spare < 2 * OstinatoSpace.sm;
+      final stacked = largeText(context) || spare < 2 * OstinatoSpace.xs;
       if (!stacked) {
         return _row(
           Axis.horizontal,
           spare < 2 * _usualRoom
               ? SegmentedButton.styleFrom(
                   padding: const EdgeInsets.symmetric(
-                    horizontal: OstinatoSpace.sm,
+                    horizontal: OstinatoSpace.xs,
                   ),
                 )
               : null,
@@ -86,8 +87,8 @@ class ChoiceRow<T extends Object> extends StatelessWidget {
             constraints: BoxConstraints(
               maxWidth: math.max(0, box.maxWidth - room.horizontal),
             ),
-            // One word wider than the screen gets smaller: broken inside, its
-            // second half would have no room in the row.
+            // The row is one line high: a label wider than the screen gets
+            // smaller, a second line would have no room.
             child: FittedBox(
               fit: BoxFit.scaleDown,
               child: Text(label, textDirection: direction),

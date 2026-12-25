@@ -53,7 +53,10 @@ import 'package:flutter_test/flutter_test.dart';
 // sırası, `MotionSignOutNote`) ve core#138 (hukuk sayfaları okurun dilinde);
 // `packages/` altında yalnız motion_account değişir; arada core#135 ve #136 yalnız sunucu, araç, test ve belge. Göç
 // koşulu aynen geçerli; önceki pin f48b17c.
-const String _corePin = '9105c2d8639e581b02dc273030e19e8466845a84';
+// O2-080: core#139 (hesap sayfasında yazı, alan ve düğme arasında boşluk;
+// `packages/` altında yalnız motion_account değişir) ve core#140; kalanı sunucu,
+// araç, test ve belge. Önceki pin 9105c2d.
+const String _corePin = '6e31d3d788d29d4137ae97f10d2dbfefc671ea6a';
 const String _coreUrl = 'https://github.com/kocakkmustafa/motion-core.git';
 const String _coreVersion = '0.13.0'; // motion_core kilit sürümü
 const String _contentVersion = '0.1.0'; // motion_content kilit sürümü

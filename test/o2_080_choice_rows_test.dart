@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ostinato/app/content.dart';
 import 'package:ostinato/app/cue_text.dart';
+import 'package:ostinato/app/design/choice_row.dart';
 import 'package:ostinato/app/tuner/tuner_controller.dart';
 import 'package:ostinato/app/tuner/tuner_guidance.dart';
 import 'package:ostinato/app/tuner/tuner_screen.dart';
@@ -123,7 +124,12 @@ void main() {
     final handle = t.ensureSemantics();
     for (final scale in [1.0, 2.0]) {
       await show(t, tag: 'en', scale: scale, width: 360);
-      for (final (label, chosen) in [('Guitar', true), ('Ukulele', false)]) {
+      for (final (label, chosen) in [
+        ('Guitar', true),
+        ('Ukulele', false),
+        ('Auto', true),
+        ('Chromatic', false),
+      ]) {
         expect(
           t.getSemantics(find.text(label)),
           isSemantics(
@@ -140,6 +146,21 @@ void main() {
     }
     handle.dispose();
   });
+
+  // Words that fit stay in the pill at normal size, also where the room is
+  // small: Italian goes on in a second line, German takes less room.
+  for (final (tag, width, row) in [
+    ('it', 360.0, _instrument),
+    ('de', 320.0, _mode),
+    ('fr', 320.0, _mode),
+  ]) {
+    testWidgets('$tag at normal size, ${width.round()} wide: beside each '
+        'other', (t) async {
+      await show(t, tag: tag, scale: 1, width: width);
+      final tops = [for (final s in segments(row)) t.getRect(s).top];
+      expect(tops.toSet(), hasLength(1));
+    });
+  }
 
   testWidgets('at normal size the row is the pill it was', (t) async {
     await show(t, tag: 'en', scale: 1, width: 390);

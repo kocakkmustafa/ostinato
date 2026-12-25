@@ -490,6 +490,7 @@ AccountConnection bindMotionAccountRuntime(
           billing: defaultTargetPlatform == TargetPlatform.android
               ? PlayPendingBilling.connected(
                   currentUserId: () => runtime.account.currentUser?.id,
+                  lookAgain: () async => purchaseHub?.catchUp(force: true),
                 )
               : null,
         ),

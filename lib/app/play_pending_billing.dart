@@ -20,16 +20,25 @@ import 'package:in_app_purchase_android/in_app_purchase_android.dart';
 /// this class takes a new one when somebody asks for the store again.
 class PlayPendingBilling implements InAppPurchase {
   PlayPendingBilling(this._play, {required this.currentUserId})
-    : _renews = false;
+    : _renews = false,
+      _lookAgain = null;
 
-  /// The store of the phone; connects at once.
-  PlayPendingBilling.connected({required this.currentUserId})
-    : _play = _inOwnZone(() => InAppPurchase.instance),
-      _renews = true;
+  /// The store of the phone; connects at once. [lookAgain] looks for purchases
+  /// that wait or were not finished; see [queryProductDetails].
+  PlayPendingBilling.connected({
+    required this.currentUserId,
+    Future<void> Function()? lookAgain,
+  }) : _play = _inOwnZone(() => InAppPurchase.instance),
+       _renews = true,
+       _lookAgain = lookAgain;
 
   final InAppPurchase _play;
   final String? Function() currentUserId;
   final bool _renews;
+  final Future<void> Function()? _lookAgain;
+
+  /// Nobody asked a new connection for the purchases yet.
+  bool _unseen = false;
 
   /// Where a connection of the plugin was made. The plugin connects as soon as
   /// it is made, and again by itself after Google Play went away; when nobody
@@ -71,24 +80,47 @@ class PlayPendingBilling implements InAppPurchase {
 
   Future<bool>? _reaching;
 
-  /// Whether the store is there. After a failed or refused connection this
-  /// tries one new one, and only one for each question: the store is asked
-  /// when the membership page opens or the person asks again. A second failure
-  /// goes to the caller.
+  /// A connection that says nothing for so long counts as failed. Both tries
+  /// together stay under the limit of the membership page (15 s).
+  static const _answerLimit = Duration(seconds: 6);
+
+  /// Whether the store is there. After a failed, refused or silent connection
+  /// this tries one new one, and only one for each question: the store is asked
+  /// when the membership page opens, when the person asks again or restores,
+  /// and when the app looks for unfinished purchases (at launch, after a
+  /// sign-in, on a return). A second failure goes to the caller.
   @override
   Future<bool> isAvailable() =>
       _reaching ??= _reach().whenComplete(() => _reaching = null);
 
   Future<bool> _reach() async {
+    if (!_renews) return _play.isAvailable();
     try {
-      if (await _ask(_play.isAvailable)) return true;
-      if (!_renews) return false;
-    } on PlatformException {
-      if (!_renews) rethrow;
+      if (await _ask(_play.isAvailable).timeout(_answerLimit)) return true;
+    } on PlatformException catch (_) {
+      // A new connection below.
+    } on TimeoutException catch (_) {
+      // A new connection below.
     }
+    await _endOnPhone();
     _inOwnZone(InAppPurchaseAndroidPlatform.registerPlatform);
+    _unseen = true;
     if (_purchases.hasListener) _follow();
-    return _ask(_play.isAvailable);
+    return _ask(_play.isAvailable).timeout(_answerLimit);
+  }
+
+  /// The phone's half keeps its own client, and one whose start threw says
+  /// "already connecting" for ever: it has to end before a new one can start.
+  static Future<void> _endOnPhone() async {
+    try {
+      await BillingClient(
+        (_) {},
+        null,
+      ).endConnection().timeout(const Duration(seconds: 1));
+    } on Object catch (error) {
+      // The new connection shows whether the store is there.
+      debugPrint('Google Play was not let go: ${error.runtimeType}');
+    }
   }
 
   /// The purchases of every connection made so far: what an older one still
@@ -136,9 +168,15 @@ class PlayPendingBilling implements InAppPurchase {
         return told;
       });
 
+  /// On a new connection the purchases come first: one that still waits for
+  /// approval must be known before a plan is offered next to it.
   @override
-  Future<ProductDetailsResponse> queryProductDetails(Set<String> identifiers) =>
-      _ask(() => _play.queryProductDetails(identifiers));
+  Future<ProductDetailsResponse> queryProductDetails(
+    Set<String> identifiers,
+  ) async {
+    if (_unseen) await _lookAgain?.call();
+    return _ask(() => _play.queryProductDetails(identifiers));
+  }
 
   @override
   Future<bool> buyNonConsumable({required PurchaseParam purchaseParam}) =>
@@ -149,9 +187,18 @@ class PlayPendingBilling implements InAppPurchase {
       _ask(() => _play.completePurchase(purchase));
 
   @override
-  Future<void> restorePurchases({String? applicationUserName}) => _ask(
-    () => _play.restorePurchases(applicationUserName: applicationUserName),
-  );
+  Future<void> restorePurchases({String? applicationUserName}) async {
+    if (_renews && !await isAvailable()) {
+      throw InAppPurchaseException(
+        source: 'google_play',
+        code: 'not_connected',
+      );
+    }
+    await _ask(
+      () => _play.restorePurchases(applicationUserName: applicationUserName),
+    );
+    _unseen = false;
+  }
 
   @override
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);

@@ -3,6 +3,8 @@
 // sends to the phone; only the phone's answers are played. The plugin keeps a
 // connection attempt that threw for ever, and one that was refused leaves it
 // "not ready" for ever; a later reconnect of its own failed unseen.
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -20,6 +22,13 @@ class _Phone {
   /// What the next connection attempts get: null throws.
   PlatformBillingResponse? connects = PlatformBillingResponse.ok;
   bool ready = false;
+
+  /// The billing library: a client whose start threw stays "connecting" and
+  /// refuses every later start, until it is ended.
+  bool stuck = false;
+
+  /// The connection attempt gets no answer at all.
+  bool silent = false;
   final calls = <String>[];
 
   void install() {
@@ -28,6 +37,7 @@ class _Phone {
       'isReady',
       'endConnection',
       'queryPurchasesAsync',
+      'queryProductDetailsAsync',
       'launchBillingFlow',
     ]) {
       _messenger.setMockMessageHandler('${_prefix}InAppPurchaseApi.$name', (
@@ -45,9 +55,22 @@ class _Phone {
 
   Future<Object?> _answer(String name) async {
     switch (name) {
+      case 'endConnection':
+        ready = stuck = false;
       case 'startConnection':
+        if (stuck) {
+          return PlatformBillingResult(
+            responseCode: PlatformBillingResponse.developerError,
+            debugMessage: 'already connecting',
+          );
+        }
+        if (silent) {
+          stuck = true;
+          return Completer<Object?>().future;
+        }
         final answer = connects;
         if (answer == null) {
+          stuck = true;
           throw PlatformException(code: 'error', message: 'no service');
         }
         ready = answer == PlatformBillingResponse.ok;
@@ -56,6 +79,12 @@ class _Phone {
         return ready;
       case 'queryPurchasesAsync':
         return _purchases;
+      case 'queryProductDetailsAsync':
+        return PlatformProductDetailsResponse(
+          billingResult: _purchases.billingResult,
+          productDetails: [],
+          unfetchedProductList: [],
+        );
     }
     return null;
   }
@@ -120,7 +149,15 @@ void main() {
 
     // The start throws and nobody asks: no unhandled error of the app.
     phone.connects = null;
-    final billing = PlayPendingBilling.connected(currentUserId: () => null);
+    var looked = 0;
+    late final PlayPendingBilling billing;
+    billing = PlayPendingBilling.connected(
+      currentUserId: () => null,
+      lookAgain: () {
+        looked++;
+        return billing.restorePurchases();
+      },
+    );
     await pumpEventQueue();
     expect(phone.count('startConnection'), 1);
     final listener = billing.purchaseStream.listen(bought.addAll);
@@ -152,23 +189,52 @@ void main() {
     phone.connects = null;
     await phone.loseService();
     expect(phone.count('startConnection'), 4);
-    await expectLater(billing.restorePurchases(), failed);
     await expectLater(billing.isAvailable(), failed);
     expect(phone.count('startConnection'), 5);
 
-    // Refused instead of thrown: "not ready", also not for ever.
+    // Refused instead of thrown: "not ready", also not for ever. "Restore
+    // purchases" says so and is a way back by itself.
     phone.connects = PlatformBillingResponse.serviceUnavailable;
     expect(await billing.isAvailable(), isFalse);
     expect(phone.count('startConnection'), 6);
+    await expectLater(
+      billing.restorePurchases(),
+      throwsA(isA<InAppPurchaseException>()),
+    );
+    expect(phone.count('startConnection'), 7);
+    phone.connects = PlatformBillingResponse.ok;
+    await billing.restorePurchases();
+    await pumpEventQueue();
+    expect(phone.count('startConnection'), 8);
+    expect(bought, hasLength(5));
+
+    // No answer at all: a new connection too, and the purchases of it are
+    // looked at before the plans, once.
+    phone
+      ..connects = null
+      ..silent = true;
+    await phone.loseService();
+    expect(phone.count('startConnection'), 9);
+    phone.silent = false;
     phone.connects = PlatformBillingResponse.ok;
     expect(await billing.isAvailable(), isTrue);
-    expect(phone.count('startConnection'), 7);
+    expect(phone.count('startConnection'), 10);
+    phone.calls.clear();
+    await billing.queryProductDetails({'ostinato_individual'});
+    await billing.queryProductDetails({'ostinato_individual'});
+    await pumpEventQueue();
+    expect(looked, 1);
+    expect(
+      phone.calls.indexOf('queryPurchasesAsync'),
+      lessThan(phone.calls.indexOf('queryProductDetailsAsync')),
+    );
+    expect(bought, hasLength(7));
     await phone.finishPurchase();
-    expect(bought, hasLength(4));
+    expect(bought, hasLength(8));
 
     await listener.cancel();
     await phone.finishPurchase();
-    expect(bought, hasLength(4));
+    expect(bought, hasLength(8));
     expect(phone.calls, isNot(contains('launchBillingFlow')));
   });
 }
