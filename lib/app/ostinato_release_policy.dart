@@ -12,7 +12,23 @@ const bool ostinatoPaidFeaturesAvailable = true;
 /// what the course will cover and opens no lessons. Their lesson files stay
 /// in `content/v1/voc` and `content/v1/pno` as the 2.1 source: not bundled
 /// (not in pubspec assets), not counted by `tool/count_lessons.py`.
-const Set<String> ostinatoOpenInstruments = {'guitar'};
+/// The two courses follow their own switches ([ostinatoVoiceAvailable],
+/// [ostinatoPianoAvailable]), so that one word opens one course.
+const Set<String> ostinatoOpenInstruments = {
+  'guitar',
+  if (ostinatoVoiceAvailable) 'voice',
+  if (ostinatoPianoAvailable) 'piano',
+};
+
+/// The v1 courses beside guitar and ear training that this build opens; empty
+/// today. Their way in (`OtherPracticeLayer`) and their level tests in the
+/// progress sync follow this list; their language files are named by hand in
+/// `AppTranslationsDelegate.shippedCourseCatalogs`. What else an opening
+/// needs (package, texts, stores): `docs/openings/README.md`.
+const List<String> ostinatoOpenedCourses = [
+  if (ostinatoVoiceAvailable) 'voc',
+  if (ostinatoPianoAvailable) 'pno',
+];
 
 /// Founder decision 2026-11-03 ("first microphone measurement, then open"):
 /// the v1 ear training course (48 lessons + 2 level tests; `tool/count_lessons.py`) opens once its drills,

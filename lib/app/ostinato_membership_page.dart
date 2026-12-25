@@ -246,10 +246,23 @@ class _OstinatoMembershipPageState extends State<OstinatoMembershipPage> {
       },
     );
     _authSubscription = widget.account.authChanges.listen(
-      (_) {
+      (state) {
+        if (!mounted) return;
+        if (_authStreamFailed) {
+          // A good answer for the person of this page ends the stop. While a
+          // payment is open in the store only the person goes on.
+          if (_buying ||
+              state.session?.user.id != _openingUserId ||
+              widget.account.currentUser?.id != _openingUserId) {
+            return;
+          }
+          _endAuthStop();
+          unawaited(_load());
+          return;
+        }
         // Signed out, the page shows only store offers; a sign-in started
         // here is adopted when the account page returns.
-        if (!mounted || _authStreamFailed || _sameUser || _signedOut) return;
+        if (_sameUser || _signedOut) return;
         setState(() {
           _offers = const [];
           _active = _buying = false;
@@ -266,6 +279,15 @@ class _OstinatoMembershipPageState extends State<OstinatoMembershipPage> {
           _busy = false;
           _message = MotionAccountString.membershipReopen;
         });
+        // No payment on its way to the store, and no plan chosen before,
+        // starts by itself once the page is back. Signed out, the choice
+        // waits for the sign-in as before.
+        _stops++;
+        _loadTurn++;
+        _ageFor = null;
+        if (!_signedOut && !(widget.resume?.pending?.restore ?? false)) {
+          _letPlanGo();
+        }
       },
     );
     unawaited(_load());
@@ -286,6 +308,17 @@ class _OstinatoMembershipPageState extends State<OstinatoMembershipPage> {
 
   String _text(MotionAccountString key) =>
       MotionAccountLocalizations.of(context).text(key);
+
+  /// Counts the errors of the sign-in stream. What was asked before one
+  /// changes nothing after it: the page may be busy with something newer.
+  int _stops = 0;
+
+  /// What opening this page again would do. Opening it again is not enough by
+  /// itself: a new listener gets the last event of the stream, also an error.
+  void _endAuthStop() {
+    _authStreamFailed = _buying = false;
+    _waitForApproval = _pendingSeen = _hub.purchasePending;
+  }
 
   /// The newest load; an older one that answers late changes nothing.
   int _loadTurn = 0;
@@ -407,8 +440,7 @@ class _OstinatoMembershipPageState extends State<OstinatoMembershipPage> {
   /// Neither a member nor "not a member": nothing is offered for sale. A plan
   /// chosen before is let go; no payment may start by itself later on.
   void _noteUnknown() {
-    final held = widget.resume?.take() ?? _localIntent;
-    _localIntent = (held?.restore ?? false) ? held : null;
+    _letPlanGo();
     setState(() {
       _statusUnknown = true;
       _offers = const [];
@@ -417,16 +449,26 @@ class _OstinatoMembershipPageState extends State<OstinatoMembershipPage> {
     _recheck.wanted = true;
   }
 
+  void _letPlanGo() {
+    final held = widget.resume?.take() ?? _localIntent;
+    _localIntent = (held?.restore ?? false) ? held : null;
+  }
+
   /// "Refresh status": the way on after every trouble on this page. It also
   /// lets the person choose again while an earlier purchase still waits for
   /// approval (a refused one is never announced by the store).
   Future<void> _refresh() async {
     if (_busy) return;
-    _waitForApproval = false;
+    if (_authStreamFailed) {
+      _endAuthStop();
+    } else {
+      _waitForApproval = false;
+    }
     if (_sameUser && _hub.hasUnsettled) {
+      final stops = _stops;
       setState(() => _busy = true);
       await _hub.sendKept(person: true);
-      if (!mounted) return;
+      if (!mounted || stops != _stops) return;
     }
     await _load(fresh: true);
   }
@@ -493,9 +535,10 @@ class _OstinatoMembershipPageState extends State<OstinatoMembershipPage> {
   /// Plans and store prices for someone not signed in. Nothing here is tied
   /// to an account; buying and restoring ask for sign-in first.
   Future<void> _loadSignedOutOffers() async {
-    // Called from initState: read the theme once the State is mounted.
+    // Called from initState: read the theme once the State is mounted. An old
+    // error of the sign-in stream may have come first.
     await Future<void>.value();
-    if (!mounted) return;
+    if (!mounted || _authStreamFailed) return;
     final turn = ++_loadTurn;
     bool current() => mounted && _signedOut && turn == _loadTurn;
     setState(() {
@@ -561,7 +604,7 @@ class _OstinatoMembershipPageState extends State<OstinatoMembershipPage> {
     if (!_signedOut) return;
     // Still open after sign-in (no navigation reset): continue here.
     widget.resume?.clear();
-    _localIntent = intent;
+    _localIntent = _authStreamFailed && !intent.restore ? null : intent;
     setState(() {
       _openingUserId = widget.account.currentUser!.id;
       _offers = const [];
@@ -590,6 +633,8 @@ class _OstinatoMembershipPageState extends State<OstinatoMembershipPage> {
     if (_busy || _active || _consentRequired || !_sameUser) return;
     if (_declarationMissing || _mustWait) return;
     final answers = _answers;
+    final stops = _stops;
+    bool stopped() => !mounted || !_sameUser || stops != _stops;
     setState(() {
       _busy = true;
       _conflict = _ended = false;
@@ -600,7 +645,7 @@ class _OstinatoMembershipPageState extends State<OstinatoMembershipPage> {
       // answer: never a second payment on top of it.
       if (_hub.hasUnsettled) {
         await _hub.sendKept(person: true);
-        if (!mounted || !_sameUser || _active || answers != _answers) return;
+        if (stopped() || _active || answers != _answers) return;
         setState(() {
           _busy = false;
           _message = null;
@@ -618,12 +663,12 @@ class _OstinatoMembershipPageState extends State<OstinatoMembershipPage> {
       try {
         status = await widget.account.refreshMembershipStatus();
       } on Object {
-        if (!mounted || !_sameUser || _active) return;
+        if (stopped() || _active) return;
         setState(() => _busy = false);
         _noteUnknown();
         return;
       }
-      if (!mounted || !_sameUser) return;
+      if (stopped()) return;
       if (status.active) {
         setState(() {
           _active = true;
@@ -636,7 +681,7 @@ class _OstinatoMembershipPageState extends State<OstinatoMembershipPage> {
         case NewPurchasePermission.allowed:
           break;
         case NewPurchasePermission.ageRequired:
-          if (!mounted || !_sameUser) return;
+          if (stopped()) return;
           // The chosen plan goes on once the age is stated.
           _ageFor = MembershipIntent.purchase(
             productId: offer.productId,
@@ -651,7 +696,7 @@ class _OstinatoMembershipPageState extends State<OstinatoMembershipPage> {
         case NewPurchasePermission.unknown:
           throw StateError('nobody could say whether a purchase may start');
       }
-      if (!mounted || !_sameUser) return;
+      if (stopped()) return;
       // One was handed over or answered while the server was asked: what the
       // page says about it stands, and nothing is paid on top of it.
       if (_active || answers != _answers) return;
@@ -665,8 +710,8 @@ class _OstinatoMembershipPageState extends State<OstinatoMembershipPage> {
       _buying = true;
       await _hub.startPurchase(offer);
     } catch (_) {
+      if (!mounted || stops != _stops) return;
       _buying = false;
-      if (!mounted) return;
       setState(() {
         _busy = false;
         _message = MotionAccountString.purchaseStartFailed;
@@ -704,16 +749,17 @@ class _OstinatoMembershipPageState extends State<OstinatoMembershipPage> {
       _message = MotionAccountString.lookingForPurchases;
     });
     final answers = _answers;
+    final stops = _stops;
     try {
       await _hub.restore(member: _active).timeout(_restoreLimit);
-      if (!mounted || !_sameUser) return;
+      if (!mounted || !_sameUser || stops != _stops) return;
       setState(() {
         _busy = false;
         // A purchase that was already answered says more than this.
         if (answers == _answers) _message = MotionAccountString.foundPurchases;
       });
     } catch (_) {
-      if (!mounted) return;
+      if (!mounted || stops != _stops) return;
       setState(() {
         _busy = false;
         _message = MotionAccountString.restoreFailed;

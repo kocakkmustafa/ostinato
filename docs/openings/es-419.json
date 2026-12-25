@@ -1,0 +1,88 @@
+{
+  "faq-1": {
+    "closed": "El micrófono escucha las notas que tocas y los ritmos que marcas con palmas, y la app muestra lo que oyó. En esta versión están abiertos el curso de guitarra y el curso de entrenamiento auditivo. El afinador también está abierto. Los cursos de canto y de piano no están abiertos en esta versión.",
+    "voice": "El micrófono escucha las notas que tocas o cantas y los ritmos que marcas con palmas, y la app muestra lo que oyó. En esta versión están abiertos el curso de guitarra, el curso de entrenamiento auditivo y el curso de canto. Las tareas de cantar y tararear del curso de canto son para personas de 18 años o más. Sus lecciones de lectura, escucha, ritmo y preguntas son para todas las edades. El afinador también está abierto. El curso de piano no está abierto en esta versión.",
+    "piano": "El micrófono escucha las notas que tocas y los ritmos que marcas con palmas, y la app muestra lo que oyó. En esta versión están abiertos el curso de guitarra, el curso de entrenamiento auditivo y el curso de piano. El afinador también está abierto. El curso de canto no está abierto en esta versión.",
+    "voice+piano": "El micrófono escucha las notas que tocas o cantas y los ritmos que marcas con palmas, y la app muestra lo que oyó. En esta versión están abiertos el curso de guitarra, el curso de entrenamiento auditivo, el curso de canto y el curso de piano. Las tareas de cantar y tararear del curso de canto son para personas de 18 años o más. Sus lecciones de lectura, escucha, ritmo y preguntas son para todas las edades. El afinador también está abierto."
+  },
+  "faq-4": {
+    "closed": "El nivel 1 del curso de guitarra y el nivel 1 del curso de entrenamiento auditivo son gratis.",
+    "voice": "El nivel 1 del curso de guitarra, del curso de entrenamiento auditivo y del curso de canto es gratis.",
+    "piano": "El nivel 1 del curso de guitarra, del curso de entrenamiento auditivo y del curso de piano es gratis.",
+    "voice+piano": "El nivel 1 del curso de guitarra, del curso de entrenamiento auditivo, del curso de canto y del curso de piano es gratis."
+  },
+  "faq-8-listens": {
+    "closed": "Mientras practicas, el micrófono escucha las notas que tocas y los ritmos que marcas con palmas.",
+    "voice": "Mientras practicas, el micrófono escucha las notas que tocas o cantas y los ritmos que marcas con palmas."
+  },
+  "faq-8-recorded": {
+    "closed": "Lo que tocas no se graba, a menos que actives «Escuchar mi propia grabación» en Ajustes.",
+    "voice": "Las tareas de cantar no se graban. Lo que tocas no se graba, a menos que actives «Escuchar mi propia grabación» en Ajustes."
+  },
+  "faq-12-removed": {
+    "closed": "la app quita del teléfono los resultados de lecciones, el historial de práctica, las metas y las preferencias de esta cuenta, y no puede recuperarlos.",
+    "sync": "la app quita del teléfono los resultados de lecciones, el historial de práctica, las metas y las preferencias de esta cuenta. Si «Sincronizar el progreso de las lecciones» estaba activado, el progreso de las lecciones, las autoevaluaciones y las partes de prueba que ya se habían sincronizado vuelven cuando inicias sesión de nuevo y activas esa opción. La app no puede recuperar nada más."
+  },
+  "faq-14": {
+    "closed": "Las cuentas de Yula Lab son para personas de 13 años o más. Cuando creas una cuenta, la app pide tu mes y año de nacimiento, no el día. Si indican una edad menor de 13 años, la cuenta no se crea. En ese caso, la app guarda una marca en ese dispositivo, así que ingresar otra edad no vuelve a abrir el registro.",
+    "parent": "Puedes tener una cuenta de Yula Lab a partir de los 13 años. Si tienes menos de 13 años, primero debe dar su aprobación tu madre, padre o tutor; en algunos países esto también es necesario a los 13 años o más. Cuando creas una cuenta, la app pide tu mes y año de nacimiento, no el día. Si indican una edad menor de 13 años, la app pide el correo electrónico de tu madre, padre o tutor y le envía una solicitud. La cuenta solo se puede crear después de su aprobación. Después de una respuesta que indica menos de 13 años, la app guarda una marca en ese dispositivo, así que ingresar otra edad no abre el registro normal."
+  },
+  "faq-15-kept": {
+    "closed": "La app guarda tus resultados de lecciones, tu racha y tu meta semanal en archivos en este dispositivo. Esta versión no los sincroniza con tu cuenta.",
+    "sync": "La app guarda tus resultados de lecciones, tu racha y tu meta semanal en archivos en este dispositivo. Si tienes la sesión iniciada, puedes activar «Sincronizar el progreso de las lecciones» en Ajustes. Tus resultados de lecciones, tus autoevaluaciones y las partes de prueba se guardan entonces también en tu cuenta de Yula Lab. Esta opción está desactivada hasta que la actives, para cada cuenta y en cada teléfono. La sincronización no está abierta para todas las cuentas. Tu racha y tu meta semanal no se sincronizan."
+  },
+  "faq-15-new-phone": {
+    "closed": "En un teléfono nuevo, o después de eliminar y reinstalar la app, la app no recupera tu progreso por sí sola.",
+    "sync": "En un teléfono nuevo, o después de eliminar y reinstalar la app, inicia sesión y activa «Sincronizar el progreso de las lecciones»: el progreso de las lecciones que ya se había sincronizado vuelve. Sin esa opción, la app no recupera tu progreso por sí sola."
+  },
+  "faq-15-reset": {
+    "closed": "«Restablecer progreso» en Ajustes elimina de este dispositivo tu progreso en las lecciones, tus autoevaluaciones, las partes de prueba aprobadas, los puntos débiles del entrenamiento auditivo y los resúmenes de cámara de la lección de sentarse.",
+    "sync": "«Restablecer progreso» en Ajustes elimina de este dispositivo tu progreso en las lecciones, tus autoevaluaciones, las partes de prueba aprobadas, los puntos débiles del entrenamiento auditivo, el compás que espera que lo vuelvas a tocar y los resúmenes de cámara de la lección de sentarse. Si «Sincronizar el progreso de las lecciones» está activado, también elimina tu progreso en las lecciones, tus autoevaluaciones y las partes de prueba aprobadas de tu cuenta y de tus otros teléfonos sincronizados.",
+    "voice": "«Restablecer progreso» en Ajustes elimina de este dispositivo tu progreso en las lecciones, tus autoevaluaciones, las partes de prueba aprobadas, los puntos débiles del entrenamiento auditivo, el compás que espera que lo vuelvas a tocar, los resúmenes de cámara de la lección de sentarse, y tu tono al hablar, tu rango vocal y tu respuesta sobre la edad guardados para el curso de canto. Si el canto está cerrado, por ejemplo por un descanso, el restablecimiento no lo abre antes.",
+    "sync+voice": "«Restablecer progreso» en Ajustes elimina de este dispositivo tu progreso en las lecciones, tus autoevaluaciones, las partes de prueba aprobadas, los puntos débiles del entrenamiento auditivo, el compás que espera que lo vuelvas a tocar, los resúmenes de cámara de la lección de sentarse, y tu tono al hablar, tu rango vocal y tu respuesta sobre la edad guardados para el curso de canto. Si el canto está cerrado, por ejemplo por un descanso, el restablecimiento no lo abre antes. Si «Sincronizar el progreso de las lecciones» está activado, también elimina tu progreso en las lecciones, tus autoevaluaciones y las partes de prueba aprobadas de tu cuenta y de tus otros teléfonos sincronizados."
+  },
+  "faq-18-heading": {
+    "closed": "¿La app envía informes de fallos?",
+    "crash": "¿La app envía informes de fallas?",
+    "crash+usage": "¿La app envía informes de fallas?",
+    "usage": "¿La app envía informes de fallas?"
+  },
+  "faq-18": {
+    "closed": "No. La app no envía informes de fallos ni eventos de uso. No contiene ninguna herramienta de análisis. Tu teléfono puede compartir datos de fallos con Apple o Google mediante su propio ajuste del sistema. La app no controla eso.",
+    "crash": "Solo si tú quieres. Los informes de fallas están desactivados de forma predeterminada. Una persona de 18 años o más que haya iniciado sesión puede activar «Enviar informes de fallas a Yula Lab» en Ajustes. Al cerrar sesión o cambiar de cuenta, se desactiva. Mientras la opción está activada, la app puede enviar un informe breve cuando falla o se encuentra con un error inesperado. El informe contiene el nombre y la versión de la app, iOS o Android, el tipo de error, en qué parte del código de la app ocurrió y un código aleatorio que cambia en cada inicio. No contiene datos de la cuenta ni grabaciones. Yula Lab puede pasarlo a un servicio de informes de errores, sin el código aleatorio. La app no envía eventos de uso ni contiene herramientas de análisis. Tu teléfono puede compartir datos de fallas con Apple o Google mediante su propio ajuste del sistema. La app no controla eso.",
+    "usage": "No, la app no envía informes de fallas. Envía cuatro eventos de uso, pero solo si tú quieres. Están desactivados de forma predeterminada. Una persona de 18 años o más que haya iniciado sesión puede activar «Compartir cuatro eventos de uso con Yula Lab» en Ajustes. Al cerrar sesión o cambiar de cuenta, se desactiva. Mientras la opción está activada, la app le avisa a Yula Lab cuando ocurrió una de cuatro cosas: terminaste tu primera lección, abriste la app el séptimo día después de ella, comenzó una suscripción que elegiste o «Restaurar compras» recuperó una membresía. Un mensaje contiene el nombre del evento, el nombre y la versión de la app, iOS o Android, y un código aleatorio que cambia en cada inicio. No contiene datos de la cuenta, lecciones, resultados ni grabaciones. La app no contiene herramientas de análisis de otra empresa. Tu teléfono puede compartir datos de fallas con Apple o Google mediante su propio ajuste del sistema. La app no controla eso.",
+    "crash+usage": "Solo si tú quieres. Los informes de fallas están desactivados de forma predeterminada. Una persona de 18 años o más que haya iniciado sesión puede activar «Enviar informes de fallas a Yula Lab» en Ajustes. Al cerrar sesión o cambiar de cuenta, se desactiva. Mientras la opción está activada, la app puede enviar un informe breve cuando falla o se encuentra con un error inesperado. El informe contiene el nombre y la versión de la app, iOS o Android, el tipo de error, en qué parte del código de la app ocurrió y un código aleatorio que cambia en cada inicio. No contiene datos de la cuenta ni grabaciones. Yula Lab puede pasarlo a un servicio de informes de errores, sin el código aleatorio. Una segunda opción, «Compartir cuatro eventos de uso con Yula Lab», también está desactivada de forma predeterminada. También es solo para personas de 18 años o más que hayan iniciado sesión, y al cerrar sesión o cambiar de cuenta se desactiva. Mientras está activada, la app le avisa a Yula Lab cuando ocurrió una de cuatro cosas: terminaste tu primera lección, abriste la app el séptimo día después de ella, comenzó una suscripción que elegiste o «Restaurar compras» recuperó una membresía. Un mensaje contiene el nombre del evento, el nombre y la versión de la app, iOS o Android, y un código aleatorio que cambia en cada inicio. No contiene datos de la cuenta, lecciones, resultados ni grabaciones. La app no contiene herramientas de análisis de otra empresa. Tu teléfono puede compartir datos de fallas con Apple o Google mediante su propio ajuste del sistema. La app no controla eso."
+  },
+  "listing-count": {
+    "closed": "En esta versión, Ostinato abre 338 lecciones y 7 pruebas de nivel: guitarra 269 lecciones y 5 pruebas de nivel, entrenamiento auditivo 69 lecciones y 2 pruebas de nivel.",
+    "voice": "En esta versión, Ostinato abre 574 lecciones y 11 pruebas de nivel: guitarra 269 lecciones y 5 pruebas de nivel, entrenamiento auditivo 69 lecciones y 2 pruebas de nivel, canto 236 lecciones y 4 pruebas de nivel. Las tareas de cantar y tararear del curso de canto son para personas de 18 años o más.",
+    "piano": "En esta versión, Ostinato abre 495 lecciones y 10 pruebas de nivel: guitarra 269 lecciones y 5 pruebas de nivel, entrenamiento auditivo 69 lecciones y 2 pruebas de nivel, piano 157 lecciones y 3 pruebas de nivel.",
+    "voice+piano": "En esta versión, Ostinato abre 731 lecciones y 14 pruebas de nivel: guitarra 269 lecciones y 5 pruebas de nivel, entrenamiento auditivo 69 lecciones y 2 pruebas de nivel, canto 236 lecciones y 4 pruebas de nivel, piano 157 lecciones y 3 pruebas de nivel. Las tareas de cantar y tararear del curso de canto son para personas de 18 años o más."
+  },
+  "listing-sync": {
+    "closed": "tus resultados se guardan en este teléfono y no se sincronizan entre dispositivos.",
+    "sync": "tus resultados se guardan en este teléfono. Si inicias sesión en la misma cuenta y activas \"Sincronizar el progreso de las lecciones\" en cada uno de tus teléfonos, tus resultados de lecciones se mantienen iguales en todos. La sincronización no está abierta para todas las cuentas."
+  },
+  "listing-free": {
+    "closed": "El nivel 1 del curso de guitarra (49 lecciones y una prueba de nivel) y el nivel 1 de entrenamiento auditivo (33 lecciones y una prueba de nivel) son gratis, sin necesidad de cuenta.",
+    "voice": "El nivel 1 del curso de guitarra (49 lecciones y una prueba de nivel), el nivel 1 de entrenamiento auditivo (33 lecciones y una prueba de nivel) y el nivel 1 del curso de canto (39 lecciones y una prueba de nivel) son gratis, sin necesidad de cuenta.",
+    "piano": "El nivel 1 del curso de guitarra (49 lecciones y una prueba de nivel), el nivel 1 de entrenamiento auditivo (33 lecciones y una prueba de nivel) y el nivel 1 del curso de piano (39 lecciones y una prueba de nivel) son gratis, sin necesidad de cuenta.",
+    "voice+piano": "El nivel 1 del curso de guitarra (49 lecciones y una prueba de nivel), el nivel 1 de entrenamiento auditivo (33 lecciones y una prueba de nivel), el nivel 1 del curso de canto (39 lecciones y una prueba de nivel) y el nivel 1 del curso de piano (39 lecciones y una prueba de nivel) son gratis, sin necesidad de cuenta."
+  },
+  "listing-promo": {
+    "closed": "En las lecciones medidas se marca cada nota: correcta, otra nota o no se oyó. 338 lecciones y 7 pruebas de nivel de guitarra y entrenamiento auditivo. Nivel 1 gratis.",
+    "voice": "En las lecciones medidas se marca cada nota: correcta, otra nota o no se oyó. 574 lecciones, 11 pruebas de nivel: guitarra, entrenamiento auditivo, canto. Nivel 1 gratis.",
+    "piano": "En las lecciones medidas se marca cada nota: correcta, otra nota o no se oyó. 495 lecciones, 10 pruebas de nivel: guitarra, entrenamiento auditivo, piano. Nivel 1 gratis.",
+    "voice+piano": "En las lecciones medidas se marca cada nota: correcta, otra nota o no se oyó. 731 lecciones, 14 pruebas: guitarra, entrenamiento auditivo, canto, piano. Nivel 1 gratis."
+  },
+  "listing-short": {
+    "closed": "Guitarra y entrenamiento auditivo: 338 lecciones, 7 pruebas. Te escucha tocar.",
+    "voice": "Guitarra, entrenamiento auditivo, canto: 574 lecciones, 11 pruebas. Te escucha.",
+    "piano": "Guitarra, entrenamiento auditivo, piano: 495 lecciones, 10 pruebas. Te escucha.",
+    "voice+piano": "Guitarra, oído, canto y piano: 731 lecciones, 14 pruebas de nivel. Te escucha."
+  },
+  "ios-microphone": {
+    "closed": "El acceso al micrófono se usa para escuchar las notas que tocas y los ritmos que aplaudes durante la práctica y la afinación.",
+    "voice": "El acceso al micrófono se usa para escuchar las notas que tocas o cantas y los ritmos que aplaudes durante la práctica y la afinación."
+  }
+}

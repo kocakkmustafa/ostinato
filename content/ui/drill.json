@@ -128,8 +128,8 @@
     },
     {
       "id": "bannerSingingAlternative",
-      "en": "Singing is not measured in this build; check your singing yourself. Answer the on-screen version below: passing it saves the lesson as done.",
-      "tr": "Şarkı söyleme bu sürümde ölçülmüyor; şarkını kendin kontrol et. Aşağıdaki ekran sürümünü cevapla: geçersen ders yapıldı olarak kaydedilir."
+      "en": "Singing is not measured in this lesson; check your singing yourself. Answer the on-screen version below: passing it saves the lesson as done.",
+      "tr": "Şarkı söyleme bu derste ölçülmüyor; şarkını kendin kontrol et. Aşağıdaki ekran sürümünü cevapla: geçersen ders yapıldı olarak kaydedilir."
     },
     {
       "id": "statusPassed",

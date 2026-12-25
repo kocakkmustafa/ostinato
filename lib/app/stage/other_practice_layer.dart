@@ -8,6 +8,7 @@ import '../design/ostinato_tokens.dart';
 import '../design/text_row.dart';
 import '../design/widgets.dart' show FocusBleed, FocusRing;
 import '../ostinato_release_policy.dart';
+import '../practice/loop/v1_course_copy.dart';
 import '../screens/instrument_screen.dart';
 import '../screens/v1_home_copy.dart';
 import '../tuner/tuner_copy.dart';
@@ -30,6 +31,8 @@ class OtherPracticeLayer extends StatelessWidget {
     this.openRepeat,
     this.openLibrary,
     this.openGuitarCourses,
+    this.openCourse,
+    this.courses = ostinatoOpenedCourses,
   });
 
   /// O2-079: the bar that comes back. Null hides the row: there is none.
@@ -48,6 +51,12 @@ class OtherPracticeLayer extends StatelessWidget {
 
   /// O2-072: the guitar page with the old courses. Null hides the row.
   final VoidCallback? openGuitarCourses;
+
+  /// Opens the lesson list of one of [courses]. Null hides those rows.
+  final void Function(String course)? openCourse;
+
+  /// The voice and the piano course, once their switch is on.
+  final List<String> courses;
 
   static UiCopy suggestionCopy(StageSuggestionKind k) => switch (k) {
     StageSuggestionKind.pickUp => StageCopy.suggestPickUp,
@@ -109,6 +118,13 @@ class OtherPracticeLayer extends StatelessWidget {
               uiText(context, V1HomeCopy.earCardTitle),
               openEar,
             ),
+          if (openCourse case final open?)
+            for (final course in courses)
+              _row(
+                'stage-instr-$course',
+                uiText(context, V1CourseCopy.titleOf(course)),
+                () => open(course),
+              ),
           for (final d in others)
             _row(
               'stage-instr-${d.id}',

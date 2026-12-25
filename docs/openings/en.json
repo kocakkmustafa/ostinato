@@ -1,0 +1,82 @@
+{
+  "faq-1": {
+    "closed": "The microphone listens to the notes you play and the rhythms you clap, and the app shows what it heard. In this version the guitar course and the ear training course are open. The tuner is open too. The voice and piano courses are not open in this version.",
+    "voice": "The microphone listens to the notes you play or sing and the rhythms you clap, and the app shows what it heard. In this version the guitar course, the ear training course and the voice course are open. The singing and humming tasks of the voice course are for people aged 18 or older. Its reading, listening, rhythm and quiz lessons are for every age. The tuner is open too. The piano course is not open in this version.",
+    "piano": "The microphone listens to the notes you play and the rhythms you clap, and the app shows what it heard. In this version the guitar course, the ear training course and the piano course are open. The tuner is open too. The voice course is not open in this version.",
+    "voice+piano": "The microphone listens to the notes you play or sing and the rhythms you clap, and the app shows what it heard. In this version the guitar course, the ear training course, the voice course and the piano course are open. The singing and humming tasks of the voice course are for people aged 18 or older. Its reading, listening, rhythm and quiz lessons are for every age. The tuner is open too."
+  },
+  "faq-4": {
+    "closed": "Level 1 of the guitar course and level 1 of the ear training course are free.",
+    "voice": "Level 1 of the guitar course, of the ear training course and of the voice course is free.",
+    "piano": "Level 1 of the guitar course, of the ear training course and of the piano course is free.",
+    "voice+piano": "Level 1 of the guitar course, of the ear training course, of the voice course and of the piano course is free."
+  },
+  "faq-8-listens": {
+    "closed": "While you practise, the microphone listens to the notes you play and the rhythms you clap.",
+    "voice": "While you practise, the microphone listens to the notes you play or sing and the rhythms you clap."
+  },
+  "faq-8-recorded": {
+    "closed": "What you play is not recorded unless you turn on \"Listen to my own recording\" in Settings.",
+    "voice": "The singing tasks are not recorded. What you play is not recorded unless you turn on \"Listen to my own recording\" in Settings."
+  },
+  "faq-12-removed": {
+    "closed": "the app removes this account's lesson results, practice history, goals and choices from the phone and cannot bring them back.",
+    "sync": "the app removes this account's lesson results, practice history, goals and choices from the phone. If \"Sync lesson progress\" was on, the lesson progress, self-checks and test parts that were already synced come back when you sign in again and turn it on. The app cannot bring back anything else."
+  },
+  "faq-14": {
+    "closed": "Yula Lab accounts are for people 13 and older. When you create an account, the app asks for your birth month and year, not the day. If they show an age under 13, the account is not created. The app then keeps a marker on that device, so entering another age does not open sign-up again.",
+    "parent": "You can have a Yula Lab account from 13 on. Under 13 a parent or guardian must approve first; in some countries this is also needed at 13 or older. When you create an account, the app asks for your birth month and year, not the day. If they show an age under 13, the app asks for the e-mail address of a parent or guardian and sends them a request. The account can be created only after they approve. After an answer under 13 the app keeps a marker on that device, so entering another age does not open the ordinary sign-up."
+  },
+  "faq-15-kept": {
+    "closed": "The app keeps your lesson results, streak and weekly goal in files on this device. This version does not sync them to your account.",
+    "sync": "The app keeps your lesson results, streak and weekly goal in files on this device. If you are signed in, you can turn on \"Sync lesson progress\" in Settings. Your lesson results, self-checks and test parts are then also stored in your Yula Lab account. It is off until you turn it on, for each account and on each phone. Syncing is not open for every account. Your streak and weekly goal are not synced."
+  },
+  "faq-15-new-phone": {
+    "closed": "On a new phone, or after you delete and reinstall the app, the app does not bring your progress back by itself.",
+    "sync": "On a new phone, or after you delete and reinstall the app, sign in and turn on \"Sync lesson progress\": the lesson progress that was already synced comes back. Without it the app does not bring your progress back by itself."
+  },
+  "faq-15-reset": {
+    "closed": "\"Reset progress\" in Settings removes your lesson progress, self-checks, passed test parts, ear-training weak points and the camera summaries of the sitting lesson from this device.",
+    "sync": "\"Reset progress\" in Settings removes your lesson progress, self-checks, passed test parts, ear-training weak points, the bar waiting to be played again and the camera summaries of the sitting lesson from this device. If \"Sync lesson progress\" is on, it also deletes your lesson progress, self-checks and passed test parts from your account and from your other phones that sync.",
+    "voice": "\"Reset progress\" in Settings removes your lesson progress, self-checks, passed test parts, ear-training weak points, the bar waiting to be played again, the camera summaries of the sitting lesson and the speaking pitch, the range and the age answer saved for the voice course from this device. If singing is closed, for example for a rest, the reset does not open it earlier.",
+    "sync+voice": "\"Reset progress\" in Settings removes your lesson progress, self-checks, passed test parts, ear-training weak points, the bar waiting to be played again, the camera summaries of the sitting lesson and the speaking pitch, the range and the age answer saved for the voice course from this device. If singing is closed, for example for a rest, the reset does not open it earlier. If \"Sync lesson progress\" is on, it also deletes your lesson progress, self-checks and passed test parts from your account and from your other phones that sync."
+  },
+  "faq-18": {
+    "closed": "No. The app does not send crash reports or usage events. It contains no analytics tool. Your phone may share crash data with Apple or Google through its own system setting. The app does not control that.",
+    "crash": "Only if you want it to. Crash reports are off by default. A signed-in person aged 18 or older can switch on \"Send crash reports to Yula Lab\" in Settings. Signing out or changing the account switches it off. While it is on, the app can send a short report when it crashes or runs into an unexpected error. The report holds the app name and version, iOS or Android, the type of the error, where in the app's code it happened, and a random code that is new at every start. It holds no account detail and no recording. Yula Lab may pass it on to an error reporting service, without the random code. The app sends no usage events and contains no analytics tool. Your phone may share crash data with Apple or Google through its own system setting. The app does not control that.",
+    "usage": "No, the app does not send crash reports. It sends four usage events, but only if you want it to. They are off by default. A signed-in person aged 18 or older can switch on \"Share four usage events with Yula Lab\" in Settings. Signing out or changing the account switches it off. While it is on, the app tells Yula Lab when one of four things happened: you finished your first lesson, you opened the app on the seventh day after it, a subscription you chose has started, or \"Restore purchases\" brought a membership back. A message holds the name of the event, the app name and version, iOS or Android, and a random code that is new at every start. It holds no account detail, lesson, result or recording. The app contains no analytics tool from another company. Your phone may share crash data with Apple or Google through its own system setting. The app does not control that.",
+    "crash+usage": "Only if you want it to. Crash reports are off by default. A signed-in person aged 18 or older can switch on \"Send crash reports to Yula Lab\" in Settings. Signing out or changing the account switches it off. While it is on, the app can send a short report when it crashes or runs into an unexpected error. The report holds the app name and version, iOS or Android, the type of the error, where in the app's code it happened, and a random code that is new at every start. It holds no account detail and no recording. Yula Lab may pass it on to an error reporting service, without the random code. A second switch, \"Share four usage events with Yula Lab\", is also off by default. It too is only for signed-in people aged 18 or older, and signing out or changing the account switches it off. While it is on, the app tells Yula Lab when one of four things happened: you finished your first lesson, you opened the app on the seventh day after it, a subscription you chose has started, or \"Restore purchases\" brought a membership back. A message holds the name of the event, the app name and version, iOS or Android, and a random code that is new at every start. It holds no account detail, lesson, result or recording. The app contains no analytics tool from another company. Your phone may share crash data with Apple or Google through its own system setting. The app does not control that."
+  },
+  "listing-count": {
+    "closed": "This release opens 338 lessons and 7 level tests: guitar 269 lessons and 5 level tests, ear training 69 lessons and 2 level tests.",
+    "voice": "This release opens 574 lessons and 11 level tests: guitar 269 lessons and 5 level tests, ear training 69 lessons and 2 level tests, voice 236 lessons and 4 level tests. The singing and humming tasks of the voice course are for people aged 18 or older.",
+    "piano": "This release opens 495 lessons and 10 level tests: guitar 269 lessons and 5 level tests, ear training 69 lessons and 2 level tests, piano 157 lessons and 3 level tests.",
+    "voice+piano": "This release opens 731 lessons and 14 level tests: guitar 269 lessons and 5 level tests, ear training 69 lessons and 2 level tests, voice 236 lessons and 4 level tests, piano 157 lessons and 3 level tests. The singing and humming tasks of the voice course are for people aged 18 or older."
+  },
+  "listing-sync": {
+    "closed": "your results are saved on this phone and are not synced between devices.",
+    "sync": "your results are saved on this phone. If you sign in to the same account and turn on \"Sync lesson progress\" on each of your phones, your lesson results are kept the same on them. Syncing is not open for every account."
+  },
+  "listing-free": {
+    "closed": "Level 1 of the guitar course (49 lessons and a level test) and level 1 of ear training (33 lessons and a level test) are free, with no account needed.",
+    "voice": "Level 1 of the guitar course (49 lessons and a level test), level 1 of ear training (33 lessons and a level test) and level 1 of the voice course (39 lessons and a level test) are free, with no account needed.",
+    "piano": "Level 1 of the guitar course (49 lessons and a level test), level 1 of ear training (33 lessons and a level test) and level 1 of the piano course (39 lessons and a level test) are free, with no account needed.",
+    "voice+piano": "Level 1 of the guitar course (49 lessons and a level test), level 1 of ear training (33 lessons and a level test), level 1 of the voice course (39 lessons and a level test) and level 1 of the piano course (39 lessons and a level test) are free, with no account needed."
+  },
+  "listing-promo": {
+    "closed": "In measured lessons each note is marked: correct, different note or couldn't hear. 338 lessons and 7 level tests in guitar and ear training. Level 1 is free.",
+    "voice": "In measured lessons each note is marked: correct, different note or couldn't hear. 574 lessons and 11 level tests in guitar, ear training and voice. Level 1 is free.",
+    "piano": "In measured lessons each note is marked: correct, different note or couldn't hear. 495 lessons and 10 level tests in guitar, ear training and piano. Level 1 is free.",
+    "voice+piano": "In measured lessons each note is marked: correct, different note or couldn't hear. 731 lessons, 14 level tests in guitar, ear training, voice and piano. Level 1 is free."
+  },
+  "listing-short": {
+    "closed": "Guitar and ear training: 338 lessons, 7 level tests. It listens as you play.",
+    "voice": "Guitar, ear training, voice: 574 lessons, 11 level tests. It listens to you.",
+    "piano": "Guitar, ear training, piano: 495 lessons, 10 level tests. It listens to you.",
+    "voice+piano": "Guitar, ear training, voice, piano: 731 lessons, 14 level tests. It listens."
+  },
+  "ios-microphone": {
+    "closed": "Microphone access is used to hear the notes you play and the rhythms you clap during practice and tuning.",
+    "voice": "Microphone access is used to hear the notes you play or sing and the rhythms you clap during practice and tuning."
+  }
+}

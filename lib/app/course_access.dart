@@ -15,6 +15,9 @@ import 'ostinato_release_policy.dart';
 const Map<String, Set<String>> ostinatoV1FreeStages = {
   'gtr': {'s1'},
   'ear': {'s1'},
+  // "Level 1 of each course is free" (V1HomeCopy.welcomeNote).
+  if (ostinatoVoiceAvailable) 'voc': {'s1'},
+  if (ostinatoPianoAvailable) 'pno': {'s1'},
 };
 
 final RegExp _v1LessonId = RegExp(r'^([a-z]+)-(s\d+)-');

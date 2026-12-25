@@ -10,6 +10,7 @@ import 'package:ostinato/app/ostinato_membership_page.dart';
 import 'package:ostinato/app/ostinato_release_policy.dart';
 
 import 'support/account_delete_fixture.dart';
+import 'support/o2_059_rig.dart';
 
 const _home = 'lib/app/ostinato_release_policy.dart';
 const _reader = 'lib/app/motion_account_bootstrap.dart';
@@ -51,6 +52,7 @@ void main() {
           clearLocalData: (_) async {},
           parentalConsentEnabled: open,
           progressSyncAvailable: open,
+          purchaseAdapter: FakeStore(),
         ),
       ))!;
       try {

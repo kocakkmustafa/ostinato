@@ -40,13 +40,13 @@ content/ui/practice-rhythm.json 7
 
 content/ui/practice-staff.json 16
 
-content/ui/progress-sync.json 39
+content/ui/progress-sync.json 40
 
 content/ui/reference.json 7
 
 content/ui/retention.json 18
 
-content/ui/settings.json 24
+content/ui/settings.json 26
 
 content/ui/stage-intro.json 3
 
@@ -58,9 +58,9 @@ content/ui/tuner.json 68
 
 content/ui/usage-events.json 3
 
-content/ui/v1-course.json 78
+content/ui/v1-course.json 83
 
-content/ui/v1-home.json 20
+content/ui/v1-home.json 23
 
 content/ui/v1-paywall.json 4
 

@@ -1,6 +1,8 @@
 import 'dart:convert';
 
 import 'package:crypto/crypto.dart';
+import 'package:flutter/foundation.dart' show debugPrint;
+import 'package:flutter/services.dart' show PlatformException;
 import 'package:in_app_purchase/in_app_purchase.dart';
 import 'package:in_app_purchase_android/billing_client_wrappers.dart';
 import 'package:in_app_purchase_android/in_app_purchase_android.dart';
@@ -17,6 +19,19 @@ class PlayPendingBilling implements InAppPurchase {
 
   final InAppPurchase _play;
   final String? Function() currentUserId;
+
+  /// The plugin connects to Google Play as soon as it is made and keeps a
+  /// failure for whoever asks next. When nobody asks in that moment (a start
+  /// while signed out), the failure would be an unhandled error of the app. So
+  /// it is asked once here. Nothing is lost: the membership page asks the store
+  /// again, gets the same failure and says so.
+  Future<void> connect() async {
+    try {
+      await _play.isAvailable();
+    } on PlatformException catch (error) {
+      debugPrint('Google Play did not connect: ${error.code}');
+    }
+  }
 
   /// The purchase carries the digest the adapter gave it at the payment.
   bool _isAnothers(PurchaseWrapper purchase) {

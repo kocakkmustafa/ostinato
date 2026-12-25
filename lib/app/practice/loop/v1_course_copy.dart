@@ -1,3 +1,4 @@
+import '../../ostinato_release_policy.dart';
 import '../../ui_copy.dart';
 import 'v1_course_catalog.dart';
 
@@ -10,6 +11,22 @@ abstract final class V1CourseCopy {
   static const UiCopy earIntro = (
     'The ear training course has {v0} lessons and {v1} level tests, by level and module. Drills run on the screen and check your answers; clapping lessons listen to your claps. Singing is not measured: you check it yourself and it is saved as "practised by myself". A module opens when the checkpoint of the module before is cleared; inside a module, take the lessons in any order.',
     'Kulak eğitimi kursunda {v0} ders ve {v1} seviye testi var, seviye ve modüle göre. Alıştırmalar ekranda çalışır ve cevaplarını kontrol eder; alkış dersleri alkışlarını dinler. Şarkı söyleme ölçülmez: kendin kontrol edersin ve "kendim çalıştım" olarak kaydedilir. Bir modül, önceki modülün geçiş dersi tamamlanınca açılır; modül içinde dersleri istediğin sırayla al.',
+  );
+
+  /// Shown only while [ostinatoVoiceAvailable] is true (`docs/openings/README.md`).
+  static const UiCopy voiceTitle = ('Voice course', 'Ses (vokal) kursu');
+
+  static const UiCopy voiceIntro = (
+    'The voice course has {v0} lessons and {v1} level tests, by level and module. In the singing and humming tasks the microphone listens to your voice; they are for people aged 18 or over, and you can go on without singing. The other lessons are for reading, listening, clapping or on-screen questions. A module opens when the checkpoint of the module before is cleared; inside a module, take the lessons in any order.',
+    'Ses kursunda {v0} ders ve {v1} seviye testi var, seviye ve modüle göre. Söyleme ve mırıldanma görevlerinde mikrofon sesini dinler; bu görevler 18 yaş ve üzeri içindir ve söylemeden de devam edebilirsin. Diğer dersler okuma, dinleme, alkış ya da ekran sorularıyla yapılır. Bir modül, önceki modülün geçiş dersi tamamlanınca açılır; modül içinde dersleri istediğin sırayla al.',
+  );
+
+  /// Shown only while [ostinatoPianoAvailable] is true (`docs/openings/README.md`).
+  static const UiCopy pianoTitle = ('Piano course', 'Piyano kursu');
+
+  static const UiCopy pianoIntro = (
+    'The piano course has {v0} lessons and {v1} level tests, by level and module. Playing lessons are done at your own piano: the page of each line says whether the app can check it. The others use on-screen questions or your own check; your own check is saved as "practised by myself", not as measured. A module opens when the checkpoint of the module before is cleared; inside a module, take the lessons in any order.',
+    'Piyano kursunda {v0} ders ve {v1} seviye testi var, seviye ve modüle göre. Çalma derslerini kendi piyanonda yaparsın: her satırın sayfası, uygulamanın onu denetleyip denetleyemeyeceğini söyler. Diğerleri ekran soruları ya da kendi kontrolünle yapılır; kendi kontrolün ölçülmüş değil "kendim çalıştım" olarak kaydedilir. Bir modül, önceki modülün geçiş dersi tamamlanınca açılır; modül içinde dersleri istediğin sırayla al.',
   );
   static const UiCopy intro = (
     'The guitar course has {v0} lessons and {v1} level tests, by level and module. Lessons with the microphone listen to what you play. The others use on-screen questions, the tuner or your own check; your own check is saved as "practised by myself", not as measured. A module opens when the checkpoint of the module before is cleared; inside a module, take the lessons in any order.',
@@ -267,6 +284,12 @@ abstract final class V1CourseCopy {
     'Piano listening is not in this build yet.',
     'Piyano dinleme bu sürümde henüz yok.',
   );
+
+  /// Shown only while [ostinatoPianoAvailable] is true (`docs/openings/README.md`).
+  static const UiCopy reasonPianoOpen = (
+    'The app cannot check this piano line. Play it at your own piano and check yourself.',
+    'Uygulama bu piyano satırını denetleyemez. Kendi piyanonda çal ve kendin kontrol et.',
+  );
   static const UiCopy reasonCamera = (
     'The camera posture check is not in this build yet.',
     'Kamerayla duruş kontrolü bu sürümde henüz yok.',
@@ -324,11 +347,32 @@ abstract final class V1CourseCopy {
     'Anlatımdaki her maddeyi gitar üzerinde gösterebiliyorum.',
   );
 
+  static UiCopy titleOf(String course) => switch (course) {
+    'ear' => earTitle,
+    'voc' => voiceTitle,
+    'pno' => pianoTitle,
+    _ => title,
+  };
+
+  static UiCopy introOf(String course) => switch (course) {
+    'ear' => earIntro,
+    'voc' => voiceIntro,
+    'pno' => pianoIntro,
+    _ => intro,
+  };
+
+  static UiCopy reasonPianoNow({bool piano = ostinatoPianoAvailable}) =>
+      piano ? reasonPianoOpen : reasonPiano;
+
   static const List<UiCopy> all = [
     title,
     intro,
     earTitle,
     earIntro,
+    voiceTitle,
+    voiceIntro,
+    pianoTitle,
+    pianoIntro,
     chipDrillReady,
     earTaskDone,
     earExplain,
@@ -394,6 +438,7 @@ abstract final class V1CourseCopy {
     reasonChords,
     reasonPitchTrack,
     reasonPiano,
+    reasonPianoOpen,
     reasonCamera,
     reasonTechnique,
     reasonNotation,

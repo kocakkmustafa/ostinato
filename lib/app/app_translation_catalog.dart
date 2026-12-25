@@ -275,6 +275,8 @@ final class AppTranslationsDelegate
       _courseState[assets] ??= _CourseL10nState();
 
   /// Courses with a packaged language file (`assets/l10n/<tag>.<course>.json`).
+  /// Written by hand: the DSP layer reaches this file, so it must not read the
+  /// release policy. `openings_test` is red while an opened course is missing.
   static const shippedCourseCatalogs = {'gtr', 'ear'};
 
   /// More courses with words in the package. Only the entry file of the desk's

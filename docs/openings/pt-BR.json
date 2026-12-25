@@ -1,0 +1,82 @@
+{
+  "faq-1": {
+    "closed": "O microfone ouve as notas que você toca e os ritmos que você marca com palmas, e o app mostra o que ouviu. Nesta versão, o curso de violão e o curso de percepção musical estão abertos. O afinador também está aberto. Os cursos de canto e de piano não estão abertos nesta versão.",
+    "voice": "O microfone ouve as notas que você toca ou canta e os ritmos que você marca com palmas, e o app mostra o que ouviu. Nesta versão, o curso de violão, o curso de percepção musical e o curso de canto estão abertos. As tarefas de cantar e cantarolar do curso de canto são para pessoas de 18 anos ou mais. As aulas de leitura, escuta, ritmo e quiz desse curso são para todas as idades. O afinador também está aberto. O curso de piano não está aberto nesta versão.",
+    "piano": "O microfone ouve as notas que você toca e os ritmos que você marca com palmas, e o app mostra o que ouviu. Nesta versão, o curso de violão, o curso de percepção musical e o curso de piano estão abertos. O afinador também está aberto. O curso de canto não está aberto nesta versão.",
+    "voice+piano": "O microfone ouve as notas que você toca ou canta e os ritmos que você marca com palmas, e o app mostra o que ouviu. Nesta versão, o curso de violão, o curso de percepção musical, o curso de canto e o curso de piano estão abertos. As tarefas de cantar e cantarolar do curso de canto são para pessoas de 18 anos ou mais. As aulas de leitura, escuta, ritmo e quiz desse curso são para todas as idades. O afinador também está aberto."
+  },
+  "faq-4": {
+    "closed": "O nível 1 do curso de violão e o nível 1 do curso de percepção musical são gratuitos.",
+    "voice": "O nível 1 do curso de violão, do curso de percepção musical e do curso de canto é gratuito.",
+    "piano": "O nível 1 do curso de violão, do curso de percepção musical e do curso de piano é gratuito.",
+    "voice+piano": "O nível 1 do curso de violão, do curso de percepção musical, do curso de canto e do curso de piano é gratuito."
+  },
+  "faq-8-listens": {
+    "closed": "Enquanto você pratica, o microfone ouve as notas que você toca e os ritmos que você marca com palmas.",
+    "voice": "Enquanto você pratica, o microfone ouve as notas que você toca ou canta e os ritmos que você marca com palmas."
+  },
+  "faq-8-recorded": {
+    "closed": "O que você toca não é gravado, a menos que você ative “Ouvir minha própria gravação” nos Ajustes.",
+    "voice": "As tarefas de cantar não são gravadas. O que você toca não é gravado, a menos que você ative “Ouvir minha própria gravação” nos Ajustes."
+  },
+  "faq-12-removed": {
+    "closed": "o app remove do celular os resultados das aulas, o histórico de prática, as metas e as preferências desta conta e não consegue recuperá-los.",
+    "sync": "o app remove do celular os resultados das aulas, o histórico de prática, as metas e as preferências desta conta. Se a opção “Sincronizar o progresso das aulas” estava ativada, o progresso das aulas, as autoavaliações e as partes dos testes que já tinham sido sincronizados voltam quando você entra de novo na conta e ativa essa opção. O app não consegue recuperar mais nada."
+  },
+  "faq-14": {
+    "closed": "As contas Yula Lab são para pessoas com 13 anos ou mais. Quando você cria uma conta, o app pede o mês e o ano do seu nascimento, não o dia. Se eles indicarem uma idade abaixo de 13 anos, a conta não é criada. O app então guarda uma marca nesse aparelho, por isso informar outra idade não abre o cadastro de novo.",
+    "parent": "Você pode ter uma conta Yula Lab a partir dos 13 anos. Para menores de 13 anos, um responsável precisa aprovar primeiro; em alguns países, isso também é necessário a partir dos 13 anos. Quando você cria uma conta, o app pede o mês e o ano do seu nascimento, não o dia. Se eles indicarem uma idade abaixo de 13 anos, o app pede o endereço de e-mail de um responsável e envia um pedido a ele. A conta só pode ser criada depois que ele aprovar. Depois de uma resposta que indica menos de 13 anos, o app guarda uma marca nesse aparelho, por isso informar outra idade não abre o cadastro comum."
+  },
+  "faq-15-kept": {
+    "closed": "O app guarda os resultados das aulas, sua sequência e sua meta semanal em arquivos neste aparelho. Esta versão não os sincroniza com a sua conta.",
+    "sync": "O app guarda os resultados das aulas, sua sequência e sua meta semanal em arquivos neste aparelho. Se você entrou na conta, pode ativar “Sincronizar o progresso das aulas” nos Ajustes. Os resultados das aulas, as autoavaliações e as partes dos testes passam então a ficar guardados também na sua conta Yula Lab. A opção fica desativada até você ativá-la, em cada conta e em cada celular. A sincronização não está aberta para todas as contas. Sua sequência e sua meta semanal não são sincronizadas."
+  },
+  "faq-15-new-phone": {
+    "closed": "Em um celular novo, ou depois de você apagar e reinstalar o app, ele não traz seu progresso de volta sozinho.",
+    "sync": "Em um celular novo, ou depois de você apagar e reinstalar o app, entre na conta e ative “Sincronizar o progresso das aulas”: o progresso das aulas que já tinha sido sincronizado volta. Sem essa opção, o app não traz seu progresso de volta sozinho."
+  },
+  "faq-15-reset": {
+    "closed": "“Redefinir progresso”, nos Ajustes, remove deste aparelho o seu progresso nas aulas, as autoavaliações, as partes de teste aprovadas, os pontos fracos da percepção musical e os resumos da câmera da aula sobre como se sentar.",
+    "sync": "“Redefinir progresso”, nos Ajustes, remove deste aparelho o seu progresso nas aulas, as autoavaliações, as partes de teste aprovadas, os pontos fracos da percepção musical, o compasso à espera de ser tocado de novo e os resumos da câmera da aula sobre como se sentar. Se a opção “Sincronizar o progresso das aulas” estiver ativada, também apaga o seu progresso nas aulas, as autoavaliações e as partes de teste aprovadas da sua conta e dos seus outros celulares sincronizados.",
+    "voice": "“Redefinir progresso”, nos Ajustes, remove deste aparelho o seu progresso nas aulas, as autoavaliações, as partes de teste aprovadas, os pontos fracos da percepção musical, o compasso à espera de ser tocado de novo, os resumos da câmera da aula sobre como se sentar, a altura de fala, a extensão vocal e a resposta sobre a idade salvas para o curso de canto. Se o canto estiver fechado no momento, por exemplo para um descanso, a redefinição não o abre antes.",
+    "sync+voice": "“Redefinir progresso”, nos Ajustes, remove deste aparelho o seu progresso nas aulas, as autoavaliações, as partes de teste aprovadas, os pontos fracos da percepção musical, o compasso à espera de ser tocado de novo, os resumos da câmera da aula sobre como se sentar, a altura de fala, a extensão vocal e a resposta sobre a idade salvas para o curso de canto. Se o canto estiver fechado no momento, por exemplo para um descanso, a redefinição não o abre antes. Se a opção “Sincronizar o progresso das aulas” estiver ativada, também apaga o seu progresso nas aulas, as autoavaliações e as partes de teste aprovadas da sua conta e dos seus outros celulares sincronizados."
+  },
+  "faq-18": {
+    "closed": "Não. O app não envia relatórios de falhas nem eventos de uso. Ele não contém nenhuma ferramenta de análise de uso. Seu celular pode compartilhar dados de falhas com a Apple ou o Google por meio de um ajuste do próprio sistema. O app não controla isso.",
+    "crash": "Só se você quiser. Os relatórios de falha ficam desativados por padrão. Uma pessoa de 18 anos ou mais que entrou na conta pode ativar “Enviar relatórios de falha para a Yula Lab” nos Ajustes. Ao sair ou trocar de conta, a opção é desativada. Quando ela está ativada, o app pode enviar um relatório curto se falhar ou encontrar um erro inesperado. O relatório contém o nome e a versão do app, iOS ou Android, o tipo de erro, o ponto do código do app em que ele aconteceu e um código aleatório, novo a cada início. Ele não contém dados da conta nem gravações. A Yula Lab pode repassá-lo a um serviço de relatórios de erros, sem o código aleatório. O app não envia eventos de uso e não contém nenhuma ferramenta de análise de uso. Seu celular pode compartilhar dados de falhas com a Apple ou o Google por meio de um ajuste do próprio sistema. O app não controla isso.",
+    "usage": "Não, o app não envia relatórios de falhas. Ele envia quatro eventos de uso, mas só se você quiser. Eles ficam desativados por padrão. Uma pessoa de 18 anos ou mais que entrou na conta pode ativar “Compartilhar quatro eventos de uso com a Yula Lab” nos Ajustes. Ao sair ou trocar de conta, a opção é desativada. Quando ela está ativada, o app avisa a Yula Lab quando acontece uma destas quatro coisas: você terminou sua primeira aula, abriu o app no sétimo dia depois dessa aula, uma assinatura que você escolheu começou ou “Restaurar compras” trouxe uma assinatura de volta. Uma mensagem contém o nome do evento, o nome e a versão do app, iOS ou Android, e um código aleatório, novo a cada início. Ela não contém dados da conta, aulas, resultados nem gravações. O app não contém nenhuma ferramenta de análise de uso de outra empresa. Seu celular pode compartilhar dados de falhas com a Apple ou o Google por meio de um ajuste do próprio sistema. O app não controla isso.",
+    "crash+usage": "Só se você quiser. Os relatórios de falha ficam desativados por padrão. Uma pessoa de 18 anos ou mais que entrou na conta pode ativar “Enviar relatórios de falha para a Yula Lab” nos Ajustes. Ao sair ou trocar de conta, a opção é desativada. Quando ela está ativada, o app pode enviar um relatório curto se falhar ou encontrar um erro inesperado. O relatório contém o nome e a versão do app, iOS ou Android, o tipo de erro, o ponto do código do app em que ele aconteceu e um código aleatório, novo a cada início. Ele não contém dados da conta nem gravações. A Yula Lab pode repassá-lo a um serviço de relatórios de erros, sem o código aleatório. Uma segunda opção, “Compartilhar quatro eventos de uso com a Yula Lab”, também fica desativada por padrão. Ela também é só para pessoas de 18 anos ou mais que entraram na conta, e é desativada ao sair ou trocar de conta. Quando ela está ativada, o app avisa a Yula Lab quando acontece uma destas quatro coisas: você terminou sua primeira aula, abriu o app no sétimo dia depois dessa aula, uma assinatura que você escolheu começou ou “Restaurar compras” trouxe uma assinatura de volta. Uma mensagem contém o nome do evento, o nome e a versão do app, iOS ou Android, e um código aleatório, novo a cada início. Ela não contém dados da conta, aulas, resultados nem gravações. O app não contém nenhuma ferramenta de análise de uso de outra empresa. Seu celular pode compartilhar dados de falhas com a Apple ou o Google por meio de um ajuste do próprio sistema. O app não controla isso."
+  },
+  "listing-count": {
+    "closed": "Nesta versão, o Ostinato abre 338 aulas e 7 testes de nível: violão 269 aulas e 5 testes de nível, percepção musical 69 aulas e 2 testes de nível.",
+    "voice": "Nesta versão, o Ostinato abre 574 aulas e 11 testes de nível: violão 269 aulas e 5 testes de nível, percepção musical 69 aulas e 2 testes de nível, canto 236 aulas e 4 testes de nível. As tarefas de cantar e cantarolar do curso de canto são para pessoas de 18 anos ou mais.",
+    "piano": "Nesta versão, o Ostinato abre 495 aulas e 10 testes de nível: violão 269 aulas e 5 testes de nível, percepção musical 69 aulas e 2 testes de nível, piano 157 aulas e 3 testes de nível.",
+    "voice+piano": "Nesta versão, o Ostinato abre 731 aulas e 14 testes de nível: violão 269 aulas e 5 testes de nível, percepção musical 69 aulas e 2 testes de nível, canto 236 aulas e 4 testes de nível, piano 157 aulas e 3 testes de nível. As tarefas de cantar e cantarolar do curso de canto são para pessoas de 18 anos ou mais."
+  },
+  "listing-sync": {
+    "closed": "seus resultados ficam salvos neste telefone e não são sincronizados entre dispositivos.",
+    "sync": "seus resultados ficam salvos neste telefone. Se você entrar na mesma conta e ativar \"Sincronizar o progresso das aulas\" em cada um dos seus telefones, os resultados das aulas ficam iguais em todos eles. A sincronização não está aberta para todas as contas."
+  },
+  "listing-free": {
+    "closed": "O nível 1 do curso de violão (49 aulas e um teste de nível) e o nível 1 de percepção musical (33 aulas e um teste de nível) são gratuitos, sem precisar de conta.",
+    "voice": "O nível 1 do curso de violão (49 aulas e um teste de nível), o nível 1 de percepção musical (33 aulas e um teste de nível) e o nível 1 do curso de canto (39 aulas e um teste de nível) são gratuitos, sem precisar de conta.",
+    "piano": "O nível 1 do curso de violão (49 aulas e um teste de nível), o nível 1 de percepção musical (33 aulas e um teste de nível) e o nível 1 do curso de piano (39 aulas e um teste de nível) são gratuitos, sem precisar de conta.",
+    "voice+piano": "O nível 1 do curso de violão (49 aulas e um teste de nível), o nível 1 de percepção musical (33 aulas e um teste de nível), o nível 1 do curso de canto (39 aulas e um teste de nível) e o nível 1 do curso de piano (39 aulas e um teste de nível) são gratuitos, sem precisar de conta."
+  },
+  "listing-promo": {
+    "closed": "Nas aulas medidas, cada nota é marcada: certa, outra nota ou não ouvida. 338 aulas e 7 testes de nível em violão e percepção musical. O nível 1 é gratuito.",
+    "voice": "Nas aulas medidas, cada nota é marcada: certa, outra nota ou não ouvida. 574 aulas e 11 testes de nível em violão, percepção musical e canto. O nível 1 é gratuito.",
+    "piano": "Nas aulas medidas, cada nota é marcada: certa, outra nota ou não ouvida. 495 aulas e 10 testes de nível em violão, percepção musical e piano. O nível 1 é gratuito.",
+    "voice+piano": "Nas aulas medidas, cada nota é marcada: certa, outra nota ou não ouvida. 731 aulas, 14 testes de nível em violão, percepção musical, canto e piano. O nível 1 é gratuito."
+  },
+  "listing-short": {
+    "closed": "Violão e percepção musical: 338 aulas, 7 testes. O app ouve você tocar.",
+    "voice": "Violão, percepção musical, canto: 574 aulas, 11 testes. O app ouve você.",
+    "piano": "Violão, percepção musical, piano: 495 aulas, 10 testes. O app ouve você.",
+    "voice+piano": "Violão, percepção musical, canto, piano: 731 aulas, 14 testes. O app ouve você."
+  },
+  "ios-microphone": {
+    "closed": "O acesso ao microfone serve para ouvir as notas que você toca e os ritmos que você marca com palmas durante a prática e a afinação.",
+    "voice": "O acesso ao microfone serve para ouvir as notas que você toca ou canta e os ritmos que você marca com palmas durante a prática e a afinação."
+  }
+}

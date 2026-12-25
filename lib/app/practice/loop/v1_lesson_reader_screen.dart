@@ -481,8 +481,8 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
 
   List<(UiCopy, Map<String, Object?>)> get _genericItems {
     final target = _l.lesson.practice.tempo?.target;
-    // Ear training: no instrument in hand, nothing that rings.
-    if (_l.lesson.course == 'ear') {
+    // Only the guitar course has a guitar in hand.
+    if (_l.lesson.course != 'gtr') {
       return [
         // The task is hidden on a drill-only lesson; do not point at it.
         if (!_taskContradictsBanner) (V1CourseCopy.earTaskDone, const {}),
@@ -677,7 +677,7 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
     _ when _voice != null || _piano != null || _reads || _playedTest => null,
     V1PendingReason.chords => V1CourseCopy.reasonChords,
     V1PendingReason.pitchTrack => V1CourseCopy.reasonPitchTrack,
-    V1PendingReason.piano => V1CourseCopy.reasonPiano,
+    V1PendingReason.piano => V1CourseCopy.reasonPianoNow(),
     V1PendingReason.technique => V1CourseCopy.reasonTechnique,
     V1PendingReason.notation => V1CourseCopy.reasonNotation,
     // The camera and drill banners already say what is missing.
