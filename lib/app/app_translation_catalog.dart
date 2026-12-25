@@ -277,6 +277,11 @@ final class AppTranslationsDelegate
   /// Courses with a packaged language file (`assets/l10n/<tag>.<course>.json`).
   static const shippedCourseCatalogs = {'gtr', 'ear'};
 
+  /// More courses with words in the package. Only the entry file of the desk's
+  /// trial build hands them in, before the app starts; no build flag is read
+  /// here.
+  static Set<String> trialCourseCatalogs = const {};
+
   /// en and tr catalogs stay whole (surface-honesty parity gate): no course files.
   static const wholeCatalogTags = {'en', 'tr'};
 
@@ -351,7 +356,11 @@ final class AppTranslationsDelegate
         // a run-time ensureCourse call (voc/pno are never packaged).
         // A language whose main catalog failed stays on source text, no more reads.
         if (base.messages.isNotEmpty) {
-          for (final course in {...shippedCourseCatalogs, ...state.requested}) {
+          for (final course in {
+            ...shippedCourseCatalogs,
+            ...trialCourseCatalogs,
+            ...state.requested,
+          }) {
             await _loadCourseFile(assets, state, tag, course);
           }
         }

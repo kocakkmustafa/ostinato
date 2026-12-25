@@ -59,6 +59,7 @@ void main() {
         'docs/release/FEATURE-INVENTORY-2.0.md',
         'lib/app/practice/loop/rust_first_judge.dart',
         'test/rust_first_judge_test.dart',
+        'tool/desk/desk.py',
         'tool/judge_compare/README.md',
       });
     });

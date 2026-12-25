@@ -42,6 +42,7 @@ the times are written down without a verdict. An emulator is no phone. Battery a
 heat cannot be shown on either.
 
 ## How it is measured
+- With one command: `python3 tool/desk/desk.py speed` (`tool/desk/README.md`). Its steps:
 - Build (never for a store): `flutter build apk --profile --target-platform <of the emulator>
   --dart-define=OSTINATO_SPEED_CHECK=true -t tool/speed_check/app.dart`; for the simulator
   `flutter build ios --simulator --debug` with the same define and entry file.

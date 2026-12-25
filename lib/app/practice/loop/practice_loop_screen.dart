@@ -558,7 +558,7 @@ class _PracticeLoopScreenState extends State<PracticeLoopScreen>
                 profile: _profile,
                 onCalibrate: () => unawaited(_openSetup(SetupStep.latency)),
               ),
-              if (_c.heldEvent != null) PracticeWaitHelp(c: _c),
+              PracticeWaitHelp(c: _c),
               const SizedBox(height: OstinatoSpace.smPlus),
               PracticeMicStrip(
                 c: _c,

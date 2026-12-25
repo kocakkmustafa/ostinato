@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 
 import '../ostinato_release_policy.dart';
+import '../trial_build.dart';
 import 'midi_bluetooth_port.dart';
 import 'midi_input_port.dart';
 import 'midi_keyboard.dart';
@@ -13,7 +14,7 @@ import 'midi_keyboard.dart';
 class MidiKeyboardHost extends StatefulWidget {
   const MidiKeyboardHost({
     super.key,
-    this.available = ostinatoMidiKeyboardAvailable,
+    this.available = ostinatoMidiKeyboardAvailable || ostinatoTrialBuild,
     this.port = const PlatformMidiInputPort(),
     this.bluetooth = ostinatoMidiBluetoothAvailable
         ? const PlatformMidiBluetoothPort()
