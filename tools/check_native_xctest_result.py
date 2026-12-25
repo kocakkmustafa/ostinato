@@ -91,6 +91,7 @@ _TESTS_BY_CLASS = (
         "testShortStallOfTheMainThreadKeepsEveryBuffer",
         "testWaitingBuffersStayBoundedAndAreFreedOneByOne",
         "testRemovedDeviceStillEndsADuplexCapture",
+        "testLeavingTheForegroundEndsADuplexCaptureAndComingBackDoesNotReopenIt",
         "testDuplexOnRecordOnlyHardwareFailsClosed",
     )),
     ("MidiInputTests", (

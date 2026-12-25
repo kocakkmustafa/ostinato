@@ -31,6 +31,7 @@ Counts at this commit: 12 policy declarations in `lib/app/ostinato_release_polic
 | `MOTION_SUPABASE_PUBLISHABLE_KEY` | `lib/app/motion_account_bootstrap.dart:39-41` | build define, value not in repo | as above | as above | none found |
 | `OSTINATO_FAKE_MIC` | `lib/app/practice/practice_audio_input.dart:13` | unset; also requires `kDebugMode` (`:19-20`), false in profile and release | no fake microphone | none; debug only | `test/debug_fake_mic_test.dart` (name not read; not verified) |
 | `OSTINATO_RUST_JUDGE` | `lib/app/practice/loop/rust_first_judge.dart` | unset; a release build ignores it | nothing | none; our own debug and profile builds only | `test/rust_first_judge_test.dart` |
+| `OSTINATO_COURSE_TRIAL` | `lib/app/trial_build.dart` | unset; a release build ignores it | nothing; the closed voice and piano lessons are not in the package either | none; the desk's own trial build only (`tool/desk/README.md`) | `test/course_trial_test.dart` |
 
 ## Table B: features
 

@@ -3,8 +3,11 @@
 The Dart judge decides in the app. The Rust judge (`judge_practice_note`) gives
 the same answers in tests; whether it should take over is decided with the
 numbers from here (O2-168). Nothing here is part of a customer build: both ways
-need `--dart-define=OSTINATO_JUDGE_COMPARE=true`, which no workflow, script or
-store build sets, and a release build ignores it (`test/judge_compare_test.dart`).
+need `--dart-define=OSTINATO_JUDGE_COMPARE=true`, which only the desk's
+script sets (`tool/desk/desk.py`), no workflow and no store build, and a release build ignores it (`test/judge_compare_test.dart`).
+
+The whole round with one command, both systems, bench, lesson and new way:
+`python3 tool/desk/desk.py judge` (`tool/desk/README.md`). By hand:
 
 ## The measurement
 ```sh
@@ -34,6 +37,8 @@ Afterwards build the app once the usual way (`flutter build ...`) before anythin
 archived in Xcode: Flutter keeps the last entry file and defines in a local file.
 
 ## While practising
+`lesson.dart` plays the lesson by itself and is what `desk.py` starts. By hand:
+
 A debug or profile build of the app with the define (not `flutter build` alone, that
 is a release build) runs the Rust judge beside every note of a real
 lesson and writes one `OSTINATO_JUDGE {"k":"live",...}` line each. The learner
