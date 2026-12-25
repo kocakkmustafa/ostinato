@@ -12,7 +12,7 @@ content/ui/crash-report.json 3
 
 content/ui/device-accuracy.json 2
 
-content/ui/drill.json 258
+content/ui/drill.json 248
 
 content/ui/ear-review-due.json 1
 
@@ -30,7 +30,7 @@ content/ui/own-recording.json 11
 
 content/ui/parental-consent.json 6
 
-content/ui/piano-task.json 73
+content/ui/piano-task.json 71
 
 content/ui/practice-display.json 9
 

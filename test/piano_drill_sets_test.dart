@@ -441,7 +441,9 @@ void main() {
       expect(from2.keyAt(const Offset(1, 100), size), 62);
       expect(from2.keyAt(const Offset(-1, 5), size), isNull);
       for (final (midi, place) in from5.keys(size)) {
-        final low = Offset(place.center.dx, place.bottom - 2);
+        // The last black key shows half: only that half can be touched.
+        final shown = place.intersect(Offset.zero & size);
+        final low = Offset(shown.center.dx, shown.bottom - 2);
         expect(from5.keyAt(low, size), midi);
       }
     });
