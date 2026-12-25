@@ -66,7 +66,7 @@ void main() {
 
   for (final width in <double>[320, 360, 390]) {
     // 1.35 is where the rows begin to stand under each other.
-    for (final scale in [1.0, 1.3, 1.35, 2.0, iosLargestText]) {
+    for (final scale in [1.0, 1.3, 1.35, 1.6, 2.0, iosLargestText]) {
       final at = '${width.round()} wide, x${scale.toStringAsFixed(2)}';
       testWidgets('every label is whole, $at', (t) async {
         final faults = <String>{};
@@ -83,6 +83,8 @@ void main() {
                 ...fadedChips(t),
                 ...brokenWords(t, under: find.byKey(_instrument)),
                 ...brokenWords(t, under: find.byKey(_mode)),
+                ...cutParagraphs(t, find.byType(RawChip)),
+                ...brokenWords(t, under: find.byType(RawChip), widest: 262),
               ])
                 '$tag: $f',
             ]);
@@ -145,7 +147,12 @@ void main() {
       final places = [for (final s in segments(row)) t.getRect(s)];
       expect(places.map((r) => r.top).toSet(), hasLength(1));
       expect(places.first.height, 48);
-      final button = t.widget(find.byKey(row)) as SegmentedButton;
+      final button = t.widget<SegmentedButton<Object>>(
+        find.descendant(
+          of: find.byKey(row),
+          matching: find.byWidgetPredicate((w) => w is SegmentedButton),
+        ),
+      );
       expect(button.style, isNull);
     }
   });
