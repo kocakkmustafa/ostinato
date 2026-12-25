@@ -45,7 +45,7 @@
     "tempo": { "open": 60, "target": 70 },
     "alternative": {
       "drill": { "type": "half_step_place", "count": 8, "params": { "key": ["C", "G", "F", "D"], "notes": 4 } },
-      "source": "Görev metni: \"choose the on-screen version: you hear the scale and mark where the half steps fall.\" Dizi dört komşu notalık parçalarla sorulur; tonlar ear-s2-m05-05'ten."
+      "source": "Görev metni: \"choose the on-screen version: you hear four neighbouring notes of a scale and mark where the half step falls.\" Dizi dört komşu notalık parçalarla sorulur; tonlar ear-s2-m05-05'ten."
     },
     "pass": { "levelDefault": true }
   },
