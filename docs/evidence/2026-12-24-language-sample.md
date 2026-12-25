@@ -34,7 +34,7 @@ Written 2026-12-25 by Claude (acc4). Every reader was one of our own fresh readi
 
 **Said plainly: the sample does not meet the limits.** Three languages are inside both (es-419, pt-BR, ar). The other eleven are over at least one: English, Turkish, German, French, Indonesian, Hindi, Korean and Chinese hold meaning faults, and most of these languages have more than 2 % small faults. Most meaning faults come from the English and Turkish lesson texts, not from the translation; faults of the translation itself are three in Korean and one in Chinese.
 
-What was done: the findings below were repaired or refused, the same faults were searched in the whole of each language, and fresh readers of ours read the changed lines: 1,125 lines of the repairs of this sample, 0 meaning faults, 26 small ones, repaired; about 80 last small repairs found by search (Korean particles after note names, "Level 3" in Chinese, three words in Indonesian) were read only by the session that made them. No new sample was drawn after the repairs, so there is no number yet that shows the repaired state inside the limits.
+What was done: the findings below were repaired or refused, the same faults were searched in the whole of each language, and fresh readers of ours read the changed lines: 1,125 lines of the repairs of this sample, 0 meaning faults, 26 small ones, repaired; about 100 last small repairs found by search or by the review of the whole change were read only by the session that made them. These counts come from the reports of the readers and are not listed line by line here. No new sample was drawn after the repairs, so there is no number yet that shows the repaired state inside the limits.
 
 ## Round 1, for comparison (texts of app main `16fee464`)
 

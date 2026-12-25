@@ -36,8 +36,8 @@
       "S"
     ],
     "brief": {
-      "en": "The selected lesson from the Ostinato edition in your comfortable range, soft synthesized voice on 'ah', at ♩=72 and ♩=52, over a soft accompaniment with a click. Headphones recommended.",
-      "tr": "Ostinato baskısından seçilen ders rahat menzilinde, 'a' ile yumuşak sentez ses, ♩=72 ve ♩=52; klikli yumuşak eşlikle. Kulaklık önerilir."
+      "en": "The selected lesson from the Ostinato edition in your comfortable range, soft synthesized voice on 'ah', at ♩=72, over a soft accompaniment with a click. Headphones recommended.",
+      "tr": "Ostinato baskısından seçilen ders rahat menzilinde, 'a' ile yumuşak sentez ses, ♩=72; klikli yumuşak eşlikle. Kulaklık önerilir."
     }
   },
   "practice": {
@@ -89,8 +89,8 @@
         "tr": "Uzun cümlenin sonunda farklı nota, biraz alçak."
       },
       "fix": {
-        "en": "Keep the energy to the last note. Sing the phrase at ♩=52 and think 'up' on the final note.",
-        "tr": "Enerjiyi son notaya kadar koru. Cümleyi ♩=52'de söyle ve son notada 'yukarı' diye düşün."
+        "en": "Keep the energy to the last note. Sing the phrase slowly and think 'up' on the final note.",
+        "tr": "Enerjiyi son notaya kadar koru. Cümleyi yavaş söyle ve son notada 'yukarı' diye düşün."
       }
     },
     {
@@ -115,8 +115,8 @@
     }
   ],
   "adaptation": {
-    "en": "Sing the lesson in two halves at ♩=52, resting between them, then join them.",
-    "tr": "Dersi ♩=52'de, aralarında dinlenerek iki yarıda söyle, sonra iki yarıyı birleştir."
+    "en": "Sing the lesson slowly in two halves, resting between them, then join them.",
+    "tr": "Dersi yavaş, aralarında dinlenerek iki yarıda söyle, sonra iki yarıyı birleştir."
   },
   "repertoire": "Giuseppe Concone (1801–1861), 50 Leçons de chant pour le médium de la voix, Op. 9: Lesson No. 5 (Moderato, F major, 4/4), the whole lesson, 32 bars. Source: Leipzig, C. F. Peters, Edition Peters No. 980, plate 6437 (catalogued 1880; the archive.org record names a Universal Edition revised by Ed. Gärtner, but the scan is the Peters edition), p. 6 (https://archive.org/details/50leconsdechantp00conc, PDF p. 8). Public domain: composer died 1861; edition published before 1931; no editorial markings taken. Vocalise, no words. Legal review pending. Degrees, personal key, accompaniment, dynamics and tempo by Ostinato.",
   "minutes": 15,

@@ -1388,7 +1388,7 @@ content/v1/voc/voc-s3-m14-06.json 18
 
 content/v1/voc/voc-s3-m14-07.json 15
 
-content/v1/voc/voc-s3-m14-08.json 15
+content/v1/voc/voc-s3-m14-08.json 16
 
 content/v1/voc/voc-s3-m14-09.json 17
 
@@ -1478,7 +1478,7 @@ content/v1/voc/voc-s4-m17-10.json 13
 
 content/v1/voc/voc-s4-m17-11.json 13
 
-content/v1/voc/voc-s4-m17-12.json 9
+content/v1/voc/voc-s4-m17-12.json 10
 
 content/v1/voc/voc-s4-m17-13.json 11
 
@@ -1534,7 +1534,7 @@ content/v1/voc/voc-s4-m19-08.json 10
 
 content/v1/voc/voc-s4-m19-09.json 11
 
-content/v1/voc/voc-s4-m19-10.json 10
+content/v1/voc/voc-s4-m19-10.json 11
 
 content/v1/voc/voc-s4-m19-11.json 15
 

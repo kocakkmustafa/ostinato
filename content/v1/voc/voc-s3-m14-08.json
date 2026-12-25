@@ -19,8 +19,8 @@
       "tr": "1. dersin ikinci yarısını söylersin, Do majör ve 4/4: uzun notalarla iki kısa cümle (9–16. ölçüler), sonra açılış ezgisi geri gelir ve 1'de biter (17–24. ölçüler). 16. ölçü 2'yi üç vuruş tutar; tek nefes işareti (') 22. ölçüdedir."
     },
     {
-      "en": "Breathe at the marks, and anywhere else you need to. Take an easy breath, not a big one. Shape each phrase toward its end and finish it gently.",
-      "tr": "İşaretli yerlerde ve ihtiyaç duyduğun her yerde nefes al. Büyük değil, rahat bir nefes al. Her cümleyi sonuna doğru biçimlendir ve yumuşakça bitir."
+      "en": "Breathe at the mark, and anywhere else you need to. Take an easy breath, not a big one. Shape each phrase toward its end and finish it gently.",
+      "tr": "İşaretli yerde ve ihtiyaç duyduğun her yerde nefes al. Büyük değil, rahat bir nefes al. Her cümleyi sonuna doğru biçimlendir ve yumuşakça bitir."
     },
     {
       "en": "The app moves the passage into your personal key. Sing on 'ah', or on 'oo' if 'ah' feels spread.",
@@ -38,8 +38,8 @@
     "measurement": ["M"],
     "engineSteps": ["A3", "A5"],
     "task": {
-      "en": "Read the passage the screen shows. Listen to the sample, then sing it on 'ah', phrase by phrase at ♩=55 first, then the whole passage. Get faster, up to ♩=72, only when that is easy; a slower tempo passes too. Breathe at the marks, and anywhere else you need to. Sing in your own octave.",
-      "tr": "Ekranın gösterdiği bölümü oku. Örneği dinle, sonra onu 'a' ile söyle; önce ♩=55'te cümle cümle, sonra bütün bölümü. Ancak kolaysa ♩=72'ye kadar hızlan; daha yavaş tempo da geçer. İşaretli yerlerde ve ihtiyaç duyduğun her yerde nefes al. Kendi oktavında söyle."
+      "en": "Read the passage the screen shows. Listen to the sample, then sing it on 'ah', phrase by phrase at ♩=55 first, then the whole passage. Get faster, up to ♩=72, only when that is easy; a slower tempo passes too. Breathe at the mark, and anywhere else you need to. Sing in your own octave.",
+      "tr": "Ekranın gösterdiği bölümü oku. Örneği dinle, sonra onu 'a' ile söyle; önce ♩=55'te cümle cümle, sonra bütün bölümü. Ancak kolaysa ♩=72'ye kadar hızlan; daha yavaş tempo da geçer. İşaretli yerde ve ihtiyaç duyduğun her yerde nefes al. Kendi oktavında söyle."
     },
     "sequence": "5:h 7:h | 1':h 5:q qr | 2':h 5:h | 3':h 1':q qr | 5:h 7:h | 1':h 5:q qr | 4 5 3 5 | 2:h~q qr | 1:h 2:h | 3:q. 4:e 5:q qr | 6:h 7:h | 1':q. 2':e 3':q qr | 3':h. 2':q | 1':h. 6:q | 5:w | 1:q qr hr",
     "tempo": { "open": 60, "target": 72 },
@@ -50,8 +50,8 @@
   "prerequisites": [],
   "selfCheck": [
     {
-      "en": "I breathed at the marks and wherever else I needed to.",
-      "tr": "İşaretlerde ve ihtiyaç duyduğum her yerde nefes aldım."
+      "en": "I breathed at the mark and wherever else I needed to.",
+      "tr": "İşarette ve ihtiyaç duyduğum her yerde nefes aldım."
     },
     {
       "en": "The slurred notes stayed connected, with no gaps.",
