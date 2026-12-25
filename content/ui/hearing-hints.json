@@ -3,8 +3,8 @@
   "messages": [
     {
       "id": "hearingHintPermission",
-      "en": "Microphone access is off, so I can't hear you. You can allow it in Settings.",
-      "tr": "Mikrofon erişimi kapalı, bu yüzden seni duyamıyorum. Ayarlar’dan izin verebilirsin."
+      "en": "Microphone access is off, so I can't hear you. You can allow it in the phone's settings.",
+      "tr": "Mikrofon erişimi kapalı, bu yüzden seni duyamıyorum. Telefonun ayarlarından izin verebilirsin."
     },
     {
       "id": "hearingHintMicMode",

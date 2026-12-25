@@ -263,8 +263,8 @@
     },
     {
       "id": "openSettings",
-      "en": "Open Settings",
-      "tr": "Ayarları aç"
+      "en": "Open phone settings",
+      "tr": "Telefon ayarlarını aç"
     },
     {
       "id": "phaseIdle",
@@ -288,8 +288,8 @@
     },
     {
       "id": "phaseDeniedPermanent",
-      "en": "Microphone access is off. You can allow it in Settings.",
-      "tr": "Mikrofon erişimi kapalı. Ayarlar’dan izin verebilirsin."
+      "en": "Microphone access is off. You can allow it in the phone's settings.",
+      "tr": "Mikrofon erişimi kapalı. Telefonun ayarlarından izin verebilirsin."
     },
     {
       "id": "phaseUnsupported",

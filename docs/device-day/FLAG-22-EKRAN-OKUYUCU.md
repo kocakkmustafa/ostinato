@@ -34,7 +34,7 @@ Durum: **KONTROL LİSTESİ, boş.** Kaynak: FLAG-CHECKLIST #22 (`docs/yula-execu
 | 11 | Sonuç ekranı (`practice/loop/practice_result_screen.dart`) | Özet sayılar ve rozetler okunuyor (rozet `semanticLabel`); bir önerilen sonraki adım düğme olarak okunuyor; geri düğmesi etiketli | [ ] | [ ] | |
 | 12 | Kendi kaydını dinle (`practice/own_recording/own_take_player.dart`) | **Dinle / Duraklat** düğmesi okunuyor ve durumu (çalıyor/durdu) değişince yeni etiket duyuruluyor; başlık okunuyor. Bu dosyada ayrı semantik yok: varsayılan düğme etiketi yeterli mi, cihazda bak | [ ] | [ ] | |
 | 13 | Ayarlar (`screens/settings_screen.dart`) | Kartlar sırayla; "kendi kaydım" anahtarı durumu (açık/kapalı) ile okunuyor; Hesap düğmesi etiketli | [ ] | [ ] | |
-| 14 | Akort (`tuner/tuner_screen.dart`) | Çalgı ve ayar seçici (`SegmentedButton`) durumla okunuyor; **Başlat/Durdur** düğmesi; kalıcı redde "Ayarları aç" | [ ] | [ ] | |
+| 14 | Akort (`tuner/tuner_screen.dart`) | Çalgı ve ayar seçici (`SegmentedButton`) durumla okunuyor; **Başlat/Durdur** düğmesi; kalıcı redde "Telefon ayarlarını aç" | [ ] | [ ] | |
 
 ## Genel gözlemler
 

@@ -50,8 +50,8 @@
    "tr": "Kulaklık önerilir, zorunlu değil. Bluetooth kulaklık gecikme ekler: onunla gecikmeyi ayrıca ölç."
   },
   {
-   "en": "If Sound Recognition is on (Settings › Accessibility), turn it off while you practise; it can take the microphone.",
-   "tr": "Ses Tanıma açıksa (Ayarlar › Erişilebilirlik), pratik sırasında kapat; mikrofonu kullanabilir."
+   "en": "If Sound Recognition is on (phone settings › Accessibility), turn it off while you practise; it can take the microphone.",
+   "tr": "Ses Tanıma açıksa (telefon ayarları › Erişilebilirlik), çalışırken kapat; mikrofonu meşgul edebilir."
   },
   {
    "en": "Ready",
@@ -138,8 +138,8 @@
    "tr": "Bluetooth"
   },
   {
-   "en": "Microphone access is off. You can allow it in Settings.",
-   "tr": "Mikrofon erişimi kapalı. Ayarlar’dan izin verebilirsin."
+   "en": "Microphone access is off. You can allow it in the phone's settings.",
+   "tr": "Mikrofon erişimi kapalı. Telefonun ayarlarından izin verebilirsin."
   },
   {
    "en": "The clicks could not be played. Try again.",
