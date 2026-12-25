@@ -201,6 +201,85 @@ void main() {
     expect(status, V1LessonStatus.drillPassed);
   });
 
+  // Contract §6.2: questions of level 3 and 4 need 85 %, so these three ask for
+  // more than the 80 % of the drill.
+  const own = {'gtr-s3-m14-09': 9, 'gtr-s4-m15-05': 6, 'gtr-s4-m16-04': 6};
+
+  test('no lesson but these three asks for another number than 80 %', () {
+    final other = <String, int>{};
+    for (final file in Directory('content/v1').listSync(recursive: true)) {
+      if (file is! File || !file.path.endsWith('.json')) continue;
+      final json = jsonDecode(file.readAsStringSync());
+      if (json is! Map<String, dynamic> || json['practice'] == null) continue;
+      // Voice and piano questions have pages of their own.
+      final l = V1Lesson.fromJson(json);
+      if (l.id.startsWith('voc') || l.id.startsWith('pno')) continue;
+      final asked = l.practice.anyDrill;
+      if (asked == null || !supportsDrill(asked)) continue;
+      final questions = generateDrill(asked, seed: 1);
+      final need = l.practice.pass.minCorrect;
+      expect(need ?? 1, lessThanOrEqualTo(questions.length), reason: l.id);
+      if (need != null && need != DrillSession(questions).needed) {
+        other[l.id] = need;
+      }
+      // What is applied is no less than the level asks; the lesson check in Rust
+      // (`check/target.rs`) allows one miss in a set of more than five.
+      final n = questions.length, share = l.level < 3 ? .8 : .85;
+      final level = (n * share - 1e-9).ceil();
+      expect(
+        need ?? DrillSession(questions).needed,
+        greaterThanOrEqualTo(n > 5 && level > n - 1 ? n - 1 : level),
+        reason: l.id,
+      );
+    }
+    expect(other, own);
+  });
+
+  for (final MapEntry(key: id, value: need) in own.entries) {
+    testWidgets('$id: its own number is applied and shown', (tester) async {
+      _tall(tester);
+      final l = V1CourseCatalog([lesson(id)]).lesson(id)!;
+      final checks = _Checks();
+      await tester.pumpWidget(
+        practiceHost(V1LessonReaderScreen(lesson: l, checks: checks)),
+      );
+      await tester.pumpAndSettle();
+      final start = find.byKey(const Key('v1-reader-drill'));
+      await tester.ensureVisible(start);
+      await tester.tap(start);
+      await tester.pumpAndSettle();
+      final session = tester
+          .state<DrillScreenState>(find.byType(DrillScreen))
+          .session;
+      final total = session.total;
+      // One first try less than the lesson asks for: 80 % would let it pass.
+      var other = total - need + 1;
+      expect(total - other, greaterThanOrEqualTo((total * .8).ceil()));
+      while (!session.finished) {
+        final q = session.current;
+        final option = other-- > 0
+            ? (q.answer + 1) % q.options.length
+            : q.answer;
+        final key = find.byKey(Key('drill-option-$option'));
+        await tester.ensureVisible(key);
+        await tester.tap(key);
+        await tester.pump();
+        final next = find.byKey(const Key('drill-next'));
+        await tester.ensureVisible(next);
+        await tester.tap(next);
+        await tester.pumpAndSettle();
+      }
+      expect(
+        tester.widget<Text>(find.byKey(const Key('drill-score'))).data,
+        '${need - 1} of $total matched on the first try. Passing needs $need.',
+      );
+      expect(find.text(DrillCopy.notYet.$1), findsOneWidget);
+      await tester.tap(find.byKey(const Key('drill-back')));
+      await tester.pumpAndSettle();
+      expect(checks.checks, isEmpty);
+    });
+  }
+
   testWidgets('reader: a Rust drill without the bridge keeps the "coming soon" banner', (
     tester,
   ) async {

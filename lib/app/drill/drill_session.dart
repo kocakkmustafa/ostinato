@@ -5,7 +5,11 @@ import 'drill_generator.dart';
 /// "mixed-up queue"); that second try teaches but never changes the score.
 /// No time score (lesson guide §3).
 final class DrillSession {
-  DrillSession(List<DrillQuestion> questions, {this.passShare = 0.8})
+  DrillSession(
+    List<DrillQuestion> questions, {
+    this.passShare = 0.8,
+    this.minCorrect,
+  })
     : _queue = List.of(questions),
       questionCount = questions.length,
       total = questions.fold(0, (sum, q) => sum + q.points) {
@@ -13,6 +17,9 @@ final class DrillSession {
   }
 
   final double passShare;
+
+  /// The lesson's own number (`pass.minCorrect`); null = [passShare].
+  final int? minCorrect;
   final int questionCount;
 
   /// Answers in the first pass: one per question, one per step of an order.
@@ -41,8 +48,9 @@ final class DrillSession {
   /// queues a second try, so ask after [choose]).
   bool get onLast => _position == _queue.length - 1;
 
-  /// Questions needed to pass (80% of the first pass, rounded up).
-  int get needed => (total * passShare - 1e-9).ceil();
+  /// Questions needed to pass: the lesson's number, or 80% of the first pass,
+  /// rounded up.
+  int get needed => minCorrect ?? (total * passShare - 1e-9).ceil();
   bool get passed => finished && matched >= needed;
 
   void choose(int option) {
