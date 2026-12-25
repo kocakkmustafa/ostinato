@@ -95,30 +95,6 @@ void main() {
       });
     }
 
-    test('a trial build says which judge answered each note', () async {
-      final lines = <String>[];
-      var asked = 0;
-      final j = RustFirstJudge(
-        rust: (r) => asked++ == 0 ? _good(r) : throw StateError('no library'),
-        dart: _dart,
-        log: lines.add,
-      );
-      for (var i = 0; i < 4; i++) {
-        await j.analyze(request);
-      }
-      expect(lines, [
-        '$_define rust',
-        '$_define dart, 1 so far',
-        '$_define dart, 2 so far',
-        '$_define dart, 3 so far, bridge closed',
-      ]);
-      // The app's own one is silent without the define, so in every release.
-      expect(
-        File('lib/app/practice/loop/rust_first_judge.dart').readAsStringSync(),
-        contains('log: kRustJudgeTrial ? debugPrint : null,'),
-      );
-    });
-
     test('single failures between good answers do not close it', () async {
       var asked = 0;
       final j = RustFirstJudge(

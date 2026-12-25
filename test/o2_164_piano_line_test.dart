@@ -213,7 +213,9 @@ void main() {
       r'\b(PianoTaskScreen|PianoReadingLines|makePianoLine)\(',
     );
     final method = RegExp(r'^  (?:void|Future<\S+) \w+\(', multiLine: true);
-    final ways = <String>{};
+    // A list, not a set: also a second way in the same file has to be read by
+    // somebody and written down here.
+    final ways = <String>[];
     for (final f in Directory('lib').listSync(recursive: true)) {
       if (f is! File || !f.path.endsWith('.dart')) continue;
       // The pages themselves are only reached through the ways found here.
@@ -230,12 +232,12 @@ void main() {
         );
       }
     }
-    expect(ways, {
+    expect(ways..sort(), [
       'lib/app/practice/loop/v1_lesson_reader_screen.dart PianoReadingLines',
       'lib/app/practice/loop/v1_lesson_reader_screen.dart PianoTaskScreen',
       'lib/app/test_flow/test_flow_screen.dart PianoTaskScreen',
       'lib/app/test_flow/test_flow_screen.dart makePianoLine',
-    });
+    ]);
   });
 
   test('the page says "synthesizer" while it plays the synthesizer', () {

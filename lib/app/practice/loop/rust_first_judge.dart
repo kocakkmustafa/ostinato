@@ -1,8 +1,7 @@
 // O2-168: the Rust judge first, the Dart judge behind it. Whatever goes wrong
 // at the bridge (missing library, error, panic, no answer) the learner gets
 // the Dart answer for that note. Closed by `ostinatoRustNoteJudge`.
-// Nothing here stores or sends anything. Only a trial build logs which judge
-// answered (never a release build), so that the trial can be believed.
+// Nothing here logs, stores or sends anything.
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
@@ -18,9 +17,7 @@ const bool kRustJudgeTrial =
 
 /// One for the whole app: a bridge that failed is not asked again in the next
 /// practice either. Made only when the choice is open.
-final RustFirstJudge _shared = RustFirstJudge(
-  log: kRustJudgeTrial ? debugPrint : null,
-);
+final RustFirstJudge _shared = RustFirstJudge();
 
 /// The judge for the live controller: null means its own Dart judge.
 NoteAnalyzer? rustFirstAnalyzer({
@@ -33,7 +30,6 @@ final class RustFirstJudge {
         judgeNoteInRustOffMain,
     NoteAnalyzer dart = analyzeOffMain,
     this.answerLimit = const Duration(seconds: 1),
-    this.log,
   }) : _rust = rust,
        _dart = dart;
 
@@ -47,9 +43,6 @@ final class RustFirstJudge {
   /// "Wait for me" looks back 1.5 s, less the 0.2 s a verdict needs; a wait
   /// longer than this could lose a note that was played meanwhile.
   final Duration answerLimit;
-
-  /// Trial builds only: one line per note, which judge answered it.
-  final void Function(String line)? log;
 
   int _failuresInARow = 0;
   int _fallbacks = 0;
@@ -69,7 +62,6 @@ final class RustFirstJudge {
           r,
         ).timeout(answerLimit, onTimeout: () => throw const _NoAnswer());
         _failuresInARow = 0;
-        log?.call('OSTINATO_RUST_JUDGE rust');
         return a.answer;
       } on _NoAnswer {
         // One stuck call must not make every later note wait. Also after a
@@ -80,10 +72,6 @@ final class RustFirstJudge {
       }
     }
     _fallbacks++;
-    log?.call(
-      'OSTINATO_RUST_JUDGE dart, $_fallbacks so far'
-      '${_closed ? ', bridge closed' : ''}',
-    );
     return _dart(r);
   }
 }
