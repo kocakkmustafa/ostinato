@@ -61,7 +61,7 @@ Beklenti koddan çıkarılmıştır; cihazda aynen gözlenir.
 | Ekran | Dosya | Reddedince beklenen | Kalıcı reddedince beklenen |
 |---|---|---|---|
 | Pratik | `lib/app/practice/loop/practice_loop_screen.dart` (`practice-start`, `_begin`, `_failureText`) | Pratik "başarısız" aşamasına geçer (`_fail('permission')`); "mikrofon erişimi kapalı" bildirimi (`practice-failure`); **Başlat** düğmesi etkin kalır (yalnız 3 sn'lik önizlemede pasif) | Aynı bildirim; "Ayarlar'ı aç" düğmesi bu ekranda **kodda yok** (yalnız metin "Ayarlar'dan izin verebilirsin"). Cihazda böyle mi: **doğrulanacak** |
-| Akort | `lib/app/tuner/tuner_screen.dart` (`tuner-start-stop`, satır 339-353; "Telefon ayarlarını aç" düğmesi 355-357) | `permissionDenied` aşaması; "izin verilmedi, dersler mikrofonsuz çalışır, istersen yeniden dene" metni (`TunerCopy.phaseDenied`); **Başlat** yeniden etkin (`canStart`) | `permissionDeniedPermanent`; "Ayarlar'da kapalı" metni ve **Ayarları aç** düğmesi (`openAppSettings`) |
+| Akort | `lib/app/tuner/tuner_screen.dart` (`tuner-start-stop`, satır 339-353; "Telefon ayarlarını aç" düğmesi 355-357) | `permissionDenied` aşaması; "izin verilmedi, dersler mikrofonsuz çalışır, istersen yeniden dene" metni (`TunerCopy.phaseDenied`); **Başlat** yeniden etkin (`canStart`) | `permissionDeniedPermanent`; "Ayarlar'da kapalı" metni ve **Telefon ayarlarını aç** düğmesi (`openAppSettings`) |
 
 Cihaz günü kontrol listesi (her cihazda, iOS + Android):
 
