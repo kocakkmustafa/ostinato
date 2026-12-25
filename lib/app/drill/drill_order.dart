@@ -8,12 +8,18 @@ import '../design/text_row.dart';
 import '../ui_copy.dart';
 import 'drill_copy.dart';
 
-/// The text of a care step, with the moment it belongs to.
+/// The text of a step: caring for the guitar (with the moment it belongs to)
+/// or mapping a new piano piece.
 UiCopy careStepCopy(String step) => switch (step) {
   'wipe_strings' => DrillCopy.careWipe,
   'loosen_strings_for_travel' => DrillCopy.careLoosen,
   'case' => DrillCopy.careCase,
   'humidity' => DrillCopy.careHumidity,
+  'key_and_time_signature' => DrillCopy.mapKeyAndTime,
+  'hand_positions' => DrillCopy.mapHands,
+  'sections' => DrillCopy.mapSections,
+  'hardest_bars' => DrillCopy.mapHardest,
+  'practice_order' => DrillCopy.mapOrder,
   _ => DrillCopy.careTuning,
 };
 

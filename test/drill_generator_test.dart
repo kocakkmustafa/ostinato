@@ -170,8 +170,8 @@ void main() {
       expect(() => generateDrill(drill, seed: 1), throwsUnsupportedError);
     }
     // K8 opened the hand diagram for guitar finger numbers (gtr-s1-m01-03,
-    // test/k8_camera_lesson_test.dart); piano numbers (thumb = 1) stay
-    // closed.
+    // test/k8_camera_lesson_test.dart). Piano numbers (thumb = 1) need their
+    // fingers and hands named (test/piano_drill_sets_test.dart).
     expect(
       supportsDrill(
         const V1Drill('diagram_match', 6, {
@@ -181,8 +181,8 @@ void main() {
       ),
       isFalse,
     );
-    // The keyboard opens only for scale steps (ear-s2-m05-01); other
-    // keyboard sets stay closed.
+    // The keyboard opens for scale steps (ear-s2-m05-01) and the sets of the
+    // piano course; others stay closed.
     expect(
       supportsDrill(
         const V1Drill('diagram_match', 4, {

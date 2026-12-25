@@ -5,6 +5,8 @@ import 'drill_dictation.dart';
 import 'drill_sound.dart';
 import 'drill_theory.dart';
 
+part 'drill_generator_piano.dart';
+
 /// F2.6 — drill questions generated at run time from `practice.drill.params`
 /// (lesson guide §3: the file carries no answer key). Pure Dart and seeded:
 /// the same drill and seed give the same questions, so a test can replay a
@@ -141,6 +143,35 @@ enum DrillPromptKind {
 
   /// "What is the highlighted sign?" on a chord chart.
   chartSign,
+
+  // The nine piano lessons (`drill_generator_piano.dart`).
+
+  /// "Tap the {note} key"; the options are the numbered keys of the drawing.
+  keyTap,
+
+  /// "Which name fits the marked key?" (a black key)
+  keyName,
+
+  /// "Which finger plays the marked key?" in a scale, for one hand.
+  scaleFinger,
+
+  /// The reverse: "Tap the key that finger {n} plays."
+  scaleKey,
+
+  /// "What is the number of the marked finger?" on either hand, thumb = 1.
+  handFinger,
+
+  /// "Which chord symbol stands for these notes?"
+  symbolOfNotes,
+
+  /// "What is the highlighted sign?" on a staff with repeats.
+  staffSign,
+
+  /// The sustain pedal and its marks (`v0` = the item asked).
+  pedalFact,
+
+  /// Heard without and with pedal: which fits the passage (`v0`)?
+  pedalChoice,
 }
 
 /// O2-143: what a question of `rust_drills.dart` draws.
@@ -163,6 +194,33 @@ final class GuitarPartsFigure extends DrillFigure {
 final class ChordChartFigure extends DrillFigure {
   const ChordChartFigure(this.sign);
   final String sign;
+}
+
+/// A part of the piano keyboard, seen from above.
+final class KeyboardFigure extends DrillFigure {
+  const KeyboardFigure({
+    required this.first,
+    required this.whites,
+    this.marked,
+    this.scale = const [],
+    this.choices = const [],
+    this.numbered = true,
+  });
+
+  /// MIDI of the white key on the left, and how many white keys there are.
+  final int first, whites;
+
+  /// The key the question is about, or null.
+  final int? marked;
+
+  /// Every key of the scale the question is about.
+  final List<int> scale;
+
+  /// The keys to choose from, one per option.
+  final List<int> choices;
+
+  /// The choices carry the numbers 1, 2, 3 …, else a plain mark.
+  final bool numbered;
 }
 
 enum DrillEntryKind { rhythm, melody }
@@ -243,7 +301,11 @@ final class DrillStaff {
     this.bars = 0,
     this.doubleBarEnd = false,
     this.highlight,
+    this.sign,
   });
+
+  /// A line with repeats: the one of [staffSignNames] to draw and highlight.
+  final String? sign;
 
   /// `4/4` drawn after the clef, or null.
   final String? timeSignature;
@@ -299,7 +361,12 @@ final class DrillQuestion {
     this.finger,
     this.figure,
     this.order = const [],
+    this.hand,
   });
+
+  /// `right` or `left`: the hand a piano question is about; [finger] is then
+  /// the piano's number, 1 thumb … 5 little.
+  final String? hand;
 
   final DrillPromptKind kind;
 
@@ -490,6 +557,7 @@ const Map<String, MatchSet> matchSets = {
 /// Whether this build can run [drill] (guitar fretboard sets only for
 /// `major_scale_steps`; keyboard diagrams come with the ear course).
 bool supportsDrill(V1Drill drill) {
+  if (_pianoSet(drill) != null) return true;
   final p = drill.params;
   switch (drill.type) {
     case 'tempo_compare' || 'pitch_direction' || 'same_different':
@@ -572,7 +640,9 @@ List<DrillQuestion> generateDrill(V1Drill drill, {required int seed}) {
     throw UnsupportedError('Drill not in this build: ${drill.type}');
   }
   final g = _Gen(drill.params, math.Random(seed));
+  final piano = _pianoSet(drill);
   final make = switch (switch (drill.type) {
+    _ when piano != null => piano,
     'ordering' => 'twelve_bar_blues',
     'tempo_compare' ||
     'pitch_direction' ||
@@ -629,6 +699,14 @@ List<DrillQuestion> generateDrill(V1Drill drill, {required int seed}) {
     'roman_numeral_chords' => g.roman,
     'seventh_chord_spelling' => g.seventh,
     'twelve_bar_blues' => g.blues,
+    'white_key_names' => g.whiteKey,
+    'black_key_names' => g.blackKey,
+    'piano_finger_numbers' => g.pianoFinger,
+    'scale_fingerings' => g.scaleFingering,
+    'chord_symbols' => g.chordSymbols,
+    'staff_signs' => g.staffSign,
+    'sustain_pedal' => g.pedalFact,
+    'pedal_or_dry' => g.pedalChoice,
     _ => throw StateError('unreachable'),
   };
   final out = <DrillQuestion>[];
@@ -652,6 +730,9 @@ List<DrillQuestion> generateDrill(V1Drill drill, {required int seed}) {
 bool _repeats(DrillQuestion last, DrillQuestion q, bool textMatch) {
   if (textMatch) {
     return last.values['v0'] == q.values['v0'];
+  }
+  if (_pianoSubject(q) case final subject?) {
+    return subject == _pianoSubject(last);
   }
   return last.kind == q.kind &&
       last.expected == q.expected &&
@@ -717,6 +798,9 @@ final class _Gen {
   final math.Random rng;
 
   /// Open strings asked so far (`openString`).
+  /// What is left of a piano set that is dealt out once each.
+  final _bag = <String>[];
+
   final _asked = <int>[];
 
   T pick<T>(List<T> xs) => xs[rng.nextInt(xs.length)];

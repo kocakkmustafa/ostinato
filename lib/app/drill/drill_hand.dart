@@ -5,15 +5,23 @@ import '../app_theme.dart';
 /// K8 fretting-hand diagram: a palm with the thumb and four fingers, one
 /// finger filled with the primary colour and dotted (the mark reads without
 /// colour too). No numbers are drawn: the number is the question.
+///
+/// It is a left hand as its owner sees it, thumb on the right; [mirrored]
+/// makes it the right hand.
 class DrillHandPainter extends CustomPainter {
-  DrillHandPainter({required this.marked, required this.palette});
+  DrillHandPainter({
+    required this.marked,
+    required this.palette,
+    this.mirrored = false,
+  });
 
-  /// 1 index … 4 little.
+  /// 0 thumb, 1 index … 4 little.
   final int marked;
+  final bool mirrored;
   final OstinatoPalette palette;
 
   // Finger centre x (share of width) and length (share of height), index to
-  // little; the thumb sits on the right, as a left hand seen from the front.
+  // little; the thumb sits on the right, as a left hand seen from its back.
   static const _x = [0.62, 0.48, 0.34, 0.22];
   static const _len = [0.50, 0.56, 0.52, 0.40];
 
@@ -21,6 +29,12 @@ class DrillHandPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final w = size.width;
     final h = size.height;
+    canvas.save();
+    if (mirrored) {
+      canvas
+        ..translate(w, 0)
+        ..scale(-1, 1);
+    }
     final fill = Paint()..color = palette.controlSurface;
     final edge = Paint()
       ..color = palette.outline
@@ -50,9 +64,16 @@ class DrillHandPainter extends CustomPainter {
       ..translate(thumbBase.dx, thumbBase.dy)
       ..rotate(0.75)
       ..translate(-thumbBase.dx, -thumbBase.dy)
-      ..drawRRect(thumb, fill)
-      ..drawRRect(thumb, edge)
-      ..restore();
+      ..drawRRect(thumb, marked == 0 ? mark : fill)
+      ..drawRRect(thumb, edge);
+    if (marked == 0) {
+      canvas.drawCircle(
+        Offset(thumbBase.dx, thumb.top + fingerW * 0.7),
+        fingerW * 0.22,
+        Paint()..color = palette.onPrimary,
+      );
+    }
+    canvas.restore();
 
     final palm = RRect.fromRectAndRadius(
       Rect.fromLTRB(w * 0.15, palmTop, w * 0.70, h * 0.96),
@@ -80,9 +101,12 @@ class DrillHandPainter extends CustomPainter {
         );
       }
     }
+    canvas.restore();
   }
 
   @override
   bool shouldRepaint(DrillHandPainter old) =>
-      old.marked != marked || old.palette != palette;
+      old.marked != marked ||
+      old.mirrored != mirrored ||
+      old.palette != palette;
 }

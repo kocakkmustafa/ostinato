@@ -12,7 +12,7 @@ content/ui/crash-report.json 3
 
 content/ui/device-accuracy.json 2
 
-content/ui/drill.json 196
+content/ui/drill.json 258
 
 content/ui/ear-review-due.json 1
 

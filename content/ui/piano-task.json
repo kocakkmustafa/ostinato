@@ -59,12 +59,12 @@
     {
       "id": "goesAwayKeyboard",
       "en": "If the keyboard disconnects while you play, the run stops and nothing is judged. The app doesn't switch to the microphone by itself.",
-      "tr": "Çalarken klavyenin bağlantısı koparsa deneme durur ve hiçbir şey değerlendirilmez. Uygulama kendiliğinden mikrofona geçmez."
+      "tr": "Çalarken klavyenin bağlantısı koparsa tur durur ve hiçbir şey değerlendirilmez. Uygulama kendiliğinden mikrofona geçmez."
     },
     {
       "id": "goesAwayMicrophone",
       "en": "If the microphone stops while you play, the run ends and nothing is judged.",
-      "tr": "Çalarken mikrofon durursa deneme biter ve hiçbir şey değerlendirilmez."
+      "tr": "Çalarken mikrofon durursa tur biter ve hiçbir şey değerlendirilmez."
     },
     {
       "id": "notConnected",
@@ -129,12 +129,12 @@
     {
       "id": "keyboardLost",
       "en": "The keyboard has disconnected. The run stopped and nothing was judged.",
-      "tr": "Klavyenin bağlantısı koptu. Deneme durdu, hiçbir şey değerlendirilmedi."
+      "tr": "Klavyenin bağlantısı koptu. Tur durdu, hiçbir şey değerlendirilmedi."
     },
     {
       "id": "interrupted",
       "en": "The run was interrupted and nothing was judged. You can start again.",
-      "tr": "Deneme yarıda kesildi, hiçbir şey değerlendirilmedi. Yeniden başlayabilirsin."
+      "tr": "Tur yarıda kesildi, hiçbir şey değerlendirilmedi. Yeniden başlayabilirsin."
     },
     {
       "id": "noMicrophone",
@@ -149,7 +149,7 @@
     {
       "id": "resultTitle",
       "en": "This run",
-      "tr": "Bu deneme"
+      "tr": "Bu tur"
     },
     {
       "id": "judgedBy",
@@ -239,7 +239,7 @@
     {
       "id": "micOpen",
       "en": "The microphone is open only from Start to the end of the run.",
-      "tr": "Mikrofon yalnız Başlat’tan denemenin sonuna kadar açıktır."
+      "tr": "Mikrofon yalnız Başlat’tan turun sonuna kadar açıktır."
     },
     {
       "id": "waiting",

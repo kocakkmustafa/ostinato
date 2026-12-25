@@ -34,11 +34,11 @@ abstract final class PianoCopy {
   );
   static const UiCopy goesAwayKeyboard = (
     'If the keyboard disconnects while you play, the run stops and nothing is judged. The app doesn\'t switch to the microphone by itself.',
-    'Çalarken klavyenin bağlantısı koparsa deneme durur ve hiçbir şey değerlendirilmez. Uygulama kendiliğinden mikrofona geçmez.',
+    'Çalarken klavyenin bağlantısı koparsa tur durur ve hiçbir şey değerlendirilmez. Uygulama kendiliğinden mikrofona geçmez.',
   );
   static const UiCopy goesAwayMicrophone = (
     'If the microphone stops while you play, the run ends and nothing is judged.',
-    'Çalarken mikrofon durursa deneme biter ve hiçbir şey değerlendirilmez.',
+    'Çalarken mikrofon durursa tur biter ve hiçbir şey değerlendirilmez.',
   );
   static const UiCopy notConnected = ('Not connected', 'Bağlı değil');
   static const UiCopy connect = ('Connect a keyboard', 'Klavye bağla');
@@ -63,11 +63,11 @@ abstract final class PianoCopy {
   static const UiCopy done = ('I\'m done', 'Bitirdim');
   static const UiCopy keyboardLost = (
     'The keyboard has disconnected. The run stopped and nothing was judged.',
-    'Klavyenin bağlantısı koptu. Deneme durdu, hiçbir şey değerlendirilmedi.',
+    'Klavyenin bağlantısı koptu. Tur durdu, hiçbir şey değerlendirilmedi.',
   );
   static const UiCopy interrupted = (
     'The run was interrupted and nothing was judged. You can start again.',
-    'Deneme yarıda kesildi, hiçbir şey değerlendirilmedi. Yeniden başlayabilirsin.',
+    'Tur yarıda kesildi, hiçbir şey değerlendirilmedi. Yeniden başlayabilirsin.',
   );
   static const UiCopy noMicrophone = (
     'Without microphone access the app can\'t hear the piano. You can still listen to the line and play along.',
@@ -77,7 +77,7 @@ abstract final class PianoCopy {
     'Without microphone access the click can\'t run. You can play without the click.',
     'Mikrofon izni olmadan klik çalışmaz. Klik olmadan çalabilirsin.',
   );
-  static const UiCopy resultTitle = ('This run', 'Bu deneme');
+  static const UiCopy resultTitle = ('This run', 'Bu tur');
   static const UiCopy judgedBy = ('Judged by: {v0}', 'Değerlendiren: {v0}');
   static const UiCopy rightKeys = (
     'Right keys: {v0} of {v1}',
@@ -136,7 +136,7 @@ abstract final class PianoCopy {
   );
   static const UiCopy micOpen = (
     'The microphone is open only from Start to the end of the run.',
-    'Mikrofon yalnız Başlat’tan denemenin sonuna kadar açıktır.',
+    'Mikrofon yalnız Başlat’tan turun sonuna kadar açıktır.',
   );
   static const UiCopy waiting = (
     'Waiting for this key: {v0}',

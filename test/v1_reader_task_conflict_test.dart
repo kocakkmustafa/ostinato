@@ -50,6 +50,34 @@ List<V1CourseLesson> _all() {
   ];
 }
 
+/// The lesson with questions no build can ask. The content has no such drill
+/// any more, but a newer lesson file can still meet an older app.
+V1CourseLesson _withUnknownDrill(V1CourseLesson l) {
+  final raw =
+      jsonDecode(
+            File(
+              'content/v1/${l.lesson.course}/${l.id}.json',
+            ).readAsStringSync(),
+          )
+          as Map<String, dynamic>;
+  ((raw['practice'] as Map)['drill'] as Map)['params'] = {'set': 'not_made'};
+  final lesson = V1Lesson.fromJson(raw);
+  final (availability, reason) = V1CourseCatalog.classify(lesson);
+  return V1CourseLesson(
+    lesson: lesson,
+    availability: availability,
+    reason: reason,
+    unitId: l.unitId,
+  );
+}
+
+/// The nine piano lessons that were closed until their drills were made.
+const _onceClosedOnlyD = ['pno-s2-m06-11', 'pno-s3-m12-01', 'pno-s3-m13-01'];
+const _onceClosedMixed = [
+  'pno-s1-m01-03', 'pno-s1-m01-05', 'pno-s1-m01-07', 'pno-s1-m04-07', //
+  'pno-s2-m08-10', 'pno-s3-m12-05',
+];
+
 bool _onlyD(V1CourseLesson l) =>
     l.lesson.practice.measurement.every((c) => c == 'D');
 bool _closedDrill(V1CourseLesson l) =>
@@ -93,20 +121,11 @@ void main() {
   setUpAll(prepareRootTranslations);
   final all = _all();
 
-  // The ids below are the lessons this fix is about; the counts are pinned so
-  // that any change to the set (new lesson, drill opened) breaks the test.
-  final onlyDClosed = [
-    for (final l in all)
-      if (_closedDrill(l) && _onlyD(l) && l.lesson.practice.anyDrill != null) l,
+  List<V1CourseLesson> closed(List<String> ids) => [
+    for (final id in ids) _withUnknownDrill(all.firstWhere((l) => l.id == id)),
   ];
-  final mixedClosed = [
-    for (final l in all)
-      if (_closedDrill(l) &&
-          !_onlyD(l) &&
-          l.lesson.practice.measurement.contains('D') &&
-          l.lesson.practice.anyDrill != null)
-        l,
-  ];
+  final onlyDClosed = closed(_onceClosedOnlyD);
+  final mixedClosed = closed(_onceClosedMixed);
 
   testWidgets('closed drill, D-only: no screen-question task, banner shown', (
     tester,
@@ -157,14 +176,19 @@ void main() {
   };
   const counts = {'Six': 6, '8': 8, '5': 5, '4': 4};
 
-  test('closed-drill lesson sets are pinned (3 D-only, 6 mixed)', () {
-    // O2-143 opened five guitar lessons: 7 - 4 = 3 and 7 - 1 = 6.
-    expect(onlyDClosed, hasLength(3));
-    expect(mixedClosed, hasLength(6));
+  test('no lesson has a closed drill; the nine here are made closed', () {
+    // 3 D-only and 6 mixed piano lessons were closed before their sets came.
     expect([
-      for (final l in [...onlyDClosed, ...mixedClosed])
-        if (l.lesson.course == 'voc') l.id,
+      for (final l in all)
+        if (_closedDrill(l) && l.lesson.practice.anyDrill != null) l.id,
     ], isEmpty);
+    for (final l in onlyDClosed) {
+      expect((_closedDrill(l), _onlyD(l)), (true, true), reason: l.id);
+    }
+    for (final l in mixedClosed) {
+      expect((_closedDrill(l), _onlyD(l)), (true, false), reason: l.id);
+      expect(l.lesson.practice.measurement, contains('D'), reason: l.id);
+    }
   });
 
   testWidgets('the 12 opened voice lessons: task shown, its number is right, '

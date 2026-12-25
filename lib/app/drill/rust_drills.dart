@@ -30,6 +30,15 @@ const Set<String> _careSteps = {
   'check_tuning',
 };
 
+/// The steps of the practice map in `pno-s2-m08-10`.
+const Set<String> _mapSteps = {
+  'key_and_time_signature',
+  'hand_positions',
+  'sections',
+  'hardest_bars',
+  'practice_order',
+};
+
 const Set<String> _chartSigns = {
   'repeat_start',
   'repeat_end',
@@ -72,7 +81,9 @@ _Request? _requestOf(V1Drill drill) {
       if (signs == null) return null;
       return (set: 'chart_symbols', pool: signs, keys: const []);
     case ('ordering', _, _):
-      final steps = _names(p['items'], _careSteps.contains);
+      final steps =
+          _names(p['items'], _careSteps.contains) ??
+          _names(p['items'], _mapSteps.contains);
       if (steps == null || steps.length != drill.count) return null;
       return (set: 'ordering', pool: steps, keys: const []);
     case ('triad_quality', _, _):

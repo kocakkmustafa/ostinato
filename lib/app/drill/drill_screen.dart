@@ -19,6 +19,7 @@ import 'drill_figures.dart';
 import 'drill_hand.dart';
 import 'drill_keyboard.dart';
 import 'drill_order.dart';
+import 'drill_piano_copy.dart';
 import 'drill_theory.dart';
 import 'drill_generator.dart';
 import '../practice/loop/reference_copy.dart';
@@ -325,6 +326,19 @@ class DrillScreenState extends State<DrillScreen> {
           ),
           const SizedBox(height: OstinatoSpace.md),
         ],
+        if (q.hand case final hand?)
+          Text(
+            uiText(
+              context,
+              hand == 'right' ? DrillCopy.handRight : DrillCopy.handLeft,
+            ),
+            key: const Key('drill-which-hand'),
+            style: hankenText(
+              size: OstinatoType.title,
+              weight: FontWeight.w600,
+              height: 1.35,
+            ),
+          ),
         Text(
           uiText(context, _promptCopy(q.kind), values: _values(context, q)),
           key: const Key('drill-prompt'),
@@ -341,12 +355,11 @@ class DrillScreenState extends State<DrillScreen> {
         if (q.staff case final staff?) ...[
           const SizedBox(height: OstinatoSpace.mdPlus),
           Semantics(
-            label: uiText(
-              context,
-              staff.clef == 'treble'
-                  ? DrillCopy.trebleClef
-                  : DrillCopy.bassClef,
-            ),
+            label: uiText(context, switch (staff) {
+              DrillStaff(:final sign?) => staffSignSeen(sign),
+              DrillStaff(clef: 'treble') => DrillCopy.trebleClef,
+              _ => DrillCopy.bassClef,
+            }),
             child: AspectRatio(
               aspectRatio: 2.4,
               child: CustomPaint(
@@ -379,9 +392,20 @@ class DrillScreenState extends State<DrillScreen> {
             child: SizedBox(
               width: OstinatoSize.figureWidth,
               height: OstinatoSize.figureHeight,
-              child: CustomPaint(
-                key: const Key('drill-hand'),
-                painter: DrillHandPainter(marked: finger, palette: palette),
+              child: Semantics(
+                label: q.hand == null
+                    ? null
+                    : uiText(context, pianoFingerCopy(finger)),
+                child: CustomPaint(
+                  key: const Key('drill-hand'),
+                  painter: DrillHandPainter(
+                    // A guitarist counts from the index finger, a pianist
+                    // from the thumb.
+                    marked: q.hand == null ? finger : finger - 1,
+                    mirrored: q.hand == 'right',
+                    palette: palette,
+                  ),
+                ),
               ),
             ),
           ),
@@ -426,6 +450,15 @@ class DrillScreenState extends State<DrillScreen> {
           ChordChartFigure(:final sign) => Padding(
             padding: const EdgeInsets.only(top: OstinatoSpace.mdPlus),
             child: ChordChart(sign: sign),
+          ),
+          final KeyboardFigure keyboard => Padding(
+            padding: const EdgeInsets.only(top: OstinatoSpace.mdPlus),
+            child: DrillKeyboard(
+              figure: keyboard,
+              expected: q.answer,
+              chosen: _s.chosen,
+              onChoose: (i) => setState(() => _s.choose(i)),
+            ),
           ),
           // The guitar's points are the answers, below.
           GuitarPartsFigure() || null => const SizedBox.shrink(),
@@ -533,7 +566,8 @@ class DrillScreenState extends State<DrillScreen> {
         children: [
           Expanded(
             child: Text(
-              _label(context, q, q.options[i]),
+              _optionText(context, q, i),
+              semanticsLabel: _optionSaid(context, q, i),
               style: hankenText(
                 size: OstinatoType.bodyPlus,
                 color: answered && !isExpected && !isChosen
@@ -550,6 +584,23 @@ class DrillScreenState extends State<DrillScreen> {
       ),
     );
   }
+
+  /// A numbered key is called by its number until it is answered.
+  String _optionText(BuildContext context, DrillQuestion q, int i) {
+    final label = _label(context, q, q.options[i]);
+    if (q.kind != DrillPromptKind.keyTap) return label;
+    final key = uiText(context, DrillCopy.keyN, values: {'v0': i + 1});
+    return _s.answered ? '$key · $label' : key;
+  }
+
+  /// The same for a screen reader, with the place of the key.
+  String? _optionSaid(BuildContext context, DrillQuestion q, int i) =>
+      switch (q.figure) {
+        KeyboardFigure(:final choices) when choices.isNotEmpty =>
+          '${_optionText(context, q, i)}. '
+              '${keyPlace(context, choices[i])}',
+        _ => null,
+      };
 
   Widget _result(BuildContext context) {
     final palette = OstinatoPalette.of(context);
@@ -675,6 +726,15 @@ class DrillScreenState extends State<DrillScreen> {
     DrillPromptKind.openString => DrillCopy.openString,
     DrillPromptKind.openStringAfter => DrillCopy.openStringAfter,
     DrillPromptKind.chartSign => DrillCopy.staffSymbol,
+    DrillPromptKind.keyTap ||
+    DrillPromptKind.keyName ||
+    DrillPromptKind.scaleFinger ||
+    DrillPromptKind.scaleKey ||
+    DrillPromptKind.handFinger ||
+    DrillPromptKind.symbolOfNotes ||
+    DrillPromptKind.staffSign ||
+    DrillPromptKind.pedalFact ||
+    DrillPromptKind.pedalChoice => pianoPromptCopy(_s.current),
   };
 
   /// Note names in values get the local name in Turkish (`C# (Do#)`).
@@ -695,6 +755,22 @@ class DrillScreenState extends State<DrillScreen> {
           DrillPromptKind.romanNumeral,
           'v0',
         ) => drillNoteName(context, e.value as String),
+        (DrillPromptKind.keyTap, 'v0') => drillNoteName(
+          context,
+          e.value as String,
+        ),
+        (DrillPromptKind.scaleFinger || DrillPromptKind.scaleKey, 'v0') =>
+          pianoScaleName(context, e.value as String),
+        (DrillPromptKind.symbolOfNotes, 'v0') => _notes(
+          context,
+          e.value as String,
+        ),
+        (DrillPromptKind.pedalFact, 'v0') =>
+          e.value == 'ped_mark' ? 'Ped.' : '*',
+        (DrillPromptKind.pedalChoice, 'v0') => uiText(
+          context,
+          pedalPassageCopy(e.value as String),
+        ),
         (DrillPromptKind.guitarPart, 'v0') => uiText(
           context,
           guitarPartCopy(e.value as String),
@@ -720,10 +796,17 @@ class DrillScreenState extends State<DrillScreen> {
     ),
     DrillPromptKind.noteAtFret ||
     DrillPromptKind.enharmonic ||
-    DrillPromptKind.pentatonicNote => drillNoteName(context, option),
-    DrillPromptKind.chordTones =>
-      option.split(' ').map((n) => drillNoteName(context, n)).join(' · '),
+    DrillPromptKind.pentatonicNote ||
+    DrillPromptKind.keyTap ||
+    DrillPromptKind.keyName ||
+    DrillPromptKind.scaleKey => drillNoteName(context, option),
+    DrillPromptKind.staffSign ||
+    DrillPromptKind.pedalFact ||
+    DrillPromptKind.pedalChoice => uiText(context, pianoAnswerCopy(option)),
+    DrillPromptKind.scaleFinger || DrillPromptKind.handFinger => option,
+    DrillPromptKind.chordTones => _notes(context, option),
     // Chord symbols (A7, Dmaj7) stay international.
+    DrillPromptKind.symbolOfNotes ||
     DrillPromptKind.romanNumeral ||
     DrillPromptKind.bluesLine ||
     DrillPromptKind.bluesBar => option,
@@ -833,6 +916,10 @@ class DrillScreenState extends State<DrillScreen> {
     DrillPromptKind.pitchContour =>
       option.split('-').map((w) => uiText(context, _heardWord(w))).join(' → '),
   };
+
+  /// `C E G` as "C · E · G", each with its local name.
+  String _notes(BuildContext context, String notes) =>
+      notes.split(' ').map((n) => drillNoteName(context, n)).join(' · ');
 
   /// "String 6 · E".
   String _stringLabel(BuildContext context, String string) {
