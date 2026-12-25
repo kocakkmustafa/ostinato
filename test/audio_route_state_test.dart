@@ -19,10 +19,13 @@ void main() {
       test('"$raw" → $expected', () => expect(mapIosPortType(raw), expected));
     });
 
-    test('an unrecognised iOS port type is unknown, not guessed as speaker', () {
-      expect(mapIosPortType('CarAudio'), AudioRoute.unknown);
-      expect(mapIosPortType(''), AudioRoute.unknown);
-    });
+    test(
+      'an unrecognised iOS port type is unknown, not guessed as speaker',
+      () {
+        expect(mapIosPortType('CarAudio'), AudioRoute.unknown);
+        expect(mapIosPortType(''), AudioRoute.unknown);
+      },
+    );
   });
 
   group('mapAndroidDeviceType — never guesses, unknown stays unknown', () {
@@ -36,7 +39,10 @@ void main() {
     };
 
     cases.forEach((raw, expected) {
-      test('"$raw" → $expected', () => expect(mapAndroidDeviceType(raw), expected));
+      test(
+        '"$raw" → $expected',
+        () => expect(mapAndroidDeviceType(raw), expected),
+      );
     });
 
     test('an unrecognised Android device type is unknown, not guessed', () {
@@ -45,24 +51,36 @@ void main() {
     });
   });
 
-  group('mapPlatformRouteTag — dispatches on the tag\'s own prefix, not the test host', () {
-    test('an "ios:" tag always goes through the iOS table, even on a macOS test host', () {
-      expect(mapPlatformRouteTag('ios:BluetoothHFP'), AudioRoute.bluetooth);
-      expect(mapPlatformRouteTag('ios:Speaker'), AudioRoute.speaker);
-    });
+  group(
+    'mapPlatformRouteTag — dispatches on the tag\'s own prefix, not the test host',
+    () {
+      test(
+        'an "ios:" tag always goes through the iOS table, even on a macOS test host',
+        () {
+          expect(mapPlatformRouteTag('ios:BluetoothHFP'), AudioRoute.bluetooth);
+          expect(mapPlatformRouteTag('ios:Speaker'), AudioRoute.speaker);
+        },
+      );
 
-    test('an "android:" tag always goes through the Android table', () {
-      expect(mapPlatformRouteTag('android:TYPE_WIRED_HEADSET'), AudioRoute.wiredHeadset);
-      expect(mapPlatformRouteTag('android:TYPE_BLUETOOTH_SCO'), AudioRoute.bluetooth);
-    });
+      test('an "android:" tag always goes through the Android table', () {
+        expect(
+          mapPlatformRouteTag('android:TYPE_WIRED_HEADSET'),
+          AudioRoute.wiredHeadset,
+        );
+        expect(
+          mapPlatformRouteTag('android:TYPE_BLUETOOTH_SCO'),
+          AudioRoute.bluetooth,
+        );
+      });
 
-    test('a missing separator is unknown, not a crash', () {
-      expect(mapPlatformRouteTag('BluetoothHFP'), AudioRoute.unknown);
-      expect(mapPlatformRouteTag(''), AudioRoute.unknown);
-    });
+      test('a missing separator is unknown, not a crash', () {
+        expect(mapPlatformRouteTag('BluetoothHFP'), AudioRoute.unknown);
+        expect(mapPlatformRouteTag(''), AudioRoute.unknown);
+      });
 
-    test('an unrecognised platform prefix is unknown', () {
-      expect(mapPlatformRouteTag('windows:Speakers'), AudioRoute.unknown);
-    });
-  });
+      test('an unrecognised platform prefix is unknown', () {
+        expect(mapPlatformRouteTag('windows:Speakers'), AudioRoute.unknown);
+      });
+    },
+  );
 }

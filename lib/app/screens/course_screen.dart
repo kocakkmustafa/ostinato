@@ -253,7 +253,9 @@ class _LessonRow extends StatelessWidget {
                     ),
                     decoration: BoxDecoration(
                       color: chipBg,
-                      borderRadius: BorderRadius.circular(OstinatoRadius.smMinus),
+                      borderRadius: BorderRadius.circular(
+                        OstinatoRadius.smMinus,
+                      ),
                     ),
                     child: Text(
                       switch (lesson.kind) {

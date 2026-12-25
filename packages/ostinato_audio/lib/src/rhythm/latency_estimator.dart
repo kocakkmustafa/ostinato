@@ -108,7 +108,10 @@ final class LoopbackLatencyEstimator {
   /// A short Hann-windowed tone burst; [hz] above the onset detector's
   /// analysis band (4 kHz) keeps it out of note detection.
   static Float64List click(
-      {required int sampleRate, double hz = 6000, double ms = 4, double peak = 0.5}) {
+      {required int sampleRate,
+      double hz = 6000,
+      double ms = 4,
+      double peak = 0.5}) {
     final n = (ms * sampleRate / 1000).round();
     final out = Float64List(n);
     for (var i = 0; i < n; i++) {

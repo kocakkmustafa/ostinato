@@ -44,9 +44,9 @@ void main() {
       test(condition, () {
         final detector = ChordDetector(templates: drillOnly);
         for (final entry in chords.entries) {
-          final reading =
-              detector.detect(played(entry.value, condition: condition),
-                  sampleRate: sampleRate);
+          final reading = detector.detect(
+              played(entry.value, condition: condition),
+              sampleRate: sampleRate);
           expect(reading, isNotNull,
               reason: '${entry.key} was refused under $condition');
           expect(reading!.chord.name, entry.key,
@@ -68,8 +68,12 @@ void main() {
 
   test('what is not a chord is refused, not guessed', () {
     const detector = ChordDetector();
-    for (final entry in {'single note': [40], 'bare interval': [40, 47]}.entries) {
-      expect(detector.detect(played(entry.value), sampleRate: sampleRate), isNull,
+    for (final entry in {
+      'single note': [40],
+      'bare interval': [40, 47]
+    }.entries) {
+      expect(
+          detector.detect(played(entry.value), sampleRate: sampleRate), isNull,
           reason: '${entry.key} produced a chord verdict');
     }
   });
@@ -80,7 +84,8 @@ void main() {
     // which is exactly the failure this refusal prevents.
     final short = SyntheticTone.chord(
         midiNotes: chords['E']!, sampleRate: sampleRate, seconds: 0.1);
-    expect(const ChromaAnalyzer().analyze(short, sampleRate: sampleRate), isNull);
+    expect(
+        const ChromaAnalyzer().analyze(short, sampleRate: sampleRate), isNull);
   });
 
   test('narrowing the template set widens the margin it is judged on', () {
@@ -124,7 +129,9 @@ void _openSetTests() {
   const windowSamples = 8820;
 
   List<double> chordOf(List<int> midi) => SyntheticTone.chord(
-      midiNotes: midi, sampleRate: sampleRate, seconds: 1.0,
+      midiNotes: midi,
+      sampleRate: sampleRate,
+      seconds: 1.0,
       strumSpreadSeconds: 0.025);
 
   // Sözlük DIŞI akorlar — Bb ve Bm ölçülmüş kurbanlar (M-O-67):
@@ -137,13 +144,15 @@ void _openSetTests() {
   };
 
   group('açık küme: aday geniş, kabul dar', () {
-    final detector = ChordDetector(
-        templates: ChordTemplate.all(), acceptedNames: drill);
+    final detector =
+        ChordDetector(templates: ChordTemplate.all(), acceptedNames: drill);
 
     for (final e in outOfVocabulary.entries) {
       test('${e.key} sözlük dışı → REDDEDİLİR, en yakın akora tamamlanmaz', () {
         final s = chordOf(e.value);
-        for (var i = 0; i + windowSamples <= s.length; i += windowSamples ~/ 2) {
+        for (var i = 0;
+            i + windowSamples <= s.length;
+            i += windowSamples ~/ 2) {
           final r = detector.detect(s.sublist(i, i + windowSamples),
               sampleRate: sampleRate);
           expect(r, isNull,
@@ -159,7 +168,9 @@ void _openSetTests() {
       test('${e.key} sözlükte → hâlâ TANINIR (ikiz)', () {
         final s = chordOf(e.value);
         var recognised = 0, windows = 0;
-        for (var i = 0; i + windowSamples <= s.length; i += windowSamples ~/ 2) {
+        for (var i = 0;
+            i + windowSamples <= s.length;
+            i += windowSamples ~/ 2) {
           windows++;
           final r = detector.detect(s.sublist(i, i + windowSamples),
               sampleRate: sampleRate);
@@ -173,4 +184,3 @@ void _openSetTests() {
     }
   });
 }
-

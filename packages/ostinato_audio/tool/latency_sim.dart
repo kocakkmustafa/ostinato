@@ -143,8 +143,14 @@ Map<String, Object?> trial({
 
   // 3–4. Detect, mask (M0), align.
   if (latHat == null) {
-    return {'arm': arm, 'cond': cond['name'], 'latMs': latMs, 'betaMs': betaMs,
-        'seed': seed, 'calHeard': false};
+    return {
+      'arm': arm,
+      'cond': cond['name'],
+      'latMs': latMs,
+      'betaMs': betaMs,
+      'seed': seed,
+      'calHeard': false
+    };
   }
   var onsets = const OnsetDetector().detect(rec, sampleRate: sr, tStartUs: 0);
   final predicted = [for (final t in beatTimes) (t + latHat) * 1e6 / sr];

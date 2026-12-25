@@ -331,9 +331,7 @@ void main() {
       'listen': find.byType(ReferenceListenBar),
     };
 
-    testWidgets('anahtar kapalı: rehberlerin hepsi görünür', (
-      tester,
-    ) async {
+    testWidgets('anahtar kapalı: rehberlerin hepsi görünür', (tester) async {
       await setView(tester);
       final channel = FakeAudioCaptureChannel();
       final audio = newAudio(channel);
@@ -355,11 +353,7 @@ void main() {
         final handle = tester.ensureSemantics();
         final channel = FakeAudioCaptureChannel();
         final audio = newAudio(channel);
-        final c = await pump(
-          tester,
-          audio: audio,
-          analyzer: clear,
-        );
+        final c = await pump(tester, audio: audio, analyzer: clear);
         await tester.tap(find.byKey(const Key('ghost-toggle')));
         await tester.pump();
         expect(
@@ -424,11 +418,7 @@ void main() {
         await setView(tester);
         final channel = FakeAudioCaptureChannel();
         final audio = newAudio(channel);
-        final c = await pump(
-          tester,
-          audio: audio,
-          analyzer: clear,
-        );
+        final c = await pump(tester, audio: audio, analyzer: clear);
         await tester.tap(find.byKey(const Key('ghost-toggle')));
         await tester.pump();
         for (var i = 0; i < 6; i++) {
@@ -480,11 +470,7 @@ void main() {
         await setView(tester);
         final channel = FakeAudioCaptureChannel();
         final audio = newAudio(channel);
-        final c = await pump(
-          tester,
-          audio: audio,
-          analyzer: clear,
-        );
+        final c = await pump(tester, audio: audio, analyzer: clear);
         await tester.tap(find.byKey(const Key('ghost-toggle')));
         await tester.pump();
         for (var i = 0; i < 6; i++) {

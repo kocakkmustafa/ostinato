@@ -20,7 +20,9 @@ void main() {
         RegExp('<!--.*?-->', dotAll: true),
         '',
       );
-      for (final element in RegExp('<[^>]*datatransport[^>]*>').allMatches(xml)) {
+      for (final element in RegExp(
+        '<[^>]*datatransport[^>]*>',
+      ).allMatches(xml)) {
         final flat = element[0]!.replaceAll(RegExp(r'\s+'), ' ');
         entries.add('${file.path}: $flat');
       }

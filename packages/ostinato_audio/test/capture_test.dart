@@ -11,7 +11,8 @@ void main() {
       expect(buf.snapshot(), [1, 2, 3]);
     });
 
-    test('push beyond capacity overwrites the oldest samples, not the newest', () {
+    test('push beyond capacity overwrites the oldest samples, not the newest',
+        () {
       final buf = AudioRingBuffer(capacitySamples: 4);
       buf.push([1, 2, 3, 4]);
       buf.push([5, 6]); // 1, 2 dışarı düşer
@@ -20,7 +21,8 @@ void main() {
       expect(buf.snapshot(), [3, 4, 5, 6]);
     });
 
-    test('a single push larger than capacity still leaves only the tail window', () {
+    test('a single push larger than capacity still leaves only the tail window',
+        () {
       final buf = AudioRingBuffer(capacitySamples: 3);
       buf.push([1, 2, 3, 4, 5]);
       expect(buf.snapshot(), [3, 4, 5]);
@@ -39,14 +41,17 @@ void main() {
       '(roadmap §7: "sıfırlanır" — bir sonraki oturumun örnekleri, önceki '
       'oturumun baytlarının üstüne DEĞİL, sıfırların üstüne yazılmalı)',
       () {
-        final buf = AudioRingBuffer(capacitySamples: 4)..push([0.1, 0.2, 0.3, 0.4]);
+        final buf = AudioRingBuffer(capacitySamples: 4)
+          ..push([0.1, 0.2, 0.3, 0.4]);
         expect(buf.debugRawBackingStoreForTest(), isNot(everyElement(0.0)));
         buf.clear();
         expect(buf.debugRawBackingStoreForTest(), everyElement(0.0));
       },
     );
 
-    test('after clear, a partial refill does not leak stale samples past the boundary', () {
+    test(
+        'after clear, a partial refill does not leak stale samples past the boundary',
+        () {
       final buf = AudioRingBuffer(capacitySamples: 4)..push([9, 9, 9, 9]);
       buf.clear();
       buf.push([0.5]);
@@ -54,11 +59,13 @@ void main() {
     });
 
     test('capacity must be positive', () {
-      expect(() => AudioRingBuffer(capacitySamples: 0), throwsA(isA<AssertionError>()));
+      expect(() => AudioRingBuffer(capacitySamples: 0),
+          throwsA(isA<AssertionError>()));
     });
   });
 
-  group('AudioSurfaceState — sealed, each state carries only what it can prove', () {
+  group('AudioSurfaceState — sealed, each state carries only what it can prove',
+      () {
     test('permission states are distinct types, not one flag', () {
       const AudioSurfaceState retriable = AudioPermissionDeniedRetriable();
       const AudioSurfaceState permanent = AudioPermissionDeniedPermanent();
@@ -97,7 +104,9 @@ void main() {
       await src.dispose();
     });
 
-    test('retriable denial reports the retriable state and never streams chunks', () async {
+    test(
+        'retriable denial reports the retriable state and never streams chunks',
+        () async {
       final src = FakeAudioSource()..permissionGranted = false;
       final states = <AudioSurfaceState>[];
       final chunks = <AudioChunk>[];
@@ -106,7 +115,8 @@ void main() {
       await src.start(sampleRate: 44100);
       src.pushChunk([0.1, 0.2]); // koşmuyor — sessizce düşmeli
       await pumpEventQueue();
-      expect(states, [isA<AudioStarting>(), isA<AudioPermissionDeniedRetriable>()]);
+      expect(states,
+          [isA<AudioStarting>(), isA<AudioPermissionDeniedRetriable>()]);
       expect(src.isRunning, isFalse);
       expect(chunks, isEmpty);
       await statusSub.cancel();
@@ -127,7 +137,9 @@ void main() {
       await src.dispose();
     });
 
-    test('an unsupported sample rate is named, not silently rounded to a supported one', () async {
+    test(
+        'an unsupported sample rate is named, not silently rounded to a supported one',
+        () async {
       final src = FakeAudioSource(supportedSampleRates: {44100, 48000});
       final states = <AudioSurfaceState>[];
       final sub = src.status.listen(states.add);
@@ -140,7 +152,8 @@ void main() {
       await src.dispose();
     });
 
-    test('chunks pushed while running carry monotonically advancing timestamps', () async {
+    test('chunks pushed while running carry monotonically advancing timestamps',
+        () async {
       final src = FakeAudioSource();
       final chunks = <AudioChunk>[];
       final sub = src.chunks.listen(chunks.add);
@@ -156,7 +169,8 @@ void main() {
       await src.dispose();
     });
 
-    test('a route change while streaming forces a return to Calibrating', () async {
+    test('a route change while streaming forces a return to Calibrating',
+        () async {
       final src = FakeAudioSource(initialRoute: AudioRoute.speaker);
       final states = <AudioSurfaceState>[];
       final sub = src.status.listen(states.add);
@@ -169,7 +183,9 @@ void main() {
       await src.dispose();
     });
 
-    test('a route change before start (not running) does not fabricate a status event', () async {
+    test(
+        'a route change before start (not running) does not fabricate a status event',
+        () async {
       final src = FakeAudioSource();
       final states = <AudioSurfaceState>[];
       final sub = src.status.listen(states.add);

@@ -39,7 +39,9 @@ void main() {
   // ── WCAG 2.2, göreli luminans (formülün kendisi standarttan).
   double channel(int c) {
     final double s = c / 255.0;
-    return s <= 0.03928 ? s / 12.92 : math.pow((s + 0.055) / 1.055, 2.4) as double;
+    return s <= 0.03928
+        ? s / 12.92
+        : math.pow((s + 0.055) / 1.055, 2.4) as double;
   }
 
   double luminance(Color c) =>
@@ -56,8 +58,14 @@ void main() {
   /// Alfayı zemine bindirir — "ekranda gerçekten oluşan renk".
   Color over(Color fg, Color bg) {
     final double a = fg.a;
-    int mix(double f, double b) => ((f * 255) * a + (b * 255) * (1 - a)).round();
-    return Color.fromARGB(255, mix(fg.r, bg.r), mix(fg.g, bg.g), mix(fg.b, bg.b));
+    int mix(double f, double b) =>
+        ((f * 255) * a + (b * 255) * (1 - a)).round();
+    return Color.fromARGB(
+      255,
+      mix(fg.r, bg.r),
+      mix(fg.g, bg.g),
+      mix(fg.b, bg.b),
+    );
   }
 
   /// Bir metin renginin, verilen TÜM zeminler arasındaki EN KÖTÜ oranı.
@@ -67,8 +75,14 @@ void main() {
 
   // ── Gerçek zemin yığınları. Hiçbiri elle yazılmış hex DEĞİL: hepsi temanın
   // kendi sabitlerinden türüyor, yani tema kayarsa kapı da kayar.
-  final Color glassLight = over(GlassCard.defaultGradient.first, OstinatoColors.shell);
-  final Color glassDark = over(GlassCard.defaultGradient.last, OstinatoColors.shell);
+  final Color glassLight = over(
+    GlassCard.defaultGradient.first,
+    OstinatoColors.shell,
+  );
+  final Color glassDark = over(
+    GlassCard.defaultGradient.last,
+    OstinatoColors.shell,
+  );
 
   final List<Color> lightSurfaces = <Color>[
     OstinatoColors.shell,
@@ -83,46 +97,66 @@ void main() {
     test('kicker (textMono) — uygulamadaki HER bölüm etiketi', () {
       // En pahalı kalem: "LOCKED" · "WHY IT IS LOCKED" · "WHAT WOULD OPEN IT"
       // · "THE MICROPHONE IS NOT WIRED" — dürüst hâlleri ADLANDIRAN metin.
-      expect(worst(OstinatoColors.textMono, lightSurfaces),
-          greaterThanOrEqualTo(aa));
+      expect(
+        worst(OstinatoColors.textMono, lightSurfaces),
+        greaterThanOrEqualTo(aa),
+      );
     });
 
     test('textFaint — kilitli dersin "yapabileceğin bir şey yok" dipnotu', () {
-      expect(worst(OstinatoColors.textFaint, lightSurfaces),
-          greaterThanOrEqualTo(aa));
+      expect(
+        worst(OstinatoColors.textFaint, lightSurfaces),
+        greaterThanOrEqualTo(aa),
+      );
     });
 
     test('textMuted', () {
-      expect(worst(OstinatoColors.textMuted, lightSurfaces),
-          greaterThanOrEqualTo(aa));
+      expect(
+        worst(OstinatoColors.textMuted, lightSurfaces),
+        greaterThanOrEqualTo(aa),
+      );
     });
 
     test('textBody ve ink — gövde metni', () {
-      expect(worst(OstinatoColors.textBody, lightSurfaces),
-          greaterThanOrEqualTo(aa));
-      expect(worst(OstinatoColors.ink, lightSurfaces), greaterThanOrEqualTo(aa));
-      expect(worst(OstinatoColors.inkSoft, lightSurfaces),
-          greaterThanOrEqualTo(aa));
+      expect(
+        worst(OstinatoColors.textBody, lightSurfaces),
+        greaterThanOrEqualTo(aa),
+      );
+      expect(
+        worst(OstinatoColors.ink, lightSurfaces),
+        greaterThanOrEqualTo(aa),
+      );
+      expect(
+        worst(OstinatoColors.inkSoft, lightSurfaces),
+        greaterThanOrEqualTo(aa),
+      );
     });
 
     test('warnInk — kadraj hatası / ışık yetersiz (DÜRÜST HÂLLER)', () {
       // Setup Check'in uyarı kartı: bu iki hâl kullanıcının en çok
       // karşılaşacağı başarısızlık yüzeyi.
-      expect(contrast(OstinatoColors.warnInk, const Color(0xFFFFECE2)),
-          greaterThanOrEqualTo(aa));
+      expect(
+        contrast(OstinatoColors.warnInk, const Color(0xFFFFECE2)),
+        greaterThanOrEqualTo(aa),
+      );
     });
 
     test('kamera sahnesinde beyaz metin — izin reddi / kamera yok', () {
       // Koyu gradyanın İKİ ucu da ölçülür.
       expect(
-          worst(const Color(0xFFFFFFFF),
-              <Color>[const Color(0xFF3A3348), const Color(0xFF241F2E)]),
-          greaterThanOrEqualTo(aa));
+        worst(const Color(0xFFFFFFFF), <Color>[
+          const Color(0xFF3A3348),
+          const Color(0xFF241F2E),
+        ]),
+        greaterThanOrEqualTo(aa),
+      );
     });
 
     test('birincil düğme — koyu zeminde beyaz etiket', () {
-      expect(contrast(const Color(0xFFFFFFFF), OstinatoColors.ink),
-          greaterThanOrEqualTo(aa));
+      expect(
+        contrast(const Color(0xFFFFFFFF), OstinatoColors.ink),
+        greaterThanOrEqualTo(aa),
+      );
     });
   });
 
@@ -140,18 +174,25 @@ void main() {
             .toList();
         // Başlık 22px w600 — WCAG "büyük metin" (≥18.66px bold) sınıfı,
         // eşik 3.0. Sınıfı BURAYA yazıyoruz ki gevşetme sessiz olmasın.
-        expect(worst(hue.ink, onCard), greaterThanOrEqualTo(3.0),
-            reason: '$name kart başlığı kendi gradyanında görünmüyor');
+        expect(
+          worst(hue.ink, onCard),
+          greaterThanOrEqualTo(3.0),
+          reason: '$name kart başlığı kendi gradyanında görünmüyor',
+        );
       });
     }
   });
 
   test('kapının kendisi çalışıyor mu — bilinen iki değerle sınandı', () {
     // Kapı, ölçtüğünü ölçtüğünü göstermeden kapı değildir.
-    expect(contrast(const Color(0xFF000000), const Color(0xFFFFFFFF)),
-        closeTo(21.0, 0.01));
-    expect(contrast(const Color(0xFF777777), const Color(0xFFFFFFFF)),
-        closeTo(4.48, 0.02));
+    expect(
+      contrast(const Color(0xFF000000), const Color(0xFFFFFFFF)),
+      closeTo(21.0, 0.01),
+    );
+    expect(
+      contrast(const Color(0xFF777777), const Color(0xFFFFFFFF)),
+      closeTo(4.48, 0.02),
+    );
   });
 
   group('çalgı tonu KÜÇÜK metin olarak — kicker(color: hue.ink)', () {
@@ -176,8 +217,11 @@ void main() {
           ...hue.gradAlt,
           ...hue.soft,
         ].map((Color c) => over(c, OstinatoColors.shell)).toList();
-        expect(worst(hue.ink, stops), greaterThanOrEqualTo(4.5),
-            reason: '$name kicker etiketi kendi kartında okunmuyor');
+        expect(
+          worst(hue.ink, stops),
+          greaterThanOrEqualTo(4.5),
+          reason: '$name kicker etiketi kendi kartında okunmuyor',
+        );
       });
     }
   });
@@ -188,12 +232,18 @@ void main() {
     // Birincil metin, sönük metinden hâlâ belirgin biçimde ayrışmalı.
     final double primary = luminance(OstinatoColors.ink);
     final double muted = luminance(OstinatoColors.textMono);
-    expect(muted / primary, greaterThan(2.0),
-        reason: 'sönük ton birincil tona fazla yaklaştı — kontrast kazanıldı '
-            'ama hiyerarşi kaybedildi');
+    expect(
+      muted / primary,
+      greaterThan(2.0),
+      reason:
+          'sönük ton birincil tona fazla yaklaştı — kontrast kazanıldı '
+          'ama hiyerarşi kaybedildi',
+    );
     // Üç sönük ton birbirinden de ayrışmaya devam etmeli (aksi hâlde üç
     // ayrı token tutmanın anlamı kalmaz).
-    expect(luminance(OstinatoColors.textBody) < luminance(OstinatoColors.textMuted),
-        isTrue);
+    expect(
+      luminance(OstinatoColors.textBody) < luminance(OstinatoColors.textMuted),
+      isTrue,
+    );
   });
 }

@@ -130,8 +130,34 @@ double midiToHz(num midi, {double a4Hz = 440}) =>
 double hzToMidi(double hz, {double a4Hz = 440}) =>
     69 + 12 * math.log(hz / a4Hz) / math.ln2;
 
-const _sharps = ['C', 'C♯', 'D', 'D♯', 'E', 'F', 'F♯', 'G', 'G♯', 'A', 'A♯', 'B'];
-const _flats = ['C', 'D♭', 'D', 'E♭', 'E', 'F', 'G♭', 'G', 'A♭', 'A', 'B♭', 'B'];
+const _sharps = [
+  'C',
+  'C♯',
+  'D',
+  'D♯',
+  'E',
+  'F',
+  'F♯',
+  'G',
+  'G♯',
+  'A',
+  'A♯',
+  'B',
+];
+const _flats = [
+  'C',
+  'D♭',
+  'D',
+  'E♭',
+  'E',
+  'F',
+  'G♭',
+  'G',
+  'A♭',
+  'A',
+  'B♭',
+  'B',
+];
 
 /// Scientific pitch name, e.g. `E2`, `D♯3`, `E♭4` (C4 = MIDI 60).
 String midiNoteName(int midi, {bool flats = false}) =>

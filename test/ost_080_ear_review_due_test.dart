@@ -112,9 +112,9 @@ void main() {
           : tag == 'tr'
           ? EarReviewDueCopy.due.$2
           : ((jsonDecode(File('assets/l10n/$tag.json').readAsStringSync())
-                    as Map<String, dynamic>)['messages']
-                as Map<String, dynamic>)[id]
-              as String?;
+                        as Map<String, dynamic>)['messages']
+                    as Map<String, dynamic>)[id]
+                as String?;
       expect(text, isNotNull, reason: tag);
       expect(text!.trim(), isNotEmpty, reason: tag);
       expect(text, isNot(contains(RegExp(r'[0-9{}%]'))), reason: tag);

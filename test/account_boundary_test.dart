@@ -37,7 +37,10 @@ void main() {
     expect((await guest.lastSession())?.lessonId, 'guest');
     expect((await one.lastSession())?.lessonId, 'first');
     expect((await two.lastSession())?.lessonId, 'second');
-    expect(await File('${root.path}/camera_summaries/local.jsonl').exists(), isTrue);
+    expect(
+      await File('${root.path}/camera_summaries/local.jsonl').exists(),
+      isTrue,
+    );
     expect(
       await File('${root.path}/camera_summaries/$first.jsonl').exists(),
       isTrue,

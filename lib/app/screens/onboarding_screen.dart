@@ -147,7 +147,10 @@ class _Step extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
-            if (top != null) ...<Widget>[top!, const SizedBox(height: OstinatoSpace.xlMid)],
+            if (top != null) ...<Widget>[
+              top!,
+              const SizedBox(height: OstinatoSpace.xlMid),
+            ],
             ...children,
           ],
         ),

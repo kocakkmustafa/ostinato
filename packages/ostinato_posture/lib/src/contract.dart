@@ -42,9 +42,8 @@ final class PostureContract {
   final double dispersionMedianDeg;
 
   static PostureContract fromJson(String source, String instrument) {
-    final Map<String, dynamic> m =
-        (jsonDecode(source) as Map<String, dynamic>)[instrument]
-            as Map<String, dynamic>;
+    final Map<String, dynamic> m = (jsonDecode(source)
+        as Map<String, dynamic>)[instrument] as Map<String, dynamic>;
     return PostureContract(
       instrument: instrument,
       scoringToleranceDeg: (m['scoringToleranceDeg'] as num).toDouble(),

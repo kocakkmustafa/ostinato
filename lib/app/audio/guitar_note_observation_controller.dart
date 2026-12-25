@@ -114,21 +114,18 @@ enum NoteObservationPhase {
 /// Session tuning read from sustained notes, not an external tuner.
 enum NoteTuning { unknown, inTune, check, tuneFirst }
 
-typedef NoteAnalyzer = Future<GuitarNoteObservationResult> Function(
-  List<double>,
-  int,
-  int,
-  double,
-);
+typedef NoteAnalyzer =
+    Future<GuitarNoteObservationResult> Function(
+      List<double>,
+      int,
+      int,
+      double,
+    );
 
 /// Precise tuning measurement over the longer tuning buffer (samples, rate,
 /// buffer start time, room floor). Null when the tuner declines to measure.
-typedef TuningAnalyzer = Future<TuningMeasurement?> Function(
-  List<double>,
-  int,
-  int,
-  double,
-);
+typedef TuningAnalyzer =
+    Future<TuningMeasurement?> Function(List<double>, int, int, double);
 
 typedef _NoteAnalysis =
     Future<(GuitarNoteObservationResult, TuningMeasurement?)> Function(

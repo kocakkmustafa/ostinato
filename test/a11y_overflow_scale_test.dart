@@ -249,8 +249,7 @@ void main() {
           }
           // Canlı ekranın sahte kaynağı zamanlayıcı bırakmasın.
           if (s.key == 'canli') await t.pump(const Duration(milliseconds: 100));
-          final clipped = clippedParagraphs(t)
-            ..addAll(await faultsToTheEnd(t));
+          final clipped = clippedParagraphs(t)..addAll(await faultsToTheEnd(t));
           final error = t.takeException();
           if (s.key == 'canli') await t.pumpWidget(const SizedBox());
           if (stage) await dropStage(t);

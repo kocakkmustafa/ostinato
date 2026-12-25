@@ -104,6 +104,14 @@ jobs:
           # test/dependency_pin_test.dart reads the pilot lockfile too.
           (cd tools/dart_pilot && dart pub get --enforce-lockfile)
 
+      - name: Format of the app code
+        # The two files left out are written by a tool and keep the form of that tool.
+        run: |
+          set -o pipefail
+          git ls-files -z -- lib test integration_test hook packages | grep -z '\.dart$' \
+            | grep -zvxF -e lib/app/app_message_ids.dart -e lib/app/licenses/third_party_notices.g.dart \
+            | xargs -0 dart format --output=none --show=changed --set-exit-if-changed
+
       - name: Alt paket dart analyze
         # run_gates.sh "dart analyze (audio+postür)" kapısının CI karşılığı.
         run: |

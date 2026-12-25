@@ -369,10 +369,7 @@ void main() {
           .courses
           .first;
       final page = t.element(find.byType(InstrumentScreenRoute));
-      await tap(
-        t,
-        find.text(catalogName(page, course.id, course.displayName)),
-      );
+      await tap(t, find.text(catalogName(page, course.id, course.displayName)));
       expect(find.byType(CourseScreenRoute), findsOneWidget);
       for (final (kind, screen) in const [
         (LessonKind.demoOnly, LessonDemoScreenRoute),

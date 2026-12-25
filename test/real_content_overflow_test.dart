@@ -52,24 +52,34 @@ void main() {
   });
 
   Widget harness(Widget child) => ContentRepositoryScope(
-        repo: repo,
-        cueText: cueText,
-        child: MaterialApp(home: child),
-      );
+    repo: repo,
+    cueText: cueText,
+    child: MaterialApp(home: child),
+  );
 
   Future<void> pumpNoOverflow(
-      WidgetTester t, Widget screen, String label) async {
+    WidgetTester t,
+    Widget screen,
+    String label,
+  ) async {
     await t.pumpWidget(harness(screen));
     await t.pump();
     await t.pump();
-    expect(t.takeException(), isNull,
-        reason: '$label taştı (RenderFlex overflow) — gerçek metinle ölçüldü');
+    expect(
+      t.takeException(),
+      isNull,
+      reason: '$label taştı (RenderFlex overflow) — gerçek metinle ölçüldü',
+    );
   }
 
-  testWidgets('Library — gönderilen çalgı kartları taşmadan render olur',
-      (WidgetTester t) async {
+  testWidgets('Library — gönderilen çalgı kartları taşmadan render olur', (
+    WidgetTester t,
+  ) async {
     await pumpNoOverflow(
-        t, LibraryScreen(repo: repo, cueText: cueText), 'Library');
+      t,
+      LibraryScreen(repo: repo, cueText: cueText),
+      'Library',
+    );
   });
 
   // OST-016 (2.0): library.json carries guitar only (voice and piano left the
@@ -77,32 +87,48 @@ void main() {
   // it was three (4 cases fewer across this and review_gap_section_test).
   for (final String id in <String>['guitar']) {
     testWidgets(
-        '$id — Instrument/Course/her-ders-sınıfı/Live-başlığı GERÇEK metinle taşmadan render olur',
-        (WidgetTester t) async {
-      final Discipline d =
-          repo.disciplines.firstWhere((Discipline x) => x.id == id);
-      final InstrumentHue hue = InstrumentHues.of(id);
+      '$id — Instrument/Course/her-ders-sınıfı/Live-başlığı GERÇEK metinle taşmadan render olur',
+      (WidgetTester t) async {
+        final Discipline d = repo.disciplines.firstWhere(
+          (Discipline x) => x.id == id,
+        );
+        final InstrumentHue hue = InstrumentHues.of(id);
 
-      await pumpNoOverflow(
-          t, InstrumentScreenRoute(discipline: d), '$id/Instrument');
-
-      for (final Course c in d.courses) {
         await pumpNoOverflow(
-            t, CourseScreenRoute(discipline: d, course: c), '$id/${c.id}');
+          t,
+          InstrumentScreenRoute(discipline: d),
+          '$id/Instrument',
+        );
 
-        for (final Lesson l in c.lessons) {
-          final Widget screen = switch (l.kind) {
-            LessonKind.locked =>
-              LessonLockedScreenRoute(discipline: d, lesson: l, hue: hue),
-            LessonKind.demoOnly =>
-              LessonDemoScreenRoute(discipline: d, lesson: l, hue: hue),
-            LessonKind.guide ||
-            LessonKind.scored =>
-              LessonScoredScreenRoute(discipline: d, lesson: l, hue: hue),
-          };
-          await pumpNoOverflow(t, screen, '$id/${l.id} (${l.kind.name})');
+        for (final Course c in d.courses) {
+          await pumpNoOverflow(
+            t,
+            CourseScreenRoute(discipline: d, course: c),
+            '$id/${c.id}',
+          );
+
+          for (final Lesson l in c.lessons) {
+            final Widget screen = switch (l.kind) {
+              LessonKind.locked => LessonLockedScreenRoute(
+                discipline: d,
+                lesson: l,
+                hue: hue,
+              ),
+              LessonKind.demoOnly => LessonDemoScreenRoute(
+                discipline: d,
+                lesson: l,
+                hue: hue,
+              ),
+              LessonKind.guide || LessonKind.scored => LessonScoredScreenRoute(
+                discipline: d,
+                lesson: l,
+                hue: hue,
+              ),
+            };
+            await pumpNoOverflow(t, screen, '$id/${l.id} (${l.kind.name})');
+          }
         }
-      }
-    });
+      },
+    );
   }
 }

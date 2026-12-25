@@ -54,7 +54,9 @@ void expectExcludes(String section, String where) {
 
 void expectExcludesLegacySession(String section, String where) {
   expect(
-    section.contains('<exclude domain="sharedpref" path="$_legacySessionFile" />'),
+    section.contains(
+      '<exclude domain="sharedpref" path="$_legacySessionFile" />',
+    ),
     isTrue,
     reason: '$where must exclude $_legacySessionFile',
   );
@@ -64,8 +66,10 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   test('full-backup-content excludes the secure-storage files', () {
-    expectExcludes(_section(_read('backup_rules.xml'), 'full-backup-content'),
-        'full-backup-content');
+    expectExcludes(
+      _section(_read('backup_rules.xml'), 'full-backup-content'),
+      'full-backup-content',
+    );
   });
 
   test('cloud-backup and device-transfer exclude the secure-storage files', () {
@@ -76,17 +80,25 @@ void main() {
 
   test('full-backup-content excludes the legacy shared-preferences file', () {
     expectExcludesLegacySession(
-        _section(_read('backup_rules.xml'), 'full-backup-content'),
-        'full-backup-content');
+      _section(_read('backup_rules.xml'), 'full-backup-content'),
+      'full-backup-content',
+    );
   });
 
-  test('cloud-backup and device-transfer exclude the legacy shared-preferences file',
-      () {
-    final xml = _read('data_extraction_rules.xml');
-    expectExcludesLegacySession(_section(xml, 'cloud-backup'), 'cloud-backup');
-    expectExcludesLegacySession(
-        _section(xml, 'device-transfer'), 'device-transfer');
-  });
+  test(
+    'cloud-backup and device-transfer exclude the legacy shared-preferences file',
+    () {
+      final xml = _read('data_extraction_rules.xml');
+      expectExcludesLegacySession(
+        _section(xml, 'cloud-backup'),
+        'cloud-backup',
+      );
+      expectExcludesLegacySession(
+        _section(xml, 'device-transfer'),
+        'device-transfer',
+      );
+    },
+  );
 
   // O2-078: Settings says the camera summaries are saved on this phone; setup
   // results and copies of damaged files are of no use on another one. The names
@@ -166,11 +178,14 @@ void main() {
   });
 
   test('the manifest points at both rule files', () {
-    final manifest = File('android/app/src/main/AndroidManifest.xml')
-        .readAsStringSync();
+    final manifest = File(
+      'android/app/src/main/AndroidManifest.xml',
+    ).readAsStringSync();
     expect(manifest, contains('android:fullBackupContent="@xml/backup_rules"'));
-    expect(manifest,
-        contains('android:dataExtractionRules="@xml/data_extraction_rules"'));
+    expect(
+      manifest,
+      contains('android:dataExtractionRules="@xml/data_extraction_rules"'),
+    );
   });
 
   // O2-058: 1.0.2 shipped without any backup rule, so its backups DO hold the

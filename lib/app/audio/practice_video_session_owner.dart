@@ -345,11 +345,7 @@ final class PracticeVideoSessionOwner {
         if (!_initializationUncertain &&
             identical(_permit, permit) &&
             identical(_player, player)) {
-          _disposeProof = _ConfirmedVideoDispose(
-            permit,
-            player,
-            _claimSerial,
-          );
+          _disposeProof = _ConfirmedVideoDispose(permit, player, _claimSerial);
         }
       } on Object {
         // A timed-out dispose may still complete. Never turn that late callback
@@ -359,8 +355,8 @@ final class PracticeVideoSessionOwner {
     try {
       // Before initialize was invoked there cannot be a native player claim.
       // Keep that cancellation separate from the player-ID release receipt.
-      final confirmed = cancelledBeforeCreate ||
-          _hasExactDisposeProof(permit, player);
+      final confirmed =
+          cancelledBeforeCreate || _hasExactDisposeProof(permit, player);
       final deadline = Stopwatch()..start();
       final receipt = await _nativeWithin(
         () => cancelledBeforeCreate

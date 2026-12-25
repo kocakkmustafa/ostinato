@@ -34,12 +34,13 @@ TunerAnalysis analyzeTunerBuffer(
   double a4Hz = 440,
 }) {
   final p = profile;
-  final required = ((p.skipAfterAttackMs +
-              p.readingWindowMs +
-              p.readingHopMs * (p.minReadings - 1)) *
-          sampleRate /
-          1000)
-      .round();
+  final required =
+      ((p.skipAfterAttackMs +
+                  p.readingWindowMs +
+                  p.readingHopMs * (p.minReadings - 1)) *
+              sampleRate /
+              1000)
+          .round();
   final attack = const AttackLocator().lastUsableAttack(
     samples,
     sampleRate,

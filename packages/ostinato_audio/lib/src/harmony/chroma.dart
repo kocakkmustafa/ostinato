@@ -13,7 +13,18 @@ final class Chromagram {
   final List<double> values;
 
   static const pitchClassNames = <String>[
-    'C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'
+    'C',
+    'C#',
+    'D',
+    'D#',
+    'E',
+    'F',
+    'F#',
+    'G',
+    'G#',
+    'A',
+    'A#',
+    'B'
   ];
 
   double operator [](int pitchClass) => values[pitchClass % 12];
@@ -72,7 +83,8 @@ final class ChromaAnalyzer {
     // beyond where the line happened to sit.
     final windowed = List<double>.filled(n, 0);
     for (var i = 0; i < n; i++) {
-      windowed[i] = samples[i] * (0.5 - 0.5 * math.cos(2 * math.pi * i / (n - 1)));
+      windowed[i] =
+          samples[i] * (0.5 - 0.5 * math.cos(2 * math.pi * i / (n - 1)));
     }
 
     for (var midi = lowestMidi; midi <= highestMidi; midi++) {

@@ -30,7 +30,8 @@ Map<String, dynamic> _byInput(
 List<double> _i16ToF64(Uint8List bytes) {
   final bd = ByteData.sublistView(bytes);
   return [
-    for (var i = 0; i < bytes.length; i += 2) bd.getInt16(i, Endian.little) / 32768,
+    for (var i = 0; i < bytes.length; i += 2)
+      bd.getInt16(i, Endian.little) / 32768,
   ];
 }
 
@@ -54,23 +55,26 @@ void main() {
       expect(r.nextUnit(), 0.303529299965799);
     });
 
-    test('burstSignal örneği: ilk/400./800. örnek ve SHA-256 Python ile aynı', () {
-      final x = burstSignal(
-        sampleRate: 8000,
-        samples: 2000,
-        onsetsMs: const [50, 100],
-        decay: 0.999,
-        amp: 0.5,
-        seed: 7,
-      );
-      expect(x[0], 0.0006404933330823976);
-      expect(x[400], 0.034019182005633516);
-      expect(x[800], 0.3132742049405817);
-      expect(
-        sha256Hex(_f64Bytes(x)),
-        'ed753fb2294d3e015b80f6ef49c62be86be13d376f003358d8148138ed08ce1e',
-      );
-    });
+    test(
+      'burstSignal örneği: ilk/400./800. örnek ve SHA-256 Python ile aynı',
+      () {
+        final x = burstSignal(
+          sampleRate: 8000,
+          samples: 2000,
+          onsetsMs: const [50, 100],
+          decay: 0.999,
+          amp: 0.5,
+          seed: 7,
+        );
+        expect(x[0], 0.0006404933330823976);
+        expect(x[400], 0.034019182005633516);
+        expect(x[800], 0.3132742049405817);
+        expect(
+          sha256Hex(_f64Bytes(x)),
+          'ed753fb2294d3e015b80f6ef49c62be86be13d376f003358d8148138ed08ce1e',
+        );
+      },
+    );
   });
 
   group('onset bölümü yapısı', () {
@@ -91,24 +95,31 @@ void main() {
       }
     });
 
-    test('dosya girdileri: i16, SHA-256 eşit, nicemleme tam, toplam ≤ 1,6 MB', () {
-      var total = 0;
-      var files = 0;
-      for (final inp in _list(onset, 'inputs')) {
-        if (inp['kind'] != 'file') continue;
-        files++;
-        final path = inp['file'] as String;
-        final bytes = g.files[path]!;
-        total += bytes.length;
-        expect(path, endsWith('.i16'));
-        expect(bytes.length, (inp['samples'] as int) * 2, reason: path);
-        expect(sha256Hex(bytes), inp['sha256File'], reason: path);
-        expect(sha256Hex(_f64Bytes(_i16ToF64(bytes))), inp['sha256F64'], reason: path);
-      }
-      expect(files, greaterThanOrEqualTo(8));
-      expect(total, lessThanOrEqualTo(1600 * 1024), reason: '$total bayt');
-      expect(onset['inputFileBytes'], total);
-    });
+    test(
+      'dosya girdileri: i16, SHA-256 eşit, nicemleme tam, toplam ≤ 1,6 MB',
+      () {
+        var total = 0;
+        var files = 0;
+        for (final inp in _list(onset, 'inputs')) {
+          if (inp['kind'] != 'file') continue;
+          files++;
+          final path = inp['file'] as String;
+          final bytes = g.files[path]!;
+          total += bytes.length;
+          expect(path, endsWith('.i16'));
+          expect(bytes.length, (inp['samples'] as int) * 2, reason: path);
+          expect(sha256Hex(bytes), inp['sha256File'], reason: path);
+          expect(
+            sha256Hex(_f64Bytes(_i16ToF64(bytes))),
+            inp['sha256F64'],
+            reason: path,
+          );
+        }
+        expect(files, greaterThanOrEqualTo(8));
+        expect(total, lessThanOrEqualTo(1600 * 1024), reason: '$total bayt');
+        expect(onset['inputFileBytes'], total);
+      },
+    );
 
     test('üretilen girdiler manifestteki parametrelerle yeniden üretilir', () {
       var burst = 0;
@@ -123,29 +134,43 @@ void main() {
           amp: (inp['amp'] as num).toDouble(),
           seed: inp['seed'] as int,
         );
-        expect(sha256Hex(_f64Bytes(x)), inp['sha256F64'], reason: '${inp['id']}');
+        expect(
+          sha256Hex(_f64Bytes(x)),
+          inp['sha256F64'],
+          reason: '${inp['id']}',
+        );
       }
       expect(burst, greaterThanOrEqualTo(7), reason: '7 ses hızı (8k…96k)');
     });
 
-    test('Dart hiçbir vakada istisna atmaz (boş geçmez: NaN/Inf davranışı sabitlenir)', () {
-      final throwing = <String>[];
-      for (final k in ['detect', 'attacks', 'levelRise']) {
-        for (final c in _list(onset, k)) {
-          if (c.containsKey('dartThrows')) throwing.add('$k:${c['input']}/${c['variant']}');
+    test(
+      'Dart hiçbir vakada istisna atmaz (boş geçmez: NaN/Inf davranışı sabitlenir)',
+      () {
+        final throwing = <String>[];
+        for (final k in ['detect', 'attacks', 'levelRise']) {
+          for (final c in _list(onset, k)) {
+            if (c.containsKey('dartThrows')) {
+              throwing.add('$k:${c['input']}/${c['variant']}');
+            }
+          }
         }
-      }
-      // R3-0 ölçümü: Dart'ta HİÇBİR vakada istisna yok. Bu değişirse (oracle değişti)
-      // kırmızı olur ve Rust eşlemesi gözden geçirilmelidir.
-      expect(throwing, isEmpty, reason: 'beklenmeyen Dart istisnası: $throwing');
-      // NaN/Inf'li girdi: Dart fırlatmaz, sonuç üretir (Rust birebir eşler: R3-1).
-      final nf = _byInput(_list(onset, 'detect'), 'edge-nonfinite');
-      expect(nf.containsKey('onsets'), isTrue);
-      expect((nf['onsets'] as List).length, 1);
-    });
+        // R3-0 ölçümü: Dart'ta HİÇBİR vakada istisna yok. Bu değişirse (oracle değişti)
+        // kırmızı olur ve Rust eşlemesi gözden geçirilmelidir.
+        expect(
+          throwing,
+          isEmpty,
+          reason: 'beklenmeyen Dart istisnası: $throwing',
+        );
+        // NaN/Inf'li girdi: Dart fırlatmaz, sonuç üretir (Rust birebir eşler: R3-1).
+        final nf = _byInput(_list(onset, 'detect'), 'edge-nonfinite');
+        expect(nf.containsKey('onsets'), isTrue);
+        expect((nf['onsets'] as List).length, 1);
+      },
+    );
 
     test('generators.burst-v1 Rust için belirsizlik bırakmaz (R3-0b)', () {
-      final spec = (onset['generators'] as Map<String, dynamic>)['burst-v1'] as String;
+      final spec =
+          (onset['generators'] as Map<String, dynamic>)['burst-v1'] as String;
       for (final need in [
         'çarpımdan ÖNCEKİ',
         'little-endian',
@@ -164,7 +189,10 @@ void main() {
     test('7 ses hızı için artan, 1..Nyquist içinde, .5 marjı raporlu', () {
       final rows = _list(onset, 'bandEdges');
       final rates = {for (final r in rows) r['sampleRate'] as int};
-      expect(rates, containsAll(<int>[8000, 16000, 22050, 32000, 44100, 48000, 96000]));
+      expect(
+        rates,
+        containsAll(<int>[8000, 16000, 22050, 32000, 44100, 48000, 96000]),
+      );
       for (final r in rows) {
         final e = (r['edges'] as List).cast<int>();
         final frame = r['frameSize'] as int;
@@ -189,7 +217,10 @@ void main() {
       });
     }
     test('telefon yüksek geçiren sürekli 65,4 Hz: onset YOK', () {
-      expect(_byInput(_list(onset, 'detect'), 'sustainhp-65.4')['onsets'], isEmpty);
+      expect(
+        _byInput(_list(onset, 'detect'), 'sustainhp-65.4')['onsets'],
+        isEmpty,
+      );
     });
     for (final f in ['65.4', '880']) {
       test('üç nota $f Hz: üçü de 15 ms içinde', () {
@@ -208,7 +239,9 @@ void main() {
         if (!(c['input'] as String).startsWith('burst-')) continue;
         final cfg = c['config'] as Map<String, dynamic>;
         final refractory = cfg['minIntervalUs'] as int;
-        final t = [for (final o in (c['onsets'] as List).cast<List>()) o[0] as int];
+        final t = [
+          for (final o in (c['onsets'] as List).cast<List>()) o[0] as int,
+        ];
         if (t.isNotEmpty) withOnsets++;
         for (var i = 1; i < t.length; i++) {
           expect(t[i] - t[i - 1], greaterThanOrEqualTo(refractory));
@@ -226,13 +259,16 @@ void main() {
       expect((s['windows'] as List).length, greaterThanOrEqualTo(5));
       expect(s['hits'] as int, greaterThan(s['misses'] as int));
     });
-    test('küçük maxFrames ve parametre değişimi vakaları önbellekli = önbelleksiz', () {
-      final rows = _list(onset, 'cache');
-      expect(rows.length, greaterThanOrEqualTo(3));
-      for (final r in rows) {
-        expect(r['cachedEqualsPlain'], isTrue, reason: '${r['variant']}');
-      }
-    });
+    test(
+      'küçük maxFrames ve parametre değişimi vakaları önbellekli = önbelleksiz',
+      () {
+        final rows = _list(onset, 'cache');
+        expect(rows.length, greaterThanOrEqualTo(3));
+        for (final r in rows) {
+          expect(r['cachedEqualsPlain'], isTrue, reason: '${r['variant']}');
+        }
+      },
+    );
   });
 
   group('AttackLocator (attack_locator_test eşleniği)', () {
@@ -250,32 +286,41 @@ void main() {
       final s = _byInput(_list(onset, 'attacks'), 'ringing-48k', 'short');
       expect((s['lastUsable'] as Map)['value'], isNull);
     });
-    test('abs-cache: TEK önbellek paylaşılır, isabet/ıskalama kaydedilir (R3-0b)', () {
-      final c = _byInput(_list(onset, 'attacks'), 'seq-1', 'abs-cache');
-      expect(c['useCache'], isTrue);
-      expect(c['sharedCache'], isTrue);
-      expect(c['hits'], isA<int>());
-      expect(c['misses'], isA<int>());
-      // attacks() önbelleği doldurur, lastUsableAttack() aynı kareleri yeniden kullanır.
-      expect(c['hits'] as int, greaterThan(0));
-      expect(c['misses'] as int, greaterThan(0));
-      // Önbelleksiz karşılığıyla aynı sonuç (E43: önbellekli = önbelleksiz).
-      final plain = _byInput(_list(onset, 'attacks'), 'seq-1');
-      expect(c['attacks'], plain['attacks']);
-      expect(c['lastUsable'], plain['lastUsable']);
-    });
+    test(
+      'abs-cache: TEK önbellek paylaşılır, isabet/ıskalama kaydedilir (R3-0b)',
+      () {
+        final c = _byInput(_list(onset, 'attacks'), 'seq-1', 'abs-cache');
+        expect(c['useCache'], isTrue);
+        expect(c['sharedCache'], isTrue);
+        expect(c['hits'], isA<int>());
+        expect(c['misses'], isA<int>());
+        // attacks() önbelleği doldurur, lastUsableAttack() aynı kareleri yeniden kullanır.
+        expect(c['hits'] as int, greaterThan(0));
+        expect(c['misses'] as int, greaterThan(0));
+        // Önbelleksiz karşılığıyla aynı sonuç (E43: önbellekli = önbelleksiz).
+        final plain = _byInput(_list(onset, 'attacks'), 'seq-1');
+        expect(c['attacks'], plain['attacks']);
+        expect(c['lastUsable'], plain['lastUsable']);
+      },
+    );
     test('nota-off atak değil: levelRiseDb < -10 dB, atak < 50 ms', () {
       final r = _list(onset, 'levelRise').firstWhere(
         (e) => e['input'] == 'noteoff-48k' && e['variant'] == 'damping',
       );
       expect(r['db'] as num, lessThan(-10));
       final c = _byInput(_list(onset, 'attacks'), 'noteoff-48k');
-      expect(((c['lastUsable'] as Map)['value'] as int), lessThan(0.05 * 48000));
+      expect(
+        ((c['lastUsable'] as Map)['value'] as int),
+        lessThan(0.05 * 48000),
+      );
     });
   });
 
   group('tutarlılık: mevcut fixture çapası', () {
-    for (final id in ['AF-003-scale-with-metronome', 'AF-005-cello-c2-phone-mic']) {
+    for (final id in [
+      'AF-003-scale-with-metronome',
+      'AF-005-cello-c2-phone-mic',
+    ]) {
       test('$id tam uzunluk onsetsUs fixture JSON ile aynı', () {
         final a = _list(onset, 'anchors').singleWhere((e) => e['id'] == id);
         expect(a['matchesFixture'], isTrue);
