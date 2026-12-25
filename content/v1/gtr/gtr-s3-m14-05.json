@@ -8,7 +8,7 @@
   "explanation": [
     {
       "en": "Triads on notes 2, 3 and 6 of a major key are minor. Small Roman numerals show them: ii, iii, vi.",
-      "tr": "Majör tonun 2., 3. ve 6. notaları üstündeki üçlüler minördür. Küçük Romen sayılarıyla yazılır: ii, iii, vi."
+      "tr": "Majör tonun 2., 3. ve 6. notaları üstündeki üçlüler minördür. Küçük Romen rakamlarıyla yazılır: ii, iii, vi."
     },
     {
       "en": "In G: ii = Am, vi = Em. Em shares two notes with G, so vi can stand near I without a jump in sound.",
@@ -49,7 +49,7 @@
   "safety": ["Ç", "G1"],
   "prerequisites": [],
   "selfCheck": [
-    { "en": "I can say the Roman numeral of every chord as I play it.", "tr": "Çaldığım her akorun Romen sayısını söyleyebiliyorum." },
+    { "en": "I can say the Roman numeral of every chord as I play it.", "tr": "Çaldığım her akorun Romen rakamını söyleyebiliyorum." },
     { "en": "The new chord sounded on beat 1.", "tr": "Yeni akor 1. vuruşta çaldı." },
     { "en": "My strumming stayed even at the tempo I played.", "tr": "Vuruşum çaldığım tempoda eşit kaldı." }
   ],

@@ -73,13 +73,13 @@
       "error": { "en": "Couldn't hear.", "tr": "Duyamadım." },
       "fix": {
         "en": "An unplugged electric guitar is quiet. Put the phone 15–20 cm from the strings and pick a little firmer.",
-        "tr": "Amfisiz elektro gitarın sesi kısıktır. Telefonu tellere 15–20 cm uzaklığa koy ve penayla biraz daha net vur."
+        "tr": "Amfisiz elektro gitarın sesi kısıktır. Telefonu tellere 15–20 cm uzaklığa koy ve penayla biraz daha güçlü vur."
       }
     }
   ],
   "adaptation": {
     "en": "For a part that did not pass, redo its module checkpoint.",
-    "tr": "Geçmeyen bölüm için ilgili modül geçişini tekrarla."
+    "tr": "Geçmeyen bölüm için ilgili modülün geçiş dersini tekrarla."
   },
   "minutes": 15,
   "expertPending": true

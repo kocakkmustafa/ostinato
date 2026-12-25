@@ -39,7 +39,7 @@
     "engineSteps": ["A3"],
     "task": {
       "en": "With the click at ♩=80, play two bars of D and two bars of C. Strike short chords on beats 2 and 4 and stop each one on the 'and' that follows.",
-      "tr": "Klik ♩=80'deyken iki ölçü D ve iki ölçü C çal. 2. ve 4. vuruşta kısa akor vur, her birini ardından gelen 've'de sustur."
+      "tr": "Klik ♩=80'deyken iki ölçü D ve iki ölçü C çal. 2. ve 4. vuruşta kısa akorlar çal, her birini ardından gelen 've'de sustur."
     },
     "sequence": "4/4: D qr e er qr e er | D qr e er qr e er | C qr e er qr e er | C qr e er qr e er",
     "tempo": { "open": 80, "target": 80 },

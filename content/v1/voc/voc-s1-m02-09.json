@@ -6,7 +6,7 @@
   },
   "goal": {
     "en": "Holds a matched note steady for 2 seconds, with a flat pitch line.",
-    "tr": "Eşleştirdiği notayı 2 saniye boyunca, perde çizgisi düz kalarak, kararlı tutar."
+    "tr": "Eşleştirdiği notayı, perde çizgisi düz kalacak şekilde, 2 saniye boyunca kararlı tutar."
   },
   "explanation": [
     {

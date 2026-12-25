@@ -1,6 +1,6 @@
 {
   "id": "voc-s3-m10-11",
-  "title": { "en": "Clear text on an original lyric", "tr": "Özgün sözde açık metin" },
+  "title": { "en": "Clear text on an original lyric", "tr": "Özgün sözde anlaşılır metin" },
   "goal": {
     "en": "Sings an original eight-bar song at ♩=70 so that the words are clear, on time and within 35 cents.",
     "tr": "Özgün sekiz ölçülük bir şarkıyı ♩=70'te sözler anlaşılır, zamanında ve 35 cent içinde olacak şekilde söyler."
@@ -8,7 +8,7 @@
   "explanation": [
     {
       "en": "Clear text needs two things: long, pure vowels and short, crisp consonants.",
-      "tr": "Açık metin iki şey ister: uzun, saf ünlüler ve kısa, net ünsüzler."
+      "tr": "Anlaşılır metin iki şey ister: uzun, saf ünlüler ve kısa, net ünsüzler."
     },
     {
       "en": "Hold the vowel for the note's length. Put the consonants quickly at the edges, so the vowel lands on the click.",

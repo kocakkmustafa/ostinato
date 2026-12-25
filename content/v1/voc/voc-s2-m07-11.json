@@ -6,7 +6,7 @@
     "tr": "Karışık ritimli özgün sekiz ölçülük ezgiyi ♩=76'da doğru perdede ve zamanında söyler."
   },
   "explanation": [
-    { "en": "This checkpoint opens the next module.", "tr": "Bu geçiş sonraki modülü açar." },
+    { "en": "This checkpoint opens the next module.", "tr": "Bu geçiş dersi sonraki modülü açar." },
     {
       "en": "The melody brings the module together: an upbeat, eighths, a dotted quarter, rests, syncopation and a tie.",
       "tr": "Ezgi modülü birleştirir: öncü nota, sekizlikler, noktalı dörtlük, suslar, senkop ve bağ."
@@ -78,7 +78,7 @@
   ],
   "adaptation": {
     "en": "Practise bars 1–4 and bars 5–8 separately at ♩=60, then take the checkpoint at ♩=76.",
-    "tr": "1–4. ve 5–8. ölçüleri ♩=60'ta ayrı ayrı çalış, sonra geçişi ♩=76'da dene."
+    "tr": "1–4. ve 5–8. ölçüleri ♩=60'ta ayrı ayrı çalış, sonra geçiş dersini ♩=76'da dene."
   },
   "minutes": 15,
   "expertPending": true

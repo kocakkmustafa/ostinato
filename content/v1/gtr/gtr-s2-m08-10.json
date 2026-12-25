@@ -8,7 +8,7 @@
   "explanation": [
     {
       "en": "This checkpoint opens the next module.",
-      "tr": "Bu geçiş sonraki modülü açar."
+      "tr": "Bu geçiş dersi sonraki modülü açar."
     },
     {
       "en": "Go up from string 6 to string 1 with frets 1-2-3-4, then come back down with 4-3-2-1 on each string.",
@@ -20,7 +20,7 @@
     },
     {
       "en": "The checkpoint is played at the target tempo, ♩=80. Use the speed ladder first if you need to.",
-      "tr": "Geçiş hedef tempoda, ♩=80'de çalınır. Gerekirse önce hız merdivenini kullan."
+      "tr": "Geçiş dersi hedef tempoda, ♩=80'de çalınır. Gerekirse önce hız merdivenini kullan."
     }
   ],
   "referenceAudio": {
@@ -71,7 +71,7 @@
   ],
   "adaptation": {
     "en": "Practise the line on the speed ladder from ♩=60, then return to the checkpoint at ♩=80.",
-    "tr": "Diziyi hız merdiveninde ♩=60'tan çalış; sonra ♩=80'de geçişe dön."
+    "tr": "Diziyi hız merdiveninde ♩=60'tan çalış; sonra ♩=80'de geçiş dersine dön."
   },
   "minutes": 12,
   "expertPending": true

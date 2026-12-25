@@ -1523,7 +1523,6 @@
 "6950749114fbd1d6":"Note juste, mais en retard.",
 "802b05f3f34f095c":"Autre note, un demi-ton plus bas.",
 "5ddb9438694c5760":"Coups alternés",
-"bf38ec7b3f6fd3f1":"Ce point de contrôle ouvre le module suivant.",
 "88fff56ad566bb29":"Si une note ne sonne pas, continue de compter et reviens sur le temps suivant. Ne retourne pas à la mesure 1.",
 "5a58ecae637eb93a":"Pour travailler un passage difficile, commence à la mesure 3 ou 5 au lieu de toujours commencer au début.",
 "5e73c5432eba206f":"Joue les mesures 1–4 et les mesures 5–8 comme deux études séparées de quatre mesures à ♩=55, puis enchaîne-les.",
@@ -2792,6 +2791,7 @@
 "8916c82a17f142a5":"Réécoute chaque paire autant que tu veux et entends les deux notes dans ta tête avant de répondre.",
 "128d994909c351b3":"Autre note, un ton trop bas.",
 "372d4a5f8b3a9d14":"Avance degré par degré : do-ré, c'est un degré. Ce n'est M3 que s'il te faut un deuxième degré.",
-"5c9875e50fa2fa74":"Un degré conjoint"
+"5c9875e50fa2fa74":"Un degré conjoint",
+"8c188f7f490db33d":"Ce point de contrôle ouvre le module suivant."
 }
 }

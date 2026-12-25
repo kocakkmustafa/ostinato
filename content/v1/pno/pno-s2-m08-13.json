@@ -8,7 +8,7 @@
   "explanation": [
     {
       "en": "This checkpoint opens the next module.",
-      "tr": "Bu geçiş sonraki modülü açar."
+      "tr": "Bu geçiş dersi sonraki modülü açar."
     },
     {
       "en": "Bars 1–2: both hands an octave apart, right hand from C4, left hand from C3.",
@@ -39,7 +39,7 @@
     "engineSteps": ["A6", "A3"],
     "task": {
       "en": "Play the eight bars with the click at ♩=76. Bar 1 both hands C D E F; bar 2 both hands G F, then E for two beats; bar 3 left hand C3, held, right hand G4 F4 E4; bar 4 left hand G3, held, right hand D4 E4 F4; bar 5 right hand E4 D4, then C4 for two beats; bar 6 left hand G3 F3, then E3 for two beats; bar 7 left hand G3, held, right hand F4 E4 D4; bar 8 left hand C3, held, right hand E4, then C4 for two beats. Practise slower first if you like; the checkpoint counts at ♩=76.",
-      "tr": "Sekiz ölçüyü ♩=76'da klikle çal. 1. ölçü iki el Do Re Mi Fa; 2. ölçü iki el Sol Fa, sonra iki vuruş Mi; 3. ölçü sol el Do3, tutulur, sağ el Sol4 Fa4 Mi4; 4. ölçü sol el Sol3, tutulur, sağ el Re4 Mi4 Fa4; 5. ölçü sağ el Mi4 Re4, sonra iki vuruş Do4; 6. ölçü sol el Sol3 Fa3, sonra iki vuruş Mi3; 7. ölçü sol el Sol3, tutulur, sağ el Fa4 Mi4 Re4; 8. ölçü sol el Do3, tutulur, sağ el Mi4, sonra iki vuruş Do4. İstersen önce yavaş çalış; geçiş ♩=76'da sayılır."
+      "tr": "Sekiz ölçüyü ♩=76'da klikle çal. 1. ölçü iki el Do Re Mi Fa; 2. ölçü iki el Sol Fa, sonra iki vuruş Mi; 3. ölçü sol el Do3, tutulur, sağ el Sol4 Fa4 Mi4; 4. ölçü sol el Sol3, tutulur, sağ el Re4 Mi4 Fa4; 5. ölçü sağ el Mi4 Re4, sonra iki vuruş Do4; 6. ölçü sol el Sol3 Fa3, sonra iki vuruş Mi3; 7. ölçü sol el Sol3, tutulur, sağ el Fa4 Mi4 Re4; 8. ölçü sol el Do3, tutulur, sağ el Mi4, sonra iki vuruş Do4. İstersen önce yavaş çalış; geçiş dersi ♩=76'da sayılır."
     },
     "hands": {
       "right": "C4 D4 E4 F4 | G4 F4 E4:h | qr G4 F4 E4 | qr D4 E4 F4 | E4 D4 C4:h | wr | qr F4 E4 D4 | qr E4 C4:h",

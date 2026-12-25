@@ -11,7 +11,7 @@
   "explanation": [
     {
       "en": "This checkpoint brings the module together: steps, half steps and steady time.",
-      "tr": "Bu geçiş modülü birleştirir: basamaklar, yarım sesler ve düzenli zaman."
+      "tr": "Bu geçiş dersi modülü birleştirir: basamaklar, yarım sesler ve düzenli zaman."
     },
     {
       "en": "Sing the scale 1→8→1 at ♩=70, one note per click, and hold the last 1 for two clicks.",
@@ -103,7 +103,7 @@
   ],
   "adaptation": {
     "en": "If it does not pass, go back to 'Major scale at 70' at ♩=60, then retake the checkpoint.",
-    "tr": "Geçmezse ♩=60'ta '♩=70'te majör gam' dersine dön, sonra geçişi yeniden dene."
+    "tr": "Geçmezse ♩=60'ta '♩=70'te majör gam' dersine dön, sonra geçiş dersini yeniden dene."
   },
   "minutes": 10,
   "expertPending": true

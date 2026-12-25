@@ -3,12 +3,12 @@
   "title": { "en": "Lead-sheet checkpoint", "tr": "Lead sheet geçişi" },
   "goal": {
     "en": "Plays a new sixteen-bar lead sheet at sight, melody with the chord roots, once at ♩=72, with only one new note starting at a time.",
-    "tr": "Yeni bir on altı ölçülük lead sheet'i ilk görüşte, melodiyi akor kökleriyle, her an yalnız bir yeni nota başlayarak ♩=72'de bir kez çalar."
+    "tr": "Yeni bir on altı ölçülük lead sheet'i ilk görüşte, melodiyi akor kökleriyle, her an yalnız bir yeni nota başlatarak ♩=72'de bir kez çalar."
   },
   "explanation": [
     {
       "en": "This checkpoint gives you a new sixteen-bar lead sheet. It is not played before your try.",
-      "tr": "Bu geçiş sana yeni bir on altı ölçülük lead sheet verir. Lead sheet denemenden önce çalınmaz."
+      "tr": "Bu geçiş dersi sana yeni bir on altı ölçülük lead sheet verir. Lead sheet denemenden önce çalınmaz."
     },
     {
       "en": "The lead sheet is in C, G or F, in 4/4 or 3/4. It can use major and minor triads, slash chords, C7, G7 and Dm7, and a pickup before bar 1. The pickup is an extra bar that stays silent until its last beat; it is not one of the sixteen.",
@@ -24,11 +24,11 @@
     },
     {
       "en": "Every try uses a new lead sheet. Practise at a slower tempo with new lead sheets if you need to; the checkpoint passes at ♩=72.",
-      "tr": "Her denemede lead sheet yenidir. Gerekirse yeni lead sheet'lerle daha yavaş tempoda çalış; geçiş ♩=72'de geçilir."
+      "tr": "Her denemede lead sheet yenidir. Gerekirse yeni lead sheet'lerle daha yavaş tempoda çalış; geçiş dersi ♩=72'de geçilir."
     },
     {
       "en": "This checkpoint completes the lead-sheet module.",
-      "tr": "Bu geçiş lead sheet modülünü tamamlar."
+      "tr": "Bu geçiş dersi lead sheet modülünü tamamlar."
     }
   ],
   "referenceAudio": {

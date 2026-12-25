@@ -1523,7 +1523,6 @@
 "6950749114fbd1d6":"Richtiger Ton, aber zu spät.",
 "802b05f3f34f095c":"Anderer Ton, einen Halbton zu tief.",
 "5ddb9438694c5760":"Wechselschlag",
-"bf38ec7b3f6fd3f1":"Dieser Checkpoint öffnet das nächste Modul.",
 "88fff56ad566bb29":"Klingt ein Ton nicht, zähle weiter und steige auf dem nächsten Schlag wieder ein. Gehe nicht zurück zu Takt 1.",
 "5a58ecae637eb93a":"Um eine schwierige Stelle zu üben, beginne bei Takt 3 oder Takt 5, statt immer am Anfang.",
 "5e73c5432eba206f":"Spiele die Takte 1–4 und die Takte 5–8 als zwei getrennte Etüden über vier Takte bei ♩=55 und verbinde sie danach.",
@@ -2792,6 +2791,7 @@
 "8916c82a17f142a5":"Spiele jedes Paar so oft ab, wie du magst, und höre beide Töne im Kopf, bevor du antwortest.",
 "128d994909c351b3":"Anderer Ton, einen Ganzton zu tief.",
 "372d4a5f8b3a9d14":"Gehe es Schritt für Schritt durch: do-re ist ein Schritt. Nur wenn du einen zweiten Schritt brauchst, ist es M3.",
-"5c9875e50fa2fa74":"Ein Schritt"
+"5c9875e50fa2fa74":"Ein Schritt",
+"8c188f7f490db33d":"Dieser Checkpoint öffnet das nächste Modul."
 }
 }

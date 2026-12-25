@@ -79,7 +79,7 @@
   ],
   "adaptation": {
     "en": "For a part that did not pass, redo its module checkpoint.",
-    "tr": "Geçmeyen bölüm için ilgili modül geçişini tekrarla."
+    "tr": "Geçmeyen bölüm için ilgili modülün geçiş dersini tekrarla."
   },
   "minutes": 15,
   "expertPending": true

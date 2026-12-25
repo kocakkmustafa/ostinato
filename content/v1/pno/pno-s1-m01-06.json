@@ -39,7 +39,7 @@
     "engineSteps": ["A1", "A6"],
     "task": {
       "en": "Play A4, then C4, then C3, one at a time with a firm, steady touch. Hold each key down until the screen shows the reading. The overall offset is saved for later lessons.",
-      "tr": "La4, sonra Do4, sonra Do3'ü tek tek, net ve dengeli bir tuşeyle çal. Ekran ölçümü gösterene kadar her tuşu basılı tut. Genel sapma sonraki dersler için kaydedilir."
+      "tr": "La4, sonra Do4, sonra Do3'ü tek tek, güçlü ve dengeli bir tuşeyle çal. Ekran ölçümü gösterene kadar her tuşu basılı tut. Genel sapma sonraki dersler için kaydedilir."
     },
     "sequence": "A4 C4 C3",
     "pass": {

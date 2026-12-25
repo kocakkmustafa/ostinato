@@ -8,7 +8,7 @@
   "explanation": [
     {
       "en": "This checkpoint opens the next module.",
-      "tr": "Bu geçiş sonraki modülü açar."
+      "tr": "Bu geçiş dersi sonraki modülü açar."
     },
     {
       "en": "The study joins what you practised: hum and vowels, a small contour, words on the beat and counted silence.",
@@ -54,7 +54,7 @@
       "error": { "en": "Correct, but early after the silent bar.", "tr": "Doğru, ama sessiz ölçüden sonra erken." },
       "fix": {
         "en": "Count bar 6 clearly in your head, '1 2 3 4', and take your breath on 4. Come in on the next 1.",
-        "tr": "6. ölçüyü içinden açıkça '1 2 3 4' diye say ve nefesini 4'te al. Sonraki 1'de gir."
+        "tr": "6. ölçüyü içinden net biçimde '1 2 3 4' diye say ve nefesini 4'te al. Sonraki 1'de gir."
       }
     },
     {

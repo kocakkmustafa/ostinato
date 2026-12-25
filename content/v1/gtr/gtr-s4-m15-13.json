@@ -11,7 +11,7 @@
   "explanation": [
     {
       "en": "This line joins two skills of this module at a slower tempo than the checkpoint (♩=80): finding the root on string 6 and changing between E-shape barre chords.",
-      "tr": "Bu akış, modülün iki becerisini geçişten (♩=80) daha yavaş bir tempoda birleştirir: 6. telde kökü bulmak ve E şekli barre akorları arasında geçmek."
+      "tr": "Bu akış, modülün iki becerisini geçiş dersinden (♩=80) daha yavaş bir tempoda birleştirir: 6. telde kökü bulmak ve E şekli barre akorları arasında geçmek."
     },
     {
       "en": "Bars 1–4: major chords F, G, A, G. The barre sits at fret 1, 3, 5, then back at fret 3.",
@@ -82,7 +82,7 @@
       },
       "fix": {
         "en": "Late at the move from A to G in bar 4 and from Am back to F in bar 8. Loop those changes alone and set the barre during the last beat before.",
-        "tr": "4. ölçüde A'dan G'ye ve 8. ölçüde Am'den F'ye geçişte geç. Bu geçişleri tek başına döngüle ve barre'ı önceki son vuruşta yerleştir."
+        "tr": "4. ölçüde A'dan G'ye ve 8. ölçüde Am'den F'ye geçişte geç. Bu geçişleri tek başına döngüle ve barre'ı geçişten önceki son vuruşta yerleştir."
       }
     },
     {

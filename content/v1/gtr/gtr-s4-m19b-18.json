@@ -8,7 +8,7 @@
   "explanation": [
     {
       "en": "This checkpoint opens the track test.",
-      "tr": "Bu geçiş kol testini açar."
+      "tr": "Bu geçiş dersi kol testini açar."
     },
     {
       "en": "The piece has three eight-bar sections. Section A (bars 1–8) stays in the 5th-fret box with bends and legato. The chords are Am, F, G, Am, twice.",
@@ -75,7 +75,7 @@
       "error": { "en": "Couldn't hear.", "tr": "Duyamadım." },
       "fix": {
         "en": "An unplugged electric guitar is quiet. Put the phone 15–20 cm from the strings and pick a little firmer.",
-        "tr": "Amfisiz elektro gitarın sesi kısıktır. Telefonu tellere 15–20 cm uzaklığa koy ve penayla biraz daha net vur."
+        "tr": "Amfisiz elektro gitarın sesi kısıktır. Telefonu tellere 15–20 cm uzaklığa koy ve penayla biraz daha güçlü vur."
       }
     }
   ],

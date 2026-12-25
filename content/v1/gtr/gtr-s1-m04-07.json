@@ -3,7 +3,7 @@
   "title": { "en": "Changing Em to Am", "tr": "Em'den Am'ye geçiş" },
   "goal": {
     "en": "Changes between Em and Am at least 15 times in 60 seconds with every string ringing.",
-    "tr": "Em ile Am arasında 60 saniyede en az 15 kez, bütün teller çalarak geçer."
+    "tr": "Em ile Am arasında 60 saniyede en az 15 kez, bütün telleri çınlatarak geçer."
   },
   "explanation": [
     {
@@ -35,7 +35,7 @@
     "engineSteps": ["A3", "A4"],
     "task": {
       "en": "Strum Em, then Am, once each. Change back and forth for 60 seconds. Count a change yourself when every string of the new chord rings.",
-      "tr": "Em'i, sonra Am'yi birer kez vur. 60 saniye boyunca ileri geri geç. Yeni akorun bütün telleri tınladığında geçişi kendin say."
+      "tr": "Em'i, sonra Am'yi birer kez tara. 60 saniye boyunca ileri geri geç. Yeni akorun bütün telleri tınladığında geçişi kendin say."
     },
     "pass": {
       "levelDefault": false,

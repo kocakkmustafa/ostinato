@@ -8,7 +8,7 @@
   "explanation": [
     {
       "en": "This checkpoint has two parts. The app measures part 2 here; part 1 is measured in 'Clap with the metronome'.",
-      "tr": "Bu geçişin iki bölümü var. Uygulama burada 2. bölümü ölçer; 1. bölüm 'Metronomla alkışla' dersinde ölçülür."
+      "tr": "Bu geçiş dersinin iki bölümü var. Uygulama burada 2. bölümü ölçer; 1. bölüm 'Metronomla alkışla' dersinde ölçülür."
     },
     {
       "en": "Part 1: clap 8 beats with the click at ♩=60, 80 and 100.",
@@ -76,7 +76,7 @@
   ],
   "adaptation": {
     "en": "Practise each part slower in its own lesson first; the checkpoint itself is passed at the tempos above.",
-    "tr": "Her bölümü önce kendi dersinde daha yavaş çalış; geçişin kendisi yukarıdaki tempolarda geçilir."
+    "tr": "Her bölümü önce kendi dersinde daha yavaş çalış; geçiş dersinin kendisi yukarıdaki tempolarda geçilir."
   },
   "minutes": 12,
   "expertPending": true

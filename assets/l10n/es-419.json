@@ -1523,7 +1523,6 @@
 "6950749114fbd1d6":"Nota correcta, pero tarde.",
 "802b05f3f34f095c":"Otra nota, un semitono más grave.",
 "5ddb9438694c5760":"Púa alternada",
-"bf38ec7b3f6fd3f1":"Este punto de control abre el siguiente módulo.",
 "88fff56ad566bb29":"Si una nota no suena, sigue contando y entra en el siguiente tiempo. No vuelvas al compás 1.",
 "5a58ecae637eb93a":"Para practicar un pasaje difícil, empieza en el compás 3 o en el compás 5 en lugar de siempre en el principio.",
 "5e73c5432eba206f":"Toca los compases 1–4 y los compases 5–8 como dos estudios separados de cuatro compases a ♩=55 y luego únelos.",
@@ -2792,6 +2791,7 @@
 "8916c82a17f142a5":"Repite cada par las veces que quieras y escucha ambas notas en tu cabeza antes de responder.",
 "128d994909c351b3":"Otra nota, un tono por debajo.",
 "372d4a5f8b3a9d14":"Recórrelo por grados: do-re es un grado. Solo si necesitas un segundo grado es M3.",
-"5c9875e50fa2fa74":"Un paso"
+"5c9875e50fa2fa74":"Un paso",
+"8c188f7f490db33d":"Este punto de control abre el siguiente módulo."
 }
 }

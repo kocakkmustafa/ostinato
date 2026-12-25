@@ -1523,7 +1523,6 @@
 "6950749114fbd1d6":"Nota corretta, ma in ritardo.",
 "802b05f3f34f095c":"Nota diversa, un semitono più bassa.",
 "5ddb9438694c5760":"Pennate alternate",
-"bf38ec7b3f6fd3f1":"Questo punto di controllo apre il modulo successivo.",
 "88fff56ad566bb29":"Se una nota non suona, continua a contare ed entra sul battito successivo. Non tornare alla battuta 1.",
 "5a58ecae637eb93a":"Per esercitare un punto difficile, parti dalla battuta 3 o dalla battuta 5 invece che sempre dall'inizio.",
 "5e73c5432eba206f":"Suona le battute 1–4 e le battute 5–8 come due studi separati di quattro battute a ♩=55, poi uniscili.",
@@ -2792,6 +2791,7 @@
 "8916c82a17f142a5":"Riascolta ogni coppia quante volte vuoi e senti entrambe le note nella testa prima di rispondere.",
 "128d994909c351b3":"Nota diversa, un tono sotto.",
 "372d4a5f8b3a9d14":"Procedi un passo alla volta: do-re è un passo. Solo se ti serve un secondo passo è M3.",
-"5c9875e50fa2fa74":"Un grado congiunto"
+"5c9875e50fa2fa74":"Un grado congiunto",
+"8c188f7f490db33d":"Questo punto di controllo apre il modulo successivo."
 }
 }

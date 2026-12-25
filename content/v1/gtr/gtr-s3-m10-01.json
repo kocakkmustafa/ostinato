@@ -31,7 +31,7 @@
     "kinds": ["S"],
     "brief": {
       "en": "E5, G5 and A5 on strings 6 and 5, each struck and then plucked string by string, slowly.",
-      "tr": "6. ve 5. telde E5, G5 ve A5; her biri vurulur, sonra tel tel yavaşça çekilir."
+      "tr": "6. ve 5. telde E5, G5 ve A5; her birine vurulur, sonra tel tel yavaşça çekilir."
     }
   },
   "practice": {
@@ -39,7 +39,7 @@
     "engineSteps": ["A4"],
     "task": {
       "en": "Strike E5 four times, then G5 four times, then A5 four times, in your own time. Then pluck each chord string by string; listen to each string yourself.",
-      "tr": "Kendi hızında E5'i dört kez, sonra G5'i dört kez, sonra A5'i dört kez vur. Sonra her akoru tel tel çek; her teli kendin dinle."
+      "tr": "Kendi hızında E5'e dört kez, sonra G5'e dört kez, sonra A5'e dört kez vur. Sonra her akoru tel tel çek; her teli kendin dinle."
     },
     "sequence": "E5 E5 E5 E5 | G5 G5 G5 G5 | A5 A5 A5 A5",
     "pass": { "levelDefault": true }

@@ -16,7 +16,7 @@
     },
     {
       "en": "Read left to right. Say the numbers first, before you sing: '1, 3, 5, rest'.",
-      "tr": "Soldan sağa oku. Söylemeden önce sayıları söyle: '1, 3, 5, sus'."
+      "tr": "Soldan sağa oku. Şarkı olarak söylemeden önce sayıları konuşarak oku: '1, 3, 5, sus'."
     },
     {
       "en": "A step moves to the next level; a skip jumps over one. Bar 1 skips up, bar 2 comes back down.",
@@ -39,7 +39,7 @@
     "engineSteps": ["A5"],
     "task": {
       "en": "Read the contour and say its numbers. Then listen to do and sing the two bars on numbers or 'la', about one second per dot, twice. Sing in your own octave.",
-      "tr": "Konturu oku ve sayılarını söyle. Sonra do'yu dinle ve iki ölçüyü sayılarla ya da 'la' ile söyle; her nokta yaklaşık bir saniye, iki kez. Kendi oktavında söyle."
+      "tr": "Konturu oku ve sayılarını konuşarak söyle. Sonra do'yu dinle ve iki ölçüyü sayılarla ya da 'la' ile söyle; her nokta yaklaşık bir saniye, iki kez. Kendi oktavında söyle."
     },
     "sequence": "1-3-5 qr | 4-2-1 qr | ×2",
     "pass": { "levelDefault": true }

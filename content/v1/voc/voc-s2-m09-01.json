@@ -3,7 +3,7 @@
   "title": { "en": "Echo a two-bar rhythm", "tr": "İki ölçülük ritmi yankıla" },
   "goal": {
     "en": "Hears a two-bar rhythm and sings it back on one comfortable note, in time with the click at ♩=70.",
-    "tr": "İki ölçülük bir ritmi duyar ve tek bir rahat notada, ♩=70'te klikle zamanında geri söyler."
+    "tr": "İki ölçülük bir ritmi duyar ve tek bir rahat notada, ♩=70'te kliğe göre zamanında geri söyler."
   },
   "explanation": [
     {

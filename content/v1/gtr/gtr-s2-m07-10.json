@@ -8,7 +8,7 @@
   "explanation": [
     {
       "en": "This checkpoint opens the next module.",
-      "tr": "Bu geçiş sonraki modülü açar."
+      "tr": "Bu geçiş dersi sonraki modülü açar."
     },
     {
       "en": "The progression: E7 | A7 | D7 | A7 | Fmaj7 | E7 | A7 | E7. Each chord lasts one bar.",
@@ -24,7 +24,7 @@
     },
     {
       "en": "The checkpoint is played at the target tempo, ♩=72. Practise slower first if you need to.",
-      "tr": "Geçiş hedef tempoda, ♩=72'de çalınır. Gerekirse önce daha yavaş çalış."
+      "tr": "Geçiş dersi hedef tempoda, ♩=72'de çalınır. Gerekirse önce daha yavaş çalış."
     }
   ],
   "referenceAudio": {
@@ -75,7 +75,7 @@
   ],
   "adaptation": {
     "en": "Practise the progression at ♩=60 with four down strums per bar, then return to the checkpoint at ♩=72.",
-    "tr": "İlerlemeyi ♩=60'ta, ölçü başına dört aşağı vuruşla çalış; sonra ♩=72'de geçişe dön."
+    "tr": "İlerlemeyi ♩=60'ta, ölçü başına dört aşağı vuruşla çalış; sonra ♩=72'de geçiş dersine dön."
   },
   "minutes": 15,
   "expertPending": true

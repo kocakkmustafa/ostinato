@@ -11,7 +11,7 @@
   "explanation": [
     {
       "en": "This checkpoint brings the module together: the octave arpeggio, the step up to 9 and a light top.",
-      "tr": "Bu geçiş modülü birleştirir: oktav arpeji, 9'a çıkan adım ve hafif bir tepe."
+      "tr": "Bu geçiş dersi modülü birleştirir: oktav arpeji, 9'a çıkan adım ve hafif bir tepe."
     },
     {
       "en": "Sing 1-3-5-8-9-8-5-3-1 at ♩=76, one note per click, and hold the last 1 for two clicks. Sing the line twice.",
@@ -107,7 +107,7 @@
   ],
   "adaptation": {
     "en": "If it does not pass, go back to 'Octave arpeggio' and 'The nine-note scale', then retake the checkpoint.",
-    "tr": "Geçmezse 'Oktav arpeji' ve 'Dokuz notalık gam' derslerine dön, sonra geçişi yeniden dene."
+    "tr": "Geçmezse 'Oktav arpeji' ve 'Dokuz notalık gam' derslerine dön, sonra geçiş dersini yeniden dene."
   },
   "minutes": 10,
   "expertPending": true

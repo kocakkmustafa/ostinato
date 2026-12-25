@@ -11,7 +11,7 @@
   "explanation": [
     {
       "en": "A major key and its relative minor use exactly the same notes. Only the home note changes.",
-      "tr": "Bir majör ton ve ilgili minörü tamamen aynı notaları kullanır. Yalnız ana nota değişir."
+      "tr": "Bir majör ton ve ilgili minörü tamamen aynı notaları kullanır. Yalnız ev notası değişir."
     },
     {
       "en": "Counting in major, the minor home is la, 6. From do, go down a minor third to find it.",
@@ -49,7 +49,7 @@
     ],
     "task": {
       "en": "Part 1: 4 questions. A cadence sets a major or minor key; choose the home note of the key that shares its notes. Part 2: sing the major scale up and down on “la”, breathe, then sing the relative minor scale up and down from low la. The app picks do from your comfortable range. Sing in your own octave.",
-      "tr": "1. bölüm: 4 soru. Bir kadans majör ya da minör bir ton kurar; aynı notaları paylaşan tonun ana notasını seç. 2. bölüm: majör gamı “la” ile çık ve in, nefes al, sonra ilgili minör gamı alttaki la'dan çık ve in. Uygulama do'yu rahat menzilinden seçer. Kendi oktavında söyle."
+      "tr": "1. bölüm: 4 soru. Bir kadans majör ya da minör bir ton kurar; aynı notaları paylaşan tonun ev notasını seç. 2. bölüm: majör gamı “la” ile çık ve in, nefes al, sonra ilgili minör gamı alttaki la'dan çık ve in. Uygulama do'yu rahat menzilinden seçer. Kendi oktavında söyle."
     },
     "sequence": "1-2-3-4 | 5-6-7-8 | 7-6-5-4 | 3-2-1:h | wr | 6,-7,-1-2 | 3-4-5-6 | 5-4-3-2 | 1-7,-6,:h",
     "pass": {

@@ -1535,7 +1535,6 @@
 "6950749114fbd1d6":"Poprawny dźwięk, ale spóźniony.",
 "802b05f3f34f095c":"Inny dźwięk, o półton za nisko.",
 "5ddb9438694c5760":"Uderzenia naprzemienne",
-"bf38ec7b3f6fd3f1":"Ten punkt kontrolny otwiera następny moduł.",
 "88fff56ad566bb29":"Jeśli dźwięk nie zabrzmi, licz dalej i wejdź na następnej mierze. Nie wracaj do taktu 1.",
 "5a58ecae637eb93a":"Aby przećwiczyć trudne miejsce, zacznij od taktu 3 lub 5 zamiast zawsze od początku.",
 "5e73c5432eba206f":"Zagraj takty 1–4 i takty 5–8 jako dwie osobne czterotaktowe etiudy w tempie ♩=55, a potem je połącz.",
@@ -2804,6 +2803,7 @@
 "8916c82a17f142a5":"Odtwarzaj każdą parę, ile razy chcesz, i zanim odpowiesz, usłysz oba dźwięki w głowie.",
 "128d994909c351b3":"Inny dźwięk, o cały ton za nisko.",
 "372d4a5f8b3a9d14":"Przejdź to krokami: do-re to jeden krok. Dopiero jeśli potrzebujesz drugiego kroku, to M3.",
-"5c9875e50fa2fa74":"Krok"
+"5c9875e50fa2fa74":"Krok",
+"8c188f7f490db33d":"Ten punkt kontrolny otwiera następny moduł."
 }
 }

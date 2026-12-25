@@ -39,7 +39,7 @@
     "engineSteps": ["A3", "A4"],
     "task": {
       "en": "Part 1: answer 8 questions matching a Roman numeral in a key to its chord, for example IV in D. Part 2: play I–IV–V–I in G, C, D and A with a metronome or counting aloud at ♩=70, four downstrokes per bar.",
-      "tr": "1. bölüm: bir tondaki Romen sayısını akoruyla eşleştiren 8 soruyu cevapla; örneğin Re'de IV. 2. bölüm: Sol, Do, Re ve La'da I–IV–V–I'yi metronomla ya da sesli sayarak ♩=70'te çal; ölçü başına dört aşağı vuruş."
+      "tr": "1. bölüm: bir tondaki Romen rakamını akoruyla eşleştiren 8 soruyu cevapla; örneğin Re'de IV. 2. bölüm: Sol, Do, Re ve La'da I–IV–V–I'yi metronomla ya da sesli sayarak ♩=70'te çal; ölçü başına dört aşağı vuruş."
     },
     "sequence": "4/4: G | C | D | G | C | F | G | C | D | G | A | D | A | D | E | A",
     "tempo": { "open": 70, "target": 70 },
@@ -67,7 +67,7 @@
       "error": { "en": "Different answer: chord from another key.", "tr": "Farklı cevap: başka tondan akor." },
       "fix": {
         "en": "Numerals are not fixed letters. Write the key's scale first, then count to notes 1, 4 and 5.",
-        "tr": "Romen sayıları sabit harfler değildir. Önce tonun gamını yaz, sonra 1., 4. ve 5. notaya kadar say."
+        "tr": "Romen rakamları sabit harfler değildir. Önce tonun gamını yaz, sonra 1., 4. ve 5. notaya kadar say."
       }
     },
     {

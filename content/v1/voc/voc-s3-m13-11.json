@@ -8,7 +8,7 @@
   "explanation": [
     {
       "en": "This checkpoint gives you a new eight-bar line. It is not played before your try.",
-      "tr": "Bu geçiş sana yeni bir sekiz ölçülük satır verir. Satır denemenden önce çalınmaz."
+      "tr": "Bu geçiş dersi sana yeni bir sekiz ölçülük satır verir. Satır denemenden önce çalınmaz."
     },
     {
       "en": "The line is in C, G or F major and stays between do and sol. It uses steps, thirds, fourths and fifths, with quarters, eighths, half and dotted notes, and rests.",
@@ -24,7 +24,7 @@
     },
     {
       "en": "Every try uses a new line. Practise new lines in the unseen studies lesson if you need to; the goal is ♩=70, and the checkpoint opens the next module.",
-      "tr": "Her deneme yeni bir satır kullanır. Gerekirse görülmemiş etütler dersinde yeni satırlarla çalış; hedef ♩=70'tir ve bu geçiş sonraki modülü açar."
+      "tr": "Her deneme yeni bir satır kullanır. Gerekirse görülmemiş etütler dersinde yeni satırlarla çalış; hedef ♩=70'tir ve bu geçiş dersi sonraki modülü açar."
     }
   ],
   "referenceAudio": {

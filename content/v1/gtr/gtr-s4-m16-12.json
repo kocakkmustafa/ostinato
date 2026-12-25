@@ -42,7 +42,7 @@
     ],
     "task": {
       "en": "Answer 8 questions on the screen: pick the chord that a Roman numeral names in the major key shown.",
-      "tr": "Ekranda 8 soruyu yanıtla: gösterilen majör tonda bir Romen sayısının işaret ettiği akoru seç."
+      "tr": "Ekranda 8 soruyu yanıtla: gösterilen majör tonda bir Romen rakamının işaret ettiği akoru seç."
     },
     "pass": {
       "levelDefault": false,
