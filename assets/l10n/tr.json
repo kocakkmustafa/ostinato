@@ -12068,7 +12068,6 @@
 "e355c2b29cf1fb41":"Ünlüyü notanın süresi boyunca tut. Ünsüzleri kenarlara hızlıca koy; ünlü tam kliğe otursun.",
 "de23e1d368fe090f":"5 soruda göğüs sesini, kafa sesini ve geçiş bölgesini ayırır; ses çatlayınca yapılacak nazik hareketi seçer.",
 "29309287b95d6a54":"İkisinin arasında geçiş bölgesi (passaggio) vardır: sesin birden değişebildiği, çatlayabildiği ya da renk değiştirebildiği birkaç nota. Herkesin bir geçiş bölgesi vardır ve yeri kişiseldir.",
-"d08710b2779b9240":"Ses çatlayabilir ya da birden değişebilir; bu bir hata değildir. Sesi daha hafif ve daha yavaş yap, asla daha gür değil. Ses çatlarsa birkaç nefes dinlen, sonra daha küçük, hafif ve yavaş kaydır; ikinci çatlamadan sonra bugün başka kaydırma yok.",
 "5340aa3f17d0b7da":"Geçiş bölgesinin üstünden siren",
 "2472edaba46b77e6":"4 sirenin en az 3'ünde ses kesilmez ve perde eğrisi birden sıçramaz. Notaların tam yeri puanlanmaz. Çizgideki bir sıçrama yalnızca ipucudur: dört sakin kaydırma ya da erken durmak görevi tamamlar.",
 "9507f6834967d4bc":"4 kaymanın en az 3'ünde eğri yaklaşık bir oktav yükselir ve başlangıç notana döner; ses kesilmez, ani sıçrama olmaz. Çizgideki bir sıçrama yalnızca ipucudur: dört sakin kaydırma ya da erken durmak görevi tamamlar.",
@@ -12408,13 +12407,11 @@
 "2c77d83b0ec9f831":"Rahat menzilinde do ile sol arasından rastgele sırayla on tek nota, yumuşak sentez ses, her biri iki kez.",
 "119908250c5e8939":"Altı soru. Bazıları ekranda iki derece gösterir, bazıları iki nota çalar. Aralığın numarasını seç (ikili, üçlü, dörtlü, beşli ya da oktav) ya da basamak mı atlama mı olduğunu söyle. Cevabın farklıysa ekranda “senin cevabın” ve “beklenen” yan yana çıkar; ikisini de dinle.",
 "e925efad9cc0e47e":"İki notayı dinle ve seç: büyük ikili mi, büyük üçlü mü, tam beşli mi? Cevabın farklıysa ekranda “senin cevabın” ve “beklenen” yan yana çıkar; ikisini de dinle.",
-"b25acccb828af1e0":"Uzun notalarda nefesimi tutmadım.",
 "da17f1a80f863836":"Ses çatlayabilir ya da birden değişebilir; bu bir hata değildir. Sesi daha hafif ve daha yavaş yap, asla daha gür değil. Ses çatlarsa birkaç nefes dinlen, sonra daha yumuşak, hafif ve yavaş söyle; ikinci çatlamadan sonra bu alıştırmayı bugünlük bırak. Çizgideki bir sıçrama yalnızca ipucudur ve görevi asla bozmaz.",
 "0d325c6e37cca4c8":"Her örneği dinle ve seç: majör mü, minör mü? Cevabın farklıysa ekranda “senin cevabın” ve “beklenen” yan yana çıkar; ikisini de dinle.",
 "a610da6c09ad1cb9":"Vurgulu notalar rahat konuşmadan daha gür değildi.",
 "64071033cc8be511":"1. bölüm, minör: ♩=76'da doğal minör gam 1→8→1 ve minör arpej 1-♭3-5-♭3-1. 2. bölüm, register: dört kez 1-5-1, ardından sekiz ölçülük bir ezgi; ikisi de geçiş bölgenden geçebilir. Ses çatlarsa birkaç nefes dinlen, sonra daha yumuşak, hafif ve yavaş söyle; ikinci çatlamadan sonra bu alıştırmayı bugünlük bırak.",
 "763b463903231548":"Isın, sonra giriş sayımından sonra 1-3-5-8-9-8-5-3-1'i ♩=76'da söyle, her kliğe bir nota; son 1'i iki klik tut. İki kez söyle. Kendi oktavında söyle. Ses çatlarsa birkaç nefes dinlen, sonra daha yumuşak, hafif ve yavaş söyle; ikinci çatlamadan sonra bu alıştırmayı bugünlük bırak.",
-"d9dfb915114da62e":"Altı asıl nota kendi kulağına doğru perdede gelir; her süs notası, asıl notasına giden kısa bir basamak olarak görünür.",
 "d8574711d7b9bfa2":"Farklı nota: mi alçak.",
 "73ea2e7b7080be83":"Ekranın gösterdiği bölümü oku. Örneği dinle, sonra onu 'a' ile, önce cümle cümle, sonra bütün vokalizi ♩=72'de söyle. İşaretli yerlerde ve ihtiyaç duyduğun her yerde nefes al. İstersen ♩=52'de başla; hedef ♩=72. Kendi oktavında söyle.",
 "9887ea8f03770993":"Farklı cevap: molasız uzun bir bloktan sonra “bir yudum su iç ve devam et” seçildi.",
@@ -12428,6 +12425,10 @@
 "48310de9747ee427":"Ostinato baskısından seçilen ders rahat menzilinde, 'a' ile yumuşak sentez ses, ♩=72; klikli yumuşak eşlikle. Kulaklık önerilir.",
 "19901fc35c0fed6e":"Dersi yavaş, aralarında dinlenerek iki yarıda söyle, sonra iki yarıyı birleştir.",
 "c027d85c153cad7a":"İşaretli yerde ve ihtiyaç duyduğun her yerde nefes al. Büyük değil, rahat bir nefes al. Her cümleyi sonuna doğru biçimlendir ve yumuşakça bitir.",
-"1f4cb74859ef0987":"İşarette ve ihtiyaç duyduğum her yerde nefes aldım."
+"1f4cb74859ef0987":"İşarette ve ihtiyaç duyduğum her yerde nefes aldım.",
+"dd2c999f65d3eedb":"Söylerken nefesimi tutmadım.",
+"761026bf22448085":"Altı asıl nota senin kulağına göre doğru perdede; her süs notası, asıl notasına giden kısa bir basamak olarak görünür.",
+"f65de5e923fe8bb6":"Ostinato baskısından seçilen ders rahat menzilinde, 'a' ile yumuşak sentez ses, ♩=72 ve ♩=52; klikli yumuşak eşlikle. Kulaklık önerilir.",
+"e3e007f2127e2bcd":"Ses çatlayabilir ya da birden değişebilir; bu bir hata değildir. Sesi daha hafif ve daha yavaş yap, asla daha gür değil. Ses çatlarsa birkaç nefes dinlen, sonra daha yumuşak, hafif ve yavaş söyle; ikinci çatlamadan sonra bu alıştırmayı bugünlük bırak."
 }
 }

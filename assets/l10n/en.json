@@ -12068,7 +12068,6 @@
 "e355c2b29cf1fb41":"Hold the vowel for the note's length. Put the consonants quickly at the edges, so the vowel lands on the click.",
 "de23e1d368fe090f":"Tells chest voice, head voice and the break apart, and picks the gentle response to a crack, in 5 questions.",
 "29309287b95d6a54":"Between them lies the break, or passaggio: a few notes where the voice may flip, crack or change colour. Everyone has one, and its place is personal.",
-"d08710b2779b9240":"A crack or a sudden flip can happen; it is not a mistake. Make the sound lighter and slower, never louder. If the voice cracks, rest a few breaths, then slide smaller, lighter and slower; after the second crack, no more slides today.",
 "5340aa3f17d0b7da":"Sirens across the break",
 "2472edaba46b77e6":"In at least 3 of 4 sirens the sound does not stop and the pitch curve has no sudden jump. Exact notes are not scored. A jump in the line is only a hint: four calm slides, or stopping early, complete the task.",
 "9507f6834967d4bc":"In at least 3 of 4 slides the curve rises about an octave and comes back to your starting note, with no break in the sound and no sudden jump. A jump in the line is only a hint: four calm slides, or stopping early, complete the task.",
@@ -12408,13 +12407,11 @@
 "2c77d83b0ec9f831":"Ten single notes in random order between do and sol in your comfortable range, soft synthesized voice, each played twice.",
 "119908250c5e8939":"Six questions. Some show two degrees on screen, some play two notes. Choose the interval number (second, third, fourth, fifth or octave), or say whether it is a step or a skip. If your answer differs, “your answer” and “expected” appear side by side; listen to both.",
 "e925efad9cc0e47e":"Hear the two notes and choose: major second, major third or perfect fifth. If your answer differs, “your answer” and “expected” appear side by side; listen to both.",
-"b25acccb828af1e0":"I did not hold my breath on the long notes.",
 "da17f1a80f863836":"A crack or a sudden flip can happen; it is not a mistake. Make the sound lighter and slower, never louder. If the voice cracks, rest a few breaths, then sing softer, lighter and slower; after the second crack, stop this exercise for today. A jump in the line is only a hint and never fails the task.",
 "0d325c6e37cca4c8":"Hear each example and choose: major or minor. If your answer differs, “your answer” and “expected” appear side by side; listen to both.",
 "a610da6c09ad1cb9":"The accented notes were no louder than easy speech.",
 "64071033cc8be511":"Part 1, minor: the natural minor scale 1→8→1 and the minor arpeggio 1-♭3-5-♭3-1 at ♩=76. Part 2, register: 1-5-1 four times, then an eight-bar melody; both may cross your break. If the voice cracks, rest a few breaths, then sing softer, lighter and slower; after the second crack, stop this exercise for today.",
 "763b463903231548":"Warm up, then after the count-in sing 1-3-5-8-9-8-5-3-1 at ♩=76, one note per click, and hold the last 1 for two clicks. Sing it twice. Sing in your own octave. If the voice cracks, rest a few breaths, then sing softer, lighter and slower; after the second crack, stop this exercise for today.",
-"d9dfb915114da62e":"The six main notes sound in tune to your own ear; each grace note shows as a short step into its main note.",
 "d8574711d7b9bfa2":"Different note, mi is low.",
 "73ea2e7b7080be83":"Read the passage the screen shows. Listen to the sample, then sing it on 'ah', phrase by phrase first, then the whole vocalise at ♩=72. Breathe at the marks, and anywhere else you need to. Start at ♩=52 if you like; the goal is ♩=72. Sing in your own octave.",
 "9887ea8f03770993":"Different answer: “sip water and go on” chosen after a long block without a break.",
@@ -12428,6 +12425,10 @@
 "48310de9747ee427":"The selected lesson from the Ostinato edition in your comfortable range, soft synthesized voice on 'ah', at ♩=72, over a soft accompaniment with a click. Headphones recommended.",
 "19901fc35c0fed6e":"Sing the lesson slowly in two halves, resting between them, then join them.",
 "c027d85c153cad7a":"Breathe at the mark, and anywhere else you need to. Take an easy breath, not a big one. Shape each phrase toward its end and finish it gently.",
-"1f4cb74859ef0987":"I breathed at the mark and wherever else I needed to."
+"1f4cb74859ef0987":"I breathed at the mark and wherever else I needed to.",
+"dd2c999f65d3eedb":"I did not hold my breath while singing.",
+"761026bf22448085":"The six main notes sound in tune to your own ear; each grace note shows as a short step into its main note.",
+"f65de5e923fe8bb6":"The selected lesson from the Ostinato edition in your comfortable range, soft synthesized voice on 'ah', at ♩=72 and ♩=52, over a soft accompaniment with a click. Headphones recommended.",
+"e3e007f2127e2bcd":"A crack or a sudden flip can happen; it is not a mistake. Make the sound lighter and slower, never louder. If the voice cracks, rest a few breaths, then sing softer, lighter and slower; after the second crack, stop this exercise for today."
 }
 }
