@@ -5,8 +5,8 @@
     "tr": "Parmakla ton ve dinamik"
   },
   "goal": {
-    "en": "Switches between soft (p) and strong (f) fingerpicking, at least 5 dB apart, at a steady ♩=60.",
-    "tr": "Parmakla yumuşak (p) ve güçlü (f) çalış arasında, en az 5 dB farkla ve ♩=60'ı koruyarak geçer."
+    "en": "Switches between soft (p) and strong (f) fingerpicking, clearly apart, at a steady ♩=60.",
+    "tr": "Parmakla yumuşak (p) ve güçlü (f) çalış arasında, belirgin bir farkla ve ♩=60'ı koruyarak geçer."
   },
   "explanation": [
     {
@@ -47,8 +47,8 @@
       "A3"
     ],
     "task": {
-      "en": "Play p-i-m-a on Am in eighth notes at ♩=60: 2 bars p, then 2 bars f. Play the four bars twice. Strong bars need at least 5 dB more than soft bars.",
-      "tr": "Am'de p-i-m-a'yı ♩=60'ta sekizlik çal: 2 ölçü p, sonra 2 ölçü f. Dört ölçüyü iki kez çal. Güçlü ölçüler yumuşaklardan en az 5 dB güçlü olmalı."
+      "en": "Play p-i-m-a on Am in eighth notes at ♩=60: 2 bars p, then 2 bars f. Play the four bars twice. Make the strong bars clearly louder than the soft bars; you judge this by ear.",
+      "tr": "Am'de p-i-m-a'yı ♩=60'ta sekizlik çal: 2 ölçü p, sonra 2 ölçü f. Dört ölçüyü iki kez çal. Güçlü ölçüler yumuşaklardan belirgin biçimde daha gür olsun; buna kulağınla sen karar verirsin."
     },
     "sequence": "4/4: ee ee ee ee | ee ee ee ee | ee ee ee ee | ee ee ee ee",
     "tempo": {
@@ -58,8 +58,8 @@
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "Level 3 timing accuracy, and strong bars at least 5 dB louder than soft bars.",
-        "tr": "Seviye 3 zamanlama ölçütü; güçlü ölçüler yumuşaklardan en az 5 dB güçlü."
+        "en": "Level 3 timing accuracy, and strong bars clearly louder than soft bars. You judge the loudness by ear; the app does not measure it.",
+        "tr": "Seviye 3 zamanlama ölçütü; güçlü ölçüler yumuşaklardan belirgin biçimde daha güçlü. Gürlüğe kulağınla sen karar verirsin; uygulama onu ölçmez."
       }
     }
   },
@@ -76,7 +76,7 @@
     },
     {
       "en": "I did not speed up or slow down.",
-      "tr": "Hızlanmadım ya da yavaşlamadım."
+      "tr": "Ne hızlandım ne de yavaşladım."
     },
     {
       "en": "My line matched the reference at the slow tempo.",
@@ -86,8 +86,8 @@
   "commonErrors": [
     {
       "error": {
-        "en": "Different: soft and strong were less than 5 dB apart.",
-        "tr": "Farklı: yumuşak ile güçlü arasındaki fark 5 dB'nin altında kaldı."
+        "en": "Different: soft and strong sound almost the same.",
+        "tr": "Farklı: yumuşak ile güçlü neredeyse aynı duyuluyor."
       },
       "fix": {
         "en": "Make p softer rather than f louder. Touch the strings more lightly.",

@@ -56,8 +56,8 @@
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "All 4 thirds held about 4 seconds with a pitch spread (IQR) of 25 cents or less, each within 30 cents of its note. The listening checklist is marked as self-reported.",
-        "tr": "4 üçlünün dördü de yaklaşık 4 saniye, perde yayılımı (IQR) 25 cent ya da altında ve her biri notasına 30 cent içinde yakın tutulur. Dinleme kontrol listesi kendi beyanı olarak işaretlenir."
+        "en": "When you sing your part alone, all 4 thirds last about 4 seconds with a flat pitch line, each within 30 cents of its note. The listening checklist is marked as self-reported.",
+        "tr": "Partini tek başına söylediğinde 4 üçlünün dördü de yaklaşık 4 saniye sürer; perde çizgisi düz kalır ve her biri notasına 30 cent içinde yakındır. Dinleme kontrol listesi kendi beyanı olarak işaretlenir."
       }
     }
   },
@@ -102,8 +102,8 @@
         "tr": "Duyamadım."
       },
       "fix": {
-        "en": "Find a quieter spot, keep the phone close and use headphones for the accompaniment.",
-        "tr": "Daha sessiz bir yer bul, telefonu yakın tut ve eşlik için kulaklık kullan."
+        "en": "Find a quieter spot, keep the phone close and sing without headphones.",
+        "tr": "Daha sessiz bir yer bul, telefonu yakın tut ve kulaklıksız söyle."
       }
     }
   ],

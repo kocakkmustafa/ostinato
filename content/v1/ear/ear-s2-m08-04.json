@@ -9,7 +9,7 @@
     },
     {
       "en": "First hear the direction: up, down or the same, like the contours in level 1.",
-      "tr": "Önce yönü duy: yukarı, aşağı ya da aynı; 1. seviyedeki konturlar gibi."
+      "tr": "Önce yönü duy: yukarı, aşağı ya da aynı; Seviye 1'deki konturlar gibi."
     },
     {
       "en": "Then the size: a step (the next line or space) or a skip (one line or space in between).",
@@ -31,8 +31,8 @@
     "measurement": ["D"],
     "engineSteps": ["A0"],
     "task": {
-      "en": "Hear the cadence and the three notes, then place notes 2 and 3 on the staff. Eight dictations. If your answer differs, “your answer” and “correct” appear side by side; listen to both.",
-      "tr": "Kadansı ve üç notayı dinle, sonra 2. ve 3. notayı porteye yerleştir. Sekiz dikte. Cevabın farklıysa ekranda “senin cevabın” ve “doğrusu” yan yana çıkar; ikisini de dinle."
+      "en": "Hear the cadence and the three notes, then place notes 2 and 3 on the staff. Eight dictations. If your answer differs, “your answer” and “expected” appear side by side; listen to both.",
+      "tr": "Kadansı ve üç notayı dinle, sonra 2. ve 3. notayı porteye yerleştir. Sekiz dikte. Cevabın farklıysa ekranda “senin cevabın” ve “beklenen” yan yana çıkar; ikisini de dinle."
     },
     "pass": { "levelDefault": true, "minCorrect": 7 },
     "drill": {

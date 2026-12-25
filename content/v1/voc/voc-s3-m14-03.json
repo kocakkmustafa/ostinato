@@ -1,6 +1,6 @@
 {
   "id": "voc-s3-m14-03",
-  "title": { "en": "Mixing legato and staccato", "tr": "Bağlı ve kesiği karıştırmak" },
+  "title": { "en": "Mixing legato and staccato", "tr": "Bağlı ve kesik notaları karıştırmak" },
   "goal": {
     "en": "Sings an original four-bar line that switches between legato and staccato bars, with the click at ♩=70.",
     "tr": "Bağlı ve kesik ölçüler arasında geçiş yapan özgün dört ölçülük diziyi klikle ♩=70'te söyler."
@@ -16,7 +16,7 @@
     },
     {
       "en": "Bar 3 is legato again: fa-mi-re-mi. Bar 4 starts with two short notes, re and ti below, then lands on do for two counts.",
-      "tr": "3. ölçü yine bağlıdır: fa-mi-re-mi. 4. ölçü iki kısa notayla başlar, re ve alttaki si; sonra iki sayım do'ya iner."
+      "tr": "3. ölçü yine bağlıdır: fa-mi-re-mi. 4. ölçü iki kısa notayla başlar, re ve alttaki si; sonra do'ya konar ve onu iki sayım tutar."
     },
     {
       "en": "The staccato notes still start on the click. Only their end comes early.",
@@ -56,8 +56,8 @@
   "prerequisites": [],
   "selfCheck": [
     {
-      "en": "I could hear the change from connected to short in every bar.",
-      "tr": "Her ölçüde bağlıdan kısaya geçişi duyabildim."
+      "en": "I could hear where the line changed from connected to short.",
+      "tr": "Dizinin bağlıdan kısaya geçtiği yerleri duyabildim."
     },
     {
       "en": "The staccato notes were no louder than the legato ones.",

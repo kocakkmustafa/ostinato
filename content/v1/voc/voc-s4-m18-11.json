@@ -50,7 +50,7 @@
     ],
     "task": {
       "en": "Listen to the count-in. Wait two bars while the other voice starts, then sing the melody on 'la'. The tempo counts dotted quarters (big beats): ♩.=50. Sing in your own octave.",
-      "tr": "Sayışı dinle. Diğer ses başlarken iki ölçü bekle, sonra ezgiyi 'la' ile söyle. Tempo noktalı dörtlükleri (büyük vuruşları) sayar: ♩.=50. Kendi oktavında söyle."
+      "tr": "Giriş sayımını dinle. Diğer ses başlarken iki ölçü bekle, sonra ezgiyi 'la' ile söyle. Tempo noktalı dörtlükleri (büyük vuruşları) sayar: ♩.=50. Kendi oktavında söyle."
     },
     "sequence": "3/4: h.r | h.r | 1:q. 1:q. | 1:q 2:e 3:q. | 3:q 2:e 3:q 4:e | 5:h. | 1':e 1':e 1':e 5:e 5:e 5:e | 3:e 3:e 3:e 1:e 1:e 1:e | 5:q 4:e 3:q 2:e | 1:h.",
     "tempo": {
@@ -113,8 +113,8 @@
         "tr": "Duyamadım."
       },
       "fix": {
-        "en": "Find a quieter spot, keep the phone close and use headphones for the accompaniment.",
-        "tr": "Daha sessiz bir yer bul, telefonu yakın tut ve eşlik için kulaklık kullan."
+        "en": "Find a quieter spot, keep the phone close and sing without headphones.",
+        "tr": "Daha sessiz bir yer bul, telefonu yakın tut ve kulaklıksız söyle."
       }
     }
   ],

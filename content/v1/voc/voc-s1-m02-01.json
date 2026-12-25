@@ -110,8 +110,8 @@
         "tr": "Farklı yön: mırıldanma yukarı yerine aşağı gitti."
       },
       "fix": {
-        "en": "Replay the example glide. Think of a small step up, as if asking a question: 'mm?'",
-        "tr": "Örnek kaydırmayı yeniden dinle. Soru sorar gibi küçük bir adım yukarı düşün: 'mm?'"
+        "en": "Think of a small step up, as if asking a question: 'mm?'",
+        "tr": "Soru sorar gibi küçük bir adım yukarı düşün: 'mm?'"
       }
     },
     {
@@ -126,8 +126,8 @@
     }
   ],
   "adaptation": {
-    "en": "Replay each pair as often as you like; the first rounds use wider gaps.",
-    "tr": "Her çifti istediğin kadar tekrar dinle; ilk turlarda aralar daha geniştir."
+    "en": "Replay each pair as often as you like and hear both notes in your head before you answer.",
+    "tr": "Her çifti istediğin kadar tekrar dinle; cevaplamadan önce iki notayı da içinden duy."
   },
   "legacy": "R: vocal-07",
   "minutes": 8,

@@ -53,7 +53,7 @@
     {
       "error": { "en": "Correct, but early after the silent bar.", "tr": "Doğru, ama sessiz ölçüden sonra erken." },
       "fix": {
-        "en": "Count bar 6 out loud in your head, '1 2 3 4', and take your breath on 4. Come in on the next 1.",
+        "en": "Count bar 6 clearly in your head, '1 2 3 4', and take your breath on 4. Come in on the next 1.",
         "tr": "6. ölçüyü içinden açıkça '1 2 3 4' diye say ve nefesini 4'te al. Sonraki 1'de gir."
       }
     },
@@ -67,8 +67,8 @@
     {
       "error": { "en": "Couldn't hear.", "tr": "Duyamadım." },
       "fix": {
-        "en": "Find a quieter spot, keep the phone close and use headphones for the accompaniment.",
-        "tr": "Daha sessiz bir yer bul, telefonu yakın tut ve eşlik için kulaklık kullan."
+        "en": "Find a quieter spot, keep the phone close and sing without headphones.",
+        "tr": "Daha sessiz bir yer bul, telefonu yakın tut ve kulaklıksız söyle."
       }
     }
   ],

@@ -24,7 +24,7 @@
     },
     {
       "en": "Use alternate picking: down on the beat, up on the 'and'.",
-      "tr": "Aşağı-yukarı pena kullan: vuruşta aşağı, 've'de yukarı."
+      "tr": "Alternatif pena kullan: vuruşta aşağı, 've'de yukarı."
     }
   ],
   "referenceAudio": {
@@ -55,14 +55,14 @@
   ],
   "commonErrors": [
     {
-      "error": { "en": "Different note, a semitone low.", "tr": "Farklı nota, yarım ses alçak." },
+      "error": { "en": "Different note, a semitone high.", "tr": "Farklı nota, yarım ses yüksek." },
       "fix": {
         "en": "On string 3 the top note is E4 at fret 9, not 10. String 3 is the only string with frets 7-9 here.",
         "tr": "3. telde üst nota 10. değil, 9. perdedeki Mi4'tür. Burada 7-9 perdeli tek tel 3. teldir."
       }
     },
     {
-      "error": { "en": "Different note, a semitone high.", "tr": "Farklı nota, yarım ses yüksek." },
+      "error": { "en": "Different note, a semitone low.", "tr": "Farklı nota, yarım ses alçak." },
       "fix": {
         "en": "On strings 6, 2 and 1 the lower note is at fret 8. On strings 5 and 4 it is at fret 7.",
         "tr": "6., 2. ve 1. tellerde alt nota 8. perdededir. 5. ve 4. tellerde 7. perdededir."

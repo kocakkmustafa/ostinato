@@ -34,8 +34,8 @@
   "referenceAudio": {
     "kinds": ["SE", "S"],
     "brief": {
-      "en": "The selected passage from the Ostinato edition in your comfortable range, soft synthesized voice, once on 'ah' and once with the words, at ♩=72 and ♩=54, over a soft accompaniment with a click. Headphones recommended.",
-      "tr": "Ostinato baskısından seçilen bölüm rahat menzilinde, yumuşak sentez ses, bir kez 'a' ile ve bir kez sözlerle, ♩=72 ve ♩=54; klikli yumuşak eşlikle. Kulaklık önerilir."
+      "en": "The selected passage from the Ostinato edition in your comfortable range, soft synthesized voice, once on 'ah' and once with the words, at ♩=72 and ♩=55, over a soft accompaniment with a click. Headphones recommended.",
+      "tr": "Ostinato baskısından seçilen bölüm rahat menzilinde, yumuşak sentez ses, bir kez 'a' ile ve bir kez sözlerle, ♩=72 ve ♩=55; klikli yumuşak eşlikle. Kulaklık önerilir."
     }
   },
   "practice": {
@@ -43,7 +43,7 @@
     "engineSteps": ["A3", "A5"],
     "task": {
       "en": "Read the passage the screen shows. Listen to the sample, sing it once on 'ah', then once with the words. Start at ♩=60 or slower and get faster only when that is easy, at most to ♩=72; a slower tempo passes too. Sing in your own octave.",
-      "tr": "Ekranın gösterdiği bölümü oku. Örneği dinle, bir kez 'a' ile, sonra bir kez sözlerle söyle. ♩=60 ya da daha yavaş başla ve ancak kolaysa hızlan, en fazla ♩=72; daha yavaş tempo da geçer. Kendi oktavında söyle."
+      "tr": "Ekranın gösterdiği bölümü oku. Örneği dinle, bir kez 'a' ile, sonra bir kez sözlerle söyle. ♩=60'ta ya da daha yavaş başla ve ancak kolaysa hızlan, en fazla ♩=72; daha yavaş tempo da geçer. Kendi oktavında söyle."
     },
     "sequence": "1:h 2 3 | 4 5 6 qr | 2:h 3 #4 | 5 6 b7 qr | 2':h 1' b7 | 6 5 4 qr | 6:h 5 4 | 3 2 1 qr | 1:h 2 3 | 4 5 6 7 | 1':h 2':q. 2':e | 3':h hr | 3':h 2' 1' | 7 6 5 4 | 3:h 2:q. 2:e | 1:h hr",
     "tempo": { "open": 60, "target": 72 },
@@ -75,7 +75,7 @@
       },
       "fix": {
         "en": "Put the consonant just before the click so the vowel lands on it. Speak the words in rhythm once, then sing.",
-        "tr": "Ünsüzü klikten hemen önce yerleştir ki ünlü tam klike otursun. Sözleri bir kez ritimle konuş, sonra söyle."
+        "tr": "Ünsüzü klikten hemen önce yerleştir ki ünlü tam kliğe otursun. Sözleri bir kez ritimle konuş, sonra söyle."
       }
     },
     {
@@ -84,8 +84,8 @@
         "tr": "Yarım seslerde farklı nota."
       },
       "fix": {
-        "en": "Mi–fa and ti–do are the small steps of the scale. Keep them close; sing that bar on 'ah' at ♩=54.",
-        "tr": "Mi–fa ve si–do gamın küçük adımlarıdır. Onları yakın tut; o ölçüyü ♩=54'te 'a' ile söyle."
+        "en": "Mi–fa and ti–do are the small steps of the scale. Keep them close; sing that bar on 'ah' at ♩=55.",
+        "tr": "Mi–fa ve si–do gamın küçük adımlarıdır. Onları yakın tut; o ölçüyü ♩=55'te 'a' ile söyle."
       }
     },
     {
@@ -94,8 +94,8 @@
         "tr": "Duyamadım."
       },
       "fix": {
-        "en": "Find a quieter spot, keep the phone close and use headphones for the accompaniment.",
-        "tr": "Daha sessiz bir yer bul, telefonu yakın tut ve eşlik için kulaklık kullan."
+        "en": "Find a quieter spot, keep the phone close and sing without headphones.",
+        "tr": "Daha sessiz bir yer bul, telefonu yakın tut ve kulaklıksız söyle."
       }
     }
   ],

@@ -31,7 +31,9 @@ build, imza, export veya upload bu taslakla yetkilendirilmez. Mağazada build4
 
 Written on 2026-12-23 from app main `a9064d32` and read again the same day on
 `3b91ede1` (version 2.0.0; app main `cb134ffc` with O2-095, O2-096, O2-143, O2-145
-and O2-146); every older version of this note is void. The note of 1.0.3 is separate and stands on
+and O2-146). Read again on 2026-12-25 on `f42d1dae`, sentence by sentence against
+the code: one sentence changed (MICROPHONE names the one bar that comes back on a
+later day, O2-079), the others hold. Every older version of this note is void. The note of 1.0.3 is separate and stands on
 `release/1.0.3`. Draft: nothing is entered in App Store Connect. The steps were
 read in the code; nobody has walked them with a finished store package on a phone.
 
@@ -39,7 +41,8 @@ Before it is entered:
 
 - **Limit.** Apple allows 4,000 **bytes** in the Notes field
   ([Platform version information](https://developer.apple.com/help/app-store-connect/reference/platform-version-information/)).
-  This text has 3,867; the line below must fit as well.
+  This text has 3,919 with the placeholder line below and 3,884 without it, so
+  the real line may have up to 115 bytes.
 - **Demo account: the founder's step.** The line `[DEMO ACCOUNT LINE - founder only]`
   holds the place. Only the founder decides whether an account is given, and
   enters it in App Store Connect. No name and no password in this repository.
@@ -84,7 +87,7 @@ Home > "Setup" > "Account": sign in, or create an account with e-mail and passwo
 [DEMO ACCOUNT LINE - founder only]
 
 MICROPHONE
-It is used by the tuner, measured lessons, the clapping parts of the ear training level tests, the microphone setup and the note observation tool ("Another practice" > "Guitar · Courses"). It starts only after a tap, and iOS asks for permission first. On the start page, "Clap lessons with the microphone" can ask for this permission in advance; it does not listen there. Sound is processed on the device and not sent. Nothing is recorded, unless the user turns on "Listen to my own recording" in Settings. That is off by default; when it is on, the last practice run (at most its first 3 minutes) is kept on the device and deleted at the next run, on leaving the lesson or the app or, after an unexpected close, when the app next opens. Leaving the screen or the app stops the microphone. Without permission, self-check lessons still work.
+It is used by the tuner, measured lessons, the one bar of them that comes back on a later day, the clapping parts of the ear training level tests, the microphone setup and the note observation tool ("Another practice" > "Guitar · Courses"). It starts only after a tap, and iOS asks for permission first. On the start page, "Clap lessons with the microphone" can ask for this permission in advance; it does not listen there. Sound is processed on the device and not sent. Nothing is recorded, unless the user turns on "Listen to my own recording" in Settings. That is off by default; when it is on, the last practice run (at most its first 3 minutes) is kept on the device and deleted at the next run, on leaving the lesson or the app or, after an unexpected close, when the app next opens. Leaving the screen or the app stops the microphone. Without permission, self-check lessons still work.
 Test without an instrument: Home > "Another practice" > "Ear training" > under "Level 1", in "Module 1" (already open), tap "Clap with the metronome" > "Start". Allow the microphone if asked, and clap with the click.
 
 CAMERA
@@ -100,9 +103,10 @@ The permission text is for a music keyboard, a closed feature. The app does not 
 The camera text prepared here for O2-078 stands in the CAMERA section since 2026-12-24,
 with the merge of O2-078.
 
-The microphone judgement of single notes (O2-070, O2-079) has no prepared text
-here: its limits are not decided yet. The MICROPHONE section says only what is
-open today.
+The help with a single note that did not go well (O2-070, "listen, try, fix,
+repeat", `ostinatoListenTryFixRepeatOpen`) is closed and has no prepared text
+here: its limits are not decided yet. The one bar on a later day (O2-079) is open
+since 2026-12-24 and stands in the MICROPHONE section.
 
 ## Gizlilik formu taslağı ve paket kontrolü
 

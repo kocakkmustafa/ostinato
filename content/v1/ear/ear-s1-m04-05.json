@@ -11,16 +11,16 @@
       "tr": "Bu yeni bir konu değil, bir kontrol: sol ve fa anahtarından, ek çizgiler dahil 20 nota."
     },
     {
-      "en": "You have up to 3 seconds per note. Speed comes from landmarks, not from counting every line.",
-      "tr": "Her nota için en fazla 3 saniyen var. Hız, her çizgiyi saymaktan değil, işaret notalarından gelir."
+      "en": "Aim for about 3 seconds per note. Speed comes from landmarks, not from counting every line.",
+      "tr": "Nota başına yaklaşık 3 saniye hedefle. Hız, her çizgiyi saymaktan değil, işaret notalarından gelir."
     },
     {
       "en": "Look at the clef first, then the nearest landmark, then the step.",
       "tr": "Önce anahtara, sonra en yakın işaret notasına, sonra adıma bak."
     },
     {
-      "en": "If time runs out on a note, it counts as not answered.",
-      "tr": "Bir notada süre biterse o nota cevaplanmamış sayılır."
+      "en": "The app does not time you; it counts only your first answers.",
+      "tr": "Uygulama süre tutmaz; yalnız ilk cevaplarını sayar."
     }
   ],
   "referenceAudio": {
@@ -31,15 +31,15 @@
     "measurement": ["D"],
     "engineSteps": ["A0"],
     "task": {
-      "en": "Name 20 notes from both clefs, with up to 3 seconds for each.",
-      "tr": "İki anahtardan 20 notayı, her biri için en fazla 3 saniyede adlandır."
+      "en": "Name 20 notes from both clefs, aiming for about 3 seconds for each.",
+      "tr": "İki anahtardan 20 notayı adlandır; her biri için yaklaşık 3 saniye hedefle."
     },
     "pass": {
       "levelDefault": false,
-      "minCorrect": 18,
+      "minCorrect": 16,
       "text": {
-        "en": "At least 18 of 20 notes named correctly, each within 3 seconds.",
-        "tr": "20 notanın en az 18'i, her biri 3 saniye içinde doğru adlandırılır."
+        "en": "At least 16 of 20 answers correct. The app does not measure the time.",
+        "tr": "20 cevabın en az 16'sı doğru. Uygulama süreyi ölçmez."
       }
     },
     "drill": {
@@ -80,8 +80,8 @@
     }
   ],
   "adaptation": {
-    "en": "Practise without the timer in 'Treble-clef notes' and 'Bass-clef notes', then try again.",
-    "tr": "Süresiz pratik için 'Sol anahtarı notaları' ve 'Fa anahtarı notaları' derslerine dön, sonra yeniden dene."
+    "en": "Practise slowly in 'Treble-clef notes' and 'Bass-clef notes', then try again.",
+    "tr": "Önce 'Sol anahtarı notaları' ve 'Fa anahtarı notaları' derslerinde yavaş çalış, sonra yeniden dene."
   },
   "minutes": 6,
   "expertPending": true

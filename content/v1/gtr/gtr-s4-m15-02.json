@@ -1,6 +1,6 @@
 {
   "id": "gtr-s4-m15-02",
-  "title": { "en": "Full F major", "tr": "Tam Fa majör" },
+  "title": { "en": "Full F major", "tr": "Tam F majör" },
   "goal": {
     "en": "Plays the E-shape F (1-3-3-2-1-1) with all six strings ringing.",
     "tr": "E-şekli F'yi (1-3-3-2-1-1) altı telin hepsi çalarak temiz çalar."
@@ -64,8 +64,8 @@
     {
       "error": { "en": "Different chord: string 3 not heard.", "tr": "Farklı akor: 3. tel duyulmadı." },
       "fix": {
-        "en": "Finger 2 is flat or finger 3 is leaning on string 3. Arch both and press with the tips.",
-        "tr": "2. parmak düz kalmış ya da 3. parmak 3. tele yaslanıyor. İkisini de kavisle ve uçlarıyla bas."
+        "en": "Finger 2 is flat or finger 4 is leaning on string 3. Arch both and press with the tips.",
+        "tr": "2. parmak düz kalmış ya da 4. parmak 3. tele yaslanıyor. İkisini de kavisli tut ve uçlarıyla bas."
       }
     },
     {

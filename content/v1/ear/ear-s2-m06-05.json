@@ -34,8 +34,8 @@
     "measurement": ["D"],
     "engineSteps": ["A0"],
     "task": {
-      "en": "Hear the two notes and choose one of four: M2, M3, P5 or P8. If your answer differs, “your answer” and “correct” appear side by side; listen to both.",
-      "tr": "İki notayı dinle ve dördünden birini seç: B2, B3, T5 ya da T8. Cevabın farklıysa ekranda “senin cevabın” ve “doğrusu” yan yana çıkar; ikisini de dinle."
+      "en": "Hear the two notes and choose one of four: M2, M3, P5 or P8. If your answer differs, “your answer” and “expected” appear side by side; listen to both.",
+      "tr": "İki notayı dinle ve dördünden birini seç: B2, B3, T5 ya da T8. Cevabın farklıysa ekranda “senin cevabın” ve “beklenen” yan yana çıkar; ikisini de dinle."
     },
     "pass": { "levelDefault": true, "minCorrect": 13 },
     "drill": {

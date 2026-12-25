@@ -1,6 +1,6 @@
 {
   "id": "voc-s2-m08-08",
-  "title": { "en": "Soft singing without breathiness", "tr": "Hafif ama nefessiz olmayan ses" },
+  "title": { "en": "Soft singing without breathiness", "tr": "Hışırtısız hafif ses" },
   "goal": {
     "en": "Sings four notes at p with a clear, non-breathy tone, each within 40 cents.",
     "tr": "Dört notayı p'de, hışırtısız net bir sesle söyler; her biri 40 cent içinde kalır."
@@ -54,7 +54,7 @@
   "safety": ["Ç", "V1", "V3"],
   "prerequisites": [],
   "selfCheck": [
-    { "en": "My soft notes sounded clear, like the reference, not airy.", "tr": "Hafif notalarım havalı değil, referans gibi net duyuldu." },
+    { "en": "My soft notes sounded clear, like the reference, not airy.", "tr": "Hafif notalarım hışırtılı değil, referans gibi net duyuldu." },
     { "en": "I did not run out of air on any note.", "tr": "Hiçbir notada havam bitmedi." },
     { "en": "My throat stayed relaxed while I sang softly.", "tr": "Hafif söylerken boğazım gevşek kaldı." },
     { "en": "I sang without straining.", "tr": "Zorlamadan söyledim." }

@@ -60,8 +60,8 @@
     {
       "error": { "en": "Correct note, but late.", "tr": "Doğru nota, ama geç." },
       "fix": {
-        "en": "The jump from G3 to A3 at the bar line is late. Place finger 2 at fret 2 while G3 still rings.",
-        "tr": "Ölçü çizgisindeki Sol3'ten La3'e geçiş geç. Sol3 çalarken 2. parmağı 2. perdeye hazırla."
+        "en": "The jump from G3 to A3 at the bar line is late. Hold finger 2 just above fret 2 while G3 still rings.",
+        "tr": "Ölçü çizgisindeki Sol3'ten La3'e geçiş geç. Sol3 çalarken 2. parmağı 2. perdenin hemen üstünde hazır tut."
       }
     }
   ],

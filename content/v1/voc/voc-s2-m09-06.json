@@ -30,8 +30,8 @@
   "referenceAudio": {
     "kinds": ["S"],
     "brief": {
-      "en": "Four generated short melodies on degrees 1–5, soft synthesized voice, each played in a key that differs from your comfortable start note.",
-      "tr": "1–5. derecelerden üretilmiş dört kısa ezgi, yumuşak sentez ses; her biri senin rahat başlangıç notandan farklı bir tonda çalınır."
+      "en": "Four generated short melodies on degrees 1–5, soft synthesized voice, each played in a key that fits your voice.",
+      "tr": "1–5. derecelerden üretilmiş dört kısa ezgi, yumuşak sentez ses; her biri sesine uyan bir tonda çalınır."
     }
   },
   "practice": {
@@ -44,8 +44,8 @@
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "In each melody, at least 80% of the moves between your notes are within 40 cents of the moves you heard. The start note is free.",
-        "tr": "Her ezgide notaların arasındaki hareketlerin en az %80'i duyduğun hareketlere 40 cent ya da daha yakın. Başlangıç notası serbest."
+        "en": "Over all 4 melodies together, at least 80% of your notes are within 40 cents of the notes you heard, in any octave.",
+        "tr": "4 ezginin toplamında notalarının en az %80'i, hangi oktavda olursa olsun, duyduğun notalara 40 cent ya da daha yakın."
       }
     }
   },
@@ -68,15 +68,15 @@
     {
       "error": { "en": "Different note: a skip a semitone too small.", "tr": "Farklı nota: bir atlama yarım ses küçük." },
       "fix": {
-        "en": "Moving to a new key often shrinks skips. Fill the skip in your head with its steps, then sing it again.",
-        "tr": "Yeni bir tona geçmek atlamaları çoğu zaman küçültür. Atlamayı içinden basamaklarıyla doldur, sonra yeniden söyle."
+        "en": "Skips often shrink when you sing a melody back. Fill the skip in your head with its steps, then sing it again.",
+        "tr": "Bir ezgiyi geri söylerken atlamalar çoğu zaman küçülür. Atlamayı içinden basamaklarıyla doldur, sonra yeniden söyle."
       }
     },
     {
       "error": { "en": "Different note: the line drifts lower note by note.", "tr": "Farklı nota: dizi nota nota alçalıyor." },
       "fix": {
-        "en": "Your first note sets your new key. Keep it in your head as an anchor and measure each move from the note before, not from memory of the example's pitch.",
-        "tr": "İlk notan yeni tonunu belirler. Onu içinden bir çapa olarak tut; her hareketi örneğin perdesini hatırlayarak değil, bir önceki notadan ölç."
+        "en": "Your first note is your anchor. Keep it in your head and measure each move from the note before.",
+        "tr": "İlk notan çapandır. Onu içinden tut ve her hareketi bir önceki notadan ölç."
       }
     },
     {
@@ -88,8 +88,8 @@
     }
   ],
   "adaptation": {
-    "en": "Let the app give you a start note in your range for the first two melodies, then choose your own.",
-    "tr": "İlk iki ezgide başlangıç notasını menzilinden uygulama versin, sonra kendin seç."
+    "en": "Echo only the first two notes of each melody at first, then sing the whole melody.",
+    "tr": "Başta her ezginin yalnız ilk iki notasını geri söyle, sonra ezginin tamamını söyle."
   },
   "minutes": 10,
   "expertPending": true

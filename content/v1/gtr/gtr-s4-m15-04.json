@@ -65,7 +65,7 @@
       "error": { "en": "Different chord: string 4 not heard.", "tr": "Farklı akor: 4. tel duyulmadı." },
       "fix": {
         "en": "Finger 3 is leaning on string 4. Arch it and press with the tip.",
-        "tr": "3. parmak 4. tele yaslanıyor. Kavisle ve ucuyla bas."
+        "tr": "3. parmak 4. tele yaslanıyor. Parmağı kavisli tut ve ucuyla bas."
       }
     }
   ],

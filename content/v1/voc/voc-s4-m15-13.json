@@ -19,7 +19,7 @@
     },
     {
       "en": "Stop at once, and for today, for pain, burning, dizziness, breathlessness, a scratchy throat or effort that keeps growing. Don't try to fix it with an exercise.",
-      "tr": "Ağrı, yanma, baş dönmesi, nefes darlığı, boğazda tırmalanma ya da giderek artan zorlanmada hemen dur ve bugünlük bırak. Bunu bir alıştırmayla düzeltmeye çalışma."
+      "tr": "Ağrı, yanma, baş dönmesi, nefes darlığı, boğazda gıcıklanma ya da giderek artan zorlanmada hemen dur ve bugünlük bırak. Bunu bir alıştırmayla düzeltmeye çalışma."
     },
     {
       "en": "The cool-down: hum 5-4-3-2-1 softly on “mm” twice. Then say a few ordinary words.",
@@ -59,8 +59,8 @@
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "Finish both hums with the notes in order, each within 50 cents, and tick every item on the checklist. If you noticed a fatigue sign, skip the hums; the checklist alone completes the lesson. The checklist part is marked as self-reported.",
-        "tr": "İki mırıldanmayı da notalar sırayla ve her biri 50 cent içinde gelecek şekilde bitir ve kontrol listesindeki her maddeyi işaretle. Yorgunluk belirtisi fark ettiysen mırıldanmaları atla; kontrol listesi tek başına dersi tamamlar. Kontrol listesi bölümü kendi beyanı olarak işaretlenir."
+        "en": "Finish both hums with the notes in order, each within 30 cents, and tick every item on the checklist. If you noticed a fatigue sign, skip the hums; the checklist alone completes the lesson. The checklist part is marked as self-reported.",
+        "tr": "İki mırıldanmayı da notalar sırayla ve her biri 30 cent içinde gelecek şekilde bitir ve kontrol listesindeki her maddeyi işaretle. Yorgunluk işareti fark ettiysen mırıldanmaları atla; kontrol listesi tek başına dersi tamamlar. Kontrol listesi bölümü kendi beyanı olarak işaretlenir."
       }
     }
   },
@@ -78,7 +78,7 @@
     },
     {
       "en": "I stopped singing for the day if I noticed a fatigue sign.",
-      "tr": "Yorgunluk belirtisi fark ettiysem o gün söylemeyi bıraktım."
+      "tr": "Yorgunluk işareti fark ettiysem o gün söylemeyi bıraktım."
     },
     {
       "en": "If I hummed, the hum stayed soft and easy.",

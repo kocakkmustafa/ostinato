@@ -15,7 +15,7 @@
     },
     {
       "en": "Before the first try, scan the meter, notes, rests and the hardest string change.",
-      "tr": "İlk denemeden önce ölçüyü, notaları, susları ve en zor tel geçişini tara."
+      "tr": "İlk denemeden önce ölçü işaretini, notaları, susları ve en zor tel geçişini tara."
     },
     {
       "en": "After the first try, open the note results. Pick the one bar with the most \"Different note\" results.",
@@ -98,7 +98,7 @@
       },
       "fix": {
         "en": "Keep going after a slip. Look one bar ahead, not at your hand.",
-        "tr": "Bir kaçıştan sonra devam et. Eline değil, bir ölçü ileriye bak."
+        "tr": "Bir hatadan sonra devam et. Eline değil, bir ölçü ileriye bak."
       }
     }
   ],

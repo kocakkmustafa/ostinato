@@ -8,7 +8,7 @@
   "explanation": [
     {
       "en": "In these lines the melody moves between the staves. Notes on the upper staff are for the right hand, notes on the lower staff for the left.",
-      "tr": "Bu dizilerde ezgi porteler arasında gezer. Üst portedeki notalar sağ el, alt portedeki notalar sol el içindir."
+      "tr": "Bu dizilerde melodi porteler arasında gezer. Üst portedeki notalar sağ el, alt portedeki notalar sol el içindir."
     },
     {
       "en": "Both hands stay in C position the whole time: left hand C3 to G3, right hand C4 to G4. The hands take turns and never start a note together.",
@@ -56,7 +56,7 @@
   "selfCheck": [
     { "en": "I found every change of staff before I played.", "tr": "Çalmadan önce her porte değişimini buldum." },
     { "en": "The waiting hand was ready above its first key.", "tr": "Bekleyen el ilk tuşunun üstünde hazırdı." },
-    { "en": "I kept going after a slip.", "tr": "Bir kaçıştan sonra devam ettim." },
+    { "en": "I kept going after a slip.", "tr": "Bir hatadan sonra devam ettim." },
     { "en": "I looked at the music, not at my hands.", "tr": "Ellerime değil, notaya baktım." }
   ],
   "commonErrors": [

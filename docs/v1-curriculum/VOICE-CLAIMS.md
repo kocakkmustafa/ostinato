@@ -154,7 +154,7 @@ Not shown to anybody, and so not in the table: `pass.text`, `commonErrors`, `ada
 | O1 | Over the drone, sing do-mi-sol four times. | s2-m05-01 |
 | O1 | Mi and sol sounded calm over the drone. | s2-m05-01 |
 | M3 | The app places the arpeggio inside your comfortable range. | s2-m05-02 +1 |
-| M3 | The app keeps all five keys inside your comfortable range. | s2-m05-03 |
+| M3 | The app keeps all five rounds inside your comfortable range. | s2-m05-03 |
 | T1 | No hard push from the throat. | s2-m05-06 |
 | M2 | The app places the line inside your comfortable range. | s2-m05-07 |
 | H8 | Warm-up routine 3 | s2-m05-09 |
@@ -216,7 +216,7 @@ Not shown to anybody, and so not in the table: `pass.text`, `commonErrors`, `ada
 | M4 | Part 1, echo: the app plays three new two-bar melodies at ♩=70. | s2-m09-15 |
 | M2 | Sing it from memory if you can; the line on screen is allowed. | s2-m09-15 |
 | M1 | Sings the five vowels 'ah', 'eh', 'ee', 'oh', 'oo' on one note, each one within 35 cents. | s3-m10-01 |
-| M3 | The app picks one comfortable note inside your range. | s3-m10-01 |
+| M3 | The app picks one comfortable note in your range. | s3-m10-01 |
 | M2 | Moves through 'ah-eh-ee-oh-oo' on one held note, on do, mi and sol, with a flat pitch line. | s3-m10-02 |
 | M2 | Watch the pitch line while you hold the note. | s3-m10-02 |
 | T1 | Don't hold your breath to make it last. | s3-m10-02 |
@@ -245,7 +245,7 @@ Not shown to anybody, and so not in the table: `pass.text`, `commonErrors`, `ada
 | H8 | Register warm-up | s3-m11-10 |
 | H8 | Completes a register warm-up: lip-trill sirens, octave slides on “oo” and five-note scales. | s3-m11-10 |
 | H4 | Sing in blocks of at most 10 minutes, with at least 15 quiet minutes in between. | s3-m11-11 |
-| H7 | Each shows a practice-day situation; choose what to do: sip water and go on, take a quiet break, plan a shorter and lighter session, or end for today. | s3-m11-11 |
+| H7 | Each shows a practice-day situation; choose what to do: sip water and go on, take a quiet break, plan a shorter, lighter session, or end for today. | s3-m11-11 |
 | M3 | The app places it inside your comfortable range. | s3-m11-12 |
 | O1 | Sings the minor arpeggio 1-♭3-5-♭3-1 four times over a drone, in tune. | s3-m12-02 |
 | O1 | A drone holds 1 underneath. | s3-m12-02 |
@@ -285,8 +285,8 @@ Not shown to anybody, and so not in the table: `pass.text`, `commonErrors`, `ada
 | M3 | The app saves the new notes, and later lessons place exercises inside them. | s4-m15-09 |
 | M3 | Then look at today's new limit on screen. | s4-m15-09 |
 | H3 | My soft notes were clear, not whispered. | s4-m15-11 |
-| M2 | Holds four notes inside the comfortable range for 4 to 6 seconds each, with a flat pitch line. | s4-m15-12 |
-| M3 | The app picks four notes inside your saved range. | s4-m15-12 |
+| M2 | Holds four notes in the comfortable range for 4 to 6 seconds each, with a flat pitch line. | s4-m15-12 |
+| M3 | The app picks four notes in your saved range and keeps away from its edges. | s4-m15-12 |
 | H6 | Fatigue signs and cool-down | s4-m15-13 |
 | H6 | Recognises signs of vocal fatigue and ends a session with a soft humming cool-down. | s4-m15-13 |
 | H6 | Signs of fatigue: a voice that feels heavy, a scratchy throat, notes that need more effort than at the start, or a top note that keeps getting lower. | s4-m15-13 |
@@ -300,7 +300,7 @@ Not shown to anybody, and so not in the table: `pass.text`, `commonErrors`, `ada
 | T1 | My throat stayed loose during the slides. | s4-m16-06 |
 | M8 | Time is free here; the app shows your pitch line and judges nothing. | s4-m16-08 |
 | M8 | The app checks your notes here, not how much you swing; you judge the swing by ear. | s4-m16-09 |
-| M5 | First answer 3 on-screen questions about the form: put the three lines in order, or name the chord in a given bar. | s4-m16-10 |
+| M5 | First answer 3 on-screen questions about the form: put its three lines in order, then name the chord in two given bars. | s4-m16-10 |
 | M8 | The app checks where you land, not how you get there. | s4-m17-01 |
 | M8 | The pitch line shows where you land; nothing is scored here. | s4-m17-09 |
 | T1 | The movement is in the pitch, not in the jaw or the throat. | s4-m17-10 |

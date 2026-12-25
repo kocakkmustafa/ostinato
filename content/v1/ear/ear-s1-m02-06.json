@@ -59,15 +59,15 @@
     {
       "error": { "en": "Different note, mi is a little low.", "tr": "Farklı nota, mi biraz alçak." },
       "fix": {
-        "en": "Mi is a whole step above re; replay the reference and aim a touch higher.",
-        "tr": "Mi, re'den bir tam ses yukarıdadır; referansı yeniden dinle ve biraz daha yukarıyı hedefle."
+        "en": "Mi is a whole step above re; play do-re-mi on an instrument or a keyboard app and aim a touch higher.",
+        "tr": "Mi, re'den bir tam ses yukarıdadır; bir çalgıda ya da klavye uygulamasında do-re-mi çal ve biraz daha yukarıyı hedefle."
       }
     },
     {
       "error": { "en": "Different note, the last do is lower than the first.", "tr": "Farklı nota, son do ilkinden alçak." },
       "fix": {
-        "en": "Replay do before the last round and land on it softly.",
-        "tr": "Son turdan önce do'yu yeniden dinle ve yumuşakça üstüne in."
+        "en": "Play do on an instrument or a keyboard app before the last round and land on it softly.",
+        "tr": "Son turdan önce bir çalgıda ya da klavye uygulamasında do'yu çal ve yumuşakça üstüne in."
       }
     },
     {

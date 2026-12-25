@@ -47,7 +47,7 @@ final class PracticeStaffPlan {
 /// `gtr-s4-m18-07` (two voices) is not here: it needs the chord engine and
 /// never opens the practice screen; its lesson page shows [twoVoiceLine].
 const Map<String, PracticeStaffPlan> practiceStaffPlans = {
-  // "The score and fingering on screen are an Ostinato edition."
+  // "The melody on screen is an Ostinato edition."
   'gtr-s3-m12-11': PracticeStaffPlan(),
   'gtr-s4-m18-01': PracticeStaffPlan(tabHidden: true),
   'gtr-s4-m18-02': PracticeStaffPlan(tabHidden: true),

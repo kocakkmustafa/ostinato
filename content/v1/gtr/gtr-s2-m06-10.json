@@ -34,8 +34,8 @@
     "measurement": ["M"],
     "engineSteps": ["A3"],
     "task": {
-      "en": "Strum Em in down-up eighths at ♩=70: 2 bars p, then 2 bars f. Play the four bars twice. Strong bars need at least 5 dB more than soft bars.",
-      "tr": "Em'i ♩=70'te aşağı-yukarı sekizlikle çal: 2 ölçü p, sonra 2 ölçü f. Dört ölçüyü iki kez çal. Güçlü ölçüler yumuşaklardan en az 5 dB güçlü olmalı."
+      "en": "Strum Em in down-up eighths at ♩=70: 2 bars p, then 2 bars f. Play the four bars twice. Make the strong bars clearly louder than the soft bars; you judge this by ear.",
+      "tr": "Em'i ♩=70'te aşağı-yukarı sekizlikle çal: 2 ölçü p, sonra 2 ölçü f. Dört ölçüyü iki kez çal. Güçlü ölçüler yumuşaklardan belirgin biçimde daha gür olsun; buna kulağınla sen karar verirsin."
     },
     "sequence": "4/4: ee ee ee ee | ee ee ee ee | ee ee ee ee | ee ee ee ee",
     "tempo": { "open": 70, "target": 70 },
@@ -46,12 +46,12 @@
   "prerequisites": [],
   "selfCheck": [
     { "en": "The soft and strong bars were clearly different.", "tr": "Yumuşak ve güçlü ölçüler belirgin biçimde farklıydı." },
-    { "en": "I did not speed up or slow down.", "tr": "Hızlanmadım ya da yavaşlamadım." },
+    { "en": "I did not speed up or slow down.", "tr": "Ne hızlandım ne de yavaşladım." },
     { "en": "My strumming matched the reference at the slow tempo.", "tr": "Vuruşum yavaş tempoda referansla aynıydı." }
   ],
   "commonErrors": [
     {
-      "error": { "en": "Different: soft and strong were less than 5 dB apart.", "tr": "Farklı: yumuşak ile güçlü arasındaki fark 5 dB'nin altında kaldı." },
+      "error": { "en": "Different: soft and strong sound almost the same.", "tr": "Farklı: yumuşak ile güçlü neredeyse aynı duyuluyor." },
       "fix": { "en": "Make p softer rather than f louder. Strum with the pick closer to the strings.", "tr": "f'yi güçlendirmek yerine p'yi yumuşat. Penayı tellere daha yakın tutarak vur." }
     },
     {

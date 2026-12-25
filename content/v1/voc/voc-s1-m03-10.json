@@ -15,7 +15,7 @@
     },
     {
       "en": "Sing the scale 1→8→1 at ♩=70, one note per click, and hold the last 1 for two clicks.",
-      "tr": "Gamı ♩=70'te 1→8→1 söyle, her klike bir nota; son 1'i iki klik tut."
+      "tr": "Gamı ♩=70'te 1→8→1 söyle, her kliğe bir nota; son 1'i iki klik tut."
     },
     {
       "en": "If a note is not easy, leave it out. That does not count as a different note.",
@@ -50,7 +50,7 @@
     ],
     "task": {
       "en": "Warm up, then after the count-in sing the scale up and down at ♩=70, one note per click. Hold the last 1 for two clicks. Sing in your own octave.",
-      "tr": "Isın, sonra giriş sayımından sonra gamı ♩=70'te çık ve in, her klike bir nota. Son 1'i iki klik tut. Kendi oktavında söyle."
+      "tr": "Isın, sonra giriş sayımından sonra gamı ♩=70'te çık ve in, her kliğe bir nota. Son 1'i iki klik tut. Kendi oktavında söyle."
     },
     "sequence": "1-2-3-4 | 5-6-7-8 | 7-6-5-4 | 3-2-1:h",
     "tempo": {
@@ -96,8 +96,8 @@
         "tr": "Duyamadım."
       },
       "fix": {
-        "en": "Turn the click down or use headphones so the microphone hears only your voice.",
-        "tr": "Kliği kıs ya da kulaklık tak; mikrofon yalnız sesini duysun."
+        "en": "Find a quieter spot, keep the phone close and sing without headphones.",
+        "tr": "Daha sessiz bir yer bul, telefonu yakın tut ve kulaklıksız söyle."
       }
     }
   ],

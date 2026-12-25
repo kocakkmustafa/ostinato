@@ -73,8 +73,8 @@
   "commonErrors": [
     {
       "error": {
-        "en": "Different answer: “quiet break” chosen for a hoarse voice.",
-        "tr": "Farklı cevap: kısık ses için “sessiz mola” seçildi."
+        "en": "Different answer: “take a quiet break” chosen for a hoarse voice.",
+        "tr": "Farklı cevap: kısık ses için “sessiz mola ver” seçildi."
       },
       "fix": {
         "en": "A hoarse, ill or tired voice means no singing today; a short break is not enough.",
@@ -83,8 +83,8 @@
     },
     {
       "error": {
-        "en": "Different answer: “sip and go on” chosen after a long block without a break.",
-        "tr": "Farklı cevap: molasız uzun bir bloktan sonra “yudum al ve devam et” seçildi."
+        "en": "Different answer: “sip water and go on” chosen after a long block without a break.",
+        "tr": "Farklı cevap: molasız uzun bir bloktan sonra “bir yudum su iç ve devam et” seçildi."
       },
       "fix": {
         "en": "Water does not replace rest. After a long block, take a quiet break of 15 minutes first.",

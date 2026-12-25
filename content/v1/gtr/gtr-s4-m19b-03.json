@@ -38,8 +38,8 @@
     "measurement": ["M"],
     "engineSteps": ["A2", "A3"],
     "task": {
-      "en": "Play each figure twice in eighth notes with a metronome or counting aloud, then rest one bar before the next figure. Start at ♩=60 and move up in steps of 5 to ♩=70. 1 hammer-ons up, 2 pull-offs down, 3 both on strings 1–3, 4 both on strings 3–5.",
-      "tr": "Her figürü metronomla ya da sesli sayarak sekizliklerle iki kez çal, sonra bir sonraki figürden önce bir ölçü dinlen. ♩=60'tan başla, 5'er adımla ♩=70'e çık. 1 çıkışta çekiçler, 2 inişte çekmeler, 3 1–3. tellerde ikisi, 4 3–5. tellerde ikisi."
+      "en": "Play each figure twice in eighth notes with a metronome or counting aloud, then rest one bar before the next figure. Start at ♩=60 and move up in steps of 5 to ♩=70. 1 hammer-ons up, 2 pull-offs down, 3 both on strings 1–3, 4 both on strings 4–6.",
+      "tr": "Her figürü metronomla ya da sesli sayarak sekizliklerle iki kez çal, sonra bir sonraki figürden önce bir ölçü dinlen. ♩=60'tan başla, 5'er adımla ♩=70'e çık. 1: çıkışta çekiçler, 2: inişte çekmeler, 3: 1–3. tellerde ikisi, 4: 4–6. tellerde ikisi."
     },
     "sequence": "1: A2 h C3 D3 h E3 G3 h A3 C4 h D4 ×2 · 2: D4 p C4 A3 p G3 E3 p D3 C3 p A2 ×2 · 3: A4 h C5 p A4 E4 h G4 p E4 D4 p C4 ×2 · 4: G3 h A3 p G3 E3 D3 h E3 p D3 C3 ×2",
     "tempo": { "open": 60, "target": 70 },
@@ -64,8 +64,8 @@
     {
       "error": { "en": "Correct note, but early.", "tr": "Doğru nota, ama erken." },
       "fix": {
-        "en": "The legato note is rushed. Count the eighths aloud and let the hammer land on the 'and'.",
-        "tr": "Legato notası aceleye geliyor. Sekizlikleri sesli say ve çekiç 've'ye denk gelsin."
+        "en": "The legato note is rushed. Count the eighths aloud; in figures 1 and 4 the hammer lands on the 'and'.",
+        "tr": "Legato notası aceleye geliyor. Sekizlikleri sesli say; 1. ve 4. figürde çekiç 've'ye denk gelir."
       }
     },
     {

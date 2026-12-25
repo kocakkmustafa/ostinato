@@ -42,8 +42,8 @@
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "Level 1 note and timing rules, and each note rings for at least 80% of its written length.",
-        "tr": "Seviye 1 nota ve zamanlama ölçütü; her nota yazılı süresinin en az %80'i boyunca çalar."
+        "en": "Level 1 note and timing rules, and each note rings for its full written length. You judge the length by ear; the app does not measure it.",
+        "tr": "Seviye 1 nota ve zamanlama ölçütü; her nota yazılı süresi boyunca çalar. Süreye kulağınla sen karar verirsin; uygulama onu ölçmez."
       }
     }
   },

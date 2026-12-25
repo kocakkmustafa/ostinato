@@ -39,15 +39,15 @@
     "engineSteps": ["A3"],
     "task": {
       "en": "With the click at ♩=70, strum Am on beat 1 and stop it on beat 3 for two bars. Then on G: strum on 1 and 3 and stop on 2 and 4 for one bar, then strum on 1 and stop on 3.",
-      "tr": "Klik ♩=70'teyken iki ölçü Am'i 1. vuruşta çal, 3. vuruşta sustur. Sonra G'de: bir ölçü 1 ve 3'te çal, 2 ve 4'te sustur; ardından 1'de çal, 3'te sustur."
+      "tr": "Klik ♩=70'teyken iki ölçü Am'yi 1. vuruşta çal, 3. vuruşta sustur. Sonra G'de: bir ölçü 1 ve 3'te çal, 2 ve 4'te sustur; ardından 1'de çal, 3'te sustur."
     },
     "sequence": "4/4: Am h hr | Am h hr | G q qr q qr | G h hr",
     "tempo": { "open": 70, "target": 70 },
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "Level 2 timing, and at each rest the sound falls by at least 20 dB within 100 ms.",
-        "tr": "Seviye 2 zamanlama ölçütü; her susta ses 100 ms içinde en az 20 dB düşer."
+        "en": "Level 2 timing, and the sound stops fully at each rest. You judge the stop by ear; the app does not measure it.",
+        "tr": "Seviye 2 zamanlama ölçütü; her susta ses tamamen kesilir. Susturmaya kulağınla sen karar verirsin; uygulama onu ölçmez."
       }
     }
   },
@@ -65,7 +65,7 @@
       "fix": { "en": "Usually the open strings. Bring the strumming-hand side down at the same moment as you ease the fretting fingers.", "tr": "Çoğu zaman açık teller. Sol el parmaklarını gevşettiğin anda sağ elinin yanını da tellere indir." }
     },
     {
-      "error": { "en": "Correct, but late.", "tr": "Doğru, ama geç." },
+      "error": { "en": "Different: the stop came late.", "tr": "Farklı: susturma geç kaldı." },
       "fix": { "en": "The stop came after the rest began. Start moving both hands on the 'and' before it.", "tr": "Susturma sus başladıktan sonra geldi. İki eli de ondan önceki 've'de harekete geçir." }
     }
   ],

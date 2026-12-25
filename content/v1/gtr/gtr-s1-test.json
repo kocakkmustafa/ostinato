@@ -50,7 +50,7 @@
       "levelDefault": false,
       "text": {
         "en": "Tuning: every string within 5 cents. The criteria for the other parts are on each lesson's own screen.",
-        "tr": "Akort: her tel 5 cent içinde. Diğer bölümlerin ölçütleri dersin kendi ekranında yazar."
+        "tr": "Akort: her tel 5 cent içinde. Diğer bölümlerin ölçütleri her dersin kendi ekranında yazar."
       },
       "minCorrect": 5
     },

@@ -2,20 +2,20 @@
   "id": "gtr-s3-m13-12",
   "title": {
     "en": "Twelve bars in E",
-    "tr": "E'de on iki ölçü"
+    "tr": "Mi'de on iki ölçü"
   },
   "goal": {
     "en": "Names the chord of any bar in the 12-bar blues in E, and the three chord rows.",
-    "tr": "E'deki 12 ölçülük blues'ta herhangi bir ölçünün akorunu ve üç akor satırını söyler."
+    "tr": "Mi'deki 12 ölçülük blues'ta herhangi bir ölçünün akorunu ve üç akor satırını söyler."
   },
   "explanation": [
     {
       "en": "The 12-bar blues in E has three lines of four bars. Line 1: E7 E7 E7 E7. Line 2: A7 A7 E7 E7. Line 3: B7 A7 E7 B7.",
-      "tr": "E'deki 12 ölçülük blues dörder ölçülük üç satırdır. 1. satır: E7 E7 E7 E7. 2. satır: A7 A7 E7 E7. 3. satır: B7 A7 E7 B7."
+      "tr": "Mi'deki 12 ölçülük blues dörder ölçülük üç satırdır. 1. satır: E7 E7 E7 E7. 2. satır: A7 A7 E7 E7. 3. satır: B7 A7 E7 B7."
     },
     {
       "en": "E7, A7 and B7 are the I, IV and V chords of E. The same form in A uses A7, D7 and E7.",
-      "tr": "E7, A7 ve B7, Mi'nin I, IV ve V akorlarıdır. Aynı kalıp La'da A7, D7 ve E7 ile çalınır."
+      "tr": "E7, A7 ve B7, Mi'nin I, IV ve V akorlarıdır. Aynı biçim La'da A7, D7 ve E7 ile çalınır."
     },
     {
       "en": "Line 2 starts in bar 5 with the change to the IV chord, A7. Line 3 starts in bar 9 with the V chord, B7.",

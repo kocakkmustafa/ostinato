@@ -12,7 +12,7 @@
     },
     {
       "en": "In time, a bend must arrive on the beat. Start the push as you pick, and reach the target before the next eighth.",
-      "tr": "Zaman içinde bend vuruşa yetişmelidir. İtişi penayla birlikte başlat ve hedefe bir sonraki sekizlikten önce ulaş."
+      "tr": "Tempoyla çalarken bend vuruşa yetişmelidir. İtişi penayla birlikte başlat ve hedefe bir sonraki sekizlikten önce ulaş."
     },
     {
       "en": "Licks 1 and 2 bend a whole step and hold for one beat. Lick 3 bends up and releases over two beats. Lick 4 bends on string 1 over the E7 chord.",
@@ -46,8 +46,8 @@
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "Level 4 note and timing accuracy, and each bend settles within ±25 cents of its target.",
-        "tr": "Seviye 4 nota ve zamanlama ölçütü; her bend hedefinin ±25 cent içine oturur."
+        "en": "Level 4 note and timing accuracy, and each bend reaches its target pitch. You judge the pitch of the bends by ear; the app does not measure it.",
+        "tr": "Seviye 4 nota ve zamanlama ölçütü; her bend hedef sesine ulaşır. Bend'lerin sesine kulağınla sen karar verirsin; uygulama onu ölçmez."
       }
     }
   },
@@ -65,14 +65,14 @@
       "error": { "en": "Different note: the bend stops below the target.", "tr": "Farklı nota: bend hedefin altında kalıyor." },
       "fix": {
         "en": "In time the push gets shorter. Bend the first note alone, out of time, then put it back into the lick.",
-        "tr": "Zaman içinde itiş kısalıyor. İlk notayı tek başına, zamansız çek, sonra lick'in içine geri koy."
+        "tr": "Tempoyla çalarken itiş kısalıyor. İlk notayı tek başına, tempoya uymadan çek, sonra lick'in içine geri koy."
       }
     },
     {
       "error": { "en": "Different note, a whole step high.", "tr": "Farklı nota, tam ses yüksek." },
       "fix": {
         "en": "The string was still bent when you picked the next note. Release it fully before the next pick.",
-        "tr": "Sonraki notayı çaldığında tel hâlâ bükülüydü. Sonraki vuruştan önce teli tamamen bırak."
+        "tr": "Sonraki notayı çaldığında tel hâlâ bükülüydü. Penayı yeniden vurmadan önce teli tamamen bırak."
       }
     },
     {
@@ -84,8 +84,8 @@
     }
   ],
   "adaptation": {
-    "en": "Loop one lick at a time at ♩=55 over a two-bar backing, then join them.",
-    "tr": "İki ölçülük eşlik üstünde her seferinde bir lick'i ♩=55'te döngüle, sonra birleştir."
+    "en": "Loop one lick at a time at ♩=55, then join them.",
+    "tr": "Her seferinde bir lick'i ♩=55'te döngüle, sonra birleştir."
   },
   "minutes": 15,
   "expertPending": true

@@ -6,7 +6,7 @@
   },
   "goal": {
     "en": "Plays an original 8-bar progression that joins B7 and the sus chords at ♩=60, changing on beat 1.",
-    "tr": "B7 ile sus akorlarını birleştiren özgün 8 ölçülük akış ♩=60'ta çalar, akoru 1. vuruşta değiştirir."
+    "tr": "B7 ile sus akorlarını birleştiren özgün 8 ölçülük akışı ♩=60'ta çalar, akoru 1. vuruşta değiştirir."
   },
   "explanation": [
     {
@@ -90,8 +90,8 @@
         "tr": "Duyamadım."
       },
       "fix": {
-        "en": "Lower the accompaniment or use headphones.",
-        "tr": "Eşliğin sesini kıs ya da kulaklık kullan."
+        "en": "Find a quieter spot, keep the phone close and use headphones for the click.",
+        "tr": "Daha sessiz bir yer bul, telefonu yakın tut ve klik için kulaklık kullan."
       }
     }
   ],

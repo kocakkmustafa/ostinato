@@ -19,8 +19,8 @@
       "tr": "Önce biçimi aklında tut: yukarı, aşağı ya da geri dönen. Sonra her hareketin büyüklüğünü: basamak mı, atlama mı."
     },
     {
-      "en": "Listen to the whole motif before you open your mouth. Then sing it back on 'la' or in solfège, at your own pace.",
-      "tr": "Ağzını açmadan önce motifin tamamını dinle. Sonra kendi hızında 'la' ile ya da solfejle geri söyle."
+      "en": "Listen to the whole motif before you open your mouth. Then sing it back on 'la' or in solfège, in time with the moving line.",
+      "tr": "Ağzını açmadan önce motifin tamamını dinle. Sonra ilerleyen çizgiyle birlikte 'la' ile ya da solfejle geri söyle."
     },
     {
       "en": "Sing in your own octave. The app compares your notes octave-folded.",
@@ -38,8 +38,8 @@
     "measurement": ["M"],
     "engineSteps": ["A5"],
     "task": {
-      "en": "Listen to 6 motifs. After each one, sing its three notes back in your own octave. You may replay a motif once before you answer. The motifs change on every attempt.",
-      "tr": "6 motif dinle. Her birinin ardından üç notasını kendi oktavında geri söyle. Cevaplamadan önce bir motifi bir kez yeniden dinleyebilirsin. Motifler her denemede değişir."
+      "en": "Listen to 6 motifs. After each one, sing its three notes back in your own octave. You may replay a motif as often as you like before you answer. The motifs change on every attempt.",
+      "tr": "6 motif dinle. Her birinin ardından üç notasını kendi oktavında geri söyle. Cevaplamadan önce bir motifi istediğin kadar yeniden dinleyebilirsin. Motifler her denemede değişir."
     },
     "pass": { "levelDefault": true }
   },
@@ -69,8 +69,8 @@
     {
       "error": { "en": "Different note, the whole motif a little low.", "tr": "Farklı nota: motifin tamamı biraz alçak." },
       "fix": {
-        "en": "The shape is there; the start drifted. Hear do again, hum it softly, then begin the motif from the note it asks for.",
-        "tr": "Biçim yerinde; başlangıç kaymış. Do'yu yeniden dinle, hafifçe mırıldan, sonra motife istediği notadan başla."
+        "en": "The shape is there; the start drifted. Replay the motif, hum its first note softly, then sing the motif from that note.",
+        "tr": "Biçim yerinde; başlangıç kaymış. Motifi yeniden dinle, ilk notasını hafifçe mırıldan, sonra motifi o notadan söyle."
       }
     },
     {
@@ -82,8 +82,8 @@
     }
   ],
   "adaptation": {
-    "en": "Replay each motif twice and hum it on 'mm' before you sing it.",
-    "tr": "Her motifi iki kez dinle ve söylemeden önce 'mm' ile mırıldan."
+    "en": "Replay each motif once and hum it on 'mm' before you sing it.",
+    "tr": "Her motifi bir kez yeniden dinle ve söylemeden önce 'mm' ile mırıldan."
   },
   "minutes": 8,
   "expertPending": true

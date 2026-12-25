@@ -15,7 +15,7 @@
     },
     {
       "en": "This study is No. 61, Allegro moderato, in G major, 16 bars. The right hand sings a dotted tune high up, between G5 and G6. The left hand plays a broken-chord accompaniment in quarter notes, G3 D4 B3 D4, with C4 in some bars.",
-      "tr": "Bu etüt 61 numaralı Allegro moderato'dur: Sol majör, 16 ölçü. Sağ el tizde, Sol5 ile Sol6 arasında noktalı bir ezgi söyler. Sol el dörtlüklerle kırık akor eşliği çalar: Sol3 Re4 Si3 Re4, bazı ölçülerde Do4 ile."
+      "tr": "Bu etüt 61 numaralı Allegro moderato'dur: Sol majör, 16 ölçü. Sağ el tizde, Sol5 ile Sol6 arasında noktalı bir melodi söyler. Sol el dörtlüklerle kırık akor eşliği çalar: Sol3 Re4 Si3 Re4, bazı ölçülerde Do4 ile."
     },
     {
       "en": "The left hand plays on every beat. On beats 1 and 3 it usually starts together with the right hand: there the line on screen shows the right-hand note, and the left-hand note is not measured. The left-hand notes that start on their own, mostly D4 on beats 2 and 4, are measured.",
@@ -69,11 +69,11 @@
   "selfCheck": [
     {
       "en": "I kept going after a slip.",
-      "tr": "Bir kaçıştan sonra devam ettim."
+      "tr": "Bir hatadan sonra devam ettim."
     },
     {
       "en": "I did not speed up or slow down.",
-      "tr": "Hızlanmadım ya da yavaşlamadım."
+      "tr": "Ne hızlandım ne de yavaşladım."
     },
     {
       "en": "Every hand shift was ready before the note.",
@@ -92,7 +92,7 @@
       },
       "fix": {
         "en": "Late notes gather around the bar lines. Loop the two bars around the slip at ♩=50, then rejoin the piece.",
-        "tr": "Geç notalar ölçü çizgilerinin çevresinde toplanıyor. Kaçışın olduğu iki ölçüyü ♩=50'de döngüle, sonra parçaya dön."
+        "tr": "Geç notalar ölçü çizgilerinin çevresinde toplanıyor. Hatanın olduğu iki ölçüyü ♩=50'de döngüle, sonra parçaya dön."
       }
     },
     {

@@ -2,11 +2,11 @@
   "id": "ear-s1-m03-07",
   "title": {
     "en": "Reading bar symbols",
-    "tr": "Ölçü işaretlerini okumak"
+    "tr": "Ölçü sembollerini okumak"
   },
   "goal": {
     "en": "Names the bar line, the double bar line and the time signature.",
-    "tr": "Ölçü çizgisini, çift çizgiyi ve ölçü sayısını adlandırır."
+    "tr": "Ölçü çizgisini, çift çizgiyi ve ölçü işaretini adlandırır."
   },
   "explanation": [
     {
@@ -15,7 +15,7 @@
     },
     {
       "en": "The time signature 4/4 sits at the start. The top 4 means four beats in each bar; the bottom 4 means a quarter note gets the beat.",
-      "tr": "Başta 4/4 ölçü sayısı yer alır. Üstteki 4 her ölçüde dört vuruş, alttaki 4 vuruşu dörtlüğün aldığı demektir."
+      "tr": "Başta 4/4 ölçü işareti yer alır. Üstteki 4 her ölçüde dört vuruş, alttaki 4 vuruşu dörtlüğün aldığı demektir."
     },
     {
       "en": "Look at the highlighted sign and decide: one line, two lines side by side, or two numbers.",
@@ -38,7 +38,7 @@
     ],
     "task": {
       "en": "Look at the highlighted sign on the staff and choose its name: bar line, double bar line or time signature.",
-      "tr": "Portede vurgulanan işarete bak ve adını seç: ölçü çizgisi, çift çizgi ya da ölçü sayısı."
+      "tr": "Portede vurgulanan işarete bak ve adını seç: ölçü çizgisi, çift çizgi ya da ölçü işareti."
     },
     "pass": {
       "levelDefault": false,
@@ -70,12 +70,12 @@
   "commonErrors": [
     {
       "error": {
-        "en": "Different answer: the top number was read as the note value.",
-        "tr": "Farklı cevap: üstteki sayı nota değeri sanıldı."
+        "en": "Different answer: the time signature was mixed up with a bar line.",
+        "tr": "Farklı cevap: ölçü işareti ile ölçü çizgisi karıştırıldı."
       },
       "fix": {
-        "en": "Top number: how many beats. Bottom number: which note gets the beat.",
-        "tr": "Üst sayı: kaç vuruş. Alt sayı: vuruşu hangi nota alır."
+        "en": "The time signature is two numbers, one above the other, at the start. Bar lines are upright lines.",
+        "tr": "Ölçü işareti, başta üst üste duran iki sayıdır. Ölçü çizgileri dikey çizgilerdir."
       }
     },
     {

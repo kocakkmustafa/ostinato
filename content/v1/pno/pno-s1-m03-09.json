@@ -49,13 +49,13 @@
   "prerequisites": [],
   "selfCheck": [
     { "en": "I held the notes at the end of bars 2 and 4 for two full beats.", "tr": "2. ve 4. ölçülerin sonundaki notaları tam iki vuruş tuttum." },
-    { "en": "I did not speed up or slow down.", "tr": "Hızlanmadım ya da yavaşlamadım." },
+    { "en": "I did not speed up or slow down.", "tr": "Ne hızlandım ne de yavaşladım." },
     { "en": "My shoulders and wrists stayed loose.", "tr": "Omuzlarım ve bileklerim gevşek kaldı." },
     { "en": "My line matched the reference at the slow tempo.", "tr": "Dizim yavaş tempoda referansla aynıydı." }
   ],
   "commonErrors": [
     {
-      "error": { "en": "Different note, one step low.", "tr": "Farklı nota, bir basamak alçak." },
+      "error": { "en": "Different note, one step high.", "tr": "Farklı nota, bir basamak yüksek." },
       "fix": {
         "en": "In bar 2, F3 to D3 is a skip down from finger 2 to finger 4. Skip finger 3.",
         "tr": "2. ölçüde Fa3'ten Re3'e 2. parmaktan 4. parmağa aşağı atlamadır. 3. parmağı geç."

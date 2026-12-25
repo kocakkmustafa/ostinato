@@ -8,7 +8,7 @@
   "explanation": [
     {
       "en": "The A-shape minor is open Am (x-0-2-2-1-0) moved up the neck, with the index finger as the nut.",
-      "tr": "A-şekli minör, açık Am'nin (x-0-2-2-1-0) sapta yukarı taşınmış hâlidir; işaret parmağı eşik olur."
+      "tr": "A-şekli minör, açık Am'nin (x-0-2-2-1-0) sapta yukarı taşınmış hâlidir; işaret parmağı üst eşik olur."
     },
     {
       "en": "Bm is x-2-4-4-3-2. Barre fret 2 with the index finger. Finger 2 goes on string 2, fret 3. Fingers 3 and 4 go on strings 4 and 3, fret 4.",
@@ -56,15 +56,15 @@
     {
       "error": { "en": "Different chord: string 1 not heard.", "tr": "Farklı akor: 1. tel duyulmadı." },
       "fix": {
-        "en": "The index finger lifts at its tip. Move it closer to the fret and let its edge, not the soft pad, hold string 1.",
-        "tr": "İşaret parmağının ucu kalkıyor. Parmağı perdeye yaklaştır; 1. teli yumuşak iç kısım değil kenar tutsun."
+        "en": "The index finger lifts near its base. Move it closer to the fret and let its edge, not the soft pad, hold string 1.",
+        "tr": "İşaret parmağı dibine yakın yerden kalkıyor. Parmağı perdeye yaklaştır; 1. teli yumuşak iç kısım değil kenar tutsun."
       }
     },
     {
-      "error": { "en": "Different chord: string 3 not heard.", "tr": "Farklı akor: 3. tel duyulmadı." },
+      "error": { "en": "Different chord: string 2 not heard.", "tr": "Farklı akor: 2. tel duyulmadı." },
       "fix": {
         "en": "Finger 4 is flat and leans on string 2. Press string 3 with the very tip and arch the finger.",
-        "tr": "4. parmak düz duruyor ve 2. tele yaslanıyor. 3. teli tam uçla bas ve parmağı kemerle."
+        "tr": "4. parmak düz duruyor ve 2. tele yaslanıyor. 3. teli tam uçla bas ve parmağı kavisli tut."
       }
     }
   ],

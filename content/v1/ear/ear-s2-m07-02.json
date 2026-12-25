@@ -34,8 +34,8 @@
     "measurement": ["D"],
     "engineSteps": ["A0"],
     "task": {
-      "en": "Hear each two-bar rhythm and write it with the note buttons. Six dictations. If your answer differs, “your answer” and “correct” appear side by side; listen to both.",
-      "tr": "Her iki ölçülük ritmi dinle ve nota düğmeleriyle yaz. Altı dikte. Cevabın farklıysa ekranda “senin cevabın” ve “doğrusu” yan yana çıkar; ikisini de dinle."
+      "en": "Hear each two-bar rhythm and write it with the note buttons. Six dictations. If your answer differs, “your answer” and “expected” appear side by side; listen to both.",
+      "tr": "Her iki ölçülük ritmi dinle ve nota düğmeleriyle yaz. Altı dikte. Cevabın farklıysa ekranda “senin cevabın” ve “beklenen” yan yana çıkar; ikisini de dinle."
     },
     "pass": { "levelDefault": true, "minCorrect": 5 },
     "drill": {

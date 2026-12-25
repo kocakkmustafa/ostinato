@@ -36,8 +36,8 @@
       "S"
     ],
     "brief": {
-      "en": "The selected passage from the Ostinato edition in your comfortable range, soft synthesized voice, once on 'ah' and once with the words, at ♩=72 and ♩=54, over a soft accompaniment with a click. Headphones recommended.",
-      "tr": "Ostinato baskısından seçilen bölüm rahat menzilinde, yumuşak sentez ses, bir kez 'a' ile ve bir kez sözlerle, ♩=72 ve ♩=54; klikli yumuşak eşlikle. Kulaklık önerilir."
+      "en": "The selected passage from the Ostinato edition in your comfortable range, soft synthesized voice, once on 'ah' and once with the words, at ♩=72 and ♩=55, over a soft accompaniment with a click. Headphones recommended.",
+      "tr": "Ostinato baskısından seçilen bölüm rahat menzilinde, yumuşak sentez ses, bir kez 'a' ile ve bir kez sözlerle, ♩=72 ve ♩=55; klikli yumuşak eşlikle. Kulaklık önerilir."
     }
   },
   "practice": {
@@ -50,7 +50,7 @@
     ],
     "task": {
       "en": "Read the passage the screen shows. Listen to the sample, sing it once on 'ah', then once with the words. Start at ♩=60 or slower and get faster only when that is easy, at most to ♩=72; a slower tempo passes too. Sing in your own octave.",
-      "tr": "Ekranın gösterdiği bölümü oku. Örneği dinle, bir kez 'a' ile, sonra bir kez sözlerle söyle. ♩=60 ya da daha yavaş başla ve ancak kolaysa hızlan, en fazla ♩=72; daha yavaş tempo da geçer. Kendi oktavında söyle."
+      "tr": "Ekranın gösterdiği bölümü oku. Örneği dinle, bir kez 'a' ile, sonra bir kez sözlerle söyle. ♩=60'ta ya da daha yavaş başla ve ancak kolaysa hızlan, en fazla ♩=72; daha yavaş tempo da geçer. Kendi oktavında söyle."
     },
     "sequence": "2/4: qr er 5:e | 6:e 5:e 6:e 5:e | 4:e 3:e er 3:e | 3:e 2:e 3:e 2:e | 2:e 1:e er 5:e | 6:e 5:e 6:e 5:e | 4:e 3:e er 6:e | 6:e 5:e 5:e #4:e | 3:q er 5:e | 6:e 5:e 6:e 5:e | 6:e #5:e er 3:e | 4:e 3:e 4:e 3:e | 3:e 6:e er 6:e | 6:e 5:e 6:e 5:e | 6:e 5:e er 4:e | 4:e 3:e 3:e 2:e | 1:q er 1:e | 2:e 1:e 2:e 1:e | 1:e 1':q 6:e | 6:s 5:s 6:s 5:s 6:s 5:s 6:s 5:s | 1:q qr",
     "tempo": {
@@ -95,7 +95,7 @@
       },
       "fix": {
         "en": "The ornament took time from the beat. Start it a little earlier, so the main note lands on its click.",
-        "tr": "Süsleme vuruştan zaman aldı. Onu biraz daha erken başlat ki asıl nota kendi klikine otursun."
+        "tr": "Süsleme vuruştan zaman aldı. Onu biraz daha erken başlat ki asıl nota kendi kliğine otursun."
       }
     },
     {
@@ -114,8 +114,8 @@
         "tr": "Duyamadım."
       },
       "fix": {
-        "en": "Find a quieter spot, keep the phone close and use headphones for the accompaniment.",
-        "tr": "Daha sessiz bir yer bul, telefonu yakın tut ve eşlik için kulaklık kullan."
+        "en": "Find a quieter spot, keep the phone close and sing without headphones.",
+        "tr": "Daha sessiz bir yer bul, telefonu yakın tut ve kulaklıksız söyle."
       }
     }
   ],

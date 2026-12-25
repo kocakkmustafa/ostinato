@@ -50,8 +50,8 @@
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "At least 3 of the 4 tones start within 100 ms of the click, on a steady pitch.",
-        "tr": "4 sesin en az 3'ü kliğe 100 ms içinde ve kararlı bir perdede başlar."
+        "en": "At least 3 of the 4 tones start on the click, on a steady pitch. You judge the start by the line; the app does not measure it.",
+        "tr": "4 sesin en az 3'ü klikte ve kararlı bir perdede başlar. Başlangıca çizgiye bakarak sen karar verirsin; uygulama onu ölçmez."
       }
     }
   },

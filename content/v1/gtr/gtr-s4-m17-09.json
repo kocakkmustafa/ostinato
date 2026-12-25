@@ -2,8 +2,8 @@
   "id": "gtr-s4-m17-09",
   "title": { "en": "A melody in position", "tr": "Pozisyonda melodi" },
   "goal": {
-    "en": "Plays an original eight-bar melody in G major without leaving position II, over an accompaniment at ♩=70.",
-    "tr": "Özgün sekiz ölçülük melodiyi Sol majörde, II. pozisyondan çıkmadan, eşlikle ♩=70'te çalar."
+    "en": "Plays an original eight-bar melody in G major without leaving position II, with the click at ♩=70.",
+    "tr": "Özgün sekiz ölçülük melodiyi Sol majörde, II. pozisyondan çıkmadan, klikle ♩=70'te çalar."
   },
   "explanation": [
     {
@@ -16,7 +16,7 @@
     },
     {
       "en": "There are two four-bar phrases. The first ends on A3 and sounds open, like a question. The second ends on G3, the home note.",
-      "tr": "İki dört ölçülük cümle var. İlki La3'te biter ve soru gibi açık kalır. İkincisi ev notası Sol3'te biter."
+      "tr": "Dört ölçülük iki cümle var. İlki La3'te biter ve soru gibi açık kalır. İkincisi merkez nota Sol3'te biter."
     },
     {
       "en": "Rhythm: quarter notes, with a half note at the end of bar 2 and whole notes in bars 4 and 8. Let those long notes ring their full length.",
@@ -51,7 +51,7 @@
   "selfCheck": [
     { "en": "My index finger stayed at fret 2 the whole time.", "tr": "İşaret parmağım baştan sona 2. perdede kaldı." },
     { "en": "I let the long notes ring their full length.", "tr": "Uzun notaları tam süreleri boyunca çınlattım." },
-    { "en": "I did not speed up or slow down.", "tr": "Hızlanmadım ya da yavaşlamadım." }
+    { "en": "I did not speed up or slow down.", "tr": "Ne hızlandım ne de yavaşladım." }
   ],
   "commonErrors": [
     {

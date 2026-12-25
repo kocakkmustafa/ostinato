@@ -2,8 +2,8 @@
   "id": "voc-s4-test",
   "title": { "en": "Level 4 test", "tr": "Seviye 4 testi" },
   "goal": {
-    "en": "Shows the Level 4 skills: range with a steady hold, pentatonic singing and improvisation, melisma, a second voice in harmony and two public-domain pieces.",
-    "tr": "Seviye 4 becerilerini gösterir: kararlı tutmayla menzil, pentatonik söyleme ve doğaçlama, melisma, armonide ikinci ses ve iki kamu malı parça."
+    "en": "Shows the Level 4 skills: range with a steady hold, pentatonic singing and improvisation, melisma, a second voice in harmony and two Level 4 pieces.",
+    "tr": "Seviye 4 becerilerini gösterir: kararlı tutmayla menzil, pentatonik söyleme ve doğaçlama, melisma, armonide ikinci ses ve iki Seviye 4 parçası."
   },
   "explanation": [
     {
@@ -16,7 +16,7 @@
     },
     {
       "en": "Part 3, melisma: a new original eight-bar line with runs at ♩=90. Start light and keep your throat loose. Start at ♩=60 or slower and get faster only when that is easy; a slower tempo passes too.",
-      "tr": "3. bölüm, melisma: ♩=90'da koşulu, yeni bir özgün sekiz ölçülük dizi. Hafif başla, boğazını sıkma. ♩=60 ya da daha yavaş başla ve ancak kolaysa hızlan; daha yavaş tempo da geçer."
+      "tr": "3. bölüm, melisma: ♩=90'da koşulu, yeni bir özgün sekiz ölçülük dizi. Hafif başla, boğazını sıkma. ♩=60'ta ya da daha yavaş başla ve ancak kolaysa hızlan; daha yavaş tempo da geçer."
     },
     {
       "en": "Part 4, harmony: a new original two-part study of eight bars at ♩=76. The app plays the upper part and you sing the lower part. This part is a self-check.",
@@ -48,8 +48,8 @@
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "Each part passes on its own. Range: Level 4 pitch and timing accuracy, and the held note stays within an IQR of 25 cents. Pentatonic: the scale meets Level 4 accuracy and at least 90% of your improvised notes are in the scale pool. Melisma, harmony and repertoire: Level 4 pitch accuracy, and Level 4 timing accuracy where a click or accompaniment plays. The melisma passes at a slower tempo too.",
-        "tr": "Her bölüm kendi başına geçer. Menzil: Seviye 4 perde ve zamanlama ölçütü; tutulan notanın IQR'si 25 cent içinde kalır. Pentatonik: gam Seviye 4 ölçütünü sağlar ve doğaçladığın notaların en az %90'ı gam havuzundan gelir. Melisma, armoni ve repertuvar: Seviye 4 perde ölçütü; klik ya da eşlik çalıyorsa Seviye 4 zamanlama ölçütü. Melisma daha yavaş bir tempoda da geçer."
+        "en": "Each part passes on its own. Range: Level 4 pitch and timing accuracy, and the held note keeps a flat pitch line. Pentatonic: the scale meets Level 4 accuracy and nearly all of your improvised notes are in the scale pool; you judge the improvisation by ear. Melisma and repertoire: Level 4 pitch accuracy, and Level 4 timing accuracy where a click or accompaniment plays. Harmony is a self-check. The melisma passes at a slower tempo too.",
+        "tr": "Her bölüm kendi başına geçer. Menzil: Seviye 4 perde ve zamanlama ölçütü; tutulan notanın perde çizgisi düz kalır. Pentatonik: gam Seviye 4 ölçütünü sağlar ve doğaçladığın notaların neredeyse hepsi gam havuzundan gelir; doğaçlamaya kulağınla sen karar verirsin. Melisma ve repertuvar: Seviye 4 perde ölçütü; klik ya da eşlik çalıyorsa Seviye 4 zamanlama ölçütü. Armoni bir öz-kontroldür. Melisma daha yavaş bir tempoda da geçer."
       }
     }
   },
@@ -69,14 +69,14 @@
       "error": { "en": "Correct, but late.", "tr": "Doğru, ama geç." },
       "fix": {
         "en": "Take your breath on the beat before and start each note with its click, not after it.",
-        "tr": "Nefesini bir önceki vuruşta al ve her notayı klikinden sonra değil, klikle birlikte başlat."
+        "tr": "Nefesini bir önceki vuruşta al ve her notayı kliğinden sonra değil, klikle birlikte başlat."
       }
     },
     {
       "error": { "en": "Couldn't hear.", "tr": "Duyamadım." },
       "fix": {
-        "en": "Find a quieter spot, keep the phone close and use headphones for the accompaniment.",
-        "tr": "Daha sessiz bir yer bul, telefonu yakın tut ve eşlik için kulaklık kullan."
+        "en": "Find a quieter spot, keep the phone close and sing without headphones.",
+        "tr": "Daha sessiz bir yer bul, telefonu yakın tut ve kulaklıksız söyle."
       }
     }
   ],

@@ -48,8 +48,8 @@
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "The noise floor is marked OK and a 3-second hum is read with no “Couldn't hear”.",
-        "tr": "Gürültü tabanı uygun görünür ve 3 saniyelik mırıldanma “Duyamadım” olmadan okunur."
+        "en": "A 3-second hum shows as an unbroken line.",
+        "tr": "3 saniyelik bir mırıldanma kesintisiz bir çizgi olarak görünür."
       }
     }
   },

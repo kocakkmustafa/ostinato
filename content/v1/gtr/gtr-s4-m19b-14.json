@@ -19,12 +19,12 @@
       "tr": "Boğuk vuruşlar için sağ elin yanını tam köprünün üstünde tellere koy. Vurgulu akorlarda eli kaldır ki çınlasınlar."
     },
     {
-      "en": "Use only downstrokes and keep them small: the pick moves just across the three low strings. Small strokes are what make speed possible.",
-      "tr": "Yalnız aşağı vuruş kullan ve küçük tut: pena yalnız üç pes telin üstünden geçsin. Hızı mümkün kılan küçük vuruşlardır."
+      "en": "Use only downstrokes and keep them small: the pick moves just across the three strings of the chord. Small strokes are what make speed possible.",
+      "tr": "Yalnız aşağı vuruş kullan ve küçük tut: pena yalnız akorun üç telinin üstünden geçsin. Hızı mümkün kılan küçük vuruşlardır."
     },
     {
       "en": "Listen to the timing of every stroke and to the ringing chords yourself. Palm-muted notes have no clear pitch.",
-      "tr": "Her vuruşun zamanlamasını ve çınlayan akorları kendin dinle. Palm mute notaların net bir perdesi yoktur."
+      "tr": "Her vuruşun zamanlamasını ve çınlayan akorları kendin dinle. Palm mute notaların net bir ses yüksekliği yoktur."
     },
     {
       "en": "Fast downstrokes tire the forearm. Play in short sets; if the forearm or wrist tightens, lower the tempo and shake the hand loose.",
@@ -53,7 +53,7 @@
   "safety": ["Ç", "G1", "G2", "G3"],
   "prerequisites": [],
   "selfCheck": [
-    { "en": "The chugs sounded muted and the accents rang open.", "tr": "Boğuk vuruşlar susturulmuş, vurgular açık çınladı." },
+    { "en": "The chugs sounded muted and the accents rang open.", "tr": "Boğuk vuruşlar kısık duyuldu, vurgular açık çınladı." },
     { "en": "My downstrokes stayed small and even.", "tr": "Aşağı vuruşlarım küçük ve eşit kaldı." },
     { "en": "My forearm stayed loose at the target tempo.", "tr": "Ön kolum hedef tempoda gevşek kaldı." }
   ],
@@ -68,8 +68,8 @@
     {
       "error": { "en": "Different chord: string 4 not heard.", "tr": "Farklı akor: 4. tel duyulmadı." },
       "fix": {
-        "en": "The palm is still on the strings on the accents. Lift it a little for the open chords.",
-        "tr": "Vurgularda avuç hâlâ tellerin üstünde. Açık akorlar için biraz kaldır."
+        "en": "The palm is still on the strings on the accents. Lift it a little for the unmuted chords.",
+        "tr": "Vurgularda avuç hâlâ tellerin üstünde. Susturulmamış akorlar için biraz kaldır."
       }
     },
     {

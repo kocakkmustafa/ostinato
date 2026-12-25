@@ -39,8 +39,8 @@
       "A0"
     ],
     "task": {
-      "en": "Hear each two-bar rhythm with dotted quarters and write it with the note buttons. Six dictations. If your answer differs, “your answer” and “correct” appear side by side; listen to both.",
-      "tr": "Noktalı dörtlüklü her iki ölçülük ritmi dinle ve nota düğmeleriyle yaz. Altı dikte. Cevabın farklıysa ekranda “senin cevabın” ve “doğrusu” yan yana çıkar; ikisini de dinle."
+      "en": "Hear each two-bar rhythm and write it with the note buttons. Many have a dotted quarter, but not all. Six dictations. If your answer differs, “your answer” and “expected” appear side by side; listen to both.",
+      "tr": "Her iki ölçülük ritmi dinle ve nota düğmeleriyle yaz. Çoğunda noktalı dörtlük vardır, ama hepsinde değil. Altı dikte. Cevabın farklıysa ekranda “senin cevabın” ve “beklenen” yan yana çıkar; ikisini de dinle."
     },
     "pass": {
       "levelDefault": false,

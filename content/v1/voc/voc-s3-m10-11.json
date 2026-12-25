@@ -12,7 +12,7 @@
     },
     {
       "en": "Hold the vowel for the note's length. Put the consonants quickly at the edges, so the vowel lands on the click.",
-      "tr": "Ünlüyü notanın süresi boyunca tut. Ünsüzleri kenarlara hızlıca koy; ünlü tam klike otursun."
+      "tr": "Ünlüyü notanın süresi boyunca tut. Ünsüzleri kenarlara hızlıca koy; ünlü tam kliğe otursun."
     },
     {
       "en": "Bars 1–4: 'Ev-'ry mor-ning / I a-wake, / o-pen up the / door and see.' Bars 5–8: 'sun-light on the / gar-den gate, / and the world is / shi-ning.'",
@@ -77,8 +77,8 @@
     {
       "error": { "en": "Couldn't hear.", "tr": "Duyamadım." },
       "fix": {
-        "en": "Find a quieter spot, keep the phone close and use headphones for the accompaniment.",
-        "tr": "Daha sessiz bir yer bul, telefonu yakın tut ve eşlik için kulaklık kullan."
+        "en": "Find a quieter spot, keep the phone close and sing without headphones.",
+        "tr": "Daha sessiz bir yer bul, telefonu yakın tut ve kulaklıksız söyle."
       }
     }
   ],

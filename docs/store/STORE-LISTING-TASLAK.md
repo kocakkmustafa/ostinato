@@ -56,8 +56,8 @@ doğru nota, akort başarısı, akor, zamanlama, mutlak dB(A) veya ustalık puan
 Gitar kursu mikrofonsuz tamamlanabilir.
 
 Native izin/kanal kaynakları ve derleme kanıtı, gerçek telefonda mikrofon
-kabulü sayılmaz. Stüdyo ölçümü ve gerçek telefon doğrulaması sınırı ekranda
-belirtilir. Eski duruş rotaları mikrofon başlatmaz; kamera/abonelik/puan
+kabulü sayılmaz. Ekran, doğruluğun telefonun mikrofonuna ve odaya bağlı olduğunu
+ve ölçülen sonuçların değişebileceğini söyler. Eski duruş rotaları mikrofon başlatmaz; kamera/abonelik/puan
 kapıları bu çalışmada açılmadı. Mağaza gönderimi yapılmadı.
 
 ## Tarihsel kamera kontrol listesi (2026-08-16; yeni kurs kapısı ayrı)

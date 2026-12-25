@@ -23,7 +23,7 @@
     },
     {
       "en": "Bar 31 has a quick figure: B♭4 as an eighth, then C5 and D5 as two sixteenths. Play it light and land on G4 on beat 2.",
-      "tr": "31. ölçüde hızlı bir figür var: sekizlik Si♭4, ardından iki onaltılık Do5 ve Re5. Hafif çal ve 2. vuruşta Sol4'e in."
+      "tr": "31. ölçüde hızlı bir figür var: sekizlik Si♭4, ardından iki on altılık Do5 ve Re5. Hafif çal ve 2. vuruşta Sol4'e in."
     },
     {
       "en": "Practise in two-bar sections at a slow tempo, then join them. The score on screen is the Ostinato engraving, made from a 1906 Munich edition; fingering and tempo are ours.",
@@ -72,11 +72,11 @@
   "selfCheck": [
     {
       "en": "I kept going after a slip.",
-      "tr": "Bir kaçıştan sonra devam ettim."
+      "tr": "Bir hatadan sonra devam ettim."
     },
     {
       "en": "I did not speed up or slow down.",
-      "tr": "Hızlanmadım ya da yavaşlamadım."
+      "tr": "Ne hızlandım ne de yavaşladım."
     },
     {
       "en": "The first beat of each bar was the strongest.",
@@ -95,7 +95,7 @@
       },
       "fix": {
         "en": "Late notes gather around the bar lines. Loop the two bars around the slip at ♩=50, then rejoin the piece.",
-        "tr": "Geç notalar ölçü çizgilerinin çevresinde toplanıyor. Kaçışın olduğu iki ölçüyü ♩=50'de döngüle, sonra parçaya dön."
+        "tr": "Geç notalar ölçü çizgilerinin çevresinde toplanıyor. Hatanın olduğu iki ölçüyü ♩=50'de döngüle, sonra parçaya dön."
       }
     },
     {
