@@ -429,6 +429,7 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
           title: _l.lesson.title.of(context),
           lessonId: _l.lesson.id,
           course: _l.lesson.course,
+          minCorrect: _l.lesson.practice.pass.minCorrect,
           passNote: _passNote,
           // The lessons a test names belong to all its parts, not to this one.
           wayBack: _partDrill

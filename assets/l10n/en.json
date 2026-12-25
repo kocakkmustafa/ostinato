@@ -1451,6 +1451,7 @@
 "3776c88854ba968b":"Sound reached the microphone, but I heard no note or beat where one was due, so nothing was judged. Try again; if you did play, move closer to the phone.",
 "34ed021e7e8118db":"I did not hear enough of this run to judge it. Check the setup, then try again.",
 "cc0a6751e8c2b1f6":"A long recording plays in parts, with a short break between them.",
+"4b304b4bf410f466":"Only 3 minutes of this run were kept.",
 "dd5894be12715ba1":"met",
 "bda34aee58dc3145":"not met",
 "a783fdd361bc032e":"The run was stopped before the end.",
