@@ -577,7 +577,7 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
                           child: Text(
                             uiText(
                               context,
-                              _ear ? V1CourseCopy.earTitle : V1CourseCopy.title,
+                              V1CourseCopy.titleOf(widget.course),
                             ),
                             style: hankenText(
                               size: OstinatoType.titlePlus,
@@ -591,7 +591,7 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
                     Text(
                       uiText(
                         context,
-                        _ear ? V1CourseCopy.earIntro : V1CourseCopy.intro,
+                        V1CourseCopy.introOf(widget.course),
                         values: V1CourseCopy.introValues(catalog),
                       ),
                       style: hankenText(size: OstinatoType.small, height: 1.45),

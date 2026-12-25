@@ -6,6 +6,7 @@ import 'package:flutter/widgets.dart';
 
 import '../../src/rust/api.dart' show ProgressRecord;
 import '../../src/rust/frb_generated.dart' show RustLib;
+import '../ostinato_release_policy.dart';
 import '../practice/loop/practice_progress_store.dart';
 import '../practice/loop/practice_record_parts.dart' show PracticeFileHeader;
 import '../practice/loop/v1_course_catalog.dart';
@@ -182,7 +183,11 @@ class ProgressSync extends ChangeNotifier with WidgetsBindingObserver {
 
   /// The courses in the package that have tests with parts. A course that joins
   /// the package joins here too (test/o2_166_old_progress_test.dart).
-  static const List<String> coursesWithTests = ['gtr', 'ear'];
+  static const List<String> coursesWithTests = [
+    'gtr',
+    'ear',
+    ...ostinatoOpenedCourses,
+  ];
 
   static Future<RequiredParts> _catalogParts() async => {
     for (final course in coursesWithTests)

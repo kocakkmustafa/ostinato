@@ -1,0 +1,123 @@
+{
+  "switches": {
+    "voice": "ostinatoVoiceAvailable",
+    "piano": "ostinatoPianoAvailable",
+    "sync": "ostinatoProgressSyncAvailable",
+    "parent": "ostinatoParentalConsentEnabled",
+    "crash": "ostinatoCrashReportSenderConfigured",
+    "usage": "ostinatoUsageEventsAvailable"
+  },
+  "slots": {
+    "faq-1": {
+      "kind": "support",
+      "switches": [
+        "voice",
+        "piano"
+      ]
+    },
+    "faq-4": {
+      "kind": "support",
+      "switches": [
+        "voice",
+        "piano"
+      ]
+    },
+    "faq-8-listens": {
+      "kind": "support",
+      "switches": [
+        "voice"
+      ]
+    },
+    "faq-8-recorded": {
+      "kind": "support",
+      "switches": [
+        "voice"
+      ]
+    },
+    "faq-12-removed": {
+      "kind": "support",
+      "switches": [
+        "sync"
+      ]
+    },
+    "faq-14": {
+      "kind": "support",
+      "switches": [
+        "parent"
+      ]
+    },
+    "faq-15-kept": {
+      "kind": "support",
+      "switches": [
+        "sync"
+      ]
+    },
+    "faq-15-new-phone": {
+      "kind": "support",
+      "switches": [
+        "sync"
+      ]
+    },
+    "faq-15-reset": {
+      "kind": "support",
+      "switches": [
+        "sync",
+        "voice"
+      ]
+    },
+    "faq-18-heading": {
+      "kind": "support",
+      "switches": [
+        "crash",
+        "usage"
+      ]
+    },
+    "faq-18": {
+      "kind": "support",
+      "switches": [
+        "crash",
+        "usage"
+      ]
+    },
+    "listing-count": {
+      "kind": "listing",
+      "switches": [
+        "voice",
+        "piano"
+      ]
+    },
+    "listing-sync": {
+      "kind": "listing",
+      "switches": [
+        "sync"
+      ]
+    },
+    "listing-free": {
+      "kind": "listing",
+      "switches": [
+        "voice",
+        "piano"
+      ]
+    },
+    "listing-promo": {
+      "kind": "listing",
+      "switches": [
+        "voice",
+        "piano"
+      ]
+    },
+    "listing-short": {
+      "kind": "listing",
+      "switches": [
+        "voice",
+        "piano"
+      ]
+    },
+    "ios-microphone": {
+      "kind": "ios",
+      "switches": [
+        "voice"
+      ]
+    }
+  }
+}

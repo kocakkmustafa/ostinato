@@ -209,7 +209,7 @@ class SettingsScreen extends StatelessWidget {
                 title: uiText(context, V1HomeCopy.micTitle),
                 body: joinSentences(
                   context,
-                  uiText(context, SettingsCopy.micBody),
+                  uiText(context, SettingsCopy.micNow()),
                   uiText(context, DeviceAccuracyCopy.note),
                 ),
               ),
@@ -627,8 +627,8 @@ class ProgressResetSettingCard extends StatelessWidget {
           uiText(
             dialog,
             everywhere
-                ? ProgressSyncCopy.resetEverywhereBody
-                : SettingsCopy.progressResetBody,
+                ? ProgressSyncCopy.resetEverywhereNow()
+                : SettingsCopy.progressResetNow(),
           ),
           key: const Key('progress-reset-body'),
         ),

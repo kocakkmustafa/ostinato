@@ -1,0 +1,30 @@
+# What changes on the day a switch opens
+
+Some parts of the app are built and closed. Each has one switch in `lib/app/ostinato_release_policy.dart`. When a switch is turned on, some of our texts stop being true. The texts for that day are written here beforehand, in 14 languages, so that nobody has to write them in a hurry. Nothing in this folder is shown to anyone while the switch is off.
+
+- `slots.json`: the switches by a short name, and for each text the kind of file it stands in and the switches it follows.
+- `<language>.json`: each text as it stands today (`closed`) and as it will stand (`voice`, `voice+piano`, ...).
+- `tool/opening_texts.dart`: puts the right one in its place. It never touches a switch.
+- `test/openings_test.dart` and `test/o2_122_support_answers_test.dart` read all of it in every run: the texts that stand fit the switches, the waiting ones can be put in their place and taken back, and their numbers, buttons, addresses and lengths are right.
+
+These texts were written and read by our own sessions. No person outside read them, and no native speaker.
+
+## Opening something
+
+1. Turn the switch on in `lib/app/ostinato_release_policy.dart`. `test/openings_test.dart` turns red.
+2. `dart run tool/opening_texts.dart --write`. The support answers, the store texts and the iOS microphone text now fit the switch.
+3. The app's own texts follow the switch by themselves (`V1HomeCopy.micNow`, `SettingsCopy.micNow` and `progressResetNow`, `ProgressSyncCopy.resetEverywhereNow`, `V1CourseCopy.reasonPianoNow`, the titles and intros of the voice and piano lists).
+4. Update the `Source:` lines of the changed answers in `docs/support/FAQ.md`, `docs/store/PRIVACY-DECLARATIONS-2.0.md` and `docs/store/RELEASE-REVIEW.md`. They are written for us, not for users, and name the switch they depend on.
+5. Publish the support page and the store texts together with the version that carries the open switch, not before it.
+
+If a text here is changed by hand in its public file, change `closed` here too: the test says which one.
+
+## The voice and piano courses need more than the switch
+
+The lesson files are not in the package while the courses are closed. Together with the switch:
+
+- `pubspec.yaml`: `content/v1/voc/` or `content/v1/pno/`, and the 12 files `assets/l10n/<language>.voc.json` or `.pno.json` beside the ones of the open courses, with the same transformer.
+- `voc` or `pno` in `SHIPPED` of `tool/split_l10n_courses.py`, then `python3 tool/split_l10n_courses.py`, `python3 tool/count_lessons.py`, and the tests that name exactly the two open courses: `two_courses_only_test`, `v1_paywall_test`, `v1_store_scope_test`, `l10n_course_files_test`, `o2_166_old_progress_test`.
+- The piano course opens only together with the keyboard by cable and by Bluetooth (`ostinatoMidiKeyboardAvailable`, `ostinatoMidiBluetoothAvailable`): its lessons say that a connected keyboard can be used. `test/openings_test.dart` holds this.
+
+If a course gains or loses a lesson before it opens, `test/openings_test.dart` turns red until the numbers in the waiting store texts follow.

@@ -1,0 +1,82 @@
+{
+  "faq-1": {
+    "closed": "Mikrofon słucha dźwięków, które grasz, i rytmów, które klaszczesz, a aplikacja pokazuje, co usłyszała. W tej wersji otwarte są kurs gitary i kurs kształcenia słuchu. Otwarty jest też stroik. Kursy śpiewu i fortepianu nie są w tej wersji otwarte.",
+    "voice": "Mikrofon słucha dźwięków, które grasz lub śpiewasz, i rytmów, które klaszczesz, a aplikacja pokazuje, co usłyszała. W tej wersji otwarte są kurs gitary, kurs kształcenia słuchu i kurs śpiewu. Zadania ze śpiewaniem i mruczeniem w kursie śpiewu są dla osób, które mają co najmniej 18 lat. Lekcje tego kursu z czytaniem, słuchaniem, rytmem i quizami są dla osób w każdym wieku. Otwarty jest też stroik. Kurs fortepianu nie jest w tej wersji otwarty.",
+    "piano": "Mikrofon słucha dźwięków, które grasz, i rytmów, które klaszczesz, a aplikacja pokazuje, co usłyszała. W tej wersji otwarte są kurs gitary, kurs kształcenia słuchu i kurs fortepianu. Otwarty jest też stroik. Kurs śpiewu nie jest w tej wersji otwarty.",
+    "voice+piano": "Mikrofon słucha dźwięków, które grasz lub śpiewasz, i rytmów, które klaszczesz, a aplikacja pokazuje, co usłyszała. W tej wersji otwarte są kurs gitary, kurs kształcenia słuchu, kurs śpiewu i kurs fortepianu. Zadania ze śpiewaniem i mruczeniem w kursie śpiewu są dla osób, które mają co najmniej 18 lat. Lekcje tego kursu z czytaniem, słuchaniem, rytmem i quizami są dla osób w każdym wieku. Otwarty jest też stroik."
+  },
+  "faq-4": {
+    "closed": "Poziom 1 kursu gitary i poziom 1 kursu kształcenia słuchu są bezpłatne.",
+    "voice": "Poziom 1 kursu gitary, kursu kształcenia słuchu i kursu śpiewu jest bezpłatny.",
+    "piano": "Poziom 1 kursu gitary, kursu kształcenia słuchu i kursu fortepianu jest bezpłatny.",
+    "voice+piano": "Poziom 1 kursu gitary, kursu kształcenia słuchu, kursu śpiewu i kursu fortepianu jest bezpłatny."
+  },
+  "faq-8-listens": {
+    "closed": "Gdy ćwiczysz, mikrofon słucha dźwięków, które grasz, i rytmów, które klaszczesz.",
+    "voice": "Gdy ćwiczysz, mikrofon słucha dźwięków, które grasz lub śpiewasz, i rytmów, które klaszczesz."
+  },
+  "faq-8-recorded": {
+    "closed": "To, co grasz, nie jest nagrywane, chyba że włączysz w Ustawieniach opcję „Odsłuchaj własne nagranie”.",
+    "voice": "Zadania ze śpiewaniem nie są nagrywane. To, co grasz, nie jest nagrywane, chyba że włączysz w Ustawieniach opcję „Odsłuchaj własne nagranie”."
+  },
+  "faq-12-removed": {
+    "closed": "aplikacja usunie z telefonu wyniki lekcji, historię ćwiczeń, cele i wybory tego konta i nie będzie mogła ich odzyskać.",
+    "sync": "aplikacja usunie z telefonu wyniki lekcji, historię ćwiczeń, cele i wybory tego konta. Jeśli opcja „Synchronizuj postępy w lekcjach” była włączona, już zsynchronizowane postępy w lekcjach, samokontrole i części testów wrócą, gdy ponownie się zalogujesz i ją włączysz. Niczego innego aplikacja nie może odzyskać."
+  },
+  "faq-14": {
+    "closed": "Konta Yula Lab są dla osób w wieku 13 lat i starszych. Gdy zakładasz konto, aplikacja pyta o miesiąc i rok urodzenia, a nie o dzień. Jeśli wynika z nich wiek poniżej 13 lat, konto nie zostaje utworzone. Aplikacja zachowuje wtedy na tym urządzeniu znacznik, więc podanie innego wieku nie otworzy rejestracji ponownie.",
+    "parent": "Konto Yula Lab możesz mieć od 13 lat. Jeśli masz mniej niż 13 lat, najpierw musi wyrazić zgodę rodzic lub opiekun; w niektórych krajach jest to potrzebne także w wieku 13 lat lub więcej. Gdy zakładasz konto, aplikacja pyta o miesiąc i rok urodzenia, a nie o dzień. Jeśli wynika z nich wiek poniżej 13 lat, aplikacja prosi o adres e-mail rodzica lub opiekuna i wysyła mu prośbę. Konto można utworzyć dopiero wtedy, gdy wyrazi on zgodę. Po odpowiedzi wskazującej wiek poniżej 13 lat aplikacja zachowuje na tym urządzeniu znacznik, więc podanie innego wieku nie otworzy zwykłej rejestracji."
+  },
+  "faq-15-kept": {
+    "closed": "Aplikacja przechowuje wyniki lekcji, serię i cel tygodniowy w plikach na tym urządzeniu. Ta wersja nie synchronizuje ich z Twoim kontem.",
+    "sync": "Aplikacja przechowuje wyniki lekcji, serię i cel tygodniowy w plikach na tym urządzeniu. Jeśli konto jest zalogowane, możesz włączyć w Ustawieniach opcję „Synchronizuj postępy w lekcjach”. Wyniki lekcji, samokontrole i części testów są wtedy przechowywane także na Twoim koncie Yula Lab. Opcja jest wyłączona, dopóki jej nie włączysz, osobno dla każdego konta i na każdym telefonie. Synchronizacja nie jest dostępna dla każdego konta. Seria i cel tygodniowy nie są synchronizowane."
+  },
+  "faq-15-new-phone": {
+    "closed": "Na nowym telefonie albo po usunięciu i ponownym zainstalowaniu aplikacji Twoje postępy nie wracają same.",
+    "sync": "Na nowym telefonie albo po usunięciu i ponownym zainstalowaniu aplikacji zaloguj się i włącz opcję „Synchronizuj postępy w lekcjach”: już zsynchronizowane postępy w lekcjach wrócą. Bez tej opcji Twoje postępy nie wracają same."
+  },
+  "faq-15-reset": {
+    "closed": "„Zresetuj postępy” w Ustawieniach usuwa z tego urządzenia postępy w lekcjach, samokontrole, zaliczone części testów, słabe punkty z kształcenia słuchu i podsumowania z kamery z lekcji o siedzeniu.",
+    "sync": "„Zresetuj postępy” w Ustawieniach usuwa z tego urządzenia postępy w lekcjach, samokontrole, zaliczone części testów, słabe punkty z kształcenia słuchu, takt czekający na ponowne zagranie i podsumowania z kamery z lekcji o siedzeniu. Jeśli opcja „Synchronizuj postępy w lekcjach” jest włączona, usuwa też postępy w lekcjach, samokontrole i zaliczone części testów z Twojego konta i z innych synchronizowanych telefonów.",
+    "voice": "„Zresetuj postępy” w Ustawieniach usuwa z tego urządzenia postępy w lekcjach, samokontrole, zaliczone części testów, słabe punkty z kształcenia słuchu, takt czekający na ponowne zagranie, podsumowania z kamery z lekcji o siedzeniu oraz wysokość mowy, skalę głosu i odpowiedź na pytanie o wiek zapisane dla kursu śpiewu. Jeśli śpiewanie jest teraz zamknięte, na przykład z powodu odpoczynku, zresetowanie nie otworzy go wcześniej.",
+    "sync+voice": "„Zresetuj postępy” w Ustawieniach usuwa z tego urządzenia postępy w lekcjach, samokontrole, zaliczone części testów, słabe punkty z kształcenia słuchu, takt czekający na ponowne zagranie, podsumowania z kamery z lekcji o siedzeniu oraz wysokość mowy, skalę głosu i odpowiedź na pytanie o wiek zapisane dla kursu śpiewu. Jeśli śpiewanie jest teraz zamknięte, na przykład z powodu odpoczynku, zresetowanie nie otworzy go wcześniej. Jeśli opcja „Synchronizuj postępy w lekcjach” jest włączona, usuwa też postępy w lekcjach, samokontrole i zaliczone części testów z Twojego konta i z innych synchronizowanych telefonów."
+  },
+  "faq-18": {
+    "closed": "Nie. Aplikacja nie wysyła raportów o awariach ani zdarzeń użycia. Nie zawiera żadnego narzędzia analitycznego. Twój telefon może udostępniać dane o awariach firmie Apple lub Google na podstawie własnego ustawienia systemowego. Aplikacja nie ma nad tym kontroli.",
+    "crash": "Tylko jeśli tego chcesz. Raporty o awariach są domyślnie wyłączone. Zalogowana osoba, która ma co najmniej 18 lat, może włączyć w Ustawieniach opcję „Wysyłaj raporty o awariach do Yula Lab”. Wylogowanie lub zmiana konta wyłącza tę opcję. Gdy jest włączona, aplikacja może wysłać krótki raport, jeśli ulegnie awarii lub napotka nieoczekiwany błąd. Raport zawiera nazwę i wersję aplikacji, informację, czy to iOS, czy Android, rodzaj błędu, miejsce w kodzie aplikacji, w którym wystąpił, oraz losowy kod, nowy przy każdym uruchomieniu. Nie zawiera danych konta ani nagrań. Yula Lab może przekazać go usłudze zgłaszania błędów, bez losowego kodu. Aplikacja nie wysyła zdarzeń użycia i nie zawiera żadnego narzędzia analitycznego. Twój telefon może udostępniać dane o awariach firmie Apple lub Google na podstawie własnego ustawienia systemowego. Aplikacja nie ma nad tym kontroli.",
+    "usage": "Nie, aplikacja nie wysyła raportów o awariach. Wysyła cztery zdarzenia użycia, ale tylko jeśli tego chcesz. Są one domyślnie wyłączone. Zalogowana osoba, która ma co najmniej 18 lat, może włączyć w Ustawieniach opcję „Udostępniaj Yula Lab cztery zdarzenia użycia”. Wylogowanie lub zmiana konta wyłącza tę opcję. Gdy jest włączona, aplikacja informuje Yula Lab, gdy wydarzy się jedna z tych czterech rzeczy: ukończono pierwszą lekcję, otwarto aplikację siódmego dnia po tej lekcji, rozpoczęło się wybrane przez Ciebie członkostwo albo „Przywróć zakupy” przywróciło członkostwo. Wiadomość zawiera nazwę zdarzenia, nazwę i wersję aplikacji, informację, czy to iOS, czy Android, oraz losowy kod, nowy przy każdym uruchomieniu. Nie zawiera danych konta, lekcji, wyników ani nagrań. Aplikacja nie zawiera żadnego narzędzia analitycznego innej firmy. Twój telefon może udostępniać dane o awariach firmie Apple lub Google na podstawie własnego ustawienia systemowego. Aplikacja nie ma nad tym kontroli.",
+    "crash+usage": "Tylko jeśli tego chcesz. Raporty o awariach są domyślnie wyłączone. Zalogowana osoba, która ma co najmniej 18 lat, może włączyć w Ustawieniach opcję „Wysyłaj raporty o awariach do Yula Lab”. Wylogowanie lub zmiana konta wyłącza tę opcję. Gdy jest włączona, aplikacja może wysłać krótki raport, jeśli ulegnie awarii lub napotka nieoczekiwany błąd. Raport zawiera nazwę i wersję aplikacji, informację, czy to iOS, czy Android, rodzaj błędu, miejsce w kodzie aplikacji, w którym wystąpił, oraz losowy kod, nowy przy każdym uruchomieniu. Nie zawiera danych konta ani nagrań. Yula Lab może przekazać go usłudze zgłaszania błędów, bez losowego kodu. Druga opcja, „Udostępniaj Yula Lab cztery zdarzenia użycia”, też jest domyślnie wyłączona. Ona również jest tylko dla zalogowanych osób, które mają co najmniej 18 lat, a wylogowanie lub zmiana konta ją wyłącza. Gdy jest włączona, aplikacja informuje Yula Lab, gdy wydarzy się jedna z tych czterech rzeczy: ukończono pierwszą lekcję, otwarto aplikację siódmego dnia po tej lekcji, rozpoczęło się wybrane przez Ciebie członkostwo albo „Przywróć zakupy” przywróciło członkostwo. Wiadomość zawiera nazwę zdarzenia, nazwę i wersję aplikacji, informację, czy to iOS, czy Android, oraz losowy kod, nowy przy każdym uruchomieniu. Nie zawiera danych konta, lekcji, wyników ani nagrań. Aplikacja nie zawiera żadnego narzędzia analitycznego innej firmy. Twój telefon może udostępniać dane o awariach firmie Apple lub Google na podstawie własnego ustawienia systemowego. Aplikacja nie ma nad tym kontroli."
+  },
+  "listing-count": {
+    "closed": "W tej wersji Ostinato udostępnia 338 lekcji i 7 testów poziomu: gitara – 269 lekcji i 5 testów poziomu, kształcenie słuchu – 69 lekcji i 2 testy poziomu.",
+    "voice": "W tej wersji Ostinato udostępnia 574 lekcje i 11 testów poziomu: gitara – 269 lekcji i 5 testów poziomu, kształcenie słuchu – 69 lekcji i 2 testy poziomu, śpiew – 236 lekcji i 4 testy poziomu. Zadania ze śpiewaniem i mruczeniem w kursie śpiewu są dla osób, które mają co najmniej 18 lat.",
+    "piano": "W tej wersji Ostinato udostępnia 495 lekcji i 10 testów poziomu: gitara – 269 lekcji i 5 testów poziomu, kształcenie słuchu – 69 lekcji i 2 testy poziomu, fortepian – 157 lekcji i 3 testy poziomu.",
+    "voice+piano": "W tej wersji Ostinato udostępnia 731 lekcji i 14 testów poziomu: gitara – 269 lekcji i 5 testów poziomu, kształcenie słuchu – 69 lekcji i 2 testy poziomu, śpiew – 236 lekcji i 4 testy poziomu, fortepian – 157 lekcji i 3 testy poziomu. Zadania ze śpiewaniem i mruczeniem w kursie śpiewu są dla osób, które mają co najmniej 18 lat."
+  },
+  "listing-sync": {
+    "closed": "twoje wyniki są zapisywane na tym telefonie i nie są synchronizowane między urządzeniami.",
+    "sync": "twoje wyniki są zapisywane na tym telefonie. Jeśli na każdym ze swoich telefonów zalogujesz się na to samo konto i włączysz „Synchronizuj postępy w lekcjach”, wyniki lekcji będą na nich takie same. Synchronizacja nie jest dostępna dla każdego konta."
+  },
+  "listing-free": {
+    "closed": "Poziom 1 kursu gitary (49 lekcji i test poziomu) i poziom 1 kształcenia słuchu (33 lekcje i test poziomu) są bezpłatne, bez zakładania konta.",
+    "voice": "Poziom 1 kursu gitary (49 lekcji i test poziomu), poziom 1 kształcenia słuchu (33 lekcje i test poziomu) i poziom 1 kursu śpiewu (39 lekcji i test poziomu) są bezpłatne, bez zakładania konta.",
+    "piano": "Poziom 1 kursu gitary (49 lekcji i test poziomu), poziom 1 kształcenia słuchu (33 lekcje i test poziomu) i poziom 1 kursu fortepianu (39 lekcji i test poziomu) są bezpłatne, bez zakładania konta.",
+    "voice+piano": "Poziom 1 kursu gitary (49 lekcji i test poziomu), poziom 1 kształcenia słuchu (33 lekcje i test poziomu), poziom 1 kursu śpiewu (39 lekcji i test poziomu) i poziom 1 kursu fortepianu (39 lekcji i test poziomu) są bezpłatne, bez zakładania konta."
+  },
+  "listing-promo": {
+    "closed": "W mierzonych lekcjach każdy dźwięk jest oznaczany: poprawny, inny dźwięk lub niesłyszany. 338 lekcji i 7 testów poziomu w gitarze i kształceniu słuchu. Poziom 1 za darmo.",
+    "voice": "W mierzonych lekcjach każdy dźwięk jest oznaczany: poprawny, inny dźwięk lub niesłyszany. 574 lekcje, 11 testów: gitara, kształcenie słuchu, śpiew. Poziom 1 za darmo.",
+    "piano": "W mierzonych lekcjach każdy dźwięk jest oznaczany: poprawny, inny dźwięk lub niesłyszany. 495 lekcji, 10 testów: gitara, kształcenie słuchu, fortepian. Poziom 1 za darmo.",
+    "voice+piano": "W mierzonych lekcjach każdy dźwięk jest oznaczany: poprawny, inny lub niesłyszany. 731 lekcji, 14 testów: gitara, kształcenie słuchu, śpiew, fortepian. Poziom 1 za darmo."
+  },
+  "listing-short": {
+    "closed": "Gitara i kształcenie słuchu: 338 lekcji, 7 testów poziomu. Aplikacja słucha.",
+    "voice": "Gitara, kształcenie słuchu, śpiew: 574 lekcje, 11 testów. Aplikacja słucha.",
+    "piano": "Gitara, kształcenie słuchu, fortepian: 495 lekcji, 10 testów. Aplikacja słucha.",
+    "voice+piano": "Gitara, kształcenie słuchu, śpiew, fortepian: 731 lekcji, 14 testów. Słucha cię."
+  },
+  "ios-microphone": {
+    "closed": "Dostęp do mikrofonu służy do słuchania nut, które grasz, i rytmów, które klaszczesz podczas ćwiczeń i strojenia.",
+    "voice": "Dostęp do mikrofonu służy do słuchania nut, które grasz lub śpiewasz, i rytmów, które klaszczesz podczas ćwiczeń i strojenia."
+  }
+}

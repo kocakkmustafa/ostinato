@@ -7,6 +7,11 @@
       "tr": "Ölçülü pratikte mikrofon çaldığın notaları ve alkışladığın ritimleri dinler. Notalarının yeterli bir kısmı doğru duyulduğunda ders geçilir; gereken oran seviyeyle artar. İzin, ilk ölçümde istenir. Ses bu cihazda işlenir ve yüklenmez; kendi kaydını dinleme seçeneğini açmadıkça çaldığın kaydedilmez. Durdurmak, ekrandan çıkmak, hesap değiştirmek veya uygulamayı arka plana almak mikrofonu kapatır."
     },
     {
+      "id": "micBodyVoice",
+      "en": "In measured practice the microphone listens to the notes you play or sing and the rhythms you clap. A lesson is passed when a high enough share of its notes is heard as correct; the share needed rises with the level. Permission is asked the first time something is measured. Audio is processed on this device and is not uploaded; the singing tasks are not recorded, and what you play is not recorded unless you turn on listening back to your own recording. Stopping, leaving the screen, changing account or moving the app to the background closes the microphone.",
+      "tr": "Ölçülü pratikte mikrofon çaldığın ya da söylediğin notaları ve alkışladığın ritimleri dinler. Notalarının yeterli bir kısmı doğru duyulduğunda ders geçilir; gereken oran seviyeyle artar. İzin, ilk ölçümde istenir. Ses bu cihazda işlenir ve yüklenmez; söyleme görevleri kaydedilmez, kendi kaydını dinleme seçeneğini açmadıkça çaldığın da kaydedilmez. Durdurmak, ekrandan çıkmak, hesap değiştirmek veya uygulamayı arka plana almak mikrofonu kapatır."
+    },
+    {
       "id": "expertReviewPending",
       "en": "No outside expert has reviewed the lessons.",
       "tr": "Dersleri dışarıdan bir uzman gözden geçirmedi."
@@ -25,6 +30,11 @@
       "id": "progressResetBody",
       "en": "Removes your lesson progress, self-checks, passed test parts, ear-training weak points and the camera summaries of the sitting lesson from this device. Your streak and weekly goal stay. This cannot be undone. Your account is not affected.",
       "tr": "Ders ilerlemeni, öz-kontrollerini, geçtiğin test bölümlerini, kulak eğitimindeki zayıf noktalarını ve oturuş dersinin kamera özetlerini bu cihazdan siler. Serin ve haftalık hedefin kalır. Bu işlem geri alınamaz. Hesabın etkilenmez."
+    },
+    {
+      "id": "progressResetBodyVoice",
+      "en": "Removes your lesson progress, self-checks, passed test parts, ear-training weak points, the bar waiting to be played again, the camera summaries of the sitting lesson and the speaking pitch, the range and the age answer saved for the voice course from this device. If singing is closed for now, for example for a rest, the reset does not open it earlier. Your streak and weekly goal stay. This cannot be undone. Your account is not affected.",
+      "tr": "Ders ilerlemeni, öz-kontrollerini, geçtiğin test bölümlerini, kulak eğitimindeki zayıf noktalarını, yeniden çalınmayı bekleyen ölçüyü, oturuş dersinin kamera özetlerini ve ses kursu için kaydedilen konuşma perdeni, ses aralığını ve yaş yanıtını bu cihazdan siler. Söyleme şu an kapalıysa, örneğin dinlenme için, sıfırlama onu daha erken açmaz. Serin ve haftalık hedefin kalır. Bu işlem geri alınamaz. Hesabın etkilenmez."
     },
     {
       "id": "progressResetConfirm",

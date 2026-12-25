@@ -1,3 +1,4 @@
+import '../ostinato_release_policy.dart';
 import '../ui_copy.dart';
 
 /// O2-089: lesson progress between two phones (`ProgressSyncCard`), the reset
@@ -96,8 +97,14 @@ abstract final class ProgressSyncCopy {
     'Her yerden sil',
   );
   static const UiCopy resetEverywhereBody = (
-    'Deletes your lesson progress, self-checks and passed test parts from this phone, from your account and from your other phones that sync. The camera summaries of the sitting lesson on this phone are deleted too. This cannot be undone. Your account itself stays.',
-    'Ders ilerlemeni, öz-kontrollerini ve geçtiğin test bölümlerini bu telefondan, hesabından ve eşitlenen diğer telefonlarından siler. Bu telefondaki oturuş dersi kamera özetleri de silinir. Bu işlem geri alınamaz. Hesabının kendisi kalır.',
+    'Deletes your lesson progress, self-checks and passed test parts from this phone, from your account and from your other phones that sync. The ear-training weak points, the bar waiting to be played again and the camera summaries of the sitting lesson on this phone are deleted too. This cannot be undone. Your account itself stays.',
+    'Ders ilerlemeni, öz-kontrollerini ve geçtiğin test bölümlerini bu telefondan, hesabından ve eşitlenen diğer telefonlarından siler. Bu telefondaki kulak eğitimi zayıf noktaların, yeniden çalınmayı bekleyen ölçü ve oturuş dersinin kamera özetleri de silinir. Bu işlem geri alınamaz. Hesabının kendisi kalır.',
+  );
+
+  /// Shown only while [ostinatoVoiceAvailable] is true (`docs/openings/README.md`).
+  static const UiCopy resetEverywhereBodyVoice = (
+    'Deletes your lesson progress, self-checks and passed test parts from this phone, from your account and from your other phones that sync. The ear-training weak points, the bar waiting to be played again, the camera summaries of the sitting lesson and the speaking pitch, the range and the age answer saved for the voice course are deleted from this phone too. If singing is closed for now, for example for a rest, the reset does not open it earlier. This cannot be undone. Your account itself stays.',
+    'Ders ilerlemeni, öz-kontrollerini ve geçtiğin test bölümlerini bu telefondan, hesabından ve eşitlenen diğer telefonlarından siler. Kulak eğitimindeki zayıf noktaların, yeniden çalınmayı bekleyen ölçü, oturuş dersinin kamera özetleri ve ses kursu için kaydedilen konuşma perden, ses aralığın ve yaş yanıtın da bu telefondan silinir. Söyleme şu an kapalıysa, örneğin dinlenme için, sıfırlama onu daha erken açmaz. Bu işlem geri alınamaz. Hesabının kendisi kalır.',
   );
 
   /// The same answer, given to [resetQuestion]: practice after the reset stays.
@@ -136,6 +143,9 @@ abstract final class ProgressSyncCopy {
     'Önce eşitleme tamamlanmadı; diğer telefonlarındaki daha yeni sonuçlar bu kopyada eksik olabilir.',
   );
 
+  static UiCopy resetEverywhereNow({bool voice = ostinatoVoiceAvailable}) =>
+      voice ? resetEverywhereBodyVoice : resetEverywhereBody;
+
   static const List<UiCopy> all = [
     title,
     body,
@@ -166,6 +176,7 @@ abstract final class ProgressSyncCopy {
     resetKeep,
     resetEverywhere,
     resetEverywhereBody,
+    resetEverywhereBodyVoice,
     resetAnswerBody,
     guestOffer,
     guestAdd,

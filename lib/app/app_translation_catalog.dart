@@ -9,6 +9,7 @@ import 'package:intl/intl.dart';
 import 'app_message_id.dart';
 import 'app_message_ids.dart';
 import 'bidi_notation.dart';
+import 'ostinato_release_policy.dart';
 
 const supportedLanguageTags = <String>[
   'tr',
@@ -275,7 +276,7 @@ final class AppTranslationsDelegate
       _courseState[assets] ??= _CourseL10nState();
 
   /// Courses with a packaged language file (`assets/l10n/<tag>.<course>.json`).
-  static const shippedCourseCatalogs = {'gtr', 'ear'};
+  static const shippedCourseCatalogs = {'gtr', 'ear', ...ostinatoOpenedCourses};
 
   /// en and tr catalogs stay whole (surface-honesty parity gate): no course files.
   static const wholeCatalogTags = {'en', 'tr'};

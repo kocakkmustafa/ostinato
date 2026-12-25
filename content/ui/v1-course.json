@@ -22,6 +22,26 @@
       "tr": "Kulak eğitimi kursunda {v0} ders ve {v1} seviye testi var, seviye ve modüle göre. Alıştırmalar ekranda çalışır ve cevaplarını kontrol eder; alkış dersleri alkışlarını dinler. Şarkı söyleme ölçülmez: kendin kontrol edersin ve \"kendim çalıştım\" olarak kaydedilir. Bir modül, önceki modülün geçiş dersi tamamlanınca açılır; modül içinde dersleri istediğin sırayla al."
     },
     {
+      "id": "voiceTitle",
+      "en": "Voice course",
+      "tr": "Ses (vokal) kursu"
+    },
+    {
+      "id": "voiceIntro",
+      "en": "The voice course has {v0} lessons and {v1} level tests, by level and module. In the singing and humming tasks the microphone listens to your voice; they are for people aged 18 or over, and you can go on without singing. The other lessons are for reading, listening, clapping or on-screen questions. A module opens when the checkpoint of the module before is cleared; inside a module, take the lessons in any order.",
+      "tr": "Ses kursunda {v0} ders ve {v1} seviye testi var, seviye ve modüle göre. Söyleme ve mırıldanma görevlerinde mikrofon sesini dinler; bu görevler 18 yaş ve üzeri içindir ve söylemeden de devam edebilirsin. Diğer dersler okuma, dinleme, alkış ya da ekran sorularıyla yapılır. Bir modül, önceki modülün geçiş dersi tamamlanınca açılır; modül içinde dersleri istediğin sırayla al."
+    },
+    {
+      "id": "pianoTitle",
+      "en": "Piano course",
+      "tr": "Piyano kursu"
+    },
+    {
+      "id": "pianoIntro",
+      "en": "The piano course has {v0} lessons and {v1} level tests, by level and module. Playing lessons are done at your own piano: the page of each line says whether the app can check it. The others use on-screen questions or your own check; your own check is saved as \"practised by myself\", not as measured. A module opens when the checkpoint of the module before is cleared; inside a module, take the lessons in any order.",
+      "tr": "Piyano kursunda {v0} ders ve {v1} seviye testi var, seviye ve modüle göre. Çalma derslerini kendi piyanonda yaparsın: her satırın sayfası, uygulamanın onu denetleyip denetleyemeyeceğini söyler. Diğerleri ekran soruları ya da kendi kontrolünle yapılır; kendi kontrolün ölçülmüş değil \"kendim çalıştım\" olarak kaydedilir. Bir modül, önceki modülün geçiş dersi tamamlanınca açılır; modül içinde dersleri istediğin sırayla al."
+    },
+    {
       "id": "chipDrillReady",
       "en": "On-screen drill",
       "tr": "Ekran alıştırması"
@@ -310,6 +330,11 @@
       "id": "reasonPiano",
       "en": "Piano listening is not in this build yet.",
       "tr": "Piyano dinleme bu sürümde henüz yok."
+    },
+    {
+      "id": "reasonPianoOpen",
+      "en": "The app cannot check this piano line. Play it at your own piano and check yourself.",
+      "tr": "Uygulama bu piyano satırını denetleyemez. Kendi piyanonda çal ve kendin kontrol et."
     },
     {
       "id": "reasonCamera",

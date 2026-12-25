@@ -408,6 +408,8 @@ def _free_stages(root: Path) -> dict[str, list[str]]:
     src = (root / 'lib' / 'app' / 'course_access.dart').read_text('utf-8')
     block = src[src.index('ostinatoV1FreeStages'):]
     block = block[:block.index('};')]
+    # A course behind a switch (`if (...) 'voc': ...`) is not free, it is closed.
+    block = re.sub(r'^\s*if \(.*$', '', block, flags=re.M)
     return {m[1]: re.findall(r"'(s\d+)'", m[2]) for m in re.finditer(r"'(\w+)':\s*\{([^}]*)\}", block)}
 
 

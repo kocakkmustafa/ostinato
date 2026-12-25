@@ -1,3 +1,4 @@
+import '../ostinato_release_policy.dart';
 import '../ui_copy.dart';
 
 /// v1 copy of the onboarding, home and guitar pages (approved by the founder
@@ -20,6 +21,12 @@ abstract final class V1HomeCopy {
   static const UiCopy micBody = (
     'In measured practice the microphone listens to the notes you play and the rhythms you clap. Audio is processed on this device and is not sent. What you play is not recorded unless you turn on listening back to your own recording; then it is kept only in this device\'s temporary storage and deleted when you leave the lesson or the app, or the next time the app opens after an unexpected close. We ask for permission the first time something in the app needs the microphone, for example the tuner or a measured lesson. Without it you can still read the lessons and use the self-checks.',
     'Ölçülü pratikte mikrofon çaldığın notaları ve alkışladığın ritimleri dinler. Ses bu cihazda işlenir; gönderilmez. Kendi kaydını dinleme seçeneğini açmadıkça çaldığın kaydedilmez; açarsan kayıt yalnız bu cihazın geçici alanında tutulur, dersten ya da uygulamadan çıkınca silinir, uygulama beklenmedik biçimde kapanırsa bir sonraki açılışta silinir. İzni, uygulamada bir şey mikrofona ilk kez ihtiyaç duyduğunda isteriz; örneğin akort aletinde ya da ölçülü bir derste. Vermezsen dersleri okuyup öz-kontrolle çalışabilirsin.',
+  );
+
+  /// Shown only while [ostinatoVoiceAvailable] is true (`docs/openings/README.md`).
+  static const UiCopy micBodyVoice = (
+    'In measured practice the microphone listens to the notes you play or sing and the rhythms you clap. Audio is processed on this device and is not sent. The singing tasks are not recorded. What you play is not recorded unless you turn on listening back to your own recording; then it is kept only in this device\'s temporary storage and deleted when you leave the lesson or the app, or the next time the app opens after an unexpected close. We ask for permission the first time something in the app needs the microphone, for example the tuner or a measured lesson. Without it you can still read the lessons and use the self-checks.',
+    'Ölçülü pratikte mikrofon çaldığın ya da söylediğin notaları ve alkışladığın ritimleri dinler. Ses bu cihazda işlenir; gönderilmez. Söyleme görevleri kaydedilmez. Kendi kaydını dinleme seçeneğini açmadıkça çaldığın da kaydedilmez; açarsan kayıt yalnız bu cihazın geçici alanında tutulur, dersten ya da uygulamadan çıkınca silinir, uygulama beklenmedik biçimde kapanırsa bir sonraki açılışta silinir. İzni, uygulamada bir şey mikrofona ilk kez ihtiyaç duyduğunda isteriz; örneğin akort aletinde ya da ölçülü bir derste. Vermezsen dersleri okuyup öz-kontrolle çalışabilirsin.',
   );
   static const UiCopy cameraTitle = ('Camera', 'Kamera');
   static const UiCopy cameraBody = (
@@ -75,12 +82,16 @@ abstract final class V1HomeCopy {
     'Mikrofonla tek bir notanın perdesine bak. Derse sayılmaz.',
   );
 
+  static UiCopy micNow({bool voice = ostinatoVoiceAvailable}) =>
+      voice ? micBodyVoice : micBody;
+
   static const List<UiCopy> all = [
     welcomeTitle,
     welcomeBody,
     welcomeNote,
     micTitle,
     micBody,
+    micBodyVoice,
     cameraTitle,
     cameraBody,
     progressTitle,

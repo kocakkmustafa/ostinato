@@ -1,0 +1,88 @@
+{
+  "faq-1": {
+    "closed": "Il microfono ascolta le note che suoni e i ritmi che batti con le mani, e l’app mostra ciò che ha sentito. In questa versione sono aperti il corso di chitarra e il corso di educazione dell’orecchio. È aperto anche l’accordatore. I corsi di canto e di pianoforte non sono aperti in questa versione.",
+    "voice": "Il microfono ascolta le note che suoni o canti e i ritmi che batti con le mani, e l’app mostra ciò che ha sentito. In questa versione sono aperti il corso di chitarra, il corso di educazione dell’orecchio e il corso di canto. Nel corso di canto, gli esercizi in cui si canta, anche a bocca chiusa, sono per chi ha almeno 18 anni. Le lezioni di lettura, ascolto, ritmo e quiz di questo corso sono per tutte le età. È aperto anche l’accordatore. Il corso di pianoforte non è aperto in questa versione.",
+    "piano": "Il microfono ascolta le note che suoni e i ritmi che batti con le mani, e l’app mostra ciò che ha sentito. In questa versione sono aperti il corso di chitarra, il corso di educazione dell’orecchio e il corso di pianoforte. È aperto anche l’accordatore. Il corso di canto non è aperto in questa versione.",
+    "voice+piano": "Il microfono ascolta le note che suoni o canti e i ritmi che batti con le mani, e l’app mostra ciò che ha sentito. In questa versione sono aperti il corso di chitarra, il corso di educazione dell’orecchio, il corso di canto e il corso di pianoforte. Nel corso di canto, gli esercizi in cui si canta, anche a bocca chiusa, sono per chi ha almeno 18 anni. Le lezioni di lettura, ascolto, ritmo e quiz di questo corso sono per tutte le età. È aperto anche l’accordatore."
+  },
+  "faq-4": {
+    "closed": "Il livello 1 del corso di chitarra e il livello 1 del corso di educazione dell’orecchio sono gratuiti.",
+    "voice": "Il livello 1 del corso di chitarra, del corso di educazione dell’orecchio e del corso di canto è gratuito.",
+    "piano": "Il livello 1 del corso di chitarra, del corso di educazione dell’orecchio e del corso di pianoforte è gratuito.",
+    "voice+piano": "Il livello 1 del corso di chitarra, del corso di educazione dell’orecchio, del corso di canto e del corso di pianoforte è gratuito."
+  },
+  "faq-8-listens": {
+    "closed": "Mentre ti eserciti, il microfono ascolta le note che suoni e i ritmi che batti con le mani.",
+    "voice": "Mentre ti eserciti, il microfono ascolta le note che suoni o canti e i ritmi che batti con le mani."
+  },
+  "faq-8-recorded": {
+    "closed": "Ciò che suoni non viene registrato, a meno che tu non attivi «Ascolta la mia registrazione» nelle Impostazioni.",
+    "voice": "Gli esercizi di canto non vengono registrati. Ciò che suoni non viene registrato, a meno che tu non attivi «Ascolta la mia registrazione» nelle Impostazioni."
+  },
+  "faq-12-removed": {
+    "closed": "l’app rimuove dal telefono i risultati delle lezioni, la cronologia degli esercizi, gli obiettivi e le scelte di questo account e non può recuperarli.",
+    "sync": "l’app rimuove dal telefono i risultati delle lezioni, la cronologia degli esercizi, gli obiettivi e le scelte di questo account. Se l’opzione «Sincronizza i progressi delle lezioni» era attiva, i progressi delle lezioni, le autoverifiche e le parti dei test già sincronizzati tornano quando accedi di nuovo e la attivi. L’app non può recuperare nient’altro."
+  },
+  "faq-14": {
+    "closed": "Gli account Yula Lab sono per chi ha almeno 13 anni. Quando crei un account, l’app chiede il mese e l’anno di nascita, non il giorno. Se indicano un’età inferiore a 13 anni, l’account non viene creato. In quel caso l’app conserva un contrassegno su quel dispositivo, quindi inserire un’altra età non riapre la registrazione.",
+    "parent": "Puoi avere un account Yula Lab dai 13 anni in su. Sotto i 13 anni serve prima l’approvazione di un genitore o tutore; in alcuni paesi serve anche a 13 anni o più. Quando crei un account, l’app chiede il mese e l’anno di nascita, non il giorno. Se indicano un’età inferiore a 13 anni, l’app chiede l’indirizzo e-mail di un genitore o tutore e gli invia una richiesta. L’account può essere creato solo dopo la sua approvazione. Dopo una risposta che indica meno di 13 anni, l’app conserva un contrassegno su quel dispositivo, quindi inserire un’altra età non apre la registrazione normale."
+  },
+  "faq-15-kept": {
+    "closed": "L’app conserva i risultati delle lezioni, la serie e l’obiettivo settimanale in file su questo dispositivo. Questa versione non li sincronizza con il tuo account.",
+    "sync": "L’app conserva i risultati delle lezioni, la serie e l’obiettivo settimanale in file su questo dispositivo. Se hai effettuato l’accesso, puoi attivare «Sincronizza i progressi delle lezioni» nelle Impostazioni. I risultati delle lezioni, le autoverifiche e le parti dei test vengono allora conservati anche nel tuo account Yula Lab. L’opzione è disattivata finché non la attivi, per ogni account e su ogni telefono. La sincronizzazione non è aperta per tutti gli account. La serie e l’obiettivo settimanale non vengono sincronizzati."
+  },
+  "faq-15-new-phone": {
+    "closed": "Su un telefono nuovo, o dopo che hai eliminato e reinstallato l’app, l’app non recupera i tuoi progressi da sola.",
+    "sync": "Su un telefono nuovo, o dopo che hai eliminato e reinstallato l’app, accedi e attiva «Sincronizza i progressi delle lezioni»: i progressi delle lezioni già sincronizzati tornano. Senza questa opzione l’app non recupera i tuoi progressi da sola."
+  },
+  "faq-15-reset": {
+    "closed": "«Reimposta i progressi» nelle Impostazioni rimuove da questo dispositivo i tuoi progressi nelle lezioni, le autoverifiche, le parti dei test superate, i punti deboli dell’educazione dell’orecchio e i riepiloghi della fotocamera della lezione su come sederti.",
+    "sync": "«Reimposta i progressi» nelle Impostazioni rimuove da questo dispositivo i tuoi progressi nelle lezioni, le autoverifiche, le parti dei test superate, i punti deboli dell’educazione dell’orecchio, la battuta da risuonare e i riepiloghi della fotocamera della lezione su come sederti. Se l’opzione «Sincronizza i progressi delle lezioni» è attiva, elimina anche i tuoi progressi nelle lezioni, le autoverifiche e le parti dei test superate dal tuo account e dagli altri tuoi telefoni sincronizzati.",
+    "voice": "«Reimposta i progressi» nelle Impostazioni rimuove da questo dispositivo i tuoi progressi nelle lezioni, le autoverifiche, le parti dei test superate, i punti deboli dell’educazione dell’orecchio, la battuta da risuonare, i riepiloghi della fotocamera della lezione su come sederti, l’altezza della tua voce parlata, l’estensione vocale e la risposta sull’età salvate per il corso di canto. Se al momento il canto è chiuso, per esempio per una pausa, la reimpostazione non lo riapre prima.",
+    "sync+voice": "«Reimposta i progressi» nelle Impostazioni rimuove da questo dispositivo i tuoi progressi nelle lezioni, le autoverifiche, le parti dei test superate, i punti deboli dell’educazione dell’orecchio, la battuta da risuonare, i riepiloghi della fotocamera della lezione su come sederti, l’altezza della tua voce parlata, l’estensione vocale e la risposta sull’età salvate per il corso di canto. Se al momento il canto è chiuso, per esempio per una pausa, la reimpostazione non lo riapre prima. Se l’opzione «Sincronizza i progressi delle lezioni» è attiva, elimina anche i tuoi progressi nelle lezioni, le autoverifiche e le parti dei test superate dal tuo account e dagli altri tuoi telefoni sincronizzati."
+  },
+  "faq-18-heading": {
+    "closed": "L’app invia segnalazioni di arresto anomalo?",
+    "crash": "L’app invia rapporti di arresto anomalo?",
+    "crash+usage": "L’app invia rapporti di arresto anomalo?",
+    "usage": "L’app invia segnalazioni di arresto anomalo?"
+  },
+  "faq-18": {
+    "closed": "No. L’app non invia segnalazioni di arresto anomalo né eventi di utilizzo. Non contiene strumenti di analisi. Il tuo telefono può condividere dati sugli arresti anomali con Apple o Google in base a una propria impostazione di sistema. L’app non ha alcun controllo su questa condivisione.",
+    "crash": "Solo se lo vuoi tu. I rapporti di arresto anomalo sono disattivati per impostazione predefinita. Chi ha effettuato l’accesso e ha almeno 18 anni può attivare «Invia i rapporti di arresto anomalo a Yula Lab» nelle Impostazioni. Se esci o cambi account, l’opzione si disattiva. Quando è attiva, l’app può inviare un breve rapporto se si arresta in modo anomalo o incontra un errore imprevisto. Il rapporto contiene il nome e la versione dell’app, iOS o Android, il tipo di errore, il punto del codice dell’app in cui è avvenuto e un codice casuale, nuovo a ogni avvio. Non contiene dati dell’account né registrazioni. Yula Lab può trasmetterlo a un servizio di segnalazione degli errori, senza il codice casuale. L’app non invia eventi di utilizzo e non contiene strumenti di analisi. Il tuo telefono può condividere dati sugli arresti anomali con Apple o Google in base a una propria impostazione di sistema. L’app non ha alcun controllo su questa condivisione.",
+    "usage": "No, l’app non invia segnalazioni di arresto anomalo. Invia quattro eventi d’uso, ma solo se lo vuoi tu. Sono disattivati per impostazione predefinita. Chi ha effettuato l’accesso e ha almeno 18 anni può attivare «Condividi quattro eventi d’uso con Yula Lab» nelle Impostazioni. Se esci o cambi account, l’opzione si disattiva. Quando è attiva, l’app avvisa Yula Lab quando succede una di queste quattro cose: hai finito la tua prima lezione, hai aperto l’app il settimo giorno dopo quella lezione, è iniziato un abbonamento che hai scelto oppure «Ripristina acquisti» ha recuperato un abbonamento. Un messaggio contiene il nome dell’evento, il nome e la versione dell’app, iOS o Android e un codice casuale, nuovo a ogni avvio. Non contiene dati dell’account, lezioni, risultati o registrazioni. L’app non contiene strumenti di analisi di altre aziende. Il tuo telefono può condividere dati sugli arresti anomali con Apple o Google in base a una propria impostazione di sistema. L’app non ha alcun controllo su questa condivisione.",
+    "crash+usage": "Solo se lo vuoi tu. I rapporti di arresto anomalo sono disattivati per impostazione predefinita. Chi ha effettuato l’accesso e ha almeno 18 anni può attivare «Invia i rapporti di arresto anomalo a Yula Lab» nelle Impostazioni. Se esci o cambi account, l’opzione si disattiva. Quando è attiva, l’app può inviare un breve rapporto se si arresta in modo anomalo o incontra un errore imprevisto. Il rapporto contiene il nome e la versione dell’app, iOS o Android, il tipo di errore, il punto del codice dell’app in cui è avvenuto e un codice casuale, nuovo a ogni avvio. Non contiene dati dell’account né registrazioni. Yula Lab può trasmetterlo a un servizio di segnalazione degli errori, senza il codice casuale. Una seconda opzione, «Condividi quattro eventi d’uso con Yula Lab», è anch’essa disattivata per impostazione predefinita. Anche questa è solo per chi ha effettuato l’accesso e ha almeno 18 anni, e si disattiva se esci o cambi account. Quando è attiva, l’app avvisa Yula Lab quando succede una di queste quattro cose: hai finito la tua prima lezione, hai aperto l’app il settimo giorno dopo quella lezione, è iniziato un abbonamento che hai scelto oppure «Ripristina acquisti» ha recuperato un abbonamento. Un messaggio contiene il nome dell’evento, il nome e la versione dell’app, iOS o Android e un codice casuale, nuovo a ogni avvio. Non contiene dati dell’account, lezioni, risultati o registrazioni. L’app non contiene strumenti di analisi di altre aziende. Il tuo telefono può condividere dati sugli arresti anomali con Apple o Google in base a una propria impostazione di sistema. L’app non ha alcun controllo su questa condivisione."
+  },
+  "listing-count": {
+    "closed": "In questa versione Ostinato offre 338 lezioni e 7 test di livello: chitarra 269 lezioni e 5 test di livello, educazione dell’orecchio 69 lezioni e 2 test di livello.",
+    "voice": "In questa versione Ostinato offre 574 lezioni e 11 test di livello: chitarra 269 lezioni e 5 test di livello, educazione dell’orecchio 69 lezioni e 2 test di livello, canto 236 lezioni e 4 test di livello. Nel corso di canto, gli esercizi in cui si canta, anche a bocca chiusa, sono per chi ha almeno 18 anni.",
+    "piano": "In questa versione Ostinato offre 495 lezioni e 10 test di livello: chitarra 269 lezioni e 5 test di livello, educazione dell’orecchio 69 lezioni e 2 test di livello, pianoforte 157 lezioni e 3 test di livello.",
+    "voice+piano": "In questa versione Ostinato offre 731 lezioni e 14 test di livello: chitarra 269 lezioni e 5 test di livello, educazione dell’orecchio 69 lezioni e 2 test di livello, canto 236 lezioni e 4 test di livello, pianoforte 157 lezioni e 3 test di livello. Nel corso di canto, gli esercizi in cui si canta, anche a bocca chiusa, sono per chi ha almeno 18 anni."
+  },
+  "listing-sync": {
+    "closed": "i tuoi risultati sono salvati su questo telefono e non vengono sincronizzati tra i dispositivi.",
+    "sync": "i tuoi risultati sono salvati su questo telefono. Se su ciascuno dei tuoi telefoni accedi allo stesso account e attivi «Sincronizza i progressi delle lezioni», i risultati delle lezioni restano uguali su tutti. La sincronizzazione non è aperta per tutti gli account."
+  },
+  "listing-free": {
+    "closed": "Il livello 1 del corso di chitarra (49 lezioni e un test di livello) e il livello 1 di educazione dell’orecchio (33 lezioni e un test di livello) sono gratuiti, senza bisogno di un account.",
+    "voice": "Il livello 1 del corso di chitarra (49 lezioni e un test di livello), il livello 1 di educazione dell’orecchio (33 lezioni e un test di livello) e il livello 1 del corso di canto (39 lezioni e un test di livello) sono gratuiti, senza bisogno di un account.",
+    "piano": "Il livello 1 del corso di chitarra (49 lezioni e un test di livello), il livello 1 di educazione dell’orecchio (33 lezioni e un test di livello) e il livello 1 del corso di pianoforte (39 lezioni e un test di livello) sono gratuiti, senza bisogno di un account.",
+    "voice+piano": "Il livello 1 del corso di chitarra (49 lezioni e un test di livello), il livello 1 di educazione dell’orecchio (33 lezioni e un test di livello), il livello 1 del corso di canto (39 lezioni e un test di livello) e il livello 1 del corso di pianoforte (39 lezioni e un test di livello) sono gratuiti, senza bisogno di un account."
+  },
+  "listing-promo": {
+    "closed": "Nelle lezioni misurate ogni nota è segnata: corretta, diversa o non sentita. 338 lezioni e 7 test di livello in chitarra ed educazione dell’orecchio. Livello 1 gratuito.",
+    "voice": "Nelle lezioni misurate ogni nota è segnata: corretta, diversa o non sentita. 574 lezioni, 11 test: chitarra, educazione dell’orecchio, canto. Livello 1 gratuito.",
+    "piano": "Nelle lezioni misurate ogni nota è segnata: corretta, diversa o non sentita. 495 lezioni, 10 test: chitarra, educazione dell’orecchio, pianoforte. Livello 1 gratuito.",
+    "voice+piano": "Nelle lezioni misurate ogni nota è segnata: corretta, diversa, non sentita. 731 lezioni, 14 test: chitarra, educazione dell’orecchio, canto, pianoforte. Livello 1 gratis."
+  },
+  "listing-short": {
+    "closed": "Chitarra ed educazione dell’orecchio: 338 lezioni, 7 test. L’app ti ascolta.",
+    "voice": "Chitarra, educazione dell’orecchio, canto: 574 lezioni, 11 test. Ti ascolta.",
+    "piano": "Chitarra, orecchio, pianoforte: 495 lezioni, 10 test. L’app ti ascolta.",
+    "voice+piano": "Chitarra, orecchio, canto, pianoforte: 731 lezioni, 14 test. L’app ti ascolta."
+  },
+  "ios-microphone": {
+    "closed": "L'accesso al microfono serve per sentire le note che suoni e i ritmi che batti con le mani durante la pratica e l'accordatura.",
+    "voice": "L'accesso al microfono serve per sentire le note che suoni o canti e i ritmi che batti con le mani durante la pratica e l'accordatura."
+  }
+}

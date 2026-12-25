@@ -243,7 +243,7 @@ class _WelcomeStep extends StatelessWidget {
       _SensorCard(
         title: uiText(context, V1HomeCopy.micTitle),
         key: const Key('onboarding-microphone-card'),
-        body: uiText(context, V1HomeCopy.micBody),
+        body: uiText(context, V1HomeCopy.micNow()),
       ),
       const SizedBox(height: OstinatoSpace.md),
       _SensorCard(

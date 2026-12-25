@@ -1,0 +1,82 @@
+{
+  "faq-1": {
+    "closed": "Mikrofon çaldığın notaları ve alkışladığın ritimleri dinler, uygulama ne duyduğunu gösterir. Bu sürümde gitar kursu ve kulak eğitimi kursu açıktır. Akort aleti de açıktır. Ses (vokal) ve piyano kursları bu sürümde açık değildir.",
+    "voice": "Mikrofon çaldığın ya da söylediğin notaları ve alkışladığın ritimleri dinler, uygulama ne duyduğunu gösterir. Bu sürümde gitar kursu, kulak eğitimi kursu ve ses (vokal) kursu açıktır. Ses kursunun söyleme ve mırıldanma görevleri 18 yaş ve üzeri içindir. Bu kursun okuma, dinleme, ritim ve soru dersleri her yaş içindir. Akort aleti de açıktır. Piyano kursu bu sürümde açık değildir.",
+    "piano": "Mikrofon çaldığın notaları ve alkışladığın ritimleri dinler, uygulama ne duyduğunu gösterir. Bu sürümde gitar kursu, kulak eğitimi kursu ve piyano kursu açıktır. Akort aleti de açıktır. Ses (vokal) kursu bu sürümde açık değildir.",
+    "voice+piano": "Mikrofon çaldığın ya da söylediğin notaları ve alkışladığın ritimleri dinler, uygulama ne duyduğunu gösterir. Bu sürümde gitar kursu, kulak eğitimi kursu, ses (vokal) kursu ve piyano kursu açıktır. Ses kursunun söyleme ve mırıldanma görevleri 18 yaş ve üzeri içindir. Bu kursun okuma, dinleme, ritim ve soru dersleri her yaş içindir. Akort aleti de açıktır."
+  },
+  "faq-4": {
+    "closed": "Gitar kursunun 1. seviyesi ve kulak eğitimi kursunun 1. seviyesi ücretsizdir.",
+    "voice": "Gitar kursunun, kulak eğitimi kursunun ve ses (vokal) kursunun 1. seviyesi ücretsizdir.",
+    "piano": "Gitar kursunun, kulak eğitimi kursunun ve piyano kursunun 1. seviyesi ücretsizdir.",
+    "voice+piano": "Gitar kursunun, kulak eğitimi kursunun, ses (vokal) kursunun ve piyano kursunun 1. seviyesi ücretsizdir."
+  },
+  "faq-8-listens": {
+    "closed": "Pratik yaparken mikrofon çaldığın notaları ve alkışladığın ritimleri dinler.",
+    "voice": "Pratik yaparken mikrofon çaldığın ya da söylediğin notaları ve alkışladığın ritimleri dinler."
+  },
+  "faq-8-recorded": {
+    "closed": "Ayarlar'da \"Kendi kaydımı dinle\"yi açmadıkça çaldığın kaydedilmez.",
+    "voice": "Söyleme görevleri kaydedilmez. Ayarlar'da \"Kendi kaydımı dinle\"yi açmadıkça çaldığın kaydedilmez."
+  },
+  "faq-12-removed": {
+    "closed": "uygulama bu hesabın ders sonuçlarını, çalışma geçmişini, hedeflerini ve tercihlerini telefondan kaldırır ve geri getiremez.",
+    "sync": "uygulama bu hesabın ders sonuçlarını, çalışma geçmişini, hedeflerini ve tercihlerini telefondan kaldırır. \"Ders ilerlemesini eşitle\" açıktıysa, önceden eşitlenmiş ders ilerlemen, öz-kontrollerin ve test bölümlerin yeniden giriş yapıp bunu açtığında geri gelir. Uygulama başka hiçbir şeyi geri getiremez."
+  },
+  "faq-14": {
+    "closed": "Yula Lab hesapları 13 yaş ve üzeri içindir. Hesap oluştururken uygulama doğduğun ayı ve yılı sorar, günü sormaz. Bunlar 13 yaşından küçük olduğunu gösterirse hesap oluşturulmaz. Uygulama o cihazda bir işaret tutar, bu yüzden başka bir yaş girmek kaydı yeniden açmaz.",
+    "parent": "13 yaşından itibaren Yula Lab hesabın olabilir. 13 yaşından küçükler için önce bir ebeveynin ya da vasinin onayı gerekir; bazı ülkelerde bu onay 13 yaşında ya da daha büyükken de gerekir. Hesap oluştururken uygulama doğduğun ayı ve yılı sorar, günü sormaz. Bunlar 13 yaşından küçük olduğunu gösterirse uygulama ebeveyninin ya da vasinin e-posta adresini sorar ve ona bir istek gönderir. Hesap ancak o onayladıktan sonra oluşturulabilir. 13 yaşından küçük olduğunu gösteren bir yanıttan sonra uygulama o cihazda bir işaret tutar, bu yüzden başka bir yaş girmek olağan kaydı açmaz."
+  },
+  "faq-15-kept": {
+    "closed": "Uygulama ders sonuçlarını, serini ve haftalık hedefini bu cihazdaki dosyalarda tutar. Bu sürüm onları hesabına eşitlemez.",
+    "sync": "Uygulama ders sonuçlarını, serini ve haftalık hedefini bu cihazdaki dosyalarda tutar. Giriş yaptıysan Ayarlar'da \"Ders ilerlemesini eşitle\"yi açabilirsin. Ders sonuçların, öz-kontrollerin ve test bölümlerin o zaman Yula Lab hesabında da saklanır. Bu seçenek sen açana kadar kapalıdır; her hesap için ve her telefonda ayrıca açılır. Eşitleme her hesap için açık değildir. Serin ve haftalık hedefin eşitlenmez."
+  },
+  "faq-15-new-phone": {
+    "closed": "Yeni bir telefonda ya da uygulamayı silip yeniden kurduktan sonra uygulama ilerlemeni kendiliğinden geri getirmez.",
+    "sync": "Yeni bir telefonda ya da uygulamayı silip yeniden kurduktan sonra giriş yap ve \"Ders ilerlemesini eşitle\"yi aç: önceden eşitlenmiş ders ilerlemen geri gelir. Bunu açmazsan uygulama ilerlemeni kendiliğinden geri getirmez."
+  },
+  "faq-15-reset": {
+    "closed": "Ayarlar'daki \"İlerlemeyi sıfırla\" ders ilerlemeni, öz-kontrollerini, geçtiğin test bölümlerini, kulak eğitimindeki zayıf noktalarını ve oturuş dersinin kamera özetlerini bu cihazdan siler.",
+    "sync": "Ayarlar'daki \"İlerlemeyi sıfırla\" ders ilerlemeni, öz-kontrollerini, geçtiğin test bölümlerini, kulak eğitimindeki zayıf noktalarını, yeniden çalınmayı bekleyen ölçüyü ve oturuş dersinin kamera özetlerini bu cihazdan siler. \"Ders ilerlemesini eşitle\" açıksa ders ilerlemeni, öz-kontrollerini ve geçtiğin test bölümlerini hesabından ve eşitlenen diğer telefonlarından da siler.",
+    "voice": "Ayarlar'daki \"İlerlemeyi sıfırla\" ders ilerlemeni, öz-kontrollerini, geçtiğin test bölümlerini, kulak eğitimindeki zayıf noktalarını, yeniden çalınmayı bekleyen ölçüyü, oturuş dersinin kamera özetlerini ve ses kursu için kaydedilen konuşma perdeni, ses aralığını ve yaş yanıtını bu cihazdan siler. Söyleme şu an kapalıysa, örneğin dinlenme için, sıfırlama onu daha erken açmaz.",
+    "sync+voice": "Ayarlar'daki \"İlerlemeyi sıfırla\" ders ilerlemeni, öz-kontrollerini, geçtiğin test bölümlerini, kulak eğitimindeki zayıf noktalarını, yeniden çalınmayı bekleyen ölçüyü, oturuş dersinin kamera özetlerini ve ses kursu için kaydedilen konuşma perdeni, ses aralığını ve yaş yanıtını bu cihazdan siler. Söyleme şu an kapalıysa, örneğin dinlenme için, sıfırlama onu daha erken açmaz. \"Ders ilerlemesini eşitle\" açıksa ders ilerlemeni, öz-kontrollerini ve geçtiğin test bölümlerini hesabından ve eşitlenen diğer telefonlarından da siler."
+  },
+  "faq-18": {
+    "closed": "Hayır. Uygulama kilitlenme raporu ya da kullanım olayı göndermez. İçinde bir analiz aracı yoktur. Telefonun, kendi sistem ayarı üzerinden kilitlenme verisini Apple ya da Google ile paylaşabilir. Uygulama bunu yönetmez.",
+    "crash": "Yalnızca sen istersen. Çökme raporları varsayılan olarak kapalıdır. Giriş yapmış, 18 yaşında ya da daha büyük biri Ayarlar'da \"Çökme raporlarını Yula Lab'a gönder\" seçeneğini açabilir. Çıkış yapınca ya da hesap değişince kapanır. Açıkken uygulama, çöktüğünde ya da beklenmedik bir hatayla karşılaştığında kısa bir rapor gönderebilir. Raporda uygulamanın adı ve sürümü, iOS ya da Android, hatanın türü, uygulamanın kodunda nerede olduğu ve her açılışta yenilenen rastgele bir kod bulunur. Hesap bilgisi ve kayıt bulunmaz. Yula Lab raporu, rastgele kod olmadan, bir hata raporlama hizmetine iletebilir. Uygulama kullanım olayı göndermez ve içinde bir analiz aracı yoktur. Telefonun, kendi sistem ayarı üzerinden çökme verisini Apple ya da Google ile paylaşabilir. Uygulama bunu yönetmez.",
+    "usage": "Hayır, uygulama çökme raporu göndermez. Dört kullanım olayı gönderir, ama yalnızca sen istersen. Bunlar varsayılan olarak kapalıdır. Giriş yapmış, 18 yaşında ya da daha büyük biri Ayarlar'da \"Dört kullanım olayını Yula Lab'la paylaş\" seçeneğini açabilir. Çıkış yapınca ya da hesap değişince kapanır. Açıkken uygulama, şu dört şeyden biri olduğunda bunu Yula Lab'a bildirir: ilk dersini bitirdin, bundan sonraki yedinci günde uygulamayı açtın, seçtiğin abonelik başladı ya da \"Satın almaları geri yükle\" bir üyeliği geri getirdi. İletide olayın adı, uygulamanın adı ve sürümü, iOS ya da Android ve her açılışta yenilenen rastgele bir kod bulunur. Hesap bilgisi, ders, sonuç ya da kayıt bulunmaz. Uygulamada başka bir şirketin analiz aracı yoktur. Telefonun, kendi sistem ayarı üzerinden çökme verisini Apple ya da Google ile paylaşabilir. Uygulama bunu yönetmez.",
+    "crash+usage": "Yalnızca sen istersen. Çökme raporları varsayılan olarak kapalıdır. Giriş yapmış, 18 yaşında ya da daha büyük biri Ayarlar'da \"Çökme raporlarını Yula Lab'a gönder\" seçeneğini açabilir. Çıkış yapınca ya da hesap değişince kapanır. Açıkken uygulama, çöktüğünde ya da beklenmedik bir hatayla karşılaştığında kısa bir rapor gönderebilir. Raporda uygulamanın adı ve sürümü, iOS ya da Android, hatanın türü, uygulamanın kodunda nerede olduğu ve her açılışta yenilenen rastgele bir kod bulunur. Hesap bilgisi ve kayıt bulunmaz. Yula Lab raporu, rastgele kod olmadan, bir hata raporlama hizmetine iletebilir. İkinci bir seçenek olan \"Dört kullanım olayını Yula Lab'la paylaş\" de varsayılan olarak kapalıdır. O da yalnızca giriş yapmış, 18 yaşında ya da daha büyük kişiler içindir ve çıkış yapınca ya da hesap değişince kapanır. Açıkken uygulama, şu dört şeyden biri olduğunda bunu Yula Lab'a bildirir: ilk dersini bitirdin, bundan sonraki yedinci günde uygulamayı açtın, seçtiğin abonelik başladı ya da \"Satın almaları geri yükle\" bir üyeliği geri getirdi. İletide olayın adı, uygulamanın adı ve sürümü, iOS ya da Android ve her açılışta yenilenen rastgele bir kod bulunur. Hesap bilgisi, ders, sonuç ya da kayıt bulunmaz. Uygulamada başka bir şirketin analiz aracı yoktur. Telefonun, kendi sistem ayarı üzerinden çökme verisini Apple ya da Google ile paylaşabilir. Uygulama bunu yönetmez."
+  },
+  "listing-count": {
+    "closed": "Bu sürüm 338 ders ve 7 seviye testi açar: gitar 269 ders ve 5 seviye testi, kulak eğitimi 69 ders ve 2 seviye testi.",
+    "voice": "Bu sürüm 574 ders ve 11 seviye testi açar: gitar 269 ders ve 5 seviye testi, kulak eğitimi 69 ders ve 2 seviye testi, ses (vokal) 236 ders ve 4 seviye testi. Ses kursunun söyleme ve mırıldanma görevleri 18 yaş ve üzeri içindir.",
+    "piano": "Bu sürüm 495 ders ve 10 seviye testi açar: gitar 269 ders ve 5 seviye testi, kulak eğitimi 69 ders ve 2 seviye testi, piyano 157 ders ve 3 seviye testi.",
+    "voice+piano": "Bu sürüm 731 ders ve 14 seviye testi açar: gitar 269 ders ve 5 seviye testi, kulak eğitimi 69 ders ve 2 seviye testi, ses (vokal) 236 ders ve 4 seviye testi, piyano 157 ders ve 3 seviye testi. Ses kursunun söyleme ve mırıldanma görevleri 18 yaş ve üzeri içindir."
+  },
+  "listing-sync": {
+    "closed": "sonuçların bu telefona kaydedilir, cihazlar arasında eşitlenmez.",
+    "sync": "sonuçların bu telefona kaydedilir. Telefonlarının her birinde aynı hesaba giriş yapıp \"Ders ilerlemesini eşitle\"yi açarsan ders sonuçların hepsinde aynı tutulur. Eşitleme her hesap için açık değildir."
+  },
+  "listing-free": {
+    "closed": "Gitar kursunun Seviye 1'i (49 ders ve bir seviye testi) ve kulak eğitiminin Seviye 1'i (33 ders ve bir seviye testi) ücretsizdir; hesap gerekmez.",
+    "voice": "Gitar kursunun Seviye 1'i (49 ders ve bir seviye testi), kulak eğitiminin Seviye 1'i (33 ders ve bir seviye testi) ve ses (vokal) kursunun Seviye 1'i (39 ders ve bir seviye testi) ücretsizdir; hesap gerekmez.",
+    "piano": "Gitar kursunun Seviye 1'i (49 ders ve bir seviye testi), kulak eğitiminin Seviye 1'i (33 ders ve bir seviye testi) ve piyano kursunun Seviye 1'i (39 ders ve bir seviye testi) ücretsizdir; hesap gerekmez.",
+    "voice+piano": "Gitar kursunun Seviye 1'i (49 ders ve bir seviye testi), kulak eğitiminin Seviye 1'i (33 ders ve bir seviye testi), ses (vokal) kursunun Seviye 1'i (39 ders ve bir seviye testi) ve piyano kursunun Seviye 1'i (39 ders ve bir seviye testi) ücretsizdir; hesap gerekmez."
+  },
+  "listing-promo": {
+    "closed": "Ölçülü derslerde her nota işaretlenir: doğru, farklı nota ya da duyamadım. Gitar ve kulak eğitiminde 338 ders, 7 seviye testi. 1. seviye ücretsiz.",
+    "voice": "Ölçülü derslerde her nota işaretlenir: doğru, farklı nota ya da duyamadım. Gitar, kulak eğitimi ve vokalde 574 ders, 11 seviye testi. 1. seviye ücretsiz.",
+    "piano": "Ölçülü derslerde her nota işaretlenir: doğru, farklı nota ya da duyamadım. Gitar, kulak eğitimi ve piyanoda 495 ders, 10 seviye testi. 1. seviye ücretsiz.",
+    "voice+piano": "Ölçülü derslerde her nota işaretlenir: doğru, farklı nota ya da duyamadım. Gitar, kulak eğitimi, vokal ve piyanoda 731 ders, 14 seviye testi. 1. seviye ücretsiz."
+  },
+  "listing-short": {
+    "closed": "Gitar ve kulak eğitimi: 338 ders, 7 seviye testi. Sen çalarken dinler.",
+    "voice": "Gitar, kulak eğitimi, vokal: 574 ders, 11 seviye testi. Seni dinler.",
+    "piano": "Gitar, kulak eğitimi, piyano: 495 ders, 10 seviye testi. Seni dinler.",
+    "voice+piano": "Gitar, kulak eğitimi, vokal, piyano: 731 ders, 14 seviye testi. Seni dinler."
+  },
+  "ios-microphone": {
+    "closed": "Mikrofon erişimi, pratik ve akort sırasında çaldığın notaları ve alkışladığın ritimleri duymak içindir.",
+    "voice": "Mikrofon erişimi, pratik ve akort sırasında çaldığın ya da söylediğin notaları ve alkışladığın ritimleri duymak içindir."
+  }
+}
