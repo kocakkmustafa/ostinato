@@ -3,8 +3,10 @@
 Read 2026-12-22 from the workflow files at app main `57d0a4dc` and core main `abc338f0`. For each CI check: what its name suggests, what it proves, and the gap between the two. Nothing here changes a gate. Updated the same day by O2-016-GA (founder's decision
 2026-12-22): Rust floor, two Python test files, the XCTest line and the Kotlin count. Updated again by O2-114: the
 `player-dart`, `player-android` and `ios-runner-tests` jobs, the 16 KB checks, and the privacy and licence gates.
+Updated 2026-12-25 by O2-116 (K22): the "required" columns, and the core table read again from the workflow files at core `ba069824`.
+How long the jobs take and which ones were run twice: [CI-RUN-READINGS.md](CI-RUN-READINGS.md).
 
-**How sure is the "required" column?** The list lives in the GitHub ruleset, not in a repo. It is the last recorded reading (2026-12-16: 9 names for the app, 12 for core) and was not read again for this document. The 12 core names are derived: the 17 visible names minus the five recorded as missing on 2026-12-11.
+**How sure is the "required" column?** The list lives in the GitHub ruleset, not in a repo. Both rulesets are called `zorunlu-ci` and cover only the default branch. The Git manager read them on 2026-12-22: the app has the same nine names as before; core had twelve, then five were added the same day and the list of **17** was read back. Nobody has read them since, and O2-116 changed nothing there. The twelve older core names were never written down one by one: they are the 17 names below minus the five that were added.
 
 ## App (`ostinato`)
 
@@ -36,14 +38,19 @@ Read 2026-12-22 from the workflow files at app main `57d0a4dc` and core main `ab
 | Check | Required | Really proves | Gap |
 |---|---|---|---|
 | `App-özgü kelime taraması (core API sızıntı kapısı)` | yes | no app name in shipped package code; also migration notes, harvest safety, capture intake and capture schema | the name covers only the first of these |
-| `motion_core`, `motion_content`, `motion_media` `(dart test)` | yes (3) | licence gate, analyze and tests per package | no coverage floor; `motion_core` has a committed lock (used, not enforced), the others resolve dependencies fresh |
-| `motion_camera`, `motion_feedback`, `motion_audio`, `motion_store`, `motion_entitlements`, `motion_account`, `motion_telemetry` `(flutter test)` | yes (7) | the same | no coverage floor, no committed lock, no device |
-| `Motion account and purchase server (Deno)` | yes | format, type check and 16 **listed** test files | a new test file runs only after it is added to the list; the 9 files in `tests/local/` need a stack and never run in CI |
-| `motion_platform_signals (flutter test)` | recorded as missing | the same as the other packages | the only package whose red may not block a merge |
-| `Geriye uyum kapısı (donuk dört uygulama, OST-CORE-004)` | recorded as missing | the four frozen apps still find every type, table, function and migration they use | names only: signatures, enum members and behaviour are out of scope (core `docs/85-GERIYE-UYUM-KAPISI.md`) |
-| `SQL testleri (yerel Supabase yığını)` | recorded as missing | all 11 SQL test files against a real local Postgres | it was called `motion_rls.sql (yerel Supabase yığını)` when the request to require it was written; requiring the old name would block every PR |
-| `osv-scanner (pub ve npm kilitleri)` | recorded as missing | no known advisory in the committed locks | only two locks are committed (`motion_core` and one npm tool); the other ten packages have none |
-| `gitleaks (tüm git geçmişi)` | recorded as missing | no rule match in the full history | rule-based |
+| `motion_core`, `motion_content`, `motion_media` `(dart test)` | yes (3) | licence gate, analyze and tests per package | coverage is counted in `Line coverage of all packages`, not here; `motion_core` has a committed lock (used, not enforced), the others resolve dependencies fresh |
+| `motion_camera`, `motion_feedback`, `motion_audio`, `motion_store`, `motion_entitlements`, `motion_account`, `motion_telemetry` `(flutter test)` | yes (7) | the same | no committed lock, no device |
+| `Motion account and purchase server (Deno)` | yes | format, type check and 23 **listed** test files; a step is red when a test file is missing from the list | the files in `tests/local/` need a stack and are not run here |
+| `motion_platform_signals (flutter test)` | yes, since 2026-12-22 | the same as the other packages | no committed lock, no device |
+| `Geriye uyum kapısı (donuk dört uygulama, OST-CORE-004)` | yes, since 2026-12-22 | the four frozen apps still find every type, table, function and migration they use | names only: signatures, enum members and behaviour are out of scope (core `docs/85-GERIYE-UYUM-KAPISI.md`) |
+| `SQL testleri (yerel Supabase yığını)` | yes, since 2026-12-22 | the SQL test files, and the password, observation and health alarm tests, against a real local stack | a new name for this job would block every PR until the ruleset is changed first |
+| `osv-scanner (pub ve npm kilitleri)` | yes, since 2026-12-22 | no known advisory in the committed locks | only two locks are committed (`motion_core` and one npm tool); the other ten packages have none |
+| `gitleaks (tüm git geçmişi)` | yes, since 2026-12-22 | no rule match in the full history | rule-based |
+| `Line coverage of all packages` | no | the line rate of all packages together; from core branch `claude/116-gates` (O2-116, K5) on it is red below 92 %, and red for a `lib/` file that no test loads. Before that branch it only prints the number | one total for all packages: a weak package can hide in it |
+| `Çevrimdışı araç testleri (hasat kuralları, yerel yığın koşucusu)` | no | the tools that need no network: harvest rules, local stack runner, account clean-up, health alarm watch, load run; from the same branch on also `tools/live_update` and `tools/trial_project` | the parts that need a stack, OpenCV or NumPy are left out |
+| `Göç sırası kanıtının testleri` | no | the rules of the migration order proof and of the last rehearsal | the proof on a real stack is run by hand |
+
+`Health alarm` and `rehearsal …` are not checks of a pull request: the first watches the live service, the second is started by hand.
 
 ## Rust coverage: `ostinato_parity` next to `ostinato_native`
 
@@ -93,13 +100,12 @@ python3 ../tools/check_rust_native_coverage.py target/native.lcov   # adds up bo
 | `integration_test/` (3 files) on a device | the same test bodies run without a device in `gates-app` (`test/integration_host/`); no device result committed | device result, H1 |
 | `ios/RunnerTests` on a real phone | the `ios-runner-tests` job uses a simulator; no device result committed (`gates-py` shows it as its own waiting line; script `tools/h1_xctest_run.sh`) | device result, H1 |
 | iOS tests of the patched video player packages | by hand; see `third_party/video_player_permit/NOTICE.md` | open |
-| Core: five offline Python tests of `tools/harvest_rig` and `tools/local_supabase/run_local_suite_test.sh` | green by hand | core request |
 | Core: `test_rig.py`, `test_analyze_d2.py`, `test_measures_frames.py` | not run here (need `cv2` or `numpy`) | core request |
 
 ## Old versions keep their contract
 
 - PRs into `release/*` run the workflow of that branch. `release/1.0.2` and `release/1.0.3` have three jobs with long names: `analyze + app/audio/posture tests (OST-P0-004)`, `Android release build — kod yolu kanıtı, İMZALI YAYIN DEĞİL (OST-P0-004)` and `iOS release build, no-codesign (OST-P0-004)`. They stay as they are.
-- The ruleset saved on 2026-12-11 covers only the default branch. Do not extend the nine main names to `release/*`: those checks do not exist there and every fix would be blocked. A rule for `release/*` needs the three names above.
+- The ruleset covers only the default branch (read 2026-12-22). Do not extend the nine main names to `release/*`: those checks do not exist there and every fix would be blocked. A rule for `release/*` needs the three names above.
 - In core, the frozen consumer contract job and its pinned copy (`CI_JOB` in `tools/consumer_contract/contract_check.py`) stay untouched. The frozen `ContentLesson` contract and the additive music extension are not affected by anything in this document.
 
 ## When a check is added or renamed
