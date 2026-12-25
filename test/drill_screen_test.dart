@@ -211,9 +211,9 @@ void main() {
       if (file is! File || !file.path.endsWith('.json')) continue;
       final json = jsonDecode(file.readAsStringSync());
       if (json is! Map<String, dynamic> || json['practice'] == null) continue;
-      // Voice and piano questions have pages of their own.
+      // Voice questions have a page of their own; the piano course is closed.
       final l = V1Lesson.fromJson(json);
-      if (l.id.startsWith('voc') || l.id.startsWith('pno')) continue;
+      if (l.id.startsWith('voc')) continue;
       final asked = l.practice.anyDrill;
       if (asked == null || !supportsDrill(asked)) continue;
       final questions = generateDrill(asked, seed: 1);

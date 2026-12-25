@@ -95,8 +95,8 @@ class DrillScreen extends StatefulWidget {
   final String? lessonId;
   final String? course;
 
-  /// The first tries [drill] needs (`pass.minCorrect`): its lesson has no other
-  /// part with a number. Null for one part of a test.
+  /// The first tries [drill] needs (`pass.minCorrect`). Null = 80 %, also for
+  /// the parts of a level test.
   final int? minCorrect;
 
   /// Tests pass a store on a temporary directory; the app uses the account's.
