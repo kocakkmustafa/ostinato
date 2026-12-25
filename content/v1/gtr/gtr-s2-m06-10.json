@@ -51,7 +51,7 @@
   ],
   "commonErrors": [
     {
-      "error": { "en": "Different: soft and strong sound almost the same.", "tr": "Farklı: yumuşak ile güçlü neredeyse aynı duyuluyor." },
+      "error": { "en": "Checklist: soft and strong sound almost the same.", "tr": "Kontrol listesi: yumuşak ile güçlü neredeyse aynı duyuluyor." },
       "fix": { "en": "Make p softer rather than f louder. Strum with the pick closer to the strings.", "tr": "f'yi güçlendirmek yerine p'yi yumuşat. Penayı tellere daha yakın tutarak vur." }
     },
     {

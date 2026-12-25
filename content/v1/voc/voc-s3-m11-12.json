@@ -36,8 +36,8 @@
       "S"
     ],
     "brief": {
-      "en": "The original melody in your comfortable range, soft synthesized voice, at ♩=70 and ♩=50, over an original soft chord accompaniment (I, IV, V) with a click. Headphones recommended.",
-      "tr": "Özgün ezgi rahat menzilinde, yumuşak sentez ses, ♩=70 ve ♩=50; özgün yumuşak akor eşliği (I, IV, V) ve klikle. Kulaklık önerilir."
+      "en": "The original melody in your comfortable range, soft synthesized voice, at ♩=70 and ♩=50, over an original soft chord accompaniment (I, IV, V) with a click.",
+      "tr": "Özgün ezgi rahat menzilinde, yumuşak sentez ses, ♩=70 ve ♩=50; özgün yumuşak akor eşliği (I, IV, V) ve klikle."
     }
   },
   "practice": {
@@ -93,8 +93,8 @@
         "tr": "Farklı nota: perde geçiş bölgesinde sıçrıyor."
       },
       "fix": {
-        "en": "Slow down just before the break and make the sound lighter there. Let the higher notes get a little quieter.",
-        "tr": "Geçiş bölgesinden hemen önce yavaşla ve sesi orada hafiflet. Üstteki notaların biraz kısılmasına izin ver."
+        "en": "Make the sound lighter just before the break and stay with the click. Let the higher notes get a little quieter.",
+        "tr": "Geçiş bölgesinden hemen önce sesi hafiflet ve klikle birlikte kal. Üstteki notaların biraz kısılmasına izin ver."
       }
     },
     {
@@ -103,8 +103,8 @@
         "tr": "Doğru, ama inerken geç."
       },
       "fix": {
-        "en": "Keep the syllables short and move on the click; don't wait for the note to settle.",
-        "tr": "Heceleri kısa tut ve klikte geç; notanın oturmasını bekleme."
+        "en": "Keep the vowel flowing and move to the next note right on the click; don't wait for the note to settle.",
+        "tr": "Ünlüyü akıt ve sonraki notaya tam klikte geç; notanın oturmasını bekleme."
       }
     },
     {

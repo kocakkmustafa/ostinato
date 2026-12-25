@@ -71,8 +71,8 @@
   "commonErrors": [
     {
       "error": {
-        "en": "Correct, but the two rounds are almost equally loud.",
-        "tr": "Doğru, ama iki tur neredeyse aynı gürlükte."
+        "en": "Checklist: the two rounds are almost equally loud.",
+        "tr": "Kontrol listesi: iki tur neredeyse aynı gürlükte."
       },
       "fix": {
         "en": "Make the first round softer rather than the second one harder. The difference counts, not the loudness.",

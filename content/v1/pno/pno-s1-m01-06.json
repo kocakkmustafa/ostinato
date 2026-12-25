@@ -65,8 +65,8 @@
     {
       "error": { "en": "Different note, an octave away.", "tr": "Farklı nota, bir oktav uzakta." },
       "fix": {
-        "en": "Find middle C again by counting Cs from the left. On an electronic keyboard, set transpose and octave shift to zero.",
-        "tr": "Orta Do'yu soldan Do sayarak yeniden bul. Elektronik klavyede transpoze ve oktav kaydırmayı sıfıra getir."
+        "en": "Find middle C again by counting Cs from the left; on a shorter keyboard, use its key map. On an electronic keyboard, set transpose and octave shift to zero.",
+        "tr": "Orta Do'yu soldan Do sayarak yeniden bul; daha kısa bir klavyede tuş haritasına bak. Elektronik klavyede transpoze ve oktav kaydırmayı sıfıra getir."
       }
     },
     {

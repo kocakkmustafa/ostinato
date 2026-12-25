@@ -57,7 +57,7 @@
   ],
   "commonErrors": [
     {
-      "error": { "en": "Different: the accent hardly stands out.", "tr": "Farklı: vurgu pek öne çıkmıyor." },
+      "error": { "en": "Checklist: the accent hardly stands out.", "tr": "Kontrol listesi: vurgu pek belli olmuyor." },
       "fix": {
         "en": "Play beats 2 and 3 softer instead of forcing beat 1. The difference is what counts.",
         "tr": "1. vuruşu zorlamak yerine 2. ve 3. vuruşu daha yumuşak çal. Önemli olan farktır."

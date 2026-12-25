@@ -2,7 +2,7 @@
   "id": "voc-s2-m05-03",
   "title": { "en": "Arpeggio in moving keys", "tr": "Kayan tonlarda arpej" },
   "goal": {
-    "en": "Sings 1-3-5-3-1 in five rounds, moving a half step up and back down inside the comfortable range.",
+    "en": "Sings 1-3-5-3-1 in five rounds, moving up and back down by half steps inside the comfortable range.",
     "tr": "1-3-5-3-1'i beş turda söyler; rahat menzil içinde yarım ses yarım ses çıkıp geri iner."
   },
   "explanation": [
@@ -30,8 +30,8 @@
   "referenceAudio": {
     "kinds": ["S"],
     "brief": {
-      "en": "Before each round the new do sounds, then 1-3-5-3-1 as a model. Five keys: start, a half step up, a whole step up, a half step up, start.",
-      "tr": "Her turdan önce yeni do çalar, ardından örnek olarak 1-3-5-3-1. Beş ton: başlangıç, yarım ses yukarı, bir tam ses yukarı, yarım ses yukarı, başlangıç."
+      "en": "1-3-5-3-1 five times in a row as a model, without a stop. Five keys: start, a half step up, a whole step up, a half step up, start.",
+      "tr": "Örnek olarak art arda, durmadan beş kez 1-3-5-3-1. Beş ton: başlangıç, yarım ses yukarı, bir tam ses yukarı, yarım ses yukarı, başlangıç."
     }
   },
   "practice": {
@@ -72,8 +72,8 @@
     {
       "error": { "en": "Different note, mi a semitone low.", "tr": "Farklı nota: mi yarım ses alçak." },
       "fix": {
-        "en": "After a key change, mi often stays small. Think the new do-mi pair first, then sing the round.",
-        "tr": "Ton değişince mi çoğu zaman dar kalır. Önce yeni do-mi ikilisini içinden duy, sonra turu söyle."
+        "en": "After a key change, mi often stays low. Think the new do-mi pair first, then sing the round.",
+        "tr": "Ton değişince mi çoğu zaman alçak kalır. Önce yeni do-mi ikilisini içinden duy, sonra turu söyle."
       }
     },
     {

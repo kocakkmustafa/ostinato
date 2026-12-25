@@ -110,8 +110,8 @@
     },
     {
       "error": {
-        "en": "Correct, but early: the run speeds up.",
-        "tr": "Doğru, ama erken: koşu hızlanıyor."
+        "en": "Correct, but early: the alternation speeds up.",
+        "tr": "Doğru, ama erken: gidip gelme hızlanıyor."
       },
       "fix": {
         "en": "Feel the first note of each click land with the click. Go back to ♩=60 for a few rounds.",

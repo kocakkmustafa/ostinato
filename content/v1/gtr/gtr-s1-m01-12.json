@@ -86,8 +86,8 @@
         "tr": "Farklı nota, yarım ses yüksek."
       },
       "fix": {
-        "en": "Press fret 5 just behind the fifth fret wire, counted from the nut.",
-        "tr": "5. perdeye, üst eşikten saydığın beşinci perde telinin hemen gerisine bas."
+        "en": "Count the frets from the nut. On string 3, fret 4 is B3 and fret 5 is C4.",
+        "tr": "Perdeleri üst eşikten say. 3. telde 4. perde Si3, 5. perde Do4'tür."
       }
     },
     {

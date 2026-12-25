@@ -7,8 +7,8 @@
   },
   "explanation": [
     {
-      "en": "Contrast makes a riff speak. Muted notes stay low and tight; one open note jumps out.",
-      "tr": "Zıtlık riff'i konuşturur. Kısık notalar alçak ve sıkı kalır; tek bir açık nota öne fırlar."
+      "en": "Contrast makes a riff speak. Muted notes stay soft and tight; one open note jumps out.",
+      "tr": "Zıtlık riff'i konuşturur. Kısık notalar yumuşak ve sıkı kalır; tek bir açık nota öne fırlar."
     },
     {
       "en": "Beats 1, 2 and 3: E5 palm muted. Beat 4: lift the palm and strike E5 open with a slightly bigger stroke.",
@@ -62,7 +62,7 @@
   ],
   "commonErrors": [
     {
-      "error": { "en": "Different: the accent hardly stands out.", "tr": "Farklı: vurgu pek öne çıkmıyor." },
+      "error": { "en": "Checklist: the accent hardly stands out.", "tr": "Kontrol listesi: vurgu pek belli olmuyor." },
       "fix": {
         "en": "Play the muted beats softer instead of forcing beat 4. The difference is what counts.",
         "tr": "4. vuruşu zorlamak yerine kısık vuruşları daha yumuşak çal. Önemli olan farktır."

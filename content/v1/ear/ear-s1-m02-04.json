@@ -1,7 +1,7 @@
 {
   "id": "ear-s1-m02-04",
   "title": { "en": "Sing back one note", "tr": "Tek notayı geri söyle" },
-  "goal": { "en": "Sings a note they hear back in their own octave.", "tr": "Duyduğu notayı kendi oktavında geri söyler." },
+  "goal": { "en": "Sings back a note they hear, in their own octave.", "tr": "Duyduğu notayı kendi oktavında geri söyler." },
   "explanation": [
     {
       "en": "Listen to the note, take a calm breath and sing it back on 'la' or 'mm'.",
@@ -27,8 +27,8 @@
   "referenceAudio": {
     "kinds": ["S"],
     "brief": {
-      "en": "Six single notes from your comfortable range, piano tone, each played twice.",
-      "tr": "Rahat menzilinden altı tek nota, piyano tınısı, her biri iki kez."
+      "en": "Six single notes from your comfortable range, played by you on an instrument or a keyboard app.",
+      "tr": "Rahat menzilinden altı tek nota; bir çalgıda ya da klavye uygulamasında sen çalarsın."
     }
   },
   "practice": {

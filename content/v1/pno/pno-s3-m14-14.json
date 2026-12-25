@@ -107,8 +107,8 @@
         "tr": "Doğru nota, ama geç."
       },
       "fix": {
-        "en": "The jump back to the next start note is late. Move the hand on the last eighth of each bar.",
-        "tr": "Sonraki başlangıç notasına dönüş geç kalıyor. Eli her ölçünün son sekizliğinde taşı."
+        "en": "The move to the next start note is late. Move the hand on the last eighth of each bar.",
+        "tr": "Sonraki başlangıç notasına geçiş geç kalıyor. Eli her ölçünün son sekizliğinde taşı."
       }
     }
   ],

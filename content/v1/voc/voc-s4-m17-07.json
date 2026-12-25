@@ -83,8 +83,8 @@
   "commonErrors": [
     {
       "error": {
-        "en": "Correct, but late: the scoop took too long.",
-        "tr": "Doğru, ama geç: scoop çok uzun sürdü."
+        "en": "Checklist: the scoop took too long.",
+        "tr": "Kontrol listesi: scoop çok uzun sürdü."
       },
       "fix": {
         "en": "Start closer to the target, about a half step below, and move quickly.",

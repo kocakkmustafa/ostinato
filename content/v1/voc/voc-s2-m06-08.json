@@ -31,8 +31,8 @@
       "S"
     ],
     "brief": {
-      "en": "Starting note in your range; after each task the target interval plays once for comparison.",
-      "tr": "Rahat menzilinde başlangıç notası; her görevden sonra hedef aralık karşılaştırma için bir kez çalar."
+      "en": "Only the starting note, in your comfortable range. The target does not sound.",
+      "tr": "Yalnız başlangıç notası, rahat menzilinde. Hedef nota çalmaz."
     }
   },
   "practice": {
@@ -66,8 +66,8 @@
       "tr": "Hedeften önce başlangıç notasını söyledim."
     },
     {
-      "en": "My target matched the comparison interval.",
-      "tr": "Hedef notam karşılaştırma aralığıyla aynıydı."
+      "en": "I held the target for about two seconds.",
+      "tr": "Hedefi yaklaşık iki saniye tuttum."
     }
   ],
   "commonErrors": [

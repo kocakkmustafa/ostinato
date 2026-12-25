@@ -36,8 +36,8 @@
       "S"
     ],
     "brief": {
-      "en": "Your part alone on 'la' in your comfortable range, soft synthesized voice, at ♩=70 and ♩=50. Then the upper part (5-4-3-5 | 6-5 4:h | 3-4-5-6 | 5:w | 1'-7-6-5 | 4-3 2:h | 5-4-3-2 | 3:w) on a second synthesized voice over soft original chords with a click, once with your part and once without. Headphones recommended.",
-      "tr": "Partin tek başına, rahat menzilinde 'la' ile, yumuşak sentez ses, ♩=70 ve ♩=50. Sonra üst parti (5-4-3-5 | 6-5 4:h | 3-4-5-6 | 5:w | 1'-7-6-5 | 4-3 2:h | 5-4-3-2 | 3:w) ikinci bir sentez seste, yumuşak özgün akorlar ve klikle; bir kez partinle, bir kez partin olmadan. Kulaklık önerilir."
+      "en": "Your part alone on 'la' in your comfortable range, soft synthesized voice, at ♩=70 and ♩=50. Then the upper part (5-4-3-5 | 6-5 4:h | 3-4-5-6 | 5:w | 1'-7-6-5 | 4-3 2:h | 5-4-3-2 | 3:w) on a second synthesized voice over soft original chords with a click, once with your part and once without.",
+      "tr": "Partin tek başına, rahat menzilinde 'la' ile, yumuşak sentez ses, ♩=70 ve ♩=50. Sonra üst parti (5-4-3-5 | 6-5 4:h | 3-4-5-6 | 5:w | 1'-7-6-5 | 4-3 2:h | 5-4-3-2 | 3:w) ikinci bir sentez seste, yumuşak özgün akorlar ve klikle; bir kez partinle, bir kez partin olmadan."
     }
   },
   "practice": {
@@ -88,12 +88,12 @@
   "commonErrors": [
     {
       "error": {
-        "en": "Different note in bars 3–4: your held note moved with the melody.",
-        "tr": "Farklı nota: 3–4. ölçülerde tuttuğun nota ezgiyle kaydı."
+        "en": "Checklist: in bars 3–4 your held note moved with the melody.",
+        "tr": "Kontrol listesi: 3–4. ölçülerde tuttuğun nota ezgiyle kaydı."
       },
       "fix": {
-        "en": "Settle on do before bar 3 and keep the air even. Listen to the melody less and feel your own note more.",
-        "tr": "3. ölçüden önce do'ya yerleş ve havayı eşit tut. Ezgiye daha az, kendi notana daha çok odaklan."
+        "en": "Step from re down to do at the start of bar 3, settle on it and keep the air even. Listen to the melody less and feel your own note more.",
+        "tr": "3. ölçünün başında re'den do'ya in, ona yerleş ve havayı eşit tut. Ezgiye daha az, kendi notana daha çok odaklan."
       }
     },
     {

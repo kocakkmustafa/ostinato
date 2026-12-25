@@ -81,8 +81,8 @@
     },
     {
       "error": {
-        "en": "Correct, but the middle is hardly louder than the ends.",
-        "tr": "Doğru, ama orta kısım uçlardan pek daha gür değil."
+        "en": "Checklist: the middle is hardly louder than the ends.",
+        "tr": "Kontrol listesi: orta kısım uçlardan pek daha gür değil."
       },
       "fix": {
         "en": "Start and end softer, close to your p, so the hill has room to grow.",

@@ -64,14 +64,14 @@
   ],
   "commonErrors": [
     {
-      "error": { "en": "Different note: the pitch drifts during the hum.", "tr": "Farklı nota: perde mırıldanma boyunca kayıyor." },
+      "error": { "en": "On the pitch line: the pitch drifts during the hum.", "tr": "Perde çizgisinde: perde mırıldanma boyunca kayıyor." },
       "fix": {
         "en": "Hum a little softer and picture the flat line on screen before you start.",
         "tr": "Biraz daha hafif mırıldan ve başlamadan önce ekrandaki düz çizgiyi gözünün önüne getir."
       }
     },
     {
-      "error": { "en": "Different note: the pitch sinks at the end.", "tr": "Farklı nota: perde sonda düşüyor." },
+      "error": { "en": "On the pitch line: the pitch sinks at the end.", "tr": "Perde çizgisinde: perde sonda düşüyor." },
       "fix": {
         "en": "End the hum while you still have easy air; two seconds is fine for now.",
         "tr": "Rahat havan bitmeden mırıldanmayı bitir; şimdilik iki saniye de olur."

@@ -30,8 +30,8 @@
   "referenceAudio": {
     "kinds": ["KL", "S"],
     "brief": {
-      "en": "Six generated two-bar rhythms at ♩=70, each played on one soft synthesized note over the click, followed by two bars of click for your answer.",
-      "tr": "♩=70'te üretilmiş altı iki ölçülük ritim; her biri klik üzerinde tek bir yumuşak sentez notada çalınır, ardından cevabın için iki ölçü klik gelir."
+      "en": "Six generated two-bar rhythms at ♩=70, each played on one soft synthesized note over the click. Your answer comes after a one-bar count-in.",
+      "tr": "♩=70'te üretilmiş altı iki ölçülük ritim; her biri klik üzerinde tek bir yumuşak sentez notada çalınır. Cevabın bir ölçülük giriş sayımından sonra gelir."
     }
   },
   "practice": {

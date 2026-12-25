@@ -36,8 +36,8 @@
       "S"
     ],
     "brief": {
-      "en": "Your part alone on 'oo' in your comfortable range, soft synthesized voice. Then the melody (5-6-5-1' | 1'-7 6:h | 6-5-4-6 | 5:w | 5-6-7-1' | 6-1'-6-4 | 5:h 7:h | 1':w) on a second synthesized voice over soft original chords I, vi, IV, V, I, IV, V, I at a slow steady tempo, once with your part and once without. Headphones recommended.",
-      "tr": "Partin tek başına, rahat menzilinde 'u' ile, yumuşak sentez ses. Sonra ezgi (5-6-5-1' | 1'-7 6:h | 6-5-4-6 | 5:w | 5-6-7-1' | 6-1'-6-4 | 5:h 7:h | 1':w) ikinci bir sentez seste, yavaş ve sabit tempoda yumuşak özgün I, vi, IV, V, I, IV, V, I akorları üzerinde; bir kez partinle, bir kez partin olmadan. Kulaklık önerilir."
+      "en": "Your part alone on 'oo' in your comfortable range, soft synthesized voice. Then the melody (5-6-5-1' | 1'-7 6:h | 6-5-4-6 | 5:w | 5-6-7-1' | 6-1'-6-4 | 5:h 7:h | 1':w) on a second synthesized voice over soft original chords I, vi, IV, V, I, IV, V, I at a slow steady tempo, once with your part and once without.",
+      "tr": "Partin tek başına, rahat menzilinde 'u' ile, yumuşak sentez ses. Sonra ezgi (5-6-5-1' | 1'-7 6:h | 6-5-4-6 | 5:w | 5-6-7-1' | 6-1'-6-4 | 5:h 7:h | 1':w) ikinci bir sentez seste, yavaş ve sabit tempoda yumuşak özgün I, vi, IV, V, I, IV, V, I akorları üzerinde; bir kez partinle, bir kez partin olmadan."
     }
   },
   "practice": {
@@ -87,8 +87,8 @@
   "commonErrors": [
     {
       "error": {
-        "en": "Different note: the long note sank by the end.",
-        "tr": "Farklı nota: uzun nota sonuna doğru pesleşti."
+        "en": "On the pitch line: the long note sinks by the end.",
+        "tr": "Perde çizgisinde: uzun nota sonuna doğru pesleşiyor."
       },
       "fix": {
         "en": "Keep the air moving to the end of the bar. If you run short, end the note a little early.",

@@ -59,7 +59,7 @@
   ],
   "commonErrors": [
     {
-      "error": { "en": "Correct, but p and f sound almost the same.", "tr": "Doğru, ama p ve f neredeyse aynı gürlükte." },
+      "error": { "en": "Checklist: p and f sound almost the same.", "tr": "Kontrol listesi: p ve f neredeyse aynı duyuluyor." },
       "fix": {
         "en": "Play f with the weight of the arm and p with only the weight of the fingertip. On an electronic keyboard, check that touch response is on.",
         "tr": "f'yi kolun ağırlığıyla, p'yi yalnız parmak ucunun ağırlığıyla çal. Elektronik klavyede tuş hassasiyetinin açık olduğunu kontrol et."

@@ -86,8 +86,8 @@
   "commonErrors": [
     {
       "error": {
-        "en": "Different note at the end: the pitch drops.",
-        "tr": "Sonda farklı nota: perde düşüyor."
+        "en": "On the pitch line: the pitch drops at the end.",
+        "tr": "Perde çizgisinde: perde sonda düşüyor."
       },
       "fix": {
         "en": "The air ran low. Take a calm breath before each note and stop as soon as two seconds are up.",
@@ -96,8 +96,8 @@
     },
     {
       "error": {
-        "en": "Correct, but unsteady: the pitch wobbles.",
-        "tr": "Doğru, ama kararsız: perde dalgalanıyor."
+        "en": "On the pitch line: the pitch wobbles.",
+        "tr": "Perde çizgisinde: perde dalgalanıyor."
       },
       "fix": {
         "en": "Sing a little softer and keep the jaw loose; let the air flow out evenly.",

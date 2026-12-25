@@ -26,8 +26,8 @@
   "referenceAudio": {
     "kinds": ["KL"],
     "brief": {
-      "en": "Click at ♩=70; each two-bar call plays on one synthesized note, then two bars of click only for your response.",
-      "tr": "♩=70'te klik; her iki ölçülük soru tek bir sentez notasında çalar, ardından cevabın için iki ölçü yalnız klik."
+      "en": "Click at ♩=70 with a one-bar count-in; the start of the line plays on one synthesized sound over the click.",
+      "tr": "♩=70'te bir ölçülük girişle klik; satırın başı klikle birlikte tek bir sentez sesiyle çalar."
     }
   },
   "practice": {

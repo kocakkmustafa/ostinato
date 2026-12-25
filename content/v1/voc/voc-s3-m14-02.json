@@ -72,8 +72,8 @@
   "commonErrors": [
     {
       "error": {
-        "en": "Correct, but the notes run together.",
-        "tr": "Doğru, ama notalar birbirine karışıyor."
+        "en": "Checklist: the notes run together.",
+        "tr": "Kontrol listesi: notalar birbirine karışıyor."
       },
       "fix": {
         "en": "Stop the air right after each note so the gap is clear. Think 'ha' and then quiet.",

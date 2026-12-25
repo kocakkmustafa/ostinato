@@ -36,8 +36,8 @@
       "S"
     ],
     "brief": {
-      "en": "Your part alone on 'la' in your comfortable range, soft synthesized voice, at ♩=70 and ♩=50. Then the melody (5-6-5-2 | 3-2 5:h | 6-5-3-2 | 5:w) on a second synthesized voice over soft original chords with a click, once with your part and once without. Headphones recommended.",
-      "tr": "Partin tek başına, rahat menzilinde 'la' ile, yumuşak sentez ses, ♩=70 ve ♩=50. Sonra ezgi (5-6-5-2 | 3-2 5:h | 6-5-3-2 | 5:w) ikinci bir sentez seste, yumuşak özgün akorlar ve klikle; bir kez partinle, bir kez partin olmadan. Kulaklık önerilir."
+      "en": "Your part alone on 'la' in your comfortable range, soft synthesized voice, at ♩=70 and ♩=50. Then the melody (5-6-5-2 | 3-2 5:h | 6-5-3-2 | 5:w) on a second synthesized voice over soft original chords with a click, once with your part and once without.",
+      "tr": "Partin tek başına, rahat menzilinde 'la' ile, yumuşak sentez ses, ♩=70 ve ♩=50. Sonra ezgi (5-6-5-2 | 3-2 5:h | 6-5-3-2 | 5:w) ikinci bir sentez seste, yumuşak özgün akorlar ve klikle; bir kez partinle, bir kez partin olmadan."
     }
   },
   "practice": {
@@ -88,8 +88,8 @@
   "commonErrors": [
     {
       "error": {
-        "en": "Different note: you landed on the melody's note.",
-        "tr": "Farklı nota: ezginin notasına kondun."
+        "en": "Checklist: you landed on the melody's note.",
+        "tr": "Kontrol listesi: ezginin notasına kondun."
       },
       "fix": {
         "en": "Fifths blend so well that it is easy to slip onto the melody. Sing your part alone once, then try again.",
@@ -102,8 +102,8 @@
         "tr": "Doğru, ama geç."
       },
       "fix": {
-        "en": "Breathe in the beat before, and start together with the other voice, not after it.",
-        "tr": "Bir önceki vuruşta nefes al ve diğer sesle birlikte başla, ondan sonra değil."
+        "en": "Breathe in the beat before, and start on the click, not after it.",
+        "tr": "Bir önceki vuruşta nefes al ve klikle birlikte başla, ondan sonra değil."
       }
     }
   ],

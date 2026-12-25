@@ -36,8 +36,8 @@
       "S"
     ],
     "brief": {
-      "en": "The chosen piece in your comfortable range over its original accompaniment at the lesson's target tempo; the soft synthesized voice is available before the run, not during it. Headphones recommended.",
-      "tr": "Seçilen parça rahat menzilinde, kendi özgün eşliğiyle dersin hedef temposunda; yumuşak sentez ses söylemeden önce dinlenebilir, söylerken çalmaz. Kulaklık önerilir."
+      "en": "The chosen piece in your comfortable range over its original accompaniment at the lesson's target tempo; the soft synthesized voice is available before the run, not during it.",
+      "tr": "Seçilen parça rahat menzilinde, kendi özgün eşliğiyle dersin hedef temposunda; yumuşak sentez ses söylemeden önce dinlenebilir, söylerken çalmaz."
     }
   },
   "practice": {
@@ -114,8 +114,8 @@
     }
   ],
   "adaptation": {
-    "en": "Run the piece from memory with the phrase starts shown on screen, then try again with the screen hidden.",
-    "tr": "Parçayı ekranda cümle başları görünürken ezberden söyle, sonra ekran gizliyken yeniden dene."
+    "en": "Run the piece from memory with a look at the screen at each phrase start, then try again without looking at the screen.",
+    "tr": "Parçayı ezberden söylerken her cümle başında ekrana bak, sonra ekrana bakmadan yeniden dene."
   },
   "repertoire": "One piece of the learner's choice from this module (voc-s4-m19-02…17); see that lesson's source. Public domain, legal review pending. Degrees, personal key, accompaniment and tempo by Ostinato.",
   "minutes": 15,

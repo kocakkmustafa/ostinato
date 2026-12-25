@@ -91,8 +91,8 @@
         "tr": "Doğru, ama geç."
       },
       "fix": {
-        "en": "The melody waits for the accompaniment. Play the melody alone once, then add the eighths at ♩=50.",
-        "tr": "Ezgi eşliği bekliyor. Ezgiyi bir kez tek başına çal, sonra sekizlikleri ♩=50'de ekle."
+        "en": "One bar slows the melody down. Loop it with the bar before it at ♩=50, then play the four-bar phrase again.",
+        "tr": "Bir ölçü ezgiyi yavaşlatıyor. Onu bir önceki ölçüyle ♩=50'de döngüle, sonra dört ölçülük cümleyi yeniden çal."
       }
     },
     {

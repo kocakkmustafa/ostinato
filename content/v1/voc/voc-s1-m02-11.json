@@ -101,8 +101,8 @@
     },
     {
       "error": {
-        "en": "Correct, but unsteady: the pitch wobbles.",
-        "tr": "Doğru, ama kararsız: perde dalgalanıyor."
+        "en": "On the pitch line: the pitch wobbles.",
+        "tr": "Perde çizgisinde: perde dalgalanıyor."
       },
       "fix": {
         "en": "Sing a little softer and keep the jaw loose; let the air flow out evenly.",

@@ -36,8 +36,8 @@
       "S"
     ],
     "brief": {
-      "en": "The melody in your comfortable range, soft synthesized voice, at ♩.=50 and ♩.=35, over an original accompaniment that marks the two big beats. Headphones recommended.",
-      "tr": "Ezgi rahat menzilinde, yumuşak sentez ses, ♩.=50 ve ♩.=35; iki büyük vuruşu belirten özgün eşlikle. Kulaklık önerilir."
+      "en": "The melody in your comfortable range, soft synthesized voice, at ♩.=50 and ♩.=35, over an original accompaniment that marks the two big beats.",
+      "tr": "Ezgi rahat menzilinde, yumuşak sentez ses, ♩.=50 ve ♩.=35; iki büyük vuruşu belirten özgün eşlikle."
     }
   },
   "practice": {
@@ -93,8 +93,8 @@
         "tr": "Farklı nota: alttaki 7 yarım ses alçak."
       },
       "fix": {
-        "en": "Just before 1 the melody uses 7, a half step below 1. Lean it close to 1.",
-        "tr": "1'den hemen önce ezgi 7'yi kullanır; 1'in yarım ses altı. Onu 1'e yakın yasla."
+        "en": "Here the melody uses 7, not ♭7: a half step below 1. Lean it close to 1.",
+        "tr": "Burada ezgi ♭7'yi değil 7'yi kullanır; 1'in yarım ses altı. Onu 1'e yakın yasla."
       }
     },
     {

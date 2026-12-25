@@ -30,8 +30,8 @@
   "referenceAudio": {
     "kinds": ["SE"],
     "brief": {
-      "en": "Your finished chart, synthesized with four downstrokes per bar over an original bass and drum loop at ♩=70 and ♩=50.",
-      "tr": "Bitirdiğin çizelge, ölçü başına dört aşağı vuruşla; ♩=70 ve ♩=50'de özgün bas ve davul döngüsü üstünde sentezlenir."
+      "en": "An original bass and drum loop at ♩=70 and ♩=50 to play your chart over.",
+      "tr": "Çizelgeni üstünde çalman için ♩=70 ve ♩=50'de özgün bas ve davul döngüsü."
     }
   },
   "practice": {

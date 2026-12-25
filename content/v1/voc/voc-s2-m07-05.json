@@ -30,8 +30,8 @@
   "referenceAudio": {
     "kinds": ["SE", "S"],
     "brief": {
-      "en": "The original melody in your comfortable range, soft synthesized voice, at ♩=80 and ♩=55, over an original waltz accompaniment (bass on 1, chords on 2 and 3) with a click. Headphones recommended.",
-      "tr": "Özgün ezgi rahat menzilinde, yumuşak sentez ses, ♩=80 ve ♩=55; özgün vals eşliği (1'de bas, 2 ve 3'te akor) ve klikle. Kulaklık önerilir."
+      "en": "The original melody in your comfortable range, soft synthesized voice, at ♩=80 and ♩=55, over an original waltz accompaniment (bass on 1, chords on 2 and 3) with a click.",
+      "tr": "Özgün ezgi rahat menzilinde, yumuşak sentez ses, ♩=80 ve ♩=55; özgün vals eşliği (1'de bas, 2 ve 3'te akor) ve klikle."
     }
   },
   "practice": {

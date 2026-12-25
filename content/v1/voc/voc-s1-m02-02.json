@@ -74,8 +74,8 @@
       "tr": "Gürlüğüm normal konuşma düzeyinde kaldı."
     },
     {
-      "en": "I sang without straining.",
-      "tr": "Zorlamadan söyledim."
+      "en": "I spoke without straining.",
+      "tr": "Zorlamadan konuştum."
     }
   ],
   "commonErrors": [
@@ -91,8 +91,8 @@
     },
     {
       "error": {
-        "en": "Different note on one try: much higher than the others.",
-        "tr": "Bir denemede farklı nota: diğerlerinden çok daha yüksek."
+        "en": "One try is much higher than the others.",
+        "tr": "Bir deneme diğerlerinden çok daha yüksek."
       },
       "fix": {
         "en": "That try was probably performed or excited. Say it again as a plain, calm agreement.",

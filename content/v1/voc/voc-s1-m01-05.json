@@ -67,7 +67,7 @@
       }
     },
     {
-      "error": { "en": "Different note: the curve goes up but does not come back down.", "tr": "Farklı nota: eğri yükseliyor ama geri inmiyor." },
+      "error": { "en": "On the screen: the curve goes up but does not come back down.", "tr": "Ekranda: eğri yükseliyor ama geri inmiyor." },
       "fix": {
         "en": "Picture the whole shape before you start: up, then straight back home to 1.",
         "tr": "Başlamadan önce bütün biçimi düşün: yukarı, sonra doğrudan 1'e, eve dönüş."

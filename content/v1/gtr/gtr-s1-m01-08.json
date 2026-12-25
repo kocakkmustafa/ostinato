@@ -47,8 +47,8 @@
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "Complete the 3-minute warm-up. Notes are checked at the Level 1 default.",
-        "tr": "3 dakikalık ısınmayı tamamla. Notalar Seviye 1 varsayılanıyla kontrol edilir."
+        "en": "Complete the 3-minute warm-up. Notes are checked by the Level 1 rules.",
+        "tr": "3 dakikalık ısınmayı tamamla. Notalar Seviye 1 ölçütüyle kontrol edilir."
       }
     }
   },

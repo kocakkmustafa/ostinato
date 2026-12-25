@@ -62,8 +62,8 @@
   "commonErrors": [
     {
       "error": {
-        "en": "Correct, but sol in bar 2 is louder than la.",
-        "tr": "Doğru, ama 2. ölçüdeki sol, la'dan daha gür."
+        "en": "Checklist: sol in bar 2 is louder than la.",
+        "tr": "Kontrol listesi: 2. ölçüdeki sol, la'dan daha gür."
       },
       "fix": {
         "en": "Save some growth. Keep bar 2 moderate so la still has room above it.",

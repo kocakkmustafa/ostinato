@@ -40,8 +40,8 @@
       "S"
     ],
     "brief": {
-      "en": "The melody alone in your comfortable range, soft synthesized voice, at ♩=90 and ♩=60. Then the round: a second synthesized voice starts alone and you enter after two bars; when it finishes, it holds do while you sing your last two bars. Soft original tonic-chord accompaniment with a click. Headphones recommended.",
-      "tr": "Ezgi tek başına rahat menzilinde, yumuşak sentez ses, ♩=90 ve ♩=60. Sonra kanon: ikinci bir sentez ses tek başına başlar, sen iki ölçü sonra girersin; o bitirince sen son iki ölçünü söylerken do'yu tutar. Yumuşak özgün tonik akor eşliği ve klik. Kulaklık önerilir."
+      "en": "The melody alone in your comfortable range, soft synthesized voice, at ♩=90 and ♩=60. Then the round: a second synthesized voice starts alone and you enter after two bars; when it finishes, it holds do while you sing your last two bars. Soft original tonic-chord accompaniment with a click.",
+      "tr": "Ezgi tek başına rahat menzilinde, yumuşak sentez ses, ♩=90 ve ♩=60. Sonra kanon: ikinci bir sentez ses tek başına başlar, sen iki ölçü sonra girersin; o bitirince sen son iki ölçünü söylerken do'yu tutar. Yumuşak özgün tonik akor eşliği ve klik."
     }
   },
   "practice": {
@@ -93,8 +93,8 @@
   "commonErrors": [
     {
       "error": {
-        "en": "Correct, but early: you came in with the other voice.",
-        "tr": "Doğru, ama erken: diğer sesle birlikte girdin."
+        "en": "Checklist: you came in with the other voice.",
+        "tr": "Kontrol listesi: diğer sesle birlikte girdin."
       },
       "fix": {
         "en": "Count the two bars, 1-2-3-4, 2-2-3-4, and come in when the other voice sings mi-fa-sol.",
@@ -103,8 +103,8 @@
     },
     {
       "error": {
-        "en": "Different note: you switched to the other voice's line.",
-        "tr": "Farklı nota: diğer sesin partisine geçtin."
+        "en": "Checklist: you switched to the other voice's line.",
+        "tr": "Kontrol listesi: diğer sesin partisine geçtin."
       },
       "fix": {
         "en": "Sing the round at ♩=60 and think your own syllables: do-re-mi-do while it sings mi-fa-sol.",

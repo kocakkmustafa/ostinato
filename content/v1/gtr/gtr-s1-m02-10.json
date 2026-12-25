@@ -54,8 +54,8 @@
     {
       "error": { "en": "Correct note, but late.", "tr": "Doğru nota, ama geç." },
       "fix": {
-        "en": "Bar 4 has the widest moves. Loop bars 3–4 at ♩=55, then go back to ♩=72.",
-        "tr": "En geniş hareketler 4. ölçüde. 3–4. ölçüleri ♩=55'te döngüle, sonra ♩=72'ye dön."
+        "en": "Bar 4 has wide moves. Loop bars 3–4 at ♩=55, then go back to ♩=72.",
+        "tr": "4. ölçüde hareketler geniş. 3–4. ölçüleri ♩=55'te döngüle, sonra ♩=72'ye dön."
       }
     },
     {

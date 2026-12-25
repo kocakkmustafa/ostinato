@@ -36,8 +36,8 @@
       "S"
     ],
     "brief": {
-      "en": "Original two-bar sung calls in your range over an original backing loop on the tonic at ♩=70, each followed by two open bars for your answer. Headphones recommended.",
-      "tr": "♩=70'te tonik üstünde özgün bir eşlik döngüsü ve rahat menzilinde söylenen özgün iki ölçülük sorular; her birinin ardından cevabın için iki boş ölçü. Kulaklık önerilir."
+      "en": "An original backing loop on the tonic at ♩=70: two bars for your call, then two bars for your answer.",
+      "tr": "♩=70'te tonik üstünde özgün bir eşlik döngüsü: önce soruyu söylediğin iki ölçü, sonra cevabını söylediğin iki ölçü."
     }
   },
   "practice": {
@@ -91,8 +91,8 @@
   "commonErrors": [
     {
       "error": {
-        "en": "Different note: outside the pool.",
-        "tr": "Farklı nota: havuzun dışında."
+        "en": "Checklist: a note outside the pool.",
+        "tr": "Kontrol listesi: havuzun dışında bir nota."
       },
       "fix": {
         "en": "Fa or ti slipped in. Skip past them: from mi go to sol, from la go to the top do.",
@@ -101,8 +101,8 @@
     },
     {
       "error": {
-        "en": "Correct, but late.",
-        "tr": "Doğru, ama geç."
+        "en": "Checklist: the answer comes in late.",
+        "tr": "Kontrol listesi: cevap geç giriyor."
       },
       "fix": {
         "en": "Start your answer on the first beat after the call. Choose your first note while you sing the call.",

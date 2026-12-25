@@ -30,8 +30,8 @@
   "referenceAudio": {
     "kinds": ["SE"],
     "brief": {
-      "en": "Click and an original drum loop for the riff; click only for the scale and the fingerstyle piece; an original shuffle loop with two-bar calls for the blues; an original accompaniment for the harmony part. Headphones recommended.",
-      "tr": "Riff için klik ve özgün davul döngüsü; gam ve parmak stili parça için yalnız klik; blues için iki ölçülük sorularla özgün shuffle döngüsü; armoni bölümü için özgün eşlik. Kulaklık önerilir."
+      "en": "Click and an original drum loop for the riff; click only for the scale and the fingerstyle piece; an original shuffle loop for the blues; an original accompaniment for the harmony part. Headphones recommended.",
+      "tr": "Riff için klik ve özgün davul döngüsü; gam ve parmak stili parça için yalnız klik; blues için özgün shuffle döngüsü; armoni bölümü için özgün eşlik. Kulaklık önerilir."
     }
   },
   "practice": {
@@ -45,8 +45,8 @@
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "Riff: Level 3 chord and timing accuracy. Pentatonic and fingerstyle: Level 3 note and timing accuracy. Blues: at least 90% of your answer notes in the pool, and Level 3 timing; you judge the swing by ear. Harmony: Level 3 chord accuracy, and the capo shape sounds in the named key.",
-        "tr": "Riff: Seviye 3 akor ve zamanlama ölçütü. Pentatonik ve parmak stili: Seviye 3 nota ve zamanlama ölçütü. Blues: cevap notalarının en az %90'ı havuzdan ve Seviye 3 zamanlama ölçütü; swing'e kulağınla sen karar verirsin. Armoni: Seviye 3 akor ölçütü ve kapolu şekil istenen tonda duyulur."
+        "en": "Riff: Level 3 chord and timing accuracy. Pentatonic and fingerstyle: Level 3 note and timing accuracy. Blues: at least 90% of your answer notes in the pool, and Level 3 timing; you judge the swing by ear. Harmony: Level 3 chord accuracy, and you can name the key the capo shape sounds in.",
+        "tr": "Riff: Seviye 3 akor ve zamanlama ölçütü. Pentatonik ve parmak stili: Seviye 3 nota ve zamanlama ölçütü. Blues: cevap notalarının en az %90'ı havuzdan ve Seviye 3 zamanlama ölçütü; swing'e kulağınla sen karar verirsin. Armoni: Seviye 3 akor ölçütü; kapolu şeklin hangi tonda duyulduğunu da söyleyebilirsin."
       }
     }
   },

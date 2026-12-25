@@ -30,8 +30,8 @@
   "referenceAudio": {
     "kinds": ["SE"],
     "brief": {
-      "en": "Original two-bar calls over an original Am backing loop at ♩=80, each followed by two open bars for your answer.",
-      "tr": "♩=80'de özgün bir Am eşlik döngüsü üzerinde özgün iki ölçülük sorular; her birinin ardından cevabın için iki boş ölçü."
+      "en": "An original Am backing loop at ♩=80: two bars for your call, then two bars for your answer.",
+      "tr": "♩=80'de özgün bir Am eşlik döngüsü: iki ölçü soru, sonraki iki ölçü cevap için."
     }
   },
   "practice": {

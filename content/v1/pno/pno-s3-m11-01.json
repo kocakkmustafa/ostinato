@@ -112,8 +112,8 @@
     },
     {
       "error": {
-        "en": "Couldn't hear.",
-        "tr": "Duyamadım."
+        "en": "A note was not played.",
+        "tr": "Bir nota çalınmadı."
       },
       "fix": {
         "en": "Finger 5 pressed too lightly. Let it sink to the bottom of the key.",

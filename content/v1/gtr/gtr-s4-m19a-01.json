@@ -65,7 +65,7 @@
     },
     {
       "error": { "en": "Couldn't hear on strings 1–3.", "tr": "1–3. tellerde duyamadım." },
-      "fix": { "en": "The fingers brush the string instead of plucking it. Press the string slightly toward the top of the guitar before you release it.", "tr": "Parmaklar teli çekmek yerine sıyırıyor. Bırakmadan önce teli gövdeye doğru hafifçe bastır." }
+      "fix": { "en": "The fingers brush the string instead of plucking it. Press the string slightly in toward the body of the guitar before you release it.", "tr": "Parmaklar teli çekmek yerine sıyırıyor. Bırakmadan önce teli gövdeye doğru hafifçe bastır." }
     }
   ],
   "adaptation": {

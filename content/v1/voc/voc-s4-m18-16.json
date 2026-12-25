@@ -40,8 +40,8 @@
       "S"
     ],
     "brief": {
-      "en": "Your part alone on 'la' in your comfortable range, soft synthesized voice, at ♩=76 and ♩=55. Then the upper part (5-6-5-3 | 4-3 2:h | 3-4-5-4 | 3:w | 1'-7-6-5 | 4-5 6:h | 5-6-7-1' | 7:w | 3-4-5-3 | 1'-7 5:h | 5-6-5-2 | 3-2 5:h | 3:e 4:e 5:q 6:q 5:q | 1':h 7:q 6:q | 5:q 4:q 2:h | 3:w) on a second synthesized voice over soft original chords with a click, once with your part and once without. Headphones recommended.",
-      "tr": "Partin tek başına, rahat menzilinde 'la' ile, yumuşak sentez ses, ♩=76 ve ♩=55. Sonra üst parti (5-6-5-3 | 4-3 2:h | 3-4-5-4 | 3:w | 1'-7-6-5 | 4-5 6:h | 5-6-7-1' | 7:w | 3-4-5-3 | 1'-7 5:h | 5-6-5-2 | 3-2 5:h | 3:e 4:e 5:q 6:q 5:q | 1':h 7:q 6:q | 5:q 4:q 2:h | 3:w) ikinci bir sentez seste, yumuşak özgün akorlar ve klikle; bir kez partinle, bir kez partin olmadan. Kulaklık önerilir."
+      "en": "Your part alone on 'la' in your comfortable range, soft synthesized voice, at ♩=76 and ♩=55. Then the upper part (5-6-5-3 | 4-3 2:h | 3-4-5-4 | 3:w | 1'-7-6-5 | 4-5 6:h | 5-6-7-1' | 7:w | 3-4-5-3 | 1'-7 5:h | 5-6-5-2 | 3-2 5:h | 3:e 4:e 5:q 6:q 5:q | 1':h 7:q 6:q | 5:q 4:q 2:h | 3:w) on a second synthesized voice over soft original chords with a click, once with your part and once without.",
+      "tr": "Partin tek başına, rahat menzilinde 'la' ile, yumuşak sentez ses, ♩=76 ve ♩=55. Sonra üst parti (5-6-5-3 | 4-3 2:h | 3-4-5-4 | 3:w | 1'-7-6-5 | 4-5 6:h | 5-6-7-1' | 7:w | 3-4-5-3 | 1'-7 5:h | 5-6-5-2 | 3-2 5:h | 3:e 4:e 5:q 6:q 5:q | 1':h 7:q 6:q | 5:q 4:q 2:h | 3:w) ikinci bir sentez seste, yumuşak özgün akorlar ve klikle; bir kez partinle, bir kez partin olmadan."
     }
   },
   "practice": {
@@ -96,8 +96,8 @@
   "commonErrors": [
     {
       "error": {
-        "en": "Different note in bar 9: your held do moved with the melody.",
-        "tr": "Farklı nota: 9. ölçüde tuttuğun do ezgiyle kaydı."
+        "en": "Checklist: in bar 9 your held do moved with the melody.",
+        "tr": "Kontrol listesi: 9. ölçüde tuttuğun do ezgiyle kaydı."
       },
       "fix": {
         "en": "Step from re down to do at the bar line, settle on it and keep the air even while the melody moves.",

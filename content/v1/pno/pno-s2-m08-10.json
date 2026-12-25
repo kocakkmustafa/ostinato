@@ -67,10 +67,10 @@
   ],
   "commonErrors": [
     {
-      "error": { "en": "Different answer: playing the whole piece came before the hardest bars.", "tr": "Farklı cevap: parçanın tamamını çalmak en zor ölçülerden önce gelmiş." },
+      "error": { "en": "Different answer: the practice order came before the hardest bars.", "tr": "Farklı cevap: çalışma sırası en zor ölçülerden önce gelmiş." },
       "fix": {
-        "en": "Start with the smallest hard part. Run-throughs of the whole piece come last.",
-        "tr": "En küçük zor bölümle başla. Parçanın baştan sona çalınması en sona kalır."
+        "en": "Find the hardest bars first, then choose the practice order: it starts with them.",
+        "tr": "Önce en zor ölçüleri bul, sonra çalışma sırasını seç; sıra onlarla başlar."
       }
     },
     {

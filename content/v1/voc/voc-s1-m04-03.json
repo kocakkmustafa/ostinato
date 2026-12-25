@@ -69,14 +69,14 @@
   ],
   "commonErrors": [
     {
-      "error": { "en": "Different note, a little high on 'ee'.", "tr": "Farklı nota: 'i'de biraz yüksek." },
+      "error": { "en": "On the pitch line: a little high on 'ee'.", "tr": "Perde çizgisinde: 'i'de biraz yüksek." },
       "fix": {
         "en": "'Ee' feels brighter, so the voice tends to rise. Think of the note staying level and keep 'ee' as soft as 'ah'.",
         "tr": "'İ' daha parlak gelir, ses yükselmeye eğilimlidir. Notayı aynı katta düşün ve 'i'yi 'a' kadar yumuşak tut."
       }
     },
     {
-      "error": { "en": "Different note, a little low on 'oo'.", "tr": "Farklı nota: 'u'da biraz alçak." },
+      "error": { "en": "On the pitch line: a little low on 'oo'.", "tr": "Perde çizgisinde: 'u'da biraz alçak." },
       "fix": {
         "en": "Rounding the lips can pull the note down. Keep the same energy as on 'ah' while the lips round.",
         "tr": "Dudakları yuvarlamak notayı aşağı çekebilir. Dudaklar yuvarlanırken 'a'daki enerjiyi koru."
@@ -84,8 +84,8 @@
     }
   ],
   "adaptation": {
-    "en": "Use only two vowels per breath: 'mm-oo', then 'mm-ah', each as a separate short try.",
-    "tr": "Her nefeste yalnız iki ünlü kullan: önce 'mm-u', sonra 'mm-a'; her biri ayrı kısa bir deneme."
+    "en": "Use only one vowel per breath: 'mm-oo', then 'mm-ah', each as a separate short try.",
+    "tr": "Her nefeste yalnız bir ünlü kullan: önce 'mm-u', sonra 'mm-a'; her biri ayrı kısa bir deneme."
   },
   "legacy": "R: vocal-10",
   "minutes": 10,

@@ -27,8 +27,8 @@
   "referenceAudio": {
     "kinds": ["SE", "S"],
     "brief": {
-      "en": "The original melody in your comfortable range, soft synthesized voice, at ♩=76 and ♩=50, over an original soft chord accompaniment (I, IV, V) with a click. Headphones recommended.",
-      "tr": "Özgün ezgi rahat menzilinde, yumuşak sentez ses, ♩=76 ve ♩=50; özgün yumuşak akor eşliği (I, IV, V) ve klikle. Kulaklık önerilir."
+      "en": "The original melody in your comfortable range, soft synthesized voice, at ♩=76 and ♩=50, over an original soft chord accompaniment (I, IV, V) with a click.",
+      "tr": "Özgün ezgi rahat menzilinde, yumuşak sentez ses, ♩=76 ve ♩=50; özgün yumuşak akor eşliği (I, IV, V) ve klikle."
     }
   },
   "practice": {

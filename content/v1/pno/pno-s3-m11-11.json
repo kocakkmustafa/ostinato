@@ -35,8 +35,8 @@
       "S"
     ],
     "brief": {
-      "en": "The selected piece from the public-domain score, at the marked tempo and at a slow tempo, piano synthesis.",
-      "tr": "Seçilen parça, kamu malı notadan, yazılı tempoda ve yavaş tempoda, piyano sentezi."
+      "en": "The selected piece from the public-domain score, at ♩=60 and at ♩=45, piano synthesis.",
+      "tr": "Seçilen parça, kamu malı notadan, ♩=60 ve ♩=45, piyano sentezi."
     }
   },
   "practice": {
@@ -101,12 +101,12 @@
     },
     {
       "error": {
-        "en": "Couldn't hear.",
-        "tr": "Duyamadım."
+        "en": "A note was not played.",
+        "tr": "Bir nota çalınmadı."
       },
       "fix": {
-        "en": "The accompaniment is too soft. Keep it lighter than the melody, but take every key to the bottom.",
-        "tr": "Eşlik fazla yumuşak. Onu melodiden hafif tut ama her tuşu dibine kadar indir."
+        "en": "A left-hand key did not go all the way down. Keep the accompaniment lighter than the melody, but take every key to the bottom.",
+        "tr": "Bir sol el tuşu dibine kadar inmedi. Eşliği melodiden hafif tut ama her tuşu dibine kadar indir."
       }
     }
   ],

@@ -41,8 +41,8 @@
       "S"
     ],
     "brief": {
-      "en": "Click at ♩=80 with a one-bar count-in for parts 1 and 2; an original twelve-bar shuffle backing in your key at ♩=80 for part 3. Headphones recommended.",
-      "tr": "1. ve 2. bölüm için bir ölçü sayma girişiyle ♩=80'de klik; 3. bölüm için kişisel tonunda ♩=80'de özgün 12 ölçülük shuffle eşlik. Kulaklık önerilir."
+      "en": "Click at ♩=80 with a one-bar count-in for parts 1 and 2; an original twelve-bar shuffle backing in your key at ♩=80 for part 3.",
+      "tr": "1. ve 2. bölüm için bir ölçü sayma girişiyle ♩=80'de klik; 3. bölüm için kişisel tonunda ♩=80'de özgün 12 ölçülük shuffle eşlik."
     }
   },
   "practice": {
@@ -91,8 +91,8 @@
     },
     {
       "error": {
-        "en": "Different note: outside the pool.",
-        "tr": "Farklı nota: havuzun dışında."
+        "en": "Checklist: a note outside the pool in part 3.",
+        "tr": "Kontrol listesi: 3. bölümde havuzun dışında bir nota."
       },
       "fix": {
         "en": "In part 3 keep 3 and 7 flat. When unsure, land on 1 or 5.",

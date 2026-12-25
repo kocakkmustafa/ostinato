@@ -45,8 +45,8 @@
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "Finish all three steps. In step 3, the five degrees come in order within the level's pitch range.",
-        "tr": "Üç adımı da bitir. 3. adımda beş derece sırayla ve seviyenin perde ölçütü içinde gelir."
+        "en": "Finish all three steps. In step 3, the five degrees come in order with Level 1 pitch accuracy.",
+        "tr": "Üç adımı da bitir. 3. adımda beş derece sırayla ve Seviye 1 perde ölçütü içinde gelir."
       }
     }
   },

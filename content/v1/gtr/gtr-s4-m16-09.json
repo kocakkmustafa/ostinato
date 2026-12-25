@@ -61,7 +61,7 @@
   ],
   "commonErrors": [
     {
-      "error": { "en": "Different: sound still heard during the rest.", "tr": "Farklı: susta ses hâlâ duyuldu." },
+      "error": { "en": "Checklist: the sound goes on during the rest.", "tr": "Kontrol listesi: susta ses sürüyor." },
       "fix": {
         "en": "The fretting hand keeps pressing. Ease the barre on the 'and' but leave the fingers on the strings.",
         "tr": "Sol el basmaya devam ediyor. 've'de barre'ı gevşet ama parmakları tellerin üstünde bırak."

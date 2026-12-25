@@ -39,8 +39,8 @@
       "S"
     ],
     "brief": {
-      "en": "Single notes starting at your speaking pitch, moving by half steps down, then up; soft vocal or sine tone.",
-      "tr": "Konuşma perdenden başlayan tek notalar, yarım ses adımlarla önce aşağı, sonra yukarı; yumuşak vokal ya da sinüs tını."
+      "en": "Single notes starting at your speaking pitch, moving by half steps in today's direction, down or up; soft vocal or sine tone.",
+      "tr": "Konuşma perdenden başlayan tek notalar, yarım ses adımlarla bugünün yönünde, aşağı ya da yukarı; yumuşak vokal ya da sinüs tını."
     }
   },
   "practice": {
@@ -90,8 +90,8 @@
   "commonErrors": [
     {
       "error": {
-        "en": "Different note, a little low.",
-        "tr": "Farklı nota, biraz alçak."
+        "en": "Checklist: a low note sinks a little.",
+        "tr": "Kontrol listesi: pes bir nota biraz düşüyor."
       },
       "fix": {
         "en": "Near the bottom, notes tend to sag. That is a sign you are close to your limit; mark the note before it as your limit.",
@@ -100,18 +100,18 @@
     },
     {
       "error": {
-        "en": "Couldn't hear.",
-        "tr": "Duyamadım."
+        "en": "A very low note hardly sounds.",
+        "tr": "Çok pes bir nota neredeyse hiç çıkmıyor."
       },
       "fix": {
-        "en": "Very low or very soft notes are hard to read. Hum on 'mm' a little closer to the phone; if it still fails, take the note before it as your limit.",
-        "tr": "Çok pes ya da çok yumuşak notalar zor okunur. Telefona biraz daha yakın 'mm' ile mırıldan; yine olmazsa ondan önceki notayı sınırın say."
+        "en": "Don't push to make it louder. Take the note before it as your limit.",
+        "tr": "Daha gür çıksın diye zorlama. Ondan önceki notayı sınırın say."
       }
     }
   ],
   "adaptation": {
-    "en": "Find only the low limit today and the high limit on another day.",
-    "tr": "Bugün yalnız alt sınırı, başka bir gün üst sınırı bul."
+    "en": "If today feels like too much, stop here and measure on another day.",
+    "tr": "Bugün fazla gelirse burada dur ve başka bir gün ölç."
   },
   "minutes": 10,
   "expertPending": true

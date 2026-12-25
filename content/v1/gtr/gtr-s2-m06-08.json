@@ -46,7 +46,7 @@
   "prerequisites": [],
   "selfCheck": [
     { "en": "Each bass note was the root of its chord.", "tr": "Her bas nota kendi akorunun köküydü." },
-    { "en": "Every string of the chord rang when I plucked them one by one.", "tr": "Akorun tellerini tek tek çekince hepsi çaldı." },
+    { "en": "Every string I strummed rang.", "tr": "Taradığım her tel çaldı." },
     { "en": "My strumming stayed even at the slow tempo.", "tr": "Vuruşum yavaş tempoda eşit kaldı." }
   ],
   "commonErrors": [

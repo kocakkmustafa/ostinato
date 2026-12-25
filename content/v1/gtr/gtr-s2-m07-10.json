@@ -61,8 +61,8 @@
     {
       "error": { "en": "Different chord: string 6 also heard.", "tr": "Farklı akor: 6. tel de duyuldu." },
       "fix": {
-        "en": "A7, D7 and Fmaj7 do not use string 6. Start the down strum on their first string.",
-        "tr": "A7, D7 ve Fmaj7 6. teli kullanmaz. Aşağı vuruşa onların ilk telinden başla."
+        "en": "A7, D7 and Fmaj7 do not use string 6. Start the down strum on string 5 for A7 and on string 4 for D7 and Fmaj7.",
+        "tr": "A7, D7 ve Fmaj7 6. teli kullanmaz. Aşağı vuruşa A7'de 5. telden, D7 ve Fmaj7'de 4. telden başla."
       }
     },
     {

@@ -2,8 +2,8 @@
   "id": "pno-s2-m08-13",
   "title": { "en": "Two-hand checkpoint", "tr": "İki el geçişi" },
   "goal": {
-    "en": "Plays an original eight-bar two-hand study, one new note at a time, at ♩=76.",
-    "tr": "Özgün sekiz ölçülük iki el çalışmasını, her an tek yeni notayla, ♩=76'da çalar."
+    "en": "Plays an original eight-bar two-hand study, first in octaves, then one new note at a time, at ♩=76.",
+    "tr": "Özgün sekiz ölçülük iki el çalışmasını önce oktavlarla, sonra her an tek yeni notayla, ♩=76'da çalar."
   },
   "explanation": [
     {
@@ -69,10 +69,10 @@
       }
     },
     {
-      "error": { "en": "Couldn't hear.", "tr": "Duyamadım." },
+      "error": { "en": "A note was not played.", "tr": "Bir nota çalınmadı." },
       "fix": {
-        "en": "Find a quieter spot and keep the phone about an arm's length away.",
-        "tr": "Daha sessiz bir yer bul ve telefonu yaklaşık bir kol boyu uzakta tut."
+        "en": "A key was skipped or not pressed all the way down. Loop that bar slowly and take each key to the bottom.",
+        "tr": "Bir tuş atlandı ya da dibine kadar basılmadı. O ölçüyü yavaşça döngüle ve her tuşa dibine kadar bas."
       }
     }
   ],

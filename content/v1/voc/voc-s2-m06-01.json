@@ -26,8 +26,8 @@
       "tr": "Aralık yukarı ya da aşağı gidebilir. Mi'den do'ya inmek de üçlüdür."
     },
     {
-      "en": "The number is only the first part of the name. Seconds and thirds come in major and minor sizes; fourths, fifths and octaves are called perfect. This module sings each one.",
-      "tr": "Numara adın yalnız ilk parçasıdır. İkili ve üçlülerin büyük ve küçük boyları vardır; dörtlü, beşli ve oktava tam denir. Bu modül her birini tek tek söyletir."
+      "en": "The number is only the first part of the name. Seconds and thirds come in major and minor sizes; the fourths, fifths and octaves you sing here are called perfect. This module sings each of these except the minor second.",
+      "tr": "Numara adın yalnız ilk parçasıdır. İkili ve üçlülerin büyük ve küçük boyları vardır; burada söylediğin dörtlü, beşli ve oktava tam denir. Bu modül, küçük ikili dışında her birini söyletir."
     }
   ],
   "referenceAudio": {

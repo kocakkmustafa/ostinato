@@ -88,8 +88,8 @@
   "commonErrors": [
     {
       "error": {
-        "en": "Correct, but the levels are too close.",
-        "tr": "Doğru, ama düzeyler birbirine çok yakın."
+        "en": "Checklist: the levels are too close.",
+        "tr": "Kontrol listesi: düzeyler birbirine çok yakın."
       },
       "fix": {
         "en": "Make p softer rather than f harder. A very light p leaves room for the other two levels.",

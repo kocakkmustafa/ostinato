@@ -61,11 +61,11 @@
   ],
   "commonErrors": [
     {
-      "error": { "en": "Different: sound still heard during the rest.", "tr": "Farklı: susta ses hâlâ duyuldu." },
+      "error": { "en": "Checklist: the sound goes on during the rest.", "tr": "Kontrol listesi: susta ses sürüyor." },
       "fix": { "en": "Usually the open strings. Bring the strumming-hand side down at the same moment as you ease the fretting fingers.", "tr": "Çoğu zaman açık teller. Sol el parmaklarını gevşettiğin anda sağ elinin yanını da tellere indir." }
     },
     {
-      "error": { "en": "Different: the stop came late.", "tr": "Farklı: susturma geç kaldı." },
+      "error": { "en": "Checklist: the stop comes late.", "tr": "Kontrol listesi: susturma geç kalıyor." },
       "fix": { "en": "The stop came after the rest began. Start moving both hands on the 'and' before it.", "tr": "Susturma sus başladıktan sonra geldi. İki eli de ondan önceki 've'de harekete geçir." }
     }
   ],

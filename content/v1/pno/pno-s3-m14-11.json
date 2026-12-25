@@ -18,8 +18,8 @@
       "tr": "Bu etüt 61 numaralı Allegro moderato'dur: Sol majör, 16 ölçü. Sağ el tizde, Sol5 ile Sol6 arasında noktalı bir melodi söyler. Sol el dörtlüklerle kırık akor eşliği çalar: Sol3 Re4 Si3 Re4, bazı ölçülerde Do4 ile."
     },
     {
-      "en": "The left hand plays on every beat. On beats 1 and 3 it usually starts together with the right hand: there the line on screen shows the right-hand note, and the left-hand note is not measured. The left-hand notes that start on their own, mostly D4 on beats 2 and 4, are measured.",
-      "tr": "Sol el her vuruşta çalar. 1. ve 3. vuruşlarda çoğunlukla sağ elle birlikte başlar: orada ekrandaki dizi sağ el notasını gösterir ve sol el notası ölçülmez. Tek başına başlayan sol el notaları, çoğunlukla 2. ve 4. vuruşlardaki Re4, ölçülür."
+      "en": "The left hand plays on every beat. On beats 1 and 3 it usually starts together with the right hand; on beats 2 and 4 it mostly plays D4 on its own. The microphone can't judge keys that sound together, so here it gives no result. A connected keyboard lets the app judge both hands.",
+      "tr": "Sol el her vuruşta çalar. 1. ve 3. vuruşlarda çoğunlukla sağ elle birlikte başlar; 2. ve 4. vuruşlarda çoğunlukla tek başına Re4 çalar. Mikrofon birlikte tınlayan tuşları değerlendiremez; bu yüzden burada sonuç vermez. Bağlı bir klavyeyle uygulama iki eli de değerlendirebilir."
     },
     {
       "en": "Practise in two-bar sections at a slow tempo, then join them. The score and fingering on screen are an Ostinato edition, made from the 1895 Peters edition.",
@@ -44,8 +44,8 @@
       "A3"
     ],
     "task": {
-      "en": "Play each hand alone once with the click. Then join the hands in two-bar sections, and play the study from start to finish, bars 1–16, at ♩=80. Both hands play every note; on beats where they start together, only the right-hand note is measured.",
-      "tr": "Her eli klikle bir kez ayrı çal. Sonra elleri iki ölçülük bölümlerle birleştir ve etüdü baştan sona, 1–16. ölçüleri ♩=80'de çal. İki el her notayı çalar; birlikte başladıkları vuruşlarda yalnız sağ el notası ölçülür."
+      "en": "Play each hand alone once with the click. Then join the hands in two-bar sections, and play the study from start to finish, bars 1–16, at ♩=80. Both hands play every note.",
+      "tr": "Her eli klikle bir kez ayrı çal. Sonra elleri iki ölçülük bölümlerle birleştir ve etüdü baştan sona, 1–16. ölçüleri ♩=80'de çal. İki el her notayı çalar."
     },
     "hands": {
       "right": "4/4: B5:q. C6:e D6:h | G5:q. A5:e B5:h | C6:q. B5:e A5:h | B5:q. A5:e G5:h | B5:q. C6:e D6:q. B5:e | G5:q. A5:e B5:q. G5:e | C6:q. B5:e A5:q. B5:e | G5:w | A5:q. B5:e C6:q. A5:e | B5:q. G5:e D6:q. B5:e | A5:q. B5:e C6:q. A5:e | B5:q. G5:e D6:h | B5:q. C6:e D6:q. B5:e | G5:q. A5:e B5:q. G5:e | C6:q. B5:e A5:q. B5:e | G5:h G6:q qr",
@@ -97,12 +97,12 @@
     },
     {
       "error": {
-        "en": "Couldn't hear.",
-        "tr": "Duyamadım."
+        "en": "A note was not played.",
+        "tr": "Bir nota çalınmadı."
       },
       "fix": {
-        "en": "Find a quieter spot and keep the phone about an arm's length away.",
-        "tr": "Daha sessiz bir yer bul ve telefonu yaklaşık bir kol boyu uzakta tut."
+        "en": "A key was skipped or not pressed all the way down. Loop that bar slowly and take each key to the bottom.",
+        "tr": "Bir tuş atlandı ya da dibine kadar basılmadı. O ölçüyü yavaşça döngüle ve her tuşa dibine kadar bas."
       }
     }
   ],
@@ -110,7 +110,7 @@
     "en": "Learn the first half until it passes at ♩=80, then add the second half.",
     "tr": "Önce ilk yarıyı ♩=80'de geçene kadar çalış, sonra ikinci yarıyı ekle."
   },
-  "repertoire": "Ferdinand Beyer (1803–1863), Vorschule im Klavierspiel, Op. 101 (first published Mainz: Schott, c. 1850), No. 61 (G major, 4/4, Allegro moderato, dolce), bars 1–16. Source edition: Leipzig: C. F. Peters (Edition Peters 2721), plate 8033, revised by Adolf Ruthardt, 1895, p. 44; scan (MIT project via IMSLP, marked Public Domain), mirrored at https://archive.org/details/imslp-im-klavierspiel-op101-beyer-ferdinand (file Beyer_-_Op.101_-_Vorschule_im_Klavierspiel.pdf; IMSLP: https://imslp.org/wiki/Vorschule_im_Klavierspiel,_Op.101_(Beyer,_Ferdinand)). Ruthardt's fingering is not used. The Mainz: Schott first edition has not been compared. Measured line: all note starts of both hands in time order; where both hands start together (beats 1 and 3) the right-hand note is measured and the left-hand note (G3, B3 or C4) is played but not measured. Composer died 1863; public domain. Source and notes checked by Ostinato, no outside person took part; not legal advice. Notation, fingering and tempo by Ostinato.",
+  "repertoire": "Ferdinand Beyer (1803–1863), Vorschule im Klavierspiel, Op. 101 (first published Mainz: Schott, c. 1850), No. 61 (G major, 4/4, Allegro moderato, dolce), bars 1–16. Source edition: Leipzig: C. F. Peters (Edition Peters 2721), plate 8033, revised by Adolf Ruthardt, 1895, p. 44; scan (MIT project via IMSLP, marked Public Domain), mirrored at https://archive.org/details/imslp-im-klavierspiel-op101-beyer-ferdinand (file Beyer_-_Op.101_-_Vorschule_im_Klavierspiel.pdf; IMSLP: https://imslp.org/wiki/Vorschule_im_Klavierspiel,_Op.101_(Beyer,_Ferdinand)). Ruthardt's fingering is not used. The Mainz: Schott first edition has not been compared. Measured line: all note starts of both hands in time order; where both hands start together (beats 1 and 3) a connected keyboard is judged on both notes; the microphone is not used for this line. Composer died 1863; public domain. Source and notes checked by Ostinato, no outside person took part; not legal advice. Notation, fingering and tempo by Ostinato.",
   "minutes": 15,
   "expertPending": true
 }

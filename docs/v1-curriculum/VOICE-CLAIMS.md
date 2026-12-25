@@ -79,7 +79,8 @@ Not shown to anybody, and so not in the table: `pass.text`, `commonErrors`, `ada
 | T1 | My neck and throat stayed loose. | s1-m01-03 |
 | H5 | I felt no dizziness. | s1-m01-03 |
 | M2 | The screen draws your pitch as a line. | s1-m01-04 |
-| H9 | I sang without straining. | s1-m01-04 +178 |
+| H9 | I sang without straining. | s1-m01-04 +177 |
+| H9 | I spoke without straining. | s1-m02-02 |
 | M2 | The screen draws your pitch as a curve. | s1-m01-05 |
 | M1 | The app only counts your slides; look at the shape yourself: up first, then back down. | s1-m01-05 |
 | T1 | Avoid a hard click in the throat at the start, and avoid a big puff of air before the tone. | s1-m01-06 |

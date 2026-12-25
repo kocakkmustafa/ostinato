@@ -70,8 +70,8 @@
         "tr": "Dörtlü ya da beşli bir atlamada farklı nota."
       },
       "fix": {
-        "en": "In your scan, mark the leaps. Line to space is a fourth; a line to the line after next, or a space to the space after next, is a fifth.",
-        "tr": "Göz gezdirirken atlamaları işaretle. Çizgiden aralığa dörtlüdür; bir çizgiden iki üstteki çizgiye ya da bir aralıktan iki üstteki aralığa beşlidir."
+        "en": "In your scan, mark the leaps. A line to the space after next, or a space to the line after next, is a fourth; a line to the line after next, or a space to the space after next, is a fifth.",
+        "tr": "Göz gezdirirken atlamaları işaretle. Bir çizgiden iki üstteki aralığa ya da bir aralıktan iki üstteki çizgiye dörtlüdür; bir çizgiden iki üstteki çizgiye ya da bir aralıktan iki üstteki aralığa beşlidir."
       }
     },
     {

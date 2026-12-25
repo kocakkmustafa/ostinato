@@ -30,8 +30,8 @@
   "referenceAudio": {
     "kinds": ["SE", "S"],
     "brief": {
-      "en": "The original melody in your comfortable range, soft synthesized voice, at ♩.=50 and ♩.=35, over an original accompaniment that marks the two big beats. Headphones recommended.",
-      "tr": "Özgün ezgi rahat menzilinde, yumuşak sentez ses, ♩.=50 ve ♩.=35; iki büyük vuruşu belirten özgün eşlikle. Kulaklık önerilir."
+      "en": "The original melody in your comfortable range, soft synthesized voice, at ♩.=50 and ♩.=35, over an original accompaniment that marks the two big beats.",
+      "tr": "Özgün ezgi rahat menzilinde, yumuşak sentez ses, ♩.=50 ve ♩.=35; iki büyük vuruşu belirten özgün eşlikle."
     }
   },
   "practice": {
