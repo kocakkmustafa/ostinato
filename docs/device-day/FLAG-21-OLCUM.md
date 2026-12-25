@@ -61,13 +61,13 @@ Beklenti koddan çıkarılmıştır; cihazda aynen gözlenir.
 | Ekran | Dosya | Reddedince beklenen | Kalıcı reddedince beklenen |
 |---|---|---|---|
 | Pratik | `lib/app/practice/loop/practice_loop_screen.dart` (`practice-start`, `_begin`, `_failureText`) | Pratik "başarısız" aşamasına geçer (`_fail('permission')`); "mikrofon erişimi kapalı" bildirimi (`practice-failure`); **Başlat** düğmesi etkin kalır (yalnız 3 sn'lik önizlemede pasif) | Aynı bildirim; "Ayarlar'ı aç" düğmesi bu ekranda **kodda yok** (yalnız metin "Ayarlar'dan izin verebilirsin"). Cihazda böyle mi: **doğrulanacak** |
-| Akort | `lib/app/tuner/tuner_screen.dart` (`tuner-start-stop`, satır 339-353; "Ayarları aç" düğmesi 355-357) | `permissionDenied` aşaması; "izin verilmedi, dersler mikrofonsuz çalışır, istersen yeniden dene" metni (`TunerCopy.phaseDenied`); **Başlat** yeniden etkin (`canStart`) | `permissionDeniedPermanent`; "Ayarlar'da kapalı" metni ve **Ayarları aç** düğmesi (`openAppSettings`) |
+| Akort | `lib/app/tuner/tuner_screen.dart` (`tuner-start-stop`, satır 339-353; "Telefon ayarlarını aç" düğmesi 355-357) | `permissionDenied` aşaması; "izin verilmedi, dersler mikrofonsuz çalışır, istersen yeniden dene" metni (`TunerCopy.phaseDenied`); **Başlat** yeniden etkin (`canStart`) | `permissionDeniedPermanent`; "Ayarlar'da kapalı" metni ve **Ayarları aç** düğmesi (`openAppSettings`) |
 
 Cihaz günü kontrol listesi (her cihazda, iOS + Android):
 
 - [ ] Reddet → bildirim çıktı mı, ölçüm başlamadı mı (seviye çubukları sabit)?
 - [ ] Reddet sonrası **Başlat** yeniden dokunulabiliyor mu? Tekrar dokununca ne oluyor (pencere çıkmaması beklenir, ikinci kez reddedilmiş sayılır)?
-- [ ] Kalıcı red (iOS: Ayarlar → Ostinato → Mikrofon kapalı; Android: ikinci reddi ya da "Bir daha sorma"): akortta "Ayarları aç" çıkıyor mu; pratikte yalnız metin mi?
+- [ ] Kalıcı red (iOS: Ayarlar → Ostinato → Mikrofon kapalı; Android: ikinci reddi ya da "Bir daha sorma"): akortta "Telefon ayarlarını aç" çıkıyor mu; pratikte yalnız metin mi?
 - [ ] Ayarlardan izni aç, uygulamaya dön: **Başlat** çalışıyor mu (iOS/Android uygulamayı sonlandırabilir; sonlanırsa not et)?
 - [ ] İzin ver sonrası ilk Başlat ölçümü hemen başlıyor mu, yoksa bir kez daha dokunmak gerekiyor mu (madde 4 beklentisi)?
 

@@ -65,8 +65,8 @@ abstract final class AccountRemovalCopy {
     'Yula Lab hesabın ve üyeliğin silinmedi. Kullanmak için yeniden giriş yap.',
   );
   static const UiCopy stays = (
-    'Still on this phone: app settings (such as the language), the results of Setup, practice done without an account, and the data of other accounts.',
-    'Bu telefonda kalanlar: uygulama ayarları (dil gibi), Kurulum sonuçları, hesapsız yapılan çalışmalar ve diğer hesapların verileri.',
+    'Still on this phone: some app settings (such as the language), the results of Setup, practice done without an account, and the data of other accounts.',
+    'Bu telefonda kalanlar: bazı uygulama ayarları (dil gibi), Kurulum sonuçları, hesapsız yapılan çalışmalar ve diğer hesapların verileri.',
   );
   static const UiCopy numberUse = (
     'With the receipt number, support can check that the account was deleted. It contains no name and no e-mail address.',

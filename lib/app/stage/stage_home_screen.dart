@@ -1407,7 +1407,7 @@ class _StageHomeScreenState extends State<StageHomeScreen>
   }
 
   /// 05f: "Listening is off". Says plainly that nothing is measured and why,
-  /// keeps Go to Settings in view (until hidden) and the tuning card in
+  /// keeps Go to phone settings in view (until hidden) and the tuning card in
   /// reach. With the tool shelf open it shrinks to one line so the play area
   /// keeps its room; otherwise the block scrolls inside a bounded height.
   Widget _listeningOff(BuildContext context, _StageData data) {
@@ -1457,7 +1457,7 @@ class _StageHomeScreenState extends State<StageHomeScreen>
         child: compact
             ? ExcludeSemantics(
                 // Tool shelf open: the title takes the headline's one line
-                // (no extra height); Go to Settings and the tuning card are
+                // (no extra height); Go to phone settings and the tuning card are
                 // in the band (shelf closed) and in the Setup layer.
                 child: Text(
                   uiText(context, StageCopy.listeningOff),

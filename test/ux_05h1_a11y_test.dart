@@ -353,7 +353,7 @@ void main() {
       await _boot(t, rig, catalog);
       await _play(t);
       expect(find.byKey(const Key('stage-listening-off')), findsOneWidget);
-      // bant: baslik + neden + (Ayarlara git, Gizle) dugumleri; baslik
+      // bant: baslik + neden + (Telefon ayarlarına git, Gizle) dugumleri; baslik
       // etiketli dugum canli bolge ve tek.
       final nodes = _withLabel(t, RegExp('^$_listeningOff'));
       expect(nodes, hasLength(1), reason: 'baslik tek dugum');

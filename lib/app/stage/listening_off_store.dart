@@ -2,7 +2,7 @@ import 'dart:io';
 
 import 'package:path_provider/path_provider.dart';
 
-/// OST-UX-05f: local memory of "the learner muted the Go to Settings link"
+/// OST-UX-05f: local memory of "the learner muted the Go to phone settings link"
 /// on the stage's "Listening is off" mode. One bit on this device; the
 /// existence of a marker file is the answer (same pattern as
 /// `FileOnboardingStore`: no new package, no schema that could go stale).

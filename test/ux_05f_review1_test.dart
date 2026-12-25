@@ -110,19 +110,20 @@ void main() {
       await dispose05f(t, rig);
     });
 
-    testWidgets('D-R1c: tuning card and Go to Settings are both in view', (
-      t,
-    ) async {
-      final rig = await deniedStage(t);
-      const screen = Rect.fromLTWH(0, 0, 390, 844);
-      for (final k in ['session-tuning-gate', 'stage-open-settings']) {
-        final f = find.byKey(Key(k));
-        expect(f, findsOneWidget, reason: k);
-        final r = t.getRect(f);
-        expect(screen.contains(r.center), isTrue, reason: '$k on screen');
-      }
-      await dispose05f(t, rig);
-    });
+    testWidgets(
+      'D-R1c: tuning card and Go to phone settings are both in view',
+      (t) async {
+        final rig = await deniedStage(t);
+        const screen = Rect.fromLTWH(0, 0, 390, 844);
+        for (final k in ['session-tuning-gate', 'stage-open-settings']) {
+          final f = find.byKey(Key(k));
+          expect(f, findsOneWidget, reason: k);
+          final r = t.getRect(f);
+          expect(screen.contains(r.center), isTrue, reason: '$k on screen');
+        }
+        await dispose05f(t, rig);
+      },
+    );
   });
 
   group('D-R2 neutral mic row wording', () {

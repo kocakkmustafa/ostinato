@@ -17,7 +17,9 @@ In eight languages the result screen used two to four words for one thing. The w
 | ko | 연주 | 15 | 라운드 1, 회차 0 (번 only counts) |
 | zh-Hans | 遍 | 25 | 次 2, 弹奏 1, 轮 0 |
 
-Only app sentences were changed; no lesson text. "Try again", the label "Practice round" and the musical run keep their own words.
+The 60 texts were picked by hand, so the numbers are good for the order, not to the unit. A second session counted all 115 texts: the numbers are higher (Durchgang 32, pasada 30) and the same word leads in every language, apart from Lauf and 번, which mean something else there.
+
+Only app sentences were changed; no lesson text. "Try again", the label "Practice round" and the musical run keep their own words. The Indonesian "Tidak lulus pada permainan ini" stays as it is: `tools/test_l10n_p1_h_yet_durum.py` holds that exact text. The support answers and store texts about the kept recording still use the older words (de, es-419, fr, pl, pt-BR, ko, zh-Hans).
 
 A fresh reader who did not know the rule found three of the words weak when they stand alone: fr "passage" (also a section of a piece; suggested "essai"), pl "przebieg" (suggested "podejście") and pt-BR "passada" (suggested "execução"). They stay because the lessons use them; another word would have to change lessons and app together.
 
