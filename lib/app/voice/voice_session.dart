@@ -297,11 +297,11 @@ final class VoiceSession extends ChangeNotifier {
       !singing &&
       !task.fixedTempo &&
       tempo > 30 &&
-      (!_wholeSound ||
-          _longest(_stepped(-kVoiceFastStep)) <= kMaxStagedSeconds);
+      _longest(_stepped(-kVoiceFastStep)) <=
+          (_wholeSound ? kMaxStagedSeconds : kVoiceLongestTake);
 
   /// A sample ends at a bar when it gets too long ([sampleBars]). The second
-  /// sound and the line that was read play whole, so they hold the tempo.
+  /// sound and the line that was read play whole and must fit in one clip.
   bool get _wholeSound =>
       task.backing != null || task.kind == VoiceTaskKind.read;
 
@@ -315,8 +315,7 @@ final class VoiceSession extends ChangeNotifier {
     return next;
   }
 
-  /// The longest whole sound of this lesson at [tempo]: a clip cannot be
-  /// longer than [kMaxStagedSeconds]. Two bars or six seconds go before the line.
+  /// The longest line of this lesson at [tempo], in seconds. Two bars or six seconds go before the line.
   double _longest(int tempo) {
     var most = 0.0;
     for (final line in task.items) {

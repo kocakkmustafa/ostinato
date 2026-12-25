@@ -277,7 +277,9 @@ void main() {
       while (s.canSlower) {
         s.changeTempo(-5);
       }
-      expect(s.tempo, lessThanOrEqualTo(30));
+      // Not without end: the line may outlast its block of singing.
+      expect(s.tempo, 47);
+      expect(s.countIn + s.length!, lessThanOrEqualTo(kVoiceLongestTake));
       expect(s.sampleBars, greaterThan(0));
       expect(
         s.countIn + s.sampleBars! * s.score!.beatsPerBar * 60 / s.bpm,

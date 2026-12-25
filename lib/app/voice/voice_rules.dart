@@ -22,6 +22,10 @@ const Duration kVoiceIntroRepeat = Duration(days: 30);
 /// R3. One block of singing. Our own cautious choice.
 const Duration kVoiceBlock = Duration(minutes: 10);
 
+/// R3. No tempo makes one line longer than this many seconds: a line that is
+/// being sung may end after its block does. Our own cautious choice.
+const double kVoiceLongestTake = 180;
+
 /// R3. Silence after a full block (sources: 5 to 30 minutes).
 const Duration kVoiceBlockRest = Duration(minutes: 15);
 
