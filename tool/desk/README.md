@@ -24,7 +24,8 @@ allowed. The result is `RESULT.md` in the new folder, beside the logs, the table
   every round, and `voice` counts notes and no time: the load is written down there, it decides nothing.
 - Only a throw-away emulator or simulator, named by its own id. An app that is there is removed
   with its data only with `--wipe`.
-- It builds from a clean worktree with 25 GB free. To measure a package that is there already:
+- It builds from a clean worktree with 25 GB free. A fresh worktree is prepared once:
+  `flutter pub get --enforce-lockfile && tool/fetch_pose_model.sh`; the script says so before it builds. To measure a package that is there already:
   `--app <part>=<path>` (`android-speed`, `ios-speed`, `android-bench`, `android-lesson`, `android-new`,
   the same with `ios-`, `android-piano`, `ios-piano`, `android-runs`, `ios-runs`, `android-heard`, `ios-heard`, `android-guitar`, `ios-guitar`,
   `android-trial`, `ios-trial`).
@@ -56,7 +57,7 @@ allowed. The result is `RESULT.md` in the new folder, beside the logs, the table
 - `trial` ends with the app open. The violet button TRIAL (it can be moved) opens every voice and piano
   lesson without locks, counts the lesson about stop signals as passed, connects a virtual keyboard with
   eight keys, and hides for 20 seconds for a picture. No account, no server.
-- `voice` needs `vocadito.zip` (`--data`; Bittner and others 2021, Zenodo 5578807, CC BY 4.0: name the
+- `voice` needs `vocadito.zip` or the folder `prep.py` made from it (`--data`; Bittner and others 2021, Zenodo 5578807, CC BY 4.0: name the
   authors wherever a number is used).
 
 An emulator and a simulator are no phone. State 2026-12-25: tried with made-up output only

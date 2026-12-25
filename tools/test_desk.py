@@ -122,6 +122,13 @@ class VerdictTest(unittest.TestCase):
 
 
 class PackageTest(unittest.TestCase):
+    def test_the_voice_data_has_to_be_there(self):
+        with tempfile.TemporaryDirectory() as folder:
+            round_ = desk.Round(mock.Mock(data=str(Path(folder) / "gone.zip"), out=folder, app=[]))
+            with mock.patch.object(desk, "dirty", return_value=""), mock.patch.object(desk, "sh"):
+                with self.assertRaisesRegex(desk.Stop, "neither vocadito.zip"):
+                    round_.voice()
+
     def test_never_a_release_build(self):
         for parts in desk.PARTS.values():
             for part in parts:
@@ -195,6 +202,22 @@ class PackageTest(unittest.TestCase):
             room.free = 20e9
             with self.assertRaisesRegex(desk.Stop, "20 GB free"):
                 desk.build(part, "emulator-5554", Path("/nowhere"))
+
+    def test_a_fresh_worktree_hears_at_once_what_it_needs(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            self.assertEqual(desk.unprepared(root), ["flutter pub get --enforce-lockfile", "tool/fetch_pose_model.sh"])
+            for file in (".dart_tool/package_config.json", "assets/models/pose_landmarker_full.v1.task"):
+                (root / file).parent.mkdir(parents=True)
+                (root / file).touch()
+            self.assertEqual(desk.unprepared(root), [])
+        self.assertIn("assets/models/pose_landmarker_full.v1.task", (ROOT / "pubspec.yaml").read_text())
+        self.assertTrue((ROOT / "tool/fetch_pose_model.sh").exists())
+        with mock.patch.object(desk.shutil, "disk_usage", return_value=mock.Mock(free=30e9)), \
+                mock.patch.object(desk, "dirty", return_value=""), \
+                mock.patch.object(desk, "unprepared", return_value=["tool/fetch_pose_model.sh"]):
+            with self.assertRaisesRegex(desk.Stop, "fetch_pose_model"):
+                desk.build(desk.PARTS["piano"][0], "emulator-5554", Path("/nowhere"))
 
 
 ADB = r"""#!{python}

@@ -162,6 +162,13 @@ def dirty():
     return sh("git", "status", "--porcelain", cwd=ROOT).strip()
 
 
+def unprepared(root=ROOT):
+    """What git does not hold and every build needs; without it the build stops only after minutes."""
+    needs = ((".dart_tool/package_config.json", "flutter pub get --enforce-lockfile"),
+             ("assets/models/pose_landmarker_full.v1.task", "tool/fetch_pose_model.sh"))
+    return [command for file, command in needs if not (root / file).exists()]
+
+
 def with_lessons(spec):
     """pubspec.yaml with the lessons and words of the closed courses."""
     folder = "    - content/v1/ear/\n"
@@ -218,6 +225,8 @@ def build(part, device, out):
         raise Stop(f"{free:.0f} GB free, a full build needs {LEAST_DISK_GB}: make room, or give --app {part.name}=<package>")
     if left := dirty():
         raise Stop(f"the worktree is not clean, the package would not be the commit:\n{left}")
+    if missing := unprepared():
+        raise Stop("a fresh worktree has to be prepared once, run here: " + " && ".join(missing))
     abi = None
     if part.system == "android":
         cpu = sh("adb", "-s", device, "shell", "getprop", "ro.product.cpu.abi").strip()
@@ -623,8 +632,13 @@ class Round:
         if left := dirty():
             raise Stop(f"the worktree is not clean:\n{left}")
         sh("shasum", "-a", "256", "-c", "LIMITS.sha256", cwd=here)
-        prep = self.out / "prep"
-        sh(sys.executable, "-I", here / "prep.py", Path(self.o.data).resolve(), prep, timeout=1800)
+        data, prep = Path(self.o.data).resolve(), self.out / "prep"
+        if (data / "tracks.json").is_file() and (data / "vocadito.sha256").is_file():
+            prep = data
+        elif data.is_file():
+            sh(sys.executable, "-I", here / "prep.py", data, prep, timeout=1800)
+        else:
+            raise Stop(f"--data {data}: neither vocadito.zip nor the folder prep.py made from it")
         if (prep / "vocadito.sha256").read_text().strip() != VOCADITO:
             raise Stop("these are not the recordings the limits were written for (vocadito 1.0)")
         rows = self.out / "voice-rows.jsonl"
@@ -639,6 +653,8 @@ class Round:
             raise Stop("the table could not be made: voice-table.txt")
         self.results.append(Result("voice", *voice_verdict(table.read_text(encoding="utf-8"))))
         self.packages.append("the reader of commit " + sh("git", "rev-parse", "HEAD", cwd=ROOT).strip())
+        if prep == data:
+            self.packages.append("The recordings came from a folder prepared earlier; the archive itself was not read in this round.")
 
     def write(self):
         codes = [r.code for r in self.results]
