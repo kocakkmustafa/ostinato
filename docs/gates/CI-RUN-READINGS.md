@@ -5,9 +5,9 @@ Read 2026-12-25 about 07:00 (+03) from the public GitHub pages of both repositor
 
 ## K2 · Is main green without running anything a second time?
 
-**Not met.** One of the last five app mains is red, and one test on an open pull request needed a second run.
+**Not met.** One of the last five app mains is red, and one test on a pull request (#591) needed a second run.
 
-App, the last five mains with all workflows (`checks.yml` named here):
+App, the last five mains at that hour with all workflows (`checks.yml` named here):
 
 | Main | `checks` run | Result |
 |---|---|---|
@@ -17,7 +17,7 @@ App, the last five mains with all workflows (`checks.yml` named here):
 | `51866c83` | 51689598024 | green, first attempt |
 | `f42d1dae` | 51682929544 | green, first attempt |
 
-Core, the last five mains (`ci.yml` named here; `rls` and `security` were green too):
+Core, the last five mains at that hour (`ci.yml` named here; `rls` and `security` were green too):
 
 | Main | `ci` run | Result |
 |---|---|---|
@@ -27,16 +27,21 @@ Core, the last five mains (`ci.yml` named here; `rls` and `security` were green 
 | `d4e9ef14` | 51490850730 | green, first attempt |
 | `8a4fcc8e` | 51490805447 | green, first attempt |
 
-Every run with a second attempt among the last 200 pull request runs of each repository, and the two older ones the notes hold:
+Every run with a second attempt among the last 200 pull request runs of each repository, and the older ones the Git manager wrote down (those without a run number):
 
 | Repository | Run | Branch, head | What happened |
 |---|---|---|---|
 | app (runs since 2026-12-24 07:54 UTC) | 51709798222, `checks` | `claude/night-seen`, `990312ef` | first attempt red in `test/o2_091_temporary_switches_test.dart` (real purchase plugin channel); attempt 2 green (Git manager's note, 2026-12-25 07:19) |
-| core (runs since 2026-12-22 03:03 UTC) | 51263244498, `rls` | `claude/o2-060`, `e0fa6879` | attempt 2 green; the first attempt was not read |
-| app, older, from the notes | pull request #548 | - | a time limit in `account_resource_drain_registry_test`; run again |
-| app, older, from the notes | main `16fee464`, `ios-runner-tests` | - | the download of Flutter was cut; run again |
+| core (runs since 2026-12-22 03:03 UTC) | 51263244498, `rls` | `claude/o2-060`, `e0fa6879` | attempt 2 green; the first attempt: the npm registry answered 502 (Git manager's note on #126) |
+| app, 2026-12-23 | pull request #548 | - | a time limit in `account_resource_drain_registry_test`; run again |
+| app, 2026-12-24 | main `16fee464`, `ios-runner-tests` | - | the download of Flutter was cut; run again |
+| app, 2026-12-23 | main `2bb2b176`, `player-android` | - | Maven Central answered 429 for a test file; run again |
+| app, 2026-12-23 | main `bfa1b36c`, `player-android` | - | the same kind of download failure; run again |
+| app, 2026-12-23 | pull request #530 (into `release/1.0.3`) | - | a timing failure in `own_recording_test`, seen before on #507; run again |
+| app, 2026-12-22 | main `2189f55e` | - | one failed part run again; the cause was not written down |
 
-Runs older than these windows were not read, so there may be more.
+So three kinds come back: a test that watches the clock, a test that reaches a real plugin, and a download that fails.
+Runs older than these windows were not read one by one, so there may be more.
 
 ## K10 · Does every job end within 10 minutes?
 
