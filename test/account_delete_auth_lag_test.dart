@@ -176,8 +176,9 @@ void main() {
           await expectLater(retained.save(saved), throwsStateError);
           expect(owner.grantFor(nextRoute), isNull);
         } finally {
-          if (!releaseOwnerDelivery.isCompleted)
+          if (!releaseOwnerDelivery.isCompleted) {
             releaseOwnerDelivery.complete();
+          }
           h.transport.confirm();
           if (!releaseCleanup.isCompleted) releaseCleanup.complete();
           await deletion;

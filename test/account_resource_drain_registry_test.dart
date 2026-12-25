@@ -148,8 +148,9 @@ void main() {
                 resource: lateActor,
               );
               if (!lateRegistered.isCompleted) lateRegistered.complete();
-              if (!firstProof.isCompleted)
+              if (!firstProof.isCompleted) {
                 firstProof.completeError(firstFailure);
+              }
             });
             originalOutcome(lateRegistrationTurn!);
           },

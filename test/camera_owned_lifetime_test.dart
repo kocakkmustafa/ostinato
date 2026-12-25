@@ -100,8 +100,9 @@ void main() {
     final Completer<PermissionStatus> permission =
         Completer<PermissionStatus>();
     native.extraCleanup.add(() {
-      if (!permission.isCompleted)
+      if (!permission.isCompleted) {
         permission.complete(PermissionStatus.granted);
+      }
     });
     final CameraPoseSource old = source(
       path: '/synthetic/A.task',
@@ -645,8 +646,9 @@ void main() {
       final Completer<PermissionStatus> permission =
           Completer<PermissionStatus>();
       native.extraCleanup.add(() {
-        if (!permission.isCompleted)
+        if (!permission.isCompleted) {
           permission.complete(PermissionStatus.granted);
+        }
       });
       final CameraPoseSource pending = source(
         permission: () => permission.future,

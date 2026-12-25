@@ -149,8 +149,9 @@ void main() {
         final throwing = <String>[];
         for (final k in ['detect', 'attacks', 'levelRise']) {
           for (final c in _list(onset, k)) {
-            if (c.containsKey('dartThrows'))
+            if (c.containsKey('dartThrows')) {
               throwing.add('$k:${c['input']}/${c['variant']}');
+            }
           }
         }
         // R3-0 ölçümü: Dart'ta HİÇBİR vakada istisna yok. Bu değişirse (oracle değişti)

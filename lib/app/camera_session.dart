@@ -288,8 +288,9 @@ final class CameraCaptureOwner
   /// Core v2 retires before delivering its transport error. App retirement is
   /// separate so the current owner can surface that typed denial exactly once.
   void failTransport(Object error) {
-    if (_retired || !isContextCurrent || !identical(_activeCameraOwner, this))
+    if (_retired || !isContextCurrent || !identical(_activeCameraOwner, this)) {
       return;
+    }
     _cameraUncertain = true;
     fail(const SetupFailed('close-uncertain'));
   }

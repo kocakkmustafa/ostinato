@@ -82,8 +82,9 @@ final class OwnedCameraNativeFixture {
         (call.arguments as Map<Object?, Object?>?) ?? <Object?, Object?>{};
     final bool owned =
         call.method.endsWith('Owned') || call.method == 'readback';
-    if (owned && ownedUnavailable)
+    if (owned && ownedUnavailable) {
       throw MissingPluginException('owned RPC absent');
+    }
     switch (call.method) {
       case 'start':
       case 'startOwned':
