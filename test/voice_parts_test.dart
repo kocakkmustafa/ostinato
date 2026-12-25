@@ -267,6 +267,22 @@ void main() {
       final seconds =
           s.countIn + s.sampleBars! * s.score!.beatsPerBar * 60 / s.bpm;
       expect(seconds, lessThanOrEqualTo(kMaxStagedSeconds - .25));
+      // Its own advice is to sing it slowly: the sample gets shorter in bars,
+      // the person may still go slower.
+      final tempo = s.tempo, bars = s.sampleBars!;
+      expect(s.canSlower, isTrue);
+      s.changeTempo(-5);
+      expect(s.tempo, tempo - 5);
+      expect(s.sampleBars, lessThan(bars));
+      while (s.canSlower) {
+        s.changeTempo(-5);
+      }
+      expect(s.tempo, lessThanOrEqualTo(30));
+      expect(s.sampleBars, greaterThan(0));
+      expect(
+        s.countIn + s.sampleBars! * s.score!.beatsPerBar * 60 / s.bpm,
+        lessThanOrEqualTo(kMaxStagedSeconds - .25),
+      );
       final short = VoiceScreenRig('voc-s4-m19-14').session;
       addTearDown(short.dispose);
       await short.load();
