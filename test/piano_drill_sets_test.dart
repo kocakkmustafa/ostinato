@@ -267,6 +267,15 @@ void main() {
       // No thumb on a black key, in any scale and hand.
       for (final scale in notes.keys) {
         for (final hand in ['right', 'left']) {
+          // The three maps as the lesson writes them.
+          expect(
+            pianoScaleFingers(scale, hand).join('-'),
+            hand == 'left'
+                ? '5-4-3-2-1-3-2-1'
+                : scale == 'F'
+                ? '1-2-3-4-1-2-3-4'
+                : '1-2-3-1-2-3-4-5',
+          );
           final keys = [...pianoScale(scale), pianoScale(scale).first];
           for (final (i, f) in pianoScaleFingers(scale, hand).indexed) {
             if (f == 1) expect(keys[i].natural, isTrue, reason: scale);
@@ -350,6 +359,16 @@ void main() {
         final notes = q.sound!.notes;
         final n = notes.length ~/ 2;
         final dry = notes.take(n).toList(), wet = notes.skip(n).toList();
+        // Only the steps have neighbours to blur, only the chord has notes of
+        // a chord.
+        expect(
+          {for (final d in dry) d.midi % 12}.length,
+          switch (q.values['v0']) {
+            'scale_steps' => greaterThan(3),
+            'one_chord_broken' => 3,
+            _ => 1,
+          },
+        );
         expect(wet.map((x) => x.midi), dry.map((x) => x.midi));
         final dryEnd = dry.last.at + dry.last.seconds;
         expect(wet.first.at, greaterThan(dryEnd));
@@ -512,7 +531,58 @@ void main() {
       final marked =
           (_session(tester).current.figure! as KeyboardFigure).marked!;
       expect(find.bySemanticsLabel(places[marked % 12]), findsOneWidget);
+      // The two ends of a scale lie at the same place: the number differs.
+      final ends = <int, String>{};
+      for (seed = 0; ends.length < 2 && seed < 200; seed++) {
+        await _open(tester, _scales, seed: seed);
+        final f = _session(tester).current.figure! as KeyboardFigure;
+        if (f.marked == null) continue;
+        final n = f.scale.indexOf(f.marked!) + 1;
+        if (n != 1 && n != 8) continue;
+        ends[n] = 'Key $n. ${places[f.marked! % 12]}';
+        expect(find.bySemanticsLabel(ends[n]!), findsOneWidget);
+      }
+      expect(ends.keys, unorderedEquals([1, 8]));
       handle.dispose();
+    });
+
+    test('no question marks a key in a group cut by the edge', () {
+      for (final q in [..._all(_white), ..._all(_black)]) {
+        final f = q.figure! as KeyboardFigure;
+        final drawn = [
+          for (final (m, _) in KeyboardPlaces(
+            f.first,
+            f.whites,
+          ).keys(const Size(320, 120)))
+            if (!KeyboardPlaces.black(m)) m,
+        ];
+        for (final m in [?f.marked, ...f.choices]) {
+          final (from, to) = m % 12 < 5 ? (0, 4) : (5, 11);
+          expect(drawn, containsAll([m - m % 12 + from, m - m % 12 + to]));
+        }
+      }
+    });
+
+    testWidgets('Polish writes the root of a minor key small', (tester) async {
+      Future<String> name(String tag, String scale) async {
+        await tester.pumpWidget(
+          MaterialApp(
+            key: UniqueKey(),
+            locale: localeForLanguageTag(tag),
+            supportedLocales: appSupportedLocales,
+            localizationsDelegates: appLocalizationsDelegates,
+            home: Builder(
+              builder: (context) => Text(pianoScaleName(context, scale)),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+        return tester.widget<Text>(find.byType(Text)).data!;
+      }
+
+      expect(await name('pl', 'Am'), startsWith('a-moll'));
+      expect(await name('pl', 'C'), startsWith('C'));
+      expect(await name('de', 'Am'), startsWith('A-Moll'));
     });
 
     testWidgets('repaints when what it shows changes', (tester) async {
@@ -591,6 +661,34 @@ void main() {
       // Two dots at each end, on the lines with repeats only.
       final dots = sign.startsWith('repeat') ? 4 : 0;
       expect(staff, paintsExactlyCountTimes(#drawCircle, dots));
+      final thin = <double>[], thick = <double>[];
+      final marks = <RRect>[];
+      expect(
+        staff,
+        paints..everything((method, args) {
+          if (method == #drawRRect) marks.add(args[0] as RRect);
+          if (method == #drawLine) {
+            final from = args[0] as Offset, to = args[1] as Offset;
+            final wide = (args[2] as Paint).strokeWidth > 2.5;
+            if (from.dx == to.dx) (wide ? thick : thin).add(from.dx);
+          }
+          return true;
+        }),
+      );
+      // The thick line ends the piece or stands at a repeat.
+      expect(
+        thick,
+        hasLength(switch (sign) {
+          'double_bar_line' => 0,
+          'repeat_start' || 'repeat_end' => 2,
+          _ => 1,
+        }),
+      );
+      final lines = [...thin, ...thick]..sort();
+      bool marked(double x) => marks.any((r) => r.left < x && x < r.right);
+      expect(marks, isNotEmpty);
+      expect(marked(lines.last), !{'bar_line', 'repeat_start'}.contains(sign));
+      if (dots > 0) expect(marked(lines.first), sign == 'repeat_start');
     }
     expect(seen, staffSignNames);
     expect({for (final s in seen) staffSignSeen(s)}, hasLength(5));

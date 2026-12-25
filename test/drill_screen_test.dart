@@ -17,7 +17,9 @@ import 'package:ostinato/app/practice/loop/v1_lesson_reader_screen.dart';
 import 'support/practice_host.dart';
 
 V1Lesson lesson(String id) => V1Lesson.fromJson(
-  jsonDecode(File('content/v1/gtr/$id.json').readAsStringSync()),
+  jsonDecode(
+    File('content/v1/${id.split('-').first}/$id.json').readAsStringSync(),
+  ),
 );
 
 final class _Checks implements V1LessonChecks {
@@ -244,7 +246,8 @@ void main() {
   for (final MapEntry(key: id, value: need) in own.entries) {
     testWidgets('$id: its own number is applied and shown', (tester) async {
       _tall(tester);
-      final l = V1CourseCatalog([lesson(id)]).lesson(id)!;
+      final course = id.split('-').first;
+      final l = V1CourseCatalog([lesson(id)], course: course).lesson(id)!;
       final checks = _Checks();
       await tester.pumpWidget(
         practiceHost(V1LessonReaderScreen(lesson: l, checks: checks)),

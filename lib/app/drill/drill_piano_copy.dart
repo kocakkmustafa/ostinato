@@ -73,9 +73,12 @@ UiCopy staffSignSeen(String sign) => switch (sign) {
 /// `C` → "C major", `Am` → "A harmonic minor".
 String pianoScaleName(BuildContext context, String scale) {
   final minor = scale.endsWith('m');
+  final key = drillNoteName(context, minor ? scale[0] : scale);
+  // Polish writes the root of a minor key small: "a-moll".
+  final small = minor && Localizations.localeOf(context).languageCode == 'pl';
   return uiText(
     context,
     minor ? DrillCopy.harmonicMinor : DrillCopy.keyOption,
-    values: {'v0': drillNoteName(context, minor ? scale[0] : scale)},
+    values: {'v0': small ? key.toLowerCase() : key},
   );
 }

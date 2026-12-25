@@ -661,7 +661,7 @@ abstract final class DrillCopy {
     'What does a notch in a pedal line mean?',
     'Pedal çizgisindeki çentik ne demek?',
   );
-  static const UiCopy pedalDown = ('Pedal down', 'Pedalı bas');
+  static const UiCopy pedalDown = ('Pedal down', 'Pedala bas');
   static const UiCopy pedalUp = ('Pedal up', 'Pedalı kaldır');
   static const UiCopy pedalAgain = (
     'Pedal up and quickly down again',

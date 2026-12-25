@@ -27,14 +27,15 @@ const Map<String, String> pedalPassages = {
   'one_chord_broken': 'pedal_chord',
 };
 
-/// The passages as (MIDI, start and length in beats). Only the broken chord
-/// has the notes of one chord.
+/// The passages as (MIDI, start and length in beats). Each has one answer that
+/// fits: only the steps have neighbours that blur, only the broken chord has
+/// the notes of a chord; the other two repeat one note.
 const Map<String, List<(int, double, double)>> _passages = {
   'scale_steps': [
     (60, 0, 1), (62, 1, 1), (64, 2, 1), (65, 3, 1), (67, 4, 1), //
   ],
-  'staccato': [(60, 0, .25), (65, 1, .25), (62, 2, .25), (67, 3, .25)],
-  'rests': [(60, 0, 1), (69, 2, 1), (62, 4, 1)],
+  'staccato': [(60, 0, .25), (60, 1, .25), (60, 2, .25), (60, 3, .25)],
+  'rests': [(67, 0, 1), (67, 2, 1), (67, 4, 1)],
   'one_chord_broken': [(48, 0, 1), (55, 1, 1), (64, 2, 1), (72, 3, 1)],
 };
 
@@ -158,8 +159,8 @@ extension _PianoGen on _Gen {
 
   static const _whites = 10;
 
-  /// Ten white keys from any white key on: the groups of black keys tell the
-  /// names, the edge of the drawing does not.
+  /// Ten white keys from any white key on: the edge of the drawing does not
+  /// tell the names.
   List<int> _window() {
     const steps = [0, 2, 4, 5, 7, 9, 11];
     final at = rng.nextInt(7);
@@ -167,10 +168,19 @@ extension _PianoGen on _Gen {
     return [for (var m = white(at); m <= white(at + _whites - 1); m++) m];
   }
 
+  /// A key named [note] beside or in a group of black keys that is drawn
+  /// whole: three black keys cut by the edge look like two.
   int _place(List<int> window, String note) => pick([
     for (final m in window)
-      if (m % 12 == _pitch(note)) m,
+      if (m % 12 == _pitch(note) && _wholeGroup(window, m)) m,
   ]);
+
+  /// C to E stand by the group of two, F to B by the group of three.
+  bool _wholeGroup(List<int> window, int midi) {
+    final at = midi % 12, octave = midi - at;
+    final (from, to) = at < 5 ? (0, 4) : (5, 11);
+    return octave + from >= window.first && octave + to <= window.last;
+  }
 
   /// "Tap the [asked] key", with the keys of [others] marked too.
   DrillQuestion _tapKey(String asked, Iterable<String> others) {

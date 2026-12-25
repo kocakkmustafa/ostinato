@@ -797,10 +797,10 @@ final class _Gen {
   final Map<String, Object?> p;
   final math.Random rng;
 
-  /// Open strings asked so far (`openString`).
   /// What is left of a piano set that is dealt out once each.
   final _bag = <String>[];
 
+  /// Open strings asked so far (`openString`).
   final _asked = <int>[];
 
   T pick<T>(List<T> xs) => xs[rng.nextInt(xs.length)];

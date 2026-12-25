@@ -2839,7 +2839,7 @@
 "9fc0be1c48a3f6f4":"Elle rend seulement le son plus doux",
 "ec106b3232cb3d0d":"Que veut dire ce signe dans une partition ? {v0}",
 "0c9aa4d23d7ac77b":"Que veut dire une encoche dans une ligne de pédale ?",
-"699cc709d55f0fd8":"Enfoncer la pédale",
+"3a1417fce432bc14":"Enfoncer la pédale",
 "9db48da6a4eedee9":"Relever la pédale",
 "6b254f15c0bdde9e":"Relever la pédale puis l'enfoncer de nouveau rapidement",
 "fedb1949a9f9f019":"{v0}. Écoute : d'abord sans pédale, puis avec pédale. Qu'est-ce qui convient ici ?",
@@ -2851,7 +2851,7 @@
 "07c9c437ad7ecd2c":"Sans pédale : des notes voisines se brouilleraient",
 "df5f6bd1f3c1bbaf":"Sans pédale : la pédale remplirait les silences",
 "e787edfcb6e7a185":"Trouve la tonalité avec ses dièses ou bémols, et le chiffrage",
-"6a82898a896c3394":"Marque les positions de mains et où elles changent",
+"6a82898a896c3394":"Marque les positions de mains et les endroits où elles changent",
 "70e7f4a549a7f9f7":"Marque les sections",
 "fb6e56809832b68c":"Trouve les deux mesures les plus difficiles",
 "14299c0c99dbe4c9":"Choisis l'ordre de travail, en commençant par les mesures les plus difficiles"

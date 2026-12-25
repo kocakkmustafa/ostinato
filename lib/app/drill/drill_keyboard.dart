@@ -238,7 +238,17 @@ class DrillKeyboard extends StatelessWidget {
     return switch (figure.marked) {
       null => keyboard,
       final marked => Semantics(
-        label: keyPlace(context, marked),
+        // Both ends of a scale lie at the same place in a group: its number
+        // tells them apart, as the drawing does.
+        label: [
+          if (figure.scale.contains(marked))
+            uiText(
+              context,
+              DrillCopy.keyN,
+              values: {'v0': figure.scale.indexOf(marked) + 1},
+            ),
+          keyPlace(context, marked),
+        ].join('. '),
         child: keyboard,
       ),
     };
