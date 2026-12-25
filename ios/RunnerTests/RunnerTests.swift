@@ -2450,6 +2450,96 @@ private final class FakeDuplexHardware: DuplexCaptureHardware {
   }
 }
 
+/// O2-065: a slow system close of the old engine belongs to the close, never to
+/// the start that follows it.
+final class CaptureEngineSlotTests: XCTestCase {
+  private final class Log {
+    private let lock = NSLock()
+    private var kept: [String] = []
+    func add(_ line: String) { lock.lock(); kept.append(line); lock.unlock() }
+    var lines: [String] { lock.lock(); defer { lock.unlock() }; return kept }
+  }
+
+  /// Stands for an AVAudioEngine whose audio unit takes long to be given back.
+  private final class SlowEngine {
+    private let name: String
+    private let log: Log
+    init(_ name: String, _ log: Log) { self.name = name; self.log = log; log.add("open \(name)") }
+    deinit {
+      Thread.sleep(forTimeInterval: 0.2)
+      log.add("gone \(name)\(Thread.isMainThread ? " on main" : "")")
+    }
+  }
+
+  private final class SlotHardware: DuplexCaptureHardware {
+    let log = Log()
+    private var made = 0
+    private lazy var slot = CaptureEngineSlot<SlowEngine> { [unowned self] in
+      made += 1
+      return SlowEngine("\(made)", log)
+    }
+
+    func start(rate: Int, fence: CaptureFence,
+               onChunk: @escaping (Data, Int, Int64, @escaping () -> Void) -> Void) throws -> String {
+      log.add("start"); _ = slot.engine; log.add("started")
+      return "ios:BuiltInMic"
+    }
+    func start(rate: Int, mode: PracticeAudioSessionMode, fence: CaptureFence,
+               onChunk: @escaping (Data, Int, Int64, Bool, @escaping () -> Void) -> Void) throws -> String {
+      log.add("start"); _ = slot.engine; slot.willUseOutputGraph(); log.add("started")
+      return "ios:BuiltInMic"
+    }
+    func playCue(samples: [Float], sampleRate: Int) throws {}
+    func stop() throws { log.add("stop"); slot.endAttempt() }
+  }
+
+  private func run(_ coordinator: AudioCaptureCoordinator, _ log: Log, _ digit: String,
+                   _ mode: PracticeAudioSessionMode) {
+    let id = String(repeating: digit, count: 32)
+    let started = expectation(description: "started \(digit)")
+    let closed = expectation(description: "closed \(digit)")
+    DispatchQueue.main.async {
+      XCTAssertNil(coordinator.attachSink({ _ in }, id: id))
+      coordinator.start(id: id, rate: 48000, result: { XCTAssertNil($0); started.fulfill() },
+                        mode: mode)
+    }
+    wait(for: [started], timeout: 5)
+    DispatchQueue.main.async {
+      coordinator.requestStop(id: id, result: { answer in
+        XCTAssertNil(answer)
+        XCTAssertEqual(coordinator.closeState()["phase"] as? String, "clear")
+        log.add("closed"); closed.fulfill()
+      })
+    }
+    wait(for: [closed], timeout: 5)
+  }
+
+  func testTheOldEngineIsGoneBeforeClosedIsSaidAndNoStartWaitsForIt() {
+    let hardware = SlotHardware()
+    let coordinator = AudioCaptureCoordinator(hardware: hardware, deadline: 4, canCapture: { true })
+    run(coordinator, hardware.log, "a", .playAndRecord)
+    run(coordinator, hardware.log, "b", .playAndRecord)
+    run(coordinator, hardware.log, "c", .recordOnly)
+    XCTAssertEqual(hardware.log.lines, [
+      "start", "open 1", "started", "stop", "gone 1", "closed",
+      "start", "open 2", "started", "stop", "gone 2", "closed",
+      "start", "open 3", "started", "stop", "closed",
+    ])
+  }
+
+  func testARecordOnlyEngineIsKeptAndASecondCloseGivesNothingBackTwice() throws {
+    let hardware = SlotHardware()
+    let fence = CaptureFence()
+    _ = try hardware.start(rate: 48000, fence: fence) { _, _, _, _ in }
+    try hardware.stop()
+    _ = try hardware.start(rate: 48000, mode: .playAndRecord, fence: fence) { _, _, _, _, _ in }
+    try hardware.stop()
+    try hardware.stop()
+    XCTAssertEqual(hardware.log.lines.filter { $0.hasPrefix("open") }, ["open 1"])
+    XCTAssertEqual(hardware.log.lines.filter { $0.hasPrefix("gone") }.count, 1)
+  }
+}
+
 final class PracticeDuplexSessionTests: XCTestCase {
   private let a = String(repeating: "a", count: 32)
 
