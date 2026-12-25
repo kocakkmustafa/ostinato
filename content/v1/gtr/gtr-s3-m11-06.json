@@ -71,7 +71,7 @@
     },
     {
       "error": { "en": "Couldn't hear.", "tr": "Duyamadım." },
-      "fix": { "en": "A4 on string 1 is thin and quiet. Press just behind fret 5 and pick a little firmer.", "tr": "1. teldeki La4 ince ve kısık çıkar. 5. perdenin hemen arkasına bas ve biraz daha kararlı çek." }
+      "fix": { "en": "A4 on string 1 is thin and quiet. Press just behind fret 5 and pick a little firmer.", "tr": "1. teldeki La4 ince ve kısık çıkar. 5. perdenin hemen arkasına bas ve biraz daha güçlü çek." }
     }
   ],
   "adaptation": {

@@ -66,7 +66,7 @@
   ],
   "adaptation": {
     "en": "Play strings 4 to 1 one by one at first; strum only when all four ring.",
-    "tr": "Önce 4'ten 1'e telleri tek tek çal; dördü de çalınca akoru tara."
+    "tr": "Önce 4'ten 1'e telleri tek tek çal; akoru ancak dördü de çalınca tara."
   },
   "legacy": "V: guitar.journey.chords.d_g",
   "minutes": 10,

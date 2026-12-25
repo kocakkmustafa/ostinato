@@ -66,7 +66,7 @@
   ],
   "adaptation": {
     "en": "Build the three-finger G one finger at a time: finger 3 first, then finger 2, then finger 1. Strum only when all three are down.",
-    "tr": "Üç parmaklı G'yi parmak parmak kur: önce 3., sonra 2., sonra 1. parmak. Üçü de yerindeyken akoru tara."
+    "tr": "Üç parmaklı G'yi parmak parmak kur: önce 3., sonra 2., sonra 1. parmak. Akoru ancak üçü de yerindeyken tara."
   },
   "legacy": "V: guitar.journey.chords.d_g",
   "minutes": 12,
