@@ -9,7 +9,6 @@ import 'package:intl/intl.dart';
 import 'app_message_id.dart';
 import 'app_message_ids.dart';
 import 'bidi_notation.dart';
-import 'ostinato_release_policy.dart';
 
 const supportedLanguageTags = <String>[
   'tr',
@@ -276,7 +275,9 @@ final class AppTranslationsDelegate
       _courseState[assets] ??= _CourseL10nState();
 
   /// Courses with a packaged language file (`assets/l10n/<tag>.<course>.json`).
-  static const shippedCourseCatalogs = {'gtr', 'ear', ...ostinatoOpenedCourses};
+  /// Written by hand: the DSP layer reaches this file, so it must not read the
+  /// release policy. `openings_test` is red while an opened course is missing.
+  static const shippedCourseCatalogs = {'gtr', 'ear'};
 
   /// More courses with words in the package. Only the entry file of the desk's
   /// trial build hands them in, before the app starts; no build flag is read

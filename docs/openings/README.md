@@ -15,8 +15,9 @@ These texts were written and read by our own sessions. No person outside read th
 2. `dart run tool/opening_texts.dart --write`. The support answers, the store texts and the iOS microphone text now fit the switch.
 3. The app's own texts follow the switch by themselves (`lib/app/opening_copy.dart`, `V1CourseCopy.reasonPianoNow`, the titles and intros of the voice and piano lists). These waiting texts are part of the app package today, shown nowhere.
 4. Update the `Source:` lines of the changed answers in `docs/support/FAQ.md`, `docs/store/PRIVACY-DECLARATIONS-2.0.md` and `docs/store/RELEASE-REVIEW.md`. They are written for us, not for users, and name the switch they depend on.
-5. Publish the support page and the store texts together with the version that carries the open switch, not before it.
-6. Turn the pins of the closed state around: `o2_115_release_fields_test` (courses, sync, keyboard), `o2_091_temporary_switches_test` and `o2_057_age_question_test` (sync, parent), and the test file of the part itself.
+5. For a course: add its short name (`voc`, `pno`) by hand to `AppTranslationsDelegate.shippedCourseCatalogs` in `lib/app/app_translation_catalog.dart`. That file must not read the switch (DSP layer guard); `test/openings_test.dart` stays red until the name stands there.
+6. Publish the support page and the store texts together with the version that carries the open switch, not before it.
+7. Turn the pins of the closed state around: `o2_115_release_fields_test` (courses, sync, keyboard), `o2_091_temporary_switches_test` and `o2_057_age_question_test` (sync, parent), and the test file of the part itself.
 
 When a switch is taken out for good later, its texts here have done their work: take its name out of `slots.json` with it, and the variants without it out of the language files.
 

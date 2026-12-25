@@ -21,8 +21,9 @@ const Set<String> ostinatoOpenInstruments = {
 };
 
 /// The v1 courses beside guitar and ear training that this build opens; empty
-/// today. Their way in (`OtherPracticeLayer`), their language files and their
-/// level tests in the progress sync follow this list. What else an opening
+/// today. Their way in (`OtherPracticeLayer`) and their level tests in the
+/// progress sync follow this list; their language files are named by hand in
+/// `AppTranslationsDelegate.shippedCourseCatalogs`. What else an opening
 /// needs (package, texts, stores): `docs/openings/README.md`.
 const List<String> ostinatoOpenedCourses = [
   if (ostinatoVoiceAvailable) 'voc',
