@@ -43,7 +43,7 @@
     "engineSteps": ["A0"],
     "task": {
       "en": "Answer 8 situation questions. For each one, choose: sing on, pause and rest, or stop for today.",
-      "tr": "8 durum sorusunu yanıtla. Her biri için seç: söylemeye devam, ara ver ve dinlen ya da bugünlük dur."
+      "tr": "8 durum sorusunu yanıtla. Her biri için seç: söylemeye devam et, ara ver ve dinlen ya da bugünlük dur."
     },
     "pass": {
       "levelDefault": false,

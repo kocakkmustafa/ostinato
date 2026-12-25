@@ -8,7 +8,7 @@
   "explanation": [
     {
       "en": "Notes for strings 4–6 sit low: at the bottom of the staff and below it on short ledger lines.",
-      "tr": "4–6. tellerin notaları aşağıdadır: portenin altında ve altındaki kısa ek çizgilerde."
+      "tr": "4–6. tellerin notaları aşağıdadır: portenin alt kısmında ve onun altındaki kısa ek çizgilerde."
     },
     {
       "en": "Count ledger lines down from the staff: one, two, three. Each line or space further down is the next letter down.",
@@ -53,7 +53,7 @@
   "safety": ["Ç", "G1"],
   "prerequisites": [],
   "selfCheck": [
-    { "en": "I found each note from the staff, not from the TAB.", "tr": "Her notayı tabdan değil porteden buldum." },
+    { "en": "I found each note from the staff, not from the TAB.", "tr": "Her notayı tab'dan değil porteden buldum." },
     { "en": "I counted ledger lines down from the staff instead of guessing.", "tr": "Ek çizgileri tahmin etmek yerine porteden aşağı doğru saydım." },
     { "en": "My line matched the reference at the slow tempo.", "tr": "Dizim yavaş tempoda referansla aynıydı." }
   ],

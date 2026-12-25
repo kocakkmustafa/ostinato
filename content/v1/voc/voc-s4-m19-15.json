@@ -15,11 +15,11 @@
     },
     {
       "en": "Many türküler use uneven meters, such as 7/8 or 9/8, and pitches between the piano's half steps. This lesson uses an even 2/4 meter and a scale the app can measure.",
-      "tr": "Birçok türkü 7/8 ya da 9/8 gibi aksak usuller ve piyanonun yarım sesleri arasında kalan perdeler kullanır. Bu ders düz bir 2/4 ve uygulamanın ölçebildiği bir dizi kullanır."
+      "tr": "Birçok türkü 7/8 ya da 9/8 gibi aksak usuller ve piyanonun yarım sesleri arasında kalan perdeler kullanır. Bu ders düz bir 2/4 ve uygulamanın ölçebildiği bir gam kullanır."
     },
     {
       "en": "The scale is like natural minor with a lowered second step: 1-♭2-♭3-4-5. The half step from 1 to ♭2 gives the tune its colour; keep ♭2 close to 1.",
-      "tr": "Dizi, ikinci basamağı pesleştirilmiş doğal minör gibidir: 1-♭2-♭3-4-5. 1'den ♭2'ye yarım ses ezgiye rengini verir; ♭2'yi 1'e yakın tut."
+      "tr": "Gam, ikinci basamağı pesleştirilmiş doğal minör gibidir: 1-♭2-♭3-4-5. 1'den ♭2'ye yarım ses ezgiye rengini verir; ♭2'yi 1'e yakın tut."
     },
     {
       "en": "The eight bars in this lesson are an original study in that style. Phrase 1 climbs to 5 and rests on 4; phrase 2 walks down, dips to ♭7 below 1 and closes on 1.",
@@ -36,8 +36,8 @@
       "S"
     ],
     "brief": {
-      "en": "The study in your comfortable range, soft synthesized voice, at ♩=72 and ♩=50, over an original accompaniment with a drum pattern in 2/4. Headphones recommended.",
-      "tr": "Etüt rahat menzilinde, yumuşak sentez ses, ♩=72 ve ♩=50; 2/4'lük davul kalıbıyla özgün eşlikle. Kulaklık önerilir."
+      "en": "The study in your comfortable range, soft synthesized voice, at ♩=72 and ♩=52, over an original accompaniment with a drum pattern in 2/4. Headphones recommended.",
+      "tr": "Etüt rahat menzilinde, yumuşak sentez ses, ♩=72 ve ♩=52; 2/4'lük davul kalıbıyla özgün eşlikle. Kulaklık önerilir."
     }
   },
   "practice": {
@@ -102,8 +102,8 @@
         "tr": "Doğru, ama sekizliklerde erken."
       },
       "fix": {
-        "en": "The eighths are rushing. Say 'la-la' twice per click at ♩=50, then sing the bar.",
-        "tr": "Sekizlikler acele ediyor. ♩=50'de her klike iki kez 'la-la' de, sonra ölçüyü söyle."
+        "en": "The eighths are rushing. Say 'la-la' once per click at ♩=52, then sing the bar.",
+        "tr": "Sekizlikler acele ediyor. ♩=52'de her klikte bir kez 'la-la' de, sonra ölçüyü söyle."
       }
     },
     {
@@ -112,14 +112,14 @@
         "tr": "Duyamadım."
       },
       "fix": {
-        "en": "Find a quieter spot, keep the phone close and use headphones for the accompaniment.",
-        "tr": "Daha sessiz bir yer bul, telefonu yakın tut ve eşlik için kulaklık kullan."
+        "en": "Find a quieter spot, keep the phone close and sing without headphones.",
+        "tr": "Daha sessiz bir yer bul, telefonu yakın tut ve kulaklıksız söyle."
       }
     }
   ],
   "adaptation": {
-    "en": "Sing phrase 1 alone at ♩=50, then add phrase 2.",
-    "tr": "1. cümleyi tek başına ♩=50'de söyle, sonra 2. cümleyi ekle."
+    "en": "Sing phrase 1 alone at ♩=52, then add phrase 2.",
+    "tr": "1. cümleyi tek başına ♩=52'de söyle, sonra 2. cümleyi ekle."
   },
   "minutes": 12,
   "expertPending": true

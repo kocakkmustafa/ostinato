@@ -15,7 +15,7 @@
     },
     {
       "en": "Sing 1-3-5-8-9-8-5-3-1 at ♩=76, one note per click, and hold the last 1 for two clicks. Sing the line twice.",
-      "tr": "1-3-5-8-9-8-5-3-1'i ♩=76'da söyle, her klike bir nota; son 1'i iki klik tut. Diziyi iki kez söyle."
+      "tr": "1-3-5-8-9-8-5-3-1'i ♩=76'da söyle, her kliğe bir nota; son 1'i iki klik tut. Diziyi iki kez söyle."
     },
     {
       "en": "If a note is not easy, leave it out and end the exercise there. That does not count as a different note.",
@@ -53,8 +53,8 @@
       "A5"
     ],
     "task": {
-      "en": "Warm up, then after the count-in sing 1-3-5-8-9-8-5-3-1 at ♩=76, one note per click, and hold the last 1 for two clicks. Sing it twice. Sing in your own octave. If the voice cracks, rest a few breaths, then slide smaller, lighter and slower; after the second crack, no more slides today.",
-      "tr": "Isın, sonra giriş sayımından sonra 1-3-5-8-9-8-5-3-1'i ♩=76'da söyle, her klike bir nota; son 1'i iki klik tut. İki kez söyle. Kendi oktavında söyle. Ses çatlarsa birkaç nefes dinlen, sonra daha küçük, hafif ve yavaş kaydır; ikinci çatlamadan sonra bugün başka kaydırma yok."
+      "en": "Warm up, then after the count-in sing 1-3-5-8-9-8-5-3-1 at ♩=76, one note per click, and hold the last 1 for two clicks. Sing it twice. Sing in your own octave. If the voice cracks, rest a few breaths, then sing softer, lighter and slower; after the second crack, stop this exercise for today.",
+      "tr": "Isın, sonra giriş sayımından sonra 1-3-5-8-9-8-5-3-1'i ♩=76'da söyle, her kliğe bir nota; son 1'i iki klik tut. İki kez söyle. Kendi oktavında söyle. Ses çatlarsa birkaç nefes dinlen, sonra daha yumuşak, hafif ve yavaş söyle; ikinci çatlamadan sonra bu alıştırmayı bugünlük bırak."
     },
     "sequence": "1-3-5-8 | 9-8-5-3 | 1:h hr | ×2",
     "tempo": {
@@ -100,8 +100,8 @@
         "tr": "Duyamadım."
       },
       "fix": {
-        "en": "Turn the click down or use headphones so the microphone hears only your voice.",
-        "tr": "Kliği kıs ya da kulaklık tak; mikrofon yalnız sesini duysun."
+        "en": "Find a quieter spot, keep the phone close and sing without headphones.",
+        "tr": "Daha sessiz bir yer bul, telefonu yakın tut ve kulaklıksız söyle."
       }
     }
   ],

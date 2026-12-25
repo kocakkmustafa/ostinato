@@ -50,7 +50,7 @@
   "prerequisites": [],
   "selfCheck": [
     { "en": "Two notes fitted inside every click.", "tr": "Her kliğin içine iki nota sığdı." },
-    { "en": "I did not speed up or slow down.", "tr": "Hızlanmadım ya da yavaşlamadım." },
+    { "en": "I did not speed up or slow down.", "tr": "Ne hızlandım ne de yavaşladım." },
     { "en": "My line matched the reference at the slow tempo.", "tr": "Dizim yavaş tempoda referansla aynıydı." }
   ],
   "commonErrors": [
@@ -70,8 +70,8 @@
     }
   ],
   "adaptation": {
-    "en": "Clap the eighths on one repeated sound first, then play them on the guitar at ♩=40.",
-    "tr": "Önce sekizlikleri tek bir sesle alkışla, sonra gitarda ♩=40'ta çal."
+    "en": "Clap the eighths first, then play them on the guitar at ♩=40.",
+    "tr": "Önce sekizlikleri alkışla, sonra gitarda ♩=40'ta çal."
   },
   "legacy": "V: guitar.journey.reading.quarters_eighths",
   "minutes": 10,

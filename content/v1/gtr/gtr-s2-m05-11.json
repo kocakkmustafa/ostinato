@@ -19,8 +19,8 @@
       "tr": "Am ile E aynı parmak biçimidir, aralarında bir tel vardır. E için bütün biçimi bir tel yukarı, tavana doğru taşı."
     },
     {
-      "en": "Dm to Am: the shape moves one string toward the ceiling, and finger 1 stays at fret 1.",
-      "tr": "Dm'den Am'ye: biçim bir tel yukarı, tavana doğru kayar; 1. parmak 1. perdede kalır."
+      "en": "Dm to Am: every finger moves one string toward the ceiling. Fingers 1 and 2 keep their frets; finger 3 goes from fret 3 to fret 2.",
+      "tr": "Dm'den Am'ye: her parmak bir tel yukarı, tavana doğru gider. 1. ve 2. parmak kendi perdesinde kalır; 3. parmak 3. perdeden 2. perdeye geçer."
     }
   ],
   "referenceAudio": {
@@ -67,14 +67,14 @@
     {
       "error": { "en": "Couldn't hear.", "tr": "Duyamadım." },
       "fix": {
-        "en": "Use headphones or lower the accompaniment, and strum a little firmer.",
-        "tr": "Kulaklık kullan ya da eşliğin sesini kıs ve biraz daha net vur."
+        "en": "Strum a little firmer and keep the phone about one metre away.",
+        "tr": "Biraz daha net vur ve telefonu yaklaşık bir metre uzakta tut."
       }
     }
   ],
   "adaptation": {
     "en": "Play at ♩=50 with two strums per bar on beats 1 and 3.",
-    "tr": "♩=50'de ölçü başına 1. ve 3. vuruşta iki vuruşla çal."
+    "tr": "♩=50'de akoru ölçü başına 1. ve 3. vuruşta olmak üzere iki kez tara."
   },
   "minutes": 12,
   "expertPending": true

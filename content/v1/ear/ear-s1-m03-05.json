@@ -48,14 +48,14 @@
   ],
   "commonErrors": [
     {
-      "error": { "en": "On time, but late after the dotted half note.", "tr": "Zamanında, ama noktalı ikilikten sonra geç." },
+      "error": { "en": "Correct, but late after the dotted half note.", "tr": "Doğru, ama noktalı ikilikten sonra geç." },
       "fix": {
         "en": "You may be counting to four; in 3/4 the count goes '3, 1'.",
         "tr": "Dörde kadar sayıyor olabilirsin; 3/4'te sayım '3, 1' diye sürer."
       }
     },
     {
-      "error": { "en": "On time, but late on the second eighth.", "tr": "Zamanında, ama ikinci sekizlikte geç." },
+      "error": { "en": "Correct, but late on the second eighth.", "tr": "Doğru, ama ikinci sekizlikte geç." },
       "fix": {
         "en": "Say 'and' out loud and clap on it; it sits exactly halfway between two clicks.",
         "tr": "'Ve'yi yüksek sesle söyle ve üstüne alkışla; tam iki klik arasının ortasındadır."

@@ -7,12 +7,12 @@
   },
   "explanation": [
     {
-      "en": "This checkpoint opens the next module.",
-      "tr": "Bu geçiş sonraki modülü açar."
+      "en": "This checkpoint opens the track test.",
+      "tr": "Bu geçiş kol testini açar."
     },
     {
       "en": "The piece has three eight-bar sections. Section A (bars 1–8) stays in the 5th-fret box with bends and legato. The chords are Am, F, G, Am, twice.",
-      "tr": "Parça üç sekiz ölçülük bölümden oluşur. A bölümü (1–8. ölçüler) bend ve legatoyla 5. perde kutusunda kalır. Akorlar iki kez Am, F, G, Am."
+      "tr": "Parça, her biri sekiz ölçülük üç bölümden oluşur. A bölümü (1–8. ölçüler) bend ve legatoyla 5. perde kutusunda kalır. Akorlar iki kez Am, F, G, Am."
     },
     {
       "en": "Section B (bars 9–16) slides into the 7th-fret box on string 3, climbs to D5 and slides back down in bar 15. Bar 16 is a full bar of rest.",
@@ -47,8 +47,8 @@
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "Level 4 note and timing accuracy at ♩=84, and each bend settles within ±25 cents of its target.",
-        "tr": "♩=84'te Seviye 4 nota ve zamanlama ölçütü; her bend hedefinin ±25 cent içine oturur."
+        "en": "Level 4 note and timing accuracy at ♩=84, and each bend reaches its target pitch. You judge the pitch of the bends by ear; the app does not measure it.",
+        "tr": "♩=84'te Seviye 4 nota ve zamanlama ölçütü; her bend hedef sesine ulaşır. Bend'lerin sesine kulağınla sen karar verirsin; uygulama onu ölçmez."
       }
     }
   },
@@ -80,8 +80,8 @@
     }
   ],
   "adaptation": {
-    "en": "Play each eight-bar section on its own at ♩=60 with the backing looped, then join them at ♩=84.",
-    "tr": "Her sekiz ölçülük bölümü ♩=60'ta, eşliği döngüleyerek tek başına çal, sonra ♩=84'te birleştir."
+    "en": "Play each eight-bar section on its own at ♩=60, then join them at ♩=84.",
+    "tr": "Her sekiz ölçülük bölümü ♩=60'ta tek başına çal, sonra ♩=84'te birleştir."
   },
   "minutes": 20,
   "expertPending": true

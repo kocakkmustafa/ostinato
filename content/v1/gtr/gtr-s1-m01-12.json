@@ -87,7 +87,7 @@
       },
       "fix": {
         "en": "Press fret 5 just behind the fifth fret wire, counted from the nut.",
-        "tr": "5. perdeye, nuttan saydığın beşinci perde telinin hemen gerisine bas."
+        "tr": "5. perdeye, üst eşikten saydığın beşinci perde telinin hemen gerisine bas."
       }
     },
     {
@@ -96,8 +96,8 @@
         "tr": "Farklı nota: 5. perde yerine açık telin adı."
       },
       "fix": {
-        "en": "Fret 5 sounds the same as the next open string up. Press it, then compare.",
-        "tr": "5. perde, sıradaki daha tiz açık telle aynı sesi verir. Bas, sonra karşılaştır."
+        "en": "Fret 5 sounds the same as the next open string up; on string 3, that is fret 4. Press it, then compare.",
+        "tr": "5. perde, sıradaki daha tiz açık telle aynı sesi verir; 3. telde bu 4. perdedir. Bas, sonra karşılaştır."
       }
     }
   ],

@@ -50,17 +50,17 @@
   "prerequisites": [],
   "selfCheck": [
     { "en": "My thumb played string 5 on beats 1 and 3 and string 4 on beats 2 and 4.", "tr": "Başparmağım 1. ve 3. vuruşta 5. teli, 2. ve 4. vuruşta 4. teli çaldı." },
-    { "en": "I did not speed up or slow down.", "tr": "Hızlanmadım ya da yavaşlamadım." },
+    { "en": "I did not speed up or slow down.", "tr": "Ne hızlandım ne de yavaşladım." },
     { "en": "My line matched the reference at the slow tempo.", "tr": "Dizim yavaş tempoda referansla aynıydı." }
   ],
   "commonErrors": [
     {
       "error": { "en": "Different note: E3 heard on a beat that needs C3.", "tr": "Farklı nota: Do3 beklenen vuruşta Mi3 duyuldu." },
-      "fix": { "en": "The thumb landed one string too high. Rest it on string 5 just before beat 1 of each bar.", "tr": "Başparmak bir tel yukarı düştü. Her ölçünün 1. vuruşundan hemen önce onu 5. tele dayandır." }
+      "fix": { "en": "The thumb landed one string too high. Rest it on string 5 just before beat 1 of each bar.", "tr": "Başparmak bir ince tele düştü. Her ölçünün 1. vuruşundan hemen önce onu 5. tele dayandır." }
     },
     {
       "error": { "en": "Correct, but early.", "tr": "Doğru, ama erken." },
-      "fix": { "en": "The thumb rushes on beats 2 and 4. Let each bass note ring until the next click.", "tr": "Başparmak 2. ve 4. vuruşta acele ediyor. Her bas notası bir sonraki klike kadar çalsın." }
+      "fix": { "en": "The thumb rushes on beats 2 and 4. Let each bass note ring until the next click.", "tr": "Başparmak 2. ve 4. vuruşta acele ediyor. Her bas notası bir sonraki kliğe kadar çalsın." }
     }
   ],
   "adaptation": {

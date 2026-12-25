@@ -64,8 +64,8 @@
     }
   ],
   "adaptation": {
-    "en": "Use the 'first note shown' option: the screen shows where the first note is.",
-    "tr": "'İlk nota gösterilsin' seçeneğini kullan: ekran ilk notanın yerini gösterir."
+    "en": "Say the name of the first note in each recording, or ask the player to name it.",
+    "tr": "Her kayıtta ilk notanın adını söyle ya da çalan kişiden adını söylemesini iste."
   },
   "minutes": 12,
   "expertPending": true

@@ -45,8 +45,8 @@
       "A0"
     ],
     "task": {
-      "en": "Hear the two notes and choose: major second, major third or perfect fifth. If your answer differs, “your answer” and “correct” appear side by side; listen to both.",
-      "tr": "İki notayı dinle ve seç: büyük ikili mi, büyük üçlü mü, tam beşli mi? Cevabın farklıysa ekranda “senin cevabın” ve “doğrusu” yan yana çıkar; ikisini de dinle."
+      "en": "Hear the two notes and choose: major second, major third or perfect fifth. If your answer differs, “your answer” and “expected” appear side by side; listen to both.",
+      "tr": "İki notayı dinle ve seç: büyük ikili mi, büyük üçlü mü, tam beşli mi? Cevabın farklıysa ekranda “senin cevabın” ve “beklenen” yan yana çıkar; ikisini de dinle."
     },
     "pass": {
       "levelDefault": true,
@@ -82,7 +82,7 @@
       },
       "fix": {
         "en": "Step through it: do-re is one step. Only if you need a second step is it M3.",
-        "tr": "Basamakla: do-re tek adımdır. İkinci bir adım gerekiyorsa ancak o zaman B3'tür."
+        "tr": "Basamak basamak söyle: do-re tek basamaktır. İkinci bir basamak gerekiyorsa ancak o zaman B3'tür."
       }
     },
     {

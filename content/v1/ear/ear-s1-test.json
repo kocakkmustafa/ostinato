@@ -50,7 +50,7 @@
         "goBack": ["ear-s1-m01-02"],
         "title": {
           "en": "Pulse: 8 claps at ♩=60, 80 and 100",
-          "tr": "Nabız: ♩=60, 80 ve 100'de 8 alkış"
+          "tr": "Vuruş: ♩=60, 80 ve 100'de 8 alkış"
         },
         "kind": "clap",
         "sequence": "4/4: q q q q | q q q q",
@@ -64,7 +64,7 @@
         "goBack": ["ear-s1-m01-05"],
         "title": {
           "en": "Pulse: a new four-bar rhythm at ♩=70",
-          "tr": "Nabız: ♩=70'te yeni dört ölçülük ritim"
+          "tr": "Vuruş: ♩=70'te yeni dört ölçülük ritim"
         },
         "kind": "clap",
         "clap": {
@@ -87,7 +87,7 @@
         "goBack": ["ear-s1-m02-01", "ear-s1-m02-03"],
         "title": {
           "en": "Pitch: high or low and contour",
-          "tr": "Perde: tiz/pes ve kontur"
+          "tr": "Perde: yüksek-alçak ve kontur"
         },
         "kind": "drill",
         "drill": {
@@ -202,8 +202,8 @@
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "Each part passes on its own. Pulse and rhythm reading: Level 1 timing. Pitch: at least 8 of 10 questions, and at least 5 of 6 sung notes within 50 cents (or the on-screen alternative). Note reading: at least 18 of 20, each within 3 seconds.",
-        "tr": "Her bölüm kendi başına geçer. Vuruş ve ritim okuma: Seviye 1 zamanlama ölçütü. Perde: 10 sorunun en az 8'i ve söylenen 6 notanın en az 5'i 50 cent içinde (ya da ekrandaki alternatif). Nota okuma: 20 notanın en az 18'i, her biri 3 saniye içinde."
+        "en": "Each part passes on its own. Pulse and rhythm reading: Level 1 timing. Pitch: at least 8 of 10 questions, and at least 5 of 6 in the on-screen 'Same or different?' set; singing is your own check. Note reading: at least 16 of 20.",
+        "tr": "Her bölüm kendi başına geçer. Vuruş ve ritim okuma: Seviye 1 zamanlama ölçütü. Perde: 10 sorunun en az 8'i ve ekrandaki 'Aynı mı farklı mı?' setinde 6 sorunun en az 5'i; söylemeyi kendin kontrol edersin. Nota okuma: 20 notanın en az 16'sı."
       }
     }
   },
@@ -213,7 +213,7 @@
   "selfCheck": [],
   "commonErrors": [
     {
-      "error": { "en": "On time, but early at ♩=60.", "tr": "Zamanında, ama ♩=60'ta erken." },
+      "error": { "en": "Correct, but early at ♩=60.", "tr": "Doğru, ama ♩=60'ta erken." },
       "fix": {
         "en": "Slow tempos invite rushing. Count '1-and' inside each beat and clap on the number.",
         "tr": "Yavaş tempo acele ettirir. Her vuruşun içinde '1-ve' say ve sayıda alkışla."

@@ -147,6 +147,24 @@ void main() {
         }
         final take = (await r.seal())!;
         expect(take.lengthSync(), 44 + 48000 * 2);
+        expect(r.cut, isTrue, reason: 'the result screen says it');
+        // The next run starts without it, and one that just fits is whole.
+        await r.reset();
+        expect(r.cut, isFalse);
+        for (var i = 0; i < 10; i++) {
+          r.add(chunkOf(4800));
+        }
+        expect(r.cut, isFalse);
+        r.add(chunkOf(1));
+        expect(r.cut, isTrue);
+        // A pause drops the beginning; what follows is counted anew.
+        await r.discard();
+        r.add(chunkOf(48000));
+        expect(r.cut, isFalse);
+        r.enabled = false;
+        await r.reset();
+        r.add(chunkOf(48001));
+        expect(r.cut, isFalse, reason: 'nothing is kept while it is off');
         r.dispose();
         // dispose() deletes the take with real file IO; waiting here keeps
         // that delete from racing tearDown's removal of the folder (OST-147:

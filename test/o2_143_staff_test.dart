@@ -135,7 +135,7 @@ void main() {
       () {
         final reads = RegExp(
           r'\bstaff\b|bottom number|[Kk]eep reading the page'
-          r'|score and fingering on screen',
+          r'|melody on screen is an Ostinato edition',
         );
         expect([
           for (final id in catalog.orderedIds)
@@ -284,7 +284,7 @@ void main() {
           'F♯4@1.0:sharp',
           'C♯4@2.0:sharp',
           'G♯3@1.0:sharp B♭3@3.0:flat',
-          'B♭3@0.0:flat G♯3@2.0:sharp',
+          'B♭3@0.0:flat B3@2.0:natural',
           // "In bar 7, C4 is natural".
           'E♭4@1.0:flat',
           'B♭3@0.0:flat G♯3@2.0:sharp',

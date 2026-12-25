@@ -10,6 +10,7 @@
 import 'dart:async';
 
 import 'package:flutter/widgets.dart';
+import 'package:ostinato/app/app_translation_catalog.dart';
 import 'package:ostinato/app/onboarding_store.dart';
 import 'package:ostinato/app/trial_build.dart';
 import 'package:ostinato/main.dart' as production;
@@ -20,6 +21,7 @@ import 'panel.dart';
 Future<void> main() async {
   if (!ostinatoTrialBuild) return production.main();
   WidgetsFlutterBinding.ensureInitialized();
+  AppTranslationsDelegate.trialCourseCatalogs = const {'voc', 'pno'};
   // The welcome is looked at in the normal build.
   await const FileOnboardingStore().markComplete();
   unawaited(production.startOstinato(startAccount: closedAccount));

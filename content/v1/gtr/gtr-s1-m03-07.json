@@ -46,7 +46,7 @@
   "prerequisites": [],
   "selfCheck": [
     { "en": "Every strum was a short \"chk\" with no ringing note.", "tr": "Her vuruş çınlayan nota olmadan kısa bir \"çık\" oldu." },
-    { "en": "I did not speed up or slow down.", "tr": "Hızlanmadım ya da yavaşlamadım." },
+    { "en": "I did not speed up or slow down.", "tr": "Ne hızlandım ne de yavaşladım." },
     { "en": "My strumming matched the reference at the slow tempo.", "tr": "Vuruşum yavaş tempoda referansla aynıydı." }
   ],
   "commonErrors": [

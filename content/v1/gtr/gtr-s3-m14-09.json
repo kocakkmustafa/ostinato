@@ -34,8 +34,8 @@
     "measurement": ["D", "M"],
     "engineSteps": ["A4"],
     "task": {
-      "en": "Part 1: hear 10 chords and choose major, minor or seventh. If your answer differs, “your answer” and “correct” appear side by side; listen to both. Part 2: play 4 chords on A, D or E in their open shapes and say whether each one is major, minor or seventh.",
-      "tr": "1. bölüm: 10 akoru dinle ve majör, minör ya da yedili seç. Cevabın farklıysa ekranda “senin cevabın” ve “doğrusu” yan yana çıkar; ikisini de dinle. 2. bölüm: A, D ya da E üstünde 4 akoru açık şekliyle çal ve her biri için majör, minör ya da yedili de."
+      "en": "Part 1: hear 10 chords and choose major, minor or seventh. If your answer differs, “your answer” and “expected” appear side by side; listen to both. Part 2: play 4 chords on A, D or E in their open shapes and say whether each one is major, minor or seventh.",
+      "tr": "1. bölüm: 10 akoru dinle ve majör, minör ya da yedili seç. Cevabın farklıysa ekranda “senin cevabın” ve “beklenen” yan yana çıkar; ikisini de dinle. 2. bölüm: A, D ya da E üstünde 4 akoru açık şekliyle çal ve her biri için majör, minör ya da yedili de."
     },
     "pass": { "levelDefault": true, "minCorrect": 9 },
     "drill": {
@@ -70,8 +70,8 @@
     {
       "error": { "en": "Different chord: major heard, minor expected.", "tr": "Farklı akor: minör beklenirken majör duyuldu." },
       "fix": {
-        "en": "The third is one fret too high. In Am, Dm and Em, check the finger that makes the minor third.",
-        "tr": "Üçlü bir perde yüksek. Am, Dm ve Em'de minör üçlüyü yapan parmağı kontrol et."
+        "en": "The third is one fret too high. In Am and Dm, check the finger that makes the minor third. In Em, leave string 3 open.",
+        "tr": "Üçlü bir perde yüksek. Am ve Dm'de küçük üçlüyü yapan parmağı kontrol et. Em'de 3. teli açık bırak."
       }
     }
   ],

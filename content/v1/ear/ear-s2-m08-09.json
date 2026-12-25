@@ -41,8 +41,8 @@
       "A0"
     ],
     "task": {
-      "en": "Hear the cadence and the three notes, then place notes 2 and 3 on the staff. Every note is do, mi or sol. Eight dictations. If your answer differs, “your answer” and “correct” appear side by side; listen to both.",
-      "tr": "Kadansı ve üç notayı dinle, sonra 2. ve 3. notayı porteye yerleştir. Her nota do, mi ya da sol'dür. Sekiz dikte. Cevabın farklıysa ekranda “senin cevabın” ve “doğrusu” yan yana çıkar; ikisini de dinle."
+      "en": "Hear the cadence and the three notes, then place notes 2 and 3 on the staff. Every note is do, mi or sol. Eight dictations. If your answer differs, “your answer” and “expected” appear side by side; listen to both.",
+      "tr": "Kadansı ve üç notayı dinle, sonra 2. ve 3. notayı porteye yerleştir. Her nota do, mi ya da sol'dür. Sekiz dikte. Cevabın farklıysa ekranda “senin cevabın” ve “beklenen” yan yana çıkar; ikisini de dinle."
     },
     "pass": {
       "levelDefault": false,

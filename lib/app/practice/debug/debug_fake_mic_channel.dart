@@ -47,6 +47,10 @@ enum FakeMicMode {
   /// Note `i % 8 == 2` a whole tone up (different note), `i % 8 == 5` not
   /// played (couldn't hear), the rest as written.
   mixed,
+
+  /// Every second note not played, the rest as written: too little for a
+  /// result (O2-070).
+  half,
 }
 
 /// What the simulated player plays once the click stream starts.
@@ -318,6 +322,7 @@ final class DebugFakeMicChannel
           if (i % 8 == 2) midi = expected + 2;
           if (i % 8 == 5) midi = null;
         }
+        if (mode == FakeMicMode.half && i.isOdd) midi = null;
         final next = e.index + 1 < events.length
             ? events[e.index + 1].startBeat
             : e.startBeat + e.durationBeats;

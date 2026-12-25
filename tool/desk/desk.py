@@ -5,6 +5,9 @@
   desk.py judge --android emulator-5554 --ios <simulator id> --out <new folder>   O2-145, O2-168
   desk.py piano --android emulator-5554 --ios <simulator id> --out <new folder>   O2-165
   desk.py voice --data vocadito.zip --out <new folder>                            O2-157, no device
+  desk.py runs --android emulator-5554 --ios <simulator id> --out <new folder>    O2-067, O2-065
+  desk.py heard --android emulator-5554 --ios <simulator id> --out <new folder>   O2-070
+  desk.py guitar --android emulator-5554 --ios <simulator id> --out <new folder>  O2-079, 096, 143, by hand
   desk.py trial --android emulator-5554 --ios <simulator id> --out <new folder>   O2-155, 158, 162, 164
 
 It builds (or takes a package: --app <part>=<path>), installs, starts, follows the log and holds the
@@ -12,7 +15,8 @@ numbers against the limits that stand beside each measurement; it has no limit o
 is <new folder>/RESULT.md. README.md: parts, what is changed for a build and put back, what each round
 cannot show. Stdlib only.
 
-Exit: 0 = every part passed, 1 = a limit or an answer failed, 2 = something was not measured,
+Exit: 0 = every part that gives a verdict passed (RESULT.md names in its first lines what gave none
+and which system was not tried), 1 = a limit or an answer failed, 2 = something was not measured,
 3 = complete, but nothing with a verdict, 4 = the Mac was too busy: the number does not count.
 """
 import argparse
@@ -23,10 +27,12 @@ import os
 import plistlib
 import re
 import shutil
+import signal
 import subprocess
 import sys
 import threading
 import time
+import traceback
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -39,6 +45,8 @@ WORD = {PASS: "PASSED", FAIL: "FAILED", INCOMPLETE: "NOT MEASURED", NO_VERDICT: 
         BUSY: "DOES NOT COUNT, the Mac was too busy"}
 APK = "build/app/outputs/flutter-apk/app-{}.apk"
 VOCADITO = "e0d6b99d3f9c594afe5ae5c4d7bdacebe569e53b809e90b89d1c771c4f9990e3"  # vocadito 1.0, Zenodo 5578807
+# The same recordings after prep.py: `prepared()` below. 40 recordings, 2237 notes.
+PREPARED = "51cd780b596c3decf70aa740bb8a0c4c17578b80061e130ea9e1c8c3574103b1"
 RUNNER = "build/ios/iphonesimulator/Runner.app"
 
 
@@ -83,6 +91,12 @@ PARTS = {
                    ("OSTINATO_RUST_JUDGE=true",) + FAKE)],
     "piano": [Part("android-piano", "android", "debug", "tool/piano_pilot_probe.dart"),
               Part("ios-piano", "ios", "debug", "tool/piano_pilot_probe.dart", keyboard=True)],
+    "runs": [Part("android-runs", "android", "debug", "tool/practice_runs/app.dart"),
+             Part("ios-runs", "ios", "debug", "tool/practice_runs/app.dart")],
+    "heard": [Part("android-heard", "android", "debug", "tool/heard_check/app.dart", FAKE),
+              Part("ios-heard", "ios", "debug", "tool/heard_check/app.dart", FAKE)],
+    "guitar": [Part("android-guitar", "android", "debug", "tool/guitar/app.dart", FAKE),
+               Part("ios-guitar", "ios", "debug", "tool/guitar/app.dart", FAKE)],
     "trial": [Part("android-trial", "android", "debug", "tool/course_trial/app.dart",
                    ("OSTINATO_COURSE_TRIAL=true",), lessons=True),
               Part("ios-trial", "ios", "debug", "tool/course_trial/app.dart",
@@ -94,6 +108,9 @@ ENDS = {
     "lesson": (r'OSTINATO_LESSON \{"k":"(end|failed)"', 1800),
     "new": (r'OSTINATO_LESSON \{"k":"(end|failed)"', 1800),
     "piano": (r"PIANO_PILOT DONE passed=\d+ failed=\d+", 1500),
+    "runs": (r'OSTINATO_RUNS \{"k":"(end|failed)"', 900),
+    "heard": (r'OSTINATO_HEARD \{"k":"(end|failed)"', 900),
+    "guitar": (r'OSTINATO_GUITAR \{"k":"ready"', 300),
     "trial": (r'OSTINATO_TRIAL \{"k":"ready"', 300),
 }
 
@@ -150,29 +167,11 @@ def dirty():
     return sh("git", "status", "--porcelain", cwd=ROOT).strip()
 
 
-def with_lessons(spec):
-    """pubspec.yaml with the lessons and words of the closed courses."""
-    folder = "    - content/v1/ear/\n"
-    words = re.compile(r"    - path: (assets/l10n/[\w-]+)\.ear\.json\n      transformers:\n        - package: l10n_compact\n")
-    if spec.count(folder) != 1 or not words.search(spec):
-        raise Stop("pubspec.yaml: the place for the lessons was not found")
-    spec = spec.replace(folder, folder + "    - content/v1/voc/\n    - content/v1/pno/\n")
-    return words.sub(lambda m: m[0] + "".join(m[0].replace(".ear.json", f".{c}.json") for c in ("voc", "pno")), spec)
-
-
-@contextlib.contextmanager
-def changed_spec(part):
-    """The file is put back byte for byte, whatever happens in between."""
-    if not part.lessons:
-        yield
-        return
-    file = ROOT / "pubspec.yaml"
-    before = file.read_bytes()
-    try:
-        file.write_bytes(with_lessons(before.decode()).encode())
-        yield
-    finally:
-        file.write_bytes(before)
+def unprepared(root=ROOT):
+    """What git does not hold and every build needs; without it the build stops only after minutes."""
+    needs = ((".dart_tool/package_config.json", "flutter pub get --enforce-lockfile"),
+             ("assets/models/pose_landmarker_full.v1.task", "tool/fetch_pose_model.sh"))
+    return [command for file, command in needs if not (root / file).exists()]
 
 
 def queue():
@@ -206,6 +205,8 @@ def build(part, device, out):
         raise Stop(f"{free:.0f} GB free, a full build needs {LEAST_DISK_GB}: make room, or give --app {part.name}=<package>")
     if left := dirty():
         raise Stop(f"the worktree is not clean, the package would not be the commit:\n{left}")
+    if missing := unprepared():
+        raise Stop("a fresh worktree has to be prepared once, run here: " + " && ".join(missing))
     abi = None
     if part.system == "android":
         cpu = sh("adb", "-s", device, "shell", "getprop", "ro.product.cpu.abi").strip()
@@ -213,23 +214,32 @@ def build(part, device, out):
         if abi is None:
             raise Stop(f"emulator with an unknown processor: {cpu}")
     made = ROOT / (APK.format(part.mode) if part.system == "android" else RUNNER)
-    began = time.time()
+    # The file is changed only once the house's door has let the build in, and by a process of its
+    # own: it puts the file back also when this script or its terminal is closed.
+    helper = [sys.executable, str(ROOT / "tool/desk/lessons.py")] if part.lessons else []
     print(f"  building {part.name} ({part.mode})", flush=True)
-    with open(out / f"{part.name}-build.log", "wb") as log, changed_spec(part):
-        code = subprocess.run(queue() + build_command(part, abi), cwd=ROOT, stdout=log, stderr=subprocess.STDOUT).returncode
+    told = out / f"{part.name}-build.log"
+    with open(told, "wb") as log:
+        code = subprocess.run(queue() + helper + build_command(part, abi), cwd=ROOT, stdout=log, stderr=subprocess.STDOUT).returncode
     if part.system == "android":
         stop_gradle()
     if left := dirty():
         raise Stop(f"the build changed the worktree:\n{left}")
     program = made / "Frameworks/App.framework/App" if part.system == "ios" else made
-    if code or not program.exists() or program.stat().st_mtime < began:
+    # Not the time of the file: Flutter leaves a package alone that is already up to date.
+    if code or not program.exists() or "Built " not in told.read_text(encoding="utf-8", errors="replace"):
         raise Stop(f"the build failed ({code}): {part.name}-build.log")
     return made
 
 
 def digest(app):
-    file = app / "Frameworks/App.framework/App" if app.is_dir() else app
-    return hashlib.sha256(file.read_bytes()).hexdigest()
+    """Of an iOS app every file: in a debug build the Dart code is not in `App`, which is always the same."""
+    if not app.is_dir():
+        return hashlib.sha256(app.read_bytes()).hexdigest()
+    all_ = hashlib.sha256()
+    for file in sorted(f for f in app.rglob("*") if f.is_file()):
+        all_.update(f"{file.relative_to(app)}\0{hashlib.sha256(file.read_bytes()).hexdigest()}\n".encode())
+    return all_.hexdigest()
 
 
 def allow_keyboard(app, out):
@@ -262,27 +272,47 @@ class Android:
             sh(*self.adb, "uninstall", PACKAGE)
         sh(*self.adb, "install", app, timeout=600)
         sh(*self.adb, "logcat", "-G", "16M")
-        sh(*self.adb, "shell", "svc", "power", "stayon", "true")
 
     @contextlib.contextmanager
     def started(self, log):
+        awake = sh(*self.adb, "shell", "settings", "get", "global", "stay_on_while_plugged_in").strip()
         sh(*self.adb, "logcat", "-c")
-        sh(*self.adb, "shell", "am", "start", "-W", "-n", f"{PACKAGE}/.MainActivity")
 
         def text():
             now = sh(*self.adb, "logcat", "-d", "-v", "epoch", "-s", "flutter")
             log.write_text(now, encoding="utf-8")
             return now
-        yield text
+        try:
+            sh(*self.adb, "shell", "svc", "power", "stayon", "true")
+            sh(*self.adb, "shell", "am", "start", "-W", "-n", f"{PACKAGE}/.MainActivity")
+            yield text
+        finally:  # also after a failure: the app may hold the microphone
+            self.stop()
+            subprocess.run([*self.adb, "shell", "settings", "put", "global", "stay_on_while_plugged_in",
+                            awake if awake.isdigit() else "0"], capture_output=True)
 
     def alive(self):
         return subprocess.run([*self.adb, "shell", "pidof", PACKAGE], capture_output=True).returncode == 0
+
+    def allow_microphone(self):
+        sh(*self.adb, "shell", "pm", "grant", PACKAGE, "android.permission.RECORD_AUDIO")
+
+    def leave(self):
+        sh(*self.adb, "shell", "input", "keyevent", "KEYCODE_HOME")
+
+    def facts(self):
+        """What STEPS 4 of O2-067 asks to be written down; no limit exists for it."""
+        shell = lambda *cmd: sh(*self.adb, "shell", *cmd)
+        first = lambda pattern, text: (re.search(pattern, text) or [None, "?"])[1]
+        return (f"{shell('nproc').strip()} cores, {first(r'MemTotal: *([0-9]+ kB)', shell('cat', '/proc/meminfo'))}; "
+                f"app {first(r'TOTAL(?: PSS:)? +([0-9]+)', shell('dumpsys', 'meminfo', PACKAGE))} kB, "
+                f"janky frames {first(r'Janky frames: *(.+)', shell('dumpsys', 'gfxinfo', PACKAGE)).strip()}")
 
     def picture(self, file):
         file.write_bytes(sh(*self.adb, "exec-out", "screencap", "-p", binary=True))
 
     def stop(self):
-        sh(*self.adb, "shell", "am", "force-stop", PACKAGE)
+        subprocess.run([*self.adb, "shell", "am", "force-stop", PACKAGE], capture_output=True)
 
     def open(self):
         sh(*self.adb, "shell", "am", "start", "-n", f"{PACKAGE}/.MainActivity")
@@ -321,6 +351,15 @@ class Ios:
     def alive(self):
         return self.console.poll() is None
 
+    def allow_microphone(self):
+        sh(*self.simctl, "privacy", self.id, "grant", "microphone", PACKAGE)
+
+    def leave(self):
+        sh(*self.simctl, "launch", self.id, "com.apple.Preferences")
+
+    def facts(self):
+        return ""
+
     def picture(self, file):
         sh(*self.simctl, "io", self.id, "screenshot", file)
 
@@ -331,20 +370,28 @@ class Ios:
         sh(*self.simctl, "launch", self.id, PACKAGE)
 
 
-def follow(device, log, end, limit, picture=None, step=3):
-    """The whole log up to the app's last line. [picture]: (line it waits for, file)."""
+def away(device):
+    """The app goes to the background for ten seconds."""
+    device.leave()
+    time.sleep(10)
+    device.open()
+
+
+def follow(device, log, end, limit, moments=(), step=3, last=lambda: None):
+    """The whole log up to the app's last line. [moments]: (line it waits for, what is done then) each.
+    [last]: done after the last line, while the app is still there."""
     with device.started(log) as text:
-        until, taken = time.time() + limit, False
+        until, waiting = time.time() + limit, list(moments)
         while time.time() < until:
             time.sleep(step)
             alive = device.alive()
             now = text()
-            if picture and not taken and re.search(picture[0], now):
-                device.picture(picture[1])
-                taken = True
+            while waiting and re.search(waiting[0][0], now):
+                waiting.pop(0)[1]()
             if re.search(end, now):
-                if picture and not taken:
-                    raise Stop("the app ended before the picture was taken")
+                if waiting:
+                    raise Stop("the app ended before its picture was taken or it was taken away")
+                last()
                 return now
             if not alive:
                 raise Stop(f"the app ended by itself: {log.name}")
@@ -378,9 +425,56 @@ def lesson_verdict(text, new):
     if result["phase"] != "finished" or not result["heard"]:
         return FAIL, seen
     if new:
+        if "fallbacks" not in result:
+            return INCOMPLETE, "this package judges in the old way: not the one for this part"
         seen += f", {result['fallbacks']} answered by Dart instead"
         return (FAIL if result["fallbacks"] else PASS), seen
     return PASS, seen
+
+
+def runs_verdict(text):
+    """O2-067: no practice ends by itself; after the background it waits for the learner and then goes on."""
+    records = said(text, "OSTINATO_RUNS")
+    by = {r["k"]: r for r in records}
+    if "failed" in by:
+        return INCOMPLETE, f"the runs broke off: {by['failed']['error']}"
+    runs = [r for r in records if r["k"] == "run"]
+    if len(runs) != 3 or not {"leave", "back", "on", "end"} <= by.keys():
+        return INCOMPLETE, "the runs have no whole log"
+    if by["leave"]["phase"] != "running":
+        return INCOMPLETE, "the practice was over before the app was taken away"
+    wrong = [f"{name} ended by itself after {r['held']} s ({r['phase']}, {r['why']})"
+             for name, r in [*((f"run {r['n']}", r) for r in runs), ("the run after the background", by["on"])]
+             if r["phase"] != "running"]
+    if by["back"]["phase"] != "paused":
+        wrong.append(f"back from the background it is {by['back']['phase']} ({by['back']['why']}), not paused")
+    seen = (f"{', '.join(str(r['held']) for r in runs)} s, background: paused, then {by['on']['held']} s; "
+            f"notes not judged: {', '.join(str(r['notJudged']) for r in runs)}")
+    return (FAIL, "; ".join(wrong)) if wrong else (PASS, seen)
+
+
+def heard_verdict(text):
+    """O2-070: half heard gives no accuracy and says why, the whole line gives one; the closed card is nowhere."""
+    records = {r["k"]: r for r in said(text, "OSTINATO_HEARD")}
+    if "failed" in records:
+        return INCOMPLETE, f"the lesson broke off: {records['failed']['error']}"
+    if not {"half", "clean", "end"} <= records.keys():
+        return INCOMPLETE, "the two runs have no whole log"
+    half, full = records["half"], records["clean"]
+    if not half["couldNotHear"] or half["couldNotHear"] + 1 < half["correct"] + half["differentNote"] or full["couldNotHear"] or not full["correct"]:
+        return INCOMPLETE, (f"the Mac did not play it as planned: {half['couldNotHear']} notes missing in the half run, "
+                            f"{full['couldNotHear']} in the whole one. No result about the page")
+    wrong = []
+    if re.search(r"\d", half["accuracy"] or "") or not half["accuracy"]:
+        wrong.append(f"half heard shows \"{half['accuracy']}\"")
+    if not half["why"]:
+        wrong.append("half heard does not say that too little was heard")
+    if not re.search(r"\d", full["accuracy"] or ""):
+        wrong.append(f"the whole line has no result: \"{full['accuracy']}\"")
+    if half["card"] or full["card"]:
+        wrong.append("the closed card \"listen, try, fix, repeat\" is there")
+    seen = f"half: \"{half['accuracy']}\", \"{half['why']}\"; whole: \"{full['accuracy']}\""
+    return (FAIL, "; ".join(wrong)) if wrong else (PASS, seen)
 
 
 def piano_verdict(text):
@@ -437,13 +531,21 @@ class Round:
         else:
             for part in self.parts():
                 print(f"{part.name}", flush=True)
-                try:
-                    self.one(part)
-                except (Stop, OSError, subprocess.TimeoutExpired) as e:
-                    self.results.append(Result(part.name, getattr(e, "code", INCOMPLETE), str(e)))
+                self.guarded(part.name, lambda: self.one(part))
             if self.o.round == "judge":
-                self.decide()
+                self.guarded("decision", self.decide)
         return self.write()
+
+    def guarded(self, name, work):
+        """One broken part, also by a fault of this script, is "not measured": never the exit of a failed limit."""
+        try:
+            work()
+        except Exception as e:
+            known = isinstance(e, (Stop, OSError, subprocess.TimeoutExpired))
+            if not known:
+                traceback.print_exc()
+            self.results.append(Result(name, getattr(e, "code", INCOMPLETE) if known else INCOMPLETE,
+                                       str(e) if known else f"fault in the desk script: {type(e).__name__}: {e}"))
 
     def one(self, part):
         device = (Android if part.system == "android" else Ios)(getattr(self.o, part.system))
@@ -461,14 +563,27 @@ class Round:
             what = part.name.split("-")[1]
             end, limit = ENDS[what]
             log = self.out / f"{part.name}.log"
-            picture = (r'OSTINATO_LESSON \{"k":"result"', self.out / f"{part.name}.png") if what in ("new", "lesson") else None
+            if what == "runs":
+                device.allow_microphone()
+
+            def picture(name):
+                return lambda: device.picture(self.out / f"{name}.png")
+            moments = {
+                "lesson": [(r'OSTINATO_LESSON \{"k":"result"', picture(part.name))],
+                "new": [(r'OSTINATO_LESSON \{"k":"result"', picture(part.name))],
+                "heard": [(r'OSTINATO_HEARD \{"k":"half"', picture(f"{part.name}-half")),
+                          (r'OSTINATO_HEARD \{"k":"clean"', picture(f"{part.name}-whole"))],
+                "runs": [(r'OSTINATO_RUNS \{"k":"leave"', lambda: away(device)),
+                         (r'OSTINATO_RUNS \{"k":"back"', picture(f"{part.name}-back"))],
+            }.get(what, [])
+            facts = []
             with LoadWatch() as watch:
-                text = follow(device, log, end, limit, picture)
+                text = follow(device, log, end, limit, moments,
+                              last=lambda: facts.append(device.facts()) if what == "runs" else None)
             code, seen = self.judged(what, text)
-            if what == "trial":
+            seen = ". ".join([seen, *filter(None, facts)])
+            if what in ("trial", "guitar"):
                 device.open()
-            else:
-                device.stop()
         if timed and watch.busy and code != INCOMPLETE:
             seen = f"load {watch.seen[0]} at the start, {watch.seen[-1]} at the end, at most {MAX_LOAD} is allowed. Seen: {seen}"
             code = BUSY
@@ -479,6 +594,12 @@ class Round:
             return lesson_verdict(text, new=what == "new")
         if what == "piano":
             return piano_verdict(text)
+        if what == "runs":
+            return runs_verdict(text)
+        if what == "heard":
+            return heard_verdict(text)
+        if what == "guitar":
+            return NO_VERDICT, "the app stands and stays open: the made-up guitar plays whatever timed lesson is started, a bar of yesterday waits"
         if what == "trial":
             return NO_VERDICT, "the app stands and stays open: the button TRIAL opens the lessons"
         if '"k":"failed"' in text:
@@ -515,27 +636,44 @@ class Round:
         if left := dirty():
             raise Stop(f"the worktree is not clean:\n{left}")
         sh("shasum", "-a", "256", "-c", "LIMITS.sha256", cwd=here)
-        prep = self.out / "prep"
-        sh(sys.executable, "-I", here / "prep.py", Path(self.o.data).resolve(), prep, timeout=1800)
+        data, prep = Path(self.o.data).resolve(), self.out / "prep"
+        if (data / "tracks.json").is_file() and (data / "vocadito.sha256").is_file():
+            if prepared(data) != PREPARED:
+                raise Stop("this folder is not what prep.py makes from vocadito 1.0")
+            prep = data
+        elif data.is_file():
+            sh(sys.executable, "-I", here / "prep.py", data, prep, timeout=1800)
+        else:
+            raise Stop(f"--data {data}: neither vocadito.zip nor the folder prep.py made from it")
         if (prep / "vocadito.sha256").read_text().strip() != VOCADITO:
             raise Stop("these are not the recordings the limits were written for (vocadito 1.0)")
         rows = self.out / "voice-rows.jsonl"
         env = {**os.environ, "O2157_DATA": str(prep), "O2157_OUT": str(rows)}
+        env.pop("O2157_TRACKS", None)  # a trial with a few recordings is no result
         with open(self.out / "voice.log", "wb") as log:
             code = subprocess.run([*queue(), "flutter", "test", "--no-pub", "-j", "1", "tool/voice_pilot/pilot.dart"],
                                   cwd=ROOT, env=env, stdout=log, stderr=subprocess.STDOUT).returncode
         if code:
             raise Stop("the pilot did not run to its end: voice.log")
+        if gone := voice_gaps(rows.read_text(encoding="utf-8"), json.loads((prep / "tracks.json").read_text())):
+            raise Stop(f"the measurement is not whole: {gone}")
         table = self.out / "voice-table.txt"
         if verdict_of("-I", here / "metrics.py", rows, out=table):
             raise Stop("the table could not be made: voice-table.txt")
         self.results.append(Result("voice", *voice_verdict(table.read_text(encoding="utf-8"))))
         self.packages.append("the reader of commit " + sh("git", "rev-parse", "HEAD", cwd=ROOT).strip())
+        if prep == data:
+            self.packages.append("The recordings came from a folder prepared earlier; the archive itself was not read in this round.")
 
     def write(self):
         codes = [r.code for r in self.results]
-        code = next((c for c in (FAIL, BUSY, INCOMPLETE, PASS) if c in codes), NO_VERDICT) if codes else INCOMPLETE
-        rows = [f"# {self.o.round}: {WORD[code]}", "", "| Part | Result | Seen | Load at the start, highest, end |",
+        code = next((c for c in (FAIL, INCOMPLETE, BUSY, PASS) if c in codes), NO_VERDICT) if codes else INCOMPLETE
+        rows = [f"# {self.o.round}: {WORD[code]}", ""]
+        if code == PASS and (without := [r.name for r in self.results if r.code == NO_VERDICT]):
+            rows += [f"**Without a verdict:** {', '.join(without)}.", ""]
+        if self.o.round != "voice" and (untried := [n for s, n in (("android", "Android"), ("ios", "iOS")) if not getattr(self.o, s)]):
+            rows += [f"**Not tried:** {untried[0]}.", ""]
+        rows += ["| Part | Result | Seen | Load at the start, highest, end |",
                 "|---|---|---|---|"]
         for r in self.results:
             at = f"{r.load[0]}, {max(r.load)}, {r.load[-1]}" if r.load else ""
@@ -548,10 +686,32 @@ class Round:
         return code
 
 
+def prepared(folder):
+    """One number for the prepared recordings, in the order of tracks.json."""
+    all_ = hashlib.sha256()
+    tracks = json.loads((folder / "tracks.json").read_text())
+    for file in (folder / "tracks.json", *(folder / f"{t['id']}.f32" for t in tracks)):
+        all_.update(hashlib.sha256(file.read_bytes()).digest())
+    return all_.hexdigest()
+
+
+def voice_gaps(rows, tracks):
+    """What a whole measurement has and this one has not: every note in both conditions, 5 noises at 3 levels."""
+    rows = [json.loads(x) for x in rows.splitlines()]
+    notes = {(r["condition"], r["track"], r["note"]) for r in rows if r["kind"] == "note"}
+    noise = {(r["noise"], r["level"]) for r in rows if r["kind"] == "noise"}
+    wanted = {(c, t["id"], i) for c in ("clean", "phone") for t in tracks for i in range(len(t["notes"]))}
+    gone = [f"{len(tracks)} of 40 recordings"] * (len(tracks) != 40)
+    gone += [f"{len(wanted - notes)} notes missing"] * (wanted != notes)
+    return ", ".join(gone + [f"{len(noise)} of 15 noises"] * (len(noise) != 15))
+
+
 def voice_verdict(table):
-    last = table.strip().splitlines()[-1] if table.strip() else ""
+    lines = table.strip().splitlines()
+    last = lines[-1] if lines else ""
     if last == "RESULT: limits 1 to 3 hold in the shown classes":
-        return PASS, last
+        unseen = next((x for x in lines if x.startswith("not shown: ")), None)
+        return (PASS, f"{last}; {unseen}") if unseen else (INCOMPLETE, "the table does not name what was not shown")
     if last == "RESULT: at least one limit fails":
         return FAIL, last
     return INCOMPLETE, last or "no table"
@@ -581,6 +741,9 @@ def main(argv=None):
         out.mkdir(parents=True)
     except FileExistsError:
         p.error(f"{out} exists: every round gets its own folder")
+    # A closed terminal ends this script like Ctrl-C: what was started is stopped, what was changed is put back.
+    for signal_ in (signal.SIGTERM, signal.SIGHUP):
+        signal.signal(signal_, lambda *_: (_ for _ in ()).throw(KeyboardInterrupt()))
     try:
         return Round(o).run()
     except (Stop, OSError, subprocess.TimeoutExpired) as e:

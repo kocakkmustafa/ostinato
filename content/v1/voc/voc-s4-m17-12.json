@@ -14,8 +14,8 @@
       "tr": "Giuseppe Concone 19. yüzyılda yaşamış İtalyan bir şan öğretmeniydi. 50 dersi, Op. 9, vokalizdir: sözsüz, bir ünlüyle söylenen ezgiler."
     },
     {
-      "en": "You sing bars 1–12 of No. 14, Allegro giusto, in E minor and 4/4; degrees count from the minor home note, 1. Long notes, some tied across the bar line, flow into groups of three or four eighths that move by step on one vowel, like the runs in this module.",
-      "tr": "No. 14'ün (Allegro giusto) 1–12. ölçülerini Mi minör ve 4/4'te söylersin; dereceler minörün ev notasından, 1'den sayılır. Bazıları ölçü çizgisini aşarak bağlanan uzun notalar, tek ünlü üzerinde basamakla ilerleyen üçlü ya da dörtlü sekizlik gruplarına akar; bu modüldeki koşular gibi."
+      "en": "You sing bars 1–12 of No. 14, Allegro giusto, in E minor and 4/4; degrees count from the minor home note, 1. Long notes, some tied across the bar line, flow into groups of three or four eighths on one vowel, like the runs in this module.",
+      "tr": "No. 14'ün (Allegro giusto) 1–12. ölçülerini Mi minör ve 4/4'te söylersin; dereceler minörün ev notasından, 1'den sayılır. Bazıları ölçü çizgisini aşarak bağlanan uzun notalar, tek ünlü üzerinde üçlü ya da dörtlü sekizlik gruplarına akar; bu modüldeki koşular gibi."
     },
     {
       "en": "Keep the quick notes even and light, and let the longer notes sing. The line never stops inside a phrase.",
@@ -36,8 +36,8 @@
       "S"
     ],
     "brief": {
-      "en": "The selected passage from the Ostinato edition in your comfortable range, soft synthesized voice on 'ah', at ♩=72 and ♩=54, over a soft accompaniment with a click. Headphones recommended.",
-      "tr": "Ostinato baskısından seçilen bölüm rahat menzilinde, 'a' ile yumuşak sentez ses, ♩=72 ve ♩=54; klikli yumuşak eşlikle. Kulaklık önerilir."
+      "en": "The selected passage from the Ostinato edition in your comfortable range, soft synthesized voice on 'ah', at ♩=72 and ♩=55, over a soft accompaniment with a click. Headphones recommended.",
+      "tr": "Ostinato baskısından seçilen bölüm rahat menzilinde, 'a' ile yumuşak sentez ses, ♩=72 ve ♩=55; klikli yumuşak eşlikle. Kulaklık önerilir."
     }
   },
   "practice": {
@@ -95,8 +95,8 @@
         "tr": "Doğru, ama hızlı notalarda erken."
       },
       "fix": {
-        "en": "Feel the first note of each group on its click. Sing that bar at ♩=54, then return to ♩=72.",
-        "tr": "Her grubun ilk notasını kendi klikinde hisset. O ölçüyü ♩=54'te söyle, sonra ♩=72'ye dön."
+        "en": "Feel the first note of each group on its click. Sing that bar at ♩=55, then return to ♩=72.",
+        "tr": "Her grubun ilk notasını kendi kliğinde hisset. O ölçüyü ♩=55'te söyle, sonra ♩=72'ye dön."
       }
     },
     {
@@ -105,8 +105,8 @@
         "tr": "Uzun cümlenin sonunda farklı nota, biraz alçak."
       },
       "fix": {
-        "en": "Keep the energy to the last note. Sing the phrase at ♩=54 and think 'up' on the final note.",
-        "tr": "Enerjiyi son notaya kadar koru. Cümleyi ♩=54'te söyle ve son notada 'yukarı' diye düşün."
+        "en": "Keep the energy to the last note. Sing the phrase at ♩=55 and think 'up' on the final note.",
+        "tr": "Enerjiyi son notaya kadar koru. Cümleyi ♩=55'te söyle ve son notada 'yukarı' diye düşün."
       }
     },
     {
@@ -115,14 +115,14 @@
         "tr": "Duyamadım."
       },
       "fix": {
-        "en": "Find a quieter spot, keep the phone close and use headphones for the accompaniment.",
-        "tr": "Daha sessiz bir yer bul, telefonu yakın tut ve eşlik için kulaklık kullan."
+        "en": "Find a quieter spot, keep the phone close and sing without headphones.",
+        "tr": "Daha sessiz bir yer bul, telefonu yakın tut ve kulaklıksız söyle."
       }
     }
   ],
   "adaptation": {
-    "en": "Sing only the first phrase at ♩=54 until it feels easy, then add one phrase at a time.",
-    "tr": "İlk cümleyi rahat gelene kadar ♩=54'te tek başına söyle, sonra her seferinde bir cümle ekle."
+    "en": "Sing only the first phrase at ♩=55 until it feels easy, then add one phrase at a time.",
+    "tr": "İlk cümleyi rahat gelene kadar ♩=55'te tek başına söyle, sonra her seferinde bir cümle ekle."
   },
   "repertoire": "Giuseppe Concone (1801–1861), 50 Leçons de chant pour le médium de la voix, Op. 9: No. 14, Allegro giusto, E minor, bars 1–12 (selection). Source: Edition Peters No. 980 (Leipzig: C. F. Peters, plate 6437, c. 1880; printed by permission of Joh. André, Offenbach), p. 18; scan https://archive.org/details/50leconsdechantp00conc (catalogued as Universal, 1880; scan page 20). Public domain: composer died in 1861; edition published before 1930 with no editor named on the music. Vocalise, no words; voice line only, the piano part is not used. Legal review pending. Degrees, personal key, accompaniment and tempo by Ostinato.",
   "minutes": 15,

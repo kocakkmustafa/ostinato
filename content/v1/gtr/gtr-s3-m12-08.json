@@ -5,8 +5,8 @@
     "tr": "Akor geçişinde parmak"
   },
   "goal": {
-    "en": "Keeps the p-i-m-a pattern going through C–Am–Dm–G at ♩=60 with the accompaniment.",
-    "tr": "p-i-m-a kalıbını C–Am–Dm–G boyunca eşlikle ♩=60'ta bozmadan sürdürür."
+    "en": "Keeps the p-i-m-a pattern going through C–Am–Dm–G at ♩=60 with the click.",
+    "tr": "p-i-m-a kalıbını C–Am–Dm–G boyunca klikle ♩=60'ta bozmadan sürdürür."
   },
   "explanation": [
     {
@@ -107,8 +107,8 @@
         "tr": "Duyamadım."
       },
       "fix": {
-        "en": "Lower the accompaniment or use headphones.",
-        "tr": "Eşliğin sesini kıs ya da kulaklık kullan."
+        "en": "Find a quieter spot, keep the phone close and use headphones for the click.",
+        "tr": "Daha sessiz bir yer bul, telefonu yakın tut ve klik için kulaklık kullan."
       }
     }
   ],

@@ -10,7 +10,7 @@ boş ve practice audio edinimi kapalı. Sonraki kapı: doğrulanmış sessiz med
 ve altyazı varlığı, iOS için bağımsız güvenilir ses-izi profili, Android ve
 iPhone'da video ile isteğe bağlı mikrofonun fiziksel oturum/kapanış denemesi;
 kurucu toplu ders kabulü en sonda. Bunlar olmadan oynatmayı ürüne açma.
-Makbuz `scratch/2026-09-30-ostinato-native-video-adapter/RESULT.md`.
+Makbuz `scratch/2026-09-30-ostinato-native-video-adapter/RESULT.md` [no longer available (2026-12-25)].
 
 ## 2026-09-30 sentetik YIN pilotu sonrası
 
@@ -19,11 +19,11 @@ sentetik pilot FALSIFIED. Kullanıcı metni sınırı açıkça söylüyor.
 Bağımsız referanslı gerçek tek tel/karma ses ve fiziksel telefon mikrofonu
 olmadan eşik retune'u veya ders başarısı iddiası yapma; eski tek koşumu
 yeniden çalıştırma. Gate E onaylı örnek ses ve Gate F gerçek cihaz/kurucu
-kabulü sırada. Makbuz `scratch/2026-09-30-ostinato-yin-stress/REPORT.md`.
+kabulü sırada. Makbuz `scratch/2026-09-30-ostinato-yin-stress/REPORT.md` [no longer available (2026-12-25)].
 
 ## 2026-09-29 Gate D sonrası
 
-Gate D boş lease native çiti, aktif kapanış sırası ve eski mikrofonun bağlam iddiası yerel kaynak/testte PASS (Flutter 127/127, Android 17/17, iOS 16/16; son kuyruk yarışı red/green). Yerel WIP commit/push edilmedi. Sırada eğitmen onaylı örnek ses ve kullanıcıya görünür oynatma Gate E; gerçek iPhone/Android ses-yaşam döngüsü, ardından kurucunun toplu fiziksel kabulü Gate F. Bunlar bitmeden practice lease edinimini açma veya nota doğruluğu ilan etme. Son SHA'da Actions ve mağaza kabulü ayrıca açık. Makbuz `scratch/2026-09-29-ostinato-gate-d/RESULT.md`.
+Gate D boş lease native çiti, aktif kapanış sırası ve eski mikrofonun bağlam iddiası yerel kaynak/testte PASS (Flutter 127/127, Android 17/17, iOS 16/16; son kuyruk yarışı red/green). Yerel WIP commit/push edilmedi. Sırada eğitmen onaylı örnek ses ve kullanıcıya görünür oynatma Gate E; gerçek iPhone/Android ses-yaşam döngüsü, ardından kurucunun toplu fiziksel kabulü Gate F. Bunlar bitmeden practice lease edinimini açma veya nota doğruluğu ilan etme. Son SHA'da Actions ve mağaza kabulü ayrıca açık. Makbuz `scratch/2026-09-29-ostinato-gate-d/RESULT.md` [no longer available (2026-12-25)].
 
 ## 2026-09-28 ortak ses hakemi sonraki kapı
 

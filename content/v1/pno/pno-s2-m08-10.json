@@ -38,8 +38,8 @@
     "measurement": ["D", "M"],
     "engineSteps": ["A6", "A3"],
     "task": {
-      "en": "First answer 5 on-screen questions that put the steps of a practice map in order. Then map the original eight-bar piece on screen and mark its sections. Learn bars 1–4 your own way and play them at ♩=60. Bar 1: left hand C3, held for the bar; right hand E4 G4 E4. Bar 2: right hand F4 E4, then D4 for two beats. Bar 3: left hand G3, held for the bar; right hand D4 F4 D4. Bar 4: right hand E4 D4, then C4 for two beats.",
-      "tr": "Önce bir çalışma haritasının adımlarını sıraya koyan ekrandaki 5 soruyu yanıtla. Sonra ekrandaki özgün sekiz ölçülük parçayı haritala ve bölümlerini işaretle. 1–4. ölçüleri kendi yolunla öğren ve ♩=60'ta çal. 1. ölçü: sol el Do3, ölçü boyunca tutulur; sağ el Mi4 Sol4 Mi4. 2. ölçü: sağ el Fa4 Mi4, sonra iki vuruş Re4. 3. ölçü: sol el Sol3, ölçü boyunca tutulur; sağ el Re4 Fa4 Re4. 4. ölçü: sağ el Mi4 Re4, sonra iki vuruş Do4."
+      "en": "First answer 5 on-screen questions that put the steps of a practice map in order. Then map the original eight-bar piece and mark its sections. Learn bars 1–4 your own way and play them at ♩=60. Bar 1: left hand C3, held for the bar; right hand E4 G4 E4. Bar 2: right hand F4 E4, then D4 for two beats. Bar 3: left hand G3, held for the bar; right hand D4 F4 D4. Bar 4: right hand E4 D4, then C4 for two beats. Bars 5–8, only for the map, the first note of each bar in the left hand: G3 D4 E4 F4 | C3 E4, then G4 for two beats | G3 F4 E4 D4 | C3 E4, then C4 for two beats.",
+      "tr": "Önce bir çalışma haritasının adımlarını sıraya koyan ekrandaki 5 soruyu yanıtla. Sonra özgün sekiz ölçülük parçayı haritala ve bölümlerini işaretle. 1–4. ölçüleri kendi yolunla öğren ve ♩=60'ta çal. 1. ölçü: sol el Do3, ölçü boyunca tutulur; sağ el Mi4 Sol4 Mi4. 2. ölçü: sağ el Fa4 Mi4, sonra iki vuruş Re4. 3. ölçü: sol el Sol3, ölçü boyunca tutulur; sağ el Re4 Fa4 Re4. 4. ölçü: sağ el Mi4 Re4, sonra iki vuruş Do4. 5–8. ölçüler, yalnız harita için, her ölçünün ilk notası sol elde: Sol3 Re4 Mi4 Fa4 | Do3 Mi4, sonra iki vuruş Sol4 | Sol3 Fa4 Mi4 Re4 | Do3 Mi4, sonra iki vuruş Do4."
     },
     "hands": {
       "right": "qr E4 G4 E4 | F4 E4 D4:h | qr D4 F4 D4 | E4 D4 C4:h",
@@ -76,8 +76,8 @@
     {
       "error": { "en": "Correct note, but early.", "tr": "Doğru nota, ama erken." },
       "fix": {
-        "en": "In bars 1 and 3 the right hand starts with the bass. Count \"one\" with the bass and play the right hand on \"two\".",
-        "tr": "1. ve 3. ölçülerde sağ el basla birlikte başlıyor. Basla \"bir\" say ve sağ eli \"iki\"de çal."
+        "en": "In bars 1 and 3 your right hand came in with the bass, too early. Count \"one\" with the bass and play the right hand on \"two\".",
+        "tr": "1. ve 3. ölçülerde sağ elin basla birlikte, erken girdi. Basla \"bir\" say ve sağ eli \"iki\"de çal."
       }
     }
   ],

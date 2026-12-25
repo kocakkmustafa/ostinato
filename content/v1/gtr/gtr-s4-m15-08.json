@@ -20,7 +20,7 @@
     },
     {
       "en": "Beat 3 is the skipped strum: the hand goes down in the air and the chord keeps ringing.",
-      "tr": "3. vuruş atlanan vuruştur: el havada aşağı iner, akor çalmaya devam eder."
+      "tr": "3. vuruşta akor taranmaz: el havada aşağı iner, akor çalmaya devam eder."
     },
     {
       "en": "If the thumb or wrist feels strained, release the hand and rest before the next set.",
@@ -72,8 +72,8 @@
     {
       "error": { "en": "Couldn't hear.", "tr": "Duyamadım." },
       "fix": {
-        "en": "Lower the accompaniment or use headphones.",
-        "tr": "Eşliğin sesini kıs ya da kulaklık kullan."
+        "en": "Find a quieter spot, keep the phone close and use headphones for the click.",
+        "tr": "Daha sessiz bir yer bul, telefonu yakın tut ve klik için kulaklık kullan."
       }
     }
   ],

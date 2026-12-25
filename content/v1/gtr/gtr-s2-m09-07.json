@@ -64,8 +64,8 @@
     }
   ],
   "adaptation": {
-    "en": "Choose the 'one string' option: every note is on string 1 or string 2.",
-    "tr": "'Tek tel' seçeneğini seç: bütün notalar 1. ya da 2. teldedir."
+    "en": "Use only notes on string 1 and string 2.",
+    "tr": "Yalnız 1. ve 2. teldeki notaları kullan."
   },
   "minutes": 10,
   "expertPending": true

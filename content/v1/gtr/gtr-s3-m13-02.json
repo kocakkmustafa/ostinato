@@ -5,8 +5,8 @@
     "tr": "Shuffle hissi"
   },
   "goal": {
-    "en": "Plays swung eighths on the open A2 string with a swing ratio of 60–70% at ♩=70.",
-    "tr": "Açık La2 telinde swing'li sekizlikleri %60–70 swing oranıyla ♩=70'te çalar."
+    "en": "Plays swung eighths on the open A2 string at ♩=70, with the swing judged by ear.",
+    "tr": "Açık La2 telinde swing'li sekizlikleri ♩=70'te çalar; swing kulakla değerlendirilir."
   },
   "explanation": [
     {
@@ -18,8 +18,8 @@
       "tr": "Swing'li sekizlikler uzun-kısadır. Bir üçleme düşün, 1-ta-ta, ve yalnız 1'de ve son 'ta'da çal."
     },
     {
-      "en": "The swing ratio is how much of the beat the first eighth takes. Straight is 50%; the triplet feel is about 67%. Aim for 60–70%.",
-      "tr": "Swing oranı, ilk sekizliğin vuruşun ne kadarını aldığıdır. Düz çalış %50, üçleme hissi yaklaşık %67'dir. %60–70'i hedefle."
+      "en": "The swing ratio is how much of the beat the first eighth takes. Straight is 50%; the triplet feel is about 67%. Aim for the triplet feel by ear.",
+      "tr": "Swing oranı, ilk sekizliğin vuruşun ne kadarını aldığıdır. Düz çalış %50, üçleme hissi yaklaşık %67'dir. Üçleme hissini kulağınla hedefle."
     },
     {
       "en": "Pick down on the long note and up on the short note. Keep the hand moving down-up even though the gaps are not equal.",
@@ -59,8 +59,8 @@
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "A swing ratio of 60–70% on at least 80% of the pairs, and Level 3 timing on the beats.",
-        "tr": "Çiftlerin en az %80'inde %60–70 swing oranı ve vuruşlarda Seviye 3 zamanlama ölçütü."
+        "en": "Level 3 timing on the beats. You judge the swing by ear.",
+        "tr": "Vuruşlarda Seviye 3 zamanlama ölçütü. Swing'e kulağınla sen karar verirsin."
       }
     }
   },
@@ -77,7 +77,7 @@
     },
     {
       "en": "I did not speed up or slow down.",
-      "tr": "Hızlanmadım ya da yavaşlamadım."
+      "tr": "Ne hızlandım ne de yavaşladım."
     },
     {
       "en": "My line matched the reference at the slow tempo.",
@@ -87,8 +87,8 @@
   "commonErrors": [
     {
       "error": {
-        "en": "Correct, but too straight: swing ratio below 60%.",
-        "tr": "Doğru, ama fazla düz: swing oranı %60'ın altında."
+        "en": "Correct, but too straight.",
+        "tr": "Doğru, ama fazla düz."
       },
       "fix": {
         "en": "Say 1-ta-ta aloud and play on 1 and the last ta. Let the long note ring longer.",
@@ -97,8 +97,8 @@
     },
     {
       "error": {
-        "en": "Correct, but too dotted: swing ratio above 70%.",
-        "tr": "Doğru, ama fazla noktalı: swing oranı %70'in üstünde."
+        "en": "Correct, but too dotted.",
+        "tr": "Doğru, ama fazla noktalı."
       },
       "fix": {
         "en": "The short note comes too late and sounds like a dotted rhythm. Play it right on the last triplet count.",

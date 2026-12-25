@@ -18,12 +18,12 @@
       "tr": "Ekranda iki parti birden görünür. Seninki alttakidir. Söylemeden önce oku: basamakları, sıçramaları ve uzun notaları bul."
     },
     {
-      "en": "Bars 1–2: thirds under the melody. Bars 3–4: you hold do, then ti, while the melody moves. This is oblique motion.",
-      "tr": "1–2. ölçüler: ezginin altında üçlüler. 3–4. ölçüler: ezgi hareket ederken sen do'yu, sonra si'yi tutarsın. Buna eğik hareket denir."
+      "en": "Bars 1–2: thirds under the melody. Bar 3: you hold do while the melody moves. This is oblique motion. Bar 4: you hold ti under its long sol.",
+      "tr": "1–2. ölçüler: ezginin altında üçlüler. 3. ölçü: ezgi hareket ederken sen do'yu tutarsın. Buna eğik hareket denir. 4. ölçü: ezginin uzun sol'ünün altında si'yi tutarsın."
     },
     {
-      "en": "Bars 5–6: sixths, and your part dips below do. Bars 7–8: thirds again, down to do.",
-      "tr": "5–6. ölçüler: altılılar; partin do'nun altına iner. 7–8. ölçüler: yine üçlüler, do'ya iniş."
+      "en": "Bars 5–6: sixths, with a third on the last long note, and your part dips below do. Bars 7–8: thirds again, down to do.",
+      "tr": "5–6. ölçüler: altılılar, son uzun notada bir üçlü; partin do'nun altına iner. 7–8. ölçüler: yine üçlüler, do'ya iniş."
     },
     {
       "en": "Between bars 6 and 7 you jump from ti up to mi. Hear mi before you sing it.",
@@ -73,8 +73,8 @@
       "tr": "Söylemeden önce partimi okudum."
     },
     {
-      "en": "While I held do and ti, the moving melody did not pull me.",
-      "tr": "Do ile si'yi tutarken hareket eden ezgi beni çekmedi."
+      "en": "While I held do, the moving melody did not pull me.",
+      "tr": "Do'yu tutarken hareket eden ezgi beni çekmedi."
     },
     {
       "en": "My singing matched the reference at the slow tempo.",
@@ -112,8 +112,8 @@
         "tr": "Duyamadım."
       },
       "fix": {
-        "en": "Find a quieter spot, keep the phone close and use headphones for the accompaniment.",
-        "tr": "Daha sessiz bir yer bul, telefonu yakın tut ve eşlik için kulaklık kullan."
+        "en": "Find a quieter spot, keep the phone close and sing without headphones.",
+        "tr": "Daha sessiz bir yer bul, telefonu yakın tut ve kulaklıksız söyle."
       }
     }
   ],

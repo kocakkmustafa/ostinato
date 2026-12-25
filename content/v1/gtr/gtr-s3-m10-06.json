@@ -1,9 +1,9 @@
 {
   "id": "gtr-s3-m10-06",
-  "title": { "en": "Open versus muted", "tr": "Açık ve susturulmuş" },
+  "title": { "en": "Open versus muted", "tr": "Açık ve kısık" },
   "goal": {
-    "en": "Plays three palm-muted beats and one open, accented beat of E5 per bar at ♩=80, with the open beat at least 5 dB louder.",
-    "tr": "♩=80'de her ölçüde üç palm mute ve bir açık, vurgulu E5 vuruşu çalar; açık vuruş en az 5 dB güçlüdür."
+    "en": "Plays three palm-muted beats and one open, accented beat of E5 per bar at ♩=80, with the open beat clearly stronger.",
+    "tr": "♩=80'de her ölçüde üç palm mute ve bir açık, vurgulu E5 vuruşu çalar; açık vuruş belirgin biçimde daha güçlüdür."
   },
   "explanation": [
     {
@@ -46,8 +46,8 @@
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "Level 3 timing, and each open beat at least 5 dB louder than the muted beats.",
-        "tr": "Seviye 3 zamanlama ölçütü; her açık vuruş kısık vuruşlardan en az 5 dB güçlü."
+        "en": "Level 3 timing, and each open beat clearly stronger than the muted beats. You judge the loudness by ear; the app does not measure it.",
+        "tr": "Seviye 3 zamanlama ölçütü; her açık vuruş kısık vuruşlardan belirgin biçimde daha güçlü. Gürlüğe kulağınla sen karar verirsin; uygulama onu ölçmez."
       }
     }
   },
@@ -57,12 +57,12 @@
   "selfCheck": [
     { "en": "Beat 4 clearly stood out from the muted beats.", "tr": "4. vuruş kısık vuruşlardan belirgin biçimde ayrıldı." },
     { "en": "The palm landed in the same place on every beat 1.", "tr": "Avuç her 1. vuruşta aynı yere indi." },
-    { "en": "I did not speed up or slow down.", "tr": "Hızlanmadım ya da yavaşlamadım." },
+    { "en": "I did not speed up or slow down.", "tr": "Ne hızlandım ne de yavaşladım." },
     { "en": "My strumming matched the reference at the slow tempo.", "tr": "Vuruşum yavaş tempoda referansla aynıydı." }
   ],
   "commonErrors": [
     {
-      "error": { "en": "Different: the accent was under 5 dB.", "tr": "Farklı: vurgu 5 dB'nin altında kaldı." },
+      "error": { "en": "Different: the accent hardly stands out.", "tr": "Farklı: vurgu pek öne çıkmıyor." },
       "fix": {
         "en": "Play the muted beats softer instead of forcing beat 4. The difference is what counts.",
         "tr": "4. vuruşu zorlamak yerine kısık vuruşları daha yumuşak çal. Önemli olan farktır."

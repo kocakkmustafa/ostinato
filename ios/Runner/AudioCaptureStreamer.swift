@@ -147,12 +147,39 @@ final class CaptureBacklog {
   func give() { lock.lock(); waiting = max(0, waiting - 1); lock.unlock() }
 }
 
-/// All AVAudioEngine/AVAudioSession calls run on one serial worker.
-final class AVEngineCaptureHardware: MetronomeCaptureHardware {
-  private var engine = AVAudioEngine()
+/// The one engine of the capture hardware. An engine whose output graph was
+/// touched ends with its attempt, inside the close: "closed" is said only when
+/// the system has given its audio unit back, and no later start waits for that.
+/// A record-only engine is kept and used again.
+final class CaptureEngineSlot<Engine: AnyObject> {
+  private let make: () -> Engine
+  private(set) var held: Engine?
   // Touching mainMixerNode permanently wires the engine's output node. A later
   // record-only (`.record`) attempt must not inherit that output graph.
   private var outputGraphUsed = false
+
+  init(make: @escaping () -> Engine) { self.make = make }
+
+  var engine: Engine {
+    if let held = held { return held }
+    let made = make()
+    held = made
+    return made
+  }
+
+  func willUseOutputGraph() { outputGraphUsed = true }
+
+  func endAttempt() {
+    guard outputGraphUsed else { return }
+    held = nil
+    outputGraphUsed = false
+  }
+}
+
+/// All AVAudioEngine/AVAudioSession calls run on one serial worker.
+final class AVEngineCaptureHardware: MetronomeCaptureHardware {
+  private let slot = CaptureEngineSlot { AVAudioEngine() }
+  private var engine: AVAudioEngine { slot.engine }
   private let sessionPolicy: PracticeAudioSessionPolicy
   private let backlog = CaptureBacklog()
   private var tapInstalled = false
@@ -181,10 +208,6 @@ final class AVEngineCaptureHardware: MetronomeCaptureHardware {
     fence: CaptureFence,
     onChunk: @escaping (Data, Int, Int64, Bool, @escaping () -> Void) -> Void
   ) throws -> String {
-    if outputGraphUsed {
-      engine = AVAudioEngine()
-      outputGraphUsed = false
-    }
     try sessionPolicy.activateInput(rate: rate, fence: fence, mode: mode)
 
     // The requested sample rate is only a preference; send the actual rate.
@@ -203,7 +226,7 @@ final class AVEngineCaptureHardware: MetronomeCaptureHardware {
         throw CaptureHardwareError.unsupportedRate
       }
       let node = AVAudioPlayerNode()
-      outputGraphUsed = true
+      slot.willUseOutputGraph()
       engine.attach(node)
       engine.connect(node, to: engine.mainMixerNode, format: cueFormat)
       player = node
@@ -311,16 +334,21 @@ final class AVEngineCaptureHardware: MetronomeCaptureHardware {
   }
 
   func stop() throws {
-    if tapInstalled {
-      engine.inputNode.removeTap(onBus: 0)
-      tapInstalled = false
+    // The pool lets go of what the calls below returned, so that `endAttempt`
+    // drops the last reference and the engine is really gone after it.
+    autoreleasepool {
+      if tapInstalled {
+        engine.inputNode.removeTap(onBus: 0)
+        tapInstalled = false
+      }
+      stopMetronome()
+      player?.stop()
+      slot.held?.stop()
+      if let node = player { engine.detach(node) }
+      player = nil
     }
-    stopMetronome()
-    player?.stop()
-    engine.stop()
-    if let node = player { engine.detach(node) }
-    player = nil
     playerFormat = nil
+    slot.endAttempt()
     overlap.reset()
     try sessionPolicy.deactivateInput()
   }

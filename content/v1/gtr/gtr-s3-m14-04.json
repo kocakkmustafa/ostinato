@@ -8,7 +8,7 @@
   "explanation": [
     {
       "en": "Write the key's scale and number its notes 1 to 7. Chords I, IV and V are the major triads built on notes 1, 4 and 5.",
-      "tr": "Tonun dizisini yaz ve notalarını 1'den 7'ye numaralandır. I, IV ve V akorları 1., 4. ve 5. notaların üstüne kurulan majör üçlülerdir."
+      "tr": "Tonun gamını yaz ve notalarını 1'den 7'ye numaralandır. I, IV ve V akorları 1., 4. ve 5. notaların üstüne kurulan majör üçlülerdir."
     },
     {
       "en": "G major: G A B C D E F♯. So I = G, IV = C, V = D.",
@@ -67,7 +67,7 @@
       "error": { "en": "Different answer: chord from another key.", "tr": "Farklı cevap: başka tondan akor." },
       "fix": {
         "en": "Numerals are not fixed letters. Write the key's scale first, then count to notes 1, 4 and 5.",
-        "tr": "Romen sayıları sabit harfler değildir. Önce tonun dizisini yaz, sonra 1., 4. ve 5. notaya kadar say."
+        "tr": "Romen sayıları sabit harfler değildir. Önce tonun gamını yaz, sonra 1., 4. ve 5. notaya kadar say."
       }
     },
     {
@@ -87,7 +87,7 @@
   ],
   "adaptation": {
     "en": "Play one key at a time, with two strums per bar on beats 1 and 3, and use Fmaj7 in place of F.",
-    "tr": "Her seferinde tek bir ton çal, ölçü başına 1. ve 3. vuruşta iki vuruş yap ve F yerine Fmaj7 kullan."
+    "tr": "Her seferinde tek bir ton çal, akoru ölçü başına 1. ve 3. vuruşta olmak üzere iki kez tara ve F yerine Fmaj7 kullan."
   },
   "legacy": "R: guitar.journey.harmony.key_chords",
   "minutes": 14,

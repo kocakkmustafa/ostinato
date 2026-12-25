@@ -46,8 +46,8 @@
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "Level 2 pitch and timing accuracy, with the f bars (4–5) at least 5 dB above the p bars (1–2 and 7–8). The difference in loudness is only a hint and never fails the task.",
-        "tr": "Seviye 2 perde ve zamanlama ölçütü; f ölçüleri (4–5), p ölçülerinden (1–2 ve 7–8) en az 5 dB yüksek. Ses yüksekliği farkı yalnızca ipucudur ve görevi asla bozmaz."
+        "en": "Level 2 pitch and timing accuracy, with the f bars (4–5) clearly louder than the p bars (1–2 and 7–8). You judge the loudness by ear; the app does not measure it.",
+        "tr": "Seviye 2 perde ve zamanlama ölçütü; f ölçüleri (4–5), p ölçülerinden (1–2 ve 7–8) belirgin biçimde daha gür. Gürlüğe kulağınla sen karar verirsin; uygulama onu ölçmez."
       }
     }
   },
@@ -68,8 +68,8 @@
     },
     {
       "error": {
-        "en": "Correct, but the f bars are less than 5 dB above the p bars.",
-        "tr": "Doğru, ama f ölçüleri p ölçülerinden 5 dB'den az yüksek."
+        "en": "Correct, but the f bars are hardly louder than the p bars.",
+        "tr": "Doğru, ama f ölçüleri p ölçülerinden pek daha gür değil."
       },
       "fix": {
         "en": "Make bars 1–2 and 7–8 softer rather than pushing bars 4–5.",
@@ -79,8 +79,8 @@
     {
       "error": { "en": "Couldn't hear.", "tr": "Duyamadım." },
       "fix": {
-        "en": "Find a quieter spot, keep the phone close and use headphones for the accompaniment.",
-        "tr": "Daha sessiz bir yer bul, telefonu yakın tut ve eşlik için kulaklık kullan."
+        "en": "Find a quieter spot, keep the phone close and sing without headphones.",
+        "tr": "Daha sessiz bir yer bul, telefonu yakın tut ve kulaklıksız söyle."
       }
     }
   ],

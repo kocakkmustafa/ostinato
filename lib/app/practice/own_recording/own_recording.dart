@@ -47,6 +47,10 @@ final class OwnRecorder extends ChangeNotifier {
   File? get take => _take;
   bool get hasPendingAudio => _samples > 0;
 
+  /// The run went on after [maxSeconds]; the result screen says so.
+  bool get cut => _cut;
+  bool _cut = false;
+
   Future<Directory> _folder() async =>
       Directory('${(await _root()).path}/own_recording');
 
@@ -74,6 +78,7 @@ final class OwnRecorder extends ChangeNotifier {
     if (_sampleRate != 0 && c.sampleRate != _sampleRate) return;
     _sampleRate = c.sampleRate;
     final room = maxSeconds * _sampleRate - _samples;
+    if (c.samples.length > room) _cut = true;
     if (room <= 0) return;
     final n = c.samples.length < room ? c.samples.length : room;
     final out = Int16List(n);
@@ -131,6 +136,7 @@ final class OwnRecorder extends ChangeNotifier {
     _pcm.clear();
     _samples = 0;
     _sampleRate = 0;
+    _cut = false;
     final file = _take;
     _take = null;
     if (file != null) {

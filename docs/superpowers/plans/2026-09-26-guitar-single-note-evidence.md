@@ -19,7 +19,7 @@
 - The existing gate's dB values are **dBFS**, never environmental dB(A). This stage makes no hearing-exposure or posture judgment.
 - Dataset split is by GuitarSet player ID: `00` and `01` development; `02` and `03` holdout. Two fixed solo takes per player are selected before running the evaluator. No training occurs. Any gate threshold adjustment uses only development players; holdout is read once for final evidence.
 - Report candidate notes, exclusion reasons, accepted notes, wrong note/octave calls, absolute cents median/p90, and coverage per split and player. A zero/low sample count cannot silently become a pass.
-- Dataset WAV/JAMS downloads go only under `scratch/2026-09-26-motion-courses/ostinato`, remain below 1 GiB, and are removed only after a path/size/SHA-256/license receipt is written. The receipt and aggregate report remain; no recordings enter Git.
+- Dataset WAV/JAMS downloads go only under `scratch/2026-09-26-motion-courses/ostinato` [no longer available (2026-12-25)], remain below 1 GiB, and are removed only after a path/size/SHA-256/license receipt is written. The receipt and aggregate report remain; no recordings enter Git.
 - This stage does not authorize a user-facing correctness promise. Physical iOS/Android recording and independent player/device holdout are separate gates.
 
 ## Task 1: Isolated-note replay corpus
@@ -68,7 +68,7 @@
 ## Outcome and open acceptance gates
 
 - Offline evaluator and immutable configuration completed. GuitarSet CC BY 4.0 replay used players 00/01 for development (22 accepted of 38) and 02/03 for holdout (47 of 49); no threshold tuning or model training occurred. No wrong note calls occurred among accepted labeled windows. This small studio sample does not establish physical-phone accuracy or false acceptance on wrong-note attempts.
-- All 16 selected WAV/JAMS downloads (29,542,721 bytes total) were size/hash checked then deleted. Exact source/license/hash/cleanup evidence remains at `scratch/2026-09-26-motion-courses/ostinato/download-receipt.json`.
+- All 16 selected WAV/JAMS downloads (29,542,721 bytes total) were size/hash checked then deleted. Exact source/license/hash/cleanup evidence remains at `scratch/2026-09-26-motion-courses/ostinato/download-receipt.json` [no longer available (2026-12-25)].
 - The 10-module/60-lesson original bilingual text path is implemented. Each lesson has distinct practical teaching detail; note/fret routes, meter examples, 13 chord voicings and two original ready-to-play 16-bar performance options are supplied. The course has source references, visible predecessor guidance, comfort options, stop signals and teacher-review-required media briefs. Account-scoped progress records viewed, practice and self-reported completion separately; a changed course version cannot inherit an old completion.
 - Native microphone capture/permissions, automatic note or chord scoring, AI media production, guitar-educator content/visual acceptance, real-device UI/persistence and microphone privacy acceptance remain open. No professional certification or clinical advice is claimed.
 - The existing surface-honesty gate still rejects three HEAD-baseline strings outside this implementation: `docs/store/listing.tr-TR.json` contains “henüz” and “Mikrofon izni istenmez.”; `lib/app/screens/library_screen.dart` contains “Mikrofon izni istenmez.”. The new course has no remaining surface-honesty violation. Store copy and the legacy library screen were not changed.

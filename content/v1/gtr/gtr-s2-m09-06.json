@@ -61,7 +61,7 @@
   "commonErrors": [
     {
       "error": { "en": "Different note, a semitone high.", "tr": "Farklı nota, yarım ses yüksek." },
-      "fix": { "en": "A flat was played as a sharp. Flat goes one fret toward the nut.", "tr": "Bemol diyez gibi çalındı. Bemol bir perde üst eşiğe doğru gider." }
+      "fix": { "en": "The flat was missed: the note was played without it. Move one fret toward the nut.", "tr": "Bemol atlandı: nota bemolsüz çalındı. Bir perde üst eşiğe doğru git." }
     },
     {
       "error": { "en": "Different note, a semitone low.", "tr": "Farklı nota, yarım ses alçak." },

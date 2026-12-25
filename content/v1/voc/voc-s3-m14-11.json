@@ -46,8 +46,8 @@
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "Level 3 pitch and timing accuracy. Staccato notes end in silence, legato bars have no gaps, and each accent is at least 3 dB above the notes around it. The difference in loudness is only a hint and never fails the task.",
-        "tr": "Seviye 3 perde ve zamanlama ölçütü. Staccato notalar sessizlikle biter, bağlı ölçülerde boşluk olmaz ve her vurgu çevresindeki notalardan en az 3 dB yüksektir. Ses yüksekliği farkı yalnızca ipucudur ve görevi asla bozmaz."
+        "en": "Level 3 pitch and timing accuracy. Staccato notes end in silence, legato bars have no gaps, and each accent stands out from the notes around it. You judge the loudness by ear; the app does not measure it.",
+        "tr": "Seviye 3 perde ve zamanlama ölçütü. Staccato notalar sessizlikle biter, bağlı ölçülerde boşluk olmaz ve her vurgu çevresindeki notalardan öne çıkar. Gürlüğe kulağınla sen karar verirsin; uygulama onu ölçmez."
       }
     }
   },
@@ -56,8 +56,8 @@
   "prerequisites": [],
   "selfCheck": [
     {
-      "en": "I could hear the change from connected to short in every bar.",
-      "tr": "Her ölçüde bağlıdan kısaya geçişi duyabildim."
+      "en": "I could hear where the line changed from connected to short.",
+      "tr": "Dizinin bağlıdan kısaya geçtiği yerleri duyabildim."
     },
     {
       "en": "The note after each accent went back to my easy volume.",
@@ -82,8 +82,8 @@
     },
     {
       "error": {
-        "en": "Correct, but the accent is less than 3 dB above the notes around it.",
-        "tr": "Doğru, ama vurgu çevresindeki notalardan 3 dB'den az yüksek."
+        "en": "Correct, but the accent hardly stands out from the notes around it.",
+        "tr": "Doğru, ama vurgu çevresindeki notalardan pek öne çıkmıyor."
       },
       "fix": {
         "en": "Make the other notes a little lighter instead of making the accent bigger.",
@@ -96,8 +96,8 @@
         "tr": "Duyamadım."
       },
       "fix": {
-        "en": "Find a quieter spot, keep the phone close and use headphones for the accompaniment.",
-        "tr": "Daha sessiz bir yer bul, telefonu yakın tut ve eşlik için kulaklık kullan."
+        "en": "Find a quieter spot, keep the phone close and sing without headphones.",
+        "tr": "Daha sessiz bir yer bul, telefonu yakın tut ve kulaklıksız söyle."
       }
     }
   ],

@@ -60,7 +60,7 @@
   ],
   "commonErrors": [
     {
-      "error": { "en": "Different note, a semitone low.", "tr": "Farklı nota, yarım ses pes." },
+      "error": { "en": "Different note, a semitone low.", "tr": "Farklı nota, yarım ses alçak." },
       "fix": {
         "en": "In bar 7 you played F4. In G every F is F♯: the black key just above F.",
         "tr": "7. ölçüde Fa4 çaldın. Sol'de her Fa, Fa♯'dir: Fa'nın hemen üstündeki siyah tuş."

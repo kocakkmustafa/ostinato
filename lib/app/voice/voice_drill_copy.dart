@@ -403,7 +403,7 @@ abstract final class VoiceDrillCopy {
   static const UiCopy _restNow = ('Rest for today', 'Bugünlük dinlen');
   static const UiCopy _firstNote = ('The first note', 'Birinci nota');
   static const UiCopy _secondNote = ('The second note', 'İkinci nota');
-  static const UiCopy _step = ('A step', 'Adım');
+  static const UiCopy _step = ('A step', 'Basamak');
   static const UiCopy _skip = ('A skip', 'Atlama');
 
   static const Map<String, UiCopy> options = {

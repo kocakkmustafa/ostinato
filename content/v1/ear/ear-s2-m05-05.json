@@ -2,8 +2,8 @@
   "id": "ear-s2-m05-05",
   "title": { "en": "Hearing home", "tr": "Evi duymak" },
   "goal": {
-    "en": "Finds the tonic by ear: tells whether a short melody ends at home.",
-    "tr": "Toniği kulaktan bulur: kısa bir ezginin evde bitip bitmediğini ayırt eder."
+    "en": "Finds the tonic by ear: tells whether the note after a cadence is home.",
+    "tr": "Toniği kulaktan bulur: kadanstan sonra gelen notanın ev olup olmadığını ayırt eder."
   },
   "explanation": [
     {
@@ -26,16 +26,16 @@
   "referenceAudio": {
     "kinds": [],
     "brief": {
-      "en": "Each question plays a cadence, then a short original melody; the drill synthesizes both.",
-      "tr": "Her soruda bir kadans, ardından kısa özgün bir ezgi çalar; alıştırma ikisini de sentezler."
+      "en": "Each question plays a cadence, then one note; the drill synthesizes both.",
+      "tr": "Her soruda bir kadans, ardından tek bir nota çalar; alıştırma ikisini de sentezler."
     }
   },
   "practice": {
     "measurement": ["D"],
     "engineSteps": ["A0"],
     "task": {
-      "en": "Hear the cadence and the melody, then choose: ends at home, or not at home. If your answer differs, “your answer” and “correct” appear side by side; listen to both.",
-      "tr": "Kadansı ve ezgiyi dinle, sonra seç: evde bitti mi, bitmedi mi? Cevabın farklıysa ekranda “senin cevabın” ve “doğrusu” yan yana çıkar; ikisini de dinle."
+      "en": "Hear the cadence and the note after it, then choose: home (the tonic) or another note. If your answer differs, the expected one is shown; play the sound again and compare.",
+      "tr": "Kadansı ve ardından gelen notayı dinle, sonra seç: ev mi (tonik), başka bir nota mı? Cevabın farklıysa beklenen cevap gösterilir; sesi yeniden çal ve karşılaştır."
     },
     "pass": { "levelDefault": true, "minCorrect": 8 },
     "drill": {
@@ -56,8 +56,8 @@
   "commonErrors": [
     {
       "error": {
-        "en": "Different answer: a melody ending on sol was heard as home.",
-        "tr": "Farklı cevap: sol'de biten ezgi evde bitmiş sanıldı."
+        "en": "Different answer: sol was heard as home.",
+        "tr": "Farklı cevap: sol, ev sanıldı."
       },
       "fix": {
         "en": "Sol is stable too, but it still wants to go to do. Imagine do after it: does the note move?",
@@ -66,8 +66,8 @@
     },
     {
       "error": {
-        "en": "Different answer: home was missed when the melody ended low.",
-        "tr": "Farklı cevap: ezgi pesten bitince ev kaçırıldı."
+        "en": "Different answer: home was missed when the note was low.",
+        "tr": "Farklı cevap: nota alçak olunca ev kaçırıldı."
       },
       "fix": {
         "en": "Home can be the lower do too. Listen for the note, not its height.",

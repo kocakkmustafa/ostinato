@@ -2,11 +2,11 @@
   "id": "gtr-s3-m12-07",
   "title": {
     "en": "Broken-chord patterns",
-    "tr": "Arpej örüntüleri"
+    "tr": "Arpej kalıpları"
   },
   "goal": {
     "en": "Plays four right-hand arpeggio patterns after Giuliani's Op. 1 on C and G7 at ♩=60.",
-    "tr": "Giuliani'nin Op. 1'i örnek alınarak yazılmış dört sağ el arpej örüntüsünü C ve G7'de ♩=60'ta çalar."
+    "tr": "Giuliani'nin Op. 1'i örnek alınarak yazılmış dört sağ el arpej kalıbını C ve G7'de ♩=60'ta çalar."
   },
   "explanation": [
     {
@@ -15,7 +15,7 @@
     },
     {
       "en": "Mauro Giuliani (1781–1829) wrote 120 right-hand arpeggios in his Op. 1. They use only C and G7, so all your attention goes to the right hand. The four patterns here are short Ostinato exercises after his, with one bass note per chord.",
-      "tr": "Mauro Giuliani (1781–1829), Op. 1'inde 120 sağ el arpeji yazdı. Hepsi yalnız C ve G7 kullanır; böylece bütün dikkatin sağ elde kalır. Buradaki dört örüntü, onunkiler örnek alınarak yazılmış kısa Ostinato alıştırmalarıdır; her akorda tek bir bas notası vardır."
+      "tr": "Mauro Giuliani (1781–1829), Op. 1'inde 120 sağ el arpeji yazdı. Hepsi yalnız C ve G7 kullanır; böylece bütün dikkatin sağ elde kalır. Buradaki dört kalıp, onunkiler örnek alınarak yazılmış kısa Ostinato alıştırmalarıdır; her akorda tek bir bas notası vardır."
     },
     {
       "en": "C is x-3-2-0-1-0 with p on C3. G7 is 3-2-0-0-0-1 with p on G2 and a on F4 at string 1, fret 1.",
@@ -23,7 +23,7 @@
     },
     {
       "en": "You play four patterns, each for one bar of C and one bar of G7: p-i-m-a, p-a-m-i, p-i-m-i and p-m-i-m. Each pattern fits twice into a bar of eighth notes.",
-      "tr": "Dört örüntü çalarsın, her biri bir ölçü C ve bir ölçü G7: p-i-m-a, p-a-m-i, p-i-m-i ve p-m-i-m. Her örüntü bir ölçü sekizliğe iki kez sığar."
+      "tr": "Dört kalıp çalarsın, her biri bir ölçü C ve bir ölçü G7: p-i-m-a, p-a-m-i, p-i-m-i ve p-m-i-m. Her kalıp bir ölçü sekizliğe iki kez sığar."
     },
     {
       "en": "Keep the meter while the order changes. The thumb always lands on beats 1 and 3.",
@@ -50,7 +50,7 @@
     ],
     "task": {
       "en": "Play the eight bars in eighth notes with the click at ♩=60: each pattern for one bar of C and one bar of G7, in the order p-i-m-a, p-a-m-i, p-i-m-i, p-m-i-m.",
-      "tr": "Sekiz ölçüyü klikle ♩=60'ta sekizlik çal: her örüntü bir ölçü C ve bir ölçü G7; sıra p-i-m-a, p-a-m-i, p-i-m-i, p-m-i-m."
+      "tr": "Sekiz ölçüyü klikle ♩=60'ta sekizlik çal: her kalıp bir ölçü C ve bir ölçü G7; sıra p-i-m-a, p-a-m-i, p-i-m-i, p-m-i-m."
     },
     "sequence": "C3:e G3:e C4:e E4:e C3:e G3:e C4:e E4:e | G2:e G3:e B3:e F4:e G2:e G3:e B3:e F4:e | C3:e E4:e C4:e G3:e C3:e E4:e C4:e G3:e | G2:e F4:e B3:e G3:e G2:e F4:e B3:e G3:e | C3:e G3:e C4:e G3:e C3:e G3:e C4:e G3:e | G2:e G3:e B3:e G3:e G2:e G3:e B3:e G3:e | C3:e C4:e G3:e C4:e C3:e C4:e G3:e C4:e | G2:e B3:e G3:e B3:e G2:e B3:e G3:e B3:e",
     "tempo": {
@@ -99,7 +99,7 @@
       },
       "fix": {
         "en": "The order is fine but the grouping drifts. Tap the beat with your foot and let the thumb land on beats 1 and 3 before you change pattern.",
-        "tr": "Sıra yerinde ama gruplama kayıyor. Ayağınla vuruşu say ve örüntü değiştirmeden önce başparmağı 1. ve 3. vuruşa oturt."
+        "tr": "Sıra yerinde ama gruplama kayıyor. Ayağınla vuruşu say ve kalıp değiştirmeden önce başparmağı 1. ve 3. vuruşa oturt."
       }
     },
     {
@@ -115,7 +115,7 @@
   ],
   "adaptation": {
     "en": "Play each pattern in quarter notes, one round per bar, on C only. Then add G7.",
-    "tr": "Her örüntüyü yalnız C'de, ölçü başına bir tur, dörtlük olarak çal. Sonra G7'yi ekle."
+    "tr": "Her kalıbı yalnız C'de, ölçü başına bir tur, dörtlük olarak çal. Sonra G7'yi ekle."
   },
   "repertoire": "Exercises after Mauro Giuliani (1781–1829), Studio per la chitarra, Op. 1, Part 1: right-hand arpeggios on C and G7. Four Ostinato patterns in his manner with one bass note per chord, not a transcription; p-i-m-a is the formula of No. 87, p-a-m-i of No. 88; p-i-m-i and p-m-i-m are close to the first beats of Nos. 83 and 84. Edition compared: Vienna, Artaria, plate 2246, second edition (\"Seconda Edizione originale\"; the work first appeared in 1812); scan: https://archive.org/details/imslp-per-la-chitarra-op1-giuliani-mauro. Public domain, legal review pending. Notation, fingering and tempo by Ostinato.",
   "legacy": "R: guitar.journey.fingerstyle.arpeggio",

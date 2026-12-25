@@ -83,7 +83,7 @@
       },
       "fix": {
         "en": "Count the sharps: none is C, one is G, two is D, three is A.",
-        "tr": "Diyezleri say: hiç yoksa C, bir ise G, iki ise D, üç ise A."
+        "tr": "Diyezleri say: hiç yoksa Do, bir ise Sol, iki ise Re, üç ise La."
       }
     },
     {
@@ -93,13 +93,13 @@
       },
       "fix": {
         "en": "The key note is a half step above the last sharp: F♯ gives G, not F.",
-        "tr": "Ana ses son diyezin yarım ses üstündedir: Fa♯ Sol'u verir, Fa'yı değil."
+        "tr": "Ana ses son diyezin yarım ses üstündedir: Fa♯ Sol'ü verir, Fa'yı değil."
       }
     }
   ],
   "adaptation": {
     "en": "Learn C, G and D first, then add A.",
-    "tr": "Önce C, G ve D'yi öğren, sonra A'yı ekle."
+    "tr": "Önce Do, Sol ve Re'yi öğren, sonra La'yı ekle."
   },
   "minutes": 5,
   "expertPending": true

@@ -45,8 +45,8 @@
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "Each note is Correct and keeps sounding with vibrato for 4 seconds. Speed and width are shown as information only.",
-        "tr": "Her nota Doğru çıkar ve vibratoyla 4 saniye çalmayı sürdürür. Hız ve genişlik yalnız bilgi olarak gösterilir."
+        "en": "Each note keeps sounding with vibrato for 4 seconds. You judge the length, speed and width by ear; the app does not measure them.",
+        "tr": "Her nota vibratoyla 4 saniye çalmayı sürdürür. Süreye, hıza ve genişliğe kulağınla sen karar verirsin; uygulama onları ölçmez."
       }
     }
   },
@@ -68,7 +68,7 @@
       }
     },
     {
-      "error": { "en": "Different note: the pitch drifts upward and stays there.", "tr": "Farklı nota: perde yukarı kayıp orada kalıyor." },
+      "error": { "en": "Different note: the pitch drifts upward and stays there.", "tr": "Farklı nota: ses yukarı kayıp orada kalıyor." },
       "fix": {
         "en": "Let the string come all the way back after each push. The vibrato returns to the fret pitch every time.",
         "tr": "Her itişten sonra teli tamamen geri bırak. Vibrato her seferinde perde sesine döner."

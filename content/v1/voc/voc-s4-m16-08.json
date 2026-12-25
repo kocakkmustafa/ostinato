@@ -54,8 +54,8 @@
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "At least 90% of your notes are in the pool.",
-        "tr": "Notalarının en az %90'ı havuzdan gelir."
+        "en": "Nearly all of your notes are in the pool. You judge this by ear; the app does not check it.",
+        "tr": "Notalarının neredeyse hepsi havuzdan gelir. Buna kulağınla sen karar verirsin; uygulama onu denetlemez."
       }
     }
   },
@@ -100,8 +100,8 @@
         "tr": "Duyamadım."
       },
       "fix": {
-        "en": "Find a quieter spot, keep the phone close and use headphones for the accompaniment.",
-        "tr": "Daha sessiz bir yer bul, telefonu yakın tut ve eşlik için kulaklık kullan."
+        "en": "Find a quieter spot, keep the phone close and sing without headphones.",
+        "tr": "Daha sessiz bir yer bul, telefonu yakın tut ve kulaklıksız söyle."
       }
     }
   ],

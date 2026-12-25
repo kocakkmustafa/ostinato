@@ -48,8 +48,8 @@
       "A6p"
     ],
     "task": {
-      "en": "Play the left hand alone, bars 1–16, with the click at ♩=60. One click is one quarter, so each eighth note is half a click. Then play hands together slowly at ♩=45, and finally at ♩=60. The app judges hands together at either tempo; the left hand alone is your own practice.",
-      "tr": "Yalnız sol eli, 1–16. ölçüler, ♩=60'ta klikle çal. Bir klik bir dörtlüktür, yani her sekizlik yarım kliktir. Sonra eller birlikte ♩=45'te yavaşça, en sonunda ♩=60'ta çal. Uygulama eller birlikte çalışı iki tempoda da değerlendirir; yalnız sol el senin kendi alıştırmandır."
+      "en": "Play the left hand alone, bars 1–16, with the click at ♩=60. One click is one quarter, so each eighth note is half a click. Only the click counts this way; the music still moves in two groups of three. Then play hands together slowly at ♩=45, and finally at ♩=60. The app judges hands together at either tempo; the left hand alone is your own practice.",
+      "tr": "Yalnız sol eli, 1–16. ölçüler, ♩=60'ta klikle çal. Bir klik bir dörtlüktür, yani her sekizlik yarım kliktir. Yalnız klik böyle sayar; müzik yine iki üçlü grup hâlinde akar. Sonra eller birlikte ♩=45'te yavaşça, en sonunda ♩=60'ta çal. Uygulama eller birlikte çalışı iki tempoda da değerlendirir; yalnız sol el senin kendi alıştırmandır."
     },
     "hands": {
       "right": "3/4: F5:h E5:e D5:e | C♯5:h. | D5:h E5:e F5:e | E5:h. | F♯5:h E♯5:e F♯5:e | A5:q G5:q. F5:e~q E5:q. D5:e | C♯5:q. E5:q. | F5:h E5:e D5:e | C♯5:h. | D5:h E5:e F5:e | E5:h. | F♯5:h E♯5:e F♯5:e | A5:q G5:q. F5:e~q E5:e D5:q C♯5:e | D5:q. er qr",
@@ -81,7 +81,7 @@
     },
     {
       "en": "I did not speed up or slow down.",
-      "tr": "Hızlanmadım ya da yavaşlamadım."
+      "tr": "Ne hızlandım ne de yavaşladım."
     },
     {
       "en": "My line matched the reference at the slow tempo.",

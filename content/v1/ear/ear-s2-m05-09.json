@@ -15,7 +15,7 @@
     },
     {
       "en": "A drone is a long held note under the music. Here it holds do, so you always know where home is.",
-      "tr": "Dron, müziğin altında uzun tutulan bir nottur. Burada do'yu tutar; böylece evin nerede olduğunu hep bilirsin."
+      "tr": "Dron, müziğin altında uzun tutulan bir notadır. Burada do'yu tutar; böylece evin nerede olduğunu hep bilirsin."
     },
     {
       "en": "Each question plays one note over the drone. Hear how it sits against do, then choose its degree: 1, 3 or 5.",
@@ -41,8 +41,8 @@
       "A0"
     ],
     "task": {
-      "en": "Hear one note over the drone and choose its degree: 1, 3 or 5. If your answer differs, “your answer” and “correct” appear side by side; listen to both.",
-      "tr": "Dronun üstünde bir nota dinle ve derecesini seç: 1, 3 ya da 5. Cevabın farklıysa ekranda “senin cevabın” ve “doğrusu” yan yana çıkar; ikisini de dinle."
+      "en": "Hear one note over the drone and choose its degree: 1, 3 or 5. If your answer differs, “your answer” and “expected” appear side by side; listen to both.",
+      "tr": "Dronun üstünde bir nota dinle ve derecesini seç: 1, 3 ya da 5. Cevabın farklıysa ekranda “senin cevabın” ve “beklenen” yan yana çıkar; ikisini de dinle."
     },
     "pass": {
       "levelDefault": false,
@@ -89,8 +89,8 @@
     }
   ],
   "adaptation": {
-    "en": "Replay each of the three notes against the drone until you know them, then answer.",
-    "tr": "Üç notanın her birini dronun üstünde tanıyana kadar tekrar dinle, sonra cevapla."
+    "en": "Replay the note over the drone as often as you like, hear do-mi-sol in your head, then answer.",
+    "tr": "Notayı dronun üstünde istediğin kadar yeniden dinle, do-mi-sol'ü içinden duy, sonra cevapla."
   },
   "minutes": 6,
   "expertPending": true

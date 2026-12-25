@@ -58,8 +58,8 @@
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "Finish the scale up and down within the level's pitch criteria. The app marks a break note if it sees a jump; a scale with no jump passes too.",
-        "tr": "Gamı seviyenin perde ölçütü içinde çıkıp in. Uygulama bir sıçrama görürse geçiş notasını işaretler; sıçramasız bir gam da geçer."
+        "en": "Finish the scale up and down within the level's pitch criteria. You find the break note yourself on the pitch line; a scale with no jump passes too.",
+        "tr": "Gamı seviyenin perde ölçütü içinde çıkıp in. Geçiş notasını perde çizgisinde kendin bulursun; sıçramasız bir gam da geçer."
       }
     }
   },

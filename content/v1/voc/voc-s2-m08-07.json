@@ -44,8 +44,8 @@
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "In at least 3 of the 4 sentences, the word in capitals is the loudest, at least 3 dB above the other words. The difference in loudness is only a hint and never fails the task.",
-        "tr": "4 cümlenin en az 3'ünde büyük harfli sözcük en gür olanıdır; diğer sözcüklerden en az 3 dB yüksektir. Ses yüksekliği farkı yalnızca ipucudur ve görevi asla bozmaz."
+        "en": "In at least 3 of the 4 sentences, you hear the word in capitals as the loudest. You judge this by ear; the app does not measure loudness.",
+        "tr": "4 cümlenin en az 3'ünde büyük harfli sözcüğü en gür sözcük olarak duyarsın. Buna kulağınla sen karar verirsin; uygulama gürlüğü ölçmez."
       }
     }
   },
@@ -76,8 +76,8 @@
     },
     {
       "error": {
-        "en": "Correct, but the stressed word is less than 3 dB above the rest.",
-        "tr": "Doğru, ama vurgulu sözcük kalanından 3 dB'den az yüksek."
+        "en": "Correct, but the stressed word hardly stands out from the rest.",
+        "tr": "Doğru, ama vurgulu sözcük kalanından pek öne çıkmıyor."
       },
       "fix": {
         "en": "Make the other words lighter instead of pushing the stressed one.",

@@ -64,15 +64,15 @@
     {
       "error": { "en": "Different chord: string 1 not heard.", "tr": "Farklı akor: 1. tel duyulmadı." },
       "fix": {
-        "en": "In Bm the index tip lifts. Move it closer to the fret and press string 1 with its edge.",
-        "tr": "Bm'de işaret parmağının ucu kalkıyor. Parmağı perdeye yaklaştır ve 1. teli kenarıyla bas."
+        "en": "In Bm the index finger lifts near its base. Move it closer to the fret and press string 1 with its edge.",
+        "tr": "Bm'de işaret parmağı dibine yakın yerden kalkıyor. Parmağı perdeye yaklaştır ve 1. teli kenarıyla bas."
       }
     },
     {
       "error": { "en": "Couldn't hear.", "tr": "Duyamadım." },
       "fix": {
-        "en": "Use headphones for the accompaniment and keep the phone close to the guitar.",
-        "tr": "Eşlik için kulaklık kullan ve telefonu gitara yakın tut."
+        "en": "Find a quieter spot, keep the phone close and use headphones for the click.",
+        "tr": "Daha sessiz bir yer bul, telefonu yakın tut ve klik için kulaklık kullan."
       }
     }
   ],

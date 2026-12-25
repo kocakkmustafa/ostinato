@@ -14,8 +14,8 @@
       "tr": "Ferdinando Carulli (1770–1841), Paris'te ders veren İtalyan bir gitaristti. Metodu Op. 241, öğrenciler için kısa parçalar içerir."
     },
     {
-      "en": "This lesson uses Andantino No. 20 in A minor, 6/8: the first section, bars 1–10, which starts with a one-eighth pickup. Andantino means a gentle walking pace.",
-      "tr": "Bu ders La minör, 6/8'lik 20 numaralı Andantino'yu kullanır: bir sekizlik öncüyle başlayan ilk bölüm, 1–10. ölçüler. Andantino, yumuşak bir yürüyüş hızı demektir."
+      "en": "This lesson uses Andantino No. 20 in A minor, 6/8: the first section, bars 1–10, which starts with a one-eighth pickup. Andantino means a gentle walking pace. The quarter note is ♩=60; the click marks the two big beats of each bar at ♩.=40.",
+      "tr": "Bu ders La minör, 6/8'lik 20 numaralı Andantino'yu kullanır: bir sekizlik öncüyle başlayan ilk bölüm, 1–10. ölçüler. Andantino, yumuşak bir yürüyüş hızı demektir. Dörtlük ♩=60'tır; klik her ölçünün iki büyük vuruşunu ♩.=40'ta verir."
     },
     {
       "en": "The melody is the top note of each chord and each single upper note. Below it the thumb plays the bass and the fingers fill in the chord. Bar 8 ends on the highest note, A4: string 1, fret 5, finger 4. In the full version, release the chord before you reach for it.",
@@ -26,8 +26,8 @@
       "tr": "Ölçülen çalışta ezgiyi, ekrandaki dizi gibi, tek başına çalarsın. Sonra bası ve akorlarıyla bütün dokuyu çal; bu ikinci çalış ölçülmez."
     },
     {
-      "en": "Practise in two-bar sections at a slow tempo, then join them. The score and fingering on screen are an Ostinato edition.",
-      "tr": "Önce yavaş tempoda iki ölçülük bölümlerle çalış, sonra birleştir. Ekrandaki nota ve parmak numaraları Ostinato düzenlemesidir."
+      "en": "Practise in two-bar sections at a slow tempo, then join them. The melody on screen is an Ostinato edition; the bass and the chords are not on screen.",
+      "tr": "Önce yavaş tempoda iki ölçülük bölümlerle çalış, sonra birleştir. Ekrandaki ezgi Ostinato düzenlemesidir; bas ve akorlar ekranda yok."
     }
   ],
   "referenceAudio": {
@@ -48,8 +48,8 @@
       "A3"
     ],
     "task": {
-      "en": "Run 1, measured: play the melody alone from the screen with the click, first in two-bar sections, then bars 1–10 at ♩=60. Run 2, not measured: play bars 1–10 as written, with the bass and the chord notes under the melody.",
-      "tr": "1. çalış, ölçülür: ezgiyi ekrandan klikle tek başına çal; önce iki ölçülük bölümlerle, sonra 1–10. ölçüleri ♩=60'ta. 2. çalış, ölçülmez: 1–10. ölçüleri yazıldığı gibi, ezginin altında bas ve akor notalarıyla çal."
+      "en": "Run 1, measured: play the melody alone from the screen with the click, first in two-bar sections, then bars 1–10 at ♩=60. Run 2, not measured: from your own copy of the score, play bars 1–10 with the bass and the chord notes under the melody.",
+      "tr": "1. çalış, ölçülür: ezgiyi ekrandan klikle tek başına çal; önce iki ölçülük bölümlerle, sonra 1–10. ölçüleri ♩=60'ta. 2. çalış, ölçülmez: 1–10. ölçüleri kendi notandan, ezginin altında bas ve akor notalarıyla çal."
     },
     "sequence": "6/8: q.r qr E4:e | C4:q E4:e B3:q E4:e | C4:e. B3:s C4:e A3:q E4:e | F4:q E4:e D4:q C4:e | C4:q. B3:q E4:e | C4:q E4:e B3:q E4:e | C4:e. D4:s E4:e A3:q E4:e | F4:e D4:e B3:e A3:q G#3:e | F4:q. E4:q A4:e | F4:e D4:e B3:e A3:q G#3:e | A3:q. A3:q G3:e",
     "tempo": {
@@ -73,11 +73,11 @@
     },
     {
       "en": "I kept going after a slip.",
-      "tr": "Bir kaçıştan sonra devam ettim."
+      "tr": "Bir hatadan sonra devam ettim."
     },
     {
       "en": "I did not speed up or slow down.",
-      "tr": "Hızlanmadım ya da yavaşlamadım."
+      "tr": "Ne hızlandım ne de yavaşladım."
     },
     {
       "en": "My line matched the reference at the slow tempo.",
@@ -92,7 +92,7 @@
       },
       "fix": {
         "en": "Late notes gather around the bar lines. Loop the two bars around the slip at ♩=45, then rejoin the piece.",
-        "tr": "Geç notalar ölçü çizgilerinin çevresinde toplanıyor. Kaçışın olduğu iki ölçüyü ♩=45'te döngüle, sonra parçaya dön."
+        "tr": "Geç notalar ölçü çizgilerinin çevresinde toplanıyor. Hatanın olduğu iki ölçüyü ♩=45'te döngüle, sonra parçaya dön."
       }
     },
     {

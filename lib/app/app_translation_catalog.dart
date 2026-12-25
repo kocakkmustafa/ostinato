@@ -9,7 +9,6 @@ import 'package:intl/intl.dart';
 import 'app_message_id.dart';
 import 'app_message_ids.dart';
 import 'bidi_notation.dart';
-import 'trial_build.dart';
 
 const supportedLanguageTags = <String>[
   'tr',
@@ -278,6 +277,11 @@ final class AppTranslationsDelegate
   /// Courses with a packaged language file (`assets/l10n/<tag>.<course>.json`).
   static const shippedCourseCatalogs = {'gtr', 'ear'};
 
+  /// More courses with words in the package. Only the entry file of the desk's
+  /// trial build hands them in, before the app starts; no build flag is read
+  /// here.
+  static Set<String> trialCourseCatalogs = const {};
+
   /// en and tr catalogs stay whole (surface-honesty parity gate): no course files.
   static const wholeCatalogTags = {'en', 'tr'};
 
@@ -354,7 +358,7 @@ final class AppTranslationsDelegate
         if (base.messages.isNotEmpty) {
           for (final course in {
             ...shippedCourseCatalogs,
-            if (ostinatoTrialBuild) ...const {'voc', 'pno'},
+            ...trialCourseCatalogs,
             ...state.requested,
           }) {
             await _loadCourseFile(assets, state, tag, course);
