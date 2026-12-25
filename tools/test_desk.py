@@ -1,0 +1,333 @@
+"""`tool/desk/desk.py` with made-up tools and made-up logs. No device is started, nothing is built."""
+import contextlib
+import hashlib
+import importlib.util
+import io
+import json
+import os
+import plistlib
+import re
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from unittest import mock
+
+ROOT = Path(__file__).resolve().parent.parent
+spec = importlib.util.spec_from_file_location("desk", ROOT / "tool/desk/desk.py")
+desk = importlib.util.module_from_spec(spec)
+sys.modules["desk"] = desk
+spec.loader.exec_module(desk)
+
+UDID = "0A1B2C3D-0000-4000-8000-0A1B2C3D4E5F"
+NOTES = {"k": "notes", "pending": 0, "correct": 40, "differentNote": 9, "couldNotHear": 7}
+RESULT = {"k": "result", "phase": "finished", "heard": 7}
+
+
+def lesson(notes=NOTES, result=RESULT, end=True, **more):
+    records = [{**notes, **more}, {**result, **more}] + [{"k": "end"}] * end
+    return "".join(f"     1.0 I flutter : OSTINATO_LESSON {json.dumps(r, separators=(',', ':'))}\n" for r in records)
+
+
+class VerdictTest(unittest.TestCase):
+    def test_a_lesson(self):
+        self.assertEqual(desk.lesson_verdict(lesson(), new=False), (desk.PASS, "49 notes heard, last run finished"))
+        self.assertEqual(desk.lesson_verdict(lesson(end=False), new=False)[0], desk.INCOMPLETE)
+        self.assertEqual(desk.lesson_verdict(lesson(result={**RESULT, "phase": "failed"}), new=False)[0], desk.FAIL)
+        broke = 'OSTINATO_LESSON {"k":"failed","error":"Bad state: no made-up microphone"}\n'
+        self.assertEqual(desk.lesson_verdict(broke, new=True),
+                         (desk.INCOMPLETE, "the lesson broke off: Bad state: no made-up microphone"))
+        with self.assertRaisesRegex(desk.Stop, "cut line"):
+            desk.lesson_verdict('OSTINATO_LESSON {"k":"no', new=False)
+
+    def test_in_the_new_way_dart_may_not_have_answered(self):
+        self.assertEqual(desk.lesson_verdict(lesson(fallbacks=0), new=True)[0], desk.PASS)
+        code, seen = desk.lesson_verdict(lesson(fallbacks=1), new=True)
+        self.assertEqual(code, desk.FAIL)
+        self.assertIn("1 answered by Dart instead", seen)
+
+    def test_the_piano(self):
+        self.assertEqual(desk.piano_verdict("x PIANO_PILOT PASS pairs\nx PIANO_PILOT DONE passed=9 failed=0\n"),
+                         (desk.PASS, "9 passed, 0 failed"))
+        for text, code in [("PIANO_PILOT PASS a\n", desk.INCOMPLETE),
+                           ("PIANO_PILOT DONE passed=0 failed=0\n", desk.FAIL),
+                           ("PIANO_PILOT FAIL lost keys\nPIANO_PILOT DONE passed=8 failed=1\n", desk.FAIL),
+                           ("PIANO_PILOT FAIL lost keys\nPIANO_PILOT DONE passed=8 failed=0\n", desk.FAIL),
+                           ("PIANO_PILOT DONE passed=8 failed=0\n" * 2, desk.INCOMPLETE),
+                           ("PIANO_PILOT FAIL keyboard found · CoreMIDI -10844\nPIANO_PILOT DONE passed=0 failed=1\n",
+                            desk.INCOMPLETE)]:
+            self.assertEqual(desk.piano_verdict(text)[0], code, text)
+
+    def test_the_voice_table(self):
+        """The three endings of metrics.py, and nothing else, are understood."""
+        metrics = (ROOT / "tool/voice_pilot/metrics.py").read_text(encoding="utf-8")
+        for text, code in [("limits 1 to 3 hold in the shown classes", desk.PASS),
+                           ("at least one limit fails", desk.FAIL),
+                           ("nothing shown, too few notes", desk.INCOMPLETE)]:
+            self.assertIn(f"'{text}'", metrics)
+            self.assertEqual(desk.voice_verdict(f"table\nRESULT: {text}\n")[0], code)
+        self.assertEqual(desk.voice_verdict("")[0], desk.INCOMPLETE)
+
+
+class PackageTest(unittest.TestCase):
+    def test_never_a_release_build(self):
+        for parts in desk.PARTS.values():
+            for part in parts:
+                command = desk.build_command(part, "android-arm64")
+                self.assertIn(f"--{part.mode}", command)
+                self.assertNotIn("--release", command)
+                self.assertTrue((ROOT / part.entry).exists(), part.entry)
+                self.assertNotIn("lib/", part.entry)
+        with self.assertRaisesRegex(desk.Stop, "only debug and profile"):
+            desk.build_command(desk.Part("x", "android", "release", "tool/speed_check/app.dart"), "android-arm64")
+
+    def test_the_made_up_microphone_only_in_debug_builds(self):
+        for part in sum(desk.PARTS.values(), []):
+            if desk.FAKE[0] in part.defines:
+                self.assertEqual(part.mode, "debug")
+
+    def test_the_lessons_of_the_real_pubspec(self):
+        before = (ROOT / "pubspec.yaml").read_text(encoding="utf-8")
+        after = desk.with_lessons(before)
+        languages = re.findall(r"- path: (assets/l10n/\S+)\.ear\.json\n", before)
+        self.assertEqual(len(languages), 12)
+        added = [f"    - content/v1/{c}/" for c in ("voc", "pno")]
+        added += [f"    - path: {x}.{c}.json" for x in languages for c in ("voc", "pno")]
+        for line in added:
+            self.assertEqual(after.count(line + "\n"), 1, line)
+            self.assertTrue((ROOT / line.split("- ")[1].removeprefix("path: ")).exists(), line)
+        left = after
+        for line in added:
+            tail = "" if line.endswith("/") else "\n      transformers:\n        - package: l10n_compact"
+            left = left.replace(line + tail + "\n", "")
+        self.assertEqual(left, before)
+        with self.assertRaises(desk.Stop):
+            desk.with_lessons(before.replace("content/v1/ear/", "content/v1/oor/"))
+
+    def test_the_pubspec_comes_back_after_a_failure(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            file = root / "pubspec.yaml"
+            file.write_bytes((ROOT / "pubspec.yaml").read_bytes())
+            trial = desk.PARTS["trial"][0]
+            with mock.patch.object(desk, "ROOT", root):
+                with self.assertRaises(KeyboardInterrupt), desk.changed_spec(trial):
+                    self.assertIn("content/v1/voc/", file.read_text())
+                    raise KeyboardInterrupt
+                self.assertEqual(file.read_bytes(), (ROOT / "pubspec.yaml").read_bytes())
+                with desk.changed_spec(desk.PARTS["piano"][0]):
+                    self.assertNotIn("content/v1/voc/", file.read_text())
+
+    def test_the_keyboard_goes_into_a_copy(self):
+        with tempfile.TemporaryDirectory() as folder:
+            app = Path(folder) / "built/Runner.app"
+            app.mkdir(parents=True)
+            (app / "Info.plist").write_bytes(plistlib.dumps({"CFBundleIdentifier": desk.PACKAGE}))
+            signed = []
+            with mock.patch.object(desk, "sh", lambda *c, **k: signed.append(c)):
+                copy = desk.allow_keyboard(app, Path(folder))
+            self.assertEqual(plistlib.loads((copy / "Info.plist").read_bytes())["UIBackgroundModes"], ["audio"])
+            self.assertNotIn("UIBackgroundModes", plistlib.loads((app / "Info.plist").read_bytes()))
+            self.assertEqual(signed[0][0], "codesign")
+            self.assertEqual(signed[0][-1], copy)
+        shipped = plistlib.loads((ROOT / "ios/Runner/Info.plist").read_bytes())
+        self.assertNotIn("audio", shipped.get("UIBackgroundModes", []))
+
+    def test_no_build_from_a_dirty_worktree_or_a_full_disk(self):
+        part = desk.PARTS["piano"][0]
+        room = mock.Mock(free=30e9)
+        with mock.patch.object(desk.shutil, "disk_usage", return_value=room), \
+                mock.patch.object(desk, "dirty", return_value=" M lib/main.dart"):
+            with self.assertRaisesRegex(desk.Stop, "not clean"):
+                desk.build(part, "emulator-5554", Path("/nowhere"))
+            room.free = 20e9
+            with self.assertRaisesRegex(desk.Stop, "20 GB free"):
+                desk.build(part, "emulator-5554", Path("/nowhere"))
+
+
+ADB = r"""#!{python}
+import os, sys
+from pathlib import Path
+state = Path(os.environ["FAKE"])
+args = sys.argv[3:]
+with open(state / "calls", "a") as f:
+    f.write("adb " + " ".join(args) + "\n")
+here = state / "installed"
+if args[:4] == ["shell", "pm", "list", "packages"]:
+    print("package:com.yulalab.ostinato" if here.exists() else "")
+elif args[0] == "install":
+    here.write_text(args[1])
+elif args[0] == "uninstall":
+    here.unlink()
+elif args[:2] == ["shell", "pidof"]:
+    sys.exit(0 if not (state / "dead").exists() else 1)
+elif args[0] == "exec-out":
+    sys.stdout.write("picture")
+elif args[:2] == ["logcat", "-d"]:
+    sys.stdout.write(Path(here.read_text()).read_text())
+"""
+
+
+class RoundTest(unittest.TestCase):
+    """Whole rounds: the package given with --app is the made-up device log itself."""
+
+    def setUp(self):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.dir = Path(folder.name).resolve()
+        tools = self.dir / "bin"
+        tools.mkdir()
+        (tools / "adb").write_text(ADB.replace("{python}", sys.executable))
+        (tools / "adb").chmod(0o755)
+        self.load = 5.0
+        for patch in (mock.patch.dict(os.environ, {"FAKE": str(self.dir), "PATH": f"{tools}:{os.environ['PATH']}"}),
+                      mock.patch.object(desk, "load", lambda: self.load),
+                      mock.patch.object(desk.time, "sleep")):
+            patch.start()
+            self.addCleanup(patch.stop)
+
+    def log(self, name, text):
+        file = self.dir / name
+        file.write_text(text, encoding="utf-8")
+        return str(file)
+
+    def round(self, *args, out="out"):
+        said = io.StringIO()
+        with contextlib.redirect_stdout(said), contextlib.redirect_stderr(said):
+            code = desk.main([*args, "--out", str(self.dir / out)])
+        self.said = said.getvalue()
+        return code
+
+    def result(self, out="out"):
+        return (self.dir / out / "RESULT.md").read_text(encoding="utf-8")
+
+    def calls(self):
+        return (self.dir / "calls").read_text().splitlines()
+
+    PIANO = "PIANO_PILOT PASS pairs\nPIANO_PILOT DONE passed=9 failed=0\n"
+
+    def test_the_piano_round(self):
+        app = self.log("a.apk", self.PIANO)
+        self.assertEqual(self.round("piano", "--android", "emulator-5554", "--app", f"android-piano={app}"), 0)
+        self.assertIn("| android-piano | PASSED | 9 passed, 0 failed | 5.0, 5.0, 5.0 |", self.result())
+        self.assertIn(hashlib.sha256(self.PIANO.encode()).hexdigest(), self.result())
+        self.assertIn("no phone", self.result())
+        self.assertIn("adb shell svc power stayon true", self.calls())
+        self.assertEqual(self.calls()[-1], "adb shell am force-stop com.yulalab.ostinato")
+
+    def test_a_busy_mac_does_not_count(self):
+        app = self.log("a.apk", self.PIANO)
+        self.load = 40.0
+        args = ("piano", "--android", "emulator-5554", "--app", f"android-piano={app}")
+        self.assertEqual(self.round(*args, "--wait", "0"), 4)
+        self.assertIn("DOES NOT COUNT, the Mac was too busy", self.result())
+        self.assertNotIn("adb install", "\n".join(self.calls()) if (self.dir / "calls").exists() else "")
+        # Calm at the start, busy at the end: the pass does not count either.
+        loads = iter([5.0, 5.0])
+        with mock.patch.object(desk, "load", lambda: next(loads, 31.5)):
+            self.assertEqual(self.round(*args, out="two"), 4)
+        self.assertIn("load 5.0 at the start, 31.5 at the end, at most 25 is allowed. Seen: 9 passed", self.result("two"))
+
+    def test_an_app_that_is_there_is_only_removed_with_wipe(self):
+        app = self.log("a.apk", self.PIANO)
+        (self.dir / "installed").write_text("the desk's own app")
+        args = ("piano", "--android", "emulator-5554", "--app", f"android-piano={app}")
+        self.assertEqual(self.round(*args), 2)
+        self.assertEqual((self.dir / "installed").read_text(), "the desk's own app")
+        self.assertEqual(self.round(*args, "--wipe", out="two"), 0)
+
+    def test_an_app_that_ends_by_itself_is_no_result(self):
+        app = self.log("a.apk", "PIANO_PILOT PASS pairs\n")
+        (self.dir / "dead").touch()
+        self.assertEqual(self.round("piano", "--android", "emulator-5554", "--app", f"android-piano={app}"), 2)
+        self.assertIn("the app ended by itself", self.result())
+
+    def test_the_judge_round_ends_with_the_decision(self):
+        apps = [("bench", 'OSTINATO_JUDGE {"k":"start"}\nOSTINATO_JUDGE {"k":"end"}\n'), ("lesson", lesson()),
+                ("new", lesson(fallbacks=0))]
+        given = sum((["--app", f"android-{n}={self.log(n, text)}"] for n, text in apps), [])
+        asked = []
+
+        def verdict(*cmd, out):
+            asked.append([str(c) for c in cmd])
+            return 1 if "decide.py" in str(cmd[0]) else 0
+        with mock.patch.object(desk, "verdict_of", verdict):
+            self.assertEqual(self.round("judge", "--android", "emulator-5554", *given), 1)
+        out = self.dir / "out"
+        self.assertEqual(asked[-1][1:], ["--android", str(out / "android-bench.log"), str(out / "android-lesson.log")])
+        self.assertIn("| decision | FAILED | NO: the Dart judge stays first |", self.result())
+        self.assertEqual((out / "android-new.png").read_text(), "picture")
+        # The second and third part replace the app of this round without --wipe.
+        self.assertEqual(sum("uninstall" in c for c in self.calls()), 2)
+
+    def test_the_real_decision_script_without_ios_decides_nothing(self):
+        apps = [("bench", 'OSTINATO_JUDGE {"k":"start"}\nOSTINATO_JUDGE {"k":"end"}\n'), ("lesson", lesson()),
+                ("new", lesson(fallbacks=0))]
+        given = sum((["--app", f"android-{n}={self.log(n, text)}"] for n, text in apps), [])
+        self.assertEqual(self.round("judge", "--android", "emulator-5554", *given), 2)
+        self.assertIn("NOT DECIDED", (self.dir / "out/decision.md").read_text(encoding="utf-8"))
+
+    def test_the_trial_leaves_the_app_open(self):
+        app = self.log("a.apk", 'OSTINATO_TRIAL {"k":"ready"}\n')
+        self.assertEqual(self.round("trial", "--android", "emulator-5554", "--app", f"android-trial={app}"), 3)
+        self.assertNotIn("adb shell am force-stop com.yulalab.ostinato", self.calls())
+
+    def test_speed_uses_the_scripts_that_are_there(self):
+        app = self.log("a.apk", "")
+        ran = mock.Mock(returncode=0, stderr="")
+        for verdict, code in ((0, 0), (1, 1), (2, 2), (3, 3)):
+            with mock.patch.object(desk.subprocess, "run", return_value=ran) as run, \
+                    mock.patch.object(desk, "verdict_of", return_value=verdict):
+                got = self.round("speed", "--android", "emulator-5554", "--app", f"android-speed={app}", out=f"s{verdict}")
+            self.assertEqual(got, code)
+            self.assertIn("tool/speed_check/run.py", run.call_args.args[0][1])
+        ran = mock.Mock(returncode=2, stderr="STOPPED, no result: load of the Mac 44, at most 25 is allowed")
+        with mock.patch.object(desk.subprocess, "run", return_value=ran):
+            self.assertEqual(self.round("speed", "--android", "emulator-5554", "--app", f"android-speed={app}", out="b"), 4)
+
+    def test_no_phone_no_name_no_old_folder(self):
+        app = self.log("a.apk", self.PIANO)
+        self.assertEqual(self.round("piano", "--android", "R58N12345", "--app", f"android-piano={app}"), 2)
+        self.assertIn("only an emulator", self.result())
+        self.assertEqual(self.round("piano", "--ios", "booted", "--app", f"ios-piano={app}", out="two"), 2)
+        self.assertIn("full id of one simulator", self.result("two"))
+        for bad in (["piano", "--android", "emulator-5554"], ["piano"], ["voice"]):
+            with self.assertRaises(SystemExit):
+                self.round(*bad)  # the folder is there already, no device, no data
+        with self.assertRaises(SystemExit), contextlib.redirect_stderr(io.StringIO()):
+            desk.main(["piano", "--android", "emulator-5554", "--out", str(ROOT / "desk-out")])
+        self.assertEqual(self.round("piano", "--android", "emulator-5554", "--app", f"ios-piano={app}", out="three"), 2)
+
+    def test_the_words_the_apps_say_are_the_words_waited_for(self):
+        """A renamed line in an app would let the script wait for nothing."""
+        ends = {k: v[0] for k, v in desk.ENDS.items()}
+        text = {k: (ROOT / k).read_text(encoding="utf-8") for k in (
+            "tool/course_trial/panel.dart", "tool/judge_compare/lesson_run.dart", "tool/judge_compare/bench.dart",
+            "tool/piano_pilot/pilot.dart", "tool/piano_pilot_probe.dart")}
+        ready = re.search(r"trialReady = '(.*)';", text["tool/course_trial/panel.dart"])[1]
+        self.assertRegex(ready, ends["trial"])
+        self.assertIn("lessonTag = 'OSTINATO_LESSON'", text["tool/judge_compare/lesson_run.dart"])
+        self.assertIn("{'k': 'end'}", text["tool/judge_compare/lesson_run.dart"])
+        self.assertIn("'k': 'end'", text["tool/judge_compare/bench.dart"])
+        self.assertIn("DONE passed=$passed failed=$failed", text["tool/piano_pilot/pilot.dart"])
+        self.assertIn("print('PIANO_PILOT $line')", text["tool/piano_pilot_probe.dart"])
+
+
+class IosTest(unittest.TestCase):
+    def test_the_console_is_followed_and_its_process_ended(self):
+        with tempfile.TemporaryDirectory() as folder:
+            log = Path(folder) / "ios.log"
+            device = desk.Ios(UDID)
+            device.simctl = (sys.executable, "-c",
+                             "import sys, time\n"
+                             "if sys.argv[1] == 'launch':\n"
+                             "    print('flutter: ' + sys.argv[-1] + ' PIANO_PILOT DONE passed=3 failed=0', flush=True)\n"
+                             "    time.sleep(60)")
+            text = desk.follow(device, log, desk.ENDS["piano"][0], 30, step=0.1)
+            self.assertIn(desk.PACKAGE, text)
+            self.assertIsNotNone(device.console.returncode)
+
+
+if __name__ == "__main__":
+    unittest.main()

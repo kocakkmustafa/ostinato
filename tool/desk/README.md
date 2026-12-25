@@ -1,0 +1,48 @@
+# The desk's rounds, one command each
+
+```sh
+python3 tool/desk/desk.py speed --android emulator-5554 --ios <simulator id> --out <new folder>
+```
+`speed` (O2-113), `judge` (O2-145 and O2-168), `piano` (O2-165), `voice` (O2-157, no device),
+`trial` (O2-155, O2-158, O2-162, O2-164: the closed courses to try by hand). One system alone is
+allowed. The result is `RESULT.md` in the new folder, beside the logs, the tables and the pictures.
+
+| Exit | Meaning |
+|---|---|
+| 0 | every part passed |
+| 1 | a limit is exceeded or an answer is wrong: a finding, do not repeat until it passes |
+| 2 | something was not measured: repeat that part |
+| 3 | complete, but nothing with a verdict (debug times, the trial app) |
+| 4 | the Mac was too busy at the start or the end: the number does not count |
+
+## Rules
+- The limits stand beside each measurement (`tool/speed_check/README.md`, `tool/judge_compare/decide.py`,
+  `tool/piano_pilot/pilot.dart`, `tool/voice_pilot/LIMITS.md`). The script has none of its own.
+- Load: 25 at the start and at the end for `speed` and `piano`. After the build the script waits up to
+  half an hour for a calm Mac (`--wait <minutes>`). `judge` compares two judges with each other in
+  every round, and `voice` counts notes and no time: the load is written down there, it decides nothing.
+- Only a throw-away emulator or simulator, named by its own id. An app that is there is removed
+  with its data only with `--wipe`.
+- It builds from a clean worktree with 25 GB free. To measure a package that is there already:
+  `--app <part>=<path>` (`android-speed`, `ios-speed`, `android-bench`, `android-lesson`, `android-new`,
+  the same with `ios-`, `android-piano`, `ios-piano`, `android-trial`, `ios-trial`).
+- Never a release build. Afterwards one ordinary `flutter build` before anything is archived in Xcode.
+
+## What a build changes, and what is put back
+- `trial` adds the lessons and the words of the voice and piano courses to `pubspec.yaml` for the time
+  of the build and puts the file back byte for byte. After a crash of the Mac: `git checkout -- pubspec.yaml`.
+- `ios-piano` and `ios-trial` give a COPY of the built app the background mode "audio" and sign it
+  again: iOS allows the virtual keyboard only then. `ios/Runner/Info.plist` stays as it is.
+
+## The rounds
+- `judge` runs three parts on each system: the bench, a lesson that plays itself until 48 notes were
+  heard with both judges, and the same lesson judged in the new way, with a picture of the result; in
+  the new way no note may have been answered by the Dart judge instead. Then `decide.py`.
+- `trial` ends with the app open. The violet button TRIAL (it can be moved) opens every voice and piano
+  lesson without locks, counts the lesson about stop signals as passed, connects a virtual keyboard with
+  eight keys, and hides for 20 seconds for a picture. No account, no server.
+- `voice` needs `vocadito.zip` (`--data`; Bittner and others 2021, Zenodo 5578807, CC BY 4.0: name the
+  authors wherever a number is used).
+
+An emulator and a simulator are no phone. State 2026-12-25: tried with made-up output only
+(`tools/test_desk.py`), no round ran on a device yet.

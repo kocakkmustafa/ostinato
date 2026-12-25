@@ -19,6 +19,12 @@ const bool kRustJudgeTrial =
 /// practice either. Made only when the choice is open.
 final RustFirstJudge _shared = RustFirstJudge();
 
+/// Notes the Dart judge had to answer since the app started. Read by the trial
+/// of the new way (`tool/judge_compare/lesson.dart`): a picture of a good run
+/// says nothing if the bridge was closed behind it.
+@visibleForTesting
+int get rustFirstFallbacks => _shared.fallbacks;
+
 /// The judge for the live controller: null means its own Dart judge.
 NoteAnalyzer? rustFirstAnalyzer({
   bool open = ostinatoRustNoteJudge || kRustJudgeTrial,

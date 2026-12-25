@@ -9,6 +9,7 @@ import 'package:intl/intl.dart';
 import 'app_message_id.dart';
 import 'app_message_ids.dart';
 import 'bidi_notation.dart';
+import 'trial_build.dart';
 
 const supportedLanguageTags = <String>[
   'tr',
@@ -351,7 +352,11 @@ final class AppTranslationsDelegate
         // a run-time ensureCourse call (voc/pno are never packaged).
         // A language whose main catalog failed stays on source text, no more reads.
         if (base.messages.isNotEmpty) {
-          for (final course in {...shippedCourseCatalogs, ...state.requested}) {
+          for (final course in {
+            ...shippedCourseCatalogs,
+            if (ostinatoTrialBuild) ...const {'voc', 'pno'},
+            ...state.requested,
+          }) {
             await _loadCourseFile(assets, state, tag, course);
           }
         }
