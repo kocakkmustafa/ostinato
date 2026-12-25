@@ -119,6 +119,10 @@ _TESTS_BY_CLASS = (
     ("CameraSummaryFolderTests", (
         "testFolderIsCreatedAndLeftOutOfTheBackup",
     )),
+    ("CaptureEngineSlotTests", (
+        "testTheOldEngineIsGoneBeforeClosedIsSaidAndNoStartWaitsForIt",
+        "testARecordOnlyEngineIsKeptAndASecondCloseGivesNothingBackTwice",
+    )),
     ("MetronomeStreamSpecTests", (
         "testEveryQuarterWithoutAPattern",
         "testBarsOfThreeFourAndSixEight",

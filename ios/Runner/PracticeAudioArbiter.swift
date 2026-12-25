@@ -1199,16 +1199,22 @@ final class PracticeReferenceOutput: PracticeStagedOutput {
       channel.update(from: $0.baseAddress!, count: buffer.samples.count)
     }
     try policy.activateOutput()
-    let engine = AVAudioEngine()
-    let player = AVAudioPlayerNode()
-    engine.attach(player)
-    engine.connect(player, to: engine.mainMixerNode, format: format)
     do {
-      try engine.start()
+      // An engine that did not start is gone when the pool ends, before the
+      // session is given back and the failure is told.
+      try autoreleasepool { try play(pcm, format: format) }
     } catch {
       try? policy.deactivateOutput()
       throw error
     }
+  }
+
+  private func play(_ pcm: AVAudioPCMBuffer, format: AVAudioFormat) throws {
+    let engine = AVAudioEngine()
+    let player = AVAudioPlayerNode()
+    engine.attach(player)
+    engine.connect(player, to: engine.mainMixerNode, format: format)
+    try engine.start()
     player.scheduleBuffer(pcm, at: nil, options: [], completionHandler: nil)
     player.play()
     self.engine = engine
@@ -1216,10 +1222,13 @@ final class PracticeReferenceOutput: PracticeStagedOutput {
   }
 
   func stop() throws {
-    player?.stop()
-    engine?.stop()
-    player = nil
-    engine = nil
+    // As in the capture: the engine is really gone before "clear" is said.
+    autoreleasepool {
+      player?.stop()
+      engine?.stop()
+      player = nil
+      engine = nil
+    }
     try policy.deactivateOutput()
   }
 }
