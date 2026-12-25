@@ -8,7 +8,6 @@ import 'dart:io';
 import 'package:flutter/foundation.dart'
     show defaultTargetPlatform, kReleaseMode;
 import 'package:flutter/material.dart';
-import 'package:in_app_purchase/in_app_purchase.dart' show InAppPurchase;
 import 'package:motion_account/motion_account.dart';
 import 'package:motion_entitlements/motion_entitlements.dart';
 import 'package:path_provider/path_provider.dart';
@@ -489,10 +488,9 @@ AccountConnection bindMotionAccountRuntime(
           appId: runtime.account.app.name,
           currentUserId: () => runtime.account.currentUser?.id,
           billing: defaultTargetPlatform == TargetPlatform.android
-              ? (PlayPendingBilling(
-                  InAppPurchase.instance,
+              ? PlayPendingBilling.connected(
                   currentUserId: () => runtime.account.currentUser?.id,
-                )..connect())
+                )
               : null,
         ),
     server:

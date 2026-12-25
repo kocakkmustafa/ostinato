@@ -83,8 +83,8 @@ void main() {
                 ...fadedChips(t),
                 ...brokenWords(t, under: find.byKey(_instrument)),
                 ...brokenWords(t, under: find.byKey(_mode)),
-                ...cutParagraphs(t, find.byType(RawChip)),
-                ...brokenWords(t, under: find.byType(RawChip), widest: 262),
+                ...cutParagraphs(t, find.byType(ChoiceWord)),
+                ...brokenWords(t, under: find.byType(ChoiceWord), widest: 262),
               ])
                 '$tag: $f',
             ]);

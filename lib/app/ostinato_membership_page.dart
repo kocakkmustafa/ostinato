@@ -423,6 +423,9 @@ class _OstinatoMembershipPageState extends State<OstinatoMembershipPage> {
       _resumeAfterLoad = true;
     } catch (_) {
       if (!current()) return;
+      // The store may be back at the next question; what was chosen before
+      // must not start a payment then.
+      _letPlanGo();
       setState(() {
         _offers = const [];
         _message = MotionAccountString.membershipDetailsUnavailable;
