@@ -34,6 +34,10 @@ class _PracticeWaitHelpState extends State<PracticeWaitHelp> {
   WaitStage _seen = WaitStage.listening;
   double? _before, _moved;
 
+  /// Counts our own scrolls; [_going] while the last one still runs.
+  int _ours = 0;
+  bool _going = false;
+
   PracticeSessionController get c => widget.c;
 
   void _follow() {
@@ -50,26 +54,37 @@ class _PracticeWaitHelpState extends State<PracticeWaitHelp> {
     final box = context.findRenderObject();
     if (position == null || box == null) return;
     final now = position.pixels;
+    final moved = _moved;
+    // The page is shorter without the card and may have been pushed up.
+    final byLearner =
+        moved != null &&
+        !_going &&
+        now != math.min(moved, position.maxScrollExtent);
     var to = now;
     if (open) {
       final end = RenderAbstractViewport.maybeOf(
         box,
       )?.getOffsetToReveal(box, 1).offset;
       if (end == null || end <= now) return;
-      _before ??= now;
+      if (_before == null || byLearner) _before = now;
       to = _moved = end.clamp(now, position.maxScrollExtent);
     } else {
-      final before = _before, moved = _moved;
+      final before = _before;
       _before = _moved = null;
-      if (before == null || moved == null) return;
-      // The page is shorter without the card and may have been pushed up.
-      if (now != math.min(moved, position.maxScrollExtent)) return;
+      if (before == null || moved == null || byLearner) return;
       to = before.clamp(position.minScrollExtent, position.maxScrollExtent);
     }
     final time = motionDuration(context, OstinatoMotion.base);
     if (time == Duration.zero) return position.jumpTo(to);
+    final mine = ++_ours;
+    _going = true;
+    // It also ends when the learner takes hold of the page.
     unawaited(
-      position.animateTo(to, duration: time, curve: OstinatoMotion.curve),
+      position
+          .animateTo(to, duration: time, curve: OstinatoMotion.curve)
+          .whenComplete(() {
+            if (mine == _ours) _going = false;
+          }),
     );
   }
 

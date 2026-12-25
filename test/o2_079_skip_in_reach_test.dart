@@ -78,14 +78,15 @@ void main() {
         await tap('repeat-play-memory');
         final c = rig.controller!;
         recorder.enabled = true;
-        Future<void> held(int? event, WaitStage stage) async {
+        Future<void> held(int? event, WaitStage stage, {int steps = 8}) async {
           c
             ..phase = PracticePhase.running
             ..heldEvent = event
             ..waitStage = stage;
           // ignore: invalid_use_of_protected_member, invalid_use_of_visible_for_testing_member
           c.notifyListeners();
-          for (var i = 0; i < 8; i++) {
+          await t.pump();
+          for (var i = 0; i < steps; i++) {
             await t.pump(const Duration(milliseconds: 100));
           }
         }
@@ -126,6 +127,21 @@ void main() {
           own.clamp(page.minScrollExtent, page.maxScrollExtent),
         );
         expect(find.byKey(const Key('practice-wait-hint')), findsNothing);
+
+        // Scrolled between the hint and Skip: back to the learner's place.
+        page.jumpTo(0);
+        await held(2, WaitStage.hint);
+        page.jumpTo(1);
+        await held(2, WaitStage.actions);
+        await held(null, WaitStage.listening);
+        expect(page.pixels, 1);
+
+        // Closed while the page still moves: that is no scroll of the learner.
+        page.jumpTo(0);
+        await held(3, WaitStage.actions, steps: 1);
+        expect(page.pixels, greaterThan(0));
+        await held(null, WaitStage.listening);
+        expect(page.pixels, 0);
         await dispose05f(t, rig);
       });
     }

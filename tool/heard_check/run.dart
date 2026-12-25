@@ -88,10 +88,7 @@ class HeardCheck {
         for (final m in PracticeMark.values) m.name: c.countOf(m),
         'accuracy': _text(page, 'result-accuracy'),
         'why': _text(page, 'result-heard-cause'),
-        'corrections': [
-          for (final k in ['result-early-late', 'listen-try-fix-card'])
-            if (_find(page, k) != null) k,
-        ],
+        'card': _find(page, 'listen-try-fix-card') != null,
       });
       // The desk script takes the picture now.
       await wait(const Duration(seconds: 15));

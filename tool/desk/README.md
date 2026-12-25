@@ -10,7 +10,7 @@ allowed. The result is `RESULT.md` in the new folder, beside the logs, the table
 
 | Exit | Meaning |
 |---|---|
-| 0 | every part passed |
+| 0 | every part that gives a verdict passed; `RESULT.md` names above its table the parts without one (`ios-speed`: debug times) and a system that was not tried |
 | 1 | a limit is exceeded or an answer is wrong: a finding, do not repeat until it passes |
 | 2 | something was not measured: repeat that part |
 | 3 | complete, but nothing with a verdict (debug times, the trial app) |
@@ -33,7 +33,10 @@ allowed. The result is `RESULT.md` in the new folder, beside the logs, the table
 
 ## What a build changes, and what is put back
 - `trial` adds the lessons and the words of the voice and piano courses to `pubspec.yaml` for the time
-  of the build and puts the file back byte for byte. After a crash of the Mac: `git checkout -- pubspec.yaml`.
+  of the build (`lessons.py`, behind the queue) and puts the file back byte for byte, also after a
+  failure or a closed terminal. After a crash of the Mac or `kill -9`: `git checkout -- pubspec.yaml`.
+- On an emulator "stay awake" is on during a round and as before afterwards; the app is stopped, except
+  after `trial` and `guitar`.
 - `ios-piano` and `ios-trial` give a COPY of the built app the background mode "audio" and sign it
   again: iOS allows the virtual keyboard only then. `ios/Runner/Info.plist` stays as it is.
 
@@ -46,8 +49,10 @@ allowed. The result is `RESULT.md` in the new folder, beside the logs, the table
   "Continue". For the slow phone start the emulator with `-cores 2 -memory 2048`: the result names the
   cores and the memory it saw. A changed sound input is not tried: no command can do that.
 - `heard` plays one lesson twice by itself: with every second note missing (the page may show no
-  number about the playing, no correction, and says that too little was heard) and whole (a result).
-  It reads the words off the result page and takes a picture of both.
+  accuracy and says that too little was heard) and whole (an accuracy). The closed card "listen, try,
+  fix, repeat" may stand on neither. It reads these words off the page and takes a picture of both.
+  Not checked by the script, to be looked at in the picture of the half run: no other number about the
+  playing and no correction of a note.
 - `guitar` is the normal app in debug with the made-up guitar (`OSTINATO_FAKE_MIC=1`), the welcome
   done and no server: start any timed lesson by hand and it plays along, one note in eight wrong and
   one missing. One bar of `gtr-s1-m02-02` is stored as left over from yesterday, so the stage offers

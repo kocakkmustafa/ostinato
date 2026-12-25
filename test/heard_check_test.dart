@@ -44,11 +44,11 @@ void main() {
       expect(half['couldNotHear'], greaterThan(0));
       expect(half['accuracy'], isNot(matches(RegExp(r'\d'))));
       expect(half['why'], isNotEmpty);
-      expect(half['corrections'], isEmpty);
+      expect(half['card'], isFalse);
       expect(full['couldNotHear'], 0);
       expect(full['accuracy'], contains('100'));
       expect(full['why'], isNull);
-      expect(full['corrections'], isNot(contains('listen-try-fix-card')));
+      expect(full['card'], isFalse);
       expect(t.takeException(), isNull);
     });
   });

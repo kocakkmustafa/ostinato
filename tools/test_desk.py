@@ -7,9 +7,12 @@ import json
 import os
 import plistlib
 import re
+import shutil
+import signal
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
 from pathlib import Path
 from unittest import mock
@@ -19,6 +22,9 @@ spec = importlib.util.spec_from_file_location("desk", ROOT / "tool/desk/desk.py"
 desk = importlib.util.module_from_spec(spec)
 sys.modules["desk"] = desk
 spec.loader.exec_module(desk)
+spec = importlib.util.spec_from_file_location("lessons", ROOT / "tool/desk/lessons.py")
+lessons = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(lessons)
 
 UDID = "0A1B2C3D-0000-4000-8000-0A1B2C3D4E5F"
 NOTES = {"k": "notes", "pending": 0, "correct": 40, "differentNote": 9, "couldNotHear": 7}
@@ -32,9 +38,9 @@ def lesson(notes=NOTES, result=RESULT, end=True, **more):
 
 def heard(half=None, whole=None, end=True):
     records = [{"k": "half", "phase": "finished", "correct": 4, "differentNote": 0, "couldNotHear": 4,
-                "accuracy": "Accuracy Not measured", "why": "Too little was heard.", "corrections": [], **(half or {})},
+                "accuracy": "Accuracy Not measured", "why": "Too little was heard.", "card": False, **(half or {})},
                {"k": "clean", "phase": "finished", "correct": 8, "differentNote": 0, "couldNotHear": 0,
-                "accuracy": "Accuracy 100%", "why": None, "corrections": [], **(whole or {})}]
+                "accuracy": "Accuracy 100%", "why": None, "card": False, **(whole or {})}]
     return "".join(f"OSTINATO_HEARD {json.dumps(r, separators=(',', ':'))}\n" for r in records + [{"k": "end"}] * end)
 
 
@@ -75,9 +81,10 @@ class VerdictTest(unittest.TestCase):
                 (heard(half={"accuracy": "Accuracy 50%"}), desk.FAIL, "50%"),
                 (heard(half={"accuracy": None}), desk.FAIL, "half heard shows"),
                 (heard(half={"why": None}), desk.FAIL, "does not say"),
-                (heard(half={"corrections": ["result-early-late"]}), desk.FAIL, "corrects: result-early-late"),
+                (heard(half={"couldNotHear": 1, "correct": 7}), desk.INCOMPLETE, "did not play it as planned"),
+                (heard(half={"card": True}), desk.FAIL, "closed card"),
                 (heard(whole={"accuracy": "Accuracy Not measured"}), desk.FAIL, "has no result"),
-                (heard(whole={"corrections": ["listen-try-fix-card"]}), desk.FAIL, "closed card")]:
+                (heard(whole={"card": True}), desk.FAIL, "closed card")]:
             code, seen = desk.heard_verdict(text)
             self.assertEqual(code, wanted, seen)
             self.assertIn(words, seen)
@@ -117,7 +124,7 @@ class VerdictTest(unittest.TestCase):
                            ("at least one limit fails", desk.FAIL),
                            ("nothing shown, too few notes", desk.INCOMPLETE)]:
             self.assertIn(f"'{text}'", metrics)
-            self.assertEqual(desk.voice_verdict(f"table\nRESULT: {text}\n")[0], code)
+            self.assertEqual(desk.voice_verdict(f"table\nnot shown: none\nRESULT: {text}\n")[0], code)
         self.assertEqual(desk.voice_verdict("")[0], desk.INCOMPLETE)
 
 
@@ -147,7 +154,7 @@ class PackageTest(unittest.TestCase):
 
     def test_the_lessons_of_the_real_pubspec(self):
         before = (ROOT / "pubspec.yaml").read_text(encoding="utf-8")
-        after = desk.with_lessons(before)
+        after = lessons.with_lessons(before)
         languages = re.findall(r"- path: (assets/l10n/\S+)\.ear\.json\n", before)
         self.assertEqual(len(languages), 12)
         added = [f"    - content/v1/{c}/" for c in ("voc", "pno")]
@@ -160,22 +167,88 @@ class PackageTest(unittest.TestCase):
             tail = "" if line.endswith("/") else "\n      transformers:\n        - package: l10n_compact"
             left = left.replace(line + tail + "\n", "")
         self.assertEqual(left, before)
-        with self.assertRaises(desk.Stop):
-            desk.with_lessons(before.replace("content/v1/ear/", "content/v1/oor/"))
+        with self.assertRaises(ValueError):
+            lessons.with_lessons(before.replace("content/v1/ear/", "content/v1/oor/"))
 
     def test_the_pubspec_comes_back_after_a_failure(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
             file = root / "pubspec.yaml"
             file.write_bytes((ROOT / "pubspec.yaml").read_bytes())
-            trial = desk.PARTS["trial"][0]
-            with mock.patch.object(desk, "ROOT", root):
-                with self.assertRaises(KeyboardInterrupt), desk.changed_spec(trial):
-                    self.assertIn("content/v1/voc/", file.read_text())
-                    raise KeyboardInterrupt
+            look = [sys.executable, "-c", "import sys; sys.exit(7 if 'content/v1/voc/' in open('pubspec.yaml').read() else 0)"]
+            self.assertEqual(lessons.run(look, root), 7)
+            self.assertEqual(file.read_bytes(), (ROOT / "pubspec.yaml").read_bytes())
+            with self.assertRaises(FileNotFoundError):
+                lessons.run(["/no/such/tool"], root)
+            self.assertEqual(file.read_bytes(), (ROOT / "pubspec.yaml").read_bytes())
+
+    def test_the_pubspec_comes_back_when_the_terminal_closes(self):
+        for signal_ in (signal.SIGTERM, signal.SIGHUP):
+            with tempfile.TemporaryDirectory() as folder:
+                root = Path(folder)
+                (root / "tool/desk").mkdir(parents=True)
+                shutil.copy(ROOT / "tool/desk/lessons.py", root / "tool/desk")
+                shutil.copy(ROOT / "pubspec.yaml", root)
+                file = root / "pubspec.yaml"
+                p = subprocess.Popen([sys.executable, root / "tool/desk/lessons.py", "sleep", "5"], stderr=subprocess.DEVNULL)
+                until = time.time() + 20
+                while "content/v1/voc/" not in file.read_text() and time.time() < until:
+                    time.sleep(.05)
+                self.assertIn("content/v1/voc/", file.read_text())
+                time.sleep(.3)
+                p.send_signal(signal_)
+                self.assertNotEqual(p.wait(20), 0)
                 self.assertEqual(file.read_bytes(), (ROOT / "pubspec.yaml").read_bytes())
-                with desk.changed_spec(desk.PARTS["piano"][0]):
-                    self.assertNotIn("content/v1/voc/", file.read_text())
+
+    def test_only_the_trial_is_built_with_the_lessons_and_only_behind_the_door(self):
+        for name, wanted in (("trial", True), ("piano", False)):
+            with tempfile.TemporaryDirectory() as folder:
+                root, asked = Path(folder), []
+                made = root / desk.APK.format("debug")
+                made.parent.mkdir(parents=True)
+                made.write_text("package")
+                os.utime(made, (1, 1))  # up to date since long: no fault
+
+                def ran(cmd, stdout, said="Built build/app\n", **_):
+                    asked.append(cmd)
+                    stdout.write(said.encode())
+                    return mock.Mock(returncode=0)
+                with mock.patch.object(desk, "ROOT", root), mock.patch.object(desk, "dirty", return_value=""), \
+                        mock.patch.object(desk, "unprepared", return_value=[]), mock.patch.object(desk, "stop_gradle"), \
+                        mock.patch.object(desk, "queue", return_value=["door"]), \
+                        mock.patch.object(desk, "sh", return_value="arm64-v8a"), \
+                        mock.patch.object(desk.shutil, "disk_usage", return_value=mock.Mock(free=30e9)), \
+                        mock.patch.object(desk.subprocess, "run", ran), contextlib.redirect_stdout(io.StringIO()):
+                    self.assertEqual(desk.build(desk.PARTS[name][0], "emulator-5554", root), made)
+                    with mock.patch.object(desk.subprocess, "run", lambda c, **k: ran(c, said="nothing", **k)):
+                        with self.assertRaisesRegex(desk.Stop, "the build failed"):
+                            desk.build(desk.PARTS[name][0], "emulator-5554", root)
+                self.assertEqual(asked[0][0], "door")
+                self.assertEqual("lessons.py" in str(asked[0][2]), wanted)
+                self.assertIn("flutter", asked[0])
+
+    def test_the_number_of_an_ios_app_holds_its_dart_code(self):
+        with tempfile.TemporaryDirectory() as folder:
+            app = Path(folder) / "Runner.app"
+            code = app / "Frameworks/App.framework/flutter_assets/kernel_blob.bin"
+            code.parent.mkdir(parents=True)
+            (app / "Frameworks/App.framework/App").write_text("always the same")
+            code.write_text("one")
+            first = desk.digest(app)
+            self.assertEqual(desk.digest(app), first)
+            code.write_text("two")
+            self.assertNotEqual(desk.digest(app), first)
+
+    def test_a_voice_measurement_has_to_be_whole(self):
+        tracks = [{"id": str(i), "notes": [0, 0]} for i in range(40)]
+        rows = [{"kind": "note", "condition": c, "track": str(t), "note": n}
+                for c in ("clean", "phone") for t in range(40) for n in range(2)]
+        rows += [{"kind": "noise", "noise": n, "level": v} for n in "abcde" for v in (-50, -35, -20)]
+        gaps = lambda r, t=tracks: desk.voice_gaps("\n".join(map(json.dumps, r)), t)
+        self.assertEqual(gaps(rows), "")
+        self.assertIn("1 notes missing", gaps(rows[1:]))
+        self.assertIn("14 of 15 noises", gaps(rows[:-1]))
+        self.assertIn("2 of 40 recordings", gaps(rows, tracks[:2]))
 
     def test_the_keyboard_goes_into_a_copy(self):
         with tempfile.TemporaryDirectory() as folder:
@@ -244,6 +317,8 @@ elif args[:3] == ["shell", "dumpsys", "meminfo"]:
     print("           TOTAL PSS:   312345            TOTAL RSS:   400000")
 elif args[:3] == ["shell", "dumpsys", "gfxinfo"]:
     print("Janky frames: 12 (3.00%)")
+elif args[:3] == ["shell", "settings", "get"]:
+    print(3)
 elif args[0] == "exec-out":
     sys.stdout.write("picture")
 elif args[:2] == ["logcat", "-d"]:
@@ -296,7 +371,9 @@ class RoundTest(unittest.TestCase):
         self.assertIn(hashlib.sha256(self.PIANO.encode()).hexdigest(), self.result())
         self.assertIn("no phone", self.result())
         self.assertIn("adb shell svc power stayon true", self.calls())
-        self.assertEqual(self.calls()[-1], "adb shell am force-stop com.yulalab.ostinato")
+        self.assertEqual(self.calls()[-2:], ["adb shell am force-stop com.yulalab.ostinato",
+                                             "adb shell settings put global stay_on_while_plugged_in 3"])
+        self.assertIn("**Not tried:** iOS.", self.result())
 
     def test_a_busy_mac_does_not_count(self):
         app = self.log("a.apk", self.PIANO)
@@ -324,6 +401,25 @@ class RoundTest(unittest.TestCase):
         (self.dir / "dead").touch()
         self.assertEqual(self.round("piano", "--android", "emulator-5554", "--app", f"android-piano={app}"), 2)
         self.assertIn("the app ended by itself", self.result())
+        self.assertIn("adb shell am force-stop com.yulalab.ostinato", self.calls())
+
+    def test_a_wrong_package_or_a_fault_of_the_script_is_no_failed_limit(self):
+        self.assertEqual(desk.lesson_verdict(lesson(), new=True)[0], desk.INCOMPLETE)
+        with mock.patch.object(desk, "piano_verdict", side_effect=KeyError("x")):
+            app = self.log("p.apk", self.PIANO)
+            self.assertEqual(self.round("piano", "--android", "emulator-5554", "--app", f"android-piano={app}"), 2)
+        self.assertIn("fault in the desk script: KeyError", self.result())
+
+    def test_the_first_lines_name_what_gave_no_verdict(self):
+        (self.dir / "out").mkdir()
+        round_ = desk.Round(mock.Mock(app=[], round="speed", android="a", ios="b", out=str(self.dir / "out")))
+        round_.results = [desk.Result("android-speed", desk.PASS, ""), desk.Result("ios-speed", desk.NO_VERDICT, "")]
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(round_.write(), desk.PASS)
+            self.assertIn("**Without a verdict:** ios-speed.", self.result())
+            self.assertNotIn("Not tried", self.result())
+            round_.results += [desk.Result("x", desk.BUSY, ""), desk.Result("y", desk.INCOMPLETE, "")]
+            self.assertEqual(round_.write(), desk.INCOMPLETE)
 
     def test_the_judge_round_ends_with_the_decision(self):
         apps = [("bench", 'OSTINATO_JUDGE {"k":"start"}\nOSTINATO_JUDGE {"k":"end"}\n'), ("lesson", lesson()),
@@ -353,12 +449,12 @@ class RoundTest(unittest.TestCase):
     def test_the_trial_leaves_the_app_open(self):
         app = self.log("a.apk", 'OSTINATO_TRIAL {"k":"ready"}\n')
         self.assertEqual(self.round("trial", "--android", "emulator-5554", "--app", f"android-trial={app}"), 3)
-        self.assertNotIn("adb shell am force-stop com.yulalab.ostinato", self.calls())
+        self.assertEqual(self.calls()[-1], "adb shell am start -n com.yulalab.ostinato/.MainActivity")
 
     def test_the_made_up_guitar_leaves_the_normal_app_open(self):
         app = self.log("a.apk", 'OSTINATO_GUITAR {"k":"ready"}\n')
         self.assertEqual(self.round("guitar", "--android", "emulator-5554", "--app", f"android-guitar={app}"), 3)
-        self.assertNotIn("adb shell am force-stop com.yulalab.ostinato", self.calls())
+        self.assertEqual(self.calls()[-1], "adb shell am start -n com.yulalab.ostinato/.MainActivity")
 
     def test_the_app_is_taken_away_and_brought_back(self):
         app = self.log("a.apk", runs())
