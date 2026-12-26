@@ -265,9 +265,9 @@ void main() {
             'waits for the opening of its course; test/openings_test.dart holds '
             'that it is shown only then',
       'retention.json#voiceRest':
-          'OST-178 (UI owner): voice rest day sentence, open ticket',
+          'OST-178: shown only while the voice course is open and practised',
       'retention.json#voiceRestNote':
-          'OST-178 (UI owner): voice rest day sentence, open ticket',
+          'OST-178: shown only while the voice course is open and practised',
       'voice.json#closedUntil':
           'O2-155: says that the voice of the person rests, not the course; the '
           'screen belongs to the closed voice course',

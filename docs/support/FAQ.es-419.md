@@ -106,7 +106,7 @@ Tiene tres modos. En «Automático» tocas cualquier cuerda al aire y el afinado
 
 ## 17. ¿Cómo contacto a soporte o informo de un problema?
 
-Escribe a support@yulalab.com. En la app, también puedes abrir Ajustes y tocar «Ayuda y comentarios». Se abre la página de soporte en tu navegador: https://yulalab.com/en/support. En tu mensaje, escribe el producto (Ostinato) y el paso en el que no pudiste avanzar. Agrega la versión de la app: está al final de Ajustes. No envíes contraseñas, códigos de verificación ni documentos privados. No hay un formulario de comentarios dentro de la app.
+Escribe a support@yulalab.com. En la app, también puedes abrir Ajustes y tocar «Ayuda y comentarios». Se abre la página de soporte en tu navegador: https://yulalab.com/es-419/support. En tu mensaje, escribe el producto (Ostinato) y el paso en el que no pudiste avanzar. Agrega la versión de la app: está al final de Ajustes. No envíes contraseñas, códigos de verificación ni documentos privados. No hay un formulario de comentarios dentro de la app.
 
 ## 18. ¿La app envía informes de fallos?
 

@@ -106,7 +106,7 @@ Il a trois modes. En mode « Auto », tu joues n’importe quelle corde à vide 
 
 ## 17. Comment contacter le support ou signaler un problème ?
 
-Écris à support@yulalab.com. Dans l’appli, tu peux aussi ouvrir les Réglages et toucher « Aide et commentaires ». La page d’aide s’ouvre dans ton navigateur : https://yulalab.com/en/support. Dans ton message, indique le produit (Ostinato) et l’étape où tu es bloqué. Ajoute la version de l’appli : elle se trouve à la fin des Réglages. N’envoie pas de mots de passe, de codes de vérification ni de documents privés. Il n’y a pas de formulaire de commentaires dans l’appli.
+Écris à support@yulalab.com. Dans l’appli, tu peux aussi ouvrir les Réglages et toucher « Aide et commentaires ». La page d’aide s’ouvre dans ton navigateur : https://yulalab.com/fr/support. Dans ton message, indique le produit (Ostinato) et l’étape où tu es bloqué. Ajoute la version de l’appli : elle se trouve à la fin des Réglages. N’envoie pas de mots de passe, de codes de vérification ni de documents privés. Il n’y a pas de formulaire de commentaires dans l’appli.
 
 ## 18. L’appli envoie-t-elle des rapports de plantage ?
 

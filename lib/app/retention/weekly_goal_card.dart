@@ -3,11 +3,11 @@ import 'package:flutter/material.dart';
 import '../account_connection.dart';
 import '../app_locale.dart';
 import '../app_theme.dart';
-import '../design/app_scope.dart';
 import '../design/ostinato_theme.dart';
 import '../design/ostinato_tokens.dart';
 import '../design/text_row.dart';
 import '../design/widgets.dart';
+import '../ostinato_release_policy.dart';
 import '../ui_copy.dart';
 import 'retention_copy.dart';
 import 'weekly_goal.dart';
@@ -16,9 +16,16 @@ import 'weekly_goal_store.dart';
 /// Small weekly goal card for the home screen (F5.2). Hidden while loading
 /// or when the local file cannot be read: the home screen never waits on it.
 class WeeklyGoalCard extends StatefulWidget {
-  const WeeklyGoalCard({super.key, this.storeFactory});
+  const WeeklyGoalCard({
+    super.key,
+    this.storeFactory,
+    this.voiceOpen = ostinatoVoiceAvailable,
+  });
 
   final WeeklyGoalStore Function(String? accountUserId)? storeFactory;
+
+  /// Whether this build opens the voice course; tests turn it on.
+  final bool voiceOpen;
 
   @override
   State<WeeklyGoalCard> createState() => _WeeklyGoalCardState();
@@ -110,18 +117,11 @@ class _WeeklyGoalCardState extends State<WeeklyGoalCard> {
 
   Future<void> _openGoalSheet(WeeklyGoalStatus status) async {
     final rules = _store!.rules;
-    final voiceCourseLive =
-        context
-            .getInheritedWidgetOfExactType<ContentRepositoryScope>()
-            ?.repo
-            .disciplines
-            .any((d) => d.id == 'voice' && d.status == 'live') ??
-        false;
     final choice = await showModalBottomSheet<Object>(
       context: context,
       showDragHandle: true,
       builder: (sheet) => SafeArea(
-        child: Padding(
+        child: SingleChildScrollView(
           padding: const EdgeInsets.fromLTRB(
             OstinatoSpace.xlMinus,
             0,
@@ -162,10 +162,10 @@ class _WeeklyGoalCardState extends State<WeeklyGoalCard> {
                     ),
                 ],
               ),
-              // OST-178: the voice rest day is offered only while the library
-              // data has a live voice course (2.0 ships guitar only). The
-              // recording path and strings stay for 2.x.
-              if (voiceCourseLive) ...[
+              // The voice course opens with its switch, not with an entry in
+              // the library data. A rest day counts toward the goal, so only
+              // somebody who practises that course is offered one.
+              if (widget.voiceOpen && status.practisesVoice) ...[
                 const Divider(height: OstinatoSpace.xlPlus),
                 OutlinedButton.icon(
                   key: const Key('weekly-goal-voice-rest'),
