@@ -19,8 +19,8 @@
       "tr": "İki tel de aynı perdeleri kullanır: 0-1-3. Yalnız tel ve nota adları değişir."
     },
     {
-      "en": "Use the open strings as anchors: B3 on string 2 and E4 on string 1. Count up from them to find the octave of each note.",
-      "tr": "Açık telleri dayanak olarak kullan: 2. telde Si3, 1. telde Mi4. Her notanın oktavını bulmak için onlardan yukarı say."
+      "en": "Use the open strings as anchors: B3 on string 2 and E4 on string 1. The octave number goes up by one at each C, so the note after B3 is C4.",
+      "tr": "Açık telleri dayanak olarak kullan: 2. telde Si3, 1. telde Mi4. Oktav sayısı her Do'da bir artar; bu yüzden Si3'ten sonraki nota Do4'tür."
     }
   ],
   "referenceAudio": {

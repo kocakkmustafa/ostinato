@@ -22,8 +22,8 @@
       "tr": "11. ölçünün parmak yerleri: La3 3. tel 2. perde; Sol3 açık 3. tel; Fa♯3 4. tel 4. perde; Fa3 4. tel 3. perde."
     },
     {
-      "en": "Bar 12, over E7, steps down through the chord to its root: E3 (quarter), D3 and B2 (swung eighths), G♯2 and E2 (quarters).",
-      "tr": "12. ölçü, E7 üstünde akorun içinden köküne iner: Mi3 (dörtlük), Re3 ve Si2 (swing'li sekizlik), Sol♯2 ve Mi2 (dörtlük)."
+      "en": "Bar 12, over E7, steps down through the chord to its root: E3 (quarter), D3 and B2 (swung eighths), G♯2 and E2 (quarters). The sound example plays the two eighths evenly; you play them long-short.",
+      "tr": "12. ölçü, E7 üstünde akorun içinden köküne iner: Mi3 (dörtlük), Re3 ve Si2 (swing'li sekizlik), Sol♯2 ve Mi2 (dörtlük). Ses örneği iki sekizliği eşit çalar; sen uzun-kısa çal."
     },
     {
       "en": "Bar 12 fingering: E3 on string 4, fret 2; D3 on open string 4; B2 on string 5, fret 2; G♯2 on string 6, fret 4; E2 on open string 6. Ending on E makes the ear wait for A.",
@@ -76,8 +76,8 @@
       "tr": "Her nota vızıltısız çaldı."
     },
     {
-      "en": "My line matched the reference.",
-      "tr": "Çaldıklarım referansla aynıydı."
+      "en": "My notes matched the reference.",
+      "tr": "Çaldığım notalar referansla aynıydı."
     }
   ],
   "commonErrors": [

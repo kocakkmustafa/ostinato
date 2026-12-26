@@ -66,10 +66,10 @@
       }
     },
     {
-      "error": { "en": "The sound did not come through clearly.", "tr": "Ses net duyulmadı." },
+      "error": { "en": "Different chord: one string not heard.", "tr": "Farklı akor: bir tel duyulmadı." },
       "fix": {
-        "en": "Find a quieter spot, keep the phone close and use headphones for the click.",
-        "tr": "Daha sessiz bir yer bul, telefonu yakın tut ve klik için kulaklık kullan."
+        "en": "Stop the loop and pluck that chord string by string to find the silent one. If it is a fretted string, move its finger closer to the fret. If it is an open string, arch the finger that touches it. Then rejoin the loop.",
+        "tr": "Döngüyü durdur ve o akoru tel tel çekerek ses vermeyen teli bul. Perdeye basılan bir telse parmağını perdeye yaklaştır. Açık bir telse ona değen parmağı kavisli tut. Sonra döngüye yeniden katıl."
       }
     }
   ],

@@ -466,6 +466,21 @@ const List<String> _ghostLabels = <String>[
 
 final V1CourseCatalog _catalog = catalog05f();
 
-final V1Lesson _lesson = V1Lesson.fromJson(
-  jsonDecode(File('content/v1/gtr/gtr-s1-m02-02.json').readAsStringSync()),
-);
+/// The task text the bare values were measured with. The link stands below the
+/// task, so a longer lesson text would move it; this test measures the ring.
+const Map<String, String> _measuredTask = <String, String>{
+  'en':
+      'Play the five-note line twice along with the click. Start at ♩=50 and '
+      'move up in steps of 5 to ♩=60.',
+  'tr':
+      "Beş notalık diziyi klikle birlikte iki kez çal. ♩=50'den başla, 5'er "
+      "adımla ♩=60'a çık.",
+};
+
+final V1Lesson _lesson = () {
+  final json =
+      jsonDecode(File('content/v1/gtr/gtr-s1-m02-02.json').readAsStringSync())
+          as Map<String, dynamic>;
+  (json['practice'] as Map<String, dynamic>)['task'] = _measuredTask;
+  return V1Lesson.fromJson(json);
+}();

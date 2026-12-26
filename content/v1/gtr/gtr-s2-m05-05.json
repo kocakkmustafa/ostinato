@@ -15,8 +15,8 @@
       "tr": "G'yi (3-2-0-0-0-3) 6. telde 3. parmak, 5. telde 2. parmak ve 1. telde 4. parmakla çal."
     },
     {
-      "en": "To reach C (x-3-2-0-1-0), move fingers 3 and 2 together one string toward the floor. Then drop finger 1 on string 2, fret 1.",
-      "tr": "C'ye (x-3-2-0-1-0) gitmek için 3. ve 2. parmağı birlikte bir tel aşağı, yere doğru taşı. Sonra 1. parmağı 2. telin 1. perdesine koy."
+      "en": "To reach C (x-3-2-0-1-0), lift finger 4 and move fingers 3 and 2 together one string toward the floor. Then drop finger 1 on string 2, fret 1.",
+      "tr": "C'ye (x-3-2-0-1-0) gitmek için 4. parmağı kaldır; 3. ve 2. parmağı birlikte bir tel aşağı, yere doğru taşı. Sonra 1. parmağı 2. telin 1. perdesine koy."
     },
     {
       "en": "Keep the shape of fingers 3 and 2 during the move, like one block.",
@@ -78,8 +78,8 @@
     }
   ],
   "adaptation": {
-    "en": "Move only the block of fingers 3 and 2 between strings 6–5 and 5–4, then add finger 1 and the strum.",
-    "tr": "Yalnız 3. ve 2. parmak bloğunu 6–5. teller ile 5–4. teller arasında taşı; sonra 1. parmağı ve vuruşu ekle."
+    "en": "Move only the block of fingers 3 and 2 between strings 6–5 and 5–4. Then add finger 4 for G and finger 1 for C, and last the strum.",
+    "tr": "Yalnız 3. ve 2. parmak bloğunu 6–5. teller ile 5–4. teller arasında taşı. Sonra G için 4. parmağı, C için 1. parmağı ekle; en son vuruşu ekle."
   },
   "minutes": 10,
   "expertPending": true

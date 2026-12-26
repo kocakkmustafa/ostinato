@@ -7,12 +7,12 @@
   },
   "explanation": [
     {
-      "en": "Map position 1 at fret 5 with the notes A C D E G: 6: 5, 8 / 5: 5, 7 / 4: 5, 7 / 3: 5, 7 / 2: 5, 8 / 1: 5, 8.",
-      "tr": "La Do Re Mi Sol sesleriyle 5. perdedeki 1. pozisyonun notalarını bul: 6: 5, 8 / 5: 5, 7 / 4: 5, 7 / 3: 5, 7 / 2: 5, 8 / 1: 5, 8."
+      "en": "Here a position number names a pentatonic shape, not a fret. Position 1 is the A minor pentatonic shape you know at fret 5, with the notes A C D E G. Frets on each string: string 6: 5 and 8; string 5: 5 and 7; string 4: 5 and 7; string 3: 5 and 7; string 2: 5 and 8; string 1: 5 and 8.",
+      "tr": "Burada pozisyon numarası bir perdeyi değil, bir pentatonik şeklini gösterir. 1. pozisyon, 5. perdeden bildiğin La minör pentatonik şeklidir; notaları La Do Re Mi Sol'dür. Her teldeki perdeler: 6. tel: 5 ve 8; 5. tel: 5 ve 7; 4. tel: 5 ve 7; 3. tel: 5 ve 7; 2. tel: 5 ve 8; 1. tel: 5 ve 8."
     },
     {
-      "en": "Position 2 starts on the upper notes of position 1: 6: 8, 10 / 5: 7, 10 / 4: 7, 10 / 3: 7, 9 / 2: 8, 10 / 1: 8, 10.",
-      "tr": "2. pozisyon, 1. pozisyonun üst notalarından başlar: 6: 8, 10 / 5: 7, 10 / 4: 7, 10 / 3: 7, 9 / 2: 8, 10 / 1: 8, 10."
+      "en": "Position 2 starts on the upper notes of position 1. Frets on each string: string 6: 8 and 10; string 5: 7 and 10; string 4: 7 and 10; string 3: 7 and 9; string 2: 8 and 10; string 1: 8 and 10.",
+      "tr": "2. pozisyon, 1. pozisyonun üst notalarından başlar. Her teldeki perdeler: 6. tel: 8 ve 10; 5. tel: 7 ve 10; 4. tel: 7 ve 10; 3. tel: 7 ve 9; 2. tel: 8 ve 10; 1. tel: 8 ve 10."
     },
     {
       "en": "Shared notes are travel points (string/fret): C3 6/8, E3 5/7, A3 4/7, D4 3/7, G4 2/8 and C5 1/8 belong to both positions.",
@@ -56,7 +56,7 @@
   "commonErrors": [
     {
       "error": { "en": "Correct note, but late.", "tr": "Doğru nota, ama geç." },
-      "fix": { "en": "The shift turned into a stretch. Release the pressure, move the whole hand on the shared note, then press again.", "tr": "Geçiş uzanmaya dönmüş. Baskıyı bırak, ortak notada bütün eli taşı, sonra yeniden bas." }
+      "fix": { "en": "The shift turned into a stretch. Going up, release the pressure after D4, move the whole hand two frets up, then press E4 at 3/9 with finger 3.", "tr": "Geçiş uzanmaya dönmüş. Çıkarken Re4'ten sonra baskıyı bırak, bütün eli iki perde yukarı taşı, sonra 3/9'daki Mi4'e 3. parmakla bas." }
     },
     {
       "error": { "en": "Different note, a semitone high.", "tr": "Farklı nota, yarım ses yüksek." },

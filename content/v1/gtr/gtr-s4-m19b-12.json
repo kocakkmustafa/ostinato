@@ -38,8 +38,8 @@
     "measurement": ["M"],
     "engineSteps": ["A2", "A3"],
     "task": {
-      "en": "Play eight bars at ♩=70, with a metronome or counting aloud: lick 1 in bar 1, rest in bar 2; lick 2 in bar 3, rest in bar 4; and so on. Each lick is six swung eighths and a quarter note.",
-      "tr": "♩=70'te, metronomla ya da sesli sayarak sekiz ölçü çal: 1. lick'i 1. ölçüde çal, 2. ölçüde sus; 2. lick'i 3. ölçüde çal, 4. ölçüde sus; böyle devam et. Her lick altı shuffle sekizlik ve bir dörtlüktür."
+      "en": "Play eight bars at ♩=70, with a metronome or counting aloud, with a bar of rest after each lick. Lick 1: A4 C5 A4 G4 E4 G4 A4. Lick 2: C4 h D4 p C4 A3 G3 E3 A3. Lick 3: D4 / E4 G4 E4 D4 C4 A3. Lick 4: A2 C3 D3 D♯3 E3 C3 A2, with D♯3 at string 5, fret 6. Each lick is six swung eighths and a quarter note.",
+      "tr": "♩=70'te, metronomla ya da sesli sayarak sekiz ölçü çal; her lick'ten sonra bir ölçü sus. 1. lick: La4 Do5 La4 Sol4 Mi4 Sol4 La4. 2. lick: Do4 h Re4 p Do4 La3 Sol3 Mi3 La3. 3. lick: Re4 / Mi4 Sol4 Mi4 Re4 Do4 La3. 4. lick: La2 Do3 Re3 Re♯3 Mi3 Do3 La2; Re♯3 5. tel, 6. perdededir. Her lick altı swing'li sekizlik ve bir dörtlüktür."
     },
     "sequence": "1: A4 C5 A4 G4 E4 G4 A4 | rest · 2: C4 h D4 p C4 A3 G3 E3 A3 | rest · 3: D4 / E4 G4 E4 D4 C4 A3 | rest · 4: A2 C3 D3 D♯3 E3 C3 A2 | rest",
     "tempo": { "open": 70, "target": 70 },
@@ -70,10 +70,10 @@
       }
     },
     {
-      "error": { "en": "The sound did not come through clearly.", "tr": "Ses net duyulmadı." },
+      "error": { "en": "A note sounds weak or unclear.", "tr": "Bir nota zayıf duyuluyor ya da net değil." },
       "fix": {
-        "en": "An unplugged electric guitar is quiet. Put the phone 15–20 cm from the strings and pick a little firmer.",
-        "tr": "Amfisiz elektro gitarın sesi kısıktır. Telefonu tellere 15–20 cm uzaklığa koy ve penayla biraz daha güçlü vur."
+        "en": "Play the lick slowly and find the unclear note. Press just behind the fret, pick a little firmer, and keep the pressure during the hammer-on, pull-off or slide.",
+        "tr": "Lick'i yavaş çal ve net olmayan notayı bul. Perdenin hemen arkasına bas, penayla biraz daha güçlü vur ve çekiç, çekme ya da kaydırma sırasında baskıyı koru."
       }
     }
   ],

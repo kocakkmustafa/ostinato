@@ -14,8 +14,8 @@
       "tr": "Aralık iki nota arasındaki uzaklıktır. Burada iki nota art arda, yukarı doğru çalar."
     },
     {
-      "en": "A minor third (m3) is three half steps: do to mi♭. It is a half step smaller than M3.",
-      "tr": "Küçük üçlü (K3) üç yarım sestir: do'dan mi♭'ye. Büyük üçlüden yarım ses küçüktür."
+      "en": "A minor third (m3) is three half steps: do to mi♭. The sign ♭ (flat) means a half step lower, so mi♭ is a half step below mi, and m3 is a half step smaller than M3.",
+      "tr": "Küçük üçlü (K3) üç yarım sestir: do'dan mi♭'ye. ♭ (bemol) işareti yarım ses aşağısı demektir; yani mi♭, mi'nin yarım ses altındadır ve K3, B3'ten yarım ses küçüktür."
     },
     {
       "en": "A perfect fourth (P4) is five half steps: do to fa.",

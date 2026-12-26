@@ -7,8 +7,8 @@
   },
   "explanation": [
     {
-      "en": "A metronome clicks a steady beat. Your clap should land on the click, so the two sound as one.",
-      "tr": "Metronom düzenli bir vuruş tıklatır. Alkışın klikle aynı anda gelmeli; ikisi tek ses gibi duyulsun."
+      "en": "A metronome clicks a steady beat. Its speed is given in beats per minute (bpm): ♩=60 means 60 clicks a minute. Your clap should land on the click, so the two sound as one.",
+      "tr": "Metronom düzenli bir vuruş tıklatır. Hızı, dakikadaki vuruş sayısıyla (bpm) verilir: ♩=60, dakikada 60 klik demektir. Alkışın klikle aynı anda gelmeli; ikisi tek ses gibi duyulsun."
     },
     {
       "en": "Listen to four clicks before you start and count them silently: 1, 2, 3, 4.",
@@ -56,8 +56,8 @@
     {
       "error": { "en": "Correct, but early at ♩=60.", "tr": "Doğru, ama ♩=60'ta erken." },
       "fix": {
-        "en": "Slow tempos invite rushing. Count '1-and' inside each beat and clap on the number.",
-        "tr": "Yavaş tempo acele ettirir. Her vuruşun içinde '1-ve' say ve sayıda alkışla."
+        "en": "Slow tempos invite rushing. Count '1 and 2 and 3 and 4 and' evenly: each number falls on a click, each 'and' halfway to the next one. Clap only on the numbers.",
+        "tr": "Yavaş tempo acele ettirir. '1 ve 2 ve 3 ve 4 ve' diye eşit aralıklarla say: her sayı bir kliğe, her 've' iki kliğin tam ortasına gelir. Yalnız sayılarda alkışla."
       }
     },
     {

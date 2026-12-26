@@ -2,8 +2,8 @@
   "id": "ear-s1-m01-01",
   "title": { "en": "Find the pulse", "tr": "Vuruşu bul" },
   "goal": {
-    "en": "Claps the main beat of a piece of music.",
-    "tr": "Bir müzikteki ana vuruşu alkışla tutar."
+    "en": "Claps a steady beat along with a click.",
+    "tr": "Bir klikle birlikte düzenli bir vuruşu alkışlar."
   },
   "explanation": [
     {
@@ -56,8 +56,8 @@
     }
   ],
   "adaptation": {
-    "en": "Tap the beat on your leg first, then switch to clapping for the last eight beats.",
-    "tr": "Önce vuruşu dizine vur, son sekiz vuruşta alkışa geç."
+    "en": "First tap all 16 beats on your leg, just to practise. When that feels steady, clap all 16.",
+    "tr": "Önce 16 vuruşun hepsini dizine vur; bu yalnız çalışma için. Düzenli gelince 16'sını da alkışla."
   },
   "minutes": 8,
   "expertPending": true

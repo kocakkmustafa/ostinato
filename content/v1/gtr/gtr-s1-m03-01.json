@@ -7,8 +7,8 @@
   },
   "explanation": [
     {
-      "en": "The pulse is the steady beat under the music. It keeps going even when nothing sounds.",
-      "tr": "Vuruş, müziğin altındaki düzenli zamandır. Hiçbir ses yokken de devam eder."
+      "en": "The pulse is the steady beat under the music. It keeps going even when nothing sounds. ♩=60 means 60 beats a minute; a higher number is faster.",
+      "tr": "Vuruş, müziğin altındaki düzenli zamandır. Hiçbir ses yokken de devam eder. ♩=60, dakikada 60 vuruş demektir; daha büyük sayı daha hızlıdır."
     },
     {
       "en": "In 4/4 one bar has four equal beats, counted 1 2 3 4. After 4 the next bar starts at 1.",
@@ -42,8 +42,8 @@
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "Median timing deviation at most 60 ms, at both ♩=60 and ♩=80.",
-        "tr": "Medyan zaman sapması hem ♩=60'ta hem ♩=80'de en çok 60 ms."
+        "en": "The middle value of your timing differences from the click is at most 60 ms (0.06 seconds), at both ♩=60 and ♩=80.",
+        "tr": "Klikle arandaki zaman farklarının ortanca değeri hem ♩=60'ta hem ♩=80'de en çok 60 ms (0,06 saniye)."
       }
     }
   },
@@ -55,8 +55,8 @@
     {
       "error": { "en": "Correct, but early.", "tr": "Doğru, ama erken." },
       "fix": {
-        "en": "You are guessing the beat. Wait for the click and clap right on it.",
-        "tr": "Vuruşu tahmin ediyorsun. Kliği bekle ve tam üstüne alkışla."
+        "en": "You are clapping ahead of the click. Count 1 2 3 4 evenly with the clicks and let each clap land together with the click.",
+        "tr": "Klikten önce alkışlıyorsun. Kliklerle birlikte eşit aralıklarla 1 2 3 4 say ve her alkış klikle aynı anda gelsin."
       }
     },
     {

@@ -7,12 +7,12 @@
   },
   "explanation": [
     {
-      "en": "A power chord has only two notes: the root and the fifth above it. It is neither major nor minor.",
-      "tr": "Power chord yalnız iki notadan oluşur: kök ve onun üstündeki beşli. Ne majördür ne minör."
+      "en": "A power chord has only two notes: the root and the fifth, the note seven frets above it. The chord is neither major nor minor.",
+      "tr": "Power chord yalnız iki notadan oluşur: kök ve beşli, yani kökün yedi perde üstündeki nota. Bu akor ne majördür ne minör."
     },
     {
-      "en": "E5: 0-2-x-x-x-x. Open string 6 gives E2, string 5 at fret 2 gives B2. The 5 in E5 means root plus fifth; it is not an octave number.",
-      "tr": "E5: 0-2-x-x-x-x. Açık 6. tel Mi2'yi, 5. telin 2. perdesi Si2'yi verir. E5'teki 5, kök artı beşli demektir; oktav numarası değildir."
+      "en": "E5: 0-2-x-x-x-x. Open string 6 gives E2, finger 1 on string 5 at fret 2 gives B2. The 5 in E5 means root plus fifth; it is not an octave number.",
+      "tr": "E5: 0-2-x-x-x-x. Açık 6. tel Mi2'yi, 5. telin 2. perdesindeki 1. parmak Si2'yi verir. E5'teki 5, kök artı beşli demektir; oktav numarası değildir."
     },
     {
       "en": "G5: 3-5-x-x-x-x. Finger 1 on string 6, fret 3 (G2); finger 3 on string 5, fret 5 (D3).",
@@ -41,7 +41,7 @@
       "en": "Strike E5 four times, then G5 four times, then A5 four times, in your own time. Then pluck each chord string by string; listen to each string yourself.",
       "tr": "Kendi hızında E5'e dört kez, sonra G5'e dört kez, sonra A5'e dört kez vur. Sonra her akoru tel tel çek; her teli kendin dinle."
     },
-    "sequence": "E5 E5 E5 E5 | G5 G5 G5 G5 | A5 A5 A5 A5",
+    "sequence": "E2 B2 E2 B2 | G2 D3 G2 D3 | A2 E3 A2 E3",
     "pass": { "levelDefault": true }
   },
   "fallback": "selfCheck",
@@ -64,8 +64,8 @@
     {
       "error": { "en": "Different chord: string 5 not heard.", "tr": "Farklı akor: 5. tel duyulmadı." },
       "fix": {
-        "en": "Finger 3 is flat or too far from the fret. Press with its tip, just behind the fret.",
-        "tr": "3. parmak yatık ya da perdeden uzak. Ucuyla, perdenin hemen arkasından bas."
+        "en": "The finger on string 5 is flat or too far from the fret: finger 1 in E5, finger 3 in G5 and A5. Press just behind the fret.",
+        "tr": "5. teldeki parmak yatık ya da perdeden uzak: E5'te 1. parmak, G5 ve A5'te 3. parmak. Perdenin hemen arkasından bas."
       }
     }
   ],

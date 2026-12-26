@@ -7,8 +7,8 @@
   },
   "explanation": [
     {
-      "en": "A barre is one finger pressing several strings at the same fret. In the E shape, finger 1 does the job of the nut.",
-      "tr": "Barre, tek parmağın aynı perdede birden çok teli basmasıdır. E-şeklinde 1. parmak üst eşiğin işini yapar."
+      "en": "A barre is one finger pressing several strings at the same fret. In the next lesson you move the open E chord up the neck; this is called the E shape. Finger 1 then does the job of the nut.",
+      "tr": "Barre, tek parmağın aynı perdede birden çok teli basmasıdır. Sonraki derste açık E akorunu sapta yukarı taşırsın; buna E-şekli denir. O zaman 1. parmak üst eşiğin işini yapar."
     },
     {
       "en": "Lay finger 1 straight across all six strings at fret 1, just behind the fret wire. Roll it slightly onto its bony side.",
@@ -62,7 +62,7 @@
       }
     },
     {
-      "error": { "en": "The sound did not come through clearly.", "tr": "Ses net duyulmadı." },
+      "error": { "en": "Several strings sound dull.", "tr": "Birkaç tel boğuk duyuluyor." },
       "fix": {
         "en": "Several strings are muffled. Move the barre closer to the fret wire instead of pressing harder.",
         "tr": "Birkaç tel boğuluyor. Daha sert bastırmak yerine barre'ı perde teline yaklaştır."

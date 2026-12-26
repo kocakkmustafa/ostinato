@@ -23,8 +23,8 @@
       "tr": "Sorudan bir şeyi koru: ritmini ya da ilk notasını. Sonraki sorudan önce sayılan bir sus bırak."
     },
     {
-      "en": "When your eighths are steady, swing them. You may add E♭4 (string 3, fret 8) just before E4 as a passing blue note; it counts outside the pool, so use it rarely.",
-      "tr": "Sekizliklerin kararlıysa onları swing'li çal. Mi4'ten hemen önce geçici mavi nota olarak Mi♭4 (3. tel, 8. perde) ekleyebilirsin; havuz dışında sayılır, bu yüzden seyrek kullan."
+      "en": "When your eighths are steady, swing them. You may add E♭4 (string 3, fret 8), called the blue note, just before E4. Play it short and move straight on to E4. It counts outside the pool, so use it rarely.",
+      "tr": "Sekizliklerin kararlıysa onları swing'li çal. Mi4'ten hemen önce, blue nota denen Mi♭4'ü (3. tel, 8. perde) ekleyebilirsin. Onu kısa çal ve hemen Mi4'e geç. Havuz dışında sayılır, bu yüzden seyrek kullan."
     }
   ],
   "referenceAudio": {
@@ -45,8 +45,8 @@
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "At least 90% of your notes are in the pool, and your answers start and end inside their two bars at Level 3 timing.",
-        "tr": "Notalarının en az %90'ı havuzdan gelir; cevapların Seviye 3 zamanlama ölçütüyle kendi iki ölçüsü içinde başlar ve biter."
+        "en": "At least 90% of your notes are in the pool, and your answers start and end inside their two bars. You check this yourself; the app does not measure it.",
+        "tr": "Notalarının en az %90'ı havuzdan gelir; cevapların kendi iki ölçüsü içinde başlar ve biter. Bunu kendin kontrol edersin; uygulama ölçmez."
       }
     }
   },
@@ -54,7 +54,7 @@
   "safety": ["Ç", "G1"],
   "prerequisites": [],
   "selfCheck": [
-    { "en": "I used only the five pool notes.", "tr": "Yalnız havuzdaki beş notayı kullandım." },
+    { "en": "I used only the five pool notes, apart from a rare E♭4.", "tr": "Seyrek bir Mi♭4 dışında yalnız havuzdaki beş notayı kullandım." },
     { "en": "My answer kept one thing from the call.", "tr": "Cevabım sorudan bir şeyi korudu." },
     { "en": "I ended each answer with a rest before the next call.", "tr": "Her cevabı sonraki sorudan önce bir susla bitirdim." },
     { "en": "I ended the last answer of each chorus on E.", "tr": "Her turun son cevabını Mi'de bitirdim." }
@@ -70,21 +70,21 @@
     {
       "error": { "en": "Correct note, but late.", "tr": "Doğru nota, ama geç." },
       "fix": {
-        "en": "Start your answer on beat 1 of bar 3. Plan the first note while you play the call.",
-        "tr": "Cevabına 3. ölçünün 1. vuruşunda başla. Soruyu çalarken ilk notanı planla."
+        "en": "Start your answer on beat 1 of bar 3, 7 or 11. Plan the first note while you play the call.",
+        "tr": "Cevabına 3., 7. ya da 11. ölçünün 1. vuruşunda başla. Soruyu çalarken ilk notanı planla."
       }
     },
     {
-      "error": { "en": "The sound did not come through clearly.", "tr": "Ses net duyulmadı." },
+      "error": { "en": "Some notes sound weak and unclear.", "tr": "Bazı notalar zayıf ve belirsiz duyuluyor." },
       "fix": {
-        "en": "Find a quieter spot, keep the phone close and use headphones for the click.",
-        "tr": "Daha sessiz bir yer bul, telefonu yakın tut ve klik için kulaklık kullan."
+        "en": "Press each finger close to its fret and let each note ring before you play the next one.",
+        "tr": "Her parmağı perdesine yakın bas ve sonrakini çalmadan önce her notanın çınlamasına izin ver."
       }
     }
   ],
   "adaptation": {
-    "en": "Answer with two notes only, ending on A, until the form feels steady.",
-    "tr": "Biçim oturana kadar yalnız iki notayla, La'da biterek cevap ver."
+    "en": "Answer with two notes only, until the form feels steady. End the first two answers on A and the last one on E.",
+    "tr": "Biçim oturana kadar yalnız iki notayla cevap ver. İlk iki cevabı La'da, sonuncusunu Mi'de bitir."
   },
   "legacy": "R: guitar.journey.intermediate.blues_improv",
   "minutes": 15,

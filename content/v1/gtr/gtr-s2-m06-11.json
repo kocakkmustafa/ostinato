@@ -7,8 +7,8 @@
   },
   "explanation": [
     {
-      "en": "The piece is four phrases of four bars. Read it as a map: A, A, B, A.",
-      "tr": "Parça dört ölçülük dört cümleden oluşur. Onu bir harita gibi oku: A, A, B, A."
+      "en": "The piece is four phrases of four bars, one chord per bar. Read it as a map: A, A, B, A. A is G, D, Em, C. B is Em, C, G, D. The same letter means the same idea returns; the last A ends differently: G, D, C, G.",
+      "tr": "Parça dört ölçülük dört cümleden oluşur; her ölçüde bir akor vardır. Onu bir harita gibi oku: A, A, B, A. A: G, D, Em, C. B: Em, C, G, D. Aynı harf, aynı fikrin geri döndüğünü gösterir; son A farklı biter: G, D, C, G."
     },
     {
       "en": "The A phrases use D-DU-UDU. Phrase 3 (B) uses plain down-up eighths for contrast.",
@@ -63,8 +63,8 @@
       "fix": { "en": "Check that chord string by string, then play only its phrase.", "tr": "O akoru tel tel kontrol et, sonra yalnız onun cümlesini çal." }
     },
     {
-      "error": { "en": "The sound did not come through clearly.", "tr": "Ses net duyulmadı." },
-      "fix": { "en": "Find a quieter spot, keep the phone close and use headphones for the click.", "tr": "Daha sessiz bir yer bul, telefonu yakın tut ve klik için kulaklık kullan." }
+      "error": { "en": "The chords sound too quiet.", "tr": "Akorlar çok kısık duyuluyor." },
+      "fix": { "en": "Strum a little firmer. If the click covers the guitar, turn the click down.", "tr": "Biraz daha güçlü tara. Klik gitarı bastırıyorsa kliği kıs." }
     }
   ],
   "adaptation": {

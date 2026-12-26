@@ -41,8 +41,8 @@
       "A0"
     ],
     "task": {
-      "en": "Answer 8 questions on a fretboard diagram: name the scale degree of the marked note in the key shown.",
-      "tr": "Klavye şemasında 8 soruyu yanıtla: işaretli notanın gösterilen tondaki derecesini söyle."
+      "en": "Answer 8 questions on a fretboard diagram: name the scale degree of the marked note in the key shown. The key note counts as 1 wherever it is, also at fret 12.",
+      "tr": "Klavye şemasında 8 soruyu yanıtla: işaretli notanın gösterilen tondaki derecesini söyle. Ana ses nerede olursa olsun 1 sayılır, 12. perdede de."
     },
     "pass": {
       "levelDefault": false,
@@ -103,8 +103,8 @@
     }
   ],
   "adaptation": {
-    "en": "Practise D major alone first, then add A major.",
-    "tr": "Önce yalnız Re majörle çalış, sonra La majörü ekle."
+    "en": "Before the questions, say the notes of D major on string 4 with their degrees. Then do the same for A major on string 3.",
+    "tr": "Sorulardan önce Re majörün 4. teldeki notalarını dereceleriyle söyle. Sonra aynısını 3. telde La majör için yap."
   },
   "minutes": 5,
   "expertPending": true

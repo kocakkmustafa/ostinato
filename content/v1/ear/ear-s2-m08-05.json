@@ -11,8 +11,8 @@
       "tr": "Deşifre, hiç duymadığın bir satırı doğrudan porteden söylemektir."
     },
     {
-      "en": "Before you sing, find do: look at the key signature and at the last note, which is usually do.",
-      "tr": "Söylemeden önce do'yu bul: donanıma ve çoğunlukla do olan son notaya bak."
+      "en": "Before you sing, find do: the key signature names the key, and do is its first note (G in G major). The last note of the whole tune is usually do too. Then play do on an instrument or a keyboard app.",
+      "tr": "Söylemeden önce do'yu bul: donanım tonu söyler, do da o tonun ilk notasıdır (Sol majörde Sol). Bütün ezginin son notası da çoğunlukla do'dur. Sonra do'yu bir çalgıda ya da klavye uygulamasında çal."
     },
     {
       "en": "Scan the line. Choose lines that move by step, so each note is the next line or space up or down.",
@@ -38,13 +38,13 @@
     "measurement": ["M"],
     "engineSteps": ["A3", "A5"],
     "task": {
-      "en": "Choose four stepwise lines, four bars each, in C, G or F major from sheet music you have. Find do, count one bar in, then sing the line at a steady ♩=60. Sing in your own octave. If you'd rather not sing, choose the on-screen version: you hear a line and choose which of two staves it matches.",
-      "tr": "Elindeki notalardan Do, Sol ya da Fa majörde, basamakla ilerleyen, dörder ölçülük dört satır seç. Do'yu bul, bir ölçü say, sonra satırı sabit ♩=60'ta söyle. Kendi oktavında söyle. Söylemek istemezsen ekrandaki sürümü seç: bir satır dinler, iki porteden hangisine uyduğunu seçersin."
+      "en": "Choose four stepwise lines, four bars each, in C, G or F major from sheet music you have. Find do, count one bar in, then sing the line at a steady ♩=60. Sing in your own octave. If you have no sheet music or you'd rather not sing, choose the on-screen version: you hear a line and choose which of two staves (the plural of staff) it matches.",
+      "tr": "Elindeki notalardan Do, Sol ya da Fa majörde, basamakla ilerleyen, dörder ölçülük dört satır seç. Do'yu bul, bir ölçü say, sonra satırı sabit ♩=60'ta söyle. Kendi oktavında söyle. Elinde nota yoksa ya da söylemek istemezsen ekrandaki sürümü seç: bir satır dinler, iki porteden hangisine uyduğunu seçersin."
     },
     "tempo": { "open": 60, "target": 60 },
     "alternative": {
       "drill": { "type": "staff_match", "count": 4, "params": { "key": ["C", "G", "F"], "notes": 16, "degrees": [1, 2, 3, 4, 5, 6, 7, 8], "range": "C4-G5" } },
-      "source": "Görev metni: \"you hear a line and choose which of two staves it matches.\" Dört satır, dört ölçü dörtlük, Do/Sol/Fa majör (görev metni)."
+      "source": "Görev metni: \"you hear a line and choose which of two staves … it matches.\" Dört satır, dört ölçü dörtlük, Do/Sol/Fa majör (görev metni)."
     },
     "pass": { "levelDefault": true }
   },

@@ -54,7 +54,7 @@ const Map<String, PracticeStaffPlan> practiceStaffPlans = {
   'gtr-s4-m18-03': PracticeStaffPlan(),
   // "accidentals highlighted on the staff"
   'gtr-s4-m18-04': PracticeStaffPlan(markSigns: true),
-  // "Read the G major line, then the D major line, eight bars each."
+  // "read the G major line and the D major line, eight bars each."
   'gtr-s4-m18-05': PracticeStaffPlan(
     sections: [
       StaffSection(fromBar: 0, sharps: 1),

@@ -18,12 +18,12 @@
       "tr": "Büyük harfli Romen rakamı majör, küçük harfli Romen rakamı minör ya da eksiktir."
     },
     {
-      "en": "ii and iii are minor. vii is diminished.",
-      "tr": "ii ve iii minördür. vii eksiktir."
+      "en": "ii and iii are minor: the third is 3 frets and the fifth 7 frets above the root. vii is diminished: the third is also 3 frets up, but the fifth is only 6.",
+      "tr": "ii ve iii minördür: üçlü kökün 3 perde, beşli 7 perde yukarısındadır. vii eksiktir: üçlü yine 3 perde yukarıdadır, ama beşli yalnız 6 perde yukarıdadır."
     },
     {
-      "en": "In C: ii is Dm, iii is Em, vii is Bdim.",
-      "tr": "Do'da: ii Dm, iii Em, vii Bdim."
+      "en": "In C: ii is Dm (D F A), iii is Em (E G B), vii is Bdim (B D F). Dim is short for diminished.",
+      "tr": "Do'da: ii Dm (Re Fa La), iii Em (Mi Sol Si), vii Bdim (Si Re Fa). Dim, eksik anlamına gelen diminished sözcüğünün kısaltmasıdır."
     }
   ],
   "referenceAudio": {
@@ -95,8 +95,8 @@
     }
   ],
   "adaptation": {
-    "en": "Practise in C first, then add G and D.",
-    "tr": "Önce Do'da çalış, sonra Sol ve Re'yi ekle."
+    "en": "Before the questions, build the triads on ii, iii and vii in C and count the frets from root to fifth. Then do the same in G (with F♯) and D (with F♯ and C♯).",
+    "tr": "Sorulardan önce Do'da ii, iii ve vii üstündeki üçlüleri kur ve kökten beşliye kadar perdeleri say. Sonra aynısını Sol'de (Fa♯ ile) ve Re'de (Fa♯ ve Do♯ ile) yap."
   },
   "minutes": 5,
   "expertPending": true

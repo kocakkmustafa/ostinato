@@ -68,8 +68,8 @@
     }
   ],
   "adaptation": {
-    "en": "Play G minor and D minor first, then add E minor at fret 12 in a later session.",
-    "tr": "Önce Sol minör ve Re minörü çal, 12. perdedeki Mi minörü sonraki bir oturumda ekle."
+    "en": "Play G minor and D minor first, then add E minor at fret 12 in a later session. If the body of your guitar keeps you from reaching fret 15, leave E minor out.",
+    "tr": "Önce Sol minör ve Re minörü çal, 12. perdedeki Mi minörü sonraki bir oturumda ekle. Gitarının gövdesi 15. perdeye ulaşmanı engelliyorsa Mi minörü çalma."
   },
   "legacy": "V: guitar.journey.intermediate.movable_shape",
   "minutes": 14,

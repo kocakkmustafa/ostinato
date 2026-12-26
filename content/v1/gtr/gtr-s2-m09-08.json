@@ -7,20 +7,20 @@
   },
   "explanation": [
     {
-      "en": "Record short motifs from the C major notes in first position, C4 to G4, or ask someone to play them.",
-      "tr": "Birinci pozisyonda Do majör notalarından, Do4 ile Sol4 arasından kısa motifler kaydet ya da birinden çalmasını iste."
+      "en": "A motif is a short musical idea, here three notes. Record short motifs from the C major notes in first position, C4 to G4, or ask someone to play them.",
+      "tr": "Motif kısa bir müzik fikridir; burada üç notadan oluşur. Birinci pozisyonda Do majör notalarından, Do4 ile Sol4 arasından kısa motifler kaydet ya da birinden çalmasını iste."
     },
     {
       "en": "Find the first note as in the one-note lesson. It is the anchor for the rest.",
       "tr": "İlk notayı tek nota dersindeki gibi bul. Diğerleri için dayanak odur."
     },
     {
-      "en": "Then follow the shape: up, down or the same, and by a step or a leap.",
-      "tr": "Sonra şekli izle: yukarı, aşağı ya da aynı; adım mı, atlama mı."
+      "en": "Then follow the shape: up, down or the same, and by a step or a leap. A step goes to the next note of the scale, like C4 to D4. A leap skips at least one note.",
+      "tr": "Sonra şekli izle: yukarı, aşağı ya da aynı; adım mı, atlama mı. Adım, gamın sıradaki notasına gider; Do4'ten Re4'e gibi. Atlama en az bir notayı atlar."
     },
     {
-      "en": "Let the first motifs move by step. Let later ones include a leap of a third.",
-      "tr": "İlk motifler adım adım ilerlesin. Sonrakilerde üçlü atlama da olsun."
+      "en": "Let the first motifs move by step. Let later ones include a leap of a third, which skips one note of the scale, like C4 to E4.",
+      "tr": "İlk motifler adım adım ilerlesin. Sonrakilerde üçlü atlama da olsun; üçlü, gamın bir notasını atlar, Do4'ten Mi4'e gibi."
     }
   ],
   "referenceAudio": {

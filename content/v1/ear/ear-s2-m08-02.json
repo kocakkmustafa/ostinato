@@ -34,8 +34,8 @@
     "measurement": ["M"],
     "engineSteps": ["A5"],
     "task": {
-      "en": "Four rounds: choose a new do, then sing do-mi-sol-do, holding each note about one second. Sing in your own octave. If you'd rather not sing, choose the on-screen version: you hear each arpeggio and mark it major or minor.",
-      "tr": "Dört tur: yeni bir do seç, sonra do-mi-sol-do söyle; her notayı yaklaşık bir saniye tut. Kendi oktavında söyle. Söylemek istemezsen ekrandaki sürümü seç: her arpeji dinler, majör mü minör mü olduğunu işaretlersin."
+      "en": "Four rounds: choose a new do, then sing do-mi-sol-do, holding each note about one second. After each round, play the four notes on an instrument or a keyboard app to check. Sing in your own octave. If you'd rather not sing, choose the on-screen version: you hear each arpeggio and mark it major or minor.",
+      "tr": "Dört tur: yeni bir do seç, sonra do-mi-sol-do söyle; her notayı yaklaşık bir saniye tut. Her turdan sonra kontrol etmek için dört notayı bir çalgıda ya da klavye uygulamasında çal. Kendi oktavında söyle. Söylemek istemezsen ekrandaki sürümü seç: her arpeji dinler, majör mü minör mü olduğunu işaretlersin."
     },
     "sequence": "1-3-5-8 | ×4",
     "alternative": {
@@ -57,14 +57,14 @@
   ],
   "commonErrors": [
     {
-      "error": { "en": "Different note, top do a semitone low.", "tr": "Farklı nota: üst do yarım ses alçak." },
+      "error": { "en": "Different note, top do a half step low.", "tr": "Farklı nota: üst do yarım ses alçak." },
       "fix": {
         "en": "You landed on ti. Think of it as the same do, higher, and go a little further.",
         "tr": "Si'ye konmuşsun. Onu aynı do'nun yükseği gibi düşün ve biraz daha çık."
       }
     },
     {
-      "error": { "en": "Different note, mi a semitone low.", "tr": "Farklı nota: mi yarım ses alçak." },
+      "error": { "en": "Different note, mi a half step low.", "tr": "Farklı nota: mi yarım ses alçak." },
       "fix": {
         "en": "That makes the arpeggio minor. Brighten mi: do-re-mi, two whole steps.",
         "tr": "Bu, arpeji minör yapar. Mi'yi parlat: do-re-mi, iki tam ses."

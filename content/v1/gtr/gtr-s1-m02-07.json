@@ -51,7 +51,7 @@
   ],
   "commonErrors": [
     {
-      "error": { "en": "Different note: G2 was expected, A2 was heard.", "tr": "Farklı nota: Sol2 bekleniyordu, La2 duyuldu." },
+      "error": { "en": "Different note: E2 was expected, A2 was heard.", "tr": "Farklı nota: Mi2 bekleniyordu, La2 duyuldu." },
       "fix": {
         "en": "Bar 2 has no A2. Say the bar aloud once, \"E G E E\", before you play it.",
         "tr": "2. ölçüde La2 yok. Çalmadan önce ölçüyü bir kez sesli söyle: \"Mi Sol Mi Mi\"."

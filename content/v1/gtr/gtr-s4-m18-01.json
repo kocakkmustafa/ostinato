@@ -7,8 +7,8 @@
   },
   "explanation": [
     {
-      "en": "A staff has five lines and four spaces. In treble clef the lines from bottom to top are E G B D F; the spaces are F A C E.",
-      "tr": "Porte beş çizgi ve dört aralıktan oluşur. Sol anahtarında çizgiler alttan üste Mi Sol Si Re Fa, aralıklar Fa La Do Mi'dir."
+      "en": "A staff has five lines and four spaces. The curly sign at its start is the treble clef; guitar music uses it. With this clef the lines from bottom to top are E G B D F; the spaces are F A C E.",
+      "tr": "Porte beş çizgi ve dört aralıktan oluşur. Başındaki kıvrımlı işaret sol anahtarıdır; gitar müziği bu anahtarı kullanır. Bu anahtarda çizgiler alttan üste Mi Sol Si Re Fa, aralıklar Fa La Do Mi'dir."
     },
     {
       "en": "Guitar music is written one octave higher than it sounds. The app names and checks the sounding pitch.",

@@ -7,16 +7,16 @@
   },
   "explanation": [
     {
-      "en": "A chord diagram is the neck seen from the front. Vertical lines are strings, string 6 on the left. Horizontal lines are frets; the thick line at the top is the nut.",
-      "tr": "Akor şeması sapın önden görünüşüdür. Dikey çizgiler tellerdir, 6. tel soldadır. Yatay çizgiler perdelerdir; üstteki kalın çizgi üst eşiktir."
+      "en": "A chord is several notes sounding together. A chord diagram is the neck seen from the front. Vertical lines are strings, string 6 on the left. Horizontal lines are frets; the thick line at the top is the nut.",
+      "tr": "Akor, birlikte tınlayan birkaç notadır. Akor şeması sapın önden görünüşüdür. Dikey çizgiler tellerdir, 6. tel soldadır. Yatay çizgiler perdelerdir; üstteki kalın çizgi üst eşiktir."
     },
     {
       "en": "A dot is a fretted note, and the number in it is the finger. 0 above a string means play it open. x means do not play it.",
       "tr": "Nokta basılan notadır, içindeki sayı parmaktır. Telin üstündeki 0 açık çal demektir. x o teli çalma demektir."
     },
     {
-      "en": "Em: 0-2-2-0-0-0. Put finger 2 on string 5, fret 2, and finger 3 on string 4, fret 2. All six strings sound.",
-      "tr": "Em: 0-2-2-0-0-0. 2. parmağı 5. telin 2. perdesine, 3. parmağı 4. telin 2. perdesine koy. Altı telin hepsi çalar."
+      "en": "Em: 0-2-2-0-0-0. These are the frets from string 6 to string 1. Put finger 2 on string 5, fret 2, and finger 3 on string 4, fret 2. All six strings sound.",
+      "tr": "Em: 0-2-2-0-0-0. Bunlar 6. telden 1. tele doğru perdelerdir. 2. parmağı 5. telin 2. perdesine, 3. parmağı 4. telin 2. perdesine koy. Altı telin hepsi çalar."
     },
     {
       "en": "Press with the fingertips, just behind the fret, so the open strings next to them can ring.",
@@ -63,8 +63,8 @@
     {
       "error": { "en": "Different chord: one string not heard.", "tr": "Farklı akor: bir tel duyulmadı." },
       "fix": {
-        "en": "Pluck the strings one by one, find the silent one and move the nearest finger closer to the fret.",
-        "tr": "Telleri tek tek çek, sessiz olanı bul ve en yakın parmağı perdeye yaklaştır."
+        "en": "Pluck the strings one by one and find the silent one. If it is a fretted string, move its finger closer to the fret. If it is an open string, arch the finger that touches it.",
+        "tr": "Telleri tek tek çek ve sessiz olanı bul. Perdeye basılan bir telse parmağını perdeye yaklaştır. Açık bir telse ona değen parmağı kavisli tut."
       }
     }
   ],
