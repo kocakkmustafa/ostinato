@@ -26,6 +26,7 @@ import 'package:ostinato/app/screens/settings_copy.dart';
 import 'package:ostinato/app/screens/settings_screen.dart';
 import 'package:ostinato/app/session_store.dart';
 
+import 'support/largest_text.dart';
 import 'support/localized_widget_ready.dart';
 
 const _a = '11111111-1111-4111-8111-111111111111';
@@ -42,29 +43,6 @@ PersistedSession _summary() => PersistedSession.fromSummary(
   ),
   completedAt: DateTime(2026, 12, 23),
 );
-
-/// Android's largest text: small text doubles, larger text grows less. After
-/// Android's table for 2.0, from memory; the desk's picture of the button fits
-/// it (14 becomes 26). Above 30 it is only roughly right.
-class _AndroidLargest extends TextScaler {
-  const _AndroidLargest();
-  static const _from = [0.0, 8.0, 10.0, 12.0, 14.0, 18.0, 20.0, 24.0, 30.0];
-  static const _to = [0.0, 16.0, 20.0, 24.0, 26.0, 30.0, 34.0, 36.0, 38.0];
-
-  @override
-  double scale(double size) {
-    for (var i = 1; i < _from.length; i++) {
-      if (size <= _from[i]) {
-        final part = (size - _from[i - 1]) / (_from[i] - _from[i - 1]);
-        return _to[i - 1] + part * (_to[i] - _to[i - 1]);
-      }
-    }
-    return size + 8;
-  }
-
-  @override
-  double get textScaleFactor => 2;
-}
 
 void main() {
   late ContentRepository repo;
@@ -177,7 +155,7 @@ void main() {
   // are both in, whatever a later wording makes the longest.
   for (final tag in supportedLanguageTags) {
     for (final (name, scaler) in const [
-      ('Android', _AndroidLargest() as TextScaler),
+      ('Android', AndroidLargestText() as TextScaler),
       ('twice', TextScaler.linear(2)),
       ('iPhone', TextScaler.linear(3.1)),
     ]) {

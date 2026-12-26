@@ -70,13 +70,14 @@ final class _MemoryTheme implements AppThemePreferences {
   Future<void> write(AppThemePreference preference) async => value = preference;
 }
 
-/// Text scale and width of the phone in the overflow matrices: twice the size,
-/// and the largest size an iPhone has, there also on the narrowest phone
-/// (O2-080: 3.0 was not the largest).
-const List<(double, double)> overflowCases = <(double, double)>[
-  (2.0, 360),
-  (iosLargestText, 360),
-  (iosLargestText, 320),
+/// Text size and width of the phone in the overflow matrices: twice the size,
+/// Android's largest size as Android scales it, and the largest size an iPhone
+/// has, there also on the narrowest phone (O2-080: 3.0 was not the largest).
+const List<(TextScaler, double)> overflowCases = <(TextScaler, double)>[
+  (TextScaler.linear(2), 360),
+  (AndroidLargestText(), 360),
+  (TextScaler.linear(iosLargestText), 360),
+  (TextScaler.linear(iosLargestText), 320),
 ];
 
 /// KABUL dilleri: en, de, fr, ar.
@@ -142,7 +143,7 @@ Future<void> pumpOverflowScreen(
   required ContentRepository repo,
   required CueTextResolver cue,
   required String language,
-  required double scale,
+  required TextScaler scale,
   Brightness brightness = Brightness.light,
   double? width,
 }) async {
@@ -170,9 +171,7 @@ Future<void> pumpOverflowScreen(
             supportedLocales: appSupportedLocales,
             localizationsDelegates: appLocalizationsDelegates,
             builder: (context, child) => MediaQuery(
-              data: MediaQuery.of(
-                context,
-              ).copyWith(textScaler: TextScaler.linear(scale)),
+              data: MediaQuery.of(context).copyWith(textScaler: scale),
               // The app's own builder: the theme follows the phone's text.
               child: Builder(builder: (c) => ostinatoAppBuilder(c, child)),
             ),

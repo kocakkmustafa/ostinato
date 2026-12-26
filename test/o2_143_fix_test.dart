@@ -106,7 +106,7 @@ void main() {
       repo: repo,
       cue: cue,
       language: language,
-      scale: scale,
+      scale: TextScaler.linear(scale),
       brightness: Brightness.light,
     );
     return t.element(find.byKey(ValueKey('$language $scale')));

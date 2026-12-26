@@ -445,9 +445,7 @@ void main() {
                 supportedLocales: appSupportedLocales,
                 localizationsDelegates: appLocalizationsDelegates,
                 builder: (context, child) => MediaQuery(
-                  data: MediaQuery.of(
-                    context,
-                  ).copyWith(textScaler: TextScaler.linear(scale)),
+                  data: MediaQuery.of(context).copyWith(textScaler: scale),
                   child: Builder(builder: (c) => ostinatoAppBuilder(c, child)),
                 ),
                 home: DrillScreen(
