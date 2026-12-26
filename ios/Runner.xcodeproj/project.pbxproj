@@ -13,6 +13,7 @@
 		0216200000000000000000A1 /* MidiBluetooth.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0216200000000000000000A2 /* MidiBluetooth.swift */; };
 		0216100000000000000000B1 /* MidiInputTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0216100000000000000000B2 /* MidiInputTests.swift */; };
 		0216200000000000000000B1 /* MidiBluetoothTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0216200000000000000000B2 /* MidiBluetoothTests.swift */; };
+		0116000000000000000000B1 /* CaptureRouteReasonTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0116000000000000000000B2 /* CaptureRouteReasonTests.swift */; };
 		A14101010000000000000001 /* OstinatoVideoPermitBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = A14101010000000000000002 /* OstinatoVideoPermitBridge.swift */; };
 		9A1000000000000000000005 /* Fixtures in Resources */ = {isa = PBXBuildFile; fileRef = 9A1000000000000000000006 /* Fixtures */; };
 		1498D2341E8E89220040F4C2 /* GeneratedPluginRegistrant.m in Sources */ = {isa = PBXBuildFile; fileRef = 1498D2331E8E89220040F4C2 /* GeneratedPluginRegistrant.m */; };
@@ -70,6 +71,7 @@
 		0216200000000000000000A2 /* MidiBluetooth.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MidiBluetooth.swift; sourceTree = "<group>"; };
 		0216100000000000000000B2 /* MidiInputTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MidiInputTests.swift; sourceTree = "<group>"; };
 		0216200000000000000000B2 /* MidiBluetoothTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MidiBluetoothTests.swift; sourceTree = "<group>"; };
+		0116000000000000000000B2 /* CaptureRouteReasonTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaptureRouteReasonTests.swift; sourceTree = "<group>"; };
 		A14101010000000000000002 /* OstinatoVideoPermitBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OstinatoVideoPermitBridge.swift; sourceTree = "<group>"; };
 		9A1000000000000000000006 /* Fixtures */ = {isa = PBXFileReference; lastKnownFileType = folder; path = Fixtures; sourceTree = "<group>"; };
 		7884E8672EC3CC0400C636F2 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
@@ -129,6 +131,7 @@
 				331C807B294A618700263BE5 /* RunnerTests.swift */,
 				0216100000000000000000B2 /* MidiInputTests.swift */,
 				0216200000000000000000B2 /* MidiBluetoothTests.swift */,
+				0116000000000000000000B2 /* CaptureRouteReasonTests.swift */,
 				9A1000000000000000000006 /* Fixtures */,
 			);
 			path = RunnerTests;
@@ -436,6 +439,7 @@
 				331C808B294A63AB00263BE5 /* RunnerTests.swift in Sources */,
 				0216100000000000000000B1 /* MidiInputTests.swift in Sources */,
 				0216200000000000000000B1 /* MidiBluetoothTests.swift in Sources */,
+				0116000000000000000000B1 /* CaptureRouteReasonTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
