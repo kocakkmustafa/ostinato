@@ -81,8 +81,8 @@
     }
   ],
   "adaptation": {
-    "en": "For a part that did not pass, redo its module checkpoint, then retake only that part.",
-    "tr": "Geçmeyen bölüm için ilgili modülün geçiş dersini tekrarla, sonra yalnız o bölümü yeniden dene."
+    "en": "For a part that did not pass, redo its module checkpoint (for part 3, redo 'Hold a steady note'), then retake only that part.",
+    "tr": "Geçmeyen bölüm için ilgili modülün geçiş dersini tekrarla (3. bölüm için 'Kararlı nota tutmak' dersini tekrarla), sonra yalnız o bölümü yeniden dene."
   },
   "minutes": 15,
   "expertPending": true

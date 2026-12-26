@@ -95,8 +95,8 @@
         "tr": "Farklı nota, biraz yüksek."
       },
       "fix": {
-        "en": "You slid past the target. Slow the end of the slide and stop when it blends with the reference.",
-        "tr": "Hedefi geçtin. Kaydırmanın sonunu yavaşlat ve referansla kaynaştığında dur."
+        "en": "You slid past the target. Slow the end of the slide and stop when it blends with the note in your head.",
+        "tr": "Hedefi geçtin. Kaydırmanın sonunu yavaşlat ve kafandaki notayla kaynaştığında dur."
       }
     },
     {

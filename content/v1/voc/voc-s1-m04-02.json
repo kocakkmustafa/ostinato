@@ -71,7 +71,7 @@
       }
     },
     {
-      "error": { "en": "Different note, fa a semitone low.", "tr": "Farklı nota: fa yarım ses alçak." },
+      "error": { "en": "Different note, fa a half step low.", "tr": "Farklı nota: fa yarım ses alçak." },
       "fix": {
         "en": "You landed on mi. Bar 2 starts one step below sol: think sol, then sing fa.",
         "tr": "Mi'ye inmişsin. 2. ölçü sol'ün bir basamak altından başlar: içinden sol de, sonra fa'yı söyle."

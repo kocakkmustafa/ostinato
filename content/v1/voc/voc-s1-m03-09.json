@@ -53,8 +53,8 @@
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "All three steps done. Slide: the contour rises to 5 and comes back down without a break. Scale: Level 1 pitch accuracy.",
-        "tr": "Üç adım da tamamlanır. Kaydırma: kontur kesintisiz 5'e çıkar ve geri iner. Gam: Seviye 1 perde ölçütü."
+        "en": "All three steps done. Slide: the pitch line rises to 5 and comes back down without a break. Scale: Level 1 pitch accuracy.",
+        "tr": "Üç adım da tamamlanır. Kaydırma: perde çizgisi kesintisiz 5'e çıkar ve geri iner. Gam: Seviye 1 perde ölçütü."
       }
     }
   },
@@ -89,7 +89,7 @@
         "tr": "Ses net duyulmadı."
       },
       "fix": {
-        "en": "A lip trill is quiet and breathy. Hold the phone a little closer, or switch to a hum on 'mm'.",
+        "en": "A lip trill is quiet and breathy. Move the phone a little closer, or switch to a hum on 'mm'.",
         "tr": "Dudak titreşimi sessiz ve hışırtılıdır. Telefonu biraz yaklaştır ya da 'mm' mırıldanmasına geç."
       }
     },

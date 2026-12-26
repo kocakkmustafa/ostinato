@@ -74,8 +74,8 @@
     {
       "error": { "en": "Different note, the low sol is a step high.", "tr": "Farklı nota: alçak sol bir basamak yüksek." },
       "fix": {
-        "en": "You sang la below do. Hear do, then drop a fourth to sol, like the reference.",
-        "tr": "Do'nun altındaki la'yı söylemişsin. Do'yu duy, sonra referanstaki gibi dörtlü inerek sol'e geç."
+        "en": "You sang la below do. Hear do, think down the steps do-ti-la-sol, then drop straight from do to sol, like the reference.",
+        "tr": "Do'nun altındaki la'yı söylemişsin. Do'yu duy, içinden do-si-la-sol basamaklarını in, sonra referanstaki gibi do'dan doğrudan sol'e geç."
       }
     },
     {

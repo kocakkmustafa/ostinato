@@ -53,8 +53,8 @@
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "At least 8 of 10 notes with a median within 35 cents (octave-folded).",
-        "tr": "10 notanın en az 8'inde medyan sapma 35 cent ya da altında (oktav katlanmış)."
+        "en": "At least 8 of 10 notes with a middle value within 35 cents (octave-folded).",
+        "tr": "10 notanın en az 8'inde ortanca değer 35 cent içinde (oktav katlanmış)."
       }
     }
   },
@@ -82,8 +82,8 @@
         "tr": "Farklı nota, bir beşli uzakta."
       },
       "fix": {
-        "en": "A fifth also blends well and is easy to confuse with an octave. Replay the note, hum it, then slide slowly until it blends completely.",
-        "tr": "Beşli de iyi kaynaşır ve oktavla kolayca karışır. Notayı yeniden dinle, mırıldan, sonra tamamen kaynaşana kadar yavaşça kay."
+        "en": "A fifth is the distance from do up to sol. It also blends well and is easy to confuse with an octave. Replay the note, hum it, then slide slowly until it blends completely with the note in your head.",
+        "tr": "Beşli, do'dan yukarıdaki sol'e olan uzaklıktır. O da iyi kaynaşır ve oktavla kolayca karışır. Notayı yeniden dinle, mırıldan, sonra kafandaki notayla tamamen kaynaşana kadar yavaşça kay."
       }
     },
     {

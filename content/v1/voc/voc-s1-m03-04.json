@@ -89,7 +89,7 @@
   "commonErrors": [
     {
       "error": {
-        "en": "Different note, ti a semitone low.",
+        "en": "Different note, ti a half step low.",
         "tr": "Farklı nota: si yarım ses alçak."
       },
       "fix": {
@@ -99,7 +99,7 @@
     },
     {
       "error": {
-        "en": "Different note, fa a semitone high.",
+        "en": "Different note, fa a half step high.",
         "tr": "Farklı nota: fa yarım ses yüksek."
       },
       "fix": {

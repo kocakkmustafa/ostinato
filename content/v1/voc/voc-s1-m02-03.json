@@ -54,8 +54,8 @@
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "At least 5 of 6 notes with a median within 50 cents of the target (octave-folded).",
-        "tr": "6 notanın en az 5'inde medyan sapma 50 cent ya da altında (oktav katlanmış)."
+        "en": "At least 5 of 6 notes within 50 cents of the target, measured by the middle value of each note. The same note in any octave counts.",
+        "tr": "6 notanın en az 5'i hedefe 50 cent içinde yakındır; her notanın ortanca değerine bakılır. Aynı nota hangi oktavda olursa olsun sayılır."
       }
     }
   },
