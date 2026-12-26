@@ -96,9 +96,10 @@ List<PianoTuningStep> listen(
   List<double> x, {
   int? sr,
   int everyMs = 250,
+  int? bufferMs,
 }) {
   final r = sr ?? rate;
-  final size = tunerBufferMs(kPianoTunerProfile) * r ~/ 1000;
+  final size = (bufferMs ?? kPianoTuningBufferMs) * r ~/ 1000;
   final steps = <PianoTuningStep>[];
   final lead = x.sublist(0, (r * .5).round());
   final floor =
@@ -143,11 +144,16 @@ void report(String name, int cases, List<double> errors) {
 void main() {
   // Beside the classes of the limits document, no limit of its own.
   test('slow looks', timeout: Timeout.none, () {
-    say('| Look every | whole checks | complete | "not sure" shown |');
-    say('|---|---|---|---|');
+    say('| Buffer | Look every | whole checks | complete | "not sure" shown |');
+    say('|---|---|---|---|---|');
+    final short = tunerBufferMs(kPianoTunerProfile);
     final watch = Stopwatch();
     var looks = 0;
-    for (final every in const [250, 300, 350, 400, 500, 700]) {
+    for (final (buffer, every) in [
+      (short, 350),
+      for (final every in const [250, 300, 350, 400, 500, 700, 900])
+        (kPianoTuningBufferMs, every),
+    ]) {
       var complete = 0, unsure = 0;
       for (final o in offsets) {
         for (var v = 0; v < variants; v++) {
@@ -159,14 +165,17 @@ void main() {
             seed: v + 9,
           );
           watch.start();
-          final steps = listen(run, x, everyMs: every);
+          final steps = listen(run, x, everyMs: every, bufferMs: buffer);
           watch.stop();
           looks += steps.length;
           if (run.complete) complete++;
           unsure += steps.where((s) => s == PianoTuningStep.unsure).length;
         }
       }
-      say('| $every ms | ${offsets.length * variants} | $complete | $unsure |');
+      say(
+        '| $buffer ms | $every ms | ${offsets.length * variants} | '
+        '$complete | $unsure |',
+      );
     }
     say('one look here: ${watch.elapsedMilliseconds / looks} ms');
   });

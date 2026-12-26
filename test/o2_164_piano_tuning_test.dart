@@ -29,6 +29,7 @@ import 'package:ostinato/app/practice/setup/setup_profile_store.dart';
 import 'package:ostinato/app/progress_export.dart';
 import 'package:ostinato/app/screens/settings_screen.dart';
 import 'package:ostinato/app/tuner/tuner_analysis.dart';
+import 'package:ostinato/app/tuner/tuner_controller.dart';
 import 'package:ostinato_audio/ostinato_audio.dart';
 import 'package:permission_handler/permission_handler.dart';
 
@@ -248,6 +249,50 @@ void main() {
       await check.looks([nothingHeard]);
       expect(check.controller.step, PianoTuningStep.unsure);
       await check.close();
+    });
+
+    test('a slow phone still gets its two looks at one held key', () async {
+      final check = TuningCheckRig();
+      await check.controller.start();
+      await check.room();
+      await check.looks(List.filled(20, nothingHeard));
+      expect(check.longestLook, 3 * TunerController.sampleRate);
+      // A look reads to the end of it, so the second one confirms the first
+      // with sound the first had not heard.
+      expect(
+        kPianoTunerProfile.skipAfterAttackMs + kPianoTunerProfile.maxSegmentMs,
+        greaterThanOrEqualTo(kPianoTuningBufferMs),
+      );
+      await check.close();
+
+      final lead = tuningRate * 8 ~/ 10;
+      final key = SyntheticString.pluck(
+        f0Hz: keyHz(69, 7),
+        sampleRate: tuningRate,
+        seconds: 4.5,
+        inharmonicityB: 6e-4,
+        fundamentalDecaySeconds: 2.2,
+        peak: .3,
+      );
+      final heard = Float64List(lead + key.length)..setAll(lead, key);
+      // One look in 0.7 s, wherever the first one falls.
+      for (final firstMs in [1500, 1700, 1900, 2100]) {
+        final run = PianoTuningRun(keys: const [69]);
+        for (var ms = firstMs; !run.complete; ms += 700) {
+          final end = ms * tuningRate ~/ 1000;
+          if (end > heard.length) break;
+          final start = end - kPianoTuningBufferMs * tuningRate ~/ 1000;
+          run.add(
+            analyzeTunerBuffer(
+              heard.sublist(math.max(0, start), end),
+              sampleRate: tuningRate,
+              profile: kPianoTunerProfile,
+              roomFloorDb: -90,
+            ),
+          );
+        }
+        expect(run.keyCents, [closeTo(7, 5)], reason: 'first at $firstMs ms');
+      }
     });
 
     test('a phone that cannot save says so', () async {

@@ -121,11 +121,16 @@ final Map<int, String> _today = _sections(
   File('docs/support/FAQ.md').readAsStringSync(),
 );
 
-/// Sets of switches that together show every waiting text once.
+/// Sets of switches that together show every waiting text. The last four are
+/// for the reset (15), which has a text for each set of its three (O2-164).
 const List<Set<String>> _editions = <Set<String>>[
   <String>{'voice', 'piano', 'sync', 'parent', 'crash', 'usage'},
   <String>{'voice', 'crash'},
   <String>{'piano', 'sync', 'usage'},
+  <String>{'sync'},
+  <String>{'sync', 'voice'},
+  <String>{'piano'},
+  <String>{'voice', 'piano'},
 ];
 
 String _between(String text, String from, String to) =>

@@ -68,7 +68,10 @@ final class TuningCheckRig {
     controller = PianoTuningController(
       store: this.store,
       source: _Input(this),
-      look: (_, _, _) async => queue.isEmpty ? nothingHeard : queue.removeAt(0),
+      look: (samples, _, _) async {
+        longestLook = math.max(longestLook, samples.length);
+        return queue.isEmpty ? nothingHeard : queue.removeAt(0);
+      },
       now: () => tuningDay,
     );
   }
@@ -85,6 +88,9 @@ final class TuningCheckRig {
   }
 
   final queue = <TunerAnalysis>[];
+
+  /// Samples of the longest sound a look was given.
+  int longestLook = 0;
   late final PianoTuningController controller;
 
   PianoTuning? get kept =>

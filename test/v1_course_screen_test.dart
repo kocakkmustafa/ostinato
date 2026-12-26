@@ -495,7 +495,8 @@ void main() {
       find.textContaining('This lesson gives no feedback from the microphone'),
       findsOneWidget,
     );
-    expect(find.byKey(const Key('v1-reader-reference')), findsOneWidget);
+    // It names no reference, so the page speaks of none (O2-164).
+    expect(find.byKey(const Key('v1-reader-reference')), findsNothing);
     final lesson = course.lesson('gtr-s1-m01-06')!.lesson;
     expect(find.text(lesson.goal.en), findsOneWidget);
     for (final item in lesson.selfCheck) {

@@ -102,7 +102,7 @@ class V1LessonReaderScreen extends StatefulWidget {
   /// Opens the tuner and returns today's check; defaults to [openTuner].
   final Future<TunerCheck?> Function(BuildContext context)? tuner;
 
-  /// Where the sound of this page plays; defaults to the audio root above it.
+  /// Where the single notes play; defaults to the audio root above this page.
   final ReferencePlaybackPort? Function(BuildContext context)? port;
 
   /// Section progress of test-flow checkpoints; defaults to the account's

@@ -34,6 +34,7 @@ final class PianoTuningController extends ChangeNotifier {
       analyzer: _analyze,
       // Not the tuner's "tuned today": that one belongs to the guitar.
       memory: TunerCheckMemory(),
+      bufferMs: kPianoTuningBufferMs,
     )..addListener(_notify);
   }
 

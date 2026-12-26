@@ -20,8 +20,18 @@ const PreciseTunerProfile kPianoTunerProfile = PreciseTunerProfile(
   minHz: 60,
   maxHz: 1400,
   readingWindowMs: 400,
+  // To the end of the buffer: the second look has always heard more.
+  maxSegmentMs: 2800,
   defaultB: 4e-4,
   maxB: 2e-3,
+);
+
+/// Three seconds of sound. A look counts only while the start of the key is in
+/// here, and two are needed: a phone that manages one look in 0.7 s still gets
+/// both.
+final int kPianoTuningBufferMs = tunerBufferMs(
+  kPianoTunerProfile,
+  pluckRoomMs: 2000,
 );
 
 /// The one value kept on the phone, inside the setup profile.
