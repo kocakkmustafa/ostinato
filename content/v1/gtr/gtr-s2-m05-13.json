@@ -15,8 +15,8 @@
       "tr": "Çizelge sekiz akor kullanır: G, C, D, Em, Am, A, E ve Dm. Her akor bir ölçü sürer."
     },
     {
-      "en": "Read it as four lines of four bars. Line 1 is in G, line 2 brings in Em and Am, line 3 is in A, line 4 is in A minor.",
-      "tr": "Çizelgeyi dört ölçülük dört satır olarak oku. 1. satır Sol tonunda, 2. satır Em ve Am'yi getirir, 3. satır La tonunda, 4. satır La minördedir."
+      "en": "Play it as four lines of four bars. Line 1 is in G: G C D G. Line 2 brings in Em and Am: Em Am D G. Line 3 is in A: A D E A. Line 4 is in A minor: Am Dm E Am.",
+      "tr": "Çizelgeyi dört ölçülük dört satır olarak çal. 1. satır Sol tonundadır: G C D G. 2. satır Em ve Am'yi getirir: Em Am D G. 3. satır La tonundadır: A D E A. 4. satır La minördedir: Am Dm E Am."
     },
     {
       "en": "Use what you practised: anchor and guide fingers, and preparing on beat 4.",
@@ -66,10 +66,10 @@
       }
     },
     {
-      "error": { "en": "The sound did not come through clearly.", "tr": "Ses net duyulmadı." },
+      "error": { "en": "The chord buzzes or sounds dull.", "tr": "Akor vızıldıyor ya da boğuk duyuluyor." },
       "fix": {
-        "en": "Strum a little firmer and keep the phone about one metre away.",
-        "tr": "Biraz daha güçlü vur ve telefonu yaklaşık bir metre uzakta tut."
+        "en": "Strum a little firmer and press each finger close to its fret.",
+        "tr": "Biraz daha güçlü tara ve her parmağı perdesine yakın bas."
       }
     }
   ],

@@ -23,8 +23,8 @@
       "tr": "Tırnak tonu: tel önce yastığa değer, sonra kısa ve pürüzsüz tırnaktan kayar. Ses daha parlak, atak daha nettir. Tırnağın yoksa et tonu yeterli."
     },
     {
-      "en": "The thumb (p) plays strings 6–4, the fingers i, m and a play strings 3–1. Keep the plucking hand still near the back edge of the soundhole; only the fingers move.",
-      "tr": "Başparmak (p) 6–4. telleri, i, m ve a parmakları 3–1. telleri çalar. Sağ eli ses deliğinin arka kenarına yakın sabit tut; yalnız parmaklar hareket etsin."
+      "en": "The thumb (p) plays strings 6–4, the fingers i, m and a play strings 3–1. Keep the plucking hand still near the edge of the soundhole on the bridge side; only the fingers move.",
+      "tr": "Başparmak (p) 6–4. telleri, i, m ve a parmakları 3–1. telleri çalar. Sağ eli ses deliğinin köprü tarafındaki kenarına yakın sabit tut; yalnız parmaklar hareket etsin."
     }
   ],
   "referenceAudio": {
@@ -38,8 +38,8 @@
     "measurement": ["M"],
     "engineSteps": ["A2"],
     "task": {
-      "en": "Tune first. Pluck the six open strings from E2 to E4 one by one in flesh tone and let each ring. Then do the same in nail tone. If more than one of the 12 notes shows 'Couldn't hear', move the phone and try again.",
-      "tr": "Önce akort et. Altı açık teli Mi2'den Mi4'e et tonuyla tek tek çek ve her biri çalsın. Sonra aynısını tırnak tonuyla yap. 12 notadan birden fazlası 'Duyamadım' gösterirse telefonu kaydır ve yeniden dene."
+      "en": "Tune first. Pluck the six open strings from E2 to E4 one by one in flesh tone and let each ring. Then do the same in nail tone; if you have no nails, play the second round in flesh tone too. If more than one of the 12 notes shows 'Couldn't hear', move the phone and try again.",
+      "tr": "Önce akort et. Altı açık teli Mi2'den Mi4'e et tonuyla tek tek çek ve her biri çalsın. Sonra aynısını tırnak tonuyla yap; tırnağın yoksa ikinci turu da et tonuyla çal. 12 notadan birden fazlası 'Duyamadım' gösterirse telefonu kaydır ve yeniden dene."
     },
     "sequence": "E2 A2 D3 G3 | B3 E4 hr | E2 A2 D3 G3 | B3 E4 hr",
     "pass": {

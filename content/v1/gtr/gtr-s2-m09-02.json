@@ -73,8 +73,8 @@
     }
   ],
   "adaptation": {
-    "en": "Work on frets 0 to 5 only, then add frets 7 to 12 in a later session.",
-    "tr": "Yalnız 0–5. perdeleri çalış; 7–12. perdeleri sonraki oturumda ekle."
+    "en": "Before the questions, practise on your guitar with frets 0 to 5 only: E, F, G and A on string 6, then A, B, C and D on string 5. Add frets 7 to 12 in a later session.",
+    "tr": "Sorulardan önce gitarında yalnız 0–5. perdeleri çalış: 6. telde Mi, Fa, Sol ve La, sonra 5. telde La, Si, Do ve Re. 7–12. perdeleri sonraki bir oturumda ekle."
   },
   "minutes": 12,
   "expertPending": true

@@ -1538,10 +1538,8 @@
 "03b809228525bfcd":"Termine la routine et coche chaque point de la liste de contrôle. La progression est marquée « travaillée par moi-même ».",
 "a6f7c72d4bfab2bb":"J'ai terminé la routine sans aucun mouvement qui fasse mal.",
 "c071607afe74beed":"Liste de contrôle : un point est resté décoché.",
-"bb8e194ba88e2e35":"Relis ce point et refais seulement cette partie de la routine.",
 "99e5e1ed04e1122f":"Question et réponse",
 "fda1f3098b675659":"Laisse un silence à la fin de ta réponse. Un silence fait finir la phrase clairement.",
-"d0353d6ca2c30d2f":"Trouve un endroit plus calme et garde le téléphone à peu près à bout de bras.",
 "10161f9a8b80dbae":"Test du niveau 2",
 "4c5ebecb4cb6e0fe":"Aigu et grave désignent ici la hauteur, pas le volume. Une note douce peut être aiguë et une note forte peut être grave.",
 "f1ffb741b2f5a579":"Autre réponse : la note la plus forte a été choisie comme la plus aiguë.",
@@ -1585,7 +1583,6 @@
 "4f18285949208084":"J'ai suivi le clic jusqu'à la fin.",
 "129a6af45d15677f":"Si est un demi-ton sous do ; vise-le tout près du do du haut.",
 "ce8c085c65d54c28":"Juste, mais en retard à la descente.",
-"29f2c6c9c919103e":"Le bourdon tient do en dessous. Quand tu tombes juste sur mi ou sol, le son devient lisse et calme.",
 "90f0240bebf3b90c":"De do à mi, on saute ré ; de mi à sol, on saute fa. Entends d'abord la note sautée dans ta tête.",
 "83e3886cbecdde46":"Si un saut te paraît incertain, parcours les degrés dans ta tête (do-ré-mi), puis chante le saut.",
 "c6fb4dbd0937991b":"Mi et sol sonnaient calmes sur le bourdon.",
@@ -1635,7 +1632,6 @@
 "74f7fb01e18aaaf8":"Autre note, une octave plus haut.",
 "e80f8d2f996bbb72":"Un point ajoute la moitié de la valeur : une blanche pointée dure trois temps, une noire pointée un temps et demi.",
 "181f09892f0ca02b":"La note après une note longue se précipite. Compte à voix haute chaque temps de la note longue.",
-"1dcde1ae00026f11":"En 6/8, une noire pointée remplit un grand temps. Une noire plus une croche en remplit aussi un : long-court.",
 "bccd22b9e74e71dc":"Glisse sur la corde 1 de 5 à 7 (A4→B4) lentement, puis joue B4 directement au médiator pour comparer la cible.",
 "f6fb46c585363d67":"Cours de guitare",
 "c7abb382b9457efe":"Les {v0} leçons du cours de guitare, par niveau et par module. Les leçons mesurées écoutent chaque note. Les autres sont des auto-vérifications : tu coches une liste et la leçon est enregistrée comme « travaillée par moi-même », non mesurée. Un module s’ouvre quand le point de contrôle du module précédent est validé ; dans un module, fais les leçons dans l’ordre que tu veux.",
@@ -2870,6 +2866,9 @@
 "b3403d10b72bb132":"L'enchaînement entre deux phrases se casse à chaque fois. Les endroits où respirer sont marqués, mais la fin de la première phrase n'est pas sûre.",
 "d7cf03f618aa6166":"Démarrer le métronome",
 "329bec735f58c798":"Arrêter le métronome",
-"a194b2294e2e3e52":"Impossible de lancer le métronome. Arrête les autres sons et réessaie."
+"a194b2294e2e3e52":"Impossible de lancer le métronome. Arrête les autres sons et réessaie.",
+"13d45a133baaf583":"Autre note, mi un demi-ton trop bas.",
+"9c82318b5cc7f3aa":"Autre note, si un demi-ton trop bas.",
+"dbe1395108f7c6a2":"Autre note, fa un demi-ton trop haut."
 }
 }

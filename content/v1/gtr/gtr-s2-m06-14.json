@@ -87,14 +87,14 @@
         "tr": "Farklı cevap: boşluklu kalıp hep aşağı vuruşla eşleşmiş."
       },
       "fix": {
-        "en": "Look for gaps between the arrows. An all-down pattern has none.",
-        "tr": "Oklar arasındaki boşluklara bak. Hep aşağı kalıpta boşluk yoktur."
+        "en": "Look for up arrows first. An all-down pattern has none. D-DU-UDU has up arrows and two gaps.",
+        "tr": "Önce yukarı oklara bak. Hep aşağı kalıpta hiç yoktur. D-DU-UDU'da yukarı oklar ve iki boşluk vardır."
       }
     }
   ],
   "adaptation": {
-    "en": "Start with two names, then add the third.",
-    "tr": "İki adla başla, sonra üçüncüyü ekle."
+    "en": "Before the questions, play two patterns on muted strings and say their names: all down, then down-up eighths. Then add D-DU-UDU.",
+    "tr": "Sorulardan önce susturulmuş tellerde iki kalıp çal ve adlarını söyle: hep aşağı, sonra aşağı-yukarı sekizlik. Sonra D-DU-UDU'yu ekle."
   },
   "minutes": 5,
   "expertPending": true

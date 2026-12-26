@@ -1532,10 +1532,8 @@
 "03b809228525bfcd":"Selesaikan rutinitas dan centang setiap butir di daftar periksa. Kemajuan ditandai sebagai dilaporkan sendiri.",
 "a6f7c72d4bfab2bb":"Aku menyelesaikan rutinitas tanpa gerakan yang terasa sakit.",
 "c071607afe74beed":"Daftar periksa: satu butir belum dicentang.",
-"bb8e194ba88e2e35":"Baca butir itu lagi dan ulangi hanya bagian rutinitas tersebut.",
 "99e5e1ed04e1122f":"Pertanyaan dan jawaban",
 "fda1f3098b675659":"Sisakan jeda di akhir jawabanmu. Jeda membuat frasa berakhir dengan jelas.",
-"d0353d6ca2c30d2f":"Cari tempat yang lebih tenang dan jaga ponsel kira-kira sejauh satu lengan.",
 "10161f9a8b80dbae":"Tes Level 2",
 "4c5ebecb4cb6e0fe":"Tinggi dan rendah di sini berarti tinggi nada, bukan volume. Nada yang lembut bisa tinggi dan nada yang keras bisa rendah.",
 "f1ffb741b2f5a579":"Jawaban lain: nada yang lebih keras dipilih sebagai yang lebih tinggi.",
@@ -1579,7 +1577,6 @@
 "4f18285949208084":"Aku tetap bersama klik sampai akhir.",
 "129a6af45d15677f":"Ti berada setengah nada di bawah do; bidik dekat dengan do atas.",
 "ce8c085c65d54c28":"Benar, tetapi terlambat saat turun.",
-"29f2c6c9c919103e":"Drone menahan do di bawahnya. Saat kamu mendarat tepat pada mi atau sol, bunyinya menjadi halus dan tenang.",
 "90f0240bebf3b90c":"Do ke mi melewati re; mi ke sol melewati fa. Dengarkan nada yang dilewati di kepalamu dulu.",
 "83e3886cbecdde46":"Jika kamu ragu pada sebuah lompatan, telusuri langkah-langkahnya di kepalamu (do-re-mi), lalu nyanyikan lompatannya.",
 "c6fb4dbd0937991b":"Mi dan sol terdengar tenang di atas drone.",
@@ -1629,7 +1626,6 @@
 "74f7fb01e18aaaf8":"Nada lain, satu oktaf lebih tinggi.",
 "e80f8d2f996bbb72":"Titik menambah setengah nilainya: not setengah bertitik berlangsung tiga ketukan, not seperempat bertitik satu setengah ketukan.",
 "181f09892f0ca02b":"Nada setelah nada panjang terburu-buru. Hitung setiap ketukan nada panjang itu dengan suara keras.",
-"1dcde1ae00026f11":"Dalam 6/8, not seperempat bertitik mengisi satu ketukan besar. Not seperempat ditambah not seperdelapan juga mengisi satu: panjang-pendek.",
 "bccd22b9e74e71dc":"Slide di senar 1 dari 5 ke 7 (A4→B4) pelan-pelan, lalu petik B4 langsung untuk membandingkan sasarannya.",
 "f6fb46c585363d67":"Kursus gitar",
 "c7abb382b9457efe":"Semua {v0} pelajaran kursus gitar, menurut level dan modul. Pelajaran yang diukur mendengarkan setiap nada. Yang lain berupa cek mandiri: kamu mencentang daftar, dan pelajaran disimpan sebagai \"dilatih sendiri\", tidak diukur. Modul terbuka setelah pos pemeriksaan modul sebelumnya selesai; di dalam modul, kerjakan pelajaran dalam urutan apa pun.",
@@ -2864,6 +2860,9 @@
 "b3403d10b72bb132":"Sambungan antara dua frasa terus terputus. Titik napas sudah ditandai, tetapi akhir frasa pertama tidak mantap.",
 "d7cf03f618aa6166":"Mulai metronom",
 "329bec735f58c798":"Hentikan metronom",
-"a194b2294e2e3e52":"Metronom tidak dapat diputar sekarang. Hentikan audio lain lalu coba lagi."
+"a194b2294e2e3e52":"Metronom tidak dapat diputar sekarang. Hentikan audio lain lalu coba lagi.",
+"13d45a133baaf583":"Nada lain, mi setengah nada terlalu rendah.",
+"9c82318b5cc7f3aa":"Nada lain, ti setengah nada terlalu rendah.",
+"dbe1395108f7c6a2":"Nada lain, fa setengah nada terlalu tinggi."
 }
 }

@@ -45,8 +45,8 @@
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "At least 90% of your notes are in the pool, and your answers start and end inside their two bars at Level 3 timing.",
-        "tr": "Notalarının en az %90'ı havuzdan gelir; cevapların Seviye 3 zamanlama ölçütüyle kendi iki ölçüsü içinde başlar ve biter."
+        "en": "At least 90% of your notes are in the pool, and your answers start and end inside their two bars. You check this yourself; the app does not measure it.",
+        "tr": "Notalarının en az %90'ı havuzdan gelir; cevapların kendi iki ölçüsü içinde başlar ve biter. Bunu kendin kontrol edersin; uygulama ölçmez."
       }
     }
   },

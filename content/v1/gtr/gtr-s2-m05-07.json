@@ -11,8 +11,8 @@
       "tr": "Dm, x-x-0-2-3-1'dir: 3. telin 2. perdesinde 2. parmak, 2. telin 3. perdesinde 3. parmak, 1. telin 1. perdesinde 1. parmak."
     },
     {
-      "en": "Compare D and Dm. Only string 1 changes: F♯4 in D becomes F4 in Dm. That one note is the minor third.",
-      "tr": "D ile Dm'yi karşılaştır. Yalnız 1. tel değişir: D'deki Fa♯4, Dm'de Fa4 olur. Bu tek nota küçük üçlüdür."
+      "en": "Compare D and Dm. Only string 1 changes: F♯4 in D becomes F4 in Dm. That one note, the third of the chord, makes it minor.",
+      "tr": "D ile Dm'yi karşılaştır. Yalnız 1. tel değişir: D'deki Fa♯4, Dm'de Fa4 olur. Bu tek nota, yani akorun üçlüsü, akoru minör yapar."
     },
     {
       "en": "Like D, Dm starts on string 4. Strings 5 and 6 stay silent.",
@@ -23,8 +23,8 @@
       "tr": "Dm'den Am'ye: her parmak bir tel yukarı, tavana doğru gider. 1. ve 2. parmak kendi perdesinde kalır; 3. parmak 3. perdeden 2. perdeye geçer."
     },
     {
-      "en": "The reach from fret 1 to fret 3 is small but new. Do not twist the wrist to force it; a clear smaller sound is better.",
-      "tr": "1. perdeden 3. perdeye uzanma küçük ama yenidir. Zorlamak için bileği bükme; net ve küçük bir ses daha iyidir."
+      "en": "You know the reach from fret 1 to fret 3 from C, but here the two fingers sit on neighbouring strings. Do not twist the wrist to force it; a soft, clear sound is better than a forced one.",
+      "tr": "1. perdeden 3. perdeye uzanmayı C'den biliyorsun, ama burada iki parmak komşu tellerde durur. Zorlamak için bileği bükme; yumuşak ve net bir ses, zorlanmış bir sesten iyidir."
     }
   ],
   "referenceAudio": {
@@ -45,8 +45,8 @@
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "Dm: the Level 2 chord rule, string by string. Dm–Am: at least 15 changes in 60 seconds. A change counts when every string of the new chord is heard.",
-        "tr": "Dm: tel tel Seviye 2 akor ölçütü. Dm–Am: 60 saniyede en az 15 geçiş. Yeni akorun bütün telleri duyulduğunda geçiş sayılır."
+        "en": "Dm: each of strings 4 to 1 rings clearly when you pluck it. Dm–Am: at least 15 changes in 60 seconds. A change counts when every string of the new chord is heard.",
+        "tr": "Dm: 4.–1. telleri tek tek çektiğinde her biri net çınlar. Dm–Am: 60 saniyede en az 15 geçiş. Yeni akorun bütün telleri duyulduğunda geçiş sayılır."
       }
     }
   },

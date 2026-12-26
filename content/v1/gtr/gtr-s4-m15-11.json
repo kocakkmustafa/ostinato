@@ -11,8 +11,8 @@
       "tr": "Bu geçiş dersi, bu modülün barre akorlarını özgün 16 ölçülük bir ilerlemede birleştirir."
     },
     {
-      "en": "Bars 1–8: F, Am, Gm, C, then F, Fm, C, C. From F to Fm only finger 2 lifts.",
-      "tr": "1–8. ölçüler: F, Am, Gm, C, sonra F, Fm, C, C. F'den Fm'ye geçişte yalnız 2. parmak kalkar."
+      "en": "Bars 1–8: F, Am, Gm, C, then F, Fm, C, C. Play Am and C as open chords in all 16 bars. From F to Fm only finger 2 lifts.",
+      "tr": "1–8. ölçüler: F, Am, Gm, C, sonra F, Fm, C, C. Am ve C'yi 16 ölçünün hepsinde açık akor olarak çal. F'den Fm'ye geçişte yalnız 2. parmak kalkar."
     },
     {
       "en": "Bars 9–16: Am, Gm, F, G, then A7, Dm, G7, C. G and G7 sit at fret 3, A7 at fret 5. Dm is open: x-x-0-2-3-1.",
@@ -70,10 +70,10 @@
       }
     },
     {
-      "error": { "en": "The sound did not come through clearly.", "tr": "Ses net duyulmadı." },
+      "error": { "en": "The chord buzzes or sounds dull.", "tr": "Akor vızıldıyor ya da boğuk duyuluyor." },
       "fix": {
-        "en": "Find a quieter spot, keep the phone close and use headphones for the click.",
-        "tr": "Daha sessiz bir yer bul, telefonu yakın tut ve klik için kulaklık kullan."
+        "en": "Strum a little firmer and press each finger close to its fret.",
+        "tr": "Biraz daha güçlü tara ve her parmağı perdesine yakın bas."
       }
     }
   ],

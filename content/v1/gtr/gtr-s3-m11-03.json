@@ -49,7 +49,7 @@
   "safety": ["Ç", "G1"],
   "prerequisites": [],
   "selfCheck": [
-    { "en": "I never played two down strokes in a row.", "tr": "Hiç arka arkaya iki aşağı vuruş çalmadım." },
+    { "en": "I never played two down strokes in a row, except where the shape starts again after the long A2.", "tr": "Uzun La2'den sonra şeklin yeniden başladığı yer dışında hiç arka arkaya iki aşağı vuruş çalmadım." },
     { "en": "My up strokes sounded as strong as my down strokes.", "tr": "Yukarı vuruşlarım aşağı vuruşlarım kadar güçlü çıktı." },
     { "en": "I did not speed up or slow down.", "tr": "Ne hızlandım ne de yavaşladım." }
   ],

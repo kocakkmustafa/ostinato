@@ -1538,10 +1538,8 @@
 "03b809228525bfcd":"Beende die Routine und hake jeden Punkt der Checkliste ab. Der Fortschritt wird als „selbst geübt“ markiert.",
 "a6f7c72d4bfab2bb":"Ich habe die Routine ohne eine Bewegung beendet, die wehgetan hat.",
 "c071607afe74beed":"Checkliste: Ein Punkt blieb nicht abgehakt.",
-"bb8e194ba88e2e35":"Lies diesen Punkt noch einmal und wiederhole nur diesen Teil der Routine.",
 "99e5e1ed04e1122f":"Frage und Antwort",
 "fda1f3098b675659":"Lass am Ende deiner Antwort eine Pause. Eine Pause lässt die Phrase deutlich enden.",
-"d0353d6ca2c30d2f":"Suche einen ruhigeren Ort und halte das Handy etwa eine Armlänge entfernt.",
 "10161f9a8b80dbae":"Test Stufe 2",
 "4c5ebecb4cb6e0fe":"Hoch und tief meinen hier die Tonhöhe, nicht die Lautstärke. Ein leiser Ton kann hoch sein und ein lauter Ton tief.",
 "f1ffb741b2f5a579":"Andere Antwort: Der lautere Ton wurde als höher gewählt.",
@@ -1585,7 +1583,6 @@
 "4f18285949208084":"Ich bin bis zum Ende beim Klick geblieben.",
 "129a6af45d15677f":"Ti liegt einen Halbtonschritt unter do; setze es dicht unter das obere do.",
 "ce8c085c65d54c28":"Richtig, aber auf dem Weg nach unten zu spät.",
-"29f2c6c9c919103e":"Der Bordun hält do darunter. Wenn du genau auf mi oder sol landest, wird der Klang weich und ruhig.",
 "90f0240bebf3b90c":"Von do nach mi wird re übersprungen; von mi nach sol wird fa übersprungen. Höre den übersprungenen Ton zuerst im Kopf.",
 "83e3886cbecdde46":"Wenn sich ein Sprung unsicher anfühlt, gehe die Schritte im Kopf durch (do-re-mi) und singe dann den Sprung.",
 "c6fb4dbd0937991b":"Mi und sol klangen über dem Bordun ruhig.",
@@ -1635,7 +1632,6 @@
 "74f7fb01e18aaaf8":"Anderer Ton, eine Oktave zu hoch.",
 "e80f8d2f996bbb72":"Ein Punkt fügt die Hälfte des Werts hinzu: Eine punktierte halbe Note dauert drei Schläge, eine punktierte Viertelnote anderthalb.",
 "181f09892f0ca02b":"Der Ton nach einer langen Note kommt zu früh. Zähle jeden Schlag der langen Note laut mit.",
-"1dcde1ae00026f11":"Im 6/8-Takt füllt eine punktierte Viertelnote einen großen Schlag. Eine Viertelnote plus eine Achtel füllt ebenfalls einen: lang-kurz.",
 "bccd22b9e74e71dc":"Gleite auf Saite 1 langsam von 5 nach 7 (A4→B4) und schlage dann B4 direkt an, um den Zielton zu vergleichen.",
 "f6fb46c585363d67":"Gitarrenkurs",
 "c7abb382b9457efe":"Alle {v0} Lektionen des Gitarrenkurses, nach Stufe und Modul. Gemessene Lektionen hören auf jeden Ton. Die anderen sind Selbstkontrollen: Du hakst eine Checkliste ab, und die Lektion wird als „selbst geübt“ gespeichert, nicht als gemessen. Ein Modul öffnet sich, wenn der Checkpoint des vorherigen Moduls geschafft ist; innerhalb eines Moduls nimmst du die Lektionen in beliebiger Reihenfolge.",
@@ -2870,6 +2866,9 @@
 "b3403d10b72bb132":"Der Übergang zwischen zwei Phrasen reißt immer wieder ab. Die Atempunkte sind markiert, aber das Ende der ersten Phrase sitzt nicht sicher.",
 "d7cf03f618aa6166":"Metronom starten",
 "329bec735f58c798":"Metronom stoppen",
-"a194b2294e2e3e52":"Das Metronom kann gerade nicht abgespielt werden. Beende andere Audiowiedergabe und versuche es erneut."
+"a194b2294e2e3e52":"Das Metronom kann gerade nicht abgespielt werden. Beende andere Audiowiedergabe und versuche es erneut.",
+"13d45a133baaf583":"Anderer Ton, mi einen Halbton zu tief.",
+"9c82318b5cc7f3aa":"Anderer Ton, ti einen Halbton zu tief.",
+"dbe1395108f7c6a2":"Anderer Ton, fa einen Halbton zu hoch."
 }
 }

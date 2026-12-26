@@ -4,8 +4,8 @@
   "goal": { "en": "Claps a line with eighth notes.", "tr": "Sekizlik içeren bir satırı alkışlar." },
   "explanation": [
     {
-      "en": "An eighth note has a flag. Two eighths are often joined by a beam (♫) and together last one beat.",
-      "tr": "Sekizliğin bir çengeli vardır. İki sekizlik çoğu zaman bir kirişle bağlanır (♫) ve birlikte bir vuruş sürer."
+      "en": "A single eighth note has a flag, a small curved tail on its stem. Two eighths are often joined by a beam (♫) and together last one beat.",
+      "tr": "Tek başına duran sekizliğin bir çengeli vardır: sapındaki küçük, kıvrık kuyruk. İki sekizlik çoğu zaman bir kirişle bağlanır (♫) ve birlikte bir vuruş sürer."
     },
     {
       "en": "Count '1 and 2 and 3 and 4 and'. Each eighth falls on a number or on an 'and'.",

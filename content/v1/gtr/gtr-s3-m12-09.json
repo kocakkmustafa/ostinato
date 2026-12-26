@@ -53,8 +53,8 @@
       "A4"
     ],
     "task": {
-      "en": "Play the four bars in quarter notes with a metronome or counting aloud at ♩=60. A slash marks a bass note and a melody note plucked together; the last pinch lasts two beats.",
-      "tr": "Dört ölçüyü metronomla ya da sesli sayarak ♩=60'ta dörtlük çal. Eğik çizgi birlikte çekilen bir bas ve bir melodi notasını gösterir; son çimdik iki vuruş sürer."
+      "en": "Play the four bars in quarter notes with a metronome or counting aloud at ♩=60: A2/E4 D4 A2/C4 D4 | C3/E4 G4 C3/E4 D4 | G2/D4 C4 G2/B3 A3 | A2/C4 B3 A2/A3. A slash marks a bass note and a melody note plucked together; the last pinch lasts two beats.",
+      "tr": "Dört ölçüyü metronomla ya da sesli sayarak ♩=60'ta dörtlük çal: La2/Mi4 Re4 La2/Do4 Re4 | Do3/Mi4 Sol4 Do3/Mi4 Re4 | Sol2/Re4 Do4 Sol2/Si3 La3 | La2/Do4 Si3 La2/La3. Eğik çizgi birlikte çekilen bir bas ve bir melodi notasını gösterir; son çimdik iki vuruş sürer."
     },
     "sequence": "A2/E4 D4 A2/C4 D4 | C3/E4 G4 C3/E4 D4 | G2/D4 C4 G2/B3 A3 | A2/C4 B3 A2/A3",
     "tempo": {
@@ -112,8 +112,8 @@
         "tr": "Doğru nota, ama geç."
       },
       "fix": {
-        "en": "The note after a pinch is late. Have i or m ready on its string while the pinch rings.",
-        "tr": "Çimdikten sonraki nota geç kalıyor. Çimdik çınlarken i ya da m'yi teline hazır tut."
+        "en": "The note after a pinch is late. While the pinch rings, hold the finger for the next note close to its string, without touching a string that still sounds.",
+        "tr": "Çimdikten sonraki nota geç kalıyor. Çimdik çınlarken sonraki notayı çalacak parmağı teline yakın tut, ama hâlâ ses veren bir tele değdirme."
       }
     }
   ],

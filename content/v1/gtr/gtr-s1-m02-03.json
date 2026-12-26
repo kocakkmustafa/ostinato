@@ -19,8 +19,8 @@
       "tr": "Her notayı çalmadan önce adlandır: La, Si, Do, Si."
     },
     {
-      "en": "When you move from string 6 to string 5, the picking hand moves too. Say the string change aloud and practise it on open strings first.",
-      "tr": "6. telden 5. tele geçerken sağ el de geçer. Tel geçişini sesli söyle ve önce açık tellerde çalış."
+      "en": "Today's line stays on string 5. To learn the move from string 6, practise on open strings first: pluck E2, then A2, and say \"six, five\" aloud.",
+      "tr": "Bugünün dizisi 5. telde kalır. 6. telden geçişi öğrenmek için önce açık tellerde çalış: Mi2'yi, sonra La2'yi çek ve sesli olarak \"altı, beş\" de."
     }
   ],
   "referenceAudio": {
@@ -34,8 +34,8 @@
     "measurement": ["M"],
     "engineSteps": ["A2", "A3"],
     "task": {
-      "en": "Play the five-note line twice along with the click. Start at ♩=50 and move up in steps of 5 to ♩=60.",
-      "tr": "Beş notalık diziyi klikle birlikte iki kez çal. ♩=50'den başla, 5'er adımla ♩=60'a çık."
+      "en": "Play the five-note line twice along with the click. The fifth note falls on beat 1 of the second bar; then count 2, 3, 4 without playing before you repeat the line. Start at ♩=50 and move up in steps of 5 to ♩=60.",
+      "tr": "Beş notalık diziyi klikle birlikte iki kez çal. Beşinci nota ikinci ölçünün 1. vuruşuna gelir; sonra diziyi tekrarlamadan önce çalmadan 2, 3, 4 diye say. ♩=50'den başla, 5'er adımla ♩=60'a çık."
     },
     "sequence": "A2 B2 C3 B2 | A2 qr hr | A2 B2 C3 B2 | A2 qr hr",
     "tempo": { "open": 50, "target": 60 },

@@ -15,12 +15,12 @@
       "tr": "Tempoyla çalarken bend hızlı olmalıdır. Notayı vuruşta penayla çal, itişi aynı anda başlat ve hedefe bir sonraki sekizlikten önce ulaş."
     },
     {
-      "en": "Licks 1 and 2 bend a whole step and hold for one beat. Lick 3 bends up and releases over two beats. Lick 4 bends on string 1 over the E7 chord.",
-      "tr": "1. ve 2. lick tam ses çeker ve bir vuruş tutar. 3. lick iki vuruş boyunca çeker ve bırakır. 4. lick E7 akoru üstünde 1. telde çeker."
+      "en": "Licks 1 and 2 bend a whole step and hold for one beat. Lick 3 bends up and releases over two beats. Lick 4 bends a whole step on string 1, from C5 to D5, and holds for one beat.",
+      "tr": "1. ve 2. lick tam ses çeker ve bir vuruş tutar. 3. lick iki vuruş boyunca çeker ve bırakır. 4. lick 1. telde Do5'ten Re5'e tam ses çeker ve bir vuruş tutar."
     },
     {
-      "en": "After a bend, release the string silently before you pick the next note, so the next note is not bent.",
-      "tr": "Bend'den sonra bir sonraki notayı çalmadan önce teli sessizce bırak; sonraki nota bükülmüş çıkmasın."
+      "en": "After the bend in licks 1, 2 and 4, ease the finger pressure so the sound stops, then let the string move back before you pick the next note. That way the next note is not bent. In lick 3, keep pressing so the release is heard.",
+      "tr": "1., 2. ve 4. lick'teki bend'den sonra parmak baskısını gevşet ki ses kesilsin; sonraki notayı çalmadan önce telin geri dönmesine izin ver. Böylece sonraki nota bükülmüş çıkmaz. 3. lick'te bırakma duyulsun diye basmayı sürdür."
     },
     {
       "en": "Play the eighths with a shuffle feel and count the rest bars in full.",
@@ -38,16 +38,16 @@
     "measurement": ["M"],
     "engineSteps": ["A2", "A3", "A5"],
     "task": {
-      "en": "Play eight bars at ♩=70, with a metronome or counting aloud: each lick in one bar, then a bar of rest. In licks 1, 2 and 4 the bend lasts one beat; in lick 3 the bend and release last two beats. The last note of each lick is a quarter note.",
-      "tr": "♩=70'te, metronomla ya da sesli sayarak sekiz ölçü çal: her lick bir ölçüde, ardından bir ölçü sus. 1., 2. ve 4. lick'te bend bir vuruş sürer; 3. lick'te bend ve bırakma iki vuruş sürer. Her lick'in son notası bir dörtlüktür."
+      "en": "Play eight bars at ♩=70, with a metronome or counting aloud: each lick in one bar, then a bar of rest. Lick 1: D4 b E4 D4 C4 A3 C4 A3. Lick 2: G4 b A4 G4 E4 D4 C4 A3. Lick 3: D4 b E4 r D4 C4 D4 A3. Lick 4: C5 b D5 C5 A4 G4 A4 E4. b marks a bend up to the next note, r a release. In licks 1, 2 and 4 the bend lasts one beat; in lick 3 the bend and release last two beats. The last note of each lick is a quarter note, the notes before it are swung eighths.",
+      "tr": "♩=70'te, metronomla ya da sesli sayarak sekiz ölçü çal: her lick bir ölçüde, ardından bir ölçü sus. 1. lick: Re4 b Mi4 Re4 Do4 La3 Do4 La3. 2. lick: Sol4 b La4 Sol4 Mi4 Re4 Do4 La3. 3. lick: Re4 b Mi4 r Re4 Do4 Re4 La3. 4. lick: Do5 b Re5 Do5 La4 Sol4 La4 Mi4. b sonraki notaya çekilen bend'i, r bırakmayı gösterir. 1., 2. ve 4. lick'te bend bir vuruş sürer; 3. lick'te bend ve bırakma iki vuruş sürer. Her lick'in son notası bir dörtlüktür, ondan önceki notalar swing'li sekizliktir."
     },
     "sequence": "1: D4 b E4 D4 C4 A3 C4 A3 | rest · 2: G4 b A4 G4 E4 D4 C4 A3 | rest · 3: D4 b E4 r D4 C4 D4 A3 | rest · 4: C5 b D5 C5 A4 G4 A4 E4 | rest",
     "tempo": { "open": 70, "target": 70 },
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "Level 4 note and timing accuracy, and each bend reaches its target pitch. You judge the pitch of the bends by ear; the app does not measure it.",
-        "tr": "Seviye 4 nota ve zamanlama ölçütü; her bend hedef sesine ulaşır. Bend'lerin sesine kulağınla sen karar verirsin; uygulama onu ölçmez."
+        "en": "All four licks have the right notes in a steady beat, and each bend reaches its target pitch. You judge this by ear; the app does not measure it.",
+        "tr": "Dört lick'in hepsinde notalar doğru, vuruş düzenlidir ve her bend hedef sesine ulaşır. Buna kulağınla sen karar verirsin; uygulama ölçmez."
       }
     }
   },

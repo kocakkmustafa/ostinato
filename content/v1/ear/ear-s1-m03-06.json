@@ -16,8 +16,8 @@
       "tr": "Girişten önce satıra göz at: ölçü işaretini, uzun notaları ve susları bul."
     },
     {
-      "en": "Clap every line at ♩=70. The checkpoint is passed at this tempo.",
-      "tr": "Her satırı ♩=70'te alkışla. Geçiş dersi bu tempoda geçilir."
+      "en": "The lines start at ♩=60 and move up in steps of 5. The checkpoint is passed at ♩=70.",
+      "tr": "Satırlar ♩=60'ta başlar, 5'er adımla hızlanır. Geçiş dersi ♩=70'te geçilir."
     }
   ],
   "referenceAudio": {
@@ -32,8 +32,8 @@
     "measurement": ["M!"],
     "engineSteps": ["A3"],
     "task": {
-      "en": "Read 4 new two-bar lines and clap each one with the click at ♩=70.",
-      "tr": "4 yeni iki ölçülük satırı oku ve her birini ♩=70'te klikle birlikte alkışla."
+      "en": "Read 4 new two-bar lines and clap each one with the click, from ♩=60 up to ♩=70.",
+      "tr": "4 yeni iki ölçülük satırı oku ve her birini ♩=60'tan ♩=70'e çıkarak klikle birlikte alkışla."
     },
     "tempo": { "open": 70, "target": 70 },
     "clap": {
@@ -53,8 +53,8 @@
     {
       "error": { "en": "Correct, but early after the half note.", "tr": "Doğru, ama ikilikten sonra erken." },
       "fix": {
-        "en": "Say 'two' out loud on the second beat of the half note before you clap again.",
-        "tr": "Yeniden alkışlamadan önce ikiliğin ikinci vuruşunda sesli olarak 'iki' de."
+        "en": "Count the bar out loud. The half note lasts two beats; let both finish before you clap again.",
+        "tr": "Ölçüyü sesli say. İkilik iki vuruş sürer; yeniden alkışlamadan önce ikisi de bitsin."
       }
     },
     {

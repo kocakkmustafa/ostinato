@@ -1538,10 +1538,8 @@
 "03b809228525bfcd":"Termine a rotina e marque todos os itens da lista de verificação. O progresso é salvo como “praticada por conta própria”.",
 "a6f7c72d4bfab2bb":"Terminei a rotina sem nenhum movimento que doesse.",
 "c071607afe74beed":"Lista de verificação: um item ficou sem marcar.",
-"bb8e194ba88e2e35":"Leia esse item de novo e repita só essa parte da rotina.",
 "99e5e1ed04e1122f":"Pergunta e resposta",
 "fda1f3098b675659":"Deixe uma pausa no fim da sua resposta. Uma pausa faz a frase terminar com clareza.",
-"d0353d6ca2c30d2f":"Procure um lugar mais silencioso e mantenha o celular a mais ou menos um braço de distância.",
 "10161f9a8b80dbae":"Teste do Nível 2",
 "4c5ebecb4cb6e0fe":"Agudo e grave aqui significam altura, não volume. Uma nota suave pode ser aguda e uma nota forte pode ser grave.",
 "f1ffb741b2f5a579":"Outra resposta: a nota mais forte foi escolhida como mais aguda.",
@@ -1585,7 +1583,6 @@
 "4f18285949208084":"Fiquei com o clique até o fim.",
 "129a6af45d15677f":"Si fica um semitom abaixo do dó; mire-o perto do dó de cima.",
 "ce8c085c65d54c28":"Certa, mas atrasada na descida.",
-"29f2c6c9c919103e":"O bordão sustenta o dó por baixo. Quando você pousa exatamente em mi ou sol, o som fica suave e calmo.",
 "90f0240bebf3b90c":"De dó a mi pula o ré; de mi a sol pula o fá. Ouça primeiro a nota pulada na cabeça.",
 "83e3886cbecdde46":"Se um salto parecer incerto, passe pelos graus na cabeça (dó-ré-mi) e depois cante o salto.",
 "c6fb4dbd0937991b":"Mi e sol soaram calmos sobre o bordão.",
@@ -1635,7 +1632,6 @@
 "74f7fb01e18aaaf8":"Outra nota, uma oitava acima.",
 "e80f8d2f996bbb72":"Um ponto acrescenta metade do valor: uma mínima pontuada dura três tempos, uma semínima pontuada um tempo e meio.",
 "181f09892f0ca02b":"A nota depois de uma nota longa está apressada. Conte em voz alta cada tempo da nota longa.",
-"1dcde1ae00026f11":"Em 6/8, uma semínima pontuada preenche um tempo grande. Uma semínima mais uma colcheia também preenche um: longa-curta.",
 "bccd22b9e74e71dc":"Faça um slide na corda 1 da 5 para a 7 (A4→B4) devagar e depois palhete B4 diretamente para comparar o alvo.",
 "f6fb46c585363d67":"Curso de violão",
 "c7abb382b9457efe":"Todas as {v0} aulas do curso de violão, por nível e módulo. As aulas medidas escutam cada nota. As outras são autoavaliações: você marca uma lista e a aula é salva como “praticada por conta própria”, não medida. Um módulo abre quando o ponto de controle do módulo anterior é concluído; dentro de um módulo, faça as aulas na ordem que quiser.",
@@ -2870,6 +2866,9 @@
 "b3403d10b72bb132":"A junção entre duas frases continua se quebrando. Os pontos de respiração estão marcados, mas o fim da primeira frase não está seguro.",
 "d7cf03f618aa6166":"Iniciar o metrônomo",
 "329bec735f58c798":"Parar o metrônomo",
-"a194b2294e2e3e52":"O metrônomo não pode tocar agora. Pare outros áudios e tente de novo."
+"a194b2294e2e3e52":"O metrônomo não pode tocar agora. Pare outros áudios e tente de novo.",
+"13d45a133baaf583":"Outra nota, mi um semitom abaixo.",
+"9c82318b5cc7f3aa":"Outra nota, si um semitom abaixo.",
+"dbe1395108f7c6a2":"Outra nota, fá um semitom acima."
 }
 }

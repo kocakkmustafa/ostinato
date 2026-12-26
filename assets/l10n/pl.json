@@ -1550,10 +1550,8 @@
 "03b809228525bfcd":"Zakończ rutynę i zaznacz każdą pozycję na liście kontrolnej. Postęp jest oznaczany jako „przećwiczone samodzielnie”.",
 "a6f7c72d4bfab2bb":"Rutyna przebiegła bez żadnego ruchu, który by bolał.",
 "c071607afe74beed":"Lista kontrolna: jedna pozycja pozostała niezaznaczona.",
-"bb8e194ba88e2e35":"Przeczytaj tę pozycję jeszcze raz i powtórz tylko tę część rutyny.",
 "99e5e1ed04e1122f":"Pytanie i odpowiedź",
 "fda1f3098b675659":"Zostaw pauzę na końcu swojej odpowiedzi. Pauza sprawia, że fraza kończy się wyraźnie.",
-"d0353d6ca2c30d2f":"Znajdź cichsze miejsce i trzymaj telefon mniej więcej na wyciągnięcie ręki.",
 "10161f9a8b80dbae":"Test poziomu 2",
 "4c5ebecb4cb6e0fe":"Wysoko i nisko oznaczają tu wysokość dźwięku, nie głośność. Cichy dźwięk może być wysoki, a głośny niski.",
 "f1ffb741b2f5a579":"Inna odpowiedź: głośniejszy dźwięk został wybrany jako wyższy.",
@@ -1597,7 +1595,6 @@
 "4f18285949208084":"Trzymam się kliku do końca.",
 "129a6af45d15677f":"Ti jest o półton poniżej do; celuj blisko górnego do.",
 "ce8c085c65d54c28":"Poprawnie, ale za późno w drodze w dół.",
-"29f2c6c9c919103e":"Burdon trzyma do pod spodem. Gdy trafisz dokładnie w mi lub sol, brzmienie robi się gładkie i spokojne.",
 "90f0240bebf3b90c":"Od do do mi pomija się re; od mi do sol pomija się fa. Najpierw usłysz pominięty dźwięk w myślach.",
 "83e3886cbecdde46":"Jeśli skok wydaje się niepewny, przejdź przez kroki w myślach (do-re-mi), potem zaśpiewaj skok.",
 "c6fb4dbd0937991b":"Mi i sol brzmiały spokojnie nad burdonem.",
@@ -1647,7 +1644,6 @@
 "74f7fb01e18aaaf8":"Inny dźwięk, o oktawę za wysoko.",
 "e80f8d2f996bbb72":"Kropka dodaje połowę wartości: półnuta z kropką trwa trzy miary, ćwierćnuta z kropką półtorej.",
 "181f09892f0ca02b":"Dźwięk po długim dźwięku się spieszy. Odliczaj głośno każdą miarę długiego dźwięku.",
-"1dcde1ae00026f11":"W 6/8 ćwierćnuta z kropką wypełnia jedną dużą miarę. Ćwierćnuta plus ósemka też wypełnia jedną: długa-krótka.",
 "bccd22b9e74e71dc":"Zrób slajd na strunie 1 z 5 na 7 (A4→B4) powoli, a potem zagraj B4 kostką bezpośrednio, aby porównać dźwięk docelowy.",
 "f6fb46c585363d67":"Kurs gitary",
 "c7abb382b9457efe":"Wszystkie lekcje kursu gitary ({v0}), według poziomu i modułu. Lekcje z pomiarem słuchają każdego dźwięku. Pozostałe są samokontrolą: zaznaczasz listę kontrolną, a lekcja zapisuje się jako „przećwiczone samodzielnie”, a nie jako zmierzona. Moduł otwiera się po zaliczeniu punktu kontrolnego poprzedniego modułu; w module rób lekcje w dowolnej kolejności.",
@@ -2882,6 +2878,9 @@
 "b3403d10b72bb132":"Połączenie między dwiema frazami ciągle się rwie. Miejsca oddechu są zaznaczone, ale koniec pierwszej frazy nie jest pewny.",
 "d7cf03f618aa6166":"Włącz metronom",
 "329bec735f58c798":"Zatrzymaj metronom",
-"a194b2294e2e3e52":"Nie można teraz włączyć metronomu. Zatrzymaj inne dźwięki i spróbuj ponownie."
+"a194b2294e2e3e52":"Nie można teraz włączyć metronomu. Zatrzymaj inne dźwięki i spróbuj ponownie.",
+"13d45a133baaf583":"Inny dźwięk, mi o półton za nisko.",
+"9c82318b5cc7f3aa":"Inny dźwięk, ti o półton za nisko.",
+"dbe1395108f7c6a2":"Inny dźwięk, fa o półton za wysoko."
 }
 }

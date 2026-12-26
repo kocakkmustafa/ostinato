@@ -56,15 +56,15 @@
     { "en": "I can tell tender fingertips from sharp pain.", "tr": "Parmak ucu hassasiyetini keskin ağrıdan ayırabiliyorum." },
     { "en": "I finished the routine without any movement that hurt.", "tr": "Rutini acıtan bir hareket olmadan bitirdim." },
     { "en": "I plan a break every 20–30 minutes.", "tr": "20–30 dakikada bir mola planladım." },
-    { "en": "I know which reaches I keep optional for now.", "tr": "Şimdilik hangi uzanmaları isteğe bağlı bıraktığımı biliyorum." },
+    { "en": "I know which reaches are uncomfortable for me now, and I do not force them.", "tr": "Şu anda hangi uzanmaların beni rahatsız ettiğini biliyorum ve onları zorlamıyorum." },
     { "en": "My shoulders and fretting hand stayed loose.", "tr": "Omuzlarım ve sol elim gevşek kaldı." }
   ],
   "commonErrors": [
     {
       "error": { "en": "Checklist: an item stayed unticked.", "tr": "Kontrol listesi: bir madde işaretlenmedi." },
       "fix": {
-        "en": "Read that item again and repeat only that part of the routine.",
-        "tr": "O maddeyi yeniden oku ve rutinin yalnız o bölümünü tekrarla."
+        "en": "Read that item again. If it is about the routine, repeat the routine gently and skip any movement that hurt. If it is about pain, breaks or reaches, read the explanation again.",
+        "tr": "O maddeyi yeniden oku. Rutinle ilgiliyse rutini yumuşakça tekrarla ve acıtan hareketi atla. Ağrı, mola ya da uzanmayla ilgiliyse açıklamayı yeniden oku."
       }
     }
   ],

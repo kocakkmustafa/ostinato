@@ -163,9 +163,7 @@ void main() {
       final five = _english(jsonDecode(_raw('gtr-s4-m18-05')));
       expect(
         five,
-        contains(
-          'Read the G major line, then the D major line, eight bars each',
-        ),
+        contains('read the G major line and the D major line, eight bars each'),
       );
       expect(five, contains('G major has one sharp, F♯.'));
       expect(five, contains('D major has two sharps, F♯ and C♯.'));

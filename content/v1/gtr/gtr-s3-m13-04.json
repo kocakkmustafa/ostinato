@@ -7,8 +7,8 @@
   },
   "explanation": [
     {
-      "en": "The pattern keeps its shape on every pair of strings: an open root, then fret 2 and fret 4 on the next thinner string.",
-      "tr": "Kalıp her tel çiftinde şeklini korur: açık bir kök, sonra bir ince telde 2. ve 4. perde."
+      "en": "The pattern keeps its shape on strings 6 and 5, 5 and 4, and 4 and 3: an open root, then fret 2 and fret 4 on the next thinner string.",
+      "tr": "Kalıp 6. ve 5., 5. ve 4., 4. ve 3. tellerde şeklini korur: açık bir kök, sonra bir ince telde 2. ve 4. perde."
     },
     {
       "en": "A: strings 5 and 4 (A2 with E3 and F♯3). D: strings 4 and 3 (D3 with A3 and B3). E: strings 6 and 5 (E2 with B2 and C♯3).",
@@ -38,8 +38,8 @@
     "measurement": ["M"],
     "engineSteps": ["A3", "A4"],
     "task": {
-      "en": "Play the 12 bars with a metronome or counting aloud at ♩=80: the boogie pattern on A, D or E as the chart shows, in swung eighths.",
-      "tr": "12 ölçüyü ♩=80'de metronomla ya da sesli sayarak çal: çizelgeye göre A, D ya da E'de boogie kalıbı, swing'li sekizliklerle."
+      "en": "Play the 12 bars of the form with a metronome or counting aloud at ♩=80: the boogie pattern on A, D or E, in swung eighths.",
+      "tr": "Biçimin 12 ölçüsünü ♩=80'de metronomla ya da sesli sayarak çal: A, D ya da E'de boogie kalıbı, swing'li sekizliklerle."
     },
     "sequence": "4/4 swing: A5–A6 | A5–A6 | A5–A6 | A5–A6 | D5–D6 | D5–D6 | A5–A6 | A5–A6 | E5–E6 | D5–D6 | A5–A6 | E5–E6",
     "tempo": { "open": 80, "target": 80 },

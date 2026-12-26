@@ -7,8 +7,8 @@
   },
   "explanation": [
     {
-      "en": "In the key of G, G is chord I, C is chord IV and D is chord V. Many songs use only these three.",
-      "tr": "Sol tonunda G, I. akor; C, IV. akor; D ise V. akordur. Pek çok şarkı yalnız bu üçünü kullanır."
+      "en": "In the key of G, G is home. Count the letters up from it: G is 1, C is 4 and D is 5. Chords carry these numbers as Roman numerals: G is chord I, C is chord IV and D is chord V. Many songs use only these three.",
+      "tr": "Sol tonunda G evdir. Harfleri ondan yukarı doğru say: G 1, C 4, D 5 olur. Akorlar bu sayıları Romen rakamıyla taşır: G, I. akor; C, IV. akor; D ise V. akordur. Pek çok şarkı yalnız bu üçünü kullanır."
     },
     {
       "en": "Chord I feels like home. Chord V pulls back to it; listen for that pull from D to G.",
@@ -34,8 +34,8 @@
     "measurement": ["M"],
     "engineSteps": ["A3", "A4"],
     "task": {
-      "en": "Play the 8 bars with a metronome or counting aloud, four downstrokes per bar.",
-      "tr": "8 ölçüyü metronomla ya da sesli sayarak, ölçü başına dört aşağı vuruşla çal."
+      "en": "Play G C G D, then G C D G, one bar each, with a metronome or counting aloud, four downstrokes per bar.",
+      "tr": "Metronomla ya da sesli sayarak önce G C G D, sonra G C D G çal; her akor bir ölçü, ölçü başına dört aşağı vuruş."
     },
     "sequence": "4/4: G | C | G | D | G | C | D | G",
     "tempo": { "open": 70, "target": 70 },
@@ -53,8 +53,8 @@
     {
       "error": { "en": "Correct, but late.", "tr": "Doğru, ama geç." },
       "fix": {
-        "en": "The change starts too late. Lift the fingers right after the strum on beat 4; do not wait for beat 1.",
-        "tr": "Geçiş çok geç başlıyor. 4. vuruşu çaldıktan hemen sonra parmakları kaldır; 1. vuruşu bekleme."
+        "en": "The change starts too late. Lift the fingers right on beat 4 and strum the open strings; do not wait for beat 1.",
+        "tr": "Geçiş çok geç başlıyor. Parmakları tam 4. vuruşta kaldır ve açık telleri tara; 1. vuruşu bekleme."
       }
     },
     {
@@ -65,10 +65,10 @@
       }
     },
     {
-      "error": { "en": "The sound did not come through clearly.", "tr": "Ses net duyulmadı." },
+      "error": { "en": "The chord buzzes or sounds dull.", "tr": "Akor vızıldıyor ya da boğuk duyuluyor." },
       "fix": {
-        "en": "Strum a little firmer and keep the phone about one metre away.",
-        "tr": "Biraz daha güçlü tara ve telefonu yaklaşık bir metre uzakta tut."
+        "en": "Strum a little firmer and press each finger close to its fret.",
+        "tr": "Biraz daha güçlü tara ve her parmağı perdesine yakın bas."
       }
     }
   ],

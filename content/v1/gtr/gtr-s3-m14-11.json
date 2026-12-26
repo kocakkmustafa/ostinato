@@ -38,8 +38,8 @@
     "measurement": ["M"],
     "engineSteps": ["A3", "A4"],
     "task": {
-      "en": "Play the 12 bars with a metronome or counting aloud at ♩=70: the 4-bar intro with one strum per bar and two in bar 4, the loop with four downstrokes, and the 4-bar ending with the cutoff on beat 2.",
-      "tr": "12 ölçüyü metronomla ya da sesli sayarak ♩=70'te çal: ölçü başına bir, 4. ölçüde iki taramayla 4 ölçülük giriş, dört aşağı vuruşla döngü ve 2. vuruşta kesişli 4 ölçülük bitiş."
+      "en": "Play the 12 bars with a metronome or counting aloud at ♩=70. Intro: one strum per bar, but two in bar 4, on beats 1 and 3. Loop: four downstrokes per bar. Ending: four downstrokes in each of the first three bars, then one strum in the last bar with the cutoff on beat 2.",
+      "tr": "12 ölçüyü metronomla ya da sesli sayarak ♩=70'te çal. Giriş: akoru ölçü başına bir kez tara, ama 4. ölçüde 1. ve 3. vuruşta olmak üzere iki kez. Döngü: ölçü başına dört aşağı vuruş. Bitiş: ilk üç ölçünün her birinde dört aşağı vuruş, sonra son ölçüde tek tarama ve 2. vuruşta kesiş."
     },
     "sequence": "4/4: Em7 w | Cmaj7 w | Em7 w | D h h | G q q q q | D q q q q | Em q q q q | C q q q q | G q q q q | C q q q q | D7 q q q q | G q qr hr",
     "tempo": { "open": 70, "target": 70 },

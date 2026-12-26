@@ -48,8 +48,8 @@
       "A3"
     ],
     "task": {
-      "en": "Run 1, measured: the app shows the 16-bar melody in G major, 3/4, starting with a one-beat pickup; play it alone with the click at ♩=70. Run 2, not measured: add the root of each bar's chord with the thumb on beat 1 and play all 16 bars. Chords, one per bar: G D G D | G C Em D | G D G D | C D G G.",
-      "tr": "1. çalış, ölçülür: uygulama 16 ölçülük ezgiyi Sol majörde, 3/4'te, bir vuruşluk öncüyle gösterir; ezgiyi klikle ♩=70'te tek başına çal. 2. çalış, ölçülmez: her ölçünün akor kökünü başparmakla 1. vuruşta ekle ve 16 ölçünün tamamını çal. Akorlar, ölçü başına bir: G D G D | G C Em D | G D G D | C D G G."
+      "en": "Run 1, measured: the app shows the 16-bar melody in G major, 3/4, starting with a one-beat pickup: one note, D3, on beat 3 before bar 1. Play the melody alone with the click at ♩=70. Run 2, not measured: add the root of each bar's chord with the thumb on beat 1 and play all 16 bars. Chords, one per bar: G D G D | G C Em D | G D G D | C D G G.",
+      "tr": "1. çalış, ölçülür: uygulama 16 ölçülük ezgiyi Sol majörde, 3/4'te, bir vuruşluk öncüyle gösterir: 1. ölçüden önce, 3. vuruşta tek bir nota, Re3. Ezgiyi klikle ♩=70'te tek başına çal. 2. çalış, ölçülmez: her ölçünün akor kökünü başparmakla 1. vuruşta ekle ve 16 ölçünün tamamını çal. Akorlar, ölçü başına bir: G D G D | G C Em D | G D G D | C D G G."
     },
     "sequence": "3/4: hr D3 | G3 G3 G3 | A3 B3 C4 | D4:h D4 | A3:h. | B3 B3 B3 | C4 B3 A3 | G3 G3 E3 | D3:h D3 | G3:h G3 | A3 B3 C4 | D4 D4 D4 | A3:h B3 | C4:h C4 | C4 B3 A3 | D3 G3 G3 | G3:h qr",
     "tempo": {

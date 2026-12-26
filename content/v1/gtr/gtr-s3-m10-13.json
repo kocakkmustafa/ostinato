@@ -44,8 +44,8 @@
       "A4"
     ],
     "task": {
-      "en": "Play the eight-bar riff with a metronome or counting aloud, all downstrokes. Start at ♩=70 and move up to ♩=80.",
-      "tr": "Sekiz ölçülük riff'i metronomla ya da sesli sayarak çal, hepsi aşağı pena. ♩=70'te başla, ♩=80'e çık."
+      "en": "Play the eight-bar riff with a metronome or counting aloud, all downstrokes. The held chords in bars 2 and 4 start on beat 3. The chords in bars 5–6 are E5 G5 | A5 G5. Start at ♩=70 and move up to ♩=80.",
+      "tr": "Sekiz ölçülük riff'i metronomla ya da sesli sayarak çal, hepsi aşağı pena. 2. ve 4. ölçüdeki tutulan akorlar 3. vuruşta başlar. 5–6. ölçülerin akorları E5 G5 | A5 G5'tir. ♩=70'te başla, ♩=80'e çık."
     },
     "sequence": "4/4: E5 ee ee ee ee | E5 ee ee A5 h | E5 ee ee ee ee | E5 ee ee G5 h | E5 ee qr G5 ee qr | A5 ee qr G5 ee qr | E5 ee ee ee ee | D5 q C5 q E5 q qr",
     "tempo": {
@@ -70,8 +70,8 @@
         "tr": "Doğru, ama geç."
       },
       "fix": {
-        "en": "Late where the sections change, at bars 3, 5 and 7. Plan the next shape during the last beat of the bar before.",
-        "tr": "Bölüm değişimlerinde, 3., 5. ve 7. ölçüde geç. Sonraki şekli bir önceki ölçünün son vuruşunda planla."
+        "en": "Late where the sections change, at bars 5 and 7. Plan the next shape during the last beat of the bar before.",
+        "tr": "Bölüm değişimlerinde, 5. ve 7. ölçüde geç. Sonraki şekli bir önceki ölçünün son vuruşunda planla."
       }
     },
     {
@@ -86,12 +86,12 @@
     },
     {
       "error": {
-        "en": "The sound did not come through clearly.",
-        "tr": "Ses net duyulmadı."
+        "en": "Different chord: one string not heard.",
+        "tr": "Farklı akor: bir tel duyulmadı."
       },
       "fix": {
-        "en": "Find a quieter spot, keep the phone close and use headphones for the click.",
-        "tr": "Daha sessiz bir yer bul, telefonu yakın tut ve klik için kulaklık kullan."
+        "en": "Strum a little firmer and press each finger close to its fret.",
+        "tr": "Biraz daha güçlü tara ve her parmağı perdesine yakın bas."
       }
     }
   ],

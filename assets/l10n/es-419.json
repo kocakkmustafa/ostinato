@@ -1538,10 +1538,8 @@
 "03b809228525bfcd":"Termina la rutina y marca todos los elementos de la lista. El progreso se guarda como «practicada por mi cuenta».",
 "a6f7c72d4bfab2bb":"Terminé la rutina sin ningún movimiento que doliera.",
 "c071607afe74beed":"Lista de verificación: un elemento quedó sin marcar.",
-"bb8e194ba88e2e35":"Lee ese elemento otra vez y repite solo esa parte de la rutina.",
 "99e5e1ed04e1122f":"Pregunta y respuesta",
 "fda1f3098b675659":"Deja un silencio al final de tu respuesta. Un silencio hace que la frase termine con claridad.",
-"d0353d6ca2c30d2f":"Busca un lugar más tranquilo y mantén el teléfono a más o menos un brazo de distancia.",
 "10161f9a8b80dbae":"Prueba del Nivel 2",
 "4c5ebecb4cb6e0fe":"Aquí agudo y grave se refieren a la altura, no al volumen. Una nota suave puede ser aguda y una nota fuerte puede ser grave.",
 "f1ffb741b2f5a579":"Respuesta distinta: se eligió la nota más fuerte como la más aguda.",
@@ -1585,7 +1583,6 @@
 "4f18285949208084":"Me mantuve con el clic hasta el final.",
 "129a6af45d15677f":"El si está un semitono por debajo de do; apúntalo cerca del do de arriba.",
 "ce8c085c65d54c28":"Correcta, pero tarde al bajar.",
-"29f2c6c9c919103e":"El bordón sostiene do por debajo. Cuando caes justo en mi o en sol, el sonido se vuelve suave y tranquilo.",
 "90f0240bebf3b90c":"De do a mi se salta re; de mi a sol se salta fa. Escucha primero en tu cabeza la nota salteada.",
 "83e3886cbecdde46":"Si un salto te resulta incierto, recorre los grados en tu cabeza (do-re-mi) y luego canta el salto.",
 "c6fb4dbd0937991b":"Mi y sol sonaron tranquilos sobre el bordón.",
@@ -1635,7 +1632,6 @@
 "74f7fb01e18aaaf8":"Otra nota, una octava más aguda.",
 "e80f8d2f996bbb72":"Un puntillo suma la mitad del valor: una blanca con puntillo dura tres tiempos, una negra con puntillo uno y medio.",
 "181f09892f0ca02b":"La nota después de una nota larga se adelanta. Cuenta en voz alta cada tiempo de la nota larga.",
-"1dcde1ae00026f11":"En 6/8 una negra con puntillo llena un pulso grande. Una negra más una corchea también llena uno: largo-corto.",
 "bccd22b9e74e71dc":"Haz un slide en la cuerda 1 del 5 al 7 (A4→B4) despacio y luego toca B4 directamente con la púa para comparar el destino.",
 "f6fb46c585363d67":"Curso de guitarra",
 "c7abb382b9457efe":"Las {v0} lecciones del curso de guitarra, por nivel y módulo. Las lecciones medidas escuchan cada nota. Las demás son autoevaluaciones: marcas una lista y la lección se guarda como «practicada por mi cuenta», no medida. Un módulo se abre cuando se supera el punto de control del módulo anterior; dentro de un módulo, haz las lecciones en el orden que quieras.",
@@ -2870,6 +2866,9 @@
 "b3403d10b72bb132":"La unión entre dos frases se sigue cortando. Los puntos de respiración están marcados, pero el final de la primera frase no se siente seguro.",
 "d7cf03f618aa6166":"Iniciar el metrónomo",
 "329bec735f58c798":"Detener el metrónomo",
-"a194b2294e2e3e52":"El metrónomo no puede sonar ahora. Detén el otro audio e inténtalo de nuevo."
+"a194b2294e2e3e52":"El metrónomo no puede sonar ahora. Detén el otro audio e inténtalo de nuevo.",
+"13d45a133baaf583":"Otra nota, mi un semitono bajo.",
+"9c82318b5cc7f3aa":"Otra nota, el si un semitono bajo.",
+"dbe1395108f7c6a2":"Otra nota, fa un semitono alto."
 }
 }

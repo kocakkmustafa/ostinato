@@ -7,8 +7,8 @@
   },
   "explanation": [
     {
-      "en": "An offbeat is an attack on an 'and'. A held sound continues over the next beat without a new strum.",
-      "tr": "Ara vuruş, bir 've'ye düşen vuruştur. Tutulan ses yeni vuruş olmadan sonraki vuruşun üstünden sürer."
+      "en": "An offbeat is a strum that starts on an 'and'. A held sound continues over the next beat without a new strum.",
+      "tr": "Ara vuruş, bir 've'de başlayan vuruştur. Tutulan ses yeni vuruş olmadan sonraki vuruşun üstünden sürer."
     },
     {
       "en": "Tap quarters with your foot and clap on 1, the 'and' of 2, and 4.",
@@ -19,8 +19,8 @@
       "tr": "Aynı ritmi Em'de çal: 1'de aşağı, 2'nin 've'sinde yukarı; bu ses 3. vuruş boyunca çalsın. 4'te yine aşağı."
     },
     {
-      "en": "A planned rest is silence you count. Stop the strings at the rest and keep counting.",
-      "tr": "Planlı sus, saydığın sessizliktir. Susta telleri durdur ve saymayı sürdür."
+      "en": "A planned rest is silence you count. In bars 2 and 4, stay silent on 1 and 2 and strum up on the 'and' after each, then strum down on 3. In bar 2, stop on 4; in bar 4, let the strum on 3 ring through 4. Stop the strings at each rest and keep counting.",
+      "tr": "Planlı sus, saydığın sessizliktir. 2. ve 4. ölçüde 1 ile 2'de sessiz kal, her birinin ardındaki 've'de yukarı tara, sonra 3'te aşağı tara. 2. ölçüde 4'te dur; 4. ölçüde 3'teki vuruş 4 boyunca çınlasın. Her susta telleri durdur ve saymayı sürdür."
     }
   ],
   "referenceAudio": {
