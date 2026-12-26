@@ -53,8 +53,13 @@ const _picture = ColoredBox(
   child: SizedBox(height: 40, width: double.infinity),
 );
 
-/// What the page really paints, not what is in its tree.
-final _showsPicture = paints..rect(color: _pictureColor);
+/// What the page really paints, not what is in its tree: a rectangle of the
+/// picture's colour among everything it paints.
+final _showsPicture = paints
+  ..something(
+    (method, args) =>
+        method == #drawRect && (args[1] as Paint).color == _pictureColor,
+  );
 
 void _life(WidgetTester tester, AppLifecycleState state) =>
     tester.binding.handleAppLifecycleStateChanged(state);
@@ -484,72 +489,90 @@ void main() {
       expect(await _settles(awaitPendingClose()), isTrue, reason: 'released');
     });
 
-    // The system question makes the app inactive while it is open; its answer
-    // may come before the app is in front again (Android).
-    for (final (name, status) in [
-      ('yes', PermissionStatus.granted),
-      ('no', PermissionStatus.denied),
-      ('no, for good', PermissionStatus.permanentlyDenied),
-    ]) {
-      testWidgets('O2-078: the permission question answered "$name"', (
-        tester,
-      ) async {
-        addTearDown(() => _life(tester, AppLifecycleState.resumed));
-        final question = Completer<PermissionStatus>();
-        var questions = 0;
-        await tester.pumpWidget(
-          practiceHost(
-            MirrorHoldScreen(
-              title: 'Pick and fretting hand',
-              holdSeconds: 30,
-              camera: () => DeviceMirrorCamera(
-                requestPermission: () {
-                  questions++;
-                  // Refused for good, the system answers without a question.
-                  return question.future;
-                },
+    // The system question makes the app inactive while it is open, each time it
+    // is asked: on Android also when it was refused for good and nobody sees it.
+    // The answer comes before the app is in front again (Android) or after.
+    for (final answerFirst in [true, false]) {
+      for (final (name, status) in [
+        ('yes', PermissionStatus.granted),
+        ('no', PermissionStatus.denied),
+        ('no, for good', PermissionStatus.permanentlyDenied),
+      ]) {
+        testWidgets('O2-078: the permission question answered "$name", '
+            '${answerFirst ? 'before' : 'after'} the app is in front again', (
+          tester,
+        ) async {
+          addTearDown(() => _life(tester, AppLifecycleState.resumed));
+          const short = Duration(milliseconds: 100);
+          var questions = 0;
+          Future<PermissionStatus> ask() async {
+            questions++;
+            _life(tester, AppLifecycleState.inactive);
+            await Future<void>.delayed(const Duration(seconds: 5));
+            if (answerFirst) {
+              Timer(short, () => _life(tester, AppLifecycleState.resumed));
+            } else {
+              _life(tester, AppLifecycleState.resumed);
+              await Future<void>.delayed(short);
+            }
+            return status;
+          }
+
+          await tester.pumpWidget(
+            practiceHost(
+              MirrorHoldScreen(
+                title: 'Pick and fretting hand',
+                holdSeconds: 30,
+                camera: () => DeviceMirrorCamera(requestPermission: ask),
               ),
             ),
-          ),
-        );
-        await tester.pump();
-        expect(questions, 1);
-        _life(tester, AppLifecycleState.inactive);
-        await tester.pump(const Duration(seconds: 5));
-        expect(find.text('30 s left'), findsOneWidget);
-
-        question.complete(status);
-        for (var i = 0; i < 5; i++) {
-          await tester.pump();
-        }
-        final page = find.byType(MirrorHoldScreen);
-        expect(page, isNot(_showsPicture));
-        _life(tester, AppLifecycleState.resumed);
-        for (var i = 0; i < 5; i++) {
-          await tester.pump();
-        }
-        await tester.pump(const Duration(seconds: 1));
-        if (status.isGranted) {
-          expect(page, _showsPicture);
-          expect(find.text('29 s left'), findsOneWidget);
-          expect(platform.log, ['create front audio=false', 'initialize']);
+          );
+          final page = find.byType(MirrorHoldScreen);
+          await tester.pump(const Duration(seconds: 4));
           expect(questions, 1);
-        } else {
           expect(page, isNot(_showsPicture));
-          expect(find.text(CameraLessonCopy.denied.$1), findsOneWidget);
           expect(find.text('30 s left'), findsOneWidget);
-          expect(platform.log, isEmpty);
-          // For good: tried again as on a return from Settings, once, and the
-          // system shows no question then. Otherwise not asked a second time.
-          expect(questions, status.isPermanentlyDenied ? 2 : 1);
-        }
-        await tester.pumpWidget(const SizedBox());
-        await tester.pump();
-        expect(
-          platform.log.where((e) => e == 'dispose'),
-          hasLength(status.isGranted ? 1 : 0),
-        );
-      });
+
+          // Long enough for the answer and for any further question.
+          for (var i = 0; i < 160; i++) {
+            await tester.pump(short);
+          }
+          expect(questions, 1);
+          if (status.isGranted) {
+            expect(page, _showsPicture);
+            expect(find.text('30 s left'), findsNothing);
+            expect(platform.log, ['create front audio=false', 'initialize']);
+          } else {
+            expect(page, isNot(_showsPicture));
+            expect(find.text(CameraLessonCopy.denied.$1), findsOneWidget);
+            expect(find.text('30 s left'), findsOneWidget);
+            expect(platform.log, isEmpty);
+
+            // To Settings and back: refused for good is tried once more.
+            for (final state in const [
+              AppLifecycleState.inactive,
+              AppLifecycleState.hidden,
+              AppLifecycleState.paused,
+              AppLifecycleState.hidden,
+              AppLifecycleState.inactive,
+              AppLifecycleState.resumed,
+            ]) {
+              _life(tester, state);
+            }
+            for (var i = 0; i < 160; i++) {
+              await tester.pump(short);
+            }
+            expect(questions, status.isPermanentlyDenied ? 2 : 1);
+            expect(find.text(CameraLessonCopy.denied.$1), findsOneWidget);
+          }
+          await tester.pumpWidget(const SizedBox());
+          await tester.pump(const Duration(seconds: 6));
+          expect(
+            platform.log.where((e) => e == 'dispose'),
+            hasLength(status.isGranted ? 1 : 0),
+          );
+        });
+      }
     }
 
     test('refused permission: no camera is created', () async {

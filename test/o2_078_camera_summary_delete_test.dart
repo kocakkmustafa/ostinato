@@ -43,8 +43,9 @@ PersistedSession _summary() => PersistedSession.fromSummary(
   completedAt: DateTime(2026, 12, 23),
 );
 
-/// Android's largest text: small text doubles, larger text grows less (the
-/// system's own table for 2.0; the button's 14 becomes 26).
+/// Android's largest text: small text doubles, larger text grows less. After
+/// Android's table for 2.0, from memory; the desk's picture of the button fits
+/// it (14 becomes 26). Above 30 it is only roughly right.
 class _AndroidLargest extends TextScaler {
   const _AndroidLargest();
   static const _from = [0.0, 8.0, 10.0, 12.0, 14.0, 18.0, 20.0, 24.0, 30.0];
@@ -94,7 +95,8 @@ void main() {
           connection: null,
           currentUserId: account,
           child: MaterialApp(
-            theme: ostinatoTheme(),
+            // With a text size, the theme of the app itself.
+            theme: scaler == null ? ostinatoTheme() : OstinatoThemes.light,
             builder: scaler == null
                 ? null
                 : (context, child) {
@@ -177,6 +179,7 @@ void main() {
     for (final (name, scaler) in const [
       ('Android', _AndroidLargest() as TextScaler),
       ('twice', TextScaler.linear(2)),
+      ('iPhone', TextScaler.linear(3.1)),
     ]) {
       testWidgets('$tag, largest text ($name): the delete buttons keep their '
           'words off the outline', (t) async {

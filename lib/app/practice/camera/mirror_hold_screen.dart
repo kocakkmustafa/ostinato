@@ -67,6 +67,7 @@ class _MirrorHoldScreenState extends State<MirrorHoldScreen>
   bool _live = false;
   bool _leaving = false; // the route is closing: never reopen
   late bool _inFront; // false: no picture on the page, no time
+  bool _away = false; // left the app since the last opening
   late int _left = widget.holdSeconds;
   Timer? _timer;
 
@@ -82,6 +83,7 @@ class _MirrorHoldScreenState extends State<MirrorHoldScreen>
   void _open() {
     final camera = _camera = (widget.camera ?? DeviceMirrorCamera.new)();
     _state = const Starting();
+    _away = false;
     unawaited(
       camera.open().then((failure) {
         if (!mounted || !identical(_camera, camera)) {
@@ -141,14 +143,18 @@ class _MirrorHoldScreenState extends State<MirrorHoldScreen>
       case AppLifecycleState.paused ||
           AppLifecycleState.hidden ||
           AppLifecycleState.detached:
+        _away = true;
         if (_camera != null) setState(_release);
       case AppLifecycleState.resumed:
         // Back from Settings, a denied or busy camera is tried again; a
-        // first refusal is not asked again on every return.
+        // first refusal is not asked again on every return. A refusal for good
+        // only after the app was left: Android opens and closes its question
+        // unseen then, and that return alone would ask for ever.
         if (_camera == null &&
             !_leaving &&
             _left > 0 &&
-            _state is! PermissionDeniedRetriable) {
+            _state is! PermissionDeniedRetriable &&
+            (_away || _state is! PermissionDeniedPermanent)) {
           setState(_open);
         }
       case AppLifecycleState.inactive:
