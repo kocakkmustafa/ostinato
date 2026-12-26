@@ -988,6 +988,88 @@ void main() {
       expect((await guest.load())[lesson1]!.runs, 2);
     });
 
+    // O2-116 (Y12): what waits to be sent again holds each lesson once.
+    for (final stored in [false, true]) {
+      test('a yes whose ${stored ? 'answer' : 'request'} is lost: sent again, '
+          'each run counts once', () async {
+        final (a, b) = await pair();
+        await a.play(lesson1);
+        await a.sync.sync();
+        final guest = V1PracticeProgressStore(
+          directoryProvider: () async => a.directory,
+        );
+        await guest.recordRun(lesson1, runOf(20), at: syncDay);
+        await guest.recordRun(lesson1, runOf(20), at: syncDay);
+        await guest.recordRun(lesson2, runOf(20), at: syncDay);
+        await a.sync.sync();
+        expect(a.sync.status.guestOffer, isTrue);
+
+        var lost = 0;
+        Never lose() {
+          lost++;
+          throw const SocketException('lost');
+        }
+
+        bool push(Map<String, dynamic> r) => r['action'] == 'push';
+        if (stored) {
+          service.after = (r, answer) => push(r) ? lose() : answer;
+        } else {
+          service.before = (_, r) => push(r) ? lose() : null;
+        }
+        service.requests.clear();
+        await a.sync.answerGuest(add: true);
+        expect(lost, 1);
+        expect(a.sync.status.phase, ProgressSyncPhase.waiting);
+        expect(a.sync.status.pending, 2);
+        // The learner taps again and plays on, then the app starts again.
+        await a.sync.answerGuest(add: true);
+        expect((await a.runs(lesson1), await a.runs(lesson2)), (3, 1));
+        await a.play(lesson1);
+        await a.restart();
+        service
+          ..before = null
+          ..after = null;
+        await a.sync.sync();
+
+        final sent = [
+          for (final r in service.requests)
+            if (push(r.request))
+              (r.request['operations'] as List).cast<Map<String, dynamic>>(),
+        ];
+        int runs(Map<String, dynamic> operation) {
+          final payload = operation['payload'] as Map<String, dynamic>;
+          return (payload['runsByDevice'] as Map<String, dynamic>).values.fold(
+            payload['runsBase'] as int,
+            (sum, n) => sum + (n as int),
+          );
+        }
+
+        for (final operations in sent) {
+          final lessons = [for (final o in operations) o['lessonId']];
+          expect(lessons.toSet(), hasLength(lessons.length));
+        }
+        Map<Object?, int> counts(List<Map<String, dynamic>> operations) => {
+          for (final o in operations) o['lessonId']: runs(o),
+        };
+        expect(counts(sent.first), {lesson1: 3, lesson2: 1});
+        // What the account has stored is not sent a second time.
+        expect(counts(sent.last), {lesson1: 4, if (!stored) lesson2: 1});
+        expect(a.sync.status.pending, 0);
+        expect(a.sync.status.guestOffer, isFalse);
+        final pushes = service.pushes;
+        await a.sync.sync();
+        expect(service.pushes, pushes);
+        await b.sync.sync();
+        for (final phone in [a, b]) {
+          expect(await phone.runs(lesson1), 4);
+          expect(await phone.runs(lesson2), 1);
+        }
+        expect(service.runs(anna, lesson1), 4);
+        expect(service.runs(anna, lesson2), 1);
+        expect((await guest.load())[lesson1]!.runs, 2);
+      });
+    }
+
     test('a yes for one account never adds it to the next', () async {
       final a = Phone(service);
       await V1PracticeProgressStore(
