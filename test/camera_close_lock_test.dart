@@ -33,15 +33,15 @@ void main() {
     );
   });
 
-  test('POZİTİF KONTROL: uçuşta kapanış YOKSA bekleme SIFIR', () async {
-    final Stopwatch sw = Stopwatch()..start();
-    await awaitPendingClose();
-    sw.stop();
-    expect(
-      sw.elapsedMilliseconds,
-      lessThan(20),
-      reason: 'N=1 yolunda kilit maliyet eklememeli',
-    );
+  // The test's own clock stands still here, so a wait of even one millisecond
+  // never ends. A stopwatch measured how busy the machine was instead.
+  testWidgets('POZİTİF KONTROL: uçuşta kapanış YOKSA bekleme SIFIR', (
+    tester,
+  ) async {
+    var passed = false;
+    unawaited(awaitPendingClose().then((_) => passed = true));
+    await tester.idle();
+    expect(passed, isTrue, reason: 'N=1 yolunda kilit maliyet eklememeli');
   });
 
   test(
