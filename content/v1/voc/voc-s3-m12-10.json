@@ -85,12 +85,12 @@
   "commonErrors": [
     {
       "error": {
-        "en": "Different note, low ♭7 a semitone high.",
+        "en": "Different note, low ♭7 a half step high.",
         "tr": "Farklı nota: alttaki ♭7 yarım ses yüksek."
       },
       "fix": {
-        "en": "That is the raised 7 of harmonic minor. This tune keeps ♭7: a whole step below 1.",
-        "tr": "Bu armonik minördeki yükseltilmiş 7 olur. Bu ezgi ♭7'yi korur: 1'in bir tam ses altı."
+        "en": "That is 7, a half step below 1. This tune keeps ♭7: a whole step below 1.",
+        "tr": "Bu 7 olur, 1'in yarım ses altı. Bu ezgi ♭7'yi korur: 1'in bir tam ses altı."
       }
     },
     {

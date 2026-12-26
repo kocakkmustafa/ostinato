@@ -89,12 +89,12 @@
   "commonErrors": [
     {
       "error": {
-        "en": "Different note, low 7 a semitone low.",
+        "en": "Different note, low 7 a half step low.",
         "tr": "Farklı nota: alttaki 7 yarım ses alçak."
       },
       "fix": {
-        "en": "Here the melody uses 7, not ♭7: a half step below 1. Lean it close to 1.",
-        "tr": "Burada ezgi ♭7'yi değil 7'yi kullanır; 1'in yarım ses altı. Onu 1'e yakın yasla."
+        "en": "In bars 3, 4, 7, 11, 12 and 15 the low note is 7, not ♭7: a half step below 1. Lean it close to 1. In bars 2, 6, 10 and 14 it stays ♭7.",
+        "tr": "3., 4., 7., 11., 12. ve 15. ölçülerde alttaki nota ♭7 değil 7'dir: 1'in yarım ses altı. Onu 1'e yakın yasla. 2., 6., 10. ve 14. ölçülerde ♭7 olarak kalır."
       }
     },
     {

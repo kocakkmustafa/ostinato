@@ -54,8 +54,8 @@
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "Finish all three steps. In step 3 the notes come in order within the level's pitch criteria. In steps 1 and 2, aim for a curve with no sudden jump; a jump in the line is only a hint and never fails the task.",
-        "tr": "Üç adımı da bitir. 3. adımda notalar sırayla ve seviyenin perde ölçütü içinde gelir. 1. ve 2. adımda ani sıçrama olmayan bir eğri hedefle; çizgideki bir sıçrama yalnızca ipucudur ve görevi asla bozmaz."
+        "en": "Finish all three steps; if you stopped the slides after a second crack, the slides count as done. In step 3 the notes come in order within the level's pitch criteria. In steps 1 and 2, aim for a curve with no sudden jump; a jump in the line is only a hint and never fails the task.",
+        "tr": "Üç adımı da bitir; ikinci çatlamadan sonra kaydırmaları bıraktıysan kaydırmalar yapılmış sayılır. 3. adımda notalar sırayla ve seviyenin perde ölçütü içinde gelir. 1. ve 2. adımda ani sıçrama olmayan bir eğri hedefle; çizgideki bir sıçrama yalnızca ipucudur ve görevi asla bozmaz."
       }
     }
   },

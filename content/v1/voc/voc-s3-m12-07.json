@@ -99,8 +99,8 @@
   "commonErrors": [
     {
       "error": {
-        "en": "Different answer: the minor home was placed above do.",
-        "tr": "Farklı cevap: minörün evi do'nun üstüne kondu."
+        "en": "Different answer: the minor home was counted a minor third up from do, not down.",
+        "tr": "Farklı cevap: minörün evi do'dan küçük üçlü aşağı değil, yukarı sayıldı."
       },
       "fix": {
         "en": "From the major do, go down a minor third to la: do-ti-la.",
@@ -109,7 +109,7 @@
     },
     {
       "error": {
-        "en": "Different note, sol a semitone high in the minor scale.",
+        "en": "Different note, sol a half step high in the minor scale.",
         "tr": "Farklı nota: minör gamda sol yarım ses yüksek."
       },
       "fix": {

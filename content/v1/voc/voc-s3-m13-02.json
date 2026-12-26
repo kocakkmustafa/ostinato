@@ -73,8 +73,8 @@
         "tr": "Farklı nota: 3. ölçüden itibaren bir basamak kaymış."
       },
       "fix": {
-        "en": "Before bar 3, check where it starts: fa, one step below the sol you just held.",
-        "tr": "3. ölçüden önce nereden başladığına bak: az önce tuttuğun sol'ün bir basamak altı, fa."
+        "en": "Before bar 3, check where it starts: fa, one step above the mi that ends bar 2.",
+        "tr": "3. ölçüden önce nereden başladığına bak: 2. ölçüyü bitiren mi'nin bir basamak üstü, fa."
       }
     },
     {

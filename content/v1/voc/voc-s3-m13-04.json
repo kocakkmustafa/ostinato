@@ -66,8 +66,8 @@
         "tr": "Farklı nota: ilk notadan itibaren do başka bir çizgide okunmuş."
       },
       "fix": {
-        "en": "One sharp means G major: do is the second line, not the low ledger line of C major.",
-        "tr": "Bir diyez Sol majör demektir: do ikinci çizgidir, Do majördeki alt ek çizgi değil."
+        "en": "One sharp means G major: do is on the second line, not on the short extra line below the staff as in C major.",
+        "tr": "Bir diyez Sol majör demektir: do ikinci çizgidedir, Do majördeki gibi portenin altındaki kısa ek çizgide değil."
       }
     },
     {
