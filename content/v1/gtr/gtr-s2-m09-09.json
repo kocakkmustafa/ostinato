@@ -11,8 +11,8 @@
       "tr": "Motif, geri geldiğinde tanıdığın kısa bir fikirdir. Soru ve cevap birbirine ait iki motiftir."
     },
     {
-      "en": "The pool has five notes: A3 3/2, C4 2/1, D4 2/3, E4 1/0, G4 1/3. Use only these.",
-      "tr": "Havuzda beş nota var: La3 3/2, Do4 2/1, Re4 2/3, Mi4 1/0, Sol4 1/3. Yalnız bunları kullan."
+      "en": "The pool has five notes (string/fret): A3 3/2, C4 2/1, D4 2/3, E4 1/0, G4 1/3. Use only these.",
+      "tr": "Havuzda beş nota var (tel/perde): La3 3/2, Do4 2/1, Re4 2/3, Mi4 1/0, Sol4 1/3. Yalnız bunları kullan."
     },
     {
       "en": "Keep the rhythm of the question and change only the last note. That is the simplest answer.",

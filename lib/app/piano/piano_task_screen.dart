@@ -22,6 +22,7 @@ import '../midi/midi_keyboard.dart';
 import '../midi/midi_keyboard_copy.dart';
 import '../midi/midi_keyboard_screen.dart';
 import '../practice/loop/hearing_hint_copy.dart';
+import '../practice/loop/practice_judge.dart' show JudgeConfig;
 import '../practice/loop/practice_loop_hints.dart';
 import '../practice/loop/practice_marks.dart';
 import '../practice/loop/practice_outcome.dart';
@@ -39,20 +40,26 @@ import 'piano_copy.dart';
 import 'piano_key_run.dart';
 import 'piano_staff.dart';
 import 'piano_task.dart';
+import 'piano_tuning.dart';
+import 'piano_tuning_screen.dart' show signedCents;
 
 /// Builds the run that listens with the microphone. It gets a [SingleKeyLine]
 /// and nothing else, so it can never be asked for keys that sound together.
+/// [tuning]: what the tuning check measured, null = standard pitch.
 typedef PianoMicSession =
     PracticeSessionController Function(
       SingleKeyLine line,
       PianoTask task,
       AudioInputController audio,
+      PianoTuning? tuning,
     );
 
-PracticeSessionController _micSession(
+@visibleForTesting
+PracticeSessionController pianoMicSession(
   SingleKeyLine line,
   PianoTask task,
   AudioInputController audio,
+  PianoTuning? tuning,
 ) => PracticeSessionController(
   score: line.score,
   tempo: _tempoOf(task, null),
@@ -60,6 +67,8 @@ PracticeSessionController _micSession(
   freeTempo: task.tempo == null,
   guitar: false,
   criteria: PassCriteria.forLesson(task.lesson, score: line.score),
+  // Moves the pitch window to the piano; it does not widen it.
+  config: JudgeConfig(tuningOffsetCents: tuning?.cents ?? 0),
   // No `setup`: that one writes the route of the run into the profile, and
   // this page stores nothing.
 );
@@ -128,7 +137,7 @@ class PianoTaskScreen extends StatefulWidget {
     this.createAudio,
     this.loadJudge = loadRustBridge,
     this.judge = judgeKeyRun,
-    this.micSession = _micSession,
+    this.micSession = pianoMicSession,
     this.port,
     this.openSettings = openAppSettings,
     this.test,
@@ -168,6 +177,9 @@ class _PianoTaskScreenState extends State<PianoTaskScreen>
   AudioInputController? _audio;
   PianoKeyRun? _keys;
   PracticeSessionController? _mic;
+
+  /// O2-164: what [_mic] was made with.
+  PianoTuning? _tuning;
 
   /// Null until the judge has read it, or when it cannot.
   KeyRunReport? _line;
@@ -446,21 +458,48 @@ class _PianoTaskScreenState extends State<PianoTaskScreen>
     });
   }
 
+  Future<PianoTuning?> _readTuning() async {
+    try {
+      return (await _store.load()).pianoTuning;
+    } on Object {
+      return null;
+    }
+  }
+
   Future<void> _startMicrophone(SingleKeyLine line) async {
-    if (_mic case final old? when old.phase == PracticePhase.paused) {
-      // The app was away. A paused run keeps its tempo; this is a new one.
+    final tuning = await _readTuning();
+    if (!mounted) return;
+    // Nothing ran: an older result must not come back.
+    if (_away) {
+      _ran = null;
+      return;
+    }
+    if (_mic case final old?
+        when old.phase == PracticePhase.paused ||
+            tuning?.cents != _tuning?.cents) {
+      // The app was away: a paused run keeps its tempo; this is a new one. Or
+      // the piano was measured again.
       old
         ..removeListener(_micChanged)
         ..dispose();
       _mic = null;
     }
-    final session = _mic ??= widget.micSession(line, _task, _audioInput())
-      ..addListener(_micChanged);
+    _tuning = tuning;
+    final session = _mic ??= widget.micSession(
+      line,
+      _task,
+      _audioInput(),
+      tuning,
+    )..addListener(_micChanged);
     session.tempo = _tempoOf(_task, _bpm);
+    var began = false;
     await startPracticeCapture(context, (action) async {
       if (!mounted) return action?.retire();
+      began = true;
       await session.start(captureAction: action);
     });
+    // The question for the microphone ended it: the same.
+    if (!began) _ran = null;
   }
 
   void _micChanged() {
@@ -1073,6 +1112,12 @@ class _PianoTaskScreenState extends State<PianoTaskScreen>
       if (s.different > 0) _p(_t(PianoCopy.otherNotes, {'v0': s.different})),
       if (s.unheard > 0) _p(_t(PianoCopy.heardTip)),
       if (_task.tempo == null) _p(_t(PianoCopy.firstCounts), style: _small),
+      if (_tuning case final tuning?)
+        _p(
+          _t(PianoTuningCopy.judgedByTuning, {'v0': signedCents(tuning.cents)}),
+          key: const Key('piano-judged-by-tuning'),
+          style: _small,
+        ),
       _p(_t(PianoCopy.notJudgedMicrophone), style: _small),
     ];
   }
@@ -1179,6 +1224,12 @@ class _PianoTaskScreenState extends State<PianoTaskScreen>
     ];
     // Reading is the task: the names come after the run.
     if (notation != null && _tried == null) return staff;
+    // No key on the first beat, but one later in that bar.
+    final first = line.notes
+        .map((n) => n.startBeat)
+        .fold(double.infinity, math.min);
+    final pickup =
+        notation?.hasPickup ?? (first > 0 && first < line.beatsPerBar);
     return [
       ...staff,
       _p(
@@ -1187,7 +1238,7 @@ class _PianoTaskScreenState extends State<PianoTaskScreen>
         style: _small,
       ),
       for (var bar = 0; bar < barCountOf(line); bar++) ...[
-        _title(pianoBarName(context, bar, notation: notation)),
+        _title(pianoBarName(context, bar, pickup: pickup)),
         for (final left in [false, true])
           if (hands.contains(left)) ...[
             if (!_anyHand)

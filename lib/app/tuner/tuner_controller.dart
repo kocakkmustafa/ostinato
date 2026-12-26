@@ -46,11 +46,13 @@ final class TunerController extends ChangeNotifier {
     this.a4Hz = 440,
     this.toleranceCents = kDefaultTunerToleranceCents,
     TunerCheckMemory? memory,
+    int? bufferMs,
   }) : _preset = preset,
        _session = TunerSessionState(preset),
        _source = source ?? AudioInputController(),
        _ownsSource = source == null,
        _analyzer = analyzer ?? _analyzeOffMain,
+       _bufferMs = bufferMs,
        _memory = memory ?? TunerCheckMemory.instance {
     if (_source is AudioInputController) {
       unawaited(_source.refreshCloseState().then((_) => _notify()));
@@ -75,6 +77,9 @@ final class TunerController extends ChangeNotifier {
   final bool _ownsSource;
   final TunerAnalyzer _analyzer;
   final TunerCheckMemory _memory;
+
+  /// Null: as long as the instrument of the preset needs.
+  final int? _bufferMs;
 
   TuningPreset _preset;
   TunerSessionState _session;
@@ -304,7 +309,9 @@ final class TunerController extends ChangeNotifier {
     }
     _buffer.addAll(chunk.samples);
     final limit =
-        (tunerBufferMs(_preset.instrument.profile) * chunk.sampleRate / 1000)
+        ((_bufferMs ?? tunerBufferMs(_preset.instrument.profile)) *
+                chunk.sampleRate /
+                1000)
             .round();
     if (_buffer.length > limit) {
       final drop = _buffer.length - limit;

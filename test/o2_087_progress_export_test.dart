@@ -8,8 +8,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ostinato/app/account_connection.dart';
+import 'package:ostinato/app/piano/piano_tuning.dart';
 import 'package:ostinato/app/practice/loop/practice_progress_store.dart';
 import 'package:ostinato/app/practice/loop/practice_record_parts.dart';
+import 'package:ostinato/app/practice/setup/setup_profile_store.dart';
 import 'package:ostinato/app/progress_export.dart';
 import 'package:ostinato/app/screens/progress_export_card.dart';
 import 'package:ostinato/app/screens/settings_copy.dart';
@@ -30,6 +32,8 @@ const _allowed = {
   'at', 'index', 'passed',
   // O2-085-T2: the real attempts, note counts only.
   'bests', 'criteria', 'bpm', 'correct', 'different', 'unheard',
+  // O2-164: how far the piano is from standard pitch, in cents.
+  'pianoTuning', 'cents', 'keyCents', 'measuredAt',
 };
 
 V1PracticeRecord _practice(String id, {bool completed = true}) =>
@@ -246,6 +250,15 @@ void main() {
 
   test('versioned, and only allow-listed fields, also signed in', () async {
     seed(_account);
+    await FileSetupProfileStore(directoryProvider: root).update(
+      (p) => p.withPianoTuning(
+        PianoTuning(
+          cents: -12.5,
+          keyCents: const [-12, -12.5, -14],
+          measuredAt: _day,
+        ),
+      ),
+    );
     final text = (await collect(_account)).encode();
     final json = jsonDecode(text) as Map<String, dynamic>;
     expect(json['schema'], 'ostinato.progress-export');
@@ -257,7 +270,13 @@ void main() {
     for (final secret in [_account, 'a@b.example', 'T0KEN', 'UklG', '@']) {
       expect(text, isNot(contains(secret)));
     }
-    expect((await collect()).isEmpty, isTrue, reason: 'other account unseen');
+    final other = await collect();
+    expect(
+      [other.practice, other.checks, other.testParts],
+      everyElement(isEmpty),
+      reason: 'other account unseen',
+    );
+    expect(other.pianoTuning?.cents, -12.5, reason: 'of the phone');
   });
 
   test('an id that is not a lesson id is refused', () {

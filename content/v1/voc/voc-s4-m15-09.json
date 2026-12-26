@@ -15,7 +15,7 @@
     },
     {
       "en": "Stop at the first note that feels tight, scratchy or breathy, or that needs a push. The note before it is your limit.",
-      "tr": "Sıkışmış, cızırtılı ya da hışırtılı gelen veya itmeni gerektiren ilk notada dur. Ondan önceki nota sınırındır."
+      "tr": "Sıkışmış, cızırtılı ya da hışırtılı gelen ya da zorlamanı gerektiren ilk notada dur. Ondan önceki nota sınırındır."
     },
     {
       "en": "Then the screen shows today's new limit as a note name. There is no score and no grade.",
@@ -100,12 +100,12 @@
     },
     {
       "error": {
-        "en": "Couldn't hear.",
-        "tr": "Duyamadım."
+        "en": "The sound did not come through clearly.",
+        "tr": "Ses net duyulmadı."
       },
       "fix": {
-        "en": "Very low or very soft notes are hard to read. Hum on 'mm' a little closer to the phone; if it still fails, take the note before it as your limit.",
-        "tr": "Çok pes ya da çok yumuşak notalar zor okunur. Telefona biraz daha yakın 'mm' ile mırıldan; yine olmazsa ondan önceki notayı sınırın say."
+        "en": "The app can hardly hear very low or very soft notes. Hum on 'mm' a little closer to the phone; if it still fails, take the note before it as your limit.",
+        "tr": "Uygulama çok pes ya da çok yumuşak notaları zor duyar. Telefona biraz daha yakın 'mm' ile mırıldan; yine olmazsa ondan önceki notayı sınırın say."
       }
     }
   ],

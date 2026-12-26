@@ -10,8 +10,8 @@
   },
   "explanation": [
     {
-      "en": "Warm up before each singing session. Keep it short and easy; a warm-up is an easy start, not a test.",
-      "tr": "Her şarkı oturumundan önce ısın. Kısa ve rahat tut; ısınma kolay bir başlangıçtır, sınav değil."
+      "en": "Warm up before each singing session. Keep it short and easy; don't strain to make it perfect.",
+      "tr": "Her şarkı oturumundan önce ısın. Kısa ve rahat tut; kusursuz olsun diye zorlama."
     },
     {
       "en": "Step 1, about one minute: two lip-trill sirens across your break. Use “mm” if the trill doesn't come.",
@@ -54,8 +54,8 @@
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "Finish all three steps. In steps 1 and 2 the curve has no sudden jump; in step 3 the notes come in order within the level's pitch criteria. A jump in the line is only a hint and never fails the task.",
-        "tr": "Üç adımı da bitir. 1. ve 2. adımda eğri birden sıçramaz; 3. adımda notalar sırayla ve seviyenin perde ölçütü içinde gelir. Çizgideki bir sıçrama yalnızca ipucudur ve görevi asla bozmaz."
+        "en": "Finish all three steps. In step 3 the notes come in order within the level's pitch criteria. In steps 1 and 2, aim for a curve with no sudden jump; a jump in the line is only a hint and never fails the task.",
+        "tr": "Üç adımı da bitir. 3. adımda notalar sırayla ve seviyenin perde ölçütü içinde gelir. 1. ve 2. adımda ani sıçrama olmayan bir eğri hedefle; çizgideki bir sıçrama yalnızca ipucudur ve görevi asla bozmaz."
       }
     }
   },
@@ -97,8 +97,8 @@
     },
     {
       "error": {
-        "en": "Couldn't hear: the trill breaks off.",
-        "tr": "Duyamadım: titreşim kesiliyor."
+        "en": "The app couldn't hear you: the trill breaks off.",
+        "tr": "Uygulama seni duyamadı: titreşim kesiliyor."
       },
       "fix": {
         "en": "Let a little more gentle breath through, or switch to “mm” for now.",

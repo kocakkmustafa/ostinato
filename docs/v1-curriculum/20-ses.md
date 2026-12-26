@@ -164,7 +164,7 @@ Ek güvenlik: tüm modül **V3**.
 | voc-s2-m09-07 | Au clair de la lune / Au clair de la lune | Geleneksel ezgiyi söyler | 8 ölçü · ♩=80 | M | A3+A5 | SE | — |
 | voc-s2-m09-08 | Ode to Joy theme / Neşeye Övgü teması | Beethoven temasını söyler | 16 ölçü · ♩=90 | M | A3+A5 | SE, V2 | — |
 | voc-s2-m09-09 | Hänschen klein (Lightly Row) / Hänschen klein | Geleneksel ezgiyi söyler | 16 ölçü · ♩=90 | M | A3+A5 | SE | — |
-| voc-s2-m09-10 | Map a short melody / Kısa bir ezgiyi haritala | Kamu malı listeden bir ezgiyi bölümlere ayırıp öğrenir | D: cümleleri işaretle + ilk cümleyi söyle | D+M | A3+A5 | SE | V: vocal-20 |
+| voc-s2-m09-10 | Map a short melody / Kısa bir ezginin haritasını çıkar | Kamu malı listeden bir ezgiyi bölümlere ayırıp öğrenir | D: cümleleri işaretle + ilk cümleyi söyle | D+M | A3+A5 | SE | V: vocal-20 |
 | voc-s2-m09-11 | Your own warm-up and stop signals / Kendi ısınman ve durma sinyallerin | Kendi ısınma sırasını kurar | Ö: rutini seç + uygula (ölçülen 3 parça) | M+Ö | A5 | — | R: vocal-19 |
 | voc-s2-m09-12 | Your own practice cycle / Kendi çalışma döngün | Haftalık kısa döngü planlar | Ö: plan kontrol listesi | Ö | A0 | — | V: vocal-21 |
 | voc-s2-m09-13 | One issue, same task / Tek sorun, aynı görev | Nota sonuçlarından tek sorunu seçip aynı görevi tekrar ölçer | 4 ölçü ×2, ikinci denemede sapma azalır | M | A5 | — | V: vocal-15 |

@@ -11,8 +11,8 @@
       "tr": "Yalnız üç notayla müzik ritimden, tekrardan ve boşluktan doğar."
     },
     {
-      "en": "Your pool: A3 4/7, C4 3/5, D4 3/7. Use only these.",
-      "tr": "Havuzun: La3 4/7, Do4 3/5, Re4 3/7. Yalnız bunları kullan."
+      "en": "Your pool (string/fret): A3 4/7, C4 3/5, D4 3/7. Use only these.",
+      "tr": "Havuzun (tel/perde): La3 4/7, Do4 3/5, Re4 3/7. Yalnız bunları kullan."
     },
     {
       "en": "Play one idea, repeat it, then change one thing: its rhythm, its order or its last note.",
@@ -65,7 +65,7 @@
       "fix": { "en": "Usually G3 (string 4, fret 5) or E4 (string 2, fret 5) slipped in. Use only fret 7 on string 4 and frets 5 and 7 on string 3.", "tr": "Genelde Sol3 (4. tel, 5. perde) ya da Mi4 (2. tel, 5. perde) karışıyor. 4. telde yalnız 7. perdeyi, 3. telde yalnız 5. ve 7. perdeyi kullan." }
     },
     {
-      "error": { "en": "Couldn't hear.", "tr": "Duyamadım." },
+      "error": { "en": "The sound did not come through clearly.", "tr": "Ses net duyulmadı." },
       "fix": { "en": "Very short notes can be too quiet to judge. Let each note ring for at least half a beat.", "tr": "Çok kısa notalar karar verilemeyecek kadar kısık kalabilir. Her nota en az yarım vuruş çınlasın." }
     }
   ],

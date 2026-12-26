@@ -51,8 +51,8 @@
     { "en": "I found do before I started.", "tr": "Başlamadan önce do'yu buldum." },
     { "en": "I kept going when a note slipped.", "tr": "Bir nota kaydığında devam ettim." },
     {
-      "en": "My line matched the comparison afterwards.",
-      "tr": "Satırım sonradan çalınan karşılaştırmayla aynıydı."
+      "en": "My line matched the reference I played after my try.",
+      "tr": "Söylediğim dizi, denememden sonra çaldığım referansla aynıydı."
     },
     { "en": "I sang without straining.", "tr": "Zorlamadan söyledim." }
   ],
@@ -75,7 +75,7 @@
       }
     },
     {
-      "error": { "en": "Couldn't hear.", "tr": "Duyamadım." },
+      "error": { "en": "The sound did not come through clearly.", "tr": "Ses net duyulmadı." },
       "fix": {
         "en": "Find a quieter spot, keep the phone close and sing without headphones.",
         "tr": "Daha sessiz bir yer bul, telefonu yakın tut ve kulaklıksız söyle."

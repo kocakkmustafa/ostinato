@@ -86,8 +86,8 @@
         "tr": "Farklı nota: K3 yarım ses yüksek."
       },
       "fix": {
-        "en": "That is a major third. Keep the top note a little lower: mi-fa-sol has a half step in it.",
-        "tr": "Bu büyük üçlü olur. Üst notayı biraz daha alçak tut: mi-fa-sol'ün içinde bir yarım ses var."
+        "en": "Going up, that is a major third: sing the second note a little lower; mi-fa-sol has a half step in it. Going down, it is only a whole step: go a half step lower.",
+        "tr": "Çıkarken bu büyük üçlü olur: ikinci notayı biraz daha alçak söyle; mi-fa-sol'ün içinde bir yarım ses var. İnerken yalnız bir tam ses olur: yarım ses daha in."
       }
     },
     {
@@ -102,8 +102,8 @@
     },
     {
       "error": {
-        "en": "Couldn't hear.",
-        "tr": "Duyamadım."
+        "en": "The sound did not come through clearly.",
+        "tr": "Ses net duyulmadı."
       },
       "fix": {
         "en": "Sing a little more clearly on an open vowel and keep the phone at arm's length.",

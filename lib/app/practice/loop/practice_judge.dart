@@ -27,6 +27,7 @@ final class JudgeConfig {
     this.marginMs = 40,
     this.levelAboveFloorDb = 6,
     this.clipPeak = .98,
+    this.tuningOffsetCents = 0,
   });
 
   /// Attack search window around the expected (heard) time.
@@ -36,6 +37,11 @@ final class JudgeConfig {
   final double maxShareOfGap;
   final int skipAfterOnsetMs, analysisMs, minAnalysisMs, marginMs;
   final double levelAboveFloorDb, clipPeak;
+
+  /// O2-164: how far the learner's piano is from A4 = 440 Hz. It moves the
+  /// centre of the pitch window; the width stays, so nothing is judged more
+  /// mildly.
+  final double tuningOffsetCents;
 }
 
 /// RAM ring of recent capture, on the capture clock. Samples pass a click-band
@@ -319,6 +325,7 @@ NoteJudgement judgeNote(NoteJudgeRequest r) {
     expectedMidi: midi,
     onsetIndex: attack,
     roomFloorDb: r.roomFloorDb,
+    tuningOffsetCents: c.tuningOffsetCents,
   );
   switch (v.verdict) {
     case NoteVerdict.correct:

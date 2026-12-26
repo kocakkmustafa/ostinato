@@ -2,6 +2,7 @@
 // on-device proof. The recording is temporary only; the retention flag, policy
 // and encrypted store were removed (B7). OST-024 (Ses): the practice screen
 // observes the app lifecycle for the own take (RecorderBackgroundGuard).
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
@@ -23,6 +24,7 @@ import 'package:ostinato_audio/ostinato_audio.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 import 'support/practice_host.dart';
+import 'support/pump_until.dart';
 
 AudioChunk _chunk(int n) => AudioChunk(
   samples: List<double>.filled(n, .5),
@@ -43,28 +45,49 @@ final class _Memory implements V1PracticeProgress {
 }
 
 final class _Pref implements OwnRecordingPreference {
+  /// The screen reads the setting after its sweep of old takes has ended.
+  final asked = Completer<void>();
   @override
-  Future<bool> read() async => true;
+  Future<bool> read() async {
+    if (!asked.isCompleted) asked.complete();
+    return true;
+  }
+
   @override
   Future<void> write(bool enabled) async {}
 }
 
-/// Positive proof: [f] must be gone within 2 s (the delete is async).
-Future<void> _goesAway(File f, String what) async {
+/// Positive proof: [f] must be gone within 2 s (the delete is async). The
+/// delete has several steps and needs a frame between them.
+Future<void> _goesAway(WidgetTester tester, File f, String what) async {
   final end = DateTime.now().add(const Duration(seconds: 2));
   while (f.existsSync()) {
     if (DateTime.now().isAfter(end)) fail('$what: ${f.path} was not deleted');
-    await Future<void>.delayed(const Duration(milliseconds: 10));
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 10)),
+    );
+    await tester.pump();
   }
 }
 
 /// Negative proof: [f] must still exist for the whole 300 ms window, long
 /// enough for an (unwanted) async delete to have run.
-Future<void> _staysThere(File f, String what) async {
+///
+/// A delete that did start is waited for, with the frames its steps need.
+Future<void> _staysThere(
+  WidgetTester tester,
+  OwnRecorder rec,
+  File f,
+  String what,
+) async {
+  await pumpUntilEvent(tester, rec.settled, '$what: file work ends');
   final end = DateTime.now().add(const Duration(milliseconds: 300));
   while (DateTime.now().isBefore(end)) {
     if (!f.existsSync()) fail('$what: ${f.path} was deleted');
-    await Future<void>.delayed(const Duration(milliseconds: 10));
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 10)),
+    );
+    await tester.pump();
   }
 }
 
@@ -197,6 +220,7 @@ void main() {
         requestMicrophonePermission: () async => PermissionStatus.granted,
       );
       final rec = recorder()..enabled = true;
+      final setting = _Pref();
       await tester.pumpWidget(
         practiceHost(
           PracticeLoopScreen(
@@ -206,7 +230,7 @@ void main() {
               ),
             ),
             progress: _Memory(),
-            ownRecordingPreference: _Pref(),
+            ownRecordingPreference: setting,
             controllerFactory: (score, tempo, criteria) =>
                 PracticeSessionController(
                   score: score,
@@ -220,6 +244,7 @@ void main() {
         ),
       );
       if (settle) {
+        await pumpUntilEvent(tester, setting.asked.future, 'the sweep');
         for (var i = 0; i < 25; i++) {
           await tester.runAsync(
             () => Future<void>.delayed(const Duration(milliseconds: 20)),
@@ -260,12 +285,12 @@ void main() {
           // (ii) observer registered: leaving the foreground deletes the
           // take; inactive and resumed do not.
           await lifecycle(tester, AppLifecycleState.inactive);
-          await tester.runAsync(() => _staysThere(take, 'inactive'));
+          await _staysThere(tester, rec, take, 'inactive');
           await lifecycle(tester, AppLifecycleState.resumed);
-          await tester.runAsync(() => _staysThere(take, 'resumed'));
+          await _staysThere(tester, rec, take, 'resumed');
           expect(rec.take, isNotNull);
           await lifecycle(tester, AppLifecycleState.paused);
-          await tester.runAsync(() => _goesAway(take, 'paused'));
+          await _goesAway(tester, take, 'paused');
           expect(rec.take, isNull);
           await lifecycle(tester, AppLifecycleState.resumed);
         },
@@ -282,17 +307,20 @@ void main() {
           recRef = rec;
           takeRef = take;
           await lifecycle(tester, AppLifecycleState.hidden);
-          await tester.runAsync(() => _goesAway(take, 'hidden'));
+          await _goesAway(tester, take, 'hidden');
           expect(rec.take, isNull);
+          // A hidden app draws no frames: the screen could not close.
+          await lifecycle(tester, AppLifecycleState.resumed);
         },
       );
+      expect(find.byType(PracticeLoopScreen), findsNothing);
       // withScreen unmounted the screen. A later paused event must neither
       // throw nor touch a recorder the screen no longer owns.
       recRef.enabled = true;
       recRef.add(_chunk(4800));
       takeRef = (await tester.runAsync<File?>(recRef.seal))!;
       tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
-      await tester.runAsync(() => _staysThere(takeRef, 'screen closed'));
+      await _staysThere(tester, recRef, takeRef, 'screen closed');
       tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
     });
   });

@@ -217,6 +217,7 @@ final class PracticeRunSummary {
     required this.timingCalibrated,
     required this.nextStep,
     required this.loudestDb,
+    required this.loudestInLineDb,
   });
 
   final List<NoteOutcome> outcomes;
@@ -244,6 +245,9 @@ final class PracticeRunSummary {
   /// Loudest block the microphone delivered in this run (dBFS); null when
   /// nobody measured it. Only [HeardCause] reads it; no note is judged by it.
   final double? loudestDb;
+
+  /// The same without the count-ins; null when nobody told them apart.
+  final double? loudestInLineDb;
 
   /// The step shown to the learner. On an unmeasured run (`!gate.eligible`)
   /// no loop / tempo / performance suggestion is made from partial data (it
@@ -288,6 +292,7 @@ final class PracticeRunSummary {
     bool timingCalibrated = false,
     List<int> notJudged = const [],
     double? loudestDb,
+    double? loudestInLineDb,
   }) {
     var c = 0, d = 0, u = 0;
     for (final o in outcomes) {
@@ -408,6 +413,7 @@ final class PracticeRunSummary {
       timingCalibrated: timingCalibrated,
       nextStep: next,
       loudestDb: loudestDb,
+      loudestInLineDb: loudestInLineDb,
     );
   }
 

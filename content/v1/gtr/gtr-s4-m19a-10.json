@@ -26,8 +26,8 @@
       "tr": "İki vuruşta da i ile m'yi sırayla kullan. Eli sabit tut; yalnız parmaklar hareket etsin."
     },
     {
-      "en": "Compare the loudness and the tone of the two groups yourself, with the self-check and the reference.",
-      "tr": "İki grubun gürlüğünü ve tonunu kontrol listesi ve referansla kendin karşılaştır."
+      "en": "Compare the loudness and the tone of the two groups yourself, by ear, with the self-check.",
+      "tr": "İki grubun gürlüğünü ve tonunu kontrol listesiyle, kulağınla kendin karşılaştır."
     }
   ],
   "referenceAudio": {
@@ -76,8 +76,8 @@
       "tr": "Serbest vuruşta parmağım bir sonraki tele değmeden üstünden geçti."
     },
     {
-      "en": "The rest-stroke notes sounded fuller than the free-stroke notes, as in the reference.",
-      "tr": "Dayanarak vuruş notaları, referanstaki gibi serbest vuruş notalarından daha dolgun duyuldu."
+      "en": "The rest-stroke notes sounded fuller than the free-stroke notes.",
+      "tr": "Dayanarak vuruş notaları serbest vuruş notalarından daha dolgun duyuldu."
     },
     {
       "en": "My hand stayed still and only the fingers moved.",
@@ -97,8 +97,8 @@
     },
     {
       "error": {
-        "en": "Couldn't hear.",
-        "tr": "Duyamadım."
+        "en": "The sound did not come through clearly.",
+        "tr": "Ses net duyulmadı."
       },
       "fix": {
         "en": "Find a quieter spot and keep the phone about an arm's length away.",

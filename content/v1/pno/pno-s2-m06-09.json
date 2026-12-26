@@ -75,7 +75,7 @@
   "selfCheck": [
     {
       "en": "The crossing note was as even as its neighbours.",
-      "tr": "Geçiş notası komşuları kadar eşitti."
+      "tr": "Parmak geçişindeki nota, komşuları kadar eşitti."
     },
     {
       "en": "Fingers 4 and 5 sounded as clear as fingers 1–3.",
@@ -86,8 +86,8 @@
       "tr": "Ne hızlandım ne de yavaşladım."
     },
     {
-      "en": "My line matched the reference at the slow tempo.",
-      "tr": "Dizim yavaş tempoda referansla aynıydı."
+      "en": "My line matched the reference.",
+      "tr": "Çaldıklarım referansla aynıydı."
     }
   ],
   "commonErrors": [
@@ -98,13 +98,13 @@
       },
       "fix": {
         "en": "The note after the crossing rushes. Give the crossing note its full beat. Loop bars 1–2 at ♩=60.",
-        "tr": "Geçişten sonraki nota acele ediyor. Geçiş notasına tam vuruşunu ver. 1–2. ölçüleri ♩=60'ta döngüle."
+        "tr": "Parmak geçişinden sonraki nota acele ediyor. Geçişteki notaya tam vuruşunu ver. 1–2. ölçüleri ♩=60'ta döngüle."
       }
     },
     {
       "error": {
-        "en": "Couldn't hear.",
-        "tr": "Duyamadım."
+        "en": "The sound did not come through clearly.",
+        "tr": "Ses net duyulmadı."
       },
       "fix": {
         "en": "Finger 5 pressed too lightly. Let it sink to the bottom of the key.",

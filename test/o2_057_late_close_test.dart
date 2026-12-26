@@ -53,11 +53,11 @@ final class _Slow {
   );
 
   /// A clip that ended while its close takes longer than the app waits.
-  Future<void> endClip() async {
-    final opened = await acquire();
+  Future<void> endClip(WidgetTester tester) async {
+    final opened = await _take(tester, acquire());
     expect(opened.status, PracticeAudioAcquireStatus.acquired);
     expect(
-      await lease.release(opened.ticket!),
+      await _take(tester, lease.release(opened.ticket!)),
       PracticeAudioReleaseStatus.blockedUnconfirmed,
     );
     expect(lease.phase, _blocked);
@@ -70,8 +70,29 @@ final class _Slow {
   );
 }
 
-Future<void> _wait([int ms = 150]) =>
-    Future<void>.delayed(Duration(milliseconds: ms));
+/// Time passes only here and in [_take], on the test's own clock. In real time
+/// a machine that stood still for a moment let the app's polls and the steps of
+/// the test overtake each other.
+Future<void> _wait(WidgetTester tester, [int ms = 150]) =>
+    tester.pump(Duration(milliseconds: ms));
+
+/// The answer of [result], with as much time as the app takes for it, in steps
+/// of 10 ms and at least one: shorter than the 20 ms between two polls.
+Future<T> _take<T>(WidgetTester tester, Future<T> result) async {
+  var done = false;
+  // Only looks whether it is there; an error comes out of the return below.
+  unawaited(
+    result.then<void>(
+      (_) => done = true,
+      onError: (Object _, StackTrace _) => done = true,
+    ),
+  );
+  for (var i = 0; i < 100 && !done; i++) {
+    await tester.pump(const Duration(milliseconds: 10));
+  }
+  expect(done, isTrue, reason: 'no answer after 1 s of the test clock');
+  return result;
+}
 
 /// The output side of ios/Runner/PracticeAudioArbiter.swift behind the real
 /// channel adapter: exact contexts, a revision for every change, and a retry
@@ -212,17 +233,26 @@ final class _Native {
     };
   }
 
-  Future<PracticeAudioTicket> play() async {
+  Future<PracticeAudioTicket> play(WidgetTester tester) async {
     // The app fences once when it is built; that also reads the first state.
-    expect(await fence(), PracticeAudioReleaseStatus.confirmedClosed);
-    await (lease.port as NativeAudioArbiterChannel).stageReference(
-      Float32List(1),
-      44100,
+    expect(
+      await _take(tester, fence()),
+      PracticeAudioReleaseStatus.confirmedClosed,
     );
-    final opened = await lease.acquire(
-      PracticeAudioSide.output,
-      context: lease.captureContext(),
-      assetId: 'ref-1',
+    await _take(
+      tester,
+      (lease.port as NativeAudioArbiterChannel).stageReference(
+        Float32List(1),
+        44100,
+      ),
+    );
+    final opened = await _take(
+      tester,
+      lease.acquire(
+        PracticeAudioSide.output,
+        context: lease.captureContext(),
+        assetId: 'ref-1',
+      ),
     );
     expect(opened.status, PracticeAudioAcquireStatus.acquired);
     return opened.ticket!;
@@ -234,13 +264,16 @@ final class _Native {
   ]) => lease.invalidateAndFence(reason);
 
   /// After it all, the next clip plays and the next screen opens.
-  Future<void> works() async {
+  Future<void> works(WidgetTester tester) async {
     expect(lease.phase, PracticeAudioLeasePhase.idle);
-    final ticket = await play();
+    final ticket = await play(tester);
     final closed = lease.release(ticket);
-    await _wait(30);
+    await _wait(tester, 30);
     finish();
-    expect(await closed, PracticeAudioReleaseStatus.confirmedClosed);
+    expect(
+      await _take(tester, closed),
+      PracticeAudioReleaseStatus.confirmedClosed,
+    );
   }
 }
 
@@ -262,132 +295,154 @@ class _PlaceState extends State<_Place> {
 
 void main() {
   group('lease', () {
-    test('a slow close clears by itself once native has closed', () async {
+    testWidgets('a slow close clears by itself once native has closed', (
+      tester,
+    ) async {
       final slow = _Slow();
-      await slow.endClip();
+      await slow.endClip(tester);
       var told = 0;
       slow.lease.onLateCloseEnded = () => ++told;
 
       // Nothing sounds while the old sound is still closing.
-      await _wait();
+      await _wait(tester);
       expect(slow.lease.closingLate, isTrue);
       expect(
-        (await slow.acquire()).status,
+        (await _take(tester, slow.acquire())).status,
         PracticeAudioAcquireStatus.blockedUnconfirmed,
       );
       expect(told, 0);
 
       final closes = slow.port.closeCalls;
       slow.closing = false;
-      await _wait();
+      await _wait(tester);
       expect(slow.lease.phase, PracticeAudioLeasePhase.idle);
       expect(slow.lease.closingLate, isFalse);
       expect(told, 1);
       expect(slow.port.closeCalls, closes, reason: 'it only reads');
 
       slow.closes = false;
-      final next = await slow.acquire();
+      final next = await _take(tester, slow.acquire());
       expect(next.status, PracticeAudioAcquireStatus.acquired);
       expect(
-        await slow.lease.release(next.ticket!),
+        await _take(tester, slow.lease.release(next.ticket!)),
         PracticeAudioReleaseStatus.confirmedClosed,
       );
     });
 
-    test('a slow close that fails after all waits for the learner', () async {
+    testWidgets('a slow close that fails after all waits for the learner', (
+      tester,
+    ) async {
       final slow = _Slow();
-      await slow.endClip();
+      await slow.endClip(tester);
       var told = 0;
       slow.lease.onLateCloseEnded = () => ++told;
       slow.port.requireExplicitRetryWithoutLeaseForTest();
       slow.closing = false;
-      await _wait();
+      await _wait(tester);
       expect(slow.lease.phase, _blocked);
       expect(slow.lease.closingLate, isFalse);
       expect(told, 1);
       expect(
-        await slow.lease.recover(),
+        await _take(tester, slow.lease.recover()),
         PracticeAudioReleaseStatus.confirmedClosed,
       );
     });
 
-    test('an unreadable state ends the waiting, not the block', () async {
+    testWidgets('an unreadable state ends the waiting, not the block', (
+      tester,
+    ) async {
       final slow = _Slow();
-      await slow.endClip();
+      await slow.endClip(tester);
       slow.port.clear = () async => throw StateError('no answer');
-      await _wait();
+      await _wait(tester);
       expect(slow.lease.closingLate, isFalse);
       slow
         ..port.clear = null
         ..closing = false
         ..closes = false;
-      await _wait();
+      await _wait(tester);
       expect(slow.lease.phase, _blocked);
       expect(
-        await slow.lease.recover(),
+        await _take(tester, slow.lease.recover()),
         PracticeAudioReleaseStatus.confirmedClosed,
       );
     });
 
-    test('another native owner is no proof for the slow close', () async {
+    testWidgets('another native owner is no proof for the slow close', (
+      tester,
+    ) async {
       final slow = _Slow();
-      await slow.endClip();
+      await slow.endClip(tester);
       slow.port.replaceEngineForTest();
       slow.closing = false;
-      await _wait();
+      await _wait(tester);
       expect(slow.lease.phase, _blocked);
       expect(slow.lease.closingLate, isFalse);
       slow.closes = false;
       expect(
-        await slow.lease.recover(),
+        await _take(tester, slow.lease.recover()),
         PracticeAudioReleaseStatus.blockedUnconfirmed,
       );
     });
 
-    test('a state that is read late is waited for, one at a time', () async {
+    testWidgets('a state that is read late is waited for, one at a time', (
+      tester,
+    ) async {
       final slow = _Slow();
-      await slow.endClip();
+      await slow.endClip(tester);
       final held = Completer<bool>();
       var reads = 0;
       slow.port.clear = () {
         ++reads;
         return held.future;
       };
-      await _wait(250);
+      await _wait(tester, 250);
       expect(reads, 1);
       expect(slow.lease.closingLate, isTrue);
       expect(
-        await slow.lease.recover(),
+        await _take(tester, slow.lease.recover()),
         PracticeAudioReleaseStatus.pendingNative,
       );
       slow.port.clear = null;
       slow.closing = false;
       held.complete(true);
-      await _wait();
+      await _wait(tester);
       expect(slow.lease.phase, PracticeAudioLeasePhase.idle);
     });
 
-    test('retry during a slow close waits for that close', () async {
+    testWidgets('retry during a slow close waits for that close', (
+      tester,
+    ) async {
       final slow = _Slow();
-      await slow.endClip();
+      await slow.endClip(tester);
       final closes = slow.port.closeCalls;
       expect(
-        await slow.lease.recover(),
+        await _take(tester, slow.lease.recover()),
         PracticeAudioReleaseStatus.blockedUnconfirmed,
       );
       final retry = slow.lease.recover();
       Timer(const Duration(milliseconds: 40), () => slow.closing = false);
-      expect(await retry, PracticeAudioReleaseStatus.confirmedClosed);
+      expect(
+        await _take(tester, retry),
+        PracticeAudioReleaseStatus.confirmedClosed,
+      );
       expect(slow.port.closeCalls, closes);
       expect(slow.lease.phase, PracticeAudioLeasePhase.idle);
+      // Two loops followed this close; the other one runs out as well.
+      await _wait(tester);
     });
 
-    test('one retry is enough when the closing takes its time', () async {
+    testWidgets('one retry is enough when the closing takes its time', (
+      tester,
+    ) async {
       final slow = _Slow()..closes = false;
       slow.port.requireExplicitRetryWithoutLeaseForTest();
       expect(
-        await slow.lease.invalidateAndFence(
-          PracticeAudioInvalidationReason.routeChange,
+        await _take(
+          tester,
+          slow.lease.invalidateAndFence(
+            PracticeAudioInvalidationReason.routeChange,
+          ),
         ),
         PracticeAudioReleaseStatus.blockedUnconfirmed,
       );
@@ -396,46 +451,62 @@ void main() {
       slow.closing = true;
       Timer(const Duration(milliseconds: 40), () => slow.closing = false);
       expect(
-        await slow.lease.recover(),
+        await _take(tester, slow.lease.recover()),
         PracticeAudioReleaseStatus.confirmedClosed,
       );
     });
 
-    test('a slow close behind a screen change clears by itself', () async {
+    testWidgets('a slow close behind a screen change clears by itself', (
+      tester,
+    ) async {
       final slow = _Slow();
-      expect((await slow.acquire()).ticket, isNotNull);
+      expect((await _take(tester, slow.acquire())).ticket, isNotNull);
       expect(
-        await slow.lease.invalidateAndFence(
-          PracticeAudioInvalidationReason.routeChange,
+        await _take(
+          tester,
+          slow.lease.invalidateAndFence(
+            PracticeAudioInvalidationReason.routeChange,
+          ),
         ),
         PracticeAudioReleaseStatus.blockedUnconfirmed,
       );
       // A second change while the first one is still closing.
       expect(
-        await slow.lease.invalidateAndFence(
-          PracticeAudioInvalidationReason.background,
+        await _take(
+          tester,
+          slow.lease.invalidateAndFence(
+            PracticeAudioInvalidationReason.background,
+          ),
         ),
         PracticeAudioReleaseStatus.blockedUnconfirmed,
       );
       expect(slow.lease.closingLate, isTrue);
       slow.closing = false;
-      await _wait();
+      await _wait(tester);
       expect(slow.lease.phase, PracticeAudioLeasePhase.idle);
     });
 
     // No slow phone needed: the clip has just ended, its close takes the usual
     // moment, and the learner is already on the way to the next screen.
-    test('a screen change during a quick close does not block', () async {
+    testWidgets('a screen change during a quick close does not block', (
+      tester,
+    ) async {
       final slow = _Slow();
-      final ticket = (await slow.acquire()).ticket!;
+      final ticket = (await _take(tester, slow.acquire())).ticket!;
       final closed = slow.lease.release(ticket);
-      await Future<void>.delayed(const Duration(milliseconds: 10));
+      await _wait(tester, 10);
       Timer(const Duration(milliseconds: 40), () => slow.closing = false);
       final fenced = slow.lease.invalidateAndFence(
         PracticeAudioInvalidationReason.routeChange,
       );
-      expect(await closed, PracticeAudioReleaseStatus.confirmedClosed);
-      expect(await fenced, PracticeAudioReleaseStatus.confirmedClosed);
+      expect(
+        await _take(tester, closed),
+        PracticeAudioReleaseStatus.confirmedClosed,
+      );
+      expect(
+        await _take(tester, fenced),
+        PracticeAudioReleaseStatus.confirmedClosed,
+      );
       expect(slow.lease.phase, PracticeAudioLeasePhase.idle);
     });
   });
@@ -443,88 +514,110 @@ void main() {
   group('with the real channel', () {
     TestWidgetsFlutterBinding.ensureInitialized();
 
-    test('a slow close clears by itself and the next clip plays', () async {
+    testWidgets('a slow close clears by itself and the next clip plays', (
+      tester,
+    ) async {
       final native = _Native();
-      final ticket = await native.play();
+      final ticket = await native.play(tester);
       expect(
-        await native.lease.release(ticket),
+        await _take(tester, native.lease.release(ticket)),
         PracticeAudioReleaseStatus.blockedUnconfirmed,
       );
       native.finish();
-      await _wait();
-      await native.works();
+      await _wait(tester);
+      await native.works(tester);
     });
 
-    test('to the background during a slow close: still only slow', () async {
+    testWidgets('to the background during a slow close: still only slow', (
+      tester,
+    ) async {
       final native = _Native();
-      final ticket = await native.play();
-      await native.lease.release(ticket);
+      final ticket = await native.play(tester);
+      await _take(tester, native.lease.release(ticket));
       native.background();
       expect(
-        await native.fence(PracticeAudioInvalidationReason.background),
+        await _take(
+          tester,
+          native.fence(PracticeAudioInvalidationReason.background),
+        ),
         PracticeAudioReleaseStatus.blockedUnconfirmed,
       );
       expect(native.lease.closingLate, isTrue);
       native.finish();
-      await _wait();
-      await native.works();
+      await _wait(tester);
+      await native.works(tester);
     });
 
-    test('to the background during a usual close: no block at all', () async {
+    testWidgets('to the background during a usual close: no block at all', (
+      tester,
+    ) async {
       final native = _Native();
-      final closed = native.lease.release(await native.play());
-      await _wait(10);
+      final closed = native.lease.release(await native.play(tester));
+      await _wait(tester, 10);
       native.background();
       final fenced = native.fence(PracticeAudioInvalidationReason.background);
-      await _wait(30);
+      await _wait(tester, 30);
       native.finish();
-      expect(await fenced, PracticeAudioReleaseStatus.confirmedClosed);
-      expect(await closed, PracticeAudioReleaseStatus.confirmedClosed);
-      await native.works();
+      expect(
+        await _take(tester, fenced),
+        PracticeAudioReleaseStatus.confirmedClosed,
+      );
+      expect(
+        await _take(tester, closed),
+        PracticeAudioReleaseStatus.confirmedClosed,
+      );
+      await native.works(tester);
     });
 
     for (final (name, ms, first) in [
       ('usual', 30, PracticeAudioReleaseStatus.confirmedClosed),
       ('slow', 180, PracticeAudioReleaseStatus.blockedUnconfirmed),
     ]) {
-      test('a stop that failed: one retry is enough, $name', () async {
+      testWidgets('a stop that failed: one retry is enough, $name', (
+        tester,
+      ) async {
         final native = _Native()..stopFails = true;
-        final closed = native.lease.release(await native.play());
-        await _wait(30);
+        final closed = native.lease.release(await native.play(tester));
+        await _wait(tester, 30);
         native.finish();
-        expect(await closed, PracticeAudioReleaseStatus.blockedUnconfirmed);
+        expect(
+          await _take(tester, closed),
+          PracticeAudioReleaseStatus.blockedUnconfirmed,
+        );
         expect(native.lease.closingLate, isFalse);
-        await _wait();
+        await _wait(tester);
         expect(native.lease.phase, _blocked, reason: 'waits for the learner');
         native.stopFails = false;
         final retry = native.lease.recover();
         Timer(Duration(milliseconds: ms), native.finish);
-        expect(await retry, first);
-        await _wait(250);
-        await native.works();
+        expect(await _take(tester, retry), first);
+        await _wait(tester, 250);
+        await native.works(tester);
       });
     }
 
-    test(
-      'a lost screen change: the retry frees the next one as well',
-      () async {
-        final native = _Native();
-        await native.play();
-        native.lost = 1;
-        expect(
-          await native.fence(),
-          PracticeAudioReleaseStatus.blockedUnconfirmed,
-        );
-        expect(native.lease.closingLate, isFalse);
-        native
-          ..background()
-          ..stop();
-        final retry = native.lease.recover();
-        Timer(const Duration(milliseconds: 40), native.finish);
-        expect(await retry, PracticeAudioReleaseStatus.confirmedClosed);
-        await native.works();
-      },
-    );
+    testWidgets('a lost screen change: the retry frees the next one as well', (
+      tester,
+    ) async {
+      final native = _Native();
+      await native.play(tester);
+      native.lost = 1;
+      expect(
+        await _take(tester, native.fence()),
+        PracticeAudioReleaseStatus.blockedUnconfirmed,
+      );
+      expect(native.lease.closingLate, isFalse);
+      native
+        ..background()
+        ..stop();
+      final retry = native.lease.recover();
+      Timer(const Duration(milliseconds: 40), native.finish);
+      expect(
+        await _take(tester, retry),
+        PracticeAudioReleaseStatus.confirmedClosed,
+      );
+      await native.works(tester);
+    });
   });
 
   group('app', () {
@@ -536,7 +629,9 @@ void main() {
     Future<void> shown(WidgetTester tester) async {
       for (var i = 0; i < 5; i++) {
         await tester.pump();
-        await tester.runAsync(() => _wait(10));
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 10)),
+        );
       }
       await tester.pump();
     }

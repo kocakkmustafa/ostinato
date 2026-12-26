@@ -55,7 +55,7 @@
     { "en": "I heard no gap of silence between the notes.", "tr": "Notalar arasında sessiz bir boşluk duymadım." },
     { "en": "Two notes never rang over each other.", "tr": "İki nota hiç üst üste çalmadı." },
     { "en": "The foot came up after the new note, not before it.", "tr": "Ayak yeni notadan önce değil, sonra kalktı." },
-    { "en": "My line matched the reference at the slow tempo.", "tr": "Dizim yavaş tempoda referansla aynıydı." }
+    { "en": "My line matched the reference.", "tr": "Çaldıklarım referansla aynıydı." }
   ],
   "commonErrors": [
     {

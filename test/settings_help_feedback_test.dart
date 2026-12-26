@@ -15,6 +15,7 @@ import 'package:ostinato/app/app_translation_catalog.dart';
 import 'package:ostinato/app/content.dart';
 import 'package:ostinato/app/cue_text.dart';
 import 'package:ostinato/app/design/app_scope.dart';
+import 'package:ostinato/app/legal_pages.dart';
 import 'package:ostinato/app/screens/settings_help_row.dart';
 import 'package:ostinato/app/screens/settings_screen.dart';
 
@@ -25,7 +26,8 @@ const _trLabel = 'Yardım ve geri bildirim';
 const _rowKey = Key('settings-help-feedback');
 const _failedKey = Key('settings-help-feedback-failed');
 final _enUri = Uri.parse('https://yulalab.com/en/support');
-final _trUri = Uri.parse('https://yulalab.com/tr/support');
+final _trUri = Uri.parse('https://yulalab.com/support');
+final _deUri = Uri.parse('https://yulalab.com/de/support');
 
 final class _MemoryPrefs implements AppLocalePreferences {
   String? tag;
@@ -107,16 +109,22 @@ void main() {
     cue = await CueTextResolver.load();
   });
 
-  test('supportPageUri: Turkish gets the Turkish page, all others English', () {
+  test('supportPageUri: each of the 14 languages gets its own page', () {
     expect(supportPageUri('tr'), _trUri);
     expect(supportedLanguageTags, hasLength(14));
     for (final tag in supportedLanguageTags) {
-      expect(supportPageUri(tag), tag == 'tr' ? _trUri : _enUri, reason: tag);
+      expect(
+        '${supportPageUri(tag)}',
+        tag == 'tr'
+            ? 'https://yulalab.com/support'
+            : 'https://yulalab.com/$tag/support',
+      );
     }
-    expect(supportPageUri('xx'), _enUri);
+    // A phone in a language the app does not have reads the English page.
+    expect(supportPageUri(canonicalLanguageTag(const Locale('nl'))), _enUri);
   });
 
-  for (final entry in {'en': _enUri, 'tr': _trUri}.entries) {
+  for (final entry in {'en': _enUri, 'tr': _trUri, 'de': _deUri}.entries) {
     testWidgets('row is in Settings without an account and opens the page '
         '[${entry.key}]', (t) async {
       final opened = <Uri>[];
@@ -170,7 +178,7 @@ void main() {
         expect(
           text,
           contains(
-            lang == 'tr' ? 'yulalab.com/tr/support' : 'yulalab.com/en/support',
+            lang == 'tr' ? 'yulalab.com/support' : 'yulalab.com/en/support',
           ),
         );
         expect(

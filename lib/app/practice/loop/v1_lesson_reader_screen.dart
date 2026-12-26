@@ -16,10 +16,13 @@ import '../../tuner/tuner_screen.dart' show openTuner;
 import '../../tuner/tunings.dart';
 import '../../design/ostinato_tokens.dart';
 import '../../midi/midi_keyboard_host.dart';
+import '../../drill/drill_sound.dart';
+import '../../piano/lesson_sounds.dart';
 import '../../piano/piano_copy.dart';
 import '../../piano/piano_reading_lines.dart';
 import '../../piano/piano_task.dart';
 import '../../piano/piano_task_screen.dart';
+import '../../piano/piano_tuning_screen.dart';
 import '../../retention/weekly_goal.dart';
 import '../../retention/weekly_goal_store.dart';
 import '../../screens/settings_copy.dart';
@@ -58,6 +61,7 @@ import 'practice_staff.dart';
 import 'practice_staff_strip.dart';
 import 'reference_listen.dart';
 import 'reference_listen_bar.dart';
+import 'sound_listen_bar.dart';
 import 'v1_practice_catalog.dart';
 import 'v1_course_catalog.dart';
 import 'v1_course_copy.dart';
@@ -79,6 +83,7 @@ class V1LessonReaderScreen extends StatefulWidget {
     this.existing,
     this.hasNextLesson = false,
     this.tuner,
+    this.port,
     this.testFlow,
     this.cameraSource,
     this.mirrorCamera,
@@ -96,6 +101,9 @@ class V1LessonReaderScreen extends StatefulWidget {
 
   /// Opens the tuner and returns today's check; defaults to [openTuner].
   final Future<TunerCheck?> Function(BuildContext context)? tuner;
+
+  /// Where the single notes play; defaults to the audio root above this page.
+  final ReferencePlaybackPort? Function(BuildContext context)? port;
 
   /// Section progress of test-flow checkpoints; defaults to the account's
   /// local store.
@@ -242,6 +250,17 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
           ),
         ),
       ),
+    );
+  }
+
+  /// O2-164: the lesson that measures how far the piano is from standard pitch.
+  late final bool _tunesPiano =
+      ostinatoPianoInBuild && _l.id == kPianoTuningLesson;
+
+  Future<void> _openPianoTuning() async {
+    if (!_tunesPiano) return;
+    await Navigator.of(context).push<void>(
+      MaterialPageRoute(builder: (_) => PianoTuningScreen(lesson: _l.lesson)),
     );
   }
 
@@ -466,6 +485,12 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
     final score = V1PracticeCatalog.scoreOf(_l.lesson);
     return score != null && score.hasPitches ? score : null;
   }();
+
+  /// O2-164: the single notes this page plays to compare with. A lesson that
+  /// has none shows no reference section and names no reference.
+  late final ({List<int> midis, DrillSound sound})? _noteRow = lessonNoteRow(
+    _l.lesson,
+  );
   late final ReferenceListenController _listen = ReferenceListenController();
 
   @override
@@ -625,8 +650,20 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
     }
   }
 
+  bool _tunerOpening = false;
+
   Future<void> _tune() async {
-    final check = await (widget.tuner ?? (c) => openTuner(c))(context);
+    if (_tunerOpening) return;
+    _tunerOpening = true;
+    final TunerCheck? check;
+    try {
+      // The strings of this page must not sound into the tuner.
+      if (_listen.busy) await _listen.stop();
+      if (!mounted || ModalRoute.of(context)?.isCurrent != true) return;
+      check = await (widget.tuner ?? (c) => openTuner(c))(context);
+    } finally {
+      _tunerOpening = false;
+    }
     if (!mounted) return;
     final tuned =
         check != null &&
@@ -648,6 +685,7 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
     _ when _voice != null => VoiceCopy.banner,
     _ when _voiceDrill => VoiceDrillCopy.banner,
     _ when _piano != null || _reads => PianoCopy.banner,
+    _ when _tunesPiano => PianoTuningCopy.banner,
     // Its on-screen questions pass this checkpoint; a tick opens nothing.
     _ when _l.passable => V1CourseCopy.bannerHeldDrill,
     _ when _singingAlternative => DrillCopy.bannerSingingAlternative,
@@ -673,7 +711,13 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
 
   UiCopy? get _reason => switch (_l.reason) {
     // Its banner says how the lesson runs; the others speak of a guitar line.
-    _ when _voice != null || _piano != null || _reads || _playedTest => null,
+    _
+        when _voice != null ||
+            _piano != null ||
+            _reads ||
+            _tunesPiano ||
+            _playedTest =>
+      null,
     V1PendingReason.chords => V1CourseCopy.reasonChords,
     V1PendingReason.pitchTrack => V1CourseCopy.reasonPitchTrack,
     V1PendingReason.piano => V1CourseCopy.reasonPianoNow(),
@@ -867,6 +911,17 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
                   label: Text(uiText(context, PianoCopy.open)),
                 ),
               ]),
+            if (_tunesPiano)
+              section(uiText(context, PianoTuningCopy.section), [
+                FilledButton.icon(
+                  key: const Key('v1-reader-piano-tuning'),
+                  onPressed: _saving
+                      ? null
+                      : () => unawaited(_openPianoTuning()),
+                  icon: const Icon(Icons.piano),
+                  label: Text(uiText(context, PianoTuningCopy.open)),
+                ),
+              ]),
             if (_hasTestFlow)
               section(uiText(context, TestFlowCopy.title), [
                 if (pianoTestRule(lesson) case final rule?)
@@ -966,33 +1021,37 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
                   label: Text(uiText(context, CameraLessonCopy.mirrorStart)),
                 ),
               ]),
-            if (lesson.referenceAudio.kinds.isNotEmpty &&
-                !_isTuner &&
-                _voice == null &&
-                _piano == null &&
-                !_reads &&
-                !_playedTest)
+            if (_noteRow case final row?)
               section(uiText(context, V1CourseCopy.readerReference), [
-                if (_referenceScore case final score?)
-                  ReferenceListenBar(
-                    key: const Key('v1-reader-reference'),
-                    controller: _listen,
-                    score: score,
-                    tempos: [
-                      _l.lesson.practice.tempo?.target ?? 60,
-                      _l.lesson.practice.tempo?.open ?? 60,
-                    ],
-                  )
-                else
-                  Text(
-                    uiText(context, V1CourseCopy.readerReferenceSoon),
-                    key: const Key('v1-reader-reference'),
-                    style: hankenText(
-                      size: OstinatoType.captionPlus,
-                      color: palette.textMuted,
-                      height: 1.4,
-                    ),
+                SoundListenBar(
+                  key: const Key('v1-reader-reference'),
+                  controller: _listen,
+                  sound: row.sound,
+                  port: widget.port,
+                  label: uiText(
+                    context,
+                    PianoTuningCopy.listen,
+                    values: {
+                      'v0': [
+                        for (final midi in row.midis)
+                          musicPitch(context, midiNoteName(midi)),
+                      ].join(', '),
+                    },
                   ),
+                ),
+              ])
+            else if (_referenceScore case final score?
+                when lesson.referenceAudio.kinds.isNotEmpty && !_isTuner)
+              section(uiText(context, V1CourseCopy.readerReference), [
+                ReferenceListenBar(
+                  key: const Key('v1-reader-reference'),
+                  controller: _listen,
+                  score: score,
+                  tempos: [
+                    _l.lesson.practice.tempo?.target ?? 60,
+                    _l.lesson.practice.tempo?.open ?? 60,
+                  ],
+                ),
               ]),
             // Nothing was judged on a page without a drill or test: offered,
             // not asked for. A drill or test part says it after a miss; the ear

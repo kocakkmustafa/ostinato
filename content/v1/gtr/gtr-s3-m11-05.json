@@ -51,7 +51,7 @@
   "selfCheck": [
     { "en": "Each group started on beat 1 or beat 3.", "tr": "Her grup 1. ya da 3. vuruşta başladı." },
     { "en": "The groups on the way down were as even as the groups on the way up.", "tr": "İnişteki gruplar çıkıştakiler kadar eşitti." },
-    { "en": "My line matched the reference at the slow tempo.", "tr": "Dizim yavaş tempoda referansla aynıydı." }
+    { "en": "My line matched the reference.", "tr": "Çaldıklarım referansla aynıydı." }
   ],
   "commonErrors": [
     {

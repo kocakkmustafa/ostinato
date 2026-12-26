@@ -55,7 +55,7 @@
     { "en": "My thumb stayed on C4 for C and F/C.", "tr": "Başparmağım C ve F/C'de Do4'te kaldı." },
     { "en": "My hand did not jump between chords.", "tr": "Elim akorlar arasında sıçramadı." },
     { "en": "I can say which note is lowest in F/C and in G/B.", "tr": "F/C ve G/B'de en pes notanın hangisi olduğunu söyleyebiliyorum." },
-    { "en": "My line matched the reference at the slow tempo.", "tr": "Dizim yavaş tempoda referansla aynıydı." }
+    { "en": "My line matched the reference.", "tr": "Çaldıklarım referansla aynıydı." }
   ],
   "commonErrors": [
     {

@@ -106,7 +106,7 @@ Ha tre modalità. In «Auto» suoni una corda a vuoto qualsiasi e l’accordator
 
 ## 17. Come contatto l’assistenza o segnalo un problema?
 
-Scrivi a support@yulalab.com. Nell’app puoi anche aprire le Impostazioni e toccare «Aiuto e feedback». Si apre la pagina di assistenza nel browser: https://yulalab.com/en/support. Nel messaggio scrivi il prodotto (Ostinato) e il passaggio in cui ti sei bloccato. Aggiungi la versione dell’app: si trova alla fine delle Impostazioni. Non inviare password, codici di verifica o documenti privati. Nell’app non c’è un modulo per il feedback.
+Scrivi a support@yulalab.com. Nell’app puoi anche aprire le Impostazioni e toccare «Aiuto e feedback». Si apre la pagina di assistenza nel browser: https://yulalab.com/it/support. Nel messaggio scrivi il prodotto (Ostinato) e il passaggio in cui ti sei bloccato. Aggiungi la versione dell’app: si trova alla fine delle Impostazioni. Non inviare password, codici di verifica o documenti privati. Nell’app non c’è un modulo per il feedback.
 
 ## 18. L’app invia segnalazioni di arresto anomalo?
 

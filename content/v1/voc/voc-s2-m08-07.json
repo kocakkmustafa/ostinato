@@ -81,14 +81,14 @@
       },
       "fix": {
         "en": "Make the other words lighter instead of pushing the stressed one.",
-        "tr": "Vurgulu sözcüğü itmek yerine diğer sözcükleri hafiflet."
+        "tr": "Vurgulu sözcüğü daha gür söylemek yerine diğer sözcükleri hafiflet."
       }
     },
     {
-      "error": { "en": "Couldn't hear.", "tr": "Duyamadım." },
+      "error": { "en": "The sound did not come through clearly.", "tr": "Ses net duyulmadı." },
       "fix": {
-        "en": "Sing a little closer to the phone instead of louder; a whispered line is hard to read.",
-        "tr": "Daha gür değil, telefona biraz daha yakın söyle; fısıltılı bir dizi zor okunur."
+        "en": "Sing a little closer to the phone instead of louder; the app can hardly hear a whispered line.",
+        "tr": "Daha gür değil, telefona biraz daha yakın söyle; uygulama fısıltıyla söylenen bir diziyi zor duyar."
       }
     }
   ],

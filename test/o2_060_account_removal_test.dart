@@ -133,6 +133,20 @@ class _Launch {
     }
   }
 
+  /// The sign-out has reached the server, which holds its answer.
+  Future<void> logoutAsked() async {
+    while (!server.calls.contains('logout')) {
+      await Future<void>.delayed(const Duration(milliseconds: 1));
+    }
+  }
+
+  /// The data stands aside under [name].
+  Future<void> movedTo(String name) async {
+    while (!Directory('${root.path}/accounts/$name').existsSync()) {
+      await Future<void>.delayed(const Duration(milliseconds: 1));
+    }
+  }
+
   static Future<_Launch> start(
     Directory root, {
     _Server? server,
@@ -473,6 +487,7 @@ void main() {
           signOut,
           throwsA(isA<MotionOperationUnknown>()),
         );
+        await launch.logoutAsked();
         await launch.settle();
         expect(launch.signedInAs, isNull);
         await launch.runtime.refreshIdentity();
@@ -549,8 +564,8 @@ void main() {
 
       final next = await _Launch.start(root);
       addTearDown(next.close);
-      expect(next.signedInAs, _alice);
       await next.firstReceipt();
+      expect(next.signedInAs, _alice);
       expect(next.receipts.value!.finished, isTrue);
       await _expectOnlyOthersLeft(root);
     });
@@ -579,6 +594,7 @@ void main() {
           sameSession: () => true,
         ),
       );
+      await launch.movedTo('$_alice.removing-1');
       await launch.settle();
       await launch.close();
       expect((await _all(root)).keys, contains('accounts/$_alice.removing-1'));
@@ -586,8 +602,8 @@ void main() {
       final next = await _Launch.start(root);
       addTearDown(next.close);
       await next.settle();
-      expect(next.signedInAs, isNull);
       await next.firstReceipt();
+      expect(next.signedInAs, isNull);
       await _expectOnlyOthersLeft(root);
       expect(next.receipts.value!.finished, isTrue);
     });
@@ -601,8 +617,8 @@ void main() {
       final next = await _Launch.start(root, server: server);
       addTearDown(next.close);
       await next.settle();
-      expect(next.signedInAs, isNull);
       await next.firstReceipt();
+      expect(next.signedInAs, isNull);
       await _expectOnlyOthersLeft(root);
     });
 

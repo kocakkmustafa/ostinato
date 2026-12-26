@@ -7,8 +7,8 @@
   },
   "explanation": [
     {
-      "en": "A warm-up is an easy start, not a test. Begin gently before the real work.",
-      "tr": "Isınma kolay bir başlangıçtır, sınav değil. Asıl çalışmadan önce yumuşakça başla."
+      "en": "A warm-up is an easy start. Begin gently before the real work and don't strain to make it perfect.",
+      "tr": "Isınma kolay bir başlangıçtır. Asıl çalışmadan önce yumuşakça başla; kusursuz olsun diye zorlama."
     },
     {
       "en": "Build a short order from what you know: settle and breathe, a gentle hum, lip-trill slides, then a small line such as 1-2-3-2-1 or the arpeggio 1-3-5-3-1. Keep it about five minutes.",
@@ -84,10 +84,10 @@
       }
     },
     {
-      "error": { "en": "Couldn't hear.", "tr": "Duyamadım." },
+      "error": { "en": "The sound did not come through clearly.", "tr": "Ses net duyulmadı." },
       "fix": {
-        "en": "Sing a little closer to the phone and hold the note longer; a breathy or very short sound is hard to read.",
-        "tr": "Telefona biraz daha yakın söyle ve notayı daha uzun tut; hışırtılı ya da çok kısa ses zor okunur."
+        "en": "Sing a little closer to the phone and hold the note longer; the app can hardly hear a breathy or very short sound.",
+        "tr": "Telefona biraz daha yakın söyle ve notayı daha uzun tut; uygulama hışırtılı ya da çok kısa bir sesi zor duyar."
       }
     }
   ],

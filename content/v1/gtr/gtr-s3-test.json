@@ -23,8 +23,8 @@
       "tr": "4. bölüm, blues: 12 ölçü shuffle eşlik, sonra 12 ölçü pentatonik cevap, ♩=90. 5. bölüm, armoni: 7'li akorlu 8 ölçü, sonra bir kapo görevi."
     },
     {
-      "en": "Choose new material for every attempt.",
-      "tr": "Her denemede yeni malzeme seç."
+      "en": "For every attempt, choose a new riff for part 1, a new piece for part 3 and new chords for part 5. The scale in part 2 and the 12-bar form in part 4 stay the same.",
+      "tr": "Her deneme için 1. bölüme yeni bir riff, 3. bölüme yeni bir parça, 5. bölüme yeni akorlar seç. 2. bölümün gamı ve 4. bölümün 12 ölçülük formu aynı kalır."
     }
   ],
   "referenceAudio": {
@@ -70,7 +70,7 @@
       }
     },
     {
-      "error": { "en": "Couldn't hear.", "tr": "Duyamadım." },
+      "error": { "en": "The sound did not come through clearly.", "tr": "Ses net duyulmadı." },
       "fix": {
         "en": "Find a quieter spot, keep the phone close and use headphones for the click.",
         "tr": "Daha sessiz bir yer bul, telefonu yakın tut ve klik için kulaklık kullan."

@@ -26,8 +26,8 @@
       "tr": "Yavaş başla. Tempoyu ancak yavaş olan geçtiğinde küçük adımlarla artır."
     },
     {
-      "en": "Each left-hand chord starts together with a right-hand note. So the measured run is the right hand alone, exactly as the line on screen; add the chords in a second run, which is not measured. The score and fingering on screen are an Ostinato edition, made from the Holle edition of about 1850.",
-      "tr": "Sol elin her akoru bir sağ el notasıyla birlikte başlar. Bu yüzden ölçülen çalış, ekrandaki dizi gibi, yalnız sağ eldir; akorları ölçülmeyen ikinci bir çalışta ekle. Ekrandaki nota ve parmak numaraları, yaklaşık 1850 tarihli Holle baskısından hazırlanan Ostinato düzenlemesidir."
+      "en": "Each left-hand chord starts together with a right-hand note. So the measured run is the right hand alone, exactly as the line on screen. The app does not show the chords. If you have the printed music, add them in a second run, which is not measured. The line on screen gives the notes by name, without a staff or finger numbers. It is an Ostinato edition, made from the Holle edition of about 1850.",
+      "tr": "Sol elin her akoru bir sağ el notasıyla birlikte başlar. Bu yüzden ölçülen çalış, ekrandaki dizi gibi, yalnız sağ eldir. Uygulama akorları göstermez. Elinde basılı nota varsa onları ölçülmeyen ikinci bir çalışta ekle. Ekrandaki dizi notaları adlarıyla verir; porte ve parmak numarası yoktur. Dizi, yaklaşık 1850 tarihli Holle baskısından hazırlanan Ostinato düzenlemesidir."
     }
   ],
   "referenceAudio": {
@@ -48,8 +48,8 @@
       "A3"
     ],
     "task": {
-      "en": "Run 1, measured: play the right hand alone, bars 1–16 without the repeats, eighth notes two per beat. Practise in two-bar sections at ♩=56, then play all 16 bars at ♩=80. Run 2, not measured: add the left hand, one held chord per bar.",
-      "tr": "1. çalış, ölçülür: sağ eli tek başına çal, 1–16. ölçüler, tekrarlar olmadan; sekizlikler vuruş başına iki tane. İki ölçülük bölümlerle ♩=56'da çalış, sonra 16 ölçünün tamamını ♩=80'de çal. 2. çalış, ölçülmez: sol eli ekle, her ölçüde tutulan bir akor."
+      "en": "Run 1, measured: play the right hand alone, bars 1–16 without the repeats, eighth notes two per beat. Practise in two-bar sections at ♩=56, then play all 16 bars at ♩=80. Run 2, not measured: if you have the printed music, add the left hand, one held chord per bar.",
+      "tr": "1. çalış, ölçülür: sağ eli tek başına çal, 1–16. ölçüler, tekrarlar olmadan; sekizlikler vuruş başına iki tane. İki ölçülük bölümlerle ♩=56'da çalış, sonra 16 ölçünün tamamını ♩=80'de çal. 2. çalış, ölçülmez: elinde basılı nota varsa sol eli ekle, her ölçüde tutulan bir akor."
     },
     "hands": {
       "right": "4/4: C5:e D5:e E5:e F5:e G5:q G5:q | G5:e F5:e E5:e D5:e C5:q E5:q | D5:e E5:e F5:e D5:e G5:q F5:q | E5:e F5:e G5:e E5:e C5:h | C5:e D5:e E5:e D5:e C5:e D5:e E5:e F5:e | G5:e F5:e E5:e D5:e C5:q E5:q | D5:e E5:e F5:e E5:e G5:e F5:e E5:e D5:e | C5:e E5:e G5:e E5:e C5:h | D5:e E5:e F5:e E5:e G5:e F5:e E5:e D5:e | E5:e F5:e G5:e E5:e C5:q C5:q | D5:e E5:e F5:e E5:e G5:e F5:e E5:e D5:e | E5:e F5:e G5:e E5:e C5:q C5:q | C5:e D5:e E5:e F5:e G5:e G5:e G5:e G5:e | G5:e F5:e E5:e D5:e C5:e D5:e E5:e C5:e | D5:e E5:e F5:e E5:e G5:e F5:e E5:e D5:e | C5:e E5:e G5:e E5:e C5:h"
@@ -85,7 +85,7 @@
     },
     {
       "en": "My line matched the reference at the slow tempo.",
-      "tr": "Dizim yavaş tempoda referansla aynıydı."
+      "tr": "Yavaş tempoda çaldıklarım referansla aynıydı."
     }
   ],
   "commonErrors": [
@@ -101,8 +101,8 @@
     },
     {
       "error": {
-        "en": "Couldn't hear.",
-        "tr": "Duyamadım."
+        "en": "The sound did not come through clearly.",
+        "tr": "Ses net duyulmadı."
       },
       "fix": {
         "en": "Soft fast notes are hard to separate. Play each note a little deeper into the key.",

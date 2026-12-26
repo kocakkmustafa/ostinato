@@ -64,7 +64,7 @@
       "fix": { "en": "Press with less force and do not push the string sideways. Measure again.", "tr": "Daha az kuvvetle bas ve teli yana itme. Yeniden ölç." }
     },
     {
-      "error": { "en": "Couldn't hear.", "tr": "Duyamadım." },
+      "error": { "en": "The sound did not come through clearly.", "tr": "Ses net duyulmadı." },
       "fix": { "en": "Let the open string ring alone for a second before fret 12; keep other strings quiet.", "tr": "12. perdeden önce açık tel bir saniye tek başına çınlasın; diğer telleri sessiz tut." }
     }
   ],

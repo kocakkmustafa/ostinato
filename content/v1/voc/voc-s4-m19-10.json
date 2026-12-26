@@ -15,7 +15,7 @@
     },
     {
       "en": "A whole lesson has a form: phrases that return, a middle part that moves away, and an ending. Map it before you sing: mark the phrases that repeat.",
-      "tr": "Bir dersin tamamının bir biçimi vardır: geri dönen cümleler, uzaklaşan bir orta bölüm ve bir bitiş. Söylemeden önce haritala: tekrar eden cümleleri işaretle."
+      "tr": "Bir dersin tamamının bir biçimi vardır: geri dönen cümleler, uzaklaşan bir orta bölüm ve bir bitiş. Söylemeden önce parçanın haritasını çıkar: tekrar eden cümleleri işaretle."
     },
     {
       "en": "Pace your energy. A whole lesson is longer than a passage; keep the sound easy in the first phrases so the last ones stay on pitch.",
@@ -23,7 +23,7 @@
     },
     {
       "en": "Breathe at the marks, and anywhere else you need to. Take an easy breath, not a big one. Shape each phrase toward its end and finish it gently.",
-      "tr": "İşaretli yerlerde ve ihtiyaç duyduğun her yerde nefes al. Büyük değil, rahat bir nefes al. Her cümleyi sonuna doğru biçimlendir ve yumuşakça bitir."
+      "tr": "İşaretli yerlerde ve ihtiyaç duyduğun her yerde nefes al. Büyük değil, rahat bir nefes al. Her cümleyi sonuna doğru taşı ve yumuşakça bitir."
     },
     {
       "en": "The app moves the lesson into your personal key. Sing on 'ah', or on 'oo' if 'ah' feels spread. If a phrase goes too high, leave it out or sing the whole phrase an octave lower.",
@@ -99,14 +99,14 @@
         "tr": "Doğru, ama nefesten sonra geç."
       },
       "fix": {
-        "en": "Take the breath from the time of the note before the mark, so the next phrase starts on its beat.",
-        "tr": "Nefesi işaretten önceki notanın süresinden al; böylece sonraki cümle kendi vuruşunda başlar."
+        "en": "If there is a rest at the mark, breathe in it. If there is none, take the breath from the time of the note before the mark, so the next phrase starts on its beat.",
+        "tr": "İşaretin yerinde sus varsa nefesi orada al. Sus yoksa nefesi işaretten önceki notanın süresinden al; böylece sonraki cümle kendi vuruşunda başlar."
       }
     },
     {
       "error": {
-        "en": "Couldn't hear.",
-        "tr": "Duyamadım."
+        "en": "The sound did not come through clearly.",
+        "tr": "Ses net duyulmadı."
       },
       "fix": {
         "en": "Find a quieter spot, keep the phone close and sing without headphones.",

@@ -78,7 +78,7 @@
   "selfCheck": [
     {
       "en": "The crossing note was as even as its neighbours.",
-      "tr": "Geçiş notası komşuları kadar eşitti."
+      "tr": "Parmak geçişindeki nota, komşuları kadar eşitti."
     },
     {
       "en": "My elbow moved sideways with the hand; it did not lift.",
@@ -89,8 +89,8 @@
       "tr": "Bileğim düz ve gevşek kaldı."
     },
     {
-      "en": "My line matched the reference at the slow tempo.",
-      "tr": "Dizim yavaş tempoda referansla aynıydı."
+      "en": "My line matched the reference.",
+      "tr": "Çaldıklarım referansla aynıydı."
     }
   ],
   "commonErrors": [
@@ -106,8 +106,8 @@
     },
     {
       "error": {
-        "en": "Couldn't hear.",
-        "tr": "Duyamadım."
+        "en": "The sound did not come through clearly.",
+        "tr": "Ses net duyulmadı."
       },
       "fix": {
         "en": "The top notes got too soft as the arm reached right. Keep the same weight all the way up to C6.",

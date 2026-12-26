@@ -28,14 +28,6 @@
     },
     {
       "file": "lib/app/practice/loop/v1_course_copy.dart",
-      "text": "Reference playback to compare with is not in this build yet. Use the task and the checklist."
-    },
-    {
-      "file": "lib/app/practice/loop/v1_course_copy.dart",
-      "text": "Karşılaştırma için referans çalma bu sürümde henüz yok. Görevi ve kontrol listesini kullan."
-    },
-    {
-      "file": "lib/app/practice/loop/v1_course_copy.dart",
       "text": "This checkpoint needs measurement, which is not in this build yet, so it cannot be passed now. Practise it and mark it as a self-check: the next module then opens, labelled not measured."
     },
     {

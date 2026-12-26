@@ -68,7 +68,7 @@
       }
     },
     {
-      "error": { "en": "Couldn't hear: the note dies during the release.", "tr": "Duyamadım: nota bırakma sırasında sönüyor." },
+      "error": { "en": "The note dies during the release.", "tr": "Nota bırakma sırasında sönüyor." },
       "fix": {
         "en": "Keep pressing into the fret while you release. Only the sideways push goes away.",
         "tr": "Bırakırken perdeye basmayı sürdür. Yalnız yana doğru itiş azalır."

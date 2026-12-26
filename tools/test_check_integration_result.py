@@ -852,10 +852,19 @@ class RepoWiringTest(unittest.TestCase):
         summary = gates[gates.index("if [ \"$awaiting\" -gt 0 ]"):]
         self.assertIn("run_evidence \"integration_test H1 sonucu", gates)
 
-        def summarize(*steps):
+        # git deposu olmayan geçici klasör: bu testin sonucu üzerinde koşulan dala bağlı kalmaz
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        (Path(temp.name) / "tools").mkdir()
+        shutil.copy(ROOT / "tools" / "check_release_version.py", Path(temp.name) / "tools")
+
+        def summarize(*steps, candidate="0", head=""):
+            env = {k: v for k, v in os.environ.items() if k not in ("GITHUB_REF_NAME", "GITHUB_HEAD_REF", "GITHUB_BASE_REF")}
+            env["OSTINATO_RELEASE_CANDIDATE"] = candidate
+            env["GITHUB_HEAD_REF"] = head
             script = ("set -uo pipefail\nSET=py; LIST=0; CI_MODE=1\n_in_set() { return 0; }\n"
                       + gates[start:end] + "\n".join(steps) + "\nprintf '\\n'\n" + summary)
-            done = subprocess.run(["bash", "-c", script], cwd=ROOT, capture_output=True, text=True, timeout=60)
+            done = subprocess.run(["bash", "-c", script], cwd=temp.name, capture_output=True, text=True, timeout=60, env=env)
             return done.returncode, done.stdout
 
         code, out = summarize("run_evidence 'kanıtsız' bash -c 'exit 3'")
@@ -864,6 +873,13 @@ class RepoWiringTest(unittest.TestCase):
         self.assertIn("⏳ 1 kapı KANIT BEKLİYOR", out)
         self.assertNotIn("TÜM KAPILAR YEŞİL", out, "kanıt beklerken 'tüm kapılar yeşil' denemez")
         self.assertNotIn("✅ kanıtsız", out)
+        # O2-116/K8: sürüm adayında aynı eksik dosya kırmızıdır; "okunamadı" (geçersiz değer) da aday sayılır
+        for value, head in (("1", ""), ("x", ""), ("0", "release/2.0.0")):
+            code, out = summarize("run_evidence 'kanıtsız' bash -c 'exit 3'", candidate=value, head=head)
+            self.assertEqual(code, 1, out)
+            self.assertIn("⛔ kanıtsız — SÜRÜM ADAYINDA KANIT YOK", out)
+        code, out = summarize("run_evidence 'yeşil' true", candidate="1")
+        self.assertEqual(code, 0, out)
         code, out = summarize("run_evidence 'yeşil' true")
         self.assertIn("✅ yeşil", out)
         self.assertIn("TÜM KAPILAR YEŞİL", out)

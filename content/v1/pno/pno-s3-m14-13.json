@@ -5,8 +5,8 @@
     "tr": "Sol minör Menuet (Anna Magdalena için Defter)"
   },
   "goal": {
-    "en": "Plays the right hand of the Minuet in G minor, BWV Anh. 115, from start to finish at ♩=80, then tries it with both hands.",
-    "tr": "Sol minör Menuet'in (BWV Anh. 115) sağ elini baştan sona ♩=80'de çalar, sonra iki elle dener."
+    "en": "Plays the right hand of the Minuet in G minor, BWV Anh. 115, from start to finish at ♩=80.",
+    "tr": "Sol minör Menuet'in (BWV Anh. 115) sağ elini baştan sona ♩=80'de çalar."
   },
   "explanation": [
     {
@@ -18,16 +18,16 @@
       "tr": "Sol minör ve 3/4'lüktür; 16'şar ölçülük iki yarısı vardır. Donanımda Si♭ ve Mi♭ bulunur. Ek işaretlere dikkat et: 17. ve 29. ölçülerde Mi♮, 27., 29. ve 31. ölçülerde Fa♯."
     },
     {
-      "en": "The right hand is measured. The left hand plays a slow bass line, mostly half and quarter notes with a few two-note chords. Add it in a second run; that run is not measured.",
-      "tr": "Sağ el ölçülür. Sol el, çoğunlukla ikilik ve dörtlüklerden oluşan, birkaç iki notalı akor içeren yavaş bir bas çizgisi çalar. Onu ikinci bir çalışta ekle; o çalış ölçülmez."
+      "en": "The right hand is measured. The left hand plays a slow bass line, mostly half and quarter notes with a few two-note chords. The app does not show it. If you have the printed music, add the left hand in a second run; that run is not measured.",
+      "tr": "Sağ el ölçülür. Sol el, çoğunlukla ikilik ve dörtlüklerden oluşan, birkaç iki notalı akor içeren yavaş bir bas çizgisi çalar. Uygulama bu partiyi göstermez. Elinde basılı nota varsa sol eli ikinci bir çalışta ekle; o çalış ölçülmez."
     },
     {
       "en": "Bar 31 has a quick figure: B♭4 as an eighth, then C5 and D5 as two sixteenths. Play it light and land on G4 on beat 2.",
       "tr": "31. ölçüde hızlı bir figür var: sekizlik Si♭4, ardından iki on altılık Do5 ve Re5. Hafif çal ve 2. vuruşta Sol4'e in."
     },
     {
-      "en": "Practise in two-bar sections at a slow tempo, then join them. The score on screen is the Ostinato engraving, made from a 1906 Munich edition; fingering and tempo are ours.",
-      "tr": "Önce yavaş tempoda iki ölçülük bölümlerle çalış, sonra birleştir. Ekrandaki nota, 1906 Münih baskısından hazırlanan Ostinato dizgisidir; parmak numaraları ve tempo bizimdir."
+      "en": "Practise in two-bar sections at a slow tempo, then join them. The line on screen gives the notes by name, without a staff or finger numbers. It is an Ostinato edition, made from a 1906 Munich edition; the tempo is ours.",
+      "tr": "Önce yavaş tempoda iki ölçülük bölümlerle çalış, sonra birleştir. Ekrandaki dizi notaları adlarıyla verir; porte ve parmak numarası yoktur. Dizi, 1906 Münih baskısından hazırlanan Ostinato düzenlemesidir; tempo bizimdir."
     }
   ],
   "referenceAudio": {
@@ -48,8 +48,8 @@
       "A3"
     ],
     "task": {
-      "en": "Run 1, measured: play the right hand alone with the click, first in two-bar sections, then bars 1–32 at ♩=80, without the repeats. Run 2, not measured: play the minuet with both hands from the score.",
-      "tr": "1. çalış, ölçülür: sağ eli klikle tek başına çal; önce iki ölçülük bölümlerle, sonra 1–32. ölçüleri tekrarlar olmadan ♩=80'de. 2. çalış, ölçülmez: menueti notadan iki elle çal."
+      "en": "Run 1, measured: play the right hand alone with the click, first in two-bar sections, then bars 1–32 at ♩=80, without the repeats. Run 2, not measured: if you have the printed music, play the minuet with both hands.",
+      "tr": "1. çalış, ölçülür: sağ eli klikle tek başına çal; önce iki ölçülük bölümlerle, sonra 1–32. ölçüleri tekrarlar olmadan ♩=80'de. 2. çalış, ölçülmez: elinde basılı nota varsa menueti iki elle çal."
     },
     "tempo": {
       "open": 80,
@@ -84,7 +84,7 @@
     },
     {
       "en": "My line matched the reference at the slow tempo.",
-      "tr": "Dizim yavaş tempoda referansla aynıydı."
+      "tr": "Yavaş tempoda çaldıklarım referansla aynıydı."
     }
   ],
   "commonErrors": [
@@ -100,8 +100,8 @@
     },
     {
       "error": {
-        "en": "Couldn't hear.",
-        "tr": "Duyamadım."
+        "en": "The sound did not come through clearly.",
+        "tr": "Ses net duyulmadı."
       },
       "fix": {
         "en": "Find a quieter spot and keep the phone about an arm's length away.",

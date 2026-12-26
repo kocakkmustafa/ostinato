@@ -22,6 +22,12 @@ const SURE_DIP: f64 = 0.02;
 /// Kat, ilk çukurun bu payından derin olmalıdır (Dart `_deeperShare`).
 const DEEPER_SHARE: f64 = 0.25;
 
+/// Gecikmenin bir bölümündeki çukur, derinliğin bu katına kadar eşdeğerdir (Dart `_equalShare`).
+const EQUAL_SHARE: f64 = 1.5;
+
+/// İlk çukurun bu payı kadar ardındaki daha derin çukur aynı periyottur (Dart `_besideReach`).
+const BESIDE_REACH: f64 = 0.1;
+
 /// Katın çukuru tam katın bu kadar çevresinde aranır (Dart `_multipleReach`).
 const MULTIPLE_REACH: f64 = 0.03;
 
@@ -39,7 +45,8 @@ pub struct YinConfig {
     /// Önselden bu kadar centten fazla uzak adaylar reddedilir.
     pub prior_tolerance_cents: f64,
     /// İlk çukur derin değilse 2 ve 3 katındaki çok daha derin çukur seçilir (O2-157).
-    /// Sayılar ilk ölçüldükleri kayıtlarda (vocadito 1.0) seçildi; o ölçüm onları kanıtlamaz.
+    /// Önce ilk çukurun hemen ardındaki en derin çukur alınır (parlak ünlülerin dalgacıkları).
+    /// Sayılar iki lisanslı kümenin bir kısım şarkıcısında seçildi, öteki kısmında gösterildi.
     /// Varsayılan kapalı; Dart'ta yalnız şan çizgisi açar, burada açan yoktur.
     pub deeper_multiple: bool,
 }
@@ -128,7 +135,12 @@ impl PitchSource for YinPitchSource {
             return Ok(reading(None, 0.0));
         };
         let tau = if cfg.deeper_multiple {
-            at_deeper_multiple(&cmnd, first, tau_max)
+            let tau = at_deeper_dip(&cmnd, first, tau_min, tau_max);
+            if tau == tau_max {
+                // Son gecikmede çukur olduğu görülemez; çoğunlukla ses `min_hz`den alçaktır.
+                return Ok(reading(None, 0.0));
+            }
+            tau
         } else {
             first
         };
@@ -224,6 +236,51 @@ fn depth_between_lags(cmnd: &[f64], tau: usize) -> f64 {
     } else {
         s1
     }
+}
+
+/// `lag` çukurunun hemen ardındaki en derin çukur, sonra eşdeğer en kısa bölümü, sonra katları
+/// (Dart `_atDeeperDip`).
+fn at_deeper_dip(cmnd: &[f64], lag: usize, tau_min: usize, tau_max: usize) -> usize {
+    let at = |t: usize| cmnd.get(t).copied().unwrap_or(f64::NAN);
+    let reach = (lag as f64 * (1.0 + BESIDE_REACH)).round() as usize;
+    let last = reach.min(tau_max.saturating_sub(1));
+    let mut first = lag;
+    for t in lag + 1..=last {
+        if at(t) < at(first) && at(t) <= at(t - 1) && at(t) <= at(t + 1) {
+            first = t;
+        }
+    }
+    at_deeper_multiple(cmnd, at_equal_part(cmnd, first, tau_min), tau_max)
+}
+
+/// Gecikmenin beşte biri ile yarısı arasında eşdeğer derinlikteki en kısa çukur; yoksa `first`
+/// (Dart `_atEqualPart`).
+fn at_equal_part(cmnd: &[f64], first: usize, tau_min: usize) -> usize {
+    let at = |t: usize| cmnd.get(t).copied().unwrap_or(f64::NAN);
+    let lag = parabolic_interpolation(cmnd, first);
+    // NaN da buradan geçmez (Dart'ta yuvarlanamazdı).
+    if !(lag > 0.0 && lag < cmnd.len() as f64) {
+        return first;
+    }
+    for part in [5.0_f64, 4.0, 3.0, 2.0] {
+        let middle = (lag / part).round() as usize;
+        let reach = ((middle as f64 * MULTIPLE_REACH).round() as usize).max(1);
+        let end = (middle + reach).min(cmnd.len().saturating_sub(2));
+        let mut best = middle.saturating_sub(reach).max(tau_min);
+        if best > end {
+            continue;
+        }
+        for t in best + 1..=end {
+            if at(t) < at(best) {
+                best = t;
+            }
+        }
+        let depth = at(best);
+        if depth < at(first) * EQUAL_SHARE && depth <= at(best - 1) && depth <= at(best + 1) {
+            return best;
+        }
+    }
+    first
 }
 
 /// 2 ya da 3 kat gecikmedeki çok daha derin çukur; yoksa `first`

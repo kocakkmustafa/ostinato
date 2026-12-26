@@ -63,7 +63,7 @@
   ],
   "commonErrors": [
     {
-      "error": { "en": "Couldn't hear.", "tr": "Duyamadım." },
+      "error": { "en": "The sound did not come through clearly.", "tr": "Ses net duyulmadı." },
       "fix": {
         "en": "A soft \"ng\" is quiet. Move the phone a little closer instead of singing louder.",
         "tr": "Yumuşak bir \"ng\" sessizdir. Daha yüksek söylemek yerine telefonu biraz yaklaştır."

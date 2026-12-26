@@ -79,9 +79,10 @@ fn off_is_the_default() {
 proptest! {
     #![proptest_config(ProptestConfig { cases: 48, failure_persistence: None, ..ProptestConfig::default() })]
 
-    /// Açıkken de hiçbir girdide panik yok; seçilen çukur ilkinden zayıf olamaz.
+    /// Açıkken de hiçbir girdide panik yok; seçilen çukur en çok eşdeğer payı (1,5 kat) kadar sığ olabilir;
+    /// perde yalnız kapalı okuma son gecikmedeyse (ya da seçilen aralık dışındaysa) düşer.
     #[test]
-    fn on_never_panics_and_never_takes_a_weaker_dip(
+    fn on_never_panics_and_never_takes_a_dip_weaker_than_the_equal_share(
         wild in proptest::collection::vec(proptest::num::f64::ANY, 0..700),
         tame in proptest::collection::vec(-1.0_f64..1.0, 0..700),
         sr in 1_i64..200_000,
@@ -91,6 +92,11 @@ proptest! {
         }).unwrap();
         let _ = make(true).analyze(&wild, sr, 0);
         let (off, on) = (make(false).analyze(&tame, sr, 0).unwrap(), make(true).analyze(&tame, sr, 0).unwrap());
-        prop_assert!(on.periodicity >= off.periodicity);
+        if on.f0_hz.is_none() && on.periodicity == 0.0 {
+            let last = (sr as f64 / YinConfig::default().min_hz).ceil().min((tame.len() / 2) as f64);
+            prop_assert!(off.f0_hz.is_none_or(|hz| hz == sr as f64 / last));
+        } else {
+            prop_assert!(1.0 - on.periodicity <= 1.5 * (1.0 - off.periodicity) + 1e-12);
+        }
     }
 }

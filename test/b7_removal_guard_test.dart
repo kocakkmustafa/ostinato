@@ -4,6 +4,7 @@
 // the take is deleted when the app leaves the foreground. What the user sees
 // stays as in 1.0.2: the own-recording card for everyone, the setting alone
 // decides, the footer is OwnRecordingCopy.practiceFooterOn.
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
@@ -30,6 +31,7 @@ import 'package:permission_handler/permission_handler.dart';
 
 import 'support/localized_widget_ready.dart';
 import 'support/practice_host.dart';
+import 'support/pump_until.dart';
 
 const _guardFile =
     'lib/app/practice/own_recording/recorder_background_guard.dart';
@@ -67,28 +69,50 @@ final class _Memory implements V1PracticeProgress {
 final class _Pref implements OwnRecordingPreference {
   _Pref(this.value);
   final bool value;
+
+  /// The screen reads the setting after its sweep of old takes has ended.
+  final asked = Completer<void>();
   @override
-  Future<bool> read() async => value;
+  Future<bool> read() async {
+    if (!asked.isCompleted) asked.complete();
+    return value;
+  }
+
   @override
   Future<void> write(bool enabled) async {}
 }
 
 /// Negative proof: [f] must still exist for the whole 300 ms window, long
 /// enough for an (unwanted) async delete to have run.
-Future<void> _staysThere(File f, String what) async {
+///
+/// A delete that did start is waited for, with the frames its steps need.
+Future<void> _staysThere(
+  WidgetTester tester,
+  OwnRecorder rec,
+  File f,
+  String what,
+) async {
+  await pumpUntilEvent(tester, rec.settled, '$what: file work ends');
   final end = DateTime.now().add(const Duration(milliseconds: 300));
   while (DateTime.now().isBefore(end)) {
     if (!f.existsSync()) fail('$what: ${f.path} was deleted');
-    await Future<void>.delayed(const Duration(milliseconds: 10));
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 10)),
+    );
+    await tester.pump();
   }
 }
 
-/// Positive proof: [f] must be gone within 2 s (the delete is async).
-Future<void> _goesAway(File f, String what) async {
+/// Positive proof: [f] must be gone within 2 s (the delete is async). The
+/// delete has several steps and needs a frame between them.
+Future<void> _goesAway(WidgetTester tester, File f, String what) async {
   final end = DateTime.now().add(const Duration(seconds: 2));
   while (f.existsSync()) {
     if (DateTime.now().isAfter(end)) fail('$what: ${f.path} was not deleted');
-    await Future<void>.delayed(const Duration(milliseconds: 10));
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 10)),
+    );
+    await tester.pump();
   }
 }
 
@@ -206,6 +230,7 @@ void main() {
         requestMicrophonePermission: () async => PermissionStatus.granted,
       );
       final rec = OwnRecorder(temporaryRoot: () async => tmp)..enabled = true;
+      final setting = _Pref(true);
       await tester.pumpWidget(
         practiceHost(
           PracticeLoopScreen(
@@ -215,7 +240,7 @@ void main() {
               ),
             ),
             progress: _Memory(),
-            ownRecordingPreference: _Pref(true),
+            ownRecordingPreference: setting,
             controllerFactory: (score, tempo, criteria) =>
                 PracticeSessionController(
                   score: score,
@@ -228,6 +253,7 @@ void main() {
           ),
         ),
       );
+      await pumpUntilEvent(tester, setting.asked.future, 'the sweep');
       for (var i = 0; i < 25; i++) {
         await tester.runAsync(
           () => Future<void>.delayed(const Duration(milliseconds: 20)),
@@ -260,17 +286,19 @@ void main() {
         take = await seed();
         expect(take.existsSync(), isTrue, reason: '$s: seeded');
         await lifecycle(s);
-        await tester.runAsync(() => _goesAway(take, 'guard on $s'));
+        await _goesAway(tester, take, 'guard on $s');
+        // The next take must not meet the end of this delete.
+        await pumpUntilEvent(tester, rec.settled, 'the end of the delete');
         expect(rec.take, isNull, reason: '$s');
         await lifecycle(AppLifecycleState.resumed);
       }
       // A permission dialog / notification shade (`inactive`) keeps it.
       take = await seed();
       await lifecycle(AppLifecycleState.inactive);
-      await tester.runAsync(() => _staysThere(take, 'inactive keeps the take'));
+      await _staysThere(tester, rec, take, 'inactive keeps the take');
       expect(rec.take, isNotNull);
       await lifecycle(AppLifecycleState.resumed);
-      await tester.runAsync(() => _staysThere(take, 'resumed keeps the take'));
+      await _staysThere(tester, rec, take, 'resumed keeps the take');
       expect(rec.take, isNotNull);
       await tester.pumpWidget(const SizedBox());
     });

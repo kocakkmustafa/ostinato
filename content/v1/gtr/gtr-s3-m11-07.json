@@ -51,7 +51,7 @@
   "selfCheck": [
     { "en": "I let the last note of each lick ring.", "tr": "Her lick'in son notasını çınlattım." },
     { "en": "I could hear which licks sound finished and which sound open.", "tr": "Hangi lick'lerin bitmiş, hangilerinin açık duyulduğunu duyabildim." },
-    { "en": "My line matched the reference at the slow tempo.", "tr": "Dizim yavaş tempoda referansla aynıydı." }
+    { "en": "My line matched the reference.", "tr": "Çaldıklarım referansla aynıydı." }
   ],
   "commonErrors": [
     {

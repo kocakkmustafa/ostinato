@@ -84,8 +84,8 @@
   "commonErrors": [
     {
       "error": {
-        "en": "Couldn't hear in the middle of the piece.",
-        "tr": "Parçanın ortasında duyamadım."
+        "en": "The app couldn't hear you in the middle of the piece.",
+        "tr": "Uygulama parçanın ortasında seni duyamadı."
       },
       "fix": {
         "en": "The line stopped there. Say the phrase order out loud once, then sing from the phrase before the gap to the end.",
@@ -104,8 +104,8 @@
     },
     {
       "error": {
-        "en": "Couldn't hear.",
-        "tr": "Duyamadım."
+        "en": "The sound did not come through clearly.",
+        "tr": "Ses net duyulmadı."
       },
       "fix": {
         "en": "Find a quieter spot, keep the phone close and sing without headphones.",

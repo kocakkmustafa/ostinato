@@ -1,6 +1,7 @@
 // O2-164: the page a person sees at the piano: what is in use, what happens
 // when it goes away, by what a result was judged and where the sound is from.
 // The judge is the real one; keyboard, radio and microphone are stand-ins.
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
@@ -9,11 +10,13 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ostinato/app/app_locale.dart';
 import 'package:ostinato/app/app_message_ids.dart';
 import 'package:ostinato/app/app_translation_catalog.dart';
+import 'package:ostinato/app/audio/audio_input_controller.dart';
 import 'package:ostinato/app/audio/mic_permission_gate.dart';
 import 'package:ostinato/app/curriculum/v1_lesson.dart';
 import 'package:ostinato/app/design/ostinato_theme.dart';
 import 'package:ostinato/app/midi/midi_keyboard_host.dart';
 import 'package:ostinato/app/piano/piano_copy.dart';
+import 'package:ostinato/app/piano/piano_task.dart';
 import 'package:ostinato/app/piano/piano_task_screen.dart';
 import 'package:ostinato/app/practice/loop/practice_judge.dart';
 import 'package:ostinato/app/practice/loop/practice_marks.dart';
@@ -21,11 +24,13 @@ import 'package:ostinato/app/practice/loop/practice_progress_store.dart';
 import 'package:ostinato/app/practice/loop/v1_course_catalog.dart';
 import 'package:ostinato/app/practice/loop/v1_course_copy.dart';
 import 'package:ostinato/app/practice/loop/v1_lesson_reader_screen.dart';
+import 'package:ostinato/src/rust/api.dart';
 import 'package:ostinato/src/rust/frb_generated.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 import 'support/localized_widget_ready.dart';
 import 'support/piano_rig.dart';
+import 'support/piano_tuning_rig.dart';
 
 Finder _key(String name) => find.byKey(Key(name));
 String _text(WidgetTester t, String key) => t.widget<Text>(_key(key)).data!;
@@ -454,6 +459,28 @@ void main() {
     await _close(t, rig);
   });
 
+  // The lessons speak of "bar 3" and "bar 8": the page counts the same bars.
+  for (final (id, pickup, last) in [
+    ('pno-s2-m08-11', true, 8),
+    ('pno-s1-m04-10', false, 8),
+    // It opens with a whole bar of rest.
+    ('pno-s1-m04-01', false, 4),
+  ]) {
+    testWidgets('$id: the bars have the numbers of the text', (t) async {
+      final rig = PianoRig(pianoLesson(id));
+      await _open(t, rig);
+      expect(
+        find.text(PianoCopy.pickup.$1),
+        pickup ? findsOneWidget : findsNothing,
+      );
+      String bar(int n) => PianoCopy.bar.$1.replaceAll('{v0}', '$n');
+      expect(find.text(bar(1)), findsOneWidget);
+      expect(find.text(bar(last)), findsOneWidget);
+      expect(find.text(bar(last + 1)), findsNothing);
+      await _close(t, rig);
+    });
+  }
+
   testWidgets('the judge does not load: that is said, nothing is offered', (
     t,
   ) async {
@@ -517,6 +544,70 @@ void main() {
     }
   });
 
+  test('the real microphone run judges by the value it is given', () {
+    final task = PianoTask.of(single())!;
+    final line = SingleKeyLine.of(task, task.schedule(judgeKeyRun))!;
+    for (final (tuning, cents) in [
+      (measuredTuning(-12), -12.0),
+      (measuredTuning(40), 40.0),
+      (null, 0.0),
+    ]) {
+      final audio = AudioInputController();
+      final session = pianoMicSession(line, task, audio, tuning);
+      expect(session.config.tuningOffsetCents, cents);
+      session.dispose();
+      unawaited(audio.dispose());
+    }
+  });
+
+  testWidgets('a measured piano: each run gets its value and says so', (
+    t,
+  ) async {
+    final rig = PianoRig(single(), keyboard: false);
+    await rig.phone.store.update((p) => p.withPianoTuning(measuredTuning(-12)));
+    await _open(t, rig);
+    await _tap(t, 'piano-start');
+    expect(rig.tunings, [-12]);
+    await _listenThrough(t, rig);
+    expect(
+      _text(t, 'piano-judged-by-tuning'),
+      'Judged by the measured pitch of your piano: '
+      '−12 cents from standard pitch.',
+    );
+    // Deleted meanwhile: the next run is judged by standard pitch.
+    await rig.phone.store.update((p) => p.withPianoTuning(null));
+    rig.heardUs = 0; // a new capture, a new clock
+    await _tap(t, 'piano-start');
+    expect(rig.tunings, [-12, null]);
+    await _listenThrough(t, rig);
+    expect(_key('piano-result'), findsOneWidget);
+    expect(_key('piano-judged-by-tuning'), findsNothing);
+    await _close(t, rig);
+  });
+
+  testWidgets('away while the phone is read: the older result stays gone', (
+    t,
+  ) async {
+    final store = HeldProfileStore();
+    final rig = PianoRig(single(), keyboard: false)..store = store;
+    await _open(t, rig);
+    await _tap(t, 'piano-start');
+    await _listenThrough(t, rig);
+    expect(_key('piano-result'), findsOneWidget);
+    store.hold = Completer<void>();
+    await _tap(t, 'piano-start');
+    t.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+    t.binding.handleAppLifecycleStateChanged(AppLifecycleState.hidden);
+    store.hold!.complete();
+    await _settle(t);
+    t.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+    t.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    await _settle(t);
+    expect(_key('piano-result'), findsNothing);
+    expect(_enabled(t, 'piano-start'), isTrue);
+    await _close(t, rig);
+  });
+
   testWidgets('the lesson opens the page; ticking it off stays the person\'s', (
     t,
   ) async {
@@ -536,7 +627,7 @@ void main() {
     await _settle(t);
     expect(find.text(PianoCopy.banner.$1), findsOneWidget);
     expect(find.text(V1CourseCopy.reasonPiano.$1), findsNothing);
-    expect(find.text(V1CourseCopy.readerReferenceSoon.$1), findsNothing);
+    expect(_key('v1-reader-reference'), findsNothing);
     expect(_key('v1-reader-mark-done'), findsOneWidget);
     await t.tap(_key('v1-reader-piano'));
     await _settle(t);

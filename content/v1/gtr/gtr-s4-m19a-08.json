@@ -54,7 +54,7 @@
   ],
   "commonErrors": [
     {
-      "error": { "en": "Couldn't hear the target note.", "tr": "Hedef notayı duyamadım." },
+      "error": { "en": "The target note was too quiet or not clear.", "tr": "Hedef nota çok hafifti ya da net değildi." },
       "fix": { "en": "Pressure dropped during the slide. Keep pressing until the target note rings.", "tr": "Kaydırma sırasında baskı düştü. Hedef nota çalana kadar basmayı sürdür." }
     },
     {

@@ -117,6 +117,13 @@ _TESTS_BY_CLASS = (
         "testAKeyboardDisconnectedInTheListIsLeftAlone",
         "testMidiInputReadsBluetoothOnlyWhenDartAsksForIt",
     )),
+    ("CaptureRouteReasonTests", (
+        "testNoticeOfTheOwnStartKeepsTheRecording",
+        "testRemovedDeviceEndsTheRecordingOnce",
+        "testNewDeviceAndEveryOtherReasonEndTheRecording",
+        "testNoticeWithoutAReasonEndsTheRecording",
+        "testOwnReasonWithAnotherInputOrNoneEndsTheRecording",
+    )),
     ("CameraSummaryFolderTests", (
         "testFolderIsCreatedAndLeftOutOfTheBackup",
     )),

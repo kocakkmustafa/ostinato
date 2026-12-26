@@ -51,7 +51,7 @@
   "selfCheck": [
     { "en": "I started each pair one scale step from the last pair.", "tr": "Her çifte bir önceki çiftten bir basamak ötede başladım." },
     { "en": "I played F♯ every time, never F.", "tr": "Her seferinde Fa♯ çaldım, hiç Fa çalmadım." },
-    { "en": "My line matched the reference at the slow tempo.", "tr": "Dizim yavaş tempoda referansla aynıydı." }
+    { "en": "My line matched the reference.", "tr": "Çaldıklarım referansla aynıydı." }
   ],
   "commonErrors": [
     {

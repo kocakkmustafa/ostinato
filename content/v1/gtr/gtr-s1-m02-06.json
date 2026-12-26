@@ -58,7 +58,7 @@
       }
     },
     {
-      "error": { "en": "Couldn't hear.", "tr": "Duyamadım." },
+      "error": { "en": "The sound did not come through clearly.", "tr": "Ses net duyulmadı." },
       "fix": {
         "en": "The upstroke misses the string. Let the pick tip pass through the string on the way up as well.",
         "tr": "Yukarı hareket teli ıskalıyor. Penanın ucu yukarı giderken de telin içinden geçsin."

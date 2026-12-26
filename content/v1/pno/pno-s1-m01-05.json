@@ -62,13 +62,13 @@
   "prerequisites": [],
   "selfCheck": [
     { "en": "Each finger stayed over its own key.", "tr": "Her parmak kendi tuşunun üstünde kaldı." },
-    { "en": "I released each key fully before the next one sounded.", "tr": "Bir sonraki tuş çalmadan önce her tuşu tamamen bıraktım." },
+    { "en": "I released each key as the next one began; only one key sounded at a time.", "tr": "Her tuşu bir sonraki başlarken bıraktım; aynı anda yalnız bir tuş duyuldu." },
     { "en": "My fingertip joints did not collapse.", "tr": "Parmak ucu eklemlerim içe çökmedi." },
     { "en": "My shoulders and wrists stayed loose.", "tr": "Omuzlarım ve bileklerim gevşek kaldı." }
   ],
   "commonErrors": [
     {
-      "error": { "en": "Couldn't hear.", "tr": "Duyamadım." },
+      "error": { "en": "The sound did not come through clearly.", "tr": "Ses net duyulmadı." },
       "fix": {
         "en": "The key did not reach the bottom. Let the weight of the arm press it, without squeezing.",
         "tr": "Tuş dibine kadar inmedi. Sıkmadan, kolun ağırlığıyla bastır."

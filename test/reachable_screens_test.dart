@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:motion_account/motion_account.dart';
 import 'package:motion_entitlements/motion_entitlements.dart';
+import 'package:ostinato/app/piano/lesson_sounds.dart' show kPianoTuningLesson;
 import 'package:ostinato/app/piano/piano_copy.dart';
 import 'package:ostinato/app/account_connection.dart';
 import 'package:ostinato/app/content.dart';
@@ -381,7 +382,9 @@ void main() {
     // O2-072: 25 → 26 (StageIntroScreen).
     // O2-078: still 26 (the setup check is removed, the summary is walked).
     // O2-158 and O2-164: 26 → 30 (three voice screens, the piano page).
-    const int floorAll = 30;
+    // O2-079 and the tuning check of O2-164: 30 → 33 (the bar that comes back,
+    // its run, the tuning check), as walked; no slack is left.
+    const int floorAll = 33;
     // OST-016 (2.0): 17 → 16. `ComingSoonInstrumentScreen` (voice/piano
     // "Coming soon" page) was no longer reachable with shipped data: exactly
     // one screen fewer. OST-224 deleted the screen; the floor is unchanged.
@@ -876,6 +879,32 @@ void main() {
       requireSubstance(t, 'PianoTask', PianoCopy.unavailable.$1);
     }
 
+    // (B3f) O2-164: the tuning check, by a REAL tap on the button of its own
+    // lesson. A release build does not have this way while the piano course is
+    // closed: `ostinatoPianoAvailable` keeps the button and the page out, and
+    // the lesson file is not in the package. What opens it: that switch
+    // together with the package steps in docs/openings/README.md.
+    await hostApp(
+      t,
+      V1LessonReaderScreen(
+        key: const ValueKey(kPianoTuningLesson),
+        lesson: V1CourseCatalog([
+          pianoLesson(kPianoTuningLesson),
+        ], course: 'pno').lessons.single,
+        checks: _NoChecks(),
+      ),
+    );
+    await waitFor(t, find.byKey(const Key('v1-reader-banner')));
+    const tuningButton = Key('v1-reader-piano-tuning');
+    if (await reveal(t, find.byKey(tuningButton)) &&
+        await tapIfPossible(t, find.byKey(tuningButton))) {
+      // Shown once the phone's memory has been read (real IO).
+      await waitFor(t, find.byKey(const Key('piano-tuning-saved')));
+      noteHost(t, '25 reader → piano tuning', 'PianoTuningScreen');
+      requireSubstance(t, 'PianoTuning', 'You play three keys');
+      requireSubstance(t, 'PianoTuning', PianoTuningCopy.none.$1);
+    }
+
     // (B4) Pratik sonucu — gerçek bir koşu gerekir: "Başla" → ses.
     // Mikrofonun yerine depodaki SAHTE yakalama kanalı konur (`Rig05f`);
     // sessiz bir koşu sonuna dek yürür ve ürünün KENDİ koşu-sonu yönlendirmesi
@@ -1131,6 +1160,8 @@ void main() {
       'VoicePartsScreen', 'VoiceDrillScreen',
       // O2-164: the piano line page, from the lesson page.
       'PianoTaskScreen',
+      // O2-164: the tuning check, from its own lesson page.
+      'PianoTuningScreen',
     };
     expect(
       handWritten.difference(candidates),

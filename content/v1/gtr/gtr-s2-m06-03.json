@@ -46,8 +46,8 @@
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "Level 2 timing, and beats 2 and 4 clearly stronger than beats 1 and 3. You judge the loudness by ear; the app does not measure it.",
-        "tr": "Seviye 2 zamanlama ölçütü; 2. ve 4. vuruş 1. ve 3. vuruştan belirgin biçimde daha güçlü. Gürlüğe kulağınla sen karar verirsin; uygulama onu ölçmez."
+        "en": "Your notes must be close enough to the click to meet the Level 2 timing criteria, and beats 2 and 4 must be clearly stronger than beats 1 and 3. You judge the loudness by ear; the app does not measure it.",
+        "tr": "Çaldığın notalar, Seviye 2 zamanlama ölçütünü karşılayacak kadar kliğe yakın olmalı; 2. ve 4. vuruş da 1. ve 3. vuruştan belirgin biçimde daha güçlü olmalı. Gürlüğe kulağınla sen karar verirsin; uygulama onu ölçmez."
       }
     }
   },
@@ -57,7 +57,7 @@
   "selfCheck": [
     { "en": "Beats 2 and 4 stood out clearly.", "tr": "2. ve 4. vuruş belirgin biçimde öne çıktı." },
     { "en": "I did not speed up or slow down.", "tr": "Ne hızlandım ne de yavaşladım." },
-    { "en": "My strumming matched the reference at the slow tempo.", "tr": "Vuruşum yavaş tempoda referansla aynıydı." }
+    { "en": "My strumming matched the reference.", "tr": "Vuruşum referansla aynıydı." }
   ],
   "commonErrors": [
     {

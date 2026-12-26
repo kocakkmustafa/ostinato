@@ -46,8 +46,8 @@
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "Level 2 timing, and the sound stops fully at each rest. You judge the stop by ear; the app does not measure it.",
-        "tr": "Seviye 2 zamanlama ölçütü; her susta ses tamamen kesilir. Susturmaya kulağınla sen karar verirsin; uygulama onu ölçmez."
+        "en": "Your notes must be close enough to the click to meet the Level 2 timing criteria, and the sound must stop fully at each rest. You judge the stop by ear; the app does not measure it.",
+        "tr": "Çaldığın notalar, Seviye 2 zamanlama ölçütünü karşılayacak kadar kliğe yakın olmalı; her susta da ses tamamen kesilmeli. Susturmaya kulağınla sen karar verirsin; uygulama onu ölçmez."
       }
     }
   },
@@ -57,7 +57,7 @@
   "selfCheck": [
     { "en": "No string kept ringing into a rest.", "tr": "Hiçbir tel susun içine taşmadı." },
     { "en": "I kept counting through the rests.", "tr": "Suslarda da saymayı sürdürdüm." },
-    { "en": "My strumming matched the reference at the slow tempo.", "tr": "Vuruşum yavaş tempoda referansla aynıydı." }
+    { "en": "My strumming matched the reference.", "tr": "Vuruşum referansla aynıydı." }
   ],
   "commonErrors": [
     {

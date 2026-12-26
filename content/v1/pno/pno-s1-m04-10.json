@@ -19,8 +19,8 @@
       "tr": "Sol elin hemen her notası bir sağ el notasıyla birlikte başlar. Bu yüzden ölçülen çalış yalnız sağ eldir, ekrandaki dizi gibi. Sonra sol eli ölçülmeyen ikinci bir çalışta ekle."
     },
     {
-      "en": "Practise in two-bar sections at a slow tempo, then join them. The score and fingering on screen are an Ostinato edition, made from Türk's 1797 second edition.",
-      "tr": "Önce yavaş tempoda iki ölçülük bölümlerle çalış, sonra birleştir. Ekrandaki nota ve parmak numaraları, Türk'ün 1797 tarihli ikinci baskısından hazırlanan Ostinato düzenlemesidir."
+      "en": "Practise in two-bar sections at a slow tempo, then join them. The line on screen gives the notes by name, without a staff or finger numbers. It is an Ostinato edition, made from Türk's 1797 second edition.",
+      "tr": "Önce yavaş tempoda iki ölçülük bölümlerle çalış, sonra birleştir. Ekrandaki dizi notaları adlarıyla verir; porte ve parmak numarası yoktur. Dizi, Türk'ün 1797 tarihli ikinci baskısından hazırlanan Ostinato düzenlemesidir."
     }
   ],
   "referenceAudio": {
@@ -50,7 +50,7 @@
   "selfCheck": [
     { "en": "I kept going after a slip.", "tr": "Bir hatadan sonra devam ettim." },
     { "en": "I did not speed up or slow down.", "tr": "Ne hızlandım ne de yavaşladım." },
-    { "en": "My line matched the reference at the slow tempo.", "tr": "Dizim yavaş tempoda referansla aynıydı." }
+    { "en": "My line matched the reference at the slow tempo.", "tr": "Yavaş tempoda çaldıklarım referansla aynıydı." }
   ],
   "commonErrors": [
     {
@@ -61,7 +61,7 @@
       }
     },
     {
-      "error": { "en": "Couldn't hear.", "tr": "Duyamadım." },
+      "error": { "en": "The sound did not come through clearly.", "tr": "Ses net duyulmadı." },
       "fix": {
         "en": "Find a quieter spot and keep the phone about an arm's length away.",
         "tr": "Daha sessiz bir yer bul ve telefonu yaklaşık bir kol boyu uzakta tut."

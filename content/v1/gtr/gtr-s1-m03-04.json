@@ -53,7 +53,7 @@
   "selfCheck": [
     { "en": "I kept counting through the rests.", "tr": "Suslarda da saymayı sürdürdüm." },
     { "en": "The string was silent on beats 2 and 4.", "tr": "Tel 2. ve 4. vuruşta sessizdi." },
-    { "en": "My line matched the reference at the slow tempo.", "tr": "Dizim yavaş tempoda referansla aynıydı." }
+    { "en": "My line matched the reference at the slow tempo.", "tr": "Yavaş tempoda çaldıklarım referansla aynıydı." }
   ],
   "commonErrors": [
     {
