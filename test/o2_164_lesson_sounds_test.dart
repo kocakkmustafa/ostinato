@@ -166,6 +166,35 @@ void main() {
     expect(silent, _elsewhere);
   });
 
+  test(
+    'a piano lesson promises no score and no hand the app does not show',
+    () {
+      final score = <String>{}, hand = <String>{};
+      for (final f in Directory('content/v1/pno').listSync()) {
+        if (f is! File || !f.path.endsWith('.json')) continue;
+        final l = V1Lesson.decode(f.readAsBytesSync());
+        for (final x in [l.goal.en, ..._texts(l)]) {
+          if (RegExp('score( and fingering)? on screen').hasMatch(x)) {
+            score.add(l.id);
+          }
+        }
+        // The second hand is on no page: the task names its notes, or asks for
+        // it only from printed music.
+        final task = l.practice.task.en;
+        final second = task.split('Run 2, not measured:');
+        if (second.length == 2 &&
+            RegExp('both hands|left hand').hasMatch(second.last) &&
+            !second.last.contains('if you have the printed music') &&
+            !second.last.contains('If you have the printed music') &&
+            !RegExp(r'\b[A-G][2-4]\b').hasMatch(second.last)) {
+          hand.add(l.id);
+        }
+      }
+      expect(score, isEmpty);
+      expect(hand, isEmpty);
+    },
+  );
+
   test('the notes of a row are the ones the lesson names', () {
     expect(lessonNoteRow(_lesson('pno-s1-m01-04'))!.midis, [48, 60, 72]);
     expect(lessonNoteRow(_lesson('pno-s1-m01-03'))!.midis, [

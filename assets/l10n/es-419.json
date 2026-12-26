@@ -2858,7 +2858,7 @@
 "546db99040dde2ec":"Se oyó. Sigue presionando la tecla.",
 "e80d57bdbcc5b8bc":"No se oyó con claridad. Toca solo esta tecla, con firmeza, y mantenla presionada.",
 "f29593a9f00a51b4":"Esa fue una nota diferente. Busca {v0} y tócala de nuevo. Si es la tecla correcta, tu piano está lejos de la altura estándar.",
-"df1ca76e351375ac":"{v0}: {v1} cents respecto del estándar",
+"df1ca76e351375ac":"{v0}: {v1} cents respecto de la altura estándar",
 "c14554f1be21f685":"Se leyeron las tres teclas. El valor está guardado.",
 "33da1a4c9026e4ea":"Las tres teclas difieren demasiado entre sí para un solo valor, así que no se guardó ninguno. Un afinador de pianos puede solucionarlo.",
 "fc940c8e88a8d4f1":"Tu piano está a más de {v0} cents de la altura estándar. Es demasiado para reconocer una tecla con seguridad, así que no se guardó ningún valor. Un afinador de pianos puede solucionarlo.",
