@@ -52,6 +52,8 @@ content/ui/settings.json 26
 
 content/ui/stage-intro.json 3
 
+content/ui/stage-metronome.json 3
+
 content/ui/tempo-ladder.json 11
 
 content/ui/test-flow.json 20

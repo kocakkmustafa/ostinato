@@ -105,8 +105,9 @@ class PracticeAudioArbiterTest {
   private class StagedFactory(val port: OutputPort) : PracticeAudioArbiter.StagedOutputFactory {
     var stagedId: String? = null
     val created = mutableListOf<String>()
-    override fun stage(samples: FloatArray, sampleRate: Int): String =
-      "ref-${samples.size}-$sampleRate".also { stagedId = it }
+    var loop: Boolean? = null
+    override fun stage(samples: FloatArray, sampleRate: Int, loop: Boolean): String =
+      "ref-${samples.size}-$sampleRate".also { stagedId = it; this.loop = loop }
     override fun isStaged(assetId: String) = stagedId == assetId
     override fun create(assetId: String) = port.also { created += assetId }
   }
@@ -1496,8 +1497,13 @@ class PracticeAudioArbiterTest {
     expectCode("bad_args") { stage(FloatArray(48_000 * 90 + 1), 48_000) }
     expectCode("bad_args") { stage(FloatArray(44_100 * 90 + 1), 44_100) }
     assertEquals("ref-3969000-44100", stage(FloatArray(44_100 * 90), 44_100)["assetId"])
+    // The metronome: the same way, repeated until it is stopped (O2-072).
+    h.arbiter.stageReference(owner, owner.ownerToken, owner.engineGeneration,
+      floatArrayOf(.1f), 48_000, loop = true)
+    assertEquals(true, h.stagedFactory!!.loop)
     val id = stage(floatArrayOf(0f, .25f, -.25f), 48_000)["assetId"] as String
     assertEquals("ref-3-48000", id)
+    assertEquals(false, h.stagedFactory!!.loop)
 
     val permit = h.reserve(owner, a, "output")
     val unknown = OutputReply().also {

@@ -12588,6 +12588,9 @@
 "557018bd8ceb1831":"The right hand is measured. The left hand plays a slow bass line, mostly half and quarter notes with a few two-note chords. The app does not show it. If you have the printed music, add the left hand in a second run; that run is not measured.",
 "1fa34da8d008eac0":"Run 1, measured: play the right hand alone with the click, first in two-bar sections, then bars 1–32 at ♩=80, without the repeats. Run 2, not measured: if you have the printed music, play the minuet with both hands.",
 "ee4f10439f0b2d04":"Practise in four-bar sections at a slow tempo, then join them. Bars 17–24 repeat bars 1–8. The line on screen gives the notes by name, without a staff or finger numbers. It is an Ostinato edition, made from the 1895 Peters edition.",
-"b3403d10b72bb132":"The join between two phrases keeps breaking. The breath points are marked, but the end of the first phrase is not secure."
+"b3403d10b72bb132":"The join between two phrases keeps breaking. The breath points are marked, but the end of the first phrase is not secure.",
+"d7cf03f618aa6166":"Start the metronome",
+"329bec735f58c798":"Stop the metronome",
+"a194b2294e2e3e52":"The metronome can’t play right now. Stop other audio and try again."
 }
 }

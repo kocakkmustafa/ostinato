@@ -9,14 +9,16 @@ import android.media.AudioTrack
 import android.os.Build
 
 /** FK1 production output: one staged mono PCM buffer, played once through
- * a static [AudioTrack] with transient media focus. No file, URL or recording.
+ * a static [AudioTrack] with transient media focus, or repeated by the track
+ * itself until it is stopped (the metronome). No file, URL or recording.
  *
  * A static track lives in the memory that the audio server gives one app: 8 MiB
  * on a phone with 2 to 3 GB, 4 MiB below that (`AudioFlinger::setLowRamDevice`).
  * With 16-bit samples 90 seconds take 7.6 MiB; as floats they would take twice
  * that. A phone that gives less refuses the clip, and the screen says so. */
 internal class ReferenceOutputFactory : PracticeAudioArbiter.StagedOutputFactory {
-  private class Staged(val id: String, val samples: FloatArray, val sampleRate: Int)
+  private class Staged(val id: String, val samples: FloatArray, val sampleRate: Int,
+                       val loop: Boolean)
 
   @Volatile private var appContext: Context? = null
   private var staged: Staged? = null
@@ -24,9 +26,9 @@ internal class ReferenceOutputFactory : PracticeAudioArbiter.StagedOutputFactory
 
   fun attach(context: Context) { appContext = context.applicationContext }
 
-  @Synchronized override fun stage(samples: FloatArray, sampleRate: Int): String {
+  @Synchronized override fun stage(samples: FloatArray, sampleRate: Int, loop: Boolean): String {
     val id = "ref-${++serial}"
-    staged = Staged(id, samples, sampleRate)
+    staged = Staged(id, samples, sampleRate, loop)
     return id
   }
 
@@ -37,7 +39,7 @@ internal class ReferenceOutputFactory : PracticeAudioArbiter.StagedOutputFactory
     check(buffer != null && buffer.id == assetId) { "reference not staged" }
     val audio = appContext?.getSystemService(AudioManager::class.java)
       ?: error("audio service unavailable")
-    return ReferenceOutputPort(audio, buffer.samples, buffer.sampleRate)
+    return ReferenceOutputPort(audio, buffer.samples, buffer.sampleRate, buffer.loop)
   }
 }
 
@@ -49,6 +51,7 @@ private class ReferenceOutputPort(
   private val audio: AudioManager,
   private val samples: FloatArray,
   private val sampleRate: Int,
+  private val loop: Boolean,
 ) : PracticeAudioArbiter.OutputPort {
   private val attributes = AudioAttributes.Builder()
     .setUsage(AudioAttributes.USAGE_MEDIA)
@@ -81,6 +84,10 @@ private class ReferenceOutputPort(
       track = created
       check(created.write(pcm, 0, pcm.size, AudioTrack.WRITE_BLOCKING) == pcm.size) {
         "reference write failed"
+      }
+      // Mono: one sample is one frame.
+      check(!loop || created.setLoopPoints(0, pcm.size, -1) == AudioTrack.SUCCESS) {
+        "reference loop failed"
       }
       created.play()
     } catch (failure: Throwable) {

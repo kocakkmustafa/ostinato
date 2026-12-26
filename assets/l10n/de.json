@@ -2876,6 +2876,9 @@
 "9d24d59c6c4a8d74":"Das Swing-Verhältnis gibt an, wie viel vom Schlag die erste Achtel einnimmt. Gerade sind 50 %; das Triolen-Feeling liegt bei etwa 67 %. Strebe das Triolen-Feeling nach Gehör an.",
 "8df10255e63fe9b0":"Der zweite Ton war zu leise oder nicht klar.",
 "4b13b4c534c09d9e":"Der Klang war nicht klar zu hören.",
-"b3403d10b72bb132":"Der Übergang zwischen zwei Phrasen reißt immer wieder ab. Die Atempunkte sind markiert, aber das Ende der ersten Phrase sitzt nicht sicher."
+"b3403d10b72bb132":"Der Übergang zwischen zwei Phrasen reißt immer wieder ab. Die Atempunkte sind markiert, aber das Ende der ersten Phrase sitzt nicht sicher.",
+"d7cf03f618aa6166":"Metronom starten",
+"329bec735f58c798":"Metronom stoppen",
+"a194b2294e2e3e52":"Das Metronom kann gerade nicht abgespielt werden. Beende andere Audiowiedergabe und versuche es erneut."
 }
 }

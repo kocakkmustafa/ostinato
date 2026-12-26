@@ -24,6 +24,17 @@ abstract interface class ReferencePlaybackPort {
   Future<void> release(PracticeAudioTicket ticket);
 }
 
+/// O2-072: a port that can also repeat a clip until it is released.
+abstract interface class LoopingPlaybackPort implements ReferencePlaybackPort {
+  Future<String?> stageLoop(Float32List samples, int sampleRate);
+
+  /// False once native has closed it on its own. Only reads.
+  Future<bool> stillPlaying(PracticeAudioTicket ticket);
+}
+
+/// [ReferenceListenController.tag] of the stage's metronome (O2-072).
+const Object metronomeTag = 'metronome';
+
 /// Sample rate of the synthesized line; the native mixer resamples.
 const int kReferenceSampleRate = 44100;
 
@@ -83,15 +94,21 @@ final class ReferenceListenController extends ChangeNotifier {
 
   /// F2.6: plays any synthesized clip through the same staged reference path
   /// (drill sounds, "play my answer"). [tag] tells listeners which clip is
-  /// sounding.
+  /// sounding. With [loop] the clip repeats until [stop], or until native has
+  /// closed it.
   Future<void> playClip(
     ReferencePlaybackPort? port,
     Future<({Float32List samples, int sampleRate})> Function() render, {
     int? bpm,
     Object? tag,
+    bool loop = false,
   }) async {
     if (microphoneStarting) return;
-    await stop();
+    final stopped = stop();
+    final asked = _epoch;
+    await stopped;
+    // While the last sound closed, another tap or the microphone came first.
+    if (asked != _epoch || microphoneStarting) return;
     final epoch = ++_epoch;
     this.bpm = bpm;
     this.tag = tag;
@@ -100,7 +117,13 @@ final class ReferenceListenController extends ChangeNotifier {
     try {
       final clip = await render();
       if (epoch != _epoch) return;
-      final id = await port.stage(clip.samples, clip.sampleRate);
+      final looping = port is LoopingPlaybackPort ? port : null;
+      if (loop && looping == null) {
+        return _set(ReferenceListenState.unavailable);
+      }
+      final id = loop
+          ? await looping!.stageLoop(clip.samples, clip.sampleRate)
+          : await port.stage(clip.samples, clip.sampleRate);
       if (epoch != _epoch) return;
       final ticket = id == null ? null : await port.open(id);
       if (epoch != _epoch) {
@@ -110,6 +133,10 @@ final class ReferenceListenController extends ChangeNotifier {
       if (ticket == null) return _set(ReferenceListenState.unavailable);
       _port = port;
       _ticket = ticket;
+      if (loop) {
+        _watch(looping!, ticket, epoch);
+        return _set(ReferenceListenState.playing);
+      }
       final duration = Duration(
         microseconds: clip.samples.length * 1000000 ~/ clip.sampleRate,
       );
@@ -122,6 +149,19 @@ final class ReferenceListenController extends ChangeNotifier {
     } on Object {
       if (epoch == _epoch) _set(ReferenceListenState.unavailable);
     }
+  }
+
+  /// Nothing says that a repeated clip was closed from outside, so it is
+  /// looked at twice a second, one look at a time.
+  void _watch(LoopingPlaybackPort port, PracticeAudioTicket ticket, int epoch) {
+    var looking = false;
+    _ended = Timer.periodic(const Duration(milliseconds: 500), (_) async {
+      if (looking) return;
+      looking = true;
+      final on = await port.stillPlaying(ticket);
+      looking = false;
+      if (!on && epoch == _epoch) await stop();
+    });
   }
 
   /// Stops and releases; completes once the release was requested.
@@ -168,7 +208,7 @@ Future<ReferencePassage> _renderOffIsolate(PracticeScore score, int bpm) =>
     );
 
 /// The production port: the audio root above [context]'s route.
-final class ReferenceRoutePort implements ReferencePlaybackPort {
+final class ReferenceRoutePort implements LoopingPlaybackPort {
   ReferenceRoutePort._(this._context, this._owner);
 
   /// Null outside an Ostinato audio root (tests, web).
@@ -183,6 +223,14 @@ final class ReferenceRoutePort implements ReferencePlaybackPort {
   @override
   Future<String?> stage(Float32List samples, int sampleRate) =>
       _owner.stageReference(samples, sampleRate);
+
+  @override
+  Future<String?> stageLoop(Float32List samples, int sampleRate) =>
+      _owner.stageReference(samples, sampleRate, loop: true);
+
+  @override
+  Future<bool> stillPlaying(PracticeAudioTicket ticket) =>
+      _owner.stillPlaying(ticket);
 
   @override
   Future<PracticeAudioTicket?> open(String assetId) async {

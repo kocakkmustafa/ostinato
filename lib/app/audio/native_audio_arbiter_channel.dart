@@ -131,12 +131,18 @@ final class NativeAudioArbiterChannel
 
   /// FK1: stages mono float PCM natively for a later output lease (memory
   /// only; nothing plays). Returns the native asset id.
-  Future<String> stageReference(Float32List samples, int sampleRate) async {
+  /// With [loop] native repeats it without a gap until it is stopped.
+  Future<String> stageReference(
+    Float32List samples,
+    int sampleRate, {
+    bool loop = false,
+  }) async {
     final owner = await _binding();
     final wire = await _channel.invokeMethod<Object?>('stageReference', {
       ..._ownerFields(owner),
       'samples': samples,
       'sampleRate': sampleRate,
+      if (loop) 'loop': true,
     });
     _checkBoundOwner(owner);
     final id = wire is Map ? wire['assetId'] : null;

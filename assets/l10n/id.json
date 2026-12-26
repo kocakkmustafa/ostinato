@@ -2870,6 +2870,9 @@
 "9d24d59c6c4a8d74":"Rasio swing adalah seberapa banyak bagian ketukan yang diambil not seperdelapan pertama. Lurus adalah 50%; nuansa triol sekitar 67%. Bidik nuansa triol dengan telingamu.",
 "8df10255e63fe9b0":"Nada kedua terlalu pelan atau tidak jelas.",
 "4b13b4c534c09d9e":"Suaranya tidak terdengar jelas.",
-"b3403d10b72bb132":"Sambungan antara dua frasa terus terputus. Titik napas sudah ditandai, tetapi akhir frasa pertama tidak mantap."
+"b3403d10b72bb132":"Sambungan antara dua frasa terus terputus. Titik napas sudah ditandai, tetapi akhir frasa pertama tidak mantap.",
+"d7cf03f618aa6166":"Mulai metronom",
+"329bec735f58c798":"Hentikan metronom",
+"a194b2294e2e3e52":"Metronom tidak dapat diputar sekarang. Hentikan audio lain lalu coba lagi."
 }
 }
