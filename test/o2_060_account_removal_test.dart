@@ -582,6 +582,7 @@ void main() {
       await launch.page(SignOutChoice.removeData).signOut();
       final all = await _all(root);
       expect(all.keys.where((path) => path.contains('$_bob/')), isEmpty);
+      expect(all.keys, isNot(contains('camera_summaries/$_bob.jsonl')));
       expect(all['camera_summaries/$_alice.jsonl'], 'history of $_alice');
     });
   });
