@@ -1,7 +1,9 @@
 // E53 harness (tool/chord_eval.dart): voicing table (PLAN §5, §9.3),
 // variant generation (§6), isolated-chords voicing rule, K0 vocabulary.
+import 'dart:math' as math;
 import 'dart:typed_data';
 
+import 'package:ostinato_audio/ostinato_audio.dart';
 import 'package:ostinato_audio/src/harmony/chord_string_checker.dart';
 import 'package:test/test.dart';
 
@@ -92,5 +94,67 @@ void main() {
       expect(v.voicing.playedIndices.length, greaterThanOrEqualTo(2));
       expect(standardTuningMidi.length, 6);
     }
+  });
+
+  test('K0 tells silence, no chord, another chord and the right chord apart',
+      () {
+    final sc = Scorer({
+      'sampleRate': 48000,
+      'contractPath': '../../assets/config/audio-contract.json',
+      'c0FloorDb': -60,
+      'window': {
+        'startMs': 80,
+        'endMs': 1000,
+        'gapMs': 30,
+        'minMs': 300,
+        'earlyMs': 80,
+      },
+      'k1': {
+        'fftSize': 65536,
+        'minHz': 70,
+        'maxHz': 2000,
+        'midiLow': 40,
+        'midiHigh': 76,
+        'partials': 6,
+        'B': 0.0001,
+        'sigmaCents': 25,
+        'thetaRel': 0.1,
+        'thetaX': 0.3,
+        'tauFit': 0.5,
+        'levelAboveFloorDb': 6,
+        'tuningSearchCents': 0,
+        'tuningStepCents': 10,
+        'evidenceBandCents': 40,
+        'evidencePartials': 4,
+        'sharedToleranceCents': 30,
+        'sharedMaxPartial': 6,
+      },
+    });
+    final em = tableById['open:Em']!.voicing;
+    List<Map<String, Object?>> rows(Float64List z, double floor, String name) =>
+        sc.score(z, floor, 0, null, [em], const {}, k0Name: name);
+    (Object?, Object?, Object?) k0(Float64List z, double floor, String name) {
+      final r = rows(z, floor, name).singleWhere((r) => r['arm'] == 'K0');
+      final k = r['k0']! as List<Object?>;
+      return (r['verdict'], k[0], k[1]);
+    }
+
+    final chord = Float64List.fromList(SyntheticTone.chord(
+        midiNotes: SyntheticTone.openGuitarChords['Em']!,
+        sampleRate: 48000,
+        seconds: 1.5));
+    expect(k0(chord, -120, 'Em'), ('DOGRU', 'Correct', 'Em'));
+    expect(k0(chord, -120, 'C'), ('FARKLI_AKOR', 'Incorrect', 'Em'));
+    expect(k0(chord, 0, 'Em'), ('DUYAMADIM', 'AwaitingSound', null));
+    final random = math.Random(1);
+    final noise = Float64List.fromList(
+        [for (var i = 0; i < 72000; i++) random.nextDouble() - 0.5]);
+    expect(k0(noise, -120, 'Em'), ('DUYAMADIM', 'Unclear', null));
+
+    // K1 beside it: the first 80 ms hold the played low E (MIDI 40) more than
+    // the F next to it.
+    final early = rows(chord, -120, 'Em').first['early']! as List<double>;
+    expect(early, hasLength(37));
+    expect(early[0], greaterThan(early[1]));
   });
 }

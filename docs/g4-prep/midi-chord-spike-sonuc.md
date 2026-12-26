@@ -2,6 +2,8 @@
 
 **Tarih:** 2026-07-29 · **İstek:** koordinatör, `open_chord_drill`e MIDI-girişli alternatif yol fizibilitesi (M-O-33'ten beri bekleyen soru, kromagram spike'ıyla lisans bacağı kapandıktan sonra sıradaydı).
 
+**2026-12-26 (O2-116):** hiçbir ekran kullanmadığı için kod ve testleri çıkarıldı; ikisi git geçmişinde, son olarak `a11fd6a2` commit'inde. Aşağıdaki sonuç geçerli.
+
 ## Sonuç özet
 
 **Teknik olarak triviyal, ürün önceliği olarak DÜŞÜK** — donanım hedef kitleye ulaşmıyor.

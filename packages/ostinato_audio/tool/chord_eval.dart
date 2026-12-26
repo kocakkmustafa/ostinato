@@ -5,7 +5,7 @@
 //   dart run tool/chord_eval.dart selftest <spec.json> <out.json>
 //   dart run tool/chord_eval.dart run      <spec.json> <outDir> [k/n] [--only <jobId>]
 //
-// Arms (PLAN §3): K0 = the shipped `GuitarChordDrillEvaluator` +
+// Arms (PLAN §3): K0 = the level gate of the former chord drill +
 // `ChordDetector` defaults with the contract numbers from
 // `assets/config/audio-contract.json`; K1 = `ChordStringChecker`
 // (lib/src/harmony/chord_string_checker.dart, not exported, not wired).
@@ -573,9 +573,13 @@ final class Window {
 final class Scorer {
   Scorer(this.spec)
       : sampleRate = spec['sampleRate'] as int,
-        k1 = _k1(spec),
-        contract = GuitarChordDrillContract.fromJson(
-            File(spec['contractPath'] as String).readAsStringSync()) {
+        k1 = _k1(spec) {
+    final contract =
+        (jsonDecode(File(spec['contractPath'] as String).readAsStringSync())
+            as Map<String, dynamic>)['guitar'] as Map<String, dynamic>;
+    k0MinScore = (contract['chordCorrectnessThreshold'] as num).toDouble();
+    k0AboveFloorDb =
+        (contract['levelAboveRoomFloorDbThreshold'] as num).toDouble();
     final w = spec['window'] as Map<String, dynamic>;
     startS = (w['startMs'] as num) / 1000;
     endS = (w['endMs'] as num) / 1000;
@@ -614,7 +618,7 @@ final class Scorer {
   final Map<String, dynamic> spec;
   final int sampleRate;
   final ChordStringChecker k1;
-  final GuitarChordDrillContract contract;
+  late final double k0MinScore, k0AboveFloorDb;
   late final double startS, endS, gapS, minS, earlyS, c0FloorDb;
   final swK1 = Stopwatch(), swK0 = Stopwatch();
   var nK1 = 0, nK0 = 0;
@@ -699,34 +703,31 @@ final class Scorer {
     ];
     if (k0Name != null) {
       swK0.start();
-      final ev = GuitarChordDrillEvaluator(contract: contract);
-      final g = ev.evaluate(win,
-          sampleRate: sampleRate,
-          tStartUs: 0,
-          roomFloorDb: floorDb,
-          expectedChordName: k0Name);
+      final quiet = rmsDb(win) < floorDb + k0AboveFloorDb;
+      final heard = quiet
+          ? null
+          : const ChordDetector().detect(win, sampleRate: sampleRate);
+      final correct = heard != null &&
+          heard.chord.name == k0Name &&
+          heard.score >= k0MinScore;
       swK0.stop();
       nK0++;
       rows.add({
         ...base,
         'arm': 'K0',
         'k0Expected': k0Name,
-        'verdict': switch (g) {
-          DrillCorrect() => 'DOGRU',
-          DrillIncorrect() => 'FARKLI_AKOR',
-          _ => 'DUYAMADIM',
-        },
-        'k0': switch (g) {
-          DrillCorrect(:final score) => ['Correct', k0Name, score],
-          DrillIncorrect(:final detectedName, :final score) => [
-              'Incorrect',
-              detectedName,
-              score
-            ],
-          DrillUnclear() => ['Unclear', null, null],
-          DrillAwaitingSound() => ['AwaitingSound', null, null],
-          DrillInAttackWindow() => ['InAttackWindow', null, null],
-        },
+        'verdict': heard == null
+            ? 'DUYAMADIM'
+            : correct
+                ? 'DOGRU'
+                : 'FARKLI_AKOR',
+        'k0': heard == null
+            ? [quiet ? 'AwaitingSound' : 'Unclear', null, null]
+            : [
+                correct ? 'Correct' : 'Incorrect',
+                heard.chord.name,
+                heard.score,
+              ],
       });
     }
     return rows;
