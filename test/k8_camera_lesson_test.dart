@@ -569,6 +569,11 @@ void main() {
             summaries.readAsStringSync().trimRight().endsWith('}'),
         'the summary line is written',
       );
+      await pumpUntilTrue(
+        tester,
+        () => find.byType(ReviewScreenRoute).evaluate().isNotEmpty,
+        'the review opens',
+      );
       // No limit for the write: time in which a second line would be seen.
       for (var i = 0; i < 20; i++) {
         await tester.runAsync(

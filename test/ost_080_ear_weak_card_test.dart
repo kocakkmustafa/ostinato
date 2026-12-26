@@ -21,6 +21,7 @@ import 'package:ostinato/app/practice/setup/setup_profile_store.dart';
 import 'package:ostinato/app/screens/settings_screen.dart';
 
 import 'support/practice_host.dart';
+import 'support/pump_until.dart';
 
 final class _NoProgress implements V1PracticeProgress {
   @override
@@ -69,11 +70,14 @@ final class _FixedScheduler implements EarReviewScheduler {
 
 /// A scheduler that never completes (stuck native bridge).
 final class _NeverScheduler implements EarReviewScheduler {
+  bool asked = false;
   @override
   int get fallbackCount => 0;
   @override
-  Future<double?> retrievabilityNow(EarReviewInput input) =>
-      Completer<double?>().future;
+  Future<double?> retrievabilityNow(EarReviewInput input) {
+    asked = true;
+    return Completer<double?>().future;
+  }
 }
 
 const Key _cardKey = Key('ear-weak-card');
@@ -308,7 +312,10 @@ void main() {
   ) async {
     await seedWeak(tester, _lessonA);
     await seedWeak(tester, _lessonB);
-    await pumpList(tester, scheduler: _NeverScheduler());
+    final scheduler = _NeverScheduler();
+    await pumpList(tester, scheduler: scheduler);
+    // The records are read first; the bound of the scheduler starts here.
+    await pumpUntilTrue(tester, () => scheduler.asked, 'the scheduler asked');
     // Past any reasonable bound for the scheduler; real I/O still needs the
     // real loop, so interleave both.
     for (var i = 0; i < 40; i++) {

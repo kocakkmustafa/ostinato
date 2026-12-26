@@ -92,12 +92,16 @@ Future<void> _staysThere(File f, String what) async {
   }
 }
 
-/// Positive proof: [f] must be gone within 2 s (the delete is async).
-Future<void> _goesAway(File f, String what) async {
+/// Positive proof: [f] must be gone within 2 s (the delete is async). The
+/// delete has several steps and needs a frame between them.
+Future<void> _goesAway(WidgetTester tester, File f, String what) async {
   final end = DateTime.now().add(const Duration(seconds: 2));
   while (f.existsSync()) {
     if (DateTime.now().isAfter(end)) fail('$what: ${f.path} was not deleted');
-    await Future<void>.delayed(const Duration(milliseconds: 10));
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 10)),
+    );
+    await tester.pump();
   }
 }
 
@@ -254,9 +258,6 @@ void main() {
 
       Future<void> lifecycle(AppLifecycleState s) async {
         tester.binding.handleAppLifecycleStateChanged(s);
-        // The delete has several steps and needs a frame between them: wait
-        // for its end, not for a fixed time.
-        await pumpUntilEvent(tester, rec.settled, 'the delete after $s');
         await tester.runAsync(
           () => Future<void>.delayed(const Duration(milliseconds: 50)),
         );
@@ -274,7 +275,9 @@ void main() {
         take = await seed();
         expect(take.existsSync(), isTrue, reason: '$s: seeded');
         await lifecycle(s);
-        await tester.runAsync(() => _goesAway(take, 'guard on $s'));
+        await _goesAway(tester, take, 'guard on $s');
+        // The next take must not meet the end of this delete.
+        await pumpUntilEvent(tester, rec.settled, 'the end of the delete');
         expect(rec.take, isNull, reason: '$s');
         await lifecycle(AppLifecycleState.resumed);
       }

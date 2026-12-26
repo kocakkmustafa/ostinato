@@ -50,6 +50,7 @@ import 'support/ux_05f_rig.dart';
 final class _Records implements V1PracticeProgress {
   final Map<String, V1PracticeRecord> records = {};
   bool fails = false;
+  int failed = 0;
 
   void complete(String id) => records[id] = V1PracticeRecord.fromFormat1({
     'lessonId': id,
@@ -68,7 +69,10 @@ final class _Records implements V1PracticeProgress {
   @override
   Future<Map<String, V1PracticeRecord>> load() async {
     await slowDisk();
-    if (fails) throw const FileSystemException('fixture');
+    if (fails) {
+      failed++;
+      throw const FileSystemException('fixture');
+    }
     return Map.of(records);
   }
 
@@ -497,6 +501,8 @@ void main() {
     await openLibraryFromStage(t);
     records.fails = true;
     await back(t, 'Back');
+    await pumpUntilTrue(t, () => records.failed > 0, 'the read that fails');
+    await frames(t);
     expect(shownLesson(t), first);
     expect(find.byKey(const Key('stage-load-error')), findsNothing);
     await dispose05f(t, rig);

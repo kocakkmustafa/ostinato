@@ -57,12 +57,16 @@ final class _Pref implements OwnRecordingPreference {
   Future<void> write(bool enabled) async {}
 }
 
-/// Positive proof: [f] must be gone within 2 s (the delete is async).
-Future<void> _goesAway(File f, String what) async {
+/// Positive proof: [f] must be gone within 2 s (the delete is async). The
+/// delete has several steps and needs a frame between them.
+Future<void> _goesAway(WidgetTester tester, File f, String what) async {
   final end = DateTime.now().add(const Duration(seconds: 2));
   while (f.existsSync()) {
     if (DateTime.now().isAfter(end)) fail('$what: ${f.path} was not deleted');
-    await Future<void>.delayed(const Duration(milliseconds: 10));
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 10)),
+    );
+    await tester.pump();
   }
 }
 
@@ -247,15 +251,8 @@ void main() {
       await tester.pumpWidget(const SizedBox());
     }
 
-    Future<void> lifecycle(
-      WidgetTester tester,
-      OwnRecorder rec,
-      AppLifecycleState s,
-    ) async {
+    Future<void> lifecycle(WidgetTester tester, AppLifecycleState s) async {
       tester.binding.handleAppLifecycleStateChanged(s);
-      // The delete has several steps and needs a frame between them: wait for
-      // its end, not for a fixed time.
-      await pumpUntilEvent(tester, rec.settled, 'the delete after $s');
       await tester.runAsync(
         () => Future<void>.delayed(const Duration(milliseconds: 50)),
       );
@@ -276,15 +273,15 @@ void main() {
           );
           // (ii) observer registered: leaving the foreground deletes the
           // take; inactive and resumed do not.
-          await lifecycle(tester, rec, AppLifecycleState.inactive);
+          await lifecycle(tester, AppLifecycleState.inactive);
           await tester.runAsync(() => _staysThere(take, 'inactive'));
-          await lifecycle(tester, rec, AppLifecycleState.resumed);
+          await lifecycle(tester, AppLifecycleState.resumed);
           await tester.runAsync(() => _staysThere(take, 'resumed'));
           expect(rec.take, isNotNull);
-          await lifecycle(tester, rec, AppLifecycleState.paused);
-          await tester.runAsync(() => _goesAway(take, 'paused'));
+          await lifecycle(tester, AppLifecycleState.paused);
+          await _goesAway(tester, take, 'paused');
           expect(rec.take, isNull);
-          await lifecycle(tester, rec, AppLifecycleState.resumed);
+          await lifecycle(tester, AppLifecycleState.resumed);
         },
       );
     });
@@ -298,8 +295,8 @@ void main() {
         body: (rec, take) async {
           recRef = rec;
           takeRef = take;
-          await lifecycle(tester, rec, AppLifecycleState.hidden);
-          await tester.runAsync(() => _goesAway(take, 'hidden'));
+          await lifecycle(tester, AppLifecycleState.hidden);
+          await _goesAway(tester, take, 'hidden');
           expect(rec.take, isNull);
         },
       );

@@ -489,11 +489,11 @@ void main() {
     test('switched off while the message is on its way: no day is '
         'kept', () async {
       final consent = await adultWithYes();
-      late final Future<void> off;
-      sender.during = () => unawaited(off = consent.write(false));
+      final off = <Future<void>>[];
+      sender.during = () => off.add(consent.write(false));
       await finish(aliceUuid, 'gtr-s1-m01-01');
-      await off;
       expect(sender.names, ['first_lesson_done']);
+      await off.single;
       expect(file(aliceUuid).existsSync(), isFalse);
       expect((await consent.notes()).day, isNull);
       await consent.writeDay('2026-12-24', term: consent.term);

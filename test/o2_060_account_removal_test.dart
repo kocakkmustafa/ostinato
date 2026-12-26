@@ -564,8 +564,8 @@ void main() {
 
       final next = await _Launch.start(root);
       addTearDown(next.close);
-      expect(next.signedInAs, _alice);
       await next.firstReceipt();
+      expect(next.signedInAs, _alice);
       expect(next.receipts.value!.finished, isTrue);
       await _expectOnlyOthersLeft(root);
     });
@@ -602,8 +602,8 @@ void main() {
       final next = await _Launch.start(root);
       addTearDown(next.close);
       await next.settle();
-      expect(next.signedInAs, isNull);
       await next.firstReceipt();
+      expect(next.signedInAs, isNull);
       await _expectOnlyOthersLeft(root);
       expect(next.receipts.value!.finished, isTrue);
     });
@@ -617,8 +617,8 @@ void main() {
       final next = await _Launch.start(root, server: server);
       addTearDown(next.close);
       await next.settle();
-      expect(next.signedInAs, isNull);
       await next.firstReceipt();
+      expect(next.signedInAs, isNull);
       await _expectOnlyOthersLeft(root);
     });
 
