@@ -41,8 +41,8 @@
       "A0"
     ],
     "task": {
-      "en": "Answer 8 questions on a fretboard diagram: name the scale degree of the marked note in the key shown.",
-      "tr": "Klavye şemasında 8 soruyu yanıtla: işaretli notanın gösterilen tondaki derecesini söyle."
+      "en": "Answer 8 questions on a fretboard diagram: name the scale degree of the marked note in the key shown. The key note counts as 1 wherever it is, also at fret 12.",
+      "tr": "Klavye şemasında 8 soruyu yanıtla: işaretli notanın gösterilen tondaki derecesini söyle. Ana ses nerede olursa olsun 1 sayılır, 12. perdede de."
     },
     "pass": {
       "levelDefault": false,

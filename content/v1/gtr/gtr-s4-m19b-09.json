@@ -11,20 +11,20 @@
       "tr": "Çift ses, birlikte çalınan iki notadır. 3. ve 2. tellerde (Sol ve Si) şekiller küçüktür ve kolay taşınır."
     },
     {
-      "en": "Same fret on both strings gives a major third, for example C4 and E4 at fret 5. String 2 one fret lower gives a minor third, for example D4 (string 3, fret 7) and F4 (string 2, fret 6).",
-      "tr": "İki telde aynı perde büyük üçlü verir; örneğin 5. perdede Do4 ve Mi4. 2. tel bir perde aşağıda olursa küçük üçlü olur; örneğin Re4 (3. tel, 7. perde) ve Fa4 (2. tel, 6. perde)."
+      "en": "Same fret on both strings gives a major third, for example C4 and E4 at fret 5: lay finger 1 across both strings. String 2 one fret lower gives a minor third, for example D4 (string 3, fret 7, finger 2) and F4 (string 2, fret 6, finger 1).",
+      "tr": "İki telde aynı perde büyük üçlü verir; örneğin 5. perdede Do4 ve Mi4: 1. parmağı iki telin üstüne yatır. 2. tel bir perde aşağıda olursa küçük üçlü olur; örneğin Re4 (3. tel, 7. perde, 2. parmak) ve Fa4 (2. tel, 6. perde, 1. parmak)."
     },
     {
-      "en": "String 2 one fret higher gives a perfect fourth, for example E4 (string 3, fret 9) and A4 (string 2, fret 10).",
-      "tr": "2. tel bir perde yukarıda olursa tam dörtlü olur; örneğin Mi4 (3. tel, 9. perde) ve La4 (2. tel, 10. perde)."
+      "en": "String 2 one fret higher gives a perfect fourth, for example E4 (string 3, fret 9, finger 1) and A4 (string 2, fret 10, finger 2).",
+      "tr": "2. tel bir perde yukarıda olursa tam dörtlü olur; örneğin Mi4 (3. tel, 9. perde, 1. parmak) ve La4 (2. tel, 10. perde, 2. parmak)."
     },
     {
       "en": "Pick only the two strings. Rest the picking-hand palm on strings 4–6 and let the fretting fingers touch string 1 to keep it silent.",
       "tr": "Yalnız iki teli çal. Sağ avucunu 4–6. tellere koy ve sol eldeki parmaklar 1. tele değerek onu sessiz tutsun."
     },
     {
-      "en": "In the task, '+' joins two notes played together. Listen that both strings sound.",
-      "tr": "Görevde '+' birlikte çalınan iki notayı birleştirir. İki telin de çaldığını kendin dinle."
+      "en": "In the task, each pair of numbers is one double stop: the fret on string 3, then the fret on string 2. Listen that both strings sound.",
+      "tr": "Görevde her sayı çifti bir çift sestir: önce 3. teldeki perde, sonra 2. teldeki perde. İki telin de çaldığını kendin dinle."
     }
   ],
   "referenceAudio": {

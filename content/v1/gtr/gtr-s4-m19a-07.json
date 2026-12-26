@@ -15,8 +15,8 @@
       "tr": "Çekiç: alçak notayı çek, sonra bir parmağı tiz perdenin hemen arkasına hızlı ve sağlam indir. Tel çalmayı sürdürür."
     },
     {
-      "en": "Pull-off: put both fingers down, pluck the higher note, then pull the top finger slightly sideways off the string, like a small pluck.",
-      "tr": "Çekme: iki parmağı da bas, tiz notayı çek, sonra üstteki parmağı küçük bir çekiş gibi telden hafifçe yana çekerek kaldır."
+      "en": "Pull-off: pluck the higher note, then pull its finger slightly sideways off the string, like a small pluck. If the lower note is fretted, hold it down with another finger before you pull; if it is an open string, you need only one finger.",
+      "tr": "Çekme: tiz notayı çek, sonra onu basan parmağı küçük bir çekiş gibi telden hafifçe yana çekerek kaldır. Alttaki nota basılıysa çekmeden önce onu başka bir parmakla basılı tut; açık telse tek parmak yeter."
     },
     {
       "en": "Both notes count. The hammered or pulled note should be almost as loud as the plucked one.",
@@ -38,8 +38,8 @@
     "measurement": ["M"],
     "engineSteps": ["A2", "A3"],
     "task": {
-      "en": "Play each one-bar figure twice in eighth notes with a metronome or counting aloud at ♩=60, then all four in a row. 1 Am: hammer G3 to A3 on string 3. 2 Am: pull C4 to B3 on string 2. 3 C: hammer C4 to D4, then pull back. 4 Em: hammer B3 to D4, then pull back. In the line, h marks a hammer-on and p a pull-off.",
-      "tr": "Her bir ölçülük figürü metronomla ya da sesli sayarak ♩=60'ta sekizliklerle iki kez çal, sonra dördünü art arda. 1 Am: 3. telde Sol3'ten La3'e çekiç. 2 Am: 2. telde Do4'ten Si3'e çekme. 3 C: Do4'ten Re4'e çekiç, sonra geri çekme. 4 Em: Si3'ten Re4'e çekiç, sonra geri çekme. Dizide h çekici, p çekmeyi gösterir."
+      "en": "Play each one-bar figure twice in eighth notes with a metronome or counting aloud at ♩=60, then all four in a row. 1 Am: A2 G3 h A3 C4 E3 G3 h A3 C4. 2 Am: A2 C4 p B3 G3 E3 C4 p B3 G3. 3 C: C3 G3 C4 h D4 E3 G3 D4 p C4. 4 Em: E2 G3 B3 h D4 E3 G3 D4 p B3. h marks a hammer-on and p a pull-off: on string 3 in figure 1, on string 2 in figures 2 to 4.",
+      "tr": "Her bir ölçülük figürü metronomla ya da sesli sayarak ♩=60'ta sekizliklerle iki kez çal, sonra dördünü art arda. 1 Am: La2 Sol3 h La3 Do4 Mi3 Sol3 h La3 Do4. 2 Am: La2 Do4 p Si3 Sol3 Mi3 Do4 p Si3 Sol3. 3 C: Do3 Sol3 Do4 h Re4 Mi3 Sol3 Re4 p Do4. 4 Em: Mi2 Sol3 Si3 h Re4 Mi3 Sol3 Re4 p Si3. h çekici, p çekmeyi gösterir: 1. figürde 3. telde, 2–4. figürlerde 2. telde."
     },
     "sequence": "A2 G3 h A3 C4 E3 G3 h A3 C4 | A2 C4 p B3 G3 E3 C4 p B3 G3 | C3 G3 C4 h D4 E3 G3 D4 p C4 | E2 G3 B3 h D4 E3 G3 D4 p B3",
     "tempo": { "open": 60, "target": 60 },

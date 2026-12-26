@@ -19,12 +19,12 @@
       "tr": "Tam hedef perdede dur. Hareket etmeden önce parmağa değil, hedef perdeye bak."
     },
     {
-      "en": "A slide is also a way to change position. Sliding D4 to E4 on string 3 (frets 7→9) moves your hand from the 5th-fret box into the 7th-fret box.",
-      "tr": "Kaydırma aynı zamanda pozisyon değiştirmenin bir yoludur. 3. telde Re4'ü Mi4'e (7→9. perde) kaydırmak elini 5. perde kutusundan 7. perde kutusuna taşır."
+      "en": "A slide is also a way to change position. Slide D4 to E4 on string 3 (frets 7→9) with finger 3; finger 1 is then over fret 7. Your hand has moved from the 5th-fret box (position 1) into the 7th-fret box (position 2).",
+      "tr": "Kaydırma aynı zamanda pozisyon değiştirmenin bir yoludur. 3. telde Re4'ü Mi4'e (7→9. perde) 3. parmakla kaydır; 1. parmak o zaman 7. perdenin üstündedir. Elin 5. perde kutusundan (1. pozisyon) 7. perde kutusuna (2. pozisyon) geçmiştir."
     },
     {
-      "en": "In the task, '/' marks a slide, up or down. The note after it is the target.",
-      "tr": "Görevde '/' yukarı ya da aşağı bir kaydırmayı gösterir. Ondan sonraki nota hedeftir."
+      "en": "In the task, '→' marks a slide, up or down. The fret after it is the target.",
+      "tr": "Görevde '→' yukarı ya da aşağı bir kaydırmayı gösterir. Ondan sonraki perde hedeftir."
     }
   ],
   "referenceAudio": {

@@ -23,8 +23,8 @@
       "tr": "Gm'den C'ye: barre'ı bırak ve x-3-2-0-1-0'a in. F'ye dönerken 3. parmak 5. tel 3. perdede kalır."
     },
     {
-      "en": "Strum four downstrokes per bar. Use beat 4 to move to the next chord.",
-      "tr": "Her ölçüde dört aşağı vuruş yap. Sonraki akora geçmek için 4. vuruşu kullan."
+      "en": "Strum four downstrokes per bar. Right after the strum on beat 4, move to the next chord.",
+      "tr": "Her ölçüde dört aşağı vuruş yap. 4. vuruşta akoru tarar taramaz sonraki akora geç."
     }
   ],
   "referenceAudio": {
@@ -50,7 +50,7 @@
   "prerequisites": [],
   "selfCheck": [
     { "en": "The new chord sounded on beat 1.", "tr": "Yeni akor 1. vuruşta çaldı." },
-    { "en": "Every string of the chord rang when I plucked them one by one.", "tr": "Akorun tellerini tek tek çekince hepsi çaldı." },
+    { "en": "Every string of each chord rang when I strummed it.", "tr": "Her akoru taradığımda bütün telleri çaldı." },
     { "en": "My strumming stayed even at the tempo I played.", "tr": "Vuruşum çaldığım tempoda eşit kaldı." }
   ],
   "commonErrors": [

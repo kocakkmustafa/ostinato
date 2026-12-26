@@ -11,16 +11,16 @@
       "tr": "Bu geçiş dersi kol testini açar."
     },
     {
-      "en": "The piece has three eight-bar sections. Section A (bars 1–8) stays in the 5th-fret box with bends and legato. The chords are Am, F, G, Am, twice.",
-      "tr": "Parça, her biri sekiz ölçülük üç bölümden oluşur. A bölümü (1–8. ölçüler) bend ve legatoyla 5. perde kutusunda kalır. Akorlar iki kez Am, F, G, Am."
+      "en": "The piece has three eight-bar sections; | starts a new bar. Section A (bars 1–8) stays in the 5th-fret box. The chords are Am, F, G, Am, twice. Play: A3 C4 D4 b E4 | D4 p C4 A3 C4 | G3 h A3 p G3 E3 D3 | E3 G3 A3 | C4 D4 b E4 r D4 | C4 A3 G3 A3 C4 | G4 E4 D4 C4 D4 | C4 A3.",
+      "tr": "Parça, her biri sekiz ölçülük üç bölümden oluşur; | yeni bir ölçü başlatır. A bölümü (1–8. ölçüler) 5. perde kutusunda kalır. Akorlar iki kez Am, F, G, Am. Çal: La3 Do4 Re4 b Mi4 | Re4 p Do4 La3 Do4 | Sol3 h La3 p Sol3 Mi3 Re3 | Mi3 Sol3 La3 | Do4 Re4 b Mi4 r Re4 | Do4 La3 Sol3 La3 Do4 | Sol4 Mi4 Re4 Do4 Re4 | Do4 La3."
     },
     {
-      "en": "Section B (bars 9–16) slides into the 7th-fret box on string 3, climbs to D5 and slides back down in bar 15. Bar 16 is a full bar of rest.",
-      "tr": "B bölümü (9–16. ölçüler) 3. telde 7. perde kutusuna kayar, Re5'e çıkar ve 15. ölçüde geri kayar. 16. ölçü tam bir sus ölçüsüdür."
+      "en": "Section B (bars 9–16) slides into the 7th-fret box on string 3 and back down in bar 15. Play: C4 / D4 E4 G4 A4 | G4 b A4 G4 E4 | C5 h D5 p C5 A4 | G4 A4 C5 b D5 r C5 | A4 G4 E4 G4 A4 | G4 b A4 r G4 E4 D4 | E4 / D4 C4 A3 | a full bar of rest. In this box E4 is string 3, fret 9; A4 is string 2, fret 10; D5 is string 1, fret 10.",
+      "tr": "B bölümü (9–16. ölçüler) 3. telde 7. perde kutusuna kayar ve 15. ölçüde geri kayar. Çal: Do4 / Re4 Mi4 Sol4 La4 | Sol4 b La4 Sol4 Mi4 | Do5 h Re5 p Do5 La4 | Sol4 La4 Do5 b Re5 r Do5 | La4 Sol4 Mi4 Sol4 La4 | Sol4 b La4 r Sol4 Mi4 Re4 | Mi4 / Re4 Do4 La3 | tam bir sus ölçüsü. Bu kutuda Mi4 3. tel, 9. perdede; La4 2. tel, 10. perdede; Re5 1. tel, 10. perdededir."
     },
     {
-      "en": "Section C (bars 17–24) returns to the 5th-fret box, builds with more bends and ends on A3 with vibrato.",
-      "tr": "C bölümü (17–24. ölçüler) 5. perde kutusuna döner, daha çok bend'le yükselir ve vibratolu La3'te biter."
+      "en": "Section C (bars 17–24) returns to the 5th-fret box and ends on A3 with vibrato. Play: A4 C5 A4 G4 b A4 | G4 E4 D4 p C4 A3 | G3 h A3 p G3 D3 | E3 G3 A3 C4 D4 b E4 | D4 b E4 r D4 C4 A3 | C4 h D4 p C4 A3 G3 | A3 C4 D4 b E4 r D4 C4 | A3 vib.",
+      "tr": "C bölümü (17–24. ölçüler) 5. perde kutusuna döner ve vibratolu La3'te biter. Çal: La4 Do5 La4 Sol4 b La4 | Sol4 Mi4 Re4 p Do4 La3 | Sol3 h La3 p Sol3 Re3 | Mi3 Sol3 La3 Do4 Re4 b Mi4 | Re4 b Mi4 r Re4 Do4 La3 | Do4 h Re4 p Do4 La3 Sol3 | La3 Do4 Re4 b Mi4 r Re4 Do4 | La3 vib."
     },
     {
       "en": "If a note does not sound, keep counting and come in on the next beat. To practise a hard spot, start at bar 9 or bar 17 instead of always at the beginning.",
@@ -39,8 +39,8 @@
     "measurement": ["M!"],
     "engineSteps": ["A2", "A3", "A5"],
     "task": {
-      "en": "Play the 24 bars at ♩=84, with a metronome or tapping your foot. Symbols: h hammer-on, p pull-off, / slide, b bend, r release, vib vibrato. Practise slower first if you like; the goal is ♩=84.",
-      "tr": "24 ölçüyü ♩=84'te, metronomla ya da ayağınla tempo tutarak çal. Simgeler: h çekiç, p çekme, / kaydırma, b bend, r bırakma, vib vibrato. İstersen önce yavaş çalış; hedef ♩=84."
+      "en": "Play the 24 bars at ♩=84, with a metronome or tapping your foot. Play straight eighths, not shuffle, and hold the last note of each bar until the bar ends. Symbols: h hammer-on, p pull-off, / slide, b bend, r release, vib vibrato. Practise slower first if you like; the goal is ♩=84.",
+      "tr": "24 ölçüyü ♩=84'te, metronomla ya da ayağınla tempo tutarak çal. Shuffle değil, düz sekizlik çal ve her ölçünün son notasını ölçü bitene kadar tut. Simgeler: h çekiç, p çekme, / kaydırma, b bend, r bırakma, vib vibrato. İstersen önce yavaş çalış; hedef ♩=84."
     },
     "sequence": "A3 C4 D4 b E4 | D4 p C4 A3 C4 | G3 h A3 p G3 E3 D3 | E3 G3 A3 | C4 D4 b E4 r D4 | C4 A3 G3 A3 C4 | G4 E4 D4 C4 D4 | C4 A3 | C4 / D4 E4 G4 A4 | G4 b A4 G4 E4 | C5 h D5 p C5 A4 | G4 A4 C5 b D5 r C5 | A4 G4 E4 G4 A4 | G4 b A4 r G4 E4 D4 | E4 / D4 C4 A3 | rest | A4 C5 A4 G4 b A4 | G4 E4 D4 p C4 A3 | G3 h A3 p G3 D3 | E3 G3 A3 C4 D4 b E4 | D4 b E4 r D4 C4 A3 | C4 h D4 p C4 A3 G3 | A3 C4 D4 b E4 r D4 C4 | A3 vib",
     "tempo": { "open": 84, "target": 84 },

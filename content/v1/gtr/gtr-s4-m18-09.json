@@ -14,12 +14,12 @@
       "tr": "Bu ders bir sekiz ölçülük diziyi iki kez okur. İlk deneme \"Farklı nota\" sonuçlarının nereye düştüğünü gösterir."
     },
     {
-      "en": "Before the first try, scan the meter, notes, rests and the hardest string change.",
-      "tr": "İlk denemeden önce ölçü işaretini, notaları, susları ve en zor tel geçişini tara."
+      "en": "Before the first try, scan the time signature, notes, rests and the hardest string change. The rest in bar 8 is a half rest: a small block on the middle line, two beats of silence.",
+      "tr": "İlk denemeden önce ölçü işaretini, notaları, susları ve en zor tel geçişini tara. 8. ölçüdeki sus bir ikilik sustur: orta çizginin üstünde küçük bir blok, iki vuruş sessizlik."
     },
     {
-      "en": "After the first try, open the note results. Pick the one bar with the most \"Different note\" results.",
-      "tr": "İlk denemeden sonra nota sonuçlarını aç. En çok \"Farklı nota\" sonucu olan tek ölçüyü seç."
+      "en": "After the first try, open the note results. Pick the one bar with the most \"Different note\" results. If there are none, pick the bar that felt hardest.",
+      "tr": "İlk denemeden sonra nota sonuçlarını aç. En çok \"Farklı nota\" sonucu olan tek ölçüyü seç. Hiç yoksa sana en zor gelen ölçüyü seç."
     },
     {
       "en": "Fix only that bar: name each note with its string and fret, then play the bar slowly three times.",

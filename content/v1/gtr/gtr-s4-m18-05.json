@@ -48,8 +48,8 @@
       "A3"
     ],
     "task": {
-      "en": "Read the G major line, then the D major line, eight bars each, in quarter notes with the click at ♩=60. Before each line, name the sharps in its key signature.",
-      "tr": "Önce Sol majör diziyi, sonra Re majör diziyi, her biri sekiz ölçü, klikle ♩=60'ta dörtlüklerle oku ve çal. Her diziden önce donanımdaki diyezleri söyle."
+      "en": "Name the sharps in both key signatures first. Then read the G major line and the D major line, eight bars each, one after the other without a break, in quarter notes with the click at ♩=60.",
+      "tr": "Önce iki donanımın da diyezlerini söyle. Sonra Sol majör diziyi ve Re majör diziyi, her biri sekiz ölçü, ara vermeden art arda, klikle ♩=60'ta dörtlüklerle oku ve çal."
     },
     "sequence": "G3 A3 B3 G3 | D4 C4 B3 A3 | G3 F♯3 G3 A3 | B3 D4 G4 F♯4 | E4 F♯4 G4 D4 | E4 C4 A3 F♯3 | D3 F♯3 A3 C4 | B3 A3 F♯3 G3 | D3 F♯3 A3 F♯3 | D4 C♯4 B3 A3 | G3 A3 B3 C♯4 | D4 E4 F♯4 D4 | E4 C♯4 A3 C♯4 | D4 B3 G3 B3 | A3 G3 F♯3 E3 | A3 C♯4 E4 D4",
     "tempo": {
@@ -68,8 +68,8 @@
   "prerequisites": [],
   "selfCheck": [
     {
-      "en": "I named the sharps of the key signature before each line.",
-      "tr": "Her diziden önce donanımın diyezlerini söyledim."
+      "en": "I named the sharps of both key signatures before I started.",
+      "tr": "Başlamadan önce iki donanımın da diyezlerini söyledim."
     },
     {
       "en": "I played F♯ every time, never F.",

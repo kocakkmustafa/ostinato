@@ -55,7 +55,7 @@
   "prerequisites": [],
   "selfCheck": [
     { "en": "Finger 3 stayed on string 5 between C and F.", "tr": "C ile F arasında 3. parmak 5. telde kaldı." },
-    { "en": "Every string of the chord rang when I plucked them one by one.", "tr": "Akorun tellerini tek tek çekince hepsi çaldı." },
+    { "en": "Every string of each new chord rang when I strummed it.", "tr": "Her yeni akoru taradığımda bütün telleri çaldı." },
     { "en": "My shoulders and fretting hand stayed loose.", "tr": "Omuzlarım ve sol elim gevşek kaldı." }
   ],
   "commonErrors": [

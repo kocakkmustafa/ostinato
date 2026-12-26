@@ -15,8 +15,8 @@
       "tr": "Sağ el: avucunun yanını çaldığın telden daha kalın tellere hafifçe koy. Tel değiştirdikçe avucu da kaydır."
     },
     {
-      "en": "Fretting hand: let the underside of the fretting finger touch the thinner strings just enough to stop them.",
-      "tr": "Sol el: basan parmağın alt yüzü ince tellere onları durduracak kadar hafifçe değsin."
+      "en": "Fretting hand: let the underside of the fretting finger touch the thinner strings just enough to stop them. In bars 1 and 2 every note is at fret 5: roll finger 1 from string to string, so the string you leave is no longer pressed.",
+      "tr": "Sol el: basan parmağın alt yüzü ince tellere onları durduracak kadar hafifçe değsin. 1. ve 2. ölçüde bütün notalar 5. perdededir: 1. parmağı telden tele yuvarla ki bıraktığın tel artık basılı kalmasın."
     },
     {
       "en": "When you skip a string, the skipped string is the one that rings most. Check it first.",
@@ -38,8 +38,8 @@
     "measurement": ["M", "Ö"],
     "engineSteps": ["A2", "A3"],
     "task": {
-      "en": "Play the eight bars in quarter notes with the click at ♩=70, in the 5th-fret box of A minor pentatonic. Listen for strings that keep ringing; they can give a Different note result.",
-      "tr": "Sekiz ölçüyü La minör pentatoniğin 5. perde kutusunda, klikle ♩=70'te dörtlüklerle çal. Çalmaya devam eden telleri dinle; bunlar Farklı nota sonucu verebilir."
+      "en": "Play the eight bars in quarter notes with the click at ♩=70, in the 5th-fret box of A minor pentatonic (position 1, the shape at fret 5). Listen for strings that keep ringing; they can give a Different note result.",
+      "tr": "Sekiz ölçüyü La minör pentatoniğin 5. perde kutusunda (1. pozisyon, 5. perdedeki şekil), klikle ♩=70'te dörtlüklerle çal. Çalmaya devam eden telleri dinle; bunlar Farklı nota sonucu verebilir."
     },
     "sequence": "A2 D3 G3 C4 | E4 C4 G3 D3 | A2 E3 A3 E4 | G4 E4 A3 E3 | C3 G3 D4 A4 | G4 D4 A3 E3 | D3 G3 C4 E4 | A3 E3 C3 A2",
     "tempo": { "open": 70, "target": 70 },
