@@ -31,6 +31,7 @@ import 'package:ostinato_posture/ostinato_posture.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 import 'support/practice_host.dart';
+import 'support/pump_until.dart';
 
 final class _MemoryChecks implements V1LessonChecks {
   final saved = <V1LessonCheck>[];
@@ -560,6 +561,20 @@ void main() {
       expect(find.byKey(const Key('camera-hold-hint')), findsNothing);
       // OST-074: the hold no longer waits for "back"; the review replaces it
       // and exactly one summary line lands in the injected store.
+      final summaries = File('${dir.path}/camera_summaries/local.jsonl');
+      await pumpUntilTrue(
+        tester,
+        () =>
+            summaries.existsSync() &&
+            summaries.readAsStringSync().trimRight().endsWith('}'),
+        'the summary line is written',
+      );
+      await pumpUntilTrue(
+        tester,
+        () => find.byType(ReviewScreenRoute).evaluate().isNotEmpty,
+        'the review opens',
+      );
+      // No limit for the write: time in which a second line would be seen.
       for (var i = 0; i < 20; i++) {
         await tester.runAsync(
           () => Future<void>.delayed(const Duration(milliseconds: 20)),
@@ -570,9 +585,9 @@ void main() {
       expect(find.byType(ReviewScreenRoute), findsOneWidget);
       expect(find.byType(CameraHoldScreen), findsNothing);
       expect(source.stops, 1);
-      final lines = File(
-        '${dir.path}/camera_summaries/local.jsonl',
-      ).readAsLinesSync().where((l) => l.trim().isNotEmpty);
+      final lines = summaries.readAsLinesSync().where(
+        (l) => l.trim().isNotEmpty,
+      );
       expect(lines, hasLength(1));
       expect(lines.single, contains('"sampleCount":53'));
       // The review speaks of the own position, not of the teachers' band.

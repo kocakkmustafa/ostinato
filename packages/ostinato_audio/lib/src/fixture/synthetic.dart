@@ -229,7 +229,6 @@ final class ReferencePitches {
   static const double a3 = 220.0;
 
   // Common vocal range anchors (W1 — Ostinato's first instrument).
-  static const double c3 = 130.813;
   static const double a4 = 440.0;
   static const double c5 = 523.251;
 }
