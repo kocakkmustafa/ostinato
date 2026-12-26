@@ -75,6 +75,16 @@ final RegExp damagedCopyName = RegExp(
   r'\.corrupt-(\d{4}-\d{2}-\d{2})(?:-(\d+))?$',
 );
 
+/// O2-087: the empty mark "not told yet" of a damaged file lies beside its copy
+/// and goes everywhere with it: another phone never had that file.
+File untoldMark(String path) {
+  final end = path.lastIndexOf('/');
+  final copies = _damagedCopies(Directory(path.substring(0, end)));
+  return File('${copies.path}/${path.substring(end + 1)}$_untoldEnd');
+}
+
+const _untoldEnd = '.untold';
+
 /// Where the copies of the files in [accountDirectory] belong; that is the
 /// support directory itself or `accounts/<uuid>` ([accountDataDirectory]).
 Directory _damagedCopies(Directory accountDirectory) {
@@ -95,7 +105,10 @@ Future<void> _moveDamagedCopies(Directory from, Directory to) async {
   if (!await from.exists()) return;
   final copies = [
     await for (final entry in from.list(followLinks: false))
-      if (entry is File && damagedCopyName.hasMatch(entry.path)) entry,
+      if (entry is File &&
+          (damagedCopyName.hasMatch(entry.path) ||
+              entry.path.endsWith(_untoldEnd)))
+        entry,
   ];
   if (copies.isEmpty) return;
   await to.create(recursive: true);
@@ -104,7 +117,16 @@ Future<void> _moveDamagedCopies(Directory from, Directory to) async {
     var target = File('${to.path}/$name');
     // An older build, installed again in between, can have used the name too;
     // then the next free number is taken, never another copy's place.
-    final m = damagedCopyName.firstMatch(name)!;
+    final m = damagedCopyName.firstMatch(name);
+    if (m == null) {
+      try {
+        await copy.rename(target.path); // A mark: one is enough.
+      } on FileSystemException {
+        // A screen that tells it just now deletes it without waiting its turn.
+        if (await copy.exists()) rethrow;
+      }
+      continue;
+    }
     final stem = '${name.substring(0, m.start)}.corrupt-${m[1]}';
     for (
       var n = (int.tryParse(m[2] ?? '') ?? 1) + 1;

@@ -2,6 +2,7 @@
 // refused because the age is missing, approved much later, finished while the
 // app was closed, refunded.
 import 'dart:async';
+import 'dart:io' show Directory;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -12,6 +13,7 @@ import 'package:ostinato/app/membership_offers.dart';
 import 'package:ostinato/app/membership_purchase_hub.dart';
 import 'package:ostinato/app/motion_account_bootstrap.dart';
 import 'package:ostinato/app/ostinato_membership_page.dart';
+import 'package:ostinato/app/pending_purchase_store.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'support/account_delete_fixture.dart';
@@ -607,6 +609,33 @@ void main() {
         ),
       );
     }
+
+    testWidgets('a purchase that waits is kept in the folder of its '
+        'account', (t) async {
+      await t.runAsync(() async {
+        final h = await AccountDeleteFixture.create();
+        final root = Directory.systemTemp.createTempSync('wired');
+        final wiredStore = FakeStore();
+        final connection = bindMotionAccountRuntime(
+          h.runtime,
+          deletionCoordinator: h.coordinator,
+          clearLocalData: (_) async {},
+          purchaseAdapter: wiredStore,
+          purchaseServer: server,
+          supportDirectory: root,
+        );
+        connection.startPurchaseListener!();
+        await pumpEventQueue();
+        wiredStore.controller.add(event(StorePurchaseKind.pending));
+        final user = h.runtime.account.currentUser!.id;
+        await pumpEventQueue();
+        expect(await PendingPurchaseStore(root).waits(user), isTrue);
+        connection.disposeBinding!();
+        await h.close(runtimeAlreadyDisposed: true);
+        await wiredStore.controller.close();
+        root.deleteSync(recursive: true);
+      });
+    });
 
     testWidgets('production asks the server before a payment, and an age '
         'stated on the account page sends the kept purchase', (t) async {

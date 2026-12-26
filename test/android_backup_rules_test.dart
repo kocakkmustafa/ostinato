@@ -143,9 +143,10 @@ void main() {
     expect(written, [
       '$cameraSummaryFolder/$user.jsonl',
       '$cameraSummaryFolder/local.jsonl',
+      // The copy, and the mark that no screen has told of it yet.
       for (final who in [user, 'local'])
-        '$deviceOnlyFolder/damaged/$who/'
-            'v1_practice_progress.v1.json.corrupt-2026-12-24',
+        for (final end in ['corrupt-2026-12-24', 'untold'])
+          '$deviceOnlyFolder/damaged/$who/v1_practice_progress.v1.json.$end',
       '$deviceOnlyFolder/setup_profile.v1.json',
     ]);
     for (final (file, tag) in const [

@@ -3,6 +3,7 @@
 // refund, a purchase that waits for approval, the age question before and after
 // the payment, and a membership that could not be checked.
 import 'dart:async';
+import 'dart:io' show FileSystemException;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -14,6 +15,7 @@ import 'package:ostinato/app/membership_copy.dart';
 import 'package:ostinato/app/membership_purchase_hub.dart';
 import 'package:ostinato/app/membership_resume.dart';
 import 'package:ostinato/app/ostinato_membership_page.dart';
+import 'package:ostinato/app/pending_purchase_store.dart';
 import 'package:ostinato/app/ui_copy.dart';
 import 'package:ostinato/app/usage_events/usage_moment.dart';
 import 'package:supabase_flutter/supabase_flutter.dart'
@@ -43,6 +45,7 @@ class _Panel {
     WidgetTester t, {
     bool signedIn = true,
     void Function(_Panel)? before,
+    PendingPurchaseStore? pendingStore,
   }) async {
     t.view.physicalSize = const Size(390, 6000);
     t.view.devicePixelRatio = 1;
@@ -57,6 +60,7 @@ class _Panel {
       store: store,
       server: server,
       purchaseCheck: check,
+      pendingStore: pendingStore,
     )..start();
     final panel = _Panel(t, account, store, server, check, hub);
     before?.call(panel);
@@ -143,6 +147,20 @@ class _Panel {
 
   Future<void> refresh() => tap(find.text(core(_refreshKey)));
   static const _refreshKey = MotionAccountString.refreshStatus;
+}
+
+/// The mark of an earlier run of the app; the file has its own test.
+class _Kept implements PendingPurchaseStore {
+  final gate = Completer<bool>();
+
+  @override
+  Future<bool> waits(String accountUserId) => gate.future;
+  @override
+  Future<void> note(String accountUserId) async {}
+  @override
+  Future<void> clear(String accountUserId) async {}
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }
 
 void main() {
@@ -461,6 +479,30 @@ void main() {
       expect(find.byKey(_pending), findsOneWidget);
       expect(p.canChoose, isTrue);
     });
+
+    for (final readable in [true, false]) {
+      testWidgets('it waited when the app was closed (${readable ? '' : 'not '}'
+          'readable): no plan before that is known, then no second purchase '
+          'until "Refresh status"', (t) async {
+        final kept = _Kept();
+        final p = await _Panel.make(t, pendingStore: kept);
+        await p.open();
+        await t.pump();
+        await t.pump();
+        expect(p.canChoose, isFalse);
+        expect(p.store.fetches, 0);
+        readable
+            ? kept.gate.complete(true)
+            : kept.gate.completeError(const FileSystemException('disk'));
+        await t.pumpAndSettle();
+        expect(find.byKey(_pending), findsOneWidget);
+        expect(p.choose, findsNWidgets(2));
+        expect(p.canChoose, isFalse);
+        expect(p.canRestore, isTrue);
+        await p.refresh();
+        expect(p.canChoose, isTrue);
+      });
+    }
 
     testWidgets('approved while the page was closed: the next page shows the '
         'membership', (t) async {
