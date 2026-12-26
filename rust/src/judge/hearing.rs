@@ -341,7 +341,7 @@ impl HearingHint {
         let mic_silent = input.loudest_in_line_db.is_some_and(|db| db < SILENCE_DB);
         // Yalnız oda duyuldu: uygulama sesi ya da kısa nota adı verilmez.
         let only_room = matches!((input.floor_db, input.peak_level_db),
-            (Some(floor), Some(peak)) if peak < floor + DEAF_MARGIN_DB);
+            (Some(floor), Some(peak)) if floor < SILENCE_DB || peak < floor + DEAF_MARGIN_DB);
         if input.permission_denied {
             Self::Permission
         } else if input.voice_isolation

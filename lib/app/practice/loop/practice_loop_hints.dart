@@ -232,15 +232,15 @@ HearingRoom _hintRoom(PracticeSessionController c) {
 
 /// OST-078: the likely cause of the unheard notes, in neutral words. An open
 /// card keeps the hint it has [shown] (no flipping), with one exception: "no
-/// sound" goes as soon as sound arrives, because it is no longer true and the
-/// result will not say it either (O2-116 S14).
+/// sound" goes as soon as sound arrives, and comes when a card from before the
+/// line meets a silent line, because the result says so too (O2-116 S14).
 HearingHint practiceSetupCardHint(
   PracticeSessionController c, {
   HearingHint? shown,
 }) {
   final inLine = c.hearing.loudestInLineDb;
   if (shown != null &&
-      (shown != HearingHint.micSilent || HeardCause.isSilence(inLine))) {
+      (shown == HearingHint.micSilent) == HeardCause.isSilence(inLine)) {
     return shown;
   }
   final route = c.inputRoute;

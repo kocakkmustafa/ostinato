@@ -143,8 +143,8 @@ final class HearingHintInput {
   /// Count-in floor and the loudest level since, in dBFS (null = unknown).
   final double? floorDb, peakLevelDb;
 
-  /// Loudest block of the line so far in dBFS (null = not measured): the value
-  /// the result reads too.
+  /// Loudest block of the line so far in dBFS (null = not measured): from
+  /// the same reading as the result's.
   final double? loudestInLineDb;
 
   /// A wired or Bluetooth headset microphone is the input.
@@ -160,14 +160,17 @@ final class HearingHintInput {
   bool get micModeSuspect =>
       setupWarnings.contains(SetupWarning.voiceIsolation);
 
-  /// No sound arrived in the line; the same rule as in the result.
+  /// No sound arrived in the line: the level of the result's own rule, so the
+  /// result never says "sound reached the microphone" of such a line.
   bool get micSilent => HeardCause.isSilence(loudestInLineDb);
 
   /// The level never rose [kHintMicDeafMarginDb] above the room floor: nothing
   /// but the room was heard, so no hint may name a sound of the app or notes.
+  /// A count-in of silence measured no room to compare with: the same.
   bool get onlyRoom {
     final floor = floorDb, peak = peakLevelDb;
-    return floor != null && peak != null && peak < floor + kHintMicDeafMarginDb;
+    if (floor == null || peak == null) return false;
+    return HeardCause.isSilence(floor) || peak < floor + kHintMicDeafMarginDb;
   }
 }
 

@@ -167,8 +167,7 @@ void main() {
       expect(
         pick(
           headset: true,
-          floor: -60,
-          peak: -58,
+          inLine: -160,
           recent: mix(4, 4, HearingReason.tooLoud),
         ),
         HearingHint.headsetMic,
@@ -273,7 +272,7 @@ void main() {
         HearingHint.micMode,
       );
       expect(
-        pick(warnings: iso, floor: -60, peak: -58, recent: notes),
+        pick(warnings: iso, inLine: -160, recent: notes),
         HearingHint.micMode,
       );
     });
@@ -351,6 +350,17 @@ void main() {
         expect(room(peak, HearingReason.appPlayback), app);
         expect(room(peak, HearingReason.noAttack, short: true), short);
       }
+      // A silent count-in measured no room: faint noise after it is no note.
+      expect(
+        pick(
+          floor: -160,
+          peak: -85,
+          inLine: -85,
+          room: HearingRoom.quiet,
+          recent: mix(4, 4, HearingReason.noAttack, short: true),
+        ),
+        HearingHint.tooFar,
+      );
     });
   });
 

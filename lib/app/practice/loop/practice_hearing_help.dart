@@ -76,7 +76,7 @@ class _PracticeHearingHelpState extends State<PracticeHearingHelp> {
     final c = widget.c;
     if (c.setupCardDue && c.running) {
       // The card keeps the hint it opened with until it closes (no flipping);
-      // only "no sound" goes when sound arrives.
+      // only "no sound" follows what arrives.
       final hint = _hint = practiceSetupCardHint(c, shown: _hint);
       return PracticeSetupCard(
         c: c,

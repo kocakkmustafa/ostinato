@@ -348,6 +348,21 @@ void main() {
       await dispose05f(t, rig);
     });
 
+    testWidgets('a card from the count-in follows a silent line', (t) async {
+      final rig = Rig05f();
+      await boot05f(t, _host(rig), size: _tall);
+      final c = await _live(t, rig);
+      c.hearing.roomFloorDb = c.hearing.peakLevelDb = null;
+      c.hearing.loudestInLineDb = null;
+      _feed(c, HearingReason.unclear, n: 2);
+      await _refresh(t, c);
+      expect(t.widget<Text>(_text).data, HearingHintCopy.general.$1);
+      c.hearing.loudestInLineDb = -160;
+      await _refresh(t, c);
+      expect(t.widget<Text>(_text).data, HearingHintCopy.micSilent.$1);
+      await dispose05f(t, rig);
+    });
+
     testWidgets('"no sound" goes from the open card when sound arrives', (
       t,
     ) async {

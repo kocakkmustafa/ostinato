@@ -29,8 +29,12 @@ Float64List _noise(double Function(double second) amplitude) {
 typedef _Told = ({List<HearingHint> card, HeardCause? result});
 
 /// Plays [audio]; every hint the open card shows, in order, and the result.
-Future<_Told> _told(Float64List audio) async {
-  final rig = Rig('E2 F2 G2 F2 | E2 F2 G2 F2');
+Future<_Told> _told(
+  Float64List audio, {
+  String line = 'E2 F2 G2 F2 | E2 F2 G2 F2',
+  int bpm = 60,
+}) async {
+  final rig = Rig(line, bpm: bpm, target: bpm);
   final c = rig.controller;
   final card = <HearingHint>[];
   c.addListener(() {
@@ -78,6 +82,16 @@ void main() {
 
   test('silence, then faint noise: the card takes "no sound" back', () async {
     final told = await _told(_noise((s) => s < _changeAt ? 0 : .0001));
+    expect(told.card, [HearingHint.micSilent, HearingHint.tooFar]);
+    expect(told.result, HeardCause.noNote);
+  });
+
+  test('the same with fast notes: they are not blamed for it', () async {
+    final told = await _told(
+      _noise((s) => s < 5 ? 0 : .0001),
+      line: '4/4: ${List.filled(16, 's').join(' ')} | s s s s q h',
+      bpm: 110,
+    );
     expect(told.card, [HearingHint.micSilent, HearingHint.tooFar]);
     expect(told.result, HeardCause.noNote);
   });

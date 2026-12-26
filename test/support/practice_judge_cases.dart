@@ -549,6 +549,7 @@ void _hintCases(_Add add, _Limit limit) {
   final heard = {...noDevice, 'inLine': -58};
   add('hint', 'peak without a floor', {...heard, 'floor': null});
   limit('hint', 'only the room', heard, ['peak'], -60, -20);
+  limit('hint', 'a silent count-in', heard, ['floor'], -160, -80);
   limit('hint', 'silent microphone', noDevice, ['inLine'], -160, -20);
 
   for (final bpm in [60, 99, 100, 101, 200, 0, -10]) {
