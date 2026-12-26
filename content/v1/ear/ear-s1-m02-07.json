@@ -103,8 +103,8 @@
     }
   ],
   "adaptation": {
-    "en": "Redo 'Up, down or same' or 'Sing back one note' for the part that did not pass, then come back.",
-    "tr": "Geçmeyen bölüm için 'Yukarı, aşağı, aynı' ya da 'Tek notayı geri söyle' dersini tekrarla, sonra geri dön."
+    "en": "If part 1 did not pass, redo 'High or low?' or 'Up, down or same', then come back. If the singing felt hard, redo 'Sing back one note'.",
+    "tr": "1. bölüm geçmediyse 'Yüksek mi alçak mı?' ya da 'Yukarı, aşağı, aynı' dersini tekrarla, sonra geri dön. Söylemek zor geldiyse 'Tek notayı geri söyle' dersini tekrarla."
   },
   "minutes": 12,
   "expertPending": true

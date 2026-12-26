@@ -38,8 +38,8 @@
     "measurement": ["M"],
     "engineSteps": ["A2", "A3"],
     "task": {
-      "en": "Play the line in eighth notes with a metronome or counting aloud at ♩=70: up box 1, slide into box 2 on string 3, up to D5 and back, slide back into box 1, down to A2. Let the last A2 ring for the whole bar.",
-      "tr": "Diziyi metronomla ya da sesli sayarak ♩=70'te sekizliklerle çal: 1. kutuda çık, 3. telde 2. kutuya kaydır, Re5'e kadar çık ve dön, 1. kutuya geri kaydır, La2'ye in. Son La2 bütün ölçü boyunca çalsın."
+      "en": "Play the line in eighth notes with a metronome or counting aloud at ♩=70: A2 C3 D3 E3 G3 A3 C4 / D4 | E4 G4 A4 C5 D5 C5 A4 G4 | E4 D4 / C4 A3 G3 E3 D3 C3 | A2. The first slide takes you into box 2, the second back into box 1. Let the last A2 ring for the whole bar.",
+      "tr": "Diziyi metronomla ya da sesli sayarak ♩=70'te sekizliklerle çal: La2 Do3 Re3 Mi3 Sol3 La3 Do4 / Re4 | Mi4 Sol4 La4 Do5 Re5 Do5 La4 Sol4 | Mi4 Re4 / Do4 La3 Sol3 Mi3 Re3 Do3 | La2. İlk kaydırma seni 2. kutuya, ikincisi yeniden 1. kutuya götürür. Son La2 bütün ölçü boyunca çalsın."
     },
     "sequence": "A2 C3 D3 E3 G3 A3 C4 / D4 | E4 G4 A4 C5 D5 C5 A4 G4 | E4 D4 / C4 A3 G3 E3 D3 C3 | A2",
     "tempo": { "open": 70, "target": 70 },

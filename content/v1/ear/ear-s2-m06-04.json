@@ -19,8 +19,8 @@
       "tr": "T8'de üstteki nota yine aynı notadır, yalnız daha yüksek. “Aynısı, ama yukarıda” hissini hedefle."
     },
     {
-      "en": "Start from a low, easy note. If the top note is not easy, sing the interval downward or leave it out. If your throat feels tight, stop and rest your voice for 30 minutes.",
-      "tr": "Alçak, kolay bir notadan başla. Üst nota kolay gelmiyorsa aralığı aşağı doğru söyle ya da onu atla. Boğazın sıkışırsa dur ve sesini 30 dakika dinlendir."
+      "en": "Start from a low, easy note. If the top note is not easy, choose a comfortable note as the upper one and sing the interval downward from it, or leave it out. If your throat feels tight, stop and rest your voice for 30 minutes.",
+      "tr": "Alçak, kolay bir notadan başla. Üst nota kolay gelmiyorsa üst nota olarak rahat bir nota seç ve aralığı ondan aşağı doğru söyle ya da onu atla. Boğazın sıkışırsa dur ve sesini 30 dakika dinlendir."
     }
   ],
   "referenceAudio": {
@@ -34,8 +34,8 @@
     "measurement": ["M"],
     "engineSteps": ["A5"],
     "task": {
-      "en": "Eight tasks: sing a starting note, then the P5 or P8 above it, in mixed order. Sing only where it feels easy. Sing in your own octave. If you'd rather not sing, choose the on-screen version: you hear each pair and mark P5 or P8.",
-      "tr": "Sekiz görev: bir başlangıç notası söyle, sonra karışık sırayla onun T5 ya da T8 üstünü. Yalnız rahat olduğu yerde söyle. Kendi oktavında söyle. Söylemek istemezsen ekrandaki sürümü seç: her çifti dinler, T5 mi T8 mi olduğunu işaretlersin."
+      "en": "Eight tasks: sing a starting note, then the P5 or P8 above it, in mixed order. After each one, play both notes on an instrument or a keyboard app to check. Sing only where it feels easy. Sing in your own octave. If you'd rather not sing, choose the on-screen version: you hear each pair and mark P5 or P8.",
+      "tr": "Sekiz görev: bir başlangıç notası söyle, sonra karışık sırayla onun T5 ya da T8 üstünü. Her birinden sonra kontrol etmek için iki notayı da bir çalgıda ya da klavye uygulamasında çal. Yalnız rahat olduğu yerde söyle. Kendi oktavında söyle. Söylemek istemezsen ekrandaki sürümü seç: her çifti dinler, T5 mi T8 mi olduğunu işaretlersin."
     },
     "alternative": {
       "drill": { "type": "interval_name", "count": 8, "params": { "intervals": ["P5", "P8"], "direction": "ascending", "cadence": false, "range": "C3-C5" } },
@@ -66,7 +66,7 @@
       }
     },
     {
-      "error": { "en": "Different note, P8 a semitone low.", "tr": "Farklı nota: T8 yarım ses alçak." },
+      "error": { "en": "Different note, P8 a half step low.", "tr": "Farklı nota: T8 yarım ses alçak." },
       "fix": {
         "en": "You landed on ti. Go a half step higher, until it feels like the starting note again.",
         "tr": "Si'ye konmuşsun. Başlangıç notasıyla aynı hissi verene kadar yarım ses daha çık."

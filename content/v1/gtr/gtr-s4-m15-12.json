@@ -105,8 +105,8 @@
     }
   ],
   "adaptation": {
-    "en": "Work with F and G only, then add A and B.",
-    "tr": "Yalnız F ve G ile çalış, sonra A ve B'yi ekle."
+    "en": "Before the questions, name the notes of F, Fm, G and Gm. Then do the same with A, Am, B and Bm.",
+    "tr": "Sorulardan önce F, Fm, G ve Gm akorlarının notalarını söyle. Sonra aynısını A, Am, B ve Bm ile yap."
   },
   "minutes": 5,
   "expertPending": true

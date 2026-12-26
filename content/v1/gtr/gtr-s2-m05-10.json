@@ -34,8 +34,8 @@
     "measurement": ["M"],
     "engineSteps": ["A3", "A4"],
     "task": {
-      "en": "Play the 8 bars with a metronome or counting aloud, four downstrokes per bar.",
-      "tr": "8 ölçüyü metronomla ya da sesli sayarak, ölçü başına dört aşağı vuruşla çal."
+      "en": "Play A D A E, then A D E A, one bar each, with a metronome or counting aloud, four downstrokes per bar.",
+      "tr": "Metronomla ya da sesli sayarak önce A D A E, sonra A D E A çal; her akor bir ölçü, ölçü başına dört aşağı vuruş."
     },
     "sequence": "4/4: A | D | A | E | A | D | E | A",
     "tempo": { "open": 70, "target": 70 },
@@ -65,10 +65,10 @@
       }
     },
     {
-      "error": { "en": "The sound did not come through clearly.", "tr": "Ses net duyulmadı." },
+      "error": { "en": "The chord buzzes or sounds dull.", "tr": "Akor vızıldıyor ya da boğuk duyuluyor." },
       "fix": {
-        "en": "Strum a little firmer and keep the phone about one metre away.",
-        "tr": "Biraz daha güçlü tara ve telefonu yaklaşık bir metre uzakta tut."
+        "en": "Strum a little firmer and press each finger close to its fret.",
+        "tr": "Biraz daha güçlü tara ve her parmağı perdesine yakın bas."
       }
     }
   ],

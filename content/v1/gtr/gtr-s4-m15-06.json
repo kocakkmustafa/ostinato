@@ -55,7 +55,7 @@
   "prerequisites": [],
   "selfCheck": [
     { "en": "Finger 3 stayed on string 5 between C and F.", "tr": "C ile F arasında 3. parmak 5. telde kaldı." },
-    { "en": "Every string of the chord rang when I plucked them one by one.", "tr": "Akorun tellerini tek tek çekince hepsi çaldı." },
+    { "en": "Every string of each new chord rang when I strummed it.", "tr": "Her yeni akoru taradığımda bütün telleri çınladı." },
     { "en": "My shoulders and fretting hand stayed loose.", "tr": "Omuzlarım ve sol elim gevşek kaldı." }
   ],
   "commonErrors": [
@@ -82,8 +82,8 @@
     }
   ],
   "adaptation": {
-    "en": "Use the four-string F (x-x-3-2-1-1) for the changes first, then the full F.",
-    "tr": "Geçişlerde önce dört telli F'yi (x-x-3-2-1-1) kullan, sonra tam F'ye geç."
+    "en": "Use the four-string F (x-x-3-2-1-1) for the changes first, with finger 4 on string 4 so that finger 3 can stay on string 5. Then play the full F.",
+    "tr": "Geçişlerde önce dört telli F'yi (x-x-3-2-1-1) kullan; 4. parmak 4. telde olsun ki 3. parmak 5. telde kalabilsin. Sonra tam F'yi çal."
   },
   "minutes": 10,
   "expertPending": true

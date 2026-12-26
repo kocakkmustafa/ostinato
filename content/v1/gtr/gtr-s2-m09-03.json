@@ -7,8 +7,8 @@
   },
   "explanation": [
     {
-      "en": "An octave is the same note name, one register higher.",
-      "tr": "Oktav aynı notanın bir bölge yukarıdaki hâlidir."
+      "en": "An octave is the distance from a note to the next note with the same name, for example from F2 up to F3.",
+      "tr": "Oktav, bir notadan aynı adlı bir sonraki notaya olan uzaklıktır; örneğin Fa2'den yukarıdaki Fa3'e."
     },
     {
       "en": "Shape 6→4: finger 1 on string 6, finger 3 or 4 on string 4, two frets higher. F2 at 6/1 pairs with F3 at 4/3.",
@@ -55,7 +55,7 @@
   "commonErrors": [
     {
       "error": { "en": "Different note: the high note is a whole step off.", "tr": "Farklı nota: tiz nota bir tam ses kaymış." },
-      "fix": { "en": "Keep exactly two frets between the fingers; do not use the same fret.", "tr": "Parmaklar arasında tam iki perde bırak; aynı perdeyi kullanma." }
+      "fix": { "en": "Play the high note exactly two frets higher than the low note, for example fret 1 and fret 3. Do not use the same fret.", "tr": "Tiz notayı pes notadan tam iki perde yukarıda çal; örneğin 1. perde ve 3. perde. Aynı perdeyi kullanma." }
     },
     {
       "error": { "en": "The sound did not come through clearly.", "tr": "Ses net duyulmadı." },

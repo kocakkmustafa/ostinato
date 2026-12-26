@@ -7,16 +7,16 @@
   },
   "explanation": [
     {
-      "en": "A full F chord needs a barre. Fmaj7 gives an F sound with no barre.",
-      "tr": "Tam F akoru barre ister. Fmaj7, barre olmadan F sesi verir."
+      "en": "A full F chord needs a barre: one finger pressed flat across several strings. Fmaj7 gives an F sound with no barre.",
+      "tr": "Tam F akoru barre ister: bir parmak birkaç telin üstüne düz basar. Fmaj7, barre olmadan F sesi verir."
     },
     {
       "en": "Fmaj7: x-x-3-2-1-0. Fingers 3, 2 and 1 on strings 4, 3 and 2. String 1 stays open. Play strings 4 to 1.",
       "tr": "Fmaj7: x-x-3-2-1-0. 3., 2. ve 1. parmak 4., 3. ve 2. telde. 1. tel açık kalır. 4.–1. telleri çal."
     },
     {
-      "en": "The open E4 belongs to the chord: it is the major seventh. Fmaj7 is not the same chord as F, but it can take F's place in many progressions.",
-      "tr": "Açık Mi4 akora aittir: büyük yedilidir. Fmaj7, F ile aynı akor değildir; ama birçok ilerlemede F'nin yerini alabilir."
+      "en": "The open E4 belongs to the chord: it is the major seventh, one fret below the next F. The maj7 in the name means this note. Fmaj7 is not the same chord as F, but it can take F's place in many progressions.",
+      "tr": "Açık teldeki Mi4 akora aittir: büyük yedilidir, bir sonraki Fa'nın bir perde altındadır. Addaki maj7 bu notayı anlatır. Fmaj7, F ile aynı akor değildir; ama birçok ilerlemede F'nin yerini alabilir."
     },
     {
       "en": "From C, finger 1 stays on string 2, fret 1. Fingers 2 and 3 each move one string toward the floor.",
@@ -41,8 +41,8 @@
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "Fmaj7 at the Level 2 chord rule, then at least 12 C–Fmaj7 changes in 60 seconds.",
-        "tr": "Fmaj7 Seviye 2 akor ölçütüyle, ardından 60 saniyede en az 12 C–Fmaj7 geçişi."
+        "en": "Fmaj7: every string rings when you pluck them one by one. Then at least 12 C–Fmaj7 changes in 60 seconds.",
+        "tr": "Fmaj7: telleri tek tek çektiğinde hepsi çınlar. Ardından 60 saniyede en az 12 C–Fmaj7 geçişi."
       }
     }
   },
@@ -71,8 +71,8 @@
     }
   ],
   "adaptation": {
-    "en": "Change C–Fmaj7 once per bar at ♩=50 before the 60-second set.",
-    "tr": "60 saniyelik setten önce ♩=50'de her ölçüde bir kez C–Fmaj7 geçişi yap."
+    "en": "Change C–Fmaj7 once every two bars at ♩=50 before the 60-second set.",
+    "tr": "60 saniyelik setten önce ♩=50'de iki ölçüde bir C–Fmaj7 geçişi yap."
   },
   "legacy": "V: guitar.journey.intermediate.f_chord",
   "minutes": 12,

@@ -88,8 +88,8 @@
     }
   ],
   "adaptation": {
-    "en": "Sort five items first, then add three more.",
-    "tr": "Önce beş öğeyi ayır, sonra üç öğe daha ekle."
+    "en": "Before each answer, ask yourself one thing: is it a number on a string line, or a letter such as E or G?",
+    "tr": "Her cevaptan önce kendine tek bir şey sor: bu, tel çizgisi üstünde bir sayı mı, yoksa Mi ya da Sol gibi bir ad mı?"
   },
   "minutes": 5,
   "expertPending": true

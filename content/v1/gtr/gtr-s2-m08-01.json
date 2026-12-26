@@ -66,8 +66,8 @@
     }
   ],
   "adaptation": {
-    "en": "Start on frets 5–8, where the frets are closer together, then move back to frets 1–4.",
-    "tr": "Perdelerin daha sık olduğu 5.–8. perdelerde başla, sonra 1.–4. perdeye dön."
+    "en": "Start on frets 5–8, where the frets are closer together. Do this part without the app listening, because it expects the notes of frets 1–4. Then move back to frets 1–4.",
+    "tr": "Perdelerin daha sık olduğu 5.–8. perdelerde başla. Bu bölümü uygulama seni dinlemiyorken yap, çünkü uygulama 1.–4. perdelerin notalarını bekler. Sonra 1.–4. perdeye dön."
   },
   "minutes": 10,
   "expertPending": true

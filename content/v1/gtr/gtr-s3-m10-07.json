@@ -11,16 +11,16 @@
       "tr": "Kökü bir oktav yukarıda yeniden ekle. Akor dolgunlaşır ama yine power chord'dur: üçlü yok."
     },
     {
-      "en": "E5: 0-2-2-x-x-x. Fingers 2 and 3 on strings 5 and 4 at fret 2: E2, B2, E3.",
-      "tr": "E5: 0-2-2-x-x-x. 2. ve 3. parmak 5. ve 4. telin 2. perdesinde: Mi2, Si2, Mi3."
+      "en": "E5: 0-2-2-x-x-x. Fingers 2 and 3 on strings 5 and 4 at fret 2: E2, B2, E3. Lay finger 1 lightly across strings 3 to 1 to keep them quiet.",
+      "tr": "E5: 0-2-2-x-x-x. 2. ve 3. parmak 5. ve 4. telin 2. perdesinde: Mi2, Si2, Mi3. 3.–1. teller sessiz kalsın diye 1. parmağı üstlerine hafifçe yatır."
     },
     {
-      "en": "A5: x-0-2-2-x-x. The same two fingers move to strings 4 and 3: A2, E3, A3.",
-      "tr": "A5: x-0-2-2-x-x. Aynı iki parmak 4. ve 3. tele geçer: La2, Mi3, La3."
+      "en": "A5: x-0-2-2-x-x. The same two fingers move to strings 4 and 3: A2, E3, A3. Finger 1 now lies lightly on strings 2 and 1. Start the stroke on string 5.",
+      "tr": "A5: x-0-2-2-x-x. Aynı iki parmak 4. ve 3. tele geçer: La2, Mi3, La3. 1. parmak şimdi 2. ve 1. telin üstünde hafifçe yatar. Vuruşa 5. telden başla."
     },
     {
-      "en": "D5: x-x-0-2-3-x. Finger 1 on string 3, fret 2; finger 3 on string 2, fret 3: D3, A3, D4. Start the stroke on string 4.",
-      "tr": "D5: x-x-0-2-3-x. 1. parmak 3. telin 2. perdesinde, 3. parmak 2. telin 3. perdesinde: Re3, La3, Re4. Vuruşa 4. telden başla."
+      "en": "D5: x-x-0-2-3-x. Finger 1 on string 3, fret 2; finger 3 on string 2, fret 3: D3, A3, D4. Start the stroke on string 4 and let the underside of finger 1 touch string 1.",
+      "tr": "D5: x-x-0-2-3-x. 1. parmak 3. telin 2. perdesinde, 3. parmak 2. telin 3. perdesinde: Re3, La3, Re4. Vuruşa 4. telden başla ve 1. parmağın alt yüzü 1. tele değsin."
     },
     {
       "en": "The movable form adds finger 4: G5 is 3-5-5-x-x-x. Use it later in riffs; here keep to the open shapes.",
@@ -41,7 +41,7 @@
       "en": "Strike E5 four times, then A5 four times, then D5 four times, in your own time. Then pluck each chord string by string; listen to each string yourself.",
       "tr": "Kendi hızında E5'e dört kez, sonra A5'e dört kez, sonra D5'e dört kez vur. Sonra her akoru tel tel çek; her teli kendin dinle."
     },
-    "sequence": "E5 E5 E5 E5 | A5 A5 A5 A5 | D5 D5 D5 D5",
+    "sequence": "E2 B2 E3:h | A2 E3 A3:h | D3 A3 D4:h",
     "pass": { "levelDefault": true }
   },
   "fallback": "selfCheck",

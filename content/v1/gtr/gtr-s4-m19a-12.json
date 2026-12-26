@@ -11,8 +11,8 @@
       "tr": "Greensleeves 16. yüzyıldan geleneksel bir İngiliz ezgisidir. Ezgi kamu malıdır; bu düzenlemedeki bas ve akorlar Ostinato'nundur."
     },
     {
-      "en": "The piece is in 6/8: two beats per bar, each a dotted quarter. Count '1 2 3 4 5 6' and feel the beats on 1 and 4.",
-      "tr": "Parça 6/8'liktir: ölçüde iki vuruş, her biri noktalı dörtlük. '1 2 3 4 5 6' diye say ve vuruşları 1 ile 4'te hisset."
+      "en": "The piece is in 6/8: two beats per bar, each a dotted quarter. Count '1 2 3 4 5 6' and feel the beats on 1 and 4. The line shows no note lengths, so use this rule: three melody notes in a beat are even eighths; two are long-short, a quarter and an eighth; one lasts the whole beat. In bars 8 and 16 the one note lasts the whole bar. The first A3 is one eighth, on count 6.",
+      "tr": "Parça 6/8'liktir: ölçüde iki vuruş, her biri noktalı dörtlük. '1 2 3 4 5 6' diye say ve vuruşları 1 ile 4'te hisset. Dizi nota sürelerini göstermez, bu yüzden şu kuralı kullan: bir vuruşta üç melodi notası varsa eşit sekizliktir; iki nota varsa uzun-kısadır, bir dörtlük ve bir sekizlik; tek nota bütün vuruş sürer. 8. ve 16. ölçülerde tek nota bütün ölçü sürer. İlk La3 bir sekizliktir ve 6. sayıma düşer."
     },
     {
       "en": "The thumb plays one bass note on each beat: A2 for Am, C3 for C, G2 for G, E2 for Em and E. In bars 8 and 16 one A2 rings for the whole bar. The melody starts alone on A3 before bar 1.",
@@ -38,8 +38,8 @@
     "measurement": ["M"],
     "engineSteps": ["A2", "A3"],
     "task": {
-      "en": "Play the 16 bars with a metronome or counting aloud; the dotted-quarter beat is ♩.=40. Pluck the bass with p on beats 1 and 4, the melody with i and m. A slash marks a bass note and a melody note plucked together.",
-      "tr": "16 ölçüyü metronomla ya da sesli sayarak çal; noktalı dörtlük vuruşu ♩.=40. Bası p ile 1. ve 4. vuruşta, melodiyi i ve m ile çek. Eğik çizgi birlikte çekilen bir bas ve bir melodi notasını gösterir."
+      "en": "Play the 16 bars with a metronome or counting aloud; the dotted-quarter beat is ♩.=40. The line: A3 | A2/C4 D4 C3/E4 F4 E4 | G2/D4 B3 E2/G3 A3 B3 | A2/C4 A3 E2/A3 G♯3 A3 | E2/B3 G♯3 E2/E3 A3 | A2/C4 D4 C3/E4 F4 E4 | G2/D4 B3 E2/G3 A3 B3 | A2/C4 B3 A3 E2/G♯3 F♯3 G♯3 | A2/A3 | C3/G4 E2/G4 F♯4 E4 | G2/D4 B3 E2/G3 A3 B3 | A2/C4 A3 E2/A3 G♯3 A3 | E2/B3 G♯3 E2/E3 | C3/G4 E2/G4 F♯4 E4 | G2/D4 B3 E2/G3 A3 B3 | A2/C4 B3 A3 E2/G♯3 F♯3 G♯3 | A2/A3. Pluck the bass with p on beats 1 and 4, the melody with i and m. A slash marks a bass note and a melody note plucked together.",
+      "tr": "16 ölçüyü metronomla ya da sesli sayarak çal; noktalı dörtlük vuruşu ♩.=40. Dizi: La3 | La2/Do4 Re4 Do3/Mi4 Fa4 Mi4 | Sol2/Re4 Si3 Mi2/Sol3 La3 Si3 | La2/Do4 La3 Mi2/La3 Sol♯3 La3 | Mi2/Si3 Sol♯3 Mi2/Mi3 La3 | La2/Do4 Re4 Do3/Mi4 Fa4 Mi4 | Sol2/Re4 Si3 Mi2/Sol3 La3 Si3 | La2/Do4 Si3 La3 Mi2/Sol♯3 Fa♯3 Sol♯3 | La2/La3 | Do3/Sol4 Mi2/Sol4 Fa♯4 Mi4 | Sol2/Re4 Si3 Mi2/Sol3 La3 Si3 | La2/Do4 La3 Mi2/La3 Sol♯3 La3 | Mi2/Si3 Sol♯3 Mi2/Mi3 | Do3/Sol4 Mi2/Sol4 Fa♯4 Mi4 | Sol2/Re4 Si3 Mi2/Sol3 La3 Si3 | La2/Do4 Si3 La3 Mi2/Sol♯3 Fa♯3 Sol♯3 | La2/La3. Bası p ile 1. ve 4. vuruşta, melodiyi i ve m ile çek. Eğik çizgi birlikte çekilen bir bas ve bir melodi notasını gösterir."
     },
     "sequence": "6/8: A3 | A2/C4 D4 C3/E4 F4 E4 | G2/D4 B3 E2/G3 A3 B3 | A2/C4 A3 E2/A3 G♯3 A3 | E2/B3 G♯3 E2/E3 A3 | A2/C4 D4 C3/E4 F4 E4 | G2/D4 B3 E2/G3 A3 B3 | A2/C4 B3 A3 E2/G♯3 F♯3 G♯3 | A2/A3 | C3/G4 E2/G4 F♯4 E4 | G2/D4 B3 E2/G3 A3 B3 | A2/C4 A3 E2/A3 G♯3 A3 | E2/B3 G♯3 E2/E3 | C3/G4 E2/G4 F♯4 E4 | G2/D4 B3 E2/G3 A3 B3 | A2/C4 B3 A3 E2/G♯3 F♯3 G♯3 | A2/A3",
     "tempo": { "open": 40, "target": 40 },

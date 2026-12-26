@@ -90,8 +90,8 @@
     }
   ],
   "adaptation": {
-    "en": "Point at each sign on the screen and say its name out loud before you answer.",
-    "tr": "Cevaplamadan önce ekrandaki her işareti göster ve adını sesli söyle."
+    "en": "Before you answer, say only what you see: one line, two lines or two numbers. Then choose the name that fits.",
+    "tr": "Cevaplamadan önce yalnız gördüğünü söyle: tek çizgi, iki çizgi ya da iki sayı. Sonra ona uyan adı seç."
   },
   "minutes": 5,
   "expertPending": true

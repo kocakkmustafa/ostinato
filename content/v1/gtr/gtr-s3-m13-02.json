@@ -48,8 +48,8 @@
       "A3"
     ],
     "task": {
-      "en": "Play open string 5 (A2) in swung eighths for four bars with the click: down on the long note, up on the short one. The app does not measure the swing; listen for the long-short feel yourself.",
-      "tr": "Açık 5. teli (La2) klikle dört ölçü swing'li sekizliklerle çal: uzun notada aşağı, kısa notada yukarı. Uygulama swing'i ölçmez; uzun-kısa hissini kendin dinle."
+      "en": "Play open string 5 (A2) in swung eighths for four bars with the click: down on the long note, up on the short one. The sound example plays the eighths evenly, so take the long-short feel from your own count, 1-ta-ta. The app does not measure the swing; listen for the long-short feel yourself.",
+      "tr": "Açık 5. teli (La2) klikle dört ölçü swing'li sekizliklerle çal: uzun notada aşağı, kısa notada yukarı. Ses örneği sekizlikleri eşit çalar; bu yüzden uzun-kısa hissini kendi sayışından al: 1-ta-ta. Uygulama swing'i ölçmez; uzun-kısa hissini kendin dinle."
     },
     "sequence": "4/4: A2:e A2:e A2:e A2:e A2:e A2:e A2:e A2:e | A2:e A2:e A2:e A2:e A2:e A2:e A2:e A2:e | A2:e A2:e A2:e A2:e A2:e A2:e A2:e A2:e | A2:e A2:e A2:e A2:e A2:e A2:e A2:e A2:e",
     "tempo": {
@@ -80,8 +80,8 @@
       "tr": "Ne hızlandım ne de yavaşladım."
     },
     {
-      "en": "My line matched the reference.",
-      "tr": "Çaldıklarım referansla aynıydı."
+      "en": "I counted 1-ta-ta through all four bars.",
+      "tr": "Dört ölçünün hepsinde 1-ta-ta diye saydım."
     }
   ],
   "commonErrors": [

@@ -2,8 +2,8 @@
   "id": "gtr-s3-m14-07",
   "title": { "en": "Capo and transposition", "tr": "Kapo ve transpozisyon" },
   "goal": {
-    "en": "Chooses capo frets 2, 3 and 5 to reach a target key and plays I–IV–V–I so that it sounds in that key.",
-    "tr": "Hedef tona ulaşmak için kapo perdesini (2., 3. ve 5.) seçer ve I–IV–V–I'yi o tonda duyulacak şekilde çalar."
+    "en": "Chooses capo frets 2, 3 and 5 to reach a target key and plays a four-chord progression so that it sounds in that key.",
+    "tr": "Hedef tona ulaşmak için kapo perdesini (2., 3. ve 5.) seçer ve dört akorluk bir ilerlemeyi o tonda duyulacak şekilde çalar."
   },
   "explanation": [
     {
@@ -61,7 +61,7 @@
       }
     },
     {
-      "error": { "en": "The sound did not come through clearly.", "tr": "Ses net duyulmadı." },
+      "error": { "en": "The strings buzz or sound dull.", "tr": "Teller vızıldıyor ya da boğuk duyuluyor." },
       "fix": {
         "en": "The strings buzz under the capo. Move it closer to the fret and keep it straight.",
         "tr": "Teller kaponun altında vızıldıyor. Kapoyu perdeye yaklaştır ve düz tut."

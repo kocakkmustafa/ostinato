@@ -19,8 +19,8 @@
       "tr": "Sayılar yazı gibi soldan sağa okunur. Sayı parmak numarası değildir."
     },
     {
-      "en": "TAB spacing does not show rhythm. Take the rhythm from the count above the TAB; here every note is one beat.",
-      "tr": "Tab'daki boşluklar ritmi göstermez. Ritmi tab'ın üstündeki sayımdan al; burada her nota bir vuruştur."
+      "en": "TAB spacing does not show rhythm. Take the rhythm from the count above the TAB; here every note is one beat, which is one click. Four beats make one bar.",
+      "tr": "Tab'daki boşluklar ritmi göstermez. Ritmi tab'ın üstündeki sayımdan al; burada her nota bir vuruştur, yani bir klik. Dört vuruş bir ölçü eder."
     },
     {
       "en": "Today's notes: string 6 open (E2) and fret 3 (G2), string 5 open (A2) and fret 3 (C3).",

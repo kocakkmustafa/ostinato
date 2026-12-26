@@ -11,20 +11,20 @@
       "tr": "Sabit parmak iki akorda da aynı tel ve perdede basılı kalır. Elini yerinde tutar."
     },
     {
-      "en": "A guide finger stays on the same string and slides to a new fret. It never leaves the string.",
-      "tr": "Kılavuz parmak aynı telde kalır ve yeni perdeye kayar. Telden hiç ayrılmaz."
+      "en": "A guide finger stays on the same string and slides to a new fret. It never leaves the string. You will use one in the next lesson, A to D.",
+      "tr": "Kılavuz parmak aynı telde kalır ve yeni perdeye kayar. Telden hiç ayrılmaz. Sonraki derste, A'dan D'ye geçerken bir tane kullanacaksın."
     },
     {
-      "en": "Am (x-0-2-2-1-0) and C (x-3-2-0-1-0) share two notes: finger 1 on string 2, fret 1 and finger 2 on string 4, fret 2. Keep both pressed lightly.",
-      "tr": "Am (x-0-2-2-1-0) ve C (x-3-2-0-1-0) iki notayı paylaşır: 2. telin 1. perdesinde 1. parmak, 4. telin 2. perdesinde 2. parmak. İkisini hafifçe basılı tut."
+      "en": "Am (x-0-2-2-1-0) and C (x-3-2-0-1-0) share two fingers: finger 1 on string 2, fret 1 and finger 2 on string 4, fret 2. Keep both pressed lightly.",
+      "tr": "Am (x-0-2-2-1-0) ve C (x-3-2-0-1-0) iki parmağı paylaşır: 2. telin 1. perdesinde 1. parmak, 4. telin 2. perdesinde 2. parmak. İkisini hafifçe basılı tut."
     },
     {
       "en": "Only finger 3 travels: from string 3, fret 2 in Am to string 5, fret 3 in C.",
       "tr": "Yalnız 3. parmak yol alır: Am'de 3. telin 2. perdesinden C'de 5. telin 3. perdesine."
     },
     {
-      "en": "Lift the fingers only a little above the strings; small moves are fast moves.",
-      "tr": "Parmakları tellerin yalnız biraz üstüne kaldır; küçük hareket hızlı harekettir."
+      "en": "Lift finger 3 only a little above the strings; small moves are fast moves.",
+      "tr": "3. parmağı tellerin yalnız biraz üstüne kaldır; küçük hareket hızlı harekettir."
     }
   ],
   "referenceAudio": {
@@ -69,15 +69,15 @@
     {
       "error": { "en": "Changes counted: below the target.", "tr": "Sayılan geçiş: hedefin altında." },
       "fix": {
-        "en": "Lift the fingers less and look at the next spot first; aim for even changes, not fast ones.",
-        "tr": "Parmakları daha az kaldır ve önce sonraki yere bak; hızlı değil düzenli geçişe odaklan."
+        "en": "Keep fingers 1 and 2 down, lift finger 3 less and look at its next spot first; aim for even changes, not fast ones.",
+        "tr": "1. ve 2. parmağı basılı tut, 3. parmağı daha az kaldır ve önce onun sonraki yerine bak; hızlı değil düzenli geçişe odaklan."
       }
     },
     {
-      "error": { "en": "The sound did not come through clearly.", "tr": "Ses net duyulmadı." },
+      "error": { "en": "The chord buzzes or sounds dull.", "tr": "Akor vızıldıyor ya da boğuk duyuluyor." },
       "fix": {
-        "en": "Strum a little firmer and keep the phone about one metre away.",
-        "tr": "Biraz daha güçlü vur ve telefonu yaklaşık bir metre uzakta tut."
+        "en": "Strum a little firmer and press each finger close to its fret.",
+        "tr": "Biraz daha güçlü tara ve her parmağı perdesine yakın bas."
       }
     }
   ],

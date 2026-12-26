@@ -38,8 +38,8 @@
     "measurement": ["M"],
     "engineSteps": ["A3", "A4"],
     "task": {
-      "en": "Play the eight bars with a metronome or counting aloud. The tempo counts dotted quarters (big beats): start at ♩.=40 and move up in steps of 5 to ♩.=50.",
-      "tr": "Sekiz ölçüyü metronomla ya da sesli sayarak çal. Tempo noktalı dörtlükleri (büyük vuruşları) sayar: ♩.=40'tan başla, 5'er adımla ♩.=50'ye çık."
+      "en": "Play Am Am E E, then Am Am E Am, one bar each, with a metronome or counting aloud. The tempo counts dotted quarters (big beats): start at ♩.=40 and move up in steps of 5 to ♩.=50.",
+      "tr": "Metronomla ya da sesli sayarak önce Am Am E E, sonra Am Am E Am çal; her akor bir ölçü. Tempo noktalı dörtlükleri (büyük vuruşları) sayar: ♩.=40'tan başla, 5'er adımla ♩.=50'ye çık."
     },
     "sequence": "6/8: Am q e q e | Am q e q e | E q e q e | E q e q e | Am q e q e | Am q e q e | E q e q e | Am q e q e",
     "tempo": { "open": 40, "target": 50 },

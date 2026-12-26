@@ -34,8 +34,8 @@
     "measurement": ["M"],
     "engineSteps": ["A2", "A3"],
     "task": {
-      "en": "Play the three bars in quarter notes with the click. Start at ♩=50 and move up in steps of 5 to ♩=60. Play three sets at most.",
-      "tr": "Üç ölçüyü klikle dörtlük olarak çal. ♩=50'den başla, 5'er adımla ♩=60'a çık. En fazla üç set çal."
+      "en": "Play the three bars in quarter notes with the click. One set is the three bars once. Play three sets at most: one at ♩=50, one at ♩=55 and one at ♩=60.",
+      "tr": "Üç ölçüyü klikle dörtlük olarak çal. Bir set, üç ölçünün bir kez çalınmasıdır. En fazla üç set çal: biri ♩=50'de, biri ♩=55'te, biri ♩=60'ta."
     },
     "sequence": "F2 B2 G2 C♯3 | A♯2 E3 C3 F♯3 | D♯3 A3 F3 B3",
     "tempo": { "open": 50, "target": 60 },
@@ -66,8 +66,8 @@
     }
   ],
   "adaptation": {
-    "en": "Do the spider on frets 5–8, where the frets are closer together.",
-    "tr": "Örümceği perdelerin daha sık olduğu 5.–8. perdelerde yap."
+    "en": "Do the spider on frets 5–8, where the frets are closer together. Do this without the app listening, because it expects the notes of frets 1–4.",
+    "tr": "Örümceği perdelerin daha sık olduğu 5.–8. perdelerde yap. Bunu uygulama seni dinlemiyorken yap, çünkü uygulama 1.–4. perdelerin notalarını bekler."
   },
   "minutes": 10,
   "expertPending": true

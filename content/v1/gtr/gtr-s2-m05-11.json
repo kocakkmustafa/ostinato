@@ -7,8 +7,8 @@
   },
   "explanation": [
     {
-      "en": "In A minor, Am is home, Dm is chord iv and E is chord V. The E chord is major on purpose.",
-      "tr": "La minörde Am evdir, Dm iv. akor, E ise V. akordur. E akoru bilerek majördür."
+      "en": "In A minor, Am is home, Dm is chord iv and E is chord V. Small numerals mean minor chords, large ones major. The E chord is major on purpose.",
+      "tr": "La minörde Am evdir, Dm iv. akor, E ise V. akordur. Küçük harfli rakamlar minör, büyük harfli rakamlar majör akoru gösterir. E akoru bilerek majördür."
     },
     {
       "en": "E contains G♯3, one semitone below A. That note pulls strongly back to Am.",
@@ -19,8 +19,8 @@
       "tr": "Am ile E aynı parmak biçimidir, aralarında bir tel vardır. E için bütün biçimi bir tel yukarı, tavana doğru taşı."
     },
     {
-      "en": "Dm to Am: every finger moves one string toward the ceiling. Fingers 1 and 2 keep their frets; finger 3 goes from fret 3 to fret 2.",
-      "tr": "Dm'den Am'ye: her parmak bir tel yukarı, tavana doğru gider. 1. ve 2. parmak kendi perdesinde kalır; 3. parmak 3. perdeden 2. perdeye geçer."
+      "en": "Dm to Am: every finger moves one string toward the ceiling. Fingers 1 and 2 keep their frets; finger 3 goes from fret 3 to fret 2. Dm to E is new: make the same move, but two strings toward the ceiling.",
+      "tr": "Dm'den Am'ye: her parmak bir tel yukarı, tavana doğru gider. 1. ve 2. parmak kendi perdesinde kalır; 3. parmak 3. perdeden 2. perdeye geçer. Dm'den E'ye geçiş yenidir: aynı hareketi yap, ama tavana doğru iki tel git."
     }
   ],
   "referenceAudio": {
@@ -34,8 +34,8 @@
     "measurement": ["M"],
     "engineSteps": ["A3", "A4"],
     "task": {
-      "en": "Play the 8 bars with a metronome or counting aloud, four downstrokes per bar.",
-      "tr": "8 ölçüyü metronomla ya da sesli sayarak, ölçü başına dört aşağı vuruşla çal."
+      "en": "Play Am Dm Am E, then Am Dm E Am, one bar each, with a metronome or counting aloud, four downstrokes per bar.",
+      "tr": "Metronomla ya da sesli sayarak önce Am Dm Am E, sonra Am Dm E Am çal; her akor bir ölçü, ölçü başına dört aşağı vuruş."
     },
     "sequence": "4/4: Am | Dm | Am | E | Am | Dm | E | Am",
     "tempo": { "open": 70, "target": 70 },
@@ -60,15 +60,15 @@
     {
       "error": { "en": "Correct, but late.", "tr": "Doğru, ama geç." },
       "fix": {
-        "en": "The change starts too late. Lift the fingers right after the strum on beat 4; do not wait for beat 1.",
-        "tr": "Geçiş çok geç başlıyor. 4. vuruşu çaldıktan hemen sonra parmakları kaldır; 1. vuruşu bekleme."
+        "en": "The change starts too late. Lift the fingers right on beat 4 and strum the open strings; do not wait for beat 1.",
+        "tr": "Geçiş çok geç başlıyor. Parmakları tam 4. vuruşta kaldır ve açık telleri tara; 1. vuruşu bekleme."
       }
     },
     {
-      "error": { "en": "The sound did not come through clearly.", "tr": "Ses net duyulmadı." },
+      "error": { "en": "The chord buzzes or sounds dull.", "tr": "Akor vızıldıyor ya da boğuk duyuluyor." },
       "fix": {
-        "en": "Strum a little firmer and keep the phone about one metre away.",
-        "tr": "Biraz daha güçlü tara ve telefonu yaklaşık bir metre uzakta tut."
+        "en": "Strum a little firmer and press each finger close to its fret.",
+        "tr": "Biraz daha güçlü tara ve her parmağı perdesine yakın bas."
       }
     }
   ],

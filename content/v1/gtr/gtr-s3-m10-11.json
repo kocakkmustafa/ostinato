@@ -23,8 +23,8 @@
       "tr": "4. ölçü: 1'de bir buçuk vuruş tutulan D5, 2'nin 've'sinde 3'ün üstünden tutulan C5, 4'te E5."
     },
     {
-      "en": "Count eighths aloud: '1 and 2 and 3 and 4 and'. Keep the strumming hand moving on the rests and held beats, just above the strings.",
-      "tr": "Sekizlikleri sesli say: '1 ve 2 ve 3 ve 4 ve'. Suslarda ve tutulan vuruşlarda sağ el tellerin hemen üstünde hareket etmeyi sürdürsün."
+      "en": "Count eighths aloud: '1 and 2 and 3 and 4 and'. Move the strumming hand down on every eighth, as in the chugs. On the rests and held beats, let it pass just above the strings.",
+      "tr": "Sekizlikleri sesli say: '1 ve 2 ve 3 ve 4 ve'. Chug'lardaki gibi sağ eli her sekizlikte aşağı indir. Suslarda ve tutulan vuruşlarda el tellerin hemen üstünden geçsin."
     }
   ],
   "referenceAudio": {
@@ -70,10 +70,10 @@
       }
     },
     {
-      "error": { "en": "The sound did not come through clearly.", "tr": "Ses net duyulmadı." },
+      "error": { "en": "Different chord: one string not heard.", "tr": "Farklı akor: bir tel duyulmadı." },
       "fix": {
-        "en": "Find a quieter spot, keep the phone close and use headphones for the click.",
-        "tr": "Daha sessiz bir yer bul, telefonu yakın tut ve klik için kulaklık kullan."
+        "en": "Strum a little firmer and press each finger close to its fret.",
+        "tr": "Biraz daha güçlü tara ve her parmağı perdesine yakın bas."
       }
     }
   ],

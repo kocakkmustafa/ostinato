@@ -15,8 +15,8 @@
       "tr": "Amfisiz elektro gitarın sesi kısıktır. Telefonu tellere 15–20 cm uzaklığa, sap ile köprü arasına koy ve sessiz bir odada çalış."
     },
     {
-      "en": "If you use a small amp, choose a clean sound at low volume. Distortion and effects blur the notes for the microphone.",
-      "tr": "Küçük bir amfi kullanırsan temiz bir ses ve düşük seviye seç. Distorsiyon ve efektler notaları mikrofon için bulanıklaştırır."
+      "en": "If you use a small amp, choose a clean sound at low volume. Turn off distortion (a rough, fuzzy sound) and effects such as echo. They blur the notes for the microphone.",
+      "tr": "Küçük bir amfi kullanırsan temiz bir ses ve düşük seviye seç. Distorsiyonu (pürüzlü, cızırtılı bir ses) ve yankı gibi efektleri kapat. Bunlar notaları mikrofon için bulanıklaştırır."
     },
     {
       "en": "A headphone amp is for your own ears. The phone does not hear your headphones; it still listens to the strings. Keep the headphone volume low.",
@@ -72,8 +72,8 @@
     {
       "error": { "en": "The app couldn't hear strings 5 and 6; it heard the others.", "tr": "Uygulama 5. ve 6. telleri duyamadı; ötekileri duydu." },
       "fix": {
-        "en": "On a solid body, low strings are harder for the phone to hear. Move the phone a little toward the neck pickup and pick those strings closer to the neck.",
-        "tr": "Gövdesi dolu gitarda telefon pes telleri daha zor duyar. Telefonu biraz sap manyetiğine doğru kaydır ve bu telleri sapa yakın çek."
+        "en": "On an electric guitar without a hollow body, low strings are harder for the phone to hear. Move the phone a little toward the neck and pick those strings closer to the neck.",
+        "tr": "Gövdesinin içi boş olmayan elektro gitarda telefon pes telleri daha zor duyar. Telefonu biraz sapa doğru kaydır ve bu telleri sapa yakın çal."
       }
     }
   ],

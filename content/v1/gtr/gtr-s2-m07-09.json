@@ -11,16 +11,16 @@
       "tr": "Kapo bütün telleri bir perdede sıkıştırır. Şekiller aynı kalır; ses her perdede yarım ses yükselir."
     },
     {
-      "en": "With the capo at fret 2, the G shape sounds A. The TAB counts frets from the capo; the sounding key is A.",
-      "tr": "Kapo 2. perdedeyken G şekli A olarak duyulur. Tab, perdeleri kapodan sayar; duyulan ton La'dır."
+      "en": "With the capo at fret 2, the G shape (3-2-0-0-0-3) sounds A. Shape numbers and TAB count frets from the capo; the sounding key is A.",
+      "tr": "Kapo 2. perdedeyken G şekli (3-2-0-0-0-3) A olarak duyulur. Şekil sayıları ve tab, perdeleri kapodan sayar; duyulan ton La'dır."
     },
     {
       "en": "Place the capo just behind fret 2, straight across the neck. Tight enough for clean notes, no tighter.",
       "tr": "Kapoyu 2. perdenin hemen arkasına, sapa dik koy. Temiz ses verecek kadar sık, daha fazla değil."
     },
     {
-      "en": "A capo can pull the strings slightly sharp. Check the tuning after you put it on.",
-      "tr": "Kapo telleri biraz tizleştirebilir. Taktıktan sonra akordu kontrol et."
+      "en": "A capo can pull the strings slightly sharp (too high). Check the tuning after you put it on. With the capo at fret 2, the open strings from 6 to 1 sound F♯2 B2 E3 A3 C♯4 F♯4.",
+      "tr": "Kapo telleri biraz tizleştirebilir (sesleri fazla yükselir). Taktıktan sonra akordu kontrol et. Kapo 2. perdedeyken 6. telden 1. tele açık teller Fa♯2 Si2 Mi3 La3 Do♯4 Fa♯4 verir."
     },
     {
       "en": "Listen for the sounding notes: A2 C♯3 E3 A3 C♯4 A4.",
@@ -61,7 +61,7 @@
       }
     },
     {
-      "error": { "en": "The sound did not come through clearly.", "tr": "Ses net duyulmadı." },
+      "error": { "en": "The chord buzzes or sounds dull.", "tr": "Akor vızıldıyor ya da boğuk duyuluyor." },
       "fix": {
         "en": "The strings buzz under the capo. Move it closer to the fret and keep it straight.",
         "tr": "Teller kaponun altında vızıldıyor. Kapoyu perdeye yaklaştır ve düz tut."

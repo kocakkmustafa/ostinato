@@ -50,7 +50,7 @@
   "prerequisites": ["gtr-s3-m10-12"],
   "selfCheck": [
     { "en": "I kept finger 1 near fret 5 the whole time.", "tr": "1. parmağı baştan sona 5. perdenin yakınında tuttum." },
-    { "en": "I played exactly two notes on each string.", "tr": "Her telde tam iki nota çaldım." },
+    { "en": "On the way up, I played exactly two notes on each string.", "tr": "Çıkarken her telde tam iki nota çaldım." },
     { "en": "My line matched the reference.", "tr": "Çaldıklarım referansla aynıydı." }
   ],
   "commonErrors": [

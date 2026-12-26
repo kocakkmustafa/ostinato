@@ -87,12 +87,12 @@
     },
     {
       "error": {
-        "en": "The sound did not come through clearly.",
-        "tr": "Ses net duyulmadı."
+        "en": "The chord buzzes or sounds dull.",
+        "tr": "Akor vızıldıyor ya da boğuk duyuluyor."
       },
       "fix": {
-        "en": "Find a quieter spot, keep the phone close and use headphones for the click.",
-        "tr": "Daha sessiz bir yer bul, telefonu yakın tut ve klik için kulaklık kullan."
+        "en": "Strum a little firmer and press each finger close to its fret.",
+        "tr": "Biraz daha güçlü tara ve her parmağı perdesine yakın bas."
       }
     }
   ],

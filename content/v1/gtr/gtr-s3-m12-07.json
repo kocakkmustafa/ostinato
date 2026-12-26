@@ -10,16 +10,16 @@
   },
   "explanation": [
     {
-      "en": "In an arpeggio each finger keeps its string: p on the bass, i on string 3, m on string 2, a on string 1.",
-      "tr": "Arpejde her parmak kendi telinde kalır: p basta, i 3. telde, m 2. telde, a 1. telde."
+      "en": "An arpeggio is a broken chord: its notes sound one after another. Each finger keeps its string: p on the bass, i on string 3, m on string 2, a on string 1.",
+      "tr": "Arpej, kırık akordur: notaları birbiri ardına duyulur. Her parmak kendi telinde kalır: p basta, i 3. telde, m 2. telde, a 1. telde."
     },
     {
       "en": "Mauro Giuliani (1781–1829) wrote 120 right-hand arpeggios in his Op. 1. They use only C and G7, so all your attention goes to the right hand. The four patterns here are short Ostinato exercises after his, with one bass note per chord.",
       "tr": "Mauro Giuliani (1781–1829), Op. 1'inde 120 sağ el arpeji yazdı. Hepsi yalnız C ve G7 kullanır; böylece bütün dikkatin sağ elde kalır. Buradaki dört kalıp, onunkiler örnek alınarak yazılmış kısa Ostinato alıştırmalarıdır; her akorda tek bir bas notası vardır."
     },
     {
-      "en": "C is x-3-2-0-1-0 with p on C3. G7 is 3-2-0-0-0-1 with p on G2 and a on F4 at string 1, fret 1.",
-      "tr": "C x-3-2-0-1-0'dır, p Do3'te. G7 3-2-0-0-0-1'dir, p Sol2'de, a 1. telin 1. perdesinde Fa4'te."
+      "en": "C is x-3-2-0-1-0 with p on C3. G7 is 3-2-0-0-0-1: finger 3 on string 6, finger 2 on string 5, finger 1 on string 1. p plays G2 and a plays F4 at string 1, fret 1.",
+      "tr": "C x-3-2-0-1-0'dır, p Do3'te. G7 3-2-0-0-0-1'dir: 3. parmak 6. telde, 2. parmak 5. telde, 1. parmak 1. telde. p Sol2'yi, a 1. telin 1. perdesindeki Fa4'ü çalar."
     },
     {
       "en": "You play four patterns, each for one bar of C and one bar of G7: p-i-m-a, p-a-m-i, p-i-m-i and p-m-i-m. Each pattern fits twice into a bar of eighth notes.",

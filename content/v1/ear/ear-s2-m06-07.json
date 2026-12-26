@@ -44,8 +44,8 @@
       "A5"
     ],
     "task": {
-      "en": "Part 1: name 12 intervals (M2, M3, P5, P8, up and down); at least 10 must be correct. Part 2, your own check: sing 8 intervals above a starting note, two of each. Sing in your own octave. If a top note is not comfortable, sing that interval downward. If you'd rather not sing, leave part 2 out.",
-      "tr": "1. bölüm: 12 aralığı adlandır (B2, B3, T5, T8, yukarı ve aşağı); en az 10'u doğru olmalı. 2. bölüm, kendi kontrolün: bir başlangıç notasının üstüne 8 aralık söyle, her birinden iki tane. Kendi oktavında söyle. Bir üst nota rahat değilse o aralığı aşağı doğru söyle. Söylemek istemiyorsan 2. bölümü atla."
+      "en": "Part 1: name 12 intervals (M2, M3, P5, P8, up and down); at least 10 must be correct. Part 2, your own check: sing 8 intervals above a starting note, two of each. After each one, play both notes on an instrument or a keyboard app to check. Sing in your own octave. If a top note is not comfortable, choose a comfortable note as the upper one and sing that interval downward from it. If you'd rather not sing, leave part 2 out.",
+      "tr": "1. bölüm: 12 aralığı adlandır (B2, B3, T5, T8, yukarı ve aşağı); en az 10'u doğru olmalı. 2. bölüm, kendi kontrolün: bir başlangıç notasının üstüne 8 aralık söyle, her birinden iki tane. Her birinden sonra kontrol etmek için iki notayı da bir çalgıda ya da klavye uygulamasında çal. Kendi oktavında söyle. Bir üst nota rahat değilse üst nota olarak rahat bir nota seç ve o aralığı ondan aşağı doğru söyle. Söylemek istemiyorsan 2. bölümü atla."
     },
     "pass": {
       "levelDefault": true,
@@ -100,18 +100,18 @@
     },
     {
       "error": {
-        "en": "Different note, M3 a semitone low.",
+        "en": "Different note, M3 a half step low.",
         "tr": "Farklı nota: B3 yarım ses alçak."
       },
       "fix": {
-        "en": "Think do-re-mi and aim mi a little brighter.",
-        "tr": "İçinden do-re-mi de ve mi'yi biraz daha parlak hedefle."
+        "en": "Think do-re-mi and aim mi a little higher.",
+        "tr": "İçinden do-re-mi de ve mi'yi biraz daha yüksek hedefle."
       }
     }
   ],
   "adaptation": {
-    "en": "Rest between the recognition questions and the singing tasks if you need to.",
-    "tr": "İhtiyacın olursa tanıma soruları ile söyleme görevleri arasında dinlen."
+    "en": "Redo 'Hearing M2 and M3', 'Hearing P5 and P8' or 'Mixed recognition' for the intervals that did not pass, then come back. Rest between the two parts if you need to.",
+    "tr": "Geçmeyen aralıklar için 'B2 ve B3'ü duymak', 'T5 ve T8'i duymak' ya da 'Karışık tanıma' dersini tekrarla, sonra geri dön. İhtiyacın olursa iki bölüm arasında dinlen."
   },
   "minutes": 15,
   "expertPending": true

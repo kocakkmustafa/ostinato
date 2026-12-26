@@ -34,8 +34,8 @@
     "measurement": ["M"],
     "engineSteps": ["A2", "A3"],
     "task": {
-      "en": "Play the five-note line twice along with the click. Start at ♩=50 and move up in steps of 5 to ♩=60.",
-      "tr": "Beş notalık diziyi klikle birlikte iki kez çal. ♩=50'den başla, 5'er adımla ♩=60'a çık."
+      "en": "Play the five-note line twice along with the click. The fifth note falls on beat 1 of the second bar; then count 2, 3, 4 without playing before you repeat the line. Start at ♩=50 and move up in steps of 5 to ♩=60.",
+      "tr": "Beş notalık diziyi klikle birlikte iki kez çal. Beşinci nota ikinci ölçünün 1. vuruşuna gelir; sonra diziyi tekrarlamadan önce çalmadan 2, 3, 4 diye say. ♩=50'den başla, 5'er adımla ♩=60'a çık."
     },
     "sequence": "E2 F2 G2 F2 | E2 qr hr | E2 F2 G2 F2 | E2 qr hr",
     "tempo": { "open": 50, "target": 60 },

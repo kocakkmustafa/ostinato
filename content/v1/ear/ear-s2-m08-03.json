@@ -7,8 +7,8 @@
   },
   "explanation": [
     {
-      "en": "The key signature is the group of sharps or flats right after the clef. It holds for the whole piece.",
-      "tr": "Donanım, anahtarın hemen yanındaki diyez ya da bemol grubudur. Bütün parça boyunca geçerlidir."
+      "en": "A sharp (♯) raises a note by a half step; a flat (♭) lowers it by a half step. The key signature is the group of sharps or flats right after the clef. It holds for the whole piece.",
+      "tr": "Diyez (♯) notayı yarım ses yükseltir; bemol (♭) yarım ses alçaltır. Donanım, anahtarın hemen yanındaki diyez ya da bemol grubudur. Bütün parça boyunca geçerlidir."
     },
     { "en": "No sharps or flats: C major.", "tr": "Diyez ya da bemol yoksa: Do majör." },
     {
@@ -20,8 +20,8 @@
       "tr": "Bir bemol, Si çizgisinde: Fa majör. Bütün Si'ler Si bemol çalınır."
     },
     {
-      "en": "The sign keeps the whole-whole-half pattern: in G major, F♯ makes ti–do a half step; in F major, B♭ makes mi–fa a half step.",
-      "tr": "İşaret, tam-tam-yarım kalıbını korur: Sol majörde Fa diyez si–do'yu, Fa majörde Si bemol mi–fa'yı yarım ses yapar."
+      "en": "The sign keeps the pattern of the major scale (whole, whole, half, whole, whole, whole, half): in G major, F♯ makes ti–do a half step; in F major, B♭ makes mi–fa a half step.",
+      "tr": "İşaret, majör gamın kalıbını korur (tam, tam, yarım, tam, tam, tam, yarım): Sol majörde Fa♯ si–do'yu, Fa majörde Si♭ mi–fa'yı yarım ses yapar."
     }
   ],
   "referenceAudio": {

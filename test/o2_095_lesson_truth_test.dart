@@ -6,6 +6,7 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ostinato/app/curriculum/v1_lesson.dart';
 import 'package:ostinato/app/practice/loop/v1_course_catalog.dart';
+import 'package:ostinato/app/practice/loop/v1_practice_catalog.dart';
 
 Map<String, dynamic> _raw(String id) =>
     jsonDecode(
@@ -138,4 +139,23 @@ void main() {
       );
     }
   });
+
+  test(
+    'the sound example of a power chord lesson plays the notes it names',
+    () {
+      // `E5 E5 E5 E5` was read as the single high note E5, not as the chord.
+      const midi = {
+        'gtr-s3-m10-01': [40, 47, 40, 47, 43, 50, 43, 50, 45, 52, 45, 52],
+        'gtr-s3-m10-02': [45, 52, 45, 52, 48, 55, 48, 55, 50, 57, 50, 57],
+        'gtr-s3-m10-07': [40, 47, 52, 45, 52, 57, 50, 57, 62],
+      };
+      for (final e in midi.entries) {
+        final l = V1Lesson.fromJson(_raw(e.key));
+        final events = V1PracticeCatalog.scoreOf(l)!.events;
+        expect(events.map((n) => n.midi), e.value, reason: e.key);
+        // Every bar starts on the root that the lesson names first.
+        expect(events.where((n) => n.startBeat % 4 == 0).length, 3);
+      }
+    },
+  );
 }

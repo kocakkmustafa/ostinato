@@ -49,7 +49,7 @@
   "safety": ["Ç", "G1"],
   "prerequisites": [],
   "selfCheck": [
-    { "en": "I wrote each new key from the numerals before I played it.", "tr": "Her yeni tonu çalmadan önce Romen rakamlarından yazdım." },
+    { "en": "I worked out the chords of each new key from the numerals before I played it.", "tr": "Her yeni tonun akorlarını çalmadan önce Romen rakamlarından buldum." },
     { "en": "The new chord sounded on beat 1.", "tr": "Yeni akor 1. vuruşta çaldı." },
     { "en": "My strumming stayed even at the tempo I played.", "tr": "Vuruşum çaldığım tempoda eşit kaldı." }
   ],
