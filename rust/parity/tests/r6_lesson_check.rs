@@ -495,7 +495,7 @@ fn broken_samples() -> Vec<(&'static str, Edit, Rule)> {
         ),
         (
             "gtr-s1-m02-02",
-            Swap("/practice/task/tr", "iki", "altı"),
+            Swap("/practice/task/tr", "iki", "yedi"),
             NumbersDiffer,
         ),
         // Kaynak.
