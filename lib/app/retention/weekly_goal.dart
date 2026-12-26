@@ -343,8 +343,8 @@ final class WeeklyGoalStatus {
   /// ([PracticeEntryKind.offApp]).
   final int ownMarkDays;
 
-  /// Has practised in the voice course, in any week up to today. Only then a
-  /// voice rest day has a meaning.
+  /// Has an entry of practice in the voice course, sung or not, in any week up
+  /// to today. Only then a voice rest day has a meaning.
   final bool practisesVoice;
 
   /// Offsets 0–6 from [weekStart] that have a practice entry.
