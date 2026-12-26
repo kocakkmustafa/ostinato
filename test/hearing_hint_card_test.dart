@@ -476,6 +476,23 @@ void main() {
     final failure = find.byKey(const Key('practice-failure'));
     final action = find.byKey(const Key('practice-failure-action'));
 
+    testWidgets('plain page: the stop message is spoken by itself', (t) async {
+      final semantics = t.ensureSemantics();
+      final rig = Rig05f(permission: PermissionStatus.denied);
+      await boot05f(t, _host(rig), size: _tall);
+      await _play(t);
+      final node = t.getSemantics(failure);
+      expect(node.flagsCollection.isLiveRegion, isTrue);
+      expect(node.label, HearingHintCopy.permission.$1);
+      expect(
+        t.getSemantics(action).flagsCollection.isLiveRegion,
+        isFalse,
+        reason: 'the button stays its own element',
+      );
+      await dispose05f(t, rig);
+      semantics.dispose();
+    });
+
     testWidgets(
       'denied: neutral text + Open phone settings really opens settings',
       (t) async {

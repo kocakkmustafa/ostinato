@@ -147,6 +147,9 @@ class PracticeFailureText extends StatelessWidget {
       key: const Key('practice-failure'),
       style: hankenText(size: OstinatoType.small),
     );
+    // One live-region node: the page may have been scrolled away, and a screen
+    // reader says by itself that listening stopped. The button is not in it.
+    final spoken = Semantics(liveRegion: true, container: true, child: message);
     // OST-078: the permission hint's one button (Settings). A live run has no
     // button (it could not open the setup wizard); in the stage the listening
     // band already carries the way to Settings, so only the plain screen gets
@@ -156,13 +159,13 @@ class PracticeFailureText extends StatelessWidget {
         !stageMode &&
         hearingHintAction(HearingHint.permission) ==
             HearingHintAction.openSettings;
-    final text = Padding(
+    return Padding(
       padding: const EdgeInsets.only(bottom: OstinatoSpace.sm),
       child: withAction
           ? Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                message,
+                spoken,
                 TextButton(
                   key: const Key('practice-failure-action'),
                   style: TextButton.styleFrom(
@@ -176,12 +179,8 @@ class PracticeFailureText extends StatelessWidget {
                 ),
               ],
             )
-          : message,
+          : spoken,
     );
-    // Stage: one live-region node (the body may have been scrolled away).
-    return stageMode
-        ? Semantics(liveRegion: true, container: true, child: text)
-        : text;
   }
 }
 
