@@ -10308,7 +10308,6 @@
 "b726b160743b925f":"The questions could not be opened. Go back and try again.",
 "b7b5470862b39b0c":"You practise in short, regular sessions.",
 "b7f3e88966beef5a":"Head voice",
-"b99ee34ea8b9d048":"The join between two phrases keeps breaking.",
 "bb35b4af48bb5ada":"Your mouth is a little dry. Your voice feels easy.",
 "bc3ec502a241edb0":"You sing softer and lighter near the top.",
 "bdc5f41abe927d8c":"Pause and rest",
@@ -12588,6 +12587,7 @@
 "168584adc45bf359":"Plays the right hand of the Minuet in G minor, BWV Anh. 115, from start to finish at ♩=80.",
 "557018bd8ceb1831":"The right hand is measured. The left hand plays a slow bass line, mostly half and quarter notes with a few two-note chords. The app does not show it. If you have the printed music, add the left hand in a second run; that run is not measured.",
 "1fa34da8d008eac0":"Run 1, measured: play the right hand alone with the click, first in two-bar sections, then bars 1–32 at ♩=80, without the repeats. Run 2, not measured: if you have the printed music, play the minuet with both hands.",
-"ee4f10439f0b2d04":"Practise in four-bar sections at a slow tempo, then join them. Bars 17–24 repeat bars 1–8. The line on screen gives the notes by name, without a staff or finger numbers. It is an Ostinato edition, made from the 1895 Peters edition."
+"ee4f10439f0b2d04":"Practise in four-bar sections at a slow tempo, then join them. Bars 17–24 repeat bars 1–8. The line on screen gives the notes by name, without a staff or finger numbers. It is an Ostinato edition, made from the 1895 Peters edition.",
+"b96d4130b0ef1d27":"The join between two phrases keeps breaking. The breath points are marked, but the end of the first phrase is not secure yet."
 }
 }

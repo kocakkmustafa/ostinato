@@ -2380,7 +2380,6 @@
 "b726b160743b925f":"Die Fragen konnten nicht geöffnet werden. Geh zurück und versuche es noch einmal.",
 "b7b5470862b39b0c":"Du übst in kurzen, regelmäßigen Einheiten.",
 "b7f3e88966beef5a":"Kopfstimme",
-"b99ee34ea8b9d048":"Der Übergang zwischen zwei Phrasen reißt immer wieder ab.",
 "bb35b4af48bb5ada":"Dein Mund ist ein wenig trocken. Deine Stimme fühlt sich locker an.",
 "bc3ec502a241edb0":"Du singst nahe der Höhe leiser und leichter.",
 "bdc5f41abe927d8c":"Pausieren und ausruhen",
@@ -2876,6 +2875,7 @@
 "119c8bf6df189965":"Meine Linie stimmte mit der Referenz überein.",
 "9d24d59c6c4a8d74":"Das Swing-Verhältnis gibt an, wie viel vom Schlag die erste Achtel einnimmt. Gerade sind 50 %; das Triolen-Feeling liegt bei etwa 67 %. Strebe das Triolen-Feeling nach Gehör an.",
 "8df10255e63fe9b0":"Der zweite Ton war zu leise oder nicht klar.",
-"4b13b4c534c09d9e":"Der Klang war nicht klar zu hören."
+"4b13b4c534c09d9e":"Der Klang war nicht klar zu hören.",
+"b96d4130b0ef1d27":"Der Übergang zwischen zwei Phrasen reißt immer wieder ab. Die Atempunkte sind markiert, aber das Ende der ersten Phrase sitzt noch nicht sicher."
 }
 }

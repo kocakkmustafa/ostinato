@@ -2380,7 +2380,6 @@
 "b726b160743b925f":"No se pudieron abrir las preguntas. Regresa e inténtalo de nuevo.",
 "b7b5470862b39b0c":"Practicas en sesiones cortas y regulares.",
 "b7f3e88966beef5a":"Voz de cabeza",
-"b99ee34ea8b9d048":"La unión entre dos frases se sigue cortando.",
 "bb35b4af48bb5ada":"Tienes la boca un poco seca. Sientes la voz cómoda.",
 "bc3ec502a241edb0":"Cantas más suave y más ligero cerca de lo más agudo.",
 "bdc5f41abe927d8c":"Hacer una pausa y descansar",
@@ -2876,6 +2875,7 @@
 "119c8bf6df189965":"Mi línea coincidió con la referencia.",
 "9d24d59c6c4a8d74":"La proporción de swing es cuánto del tiempo ocupa la primera corchea. Recto es 50%; la sensación de tresillo es de cerca del 67%. Busca de oído la sensación de tresillo.",
 "8df10255e63fe9b0":"La segunda nota sonó demasiado débil o poco clara.",
-"4b13b4c534c09d9e":"El sonido no se oyó con claridad."
+"4b13b4c534c09d9e":"El sonido no se oyó con claridad.",
+"b96d4130b0ef1d27":"La unión entre dos frases se sigue cortando. Los puntos de respiración están marcados, pero el final de la primera frase todavía no se siente seguro."
 }
 }
