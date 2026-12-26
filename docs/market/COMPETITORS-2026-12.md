@@ -1,6 +1,6 @@
 # Competitors: public facts, December 2026
 
-Read on **2026-12-21** from official pages only (vendor site, App Store listing); rows 11, 12 and 20 and all Google Play listings on **2026-12-26**. This is a fact sheet: it states what each page showed on that day. It does not rate accuracy or quality of any product, and it measures nothing on a phone. Wording in the "Core feature" column is the vendor's own claim.
+Read on **2026-12-21** from official pages only (vendor site, App Store listing); rows 11, 12 and 20 and all Google Play listings on **2026-12-26**. This is a fact sheet: it states what each page showed on the day it was read. It does not rate accuracy or quality of any product, and it measures nothing on a phone. Wording in the "Core feature" column is the vendor's own claim.
 
 How to read it:
 - "US App Store" prices are the US storefront listing; the page shows "$" and the page does not name the currency; USD is inferred only where the listing is the US storefront. The page often lists in-app items without their billing period; where the period is not shown it is not given here.
@@ -94,7 +94,7 @@ Compared: the App Store prices and offers in the table of 2026-12-21 with the sa
 - Justin Guitar: "Unlock Guitar Lessons & Songs" $9.99.
 - EarMaster: "Customized Exercises bundle" $14.99.
 - Ultimate Guitar: one reading showed the items of the table, another showed "Ultimate Guitar Pro" and "UG Pro+" at $9.99 and $39.99, "Annual Pro Access" $29.99 and "Ultimate Guitar Pro Sale" at $9.99, $22.99 and $29.99. The subscription price in the text is the same ($9.99 per month, $59.99 per year).
-- GuitarTuna: one reading showed the items of the table, another showed "Play" monthly $12.99 and "Learn" yearly $179.99.
+- GuitarTuna: one reading showed the items of the table, another showed "Play" monthly $12.99 and "Learn" yearly $179.99 and no "Pro" items (seen by the second reader only).
 - Smule: one reading showed the VIP prices of the table, another showed single songs at $0.99 and $3.99.
 
 **No price change seen** in the App Store listings: every price in the table for these twelve products (Yousician, GuitarTuna, Simply Guitar, Simply Piano, Simply Sing, Fender Play, Justin Guitar, Ultimate Guitar, EarMaster, Perfect Ear, Smule, Yokee Music) was seen again. **No change seen** in the offers on the vendor pages of Gibson (7-day trial), Rocksmith+ ("Try for Free"), Flowkey ("Save 62%") and Complete Ear Trainer (5.99 EUR or 6.99 USD). Singing Carrots still shows no price on its /pro page.
