@@ -58,7 +58,9 @@ const _picture = ColoredBox(
 final _showsPicture = paints
   ..something(
     (method, args) =>
-        method == #drawRect && (args[1] as Paint).color == _pictureColor,
+        method == #drawRect &&
+        // A Paint rounds its colour a little: compared as 8-bit values.
+        (args[1] as Paint).color.toARGB32() == _pictureColor.toARGB32(),
   );
 
 void _life(WidgetTester tester, AppLifecycleState state) =>
@@ -532,6 +534,19 @@ void main() {
           expect(questions, 1);
           expect(page, isNot(_showsPicture));
           expect(find.text('30 s left'), findsOneWidget);
+
+          if (answerFirst) {
+            // The answer is there, the app not yet in front: covered.
+            await tester.pump(const Duration(milliseconds: 1010));
+            for (var i = 0; i < 5; i++) {
+              await tester.pump(const Duration(milliseconds: 1));
+            }
+            expect(
+              find.byKey(const Key('mirror-preview')),
+              status.isGranted ? findsOneWidget : findsNothing,
+            );
+            expect(page, isNot(_showsPicture));
+          }
 
           // Long enough for the answer and for any further question.
           for (var i = 0; i < 160; i++) {
