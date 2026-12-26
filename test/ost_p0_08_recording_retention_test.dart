@@ -72,11 +72,22 @@ Future<void> _goesAway(WidgetTester tester, File f, String what) async {
 
 /// Negative proof: [f] must still exist for the whole 300 ms window, long
 /// enough for an (unwanted) async delete to have run.
-Future<void> _staysThere(File f, String what) async {
+///
+/// A delete that did start is waited for, with the frames its steps need.
+Future<void> _staysThere(
+  WidgetTester tester,
+  OwnRecorder rec,
+  File f,
+  String what,
+) async {
+  await pumpUntilEvent(tester, rec.settled, '$what: file work ends');
   final end = DateTime.now().add(const Duration(milliseconds: 300));
   while (DateTime.now().isBefore(end)) {
     if (!f.existsSync()) fail('$what: ${f.path} was deleted');
-    await Future<void>.delayed(const Duration(milliseconds: 10));
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 10)),
+    );
+    await tester.pump();
   }
 }
 
@@ -274,9 +285,9 @@ void main() {
           // (ii) observer registered: leaving the foreground deletes the
           // take; inactive and resumed do not.
           await lifecycle(tester, AppLifecycleState.inactive);
-          await tester.runAsync(() => _staysThere(take, 'inactive'));
+          await _staysThere(tester, rec, take, 'inactive');
           await lifecycle(tester, AppLifecycleState.resumed);
-          await tester.runAsync(() => _staysThere(take, 'resumed'));
+          await _staysThere(tester, rec, take, 'resumed');
           expect(rec.take, isNotNull);
           await lifecycle(tester, AppLifecycleState.paused);
           await _goesAway(tester, take, 'paused');
@@ -298,15 +309,18 @@ void main() {
           await lifecycle(tester, AppLifecycleState.hidden);
           await _goesAway(tester, take, 'hidden');
           expect(rec.take, isNull);
+          // A hidden app draws no frames: the screen could not close.
+          await lifecycle(tester, AppLifecycleState.resumed);
         },
       );
+      expect(find.byType(PracticeLoopScreen), findsNothing);
       // withScreen unmounted the screen. A later paused event must neither
       // throw nor touch a recorder the screen no longer owns.
       recRef.enabled = true;
       recRef.add(_chunk(4800));
       takeRef = (await tester.runAsync<File?>(recRef.seal))!;
       tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
-      await tester.runAsync(() => _staysThere(takeRef, 'screen closed'));
+      await _staysThere(tester, recRef, takeRef, 'screen closed');
       tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
     });
   });

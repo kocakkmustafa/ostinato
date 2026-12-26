@@ -84,11 +84,22 @@ final class _Pref implements OwnRecordingPreference {
 
 /// Negative proof: [f] must still exist for the whole 300 ms window, long
 /// enough for an (unwanted) async delete to have run.
-Future<void> _staysThere(File f, String what) async {
+///
+/// A delete that did start is waited for, with the frames its steps need.
+Future<void> _staysThere(
+  WidgetTester tester,
+  OwnRecorder rec,
+  File f,
+  String what,
+) async {
+  await pumpUntilEvent(tester, rec.settled, '$what: file work ends');
   final end = DateTime.now().add(const Duration(milliseconds: 300));
   while (DateTime.now().isBefore(end)) {
     if (!f.existsSync()) fail('$what: ${f.path} was deleted');
-    await Future<void>.delayed(const Duration(milliseconds: 10));
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 10)),
+    );
+    await tester.pump();
   }
 }
 
@@ -284,10 +295,10 @@ void main() {
       // A permission dialog / notification shade (`inactive`) keeps it.
       take = await seed();
       await lifecycle(AppLifecycleState.inactive);
-      await tester.runAsync(() => _staysThere(take, 'inactive keeps the take'));
+      await _staysThere(tester, rec, take, 'inactive keeps the take');
       expect(rec.take, isNotNull);
       await lifecycle(AppLifecycleState.resumed);
-      await tester.runAsync(() => _staysThere(take, 'resumed keeps the take'));
+      await _staysThere(tester, rec, take, 'resumed keeps the take');
       expect(rec.take, isNotNull);
       await tester.pumpWidget(const SizedBox());
     });
