@@ -466,7 +466,9 @@ final class V1Practice {
       if (!measurement.contains('M!')) {
         throw const FormatException('Sections belong to checkpoints (M!)');
       }
-      if (!sections.any((x) => x.required)) {
+      // Parts that are all the learner's own check decide nothing (O2-116 P3).
+      if (!sections.any((x) => x.required) &&
+          sections.any((x) => x.kind != V1SectionKind.selfCheck)) {
         throw const FormatException('A test needs a required section');
       }
     }
@@ -735,8 +737,8 @@ final class V1TestSection {
       V1SectionKind.clap =>
         drill == null && (clap != null) != (sequence != null),
       V1SectionKind.keys => drill == null && clap == null && items.isEmpty,
-      V1SectionKind.selfCheck =>
-        drill == null && clap == null && items.isNotEmpty,
+      // Its questions, if any, can be answered instead of ticking (O2-116 P3).
+      V1SectionKind.selfCheck => clap == null && items.isNotEmpty,
     };
     final keys = kind != V1SectionKind.keys
         ? hands == null && line == null

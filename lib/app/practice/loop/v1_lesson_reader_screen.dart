@@ -284,7 +284,7 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
 
   /// F2.6: a `D` lesson whose drill this build can generate.
   bool get _hasDrill =>
-      (_l.drillReady || _cameraDrill || _partDrill) &&
+      (_l.drillReady || _cameraDrill) &&
       !(_rustDrill && RustDrills.shared.closes(_l.lesson.practice.anyDrill));
 
   /// The questions of a voice lesson have a page of their own (O2-158).
@@ -292,16 +292,6 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
     final drill? => _l.lesson.course != 'voc' && isRustDrill(drill),
     null => false,
   };
-
-  /// O2-143: one part of a held test that can be done on screen (the ear part
-  /// of the Level 1 test). Passing it records no lesson check: the
-  /// test stays held. Like every test part it counts for the weekly goal.
-  bool get _partDrill =>
-      _l.availability == V1LessonAvailability.held &&
-      switch (_l.lesson.practice.anyDrill) {
-        final drill? => isPartDrill(drill),
-        null => false,
-      };
 
   /// YENİ-14: a drill-only lesson (measurement all `D`) whose drill this build
   /// cannot generate. Its task text describes on-screen questions, which
@@ -382,9 +372,7 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
   /// A lesson that is only a drill: no playing or singing part.
   bool get _drillOnly => _l.lesson.practice.measurement.every((m) => m == 'D');
 
-  DrillPassNote get _passNote => _partDrill
-      ? DrillPassNote.testPart
-      : _cameraDrill
+  DrillPassNote get _passNote => _cameraDrill
       ? DrillPassNote.cameraLesson
       : _drillOnly
       ? DrillPassNote.lesson
@@ -449,14 +437,11 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
           course: _l.lesson.course,
           minCorrect: _l.lesson.practice.pass.minCorrect,
           passNote: _passNote,
-          // The lessons a test names belong to all its parts, not to this one.
-          wayBack: _partDrill
-              ? null
-              : WayBackCard(
-                  wayBack: widget.wayBack,
-                  ids: _l.lesson.practice.goBack,
-                  heading: V1CourseCopy.wayBackFailed,
-                ),
+          wayBack: WayBackCard(
+            wayBack: widget.wayBack,
+            ids: _l.lesson.practice.goBack,
+            heading: V1CourseCopy.wayBackFailed,
+          ),
         ),
       ),
     );
@@ -467,7 +452,6 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
     if (!mounted) return;
     // The bridge may have failed on the way: show the closed state then.
     if (passed != true) return setState(() {});
-    if (_partDrill) return;
     setState(() => _drillPassed = true);
     if (_drillIsAll) return _record(V1CheckEvidence.drillPass);
     await _doneWithoutSinging();
@@ -678,6 +662,7 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
   UiCopy get _banner => switch (_l.availability) {
     // Test flow and singing alternatives come before the generic banners.
     _ when _playedTest => TestFlowCopy.bannerPlayed,
+    _ when _l.isOwnCheckTest => TestFlowCopy.own,
     _ when _hasTestFlow =>
       _l.requiredParts.measured == 0
           ? TestFlowCopy.bannerAnswers
@@ -1054,9 +1039,8 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
                 ),
               ]),
             // Nothing was judged on a page without a drill or test: offered,
-            // not asked for. A drill or test part says it after a miss; the ear
-            // part of the Level 1 test leaves it here (O2-143).
-            if (!done && !_hasTestFlow && (!_hasDrill || _partDrill))
+            // not asked for. A drill or test part says it after a miss.
+            if (!done && !_hasTestFlow && !_hasDrill)
               WayBackCard(
                 wayBack: widget.wayBack,
                 ids: lesson.practice.goBack,
@@ -1143,7 +1127,7 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
         height: 1.4,
       ),
     );
-    if (_playedTest) return [if (done) status];
+    if (_playedTest || _l.isOwnCheckTest) return [if (done) status];
     // Passed by answers or a test: no list of ticks the learner never made.
     final passed =
         _check?.evidence == V1CheckEvidence.drillPass ||

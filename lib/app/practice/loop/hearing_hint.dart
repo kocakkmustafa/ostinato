@@ -65,9 +65,10 @@ const int kHintWindow = 8;
 const double kHintDominantShare = 0.5;
 
 /// Fewer recent unheard notes than this are too few to call anything
-/// dominant (the card can reopen after a snooze with only one or two new
-/// ones): the hint stays general.
-const int kHintMinNotes = 3;
+/// dominant (the card can reopen after a snooze with a single new one): the
+/// hint stays general. Two, because the card comes after two unclear results
+/// (O2-116 S14) and has to name the reason of those two.
+const int kHintMinNotes = 2;
 
 /// A note or its gap to a neighbour shorter than this (at the current tempo)
 /// counts as "short or closely spaced".
@@ -218,9 +219,8 @@ HearingHint selectHearingHint(HearingHintInput input) {
 }
 
 /// The action that goes with [hint]: the permission hint opens Settings; the
-/// silent-microphone and noisy-room hints (their text says "stop here and
-/// check the setup") stop the run and open the setup wizard; no other hint has
-/// an action.
+/// silent-microphone and noisy-room hints stop the run and open the setup wizard;
+/// no other hint has an action.
 HearingHintAction hearingHintAction(HearingHint hint) => switch (hint) {
   HearingHint.permission => HearingHintAction.openSettings,
   HearingHint.micSilent || HearingHint.noisyRoom => HearingHintAction.openSetup,

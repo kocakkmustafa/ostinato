@@ -33,7 +33,7 @@ V1CheckEvidence? _best(V1CourseLesson l) {
   if (l.availability == V1LessonAvailability.tuner) {
     return V1CheckEvidence.tunerCheck;
   }
-  if (sections.isNotEmpty &&
+  if (sections.any((s) => s.required) &&
       sections.every((s) => s.drill == null || supportsDrill(s.drill!))) {
     return V1CheckEvidence.testPass;
   }
@@ -41,10 +41,12 @@ V1CheckEvidence? _best(V1CourseLesson l) {
   return V1CheckEvidence.selfReport;
 }
 
-/// A held checkpoint this build can check on screen (test flow or drill).
+/// A held checkpoint this build can check on screen (test flow or drill). A
+/// test in parts the learner checks alone is none (O2-116 P3). Said here by the
+/// lesson file, not by [V1CourseLesson.passable], which these tests check.
 bool _checkable(V1CourseLesson l) =>
     l.availability == V1LessonAvailability.held &&
-    (l.hasTestFlow || l.drillReady);
+    (l.lesson.practice.sections.any((s) => s.required) || l.drillReady);
 
 /// Starts from an empty install and finishes every open lesson until nothing
 /// new opens.

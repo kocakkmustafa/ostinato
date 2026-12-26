@@ -100,6 +100,16 @@
       "id": "bannerAnswers",
       "en": "This test runs part by part. On-screen parts are answered, singing is your own check and does not decide the result.",
       "tr": "Bu test bölüm bölüm ilerler. Ekran bölümleri cevaplanır; söylemeyi kendin kontrol edersin ve sonucu belirlemez."
+    },
+    {
+      "id": "own",
+      "en": "This test runs part by part. You check your playing yourself; the app does not measure it. Finished parts are kept on this phone, so later you only do the rest.",
+      "tr": "Bu test bölüm bölüm ilerler. Çaldığını kendin kontrol edersin; uygulama ölçmez. Bitirdiğin bölümler bu telefonda saklanır, sonra yalnız kalanları yaparsın."
+    },
+    {
+      "id": "ownProgress",
+      "en": "Parts done: {v0} of {v1}",
+      "tr": "Biten bölüm: {v0} / {v1}"
     }
   ]
 }

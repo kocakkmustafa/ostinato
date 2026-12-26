@@ -91,7 +91,7 @@ Object? evaluateLevel(String kind, Json input) {
                   l.id,
                   l.availability.name,
                   l.reason.name,
-                  l.hasTestFlow,
+                  l.hasTestFlow && !l.isOwnCheckTest,
                   l.drillReady,
                 ],
             ],

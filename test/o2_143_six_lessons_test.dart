@@ -28,6 +28,8 @@ import 'package:ostinato/app/practice/loop/v1_course_catalog.dart';
 import 'package:ostinato/app/practice/loop/v1_course_copy.dart';
 import 'package:ostinato/app/practice/loop/v1_lesson_reader_screen.dart';
 import 'package:ostinato/app/practice/loop/way_back.dart';
+import 'package:ostinato/app/test_flow/test_flow_copy.dart';
+import 'package:ostinato/app/test_flow/test_flow_store.dart';
 import 'package:ostinato/src/rust/api.dart';
 import 'package:ostinato/src/rust/frb_generated.dart';
 
@@ -48,7 +50,12 @@ V1Lesson _lesson(String id) => V1Lesson.fromJson(
   jsonDecode(File('content/v1/gtr/$id.json').readAsStringSync()),
 );
 
-V1Drill _drill(String id) => _lesson(id).practice.anyDrill!;
+/// The drill of the lesson, or of the one part of the test that has one.
+V1Drill _drill(String id) {
+  final practice = _lesson(id).practice;
+  return practice.anyDrill ??
+      practice.sections.singleWhere((s) => s.drill != null).drill!;
+}
 
 final class _Checks implements V1LessonChecks {
   final Map<String, V1LessonCheck> checks = {};
@@ -63,6 +70,27 @@ final class _Checks implements V1LessonChecks {
     lessonId: lessonId,
     evidence: evidence,
     at: at ?? DateTime.utc(2026, 12, 23),
+  );
+}
+
+final class _Flow implements TestFlowProgress {
+  final Map<int, TestSectionResult> parts = {};
+  @override
+  Future<Map<int, TestSectionResult>> load(String lessonId) async =>
+      Map.of(parts);
+  @override
+  Future<TestSectionResult> record(
+    String lessonId,
+    int index, {
+    required bool passed,
+    DateTime? at,
+  }) async => parts[index] = mergeSectionResult(
+    parts[index],
+    TestSectionResult(
+      index: index,
+      passed: passed,
+      at: at ?? DateTime.utc(2026, 12, 26),
+    ),
   );
 }
 
@@ -645,7 +673,8 @@ void main() {
       }
     }
 
-    for (final id in _six) {
+    // The Level 1 test asks inside its part 5: the group below.
+    for (final id in _six.where((id) => id != _ear)) {
       testWidgets('$id: opens, and records what it may', (tester) async {
         final checks = await read(tester, id);
         expect(
@@ -667,23 +696,15 @@ void main() {
           await _answer(tester, right: true);
           await _tap(tester, 'drill-next');
         }
-        // The result says what is saved: nothing for one part of a test, and
-        // the strumming of the chart lesson is not measured (O2-096).
+        // The strumming of the chart lesson is not measured (O2-096).
         final note = switch (id) {
-          _ear => DrillPassNote.testPart,
           _chart => DrillPassNote.playing,
           _ => DrillPassNote.lesson,
         };
         expect(_text(tester, 'drill-verdict'), note.copy.$1);
         await _tap(tester, 'drill-back');
-        if (id == _ear) {
-          // One part of the test: the test stays held, no check is saved.
-          expect(checks.checks, isEmpty);
-          expect(find.text(V1CourseCopy.bannerHeld.$1), findsOneWidget);
-        } else {
-          expect(checks.checks[id]!.evidence, V1CheckEvidence.drillPass);
-          expect(_text(tester, 'v1-reader-status'), note.saved.$1);
-        }
+        expect(checks.checks[id]!.evidence, V1CheckEvidence.drillPass);
+        expect(_text(tester, 'v1-reader-status'), note.saved.$1);
       });
 
       testWidgets('$id: without the bridge the lesson is read and '
@@ -694,11 +715,7 @@ void main() {
         final checks = await read(tester, id);
         expect(find.byKey(const Key('v1-reader-drill')), findsNothing);
         expect(find.byKey(const Key('v1-reader-check-0')), findsOneWidget);
-        final banner = switch (id) {
-          _ear => V1CourseCopy.bannerHeld,
-          _ => V1CourseCopy.bannerDrill,
-        };
-        expect(find.text(banner.$1), findsOneWidget);
+        expect(find.text(V1CourseCopy.bannerDrill.$1), findsOneWidget);
         await tickAll(tester);
         await _tap(tester, 'v1-reader-mark-done');
         expect(checks.checks[id]!.evidence, V1CheckEvidence.selfReport);
@@ -743,27 +760,137 @@ void main() {
         expect(checks.checks[id]!.evidence, V1CheckEvidence.selfReport);
       });
     }
+  });
 
-    testWidgets('the ear part does not take the way back from the whole test, '
-        'and does not name the lessons of the other parts', (tester) async {
-      final back = catalog.lesson(_ear)!.lesson.practice.goBack;
-      await read(
+  // O2-116 P3: the questions are a second way to do part 5 of the Level 1 test.
+  group('part 5 of the Level 1 test', () {
+    late _Flow flow;
+    late _Checks checks;
+    final self = find.byKey(const Key('test-flow-self-0'));
+    final questions = find.byKey(const Key('test-flow-self-drill'));
+
+    /// From the page of the test into its part 5.
+    Future<void> openPart(WidgetTester tester, {WayBack? wayBack}) async {
+      _view(tester, const Size(800, 4000));
+      flow = _Flow();
+      checks = _Checks();
+      await tester.pumpWidget(
+        practiceHost(
+          V1LessonReaderScreen(
+            lesson: catalog.lesson(_ear)!,
+            checks: checks,
+            testFlow: flow,
+            wayBack: wayBack,
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text(TestFlowCopy.own.$1), findsOneWidget);
+      expect(find.byKey(const Key('v1-reader-drill')), findsNothing);
+      expect(find.byKey(const Key('v1-reader-check-0')), findsNothing);
+      expect(find.byKey(const Key('v1-reader-mark-done')), findsNothing);
+      await _tap(tester, 'v1-reader-test-flow');
+      await _tap(tester, 'test-flow-part-4');
+    }
+
+    Future<void> answerAll(WidgetTester tester, {required int right}) async {
+      final asked = _session(tester).questionCount;
+      for (var i = 0; !_session(tester).finished; i++) {
+        await _answer(tester, right: i < right || i >= asked);
+        await _tap(tester, 'drill-next');
+      }
+    }
+
+    testWidgets('right answers finish the part, not the test', (tester) async {
+      await openPart(tester);
+      expect(
+        find.descendant(
+          of: questions,
+          matching: find.text(DrillCopy.start.$1.replaceAll('{v0}', '6')),
+        ),
+        findsOneWidget,
+      );
+      await _tap(tester, 'test-flow-self-drill');
+      expect(_session(tester).needed, 5);
+      // Its own passing number, not one more and not one less.
+      await answerAll(tester, right: 5);
+      expect(_text(tester, 'drill-verdict'), DrillPassNote.testPart.copy.$1);
+      await _tap(tester, 'drill-back');
+      expect(flow.parts.keys, [4]);
+      expect(flow.parts[4]!.passed, isTrue);
+      expect(checks.checks, isEmpty);
+      expect(
+        _text(tester, 'test-flow-result'),
+        TestFlowCopy.ownProgress.$1
+            .replaceAll('{v0}', '1')
+            .replaceAll('{v1}', '5'),
+      );
+    });
+
+    testWidgets('one right answer too few: nothing is saved and the own check '
+        'is still there; only the lesson of this part is named', (
+      tester,
+    ) async {
+      await openPart(
         tester,
-        _ear,
         wayBack: WayBack(
           state: V1CourseState(catalog, const {}, const {}),
           onOpen: (_) {},
         ),
       );
-      expect(back, isNotEmpty);
-      expect(find.byKey(const Key('way-back')), findsOneWidget);
-      await _tap(tester, 'v1-reader-drill');
-      while (!_session(tester).finished) {
-        await _answer(tester, right: false);
-        await _tap(tester, 'drill-next');
-      }
+      expect(catalog.lesson(_ear)!.lesson.practice.goBack.length, 5);
+      final card = tester.widget<WayBackCard>(find.byType(WayBackCard));
+      expect(card.ids, ['gtr-s1-m01-13']);
+      await _tap(tester, 'test-flow-self-drill');
+      await answerAll(tester, right: 4);
       expect(_text(tester, 'drill-verdict'), DrillCopy.notYet.$1);
       expect(find.byKey(const Key('way-back')), findsNothing);
+      await _tap(tester, 'drill-back');
+      expect(self, findsOneWidget);
+      expect(questions, findsOneWidget);
+      expect(flow.parts, isEmpty);
+      await _tap(tester, 'test-flow-self-0');
+      await _tap(tester, 'test-flow-self-done');
+      expect(flow.parts[4]!.passed, isTrue);
+      expect(checks.checks, isEmpty);
+    });
+
+    testWidgets('without the bridge the part is self-checked', (tester) async {
+      RustDrills.shared = RustDrills(
+        loader: () async => throw StateError('no library'),
+      );
+      await openPart(tester);
+      expect(questions, findsNothing);
+      await _tap(tester, 'test-flow-self-0');
+      await _tap(tester, 'test-flow-self-done');
+      expect(flow.parts[4]!.passed, isTrue);
+    });
+
+    testWidgets('a bridge that fails or comes back while the part is open '
+        'changes only the questions, no tick is lost', (tester) async {
+      for (final comesBack in [false, true]) {
+        final gate = Completer<void>();
+        var tries = 0;
+        RustDrills.shared = RustDrills(
+          loader: () async {
+            if (comesBack && ++tries == 1) throw StateError('not yet');
+            await gate.future;
+          },
+        );
+        if (comesBack) await RustDrills.shared.load();
+        await openPart(tester);
+        await _tap(tester, 'test-flow-self-0');
+        comesBack
+            ? gate.complete()
+            : gate.completeError(StateError('no library'));
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull);
+        expect(questions, comesBack ? findsOneWidget : findsNothing);
+        expect(tester.widget<CheckboxListTile>(self).value, isTrue);
+        await _tap(tester, 'test-flow-self-done');
+        expect(flow.parts[4]!.passed, isTrue);
+        await tester.pumpWidget(const SizedBox());
+      }
     });
   });
 

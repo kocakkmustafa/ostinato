@@ -138,7 +138,7 @@ void main() {
     test('part 5 can be asked (by Rust, O2-143), yet no drill passes the '
         'test', () {
       final l = gtr.lesson(_testId)!;
-      final part = l.lesson.practice.drill!;
+      final part = l.lesson.practice.sections[4].drill!;
       expect(isRustDrill(part), isTrue);
       expect(isPartDrill(part), isTrue);
       final mine = gtr.lesson(_lessonId)!.lesson.practice.drill!;
@@ -164,6 +164,14 @@ void main() {
       final l = V1CourseCatalog([V1Lesson.fromJson(test)]).lesson(_testId)!;
       expect(canRunDrill(l.lesson.practice.drill!), isTrue);
       expect(l.drillReady, isFalse);
+      // The same drill inside part 5.
+      final inPart = raw(_testId);
+      final practice = inPart['practice'] as Map<String, dynamic>;
+      ((practice['sections'] as List)[4] as Map<String, dynamic>)['drill'] =
+          (raw(_lessonId)['practice'] as Map<String, dynamic>)['drill'];
+      final p = V1CourseCatalog([V1Lesson.fromJson(inPart)]).lesson(_testId)!;
+      expect(canRunDrill(p.lesson.practice.sections[4].drill!), isTrue);
+      expect(p.passable, isFalse);
     });
 
     test('no level test is passed by a single drill, in any course', () {

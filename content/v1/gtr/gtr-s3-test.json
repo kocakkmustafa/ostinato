@@ -19,12 +19,12 @@
       "tr": "3. bölüm, parmak stili: p-i-m-a ve değişen baslı özgün 16 ölçülük parça, ♩=66."
     },
     {
-      "en": "Part 4, blues: 12 bars of shuffle accompaniment, then 12 bars of pentatonic answers at ♩=90. Part 5, harmony: 8 bars with seventh chords, then a capo task.",
-      "tr": "4. bölüm, blues: 12 ölçü shuffle eşlik, sonra 12 ölçü pentatonik cevap, ♩=90. 5. bölüm, armoni: 7'li akorlu 8 ölçü, sonra bir kapo görevi."
+      "en": "Part 4, blues: 12 bars of shuffle accompaniment, then 12 bars of two-bar calls and two-bar pentatonic answers at ♩=90. Part 5, harmony: 8 bars with seventh chords, then a capo task.",
+      "tr": "4. bölüm, blues: 12 ölçü shuffle eşlik, sonra ikişer ölçülük sorular ve ikişer ölçülük pentatonik cevaplarla 12 ölçü, ♩=90. 5. bölüm, armoni: 7'li akorlu 8 ölçü, sonra bir kapo görevi."
     },
     {
-      "en": "For every attempt, choose a new riff for part 1, a new piece for part 3 and new chords for part 5. The scale in part 2 and the 12-bar form in part 4 stay the same.",
-      "tr": "Her deneme için 1. bölüme yeni bir riff, 3. bölüme yeni bir parça, 5. bölüme yeni akorlar seç. 2. bölümün gamı ve 4. bölümün 12 ölçülük formu aynı kalır."
+      "en": "At your first attempt, you can play the pieces from “Power-chord checkpoint” (part 1) and “Sixteen-bar fingerstyle piece” (part 3). For each later attempt, change them or make up your own. Choose new chords for part 5 every time. The scale in part 2 and the 12-bar form in part 4 stay the same.",
+      "tr": "İlk denemende “Power chord geçiş dersi” (1. bölüm) ve “On altı ölçülük parmak stili parça” (3. bölüm) derslerindeki parçaları çalabilirsin. Sonraki her denemede onları değiştir ya da kendin uydur. 5. bölüm için her seferinde yeni akorlar seç. 2. bölümün gamı ve 4. bölümün 12 ölçülük formu aynı kalır."
     }
   ],
   "referenceAudio": {
@@ -39,14 +39,101 @@
     "measurement": ["M!"],
     "engineSteps": ["A2", "A3", "A4"],
     "task": {
-      "en": "Complete five parts. 1 Riff: 16 bars of power chords and palm mute at ♩=100. 2 Pentatonic: A minor pentatonic, two octaves up and down, eighths at ♩=90. 3 Fingerstyle: 16 bars of p-i-m-a with an alternating bass at ♩=66. 4 Blues: 12 bars of shuffle accompaniment, then 12 bars of pentatonic answers to your own calls at ♩=90. 5 Harmony: 8 bars with seventh chords at ♩=80, then play a shape with the capo at a fret you choose.",
-      "tr": "Beş bölümü tamamla. 1 Riff: ♩=100'de 16 ölçü power chord ve palm mute. 2 Pentatonik: La minör pentatonik, iki oktav çıkış-iniş, ♩=90'da sekizlik. 3 Parmak stili: ♩=66'da değişen baslı 16 ölçü p-i-m-a. 4 Blues: ♩=90'da 12 ölçü shuffle eşlik, sonra kendi sorularına 12 ölçü pentatonik cevap. 5 Armoni: ♩=80'de 7'li akorlu 8 ölçü, sonra seçtiğin perdede kapoyla bir şekil çal."
+      "en": "Complete five parts. 1 Riff: 16 bars of power chords and palm mute at ♩=100. 2 Pentatonic: A minor pentatonic, two octaves up and down, eighths at ♩=90. 3 Fingerstyle: 16 bars of p-i-m-a with an alternating bass at ♩=66. 4 Blues: 12 bars of shuffle accompaniment, then 12 bars of your own two-bar calls and two-bar pentatonic answers at ♩=90. 5 Harmony: 8 bars with seventh chords at ♩=80, then play a shape with the capo at a fret you choose.",
+      "tr": "Beş bölümü tamamla. 1 Riff: ♩=100'de 16 ölçü power chord ve palm mute. 2 Pentatonik: La minör pentatonik, iki oktav çıkış-iniş, ♩=90'da sekizlik. 3 Parmak stili: ♩=66'da değişen baslı 16 ölçü p-i-m-a. 4 Blues: ♩=90'da 12 ölçü shuffle eşlik, sonra ikişer ölçülük kendi soruların ve ikişer ölçülük pentatonik cevaplarla 12 ölçü. 5 Armoni: ♩=80'de 7'li akorlu 8 ölçü, sonra seçtiğin perdede kapoyla bir şekil çal."
     },
+    "sections": [
+      {
+        "goBack": ["gtr-s3-m10-12"],
+        "title": { "en": "Power-chord riff", "tr": "Power chord riff'i" },
+        "kind": "selfCheck",
+        "required": false,
+        "items": [
+          {
+            "en": "I played a 16-bar riff with power chords and palm mute at ♩=100.",
+            "tr": "Power chord ve palm mute içeren 16 ölçülük bir riff'i ♩=100'de çaldım."
+          },
+          {
+            "en": "At least 85% of the chords were complete and at least 80% of the strums were on time.",
+            "tr": "Akorların en az %85'i tamdı, vuruşların en az %80'i zamanındaydı."
+          }
+        ],
+        "source": "Görev metni, bölüm 1: \"16 bars of power chords and palm mute at ♩=100\" (kendi kontrolü)."
+      },
+      {
+        "goBack": ["gtr-s3-m11-12"],
+        "title": { "en": "Pentatonic", "tr": "Pentatonik" },
+        "kind": "selfCheck",
+        "required": false,
+        "items": [
+          {
+            "en": "I played the A minor pentatonic over two octaves, up and down, in eighth notes at ♩=90.",
+            "tr": "La minör pentatoniği iki oktav çıkıp inerek sekizliklerle ♩=90'da çaldım."
+          },
+          {
+            "en": "At least 85% of the notes were right and at least 80% were on time.",
+            "tr": "Notaların en az %85'i doğruydu, en az %80'i zamanındaydı."
+          }
+        ],
+        "source": "Görev metni, bölüm 2: \"A minor pentatonic, two octaves up and down, eighths at ♩=90\" (kendi kontrolü)."
+      },
+      {
+        "goBack": ["gtr-s3-m12-12"],
+        "title": { "en": "Fingerstyle piece", "tr": "Parmak stili parça" },
+        "kind": "selfCheck",
+        "required": false,
+        "items": [
+          {
+            "en": "I played a 16-bar fingerstyle piece with an alternating bass at ♩=66.",
+            "tr": "Değişen baslı 16 ölçülük bir parmak stili parçayı ♩=66'da çaldım."
+          },
+          {
+            "en": "At least 85% of the notes were right and at least 80% were on time.",
+            "tr": "Notaların en az %85'i doğruydu, en az %80'i zamanındaydı."
+          }
+        ],
+        "source": "Görev metni, bölüm 3: \"16 bars of p-i-m-a with an alternating bass at ♩=66\" (kendi kontrolü)."
+      },
+      {
+        "goBack": ["gtr-s3-m13-11"],
+        "title": { "en": "12-bar blues", "tr": "12 ölçülük blues" },
+        "kind": "selfCheck",
+        "required": false,
+        "items": [
+          {
+            "en": "I played 12 bars of shuffle accompaniment, then 12 bars of calls and answers at ♩=90.",
+            "tr": "♩=90'da 12 ölçü shuffle eşlik, sonra soru ve cevaplarla 12 ölçü çaldım."
+          },
+          {
+            "en": "At least 90% of my answer notes were from the A minor pentatonic scale. In both 12-bar halves at least 80% of what I played was on time, with a long-short feel.",
+            "tr": "Cevap notalarımın en az %90'ı La minör pentatoniktendi. 12 ölçülük iki yarıda da çaldıklarımın en az %80'i zamanındaydı; uzun-kısa his vardı."
+          }
+        ],
+        "source": "Görev metni, bölüm 4: \"12 bars of shuffle accompaniment, then 12 bars of your own two-bar calls and two-bar pentatonic answers at ♩=90\" (kendi kontrolü)."
+      },
+      {
+        "goBack": ["gtr-s3-m14-12"],
+        "title": { "en": "Harmony", "tr": "Armoni" },
+        "kind": "selfCheck",
+        "required": false,
+        "items": [
+          {
+            "en": "I played 8 bars with seventh chords at ♩=80, and at least 85% of the chords were complete.",
+            "tr": "7'li akorlu 8 ölçüyü ♩=80'de çaldım; akorların en az %85'i tamdı."
+          },
+          {
+            "en": "I played a shape with the capo and named the key it sounds in.",
+            "tr": "Kapoyla bir şekil çaldım ve hangi tonda duyulduğunu söyledim."
+          }
+        ],
+        "source": "Görev metni, bölüm 5: \"8 bars with seventh chords at ♩=80, then play a shape with the capo at a fret you choose\" (kendi kontrolü)."
+      }
+    ],
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "Riff: Level 3 chord and timing accuracy. Pentatonic and fingerstyle: Level 3 note and timing accuracy. Blues: at least 90% of your answer notes in the pool, and Level 3 timing; you judge the swing by ear. Harmony: Level 3 chord accuracy, and you can name the key the capo shape sounds in.",
-        "tr": "Riff: Seviye 3 akor ve zamanlama ölçütü. Pentatonik ve parmak stili: Seviye 3 nota ve zamanlama ölçütü. Blues: cevap notalarının en az %90'ı havuzdan ve Seviye 3 zamanlama ölçütü; swing'e kulağınla sen karar verirsin. Armoni: Seviye 3 akor ölçütü; kapolu şeklin hangi tonda duyulduğunu da söyleyebilirsin."
+        "en": "Riff: at least 85% of the chords complete and 80% of the strums on time. Pentatonic and fingerstyle: at least 85% of the notes right and 80% on time. Blues: at least 90% of your answer notes from the A minor pentatonic scale and 80% of what you play in both halves on time, with a long-short feel. Harmony: at least 85% of the chords complete, and you can name the key the capo shape sounds in. You check all of this yourself; the app does not measure it.",
+        "tr": "Riff: akorların en az %85'i tam, vuruşların %80'i zamanında. Pentatonik ve parmak stili: notaların en az %85'i doğru, %80'i zamanında. Blues: cevap notalarının en az %90'ı La minör pentatonikten, iki yarıda da çaldıklarının %80'i zamanında, uzun-kısa hisle. Armoni: akorların en az %85'i tam ve kapolu şeklin hangi tonda duyulduğunu söyleyebilirsin. Bunların hepsini kendin kontrol edersin; uygulama ölçmez."
       }
     }
   },
@@ -70,10 +157,10 @@
       }
     },
     {
-      "error": { "en": "The sound did not come through clearly.", "tr": "Ses net duyulmadı." },
+      "error": { "en": "Some notes sound weak and unclear.", "tr": "Bazı notalar zayıf ve belirsiz duyuluyor." },
       "fix": {
-        "en": "Find a quieter spot, keep the phone close and use headphones for the click.",
-        "tr": "Daha sessiz bir yer bul, telefonu yakın tut ve klik için kulaklık kullan."
+        "en": "Play the unclear spot slowly. Press each finger close to its fret, and check that no other finger touches the string.",
+        "tr": "Belirsiz yeri yavaş çal. Her parmağı perdesine yakın bas ve başka bir parmağın tele değmediğine bak."
       }
     }
   ],

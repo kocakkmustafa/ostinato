@@ -33,8 +33,10 @@ enum V1LessonAvailability {
   /// `M!` checkpoint or level test the practice loop cannot measure. When
   /// this build cannot check it at all, a self-check opens the next unit
   /// labelled "not measured" (§4.2's level-test rule, applied to module
-  /// gates). When it has a test flow ([V1CourseLesson.hasTestFlow]) or an
-  /// on-screen drill ([V1CourseLesson.drillReady]), only passing that does.
+  /// gates), also when the learner checks it part by part
+  /// ([V1CourseLesson.isOwnCheckTest]). When it has another test flow
+  /// ([V1CourseLesson.hasTestFlow]) or an on-screen drill
+  /// ([V1CourseLesson.drillReady]), only passing that does.
   held,
 }
 
@@ -86,8 +88,32 @@ final class V1CourseLesson {
       availability != V1LessonAvailability.measured &&
       availability != V1LessonAvailability.tuner;
 
-  /// A checkpoint this build runs and measures part by part.
+  /// A checkpoint this build runs part by part.
   bool get hasTestFlow => lesson.practice.sections.isNotEmpty;
+
+  /// O2-116 P3: a test in parts that no part can pass, because the learner
+  /// checks every one of them. Done, it is a self-report like any other on a
+  /// checkpoint this build cannot check (O2-092-R1).
+  bool get isOwnCheckTest => ownCheckTest(lesson.practice.sections);
+
+  static bool ownCheckTest(List<V1TestSection> sections) =>
+      sections.isNotEmpty && !sections.any((s) => s.required);
+
+  /// The parts a test is made of: the ones that decide it, or all of them when
+  /// the learner checks every one ([own]). The test screen and the account
+  /// sync go by the same list.
+  static ({List<int> parts, bool own}) neededPartsOf(
+    List<V1TestSection> sections,
+  ) {
+    final own = ownCheckTest(sections);
+    return (
+      parts: [
+        for (final (i, s) in sections.indexed)
+          if (own || s.required) i,
+      ],
+      own: own,
+    );
+  }
 
   /// F2.6: a lesson whose on-screen drill this build can generate. The drill
   /// of a level test is only one of its parts (O2-146): on its own it would
@@ -108,7 +134,8 @@ final class V1CourseLesson {
   /// A held checkpoint the learner can pass in this build, by its test in
   /// parts or its on-screen drill (O2-096).
   bool get passable =>
-      availability == V1LessonAvailability.held && (hasTestFlow || drillReady);
+      availability == V1LessonAvailability.held &&
+      (hasTestFlow && !isOwnCheckTest || drillReady);
 
   /// The required parts of a test in parts, by how each one is judged:
   /// clapping is measured by the microphone, a drill is answered on screen.

@@ -321,11 +321,24 @@ void main() {
                 !gates(c).contains(l.id))
               (c, l),
       ];
+      // O2-116 P3: these are tests in parts; the page has no list to tick.
+      // Their last word is said on the page once the parts are done.
       expect(lone, isNotEmpty);
       for (final (c, l) in lone) {
         final state = c == ear ? earFresh : gtrFresh;
-        await _pump(tester, state, l);
-        await _tickAndMark(tester);
+        if (l.isOwnCheckTest) {
+          await _pump(tester, state, l);
+          expect(find.byKey(const Key('v1-reader-mark-done')), findsNothing);
+          await _pump(
+            tester,
+            state,
+            l,
+            existing: _check(l.id, V1CheckEvidence.selfReport),
+          );
+        } else {
+          await _pump(tester, state, l);
+          await _tickAndMark(tester);
+        }
         final text = _status(tester);
         expect(text, V1CourseCopy.readerDoneSelf.$1, reason: l.id);
         expect(_claimsOpen(text), isFalse, reason: l.id);

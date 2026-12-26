@@ -45,6 +45,7 @@ Her ders aşağıdaki alanları taşır. "Liste" sütunu, alanın kurs listeleri
 | 17 | `minutes` | Evet | Hayır | Tahmini süre (anlatım + bir pratik seti) | `minutes` |
 | 18 | `practice.goBack`, `practice.sections[].goBack` | Geçiş dersinde ve seviye testinde | Hayır | Bölüm geçilmezse ya da zor gelirse dönülecek derslerin kimliği (1–6). Aynı kurstan olur, dersin kendisi olamaz; uygulama yalnız burada yazan dersi gösterir (O2-096) | yeni |
 | 19 | `practice.withoutCamera` | Kamera bölümü bu sürümde olmayan `K` derslerinde (bugün piyano ve ses) | Hayır | Kamera bölümü yokken okunan sayfa: `hide` = gizlenecek anlatım maddelerinin sırası (0’dan), `task` ve gerekirse `goal` = kamerasız metin. Kamera bölümü açık olan gitar derslerinde yazılmaz (O2-096, O2-078) | yeni |
+| 20 | `practice.sections` | Bölüm bölüm yapılan seviye testinde (`M!`) | Hayır | Bölüm türleri: `drill`, `clap`, `keys`, `selfCheck`. Değerlendirilen en az bir bölüm `required` olur; tek istisna, **bütün** bölümleri `selfCheck` olan testtir: hiçbir bölümü testi geçirmez, bitince kayıt öğrencinin kendi beyanıdır ve sonraki seviye "ölçülmedi" etiketiyle açılır. `selfCheck` bölümü `drill` taşıyabilir: sorular işaretlemenin yerine cevaplanabilir, şart değildir. Bölümün sırası kayıttaki kimliğidir; yeni bölüm sona eklenir (O2-116 P3) | yeni |
 
 **Not:** "Liste" sütununda "Evet" olan alanlar kurs dosyalarında tek satırda yazılır. Satırın sütunları: `id · Başlık (EN / TR) · Hedef · Ölçülen pratik · Ölçüm · Motor · Ref/Güv · Mevcut`.
 

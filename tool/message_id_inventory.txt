@@ -18,7 +18,7 @@ content/ui/ear-review-due.json 1
 
 content/ui/ear-weak-points.json 7
 
-content/ui/hearing-hints.json 11
+content/ui/hearing-hints.json 13
 
 content/ui/membership.json 11
 
@@ -56,7 +56,7 @@ content/ui/stage-metronome.json 3
 
 content/ui/tempo-ladder.json 11
 
-content/ui/test-flow.json 20
+content/ui/test-flow.json 22
 
 content/ui/tuner.json 68
 
@@ -314,7 +314,7 @@ content/v1/gtr/gtr-s1-m04-11.json 9
 
 content/v1/gtr/gtr-s1-m04-12.json 10
 
-content/v1/gtr/gtr-s1-test.json 13
+content/v1/gtr/gtr-s1-test.json 25
 
 content/v1/gtr/gtr-s2-m05-01.json 15
 
@@ -450,7 +450,7 @@ content/v1/gtr/gtr-s2-m09-13.json 13
 
 content/v1/gtr/gtr-s2-m09-14.json 11
 
-content/v1/gtr/gtr-s2-test.json 10
+content/v1/gtr/gtr-s2-test.json 26
 
 content/v1/gtr/gtr-s3-m10-01.json 16
 
@@ -582,7 +582,7 @@ content/v1/gtr/gtr-s3-m14-12.json 11
 
 content/v1/gtr/gtr-s3-m14-13.json 10
 
-content/v1/gtr/gtr-s3-test.json 10
+content/v1/gtr/gtr-s3-test.json 25
 
 content/v1/gtr/gtr-s4-m15-01.json 14
 
@@ -760,9 +760,9 @@ content/v1/gtr/gtr-s4-m19b-17.json 15
 
 content/v1/gtr/gtr-s4-m19b-18.json 13
 
-content/v1/gtr/gtr-s4-test-a.json 11
+content/v1/gtr/gtr-s4-test-a.json 25
 
-content/v1/gtr/gtr-s4-test-b.json 10
+content/v1/gtr/gtr-s4-test-b.json 17
 
 content/v1/pno/pno-s1-m01-01.json 16
 
@@ -1566,7 +1566,7 @@ content/v1/voc/voc-s4-test.json 10
 
 docs/practice/copy/practice-loop.copy.json 86
 
-docs/practice/copy/setup-wizard.copy.json 46
+docs/practice/copy/setup-wizard.copy.json 45
 
 00214a2c61b8d1a2
 

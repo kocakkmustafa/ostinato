@@ -413,6 +413,20 @@ void _monitorCases(_Add add) {
     ['level', -30, 0],
     note('couldNotHear', null, 1000),
   ]);
+  // O2-116 S14: two unclear results, silence between them or not; a clear one
+  // starts the count anew.
+  steps('two unclear', [
+    note('couldNotHear', 'noAttack'),
+    note('couldNotHear', 'unclear'),
+    note('correct'),
+    note('couldNotHear', 'tooLoud'),
+    note('couldNotHear', 'noAttack'),
+    note('couldNotHear', 'tooQuiet'),
+    ['dismiss', 0],
+    note('couldNotHear', 'appPlayback', 300000001),
+    note('differentNote', null, 300000002),
+    note('couldNotHear', 'unclear', 300000003),
+  ]);
   steps('dismissed and back', [
     for (var k = 0; k < 10; k++)
       note('couldNotHear', k.isEven ? 'noAttack' : 'unclear', k, k > 7),
@@ -447,8 +461,15 @@ void _hintCases(_Add add, _Limit limit) {
         'warnings': ['voiceIsolation'],
       });
     }
-    // Half of them is enough, less is not; three notes are enough.
-    for (final (some, others) in [(4, 4), (3, 4), (49, 50), (3, 0), (2, 0)]) {
+    // Half of them is enough, less is not; two notes are enough.
+    for (final (some, others) in [
+      (4, 4),
+      (3, 4),
+      (49, 50),
+      (3, 0),
+      (2, 0),
+      (1, 0),
+    ]) {
       add('hint', '$reason $some of ${some + others}', {
         'recent': notes({reason: some, 'skipped': others}),
         'room': reason == 'unclear' ? 'noisy' : 'quiet',
