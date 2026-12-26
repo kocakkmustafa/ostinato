@@ -29,6 +29,7 @@ Tanım: **menü derinliği** = kök yüzeyden ayar/gezinme menüsüyle ulaşıla
 | VoicePartsScreen | menü | 3 | - | StageHome > list > Reader > Voice parts |
 | VoiceDrillScreen | menü | 3 | - | StageHome > list > Reader > Voice questions |
 | PianoTaskScreen | menü | 3 | - | StageHome > list > Reader > Piano line |
+| PianoTuningScreen | menü | 3 | - | StageHome > list > Reader > Piano tuning |
 | GuitarNoteObservationScreen | menü | 2 | - | StageHome > Instrument > Note observation |
 | SetupWizardScreen | menü | 1 | - | StageHome > Setup |
 | PracticeLoopScreen | menü | 2 | - | StageHome > list > Practice |
@@ -42,4 +43,4 @@ Tanım: **menü derinliği** = kök yüzeyden ayar/gezinme menüsüyle ulaşıla
 | TestFlowScreen | akış | - | 3 | StageHome > ear course > Reader > Test flow |
 | SelfCheckPart | akış | - | 4 | StageHome > ear course > Reader > Test flow > Self-check |
 
-Durum hücreleri için JSON dosyasına bakın (32 ekran × 4 durum).
+Durum hücreleri için JSON dosyasına bakın (34 ekran × 4 durum).
