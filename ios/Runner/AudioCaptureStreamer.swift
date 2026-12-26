@@ -23,7 +23,19 @@ protocol CaptureHardware: AnyObject {
     onChunk: @escaping (Data, Int, Int64, @escaping () -> Void) -> Void
   ) throws -> String
   func stop() throws
+  /// The input that is being heard, in the words of [start]; nil when there is
+  /// none or the hardware no longer runs. Asked on main, only while a capture
+  /// runs.
+  var inputRoute: String? { get }
 }
+
+extension CaptureHardware {
+  /// Hardware that cannot tell counts as changed.
+  var inputRoute: String? { nil }
+}
+
+/// What [CaptureHardware.start] answers when the system names no input yet.
+let unknownCaptureRoute = "ios:Unknown"
 
 /// F2.1: capture hardware that can also play short cues inside the same
 /// attempt. The extra Bool on each chunk is "app output may have been audible
@@ -263,10 +275,16 @@ final class AVEngineCaptureHardware: MetronomeCaptureHardware {
     try engine.start()
     if fence.isCancelled { throw CaptureHardwareError.cancelled }
     player?.play()
-    let type = sessionPolicy.currentInputPort
-    let port = type == .builtInMic ? "BuiltInMic" : (type?.rawValue ?? "Unknown")
-    return "ios:\(port)"
+    return portRoute ?? unknownCaptureRoute
   }
+
+  private var portRoute: String? {
+    sessionPolicy.currentInputPort.map {
+      "ios:\($0 == .builtInMic ? "BuiltInMic" : $0.rawValue)"
+    }
+  }
+
+  var inputRoute: String? { slot.held?.isRunning == true ? portRoute : nil }
 
   func playCue(samples: [Float], sampleRate: Int) throws {
     guard let player = player, let format = playerFormat, engine.isRunning else {
@@ -403,6 +421,7 @@ final class AudioCaptureCoordinator {
   private var attemptId: String?
   private var attemptMode: PracticeAudioSessionMode = .recordOnly
   private var attemptRate = 0
+  private var attemptRoute = unknownCaptureRoute
   private var fence: CaptureFence?
   private var startReply: CaptureMethodReply?
   private var stopReplies: [CaptureMethodReply] = []
@@ -431,10 +450,15 @@ final class AudioCaptureCoordinator {
     self.canCapture = canCapture
     let center = NotificationCenter.default
     observers.append(center.addObserver(forName: AVAudioSession.routeChangeNotification,
-                                        object: nil, queue: .main) { [weak self] _ in
+                                        object: nil, queue: .main) { [weak self] note in
       // Session configuration during startup can itself change the route.
       // Only a route change after a published running state interrupts it.
       guard let self = self, self.phase == .running else { return }
+      // The system posts from a thread of its own, so the notice of our own
+      // category can arrive after that state.
+      let reason = note.userInfo?[AVAudioSessionRouteChangeReasonKey] as? UInt
+      if reason == AVAudioSession.RouteChangeReason.categoryChange.rawValue,
+         self.sameInputIsHeard() { return }
       self.interrupt("input_changed")
     })
     observers.append(center.addObserver(forName: AVAudioSession.interruptionNotification,
@@ -450,6 +474,22 @@ final class AudioCaptureCoordinator {
   }
 
   deinit { observers.forEach { NotificationCenter.default.removeObserver($0) } }
+
+  /// The first input the system names after an unknown one is not a change;
+  /// Dart waits for that name.
+  private func sameInputIsHeard() -> Bool {
+    guard let now = hardware.inputRoute else { return false }
+    if attemptRoute == unknownCaptureRoute {
+      attemptRoute = now
+      if let id = attemptId { reportRoute(id: id) }
+    }
+    return now == attemptRoute
+  }
+
+  private func reportRoute(id: String) {
+    guard sinkAttemptId == id else { return }
+    sink?(["type": "routeChanged", "attemptId": id, "route": attemptRoute])
+  }
 
   private func error(_ code: String) -> FlutterError {
     FlutterError(code: code, message: nil, details: nil)
@@ -572,11 +612,10 @@ final class AudioCaptureCoordinator {
     switch outcome {
     case .success(let route):
       if phase == .starting && fence?.isCancelled == false {
+        attemptRoute = route
         phase = .running
         startReply?.finish(nil)
-        if sinkAttemptId == id {
-          sink?(["type": "routeChanged", "attemptId": id, "route": route])
-        }
+        reportRoute(id: id)
       } else {
         startReply?.finish(error("capture_start_cancelled"))
         requestStop(id: id, result: nil)
@@ -774,6 +813,7 @@ final class AudioCaptureCoordinator {
     attemptId = nil
     attemptMode = .recordOnly
     attemptRate = 0
+    attemptRoute = unknownCaptureRoute
     fence = nil
     startReply = nil
     uncertain = false
