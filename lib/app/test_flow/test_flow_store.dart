@@ -10,7 +10,6 @@ import '../practice/loop/practice_progress_store.dart'
     show
         NewerSchemaFile,
         V1ProgressFileState,
-        deleteCourseFile,
         loadOrQuarantine,
         numberForNewRow,
         progressFileFormat,
@@ -120,9 +119,6 @@ final class TestFlowStore with V1ProgressFileState implements TestFlowProgress {
     if (all.isEmpty) return all;
     return partsInUse(all, await rowsInUse(file.parent));
   }
-
-  /// The learner's own reset of the lesson progress.
-  Future<void> reset() => _run(deleteCourseFile, writing: true);
 
   /// Every lesson's section results (O2-087: the progress copy).
   Future<Map<String, Map<int, TestSectionResult>>> loadAll() => _run(_loadAll);

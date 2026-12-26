@@ -18,12 +18,12 @@ final class TunerAnalysis {
 const int kMinVisibleAttackMs = 20;
 
 /// Buffer length per profile: attack skip, the minimum readings, and room
-/// for a pluck that lands up to 0.6 s into the buffer.
-int tunerBufferMs(PreciseTunerProfile p) =>
+/// for a pluck that lands up to [pluckRoomMs] into the buffer.
+int tunerBufferMs(PreciseTunerProfile p, {int pluckRoomMs = 600}) =>
     p.skipAfterAttackMs +
     p.readingWindowMs +
     p.readingHopMs * (p.minReadings - 1) +
-    600;
+    pluckRoomMs;
 
 /// Pure analysis, run off the main isolate. Nothing is retained.
 TunerAnalysis analyzeTunerBuffer(

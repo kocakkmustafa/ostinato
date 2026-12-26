@@ -19,7 +19,7 @@
     },
     {
       "en": "The swing ratio is how much of the beat the first eighth takes. Straight is 50%; the triplet feel is about 67%. Aim for the triplet feel by ear.",
-      "tr": "Swing oranı, ilk sekizliğin vuruşun ne kadarını aldığıdır. Düz çalış %50, üçleme hissi yaklaşık %67'dir. Üçleme hissini kulağınla hedefle."
+      "tr": "Swing oranı, ilk sekizliğin vuruşun ne kadarını aldığıdır. Düz sekizliklerde %50, üçleme hissinde yaklaşık %67'dir. Üçleme hissini kulağınla hedefle."
     },
     {
       "en": "Singers often swing with syllables: 'doo-ba doo-ba', a long 'doo' and a short 'ba'.",
@@ -59,8 +59,8 @@
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "Level 4 timing on the beats. You judge the swing by ear.",
-        "tr": "Vuruşlarda Seviye 4 zamanlama ölçütü. Swing'e kulağınla sen karar verirsin."
+        "en": "The notes on the beats must be close enough to the click to meet the Level 4 timing criteria. You judge the swing by ear.",
+        "tr": "Vuruşlardaki notalar, Seviye 4 zamanlama ölçütünü karşılayacak kadar kliğe yakın olmalı. Swing'e kulağınla sen karar verirsin."
       }
     }
   },
@@ -102,13 +102,13 @@
       },
       "fix": {
         "en": "The short note comes too late and sounds like a dotted rhythm. Sing it right on the last triplet count.",
-        "tr": "Kısa nota çok geç geliyor ve noktalı ritim gibi duyuluyor. Onu tam son üçleme sayısında söyle."
+        "tr": "Kısa nota çok geç geliyor ve noktalı ritim gibi duyuluyor. Onu her üçlemenin tam son üçte birinde söyle."
       }
     },
     {
       "error": {
-        "en": "Couldn't hear.",
-        "tr": "Duyamadım."
+        "en": "The sound did not come through clearly.",
+        "tr": "Ses net duyulmadı."
       },
       "fix": {
         "en": "Find a quieter spot, keep the phone close and sing without headphones.",

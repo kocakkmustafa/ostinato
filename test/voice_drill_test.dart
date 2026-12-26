@@ -5,6 +5,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart'
     show ExternalLibrary;
@@ -15,6 +16,8 @@ import 'package:ostinato/app/curriculum/v1_lesson.dart';
 import 'package:ostinato/app/practice/loop/practice_progress_store.dart';
 import 'package:ostinato/app/practice/loop/v1_course_catalog.dart';
 import 'package:ostinato/app/practice/loop/v1_lesson_reader_screen.dart';
+import 'package:ostinato/app/retention/weekly_goal.dart';
+import 'package:ostinato/app/retention/weekly_goal_store.dart';
 import 'package:ostinato/app/voice/voice_copy.dart';
 import 'package:ostinato/app/voice/voice_drill.dart';
 import 'package:ostinato/app/voice/voice_drill_copy.dart';
@@ -28,6 +31,7 @@ import 'package:ostinato/app/voice/voice_tone.dart';
 import 'package:ostinato/src/rust/api.dart';
 import 'package:ostinato/src/rust/frb_generated.dart';
 
+import 'support/pump_until.dart';
 import 'support/voice_screen_rig.dart';
 
 final _lessons = <V1Lesson>[
@@ -265,6 +269,39 @@ void main() {
     }
     expect(found, greaterThan(8));
     expect(wrong, isEmpty);
+  });
+
+  // The rest day of the weekly goal is offered to somebody with voice practice.
+  testWidgets('a finished set is voice practice for the weekly goal', (
+    t,
+  ) async {
+    const channel = MethodChannel('plugins.flutter.io/path_provider');
+    final dir = Directory.systemTemp.createTempSync('voice_drill_goal');
+    final messenger = t.binding.defaultBinaryMessenger;
+    messenger.setMockMethodCallHandler(channel, (_) async => dir.path);
+    addTearDown(() {
+      messenger.setMockMethodCallHandler(channel, null);
+      dir.deleteSync(recursive: true);
+    });
+    final lesson = voiceLesson(kVoiceBeforeFirstHum);
+    final questions = await _bridge.round(lesson.practice.drill!, 1);
+    final right = await rightOf(lesson, 1);
+    final before = WeeklyGoalStore.revision.value;
+    await open(t, lesson, 1);
+    for (final (i, q) in questions.indexed) {
+      await answer(t, q, right[i]);
+    }
+    await pumpUntilTrue(
+      t,
+      () => WeeklyGoalStore.revision.value > before,
+      'the weekly goal is written',
+    );
+    final file = File('${dir.path}/${WeeklyGoalStore.fileName}');
+    final data = WeeklyGoalData.fromJson(
+      jsonDecode(file.readAsStringSync()) as Map<String, dynamic>,
+    );
+    expect(data.entries.single.course, PracticeCourse.voice);
+    expect(WeeklyGoalStore().evaluate(data).practisesVoice, isTrue);
   });
 
   testWidgets('one less careful answer fails the round and is explained', (

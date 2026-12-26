@@ -17,6 +17,7 @@ import 'package:ostinato/app/app_locale.dart';
 import 'package:ostinato/app/app_translation_catalog.dart';
 import 'package:ostinato/app/audio/audio_input_controller.dart';
 import 'package:ostinato/app/design/ostinato_theme.dart';
+import 'package:ostinato/app/design/ostinato_tokens.dart';
 import 'package:ostinato/app/practice/loop/ghost_screen.dart';
 import 'package:ostinato/app/practice/loop/practice_loop_ghost_panel.dart';
 import 'package:ostinato/app/practice/loop/practice_loop_screen.dart';
@@ -598,12 +599,16 @@ void main() {
     await down(t, rig);
   });
 
-  for (final size in [_phones['small phone']!, const Size(640, 360)]) {
+  for (final (tag, size) in [
+    ('en', _phones['small phone']!),
+    ('ar', _phones['small phone']!),
+    ('en', const Size(640, 360)),
+  ]) {
     testWidgets('a pinned metronome stays on the screen during a run at '
         'the '
-        'largest text, ${size.width.round()} wide', (t) async {
+        'largest text, ${size.width.round()} wide, $tag', (t) async {
       final rig = Rig05f();
-      await _pump(t, tag: 'en', size: size, home: _stage(rig, catalog));
+      await _pump(t, tag: tag, size: size, home: _stage(rig, catalog));
       for (final key in [
         'stage-shelf-toggle',
         'stage-pin-metronome',
@@ -640,6 +645,32 @@ void main() {
         lessThanOrEqualTo(_screen(t).bottom + 0.5),
       );
       expect(stop.hitTestable(), findsOneWidget);
+      // O2-072: the beats begin where the other rows of the page begin.
+      final screen = _screen(t);
+      final shown = [
+        for (final e
+            in find
+                .descendant(
+                  of: pinned,
+                  matching: find.byWidgetPredicate(
+                    (w) => switch (w.key) {
+                      ValueKey<String>(:final value) =>
+                        value == 'metronome-count-in' ||
+                            value.startsWith('metronome-dot-'),
+                      _ => false,
+                    },
+                  ),
+                )
+                .evaluate())
+          t.getRect(find.byWidget(e.widget)),
+      ];
+      expect(shown.length, greaterThan(1));
+      for (final r in shown) {
+        expect(
+          tag == 'ar' ? screen.right - r.right : r.left - screen.left,
+          greaterThanOrEqualTo(OstinatoSpace.lg),
+        );
+      }
       final slot = t.element(find.byKey(const Key('stage-practice-slot')));
       expect(
         Scrollable.of(slot).position.maxScrollExtent,

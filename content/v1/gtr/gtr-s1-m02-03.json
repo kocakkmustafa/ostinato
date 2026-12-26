@@ -47,7 +47,7 @@
   "selfCheck": [
     { "en": "Each note rang without buzzing.", "tr": "Her nota vızıltısız çaldı." },
     { "en": "I used finger 2 for B2 and finger 3 for C3.", "tr": "Si2 için 2., Do3 için 3. parmağı kullandım." },
-    { "en": "My line matched the reference at the slow tempo.", "tr": "Dizim yavaş tempoda referansla aynıydı." }
+    { "en": "My line matched the reference at the slow tempo.", "tr": "Yavaş tempoda çaldıklarım referansla aynıydı." }
   ],
   "commonErrors": [
     {

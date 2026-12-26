@@ -27,8 +27,8 @@
       "tr": "4. bölüm, nota okuma: iki anahtardan 20 notayı adlandır."
     },
     {
-      "en": "Every attempt uses new material, and you can take the parts in separate sessions.",
-      "tr": "Her denemede malzeme yenidir; bölümleri ayrı oturumlarda yapabilirsin."
+      "en": "The questions in part 2 and the lines and notes in parts 3 and 4 change with every attempt. You can take the parts in separate sessions.",
+      "tr": "2. bölümün soruları ile 3. ve 4. bölümün dizileri ve notaları her denemede değişir. Bölümleri ayrı oturumlarda yapabilirsin."
     }
   ],
   "referenceAudio": {
@@ -227,7 +227,7 @@
       }
     },
     {
-      "error": { "en": "Couldn't hear.", "tr": "Duyamadım." },
+      "error": { "en": "The sound did not come through clearly.", "tr": "Ses net duyulmadı." },
       "fix": {
         "en": "Find a quieter spot, keep the phone close and use headphones for the click.",
         "tr": "Daha sessiz bir yer bul, telefonu yakın tut ve klik için kulaklık kullan."

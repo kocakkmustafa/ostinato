@@ -133,18 +133,13 @@ class PianoStaff extends StatelessWidget {
       ].join();
       parts.add('$who${musicPitch(context, n.name)}$length$touch');
     }
-    return '${pianoBarName(context, b, notation: notation)}. '
+    return '${pianoBarName(context, b, pickup: notation.hasPickup)}. '
         '${chord.isEmpty ? '' : '$chord. '}${parts.join(', ')}.';
   }
 }
 
 /// `Bar 1`, or `Pickup` for the bar before it. [index] counts from 0.
-String pianoBarName(
-  BuildContext context,
-  int index, {
-  PianoNotation? notation,
-}) {
-  final pickup = notation?.hasPickup ?? false;
+String pianoBarName(BuildContext context, int index, {required bool pickup}) {
   return pickup && index == 0
       ? uiText(context, PianoCopy.pickup)
       : uiText(

@@ -24,7 +24,7 @@
     },
     {
       "en": "Accents come from a little more air, never from pushing. The note after an accent goes back to your easy volume.",
-      "tr": "Vurgular biraz daha fazla havadan gelir, asla itmekten değil. Vurgudan sonraki nota rahat gürlüğüne döner."
+      "tr": "Vurgular biraz daha fazla havadan gelir, asla sesi zorlamaktan değil. Vurgudan sonraki nota rahat gürlüğüne döner."
     }
   ],
   "referenceAudio": {
@@ -92,8 +92,8 @@
     },
     {
       "error": {
-        "en": "Couldn't hear.",
-        "tr": "Duyamadım."
+        "en": "The sound did not come through clearly.",
+        "tr": "Ses net duyulmadı."
       },
       "fix": {
         "en": "Find a quieter spot, keep the phone close and sing without headphones.",

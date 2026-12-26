@@ -68,7 +68,7 @@
       }
     },
     {
-      "error": { "en": "Couldn't hear.", "tr": "Duyamadım." },
+      "error": { "en": "The sound did not come through clearly.", "tr": "Ses net duyulmadı." },
       "fix": {
         "en": "The barre is pressing too lightly on string 5. Roll the index finger slightly toward its bony edge and keep the phone close.",
         "tr": "Barre 5. teli fazla hafif basıyor. İşaret parmağını hafifçe kemikli kenarına doğru döndür ve telefonu yakın tut."

@@ -158,7 +158,7 @@ Ek güvenlik: tüm modül **P2**.
 | pno-s2-m08-07 | Left-hand fifths under a melody / Melodi altında sol el beşlileri | Beşli tutarken melodi çalar | Özgün 4 ölçü | M~ / MIDI | A6p | — | — |
 | pno-s2-m08-08 | Staccato against legato / Legatoya karşı staccato | Bir el legato, diğeri staccato çalar | Özgün 4 ölçü | M~ / MIDI | A6p | — | — |
 | pno-s2-m08-09 | Original two-hand study / Özgün iki el etüdü | Dört ölçülük iki el etüdünü çalar | Özgün 4 ölçü (tek yeni nota) · ♩=70 | M | A6+A3 | — | R: piano-15 |
-| pno-s2-m08-10 | Map a new piece on your own / Yeni parçayı kendin haritala | Parçayı bölümlere ayırıp ilk bölümü öğrenir | D: bölümleri işaretle + 4 ölçü çal | D+M | A6+A3 | — | R: piano-23 |
+| pno-s2-m08-10 | Map a new piece on your own / Yeni parçanın haritasını kendin çıkar | Parçayı bölümlere ayırıp ilk bölümü öğrenir | D: bölümleri işaretle + 4 ölçü çal | D+M | A6+A3 | — | R: piano-23 |
 | pno-s2-m08-11 | Türk: a two-hand Handstück / Türk: iki elli el parçası | Kamu malı iki elli parçayı çalar | Türk No. 9 (1797), anacrusis + 8 ölçü (tek yeni nota uyumlu) · ♩=60 (Largo molto) | M | A6+A3 | — | — |
 | pno-s2-m08-12 | Beyer: a first study / Beyer: ilk etüt | Beyer Op. 101'den bir etüdü çalar | Seçme · ♩=72 (çakışan ataklar deneysel) | M | A6+A3 | — | — |
 | pno-s2-m08-13 | Two-hand checkpoint / İki el geçiş dersi | İki elli parçayı çalar | Özgün 8 ölçü (tek yeni nota) · ♩=76 · geçiş | M! | A6+A3 | — | — |

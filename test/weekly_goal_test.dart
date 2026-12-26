@@ -320,6 +320,26 @@ void main() {
   });
 
   group('voice rest days', () {
+    test('belong to somebody who has practised the voice course', () {
+      bool voice(List<PracticeEntry> entries) => evaluateWeeklyGoal(
+        entries: entries,
+        today: monday.addDays(2),
+      ).practisesVoice;
+
+      expect(voice(const []), isFalse);
+      expect(voice([practice(monday), rest(monday)]), isFalse);
+      expect(
+        voice([practice(monday.addDays(-30), course: PracticeCourse.voice)]),
+        isTrue,
+        reason: 'an older week counts too',
+      );
+      expect(
+        voice([practice(monday.addDays(3), course: PracticeCourse.voice)]),
+        isFalse,
+        reason: 'a day after today waits for its day',
+      );
+    });
+
     test('rest days count toward the goal but one session is required', () {
       final onlyRest = evaluateWeeklyGoal(
         entries: [

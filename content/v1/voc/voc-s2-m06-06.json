@@ -75,8 +75,8 @@
   "commonErrors": [
     {
       "error": {
-        "en": "Different note, P8 a semitone low.",
-        "tr": "Farklı nota: T8 yarım ses alçak."
+        "en": "Different note, P8 a semitone low on the way up.",
+        "tr": "Farklı nota: çıkışta T8 yarım ses alçak."
       },
       "fix": {
         "en": "You landed on ti. Go a half step higher, until it feels like the starting note again.",
@@ -85,8 +85,8 @@
     },
     {
       "error": {
-        "en": "Couldn't hear.",
-        "tr": "Duyamadım."
+        "en": "The sound did not come through clearly.",
+        "tr": "Ses net duyulmadı."
       },
       "fix": {
         "en": "Don't push the top note louder; sing it lightly and hold it a little longer.",

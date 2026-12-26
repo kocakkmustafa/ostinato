@@ -55,16 +55,16 @@
   "prerequisites": ["gtr-s4-m15-11", "gtr-s4-m17-10"],
   "selfCheck": [
     { "en": "The phone points at the spot where the neck meets the body.", "tr": "Telefon sapın gövdeyle birleştiği noktaya bakıyor." },
-    { "en": "I can hear the difference between flesh tone and nail tone, as in the reference.", "tr": "Et tonu ile tırnak tonu arasındaki farkı referanstaki gibi duyuyorum." },
+    { "en": "I can hear the difference between flesh tone and nail tone.", "tr": "Et tonu ile tırnak tonu arasındaki farkı duyuyorum." },
     { "en": "Each note rang without buzzing.", "tr": "Her nota vızıltısız çaldı." }
   ],
   "commonErrors": [
     {
-      "error": { "en": "Couldn't hear.", "tr": "Duyamadım." },
+      "error": { "en": "The sound did not come through clearly.", "tr": "Ses net duyulmadı." },
       "fix": { "en": "Bring the phone closer, about 30 cm, and pluck a little firmer. Turn off fans or music in the room.", "tr": "Telefonu yaklaşık 30 cm'ye yaklaştır ve biraz daha güçlü çek. Odadaki vantilatörü ya da müziği kapat." }
     },
     {
-      "error": { "en": "Couldn't hear on strings 1–3.", "tr": "1–3. tellerde duyamadım." },
+      "error": { "en": "The app couldn't hear strings 1–3.", "tr": "Uygulama 1–3. telleri duyamadı." },
       "fix": { "en": "The fingers brush the string instead of plucking it. Press the string slightly in toward the body of the guitar before you release it.", "tr": "Parmaklar teli çekmek yerine sıyırıyor. Bırakmadan önce teli gövdeye doğru hafifçe bastır." }
     }
   ],

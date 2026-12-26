@@ -19,7 +19,7 @@
     },
     {
       "en": "The swing ratio is how much of the beat the first eighth takes. Straight is 50%; the triplet feel is about 67%. Aim for the triplet feel by ear.",
-      "tr": "Swing oranı, ilk sekizliğin vuruşun ne kadarını aldığıdır. Düz çalış %50, üçleme hissi yaklaşık %67'dir. Üçleme hissini kulağınla hedefle."
+      "tr": "Swing oranı, ilk sekizliğin vuruşun ne kadarını aldığıdır. Düz sekizliklerde %50, üçleme hissinde yaklaşık %67'dir. Üçleme hissini kulağınla hedefle."
     },
     {
       "en": "Pick down on the long note and up on the short note. Keep the hand moving down-up even though the gaps are not equal.",
@@ -59,8 +59,8 @@
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "Level 3 timing on the beats. You judge the swing by ear.",
-        "tr": "Vuruşlarda Seviye 3 zamanlama ölçütü. Swing'e kulağınla sen karar verirsin."
+        "en": "The notes on the beats must be close enough to the click to meet the Level 3 timing criteria. You judge the swing by ear.",
+        "tr": "Vuruşlardaki notalar, Seviye 3 zamanlama ölçütünü karşılayacak kadar kliğe yakın olmalı. Swing'e kulağınla sen karar verirsin."
       }
     }
   },
@@ -80,8 +80,8 @@
       "tr": "Ne hızlandım ne de yavaşladım."
     },
     {
-      "en": "My line matched the reference at the slow tempo.",
-      "tr": "Dizim yavaş tempoda referansla aynıydı."
+      "en": "My line matched the reference.",
+      "tr": "Çaldıklarım referansla aynıydı."
     }
   ],
   "commonErrors": [
@@ -102,7 +102,7 @@
       },
       "fix": {
         "en": "The short note comes too late and sounds like a dotted rhythm. Play it right on the last triplet count.",
-        "tr": "Kısa nota çok geç geliyor ve noktalı ritim gibi duyuluyor. Onu tam son üçleme sayısında çal."
+        "tr": "Kısa nota çok geç geliyor ve noktalı ritim gibi duyuluyor. Onu her üçlemenin tam son 'ta'sında çal."
       }
     },
     {

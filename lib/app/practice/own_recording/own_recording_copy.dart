@@ -8,8 +8,8 @@ abstract final class OwnRecordingCopy {
     'Kendi kaydımı dinle',
   );
   static const UiCopy settingBody = (
-    'Off by default. When on, your playing in a measured practice run is kept on this device only, as an unencrypted audio file in the app\'s temporary storage, so you can listen to it on the result screen. It is deleted when you start the next run, leave the lesson or move the app to the background; if the app closes unexpectedly, it is deleted the next time the app opens. It is not uploaded and not used for analysis or training.',
-    'Varsayılan olarak kapalı. Açıkken ölçülü pratik turunda çaldığın, sonuç ekranında dinleyebilmen için yalnız bu cihazın geçici alanında şifresiz bir ses dosyası olarak tutulur. Sonraki tura başlayınca, dersten çıkınca ya da uygulama arka plana geçince silinir; uygulama beklenmedik biçimde kapanırsa bir sonraki açılışta silinir. Yüklenmez; analiz ya da eğitim için kullanılmaz.',
+    'Off by default. When on, what you play or clap in a measured guitar, ear training or clapping run is kept on this device only, as an unencrypted audio file in the app\'s temporary storage, so you can listen to it on the result screen. It is deleted when you start the next run, leave the lesson or move the app to the background; if the app closes unexpectedly, it is deleted the next time the app opens. It is not uploaded and not used for analysis or training. Other lessons keep no recording.',
+    'Varsayılan olarak kapalı. Açıkken ölçülü bir gitar, kulak eğitimi ya da alkış turunda çaldığın ya da alkışladığın, sonuç ekranında dinleyebilmen için yalnız bu cihazda, uygulamanın geçici alanında şifresiz bir ses dosyası olarak tutulur. Sonraki tura başlayınca, dersten çıkınca ya da uygulama arka plana geçince silinir; uygulama beklenmedik biçimde kapanırsa bir sonraki açılışta silinir. Yüklenmez; analiz ya da eğitim için kullanılmaz. Diğer derslerde kayıt tutulmaz.',
   );
   static const UiCopy settingSaveFailed = (
     'The setting could not be saved. Try again.',

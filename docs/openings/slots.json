@@ -62,7 +62,8 @@
       "kind": "support",
       "switches": [
         "sync",
-        "voice"
+        "voice",
+        "piano"
       ]
     },
     "faq-18-heading": {

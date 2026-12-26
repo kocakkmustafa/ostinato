@@ -18,12 +18,12 @@
       "tr": "Bu ders 4 numaralı 'Hans ohne Sorgen' (Kaygısız Hans) parçasını kullanır: Sol majör, 4/4'lük, Allegro moderato, 8 ölçü. Melodi sağ eldedir. Sol el uzun notalar tutar; 4, 7 ve 8. ölçülerde dörtlüklerle yürür."
     },
     {
-      "en": "Before you play, read the title and the markings. Decide how loud, how connected and how lively the piece should sound.",
-      "tr": "Çalmadan önce başlığı ve işaretleri oku. Parçanın ne kadar güçlü, ne kadar bağlı ve ne kadar canlı çalacağına karar ver."
+      "en": "Before you play, read the title and think of its mood. Decide how loud, how connected and how lively the piece should sound.",
+      "tr": "Çalmadan önce başlığı oku ve havasını düşün. Parçanın ne kadar güçlü, ne kadar bağlı ve ne kadar canlı çalacağına karar ver."
     },
     {
-      "en": "Almost every left-hand note starts together with a right-hand note. So the measured run is the right-hand tune alone, exactly as the line on screen. Then play both hands in a second run, which is not measured. The score and fingering on screen are an Ostinato edition, made from Türk's 1797 second edition.",
-      "tr": "Sol elin neredeyse her notası bir sağ el notasıyla birlikte başlar. Bu yüzden ölçülen çalış, ekrandaki dizi gibi, yalnız sağ el melodisidir. Sonra iki eli ölçülmeyen ikinci bir çalışta çal. Ekrandaki nota ve parmak numaraları, Türk'ün 1797 tarihli ikinci baskısından hazırlanan Ostinato düzenlemesidir."
+      "en": "Almost every left-hand note starts together with a right-hand note. So the measured run is the right-hand tune alone, exactly as the line on screen. The app does not show the left-hand part. If you have the printed music, play both hands in a second run, which is not measured. The line on screen gives the notes by name, without a staff or finger numbers. It is an Ostinato edition, made from Türk's 1797 second edition.",
+      "tr": "Sol elin neredeyse her notası bir sağ el notasıyla birlikte başlar. Bu yüzden ölçülen çalış, ekrandaki dizi gibi, yalnız sağ el melodisidir. Uygulama sol el partisini göstermez. Elinde basılı nota varsa iki eli ölçülmeyen ikinci bir çalışta çal. Ekrandaki dizi notaları adlarıyla verir; porte ve parmak numarası yoktur. Dizi, Türk'ün 1797 tarihli ikinci baskısından hazırlanan Ostinato düzenlemesidir."
     }
   ],
   "referenceAudio": {
@@ -44,8 +44,8 @@
       "A3"
     ],
     "task": {
-      "en": "Run 1, measured: clap the rhythm once with the click. Practise the right hand in two-bar sections, then play it alone, bars 1–8, at ♩=76. Run 2, not measured: play both hands as written, and show the carefree mood.",
-      "tr": "1. çalış, ölçülür: ritmi klikle bir kez alkışla. Sağ eli iki ölçülük bölümlerle çalış, sonra tek başına 1–8. ölçüleri ♩=76'da çal. 2. çalış, ölçülmez: iki eli yazıldığı gibi çal ve kaygısız havayı göster."
+      "en": "Run 1, measured: clap the rhythm once with the click. Practise the right hand in two-bar sections, then play it alone, bars 1–8, at ♩=76. Run 2, not measured: play the tune again and show the carefree mood. If you have the printed music, play both hands.",
+      "tr": "1. çalış, ölçülür: ritmi klikle bir kez alkışla. Sağ eli iki ölçülük bölümlerle çalış, sonra tek başına 1–8. ölçüleri ♩=76'da çal. 2. çalış, ölçülmez: melodiyi yeniden çal ve kaygısız havayı göster. Elinde basılı nota varsa iki eli birlikte çal."
     },
     "hands": {
       "right": "4/4: B4:q B4:q B4:q C5:e D5:e | A4:q A4:q A4:q B4:e A4:e | G4:q A4:q B4:q C♯5:q | D5:h D4:q qr | B4:q B4:q B4:q C5:e D5:e | A4:q A4:q A4:q D5:e C5:e | B4:q A4:e G4:e A4:q A4:e B4:e | G4:h G4:q qr"
@@ -79,8 +79,8 @@
       "tr": "Güçlü ve hafif yerler farklı duyuldu."
     },
     {
-      "en": "My line matched the reference at the slow tempo.",
-      "tr": "Dizim yavaş tempoda referansla aynıydı."
+      "en": "My line matched the reference.",
+      "tr": "Çaldıklarım referansla aynıydı."
     }
   ],
   "commonErrors": [
@@ -96,8 +96,8 @@
     },
     {
       "error": {
-        "en": "Couldn't hear.",
-        "tr": "Duyamadım."
+        "en": "The sound did not come through clearly.",
+        "tr": "Ses net duyulmadı."
       },
       "fix": {
         "en": "The soft passages were too quiet for the microphone. Play them a little louder, then shape them later.",

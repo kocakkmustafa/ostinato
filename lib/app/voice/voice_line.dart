@@ -272,7 +272,9 @@ final class _VoiceLinePainter extends CustomPainter {
           ? h.midi
           : notes[i] + foldedCents(h.midi, notes[i]) / 100;
       final point = Offset(x(h.at), y(m));
-      if (last != null &&
+      if (point.dx < 0) {
+        // Gone off the page.
+      } else if (last != null &&
           h.at - lastAt! < .08 &&
           (point.dy - last.dy).abs() < row * 7) {
         canvas.drawLine(last, point, voice);

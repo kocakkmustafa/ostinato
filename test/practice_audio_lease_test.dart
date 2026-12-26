@@ -653,7 +653,12 @@ void main() {
     },
   );
 
-  test('uncertain user close still sends background fence in order', () async {
+  // The limit runs on the test's own clock: on a busy machine a real 15 ms were
+  // over before the state "fencing" was looked at, and the blocked lease then
+  // failed the three tests after this one too.
+  testWidgets('uncertain user close still sends background fence in order', (
+    tester,
+  ) async {
     final firstClose = Completer<void>();
     var stopCount = 0;
     final port = _Port()
@@ -667,14 +672,15 @@ void main() {
     );
     final ticket = (await _acquire(lease, PracticeAudioSide.output)).ticket!;
     final closing = lease.release(ticket);
-    await Future<void>.delayed(Duration.zero);
+    await tester.pump(Duration.zero);
     expect(port.closeCalls, 1);
     final fenced = lease.invalidateAndFence(
       PracticeAudioInvalidationReason.background,
     );
-    await Future<void>.delayed(Duration.zero);
+    await tester.pump(Duration.zero);
     expect(port.fences, [NativeAudioContextReason.background]);
     expect(lease.phase, PracticeAudioLeasePhase.fencing);
+    await tester.pump(const Duration(milliseconds: 15));
     expect(await closing, PracticeAudioReleaseStatus.blockedUnconfirmed);
     expect(await fenced, PracticeAudioReleaseStatus.blockedUnconfirmed);
     expect(port.fences, [NativeAudioContextReason.background]);
@@ -683,7 +689,7 @@ void main() {
     expect(await lease.recover(), PracticeAudioReleaseStatus.pendingNative);
 
     firstClose.complete();
-    await Future<void>.delayed(Duration.zero);
+    await tester.pump(Duration.zero);
     expect(await lease.recover(), PracticeAudioReleaseStatus.confirmedClosed);
   });
 

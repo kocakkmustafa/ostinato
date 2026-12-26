@@ -106,7 +106,7 @@ Ma trzy tryby. W trybie „Auto” grasz dowolną pustą strunę, a stroik zgadu
 
 ## 17. Jak skontaktować się z pomocą lub zgłosić problem?
 
-Napisz na support@yulalab.com. W aplikacji możesz otworzyć Ustawienia i dotknąć „Pomoc i opinie”. W przeglądarce otworzy się strona pomocy: https://yulalab.com/en/support. W wiadomości podaj produkt (Ostinato) i krok, na którym coś Cię zatrzymało. Dodaj wersję aplikacji: znajdziesz ją na końcu Ustawień. Nie wysyłaj haseł, kodów weryfikacyjnych ani prywatnych zapisów. W aplikacji nie ma formularza opinii.
+Napisz na support@yulalab.com. W aplikacji możesz otworzyć Ustawienia i dotknąć „Pomoc i opinie”. W przeglądarce otworzy się strona pomocy: https://yulalab.com/pl/support. W wiadomości podaj produkt (Ostinato) i krok, na którym coś Cię zatrzymało. Dodaj wersję aplikacji: znajdziesz ją na końcu Ustawień. Nie wysyłaj haseł, kodów weryfikacyjnych ani prywatnych zapisów. W aplikacji nie ma formularza opinii.
 
 ## 18. Czy aplikacja wysyła raporty o awariach?
 

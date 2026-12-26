@@ -51,7 +51,7 @@
       "fix": { "en": "You are anticipating the beat; wait for it and clap right on it.", "tr": "Vuruştan önce davranıyorsun; onu bekle ve tam üstüne alkışla." }
     },
     {
-      "error": { "en": "Couldn't hear.", "tr": "Duyamadım." },
+      "error": { "en": "The sound did not come through clearly.", "tr": "Ses net duyulmadı." },
       "fix": { "en": "Clap closer to the phone or lower the click volume.", "tr": "Telefona daha yakın alkışla ya da klik sesini kıs." }
     }
   ],

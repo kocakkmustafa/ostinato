@@ -29,6 +29,7 @@ import 'package:ostinato/app/midi/midi_keyboard_screen.dart';
 import 'package:ostinato/app/onboarding_store.dart';
 import 'package:ostinato/app/piano/piano_staff.dart';
 import 'package:ostinato/app/piano/piano_task_screen.dart';
+import 'package:ostinato/app/piano/piano_tuning_screen.dart';
 import 'package:ostinato/app/practice/loop/practice_progress_store.dart';
 import 'package:ostinato/app/practice/loop/v1_practice_catalog.dart';
 import 'package:ostinato/app/progress_export.dart';
@@ -63,6 +64,7 @@ import 'support/localized_widget_ready.dart';
 import 'support/largest_text.dart';
 import 'support/overflow_rig.dart';
 import 'support/piano_rig.dart';
+import 'support/piano_tuning_rig.dart';
 import 'support/voice_screen_rig.dart';
 import 'support/shown_progress_sync.dart';
 import 'support/stage_root.dart';
@@ -528,6 +530,71 @@ void main() {
           rig.phone.keyboard.dispose();
           expect(seen, isTrue, reason: id);
           expect(staff, made != null, reason: '$id: the staff');
+          expect(error, isNull, reason: '$id: $error');
+          expect(clipped, isEmpty, reason: '$id: $clipped');
+        });
+      }
+    }
+  }
+
+  // O2-164: the tuning check, to the end of the page: before, while it
+  // listens (its longest sentence), with a value, and with the longest refusal.
+  for (final lang in overflowLanguages) {
+    for (final (scale, width) in overflowCases) {
+      for (final (state, shownKey) in const [
+        ('none', 'how'),
+        ('other-key', 'step'),
+        ('kept', 'value'),
+        ('too-far', 'result'),
+      ]) {
+        final id = 'piano-tuning [$lang]/${scale}x$width/$state';
+        testWidgets(id, (t) async {
+          final check = TuningCheckRig();
+          await pumpOverflowScreen(
+            t,
+            screen: PianoTuningScreen(
+              lesson: pianoLesson('pno-s1-m01-06'),
+              controller: check.controller,
+              port: (_) => null,
+            ),
+            repo: ctx.repo,
+            cue: ctx.cue,
+            language: lang,
+            scale: scale,
+            width: width,
+          );
+          await t.pump();
+          if (state != 'none') {
+            await check.controller.start();
+            await check.room(t);
+            await check.looks(switch (state) {
+              'kept' => threeKeys(-12, -10, -15),
+              'too-far' => threeKeys(45, 46, 44),
+              _ => [keyHeard(71, 0)],
+            }, t);
+            await t.pump();
+          }
+          final list = t
+              .state<ScrollableState>(find.byType(Scrollable).first)
+              .position;
+          final shown = find.byKey(
+            Key('piano-tuning-$shownKey'),
+            skipOffstage: false,
+          );
+          var seen = false;
+          final clipped = <String>{};
+          while (true) {
+            seen |= shown.evaluate().length == 1;
+            clipped.addAll(clippedParagraphs(t));
+            if (list.pixels >= list.maxScrollExtent) break;
+            list.jumpTo(math.min(list.pixels + 400, list.maxScrollExtent));
+            await t.pump();
+          }
+          final error = t.takeException();
+          await t.pumpWidget(const SizedBox());
+          await t.pump();
+          await t.runAsync(check.close);
+          expect(seen, isTrue, reason: id);
           expect(error, isNull, reason: '$id: $error');
           expect(clipped, isEmpty, reason: '$id: $clipped');
         });

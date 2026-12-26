@@ -100,8 +100,8 @@
     },
     {
       "error": {
-        "en": "Couldn't hear the separate notes.",
-        "tr": "Ayrı notaları duyamadım."
+        "en": "The app couldn't hear the separate notes.",
+        "tr": "Uygulama ayrı notaları duyamadı."
       },
       "fix": {
         "en": "Give each note a tiny pulse of air, like a very soft 'ha', without stopping the sound.",

@@ -84,12 +84,12 @@
   "commonErrors": [
     {
       "error": {
-        "en": "Couldn't hear.",
-        "tr": "Duyamadım."
+        "en": "The sound did not come through clearly.",
+        "tr": "Ses net duyulmadı."
       },
       "fix": {
-        "en": "Very short notes are hard to read. Make each note a little longer and keep the gap after it.",
-        "tr": "Çok kısa notalar zor okunur. Her notayı biraz uzat ve ardındaki boşluğu koru."
+        "en": "The app can hardly hear very short notes. Make each note a little longer and keep the gap after it.",
+        "tr": "Uygulama çok kısa notaları zor duyar. Her notayı biraz uzat ve ardındaki boşluğu koru."
       }
     },
     {

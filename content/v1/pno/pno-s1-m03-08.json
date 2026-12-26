@@ -50,7 +50,7 @@
   "selfCheck": [
     { "en": "I found C2 by counting the Cs down from middle C.", "tr": "Do2'yi orta Do'dan aşağı Do'ları sayarak buldum." },
     { "en": "I leaned from the hips and my shoulders stayed loose.", "tr": "Kalçadan eğildim ve omuzlarım gevşek kaldı." },
-    { "en": "My line matched the reference at the slow tempo.", "tr": "Dizim yavaş tempoda referansla aynıydı." }
+    { "en": "My line matched the reference.", "tr": "Çaldıklarım referansla aynıydı." }
   ],
   "commonErrors": [
     {
@@ -61,7 +61,7 @@
       }
     },
     {
-      "error": { "en": "Couldn't hear.", "tr": "Duyamadım." },
+      "error": { "en": "The sound did not come through clearly.", "tr": "Ses net duyulmadı." },
       "fix": {
         "en": "Low notes need a clear start. Press each key fully and move the phone toward the left end of the keyboard.",
         "tr": "Pes notalar net bir başlangıç ister. Her tuşa tam bas ve telefonu klavyenin sol ucuna doğru yaklaştır."

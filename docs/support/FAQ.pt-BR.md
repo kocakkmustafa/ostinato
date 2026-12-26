@@ -106,7 +106,7 @@ Ele tem três modos. No modo Automático, você toca qualquer corda solta e o af
 
 ## 17. Como falo com o suporte ou relato um problema?
 
-Escreva para support@yulalab.com. No app, você pode abrir os Ajustes e tocar em “Ajuda e feedback”. Isso abre a página de suporte no navegador: https://yulalab.com/en/support. Na mensagem, escreva o produto (Ostinato) e a etapa em que você travou. Inclua a versão do app: ela aparece no fim dos Ajustes. Não envie senhas, códigos de verificação nem registros privados. Não há formulário de feedback dentro do app.
+Escreva para support@yulalab.com. No app, você pode abrir os Ajustes e tocar em “Ajuda e feedback”. Isso abre a página de suporte no navegador: https://yulalab.com/pt-BR/support. Na mensagem, escreva o produto (Ostinato) e a etapa em que você travou. Inclua a versão do app: ela aparece no fim dos Ajustes. Não envie senhas, códigos de verificação nem registros privados. Não há formulário de feedback dentro do app.
 
 ## 18. O app envia relatórios de falhas?
 

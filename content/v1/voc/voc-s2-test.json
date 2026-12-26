@@ -27,8 +27,8 @@
       "tr": "Her görev kişisel tonuna taşınır ve kendi oktavında karşılaştırılır. Rahat menzilinin dışında nota istenmez. Herhangi bir rahatsızlıkta dur. Test sonuç yazılmadan biter; başka bir gün dönebilirsin."
     },
     {
-      "en": "Every attempt uses new material, and you can take the parts in separate sessions.",
-      "tr": "Her denemede malzeme yenidir; bölümleri ayrı oturumlarda yapabilirsin."
+      "en": "The intervals of part 2, the line of part 3 and the melodies of part 4 change with every attempt. You can take the parts in separate sessions.",
+      "tr": "2. bölümün aralıkları, 3. bölümün dizisi ve 4. bölümün ezgileri her denemede değişir. Bölümleri ayrı oturumlarda yapabilirsin."
     }
   ],
   "referenceAudio": {
@@ -42,8 +42,8 @@
     "measurement": ["M!"],
     "engineSteps": ["A3", "A5"],
     "task": {
-      "en": "Complete five parts. 1 Arpeggio: 1-3-5-8-5-3-1 (or 1-3-5-3-1) with the click at ♩=80. 2 Intervals: 8 tasks from a given root, up or down. 3 Rhythm and dynamics: a new original eight-bar line with p and f marks at ♩=76. 4 Echo: 3 two-bar melodies, sung back with their rhythm. 5 Piece: one tune from the Level 2 public-domain list. Sing in your own octave.",
-      "tr": "Beş bölümü tamamla. 1 Arpej: ♩=80'de klikle 1-3-5-8-5-3-1 (ya da 1-3-5-3-1). 2 Aralıklar: verilen kökten yukarı ya da aşağı 8 görev. 3 Ritim ve dinamik: ♩=76'da p ve f işaretli, yeni bir özgün sekiz ölçülük dizi. 4 Yankı: 3 iki ölçülük ezgi, ritmiyle geri söylenir. 5 Parça: Seviye 2 kamu malı listesinden bir ezgi. Kendi oktavında söyle."
+      "en": "Complete five parts. 1 Arpeggio: 1-3-5-8-5-3-1 (or 1-3-5-3-1 if the top is not comfortable) with the click at ♩=80. 2 Intervals: 8 tasks from a given root, up or down. 3 Rhythm and dynamics: a new original eight-bar line with p and f marks at ♩=76. 4 Echo: 3 two-bar melodies, sung back with their rhythm. 5 Piece: one tune from the Level 2 public-domain list. Sing in your own octave.",
+      "tr": "Beş bölümü tamamla. 1 Arpej: ♩=80'de klikle 1-3-5-8-5-3-1 (ya da tiz uç rahat değilse 1-3-5-3-1). 2 Aralıklar: verilen kökten yukarı ya da aşağı 8 görev. 3 Ritim ve dinamik: ♩=76'da p ve f işaretli, yeni bir özgün sekiz ölçülük dizi. 4 Yankı: 3 iki ölçülük ezgi, ritmiyle geri söylenir. 5 Parça: Seviye 2 kamu malı listesinden bir ezgi. Kendi oktavında söyle."
     },
     "pass": {
       "levelDefault": false,
@@ -73,7 +73,7 @@
       }
     },
     {
-      "error": { "en": "Couldn't hear.", "tr": "Duyamadım." },
+      "error": { "en": "The sound did not come through clearly.", "tr": "Ses net duyulmadı." },
       "fix": {
         "en": "Find a quieter spot, keep the phone close and sing without headphones.",
         "tr": "Daha sessiz bir yer bul, telefonu yakın tut ve kulaklıksız söyle."

@@ -15,8 +15,8 @@
       "tr": "6., 2. ve 1. teller 5. ve 8. perdeyi, 1. ve 4. parmakla kullanır. 5., 4. ve 3. teller 5. ve 7. perdeyi, 1. ve 3. parmakla kullanır."
     },
     {
-      "en": "The upper notes: C4 3/5, D4 3/7, E4 2/5, G4 2/8, A4 1/5, C5 1/8.",
-      "tr": "Üst notalar: Do4 3/5, Re4 3/7, Mi4 2/5, Sol4 2/8, La4 1/5, Do5 1/8."
+      "en": "The upper notes (string/fret): C4 3/5, D4 3/7, E4 2/5, G4 2/8, A4 1/5, C5 1/8.",
+      "tr": "Üst notalar (tel/perde): Do4 3/5, Re4 3/7, Mi4 2/5, Sol4 2/8, La4 1/5, Do5 1/8."
     },
     {
       "en": "The shape has three A's: A2 6/5, A3 4/7 and A4 1/5. Name each one as you pass it.",
@@ -51,7 +51,7 @@
   "selfCheck": [
     { "en": "I could name each A on the way up and down.", "tr": "Çıkarken ve inerken her La'yı adlandırabildim." },
     { "en": "I used fingers 1 and 4 on strings 6, 2 and 1.", "tr": "6., 2. ve 1. tellerde 1. ve 4. parmağı kullandım." },
-    { "en": "My line matched the reference at the slow tempo.", "tr": "Dizim yavaş tempoda referansla aynıydı." }
+    { "en": "My line matched the reference.", "tr": "Çaldıklarım referansla aynıydı." }
   ],
   "commonErrors": [
     {

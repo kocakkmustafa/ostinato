@@ -54,7 +54,7 @@
   "selfCheck": [
     { "en": "My hand stayed in C position; only the fingers moved.", "tr": "Elim Do konumunda kaldı; yalnız parmaklar hareket etti." },
     { "en": "I did not speed up or slow down.", "tr": "Ne hızlandım ne de yavaşladım." },
-    { "en": "My line matched the reference at the slow tempo.", "tr": "Dizim yavaş tempoda referansla aynıydı." }
+    { "en": "My line matched the reference.", "tr": "Çaldıklarım referansla aynıydı." }
   ],
   "commonErrors": [
     {

@@ -31,6 +31,7 @@ import 'package:supabase_flutter/supabase_flutter.dart' show SupabaseClient;
 
 import 'support/account_delete_fixture.dart';
 import 'support/o2_059_rig.dart';
+import 'support/slow_disk.dart';
 
 // O2-131: four usage events, only for a signed-in adult who said yes to them,
 // sent once or not at all. No network: the sender is a fake.
@@ -67,6 +68,7 @@ class _Account {
   bool offline = false;
 
   Future<MotionAgeStatus> ageStatus() async {
+    await slowDisk();
     if (offline) throw const SocketException('offline');
     return MotionAgeStatus(
       declaration: MotionAgeDeclaration.fromJson({
@@ -121,8 +123,12 @@ void main() {
   late _Account account;
   late _Sender sender;
   late DateTime now;
+  final started = <AccountCrashReportConsent>[];
+  final handled = <Future<void>>[];
 
   setUp(() {
+    started.clear();
+    handled.clear();
     root = Directory.systemTemp.createTempSync('o2131_');
     account = _Account();
     sender = _Sender();
@@ -134,22 +140,37 @@ void main() {
   });
 
   /// A start of the app with the events open.
-  AccountCrashReportConsent start() => startUsageEvents(
-    available: true,
-    url: 'https://service.test',
-    publishableKey: 'publishable',
-    userId: account.userId,
-    phase: account.phase,
-    sessionUserId: () => account.session,
-    ageStatus: account.ageStatus,
-    sender: sender,
-    directory: root,
-    today: () => now,
-    now: () => now,
-  )!;
+  AccountCrashReportConsent start() {
+    final consent = startUsageEvents(
+      available: true,
+      url: 'https://service.test',
+      publishableKey: 'publishable',
+      userId: account.userId,
+      phase: account.phase,
+      sessionUserId: () => account.session,
+      ageStatus: account.ageStatus,
+      sender: sender,
+      directory: root,
+      today: () => now,
+      now: () => now,
+      handling: handled.add,
+    )!;
+    started.add(consent);
+    return consent;
+  }
 
-  /// Real files: give them real time.
+  /// Real files take as long as the disk needs, so this waits for the end of
+  /// the work itself: every moment that was noticed, and the clean-up after an
+  /// account change. The pause after it is no limit for that work: it is there
+  /// so that something sent or stored too late is still seen.
+  /// `OST_SLOW_DISK_MS=250 flutter test <this file>` is the slow variant.
   Future<void> settled() async {
+    for (var i = 0; i < handled.length; i++) {
+      await handled[i];
+    }
+    for (final consent in started) {
+      await consent.cleaned;
+    }
     for (var i = 0; i < 40; i++) {
       await Future<void>.delayed(const Duration(milliseconds: 2));
     }
@@ -165,11 +186,13 @@ void main() {
     '${UsageEventReporter.consentFileName}',
   );
 
+  Future<void> record(String id, String lesson) => V1LessonCheckStore(
+    directoryProvider: () async => root,
+    accountUserId: id,
+  ).record(lesson, V1CheckEvidence.selfReport);
+
   Future<void> finish(String id, String lesson) async {
-    await V1LessonCheckStore(
-      directoryProvider: () async => root,
-      accountUserId: id,
-    ).record(lesson, V1CheckEvidence.selfReport);
+    await record(id, lesson);
     await settled();
   }
 
@@ -466,9 +489,11 @@ void main() {
     test('switched off while the message is on its way: no day is '
         'kept', () async {
       final consent = await adultWithYes();
-      sender.during = () => unawaited(consent.write(false));
+      final off = <Future<void>>[];
+      sender.during = () => off.add(consent.write(false));
       await finish(aliceUuid, 'gtr-s1-m01-01');
       expect(sender.names, ['first_lesson_done']);
+      await off.single;
       expect(file(aliceUuid).existsSync(), isFalse);
       expect((await consent.notes()).day, isNull);
       await consent.writeDay('2026-12-24', term: consent.term);
@@ -535,8 +560,13 @@ void main() {
         'is not sent, and no day is kept', () async {
       final consent = await adultWithYes();
       final hold = Completer<void>();
-      sender.during = () => hold.future;
-      await finish(aliceUuid, 'gtr-s1-m01-01');
+      final onItsWay = Completer<void>();
+      sender.during = () {
+        onItsWay.complete();
+        return hold.future;
+      };
+      await record(aliceUuid, 'gtr-s1-m01-01');
+      await onItsWay.future;
       noteUsage(UsageMoment.restored);
       final ended = consent.ended;
       await consent.write(false);
@@ -596,8 +626,13 @@ void main() {
         'beside the yes of B', () async {
       final consent = await adultWithYes();
       final hold = Completer<void>();
-      sender.during = () => hold.future;
-      await finish(aliceUuid, 'gtr-s1-m01-01');
+      final onItsWay = Completer<void>();
+      sender.during = () {
+        onItsWay.complete();
+        return hold.future;
+      };
+      await record(aliceUuid, 'gtr-s1-m01-01');
+      await onItsWay.future;
       account.signIn(bobUuid);
       await consent.write(true);
       hold.complete();

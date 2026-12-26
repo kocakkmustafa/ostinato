@@ -34,8 +34,8 @@
     "measurement": ["M"],
     "engineSteps": ["A6", "A3"],
     "task": {
-      "en": "Play the four bars with the click at ♩=70. Bar 1: left hand C3, held; right hand D4 E4 G4 (2 3 5). Bar 2: left hand G3, held; right hand E4 D4 C4 (3 2 1). Bar 3: right hand E4 F4, then G4 held (3 4 5); left hand G3 on beat 4. Bar 4: left hand C3, held; right hand E4 D4 C4 (3 2 1).",
-      "tr": "Dört ölçüyü ♩=70'te klikle çal. 1. ölçü: sol el Do3, tutulur; sağ el Re4 Mi4 Sol4 (2 3 5). 2. ölçü: sol el Sol3, tutulur; sağ el Mi4 Re4 Do4 (3 2 1). 3. ölçü: sağ el Mi4 Fa4, sonra tutulan Sol4 (3 4 5); sol el 4. vuruşta Sol3. 4. ölçü: sol el Do3, tutulur; sağ el Mi4 Re4 Do4 (3 2 1)."
+      "en": "Play the four bars with the click at ♩=70. The numbers in brackets are right-hand fingers. Bar 1: left hand C3, held; right hand D4 E4 G4 (2 3 5). Bar 2: left hand G3, held; right hand E4 D4 C4 (3 2 1). Bar 3: right hand E4 F4, then G4 held (3 4 5); left hand G3 on beat 4. Bar 4: left hand C3, held; right hand E4 D4 C4 (3 2 1).",
+      "tr": "Dört ölçüyü ♩=70'te klikle çal. Parantez içindeki sayılar sağ elin parmaklarıdır. 1. ölçü: sol el Do3, tutulur; sağ el Re4 Mi4 Sol4 (2 3 5). 2. ölçü: sol el Sol3, tutulur; sağ el Mi4 Re4 Do4 (3 2 1). 3. ölçü: sağ el Mi4 Fa4, sonra tutulan Sol4 (3 4 5); sol el 4. vuruşta Sol3. 4. ölçü: sol el Do3, tutulur; sağ el Mi4 Re4 Do4 (3 2 1)."
     },
     "hands": {
       "right": "qr D4 E4 G4 | qr E4 D4 C4 | E4 F4 G4_:h | qr E4 D4 C4",
@@ -52,7 +52,7 @@
     { "en": "The left-hand note kept sounding while the right hand moved.", "tr": "Sağ el hareket ederken sol eldeki nota sürdü." },
     { "en": "The two hands never started a note together.", "tr": "İki el hiçbir zaman bir notaya birlikte başlamadı." },
     { "en": "I did not speed up or slow down.", "tr": "Ne hızlandım ne de yavaşladım." },
-    { "en": "My line matched the reference at the slow tempo.", "tr": "Dizim yavaş tempoda referansla aynıydı." }
+    { "en": "My line matched the reference.", "tr": "Çaldıklarım referansla aynıydı." }
   ],
   "commonErrors": [
     {
@@ -65,8 +65,8 @@
     {
       "error": { "en": "Correct note, but late.", "tr": "Doğru nota, ama geç." },
       "fix": {
-        "en": "The bass on beat 1 comes late after a right-hand bar. Move the left hand during beat 4 and count aloud.",
-        "tr": "Sağ el ölçüsünden sonra 1. vuruştaki bas geç geliyor. Sol eli 4. vuruş sırasında taşı ve sesli say."
+        "en": "The bass on beat 1 comes late after a right-hand bar. Get the left-hand finger ready over its key during beat 4 and count aloud.",
+        "tr": "Sağ el ölçüsünden sonra 1. vuruştaki bas geç geliyor. Sol el parmağını 4. vuruş sırasında tuşunun üstünde hazırla ve sesli say."
       }
     }
   ],

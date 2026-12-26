@@ -58,8 +58,8 @@
       "tr": "Her hece kendi vuruşunda başladı."
     },
     {
-      "en": "My singing matched the reference at the slow tempo.",
-      "tr": "Söyleyişim yavaş tempoda referansla aynıydı."
+      "en": "My singing matched the reference.",
+      "tr": "Söyleyişim referansla aynıydı."
     },
     { "en": "I sang without straining.", "tr": "Zorlamadan söyledim." }
   ],
@@ -72,7 +72,7 @@
       }
     },
     {
-      "error": { "en": "Couldn't hear the repeated note.", "tr": "Tekrarlanan notayı duyamadım." },
+      "error": { "en": "The app couldn't hear the repeated note.", "tr": "Uygulama tekrarlanan notayı duyamadı." },
       "fix": {
         "en": "Two syllables on the same note need a clear restart. Give each one its consonant and a tiny gap.",
         "tr": "Aynı notadaki iki hece net bir yeniden başlangıç ister. Her birine ünsüzünü ve küçük bir boşluk ver."

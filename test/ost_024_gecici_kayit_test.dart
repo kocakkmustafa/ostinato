@@ -74,6 +74,48 @@ Future<void> _staysThere(File f, String what) async {
 List<int> _wav() =>
     encodeWav(Uint8List.fromList(List<int>.filled(100, 1)), 48000);
 
+/// Notes the usual ways to the disk: file, folder, link, look-up.
+final class _TouchedFiles extends IOOverrides {
+  final touched = <String>[];
+
+  T _note<T>(String path, T answer) {
+    touched.add(path);
+    return answer;
+  }
+
+  @override
+  Directory createDirectory(String path) =>
+      _note(path, super.createDirectory(path));
+
+  @override
+  File createFile(String path) => _note(path, super.createFile(path));
+
+  @override
+  Link createLink(String path) => _note(path, super.createLink(path));
+
+  @override
+  Directory getCurrentDirectory() =>
+      _note('current folder', super.getCurrentDirectory());
+
+  @override
+  Directory getSystemTempDirectory() =>
+      _note('temporary folder', super.getSystemTempDirectory());
+
+  @override
+  Future<FileStat> stat(String path) => _note(path, super.stat(path));
+
+  @override
+  FileStat statSync(String path) => _note(path, super.statSync(path));
+
+  @override
+  Future<FileSystemEntityType> fseGetType(String path, bool followLinks) =>
+      _note(path, super.fseGetType(path, followLinks));
+
+  @override
+  FileSystemEntityType fseGetTypeSync(String path, bool followLinks) =>
+      _note(path, super.fseGetTypeSync(path, followLinks));
+}
+
 /// The source of [path] without comment lines.
 String _code(String path) => File(
   path,
@@ -115,13 +157,27 @@ void main() {
     test('the wrapper returns at once and sweeps in the background', () async {
       seedCrashLeftovers();
       final gate = Completer<Directory>();
-      final watch = Stopwatch()..start();
-      sweepOwnRecordingOnLaunch(temporaryRoot: () => gate.future);
-      expect(watch.elapsedMilliseconds, lessThan(50));
+      // "At once" is what it does before it returns: it asks for the folder
+      // once and goes to the disk for nothing. A stopwatch here measured the
+      // machine; what this does not notice: long computing before the return.
+      var asked = 0;
+      final files = _TouchedFiles();
+      IOOverrides.runWithIOOverrides(
+        () => sweepOwnRecordingOnLaunch(
+          temporaryRoot: () {
+            asked++;
+            return gate.future;
+          },
+        ),
+        files,
+      );
+      expect(asked, 1);
+      expect(files.touched, isEmpty);
       // The root is still pending: nothing may have been deleted yet.
       expect(takes.listSync(), isNotEmpty);
       gate.complete(tmp);
       await _goesAway(takes, 'wrapper sweep');
+      expect(files.touched, [takes.path], reason: 'the notes do see the sweep');
     });
 
     test('a failing temporary root is swallowed', () async {

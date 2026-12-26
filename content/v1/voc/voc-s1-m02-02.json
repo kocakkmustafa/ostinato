@@ -81,8 +81,8 @@
   "commonErrors": [
     {
       "error": {
-        "en": "Couldn't hear.",
-        "tr": "Duyamadım."
+        "en": "The sound did not come through clearly.",
+        "tr": "Ses net duyulmadı."
       },
       "fix": {
         "en": "Make each 'mm-hm' last about a second and keep the phone at arm's length in a quiet room.",

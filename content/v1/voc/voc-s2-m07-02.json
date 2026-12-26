@@ -38,8 +38,8 @@
     "measurement": ["M"],
     "engineSteps": ["A3"],
     "task": {
-      "en": "After the count-in, sing the four bars twice on your comfortable do, with 'ta' for quarters and 'ti-ti' for eighths. Breathe in every rest and come back in on the click.",
-      "tr": "Giriş sayımından sonra dört ölçüyü rahat do'nda iki kez söyle: dörtlüklerde 'ta', sekizliklerde 'ti-ti'. Her susta nefes al ve klikte yeniden gir."
+      "en": "After the count-in, sing the four bars twice on your comfortable do, with 'ta' for quarters, 'ti-ti' for eighths and a 'ta' held for two beats for half notes. Breathe in every rest and come back in on the click.",
+      "tr": "Giriş sayımından sonra dört ölçüyü rahat do'nda iki kez söyle: dörtlüklerde 'ta', sekizliklerde 'ti-ti', ikiliklerde iki vuruş tutulan 'ta'. Her susta nefes al ve klikte yeniden gir."
     },
     "sequence": "4/4: q q q qr | ee ee h | qr q q q | h hr | ×2",
     "tempo": { "open": 70, "target": 70 },
@@ -75,7 +75,7 @@
       }
     },
     {
-      "error": { "en": "Couldn't hear.", "tr": "Duyamadım." },
+      "error": { "en": "The sound did not come through clearly.", "tr": "Ses net duyulmadı." },
       "fix": {
         "en": "Find a quieter spot, keep the phone close and sing without headphones.",
         "tr": "Daha sessiz bir yer bul, telefonu yakın tut ve kulaklıksız söyle."

@@ -51,6 +51,7 @@ void main() {
     'content/ui/voice-parts.json': VoicePartsCopy.all,
     'content/ui/v1-home.json': V1HomeCopy.all,
     'content/ui/own-recording.json': OwnRecordingCopy.all,
+    'content/ui/piano-tuning.json': PianoTuningCopy.all,
     'content/ui/v1-course.json': V1CourseCopy.all,
     'content/ui/v1-paywall.json': V1PaywallCopy.all,
     'content/ui/practice-display.json': PracticeDisplayCopy.all,
@@ -116,6 +117,7 @@ void main() {
       for (final pair in [
         ...V1HomeCopy.all,
         ...OwnRecordingCopy.all,
+        ...PianoTuningCopy.all,
         ...V1CourseCopy.all,
         ...V1PaywallCopy.all,
         ...PracticeDisplayCopy.all,

@@ -1,9 +1,9 @@
 {
   "id": "voc-s2-m09-10",
-  "title": { "en": "Map a short melody", "tr": "Kısa bir ezgiyi haritala" },
+  "title": { "en": "Map a short melody", "tr": "Kısa bir ezginin haritasını çıkar" },
   "goal": {
     "en": "Maps the full Au clair de la lune melody into phrases, breath points, repeats and its lowest part, then sings the first phrase at ♩=80.",
-    "tr": "Au clair de la lune ezgisinin tamamını cümlelere, nefes yerlerine, tekrarlara ve en pes bölümüne ayırarak haritalar, sonra ilk cümleyi ♩=80'de söyler."
+    "tr": "Au clair de la lune ezgisinin tamamının haritasını çıkarır (cümleler, nefes yerleri, tekrarlar ve en pes bölüm), sonra ilk cümleyi ♩=80'de söyler."
   },
   "explanation": [
     {
@@ -75,8 +75,8 @@
       "tr": "Hangi cümlelerin aynı, hangisinin yeni olduğunu biliyorum."
     },
     {
-      "en": "My singing matched the reference at the slow tempo.",
-      "tr": "Söyleyişim yavaş tempoda referansla aynıydı."
+      "en": "My singing matched the reference.",
+      "tr": "Söyleyişim referansla aynıydı."
     },
     { "en": "I sang without straining.", "tr": "Zorlamadan söyledim." }
   ],
@@ -99,7 +99,7 @@
       }
     },
     {
-      "error": { "en": "Couldn't hear.", "tr": "Duyamadım." },
+      "error": { "en": "The sound did not come through clearly.", "tr": "Ses net duyulmadı." },
       "fix": {
         "en": "Find a quieter spot, keep the phone close and sing without headphones.",
         "tr": "Daha sessiz bir yer bul, telefonu yakın tut ve kulaklıksız söyle."
@@ -108,7 +108,7 @@
   ],
   "adaptation": {
     "en": "Map only the first two phrases; a short complete map is better than a long guess.",
-    "tr": "Yalnız ilk iki cümleyi haritala; kısa ve tam bir harita uzun bir tahminden iyidir."
+    "tr": "Yalnız ilk iki cümlenin haritasını çıkar; kısa ve tam bir harita uzun bir tahminden iyidir."
   },
   "repertoire": "Au clair de la lune, traditional French melody (18th century). Source: Rondes et chansons populaires illustrées, Paris, 1886, p. 146, voice part (scan: https://archive.org/details/rondesetchansons00verr, leaf 149); the piano part is not used. Public domain, legal review pending. Full sixteen bars mapped, first phrase sung on 'la'; degrees, key, accompaniment and tempo by Ostinato.",
   "legacy": "V: vocal-20",

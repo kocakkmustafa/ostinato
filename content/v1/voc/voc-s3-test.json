@@ -27,8 +27,8 @@
       "tr": "Her görev kişisel tonuna taşınır ve kendi oktavında karşılaştırılır. Rahat menzilinin dışında nota istenmez. Herhangi bir rahatsızlıkta dur. Test sonuç yazılmadan biter; başka bir gün dönebilirsin."
     },
     {
-      "en": "Every attempt uses new material, and you can take the parts in separate sessions.",
-      "tr": "Her denemede malzeme yenidir; bölümleri ayrı oturumlarda yapabilirsin."
+      "en": "The melody of part 2 and the lines of parts 3 and 4 change with every attempt. You can take the parts in separate sessions.",
+      "tr": "2. bölümün ezgisi ile 3. ve 4. bölümün dizileri her denemede değişir. Bölümleri ayrı oturumlarda yapabilirsin."
     }
   ],
   "referenceAudio": {
@@ -42,14 +42,14 @@
     "measurement": ["M!"],
     "engineSteps": ["A3", "A5"],
     "task": {
-      "en": "Complete five parts. 1 Minor: natural minor scale 1→8→1 (or 1→6→1) and the arpeggio 1-♭3-5-♭3-1 with the click at ♩=76. 2 Register: 1-5-1 four times, then an eight-bar melody. 3 Sight-singing: a new eight-bar line in C, G or F at ♩=70. 4 Articulation: a new original eight-bar line with slurs, dots and accents at ♩=80. 5 Piece: a Vaccai or Concone selection, or a Level 3 tune. Sing in your own octave.",
-      "tr": "Beş bölümü tamamla. 1 Minör: ♩=76'da klikle doğal minör gam 1→8→1 (ya da 1→6→1) ve 1-♭3-5-♭3-1 arpeji. 2 Register: dört kez 1-5-1, ardından sekiz ölçülük bir ezgi. 3 Deşifre: ♩=70'te Do, Sol ya da Fa'da yeni bir sekiz ölçülük dizi. 4 Artikülasyon: ♩=80'de bağ, nokta ve vurgu işaretli, yeni bir özgün sekiz ölçülük dizi. 5 Parça: bir Vaccai ya da Concone seçmesi ya da bir Seviye 3 ezgisi. Kendi oktavında söyle."
+      "en": "Complete five parts. 1 Minor: natural minor scale 1→8→1 (or 1→6→1 if the top is not comfortable) and the arpeggio 1-♭3-5-♭3-1 with the click at ♩=76. 2 Register: 1-5-1 four times, then an eight-bar melody. 3 Sight-singing: a new eight-bar line in C, G or F at ♩=70. 4 Articulation: a new original eight-bar line with slurs, dots and accents at ♩=80. 5 Piece: a Vaccai or Concone selection, or a Level 3 tune. Sing in your own octave.",
+      "tr": "Beş bölümü tamamla. 1 Minör: ♩=76'da klikle doğal minör gam 1→8→1 (ya da tiz uç rahat değilse 1→6→1) ve 1-♭3-5-♭3-1 arpeji. 2 Register: dört kez 1-5-1, ardından sekiz ölçülük bir ezgi. 3 Deşifre: ♩=70'te Do, Sol ya da Fa'da yeni bir sekiz ölçülük dizi. 4 Artikülasyon: ♩=80'de bağ, nokta ve vurgu işaretli, yeni bir özgün sekiz ölçülük dizi. 5 Parça: bir Vaccai ya da Concone seçmesi ya da bir Seviye 3 ezgisi. Kendi oktavında söyle."
     },
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "Each part passes on its own. Minor, sight-singing and piece: Level 3 pitch and timing accuracy. Register: the pitch line stays continuous on all four 1-5-1s, with no sudden jump, and the melody meets Level 3 pitch accuracy. Articulation: Level 3 pitch and timing accuracy, with each accent standing out from the notes around it. You judge the loudness by ear; the app does not measure it. A jump in the line is only a hint and never fails the task.",
-        "tr": "Her bölüm kendi başına geçer. Minör, deşifre ve parça: Seviye 3 perde ve zamanlama ölçütü. Register: dört 1-5-1'in hepsinde perde çizgisi ani sıçrama olmadan sürekli kalır ve ezgi Seviye 3 perde ölçütünü sağlar. Artikülasyon: Seviye 3 perde ve zamanlama ölçütü; her vurgu çevresindeki notalardan öne çıkar. Gürlüğe kulağınla sen karar verirsin; uygulama onu ölçmez. Çizgideki bir sıçrama yalnızca ipucudur ve görevi asla bozmaz."
+        "en": "Each part passes on its own. Minor, sight-singing and piece: Level 3 pitch and timing accuracy. Register: the melody meets Level 3 pitch accuracy; on the four 1-5-1s, aim for one continuous pitch line with no sudden jump. Articulation: Level 3 pitch and timing accuracy, with each accent standing out from the notes around it. You judge the loudness by ear; the app does not measure it. A jump in the line is only a hint and never fails the task.",
+        "tr": "Her bölüm kendi başına geçer. Minör, deşifre ve parça: Seviye 3 perde ve zamanlama ölçütü. Register: ezgi Seviye 3 perde ölçütünü sağlar; dört 1-5-1'de ani sıçrama olmayan, kesintisiz bir perde çizgisi hedefle. Artikülasyon: Seviye 3 perde ve zamanlama ölçütü; her vurgu çevresindeki notalardan öne çıkar. Gürlüğe kulağınla sen karar verirsin; uygulama onu ölçmez. Çizgideki bir sıçrama yalnızca ipucudur ve görevi asla bozmaz."
       }
     }
   },
@@ -73,7 +73,7 @@
       }
     },
     {
-      "error": { "en": "Couldn't hear.", "tr": "Duyamadım." },
+      "error": { "en": "The sound did not come through clearly.", "tr": "Ses net duyulmadı." },
       "fix": {
         "en": "Find a quieter spot, keep the phone close and sing without headphones.",
         "tr": "Daha sessiz bir yer bul, telefonu yakın tut ve kulaklıksız söyle."

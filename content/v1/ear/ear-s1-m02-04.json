@@ -75,10 +75,10 @@
       }
     },
     {
-      "error": { "en": "Couldn't hear.", "tr": "Duyamadım." },
+      "error": { "en": "The notes were not clear.", "tr": "Notalar net değildi." },
       "fix": {
-        "en": "Sing a little closer to the phone and hold the note longer; a breathy or very short sound is hard to read.",
-        "tr": "Telefona biraz daha yakın söyle ve notayı daha uzun tut; hışırtılı ya da çok kısa ses zor okunur."
+        "en": "Hold the note a little longer and sing it a little more firmly; a breathy or very short sound has no clear pitch.",
+        "tr": "Notayı biraz daha uzun tut ve biraz daha dolgun söyle; hışırtılı ya da çok kısa bir sesin perdesi belli olmaz."
       }
     }
   ],

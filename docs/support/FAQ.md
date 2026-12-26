@@ -218,9 +218,9 @@ Source: `lib/app/stage/other_practice_layer.dart#OtherPracticeLayer.build` and `
 
 **EN.** Write to support@yulalab.com. In the app, you can open Settings and tap "Help and feedback". It opens the support page in your browser: https://yulalab.com/en/support. In your message, write the product (Ostinato) and the step where you got stuck. Add the app version: it stands at the end of Settings. Do not send passwords, verification codes or private records. There is no feedback form inside the app.
 
-**TR.** support@yulalab.com adresine yaz. Uygulamada Ayarlar'ı açıp "Yardım ve geri bildirim"e de dokunabilirsin. Destek sayfası tarayıcında açılır: https://yulalab.com/tr/support. Mesajında ürünü (Ostinato) ve takıldığın adımı yaz. Uygulama sürümünü de ekle: Ayarlar'ın sonunda yazar. Şifre, doğrulama kodu ya da özel kayıt gönderme. Uygulamanın içinde geri bildirim formu yoktur.
+**TR.** support@yulalab.com adresine yaz. Uygulamada Ayarlar'ı açıp "Yardım ve geri bildirim"e de dokunabilirsin. Destek sayfası tarayıcında açılır: https://yulalab.com/support. Mesajında ürünü (Ostinato) ve takıldığın adımı yaz. Uygulama sürümünü de ekle: Ayarlar'ın sonunda yazar. Şifre, doğrulama kodu ya da özel kayıt gönderme. Uygulamanın içinde geri bildirim formu yoktur.
 
-Source: `lib/app/screens/settings_help_row.dart#supportPageUri` (Turkish opens `/tr/support`, every other language `/en/support`), `#_SettingsHelpRowState.build` (button), `lib/app/screens/settings_screen.dart#SettingsScreen.build`, `docs/store/listing.json#supportUrl` (`supportUrl`), support page of the website repo `src/app/[locale]/support/page.tsx` (address and advice text; read only). The live page: not verified.
+Source: `lib/app/legal_pages.dart#supportPageUri` (each of the 14 languages opens its own page), `lib/app/screens/settings_help_row.dart#_SettingsHelpRowState.build` (button), `lib/app/screens/settings_screen.dart#SettingsScreen.build`, `docs/store/listing.json#supportUrl` (`supportUrl`), support page of the website repo `src/app/[locale]/support/page.tsx` (address and advice text; read only). The live page: answers in all 14 languages (read 2026-12-26).
 
 ## 18. Does the app send crash reports?
 

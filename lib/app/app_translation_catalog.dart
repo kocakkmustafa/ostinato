@@ -287,11 +287,6 @@ final class AppTranslationsDelegate
   /// en and tr catalogs stay whole (surface-honesty parity gate): no course files.
   static const wholeCatalogTags = {'en', 'tr'};
 
-  /// Courses whose catalog files were requested through [ensureCourse].
-  @visibleForTesting
-  static Set<String> requestedCourses({AssetBundle? bundle}) =>
-      Set.unmodifiable(_stateOf(bundle ?? rootBundle).requested);
-
   /// Opens the language file of [course] for every language already loaded
   /// (and for any loaded later). A missing or damaged file never throws: the
   /// course text falls back to the source language like a missing id.

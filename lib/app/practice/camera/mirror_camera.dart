@@ -1,6 +1,8 @@
 import 'dart:async';
 
 import 'package:camera/camera.dart';
+import 'package:camera_platform_interface/camera_platform_interface.dart'
+    show CameraPlatform;
 import 'package:flutter/widgets.dart';
 
 import '../../design/invert_guard.dart';
@@ -69,7 +71,11 @@ final class DeviceMirrorCamera implements MirrorCamera {
       } while (cameraClosingPending);
       if (_closed || !cameraAdmitted || cameraOwnedElsewhere) return _busy;
       final Completer<void> released = _released = Completer<void>();
-      holdCameraUntil(released.future, () => unawaited(close()));
+      holdCameraUntil(
+        released.future,
+        () => unawaited(close()),
+        closeAgain: _closeAgain,
+      );
 
       final CameraDescription lens = all.firstWhere(
         (CameraDescription c) => c.lensDirection == CameraLensDirection.front,
@@ -105,6 +111,15 @@ final class DeviceMirrorCamera implements MirrorCamera {
 
   @override
   Future<void> close() => _closeFuture ??= _close();
+
+  /// The controller closes only once, also when that failed, so the platform is
+  /// asked. iOS can be asked any number of times. Android refuses once its first
+  /// close released the preview; then the microphone stays shut until a restart.
+  Future<void> _closeAgain() async {
+    if (_controller case final CameraController controller) {
+      await CameraPlatform.instance.dispose(controller.cameraId);
+    }
+  }
 
   Future<void> _close() async {
     _closed = true;

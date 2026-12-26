@@ -68,7 +68,7 @@
   ],
   "commonErrors": [
     {
-      "error": { "en": "Couldn't hear the repeated note.", "tr": "Tekrarlanan notayı duyamadım." },
+      "error": { "en": "The app couldn't hear the repeated note.", "tr": "Uygulama tekrarlanan notayı duyamadı." },
       "fix": {
         "en": "Two syllables on the same note need a clear restart. Give each one its consonant and a tiny gap.",
         "tr": "Aynı notadaki iki hece net bir yeniden başlangıç ister. Her birine ünsüzünü ve küçük bir boşluk ver."

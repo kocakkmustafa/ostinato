@@ -47,7 +47,7 @@
   "selfCheck": [
     { "en": "I kept counting through the rests.", "tr": "Suslarda da saymayı sürdürdüm." },
     { "en": "The held sound rang over beat 3 without a new strum.", "tr": "Tutulan ses yeni vuruş olmadan 3. vuruşun üstünden çaldı." },
-    { "en": "My strumming matched the reference at the slow tempo.", "tr": "Vuruşum yavaş tempoda referansla aynıydı." }
+    { "en": "My strumming matched the reference.", "tr": "Vuruşum referansla aynıydı." }
   ],
   "commonErrors": [
     {

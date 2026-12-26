@@ -51,7 +51,7 @@
     { "en": "I clapped the rhythm once before playing.", "tr": "Çalmadan önce ritmi bir kez alkışladım." },
     { "en": "I held each dotted half for three full beats.", "tr": "Her noktalı ikiliği tam üç vuruş tuttum." },
     { "en": "Every bar added up to three beats.", "tr": "Her ölçü üç vuruş etti." },
-    { "en": "My line matched the reference at the slow tempo.", "tr": "Dizim yavaş tempoda referansla aynıydı." }
+    { "en": "My line matched the reference.", "tr": "Çaldıklarım referansla aynıydı." }
   ],
   "commonErrors": [
     {

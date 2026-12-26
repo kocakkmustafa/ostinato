@@ -21,6 +21,7 @@ import 'ostinato_release_policy.dart';
 import 'parental_consent/purchase_rule.dart';
 import 'practice/loop/v1_paywall_copy.dart';
 import 'recommended_update.dart';
+import 'screens/settings_help_row.dart';
 import 'ui_copy.dart';
 
 /// The Ostinato plans this build sells: one subscription, monthly and yearly.
@@ -965,6 +966,11 @@ class _OstinatoMembershipPageState extends State<OstinatoMembershipPage> {
                       : _text(_message!),
                 ),
               ),
+              // Whoever cannot use that other account needs a person's help.
+              if (_conflict) ...[
+                const SizedBox(height: OstinatoSpace.md),
+                const SettingsHelpRow(),
+              ],
             ],
             if (_sameUser && !_active && _hub.purchasePending) ...[
               const SizedBox(height: OstinatoSpace.md),

@@ -134,8 +134,8 @@ final class PracticeSessionController extends ChangeNotifier {
   HearingMonitor hearing = HearingMonitor();
 
   /// Loudest block of this run (dBFS), for the sentence of a run without a
-  /// result ([HeardCause]).
-  double? _loudestDb;
+  /// result ([HeardCause]); [_loudestInLineDb] leaves the count-ins out.
+  double? _loudestDb, _loudestInLineDb;
 
   /// Notes of this run that lie where the capture clock jumped: "not judged",
   /// a state of its own. They have no outcome and no mark (neither right nor
@@ -319,7 +319,7 @@ final class PracticeSessionController extends ChangeNotifier {
     marks = const {};
     hearing = HearingMonitor();
     summary = null;
-    _loudestDb = null;
+    _loudestDb = _loudestInLineDb = null;
     failure = null;
     plan = null;
     timeline = null;
@@ -401,9 +401,9 @@ final class PracticeSessionController extends ChangeNotifier {
     }
     final b = t.beatAt(c.tStartUs);
     if (b >= 0 && b < p!.countInBeats - .25) _floorLevels.add(level);
-    if (hearing.roomFloorDb == null && b >= p!.countInBeats - .25) {
-      hearing.roomFloorDb = HearingMonitor.floorOf(_floorLevels);
-    }
+    if (b < p!.countInBeats - .25) return;
+    _loudestInLineDb = HeardCause.louder(_loudestInLineDb, level);
+    hearing.roomFloorDb ??= HearingMonitor.floorOf(_floorLevels);
   }
 
   /// The clock is set anew at [c]. What was judged, or waits to be judged, in
@@ -1178,6 +1178,7 @@ final class PracticeSessionController extends ChangeNotifier {
       timingCalibrated: timeline?.calibrated ?? false,
       criteria: criteria,
       loudestDb: _loudestDb,
+      loudestInLineDb: _loudestInLineDb,
     );
     phase = PracticePhase.finished;
     unawaited(ownRecorder?.seal());

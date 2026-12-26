@@ -51,7 +51,7 @@
   "selfCheck": [
     { "en": "The thumb found the root string of each chord on beat 1.", "tr": "Başparmak her akorun kök telini 1. vuruşta buldu." },
     { "en": "The fingers stayed on strings 2 and 1 for all four chords.", "tr": "Parmaklar dört akorda da 2. ve 1. telde kaldı." },
-    { "en": "My line matched the reference at the slow tempo.", "tr": "Dizim yavaş tempoda referansla aynıydı." }
+    { "en": "My line matched the reference.", "tr": "Çaldıklarım referansla aynıydı." }
   ],
   "commonErrors": [
     {

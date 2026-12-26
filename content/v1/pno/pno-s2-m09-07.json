@@ -23,8 +23,8 @@
       "tr": "Bir hatadan sonra devam et. Eline değil, bir ölçü ileriye bak."
     },
     {
-      "en": "The line is not played to you before your first try. Play it once, then compare it with the reference.",
-      "tr": "Dizi ilk denemenden önce sana çalınmaz. Bir kez çal, sonra referansla karşılaştır."
+      "en": "Do not listen to the line before your first try. Play it once, then compare it with the reference.",
+      "tr": "İlk denemenden önce diziyi dinleme. Bir kez çal, sonra referansla karşılaştır."
     }
   ],
   "referenceAudio": {
@@ -73,7 +73,7 @@
       }
     },
     {
-      "error": { "en": "Couldn't hear, for a whole bar.", "tr": "Duyamadım, bütün bir ölçü boyunca." },
+      "error": { "en": "The app couldn't hear you for a whole bar.", "tr": "Uygulama seni bütün bir ölçü boyunca duyamadı." },
       "fix": {
         "en": "A bar was left out while you searched. Find beat 1 of the next bar and come back in there.",
         "tr": "Ararken bir ölçü boş kaldı. Sonraki ölçünün 1. vuruşunu bul ve oradan gir."

@@ -17,6 +17,7 @@ import 'package:ostinato/app/practice/loop/practice_judge.dart';
 import 'package:ostinato/app/practice/loop/practice_marks.dart';
 import 'package:ostinato/app/practice/loop/practice_session_controller.dart';
 import 'package:ostinato/app/practice/loop/practice_transport.dart';
+import 'package:ostinato/app/practice/setup/setup_profile_store.dart';
 import 'package:ostinato/src/rust/api.dart';
 import 'package:ostinato/src/rust/frb_generated.dart';
 
@@ -110,13 +111,16 @@ final class PianoRig {
 
   AudioInputController createAudio() => audio = phone.createAudio();
 
+  /// Set before the first use of [screen].
+  SetupProfileStore? store;
+
   late final PianoTaskScreen screen = PianoTaskScreen(
     key: key,
     task: task,
     reading: reading,
     keyboard: offered ? phone.keyboard : null,
     bluetooth: offered ? phone.bluetooth : null,
-    store: phone.store,
+    store: store ?? phone.store,
     environment: phone.environment,
     createAudio: createAudio,
     loadJudge: () async {},
@@ -126,23 +130,35 @@ final class PianoRig {
       settingsOpened++;
       return true;
     },
-    micSession: (line, task, audio) => PracticeSessionController(
-      score: line.score,
-      tempo: PracticeTempo(
-        openBpm: task.tempo?.open ?? 60,
-        targetBpm: task.tempo?.target ?? 60,
-      ),
-      audio: audio,
-      freeTempo: task.tempo == null,
-      environment: phone.environment,
-      localClockUs: () => heardUs,
-      analyzer: (_) async {
-        final i = asked++;
-        return i < answers.length
-            ? answers[i]
-            : const NoteJudgement(PracticeMark.correct);
-      },
+    micSession: (line, task, audio, tuning) {
+      tunings.add(tuning?.cents);
+      return _session(line, task, audio);
+    },
+  );
+
+  /// The offset each microphone session was made with; null = standard pitch.
+  final tunings = <double?>[];
+
+  PracticeSessionController _session(
+    SingleKeyLine line,
+    PianoTask task,
+    AudioInputController audio,
+  ) => PracticeSessionController(
+    score: line.score,
+    tempo: PracticeTempo(
+      openBpm: task.tempo?.open ?? 60,
+      targetBpm: task.tempo?.target ?? 60,
     ),
+    audio: audio,
+    freeTempo: task.tempo == null,
+    environment: phone.environment,
+    localClockUs: () => heardUs,
+    analyzer: (_) async {
+      final i = asked++;
+      return i < answers.length
+          ? answers[i]
+          : const NoteJudgement(PracticeMark.correct);
+    },
   );
 
   late final PianoKeyRun run = PianoKeyRun(

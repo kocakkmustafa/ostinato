@@ -94,7 +94,7 @@
       },
       "fix": {
         "en": "Don't push up to them. Sing that phrase at ♩=51 with the same easy space you use lower down. If a note is not easy, leave it out.",
-        "tr": "Onlara doğru itme. O cümleyi ♩=51'de, alt notalardaki rahat açıklıkla söyle. Bir nota kolay gelmiyorsa onu atla."
+        "tr": "O notalara çıkarken sesini zorlama. O cümleyi ♩=51'de, alt notalardaki rahat açıklıkla söyle. Bir nota kolay gelmiyorsa onu atla."
       }
     },
     {
@@ -109,8 +109,8 @@
     },
     {
       "error": {
-        "en": "Couldn't hear.",
-        "tr": "Duyamadım."
+        "en": "The sound did not come through clearly.",
+        "tr": "Ses net duyulmadı."
       },
       "fix": {
         "en": "Find a quieter spot, keep the phone close and sing without headphones.",
