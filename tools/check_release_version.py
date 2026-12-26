@@ -14,7 +14,7 @@ Kurallar (pubspec.yaml `version: X.Y.Z+B`):
      build, ya da mağaza değeri liste değil (metin "99" gibi) → okunamadı (çıkış 2).
   6. (OST-219) `--ci`: release/* listesi BOŞSA çıkış 2 (sığ klon/eksik fetch; "kontrol edilecek bir şey yok" değil).
   7. (OST-219) HEAD ile aynı uçlu BAŞKA release dalı sayılır; yalnız HEAD'in kendi dalı atlanır.
-  8. (OST-219) `--auto-candidate`: dal (ya da CI'ın GITHUB_REF_NAME / GITHUB_BASE_REF'i) `release/*` ise
+  8. (OST-219) `--auto-candidate`: dal (ya da CI'ın GITHUB_REF_NAME / GITHUB_HEAD_REF / GITHUB_BASE_REF'i) `release/*` ise
      (ya da OSTINATO_RELEASE_CANDIDATE=1) kural 3-4 kendiliğinden: `--release-candidate` + mağaza kaydı.
      Kayıt yoksa KIRMIZI (kanıt şart; bugünkü sözleşme), okunamıyorsa 2. release/* olmayan dalda görünür
      "sürüm adayı değil" satırıyla atlanır (çıkış 0).
@@ -262,7 +262,7 @@ def auto_candidate_branch(root):
         names.append(_git(root, "symbolic-ref", "--short", "-q", "HEAD").strip())
     except Unreadable:
         pass  # detached HEAD ya da git yok: CI değişkenlerine bak
-    names += [os.environ.get("GITHUB_REF_NAME", ""), os.environ.get("GITHUB_BASE_REF", "")]
+    names += [os.environ.get(k, "") for k in ("GITHUB_REF_NAME", "GITHUB_HEAD_REF", "GITHUB_BASE_REF")]
     return next((n for n in names if n.startswith("release/")), "")
 
 

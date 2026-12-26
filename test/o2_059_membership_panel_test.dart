@@ -660,6 +660,19 @@ void main() {
           ),
           findsOneWidget,
         );
+        // O2-116: whoever cannot use that other account finds help right here.
+        final help = find.byKey(const Key('settings-help-feedback'));
+        expect(help, answer == Answer.conflict ? findsOneWidget : findsNothing);
+        if (answer == Answer.conflict) {
+          expect(
+            t.getTopLeft(help).dy,
+            greaterThan(t.getBottomLeft(find.text(said!)).dy),
+          );
+          expect(
+            t.getTopLeft(help).dy,
+            lessThan(t.getTopLeft(p.choose.first).dy),
+          );
+        }
         expect(p.canChoose, isTrue);
         await t.tap(p.choose.first);
         await t.pump();
