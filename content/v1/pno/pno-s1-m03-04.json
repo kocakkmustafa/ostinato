@@ -55,7 +55,7 @@
   ],
   "commonErrors": [
     {
-      "error": { "en": "The sound was too quiet or not clear.", "tr": "Ses çok kısıktı ya da net değildi." },
+      "error": { "en": "The sound did not come through clearly.", "tr": "Ses net duyulmadı." },
       "fix": {
         "en": "Fingers 4 and 5 may barely press the key. Let the arm weight sink into each key to the bottom.",
         "tr": "4. ve 5. parmak tuşa zor basıyor olabilir. Kolun ağırlığı her tuşa sonuna kadar insin."

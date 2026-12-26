@@ -63,7 +63,7 @@
       "fix": { "en": "Your hand slides to reach fret 5. Keep finger 1 at fret 2 and open finger 4 instead of moving the hand.", "tr": "El 5. perdeye uzanmak için kayıyor. 1. parmağı 2. perdede tut; eli taşımak yerine 4. parmağı aç." }
     },
     {
-      "error": { "en": "The sound was too quiet or not clear.", "tr": "Ses çok kısıktı ya da net değildi." },
+      "error": { "en": "The sound did not come through clearly.", "tr": "Ses net duyulmadı." },
       "fix": { "en": "Finger 4 is pressing lightly. Bring it close behind fret 5 and keep it curved.", "tr": "4. parmak hafif basıyor. Onu 5. perdenin hemen arkasına getir ve kıvrık tut." }
     }
   ],

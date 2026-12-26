@@ -68,7 +68,7 @@
   ],
   "commonErrors": [
     {
-      "error": { "en": "The sound was too quiet or not clear.", "tr": "Ses çok kısıktı ya da net değildi." },
+      "error": { "en": "The sound did not come through clearly.", "tr": "Ses net duyulmadı." },
       "fix": {
         "en": "The key did not reach the bottom. Let the weight of the arm press it, without squeezing.",
         "tr": "Tuş dibine kadar inmedi. Sıkmadan, kolun ağırlığıyla bastır."

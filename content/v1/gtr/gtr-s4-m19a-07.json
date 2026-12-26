@@ -55,7 +55,7 @@
   ],
   "commonErrors": [
     {
-      "error": { "en": "The second note was too quiet or not clear.", "tr": "İkinci nota çok kısıktı ya da net değildi." },
+      "error": { "en": "The second note was too quiet or not clear.", "tr": "İkinci nota çok hafifti ya da net değildi." },
       "fix": { "en": "The hammer is too soft or too far from the fret. Bring the finger down from higher, right behind the fret.", "tr": "Çekiç çok zayıf ya da perdeden uzak. Parmağı daha yukarıdan, perdenin hemen arkasına indir." }
     },
     {

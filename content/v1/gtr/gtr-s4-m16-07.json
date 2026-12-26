@@ -55,7 +55,7 @@
   ],
   "commonErrors": [
     {
-      "error": { "en": "The sound was too quiet or not clear.", "tr": "Ses çok kısıktı ya da net değildi." },
+      "error": { "en": "The sound did not come through clearly.", "tr": "Ses net duyulmadı." },
       "fix": {
         "en": "The palm is too far toward the neck and kills the sound. Slide it back toward the bridge until each chord is heard.",
         "tr": "Avuç sapa fazla yakın ve sesi öldürüyor. Her akor duyulana kadar köprüye doğru geri kaydır."

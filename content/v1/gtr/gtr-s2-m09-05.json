@@ -59,7 +59,7 @@
       "fix": { "en": "That is F instead of F♯. Use 4/4 and 1/2 for the two F♯ notes.", "tr": "Fa♯ yerine Fa çaldın. İki Fa♯ için 4/4 ve 1/2'yi kullan." }
     },
     {
-      "error": { "en": "The sound was too quiet or not clear.", "tr": "Ses çok kısıktı ya da net değildi." },
+      "error": { "en": "The sound did not come through clearly.", "tr": "Ses net duyulmadı." },
       "fix": { "en": "Finger 4 is pressing lightly. Bring it close behind fret 4 and keep it curved.", "tr": "4. parmak hafif basıyor. Onu 4. perdenin hemen arkasına getir ve kıvrık tut." }
     }
   ],

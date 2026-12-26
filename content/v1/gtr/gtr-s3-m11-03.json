@@ -59,7 +59,7 @@
       "fix": { "en": "A second down stroke crept in at a string change. Say \"down, up\" aloud and loop the two strings where it happens.", "tr": "Tel geçişinde ikinci bir aşağı vuruş araya girdi. Sesli olarak \"aşağı, yukarı\" de ve bunun olduğu iki teli döngüle." }
     },
     {
-      "error": { "en": "The sound was too quiet or not clear.", "tr": "Ses çok kısıktı ya da net değildi." },
+      "error": { "en": "The sound did not come through clearly.", "tr": "Ses net duyulmadı." },
       "fix": { "en": "The upstroke misses the string. Let the pick tip pass through the string on the way up as well.", "tr": "Yukarı hareket teli ıskalıyor. Penanın ucu yukarı giderken de telin içinden geçsin." }
     }
   ],

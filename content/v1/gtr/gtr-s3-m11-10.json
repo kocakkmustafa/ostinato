@@ -60,7 +60,7 @@
       "fix": { "en": "At higher tempos you rush ahead of the click. Lean on beats 1 and 3 to lock in.", "tr": "Yüksek tempolarda kliğin önüne geçiyorsun. Oturmak için 1. ve 3. vuruşa yüklen." }
     },
     {
-      "error": { "en": "The sound was too quiet or not clear.", "tr": "Ses çok kısıktı ya da net değildi." },
+      "error": { "en": "The sound did not come through clearly.", "tr": "Ses net duyulmadı." },
       "fix": { "en": "At speed the fretting finger lifts before the note sounds. Hold each note until the next one starts.", "tr": "Hızda sol el parmağı nota çıkmadan kalkıyor. Her notayı bir sonraki başlayana kadar tut." }
     }
   ],

@@ -98,8 +98,8 @@
     },
     {
       "error": {
-        "en": "The sound was too quiet or not clear.",
-        "tr": "Ses çok kısıktı ya da net değildi."
+        "en": "The sound did not come through clearly.",
+        "tr": "Ses net duyulmadı."
       },
       "fix": {
         "en": "The pick barely touches the strings when the hand tires. Let the pick go a little deeper and lighten the palm.",

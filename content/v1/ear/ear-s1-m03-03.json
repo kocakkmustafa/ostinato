@@ -59,7 +59,7 @@
       }
     },
     {
-      "error": { "en": "The sound was too quiet or not clear.", "tr": "Ses çok kısıktı ya da net değildi." },
+      "error": { "en": "The sound did not come through clearly.", "tr": "Ses net duyulmadı." },
       "fix": {
         "en": "Clap closer to the phone or lower the click volume.",
         "tr": "Telefona daha yakın alkışla ya da klik sesini kıs."

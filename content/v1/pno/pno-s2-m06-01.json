@@ -106,8 +106,8 @@
     },
     {
       "error": {
-        "en": "The sound was too quiet or not clear.",
-        "tr": "Ses çok kısıktı ya da net değildi."
+        "en": "The sound did not come through clearly.",
+        "tr": "Ses net duyulmadı."
       },
       "fix": {
         "en": "The thumb brushed F4 from the side and the key did not go down. Let it land with the weight of the hand.",

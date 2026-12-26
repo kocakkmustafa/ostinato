@@ -56,7 +56,7 @@
       "fix": { "en": "The thumb stops at the section changes. Loop bars 8–9 and 16–17 until the bass runs straight through.", "tr": "Başparmak bölüm geçişlerinde duruyor. Bas kesintisiz akana kadar 8–9. ve 16–17. ölçüleri döngüye al." }
     },
     {
-      "error": { "en": "The second note was too quiet or not clear.", "tr": "İkinci nota çok kısıktı ya da net değildi." },
+      "error": { "en": "The hammer-on was too quiet or not clear.", "tr": "Çekiç sesi çok hafifti ya da net değildi." },
       "fix": { "en": "A hammer-on in section B is too soft. Bring the finger down from higher, right behind the fret.", "tr": "B bölümündeki bir çekiç çok zayıf. Parmağı daha yukarıdan, perdenin hemen arkasına indir." }
     },
     {

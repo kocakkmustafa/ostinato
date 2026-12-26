@@ -58,7 +58,7 @@
       }
     },
     {
-      "error": { "en": "The sound was too quiet or not clear.", "tr": "Ses çok kısıktı ya da net değildi." },
+      "error": { "en": "The sound did not come through clearly.", "tr": "Ses net duyulmadı." },
       "fix": {
         "en": "A finger is muting string 1. Curve finger 3 more so it touches only string 2.",
         "tr": "Bir parmak 1. teli susturuyor. 3. parmağı daha çok kıvır; yalnız 2. tele değsin."

@@ -102,8 +102,8 @@
     },
     {
       "error": {
-        "en": "The sound was too quiet or not clear.",
-        "tr": "Ses çok kısıktı ya da net değildi."
+        "en": "The sound did not come through clearly.",
+        "tr": "Ses net duyulmadı."
       },
       "fix": {
         "en": "A2 and B2 were too soft. Play from the arm, and move the phone closer to the left end of the keyboard.",

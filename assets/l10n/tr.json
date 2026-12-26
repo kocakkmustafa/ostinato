@@ -12505,11 +12505,9 @@
 "24870c2d486e8675":"2. bölümün ezgisi ile 3. ve 4. bölümün dizileri her denemede değişir. Bölümleri ayrı oturumlarda yapabilirsin.",
 "27e2e8446d9e6150":"Beş bölümü tamamla. 1 Minör: ♩=76'da klikle doğal minör gam 1→8→1 (ya da tiz uç rahat değilse 1→6→1) ve 1-♭3-5-♭3-1 arpeji. 2 Register: dört kez 1-5-1, ardından sekiz ölçülük bir ezgi. 3 Deşifre: ♩=70'te Do, Sol ya da Fa'da yeni bir sekiz ölçülük dizi. 4 Artikülasyon: ♩=80'de bağ, nokta ve vurgu işaretli, yeni bir özgün sekiz ölçülük dizi. 5 Parça: bir Vaccai ya da Concone seçmesi ya da bir Seviye 3 ezgisi. Kendi oktavında söyle.",
 "4da250d6845430a7":"Her bölüm kendi başına geçer. Minör, deşifre ve parça: Seviye 3 perde ve zamanlama ölçütü. Register: ezgi Seviye 3 perde ölçütünü sağlar; dört 1-5-1'de ani sıçrama olmayan, kesintisiz bir perde çizgisi hedefle. Artikülasyon: Seviye 3 perde ve zamanlama ölçütü; her vurgu çevresindeki notalardan öne çıkar. Gürlüğe kulağınla sen karar verirsin; uygulama onu ölçmez. Çizgideki bir sıçrama yalnızca ipucudur ve görevi asla bozmaz.",
-"7ed6cbfb6bdd7896":"Yalnız rahat menzilinde çalış. Bir nota kolay değilse onu atla ve alıştırmayı orada bitir. Menzilini genişletmek için sesini asla zorlama.",
 "378244ed62bb2bb0":"8 cevabın en az 7'si doğru; sesi zorlamaya ya da gıcıklanan boğaza hiç güvenli denmedi.",
 "2ded7b21ffbba7c0":"Farklı cevap: bir notaya ulaşmak için sesi daha gür olsun diye zorlamaya “güvenli menzil çalışması” denildi.",
 "f75884cdc3d891a4":"Daha gür söylemek için yüklenmek sesi zorlamaktır. Kenarlara yakın hafifle. Sesini zorladıysan bugünlük dur.",
-"9ee788ecb7857548":"Yalnız rahat menzilinde çalış. Bir nota kolay değilse onu atla ve alıştırmayı orada bitir. Menzilini genişletmek için sesini asla zorlama. Boğazın sıkışırsa bugünlük söylemeyi bırak.",
 "5df4d07a1001e74d":"Pes notalar daha az güç ister, daha çok değil. Aşağı indikçe kısılmalarına izin ver. Çeneni düz tut; bir notaya ulaşmak için içeri çekme.",
 "75c377a9c081d278":"Uygulama çok pes ya da çok yumuşak notaları zor duyar. Telefona biraz daha yakın 'mm' ile mırıldan; yine olmazsa o turda dur.",
 "f87c78c9d18e4dbf":"Uygulama donuk ya da hışırtılı pes notaları zor duyar. Telefona biraz daha yakın “mm” ile mırıldan ve titreşimi koru.",
@@ -12534,7 +12532,6 @@
 "22c9fe795ec64ad0":"Kısılmamış nota avuç yeniden inene kadar çalar. 1. vuruştaki bu iniş onu da bitirir.",
 "d3c42b71abe3fec7":"Dört ölçü E5: her ölçüde üç palm mute dörtlük ve bir kısılmamış vurgulu dörtlük; ♩=80 ve ♩=55, klikle.",
 "5f20f5b165e7b273":"Kısılmamış notadan sonra 1. vuruş geç geliyor. Avucu indirmeye 4. vuruş sürerken başla.",
-"3fdf4ac0d1e9190a":"Ses çok kısıktı ya da net değildi.",
 "2bcc34065cbdc30c":"Pes teli iyi duyamadın.",
 "32d60a31070bd4ea":"♩=70'te G–D–Em–C eşlik döngüsü; 5. bölüm için Mi2'den Mi4'e sentez açık teller.",
 "ed2038e1ca7880eb":"Her deneme için 1. bölüme yeni akor çiftleri, 4. bölüme yeni bir dizi, 5. bölüme yeni motifler seç. Diğer bölümler aynı kalır.",
@@ -12545,8 +12542,6 @@
 "2a4fab822d4c59d1":"Yavaş riff: kısık, kısılmamış, durak",
 "f4313f6eae8b78b0":"Palm mute sekizliklerini, kısılmamış akorları ve durakları birleştiren özgün sekiz ölçülük riff'i ♩=80'de çalar.",
 "2856313c7b8a7dec":"Bu riff, modülün üç becerisini geçiş dersinden daha yavaş bir tempoda birleştirir: kısık sekizlikler, kısılmamış akorlar ve duraklar.",
-"820a00722f2b2fb8":"İkinci nota çok kısıktı ya da net değildi.",
-"a172e4bd3b2f386f":"Hedef nota çok kısıktı ya da net değildi.",
 "aea9e9c89d31e5d4":"Nota bırakma sırasında sönüyor.",
 "85081d8443da2d83":"Nota 4 saniyeden önce sönüyor.",
 "9f91c8b31373fa63":"Özgün riff rock davul ve bas döngüsü üstünde ♩=110 ve ♩=70, palm mute vuruşlar ve kısılmamış vurgular belirgin farklı. Kulaklık önerilir.",
@@ -12557,6 +12552,12 @@
 "eb54f97b30543477":"Dinlenme sessizlik demektir. Fısıldamak ya da boğazı sertçe temizlemek dinlenme değildir; onun yerine yutkun ya da bir yudum su iç. Boğazın sıkıştıysa ya da sesini zorladıysan 30 dakika dinlen. Sonra bir kez, daha kolay dene. Yine olursa bugünlük dur.",
 "ee3cff68ab90e49b":"Her kliğin ilk notasında hafif bir nabız hisset. Her notaya yüklenme.",
 "ee520fa1eef8ab64":"Önce ısın. Kolay olmayan ilk notada alıştırmayı bitir. Sesini zorladıysan, boğazın sıkışır ya da gıcıklanırsa, ağrı olursa ya da zorlanma giderek artarsa bugünlük dur.",
-"345ff32261d16f54":"Önce vokalizin haritasını çıkar: cümleleri, tekrarları ve nefes işaretlerini bul. Sonra onu yavaş tempoda cümle cümle söyle."
+"345ff32261d16f54":"Önce vokalizin haritasını çıkar: cümleleri, tekrarları ve nefes işaretlerini bul. Sonra onu yavaş tempoda cümle cümle söyle.",
+"4b13b4c534c09d9e":"Ses net duyulmadı.",
+"8df10255e63fe9b0":"İkinci nota çok hafifti ya da net değildi.",
+"45dd56b92e87dfd2":"Hedef nota çok hafifti ya da net değildi.",
+"662f09236fa9ae6e":"Çekiç sesi çok hafifti ya da net değildi.",
+"8c6d55cf02962e72":"Yalnız rahat menzilinde çalış. Bir nota kolay değilse onu atla ve alıştırmayı orada bitir. Menzilini genişletmek için sesini asla zorlama.",
+"1703e12bcdefd27b":"Yalnız rahat menzilinde çalış. Bir nota kolay değilse onu atla ve alıştırmayı orada bitir. Menzilini genişletmek için sesini asla zorlama. Boğazın sıkışırsa bugünlük söylemeyi bırak."
 }
 }

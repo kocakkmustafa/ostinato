@@ -66,7 +66,7 @@
       "fix": { "en": "In the thirds part you lost your place. Say the pair names as you go: 'G–B, A–C, B–D'.", "tr": "Üçlü bölümde yerini kaybettin. İlerlerken çiftlerin adını söyle: 'Sol–Si, La–Do, Si–Re'." }
     },
     {
-      "error": { "en": "The sound was too quiet or not clear.", "tr": "Ses çok kısıktı ya da net değildi." },
+      "error": { "en": "The sound did not come through clearly.", "tr": "Ses net duyulmadı." },
       "fix": { "en": "Find a quieter spot and keep the phone about an arm's length away.", "tr": "Daha sessiz bir yer bul ve telefonu yaklaşık bir kol boyu uzakta tut." }
     }
   ],

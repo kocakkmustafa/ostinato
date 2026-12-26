@@ -102,8 +102,8 @@
     },
     {
       "error": {
-        "en": "The sound was too quiet or not clear.",
-        "tr": "Ses çok kısıktı ya da net değildi."
+        "en": "The sound did not come through clearly.",
+        "tr": "Ses net duyulmadı."
       },
       "fix": {
         "en": "The black key was played too lightly. Take it to the bottom with the weight of the hand.",

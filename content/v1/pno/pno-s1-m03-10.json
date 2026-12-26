@@ -69,7 +69,7 @@
       }
     },
     {
-      "error": { "en": "The sound was too quiet or not clear.", "tr": "Ses çok kısıktı ya da net değildi." },
+      "error": { "en": "The sound did not come through clearly.", "tr": "Ses net duyulmadı." },
       "fix": {
         "en": "Low notes need a clear start. Press each key fully and move the phone toward the left end of the keyboard.",
         "tr": "Pes notalar net bir başlangıç ister. Her tuşa tam bas ve telefonu klavyenin sol ucuna doğru yaklaştır."

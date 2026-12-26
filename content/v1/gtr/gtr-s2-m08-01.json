@@ -58,7 +58,7 @@
       }
     },
     {
-      "error": { "en": "The sound was too quiet or not clear.", "tr": "Ses çok kısıktı ya da net değildi." },
+      "error": { "en": "The sound did not come through clearly.", "tr": "Ses net duyulmadı." },
       "fix": {
         "en": "Finger 4 is pressing with its flat pad. Stand it up on the tip, close to the fret.",
         "tr": "4. parmak düz iç yüzüyle basıyor. Onu ucuna dik, perdeye yakın koy."

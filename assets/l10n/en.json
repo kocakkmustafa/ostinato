@@ -12505,11 +12505,9 @@
 "24870c2d486e8675":"The melody of part 2 and the lines of parts 3 and 4 change with every attempt. You can take the parts in separate sessions.",
 "27e2e8446d9e6150":"Complete five parts. 1 Minor: natural minor scale 1→8→1 (or 1→6→1 if the top is not comfortable) and the arpeggio 1-♭3-5-♭3-1 with the click at ♩=76. 2 Register: 1-5-1 four times, then an eight-bar melody. 3 Sight-singing: a new eight-bar line in C, G or F at ♩=70. 4 Articulation: a new original eight-bar line with slurs, dots and accents at ♩=80. 5 Piece: a Vaccai or Concone selection, or a Level 3 tune. Sing in your own octave.",
 "4da250d6845430a7":"Each part passes on its own. Minor, sight-singing and piece: Level 3 pitch and timing accuracy. Register: the melody meets Level 3 pitch accuracy; on the four 1-5-1s, aim for one continuous pitch line with no sudden jump. Articulation: Level 3 pitch and timing accuracy, with each accent standing out from the notes around it. You judge the loudness by ear; the app does not measure it. A jump in the line is only a hint and never fails the task.",
-"7ed6cbfb6bdd7896":"Work only in your comfortable range. If a note is not easy, leave it out and end the exercise there. Never force your voice to extend your range.",
 "378244ed62bb2bb0":"At least 7 of 8 answers correct, and pushing or a scratchy throat never called safe.",
 "2ded7b21ffbba7c0":"Different answer: “safe range work” chosen for pushing louder to reach a note.",
 "f75884cdc3d891a4":"Pushing louder is forcing. Near the edges, get softer. If you pushed, stop for today.",
-"9ee788ecb7857548":"Work only in your comfortable range. If a note is not easy, leave it out and end the exercise there. Never force your voice to extend your range. If your throat feels tight, stop singing for today.",
 "5df4d07a1001e74d":"Low notes need less push, not more. Let them get quieter as you go down. Keep your chin level; don't tuck it to reach a note.",
 "75c377a9c081d278":"The app can hardly hear very low or very soft notes. Hum on 'mm' a little closer to the phone; if it still fails, stop at that round.",
 "f87c78c9d18e4dbf":"The app can hardly hear dull or breathy low notes. Hum on “mm” a little closer to the phone and keep the buzz.",
@@ -12534,7 +12532,6 @@
 "22c9fe795ec64ad0":"The unmuted note rings until the palm lands again. That landing on beat 1 also ends it.",
 "d3c42b71abe3fec7":"Four bars of E5: three palm-muted quarter notes and one unmuted accented quarter note per bar, at ♩=80 and ♩=55, with click.",
 "5f20f5b165e7b273":"Beat 1 comes late after the unmuted note. Start bringing the palm down during beat 4.",
-"3fdf4ac0d1e9190a":"The sound was too quiet or not clear.",
 "2bcc34065cbdc30c":"You couldn't hear the low string well.",
 "32d60a31070bd4ea":"The G–D–Em–C accompaniment loop at ♩=70; synthesized open strings E2 to E4 for part 5.",
 "ed2038e1ca7880eb":"For every attempt, choose new chord pairs for part 1, a new line for part 4 and new motifs for part 5. The other parts stay the same.",
@@ -12545,8 +12542,6 @@
 "2a4fab822d4c59d1":"Slow riff: muted, unmuted, stopped",
 "f4313f6eae8b78b0":"Plays an original eight-bar riff at ♩=80 that joins palm-muted eighths, unmuted chords and stops.",
 "2856313c7b8a7dec":"This riff joins three skills of this module at a slower tempo than the checkpoint: muted eighths, unmuted chords and stops.",
-"820a00722f2b2fb8":"The second note was too quiet or not clear.",
-"a172e4bd3b2f386f":"The target note was too quiet or not clear.",
 "aea9e9c89d31e5d4":"The note dies during the release.",
 "85081d8443da2d83":"The note dies before 4 seconds.",
 "9f91c8b31373fa63":"The original riff over a rock drum and bass loop at ♩=110 and ♩=70, palm-muted chugs and unmuted accents clearly different. Headphones recommended.",
@@ -12557,6 +12552,12 @@
 "eb54f97b30543477":"Rest means quiet. Whispering or hard throat clearing is not rest; swallow or take a sip of water instead. If your throat felt tight or you pushed your voice, rest for 30 minutes. Then try once, easier. If it happens again, stop for today.",
 "ee3cff68ab90e49b":"Feel a slight pulse on the first note of each click. Do not push every note.",
 "ee520fa1eef8ab64":"Warm up first. End the exercise at the first note that is not easy. Stop for today if you pushed, if your throat feels tight or scratchy, or for pain or effort that keeps growing.",
-"345ff32261d16f54":"Map it first: phrases, repeats and breath marks. Then sing it phrase by phrase at the slow tempo."
+"345ff32261d16f54":"Map it first: phrases, repeats and breath marks. Then sing it phrase by phrase at the slow tempo.",
+"4b13b4c534c09d9e":"The sound did not come through clearly.",
+"8df10255e63fe9b0":"The second note was too quiet or not clear.",
+"45dd56b92e87dfd2":"The target note was too quiet or not clear.",
+"662f09236fa9ae6e":"The hammer-on was too quiet or not clear.",
+"8c6d55cf02962e72":"Work only in your comfortable range. If a note is not easy, leave it out and end the exercise there. Never force your voice to reach higher or lower notes.",
+"1703e12bcdefd27b":"Work only in your comfortable range. If a note is not easy, leave it out and end the exercise there. Never force your voice to reach higher or lower notes. If your throat feels tight, stop singing for today."
 }
 }

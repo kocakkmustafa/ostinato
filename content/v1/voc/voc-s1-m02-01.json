@@ -116,8 +116,8 @@
     },
     {
       "error": {
-        "en": "The sound was too quiet or not clear.",
-        "tr": "Ses çok kısıktı ya da net değildi."
+        "en": "The sound did not come through clearly.",
+        "tr": "Ses net duyulmadı."
       },
       "fix": {
         "en": "Hum a little longer and keep the phone at arm's length; the app can hardly hear a very soft hum.",

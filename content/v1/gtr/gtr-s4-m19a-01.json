@@ -60,7 +60,7 @@
   ],
   "commonErrors": [
     {
-      "error": { "en": "The sound was too quiet or not clear.", "tr": "Ses çok kısıktı ya da net değildi." },
+      "error": { "en": "The sound did not come through clearly.", "tr": "Ses net duyulmadı." },
       "fix": { "en": "Bring the phone closer, about 30 cm, and pluck a little firmer. Turn off fans or music in the room.", "tr": "Telefonu yaklaşık 30 cm'ye yaklaştır ve biraz daha güçlü çek. Odadaki vantilatörü ya da müziği kapat." }
     },
     {

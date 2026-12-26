@@ -96,8 +96,8 @@
     },
     {
       "error": {
-        "en": "The sound was too quiet or not clear.",
-        "tr": "Ses çok kısıktı ya da net değildi."
+        "en": "The sound did not come through clearly.",
+        "tr": "Ses net duyulmadı."
       },
       "fix": {
         "en": "G4 was too soft; finger 5 did not take the key to the bottom. Let the weight of the hand sink into the key.",

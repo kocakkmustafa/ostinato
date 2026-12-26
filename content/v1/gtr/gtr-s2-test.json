@@ -64,7 +64,7 @@
       "fix": { "en": "Keep the strumming hand moving through the change; land the new chord on beat 1 even if a string is missing.", "tr": "Geçiş sırasında sağ eli durdurma; bir tel eksik olsa bile yeni akoru 1. vuruşa yerleştir." }
     },
     {
-      "error": { "en": "The sound was too quiet or not clear.", "tr": "Ses çok kısıktı ya da net değildi." },
+      "error": { "en": "The sound did not come through clearly.", "tr": "Ses net duyulmadı." },
       "fix": { "en": "Find a quieter spot, keep the phone close and use headphones for the click.", "tr": "Daha sessiz bir yer bul, telefonu yakın tut ve klik için kulaklık kullan." }
     }
   ],

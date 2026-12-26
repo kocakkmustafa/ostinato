@@ -65,7 +65,7 @@
       }
     },
     {
-      "error": { "en": "The sound was too quiet or not clear.", "tr": "Ses çok kısıktı ya da net değildi." },
+      "error": { "en": "The sound did not come through clearly.", "tr": "Ses net duyulmadı." },
       "fix": {
         "en": "Press each key all the way down and keep the phone near the middle of the keyboard.",
         "tr": "Her tuşa sonuna kadar bas ve telefonu klavyenin ortasına yakın tut."

@@ -55,7 +55,7 @@
   ],
   "commonErrors": [
     {
-      "error": { "en": "The sound was too quiet or not clear.", "tr": "Ses çok kısıktı ya da net değildi." },
+      "error": { "en": "The sound did not come through clearly.", "tr": "Ses net duyulmadı." },
       "fix": {
         "en": "You eased off too far and the strings are muted. Add back a little pressure until each string rings.",
         "tr": "Baskıyı fazla azalttın ve teller sustu. Her tel çalana kadar biraz baskı geri ver."

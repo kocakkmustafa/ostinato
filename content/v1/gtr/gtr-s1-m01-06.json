@@ -60,7 +60,7 @@
       }
     },
     {
-      "error": { "en": "The sound was too quiet or not clear.", "tr": "Ses çok kısıktı ya da net değildi." },
+      "error": { "en": "The sound did not come through clearly.", "tr": "Ses net duyulmadı." },
       "fix": {
         "en": "Pluck a little firmer and check that no finger rests on the string.",
         "tr": "Biraz daha güçlü çek ve tele hiçbir parmağın değmediğini kontrol et."

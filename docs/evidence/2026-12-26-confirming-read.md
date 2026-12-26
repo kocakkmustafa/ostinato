@@ -188,6 +188,8 @@ Every confirmed fault but one was repaired by its key, in all languages the text
 | faults that stand in one text only, and later corrections | 22 | 17 |
 | Turkish text alone (words with a second reading, calques) | 57 | 109 |
 
+A text is counted under one kind only; later additions to a kind stand in the last row but one.
+
 ### The other twelve languages
 
 One reader per group of languages wrote the new texts for the changed English lines, repaired the faults and searched each kind; another fresh reader then read every changed text against its English. "Hits" are the lines the patterns found, "read" those read by eye.
@@ -326,8 +328,8 @@ In 70 lessons (five per language) a fresh reader and a second one still found 88
 - There is no number for the repaired state. No new sample was drawn.
 - The lessons outside the five per language were searched for these kinds, not read whole.
 - The search has gaps of its own. "Hits" come from word patterns, so the same fault in other words is not found. In French 221 of 1,085 hits were read, in Japanese 308 of 454, in Indonesian 876 of 1,855 for one kind. In Arabic, German, Spanish, Hindi, Indonesian and Polish many long texts were read only as the piece around the found word.
-- The second readers saw the changed texts, not the unchanged ones around them. Their corrections, and the English lines changed after them (nine, then twelve after the final review) with their translations, had no third reader of their own language; the final review read all English and Turkish texts, and 45 entries in each other language.
-- After the final review the shared error line says "The sound was too quiet or not clear." It is true also where the app does not listen. The advice beside it still speaks of the phone in some of those lessons.
+- The second readers saw the changed texts, not the unchanged ones around them. Their corrections, and the English lines changed after them (nine, then twelve after the final review, three of them once more) with their translations, had no third reader of their own language; the final review read all English and Turkish texts, and 45 entries in each other language; it then read the new translations of those lines, but not the last three.
+- After the final review the shared error line says "The sound did not come through clearly." It is true also where the app does not listen. The advice beside it still speaks of the phone in some of those lessons.
 - Found by the final review and not repaired here: eleven piano lessons speak of "the score" or "the score and fingering on screen", while the app shows the line by its note names. That belongs to the piano package.
 - No screen of the app shows the error lines (`commonErrors`), the easier version (`adaptation`) or the sound description (`referenceAudio.brief`) today. They were read, counted and repaired all the same, because they are part of the lesson data.
 - Nothing of this was looked at on a device.

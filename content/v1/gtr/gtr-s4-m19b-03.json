@@ -55,7 +55,7 @@
   ],
   "commonErrors": [
     {
-      "error": { "en": "The sound was too quiet or not clear.", "tr": "Ses çok kısıktı ya da net değildi." },
+      "error": { "en": "The sound did not come through clearly.", "tr": "Ses net duyulmadı." },
       "fix": {
         "en": "The hammered or pulled note is too weak. Hammer from a little higher, and on pull-offs flick the string slightly downward.",
         "tr": "Çekiç ya da çekme notası çok zayıf. Biraz daha yukarıdan vur; çekmelerde teli hafifçe aşağı doğru fiske."

@@ -65,7 +65,7 @@
       "fix": { "en": "Keep going after a slip. Look one bar ahead, not at your hand.", "tr": "Bir hatadan sonra devam et. Eline değil, bir ölçü ileriye bak." }
     },
     {
-      "error": { "en": "The sound was too quiet or not clear.", "tr": "Ses çok kısıktı ya da net değildi." },
+      "error": { "en": "The sound did not come through clearly.", "tr": "Ses net duyulmadı." },
       "fix": { "en": "Find a quieter spot and keep the phone about an arm's length away.", "tr": "Daha sessiz bir yer bul ve telefonu yaklaşık bir kol boyu uzakta tut." }
     }
   ],
