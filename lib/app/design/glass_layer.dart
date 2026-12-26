@@ -31,9 +31,6 @@ abstract final class GlassLayerConfig {
   /// Glass items alive at once (a third request is rejected).
   static const int maxGlassItems = 2;
 
-  /// Blurred surfaces alive at once.
-  static const int maxBlurSurfaces = 1;
-
   /// Frames ignored at the start (startup jank must not latch low hardware).
   static const int warmupFrames = 30;
 

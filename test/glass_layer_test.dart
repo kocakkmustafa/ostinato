@@ -361,7 +361,6 @@ void main() {
       );
       expect(GlassLayerConfig.surfaceAlpha, greaterThanOrEqualTo(0.9));
       expect(GlassLayerConfig.maxGlassItems, 2);
-      expect(GlassLayerConfig.maxBlurSurfaces, 1);
     });
 
     testWidgets('area fraction is clamped to the ceiling', (t) async {

@@ -335,7 +335,6 @@ void main() {
       expect(_decode(file(_progressFile))['schemaVersion'], 2);
       final after = await progress().load();
       expect(after.keys, ids);
-      expect(unlockedLessons(ids, after), unlockedLessons(ids, before));
       for (final id in ids.skip(1)) {
         expect(after[id]!.toJson(), before[id]!.toJson());
       }

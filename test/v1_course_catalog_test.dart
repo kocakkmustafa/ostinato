@@ -55,6 +55,8 @@ void main() {
       expect(catalog.levels.map((l) => l.level), [1, 2, 3, 4]);
       expect(ids.first, 'gtr-s1-m01-01');
       expect(ids.last, 'gtr-s4-test-b');
+      expect(catalog.nextAfter(ids.first)!.id, ids[1]);
+      expect(catalog.nextAfter(ids.last), isNull);
     });
 
     test(
@@ -87,8 +89,9 @@ void main() {
       expect(measured.every(V1PracticeCatalog.isPracticable), isTrue);
       // Everything the old practice list showed stays measured, except the
       // A1-only tuning checkpoint, which moves to the tuner.
-      final old = V1PracticeCatalog(bundled()).orderedIds.toSet()
-        ..remove('gtr-s1-m01-04');
+      final old = {
+        for (final l in bundled().where(V1PracticeCatalog.isPracticable)) l.id,
+      }..remove('gtr-s1-m01-04');
       expect(measured.map((l) => l.id).toSet(), old);
     });
 

@@ -123,11 +123,15 @@ String _spoken(WidgetTester t) => t
     .label!;
 
 void main() {
-  final catalog = V1PracticeCatalog([
-    for (final f in Directory('content/v1/gtr').listSync().whereType<File>())
-      if (f.path.endsWith('.json'))
-        V1Lesson.fromJson(jsonDecode(f.readAsStringSync())),
-  ]);
+  final practicable =
+      [
+          for (final f in Directory(
+            'content/v1/gtr',
+          ).listSync().whereType<File>())
+            if (f.path.endsWith('.json'))
+              V1Lesson.fromJson(jsonDecode(f.readAsStringSync())),
+        ].where(V1PracticeCatalog.isPracticable).toList()
+        ..sort((a, b) => a.id.compareTo(b.id));
 
   group('which lessons', () {
     test(
@@ -138,7 +142,7 @@ void main() {
           r'|melody on screen is an Ostinato edition',
         );
         expect([
-          for (final id in catalog.orderedIds)
+          for (final V1Lesson(:id) in practicable)
             if (reads.hasMatch(_english(jsonDecode(_raw(id))))) id,
         ], practiceStaffPlans.keys.toList());
         expect(practiceStaffPlans, hasLength(11));
@@ -196,7 +200,7 @@ void main() {
     });
 
     test('all other lessons have no staff', () {
-      for (final l in catalog.lessons) {
+      for (final l in practicable) {
         if (practiceStaffPlans.containsKey(l.id)) continue;
         expect(V1PracticeCatalog.scoreOf(l)!.staffBars, isNull, reason: l.id);
       }

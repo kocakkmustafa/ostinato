@@ -223,7 +223,6 @@ void main() {
                 expect(q.options.toSet(), q.order.toSet());
                 expect(q.options, isNot(q.order));
               case DrillPromptKind.openString:
-                expect(isHeard(q.kind), isTrue);
                 expect(
                   q.sound!.notes.single.midi,
                   standardTuningMidi[int.parse(q.expected)],

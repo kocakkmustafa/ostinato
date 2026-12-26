@@ -288,13 +288,6 @@ impl PreciseTuner {
         }
     }
 
-    /// Saldırı bulucuyu değiştirir (Dart `attackLocator` kurucu parametresi).
-    #[must_use]
-    pub fn with_attack_locator(mut self, locator: AttackLocator) -> Self {
-        self.attack_locator = locator;
-        self
-    }
-
     /// Dart `measure`.
     ///
     /// # Errors
