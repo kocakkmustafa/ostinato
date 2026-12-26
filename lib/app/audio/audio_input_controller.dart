@@ -6,7 +6,7 @@ import 'package:flutter/widgets.dart';
 import 'package:ostinato_audio/ostinato_audio.dart';
 import 'package:permission_handler/permission_handler.dart';
 
-import '../camera_session.dart' show awaitPendingClose, cameraClosingPending;
+import '../camera_session.dart' show cameraClosingPending, confirmCamerasClosed;
 import 'audio_capture_channel.dart';
 import 'audio_continuity.dart';
 import 'audio_route_state.dart';
@@ -515,11 +515,11 @@ final class AudioInputController implements AudioSource {
       await awaitPendingAudioClose();
       // O2-064: never next to a camera. One that is open or closing is waited
       // for; one that does not let go fails this start. A later try works once
-      // a slow close is through; a close that FAILED keeps the camera session
-      // uncertain, and no capture starts until the app is restarted.
+      // a slow close is through. A close that FAILED is asked again here, at
+      // every start: no capture until the device says the camera is closed.
       if (cameraClosingPending) {
         try {
-          await awaitPendingClose().timeout(_nativeCallTimeout);
+          await confirmCamerasClosed().timeout(_nativeCallTimeout);
         } on Object {
           if (!_current(epoch)) return; // stopped meanwhile: not ours to fail
           throw PlatformException(code: 'camera_close_unconfirmed');
