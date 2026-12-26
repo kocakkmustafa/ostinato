@@ -837,6 +837,7 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
                 children: [
                   // An answer to the age question changes it.
                   Semantics(
+                    container: _ear != null,
                     liveRegion: _ear?.answered ?? false,
                     child: Text(
                       // Only the tuner banner has {v0}. A value the message

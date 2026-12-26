@@ -13,6 +13,8 @@ import 'package:ostinato/app/account_connection.dart';
 import 'package:ostinato/app/account_data_directory.dart';
 import 'package:ostinato/app/age_gate_store.dart';
 import 'package:ostinato/app/curriculum/v1_lesson.dart';
+import 'package:ostinato/app/design/ostinato_theme.dart'
+    show ostinatoAppBuilder;
 import 'package:ostinato/app/drill/drill_copy.dart';
 import 'package:ostinato/app/drill/drill_generator.dart';
 import 'package:ostinato/app/drill/drill_screen.dart';
@@ -369,6 +371,9 @@ void main() {
       for (final i in needed.skip(1)) {
         await flow.record(l.id, i, passed: true);
       }
+      tester.view.physicalSize = const Size(900, 4000);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
       final singing = EarSingingRig(kept: const VoiceState(adult: false))();
       addTearDown(singing.dispose);
       await singing.start();
@@ -707,11 +712,17 @@ void main() {
           for (final id in ['ear-s1-m02-04', 'ear-s2-test']) {
             await tester.pumpWidget(
               _fresh(
-                V1LessonReaderScreen(
-                  lesson: _course(_lesson(id)),
-                  checks: _Checks(),
-                  testFlow: _Flow(),
-                  earSinging: EarSingingRig(kept: state).call,
+                // The app's own builder: its shapes follow the phone's text.
+                Builder(
+                  builder: (context) => ostinatoAppBuilder(
+                    context,
+                    V1LessonReaderScreen(
+                      lesson: _course(_lesson(id)),
+                      checks: _Checks(),
+                      testFlow: _Flow(),
+                      earSinging: EarSingingRig(kept: state).call,
+                    ),
+                  ),
                 ),
                 locale: locale,
               ),

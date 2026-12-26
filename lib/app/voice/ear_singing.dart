@@ -208,6 +208,7 @@ class EarAgeCard extends StatelessWidget {
         children: singing.unreadable
             ? [
                 Semantics(
+                  container: true,
                   liveRegion: true,
                   child: Text(
                     text(VoiceCopy.unreadable),
@@ -219,6 +220,7 @@ class EarAgeCard extends StatelessWidget {
             : singing.underAge
             ? [
                 Semantics(
+                  container: true,
                   liveRegion: true,
                   child: Text(
                     uiText(context, VoiceCopy.underAge, values: age),
@@ -237,6 +239,7 @@ class EarAgeCard extends StatelessWidget {
             : [
                 // It may come after the page, when the account says nothing.
                 Semantics(
+                  container: true,
                   liveRegion: true,
                   child: Text(
                     uiText(context, VoiceCopy.askAge, values: age),
