@@ -2150,10 +2150,13 @@ class _StageHomeScreenState extends State<StageHomeScreen>
     return Material(
       key: const Key('stage-pinned-metronome'),
       color: palette.surface,
-      child: ListenableBuilder(
-        listenable: c,
-        builder: (context, _) =>
-            MetronomeBeatView(state: c.beat, beatsPerBar: c.clicksAtEntry),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: OstinatoSpace.lg),
+        child: ListenableBuilder(
+          listenable: c,
+          builder: (context, _) =>
+              MetronomeBeatView(state: c.beat, beatsPerBar: c.clicksAtEntry),
+        ),
       ),
     );
   }

@@ -13,8 +13,8 @@ enum HeardCause {
   /// Sound may be missing in the main part of what was not heard.
   cut(NextStep.tryAgain),
 
-  /// Sound arrived, no note began where one was due. Whether nobody played or
-  /// the instrument was too far away cannot be told apart.
+  /// Sound arrived in the line, no note began where one was due. Whether
+  /// nobody played or the instrument was too far away cannot be told apart.
   noNote(NextStep.tryAgain),
 
   /// Anything else: too few notes were heard, and that is all that is known.
@@ -40,7 +40,11 @@ enum HeardCause {
       for (final o in s.outcomes)
         if (o.mark == PracticeMark.couldNotHear) o.reason,
     };
-    if (loudest != null &&
+    // A crack of the microphone as it opens, or a count-in it still heard, is
+    // no sound of the line.
+    final inLine = s.loudestInLineDb ?? loudest;
+    if (inLine != null &&
+        inLine >= silenceDb &&
         s.correct + s.different == 0 &&
         reasons.contains(HearingReason.noAttack) &&
         reasons.every(
