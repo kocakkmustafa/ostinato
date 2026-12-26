@@ -325,11 +325,8 @@ void main() {
       await tester.pump(const Duration(milliseconds: 250));
     }
     // After the bound the record is read once more before the card is drawn.
-    await pumpUntilTrue(
-      tester,
-      () => find.byKey(_cardKey).evaluate().isNotEmpty,
-      'the card is shown',
-    );
+    // Real time only: the bound itself gets no more than the 10 s above.
+    await until(tester, () => find.byKey(_cardKey).evaluate().isNotEmpty);
     expect(find.byKey(_cardKey), findsOneWidget);
     expect(find.byKey(const Key('ear-weak-action-$_lessonA')), findsOneWidget);
     expect(find.byKey(const Key('ear-weak-action-$_lessonB')), findsOneWidget);
