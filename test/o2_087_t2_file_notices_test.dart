@@ -273,11 +273,13 @@ void main() {
     ) async {
       file(_earFile).writeAsStringSync('{ half');
       await seedWeak(t);
-      expect(names(), hasLength(2));
+      expect(names(), hasLength(3)); // the list, the copy, the mark
+      expect(names(), contains('$_earFile.untold'));
       expect(file(setAsideCopy()).readAsStringSync(), '{ half');
       await show(t, list());
       await seen(t, _earNotice, 'the notice');
       expect(find.text(_earDamaged), findsOneWidget);
+      expect(names(), hasLength(2));
       expect(
         t.getBottomLeft(_earNotice).dy,
         lessThan(t.getTopLeft(_earCard).dy),
@@ -386,6 +388,33 @@ void main() {
       await seen(t, shown, 'the card again');
       expect(_weeklyNotice, findsNothing);
       semantics.dispose();
+    });
+
+    testWidgets('read under another screen: told when the card is seen', (
+      t,
+    ) async {
+      file(WeeklyGoalStore.fileName).writeAsStringSync('{ half');
+      await show(t, const Scaffold());
+      final navigator = t.state<NavigatorState>(find.byType(Navigator).first);
+      unawaited(
+        navigator.push(MaterialPageRoute<void>(builder: (_) => card())),
+      );
+      unawaited(
+        navigator.push(
+          MaterialPageRoute<void>(builder: (_) => const Scaffold()),
+        ),
+      );
+      await pumpUntilTrue(
+        t,
+        () => names().any((n) => n.contains('.corrupt-')),
+        'the file is set aside',
+      );
+      await grace(t);
+      expect(names().where((n) => n.endsWith('.untold')), hasLength(1));
+      navigator.pop();
+      await seen(t, _weeklyNotice, 'the notice');
+      expect(names().where((n) => n.endsWith('.untold')), isEmpty);
+      await t.pumpWidget(const SizedBox());
     });
 
     testWidgets('goes when the learner uses the card', (t) async {
@@ -597,6 +626,35 @@ void main() {
       await t.pump();
       await t.pump();
       expect(_stageNotice, findsNothing);
+      await dispose05f(t, rig);
+    });
+
+    testWidgets('weekly file set aside under another screen: told when the '
+        'stage is seen again', (t) async {
+      file(WeeklyGoalStore.fileName).writeAsStringSync('{ half');
+      await show(t, stage(), size: phone);
+      await seen(t, _play, 'the stage');
+      final finished = t
+          .widget<PracticeLoopScreen>(find.byType(PracticeLoopScreen))
+          .onSessionFinished!;
+      final navigator = t.state<NavigatorState>(find.byType(Navigator).first);
+      unawaited(
+        navigator.push(
+          MaterialPageRoute<void>(builder: (_) => const Scaffold()),
+        ),
+      );
+      await grace(t);
+      finished(_finished());
+      await pumpUntilTrue(
+        t,
+        () => names().any((n) => n.contains('.corrupt-')),
+        'the file is set aside',
+      );
+      await grace(t);
+      expect(names().where((n) => n.endsWith('.untold')), hasLength(1));
+      navigator.pop();
+      await seen(t, _stageNotice, 'the notice');
+      expect(find.text(_weeklyDamaged), findsOneWidget);
       await dispose05f(t, rig);
     });
 

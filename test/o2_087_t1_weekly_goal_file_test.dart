@@ -17,6 +17,9 @@ import 'support/pump_until.dart';
 const _name = WeeklyGoalStore.fileName;
 const _aside = 'device_only/damaged/local/$_name.corrupt-2026-11-02';
 
+/// Until a screen has told it (P2-11).
+const _untold = '$_name.untold';
+
 void main() {
   late Directory dir;
   setUp(() {
@@ -62,14 +65,14 @@ void main() {
           (status.goal, status.credit, status.streakActive),
           (3, 0, false),
         );
-        expect(names(), [_aside]);
+        expect(names(), [_aside, _untold]);
         expect(file(_aside).readAsBytesSync(), bytes);
       });
 
       test('$name: a write keeps the bytes aside, then saves', () async {
         file(_name).writeAsBytesSync(bytes);
         await store().recordOffAppPractice();
-        expect(names(), [_aside, _name]);
+        expect(names(), [_aside, _name, _untold]);
         expect(file(_aside).readAsBytesSync(), bytes);
         expect((await store().load()).credit, 1);
       });
@@ -80,7 +83,7 @@ void main() {
       await store().load();
       file(_name).writeAsStringSync('two');
       await store().load();
-      expect(names(), [_aside, '$_aside-2']);
+      expect(names(), [_aside, '$_aside-2', _untold]);
       expect(file(_aside).readAsStringSync(), 'one');
       expect(file('$_aside-2').readAsStringSync(), 'two');
     });

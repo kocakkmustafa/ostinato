@@ -2,10 +2,12 @@
 // app, its own session store, its own files and Core's real runtime run here,
 // twice in a row on the same "phone"; only the secure store and the server are
 // replaced. Nothing reaches a network.
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
@@ -57,8 +59,12 @@ class _Vault implements SessionSecureStore {
   final values = {motionLegacySessionKey(_url): jsonEncode(_session())};
   void end() =>
       values[motionLegacySessionKey(_url)] = jsonEncode(_session(ended: true));
+
+  /// The phone does not let the app read it today.
+  bool locked = false;
   @override
-  Future<String?> read(String key) async => values[key];
+  Future<String?> read(String key) async =>
+      locked ? throw PlatformException(code: 'locked') : values[key];
   @override
   Future<void> write(String key, String value) async => values[key] = value;
   @override
@@ -116,12 +122,14 @@ void main() {
   late _Server server;
   late MotionAccountRuntime runtime;
   late AccountConnection connection;
+  late bool ranBefore;
 
   File record() => File('${phone.path}/device_only/ostinato.confirmed.v1.json');
 
   setUp(() {
     phone = Directory.systemTemp.createTempSync('ostinato_o2_116_start_');
     vault = _Vault();
+    ranBefore = false;
     server = _Server();
   });
   tearDown(() => phone.deleteSync(recursive: true));
@@ -166,18 +174,13 @@ void main() {
         () => production.startOstinato(
           startAccount: () async {
             final marker = SessionInstallMarker(directory: phone);
-            await marker.markSet();
-            final store = await createOstinatoSessionStorage(
-              supabaseUrl: _url,
-              secureStore: vault,
-              marker: marker,
-              secureStorePlatform: true,
-              vaultIsDurable: true,
-              legacyFactory: (_) => _NoPlainRecord(),
-            );
+            // An install that ran before. Later starts find what the app left.
+            if (!ranBefore) await marker.markSet();
+            ranBefore = true;
             final started = await initializeMotionAccount(
               supportDirectory: phone,
-              sessionStorage: store,
+              // The real one opens where the app opens it: in the start.
+              sessionStorage: _NoPlainRecord(),
               initializeRuntime:
                   ({
                     required url,
@@ -189,7 +192,7 @@ void main() {
                     membershipCache,
                     sessionStorage,
                     lastConfirmationStore,
-                  }) => MotionAccountRuntime.initialize(
+                  }) async => MotionAccountRuntime.initialize(
                     url: _url,
                     publishableKey: 'test-placeholder',
                     app: app,
@@ -197,7 +200,14 @@ void main() {
                     onDeletedAccount: onDeletedAccount,
                     localAccountIds: localAccountIds,
                     membershipCache: membershipCache,
-                    sessionStorage: sessionStorage,
+                    sessionStorage: await createOstinatoSessionStorage(
+                      supabaseUrl: _url,
+                      secureStore: vault,
+                      marker: marker,
+                      secureStorePlatform: true,
+                      vaultIsDurable: true,
+                      legacyFactory: (_) => _NoPlainRecord(),
+                    ),
                     lastConfirmationStore: lastConfirmationStore,
                   ),
             );
@@ -224,6 +234,117 @@ void main() {
     await rounds(tester, 40); // the SDK's second restore
     await close(tester);
   }
+
+  /// Settings, account, "Sign out", and the data stays on the phone.
+  Future<void> signOut(WidgetTester tester) async {
+    final navigator = find.descendant(
+      of: find.byType(ContentRepositoryScope),
+      matching: find.byType(Navigator),
+    );
+    unawaited(
+      tester
+          .state<NavigatorState>(navigator.first)
+          .push(MaterialPageRoute<void>(builder: connection.pageBuilder)),
+    );
+    await rounds(tester, 15);
+    final leave = find.text('Sign out');
+    await tester.scrollUntilVisible(
+      leave,
+      200,
+      scrollable: find
+          .descendant(
+            of: find.byType(MotionAccountPage),
+            matching: find.byType(Scrollable),
+          )
+          .first,
+    );
+    await rounds(tester, 5);
+    await tester.tap(leave);
+    await rounds(tester, 10);
+    await tester.tap(find.byKey(const Key('sign-out-keep')));
+    await rounds(tester, 20);
+  }
+
+  final notice = find.byKey(const Key('removal-receipt'));
+  const filesLeft =
+      'Some files are still on this phone. Open the app again with an internet '
+      'connection, and it removes them by itself.';
+
+  testWidgets('signed out while the key-value store of the phone fails: the '
+      'next start without a network is closed', (tester) async {
+    await confirmedOnce(tester);
+    await start(tester);
+    await until(tester, 'open online', open);
+    // The SDK fails here before it tells anybody about the sign-out.
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+      const MethodChannel('plugins.flutter.io/shared_preferences'),
+      (call) async => call.method == 'remove'
+          ? throw PlatformException(code: 'synthetic: storage')
+          : call.method == 'getAll'
+          ? <String, Object>{}
+          : true,
+    );
+    await signOut(tester);
+    // What the person reads must hold at the next start.
+    expect(find.textContaining('Signed out on this device.'), findsOneWidget);
+    expect(vault.values, isNotEmpty, reason: 'the session is still stored');
+    await close(tester);
+
+    server.offline = true;
+    await start(tester);
+    await rounds(tester, 20);
+    expect(open(), isFalse);
+    expect(record().existsSync(), isFalse);
+    await close(tester);
+  });
+
+  testWidgets('the confirmation cannot be deleted at the sign-out: the person '
+      'hears it, the next start without a network is closed, and the file goes '
+      'then', (tester) async {
+    await confirmedOnce(tester);
+    await start(tester);
+    await until(tester, 'open online', open);
+    await rounds(tester, 40);
+    final folder = record().parent.path;
+    Process.runSync('chmod', ['a-w', folder]);
+    addTearDown(() => Process.runSync('chmod', ['u+w', folder]));
+    await signOut(tester);
+    expect(connection.userId.value, isNull);
+    expect(record().existsSync(), isTrue);
+    expect(
+      find.descendant(of: notice, matching: find.text(filesLeft)),
+      findsOneWidget,
+    );
+    expect(find.byKey(const Key('removal-receipt-copy')), findsNothing);
+    await tester.tap(find.byKey(const Key('removal-receipt-close')));
+    await rounds(tester);
+    expect(notice, findsNothing);
+    await close(tester);
+    expect(vault.values, isEmpty);
+
+    Process.runSync('chmod', ['u+w', folder]);
+    server.offline = true;
+    await start(tester);
+    await until(tester, 'the file is gone', () => !record().existsSync());
+    expect(connection.userId.value, isNull);
+    await close(tester);
+  });
+
+  testWidgets('the session cannot be read at one start: the confirmation '
+      'stays for the next one', (tester) async {
+    await confirmedOnce(tester);
+    vault.locked = true;
+    await start(tester);
+    await rounds(tester, 20);
+    expect(connection.userId.value, isNull);
+    expect(record().existsSync(), isTrue);
+    await close(tester);
+    vault.locked = false;
+    server.offline = true;
+    await start(tester);
+    await until(tester, 'open without a network', open);
+    await close(tester);
+  });
 
   for (final ended in [false, true]) {
     testWidgets(
