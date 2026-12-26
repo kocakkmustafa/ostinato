@@ -4,9 +4,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:motion_content/motion_content.dart';
 import 'package:ostinato/app/practice/loop/v1_course_catalog.dart';
-import 'package:ostinato/app/practice/loop/v1_practice_catalog.dart';
 
-/// YENİ-24 dilim 2: the bundled catalogs read every lesson through the Core
+/// YENİ-24 dilim 2: the bundled catalog reads every lesson through the Core
 /// envelope ([V1Lesson.decode]), so the strict Core decoder guards the files
 /// the app ships. A duplicate key, silently resolved by `jsonDecode`, fails
 /// the load.
@@ -42,12 +41,5 @@ void main() {
 
   test('course catalog rejects a duplicate JSON key', () {
     expect(V1CourseCatalog.load(bundle: _DuplicateKeyBundle()), _duplicateKey);
-  });
-
-  test('practice catalog rejects a duplicate JSON key', () {
-    expect(
-      V1PracticeCatalog.load(bundle: _DuplicateKeyBundle()),
-      _duplicateKey,
-    );
   });
 }

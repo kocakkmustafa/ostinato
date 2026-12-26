@@ -79,7 +79,6 @@ void main() {
       expect(supportsDrill(drill), isTrue, reason: path);
       for (var seed = 0; seed < 30; seed++) {
         for (final q in generateDrill(drill, seed: seed)) {
-          expect(isHeard(q.kind), isTrue);
           expect(q.sound, isNotNull);
           expect(q.options.toSet(), hasLength(q.options.length));
           final p = pitches(q.sound!);

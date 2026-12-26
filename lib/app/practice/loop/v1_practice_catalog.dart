@@ -1,7 +1,5 @@
 import 'dart:math' as math;
 
-import 'package:flutter/services.dart';
-
 import '../../curriculum/v1_lesson.dart';
 import '../../drill/drill_dictation.dart';
 import 'practice_score.dart';
@@ -9,25 +7,9 @@ import 'practice_staff.dart';
 
 /// The v1 guitar lessons the measured practice loop can run: microphone
 /// lessons (`M`, `M!`) with a written pitch sequence, or a rhythm-only line
-/// in an A3 lesson (onset timing). Course order = lesson id
-/// order (`gtr-s1-m02-02` < `gtr-s1-m02-03` < … < `gtr-s1-test`).
-final class V1PracticeCatalog {
-  V1PracticeCatalog(Iterable<V1Lesson> lessons)
-    : lessons = List.unmodifiable(
-        lessons.where(isPracticable).toList()
-          ..sort((a, b) => a.id.compareTo(b.id)),
-      );
-
+/// in an A3 lesson (onset timing).
+abstract final class V1PracticeCatalog {
   static const String assetPrefix = 'content/v1/gtr/';
-
-  final List<V1Lesson> lessons;
-
-  List<String> get orderedIds => [for (final l in lessons) l.id];
-
-  V1Lesson? nextAfter(String id) {
-    final i = lessons.indexWhere((l) => l.id == id);
-    return i < 0 || i + 1 >= lessons.length ? null : lessons[i + 1];
-  }
 
   /// Technique tokens the single-note judge cannot carry (guide §3.3):
   /// double stops `C3/E4`, hammer-on `h`, pull-off `p`, slide ` / `, bend
@@ -152,22 +134,5 @@ final class V1PracticeCatalog {
     if (steps.isEmpty || steps.any((s) => s != 'A3')) return false;
     final score = scoreOf(l);
     return score != null && score.isRhythmOnly;
-  }
-
-  static Future<V1PracticeCatalog> load({AssetBundle? bundle}) async {
-    final b = bundle ?? rootBundle;
-    final manifest = await AssetManifest.loadFromAssetBundle(b);
-    final paths =
-        manifest
-            .listAssets()
-            .where((p) => p.startsWith(assetPrefix) && p.endsWith('.json'))
-            .toList()
-          ..sort();
-    final lessons = <V1Lesson>[];
-    for (final path in paths) {
-      // YENİ-24: through the Core envelope (strict decoder + v1 rules).
-      lessons.add(V1Lesson.decode(Uint8List.sublistView(await b.load(path))));
-    }
-    return V1PracticeCatalog(lessons);
   }
 }

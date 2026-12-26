@@ -864,22 +864,3 @@ V1LessonCheck mergeLessonCheck(V1LessonCheck? old, V1LessonCheck next) =>
             next.evidence == V1CheckEvidence.drillPass)
     ? next
     : old;
-
-/// Unlock rule (task F2.5, contract §6.3): the first lesson in course order is
-/// open; each next one opens when the one before it has a measured pass (at
-/// its opening tempo, or at the target tempo for `M!` lessons).
-Set<String> unlockedLessons(
-  List<String> orderedIds,
-  Map<String, V1PracticeRecord> records,
-) {
-  final open = <String>{};
-  for (var i = 0; i < orderedIds.length; i++) {
-    final id = orderedIds[i];
-    if (i == 0 ||
-        (records[orderedIds[i - 1]]?.passed ?? false) ||
-        (records[id]?.passed ?? false)) {
-      open.add(id);
-    }
-  }
-  return open;
-}

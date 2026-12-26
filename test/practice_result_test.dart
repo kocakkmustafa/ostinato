@@ -11,7 +11,6 @@ import 'package:ostinato/app/practice/loop/practice_outcome.dart';
 import 'package:ostinato/app/practice/loop/practice_progress_store.dart';
 import 'package:ostinato/app/practice/loop/practice_result_screen.dart';
 import 'package:ostinato/app/practice/loop/practice_score.dart';
-import 'package:ostinato/app/practice/loop/v1_practice_catalog.dart';
 
 import 'support/practice_host.dart';
 
@@ -227,7 +226,6 @@ void main() {
       );
       var r = (await store.load())['a']!;
       expect((r.passed, r.completed, r.passedBpm), (true, false, 50));
-      expect(unlockedLessons(const ['a', 'b'], {'a': r}), {'a', 'b'});
       await store.recordRun(
         'a',
         summary(all, bpm: 60),
@@ -248,22 +246,6 @@ void main() {
       });
       expect((r.passed, r.completed, r.completedBpm), (true, true, 60));
     });
-
-    test('first lesson open; next opens after a pass', () {
-      const ids = ['a', 'b', 'c'];
-      expect(unlockedLessons(ids, const {}), {'a'});
-      final passed = const V1PracticeRecord(
-        lessonId: 'a',
-      ).withRun(summary(List.filled(8, c)), DateTime.utc(2026));
-      expect(unlockedLessons(ids, {'a': passed}), {'a', 'b'});
-    });
-  });
-
-  test('catalog: guitar microphone lessons with pitches, in id order', () {
-    final cat = V1PracticeCatalog([lesson(id: 'gtr-s1-m02-03'), lesson()]);
-    expect(cat.orderedIds, ['gtr-s1-m02-02', 'gtr-s1-m02-03']);
-    expect(cat.nextAfter('gtr-s1-m02-02')!.id, 'gtr-s1-m02-03');
-    expect(cat.nextAfter('gtr-s1-m02-03'), isNull);
   });
 
   group('result screen', () {

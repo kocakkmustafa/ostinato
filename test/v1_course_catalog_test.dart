@@ -87,8 +87,9 @@ void main() {
       expect(measured.every(V1PracticeCatalog.isPracticable), isTrue);
       // Everything the old practice list showed stays measured, except the
       // A1-only tuning checkpoint, which moves to the tuner.
-      final old = V1PracticeCatalog(bundled()).orderedIds.toSet()
-        ..remove('gtr-s1-m01-04');
+      final old = {
+        for (final l in bundled().where(V1PracticeCatalog.isPracticable)) l.id,
+      }..remove('gtr-s1-m01-04');
       expect(measured.map((l) => l.id).toSet(), old);
     });
 

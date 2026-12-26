@@ -18,7 +18,6 @@ import 'package:ostinato/app/practice/loop/practice_progress_store.dart';
 import 'package:ostinato/app/practice/loop/practice_result_screen.dart';
 import 'package:ostinato/app/practice/loop/practice_session_controller.dart';
 import 'package:ostinato/app/practice/loop/result_layer_copy.dart';
-import 'package:ostinato/app/practice/loop/v1_practice_catalog.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 import 'support/practice_host.dart';
@@ -146,14 +145,6 @@ void main() {
       await _silentRun(tester, progress);
       expect(progress.records['gtr-s1-m02-02']!.runs, 1);
     });
-  });
-
-  testWidgets('bundled v1 guitar lessons load as the practice catalog', (
-    tester,
-  ) async {
-    final catalog = (await tester.runAsync(V1PracticeCatalog.load))!;
-    expect(catalog.orderedIds, contains('gtr-s1-m02-02'));
-    expect(catalog.lessons.every(V1PracticeCatalog.isPracticable), isTrue);
   });
 
   testWidgets('right-to-left: each counter keeps its glyph before the '
