@@ -97,7 +97,8 @@ pending_red=0
 awaiting=0
 await_ok=0
 # Sürüm adayında (`release/*` dalı ya da OSTINATO_RELEASE_CANDIDATE=1; O2-116/K8) bekleyen kanıt YETMEZ:
-# sonuç dosyası hiç yoksa kapı KIRMIZIDIR. Aday olup olmadığı okunamazsa da aday sayılır.
+# sonuç dosyası hiç yoksa kapı KIRMIZIDIR. Denetim hata verirse de aday sayılır; dalı belli olmayan
+# yerel kopya (detached HEAD) aday sayılmaz, orada OSTINATO_RELEASE_CANDIDATE=1 verilir.
 _candidate="$(python3 -B -c 'import pathlib, sys; sys.path.insert(0, "tools"); import check_release_version as r; print(r.auto_candidate_branch(pathlib.Path(".")))' 2>/dev/null)" || _candidate="okunamadı"
 # Bekleyen kapılar (OST-117, Yönetim kararı 2026-12-02): ürün-durumu kırmızısı olup sahibi
 # bilet açılmış kapılar `tools/ci_pending_gates.tsv`de ADIYLA ve BİLETİYLE yazılır

@@ -97,7 +97,7 @@ yalnız depo dışı geçici klasörde durur, çıkışta silinir. Depoya giren 
 - Beklenen 45 test KODDA sabittir (`EXPECTED_TESTS`); öz-test listenin `ios/RunnerTests` kaynağıyla eşit olduğunu denetler.
   Koşan testler tam bu liste olmalı ve hepsi `Passed` olmalı; eksik, atlanan, fazla ya da yinelenen test KIRMIZI.
 - `meta.json`, gizlilik ve dosya kuralları (yok/boş/bozuk/kesik → çıkış 2) yukarıdakiyle aynıdır; cihaz iOS/iPadOS olmalıdır.
-- **Sürüm adayında** (`release/*` dalı ya da `OSTINATO_RELEASE_CANDIDATE=1`; O2-116/K8, 2026-12-26) sonuç dosyası hiç yoksa kapı KIRMIZIDIR; aday olup olmadığı okunamazsa da aday sayılır.
+- **Sürüm adayında** (`release/*` dalı ya da `OSTINATO_RELEASE_CANDIDATE=1`; O2-116/K8, 2026-12-26) sonuç dosyası hiç yoksa kapı KIRMIZIDIR; ortam değeri geçersizse ya da denetim hata verirse de aday sayılır. Dalı belli olmayan yerel kopya (detached HEAD, CI değişkeni yok) aday SAYILMAZ: orada `OSTINATO_RELEASE_CANDIDATE=1` ver. `tools/ci_pending_gates.tsv`de bileti olan kapı bu kuralın dışındadır (bugün böyle satır yok).
 - Sonuç yoksa çıkış 3, `KANIT BEKLİYOR`. `run_gates` öz-testi ve `--latest` denetimini koşar (kurucu kararı 2026-12-22):
   sonuç yokken AYRI durum (⏳), sonuç kurala uymuyorsa ya da bozuksa KIRMIZI. İlk sonuç depoya girdikten sonra bir XCTest
   eklenir, silinir ya da adı değişirse yeni H1 sonucu gelene dek kapı KIRMIZIDIR (eski sonuç yeni testi kanıtlamaz).
