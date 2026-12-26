@@ -1281,7 +1281,7 @@ final class PracticeAudioArbiterTests: XCTestCase {
   /// Reserves the output and plays one staged buffer; returns the lease fields.
   private func playReference(_ arbiter: PracticeAudioArbiter, _ owner: PracticeAudioOwner,
                              _ output: FakeStagedOutput) -> [String: Any] {
-    let assetId = output.stage(samples: [0, 0.25], sampleRate: 48000)
+    let assetId = output.stage(samples: [0, 0.25], sampleRate: 48000, loop: false)
     let context = audioState(arbiter, owner)["contextGeneration"]!
     let reserved = reserveOutput(arbiter, owner) as? [String: Any]
     XCTAssertEqual(reserved?["status"] as? String, "reserved")
