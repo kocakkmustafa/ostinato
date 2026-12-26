@@ -80,7 +80,7 @@ Common read-only first checks for every type:
 ### 3.6 Leaked secret
 - Shows up: the secret scan fails (gitleaks job in `.github/workflows/security.yml`), a provider warning, or someone reports a value in the public repo or in a log.
 - Containment (founder): rotate the secret at its provider first, then update the holder: Supabase function secret, GitHub secret, or the local signing file. Which names exist: `docs/operations/PROD-CONFIG-INVENTORY.md`. A session never rotates and never reads the value.
-- Supabase's own keys: the functions take the entry named `default` of the new lists first, then the old name, and any other entry only when neither exists (3.11). A new key made under another name is therefore not used while `default` or the old key is there. So for the secret key: make the new one, STOP, and let a session read which key is in use and prepare the order; the leaked one is deleted last, and the functions are read back signed in, before and after. **The publishable or `anon` key that a published build carries is never deleted or switched off:** it stands in the package, every installed app would lose sign-in and membership until it is updated. It is public by design, so its being seen is not a leak.
+- Supabase's own keys: the functions take the entry named `default` of the new lists first, then the old name, and any other entry only when neither exists (3.11). A new key made under another name is therefore not used while `default` or the old key is there. So for the secret key: make the new one, STOP. The founder reads out only the **names** (is there an entry `default`, are the old keys on), never a value; from that a session prepares the order; the leaked one is deleted last, and the functions are read back signed in, before and after. **The publishable or `anon` key that a published build carries is never deleted or switched off:** it stands in the package, every installed app would lose sign-in and membership until it is updated. It is public by design, so its being seen is not a leak.
 - A session may: find where the value appears (`git log -S` on a pattern the founder supplies, without printing it), write only `file:line` in the note, and prepare the pull request that removes the use. Removing a value from public history is not done by a lane; the secret is treated as burned after rotation.
 - Fix path: for the Android signing key, replacing an upload key is a store-side procedure (founder, Play Console; not verified here).
 - Tell users: only if user data was reachable; the founder decides.
@@ -111,7 +111,7 @@ Tool: `core:tools/live_update/live_update.py`, explained in `core:docs/96-CANLI-
 security add-generic-password -U -a motion-live-update -s yula-motion-live-update -w
 ```
 
-2. Session: a clean checkout of core `main` (the tool is taken from it) and a clean checkout of the source that goes up. **For a way back that is the commit that was live before the change;** the record of the last deployment names it (3.9). If the record names another commit as the way back, that one wins. Not recorded: STOP, do not guess.
+2. Session: a clean checkout of core `main` (the tool is taken from it) and a clean checkout of the source that goes up. **For a way back that is the commit the record of the last deployment names as the way back (3.9);** if it names none, the commit that was live before the change. Neither recorded: STOP, do not guess.
 3. Session, in an open Terminal window; steps 3 to 5 stay in this one window. `python3 --version` says 3.12 or newer. `MOTION_LIVE_REF` is the project that is changed, `MOTION_LIVE_OTHER_REF` the one that must not be touched:
 
 ```
@@ -129,7 +129,7 @@ python3 tools/live_update/live_update.py functions <name ...> --root <checkout o
 curl -s -w '\n%{http_code}\n' -X POST -H 'Content-Type: application/json' -d '{}' https://$MOTION_LIVE_REF.supabase.co/functions/v1/<name>
 ```
 
-   The right answers stand in the table of 3.11. They show that the function is there, not that it works: a 401 comes from the gateway, before the function and its keys are reached. Only the look on a phone tests the keys (signed in, membership page).
+   The right answers stand in the table of 3.11. `check` shows that the function is there. A 401 from a function marked "yes" comes from the gateway: it tests neither the function nor its keys. Only the look on a phone tests the keys (signed in, membership page).
 6. Founder deletes the access key. Session writes the record (3.9) with source commit and versions before and after.
 
 Several functions go up in the order in which they are named. All five that touch purchases and accounts go back in this order: `motion-verify-purchase`, `motion-check-membership`, `motion-store-notifications`, `motion-offer-eligibility`, `motion-delete-account`. `motion-parental-consent` always goes alone. "FAILED" or no answer in the middle: `check`, compare the versions with those before, then the same command with only the names that are not in yet.
