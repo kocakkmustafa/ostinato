@@ -32,6 +32,7 @@ import 'ostinato_membership_page.dart';
 import 'play_pending_billing.dart';
 import 'ostinato_paid_access.dart';
 import 'ostinato_release_policy.dart';
+import 'pending_purchase_store.dart';
 import 'practice/setup/setup_profile_store.dart';
 import 'parental_consent/age_rules.dart';
 import 'parental_consent/consent_token_store.dart';
@@ -532,6 +533,9 @@ AccountConnection bindMotionAccountRuntime(
           appId: runtime.account.app.name,
         ),
     onOpened: () => membershipOpened.value++,
+    pendingStore: supportDirectory == null
+        ? null
+        : PendingPurchaseStore(supportDirectory),
     asksStoreForUnfinished: defaultTargetPlatform == TargetPlatform.android,
   );
   // O2-059: a purchase that finished while the app was closed, or that waits

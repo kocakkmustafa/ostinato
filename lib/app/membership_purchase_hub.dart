@@ -4,6 +4,7 @@ import 'package:motion_account/motion_account.dart';
 import 'package:motion_entitlements/motion_entitlements.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show FunctionException;
 
+import 'pending_purchase_store.dart';
 import 'usage_events/usage_moment.dart';
 
 /// What the app root's purchase listener decided about one store update.
@@ -142,6 +143,7 @@ class MembershipPurchaseHub {
     this.purchaseCheck,
     this.asksStoreForUnfinished = false,
     this.onOpened,
+    this.pendingStore,
     DateTime Function()? now,
   }) : _server = server,
        _now = now ?? DateTime.now;
@@ -165,6 +167,9 @@ class MembershipPurchaseHub {
   /// days. The App Store hands it over by itself, so there it stays false.
   final bool asksStoreForUnfinished;
 
+  /// Keeps [purchasePending] over the end of the app; null: memory only.
+  final PendingPurchaseStore? pendingStore;
+
   final ServerAdapter _server;
   final EntitlementCache _cache = InMemoryEntitlementCache();
   final DateTime Function() _now;
@@ -180,6 +185,14 @@ class MembershipPurchaseHub {
 
   /// Accounts with a purchase that waits for approval in the store.
   final Set<String> _pendingFor = {};
+
+  /// Accounts whose waiting changed in this run: what was kept is older.
+  final Set<String> _pendingHeard = {};
+  final Map<String, Future<void>> _recalled = {};
+
+  /// The account that pressed "Choose" and has not heard from the store since.
+  /// A "canceled" or "failed" without it answers the purchase that waited.
+  String? _startedFor;
 
   /// Those the store named since it was asked last.
   final Set<String> _namedWaiting = {};
@@ -227,11 +240,11 @@ class MembershipPurchaseHub {
 
   /// The person chose [offer]: the store takes over.
   Future<void> startPurchase(StoreProductRef offer) async {
-    _choseFor = account.currentUser?.id;
+    _choseFor = _startedFor = account.currentUser?.id;
     try {
       await store.startPurchase(offer);
     } on Object {
-      _choseFor = null;
+      _choseFor = _startedFor = null;
       rethrow;
     }
   }
@@ -284,6 +297,34 @@ class MembershipPurchaseHub {
   /// A purchase of the signed-in account waits for approval in the store (a
   /// parent, or a slow way to pay).
   bool get purchasePending => _pendingFor.contains(account.currentUser?.id);
+
+  /// Reads once what an earlier run of the app kept for the signed-in account.
+  /// To be awaited before plans are offered.
+  Future<void> recallPending() async {
+    final userId = account.currentUser?.id;
+    final kept = pendingStore;
+    if (userId == null || kept == null) return;
+    await (_recalled[userId] ??= _recall(kept, userId));
+  }
+
+  Future<void> _recall(PendingPurchaseStore kept, String userId) async {
+    var waits = true;
+    try {
+      waits = await kept.waits(userId);
+    } on Object {
+      // Not readable: it counts as waiting; "Refresh status" lets go.
+    }
+    if (waits && !_pendingHeard.contains(userId)) _pendingFor.add(userId);
+  }
+
+  /// True when that changed something.
+  bool _setPending(String userId, bool waits) {
+    _pendingHeard.add(userId);
+    // Without a disk the mark stands for this run of the app only.
+    (waits ? pendingStore?.note(userId) : pendingStore?.clear(userId))
+        ?.ignore();
+    return waits ? _pendingFor.add(userId) : _pendingFor.remove(userId);
+  }
 
   /// The signed-in account paid for something the server has not settled, a
   /// check that is running included: no second payment may start.
@@ -394,6 +435,8 @@ class MembershipPurchaseHub {
   Future<void> _askStore({required bool force}) async {
     final userId = account.currentUser?.id;
     if (userId == null) return;
+    await recallPending();
+    if (_disposed || account.currentUser?.id != userId) return;
     final waits = _pendingFor.contains(userId);
     if (!force && !waits) {
       final last = _storeAskedAt[userId];
@@ -424,7 +467,7 @@ class MembershipPurchaseHub {
     }
     if (waits &&
         !_namedWaiting.contains(userId) &&
-        _pendingFor.remove(userId)) {
+        _setPending(userId, false)) {
       if (account.currentUser?.id != userId) return;
       // An open page looks at [purchasePending] again.
       _emit(
@@ -511,13 +554,18 @@ class MembershipPurchaseHub {
     if (update.kind != StorePurchaseKind.purchased &&
         update.kind != StorePurchaseKind.restored) {
       if (update.kind == StorePurchaseKind.pending && userId != null) {
-        _pendingFor.add(userId);
+        _setPending(userId, true);
         _namedWaiting.add(userId);
       }
-      if (update.kind != StorePurchaseKind.pending) _choseFor = null;
+      if (update.kind != StorePurchaseKind.pending) {
+        _choseFor = null;
+        if (userId != null && _startedFor != userId) _setPending(userId, false);
+      }
+      _startedFor = null;
       _emit(MembershipPurchaseOutcome(update));
       return;
     }
+    if (update.kind == StorePurchaseKind.purchased) _startedFor = null;
     // One check at a time for one purchase, so a late answer never stands
     // against a newer one.
     final key = _keyOf(update);
@@ -605,7 +653,7 @@ class MembershipPurchaseHub {
     } on MotionPurchaseAgeRequired {
       account.invalidateMembershipCache();
       (_waitForAge[owner] ??= {}).add(key);
-      _pendingFor.remove(owner);
+      _setPending(owner, false);
       say(
         MembershipPurchaseOutcome(
           update,
@@ -641,7 +689,7 @@ class MembershipPurchaseHub {
       // Only an open right is the one that waited; an older purchase or a
       // renewal that is over is not.
       if (answer.status?.state == PurchaseState.entitled) {
-        _pendingFor.remove(owner);
+        _setPending(owner, false);
       }
     } else if (answer.lost) {
       // The server may have recorded the purchase. An answer that verified
