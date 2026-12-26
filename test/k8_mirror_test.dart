@@ -45,6 +45,20 @@ final class _MemoryChecks implements V1LessonChecks {
   );
 }
 
+/// Stands for the camera picture: a plain colour no other part of the page has.
+const _pictureColor = Color(0xFF12FE34);
+const _picture = ColoredBox(
+  key: Key('script-preview'),
+  color: _pictureColor,
+  child: SizedBox(height: 40, width: double.infinity),
+);
+
+/// What the page really paints, not what is in its tree.
+final _showsPicture = paints..rect(color: _pictureColor);
+
+void _life(WidgetTester tester, AppLifecycleState state) =>
+    tester.binding.handleAppLifecycleStateChanged(state);
+
 /// One scripted mirror per opening; [log] is shared across openings.
 final class _ScriptMirror implements MirrorCamera {
   _ScriptMirror(this.log, this.result);
@@ -60,7 +74,7 @@ final class _ScriptMirror implements MirrorCamera {
   }
 
   @override
-  Widget preview() => const SizedBox(key: Key('script-preview'), height: 40);
+  Widget preview() => _picture;
 
   @override
   Future<void> close() async {
@@ -140,7 +154,7 @@ final class _ScriptPlatform extends CameraPlatform {
   }
 
   @override
-  Widget buildPreview(int cameraId) => const SizedBox();
+  Widget buildPreview(int cameraId) => _picture;
 
   @override
   Future<void> dispose(int cameraId) async {
@@ -257,6 +271,56 @@ void main() {
       expect(find.text('24 s left'), findsOneWidget);
       await tester.pumpWidget(const SizedBox());
       expect(log, ['open', 'close', 'open', 'close']);
+    });
+
+    testWidgets('O2-078: not in front (app switcher): no camera picture, the '
+        'time stands still, the camera stays; back in front it goes on', (
+      tester,
+    ) async {
+      addTearDown(() => _life(tester, AppLifecycleState.resumed));
+      final log = <String>[];
+      await tester.pumpWidget(host(log));
+      await tester.pump(const Duration(seconds: 5));
+      final page = find.byType(MirrorHoldScreen);
+      final box = find.byKey(const Key('mirror-preview'));
+      expect(page, _showsPicture);
+      expect(find.text('25 s left'), findsOneWidget);
+      final place = tester.getRect(box);
+
+      _life(tester, AppLifecycleState.inactive);
+      await tester.pump();
+      expect(page, isNot(_showsPicture));
+      expect(tester.getRect(box), place, reason: 'nothing on the page jumps');
+      await tester.pump(const Duration(seconds: 60));
+      expect(page, isNot(_showsPicture));
+      expect(find.text('25 s left'), findsOneWidget);
+      expect(log, ['open'], reason: 'the camera is kept');
+
+      _life(tester, AppLifecycleState.resumed);
+      await tester.pump();
+      expect(page, _showsPicture);
+      expect(find.text('25 s left'), findsOneWidget);
+      await tester.pump(const Duration(seconds: 1));
+      expect(find.text('24 s left'), findsOneWidget);
+      expect(log, ['open']);
+      await tester.pumpWidget(const SizedBox());
+      expect(log, ['open', 'close']);
+    });
+
+    testWidgets('O2-078: opened while the app is not in front: covered', (
+      tester,
+    ) async {
+      addTearDown(() => _life(tester, AppLifecycleState.resumed));
+      _life(tester, AppLifecycleState.inactive);
+      await tester.pumpWidget(host(<String>[]));
+      await tester.pump(const Duration(seconds: 3));
+      expect(find.byKey(const Key('mirror-preview')), findsOneWidget);
+      expect(find.byType(MirrorHoldScreen), isNot(_showsPicture));
+      expect(find.text('30 s left'), findsOneWidget);
+      _life(tester, AppLifecycleState.resumed);
+      await tester.pump();
+      expect(find.byType(MirrorHoldScreen), _showsPicture);
+      await tester.pumpWidget(const SizedBox());
     });
 
     testWidgets('permission refused for good: says so, offers Settings', (
@@ -419,6 +483,74 @@ void main() {
       expect(platform.log.where((e) => e == 'dispose'), hasLength(1));
       expect(await _settles(awaitPendingClose()), isTrue, reason: 'released');
     });
+
+    // The system question makes the app inactive while it is open; its answer
+    // may come before the app is in front again (Android).
+    for (final (name, status) in [
+      ('yes', PermissionStatus.granted),
+      ('no', PermissionStatus.denied),
+      ('no, for good', PermissionStatus.permanentlyDenied),
+    ]) {
+      testWidgets('O2-078: the permission question answered "$name"', (
+        tester,
+      ) async {
+        addTearDown(() => _life(tester, AppLifecycleState.resumed));
+        final question = Completer<PermissionStatus>();
+        var questions = 0;
+        await tester.pumpWidget(
+          practiceHost(
+            MirrorHoldScreen(
+              title: 'Pick and fretting hand',
+              holdSeconds: 30,
+              camera: () => DeviceMirrorCamera(
+                requestPermission: () {
+                  questions++;
+                  // Refused for good, the system answers without a question.
+                  return question.future;
+                },
+              ),
+            ),
+          ),
+        );
+        await tester.pump();
+        expect(questions, 1);
+        _life(tester, AppLifecycleState.inactive);
+        await tester.pump(const Duration(seconds: 5));
+        expect(find.text('30 s left'), findsOneWidget);
+
+        question.complete(status);
+        for (var i = 0; i < 5; i++) {
+          await tester.pump();
+        }
+        final page = find.byType(MirrorHoldScreen);
+        expect(page, isNot(_showsPicture));
+        _life(tester, AppLifecycleState.resumed);
+        for (var i = 0; i < 5; i++) {
+          await tester.pump();
+        }
+        await tester.pump(const Duration(seconds: 1));
+        if (status.isGranted) {
+          expect(page, _showsPicture);
+          expect(find.text('29 s left'), findsOneWidget);
+          expect(platform.log, ['create front audio=false', 'initialize']);
+          expect(questions, 1);
+        } else {
+          expect(page, isNot(_showsPicture));
+          expect(find.text(CameraLessonCopy.denied.$1), findsOneWidget);
+          expect(find.text('30 s left'), findsOneWidget);
+          expect(platform.log, isEmpty);
+          // For good: tried again as on a return from Settings, once, and the
+          // system shows no question then. Otherwise not asked a second time.
+          expect(questions, status.isPermanentlyDenied ? 2 : 1);
+        }
+        await tester.pumpWidget(const SizedBox());
+        await tester.pump();
+        expect(
+          platform.log.where((e) => e == 'dispose'),
+          hasLength(status.isGranted ? 1 : 0),
+        );
+      });
+    }
 
     test('refused permission: no camera is created', () async {
       answer = PermissionStatus.permanentlyDenied;

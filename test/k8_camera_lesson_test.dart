@@ -128,6 +128,9 @@ void _tall(WidgetTester tester) {
   addTearDown(tester.view.reset);
 }
 
+void _life(WidgetTester tester, AppLifecycleState state) =>
+    tester.binding.handleAppLifecycleStateChanged(state);
+
 void _toBackground(WidgetTester tester) {
   for (final s in const [
     AppLifecycleState.inactive,
@@ -694,6 +697,23 @@ void main() {
         expect(find.text('2 s left'), findsOneWidget);
       },
     );
+
+    testWidgets('O2-078: not in front, the time stops at once, also right '
+        'after a reading', (tester) async {
+      final source = _ScriptSource();
+      await tester.pumpWidget(hold(source, seconds: 5));
+      await tester.pumpAndSettle();
+      await source.run(tester, 2);
+      source.push(3);
+      _life(tester, AppLifecycleState.inactive);
+      addTearDown(() => _life(tester, AppLifecycleState.resumed));
+      await tester.pump(const Duration(seconds: 30));
+      expect(find.text('3 s left'), findsOneWidget);
+      _life(tester, AppLifecycleState.resumed);
+      await source.run(tester, 1);
+      expect(find.text('2 s left'), findsOneWidget);
+      expect((source.starts, source.stops), (1, 0));
+    });
 
     testWidgets('going back as the time ends does not open a summary', (
       tester,

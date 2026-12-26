@@ -18,7 +18,9 @@ import 'package:ostinato/app/app_translation_catalog.dart';
 import 'package:ostinato/app/content.dart';
 import 'package:ostinato/app/cue_text.dart';
 import 'package:ostinato/app/design/app_scope.dart';
+import 'package:ostinato/app/app_theme.dart';
 import 'package:ostinato/app/design/ostinato_theme.dart';
+import 'package:ostinato/app/design/ostinato_tokens.dart';
 import 'package:ostinato/app/screens/review_screen.dart';
 import 'package:ostinato/app/screens/settings_copy.dart';
 import 'package:ostinato/app/screens/settings_screen.dart';
@@ -41,6 +43,28 @@ PersistedSession _summary() => PersistedSession.fromSummary(
   completedAt: DateTime(2026, 12, 23),
 );
 
+/// Android's largest text: small text doubles, larger text grows less (the
+/// system's own table for 2.0; the button's 14 becomes 26).
+class _AndroidLargest extends TextScaler {
+  const _AndroidLargest();
+  static const _from = [0.0, 8.0, 10.0, 12.0, 14.0, 18.0, 20.0, 24.0, 30.0];
+  static const _to = [0.0, 16.0, 20.0, 24.0, 26.0, 30.0, 34.0, 36.0, 38.0];
+
+  @override
+  double scale(double size) {
+    for (var i = 1; i < _from.length; i++) {
+      if (size <= _from[i]) {
+        final part = (size - _from[i - 1]) / (_from[i] - _from[i - 1]);
+        return _to[i - 1] + part * (_to[i] - _to[i - 1]);
+      }
+    }
+    return size + 8;
+  }
+
+  @override
+  double get textScaleFactor => 2;
+}
+
 void main() {
   late ContentRepository repo;
   late CueTextResolver cues;
@@ -56,8 +80,10 @@ void main() {
     String tag,
     Future<void> Function(String?)? delete, {
     String? account,
+    TextScaler? scaler,
+    double width = 420,
   }) async {
-    t.view.physicalSize = const Size(420, 6000);
+    t.view.physicalSize = Size(width, scaler == null ? 6000 : 16000);
     t.view.devicePixelRatio = 1;
     addTearDown(t.view.reset);
     await t.pumpWidget(
@@ -69,6 +95,23 @@ void main() {
           currentUserId: account,
           child: MaterialApp(
             theme: ostinatoTheme(),
+            builder: scaler == null
+                ? null
+                : (context, child) {
+                    final media = MediaQuery.of(
+                      context,
+                    ).copyWith(textScaler: scaler);
+                    return MediaQuery(
+                      data: media,
+                      child: Theme(
+                        data: OstinatoThemes.accessible(
+                          Theme.of(context),
+                          media,
+                        ),
+                        child: child!,
+                      ),
+                    );
+                  },
             locale: localeForLanguageTag(tag),
             supportedLocales: appSupportedLocales,
             localizationsDelegates: appLocalizationsDelegates,
@@ -126,6 +169,48 @@ void main() {
       expect(find.byType(SnackBar), findsOneWidget);
       expect(t.takeException(), isNull);
     });
+  }
+
+  // Every language: the longest (Italian) and the one the desk saw (English)
+  // are both in, whatever a later wording makes the longest.
+  for (final tag in supportedLanguageTags) {
+    for (final (name, scaler) in const [
+      ('Android', _AndroidLargest() as TextScaler),
+      ('twice', TextScaler.linear(2)),
+    ]) {
+      testWidgets('$tag, largest text ($name): the delete buttons keep their '
+          'words off the outline', (t) async {
+        await boot(t, tag, null, scaler: scaler, width: 360);
+        for (final f in [
+          button,
+          find.byKey(const Key('settings-progress-reset')),
+        ]) {
+          final outline = t.getRect(
+            find.descendant(of: f, matching: find.byType(Material)),
+          );
+          final words = t.getRect(
+            find.descendant(of: f, matching: find.byType(RichText)),
+          );
+          expect(words.top - outline.top, greaterThanOrEqualTo(8));
+          expect(outline.bottom - words.bottom, greaterThanOrEqualTo(8));
+          expect(words.left - outline.left, greaterThanOrEqualTo(8));
+          expect(outline.right - words.right, greaterThanOrEqualTo(8));
+          final shape =
+              t
+                      .widget<Material>(
+                        find.descendant(of: f, matching: find.byType(Material)),
+                      )
+                      .shape!
+                  as RoundedRectangleBorder;
+          expect(
+            shape.borderRadius.resolve(TextDirection.ltr).topLeft.x,
+            lessThanOrEqualTo(OstinatoRadius.xl),
+            reason: 'ends as round as the button is high cut the first line',
+          );
+        }
+        expect(t.takeException(), isNull);
+      });
+    }
   }
 
   testWidgets('a failure is said, never "deleted"', (t) async {
