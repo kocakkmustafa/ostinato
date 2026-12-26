@@ -4,6 +4,7 @@
 // the take is deleted when the app leaves the foreground. What the user sees
 // stays as in 1.0.2: the own-recording card for everyone, the setting alone
 // decides, the footer is OwnRecordingCopy.practiceFooterOn.
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
@@ -30,6 +31,7 @@ import 'package:permission_handler/permission_handler.dart';
 
 import 'support/localized_widget_ready.dart';
 import 'support/practice_host.dart';
+import 'support/pump_until.dart';
 
 const _guardFile =
     'lib/app/practice/own_recording/recorder_background_guard.dart';
@@ -67,8 +69,15 @@ final class _Memory implements V1PracticeProgress {
 final class _Pref implements OwnRecordingPreference {
   _Pref(this.value);
   final bool value;
+
+  /// The screen reads the setting after its sweep of old takes has ended.
+  final asked = Completer<void>();
   @override
-  Future<bool> read() async => value;
+  Future<bool> read() async {
+    if (!asked.isCompleted) asked.complete();
+    return value;
+  }
+
   @override
   Future<void> write(bool enabled) async {}
 }
@@ -206,6 +215,7 @@ void main() {
         requestMicrophonePermission: () async => PermissionStatus.granted,
       );
       final rec = OwnRecorder(temporaryRoot: () async => tmp)..enabled = true;
+      final setting = _Pref(true);
       await tester.pumpWidget(
         practiceHost(
           PracticeLoopScreen(
@@ -215,7 +225,7 @@ void main() {
               ),
             ),
             progress: _Memory(),
-            ownRecordingPreference: _Pref(true),
+            ownRecordingPreference: setting,
             controllerFactory: (score, tempo, criteria) =>
                 PracticeSessionController(
                   score: score,
@@ -228,6 +238,7 @@ void main() {
           ),
         ),
       );
+      await pumpUntilEvent(tester, setting.asked.future, 'the sweep');
       for (var i = 0; i < 25; i++) {
         await tester.runAsync(
           () => Future<void>.delayed(const Duration(milliseconds: 20)),
@@ -243,6 +254,9 @@ void main() {
 
       Future<void> lifecycle(AppLifecycleState s) async {
         tester.binding.handleAppLifecycleStateChanged(s);
+        // The delete has several steps and needs a frame between them: wait
+        // for its end, not for a fixed time.
+        await pumpUntilEvent(tester, rec.settled, 'the delete after $s');
         await tester.runAsync(
           () => Future<void>.delayed(const Duration(milliseconds: 50)),
         );

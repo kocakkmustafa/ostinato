@@ -41,6 +41,7 @@ import 'package:ostinato/main.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 import 'support/localized_widget_ready.dart';
+import 'support/pump_until.dart';
 import 'support/slow_disk.dart';
 import 'support/stage_root.dart';
 import 'support/ux_05f_rig.dart';
@@ -163,6 +164,8 @@ void main() {
 
   /// The visible back control, found by the name a screen reader says.
   Future<void> back(WidgetTester t, String label) async {
+    // Some pages read their files before they show anything.
+    await waitFor(t, find.byTooltip(label), what: 'a way back');
     // Headers scroll with their page, so the learner scrolls up to them.
     await t.ensureVisible(find.byTooltip(label).last);
     await t.pump();
@@ -471,12 +474,22 @@ void main() {
       records.complete(l.id);
     }
     await back(t, 'Back');
+    await pumpUntilTrue(
+      t,
+      () => shownLesson(t) != first,
+      'the stage moves to the next lesson',
+    );
     final second = shownLesson(t);
     expect(second, isNot(first));
     expect(records.records.containsKey(second), isFalse);
 
     await tap(t, find.byKey(const Key('stage-handle-setup')));
     await tap(t, find.byKey(const Key('stage-device-settings')));
+    await pumpUntilTrue(
+      t,
+      () => shownLesson(t) == first,
+      'the stage goes back after the reset',
+    );
     expect(shownLesson(t), first, reason: 'the progress was reset');
 
     // A read that fails on the way back keeps what is shown.

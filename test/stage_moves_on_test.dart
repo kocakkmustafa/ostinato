@@ -32,6 +32,7 @@ import 'package:ostinato/app/stage/stage_home_screen.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 import 'support/localized_widget_ready.dart';
+import 'support/pump_until.dart';
 import 'support/slow_disk.dart';
 import 'support/stage_root.dart';
 import 'support/ux_05f_rig.dart';
@@ -842,9 +843,15 @@ void main() {
         final done = _Records(before(firstPaid.id));
         await show(t, stage(rig, done, paid: () => paid()));
         expect(shown(t), firstPaid.id);
-        paid = () => Completer<bool>().future;
+        var asked = false;
+        paid = () {
+          asked = true;
+          return Completer<bool>().future;
+        };
         await openSettingsFromStage(t);
         await closePage(t);
+        // The stage reads its files first; the time limit starts here.
+        await pumpUntilTrue(t, () => asked, 'the membership is asked for');
         await t.pump(stagePaidCheckTimeout);
         await frames(t);
         expect(shown(t), firstPaid.id);

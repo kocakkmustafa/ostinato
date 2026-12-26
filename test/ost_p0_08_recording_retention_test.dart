@@ -2,6 +2,7 @@
 // on-device proof. The recording is temporary only; the retention flag, policy
 // and encrypted store were removed (B7). OST-024 (Ses): the practice screen
 // observes the app lifecycle for the own take (RecorderBackgroundGuard).
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
@@ -23,6 +24,7 @@ import 'package:ostinato_audio/ostinato_audio.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 import 'support/practice_host.dart';
+import 'support/pump_until.dart';
 
 AudioChunk _chunk(int n) => AudioChunk(
   samples: List<double>.filled(n, .5),
@@ -43,8 +45,14 @@ final class _Memory implements V1PracticeProgress {
 }
 
 final class _Pref implements OwnRecordingPreference {
+  /// The screen reads the setting after its sweep of old takes has ended.
+  final asked = Completer<void>();
   @override
-  Future<bool> read() async => true;
+  Future<bool> read() async {
+    if (!asked.isCompleted) asked.complete();
+    return true;
+  }
+
   @override
   Future<void> write(bool enabled) async {}
 }
@@ -197,6 +205,7 @@ void main() {
         requestMicrophonePermission: () async => PermissionStatus.granted,
       );
       final rec = recorder()..enabled = true;
+      final setting = _Pref();
       await tester.pumpWidget(
         practiceHost(
           PracticeLoopScreen(
@@ -206,7 +215,7 @@ void main() {
               ),
             ),
             progress: _Memory(),
-            ownRecordingPreference: _Pref(),
+            ownRecordingPreference: setting,
             controllerFactory: (score, tempo, criteria) =>
                 PracticeSessionController(
                   score: score,
@@ -220,6 +229,7 @@ void main() {
         ),
       );
       if (settle) {
+        await pumpUntilEvent(tester, setting.asked.future, 'the sweep');
         for (var i = 0; i < 25; i++) {
           await tester.runAsync(
             () => Future<void>.delayed(const Duration(milliseconds: 20)),
@@ -237,8 +247,15 @@ void main() {
       await tester.pumpWidget(const SizedBox());
     }
 
-    Future<void> lifecycle(WidgetTester tester, AppLifecycleState s) async {
+    Future<void> lifecycle(
+      WidgetTester tester,
+      OwnRecorder rec,
+      AppLifecycleState s,
+    ) async {
       tester.binding.handleAppLifecycleStateChanged(s);
+      // The delete has several steps and needs a frame between them: wait for
+      // its end, not for a fixed time.
+      await pumpUntilEvent(tester, rec.settled, 'the delete after $s');
       await tester.runAsync(
         () => Future<void>.delayed(const Duration(milliseconds: 50)),
       );
@@ -259,15 +276,15 @@ void main() {
           );
           // (ii) observer registered: leaving the foreground deletes the
           // take; inactive and resumed do not.
-          await lifecycle(tester, AppLifecycleState.inactive);
+          await lifecycle(tester, rec, AppLifecycleState.inactive);
           await tester.runAsync(() => _staysThere(take, 'inactive'));
-          await lifecycle(tester, AppLifecycleState.resumed);
+          await lifecycle(tester, rec, AppLifecycleState.resumed);
           await tester.runAsync(() => _staysThere(take, 'resumed'));
           expect(rec.take, isNotNull);
-          await lifecycle(tester, AppLifecycleState.paused);
+          await lifecycle(tester, rec, AppLifecycleState.paused);
           await tester.runAsync(() => _goesAway(take, 'paused'));
           expect(rec.take, isNull);
-          await lifecycle(tester, AppLifecycleState.resumed);
+          await lifecycle(tester, rec, AppLifecycleState.resumed);
         },
       );
     });
@@ -281,7 +298,7 @@ void main() {
         body: (rec, take) async {
           recRef = rec;
           takeRef = take;
-          await lifecycle(tester, AppLifecycleState.hidden);
+          await lifecycle(tester, rec, AppLifecycleState.hidden);
           await tester.runAsync(() => _goesAway(take, 'hidden'));
           expect(rec.take, isNull);
         },

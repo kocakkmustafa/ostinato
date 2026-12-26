@@ -84,7 +84,7 @@ void main() {
       TestWidgetsFlutterBinding.instance.handleAppLifecycleStateChanged(
         AppLifecycleState.paused,
       );
-      await Future<void>.delayed(const Duration(milliseconds: 150));
+      await r.settled;
       expect(take.existsSync(), isFalse);
       TestWidgetsFlutterBinding.instance.handleAppLifecycleStateChanged(
         AppLifecycleState.resumed,
