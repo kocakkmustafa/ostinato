@@ -126,30 +126,23 @@ Future<Directory> damagedCopies(Directory accountDirectory) async {
   return copies;
 }
 
-/// At every start, for the phone itself and every account on it: the damaged
-/// copies and the camera summaries of an older build leave the device backup
-/// too. Never throws; the next start tries again. One account's error does not
-/// keep the files of the others in the backup.
+/// At every start: what an older build set aside leaves the device backup too.
+/// Never throws; the next start tries again. One account's error does not keep
+/// the copies of the others in the backup.
 Future<void> settleDamagedCopies(Directory root) async {
   var ids = const <String>[];
   try {
     ids = await localAccountIds(root);
   } on Object {
-    // The files of the phone itself are still taken.
+    // The copies of the phone itself are still taken.
   }
   for (final id in [null, ...ids]) {
-    final operations = AccountDataOperations(
-      () async => accountDataDirectory(root, id),
-    );
-    for (final settle in <Future<Object> Function(Directory)>[
-      damagedCopies,
-      (_) => cameraSummaryFile(root, id),
-    ]) {
-      try {
-        await operations.run(settle);
-      } on Object {
-        // Still readable where they are.
-      }
+    try {
+      await AccountDataOperations(
+        () async => accountDataDirectory(root, id),
+      ).run(damagedCopies);
+    } on Object {
+      // Still set aside where they are.
     }
   }
 }

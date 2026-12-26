@@ -302,41 +302,6 @@ void main() {
       },
     );
 
-    // O2-116: nothing may wait for the summaries to be asked for.
-    test('summaries of an older build leave the backup at the start', () async {
-      for (final id in [_b, null]) {
-        File('${accountDataDirectory(root, id).path}/sessions.jsonl')
-          ..parent.createSync(recursive: true)
-          ..writeAsStringSync(line('$id'));
-      }
-      final moved = [
-        'camera_summaries/$_b.jsonl',
-        'camera_summaries/local.jsonl',
-      ];
-      await settleDamagedCopies(root);
-      expect(files(), moved);
-      expect((await store(_b).lastSession())!.lessonId, _b);
-      expect((await store(null).lastSession())!.lessonId, 'null');
-      await settleDamagedCopies(root); // nothing left to do
-      expect(files(), moved);
-      expect(await localAccountIds(root), [_b]);
-    });
-
-    test('summaries that cannot be moved hold nothing back', () async {
-      seedCopies([_b]);
-      File('${accountDataDirectory(root, _b).path}/sessions.jsonl')
-        ..parent.createSync(recursive: true)
-        ..writeAsStringSync(line('old'));
-      // A plain file stands where the folder of the summaries has to be.
-      File('${root.path}/camera_summaries').writeAsStringSync('x');
-      await settleDamagedCopies(root);
-      expect(files(), [
-        'accounts/$_b/sessions.jsonl',
-        'camera_summaries',
-        copy(_b),
-      ]);
-    });
-
     test('one account that fails does not hold the others back', () async {
       seedCopies([_a, _b, null]);
       // A plain file stands where the folder of the first account has to be.
