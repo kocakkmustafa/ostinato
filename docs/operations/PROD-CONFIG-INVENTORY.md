@@ -87,4 +87,4 @@ No `vars.*` name appears in any workflow (searched `.github/workflows/*.yml`, 20
 
 1. No file in the repo says which command or file gives `MOTION_SUPABASE_URL` and `MOTION_SUPABASE_PUBLISHABLE_KEY` to a release build. `docs/release/YAYIN-DUZENI.md:3` says release scripts are not in the repo. A session cannot reproduce the production build configuration from the repo alone. Not verified: how the founder's release build passes them.
 2. No list of which Supabase function secrets are set in production exists in either repo. Each "not verified" above stays so until the founder or the Supabase panel confirms it.
-3. The app pins core at `6e31d3d7` (`pubspec.yaml`, read 2026-12-26); core `main` is `a4b36c56`. The function code read here is core `main`, not necessarily what is deployed.
+3. The app pins core at `072ec321` (`pubspec.yaml`, read 2026-12-26), which is core `main` of that day. The function code read here is core `main` at `a4b36c56`; no function changed between the two. It is not necessarily what is deployed.

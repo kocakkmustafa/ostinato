@@ -251,6 +251,7 @@ void main() {
             required localAccountIds,
             membershipCache,
             sessionStorage,
+            lastConfirmationStore,
           }) => MotionAccountRuntime.initialize(
             url: _url,
             publishableKey: 'test-placeholder',
@@ -260,6 +261,7 @@ void main() {
             localAccountIds: localAccountIds,
             membershipCache: membershipCache,
             sessionStorage: sessionStorage,
+            lastConfirmationStore: lastConfirmationStore,
           ),
     );
     await _settle();

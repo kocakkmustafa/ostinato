@@ -48,8 +48,7 @@ void main() {
             find.byType(TextField).first,
             'Retained draft',
           );
-          await tester.tap(find.text('Delete Yula Lab account'));
-          await tester.pumpAndSettle();
+          await h.openDeleteDialog(tester);
           expect(find.byType(AlertDialog), findsOneWidget);
 
           if (!sameEpoch) {
@@ -103,6 +102,7 @@ void main() {
           // The actual Core request is held before cleanup or final sign-out.
           // Keyless E0->E1 must fail with real HTTP1, not a fixture timeout.
           expect(h.transport.deleteRequests.length, sameEpoch ? 1 : 0);
+          expect(h.passwordChecks, sameEpoch ? 1 : 0);
           if (sameEpoch) {
             expect(h.transport.deleteAuthorization, 'Bearer A-session1');
             expect(oldState.mounted, isTrue);

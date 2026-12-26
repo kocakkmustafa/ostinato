@@ -59,7 +59,7 @@ The app's own code (`app:lib`, excluding the generated notices file) has one `.f
 | Flow | Where | Authentication | Authorisation | Validation | Rate limit |
 |---|---|---|---|---|---|
 | Purchase and restore via the store plugin, then server verification | `app:lib/app/membership_purchase_hub.dart`, `app:lib/app/ostinato_membership_page.dart`; evidence sent by core `supabase_server_adapter.dart:28-45` | Store account on the device; Motion session for the server call | Entitlement is granted only after the server verifies with the store, never from the client; the reply is checked against user id, product and dates, `supabase_server_adapter.dart:66-90` | Server side, `core:supabase/functions/motion-verify-purchase/index.ts:60-68` | See section 2 |
-| Membership status at app start and before paid lessons | `app:lib/app/ostinato_paid_access.dart`; cache `app:lib/app/membership_record_store.dart:30` | Motion session | Server answer decides; the cached answer is kept for a limited time (`app:lib/app/motion_account_bootstrap.dart:115-119`) | Response shape checked, core `motion_account_client.dart:1068-1075` | See section 2 |
+| Membership status at app start and before paid lessons | `app:lib/app/ostinato_paid_access.dart`; cache `app:lib/app/membership_record_store.dart:108` | Motion session | Server answer decides; the cached answer is kept for a limited time (`app:lib/app/motion_account_bootstrap.dart:714`) | Response shape checked, core `motion_account_client.dart:1068-1075` | See section 2 |
 | Store-to-server notifications | Server only | Store signatures | See section 2 | see core | See section 2 |
 
 ## 5. Local storage on the device
@@ -67,9 +67,10 @@ The app's own code (`app:lib`, excluding the generated notices file) has one `.f
 | Data | Location | Protection | Pointer |
 |---|---|---|---|
 | Auth session | Keychain (iOS, accessible after first unlock, this device only) and Android Keystore-backed secure storage; an in-memory store is used when the install guard is in doubt | Platform secure storage | `app:lib/app/session/flutter_secure_value_store.dart:21-25`, `app:lib/app/session/ostinato_session_storage.dart:14-24` |
-| Android backup | Secure-storage preference files, `FlutterSharedPreferences.xml`, the camera summaries (`camera_summaries/`) and the setup results and copies of damaged files (`device_only/`) are excluded from cloud backup and device transfer | Backup rules | `app:android/app/src/main/res/xml/backup_rules.xml`, `app:android/app/src/main/res/xml/data_extraction_rules.xml` |
+| Android backup | Secure-storage preference files, `FlutterSharedPreferences.xml`, the camera summaries (`camera_summaries/`) and the setup results, the last confirmed account and copies of damaged files (`device_only/`) are excluded from cloud backup and device transfer | Backup rules | `app:android/app/src/main/res/xml/backup_rules.xml`, `app:android/app/src/main/res/xml/data_extraction_rules.xml` |
 | Age gate | File in the app support directory | Platform app sandbox; no extra encryption | `app:lib/app/age_gate_store.dart:18` |
-| Membership answer cache (answer only; no token or receipt) | File in the app support directory | App sandbox | `app:lib/app/membership_record_store.dart:30` |
+| Membership answer cache (answer only; no token or receipt) | File in the app support directory | App sandbox | `app:lib/app/membership_record_store.dart:108` |
+| Last confirmed account (account id and time only; opens nothing without that person's stored session, for seven days) | File in `device_only/` | App sandbox; excluded from device backup | `app:lib/app/membership_record_store.dart:134` |
 | Practice sessions, onboarding state | Files in the app support directory | App sandbox | `app:lib/app/session_store.dart:136`, `app:lib/app/onboarding_store.dart:29-30` |
 | Parental consent device token | File in the app support directory; the feature is closed (`ostinatoParentalConsentEnabled` in `app:lib/app/ostinato_release_policy.dart`) | App sandbox; hardening tracked internally | `app:lib/app/parental_consent/consent_token_store.dart:33` |
 | Own recording (listen to your own take) | Temporary directory; deleted on leaving and swept at next launch | Temporary storage | `app:lib/app/practice/own_recording/own_recording.dart:27`, `app:lib/main.dart:49` |

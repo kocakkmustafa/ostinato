@@ -3,6 +3,8 @@ import 'dart:convert';
 import 'dart:io';
 
 // Disposable stage fixture uses root-selected cached http1.6.0, no network.
+import 'package:flutter/material.dart' show AlertDialog, TextField;
+import 'package:flutter_test/flutter_test.dart' show WidgetTester, find;
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:motion_account/motion_account.dart';
@@ -20,6 +22,7 @@ const bobUuid = '00000000-0000-4000-8000-000000000002';
 Map<String, Object> _user(String id) => {
   'id': id,
   'aud': 'authenticated',
+  'email': 'local-fixture@example.invalid',
   'created_at': '2026-09-24T00:00:00Z',
   'app_metadata': <String, Object>{},
 };
@@ -240,6 +243,9 @@ final class AccountDeleteFixture {
   final Directory root;
   final AccountDeleteTransport transport;
   final bool _ownsRoot;
+
+  /// Password checks of the deletion dialog that reached the server (O2-116).
+  int passwordChecks = 0;
   int coreDeleteCalls = 0;
   int coreDeletesSettled = 0;
   final List<(String, String?, MotionIdentityPhase)> confirmedEntries = [];
@@ -353,6 +359,27 @@ final class AccountDeleteFixture {
     ownership: ownership,
     pageOwnership: ownership.capturePage(),
   );
+
+  /// Opens the deletion dialog and enters a password. Core checks it with a
+  /// sign-in of its own, apart from [client]; that request is answered here too.
+  Future<void> openDeleteDialog(WidgetTester tester) async {
+    await http.runWithClient(
+      () => tester.tap(find.text('Delete Yula Lab account')),
+      () => MockClient((request) {
+        if (request.url.path.endsWith('/token')) ++passwordChecks;
+        return transport.handle(request);
+      }),
+    );
+    await tester.pumpAndSettle();
+    await tester.enterText(
+      find.descendant(
+        of: find.byType(AlertDialog),
+        matching: find.byType(TextField),
+      ),
+      'aaaaaaaa',
+    );
+    await tester.pump();
+  }
 
   Future<void> replace(String id, String token) async {
     await client.auth.setInitialSession(_session(id, token));

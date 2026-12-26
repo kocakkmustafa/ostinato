@@ -37,6 +37,7 @@ void main() {
         required Future<Iterable<String>> Function() localAccountIds,
         MotionMembershipCache? membershipCache,
         LocalStorage? sessionStorage,
+        MotionLastConfirmationStore? lastConfirmationStore,
       }) {
         calls.add({
           'app': app,
@@ -80,6 +81,7 @@ void main() {
       required Future<Iterable<String>> Function() localAccountIds,
       MotionMembershipCache? membershipCache,
       LocalStorage? sessionStorage,
+      MotionLastConfirmationStore? lastConfirmationStore,
     }) {
       given = sessionStorage;
       throw StateError('stop: runtime is not started in this test');
