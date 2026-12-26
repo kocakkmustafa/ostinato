@@ -77,6 +77,7 @@ class PracticeAudioArbiterTest {
     var releases = 0
     var startThrows = false
     var releaseThrows = false
+    override var onLost: (() -> Unit)? = null
     override fun start() {
       ++starts
       if (startThrows) throw IllegalStateException("start")
@@ -1529,6 +1530,26 @@ class PracticeAudioArbiterTest {
     h.work.hardwareOne(); h.work.mainAll()
     assertEquals(1, h.output.releases)
     assertEquals(true, h.state(owner)["allClear"])
+
+    // Focus lost or headphones unplugged: closed without a word from Dart.
+    val third = h.reserve(owner, a, "output")
+    val looping = OutputReply().also {
+      h.arbiter.startOutput(owner, owner.ownerToken, owner.engineGeneration,
+        h.state(owner)["contextGeneration"] as Long, a,
+        third["leaseGeneration"] as Long, id, it)
+    }
+    h.work.hardwareOne(); h.work.mainAll()
+    assertEquals(listOf("playing"), looping.calls)
+    val lost = h.output.onLost!!
+    lost(); h.work.mainAll()
+    assertEquals("closing", h.state(owner)["outputPhase"])
+    h.work.hardwareOne(); h.work.mainAll()
+    assertEquals(2, h.output.releases)
+    assertEquals(true, h.state(owner)["allClear"])
+    // A late word about it closes nothing newer.
+    h.reserve(owner, b, "output")
+    lost(); h.work.mainAll()
+    assertEquals("reserved", h.state(owner)["outputPhase"])
   }
 
   @Test fun unapprovedOutputHasNoPortAndNoPlaybackReceipt() {

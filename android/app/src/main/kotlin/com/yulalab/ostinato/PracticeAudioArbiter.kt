@@ -59,6 +59,11 @@ internal class PracticeAudioArbiter(
     fun stop()
     /** Must also abandon the same audio-focus request; throw if either release fails. */
     fun release()
+    /** Called when the system takes the sound away (focus lost, headphones
+     * unplugged). Set before [start]; a port that cannot tell ignores it. */
+    var onLost: (() -> Unit)?
+      get() = null
+      set(value) {}
   }
   interface Reply {
     fun success(value: Map<String, Any?>)
@@ -380,6 +385,12 @@ internal class PracticeAudioArbiter(
             held.contextGeneration == contextGeneration
         }
         if (mayStart) {
+          // O2-072: a sound without an end does not outlive its headphones.
+          created.onLost = {
+            work.main {
+              synchronized(gate) { if (lease === held) requestOutputCloseLocked(held) }
+            }
+          }
           created.start()
           started = true
         }

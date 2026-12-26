@@ -43,7 +43,6 @@ final class StageMetronome extends ChangeNotifier {
   /// The stage's way to the speaker; null without an audio root.
   final ReferencePlaybackPort? Function() _port;
   Timer? _retune;
-  bool _restarting = false;
   bool _disposed = false;
 
   /// The beats seen. The sound starts a moment before its receipt arrives, so
@@ -52,8 +51,14 @@ final class StageMetronome extends ChangeNotifier {
   MetronomeBeatState? _beat;
 
   bool get _mine => _listen.tag == metronomeTag;
-  bool get on => _restarting || _mine && _listen.busy;
-  bool get failed => _mine && _listen.state == ReferenceListenState.unavailable;
+  bool get on => _mine && _listen.busy;
+
+  /// The last try of this lesson was refused.
+  bool get failed =>
+      _mine &&
+      identical(_asked, _run) &&
+      _listen.state == ReferenceListenState.unavailable;
+  PracticeSessionController? _asked;
 
   /// The microphone is about to listen: nothing may sound.
   bool get blocked => _listen.microphoneStarting;
@@ -73,12 +78,24 @@ final class StageMetronome extends ChangeNotifier {
     final run = _run;
     if (run == null) return;
     if (run.freeTempo) {
-      _freeBpm = (_freeBpm + by).clamp(kMetronomeMinBpm, kMetronomeMaxBpm);
+      _freeBpm = _stepped(run, by);
       _runChanged();
     } else {
       run.tempo = run.tempo.stepped(by);
     }
   }
+
+  /// False at the end of the range, and while a run holds its settings.
+  bool canStep(int by) {
+    final run = _run;
+    return run != null &&
+        (run.freeTempo || run.canEditSettings) &&
+        _stepped(run, by) != bpm;
+  }
+
+  int _stepped(PracticeSessionController run, int by) => run.freeTempo
+      ? (_freeBpm + by).clamp(kMetronomeMinBpm, kMetronomeMaxBpm)
+      : run.tempo.stepped(by).bpm;
 
   /// The lesson on the stage; another one ends the sound.
   void attach(PracticeSessionController run) {
@@ -94,7 +111,6 @@ final class StageMetronome extends ChangeNotifier {
   void stop() {
     _retune?.cancel();
     if (!on) return;
-    _restarting = false;
     unawaited(_listen.stop());
     _notify();
   }
@@ -102,6 +118,7 @@ final class StageMetronome extends ChangeNotifier {
   Future<void> _play() async {
     final run = _run;
     if (run == null) return;
+    _asked = run;
     final tempo = _playedBpm = bpm;
     final spacing = run.score.clicksFrom(0)?.spacingOf(0) ?? ClickBars.quarter;
     await _listen.playClip(
@@ -127,12 +144,8 @@ final class StageMetronome extends ChangeNotifier {
     _notify();
     if (!on || bpm == _playedBpm) return;
     _retune?.cancel();
-    _retune = Timer(const Duration(milliseconds: 250), () async {
-      if (_disposed || !on || bpm == _playedBpm) return;
-      _restarting = true;
-      await _play();
-      _restarting = false;
-      _follow();
+    _retune = Timer(const Duration(milliseconds: 250), () {
+      if (!_disposed && on && bpm != _playedBpm) unawaited(_play());
     });
   }
 
@@ -185,7 +198,7 @@ final class StageMetronome extends ChangeNotifier {
 }
 
 /// Starts and stops it.
-class StageMetronomeToggle extends StatelessWidget {
+class StageMetronomeToggle extends StatefulWidget {
   const StageMetronomeToggle({
     super.key,
     required this.metronome,
@@ -201,10 +214,33 @@ class StageMetronomeToggle extends StatelessWidget {
   final bool short;
 
   @override
+  State<StageMetronomeToggle> createState() => _StageMetronomeToggleState();
+}
+
+class _StageMetronomeToggleState extends State<StageMetronomeToggle> {
+  @override
+  void initState() {
+    super.initState();
+    if (!widget.metronome.on) return;
+    // It came here while it sounds (Tools opened or closed): Stop is in view.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      for (final edge in const [
+        ScrollPositionAlignmentPolicy.keepVisibleAtEnd,
+        ScrollPositionAlignmentPolicy.keepVisibleAtStart,
+      ]) {
+        if (mounted) {
+          unawaited(Scrollable.ensureVisible(context, alignmentPolicy: edge));
+        }
+      }
+    });
+  }
+
+  @override
   Widget build(BuildContext context) => ListenableBuilder(
-    listenable: metronome,
+    listenable: widget.metronome,
     builder: (context, _) {
-      final m = metronome;
+      final m = widget.metronome;
+      final short = widget.short;
       final words = uiText(
         context,
         m.on ? StageMetronomeCopy.stop : StageMetronomeCopy.start,
@@ -215,7 +251,8 @@ class StageMetronomeToggle extends StatelessWidget {
           minimumSize: const Size(48, 48),
           padding: short ? EdgeInsets.zero : null,
         ),
-        onPressed: m.beatsPerBar == null || !m.on && (!enabled || m.blocked)
+        onPressed:
+            m.beatsPerBar == null || !m.on && (!widget.enabled || m.blocked)
             ? null
             : m.toggle,
         icon: Icon(m.on ? Icons.stop : Icons.play_arrow),
@@ -267,7 +304,7 @@ class StageMetronomeBar extends StatelessWidget {
                     IconButton(
                       key: const Key('stage-metronome-slower'),
                       tooltip: localized(context, 'Slower', 'Daha yavaş'),
-                      onPressed: () => m.step(-5),
+                      onPressed: m.canStep(-5) ? () => m.step(-5) : null,
                       icon: const Icon(Icons.remove),
                     ),
                     Text(
@@ -278,7 +315,7 @@ class StageMetronomeBar extends StatelessWidget {
                     IconButton(
                       key: const Key('stage-metronome-faster'),
                       tooltip: localized(context, 'Faster', 'Daha hızlı'),
-                      onPressed: () => m.step(5),
+                      onPressed: m.canStep(5) ? () => m.step(5) : null,
                       icon: const Icon(Icons.add),
                     ),
                   ],

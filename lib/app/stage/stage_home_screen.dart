@@ -1428,10 +1428,16 @@ class _StageHomeScreenState extends State<StageHomeScreen>
     // which would scroll it out of reach.
     final short = height <= 700;
     final under = large && !short;
-    final metronome = StageMetronomeBar(
-      metronome: _metronome,
-      enabled: !_busy,
-      toggle: !short,
+    // Its own node: the band is a live region, and the beats would have it
+    // read out again on every click.
+    final metronome = Semantics(
+      container: true,
+      explicitChildNodes: true,
+      child: StageMetronomeBar(
+        metronome: _metronome,
+        enabled: !_busy,
+        toggle: !short,
+      ),
     );
     Widget besideToggle(Widget child) => Row(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -1752,9 +1758,10 @@ class _StageHomeScreenState extends State<StageHomeScreen>
   Widget build(BuildContext context) {
     final palette = OstinatoPalette.of(context);
     // The metronome never sounds without its Stop on the stage.
-    if (_metronome.on && !_micOff && !_shelfOpen) {
+    bool noStop() => _layers.isOpen || !_micOff && !_shelfOpen;
+    if (_metronome.on && noStop()) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (mounted && !_micOff && !_shelfOpen) _metronome.stop();
+        if (mounted && noStop()) _metronome.stop();
       });
     }
     return PopScope(

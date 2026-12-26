@@ -104,16 +104,17 @@ final class ReferenceListenController extends ChangeNotifier {
     bool loop = false,
   }) async {
     if (microphoneStarting) return;
-    final stopped = stop();
-    final asked = _epoch;
-    await stopped;
-    // While the last sound closed, another tap or the microphone came first.
-    if (asked != _epoch || microphoneStarting) return;
-    final epoch = ++_epoch;
+    unawaited(_halt());
+    final epoch = _epoch;
     this.bpm = bpm;
     this.tag = tag;
     if (port == null) return _set(ReferenceListenState.unavailable);
     _set(ReferenceListenState.preparing);
+    // One sound at a time in native too: the last one is still opening or
+    // closing after a quick tap, and it would refuse this one.
+    if (_native case final busy?) await busy;
+    if (epoch != _epoch) return;
+    if (microphoneStarting) return _set(ReferenceListenState.idle);
     try {
       final clip = await render();
       if (epoch != _epoch) return;
@@ -125,11 +126,8 @@ final class ReferenceListenController extends ChangeNotifier {
           ? await looping!.stageLoop(clip.samples, clip.sampleRate)
           : await port.stage(clip.samples, clip.sampleRate);
       if (epoch != _epoch) return;
-      final ticket = id == null ? null : await port.open(id);
-      if (epoch != _epoch) {
-        if (ticket != null) await port.release(ticket);
-        return;
-      }
+      final ticket = id == null ? null : await _open(port, id, epoch);
+      if (epoch != _epoch) return;
       if (ticket == null) return _set(ReferenceListenState.unavailable);
       _port = port;
       _ticket = ticket;
@@ -164,24 +162,51 @@ final class ReferenceListenController extends ChangeNotifier {
     });
   }
 
+  /// The open or close that native still works on. Never fails.
+  Future<void>? _native;
+  Future<void> _working(Future<void> work) {
+    late final Future<void> busy;
+    return _native = busy = work.catchError((Object _) {}).whenComplete(() {
+      if (identical(_native, busy)) _native = null;
+    });
+  }
+
+  /// Opens [id]; one that nobody waits for any more is released at once.
+  Future<PracticeAudioTicket?> _open(
+    ReferencePlaybackPort port,
+    String id,
+    int epoch,
+  ) {
+    final opening = port.open(id);
+    unawaited(
+      _working(
+        opening.then<void>((ticket) async {
+          if (ticket != null && epoch != _epoch) await port.release(ticket);
+        }),
+      ),
+    );
+    return opening;
+  }
+
   /// Stops and releases; completes once the release was requested.
-  Future<void> stop() async {
+  Future<void> stop() {
+    final released = _halt();
+    if (state != ReferenceListenState.unavailable) {
+      _set(ReferenceListenState.idle);
+    }
+    return released;
+  }
+
+  Future<void> _halt() async {
     ++_epoch;
     _ended?.cancel();
     _ended = null;
     final port = _port, ticket = _ticket;
     _port = null;
     _ticket = null;
-    if (state != ReferenceListenState.unavailable) {
-      _set(ReferenceListenState.idle);
-    }
-    if (port != null && ticket != null) {
-      try {
-        await port.release(ticket);
-      } on Object {
-        // The audio root keeps an unconfirmed close sticky on its own.
-      }
-    }
+    if (port == null || ticket == null) return;
+    // The audio root keeps an unconfirmed close sticky on its own.
+    await _working(Future<void>.sync(() => port.release(ticket)));
   }
 
   void _set(ReferenceListenState next) {

@@ -65,6 +65,9 @@ final class _Native {
   final staged = <Map<Object?, Object?>>[];
   int stops = 0;
   bool refuse = false;
+
+  /// How long opening and closing take.
+  Duration slow = Duration.zero;
   int _context = 0, _revision = 0, _leases = 0;
   Map<String, Object?>? _lease;
   bool get playing => _playing;
@@ -122,6 +125,8 @@ final class _Native {
           'snapshot': _state(),
         };
       case 'stageReference':
+        // Both platforms refuse a new clip while one is opening or closing.
+        if (_lease != null) throw PlatformException(code: 'audio_busy');
         staged.add(args);
         return {'assetId': 'ref-${staged.length}'};
       case 'reserve':
@@ -129,10 +134,12 @@ final class _Native {
         _lease = {'leaseId': args['leaseId'], 'leaseGeneration': ++_leases};
         return {..._lease!, 'status': 'reserved', 'stateRevision': ++_revision};
       case 'startOutput':
+        if (slow > Duration.zero) await Future<void>.delayed(slow);
         if (refuse) throw PlatformException(code: 'output_failed');
         _playing = true;
         return {..._lease!, 'status': 'playing', 'stateRevision': ++_revision};
       case 'closeAll':
+        if (slow > Duration.zero) await Future<void>.delayed(slow);
         ++stops;
         closeByItself();
         return {'status': 'closed', 'snapshot': _state()};
@@ -391,6 +398,90 @@ void main() {
     await tapToggle(t);
     expect(line, findsNothing);
     expect(native.playing, isTrue);
+  });
+
+  _case('quick taps on a slow phone: no refusal, the last tap counts', (
+    t,
+  ) async {
+    final (native, _) = await _declined(t);
+    native.slow = const Duration(milliseconds: 250);
+    final button = find.byKey(_button);
+    final line = find.byKey(const Key('stage-metronome-unavailable'));
+    // Start, Stop, Start while it opens; then Stop, Start while it closes.
+    for (final gap in [40, 40, 900, 40, 1500]) {
+      await t.tap(button);
+      await t.pump(Duration(milliseconds: gap));
+      expect(line, findsNothing);
+    }
+    expect(native.playing, isTrue);
+    // Tempo taps that fall into the restart of the one before.
+    for (var i = 0; i < 4; i++) {
+      await t.tap(find.byKey(const Key('stage-metronome-slower')));
+      await t.pump(const Duration(milliseconds: 300));
+      expect(find.text('Stop the metronome'), findsOneWidget);
+    }
+    await _settle(t, 40);
+    expect(line, findsNothing);
+    expect(native.playing, isTrue);
+    native.slow = Duration.zero;
+    await tapToggle(t);
+    expect(native.playing, isFalse);
+  });
+
+  _case('an open layer ends it: its Stop is behind the layer', (t) async {
+    final (native, _) = await _declined(t);
+    await tapToggle(t);
+    expect(native.playing, isTrue);
+    await t.tap(find.byKey(const Key('stage-handle-setup')));
+    await _settle(t);
+    expect(native.playing, isFalse);
+  });
+
+  _case('the live region of the card keeps still while it plays', (t) async {
+    final handle = t.ensureSemantics();
+    await _declined(t);
+    final card = find.bySemanticsLabel(RegExp('^Listening is off'));
+    final before = t.getSemantics(card.first).label;
+    await tapToggle(t);
+    for (var i = 0; i < 6; i++) {
+      final node = t.getSemantics(card.first);
+      expect(node.label, before);
+      expect(node.label, isNot(contains('Beat')));
+      await t.pump(const Duration(milliseconds: 400));
+    }
+    handle.dispose();
+  });
+
+  _case('Tools opened while it plays: Stop is in view, also on its side', (
+    t,
+  ) async {
+    final (native, _) = await _declined(t, size: const Size(844, 390));
+    final button = find.byKey(_button);
+    await t.ensureVisible(button);
+    await t.pump();
+    await tapToggle(t);
+    expect(native.playing, isTrue);
+    final tools = find.byKey(const Key('stage-shelf-toggle'));
+    await t.ensureVisible(tools);
+    await t.pump();
+    await t.tap(tools);
+    await _settle(t);
+    expect(button.hitTestable(), findsOneWidget);
+    await tapToggle(t);
+    expect(native.playing, isFalse);
+  });
+
+  _case('at the end of the tempo range the button says so', (t) async {
+    final (_, rig) = await _declined(t);
+    await tapToggle(t);
+    final faster = find.byKey(const Key('stage-metronome-faster'));
+    final run = rig.controller!;
+    run.tempo = run.tempo.withBpm(300);
+    await _settle(t);
+    expect(t.widget<IconButton>(faster).onPressed, isNull);
+    await t.tap(find.byKey(const Key('stage-metronome-slower')));
+    await _settle(t);
+    expect(t.widget<IconButton>(faster).onPressed, isNotNull);
   });
 
   _case('the background ends it', (t) async {
