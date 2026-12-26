@@ -289,9 +289,9 @@ abstract final class VoiceDrillCopy {
   );
   static const UiCopy _joinsBetweenPhrasesBreak = (
     'The join between two phrases keeps breaking. '
-        'The breath points are marked, but the end of the first phrase is not secure yet.',
+        'The breath points are marked, but the end of the first phrase is not secure.',
     'İki cümlenin birleştiği yer hep kopuyor. '
-        'Nefes noktaları işaretli, ama ilk cümlenin sonu henüz sağlam değil.',
+        'Nefes noktaları işaretli, ama ilk cümlenin sonu sağlam değil.',
   );
 
   /// The situations of `situations.rs`, by their key.

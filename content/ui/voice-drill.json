@@ -368,8 +368,8 @@
     },
     {
       "id": "joins_between_phrases_break",
-      "en": "The join between two phrases keeps breaking. The breath points are marked, but the end of the first phrase is not secure yet.",
-      "tr": "İki cümlenin birleştiği yer hep kopuyor. Nefes noktaları işaretli, ama ilk cümlenin sonu henüz sağlam değil."
+      "en": "The join between two phrases keeps breaking. The breath points are marked, but the end of the first phrase is not secure.",
+      "tr": "İki cümlenin birleştiği yer hep kopuyor. Nefes noktaları işaretli, ama ilk cümlenin sonu sağlam değil."
     },
     {
       "id": "sing_on",
