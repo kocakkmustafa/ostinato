@@ -59,14 +59,14 @@
   ],
   "commonErrors": [
     {
-      "error": { "en": "Different note, M3 a semitone low.", "tr": "Farklı nota: B3 yarım ses alçak." },
+      "error": { "en": "Different note, M3 a half step low.", "tr": "Farklı nota: B3 yarım ses alçak." },
       "fix": {
-        "en": "That is a minor third. Aim mi brighter: do-re-mi, two whole steps.",
-        "tr": "Bu küçük üçlü olur. Mi'yi daha parlak hedefle: do-re-mi, iki tam ses."
+        "en": "That is a minor third, a half step smaller than M3. Aim mi a little higher: do-re-mi, two whole steps.",
+        "tr": "Bu küçük üçlü olur; B3'ten yarım ses küçüktür. Mi'yi biraz daha yüksek hedefle: do-re-mi, iki tam ses."
       }
     },
     {
-      "error": { "en": "Different note, M2 a semitone low.", "tr": "Farklı nota: B2 yarım ses alçak." },
+      "error": { "en": "Different note, M2 a half step low.", "tr": "Farklı nota: B2 yarım ses alçak." },
       "fix": {
         "en": "Re is a whole step above do; open the step a little more.",
         "tr": "Re, do'nun bir tam ses üstündedir; adımı biraz daha aç."

@@ -60,8 +60,8 @@
   "commonErrors": [
     {
       "error": {
-        "en": "Different answer: the top number was read as the note value.",
-        "tr": "Farklı cevap: üstteki sayı nota değeri sanıldı."
+        "en": "Different answer: the number of beats in a 4/4 bar got mixed up.",
+        "tr": "Farklı cevap: 4/4'lük bir ölçüdeki vuruş sayısı karıştırıldı."
       },
       "fix": {
         "en": "Top number: how many beats. Bottom number: which note gets the beat.",
@@ -84,8 +84,8 @@
     }
   ],
   "adaptation": {
-    "en": "Clap bar 1 alone until it passes, then add one bar at a time.",
-    "tr": "Önce yalnız 1. ölçüyü alkışla; geçince ölçüleri birer birer ekle."
+    "en": "Clap bar 1 alone until it feels steady, then add one bar at a time.",
+    "tr": "Önce yalnız 1. ölçüyü alkışla; düzenli gelince ölçüleri birer birer ekle."
   },
   "minutes": 10,
   "expertPending": true

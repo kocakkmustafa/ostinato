@@ -60,10 +60,10 @@
   ],
   "commonErrors": [
     {
-      "error": { "en": "Different note, mi a semitone low.", "tr": "Farklı nota: mi yarım ses alçak." },
+      "error": { "en": "Different note, mi a half step low.", "tr": "Farklı nota: mi yarım ses alçak." },
       "fix": {
-        "en": "That is a minor third. Think do-re-mi upward and land on the third step.",
-        "tr": "Bu küçük üçlü olur. İçinden do-re-mi diye çık ve üçüncü basamağa otur."
+        "en": "Mi is two whole steps above do. Think do-re-mi upward and land on the third step.",
+        "tr": "Mi, do'nun iki tam ses üstündedir. İçinden do-re-mi diye çık ve üçüncü basamağa otur."
       }
     },
     {

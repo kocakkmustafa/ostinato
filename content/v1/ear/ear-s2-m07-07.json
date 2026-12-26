@@ -85,8 +85,8 @@
         "tr": "Farklı cevap: bağ unutuldu."
       },
       "fix": {
-        "en": "If a sound with no new attack crosses the bar line, or no single note button has its length, write it with a tie.",
-        "tr": "Yeni bir ses başlamadan süren ses ölçü çizgisini aşıyorsa ya da uzunluğu tek bir nota düğmesinde yoksa onu bağla yaz."
+        "en": "If a sound with no new attack goes on across the bar line, or through beat 3, write it with a tie: one note up to that point and one note from it.",
+        "tr": "Yeni bir ses başlamadan süren ses ölçü çizgisini aşıyorsa ya da 3. vuruş boyunca devam ediyorsa onu bağla yaz: o noktaya kadar bir nota, o noktadan sonra bir nota."
       }
     },
     {
@@ -101,8 +101,8 @@
     }
   ],
   "adaptation": {
-    "en": "Write one note at a time; where a sound lasts on, add the tie before the next note.",
-    "tr": "Notaları teker teker yaz; ses sürüp gidiyorsa sonraki notadan önce bağı ekle."
+    "en": "Write one note at a time; where a sound goes on through beat 3 or across the bar line, add the tie before the next note.",
+    "tr": "Notaları teker teker yaz; ses 3. vuruş boyunca ya da ölçü çizgisini aşarak sürüyorsa sonraki notadan önce bağı ekle."
   },
   "minutes": 9,
   "expertPending": true

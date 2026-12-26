@@ -53,8 +53,8 @@
     {
       "error": { "en": "Correct, but early after the half note.", "tr": "Doğru, ama ikilikten sonra erken." },
       "fix": {
-        "en": "Say 'two' out loud on the second beat of the half note before you clap again.",
-        "tr": "Yeniden alkışlamadan önce ikiliğin ikinci vuruşunda sesli olarak 'iki' de."
+        "en": "The half note starts on beat 2. Say 'three' out loud on its second beat, then clap on 'four'.",
+        "tr": "İkilik 2. vuruşta başlar. İkiliğin ikinci vuruşunda sesli olarak 'üç' de, sonra 'dört'te alkışla."
       }
     },
     {

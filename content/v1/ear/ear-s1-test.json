@@ -235,8 +235,8 @@
     }
   ],
   "adaptation": {
-    "en": "For a part that did not pass, redo its module checkpoint or the speed check, then retake only that part.",
-    "tr": "Geçmeyen bölüm için ilgili modülün geçiş dersini ya da hız kontrolünü tekrarla, sonra yalnız o bölümü yeniden dene."
+    "en": "For a part that did not pass, redo its module checkpoint or the speed check, then retake only that part. For the 'Same or different?' set, redo the lesson 'Same or different?'.",
+    "tr": "Geçmeyen bölüm için ilgili modülün geçiş dersini ya da hız kontrolünü tekrarla, sonra yalnız o bölümü yeniden dene. 'Aynı mı farklı mı?' seti için 'Aynı mı farklı mı?' dersini tekrarla."
   },
   "minutes": 15,
   "expertPending": true

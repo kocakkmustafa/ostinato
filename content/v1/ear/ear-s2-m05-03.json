@@ -59,7 +59,7 @@
   ],
   "commonErrors": [
     {
-      "error": { "en": "Different note, ti a semitone low.", "tr": "Farklı nota: si yarım ses alçak." },
+      "error": { "en": "Different note, ti a half step low.", "tr": "Farklı nota: si yarım ses alçak." },
       "fix": {
         "en": "Ti is a half step below do; aim it close to the top do.",
         "tr": "Si, do'nun yarım ses altındadır; onu üstteki do'ya yakın hedefle."

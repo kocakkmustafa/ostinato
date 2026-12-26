@@ -67,7 +67,7 @@
       }
     },
     {
-      "error": { "en": "Different note, fa a semitone high.", "tr": "Farklı nota: fa yarım ses yüksek." },
+      "error": { "en": "Different note, fa a half step high.", "tr": "Farklı nota: fa yarım ses yüksek." },
       "fix": {
         "en": "Mi to fa is a half step; sing mi in your head, then go just above it.",
         "tr": "Mi–fa yarım sestir; mi'yi içinden söyle, sonra onun hemen üstüne çık."

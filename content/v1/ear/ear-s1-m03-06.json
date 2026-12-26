@@ -53,8 +53,8 @@
     {
       "error": { "en": "Correct, but early after the half note.", "tr": "Doğru, ama ikilikten sonra erken." },
       "fix": {
-        "en": "Say 'two' out loud on the second beat of the half note before you clap again.",
-        "tr": "Yeniden alkışlamadan önce ikiliğin ikinci vuruşunda sesli olarak 'iki' de."
+        "en": "Count the bar out loud. The half note lasts two beats; let both finish before you clap again.",
+        "tr": "Ölçüyü sesli say. İkilik iki vuruş sürer; yeniden alkışlamadan önce ikisi de bitsin."
       }
     },
     {

@@ -56,8 +56,8 @@
     {
       "error": { "en": "Correct, but early at ♩=60.", "tr": "Doğru, ama ♩=60'ta erken." },
       "fix": {
-        "en": "Slow tempos invite rushing. Count '1-and' inside each beat and clap on the number.",
-        "tr": "Yavaş tempo acele ettirir. Her vuruşun içinde '1-ve' say ve sayıda alkışla."
+        "en": "Slow tempos invite rushing. Count '1 and 2 and 3 and 4 and' evenly: each number falls on a click, each 'and' halfway to the next one. Clap only on the numbers.",
+        "tr": "Yavaş tempo acele ettirir. '1 ve 2 ve 3 ve 4 ve' diye eşit aralıklarla say: her sayı bir kliğe, her 've' iki kliğin tam ortasına gelir. Yalnız sayılarda alkışla."
       }
     },
     {

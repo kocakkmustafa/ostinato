@@ -344,16 +344,16 @@
   "commonErrors": [
     {
       "error": {
-        "en": "The app missed more than one note in five: the component was not scored.",
-        "tr": "Uygulama notaların beşte birinden fazlasını kaçırdı: bileşen puanlanmadı."
+        "en": "The app missed more than one clap in five: the clapped rhythm was not scored.",
+        "tr": "Uygulama alkışların beşte birinden fazlasını kaçırdı: alkışlanan ritim puanlanmadı."
       },
       "fix": {
-        "en": "Check the room: less noise, phone at arm's length, headphones for the drone and click. Then repeat only this component.",
-        "tr": "Ortamı kontrol et: daha az gürültü, telefon kol mesafesinde, dron ve klik için kulaklık. Sonra yalnız bu bileşeni tekrarla."
+        "en": "Check the room: less noise, clap closer to the phone, headphones for the click. Then repeat only this component.",
+        "tr": "Ortamı kontrol et: daha az gürültü, telefona daha yakın alkış, klik için kulaklık. Sonra yalnız bu bileşeni tekrarla."
       }
     },
     {
-      "error": { "en": "Different note, ti a semitone low.", "tr": "Farklı nota: si yarım ses alçak." },
+      "error": { "en": "Different note, ti a half step low.", "tr": "Farklı nota: si yarım ses alçak." },
       "fix": {
         "en": "Ti is a half step below do; aim it close to the top do.",
         "tr": "Si, do'nun yarım ses altındadır; onu üstteki do'ya yakın hedefle."

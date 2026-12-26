@@ -57,14 +57,14 @@
   ],
   "commonErrors": [
     {
-      "error": { "en": "Different note, top do a semitone low.", "tr": "Farklı nota: üst do yarım ses alçak." },
+      "error": { "en": "Different note, top do a half step low.", "tr": "Farklı nota: üst do yarım ses alçak." },
       "fix": {
         "en": "You landed on ti. Think of it as the same do, higher, and go a little further.",
         "tr": "Si'ye konmuşsun. Onu aynı do'nun yükseği gibi düşün ve biraz daha çık."
       }
     },
     {
-      "error": { "en": "Different note, mi a semitone low.", "tr": "Farklı nota: mi yarım ses alçak." },
+      "error": { "en": "Different note, mi a half step low.", "tr": "Farklı nota: mi yarım ses alçak." },
       "fix": {
         "en": "That makes the arpeggio minor. Brighten mi: do-re-mi, two whole steps.",
         "tr": "Bu, arpeji minör yapar. Mi'yi parlat: do-re-mi, iki tam ses."

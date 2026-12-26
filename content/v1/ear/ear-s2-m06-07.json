@@ -100,18 +100,18 @@
     },
     {
       "error": {
-        "en": "Different note, M3 a semitone low.",
+        "en": "Different note, M3 a half step low.",
         "tr": "Farklı nota: B3 yarım ses alçak."
       },
       "fix": {
-        "en": "Think do-re-mi and aim mi a little brighter.",
-        "tr": "İçinden do-re-mi de ve mi'yi biraz daha parlak hedefle."
+        "en": "Think do-re-mi and aim mi a little higher.",
+        "tr": "İçinden do-re-mi de ve mi'yi biraz daha yüksek hedefle."
       }
     }
   ],
   "adaptation": {
-    "en": "Rest between the recognition questions and the singing tasks if you need to.",
-    "tr": "İhtiyacın olursa tanıma soruları ile söyleme görevleri arasında dinlen."
+    "en": "Redo 'Hearing M2 and M3', 'Hearing P5 and P8' or 'Mixed recognition' for the intervals that did not pass, then come back. Rest between the two parts if you need to.",
+    "tr": "Geçmeyen aralıklar için 'B2 ve B3'ü duymak', 'T5 ve T8'i duymak' ya da 'Karışık tanıma' dersini tekrarla, sonra geri dön. İhtiyacın olursa iki bölüm arasında dinlen."
   },
   "minutes": 15,
   "expertPending": true
