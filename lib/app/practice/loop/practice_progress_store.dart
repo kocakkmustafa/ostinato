@@ -355,6 +355,12 @@ Future<LoadedProgress<T>> loadOrQuarantine<T>(
   } on StateError {
     // Same family: invalid structure.
   }
+  // Before the move, so that an end of the app in between loses no notice.
+  try {
+    await untoldMark(file.path).create(recursive: true);
+  } on FileSystemException {
+    // The course must open; the notice then lives as long as this run.
+  }
   await _quarantine(file, (now ?? DateTime.now)());
   (notify
           ? V1ProgressQuarantineNotice._files
@@ -373,10 +379,25 @@ mixin V1ProgressFileState {
   bool get fileIsNewer => _newer;
 
   /// True once after this file was set aside; the app-wide notice is then told.
-  /// Until its own account's screen takes it, the event waits (in memory).
-  bool takeSetAside() =>
-      V1ProgressQuarantineNotice._files.remove(_path) ||
-      V1ProgressQuarantineNotice._otherFiles.remove(_path);
+  /// Until its own account's screen takes it, the event waits, also over the
+  /// end of the app.
+  bool takeSetAside() {
+    final path = _path;
+    if (path == null) return false;
+    var untold =
+        V1ProgressQuarantineNotice._files.remove(path) ||
+        V1ProgressQuarantineNotice._otherFiles.remove(path);
+    try {
+      final kept = untoldMark(path);
+      if (kept.existsSync()) {
+        untold = true;
+        kept.deleteSync();
+      }
+    } on FileSystemException {
+      // Told now, and perhaps once more.
+    }
+    return untold;
+  }
 
   /// Every read of the store's file goes through here.
   @protected
@@ -438,9 +459,12 @@ Future<void> _quarantine(File file, DateTime at) async {
   }
 }
 
-/// Deletes a course file and a half-written temp file; `.corrupt-*` stay.
+/// Deletes a course file and a half-written temp file; `.corrupt-*` stay. What
+/// was not told yet about the file is no news after the learner emptied it.
 Future<void> deleteCourseFile(File file) async {
-  for (final f in [file, File('${file.path}.tmp')]) {
+  V1ProgressQuarantineNotice._files.remove(file.path);
+  V1ProgressQuarantineNotice._otherFiles.remove(file.path);
+  for (final f in [file, File('${file.path}.tmp'), untoldMark(file.path)]) {
     if (await f.exists()) await f.delete();
   }
 }
