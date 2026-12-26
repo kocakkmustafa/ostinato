@@ -6,7 +6,7 @@ Written 2026-12-16 by one AI session from files at app `main` `aec50ee2`; sectio
 
 ## 1. Starting point
 
-- `main` is `2.0.0+13` (`pubspec.yaml:19`); the stores hold `1.0.2+11` per the internal record. The build numbers of both stores stand in one place, `docs/release/store-builds.v1.json`, with the day of the reading; it is renewed for the candidate (at most 7 days old) and not repeated here. On the App Store 2.0 is an update to an app that people have; on Google Play it is the first version for everybody (section 3).
+- `main` is `2.0.0+13` (`pubspec.yaml:19`); per the internal record the App Store sells `1.0.2+11` and Google Play has it on the closed test track only. The build numbers of both stores stand in one place, `docs/release/store-builds.v1.json`, with the day of the reading; it is renewed for the candidate (at most 7 days old) and not repeated here. On the App Store 2.0 is an update to an app that people have; on Google Play it is the first version for everybody (section 3).
 - `release/1.0.3` (`1.0.3+12`) is a separate line. This plan is written for 2.0 and may be reused for 1.0.3.
 - Play: per the internal record the 14-day closed-test counter had not started, so no production date can be named. Not verified today.
 - Eleven switches in `lib/app/ostinato_release_policy.dart` are closed (every `const bool ... = false`); each is decided before the candidate, not after the release.
@@ -32,7 +32,7 @@ Written 2026-12-16 by one AI session from files at app `main` `aec50ee2`; sectio
 | Release, on the founder's day | "Release This Version"; it may take up to 24 hours to appear | "Publish changes"; public within a few minutes |
 | After it | readings of section 4 at hour 24 and hour 72, then with the weekly read | the same |
 
-- **On Google Play 2.0 is the first production release** (internal record: only a closed test so far). Google offers no percentage for a first release.
+- **On Google Play 2.0 is the first production release** (internal record: only a closed test so far). Google offers no percentage for a first release [G5]. Managed publishing cannot be used "when publishing an app for the first time"; for a launch Google asks for a closed test track first [G1], and that exists. The founder reads on the page that it is on before anything is sent.
 - The two stores do not have to open in the same minute. A stop in one store does not stop the other.
 
 ## 4. What is read after the release, and where
@@ -50,7 +50,7 @@ Written 2026-12-16 by one AI session from files at app `main` `aec50ee2`; sectio
 
 ## 5. Halt conditions
 
-Decided by the founder on 2026-12-26, before any number of 2.0 exists. A condition is measurable only where a source exists.
+Decided by the founder on 2026-12-26, before any number of 2.0 exists: the crash rule, the rule on purchase and sign-in, and the four rows on people. The rows on ANR, reviews and lesson content are this plan's own. A condition is measurable only where a source exists.
 
 | Condition | Measurement | Threshold |
 |---|---|---|
@@ -77,11 +77,11 @@ Read in the stores' own help pages on 2026-12-26. The Google and Apple help page
 | | App Store | Google Play, while 2.0 is the only production release | Google Play, once a second production release exists |
 |---|---|---|---|
 | Before it is public | "Cancel This Release" on the version page after "Release This Version" [A1]. Still waiting for the release: "remove this version from review", then the review starts over [A2] | do not press "Publish changes" [G1] | the same |
-| Pause | none: the pause belongs to the phased release [A3] | none: "You cannot halt your first release on a track." [G2] | "Halt rollout", also at 100 %: new users, and everybody who does not have the halted version yet, get the version before [G2] |
+| Pause | none: the pause belongs to the phased release [A3] | none: "You cannot halt your first release on a track." [G2] | "Halt rollout", also at 100 %: new users, and everybody who does not have the halted version yet, get the version before, unless that one breaks a policy [G2] |
 | Stop | take the app out of the store: Pricing and Availability, at the bottom "Remove App From Sale"; within 24 hours [A4] | unpublish: managed publishing off first, then Advanced settings, App Availability, Unpublish [G3] | the same, if the halt is not enough |
-| Who already has the app | keeps it, still gets updates, and may load it again from the purchase history [A4] | keeps it and still gets updates [G3] | keeps the version they have |
-| Cure | a new version. Apple: with a legal or usability issue in the current version "you must submit an app update"; if that is not possible, the app must be removed [A5]. An expedited review can be asked for a critical bug, without a promise [A6] | a new release with a higher version code; the review can take up to seven days, or longer in exceptional cases [G1] | the same |
-| After the cure is public | take 2.0.0 out of the last-compatible versions [A5] | Play's recovery tool can show everybody on 2.0.0 a full-screen request to update; it can be dismissed and comes back at every cold start. It needs the newer version in every track that holds the old one, Play App Signing and an app bundle [G4] | the same |
+| Who already has the app | keeps it, still gets updates, and may load it again from the purchase history while the contract with Apple is active [A4] | keeps it and still gets updates [G3] | keeps the version they have |
+| Cure | a new version. Apple: with a legal or usability issue in the current version "you must submit an app update"; if that is not possible, the app must be removed [A5]. An expedited review can be asked for in a matter of genuine urgency, without a promise [A6] | a new release with a higher version code [G3]; the review can take up to seven days, or longer in exceptional cases [G1] | the same |
+| After the cure is public | for a legal or usability fault: take 2.0.0 out of the last-compatible versions [A5] | Play's recovery tool can show everybody on 2.0.0 a full-screen request to update; it can be dismissed and comes back at every cold start. It needs the newer version in every track that holds the old one, Play App Signing and an app bundle [G4] | the same |
 
 Only what these pages say stands in the table. For anything else the store's support is asked; nobody guesses.
 
@@ -102,6 +102,7 @@ Only what these pages say stands in the table. For anything else the store's sup
 - [G2] support.google.com/googleplay/android-developer/answer/16285429; the same in developers.google.com/android-publisher/tracks
 - [G3] support.google.com/googleplay/android-developer/answer/9859350
 - [G4] support.google.com/googleplay/android-developer/answer/13812041
+- [G5] support.google.com/googleplay/android-developer/answer/9859348
 
 ## 7. Who presses what
 
