@@ -15,6 +15,7 @@ import 'package:ostinato/app/audio/audio_input_controller.dart';
 import 'package:ostinato/app/camera_pose_source.dart';
 import 'package:ostinato/app/camera_session.dart';
 import 'package:ostinato/app/practice/camera/mirror_camera.dart';
+import 'package:ostinato_audio/ostinato_audio.dart';
 import 'package:ostinato_posture/ostinato_posture.dart';
 import 'package:permission_handler/permission_handler.dart';
 
@@ -24,6 +25,9 @@ import 'fixtures/owned_camera_native_fixture.dart';
 final class _Platform extends CameraPlatform {
   int failures = 0, disposed = 0, created = 0;
   bool failInitialize = false;
+
+  /// Android after a close that stopped half way.
+  bool refusesRepeat = false;
   Completer<void>? disposeGate;
   final _initialized = StreamController<CameraInitializedEvent>.broadcast();
   final _errors = StreamController<CameraErrorEvent>.broadcast();
@@ -86,6 +90,7 @@ final class _Platform extends CameraPlatform {
     expect(cameraId, 7, reason: 'only the camera that was opened');
     disposed++;
     await disposeGate?.future;
+    if (refusesRepeat && disposed > 1) throw StateError('released already');
     if (failures > 0) {
       failures--;
       throw StateError('no answer from the camera');
@@ -119,7 +124,7 @@ void main() {
   });
 
   Future<void> expectMicShut() async {
-    await mic.start();
+    await mic.start(sampleRate: 48000);
     await flushCameraCallbacks();
     expect(channel.isRunning, isFalse);
     expect(
@@ -133,7 +138,7 @@ void main() {
   }
 
   Future<void> expectMicOpens() async {
-    await mic.start();
+    await mic.start(sampleRate: 48000);
     await flushCameraCallbacks();
     expect(channel.isRunning, isTrue);
   }
@@ -194,6 +199,15 @@ void main() {
       expect(camera.disposed, 2);
       expect(await mirror().open(), const SetupFailed('mirror-start-failed'));
       expect(camera.created, 1);
+    });
+
+    test('a platform that refuses to be asked twice: shut', () async {
+      camera
+        ..failures = 1
+        ..refusesRepeat = true;
+      await closeBadly();
+      await expectMicShut();
+      await expectMicShut();
     });
 
     test('a start that failed and then closed badly', () async {
@@ -269,6 +283,29 @@ void main() {
       await expectMicOpens();
       expect(native.activeOwner, isNull, reason: 'the late start was closed');
     });
+  });
+
+  test('confirmed, but another camera is open: shut until it closes', () async {
+    final native = OwnedCameraNativeFixture();
+    final source = CameraPoseSource(
+      controller: native.controller,
+      resolveModelPath: () async => '/synthetic/current.task',
+      requestPermission: () async => PermissionStatus.granted,
+    );
+    addTearDown(native.dispose);
+    await source.start();
+    expect(native.activeOwner, isNotNull);
+    holdCameraUntil(
+      Future<void>.error(StateError('lost')),
+      () {},
+      closeAgain: () async {},
+    );
+    await flushCameraCallbacks();
+    await expectMicShut();
+    await source.stop();
+    await expectMicOpens();
+    expect(native.activeOwner, isNull);
+    await source.dispose();
   });
 
   test('a close nobody can ask about keeps the microphone shut', () async {

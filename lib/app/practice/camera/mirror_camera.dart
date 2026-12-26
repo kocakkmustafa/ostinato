@@ -112,8 +112,9 @@ final class DeviceMirrorCamera implements MirrorCamera {
   @override
   Future<void> close() => _closeFuture ??= _close();
 
-  /// The controller closes only once, also when that failed; the platform can
-  /// be asked again and does nothing when the camera is closed already.
+  /// The controller closes only once, also when that failed, so the platform is
+  /// asked. iOS can be asked any number of times. Android refuses when its first
+  /// close stopped half way; then the microphone stays shut until a restart.
   Future<void> _closeAgain() async {
     if (_controller case final CameraController controller) {
       await CameraPlatform.instance.dispose(controller.cameraId);

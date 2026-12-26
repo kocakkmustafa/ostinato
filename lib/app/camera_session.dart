@@ -175,6 +175,12 @@ Future<void> confirmCamerasClosed() async {
         _failedCloses.remove(closeAgain);
       }
     }
+    if (cameraOwnedElsewhere) {
+      throw const CameraException(
+        CameraFailure.closeUncertain,
+        'another camera is still open',
+      );
+    }
     if (identical(_closing, observed)) return;
   }
 }
@@ -235,7 +241,6 @@ final class CameraCaptureOwner
 
   final MotionCameraController _controller;
   final CameraCaptureLease lease;
-  Future<void>? _startSettled;
   final ValueListenable<AppLifecycleState>? _lifecycle;
   final int _boundaryRevision;
   final int _testIsolation;
@@ -426,30 +431,10 @@ final class CameraCaptureOwner
     return _closeFuture!;
   }
 
-  Future<CameraSessionInfo> _startLease({
-    required String modelPath,
-    required String modelId,
-    required CameraLens lens,
-    required PassPlan initialPlan,
-  }) {
-    final Future<CameraSessionInfo> start = lease.start(
-      modelPath: modelPath,
-      modelId: modelId,
-      lens: lens,
-      initialPlan: initialPlan,
-    );
-    _startSettled = start.then<void>(
-      (_) {},
-      onError: (Object _, StackTrace _) {},
-    );
-    return start;
-  }
-
   /// Stops this owner's camera once more and asks what the device sees, with
-  /// the proof the lease itself asks for. A start that is still on its way
-  /// comes first: it could open the camera behind the answer.
+  /// the proof the lease itself asks for. A start without an answer can still
+  /// be on its way: then "closed" counts only from a device that knows it.
   Future<void> _closeAgain() async {
-    await _startSettled;
     final CameraNativeReadback stopped = await _controller.stopOwned(
       ownerId: lease.ownerId,
     );
@@ -465,7 +450,8 @@ final class CameraCaptureOwner
         (generation == null ||
             answer.generation == 0 ||
             answer.generation == generation);
-    if (!mine(stopped) ||
+    if ((generation == null && stopped.generation == 0) ||
+        !mine(stopped) ||
         !mine(seen) ||
         seen.nonce != nonce ||
         seen.closeSequence < stopped.closeSequence) {
@@ -547,7 +533,7 @@ Future<CameraStartResult> requestAndStartCamera(
         continue;
       }
       if (_closing != null) continue;
-      final CameraSessionInfo info = await owner._startLease(
+      final CameraSessionInfo info = await owner.lease.start(
         modelPath: modelPath,
         modelId: modelId,
         lens: lens,
