@@ -72,7 +72,7 @@ Common read-only first checks for every type:
 - Today: `ostinatoParentalConsentEnabled` is `false` (`lib/app/ostinato_release_policy.dart`), so an under-13 sign-up stays blocked and sends no request. The flag concerns only children under 13: an account from 13 up to the age of its country already asks a parent by mail, so this incident can occur today.
 - Shows up: the parent says no mail came; the function answers 503 `mail_unavailable` (`core:supabase/functions/motion-parental-consent/index.ts`) and logs `motion_consent_mail_failed` with the missing variable name, never a value.
 - First checks: the function logs (founder, dashboard) for that event; the issue text names the missing key, for example `missing:MOTION_SMTP_HOST` (`core:supabase/functions/_shared/motion_smtp.ts:113-116`). Limits may answer 429 `too_soon` or `daily_limit` instead.
-- Containment: the founder sets the flag back by a new build only; there is no remote switch. The gate fails closed, so a child is not let in when mail fails.
+- Containment: for accounts from 13 up there is no switch, and none is needed: the account stays restricted until a parent approves. Only for children under 13, once the flag is open: the founder closes it by a new build. The gate fails closed in both cases. If a deployment caused the fault: way back by 3.10.
 - Fix path: the founder corrects the SMTP secrets in the dashboard; no code change is needed for a missing secret.
 - Tell users: a note on the support page.
 - Record: which key was missing or wrong, when the mail provider account was last changed (founder).
@@ -152,7 +152,7 @@ python3 tools/live_update/live_update.py migrations --go
 | `motion-offer-eligibility` | says whether an Apple offer may be shown | yes | 401 | none |
 | `motion-delete-account` | deletes the account | yes | 401 | none |
 | `motion-store-notifications` | takes the stores' messages | no | 404 with `not_found` | none |
-| `motion-parental-consent` | parent's approval | no | 400 with `invalid_action` | in the app only |
+| `motion-parental-consent` | parent's approval | no | 400 with `invalid_action` | in the app, for under 13 only; none for 13 and up |
 | `motion-ostinato-progress` | progress on several phones | yes | 401 | `MOTION_OSTINATO_PROGRESS_MODE` |
 | `motion-observe` | crash and usage counts | no | 503 while off, 400 when on | `MOTION_OBSERVE_MODE` |
 | `motion-health-alarm` | the alarm | no | 503 while off, 401 when on | `MOTION_HEALTH_ALARM_MODE` |
