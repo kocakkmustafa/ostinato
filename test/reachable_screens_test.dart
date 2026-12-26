@@ -382,7 +382,9 @@ void main() {
     // O2-072: 25 → 26 (StageIntroScreen).
     // O2-078: still 26 (the setup check is removed, the summary is walked).
     // O2-158 and O2-164: 26 → 30 (three voice screens, the piano page).
-    const int floorAll = 30;
+    // O2-079 and the tuning check of O2-164: 30 → 33 (the bar that comes back,
+    // its run, the tuning check), as walked; no slack is left.
+    const int floorAll = 33;
     // OST-016 (2.0): 17 → 16. `ComingSoonInstrumentScreen` (voice/piano
     // "Coming soon" page) was no longer reachable with shipped data: exactly
     // one screen fewer. OST-224 deleted the screen; the floor is unchanged.
@@ -879,8 +881,9 @@ void main() {
 
     // (B3f) O2-164: the tuning check, by a REAL tap on the button of its own
     // lesson. A release build does not have this way while the piano course is
-    // closed (`ostinatoPianoAvailable`): neither the lesson nor its button.
-    // The same switch opens both (docs/openings/README.md).
+    // closed: `ostinatoPianoAvailable` keeps the button and the page out, and
+    // the lesson file is not in the package. What opens it: that switch
+    // together with the package steps in docs/openings/README.md.
     await hostApp(
       t,
       V1LessonReaderScreen(
@@ -897,7 +900,7 @@ void main() {
         await tapIfPossible(t, find.byKey(tuningButton))) {
       // Shown once the phone's memory has been read (real IO).
       await waitFor(t, find.byKey(const Key('piano-tuning-saved')));
-      noteHost(t, '26 reader → piano tuning', 'PianoTuningScreen');
+      noteHost(t, '25 reader → piano tuning', 'PianoTuningScreen');
       requireSubstance(t, 'PianoTuning', 'You play three keys');
       requireSubstance(t, 'PianoTuning', PianoTuningCopy.none.$1);
     }

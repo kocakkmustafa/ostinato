@@ -199,7 +199,7 @@
    "dosya": "lib/app/piano/piano_tuning_screen.dart",
    "tür": "menü",
    "yol": "StageHome > list > Reader > Piano tuning",
-   "boş": "lib/app/piano/piano_tuning_screen.dart «PianoTuningCopy.none» kayıtlı değer yok satırı ve ölçmeyi başlatan düğme; piyano kursu kapalıyken (`ostinatoPianoAvailable`) sürüm paketinde ne ders ne bu sayfa vardır, aynı anahtar ikisini birden açar",
+   "boş": "lib/app/piano/piano_tuning_screen.dart «PianoTuningCopy.none» kayıtlı değer yok satırı ve ölçmeyi başlatan düğme; piyano kursu kapalıyken (`ostinatoPianoAvailable`) sürüm paketinde ne ders ne bu sayfa vardır; yolu bu anahtar ve docs/openings/README.md içindeki paket adımları birlikte açar",
    "hata": "lib/app/piano/piano_tuning_screen.dart «PianoTuningCopy.denied» izin yok, uygun olmayan ses girişi ve duran mikrofon kendi satırıyla; kaydedilemezse ayrıca söylenir",
    "yükleniyor": "lib/app/piano/piano_tuning_screen.dart «if (_c.loaded)» telefondaki değer okunana dek kayıt kartı yok; açıklama ve düğmeler görünür",
    "çevrimdışı": "YOK — salt yerel ekran: ağ çağrısı yok (çevrimdışı iken davranış değişmez)"

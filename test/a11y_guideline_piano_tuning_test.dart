@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ostinato/app/app_theme.dart';
 import 'package:ostinato/app/audio/mic_permission_gate.dart';
+import 'package:ostinato/app/piano/piano_copy.dart';
 import 'package:ostinato/app/piano/piano_tuning_screen.dart';
 import 'package:permission_handler/permission_handler.dart';
 
@@ -31,15 +32,15 @@ void main() {
   });
   tearDown(MicPermissionGate.resetForTest);
 
-  // state -> the key that shows that the page is in it
-  const states = <String, String>{
-    'none': 'piano-tuning-how',
-    'listening': 'piano-tuning-key-0',
-    'other-key': 'piano-tuning-step',
-    'kept': 'piano-tuning-delete',
-    'uneven': 'piano-tuning-result',
-    'denied': 'piano-tuning-settings',
-    'not-saved': 'piano-tuning-save-failed',
+  // state -> words that stand on the page only in that state
+  final states = <String, String>{
+    'none': PianoTuningCopy.none.$1,
+    'listening': 'Keys read: 1 of 3',
+    'other-key': PianoTuningCopy.otherKey.$1.split('{v0}').first,
+    'kept': PianoTuningCopy.kept.$1,
+    'uneven': PianoTuningCopy.uneven.$1,
+    'denied': PianoTuningCopy.denied.$1,
+    'not-saved': PianoTuningCopy.saveFailed.$1,
   };
 
   for (final b in Brightness.values) {
@@ -89,7 +90,7 @@ void main() {
             }
             await t.pump(const Duration(seconds: 1));
             expect(t.takeException(), isNull);
-            expect(find.byKey(Key(s.value)), findsOneWidget);
+            expect(find.textContaining(s.value), findsOneWidget);
             await expectLater(t, meetsGuideline(g.value()));
             await t.pumpWidget(const SizedBox());
             await t.pump();
