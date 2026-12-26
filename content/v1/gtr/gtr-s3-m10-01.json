@@ -64,8 +64,8 @@
     {
       "error": { "en": "Different chord: string 5 not heard.", "tr": "Farklı akor: 5. tel duyulmadı." },
       "fix": {
-        "en": "Finger 3 is flat or too far from the fret. Press with its tip, just behind the fret.",
-        "tr": "3. parmak yatık ya da perdeden uzak. Ucuyla, perdenin hemen arkasından bas."
+        "en": "The finger on string 5 is flat or too far from the fret: finger 1 in E5, finger 3 in G5 and A5. Press just behind the fret.",
+        "tr": "5. teldeki parmak yatık ya da perdeden uzak: E5'te 1. parmak, G5 ve A5'te 3. parmak. Perdenin hemen arkasından bas."
       }
     }
   ],

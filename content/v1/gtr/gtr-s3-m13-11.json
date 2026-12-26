@@ -72,10 +72,10 @@
       }
     },
     {
-      "error": { "en": "The sound did not come through clearly.", "tr": "Ses net duyulmadı." },
+      "error": { "en": "Some notes sound weak and unclear.", "tr": "Bazı notalar zayıf ve belirsiz duyuluyor." },
       "fix": {
-        "en": "Find a quieter spot, keep the phone close and use headphones for the click.",
-        "tr": "Daha sessiz bir yer bul, telefonu yakın tut ve klik için kulaklık kullan."
+        "en": "Play the unclear bar alone at a slower tempo. Press each finger close to its fret and let each note ring before the next one.",
+        "tr": "Net olmayan ölçüyü tek başına, daha yavaş bir tempoda çal. Her parmağı perdesine yakın bas ve sonrakinden önce her notanın çınlamasına izin ver."
       }
     }
   ],

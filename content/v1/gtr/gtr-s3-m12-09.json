@@ -112,8 +112,8 @@
         "tr": "Doğru nota, ama geç."
       },
       "fix": {
-        "en": "The note after a pinch is late. Have i or m ready on its string while the pinch rings.",
-        "tr": "Çimdikten sonraki nota geç kalıyor. Çimdik çınlarken i ya da m'yi teline hazır tut."
+        "en": "The note after a pinch is late. While the pinch rings, hold the finger for the next note close to its string, without touching a string that still sounds.",
+        "tr": "Çimdikten sonraki nota geç kalıyor. Çimdik çınlarken sonraki notayı çalacak parmağı teline yakın tut, ama hâlâ ses veren bir tele değdirme."
       }
     }
   ],

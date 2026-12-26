@@ -95,8 +95,8 @@
     }
   ],
   "adaptation": {
-    "en": "Practise in C first, then add G and D.",
-    "tr": "Önce Do'da çalış, sonra Sol ve Re'yi ekle."
+    "en": "Before the questions, build the triads on ii, iii and vii in C and count the frets from root to fifth. Then do the same in G (with F♯) and D (with F♯ and C♯).",
+    "tr": "Sorulardan önce Do'da ii, iii ve vii üstündeki üçlüleri kur ve kökten beşliye kadar perdeleri say. Sonra aynısını Sol'de (Fa♯ ile) ve Re'de (Fa♯ ve Do♯ ile) yap."
   },
   "minutes": 5,
   "expertPending": true

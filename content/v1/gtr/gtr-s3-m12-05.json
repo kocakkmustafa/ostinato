@@ -88,8 +88,8 @@
         "tr": "Farklı akor: 1. tel duyulmadı."
       },
       "fix": {
-        "en": "a missed string 1. Place a on string 1 before the pinch, then close it toward the thumb.",
-        "tr": "a 1. teli ıskaladı. Çimdikten önce a'yı 1. tele koy, sonra başparmağa doğru kapat."
+        "en": "The ring finger (a) missed string 1. Place it on string 1 before the pinch, then close it toward the thumb.",
+        "tr": "Yüzük parmağı (a) 1. teli ıskaladı. Çimdikten önce onu 1. tele koy, sonra başparmağa doğru kapat."
       }
     },
     {
@@ -104,12 +104,12 @@
     },
     {
       "error": {
-        "en": "The sound did not come through clearly.",
-        "tr": "Ses net duyulmadı."
+        "en": "A string sounds weak or unclear.",
+        "tr": "Bir tel zayıf ya da belirsiz duyuluyor."
       },
       "fix": {
-        "en": "Pluck a little firmer and keep the phone close to the guitar.",
-        "tr": "Biraz daha güçlü çek ve telefonu gitara yakın tut."
+        "en": "Pluck a little firmer and press each finger close to its fret.",
+        "tr": "Biraz daha güçlü çek ve her parmağı perdesine yakın bas."
       }
     }
   ],

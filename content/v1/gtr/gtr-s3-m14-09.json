@@ -76,8 +76,8 @@
     }
   ],
   "adaptation": {
-    "en": "Start with major and minor only on A, then add the seventh when you get 8 of 10.",
-    "tr": "Önce yalnız A üstünde majör ve minörle başla; 10'da 8 yapınca yediliyi ekle."
+    "en": "Before the questions, play A and Am in turn and listen for the third. When you hear the difference clearly, add A7, then start the questions.",
+    "tr": "Sorulardan önce A ve Am'yi sırayla çal, üçlüyü dinle. Farkı net duyunca A7'yi ekle, sonra sorulara başla."
   },
   "minutes": 12,
   "expertPending": true

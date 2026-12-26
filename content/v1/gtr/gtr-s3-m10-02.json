@@ -57,15 +57,15 @@
     {
       "error": { "en": "Different chord: string 6 also heard.", "tr": "Farklı akor: 6. tel de duyuldu." },
       "fix": {
-        "en": "Aim the pick at string 5 before you strike, and let the tip of finger 1 touch string 6.",
-        "tr": "Vurmadan önce penayı 5. tele hizala ve 1. parmağın ucu 6. tele değsin."
+        "en": "Aim the pick at string 5 before you strike. In C5 and D5, also let the tip of finger 1 touch string 6.",
+        "tr": "Vurmadan önce penayı 5. tele hizala. C5 ve D5'te 1. parmağın ucu da 6. tele değsin."
       }
     },
     {
       "error": { "en": "Different chord: string 4 not heard.", "tr": "Farklı akor: 4. tel duyulmadı." },
       "fix": {
-        "en": "Finger 3 is too far from the fret or lies flat. Press with its tip, just behind the fret.",
-        "tr": "3. parmak perdeden uzak ya da yatık. Ucuyla, perdenin hemen arkasından bas."
+        "en": "The finger on string 4 is too far from the fret or lies flat: finger 1 in A5, finger 3 in C5 and D5. Press just behind the fret.",
+        "tr": "4. teldeki parmak perdeden uzak ya da yatık: A5'te 1. parmak, C5 ve D5'te 3. parmak. Perdenin hemen arkasından bas."
       }
     }
   ],

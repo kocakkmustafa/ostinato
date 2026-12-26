@@ -65,8 +65,8 @@
       "fix": { "en": "Usually G3 (string 4, fret 5) or E4 (string 2, fret 5) slipped in. Use only fret 7 on string 4 and frets 5 and 7 on string 3.", "tr": "Genelde Sol3 (4. tel, 5. perde) ya da Mi4 (2. tel, 5. perde) karışıyor. 4. telde yalnız 7. perdeyi, 3. telde yalnız 5. ve 7. perdeyi kullan." }
     },
     {
-      "error": { "en": "The sound did not come through clearly.", "tr": "Ses net duyulmadı." },
-      "fix": { "en": "Very short notes can be too quiet to judge. Let each note ring for at least half a beat.", "tr": "Çok kısa notalar karar verilemeyecek kadar kısık kalabilir. Her nota en az yarım vuruş çınlasın." }
+      "error": { "en": "Some notes sound weak and unclear.", "tr": "Bazı notalar zayıf ve belirsiz duyuluyor." },
+      "fix": { "en": "Very short notes can sound weak and unclear. Let each note ring for at least half a beat.", "tr": "Çok kısa notalar zayıf ve belirsiz duyulabilir. Her nota en az yarım vuruş çınlasın." }
     }
   ],
   "adaptation": {

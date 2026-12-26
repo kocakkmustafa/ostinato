@@ -65,15 +65,15 @@
     {
       "error": { "en": "Different chord: string 6 also heard.", "tr": "Farklı akor: 6. tel de duyuldu." },
       "fix": {
-        "en": "A5, C5 and D5 start on string 5. Aim the pick there and let the tip of finger 1 touch string 6.",
-        "tr": "A5, C5 ve D5 5. telden başlar. Penayı oraya hizala ve 1. parmağın ucu 6. tele değsin."
+        "en": "A5, C5 and D5 start on string 5. Aim the pick there. In C5 and D5, also let the tip of finger 1 touch string 6.",
+        "tr": "A5, C5 ve D5 5. telden başlar. Penayı oraya hizala. C5 ve D5'te 1. parmağın ucu da 6. tele değsin."
       }
     },
     {
-      "error": { "en": "The sound did not come through clearly.", "tr": "Ses net duyulmadı." },
+      "error": { "en": "Different chord: one string not heard.", "tr": "Farklı akor: bir tel duyulmadı." },
       "fix": {
-        "en": "Find a quieter spot, keep the phone close and use headphones for the click.",
-        "tr": "Daha sessiz bir yer bul, telefonu yakın tut ve klik için kulaklık kullan."
+        "en": "Strum a little firmer and press each finger close to its fret.",
+        "tr": "Biraz daha güçlü tara ve her parmağı perdesine yakın bas."
       }
     }
   ],

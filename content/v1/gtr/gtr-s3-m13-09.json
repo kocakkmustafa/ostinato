@@ -70,21 +70,21 @@
     {
       "error": { "en": "Correct note, but late.", "tr": "Doğru nota, ama geç." },
       "fix": {
-        "en": "Start your answer on beat 1 of bar 3. Plan the first note while you play the call.",
-        "tr": "Cevabına 3. ölçünün 1. vuruşunda başla. Soruyu çalarken ilk notanı planla."
+        "en": "Start your answer on beat 1 of bar 3, 7 or 11. Plan the first note while you play the call.",
+        "tr": "Cevabına 3., 7. ya da 11. ölçünün 1. vuruşunda başla. Soruyu çalarken ilk notanı planla."
       }
     },
     {
-      "error": { "en": "The sound did not come through clearly.", "tr": "Ses net duyulmadı." },
+      "error": { "en": "Some notes sound weak and unclear.", "tr": "Bazı notalar zayıf ve belirsiz duyuluyor." },
       "fix": {
-        "en": "Find a quieter spot, keep the phone close and use headphones for the click.",
-        "tr": "Daha sessiz bir yer bul, telefonu yakın tut ve klik için kulaklık kullan."
+        "en": "Press each finger close to its fret and let each note ring before you play the next one.",
+        "tr": "Her parmağı perdesine yakın bas ve sonrakini çalmadan önce her notanın çınlamasına izin ver."
       }
     }
   ],
   "adaptation": {
-    "en": "Answer with two notes only, ending on A, until the form feels steady.",
-    "tr": "Biçim oturana kadar yalnız iki notayla, La'da biterek cevap ver."
+    "en": "Answer with two notes only, until the form feels steady. End the first two answers on A and the last one on E.",
+    "tr": "Biçim oturana kadar yalnız iki notayla cevap ver. İlk iki cevabı La'da, sonuncusunu Mi'de bitir."
   },
   "legacy": "R: guitar.journey.intermediate.blues_improv",
   "minutes": 15,

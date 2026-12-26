@@ -88,12 +88,12 @@
     },
     {
       "error": {
-        "en": "The sound did not come through clearly.",
-        "tr": "Ses net duyulmadı."
+        "en": "A string sounds weak or unclear.",
+        "tr": "Bir tel zayıf ya da belirsiz duyuluyor."
       },
       "fix": {
-        "en": "Pluck a little firmer and keep the phone close to the guitar.",
-        "tr": "Biraz daha güçlü çek ve telefonu gitara yakın tut."
+        "en": "Pluck a little firmer and press each finger close to its fret.",
+        "tr": "Biraz daha güçlü çek ve her parmağı perdesine yakın bas."
       }
     }
   ],
