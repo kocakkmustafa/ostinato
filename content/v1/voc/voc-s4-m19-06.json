@@ -22,8 +22,8 @@
       "tr": "Yumuşak, zayıf demek değildir. Nefesi akıtmaya ve sesi kararlı tutmaya devam et ki yumuşak notalar perdede kalsın."
     },
     {
-      "en": "Learn it in two steps. Sing the verse on 'la' until the notes are secure, then add the words, which begin \"Guten Abend, gut' Nacht\". The small grace notes (one before the held note on \"geweckt\", a quick pair on \"wieder\" at the end) are only a light touch; the app counts the main notes.",
-      "tr": "İki adımda öğren. Notalar oturana kadar kıtayı 'la' ile söyle, sonra \"Guten Abend, gut' Nacht\" diye başlayan sözleri ekle. Küçük süs notaları (\"geweckt\"teki uzun notadan önce bir tane, sondaki \"wieder\"de hızlı bir çift) yalnız hafif bir dokunuştur; uygulama ana notaları sayar."
+      "en": "Learn it in two steps. Sing the verse on 'la' until the notes are secure, then add the words, which begin \"Guten Abend, gut' Nacht\". The 'u' in Guten sounds like 'oo'; the 'ch' in Nacht is a soft rasp of air at the back of the mouth. The printed song has a few small grace notes near the end; the app leaves them out, so sing only the main notes.",
+      "tr": "İki adımda öğren. Notalar oturana kadar kıtayı 'la' ile söyle, sonra \"Guten Abend, gut' Nacht\" diye başlayan sözleri ekle. Guten'deki 'u', Türkçedeki 'u' gibidir; Nacht'taki 'ch' ağzın arkasında yumuşak, hışırtılı bir havadır. Basılı şarkının sonuna doğru birkaç küçük süs notası vardır; uygulama onları çıkarır, bu yüzden yalnız asıl notaları söyle."
     },
     {
       "en": "The app moves the song into your personal key; the screen shows the words under the notes. If a phrase goes too high, leave it out or sing the whole phrase an octave lower.",
@@ -49,8 +49,8 @@
       "A5"
     ],
     "task": {
-      "en": "The app shows the first verse in degrees: 17 bars in 3/4, counted in quarter notes. Listen to the sample, then sing it once on 'la', then once with the words, at ♩=66. Start at ♩=46 if you like; the goal is ♩=66. Sing in your own octave.",
-      "tr": "Uygulama ilk kıtayı derecelerle gösterir: 3/4'lük 17 ölçü, dörtlükle sayılır. Örneği dinle, sonra onu bir kez 'la' ile, sonra bir kez sözlerle ♩=66'da söyle. İstersen ♩=46'da başla; hedef ♩=66. Kendi oktavında söyle."
+      "en": "The app shows the first verse in degrees: a pickup of two eighths on beat 3, then 16 bars in 3/4, counted in quarter notes. Listen to the sample, then sing it once on 'la', then once with the words, at ♩=66. Start at ♩=46 if you like; the goal is ♩=66. Sing in your own octave.",
+      "tr": "Uygulama ilk kıtayı derecelerle gösterir: 3. vuruşta iki sekizlik öncü nota, sonra 3/4'lük 16 ölçü, dörtlükle sayılır. Örneği dinle, sonra onu bir kez 'la' ile, sonra bir kez sözlerle ♩=66'da söyle. İstersen ♩=46'da başla; hedef ♩=66. Kendi oktavında söyle."
     },
     "tempo": {
       "open": 66,

@@ -48,8 +48,8 @@
       "A5"
     ],
     "task": {
-      "en": "Start the drone and listen for a few seconds. Then sing do, mi and sol on 'la', about two seconds each, and rest. Do this 4 times. The app picks do from your comfortable range. Sing in your own octave.",
-      "tr": "Dronu başlat ve birkaç saniye dinle. Sonra do, mi ve sol'ü 'la' ile, her birini yaklaşık iki saniye söyle ve dinlen. Bunu 4 kez yap. Uygulama do'yu rahat menzilinden seçer. Kendi oktavında söyle."
+      "en": "First listen, then sing do, mi and sol alone on 'la', about two seconds each, and rest. Do this 4 times; the app checks them. Then start the drone, listen for a few seconds, and sing the same notes over it 4 times, comparing by ear. The app picks do from your comfortable range. Sing in your own octave.",
+      "tr": "Önce dinle, sonra do, mi ve sol'ü tek başına 'la' ile, her birini yaklaşık iki saniye söyle ve dinlen. Bunu 4 kez yap; uygulama onları denetler. Sonra dronu başlat, birkaç saniye dinle ve aynı notaları onun üstünde 4 kez söyleyip kulağınla karşılaştır. Uygulama do'yu rahat menzilinden seçer. Kendi oktavında söyle."
     },
     "sequence": "1:h 3:h 5:h hr | ×4",
     "pass": {

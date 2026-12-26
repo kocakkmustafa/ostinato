@@ -10,8 +10,8 @@
   },
   "explanation": [
     {
-      "en": "In most songs each syllable gets one note. In a melisma, one syllable carries several notes: the vowel stays and the pitch moves.",
-      "tr": "Çoğu şarkıda her heceye bir nota düşer. Melismada tek bir hece birkaç nota taşır: ünlü aynı kalır, perde hareket eder."
+      "en": "In most songs each syllable gets one note. This is called syllabic singing. In a melisma, one syllable carries several notes: the vowel stays and the pitch moves.",
+      "tr": "Çoğu şarkıda her heceye bir nota düşer. Buna hecesel söyleyiş denir. Melismada tek bir hece birkaç nota taşır: ünlü aynı kalır, perde hareket eder."
     },
     {
       "en": "A run is a quick melisma that moves by step, like 1-2-3-4-5-4-3-2-1 on one 'ah'. A turn is a short three-note figure around a note.",
@@ -22,8 +22,8 @@
       "tr": "Süslemeler tek notaları renklendirir. Scoop notaya hemen altından girer. Düşüş, notanın sonunda perdeyi aşağı bırakır. Süs notası, asıl notadan hemen önceki çok kısa notadır."
     },
     {
-      "en": "Every figure still arrives on its written note. The app checks where you land, not how you get there.",
-      "tr": "Her figür yine de yazılı notasına varır. Uygulama oraya nasıl gittiğine değil, nereye vardığına bakar."
+      "en": "A scoop and a grace note still arrive on the written note; a fall-off leaves it only at the end. When the app checks your singing, it checks the main notes, not these ornaments. In a run or a turn, every note counts.",
+      "tr": "Scoop da süs notası da yine yazılı notaya varır; düşüş ise ondan yalnız en sonda ayrılır. Uygulama söyleyişini denetlediğinde bu süslemelere değil, asıl notalara bakar. Koşuda ve dönüşte ise her nota önemlidir."
     },
     {
       "en": "This module starts light and slow. If the throat tightens or you get tired, end the lesson for today.",

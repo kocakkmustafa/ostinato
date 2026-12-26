@@ -47,8 +47,8 @@
       "A5"
     ],
     "task": {
-      "en": "Listen to each slur, then sing it on one 'ah' in your own octave: a short first note, a longer second note, then rest. Sing all eight.",
-      "tr": "Her bağı dinle, sonra kendi oktavında tek 'a' ile söyle: kısa bir ilk nota, daha uzun bir ikinci nota, sonra dinlen. Sekizini de söyle."
+      "en": "Listen to the sample, which plays all eight slurs. Then sing them one after another in your own octave, each on one 'ah': a short first note, a longer second note, then rest.",
+      "tr": "Örneği dinle; sekiz bağın hepsini çalar. Sonra onları kendi oktavında art arda söyle, her birini tek 'a' ile: kısa bir ilk nota, daha uzun bir ikinci nota, sonra dinlen."
     },
     "sequence": "1:q 2:h qr | 2:q 3:h qr | 3:q 4:h qr | 4:q 5:h qr | 5:q 4:h qr | 4:q 3:h qr | 3:q 2:h qr | 2:q 1:h qr",
     "pass": {

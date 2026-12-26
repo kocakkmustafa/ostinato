@@ -48,8 +48,8 @@
       "A5"
     ],
     "task": {
-      "en": "Listen to the sample. Sing four short phrases of your own on 'doo' or 'la', with a breath between them. Use only notes from the pool.",
-      "tr": "Örneği dinle. Kendi kurduğun dört kısa cümleyi 'du' ya da 'la' ile, aralarında nefes alarak söyle. Yalnız havuzdaki notaları kullan."
+      "en": "The sample gives you two notes to start from: 1, then 5. Sing four short phrases of your own on 'doo' or 'la', with a breath between them. Use only notes from the pool.",
+      "tr": "Örnek sana başlangıç için iki nota verir: önce 1, sonra 5. Kendi kurduğun dört kısa cümleyi 'du' ya da 'la' ile, aralarında nefes alarak söyle. Yalnız havuzdaki notaları kullan."
     },
     "pass": {
       "levelDefault": false,
