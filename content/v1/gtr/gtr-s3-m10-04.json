@@ -15,8 +15,8 @@
       "tr": "Sağ elin serçe parmak altındaki yumuşak kenarını kullan. Onu 6. telin köprüden çıktığı yere koy."
     },
     {
-      "en": "Find the spot by sliding: closer to the neck the note turns into a thud; onto the bridge it rings open. Stop where you hear a short, dark E2.",
-      "tr": "Yeri kaydırarak bul: sapa yaklaştıkça nota boğuk bir 'tok' sese döner; köprünün üstünde açık çalar. Kısa ve boğuk bir Mi2 duyduğun yerde dur."
+      "en": "Find the spot by sliding: closer to the neck the note turns into a thud; onto the bridge it rings unmuted. Stop where you hear a short, dark E2.",
+      "tr": "Yeri kaydırarak bul: sapa yaklaştıkça nota boğuk bir 'tok' sese döner; köprünün üstünde susturulmadan çalar. Kısa ve boğuk bir Mi2 duyduğun yerde dur."
     },
     {
       "en": "Rest the palm, do not press. Keep it in place and pick down from the wrist.",
@@ -30,8 +30,8 @@
   "referenceAudio": {
     "kinds": ["S", "KL"],
     "brief": {
-      "en": "Open E2 played open for one bar, then palm-muted quarter notes for four bars, at ♩=70 and ♩=50, with click.",
-      "tr": "Açık Mi2 önce bir ölçü açık, sonra dört ölçü palm mute dörtlük; ♩=70 ve ♩=50, klikle."
+      "en": "Open E2 played unmuted for one bar, then palm-muted quarter notes for four bars, at ♩=70 and ♩=50, with click.",
+      "tr": "Açık Mi2 önce bir ölçü susturmadan, sonra dört ölçü palm mute dörtlük; ♩=70 ve ♩=50, klikle."
     }
   },
   "practice": {

@@ -1,8 +1,8 @@
 {
   "id": "gtr-s3-m10-13",
   "title": {
-    "en": "Slow riff: muted, open, stopped",
-    "tr": "Yavaş riff: kısık, açık, durak"
+    "en": "Slow riff: muted, unmuted, stopped",
+    "tr": "Yavaş riff: kısık, susturulmamış, durak"
   },
   "goal": {
     "en": "Plays an original eight-bar riff at ♩=80 that joins palm-muted eighths, unmuted chords and stops.",

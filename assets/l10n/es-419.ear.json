@@ -204,6 +204,7 @@
 "4609094b9b49bd26":"Dos referencias: G4 en la línea 2 de la clave de sol y F3 en la línea 4 de la clave de fa.",
 "4622651a12d7e974":"Melodía: un dictado de tres notas",
 "46588a6254bbf1b8":"Respuesta distinta: un tono se oyó como el semitono.",
+"4682b40f9bc8a6ae":"Hubo más de una nota de cada cinco que la app no pudo oír: el componente no se puntuó.",
 "4694c796891fc586":"Un componente que superas se conserva. Si uno no se supera, repite solo ese, las veces que quieras.",
 "469e8b39538f47d1":"La quinta suena abierta y amplia, pero la nota de arriba es una nota nueva. La octava suena como la misma nota que vuelve.",
 "46fbbc7b5d7026d7":"Cada pregunta reproduce primero una progresión de acordes corta, una cadencia. Fija la tonalidad, así que sabes cuál es la nota base.",
@@ -380,7 +381,6 @@
 "807d9936ad8110bc":"Di una palmada por nota, no una por tiempo.",
 "815079148f17b94a":"Corcheas",
 "816c097d4cfd056b":"Canta la escala mayor subiendo y bajando en solfeo a un tempo estable.",
-"82e082b95cc9b6a4":"La app no pudo oír más de una nota de cada cinco: el componente no se puntuó.",
 "82e0a8555a3b05fa":"La clave de sol se enrosca alrededor de la línea 2 y la convierte en G4. De ahí su nombre: sol es G.",
 "82f9021229cb3444":"Repasa la línea. Elige líneas que se muevan por grados, así cada nota es la siguiente línea o espacio hacia arriba o hacia abajo.",
 "83aa80fd2f94d680":"Cuenta «1-2-3-4» durante el compás anterior para poder entrar justo en el tiempo 1.",
@@ -758,7 +758,7 @@
 "fe803ed996bea17d":"Reconoce y canta M2, M3, P5 y P8.",
 "fe912a36f4396565":"Canta un contorno de vuelta",
 "ff5828a2b4e8e510":"Dictado melódico de tres notas",
-"ff69da766d1db0bd":"Usa referencias: mi y sol vienen de la tríada de tónica; fa está un semitono sobre el mi y el la, un tono sobre el sol.",
+"ff69da766d1db0bd":"Usa referencias: mi y sol vienen de la tríada de tónica; el fa está un semitono por encima del mi; el la está un tono por encima del sol.",
 "ff7800e258d0ce67":"Desde G4, cada línea o espacio hacia arriba o hacia abajo es la siguiente nota: A, B, C… o F, E, D…",
 "ffac8b8e8dc5557a":"Lee notas en clave de fa."
 }
