@@ -44,8 +44,8 @@
       "A4"
     ],
     "task": {
-      "en": "Play the eight-bar riff with a metronome or counting aloud, all downstrokes. Start at ♩=70 and move up to ♩=80.",
-      "tr": "Sekiz ölçülük riff'i metronomla ya da sesli sayarak çal, hepsi aşağı pena. ♩=70'te başla, ♩=80'e çık."
+      "en": "Play the eight-bar riff with a metronome or counting aloud, all downstrokes. The held chords in bars 2 and 4 start on beat 3. The chords in bars 5–6 are E5 G5 | A5 G5. Start at ♩=70 and move up to ♩=80.",
+      "tr": "Sekiz ölçülük riff'i metronomla ya da sesli sayarak çal, hepsi aşağı pena. 2. ve 4. ölçüdeki tutulan akorlar 3. vuruşta başlar. 5–6. ölçülerin akorları E5 G5 | A5 G5'tir. ♩=70'te başla, ♩=80'e çık."
     },
     "sequence": "4/4: E5 ee ee ee ee | E5 ee ee A5 h | E5 ee ee ee ee | E5 ee ee G5 h | E5 ee qr G5 ee qr | A5 ee qr G5 ee qr | E5 ee ee ee ee | D5 q C5 q E5 q qr",
     "tempo": {

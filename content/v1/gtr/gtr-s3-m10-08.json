@@ -19,12 +19,12 @@
       "tr": "1–2. ölçüler: 3. vuruşta ikilik olarak tutulan A5 (x-0-2-x-x-x), sonra G5 (3-5-x-x-x-x)."
     },
     {
-      "en": "Bar 3: A5 on beat 3, then C5 (x-3-5-x-x-x) on beat 4. Bar 4: D5 (x-5-7-x-x-x), C5, and E5 held to the end.",
-      "tr": "3. ölçü: 3. vuruşta A5, 4. vuruşta C5 (x-3-5-x-x-x). 4. ölçü: D5 (x-5-7-x-x-x), C5 ve sona kadar tutulan E5."
+      "en": "Bar 3: A5 on beat 3, then C5 (x-3-5-x-x-x) on beat 4. Bar 4: D5 (x-5-7-x-x-x) on beat 1, C5 on beat 2, and E5 on beat 3, held to the end.",
+      "tr": "3. ölçü: 3. vuruşta A5, 4. vuruşta C5 (x-3-5-x-x-x). 4. ölçü: 1. vuruşta D5 (x-5-7-x-x-x), 2. vuruşta C5, 3. vuruşta sona kadar tutulan E5."
     },
     {
-      "en": "Plan each chord during the muted eighths. The fretting hand moves while the palm keeps the time.",
-      "tr": "Her akoru kısık sekizlikler sürerken planla. Avuç zamanı tutarken sol el hareket eder."
+      "en": "Plan each chord during the muted eighths, but hold E5 until the last one is struck. Then move the fretting hand while the strumming hand keeps the time.",
+      "tr": "Her akoru kısık sekizlikler sürerken planla, ama son sekizlik çalınana kadar E5'i tut. Sonra sağ el zamanı tutarken sol eli hareket ettir."
     }
   ],
   "referenceAudio": {

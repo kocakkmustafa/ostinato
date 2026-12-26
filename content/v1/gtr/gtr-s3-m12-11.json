@@ -14,20 +14,20 @@
       "tr": "Ferdinando Carulli (1770–1841), Paris'te ders veren İtalyan bir gitaristti. Metodu Op. 241, öğrenciler için kısa parçalar içerir."
     },
     {
-      "en": "This lesson uses Andantino No. 20 in A minor, 6/8: the first section, bars 1–10, which starts with a one-eighth pickup. Andantino means a gentle walking pace. The quarter note is ♩=60; the click marks the two big beats of each bar at ♩.=40.",
-      "tr": "Bu ders La minör, 6/8'lik 20 numaralı Andantino'yu kullanır: bir sekizlik öncüyle başlayan ilk bölüm, 1–10. ölçüler. Andantino, yumuşak bir yürüyüş hızı demektir. Dörtlük ♩=60'tır; klik her ölçünün iki büyük vuruşunu ♩.=40'ta verir."
+      "en": "This lesson uses Andantino No. 20 in A minor, 6/8: the first section, bars 1–10. It starts with a pickup: one eighth note, E4, before bar 1. Do not count the bar with the rests as bar 1. Andantino means a gentle walking pace. The quarter note is ♩=60; the click marks the two big beats of each bar at ♩.=40.",
+      "tr": "Bu ders La minör, 6/8'lik 20 numaralı Andantino'yu kullanır: ilk bölüm, 1–10. ölçüler. Bölüm bir öncüyle başlar: 1. ölçüden önce gelen tek bir sekizlik, Mi4. Eslerin olduğu ölçüyü 1. ölçü sayma. Andantino, yumuşak bir yürüyüş hızı demektir. Dörtlük ♩=60'tır; klik her ölçünün iki büyük vuruşunu ♩.=40'ta verir."
     },
     {
       "en": "The melody is the top note of each chord and each single upper note. Below it the thumb plays the bass and the fingers fill in the chord. Bar 8 ends on the highest note, A4: string 1, fret 5, finger 4. In the full version, release the chord before you reach for it.",
       "tr": "Ezgi, her akorun en üst notası ve tek başına çalınan üst notalardır. Altında başparmak bası çalar, parmaklar akoru tamamlar. 8. ölçü en yüksek notayla biter: La4, 1. tel, 5. perde, 4. parmak. Bütün dokuyu çalarken, ona uzanmadan önce akoru bırak."
     },
     {
-      "en": "The measured run plays the melody alone, exactly as the line on screen. Then play the full texture with bass and chords; that second run is not measured.",
-      "tr": "Ölçülen çalışta ezgiyi, ekrandaki dizi gibi, tek başına çalarsın. Sonra bası ve akorlarıyla bütün dokuyu çal; bu ikinci çalış ölçülmez."
+      "en": "The measured run plays the melody alone, exactly as the line on screen. The second run, with bass and chords, is optional and not measured: it needs a score in staff notation, which you learn to read later in this course.",
+      "tr": "Ölçülen çalışta ezgiyi, ekrandaki dizi gibi, tek başına çalarsın. Bas ve akorlarla yapılan ikinci çalış isteğe bağlıdır ve ölçülmez: bunun için porteye yazılmış bir nota gerekir; porte okumayı bu kursta daha sonra öğrenirsin."
     },
     {
-      "en": "Practise in two-bar sections at a slow tempo, then join them. The melody on screen is an Ostinato edition; the bass and the chords are not on screen.",
-      "tr": "Önce yavaş tempoda iki ölçülük bölümlerle çalış, sonra birleştir. Ekrandaki ezgi Ostinato düzenlemesidir; bas ve akorlar ekranda yok."
+      "en": "Practise in two-bar sections at a slow tempo, then join them. Bars 2 and 6 start long-short: the first note lasts one and a half eighths, the second only half an eighth, just before the third eighth. The melody on screen is an Ostinato edition; the bass and the chords are not on screen.",
+      "tr": "Önce yavaş tempoda iki ölçülük bölümlerle çalış, sonra birleştir. 2. ve 6. ölçü uzun-kısa başlar: ilk nota bir buçuk sekizlik sürer, ikincisi üçüncü sekizlikten hemen önce gelir ve yalnız yarım sekizlik sürer. Ekrandaki ezgi Ostinato düzenlemesidir; bas ve akorlar ekranda yok."
     }
   ],
   "referenceAudio": {
@@ -48,8 +48,8 @@
       "A3"
     ],
     "task": {
-      "en": "Run 1, measured: play the melody alone from the screen with the click, first in two-bar sections, then bars 1–10 at ♩=60. Run 2, not measured: from your own copy of the score, play bars 1–10 with the bass and the chord notes under the melody.",
-      "tr": "1. çalış, ölçülür: ezgiyi ekrandan klikle tek başına çal; önce iki ölçülük bölümlerle, sonra 1–10. ölçüleri ♩=60'ta. 2. çalış, ölçülmez: 1–10. ölçüleri kendi notandan, ezginin altında bas ve akor notalarıyla çal."
+      "en": "Run 1, measured: play the melody alone from the screen with the click, first in two-bar sections, then bars 1–10 at ♩=60. Run 2, optional and not measured: if you already read staff notation and have a copy of the score, play bars 1–10 with the bass and the chord notes under the melody.",
+      "tr": "1. çalış, ölçülür: ezgiyi ekrandan klikle tek başına çal; önce iki ölçülük bölümlerle, sonra 1–10. ölçüleri ♩=60'ta. 2. çalış, isteğe bağlı, ölçülmez: porte okuyabiliyorsan ve parçanın notası sende varsa 1–10. ölçüleri ezginin altında bas ve akor notalarıyla çal."
     },
     "sequence": "6/8: q.r qr E4:e | C4:q E4:e B3:q E4:e | C4:e. B3:s C4:e A3:q E4:e | F4:q E4:e D4:q C4:e | C4:q. B3:q E4:e | C4:q E4:e B3:q E4:e | C4:e. D4:s E4:e A3:q E4:e | F4:e D4:e B3:e A3:q G#3:e | F4:q. E4:q A4:e | F4:e D4:e B3:e A3:q G#3:e | A3:q. A3:q G3:e",
     "tempo": {

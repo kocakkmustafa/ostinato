@@ -11,8 +11,8 @@
       "tr": "6. tel şekli bir tel yukarıda da çalışır. Kök artık 5. telde, beşli 4. telde."
     },
     {
-      "en": "A5: x-0-2-x-x-x. Open string 5 gives A2, string 4 at fret 2 gives E3.",
-      "tr": "A5: x-0-2-x-x-x. Açık 5. tel La2'yi, 4. telin 2. perdesi Mi3'ü verir."
+      "en": "A5: x-0-2-x-x-x. Open string 5 gives A2, finger 1 on string 4 at fret 2 gives E3.",
+      "tr": "A5: x-0-2-x-x-x. Açık 5. tel La2'yi, 4. telin 2. perdesindeki 1. parmak Mi3'ü verir."
     },
     {
       "en": "C5: x-3-5-x-x-x. Finger 1 on string 5, fret 3 (C3); finger 3 on string 4, fret 5 (G3).",
@@ -23,8 +23,8 @@
       "tr": "D5: x-5-7-x-x-x. Aynı şekli iki perde yukarı taşı: Re3 ve La3."
     },
     {
-      "en": "String 6 must stay quiet. Let the tip of finger 1 touch it lightly, and start each stroke on string 5.",
-      "tr": "6. tel sessiz kalmalı. 1. parmağın ucu ona hafifçe değsin ve her vuruşa 5. telden başla."
+      "en": "String 6 must stay quiet. Start each stroke on string 5; in C5 and D5, also let the tip of finger 1 touch string 6 lightly. The underside of finger 1 keeps strings 3 to 1 quiet.",
+      "tr": "6. tel sessiz kalmalı. Her vuruşa 5. telden başla; C5 ve D5'te 1. parmağın ucu da 6. tele hafifçe değsin. 1. parmağın alt yüzü 3.–1. telleri sessiz tutar."
     }
   ],
   "referenceAudio": {
@@ -49,7 +49,7 @@
   "prerequisites": [],
   "selfCheck": [
     { "en": "Every string of the chord rang when I plucked them one by one.", "tr": "Akorun tellerini tek tek çekince hepsi çaldı." },
-    { "en": "String 6 stayed silent.", "tr": "6. tel sessiz kaldı." },
+    { "en": "String 6 and strings 3 to 1 stayed silent.", "tr": "6. tel ve 3.–1. teller sessiz kaldı." },
     { "en": "I can name the two sounding notes of each chord.", "tr": "Her akorun çalan iki notasını adlandırabiliyorum." },
     { "en": "My shoulders and fretting hand stayed loose.", "tr": "Omuzlarım ve sol elim gevşek kaldı." }
   ],

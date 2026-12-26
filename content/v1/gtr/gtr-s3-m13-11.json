@@ -15,12 +15,12 @@
       "tr": "1. tur, eşlik: 12 ölçü boyunca A, D ve E'de boogie kalıbı, swing'li, boogie dersindeki gibi."
     },
     {
-      "en": "Chorus 2, lead: an original A minor pentatonic melody at fret 5. It lands on D in bar 5, E in bar 9 and D in bar 10, and ends on E3 in bar 12.",
-      "tr": "2. tur, lead: 5. perdede özgün bir La minör pentatonik ezgi. 5. ölçüde Re'ye, 9. ölçüde Mi'ye, 10. ölçüde Re'ye iner ve 12. ölçüde Mi3'te biter."
+      "en": "Chorus 2, lead, in the A minor pentatonic shape at fret 5: A3 C4 D4 E4 | D4 C4 A3 | G3 A3 C4 A3 | A3 | D4 C4 A3 D4 | C4 D4 C4 A3 | A3 C4 E4 D4 | C4 A3 | E4 D4 E4 G4 E4 | D4 C4 D4 | C4 A3 G3 A3 | G3 E3. Play quarter notes and hold the last note of each bar to its end. Bar 9 starts with two swung eighths.",
+      "tr": "2. tur, lead, 5. perdedeki La minör pentatonik şeklinde: La3 Do4 Re4 Mi4 | Re4 Do4 La3 | Sol3 La3 Do4 La3 | La3 | Re4 Do4 La3 Re4 | Do4 Re4 Do4 La3 | La3 Do4 Mi4 Re4 | Do4 La3 | Mi4 Re4 Mi4 Sol4 Mi4 | Re4 Do4 Re4 | Do4 La3 Sol3 La3 | Sol3 Mi3. Dörtlük notalar çal ve her ölçünün son notasını ölçünün sonuna kadar tut. 9. ölçü iki swing'li sekizlikle başlar."
     },
     {
-      "en": "There is no gap between the choruses. During the last beat of chorus 1, move your hand to fret 5; the lead starts on A3, string 4, fret 7.",
-      "tr": "İki tur arasında boşluk yok. 1. turun son vuruşunda elini 5. perdeye taşı; lead La3'te, 4. tel 7. perdede başlar."
+      "en": "There is no gap between the choruses. On the last eighth of chorus 1, lift your hand and move it to fret 5, even if open strings sound; the lead starts on A3, string 4, fret 7.",
+      "tr": "İki tur arasında boşluk yok. 1. turun son sekizliğinde elini kaldır ve açık teller çalsa bile 5. perdeye taşı; lead La3'te, 4. tel 7. perdede başlar."
     },
     {
       "en": "The goal is ♩=90. Slower tempos are open for practice.",
@@ -47,8 +47,8 @@
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "Each chorus passes on its own. Accompaniment: Level 3 chord and timing accuracy; you judge the swing by ear. Lead: Level 3 note and timing accuracy.",
-        "tr": "Her tur kendi başına geçer. Eşlik: Seviye 3 akor ve zamanlama ölçütü; swing'e kulağınla sen karar verirsin. Lead: Seviye 3 nota ve zamanlama ölçütü."
+        "en": "Each chorus passes on its own. Accompaniment: each chord sounds clearly and lands on its beat, with a long-short feel. Lead: the notes are right and in time. You judge all of this by ear; the app does not measure it.",
+        "tr": "Her tur kendi başına geçer. Eşlik: her akor net duyulur ve vuruşuna oturur, uzun-kısa hissi vardır. Lead: notalar doğru ve zamanındadır. Bunların hepsine kulağınla sen karar verirsin; uygulama ölçmez."
       }
     }
   },

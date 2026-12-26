@@ -45,8 +45,8 @@
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "At least 90% of your notes are in the pool, across all eight bars.",
-        "tr": "Sekiz ölçünün tamamında notalarının en az %90'ı havuzdan gelir."
+        "en": "At least 90% of your notes are in the pool, across all eight bars. You check this yourself; the app does not measure it.",
+        "tr": "Sekiz ölçünün tamamında notalarının en az %90'ı havuzdan gelir. Bunu kendin kontrol edersin; uygulama ölçmez."
       }
     }
   },
