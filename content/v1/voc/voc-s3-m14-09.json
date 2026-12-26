@@ -11,16 +11,16 @@
       "tr": "Nicola Vaccai, İtalyan şarkı söyleme üzerine pratik yöntemini 1834'te Londra'da yayımladı. İlk dersi majör gamın basamakları üzerine kuruludur."
     },
     {
-      "en": "The words are a short Italian verse by Pietro Metastasio, starting \"Manca sollecita\". Italian vowels are pure, like the five vowels you practised: 'a', 'e', 'i', 'o', 'u'.",
-      "tr": "Sözler Pietro Metastasio'nun \"Manca sollecita\" diye başlayan kısa bir İtalyanca dizesidir. İtalyanca ünlüler, çalıştığın beş ünlü gibi saftır: 'a', 'e', 'i', 'o', 'u'."
+      "en": "The words are a short Italian verse by Pietro Metastasio, starting \"Manca sollecita\". Italian vowels are pure, like the five vowels you practised: a is 'ah', e is 'eh', i is 'ee', o is 'oh' and u is 'oo'.",
+      "tr": "Sözler Pietro Metastasio'nun \"Manca sollecita\" diye başlayan kısa bir İtalyanca dizesidir. İtalyanca ünlüler, çalıştığın beş ünlü gibi saftır: a, e, i, o ve u harfleri Türkçedeki 'a', 'e', 'i', 'o' ve 'u' gibi okunur."
     },
     {
       "en": "Most steps are slurred. Keep the line connected and move on the vowel; place each consonant quickly, just before its beat.",
       "tr": "Basamakların çoğu bağlıdır. Çizgiyi bağlı tut ve ünlü üzerinde ilerle; her ünsüzü vuruşundan hemen önce, çabucak yerleştir."
     },
     {
-      "en": "The lesson is in 4/4 and moves by step from low 1 up to 3 above 8. Two notes leave the scale: ♯4 in bar 3 leans up to 5, and ♭7 in bars 4–5 leans down to 6. Bars 11 and 15 have a dotted rhythm, 2 held for a beat and a half and then repeated as a short eighth.",
-      "tr": "Ders 4/4'lüktür ve alttaki 1'den 8'in üstündeki 3'e basamakla ilerler. İki nota gamın dışına çıkar: 3. ölçüdeki ♯4 5'e doğru yükselir, 4–5. ölçülerdeki ♭7 6'ya doğru iner. 11. ve 15. ölçülerde noktalı bir ritim vardır: 2 bir buçuk vuruş tutulur, sonra kısa bir sekizlikle tekrarlanır."
+      "en": "The lesson is in 4/4 and moves by step from low 1 up to 3 above 8. Two notes leave the scale: ♯4 (a half step above 4) in bar 3 leans up to 5, and ♭7 tops the climb in bar 4, then leans down to 6 at the end of bar 5. Bars 11 and 15 have a dotted rhythm, 2 held for a beat and a half and then repeated as a short eighth.",
+      "tr": "Ders 4/4'lüktür ve alttaki 1'den 8'in üstündeki 3'e basamakla ilerler. İki nota gamın dışına çıkar: 3. ölçüdeki ♯4 (4'ün yarım ses üstü) 5'e doğru yükselir; ♭7 ise 4. ölçüde çıkışın tepesidir, sonra 5. ölçünün sonunda 6'ya doğru iner. 11. ve 15. ölçülerde noktalı bir ritim vardır: 2 bir buçuk vuruş tutulur, sonra kısa bir sekizlikle tekrarlanır."
     },
     {
       "en": "Learn it in two steps. Sing the passage on 'ah' until the notes are secure, then add the words.",
@@ -42,8 +42,8 @@
     "measurement": ["M"],
     "engineSteps": ["A3", "A5"],
     "task": {
-      "en": "Read the passage the screen shows. Listen to the sample, sing it once on 'ah', then once with the words. Start at ♩=60 or slower and get faster only when that is easy, at most to ♩=72; a slower tempo passes too. Sing in your own octave.",
-      "tr": "Ekranın gösterdiği bölümü oku. Örneği dinle, bir kez 'a' ile, sonra bir kez sözlerle söyle. ♩=60'ta ya da daha yavaş başla ve ancak kolaysa hızlan, en fazla ♩=72; daha yavaş tempo da geçer. Kendi oktavında söyle."
+      "en": "The screen shows the beginning; the rest appears as you sing. Listen to the sample, sing it once on 'ah', then once with the words. Start at ♩=60 or slower and get faster only when that is easy, at most to ♩=72; a slower tempo passes too. Sing in your own octave.",
+      "tr": "Ekran başlangıcı gösterir; gerisi sen söyledikçe gelir. Örneği dinle, bir kez 'a' ile, sonra bir kez sözlerle söyle. ♩=60'ta ya da daha yavaş başla ve ancak kolaysa hızlan, en fazla ♩=72; daha yavaş tempo da geçer. Kendi oktavında söyle."
     },
     "sequence": "1:h 2 3 | 4 5 6 qr | 2:h 3 #4 | 5 6 b7 qr | 2':h 1' b7 | 6 5 4 qr | 6:h 5 4 | 3 2 1 qr | 1:h 2 3 | 4 5 6 7 | 1':h 2':q. 2':e | 3':h hr | 3':h 2' 1' | 7 6 5 4 | 3:h 2:q. 2:e | 1:h hr",
     "tempo": { "open": 60, "target": 72 },

@@ -26,8 +26,8 @@
       "tr": "Dron altta 1'i tutar. 5 akortluyken dronla kaynaşır; ♭3 onun üstünde yumuşak ve gölgeli duyulur."
     },
     {
-      "en": "The microphone stays off while the drone plays, so nothing is measured then.",
-      "tr": "Dron çalarken mikrofon kapalı kalır; bu yüzden o sırada hiçbir şey ölçülmez."
+      "en": "The microphone stays off while the drone plays: listen and compare by ear. The app checks your pitch when you sing the pattern alone, without the drone.",
+      "tr": "Dron çalarken mikrofon kapalı kalır: dinle ve kulağınla karşılaştır. Uygulama perdeni, kalıbı dron olmadan tek başına söylediğinde denetler."
     }
   ],
   "referenceAudio": {

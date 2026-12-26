@@ -15,8 +15,8 @@
       "tr": "Portede yukarısı perdede de yukarıdır. Söylemeden önce satırı gözünle izle: yukarı mı, aşağı mı, aynı mı."
     },
     {
-      "en": "Bar 1 climbs from do to fa. Bar 2 holds sol for two beats, then steps down fa, mi. Bar 3 turns around fa: fa, mi, re, mi. Bar 4 ends re to do.",
-      "tr": "1. ölçü do'dan fa'ya çıkar. 2. ölçü sol'ü iki vuruş tutar, sonra fa, mi diye iner. 3. ölçü fa çevresinde döner: fa, mi, re, mi. 4. ölçü re'den do'ya inerek biter."
+      "en": "Bar 1 climbs from do to fa. Bar 2 holds sol for two beats, then steps down fa, mi. Bar 3 starts on fa, steps down to re and turns back: fa, mi, re, mi. Bar 4 ends re to do.",
+      "tr": "1. ölçü do'dan fa'ya çıkar. 2. ölçü sol'ü iki vuruş tutar, sonra fa, mi diye iner. 3. ölçü fa'dan başlar, re'ye iner ve geri döner: fa, mi, re, mi. 4. ölçü re'den do'ya inerek biter."
     },
     {
       "en": "Mi to fa is the small step (a half step). Keep it close; the other steps here are whole steps.",
