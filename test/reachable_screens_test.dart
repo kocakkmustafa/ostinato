@@ -34,6 +34,7 @@ import 'package:ostinato/main.dart';
 import 'package:ostinato_posture/ostinato_posture.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import 'support/ear_singing_rig.dart';
 import 'support/piano_rig.dart';
 import 'support/voice_screen_rig.dart';
 import 'support/slow_disk.dart' as slow;
@@ -724,6 +725,7 @@ void main() {
         lesson: earCatalog.lesson('ear-s1-test')!,
         checks: _NoChecks(),
         testFlow: _NoFlow(),
+        earSinging: adultSings,
       ),
     );
     await waitFor(t, find.byKey(const Key('v1-reader-banner')));

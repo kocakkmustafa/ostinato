@@ -7,8 +7,11 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ostinato/app/account_connection.dart';
 import 'package:ostinato/app/account_data_directory.dart';
+import 'package:ostinato/app/age_gate_store.dart';
 import 'package:ostinato/app/curriculum/v1_lesson.dart';
 import 'package:ostinato/app/drill/drill_copy.dart';
 import 'package:ostinato/app/drill/drill_generator.dart';
@@ -20,6 +23,7 @@ import 'package:ostinato/app/practice/loop/v1_course_copy.dart';
 import 'package:ostinato/app/practice/loop/v1_lesson_reader_screen.dart';
 import 'package:ostinato/app/screens/settings_screen.dart';
 import 'package:ostinato/app/test_flow/test_flow_copy.dart';
+import 'package:ostinato/app/test_flow/test_flow_screen.dart';
 import 'package:ostinato/app/test_flow/test_flow_store.dart';
 import 'package:ostinato/app/voice/ear_singing.dart';
 import 'package:ostinato/app/voice/voice_copy.dart';
@@ -197,6 +201,7 @@ void main() {
     for (final path in [
       'lib/app/voice/ear_singing.dart',
       'lib/app/voice/voice_age.dart',
+      'lib/app/voice/voice_gate.dart',
       'lib/app/voice/voice_store.dart',
     ]) {
       final code = File(path)
@@ -335,15 +340,82 @@ void main() {
           reason: '${l.id} ${p.title.en}',
         );
       }
-      // Nothing is left to do, and no result was thrown away.
+      // Nothing is left to do.
       expect(find.byKey(const Key('test-flow-continue')), findsNothing);
-      expect(flow.parts.keys, contains(sungPart));
 
       await _open(tester, l, adultSings, flow: flow);
       await _tap(tester, const Key('v1-reader-test-flow'));
       for (var i = 0; i < parts.length; i++) {
         expect(find.byKey(Key('test-flow-part-$i')), findsOneWidget);
       }
+      // What was ticked before the question existed is still there.
+      expect(
+        tester.widget<Text>(find.byKey(Key('test-flow-status-$sungPart'))).data,
+        TestFlowCopy.partSelfDone.$1,
+      );
+    }
+  });
+
+  testWidgets('without a yes the last deciding part passes the test', (
+    tester,
+  ) async {
+    for (final l in _sung.where((l) => l.practice.sections.isNotEmpty)) {
+      final flow = _Flow();
+      final checks = _Checks();
+      final needed = [
+        for (final (i, p) in l.practice.sections.indexed)
+          if (p.required) i,
+      ];
+      for (final i in needed.skip(1)) {
+        await flow.record(l.id, i, passed: true);
+      }
+      final singing = EarSingingRig(kept: const VoiceState(adult: false))();
+      addTearDown(singing.dispose);
+      await singing.start();
+      await tester.pumpWidget(
+        _fresh(
+          TestFlowScreen(
+            lesson: l,
+            store: flow,
+            checks: checks,
+            earSinging: singing,
+            runPart: (_, part) async => part.required,
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(checks.checks, isEmpty);
+      await _tap(tester, const Key('test-flow-continue'));
+      expect(checks.checks[l.id]!.evidence, V1CheckEvidence.testPass);
+    }
+  });
+
+  testWidgets('another account on the same page is asked for itself', (
+    tester,
+  ) async {
+    final a = EarSingingRig(kept: const VoiceState(adult: true));
+    final b = EarSingingRig();
+    final rigs = [a, b].iterator;
+    final l = _lesson('ear-s1-m02-04');
+    final page = V1LessonReaderScreen(
+      lesson: _course(l),
+      checks: _Checks(),
+      earSinging: () => (rigs..moveNext()).current.call(),
+    );
+    for (final (user, asked) in [('a', false), ('a', false), ('b', true)]) {
+      await tester.pumpWidget(
+        AccountScope(
+          connection: null,
+          currentUserId: user,
+          child: practiceHost(page),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.byKey(_question), asked ? findsOneWidget : findsNothing);
+      expect(
+        find.text(l.practice.task.en),
+        asked ? findsNothing : findsOneWidget,
+      );
     }
   });
 
@@ -435,6 +507,40 @@ void main() {
       expect(rig.kept.younger, isTrue);
     });
 
+    testWidgets('younger, told after a no: the undo cannot take it back', (
+      tester,
+    ) async {
+      final account = Completer<bool?>();
+      final rig = EarSingingRig(account: () => account.future);
+      await _open(tester, l, rig.call, settle: false);
+      await tester.pump(const Duration(seconds: 2));
+      await _tap(tester, _no);
+      expect(find.byKey(_undo), findsOneWidget);
+      account.complete(false);
+      await tester.pumpAndSettle();
+      expect(find.byKey(_undo), findsNothing);
+      expect(find.byKey(_under), findsOneWidget);
+      expect(rig.kept.younger, isTrue);
+    });
+
+    testWidgets('younger, told while the test is open: its sung parts go', (
+      tester,
+    ) async {
+      final account = Completer<bool?>();
+      final rig = EarSingingRig(
+        kept: const VoiceState(adult: true),
+        account: () => account.future,
+      );
+      final test = _lesson('ear-s2-test');
+      final sungPart = test.practice.sections.indexWhere((p) => !p.required);
+      await _open(tester, test, rig.call);
+      await _tap(tester, const Key('v1-reader-test-flow'));
+      expect(find.byKey(Key('test-flow-part-$sungPart')), findsOneWidget);
+      account.complete(false);
+      await tester.pumpAndSettle();
+      expect(find.byKey(Key('test-flow-part-$sungPart')), findsNothing);
+    });
+
     testWidgets('an adult is not asked', (tester) async {
       final rig = EarSingingRig(account: () async => true);
       await _open(tester, l, rig.call);
@@ -510,6 +616,40 @@ void main() {
       stopSignalsPassed: true,
     ).step;
 
+    test('the app keeps it in the folder of the account', () async {
+      final messenger =
+          TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+      const channel = MethodChannel('plugins.flutter.io/path_provider');
+      messenger.setMockMethodCallHandler(channel, (_) async => root.path);
+      addTearDown(() => messenger.setMockMethodCallHandler(channel, null));
+      EarSinging of(String? id) {
+        final singing = EarSinging.of(
+          AccountScope(
+            connection: null,
+            currentUserId: id,
+            child: const SizedBox(),
+          ),
+        );
+        addTearDown(singing.dispose);
+        return singing;
+      }
+
+      var singing = of(user);
+      await singing.start();
+      expect(singing.asks, isTrue);
+      await singing.answer(adult: true);
+      expect((await store(user).load()).adult, isTrue);
+      singing = of(null);
+      await singing.start();
+      expect((singing.asks, singing.allowed), (true, false));
+
+      // "Under 13" was once the answer on this device.
+      await AgeGateStore(directory: root).markBlocked();
+      singing = of(user);
+      await singing.start();
+      expect((singing.allowed, singing.underAge), (false, true));
+    });
+
     test('one answer counts in both courses, in both directions', () async {
       var singing = await ear();
       expect((singing.asks, singing.allowed), (true, false));
@@ -578,6 +718,17 @@ void main() {
             );
             await tester.pumpAndSettle();
             expect(await faultsToTheEnd(tester), isEmpty, reason: id);
+            if (state.adult == null && !state.younger) {
+              tester
+                  .state<ScrollableState>(find.byType(Scrollable).first)
+                  .position
+                  .jumpTo(0);
+              await tester.pumpAndSettle();
+              await tester.scrollUntilVisible(find.byKey(_no), 200);
+              await _tap(tester, _no);
+              expect(find.byKey(_undo), findsOneWidget);
+              expect(largestTextFaults(tester), isEmpty, reason: id);
+            }
             expect(tester.takeException(), isNull);
           }
         });

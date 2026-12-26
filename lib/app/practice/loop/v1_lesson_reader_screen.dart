@@ -432,7 +432,7 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
           store: store,
           checks: widget.checks,
           wayBack: widget.wayBack,
-          singing: !_unsung,
+          earSinging: _ear,
         ),
       ),
     );
@@ -835,9 +835,9 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  // In a sung ear lesson it changes with the age answer.
+                  // An answer to the age question changes it.
                   Semantics(
-                    liveRegion: _ear != null,
+                    liveRegion: _ear?.answered ?? false,
                     child: Text(
                       // Only the tuner banner has {v0}. A value the message
                       // does not use trips the catalog's placeholder check and

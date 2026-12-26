@@ -187,6 +187,7 @@ void main() {
             key: ValueKey(l.id),
             lesson: l,
             checks: _NoChecks(),
+            earSinging: adultSings,
           ),
         ),
       );

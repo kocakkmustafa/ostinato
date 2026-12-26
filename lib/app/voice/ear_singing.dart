@@ -28,13 +28,14 @@ bool isSungEarLesson(V1Lesson lesson) =>
 final _singingWords = RegExp(
   r'\b(sing(s|ing|er|ers)?|sang|sung|hum(s|med|ming)?|breath\w*|tight\w*|'
   r'comfortabl\w*|voices?|throat|syllable per|hold|your note|warm up|keep|'
-  r'choose|land|strain\w*|push\w*)\b',
+  r'choose|land|lean|aim|strain\w*|push\w*|parts? \d)\b',
   caseSensitive: false,
 );
 
 /// Whether a line of a sung lesson asks for singing or tells how to sing. It
 /// reads the English source, so it is the same in every language. A line too
-/// many is hidden rather than one too few.
+/// many is hidden rather than one too few; a list of numbered parts goes as a
+/// whole, or it would miss the one that also names singing.
 bool speaksOfSinging(GuitarText line) => _singingWords.hasMatch(line.en);
 
 /// The one yes/no question on age ([VoiceCopy.askAge]) in the ear course. The
@@ -95,13 +96,19 @@ final class EarSinging extends ChangeNotifier {
   bool get allowed => _adult ?? false;
   bool get underAge => _adult == false;
 
+  /// The question was answered in this visit.
+  bool get answered => _answered;
+  bool _answered = false;
+
   /// The question is on the page: nobody has answered it, and the account has
   /// said nothing within [accountWait].
   bool get asks => _state != null && !unreadable && _adult == null && !_waits;
   bool _waits = false;
 
-  /// "I tapped by mistake": only for a no given in this visit.
-  bool get canUndo => underAge && _beforeNo != null;
+  /// "I tapped by mistake": only for a no given in this visit, and not over an
+  /// age that the account has told meanwhile.
+  bool get canUndo =>
+      underAge && _beforeNo != null && _account == null && !_restricted;
 
   Future<void> start() async {
     _waits = true;
@@ -136,15 +143,16 @@ final class EarSinging extends ChangeNotifier {
   }
 
   Future<void> answer({required bool adult}) {
+    _answered = true;
     _beforeNo = adult ? null : _state;
     return _write((s) => s.copyWith(adult: adult));
   }
 
   Future<void> undo() async {
     final before = _beforeNo;
-    if (before == null) return;
+    if (before == null || !canUndo) return;
     _beforeNo = null;
-    await _write((_) => before);
+    await _write((now) => before.copyWith(younger: now.younger));
   }
 
   Future<void> _write(VoiceState Function(VoiceState) change) async {
@@ -199,10 +207,13 @@ class EarAgeCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: singing.unreadable
             ? [
-                Text(
-                  text(VoiceCopy.unreadable),
-                  key: const Key('ear-age-unreadable'),
-                  style: body,
+                Semantics(
+                  liveRegion: true,
+                  child: Text(
+                    text(VoiceCopy.unreadable),
+                    key: const Key('ear-age-unreadable'),
+                    style: body,
+                  ),
                 ),
               ]
             : singing.underAge
@@ -224,10 +235,14 @@ class EarAgeCard extends StatelessWidget {
                   ),
               ]
             : [
-                Text(
-                  uiText(context, VoiceCopy.askAge, values: age),
-                  key: const Key('ear-age-question'),
-                  style: body,
+                // It may come after the page, when the account says nothing.
+                Semantics(
+                  liveRegion: true,
+                  child: Text(
+                    uiText(context, VoiceCopy.askAge, values: age),
+                    key: const Key('ear-age-question'),
+                    style: body,
+                  ),
                 ),
                 const SizedBox(height: OstinatoSpace.xs),
                 Text(
