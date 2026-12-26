@@ -1,5 +1,6 @@
 // F2.5 — sonuç: sayaçlar, doğruluk/duyulma, geçiş kapısı (şemadaki pass),
-// hata haritası, önerilen adım, yerel ilerleme ve sıradaki dersin açılması.
+// hata haritası, önerilen adım ve yerel ilerleme. Sıradaki dersin açılması:
+// v1_course_catalog_test.dart.
 import 'dart:convert';
 import 'dart:io';
 

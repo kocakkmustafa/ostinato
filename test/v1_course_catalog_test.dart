@@ -55,6 +55,8 @@ void main() {
       expect(catalog.levels.map((l) => l.level), [1, 2, 3, 4]);
       expect(ids.first, 'gtr-s1-m01-01');
       expect(ids.last, 'gtr-s4-test-b');
+      expect(catalog.nextAfter(ids.first)!.id, ids[1]);
+      expect(catalog.nextAfter(ids.last), isNull);
     });
 
     test(
