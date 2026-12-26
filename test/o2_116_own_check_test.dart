@@ -531,7 +531,7 @@ void main() {
   testWidgets('14 languages, large text: the parts and each part stay on the '
       'screen and are not cut', (t) async {
     _tall(t, width: 360, height: 640);
-    Future<void> show(Widget home, String tag, double scale) async {
+    Future<void> show(Widget home, String tag, TextScaler scale) async {
       await t.pumpWidget(
         MaterialApp(
           theme: ostinatoTheme(),
@@ -539,9 +539,7 @@ void main() {
           supportedLocales: appSupportedLocales,
           localizationsDelegates: appLocalizationsDelegates,
           builder: (context, child) => MediaQuery(
-            data: MediaQuery.of(
-              context,
-            ).copyWith(textScaler: TextScaler.linear(scale)),
+            data: MediaQuery.of(context).copyWith(textScaler: scale),
             child: Builder(builder: (c) => ostinatoAppBuilder(c, child)),
           ),
           home: home,
