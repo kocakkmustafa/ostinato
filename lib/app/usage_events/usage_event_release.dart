@@ -51,6 +51,9 @@ AccountCrashReportConsent? startUsageEvents({
   @visibleForTesting Directory? directory,
   @visibleForTesting DateTime Function() today = ageToday,
   @visibleForTesting DateTime Function() now = DateTime.now,
+
+  /// Gets the end of the work on every moment that is noticed.
+  @visibleForTesting void Function(Future<void> done)? handling,
 }) {
   final endpoint = available ? observationEndpoint(url, publishableKey) : null;
   if (endpoint == null) return null;
@@ -77,7 +80,11 @@ AccountCrashReportConsent? startUsageEvents({
     deviceToken: newCrashDeviceToken(),
     now: now,
   );
-  usageListener = (moment) => unawaited(reporter.note(moment));
+  usageListener = (moment) {
+    final done = reporter.note(moment);
+    unawaited(done);
+    handling?.call(done);
+  };
   // Lives as long as the app.
   AppLifecycleListener(onResume: () => noteUsage(UsageMoment.appOpened));
   noteUsage(UsageMoment.appOpened);
