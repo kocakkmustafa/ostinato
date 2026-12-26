@@ -99,6 +99,22 @@ final class V1CourseLesson {
   static bool ownCheckTest(List<V1TestSection> sections) =>
       sections.isNotEmpty && !sections.any((s) => s.required);
 
+  /// The parts a test is made of: the ones that decide it, or all of them when
+  /// the learner checks every one ([own]). The test screen and the account
+  /// sync go by the same list.
+  static ({List<int> parts, bool own}) neededPartsOf(
+    List<V1TestSection> sections,
+  ) {
+    final own = ownCheckTest(sections);
+    return (
+      parts: [
+        for (final (i, s) in sections.indexed)
+          if (own || s.required) i,
+      ],
+      own: own,
+    );
+  }
+
   /// F2.6: a lesson whose on-screen drill this build can generate. The drill
   /// of a level test is only one of its parts (O2-146): on its own it would
   /// pass the test and open the next level, so it runs as a part or not at all.

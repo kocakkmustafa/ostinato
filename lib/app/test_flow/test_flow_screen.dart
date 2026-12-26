@@ -237,18 +237,13 @@ class _TestFlowScreenState extends State<TestFlowScreen> {
 
   bool _passed(int i) => _results?[i]?.passed ?? false;
 
-  List<int> get _requiredParts => [
-    for (var i = 0; i < _parts.length; i++)
-      if (_parts[i].required) i,
-  ];
-
-  /// O2-116 P3: every part is the learner's own check.
-  late final bool _own = V1CourseLesson.ownCheckTest(_parts);
+  late final _needed = V1CourseLesson.neededPartsOf(_parts);
 
   /// The parts this test is made of: the ones that decide it, or all of them.
-  late final List<int> _neededParts = _own
-      ? [for (var i = 0; i < _parts.length; i++) i]
-      : _requiredParts;
+  List<int> get _neededParts => _needed.parts;
+
+  /// O2-116 P3: every part is the learner's own check.
+  bool get _own => _needed.own;
 
   int? get _next {
     for (final i in _neededParts) {

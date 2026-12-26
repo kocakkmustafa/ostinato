@@ -219,9 +219,8 @@ HearingHint selectHearingHint(HearingHintInput input) {
 }
 
 /// The action that goes with [hint]: the permission hint opens Settings; the
-/// silent-microphone and noisy-room hints (their text says "stop here and
-/// check the setup") stop the run and open the setup wizard; no other hint has
-/// an action.
+/// silent-microphone and noisy-room hints stop the run and open the setup wizard;
+/// no other hint has an action.
 HearingHintAction hearingHintAction(HearingHint hint) => switch (hint) {
   HearingHint.permission => HearingHintAction.openSettings,
   HearingHint.micSilent || HearingHint.noisyRoom => HearingHintAction.openSetup,

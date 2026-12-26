@@ -84,8 +84,8 @@
         "required": false,
         "items": [
           {
-            "en": "I played Em, Am, E, A, D, G and C string by string. In at least 6 of the 7 chords every string sounded.",
-            "tr": "Em, Am, E, A, D, G ve C'yi tel tel çaldım. 7 akorun en az 6'sında her tel duyuldu."
+            "en": "I played Em, Am, E, A, D, G and C string by string. In at least 6 of the 7 chords every string of the chord sounded.",
+            "tr": "Em, Am, E, A, D, G ve C'yi tel tel çaldım. 7 akorun en az 6'sında akorun her teli duyuldu."
           }
         ],
         "source": "Görev metni, bölüm 3: \"Em, Am, E, A, D, G, C in order, string by string\" (kendi kontrolü)."

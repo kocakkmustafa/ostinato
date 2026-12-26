@@ -45,7 +45,7 @@
     "sections": [
       {
         "goBack": ["gtr-s3-m10-12"],
-        "title": { "en": "Riff", "tr": "Riff" },
+        "title": { "en": "Power-chord riff", "tr": "Power chord riff'i" },
         "kind": "selfCheck",
         "required": false,
         "items": [
@@ -79,7 +79,7 @@
       },
       {
         "goBack": ["gtr-s3-m12-12"],
-        "title": { "en": "Fingerstyle", "tr": "Parmak stili" },
+        "title": { "en": "Fingerstyle piece", "tr": "Parmak stili parça" },
         "kind": "selfCheck",
         "required": false,
         "items": [
@@ -96,7 +96,7 @@
       },
       {
         "goBack": ["gtr-s3-m13-11"],
-        "title": { "en": "Blues", "tr": "Blues" },
+        "title": { "en": "12-bar blues", "tr": "12 ölçülük blues" },
         "kind": "selfCheck",
         "required": false,
         "items": [
@@ -105,8 +105,8 @@
             "tr": "♩=90'da 12 ölçü shuffle eşlik, sonra soru ve cevaplarla 12 ölçü çaldım."
           },
           {
-            "en": "At least 90% of my answer notes were in the pool and at least 80% were on time, with a long-short feel.",
-            "tr": "Cevap notalarımın en az %90'ı havuzdandı, en az %80'i zamanındaydı; uzun-kısa his vardı."
+            "en": "At least 90% of my answer notes were from the A minor pentatonic scale. In both 12-bar halves at least 80% of what I played was on time, with a long-short feel.",
+            "tr": "Cevap notalarımın en az %90'ı La minör pentatoniktendi. 12 ölçülük iki yarıda da çaldıklarımın en az %80'i zamanındaydı; uzun-kısa his vardı."
           }
         ],
         "source": "Görev metni, bölüm 4: \"12 bars of shuffle accompaniment, then 12 bars of your own two-bar calls and two-bar pentatonic answers at ♩=90\" (kendi kontrolü)."
@@ -132,8 +132,8 @@
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "Riff: at least 85% of the chords complete and 80% of the strums on time. Pentatonic and fingerstyle: at least 85% of the notes right and 80% on time. Blues: at least 90% of your answer notes in the pool and 80% on time, with a long-short feel. Harmony: at least 85% of the chords complete, and you can name the key the capo shape sounds in. You check all of this yourself; the app does not measure it.",
-        "tr": "Riff: akorların en az %85'i tam, vuruşların %80'i zamanında. Pentatonik ve parmak stili: notaların en az %85'i doğru, %80'i zamanında. Blues: cevap notalarının en az %90'ı havuzdan, %80'i zamanında, uzun-kısa hisle. Armoni: akorların en az %85'i tam ve kapolu şeklin hangi tonda duyulduğunu söyleyebilirsin. Bunların hepsini kendin kontrol edersin; uygulama ölçmez."
+        "en": "Riff: at least 85% of the chords complete and 80% of the strums on time. Pentatonic and fingerstyle: at least 85% of the notes right and 80% on time. Blues: at least 90% of your answer notes from the A minor pentatonic scale and 80% of what you play in both halves on time, with a long-short feel. Harmony: at least 85% of the chords complete, and you can name the key the capo shape sounds in. You check all of this yourself; the app does not measure it.",
+        "tr": "Riff: akorların en az %85'i tam, vuruşların %80'i zamanında. Pentatonik ve parmak stili: notaların en az %85'i doğru, %80'i zamanında. Blues: cevap notalarının en az %90'ı La minör pentatonikten, iki yarıda da çaldıklarının %80'i zamanında, uzun-kısa hisle. Armoni: akorların en az %85'i tam ve kapolu şeklin hangi tonda duyulduğunu söyleyebilirsin. Bunların hepsini kendin kontrol edersin; uygulama ölçmez."
       }
     }
   },

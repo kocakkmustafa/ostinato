@@ -139,6 +139,45 @@ Future<void> _wait(WidgetTester t) async {
   }
 }
 
+/// The lessons a missed part sends back to.
+const _wayBack = {
+  'gtr-s1-test': [
+    'gtr-s1-m01-04',
+    'gtr-s1-m02-10',
+    'gtr-s1-m04-06',
+    'gtr-s1-m04-11',
+    'gtr-s1-m01-13',
+  ],
+  'gtr-s2-test': [
+    'gtr-s2-m05-13',
+    'gtr-s2-m06-13',
+    'gtr-s2-m08-10',
+    'gtr-s2-m09-13',
+    'gtr-s2-m09-08',
+  ],
+  'gtr-s3-test': [
+    'gtr-s3-m10-12',
+    'gtr-s3-m11-12',
+    'gtr-s3-m12-12',
+    'gtr-s3-m13-11',
+    'gtr-s3-m14-12',
+  ],
+  'gtr-s4-test-a': [
+    'gtr-s4-m16-11',
+    'gtr-s4-m17-10',
+    'gtr-s4-m18-10',
+    'gtr-s4-m19a-05 gtr-s4-m19a-06',
+    'gtr-s4-m19a-13 gtr-s4-m19a-17',
+  ],
+  'gtr-s4-test-b': [
+    'gtr-s4-m16-11',
+    'gtr-s4-m17-10',
+    'gtr-s4-m18-10',
+    'gtr-s4-m19b-05 gtr-s4-m19b-06 gtr-s4-m19b-07',
+    'gtr-s4-m19b-18',
+  ],
+};
+
 void main() {
   final catalog = V1CourseCatalog([
     for (final f in Directory('content/v1/gtr').listSync())
@@ -163,17 +202,19 @@ void main() {
   tearDown(() => RustDrills.shared = RustDrills());
 
   group('files', () {
-    test('five parts each; a part names its lesson, and the parts name no '
-        'lesson the test does not name', () {
+    test('five parts each, and each names the lessons that teach it', () {
       for (final id in _five) {
         final practice = _lesson(id).practice;
         expect(practice.sections, hasLength(5), reason: id);
         for (final s in practice.sections) {
           expect(s.kind, V1SectionKind.selfCheck, reason: id);
           expect(s.required, isFalse, reason: id);
-          expect(s.goBack, hasLength(1), reason: '$id ${s.title.en}');
-          expect(practice.goBack, contains(s.goBack.single), reason: id);
         }
+        expect(
+          [for (final s in practice.sections) s.goBack.join(' ')],
+          _wayBack[id],
+          reason: id,
+        );
         expect(catalog.lesson(id)!.isOwnCheckTest, isTrue);
         expect(catalog.lesson(id)!.passable, isFalse);
         expect(catalog.lesson(id)!.requiredParts, (

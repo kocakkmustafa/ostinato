@@ -1039,8 +1039,7 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
                 ),
               ]),
             // Nothing was judged on a page without a drill or test: offered,
-            // not asked for. A drill or test part says it after a miss; the ear
-            // part of the Level 1 test leaves it here (O2-143).
+            // not asked for. A drill or test part says it after a miss.
             if (!done && !_hasTestFlow && !_hasDrill)
               WayBackCard(
                 wayBack: widget.wayBack,

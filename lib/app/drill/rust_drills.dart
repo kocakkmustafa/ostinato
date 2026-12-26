@@ -106,7 +106,7 @@ bool isRustDrill(V1Drill drill) =>
     !supportsDrill(drill) && _requestOf(drill) != null;
 
 /// The drill is one part of a test (part 5 of the Level 1 test, by ear): it
-/// can be done on its own, but passing it never finishes the lesson.
+/// is asked there, and passing it never finishes the lesson.
 bool isPartDrill(V1Drill drill) =>
     _requestOf(drill)?.set == 'open_string_by_ear';
 

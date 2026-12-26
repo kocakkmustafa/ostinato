@@ -120,6 +120,64 @@ void main() {
       }
     });
 
+    test(
+      'own checks on two phones complete the test as a self-report',
+      () async {
+        final (a, b) = await pair();
+        Future<void> own(Phone phone, int part) => phone.parts.record(
+          ownTestLesson,
+          part,
+          passed: true,
+          criteria: null,
+          at: syncDay.add(Duration(hours: part)),
+        );
+        await own(a, 0);
+        await a.sync.sync();
+        expect(await a.checks.load(), isEmpty);
+        await own(b, 1);
+        await b.sync.sync();
+        await a.sync.sync();
+        for (final phone in [a, b]) {
+          final check = (await phone.checks.load())[ownTestLesson];
+          expect(check?.evidence, V1CheckEvidence.selfReport);
+          expect(check?.measured, isFalse);
+          expect(check?.criteria, isNull);
+          expect(check?.at.toUtc(), syncDay.add(const Duration(hours: 1)));
+        }
+      },
+    );
+
+    test(
+      'own checks on two phones leave an older self-report as it is',
+      () async {
+        final (a, b) = await pair();
+        final before = syncDay.subtract(const Duration(days: 30));
+        await a.checks.record(
+          ownTestLesson,
+          V1CheckEvidence.selfReport,
+          at: before,
+        );
+        await a.sync.sync();
+        for (final (part, phone) in [a, b].indexed) {
+          await phone.parts.record(
+            ownTestLesson,
+            part,
+            passed: true,
+            criteria: null,
+            at: syncDay,
+          );
+          await phone.sync.sync();
+        }
+        await a.sync.sync();
+        for (final phone in [a, b]) {
+          final check = (await phone.checks.load())[ownTestLesson];
+          expect(check?.evidence, V1CheckEvidence.selfReport);
+          expect(check?.at.toUtc(), before);
+          expect(await phone.parts.load(ownTestLesson), hasLength(2));
+        }
+      },
+    );
+
     test('a phone set up from a backup counts for itself', () async {
       final (a, _) = await pair();
       await a.play(lesson1);

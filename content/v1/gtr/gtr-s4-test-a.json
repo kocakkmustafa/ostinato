@@ -15,8 +15,8 @@
       "tr": "1. bölüm, barre: E- ve A-şekli barre akorları karıştıran 16 ölçü, ♩=80. 2. bölüm, gam: ♩=80'de sekizliklerle iki oktav Sol majör, ardından üçlü sekans."
     },
     {
-      "en": "Part 3, reading: a new eight-bar line in first position at ♩=66.",
-      "tr": "3. bölüm, okuma: birinci pozisyonda yeni bir sekiz ölçülük dizi, ♩=66."
+      "en": "Part 3, reading: a new eight-bar line in first position at ♩=66. The app does not show one: take it from a book or another source.",
+      "tr": "3. bölüm, okuma: birinci pozisyonda yeni bir sekiz ölçülük dizi, ♩=66. Uygulama bunu göstermez: bir kitaptan ya da başka bir kaynaktan al."
     },
     {
       "en": "Part 4, Travis: a new 16-bar Travis piece with chord changes at ♩=72. Part 5, study: a public-domain study by Sor or Carcassi, in the Ostinato engraving.",
@@ -44,8 +44,8 @@
     },
     "sections": [
       {
-        "goBack": ["gtr-s4-m15-11"],
-        "title": { "en": "Barre", "tr": "Barre" },
+        "goBack": ["gtr-s4-m16-11"],
+        "title": { "en": "Barre chords", "tr": "Barre akorları" },
         "kind": "selfCheck",
         "required": false,
         "items": [
@@ -61,7 +61,7 @@
         "source": "Görev metni, bölüm 1: \"the 16 bars of E-shape and A-shape chords from the A-shape checkpoint, at ♩=80\" (kendi kontrolü)."
       },
       {
-        "goBack": ["gtr-s4-m16-11"],
+        "goBack": ["gtr-s4-m17-10"],
         "title": { "en": "Scale", "tr": "Gam" },
         "kind": "selfCheck",
         "required": false,
@@ -78,7 +78,7 @@
         "source": "Görev metni, bölüm 2: \"G major two octaves, eighths at ♩=80, plus a sequence in thirds\" (kendi kontrolü)."
       },
       {
-        "goBack": ["gtr-s4-m17-10"],
+        "goBack": ["gtr-s4-m18-10"],
         "title": { "en": "Reading", "tr": "Okuma" },
         "kind": "selfCheck",
         "required": false,
@@ -95,8 +95,8 @@
         "source": "Görev metni, bölüm 3: \"a new eight-bar line at ♩=66\" (kendi kontrolü)."
       },
       {
-        "goBack": ["gtr-s4-m18-10"],
-        "title": { "en": "Travis", "tr": "Travis" },
+        "goBack": ["gtr-s4-m19a-05", "gtr-s4-m19a-06"],
+        "title": { "en": "Travis piece", "tr": "Travis parçası" },
         "kind": "selfCheck",
         "required": false,
         "items": [
@@ -112,7 +112,7 @@
         "source": "Görev metni, bölüm 4: \"a new 16-bar piece with the p-i-p-m pattern, pinches and chord changes at ♩=72\" (kendi kontrolü)."
       },
       {
-        "goBack": ["gtr-s4-m19a-18"],
+        "goBack": ["gtr-s4-m19a-13", "gtr-s4-m19a-17"],
         "title": { "en": "Study", "tr": "Etüt" },
         "kind": "selfCheck",
         "required": false,

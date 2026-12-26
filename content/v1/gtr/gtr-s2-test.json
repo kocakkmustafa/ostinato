@@ -19,8 +19,8 @@
       "tr": "3. bölüm, teknik: 1–4. perdelerde altı telde kromatik çıkış-iniş, sekizliklerle, ♩=80."
     },
     {
-      "en": "Part 4, reading: an eight-bar TAB line you have not played, with a C major or G major passage, at ♩=76. The app does not show one: take it from a book or another TAB source. Part 5, by ear: play back 3 motifs, up to 3 tries each.",
-      "tr": "4. bölüm, okuma: daha önce çalmadığın, Do majör ya da Sol majör pasajlı sekiz ölçülük bir TAB dizisi, ♩=76. Uygulama bunu göstermez: bir kitaptan ya da başka bir TAB kaynağından al. 5. bölüm, kulaktan: 3 motifi geri çal, her biri için en fazla 3 deneme."
+      "en": "Part 4, reading: an eight-bar TAB line you have not played, with a C major or G major passage, at ♩=76. The app does not show one: take it from a book or another TAB source. Part 5, by ear: play back 3 motifs, up to 3 tries each. Record the motifs earlier, or ask someone to play them.",
+      "tr": "4. bölüm, okuma: daha önce çalmadığın, Do majör ya da Sol majör pasajlı sekiz ölçülük bir TAB dizisi, ♩=76. Uygulama bunu göstermez: bir kitaptan ya da başka bir TAB kaynağından al. 5. bölüm, kulaktan: 3 motifi geri çal, her biri için en fazla 3 deneme. Motifleri önceden kaydet ya da birinden çalmasını iste."
     },
     {
       "en": "For every attempt, choose new chord pairs for part 1, a new line for part 4 and new motifs for part 5. The other parts stay the same.",
@@ -75,7 +75,7 @@
       },
       {
         "goBack": ["gtr-s2-m08-10"],
-        "title": { "en": "Technique", "tr": "Teknik" },
+        "title": { "en": "Chromatic technique", "tr": "Kromatik teknik" },
         "kind": "selfCheck",
         "required": false,
         "items": [
