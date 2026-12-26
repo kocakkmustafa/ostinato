@@ -185,12 +185,22 @@ Every confirmed fault was searched as a kind through all 745 lessons and repaire
 | a piece in 6/8 that the staff shows in 3/4 | 2 | 2 |
 | a safety line that can be read as permission | 2 | 11 |
 | a breath taken from a note although a rest stands there | 2 | 7 |
-| faults that stand in one text only, and later corrections | 13 | 13 |
+| faults that stand in one text only, and later corrections | 21 | 16 |
 | Turkish text alone (words with a second reading, calques) | 51 | 105 |
 
 ### The other twelve languages
 
 One reader per group of languages wrote the new texts for the changed English lines, repaired the faults and searched each kind; another fresh reader then read every changed text against its English. "Hits" are the lines the patterns found, "read" those read by eye.
+
+#### ar
+
+| Kind | Hits | Read | Repaired |
+|---|---|---|---|
+| "each / of each" standing without the noun it counts, so the listener cannot tell each what | 351 | 351 | 4 |
+| the verb علّم used for "mark" or "tick" with a direct object, which reads first as "teach" | 253 | 253 | 51 |
+| new translations |  |  | 142 |
+
+Second reader: 197 texts read, 15 corrected, 1 of these for meaning.
 
 #### de
 
@@ -202,12 +212,80 @@ One reader per group of languages wrote the new texts for the changed English li
 | a wrong word for a group: 'Satz' (a sentence, in music a movement) for a set of questions or a practice run | 93 | 93 | 16 |
 | new translations |  |  | 142 |
 
+Second reader: 167 texts read, 5 corrected, 0 of these for meaning.
+
+#### es-419
+
+| Kind | Hits | Read | Repaired |
+|---|---|---|---|
+| a syllable name without an article reads as an ordinary Spanish word: la (the), mi (my), si (if) | 400 | 400 | 71 |
+| new translations |  |  | 142 |
+
+Second reader: 213 texts read, 6 corrected, 2 of these for meaning.
+
 #### fr
 
 | Kind | Hits | Read | Repaired |
 |---|---|---|---|
 | a noun used as if the page had introduced it, whose other musical sense misleads (échelle = scale, forme, réservoir) | 1085 | 221 | 7 |
 | new translations |  |  | 142 |
+
+Second reader: 149 texts read, 1 corrected, 1 of these for meaning.
+
+#### hi
+
+| Kind | Hits | Read | Repaired |
+|---|---|---|---|
+| bare संदर्भ, which means 'context' in daily use, for the reference audio | 75 | 75 | 46 |
+| आराम for comfort reads as 'rest' | 46 | 46 | 2 |
+| हर एक joins with the next noun and the subject is lost | 87 | 87 | 5 |
+| ज़ोर, the course's word for loudness and stress, used for growing effort | 109 | 109 | 12 |
+| the finger crease called a line (लकीर), or 'up or down' without saying across the strings | 44 | 44 | 5 |
+| new translations |  |  | 142 |
+
+Second reader: 212 texts read, 9 corrected, 2 of these for meaning.
+
+#### id
+
+| Kind | Hits | Read | Repaired |
+|---|---|---|---|
+| two words left to stand alone without a subject, so the listener cannot tell what to listen for | 62 | 62 | 1 |
+| a mistake told as "X, bukan Y", so the wrong note reads like the right one | 319 | 319 | 15 |
+| a mistake told in a bare present sentence, so it reads like an instruction or a rule | 1855 | 876 | 79 |
+| new translations |  |  | 142 |
+
+Second reader: 235 texts read, 12 corrected, 1 of these for meaning.
+
+#### it
+
+| Kind | Hits | Read | Repaired |
+|---|---|---|---|
+| a contrast or instruction collapses because one word also covers the other side (polpastrello = pad and tip; alto = high and loud; scala = scale and tempo ladder; non solo, non più) | 580 | 580 | 21 |
+| new translations |  |  | 142 |
+
+Second reader: 163 texts read, 8 corrected, 0 of these for meaning.
+
+#### ja
+
+| Kind | Hits | Read | Repaired |
+|---|---|---|---|
+| an app result label standing as plain words without quotes, or a pronoun with no clear referent | 454 | 308 | 8 |
+| new translations |  |  | 142 |
+
+Second reader: 150 texts read, 7 corrected, 4 of these for meaning.
+
+#### ko
+
+| Kind | Hits | Read | Repaired |
+|---|---|---|---|
+| a bare word for 'reference' (기준 = standard, 기준음 = one tone, 기준 라인) where the recording is meant | 153 | 153 | 14 |
+| a beat or bar number that reads as a length (4박 동안 = for four beats) | 28 | 28 | 8 |
+| an item, opus or time-signature number that runs into the next number (1 3번 줄, Op. 101 17번, 3/4 8마디) | 84 | 84 | 14 |
+| a word-for-word image for a rolled chord or a sound | 87 | 87 | 1 |
+| seen on the way: 개방음 (open string) for a chord that is only not muted, in the lessons whose new English says 'unmuted' | 5 | 5 | 3 |
+| new translations |  |  | 142 |
+
+Second reader: 182 texts read, 4 corrected, 1 of these for meaning.
 
 #### pl
 
@@ -220,11 +298,34 @@ One reader per group of languages wrote the new texts for the changed English li
 | bare wysokość that reads as height | 239 | 239 | 19 |
 | new translations |  |  | 142 |
 
+Second reader: 177 texts read, 8 corrected, 0 of these for meaning.
+
+#### pt-BR
+
+| Kind | Hits | Read | Repaired |
+|---|---|---|---|
+| a part of the guitar is named or placed wrongly, so the learner looks or moves to the wrong place (nut, headstock, bridge, neck/arm, fret wire) | 394 | 394 | 3 |
+| seen on the way: 'aberta' (open string) for a note that is not muted | 1 | 1 | 1 |
+| new translations |  |  | 142 |
+
+Second reader: 146 texts read, 5 corrected, 0 of these for meaning.
+
+#### zh-Hans
+
+| Kind | Hits | Read | Repaired |
+|---|---|---|---|
+| a verb of squeezing or pushing with the wrong object or none, so it is unclear who presses what | 402 | 402 | 4 |
+| new translations |  |  | 142 |
+
+Second reader: 146 texts read, 8 corrected, 3 of these for meaning.
+
 ## What this read supports and what it does not
 
 In 70 lessons (five per language) a fresh reader and a second one still found 88 faults that hold, 11 of them wrong and 77 unclear; so this read does not support the search as proof that the lessons are free of faults, and it supports only that these faults and the texts of the same kinds that we found with them are repaired.
 
 - There is no number for the repaired state. No new sample was drawn.
 - The lessons outside the five per language were searched for these kinds, not read whole.
+- The search has gaps of its own. "Hits" come from word patterns, so the same fault in other words is not found. In French 221 of 1,085 hits were read, in Japanese 308 of 454, in Indonesian 876 of 1,855 for one kind. In Arabic, German, Spanish, Hindi, Indonesian and Polish many long texts were read only as the piece around the found word.
+- The second readers saw the changed texts, not the unchanged ones around them. Their corrections, and the nine English lines changed after them with their translations, had no third reader of their own language; the final review looked at the difference as a whole.
 - No screen of the app shows the error lines (`commonErrors`), the easier version (`adaptation`) or the sound description today. They were read, counted and repaired all the same, because they are part of the lesson data.
 - Nothing of this was looked at on a device.
