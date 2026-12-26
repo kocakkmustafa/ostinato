@@ -3,7 +3,7 @@
 This file is the source text for the public Ostinato support page of Yula Lab. The website team publishes it; the website is built in another repository.
 
 - Languages: English and Turkish are written here. The other 12 app languages are not written in this file.
-- Checked against: `main` `74e8b70d`, app version `2.0.0+13` (`pubspec.yaml#version`), as a release build (switches in `lib/app/ostinato_release_policy.dart`). The shared account code (repository `motion-core`, read at `81ce82bf`; the names were found again on 2026-12-24 at `f48b17cf`, the pin in `pubspec.yaml#motion_account`) is written below as `core:`; the paths after `core:` are inside `packages/motion_account/lib/src/`.
+- Checked against: `main` `74e8b70d`, app version `2.0.0+13` (`pubspec.yaml#version`), as a release build (switches in `lib/app/ostinato_release_policy.dart`). The shared account code (repository `motion-core`, read at `81ce82bf`; the names were found again on 2026-12-26 at `072ec321`, the pin in `pubspec.yaml#motion_account`) is written below as `core:`; the paths after `core:` are inside `packages/motion_account/lib/src/`.
 - The `Source:` lines under each answer are for maintainers. They are not part of the public page. Do not publish them. A pointer is written `path#name`: the declaration, key or heading to look for, not a line number; `#name` alone is in the file named before it.
 - Rule: an answer is changed in the same pull request as the behaviour it describes, here and in the 12 translations `FAQ.<language>.md` beside this file. `test/o2_122_support_answers_test.dart` compares their numbers, lists, addresses and button names with this file; a change of the other words needs a reader.
 - Lesson numbers are not written here on purpose: the count lives in `tool/count_lessons.py` and a gate watches README and store text.
@@ -239,6 +239,6 @@ Source: `lib/app/ostinato_release_policy.dart#ostinatoCrashReportSenderConfigure
 - Billing problems, charges, family sharing and Ask to Buy: the store's own support (Apple or Google).
 - Free trial or introductory offers: depend on the store and the account; the offer is shown on the membership page. Send the user to the membership page and the store.
 - When a feature, course or language will be open: not answered; the repo states no dates.
-- A lost password or an e-mail that does not arrive: "Forgot password" is on the sign-in page and "Resend verification email" is on the create-account page (`core:motion_account_page.dart#_signInForm`); if that fails, support.
+- A lost password or an e-mail that does not arrive: "Forgot password" is on the sign-in page and in the account deletion dialog, "Resend verification email" is on the create-account page (`core:motion_account_page.dart#_signInForm`); if that fails, support.
 - Whether a particular device is supported: not verified in the repo; the store page lists the requirements.
 - How long account deletion takes and what the provider keeps in its logs: not stated in the repo (`docs/store/PRIVACY-DECLARATIONS-2.0.md`, table 1 row 19 and checklist line 19); send the user to the privacy page and support.

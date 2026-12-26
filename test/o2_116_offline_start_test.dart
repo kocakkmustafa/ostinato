@@ -35,12 +35,21 @@ const _user = {
   'app_metadata': <String, Object>{},
 };
 
+/// The SDK reads the end of a session from the token alone.
+String _token(DateTime end) => [
+  for (final part in [
+    {'alg': 'none'},
+    {'sub': _alice, 'exp': end.millisecondsSinceEpoch ~/ 1000},
+  ])
+    base64Url.encode(utf8.encode(jsonEncode(part))).replaceAll('=', ''),
+  'x',
+].join('.');
+
 Map<String, Object> _session({bool ended = false}) => {
-  'access_token': 'synthetic access',
+  'access_token': _token(DateTime.now().add(Duration(hours: ended ? -2 : 24))),
   'refresh_token': 'synthetic refresh',
   'token_type': 'bearer',
   'expires_in': 3600,
-  'expires_at': ended ? 1000000000 : 4102444800,
   'user': _user,
 };
 
@@ -238,6 +247,8 @@ void main() {
         server.offline = true;
         await start(tester);
         await until(tester, 'open offline', open);
+        final session = Supabase.instance.client.auth.currentSession!;
+        expect(session.isExpired, ended);
         expect(connection.userId.value, _alice);
         for (var i = 0; i < 2; i++) {
           final status = await tester.runAsync(

@@ -59,7 +59,7 @@ The app's own code (`app:lib`, excluding the generated notices file) has one `.f
 | Flow | Where | Authentication | Authorisation | Validation | Rate limit |
 |---|---|---|---|---|---|
 | Purchase and restore via the store plugin, then server verification | `app:lib/app/membership_purchase_hub.dart`, `app:lib/app/ostinato_membership_page.dart`; evidence sent by core `supabase_server_adapter.dart:28-45` | Store account on the device; Motion session for the server call | Entitlement is granted only after the server verifies with the store, never from the client; the reply is checked against user id, product and dates, `supabase_server_adapter.dart:66-90` | Server side, `core:supabase/functions/motion-verify-purchase/index.ts:60-68` | See section 2 |
-| Membership status at app start and before paid lessons | `app:lib/app/ostinato_paid_access.dart`; cache `app:lib/app/membership_record_store.dart:108` | Motion session | Server answer decides; the cached answer is kept for a limited time (`app:lib/app/motion_account_bootstrap.dart:115-119`) | Response shape checked, core `motion_account_client.dart:1068-1075` | See section 2 |
+| Membership status at app start and before paid lessons | `app:lib/app/ostinato_paid_access.dart`; cache `app:lib/app/membership_record_store.dart:108` | Motion session | Server answer decides; the cached answer is kept for a limited time (`app:lib/app/motion_account_bootstrap.dart:714`) | Response shape checked, core `motion_account_client.dart:1068-1075` | See section 2 |
 | Store-to-server notifications | Server only | Store signatures | See section 2 | see core | See section 2 |
 
 ## 5. Local storage on the device
