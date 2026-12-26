@@ -12454,7 +12454,6 @@
 "a6c3925bfe305c78":"The screen shows both parts; yours is the lower one, in filled blocks. Before you sing you see only the start, so here is your whole part: mi-re-do-mi, fa-mi-re, do, ti, mi-re-do-ti, la-sol-ti, mi-re-do-ti, do. Every ti, la and sol is below do. Read it before you sing: look for steps, jumps and long notes.",
 "bdafbba47d51c641":"Bars 5–6: sixths, with a third on the last long note, and your part dips below do. Bars 7–8: thirds again, down to the ti below do, then a step up to do.",
 "be5712230ec9878a":"Read your part in the explanation, then sing your eight bars alone on 'la' at ♩=70; the app checks them. Then listen to one bar of the accompaniment, sing them again under the upper part and compare by ear. Sing in your own octave.",
-"cf422312e54ffdb5":"First sing the root, third and fifth of all 8 chords alone on 'la', about two seconds each, with a rest after each chord; the app checks them. Then sing them with the accompaniment: when a chord starts, sing its three notes, then rest until the next chord starts. Compare by ear. Sing in your own octave.",
 "02c18a4e8c545536":"First sing the four thirds alone on 'oo', about 4 seconds each, with a rest between them: mi, la, ti, mi; the app checks them. Then, when a chord sounds, hold its third for about 4 seconds: mi over I, la over IV, ti over V, mi over I. Fine-tune until it blends. Then tick the checklist. Sing in your own octave.",
 "b07014670384c063":"Listen to your part, then sing the sixteen bars alone on 'la' at ♩=76; the app checks them. Then sing them again under the upper part and compare by ear. Practise at a slower tempo first if you need to; the goal is ♩=76. Sing in your own octave.",
 "4a297c1ebf0e8278":"Sings the traditional melody Londonderry Air, a pickup and 16 bars, in a personal key at ♩=66, keeping the wide leaps easy.",
@@ -12686,6 +12685,7 @@
 "65f516bc41297f95":"If anything feels uncomfortable, stop. The part you are singing ends without a result; passed parts are kept, and you can come back another day.",
 "595926e4a95965e2":"Every task is moved into your personal key and compared in your own octave. No note outside your comfortable range is asked for. If anything feels uncomfortable, stop. The part you are singing ends without a result; passed parts are kept, and you can come back another day.",
 "8ed393be71a579b3":"The tune covers more than an octave, from low 5 to ♭7. The app places it in your comfortable range. If a note or a phrase goes too high, leave it out. Bars 9 and 13 are the highest; you can also sing just that bar an octave lower.",
-"9f937325bb534af7":"Your highest note is ti. Sing it lightly. If ti, la or any other note is not comfortable, leave it out and come back in on the next easy note."
+"9f937325bb534af7":"Your highest note is ti. Sing it lightly. If ti, la or any other note is not comfortable, leave it out and come back in on the next easy note.",
+"c38b9f339b95a5c2":"First sing the root, third and fifth of all 8 chords alone on 'la', about two seconds each, with a rest after each chord; the app checks them. Then sing them while the app plays the chords: when a chord starts, sing its three notes, then rest until the next chord starts. Compare by ear. Sing in your own octave."
 }
 }
