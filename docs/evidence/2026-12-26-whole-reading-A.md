@@ -37,7 +37,7 @@ The kinds that ran through the course:
 - "Make it easier" asked for chosen questions in a set that the app draws at random.
 - A term was used before it was taught.
 
-One repair in the data: the sound example of the three power chord lessons `gtr-s3-m10-01`, `-02` and `-07` played single high notes (E5, G5 ...). It now plays the notes of each chord string by string; a test holds this.
+One repair in the data: the sound example of the three power chord lessons `gtr-s3-m10-01`, `-02` and `-07` played single high notes (E5, G5 ...). It now plays the notes of each chord string by string; a test holds this. The source notes of four ear lessons (`ear-s2-m05-02`, `-03`, `ear-s2-m08-05`, `-06`), which no screen shows, quote the repaired task now.
 
 ## The languages
 
