@@ -196,15 +196,33 @@ double foldedCents(double midi, int note) {
 }
 
 /// Question 16. A jump of the curve inside one slide: a hint, never a fault.
-/// Four half steps between two neighbouring readings; an octave step of the
-/// reading itself (a known slip of pitch finders) is not one.
+/// Four half steps between two neighbouring readings, with the voice staying on
+/// each side for a moment: a reading that slips where a sound breaks off comes
+/// back at once. An octave step of the reading itself (a known slip of pitch
+/// finders) is not one.
 int voiceCracks(List<VoicePoint> curve) {
+  bool stays(int from, int step) {
+    final here = curve[from];
+    for (var i = from + step; i >= 0 && i < curve.length; i += step) {
+      final midi = curve[i].midi;
+      if (midi == null || (midi - here.midi!).abs() > 2) return false;
+      if ((curve[i].at - here.at).abs() > .015) return true;
+    }
+    // The end of the curve so far says nothing yet; its start does.
+    return step < 0;
+  }
+
   var cracks = 0;
   for (var i = 1; i < curve.length; i++) {
     final a = curve[i - 1].midi, b = curve[i].midi;
     if (a == null || b == null) continue;
     final jump = (b - a).abs();
-    if (jump >= 4 && (jump - 12).abs() > .5) cracks++;
+    if (jump >= 4 &&
+        (jump - 12).abs() > .5 &&
+        stays(i - 1, -1) &&
+        stays(i, 1)) {
+      cracks++;
+    }
   }
   return cracks;
 }

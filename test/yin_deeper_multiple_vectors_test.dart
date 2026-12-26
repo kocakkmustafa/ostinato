@@ -56,7 +56,8 @@ Json _read(Json input, {required bool on}) {
   };
 }
 
-/// The settings of the three readers: the voice line, the tuner, the judge.
+/// The settings of the three readers: the voice line (until 2026-12-26, kept
+/// as cases), the tuner, the judge.
 const _voice = {
   'n': 2048,
   'rate': 22050,
@@ -74,6 +75,9 @@ const _tuner = {
   'noise': 0.0,
 };
 final _judge = {..._tuner, 'minHz': 55.0, 'maxHz': 1200.0};
+
+/// The voice line of today: half the window, from 63 Hz.
+final _line = {..._voice, 'n': 1024, 'minHz': 63.0};
 
 /// Name, then the settings, then `[period in samples, gain]` of each part.
 final Map<String, Json> _cases = {
@@ -140,6 +144,26 @@ final Map<String, Json> _cases = {
         [period, 1.0],
         [period / 2, .6],
         [period / 3, .4],
+      ],
+    },
+  for (final (name, noise, parts) in const [
+    ('plain', 0.0, [(200.0, 1.0)]),
+    ('third is strong', 0.0, [(67.0, 1.0), (201.0, .25)]),
+    ('mains', 0.0, [(367.5, 1.0)]),
+    // Ripples of a bright vowel on the way down to the period.
+    ('ripples', 0.0, [(172.0, 1.0), (86.0, .8), (9.7, .2)]),
+    ('ripples, low', 0.0, [(240.0, 1.0), (120.0, .8), (9.7, .25)]),
+    // One period and two are equally clear.
+    ('a note in noise', .42, [(84.3, 1.0)]),
+    ('a note in more noise', .46, [(84.3, 1.0)]),
+    ('a low note in noise', .42, [(171.4, 1.0)]),
+    ('noise alone', 1.0, <(double, double)>[]),
+  ])
+    'line, $name': {
+      ..._line,
+      'noise': noise,
+      'parts': [
+        for (final (period, gain) in parts) [period, gain],
       ],
     },
   'judge, prior is the note': {
@@ -215,7 +239,7 @@ void main() {
     }
   });
 
-  test('on: only a weak first dip with a far deeper multiple moves', () {
+  test('on: only the readings named here move', () {
     final moved = <String>{};
     for (final c in cases) {
       final on = _read(c['input'] as Json, on: true);
@@ -263,6 +287,13 @@ const _moves = {
   'judge, noise over a strong third',
   'voice, a little less deep than the limit',
   'voice, multiple under a quarter',
+  'line, third is strong',
+  'line, mains',
+  'line, ripples',
+  'line, ripples, low',
+  'line, a note in noise',
+  'line, a note in more noise',
+  'line, a low note in noise',
   'judge, prior is the note',
   'judge, prior is the third',
 };

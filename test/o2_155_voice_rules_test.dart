@@ -358,6 +358,10 @@ void main() {
       expect(voiceCracks(line([55, 56, 62, 63])), 1);
       expect(voiceCracks(line([55, 67, 55])), 0);
       expect(voiceCracks(line([55, null, 62])), 0);
+      // A reading that slips and comes back at once is no crack; a jump at the
+      // very end of the curve is not known yet.
+      expect(voiceCracks(line([55, 55, 63, 55, 55])), 0);
+      expect(voiceCracks(line([55, 55, 55, 62])), 0);
     });
   });
 

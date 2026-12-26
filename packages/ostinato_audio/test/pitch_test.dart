@@ -203,9 +203,9 @@ void main() {
   });
 
   group('a strong second or third partial', () {
-    // The reading window of the voice line: 2048 samples at 22,050 Hz.
+    // The reading window of the voice line: 1024 samples at 22,050 Hz.
     double? read(double hz, List<double> partials, {required bool on}) =>
-        YinPitchSource(minHz: 60, maxHz: 1100, deeperMultiple: on)
+        YinPitchSource(minHz: 63, maxHz: 1100, deeperMultiple: on)
             .analyze(
               SyntheticTone.harmonic(
                 f0Hz: hz,
@@ -214,7 +214,7 @@ void main() {
                 partials: partials,
                 attackSeconds: 0,
                 noiseAmplitude: 0,
-              ).sublist(0, 2048),
+              ).sublist(0, 1024),
               sampleRate: 22050,
               tStartUs: 0,
             )
@@ -246,6 +246,22 @@ void main() {
               reason: '$hz');
         }
       }
+    });
+
+    test('ripples of a bright vowel do not pull a low note up', () {
+      // A strong second and a high partial: the first dip under the threshold
+      // is a ripple on the way down to the period.
+      const vowel = [
+        0.6, 1.0, 0.1, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, //
+        0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.35,
+      ];
+      expect(absCents(read(110, vowel, on: false)!, 110), greaterThan(25));
+      expect(absCents(read(110, vowel, on: true)!, 110), lessThan(10));
+    });
+
+    test('a sound under the lowest note is no pitch', () {
+      expect(read(60, const [1.0], on: false), closeTo(63, .1));
+      expect(read(60, const [1.0], on: true), isNull);
     });
   });
 }
