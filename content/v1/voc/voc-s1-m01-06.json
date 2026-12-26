@@ -2,8 +2,8 @@
   "id": "voc-s1-m01-06",
   "title": { "en": "Start and release a short tone", "tr": "Kısa sesi başlat ve bırak" },
   "goal": {
-    "en": "Starts 4 short tones softly on the click at ♩=60 and releases each one gently.",
-    "tr": "♩=60'ta 4 kısa sesi klikte yumuşakça başlatır ve her birini hafifçe bırakır."
+    "en": "Starts 4 short tones softly on the click at ♩=60 (60 clicks a minute, one per second) and releases each one gently.",
+    "tr": "♩=60'ta (dakikada 60 klik, saniyede bir) 4 kısa sesi klikte yumuşakça başlatır ve her birini hafifçe bırakır."
   },
   "explanation": [
     {

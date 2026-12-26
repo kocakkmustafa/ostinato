@@ -14,16 +14,16 @@
       "tr": "Notayı dinle, sakin bir nefes al ve 'la' ya da 'mm' ile geri söyle."
     },
     {
-      "en": "Sing in your own octave. If a note is not easy, leave it out.",
-      "tr": "Kendi oktavında söyle. Bir nota kolay gelmiyorsa onu atla."
+      "en": "Sing in your own octave: the same note, higher or lower, where your voice is easy. If a note is not easy, leave it out.",
+      "tr": "Kendi oktavında söyle: aynı nota, daha tiz ya da daha pes, sesinin rahat olduğu yerde. Bir nota kolay gelmiyorsa onu atla."
     },
     {
       "en": "Start softly and hold the note steady for about two seconds so the microphone can read it.",
       "tr": "Yumuşak başla ve mikrofon okuyabilsin diye notayı yaklaşık iki saniye sabit tut."
     },
     {
-      "en": "A cent is a tiny step: 100 cents make a half step. Within 50 cents counts as the same note.",
-      "tr": "Cent çok küçük bir adımdır: 100 cent bir yarım ses eder. 50 cent içi aynı nota sayılır."
+      "en": "A cent is a tiny step: 100 cents make a half step, the distance from one piano key to the very next one, black or white. Within 50 cents counts as the same note.",
+      "tr": "Cent çok küçük bir adımdır: 100 cent bir yarım ses eder; bu, piyanoda bir tuştan siyah ya da beyaz hemen yanındaki tuşa olan uzaklıktır. 50 cent içi aynı nota sayılır."
     },
     {
       "en": "If you lose the note, stop and play the sample again.",
