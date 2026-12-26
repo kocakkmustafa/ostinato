@@ -132,10 +132,6 @@ enum PracticeCourse {
     'voc' => voice,
     _ => other,
   };
-
-  /// Discipline IDs used by the content repository (`voice`, `guitar`, …).
-  static PracticeCourse forDiscipline(String disciplineId) =>
-      values.where((c) => c.id == disciplineId).firstOrNull ?? other;
 }
 
 enum PracticeEntryKind {
