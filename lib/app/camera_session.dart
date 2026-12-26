@@ -42,6 +42,10 @@ int _cameraTestIsolation = 0;
 bool _cameraUncertain = false;
 Future<void>? _closing;
 
+/// Closes that failed, each with its way to ask the device again. The answer
+/// may only have been lost: the camera can be closed all the same.
+final Set<Future<void> Function()> _failedCloses = <Future<void> Function()>{};
+
 /// Deny-only app resource lifetime. Core remains the sole identity gate.
 /// Retain this pointer when a gated subtree disappears; a disposed app epoch
 /// returns false. A successor binding must explicitly supply its current epoch.
@@ -89,9 +93,14 @@ bool get cameraClosingPending => _closing != null;
 /// Installs [released] as a closing barrier for a foreign camera holder and
 /// registers [release], which [retireAllCameraOwners] calls on an app
 /// boundary. Call synchronously after [awaitPendingClose] saw no closure.
-void holdCameraUntil(Future<void> released, VoidCallback release) {
+/// [closeAgain] closes the same camera once more after a failed release.
+void holdCameraUntil(
+  Future<void> released,
+  VoidCallback release, {
+  Future<void> Function()? closeAgain,
+}) {
   _foreignHolders.add(release);
-  _noteClosing(released);
+  _noteClosing(released, closeAgain);
   unawaited(
     released
         .then<void>((_) {}, onError: (Object _, StackTrace _) {})
@@ -104,8 +113,18 @@ void observeCameraWork(Future<void> work) {
   unawaited(work.then<void>((_) {}, onError: (Object _, StackTrace _) {}));
 }
 
-void _noteClosing(Future<void> closing) {
+void _noteClosing(Future<void> closing, Future<void> Function()? closeAgain) {
   final int isolation = _cameraTestIsolation;
+  // Before the barrier below, so that whoever sees that fail finds this.
+  unawaited(
+    closing.then<void>(
+      (_) {},
+      onError: (Object error, StackTrace stack) {
+        if (isolation != _cameraTestIsolation) return;
+        _failedCloses.add(closeAgain ?? () => Future<void>.error(error, stack));
+      },
+    ),
+  );
   final Future<void>? previous = _closing;
   final Future<void> joined = previous == null
       ? closing
@@ -122,7 +141,7 @@ void _noteClosing(Future<void> closing) {
 }
 
 @visibleForTesting
-void noteClosing(Future<void> closing) => _noteClosing(closing);
+void noteClosing(Future<void> closing) => _noteClosing(closing, null);
 
 /// A later barrier is never cleared by an earlier completion. Failed barriers
 /// remain installed, and no successful native stop can reset uncertainty.
@@ -137,6 +156,26 @@ Future<void> awaitPendingClose() async {
       CameraFailure.closeUncertain,
       'an earlier camera closure remains uncertain',
     );
+  }
+}
+
+/// For the microphone, which never runs next to a camera: ends when every
+/// camera is closed. A close that failed is asked of the device again; only its
+/// own answer counts. For a camera nothing changes: after a failed close none
+/// opens until the app is restarted ([awaitPendingClose]).
+Future<void> confirmCamerasClosed() async {
+  while (true) {
+    final Future<void>? observed = _closing;
+    try {
+      return await awaitPendingClose();
+    } on Object {
+      while (_failedCloses.isNotEmpty) {
+        final Future<void> Function() closeAgain = _failedCloses.first;
+        await closeAgain();
+        _failedCloses.remove(closeAgain);
+      }
+    }
+    if (identical(_closing, observed)) return;
   }
 }
 
@@ -157,6 +196,7 @@ void resetCameraSessionForTesting() {
   _cameraBoundaryRevision = 0;
   _cameraUncertain = false;
   _closing = null;
+  _failedCloses.clear();
 }
 
 /// App ownership includes permission/model work that has no native session yet.
@@ -164,7 +204,8 @@ final class CameraCaptureOwner
     with WidgetsBindingObserver
     implements AccountResourceDrain {
   CameraCaptureOwner._(MotionCameraController controller, this._lifecycle)
-    : lease = controller.createCaptureLease(),
+    : _controller = controller,
+      lease = controller.createCaptureLease(),
       _boundaryRevision = _cameraBoundaryRevision,
       _testIsolation = _cameraTestIsolation {
     _cameraOwners.add(this);
@@ -189,7 +230,12 @@ final class CameraCaptureOwner
     if (!_retired) _onLifecycle(lifecycleState);
   }
 
+  /// Far above the numbers the lease uses for its own questions.
+  static int _closeNonce = 1 << 30;
+
+  final MotionCameraController _controller;
   final CameraCaptureLease lease;
+  Future<void>? _startSettled;
   final ValueListenable<AppLifecycleState>? _lifecycle;
   final int _boundaryRevision;
   final int _testIsolation;
@@ -315,7 +361,7 @@ final class CameraCaptureOwner
     if (identical(_activeCameraOwner, this)) _activeCameraOwner = null;
     final Future<void> closing = lease.close();
     _closeFuture = closing;
-    _noteClosing(closing);
+    _noteClosing(closing, _closeAgain);
     unawaited(
       closing.then<void>(
         (_) {
@@ -378,6 +424,56 @@ final class CameraCaptureOwner
   Future<void> close() {
     retire();
     return _closeFuture!;
+  }
+
+  Future<CameraSessionInfo> _startLease({
+    required String modelPath,
+    required String modelId,
+    required CameraLens lens,
+    required PassPlan initialPlan,
+  }) {
+    final Future<CameraSessionInfo> start = lease.start(
+      modelPath: modelPath,
+      modelId: modelId,
+      lens: lens,
+      initialPlan: initialPlan,
+    );
+    _startSettled = start.then<void>(
+      (_) {},
+      onError: (Object _, StackTrace _) {},
+    );
+    return start;
+  }
+
+  /// Stops this owner's camera once more and asks what the device sees, with
+  /// the proof the lease itself asks for. A start that is still on its way
+  /// comes first: it could open the camera behind the answer.
+  Future<void> _closeAgain() async {
+    await _startSettled;
+    final CameraNativeReadback stopped = await _controller.stopOwned(
+      ownerId: lease.ownerId,
+    );
+    final int nonce = ++_closeNonce;
+    final CameraNativeReadback seen = await _controller.readback(
+      ownerId: lease.ownerId,
+      nonce: nonce,
+    );
+    final int? generation = lease.sessionInfo?.generation;
+    bool mine(CameraNativeReadback answer) =>
+        answer.ownerId == lease.ownerId &&
+        answer.isClosed &&
+        (generation == null ||
+            answer.generation == 0 ||
+            answer.generation == generation);
+    if (!mine(stopped) ||
+        !mine(seen) ||
+        seen.nonce != nonce ||
+        seen.closeSequence < stopped.closeSequence) {
+      throw const CameraException(
+        CameraFailure.closeUncertain,
+        'the device did not confirm that this camera is closed',
+      );
+    }
   }
 }
 
@@ -451,7 +547,7 @@ Future<CameraStartResult> requestAndStartCamera(
         continue;
       }
       if (_closing != null) continue;
-      final CameraSessionInfo info = await owner.lease.start(
+      final CameraSessionInfo info = await owner._startLease(
         modelPath: modelPath,
         modelId: modelId,
         lens: lens,

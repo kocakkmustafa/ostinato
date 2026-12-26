@@ -94,6 +94,8 @@ dependencies:
   # preview, no recording, no image stream, no audio. Exact pin; BSD-3-Clause
   # (flutter/packages). The sitting lesson keeps using motion_camera.
   camera: 0.12.2
+  # Only to ask the platform again when that camera's close failed.
+  camera_platform_interface: 2.15.1
 
   # QA-only silent lesson player adapter. Shipping lesson media remains empty.
   video_player: 2.11.1
@@ -118,8 +120,6 @@ dev_dependencies:
   # OST-246: first-party asset transformer (assets/l10n packs compact); no third-party dependency.
   l10n_compact:
     path: tool/l10n_compact
-  # K8 mirror tests swap the camera platform; same version camera 0.12.2 locks.
-  camera_platform_interface: 2.15.1
   integration_test:
     sdk: flutter
   flutter_test:
