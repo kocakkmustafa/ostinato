@@ -160,8 +160,8 @@ Future<void> awaitPendingClose() async {
 }
 
 /// For the microphone, which never runs next to a camera: ends when every
-/// camera is closed. A close that failed is asked of the device again; only its
-/// own answer counts. For a camera nothing changes: after a failed close none
+/// recorded close is through. One that failed is asked of the device again;
+/// only its own answer counts. For a camera nothing changes: after a failed close none
 /// opens until the app is restarted ([awaitPendingClose]).
 Future<void> confirmCamerasClosed() async {
   while (true) {

@@ -215,7 +215,9 @@ void main() {
         ..failInitialize = true
         ..failures = 1;
       expect(await _failsToOpen(mirror()), isTrue);
+      expect(camera.disposed, 1);
       await expectMicOpens();
+      expect(camera.disposed, 2, reason: 'the device was asked again');
     });
   });
 
@@ -237,7 +239,7 @@ void main() {
       native.dispose();
     });
 
-    test('one lost answer: the next microphone start opens', () async {
+    test('one unclear answer: the next microphone start opens', () async {
       await source.start();
       native.receiptFault = 'capture';
       await expectLater(source.stop(), throwsA(isA<Object>()));
