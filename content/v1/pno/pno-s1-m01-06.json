@@ -23,8 +23,8 @@
       "tr": "Üç nota birbirinden çok farklı çıkarsa piyanonun akorda ihtiyacı vardır ve notalar sık sık \"Duyamadım\" gösterebilir. Bunu bir piyano akortçusu düzeltir; dersler MIDI klavyeyle de çalışır."
     },
     {
-      "en": "MIDI option: a keyboard connected by USB or Bluetooth MIDI sends exact notes and timing. You can choose it in any piano lesson instead of the microphone.",
-      "tr": "MIDI seçeneği: USB ya da Bluetooth MIDI ile bağlanan bir klavye notaları ve zamanlamayı kesin olarak gönderir. Her piyano dersinde mikrofon yerine bunu seçebilirsin."
+      "en": "MIDI option: a keyboard connected by USB or Bluetooth MIDI sends exact notes and timing. You can choose it instead of the microphone in the lessons where the app listens to your piano playing.",
+      "tr": "MIDI seçeneği: USB ya da Bluetooth MIDI ile bağlanan bir klavye notaları ve zamanlamayı kesin olarak gönderir. Uygulamanın piyano çalışını dinlediği derslerde mikrofon yerine bunu seçebilirsin."
     }
   ],
   "referenceAudio": {
@@ -53,7 +53,10 @@
   "fallback": "held",
   "safety": ["Ç", "P1"],
   "prerequisites": [],
-  "selfCheck": [],
+  "selfCheck": [
+    { "en": "The room was quiet while I played the three keys.", "tr": "Ben üç tuşu çalarken oda sessizdi." },
+    { "en": "I held each key down until the screen showed its reading.", "tr": "Ekran ölçümü gösterene kadar her tuşu basılı tuttum." }
+  ],
   "commonErrors": [
     {
       "error": { "en": "Couldn't hear.", "tr": "Duyamadım." },

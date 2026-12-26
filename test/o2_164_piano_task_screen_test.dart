@@ -1,6 +1,7 @@
 // O2-164: the page a person sees at the piano: what is in use, what happens
 // when it goes away, by what a result was judged and where the sound is from.
 // The judge is the real one; keyboard, radio and microphone are stand-ins.
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
@@ -9,11 +10,13 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ostinato/app/app_locale.dart';
 import 'package:ostinato/app/app_message_ids.dart';
 import 'package:ostinato/app/app_translation_catalog.dart';
+import 'package:ostinato/app/audio/audio_input_controller.dart';
 import 'package:ostinato/app/audio/mic_permission_gate.dart';
 import 'package:ostinato/app/curriculum/v1_lesson.dart';
 import 'package:ostinato/app/design/ostinato_theme.dart';
 import 'package:ostinato/app/midi/midi_keyboard_host.dart';
 import 'package:ostinato/app/piano/piano_copy.dart';
+import 'package:ostinato/app/piano/piano_task.dart';
 import 'package:ostinato/app/piano/piano_task_screen.dart';
 import 'package:ostinato/app/practice/loop/practice_judge.dart';
 import 'package:ostinato/app/practice/loop/practice_marks.dart';
@@ -21,6 +24,7 @@ import 'package:ostinato/app/practice/loop/practice_progress_store.dart';
 import 'package:ostinato/app/practice/loop/v1_course_catalog.dart';
 import 'package:ostinato/app/practice/loop/v1_course_copy.dart';
 import 'package:ostinato/app/practice/loop/v1_lesson_reader_screen.dart';
+import 'package:ostinato/src/rust/api.dart';
 import 'package:ostinato/src/rust/frb_generated.dart';
 import 'package:permission_handler/permission_handler.dart';
 
@@ -518,6 +522,22 @@ void main() {
     }
   });
 
+  test('the real microphone run judges by the value it is given', () {
+    final task = PianoTask.of(single())!;
+    final line = SingleKeyLine.of(task, task.schedule(judgeKeyRun))!;
+    for (final (tuning, cents) in [
+      (measuredTuning(-12), -12.0),
+      (measuredTuning(40), 40.0),
+      (null, 0.0),
+    ]) {
+      final audio = AudioInputController();
+      final session = pianoMicSession(line, task, audio, tuning);
+      expect(session.config.tuningOffsetCents, cents);
+      session.dispose();
+      unawaited(audio.dispose());
+    }
+  });
+
   testWidgets('a measured piano: each run gets its value and says so', (
     t,
   ) async {
@@ -534,11 +554,35 @@ void main() {
     );
     // Deleted meanwhile: the next run is judged by standard pitch.
     await rig.phone.store.update((p) => p.withPianoTuning(null));
+    rig.heardUs = 0; // a new capture, a new clock
     await _tap(t, 'piano-start');
     expect(rig.tunings, [-12, null]);
     await _listenThrough(t, rig);
     expect(_key('piano-result'), findsOneWidget);
     expect(_key('piano-judged-by-tuning'), findsNothing);
+    await _close(t, rig);
+  });
+
+  testWidgets('away while the phone is read: the older result stays gone', (
+    t,
+  ) async {
+    final store = HeldProfileStore();
+    final rig = PianoRig(single(), keyboard: false)..store = store;
+    await _open(t, rig);
+    await _tap(t, 'piano-start');
+    await _listenThrough(t, rig);
+    expect(_key('piano-result'), findsOneWidget);
+    store.hold = Completer<void>();
+    await _tap(t, 'piano-start');
+    t.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+    t.binding.handleAppLifecycleStateChanged(AppLifecycleState.hidden);
+    store.hold!.complete();
+    await _settle(t);
+    t.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+    t.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    await _settle(t);
+    expect(_key('piano-result'), findsNothing);
+    expect(_enabled(t, 'piano-start'), isTrue);
     await _close(t, rig);
   });
 

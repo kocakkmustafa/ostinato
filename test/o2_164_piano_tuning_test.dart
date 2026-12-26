@@ -48,9 +48,15 @@ final class _BrokenStore implements SetupProfileStore {
 /// A phone output that notes what it was given and when it was let go.
 final class _Port implements ReferencePlaybackPort {
   final _lease = PracticeAudioLease(port: FakePracticeAudioPort());
-  final opened = Completer<void>();
   int samples = 0;
   int released = 0;
+
+  /// Holds the letting go until the test says so.
+  Completer<void>? hold;
+
+  /// Asked at the moment the sound is let go.
+  bool Function()? microphoneOpen;
+  bool? openAtRelease;
 
   @override
   Future<String?> stage(Float32List samples, int sampleRate) async {
@@ -65,14 +71,15 @@ final class _Port implements ReferencePlaybackPort {
       context: _lease.captureContext(),
       assetId: assetId,
     );
-    opened.complete();
     return got.ticket;
   }
 
   @override
-  Future<void> release(PracticeAudioTicket ticket) {
+  Future<void> release(PracticeAudioTicket ticket) async {
     released++;
-    return _lease.release(ticket);
+    openAtRelease ??= microphoneOpen?.call();
+    await hold?.future;
+    await _lease.release(ticket);
   }
 }
 
@@ -156,7 +163,20 @@ void main() {
         ..add(keyHeard(69, 0))
         ..add(keyHeard(69, 0));
       expect(run.add(keyHeard(69, 0)), PianoTuningStep.waiting);
+      // Held on, its attack leaves the buffer: still nothing went wrong.
+      expect(
+        run.add(keyHeard(69, 0, confident: false)),
+        PianoTuningStep.waiting,
+      );
+      // It rings into the next one: those two looks are not in a row.
+      expect(run.add(keyHeard(60, 0)), PianoTuningStep.steadying);
+      expect(run.add(keyHeard(69, 0)), PianoTuningStep.waiting);
+      expect(run.add(keyHeard(60, 0)), PianoTuningStep.steadying);
       expect(run.add(keyHeard(48, 0)), PianoTuningStep.otherKey);
+      expect(
+        run.add(keyHeard(60, 0, confident: false)),
+        PianoTuningStep.unsure,
+      );
       expect(run.keyCents, hasLength(1));
     });
 
@@ -472,6 +492,91 @@ void main() {
       await close(t, check);
     });
 
+    testWidgets('the microphone is lost on the way: said, not saved', (
+      t,
+    ) async {
+      final check = TuningCheckRig();
+      await open(t, check);
+      await t.tap(key('start'));
+      await check.room(t);
+      await check.looks(threeKeys(-12, -10, -15).take(2).toList(), t);
+      // The input stops by itself, as it does behind the control panel.
+      await check.loseMicrophone(t);
+      expect(check.controller.active, isFalse);
+      expect(text(t, 'failure'), PianoTuningCopy.stopped.$1);
+      expect(check.kept, isNull);
+      await t.tap(key('start'));
+      await t.pump();
+      expect(key('failure'), findsNothing);
+      await close(t, check);
+    });
+
+    testWidgets('not saved: said, and the reason beside it', (t) async {
+      final store = HeldProfileStore()..failWrites = true;
+      final check = TuningCheckRig(store: store);
+      await open(t, check);
+      await t.tap(key('start'));
+      await check.room(t);
+      await check.looks(threeKeys(0, 0, 0), t);
+      expect(text(t, 'save-failed'), PianoTuningCopy.saveFailed.$1);
+      expect(key('result'), findsNothing);
+      await t.tap(key('start'));
+      await check.room(t);
+      await check.looks(threeKeys(0, 5, 30), t);
+      expect(text(t, 'save-failed'), PianoTuningCopy.saveFailed.$1);
+      expect(text(t, 'result'), PianoTuningCopy.uneven.$1);
+      await close(t, check);
+    });
+
+    testWidgets('not saved beside an older value: that one is still there', (
+      t,
+    ) async {
+      final store = HeldProfileStore(measuredTuning(5))..failWrites = true;
+      final check = TuningCheckRig(store: store);
+      await open(t, check);
+      await t.tap(key('start'));
+      await check.room(t);
+      await check.looks(threeKeys(0, 5, 30), t);
+      expect(text(t, 'save-failed'), PianoTuningCopy.saveFailed.$1);
+      expect(text(t, 'value'), startsWith('Your piano: +5 cents'));
+      expect(key('result'), findsNothing);
+      await close(t, check);
+    });
+
+    testWidgets('"saved" is said when it is; deleting comes first', (t) async {
+      final store = HeldProfileStore(measuredTuning(5));
+      final check = TuningCheckRig(store: store);
+      await open(t, check);
+      await t.tap(key('start'));
+      await check.room(t);
+      store.hold = Completer<void>();
+      await check.looks(threeKeys(0, 0, 0), t);
+      expect(key('result'), findsNothing);
+      store.hold!.complete();
+      await t.pump();
+      await t.pump();
+      expect(text(t, 'result'), PianoTuningCopy.kept.$1);
+
+      await t.tap(key('start'));
+      await check.room(t);
+      store
+        ..hold = Completer<void>()
+        ..failWrites = true;
+      await check.looks(threeKeys(9, 9, 9), t);
+      store.failWrites = false;
+      await t.tap(key('delete'));
+      await t.pump();
+      store.hold!.complete();
+      await t.pump();
+      await t.pump();
+      expect(key('result'), findsNothing);
+      expect(key('save-failed'), findsNothing);
+      expect(key('failure'), findsNothing);
+      expect(store.profile.pianoTuning, isNull);
+      expect(find.text(PianoTuningCopy.none.$1), findsOneWidget);
+      await close(t, check);
+    });
+
     testWidgets('no microphone access: said, with the way to it', (t) async {
       var opened = 0;
       final check = TuningCheckRig();
@@ -497,20 +602,31 @@ void main() {
 
     testWidgets('the sound and the microphone take turns', (t) async {
       final check = TuningCheckRig();
-      final port = _Port();
+      final port = _Port()..microphoneOpen = () => check.source.isRunning;
       await open(t, check, port: (_) => port);
       await t.runAsync(() async {
         await t.tap(find.byKey(const Key('reference-listen')));
-        await port.opened.future.timeout(const Duration(seconds: 20));
+        // Made in an isolate, outside the clock of the test.
+        for (var i = 0; port.samples == 0 && i < 1000; i++) {
+          await Future<void>.delayed(const Duration(milliseconds: 20));
+        }
       });
-      await t.pump();
+      for (var i = 0; i < 6; i++) {
+        await t.pump();
+      }
       expect(find.byKey(const Key('reference-stop')), findsOneWidget);
       expect(port.samples, greaterThan(9 * kReferenceSampleRate));
+      port.hold = Completer<void>();
       await t.tap(key('start'));
       await t.pump();
       await t.pump();
-      expect(port.released, 1, reason: 'before the microphone opens');
+      expect(check.source.isRunning, isFalse, reason: 'still sounding');
+      port.hold!.complete();
+      await t.pump();
+      await t.pump();
       await check.room(t);
+      expect((port.released, port.openAtRelease), (1, false));
+      expect(check.source.isRunning, isTrue);
       expect(check.controller.active, isTrue);
       expect(find.byKey(const Key('reference-listen')), findsNothing);
       await close(t, check);

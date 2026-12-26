@@ -89,8 +89,14 @@ PhoneChannelConfig phone(int variant) => PhoneChannelConfig(
   agc: variant >= 2,
 );
 
-/// Feeds [x] as the screen does: the rolling buffer, a look every 250 ms.
-List<PianoTuningStep> listen(PianoTuningRun run, List<double> x, {int? sr}) {
+/// Feeds [x] as the screen does: the rolling buffer, a look every 250 ms, or
+/// every [everyMs] where a phone needs longer for one look.
+List<PianoTuningStep> listen(
+  PianoTuningRun run,
+  List<double> x, {
+  int? sr,
+  int everyMs = 250,
+}) {
   final r = sr ?? rate;
   final size = tunerBufferMs(kPianoTunerProfile) * r ~/ 1000;
   final steps = <PianoTuningStep>[];
@@ -101,7 +107,7 @@ List<PianoTuningStep> listen(PianoTuningRun run, List<double> x, {int? sr}) {
         math.max(1e-10, lead.fold(0.0, (a, v) => a + v * v) / lead.length),
       ) /
       math.ln10;
-  for (var end = size ~/ 2; end <= x.length; end += r ~/ 4) {
+  for (var end = size ~/ 2; end <= x.length; end += r * everyMs ~/ 1000) {
     if (run.complete) break;
     steps.add(
       run.add(
@@ -135,6 +141,36 @@ void report(String name, int cases, List<double> errors) {
 }
 
 void main() {
+  // Beside the classes of the limits document, no limit of its own.
+  test('slow looks', timeout: Timeout.none, () {
+    say('| Look every | whole checks | complete | "not sure" shown |');
+    say('|---|---|---|---|');
+    final watch = Stopwatch();
+    var looks = 0;
+    for (final every in const [250, 300, 350, 400, 500, 700]) {
+      var complete = 0, unsure = 0;
+      for (final o in offsets) {
+        for (var v = 0; v < variants; v++) {
+          final run = PianoTuningRun();
+          final x = PhoneChannel.apply(
+            stream([for (final k in kPianoTuningKeys) key(k, o, v)]),
+            rate,
+            phone(v),
+            seed: v + 9,
+          );
+          watch.start();
+          final steps = listen(run, x, everyMs: every);
+          watch.stop();
+          looks += steps.length;
+          if (run.complete) complete++;
+          unsure += steps.where((s) => s == PianoTuningStep.unsure).length;
+        }
+      }
+      say('| $every ms | ${offsets.length * variants} | $complete | $unsure |');
+    }
+    say('one look here: ${watch.elapsedMilliseconds / looks} ms');
+  });
+
   test('measure', timeout: Timeout.none, () {
     say('| Class | cases | shown | median error | largest error | within 5 |');
     say('|---|---|---|---|---|---|');

@@ -23,6 +23,7 @@ import 'package:ostinato/app/practice/loop/sound_listen_bar.dart';
 import 'package:ostinato/app/practice/loop/v1_course_catalog.dart';
 import 'package:ostinato/app/practice/loop/v1_lesson_reader_screen.dart';
 import 'package:ostinato/app/practice/loop/v1_practice_catalog.dart';
+import 'package:ostinato/app/tuner/tuner_check_memory.dart';
 import 'package:ostinato/app/voice/voice_task.dart';
 
 import 'support/fake_practice_audio_port.dart';
@@ -45,15 +46,22 @@ List<String> _texts(V1Lesson l) => [
 bool _plays(V1Lesson l) {
   final p = l.practice;
   return V1PracticeCatalog.isPracticable(l) ||
-      (l.course == 'voc' && VoiceTask.of(l) != null) ||
+      (l.course == 'voc' && _sings(l)) ||
       (l.course == 'pno' && PianoTask.of(l) != null) ||
       p.line != null ||
       l.id == kPianoTuningLesson ||
       lessonNoteRow(l) != null ||
       (l.course == 'gtr' &&
+          l.referenceAudio.kinds.isNotEmpty &&
           p.sequence != null &&
           !V1PracticeCatalog.technique.hasMatch(p.sequence!) &&
           (V1PracticeCatalog.scoreOf(l)?.hasPitches ?? false));
+}
+
+/// The voice page plays a line, or the notes of a task without one.
+bool _sings(V1Lesson l) {
+  final task = VoiceTask.of(l);
+  return task != null && (task.compares || task.span != null);
 }
 
 /// They speak of the reference of other lessons, not of one on their page.
@@ -77,8 +85,11 @@ final class _NoChecks implements V1LessonChecks {
 
 final class _Port implements ReferencePlaybackPort {
   final _lease = PracticeAudioLease(port: FakePracticeAudioPort());
-  final opened = Completer<void>();
   final staged = <Float32List>[];
+  final released = <PracticeAudioTicket>[];
+
+  /// Holds the letting go of the sound until the test says so.
+  Completer<void>? hold;
 
   @override
   Future<String?> stage(Float32List samples, int sampleRate) async {
@@ -93,12 +104,15 @@ final class _Port implements ReferencePlaybackPort {
       context: _lease.captureContext(),
       assetId: assetId,
     );
-    opened.complete();
     return got.ticket;
   }
 
   @override
-  Future<void> release(PracticeAudioTicket ticket) => _lease.release(ticket);
+  Future<void> release(PracticeAudioTicket ticket) async {
+    await hold?.future;
+    await _lease.release(ticket);
+    released.add(ticket);
+  }
 }
 
 Future<void> _settle(WidgetTester t) async {
@@ -107,7 +121,12 @@ Future<void> _settle(WidgetTester t) async {
   }
 }
 
-Future<void> _read(WidgetTester t, String id) async {
+Future<void> _read(
+  WidgetTester t,
+  String id, {
+  ReferencePlaybackPort? port,
+  Future<TunerCheck?> Function(BuildContext)? tuner,
+}) async {
   t.view.physicalSize = const Size(420, 6000);
   t.view.devicePixelRatio = 1;
   addTearDown(t.view.reset);
@@ -119,7 +138,12 @@ Future<void> _read(WidgetTester t, String id) async {
       available: false,
       child: MaterialApp(
         theme: ostinatoTheme(),
-        home: V1LessonReaderScreen(lesson: lesson, checks: _NoChecks()),
+        home: V1LessonReaderScreen(
+          lesson: lesson,
+          checks: _NoChecks(),
+          port: port == null ? null : (_) => port,
+          tuner: tuner,
+        ),
       ),
     ),
   );
@@ -183,7 +207,8 @@ void main() {
   }
 
   testWidgets('a lesson without a sound shows no reference', (t) async {
-    await _read(t, 'gtr-s4-m19a-01');
+    // Chord changes: its file describes a reference, no page makes one.
+    await _read(t, 'gtr-s1-m04-07');
     expect(find.byKey(const Key('v1-reader-reference')), findsNothing);
     await t.pumpWidget(const SizedBox());
     await _settle(t);
@@ -197,6 +222,42 @@ void main() {
     await _settle(t);
     await t.pump(const Duration(seconds: 1));
     expect(find.byType(PianoTuningScreen), findsOneWidget);
+    await t.pumpWidget(const SizedBox());
+    await _settle(t);
+  });
+
+  testWidgets('the tuner opens once, after the strings are silent', (t) async {
+    final port = _Port()..hold = Completer<void>();
+    final left = Completer<TunerCheck?>();
+    final releasedAtOpen = <int>[];
+    await _read(
+      t,
+      'gtr-s1-m01-04',
+      port: port,
+      tuner: (_) {
+        releasedAtOpen.add(port.released.length);
+        return left.future;
+      },
+    );
+    await t.runAsync(() async {
+      await t.tap(find.byKey(const Key('reference-listen')));
+      for (var i = 0; port.staged.isEmpty && i < 1000; i++) {
+        await Future<void>.delayed(const Duration(milliseconds: 20));
+      }
+    });
+    await _settle(t);
+    expect(find.byKey(const Key('reference-stop')), findsOneWidget);
+    final tuner = find.byKey(const Key('v1-reader-tuner'));
+    await t.tap(tuner);
+    await _settle(t);
+    await t.tap(tuner);
+    await _settle(t);
+    expect(releasedAtOpen, isEmpty, reason: 'still sounding');
+    port.hold!.complete();
+    await _settle(t);
+    expect(releasedAtOpen, [1]);
+    left.complete(null);
+    await _settle(t);
     await t.pumpWidget(const SizedBox());
     await _settle(t);
   });
@@ -220,9 +281,12 @@ void main() {
     );
     await t.runAsync(() async {
       await t.tap(find.byKey(const Key('reference-listen')));
-      await port.opened.future.timeout(const Duration(seconds: 20));
+      // The row is made in an isolate, outside the clock of the test.
+      for (var i = 0; port.staged.isEmpty && i < 1000; i++) {
+        await Future<void>.delayed(const Duration(milliseconds: 20));
+      }
     });
-    await t.pump();
+    await _settle(t);
     final samples = port.staged.single;
     expect(samples.length, greaterThan(6.5 * kReferenceSampleRate));
     var peak = 0.0;

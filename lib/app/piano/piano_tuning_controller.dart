@@ -49,7 +49,8 @@ final class PianoTuningController extends ChangeNotifier {
   PianoTuningRun? run;
   PianoTuningStep step = PianoTuningStep.waiting;
 
-  /// What the last three keys gave; null before that and after a stop.
+  /// What the last three keys gave, once it is on the phone; null before that
+  /// and after a stop.
   PianoTuningResult? result;
 
   /// The value on the phone.
@@ -57,11 +58,17 @@ final class PianoTuningController extends ChangeNotifier {
   bool loaded = false;
   bool saveFailed = false;
   int _quiet = 0;
+  int _writes = 0;
   bool _disposed = false;
 
   TunerPhase get phase => _tuner.phase;
   bool get canStart => _tuner.canStart;
   bool get active => _tuner.isActive;
+
+  /// Ended before the third key, and not by [stop]: the app lost the
+  /// microphone, for example behind the phone's own control panel.
+  bool get cutOff =>
+      run?.complete == false && !active && phase == TunerPhase.idle;
 
   Future<void> load() async {
     try {
@@ -93,6 +100,8 @@ final class PianoTuningController extends ChangeNotifier {
   }
 
   Future<void> delete() {
+    // Also a result that is still being written: it is not shown after this.
+    run = null;
     result = null;
     return _keep(null);
   }
@@ -121,25 +130,30 @@ final class PianoTuningController extends ChangeNotifier {
       step = next;
     }
     if (current.complete) {
-      result = combinePianoTuning(current.keyCents, at: _now());
       unawaited(_tuner.stop());
-      // A piano without one offset has none: an older value goes.
-      unawaited(
-        _keep(switch (result) {
-          PianoTuningKept(:final tuning) => tuning,
-          _ => null,
-        }),
-      );
+      unawaited(_finish(current));
     }
     _notify();
   }
 
+  /// Says what came out only when the phone has it.
+  Future<void> _finish(PianoTuningRun current) async {
+    final made = combinePianoTuning(current.keyCents, at: _now());
+    // A piano without one offset has none: an older value goes.
+    await _keep(made is PianoTuningKept ? made.tuning : null);
+    if (_disposed || !identical(current, run)) return;
+    result = made;
+    _notify();
+  }
+
   Future<void> _keep(PianoTuning? value) async {
+    final write = ++_writes;
     saveFailed = false;
     try {
       saved = (await store.update((p) => p.withPianoTuning(value))).pianoTuning;
     } on Object {
-      saveFailed = true;
+      // An older write says nothing about the newer one.
+      if (write == _writes) saveFailed = true;
     }
     _notify();
   }

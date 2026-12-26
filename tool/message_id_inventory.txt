@@ -772,7 +772,7 @@ content/v1/pno/pno-s1-m01-04.json 17
 
 content/v1/pno/pno-s1-m01-05.json 17
 
-content/v1/pno/pno-s1-m01-06.json 15
+content/v1/pno/pno-s1-m01-06.json 17
 
 content/v1/pno/pno-s1-m01-07.json 17
 

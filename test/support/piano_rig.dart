@@ -17,6 +17,7 @@ import 'package:ostinato/app/practice/loop/practice_judge.dart';
 import 'package:ostinato/app/practice/loop/practice_marks.dart';
 import 'package:ostinato/app/practice/loop/practice_session_controller.dart';
 import 'package:ostinato/app/practice/loop/practice_transport.dart';
+import 'package:ostinato/app/practice/setup/setup_profile_store.dart';
 import 'package:ostinato/src/rust/api.dart';
 import 'package:ostinato/src/rust/frb_generated.dart';
 
@@ -110,13 +111,16 @@ final class PianoRig {
 
   AudioInputController createAudio() => audio = phone.createAudio();
 
+  /// Set before the first use of [screen].
+  SetupProfileStore? store;
+
   late final PianoTaskScreen screen = PianoTaskScreen(
     key: key,
     task: task,
     reading: reading,
     keyboard: offered ? phone.keyboard : null,
     bluetooth: offered ? phone.bluetooth : null,
-    store: phone.store,
+    store: store ?? phone.store,
     environment: phone.environment,
     createAudio: createAudio,
     loadJudge: () async {},

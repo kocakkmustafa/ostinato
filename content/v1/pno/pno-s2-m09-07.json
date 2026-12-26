@@ -23,8 +23,8 @@
       "tr": "Bir hatadan sonra devam et. Eline değil, bir ölçü ileriye bak."
     },
     {
-      "en": "The line is not played to you before your first try. Play it once, then compare it with the reference.",
-      "tr": "Dizi ilk denemenden önce sana çalınmaz. Bir kez çal, sonra referansla karşılaştır."
+      "en": "Do not listen to the line before your first try. Play it once, then compare it with the reference.",
+      "tr": "İlk denemenden önce diziyi dinleme. Bir kez çal, sonra referansla karşılaştır."
     }
   ],
   "referenceAudio": {

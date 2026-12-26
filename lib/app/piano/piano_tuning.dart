@@ -146,17 +146,16 @@ final class PianoTuningRun {
         _ => PianoTuningStep.unsure,
       };
     }
-    if (!reading.confident) {
-      _last = null;
-      return PianoTuningStep.unsure;
-    }
     final midi = 69 + 12 * math.log(reading.f0Hz / 440) / math.ln2;
-    if (midi.round() != asked) {
+    if (!reading.confident || midi.round() != asked) {
       _last = null;
-      // The key just read may still be ringing.
-      return _kept.isNotEmpty && midi.round() == keys[_kept.length - 1]
-          ? PianoTuningStep.waiting
-          : PianoTuningStep.otherKey;
+      // The key just read may still be ringing, its attack long gone.
+      if (_kept.isNotEmpty && midi.round() == keys[_kept.length - 1]) {
+        return PianoTuningStep.waiting;
+      }
+      return reading.confident
+          ? PianoTuningStep.otherKey
+          : PianoTuningStep.unsure;
     }
     final cents = (midi - asked) * 100;
     final before = _last;

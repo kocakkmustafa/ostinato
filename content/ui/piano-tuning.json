@@ -1,5 +1,5 @@
 {
-  "$about": "O2-164: copy of the piano tuning check (lib/app/piano/piano_tuning_copy.dart) and its lines in Settings. EN+TR source pairs; ids via tool/build_message_ids.py; all 14 catalogs carry them.",
+  "$about": "O2-164: copy of the piano tuning check (lib/app/piano/piano_copy.dart) and its lines in Settings. EN+TR source pairs; ids via tool/build_message_ids.py; all 14 catalogs carry them.",
   "messages": [
     {
       "id": "section",

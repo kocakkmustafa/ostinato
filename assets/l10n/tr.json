@@ -8103,7 +8103,6 @@
 "1a79b3121fb627e1":"Sağ el Do konumunda, başparmak Do4'te. 5–8. ölçüler 1–4. ölçüler gibi başlar, sonra parçayı kapatmak için değişir.",
 "1a93962fdd5820ba":"Diyez ile bemolün yönü karışmış. Önce yönü söyle: diyez sağ, bemol sol.",
 "1afa1a9037386f8f":"Önce yeni şemayı sesli söyle: G, C, D, G, Em, C, D, G. Sonra melodiyi ölçü ölçü Sol'e taşı. Sol hâlini ♩=70'te klikle çal: 1. vuruşta tek başına kök, sonra melodi. Ekran çalarken Sol hâlini gösterir; böylece cevabını kontrol edebilirsin.",
-"1b25c729796015be":"MIDI seçeneği: USB ya da Bluetooth MIDI ile bağlanan bir klavye notaları ve zamanlamayı kesin olarak gönderir. Her piyano dersinde mikrofon yerine bunu seçebilirsin.",
 "1b65f144c7a3664f":"Oktavlarla Do pentaskalı, iki kez çıkıp inen, klikle ♩=60 ve ♩=40, piyano sentezi.",
 "1bc8546165852715":"Omuzlarını indir, nefes ver ve bilek elin sırtıyla aynı hizaya gelene kadar yerine otursun.",
 "1be652bca4f287bd":"Çaldığım her Si, Si♭ idi.",
@@ -9118,7 +9117,6 @@
 "a501b5ba7bebdc14":"4. parmak Si♭4'ü her seferinde bulana kadar ♩=50'de sağ elle yalnız Fa4'ten Do5'e 1-2-3-4-1 ile çal, sonra oktavın tamamını çal.",
 "a5178571c88a5419":"Beşliyi 1. vuruşta çal ve ölçü boyunca tut. Sağ el melodiyi onun üstünde çalar.",
 "a5799a3e293ba499":"Pedallı kırık akor etüdü",
-"a5cd73eda6e98d1f":"Dizi ilk denemenden önce sana çalınmaz. Bir kez çal, sonra referansla karşılaştır.",
 "a5f14e7cf0f6ed85":"Dört notayı sağ elin 1, 2, 3 ve 5. parmaklarıyla çal. 3, 2, 1 ile geri in.",
 "a5f6986326aadd34":"Tutulan tuşu yalnız parmağın ağırlığıyla aşağıda tut. Sağ el çalarken daha sert bastırma.",
 "a63a0572d3da5699":"Fa♯ yerine Fa çaldın. Gam oraya varmadan siyah tuşu gözünle bul.",
@@ -12556,13 +12554,17 @@
 "c1f8f788757ba345":"Piyanonun ölçülen perdesine göre değerlendirildi: standart perdeye göre {v0} sent.",
 "7fa9f6a33c209bf1":"Piyanonun ölçülen perdesi de silinir.",
 "16baa02806020228":"Piyanonun ölçülen perdesi de kopyada yer alır.",
-"85bd4543be19db30":"Varsayılan olarak kapalı. Açıkken ölçülü bir gitar ya da kulak eğitimi turunda çaldığın ya da alkışladığın, sonuç ekranında dinleyebilmen için yalnız bu cihazın geçici alanında şifresiz bir ses dosyası olarak tutulur. Sonraki tura başlayınca, dersten çıkınca ya da uygulama arka plana geçince silinir; uygulama beklenmedik biçimde kapanırsa bir sonraki açılışta silinir. Yüklenmez; analiz ya da eğitim için kullanılmaz. Diğer derslerde kayıt tutulmaz.",
 "1cbcde66a2f9fb14":"Ölçülü pratikte mikrofon çaldığın notaları ve alkışladığın ritimleri dinler. Ses bu cihazda işlenir; gönderilmez. Kendi kaydını dinleme seçeneğini açmadıkça çaldığın kaydedilmez; açarsan gitar çalışın ve alkışların yalnız bu cihazın geçici alanında tutulur, dersten ya da uygulamadan çıkınca silinir, uygulama beklenmedik biçimde kapanırsa bir sonraki açılışta silinir. İzni, uygulamada bir şey mikrofona ilk kez ihtiyaç duyduğunda isteriz; örneğin akort aletinde ya da ölçülü bir derste. Vermezsen dersleri okuyup öz-kontrolle çalışabilirsin.",
 "4d82375342c12733":"Ölçülü pratikte mikrofon çaldığın ya da söylediğin notaları ve alkışladığın ritimleri dinler. Ses bu cihazda işlenir; gönderilmez. Söyleme görevleri kaydedilmez. Kendi kaydını dinleme seçeneğini açmadıkça çaldığın da kaydedilmez; açarsan gitar çalışın ve alkışların yalnız bu cihazın geçici alanında tutulur, dersten ya da uygulamadan çıkınca silinir, uygulama beklenmedik biçimde kapanırsa bir sonraki açılışta silinir. İzni, uygulamada bir şey mikrofona ilk kez ihtiyaç duyduğunda isteriz; örneğin akort aletinde ya da ölçülü bir derste. Vermezsen dersleri okuyup öz-kontrolle çalışabilirsin.",
 "423fe74c1acffe42":"Et tonu ile tırnak tonu arasındaki farkı duyuyorum.",
 "55f21a91e750d9f6":"Her flajolet net ve çan gibi duyuldu.",
 "af1edeb4b7799117":"İki grubun gürlüğünü ve tonunu kontrol listesiyle, kulağınla kendin karşılaştır.",
 "79243a9101136588":"Dayanarak vuruş notaları serbest vuruş notalarından daha dolgun duyuldu.",
-"6f716499f7a6b759":"Mikrofon sürekli \"Duyamadım\" gösteriyorsa bir MIDI klavye bağla. Notaları kesin gönderir; bu kontrole ihtiyacı yoktur."
+"6f716499f7a6b759":"Mikrofon sürekli \"Duyamadım\" gösteriyorsa bir MIDI klavye bağla. Notaları kesin gönderir; bu kontrole ihtiyacı yoktur.",
+"19e02925bb0cd97a":"Ben üç tuşu çalarken oda sessizdi.",
+"2cc36aad24aecdb8":"Ekran ölçümü gösterene kadar her tuşu basılı tuttum.",
+"8ff4bebbf9263edf":"MIDI seçeneği: USB ya da Bluetooth MIDI ile bağlanan bir klavye notaları ve zamanlamayı kesin olarak gönderir. Uygulamanın piyano çalışını dinlediği derslerde mikrofon yerine bunu seçebilirsin.",
+"882de072cf979309":"İlk denemenden önce diziyi dinleme. Bir kez çal, sonra referansla karşılaştır.",
+"aa0549bdda7f1a35":"Varsayılan olarak kapalı. Açıkken ölçülü bir gitar, kulak eğitimi ya da alkış turunda çaldığın ya da alkışladığın, sonuç ekranında dinleyebilmen için yalnız bu cihazda, uygulamanın geçici alanında şifresiz bir ses dosyası olarak tutulur. Sonraki tura başlayınca, dersten çıkınca ya da uygulama arka plana geçince silinir; uygulama beklenmedik biçimde kapanırsa bir sonraki açılışta silinir. Yüklenmez; analiz ya da eğitim için kullanılmaz. Diğer derslerde kayıt tutulmaz."
 }
 }

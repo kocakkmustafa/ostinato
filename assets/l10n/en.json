@@ -8103,7 +8103,6 @@
 "1a79b3121fb627e1":"Right hand in C position, thumb on C4. Bars 5–8 begin like bars 1–4 and then change to close the piece.",
 "1a93962fdd5820ba":"Sharp and flat were swapped. Say the direction first: sharp is right, flat is left.",
 "1afa1a9037386f8f":"First say the new chart aloud: G, C, D, G, Em, C, D, G. Then work out the melody in G bar by bar. Play the G version with the click at ♩=70: the root alone on beat 1, then the melody. The screen shows the G version as you play, so you can check your answer.",
-"1b25c729796015be":"MIDI option: a keyboard connected by USB or Bluetooth MIDI sends exact notes and timing. You can choose it in any piano lesson instead of the microphone.",
 "1b65f144c7a3664f":"The C pentascale in octaves, up and down twice, with a click at ♩=60 and ♩=40, piano synthesis.",
 "1bc8546165852715":"Drop your shoulders, breathe out and let the wrist settle until it is level with the back of the hand.",
 "1be652bca4f287bd":"Every B I played was B♭.",
@@ -9118,7 +9117,6 @@
 "a501b5ba7bebdc14":"Play the right hand from F4 to C5 only, with 1-2-3-4-1, at ♩=50 until finger 4 finds B♭4 every time, then play the full octave.",
 "a5178571c88a5419":"Play the fifth on beat 1 and hold it through the bar. The right hand plays the melody above it.",
 "a5799a3e293ba499":"A pedalled broken-chord study",
-"a5cd73eda6e98d1f":"The line is not played to you before your first try. Play it once, then compare it with the reference.",
 "a5f14e7cf0f6ed85":"Play the four notes with right-hand fingers 1, 2, 3 and 5. Come back down 3, 2, 1.",
 "a5f6986326aadd34":"Keep the held key down with the weight of the finger alone. Do not press harder while the right hand plays.",
 "a63a0572d3da5699":"You played F instead of F♯. Find the black key with your eyes before the scale reaches it.",
@@ -12556,13 +12554,17 @@
 "c1f8f788757ba345":"Judged by the measured pitch of your piano: {v0} cents from standard pitch.",
 "7fa9f6a33c209bf1":"The measured pitch of your piano is deleted too.",
 "16baa02806020228":"The measured pitch of your piano is in the copy too.",
-"85bd4543be19db30":"Off by default. When on, what you play or clap in a measured guitar or ear training run is kept on this device only, as an unencrypted audio file in the app's temporary storage, so you can listen to it on the result screen. It is deleted when you start the next run, leave the lesson or move the app to the background; if the app closes unexpectedly, it is deleted the next time the app opens. It is not uploaded and not used for analysis or training. Other lessons keep no recording.",
 "1cbcde66a2f9fb14":"In measured practice the microphone listens to the notes you play and the rhythms you clap. Audio is processed on this device and is not sent. What you play is not recorded unless you turn on listening back to your own recording; then your guitar playing and clapping is kept only in this device's temporary storage and deleted when you leave the lesson or the app, or the next time the app opens after an unexpected close. We ask for permission the first time something in the app needs the microphone, for example the tuner or a measured lesson. Without it you can still read the lessons and use the self-checks.",
 "4d82375342c12733":"In measured practice the microphone listens to the notes you play or sing and the rhythms you clap. Audio is processed on this device and is not sent. The singing tasks are not recorded. What you play is not recorded unless you turn on listening back to your own recording; then your guitar playing and clapping is kept only in this device's temporary storage and deleted when you leave the lesson or the app, or the next time the app opens after an unexpected close. We ask for permission the first time something in the app needs the microphone, for example the tuner or a measured lesson. Without it you can still read the lessons and use the self-checks.",
 "423fe74c1acffe42":"I can hear the difference between flesh tone and nail tone.",
 "55f21a91e750d9f6":"Each harmonic sounded clear and bell-like.",
 "af1edeb4b7799117":"Compare the loudness and the tone of the two groups yourself, by ear, with the self-check.",
 "79243a9101136588":"The rest-stroke notes sounded fuller than the free-stroke notes.",
-"6f716499f7a6b759":"If the microphone keeps showing \"Couldn't hear\", connect a MIDI keyboard. It sends exact notes, so it does not need this check."
+"6f716499f7a6b759":"If the microphone keeps showing \"Couldn't hear\", connect a MIDI keyboard. It sends exact notes, so it does not need this check.",
+"19e02925bb0cd97a":"The room was quiet while I played the three keys.",
+"2cc36aad24aecdb8":"I held each key down until the screen showed its reading.",
+"8ff4bebbf9263edf":"MIDI option: a keyboard connected by USB or Bluetooth MIDI sends exact notes and timing. You can choose it instead of the microphone in the lessons where the app listens to your piano playing.",
+"882de072cf979309":"Do not listen to the line before your first try. Play it once, then compare it with the reference.",
+"aa0549bdda7f1a35":"Off by default. When on, what you play or clap in a measured guitar, ear training or clapping run is kept on this device only, as an unencrypted audio file in the app's temporary storage, so you can listen to it on the result screen. It is deleted when you start the next run, leave the lesson or move the app to the background; if the app closes unexpectedly, it is deleted the next time the app opens. It is not uploaded and not used for analysis or training. Other lessons keep no recording."
 }
 }

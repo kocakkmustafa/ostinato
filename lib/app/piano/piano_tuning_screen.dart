@@ -137,18 +137,24 @@ class _PianoTuningScreenState extends State<PianoTuningScreen>
 
   /// [live] never while the microphone is open: a screen reader would speak
   /// into the measurement.
-  Widget _p(String text, {String? key, TextStyle? style, bool live = false}) =>
-      Padding(
-        padding: const EdgeInsets.only(top: OstinatoSpace.sm),
-        child: Semantics(
-          liveRegion: live,
-          child: Text(
-            text,
-            key: key == null ? null : Key(key),
-            style: style ?? _body,
-          ),
-        ),
-      );
+  Widget _p(
+    String text, {
+    String? key,
+    TextStyle? style,
+    bool heading = false,
+    bool live = false,
+  }) => Padding(
+    padding: const EdgeInsets.only(top: OstinatoSpace.sm),
+    child: Semantics(
+      header: heading,
+      liveRegion: live,
+      child: Text(
+        text,
+        key: key == null ? null : Key(key),
+        style: heading ? _heading : style ?? _body,
+      ),
+    ),
+  );
 
   Widget _button(
     String key,
@@ -219,7 +225,7 @@ class _PianoTuningScreenState extends State<PianoTuningScreen>
             ? _t(PianoTuningCopy.playKey, {'v0': _note(key)})
             : _t(PianoTuningCopy.quiet),
         key: 'piano-tuning-ask',
-        style: _heading,
+        heading: true,
       ),
       if (listening)
         _p(switch (_c.step) {
@@ -267,17 +273,22 @@ class _PianoTuningScreenState extends State<PianoTuningScreen>
       TunerPhase.permissionDeniedPermanent => PianoTuningCopy.denied,
       TunerPhase.unsupportedInput => PianoTuningCopy.builtInOnly,
       TunerPhase.unavailable => PianoTuningCopy.stopped,
+      _ when _c.cutOff => PianoTuningCopy.stopped,
       _ => null,
     };
     final saved = _c.saved;
+    // Not on the phone: "saved" would be untrue, and so would "none is saved"
+    // beside an older value that is still there.
+    final untold =
+        _c.saveFailed && (result is PianoTuningKept || saved != null);
     return [
       if (_c.saveFailed)
         _p(
           _t(PianoTuningCopy.saveFailed),
           key: 'piano-tuning-save-failed',
           live: true,
-        )
-      else if (result != null) ...[
+        ),
+      if (result != null && !untold) ...[
         _p(
           switch (result) {
             PianoTuningKept() => _t(PianoTuningCopy.kept),
@@ -287,7 +298,7 @@ class _PianoTuningScreenState extends State<PianoTuningScreen>
             }),
           },
           key: 'piano-tuning-result',
-          style: _heading,
+          heading: true,
           live: true,
         ),
         ..._read(_c.run?.keyCents ?? const []),

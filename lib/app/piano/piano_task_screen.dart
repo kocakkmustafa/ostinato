@@ -54,7 +54,8 @@ typedef PianoMicSession =
       PianoTuning? tuning,
     );
 
-PracticeSessionController _micSession(
+@visibleForTesting
+PracticeSessionController pianoMicSession(
   SingleKeyLine line,
   PianoTask task,
   AudioInputController audio,
@@ -136,7 +137,7 @@ class PianoTaskScreen extends StatefulWidget {
     this.createAudio,
     this.loadJudge = loadRustBridge,
     this.judge = judgeKeyRun,
-    this.micSession = _micSession,
+    this.micSession = pianoMicSession,
     this.port,
     this.openSettings = openAppSettings,
     this.test,
@@ -467,7 +468,12 @@ class _PianoTaskScreenState extends State<PianoTaskScreen>
 
   Future<void> _startMicrophone(SingleKeyLine line) async {
     final tuning = await _readTuning();
-    if (!mounted || _away) return;
+    if (!mounted) return;
+    // Nothing ran: an older result must not come back.
+    if (_away) {
+      _ran = null;
+      return;
+    }
     if (_mic case final old?
         when old.phase == PracticePhase.paused ||
             tuning?.cents != _tuning?.cents) {
@@ -486,10 +492,14 @@ class _PianoTaskScreenState extends State<PianoTaskScreen>
       tuning,
     )..addListener(_micChanged);
     session.tempo = _tempoOf(_task, _bpm);
+    var began = false;
     await startPracticeCapture(context, (action) async {
       if (!mounted) return action?.retire();
+      began = true;
       await session.start(captureAction: action);
     });
+    // The question for the microphone ended it: the same.
+    if (!began) _ran = null;
   }
 
   void _micChanged() {

@@ -83,6 +83,7 @@ class V1LessonReaderScreen extends StatefulWidget {
     this.existing,
     this.hasNextLesson = false,
     this.tuner,
+    this.port,
     this.testFlow,
     this.cameraSource,
     this.mirrorCamera,
@@ -100,6 +101,9 @@ class V1LessonReaderScreen extends StatefulWidget {
 
   /// Opens the tuner and returns today's check; defaults to [openTuner].
   final Future<TunerCheck?> Function(BuildContext context)? tuner;
+
+  /// Where the sound of this page plays; defaults to the audio root above it.
+  final ReferencePlaybackPort? Function(BuildContext context)? port;
 
   /// Section progress of test-flow checkpoints; defaults to the account's
   /// local store.
@@ -646,8 +650,20 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
     }
   }
 
+  bool _tunerOpening = false;
+
   Future<void> _tune() async {
-    final check = await (widget.tuner ?? (c) => openTuner(c))(context);
+    if (_tunerOpening) return;
+    _tunerOpening = true;
+    final TunerCheck? check;
+    try {
+      // The strings of this page must not sound into the tuner.
+      if (_listen.busy) await _listen.stop();
+      if (!mounted || ModalRoute.of(context)?.isCurrent != true) return;
+      check = await (widget.tuner ?? (c) => openTuner(c))(context);
+    } finally {
+      _tunerOpening = false;
+    }
     if (!mounted) return;
     final tuned =
         check != null &&
@@ -1011,6 +1027,7 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
                   key: const Key('v1-reader-reference'),
                   controller: _listen,
                   sound: row.sound,
+                  port: widget.port,
                   label: uiText(
                     context,
                     PianoTuningCopy.listen,

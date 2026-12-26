@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter_test/flutter_test.dart';
@@ -34,13 +35,39 @@ PianoTuning measuredTuning(double cents) =>
             as PianoTuningKept)
         .tuning;
 
+/// A phone memory that answers, or fails to write, when the test says so.
+final class HeldProfileStore implements SetupProfileStore {
+  HeldProfileStore([PianoTuning? saved])
+    : profile = SetupProfile.empty.withPianoTuning(saved);
+
+  SetupProfile profile;
+  bool failWrites = false;
+  Completer<void>? hold;
+
+  @override
+  Future<SetupProfile> load() async {
+    await hold?.future;
+    return profile;
+  }
+
+  @override
+  Future<SetupProfile> update(
+    SetupProfile Function(SetupProfile) change,
+  ) async {
+    final fail = failWrites;
+    await hold?.future;
+    if (fail) throw StateError('no room');
+    return profile = change(profile);
+  }
+}
+
 /// The check with a microphone and an ear that are stand-ins.
 final class TuningCheckRig {
   TuningCheckRig({SetupProfileStore? store})
     : store = store ?? MemorySetupProfileStore() {
     controller = PianoTuningController(
       store: this.store,
-      source: source,
+      source: _Input(this),
       look: (_, _, _) async => queue.isEmpty ? nothingHeard : queue.removeAt(0),
       now: () => tuningDay,
     );
@@ -48,6 +75,15 @@ final class TuningCheckRig {
 
   final SetupProfileStore store;
   final source = FakeAudioSource();
+  final _lost = StreamController<AudioSurfaceState>.broadcast();
+
+  /// The input stops by itself, as it does when the app loses the focus.
+  Future<void> loseMicrophone(WidgetTester t) async {
+    await source.stop();
+    _lost.add(const AudioStopped());
+    await _turn(t);
+  }
+
   final queue = <TunerAnalysis>[];
   late final PianoTuningController controller;
 
@@ -78,5 +114,26 @@ final class TuningCheckRig {
   Future<void> close() async {
     controller.dispose();
     await source.dispose();
+    await _lost.close();
   }
+}
+
+/// [FakeAudioSource] that can also stop by itself.
+final class _Input implements AudioSource {
+  _Input(this._rig) {
+    _rig.source.status.listen(_status.add, onDone: _status.close);
+    _rig._lost.stream.listen(_status.add);
+  }
+  final TuningCheckRig _rig;
+  final _status = StreamController<AudioSurfaceState>.broadcast();
+
+  @override
+  Stream<AudioChunk> get chunks => _rig.source.chunks;
+  @override
+  Stream<AudioSurfaceState> get status => _status.stream;
+  @override
+  Future<void> start({required int sampleRate}) =>
+      _rig.source.start(sampleRate: sampleRate);
+  @override
+  Future<void> stop() => _rig.source.stop();
 }

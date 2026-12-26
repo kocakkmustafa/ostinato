@@ -64,7 +64,8 @@ final class ProgressExportStores {
 ///
 /// Instants are whole milliseconds and shares whole millionths, as the account
 /// keeps them, and rows are in the order of their ids: so every phone of the
-/// account gives the same copy, also the one that made the run (O2-090).
+/// account gives the same rows, also the one that made the run (O2-090). Only
+/// [pianoTuning] belongs to the phone and not to the account.
 final class ProgressExport {
   const ProgressExport({
     required this.createdAt,
