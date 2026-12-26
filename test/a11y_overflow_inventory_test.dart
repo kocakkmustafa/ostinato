@@ -44,7 +44,7 @@ void main() {
           return s.contains('TextScaler.linear(') ||
               s.contains('textScaleFactor') ||
               s.contains('pumpOverflowScreen(') ||
-              // The shared sizes of overflow_rig.dart: all are 2.0 or more.
+              // The shared sizes of overflow_rig.dart, all huge text.
               s.contains('in overflowCases');
         })
         .map((f) => f.readAsStringSync())
