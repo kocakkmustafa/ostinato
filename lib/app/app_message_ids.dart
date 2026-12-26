@@ -8787,7 +8787,6 @@ const appMessageIds = <(String, String), String>{
   ("Before you start, count one silent bar: 1 2 3 4.", "Başlamadan önce sessiz bir ölçü say: 1 2 3 4."): "b140c2ba0c4c39c9",
   ("No reference audio; each question shows a short description of a sung figure.", "Referans ses yok; her soru söylenen bir figürün kısa tanımını gösterir."): "b14129046fe772b5",
   ("From F, the pattern needs B♭. A to B would be a whole step; B♭ makes the half step.", "Fa'dan başlayınca kalıp Si♭ ister. La'dan Si'ye tam ses olurdu; Si♭ yarım sesi kurar."): "b14603a2793b6077",
-  ("Reference playback to compare with is not in this build yet. Use the task and the checklist.", "Karşılaştırma için referans çalma bu sürümde henüz yok. Görevi ve kontrol listesini kullan."): "b1482151ee63b73f",
   ("Two octaves", "İki oktav"): "b1485dbff3dafd3f",
   ("The app couldn't hear you during the trill.", "Uygulama titreşim sırasında seni duyamadı."): "b152777412241fe7",
   ("Then follow the shape: up, down or the same, and by a step or a leap.", "Sonra şekli izle: yukarı, aşağı ya da aynı; adım mı, atlama mı."): "b15e18290759c7b6",
