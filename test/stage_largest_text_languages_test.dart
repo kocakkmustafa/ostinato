@@ -170,7 +170,7 @@ List<String> _cut(WidgetTester t, Finder under) {
       textHeightBehavior: p.textHeightBehavior,
       // The width it was offered: at its own rounded width a line that stands
       // whole on the screen can break.
-    )..layout(maxWidth: p.softWrap ? p.constraints.maxWidth : double.infinity);
+    )..layout(maxWidth: p.constraints.maxWidth);
     if (tp.height > p.size.height + 0.5) out.add(p.text.toPlainText());
     tp.dispose();
   }
@@ -219,7 +219,7 @@ Future<void> _reach(WidgetTester t, Finder f, String what) async {
     textDirection: p.textDirection,
     textScaler: p.textScaler,
     locale: p.locale,
-  )..layout(maxWidth: p.size.width);
+  )..layout(maxWidth: p.constraints.maxWidth);
   final lines = painter.computeLineMetrics();
   painter.dispose();
   var y = top;

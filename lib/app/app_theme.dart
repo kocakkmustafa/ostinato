@@ -443,8 +443,8 @@ abstract final class OstinatoThemes {
 
   /// OST-105 / OST-101: the single place the OS accessibility settings reach
   /// the theme. High contrast swaps in the AAA palette; bold text lifts every
-  /// text style to at least w600. Text of twice the size or more takes the
-  /// room for its words (O2-059, O2-080): buttons get [_largeButtonRoom] and
+  /// text style to at least w600. Small text at twice its size or more takes
+  /// the room for its words (O2-059, O2-080): buttons get [_largeButtonRoom] and
   /// smaller corners, tiles a smaller gap, dialogs almost the whole width.
   /// Returns [theme] itself when none is on.
   static ThemeData accessible(ThemeData theme, MediaQueryData media) {

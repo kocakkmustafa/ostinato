@@ -11,8 +11,9 @@ bool largeText(BuildContext context) {
   return MediaQuery.textScalerOf(context).scale(size) > size * 1.3 + 0.05;
 }
 
-/// Text of twice its size or more: the width belongs to the words, and what
-/// stands beside a text (a sign, a switch, a back button) goes above or below.
+/// Small text at twice its size or more: the width belongs to the words, and
+/// what stands beside a text (a sign, a switch, a back button) goes above or
+/// below.
 bool hugeText(BuildContext context) =>
     isHugeText(MediaQuery.textScalerOf(context));
 

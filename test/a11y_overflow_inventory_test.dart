@@ -43,7 +43,9 @@ void main() {
           final s = f.readAsStringSync();
           return s.contains('TextScaler.linear(') ||
               s.contains('textScaleFactor') ||
-              s.contains('pumpOverflowScreen(');
+              s.contains('pumpOverflowScreen(') ||
+              // The shared sizes of overflow_rig.dart: all are 2.0 or more.
+              s.contains('in overflowCases');
         })
         .map((f) => f.readAsStringSync())
         .join('\n');
