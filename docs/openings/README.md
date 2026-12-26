@@ -13,7 +13,7 @@ These texts were written and read by our own sessions. No person outside read th
 
 1. Turn the switch on in `lib/app/ostinato_release_policy.dart`. `test/openings_test.dart` turns red.
 2. `dart run tool/opening_texts.dart --write`. The support answers, the store texts and the iOS microphone text now fit the switch.
-3. The app's own texts follow the switch by themselves (`lib/app/opening_copy.dart`, `V1CourseCopy.reasonPianoNow`, the titles and intros of the voice and piano lists). These waiting texts are part of the app package today, shown nowhere.
+3. The app's own texts follow the switch by themselves (`lib/app/opening_copy.dart`, `V1CourseCopy.reasonPianoNow`, the titles and intros of the voice and piano lists, the voice rest day of the weekly goal in `lib/app/retention/weekly_goal_card.dart`). These waiting texts are part of the app package today, shown nowhere.
 4. Update the `Source:` lines of the changed answers in `docs/support/FAQ.md`, `docs/store/PRIVACY-DECLARATIONS-2.0.md` and `docs/store/RELEASE-REVIEW.md`. They are written for us, not for users, and name the switch they depend on.
 5. For a course: add its short name (`voc`, `pno`) by hand to `AppTranslationsDelegate.shippedCourseCatalogs` in `lib/app/app_translation_catalog.dart`. That file must not read the switch (DSP layer guard); `test/openings_test.dart` stays red until the name stands there.
 6. Publish the support page and the store texts together with the version that carries the open switch, not before it.

@@ -328,6 +328,7 @@ final class WeeklyGoalStatus {
     required this.metWeeksUntilNextFreeze,
     required this.weeks,
     this.ownMarkDays = 0,
+    this.practisesVoice = false,
   });
 
   final LocalDay today;
@@ -341,6 +342,10 @@ final class WeeklyGoalStatus {
   /// Of [practiceDays]: days whose only entries are the learner's own mark
   /// ([PracticeEntryKind.offApp]).
   final int ownMarkDays;
+
+  /// Has practised in the voice course, in any week up to today. Only then a
+  /// voice rest day has a meaning.
+  final bool practisesVoice;
 
   /// Offsets 0–6 from [weekStart] that have a practice entry.
   final Set<int> practicedWeekdays;
@@ -390,6 +395,7 @@ WeeklyGoalStatus evaluateWeeklyGoal({
   final rest = <int, Set<int>>{};
   // Days of the current week with practice the app itself saw.
   final seen = <int>{};
+  var practisesVoice = false;
   int? firstWeek;
   for (final entry in entries) {
     // Entries dated after today (clock changes) wait for their day.
@@ -398,6 +404,7 @@ WeeklyGoalStatus evaluateWeeklyGoal({
     (entry.isPractice ? practice : rest)
         .putIfAbsent(week, () => <int>{})
         .add(entry.day.epochDay);
+    practisesVoice |= entry.isPractice && entry.course == PracticeCourse.voice;
     if (week == currentWeek.epochDay &&
         entry.isPractice &&
         entry.kind != PracticeEntryKind.offApp) {
@@ -479,6 +486,7 @@ WeeklyGoalStatus evaluateWeeklyGoal({
     ownMarkDays: (practice[currentWeek.epochDay] ?? const <int>{})
         .difference(seen)
         .length,
+    practisesVoice: practisesVoice,
     restDaysCredited: current.restDaysCredited,
     practicedWeekdays: practicedWeekdays,
     streakActive: active,

@@ -106,7 +106,7 @@ Es hat drei Modi. Bei „Auto“ spielst du eine beliebige leere Saite, und das 
 
 ## 17. Wie erreiche ich den Support oder melde ein Problem?
 
-Schreib an support@yulalab.com. In der App kannst du auch die Einstellungen öffnen und auf „Hilfe und Feedback“ tippen. Dann öffnet sich die Support-Seite in deinem Browser: https://yulalab.com/en/support. Schreib in deine Nachricht, um welches Produkt es geht (Ostinato) und bei welchem Schritt du nicht weiterkommst. Gib auch die App-Version an: Sie steht am Ende der Einstellungen. Schick keine Passwörter, Bestätigungscodes oder privaten Unterlagen. In der App gibt es kein Feedback-Formular.
+Schreib an support@yulalab.com. In der App kannst du auch die Einstellungen öffnen und auf „Hilfe und Feedback“ tippen. Dann öffnet sich die Support-Seite in deinem Browser: https://yulalab.com/de/support. Schreib in deine Nachricht, um welches Produkt es geht (Ostinato) und bei welchem Schritt du nicht weiterkommst. Gib auch die App-Version an: Sie steht am Ende der Einstellungen. Schick keine Passwörter, Bestätigungscodes oder privaten Unterlagen. In der App gibt es kein Feedback-Formular.
 
 ## 18. Sendet die App Absturzberichte?
 

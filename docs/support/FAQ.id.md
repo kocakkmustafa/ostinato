@@ -106,7 +106,7 @@ Penyetem memiliki tiga mode. Di mode Otomatis, kamu memainkan senar lepas mana s
 
 ## 17. Bagaimana cara menghubungi dukungan atau melaporkan masalah?
 
-Tulis ke support@yulalab.com. Di aplikasi, kamu bisa membuka Pengaturan dan mengetuk “Bantuan dan masukan”. Halaman dukungan akan terbuka di browsermu: https://yulalab.com/en/support. Di pesanmu, tulis produknya (Ostinato) dan langkah tempat kamu mengalami kendala. Tambahkan versi aplikasi: letaknya di bagian akhir Pengaturan. Jangan kirim kata sandi, kode verifikasi, atau catatan pribadi. Tidak ada formulir masukan di dalam aplikasi.
+Tulis ke support@yulalab.com. Di aplikasi, kamu bisa membuka Pengaturan dan mengetuk “Bantuan dan masukan”. Halaman dukungan akan terbuka di browsermu: https://yulalab.com/id/support. Di pesanmu, tulis produknya (Ostinato) dan langkah tempat kamu mengalami kendala. Tambahkan versi aplikasi: letaknya di bagian akhir Pengaturan. Jangan kirim kata sandi, kode verifikasi, atau catatan pribadi. Tidak ada formulir masukan di dalam aplikasi.
 
 ## 18. Apakah aplikasi mengirim laporan kerusakan?
 
