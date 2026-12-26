@@ -546,19 +546,6 @@ void main() {
       );
     });
 
-    test('an unknown offset is never judged', () {
-      expect(
-        keyTiming(keyUs: 1090000, expectedUs: 1000000, offset: null),
-        isA<KeyTimingNotJudged>(),
-      );
-      final known = keyTiming(
-        keyUs: 1090000,
-        expectedUs: 1000000,
-        offset: _offset(100000),
-      );
-      expect((known as KeyTimingKnown).deviationUs, -10000);
-    });
-
     test('belongs to connection, output and keyboard', () {
       const cable = MidiSource(id: 'a', name: 'Radio keys');
       expect({

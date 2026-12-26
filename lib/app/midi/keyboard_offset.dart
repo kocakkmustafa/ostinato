@@ -138,32 +138,3 @@ KeyboardOffsetResult measureKeyboardOffset({
     ),
   );
 }
-
-/// A judgement in time about one key.
-sealed class KeyTiming {
-  const KeyTiming();
-}
-
-/// The offset is unknown: the screen says "timing not judged" and shows no
-/// early, late or number.
-final class KeyTimingNotJudged extends KeyTiming {
-  const KeyTimingNotJudged();
-}
-
-final class KeyTimingKnown extends KeyTiming {
-  const KeyTimingKnown(this.deviationUs);
-
-  /// Negative is early.
-  final int deviationUs;
-}
-
-/// The one way from a key's time stamp to early or late, for every
-/// connection. [expectedUs] is the note's frame on the output stream, without
-/// any delay added.
-KeyTiming keyTiming({
-  required int keyUs,
-  required int expectedUs,
-  required KeyboardOffset? offset,
-}) => offset == null
-    ? const KeyTimingNotJudged()
-    : KeyTimingKnown(keyUs - expectedUs - offset.offsetUs);
