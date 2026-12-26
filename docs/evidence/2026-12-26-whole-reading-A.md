@@ -61,7 +61,7 @@ The second reader of a language read all changed texts beside the English. Two I
 
 ## The final reviews
 
-Two independent AI reviewers read the finished change. The first read all 501 changed places (498 texts and the three sound examples) against the lesson data and found one false text: the task of `gtr-s3-m11-06` named a kind of question that its drill never asks. The second checked the 14 catalogs, the structure and this record, read 63 texts in each of the 12 languages and found three existing tests that still expected old sentences, four texts with a wrong button name or count, and two weak places in this record. All of it is repaired.
+Two independent AI reviewers read the finished change. The first read all 501 changed places (498 texts and the three sound examples) against the lesson data and found one false text: the task of `gtr-s3-m11-06` named a kind of question that its drill never asks. The second checked the 14 catalogs, the structure and this record, read 63 texts in each of the 12 languages and found old sentences still expected in one test fixture (used by two test files) and in two other test files, four texts with a wrong button name or count, and two weak places in this record. All of it is repaired.
 
 ## Limits, stated honestly
 
