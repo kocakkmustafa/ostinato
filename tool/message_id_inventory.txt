@@ -718,7 +718,7 @@ content/v1/gtr/gtr-s4-m19a-16.json 14
 
 content/v1/gtr/gtr-s4-m19a-17.json 14
 
-content/v1/gtr/gtr-s4-m19a-18.json 12
+content/v1/gtr/gtr-s4-m19a-18.json 13
 
 content/v1/gtr/gtr-s4-m19b-01.json 15
 
