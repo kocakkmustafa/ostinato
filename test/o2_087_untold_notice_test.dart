@@ -27,6 +27,10 @@ void main() {
   tearDown(() => root.deleteSync(recursive: true));
 
   Future<Directory> at() async => root;
+  List<String> marks() => [
+    for (final e in root.listSync(recursive: true))
+      if (e.path.endsWith('.untold')) e.path.substring(root.path.length + 1),
+  ];
   final stores = <String, _Opened Function(String?)>{
     'v1_practice_progress.v1.json': (id) {
       final s = V1PracticeProgressStore(
@@ -77,8 +81,11 @@ void main() {
     for (final id in [null, _alice]) {
       test('$name (${id == null ? 'guest' : 'account'}): the app ends before '
           'the notice; the next run tells it, once', () async {
-        final folder = damaged(id).parent;
+        damaged(id);
         await open(id).setAside();
+        expect(marks(), [
+          'device_only/damaged/${id ?? 'local'}/$name.untold',
+        ], reason: 'outside every device backup');
         // The end of the app: what was in memory is gone.
         V1ProgressQuarantineNotice.resetForTest();
         for (final other in [_bob, id == null ? _alice : null]) {
@@ -95,10 +102,7 @@ void main() {
         final later = open(id);
         await later.read();
         expect(later.store.takeSetAside(), isFalse, reason: 'told once');
-        expect(
-          folder.listSync().where((e) => e.path.endsWith('.untold')),
-          hasLength(0),
-        );
+        expect(marks(), isEmpty);
       });
     }
 
@@ -131,7 +135,7 @@ void main() {
   test('no room for the mark: the course opens and tells it now', () async {
     final file = File('${root.path}/${V1LessonCheckStore.fileName}')
       ..writeAsStringSync('{ broken');
-    Directory('${file.path}.untold').createSync();
+    Directory(untoldMark(file.path).path).createSync(recursive: true);
     final store = V1LessonCheckStore(directoryProvider: at);
     expect(await store.load(), hasLength(0));
     expect(store.takeSetAside(), isTrue);

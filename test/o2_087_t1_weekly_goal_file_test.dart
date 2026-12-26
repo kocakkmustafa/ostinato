@@ -18,7 +18,7 @@ const _name = WeeklyGoalStore.fileName;
 const _aside = 'device_only/damaged/local/$_name.corrupt-2026-11-02';
 
 /// Until a screen has told it (P2-11).
-const _untold = '$_name.untold';
+const _untold = 'device_only/damaged/local/$_name.untold';
 
 void main() {
   late Directory dir;
@@ -72,7 +72,7 @@ void main() {
       test('$name: a write keeps the bytes aside, then saves', () async {
         file(_name).writeAsBytesSync(bytes);
         await store().recordOffAppPractice();
-        expect(names(), [_aside, _name, _untold]);
+        expect(names(), [_aside, _untold, _name]);
         expect(file(_aside).readAsBytesSync(), bytes);
         expect((await store().load()).credit, 1);
       });

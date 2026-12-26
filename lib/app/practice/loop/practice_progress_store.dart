@@ -357,7 +357,7 @@ Future<LoadedProgress<T>> loadOrQuarantine<T>(
   }
   // Before the move, so that an end of the app in between loses no notice.
   try {
-    await _untold(file.path).create();
+    await untoldMark(file.path).create(recursive: true);
   } on FileSystemException {
     // The course must open; the notice then lives as long as this run.
   }
@@ -368,10 +368,6 @@ Future<LoadedProgress<T>> loadOrQuarantine<T>(
       .add(file.path);
   return _found(<String, T>{}, quarantined: true);
 }
-
-/// O2-087: an empty file beside a course file that was set aside, until a screen
-/// has told it. It lies in the account's folder and leaves with it.
-File _untold(String path) => File('$path.untold');
 
 /// O2-087-T1: what a store's own reads found about its one file. Unlike the
 /// app-wide notices above it cannot speak about another account's file.
@@ -392,7 +388,7 @@ mixin V1ProgressFileState {
         V1ProgressQuarantineNotice._files.remove(path) ||
         V1ProgressQuarantineNotice._otherFiles.remove(path);
     try {
-      final kept = _untold(path);
+      final kept = untoldMark(path);
       if (kept.existsSync()) {
         untold = true;
         kept.deleteSync();
@@ -468,7 +464,7 @@ Future<void> _quarantine(File file, DateTime at) async {
 Future<void> deleteCourseFile(File file) async {
   V1ProgressQuarantineNotice._files.remove(file.path);
   V1ProgressQuarantineNotice._otherFiles.remove(file.path);
-  for (final f in [file, File('${file.path}.tmp'), _untold(file.path)]) {
+  for (final f in [file, File('${file.path}.tmp'), untoldMark(file.path)]) {
     if (await f.exists()) await f.delete();
   }
 }

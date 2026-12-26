@@ -274,7 +274,7 @@ void main() {
       file(_earFile).writeAsStringSync('{ half');
       await seedWeak(t);
       expect(names(), hasLength(3)); // the list, the copy, the mark
-      expect(names(), contains('$_earFile.untold'));
+      expect(names(), contains('device_only/damaged/local/$_earFile.untold'));
       expect(file(setAsideCopy()).readAsStringSync(), '{ half');
       await show(t, list());
       await seen(t, _earNotice, 'the notice');

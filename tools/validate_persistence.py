@@ -422,7 +422,17 @@ WRITE_CLASSES = {
         "ölçülmüş sayılmaz) ve akort dersinde akort aleti sonucu "
         "(`tuner_check`); yalnız ders kimliği, kanıt türü, zaman. Silinirse "
         "öz-kontrol tamamlamaları ve 'ölçülmedi' etiketli modül açılışları "
-        "kaybolur."),
+        "kaybolur. O2-087: hasarlı dosyanın kopyası yanında boş işaret "
+        "`<dosya>.untold` (`device_only/damaged/`, cihaz yedeğine girmez): "
+        "kullanıcıya henüz söylenmedi. Söylenince, dosya sıfırlanınca ya da "
+        "hesap verisi silinince gider."),
+    "pending_purchase_store.dart": (
+        "BEKLEYEN SATIN ALMA İŞARETİ (O2-052, 2026-12-26) — bu hesabın bir "
+        "satın alması mağazada onay bekliyor; yalnız şema sürümü ve son "
+        "görüldüğü zaman. Ürün, fiyat veya kanıt yazılmaz. Hesap dizininde, "
+        "ortak yazıcıyla (`writeProgressFile`); ağa çıkmaz, son görülüşten "
+        "yedi gün sonra geçersizdir, hesap verisiyle silinir. Silinirse bekleyen ödeme "
+        "varken ikinci ödeme yeniden sunulabilir."),
     "setup_profile_store.dart": (
         "CİHAZ AYARI (F4.2, 2026-11-01) — kurulum sihirbazının sonucu: "
         "adımların yapıldı/atlandı durumu, oda seviyesi ve rota başına "
