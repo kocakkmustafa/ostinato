@@ -101,8 +101,8 @@
     }
   ],
   "adaptation": {
-    "en": "Work in C and G first, then add D and F.",
-    "tr": "Önce Do ve Sol majörde çalış, sonra Re ve Fa majörü ekle."
+    "en": "Before the questions, say I, IV and V in C and G aloud, counting up the scale. Then do the same in D and F, and start the questions.",
+    "tr": "Sorulardan önce Do ve Sol majörde I, IV ve V'i gamda yukarı doğru sayarak sesli söyle. Sonra aynısını Re ve Fa majörde yap ve sorulara başla."
   },
   "minutes": 5,
   "expertPending": true

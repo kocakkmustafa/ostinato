@@ -73,10 +73,10 @@
       }
     },
     {
-      "error": { "en": "The sound did not come through clearly.", "tr": "Ses net duyulmadı." },
+      "error": { "en": "The palm-muted chugs are too quiet to hear clearly.", "tr": "Palm mute vuruşlar net duyulmayacak kadar kısık." },
       "fix": {
-        "en": "Palm-muted strings on an unplugged guitar are very quiet. Move the palm a little toward the bridge, pick firmly and keep the phone close.",
-        "tr": "Amfisiz gitarda palm mute teller çok kısık çalar. Avucu biraz köprüye doğru kaydır, güçlü vur ve telefonu yakın tut."
+        "en": "Palm-muted strings on an unplugged guitar are very quiet. Move the palm a little toward the bridge and pick firmly.",
+        "tr": "Amfisiz gitarda palm mute teller çok kısık çalar. Avucu biraz köprüye doğru kaydır ve güçlü vur."
       }
     }
   ],

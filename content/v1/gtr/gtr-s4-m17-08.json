@@ -56,7 +56,7 @@
   "commonErrors": [
     {
       "error": { "en": "Correct note, but late.", "tr": "Doğru nota, ama geç." },
-      "fix": { "en": "The shift turned into a stretch. Release the pressure, move the whole hand on the shared note, then press again.", "tr": "Geçiş uzanmaya dönmüş. Baskıyı bırak, ortak notada bütün eli taşı, sonra yeniden bas." }
+      "fix": { "en": "The shift turned into a stretch. Going up, release the pressure after D4, move the whole hand two frets up, then press E4 at 3/9 with finger 3.", "tr": "Geçiş uzanmaya dönmüş. Çıkarken Re4'ten sonra baskıyı bırak, bütün eli iki perde yukarı taşı, sonra 3/9'daki Mi4'e 3. parmakla bas." }
     },
     {
       "error": { "en": "Different note, a semitone high.", "tr": "Farklı nota, yarım ses yüksek." },

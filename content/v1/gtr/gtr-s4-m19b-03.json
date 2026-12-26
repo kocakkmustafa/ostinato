@@ -55,7 +55,7 @@
   ],
   "commonErrors": [
     {
-      "error": { "en": "The sound did not come through clearly.", "tr": "Ses net duyulmadı." },
+      "error": { "en": "A hammered or pulled note is hard to hear.", "tr": "Bir çekiç ya da çekme notası zor duyuluyor." },
       "fix": {
         "en": "The hammered or pulled note is too weak. Hammer from a little higher, and on pull-offs flick the string slightly downward.",
         "tr": "Çekiç ya da çekme notası çok zayıf. Biraz daha yukarıdan vur; çekmelerde teli hafifçe aşağı doğru fiske."

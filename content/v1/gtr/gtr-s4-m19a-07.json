@@ -56,7 +56,7 @@
   "commonErrors": [
     {
       "error": { "en": "The second note was too quiet or not clear.", "tr": "İkinci nota çok hafifti ya da net değildi." },
-      "fix": { "en": "The hammer is too soft or too far from the fret. Bring the finger down from higher, right behind the fret.", "tr": "Çekiç çok zayıf ya da perdeden uzak. Parmağı daha yukarıdan, perdenin hemen arkasına indir." }
+      "fix": { "en": "Hammer-on: the finger is too soft or too far from the fret. Bring it down from higher, right behind the fret. Pull-off: the finger only lifts. Pull it slightly sideways so that it plucks the string.", "tr": "Çekiç: parmak çok zayıf iniyor ya da perdeden uzak. Onu daha yukarıdan, perdenin hemen arkasına indir. Çekme: parmak yalnız kalkıyor. Onu hafifçe yana çek ki teli çeksin." }
     },
     {
       "error": { "en": "Different note, a semitone low, after the pull-off in figure 3.", "tr": "3. figürde çekmeden sonra farklı nota, yarım ses alçak." },

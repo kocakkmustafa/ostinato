@@ -69,8 +69,8 @@
     }
   ],
   "adaptation": {
-    "en": "Play only F and G until both ring cleanly, then add A.",
-    "tr": "İkisi de temiz çalana kadar yalnız F ve G çal, sonra A'yı ekle."
+    "en": "Start with A at fret 5, then G, and leave F for last.",
+    "tr": "5. perdedeki A ile başla, sonra G'ye geç, F'yi en sona bırak."
   },
   "minutes": 10,
   "expertPending": true

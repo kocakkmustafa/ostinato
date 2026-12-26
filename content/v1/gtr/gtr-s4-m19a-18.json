@@ -61,7 +61,7 @@
     },
     {
       "error": { "en": "Different note on F: F3 not heard.", "tr": "F'de farklı nota: Fa3 duyulmadı." },
-      "fix": { "en": "Finger 4 is not pressing string 4 at fret 3. Press it closer to the fret, or use the four-string F.", "tr": "4. parmak 4. teli 3. perdede basmıyor. Perdeye daha yakın bas ya da dört telli F kullan." }
+      "fix": { "en": "Finger 4 is not pressing string 4 at fret 3. Press it closer to the fret, or use the four-string F (xx3211) and let the thumb play F3 and A3 instead of F2 and F3.", "tr": "4. parmak 4. teli 3. perdede basmıyor. Perdeye daha yakın bas ya da dört telli F (xx3211) kullan; o zaman başparmak Fa2 ve Fa3 yerine Fa3 ve La3 çalsın." }
     }
   ],
   "adaptation": {

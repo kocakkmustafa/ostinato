@@ -59,7 +59,7 @@
     },
     {
       "error": { "en": "Different note, a semitone low.", "tr": "Farklı nota, yarım ses alçak." },
-      "fix": { "en": "The upward slide stopped one fret short. Look at the target fret before you move.", "tr": "Yukarı kaydırma bir perde önce durdu. Hareket etmeden önce hedef perdeye bak." }
+      "fix": { "en": "The upward slide stopped one fret short, or the downward one went too far. Look at the target fret before you move.", "tr": "Yukarı kaydırma bir perde önce durdu ya da aşağı kaydırma fazla gitti. Hareket etmeden önce hedef perdeye bak." }
     },
     {
       "error": { "en": "Different note, a semitone high.", "tr": "Farklı nota, yarım ses yüksek." },

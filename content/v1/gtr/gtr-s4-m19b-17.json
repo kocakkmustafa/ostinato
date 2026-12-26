@@ -70,10 +70,10 @@
       }
     },
     {
-      "error": { "en": "The sound did not come through clearly.", "tr": "Ses net duyulmadı." },
+      "error": { "en": "Some notes are weak or not clear.", "tr": "Bazı notalar zayıf ya da net değil." },
       "fix": {
-        "en": "An unplugged electric guitar is quiet. Put the phone 15–20 cm from the strings and pick a little firmer.",
-        "tr": "Amfisiz elektro gitarın sesi kısıktır. Telefonu tellere 15–20 cm uzaklığa koy ve penayla biraz daha güçlü vur."
+        "en": "Press each finger close to its fret and pick a little firmer.",
+        "tr": "Her parmağı perdesine yakın bas ve penayla biraz daha güçlü vur."
       }
     }
   ],

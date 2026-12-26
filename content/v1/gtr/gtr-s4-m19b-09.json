@@ -57,8 +57,8 @@
     {
       "error": { "en": "Different chord: string 2 not heard.", "tr": "Farklı akor: 2. tel duyulmadı." },
       "fix": {
-        "en": "The finger on string 3 is leaning on string 2. Arch it and press with the very tip.",
-        "tr": "3. teldeki parmak 2. tele yaslanıyor. Parmağı kavisli tut ve tam uçtan bas."
+        "en": "In the two-finger shapes, the finger on string 3 is leaning on string 2. Arch it and press with the very tip. In the same-fret shape, press finger 1 evenly on both strings.",
+        "tr": "İki parmaklı şekillerde 3. teldeki parmak 2. tele yaslanıyor. Parmağı kavisli tut ve tam uçtan bas. Aynı perdedeki şekilde 1. parmağı iki tele de eşit bas."
       }
     },
     {

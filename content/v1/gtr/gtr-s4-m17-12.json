@@ -103,8 +103,8 @@
     }
   ],
   "adaptation": {
-    "en": "Practise D major alone first, then add A major.",
-    "tr": "Önce yalnız Re majörle çalış, sonra La majörü ekle."
+    "en": "Before the questions, say the notes of D major on string 4 with their degrees. Then do the same for A major on string 3.",
+    "tr": "Sorulardan önce Re majörün 4. teldeki notalarını dereceleriyle söyle. Sonra aynısını 3. telde La majör için yap."
   },
   "minutes": 5,
   "expertPending": true

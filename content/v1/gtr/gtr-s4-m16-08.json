@@ -64,14 +64,14 @@
     {
       "error": { "en": "Correct, but late.", "tr": "Doğru, ama geç." },
       "fix": {
-        "en": "The jump into a new key comes late. Look at the next root fret during the last bar, then move on beat 4.",
-        "tr": "Yeni tona atlama geç kalıyor. Son ölçüde sonraki kök perdesine bak, sonra 4. vuruşta hareket et."
+        "en": "The jump into a new key comes late. Look at the next root fret during the last bar, then move right after the strum on beat 4.",
+        "tr": "Yeni tona atlama geç kalıyor. Son ölçüde sonraki kök perdesine bak, sonra 4. vuruştaki taramanın hemen ardından hareket et."
       }
     }
   ],
   "adaptation": {
-    "en": "Play only G and A, two keys and eight bars, and use comfortable three-string voicings on strings 4 to 2 if a full barre tires the hand.",
-    "tr": "Yalnız Sol ve La'yı, iki ton ve sekiz ölçü çal; tam barre eli yorarsa 4.–2. tellerde rahat üç telli seslendirmeler kullan."
+    "en": "Play only G and A, two keys and eight bars. If a full barre tires the hand, play only strings 4 to 2 of each shape, for example G x-x-5-4-3-x and C x-x-5-5-5-x.",
+    "tr": "Yalnız Sol ve La'yı, iki ton ve sekiz ölçü çal. Tam barre eli yorarsa her şeklin yalnız 4.–2. tellerini çal; örneğin G x-x-5-4-3-x ve C x-x-5-5-5-x."
   },
   "legacy": "V: guitar.journey.intermediate.movable_shape",
   "minutes": 15,

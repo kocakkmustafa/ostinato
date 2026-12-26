@@ -60,21 +60,21 @@
     {
       "error": { "en": "Correct note, but late.", "tr": "Doğru nota, ama geç." },
       "fix": {
-        "en": "Keep going after a slip. Look one bar ahead, not at your hand.",
-        "tr": "Bir hatadan sonra devam et. Eline değil, bir ölçü ileriye bak."
+        "en": "Keep going after a slip. Look one beat ahead, not at your hand.",
+        "tr": "Bir hatadan sonra devam et. Eline değil, bir vuruş ileriye bak."
       }
     },
     {
-      "error": { "en": "The sound did not come through clearly.", "tr": "Ses net duyulmadı." },
+      "error": { "en": "Checklist: some notes buzz or sound weak.", "tr": "Kontrol listesi: bazı notalar vızıldıyor ya da zayıf duyuluyor." },
       "fix": {
-        "en": "Find a quieter spot, keep the phone close and use headphones for the click.",
-        "tr": "Daha sessiz bir yer bul, telefonu yakın tut ve klik için kulaklık kullan."
+        "en": "Press just behind the fret with a curved finger and pluck each note a little firmer.",
+        "tr": "Kıvrık bir parmakla perdenin hemen arkasına bas ve her notayı biraz daha güçlü çek."
       }
     }
   ],
   "adaptation": {
-    "en": "If it did not pass, read new lines in the sight-reading strategy lesson at ♩=60, then retake at ♩=66.",
-    "tr": "Geçmediyse deşifre stratejisi dersinde yeni dizileri ♩=60'ta oku, sonra ♩=66'da yeniden dene."
+    "en": "If you stopped, lost the beat or missed several notes, read new lines in the sight-reading strategy lesson at ♩=60. Then try again with a new line at ♩=66.",
+    "tr": "Durduysan, vuruşu kaybettiysen ya da birkaç nota kaçırdıysan deşifre stratejisi dersinde yeni dizileri ♩=60'ta oku. Sonra yeni bir diziyle ♩=66'da yeniden dene."
   },
   "minutes": 15,
   "expertPending": true
