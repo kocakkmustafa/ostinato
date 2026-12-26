@@ -1,6 +1,6 @@
 {
   "schema": "ost009-verdict/1",
-  "engine": "7c9e98c0b5c40270f93c75fe5d2e9e30596c993f9b7db127b4e4f6701fb0a658",
+  "engine": "22bd63c04ef28ad89f0298d9dabf6e2f9c3a6eed79f4126f12c13e2a538138ca",
   "card": {
     "rule": "H-10",
     "decision": "notMeasured",
