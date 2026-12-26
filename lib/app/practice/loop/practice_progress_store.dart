@@ -463,9 +463,12 @@ Future<void> _quarantine(File file, DateTime at) async {
   }
 }
 
-/// Deletes a course file and a half-written temp file; `.corrupt-*` stay.
+/// Deletes a course file and a half-written temp file; `.corrupt-*` stay. What
+/// was not told yet about the file is no news after the learner emptied it.
 Future<void> deleteCourseFile(File file) async {
-  for (final f in [file, File('${file.path}.tmp')]) {
+  V1ProgressQuarantineNotice._files.remove(file.path);
+  V1ProgressQuarantineNotice._otherFiles.remove(file.path);
+  for (final f in [file, File('${file.path}.tmp'), _untold(file.path)]) {
     if (await f.exists()) await f.delete();
   }
 }

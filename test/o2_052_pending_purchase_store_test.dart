@@ -92,7 +92,12 @@ void main() {
     expect(accountDataDirectory(root, bob).existsSync(), isFalse);
   });
 
-  for (final answer in [Answer.active, Answer.ageRequired]) {
+  for (final answer in [
+    Answer.active,
+    Answer.ageRequired,
+    Answer.refused,
+    Answer.conflict,
+  ]) {
     test('the server answers ($answer): it is gone', () async {
       final (_, store, server, _) = await start();
       await tell(store, StorePurchaseKind.pending);
@@ -136,6 +141,18 @@ void main() {
       expect(await waitsAtNextStart(), isFalse);
     });
   }
+
+  test('the choice of the person before is canceled: the one of this person '
+      'still waits', () async {
+    await kept().note(bob);
+    final (hub, store, _, client) = await start();
+    await hub.startPurchase(store.plans.first);
+    await client.auth.setInitialSession(sessionOf(bob));
+    await hub.recallPending();
+    await tell(store, StorePurchaseKind.canceled);
+    expect(hub.purchasePending, isTrue);
+    expect(await waitsAtNextStart(user: bob), isTrue);
+  });
 
   test('Google Play is asked at the start: named again it stays, not named it '
       'is gone', () async {

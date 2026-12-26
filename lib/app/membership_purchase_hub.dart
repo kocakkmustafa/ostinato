@@ -317,6 +317,12 @@ class MembershipPurchaseHub {
     if (waits && !_pendingHeard.contains(userId)) _pendingFor.add(userId);
   }
 
+  /// The server's last word on a purchase that the store just finished: that is
+  /// the one that waited. A restored one is an older purchase.
+  void _refusedPending(StorePurchaseUpdate update, String owner) {
+    if (update.kind == StorePurchaseKind.purchased) _setPending(owner, false);
+  }
+
   /// True when that changed something.
   bool _setPending(String userId, bool waits) {
     _pendingHeard.add(userId);
@@ -559,7 +565,7 @@ class MembershipPurchaseHub {
       }
       if (update.kind != StorePurchaseKind.pending) {
         _choseFor = null;
-        if (userId != null && _startedFor != userId) _setPending(userId, false);
+        if (userId != null && _startedFor == null) _setPending(userId, false);
       }
       _startedFor = null;
       _emit(MembershipPurchaseOutcome(update));
@@ -631,6 +637,7 @@ class MembershipPurchaseHub {
       account.invalidateMembershipCache();
       _choiceAnswered(update, userId, waited: waited);
       final heard = _elsewhere[key]?.heard ?? <String>{};
+      _refusedPending(update, owner);
       _settled(owner, update);
       _elsewhere[key] = (update: update, heard: heard..add(owner));
       say(
@@ -639,6 +646,7 @@ class MembershipPurchaseHub {
       return;
     } on MotionPurchaseRestoreRequired {
       account.invalidateMembershipCache();
+      _refusedPending(update, owner);
       _settled(owner, update);
       _choiceAnswered(update, userId, waited: waited);
       _restoreRequiredFor = userId;
@@ -669,6 +677,7 @@ class MembershipPurchaseHub {
       if (!finish.asked) {
         if (_isRefusal(error)) {
           _forget(owner, key);
+          _refusedPending(update, owner);
           _choiceAnswered(update, userId, waited: waited);
         } else {
           _waitForAge[owner]?.remove(key);

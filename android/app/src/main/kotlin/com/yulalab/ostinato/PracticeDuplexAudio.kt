@@ -82,7 +82,7 @@ internal class AndroidDuplexPort(
   private val audioManager: AudioManager,
   private val tracker: PlaybackOverlapTracker = PlaybackOverlapTracker(),
 ) : AudioCaptureCoordinator.RecorderPort {
-  private val main = Handler(Looper.getMainLooper())
+  private val main by lazy { Handler(Looper.getMainLooper()) }
   private val writer: ExecutorService = Executors.newSingleThreadExecutor { task ->
     Thread(task, "ostinato-cue-writer").apply { isDaemon = true }
   }

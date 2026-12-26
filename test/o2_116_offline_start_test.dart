@@ -59,8 +59,12 @@ class _Vault implements SessionSecureStore {
   final values = {motionLegacySessionKey(_url): jsonEncode(_session())};
   void end() =>
       values[motionLegacySessionKey(_url)] = jsonEncode(_session(ended: true));
+
+  /// The phone does not let the app read it today.
+  bool locked = false;
   @override
-  Future<String?> read(String key) async => values[key];
+  Future<String?> read(String key) async =>
+      locked ? throw PlatformException(code: 'locked') : values[key];
   @override
   Future<void> write(String key, String value) async => values[key] = value;
   @override
@@ -118,12 +122,14 @@ void main() {
   late _Server server;
   late MotionAccountRuntime runtime;
   late AccountConnection connection;
+  late bool ranBefore;
 
   File record() => File('${phone.path}/device_only/ostinato.confirmed.v1.json');
 
   setUp(() {
     phone = Directory.systemTemp.createTempSync('ostinato_o2_116_start_');
     vault = _Vault();
+    ranBefore = false;
     server = _Server();
   });
   tearDown(() => phone.deleteSync(recursive: true));
@@ -168,18 +174,13 @@ void main() {
         () => production.startOstinato(
           startAccount: () async {
             final marker = SessionInstallMarker(directory: phone);
-            await marker.markSet();
-            final store = await createOstinatoSessionStorage(
-              supabaseUrl: _url,
-              secureStore: vault,
-              marker: marker,
-              secureStorePlatform: true,
-              vaultIsDurable: true,
-              legacyFactory: (_) => _NoPlainRecord(),
-            );
+            // An install that ran before. Later starts find what the app left.
+            if (!ranBefore) await marker.markSet();
+            ranBefore = true;
             final started = await initializeMotionAccount(
               supportDirectory: phone,
-              sessionStorage: store,
+              // The real one opens where the app opens it: in the start.
+              sessionStorage: _NoPlainRecord(),
               initializeRuntime:
                   ({
                     required url,
@@ -191,7 +192,7 @@ void main() {
                     membershipCache,
                     sessionStorage,
                     lastConfirmationStore,
-                  }) => MotionAccountRuntime.initialize(
+                  }) async => MotionAccountRuntime.initialize(
                     url: _url,
                     publishableKey: 'test-placeholder',
                     app: app,
@@ -199,7 +200,14 @@ void main() {
                     onDeletedAccount: onDeletedAccount,
                     localAccountIds: localAccountIds,
                     membershipCache: membershipCache,
-                    sessionStorage: sessionStorage,
+                    sessionStorage: await createOstinatoSessionStorage(
+                      supabaseUrl: _url,
+                      secureStore: vault,
+                      marker: marker,
+                      secureStorePlatform: true,
+                      vaultIsDurable: true,
+                      legacyFactory: (_) => _NoPlainRecord(),
+                    ),
                     lastConfirmationStore: lastConfirmationStore,
                   ),
             );
@@ -319,6 +327,22 @@ void main() {
     await start(tester);
     await until(tester, 'the file is gone', () => !record().existsSync());
     expect(connection.userId.value, isNull);
+    await close(tester);
+  });
+
+  testWidgets('the session cannot be read at one start: the confirmation '
+      'stays for the next one', (tester) async {
+    await confirmedOnce(tester);
+    vault.locked = true;
+    await start(tester);
+    await rounds(tester, 20);
+    expect(connection.userId.value, isNull);
+    expect(record().existsSync(), isTrue);
+    await close(tester);
+    vault.locked = false;
+    server.offline = true;
+    await start(tester);
+    await until(tester, 'open without a network', open);
     await close(tester);
   });
 

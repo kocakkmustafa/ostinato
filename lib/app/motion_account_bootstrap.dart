@@ -225,6 +225,14 @@ Future<(MotionAccountRuntime, AccountConnection)> initializeMotionAccount({
         lastConfirmationStore: lastConfirmed,
         initialize: initializeRuntime,
       );
+  // Asked before the start, which may write it anew.
+  var sessionExpected = true;
+  try {
+    final marker = SessionInstallMarker(directory: supportRoot);
+    sessionExpected = await marker.isSet() || await marker.isPlain();
+  } on Object {
+    // Not readable: nothing is deleted.
+  }
   final runtime = await start(
     onDeletedAccount: (userId) => receipts.forDeletion(
       userId,
@@ -241,9 +249,10 @@ Future<(MotionAccountRuntime, AccountConnection)> initializeMotionAccount({
     membershipCache: membershipCache,
   );
   receipts.signedIn(runtime.account.currentUser?.id);
-  // O2-116: nobody is signed in, so what an earlier sign-out could not delete
-  // goes now, as the person was told.
-  if (runtime.account.currentUser == null) {
+  // O2-116: what an earlier sign-out could not delete goes now, as the person
+  // was told. A session that should be here may only be unreadable today; its
+  // record stays.
+  if (!sessionExpected && runtime.account.currentUser == null) {
     unawaited(lastConfirmed.clear().catchError((Object _) {}));
   }
   // The files are not waited for.

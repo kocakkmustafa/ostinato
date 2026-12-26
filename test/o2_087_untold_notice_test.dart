@@ -114,6 +114,20 @@ void main() {
     });
   }
 
+  test('the learner emptied the file: nothing to tell any more', () async {
+    for (final sameRun in [true, false]) {
+      File(
+        '${root.path}/${EarWeakPointsStore.fileName}',
+      ).writeAsStringSync('{ broken');
+      final now = stores[EarWeakPointsStore.fileName]!(null);
+      await now.setAside();
+      await (now.store as EarWeakPointsStore).reset();
+      if (!sameRun) V1ProgressQuarantineNotice.resetForTest();
+      await now.read();
+      expect(now.store.takeSetAside(), isFalse, reason: 'same run: $sameRun');
+    }
+  });
+
   test('no room for the mark: the course opens and tells it now', () async {
     final file = File('${root.path}/${V1LessonCheckStore.fileName}')
       ..writeAsStringSync('{ broken');
