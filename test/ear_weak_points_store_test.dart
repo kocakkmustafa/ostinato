@@ -210,18 +210,93 @@ void main() {
       expect(await s.weakPoints(), isEmpty);
     });
 
-    test(
-      'dosyada gelecek tarihli kayıt varsa dosya bozuk sayılır (boş)',
-      () async {
-        final f = _file()..createSync(recursive: true);
-        f.writeAsStringSync(
-          '{"schemaVersion":1,"records":[{"lessonId":"ear-s1-m01-01","results":'
-          '[{"at":"2030-01-01T09:00:00.000Z","firstTries":10,"matched":3,"passed":false}]}]}',
+    // O2-116: the phone's clock was set back after these results were saved.
+    group('clock set back', () {
+      const other = 'ear-s1-m01-02';
+      EarWeakPointsStore at(DateTime now) => EarWeakPointsStore(
+        directoryProvider: () async => _root,
+        now: () => now,
+      );
+      final back = _now.subtract(const Duration(days: 400));
+      List<String> names() => [
+        for (final f in _root.listSync(recursive: true))
+          if (f is File) f.uri.pathSegments.last,
+      ];
+      Future<bool> play(
+        EarWeakPointsStore s,
+        String lesson, {
+        bool passed = false,
+      }) => s.record(
+        course: earCourseId,
+        lessonId: lesson,
+        firstTries: 10,
+        matched: passed ? 10 : 3,
+        passed: passed,
+      );
+
+      setUp(() async {
+        for (final lesson in ['ear-s1-m01-01', other]) {
+          for (var i = 0; i < 3; i++) {
+            await play(at(_now), lesson);
+          }
+        }
+      });
+
+      test('the list is still read', () async {
+        final s = at(back);
+        expect((await s.weakPoints()).map((p) => p.lessonId), {
+          'ear-s1-m01-01',
+          other,
+        });
+        expect((s.fileIsDamaged, s.fileIsNewer), (false, false));
+      });
+
+      test('a new result keeps the list and counts as the last one', () async {
+        final s = at(back);
+        expect(await play(s, other, passed: true), isTrue);
+        expect(names(), [EarWeakPointsStore.fileName]);
+        expect(s.takeSetAside(), isFalse);
+        final all = await s.load();
+        expect(all['ear-s1-m01-01']!.map((r) => r.at), [_now, _now, _now]);
+        expect(all[other]!.map((r) => r.passed), [false, false, true]);
+        expect(all[other]!.any((r) => r.at.isAfter(back)), isFalse);
+        expect((await s.weakPoints()).single.lessonId, 'ear-s1-m01-01');
+      });
+
+      test('nothing is lost when the clock is right again', () async {
+        await play(at(back), other, passed: true);
+        final s = at(_now.add(const Duration(hours: 1)));
+        await play(s, other);
+        final all = await s.load();
+        expect(all['ear-s1-m01-01'], hasLength(3));
+        expect(all[other]!.map((r) => r.passed), [false, true, false]);
+        expect(names(), [EarWeakPointsStore.fileName]);
+      });
+
+      test('a damaged file is still set aside', () async {
+        final good = _file().readAsStringSync();
+        _file().writeAsStringSync(good.replaceFirst(other, 'gtr-x'));
+        final s = at(back);
+        expect(await s.load(), isEmpty);
+        expect(s.fileIsDamaged, isTrue);
+        expect(await play(s, other), isTrue);
+        expect(names(), hasLength(2));
+        expect(s.takeSetAside(), isTrue);
+      });
+
+      test("a newer version's file is left alone", () async {
+        final newer = _file().readAsStringSync().replaceFirst(
+          '"schemaVersion":1',
+          '"schemaVersion":2',
         );
-        expect(await _store().load(), isEmpty);
-        expect(await _store().weakPoints(), isEmpty);
-      },
-    );
+        _file().writeAsStringSync(newer);
+        final s = at(back);
+        expect(await play(s, other), isFalse);
+        expect(s.fileIsNewer, isTrue);
+        expect(_file().readAsStringSync(), newer);
+        expect(names(), [EarWeakPointsStore.fileName]);
+      });
+    });
 
     test('küçük saat sapması (1 dakika) hata sayılmaz', () async {
       final f = _file()..createSync(recursive: true);

@@ -31,7 +31,7 @@ Pazarlama dili kuralı (00-AILE §7): "**no camera-based practice app for string
 | Konu | Sonuç | Eylem |
 |---|---|---|
 | **SwiftF0** | ✅ **MIT doğrulandı** (LICENSE ham dosyadan; Copyright 2025 Lars Nieradzik). Aralık 46.875-2093.75 Hz (C2 ✓), iç 16kHz. ⚠️ Native mobil export YOK (Python+WASM only); tek-yazar, 3 issue, release-tag'siz | Pilot İZNİ açık (katalog §4 şerhi kapandı); mobil taşıma = kendi işimiz; benchmark'ımızda en isabetli aday çıktı (G1-C raporu) |
-| **URMP** | Resmî sayfada bağlayıcı lisans YOK (yalnız atıf ricası + form); **Dryad kopyası CC0-1.0 beyan ediyor** (çelişkili sinyal); 10/44 parçada çello; bochen.li Rochester'dan ayrılmış (ByteDance) → doğru muhatap **Zhiyao Duan (PI, zhiyao.duan@rochester.edu)** | İzin maili taslağı hazır (`docs/g1/urmp-permission-email.md`) — gönderim kurucu |
+| **URMP** | Resmî sayfada bağlayıcı lisans YOK (yalnız atıf ricası + form); **Dryad kopyası CC0-1.0 beyan ediyor** (çelişkili sinyal); 10/44 parçada çello; bochen.li Rochester'dan ayrılmış (ByteDance) → doğru muhatap **Zhiyao Duan (PI; adresi resmî fakülte sayfasında)** | İzin maili taslağı hazır (`docs/g1/urmp-permission-email.md`) — gönderim kurucu |
 | **Iowa MIS** | ✅ Kurumun kendi beyanı "without restrictions" (1997'den beri) — SPDX/CC değil, kurum cümlesi; büyük ölçekli ticari kullanımda hukukçu şerhi düşüldü | Benchmark fixture olarak KULLANILDI (G1-C); ship edilen ürüne gömülmeyecek |
 | **TinySOL** | ✅ CC BY 4.0 (Zenodo) | Fixture yedek kaynağı; atıf listesine |
 | **Philharmonia** | Custom permissive (satış/as-is dağıtım hariç serbest); "CC BY-SA" iddiası resmî sayfada YOK (mirror söylentisi) | Kullanılırsa custom metne göre; BY-SA varsayma |

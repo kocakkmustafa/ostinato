@@ -79,9 +79,6 @@ const int earLessonIdMaxLength = 64;
 bool isValidEarLessonId(String id) =>
     id.length <= earLessonIdMaxLength && _earLessonIdPattern.hasMatch(id);
 
-/// Saat sapması payı: bundan fazla ileri tarihli kayıt bozuk sayılır.
-const Duration earClockSkewTolerance = Duration(minutes: 5);
-
 /// Bir zayıf noktanın pencere toplamı.
 final class EarWeakPoint {
   const EarWeakPoint({

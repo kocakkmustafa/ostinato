@@ -89,22 +89,21 @@ final class EarWeakPointsStore with V1ProgressFileState {
       if (await file.exists()) {
         // Bytes first, as in [loadOrQuarantine]; an empty file is no damage.
         final text = utf8.decode(await file.readAsBytes());
-        if (text.trim().isNotEmpty) records = _parse(text, _now());
+        if (text.trim().isNotEmpty) records = _parse(text);
       }
     } on NewerSchemaFile {
       newer = true;
     } on FileSystemException {
       // Nothing to say: the next read may work.
-    } on _DatedAhead {
-      // Nor here: the device clock may only have been set back.
     } on Object {
       _damaged = true;
     }
     return (records: records, newerSchema: newer, quarantined: false);
   }
 
-  static Map<String, List<EarDrillResult>> _parse(String text, DateTime now) {
-    final latest = now.add(earClockSkewTolerance);
+  /// A result from after "now" is no damage: the device clock may have been
+  /// set back since it was written ([_notAfter]).
+  static Map<String, List<EarDrillResult>> _parse(String text) {
     final decoded = jsonDecode(text) as Map<String, Object?>;
     if (isNewerSchema(decoded['schemaVersion'], 1)) {
       throw const NewerSchemaFile();
@@ -123,13 +122,28 @@ final class EarWeakPointsStore with V1ProgressFileState {
         for (final r in record['results']! as List<Object?>)
           EarDrillResult.fromJson(r! as Map<String, Object?>),
       ];
-      // Gelecek tarihli kayıt pencereyi kilitlerdi: dosya bozuk sayılır.
-      if (result[lessonId]!.any((r) => r.at.isAfter(latest))) {
-        throw const _DatedAhead();
-      }
     }
     return result;
   }
+
+  /// [window] in its order, with every result from after [now] moved to [at],
+  /// the time of the new result: otherwise it would push that one out of the
+  /// window until the clock has caught up. Other lessons keep their times.
+  static List<EarDrillResult> _notAfter(
+    List<EarDrillResult> window,
+    DateTime now,
+    DateTime at,
+  ) => [
+    for (final r in [...window]..sort((a, b) => a.at.compareTo(b.at)))
+      r.at.isAfter(now)
+          ? EarDrillResult(
+              at: at,
+              firstTries: r.firstTries,
+              matched: r.matched,
+              passed: r.passed,
+            )
+          : r,
+  ];
 
   /// Biten bir kulak alıştırmasını katar. Kulak dışı kurs, geçersiz girdi,
   /// emekli (silinmiş) hesap ya da yazma hatasında `false` döner; fırlatmaz.
@@ -148,12 +162,7 @@ final class EarWeakPointsStore with V1ProgressFileState {
       return await _run((file) async {
         final loaded = await noted(
           file,
-          loadOrQuarantine(
-            file,
-            now,
-            (text) => _parse(text, _now()),
-            notify: false,
-          ),
+          loadOrQuarantine(file, now, _parse, notify: false),
         );
         if (loaded.newerSchema) return false;
         final all = loaded.records;
@@ -161,10 +170,11 @@ final class EarWeakPointsStore with V1ProgressFileState {
         // kilitlenmesin).
         final nowUtc = _now();
         final stamp = (at ?? nowUtc).toUtc();
+        final time = stamp.isAfter(nowUtc) ? nowUtc : stamp;
         all[lessonId] = foldEarResult(
-          all[lessonId] ?? const <EarDrillResult>[],
+          _notAfter(all[lessonId] ?? const <EarDrillResult>[], nowUtc, time),
           EarDrillResult(
-            at: stamp.isAfter(nowUtc) ? nowUtc : stamp,
+            at: time,
             firstTries: firstTries,
             matched: matched,
             passed: passed,
@@ -204,9 +214,4 @@ final class EarWeakPointsStore with V1ProgressFileState {
     if (scheduler == null) return points;
     return rankByRecall(points, byLesson, scheduler, _now());
   }
-}
-
-/// A readable file with a result from after "now".
-final class _DatedAhead extends FormatException {
-  const _DatedAhead() : super('Ear result dated in the future');
 }
