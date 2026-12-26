@@ -1,6 +1,6 @@
 # Production configuration inventory (key names only)
 
-Date: 2026-12-16. Read at app `main` `aec50ee2` and core (`motion-core`) `main` `a844e43`. Written by one AI session from files only; nothing live was read.
+Date: 2026-12-16, read at app `main` `aec50ee2` and core (`motion-core`) `main` `a844e43`. On 2026-12-26 the Supabase names, the count of functions and the second table of section 2 were read again at core `main` `a4b36c56`; the other line numbers are those of the first reading. Written by AI sessions from files only; nothing live was read.
 
 This repository is public. This page lists configuration by KEY NAME. It never holds a value, a key or a token. Pointers into the core repo are written `core:<path>:<line>`.
 
@@ -24,9 +24,9 @@ All reads are `Deno.env.get` or a function that wraps it. Names only.
 
 | Name | Function (via) | Pointer | Purpose | Where the value lives |
 |---|---|---|---|---|
-| `SUPABASE_URL` | all seven functions | `core:supabase/functions/motion-verify-purchase/index.ts:51` (and the same call in each `index.ts`) | The project address the function calls back into | Supabase dashboard |
-| `SUPABASE_ANON_KEY` | check-membership, delete-account, offer-eligibility, parental-consent, verify-purchase | `core:supabase/functions/motion-verify-purchase/index.ts:52` | Client-level key, used to resolve the caller from the bearer token | Supabase dashboard |
-| `SUPABASE_SERVICE_ROLE_KEY` | all seven functions | `core:supabase/functions/motion-verify-purchase/index.ts:53` | Full-access server key for table writes. A secret. | Supabase dashboard |
+| `SUPABASE_URL` | all nine functions | `core:supabase/functions/motion-verify-purchase/index.ts:101` (and the same call for the others) | The project address the function calls back into | Supabase dashboard |
+| `SUPABASE_PUBLISHABLE_KEYS` (entry `default`); if there is none `SUPABASE_ANON_KEY` | check-membership, delete-account, offer-eligibility, ostinato-progress, parental-consent, verify-purchase | `core:supabase/functions/_shared/motion_api_keys.ts` | Client-level key, used to resolve the caller from the bearer token | handed to the functions by Supabase; which of the names production has is not verified |
+| `SUPABASE_SECRET_KEYS` (entry `default`); if there is none `SUPABASE_SERVICE_ROLE_KEY` | all nine functions | `core:supabase/functions/_shared/motion_api_keys.ts` | Full-access server key for table writes. A secret. A source older than that file knows only the old names. | the same |
 | `MOTION_APPLE_IAP_PRIVATE_KEY` | verify-purchase (provider), offer-eligibility | `core:supabase/functions/_shared/motion_store_provider.ts:60`, `core:supabase/functions/_shared/motion_offer_eligibility.ts:102` | App Store Server API signing key (purchase check, offer check) | Supabase dashboard (function secret); the original is in the founder's secret store; set state in production not verified |
 | `MOTION_APPLE_IAP_KEY_ID` | same | `core:supabase/functions/_shared/motion_store_provider.ts:61`, `core:supabase/functions/_shared/motion_offer_eligibility.ts:103` | Identifier of that key | Supabase dashboard; not verified |
 | `MOTION_APPLE_IAP_ISSUER_ID` | same | `core:supabase/functions/_shared/motion_store_provider.ts:62`, `core:supabase/functions/_shared/motion_offer_eligibility.ts:104` | Issuer identifier for the App Store Server API | Supabase dashboard; not verified |
@@ -41,7 +41,21 @@ All reads are `Deno.env.get` or a function that wraps it. Names only.
 | `MOTION_CONSENT_ADDRESS_CAP` | parental-consent | `core:supabase/functions/motion-parental-consent/index.ts:218` | Daily request cap per address key; digits only, else code default | not verified |
 | `MOTION_CONSENT_ALLOWED_ORIGINS` | parental-consent | `core:supabase/functions/motion-parental-consent/index.ts:894` | Browser origins allowed to call the consent function | not verified |
 
-`motion-observe` reads only the two Supabase names (`core:supabase/functions/motion-observe/index.ts:44-45`). `motion-delete-account` reads the three Supabase names (`:47-49`).
+Names added since the first version. A switch that is not set is off; values live in the Supabase dashboard, production state not verified.
+
+| Name | Function (via) | Pointer | Purpose |
+|---|---|---|---|
+| `MOTION_OSTINATO_PROGRESS_MODE` | ostinato-progress | its `index.ts` | switch |
+| `MOTION_OBSERVE_MODE` | observe; health-alarm reads it too | its `index.ts` | switch |
+| `MOTION_OBSERVE_RECIPIENT_DSN` | observe; health-alarm reads it too | its `index.ts` | address of the error service |
+| `MOTION_HEALTH_ALARM_MODE` | health-alarm, and the counting in the other functions | `core:supabase/functions/_shared/motion_health_note.ts` | switch |
+| `MOTION_HEALTH_ALARM_KEY` | health-alarm | its `index.ts` | key of the outside watch. A secret. |
+| `MOTION_HEALTH_ALARM_TO` | health-alarm | its `index.ts` | where the alarm mail goes |
+| `MOTION_PURCHASE_AGE_RULE` | verify-purchase, check-membership | `core:supabase/functions/_shared/motion_purchase_age.ts` | switch |
+| `MOTION_CONSENT_REFUSAL`, `MOTION_CONSENT_NOTICE`, `MOTION_CONSENT_WITHDRAW` | parental-consent | its `index.ts` | three switches |
+| `MOTION_CONSENT_DIGEST_KEY`, `MOTION_CONSENT_DIGEST_KEY_PREVIOUS` | parental-consent | `core:supabase/functions/_shared/motion_parent_address.ts` | keys of the digest of a parent's address. Secrets. |
+| `MOTION_PLUS_TRIAL_OFFER` | check-membership, offer-eligibility | `core:supabase/functions/_shared/motion_trial_ledger.ts` | switch |
+| `MOTION_TEST_PURCHASES` | verify-purchase | `core:supabase/functions/_shared/motion_test_purchase.ts` | for the trial project only, never set in production |
 
 Test-only reads (`core:supabase/functions/tests/local/support.ts:36`) are not production configuration.
 
