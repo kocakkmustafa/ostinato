@@ -497,7 +497,8 @@ void _hintCases(_Add add, _Limit limit) {
         },
       ),
       ('headset', {'headset': true}),
-      ('silent', {'floor': -60, 'peak': -58}),
+      ('silent', {'floor': -160, 'peak': -160, 'inLine': -160}),
+      ('only the room', {'floor': -60, 'peak': -58, 'inLine': -58}),
     ]) {
       for (final short in [0, 8]) {
         add('hint', '$a and $b, $id, $short short', {
@@ -514,6 +515,7 @@ void _hintCases(_Add add, _Limit limit) {
     'room': 'quiet',
     'floor': -60,
     'peak': -58,
+    'inLine': -100.5,
     'headset': true,
     'warnings': ['wideSpectrum', 'voiceIsolation'],
   };
@@ -529,6 +531,7 @@ void _hintCases(_Add add, _Limit limit) {
     ('denied', false),
     ('warnings', ['wideSpectrum', 'bluetoothMic', 'headsetMic']),
     ('headset', false),
+    ('inLine', -58),
     ('peak', null),
     ('recent', notes({'noAttack': 4}, short: 1)),
     ('room', 'unknown'),
@@ -538,12 +541,15 @@ void _hintCases(_Add add, _Limit limit) {
   }
   add('hint', 'too few notes', {
     ...noDevice,
+    'inLine': null,
     'peak': null,
     'recent': notes({'noAttack': 2}, short: 2),
   });
   add('hint', 'no notes', {'recent': <Object>[], 'room': 'noisy'});
-  add('hint', 'peak without a floor', {...noDevice, 'floor': null});
-  limit('hint', 'silent microphone', noDevice, ['peak'], -60, -20);
+  final heard = {...noDevice, 'inLine': -58};
+  add('hint', 'peak without a floor', {...heard, 'floor': null});
+  limit('hint', 'only the room', heard, ['peak'], -60, -20);
+  limit('hint', 'silent microphone', noDevice, ['inLine'], -160, -20);
 
   for (final bpm in [60, 99, 100, 101, 200, 0, -10]) {
     add('short', 'at $bpm', {

@@ -143,7 +143,7 @@ typedef _Scenario = ({
 
 void _quiet(PracticeSessionController c) {
   c.hearing.roomFloorDb = -80;
-  c.hearing.peakLevelDb = -20;
+  c.hearing.peakLevelDb = c.hearing.loudestInLineDb = -20;
 }
 
 final List<_Scenario> _cardScenarios = [
@@ -158,9 +158,9 @@ final List<_Scenario> _cardScenarios = [
   (
     hint: HearingHint.micSilent,
     arrange: (c) {
-      // The loudest level of the run never rose above the room floor.
-      c.hearing.roomFloorDb = -60;
-      c.hearing.peakLevelDb = -58;
+      // Nothing arrived in the line.
+      c.hearing.roomFloorDb = c.hearing.peakLevelDb = -160;
+      c.hearing.loudestInLineDb = -160;
       _feed(c, HearingReason.noAttack);
     },
   ),
@@ -345,6 +345,27 @@ void main() {
         isTrue,
       );
       expect(t.widget<Text>(_text).data, HearingHintCopy.tooClose.$1);
+      await dispose05f(t, rig);
+    });
+
+    testWidgets('"no sound" goes from the open card when sound arrives', (
+      t,
+    ) async {
+      final rig = Rig05f();
+      await boot05f(t, _host(rig), size: _tall);
+      final c = await _live(t, rig);
+      c.hearing.roomFloorDb = c.hearing.peakLevelDb = -160;
+      c.hearing.loudestInLineDb = -160;
+      _feed(c, HearingReason.noAttack);
+      await _refresh(t, c);
+      final setup = find.byKey(const Key('practice-hint-setup'));
+      expect(t.widget<Text>(_text).data, HearingHintCopy.micSilent.$1);
+      expect(setup, findsOneWidget);
+      // Faint noise: the result will say that sound reached the microphone.
+      c.hearing.peakLevelDb = c.hearing.loudestInLineDb = -85;
+      await _refresh(t, c);
+      expect(t.widget<Text>(_text).data, HearingHintCopy.tooFar.$1);
+      expect(setup, findsNothing);
       await dispose05f(t, rig);
     });
 

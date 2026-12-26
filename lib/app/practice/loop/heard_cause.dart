@@ -30,11 +30,16 @@ enum HeardCause {
   /// It only picks the sentence; no note is judged with it.
   static const double silenceDb = -100;
 
+  /// The one rule for "no sound arrived", for the result and for the card
+  /// during the run (`HearingHintInput.micSilent`): faint noise is a sound.
+  /// Nobody measured ([db] null) is not silence.
+  static bool isSilence(double? db) => db != null && db < silenceDb;
+
   /// Null when the run has a result.
   static HeardCause? of(PracticeRunSummary s) {
     if (!s.verdictWithheld) return null;
     final loudest = s.loudestDb;
-    if (loudest != null && loudest < silenceDb) return silent;
+    if (isSilence(loudest)) return silent;
     if (s.notJudged > 0 && s.notJudged >= s.unheard) return cut;
     final reasons = {
       for (final o in s.outcomes)
@@ -44,7 +49,7 @@ enum HeardCause {
     // no sound of the line.
     final inLine = s.loudestInLineDb ?? loudest;
     if (inLine != null &&
-        inLine >= silenceDb &&
+        !isSilence(inLine) &&
         s.correct + s.different == 0 &&
         reasons.contains(HearingReason.noAttack) &&
         reasons.every(

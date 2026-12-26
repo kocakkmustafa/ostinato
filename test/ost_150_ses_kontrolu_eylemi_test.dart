@@ -158,8 +158,8 @@ Future<void> _refresh(WidgetTester t, PracticeSessionController c) async {
 
 /// The two scenarios that carry the new action.
 void _micSilent(PracticeSessionController c) {
-  c.hearing.roomFloorDb = -60;
-  c.hearing.peakLevelDb = -58;
+  c.hearing.roomFloorDb = c.hearing.peakLevelDb = -160;
+  c.hearing.loudestInLineDb = -160;
   _feed(c, HearingReason.noAttack);
 }
 

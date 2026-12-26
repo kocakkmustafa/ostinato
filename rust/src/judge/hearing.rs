@@ -24,6 +24,8 @@ const SILENT_FOR_SETUP_CARD: u64 = 3;
 const SHORT_NOTE_MS: f64 = 150.0;
 /// Mikrofonun bir şey duyduğu sayılması için oda düzeyinin üstünde gereken pay.
 const DEAF_MARGIN_DB: f64 = 6.0;
+/// Bunun altı "hiç ses gelmedi" demektir (Dart `HeardCause.silenceDb`); hafif gürültü sestir.
+const SILENCE_DB: f64 = -100.0;
 /// Kurulumda "tel duyuldu" için oda düzeyinin üstünde gereken pay.
 pub const HEARD_ABOVE_FLOOR_DB: f64 = 12.0;
 
@@ -315,6 +317,8 @@ pub struct HearingHintInput {
     /// Ön sayımdaki oda düzeyi ve ondan sonraki en yüksek düzey (dBFS).
     pub floor_db: Option<f64>,
     pub peak_level_db: Option<f64>,
+    /// Ölçünün şimdiye kadarki en yüksek düzeyi (dBFS); ölçülmediyse `None`.
+    pub loudest_in_line_db: Option<f64>,
     /// Oda: `None` bilinmiyor, `Some(true)` gürültülü. Uygulama [`RoomNoise::Some`]'ı da gürültülü
     /// sayar; yalnız [`RoomNoise::Quiet`] `Some(false)` olur.
     pub noisy: Option<bool>,
@@ -334,7 +338,9 @@ impl HearingHint {
                 && recent.iter().filter(|o| has(o)).count() as f64
                     >= recent.len() as f64 * DOMINANT_SHARE
         };
-        let mic_silent = matches!((input.floor_db, input.peak_level_db),
+        let mic_silent = input.loudest_in_line_db.is_some_and(|db| db < SILENCE_DB);
+        // Yalnız oda duyuldu: uygulama sesi ya da kısa nota adı verilmez.
+        let only_room = matches!((input.floor_db, input.peak_level_db),
             (Some(floor), Some(peak)) if peak < floor + DEAF_MARGIN_DB);
         if input.permission_denied {
             Self::Permission
@@ -348,11 +354,11 @@ impl HearingHint {
             Self::MicSilent
         } else if dominant(&|o| o.reason == Why::TooLoud) {
             Self::TooClose
-        } else if dominant(&|o| o.reason == Why::AppPlayback) {
+        } else if !only_room && dominant(&|o| o.reason == Why::AppPlayback) {
             Self::AppSound
         } else if input.noisy == Some(true) && dominant(&|o| o.reason == Why::Unclear) {
             Self::NoisyRoom
-        } else if dominant(&|o| o.short) {
+        } else if !only_room && dominant(&|o| o.short) {
             Self::ShortNotes
         } else if input.noisy == Some(false)
             && dominant(&|o| matches!(o.reason, Why::NoAttack | Why::TooQuiet))

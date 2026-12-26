@@ -10,6 +10,7 @@ import '../../app_locale.dart';
 import '../../design/ostinato_theme.dart';
 import '../../design/widgets.dart';
 import '../../ui_copy.dart';
+import 'heard_cause.dart';
 import 'hearing_hint.dart';
 import 'hearing_hint_copy.dart';
 import 'practice_judge.dart';
@@ -229,8 +230,19 @@ HearingRoom _hintRoom(PracticeSessionController c) {
       : HearingRoom.noisy;
 }
 
-/// OST-078: the likely cause of the unheard notes, in neutral words.
-HearingHint practiceSetupCardHint(PracticeSessionController c) {
+/// OST-078: the likely cause of the unheard notes, in neutral words. An open
+/// card keeps the hint it has [shown] (no flipping), with one exception: "no
+/// sound" goes as soon as sound arrives, because it is no longer true and the
+/// result will not say it either (O2-116 S14).
+HearingHint practiceSetupCardHint(
+  PracticeSessionController c, {
+  HearingHint? shown,
+}) {
+  final inLine = c.hearing.loudestInLineDb;
+  if (shown != null &&
+      (shown != HearingHint.micSilent || HeardCause.isSilence(inLine))) {
+    return shown;
+  }
   final route = c.inputRoute;
   return selectHearingHint(
     HearingHintInput(
@@ -238,6 +250,7 @@ HearingHint practiceSetupCardHint(PracticeSessionController c) {
       room: _hintRoom(c),
       floorDb: c.hearing.roomFloorDb,
       peakLevelDb: c.hearing.peakLevelDb,
+      loudestInLineDb: inLine,
       headsetInput:
           route == AudioRoute.wiredHeadset || route == AudioRoute.bluetooth,
       setupWarnings: c.setupFindings,
