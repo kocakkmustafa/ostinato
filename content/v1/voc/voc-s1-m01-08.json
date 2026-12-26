@@ -59,7 +59,7 @@
   "selfCheck": [],
   "commonErrors": [
     {
-      "error": { "en": "The app couldn't hear you.", "tr": "Uygulama seni duyamadı." },
+      "error": { "en": "The sound was too quiet or not clear.", "tr": "Ses çok kısıktı ya da net değildi." },
       "fix": {
         "en": "Move the phone a little closer, keep the microphone uncovered and hum for the full 3 seconds.",
         "tr": "Telefonu biraz yaklaştır, mikrofonu açıkta bırak ve 3 saniyenin tamamı boyunca mırıldan."

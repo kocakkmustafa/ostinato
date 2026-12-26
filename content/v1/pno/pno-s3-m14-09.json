@@ -14,8 +14,8 @@
       "tr": "Cornelius Gurlitt (1820–1901) Alman bir besteci ve öğretmendi. Genç çalıcılar için çok sayıda kısa parça yazdı."
     },
     {
-      "en": "This lesson uses No. 1, 'Morgengruss' (Morning greeting), from his Op. 130 easy studies: Moderato, C major, 6/8, the first section, bars 1–8. The staff in the app shows it in 3/4 to fit the click; each bar still has two groups of three eighth notes.",
-      "tr": "Bu ders, kolay etütlerinden Op. 130'un 1 numaralı 'Morgengruss' (Sabah selamı) parçasını kullanır: Moderato, Do majör, 6/8'lik, ilk bölüm, 1–8. ölçüler. Uygulamadaki porte, klikle uyuşsun diye 3/4 gösterir; her ölçüde yine iki tane üçlü sekizlik grubu vardır."
+      "en": "This lesson uses No. 1, 'Morgengruss' (Morning greeting), from his Op. 130 easy studies: Moderato, C major, 6/8, the first section, bars 1–8. The click counts three quarter notes in each bar; the music still has two groups of three eighth notes in each bar.",
+      "tr": "Bu ders, kolay etütlerinden Op. 130'un 1 numaralı 'Morgengruss' (Sabah selamı) parçasını kullanır: Moderato, Do majör, 6/8'lik, ilk bölüm, 1–8. ölçüler. Klik her ölçüde üç dörtlük sayar; müzikte yine her ölçüde iki tane üçlü sekizlik grubu vardır."
     },
     {
       "en": "Shape each phrase like a sung line: grow toward its high point, then relax at the end.",
@@ -100,8 +100,8 @@
     },
     {
       "error": {
-        "en": "The app couldn't hear you.",
-        "tr": "Uygulama seni duyamadı."
+        "en": "The sound was too quiet or not clear.",
+        "tr": "Ses çok kısıktı ya da net değildi."
       },
       "fix": {
         "en": "Find a quieter spot and keep the phone about an arm's length away.",

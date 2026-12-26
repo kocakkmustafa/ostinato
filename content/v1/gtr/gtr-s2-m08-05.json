@@ -59,7 +59,7 @@
       }
     },
     {
-      "error": { "en": "The app couldn't hear you.", "tr": "Uygulama seni duyamadı." },
+      "error": { "en": "The sound was too quiet or not clear.", "tr": "Ses çok kısıktı ya da net değildi." },
       "fix": {
         "en": "A hovering finger is touching the string and muting it. Keep it close, but not on the string.",
         "tr": "Bekleyen parmak tele değip onu susturuyor. Yakın tut, ama telin üstüne koyma."

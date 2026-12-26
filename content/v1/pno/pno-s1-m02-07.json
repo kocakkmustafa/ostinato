@@ -101,8 +101,8 @@
     },
     {
       "error": {
-        "en": "The app couldn't hear you.",
-        "tr": "Uygulama seni duyamadı."
+        "en": "The sound was too quiet or not clear.",
+        "tr": "Ses çok kısıktı ya da net değildi."
       },
       "fix": {
         "en": "Finger 5 pressed too lightly. Let it sink to the bottom of the key.",

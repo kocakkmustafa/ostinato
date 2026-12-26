@@ -23,8 +23,8 @@
       "tr": "4. bölüm, Travis: akor geçişli yeni bir 16 ölçülük Travis parçası, ♩=72. 5. bölüm, etüt: Sor ya da Carcassi'den kamu malı bir etüt, Ostinato dizgisiyle."
     },
     {
-      "en": "For every attempt, choose a new line for part 3 and a new piece for part 4. The scale in part 2 stays the same.",
-      "tr": "Her deneme için 3. bölüme yeni bir dizi, 4. bölüme yeni bir parça seç. 2. bölümün gamı aynı kalır."
+      "en": "For every attempt, choose a new line for part 3 and a new piece for part 4. The other parts stay the same.",
+      "tr": "Her deneme için 3. bölüme yeni bir dizi, 4. bölüme yeni bir parça seç. Diğer bölümler aynı kalır."
     }
   ],
   "referenceAudio": {
@@ -70,7 +70,7 @@
       }
     },
     {
-      "error": { "en": "The app couldn't hear you.", "tr": "Uygulama seni duyamadı." },
+      "error": { "en": "The sound was too quiet or not clear.", "tr": "Ses çok kısıktı ya da net değildi." },
       "fix": {
         "en": "Find a quieter spot, keep the phone close and use headphones for the click.",
         "tr": "Daha sessiz bir yer bul, telefonu yakın tut ve klik için kulaklık kullan."

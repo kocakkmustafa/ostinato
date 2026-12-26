@@ -67,7 +67,7 @@
       }
     },
     {
-      "error": { "en": "The app couldn't hear you.", "tr": "Uygulama seni duyamadı." },
+      "error": { "en": "The sound was too quiet or not clear.", "tr": "Ses çok kısıktı ya da net değildi." },
       "fix": {
         "en": "Clap closer to the phone, in a quieter room, and use headphones for the click.",
         "tr": "Telefona daha yakın, daha sessiz bir odada alkışla; klik için kulaklık kullan."

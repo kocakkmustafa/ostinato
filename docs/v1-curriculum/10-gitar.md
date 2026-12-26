@@ -203,14 +203,14 @@
 | gtr-s3-m10-03 | Moving power chords / Power chord kaydırma | Şekli bozmadan kaydırır | E5–G5–A5 dörtlük · ♩=70→80 | M | A3+A4 | KL | — |
 | gtr-s3-m10-04 | Palm mute basics / Palm mute temeli | Avuçla teli kısarak boğuk ses çıkarır | E2 palm mute dörtlük · ♩=70 (yalnız ritim; perde kararı yok) | M | A3 | KL | — |
 | gtr-s3-m10-05 | Chugging eighths / Palm mute sekizlikler | Eşit palm mute sekizlik çalar | E5 sekizlik 4 ölçü · ♩=80→90 | M | A3 | KL | — |
-| gtr-s3-m10-06 | Unmuted versus muted / Kısılmamış ve kısık | Açık ve kısık vuruşu zıtlaştırır | 3 kısık + 1 açık vurgulu, fark ≥5 dB · ♩=80 | M | A3 | KL | — |
+| gtr-s3-m10-06 | Unmuted versus muted / Kısılmamış ve kısık | Kısılmamış ve kısık vuruşu zıtlaştırır | 3 kısık + 1 kısılmamış vurgulu, fark ≥5 dB · ♩=80 | M | A3 | KL | — |
 | gtr-s3-m10-07 | Three-note power chords / Üç notalı power chord | Oktav eklenmiş şekli çalar | E5, A5, D5 (kök-5-8) ×4 | M | A4 | — | — |
 | gtr-s3-m10-08 | Power-chord riff I / Power chord riff I | Özgün riff'i çalar | Özgün 4 ölçü · ♩=80→90 | M | A3+A4 | SE | — |
 | gtr-s3-m10-09 | Downpicking endurance / Aşağı pena dayanıklılığı | Gerilmeden aşağı pena sürdürür | E5 sekizlik 30 sn · ♩=90→100 | M | A3 | KL, G2 | — |
 | gtr-s3-m10-10 | Stops and rests in riffs / Riff'lerde durak ve sus | Durakları susturarak keskinleştirir | Özgün 4 ölçü, duraklarda enerji düşüşü · ♩=90 | M | A3+A4 | SE | — |
 | gtr-s3-m10-11 | Syncopated riff II / Senkoplu riff II | Senkoplu power chord riff'i çalar | Özgün 4 ölçü · ♩=80→90 | M | A3+A4 | SE | — |
 | gtr-s3-m10-12 | Power-chord checkpoint / Power chord geçiş dersi | Riff, palm mute ve durakları birleştirir | Özgün 16 ölçü · ♩=100 · geçiş | M! | A3+A4 | SE | — |
-| gtr-s3-m10-13 | Slow riff: muted, unmuted, stopped / Yavaş riff: kısık, susturulmamış, durak | Palm mute sekizliklerini, açık akorları ve durakları birleştiren özgün sekiz ölçülük riff'i ♩=80'de çalar. | Sekiz ölçülük riff'i eşlikle çal, hepsi aşağı pena. ♩=70'te başla, ♩=80'e çık. Kulaklık, mikrofonun yalnız gitarını duymasına yardım eder. | M | A3+A4 | SE | — |
+| gtr-s3-m10-13 | Slow riff: muted, unmuted, stopped / Yavaş riff: kısık, kısılmamış, durak | Palm mute sekizliklerini, kısılmamış akorları ve durakları birleştiren özgün sekiz ölçülük riff'i ♩=80'de çalar. | Sekiz ölçülük riff'i eşlikle çal, hepsi aşağı pena. ♩=70'te başla, ♩=80'e çık. Kulaklık, mikrofonun yalnız gitarını duymasına yardım eder. | M | A3+A4 | SE | — |
 
 ### M11 Minör pentatonik, 1. pozisyon / Minor pentatonic, position 1 (13)
 

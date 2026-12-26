@@ -70,7 +70,7 @@
       "fix": { "en": "D4 is fret 7 on string 3. The middle root is one string lower, fret 7 on string 4.", "tr": "Re4, 3. telde 7. perdedir. Ortadaki kök bir tel aşağıda, 4. telde 7. perdededir." }
     },
     {
-      "error": { "en": "The app couldn't hear you.", "tr": "Uygulama seni duyamadı." },
+      "error": { "en": "The sound was too quiet or not clear.", "tr": "Ses çok kısıktı ya da net değildi." },
       "fix": { "en": "A4 on string 1 is thin and quiet. Press just behind fret 5 and pick a little firmer.", "tr": "1. teldeki La4 ince ve kısık çıkar. 5. perdenin hemen arkasına bas ve biraz daha güçlü çek." }
     }
   ],

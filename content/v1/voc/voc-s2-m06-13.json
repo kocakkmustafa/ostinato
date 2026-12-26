@@ -102,8 +102,8 @@
     },
     {
       "error": {
-        "en": "The app couldn't hear you.",
-        "tr": "Uygulama seni duyamadı."
+        "en": "The sound was too quiet or not clear.",
+        "tr": "Ses çok kısıktı ya da net değildi."
       },
       "fix": {
         "en": "Sing a little more clearly on an open vowel and keep the phone at arm's length.",

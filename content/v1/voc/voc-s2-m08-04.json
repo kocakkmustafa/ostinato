@@ -81,7 +81,7 @@
       }
     },
     {
-      "error": { "en": "The app couldn't hear you.", "tr": "Uygulama seni duyamadı." },
+      "error": { "en": "The sound was too quiet or not clear.", "tr": "Ses çok kısıktı ya da net değildi." },
       "fix": {
         "en": "Your p is too close to a whisper. Start the swell with a clear, soft tone.",
         "tr": "p'in fısıltıya çok yakın. Şişirmeye net ve hafif bir sesle başla."

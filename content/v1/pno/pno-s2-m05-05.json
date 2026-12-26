@@ -102,8 +102,8 @@
     },
     {
       "error": {
-        "en": "The app couldn't hear you.",
-        "tr": "Uygulama seni duyamadı."
+        "en": "The sound was too quiet or not clear.",
+        "tr": "Ses çok kısıktı ya da net değildi."
       },
       "fix": {
         "en": "A2 and B2 were too soft. Play from the arm, and move the phone closer to the left end of the keyboard.",

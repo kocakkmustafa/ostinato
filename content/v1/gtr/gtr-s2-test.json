@@ -23,8 +23,8 @@
       "tr": "4. bölüm, okuma: Do majör ya da Sol majör pasajlı yeni bir sekiz ölçülük tab dizisi, ♩=76. 5. bölüm, kulaktan: 3 motifi geri çal, her biri için en fazla 3 deneme."
     },
     {
-      "en": "For every attempt, choose new chord pairs for part 1, a new line for part 4 and new motifs for part 5. The exercise in part 3 stays the same.",
-      "tr": "Her deneme için 1. bölüme yeni akor çiftleri, 4. bölüme yeni bir dizi, 5. bölüme yeni motifler seç. 3. bölümün alıştırması aynı kalır."
+      "en": "For every attempt, choose new chord pairs for part 1, a new line for part 4 and new motifs for part 5. The other parts stay the same.",
+      "tr": "Her deneme için 1. bölüme yeni akor çiftleri, 4. bölüme yeni bir dizi, 5. bölüme yeni motifler seç. Diğer bölümler aynı kalır."
     }
   ],
   "referenceAudio": {
@@ -64,7 +64,7 @@
       "fix": { "en": "Keep the strumming hand moving through the change; land the new chord on beat 1 even if a string is missing.", "tr": "Geçiş sırasında sağ eli durdurma; bir tel eksik olsa bile yeni akoru 1. vuruşa yerleştir." }
     },
     {
-      "error": { "en": "The app couldn't hear you.", "tr": "Uygulama seni duyamadı." },
+      "error": { "en": "The sound was too quiet or not clear.", "tr": "Ses çok kısıktı ya da net değildi." },
       "fix": { "en": "Find a quieter spot, keep the phone close and use headphones for the click.", "tr": "Daha sessiz bir yer bul, telefonu yakın tut ve klik için kulaklık kullan." }
     }
   ],

@@ -85,8 +85,8 @@
   "commonErrors": [
     {
       "error": {
-        "en": "The app couldn't hear you.",
-        "tr": "Uygulama seni duyamadı."
+        "en": "The sound was too quiet or not clear.",
+        "tr": "Ses çok kısıktı ya da net değildi."
       },
       "fix": {
         "en": "A lip trill is quiet and breathy. Hold the phone a little closer, or switch to a hum on 'mm'.",

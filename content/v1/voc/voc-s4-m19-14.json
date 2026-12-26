@@ -19,7 +19,7 @@
     },
     {
       "en": "Map it first: phrases, repeats and breath marks. Then sing it phrase by phrase at the slow tempo.",
-      "tr": "Önce vokalizi incele: cümleleri, tekrarları ve nefes işaretlerini bul. Sonra onu yavaş tempoda cümle cümle söyle."
+      "tr": "Önce vokalizin haritasını çıkar: cümleleri, tekrarları ve nefes işaretlerini bul. Sonra onu yavaş tempoda cümle cümle söyle."
     },
     {
       "en": "Breathe at the marks, and anywhere else you need to. Take an easy breath, not a big one. Shape each phrase toward its end and finish it gently.",
@@ -109,8 +109,8 @@
     },
     {
       "error": {
-        "en": "The app couldn't hear you.",
-        "tr": "Uygulama seni duyamadı."
+        "en": "The sound was too quiet or not clear.",
+        "tr": "Ses çok kısıktı ya da net değildi."
       },
       "fix": {
         "en": "Find a quieter spot, keep the phone close and sing without headphones.",

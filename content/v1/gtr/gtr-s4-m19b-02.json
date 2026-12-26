@@ -76,7 +76,7 @@
       }
     },
     {
-      "error": { "en": "The app couldn't hear you.", "tr": "Uygulama seni duyamadı." },
+      "error": { "en": "The sound was too quiet or not clear.", "tr": "Ses çok kısıktı ya da net değildi." },
       "fix": {
         "en": "The palm is pressing on the string you play. Move it back toward the bridge and touch more lightly.",
         "tr": "Avuç çaldığın telin üstüne bastırıyor. Onu köprüye doğru geri kaydır ve daha hafif dokun."

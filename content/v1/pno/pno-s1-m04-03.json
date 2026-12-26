@@ -61,7 +61,7 @@
       }
     },
     {
-      "error": { "en": "The app couldn't hear you.", "tr": "Uygulama seni duyamadı." },
+      "error": { "en": "The sound was too quiet or not clear.", "tr": "Ses çok kısıktı ya da net değildi." },
       "fix": {
         "en": "Your counting may be louder than the piano. Count more softly and press each key clearly.",
         "tr": "Sayımın piyanodan yüksek olabilir. Daha alçak sesle say ve her tuşa net bas."

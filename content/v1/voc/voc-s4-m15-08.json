@@ -91,8 +91,8 @@
   "commonErrors": [
     {
       "error": {
-        "en": "The app couldn't hear you.",
-        "tr": "Uygulama seni duyamadı."
+        "en": "The sound was too quiet or not clear.",
+        "tr": "Ses çok kısıktı ya da net değildi."
       },
       "fix": {
         "en": "The app can hardly hear dull or breathy low notes. Hum on “mm” a little closer to the phone and keep the buzz.",

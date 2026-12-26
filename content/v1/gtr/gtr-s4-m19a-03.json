@@ -63,7 +63,7 @@
       "fix": { "en": "i and m swapped strings. Rest i on string 2 and m on string 1 before you start.", "tr": "i ile m tel değiştirmiş. Başlamadan önce i'yi 2. tele, m'yi 1. tele dayandır." }
     },
     {
-      "error": { "en": "The app couldn't hear you.", "tr": "Uygulama seni duyamadı." },
+      "error": { "en": "The sound was too quiet or not clear.", "tr": "Ses çok kısıktı ya da net değildi." },
       "fix": { "en": "The finger notes are too soft next to the bass. Pluck i and m a little firmer than the thumb.", "tr": "Parmak notaları basın yanında çok zayıf. i ve m'yi başparmaktan biraz daha güçlü çek." }
     }
   ],

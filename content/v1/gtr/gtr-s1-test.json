@@ -34,8 +34,8 @@
   "referenceAudio": {
     "kinds": ["SE", "S"],
     "brief": {
-      "en": "Each new part-2 line once at ♩=72; the G–D–Em–C accompaniment loop at ♩=70; synthesized open strings E2 to E4 for part 5.",
-      "tr": "2. bölümün her yeni dizisi bir kez ♩=72'de; ♩=70'te G–D–Em–C eşlik döngüsü; 5. bölüm için Mi2'den Mi4'e sentez açık teller."
+      "en": "The G–D–Em–C accompaniment loop at ♩=70; synthesized open strings E2 to E4 for part 5.",
+      "tr": "♩=70'te G–D–Em–C eşlik döngüsü; 5. bölüm için Mi2'den Mi4'e sentez açık teller."
     }
   },
   "practice": {

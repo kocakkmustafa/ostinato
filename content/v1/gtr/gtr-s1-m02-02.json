@@ -55,7 +55,7 @@
       "fix": { "en": "The finger slid one fret up; recheck fret 1 and fret 3.", "tr": "Parmak bir perde yukarı kaymış; 1. ve 3. perdeyi yeniden kontrol et." }
     },
     {
-      "error": { "en": "The app couldn't hear you.", "tr": "Uygulama seni duyamadı." },
+      "error": { "en": "The sound was too quiet or not clear.", "tr": "Ses çok kısıktı ya da net değildi." },
       "fix": { "en": "The fretted string is not pressed fully or is muted by another finger; press closer to the fret and pluck a little firmer.", "tr": "Basılan tel tam basılmıyor ya da başka bir parmak susturuyor; perdeye daha yakın bas ve biraz daha güçlü çek." }
     }
   ],

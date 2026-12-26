@@ -2,16 +2,16 @@
   "id": "gtr-s3-m10-13",
   "title": {
     "en": "Slow riff: muted, unmuted, stopped",
-    "tr": "Yavaş riff: kısık, susturulmamış, durak"
+    "tr": "Yavaş riff: kısık, kısılmamış, durak"
   },
   "goal": {
     "en": "Plays an original eight-bar riff at ♩=80 that joins palm-muted eighths, unmuted chords and stops.",
-    "tr": "Palm mute sekizliklerini, susturulmamış akorları ve durakları birleştiren özgün sekiz ölçülük riff'i ♩=80'de çalar."
+    "tr": "Palm mute sekizliklerini, kısılmamış akorları ve durakları birleştiren özgün sekiz ölçülük riff'i ♩=80'de çalar."
   },
   "explanation": [
     {
       "en": "This riff joins three skills of this module at a slower tempo than the checkpoint: muted eighths, unmuted chords and stops.",
-      "tr": "Bu riff, modülün üç becerisini geçiş dersinden daha yavaş bir tempoda birleştirir: kısık sekizlikler, susturulmamış akorlar ve duraklar."
+      "tr": "Bu riff, modülün üç becerisini geçiş dersinden daha yavaş bir tempoda birleştirir: kısık sekizlikler, kısılmamış akorlar ve duraklar."
     },
     {
       "en": "Bars 1–4: palm-muted E5 eighths, opened up for the held A5 in bar 2 and G5 in bar 4.",
@@ -86,8 +86,8 @@
     },
     {
       "error": {
-        "en": "The app couldn't hear you.",
-        "tr": "Uygulama seni duyamadı."
+        "en": "The sound was too quiet or not clear.",
+        "tr": "Ses çok kısıktı ya da net değildi."
       },
       "fix": {
         "en": "Find a quieter spot, keep the phone close and use headphones for the click.",

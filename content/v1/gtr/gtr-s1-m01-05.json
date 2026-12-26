@@ -74,7 +74,7 @@
       }
     },
     {
-      "error": { "en": "The app couldn't hear you.", "tr": "Uygulama seni duyamadı." },
+      "error": { "en": "The sound was too quiet or not clear.", "tr": "Ses çok kısıktı ya da net değildi." },
       "fix": {
         "en": "Pluck both strings a little firmer and let them ring; keep the phone close to the guitar.",
         "tr": "İki teli biraz daha güçlü çek ve çınlamaya bırak; telefonu gitara yakın tut."

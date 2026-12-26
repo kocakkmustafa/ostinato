@@ -16,7 +16,7 @@
     },
     {
       "en": "Find the spot by sliding: closer to the neck the note turns into a thud; onto the bridge it rings unmuted. Stop where you hear a short, dark E2.",
-      "tr": "Yeri kaydırarak bul: sapa yaklaştıkça nota boğuk bir 'tok' sese döner; köprünün üstünde susturulmadan çalar. Kısa ve boğuk bir Mi2 duyduğun yerde dur."
+      "tr": "Yeri kaydırarak bul: sapa yaklaştıkça nota boğuk bir 'tok' sese döner; köprünün üstünde kısılmadan çalar. Kısa ve boğuk bir Mi2 duyduğun yerde dur."
     },
     {
       "en": "Rest the palm, do not press. Keep it in place and pick down from the wrist.",
@@ -31,7 +31,7 @@
     "kinds": ["S", "KL"],
     "brief": {
       "en": "Open E2 played unmuted for one bar, then palm-muted quarter notes for four bars, at ♩=70 and ♩=50, with click.",
-      "tr": "Açık Mi2 önce bir ölçü susturmadan, sonra dört ölçü palm mute dörtlük; ♩=70 ve ♩=50, klikle."
+      "tr": "Açık Mi2 önce bir ölçü kısmadan, sonra dört ölçü palm mute dörtlük; ♩=70 ve ♩=50, klikle."
     }
   },
   "practice": {
@@ -56,7 +56,7 @@
   ],
   "commonErrors": [
     {
-      "error": { "en": "The app couldn't hear you.", "tr": "Uygulama seni duyamadı." },
+      "error": { "en": "The sound was too quiet or not clear.", "tr": "Ses çok kısıktı ya da net değildi." },
       "fix": {
         "en": "The palm is too far toward the neck or presses too hard. Slide it back toward the bridge and let it rest lightly.",
         "tr": "Avuç sapa fazla yakın ya da fazla bastırıyor. Köprüye doğru geri kaydır ve hafifçe bırak."

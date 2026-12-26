@@ -35,7 +35,7 @@
     "kinds": ["S", "SE"],
     "brief": {
       "en": "The original riff over a rock drum and bass loop at ♩=110 and ♩=70, palm-muted chugs and unmuted accents clearly different. Headphones recommended.",
-      "tr": "Özgün riff rock davul ve bas döngüsü üstünde ♩=110 ve ♩=70, palm mute vuruşlar ve susturulmamış vurgular belirgin farklı. Kulaklık önerilir."
+      "tr": "Özgün riff rock davul ve bas döngüsü üstünde ♩=110 ve ♩=70, palm mute vuruşlar ve kısılmamış vurgular belirgin farklı. Kulaklık önerilir."
     }
   },
   "practice": {
@@ -73,7 +73,7 @@
       }
     },
     {
-      "error": { "en": "The app couldn't hear you.", "tr": "Uygulama seni duyamadı." },
+      "error": { "en": "The sound was too quiet or not clear.", "tr": "Ses çok kısıktı ya da net değildi." },
       "fix": {
         "en": "Palm-muted strings on an unplugged guitar are very quiet. Move the palm a little toward the bridge, pick firmly and keep the phone close.",
         "tr": "Amfisiz gitarda palm mute teller çok kısık çalar. Avucu biraz köprüye doğru kaydır, güçlü vur ve telefonu yakın tut."
