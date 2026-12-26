@@ -196,15 +196,47 @@ double foldedCents(double midi, int note) {
 }
 
 /// Question 16. A jump of the curve inside one slide: a hint, never a fault.
-/// Four half steps between two neighbouring readings; an octave step of the
-/// reading itself (a known slip of pitch finders) is not one.
+/// The voice breaks off on one pitch and is on another, four half steps away or
+/// more, within [_crackGap]: what is read in between, or not read at all, is
+/// the reading window across the break. On both sides the voice stays for a
+/// moment, so one or two readings that slip are no crack, and neither is an
+/// octave step (a known slip of pitch finders) or a new note after a breath.
 int voiceCracks(List<VoicePoint> curve) {
+  bool stays(int from, int step) {
+    final here = curve[from];
+    for (var i = from + step; i >= 0 && i < curve.length; i += step) {
+      final midi = curve[i].midi;
+      if (midi == null || (midi - here.midi!).abs() > 2) return false;
+      if ((curve[i].at - here.at).abs() > .015) return true;
+    }
+    // The end of the curve so far says nothing yet; its start does.
+    return step < 0;
+  }
+
   var cracks = 0;
-  for (var i = 1; i < curve.length; i++) {
-    final a = curve[i - 1].midi, b = curve[i].midi;
-    if (a == null || b == null) continue;
-    final jump = (b - a).abs();
-    if (jump >= 4 && (jump - 12).abs() > .5) cracks++;
+  var counted = double.negativeInfinity;
+  for (var i = 0; i + 1 < curve.length; i++) {
+    // One break counts once, whatever is read across it.
+    if (curve[i].at - counted < _crackGap) continue;
+    final a = curve[i].midi, next = curve[i + 1].midi;
+    if (a == null || next != null && (next - a).abs() <= 2) continue;
+    if (!stays(i, -1)) continue;
+    for (
+      var j = i + 1;
+      j < curve.length && curve[j].at - curve[i].at < _crackGap;
+      j++
+    ) {
+      final b = curve[j].midi;
+      if (b == null) continue;
+      final jump = (b - a).abs();
+      if (jump < 4 || (jump - 12).abs() <= .5 || !stays(j, 1)) continue;
+      cracks++;
+      counted = curve[i].at;
+      break;
+    }
   }
   return cracks;
 }
+
+/// The reading window (46 ms) and two readings more.
+const double _crackGap = .07;

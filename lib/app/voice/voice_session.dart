@@ -602,14 +602,21 @@ final class VoiceSession extends ChangeNotifier {
     await _write((_) => before);
   }
 
-  /// Seconds the last sound has been held without a breath.
+  /// Seconds the last sound has been held without a breath. One reading
+  /// without a pitch is no breath.
   double get heldFor {
     final curve = tracker.curve;
-    var i = curve.length;
-    while (i > 0 && curve[i - 1].midi != null) {
-      i--;
+    if (curve.isEmpty) return 0;
+    final end = curve.last.at;
+    double? from;
+    for (final p in curve.reversed) {
+      if (p.midi != null) {
+        from = p.at;
+      } else if ((from ?? end) - p.at > .02) {
+        break;
+      }
     }
-    return i == curve.length ? 0 : curve.last.at - curve[i].at;
+    return from == null ? 0 : end - from;
   }
 
   bool _judged = true;
@@ -738,9 +745,13 @@ final class VoiceSession extends ChangeNotifier {
     if (timeOver) unawaited(finish());
   }
 
+  /// Nothing heard for the last half second.
   static bool _silent(List<VoicePoint> curve) =>
-      curve.length > 20 &&
-      curve.skip(curve.length - 20).every((p) => p.midi == null);
+      curve.isNotEmpty &&
+      curve.last.at - curve.first.at > .46 &&
+      curve.reversed
+          .takeWhile((p) => curve.last.at - p.at < .46)
+          .every((p) => p.midi == null);
 
   bool _finishing = false;
 

@@ -51,14 +51,17 @@ final class VoiceTracker extends ChangeNotifier {
   /// Without an answer of the click by then the line goes on in silence.
   static const Duration clickTimeout = Duration(seconds: 2);
 
-  /// Readings are taken at half the rate, over 93 ms every 23 ms.
-  static const int _window = 2048;
-  static const int _hop = 512;
+  /// Readings are taken at half the rate, over 46 ms every 12 ms. Twice as
+  /// long, a reading mixed the slide into a note with the note, and a short
+  /// note had too few of them (O2-157).
+  static const int _window = 1024;
+  static const int _hop = 256;
 
-  /// From about C2 to C6. A sung vowel can hide its note behind a strong
-  /// second or third partial, so its multiples are looked at (O2-157).
+  /// From C2 to C6. The lower end stays above 60 Hz: the hum of the mains is
+  /// no voice. A sung vowel can hide its note behind a strong second or third
+  /// partial, so its multiples are looked at (O2-157).
   static final YinPitchSource _yin = YinPitchSource(
-    minHz: 60,
+    minHz: 63,
     maxHz: 1100,
     deeperMultiple: true,
   );
@@ -80,6 +83,9 @@ final class VoiceTracker extends ChangeNotifier {
   double? _length;
   final List<double> _half = [];
   final List<double> _room = [];
+
+  /// Whether a reading of the count-in had a pitch.
+  bool _roomHasTone = false;
   double? _carry;
   int? _firstUs;
   int _halfStart = 0;
@@ -109,6 +115,7 @@ final class VoiceTracker extends ChangeNotifier {
       ..fillRange(0, _half.length, 0)
       ..clear();
     _room.clear();
+    _roomHasTone = false;
     _carry = null;
     _firstUs = null;
     _halfStart = 0;
@@ -317,15 +324,22 @@ final class VoiceTracker extends ChangeNotifier {
     final r = _yin.analyze(samples, sampleRate: rate, tStartUs: 0);
     samples.fillRange(0, samples.length, 0);
     final at = (_halfStart + _window / 2) / rate - _countIn;
-    if (at < 0) _room.add(r.rmsDb);
+    if (at < 0) {
+      _room.add(r.rmsDb);
+      if (r.f0Hz != null) _roomHasTone = true;
+    }
     if (at < -.2) return;
-    // Clear, and 6 dB over the quieter half of the count-in.
+    // Clear, and over the quieter half of the count-in: by 6 dB, so that a tone
+    // of the room is not taken for the voice. A room in which no reading at all
+    // had a pitch needs no such distance; the phone's own gain makes that room
+    // as loud as a low voice (O2-157).
     final quiet = _room.isEmpty
         ? -60.0
         : ([..._room]..sort())[_room.length ~/ 4];
+    final over = _room.isEmpty || _roomHasTone ? 6 : 0;
     final hz = r.f0Hz;
     final heard =
-        hz != null && r.rmsDb > math.max(quiet.clamp(-90, -30) + 6, -55);
+        hz != null && r.rmsDb > math.max(quiet.clamp(-90, -30) + over, -55);
     _curve.add((
       at: at,
       midi: heard ? 69 + 12 * math.log(hz / 440) / math.ln2 : null,

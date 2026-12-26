@@ -551,6 +551,22 @@ void main() {
       edges.session.dispose();
     });
 
+    test('a held sound is timed to its breath', () async {
+      final r = _Rig('voc-s1-m02-01');
+      await r.session.load();
+      var longest = 0.0;
+      r.tracker.addListener(
+        () => longest = math.max(longest, r.session.heldFor),
+      );
+      await r.sing([
+        (at: 0.0, midi: 57.0, seconds: 1.0),
+        (at: 1.3, midi: 57.0, seconds: .7),
+      ], seconds: 3);
+      expect(longest, closeTo(1, .1));
+      expect(r.session.heldFor, 0);
+      r.session.dispose();
+    });
+
     test('cracks of a lesson are kept for the day', () async {
       final r = _Rig(
         'voc-s1-m02-01',

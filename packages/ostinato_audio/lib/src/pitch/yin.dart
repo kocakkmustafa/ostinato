@@ -49,9 +49,15 @@ final class YinPitchSource implements PitchSource {
   /// the reading is 12 or 19 semitones too high. When the first dip is not
   /// deeper than [_sureDip], the dips near 2 and 3 times its lag are looked at
   /// too, and the deepest one wins if it is under [_deeperShare] of the first.
+  /// Before that the deepest dip within [_besideReach] of the first one is
+  /// taken: a bright vowel ("ee") puts ripples on the way down to the period,
+  /// and the first ripple under [threshold] is up to a semitone too high. In
+  /// noise the dips at one, two and more periods are equally shallow and chance
+  /// decides which is under [threshold] first; the shortest is taken, also when
+  /// its dip is up to [_equalShare] times as shallow and so over [threshold].
   ///
-  /// The numbers were chosen on the recordings they were first measured with
-  /// (vocadito 1.0, clean), so that measurement does not prove them.
+  /// The numbers were chosen on one part of the singers of two licensed sets
+  /// (vocadito 1.0, VocalSet) and shown on the other part.
   ///
   /// For one voice alone: two notes sounding together can be read as a lower
   /// one that nobody sings. A period longer than [minHz] allows is not found.
@@ -83,8 +89,14 @@ final class YinPitchSource implements PitchSource {
     final d = _differenceFunction(samples, tauMax);
     final cmnd = _cumulativeMeanNormalized(d, tauMax);
 
-    final first = _absoluteThreshold(cmnd, tauMin, tauMax);
-    if (first == null) {
+    var tau = _absoluteThreshold(cmnd, tauMin, tauMax);
+    if (tau != null && deeperMultiple) {
+      tau = _atDeeperDip(cmnd, tau, tauMin, tauMax);
+      // At the last lag nothing shows that it is a dip: mostly the sound is
+      // lower than [minHz].
+      if (tau == tauMax) tau = null;
+    }
+    if (tau == null) {
       return PitchReading(
           tStartUs: tStartUs,
           tEndUs: tEndUs,
@@ -93,7 +105,6 @@ final class YinPitchSource implements PitchSource {
           rmsDb: rmsDb);
     }
 
-    final tau = deeperMultiple ? _atDeeperMultiple(cmnd, first, tauMax) : first;
     final refined = _parabolicInterpolation(cmnd, tau);
     var f0 = sampleRate / refined;
     final periodicity = (1.0 - cmnd[tau]).clamp(0.0, 1.0);
@@ -181,6 +192,12 @@ final class YinPitchSource implements PitchSource {
   /// A multiple has to be this much deeper than the first dip.
   static const double _deeperShare = 0.25;
 
+  /// A dip at a part of the lag is as good up to this many times the depth.
+  static const double _equalShare = 1.5;
+
+  /// How far behind the first dip a deeper one is still the same period.
+  static const double _besideReach = 0.1;
+
   /// How far around the exact multiple its dip is looked for.
   static const double _multipleReach = 0.03;
 
@@ -200,8 +217,44 @@ final class YinPitchSource implements PitchSource {
     return math.max(0.0, s1 - (s0 - s2) * (s0 - s2) / (8 * bend));
   }
 
-  /// The lag of the dip near 2 or 3 times [first], if it is far deeper; else
-  /// [first]. See [deeperMultiple].
+  /// The deepest dip beside the one at [lag]; then the shortest lag, a fifth to
+  /// a half of it, with a dip as good; then the lag of the dip near 2 or 3
+  /// times that one, if it is far deeper. See [deeperMultiple].
+  int _atDeeperDip(List<double> cmnd, int lag, int tauMin, int tauMax) {
+    var first = lag;
+    final last = math.min((lag * (1 + _besideReach)).round(), tauMax - 1);
+    for (var t = lag + 1; t <= last; t++) {
+      if (cmnd[t] < cmnd[first] &&
+          cmnd[t] <= cmnd[t - 1] &&
+          cmnd[t] <= cmnd[t + 1]) {
+        first = t;
+      }
+    }
+    return _atDeeperMultiple(cmnd, _atEqualPart(cmnd, first, tauMin), tauMax);
+  }
+
+  int _atEqualPart(List<double> cmnd, int first, int tauMin) {
+    final lag = _parabolicInterpolation(cmnd, first);
+    // Also false for NaN, which could not be rounded.
+    if (!(lag > 0 && lag < cmnd.length)) return first;
+    for (var part = 5; part >= 2; part--) {
+      final middle = (lag / part).round();
+      final reach = math.max(1, (middle * _multipleReach).round());
+      final end = math.min(middle + reach, cmnd.length - 2);
+      var best = math.max(middle - reach, tauMin);
+      if (best > end) continue;
+      for (var t = best + 1; t <= end; t++) {
+        if (cmnd[t] < cmnd[best]) best = t;
+      }
+      if (cmnd[best] < cmnd[first] * _equalShare &&
+          cmnd[best] <= cmnd[best - 1] &&
+          cmnd[best] <= cmnd[best + 1]) {
+        return best;
+      }
+    }
+    return first;
+  }
+
   int _atDeeperMultiple(List<double> cmnd, int first, int tauMax) {
     final depth = _depthBetweenLags(cmnd, first);
     if (depth <= _sureDip) return first;
