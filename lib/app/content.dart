@@ -15,7 +15,6 @@ final class ContentRepository {
   final List<Discipline> disciplines;
   final Map<String, PostureContract> _contracts;
 
-  PostureContract contractFor(String instrument) => _contracts[instrument]!;
   PostureContract? contractOrNull(String instrument) => _contracts[instrument];
 
   static Future<ContentRepository> load() async {

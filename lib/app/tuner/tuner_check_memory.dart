@@ -142,14 +142,6 @@ final class TunerCheckMemory extends ChangeNotifier {
     });
   }
 
-  @visibleForTesting
-  void reset() {
-    _last = null;
-    _continuedAt = null;
-    notifyListeners();
-    _save();
-  }
-
   static bool _sameDay(DateTime a, DateTime b) {
     final x = a.toLocal(), y = b.toLocal();
     return x.year == y.year && x.month == y.month && x.day == y.day;

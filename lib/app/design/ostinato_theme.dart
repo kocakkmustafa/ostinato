@@ -85,11 +85,6 @@ final class InstrumentHue {
     end: AlignmentDirectional.bottomEnd,
     colors: grad,
   );
-  LinearGradient get gradientAlt => LinearGradient(
-    begin: AlignmentDirectional.topStart,
-    end: AlignmentDirectional.bottomEnd,
-    colors: gradAlt,
-  );
   LinearGradient get softGradient => LinearGradient(
     begin: AlignmentDirectional.topStart,
     end: AlignmentDirectional.bottomEnd,
