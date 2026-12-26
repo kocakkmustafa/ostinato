@@ -102,8 +102,8 @@
     }
   ],
   "adaptation": {
-    "en": "Work on string 6 only, then add string 5 and string 4.",
-    "tr": "Yalnız 6. telle çalış, sonra 5. ve 4. teli ekle."
+    "en": "Before the questions, name the notes on string 6 only, then add string 5 and string 4.",
+    "tr": "Sorulardan önce yalnız 6. teldeki notaları adlandır, sonra 5. ve 4. teli ekle."
   },
   "minutes": 5,
   "expertPending": true

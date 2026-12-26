@@ -53,15 +53,15 @@
     {
       "error": { "en": "Correct note, but early.", "tr": "Doğru nota, ama erken." },
       "fix": {
-        "en": "You are rushing ahead of the click. Let the click sound first, then pluck right with it.",
-        "tr": "Kliğin önüne geçiyorsun. Klik gelsin, sonra tam onunla birlikte çal."
+        "en": "You are rushing ahead of the click. Count 1 2 3 4 evenly and let each pluck land together with the click.",
+        "tr": "Kliğin önüne geçiyorsun. Eşit aralıklarla 1 2 3 4 say ve teli her çekişin klikle aynı anda gelsin."
       }
     },
     {
       "error": { "en": "Different note, a semitone high.", "tr": "Farklı nota, yarım ses yüksek." },
       "fix": {
-        "en": "A fretting finger is touching string 5. Lift the fretting hand away; this lesson uses the open string.",
-        "tr": "Sol eldeki bir parmak 5. tele değiyor. Sol eli telden uzaklaştır; bu ders açık teli kullanır."
+        "en": "A fretting finger is pressing string 5 at fret 1. Lift the fretting hand away; this lesson uses the open string.",
+        "tr": "Sol eldeki bir parmak 5. telin 1. perdesine basıyor. Sol eli telden uzaklaştır; bu ders açık teli kullanır."
       }
     },
     {

@@ -102,8 +102,8 @@
     }
   ],
   "adaptation": {
-    "en": "Work on strings 4 and 3 only, then add strings 2 and 1.",
-    "tr": "Yalnız 4. ve 3. telle çalış, sonra 2. ve 1. teli ekle."
+    "en": "On your guitar, play and name the notes on strings 4 and 3 first, then on strings 2 and 1. Then answer the questions.",
+    "tr": "Gitarında önce 4. ve 3. tellerdeki, sonra 2. ve 1. tellerdeki notaları çal ve adlandır. Sonra soruları cevapla."
   },
   "minutes": 6,
   "expertPending": true

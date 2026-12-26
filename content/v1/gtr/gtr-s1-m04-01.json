@@ -63,8 +63,8 @@
     {
       "error": { "en": "Different chord: one string not heard.", "tr": "Farklı akor: bir tel duyulmadı." },
       "fix": {
-        "en": "Pluck the strings one by one, find the silent one and move the nearest finger closer to the fret.",
-        "tr": "Telleri tek tek çek, sessiz olanı bul ve en yakın parmağı perdeye yaklaştır."
+        "en": "Pluck the strings one by one and find the silent one. If it is a fretted string, move its finger closer to the fret. If it is an open string, arch the finger that touches it.",
+        "tr": "Telleri tek tek çek ve sessiz olanı bul. Perdeye basılan bir telse parmağını perdeye yaklaştır. Açık bir telse ona değen parmağı kavisli tut."
       }
     }
   ],

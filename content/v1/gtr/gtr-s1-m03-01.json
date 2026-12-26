@@ -55,8 +55,8 @@
     {
       "error": { "en": "Correct, but early.", "tr": "Doğru, ama erken." },
       "fix": {
-        "en": "You are guessing the beat. Wait for the click and clap right on it.",
-        "tr": "Vuruşu tahmin ediyorsun. Kliği bekle ve tam üstüne alkışla."
+        "en": "You are clapping ahead of the click. Count 1 2 3 4 evenly with the clicks and let each clap land together with the click.",
+        "tr": "Klikten önce alkışlıyorsun. Kliklerle birlikte eşit aralıklarla 1 2 3 4 say ve her alkış klikle aynı anda gelsin."
       }
     },
     {

@@ -60,7 +60,7 @@
       }
     },
     {
-      "error": { "en": "The sound did not come through clearly.", "tr": "Ses net duyulmadı." },
+      "error": { "en": "The string sounds dull or too quiet.", "tr": "Tel boğuk ya da çok kısık çalıyor." },
       "fix": {
         "en": "Pluck a little firmer and check that no finger rests on the string.",
         "tr": "Biraz daha güçlü çek ve tele hiçbir parmağın değmediğini kontrol et."

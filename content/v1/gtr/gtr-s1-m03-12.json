@@ -100,8 +100,8 @@
     }
   ],
   "adaptation": {
-    "en": "Work on one string at a time, then mix them.",
-    "tr": "Bir seferde bir telle çalış, sonra karıştır."
+    "en": "On your guitar, pluck open strings 5, 4 and 3 one at a time and say each note name aloud. Then answer the questions.",
+    "tr": "Gitarında açık 5, 4 ve 3. telleri teker teker çek ve her notanın adını sesli söyle. Sonra soruları cevapla."
   },
   "minutes": 5,
   "expertPending": true

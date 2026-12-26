@@ -81,8 +81,8 @@
     }
   ],
   "adaptation": {
-    "en": "Read the string map aloud and learn only two neighbouring strings first; add the rest one pair at a time.",
-    "tr": "Tel haritasını sesli oku ve önce yalnız komşu iki teli öğren; kalanları birer çift olarak ekle."
+    "en": "Read the list of open strings aloud, from string 6 to string 1. Learn only two neighbouring strings first; add the rest one pair at a time.",
+    "tr": "Açık tellerin listesini 6. telden 1. tele doğru sesli oku. Önce yalnız komşu iki teli öğren; kalanları birer çift olarak ekle."
   },
   "legacy": "R: guitar.journey.start.parts",
   "minutes": 8,

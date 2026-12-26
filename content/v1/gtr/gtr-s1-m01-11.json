@@ -87,8 +87,8 @@
         "tr": "Farklı nota, yarım ses yüksek."
       },
       "fix": {
-        "en": "Check string 6 and string 1: fret 1 is F, not F sharp.",
-        "tr": "6. teli ve 1. teli kontrol et: 1. perde Fa'dır, Fa diyez değil."
+        "en": "Check string 6 and string 1: fret 1 is F. F sharp is one fret higher, at fret 2.",
+        "tr": "6. teli ve 1. teli kontrol et: 1. perde Fa'dır. Fa diyez bir perde daha yukarıda, 2. perdededir."
       }
     },
     {
@@ -103,8 +103,8 @@
     }
   ],
   "adaptation": {
-    "en": "Work on the open strings only, then add fret 1.",
-    "tr": "Yalnız açık tellerle çalış, sonra 1. perdeyi ekle."
+    "en": "Before the questions, name the open strings on your guitar, then add fret 1.",
+    "tr": "Sorulardan önce gitarında açık telleri adlandır, sonra 1. perdeyi ekle."
   },
   "minutes": 5,
   "expertPending": true

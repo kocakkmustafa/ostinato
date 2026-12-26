@@ -67,23 +67,23 @@
       }
     },
     {
-      "error": { "en": "Different note: the pair 3–2 is a semitone apart.", "tr": "Farklı nota: 3–2 çifti yarım ses farklı." },
+      "error": { "en": "Different note: the pair 3–2 is a semitone (one fret) apart.", "tr": "Farklı nota: 3–2 çifti yarım ses (bir perde) farklı." },
       "fix": {
         "en": "On string 3 use fret 4, not fret 5.",
         "tr": "3. telde 5. perdeyi değil, 4. perdeyi kullan."
       }
     },
     {
-      "error": { "en": "The sound did not come through clearly.", "tr": "Ses net duyulmadı." },
+      "error": { "en": "The two strings are too quiet to compare.", "tr": "İki tel karşılaştırılamayacak kadar kısık." },
       "fix": {
-        "en": "Pluck both strings a little firmer and let them ring; keep the phone close to the guitar.",
-        "tr": "İki teli biraz daha güçlü çek ve çınlamaya bırak; telefonu gitara yakın tut."
+        "en": "Pluck both strings a little firmer and let them ring.",
+        "tr": "İki teli biraz daha güçlü çek ve çınlamaya bırak."
       }
     }
   ],
   "adaptation": {
-    "en": "Start with the pair 6–5 and the drone on A2 only; add one pair per session.",
-    "tr": "Yalnız 6–5 çifti ve La2 dronuyla başla; her oturuma bir çift ekle."
+    "en": "Start with the pair 6–5 only: compare fret 5 on string 6 with open string 5, both A2. Add one pair per session.",
+    "tr": "Yalnız 6–5 çiftiyle başla: 6. telin 5. perdesini açık 5. telle karşılaştır; ikisi de La2'dir. Her oturuma bir çift ekle."
   },
   "minutes": 12,
   "expertPending": true

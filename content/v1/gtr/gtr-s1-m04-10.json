@@ -53,8 +53,8 @@
     {
       "error": { "en": "Correct, but late.", "tr": "Doğru, ama geç." },
       "fix": {
-        "en": "The change starts too late. Begin moving the fingers on beat 4.",
-        "tr": "Geçiş çok geç başlıyor. Parmakları 4. vuruşta taşımaya başla."
+        "en": "The change starts too late. Begin moving the fingers right after the strum on beat 4.",
+        "tr": "Geçiş çok geç başlıyor. 4. vuruşta akoru tarar taramaz parmakları taşımaya başla."
       }
     },
     {
