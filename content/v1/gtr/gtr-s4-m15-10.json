@@ -50,7 +50,7 @@
   "prerequisites": [],
   "selfCheck": [
     { "en": "The new chord sounded on beat 1.", "tr": "Yeni akor 1. vuruşta çaldı." },
-    { "en": "Every string of each chord rang when I strummed it.", "tr": "Her akoru taradığımda bütün telleri çaldı." },
+    { "en": "Every string of each chord rang when I strummed it.", "tr": "Her akoru taradığımda bütün telleri çınladı." },
     { "en": "My strumming stayed even at the tempo I played.", "tr": "Vuruşum çaldığım tempoda eşit kaldı." }
   ],
   "commonErrors": [

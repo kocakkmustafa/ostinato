@@ -39,7 +39,7 @@
     "engineSteps": ["A2"],
     "task": {
       "en": "Play 12 fretted notes: C4 D4 C4 D4, then F4 G4 F4 G4, then C4 D4 F4 G4. C4 is string 2, fret 1; D4 is string 2, fret 3; F4 is string 1, fret 1; G4 is string 1, fret 3. On the screen, the top line is string 1 and each number is a fret. Take your time; there is no click.",
-      "tr": "12 perdeli nota çal: Do4 Re4 Do4 Re4, sonra Fa4 Sol4 Fa4 Sol4, sonra Do4 Re4 Fa4 Sol4. Do4 2. telin 1. perdesi, Re4 2. telin 3. perdesi, Fa4 1. telin 1. perdesi, Sol4 1. telin 3. perdesidir. Ekranda en üstteki çizgi 1. teldir ve her sayı bir perdedir. Acele etme; klik yok."
+      "tr": "Perdeye basarak 12 nota çal: Do4 Re4 Do4 Re4, sonra Fa4 Sol4 Fa4 Sol4, sonra Do4 Re4 Fa4 Sol4. Do4 2. telin 1. perdesi, Re4 2. telin 3. perdesi, Fa4 1. telin 1. perdesi, Sol4 1. telin 3. perdesidir. Ekranda en üstteki çizgi 1. teldir ve her sayı bir perdedir. Acele etme; klik yok."
     },
     "sequence": "C4 D4 C4 D4 | F4 G4 F4 G4 | C4 D4 F4 G4",
     "pass": { "levelDefault": true }
