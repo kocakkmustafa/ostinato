@@ -50,7 +50,7 @@
       "en": "Sing 1-5-1 on “oo” or “ah” 4 times, holding the last do. Keep the sound going between the notes; rest between rounds.",
       "tr": "1-5-1'i “u” ya da “a” ile 4 kez söyle, son do'yu tut. Notalar arasında sesi kesme; turlar arasında dinlen."
     },
-    "sequence": "1-5-1:h | ×4",
+    "sequence": "1-5-1:h | wr | ×4",
     "pass": {
       "levelDefault": true
     }
