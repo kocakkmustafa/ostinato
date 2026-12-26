@@ -8379,7 +8379,6 @@
 "607eefb2b02ec3e1":"Fa majör",
 "60c146870a7b07b6":"Farklı nota, bir beyaz tuş yukarıda.",
 "60f13957d93225ab":"F/C ve G/B'de en pes notanın hangisi olduğunu söyleyebiliyorum.",
-"60fc64d0dd95c9e2":"Tuşu referansla karşılaştır. Tuş doğruysa piyano standart perdeden çok uzaktır; bir piyano akortçusuna danış ya da şimdilik MIDI klavye kullan.",
 "61006b535aaad94b":"Klikle dörtlüklerle Do majör, sonra Sol majör, bir oktav çıkıp inerek, iki el bir oktav arayla, aralarında bir boş ölçü, ♩=60 ve ♩=40, piyano sentezi; iki elin parmak numaraları ekranda.",
 "610f87febbc71cc0":"Burada onu durmadan iki kez çalarsın. Do4'e gelince hemen yeniden çık.",
 "61259399de888df8":"Kalıp sağ eldekiyle aynıdır: tam, tam, yarım, tam. Si2–Do3 yarım sesi 3. ve 2. parmakların altındadır.",
@@ -8580,7 +8579,6 @@
 "7d0b98fbae0a0802":"Sol el beş parmak kalıbını 5-4-3-2-1-2-3-4-5 klikle ♩=80'de eşit çalar.",
 "7d276e5bb242ba3d":"Her ölçünün içinde notalar birlikte çınladı.",
 "7d67ff742d86cb9a":"IV'te 3. parmak I'in üçlüsünde kaldı. I'den IV'e yalnız 3. ve 5. parmaklar birer beyaz tuş yukarı gider.",
-"7d6cfbdc187ad44c":"Farklı nota, yarım ses ya da daha fazla uzakta.",
 "7db99b67c0656292":"Uzatma pedalını gösterebiliyor ve topuğum yerdeyken sağ ayağımla basabiliyorum.",
 "7dc94db5554e3d2d":"Menuet 3/4'lük bir danstır. Her ölçünün başında bir güçlü vuruş hisset.",
 "7ddeb66ae92a8f81":"Gam basamaklarında pedalı kullanma. Birlikte tutulan komşu notalar bulanıklık yapar.",
@@ -8725,7 +8723,6 @@
 "94d6eb21d088f4da":"Nota ile ritmi okumak",
 "94d9a181b2044def":"Her ölçü bir akordur: kök, üçlü, beşli, üçlü. Sol el parmakları 5-3-1-3; el her ölçü çizgisinde yeni köke taşınır.",
 "951b617b6db1e745":"Türk'ün el parçalarıyla Seviye 1'de tanıştın. Bu kısa parçaların çoğu bir havayı ya da sahneyi adlandıran bir başlık taşır.",
-"95235cda1cdda77e":"Sol3'ten iniş acele ediyor. Sesli say ve her kliği bekle; 5 bpm geri in.",
 "95968795a2234c22":"Hanon bu notaları on altılıklarla yazar. Burada ♩=60'ta sekizliklerle, dikkatli bir ilk tempoda çalarsın.",
 "95a645d4bd286074":"İkinci çevrim",
 "95f18655a6346cf9":"Önce ilk yarıyı ♩=76'da geçene kadar çalış, sonra ikinci yarıyı ekle.",
@@ -8871,7 +8868,6 @@
 "aac1343efe493ef5":"İkinci sekizlik acele ediyor. \"Ve\"yi net söyle ve onun üstünde çal, önce değil.",
 "ab17e5a38ff5514b":"El taşındıktan sonraki ilk nota geç. Son nota sırasında sonraki köke bak ve eli tek harekette taşı.",
 "ab1889701fb1d70e":"Bir akor sembolünün kökünü klavyede bulabiliyorum.",
-"ab50e7bd4faffc3d":"Farklı nota, bir tam ses uzakta.",
 "abca5d17f9416d33":"Basamak, yukarı ya da aşağı bir sonraki beyaz tuşa geçmektir. Do konumunda bir sonraki parmağa da geçer.",
 "abca823520ee50da":"Klikle dörtlüklerle Fa4'ten Fa6'ya ve geri, bir boş ölçü, sonra Fa2'den Fa4'e ve geri, ♩=60 ve ♩=40, piyano sentezi; parmak numaraları ekranda.",
 "abfbc93bc7bb1f92":"Fa♯ ya da Do♯ beyaz tuşa dönüştü ya da 13–20. ölçülerdeki bir Sol♯ veya Re♯ atlandı. Re majörde iki diyez var; başlamadan önce adlarını söyle.",
@@ -12683,6 +12679,11 @@
 "9b5b9ff7a8a69def":"1–2. ölçüleri oturana kadar ♩=50'de tekrarla, sonra dört ölçünün tamamını söyle.",
 "df03eeaed3dd16a8":"Kontrol listesi: 3. ölçüde tuttuğun do ezgiyle kaydı.",
 "56d777b015c1b2e4":"Ünsüzü nota başlamadan hemen önce yerleştir ki ünlü tam zamanında gelsin. Bazı notalar klikte, bazıları iki kliğin tam ortasında başlar. Sözleri bir kez ritimle konuş, sonra söyle.",
-"bf8c26dc65e1a27c":"Farklı nota: ♭2 yarım ses yüksek."
+"bf8c26dc65e1a27c":"Farklı nota: ♭2 yarım ses yüksek.",
+"af7caff0b4d3b4ea":"Farklı nota, yarım ses (siyah ya da beyaz, hemen yandaki tuş) ya da daha fazla uzakta.",
+"fdec10a3847918d0":"Tuşu referansla karşılaştır. Tuş doğruysa elektronik klavyede transpoze ayarını sıfıra getir. Akustik piyano ise bu durumda standart perdeden çok uzaktır; bir piyano akortçusuna danış.",
+"9b66e06f82efbf21":"Farklı nota, bir tam ses (iki yarım ses) uzakta.",
+"a49a21101bb7ba2b":"Sol3'ten iniş acele ediyor. Sesli say ve her kliği bekle; tempoyu 5 düşür.",
+"ab31751431398bcd":"Geçmeyen bölüm için ilgili modülün geçiş dersini tekrarla, sonra yalnız o bölümü yeniden dene. 1. modülün geçiş dersi yoktur: 1. bölüm için \"Orta Do ve bölgeler\" ile \"Siyah tuşlar, diyez ve bemoller\" derslerini tekrarla."
 }
 }

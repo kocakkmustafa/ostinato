@@ -8379,7 +8379,6 @@
 "607eefb2b02ec3e1":"F major",
 "60c146870a7b07b6":"Different note, one white key too high.",
 "60f13957d93225ab":"I can say which note is lowest in F/C and in G/B.",
-"60fc64d0dd95c9e2":"Check the key against the reference. If the key is right, the piano is far from standard pitch; ask a piano tuner, or use a MIDI keyboard for now.",
 "61006b535aaad94b":"C major then G major, one octave up and back, both hands an octave apart, an empty bar between, quarter notes with a click, at ♩=60 and at ♩=40, piano synthesis; finger numbers for both hands on screen.",
 "610f87febbc71cc0":"Here you play it twice without stopping. When you reach C4, go straight up again.",
 "61259399de888df8":"The pattern is the same as in the right hand: whole, whole, half, whole. The half step B2–C3 lies under fingers 3 and 2.",
@@ -8580,7 +8579,6 @@
 "7d0b98fbae0a0802":"Plays the left-hand five-finger pattern 5-4-3-2-1-2-3-4-5 evenly with the click at ♩=80.",
 "7d276e5bb242ba3d":"Within each bar the notes rang together.",
 "7d67ff742d86cb9a":"In IV, finger 3 stayed on the third of I. From I to IV only fingers 3 and 5 move, each one white key up.",
-"7d6cfbdc187ad44c":"Different note, a semitone away or more.",
 "7db99b67c0656292":"I can show the sustain pedal and press it with my right foot, heel on the floor.",
 "7dc94db5554e3d2d":"A minuet is a dance in 3/4. Feel one strong beat at the start of each bar.",
 "7ddeb66ae92a8f81":"Leave the pedal off for scale steps. Neighbouring notes held together make a blur.",
@@ -8725,7 +8723,6 @@
 "94d6eb21d088f4da":"Reading rhythm with notes",
 "94d9a181b2044def":"Each bar is one chord: root, third, fifth, third. Left-hand fingers 5-3-1-3; the hand moves to the new root at each bar line.",
 "951b617b6db1e745":"You met Türk's Handstücke in Level 1. Many of these short pieces carry a title that names a mood or a scene.",
-"95235cda1cdda77e":"The way down from G3 rushes. Count aloud and wait for each click; go back 5 bpm.",
 "95968795a2234c22":"Hanon writes these notes in sixteenths. Here you play them in eighths at ♩=60, a careful first tempo.",
 "95a645d4bd286074":"Second inversion",
 "95f18655a6346cf9":"Learn the first half until it passes at ♩=76, then add the second half.",
@@ -8871,7 +8868,6 @@
 "aac1343efe493ef5":"The second eighth is rushing. Say \"&\" clearly and play on it, not before.",
 "ab17e5a38ff5514b":"The first note after the hand move is late. Look at the next root during the last note and move the hand in one motion.",
 "ab1889701fb1d70e":"I can find the root of a chord symbol on the keyboard.",
-"ab50e7bd4faffc3d":"Different note, a whole step away.",
 "abca5d17f9416d33":"A step moves to the next white key, up or down. In C position it also moves to the next finger.",
 "abca823520ee50da":"F4 to F6 and back, an empty bar, then F2 to F4 and back, quarter notes with a click, at ♩=60 and at ♩=40, piano synthesis; finger numbers on screen.",
 "abfbc93bc7bb1f92":"F♯ or C♯ became a white key, or a G♯ or D♯ in bars 13–20 was missed. D major has two sharps; name them before you start.",
@@ -12683,6 +12679,11 @@
 "9b5b9ff7a8a69def":"Loop bars 1–2 at ♩=50 until they feel steady, then sing all four bars.",
 "df03eeaed3dd16a8":"Checklist: in bar 3 your held do moved with the melody.",
 "56d777b015c1b2e4":"Put the consonant just before the note starts, so the vowel lands on time. Some notes start on a click, others halfway between two clicks. Speak the words in rhythm once, then sing.",
-"bf8c26dc65e1a27c":"Different note, ♭2 a half step high."
+"bf8c26dc65e1a27c":"Different note, ♭2 a half step high.",
+"af7caff0b4d3b4ea":"Different note, a semitone (the very next key, black or white) away or more.",
+"fdec10a3847918d0":"Check the key against the reference. If the key is right, set transpose to zero on an electronic keyboard. An acoustic piano is then far from standard pitch; ask a piano tuner.",
+"9b66e06f82efbf21":"Different note, a whole step (two semitones) away.",
+"a49a21101bb7ba2b":"The way down from G3 rushes. Count aloud and wait for each click; lower the tempo by 5.",
+"ab31751431398bcd":"For a part that did not pass, redo its module checkpoint, then retake only that part. Module 1 has no checkpoint: for part 1, redo \"Middle C and registers\" and \"Black keys, sharps and flats\"."
 }
 }

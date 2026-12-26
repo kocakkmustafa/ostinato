@@ -73,10 +73,10 @@
       }
     },
     {
-      "error": { "en": "Different note, a semitone away or more.", "tr": "Farklı nota, yarım ses ya da daha fazla uzakta." },
+      "error": { "en": "Different note, a semitone (the very next key, black or white) away or more.", "tr": "Farklı nota, yarım ses (siyah ya da beyaz, hemen yandaki tuş) ya da daha fazla uzakta." },
       "fix": {
-        "en": "Check the key against the reference. If the key is right, the piano is far from standard pitch; ask a piano tuner, or use a MIDI keyboard for now.",
-        "tr": "Tuşu referansla karşılaştır. Tuş doğruysa piyano standart perdeden çok uzaktır; bir piyano akortçusuna danış ya da şimdilik MIDI klavye kullan."
+        "en": "Check the key against the reference. If the key is right, set transpose to zero on an electronic keyboard. An acoustic piano is then far from standard pitch; ask a piano tuner.",
+        "tr": "Tuşu referansla karşılaştır. Tuş doğruysa elektronik klavyede transpoze ayarını sıfıra getir. Akustik piyano ise bu durumda standart perdeden çok uzaktır; bir piyano akortçusuna danış."
       }
     }
   ],
