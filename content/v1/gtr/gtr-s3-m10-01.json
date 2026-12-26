@@ -41,7 +41,7 @@
       "en": "Strike E5 four times, then G5 four times, then A5 four times, in your own time. Then pluck each chord string by string; listen to each string yourself.",
       "tr": "Kendi hızında E5'e dört kez, sonra G5'e dört kez, sonra A5'e dört kez vur. Sonra her akoru tel tel çek; her teli kendin dinle."
     },
-    "sequence": "E5 E5 E5 E5 | G5 G5 G5 G5 | A5 A5 A5 A5",
+    "sequence": "E2 B2 E2 B2 | G2 D3 G2 D3 | A2 E3 A2 E3",
     "pass": { "levelDefault": true }
   },
   "fallback": "selfCheck",
