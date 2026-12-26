@@ -15,7 +15,11 @@ use crate::practice::{HearingReason, PracticeEvent, PracticeMark};
 pub const HINT_WINDOW: usize = 8;
 /// Bir neden, notaların en az bu payındaysa baskındır; bundan az notada hiçbir şey baskın değildir.
 const DOMINANT_SHARE: f64 = 0.5;
-const MIN_NOTES: usize = 3;
+const MIN_NOTES: usize = 2;
+/// Son net sonuçtan beri bu kadar belirsiz sonuç başka bir yol önerir (yol haritası, O2-116 S14).
+const UNCLEAR_FOR_ANOTHER_WAY: u64 = 2;
+/// Art arda bu kadar sonuçsuz nota (sessizlik dâhil) kurulum kartını açar.
+const SILENT_FOR_SETUP_CARD: u64 = 3;
 /// Bundan kısa nota ya da komşuya boşluk "kısa/sık" sayılır.
 const SHORT_NOTE_MS: f64 = 150.0;
 /// Mikrofonun bir şey duyduğu sayılması için oda düzeyinin üstünde gereken pay.
@@ -142,6 +146,8 @@ pub struct HearingMonitor {
     unclear_at_us: Option<i64>,
     snoozed_until_us: Option<i64>,
     consecutive_unheard: u64,
+    /// Son net sonuçtan beri belirsizler; sessizlik ne sayılır ne sayımı sıfırlar.
+    unclear_since_clear: u64,
     judged: u64,
     unheard: u64,
     card_due: bool,
@@ -166,6 +172,7 @@ impl HearingMonitor {
             unclear_at_us: None,
             snoozed_until_us: None,
             consecutive_unheard: 0,
+            unclear_since_clear: 0,
             judged: 0,
             unheard: 0,
             card_due: false,
@@ -246,14 +253,24 @@ impl HearingMonitor {
                     self.recent.pop_front();
                 }
                 self.consecutive_unheard += 1;
+                if reason != HearingReason::NoAttack {
+                    self.unclear_since_clear += 1;
+                }
                 self.unheard += 1;
             }
-            PracticeMark::Correct | PracticeMark::DifferentNote => self.consecutive_unheard = 0,
+            PracticeMark::Correct | PracticeMark::DifferentNote => {
+                self.consecutive_unheard = 0;
+                self.unclear_since_clear = 0;
+            }
         }
         self.judged += 1;
         let snoozed = self.snoozed_until_us.is_some_and(|until| now_us < until);
         let often = self.judged >= 8 && self.unheard as f64 / self.judged as f64 > 0.25;
-        if !snoozed && (self.consecutive_unheard >= 3 || often) {
+        if !snoozed
+            && (self.unclear_since_clear >= UNCLEAR_FOR_ANOTHER_WAY
+                || self.consecutive_unheard >= SILENT_FOR_SETUP_CARD
+                || often)
+        {
             self.card_due = true;
         }
     }
@@ -262,6 +279,7 @@ impl HearingMonitor {
         self.card_due = false;
         self.recent.clear();
         self.consecutive_unheard = 0;
+        self.unclear_since_clear = 0;
         self.snoozed_until_us = Some(now_us.wrapping_add(self.setup_card_snooze_us));
     }
 }

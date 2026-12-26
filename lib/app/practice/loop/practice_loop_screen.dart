@@ -16,7 +16,7 @@ import '../practice_audio_input.dart';
 import '../setup/setup_profile_store.dart';
 import '../setup/setup_wizard_screen.dart';
 import 'ghost_screen.dart';
-import 'hearing_hint.dart';
+import 'practice_hearing_help.dart';
 import 'practice_loop_chrome.dart';
 import 'practice_loop_controller_factory.dart';
 import 'practice_loop_frame.dart';
@@ -429,42 +429,22 @@ class _PracticeLoopScreenState extends State<PracticeLoopScreen>
     }());
   }
 
-  /// OST-078: the hint the visible setup card opened with (null while no
-  /// card shows).
-  HearingHint? _cardHint;
-
   /// OST-150: a setup stop is under way (no second wizard on a second tap).
   bool _settingUp = false;
 
-  /// OST-150: the live card's button. The run STOPS and is reset (no summary,
-  /// no result, no weekly credit), the wizard opens at its room step.
-  Future<void> _stopAndCheckSetup() async {
+  /// OST-150: the live card's buttons. The run STOPS and is reset (no summary,
+  /// no result, no weekly credit), then the wizard opens at its room step, or
+  /// the learner goes on without the microphone (O2-116 S14).
+  Future<void> _stopRun({required bool toSetup}) async {
     if (_settingUp) return;
     // Play is off for the whole stop (the microphone is still closing).
     setState(() => _settingUp = true);
     try {
       await _c.stopForSetup();
-      if (!mounted) return;
-      setState(() => _cardHint = null);
-      await _openSetup(SetupStep.room);
+      if (mounted && toSetup) await _openSetup(SetupStep.room);
     } finally {
       if (mounted) setState(() => _settingUp = false);
     }
-  }
-
-  /// OST-078: the live card names the likely cause in neutral words. OST-150:
-  /// only the two "stop here and check the setup" hints carry that button, and
-  /// not in the stage (its listening band owns the way to the setup).
-  Widget _setupCard() {
-    final hint = _cardHint ??= practiceSetupCardHint(_c);
-    return PracticeSetupCard(
-      c: _c,
-      hint: hint,
-      withSetup:
-          !widget.stageMode &&
-          hearingHintAction(hint) == HearingHintAction.openSetup,
-      onStopAndCheckSetup: () => unawaited(_stopAndCheckSetup()),
-    );
   }
 
   Future<void> _showResult() => PracticeResultFlow(
@@ -510,8 +490,6 @@ class _PracticeLoopScreenState extends State<PracticeLoopScreen>
       });
     }
     _failureSeen = failed;
-    // The card keeps the hint it opened with until it closes (no flipping).
-    if (!(_c.setupCardDue && _c.running)) _cardHint = null;
     final scroll = LayoutBuilder(
       builder: (context, box) => SingleChildScrollView(
         // Stage only: the normal screen keeps the default (primary) controller.
@@ -549,7 +527,12 @@ class _PracticeLoopScreenState extends State<PracticeLoopScreen>
                   stageMode: widget.stageMode,
                   onLadderEnabled: (v) => setState(() => _ladder.enabled = v),
                 ),
-              if (_c.setupCardDue && _c.running) _setupCard(),
+              PracticeHearingHelp(
+                c: _c,
+                course: widget.lesson.course,
+                stageMode: widget.stageMode,
+                stopRun: _stopRun,
+              ),
               PracticeStripArea.forScreen(
                 c: _c,
                 score: _score,

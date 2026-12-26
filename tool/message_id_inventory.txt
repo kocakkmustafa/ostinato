@@ -18,7 +18,7 @@ content/ui/ear-review-due.json 1
 
 content/ui/ear-weak-points.json 7
 
-content/ui/hearing-hints.json 11
+content/ui/hearing-hints.json 13
 
 content/ui/membership.json 11
 

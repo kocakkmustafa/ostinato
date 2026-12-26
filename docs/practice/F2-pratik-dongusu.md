@@ -115,8 +115,11 @@ yakalamayı durdurmaz. Native yoksa ya da çapa gelmezse pratik **sessiz
   "Bu notayı dinle" beklenen notayı cihazda sentezler (tel modeli; kayıt
   değil) ve `playCue` ile çalar; çaldığı sürece ölçüm düşük güvenlidir.
 - `HearingMonitor`: mikrofon şeridi (Sessiz / Seni duyuyorum / Duyuyorum ama
-  ayırt edemiyorum), oda tabanı ön sayımdan (medyan), üst üste 3 "duyamadım"
-  ya da 8+ notada >%25 → kurulum kartı; kapatılınca 5 dk tekrar etmez.
+  ayırt edemiyorum), oda tabanı ön sayımdan (medyan). Kart: iki belirsiz sonuç (O2-116 S14;
+  net bir sonuç sayımı baştan başlatır, sessizlik belirsiz sayılmaz), üst üste
+  3 sessiz nota ya da 8+ notada >%25 "duyamadım"; kapatılınca 5 dk tekrar
+  etmez. Kart bir neden ve bir hareket söyler, "Kendin çalış" ile mikrofon
+  kapanır ve hiçbir sonuç yazılmaz.
 - `practice_session_controller.dart`: çal+dinle yakalama, metronom akışı,
   çapa (1,2 sn içinde gelmezse sessiz ızgara), taşıyıcı, analiz kuyruğu
   (üretimde `Isolate.run`), rota/saat değişiminde tur iptal

@@ -231,9 +231,9 @@ void main() {
             tag == 'en' ? copy.$1 : copy.$2,
             reason: '$tag ${s.hint}',
           );
-          // No dead button: "close" always; OST-150's one text button only on
-          // the two hints whose text says "stop here and check the setup"
-          // (it stops the run and opens the setup; see
+          // No dead button: "close" and the way to own practice always
+          // (O2-116 S14); OST-150's button only on the two hints the setup
+          // helps with (it stops the run and opens the setup; see
           // ost_150_ses_kontrolu_eylemi_test.dart). No other kind of button.
           expect(
             find.descendant(of: _card, matching: find.byType(IconButton)),
@@ -243,9 +243,10 @@ void main() {
               hearingHintAction(s.hint) == HearingHintAction.openSetup;
           expect(
             find.descendant(of: _card, matching: find.byType(TextButton)),
-            withSetup ? findsOneWidget : findsNothing,
+            withSetup ? findsNWidgets(2) : findsOneWidget,
             reason: '$tag ${s.hint}',
           );
+          expect(find.byKey(const Key('practice-hint-own')), findsOneWidget);
           expect(
             find.descendant(
               of: _card,

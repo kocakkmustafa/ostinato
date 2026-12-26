@@ -136,7 +136,16 @@ class _PracticeWaitHelpState extends State<PracticeWaitHelp> {
   }
 }
 
-/// OST-078 / OST-150: the live card naming the likely cause. View only.
+/// A text button on a card of the practice screen.
+final ButtonStyle practiceCardButton = TextButton.styleFrom(
+  minimumSize: const Size(48, 48),
+  padding: const EdgeInsets.symmetric(horizontal: OstinatoSpace.sm),
+);
+
+/// OST-078 / OST-150: the live card: the likely cause with one action, and the
+/// way to own practice (O2-116 S14). OST-150: only the hints that ask for the
+/// setup carry its button, and not in the stage (its listening band owns the
+/// way to the setup). View only.
 class PracticeSetupCard extends StatelessWidget {
   const PracticeSetupCard({
     super.key,
@@ -144,12 +153,13 @@ class PracticeSetupCard extends StatelessWidget {
     required this.hint,
     required this.withSetup,
     required this.onStopAndCheckSetup,
+    required this.onPractiseOwn,
   });
 
   final PracticeSessionController c;
   final HearingHint hint;
   final bool withSetup;
-  final VoidCallback onStopAndCheckSetup;
+  final VoidCallback onStopAndCheckSetup, onPractiseOwn;
 
   @override
   Widget build(BuildContext context) {
@@ -182,17 +192,18 @@ class PracticeSetupCard extends StatelessWidget {
                   if (withSetup)
                     TextButton(
                       key: const Key('practice-hint-setup'),
-                      style: TextButton.styleFrom(
-                        minimumSize: const Size(48, 48),
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: OstinatoSpace.sm,
-                        ),
-                      ),
+                      style: practiceCardButton,
                       onPressed: () => onStopAndCheckSetup(),
                       child: Text(
                         uiText(context, HearingHintCopy.stopAndCheckSetup),
                       ),
                     ),
+                  TextButton(
+                    key: const Key('practice-hint-own'),
+                    style: practiceCardButton,
+                    onPressed: onPractiseOwn,
+                    child: Text(uiText(context, HearingHintCopy.ownPractice)),
+                  ),
                 ],
               ),
             ),
