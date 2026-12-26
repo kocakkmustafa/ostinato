@@ -20,7 +20,7 @@ A session never does alone: delete live data, read or write a secret, press anyt
 | Level | Meaning | Examples in this app | Target reaction |
 |---|---|---|---|
 | S1 | Money, accounts, children's data or every user is affected | Every new purchase fails verification; a secret is public; a child can pass the consent gate; sign-in fails for everyone | Tell the founder at once; contain first |
-| S2 | A feature or a group of users is broken, there is a workaround | Parental-consent mail does not send (flag off today, see 3.5); one store only; password recovery link fails | Founder told the same day |
+| S2 | A feature or a group of users is broken, there is a workaround | Parental-consent mail does not send (3.5); one store only; password recovery link fails | Founder told the same day |
 | S3 | Wrong content or text, no data or money risk | A wrong note in one lesson; a dead support link | Fix in the next normal release |
 
 No response time is promised: nobody watches. "Target reaction" is what to do when someone notices.
@@ -69,8 +69,8 @@ Common read-only first checks for every type:
 - Record: migration name, what broke, fix migration name, whether data was lost.
 
 ### 3.5 Parental-consent mail not sending
-- Today: `ostinatoParentalConsentEnabled` is `false` (`lib/app/ostinato_release_policy.dart`), so the app makes no consent request and an under-13 sign-up stays blocked. This incident can only occur after the founder opens that flag.
-- Shows up (when open): the parent says no mail came; the function answers 503 `mail_unavailable` (`core:supabase/functions/motion-parental-consent/index.ts`) and logs `motion_consent_mail_failed` with the missing variable name, never a value.
+- Today: `ostinatoParentalConsentEnabled` is `false` (`lib/app/ostinato_release_policy.dart`), so an under-13 sign-up stays blocked and sends no request. The flag concerns only children under 13: an account from 13 up to the age of its country already asks a parent by mail, so this incident can occur today.
+- Shows up: the parent says no mail came; the function answers 503 `mail_unavailable` (`core:supabase/functions/motion-parental-consent/index.ts`) and logs `motion_consent_mail_failed` with the missing variable name, never a value.
 - First checks: the function logs (founder, dashboard) for that event; the issue text names the missing key, for example `missing:MOTION_SMTP_HOST` (`core:supabase/functions/_shared/motion_smtp.ts:113-116`). Limits may answer 429 `too_soon` or `daily_limit` instead.
 - Containment: the founder sets the flag back by a new build only; there is no remote switch. The gate fails closed, so a child is not let in when mail fails.
 - Fix path: the founder corrects the SMTP secrets in the dashboard; no code change is needed for a missing secret.
@@ -123,13 +123,13 @@ python3 tools/live_update/live_update.py functions <name ...> --root <checkout o
 
    The last line is the dry run: names, number of files, gateway check, version now. Without `--root` the checkout of the tool itself goes up.
 4. The same line with `--go` at the end. The founder types `UPDATE`.
-5. Session, read back: `check` shows a version one higher; then for each name
+5. Session, read back: `check` should show a version one higher (not yet seen at the real provider); then for each name
 
 ```
 curl -s -w '\n%{http_code}\n' -X POST -H 'Content-Type: application/json' -d '{}' https://$MOTION_LIVE_REF.supabase.co/functions/v1/<name>
 ```
 
-   The right answers stand in the table of 3.11. `check` shows that the function is there. A 401 from a function marked "yes" comes from the gateway: it tests neither the function nor its keys. Only the look on a phone tests the keys (signed in, membership page).
+   The right answers stand in the table of 3.11. `check` shows that the function is there. A 401 from a function marked "yes" comes from the gateway: it tests neither the function nor its keys. The look on a phone (signed in, membership page) tests the keys of `motion-check-membership` only; for the others they stay not verified until somebody uses them.
 6. Founder deletes the access key. Session writes the record (3.9) with source commit and versions before and after.
 
 Several functions go up in the order in which they are named. All five that touch purchases and accounts go back in this order: `motion-verify-purchase`, `motion-check-membership`, `motion-store-notifications`, `motion-offer-eligibility`, `motion-delete-account`. `motion-parental-consent` always goes alone. "FAILED" or no answer in the middle: `check`, compare the versions with those before, then the same command with only the names that are not in yet.

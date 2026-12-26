@@ -2,7 +2,7 @@
 
 PROPOSED. The founder decides the percentages, the hold times and the dates. Nothing here is agreed, scheduled or promised. The public store release of 2.0 is the founder's own decision (internal record); this plan is only the shape to use once he decides.
 
-Written 2026-12-16 by one AI session from files at app `main` `aec50ee2`; sections 1, 2, 4 and 7 read again 2026-12-26 at `253f0531`. No store panel and no live system was read. Store behaviour described below (phased release, staged rollout, halting) is general store behaviour and is marked "confirm in the panel": it was not checked against the current panels.
+Written 2026-12-16 by one AI session from files at app `main` `aec50ee2`; sections 1, 2, 4, 5 and 7 read again 2026-12-26 at `253f0531`. No store panel and no live system was read. Store behaviour described below (phased release, staged rollout, halting) is general store behaviour and is marked "confirm in the panel": it was not checked against the current panels.
 
 ## 1. Starting point
 
@@ -72,7 +72,7 @@ Measurable only where a source exists. Thresholds are the founder's: he writes t
 | A child's account opened without the parent's approval | user report; the monthly count of accounts without approval once its schedule is switched on (off today) | the first credible case halts; as above |
 | Wrong or unsafe lesson content found | user report | halts widening until the fix path in `docs/operations/INCIDENT-RUNBOOK.md` 3.7 is decided |
 
-For a leak and a mixed-up account halting is not enough: treat them as S1, tell the founder at once, and if a server change caused it go back by runbook 3.10.
+The first four rows on people (a leak, a mixed-up account, a wrong charge, a child's account) are S1: tell the founder at once. Halting the store does not stop the server. If a function caused it, go back by runbook 3.10; if a migration caused it there is no way back: runbook 3.4.
 
 Missing measurements, stated plainly: in-app crash counts, purchase-verification error counts, sign-in error counts and backend uptime. Each is unmeasurable until the matching tool exists (crash sending approved and enabled; a log line in the verify-purchase failure path; an uptime check). This plan does not pretend otherwise.
 
