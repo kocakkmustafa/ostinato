@@ -15,20 +15,20 @@ Every English voice and piano lesson was read from beginning to end as a learner
 
 ## What was repaired
 
-- **398 places in 246 lessons.** 241 stand in texts that a screen shows. 157 stand in "common errors", "make it easier" and pass rules that no screen shows today.
-- They lead to 345 different text pairs (English with Turkish).
+- **402 places in 246 lessons.** 245 stand in texts that a screen shows. 157 stand in "common errors", "make it easier" and pass rules that no screen shows today.
+- They lead to 348 different text pairs (English with Turkish).
 
 | Part | shown | not shown |
 |---|---|---|
-| Voice level 1 | 19 | 27 |
-| Voice level 2 | 29 | 46 |
-| Voice level 3 | 32 | 31 |
+| Voice level 1 | 20 | 27 |
+| Voice level 2 | 30 | 46 |
+| Voice level 3 | 33 | 31 |
 | Voice level 4 | 72 | 28 |
 | Piano level 1 | 25 | 5 |
-| Piano level 2 | 32 | 9 |
+| Piano level 2 | 33 | 9 |
 | Piano level 3 | 32 | 11 |
 
-Where the repaired texts stand: an explanation 141, a common error 127, the task 56, the own check 35, the easier way 16, the pass rule 15, the goal 8.
+Where the repaired texts stand: an explanation 145, a common error 127, the task 56, the own check 35, the easier way 16, the pass rule 15, the goal 8.
 
 The kinds that ran through the courses:
 - A piano text sent the learner to a staff or a sign, but the page gives the notes by name.
@@ -44,23 +44,37 @@ One fault in the app: six lessons count their tempo in dotted quarters and say s
 
 ## The languages
 
-| Language | texts written | read by a second reader | corrected | of these in meaning |
-|---|---|---|---|---|
-| tr | 345 | 345 | 6 | 2 |
-| ar | 342 | 345 | 6 | 3 |
-| de | 342 | 345 | 7 | 1 |
-| es-419 | 342 | 345 | 3 | 2 |
-| fr | 342 | 345 | 8 | 0 |
-| hi | 342 | 345 | 2 | 0 |
-| id | 342 | 345 | 5 | 4 |
-| it | 342 | 345 | 7 | 0 |
-| ja | 342 | 345 | 9 | 5 |
-| ko | 342 | 345 | 6 | 0 |
-| pl | 342 | 345 | 10 | 1 |
-| pt-BR | 342 | 345 | 2 | 1 |
-| zh-Hans | 342 | 345 | 7 | 1 |
+| Language | new texts in the catalog | of these the earlier wording, kept because it still fits | read by a second reader | corrected | of these in meaning |
+|---|---|---|---|---|---|
+| tr | 345 | 40 | 345 | 6 | 2 |
+| ar | 345 | 38 | 345 | 6 | 3 |
+| de | 345 | 38 | 345 | 7 | 1 |
+| es-419 | 345 | 40 | 345 | 3 | 2 |
+| fr | 345 | 35 | 345 | 8 | 0 |
+| hi | 345 | 40 | 345 | 2 | 0 |
+| id | 345 | 39 | 345 | 5 | 4 |
+| it | 345 | 40 | 345 | 7 | 0 |
+| ja | 345 | 41 | 345 | 9 | 5 |
+| ko | 345 | 40 | 345 | 6 | 0 |
+| pl | 345 | 39 | 345 | 10 | 1 |
+| pt-BR | 345 | 40 | 345 | 2 | 1 |
+| zh-Hans | 345 | 33 | 345 | 7 | 1 |
 
 The second reader of a language read all changed texts beside the English.
+
+## The last look at the finished change
+
+Two fresh reviewers read the finished change on their own, without the reasons behind it.
+
+- The first looked at the truth of the English and Turkish texts, at safety and at the code. It named four faults in the texts, all four repaired:
+  - `voc-s3-m12-09` and `voc-s4-m18-05`: our own repair had narrowed the advice to leave out what is too high. It covers every note and phrase again.
+  - `pno-s2-m08-11`: an explanation still named a run that the repaired task no longer has.
+  - The level tests of voice 1, 2 and 3 still said "the test ends without a result", although passed parts are kept. Only level 4 had been repaired.
+- The second looked at the 12 other languages, the message ids and this record. It found no wrong, softened or missing translation. Numbers, notes and tempos were compared by script in all new texts; 58 to 100 texts per language were also read. It corrected this record: a part of the texts keeps its earlier wording (column in the table above).
+- The five texts repaired after that were read once more by a third reader in all 12 languages: four corrections (Hindi one of meaning; Arabic, Spanish and Portuguese wording). They are not in the table above.
+- One name was changed after the second reader in Chinese (four texts), so that it is written as in the rest of the course.
+
+**Left open, found by both:** only the tempo line of the lesson page prints the dotted quarter. The practice page, the result, the list of lessons and the path still print a plain quarter note with the right number for the same six lessons. The number and the sound are right; the sign is not.
 
 ## Limits, stated honestly
 
@@ -182,7 +196,7 @@ The texts themselves are in the commits of this branch.
 - `pno-s2-m08-05`: selfCheck.3
 - `pno-s2-m08-09`: explanation.2, explanation.3
 - `pno-s2-m08-10`: explanation.1
-- `pno-s2-m08-11`: commonErrors.0.fix, explanation.1, practice.task
+- `pno-s2-m08-11`: commonErrors.0.fix, explanation.1, explanation.3, practice.task
 - `pno-s2-m08-12`: explanation.1, selfCheck.3
 - `pno-s2-m08-13`: explanation.1
 - `pno-s2-m09-01`: goal, practice.task
@@ -246,7 +260,7 @@ The texts themselves are in the commits of this branch.
 - `voc-s1-m04-04`: commonErrors.1.fix, selfCheck.1
 - `voc-s1-m04-06`: commonErrors.1.fix, goal
 - `voc-s1-m04-08`: explanation.0
-- `voc-s1-test`: adaptation
+- `voc-s1-test`: adaptation, explanation.4
 - `voc-s2-m05-01`: commonErrors.0.error, commonErrors.0.fix, explanation.0, explanation.1
 - `voc-s2-m05-02`: commonErrors.0.error, practice.task
 - `voc-s2-m05-03`: commonErrors.0.error, commonErrors.1.error, explanation.2, explanation.4
@@ -287,7 +301,7 @@ The texts themselves are in the commits of this branch.
 - `voc-s2-m09-12`: practice.task
 - `voc-s2-m09-13`: commonErrors.0.fix, commonErrors.1.fix, explanation.0
 - `voc-s2-m09-15`: commonErrors.1.fix
-- `voc-s2-test`: adaptation, practice.task
+- `voc-s2-test`: adaptation, explanation.4, practice.task
 - `voc-s3-m10-02`: explanation.0
 - `voc-s3-m10-03`: explanation.0
 - `voc-s3-m10-07`: explanation.0
@@ -325,7 +339,7 @@ The texts themselves are in the commits of this branch.
 - `voc-s3-m14-08`: explanation.1, practice.task
 - `voc-s3-m14-09`: commonErrors.1.fix, explanation.1, explanation.3, practice.task
 - `voc-s3-m14-12`: explanation.3, explanation.5
-- `voc-s3-test`: adaptation
+- `voc-s3-test`: adaptation, explanation.4
 - `voc-s4-m15-02`: commonErrors.1.error, explanation.2, practice.pass.text
 - `voc-s4-m15-03`: commonErrors.0.error
 - `voc-s4-m15-04`: commonErrors.2.error
