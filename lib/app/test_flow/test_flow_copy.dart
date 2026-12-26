@@ -24,6 +24,17 @@ abstract final class TestFlowCopy {
     'This test runs part by part. You play or clap each part and the app judges it. The page of each part shows what the app uses for that.',
     'Bu test bölüm bölüm ilerler. Her bölümü çalar ya da alkışlarsın, uygulama değerlendirir. Bunun için neyi kullandığını her bölümün sayfası gösterir.',
   );
+
+  /// O2-116 P3: a test whose parts the learner checks; on the lesson page and
+  /// above the parts.
+  static const UiCopy own = (
+    'This test runs part by part. You check your playing yourself; the app does not measure it. Finished parts are kept on this phone, so later you only do the rest.',
+    'Bu test bölüm bölüm ilerler. Çaldığını kendin kontrol edersin; uygulama ölçmez. Bitirdiğin bölümler bu telefonda saklanır, sonra yalnız kalanları yaparsın.',
+  );
+  static const UiCopy ownProgress = (
+    'Parts done: {v0} of {v1}',
+    'Biten bölüm: {v0} / {v1}',
+  );
   static const UiCopy open = (
     'Take the test part by part',
     'Testi bölüm bölüm yap',
@@ -80,6 +91,8 @@ abstract final class TestFlowCopy {
     banner,
     bannerPlayed,
     bannerAnswers,
+    own,
+    ownProgress,
     open,
     continueWith,
     partPassed,

@@ -222,6 +222,13 @@ const _keyLine = {
   'bars': 8,
   'derivedFrom': 'five fingers',
 };
+final _ownPart = <String, Object?>{
+  'title': _t('part'),
+  'kind': 'selfCheck',
+  'required': false,
+  'source': 'task',
+  'items': _many(1),
+};
 const _clapBlock = {
   'values': ['quarter', 'eighthPair'],
   'bars': 2,
@@ -727,6 +734,23 @@ List<Json> buildLessonCases(Json bases) {
     <String, Object>{},
     <Object>[],
     [1],
+    // O2-116 P3: every part the learner's own check, also with questions; a
+    // part somebody judges among them needs to be required.
+    [_ownPart, _ownPart],
+    [
+      _ownPart,
+      {..._ownPart, 'drill': _drill8},
+    ],
+    for (final required in [false, true])
+      [
+        _ownPart,
+        {..._ownPart, 'kind': 'drill', 'drill': _drill8, 'required': required}
+          ..remove('items'),
+      ],
+    [
+      _ownPart,
+      {..._ownPart, 'clap': _clapBlock},
+    ],
   ]);
   values('plain', sections, ['x', <Object>[]]);
   for (var i = 0; i < 6; i++) {

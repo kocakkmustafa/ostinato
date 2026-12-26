@@ -3,6 +3,8 @@
 "locale":"id",
 "messages":{
 "7a54c80e4d1a537e":"Satu birama untuk dimainkan lagi",
+"b4ea323c32effbf0":"Tes ini berjalan bagian demi bagian. Permainanmu kamu periksa sendiri; aplikasi tidak mengukurnya. Bagian yang selesai disimpan di ponsel ini, jadi nanti kamu hanya mengerjakan sisanya.",
+"961ef1b9c9c6eba1":"Bagian selesai: {v0} dari {v1}",
 "ceb931ca3202cc99":"Target: birama {v0} pada {v1}",
 "2bb5ecca5e17a374":"Target: birama {v0}, dengan tempomu sendiri",
 "b199d1c0c970aa78":"Dengan bantuan",

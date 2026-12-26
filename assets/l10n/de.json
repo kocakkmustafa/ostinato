@@ -3,6 +3,8 @@
 "locale":"de",
 "messages":{
 "7a54c80e4d1a537e":"Ein Takt zum Wiederspielen",
+"b4ea323c32effbf0":"Dieser Test läuft Teil für Teil. Dein Spiel prüfst du selbst; die App misst es nicht. Fertige Teile bleiben auf diesem Telefon gespeichert, später machst du nur den Rest.",
+"961ef1b9c9c6eba1":"Fertige Teile: {v0} von {v1}",
 "ceb931ca3202cc99":"Ziel: Takt {v0} bei {v1}",
 "2bb5ecca5e17a374":"Ziel: Takt {v0}, in deinem eigenen Tempo",
 "b199d1c0c970aa78":"Mit Hilfe",

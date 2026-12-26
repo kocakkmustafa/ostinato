@@ -670,6 +670,42 @@ void main() {
 
 /// Kind (`?` = not required) and task of each part, by index.
 const _pinnedParts = <String, List<String>>{
+  // O2-116 P3: every part of the five guitar tests is the learner's own check.
+  'gtr-s1-test': [
+    'selfCheck? Tuning',
+    'selfCheck? Single notes',
+    'selfCheck? Chords',
+    'selfCheck? Changes and rhythm',
+    'selfCheck? Open strings by ear',
+  ],
+  'gtr-s2-test': [
+    'selfCheck? Change speed',
+    'selfCheck? Accompaniment',
+    'selfCheck? Technique',
+    'selfCheck? Reading',
+    'selfCheck? Motifs by ear',
+  ],
+  'gtr-s3-test': [
+    'selfCheck? Riff',
+    'selfCheck? Pentatonic',
+    'selfCheck? Fingerstyle',
+    'selfCheck? Blues',
+    'selfCheck? Harmony',
+  ],
+  'gtr-s4-test-a': [
+    'selfCheck? Barre',
+    'selfCheck? Scale',
+    'selfCheck? Reading',
+    'selfCheck? Travis',
+    'selfCheck? Study',
+  ],
+  'gtr-s4-test-b': [
+    'selfCheck? Barre',
+    'selfCheck? Scale',
+    'selfCheck? Reading',
+    'selfCheck? Bends',
+    'selfCheck? Solo',
+  ],
   'ear-s1-test': [
     'clap Pulse: 8 claps at ♩=60, 80 and 100',
     'clap Pulse: a new four-bar rhythm at ♩=70',

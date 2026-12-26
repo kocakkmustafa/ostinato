@@ -3,6 +3,8 @@
 "locale":"pl",
 "messages":{
 "7a54c80e4d1a537e":"Jeden takt do zagrania ponownie",
+"b4ea323c32effbf0":"Ten test idzie część po części. Swoją grę sprawdzasz samodzielnie; aplikacja jej nie mierzy. Ukończone części zostają na tym telefonie, więc później robisz tylko resztę.",
+"961ef1b9c9c6eba1":"Ukończone części: {v0} z {v1}",
 "ceb931ca3202cc99":"Cel: takt {v0} w tempie {v1}",
 "2bb5ecca5e17a374":"Cel: takt {v0}, we własnym tempie",
 "b199d1c0c970aa78":"Z pomocą",

@@ -3,6 +3,8 @@
 "locale":"it",
 "messages":{
 "7a54c80e4d1a537e":"Una battuta da risuonare",
+"b4ea323c32effbf0":"Questo test procede parte per parte. Quello che suoni lo controlli tu; l'app non lo misura. Le parti finite restano su questo telefono, così poi fai solo il resto.",
+"961ef1b9c9c6eba1":"Parti fatte: {v0} di {v1}",
 "ceb931ca3202cc99":"Obiettivo: battuta {v0} a {v1}",
 "2bb5ecca5e17a374":"Obiettivo: battuta {v0}, al tuo ritmo",
 "b199d1c0c970aa78":"Con aiuto",

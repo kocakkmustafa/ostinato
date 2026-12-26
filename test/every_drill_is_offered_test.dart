@@ -62,9 +62,11 @@ void main() {
             V1Lesson.fromJson(jsonDecode(f.readAsStringSync())),
       ], course: course).lessons,
   ];
+  bool inParts(V1CourseLesson l) =>
+      l.lesson.practice.sections.any((part) => part.drill != null);
   final withDrill = [
     for (final l in lessons)
-      if (l.lesson.practice.anyDrill != null) l,
+      if (l.lesson.practice.anyDrill != null || inParts(l)) l,
   ];
 
   setUpAll(() async {
@@ -140,8 +142,12 @@ void main() {
 
   test('the drills that do not finish their lesson are these two', () {
     expect({
-      for (final l in withDrill)
-        if (isPartDrill(l.lesson.practice.anyDrill!)) l.id,
+      for (final l in lessons)
+        for (final d in [
+          l.lesson.practice.anyDrill,
+          for (final part in l.lesson.practice.sections) part.drill,
+        ].nonNulls)
+          if (isPartDrill(d)) l.id,
     }, _partOfATest);
     expect({
       for (final l in withDrill)

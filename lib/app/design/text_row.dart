@@ -139,3 +139,39 @@ Widget textSwitchTile(
     ),
   );
 }
+
+/// A [CheckboxListTile] whose words keep the width: with [hugeText] the box
+/// stands under them. One control for a screen reader either way.
+Widget textCheckTile(
+  BuildContext context, {
+  Key? key,
+  required Widget title,
+  required bool value,
+  required ValueChanged<bool> onChanged,
+}) {
+  if (!hugeText(context)) {
+    return CheckboxListTile(
+      key: key,
+      title: title,
+      value: value,
+      onChanged: (v) => onChanged(v ?? false),
+    );
+  }
+  return MergeSemantics(
+    key: key,
+    child: ListTile(
+      contentPadding: const EdgeInsets.symmetric(horizontal: OstinatoSpace.sm),
+      title: title,
+      subtitle: ExcludeFocus(
+        child: Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: Checkbox(
+            value: value,
+            onChanged: (v) => onChanged(v ?? false),
+          ),
+        ),
+      ),
+      onTap: () => onChanged(!value),
+    ),
+  );
+}

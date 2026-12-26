@@ -11,16 +11,16 @@
       "tr": "Test beş bölümden oluşur. Her bölümü kendin kontrol edersin."
     },
     {
-      "en": "Part 1, change speed: three chord pairs, 60 seconds each. Part 2, accompaniment: an original 16-bar chart with a 'D-DU-UDU' section and a 3/4 section at ♩=80.",
-      "tr": "1. bölüm, geçiş hızı: üç akor çifti, her biri 60 saniye. 2. bölüm, eşlik: 'D-DU-UDU' bölümü ve 3/4 bölümü olan özgün 16 ölçülük çizelge, ♩=80."
+      "en": "Part 1, change speed: three chord pairs, 60 seconds each. Part 2, accompaniment: 16 bars at ♩=80. Bars 1–8: 'D-DU-UDU' in 4/4 on G, Em, C and D, one bar each, played twice. Bars 9–16: 3/4 on C, C, G, G, C, C, G, C, one bar each, with the bass on beat 1 and down-up on beats 2 and 3.",
+      "tr": "1. bölüm, geçiş hızı: üç akor çifti, her biri 60 saniye. 2. bölüm, eşlik: ♩=80'de 16 ölçü. 1–8. ölçüler: 4/4'te 'D-DU-UDU'; G, Em, C ve D, her birine bir ölçü, iki kez. 9–16. ölçüler: 3/4'te C, C, G, G, C, C, G, C, her birine bir ölçü; 1. vuruşta bas, 2. ve 3. vuruşta aşağı-yukarı."
     },
     {
       "en": "Part 3, technique: chromatic frets 1–4 across six strings, up and down, in eighth notes at ♩=80.",
       "tr": "3. bölüm, teknik: 1–4. perdelerde altı telde kromatik çıkış-iniş, sekizliklerle, ♩=80."
     },
     {
-      "en": "Part 4, reading: a new eight-bar TAB line with a C major or G major passage at ♩=76. Part 5, by ear: play back 3 motifs, up to 3 tries each.",
-      "tr": "4. bölüm, okuma: Do majör ya da Sol majör pasajlı yeni bir sekiz ölçülük tab dizisi, ♩=76. 5. bölüm, kulaktan: 3 motifi geri çal, her biri için en fazla 3 deneme."
+      "en": "Part 4, reading: an eight-bar TAB line you have not played, with a C major or G major passage, at ♩=76. The app does not show one: take it from a book or another TAB source. Part 5, by ear: play back 3 motifs, up to 3 tries each.",
+      "tr": "4. bölüm, okuma: daha önce çalmadığın, Do majör ya da Sol majör pasajlı sekiz ölçülük bir TAB dizisi, ♩=76. Uygulama bunu göstermez: bir kitaptan ya da başka bir TAB kaynağından al. 5. bölüm, kulaktan: 3 motifi geri çal, her biri için en fazla 3 deneme."
     },
     {
       "en": "For every attempt, choose new chord pairs for part 1, a new line for part 4 and new motifs for part 5. The other parts stay the same.",
@@ -42,6 +42,85 @@
       "en": "Complete five parts. 1 Change speed: three chord pairs, 60 seconds each. 2 Accompaniment: 16 bars at ♩=80, 'D-DU-UDU' then a 3/4 section. 3 Technique: chromatic frets 1–4, six strings up and down, eighths at ♩=80. 4 Reading: a new eight-bar line at ♩=76. 5 By ear: 3 motifs, up to 3 tries each.",
       "tr": "Beş bölümü tamamla. 1 Geçiş hızı: üç akor çifti, her biri 60 saniye. 2 Eşlik: ♩=80'de 16 ölçü, önce 'D-DU-UDU' sonra 3/4 bölümü. 3 Teknik: 1–4. perdelerde kromatik, altı telde çıkış-iniş, ♩=80'de sekizlik. 4 Okuma: ♩=76'da yeni bir sekiz ölçülük dizi. 5 Kulaktan: 3 motif, her biri için en fazla 3 deneme."
     },
+    "sections": [
+      {
+        "goBack": ["gtr-s2-m05-13"],
+        "title": { "en": "Change speed", "tr": "Geçiş hızı" },
+        "kind": "selfCheck",
+        "required": false,
+        "items": [
+          {
+            "en": "With each of three chord pairs I made at least 20 changes in 60 seconds.",
+            "tr": "Üç akor çiftinin her birinde 60 saniyede en az 20 geçiş yaptım."
+          }
+        ],
+        "source": "Görev metni, bölüm 1: \"three chord pairs, 60 seconds each\" (kendi kontrolü)."
+      },
+      {
+        "goBack": ["gtr-s2-m06-13"],
+        "title": { "en": "Accompaniment", "tr": "Eşlik" },
+        "kind": "selfCheck",
+        "required": false,
+        "items": [
+          {
+            "en": "I played all 16 bars at ♩=80: 8 bars in 4/4, then 8 bars in 3/4.",
+            "tr": "16 ölçünün hepsini ♩=80'de çaldım: 4/4'te 8 ölçü, sonra 3/4'te 8 ölçü."
+          },
+          {
+            "en": "At least 80% of the chords were complete and at least 80% of the strums were on time.",
+            "tr": "Akorların en az %80'i tamdı, vuruşların en az %80'i zamanındaydı."
+          }
+        ],
+        "source": "Görev metni, bölüm 2: \"16 bars at ♩=80, 'D-DU-UDU' then a 3/4 section\" (kendi kontrolü)."
+      },
+      {
+        "goBack": ["gtr-s2-m08-10"],
+        "title": { "en": "Technique", "tr": "Teknik" },
+        "kind": "selfCheck",
+        "required": false,
+        "items": [
+          {
+            "en": "I played frets 1–4 across six strings, up and down, in eighth notes at ♩=80.",
+            "tr": "1–4. perdeleri altı telde çıkıp inerek sekizliklerle ♩=80'de çaldım."
+          },
+          {
+            "en": "At least 85% of the notes were right and at least 80% were on time.",
+            "tr": "Notaların en az %85'i doğruydu, en az %80'i zamanındaydı."
+          }
+        ],
+        "source": "Görev metni, bölüm 3: \"chromatic frets 1–4, six strings up and down, eighths at ♩=80\" (kendi kontrolü)."
+      },
+      {
+        "goBack": ["gtr-s2-m09-13"],
+        "title": { "en": "Reading", "tr": "Okuma" },
+        "kind": "selfCheck",
+        "required": false,
+        "items": [
+          {
+            "en": "I played a new eight-bar TAB line at ♩=76.",
+            "tr": "Yeni bir sekiz ölçülük TAB dizisini ♩=76'da çaldım."
+          },
+          {
+            "en": "At least 85% of the notes were right and at least 80% were on time.",
+            "tr": "Notaların en az %85'i doğruydu, en az %80'i zamanındaydı."
+          }
+        ],
+        "source": "Görev metni, bölüm 4: \"a new eight-bar line at ♩=76\" (kendi kontrolü)."
+      },
+      {
+        "goBack": ["gtr-s2-m09-08"],
+        "title": { "en": "Motifs by ear", "tr": "Kulaktan motifler" },
+        "kind": "selfCheck",
+        "required": false,
+        "items": [
+          {
+            "en": "I played back at least 2 of 3 motifs, each within 3 tries.",
+            "tr": "3 motifin en az 2'sini, her birini en fazla 3 denemede geri çaldım."
+          }
+        ],
+        "source": "Görev metni, bölüm 5: \"3 motifs, up to 3 tries each\" (kendi kontrolü)."
+      }
+    ],
     "pass": {
       "levelDefault": false,
       "text": {
@@ -64,8 +143,8 @@
       "fix": { "en": "Keep the strumming hand moving through the change; land the new chord on beat 1 even if a string is missing.", "tr": "Geçiş sırasında sağ eli durdurma; bir tel eksik olsa bile yeni akoru 1. vuruşa yerleştir." }
     },
     {
-      "error": { "en": "The sound did not come through clearly.", "tr": "Ses net duyulmadı." },
-      "fix": { "en": "Find a quieter spot, keep the phone close and use headphones for the click.", "tr": "Daha sessiz bir yer bul, telefonu yakın tut ve klik için kulaklık kullan." }
+      "error": { "en": "Correct, but a note buzzed or was not heard.", "tr": "Doğru, ama bir nota vızıldadı ya da duyulmadı." },
+      "fix": { "en": "Pluck the notes of that place one by one and press each finger close to its fret. Then play the passage again slowly.", "tr": "O yerin notalarını tek tek çek ve her parmağı perdesine yakın bas. Sonra pasajı yavaşça yeniden çal." }
     }
   ],
   "adaptation": {

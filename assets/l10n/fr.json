@@ -3,6 +3,8 @@
 "locale":"fr",
 "messages":{
 "7a54c80e4d1a537e":"Une mesure à rejouer",
+"b4ea323c32effbf0":"Ce test avance partie par partie. Tu vérifies toi-même ton jeu ; l'appli ne le mesure pas. Les parties terminées restent sur ce téléphone, tu n'as donc plus qu'à faire le reste plus tard.",
+"961ef1b9c9c6eba1":"Parties faites : {v0} sur {v1}",
 "ceb931ca3202cc99":"Objectif : mesure {v0} à {v1}",
 "2bb5ecca5e17a374":"Objectif : mesure {v0}, à ton rythme",
 "b199d1c0c970aa78":"Avec aide",

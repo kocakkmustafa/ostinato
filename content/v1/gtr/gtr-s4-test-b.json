@@ -23,8 +23,8 @@
       "tr": "4. bölüm, bend'ler: yarım ve tam ses 6 bend, ikisi ön bend. 5. bölüm, solo: bend, legato ve iki pentatonik kutu içeren yeni bir 24 ölçülük lead, ♩=84."
     },
     {
-      "en": "For every attempt, choose a new line for part 3 and a new solo for part 5. The other parts stay the same. Run the mic test from the first electric lesson again if you change your setup.",
-      "tr": "Her deneme için 3. bölüme yeni bir dizi, 5. bölüme yeni bir solo seç. Diğer bölümler aynı kalır. Kurulumunu değiştirirsen ilk elektro dersindeki mikrofon testini yeniden yap."
+      "en": "For every attempt, choose a new line for part 3 and a new solo for part 5. For part 5 you can make your own from licks you know: 24 bars in A minor pentatonic with bends, legato and both boxes. The other parts stay the same.",
+      "tr": "Her deneme için 3. bölüme yeni bir dizi, 5. bölüme yeni bir solo seç. 5. bölüm için bildiğin lick'lerden kendi solonu yapabilirsin: La minör pentatonikte bend, legato ve iki kutuyla 24 ölçü. Diğer bölümler aynı kalır."
     }
   ],
   "referenceAudio": {
@@ -39,9 +39,96 @@
     "measurement": ["M!"],
     "engineSteps": ["A2", "A3", "A4", "A5"],
     "task": {
-      "en": "Complete five parts. 1 Barre: 16 bars of E-shape and A-shape chords at ♩=80. 2 Scale: G major two octaves, eighths at ♩=80, plus a sequence in thirds. 3 Reading: a new eight-bar line at ♩=66. 4 Bends: 6 bends, two of them pre-bends. 5 Solo: a new 24-bar lead at ♩=84.",
-      "tr": "Beş bölümü tamamla. 1 Barre: ♩=80'de E- ve A-şekli akorlarla 16 ölçü. 2 Gam: Sol majör iki oktav, ♩=80'de sekizlik, artı üçlü sekans. 3 Okuma: ♩=66'da yeni bir sekiz ölçülük dizi. 4 Bend'ler: ikisi ön bend olan 6 bend. 5 Solo: ♩=84'te yeni bir 24 ölçülük lead."
+      "en": "Complete five parts. 1 Barre: the 16 bars of E-shape and A-shape chords from the A-shape checkpoint, at ♩=80. 2 Scale: G major two octaves, eighths at ♩=80, plus a sequence in thirds. 3 Reading: a new eight-bar line at ♩=66. 4 Bends: half steps at string 3, fret 4 and string 2, fret 5; whole steps at string 3, fret 7 and string 2, fret 8; then pre-bends at string 3, fret 4 (half step) and string 3, fret 7 (whole step). 5 Solo: a new 24-bar lead at ♩=84.",
+      "tr": "Beş bölümü tamamla. 1 Barre: A-şekli geçiş dersindeki E- ve A-şekli akorlarla 16 ölçü, ♩=80. 2 Gam: Sol majör iki oktav, ♩=80'de sekizlik, artı üçlü sekans. 3 Okuma: ♩=66'da yeni bir sekiz ölçülük dizi. 4 Bend'ler: yarım ses için 3. tel 4. perde ve 2. tel 5. perde; tam ses için 3. tel 7. perde ve 2. tel 8. perde; sonra ön bend olarak 3. tel 4. perde (yarım ses) ve 3. tel 7. perde (tam ses). 5 Solo: ♩=84'te yeni bir 24 ölçülük lead."
     },
+    "sections": [
+      {
+        "goBack": ["gtr-s4-m15-11"],
+        "title": { "en": "Barre", "tr": "Barre" },
+        "kind": "selfCheck",
+        "required": false,
+        "items": [
+          {
+            "en": "I played 16 bars of E-shape and A-shape chords at ♩=80.",
+            "tr": "E- ve A-şekli akorlarla 16 ölçüyü ♩=80'de çaldım."
+          },
+          {
+            "en": "At least 85% of the chords were complete and at least 85% of the strums were on time.",
+            "tr": "Akorların en az %85'i tamdı, vuruşların en az %85'i zamanındaydı."
+          }
+        ],
+        "source": "Görev metni, bölüm 1: \"the 16 bars of E-shape and A-shape chords from the A-shape checkpoint, at ♩=80\" (kendi kontrolü)."
+      },
+      {
+        "goBack": ["gtr-s4-m16-11"],
+        "title": { "en": "Scale", "tr": "Gam" },
+        "kind": "selfCheck",
+        "required": false,
+        "items": [
+          {
+            "en": "I played G major over two octaves in eighth notes at ♩=80, then the sequence in thirds.",
+            "tr": "Sol majörü iki oktav sekizliklerle ♩=80'de, sonra üçlü sekansı çaldım."
+          },
+          {
+            "en": "At least 90% of the notes were right and at least 85% were on time.",
+            "tr": "Notaların en az %90'ı doğruydu, en az %85'i zamanındaydı."
+          }
+        ],
+        "source": "Görev metni, bölüm 2: \"G major two octaves, eighths at ♩=80, plus a sequence in thirds\" (kendi kontrolü)."
+      },
+      {
+        "goBack": ["gtr-s4-m17-10"],
+        "title": { "en": "Reading", "tr": "Okuma" },
+        "kind": "selfCheck",
+        "required": false,
+        "items": [
+          {
+            "en": "I played a new eight-bar line in first position at ♩=66.",
+            "tr": "Birinci pozisyonda yeni bir sekiz ölçülük diziyi ♩=66'da çaldım."
+          },
+          {
+            "en": "At least 90% of the notes were right and at least 85% were on time.",
+            "tr": "Notaların en az %90'ı doğruydu, en az %85'i zamanındaydı."
+          }
+        ],
+        "source": "Görev metni, bölüm 3: \"a new eight-bar line at ♩=66\" (kendi kontrolü)."
+      },
+      {
+        "goBack": ["gtr-s4-m18-10"],
+        "title": { "en": "Bends", "tr": "Bend'ler" },
+        "kind": "selfCheck",
+        "required": false,
+        "items": [
+          {
+            "en": "At least 5 of 6 bends reached their target note. Two of the six were pre-bends.",
+            "tr": "6 bend'in en az 5'i hedef notasına ulaştı. Altısından ikisi ön bend'di."
+          }
+        ],
+        "source": "Görev metni, bölüm 4: \"half steps at string 3, fret 4 and string 2, fret 5; whole steps at string 3, fret 7 and string 2, fret 8; then pre-bends at string 3, fret 4 (half step) and string 3, fret 7 (whole step)\" (kendi kontrolü)."
+      },
+      {
+        "goBack": ["gtr-s4-m19b-18"],
+        "title": { "en": "Solo", "tr": "Solo" },
+        "kind": "selfCheck",
+        "required": false,
+        "items": [
+          {
+            "en": "I played a new 24-bar lead at ♩=84.",
+            "tr": "Yeni bir 24 ölçülük lead'i ♩=84'te çaldım."
+          },
+          {
+            "en": "At least 90% of the notes were right and at least 85% were on time.",
+            "tr": "Notaların en az %90'ı doğruydu, en az %85'i zamanındaydı."
+          },
+          {
+            "en": "Each bend reached its target note.",
+            "tr": "Her bend hedef notasına ulaştı."
+          }
+        ],
+        "source": "Görev metni, bölüm 5: \"a new 24-bar lead at ♩=84\" (kendi kontrolü)."
+      }
+    ],
     "pass": {
       "levelDefault": false,
       "text": {
@@ -70,16 +157,16 @@
       }
     },
     {
-      "error": { "en": "The sound did not come through clearly.", "tr": "Ses net duyulmadı." },
+      "error": { "en": "Some notes or chords are weak or not clear.", "tr": "Bazı notalar ya da akorlar zayıf ya da net değil." },
       "fix": {
-        "en": "An unplugged electric guitar is quiet. Put the phone 15–20 cm from the strings and pick a little firmer.",
-        "tr": "Amfisiz elektro gitarın sesi kısıktır. Telefonu tellere 15–20 cm uzaklığa koy ve penayla biraz daha güçlü vur."
+        "en": "Strum or pick a little firmer and press each finger close to its fret.",
+        "tr": "Tellere penayla biraz daha güçlü vur ve her parmağı perdesine yakın bas."
       }
     }
   ],
   "adaptation": {
-    "en": "For a part that did not pass, redo its module checkpoint.",
-    "tr": "Geçmeyen bölüm için ilgili modülün geçiş dersini tekrarla."
+    "en": "For a part that did not pass, redo its module checkpoint. For part 4, go back to the bend lessons, including pre-bend and release.",
+    "tr": "Geçmeyen bölüm için ilgili modülün geçiş dersini tekrarla. 4. bölüm için, ön bend ve bırakma dahil, bend derslerine dön."
   },
   "minutes": 15,
   "expertPending": true

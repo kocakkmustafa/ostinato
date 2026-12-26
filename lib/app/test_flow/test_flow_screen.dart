@@ -12,7 +12,9 @@ import '../design/ostinato_theme.dart';
 import '../design/ostinato_tokens.dart';
 import '../design/text_row.dart';
 import '../drill/drill_copy.dart';
+import '../drill/drill_generator.dart';
 import '../drill/drill_screen.dart';
+import '../drill/rust_drills.dart';
 import '../midi/midi_keyboard_host.dart';
 import '../ostinato_release_policy.dart';
 import '../piano/piano_line_maker.dart';
@@ -45,6 +47,9 @@ Widget _fitTitle(String text) => FittedBox(
 /// unmeasured self-check (singing). A failed part is repeated alone; results
 /// are kept locally, so the flow resumes at the first unfinished part. When
 /// every required part has passed the lesson is recorded as `test_pass`.
+///
+/// O2-116 P3: a test whose parts are all the learner's own check runs the same
+/// way; done, it is their own word (`self_report`) and never a passed test.
 class TestFlowScreen extends StatefulWidget {
   const TestFlowScreen({
     super.key,
@@ -79,7 +84,7 @@ class _TestFlowScreenState extends State<TestFlowScreen> {
 
   /// O2-087: the part result that could not be written (a full disk); the
   /// screen says so and Retry writes the same result again.
-  ({int index, bool passed})? _unsaved;
+  ({int index, bool passed, bool answered})? _unsaved;
   bool _saving = false;
 
   /// O2-087-T3: the missing test pass could not be written again.
@@ -134,7 +139,7 @@ class _TestFlowScreenState extends State<TestFlowScreen> {
         store.accountUserId != checks.accountUserId) {
       return true;
     }
-    final pass = testPassOf(parts, _requiredParts);
+    final pass = testPassOf(parts, _neededParts);
     if (pass == null) return true;
     try {
       if (!await checks.lacksMeasuredCheck(widget.lesson.id)) return true;
@@ -237,26 +242,45 @@ class _TestFlowScreenState extends State<TestFlowScreen> {
       if (_parts[i].required) i,
   ];
 
+  /// O2-116 P3: every part is the learner's own check.
+  late final bool _own = V1CourseLesson.ownCheckTest(_parts);
+
+  /// The parts this test is made of: the ones that decide it, or all of them.
+  late final List<int> _neededParts = _own
+      ? [for (var i = 0; i < _parts.length; i++) i]
+      : _requiredParts;
+
   int? get _next {
-    for (final i in _requiredParts) {
+    for (final i in _neededParts) {
       if (!_passed(i)) return i;
     }
     return null;
   }
 
-  int get _requiredCount => _requiredParts.length;
-  int get _requiredPassed => _requiredParts.where(_passed).length;
-
   Future<void> _run(int index) async {
     final part = _parts[index];
-    final passed = await (widget.runPart ?? _defaultRun)(context, part);
+    var answered = part.kind != V1SectionKind.selfCheck;
+    final bool? passed;
+    if (widget.runPart case final run?) {
+      passed = await run(context, part);
+    } else if (part.kind != V1SectionKind.selfCheck) {
+      passed = await _runJudged(context, part);
+    } else {
+      final done = await _runSelfCheck(context, part);
+      passed = done == null ? null : true;
+      answered = done == _SelfDone.answered;
+    }
     if (passed == null || !mounted) return;
-    await _save(index, passed: passed);
+    await _save(index, passed: passed, answered: answered);
   }
 
   /// Writes one part result and, with the last part, the passed test. Writing
   /// the same result twice changes nothing, so Retry may repeat all of it.
-  Future<void> _save(int index, {required bool passed}) async {
+  Future<void> _save(
+    int index, {
+    required bool passed,
+    required bool answered,
+  }) async {
     // Busy until the write and the read are done: no second part meanwhile,
     // whose failed write would hide this one's.
     setState(() {
@@ -265,7 +289,11 @@ class _TestFlowScreenState extends State<TestFlowScreen> {
       _saving = true;
     });
     try {
-      final saved = await _recordPart(index, passed: passed);
+      final saved = await _recordPart(
+        index,
+        passed: passed,
+        answered: answered,
+      );
       // The learner may have left the screen, or the read may fail: the passed
       // test is written all the same, then from what this screen knows.
       Map<int, TestSectionResult> parts;
@@ -276,7 +304,7 @@ class _TestFlowScreenState extends State<TestFlowScreen> {
       } on Object {
         parts = {...?_results, index: saved};
       }
-      final pass = testPassOf(parts, _requiredParts);
+      final pass = testPassOf(parts, _neededParts);
       if (pass != null) await _recordTestPass(pass);
       await _load();
       // The older parts would hide the load error.
@@ -289,18 +317,26 @@ class _TestFlowScreenState extends State<TestFlowScreen> {
         });
       }
     } on Object {
-      if (mounted) setState(() => _unsaved = (index: index, passed: passed));
+      if (mounted) {
+        setState(
+          () => _unsaved = (index: index, passed: passed, answered: answered),
+        );
+      }
     } finally {
       if (mounted && _saving) setState(() => _saving = false);
     }
   }
 
-  /// A self-check is not measured: it carries no criteria version.
-  Future<TestSectionResult> _recordPart(int index, {required bool passed}) {
+  /// A self-check is not [answered] or measured: it carries no criteria
+  /// version.
+  Future<TestSectionResult> _recordPart(
+    int index, {
+    required bool passed,
+    required bool answered,
+  }) {
     final store = widget.store;
     final id = widget.lesson.id;
-    return store is TestFlowStore &&
-            _parts[index].kind == V1SectionKind.selfCheck
+    return store is TestFlowStore && !answered
         ? store.record(id, index, passed: passed, criteria: null)
         : store.record(id, index, passed: passed);
   }
@@ -310,13 +346,15 @@ class _TestFlowScreenState extends State<TestFlowScreen> {
   Future<void> _recordTestPass(({DateTime at, int? criteria}) pass) {
     final checks = widget.checks;
     final id = widget.lesson.id;
-    const evidence = V1CheckEvidence.testPass;
+    final evidence = _own
+        ? V1CheckEvidence.selfReport
+        : V1CheckEvidence.testPass;
     return checks is V1LessonCheckStore
         ? checks.record(id, evidence, at: pass.at, criteria: pass.criteria)
         : checks.record(id, evidence, at: pass.at);
   }
 
-  Future<bool?> _defaultRun(BuildContext context, V1TestSection part) =>
+  Future<bool?> _runJudged(BuildContext context, V1TestSection part) =>
       switch (part.kind) {
         V1SectionKind.drill => Navigator.of(context).push<bool>(
           MaterialPageRoute(
@@ -335,7 +373,8 @@ class _TestFlowScreenState extends State<TestFlowScreen> {
         ),
         V1SectionKind.clap => _runClap(context, part),
         V1SectionKind.keys => _runKeys(context, part),
-        V1SectionKind.selfCheck => _runSelfCheck(context, part),
+        // Nobody judges a self-check: [_runSelfCheck].
+        V1SectionKind.selfCheck => Future.value(),
       };
 
   WeeklyGoalStore _weeklyGoal(BuildContext context) => WeeklyGoalStore(
@@ -345,14 +384,24 @@ class _TestFlowScreenState extends State<TestFlowScreen> {
   PracticeCourse get _course =>
       PracticeCourse.forLessonCourse(widget.lesson.course);
 
-  Future<bool?> _runSelfCheck(BuildContext context, V1TestSection part) async {
+  Future<_SelfDone?> _runSelfCheck(
+    BuildContext context,
+    V1TestSection part,
+  ) async {
     final goal = _weeklyGoal(context);
-    final done = await Navigator.of(context).push<bool>(
+    final done = await Navigator.of(context).push<_SelfDone>(
       MaterialPageRoute(
-        builder: (_) => _SelfCheckPart(part: part, wayBack: widget.wayBack),
+        builder: (_) => _SelfCheckPart(
+          lesson: widget.lesson,
+          part: part,
+          wayBack: widget.wayBack,
+        ),
       ),
     );
-    if (done ?? false) recordSelfMarkedPracticeInBackground(goal, _course);
+    // Answered questions have counted their own set.
+    if (done == _SelfDone.ticked) {
+      recordSelfMarkedPracticeInBackground(goal, _course);
+    }
     return done;
   }
 
@@ -429,7 +478,13 @@ class _TestFlowScreenState extends State<TestFlowScreen> {
             : unsaved != null
             ? _saveError(
                 context,
-                () => unawaited(_save(unsaved.index, passed: unsaved.passed)),
+                () => unawaited(
+                  _save(
+                    unsaved.index,
+                    passed: unsaved.passed,
+                    answered: unsaved.answered,
+                  ),
+                ),
               )
             : _passUnsaved
             ? _saveError(context, _retryRestore)
@@ -458,7 +513,10 @@ class _TestFlowScreenState extends State<TestFlowScreen> {
                   ),
                   const SizedBox(height: OstinatoSpace.xsPlus),
                   Text(
-                    uiText(context, TestFlowCopy.intro),
+                    uiText(
+                      context,
+                      _own ? TestFlowCopy.own : TestFlowCopy.intro,
+                    ),
                     style: hankenText(
                       size: OstinatoType.smallPlus,
                       height: 1.4,
@@ -470,17 +528,21 @@ class _TestFlowScreenState extends State<TestFlowScreen> {
                         ? _resultPassed(context)
                         : uiText(
                             context,
-                            TestFlowCopy.resultProgress,
+                            _own
+                                ? TestFlowCopy.ownProgress
+                                : TestFlowCopy.resultProgress,
                             values: {
-                              'v0': _requiredPassed,
-                              'v1': _requiredCount,
+                              'v0': _neededParts.where(_passed).length,
+                              'v1': _neededParts.length,
                             },
                           ),
                     key: const Key('test-flow-result'),
                     style: hankenText(
                       size: OstinatoType.body,
                       weight: FontWeight.w600,
-                      color: next == null ? palette.success : palette.textBody,
+                      color: next == null && !_own
+                          ? palette.success
+                          : palette.textBody,
                     ),
                   ),
                   const SizedBox(height: OstinatoSpace.md),
@@ -505,27 +567,31 @@ class _TestFlowScreenState extends State<TestFlowScreen> {
     );
   }
 
-  String _resultPassed(BuildContext context) =>
-      switch (V1CourseLesson.requiredPartsOf(_parts)) {
-        (measured: 0, answered: _) => uiText(
-          context,
-          TestFlowCopy.resultAnswered,
-        ),
-        (:final measured, :final answered) => uiText(
-          context,
-          TestFlowCopy.resultPassed,
-          values: {'v0': measured, 'v1': answered},
-        ),
-      };
+  String _resultPassed(BuildContext context) => _own
+      ? uiText(context, V1CourseCopy.readerDoneSelf)
+      : switch (V1CourseLesson.requiredPartsOf(_parts)) {
+          (measured: 0, answered: _) => uiText(
+            context,
+            TestFlowCopy.resultAnswered,
+          ),
+          (:final measured, :final answered) => uiText(
+            context,
+            TestFlowCopy.resultPassed,
+            values: {'v0': measured, 'v1': answered},
+          ),
+        };
 
   Widget _partTile(BuildContext context, int i) {
     final palette = OstinatoPalette.of(context);
     final part = _parts[i];
     final result = _results![i];
     final status = !part.required
-        ? (result != null
-              ? TestFlowCopy.partSelfDone
-              : TestFlowCopy.partSelfCheck)
+        ? (result == null
+              ? TestFlowCopy.partSelfCheck
+              // Its questions were answered: only those carry a version.
+              : part.drill != null && result.passed && result.criteria != null
+              ? DrillCopy.statusPassed
+              : TestFlowCopy.partSelfDone)
         : result == null
         ? TestFlowCopy.partToDo
         : result.passed
@@ -534,6 +600,7 @@ class _TestFlowScreenState extends State<TestFlowScreen> {
               : TestFlowCopy.partPassed)
         : TestFlowCopy.partNotYet;
     final passed = part.required && (result?.passed ?? false);
+    final done = passed || _own && (result?.passed ?? false);
     // Answered and clapped parts alike: a clapped run that was hardly heard is
     // no result (`_CapturedRun`), so nobody is sent away for a silent one.
     final missed = part.required && result != null && !result.passed;
@@ -542,6 +609,7 @@ class _TestFlowScreenState extends State<TestFlowScreen> {
         context,
         key: Key('test-flow-part-$i'),
         leading: Icon(switch (part.kind) {
+          _ when _own => Icons.music_note_outlined,
           V1SectionKind.drill => Icons.quiz_outlined,
           V1SectionKind.clap => Icons.front_hand_outlined,
           V1SectionKind.keys => Icons.piano,
@@ -556,11 +624,14 @@ class _TestFlowScreenState extends State<TestFlowScreen> {
             color: passed ? palette.success : palette.textMono,
           ),
         ),
-        trailing: passed
-            ? Icon(Icons.check_circle, color: palette.success)
+        trailing: done
+            ? Icon(
+                Icons.check_circle,
+                color: passed ? palette.success : palette.textMono,
+              )
             : const Icon(Icons.chevron_right),
         // A passed required part is done; anything else may be (re)run.
-        onTap: passed ? null : () => unawaited(_run(i)),
+        onTap: done ? null : () => unawaited(_run(i)),
       ),
     );
     if (!missed) return tile;
@@ -612,8 +683,16 @@ final class _CapturedRun implements V1PracticeProgress {
   }
 }
 
+/// How a part the learner checks was done.
+enum _SelfDone { ticked, answered }
+
 class _SelfCheckPart extends StatefulWidget {
-  const _SelfCheckPart({required this.part, this.wayBack});
+  const _SelfCheckPart({
+    required this.lesson,
+    required this.part,
+    this.wayBack,
+  });
+  final V1Lesson lesson;
   final V1TestSection part;
   final WayBack? wayBack;
 
@@ -623,6 +702,40 @@ class _SelfCheckPart extends StatefulWidget {
 
 class _SelfCheckPartState extends State<_SelfCheckPart> {
   late final List<bool> _ticks = List.filled(widget.part.items.length, false);
+
+  /// Questions that can do this part instead of the learner's own check.
+  late final V1Drill? _drill = switch (widget.part.drill) {
+    final drill? when supportsDrill(drill) || isRustDrill(drill) => drill,
+    _ => null,
+  };
+
+  @override
+  void initState() {
+    super.initState();
+    if (_drill case final drill? when isRustDrill(drill)) {
+      RustDrills.shared.load().then((_) {
+        if (mounted) setState(() {});
+      });
+    }
+  }
+
+  /// Too few right answers decide nothing: the part stays as it was.
+  Future<void> _answer(V1Drill drill) async {
+    final passed = await Navigator.of(context).push<bool>(
+      MaterialPageRoute(
+        builder: (_) => DrillScreen(
+          drill: drill,
+          title: widget.part.title.of(context),
+          passNote: DrillPassNote.testPart,
+          course: widget.lesson.course,
+          minCorrect: widget.lesson.practice.pass.minCorrect,
+        ),
+      ),
+    );
+    if (!mounted) return;
+    if (passed ?? false) return Navigator.of(context).pop(_SelfDone.answered);
+    setState(() {});
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -640,11 +753,24 @@ class _SelfCheckPartState extends State<_SelfCheckPart> {
               color: palette.textMono,
             ),
           ),
+          if (_drill case final drill? when !RustDrills.shared.closes(drill))
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: OstinatoSpace.sm),
+              child: OutlinedButton.icon(
+                key: const Key('test-flow-self-drill'),
+                onPressed: () => unawaited(_answer(drill)),
+                icon: const Icon(Icons.quiz_outlined),
+                label: Text(
+                  uiText(context, DrillCopy.start, values: {'v0': drill.count}),
+                ),
+              ),
+            ),
           for (var i = 0; i < _ticks.length; i++)
-            CheckboxListTile(
+            textCheckTile(
+              context,
               key: Key('test-flow-self-$i'),
               value: _ticks[i],
-              onChanged: (v) => setState(() => _ticks[i] = v ?? false),
+              onChanged: (v) => setState(() => _ticks[i] = v),
               title: Text(widget.part.items[i].of(context)),
             ),
           WayBackCard(
@@ -656,7 +782,7 @@ class _SelfCheckPartState extends State<_SelfCheckPart> {
           FilledButton(
             key: const Key('test-flow-self-done'),
             onPressed: _ticks.every((t) => t)
-                ? () => Navigator.of(context).pop(true)
+                ? () => Navigator.of(context).pop(_SelfDone.ticked)
                 : null,
             child: Text(uiText(context, TestFlowCopy.selfCheckDone)),
           ),

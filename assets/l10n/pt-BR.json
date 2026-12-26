@@ -3,6 +3,8 @@
 "locale":"pt-BR",
 "messages":{
 "7a54c80e4d1a537e":"Um compasso para tocar de novo",
+"b4ea323c32effbf0":"Este teste segue parte por parte. É você quem confere o que toca; o app não mede. As partes prontas ficam guardadas neste celular, então depois você só faz o resto.",
+"961ef1b9c9c6eba1":"Partes feitas: {v0} de {v1}",
 "ceb931ca3202cc99":"Meta: compasso {v0} a {v1}",
 "2bb5ecca5e17a374":"Meta: compasso {v0}, no seu ritmo",
 "b199d1c0c970aa78":"Com ajuda",

@@ -18,6 +18,13 @@ V1Lesson lesson(String id) => V1Lesson.fromJson(
   jsonDecode(File('content/v1/gtr/$id.json').readAsStringSync()),
 );
 
+/// The drill of a lesson, or of the one part of a test that has one.
+V1Drill drillOf(String id) {
+  final practice = lesson(id).practice;
+  return practice.drill ??
+      practice.sections.singleWhere((s) => s.drill != null).drill!;
+}
+
 /// Situation -> (answer, shown in the prompt), written out by hand from each
 /// lesson's own explanation. `arrows_with_two_gaps` and
 /// `a_in_the_chord_text` are not backed by the lesson text and are left out on
@@ -317,7 +324,7 @@ void main() {
   };
   for (final MapEntry(key: id, value: why) in fromRust.entries) {
     test('$id ($why) comes from Rust', () {
-      final drill = lesson(id).practice.drill!;
+      final drill = drillOf(id);
       expect(supportsDrill(drill), isFalse, reason: id);
       expect(() => generateDrill(drill, seed: 1), throwsUnsupportedError);
       expect(isRustDrill(drill), isTrue, reason: id);

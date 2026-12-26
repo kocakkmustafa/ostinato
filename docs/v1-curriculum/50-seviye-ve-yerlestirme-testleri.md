@@ -51,6 +51,18 @@ Sınav kurumlarının (ABRSM, RSL, Trinity, RCM) yapısından yalnız **bileşen
 | | 4 Bend | 6 bend (yarım + tam), ön bend 2 | Hedef ±25 c, ≥5/6 | A2+A5 |
 | | 5 Solo | Özgün 24 ölçü lead (bend, legato, 2 pozisyon), ♩=84 | S4 nota + zamanlama + bend | A2+A3+A5 |
 
+**Bugünkü sürüm (O2-116 P3, 2026-12-26).** Beş gitar testi de bölüm bölüm yapılır; bitmiş bölüm telefonda kalır, sonra yalnız eksik bölümler sorulur. Uygulama bu bölümleri henüz ölçmez: her bölümü öğrenci kendi kontrol eder (§1 kural 7). Yukarıdaki ölçütler değişmedi; her bölümün satırlarında aynı sayılar yazar.
+
+| | Önce | Şimdi |
+|---|---|---|
+| Bölüm | 0 (tek sayfa) | 5 |
+| İşaretlenecek satır | 3, genel | S1 7, S2 8, S3 10, S4 akustik 10, S4 elektro 10 |
+| Ölçülen bölüm | 0 | 0 |
+| Kayıt | kendi beyanı | kendi beyanı |
+| Sonraki seviye | "ölçülmedi" etiketiyle açılır | aynı |
+
+S1'in 5. bölümünde 6 soru ekranda da cevaplanabilir (≥5/6); bu ikinci bir yoldur, yeni bir şart değildir. Eski kayıtlar geçerli kalır: önceden kendi beyanıyla biten test bitmiş sayılır.
+
 ### 2.2 Ses
 
 Tüm görevler kişisel tona taşınır; perde ölçütleri oktav katlanmış.

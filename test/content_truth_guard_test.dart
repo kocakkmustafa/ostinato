@@ -13,6 +13,7 @@ import 'dart:math' as math;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ostinato/app/curriculum/v1_lesson.dart';
 import 'package:ostinato/app/drill/drill_generator.dart';
+import 'package:ostinato/app/drill/rust_drills.dart';
 import 'package:ostinato/app/piano/piano_line_maker.dart';
 import 'package:ostinato/app/piano/piano_task.dart';
 import 'package:ostinato/app/practice/loop/practice_progress_store.dart';
@@ -58,19 +59,14 @@ const Map<String, ({String reason, bool hasCheckpoint})> _exceptions = {
   ),
 };
 
-/// Tests that carry no `sections` in this build, so no part-by-part flow
-/// exists for them (O2-092 report), each with why. A test without sections
-/// must never promise that passed parts are kept (O2-092-T1).
-const Map<String, String> _noPartFlow = {
-  'gtr-s1-test':
-      'part 3 (chords) needs A4; A1, A2 and the drill set of part 5 exist, '
-      'but that drill alone never passes the test (O2-146)',
-  'gtr-s2-test': 'chord parts need A4; no sections, held',
-  'gtr-s3-test': 'chord parts need A4; no sections, held',
-  'gtr-s4-test-a':
-      'chord parts need A4 (scale and reading parts are A2 but are not split '
-      'into sections); held',
-  'gtr-s4-test-b': 'chord parts need A4 and A5 is not built; held',
+/// Tests whose parts are all the learner's own check (O2-116 P3): they run part
+/// by part and keep what is done, but no part decides them and they never pass.
+const Set<String> _ownCheckTests = {
+  'gtr-s1-test',
+  'gtr-s2-test',
+  'gtr-s3-test',
+  'gtr-s4-test-a',
+  'gtr-s4-test-b',
 };
 
 /// declared (measurement code) → true (engine) label, per course, with the
@@ -217,20 +213,20 @@ String _declared(V1Lesson l) {
 
 /// What the engine can really do with it today.
 String _truth(V1CourseLesson c) {
-  final l = c.lesson;
   final a = c.availability;
   if (a == V1LessonAvailability.measured || a == V1LessonAvailability.tuner) {
     return 'mic';
   }
   // A part-by-part test flow: clapping measured by the microphone, drills
   // answered on screen, singing self-checked; it records `test_pass`.
-  if (l.practice.sections.isNotEmpty) return 'flow';
+  // A test whose every part is the learner's own check measures nothing: held.
+  if (c.hasTestFlow && !c.isOwnCheckTest) return 'flow';
   // The reader shows the drill only when `drillReady` (the camera lessons'
   // drill is closed by the release policy), so ask the catalog, not
   // `supportsDrill` alone.
   if (c.drillReady) return 'screen';
-  // A held checkpoint nothing here can measure: it has no flow and no
-  // drill; what a self-report does there is the gate rule (O2-092-R1).
+  // A held checkpoint nothing here can measure: no part and no drill can
+  // pass it; what a self-report does there is the gate rule (O2-092-R1).
   if (a == V1LessonAvailability.held) return 'held';
   return 'self';
 }
@@ -296,8 +292,12 @@ List<String> _flowViolations(
     for (var i = 0; i < parts.length; i++)
       if (parts[i].required) i,
   ];
-  if (required.isEmpty) {
+  final own = _ownCheckTests.contains(id);
+  if (required.isEmpty && !own) {
     return ['$id: no required part, the test can never pass'];
+  }
+  if (own && parts.any((p) => p.kind != V1SectionKind.selfCheck)) {
+    out.add('$id: a part the app judges in a test the learner checks');
   }
   for (final p in parts) {
     switch (p.kind) {
@@ -328,6 +328,10 @@ List<String> _flowViolations(
         }
       case V1SectionKind.selfCheck:
         if (p.required) out.add('$id: a self-check decides the test');
+        final drill = p.drill;
+        if (drill != null && !supportsDrill(drill) && !isRustDrill(drill)) {
+          out.add('$id: questions of "${p.title.en}" are not in this build');
+        }
     }
   }
   // A pass is kept: a failed retry never takes it back (the real store
@@ -335,7 +339,7 @@ List<String> _flowViolations(
   final base = DateTime.utc(2026);
   TestSectionResult res(int i, bool ok) =>
       TestSectionResult(index: i, passed: ok, at: base);
-  for (final i in required) {
+  for (final i in own ? List.generate(parts.length, (i) => i) : required) {
     if (!merge(res(i, true), res(i, false)).passed) {
       out.add('$id: part $i lost its pass on a failed retry');
     }
@@ -699,36 +703,32 @@ void main() {
         expect(t.fallback, V1Fallback.held, reason: t.id);
         expect(c.unitOf(t.id).isTest, isTrue, reason: t.id);
         expect(t.level, int.parse(RegExp(r'-s(\d)-').firstMatch(t.id)![1]!));
-        // Today only a test with sections has a part flow (`test_pass`). The
-        // five guitar tests have none and are pinned as "no flow". What a
-        // self-report on a held gate does is the founder's rule of
+        // Every test has a part flow. The five guitar tests are the learner's
+        // own check in every part and end as a self-report. What a self-report
+        // on a held gate does is the founder's rule of
         // 2026-12-22 01:00 (opens the next unit as "not measured", never
         // measured or passed); it is guarded by O2-092-R1's reachability
         // test, not here, so this guard neither approves nor denies it.
+        expect(t.practice.sections, isNotEmpty, reason: '${t.id}: no flow');
         expect(
-          t.practice.sections.isNotEmpty,
-          !_noPartFlow.containsKey(t.id),
+          V1CourseLesson.ownCheckTest(t.practice.sections),
+          _ownCheckTests.contains(t.id),
           reason: '${t.id}: flow and pin disagree',
+        );
+        expect(
+          c.lesson(t.id)!.passable,
+          !_ownCheckTests.contains(t.id),
+          reason: '${t.id}: only a test the app judges can be passed',
         );
       }
     });
 
     test('parts: runnable, supported, kept when passed, mapped to lessons', () {
       // Also the one non-test lesson that runs the same flow.
-      for (final t in [
-        ...tests.values.where((t) => t.practice.sections.isNotEmpty),
-        byId['ear-s2-m08-06']!,
-      ]) {
+      for (final t in [...tests.values, byId['ear-s2-m08-06']!]) {
         expect(_flowViolations(t, t.practice.sections), isEmpty);
         expect(_mappingViolations(t, byId), isEmpty);
       }
-      expect(
-        {
-          for (final t in tests.values)
-            if (t.practice.sections.isNotEmpty) t.id,
-        },
-        {'ear-s1-test', 'ear-s2-test'},
-      );
     });
 
     test('a test without parts never promises kept parts', () {
@@ -884,11 +884,33 @@ void main() {
           contains('has no lesson of level 1'),
         );
         // A guitar test given the old promise text (O2-092-T1) must fail.
-        final gtrRaw =
+        final gtrFile =
             (jsonDecode(
                   File('content/v1/gtr/gtr-s1-test.json').readAsStringSync(),
                 )
                 as Raw);
+        // A part the app judges does not belong into a test the learner checks,
+        // and such a test keeps every part, not only the ones that decide it.
+        final gtrTest = byId['gtr-s1-test']!;
+        expect(
+          _flowViolations(gtrTest, [
+            ...gtrTest.practice.sections,
+            earTest.practice.sections.first,
+          ]).join('\n'),
+          contains('a part the app judges'),
+        );
+        expect(
+          _flowViolations(
+            gtrTest,
+            gtrTest.practice.sections,
+            merge: (old, next) => next,
+          ).join('\n'),
+          contains('part 4 lost its pass'),
+        );
+        final gtrRaw = <String, Object?>{
+          ...gtrFile,
+          'practice': {...(gtrFile['practice'] as Raw)}..remove('sections'),
+        };
         final oldPromise = V1Lesson.fromJson({
           ...gtrRaw,
           'explanation': [
@@ -905,7 +927,7 @@ void main() {
         );
         // A part-less test that promises nothing is clean.
         expect(
-          _promiseViolations({'gtr-s1-test': byId['gtr-s1-test']!}),
+          _promiseViolations({'gtr-s1-test': V1Lesson.fromJson(gtrRaw)}),
           isEmpty,
         );
         // Part-by-part wording (O2-092-T2): one broken example per rule, on a
