@@ -84,18 +84,4 @@ final class PostureEvaluator {
       ),
     );
   }
-
-  /// Kullanıcının bandın NERESİNDE olduğu — 0..1 arası KONUM, puan DEĞİL.
-  ///
-  /// Ayrım önemli: bu sayı "ne kadar iyisin" demez, "ölçtüğümüz eğitmenlerin
-  /// aralığında neredesin" der. Ekranda da öyle çizilir (bant + işaretçi),
-  /// yüzde ya da yıldız olarak değil. `null` = bandın dışında.
-  double? positionInTeacherBand(double tiltDeg) {
-    final double lo = contract.bandLowDeg;
-    final double hi = contract.bandHighDeg;
-    final double v = tiltDeg.abs();
-    if (v < lo || v > hi) return null;
-    if (hi - lo < 1e-9) return 0.5;
-    return (v - lo) / (hi - lo);
-  }
 }

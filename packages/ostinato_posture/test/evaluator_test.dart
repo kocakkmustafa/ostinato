@@ -105,17 +105,6 @@ void main() {
     });
   });
 
-  group('K8 — sayısal skor YOK', () {
-    test('bant konumu bir KONUMDUR, puan değil ve dışarıda null döner', () {
-      final e = PostureEvaluator(contract: _contract('guitar'));
-      expect(e.positionInTeacherBand(0.4), closeTo(0.0, 1e-6));
-      expect(e.positionInTeacherBand(6.4), closeTo(1.0, 1e-6));
-      expect(e.positionInTeacherBand(30.0), isNull,
-          reason: 'bant dışında bir KONUM yoktur — 1.0 döndürmek onu '
-              'tavana yapışmış bir PUANA çevirirdi');
-    });
-  });
-
   _fakeSourceClockTests();
 
   group('sahte kaynak canlı yolu besliyor', () {
