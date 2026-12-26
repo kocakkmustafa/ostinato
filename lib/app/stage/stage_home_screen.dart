@@ -71,6 +71,7 @@ import 'stage_body_fit.dart';
 import 'stage_copy.dart';
 import 'stage_layer_chrome.dart';
 import 'stage_layers.dart';
+import 'stage_metronome.dart';
 import 'stage_suggestion.dart';
 import 'tool_shelf.dart';
 
@@ -265,6 +266,10 @@ class _StageHomeScreenState extends State<StageHomeScreen>
   late final GlassLayerBudget _ownBudget = GlassLayerBudget();
   GlassLayerBudget get _budget => widget.budget ?? _ownBudget;
   final ReferenceListenController _listen = ReferenceListenController();
+  late final StageMetronome _metronome = StageMetronome(
+    _listen,
+    () => ReferenceRoutePort.of(context),
+  );
 
   Future<bool> Function()? _paidCheck;
   bool _tuningSeen = false;
@@ -1181,6 +1186,7 @@ class _StageHomeScreenState extends State<StageHomeScreen>
     _layerScope.dispose();
     _closeFocus.dispose();
     _pc?.removeListener(_onRun);
+    _metronome.dispose();
     _listen.dispose();
     _startUnderWay.dispose();
     _ownBudget.dispose();
@@ -1195,6 +1201,7 @@ class _StageHomeScreenState extends State<StageHomeScreen>
       _inResult = false;
       _lastFailure = null; // a new screen's run decides on its own
       _pc = c..addListener(_onRun);
+      _metronome.attach(c);
       // A new screen starts idle: an old one that was disposed mid-preview
       // cannot leave the lock behind.
       _releasePreviewLock();
@@ -1414,6 +1421,35 @@ class _StageHomeScreenState extends State<StageHomeScreen>
     final p = OstinatoPalette.of(context);
     final height = MediaQuery.sizeOf(context).height;
     final compact = _shelfOpen;
+    final large = stageLargeText(context);
+    // O2-072: what works without the microphone starts here. A short screen has
+    // no height to give: its button stands beside the links, at large text
+    // beside the title. Large text on a taller one: under the bounded block,
+    // which would scroll it out of reach.
+    final short = height <= 700;
+    final under = large && !short;
+    // Its own node: the band is a live region, and the beats would have it
+    // read out again on every click.
+    final metronome = Semantics(
+      container: true,
+      explicitChildNodes: true,
+      child: StageMetronomeBar(
+        metronome: _metronome,
+        enabled: !_busy,
+        toggle: !short,
+      ),
+    );
+    Widget besideToggle(Widget child) => Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: <Widget>[
+        Expanded(child: child),
+        StageMetronomeToggle(
+          metronome: _metronome,
+          enabled: !_busy,
+          short: true,
+        ),
+      ],
+    );
     final button = TextButton.styleFrom(
       minimumSize: const Size(48, 48),
       padding: const EdgeInsets.symmetric(horizontal: OstinatoSpace.sm),
@@ -1472,11 +1508,20 @@ class _StageHomeScreenState extends State<StageHomeScreen>
             : Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[
-                  ExcludeSemantics(child: title),
+                  if (short && large)
+                    besideToggle(ExcludeSemantics(child: title))
+                  else
+                    ExcludeSemantics(child: title),
+                  if (!short && !under) metronome,
                   // The way to Settings sits right under the title: it must
                   // never be the part that scrolls out of the bounded block.
-                  if (links.isNotEmpty)
+                  if (short && !large)
+                    besideToggle(
+                      Wrap(spacing: OstinatoSpace.sm, children: links),
+                    )
+                  else if (links.isNotEmpty)
                     Wrap(spacing: OstinatoSpace.sm, children: links),
+                  if (short) metronome,
                   Text(
                     uiText(context, StageCopy.listeningOffWhy),
                     style: hankenText(size: OstinatoType.small),
@@ -1510,18 +1555,25 @@ class _StageHomeScreenState extends State<StageHomeScreen>
       ),
       child: compact
           ? content
-          : ConstrainedBox(
-              constraints: BoxConstraints(
-                // Short screens: the band takes at most 17% so the body and Play
-                // keep their room (05h-1; taller screens unchanged).
-                // Large text: 30%, or the exercise has no line left (O2-072).
-                maxHeight: height <= 700
-                    ? height * 0.17
-                    : stageLargeText(context)
-                    ? height * 0.3
-                    : 340,
-              ),
-              child: SingleChildScrollView(child: content),
+          : Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              mainAxisSize: MainAxisSize.min,
+              children: <Widget>[
+                ConstrainedBox(
+                  constraints: BoxConstraints(
+                    // Short screens: the band takes at most 17% so the body and Play
+                    // keep their room (05h-1; taller screens unchanged).
+                    // Large text: 30%, or the exercise has no line left (O2-072).
+                    maxHeight: short
+                        ? height * 0.17
+                        : large
+                        ? height * 0.3
+                        : 340,
+                  ),
+                  child: SingleChildScrollView(child: content),
+                ),
+                if (under) metronome,
+              ],
             ),
     );
   }
@@ -1705,6 +1757,13 @@ class _StageHomeScreenState extends State<StageHomeScreen>
   @override
   Widget build(BuildContext context) {
     final palette = OstinatoPalette.of(context);
+    // The metronome never sounds without its Stop on the stage.
+    bool noStop() => _layers.isOpen || !_micOff && !_shelfOpen;
+    if (_metronome.on && noStop()) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted && noStop()) _metronome.stop();
+      });
+    }
     return PopScope(
       canPop: !_layers.isOpen && !_busy && !_shelfOpen,
       onPopInvokedWithResult: (didPop, _) {
@@ -2071,6 +2130,7 @@ class _StageHomeScreenState extends State<StageHomeScreen>
                 onToggle: () => setState(() => _shelfOpen = !_shelfOpen),
                 controller: _pc,
                 listen: _listen,
+                metronome: _metronome,
                 pinned: _pinned,
                 onPinned: (v) => setState(() => _pinned = v),
                 ghost: _ghost,

@@ -2875,6 +2875,9 @@
 "9d24d59c6c4a8d74":"Le ratio de swing, c'est la part du temps que prend la première croche. Droit, c'est 50 % ; le feeling de triolet est d'environ 67 %. Vise le feeling de triolet à l'oreille.",
 "8df10255e63fe9b0":"La deuxième note était trop faible ou pas assez nette.",
 "4b13b4c534c09d9e":"Le son ne s'entendait pas clairement.",
-"b3403d10b72bb132":"L'enchaînement entre deux phrases se casse à chaque fois. Les endroits où respirer sont marqués, mais la fin de la première phrase n'est pas sûre."
+"b3403d10b72bb132":"L'enchaînement entre deux phrases se casse à chaque fois. Les endroits où respirer sont marqués, mais la fin de la première phrase n'est pas sûre.",
+"d7cf03f618aa6166":"Démarrer le métronome",
+"329bec735f58c798":"Arrêter le métronome",
+"a194b2294e2e3e52":"Impossible de lancer le métronome. Arrête les autres sons et réessaie."
 }
 }

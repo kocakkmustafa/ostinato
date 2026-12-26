@@ -14,8 +14,9 @@ protocol PracticeOutputHardware: AnyObject {
 /// FK1: an output backend that plays one staged PCM buffer. Staging is memory
 /// only; the arbiter starts it through the ordinary reserve/startOutput path.
 protocol PracticeStagedOutput: PracticeOutputHardware {
-  /// Replaces any staged buffer and returns its asset id.
-  func stage(samples: [Float], sampleRate: Int) -> String
+  /// Replaces any staged buffer and returns its asset id. With [loop] it
+  /// repeats without a gap until it is stopped (O2-072, the metronome).
+  func stage(samples: [Float], sampleRate: Int, loop: Bool) -> String
   func isStaged(_ assetId: String) -> Bool
 }
 
@@ -867,7 +868,8 @@ final class PracticeAudioArbiter {
       guard let rate = args["sampleRate"] as? Int, rate == 44100 || rate == 48000,
             let data = args["samples"] as? FlutterStandardTypedData,
             data.type == .float32, data.elementCount > 0,
-            Int(data.elementCount) <= rate * maxReferenceSeconds else {
+            Int(data.elementCount) <= rate * maxReferenceSeconds,
+            args["loop"] == nil || args["loop"] is Bool else {
         result(failure("bad_args")); return
       }
       let samples: [Float] = data.data.withUnsafeBytes {
@@ -876,7 +878,8 @@ final class PracticeAudioArbiter {
       guard samples.allSatisfy({ $0.isFinite && abs($0) <= 1 }) else {
         result(failure("bad_args")); return
       }
-      result(["assetId": staged.stage(samples: samples, sampleRate: rate)])
+      result(["assetId": staged.stage(samples: samples, sampleRate: rate,
+                                       loop: args["loop"] as? Bool ?? false)])
     case "reserve":
       guard let id = args["leaseId"] as? String, isHex32(id),
             let side = args["side"] as? String,
@@ -1165,18 +1168,18 @@ final class PracticeReferenceOutput: PracticeStagedOutput {
 
   private let policy: PracticeAudioSessionPolicy
   private let lock = NSLock()
-  private var staged: (id: String, samples: [Float], rate: Int)?
+  private var staged: (id: String, samples: [Float], rate: Int, loop: Bool)?
   private var serial = 0
   private var engine: AVAudioEngine?
   private var player: AVAudioPlayerNode?
 
   init(policy: PracticeAudioSessionPolicy) { self.policy = policy }
 
-  func stage(samples: [Float], sampleRate: Int) -> String {
+  func stage(samples: [Float], sampleRate: Int, loop: Bool) -> String {
     lock.lock(); defer { lock.unlock() }
     serial += 1
     let id = "ref-\(serial)"
-    staged = (id, samples, sampleRate)
+    staged = (id, samples, sampleRate, loop)
     return id
   }
 
@@ -1202,20 +1205,20 @@ final class PracticeReferenceOutput: PracticeStagedOutput {
     do {
       // An engine that did not start is gone when the pool ends, before the
       // session is given back and the failure is told.
-      try autoreleasepool { try play(pcm, format: format) }
+      try autoreleasepool { try play(pcm, format: format, loop: buffer.loop) }
     } catch {
       try? policy.deactivateOutput()
       throw error
     }
   }
 
-  private func play(_ pcm: AVAudioPCMBuffer, format: AVAudioFormat) throws {
+  private func play(_ pcm: AVAudioPCMBuffer, format: AVAudioFormat, loop: Bool) throws {
     let engine = AVAudioEngine()
     let player = AVAudioPlayerNode()
     engine.attach(player)
     engine.connect(player, to: engine.mainMixerNode, format: format)
     try engine.start()
-    player.scheduleBuffer(pcm, at: nil, options: [], completionHandler: nil)
+    player.scheduleBuffer(pcm, at: nil, options: loop ? .loops : [], completionHandler: nil)
     player.play()
     self.engine = engine
     self.player = player

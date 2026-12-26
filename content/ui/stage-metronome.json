@@ -1,0 +1,20 @@
+{
+  "$about": "O2-072 metronome of the stage, also without the microphone (lib/app/stage/stage_metronome.dart). EN+TR source pairs; all 14 catalogs carry them.",
+  "messages": [
+    {
+      "id": "start",
+      "en": "Start the metronome",
+      "tr": "Metronomu başlat"
+    },
+    {
+      "id": "stop",
+      "en": "Stop the metronome",
+      "tr": "Metronomu durdur"
+    },
+    {
+      "id": "unavailable",
+      "en": "The metronome can’t play right now. Stop other audio and try again.",
+      "tr": "Metronom şu an çalamıyor. Diğer sesleri durdurup yeniden dene."
+    }
+  ]
+}

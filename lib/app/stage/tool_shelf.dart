@@ -14,6 +14,7 @@ import '../ui_copy.dart';
 import 'ghost_level_copy.dart';
 import 'ghost_policy.dart';
 import 'stage_copy.dart';
+import 'stage_metronome.dart';
 
 /// OST-UX-05b: the stage's tool shelf. FULLY OPAQUE (no blur, no glass, not
 /// counted by `GlassLayerBudget`). Closed it is one row; open it lists the
@@ -27,6 +28,7 @@ class ToolShelf extends StatelessWidget {
     required this.onToggle,
     required this.controller,
     required this.listen,
+    this.metronome,
     required this.pinned,
     required this.onPinned,
     this.ghost,
@@ -42,6 +44,9 @@ class ToolShelf extends StatelessWidget {
   /// Null until the practice screen has handed its session controller over.
   final PracticeSessionController? controller;
   final ReferenceListenController listen;
+
+  /// O2-072: null shows the beats of a run only.
+  final StageMetronome? metronome;
   final bool pinned;
   final ValueChanged<bool> onPinned;
 
@@ -102,17 +107,16 @@ class ToolShelf extends StatelessWidget {
           ),
           if (open && c != null)
             _scrolled(<Widget>[
-              _row(
-                context,
-                StageCopy.metronome,
-                ListenableBuilder(
+              _row(context, StageCopy.metronome, switch (metronome) {
+                final m? => StageMetronomeBar(metronome: m, restingBeats: true),
+                null => ListenableBuilder(
                   listenable: c,
                   builder: (context, _) => MetronomeBeatView(
                     state: c.beat,
                     beatsPerBar: c.clicksAtEntry,
                   ),
                 ),
-              ),
+              }),
               textSwitchTile(
                 context,
                 key: const Key('stage-pin-metronome'),

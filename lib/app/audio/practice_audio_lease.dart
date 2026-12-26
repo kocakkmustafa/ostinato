@@ -498,6 +498,34 @@ final class PracticeAudioLease {
     );
   }
 
+  /// [ticket] is the sound that is open now.
+  bool holds(PracticeAudioTicket ticket) =>
+      identical(ticket._owner, this) &&
+      ticket.generation == _generation &&
+      ticket.side == _side &&
+      (_phase == PracticeAudioLeasePhase.inputActive ||
+          _phase == PracticeAudioLeasePhase.outputActive);
+
+  /// O2-072: whether the output of [ticket] still sounds. Native closes one by
+  /// itself (a call, unplugged headphones) and tells nobody, and a sound that
+  /// repeats has no end to wait for. Only reads; the owner releases it then.
+  Future<bool> stillPlaying(PracticeAudioTicket ticket) async {
+    if (!holds(ticket)) return false;
+    final state = await _native(_port.readAllAudioState);
+    if (!holds(ticket)) return false;
+    if (state.outputPhase == 'playing' &&
+        state.contextGeneration == ticket.permit.contextGeneration &&
+        state.activeLeaseGeneration == ticket.permit.leaseGeneration) {
+      return true;
+    }
+    _closedByNative = ticket.generation;
+    return false;
+  }
+
+  /// The generation whose output native was seen to have closed. Its permit is
+  /// void since, so its release reads the close instead of asking for one.
+  int? _closedByNative;
+
   Future<PracticeAudioReleaseStatus> release(PracticeAudioTicket ticket) {
     if (!identical(ticket._owner, this) ||
         ticket.generation != _generation ||
@@ -511,8 +539,12 @@ final class PracticeAudioLease {
         _phase != PracticeAudioLeasePhase.outputActive) {
       return Future.value(PracticeAudioReleaseStatus.busy);
     }
+    final closed = _closedByNative == ticket.generation;
     ++_generation;
-    return _beginClose(reason: NativeAudioCloseReason.userStop);
+    return _beginClose(
+      reason: NativeAudioCloseReason.userStop,
+      closedByNative: closed,
+    );
   }
 
   /// Invalidates an in-flight start or closes the active side. A late open
@@ -840,6 +872,7 @@ final class PracticeAudioLease {
   Future<PracticeAudioReleaseStatus> _beginClose({
     bool recovery = false,
     NativeAudioCloseReason reason = NativeAudioCloseReason.userStop,
+    bool closedByNative = false,
   }) {
     final completion = Completer<PracticeAudioReleaseStatus>();
     _phase = recovery
@@ -854,7 +887,11 @@ final class PracticeAudioLease {
           };
     _closing = completion.future;
     unawaited(
-      _closeAndVerify(recovery: recovery, reason: reason).then<void>(
+      _closeAndVerify(
+        recovery: recovery,
+        reason: reason,
+        closedByNative: closedByNative,
+      ).then<void>(
         (confirmed) => completion.complete(
           confirmed
               ? PracticeAudioReleaseStatus.confirmedClosed
@@ -925,6 +962,7 @@ final class PracticeAudioLease {
   Future<bool> _closeAndVerify({
     required bool recovery,
     required NativeAudioCloseReason reason,
+    bool closedByNative = false,
   }) async {
     try {
       if (recovery) {
@@ -963,7 +1001,11 @@ final class PracticeAudioLease {
         // Output stops on a native worker, so its close receipt may still be
         // in flight ("pending"); settle like a fence before judging it.
         final receipt = await _settleClosing(
-          await _native(() => _port.closeAll(permit, reason)),
+          await _native(
+            closedByNative
+                ? _port.readAllAudioState
+                : () => _port.closeAll(permit, reason),
+          ),
         );
         _lastNativeState = receipt;
         if (receipt.ownerToken != permit.ownerToken ||
