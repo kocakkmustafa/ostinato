@@ -169,27 +169,34 @@ void main() {
   test(
     'a piano lesson promises no score and no hand the app does not show',
     () {
-      final score = <String>{}, hand = <String>{};
+      final onScreen = RegExp(r'\b(score|fingering)\b[^.]*\bon[- ]screen');
+      final asks = RegExp(
+        r'both hands|\b(add|play|with) the left[- ]hand',
+        caseSensitive: false,
+      );
+      final printed = RegExp('[Ii]f you have the printed music|If I played');
+      final score = <String>[], hand = <String>[];
+      var oneHand = 0;
       for (final f in Directory('content/v1/pno').listSync()) {
         if (f is! File || !f.path.endsWith('.json')) continue;
         final l = V1Lesson.decode(f.readAsBytesSync());
-        for (final x in [l.goal.en, ..._texts(l)]) {
-          if (RegExp('score( and fingering)? on screen').hasMatch(x)) {
-            score.add(l.id);
-          }
-        }
-        // The second hand is on no page: the task names its notes, or asks for
-        // it only from printed music.
-        final task = l.practice.task.en;
-        final second = task.split('Run 2, not measured:');
-        if (second.length == 2 &&
-            RegExp('both hands|left hand').hasMatch(second.last) &&
-            !second.last.contains('if you have the printed music') &&
-            !second.last.contains('If you have the printed music') &&
-            !RegExp(r'\b[A-G][2-4]\b').hasMatch(second.last)) {
-          hand.add(l.id);
-        }
+        final texts = [l.goal.en, ..._texts(l)];
+        score.addAll(texts.where(onScreen.hasMatch));
+        // A second run with a hand that is not on the page: the task names its
+        // notes, or each sentence that asks for it asks for printed music.
+        final hands = l.practice.hands;
+        final second = l.practice.task.en.split('Run 2, not measured:');
+        if (hands == null || second.length != 2) continue;
+        if (hands.left != null && hands.right != null) continue;
+        oneHand++;
+        if (RegExp(r'\b[A-G][2-4]\b').hasMatch(second.last)) continue;
+        hand.addAll(
+          texts
+              .expand((x) => x.split(RegExp(r'(?<=[.;]) ')))
+              .where((x) => asks.hasMatch(x) && !printed.hasMatch(x)),
+        );
       }
+      expect(oneHand, 5);
       expect(score, isEmpty);
       expect(hand, isEmpty);
     },

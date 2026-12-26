@@ -1224,6 +1224,12 @@ class _PianoTaskScreenState extends State<PianoTaskScreen>
     ];
     // Reading is the task: the names come after the run.
     if (notation != null && _tried == null) return staff;
+    // No key on the first beat, but one later in that bar.
+    final first = line.notes
+        .map((n) => n.startBeat)
+        .fold(double.infinity, math.min);
+    final pickup =
+        notation?.hasPickup ?? (first > 0 && first < line.beatsPerBar);
     return [
       ...staff,
       _p(
@@ -1232,7 +1238,7 @@ class _PianoTaskScreenState extends State<PianoTaskScreen>
         style: _small,
       ),
       for (var bar = 0; bar < barCountOf(line); bar++) ...[
-        _title(pianoBarName(context, bar, notation: notation)),
+        _title(pianoBarName(context, bar, pickup: pickup)),
         for (final left in [false, true])
           if (hands.contains(left)) ...[
             if (!_anyHand)

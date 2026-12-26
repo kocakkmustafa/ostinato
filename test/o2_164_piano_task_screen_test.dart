@@ -459,6 +459,28 @@ void main() {
     await _close(t, rig);
   });
 
+  // The lessons speak of "bar 3" and "bar 8": the page counts the same bars.
+  for (final (id, pickup, last) in [
+    ('pno-s2-m08-11', true, 8),
+    ('pno-s1-m04-10', false, 8),
+    // It opens with a whole bar of rest.
+    ('pno-s1-m04-01', false, 4),
+  ]) {
+    testWidgets('$id: the bars have the numbers of the text', (t) async {
+      final rig = PianoRig(pianoLesson(id));
+      await _open(t, rig);
+      expect(
+        find.text(PianoCopy.pickup.$1),
+        pickup ? findsOneWidget : findsNothing,
+      );
+      String bar(int n) => PianoCopy.bar.$1.replaceAll('{v0}', '$n');
+      expect(find.text(bar(1)), findsOneWidget);
+      expect(find.text(bar(last)), findsOneWidget);
+      expect(find.text(bar(last + 1)), findsNothing);
+      await _close(t, rig);
+    });
+  }
+
   testWidgets('the judge does not load: that is said, nothing is offered', (
     t,
   ) async {
