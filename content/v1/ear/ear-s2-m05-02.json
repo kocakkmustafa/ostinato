@@ -38,8 +38,8 @@
     "measurement": ["M"],
     "engineSteps": ["A5"],
     "task": {
-      "en": "Choose a comfortable do, then sing from do up to sol and back down, one syllable per beat at ♩=60. Sing in your own octave. If you'd rather not sing, choose the on-screen version: you hear the line and mark the degree of each note.",
-      "tr": "Rahat bir do seç, sonra do'dan sol'e çıkıp geri in; ♩=60'ta her vuruşa bir hece. Kendi oktavında söyle. Söylemek istemezsen ekrandaki sürümü seç: diziyi dinler, her notanın hangi derece olduğunu işaretlersin."
+      "en": "Choose a comfortable do, then sing from do up to sol and back down, one syllable per beat at ♩=60. Sing in your own octave. If you'd rather not sing, choose the on-screen version: you hear short five-note melodies and mark the degree of each note.",
+      "tr": "Rahat bir do seç, sonra do'dan sol'e çıkıp geri in; ♩=60'ta her vuruşa bir hece. Kendi oktavında söyle. Söylemek istemezsen ekrandaki sürümü seç: beş notalık kısa ezgiler dinler, her notanın hangi derece olduğunu işaretlersin."
     },
     "sequence": "1-2-3-4-5-4-3-2-1",
     "tempo": { "open": 60, "target": 60 },
@@ -69,10 +69,10 @@
       }
     },
     {
-      "error": { "en": "Couldn't hear.", "tr": "Duyamadım." },
+      "error": { "en": "The syllables were not clear.", "tr": "Heceler net değildi." },
       "fix": {
-        "en": "Sing a little more clearly on an open vowel and keep the phone at arm's length.",
-        "tr": "Biraz daha net, açık bir ünlüyle söyle; telefonu kol mesafesinde tut."
+        "en": "Sing each syllable a little more clearly, with an open vowel.",
+        "tr": "Her heceyi biraz daha net, açık bir ünlüyle söyle."
       }
     }
   ],

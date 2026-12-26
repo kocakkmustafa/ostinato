@@ -77,8 +77,8 @@
       "tr": "Ne hızlandım ne de yavaşladım."
     },
     {
-      "en": "My line matched the reference at the slow tempo.",
-      "tr": "Dizim yavaş tempoda referansla aynıydı."
+      "en": "My line matched the reference.",
+      "tr": "Çaldıklarım referansla aynıydı."
     }
   ],
   "commonErrors": [
@@ -104,8 +104,8 @@
     },
     {
       "error": {
-        "en": "Couldn't hear.",
-        "tr": "Duyamadım."
+        "en": "The sound did not come through clearly.",
+        "tr": "Ses net duyulmadı."
       },
       "fix": {
         "en": "Low notes are harder for the phone to hear. Pluck strings 5 and 6 a little firmer and keep the phone close to the guitar.",

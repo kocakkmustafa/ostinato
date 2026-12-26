@@ -59,14 +59,14 @@
   "selfCheck": [],
   "commonErrors": [
     {
-      "error": { "en": "Couldn't hear.", "tr": "Duyamadım." },
+      "error": { "en": "The sound did not come through clearly.", "tr": "Ses net duyulmadı." },
       "fix": {
         "en": "Move the phone a little closer, keep the microphone uncovered and hum for the full 3 seconds.",
         "tr": "Telefonu biraz yaklaştır, mikrofonu açıkta bırak ve 3 saniyenin tamamı boyunca mırıldan."
       }
     },
     {
-      "error": { "en": "Couldn't hear: the room is too noisy.", "tr": "Duyamadım: oda çok gürültülü." },
+      "error": { "en": "The app couldn't hear you: the room is too noisy.", "tr": "Uygulama seni duyamadı: oda çok gürültülü." },
       "fix": {
         "en": "Turn off the noise source or move to a quieter room, then measure the room again.",
         "tr": "Gürültü kaynağını kapat ya da daha sessiz bir odaya geç, sonra odayı yeniden ölç."

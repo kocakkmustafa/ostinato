@@ -47,7 +47,7 @@
   "selfCheck": [
     { "en": "Each note rang without buzzing.", "tr": "Her nota vızıltısız çaldı." },
     { "en": "I used the planned finger for every note.", "tr": "Her nota için planlanan parmağı kullandım." },
-    { "en": "My line matched the reference at the slow tempo.", "tr": "Dizim yavaş tempoda referansla aynıydı." }
+    { "en": "My line matched the reference at the slow tempo.", "tr": "Yavaş tempoda çaldıklarım referansla aynıydı." }
   ],
   "commonErrors": [
     {

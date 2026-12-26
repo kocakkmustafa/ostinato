@@ -52,7 +52,7 @@
     { "en": "The question sounded unfinished and the answer sounded finished.", "tr": "Soru bitmemiş, cevap bitmiş gibi duyuldu." },
     { "en": "The left hand came in on beat 1 of bar 3.", "tr": "Sol el 3. ölçünün 1. vuruşunda girdi." },
     { "en": "I did not speed up or slow down.", "tr": "Ne hızlandım ne de yavaşladım." },
-    { "en": "My line matched the reference at the slow tempo.", "tr": "Dizim yavaş tempoda referansla aynıydı." }
+    { "en": "My line matched the reference.", "tr": "Çaldıklarım referansla aynıydı." }
   ],
   "commonErrors": [
     {

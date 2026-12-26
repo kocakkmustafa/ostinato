@@ -15,7 +15,7 @@
     },
     {
       "en": "Map it as you did lesson A: phrases, repeats, breath marks, and the highest and lowest points.",
-      "tr": "A dersinde yaptığın gibi haritala: cümleler, tekrarlar, nefes işaretleri ve en yüksek ve en pes noktalar."
+      "tr": "A dersinde yaptığın gibi parçanın haritasını çıkar: cümleler, tekrarlar, nefes işaretleri ve en yüksek ve en pes noktalar."
     },
     {
       "en": "The screen shows soft and strong marks from the Ostinato edition. Strong here means the voice you use to talk to someone across a quiet room, never a shout. Soft means a smaller sound with the same breath flow.",
@@ -110,8 +110,8 @@
     },
     {
       "error": {
-        "en": "Couldn't hear.",
-        "tr": "Duyamadım."
+        "en": "The sound did not come through clearly.",
+        "tr": "Ses net duyulmadı."
       },
       "fix": {
         "en": "Find a quieter spot, keep the phone close and sing without headphones.",

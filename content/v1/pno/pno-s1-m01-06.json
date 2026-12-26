@@ -23,8 +23,8 @@
       "tr": "Üç nota birbirinden çok farklı çıkarsa piyanonun akorda ihtiyacı vardır ve notalar sık sık \"Duyamadım\" gösterebilir. Bunu bir piyano akortçusu düzeltir; dersler MIDI klavyeyle de çalışır."
     },
     {
-      "en": "MIDI option: a keyboard connected by USB or Bluetooth MIDI sends exact notes and timing. You can choose it in any piano lesson instead of the microphone.",
-      "tr": "MIDI seçeneği: USB ya da Bluetooth MIDI ile bağlanan bir klavye notaları ve zamanlamayı kesin olarak gönderir. Her piyano dersinde mikrofon yerine bunu seçebilirsin."
+      "en": "MIDI option: a keyboard connected by USB or Bluetooth MIDI sends exact notes and timing. You can choose it instead of the microphone in the lessons where the app listens to your piano playing.",
+      "tr": "MIDI seçeneği: USB ya da Bluetooth MIDI ile bağlanan bir klavye notaları ve zamanlamayı kesin olarak gönderir. Uygulamanın piyano çalışını dinlediği derslerde mikrofon yerine bunu seçebilirsin."
     }
   ],
   "referenceAudio": {
@@ -53,10 +53,13 @@
   "fallback": "held",
   "safety": ["Ç", "P1"],
   "prerequisites": [],
-  "selfCheck": [],
+  "selfCheck": [
+    { "en": "The room was quiet while I played the three keys.", "tr": "Ben üç tuşu çalarken oda sessizdi." },
+    { "en": "I held each key down until the screen showed its reading.", "tr": "Ekran ölçümü gösterene kadar her tuşu basılı tuttum." }
+  ],
   "commonErrors": [
     {
-      "error": { "en": "Couldn't hear.", "tr": "Duyamadım." },
+      "error": { "en": "The sound did not come through clearly.", "tr": "Ses net duyulmadı." },
       "fix": {
         "en": "Move the phone a little closer, close windows and switch off other sound sources. Play one key only and hold it down.",
         "tr": "Telefonu biraz yaklaştır, pencereleri kapat ve diğer ses kaynaklarını kapat. Yalnız bir tuşa bas ve basılı tut."
@@ -78,8 +81,8 @@
     }
   ],
   "adaptation": {
-    "en": "If the microphone keeps showing \"Couldn't hear\", connect a MIDI keyboard and run the check with MIDI.",
-    "tr": "Mikrofon sürekli \"Duyamadım\" gösteriyorsa bir MIDI klavye bağla ve kontrolü MIDI ile yap."
+    "en": "If the microphone keeps showing \"Couldn't hear\", connect a MIDI keyboard. It sends exact notes, so it does not need this check.",
+    "tr": "Mikrofon sürekli \"Duyamadım\" gösteriyorsa bir MIDI klavye bağla. Notaları kesin gönderir; bu kontrole ihtiyacı yoktur."
   },
   "minutes": 8,
   "expertPending": true

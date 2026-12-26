@@ -11,8 +11,8 @@
       "tr": "Kök, gama adını veren notadır. La minör pentatonikte her La bir köktür."
     },
     {
-      "en": "The shape has three roots: A2 6/5 with finger 1, A3 4/7 with finger 3, and A4 1/5 with finger 1.",
-      "tr": "Şekilde üç kök var: 1. parmakla La2 6/5, 3. parmakla La3 4/7 ve 1. parmakla La4 1/5."
+      "en": "The shape has three roots (string/fret): A2 6/5 with finger 1, A3 4/7 with finger 3, and A4 1/5 with finger 1.",
+      "tr": "Şekilde üç kök var (tel/perde): 1. parmakla La2 6/5, 3. parmakla La3 4/7 ve 1. parmakla La4 1/5."
     },
     {
       "en": "The roots on strings 6 and 1 sit at the same fret. The middle root is two frets higher, on string 4.",
@@ -70,7 +70,7 @@
       "fix": { "en": "D4 is fret 7 on string 3. The middle root is one string lower, fret 7 on string 4.", "tr": "Re4, 3. telde 7. perdedir. Ortadaki kök bir tel aşağıda, 4. telde 7. perdededir." }
     },
     {
-      "error": { "en": "Couldn't hear.", "tr": "Duyamadım." },
+      "error": { "en": "The sound did not come through clearly.", "tr": "Ses net duyulmadı." },
       "fix": { "en": "A4 on string 1 is thin and quiet. Press just behind fret 5 and pick a little firmer.", "tr": "1. teldeki La4 ince ve kısık çıkar. 5. perdenin hemen arkasına bas ve biraz daha güçlü çek." }
     }
   ],

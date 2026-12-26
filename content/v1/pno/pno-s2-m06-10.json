@@ -79,15 +79,15 @@
     },
     {
       "en": "The crossing note was as even as its neighbours.",
-      "tr": "Geçiş notası komşuları kadar eşitti."
+      "tr": "Parmak geçişindeki nota, komşuları kadar eşitti."
     },
     {
       "en": "I did not speed up or slow down.",
       "tr": "Ne hızlandım ne de yavaşladım."
     },
     {
-      "en": "My line matched the reference at the slow tempo.",
-      "tr": "Dizim yavaş tempoda referansla aynıydı."
+      "en": "My line matched the reference.",
+      "tr": "Çaldıklarım referansla aynıydı."
     }
   ],
   "commonErrors": [

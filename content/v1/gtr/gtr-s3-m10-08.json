@@ -3,7 +3,7 @@
   "title": { "en": "Power-chord riff I", "tr": "Power chord riff I" },
   "goal": {
     "en": "Plays an original four-bar power-chord riff at ♩=90, muted eighths against unmuted chords.",
-    "tr": "Özgün dört ölçülük power chord riff'ini ♩=90'da, kısık sekizlikleri susturulmamış akorlara karşı çalar."
+    "tr": "Özgün dört ölçülük power chord riff'ini ♩=90'da, kısık sekizlikleri kısılmamış akorlara karşı çalar."
   },
   "explanation": [
     {
@@ -12,7 +12,7 @@
     },
     {
       "en": "Bars 1–3 start with four palm-muted E5 eighths on beats 1 and 2. Then lift the palm for the unmuted chords.",
-      "tr": "1–3. ölçüler, 1. ve 2. vuruşta dört palm mute E5 sekizlikle başlar. Sonra susturulmamış akorlar için avucu kaldır."
+      "tr": "1–3. ölçüler, 1. ve 2. vuruşta dört palm mute E5 sekizlikle başlar. Sonra kısılmamış akorlar için avucu kaldır."
     },
     {
       "en": "Bars 1–2: A5 (x-0-2-x-x-x), then G5 (3-5-x-x-x-x), each held as a half note on beat 3.",
@@ -49,7 +49,7 @@
   "safety": ["Ç", "G1"],
   "prerequisites": [],
   "selfCheck": [
-    { "en": "The E5 eighths were muted and the other chords rang open.", "tr": "E5 sekizlikler kısıktı, diğer akorlar açık çaldı." },
+    { "en": "The E5 eighths were muted and the other chords rang out unmuted.", "tr": "E5 sekizlikler kısıktı, diğer akorlar kısılmadan çınladı." },
     { "en": "Each chord change landed on its beat.", "tr": "Her akor geçişi kendi vuruşuna düştü." },
     { "en": "I did not speed up or slow down.", "tr": "Ne hızlandım ne de yavaşladım." },
     { "en": "My strumming stayed even at the slow tempo.", "tr": "Vuruşum yavaş tempoda eşit kaldı." }
@@ -70,7 +70,7 @@
       }
     },
     {
-      "error": { "en": "Couldn't hear.", "tr": "Duyamadım." },
+      "error": { "en": "The sound did not come through clearly.", "tr": "Ses net duyulmadı." },
       "fix": {
         "en": "Find a quieter spot, keep the phone close and use headphones for the click.",
         "tr": "Daha sessiz bir yer bul, telefonu yakın tut ve klik için kulaklık kullan."

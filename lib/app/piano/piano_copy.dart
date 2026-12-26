@@ -288,3 +288,134 @@ abstract final class PianoCopy {
     testHeard,
   ];
 }
+
+/// O2-164: the tuning check of the piano course. EN/TR source pairs, also in
+/// `content/ui/piano-tuning.json`; the 14 catalogs hold the translations.
+abstract final class PianoTuningCopy {
+  static const UiCopy section = ('Tuning check', 'Akort kontrolü');
+  static const UiCopy open = ('Measure my piano', 'Piyanomu ölç');
+  static const UiCopy banner = (
+    'The next page listens to three keys and measures how far your piano is from standard pitch. You tick the lesson off yourself.',
+    'Sonraki sayfa üç tuşu dinler ve piyanonun standart perdeden ne kadar uzak olduğunu ölçer. Dersi tamamlandı diye kendin işaretlersin.',
+  );
+  static const UiCopy none = (
+    'No value is saved. The microphone judges your notes by standard pitch (A4 = 440 Hz).',
+    'Kayıtlı bir değer yok. Mikrofon notalarını standart perdeye (La4 = 440 Hz) göre değerlendirir.',
+  );
+  static const UiCopy saved = (
+    'Your piano: {v0} cents from standard pitch (A4 = 440 Hz). 100 cents are one semitone.',
+    'Piyanon: standart perdeye (La4 = 440 Hz) göre {v0} sent. 100 sent bir yarım sestir.',
+  );
+  static const UiCopy savedAt = (
+    'Measured on {v0}. Saved on this phone, not synced. When the microphone judges your notes in a piano lesson, it uses this value.',
+    'Ölçüm tarihi: {v0}. Bu telefona kaydedildi, eşitlenmez. Mikrofon bir piyano dersinde notalarını değerlendirirken bu değeri kullanır.',
+  );
+  static const UiCopy again = ('Measure again', 'Yeniden ölç');
+  static const UiCopy delete = ('Delete this value', 'Bu değeri sil');
+  static const UiCopy how = (
+    'You play three keys, one at a time: {v0}. Hold each one down until the page asks for the next. The sound is processed on this phone and not recorded.',
+    'Üç tuşu tek tek çalarsın: {v0}. Sayfa sıradakini isteyene kadar her birini basılı tut. Ses bu telefonda işlenir, kaydedilmez.',
+  );
+  static const UiCopy listen = ('Listen to {v0}', 'Dinle: {v0}');
+  static const UiCopy keysRead = (
+    'Keys read: {v0} of {v1}',
+    'Okunan tuş: {v0}/{v1}',
+  );
+  static const UiCopy quiet = (
+    'Keep still for a moment while the room is measured.',
+    'Odanın sesi ölçülürken bir an sessiz kal.',
+  );
+  static const UiCopy playKey = (
+    'Play {v0} and hold it down',
+    '{v0} tuşunu çal ve basılı tut',
+  );
+  static const UiCopy listening = ('Listening…', 'Dinliyorum…');
+  static const UiCopy steadying = (
+    'Heard. Keep holding the key.',
+    'Duydum. Tuşu basılı tutmaya devam et.',
+  );
+  static const UiCopy unsure = (
+    'Couldn\'t hear it clearly. Play only this key, firmly, and hold it down.',
+    'Net duyamadım. Yalnız bu tuşu güçlü çal ve basılı tut.',
+  );
+  static const UiCopy otherKey = (
+    'That was a different note. Find {v0} and play it again. If it is the right key, your piano is far from standard pitch.',
+    'Bu farklı bir notaydı. {v0} tuşunu bul ve yeniden çal. Doğru tuşsa piyanon standart perdeden çok uzaktır.',
+  );
+  static const UiCopy keyCents = ('{v0}: {v1} cents', '{v0}: {v1} sent');
+  static const UiCopy kept = (
+    'All three keys were read. The value is saved.',
+    'Üç tuş da okundu. Değer kaydedildi.',
+  );
+  static const UiCopy uneven = (
+    'The three keys differ too much from each other for one value, so none is saved. A piano tuner can fix this.',
+    'Üç tuş birbirinden tek bir değer için fazla farklı; bu yüzden değer kaydedilmedi. Bunu bir piyano akortçusu düzeltir.',
+  );
+  static const UiCopy tooFar = (
+    'Your piano is more than {v0} cents from standard pitch. That is too far to be sure of a key, so no value is saved. A piano tuner can fix this.',
+    'Piyanon standart perdeden {v0} sentten fazla uzak. Bu, tuştan emin olmak için fazla; bu yüzden değer kaydedilmedi. Bunu bir piyano akortçusu düzeltir.',
+  );
+  static const UiCopy saveFailed = (
+    'The change could not be saved. Try again.',
+    'Değişiklik kaydedilemedi. Tekrar dene.',
+  );
+  static const UiCopy denied = (
+    'The microphone is not allowed, so nothing can be measured. You can allow it in the phone\'s settings.',
+    'Mikrofona izin yok; bu yüzden ölçüm yapılamaz. Telefonun ayarlarından izin verebilirsin.',
+  );
+  static const UiCopy builtInOnly = (
+    'This check needs the phone\'s own microphone. Disconnect headphones and other audio devices, then start again.',
+    'Bu kontrol telefonun kendi mikrofonunu ister. Kulaklığı ve diğer ses aygıtlarını ayır, sonra yeniden başlat.',
+  );
+  static const UiCopy stopped = (
+    'The microphone stopped or could not open. Start again.',
+    'Mikrofon durdu ya da açılamadı. Yeniden başlat.',
+  );
+
+  /// On the result of a piano line that the microphone judged.
+  static const UiCopy judgedByTuning = (
+    'Judged by the measured pitch of your piano: {v0} cents from standard pitch.',
+    'Piyanonun ölçülen perdesine göre değerlendirildi: standart perdeye göre {v0} sent.',
+  );
+
+  /// Settings, while the piano course is open.
+  static const UiCopy resetToo = (
+    'The measured pitch of your piano is deleted too.',
+    'Piyanonun ölçülen perdesi de silinir.',
+  );
+  static const UiCopy copyToo = (
+    'The measured pitch of your piano is in the copy too.',
+    'Piyanonun ölçülen perdesi de kopyada yer alır.',
+  );
+
+  static const List<UiCopy> all = [
+    section,
+    open,
+    banner,
+    none,
+    saved,
+    savedAt,
+    again,
+    delete,
+    how,
+    listen,
+    keysRead,
+    quiet,
+    playKey,
+    listening,
+    steadying,
+    unsure,
+    otherKey,
+    keyCents,
+    kept,
+    uneven,
+    tooFar,
+    saveFailed,
+    denied,
+    builtInOnly,
+    stopped,
+    judgedByTuning,
+    resetToo,
+    copyToo,
+  ];
+}

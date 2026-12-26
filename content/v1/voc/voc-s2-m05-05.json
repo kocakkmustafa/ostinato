@@ -61,8 +61,8 @@
   "commonErrors": [
     {
       "error": {
-        "en": "Couldn't hear between notes: the sound stopped.",
-        "tr": "Notalar arasında duyamadım: ses kesildi."
+        "en": "The app couldn't hear you between notes: the sound stopped.",
+        "tr": "Uygulama notalar arasında seni duyamadı: ses kesildi."
       },
       "fix": {
         "en": "Keep the air moving as you change notes. Practise on 'mm' first, then open to 'la'.",

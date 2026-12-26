@@ -19,8 +19,8 @@
       "tr": "Çoğu ölçünün ilk vuruşunda iki el bir notaya birlikte başlar. Mikrofon birlikte tınlayan tuşları değerlendiremez; bu yüzden burada sonuç vermez. Bağlı bir klavyeyle uygulama iki eli de değerlendirebilir."
     },
     {
-      "en": "Practise in four-bar sections at a slow tempo, then join them. Bars 17–24 repeat bars 1–8. The score and fingering on screen are an Ostinato edition, made from the 1895 Peters edition.",
-      "tr": "Önce yavaş tempoda dört ölçülük bölümlerle çalış, sonra birleştir. 17–24. ölçüler 1–8. ölçülerin tekrarıdır. Ekrandaki nota ve parmak numaraları, 1895 Peters baskısından hazırlanan Ostinato düzenlemesidir."
+      "en": "Practise in four-bar sections at a slow tempo, then join them. Bars 17–24 repeat bars 1–8. The line on screen gives the notes by name, without a staff or finger numbers. It is an Ostinato edition, made from the 1895 Peters edition.",
+      "tr": "Önce yavaş tempoda dört ölçülük bölümlerle çalış, sonra birleştir. 17–24. ölçüler 1–8. ölçülerin tekrarıdır. Ekrandaki dizi notaları adlarıyla verir; porte ve parmak numarası yoktur. Dizi, 1895 Peters baskısından hazırlanan Ostinato düzenlemesidir."
     }
   ],
   "referenceAudio": {
@@ -52,7 +52,7 @@
     { "en": "I kept going after a slip.", "tr": "Bir hatadan sonra devam ettim." },
     { "en": "Notes meant to start together started together.", "tr": "Birlikte başlaması gereken notalar birlikte başladı." },
     { "en": "I did not speed up or slow down.", "tr": "Ne hızlandım ne de yavaşladım." },
-    { "en": "My line matched the reference at the slow tempo.", "tr": "Dizim yavaş tempoda referansla aynıydı." }
+    { "en": "My line matched the reference at the slow tempo.", "tr": "Yavaş tempoda çaldıklarım referansla aynıydı." }
   ],
   "commonErrors": [
     {

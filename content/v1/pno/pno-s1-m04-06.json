@@ -50,7 +50,7 @@
   "selfCheck": [
     { "en": "Both eighths of each pair were the same length.", "tr": "Her çiftteki iki sekizlik aynı uzunluktaydı." },
     { "en": "I counted \"1 & 2 &\" through the line.", "tr": "Dizi boyunca \"1 ve 2 ve\" diye saydım." },
-    { "en": "My line matched the reference at the slow tempo.", "tr": "Dizim yavaş tempoda referansla aynıydı." }
+    { "en": "My line matched the reference.", "tr": "Çaldıklarım referansla aynıydı." }
   ],
   "commonErrors": [
     {

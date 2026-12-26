@@ -77,8 +77,8 @@
       "tr": "Do'yu tutarken hareket eden ezgi beni çekmedi."
     },
     {
-      "en": "My singing matched the reference at the slow tempo.",
-      "tr": "Söyleyişim yavaş tempoda referansla aynıydı."
+      "en": "My singing matched the reference.",
+      "tr": "Söyleyişim referansla aynıydı."
     },
     {
       "en": "I sang without straining.",
@@ -108,8 +108,8 @@
     },
     {
       "error": {
-        "en": "Couldn't hear.",
-        "tr": "Duyamadım."
+        "en": "The sound did not come through clearly.",
+        "tr": "Ses net duyulmadı."
       },
       "fix": {
         "en": "Find a quieter spot, keep the phone close and sing without headphones.",

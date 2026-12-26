@@ -153,6 +153,18 @@ const _pianoLineIds = [
   'soundSample',
 ];
 
+/// O2-164: the texts of the tuning check that name the instrument.
+const _pianoTuningIds = [
+  'open',
+  'banner',
+  'saved',
+  'savedAt',
+  'otherKey',
+  'uneven',
+  'tooFar',
+  'judgedByTuning',
+];
+
 void main() {
   final strings = <String, UiCopy>{
     'welcomeBody': V1HomeCopy.welcomeBody,
@@ -265,9 +277,9 @@ void main() {
             'waits for the opening of its course; test/openings_test.dart holds '
             'that it is shown only then',
       'retention.json#voiceRest':
-          'OST-178 (UI owner): voice rest day sentence, open ticket',
+          'OST-178: shown only while the voice course is open and practised',
       'retention.json#voiceRestNote':
-          'OST-178 (UI owner): voice rest day sentence, open ticket',
+          'OST-178: shown only while the voice course is open and practised',
       'voice.json#closedUntil':
           'O2-155: says that the voice of the person rests, not the course; the '
           'screen belongs to the closed voice course',
@@ -275,6 +287,14 @@ void main() {
         'piano-task.json#$id':
             'O2-164: the piano is the instrument in the room, not the course; '
             'the page opens only from a lesson of the closed piano course',
+      for (final id in _pianoTuningIds)
+        'piano-tuning.json#$id':
+            'O2-164: the piano in the room; the check opens only from a lesson '
+            'of the closed piano course',
+      for (final id in ['resetToo', 'copyToo'])
+        'piano-tuning.json#$id':
+            'O2-164: the value measured there; OpeningCopy shows it only with '
+            'the piano switch',
     };
     final enName = RegExp(
       r'\bvoice (course|rest)|\bpiano\b',

@@ -59,7 +59,7 @@
   "selfCheck": [
     { "en": "I played the four bars twice.", "tr": "Dört ölçüyü iki kez çaldım." },
     { "en": "I went back to bar 1 without a pause.", "tr": "1. ölçüye ara vermeden döndüm." },
-    { "en": "My line matched the reference at the slow tempo.", "tr": "Dizim yavaş tempoda referansla aynıydı." }
+    { "en": "My line matched the reference.", "tr": "Çaldıklarım referansla aynıydı." }
   ],
   "commonErrors": [
     {

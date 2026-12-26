@@ -84,8 +84,8 @@
   "commonErrors": [
     {
       "error": {
-        "en": "Couldn't hear the middle note.",
-        "tr": "Ortadaki notayı duyamadım."
+        "en": "The app couldn't hear the middle note.",
+        "tr": "Uygulama ortadaki notayı duyamadı."
       },
       "fix": {
         "en": "Give re its full length before you move on. Sing the turn once slowly, then again at the same speed.",

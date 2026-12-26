@@ -73,11 +73,11 @@
       },
       "fix": {
         "en": "Make bars 1–2 and 7–8 softer rather than pushing bars 4–5.",
-        "tr": "4–5. ölçüleri itmek yerine 1–2. ve 7–8. ölçüleri daha hafif söyle."
+        "tr": "4–5. ölçüleri daha gür söylemek yerine 1–2. ve 7–8. ölçüleri daha hafif söyle."
       }
     },
     {
-      "error": { "en": "Couldn't hear.", "tr": "Duyamadım." },
+      "error": { "en": "The sound did not come through clearly.", "tr": "Ses net duyulmadı." },
       "fix": {
         "en": "Find a quieter spot, keep the phone close and sing without headphones.",
         "tr": "Daha sessiz bir yer bul, telefonu yakın tut ve kulaklıksız söyle."

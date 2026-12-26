@@ -57,8 +57,8 @@
     {
       "error": { "en": "Correct note, but late.", "tr": "Doğru nota, ama geç." },
       "fix": {
-        "en": "Bar 3 comes late after the octave bars. Move the left hand to C3 during the held E in bar 2. Loop bars 2–3 at ♩=55.",
-        "tr": "Oktav ölçülerinden sonra 3. ölçü geç geliyor. 2. ölçüdeki tutulan Mi sırasında sol eli Do3'e taşı. 2–3. ölçüleri ♩=55'te döngüle."
+        "en": "Bar 3 comes late after the octave bars. Get left-hand finger 5 ready over C3 during the held E in bar 2. Loop bars 2–3 at ♩=55.",
+        "tr": "Oktav ölçülerinden sonra 3. ölçü geç geliyor. 2. ölçüde Mi tutulurken sol elin 5. parmağını Do3'ün üstünde hazırla. 2–3. ölçüleri ♩=55'te döngüle."
       }
     },
     {

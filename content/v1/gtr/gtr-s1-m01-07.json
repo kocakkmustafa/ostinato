@@ -54,7 +54,7 @@
   ],
   "commonErrors": [
     {
-      "error": { "en": "Couldn't hear.", "tr": "Duyamadım." },
+      "error": { "en": "The sound did not come through clearly.", "tr": "Ses net duyulmadı." },
       "fix": {
         "en": "The note is muffled. Move the fingertip closer to the fret and keep the finger curved so it does not touch the next string.",
         "tr": "Nota boğuk çıkıyor. Parmak ucunu perdeye yaklaştır ve parmağı kıvrık tut; komşu tele değmesin."

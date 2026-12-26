@@ -56,7 +56,7 @@
     { "en": "Both hands started each note together.", "tr": "İki el her notaya birlikte başladı." },
     { "en": "Both hands released each note together.", "tr": "İki el her notayı birlikte bıraktı." },
     { "en": "I did not speed up or slow down.", "tr": "Ne hızlandım ne de yavaşladım." },
-    { "en": "My line matched the reference at the slow tempo.", "tr": "Dizim yavaş tempoda referansla aynıydı." }
+    { "en": "My line matched the reference.", "tr": "Çaldıklarım referansla aynıydı." }
   ],
   "commonErrors": [
     {

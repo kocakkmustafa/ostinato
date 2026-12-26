@@ -2,6 +2,7 @@
 // language of the app. The site has Turkish without a language in the path and
 // the 13 others under their own tag.
 import 'dart:async';
+import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -38,6 +39,17 @@ class _Server implements ServerAdapter {
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   setUpAll(prepareRootTranslations);
+
+  test('no other file of the app writes an address of the site', () {
+    final written = [
+      for (final f in Directory('lib').listSync(recursive: true))
+        if (f is File &&
+            f.path.endsWith('.dart') &&
+            f.readAsStringSync().contains('https://yulalab.com'))
+          f.path,
+    ];
+    expect(written, ['lib/app/legal_pages.dart']);
+  });
 
   testWidgets('terms and privacy open in each of the 14 languages', (t) async {
     const channel = MethodChannel('plugins.flutter.io/url_launcher');

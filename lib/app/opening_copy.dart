@@ -1,4 +1,5 @@
 import 'ostinato_release_policy.dart';
+import 'piano/piano_copy.dart';
 import 'screens/settings_copy.dart';
 import 'screens/v1_home_copy.dart';
 import 'sync/progress_sync_copy.dart';
@@ -28,6 +29,16 @@ abstract final class OpeningCopy {
     return voice
         ? SettingsCopy.progressResetBodyVoice
         : SettingsCopy.progressResetBody;
+  }
+
+  /// O2-164: a line of its own under the reset text, so that the texts above
+  /// need no edition for each pair of open courses.
+  static UiCopy? resetPianoToo({bool piano = ostinatoPianoAvailable}) {
+    return piano ? PianoTuningCopy.resetToo : null;
+  }
+
+  static UiCopy? copyPianoToo({bool piano = ostinatoPianoAvailable}) {
+    return piano ? PianoTuningCopy.copyToo : null;
   }
 
   static UiCopy resetEverywhere({bool voice = ostinatoVoiceAvailable}) {

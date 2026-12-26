@@ -15,8 +15,8 @@
       "tr": "Şekil 5. ile 8. perde arasına yayılır. Her perdeye kendi parmağını ver: 5. perdeye 1, 7. perdeye 3, 8. perdeye 4."
     },
     {
-      "en": "One octave uses strings 6, 5 and 4: A2 6/5, C3 6/8, D3 5/5, E3 5/7, G3 4/5, A3 4/7.",
-      "tr": "Bir oktav 6., 5. ve 4. telleri kullanır: La2 6/5, Do3 6/8, Re3 5/5, Mi3 5/7, Sol3 4/5, La3 4/7."
+      "en": "One octave uses strings 6, 5 and 4 (string/fret): A2 6/5, C3 6/8, D3 5/5, E3 5/7, G3 4/5, A3 4/7.",
+      "tr": "Bir oktav 6., 5. ve 4. telleri kullanır (tel/perde): La2 6/5, Do3 6/8, Re3 5/5, Mi3 5/7, Sol3 4/5, La3 4/7."
     },
     {
       "en": "These are the same five note names as in open position: A, C, D, E and G. Only the place on the neck changed.",
@@ -51,7 +51,7 @@
   "selfCheck": [
     { "en": "I kept finger 1 near fret 5 the whole time.", "tr": "1. parmağı baştan sona 5. perdenin yakınında tuttum." },
     { "en": "I played exactly two notes on each string.", "tr": "Her telde tam iki nota çaldım." },
-    { "en": "My line matched the reference at the slow tempo.", "tr": "Dizim yavaş tempoda referansla aynıydı." }
+    { "en": "My line matched the reference.", "tr": "Çaldıklarım referansla aynıydı." }
   ],
   "commonErrors": [
     {

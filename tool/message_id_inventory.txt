@@ -32,6 +32,8 @@ content/ui/parental-consent.json 6
 
 content/ui/piano-task.json 71
 
+content/ui/piano-tuning.json 28
+
 content/ui/practice-display.json 9
 
 content/ui/practice-pause.json 3
@@ -58,7 +60,7 @@ content/ui/tuner.json 68
 
 content/ui/usage-events.json 3
 
-content/ui/v1-course.json 83
+content/ui/v1-course.json 82
 
 content/ui/v1-home.json 23
 
@@ -92,7 +94,7 @@ content/v1/ear/ear-s1-m02-02.json 11
 
 content/v1/ear/ear-s1-m02-03.json 13
 
-content/v1/ear/ear-s1-m02-04.json 18
+content/v1/ear/ear-s1-m02-04.json 19
 
 content/v1/ear/ear-s1-m02-05.json 17
 
@@ -140,7 +142,7 @@ content/v1/ear/ear-s1-test.json 21
 
 content/v1/ear/ear-s2-m05-01.json 13
 
-content/v1/ear/ear-s2-m05-02.json 16
+content/v1/ear/ear-s2-m05-02.json 17
 
 content/v1/ear/ear-s2-m05-03.json 17
 
@@ -160,7 +162,7 @@ content/v1/ear/ear-s2-m06-01.json 11
 
 content/v1/ear/ear-s2-m06-02.json 10
 
-content/v1/ear/ear-s2-m06-03.json 16
+content/v1/ear/ear-s2-m06-03.json 17
 
 content/v1/ear/ear-s2-m06-04.json 17
 
@@ -238,7 +240,7 @@ content/v1/gtr/gtr-s1-m01-12.json 11
 
 content/v1/gtr/gtr-s1-m01-13.json 16
 
-content/v1/gtr/gtr-s1-m02-01.json 15
+content/v1/gtr/gtr-s1-m02-01.json 16
 
 content/v1/gtr/gtr-s1-m02-02.json 10
 
@@ -270,7 +272,7 @@ content/v1/gtr/gtr-s1-m03-03.json 13
 
 content/v1/gtr/gtr-s1-m03-04.json 15
 
-content/v1/gtr/gtr-s1-m03-05.json 15
+content/v1/gtr/gtr-s1-m03-05.json 16
 
 content/v1/gtr/gtr-s1-m03-06.json 14
 
@@ -328,7 +330,7 @@ content/v1/gtr/gtr-s2-m05-07.json 14
 
 content/v1/gtr/gtr-s2-m05-08.json 11
 
-content/v1/gtr/gtr-s2-m05-09.json 11
+content/v1/gtr/gtr-s2-m05-09.json 12
 
 content/v1/gtr/gtr-s2-m05-10.json 8
 
@@ -342,7 +344,7 @@ content/v1/gtr/gtr-s2-m06-01.json 12
 
 content/v1/gtr/gtr-s2-m06-02.json 14
 
-content/v1/gtr/gtr-s2-m06-03.json 13
+content/v1/gtr/gtr-s2-m06-03.json 14
 
 content/v1/gtr/gtr-s2-m06-04.json 12
 
@@ -446,7 +448,7 @@ content/v1/gtr/gtr-s2-m09-13.json 13
 
 content/v1/gtr/gtr-s2-m09-14.json 11
 
-content/v1/gtr/gtr-s2-test.json 9
+content/v1/gtr/gtr-s2-test.json 10
 
 content/v1/gtr/gtr-s3-m10-01.json 16
 
@@ -578,7 +580,7 @@ content/v1/gtr/gtr-s3-m14-12.json 11
 
 content/v1/gtr/gtr-s3-m14-13.json 10
 
-content/v1/gtr/gtr-s3-test.json 9
+content/v1/gtr/gtr-s3-test.json 10
 
 content/v1/gtr/gtr-s4-m15-01.json 14
 
@@ -704,7 +706,7 @@ content/v1/gtr/gtr-s4-m19a-09.json 16
 
 content/v1/gtr/gtr-s4-m19a-10.json 17
 
-content/v1/gtr/gtr-s4-m19a-11.json 14
+content/v1/gtr/gtr-s4-m19a-11.json 15
 
 content/v1/gtr/gtr-s4-m19a-12.json 15
 
@@ -714,11 +716,11 @@ content/v1/gtr/gtr-s4-m19a-14.json 19
 
 content/v1/gtr/gtr-s4-m19a-15.json 15
 
-content/v1/gtr/gtr-s4-m19a-16.json 14
+content/v1/gtr/gtr-s4-m19a-16.json 13
 
 content/v1/gtr/gtr-s4-m19a-17.json 14
 
-content/v1/gtr/gtr-s4-m19a-18.json 12
+content/v1/gtr/gtr-s4-m19a-18.json 13
 
 content/v1/gtr/gtr-s4-m19b-01.json 15
 
@@ -756,7 +758,7 @@ content/v1/gtr/gtr-s4-m19b-17.json 15
 
 content/v1/gtr/gtr-s4-m19b-18.json 13
 
-content/v1/gtr/gtr-s4-test-a.json 10
+content/v1/gtr/gtr-s4-test-a.json 11
 
 content/v1/gtr/gtr-s4-test-b.json 10
 
@@ -770,7 +772,7 @@ content/v1/pno/pno-s1-m01-04.json 17
 
 content/v1/pno/pno-s1-m01-05.json 17
 
-content/v1/pno/pno-s1-m01-06.json 15
+content/v1/pno/pno-s1-m01-06.json 17
 
 content/v1/pno/pno-s1-m01-07.json 17
 
@@ -838,7 +840,7 @@ content/v1/pno/pno-s1-m04-10.json 10
 
 content/v1/pno/pno-s1-m04-11.json 8
 
-content/v1/pno/pno-s1-test.json 14
+content/v1/pno/pno-s1-test.json 15
 
 content/v1/pno/pno-s2-m05-01.json 14
 
@@ -1062,7 +1064,7 @@ content/v1/pno/pno-s3-m14-07.json 13
 
 content/v1/pno/pno-s3-m14-08.json 11
 
-content/v1/pno/pno-s3-m14-09.json 10
+content/v1/pno/pno-s3-m14-09.json 11
 
 content/v1/pno/pno-s3-m14-10.json 13
 
@@ -1086,7 +1088,7 @@ content/v1/voc/voc-s1-m01-02.json 20
 
 content/v1/voc/voc-s1-m01-03.json 20
 
-content/v1/voc/voc-s1-m01-04.json 19
+content/v1/voc/voc-s1-m01-04.json 20
 
 content/v1/voc/voc-s1-m01-05.json 18
 
@@ -1152,13 +1154,13 @@ content/v1/voc/voc-s1-m04-04.json 16
 
 content/v1/voc/voc-s1-m04-05.json 15
 
-content/v1/voc/voc-s1-m04-06.json 16
+content/v1/voc/voc-s1-m04-06.json 17
 
 content/v1/voc/voc-s1-m04-07.json 14
 
 content/v1/voc/voc-s1-m04-08.json 13
 
-content/v1/voc/voc-s1-test.json 9
+content/v1/voc/voc-s1-test.json 10
 
 content/v1/voc/voc-s2-m05-01.json 7
 
@@ -1182,15 +1184,15 @@ content/v1/voc/voc-s2-m05-10.json 7
 
 content/v1/voc/voc-s2-m06-01.json 12
 
-content/v1/voc/voc-s2-m06-02.json 12
+content/v1/voc/voc-s2-m06-02.json 14
 
-content/v1/voc/voc-s2-m06-03.json 6
+content/v1/voc/voc-s2-m06-03.json 7
 
-content/v1/voc/voc-s2-m06-04.json 10
+content/v1/voc/voc-s2-m06-04.json 11
 
 content/v1/voc/voc-s2-m06-05.json 13
 
-content/v1/voc/voc-s2-m06-06.json 8
+content/v1/voc/voc-s2-m06-06.json 9
 
 content/v1/voc/voc-s2-m06-07.json 7
 
@@ -1278,7 +1280,7 @@ content/v1/voc/voc-s2-m09-14.json 16
 
 content/v1/voc/voc-s2-m09-15.json 12
 
-content/v1/voc/voc-s2-test.json 8
+content/v1/voc/voc-s2-test.json 9
 
 content/v1/voc/voc-s3-m10-01.json 14
 
@@ -1398,7 +1400,7 @@ content/v1/voc/voc-s3-m14-11.json 13
 
 content/v1/voc/voc-s3-m14-12.json 9
 
-content/v1/voc/voc-s3-test.json 7
+content/v1/voc/voc-s3-test.json 8
 
 content/v1/voc/voc-s4-m15-01.json 15
 
@@ -1518,7 +1520,7 @@ content/v1/voc/voc-s4-m18-16.json 13
 
 content/v1/voc/voc-s4-m19-01.json 18
 
-content/v1/voc/voc-s4-m19-02.json 13
+content/v1/voc/voc-s4-m19-02.json 12
 
 content/v1/voc/voc-s4-m19-03.json 16
 
@@ -2379,6 +2381,8 @@ afd601892db282ac
 b06846a94f191bdc
 
 b0b2bffbfa315c21
+
+b1482151ee63b73f
 
 b17b63ccf42baffe
 

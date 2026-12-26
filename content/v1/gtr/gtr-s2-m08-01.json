@@ -47,7 +47,7 @@
   "selfCheck": [
     { "en": "Each note rang without buzzing.", "tr": "Her nota vızıltısız çaldı." },
     { "en": "Each finger stayed on its own fret.", "tr": "Her parmak kendi perdesinde kaldı." },
-    { "en": "My line matched the reference at the slow tempo.", "tr": "Dizim yavaş tempoda referansla aynıydı." }
+    { "en": "My line matched the reference at the slow tempo.", "tr": "Yavaş tempoda çaldıklarım referansla aynıydı." }
   ],
   "commonErrors": [
     {
@@ -58,7 +58,7 @@
       }
     },
     {
-      "error": { "en": "Couldn't hear.", "tr": "Duyamadım." },
+      "error": { "en": "The sound did not come through clearly.", "tr": "Ses net duyulmadı." },
       "fix": {
         "en": "Finger 4 is pressing with its flat pad. Stand it up on the tip, close to the fret.",
         "tr": "4. parmak düz iç yüzüyle basıyor. Onu ucuna dik, perdeye yakın koy."

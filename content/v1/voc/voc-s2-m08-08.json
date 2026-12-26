@@ -68,7 +68,7 @@
       }
     },
     {
-      "error": { "en": "Couldn't hear.", "tr": "Duyamadım." },
+      "error": { "en": "The sound did not come through clearly.", "tr": "Ses net duyulmadı." },
       "fix": {
         "en": "Too much air and too little tone. Hum the “mm” a little longer before opening the vowel.",
         "tr": "Hava fazla, ses az. Ünlüyü açmadan önce “mm”yi biraz daha uzun mırıldan."

@@ -2,14 +2,14 @@
 
 PROPOSED. The founder decides the percentages, the hold times and the dates. Nothing here is agreed, scheduled or promised. The public store release of 2.0 is the founder's own decision (internal record); this plan is only the shape to use once he decides.
 
-Written 2026-12-16 by one AI session from files at app `main` `aec50ee2`. No store panel and no live system was read. Store behaviour described below (phased release, staged rollout, halting) is general store behaviour and is marked "confirm in the panel": it was not checked against the current panels.
+Written 2026-12-16 by one AI session from files at app `main` `aec50ee2`; sections 1, 2, 4, 5 and 7 read again 2026-12-26 at `253f0531`. No store panel and no live system was read. Store behaviour described below (phased release, staged rollout, halting) is general store behaviour and is marked "confirm in the panel": it was not checked against the current panels.
 
 ## 1. Starting point
 
-- `main` is `2.0.0+13` (`pubspec.yaml:19`); the stores hold `1.0.2+11` per the internal record, and `docs/release/store-builds.v1.json` (read 2026-12-03) lists iOS builds 7, 8, 9, 11 and Android 11. So 2.0 reaches users as an update to an existing app, not a first install.
+- `main` is `2.0.0+13` (`pubspec.yaml:19`); the stores hold `1.0.2+11` per the internal record. The build numbers of both stores stand in one place, `docs/release/store-builds.v1.json`, with the day of the reading; it is renewed for the candidate (at most 7 days old) and not repeated here. So 2.0 reaches users as an update to an existing app, not a first install.
 - `release/1.0.3` (`1.0.3+12`) is a separate line. This plan is written for 2.0 and may be reused for 1.0.3.
 - Play: per the internal record the 14-day closed-test counter had not started, so no production date can be named. Not verified today.
-- Eight 2.0 flags in `lib/app/ostinato_release_policy.dart` are still closed or unresolved (internal record); each is decided before the candidate, not during rollout.
+- Eleven switches in `lib/app/ostinato_release_policy.dart` are closed (every `const bool ... = false`); each is decided before the candidate, not during rollout.
 
 ## 2. Before any stage starts (all must be true)
 
@@ -20,7 +20,7 @@ Written 2026-12-16 by one AI session from files at app `main` `aec50ee2`. No sto
 | Clean-tree build with receipt, device-day defines off | the receipt is written at the build; the check that the binary has them off does not exist yet (`docs/operations/OPERATIONS-HANDBOOK.md` section 3) | central session after the founder's build word (build); lane session (receipt check) |
 | Store URL check done the same day | `docs/operations/OPERATIONS-HANDBOOK.md` section 6 | session |
 | Baseline numbers written down | crash numbers of the current store version, read from the panels (section 4) | founder (a session only under the rule in section 7) |
-| Server side matches the build | migrations applied, functions deployed, secrets set (`docs/operations/PROD-CONFIG-INVENTORY.md` section 2; production state: not verified) | founder |
+| Server side matches the build | migrations applied, functions deployed, secrets set (`docs/operations/PROD-CONFIG-INVENTORY.md` section 2; production state: not verified) | the session reads and shows, the founder gives the word and types `UPDATE` (runbook 3.10) |
 | Incident runbook read once | `docs/operations/INCIDENT-RUNBOOK.md` | founder |
 
 ## 3. Stages
@@ -52,9 +52,9 @@ How many steps and which percentages: the founder's choice. Two steps before ful
 | New store reviews and ratings of the new version | panels (founder) | yes |
 | Support mail and the support page | founder | yes, manual |
 | In-app crash reports | none: sending is off (`lib/app/crash_report/crash_report_release.dart`, flag closed) | no |
-| Purchase verification error rate | none: the store-check failure path writes no log line (`core:supabase/functions/motion-verify-purchase/index.ts:97-104`); only response codes appear in the Supabase dashboard (founder) | no (only counts of response codes, by hand, in the dashboard; not verified) |
+| Purchase verification error rate | none: the store-check failure path writes no log line (`core:supabase/functions/motion-verify-purchase/index.ts:153-160`); only response codes appear in the Supabase dashboard (founder) | no (only counts of response codes, by hand, in the dashboard; not verified) |
 | Sign-in failures | none in the repo; Supabase auth logs in the dashboard (founder; not verified) | no |
-| Uptime of the backend | none | no |
+| Uptime of the backend | an alarm is built in core and switched off (`core:docs/94-SAGLIK-ALARMI.md`) | no |
 
 ## 5. Halt conditions
 
@@ -66,7 +66,13 @@ Measurable only where a source exists. Thresholds are the founder's: he writes t
 | ANR rate (Android) worse than the baseline | Play vitals | `<founder: how much worse>` |
 | Rating or review pattern shows a new defect | store reviews | judgement of the founder; no number is measurable |
 | Purchase or sign-in broken | no measurement exists (section 4); only user reports and manual dashboard counts | any credible report of "paid, no access" or "cannot sign in" on the new build halts; this rule needs no measurement |
+| Personal data of a user seen by somebody else (a leak) | user or provider report, a log or a record we read | the first credible case halts; the founder confirms this rule before stage A |
+| A person sees another person's account, membership or practice | user report | the first credible case halts; as above |
+| A wrong charge: charged without a purchase, twice, or another amount than shown | user report, order list in the store panel (founder) | the first credible case halts; as above |
+| A child's account opened without the parent's approval | user report; the monthly count of accounts without approval once its schedule is switched on (off today) | the first credible case halts; as above |
 | Wrong or unsafe lesson content found | user report | halts widening until the fix path in `docs/operations/INCIDENT-RUNBOOK.md` 3.7 is decided |
+
+The first four rows on people (a leak, a mixed-up account, a wrong charge, a child's account) are S1: tell the founder at once. Halting the store does not stop the server. If a function caused it, go back by runbook 3.10; if a migration caused it there is no way back: runbook 3.4.
 
 Missing measurements, stated plainly: in-app crash counts, purchase-verification error counts, sign-in error counts and backend uptime. Each is unmeasurable until the matching tool exists (crash sending approved and enabled; a log line in the verify-purchase failure path; an uptime check). This plan does not pretend otherwise.
 
@@ -86,7 +92,8 @@ Neither store lets a published binary be rolled back (runbook 3.3). Halting stop
 | Build and upload | central session, only after the founder's build word, from a clean tree with a receipt (`docs/release/YAYIN-DUZENI.md:6-8`) |
 | Check CI, version guard, URL check, write the record line | lane AI session, read-only |
 | Daily store readings during rollout | founder; a session only under the rule below |
-| Deploy functions, apply migrations, change secrets | founder |
+| Deploy functions, apply migrations | the session prepares, starts the tool and reads back; the founder gives the dated word and types `UPDATE` himself (`docs/operations/INCIDENT-RUNBOOK.md` sections 1 and 3.10) |
+| Change secrets and settings of the server | founder |
 | Write the fix and the pull request | AI session |
 
 The release build and the submission are prepared in the central session (the project's top session on the founder's machine), from a clean tree, with a receipt, and only after the founder's build word; a lane session never builds, writes to a store or submits. Every store panel action, the phased-release controls and the public release are the founder's.

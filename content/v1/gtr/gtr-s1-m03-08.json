@@ -58,7 +58,7 @@
       }
     },
     {
-      "error": { "en": "Couldn't hear.", "tr": "Duyamadım." },
+      "error": { "en": "The sound did not come through clearly.", "tr": "Ses net duyulmadı." },
       "fix": {
         "en": "At higher speed the fretting finger lifts early. Keep it down until the next note.",
         "tr": "Yüksek hızda sol eldeki parmak erken kalkıyor. Sonraki notaya kadar basılı tut."

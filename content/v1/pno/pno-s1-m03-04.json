@@ -51,11 +51,11 @@
     { "en": "Fingers 4 and 5 sounded as clearly as the thumb.", "tr": "4. ve 5. parmak başparmak kadar net çaldı." },
     { "en": "I did not speed up or slow down.", "tr": "Ne hızlandım ne de yavaşladım." },
     { "en": "My shoulders and wrists stayed loose.", "tr": "Omuzlarım ve bileklerim gevşek kaldı." },
-    { "en": "My line matched the reference at the slow tempo.", "tr": "Dizim yavaş tempoda referansla aynıydı." }
+    { "en": "My line matched the reference at the slow tempo.", "tr": "Yavaş tempoda çaldıklarım referansla aynıydı." }
   ],
   "commonErrors": [
     {
-      "error": { "en": "Couldn't hear.", "tr": "Duyamadım." },
+      "error": { "en": "The sound did not come through clearly.", "tr": "Ses net duyulmadı." },
       "fix": {
         "en": "Fingers 4 and 5 may barely press the key. Let the arm weight sink into each key to the bottom.",
         "tr": "4. ve 5. parmak tuşa zor basıyor olabilir. Kolun ağırlığı her tuşa sonuna kadar insin."

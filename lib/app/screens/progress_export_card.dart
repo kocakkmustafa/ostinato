@@ -6,6 +6,7 @@ import '../app_theme.dart';
 import '../design/large_text.dart';
 import '../design/ostinato_theme.dart';
 import '../design/ostinato_tokens.dart';
+import '../opening_copy.dart';
 import '../practice/loop/practice_progress_store.dart';
 import '../progress_export.dart';
 import '../sync/progress_sync.dart';
@@ -104,7 +105,10 @@ class ProgressExportCard extends StatelessWidget {
           ),
           const SizedBox(height: OstinatoSpace.xsPlus),
           Text(
-            uiText(context, SettingsCopy.progressCopyBody),
+            [
+              SettingsCopy.progressCopyBody,
+              ?OpeningCopy.copyPianoToo(),
+            ].map((line) => uiText(context, line)).join('\n\n'),
             style: hankenText(
               size: OstinatoType.smallPlus,
               height: 1.55,

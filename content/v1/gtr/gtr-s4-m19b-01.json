@@ -56,7 +56,7 @@
   "selfCheck": [],
   "commonErrors": [
     {
-      "error": { "en": "Couldn't hear.", "tr": "Duyamadım." },
+      "error": { "en": "The sound did not come through clearly.", "tr": "Ses net duyulmadı." },
       "fix": {
         "en": "An unplugged electric guitar is quiet. Put the phone 15–20 cm from the strings and pick a little firmer.",
         "tr": "Amfisiz elektro gitarın sesi kısıktır. Telefonu tellere 15–20 cm uzaklığa koy ve penayla biraz daha güçlü vur."
@@ -70,7 +70,7 @@
       }
     },
     {
-      "error": { "en": "Couldn't hear: only on strings 5 and 6.", "tr": "Duyamadım: yalnız 5. ve 6. tellerde." },
+      "error": { "en": "The app couldn't hear strings 5 and 6; it heard the others.", "tr": "Uygulama 5. ve 6. telleri duyamadı; ötekileri duydu." },
       "fix": {
         "en": "On a solid body, low strings are harder for the phone to hear. Move the phone a little toward the neck pickup and pick those strings closer to the neck.",
         "tr": "Gövdesi dolu gitarda telefon pes telleri daha zor duyar. Telefonu biraz sap manyetiğine doğru kaydır ve bu telleri sapa yakın çek."

@@ -15,8 +15,8 @@
       "tr": "1, 3 ve 5. dereceler majör üçlüyü kurar. Sol, Si ve Re, G akorunun notalarıdır."
     },
     {
-      "en": "In position II: G2 6/3, B2 5/2, D3 5/5, G3 4/5. Skip the notes in between, but keep your hand in the scale shape.",
-      "tr": "II. pozisyonda: Sol2 6/3, Si2 5/2, Re3 5/5, Sol3 4/5. Aradaki notaları atla ama elini gam şeklinde tut."
+      "en": "In position II (string/fret): G2 6/3, B2 5/2, D3 5/5, G3 4/5. Skip the notes in between, but keep your hand in the scale shape.",
+      "tr": "II. pozisyonda (tel/perde): Sol2 6/3, Si2 5/2, Re3 5/5, Sol3 4/5. Aradaki notaları atla ama elini gam şeklinde tut."
     },
     {
       "en": "From string 5 the same idea gives C major: C3 5/3, E3 4/2, G3 4/5, C4 3/5.",
@@ -51,7 +51,7 @@
   "selfCheck": [
     { "en": "I can name the degree of every note I played.", "tr": "Çaldığım her notanın derecesini söyleyebiliyorum." },
     { "en": "My hand kept the scale shape while I skipped notes.", "tr": "Notaları atlarken elim gam şeklini korudu." },
-    { "en": "My line matched the reference at the slow tempo.", "tr": "Dizim yavaş tempoda referansla aynıydı." }
+    { "en": "My line matched the reference.", "tr": "Çaldıklarım referansla aynıydı." }
   ],
   "commonErrors": [
     {
