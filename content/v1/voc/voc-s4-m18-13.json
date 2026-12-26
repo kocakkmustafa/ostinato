@@ -88,8 +88,8 @@
   "commonErrors": [
     {
       "error": {
-        "en": "Checklist: in bars 3–4 your held note moved with the melody.",
-        "tr": "Kontrol listesi: 3–4. ölçülerde tuttuğun nota ezgiyle kaydı."
+        "en": "Checklist: in bar 3 your held do moved with the melody.",
+        "tr": "Kontrol listesi: 3. ölçüde tuttuğun do ezgiyle kaydı."
       },
       "fix": {
         "en": "Step from re down to do at the start of bar 3, settle on it and keep the air even. Listen to the melody less and feel your own note more.",

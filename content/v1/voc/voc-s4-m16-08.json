@@ -106,8 +106,8 @@
     }
   ],
   "adaptation": {
-    "en": "Use only 1, ♭3 and 4 for your four phrases, then add 5 and ♭7.",
-    "tr": "Dört cümlende önce yalnız 1, ♭3 ve 4'ü kullan, sonra 5'i ve ♭7'yi ekle."
+    "en": "Use only 1, ♭3 and 4 for your four phrases, and end phrase 1 on 4 instead of 5. Then add 5 and ♭7.",
+    "tr": "Dört cümlende yalnız 1, ♭3 ve 4'ü kullan; 1. cümleyi 5 yerine 4'te bitir. Sonra 5'i ve ♭7'yi ekle."
   },
   "minutes": 10,
   "expertPending": true

@@ -94,8 +94,8 @@
         "tr": "İkinci notada farklı nota, biraz alçak."
       },
       "fix": {
-        "en": "The step stopped short. Replay the slur and hear the second note in your head before you sing.",
-        "tr": "Adım erken durdu. Bağı yeniden dinle ve söylemeden önce ikinci notayı içinden duy."
+        "en": "On the way up, the step stopped short; on the way down, it went too far. Replay the slur and hear the second note in your head before you sing.",
+        "tr": "Çıkarken adım erken durdu; inerken fazla uzağa gitti. Bağı yeniden dinle ve söylemeden önce ikinci notayı içinden duy."
       }
     }
   ],
