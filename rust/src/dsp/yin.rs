@@ -137,7 +137,7 @@ impl PitchSource for YinPitchSource {
         let tau = if cfg.deeper_multiple {
             let tau = at_deeper_dip(&cmnd, first, tau_min, tau_max);
             if tau == tau_max {
-                // Son gecikmede hâlâ iniyor: ses `min_hz`den alçak.
+                // Son gecikmede çukur olduğu görülemez; çoğunlukla ses `min_hz`den alçaktır.
                 return Ok(reading(None, 0.0));
             }
             tau
@@ -265,11 +265,12 @@ fn at_equal_part(cmnd: &[f64], first: usize, tau_min: usize) -> usize {
     for part in [5.0_f64, 4.0, 3.0, 2.0] {
         let middle = (lag / part).round() as usize;
         let reach = ((middle as f64 * MULTIPLE_REACH).round() as usize).max(1);
+        let end = (middle + reach).min(cmnd.len().saturating_sub(2));
         let mut best = middle.saturating_sub(reach).max(tau_min);
-        if best > middle + reach {
+        if best > end {
             continue;
         }
-        for t in best + 1..=middle + reach {
+        for t in best + 1..=end {
             if at(t) < at(best) {
                 best = t;
             }

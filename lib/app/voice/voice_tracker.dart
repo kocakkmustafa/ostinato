@@ -84,8 +84,8 @@ final class VoiceTracker extends ChangeNotifier {
   final List<double> _half = [];
   final List<double> _room = [];
 
-  /// Readings of the count-in that had a pitch.
-  int _roomPitched = 0;
+  /// Whether a reading of the count-in had a pitch.
+  bool _roomHasTone = false;
   double? _carry;
   int? _firstUs;
   int _halfStart = 0;
@@ -115,7 +115,7 @@ final class VoiceTracker extends ChangeNotifier {
       ..fillRange(0, _half.length, 0)
       ..clear();
     _room.clear();
-    _roomPitched = 0;
+    _roomHasTone = false;
     _carry = null;
     _firstUs = null;
     _halfStart = 0;
@@ -326,17 +326,17 @@ final class VoiceTracker extends ChangeNotifier {
     final at = (_halfStart + _window / 2) / rate - _countIn;
     if (at < 0) {
       _room.add(r.rmsDb);
-      if (r.f0Hz != null) _roomPitched++;
+      if (r.f0Hz != null) _roomHasTone = true;
     }
     if (at < -.2) return;
     // Clear, and over the quieter half of the count-in: by 6 dB, so that a tone
-    // of the room is not taken for the voice. A room without a tone needs no
-    // such distance, a pitch cannot come from it; the phone's own gain makes
-    // that room as loud as a low voice (O2-157).
+    // of the room is not taken for the voice. A room in which no reading at all
+    // had a pitch needs no such distance; the phone's own gain makes that room
+    // as loud as a low voice (O2-157).
     final quiet = _room.isEmpty
         ? -60.0
         : ([..._room]..sort())[_room.length ~/ 4];
-    final over = _room.isNotEmpty && _roomPitched * 4 < _room.length ? 0 : 6;
+    final over = _room.isEmpty || _roomHasTone ? 6 : 0;
     final hz = r.f0Hz;
     final heard =
         hz != null && r.rmsDb > math.max(quiet.clamp(-90, -30) + over, -55);

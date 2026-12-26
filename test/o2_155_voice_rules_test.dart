@@ -358,10 +358,24 @@ void main() {
       expect(voiceCracks(line([55, 56, 62, 63])), 1);
       expect(voiceCracks(line([55, 67, 55])), 0);
       expect(voiceCracks(line([55, null, 62])), 0);
+      // The window across the break reads nothing, or something of its own.
+      List<VoicePoint> dense(List<double?> m) => [
+        for (final (i, v) in m.indexed) (at: i * 256 / 22050, midi: v),
+      ];
+      expect(voiceCracks(dense([59, 59, 59, null, null, null, 67, 67, 67])), 1);
+      expect(voiceCracks(dense([59, 59, 59, 48, 48, 67, 67, 67, 67])), 1);
+      // A breath and a new note.
+      expect(
+        voiceCracks(
+          dense([59, 59, 59, for (var i = 0; i < 6; i++) null, 67, 67, 67]),
+        ),
+        0,
+      );
       // A reading that slips and comes back at once is no crack; a jump at the
-      // very end of the curve is not known yet.
-      expect(voiceCracks(line([55, 55, 63, 55, 55])), 0);
-      expect(voiceCracks(line([55, 55, 55, 62])), 0);
+      // very end of the curve is not known yet; a quick slide has no break.
+      expect(voiceCracks(dense([55, 55, 55, 63, 55, 55, 55])), 0);
+      expect(voiceCracks(dense([55, 55, 55, 55, 62])), 0);
+      expect(voiceCracks(dense([for (var m = 50.0; m < 66; m += 1.5) m])), 0);
     });
   });
 

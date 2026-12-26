@@ -158,6 +158,12 @@ final Map<String, Json> _cases = {
     ('a note in more noise', .46, [(84.3, 1.0)]),
     ('a low note in noise', .42, [(171.4, 1.0)]),
     ('noise alone', 1.0, <(double, double)>[]),
+    // Each tells one number of the rule from a smaller or a larger one.
+    ('a fifth of the lag', .46, [(40.3, 1.0)]),
+    ('a dip just as good', .47, [(61.3, 1.0)]),
+    ('a dip not as good', .36, [(40.3, 1.0), (80.6, .17)]),
+    ('a ripple nearly a tenth away', 0.0, [(96.3, 1.0), (7.3, .2)]),
+    ('a dip further than a tenth', 0.0, [(40.3, 1.0), (7.3, .3)]),
   ])
     'line, $name': {
       ..._line,
@@ -294,6 +300,9 @@ const _moves = {
   'line, a note in noise',
   'line, a note in more noise',
   'line, a low note in noise',
+  'line, a fifth of the lag',
+  'line, a dip just as good',
+  'line, a ripple nearly a tenth away',
   'judge, prior is the note',
   'judge, prior is the third',
 };

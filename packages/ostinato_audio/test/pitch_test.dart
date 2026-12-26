@@ -259,6 +259,15 @@ void main() {
       expect(absCents(read(110, vowel, on: true)!, 110), lessThan(10));
     });
 
+    test('six samples are too few for a pitch, and no error', () {
+      final r =
+          YinPitchSource(threshold: .6, deeperMultiple: true).analyze(const [
+        0.6715404879519546, -0.5272656556329143, 0.5780636468336267, //
+        0.6621489462330337, -0.8512755126088669, 0.7005849664047361,
+      ], sampleRate: 985, tStartUs: 0);
+      expect(r.f0Hz, isNull);
+    });
+
     test('a sound under the lowest note is no pitch', () {
       expect(read(60, const [1.0], on: false), closeTo(63, .1));
       expect(read(60, const [1.0], on: true), isNull);

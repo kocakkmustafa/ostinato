@@ -53,7 +53,8 @@ final class YinPitchSource implements PitchSource {
   /// taken: a bright vowel ("ee") puts ripples on the way down to the period,
   /// and the first ripple under [threshold] is up to a semitone too high. In
   /// noise the dips at one, two and more periods are equally shallow and chance
-  /// decides which is under [threshold] first; the shortest is taken.
+  /// decides which is under [threshold] first; the shortest is taken, also when
+  /// its dip is up to [_equalShare] times as shallow and so over [threshold].
   ///
   /// The numbers were chosen on one part of the singers of two licensed sets
   /// (vocadito 1.0, VocalSet) and shown on the other part.
@@ -91,7 +92,8 @@ final class YinPitchSource implements PitchSource {
     var tau = _absoluteThreshold(cmnd, tauMin, tauMax);
     if (tau != null && deeperMultiple) {
       tau = _atDeeperDip(cmnd, tau, tauMin, tauMax);
-      // Still falling at the last lag: the sound is lower than [minHz].
+      // At the last lag nothing shows that it is a dip: mostly the sound is
+      // lower than [minHz].
       if (tau == tauMax) tau = null;
     }
     if (tau == null) {
@@ -238,9 +240,10 @@ final class YinPitchSource implements PitchSource {
     for (var part = 5; part >= 2; part--) {
       final middle = (lag / part).round();
       final reach = math.max(1, (middle * _multipleReach).round());
+      final end = math.min(middle + reach, cmnd.length - 2);
       var best = math.max(middle - reach, tauMin);
-      if (best > middle + reach) continue;
-      for (var t = best + 1; t <= middle + reach; t++) {
+      if (best > end) continue;
+      for (var t = best + 1; t <= end; t++) {
         if (cmnd[t] < cmnd[best]) best = t;
       }
       if (cmnd[best] < cmnd[first] * _equalShare &&

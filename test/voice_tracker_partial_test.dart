@@ -93,6 +93,26 @@ void main() {
     expect(_heard(curve, 0, 1), isEmpty);
   });
 
+  test(
+    'a faint tone in the hiss of a room is not taken for the voice',
+    () async {
+      // Some readings of the count-in have its pitch, most have none.
+      for (var seed = 0; seed < 12; seed++) {
+        final chance = math.Random(seed);
+        final curve = await _read(
+          (at) =>
+              .02 * (2 * chance.nextDouble() - 1) +
+              .023 * math.sin(2 * math.pi * 200 * at),
+        );
+        expect(
+          _heard(curve, 0, 1).length,
+          lessThan(5),
+          reason: 'seed $seed, of 86',
+        );
+      }
+    },
+  );
+
   test('the hum of the mains is no voice, in any noise', () async {
     for (var seed = 0; seed < 12; seed++) {
       final chance = math.Random(seed);
@@ -102,6 +122,25 @@ void main() {
             .02 * (2 * chance.nextDouble() - 1),
       );
       expect(_heard(curve, 0, 1), isEmpty, reason: 'seed $seed');
+    }
+  });
+
+  test('a voice that breaks in a slide is a crack', () async {
+    // Three half steps a second, and a sudden step up on the way.
+    for (final hz in [220.0, 330.0, 440.0]) {
+      for (final up in [5, 7]) {
+        for (var k = 0; k < 6; k++) {
+          var turn = 0.0;
+          final broken = .5 + k * .0043;
+          final curve = await _read((at) {
+            if (at < 0) return 0;
+            final note = 3 * at + (at < broken ? 0 : up);
+            turn += hz * math.pow(2, note / 12) / _rate;
+            return _tone(1, turn);
+          });
+          expect(voiceCracks(curve), 1, reason: '$hz Hz +$up at $broken');
+        }
+      }
     }
   });
 }
