@@ -24,7 +24,7 @@ const SILENT_FOR_SETUP_CARD: u64 = 3;
 const SHORT_NOTE_MS: f64 = 150.0;
 /// Mikrofonun bir şey duyduğu sayılması için oda düzeyinin üstünde gereken pay.
 const DEAF_MARGIN_DB: f64 = 6.0;
-/// Bunun altı "hiç ses gelmedi" demektir (Dart `HeardCause.silenceDb`); hafif gürültü sestir.
+/// Bunun altı "hiç ses gelmedi" demektir (Dart `silenceDb`); hafif gürültü sestir.
 const SILENCE_DB: f64 = -100.0;
 /// Kurulumda "tel duyuldu" için oda düzeyinin üstünde gereken pay.
 pub const HEARD_ABOVE_FLOOR_DB: f64 = 12.0;

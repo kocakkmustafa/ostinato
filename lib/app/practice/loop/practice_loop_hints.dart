@@ -10,11 +10,11 @@ import '../../app_locale.dart';
 import '../../design/ostinato_theme.dart';
 import '../../design/widgets.dart';
 import '../../ui_copy.dart';
-import 'heard_cause.dart';
 import 'hearing_hint.dart';
 import 'hearing_hint_copy.dart';
 import 'practice_judge.dart';
 import 'practice_session_controller.dart';
+import 'silence.dart';
 
 /// What the screen says while a held note is waited for; nothing while none is.
 /// View only.
@@ -240,7 +240,7 @@ HearingHint practiceSetupCardHint(
 }) {
   final inLine = c.hearing.loudestInLineDb;
   if (shown != null &&
-      (shown == HearingHint.micSilent) == HeardCause.isSilence(inLine)) {
+      (shown == HearingHint.micSilent) == isSilence(inLine)) {
     return shown;
   }
   final route = c.inputRoute;

@@ -8,12 +8,12 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ostinato/app/app_message_ids.dart';
 import 'package:ostinato/app/app_translation_catalog.dart';
-import 'package:ostinato/app/practice/loop/heard_cause.dart';
 import 'package:ostinato/app/practice/loop/hearing_hint.dart';
 import 'package:ostinato/app/practice/loop/hearing_hint_copy.dart';
 import 'package:ostinato/app/practice/loop/practice_judge.dart';
 import 'package:ostinato/app/practice/loop/practice_marks.dart';
 import 'package:ostinato/app/practice/loop/practice_score.dart';
+import 'package:ostinato/app/practice/loop/silence.dart';
 import 'package:ostinato/app/practice/setup/audio_environment.dart';
 
 HearingObservation o(HearingReason r, {bool short = false}) =>
@@ -310,10 +310,10 @@ void main() {
       inLine: inLine,
       recent: mix(3, 3, HearingReason.noAttack),
     );
-    test('only below the level of the result (HeardCause.silenceDb)', () {
+    test('only below the level of the result (silenceDb)', () {
       expect(at(-160), HearingHint.micSilent);
-      expect(at(HeardCause.silenceDb - .1), HearingHint.micSilent);
-      expect(at(HeardCause.silenceDb), isNot(HearingHint.micSilent));
+      expect(at(silenceDb - .1), HearingHint.micSilent);
+      expect(at(silenceDb), isNot(HearingHint.micSilent));
       expect(at(-30), isNot(HearingHint.micSilent));
     });
     test('faint noise that never leaves the room floor is a sound', () {

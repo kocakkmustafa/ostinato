@@ -1,7 +1,7 @@
 import '../setup/setup_warning.dart';
-import 'heard_cause.dart';
 import 'practice_marks.dart';
 import 'practice_score.dart';
+import 'silence.dart';
 
 /// OST-078: which recovery hint goes with a run of "could not hear" notes.
 ///
@@ -24,7 +24,7 @@ enum HearingHint {
   /// A wired or Bluetooth headset microphone is the input.
   headsetMic,
 
-  /// No sound arrived in the line ([HeardCause.isSilence]).
+  /// No sound arrived in the line ([isSilence]).
   micSilent,
 
   /// Clipping dominates: too close or too loud.
@@ -162,7 +162,7 @@ final class HearingHintInput {
 
   /// No sound arrived in the line: the level of the result's own rule, so the
   /// result never says "sound reached the microphone" of such a line.
-  bool get micSilent => HeardCause.isSilence(loudestInLineDb);
+  bool get micSilent => isSilence(loudestInLineDb);
 
   /// The level never rose [kHintMicDeafMarginDb] above the room floor: nothing
   /// but the room was heard, so no hint may name a sound of the app or notes.
@@ -170,7 +170,7 @@ final class HearingHintInput {
   bool get onlyRoom {
     final floor = floorDb, peak = peakLevelDb;
     if (floor == null || peak == null) return false;
-    return HeardCause.isSilence(floor) || peak < floor + kHintMicDeafMarginDb;
+    return isSilence(floor) || peak < floor + kHintMicDeafMarginDb;
   }
 }
 

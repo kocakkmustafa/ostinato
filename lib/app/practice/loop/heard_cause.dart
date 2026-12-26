@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'practice_marks.dart';
 import 'practice_outcome.dart';
+import 'silence.dart';
 
 /// O2-096: why a run got no result ([PracticeRunSummary.verdictWithheld]), as
 /// far as the app knows it. It names what arrived, never what the player did,
@@ -24,16 +25,6 @@ enum HeardCause {
 
   /// The one next step the result offers.
   final NextStep step;
-
-  /// Below the smallest step of a 16-bit sample (about -90 dBFS) even when a
-  /// block holds a single one: no working microphone in a room is this quiet.
-  /// It only picks the sentence; no note is judged with it.
-  static const double silenceDb = -100;
-
-  /// The one rule for "no sound arrived", for the result and for the card
-  /// during the run (`HearingHintInput.micSilent`): faint noise is a sound.
-  /// Nobody measured ([db] null) is not silence.
-  static bool isSilence(double? db) => db != null && db < silenceDb;
 
   /// Null when the run has a result.
   static HeardCause? of(PracticeRunSummary s) {
