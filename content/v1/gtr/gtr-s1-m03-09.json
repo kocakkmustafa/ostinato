@@ -47,7 +47,7 @@
   "selfCheck": [
     { "en": "I plucked only the first note of each tie.", "tr": "Her bağın yalnız ilk notasını çaldım." },
     { "en": "I kept counting through the barline.", "tr": "Ölçü çizgisinde de saymayı sürdürdüm." },
-    { "en": "My line matched the reference at the slow tempo.", "tr": "Dizim yavaş tempoda referansla aynıydı." }
+    { "en": "My line matched the reference.", "tr": "Çaldıklarım referansla aynıydı." }
   ],
   "commonErrors": [
     {

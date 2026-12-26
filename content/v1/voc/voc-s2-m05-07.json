@@ -77,10 +77,10 @@
       }
     },
     {
-      "error": { "en": "Couldn't hear.", "tr": "Duyamadım." },
+      "error": { "en": "The sound did not come through clearly.", "tr": "Ses net duyulmadı." },
       "fix": {
-        "en": "Sing a little closer to the phone and hold the note longer; a breathy or very short sound is hard to read.",
-        "tr": "Telefona biraz daha yakın söyle ve notayı daha uzun tut; hışırtılı ya da çok kısa ses zor okunur."
+        "en": "Sing a little closer to the phone and hold the note longer; the app can hardly hear a breathy or very short sound.",
+        "tr": "Telefona biraz daha yakın söyle ve notayı daha uzun tut; uygulama hışırtılı ya da çok kısa bir sesi zor duyar."
       }
     }
   ],

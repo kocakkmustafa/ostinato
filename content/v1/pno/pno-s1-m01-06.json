@@ -59,7 +59,7 @@
   ],
   "commonErrors": [
     {
-      "error": { "en": "Couldn't hear.", "tr": "Duyamadım." },
+      "error": { "en": "The sound did not come through clearly.", "tr": "Ses net duyulmadı." },
       "fix": {
         "en": "Move the phone a little closer, close windows and switch off other sound sources. Play one key only and hold it down.",
         "tr": "Telefonu biraz yaklaştır, pencereleri kapat ve diğer ses kaynaklarını kapat. Yalnız bir tuşa bas ve basılı tut."

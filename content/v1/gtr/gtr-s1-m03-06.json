@@ -42,8 +42,8 @@
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "Level 1 timing, and beat 1 clearly stronger than beats 2 and 3. You judge the loudness by ear; the app does not measure it.",
-        "tr": "Seviye 1 zamanlama ölçütü; 1. vuruş 2. ve 3. vuruştan belirgin biçimde daha güçlü. Gürlüğe kulağınla sen karar verirsin; uygulama onu ölçmez."
+        "en": "Your notes must be close enough to the click to meet the Level 1 timing criteria, and beat 1 must be clearly stronger than beats 2 and 3. You judge the loudness by ear; the app does not measure it.",
+        "tr": "Çaldığın notalar, Seviye 1 zamanlama ölçütünü karşılayacak kadar kliğe yakın olmalı; 1. vuruş da 2. ve 3. vuruştan belirgin biçimde daha güçlü olmalı. Gürlüğe kulağınla sen karar verirsin; uygulama onu ölçmez."
       }
     }
   },
@@ -53,7 +53,7 @@
   "selfCheck": [
     { "en": "I could hear groups of three in my playing.", "tr": "Çalışımda üçlü grupları duyabildim." },
     { "en": "I did not speed up or slow down.", "tr": "Ne hızlandım ne de yavaşladım." },
-    { "en": "My line matched the reference at the slow tempo.", "tr": "Dizim yavaş tempoda referansla aynıydı." }
+    { "en": "My line matched the reference.", "tr": "Çaldıklarım referansla aynıydı." }
   ],
   "commonErrors": [
     {

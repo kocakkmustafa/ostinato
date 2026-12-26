@@ -70,7 +70,7 @@
       }
     },
     {
-      "error": { "en": "Couldn't hear.", "tr": "Duyamadım." },
+      "error": { "en": "The sound did not come through clearly.", "tr": "Ses net duyulmadı." },
       "fix": {
         "en": "Pluck one string only, a little firmer, and keep the phone close to the guitar in a quiet room.",
         "tr": "Yalnız bir teli biraz daha güçlü çek ve telefonu sessiz bir odada gitara yakın tut."

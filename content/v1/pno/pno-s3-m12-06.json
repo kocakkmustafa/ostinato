@@ -56,7 +56,7 @@
     { "en": "At each bar line the old chord stopped and the new one rang alone.", "tr": "Her ölçü çizgisinde eski akor durdu ve yenisi tek başına çınladı." },
     { "en": "The foot came up after the new bass note, not before it.", "tr": "Ayak yeni bas notasından önce değil, sonra kalktı." },
     { "en": "The eighths stayed even where the hands met.", "tr": "Ellerin buluştuğu yerde sekizlikler eşit kaldı." },
-    { "en": "My line matched the reference at the slow tempo.", "tr": "Dizim yavaş tempoda referansla aynıydı." }
+    { "en": "My line matched the reference.", "tr": "Çaldıklarım referansla aynıydı." }
   ],
   "commonErrors": [
     {

@@ -51,7 +51,7 @@
   "selfCheck": [
     { "en": "Each group started on a click.", "tr": "Her grup bir klikte başladı." },
     { "en": "I knew the first note of the next group before I played it.", "tr": "Sonraki grubun ilk notasını çalmadan önce biliyordum." },
-    { "en": "My line matched the reference at the slow tempo.", "tr": "Dizim yavaş tempoda referansla aynıydı." }
+    { "en": "My line matched the reference.", "tr": "Çaldıklarım referansla aynıydı." }
   ],
   "commonErrors": [
     {

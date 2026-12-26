@@ -73,7 +73,7 @@
       }
     },
     {
-      "error": { "en": "Couldn't hear.", "tr": "Duyamadım." },
+      "error": { "en": "The notes were not clear.", "tr": "Notalar net değildi." },
       "fix": {
         "en": "Don't push the top note louder; sing it lightly and hold it a little longer.",
         "tr": "Üst notayı yüksek sesle zorlama; hafifçe söyle ve biraz daha uzun tut."

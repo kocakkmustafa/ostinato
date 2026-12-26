@@ -68,14 +68,14 @@
       }
     },
     {
-      "error": { "en": "Couldn't hear the repeated note.", "tr": "Tekrarlanan notayı duyamadım." },
+      "error": { "en": "The app couldn't hear the repeated note.", "tr": "Uygulama tekrarlanan notayı duyamadı." },
       "fix": {
         "en": "Two syllables on the same note need a clear restart. Give each one its consonant and a tiny gap.",
         "tr": "Aynı notadaki iki hece net bir yeniden başlangıç ister. Her birine ünsüzünü ve küçük bir boşluk ver."
       }
     },
     {
-      "error": { "en": "Couldn't hear.", "tr": "Duyamadım." },
+      "error": { "en": "The sound did not come through clearly.", "tr": "Ses net duyulmadı." },
       "fix": {
         "en": "Find a quieter spot, keep the phone close and sing without headphones.",
         "tr": "Daha sessiz bir yer bul, telefonu yakın tut ve kulaklıksız söyle."

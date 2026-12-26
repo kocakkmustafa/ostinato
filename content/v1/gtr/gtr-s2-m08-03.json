@@ -47,7 +47,7 @@
   "selfCheck": [
     { "en": "Every note on a beat was a downstroke.", "tr": "Vuruştaki her nota aşağı penaydı." },
     { "en": "I did not speed up or slow down.", "tr": "Ne hızlandım ne de yavaşladım." },
-    { "en": "My line matched the reference at the slow tempo.", "tr": "Dizim yavaş tempoda referansla aynıydı." }
+    { "en": "My line matched the reference at the slow tempo.", "tr": "Yavaş tempoda çaldıklarım referansla aynıydı." }
   ],
   "commonErrors": [
     {
@@ -58,7 +58,7 @@
       }
     },
     {
-      "error": { "en": "Couldn't hear.", "tr": "Duyamadım." },
+      "error": { "en": "The sound did not come through clearly.", "tr": "Ses net duyulmadı." },
       "fix": {
         "en": "The upstrokes are too light. Let the pick go through the string the same distance both ways.",
         "tr": "Yukarı vuruşlar çok hafif. Pena teli iki yönde de aynı mesafeyle geçsin."

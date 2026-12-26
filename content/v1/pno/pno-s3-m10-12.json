@@ -84,8 +84,8 @@
         "tr": "Farklı nota, yarım ses alçak."
       },
       "fix": {
-        "en": "A sharp became a white key: F♯ in G or D major, C♯ in D major or G♯ in A minor. Say the black keys aloud in the empty bar before the scale.",
-        "tr": "Bir diyez beyaz tuşa dönüştü: Sol ya da Re majörde Fa♯, Re majörde Do♯ ya da La minörde Sol♯. Gamdan önceki boş ölçüde siyah tuşları sesli söyle."
+        "en": "A sharp became a white key: F♯ in G or D major, C♯ in D major or G♯ in A harmonic minor. Say the black keys aloud in the empty bar before the scale.",
+        "tr": "Bir diyez beyaz tuşa dönüştü: Sol ya da Re majörde Fa♯, Re majörde Do♯ ya da La armonik minörde Sol♯. Gamdan önceki boş ölçüde siyah tuşları sesli söyle."
       }
     },
     {

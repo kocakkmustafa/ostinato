@@ -56,7 +56,7 @@
     { "en": "The left hand was short every time.", "tr": "Sol el her seferinde kısa çaldı." },
     { "en": "The right hand stayed connected, with no gaps.", "tr": "Sağ el boşluksuz, bağlı kaldı." },
     { "en": "I did not speed up or slow down.", "tr": "Ne hızlandım ne de yavaşladım." },
-    { "en": "My line matched the reference at the slow tempo.", "tr": "Dizim yavaş tempoda referansla aynıydı." }
+    { "en": "My line matched the reference.", "tr": "Çaldıklarım referansla aynıydı." }
   ],
   "commonErrors": [
     {

@@ -63,8 +63,8 @@
   "commonErrors": [
     {
       "error": {
-        "en": "Couldn't hear several notes after a slip.",
-        "tr": "Bir hatadan sonra birkaç notayı duyamadım."
+        "en": "The app couldn't hear several notes after a slip.",
+        "tr": "Uygulama bir hatadan sonra birkaç notayı duyamadı."
       },
       "fix": {
         "en": "You stopped to fix a note. Let it go and come in on the next beat; keep counting through the slip.",
@@ -82,7 +82,7 @@
       }
     },
     {
-      "error": { "en": "Couldn't hear.", "tr": "Duyamadım." },
+      "error": { "en": "The sound did not come through clearly.", "tr": "Ses net duyulmadı." },
       "fix": {
         "en": "Find a quieter spot, keep the phone close and sing without headphones.",
         "tr": "Daha sessiz bir yer bul, telefonu yakın tut ve kulaklıksız söyle."

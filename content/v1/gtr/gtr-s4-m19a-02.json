@@ -51,7 +51,7 @@
   "selfCheck": [
     { "en": "My thumb played string 5 on beats 1 and 3 and string 4 on beats 2 and 4.", "tr": "Başparmağım 1. ve 3. vuruşta 5. teli, 2. ve 4. vuruşta 4. teli çaldı." },
     { "en": "I did not speed up or slow down.", "tr": "Ne hızlandım ne de yavaşladım." },
-    { "en": "My line matched the reference at the slow tempo.", "tr": "Dizim yavaş tempoda referansla aynıydı." }
+    { "en": "My line matched the reference.", "tr": "Çaldıklarım referansla aynıydı." }
   ],
   "commonErrors": [
     {

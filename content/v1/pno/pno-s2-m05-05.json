@@ -85,8 +85,8 @@
       "tr": "Her parmak kendi tuşunun üstünde kaldı."
     },
     {
-      "en": "My line matched the reference at the slow tempo.",
-      "tr": "Dizim yavaş tempoda referansla aynıydı."
+      "en": "My line matched the reference.",
+      "tr": "Çaldıklarım referansla aynıydı."
     }
   ],
   "commonErrors": [
@@ -102,8 +102,8 @@
     },
     {
       "error": {
-        "en": "Couldn't hear.",
-        "tr": "Duyamadım."
+        "en": "The sound did not come through clearly.",
+        "tr": "Ses net duyulmadı."
       },
       "fix": {
         "en": "A2 and B2 were too soft. Play from the arm, and move the phone closer to the left end of the keyboard.",

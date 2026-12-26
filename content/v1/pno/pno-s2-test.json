@@ -11,8 +11,8 @@
       "tr": "Test beş bölümden oluşur. Her bölüm kendi başına geçmeli; geçtiğin bölümler saklanır, yalnız kalanı tekrarlarsın."
     },
     {
-      "en": "Part 1, pentascales: four major and two minor, hands separate, at ♩=100. Part 2, scales: C, G and F major and A minor, one octave, hands separate, at ♩=80.",
-      "tr": "1. bölüm, pentaskallar: dört majör ve iki minör, eller ayrı, ♩=100. 2. bölüm, gamlar: Do, Sol ve Fa majör ile La minör, bir oktav, eller ayrı, ♩=80."
+      "en": "Part 1, pentascales: four major and two minor, hands separate, at ♩=100. Part 2, scales: C, G and F major and A harmonic minor (with G♯), one octave, hands separate, at ♩=80.",
+      "tr": "1. bölüm, pentaskallar: dört majör ve iki minör, eller ayrı, ♩=100. 2. bölüm, gamlar: Do, Sol ve Fa majör ile La armonik minör (Sol♯ ile), bir oktav, eller ayrı, ♩=80."
     },
     {
       "en": "Part 3, triads: broken triads and the inversion chain, right hand, at ♩=80.",
@@ -42,8 +42,8 @@
     "measurement": ["M!"],
     "engineSteps": ["A3", "A6"],
     "task": {
-      "en": "Complete five parts. 1 Pentascales: four major and two minor, hands separate, at ♩=100. 2 Scales: C, G, F major and A minor, one octave, hands separate, at ♩=80. 3 Triads: broken triads and the inversion chain at ♩=80. 4 Two hands: a new eight-bar piece at ♩=76. 5 Sight-reading: a new eight-bar line at ♩=66.",
-      "tr": "Beş bölümü tamamla. 1 Pentaskallar: dört majör ve iki minör, eller ayrı, ♩=100. 2 Gamlar: Do, Sol, Fa majör ve La minör, bir oktav, eller ayrı, ♩=80. 3 Üçlüler: ♩=80'de kırık üçlüler ve çevrim zinciri. 4 İki el: ♩=76'da yeni bir sekiz ölçülük parça. 5 Deşifre: ♩=66'da yeni bir sekiz ölçülük dizi."
+      "en": "Complete five parts. 1 Pentascales: four major and two minor, hands separate, at ♩=100. 2 Scales: C, G, F major and A harmonic minor (with G♯), one octave, hands separate, at ♩=80. 3 Triads: broken triads and the inversion chain at ♩=80. 4 Two hands: a new eight-bar piece at ♩=76. 5 Sight-reading: a new eight-bar line at ♩=66.",
+      "tr": "Beş bölümü tamamla. 1 Pentaskallar: dört majör ve iki minör, eller ayrı, ♩=100. 2 Gamlar: Do, Sol, Fa majör ve La armonik minör (Sol♯ ile), bir oktav, eller ayrı, ♩=80. 3 Üçlüler: ♩=80'de kırık üçlüler ve çevrim zinciri. 4 İki el: ♩=76'da yeni bir sekiz ölçülük parça. 5 Deşifre: ♩=66'da yeni bir sekiz ölçülük dizi."
     },
     "sections": [
       {
@@ -159,7 +159,7 @@
       }
     },
     {
-      "error": { "en": "Couldn't hear.", "tr": "Duyamadım." },
+      "error": { "en": "The sound did not come through clearly.", "tr": "Ses net duyulmadı." },
       "fix": {
         "en": "Find a quieter spot and keep the phone about an arm's length away.",
         "tr": "Daha sessiz bir yer bul ve telefonu yaklaşık bir kol boyu uzakta tut."

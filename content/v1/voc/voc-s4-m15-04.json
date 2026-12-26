@@ -19,7 +19,7 @@
     },
     {
       "en": "Low notes need less push, not more. Let them get quieter as you go down. Keep your chin level; don't tuck it to reach a note.",
-      "tr": "Pes notalar daha az itme ister, daha fazla değil. Aşağı indikçe kısılmalarına izin ver. Çeneni düz tut; bir notaya ulaşmak için içeri çekme."
+      "tr": "Pes notalar daha az güç ister, daha çok değil. Aşağı indikçe kısılmalarına izin ver. Çeneni düz tut; bir notaya ulaşmak için içeri çekme."
     },
     {
       "en": "Stop at the first round where the low do turns creaky, breathy or pressed. Stopping there is the goal of this lesson, not a failure.",
@@ -30,8 +30,8 @@
       "tr": "Basamaklar ilk do'ndan sayılır; bu yüzden yeni tonların çoğunda arızalar olur. Sen her yeni tonda yine sol-fa-mi-re-do diye düşün."
     },
     {
-      "en": "Work only in your comfortable range. If a note is not easy, leave it out and end the exercise there. Extending range is never forcing. If your throat feels tight, stop singing for today.",
-      "tr": "Yalnız rahat menzilinde çalış. Bir nota kolay değilse onu atla ve alıştırmayı orada bitir. Menzili genişletmek zorlamak değildir. Boğazın sıkışırsa bugünlük söylemeyi bırak."
+      "en": "Work only in your comfortable range. If a note is not easy, leave it out and end the exercise there. Never force your voice to reach higher or lower notes. If your throat feels tight, stop singing for today.",
+      "tr": "Yalnız rahat menzilinde çalış. Bir nota kolay değilse onu atla ve alıştırmayı orada bitir. Menzilini genişletmek için sesini asla zorlama. Boğazın sıkışırsa bugünlük söylemeyi bırak."
     }
   ],
   "referenceAudio": {
@@ -91,12 +91,12 @@
   "commonErrors": [
     {
       "error": {
-        "en": "Couldn't hear.",
-        "tr": "Duyamadım."
+        "en": "The sound did not come through clearly.",
+        "tr": "Ses net duyulmadı."
       },
       "fix": {
-        "en": "Very low or very soft notes are hard to read. Hum on 'mm' a little closer to the phone; if it still fails, stop at that round.",
-        "tr": "Çok pes ya da çok yumuşak notalar zor okunur. Telefona biraz daha yakın 'mm' ile mırıldan; yine olmazsa o turda dur."
+        "en": "The app can hardly hear very low or very soft notes. Hum on 'mm' a little closer to the phone; if it still fails, stop at that round.",
+        "tr": "Uygulama çok pes ya da çok yumuşak notaları zor duyar. Telefona biraz daha yakın 'mm' ile mırıldan; yine olmazsa o turda dur."
       }
     },
     {

@@ -51,7 +51,7 @@
   "selfCheck": [
     { "en": "I did not stop at the slides.", "tr": "Kaydırmalarda durmadım." },
     { "en": "After each slide my hand was ready in the new box.", "tr": "Her kaydırmadan sonra elim yeni kutuda hazırdı." },
-    { "en": "My line stayed even and clear at the slow tempo.", "tr": "Çaldığım dizi yavaş tempoda eşit ve net kaldı." }
+    { "en": "My line stayed even and clear.", "tr": "Çaldığım dizi eşit ve net kaldı." }
   ],
   "commonErrors": [
     {

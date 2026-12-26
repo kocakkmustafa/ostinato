@@ -66,7 +66,7 @@
       "fix": { "en": "In part 2, F♯4 often slips in at fret 7 on string 2. Use frets 5 and 8 there.", "tr": "2. bölümde 2. telin 7. perdesindeki Fa♯4 sık karışır. Orada 5. ve 8. perdeyi kullan." }
     },
     {
-      "error": { "en": "Couldn't hear.", "tr": "Duyamadım." },
+      "error": { "en": "The sound did not come through clearly.", "tr": "Ses net duyulmadı." },
       "fix": { "en": "Find a quieter spot, keep the phone close and use headphones for the click.", "tr": "Daha sessiz bir yer bul, telefonu yakın tut ve klik için kulaklık kullan." }
     }
   ],

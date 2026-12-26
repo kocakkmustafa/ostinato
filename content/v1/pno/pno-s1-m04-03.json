@@ -50,7 +50,7 @@
   "selfCheck": [
     { "en": "I counted every beat aloud, also on long notes and rests.", "tr": "Uzun notalarda ve suslarda da her vuruşu sesli saydım." },
     { "en": "I did not speed up or slow down.", "tr": "Ne hızlandım ne de yavaşladım." },
-    { "en": "My line matched the reference at the slow tempo.", "tr": "Dizim yavaş tempoda referansla aynıydı." }
+    { "en": "My line matched the reference.", "tr": "Çaldıklarım referansla aynıydı." }
   ],
   "commonErrors": [
     {
@@ -61,7 +61,7 @@
       }
     },
     {
-      "error": { "en": "Couldn't hear.", "tr": "Duyamadım." },
+      "error": { "en": "The sound did not come through clearly.", "tr": "Ses net duyulmadı." },
       "fix": {
         "en": "Your counting may be louder than the piano. Count more softly and press each key clearly.",
         "tr": "Sayımın piyanodan yüksek olabilir. Daha alçak sesle say ve her tuşa net bas."

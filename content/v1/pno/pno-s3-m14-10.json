@@ -85,7 +85,7 @@
     },
     {
       "en": "My line matched the reference at the slow tempo.",
-      "tr": "Dizim yavaş tempoda referansla aynıydı."
+      "tr": "Yavaş tempoda çaldıklarım referansla aynıydı."
     }
   ],
   "commonErrors": [
@@ -101,8 +101,8 @@
     },
     {
       "error": {
-        "en": "Couldn't hear.",
-        "tr": "Duyamadım."
+        "en": "The sound did not come through clearly.",
+        "tr": "Ses net duyulmadı."
       },
       "fix": {
         "en": "Soft fast notes are hard to separate. Play each note a little deeper into the key.",

@@ -11,8 +11,8 @@
       "tr": "Kök artık 5. telde: Do3, 5/3'te 2. parmakla. Elin II. pozisyonda kalır."
     },
     {
-      "en": "C major from string 5: C3 5/3, D3 5/5, E3 4/2, F3 4/3, G3 4/5, A3 3/2, B3 3/4, C4 3/5.",
-      "tr": "5. telden Do majör: Do3 5/3, Re3 5/5, Mi3 4/2, Fa3 4/3, Sol3 4/5, La3 3/2, Si3 3/4, Do4 3/5."
+      "en": "C major from string 5 (string/fret): C3 5/3, D3 5/5, E3 4/2, F3 4/3, G3 4/5, A3 3/2, B3 3/4, C4 3/5.",
+      "tr": "5. telden Do majör (tel/perde): Do3 5/3, Re3 5/5, Mi3 4/2, Fa3 4/3, Sol3 4/5, La3 3/2, Si3 3/4, Do4 3/5."
     },
     {
       "en": "Compare with G major from string 6: frets 3-5, then 2-3-5, then 2-4-5. It is the same shape, moved from strings 6-5-4 to strings 5-4-3.",
@@ -51,7 +51,7 @@
   "selfCheck": [
     { "en": "I started on fret 3 of string 5 with finger 2.", "tr": "5. telin 3. perdesinde 2. parmakla başladım." },
     { "en": "I can show how this shape matches G major from string 6.", "tr": "Bu şeklin 6. telden Sol majörle nasıl eşleştiğini gösterebiliyorum." },
-    { "en": "My line matched the reference at the slow tempo.", "tr": "Dizim yavaş tempoda referansla aynıydı." }
+    { "en": "My line matched the reference at the slow tempo.", "tr": "Yavaş tempoda çaldıklarım referansla aynıydı." }
   ],
   "commonErrors": [
     {

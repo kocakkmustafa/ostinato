@@ -100,8 +100,8 @@
     },
     {
       "error": {
-        "en": "Couldn't hear: the trill breaks off.",
-        "tr": "Duyamadım: titreşim kesiliyor."
+        "en": "The app couldn't hear you: the trill breaks off.",
+        "tr": "Uygulama seni duyamadı: titreşim kesiliyor."
       },
       "fix": {
         "en": "Let a little more gentle breath through, or switch to “mm” for now.",

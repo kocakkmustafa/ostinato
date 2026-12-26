@@ -30,8 +30,8 @@
       "tr": "Ses çatlayabilir ya da birden değişebilir; bu bir hata değildir. Sesi daha hafif ve daha yavaş yap, asla daha gür değil. Ses çatlarsa birkaç nefes dinlen, sonra daha yumuşak, hafif ve yavaş söyle; ikinci çatlamadan sonra bu alıştırmayı bugünlük bırak. Çizgideki bir sıçrama yalnızca ipucudur ve görevi asla bozmaz."
     },
     {
-      "en": "Work only in your comfortable range. If a note is not easy, leave it out and end the exercise there. Extending range is never forcing. If your throat feels tight, stop singing for today.",
-      "tr": "Yalnız rahat menzilinde çalış. Bir nota kolay değilse onu atla ve alıştırmayı orada bitir. Menzili genişletmek zorlamak değildir. Boğazın sıkışırsa bugünlük söylemeyi bırak."
+      "en": "Work only in your comfortable range. If a note is not easy, leave it out and end the exercise there. Never force your voice to reach higher or lower notes. If your throat feels tight, stop singing for today.",
+      "tr": "Yalnız rahat menzilinde çalış. Bir nota kolay değilse onu atla ve alıştırmayı orada bitir. Menzilini genişletmek için sesini asla zorlama. Boğazın sıkışırsa bugünlük söylemeyi bırak."
     }
   ],
   "referenceAudio": {
@@ -97,12 +97,12 @@
     },
     {
       "error": {
-        "en": "Couldn't hear.",
-        "tr": "Duyamadım."
+        "en": "The sound did not come through clearly.",
+        "tr": "Ses net duyulmadı."
       },
       "fix": {
-        "en": "Sing a little closer to the phone and hold the note longer; a breathy or very short sound is hard to read.",
-        "tr": "Telefona biraz daha yakın söyle ve notayı daha uzun tut; hışırtılı ya da çok kısa ses zor okunur."
+        "en": "Sing a little closer to the phone and hold the note longer; the app can hardly hear a breathy or very short sound.",
+        "tr": "Telefona biraz daha yakın söyle ve notayı daha uzun tut; uygulama hışırtılı ya da çok kısa bir sesi zor duyar."
       }
     }
   ],

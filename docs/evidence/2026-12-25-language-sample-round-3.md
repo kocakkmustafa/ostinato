@@ -603,3 +603,4 @@ Two fresh readers then read the difference without changing anything. The first 
 - The Turkish titles of the checkpoint lessons still say "geçişi" where the texts now say "geçiş dersi".
 - Two drills are written in the data but asked by no code of this build: the finger order in `pno-s2-m06-11` and the ordering in `pno-s2-m08-10`. That is a matter for the app, not for the texts.
 - Nothing of this was looked at on a device.
+- A later read of 70 lessons, which is not a fourth draw, is in `2026-12-26-confirming-read.md`.

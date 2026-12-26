@@ -188,10 +188,11 @@ Set<String> _quotedLabels(
   return narrowed.isEmpty ? _labels(en, catalog, locale) : narrowed;
 }
 
-/// The English answer with the privacy page of [tag], as the app opens it. The
-/// support page has English and Turkish only, so it stays.
-String _inLanguage(String en, String tag) =>
-    en.replaceAll('${privacyPageUri('en')}', '${privacyPageUri(tag)}');
+/// The English answer with the privacy and the support page of [tag], as the
+/// app opens them.
+String _inLanguage(String en, String tag) => en
+    .replaceAll('${privacyPageUri('en')}', '${privacyPageUri(tag)}')
+    .replaceAll('${supportPageUri('en')}', '${supportPageUri(tag)}');
 
 int _distance(String a, String b) {
   var row = List<int>.generate(b.length + 1, (i) => i);
@@ -269,6 +270,8 @@ void main() {
   test('the Turkish answer on deletion opens the Turkish privacy page', () {
     expect(_tr(13), contains('${privacyPageUri('tr')}#'));
     expect(_en(13), contains('${privacyPageUri('en')}#'));
+    expect(_tr(17), contains('${supportPageUri('tr')}.'));
+    expect(_en(17), contains('${supportPageUri('en')}.'));
   });
 
   test('"Setup" and "Settings" are clearly different words everywhere', () {

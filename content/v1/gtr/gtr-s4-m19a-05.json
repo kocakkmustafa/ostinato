@@ -51,7 +51,7 @@
   "selfCheck": [
     { "en": "The thumb never stopped at a chord change.", "tr": "Başparmak hiçbir akor geçişinde durmadı." },
     { "en": "The new chord sounded on beat 1.", "tr": "Yeni akor 1. vuruşta çaldı." },
-    { "en": "My line matched the reference at the slow tempo.", "tr": "Dizim yavaş tempoda referansla aynıydı." }
+    { "en": "My line matched the reference at the slow tempo.", "tr": "Yavaş tempoda çaldıklarım referansla aynıydı." }
   ],
   "commonErrors": [
     {

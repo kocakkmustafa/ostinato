@@ -66,7 +66,7 @@
       }
     },
     {
-      "error": { "en": "Couldn't hear.", "tr": "Duyamadım." },
+      "error": { "en": "The sound did not come through clearly.", "tr": "Ses net duyulmadı." },
       "fix": {
         "en": "Low notes are harder for the phone to hear. Pluck strings 5 and 6 a little firmer and keep the phone close to the guitar.",
         "tr": "Telefon pes notaları daha zor duyar. 5. ve 6. telleri biraz daha güçlü çek ve telefonu gitara yakın tut."

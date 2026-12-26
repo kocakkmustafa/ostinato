@@ -1,5 +1,6 @@
 // O2-096: a run without a result says what is known, and no more: nothing
 // arrived, the sound was cut, sound without a note, or too little heard.
+import 'dart:math' as math;
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
@@ -99,6 +100,11 @@ Future<ResultAction?> _show(
   return action;
 }
 
+/// A dull knock of [length] samples, well inside what the app listens to.
+Float64List _crack(int length) => Float64List.fromList([
+  for (var i = 0; i < length; i++) .02 * math.sin(2 * math.pi * 200 * i / rate),
+]);
+
 Future<HeardCause?> _played(Float64List audio) async {
   final rig = Rig('E2 F2 G2 F2');
   await rig.play(audio);
@@ -170,6 +176,51 @@ void main() {
   group('what the listening really delivers', () {
     test('zeros: nothing arrived', () async {
       expect(await _played(Float64List(11 * rate)), HeardCause.silent);
+    });
+
+    test('a crack before the line is no sound of the line', () async {
+      // The microphone cracks when it opens, then nothing arrives while the
+      // learner plays: not "sound reached the microphone", and not "no sound
+      // at all" either.
+      final audio = Float64List(11 * rate)..setAll(0, _crack(rate));
+      expect(await _played(audio), HeardCause.tooFew);
+    });
+
+    test('a sound inside the line, after a silent count-in', () async {
+      final audio = Float64List(11 * rate)
+        ..setAll(7 * rate, performance(1, {}));
+      expect(await _played(audio), HeardCause.noNote);
+    });
+
+    test('a crack as the microphone opens again after a pause', () async {
+      final rig = Rig('E2 F2 G2 F2', sound: false);
+      final c = rig.controller;
+      final crack = _crack(chunk), nothing = Float64List(chunk);
+      var at = 0;
+      Future<void> listen(bool Function() done) async {
+        for (var i = 0; i < 200 && !done(); i++) {
+          rig.channel.pushChunk(
+            i == 1 ? crack : nothing,
+            sampleRate: rate,
+            tNativeUs: at,
+          );
+          at += 100000;
+          rig.localUs += 100000;
+          await pumpEventQueue();
+          c.tick();
+          await pumpEventQueue();
+        }
+        expect(done(), isTrue, reason: '${c.phase} ${c.failure}');
+      }
+
+      await c.start();
+      await listen(() => c.outcomes.isNotEmpty);
+      await c.pauseForBackground();
+      at = 0;
+      await c.resumeAfterBackground();
+      await listen(() => c.phase == PracticePhase.finished);
+      expect(HeardCause.of(c.summary!), HeardCause.tooFew);
+      await rig.close();
     });
 
     test('a room without playing: sound, no note', () async {

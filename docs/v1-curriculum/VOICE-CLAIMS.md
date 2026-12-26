@@ -101,7 +101,7 @@ Not shown to anybody, and so not in the table: `pass.text`, `commonErrors`, `ada
 | H8 | Warm-up routine 1 | s1-m01-09 |
 | H8 | Completes a 3-minute warm-up: gentle hums, lip-trill slides and a smooth 1-2-3-2-1. | s1-m01-09 |
 | H8 | Warm up before each singing session. | s1-m01-09 +1 |
-| H8 | Keep it short and easy; a warm-up is an easy start, not a test. | s1-m01-09 +1 |
+| H8 | Keep it short and easy; don't strain to make it perfect. | s1-m01-09 +1 |
 | H4 | If your throat feels tight, stop and rest your voice for 30 minutes. | s1-m01-09 +15 |
 | M8 | For the hums, the screen draws your pitch as a line; no exact note is checked. | s1-m02-01 |
 | M8 | The app takes the middle value of all five, so one odd try does not matter. | s1-m02-02 |
@@ -202,7 +202,8 @@ Not shown to anybody, and so not in the table: `pass.text`, `commonErrors`, `ada
 | M5 | Part 1: listen to the full melody and answer 5 map questions on screen. | s2-m09-10 |
 | H8 | Your own warm-up and stop signals | s2-m09-11 |
 | H8 | Builds a five-minute warm-up order from earlier lessons, runs it once, and names their own stop signals. | s2-m09-11 |
-| H8 | A warm-up is an easy start, not a test. | s2-m09-11 |
+| H8 | A warm-up is an easy start. | s2-m09-11 |
+| H8 | Begin gently before the real work and don't strain to make it perfect. | s2-m09-11 |
 | H6 | Know your stop signals: pain, burning, hoarseness, a scratchy throat, breathlessness, dizziness or growing effort. | s2-m09-11 |
 | H6 | If a warm-up step feels effortful, stop for today; do not go on humming. | s2-m09-11 |
 | H8 | Choose your warm-up steps and their order, about five minutes in total. | s2-m09-11 |
@@ -293,7 +294,7 @@ Not shown to anybody, and so not in the table: `pass.text`, `commonErrors`, `ada
 | H6 | Recognises signs of vocal fatigue and ends a session with a soft humming cool-down. | s4-m15-13 |
 | H6 | Signs of fatigue: a voice that feels heavy, a scratchy throat, notes that need more effort than at the start, or a top note that keeps getting lower. | s4-m15-13 |
 | H6 | Stop at once, and for today, for pain, burning, dizziness, breathlessness, a scratchy throat or effort that keeps growing. | s4-m15-13 |
-| M8 | The app shows your pitch line; the cool-down is not a test. | s4-m15-13 |
+| M1 | The app shows your pitch line and checks only that the notes are in order and each within 30 cents; don't strain to make them perfect. | s4-m15-13 |
 | H6 | I checked my voice for fatigue signs before the cool-down. | s4-m15-13 |
 | H6 | I stopped singing for the day if I noticed a fatigue sign. | s4-m15-13 |
 | H8 | Warm up first with the full-range sirens, and keep the top light. | s4-m15-14 |

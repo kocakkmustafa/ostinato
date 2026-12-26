@@ -80,7 +80,7 @@
       }
     },
     {
-      "error": { "en": "Couldn't hear.", "tr": "Duyamadım." },
+      "error": { "en": "The sound did not come through clearly.", "tr": "Ses net duyulmadı." },
       "fix": {
         "en": "Keep the soft hum a clear tone, not a breath, and hold the phone at arm's length.",
         "tr": "Hafif mırıldanmayı nefes değil, net bir ses olarak tut ve telefonu kol mesafesinde tut."

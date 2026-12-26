@@ -50,7 +50,7 @@
   "selfCheck": [
     { "en": "I clapped once on each half and whole note and kept counting.", "tr": "Her ikilik ve birlikte bir kez alkışladım ve saymaya devam ettim." },
     { "en": "I held C4 down for its full count.", "tr": "Do4'ü sayımının sonuna kadar basılı tuttum." },
-    { "en": "My line matched the reference at the slow tempo.", "tr": "Dizim yavaş tempoda referansla aynıydı." }
+    { "en": "My line matched the reference.", "tr": "Çaldıklarım referansla aynıydı." }
   ],
   "commonErrors": [
     {
@@ -61,7 +61,7 @@
       }
     },
     {
-      "error": { "en": "Couldn't hear.", "tr": "Duyamadım." },
+      "error": { "en": "The sound did not come through clearly.", "tr": "Ses net duyulmadı." },
       "fix": {
         "en": "Clap short and crisp, palms flat, and keep the phone near the keyboard.",
         "tr": "Kısa ve net alkışla, avuçlar düz; telefonu klavyenin yakınında tut."

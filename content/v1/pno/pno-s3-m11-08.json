@@ -23,7 +23,7 @@
     },
     {
       "en": "Shape each phrase: grow a little towards its middle and relax towards its end. Keep the left hand softer than the melody throughout.",
-      "tr": "Her cümleyi biçimlendir: ortasına doğru biraz büyüt, sonuna doğru gevşet. Sol eli baştan sona melodiden yumuşak tut."
+      "tr": "Her cümlede ortasına doğru biraz güçlen, sonuna doğru hafifle. Sol eli baştan sona melodiden yumuşak tut."
     },
     {
       "en": "The microphone can't judge keys that sound together, so here it gives no result. A connected keyboard lets the app judge this line.",
@@ -85,8 +85,8 @@
       "tr": "4. ölçü açık, 8. ölçü bitmiş gibi duyuldu."
     },
     {
-      "en": "My line matched the reference at the slow tempo.",
-      "tr": "Dizim yavaş tempoda referansla aynıydı."
+      "en": "My line matched the reference.",
+      "tr": "Çaldıklarım referansla aynıydı."
     }
   ],
   "commonErrors": [

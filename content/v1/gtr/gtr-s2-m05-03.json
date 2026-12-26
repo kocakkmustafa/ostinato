@@ -65,8 +65,8 @@
     {
       "error": { "en": "Different chord: string 1 not heard.", "tr": "Farklı akor: 1. tel duyulmadı." },
       "fix": {
-        "en": "In A, three fingers crowd fret 2 and touch string 1. Angle the fingers slightly and keep the tips up.",
-        "tr": "A'da üç parmak 2. perdede sıkışıp 1. tele değiyor. Parmakları hafif eğik diz ve uçları dik tut."
+        "en": "In A, three fingers crowd fret 2 and touch string 1. Angle the fingers slightly, keep them curved and press with the tips.",
+        "tr": "A'da üç parmak 2. perdede sıkışıp 1. tele değiyor. Parmakları hafif eğik diz, kıvrık tut ve uçlarıyla bas."
       }
     },
     {

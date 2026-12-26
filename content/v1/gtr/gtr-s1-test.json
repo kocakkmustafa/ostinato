@@ -11,31 +11,31 @@
       "tr": "Test beş bölümden oluşur. Her bölümü kendin kontrol edersin."
     },
     {
-      "en": "Part 1, tuning: tune all six strings. Part 2, single notes: play a new eight-bar line on all strings at ♩=72.",
-      "tr": "1. bölüm, akort: altı teli akort et. 2. bölüm, tek notalar: tüm tellerde yeni bir sekiz ölçülük diziyi ♩=72'de çal."
+      "en": "Part 1, tuning: tune all six strings. Part 2, single notes: choose an eight-bar melody you have not played before that uses all six strings, and play it at ♩=72.",
+      "tr": "1. bölüm, akort: altı teli akort et. 2. bölüm, tek notalar: daha önce çalmadığın, altı telin hepsini kullanan sekiz ölçülük bir ezgi seç ve ♩=72'de çal."
     },
     {
       "en": "Part 3, chords: play Em, Am, E, A, D, G and C in order; listen to each string yourself.",
       "tr": "3. bölüm, akorlar: Em, Am, E, A, D, G ve C'yi sırayla çal; her teli kendin dinle."
     },
     {
-      "en": "Part 4, changes and rhythm: strum G–D–Em–C for eight bars in quarter notes at a steady ♩=70.",
-      "tr": "4. bölüm, geçiş ve ritim: sabit ♩=70'te sekiz ölçü dörtlük vuruşla G–D–Em–C çal."
+      "en": "Part 4, changes and rhythm: strum G–D–Em–C in quarter notes, one bar per chord, twice through (eight bars), at a steady ♩=70.",
+      "tr": "4. bölüm, geçiş ve ritim: G–D–Em–C'yi dörtlüklerle, her akora bir ölçü vererek iki kez (sekiz ölçü), sabit ♩=70'te çal."
     },
     {
       "en": "Part 5, ear: hear an open string without looking and name it.",
       "tr": "5. bölüm, kulak: bakmadan bir açık teli dinle ve hangi tel olduğunu söyle."
     },
     {
-      "en": "Choose new material for every attempt.",
-      "tr": "Her denemede yeni malzeme seç."
+      "en": "For every attempt, choose a new melody for part 2. The chords of parts 3 and 4 stay the same.",
+      "tr": "Her deneme için 2. bölüme yeni bir ezgi seç. 3. ve 4. bölümün akorları aynı kalır."
     }
   ],
   "referenceAudio": {
     "kinds": ["SE", "S"],
     "brief": {
-      "en": "Each new part-2 line once at ♩=72; the G–D–Em–C accompaniment loop at ♩=70; synthesized open strings E2 to E4 for part 5.",
-      "tr": "2. bölümün her yeni dizisi bir kez ♩=72'de; ♩=70'te G–D–Em–C eşlik döngüsü; 5. bölüm için Mi2'den Mi4'e sentez açık teller."
+      "en": "The G–D–Em–C accompaniment loop at ♩=70; synthesized open strings E2 to E4 for part 5.",
+      "tr": "♩=70'te G–D–Em–C eşlik döngüsü; 5. bölüm için Mi2'den Mi4'e sentez açık teller."
     }
   },
   "practice": {
@@ -43,14 +43,14 @@
     "measurement": ["M!"],
     "engineSteps": ["A1", "A2", "A3", "A4"],
     "task": {
-      "en": "Complete five parts. 1 Tuning: six strings. 2 Single notes: a new eight-bar line on all strings at ♩=72. 3 Chords: Em, Am, E, A, D, G, C in order, string by string. 4 Changes and rhythm: G–D–Em–C, eight bars of quarter-note strums at ♩=70. 5 Ear, your own check: play an open string without looking, or ask someone to play one, and name it. Do this 6 times.",
-      "tr": "Beş bölümü tamamla. 1 Akort: altı tel. 2 Tek notalar: tüm tellerde ♩=72'de yeni bir sekiz ölçülük dizi. 3 Akorlar: Em, Am, E, A, D, G, C sırayla, tel tel. 4 Geçiş ve ritim: ♩=70'te sekiz ölçü dörtlük vuruşla G–D–Em–C. 5 Kulak, kendi kontrolün: bakmadan bir açık tel çal ya da birinden çalmasını iste ve hangi tel olduğunu söyle. Bunu 6 kez yap."
+      "en": "Complete five parts. 1 Tuning: six strings. 2 Single notes: an eight-bar melody you have not played before that uses all six strings, at ♩=72. 3 Chords: Em, Am, E, A, D, G, C in order, string by string. 4 Changes and rhythm: G–D–Em–C, one bar per chord, twice through (eight bars), quarter-note strums at ♩=70. 5 Ear, your own check: play an open string without looking, or ask someone to play one, and name it. Do part 5 six times.",
+      "tr": "Beş bölümü tamamla. 1 Akort: altı tel. 2 Tek notalar: daha önce çalmadığın, altı telin hepsini kullanan sekiz ölçülük bir ezgi, ♩=72. 3 Akorlar: Em, Am, E, A, D, G, C sırayla, tel tel. 4 Geçiş ve ritim: G–D–Em–C, her akora bir ölçü, iki kez (sekiz ölçü), ♩=70'te dörtlük vuruşlarla. 5 Kulak, kendi kontrolün: bakmadan bir açık tel çal ya da birinden çalmasını iste ve hangi tel olduğunu söyle. 5. bölümü altı kez yap."
     },
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "Tuning: every string within 5 cents. The criteria for the other parts are on each lesson's own screen.",
-        "tr": "Akort: her tel 5 cent içinde. Diğer bölümlerin ölçütleri her dersin kendi ekranında yazar."
+        "en": "Tuning: every string within 5 cents. Ear: at least 5 of 6 answers correct. Single notes, chords and changes: the Level 1 criteria, as in the lessons “Eight-bar note study”, “C major” and “Four-chord loop”.",
+        "tr": "Akort: her tel 5 cent içinde. Kulak: 6 cevabın en az 5'i doğru. Tek notalar, akorlar ve geçişler: “Sekiz ölçülük nota çalışması”, “Do majör” ve “Dört akorlu döngü” derslerindeki gibi Seviye 1 ölçütleri."
       },
       "minCorrect": 5
     },

@@ -1,13 +1,15 @@
-/// The public legal pages. The site serves Turkish without a language in the
-/// path and every other app language under its own tag (read on 2026-12-24:
-/// all 14 answer in their own language). [languageTag] is a
-/// `canonicalLanguageTag`.
-Uri termsPageUri(String languageTag) => _legalPage(languageTag, 'terms');
+/// The public pages of the site that the app opens. The site serves Turkish
+/// without a language in the path and every other app language under its own
+/// tag (read on 2026-12-26: all 14 answer in their own language, on all three
+/// pages). [languageTag] is a `canonicalLanguageTag`.
+Uri termsPageUri(String languageTag) => _publicPage(languageTag, 'terms');
 
 Uri privacyPageUri(String languageTag) =>
-    _legalPage(languageTag, 'privacy/motion');
+    _publicPage(languageTag, 'privacy/motion');
 
-Uri _legalPage(String languageTag, String page) => Uri.parse(
+Uri supportPageUri(String languageTag) => _publicPage(languageTag, 'support');
+
+Uri _publicPage(String languageTag, String page) => Uri.parse(
   languageTag == 'tr'
       ? 'https://yulalab.com/$page'
       : 'https://yulalab.com/$languageTag/$page',

@@ -31,7 +31,7 @@
     },
     {
       "en": "Listen to the crossing note: it should be as loud and as long as its neighbours.",
-      "tr": "Geçiş notasını dinle: komşuları kadar gür ve uzun olmalı."
+      "tr": "Parmak geçişindeki notayı dinle: komşuları kadar gür ve uzun olmalı."
     }
   ],
   "referenceAudio": {
@@ -79,7 +79,7 @@
   "selfCheck": [
     {
       "en": "The crossing note was as even as its neighbours.",
-      "tr": "Geçiş notası komşuları kadar eşitti."
+      "tr": "Parmak geçişindeki nota, komşuları kadar eşitti."
     },
     {
       "en": "My elbow moved sideways with the hand; it did not lift.",
@@ -90,8 +90,8 @@
       "tr": "Bileğim düz ve gevşek kaldı."
     },
     {
-      "en": "My line matched the reference at the slow tempo.",
-      "tr": "Dizim yavaş tempoda referansla aynıydı."
+      "en": "My line matched the reference.",
+      "tr": "Çaldıklarım referansla aynıydı."
     }
   ],
   "commonErrors": [
@@ -102,7 +102,7 @@
       },
       "fix": {
         "en": "The crossing note comes late. Move the thumb toward its key while the finger before it is still playing. Loop that one bar at ♩=50.",
-        "tr": "Geçiş notası geç geliyor. Önceki parmak hâlâ çalarken başparmağı tuşuna doğru götür. O ölçüyü ♩=50'de döngüle."
+        "tr": "Parmak geçişindeki nota geç geliyor. Önceki parmak hâlâ çalarken başparmağı tuşuna doğru götür. O ölçüyü ♩=50'de döngüle."
       }
     },
     {

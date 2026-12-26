@@ -73,10 +73,10 @@
       }
     },
     {
-      "error": { "en": "Couldn't hear.", "tr": "Duyamadım." },
+      "error": { "en": "The syllables were not clear.", "tr": "Heceler net değildi." },
       "fix": {
-        "en": "Sing a little more clearly on an open vowel and keep the phone at arm's length.",
-        "tr": "Biraz daha net, açık bir ünlüyle söyle; telefonu kol mesafesinde tut."
+        "en": "Sing each syllable a little more clearly, with an open vowel.",
+        "tr": "Her heceyi biraz daha net, açık bir ünlüyle söyle."
       }
     }
   ],
