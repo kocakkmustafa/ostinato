@@ -37,6 +37,7 @@ Future<MotionAccountRuntime> _closedServer({
   required Future<Iterable<String>> Function() localAccountIds,
   MotionMembershipCache? membershipCache,
   LocalStorage? sessionStorage,
+  MotionLastConfirmationStore? lastConfirmationStore,
 }) => MotionAccountRuntime.initialize(
   url: 'http://127.0.0.1:9',
   publishableKey: 'closed-placeholder',
@@ -46,4 +47,5 @@ Future<MotionAccountRuntime> _closedServer({
   localAccountIds: localAccountIds,
   membershipCache: membershipCache,
   sessionStorage: sessionStorage,
+  lastConfirmationStore: lastConfirmationStore,
 );

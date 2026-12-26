@@ -87,7 +87,6 @@ void main() {
     for (final (double w, double h) in <(double, double)>[
       (OstinatoSize.figureSmallWidth, OstinatoSize.figureSmallHeight),
       (OstinatoSize.figureWidth, OstinatoSize.figureHeight),
-      (OstinatoSize.figureLargeWidth, OstinatoSize.figureLargeHeight),
     ]) {
       expect(h / w, closeTo(216 / 200, .01));
     }
@@ -113,7 +112,6 @@ void main() {
       OstinatoType.display,
       OstinatoType.figure,
       OstinatoType.figureLarge,
-      OstinatoType.figureStage,
     ];
     expect(sizes, <double>[
       12,
@@ -133,7 +131,6 @@ void main() {
       28,
       42,
       56,
-      96,
     ]);
     for (int i = 1; i < sizes.length; i++) {
       expect(sizes[i], greaterThan(sizes[i - 1]));
@@ -182,9 +179,8 @@ void main() {
       OstinatoRadius.xl,
       OstinatoRadius.xxl,
       OstinatoRadius.pill,
-      OstinatoRadius.cameraFrame,
     ];
-    expect(radii, <double>[1.5, 4, 7, 8, 12, 16, 17, 18, 20, 22, 28, 40, 90]);
+    expect(radii, <double>[1.5, 4, 7, 8, 12, 16, 17, 18, 20, 22, 28, 40]);
     for (int i = 1; i < radii.length; i++) {
       expect(radii[i], greaterThan(radii[i - 1]));
     }

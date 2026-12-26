@@ -49,8 +49,9 @@ internal class PracticeAudioArbiter(
 
   /** FK1: one staged mono PCM buffer; staging is memory only and starts nothing. */
   interface StagedOutputFactory : OutputFactory {
-    /** Replaces any staged buffer and returns its asset id. */
-    fun stage(samples: FloatArray, sampleRate: Int): String
+    /** Replaces any staged buffer and returns its asset id. With [loop] it
+     * repeats without a gap until it is stopped (O2-072, the metronome). */
+    fun stage(samples: FloatArray, sampleRate: Int, loop: Boolean): String
     fun isStaged(assetId: String): Boolean
   }
   interface OutputPort {
@@ -58,6 +59,11 @@ internal class PracticeAudioArbiter(
     fun stop()
     /** Must also abandon the same audio-focus request; throw if either release fails. */
     fun release()
+    /** Called when the system takes the sound away (focus lost, headphones
+     * unplugged). Set before [start]; a port that cannot tell ignores it. */
+    var onLost: (() -> Unit)?
+      get() = null
+      set(value) {}
   }
   interface Reply {
     fun success(value: Map<String, Any?>)
@@ -379,6 +385,12 @@ internal class PracticeAudioArbiter(
             held.contextGeneration == contextGeneration
         }
         if (mayStart) {
+          // O2-072: a sound without an end does not outlive its headphones.
+          created.onLost = {
+            work.main {
+              synchronized(gate) { if (lease === held) requestOutputCloseLocked(held) }
+            }
+          }
           created.start()
           started = true
         }
@@ -413,6 +425,7 @@ internal class PracticeAudioArbiter(
    * while an output lease is past "reserved", so playing audio is never swapped. */
   fun stageReference(
     owner: Binding, token: String, generation: Long, samples: FloatArray, sampleRate: Int,
+    loop: Boolean = false,
   ): Map<String, Any?> = synchronized(gate) {
     requireOwnerLocked(owner, token, generation)
     val staged = outputFactory as? StagedOutputFactory ?: throw AudioFault("output_asset_unavailable")
@@ -421,7 +434,7 @@ internal class PracticeAudioArbiter(
     if ((sampleRate != 44_100 && sampleRate != 48_000) || samples.isEmpty() ||
       samples.size > sampleRate * MAX_REFERENCE_SECONDS ||
       samples.any { !it.isFinite() || it > 1f || it < -1f }) throw AudioFault("bad_args")
-    mapOf("assetId" to staged.stage(samples, sampleRate))
+    mapOf("assetId" to staged.stage(samples, sampleRate, loop))
   }
 
   fun closeAll(

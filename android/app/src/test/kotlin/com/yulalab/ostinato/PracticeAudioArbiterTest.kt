@@ -77,6 +77,7 @@ class PracticeAudioArbiterTest {
     var releases = 0
     var startThrows = false
     var releaseThrows = false
+    override var onLost: (() -> Unit)? = null
     override fun start() {
       ++starts
       if (startThrows) throw IllegalStateException("start")
@@ -105,8 +106,9 @@ class PracticeAudioArbiterTest {
   private class StagedFactory(val port: OutputPort) : PracticeAudioArbiter.StagedOutputFactory {
     var stagedId: String? = null
     val created = mutableListOf<String>()
-    override fun stage(samples: FloatArray, sampleRate: Int): String =
-      "ref-${samples.size}-$sampleRate".also { stagedId = it }
+    var loop: Boolean? = null
+    override fun stage(samples: FloatArray, sampleRate: Int, loop: Boolean): String =
+      "ref-${samples.size}-$sampleRate".also { stagedId = it; this.loop = loop }
     override fun isStaged(assetId: String) = stagedId == assetId
     override fun create(assetId: String) = port.also { created += assetId }
   }
@@ -1496,8 +1498,13 @@ class PracticeAudioArbiterTest {
     expectCode("bad_args") { stage(FloatArray(48_000 * 90 + 1), 48_000) }
     expectCode("bad_args") { stage(FloatArray(44_100 * 90 + 1), 44_100) }
     assertEquals("ref-3969000-44100", stage(FloatArray(44_100 * 90), 44_100)["assetId"])
+    // The metronome: the same way, repeated until it is stopped (O2-072).
+    h.arbiter.stageReference(owner, owner.ownerToken, owner.engineGeneration,
+      floatArrayOf(.1f), 48_000, loop = true)
+    assertEquals(true, h.stagedFactory!!.loop)
     val id = stage(floatArrayOf(0f, .25f, -.25f), 48_000)["assetId"] as String
     assertEquals("ref-3-48000", id)
+    assertEquals(false, h.stagedFactory!!.loop)
 
     val permit = h.reserve(owner, a, "output")
     val unknown = OutputReply().also {
@@ -1523,6 +1530,26 @@ class PracticeAudioArbiterTest {
     h.work.hardwareOne(); h.work.mainAll()
     assertEquals(1, h.output.releases)
     assertEquals(true, h.state(owner)["allClear"])
+
+    // Focus lost or headphones unplugged: closed without a word from Dart.
+    val third = h.reserve(owner, a, "output")
+    val looping = OutputReply().also {
+      h.arbiter.startOutput(owner, owner.ownerToken, owner.engineGeneration,
+        h.state(owner)["contextGeneration"] as Long, a,
+        third["leaseGeneration"] as Long, id, it)
+    }
+    h.work.hardwareOne(); h.work.mainAll()
+    assertEquals(listOf("playing"), looping.calls)
+    val lost = h.output.onLost!!
+    lost(); h.work.mainAll()
+    assertEquals("closing", h.state(owner)["outputPhase"])
+    h.work.hardwareOne(); h.work.mainAll()
+    assertEquals(2, h.output.releases)
+    assertEquals(true, h.state(owner)["allClear"])
+    // A late word about it closes nothing newer.
+    h.reserve(owner, b, "output")
+    lost(); h.work.mainAll()
+    assertEquals("reserved", h.state(owner)["outputPhase"])
   }
 
   @Test fun unapprovedOutputHasNoPortAndNoPlaybackReceipt() {

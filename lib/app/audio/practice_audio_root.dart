@@ -612,10 +612,24 @@ final class PracticeAudioRootOwner {
 
   /// FK1: stages Dart-synthesized PCM natively (memory only) and returns its
   /// asset id for a reference-only grant. Null without the native arbiter.
-  Future<String?> stageReference(Float32List samples, int sampleRate) async {
+  Future<String?> stageReference(
+    Float32List samples,
+    int sampleRate, {
+    bool loop = false,
+  }) async {
     final arbiter = _captureArbiter;
     if (_disposed || !allowReferenceOutput || arbiter == null) return null;
-    return arbiter.stageReference(samples, sampleRate);
+    return arbiter.stageReference(samples, sampleRate, loop: loop);
+  }
+
+  /// [PracticeAudioLease.stillPlaying]; no answer counts as closed.
+  Future<bool> stillPlaying(PracticeAudioTicket ticket) async {
+    if (_disposed) return false;
+    try {
+      return await _lease.stillPlaying(ticket);
+    } on Object {
+      return false;
+    }
   }
 
   /// This seam proves Dart ordering with a fake player. Shipping lessons never

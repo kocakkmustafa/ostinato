@@ -335,7 +335,7 @@ void main() {
         now: () => DateTime.now().subtract(const Duration(days: 1)),
       );
       final read = await t.runAsync(behind.load);
-      expect(read, isEmpty);
+      expect(read!.keys, [_earLesson]);
       expect((behind.fileIsDamaged, behind.fileIsNewer), (false, false));
     });
 

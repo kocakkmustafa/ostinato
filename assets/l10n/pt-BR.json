@@ -1050,7 +1050,6 @@
 "7e70443302ae36e6":"O áudio fica na memória temporária deste dispositivo. Nunca é gravado nem enviado. Sair desta tela, mudar de conta ou deixar o primeiro plano interrompe a observação e solicita o fechamento do microfone; voltar não reinicia. Se o indicador de microfone do dispositivo continuar aceso, feche o aplicativo.",
 "7f78e7c2138a962e":"professores de piano",
 "82d3031f0fa5ab7c":"Atualizar estado do microfone",
-"8300adea223ffedb":"Referências de postura de piano e aulas escritas. Avaliação por câmera e pontuação de postura indisponíveis. Estas aulas de postura não medem suas notas ou o tempo delas.",
 "839eb4d4d3842bec":"Câmera",
 "8445ec1354e8816c":"batida para cima",
 "84f404ba51838fb2":"O que não há aqui — e por quê",
@@ -1106,7 +1105,6 @@
 "bab887e3badf727e":"A observação de notas está parada. Inicie apenas quando quiser observar.",
 "bb26c902aad236e4":"Interrompido",
 "bbe84d0000fd541d":"Não é uma ferramenta médica",
-"be22133c9f57ad67":"Referências de postura de canto e aulas escritas. Avaliação por câmera e pontuação de postura indisponíveis. Estas aulas de postura não usam microfone.",
 "be2d82ed3c712680":"Conferindo a entrada de microfone. Se não for possível identificar o microfone integrado, a captura parará.",
 "be7a5ef091d2eaed":"Limitado e claro sobre isso.",
 "be9339850d9fee74":"Alinhamento do tronco ao sentar — comparado com 7 professores de violão independentes que concordam entre si dentro de 2.24 graus; essa concordância foi confirmada com a referência gravada que criamos a partir deles",
@@ -2875,6 +2873,9 @@
 "9d24d59c6c4a8d74":"A proporção de swing é quanto do tempo a primeira colcheia ocupa. Reta é 50%; a sensação de tercina é cerca de 67%. Busque a sensação de tercina de ouvido.",
 "8df10255e63fe9b0":"A segunda nota soou fraca demais ou pouco clara.",
 "4b13b4c534c09d9e":"O som não foi ouvido com clareza.",
-"b3403d10b72bb132":"A junção entre duas frases continua se quebrando. Os pontos de respiração estão marcados, mas o fim da primeira frase não está seguro."
+"b3403d10b72bb132":"A junção entre duas frases continua se quebrando. Os pontos de respiração estão marcados, mas o fim da primeira frase não está seguro.",
+"d7cf03f618aa6166":"Iniciar o metrônomo",
+"329bec735f58c798":"Parar o metrônomo",
+"a194b2294e2e3e52":"O metrônomo não pode tocar agora. Pare outros áudios e tente de novo."
 }
 }

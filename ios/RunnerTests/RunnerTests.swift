@@ -594,8 +594,10 @@ private final class FakeStagedOutput: PracticeStagedOutput {
   var startedIds: [String] = []
   var stopCalls = 0
 
-  func stage(samples: [Float], sampleRate: Int) -> String {
+  var stagedLoop: Bool?
+  func stage(samples: [Float], sampleRate: Int, loop: Bool) -> String {
     stagedCount = samples.count
+    stagedLoop = loop
     stagedId = "ref-\(samples.count)-\(sampleRate)"
     return stagedId!
   }
@@ -888,11 +890,13 @@ final class PracticeAudioArbiterTests: XCTestCase {
     func pcm(_ values: [Float]) -> FlutterStandardTypedData {
       FlutterStandardTypedData(float32: values.withUnsafeBufferPointer { Data(buffer: $0) })
     }
-    func stage(_ values: [Float], rate: Int) -> Any? {
-      call(arbiter, owner, "stageReference", ownerFields(owner).merging([
-        "samples": pcm(values), "sampleRate": rate
-      ]) { _, rhs in rhs })
+    func stage(_ values: [Float], rate: Int, loop: Any? = nil) -> Any? {
+      var fields: [String: Any] = ["samples": pcm(values), "sampleRate": rate]
+      if let loop = loop { fields["loop"] = loop }
+      return call(arbiter, owner, "stageReference",
+                  ownerFields(owner).merging(fields) { _, rhs in rhs })
     }
+    XCTAssertEqual((stage([0.1], rate: 48000, loop: "yes") as? FlutterError)?.code, "bad_args")
     XCTAssertEqual((stage([0, 0.5], rate: 22050) as? FlutterError)?.code, "bad_args")
     XCTAssertEqual((stage([0, 1.5], rate: 48000) as? FlutterError)?.code, "bad_args")
     XCTAssertEqual((stage([Float.nan], rate: 48000) as? FlutterError)?.code, "bad_args")
@@ -902,7 +906,11 @@ final class PracticeAudioArbiterTests: XCTestCase {
     XCTAssertNil(output.stagedId)
     let longest = stage(Array(silence.dropLast()), rate: 44100) as? [String: Any]
     XCTAssertEqual(longest?["assetId"] as? String, "ref-3969000-44100")
+    // The metronome: the same way, repeated until it is stopped (O2-072).
+    XCTAssertNotNil(stage([0.1], rate: 48000, loop: true) as? [String: Any])
+    XCTAssertEqual(output.stagedLoop, true)
     let assetId = (stage([0, 0.25, -0.25], rate: 48000) as? [String: Any])?["assetId"] as? String
+    XCTAssertEqual(output.stagedLoop, false)
     XCTAssertEqual(assetId, "ref-3-48000")
 
     let reserved = call(arbiter, owner, "reserve", ownerFields(owner).merging([
@@ -1273,7 +1281,7 @@ final class PracticeAudioArbiterTests: XCTestCase {
   /// Reserves the output and plays one staged buffer; returns the lease fields.
   private func playReference(_ arbiter: PracticeAudioArbiter, _ owner: PracticeAudioOwner,
                              _ output: FakeStagedOutput) -> [String: Any] {
-    let assetId = output.stage(samples: [0, 0.25], sampleRate: 48000)
+    let assetId = output.stage(samples: [0, 0.25], sampleRate: 48000, loop: false)
     let context = audioState(arbiter, owner)["contextGeneration"]!
     let reserved = reserveOutput(arbiter, owner) as? [String: Any]
     XCTAssertEqual(reserved?["status"] as? String, "reserved")

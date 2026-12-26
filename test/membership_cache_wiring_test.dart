@@ -280,23 +280,68 @@ void main() {
       await launch.close();
     });
 
+    // O2-116: the sign-out that follows a deletion clears it as well, but an
+    // app closed in between must not open the deleted account offline.
+    Future<OstinatoLastConfirmationStore> confirmedBefore([
+      String userId = _alice,
+    ]) async {
+      final store = OstinatoLastConfirmationStore(supportRoot: dir);
+      await store.write(
+        MotionLastConfirmation(userId: userId, confirmedAt: DateTime.now()),
+      );
+      expect(await store.read(), isNotNull);
+      return store;
+    }
+
     test('a deleted account found by Core forgets the answer', () async {
       final launch = await _Launch.start(dir);
       await disk.write(_record(at: DateTime.now()));
+      final confirmed = await confirmedBefore();
       await launch.onDeletedAccount(_alice);
       expect(await launch.file.exists(), isFalse);
+      expect(await confirmed.read(), isNull);
       await launch.close();
     });
 
     test('and it is forgotten even when the local erase fails', () async {
       final launch = await _Launch.start(dir);
       await disk.write(_record(at: DateTime.now()));
+      final confirmed = await confirmedBefore('not-a-uuid');
       // A user ID that is not a UUID makes the local erase refuse.
       await launch
           .onDeletedAccount('not-a-uuid')
           .then<void>((_) {}, onError: (Object _) {});
       expect(await launch.file.exists(), isFalse);
+      expect(await confirmed.read(), isNull);
       await launch.close();
+    });
+
+    test('another person\'s deleted account keeps the confirmation', () async {
+      final launch = await _Launch.start(dir);
+      final confirmed = await confirmedBefore();
+      await launch.onDeletedAccount(_bob);
+      expect((await confirmed.read())?.userId, _alice);
+      await launch.close();
+    });
+
+    test('a sign-out with removal that was cut is forgotten at the next start, '
+        'nobody else is', () async {
+      await Directory(
+        '${dir.path}/accounts/$_bob.removing-1',
+      ).create(recursive: true);
+      final confirmed = await confirmedBefore();
+      final first = await _Launch.start(dir);
+      await first.close();
+      // The start does not wait for its clear.
+      await Future<void>.delayed(const Duration(milliseconds: 200));
+      expect((await confirmed.read())?.userId, _alice);
+
+      await Directory(
+        '${dir.path}/accounts/$_alice.removing-1',
+      ).create(recursive: true);
+      final second = await _Launch.start(dir, signedInAs: null);
+      await _until(() async => (await confirmed.read()) == null);
+      await second.close();
     });
 
     testWidgets('account deletion from the account page forgets it too', (
@@ -311,8 +356,10 @@ void main() {
       final page = tester.widget<MotionAccountPage>(
         find.byType(MotionAccountPage),
       );
+      final confirmed = (await tester.runAsync(confirmedBefore))!;
       await tester.runAsync(() => page.clearLocalData!(_alice));
       expect(await tester.runAsync(() => launch.file.exists()), isFalse);
+      expect(await tester.runAsync(confirmed.read), isNull);
       await tester.pumpWidget(const SizedBox());
       await tester.runAsync(launch.close);
     });
@@ -354,6 +401,27 @@ void main() {
       );
       expect(store.cleared, 1);
     });
+  });
+
+  test(
+    'a confirmation that cannot be cleared does not stop the erase',
+    () async {
+      var erased = false;
+      await forgetMembershipThen<void>(
+        MotionMembershipCache(store: _SlowClearStore(Completer()..complete())),
+        () async => erased = true,
+        forgetConfirmation: () async => throw const FileSystemException('x'),
+      );
+      expect(erased, isTrue);
+    },
+  );
+
+  test('a clear that never ends does not hold up the deletion', () async {
+    await forgetMembershipThen<void>(
+      MotionMembershipCache(store: _SlowClearStore(Completer()..complete())),
+      () async {},
+      forgetConfirmation: () => Completer<void>().future,
+    ).timeout(const Duration(seconds: 10));
   });
 
   group('a file that cannot be trusted', () {

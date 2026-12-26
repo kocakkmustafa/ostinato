@@ -72,6 +72,7 @@ typedef MotionRuntimeInitializer =
       required Future<Iterable<String>> Function() localAccountIds,
       MotionMembershipCache? membershipCache,
       LocalStorage? sessionStorage,
+      MotionLastConfirmationStore? lastConfirmationStore,
     });
 
 /// Session-store events are fixed lowercase codes, never a value (OST-058).
@@ -90,6 +91,7 @@ Future<MotionAccountRuntime> startMotionRuntime({
   Iterable<String> leftSessions = const [],
   void Function(bool dropped)? onLeftSessions,
   @visibleForTesting LocalStorage? storage,
+  MotionLastConfirmationStore? lastConfirmationStore,
   MotionRuntimeInitializer initialize = MotionAccountRuntime.initialize,
 }) async {
   final sessionStorage =
@@ -119,6 +121,10 @@ Future<MotionAccountRuntime> startMotionRuntime({
             leftSessions,
             onDropped: onLeftSessions,
           ),
+    // O2-116: a start without a network lets this person in for seven days.
+    lastConfirmationStore:
+        lastConfirmationStore ??
+        OstinatoLastConfirmationStore(supportRoot: supportRoot),
   );
 }
 
@@ -165,6 +171,9 @@ Future<(MotionAccountRuntime, AccountConnection)> initializeMotionAccount({
   final membershipCache = MotionMembershipCache(
     store: OstinatoMembershipRecordStore(directory: supportRoot),
   );
+  // O2-116: who may start without a network. One store for Core and for the
+  // deletions below, so that its writes and clears keep their order.
+  final lastConfirmed = OstinatoLastConfirmationStore(supportRoot: supportRoot);
   // O2-060: one receipt for each deletion, whichever path reports it.
   final receipts = RemovalReceipts();
   final removal = AccountRemoval(
@@ -183,8 +192,17 @@ Future<(MotionAccountRuntime, AccountConnection)> initializeMotionAccount({
         userId,
         () => deleteAccountData(supportRoot, userId),
       ),
+      forgetConfirmation: () => lastConfirmed.forget(userId),
     ),
   );
+  // The app was closed in the middle of a sign-out that removes the data, or
+  // of a deletion. "removed" is left alone: that person may be back.
+  for (final left in leftRemovals) {
+    if (left.step == RemovalStep.removed) continue;
+    unawaited(
+      lastConfirmed.forget(left.accountUserId).catchError((Object _) {}),
+    );
+  }
   final start =
       startRuntime ??
       ({
@@ -202,6 +220,7 @@ Future<(MotionAccountRuntime, AccountConnection)> initializeMotionAccount({
         ],
         onLeftSessions: (dropped) => leftSessionsDropped = dropped,
         storage: sessionStorage,
+        lastConfirmationStore: lastConfirmed,
         initialize: initializeRuntime,
       );
   final runtime = await start(
@@ -213,6 +232,7 @@ Future<(MotionAccountRuntime, AccountConnection)> initializeMotionAccount({
           userId,
           () => coordinator.eraseConfirmed(userId),
         ),
+        forgetConfirmation: () => lastConfirmed.forget(userId),
       ),
     ),
     localAccountIds: () async => localAccountIds(supportRoot),
@@ -657,11 +677,23 @@ Future<({int status, Object? body})> _askProgressService(
 /// reaches the caller, after the forget has finished. Core's cache swallows
 /// file errors, so a file that cannot be deleted stays behind bound to the
 /// deleted account's id and never answers for anyone else.
+///
+/// [forgetConfirmation] goes the same way (O2-116): an app that is closed
+/// between the erase and the sign-out must not open the deleted account
+/// offline. It is waited for two seconds at most, like the cache.
 Future<T> forgetMembershipThen<T>(
   MotionMembershipCache cache,
-  Future<T> Function() erase,
-) async {
-  final forgotten = cache.clear();
+  Future<T> Function() erase, {
+  Future<void> Function()? forgetConfirmation,
+}) async {
+  final forgotten = Future.wait<void>([
+    cache.clear(),
+    // A failure must not stop the erase; Core clears again at the sign-out.
+    if (forgetConfirmation != null)
+      forgetConfirmation()
+          .timeout(const Duration(seconds: 2))
+          .catchError((Object _) {}),
+  ]);
   try {
     return await erase();
   } finally {

@@ -175,7 +175,7 @@ final class AccountRemoval {
         await damagedCopies(directory);
       });
     } on Object {
-      // Still readable where it is; the next use of the store moves it.
+      // Still readable where it is; the next start or use of the store moves it.
     }
   }
 

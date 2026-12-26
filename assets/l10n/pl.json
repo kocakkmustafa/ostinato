@@ -702,7 +702,6 @@
 "82ab524dd829c305":"Zagraj pustą strunę 1 ponownie; tym razem świadomie zakończ jej brzmienie, lekko dotykając wolnym opuszkiem tylko tej drgającej struny. Rozluźnij napięcie, potem powtórz na strunach 2 i 3, robiąc przerwy, aby usłyszeć niezamierzoną sąsiednią strunę. Spróbuj dwóch krótkich, wygodnych rund, a następnie raz wykonaj zadanie przenoszące umiejętność. Odpoczywaj i wracaj do ćwiczenia w kolejnych sesjach, zamiast wymuszać wszystko dzisiaj.",
 "82d3031f0fa5ab7c":"Odśwież status mikrofonu",
 "82f393c8bc1d3fc5":"Czytaj podstawowy rytm, tabulaturę i nuty na pięciolinii w pierwszej pozycji.",
-"8300adea223ffedb":"Wzorce postawy pianistów i pisemne lekcje. Ocena kamerą i punktowanie postawy są niedostępne. Te lekcje postawy nie mierzą nut ani ich czasu.",
 "8305070f658a7200":"Połącz B3 C4 D4 E4 F4 G4 w górę i powoli wróć w dół. Spróbuj dwóch krótkich, wygodnych rund, a następnie raz wykonaj zadanie przenoszące umiejętność. Odpoczywaj i wracaj do ćwiczenia w kolejnych sesjach, zamiast wymuszać wszystko dzisiaj.",
 "832f035076bd56df":"Słuchaj linii kciuka jako ciągłego pulsu, gdy górne nuty tworzą osobną warstwę.",
 "837326c59ad36b92":"Powtórz z jedną określoną zmianą, a potem opisz, co się poprawiło, nie zmieniło lub pozostało niepewne. Spróbuj dwóch krótkich, wygodnych rund, a następnie raz wykonaj zadanie przenoszące umiejętność. Odpoczywaj i wracaj do ćwiczenia w kolejnych sesjach, zamiast wymuszać wszystko dzisiaj.",
@@ -951,7 +950,6 @@
 "bcab13d6891753f0":"Jedno przejście ćwiczone jest tylko od początku pełnego utworu.",
 "bd840c026a879406":"Ułóż kolejną czteronutową komórkę basową z E2 A2 B2 C3 i zagraj ją z własnej listy nut.",
 "be0112f9795f9ccc":"here",
-"be22133c9f57ad67":"Wzorce postawy wokalnej i pisemne lekcje. Ocena kamerą i punktowanie postawy są niedostępne. Te lekcje postawy nie używają mikrofonu.",
 "be2d82ed3c712680":"Sprawdzanie wejścia mikrofonowego. Jeśli nie uda się rozpoznać mikrofonu wbudowanego, przechwytywanie zostanie zatrzymane.",
 "be36811b4bbcc199":"Na progu 1 przykryj na chwilę struny 1 i 2 i szarpnij każdą osobno; po każdej próbie całkowicie zwolnij nacisk.",
 "be7a5ef091d2eaed":"Niewielki zakres, jasno nazwany.",
@@ -2887,6 +2885,9 @@
 "9d24d59c6c4a8d74":"Współczynnik swingu to ta część miary, którą zajmuje pierwsza ósemka. Proste to 50%; feeling trioli to około 67%. Celuj ze słuchu w feeling trioli.",
 "8df10255e63fe9b0":"Drugi dźwięk był za cichy albo niewyraźny.",
 "4b13b4c534c09d9e":"Dźwięku nie było wyraźnie słychać.",
-"b3403d10b72bb132":"Połączenie między dwiema frazami ciągle się rwie. Miejsca oddechu są zaznaczone, ale koniec pierwszej frazy nie jest pewny."
+"b3403d10b72bb132":"Połączenie między dwiema frazami ciągle się rwie. Miejsca oddechu są zaznaczone, ale koniec pierwszej frazy nie jest pewny.",
+"d7cf03f618aa6166":"Włącz metronom",
+"329bec735f58c798":"Zatrzymaj metronom",
+"a194b2294e2e3e52":"Nie można teraz włączyć metronomu. Zatrzymaj inne dźwięki i spróbuj ponownie."
 }
 }

@@ -1050,7 +1050,6 @@
 "7e70443302ae36e6":"Audio bleibt nur vorübergehend im Arbeitsspeicher dieses Geräts. Es wird nie aufgezeichnet oder hochgeladen. Verlassen dieses Bildschirms, Kontowechsel oder Verlust des Vordergrunds stoppt die Beobachtung und fordert das Schließen des Mikrofons an; die Rückkehr startet sie nicht erneut. Bleibt die Mikrofonanzeige des Geräts an, schließe die App.",
 "7f78e7c2138a962e":"Klavierlehrkräfte",
 "82d3031f0fa5ab7c":"Mikrofonstatus aktualisieren",
-"8300adea223ffedb":"Klavierhaltungsreferenzen und schriftliche Lektionen. Kamerabewertung und Haltungspunkte sind nicht verfügbar. Diese Haltungslektionen messen weder deine Töne noch deren Timing.",
 "839eb4d4d3842bec":"Kamera",
 "8445ec1354e8816c":"Aufschlag",
 "84f404ba51838fb2":"Hier nicht verfügbar und warum",
@@ -1106,7 +1105,6 @@
 "bab887e3badf727e":"Die Tonbeobachtung ist gestoppt. Starte nur, wenn du beobachten möchtest.",
 "bb26c902aad236e4":"Gestoppt",
 "bbe84d0000fd541d":"Kein medizinisches Werkzeug",
-"be22133c9f57ad67":"Gesangshaltungsreferenzen und schriftliche Lektionen. Kamerabewertung und Haltungspunkte sind nicht verfügbar. Diese Haltungslektionen nutzen kein Mikrofon.",
 "be2d82ed3c712680":"Der Mikrofoneingang wird geprüft. Kann das eingebaute Mikrofon nicht bestimmt werden, stoppt die Aufnahme.",
 "be7a5ef091d2eaed":"Klein und offen darüber.",
 "be9339850d9fee74":"Rumpfausrichtung im Sitzen: verglichen mit 7 unabhängigen Gitarrenlehrkräften, die innerhalb von 2,24 Grad übereinstimmen. Die Übereinstimmung ist anhand der daraus erstellten aufgezeichneten Referenz belegt",
@@ -2875,6 +2873,9 @@
 "9d24d59c6c4a8d74":"Das Swing-Verhältnis gibt an, wie viel vom Schlag die erste Achtel einnimmt. Gerade sind 50 %; das Triolen-Feeling liegt bei etwa 67 %. Strebe das Triolen-Feeling nach Gehör an.",
 "8df10255e63fe9b0":"Der zweite Ton war zu leise oder nicht klar.",
 "4b13b4c534c09d9e":"Der Klang war nicht klar zu hören.",
-"b3403d10b72bb132":"Der Übergang zwischen zwei Phrasen reißt immer wieder ab. Die Atempunkte sind markiert, aber das Ende der ersten Phrase sitzt nicht sicher."
+"b3403d10b72bb132":"Der Übergang zwischen zwei Phrasen reißt immer wieder ab. Die Atempunkte sind markiert, aber das Ende der ersten Phrase sitzt nicht sicher.",
+"d7cf03f618aa6166":"Metronom starten",
+"329bec735f58c798":"Metronom stoppen",
+"a194b2294e2e3e52":"Das Metronom kann gerade nicht abgespielt werden. Beende andere Audiowiedergabe und versuche es erneut."
 }
 }

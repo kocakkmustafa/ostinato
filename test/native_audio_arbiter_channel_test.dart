@@ -135,6 +135,7 @@ void main() {
   test('FK1: only the last staged reference id may start output', () async {
     final staged = <Object?>[];
     var starts = 0;
+    var loop = false;
     var nextId = 'ref-1';
     messenger.setMockMethodCallHandler(_method, (call) async {
       final args = call.arguments as Map<Object?, Object?>;
@@ -149,7 +150,9 @@ void main() {
             'engineGeneration',
             'samples',
             'sampleRate',
+            if (loop) 'loop',
           });
+          if (loop) expect(args['loop'], isTrue);
           expect(args['ownerToken'], _owner);
           expect(args['samples'], isA<Float32List>());
           staged.add(args['sampleRate']);
@@ -189,6 +192,11 @@ void main() {
     expect(starts, 0);
     expect((await port.startOutput(permit, 'ref-2')).stateRevision, 6);
     expect(starts, 1);
+    // O2-072: only a clip that repeats says so.
+    loop = true;
+    nextId = 'ref-3';
+    expect(await port.stageReference(pcm, 44100, loop: true), 'ref-3');
+    loop = false;
     // A native id outside the reference namespace is refused.
     nextId = 'lesson.wav';
     await expectLater(

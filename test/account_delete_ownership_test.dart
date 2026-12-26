@@ -89,8 +89,7 @@ void main() {
           ),
         );
         await tester.pumpAndSettle();
-        await tester.tap(find.text('Delete Yula Lab account'));
-        await tester.pumpAndSettle();
+        await h.openDeleteDialog(tester);
         expect(
           find.widgetWithText(FilledButton, 'Delete account'),
           findsOneWidget,
@@ -147,6 +146,7 @@ void main() {
         // The response is still held. Legacy same-UUID/ABA must fail 1 vs 0
         // here, before cleanup/sign-out or test teardown can alter the session.
         expect(h.transport.deleteRequests.length, 0);
+        expect(h.passwordChecks, 0);
         expect(
           h.client.auth.currentUser?.id,
           transition == 'A-B' ? bobUuid : aliceUuid,

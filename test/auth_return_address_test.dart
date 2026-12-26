@@ -27,6 +27,7 @@ Future<String> _addressOfTheApp() async {
     required Future<Iterable<String>> Function() localAccountIds,
     MotionMembershipCache? membershipCache,
     LocalStorage? sessionStorage,
+    MotionLastConfirmationStore? lastConfirmationStore,
   }) {
     address = emailRedirectTo;
     throw StateError('stop: runtime is not started in this test');

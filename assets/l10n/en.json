@@ -718,7 +718,6 @@
 "82ab524dd829c305":"Sound open string 1 again; this time deliberately end the ringing note by lightly touching only that vibrating string with a free fingertip. Release tension, then repeat on strings 2 and 3, pausing to hear any unintended neighbour. Try two short comfortable rounds, then the transfer task once; take rests and repeat in later sessions rather than forcing everything today.",
 "82d3031f0fa5ab7c":"Refresh microphone status",
 "82f393c8bc1d3fc5":"Read basic rhythm, tablature and first-position staff notes.",
-"8300adea223ffedb":"Piano posture references and written lessons. Camera assessment and posture scoring are unavailable. These posture lessons do not measure your notes or their timing.",
 "8305070f658a7200":"Join B3 C4 D4 E4 F4 G4 ascending and return descending slowly. Try two short comfortable rounds, then the transfer task once; take rests and repeat in later sessions rather than forcing everything today.",
 "832f035076bd56df":"Hear the thumb line as a continuing pulse while upper notes form a separate layer.",
 "837326c59ad36b92":"Repeat with one stated change, then describe what improved, stayed unchanged or remained uncertain. Try two short comfortable rounds, then the transfer task once; take rests and repeat in later sessions rather than forcing everything today.",
@@ -965,7 +964,6 @@
 "bcab13d6891753f0":"One transition is drilled only from the start of the full piece.",
 "bd840c026a879406":"Create another four-note bass cell from E2 A2 B2 C3 and play it from your own note list.",
 "be0112f9795f9ccc":"here",
-"be22133c9f57ad67":"Voice posture references and written lessons. Camera assessment and posture scoring are unavailable. These posture lessons do not use the microphone.",
 "be2d82ed3c712680":"Checking the microphone input. If the built-in microphone cannot be identified, capture will stop.",
 "be36811b4bbcc199":"At fret 1 cover strings 1 and 2 briefly and pluck each separately; release fully after each trial.",
 "be7a5ef091d2eaed":"Small, and honest about it.",
@@ -12587,6 +12585,9 @@
 "557018bd8ceb1831":"The right hand is measured. The left hand plays a slow bass line, mostly half and quarter notes with a few two-note chords. The app does not show it. If you have the printed music, add the left hand in a second run; that run is not measured.",
 "1fa34da8d008eac0":"Run 1, measured: play the right hand alone with the click, first in two-bar sections, then bars 1–32 at ♩=80, without the repeats. Run 2, not measured: if you have the printed music, play the minuet with both hands.",
 "ee4f10439f0b2d04":"Practise in four-bar sections at a slow tempo, then join them. Bars 17–24 repeat bars 1–8. The line on screen gives the notes by name, without a staff or finger numbers. It is an Ostinato edition, made from the 1895 Peters edition.",
-"b3403d10b72bb132":"The join between two phrases keeps breaking. The breath points are marked, but the end of the first phrase is not secure."
+"b3403d10b72bb132":"The join between two phrases keeps breaking. The breath points are marked, but the end of the first phrase is not secure.",
+"d7cf03f618aa6166":"Start the metronome",
+"329bec735f58c798":"Stop the metronome",
+"a194b2294e2e3e52":"The metronome can’t play right now. Stop other audio and try again."
 }
 }

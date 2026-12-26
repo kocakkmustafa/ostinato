@@ -25,7 +25,9 @@ import 'mirror_camera.dart';
 ///
 /// The camera is released when the hold ends, as soon as the screen starts to
 /// close and when the app leaves the foreground; it reopens on return while time is
-/// left. The countdown runs only while the mirror is live.
+/// left. The countdown runs only while the mirror is live and the app is in
+/// front. Not quite in front (the app switcher, Control Center, a system
+/// question) the camera stays but its picture is covered (O2-078).
 class MirrorHoldScreen extends StatefulWidget {
   const MirrorHoldScreen({
     super.key,
@@ -64,12 +66,16 @@ class _MirrorHoldScreenState extends State<MirrorHoldScreen>
   SurfaceState _state = const Starting();
   bool _live = false;
   bool _leaving = false; // the route is closing: never reopen
+  late bool _inFront; // false: no picture on the page, no time
+  bool _away = false; // left the app since the last opening
   late int _left = widget.holdSeconds;
   Timer? _timer;
 
   @override
   void initState() {
     super.initState();
+    final life = WidgetsBinding.instance.lifecycleState;
+    _inFront = life == null || life == AppLifecycleState.resumed;
     WidgetsBinding.instance.addObserver(this);
     _open();
   }
@@ -77,6 +83,7 @@ class _MirrorHoldScreenState extends State<MirrorHoldScreen>
   void _open() {
     final camera = _camera = (widget.camera ?? DeviceMirrorCamera.new)();
     _state = const Starting();
+    _away = false;
     unawaited(
       camera.open().then((failure) {
         if (!mounted || !identical(_camera, camera)) {
@@ -120,7 +127,7 @@ class _MirrorHoldScreenState extends State<MirrorHoldScreen>
   }
 
   void _tick(Timer t) {
-    if (!mounted || !_live) return;
+    if (!mounted || !_live || !_inFront) return;
     setState(() => _left = (_left - 1).clamp(0, widget.holdSeconds));
     if (_left == 0) {
       t.cancel();
@@ -130,19 +137,24 @@ class _MirrorHoldScreenState extends State<MirrorHoldScreen>
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
+    setState(() => _inFront = state == AppLifecycleState.resumed);
     switch (state) {
       // Not `inactive`: the permission dialog makes the app inactive.
       case AppLifecycleState.paused ||
           AppLifecycleState.hidden ||
           AppLifecycleState.detached:
+        _away = true;
         if (_camera != null) setState(_release);
       case AppLifecycleState.resumed:
         // Back from Settings, a denied or busy camera is tried again; a
-        // first refusal is not asked again on every return.
+        // first refusal is not asked again on every return. A refusal for good
+        // only after the app was left: Android opens and closes its question
+        // unseen then, and that return alone would ask for ever.
         if (_camera == null &&
             !_leaving &&
             _left > 0 &&
-            _state is! PermissionDeniedRetriable) {
+            _state is! PermissionDeniedRetriable &&
+            (_away || _state is! PermissionDeniedPermanent)) {
           setState(_open);
         }
       case AppLifecycleState.inactive:
@@ -213,7 +225,14 @@ class _MirrorHoldScreenState extends State<MirrorHoldScreen>
               ClipRRect(
                 key: const Key('mirror-preview'),
                 borderRadius: BorderRadius.circular(OstinatoRadius.lg),
-                child: camera.preview(),
+                // Covered, it keeps its place and its camera: nothing jumps.
+                child: ColoredBox(
+                  color: palette.controlSurface,
+                  child: Visibility.maintain(
+                    visible: _inFront,
+                    child: camera.preview(),
+                  ),
+                ),
               ),
               const SizedBox(height: OstinatoSpace.md),
               Text(uiText(context, widget.liveLine), style: body),
@@ -251,6 +270,7 @@ class _MirrorHoldScreenState extends State<MirrorHoldScreen>
     );
     // The system keeps a picture of the last screen for the app switcher; the
     // guard keeps the mirror out of it (O2-078: the image is never saved).
+    // Android's switcher shows the live page first: the cover above is for it.
     return SensitiveScreenGuard(
       child: PopScope<void>(onPopInvokedWithResult: _onPop, child: screen),
     );

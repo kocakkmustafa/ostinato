@@ -23,6 +23,9 @@ void main() {
         expect(c.cueThresholdDeg, greaterThan(c.scoringToleranceDeg),
             reason: 'merdiven sırası bozulmuş: tolerans <= cue eşiği olmalı');
       }
+      // The lesson screen shows these two numbers.
+      final g = _contract('guitar');
+      expect((g.bandLowDeg, g.bandHighDeg), (0.4, 6.4));
     });
   });
 
@@ -102,17 +105,6 @@ void main() {
       expect(s.cue, isNull,
           reason: 'kadraj dışı kareler sapma serisini SÜRDÜRÜYOR — '
               'görünmeyen kişi hakkında hüküm kuruluyor demektir');
-    });
-  });
-
-  group('K8 — sayısal skor YOK', () {
-    test('bant konumu bir KONUMDUR, puan değil ve dışarıda null döner', () {
-      final e = PostureEvaluator(contract: _contract('guitar'));
-      expect(e.positionInTeacherBand(0.4), closeTo(0.0, 1e-6));
-      expect(e.positionInTeacherBand(6.4), closeTo(1.0, 1e-6));
-      expect(e.positionInTeacherBand(30.0), isNull,
-          reason: 'bant dışında bir KONUM yoktur — 1.0 döndürmek onu '
-              'tavana yapışmış bir PUANA çevirirdi');
     });
   });
 

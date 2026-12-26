@@ -698,7 +698,6 @@
 "82ab524dd829c305":"Fai suonare di nuovo la corda 1 a vuoto; questa volta interrompi intenzionalmente la nota sfiorando solo quella corda vibrante con un polpastrello libero. Rilascia la tensione, poi ripeti sulle corde 2 e 3, fermandoti ad ascoltare eventuali corde vicine non volute. Prova due brevi giri confortevoli, poi una volta il compito di trasferimento; riposati e ripeti nelle sessioni successive, senza forzarti a fare tutto oggi.",
 "82d3031f0fa5ab7c":"Aggiorna lo stato del microfono",
 "82f393c8bc1d3fc5":"Leggi ritmo di base, tablatura e note sul pentagramma in prima posizione.",
-"8300adea223ffedb":"Riferimenti posturali e lezioni scritte di pianoforte. Valutazione con fotocamera e punteggio posturale non sono disponibili. Queste lezioni posturali non misurano le tue note né il loro ritmo.",
 "8305070f658a7200":"Unisci B3 C4 D4 E4 F4 G4 salendo e torna lentamente scendendo. Prova due brevi giri confortevoli, poi una volta il compito di trasferimento; riposati e ripeti nelle sessioni successive, senza forzarti a fare tutto oggi.",
 "832f035076bd56df":"Ascolta la linea del pollice come una pulsazione continua mentre le note acute formano un livello separato.",
 "837326c59ad36b92":"Ripeti con una modifica dichiarata, poi descrivi cosa è migliorato, rimasto uguale o incerto. Prova due brevi giri confortevoli, poi una volta il compito di trasferimento; riposati e ripeti nelle sessioni successive, senza forzarti a fare tutto oggi.",
@@ -945,7 +944,6 @@
 "bcab13d6891753f0":"Un passaggio viene esercitato soltanto partendo dall'inizio del brano completo.",
 "bd840c026a879406":"Crea un'altra cella di basso di quattro note da E2 A2 B2 C3 e suonala dal tuo elenco di note.",
 "be0112f9795f9ccc":"here",
-"be22133c9f57ad67":"Riferimenti posturali e lezioni scritte di canto. Valutazione con fotocamera e punteggio posturale non sono disponibili. Queste lezioni posturali non usano il microfono.",
 "be2d82ed3c712680":"Verifica dell'ingresso del microfono. Se non è possibile identificare il microfono integrato, l'acquisizione verrà fermata.",
 "be36811b4bbcc199":"Al tasto 1 copri brevemente le corde 1 e 2 e pizzicale separatamente; rilascia completamente dopo ogni tentativo.",
 "be7a5ef091d2eaed":"Piccolo, e dichiarato con onestà.",
@@ -2875,6 +2873,9 @@
 "9d24d59c6c4a8d74":"Il rapporto di swing è quanta parte del battito occupa la prima croma. Dritto è il 50%; il feeling di terzina è circa il 67%. Cerca il feeling di terzina a orecchio.",
 "8df10255e63fe9b0":"La seconda nota era troppo debole o poco chiara.",
 "4b13b4c534c09d9e":"Il suono non si sentiva chiaramente.",
-"b3403d10b72bb132":"Il punto di unione tra due frasi continua a spezzarsi. I punti di respiro sono segnati, ma la fine della prima frase non è sicura."
+"b3403d10b72bb132":"Il punto di unione tra due frasi continua a spezzarsi. I punti di respiro sono segnati, ma la fine della prima frase non è sicura.",
+"d7cf03f618aa6166":"Avvia il metronomo",
+"329bec735f58c798":"Ferma il metronomo",
+"a194b2294e2e3e52":"Il metronomo non può suonare ora. Interrompi l’altro audio e riprova."
 }
 }

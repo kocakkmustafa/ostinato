@@ -1050,7 +1050,6 @@
 "7e70443302ae36e6":"L'audio reste en mémoire temporaire sur cet appareil. Il n'est jamais enregistré ni envoyé. Quitter cet écran, changer de compte ou passer en arrière-plan arrête l'observation et demande la fermeture du microphone ; le retour ne la redémarre pas. Si le voyant microphone de l'appareil reste allumé, ferme l'application.",
 "7f78e7c2138a962e":"professeurs de piano",
 "82d3031f0fa5ab7c":"Actualiser l'état du microphone",
-"8300adea223ffedb":"Références de posture et leçons écrites de piano. L'évaluation par caméra et les scores de posture sont indisponibles. Ces leçons de posture ne mesurent ni tes notes ni leur rythme.",
 "839eb4d4d3842bec":"Caméra",
 "8445ec1354e8816c":"coup vers le haut",
 "84f404ba51838fb2":"Ce qui manque ici, et pourquoi",
@@ -1106,7 +1105,6 @@
 "bab887e3badf727e":"L'observation de notes est arrêtée. Démarre seulement si tu veux observer.",
 "bb26c902aad236e4":"Arrêté",
 "bbe84d0000fd541d":"Pas un outil médical",
-"be22133c9f57ad67":"Références de posture vocale et leçons écrites. L'évaluation par caméra et les scores de posture sont indisponibles. Ces leçons de posture n'utilisent pas le microphone.",
 "be2d82ed3c712680":"Vérification de l'entrée microphone. Si le microphone intégré ne peut pas être identifié, la capture s'arrêtera.",
 "be7a5ef091d2eaed":"Limité, et transparent sur ses limites.",
 "be9339850d9fee74":"Alignement du tronc en position assise, comparé à 7 professeurs de guitare indépendants qui concordent à 2,24 degrés près ; cette concordance est attestée par la référence enregistrée construite à partir d'eux.",
@@ -2875,6 +2873,9 @@
 "9d24d59c6c4a8d74":"Le ratio de swing, c'est la part du temps que prend la première croche. Droit, c'est 50 % ; le feeling de triolet est d'environ 67 %. Vise le feeling de triolet à l'oreille.",
 "8df10255e63fe9b0":"La deuxième note était trop faible ou pas assez nette.",
 "4b13b4c534c09d9e":"Le son ne s'entendait pas clairement.",
-"b3403d10b72bb132":"L'enchaînement entre deux phrases se casse à chaque fois. Les endroits où respirer sont marqués, mais la fin de la première phrase n'est pas sûre."
+"b3403d10b72bb132":"L'enchaînement entre deux phrases se casse à chaque fois. Les endroits où respirer sont marqués, mais la fin de la première phrase n'est pas sûre.",
+"d7cf03f618aa6166":"Démarrer le métronome",
+"329bec735f58c798":"Arrêter le métronome",
+"a194b2294e2e3e52":"Impossible de lancer le métronome. Arrête les autres sons et réessaie."
 }
 }

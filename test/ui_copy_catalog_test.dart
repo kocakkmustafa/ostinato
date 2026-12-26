@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ostinato/app/account_removal/account_removal_copy.dart';
 import 'package:ostinato/app/app_message_ids.dart';
 import 'package:ostinato/app/app_translation_catalog.dart';
+import 'package:ostinato/app/stage/stage_metronome.dart';
 import 'package:ostinato/app/sync/progress_sync_copy.dart';
 import 'package:ostinato/app/course/ear_weak_points_copy.dart';
 import 'package:ostinato/app/crash_report/crash_report_copy.dart';
@@ -62,6 +63,7 @@ void main() {
     'content/ui/settings.json': SettingsCopy.all,
     'content/ui/device-accuracy.json': DeviceAccuracyCopy.all,
     'content/ui/reference.json': ReferenceCopy.all,
+    'content/ui/stage-metronome.json': StageMetronomeCopy.all,
     'content/ui/drill.json': DrillCopy.all,
     'content/ui/test-flow.json': TestFlowCopy.all,
     'content/ui/camera-lesson.json': CameraLessonCopy.all,

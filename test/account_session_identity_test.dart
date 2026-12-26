@@ -120,8 +120,7 @@ void main() {
           await tester.pumpWidget(host(oldClient, oldCleanup));
           await tester.pumpAndSettle();
           final pageState = tester.state(find.byType(MotionAccountPage));
-          await tester.tap(find.text('Delete Yula Lab account'));
-          await tester.pumpAndSettle();
+          await h.openDeleteDialog(tester);
           await tester.pumpWidget(host(newClient, newCleanup));
           await tester.pump();
           expect(tester.state(find.byType(MotionAccountPage)), same(pageState));
@@ -145,6 +144,7 @@ void main() {
           );
           expect(oldClient.deleteCalls, 1);
           expect(newClient.deleteCalls, 0);
+          expect(h.passwordChecks, 1);
           expect(h.transport.deleteCalls, 1);
           expect(h.transport.deleteAuthorization, 'Bearer A-session1');
           expect(oldCleanups, 0);

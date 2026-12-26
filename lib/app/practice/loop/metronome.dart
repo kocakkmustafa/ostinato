@@ -179,6 +179,27 @@ final class ClickTrackRenderer {
   }
 }
 
+/// O2-072: one bar of clicks, [spacing] half beats apart ([ClickBars]), as a
+/// clip to be repeated: it ends exactly where the next bar begins.
+Float32List metronomeBar({
+  required int bpm,
+  required int beatsPerBar,
+  required int spacing,
+  required int sampleRate,
+}) {
+  final plan = MetronomePlan(
+    bpm: bpm,
+    sampleRate: sampleRate,
+    beatsPerBar: beatsPerBar,
+    clicks: spacing == ClickBars.quarter ? null : ClickBars(loop: [spacing]),
+  );
+  final bar = ClickTrackRenderer(
+    plan,
+    MetronomeClicks.forSampleRate(sampleRate),
+  ).render(0, plan.clickFrame(beatsPerBar));
+  return Float32List.fromList(bar);
+}
+
 /// Where the anchor came from.
 enum MetronomeAnchorSource {
   /// The native stream reported when its first frame was presented.

@@ -323,24 +323,6 @@ final class DrillStaff {
   final int keySignature;
 }
 
-/// Prompts that are heard: the screen shows Play and "play my answer".
-bool isHeard(DrillPromptKind k) => switch (k) {
-  DrillPromptKind.tempoCompare ||
-  DrillPromptKind.pitchDirection ||
-  DrillPromptKind.pitchContour ||
-  DrillPromptKind.sameDifferent ||
-  DrillPromptKind.intervalName ||
-  DrillPromptKind.chordQuality ||
-  DrillPromptKind.tonicOrNot ||
-  DrillPromptKind.stepSize ||
-  DrillPromptKind.halfStepPlace ||
-  DrillPromptKind.degreeOverDrone ||
-  DrillPromptKind.staffMatch ||
-  DrillPromptKind.openString ||
-  DrillPromptKind.openStringAfter => true,
-  _ => false,
-};
-
 /// One marked position on the fretboard diagram.
 typedef FretMark = ({int string, int fret});
 

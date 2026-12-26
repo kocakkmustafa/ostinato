@@ -718,7 +718,6 @@
 "82ab524dd829c305":"Açık tel 1’i yeniden çal; bu kez boşta kalan bir parmak ucunu yalnız titreşen tele hafifçe değdirerek sesi bilerek bitir. Gerilimi bırak; tel 2 ve 3’te tekrarla ve istemeden çalan komşu teli dinlemek için dur. İki kısa rahat tur, sonra aktarım görevini bir kez dene; ara ver ve hepsini bugün zorlamak yerine sonraki oturumlarda tekrarla.",
 "82d3031f0fa5ab7c":"Mikrofon durumunu yenile",
 "82f393c8bc1d3fc5":"Temel ritmi, tablatürü ve birinci pozisyon porte notalarını oku.",
-"8300adea223ffedb":"Piyano duruş referansları ve yazılı dersler. Kamera değerlendirmesi ve duruş puanlaması kapalı. Bu duruş dersleri notalarını veya zamanlamalarını ölçmez.",
 "8305070f658a7200":"Si3 Do4 Re4 Mi4 Fa4 Sol4'ü çıkıcı bağla, yavaşça inici dön. İki kısa rahat tur, sonra aktarım görevini bir kez dene; ara ver ve hepsini bugün zorlamak yerine sonraki oturumlarda tekrarla.",
 "832f035076bd56df":"Üst notalar ayrı katmanken başparmak çizgisini süren vuruş olarak duy.",
 "837326c59ad36b92":"Belirtilen tek değişiklikle tekrarla; düzeleni, değişmeyeni veya belirsiz kalanı tarif et. İki kısa rahat tur, sonra aktarım görevini bir kez dene; ara ver ve hepsini bugün zorlamak yerine sonraki oturumlarda tekrarla.",
@@ -965,7 +964,6 @@
 "bcab13d6891753f0":"Bir geçiş yalnız bütün parçanın başından çalışılıyor.",
 "bd840c026a879406":"Mi2 La2 Si2 Do3'ten başka dört notalı bas hücresi kur, kendi nota listenden çal.",
 "be0112f9795f9ccc":"ra",
-"be22133c9f57ad67":"Şan duruş referansları ve yazılı dersler. Kamera değerlendirmesi ve duruş puanlaması kapalı. Bu duruş dersleri mikrofon kullanmaz.",
 "be2d82ed3c712680":"Mikrofon girişi denetleniyor. Dahili mikrofon belirlenemezse kayıt duracak.",
 "be36811b4bbcc199":"Birinci perdede tel 1 ve 2'yi kısa kapatıp ayrı çek; her denemeden sonra tam bırak.",
 "be7a5ef091d2eaed":"Kapsamı sınırlı, açıklaması açık.",
@@ -12587,6 +12585,9 @@
 "557018bd8ceb1831":"Sağ el ölçülür. Sol el, çoğunlukla ikilik ve dörtlüklerden oluşan, birkaç iki notalı akor içeren yavaş bir bas çizgisi çalar. Uygulama bu partiyi göstermez. Elinde basılı nota varsa sol eli ikinci bir çalışta ekle; o çalış ölçülmez.",
 "1fa34da8d008eac0":"1. çalış, ölçülür: sağ eli klikle tek başına çal; önce iki ölçülük bölümlerle, sonra 1–32. ölçüleri tekrarlar olmadan ♩=80'de. 2. çalış, ölçülmez: elinde basılı nota varsa menueti iki elle çal.",
 "ee4f10439f0b2d04":"Önce yavaş tempoda dört ölçülük bölümlerle çalış, sonra birleştir. 17–24. ölçüler 1–8. ölçülerin tekrarıdır. Ekrandaki dizi notaları adlarıyla verir; porte ve parmak numarası yoktur. Dizi, 1895 Peters baskısından hazırlanan Ostinato düzenlemesidir.",
-"b3403d10b72bb132":"İki cümlenin birleştiği yer hep kopuyor. Nefes noktaları işaretli, ama ilk cümlenin sonu sağlam değil."
+"b3403d10b72bb132":"İki cümlenin birleştiği yer hep kopuyor. Nefes noktaları işaretli, ama ilk cümlenin sonu sağlam değil.",
+"d7cf03f618aa6166":"Metronomu başlat",
+"329bec735f58c798":"Metronomu durdur",
+"a194b2294e2e3e52":"Metronom şu an çalamıyor. Diğer sesleri durdurup yeniden dene."
 }
 }

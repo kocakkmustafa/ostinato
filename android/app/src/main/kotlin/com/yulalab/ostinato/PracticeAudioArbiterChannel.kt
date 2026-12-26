@@ -95,12 +95,17 @@ internal class PracticeAudioArbiterChannel(
             })
         }
         "stageReference" -> {
-          exact(args, "ownerToken", "engineGeneration", "samples", "sampleRate")
+          // "loop" is sent only for a sound that repeats.
+          if ("loop" in args) exact(args, "ownerToken", "engineGeneration", "samples",
+            "sampleRate", "loop")
+          else exact(args, "ownerToken", "engineGeneration", "samples", "sampleRate")
           val samples = args["samples"] as? FloatArray
             ?: throw PracticeAudioArbiter.AudioFault("bad_args")
           result.success(arbiter.stageReference(binding, token(args),
             number(args, "engineGeneration"), samples,
-            (args["sampleRate"] as? Int) ?: throw PracticeAudioArbiter.AudioFault("bad_args")))
+            (args["sampleRate"] as? Int) ?: throw PracticeAudioArbiter.AudioFault("bad_args"),
+            if ("loop" in args) args["loop"] as? Boolean
+              ?: throw PracticeAudioArbiter.AudioFault("bad_args") else false))
         }
         "closeAll" -> {
           exact(args, "ownerToken", "engineGeneration", "contextGeneration", "leaseId",

@@ -43,11 +43,15 @@ class ReferenceListenBar extends StatelessWidget {
         color: palette.textMuted,
         height: 1.4,
       );
+      // O2-072: the stage's metronome sounds through the same controller; what
+      // it does is no news about the line.
+      final line = c.tag != metronomeTag;
+      final state = line ? c.state : ReferenceListenState.idle;
       final passage = c.passage;
       return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          if (c.busy)
+          if (line && c.busy)
             OutlinedButton.icon(
               key: const Key('reference-stop'),
               onPressed: () => unawaited(c.stop()),
@@ -84,7 +88,7 @@ class ReferenceListenBar extends StatelessWidget {
             ),
           const SizedBox(height: OstinatoSpace.xsPlus),
           Text(
-            switch (c.state) {
+            switch (state) {
               ReferenceListenState.preparing => uiText(
                 context,
                 ReferenceCopy.preparing,
@@ -106,7 +110,7 @@ class ReferenceListenBar extends StatelessWidget {
             key: const Key('reference-status'),
             style: muted,
           ),
-          if (c.state == ReferenceListenState.playing &&
+          if (state == ReferenceListenState.playing &&
               passage != null &&
               passage.truncated)
             Text(
