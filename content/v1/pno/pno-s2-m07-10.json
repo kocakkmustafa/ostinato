@@ -91,8 +91,8 @@
         "tr": "Doğru nota, ama geç."
       },
       "fix": {
-        "en": "The right hand waits for the left. Bring the right hand above its next keys before beat 1.",
-        "tr": "Sağ el solu bekliyor. 1. vuruştan önce sağ eli sonraki tuşlarının üstüne getir."
+        "en": "The right hand moves too late. Move it above its next keys during beat 1, while the left hand plays the root, so it is ready for beat 2.",
+        "tr": "Sağ el geç taşınıyor. 1. vuruşta sol el kökü çalarken sağ eli sonraki tuşlarının üstüne getir; böylece 2. vuruşa hazır olur."
       }
     },
     {

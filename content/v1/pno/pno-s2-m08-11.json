@@ -58,8 +58,8 @@
     {
       "error": { "en": "Correct note, but late.", "tr": "Doğru nota, ama geç." },
       "fix": {
-        "en": "Late notes gather where the melody passes from one hand to the other. Loop those two bars at ♩=50, then rejoin the piece.",
-        "tr": "Geç notalar melodinin bir elden ötekine geçtiği yerlerde toplanıyor. O iki ölçüyü ♩=50'de döngüle, sonra parçaya dön."
+        "en": "Late notes gather where the melody passes from one hand to the other. Loop the two bars around the slip at ♩=50, then rejoin the piece.",
+        "tr": "Geç notalar melodinin bir elden ötekine geçtiği yerlerde toplanıyor. Hatanın çevresindeki iki ölçüyü ♩=50'de döngüle, sonra parçaya dön."
       }
     },
     {
