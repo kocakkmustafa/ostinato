@@ -180,7 +180,7 @@ void main() {
               repo: repo,
               cue: cue,
               language: lang,
-              scale: scale,
+              scale: TextScaler.linear(scale),
             );
             await t.runAsync(
               () => Future<void>.delayed(const Duration(milliseconds: 50)),

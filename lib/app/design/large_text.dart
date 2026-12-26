@@ -16,9 +16,12 @@ bool largeText(BuildContext context) {
 bool hugeText(BuildContext context) =>
     isHugeText(MediaQuery.textScalerOf(context));
 
-/// [hugeText] where there is no context yet.
+/// [hugeText] where there is no context yet. The small text is asked: Android's
+/// largest setting doubles only text up to 12 and makes 14 just 26, less than
+/// an iPhone size below twice does (27), so no border on 14 fits both. The
+/// iPhone enlarges every text alike. 0.05: the phone's own rounding.
 bool isHugeText(TextScaler scaler) =>
-    scaler.scale(OstinatoType.body) >= OstinatoType.body * 2;
+    scaler.scale(OstinatoType.caption) >= OstinatoType.caption * 2 - 0.05;
 
 /// The room round a card's content: as designed, and with [hugeText] at the
 /// sides no more than a small gap, because the width belongs to the words.

@@ -729,9 +729,14 @@ void main() {
 
     for (final language in overflowLanguages) {
       testWidgets('$language: nothing overflows at 1.0, 2.0 and the '
-          'largest size', (t) async {
+          'largest sizes', (t) async {
         for (final id in ['gtr-s4-m18-01', 'gtr-s4-m18-05']) {
-          for (final scale in [1.0, 2.0, iosLargestText]) {
+          for (final (scale, brightness) in const [
+            (TextScaler.noScaling, Brightness.light),
+            (TextScaler.linear(2), Brightness.dark),
+            (AndroidLargestText(), Brightness.light),
+            (TextScaler.linear(iosLargestText), Brightness.light),
+          ]) {
             await pumpOverflowScreen(
               t,
               // PracticeStaffStrip inside the real screen.
@@ -743,7 +748,7 @@ void main() {
               cue: cue,
               language: language,
               scale: scale,
-              brightness: scale == 2.0 ? Brightness.dark : Brightness.light,
+              brightness: brightness,
             );
             expect(t.takeException(), isNull, reason: '$id $scale');
             expect(largestTextFaults(t), isEmpty, reason: '$id $scale');
@@ -793,7 +798,7 @@ void main() {
           repo: repo,
           cue: cue,
           language: language,
-          scale: 1,
+          scale: TextScaler.noScaling,
           brightness: Brightness.light,
         );
         final tab = t.widget<CustomPaint>(find.byKey(_tab)).painter!;
@@ -813,7 +818,7 @@ void main() {
           repo: repo,
           cue: cue,
           language: 'en',
-          scale: 1,
+          scale: TextScaler.noScaling,
           brightness: brightness,
         );
         await t.pumpAndSettle();

@@ -110,7 +110,10 @@ void main() {
   });
 
   for (final MapEntry(key: name, value: form) in _forms.entries) {
-    for (final (scale, width) in [(1.0, 390.0), ...overflowCases]) {
+    for (final (scale, width) in [
+      (TextScaler.noScaling, 390.0),
+      ...overflowCases,
+    ]) {
       testWidgets('$name, ${scale}x$width', (t) async {
         addTearDown(resetViewport);
         t.view.devicePixelRatio = 1;

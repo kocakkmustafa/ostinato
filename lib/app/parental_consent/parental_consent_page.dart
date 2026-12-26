@@ -143,6 +143,9 @@ class _ParentalConsentPageState extends State<ParentalConsentPage> {
     (decoration) => DropdownButtonFormField<int>(
       initialValue: value,
       decoration: decoration,
+      // The dense height scales font size times line height as one number. On
+      // Android a number that big grows less than the text: 36 for a line of 42.
+      isDense: !hugeText(context),
       items: [
         for (final v in values) DropdownMenuItem(value: v, child: Text('$v')),
       ],

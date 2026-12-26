@@ -1,7 +1,7 @@
 // O2-072 (return from the device desk): with the largest text the stage's
 // buttons broke inside their words and one line of the exercise was left above
-// Play. Here every language is laid out at 2.0 on a small and a normal phone
-// with the system bars: no word is broken, no text is cut, several lines of
+// Play. Here every language is laid out at twice the size and at Android's own
+// largest size, on a small and a normal phone with the system bars: no word is broken, no text is cut, several lines of
 // the exercise can be read at once and all of it by scrolling, and every
 // button can be reached. The same for "Home has changed" and for the guides;
 // Arabic runs right to left. The shipped fonts are loaded; they have no
@@ -28,6 +28,7 @@ import 'package:ostinato/app/stage/stage_home_screen.dart';
 import 'package:ostinato/app/stage/stage_intro_screen.dart';
 import 'package:permission_handler/permission_handler.dart';
 
+import 'support/largest_text.dart';
 import 'support/localized_widget_ready.dart';
 import 'support/overflow_rig.dart';
 import 'support/pump_until.dart';
@@ -37,6 +38,12 @@ const _phones = <String, Size>{
   'small phone': Size(360, 640),
   'normal phone': Size(411, 731),
 };
+
+final _looks = [
+  for (final phone in _phones.entries)
+    for (final scale in const [TextScaler.linear(2), AndroidLargestText()])
+      (phone, scale),
+];
 
 /// Whole lines of the exercise text that must be readable at once.
 const _readableLines = <String, int>{'small phone': 2, 'normal phone': 4};
@@ -55,7 +62,7 @@ Future<void> _pump(
   required String tag,
   required Size size,
   required Widget home,
-  double scale = 2.0,
+  TextScaler scale = const TextScaler.linear(2),
 }) async {
   t.view.devicePixelRatio = 1;
   t.view.physicalSize = size;
@@ -69,7 +76,7 @@ Future<void> _pump(
       supportedLocales: appSupportedLocales,
       localizationsDelegates: appLocalizationsDelegates,
       builder: (c, child) => MediaQuery(
-        data: MediaQuery.of(c).copyWith(textScaler: TextScaler.linear(scale)),
+        data: MediaQuery.of(c).copyWith(textScaler: scale),
         child: Builder(builder: (c) => ostinatoAppBuilder(c, child)),
       ),
       home: home,
@@ -249,13 +256,19 @@ void main() {
     await t.runAsync(rig.audio.dispose);
   }
 
-  for (final phone in _phones.entries) {
+  for (final (phone, scale) in _looks) {
     for (final tag in supportedLanguageTags) {
-      testWidgets('the stage at the largest text, ${phone.key}, $tag', (
+      testWidgets('the stage at the largest text, ${phone.key}, $scale, $tag', (
         t,
       ) async {
         final rig = Rig05f();
-        await _pump(t, tag: tag, size: phone.value, home: _stage(rig, catalog));
+        await _pump(
+          t,
+          tag: tag,
+          size: phone.value,
+          scale: scale,
+          home: _stage(rig, catalog),
+        );
         final stage = find.byKey(const Key('stage-home'));
         expect(_brokenWords(t, stage, tag), isEmpty);
         expect(_cut(t, stage), isEmpty);
@@ -293,14 +306,15 @@ void main() {
     }
   }
 
-  for (final phone in _phones.entries) {
+  for (final (phone, scale) in _looks) {
     for (final tag in supportedLanguageTags) {
       testWidgets('"Home has changed" and the guides at the largest text, '
-          '${phone.key}, $tag', (t) async {
+          '${phone.key}, $scale, $tag', (t) async {
         await _pump(
           t,
           tag: tag,
           size: phone.value,
+          scale: scale,
           home: StageIntroScreen(onDone: () {}, onOpenLibrary: () {}),
         );
         final intro = find.byKey(const Key('stage-intro'));
@@ -315,6 +329,7 @@ void main() {
               t,
               tag: tag,
               size: phone.value,
+              scale: scale,
               home: Scaffold(
                 body: SafeArea(
                   child: SingleChildScrollView(
@@ -344,12 +359,18 @@ void main() {
     }
   }
 
-  for (final phone in _phones.entries) {
+  for (final (phone, scale) in _looks) {
     for (final tag in supportedLanguageTags) {
       testWidgets('Tools and the guides of the stage at the largest text, '
-          '${phone.key}, $tag', (t) async {
+          '${phone.key}, $scale, $tag', (t) async {
         final rig = Rig05f();
-        await _pump(t, tag: tag, size: phone.value, home: _stage(rig, catalog));
+        await _pump(
+          t,
+          tag: tag,
+          size: phone.value,
+          scale: scale,
+          home: _stage(rig, catalog),
+        );
         Future<void> tap(String key) async {
           await _reach(t, find.byKey(Key(key)), key);
           await t.tap(find.byKey(Key(key)));
@@ -375,12 +396,13 @@ void main() {
   }
 
   for (final (scale, bold) in [
-    (1.0, false),
-    (1.3, false),
-    (1.3, true),
-    (2.0, true),
+    (const TextScaler.linear(1), false),
+    (const TextScaler.linear(1.3), false),
+    (const TextScaler.linear(1.3), true),
+    (const TextScaler.linear(2), true),
+    (const AndroidLargestText(), true),
   ]) {
-    testWidgets('the three buttons keep their words at x$scale'
+    testWidgets('the three buttons keep their words at $scale'
         '${bold ? ', bold' : ''}, small phone, every language', (t) async {
       if (bold) {
         t.platformDispatcher.accessibilityFeaturesTestValue =
@@ -410,13 +432,14 @@ void main() {
   }
 
   for (final (tag, scale, from, bold) in [
-    ('en', 2.0, 320.0, false),
-    ('en', 2.0, 320.0, true),
+    ('en', const TextScaler.linear(2), 320.0, false),
+    ('en', const TextScaler.linear(2), 320.0, true),
+    ('en', const AndroidLargestText(), 320.0, true),
     // Up to 1.3x the buttons keep one row; the longest words fit from 360 on.
-    ('it', 1.3, 360.0, true),
-    ('pl', 1.3, 360.0, true),
+    ('it', const TextScaler.linear(1.3), 360.0, true),
+    ('pl', const TextScaler.linear(1.3), 360.0, true),
   ]) {
-    testWidgets('no width breaks a word of the three buttons, $tag at x$scale'
+    testWidgets('no width breaks a word of the three buttons, $tag at $scale'
         '${bold ? ' in bold' : ''}', (t) async {
       if (bold) {
         t.platformDispatcher.accessibilityFeaturesTestValue =
@@ -442,7 +465,7 @@ void main() {
               t.getRect(find.byKey(const Key('stage-handle-setup'))).left,
         );
       }
-      if (scale > 1.3) {
+      if (scale.scale(10) > 13) {
         expect(rows, {false, true}, reason: 'both were measured');
       }
       await down(t, rig);
@@ -513,15 +536,16 @@ void main() {
     expect(first.single.right, closeTo(p.size.width, 1));
   });
 
-  for (final phone in _phones.entries) {
+  for (final (phone, scale) in _looks) {
     testWidgets('with the microphone off Play is on the first screen too, '
-        '${phone.key}, every language', (t) async {
+        '${phone.key}, $scale, every language', (t) async {
       for (final tag in supportedLanguageTags) {
         final rig = Rig05f(permission: PermissionStatus.denied);
         await _pump(
           t,
           tag: tag,
           size: phone.value,
+          scale: scale,
           home: _stage(rig, catalog, mic: PermissionStatus.denied),
         );
         final play = find.byKey(const Key('practice-start'));
@@ -599,16 +623,24 @@ void main() {
     await down(t, rig);
   });
 
-  for (final (tag, size) in [
-    ('en', _phones['small phone']!),
-    ('ar', _phones['small phone']!),
-    ('en', const Size(640, 360)),
+  for (final (tag, size, scale) in [
+    for (final scale in const [TextScaler.linear(2), AndroidLargestText()]) ...[
+      ('en', _phones['small phone']!, scale),
+      ('ar', _phones['small phone']!, scale),
+      ('en', const Size(640, 360), scale),
+    ],
   ]) {
     testWidgets('a pinned metronome stays on the screen during a run at '
         'the '
-        'largest text, ${size.width.round()} wide, $tag', (t) async {
+        'largest text, ${size.width.round()} wide, $tag, $scale', (t) async {
       final rig = Rig05f();
-      await _pump(t, tag: tag, size: size, home: _stage(rig, catalog));
+      await _pump(
+        t,
+        tag: tag,
+        size: size,
+        scale: scale,
+        home: _stage(rig, catalog),
+      );
       for (final key in [
         'stage-shelf-toggle',
         'stage-pin-metronome',
@@ -689,7 +721,7 @@ void main() {
       t,
       tag: 'en',
       size: _phones['normal phone']!,
-      scale: 1,
+      scale: TextScaler.noScaling,
       home: _stage(rig, catalog),
     );
     bool leaves() => t

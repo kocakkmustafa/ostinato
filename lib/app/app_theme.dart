@@ -495,7 +495,7 @@ abstract final class OstinatoThemes {
       );
 
   /// The same room and corners for one button, for large text below twice the
-  /// size: Android's largest setting makes 14 only 26, so [isHugeText] is false.
+  /// size, where [isHugeText] is false.
   static final ButtonStyle largeTextButton = _roomy(null);
 
   /// Flutter takes the room round a button's text away as the text grows; the
