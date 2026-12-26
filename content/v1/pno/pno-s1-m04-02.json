@@ -23,8 +23,8 @@
       "tr": "Kirişle birleştirilmiş iki sekizlik bir vuruşu paylaşır: 1-ve say. Onları bu modülün ilerisinde çalarsın."
     },
     {
-      "en": "Each note gives two facts: its height on the staff is the key, its shape is the length. Clap the rhythm before you play.",
-      "tr": "Her nota iki bilgi verir: portedeki yüksekliği tuşu, şekli süreyi gösterir. Çalmadan önce ritmi alkışla."
+      "en": "On the staff, each note gives two facts: its height is the key, its shape is the length. The line on screen gives the note names instead, and a number after a name shows its beats. Clap the rhythm before you play.",
+      "tr": "Portede her nota iki bilgi verir: yüksekliği tuşu, şekli süreyi gösterir. Ekrandaki dizi ise nota adlarını verir; adın ardındaki sayı kaç vuruş sürdüğünü gösterir. Çalmadan önce ritmi alkışla."
     }
   ],
   "referenceAudio": {

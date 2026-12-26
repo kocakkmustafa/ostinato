@@ -11,8 +11,8 @@
       "tr": "Ölçü çizgileri müziği ölçülere böler. Sessizlik eklemez: son vuruştan sonra yeni ölçü 1'den başlar."
     },
     {
-      "en": "A double bar line marks the end of a section. A thin line followed by a thick one marks the end of the piece.",
-      "tr": "Çift ölçü çizgisi bir bölümün sonunu gösterir. İnce çizgiyi izleyen kalın çizgi parçanın sonunu gösterir."
+      "en": "A double bar line, two thin lines, marks the end of a section. A final bar line, a thin line followed by a thick one, marks the end of the piece.",
+      "tr": "Çift ölçü çizgisi, yani iki ince çizgi, bir bölümün sonunu gösterir. Bitiş çizgisi, yani ince çizgiyi izleyen kalın çizgi, parçanın sonunu gösterir."
     },
     {
       "en": "Repeat signs |: and :| mark a section that you play twice.",

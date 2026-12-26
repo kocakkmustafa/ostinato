@@ -63,7 +63,7 @@
   "selfCheck": [
     { "en": "Each finger stayed over its own key.", "tr": "Her parmak kendi tuşunun üstünde kaldı." },
     { "en": "I released each key as the next one began; only one key sounded at a time.", "tr": "Her tuşu bir sonraki başlarken bıraktım; aynı anda yalnız bir tuş duyuldu." },
-    { "en": "My fingertip joints did not collapse.", "tr": "Parmak ucu eklemlerim içe çökmedi." },
+    { "en": "My fingertip joints did not collapse (bend inward).", "tr": "Parmak ucu eklemlerim çökmedi (içe bükülmedi)." },
     { "en": "My shoulders and wrists stayed loose.", "tr": "Omuzlarım ve bileklerim gevşek kaldı." }
   ],
   "commonErrors": [

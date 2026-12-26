@@ -48,8 +48,8 @@
       "A3"
     ],
     "task": {
-      "en": "Play from C4 up to G4 and back down to C4 with the click, one note per beat, fingers 1-2-3-4-5-4-3-2-1. Start at ♩=50 and move up in steps of 5 to ♩=60.",
-      "tr": "Klikle Do4'ten Sol4'e çık ve Do4'e geri in; her vuruşa bir nota, parmaklar 1-2-3-4-5-4-3-2-1. ♩=50'den başla, 5'er adımla ♩=60'a çık."
+      "en": "Play from C4 up to G4 and back down to C4 with the click, one note per beat, fingers 1-2-3-4-5-4-3-2-1. ♩=50 means 50 beats a minute, one click for each beat. Start at ♩=50 and move up in steps of 5 to ♩=60.",
+      "tr": "Klikle Do4'ten Sol4'e çık ve Do4'e geri in; her vuruşa bir nota, parmaklar 1-2-3-4-5-4-3-2-1. ♩=50, dakikada 50 vuruş demektir; her vuruşta bir klik duyulur. ♩=50'den başla, 5'er adımla ♩=60'a çık."
     },
     "hands": {
       "right": "C4 D4 E4 F4 | G4 F4 E4 D4 | C4:w"
@@ -75,8 +75,8 @@
       "tr": "Her parmak kendi tuşunda kaldı."
     },
     {
-      "en": "I counted every bar and held the last C4 for four beats.",
-      "tr": "Her ölçüyü saydım ve son Do4'ü dört vuruş tuttum."
+      "en": "I counted 1 2 3 4 in every bar (a group of four beats) and held the last C4 for four beats.",
+      "tr": "Her ölçüde (dört vuruşluk grupta) 1 2 3 4 diye saydım ve son Do4'ü dört vuruş tuttum."
     },
     {
       "en": "My line matched the reference at the slow tempo.",

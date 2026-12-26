@@ -38,8 +38,8 @@
     "measurement": ["D", "M"],
     "engineSteps": ["A6"],
     "task": {
-      "en": "Part 1: answer 8 questions on the keyboard drawing: tap the named white key. Part 2: play the five Cs the drawing marks, from C2 up to C6 and back down, one at a time. The middle one is middle C (C4); you meet it properly in the next lesson. Take your time; there is no click.",
-      "tr": "1. bölüm: klavye çiziminde 8 soruyu yanıtla: adı verilen beyaz tuşa dokun. 2. bölüm: çizimin işaretlediği beş Do'yu Do2'den Do6'ya ve geri, tek tek çal. Ortadaki orta Do'dur (Do4); onu bir sonraki derste yakından tanıyacaksın. Acele etme; klik yok."
+      "en": "Part 1: answer 8 questions on the keyboard drawing: tap the named white key. Part 2: play five Cs, from C2 up to C6 and back down, one at a time. On an 88-key piano, C2 is just left of the second pair of black keys, counted from the left end. The middle one is middle C (C4); you meet it properly in the next lesson. Take your time; there is no click.",
+      "tr": "1. bölüm: klavye çiziminde 8 soruyu yanıtla: adı verilen beyaz tuşa dokun. 2. bölüm: beş Do'yu Do2'den Do6'ya ve geri, tek tek çal. 88 tuşlu bir piyanoda Do2, sol uçtan sayınca ikinci ikili siyah tuş grubunun hemen solundadır. Ortadaki orta Do'dur (Do4); onu bir sonraki derste yakından tanıyacaksın. Acele etme; klik yok."
     },
     "sequence": "C2 C3 C4 C5 C6 C5 C4 C3 C2",
     "pass": { "levelDefault": true, "minCorrect": 7 },
