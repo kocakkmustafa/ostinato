@@ -34,8 +34,8 @@
     "measurement": ["M"],
     "engineSteps": ["A2", "A3", "A4"],
     "task": {
-      "en": "Play C, G, D, G, one bar each: the bass note on beat 1, then three downstrokes on beats 2–4. In the line below, the first symbol in each bar is the bass note. Start at ♩=60 and move up in steps of 5 to ♩=70.",
-      "tr": "C, G, D, G'yi birer ölçü çal: 1. vuruşta bas nota, sonra 2–4. vuruşlarda üç aşağı vuruş. Aşağıdaki dizide her ölçünün ilk simgesi bas notadır. ♩=60'tan başla, 5'er adımla ♩=70'e çık."
+      "en": "Play C, G, D, G, one bar each: the bass note on beat 1, then three downstrokes on beats 2–4. Start at ♩=60 and move up in steps of 5 to ♩=70.",
+      "tr": "C, G, D, G'yi birer ölçü çal: 1. vuruşta bas nota, sonra 2–4. vuruşlarda üç aşağı vuruş. ♩=60'tan başla, 5'er adımla ♩=70'e çık."
     },
     "sequence": "4/4: C3 C C C | G2 G G G | D3 D D D | G2 G G G",
     "tempo": { "open": 60, "target": 70 },

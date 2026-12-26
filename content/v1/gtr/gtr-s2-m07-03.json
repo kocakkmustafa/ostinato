@@ -7,8 +7,8 @@
   },
   "explanation": [
     {
-      "en": "A sus chord replaces the third with the 2nd or the 4th. It sounds open and unresolved.",
-      "tr": "Sus akor, üçlünün yerine 2'liyi ya da 4'lüyü koyar. Açık ve çözülmemiş duyulur."
+      "en": "A sus chord replaces the third with the 2nd or the 4th. Count from the root: in D, D is 1, E is 2, F♯ is 3 and G is 4. A sus chord sounds open and unresolved.",
+      "tr": "Sus akor, üçlünün yerine 2'liyi ya da 4'lüyü koyar. Kökten say: D'de Re 1, Mi 2, Fa♯ 3, Sol 4'tür. Sus akor açık ve çözülmemiş duyulur."
     },
     {
       "en": "Dsus4: x-x-0-2-3-3. From D, add finger 4 on string 1, fret 3. G4 replaces F♯4.",
@@ -23,8 +23,8 @@
       "tr": "Asus4: x-0-2-2-3-0. A'dan 4. parmağı 2. tel 3. perdeye ekle; Re4, Do♯4'ün yerini alır."
     },
     {
-      "en": "The chord shape stays; only one finger moves. Return to the plain chord on the next bar.",
-      "tr": "Akor şekli kalır; yalnız bir parmak oynar. Sonraki ölçüde düz akora dön."
+      "en": "Between a chord and its sus chord the shape stays; only one finger moves. After Dsus4 and Asus4, return to the plain chord. After Dsus2, the whole hand moves to A.",
+      "tr": "Bir akorla sus akoru arasında şekil kalır; yalnız bir parmak oynar. Dsus4 ve Asus4'ten sonra düz akora dön. Dsus2'den sonra bütün el A'ya geçer."
     }
   ],
   "referenceAudio": {

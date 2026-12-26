@@ -34,8 +34,8 @@
     "measurement": ["M"],
     "engineSteps": ["A3", "A4"],
     "task": {
-      "en": "Play the 8 bars with a metronome or counting aloud, four downstrokes per bar.",
-      "tr": "8 ölçüyü metronomla ya da sesli sayarak, ölçü başına dört aşağı vuruşla çal."
+      "en": "Play A D A E, then A D E A, one bar each, with a metronome or counting aloud, four downstrokes per bar.",
+      "tr": "Metronomla ya da sesli sayarak önce A D A E, sonra A D E A çal; her akor bir ölçü, ölçü başına dört aşağı vuruş."
     },
     "sequence": "4/4: A | D | A | E | A | D | E | A",
     "tempo": { "open": 70, "target": 70 },

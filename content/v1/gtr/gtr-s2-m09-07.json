@@ -11,8 +11,8 @@
       "tr": "Birinci pozisyondan, Si2 ile Sol4 arasından tek notaları telefonuna kaydet ya da birinden çalmasını iste. Senin işin her birini tellerde kulaktan bulmak."
     },
     {
-      "en": "Start from a nearby open string. Is the note higher or lower? Move one fret at a time in that direction.",
-      "tr": "Yakın bir açık telden başla. Nota daha yüksek mi, alçak mı? O yöne perde perde ilerle."
+      "en": "Start from a nearby open string. Is the note higher or lower? If it is higher, move up one fret at a time. If it is lower, go to the next lower open string and move up from there.",
+      "tr": "Yakın bir açık telden başla. Nota daha yüksek mi, alçak mı? Yüksekse perde perde yukarı çık. Alçaksa bir sonraki daha pes açık tele geç ve oradan yukarı çık."
     },
     {
       "en": "If you like, hum the note softly before you search. It helps you keep it in mind.",
@@ -34,8 +34,8 @@
     "measurement": ["M"],
     "engineSteps": ["A2"],
     "task": {
-      "en": "Listen to one of these notes, then find and play it. Give yourself up to 3 tries per note, 8 notes in all. There is no beat to follow.",
-      "tr": "Bu notalardan birini dinle, sonra bul ve çal. Her nota için en fazla 3 deneme yap; toplam 8 nota. İzlenecek bir vuruş yok."
+      "en": "Listen to one of these notes, then find and play it. Notes you play while searching do not count; a try is the note you choose as your answer. Give yourself up to 3 tries per note, 8 notes in all. There is no beat to follow.",
+      "tr": "Bu notalardan birini dinle, sonra bul ve çal. Ararken çaldığın notalar sayılmaz; deneme, cevap olarak seçtiğin notadır. Her nota için en fazla 3 deneme yap; toplam 8 nota. İzlenecek bir vuruş yok."
     },
     "pass": {
       "levelDefault": false,

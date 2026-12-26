@@ -34,8 +34,8 @@
     "measurement": ["M"],
     "engineSteps": ["A2", "A3"],
     "task": {
-      "en": "Play the three bars in quarter notes with the click. Start at ♩=50 and move up in steps of 5 to ♩=60. Play three sets at most.",
-      "tr": "Üç ölçüyü klikle dörtlük olarak çal. ♩=50'den başla, 5'er adımla ♩=60'a çık. En fazla üç set çal."
+      "en": "Play the three bars in quarter notes with the click. One set is the three bars once. Play three sets at most: one at ♩=50, one at ♩=55 and one at ♩=60.",
+      "tr": "Üç ölçüyü klikle dörtlük olarak çal. Bir set, üç ölçünün bir kez çalınmasıdır. En fazla üç set çal: biri ♩=50'de, biri ♩=55'te, biri ♩=60'ta."
     },
     "sequence": "F2 B2 G2 C♯3 | A♯2 E3 C3 F♯3 | D♯3 A3 F3 B3",
     "tempo": { "open": 50, "target": 60 },

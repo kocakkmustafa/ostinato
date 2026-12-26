@@ -34,8 +34,8 @@
     "measurement": ["M"],
     "engineSteps": ["A3", "A4"],
     "task": {
-      "en": "Play the 4 bars twice at each step, four downstrokes per bar. Start at ♩=60 and move up in steps of 5 to ♩=90.",
-      "tr": "Her basamakta 4 ölçüyü iki kez, ölçü başına dört aşağı vuruşla çal. ♩=60'tan başla, 5'er adımla ♩=90'a çık."
+      "en": "Play G Em G Em, one bar each, twice at each step, four downstrokes per bar. Start at ♩=60 and move up in steps of 5 to ♩=90.",
+      "tr": "Her basamakta G Em G Em'i iki kez çal; her akor bir ölçü, ölçü başına dört aşağı vuruş. ♩=60'tan başla, 5'er adımla ♩=90'a çık."
     },
     "sequence": "4/4: G | Em | G | Em",
     "tempo": { "open": 60, "target": 90 },

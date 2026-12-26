@@ -7,8 +7,8 @@
   },
   "explanation": [
     {
-      "en": "An octave is the same note name, one register higher.",
-      "tr": "Oktav aynı notanın bir bölge yukarıdaki hâlidir."
+      "en": "An octave is the distance from a note to the next note with the same name, for example from F2 up to F3.",
+      "tr": "Oktav, bir notadan aynı adlı bir sonraki notaya olan uzaklıktır; örneğin Fa2'den yukarıdaki Fa3'e."
     },
     {
       "en": "Shape 6→4: finger 1 on string 6, finger 3 or 4 on string 4, two frets higher. F2 at 6/1 pairs with F3 at 4/3.",
