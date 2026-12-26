@@ -7,8 +7,8 @@
   },
   "explanation": [
     {
-      "en": "After each attempt the notes that matched get a thick frame, and the line shows where your voice was. Pick only one note without that frame to work on.",
-      "tr": "Her denemeden sonra eşleşen notalar kalın bir çerçeve alır; çizgi de sesinin nerede olduğunu gösterir. Üzerinde çalışmak için bu çerçevesi olmayan yalnız bir nota seç."
+      "en": "After each attempt the notes that matched get a thick frame, and the line shows where your voice was. Pick only one note without that frame to work on. If every note has the frame, pick the one where the line was farthest from the note.",
+      "tr": "Her denemeden sonra eşleşen notalar kalın bir çerçeve alır; çizgi de sesinin nerede olduğunu gösterir. Üzerinde çalışmak için bu çerçevesi olmayan yalnız bir nota seç. Her notanın çerçevesi varsa çizginin notadan en uzak kaldığı notayı seç."
     },
     {
       "en": "Make one correction for that issue. If the line is above or below the note, hear the note first and hum the bar on 'mm'. If the line has a gap, sing a little closer and hold the note longer.",
