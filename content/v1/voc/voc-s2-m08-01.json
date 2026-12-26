@@ -86,10 +86,10 @@
       }
     },
     {
-      "error": { "en": "Couldn't hear.", "tr": "Duyamadım." },
+      "error": { "en": "The app couldn't hear you.", "tr": "Uygulama seni duyamadı." },
       "fix": {
-        "en": "Sing a little closer to the phone instead of louder; a whispered line is hard to read.",
-        "tr": "Daha gür değil, telefona biraz daha yakın söyle; fısıltılı bir dizi zor okunur."
+        "en": "Sing a little closer to the phone instead of louder; the app can hardly hear a whispered line.",
+        "tr": "Daha gür değil, telefona biraz daha yakın söyle; uygulama fısıltıyla söylenen bir diziyi zor duyar."
       }
     }
   ],

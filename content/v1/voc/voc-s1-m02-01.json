@@ -48,8 +48,8 @@
       "A5"
     ],
     "task": {
-      "en": "Part 1: 8 questions. Two notes play, sometimes at different volumes; choose the higher one. Part 2: hum one easy tone, glide a little higher and come back. Rest, then hum again, glide a little lower and come back.",
-      "tr": "1. bölüm: 8 soru. İki nota çalar, bazen farklı gürlükte; yüksek olanı seç. 2. bölüm: rahat bir ses mırıldan, biraz yukarı kay ve geri dön. Dinlen, sonra yeniden mırıldan, biraz aşağı kay ve geri dön."
+      "en": "Part 1: 8 questions. Two notes play, sometimes at different volumes; decide whether the second note is higher or lower. Part 2: hum one easy tone, glide a little higher and come back. Rest, then hum again, glide a little lower and come back.",
+      "tr": "1. bölüm: 8 soru. İki nota çalar, bazen farklı gürlükte; ikinci notanın daha tiz mi daha pes mi olduğuna karar ver. 2. bölüm: rahat bir ses mırıldan, biraz yukarı kay ve geri dön. Dinlen, sonra yeniden mırıldan, biraz aşağı kay ve geri dön."
     },
     "pass": {
       "levelDefault": false,
@@ -116,12 +116,12 @@
     },
     {
       "error": {
-        "en": "Couldn't hear.",
-        "tr": "Duyamadım."
+        "en": "The app couldn't hear you.",
+        "tr": "Uygulama seni duyamadı."
       },
       "fix": {
-        "en": "Hum a little longer and keep the phone at arm's length; a very soft hum is hard to read.",
-        "tr": "Biraz daha uzun mırıldan ve telefonu kol mesafesinde tut; çok hafif bir mırıldanma zor okunur."
+        "en": "Hum a little longer and keep the phone at arm's length; the app can hardly hear a very soft hum.",
+        "tr": "Biraz daha uzun mırıldan ve telefonu kol mesafesinde tut; uygulama çok hafif bir mırıldanmayı zor duyar."
       }
     }
   ],

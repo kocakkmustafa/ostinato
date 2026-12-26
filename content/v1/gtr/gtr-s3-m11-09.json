@@ -15,8 +15,8 @@
       "tr": "Önce 6. teldeki kökü adlandır, sonra şekli yerleştir. 6. telde Sol 3. perdede, La 5. perdede, Re 10. perdede, Mi 12. perdededir."
     },
     {
-      "en": "E minor, fret 12: E3 6/12, G3 6/15, A3 5/12, B3 5/14, D4 4/12, E4 4/14.",
-      "tr": "Mi minör, 12. perde: Mi3 6/12, Sol3 6/15, La3 5/12, Si3 5/14, Re4 4/12, Mi4 4/14."
+      "en": "E minor, fret 12 (string/fret): E3 6/12, G3 6/15, A3 5/12, B3 5/14, D4 4/12, E4 4/14.",
+      "tr": "Mi minör, 12. perde (tel/perde): Mi3 6/12, Sol3 6/15, La3 5/12, Si3 5/14, Re4 4/12, Mi4 4/14."
     },
     {
       "en": "G minor, fret 3: G2 6/3, B♭2 6/6, C3 5/3, D3 5/5, F3 4/3, G3 4/5.",
@@ -55,7 +55,7 @@
   "selfCheck": [
     { "en": "I said the root's name before I placed my hand.", "tr": "Elimi yerleştirmeden önce kökün adını söyledim." },
     { "en": "My finger pattern stayed the same in every key.", "tr": "Parmak düzenim her tonda aynı kaldı." },
-    { "en": "My line matched the reference at the slow tempo.", "tr": "Dizim yavaş tempoda referansla aynıydı." }
+    { "en": "My line matched the reference.", "tr": "Çaldıklarım referansla aynıydı." }
   ],
   "commonErrors": [
     {

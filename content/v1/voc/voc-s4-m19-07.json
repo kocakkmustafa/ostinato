@@ -19,7 +19,7 @@
     },
     {
       "en": "The character is light and sweet. Keep the sound small and bright, with clear, short consonants. The quick sixteenth-note groups are light turns around the main notes; sing them on one breath, without pushing.",
-      "tr": "Karakteri hafif ve tatlıdır. Sesi küçük ve parlak tut; ünsüzler net ve kısa olsun. Hızlı onaltılık grupları ana notaların çevresinde hafif dönüşlerdir; onları itmeden, tek nefeste söyle."
+      "tr": "Karakteri hafif ve tatlıdır. Sesi küçük ve parlak tut; ünsüzler net ve kısa olsun. Hızlı onaltılık grupları ana notaların çevresinde hafif dönüşlerdir; onları zorlamadan, tek nefeste söyle."
     },
     {
       "en": "German vowels are pure, like the five you practised. The 'ö' in Röslein is an 'e' sung with rounded lips; keep it steady.",
@@ -104,13 +104,13 @@
       },
       "fix": {
         "en": "Don't push up to them. Sing that phrase at ♩=51 with the same easy space you use lower down. If a note is not easy, leave it out.",
-        "tr": "Onlara doğru itme. O cümleyi ♩=51'de, alt notalardaki rahat açıklıkla söyle. Bir nota kolay gelmiyorsa onu atla."
+        "tr": "O notalara çıkarken sesini zorlama. O cümleyi ♩=51'de, alt notalardaki rahat açıklıkla söyle. Bir nota kolay gelmiyorsa onu atla."
       }
     },
     {
       "error": {
-        "en": "Couldn't hear.",
-        "tr": "Duyamadım."
+        "en": "The app couldn't hear you.",
+        "tr": "Uygulama seni duyamadı."
       },
       "fix": {
         "en": "Find a quieter spot, keep the phone close and sing without headphones.",

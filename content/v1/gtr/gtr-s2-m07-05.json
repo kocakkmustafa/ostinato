@@ -61,7 +61,7 @@
       }
     },
     {
-      "error": { "en": "Couldn't hear.", "tr": "Duyamadım." },
+      "error": { "en": "The app couldn't hear you.", "tr": "Uygulama seni duyamadı." },
       "fix": {
         "en": "Strings 2 and 1 are muffled under the finger crease. Slide finger 1 slightly up or down until both ring.",
         "tr": "2. ve 1. tel parmak kıvrımının altında boğuluyor. İkisi de çalana kadar 1. parmağı hafifçe yukarı ya da aşağı kaydır."

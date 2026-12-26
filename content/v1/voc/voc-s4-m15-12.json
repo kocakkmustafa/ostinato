@@ -19,7 +19,7 @@
     },
     {
       "en": "Keep the air even. Let the breath flow out evenly, without pushing or holding back.",
-      "tr": "Hava akışını düzenli tut. Nefesini itmeden ve tutmadan eşit akıt."
+      "tr": "Hava akışını düzenli tut. Nefesini zorlamadan ve tutmadan eşit akıt."
     },
     {
       "en": "Hold each note for at least four seconds. Six seconds is enough; longer is not better.",
@@ -77,7 +77,7 @@
     },
     {
       "en": "I breathed out evenly, without pushing.",
-      "tr": "Nefesimi itmeden, eşit verdim."
+      "tr": "Nefesimi zorlamadan, eşit verdim."
     },
     {
       "en": "I rested between notes.",
@@ -111,12 +111,12 @@
     },
     {
       "error": {
-        "en": "Couldn't hear.",
-        "tr": "Duyamadım."
+        "en": "The app couldn't hear you.",
+        "tr": "Uygulama seni duyamadı."
       },
       "fix": {
-        "en": "Sing a little closer to the phone and hold the note longer; a breathy or very short sound is hard to read.",
-        "tr": "Telefona biraz daha yakın söyle ve notayı daha uzun tut; hışırtılı ya da çok kısa ses zor okunur."
+        "en": "Sing a little closer to the phone and hold the note longer; the app can hardly hear a breathy or very short sound.",
+        "tr": "Telefona biraz daha yakın söyle ve notayı daha uzun tut; uygulama hışırtılı ya da çok kısa bir sesi zor duyar."
       }
     }
   ],

@@ -1,9 +1,9 @@
 {
   "id": "pno-s2-m08-10",
-  "title": { "en": "Map a new piece on your own", "tr": "Yeni parçayı kendin haritala" },
+  "title": { "en": "Map a new piece on your own", "tr": "Yeni parçanın haritasını kendin çıkar" },
   "goal": {
     "en": "Orders the steps of a practice map, maps an original eight-bar piece, and plays its first four bars at ♩=60.",
-    "tr": "Bir çalışma haritasının adımlarını sıralar, özgün sekiz ölçülük parçayı haritalar ve ilk dört ölçüsünü ♩=60'ta çalar."
+    "tr": "Bir çalışma haritasının adımlarını sıralar, özgün sekiz ölçülük parçanın haritasını çıkarır ve ilk dört ölçüsünü ♩=60'ta çalar."
   },
   "explanation": [
     {
@@ -12,7 +12,7 @@
     },
     {
       "en": "Map the piece: the key and its sharps or flats, the time signature, the hand positions and where they move, the sections, and the hardest two bars.",
-      "tr": "Parçayı haritala: ton ve diyez ya da bemolleri, ölçü işareti, el konumları ve nerede değiştikleri, bölümler ve en zor iki ölçü."
+      "tr": "Parçanın haritasını çıkar: ton ve diyez ya da bemolleri, ölçü işareti, el konumları ve nerede değiştikleri, bölümler ve en zor iki ölçü."
     },
     {
       "en": "Then choose the order: the hardest bars first, hands separately, slowly; then connect bars in pairs.",
@@ -39,7 +39,7 @@
     "engineSteps": ["A6", "A3"],
     "task": {
       "en": "First answer 5 on-screen questions that put the steps of a practice map in order. Then map the original eight-bar piece and mark its sections. Learn bars 1–4 your own way and play them at ♩=60. Bar 1: left hand C3, held for the bar; right hand E4 G4 E4. Bar 2: right hand F4 E4, then D4 for two beats. Bar 3: left hand G3, held for the bar; right hand D4 F4 D4. Bar 4: right hand E4 D4, then C4 for two beats. Bars 5–8, only for the map, the first note of each bar in the left hand: G3 D4 E4 F4 | C3 E4, then G4 for two beats | G3 F4 E4 D4 | C3 E4, then C4 for two beats.",
-      "tr": "Önce bir çalışma haritasının adımlarını sıraya koyan ekrandaki 5 soruyu yanıtla. Sonra özgün sekiz ölçülük parçayı haritala ve bölümlerini işaretle. 1–4. ölçüleri kendi yolunla öğren ve ♩=60'ta çal. 1. ölçü: sol el Do3, ölçü boyunca tutulur; sağ el Mi4 Sol4 Mi4. 2. ölçü: sağ el Fa4 Mi4, sonra iki vuruş Re4. 3. ölçü: sol el Sol3, ölçü boyunca tutulur; sağ el Re4 Fa4 Re4. 4. ölçü: sağ el Mi4 Re4, sonra iki vuruş Do4. 5–8. ölçüler, yalnız harita için, her ölçünün ilk notası sol elde: Sol3 Re4 Mi4 Fa4 | Do3 Mi4, sonra iki vuruş Sol4 | Sol3 Fa4 Mi4 Re4 | Do3 Mi4, sonra iki vuruş Do4."
+      "tr": "Önce bir çalışma haritasının adımlarını sıraya koyan ekrandaki 5 soruyu yanıtla. Sonra özgün sekiz ölçülük parçanın haritasını çıkar ve bölümlerini işaretle. 1–4. ölçüleri kendi yolunla öğren ve ♩=60'ta çal. 1. ölçü: sol el Do3, ölçü boyunca tutulur; sağ el Mi4 Sol4 Mi4. 2. ölçü: sağ el Fa4 Mi4, sonra iki vuruş Re4. 3. ölçü: sol el Sol3, ölçü boyunca tutulur; sağ el Re4 Fa4 Re4. 4. ölçü: sağ el Mi4 Re4, sonra iki vuruş Do4. 5–8. ölçüler, yalnız harita için, her ölçünün ilk notası sol elde: Sol3 Re4 Mi4 Fa4 | Do3 Mi4, sonra iki vuruş Sol4 | Sol3 Fa4 Mi4 Re4 | Do3 Mi4, sonra iki vuruş Do4."
     },
     "hands": {
       "right": "qr E4 G4 E4 | F4 E4 D4:h | qr D4 F4 D4 | E4 D4 C4:h",
@@ -63,7 +63,7 @@
     { "en": "My map names the key, the time signature and the hand positions.", "tr": "Haritam tonu, ölçü işaretini ve el konumlarını gösteriyor." },
     { "en": "My map marks the sections and the hardest two bars.", "tr": "Haritam bölümleri ve en zor iki ölçüyü işaretliyor." },
     { "en": "I practised the hardest bars first, hands separately.", "tr": "Önce en zor ölçüleri eller ayrı çalıştım." },
-    { "en": "My line matched the reference at the slow tempo.", "tr": "Dizim yavaş tempoda referansla aynıydı." }
+    { "en": "My line matched the reference.", "tr": "Çaldıklarım referansla aynıydı." }
   ],
   "commonErrors": [
     {
@@ -83,7 +83,7 @@
   ],
   "adaptation": {
     "en": "Map and learn only bars 1–2, then add bars 3–4.",
-    "tr": "Önce yalnız 1–2. ölçüleri haritala ve öğren, sonra 3–4. ölçüleri ekle."
+    "tr": "Önce yalnız 1–2. ölçülerin haritasını çıkar ve onları öğren, sonra 3–4. ölçüleri ekle."
   },
   "legacy": "R: piano-23",
   "minutes": 15,

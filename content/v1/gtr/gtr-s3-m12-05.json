@@ -77,8 +77,8 @@
       "tr": "Her nota vızıltısız çaldı."
     },
     {
-      "en": "My line stayed even and clear at the slow tempo.",
-      "tr": "Çaldığım dizi yavaş tempoda eşit ve net kaldı."
+      "en": "My line stayed even and clear.",
+      "tr": "Çaldığım dizi eşit ve net kaldı."
     }
   ],
   "commonErrors": [
@@ -104,8 +104,8 @@
     },
     {
       "error": {
-        "en": "Couldn't hear.",
-        "tr": "Duyamadım."
+        "en": "The app couldn't hear you.",
+        "tr": "Uygulama seni duyamadı."
       },
       "fix": {
         "en": "Pluck a little firmer and keep the phone close to the guitar.",

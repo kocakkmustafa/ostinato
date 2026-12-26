@@ -53,7 +53,7 @@
   "selfCheck": [
     { "en": "Every whole note rang through all four beats.", "tr": "Her birlik dört vuruş boyunca çaldı." },
     { "en": "I counted every beat while the note was ringing.", "tr": "Nota çalarken her vuruşu saydım." },
-    { "en": "My line matched the reference at the slow tempo.", "tr": "Dizim yavaş tempoda referansla aynıydı." }
+    { "en": "My line matched the reference.", "tr": "Çaldıklarım referansla aynıydı." }
   ],
   "commonErrors": [
     {

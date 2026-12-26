@@ -55,7 +55,7 @@
   "selfCheck": [
     { "en": "I found each note from the staff, not from the TAB.", "tr": "Her notayı tab'dan değil porteden buldum." },
     { "en": "I used finger 1 for fret 1 and finger 3 for fret 3.", "tr": "1. perdede 1. parmağı, 3. perdede 3. parmağı kullandım." },
-    { "en": "My line matched the reference at the slow tempo.", "tr": "Dizim yavaş tempoda referansla aynıydı." }
+    { "en": "My line matched the reference.", "tr": "Çaldıklarım referansla aynıydı." }
   ],
   "commonErrors": [
     {

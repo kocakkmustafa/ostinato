@@ -47,7 +47,7 @@
   "selfCheck": [
     { "en": "I did not speed up or slow down.", "tr": "Ne hızlandım ne de yavaşladım." },
     { "en": "Each note rang without buzzing.", "tr": "Her nota vızıltısız çaldı." },
-    { "en": "My line matched the reference at the slow tempo.", "tr": "Dizim yavaş tempoda referansla aynıydı." }
+    { "en": "My line matched the reference at the slow tempo.", "tr": "Yavaş tempoda çaldıklarım referansla aynıydı." }
   ],
   "commonErrors": [
     {
@@ -65,7 +65,7 @@
       }
     },
     {
-      "error": { "en": "Couldn't hear.", "tr": "Duyamadım." },
+      "error": { "en": "The app couldn't hear you.", "tr": "Uygulama seni duyamadı." },
       "fix": {
         "en": "Pluck a little firmer and keep the phone within arm's reach.",
         "tr": "Biraz daha güçlü çek ve telefonu kol mesafesinde tut."

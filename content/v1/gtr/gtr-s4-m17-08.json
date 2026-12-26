@@ -8,15 +8,15 @@
   "explanation": [
     {
       "en": "Map position 1 at fret 5 with the notes A C D E G: 6: 5, 8 / 5: 5, 7 / 4: 5, 7 / 3: 5, 7 / 2: 5, 8 / 1: 5, 8.",
-      "tr": "La Do Re Mi Sol sesleriyle 5. perdedeki 1. pozisyonu haritala: 6: 5, 8 / 5: 5, 7 / 4: 5, 7 / 3: 5, 7 / 2: 5, 8 / 1: 5, 8."
+      "tr": "La Do Re Mi Sol sesleriyle 5. perdedeki 1. pozisyonun notalarını bul: 6: 5, 8 / 5: 5, 7 / 4: 5, 7 / 3: 5, 7 / 2: 5, 8 / 1: 5, 8."
     },
     {
       "en": "Position 2 starts on the upper notes of position 1: 6: 8, 10 / 5: 7, 10 / 4: 7, 10 / 3: 7, 9 / 2: 8, 10 / 1: 8, 10.",
       "tr": "2. pozisyon, 1. pozisyonun üst notalarından başlar: 6: 8, 10 / 5: 7, 10 / 4: 7, 10 / 3: 7, 9 / 2: 8, 10 / 1: 8, 10."
     },
     {
-      "en": "Shared notes are travel points: C3 6/8, E3 5/7, A3 4/7, D4 3/7, G4 2/8 and C5 1/8 belong to both positions.",
-      "tr": "Ortak notalar geçiş noktalarıdır: Do3 6/8, Mi3 5/7, La3 4/7, Re4 3/7, Sol4 2/8 ve Do5 1/8 iki pozisyona da aittir."
+      "en": "Shared notes are travel points (string/fret): C3 6/8, E3 5/7, A3 4/7, D4 3/7, G4 2/8 and C5 1/8 belong to both positions.",
+      "tr": "Ortak notalar geçiş noktalarıdır (tel/perde): Do3 6/8, Mi3 5/7, La3 4/7, Re4 3/7, Sol4 2/8 ve Do5 1/8 iki pozisyona da aittir."
     },
     {
       "en": "Shift the hand between notes, not by a forced reach. Going up, after D4 at 3/7, play E4 at 3/9 with finger 3; your index now sits at fret 7.",
@@ -51,7 +51,7 @@
   "selfCheck": [
     { "en": "I can name the five note names and play the line without adding outside notes.", "tr": "Beş nota adını söyleyip diziyi dışarıdan nota eklemeden çalabiliyorum." },
     { "en": "I moved the hand at the shift points instead of stretching.", "tr": "Uzanmak yerine elimi geçiş noktalarında taşıdım." },
-    { "en": "My line matched the reference at the slow tempo.", "tr": "Dizim yavaş tempoda referansla aynıydı." }
+    { "en": "My line matched the reference.", "tr": "Çaldıklarım referansla aynıydı." }
   ],
   "commonErrors": [
     {

@@ -93,8 +93,8 @@
     },
     {
       "error": {
-        "en": "Couldn't hear.",
-        "tr": "Duyamadım."
+        "en": "The app couldn't hear you.",
+        "tr": "Uygulama seni duyamadı."
       },
       "fix": {
         "en": "The melody is too soft. Play it with rest stroke and keep the phone close.",

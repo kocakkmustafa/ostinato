@@ -51,7 +51,7 @@
   "selfCheck": [
     { "en": "The thumb notes fell on the clicks and the finger notes between them.", "tr": "Başparmak notaları kliklere, parmak notaları aralarına düştü." },
     { "en": "All eight notes in each bar sounded even.", "tr": "Her ölçüdeki sekiz nota eşit duyuldu." },
-    { "en": "My line matched the reference at the slow tempo.", "tr": "Dizim yavaş tempoda referansla aynıydı." }
+    { "en": "My line matched the reference at the slow tempo.", "tr": "Yavaş tempoda çaldıklarım referansla aynıydı." }
   ],
   "commonErrors": [
     {
@@ -63,7 +63,7 @@
       "fix": { "en": "i and m swapped strings. Rest i on string 2 and m on string 1 before you start.", "tr": "i ile m tel değiştirmiş. Başlamadan önce i'yi 2. tele, m'yi 1. tele dayandır." }
     },
     {
-      "error": { "en": "Couldn't hear.", "tr": "Duyamadım." },
+      "error": { "en": "The app couldn't hear you.", "tr": "Uygulama seni duyamadı." },
       "fix": { "en": "The finger notes are too soft next to the bass. Pluck i and m a little firmer than the thumb.", "tr": "Parmak notaları basın yanında çok zayıf. i ve m'yi başparmaktan biraz daha güçlü çek." }
     }
   ],

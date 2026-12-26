@@ -20,7 +20,7 @@
     },
     {
       "en": "Feel a slight pulse on the first note of each click. Do not push every note.",
-      "tr": "Her kliğin ilk notasında hafif bir nabız hisset. Her notayı itme."
+      "tr": "Her kliğin ilk notasında hafif bir nabız hisset. Her notayı ayrı ayrı vurgulama."
     },
     {
       "en": "Raise the tempo only when the slower one is easy. If the throat tightens or you get tired, end the lesson for today.",
@@ -83,8 +83,8 @@
     },
     {
       "error": {
-        "en": "Couldn't hear the separate notes.",
-        "tr": "Ayrı notaları duyamadım."
+        "en": "The app couldn't hear the separate notes.",
+        "tr": "Uygulama ayrı notaları duyamadı."
       },
       "fix": {
         "en": "Give each note a tiny pulse of air, like a very soft 'ha', without stopping the sound.",

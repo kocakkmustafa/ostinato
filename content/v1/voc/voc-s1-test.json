@@ -27,8 +27,8 @@
       "tr": "Herhangi bir rahatsızlıkta dur. Test sonuç yazılmadan biter; başka bir gün dönebilirsin."
     },
     {
-      "en": "Every attempt uses new material, and you can take the parts in separate sessions.",
-      "tr": "Her denemede malzeme yenidir; bölümleri ayrı oturumlarda yapabilirsin."
+      "en": "The notes of parts 1 and 3 and the melody of part 4 change with every attempt. You can take the parts in separate sessions.",
+      "tr": "1. ve 3. bölümün notaları ile 4. bölümün ezgisi her denemede değişir. Bölümleri ayrı oturumlarda yapabilirsin."
     }
   ],
   "referenceAudio": {
@@ -42,8 +42,8 @@
     "measurement": ["M!"],
     "engineSteps": ["A3", "A5"],
     "task": {
-      "en": "Complete four parts. 1 Pitch matching: 8 random notes, each sung back for about two seconds. 2 Scale: major scale 1→8→1 (or 1→6→1) with the click at ♩=70. 3 Holding: 2 notes, 3 seconds each. 4 Melody: a new original eight-bar line on 'la' at ♩=70. Sing in your own octave.",
-      "tr": "Dört bölümü tamamla. 1 Perde eşleştirme: 8 rastgele nota, her biri yaklaşık iki saniye geri söylenir. 2 Gam: ♩=70'te klikle majör gam 1→8→1 (ya da 1→6→1). 3 Tutma: 2 nota, her biri 3 saniye. 4 Ezgi: ♩=70'te 'la' ile, yeni bir özgün sekiz ölçülük dizi. Kendi oktavında söyle."
+      "en": "Complete four parts. 1 Pitch matching: 8 random notes, each sung back for about two seconds. 2 Scale: major scale 1→8→1 (or 1→6→1 if the top is not comfortable) with the click at ♩=70. 3 Holding: 2 notes, 3 seconds each. 4 Melody: a new original eight-bar line on 'la' at ♩=70. Sing in your own octave.",
+      "tr": "Dört bölümü tamamla. 1 Perde eşleştirme: 8 rastgele nota, her biri yaklaşık iki saniye geri söylenir. 2 Gam: ♩=70'te klikle majör gam 1→8→1 (ya da tiz uç rahat değilse 1→6→1). 3 Tutma: 2 nota, her biri 3 saniye. 4 Ezgi: ♩=70'te 'la' ile, yeni bir özgün sekiz ölçülük dizi. Kendi oktavında söyle."
     },
     "pass": {
       "levelDefault": false,
@@ -73,7 +73,7 @@
       }
     },
     {
-      "error": { "en": "Couldn't hear.", "tr": "Duyamadım." },
+      "error": { "en": "The app couldn't hear you.", "tr": "Uygulama seni duyamadı." },
       "fix": {
         "en": "Find a quieter spot, keep the phone close and sing without headphones.",
         "tr": "Daha sessiz bir yer bul, telefonu yakın tut ve kulaklıksız söyle."

@@ -23,8 +23,8 @@
       "tr": "Her bölümde aynı anda yalnız bir yeni nota başlar. 1–3. bölümlerde sonucu bağlı klavye ya da mikrofon verir; sayfada sen seçersin. Alkışı her zaman mikrofon dinler."
     },
     {
-      "en": "Every attempt uses new material, and you can take the parts in separate sessions.",
-      "tr": "Her denemede malzeme yenidir; bölümleri ayrı oturumlarda yapabilirsin."
+      "en": "The keys, lines and rhythms change with every attempt. You can take the parts in separate sessions.",
+      "tr": "Tuşlar, diziler ve ritimler her denemede değişir. Bölümleri ayrı oturumlarda yapabilirsin."
     }
   ],
   "referenceAudio": {
@@ -141,7 +141,7 @@
       }
     },
     {
-      "error": { "en": "Couldn't hear.", "tr": "Duyamadım." },
+      "error": { "en": "The app couldn't hear you.", "tr": "Uygulama seni duyamadı." },
       "fix": {
         "en": "Find a quieter spot and keep the phone about an arm's length away.",
         "tr": "Daha sessiz bir yer bul ve telefonu yaklaşık bir kol boyu uzakta tut."

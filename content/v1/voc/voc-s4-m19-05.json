@@ -93,8 +93,8 @@
         "tr": "Doğru, ama nefesten sonra geç."
       },
       "fix": {
-        "en": "Take the breath from the time of the note before the mark, so the next phrase starts on its beat.",
-        "tr": "Nefesi işaretten önceki notanın süresinden al; böylece sonraki cümle kendi vuruşunda başlar."
+        "en": "If there is a rest at the mark, breathe in it. If there is none, take the breath from the time of the note before the mark, so the next phrase starts on its beat.",
+        "tr": "İşaretin yerinde sus varsa nefesi orada al. Sus yoksa nefesi işaretten önceki notanın süresinden al; böylece sonraki cümle kendi vuruşunda başlar."
       }
     },
     {
@@ -109,8 +109,8 @@
     },
     {
       "error": {
-        "en": "Couldn't hear.",
-        "tr": "Duyamadım."
+        "en": "The app couldn't hear you.",
+        "tr": "Uygulama seni duyamadı."
       },
       "fix": {
         "en": "Find a quieter spot, keep the phone close and sing without headphones.",

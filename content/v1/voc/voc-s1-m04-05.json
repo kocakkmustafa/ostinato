@@ -58,8 +58,8 @@
       "tr": "İkilik notaları tam iki klik tuttum."
     },
     {
-      "en": "My singing matched the reference at the slow tempo.",
-      "tr": "Söyleyişim yavaş tempoda referansla aynıydı."
+      "en": "My singing matched the reference.",
+      "tr": "Söyleyişim referansla aynıydı."
     },
     { "en": "I sang without straining.", "tr": "Zorlamadan söyledim." }
   ],
@@ -79,7 +79,7 @@
       }
     },
     {
-      "error": { "en": "Couldn't hear.", "tr": "Duyamadım." },
+      "error": { "en": "The app couldn't hear you.", "tr": "Uygulama seni duyamadı." },
       "fix": {
         "en": "Find a quieter spot, keep the phone close and sing without headphones.",
         "tr": "Daha sessiz bir yer bul, telefonu yakın tut ve kulaklıksız söyle."

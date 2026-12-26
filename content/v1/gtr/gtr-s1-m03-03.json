@@ -51,7 +51,7 @@
   "selfCheck": [
     { "en": "Two notes fitted inside every click.", "tr": "Her kliğin içine iki nota sığdı." },
     { "en": "I did not speed up or slow down.", "tr": "Ne hızlandım ne de yavaşladım." },
-    { "en": "My line matched the reference at the slow tempo.", "tr": "Dizim yavaş tempoda referansla aynıydı." }
+    { "en": "My line matched the reference at the slow tempo.", "tr": "Yavaş tempoda çaldıklarım referansla aynıydı." }
   ],
   "commonErrors": [
     {
@@ -62,7 +62,7 @@
       }
     },
     {
-      "error": { "en": "Couldn't hear.", "tr": "Duyamadım." },
+      "error": { "en": "The app couldn't hear you.", "tr": "Uygulama seni duyamadı." },
       "fix": {
         "en": "The upstroke is too light. Let the pick catch the string a little more on the way up.",
         "tr": "Yukarı pena çok hafif. Yukarı çıkarken pena teli biraz daha yakalasın."

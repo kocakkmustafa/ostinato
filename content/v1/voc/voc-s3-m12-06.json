@@ -68,8 +68,8 @@
       "tr": "Do-la için üst do'yu duydum ve bir küçük üçlü indim."
     },
     {
-      "en": "My target matched the comparison interval.",
-      "tr": "Hedef notam karşılaştırma aralığıyla aynıydı."
+      "en": "The second note I sang matched the second note of the interval I listened to for comparison.",
+      "tr": "Söylediğim ikinci nota, karşılaştırmak için dinlediğim aralığın ikinci notasıyla aynıydı."
     },
     {
       "en": "I sang without straining.",
@@ -79,8 +79,8 @@
   "commonErrors": [
     {
       "error": {
-        "en": "Different note, M6 a semitone low.",
-        "tr": "Farklı nota: B6 yarım ses alçak."
+        "en": "Different note, M6 a semitone low on the way up.",
+        "tr": "Farklı nota: çıkışta B6 yarım ses alçak."
       },
       "fix": {
         "en": "That is a minor sixth. Aim la brighter: just a minor third below the top do.",
@@ -89,8 +89,8 @@
     },
     {
       "error": {
-        "en": "Different note, M6 a whole step low.",
-        "tr": "Farklı nota: B6 bir tam ses alçak."
+        "en": "Different note, M6 a whole step low on the way up.",
+        "tr": "Farklı nota: çıkışta B6 bir tam ses alçak."
       },
       "fix": {
         "en": "You stopped at sol, a fifth. Pass through sol in your head and take one more step.",
@@ -99,8 +99,8 @@
     },
     {
       "error": {
-        "en": "Couldn't hear.",
-        "tr": "Duyamadım."
+        "en": "The app couldn't hear you.",
+        "tr": "Uygulama seni duyamadı."
       },
       "fix": {
         "en": "Sing a little more clearly on an open vowel and keep the phone at arm's length.",

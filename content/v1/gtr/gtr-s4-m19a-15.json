@@ -66,7 +66,7 @@
       "fix": { "en": "The melody note lags the bass when they start together. Pluck p and the finger as one pinch.", "tr": "Birlikte başladıklarında melodi notası bastan geri kalıyor. p ile parmağı tek bir çimdik gibi çek." }
     },
     {
-      "error": { "en": "Couldn't hear.", "tr": "Duyamadım." },
+      "error": { "en": "The app couldn't hear you.", "tr": "Uygulama seni duyamadı." },
       "fix": { "en": "The melody is too soft in places. Use rest stroke on the long melody notes in bars 4 and 8.", "tr": "Melodi yer yer çok zayıf. 4. ve 8. ölçülerdeki uzun melodi notalarında dayanarak vuruş kullan." }
     }
   ],

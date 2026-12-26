@@ -63,7 +63,7 @@
       }
     },
     {
-      "error": { "en": "Couldn't hear.", "tr": "Duyamadım." },
+      "error": { "en": "The app couldn't hear you.", "tr": "Uygulama seni duyamadı." },
       "fix": {
         "en": "The palm moved toward the neck and choked the strings. Bring it back to the bridge.",
         "tr": "Avuç sapa doğru kayıp telleri boğdu. Onu köprüye geri getir."

@@ -68,7 +68,7 @@
       }
     },
     {
-      "error": { "en": "Couldn't hear: the note dies during the release.", "tr": "Duyamadım: nota bırakma sırasında sönüyor." },
+      "error": { "en": "The app couldn't hear the whole note: it dies during the release.", "tr": "Uygulama notayı sonuna kadar duyamadı: nota bırakma sırasında sönüyor." },
       "fix": {
         "en": "Keep pressing into the fret while you release. Only the sideways push goes away.",
         "tr": "Bırakırken perdeye basmayı sürdür. Yalnız yana doğru itiş azalır."

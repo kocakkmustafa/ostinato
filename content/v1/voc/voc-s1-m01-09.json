@@ -7,8 +7,8 @@
   },
   "explanation": [
     {
-      "en": "Warm up before each singing session. Keep it short and easy; a warm-up is an easy start, not a test.",
-      "tr": "Her şarkı oturumundan önce ısın. Kısa ve rahat tut; ısınma kolay bir başlangıçtır, sınav değil."
+      "en": "Warm up before each singing session. Keep it short and easy; don't strain to make it perfect.",
+      "tr": "Her şarkı oturumundan önce ısın. Kısa ve rahat tut; kusursuz olsun diye zorlama."
     },
     {
       "en": "Step 1, about one minute: three gentle hums at your comfortable pitch, with a short rest between them.",
@@ -68,10 +68,10 @@
       }
     },
     {
-      "error": { "en": "Couldn't hear.", "tr": "Duyamadım." },
+      "error": { "en": "The app couldn't hear you.", "tr": "Uygulama seni duyamadı." },
       "fix": {
-        "en": "Sing a little closer to the phone and hold the note longer; a breathy or very short sound is hard to read.",
-        "tr": "Telefona biraz daha yakın söyle ve notayı daha uzun tut; hışırtılı ya da çok kısa ses zor okunur."
+        "en": "Sing a little closer to the phone and hold the note longer; the app can hardly hear a breathy or very short sound.",
+        "tr": "Telefona biraz daha yakın söyle ve notayı daha uzun tut; uygulama hışırtılı ya da çok kısa bir sesi zor duyar."
       }
     }
   ],

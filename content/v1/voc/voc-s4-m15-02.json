@@ -30,8 +30,8 @@
       "tr": "Ses çatlayabilir ya da birden değişebilir; bu bir hata değildir. Sesi daha hafif ve daha yavaş yap, asla daha gür değil. Ses çatlarsa birkaç nefes dinlen, sonra daha küçük, hafif ve yavaş kaydır; ikinci çatlamadan sonra bugün başka kaydırma yok. Çizgideki bir sıçrama yalnızca ipucudur ve görevi asla bozmaz."
     },
     {
-      "en": "Work only in your comfortable range. If a note is not easy, leave it out and end the exercise there. Extending range is never forcing. If your throat feels tight, stop singing for today.",
-      "tr": "Yalnız rahat menzilinde çalış. Bir nota kolay değilse onu atla ve alıştırmayı orada bitir. Menzili genişletmek zorlamak değildir. Boğazın sıkışırsa bugünlük söylemeyi bırak."
+      "en": "Work only in your comfortable range. If a note is not easy, leave it out and end the exercise there. Never force your voice to extend your range. If your throat feels tight, stop singing for today.",
+      "tr": "Yalnız rahat menzilinde çalış. Bir nota kolay değilse onu atla ve alıştırmayı orada bitir. Menzilini genişletmek için sesini asla zorlama. Boğazın sıkışırsa bugünlük söylemeyi bırak."
     }
   ],
   "referenceAudio": {
@@ -90,8 +90,8 @@
   "commonErrors": [
     {
       "error": {
-        "en": "Couldn't hear: the trill breaks off.",
-        "tr": "Duyamadım: titreşim kesiliyor."
+        "en": "The app couldn't hear you: the trill breaks off.",
+        "tr": "Uygulama seni duyamadı: titreşim kesiliyor."
       },
       "fix": {
         "en": "Let a little more gentle breath through, or switch to “mm” for now.",

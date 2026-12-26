@@ -68,7 +68,7 @@
       "error": { "en": "Different note, the repeated do's creep up.", "tr": "Farklı nota: tekrarlanan do'lar yükseliyor." },
       "fix": {
         "en": "Each restart pushes a little higher. Sing the three do's softly, as if speaking 'la la la' on one note.",
-        "tr": "Her yeniden başlangıç biraz yukarı itiyor. Üç do'yu hafifçe, tek notada 'la la la' der gibi söyle."
+        "tr": "Her yeniden başlayışta ses biraz yükseliyor. Üç do'yu hafifçe, tek notada 'la la la' der gibi söyle."
       }
     },
     {
@@ -79,7 +79,7 @@
       }
     },
     {
-      "error": { "en": "Couldn't hear.", "tr": "Duyamadım." },
+      "error": { "en": "The app couldn't hear you.", "tr": "Uygulama seni duyamadı." },
       "fix": {
         "en": "Find a quieter spot, keep the phone close and sing without headphones.",
         "tr": "Daha sessiz bir yer bul, telefonu yakın tut ve kulaklıksız söyle."

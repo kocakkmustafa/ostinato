@@ -51,7 +51,7 @@
   "selfCheck": [
     { "en": "I used the same fingers as in G major in both keys.", "tr": "İki tonda da Sol majördeki parmakları kullandım." },
     { "en": "I played every sharp in place: F♯, C♯ and G♯ in A; F♯ and C♯ in D.", "tr": "Her diyezi yerinde çaldım: La'da Fa♯, Do♯ ve Sol♯; Re'de Fa♯ ve Do♯." },
-    { "en": "My line matched the reference at the slow tempo.", "tr": "Dizim yavaş tempoda referansla aynıydı." }
+    { "en": "My line matched the reference.", "tr": "Çaldıklarım referansla aynıydı." }
   ],
   "commonErrors": [
     {

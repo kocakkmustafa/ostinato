@@ -8,7 +8,7 @@
   "explanation": [
     {
       "en": "This checkpoint brings the module together: connected lines, short light notes and accents without pushing, in one melody.",
-      "tr": "Bu geçiş dersi modülü birleştirir: bağlı çizgiler, kısa ve hafif notalar ve itmeden vurgular, tek bir ezgide."
+      "tr": "Bu geçiş dersi modülü birleştirir: bağlı çizgiler, kısa ve hafif notalar ve zorlamadan yapılan vurgular, tek bir ezgide."
     },
     {
       "en": "The melody has four phrases of four bars. Phrases 1, 2 and 4 start with a slurred do-re-mi-fa; phrase 3 starts with staccato notes climbing to la.",
@@ -96,8 +96,8 @@
     },
     {
       "error": {
-        "en": "Couldn't hear.",
-        "tr": "Duyamadım."
+        "en": "The app couldn't hear you.",
+        "tr": "Uygulama seni duyamadı."
       },
       "fix": {
         "en": "Find a quieter spot, keep the phone close and sing without headphones.",

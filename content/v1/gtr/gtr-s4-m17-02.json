@@ -11,8 +11,8 @@
       "tr": "Pozisyon, işaret parmağının durduğu yerdir. II. pozisyonda 1. parmak 2. perdeyi, 2. parmak 3. perdeyi, 3. parmak 4. perdeyi, 4. parmak 5. perdeyi karşılar."
     },
     {
-      "en": "G major from string 6: G2 6/3, A2 6/5, B2 5/2, C3 5/3, D3 5/5, E3 4/2, F♯3 4/4, G3 4/5.",
-      "tr": "6. telden Sol majör: Sol2 6/3, La2 6/5, Si2 5/2, Do3 5/3, Re3 5/5, Mi3 4/2, Fa♯3 4/4, Sol3 4/5."
+      "en": "G major from string 6 (string/fret): G2 6/3, A2 6/5, B2 5/2, C3 5/3, D3 5/5, E3 4/2, F♯3 4/4, G3 4/5.",
+      "tr": "6. telden Sol majör (tel/perde): Sol2 6/3, La2 6/5, Si2 5/2, Do3 5/3, Re3 5/5, Mi3 4/2, Fa♯3 4/4, Sol3 4/5."
     },
     {
       "en": "The fret tells you the finger. G2 at fret 3 takes finger 2; A2 at fret 5 takes finger 4.",
@@ -51,7 +51,7 @@
   "selfCheck": [
     { "en": "My index finger stayed at fret 2 the whole time.", "tr": "İşaret parmağım baştan sona 2. perdede kaldı." },
     { "en": "I used finger 4 for every note on fret 5.", "tr": "5. perdedeki her notada 4. parmağı kullandım." },
-    { "en": "My line matched the reference at the slow tempo.", "tr": "Dizim yavaş tempoda referansla aynıydı." }
+    { "en": "My line matched the reference at the slow tempo.", "tr": "Yavaş tempoda çaldıklarım referansla aynıydı." }
   ],
   "commonErrors": [
     {
@@ -63,7 +63,7 @@
       "fix": { "en": "Your hand slides to reach fret 5. Keep finger 1 at fret 2 and open finger 4 instead of moving the hand.", "tr": "El 5. perdeye uzanmak için kayıyor. 1. parmağı 2. perdede tut; eli taşımak yerine 4. parmağı aç." }
     },
     {
-      "error": { "en": "Couldn't hear.", "tr": "Duyamadım." },
+      "error": { "en": "The app couldn't hear you.", "tr": "Uygulama seni duyamadı." },
       "fix": { "en": "Finger 4 is pressing lightly. Bring it close behind fret 5 and keep it curved.", "tr": "4. parmak hafif basıyor. Onu 5. perdenin hemen arkasına getir ve kıvrık tut." }
     }
   ],

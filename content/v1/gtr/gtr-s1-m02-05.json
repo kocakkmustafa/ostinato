@@ -47,7 +47,7 @@
   "selfCheck": [
     { "en": "Each note rang without buzzing.", "tr": "Her nota vızıltısız çaldı." },
     { "en": "I can say the string and fret of each of the six notes.", "tr": "Altı notanın her birinin telini ve perdesini söyleyebiliyorum." },
-    { "en": "My line matched the reference at the slow tempo.", "tr": "Dizim yavaş tempoda referansla aynıydı." }
+    { "en": "My line matched the reference at the slow tempo.", "tr": "Yavaş tempoda çaldıklarım referansla aynıydı." }
   ],
   "commonErrors": [
     {
@@ -58,7 +58,7 @@
       }
     },
     {
-      "error": { "en": "Couldn't hear.", "tr": "Duyamadım." },
+      "error": { "en": "The app couldn't hear you.", "tr": "Uygulama seni duyamadı." },
       "fix": {
         "en": "A finger is muting string 1. Curve finger 3 more so it touches only string 2.",
         "tr": "Bir parmak 1. teli susturuyor. 3. parmağı daha çok kıvır; yalnız 2. tele değsin."

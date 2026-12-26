@@ -78,7 +78,7 @@
     },
     {
       "en": "My line matched the reference at the slow tempo.",
-      "tr": "Dizim yavaş tempoda referansla aynıydı."
+      "tr": "Yavaş tempoda çaldıklarım referansla aynıydı."
     }
   ],
   "commonErrors": [
@@ -104,8 +104,8 @@
     },
     {
       "error": {
-        "en": "Couldn't hear.",
-        "tr": "Duyamadım."
+        "en": "The app couldn't hear you.",
+        "tr": "Uygulama seni duyamadı."
       },
       "fix": {
         "en": "Low notes are harder for the phone to hear. Pluck strings 5 and 6 a little firmer and keep the phone close to the guitar.",

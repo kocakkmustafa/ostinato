@@ -58,8 +58,8 @@
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "Level 3 timing accuracy, and strong bars clearly louder than soft bars. You judge the loudness by ear; the app does not measure it.",
-        "tr": "Seviye 3 zamanlama ölçütü; güçlü ölçüler yumuşaklardan belirgin biçimde daha güçlü. Gürlüğe kulağınla sen karar verirsin; uygulama onu ölçmez."
+        "en": "Your notes must be close enough to the click to meet the Level 3 timing criteria, and the strong bars must be clearly louder than the soft bars. You judge the loudness by ear; the app does not measure it.",
+        "tr": "Çaldığın notalar, Seviye 3 zamanlama ölçütünü karşılayacak kadar kliğe yakın olmalı; güçlü ölçüler de yumuşaklardan belirgin biçimde daha güçlü olmalı. Gürlüğe kulağınla sen karar verirsin; uygulama onu ölçmez."
       }
     }
   },
@@ -79,8 +79,8 @@
       "tr": "Ne hızlandım ne de yavaşladım."
     },
     {
-      "en": "My line matched the reference at the slow tempo.",
-      "tr": "Dizim yavaş tempoda referansla aynıydı."
+      "en": "My line matched the reference.",
+      "tr": "Çaldıklarım referansla aynıydı."
     }
   ],
   "commonErrors": [
@@ -106,8 +106,8 @@
     },
     {
       "error": {
-        "en": "Couldn't hear.",
-        "tr": "Duyamadım."
+        "en": "The app couldn't hear you.",
+        "tr": "Uygulama seni duyamadı."
       },
       "fix": {
         "en": "The p bars are too quiet for the microphone. Keep the phone close to the guitar and make p soft but clear.",

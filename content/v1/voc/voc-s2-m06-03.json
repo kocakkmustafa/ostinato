@@ -63,8 +63,8 @@
       "tr": "B3 için içimden re'den geçtim."
     },
     {
-      "en": "My target matched the comparison interval.",
-      "tr": "Hedef notam karşılaştırma aralığıyla aynıydı."
+      "en": "The second note I sang matched the second note of the interval I listened to for comparison.",
+      "tr": "Söylediğim ikinci nota, karşılaştırmak için dinlediğim aralığın ikinci notasıyla aynıydı."
     },
     {
       "en": "I sang without straining.",
@@ -74,8 +74,8 @@
   "commonErrors": [
     {
       "error": {
-        "en": "Different note, M3 a semitone low.",
-        "tr": "Farklı nota: B3 yarım ses alçak."
+        "en": "Different note, M3 a semitone low on the way up.",
+        "tr": "Farklı nota: çıkışta B3 yarım ses alçak."
       },
       "fix": {
         "en": "That is a minor third. Aim mi brighter: do-re-mi, two whole steps.",
@@ -94,8 +94,8 @@
     },
     {
       "error": {
-        "en": "Couldn't hear.",
-        "tr": "Duyamadım."
+        "en": "The app couldn't hear you.",
+        "tr": "Uygulama seni duyamadı."
       },
       "fix": {
         "en": "Sing a little more clearly on an open vowel and keep the phone at arm's length.",

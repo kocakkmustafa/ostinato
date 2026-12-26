@@ -15,8 +15,8 @@
       "tr": "Değiştirici işaret ölçü çizgisine kadar geçerlidir. Sonraki ölçüde yeniden yazılması gerekir."
     },
     {
-      "en": "Sharps in first position: G♯3 3/1, C♯4 2/2, F♯4 1/2. Each one is the natural note plus one fret.",
-      "tr": "Birinci pozisyonda diyezler: Sol♯3 3/1, Do♯4 2/2, Fa♯4 1/2. Her biri doğal nota artı bir perdedir."
+      "en": "Sharps in first position (string/fret): G♯3 3/1, C♯4 2/2, F♯4 1/2. Each one is the natural note plus one fret.",
+      "tr": "Birinci pozisyonda diyezler (tel/perde): Sol♯3 3/1, Do♯4 2/2, Fa♯4 1/2. Her biri doğal nota artı bir perdedir."
     },
     {
       "en": "A flat on an open-string note moves to the next thicker string: B♭3 is string 3, fret 3; E♭4 is string 2, fret 4.",
@@ -51,7 +51,7 @@
   "selfCheck": [
     { "en": "I named every accidental before I played.", "tr": "Çalmadan önce her değiştirici işareti adlandırdım." },
     { "en": "I kept a sharp until the barline and dropped it in the next bar.", "tr": "Diyezi ölçü çizgisine kadar korudum, sonraki ölçüde bıraktım." },
-    { "en": "My line matched the reference at the slow tempo.", "tr": "Dizim yavaş tempoda referansla aynıydı." }
+    { "en": "My line matched the reference.", "tr": "Çaldıklarım referansla aynıydı." }
   ],
   "commonErrors": [
     {

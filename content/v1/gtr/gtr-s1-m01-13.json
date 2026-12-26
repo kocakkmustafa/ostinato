@@ -108,8 +108,8 @@
     },
     {
       "error": {
-        "en": "Couldn't hear the low string well.",
-        "tr": "Pes teli iyi duyamadım."
+        "en": "The app couldn't hear the low string well.",
+        "tr": "Uygulama pes teli iyi duyamadı."
       },
       "fix": {
         "en": "Phone speakers play low notes softly. Use headphones or raise the volume a little.",

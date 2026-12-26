@@ -78,8 +78,8 @@
       "tr": "Alttaki 7 ve alttaki 6, 1'e doğru yöneldi."
     },
     {
-      "en": "My singing matched the reference at the slow tempo.",
-      "tr": "Söyleyişim yavaş tempoda referansla aynıydı."
+      "en": "My singing matched the reference.",
+      "tr": "Söyleyişim referansla aynıydı."
     },
     {
       "en": "I sang without straining.",
@@ -109,8 +109,8 @@
     },
     {
       "error": {
-        "en": "Couldn't hear.",
-        "tr": "Duyamadım."
+        "en": "The app couldn't hear you.",
+        "tr": "Uygulama seni duyamadı."
       },
       "fix": {
         "en": "Find a quieter spot, keep the phone close and sing without headphones.",

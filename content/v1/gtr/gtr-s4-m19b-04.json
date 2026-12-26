@@ -61,7 +61,7 @@
       }
     },
     {
-      "error": { "en": "Couldn't hear.", "tr": "Duyamadım." },
+      "error": { "en": "The app couldn't hear you.", "tr": "Uygulama seni duyamadı." },
       "fix": {
         "en": "Pressure dropped during the slide and the string died. Keep the finger pressing the same as on the first note.",
         "tr": "Kaydırma sırasında baskı düştü ve tel sustu. Parmak ilk notadaki gibi basmayı sürdürsün."

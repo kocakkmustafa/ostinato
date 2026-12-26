@@ -63,8 +63,8 @@
       "tr": "Mi-sol'ü do-mi'den küçük duydum."
     },
     {
-      "en": "My target matched the comparison interval.",
-      "tr": "Hedef notam karşılaştırma aralığıyla aynıydı."
+      "en": "The second note I sang matched the second note of the interval I listened to for comparison.",
+      "tr": "Söylediğim ikinci nota, karşılaştırmak için dinlediğim aralığın ikinci notasıyla aynıydı."
     },
     {
       "en": "I sang without straining.",
@@ -78,8 +78,8 @@
         "tr": "Farklı nota: K3 yarım ses yüksek."
       },
       "fix": {
-        "en": "That is a major third. Keep the top note a little lower: mi-fa-sol has a half step in it.",
-        "tr": "Bu büyük üçlü olur. Üst notayı biraz daha alçak tut: mi-fa-sol'ün içinde bir yarım ses var."
+        "en": "Going up, that is a major third: sing the second note a little lower; mi-fa-sol has a half step in it. Going down, it is only a whole step: go a half step lower.",
+        "tr": "Çıkarken bu büyük üçlü olur: ikinci notayı biraz daha alçak söyle; mi-fa-sol'ün içinde bir yarım ses var. İnerken yalnız bir tam ses olur: yarım ses daha in."
       }
     },
     {
@@ -88,14 +88,14 @@
         "tr": "Farklı nota: K3 yarım ses alçak."
       },
       "fix": {
-        "en": "That is only a whole step. Reach a half step further.",
-        "tr": "Bu yalnız bir tam ses. Yarım ses daha uzan."
+        "en": "Going up, that is only a whole step: go a half step higher. Going down, it is a major third: go down a half step less.",
+        "tr": "Çıkarken bu yalnız bir tam ses olur: yarım ses daha çık. İnerken büyük üçlü olur: yarım ses daha az in."
       }
     },
     {
       "error": {
-        "en": "Couldn't hear.",
-        "tr": "Duyamadım."
+        "en": "The app couldn't hear you.",
+        "tr": "Uygulama seni duyamadı."
       },
       "fix": {
         "en": "Sing a little more clearly on an open vowel and keep the phone at arm's length.",

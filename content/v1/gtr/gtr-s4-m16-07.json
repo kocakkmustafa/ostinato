@@ -55,7 +55,7 @@
   ],
   "commonErrors": [
     {
-      "error": { "en": "Couldn't hear.", "tr": "Duyamadım." },
+      "error": { "en": "The app couldn't hear you.", "tr": "Uygulama seni duyamadı." },
       "fix": {
         "en": "The palm is too far toward the neck and kills the sound. Slide it back toward the bridge until each chord is heard.",
         "tr": "Avuç sapa fazla yakın ve sesi öldürüyor. Her akor duyulana kadar köprüye doğru geri kaydır."

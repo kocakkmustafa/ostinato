@@ -26,8 +26,8 @@
       "tr": "Soğuma: “mm” ile 5-4-3-2-1'i iki kez yumuşakça mırıldan. Sonra birkaç sıradan kelime söyle."
     },
     {
-      "en": "Keep the hum small and easy. The app shows your pitch line; the cool-down is not a test.",
-      "tr": "Mırıldanmayı küçük ve rahat tut. Uygulama perde çizgini gösterir; soğuma bir sınav değildir."
+      "en": "Keep the hum small and easy. The app shows your pitch line and checks only that the notes are in order and each within 30 cents; don't strain to make them perfect.",
+      "tr": "Mırıldanmayı küçük ve rahat tut. Uygulama perde çizgini gösterir ve yalnız notaların sırayla ve 30 cent içinde gelmesine bakar; kusursuz olsun diye zorlama."
     },
     {
       "en": "If a voice change lasts longer than two weeks or keeps coming back, see a doctor. The app does not assess your voice.",
@@ -106,12 +106,12 @@
     },
     {
       "error": {
-        "en": "Couldn't hear.",
-        "tr": "Duyamadım."
+        "en": "The app couldn't hear you.",
+        "tr": "Uygulama seni duyamadı."
       },
       "fix": {
-        "en": "A very soft hum is hard to read. Hum a little closer to the phone, not louder.",
-        "tr": "Çok yumuşak bir mırıldanma zor okunur. Daha gür değil, telefona biraz daha yakın mırıldan."
+        "en": "The app can hardly hear a very soft hum. Hum a little closer to the phone, not louder.",
+        "tr": "Uygulama çok yumuşak bir mırıldanmayı zor duyar. Daha gür değil, telefona biraz daha yakın mırıldan."
       }
     }
   ],

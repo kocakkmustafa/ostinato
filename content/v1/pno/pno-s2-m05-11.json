@@ -87,7 +87,7 @@
     },
     {
       "en": "My line matched the reference at the slow tempo.",
-      "tr": "Dizim yavaş tempoda referansla aynıydı."
+      "tr": "Yavaş tempoda çaldıklarım referansla aynıydı."
     }
   ],
   "commonErrors": [
@@ -103,8 +103,8 @@
     },
     {
       "error": {
-        "en": "Couldn't hear.",
-        "tr": "Duyamadım."
+        "en": "The app couldn't hear you.",
+        "tr": "Uygulama seni duyamadı."
       },
       "fix": {
         "en": "Fingers 4 and 5 are too soft at speed. Go back one tempo step and give them the same weight as finger 3.",
@@ -113,8 +113,8 @@
     }
   ],
   "adaptation": {
-    "en": "Stay at ♩=90 and play only C and G until every note is even.",
-    "tr": "♩=90'da kal ve her nota eşit olana kadar yalnız Do ve Sol'ü çal."
+    "en": "Start at ♩=80, go no faster than ♩=90 and play only C and G until every note is even.",
+    "tr": "♩=80'den başla, ♩=90'ı geçme ve her nota eşit olana kadar yalnız Do ve Sol'ü çal."
   },
   "minutes": 15,
   "expertPending": true

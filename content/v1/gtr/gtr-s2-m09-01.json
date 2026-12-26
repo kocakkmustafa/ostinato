@@ -50,7 +50,7 @@
   "selfCheck": [
     { "en": "I moved one fret for B–C and E–F, two frets everywhere else.", "tr": "Si–Do ve Mi–Fa için bir perde, diğerlerinde iki perde ilerledim." },
     { "en": "Each note rang without buzzing.", "tr": "Her nota vızıltısız çaldı." },
-    { "en": "My line matched the reference at the slow tempo.", "tr": "Dizim yavaş tempoda referansla aynıydı." }
+    { "en": "My line matched the reference.", "tr": "Çaldıklarım referansla aynıydı." }
   ],
   "commonErrors": [
     {

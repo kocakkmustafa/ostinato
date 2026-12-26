@@ -14,8 +14,8 @@
       "tr": "Donanım her satırın başında durur. Diyezleri o harfin her notasına, her oktavda, parçanın tamamı boyunca uygulanır."
     },
     {
-      "en": "G major has one sharp, F♯. In first position: F♯2 6/2, F♯3 4/4, F♯4 1/2.",
-      "tr": "Sol majörün tek diyezi var: Fa♯. Birinci pozisyonda: Fa♯2 6/2, Fa♯3 4/4, Fa♯4 1/2."
+      "en": "G major has one sharp, F♯. In first position (string/fret): F♯2 6/2, F♯3 4/4, F♯4 1/2.",
+      "tr": "Sol majörün tek diyezi var: Fa♯. Birinci pozisyonda (tel/perde): Fa♯2 6/2, Fa♯3 4/4, Fa♯4 1/2."
     },
     {
       "en": "D major has two sharps, F♯ and C♯. C♯ in first position: C♯3 5/4, C♯4 2/2.",
@@ -80,8 +80,8 @@
       "tr": "Re majör dizide her Do'yu da Do♯ olarak çaldım."
     },
     {
-      "en": "My line matched the reference at the slow tempo.",
-      "tr": "Dizim yavaş tempoda referansla aynıydı."
+      "en": "My line matched the reference.",
+      "tr": "Çaldıklarım referansla aynıydı."
     }
   ],
   "commonErrors": [
@@ -97,8 +97,8 @@
     },
     {
       "error": {
-        "en": "Couldn't hear.",
-        "tr": "Duyamadım."
+        "en": "The app couldn't hear you.",
+        "tr": "Uygulama seni duyamadı."
       },
       "fix": {
         "en": "Finger 4 is pressing lightly. Bring it close behind fret 4 and keep it curved.",

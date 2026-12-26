@@ -78,7 +78,7 @@
   "selfCheck": [
     {
       "en": "The crossing note was as even as its neighbours.",
-      "tr": "Geçiş notası komşuları kadar eşitti."
+      "tr": "Parmak geçişindeki nota, komşuları kadar eşitti."
     },
     {
       "en": "Fingers 4 and 5 sounded as clear as fingers 1–3.",
@@ -90,7 +90,7 @@
     },
     {
       "en": "My line matched the reference at the slow tempo.",
-      "tr": "Dizim yavaş tempoda referansla aynıydı."
+      "tr": "Yavaş tempoda çaldıklarım referansla aynıydı."
     }
   ],
   "commonErrors": [
@@ -106,8 +106,8 @@
     },
     {
       "error": {
-        "en": "Couldn't hear.",
-        "tr": "Duyamadım."
+        "en": "The app couldn't hear you.",
+        "tr": "Uygulama seni duyamadı."
       },
       "fix": {
         "en": "Finger 5 pressed too lightly. Let it sink to the bottom of the key.",

@@ -30,8 +30,8 @@
       "tr": "Burada dikkatle dinle. Pes notalar düşmeye meyillidir; bu yüzden mi'yi söylemeden önce net duy."
     },
     {
-      "en": "Work only in your comfortable range. If a note is not easy, leave it out and end the exercise there. Extending range is never forcing. If your throat feels tight, stop singing for today.",
-      "tr": "Yalnız rahat menzilinde çalış. Bir nota kolay değilse onu atla ve alıştırmayı orada bitir. Menzili genişletmek zorlamak değildir. Boğazın sıkışırsa bugünlük söylemeyi bırak."
+      "en": "Work only in your comfortable range. If a note is not easy, leave it out and end the exercise there. Never force your voice to extend your range. If your throat feels tight, stop singing for today.",
+      "tr": "Yalnız rahat menzilinde çalış. Bir nota kolay değilse onu atla ve alıştırmayı orada bitir. Menzilini genişletmek için sesini asla zorlama. Boğazın sıkışırsa bugünlük söylemeyi bırak."
     }
   ],
   "referenceAudio": {
@@ -91,12 +91,12 @@
   "commonErrors": [
     {
       "error": {
-        "en": "Couldn't hear.",
-        "tr": "Duyamadım."
+        "en": "The app couldn't hear you.",
+        "tr": "Uygulama seni duyamadı."
       },
       "fix": {
-        "en": "Dull or breathy low notes are hard to read. Hum on “mm” a little closer to the phone and keep the buzz.",
-        "tr": "Donuk ya da hışırtılı pes notalar zor okunur. Telefona biraz daha yakın “mm” ile mırıldan ve titreşimi koru."
+        "en": "The app can hardly hear dull or breathy low notes. Hum on “mm” a little closer to the phone and keep the buzz.",
+        "tr": "Uygulama donuk ya da hışırtılı pes notaları zor duyar. Telefona biraz daha yakın “mm” ile mırıldan ve titreşimi koru."
       }
     },
     {

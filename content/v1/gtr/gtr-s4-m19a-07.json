@@ -51,11 +51,11 @@
   "selfCheck": [
     { "en": "The second note of each legato pair sounded without a new pluck.", "tr": "Her legato çiftinin ikinci notası yeni bir çekiş olmadan duyuldu." },
     { "en": "The thumb kept beats 1 and 3 during the legato.", "tr": "Legato sırasında başparmak 1. ve 3. vuruşu korudu." },
-    { "en": "My line stayed even and clear at the slow tempo.", "tr": "Çaldığım dizi yavaş tempoda eşit ve net kaldı." }
+    { "en": "My line stayed even and clear.", "tr": "Çaldığım dizi eşit ve net kaldı." }
   ],
   "commonErrors": [
     {
-      "error": { "en": "Couldn't hear the second note.", "tr": "İkinci notayı duyamadım." },
+      "error": { "en": "The app couldn't hear the second note.", "tr": "Uygulama ikinci notayı duyamadı." },
       "fix": { "en": "The hammer is too soft or too far from the fret. Bring the finger down from higher, right behind the fret.", "tr": "Çekiç çok zayıf ya da perdeden uzak. Parmağı daha yukarıdan, perdenin hemen arkasına indir." }
     },
     {

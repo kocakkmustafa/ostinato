@@ -56,7 +56,7 @@
   "selfCheck": [],
   "commonErrors": [
     {
-      "error": { "en": "Couldn't hear.", "tr": "Duyamadım." },
+      "error": { "en": "The app couldn't hear you.", "tr": "Uygulama seni duyamadı." },
       "fix": {
         "en": "Move the phone a little closer, close windows and switch off other sound sources. Play one key only and hold it down.",
         "tr": "Telefonu biraz yaklaştır, pencereleri kapat ve diğer ses kaynaklarını kapat. Yalnız bir tuşa bas ve basılı tut."

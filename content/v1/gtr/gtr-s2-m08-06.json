@@ -47,7 +47,7 @@
   "selfCheck": [
     { "en": "The skipped string stayed quiet.", "tr": "Atlanan tel sessiz kaldı." },
     { "en": "Each note rang without buzzing.", "tr": "Her nota vızıltısız çaldı." },
-    { "en": "My line matched the reference at the slow tempo.", "tr": "Dizim yavaş tempoda referansla aynıydı." }
+    { "en": "My line matched the reference at the slow tempo.", "tr": "Yavaş tempoda çaldıklarım referansla aynıydı." }
   ],
   "commonErrors": [
     {

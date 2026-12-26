@@ -344,8 +344,8 @@
   "commonErrors": [
     {
       "error": {
-        "en": "Couldn't hear in more than one note in five: the component was not scored.",
-        "tr": "Duyamadım, notaların beşte birinden fazlasında: bileşen puanlanmadı."
+        "en": "The app couldn't hear more than one note in five: the component was not scored.",
+        "tr": "Uygulama notaların beşte birinden fazlasını duyamadı: bileşen puanlanmadı."
       },
       "fix": {
         "en": "Check the room: less noise, phone at arm's length, headphones for the drone and click. Then repeat only this component.",

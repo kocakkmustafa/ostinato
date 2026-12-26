@@ -58,7 +58,7 @@
       "fix": { "en": "Keep exactly two frets between the fingers; do not use the same fret.", "tr": "Parmaklar arasında tam iki perde bırak; aynı perdeyi kullanma." }
     },
     {
-      "error": { "en": "Couldn't hear.", "tr": "Duyamadım." },
+      "error": { "en": "The app couldn't hear you.", "tr": "Uygulama seni duyamadı." },
       "fix": { "en": "Pluck one string at a time and let each note ring for a full second.", "tr": "Telleri tek tek çek ve her nota tam bir saniye çalsın." }
     }
   ],

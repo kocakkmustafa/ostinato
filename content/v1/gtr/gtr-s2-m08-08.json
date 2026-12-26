@@ -58,7 +58,7 @@
       }
     },
     {
-      "error": { "en": "Couldn't hear.", "tr": "Duyamadım." },
+      "error": { "en": "The app couldn't hear you.", "tr": "Uygulama seni duyamadı." },
       "fix": {
         "en": "Notes get short and weak when you speed up. Keep each finger down until the next note starts.",
         "tr": "Hızlanınca notalar kısalıp zayıflıyor. Her parmağı sonraki nota başlayana kadar basılı tut."

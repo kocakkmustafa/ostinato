@@ -59,8 +59,8 @@
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "Level 4 timing, with mf clearly louder than p and f clearly louder than mf. You judge the loudness by ear; the app does not measure it.",
-        "tr": "Seviye 4 zamanlama ölçütü; mf p'den, f de mf'den belirgin biçimde daha güçlü. Gürlüğe kulağınla sen karar verirsin; uygulama onu ölçmez."
+        "en": "Your notes must be close enough to the click to meet the Level 4 timing criteria; mf must be clearly louder than p, and f clearly louder than mf. You judge the loudness by ear; the app does not measure it.",
+        "tr": "Çaldığın notalar, Seviye 4 zamanlama ölçütünü karşılayacak kadar kliğe yakın olmalı; mf p'den, f de mf'den belirgin biçimde daha güçlü olmalı. Gürlüğe kulağınla sen karar verirsin; uygulama onu ölçmez."
       }
     }
   },
@@ -108,8 +108,8 @@
     },
     {
       "error": {
-        "en": "Couldn't hear.",
-        "tr": "Duyamadım."
+        "en": "The app couldn't hear you.",
+        "tr": "Uygulama seni duyamadı."
       },
       "fix": {
         "en": "Your p is too soft for an unplugged guitar. Play it a little firmer and keep the phone 15–20 cm from the strings.",

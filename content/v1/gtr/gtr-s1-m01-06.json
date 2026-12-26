@@ -38,8 +38,8 @@
     "measurement": ["M"],
     "engineSteps": ["A2"],
     "task": {
-      "en": "Play open strings 12 times in mixed order, from E2 to E4. Play each one cleanly, let it ring, then stop it before the next.",
-      "tr": "Mi2'den Mi4'e kadar açık telleri karışık sırayla 12 kez çal. Her birini temiz çal, çınlamaya bırak, sonrakinden önce sustur."
+      "en": "Play open strings 12 times in mixed order, on all six strings, from string 6 (E2) to string 1 (E4). Play each one cleanly, let it ring, then stop it before the next.",
+      "tr": "Altı telin hepsinde, 6. telden (Mi2) 1. tele (Mi4) kadar, açık telleri karışık sırayla 12 kez çal. Her birini temiz çal, çınlamaya bırak, sonrakinden önce sustur."
     },
     "pass": { "levelDefault": true }
   },
@@ -60,7 +60,7 @@
       }
     },
     {
-      "error": { "en": "Couldn't hear.", "tr": "Duyamadım." },
+      "error": { "en": "The app couldn't hear you.", "tr": "Uygulama seni duyamadı." },
       "fix": {
         "en": "Pluck a little firmer and check that no finger rests on the string.",
         "tr": "Biraz daha güçlü çek ve tele hiçbir parmağın değmediğini kontrol et."

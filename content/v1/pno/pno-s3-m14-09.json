@@ -14,12 +14,12 @@
       "tr": "Cornelius Gurlitt (1820–1901) Alman bir besteci ve öğretmendi. Genç çalıcılar için çok sayıda kısa parça yazdı."
     },
     {
-      "en": "This lesson uses No. 1, 'Morgengruss' (Morning greeting), from his Op. 130 easy studies: Moderato, C major, 6/8, the first section, bars 1–8.",
-      "tr": "Bu ders, kolay etütlerinden Op. 130'un 1 numaralı 'Morgengruss' (Sabah selamı) parçasını kullanır: Moderato, Do majör, 6/8'lik, ilk bölüm, 1–8. ölçüler."
+      "en": "This lesson uses No. 1, 'Morgengruss' (Morning greeting), from his Op. 130 easy studies: Moderato, C major, 6/8, the first section, bars 1–8. The staff in the app shows it in 3/4 to fit the click; each bar still has two groups of three eighth notes.",
+      "tr": "Bu ders, kolay etütlerinden Op. 130'un 1 numaralı 'Morgengruss' (Sabah selamı) parçasını kullanır: Moderato, Do majör, 6/8'lik, ilk bölüm, 1–8. ölçüler. Uygulamadaki porte, klikle uyuşsun diye 3/4 gösterir; her ölçüde yine iki tane üçlü sekizlik grubu vardır."
     },
     {
       "en": "Shape each phrase like a sung line: grow toward its high point, then relax at the end.",
-      "tr": "Her cümleyi söylenen bir dize gibi biçimlendir: doruğuna doğru büyüt, sonunda gevşe."
+      "tr": "Her cümleyi söylenen bir dize gibi çal: doruğuna doğru güçlen, sonunda hafifle."
     },
     {
       "en": "The left hand plays short chords that start with melody notes. So the measured run is the melody alone, exactly as the line on screen; in bar 8 play only the top note of the two-note group. Then play both hands in a second run, which is not measured, with the accompaniment softer than the melody.",
@@ -84,7 +84,7 @@
     },
     {
       "en": "My line matched the reference at the slow tempo.",
-      "tr": "Dizim yavaş tempoda referansla aynıydı."
+      "tr": "Yavaş tempoda çaldıklarım referansla aynıydı."
     }
   ],
   "commonErrors": [
@@ -100,8 +100,8 @@
     },
     {
       "error": {
-        "en": "Couldn't hear.",
-        "tr": "Duyamadım."
+        "en": "The app couldn't hear you.",
+        "tr": "Uygulama seni duyamadı."
       },
       "fix": {
         "en": "Find a quieter spot and keep the phone about an arm's length away.",

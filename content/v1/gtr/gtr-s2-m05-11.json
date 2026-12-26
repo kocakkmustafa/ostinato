@@ -60,12 +60,12 @@
     {
       "error": { "en": "Correct, but late.", "tr": "Doğru, ama geç." },
       "fix": {
-        "en": "The change starts too late. Lift the fingers right on beat 4, not after it.",
-        "tr": "Geçiş çok geç başlıyor. Parmakları 4. vuruştan sonra değil, tam 4. vuruşta kaldır."
+        "en": "The change starts too late. Lift the fingers right after the strum on beat 4; do not wait for beat 1.",
+        "tr": "Geçiş çok geç başlıyor. 4. vuruşu çaldıktan hemen sonra parmakları kaldır; 1. vuruşu bekleme."
       }
     },
     {
-      "error": { "en": "Couldn't hear.", "tr": "Duyamadım." },
+      "error": { "en": "The app couldn't hear you.", "tr": "Uygulama seni duyamadı." },
       "fix": {
         "en": "Strum a little firmer and keep the phone about one metre away.",
         "tr": "Biraz daha güçlü tara ve telefonu yaklaşık bir metre uzakta tut."

@@ -61,7 +61,7 @@
   ],
   "commonErrors": [
     {
-      "error": { "en": "Couldn't hear: the note dies before 4 seconds.", "tr": "Duyamadım: nota 4 saniyeden önce sönüyor." },
+      "error": { "en": "The app couldn't hear the whole note: it dies before 4 seconds.", "tr": "Uygulama notayı sonuna kadar duyamadı: nota 4 saniyeden önce sönüyor." },
       "fix": {
         "en": "Pick a little firmer and keep pressing into the fret during the vibrato. Start the waves after the attack.",
         "tr": "Biraz daha güçlü vur ve vibrato sırasında perdeye basmayı sürdür. Dalgaları ataktan sonra başlat."

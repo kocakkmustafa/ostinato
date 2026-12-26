@@ -55,7 +55,7 @@
   ],
   "commonErrors": [
     {
-      "error": { "en": "Couldn't hear.", "tr": "Duyamadım." },
+      "error": { "en": "The app couldn't hear you.", "tr": "Uygulama seni duyamadı." },
       "fix": {
         "en": "You eased off too far and the strings are muted. Add back a little pressure until each string rings.",
         "tr": "Baskıyı fazla azalttın ve teller sustu. Her tel çalana kadar biraz baskı geri ver."

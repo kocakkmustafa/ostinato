@@ -55,7 +55,7 @@
     { "en": "The echo was clearly softer than the first phrase.", "tr": "Yankı ilk cümleden belirgin biçimde hafifti." },
     { "en": "I did not slow down in the soft phrase.", "tr": "Hafif cümlede yavaşlamadım." },
     { "en": "Each key came up as the next one went down.", "tr": "Her tuş, bir sonraki inerken kalktı." },
-    { "en": "My line matched the reference at the slow tempo.", "tr": "Dizim yavaş tempoda referansla aynıydı." }
+    { "en": "My line matched the reference.", "tr": "Çaldıklarım referansla aynıydı." }
   ],
   "commonErrors": [
     {

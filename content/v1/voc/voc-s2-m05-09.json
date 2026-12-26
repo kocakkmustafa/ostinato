@@ -60,7 +60,7 @@
   ],
   "commonErrors": [
     {
-      "error": { "en": "Couldn't hear during the trill.", "tr": "Titreşimde duyamadım." },
+      "error": { "en": "The app couldn't hear you during the trill.", "tr": "Uygulama titreşim sırasında seni duyamadı." },
       "fix": {
         "en": "Let a little more voice into the trill, not more air. A gentle hum behind the lips is enough.",
         "tr": "Titreşime daha çok hava değil, biraz daha ses kat. Dudakların arkasında hafif bir mırıltı yeter."

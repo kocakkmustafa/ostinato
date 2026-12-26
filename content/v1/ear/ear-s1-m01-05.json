@@ -50,7 +50,7 @@
       "en": "My two eighths were evenly spaced, not long-short.",
       "tr": "İki sekizliğim eşit aralıklıydı, uzun-kısa değil."
     },
-    { "en": "My line matched the reference at the slow tempo.", "tr": "Dizim yavaş tempoda referansla aynıydı." }
+    { "en": "My claps matched the reference.", "tr": "Alkışlarım referansla aynıydı." }
   ],
   "commonErrors": [
     {
@@ -71,7 +71,7 @@
       }
     },
     {
-      "error": { "en": "Couldn't hear.", "tr": "Duyamadım." },
+      "error": { "en": "The app couldn't hear you.", "tr": "Uygulama seni duyamadı." },
       "fix": {
         "en": "Some quick claps were too soft; clap the eighths as firmly as the quarters.",
         "tr": "Bazı hızlı alkışlar çok yumuşak kaldı; sekizlikleri de dörtlükler kadar güçlü alkışla."

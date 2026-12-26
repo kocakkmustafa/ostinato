@@ -2,17 +2,17 @@
   "id": "gtr-s3-m10-06",
   "title": { "en": "Open versus muted", "tr": "Açık ve kısık" },
   "goal": {
-    "en": "Plays three palm-muted beats and one open, accented beat of E5 per bar at ♩=80, with the open beat clearly stronger.",
-    "tr": "♩=80'de her ölçüde üç palm mute ve bir açık, vurgulu E5 vuruşu çalar; açık vuruş belirgin biçimde daha güçlüdür."
+    "en": "Plays three palm-muted beats and one unmuted, accented beat of E5 per bar at ♩=80, with the unmuted beat clearly stronger.",
+    "tr": "♩=80'de her ölçüde üç palm mute ve bir kısılmamış, vurgulu E5 vuruşu çalar; kısılmamış vuruş belirgin biçimde daha güçlüdür."
   },
   "explanation": [
     {
-      "en": "Contrast makes a riff speak. Muted notes stay soft and tight; one open note jumps out.",
-      "tr": "Zıtlık riff'i konuşturur. Kısık notalar yumuşak ve sıkı kalır; tek bir açık nota öne fırlar."
+      "en": "Contrast makes a riff speak. Muted notes stay soft and tight; one unmuted note jumps out.",
+      "tr": "Zıtlık riff'i konuşturur. Kısık notalar yumuşak ve sıkı kalır; kısılmamış tek bir nota öne fırlar."
     },
     {
-      "en": "Beats 1, 2 and 3: E5 palm muted. Beat 4: lift the palm and strike E5 open with a slightly bigger stroke.",
-      "tr": "1., 2. ve 3. vuruş: E5 palm mute ile. 4. vuruş: avucu kaldır ve E5'i biraz daha büyük bir hareketle açık çal."
+      "en": "Beats 1, 2 and 3: E5 palm muted. Beat 4: lift the palm and strike E5 unmuted, with a slightly bigger stroke.",
+      "tr": "1., 2. ve 3. vuruş: E5 palm mute ile. 4. vuruş: avucu kaldır ve E5'i kısmadan, biraz daha büyük bir hareketle çal."
     },
     {
       "en": "Lift the palm just off the strings, a few millimetres. Then it can land again on beat 1 without searching.",
@@ -38,16 +38,16 @@
     "measurement": ["M"],
     "engineSteps": ["A3"],
     "task": {
-      "en": "With the click at ♩=80, play four bars of E5 in quarter notes. Mute beats 1, 2 and 3 with the palm. Play beat 4 open and accented.",
-      "tr": "Klik ♩=80'deyken dört ölçü E5'i dörtlüklerle çal. 1., 2. ve 3. vuruşu avuçla kıs. 4. vuruşu açık ve vurgulu çal."
+      "en": "With the click at ♩=80, play four bars of E5 in quarter notes. Mute beats 1, 2 and 3 with the palm. Play beat 4 unmuted and accented.",
+      "tr": "Klik ♩=80'deyken dört ölçü E5'i dörtlüklerle çal. 1., 2. ve 3. vuruşu avuçla kıs. 4. vuruşu kısmadan, vurgulu çal."
     },
     "sequence": "4/4: E5 q q q q | E5 q q q q | E5 q q q q | E5 q q q q",
     "tempo": { "open": 80, "target": 80 },
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "Level 3 timing, and each open beat clearly stronger than the muted beats. You judge the loudness by ear; the app does not measure it.",
-        "tr": "Seviye 3 zamanlama ölçütü; her açık vuruş kısık vuruşlardan belirgin biçimde daha güçlü. Gürlüğe kulağınla sen karar verirsin; uygulama onu ölçmez."
+        "en": "Your strokes must be close enough to the click to meet the Level 3 timing criteria, and each unmuted beat must be clearly stronger than the muted beats. You judge the loudness by ear; the app does not measure it.",
+        "tr": "Vuruşların, Seviye 3 zamanlama ölçütünü karşılayacak kadar kliğe yakın olmalı; kısılmamış her vuruş da kısık vuruşlardan belirgin biçimde daha güçlü olmalı. Gürlüğe kulağınla sen karar verirsin; uygulama onu ölçmez."
       }
     }
   },
@@ -58,7 +58,7 @@
     { "en": "Beat 4 clearly stood out from the muted beats.", "tr": "4. vuruş kısık vuruşlardan belirgin biçimde ayrıldı." },
     { "en": "The palm landed in the same place on every beat 1.", "tr": "Avuç her 1. vuruşta aynı yere indi." },
     { "en": "I did not speed up or slow down.", "tr": "Ne hızlandım ne de yavaşladım." },
-    { "en": "My strumming matched the reference at the slow tempo.", "tr": "Vuruşum yavaş tempoda referansla aynıydı." }
+    { "en": "My strumming matched the reference.", "tr": "Vuruşum referansla aynıydı." }
   ],
   "commonErrors": [
     {
@@ -77,8 +77,8 @@
     }
   ],
   "adaptation": {
-    "en": "Play two muted beats and two open beats per bar at ♩=60 first, then go back to three and one.",
-    "tr": "Önce ♩=60'ta her ölçüde iki kısık ve iki açık vuruş çal, sonra üç ve bire dön."
+    "en": "Play two muted beats and two unmuted beats per bar at ♩=60 first, then go back to three and one.",
+    "tr": "Önce ♩=60'ta her ölçüde iki kısık ve iki kısılmamış vuruş çal, sonra üç ve bire dön."
   },
   "minutes": 12,
   "expertPending": true

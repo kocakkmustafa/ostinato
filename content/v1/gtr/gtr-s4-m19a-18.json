@@ -56,7 +56,7 @@
       "fix": { "en": "The thumb stops at the section changes. Loop bars 8–9 and 16–17 until the bass runs straight through.", "tr": "Başparmak bölüm geçişlerinde duruyor. Bas kesintisiz akana kadar 8–9. ve 16–17. ölçüleri döngüye al." }
     },
     {
-      "error": { "en": "Couldn't hear the second note.", "tr": "İkinci notayı duyamadım." },
+      "error": { "en": "The app couldn't hear the second note.", "tr": "Uygulama ikinci notayı duyamadı." },
       "fix": { "en": "A hammer-on in section B is too soft. Bring the finger down from higher, right behind the fret.", "tr": "B bölümündeki bir çekiç çok zayıf. Parmağı daha yukarıdan, perdenin hemen arkasına indir." }
     },
     {

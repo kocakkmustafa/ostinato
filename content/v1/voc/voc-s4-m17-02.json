@@ -80,8 +80,8 @@
   "commonErrors": [
     {
       "error": {
-        "en": "Couldn't hear the second note.",
-        "tr": "İkinci notayı duyamadım."
+        "en": "The app couldn't hear the second note.",
+        "tr": "Uygulama ikinci notayı duyamadı."
       },
       "fix": {
         "en": "The air faded after the first note. Think of the slur as one long note and keep the air flowing through both.",

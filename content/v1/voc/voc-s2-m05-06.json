@@ -12,7 +12,7 @@
     },
     {
       "en": "Start each note gently, like a soft 'ha' without much air. No hard push from the throat.",
-      "tr": "Her notayı yumuşak başlat; fazla hava katmadan hafif bir 'ha' gibi. Boğazdan sert itme yok."
+      "tr": "Her notayı yumuşak başlat; fazla hava katmadan hafif bir 'ha' gibi. Boğazını zorlama."
     },
     {
       "en": "Short does not mean loud. Keep every note light and at the same easy volume.",
@@ -75,7 +75,7 @@
       }
     },
     {
-      "error": { "en": "Couldn't hear.", "tr": "Duyamadım." },
+      "error": { "en": "The app couldn't hear you.", "tr": "Uygulama seni duyamadı." },
       "fix": {
         "en": "Find a quieter spot, keep the phone close and sing without headphones.",
         "tr": "Daha sessiz bir yer bul, telefonu yakın tut ve kulaklıksız söyle."

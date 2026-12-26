@@ -7,8 +7,8 @@
   },
   "explanation": [
     {
-      "en": "The riff mixes two sounds: palm-muted eighth-note chugs on E5 or A5, and open, ringing power chords on the accents.",
-      "tr": "Riff iki sesi karıştırır: E5 ya da A5 üstünde palm mute sekizlik vuruşlar ve vurgularda açık, çınlayan power chord'lar."
+      "en": "The riff mixes two sounds: palm-muted eighth-note chugs on E5 or A5, and unmuted, ringing power chords on the accents.",
+      "tr": "Riff iki sesi karıştırır: E5 ya da A5 üstünde palm mute sekizlik vuruşlar ve vurgularda kısılmadan çınlayan power chord'lar."
     },
     {
       "en": "Shapes: E5 0-2-2-x-x-x, G5 3-5-5-x-x-x, A5 5-7-7-x-x-x, C5 x-3-5-5-x-x, D5 x-5-7-7-x-x.",
@@ -23,8 +23,8 @@
       "tr": "Yalnız aşağı vuruş kullan ve küçük tut: pena yalnız akorun üç telinin üstünden geçsin. Hızı mümkün kılan küçük vuruşlardır."
     },
     {
-      "en": "Listen to the timing of every stroke and to the ringing chords yourself. Palm-muted notes have no clear pitch.",
-      "tr": "Her vuruşun zamanlamasını ve çınlayan akorları kendin dinle. Palm mute notaların net bir ses yüksekliği yoktur."
+      "en": "Listen to the timing of every stroke and to the ringing chords yourself. Palm-muted notes sound short and dull, but you can still recognise their pitch.",
+      "tr": "Her vuruşun zamanlamasını ve çınlayan akorları kendin dinle. Palm mute notalar kısa ve boğuk duyulur ama ses yükseklikleri yine de anlaşılır."
     },
     {
       "en": "Fast downstrokes tire the forearm. Play in short sets; if the forearm or wrist tightens, lower the tempo and shake the hand loose.",
@@ -42,8 +42,8 @@
     "measurement": ["M"],
     "engineSteps": ["A3", "A4"],
     "task": {
-      "en": "Play the eight bars with a metronome or counting aloud, all downstrokes. '(pm)' means palm-muted eighths; the other chords ring open. Start at ♩=100 and move up in steps of 5 to ♩=110.",
-      "tr": "Sekiz ölçüyü metronomla ya da sesli sayarak, hep aşağı vuruşla çal. '(pm)' palm mute sekizlik demektir; diğer akorlar açık çınlar. ♩=100'den başla, 5'er adımla ♩=110'a çık."
+      "en": "Play the eight bars with a metronome or counting aloud, all downstrokes. '(pm)' means palm-muted eighths; the other chords ring unmuted. Start at ♩=100 and move up in steps of 5 to ♩=110.",
+      "tr": "Sekiz ölçüyü metronomla ya da sesli sayarak, hep aşağı vuruşla çal. '(pm)' palm mute sekizlik demektir; diğer akorlar kısılmadan çınlar. ♩=100'den başla, 5'er adımla ♩=110'a çık."
     },
     "sequence": "4/4: E5(pm) ee ee ee G5 q | E5(pm) ee ee A5 q G5 q | E5(pm) ee ee ee G5 q | E5(pm) ee ee D5 q C5 q | A5(pm) ee ee ee C5 q | A5(pm) ee ee D5 q C5 q | E5(pm) ee ee ee G5 q | A5 q G5 q E5 h",
     "tempo": { "open": 100, "target": 110 },
@@ -53,7 +53,7 @@
   "safety": ["Ç", "G1", "G2", "G3"],
   "prerequisites": [],
   "selfCheck": [
-    { "en": "The chugs sounded muted and the accents rang open.", "tr": "Boğuk vuruşlar kısık duyuldu, vurgular açık çınladı." },
+    { "en": "The chugs sounded muted and the accents rang out unmuted.", "tr": "Boğuk vuruşlar kısık duyuldu, vurgular kısılmadan çınladı." },
     { "en": "My downstrokes stayed small and even.", "tr": "Aşağı vuruşlarım küçük ve eşit kaldı." },
     { "en": "My forearm stayed loose at the target tempo.", "tr": "Ön kolum hedef tempoda gevşek kaldı." }
   ],
@@ -73,7 +73,7 @@
       }
     },
     {
-      "error": { "en": "Couldn't hear.", "tr": "Duyamadım." },
+      "error": { "en": "The app couldn't hear you.", "tr": "Uygulama seni duyamadı." },
       "fix": {
         "en": "Palm-muted strings on an unplugged guitar are very quiet. Move the palm a little toward the bridge, pick firmly and keep the phone close.",
         "tr": "Amfisiz gitarda palm mute teller çok kısık çalar. Avucu biraz köprüye doğru kaydır, güçlü vur ve telefonu yakın tut."
