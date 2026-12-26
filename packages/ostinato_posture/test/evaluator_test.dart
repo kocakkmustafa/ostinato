@@ -23,6 +23,9 @@ void main() {
         expect(c.cueThresholdDeg, greaterThan(c.scoringToleranceDeg),
             reason: 'merdiven sırası bozulmuş: tolerans <= cue eşiği olmalı');
       }
+      // The lesson screen shows these two numbers.
+      final g = _contract('guitar');
+      expect((g.bandLowDeg, g.bandHighDeg), (0.4, 6.4));
     });
   });
 
