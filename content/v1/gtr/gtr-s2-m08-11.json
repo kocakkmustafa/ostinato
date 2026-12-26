@@ -90,8 +90,8 @@
     },
     {
       "error": {
-        "en": "Different note: the right name on the other string.",
-        "tr": "Farklı nota: doğru ad, başka tel."
+        "en": "Different note: the right fret on the other string.",
+        "tr": "Farklı nota: doğru perde, başka tel."
       },
       "fix": {
         "en": "Say the string first: string 6 starts on E, string 5 on A.",
@@ -100,8 +100,8 @@
     }
   ],
   "adaptation": {
-    "en": "Work on string 6 only, then add string 5.",
-    "tr": "Yalnız 6. telle çalış, sonra 5. teli ekle."
+    "en": "Before the questions, play frets 0 to 4 on string 6 and say each name aloud. Then do the same on string 5.",
+    "tr": "Sorulardan önce 6. telde 0–4. perdeleri çal ve her adı sesli söyle. Sonra aynısını 5. telde yap."
   },
   "minutes": 5,
   "expertPending": true

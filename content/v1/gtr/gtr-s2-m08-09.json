@@ -63,8 +63,8 @@
     {
       "error": { "en": "Checklist: an item stayed unticked.", "tr": "Kontrol listesi: bir madde işaretlenmedi." },
       "fix": {
-        "en": "Read that item again and repeat only that part of the routine.",
-        "tr": "O maddeyi yeniden oku ve rutinin yalnız o bölümünü tekrarla."
+        "en": "Read that item again. If it is about the routine, repeat the routine gently and skip any movement that hurt. If it is about pain, breaks or reaches, read the explanation again.",
+        "tr": "O maddeyi yeniden oku. Rutinle ilgiliyse rutini yumuşakça tekrarla ve acıtan hareketi atla. Ağrı, mola ya da uzanmayla ilgiliyse açıklamayı yeniden oku."
       }
     }
   ],

@@ -64,8 +64,8 @@
     {
       "error": { "en": "Correct, but late.", "tr": "Doğru, ama geç." },
       "fix": {
-        "en": "Move only the one finger. Get it ready over its fret on beat 4.",
-        "tr": "Yalnız o tek parmağı oynat. Onu 4. vuruşta perdesinin üstünde hazırla."
+        "en": "Between a chord and its sus chord, move only the one finger and get it ready on beat 4. From Dsus2 to A, start moving the whole hand on beat 4.",
+        "tr": "Bir akorla sus akoru arasında yalnız o tek parmağı oynat ve onu 4. vuruşta hazırla. Dsus2'den A'ya geçerken bütün eli 4. vuruşta hareket ettirmeye başla."
       }
     }
   ],

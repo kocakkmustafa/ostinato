@@ -55,7 +55,7 @@
   "commonErrors": [
     {
       "error": { "en": "Different note: the high note is a whole step off.", "tr": "Farklı nota: tiz nota bir tam ses kaymış." },
-      "fix": { "en": "Keep exactly two frets between the fingers; do not use the same fret.", "tr": "Parmaklar arasında tam iki perde bırak; aynı perdeyi kullanma." }
+      "fix": { "en": "Play the high note exactly two frets higher than the low note, for example fret 1 and fret 3. Do not use the same fret.", "tr": "Tiz notayı pes notadan tam iki perde yukarıda çal; örneğin 1. perde ve 3. perde. Aynı perdeyi kullanma." }
     },
     {
       "error": { "en": "The sound did not come through clearly.", "tr": "Ses net duyulmadı." },

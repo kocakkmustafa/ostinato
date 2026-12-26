@@ -71,8 +71,8 @@
     }
   ],
   "adaptation": {
-    "en": "Change C–Fmaj7 once per bar at ♩=50 before the 60-second set.",
-    "tr": "60 saniyelik setten önce ♩=50'de her ölçüde bir kez C–Fmaj7 geçişi yap."
+    "en": "Change C–Fmaj7 once every two bars at ♩=50 before the 60-second set.",
+    "tr": "60 saniyelik setten önce ♩=50'de iki ölçüde bir C–Fmaj7 geçişi yap."
   },
   "legacy": "V: guitar.journey.intermediate.f_chord",
   "minutes": 12,

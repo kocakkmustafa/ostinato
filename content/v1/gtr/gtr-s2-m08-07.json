@@ -66,8 +66,8 @@
     }
   ],
   "adaptation": {
-    "en": "Do the spider on frets 5–8, where the frets are closer together.",
-    "tr": "Örümceği perdelerin daha sık olduğu 5.–8. perdelerde yap."
+    "en": "Do the spider on frets 5–8, where the frets are closer together. Do this without the app listening, because it expects the notes of frets 1–4.",
+    "tr": "Örümceği perdelerin daha sık olduğu 5.–8. perdelerde yap. Bunu uygulama dinlemeden yap, çünkü uygulama 1.–4. perdelerin notalarını bekler."
   },
   "minutes": 10,
   "expertPending": true

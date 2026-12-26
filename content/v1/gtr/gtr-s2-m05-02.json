@@ -69,15 +69,15 @@
     {
       "error": { "en": "Changes counted: below the target.", "tr": "Sayılan geçiş: hedefin altında." },
       "fix": {
-        "en": "Lift the fingers less and look at the next spot first; aim for even changes, not fast ones.",
-        "tr": "Parmakları daha az kaldır ve önce sonraki yere bak; hızlı değil düzenli geçişe odaklan."
+        "en": "Keep fingers 1 and 2 down, lift finger 3 less and look at its next spot first; aim for even changes, not fast ones.",
+        "tr": "1. ve 2. parmağı basılı tut, 3. parmağı daha az kaldır ve önce onun sonraki yerine bak; hızlı değil düzenli geçişe odaklan."
       }
     },
     {
-      "error": { "en": "The sound did not come through clearly.", "tr": "Ses net duyulmadı." },
+      "error": { "en": "The chord buzzes or sounds dull.", "tr": "Akor vızıldıyor ya da boğuk duyuluyor." },
       "fix": {
-        "en": "Strum a little firmer and keep the phone about one metre away.",
-        "tr": "Biraz daha güçlü vur ve telefonu yaklaşık bir metre uzakta tut."
+        "en": "Strum a little firmer and press each finger close to its fret.",
+        "tr": "Biraz daha güçlü tara ve her parmağı perdesine yakın bas."
       }
     }
   ],

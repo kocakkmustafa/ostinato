@@ -102,8 +102,8 @@
     }
   ],
   "adaptation": {
-    "en": "Work on strings 4 and 3 only, then add strings 2 and 1.",
-    "tr": "Yalnız 4. ve 3. telle çalış, sonra 2. ve 1. teli ekle."
+    "en": "Before the questions, play frets 0 to 4 on strings 4 and 3 and say each name aloud. Then do the same on strings 2 and 1.",
+    "tr": "Sorulardan önce 4. ve 3. telde 0–4. perdeleri çal ve her adı sesli söyle. Sonra aynısını 2. ve 1. telde yap."
   },
   "minutes": 5,
   "expertPending": true

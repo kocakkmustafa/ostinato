@@ -70,8 +70,8 @@
     }
   ],
   "adaptation": {
-    "en": "Play only strings 6 to 4 first, or use quarter notes at ♩=50.",
-    "tr": "Önce yalnız 6.–4. telleri çal ya da ♩=50'de dörtlük kullan."
+    "en": "Play only strings 6 to 4 first, or play the whole line at ♩=40.",
+    "tr": "Önce yalnız 6.–4. telleri çal ya da bütün diziyi ♩=40'ta çal."
   },
   "minutes": 12,
   "expertPending": true

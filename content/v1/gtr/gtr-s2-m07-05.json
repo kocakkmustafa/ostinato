@@ -61,10 +61,10 @@
       }
     },
     {
-      "error": { "en": "The sound did not come through clearly.", "tr": "Ses net duyulmadı." },
+      "error": { "en": "Strings 2 and 1 sound muffled.", "tr": "2. ve 1. tel boğuk duyuluyor." },
       "fix": {
-        "en": "Strings 2 and 1 are muffled under the finger crease. Slide finger 1 slightly up or down until both ring.",
-        "tr": "2. ve 1. tel parmak kıvrımının altında boğuluyor. İkisi de çalana kadar 1. parmağı hafifçe yukarı ya da aşağı kaydır."
+        "en": "The finger crease lies over one of them. Slide finger 1 slightly up or down until both ring.",
+        "tr": "Parmak kıvrımı bu tellerden birinin üstüne geliyor. İkisi de çınlayana kadar 1. parmağı hafifçe yukarı ya da aşağı kaydır."
       }
     }
   ],

@@ -65,13 +65,13 @@
       "fix": { "en": "Keep going after a slip. Look one bar ahead, not at your hand.", "tr": "Bir hatadan sonra devam et. Eline değil, bir ölçü ileriye bak." }
     },
     {
-      "error": { "en": "The sound did not come through clearly.", "tr": "Ses net duyulmadı." },
-      "fix": { "en": "Find a quieter spot and keep the phone about an arm's length away.", "tr": "Daha sessiz bir yer bul ve telefonu yaklaşık bir kol boyu uzakta tut." }
+      "error": { "en": "Correct note, but it buzzed or was hard to hear.", "tr": "Doğru nota, ama vızıldadı ya da zor duyuldu." },
+      "fix": { "en": "Press the finger close to the fret and pluck the note again. Then play that bar again slowly.", "tr": "Parmağı perdeye yakın bas ve notayı yeniden çek. Sonra o ölçüyü yavaşça yeniden çal." }
     }
   ],
   "adaptation": {
-    "en": "If reading did not pass, practise at ♩=60 with new lines.",
-    "tr": "Okuma geçmediyse yeni dizilerle ♩=60'ta çalış."
+    "en": "If part 1 is still hard, practise at ♩=60 with new lines.",
+    "tr": "1. bölüm hâlâ zorsa yeni dizilerle ♩=60'ta çalış."
   },
   "minutes": 15,
   "expertPending": true
