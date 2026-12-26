@@ -68,8 +68,8 @@
     {
       "error": { "en": "Correct, but late.", "tr": "Doğru, ama geç." },
       "fix": {
-        "en": "The hand moved late to the new root. Look at the next root on beat 4 and move on the bar line.",
-        "tr": "El yeni köke geç taşındı. 4. vuruşta sonraki köke bak ve ölçü çizgisinde geç."
+        "en": "The hand moved late to the new root. On beat 4, look at the next root. The pedal holds that last note, so move the hand before the bar line.",
+        "tr": "El yeni köke geç taşındı. 4. vuruşta sonraki köke bak. O son notayı pedal tutar; bu yüzden eli ölçü çizgisinden önce taşı."
       }
     }
   ],

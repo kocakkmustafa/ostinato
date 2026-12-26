@@ -68,8 +68,8 @@
     {
       "error": { "en": "Correct note, but late.", "tr": "Doğru nota, ama geç." },
       "fix": {
-        "en": "You looked for the next root on the downbeat. Read the next symbol while you play the last note of the bar.",
-        "tr": "Sonraki kökü ölçü başında aradın. Ölçünün son notasını çalarken sonraki sembolü oku."
+        "en": "You looked for the next root only on beat 1. Read the next symbol while you play the last note of the bar.",
+        "tr": "Sonraki kökü ancak 1. vuruşta aradın. Ölçünün son notasını çalarken sonraki sembolü oku."
       }
     }
   ],
