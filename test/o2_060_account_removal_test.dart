@@ -292,19 +292,21 @@ Future<Map<String, String>> _all(Directory root) async => {
         : '',
 };
 
-/// O2-078: a `sessions.jsonl` of an older build leaves the account folder for
-/// the one that no backup takes.
+/// O2-078: at the start, every `sessions.jsonl` of an older build leaves its
+/// account folder for the one that no backup takes.
 Map<String, String> _summaryMoved(Map<String, String> before) => {
-  ...before,
+  for (final MapEntry(:key, :value) in before.entries)
+    if (!key.endsWith('/sessions.jsonl')) key: value,
   'camera_summaries': '',
-  'camera_summaries/$_alice.jsonl': 'history of $_alice',
-}..remove('accounts/$_alice/sessions.jsonl');
+  for (final id in [_alice, _bob])
+    'camera_summaries/$id.jsonl': 'history of $id',
+};
 
 Future<void> _expectOnlyOthersLeft(Directory root) async {
   final all = await _all(root);
   expect(all.keys.where((path) => path.contains(_alice)), isEmpty);
   expect(all.values.where((text) => text.contains(_alice)), isEmpty);
-  expect(all['accounts/$_bob/sessions.jsonl'], 'history of $_bob');
+  expect(all['camera_summaries/$_bob.jsonl'], 'history of $_bob');
   expect(all['accounts/$_bob/deep/goal.json'], 'goal of $_bob');
   for (final MapEntry(:key, :value) in _phoneFiles.entries) {
     expect(all[key], value, reason: key);
@@ -358,7 +360,7 @@ void main() {
       await launch.page(SignOutChoice.keepData).signOut();
       await launch.settle();
       expect(launch.signedInAs, isNull);
-      expect(await _all(root), before);
+      expect(await _all(root), _summaryMoved(before));
       expect(launch.receipts.value, isNull);
     });
 
@@ -373,7 +375,7 @@ void main() {
           )
           .signOut();
       await launch.settle();
-      expect(await _all(root), before);
+      expect(await _all(root), _summaryMoved(before));
     });
 
     test('a session that ends by itself never removes data', () async {
@@ -382,7 +384,7 @@ void main() {
       addTearDown(launch.close);
       await launch.client.auth.signOut(scope: SignOutScope.local);
       await launch.settle();
-      expect(await _all(root), before);
+      expect(await _all(root), _summaryMoved(before));
       expect(launch.receipts.value, isNull);
     });
 
@@ -580,7 +582,7 @@ void main() {
       await launch.page(SignOutChoice.removeData).signOut();
       final all = await _all(root);
       expect(all.keys.where((path) => path.contains('$_bob/')), isEmpty);
-      expect(all['accounts/$_alice/sessions.jsonl'], 'history of $_alice');
+      expect(all['camera_summaries/$_alice.jsonl'], 'history of $_alice');
     });
   });
 
@@ -645,7 +647,7 @@ void main() {
       final before = await _all(root);
       final next = await _Launch.start(root);
       addTearDown(next.close);
-      expect(await _all(root), before);
+      expect(await _all(root), _summaryMoved(before));
       expect(next.signedInAs, _alice);
       expect(next.receipts.value, isNull);
     });
