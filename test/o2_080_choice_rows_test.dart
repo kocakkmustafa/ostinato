@@ -36,7 +36,7 @@ void main() {
   Future<TunerController> show(
     WidgetTester t, {
     required String tag,
-    required double scale,
+    required TextScaler scale,
     required double width,
   }) async {
     addTearDown(resetViewport);
@@ -67,8 +67,12 @@ void main() {
 
   for (final width in <double>[320, 360, 390]) {
     // 1.35 is where the rows begin to stand under each other.
-    for (final scale in [1.0, 1.3, 1.35, 1.6, 2.0, iosLargestText]) {
-      final at = '${width.round()} wide, x${scale.toStringAsFixed(2)}';
+    for (final scale in [
+      for (final x in [1.0, 1.3, 1.35, 1.6, 2.0, iosLargestText])
+        TextScaler.linear(x),
+      const AndroidLargestText(),
+    ]) {
+      final at = '${width.round()} wide, $scale';
       testWidgets('every label is whole, $at', (t) async {
         final faults = <String>{};
         for (final tag in overflowLanguages) {
@@ -100,7 +104,12 @@ void main() {
   for (final tag in ['en', 'de', 'ar']) {
     testWidgets('$tag: under each other in reading order, each at least 48 '
         'high and chosen by its own place', (t) async {
-      final c = await show(t, tag: tag, scale: 2, width: 360);
+      final c = await show(
+        t,
+        tag: tag,
+        scale: const TextScaler.linear(2),
+        width: 360,
+      );
       for (final row in [_instrument, _mode]) {
         final places = [for (final s in segments(row)) t.getRect(s)];
         expect(places, hasLength(3));
@@ -122,7 +131,11 @@ void main() {
 
   testWidgets('a screen reader hears the same at every size', (t) async {
     final handle = t.ensureSemantics();
-    for (final scale in [1.0, 2.0]) {
+    for (final scale in const [
+      TextScaler.noScaling,
+      TextScaler.linear(2),
+      AndroidLargestText(),
+    ]) {
       await show(t, tag: 'en', scale: scale, width: 360);
       for (final (label, chosen) in [
         ('Guitar', true),
@@ -156,14 +169,14 @@ void main() {
   ]) {
     testWidgets('$tag at normal size, ${width.round()} wide: beside each '
         'other', (t) async {
-      await show(t, tag: tag, scale: 1, width: width);
+      await show(t, tag: tag, scale: TextScaler.noScaling, width: width);
       final tops = [for (final s in segments(row)) t.getRect(s).top];
       expect(tops.toSet(), hasLength(1));
     });
   }
 
   testWidgets('at normal size the row is the pill it was', (t) async {
-    await show(t, tag: 'en', scale: 1, width: 390);
+    await show(t, tag: 'en', scale: TextScaler.noScaling, width: 390);
     for (final row in [_instrument, _mode]) {
       final places = [for (final s in segments(row)) t.getRect(s)];
       expect(places.map((r) => r.top).toSet(), hasLength(1));
