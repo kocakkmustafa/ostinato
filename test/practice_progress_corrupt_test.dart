@@ -103,8 +103,12 @@ void main() {
 
       Directory copies() => Directory('${dir.path}/device_only/damaged/local');
       List<String> corruptCopies() => copies().existsSync()
-          ? ([for (final e in copies().listSync()) e.path.split('/').last]
-              ..sort())
+          ? ([
+              for (final e in copies().listSync())
+                // The mark beside them: test/o2_087_untold_notice_test.dart.
+                if (!e.path.endsWith('/${spec.file}.untold'))
+                  e.path.split('/').last,
+            ]..sort())
           : [];
 
       Future<void> expectQuarantined(String content) async {

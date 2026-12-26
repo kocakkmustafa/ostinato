@@ -11,6 +11,7 @@ import '../practice/loop/practice_progress_store.dart'
         NewerSchemaFile,
         V1ProgressFileState,
         isNewerSchema,
+        deleteCourseFile,
         loadOrQuarantine;
 import 'ear_review_schedule.dart';
 import 'ear_weak_points.dart';
@@ -65,11 +66,7 @@ final class EarWeakPointsStore with V1ProgressFileState {
   );
 
   /// Cihaz sıfırlama / hesap silme yolu: dosyayı ve yarım `.tmp` dosyasını siler.
-  Future<void> reset() => _run((file) async {
-    for (final f in [file, File('${file.path}.tmp')]) {
-      if (await f.exists()) await f.delete();
-    }
-  }, writing: true);
+  Future<void> reset() => _run(deleteCourseFile, writing: true);
 
   /// Ders kimliği → son sonuçlar. Bozuk/okunamayan dosya → boş (fırlatmaz).
   Future<Map<String, List<EarDrillResult>>> load() => _run(

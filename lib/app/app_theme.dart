@@ -443,8 +443,8 @@ abstract final class OstinatoThemes {
 
   /// OST-105 / OST-101: the single place the OS accessibility settings reach
   /// the theme. High contrast swaps in the AAA palette; bold text lifts every
-  /// text style to at least w600. Text of twice the size or more takes the
-  /// room for its words (O2-059, O2-080): buttons get [_largeButtonRoom] and
+  /// text style to at least w600. Small text at twice its size or more takes
+  /// the room for its words (O2-059, O2-080): buttons get [_largeButtonRoom] and
   /// smaller corners, tiles a smaller gap, dialogs almost the whole width.
   /// Returns [theme] itself when none is on.
   static ThemeData accessible(ThemeData theme, MediaQueryData media) {
@@ -495,7 +495,7 @@ abstract final class OstinatoThemes {
       );
 
   /// The same room and corners for one button, for large text below twice the
-  /// size: Android's largest setting makes 14 only 26, so [isHugeText] is false.
+  /// size, where [isHugeText] is false.
   static final ButtonStyle largeTextButton = _roomy(null);
 
   /// Flutter takes the room round a button's text away as the text grows; the

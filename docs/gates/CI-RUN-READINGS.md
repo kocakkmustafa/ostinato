@@ -5,7 +5,34 @@ Read 2026-12-25 about 07:00 (+03) from the public GitHub pages of both repositor
 
 ## K2 · Is main green without running anything a second time?
 
-**Not met, read 2026-12-26 about 03:40.** Core: yes, five of five. App: four of the last five mains are green in every workflow, all at the first attempt; in the fifth, `ios-runner-tests` ran into its time limit.
+**The condition is met, read 2026-12-26 about 16:45; the stricter question in this heading is not.**
+The condition says: no unstable test in the last five full runs. In the last five mains of both repositories every workflow ended green, and no test is known to have given two different results. Two of these ten mains needed a second attempt of one job, so "green without running anything a second time" is four of five in each repository. In both the Git manager read the log: the job stopped before a test ran. For the app this rests on that reading alone. The app's strict five of five comes when `3d8c650a` has left the window: after two more mains that are green at the first attempt.
+
+| App main | `checks` run | `ios-runner-tests` run | Result |
+|---|---|---|---|
+| `a11fd6a2` | 51953700795 | 51953700858 | green, first attempt |
+| `f6445135` | 51939858497 | 51939858599 | green, first attempt |
+| `a20abb10` | 51937957730 | 51937957709 | green, first attempt |
+| `3d8c650a` | 51936492749 | 51936492803 | `checks` green, first attempt. `ios-runner-tests`: attempt 1 **red** (job 160577128362), attempt 2 green |
+| `253f0531` | 51804121261 | 51804121322 | green, first attempt |
+
+| Core main | `ci` run | `rls` run | Result |
+|---|---|---|---|
+| `b0211313` | 51951247837 | 51951247833 | green, first attempt |
+| `072ec321` | 51941338112 | 51941338101 | green, first attempt |
+| `932901f3` | 51935768865 | 51935768869 | `ci` green, first attempt. `rls`: attempt 1 **red** (job 160574832999), attempt 2 green |
+| `b78126ba` | 51918045952 | 51918045893 | green, first attempt |
+| `a4b36c56` | 51812244847 | 51812244854 | green, first attempt |
+
+- The other workflows (app: five, core: `security`) were green on all ten, first attempt.
+- **`3d8c650a`:** the runner could not resolve `index.crates.io`, so the Rust part was not built and no test ran. That is the Git manager's reading of the log; the public page shows only that the step "RunnerTests" failed after six and a half minutes.
+- **`932901f3`:** the step that starts the local database failed; port 55322 was in use on the runner (the Git manager's reading of the log). The public page shows the failed step itself; the SQL tests come after it.
+- **The next step written down on 2026-12-26 at 03:40 is done:** three app mains in a row, green at the first attempt: `a20abb10`, `f6445135`, `a11fd6a2`.
+- **What this does not say.** It does not say that main was green without running anything twice: it was not, see the two lines above. And **the cause of the stopped job on `2dfb6990` (run 51753835154) is not known**; that main has left the last five, but nobody has shown that it was not a test that hung. Should `ios-runner-tests` run into its time limit again, this condition is open again and that log is read first.
+
+### The reading of 2026-12-26, about 03:40
+
+**Not met.** Core: yes, five of five. App: four of the last five mains are green in every workflow, all at the first attempt; in the fifth, `ios-runner-tests` ran into its time limit.
 
 | App main | `checks` run | `ios-runner-tests` run | Result |
 |---|---|---|---|
@@ -71,7 +98,21 @@ Why these two get 20 minutes:
 - `android-release-build` builds the real release package (Dart, Kotlin, Rust and the player), then reads it (16 KB pages, sizes, manifest) and runs the Kotlin tests on it. A split would build the same package twice.
 - Both run next to the other jobs, so nobody waits for the sum. A job of these two over 20 minutes, or any other over 10, is a finding again.
 
-**Not met, read 2026-12-26, because of one run.** On the six app mains `9c02d79e` to `253f0531`:
+**Met, read 2026-12-26 about 16:45**, over all automatic jobs of the three app mains `a20abb10`, `f6445135` and `a11fd6a2` (25 jobs each) and the two newest core mains.
+
+**A finding on the main before these three:** the second attempt of `ios-runner-tests` on `3d8c650a` took **23.2 minutes** (13.7 of them building and testing), three over the goal. A job of these two over 20 minutes again opens the condition again.
+
+| Job | `a20abb10` | `f6445135` | `a11fd6a2` |
+|---|---|---|---|
+| `ios-runner-tests` | 15.8 min | 16.7 min | 12.0 min |
+| `android-release-build` | 9.8 min | 9.0 min | 12.1 min |
+| the longest other job | 8.9 min | 7.8 min | 7.9 min |
+
+In core the longest job took 5.3 minutes.
+
+### The reading of 2026-12-26, about 03:40
+
+**Not met, because of one run.** On the six app mains `9c02d79e` to `253f0531`:
 
 | App job | Six runs | |
 |---|---|---|

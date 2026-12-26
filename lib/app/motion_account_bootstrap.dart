@@ -32,6 +32,7 @@ import 'ostinato_membership_page.dart';
 import 'play_pending_billing.dart';
 import 'ostinato_paid_access.dart';
 import 'ostinato_release_policy.dart';
+import 'pending_purchase_store.dart';
 import 'practice/setup/setup_profile_store.dart';
 import 'parental_consent/age_rules.dart';
 import 'parental_consent/consent_token_store.dart';
@@ -180,6 +181,7 @@ Future<(MotionAccountRuntime, AccountConnection)> initializeMotionAccount({
     root: supportRoot,
     receipts: receipts,
     membershipCache: membershipCache,
+    forgetConfirmation: lastConfirmed.forget,
   );
   final leftRemovals = await removal.pending();
   // O2-116: a store that says nothing is Supabase's own; [finish] signs out.
@@ -223,6 +225,14 @@ Future<(MotionAccountRuntime, AccountConnection)> initializeMotionAccount({
         lastConfirmationStore: lastConfirmed,
         initialize: initializeRuntime,
       );
+  // Asked before the start, which may write it anew.
+  var sessionExpected = true;
+  try {
+    final marker = SessionInstallMarker(directory: supportRoot);
+    sessionExpected = await marker.isSet() || await marker.isPlain();
+  } on Object {
+    // Not readable: nothing is deleted.
+  }
   final runtime = await start(
     onDeletedAccount: (userId) => receipts.forDeletion(
       userId,
@@ -239,6 +249,12 @@ Future<(MotionAccountRuntime, AccountConnection)> initializeMotionAccount({
     membershipCache: membershipCache,
   );
   receipts.signedIn(runtime.account.currentUser?.id);
+  // O2-116: what an earlier sign-out could not delete goes now, as the person
+  // was told. A session that should be here may only be unreadable today; its
+  // record stays.
+  if (!sessionExpected && runtime.account.currentUser == null) {
+    unawaited(lastConfirmed.clear().catchError((Object _) {}));
+  }
   // The files are not waited for.
   unawaited(
     removal.finish(
@@ -451,7 +467,9 @@ AccountConnection bindMotionAccountRuntime(
               askSignOutChoice(hostContext, syncOffered: progressSyncAvailable),
           onRecentSignInNeeded: () => showRecentSignInNeeded(
             hostContext,
-            signOut: runtime.account.signOut,
+            signOut: () =>
+                removal?.signOutAndKeep(runtime.account) ??
+                runtime.account.signOut(),
           ).ignore(),
           onAgeStated: () => unawaited(purchaseHub?.sendKept(again: true)),
         ),
@@ -524,6 +542,9 @@ AccountConnection bindMotionAccountRuntime(
           appId: runtime.account.app.name,
         ),
     onOpened: () => membershipOpened.value++,
+    pendingStore: supportDirectory == null
+        ? null
+        : PendingPurchaseStore(supportDirectory),
     asksStoreForUnfinished: defaultTargetPlatform == TargetPlatform.android,
   );
   // O2-059: a purchase that finished while the app was closed, or that waits

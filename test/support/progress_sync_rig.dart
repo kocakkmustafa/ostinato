@@ -24,6 +24,9 @@ const ben = 'bbbbbbbb-0000-4000-8000-000000000002';
 const lesson1 = 'gtr-s1-m02-02';
 const lesson2 = 'gtr-s1-m02-03';
 const testLesson = 'gtr-s1-test';
+
+/// A test whose parts the learner checks alone (O2-116 P3).
+const ownTestLesson = 'gtr-s2-test';
 final syncDay = DateTime.utc(2026, 12, 22, 9);
 
 Future<void> loadRustForSync() => RustLib.init(
@@ -242,7 +245,8 @@ final class Phone {
       return timer;
     },
     loadRequiredParts: () async => const {
-      testLesson: [0, 1],
+      testLesson: (parts: [0, 1], own: false),
+      ownTestLesson: (parts: [0, 1], own: true),
     },
     loadMerge: () async => beforeMerge?.call(),
   );

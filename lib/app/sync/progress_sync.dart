@@ -193,10 +193,7 @@ class ProgressSync extends ChangeNotifier with WidgetsBindingObserver {
     for (final course in coursesWithTests)
       for (final l in (await V1CourseCatalog.load(course: course)).lessons)
         if (l.hasTestFlow)
-          l.id: [
-            for (final (i, s) in l.lesson.practice.sections.indexed)
-              if (s.required) i,
-          ],
+          l.id: V1CourseLesson.neededPartsOf(l.lesson.practice.sections),
   };
 
   static Future<void> _loadRust() async {
@@ -317,7 +314,7 @@ class ProgressSync extends ChangeNotifier with WidgetsBindingObserver {
     ).change((guest) async => (guest.print, add ? guest.allRecords : null));
     if (print == null) return;
     if (add) await loadMerge();
-    final required = add ? await _requiredParts() : const <String, List<int>>{};
+    final RequiredParts required = add ? await _requiredParts() : const {};
     await _answer((book) {
       if (records == null) {
         book.state.guestPrint = print;

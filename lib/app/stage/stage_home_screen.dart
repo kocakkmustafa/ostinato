@@ -513,7 +513,27 @@ class _StageHomeScreenState extends State<StageHomeScreen>
   /// set aside, until a run starts. Called after every read of the file.
   void _noteWeekly(Object? store, String? id) {
     if (!mounted || id != _accountId || store is! V1ProgressFileState) return;
-    if (store.takeSetAside()) setState(() => _damagedWeekly = true);
+    _weeklyFile = store;
+    if (_onTop && store.takeSetAside()) setState(() => _damagedWeekly = true);
+  }
+
+  /// The stage lives on under other screens (a run from the lesson list ends
+  /// there); what a file has to say waits until the stage is seen again.
+  bool _onTop = true;
+  V1ProgressFileState? _weeklyFile;
+
+  /// The last whole read found a lesson: the stage has a place for a notice.
+  bool _hasLesson = false;
+
+  void _noteOnTop() {
+    final before = _onTop;
+    _onTop = ModalRoute.isCurrentOf(context) ?? true;
+    if (!_onTop || before || !_hasLesson) return;
+    final id = _accountId;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _noteFiles(id);
+      _noteWeekly(_weeklyFile, id);
+    });
   }
 
   /// The Ghost counts a finished run (never changes the level) and keeps it
@@ -701,6 +721,7 @@ class _StageHomeScreenState extends State<StageHomeScreen>
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
+    _noteOnTop();
     final id = AccountScope.maybeOf(context)?.currentUserId;
     _paidCheck =
         widget.paidAccessCheck ??
@@ -723,6 +744,8 @@ class _StageHomeScreenState extends State<StageHomeScreen>
       _accountId = id;
       _shelfOpen = false;
       _newerFile = _damagedFile = _damagedWeekly = false;
+      _weeklyFile = null;
+      _hasLesson = false;
       _checks = null;
       if (_previewLock) {
         // The practice screen is rebuilt for the new account.
@@ -786,6 +809,7 @@ class _StageHomeScreenState extends State<StageHomeScreen>
   /// the stage shows no notice, and an event taken then could be lost.
   Future<_StageLoad?> _load(String? id) async {
     final load = await _read(id);
+    if (id == _accountId) _hasLesson = load?.data != null;
     if (load?.data != null) _noteFiles(id);
     return load;
   }
@@ -912,7 +936,7 @@ class _StageHomeScreenState extends State<StageHomeScreen>
     for (final store in <Object?>[_progress, _checks]) {
       if (store is! V1ProgressFileState) continue;
       newer |= store.fileIsNewer;
-      damaged |= store.takeSetAside();
+      damaged |= _onTop && store.takeSetAside();
     }
     if (newer == _newerFile && !damaged) return;
     setState(() {

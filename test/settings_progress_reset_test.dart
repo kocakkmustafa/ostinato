@@ -165,7 +165,12 @@ void main() {
       '${dir.path}/device_only/damaged/local/'
       'v1_practice_progress.v1.json.corrupt-2026-12-04',
     );
-    for (final f in [progress, checks, parts, copy, aside, sessions]) {
+    // O2-087: about a file that is emptied there is nothing to tell any more.
+    final untold = File(
+      '${dir.path}/device_only/damaged/local/'
+      'v1_practice_progress.v1.json.untold',
+    );
+    for (final f in [progress, checks, parts, copy, aside, untold, sessions]) {
       f
         ..parent.createSync(recursive: true)
         ..writeAsStringSync('{}');
@@ -185,6 +190,7 @@ void main() {
     expect(moved.existsSync(), isFalse);
     expect(copy.existsSync(), isTrue, reason: 'quarantine copies stay');
     expect(aside.existsSync(), isTrue, reason: 'in their own folder too');
+    expect(untold.existsSync(), isFalse);
   });
 
   test('no promise or "soon" wording in the new source copy (EN/TR)', () {

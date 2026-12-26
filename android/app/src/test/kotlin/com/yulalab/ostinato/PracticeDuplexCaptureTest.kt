@@ -3,6 +3,7 @@ package com.yulalab.ostinato
 import android.media.AudioManager
 import android.media.AudioRecord
 import android.media.AudioRecordingConfiguration
+import android.media.AudioTrack
 import org.junit.Assert.*
 import org.junit.Test
 import org.mockito.ArgumentCaptor
@@ -415,16 +416,21 @@ class PracticeDuplexCaptureTest {
       Mockito.`when`(it.isClientSilenced).thenReturn(silenced)
     }
 
-  /** The real port on a mocked [AudioRecord]; the executor runs callbacks at once. */
+  /** O2-065: practice plays and records; it hears of a silenced microphone through the recorder. */
+  private fun practicePort(recorder: AndroidRecorderPort): AudioCaptureCoordinator.RecorderPort =
+    AndroidDuplexPort(recorder, Mockito.mock(AudioTrack::class.java), Mockito.mock(AudioManager::class.java))
+
+  /** The real ports on a mocked [AudioRecord]; the executor runs callbacks at once. */
   @Test fun recorderPortRegistersReadsOnceAndUnregisters() {
     val direct = Executor { it.run() }
     val quiet = recording(7, silenced = false)
     val taken = recording(7, silenced = true)
-    for (alreadyTaken in listOf(false, true)) {
+    for ((alreadyTaken, practice) in listOf(false to false, true to false, false to true, true to true)) {
       val record = Mockito.mock(AudioRecord::class.java)
       Mockito.`when`(record.audioSessionId).thenReturn(7)
       Mockito.`when`(record.activeRecordingConfiguration).thenReturn(if (alreadyTaken) taken else quiet)
-      val port = AndroidRecorderPort(record, sdkInt = 29) { direct }
+      val recorder = AndroidRecorderPort(record, sdkInt = 29) { direct }
+      val port = if (practice) practicePort(recorder) else recorder
       val reasons = mutableListOf<String>()
       port.watchInterruption { reasons.add(it) }
       val callback = ArgumentCaptor.forClass(AudioManager.AudioRecordingCallback::class.java)
@@ -500,8 +506,10 @@ class PracticeDuplexCaptureTest {
   @Test fun recorderPortBeforeAndroid10DoesNotWatch() {
     val record = Mockito.mock(AudioRecord::class.java)
     val port = AndroidRecorderPort(record, sdkInt = 28) { throw AssertionError("no executor needed") }
-    port.watchInterruption { fail("not watched") }
-    port.unwatchInterruption()
+    for (each in listOf(port, practicePort(port))) {
+      each.watchInterruption { fail("not watched") }
+      each.unwatchInterruption()
+    }
     Mockito.verifyNoInteractions(record)
   }
 

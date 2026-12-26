@@ -26,6 +26,7 @@ import 'package:ostinato/app/screens/settings_copy.dart';
 import 'package:ostinato/app/screens/settings_screen.dart';
 import 'package:ostinato/app/session_store.dart';
 
+import 'support/largest_text.dart';
 import 'support/localized_widget_ready.dart';
 
 const _a = '11111111-1111-4111-8111-111111111111';
@@ -42,29 +43,6 @@ PersistedSession _summary() => PersistedSession.fromSummary(
   ),
   completedAt: DateTime(2026, 12, 23),
 );
-
-/// Android's largest text: small text doubles, larger text grows less. After
-/// Android's table for 2.0, from memory; the desk's picture of the button fits
-/// it (14 becomes 26). Above 30 it is only roughly right.
-class _AndroidLargest extends TextScaler {
-  const _AndroidLargest();
-  static const _from = [0.0, 8.0, 10.0, 12.0, 14.0, 18.0, 20.0, 24.0, 30.0];
-  static const _to = [0.0, 16.0, 20.0, 24.0, 26.0, 30.0, 34.0, 36.0, 38.0];
-
-  @override
-  double scale(double size) {
-    for (var i = 1; i < _from.length; i++) {
-      if (size <= _from[i]) {
-        final part = (size - _from[i - 1]) / (_from[i] - _from[i - 1]);
-        return _to[i - 1] + part * (_to[i] - _to[i - 1]);
-      }
-    }
-    return size + 8;
-  }
-
-  @override
-  double get textScaleFactor => 2;
-}
 
 void main() {
   late ContentRepository repo;
@@ -177,7 +155,7 @@ void main() {
   // are both in, whatever a later wording makes the longest.
   for (final tag in supportedLanguageTags) {
     for (final (name, scaler) in const [
-      ('Android', _AndroidLargest() as TextScaler),
+      ('Android', AndroidLargestText() as TextScaler),
       ('twice', TextScaler.linear(2)),
       ('iPhone', TextScaler.linear(3.1)),
     ]) {
@@ -377,6 +355,15 @@ void main() {
       }
     }
 
+    // O2-087: with a copy goes the mark that no screen has told of it yet.
+    const markName = 'v1_practice_progress.v1.json.untold';
+    String mark(String who) => 'device_only/damaged/$who/$markName';
+    void seedMarks(Iterable<String> ids) {
+      for (final id in ids) {
+        File('${root.path}/${mark(id)}').createSync(recursive: true);
+      }
+    }
+
     test(
       'damaged copies of an older build leave the backup at the start',
       () async {
@@ -458,8 +445,9 @@ void main() {
       const gone = '44444444-4444-4444-8444-444444444444';
       seedCopies([gone, _b, null]);
       await settleDamagedCopies(root);
+      seedMarks([gone, _b]);
       await deleteAccountData(root, gone);
-      expect(files(), [copy(_b), copy('local')]);
+      expect(files(), [copy(_b), mark(_b), copy('local')]);
     });
 
     for (final failed in [false, true]) {
@@ -469,6 +457,7 @@ void main() {
           const id = '55555555-5555-4555-8555-555555555555';
           seedCopies([id, _b]);
           await settleDamagedCopies(root);
+          seedMarks([id, _b]);
           final done =
               AccountRemoval(
                 root: root,
@@ -478,14 +467,23 @@ void main() {
                 accountUserId: id,
                 sameSession: () => failed,
                 signOut: () async {
-                  expect(files(), ['accounts/$id.removing-1/$name', copy(_b)]);
+                  expect(files(), [
+                    'accounts/$id.removing-1/$name',
+                    'accounts/$id.removing-1/$markName',
+                    copy(_b),
+                    mark(_b),
+                  ]);
                   if (failed) throw const SocketException('offline');
                 },
               );
           await (failed
               ? expectLater(done, throwsA(isA<SocketException>()))
               : done);
-          expect(files(), [copy(_b), if (failed) copy(id)]);
+          expect(files(), [
+            copy(_b),
+            mark(_b),
+            if (failed) ...[copy(id), mark(id)],
+          ]);
         },
       );
     }

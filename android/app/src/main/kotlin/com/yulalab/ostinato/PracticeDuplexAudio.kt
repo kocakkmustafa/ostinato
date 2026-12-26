@@ -82,7 +82,7 @@ internal class AndroidDuplexPort(
   private val audioManager: AudioManager,
   private val tracker: PlaybackOverlapTracker = PlaybackOverlapTracker(),
 ) : AudioCaptureCoordinator.RecorderPort {
-  private val main = Handler(Looper.getMainLooper())
+  private val main by lazy { Handler(Looper.getMainLooper()) }
   private val writer: ExecutorService = Executors.newSingleThreadExecutor { task ->
     Thread(task, "ostinato-cue-writer").apply { isDaemon = true }
   }
@@ -348,8 +348,15 @@ internal class AndroidDuplexPort(
     if (Build.VERSION.SDK_INT >= 24) track.removeOnRoutingChangedListener(listener)
   }
 
-  override fun watchInterruption(interrupted: (String) -> Unit) { interruption = interrupted }
-  override fun unwatchInterruption() { interruption = null }
+  /** Losing the playback focus, and (API 29+) a microphone the system silences without taking it. */
+  override fun watchInterruption(interrupted: (String) -> Unit) {
+    interruption = interrupted
+    record.watchInterruption(interrupted)
+  }
+  override fun unwatchInterruption() {
+    interruption = null
+    record.unwatchInterruption()
+  }
 
   companion object {
     const val MAX_PENDING_CUES = 4

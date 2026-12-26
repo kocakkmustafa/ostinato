@@ -51,13 +51,18 @@ final class AccountRemoval {
     required this.root,
     required this.receipts,
     MotionMembershipCache? membershipCache,
+    Future<void> Function(String accountUserId)? forgetConfirmation,
     Future<void> Function() sweepRecordings = OwnRecorder.sweepLeftovers,
   }) : _membershipCache = membershipCache,
+       _forgetConfirmation = forgetConfirmation,
        _sweepRecordings = sweepRecordings;
 
   final Directory root;
   final RemovalReceipts receipts;
   final MotionMembershipCache? _membershipCache;
+
+  /// O2-116: takes away who may start without a network; throws when it stays.
+  final Future<void> Function(String accountUserId)? _forgetConfirmation;
   final Future<void> Function() _sweepRecordings;
   Future<void> _last = Future.value();
   ValueListenable<String?>? _userId;
@@ -111,6 +116,38 @@ final class AccountRemoval {
     }
   }
 
+  /// Before the sign-out: when the phone's storage fails in the middle of it,
+  /// the session can stay stored, and must then not open without a network.
+  /// False: it is still there, or its store does not answer.
+  Future<bool> _confirmationForgotten(String accountUserId) async {
+    try {
+      await _forgetConfirmation
+          ?.call(accountUserId)
+          .timeout(const Duration(seconds: 2));
+      return true;
+    } on Object {
+      return false;
+    }
+  }
+
+  /// Signs [account] out; its data stays. The sign-out itself never waits for
+  /// a confirmation that cannot be forgotten: nobody is kept signed in by a
+  /// full disk. The person is told instead.
+  Future<void> signOutAndKeep(MotionAccountClient account) async {
+    final id = account.currentUser?.id;
+    if (id == null) return account.signOut();
+    final forgotten = await _confirmationForgotten(id);
+    // Whoever is signed in by now keeps their session.
+    if (account.currentUser?.id != id) return;
+    try {
+      await account.signOut();
+    } finally {
+      if (!forgotten) {
+        receipts.add(RemovalKind.fileLeft, accountUserId: id, finished: false);
+      }
+    }
+  }
+
   /// Offline the sign-out is still done on this phone and [signOut] throws;
   /// the caller gets that error after the data is gone. [sameSession] is true
   /// until the session the person wants to leave is no longer the current one.
@@ -138,6 +175,7 @@ final class AccountRemoval {
       }
       Object? failure;
       StackTrace? trace;
+      final forgotten = await _confirmationForgotten(key);
       try {
         await signOut();
       } on Object catch (error, stack) {
@@ -156,7 +194,7 @@ final class AccountRemoval {
       receipts.add(
         RemovalKind.signedOut,
         accountUserId: key,
-        finished: finished,
+        finished: finished && forgotten,
       );
       if (failure != null) Error.throwWithStackTrace(failure, trace!);
     } finally {
@@ -225,6 +263,7 @@ final class AccountRemoval {
           account.currentUser?.id.toLowerCase() == removal.accountUserId,
     );
     if (signedIn) {
+      await _confirmationForgotten(account.currentUser!.id);
       try {
         await account.signOut();
       } on Object {

@@ -582,7 +582,8 @@ fn section(value: Option<&Json>) -> Read<TestSection> {
         SectionKind::Drill => drill.is_some() && clap.is_none() && sequence.is_none(),
         SectionKind::Clap => drill.is_none() && clap.is_some() != sequence.is_some(),
         SectionKind::Keys => drill.is_none() && clap.is_none() && items.is_empty(),
-        SectionKind::SelfCheck => drill.is_none() && clap.is_none() && !items.is_empty(),
+        // Varsa soruları, işaretlemenin yerine cevaplanabilir (O2-116 P3).
+        SectionKind::SelfCheck => clap.is_none() && !items.is_empty(),
     };
     let keys = match kind {
         // Yazılı satırın elleri ve dizisi birlikte gelir. Üretilen satır klikle çalınır; tek tek
@@ -731,7 +732,10 @@ fn practice(value: Option<&Json>) -> Read<Practice> {
         if !checkpoint {
             return fail("Sections belong to checkpoints (M!)");
         }
-        if !sections.iter().any(|s| s.required) {
+        // Bütün bölümleri öğrencinin kendi kontrolü olan sınav hiçbir şeye karar vermez (O2-116 P3).
+        if !sections.iter().any(|s| s.required)
+            && sections.iter().any(|s| s.kind != SectionKind::SelfCheck)
+        {
             return fail("A test needs a required section");
         }
     }

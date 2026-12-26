@@ -9,6 +9,10 @@ enum RemovalKind {
 
   /// Signed out, and the account's data was removed from this phone.
   signedOut,
+
+  /// Signed out, the data stays as chosen, but the note that lets this person
+  /// start without a network could not be deleted (O2-116). A notice only.
+  fileLeft,
 }
 
 /// What the person is shown after a removal (O2-060). It lives in memory only

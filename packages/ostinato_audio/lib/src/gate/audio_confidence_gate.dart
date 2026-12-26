@@ -118,8 +118,8 @@ double absCents(double a, double b) =>
 /// Signed distance in cents: positive means [a] is sharp relative to [b].
 double cents(double a, double b) => 1200 * math.log(a / b) / math.ln2;
 
-/// RMS level in dBFS. Extracted here as a SHARED helper (2026-08-19,
-/// GuitarChordDrillEvaluator) after the same ~8-line formula had been
+/// RMS level in dBFS. Extracted here as a SHARED helper (2026-08-19)
+/// after the same ~8-line formula had been
 /// copy-pasted privately in `yin.dart`, `audio_snr_replay.dart` and
 /// `guitarset_chord_snr_replay.dart` — those existing, already-tested call
 /// sites were deliberately left AS-IS (no retroactive refactor of shared

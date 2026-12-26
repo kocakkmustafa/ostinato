@@ -280,7 +280,12 @@ void main() {
         expect(await s.load(), isEmpty);
         expect(s.fileIsDamaged, isTrue);
         expect(await play(s, other), isTrue);
-        expect(names(), hasLength(2));
+        final day = back.toIso8601String().substring(0, 10);
+        expect(names(), {
+          EarWeakPointsStore.fileName,
+          '${EarWeakPointsStore.fileName}.corrupt-$day',
+          '${EarWeakPointsStore.fileName}.untold', // until a screen told it
+        });
         expect(s.takeSetAside(), isTrue);
       });
 

@@ -36,7 +36,8 @@ pub struct CourseLesson {
     pub id: String,
     pub availability: Availability,
     pub reason: Pending,
-    /// Bölüm bölüm ölçülen sınav.
+    /// Bölüm bölüm ölçülen sınav. Bütün bölümleri öğrencinin kendi kontrolü olan sınav
+    /// hiçbir şeyi geçirmez ve burada `false` kalır (O2-116 P3).
     pub has_test_flow: bool,
     /// Ekran alıştırması bu sürümde üretilebiliyor. Seviye sınavının alıştırması yalnız
     /// bir bölümüdür, tek başına sınavı geçirmez (O2-146).
@@ -253,7 +254,7 @@ fn course_lesson(lesson: &V1Lesson, supports_drill: &impl Fn(&Drill) -> bool) ->
         id: lesson.id.clone(),
         availability,
         reason,
-        has_test_flow: !practice.sections.is_empty(),
+        has_test_flow: practice.sections.iter().any(|s| s.required),
         drill_ready: unit_id_of(&lesson.id) != lesson.id
             && matches!(
                 availability,

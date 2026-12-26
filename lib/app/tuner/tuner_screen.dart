@@ -111,7 +111,24 @@ class _TunerScreenState extends State<TunerScreen> {
     );
   }
 
+  /// The tuner ran since the screen opened, so "off" is news.
+  bool _ran = false;
+
+  /// P2-19: a screen reader says by itself that listening ended or failed, and
+  /// nothing while the tuner listens: its voice would reach the microphone.
+  bool get _spoken => switch (_controller.phase) {
+    TunerPhase.idle => _ran,
+    TunerPhase.starting ||
+    TunerPhase.calibrating ||
+    TunerPhase.listening => false,
+    TunerPhase.permissionDenied ||
+    TunerPhase.permissionDeniedPermanent ||
+    TunerPhase.unsupportedInput ||
+    TunerPhase.unavailable => true,
+  };
+
   void _changed() {
+    _ran |= _controller.isActive;
     if (mounted) setState(() {});
     _startOpened();
   }
@@ -310,15 +327,19 @@ class _TunerScreenState extends State<TunerScreen> {
                         style: hankenText(size: OstinatoType.small),
                       ),
                     const SizedBox(height: OstinatoSpace.xsPlus),
-                    Text(
-                      c.phase == TunerPhase.listening
-                          ? headline
-                          : _phaseMessage(),
-                      key: const Key('tuner-headline'),
-                      textAlign: TextAlign.center,
-                      style: hankenText(
-                        size: OstinatoType.title,
-                        weight: FontWeight.w600,
+                    Semantics(
+                      liveRegion: _spoken,
+                      container: true,
+                      child: Text(
+                        c.phase == TunerPhase.listening
+                            ? headline
+                            : _phaseMessage(),
+                        key: const Key('tuner-headline'),
+                        textAlign: TextAlign.center,
+                        style: hankenText(
+                          size: OstinatoType.title,
+                          weight: FontWeight.w600,
+                        ),
                       ),
                     ),
                     if (c.phase == TunerPhase.listening && hint != null) ...[

@@ -15,16 +15,16 @@
       "tr": "1. bölüm, barre: E- ve A-şekli barre akorları karıştıran 16 ölçü, ♩=80. 2. bölüm, gam: ♩=80'de sekizliklerle iki oktav Sol majör, ardından üçlü sekans."
     },
     {
-      "en": "Part 3, reading: a new eight-bar line in first position at ♩=66.",
-      "tr": "3. bölüm, okuma: birinci pozisyonda yeni bir sekiz ölçülük dizi, ♩=66."
+      "en": "Part 3, reading: a new eight-bar line in first position at ♩=66. The app does not show one: take it from a book or another source.",
+      "tr": "3. bölüm, okuma: birinci pozisyonda yeni bir sekiz ölçülük dizi, ♩=66. Uygulama bunu göstermez: bir kitaptan ya da başka bir kaynaktan al."
     },
     {
       "en": "Part 4, Travis: a new 16-bar Travis piece with chord changes at ♩=72. Part 5, study: a public-domain study by Sor or Carcassi, in the Ostinato engraving.",
       "tr": "4. bölüm, Travis: akor geçişli yeni bir 16 ölçülük Travis parçası, ♩=72. 5. bölüm, etüt: Sor ya da Carcassi'den kamu malı bir etüt, Ostinato dizgisiyle."
     },
     {
-      "en": "For every attempt, choose a new line for part 3 and a new piece for part 4. The other parts stay the same.",
-      "tr": "Her deneme için 3. bölüme yeni bir dizi, 4. bölüme yeni bir parça seç. Diğer bölümler aynı kalır."
+      "en": "For every attempt, choose a new line for part 3 and a new piece for part 4. For part 4 you can make your own: put the chords from the Travis lessons in a new order over 16 bars. The other parts stay the same.",
+      "tr": "Her deneme için 3. bölüme yeni bir dizi, 4. bölüme yeni bir parça seç. 4. bölüm için kendi parçanı yapabilirsin: Travis derslerindeki akorları 16 ölçüye yeni bir sırayla diz. Diğer bölümler aynı kalır."
     }
   ],
   "referenceAudio": {
@@ -39,9 +39,96 @@
     "measurement": ["M!"],
     "engineSteps": ["A2", "A3", "A4"],
     "task": {
-      "en": "Complete five parts. 1 Barre: 16 bars of E-shape and A-shape chords at ♩=80. 2 Scale: G major two octaves, eighths at ♩=80, plus a sequence in thirds. 3 Reading: a new eight-bar line at ♩=66. 4 Travis: a new 16-bar piece with the p-i-p-m pattern, pinches and chord changes at ♩=72. 5 Study: play the Sor or the Carcassi study from the acoustic track at its own tempo.",
-      "tr": "Beş bölümü tamamla. 1 Barre: ♩=80'de E- ve A-şekli akorlarla 16 ölçü. 2 Gam: Sol majör iki oktav, ♩=80'de sekizlik, artı üçlü sekans. 3 Okuma: ♩=66'da yeni bir sekiz ölçülük dizi. 4 Travis: ♩=72'de p-i-p-m kalıbı, çimdik ve akor geçişli yeni bir 16 ölçülük parça. 5 Etüt: akustik koldaki Sor ya da Carcassi etüdünü kendi temposunda çal."
+      "en": "Complete five parts. 1 Barre: the 16 bars of E-shape and A-shape chords from the A-shape checkpoint, at ♩=80. 2 Scale: G major two octaves, eighths at ♩=80, plus a sequence in thirds. 3 Reading: a new eight-bar line at ♩=66. 4 Travis: a new 16-bar piece with the p-i-p-m pattern, pinches and chord changes at ♩=72. 5 Study: play the Sor or the Carcassi study from the acoustic track at its own tempo.",
+      "tr": "Beş bölümü tamamla. 1 Barre: A-şekli geçiş dersindeki E- ve A-şekli akorlarla 16 ölçü, ♩=80. 2 Gam: Sol majör iki oktav, ♩=80'de sekizlik, artı üçlü sekans. 3 Okuma: ♩=66'da yeni bir sekiz ölçülük dizi. 4 Travis: ♩=72'de p-i-p-m kalıbı, çimdik ve akor geçişli yeni bir 16 ölçülük parça. 5 Etüt: akustik koldaki Sor ya da Carcassi etüdünü kendi temposunda çal."
     },
+    "sections": [
+      {
+        "goBack": ["gtr-s4-m16-11"],
+        "title": { "en": "Barre chords", "tr": "Barre akorları" },
+        "kind": "selfCheck",
+        "required": false,
+        "items": [
+          {
+            "en": "I played 16 bars of E-shape and A-shape chords at ♩=80.",
+            "tr": "E- ve A-şekli akorlarla 16 ölçüyü ♩=80'de çaldım."
+          },
+          {
+            "en": "At least 85% of the chords were complete and at least 85% of the strums were on time.",
+            "tr": "Akorların en az %85'i tamdı, vuruşların en az %85'i zamanındaydı."
+          }
+        ],
+        "source": "Görev metni, bölüm 1: \"the 16 bars of E-shape and A-shape chords from the A-shape checkpoint, at ♩=80\" (kendi kontrolü)."
+      },
+      {
+        "goBack": ["gtr-s4-m17-10"],
+        "title": { "en": "Scale", "tr": "Gam" },
+        "kind": "selfCheck",
+        "required": false,
+        "items": [
+          {
+            "en": "I played G major over two octaves in eighth notes at ♩=80, then the sequence in thirds.",
+            "tr": "Sol majörü iki oktav sekizliklerle ♩=80'de, sonra üçlü sekansı çaldım."
+          },
+          {
+            "en": "At least 90% of the notes were right and at least 85% were on time.",
+            "tr": "Notaların en az %90'ı doğruydu, en az %85'i zamanındaydı."
+          }
+        ],
+        "source": "Görev metni, bölüm 2: \"G major two octaves, eighths at ♩=80, plus a sequence in thirds\" (kendi kontrolü)."
+      },
+      {
+        "goBack": ["gtr-s4-m18-10"],
+        "title": { "en": "Reading", "tr": "Okuma" },
+        "kind": "selfCheck",
+        "required": false,
+        "items": [
+          {
+            "en": "I played a new eight-bar line in first position at ♩=66.",
+            "tr": "Birinci pozisyonda yeni bir sekiz ölçülük diziyi ♩=66'da çaldım."
+          },
+          {
+            "en": "At least 90% of the notes were right and at least 85% were on time.",
+            "tr": "Notaların en az %90'ı doğruydu, en az %85'i zamanındaydı."
+          }
+        ],
+        "source": "Görev metni, bölüm 3: \"a new eight-bar line at ♩=66\" (kendi kontrolü)."
+      },
+      {
+        "goBack": ["gtr-s4-m19a-05", "gtr-s4-m19a-06"],
+        "title": { "en": "Travis piece", "tr": "Travis parçası" },
+        "kind": "selfCheck",
+        "required": false,
+        "items": [
+          {
+            "en": "I played a new 16-bar Travis piece with chord changes at ♩=72.",
+            "tr": "Akor geçişli yeni bir 16 ölçülük Travis parçasını ♩=72'de çaldım."
+          },
+          {
+            "en": "At least 90% of the notes were right and at least 85% were on time.",
+            "tr": "Notaların en az %90'ı doğruydu, en az %85'i zamanındaydı."
+          }
+        ],
+        "source": "Görev metni, bölüm 4: \"a new 16-bar piece with the p-i-p-m pattern, pinches and chord changes at ♩=72\" (kendi kontrolü)."
+      },
+      {
+        "goBack": ["gtr-s4-m19a-13", "gtr-s4-m19a-17"],
+        "title": { "en": "Study", "tr": "Etüt" },
+        "kind": "selfCheck",
+        "required": false,
+        "items": [
+          {
+            "en": "I played the Sor or the Carcassi study at its own tempo.",
+            "tr": "Sor ya da Carcassi etüdünü kendi temposunda çaldım."
+          },
+          {
+            "en": "At least 90% of the notes were right and at least 85% were on time.",
+            "tr": "Notaların en az %90'ı doğruydu, en az %85'i zamanındaydı."
+          }
+        ],
+        "source": "Görev metni, bölüm 5: \"play the Sor or the Carcassi study from the acoustic track at its own tempo\" (kendi kontrolü)."
+      }
+    ],
     "pass": {
       "levelDefault": false,
       "text": {
@@ -70,16 +157,16 @@
       }
     },
     {
-      "error": { "en": "The sound did not come through clearly.", "tr": "Ses net duyulmadı." },
+      "error": { "en": "Some notes or chords are weak or not clear.", "tr": "Bazı notalar ya da akorlar zayıf ya da net değil." },
       "fix": {
-        "en": "Find a quieter spot, keep the phone close and use headphones for the click.",
-        "tr": "Daha sessiz bir yer bul, telefonu yakın tut ve klik için kulaklık kullan."
+        "en": "Strum or pluck a little firmer and press each finger close to its fret.",
+        "tr": "Tellere biraz daha güçlü vur ya da çek ve her parmağı perdesine yakın bas."
       }
     }
   ],
   "adaptation": {
-    "en": "For a part that did not pass, redo its module checkpoint.",
-    "tr": "Geçmeyen bölüm için ilgili modülün geçiş dersini tekrarla."
+    "en": "For a part that did not pass, redo its module checkpoint. For part 5, go back to the Sor or the Carcassi lesson.",
+    "tr": "Geçmeyen bölüm için ilgili modülün geçiş dersini tekrarla. 5. bölüm için Sor ya da Carcassi dersine dön."
   },
   "repertoire": "Part 5 pool: Fernando Sor (1778–1839), Introduction à l'étude de la guitare, Op. 60 (edition used: Berlin, Verlag Gitarrefreund, n.d., ca. 1924, plate S.10217); Matteo Carcassi (1792–1853), Méthode complète, Op. 59 (edition used: Mainz, B. Schott's Söhne, n.d., plate 4556). Public domain, legal review pending. Notation, fingering and tempo by Ostinato.",
   "minutes": 15,

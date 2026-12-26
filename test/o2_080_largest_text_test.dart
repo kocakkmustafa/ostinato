@@ -4,8 +4,8 @@
 // the Setup sheet, a button word outside its button, and a lesson text with a
 // sixth of the screen. The matrices (`a11y_overflow_scale_*`) measure the same
 // faults on the screens they build; here are the shared button, the stage with
-// its sheets and the practice screens no matrix builds. Shipped fonts, all 14
-// languages, 320 and 360 wide. Arabic and Hindi letters are stand-ins: their
+// its sheets and the practice screens no matrix builds, there also at Android's
+// largest size. Shipped fonts, all 14 languages, 320 and 360 wide. Arabic and Hindi letters are stand-ins: their
 // heights are measured, their words are not.
 import 'dart:convert';
 import 'dart:io';
@@ -55,7 +55,13 @@ import 'support/pump_until.dart';
 import 'support/ux_05f_rig.dart';
 import 'support/voice_screen_rig.dart';
 
-const _widths = <double>[320, 360];
+const _iosLargest = TextScaler.linear(iosLargestText);
+
+const _cases = <(TextScaler, double)>[
+  (_iosLargest, 320),
+  (_iosLargest, 360),
+  (AndroidLargestText(), 360),
+];
 
 /// The narrowest iPhone (display zoom), the narrowest Android and the phone the
 /// desk looked at.
@@ -76,6 +82,8 @@ final class _Probe extends AudioEnvironmentProbe {
   Future<AudioEnvironment> read() async => AudioEnvironment.unknown;
 }
 
+const _smallAndroid = Size(360, 640);
+
 /// The stage as the app shows it, with the safe areas of an iPhone.
 Future<Rig05f> _stage(
   WidgetTester t, {
@@ -83,7 +91,7 @@ Future<Rig05f> _stage(
   required Size size,
   required V1CourseCatalog catalog,
   PermissionStatus mic = PermissionStatus.granted,
-  double scale = iosLargestText,
+  TextScaler scale = _iosLargest,
 }) async {
   final rig = Rig05f(permission: mic);
   t.view.devicePixelRatio = 1;
@@ -97,7 +105,7 @@ Future<Rig05f> _stage(
       supportedLocales: appSupportedLocales,
       localizationsDelegates: appLocalizationsDelegates,
       builder: (c, child) => MediaQuery(
-        data: MediaQuery.of(c).copyWith(textScaler: TextScaler.linear(scale)),
+        data: MediaQuery.of(c).copyWith(textScaler: scale),
         child: Builder(builder: (c) => ostinatoAppBuilder(c, child)),
       ),
       home: StageHomeScreen(
@@ -297,14 +305,17 @@ void main() {
 
   // O2-072: the three biggest sizes; the smaller two on the narrowest phone.
   for (final (size, scale) in [
-    for (final size in _phones) (size, iosLargestText),
-    (_phones.first, 40 / 17),
-    (_phones.first, 47 / 17),
+    for (final size in _phones) (size, _iosLargest),
+    (_phones.first, const TextScaler.linear(40 / 17)),
+    (_phones.first, const TextScaler.linear(47 / 17)),
+    (_phones[1], const AndroidLargestText()),
+    (_smallAndroid, const AndroidLargestText()),
   ]) {
-    final at = '${size.width.round()} wide, x${scale.toStringAsFixed(2)}';
+    final at = '${size.width.round()}x${size.height.round()}, $scale';
     testWidgets('the stage and its sheets, every language, $at', (t) async {
       final faults = <String>[];
       final shares = <String, double>{};
+      final pinned = <String>{};
       for (final tag in supportedLanguageTags) {
         final rig = await _stage(
           t,
@@ -315,6 +326,16 @@ void main() {
           scale: scale,
         );
         shares[tag] = _exercise(t).height / size.height;
+        if (find.byType(PracticeSafetyLine).evaluate().isNotEmpty &&
+            find
+                .ancestor(
+                  of: find.byKey(const Key('practice-safety-line')),
+                  matching: find.byType(SafetyLineScrolls),
+                )
+                .evaluate()
+                .isEmpty) {
+          pinned.add(tag);
+        }
         void look(String what) => faults.addAll([
           for (final f in largestTextFaults(t)) '$tag $what: $f',
         ]);
@@ -343,18 +364,36 @@ void main() {
         expect(t.takeException(), isNull, reason: tag);
         await _drop(t, rig);
       }
-      debugPrint('SHARE $at $shares');
+      debugPrint('SHARE $at $shares, pinned $pinned');
       expect(faults, isEmpty, reason: faults.join('\n'));
+      // Android's largest text is smaller than these sizes of the iPhone: in
+      // some languages the safety line stays pinned (up to a third of the
+      // window, see below) and takes its room. How much of the exercise is
+      // left to read there: `stage_largest_text_languages_test.dart`.
+      if (scale is AndroidLargestText) {
+        shares.removeWhere((tag, _) => pinned.contains(tag));
+      } else {
+        expect(pinned, isEmpty);
+      }
       expect(shares.values.reduce(math.min), greaterThanOrEqualTo(0.45));
     });
   }
 
   // The open Tools had a window of their own that was lower than one row.
-  for (final size in [..._phones, const Size(693, 320)]) {
+  for (final (size, scale) in [
+    for (final size in [..._phones, const Size(693, 320)]) (size, _iosLargest),
+    (_smallAndroid, const AndroidLargestText()),
+  ]) {
     testWidgets('the switches and the help row of Tools can be seen whole, '
-        '${size.width.round()} wide', (t) async {
+        '${size.width.round()} wide, $scale', (t) async {
       for (final tag in ['en', 'tr', 'ar', 'de']) {
-        final rig = await _stage(t, tag: tag, size: size, catalog: catalog);
+        final rig = await _stage(
+          t,
+          tag: tag,
+          size: size,
+          catalog: catalog,
+          scale: scale,
+        );
         final tools = find.byKey(const Key('stage-shelf-toggle'));
         await t.ensureVisible(tools);
         await t.pump();
@@ -383,9 +422,12 @@ void main() {
     });
   }
 
-  for (final size in [..._phones, const Size(693, 320)]) {
+  for (final (size, scale) in [
+    for (final size in [..._phones, const Size(693, 320)]) (size, _iosLargest),
+    (_smallAndroid, const AndroidLargestText()),
+  ]) {
     testWidgets('Play can be seen whole with the "listening is off" band, '
-        'Tools closed and open, ${size.width.round()} wide', (t) async {
+        'Tools closed and open, ${size.width.round()} wide, $scale', (t) async {
       for (final tag in ['en', 'tr', 'ar', 'de']) {
         final rig = await _stage(
           t,
@@ -393,6 +435,7 @@ void main() {
           size: size,
           catalog: catalog,
           mic: PermissionStatus.permanentlyDenied,
+          scale: scale,
         );
         final play = find.byKey(const Key('practice-start'));
         Future<void> whole(String when) async {
@@ -478,7 +521,7 @@ void main() {
           tag: tag,
           size: _phones.first,
           catalog: catalog,
-          scale: scale,
+          scale: TextScaler.linear(scale),
         );
         expect(line, findsOneWidget, reason: '$scale');
         final window = t.getSize(find.byType(PracticeLoopBody)).height;
@@ -575,8 +618,10 @@ void main() {
     ),
   };
   for (final MapEntry(key: name, value: build) in screens.entries) {
-    for (final width in _widths) {
-      testWidgets('$name, every language, ${width.round()} wide', (t) async {
+    for (final (scale, width) in _cases) {
+      testWidgets('$name, every language, ${width.round()} wide, $scale', (
+        t,
+      ) async {
         addTearDown(resetViewport);
         t.view.devicePixelRatio = 1;
         final faults = <String>[];
@@ -587,7 +632,7 @@ void main() {
             repo: repo,
             cue: cue,
             language: tag,
-            scale: iosLargestText,
+            scale: scale,
             width: width,
           );
           await t.pump(const Duration(milliseconds: 300));

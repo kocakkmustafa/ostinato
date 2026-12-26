@@ -18,43 +18,53 @@
     },
     {
       "id": "hearingHintMicSilent",
-      "en": "No sound seems to reach the microphone: make sure nothing covers it · if you like, stop here and check the setup.",
-      "tr": "Mikrofona ses gelmiyor gibi: üstünü bir şeyin örtmediğinden emin ol · istersen durdurup kurulumu kontrol et."
+      "en": "No sound seems to reach the microphone: make sure nothing covers it.",
+      "tr": "Mikrofona ses gelmiyor gibi: üstünü bir şeyin örtmediğinden emin ol."
     },
     {
       "id": "hearingHintTooClose",
-      "en": "The sound is loud enough to distort: move the phone a little farther away · or play a bit softer.",
-      "tr": "Ses bozulacak kadar yüksek: telefonu biraz uzaklaştır · ya da biraz daha yumuşak çal."
+      "en": "The sound is loud enough to distort: move the phone a little farther away.",
+      "tr": "Ses bozulacak kadar yüksek: telefonu biraz uzaklaştır."
     },
     {
       "id": "hearingHintAppSound",
-      "en": "The app's own sound is reaching the microphone: lower the app volume · or use headphones.",
-      "tr": "Uygulamanın kendi sesi mikrofona giriyor: uygulama sesini kıs · ya da kulaklık tak."
+      "en": "The app's own sound is reaching the microphone: lower the app volume.",
+      "tr": "Uygulamanın kendi sesi mikrofona giriyor: uygulama sesini kıs."
     },
     {
       "id": "hearingHintNoisyRoom",
-      "en": "The room is a bit noisy for me: move somewhere quieter · if you like, stop here and check the setup.",
-      "tr": "Ortam benim için biraz gürültülü: daha sessiz bir yere geç · istersen durdurup kurulumu kontrol et."
+      "en": "The room is a bit noisy for me: move somewhere quieter.",
+      "tr": "Ortam benim için biraz gürültülü: daha sessiz bir yere geç."
     },
     {
       "id": "hearingHintShortNotes",
-      "en": "Fast or closely spaced notes are hard for me to pick out: play them one by one, clearly · or lower the tempo if you like.",
-      "tr": "Hızlı ya da birbirine yakın notaları ayırt etmek benim için zor: notaları tek tek ve net çal · istersen tempoyu düşür."
+      "en": "Fast or closely spaced notes are hard for me to pick out: play them one by one, clearly.",
+      "tr": "Hızlı ya da birbirine yakın notaları ayırt etmek benim için zor: notaları tek tek ve net çal."
     },
     {
       "id": "hearingHintTooFar",
-      "en": "I'm having trouble hearing the notes start: bring the phone closer to where you play · point its microphone toward the sound.",
-      "tr": "Notaların başladığını duymakta zorlanıyorum: telefonu çaldığın yere yaklaştır · telefonun mikrofonunu sese doğru tut."
+      "en": "I'm having trouble hearing the notes start: bring the phone closer to where you play.",
+      "tr": "Notaların başladığını duymakta zorlanıyorum: telefonu çaldığın yere yaklaştır."
     },
     {
       "id": "hearingHintGeneral",
-      "en": "I can't hear you clearly: bring the phone a little closer · lower the app volume.",
-      "tr": "Seni net duyamıyorum: telefonu biraz yaklaştır · uygulama sesini kıs."
+      "en": "I can't hear you clearly: bring the phone a little closer.",
+      "tr": "Seni net duyamıyorum: telefonu biraz yaklaştır."
     },
     {
       "id": "hearingHintStopAndCheckSetup",
       "en": "Stop and check the setup",
       "tr": "Durdur ve kurulumu kontrol et"
+    },
+    {
+      "id": "hearingHintOwnPractice",
+      "en": "Practise on your own",
+      "tr": "Kendin çalış"
+    },
+    {
+      "id": "hearingHintOwnPracticeOn",
+      "en": "The microphone is off and nothing is measured. Play the line on your own, as often as you like. This does not count against you.",
+      "tr": "Mikrofon kapalı, hiçbir şey ölçülmüyor. Bölümü istediğin kadar kendi başına çal. Bu senin aleyhine sayılmaz."
     }
   ]
 }

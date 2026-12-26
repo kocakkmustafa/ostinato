@@ -421,11 +421,23 @@ final class HearingMonitor {
     this.setupCardSnoozeUs = 5 * 60 * 1000000,
   });
 
+  /// O2-116 S14, the roadmap's rule: after two unclear results the app offers
+  /// another way instead of asking for the same note again.
+  static const int unclearForAnotherWay = 2;
+
+  /// Notes in a row with no result at all, silence included. Silence alone is
+  /// not unclear: the learner may simply not have started.
+  static const int silentForSetupCard = 3;
+
   final int unclearHoldUs, setupCardSnoozeUs;
   double? roomFloorDb;
   double levelDb = -160;
   int? _unclearAtUs;
   int _consecutiveUnheard = 0;
+
+  /// Unclear results since the last clear one. Silence ([HearingReason.noAttack])
+  /// is neither: it does not count and does not start the count anew.
+  int _unclearSinceClear = 0;
   int _judged = 0, _unheard = 0;
   int? _snoozedUntilUs;
   bool _cardDue = false;
@@ -485,14 +497,16 @@ final class HearingMonitor {
       );
       if (_recent.length > kHintWindow) _recent.removeAt(0);
       _consecutiveUnheard++;
+      if (j.reason != HearingReason.noAttack) _unclearSinceClear++;
       _unheard++;
     } else {
-      _consecutiveUnheard = 0;
+      _consecutiveUnheard = _unclearSinceClear = 0;
     }
     _judged++;
     final snoozed = _snoozedUntilUs != null && nowUs < _snoozedUntilUs!;
     if (!snoozed &&
-        (_consecutiveUnheard >= 3 ||
+        (_unclearSinceClear >= unclearForAnotherWay ||
+            _consecutiveUnheard >= silentForSetupCard ||
             (_judged >= 8 && _unheard / _judged > .25))) {
       _cardDue = true;
     }
@@ -501,7 +515,7 @@ final class HearingMonitor {
   void dismissSetupCard(int nowUs) {
     _cardDue = false;
     _recent.clear();
-    _consecutiveUnheard = 0;
+    _consecutiveUnheard = _unclearSinceClear = 0;
     _snoozedUntilUs = nowUs + setupCardSnoozeUs;
   }
 }

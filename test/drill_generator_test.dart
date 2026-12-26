@@ -14,6 +14,13 @@ V1Lesson lesson(String id) => V1Lesson.fromJson(
   jsonDecode(File('content/v1/gtr/$id.json').readAsStringSync()),
 );
 
+/// The drill of a lesson, or of the one part of a test that has one.
+V1Drill drillOf(String id) {
+  final practice = lesson(id).practice;
+  return practice.drill ??
+      practice.sections.singleWhere((s) => s.drill != null).drill!;
+}
+
 String scale(String tonic) =>
     majorScale(SpelledNote.parse(tonic)).map((n) => n.name).join(' ');
 
@@ -152,7 +159,7 @@ void main() {
   ]);
   for (final MapEntry(key: id, value: why) in unsupportedLessons.entries) {
     test('$id ($why): no Dart producer, open only through Rust', () {
-      final drill = lesson(id).practice.drill!;
+      final drill = drillOf(id);
       expect(supportsDrill(drill), isFalse, reason: id);
       expect(() => generateDrill(drill, seed: 1), throwsUnsupportedError);
       expect(isRustDrill(drill), isTrue, reason: id);
@@ -165,7 +172,7 @@ void main() {
 
   test('sets needing art, audio or a keyboard have no Dart producer', () {
     for (final id in unsupportedLessons.keys) {
-      final drill = lesson(id).practice.drill!;
+      final drill = drillOf(id);
       expect(supportsDrill(drill), isFalse, reason: id);
       expect(() => generateDrill(drill, seed: 1), throwsUnsupportedError);
     }

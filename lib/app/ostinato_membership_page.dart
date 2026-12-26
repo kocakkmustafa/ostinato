@@ -359,6 +359,12 @@ class _OstinatoMembershipPageState extends State<OstinatoMembershipPage> {
     try {
       final age = await _ageStatus();
       if (!current()) return;
+      // A purchase that waited when the app was closed holds the plans too.
+      await _hub.recallPending();
+      if (!current()) return;
+      if (_hub.purchasePending && !_pendingSeen) {
+        _waitForApproval = _pendingSeen = true;
+      }
       final today = DateTime.now();
       final policy = widget.teenPurchasePolicy;
       final decision = ostinatoPurchaseDecision(

@@ -172,7 +172,7 @@ void main() {
     );
     const ok = NoteJudgement(PracticeMark.correct);
 
-    test('three in a row bring the setup card; snoozed 5 min', () {
+    test('three silent notes in a row bring the setup card; snoozed 5 min', () {
       final m = HearingMonitor();
       m.observe(unheard, 0);
       m.observe(unheard, 1);
@@ -191,6 +191,65 @@ void main() {
         m.observe(unheard, 10 + 5 * 60 * 1000000 + i);
       }
       expect(m.setupCardDue, isTrue);
+    });
+
+    group('O2-116 S14: two unclear results bring another way', () {
+      NoteJudgement unclear(HearingReason? r) =>
+          NoteJudgement(PracticeMark.couldNotHear, reason: r);
+
+      test('the second one in a row, whatever made it unclear', () {
+        for (final r in [
+          HearingReason.unclear,
+          HearingReason.tooQuiet,
+          HearingReason.tooLoud,
+          HearingReason.appPlayback,
+          null,
+        ]) {
+          final m = HearingMonitor()..observe(unclear(r), 0);
+          expect(m.setupCardDue, isFalse, reason: '$r: one is not two');
+          m.observe(unclear(HearingReason.unclear), 1);
+          expect(m.setupCardDue, isTrue, reason: '$r');
+        }
+      });
+
+      test('a clear result in between starts the count anew', () {
+        for (final clear in [
+          PracticeMark.correct,
+          PracticeMark.differentNote,
+        ]) {
+          final m = HearingMonitor()
+            ..observe(unclear(HearingReason.unclear), 0)
+            ..observe(NoteJudgement(clear), 1)
+            ..observe(unclear(HearingReason.unclear), 2);
+          expect(m.setupCardDue, isFalse, reason: '$clear');
+          m.observe(unclear(HearingReason.unclear), 3);
+          expect(m.setupCardDue, isTrue, reason: '$clear');
+        }
+      });
+
+      test('silence and a skipped note are not unclear', () {
+        final m = HearingMonitor()
+          ..observe(unheard, 0)
+          ..observe(unheard, 1);
+        expect(m.setupCardDue, isFalse, reason: 'two silent notes');
+        final mixed = HearingMonitor()
+          ..observe(unheard, 0)
+          ..observe(unclear(HearingReason.skipped), 1)
+          ..observe(unclear(HearingReason.unclear), 2);
+        expect(mixed.setupCardDue, isFalse, reason: 'one unclear result');
+        // Silence is no clear result either: the count goes on over it.
+        mixed.observe(unclear(HearingReason.unclear), 3);
+        expect(mixed.setupCardDue, isTrue);
+      });
+
+      test('after "close" the count starts anew', () {
+        final m = HearingMonitor(setupCardSnoozeUs: 0)
+          ..observe(unclear(HearingReason.unclear), 0)
+          ..observe(unclear(HearingReason.unclear), 1)
+          ..dismissSetupCard(2)
+          ..observe(unclear(HearingReason.unclear), 3);
+        expect(m.setupCardDue, isFalse);
+      });
     });
 
     test('more than 25 % unheard over 8+ notes also brings it', () {

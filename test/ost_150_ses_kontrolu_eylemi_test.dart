@@ -12,6 +12,7 @@ import 'dart:typed_data';
 
 import 'package:flutter/foundation.dart' show SynchronousFuture;
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart' show MethodChannel;
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ostinato/app/app_message_ids.dart';
@@ -34,6 +35,9 @@ import 'package:ostinato/app/practice/loop/practice_transport.dart';
 import 'package:ostinato/app/practice/own_recording/own_recording.dart';
 import 'package:ostinato/app/practice/setup/setup_profile_store.dart';
 import 'package:ostinato/app/practice/setup/setup_wizard_screen.dart';
+import 'package:ostinato/app/retention/weekly_goal.dart';
+import 'package:ostinato/app/retention/weekly_goal_store.dart';
+import 'package:ostinato/app/stage/stage_copy.dart';
 import 'package:ostinato/app/ui_copy.dart';
 import 'package:permission_handler/permission_handler.dart';
 
@@ -74,6 +78,7 @@ Widget _host(
   String tag = 'en',
   double scale = 1,
   bool stage = false,
+  V1PracticeProgress? progress,
 }) {
   final locale = localeForLanguageTag(tag);
   return MaterialApp(
@@ -92,7 +97,7 @@ Widget _host(
     ),
     home: PracticeLoopScreen(
       lesson: _lesson(),
-      progress: Mem05f(),
+      progress: progress ?? Mem05f(),
       seed: 1,
       stageMode: stage,
       setupStore: MemorySetupProfileStore(),
@@ -173,6 +178,19 @@ void _tooClose(PracticeSessionController c) {
 final _card = find.byKey(const Key('practice-setup-card'));
 final _text = find.byKey(const Key('practice-hint-text'));
 final _setupButton = find.byKey(const Key('practice-hint-setup'));
+final _ownButton = find.byKey(const Key('practice-hint-own'));
+final _ownCard = find.byKey(const Key('practice-own-card'));
+final _ownText = find.byKey(const Key('practice-own-text'));
+final _ownDone = find.byKey(const Key('practice-own-done'));
+
+Future<void> _tapOwn(WidgetTester t) async {
+  await t.ensureVisible(_ownButton);
+  await t.pump();
+  await t.tap(_ownButton);
+  await t.pump();
+  await t.pump(const Duration(milliseconds: 50));
+}
+
 final _close = find.byKey(const Key('practice-setup-card-close'));
 
 void main() {
@@ -192,9 +210,8 @@ void main() {
     });
 
     test(
-      'the hints that say "stop here and check the setup" have the action',
+      'the silent-microphone and noisy-room hints have the setup action',
       () {
-        // The text promises a way to stop and check: the button keeps it.
         for (final h in [HearingHint.micSilent, HearingHint.noisyRoom]) {
           expect(hearingHintAction(h), HearingHintAction.openSetup);
         }
@@ -590,8 +607,10 @@ void main() {
                 w is FilledButton,
           ),
         );
-        // "close" always; the setup button only on the two hints that offer it.
-        expect(buttons, findsNWidgets(withButton ? 2 : 1), reason: '$hint');
+        // "close" and own practice always (O2-116 S14); the setup button only
+        // on the two hints that offer it.
+        expect(buttons, findsNWidgets(withButton ? 3 : 2), reason: '$hint');
+        expect(t.widget<TextButton>(_ownButton).onPressed, isNotNull);
         expect(_setupButton, withButton ? findsOneWidget : findsNothing);
         expect(_close, findsOneWidget);
         // Each one of them is enabled (an onPressed that is null is dead).
@@ -709,6 +728,132 @@ void main() {
           expect(t.takeException(), isNull, reason: tag);
           await dispose05f(t, rig);
         }
+      });
+    }
+  });
+
+  group('O2-116 S14: the way to own practice', () {
+    late Directory home;
+    const paths = MethodChannel('plugins.flutter.io/path_provider');
+    setUp(() {
+      home = Directory.systemTemp.createTempSync('o2116own');
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(paths, (_) async => home.path);
+    });
+    tearDown(() {
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(paths, null);
+      if (home.existsSync()) home.deleteSync(recursive: true);
+    });
+
+    for (final stage in [false, true]) {
+      testWidgets('two unclear results, then own practice: the run stops, the '
+          'microphone closes, no result; Play starts again '
+          '(${stage ? 'stage' : 'page'})', (t) async {
+        final rig = Rig05f();
+        final wizard = _Wizard();
+        await boot05f(t, _host(rig, wizard, stage: stage), size: _tall);
+        final c = await _live(t, rig);
+        _feed(c, HearingReason.unclear, n: 1);
+        await _refresh(t, c);
+        expect(_card, findsNothing, reason: 'one is not two');
+        _feed(c, HearingReason.unclear, n: 1);
+        await _refresh(t, c);
+        expect(_card, findsOneWidget);
+        expect(_ownCard, findsNothing);
+
+        await _tapOwn(t);
+        expect(c.phase, PracticePhase.idle);
+        expect(rig.channel.isRunning, isFalse);
+        expect(c.outcomes, isEmpty);
+        expect(wizard.opened, isEmpty, reason: 'not the setup');
+        expect(find.byType(PracticeResultScreen), findsNothing);
+        expect(_card, findsNothing);
+        expect(t.widget<Text>(_ownText).data, HearingHintCopy.ownPracticeOn.$1);
+
+        // Play again: the microphone listens, the card is gone, the count of
+        // the old run with it.
+        await _live(t, rig);
+        expect(_ownCard, findsNothing);
+        _feed(c, HearingReason.unclear, n: 1);
+        await _refresh(t, c);
+        expect(_card, findsNothing);
+        await dispose05f(t, rig);
+      });
+    }
+
+    testWidgets('"I practised on my own" is one own mark for the week, never '
+        'a recorded run', (t) async {
+      final rig = Rig05f();
+      final progress = _CountingProgress();
+      await boot05f(t, _host(rig, _Wizard(), progress: progress), size: _tall);
+      final c = await _live(t, rig);
+      _tooClose(c);
+      await _refresh(t, c);
+      await _tapOwn(t);
+      final before = WeeklyGoalStore.revision.value;
+      await t.tap(_ownDone);
+      // The write is real file work begun under the test's clock: let both run.
+      for (
+        var i = 0;
+        i < 200 && WeeklyGoalStore.revision.value == before;
+        i++
+      ) {
+        await t.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 5)),
+        );
+        await t.pump();
+      }
+      expect(WeeklyGoalStore.revision.value, before + 1);
+      expect(_ownDone, findsNothing, reason: 'marked once');
+      expect(t.widget<Text>(_ownText).data, NextDayRepeatCopy.onMyOwn.$1);
+      final file = home
+          .listSync(recursive: true)
+          .whereType<File>()
+          .singleWhere((f) => f.path.endsWith(WeeklyGoalStore.fileName));
+      final data = WeeklyGoalData.fromJson(
+        jsonDecode(file.readAsStringSync()) as Map<String, dynamic>,
+      );
+      expect(data.entries.map((e) => (e.kind, e.course)), [
+        (PracticeEntryKind.offApp, PracticeCourse.guitar),
+      ]);
+      expect(progress.recorded, 0);
+      await dispose05f(t, rig);
+    });
+
+    for (final tag in supportedLanguageTags) {
+      testWidgets('$tag, text 2.0, 360x640: both cards fit', (t) async {
+        final rig = Rig05f();
+        await boot05f(
+          t,
+          _host(rig, _Wizard(), tag: tag, scale: 2),
+          size: const Size(360, 640),
+        );
+        final c = await _live(t, rig);
+        _noisyRoom(c);
+        await _refresh(t, c);
+        expect(
+          find.descendant(
+            of: _ownButton,
+            matching: find.text(_in(tag, HearingHintCopy.ownPractice)),
+          ),
+          findsOneWidget,
+        );
+        for (final button in [_ownButton, _ownDone]) {
+          if (button == _ownDone) await _tapOwn(t);
+          await t.ensureVisible(button);
+          await t.pump();
+          final rect = t.getRect(button);
+          expect(rect.height, greaterThanOrEqualTo(48));
+          expect(rect.left, greaterThanOrEqualTo(0));
+          expect(rect.right, lessThanOrEqualTo(360));
+        }
+        expect(
+          t.widget<Text>(_ownText).data,
+          _in(tag, HearingHintCopy.ownPracticeOn),
+        );
+        expect(t.takeException(), isNull);
+        await dispose05f(t, rig);
       });
     }
   });

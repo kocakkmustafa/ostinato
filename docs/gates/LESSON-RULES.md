@@ -17,8 +17,8 @@ O2-116, conditions P2 and P17 of the 2.0 final check. Read on 2026-12-23 at `cb1
 | Bars are full, in lines with a written time signature that the microphone judges | same file | same file, "bites: a bar that is too short or too long" |
 | Every judged guitar note lies on the guitar | same file; two named exceptions, harmonics and drop D | same file, "bites: a note that is not on the guitar" |
 | Only sounds the app makes itself | reader rule "Unknown reference audio kind" | section 1, and `test/v1_lesson_content_test.dart`, "a recorded reference" |
-| Every part of a test with sections can run (`ear-s1-test`, `ear-s2-test`, `ear-s2-m08-06`); the five guitar tests have no sections and are held | `test/content_truth_guard_test.dart`, "parts: runnable, supported…" | same file, "bites: stuck test, unsupported drill…" |
-| A test can be taken from the start and gone on with where parts are missing | `test/test_flow_test.dart`; going on is shown on `ear-s2-m08-06` only, not on every test | - |
+| Every part of a test with sections can run (`ear-s1-test`, `ear-s2-test`, `ear-s2-m08-06`, and the five guitar tests, whose parts the learner checks) | `test/content_truth_guard_test.dart`, "parts: runnable, supported…" | same file, "bites: stuck test, unsupported drill…" |
+| A test can be taken from the start and gone on with where parts are missing | `test/test_flow_test.dart` (going on: `ear-s2-m08-06`); `test/o2_116_own_check_test.dart` (the five guitar tests) | - |
 | Placeholders are the same in every language | the catalogue loader; `test/ui_copy_catalog_test.dart` | `test/app_translation_catalog_failure_test.dart`, "a changed placeholder contract is invalid_catalog" |
 | No work without a source | `test/voice_works_rights_test.dart` (voice list; every guitar lesson with a work stands in the rights record) | same file, "the check finds"; for guitar only the record is compared |
 | The label says only what the app can check | `test/content_truth_guard_test.dart`, "124 of 344 are practicable…" and the two tests after it | same file, "bites: a drifted port, a false "measured"…" |

@@ -10,6 +10,53 @@ import 'package:flutter_test/flutter_test.dart';
 /// The largest accessibility size of iOS: 53 pt for a body text of 17 pt.
 const double iosLargestText = 53 / 17;
 
+/// Android's largest font size (200 %) as the phone itself scales, not twice
+/// everything: 12 becomes 24, but 14 only 26 and 20 only 34. The table is the
+/// one of Android's `FontScaleConverterFactory` for 2.0 (since Android 14).
+final class AndroidLargestText extends TextScaler {
+  const AndroidLargestText();
+  static const _sp = [
+    0.0,
+    8.0,
+    10.0,
+    12.0,
+    14.0,
+    18.0,
+    20.0,
+    24.0,
+    30.0,
+    100.0,
+  ];
+  static const _dp = [
+    0.0,
+    16.0,
+    20.0,
+    24.0,
+    26.0,
+    30.0,
+    34.0,
+    36.0,
+    38.0,
+    100.0,
+  ];
+
+  @override
+  double scale(double fontSize) {
+    for (var i = 1; i < _sp.length; i++) {
+      if (fontSize > _sp[i]) continue;
+      final part = (fontSize - _sp[i - 1]) / (_sp[i] - _sp[i - 1]);
+      return _dp[i - 1] + part * (_dp[i] - _dp[i - 1]);
+    }
+    return fontSize;
+  }
+
+  @override
+  double get textScaleFactor => 2;
+
+  @override
+  String toString() => 'Android 200 %';
+}
+
 /// Languages whose lines may break between any two characters.
 const _breaksAnywhere = <String>{'ja', 'ko', 'zh'};
 
@@ -52,8 +99,11 @@ List<String> cutParagraphs(WidgetTester t, [Finder? under]) => [
 double _widestLine(WidgetTester t) =>
     t.view.physicalSize.width / t.view.devicePixelRatio - 2 * (20 + 1 + 8) - 24;
 
+/// Asked with the width the text was offered, not with the one it took: laid
+/// out again at exactly its own rounded width, a line can break that stands
+/// whole on the screen ("Écouter à ♩=60").
 double _neededHeight(RenderParagraph p) =>
-    p.getDryLayout(BoxConstraints(maxWidth: p.size.width)).height;
+    p.getDryLayout(p.constraints.widthConstraints()).height;
 
 /// Words whose letters stand on two lines. A break after a hyphen or a slash
 /// is none. A word wider than [widest] may break, but only in a box that is
@@ -121,13 +171,17 @@ List<String> _leaves(RenderObject from, RenderBox box, Path shape) {
   void visit(RenderObject o) {
     if (o is RenderParagraph && o.text.toPlainText().trim().length > 1) {
       final size = o.textScaler.scale(o.text.style?.fontSize ?? 14);
-      final painter = TextPainter(
-        text: o.text,
-        textDirection: o.textDirection,
-        textAlign: o.textAlign,
-        textScaler: o.textScaler,
-        locale: o.locale,
-      )..layout(minWidth: o.size.width, maxWidth: o.size.width);
+      final painter =
+          TextPainter(
+            text: o.text,
+            textDirection: o.textDirection,
+            textAlign: o.textAlign,
+            textScaler: o.textScaler,
+            locale: o.locale,
+          )..layout(
+            minWidth: o.constraints.minWidth,
+            maxWidth: o.softWrap ? o.constraints.maxWidth : double.infinity,
+          );
       for (final l in painter.computeLineMetrics()) {
         final ink = Rect.fromLTRB(
           l.left,

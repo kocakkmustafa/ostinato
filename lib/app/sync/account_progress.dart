@@ -13,8 +13,10 @@ import 'progress_bridge.dart';
 import 'progress_sync_state.dart';
 import 'progress_wire.dart';
 
-/// Required test parts by lesson id: which parts make a test passed.
-typedef RequiredParts = Map<String, List<int>>;
+/// Needed test parts by lesson id: which parts complete a test. [own]: the
+/// learner checks every part, so together they are a self-report and no
+/// passed test (O2-116 P3).
+typedef RequiredParts = Map<String, ({List<int> parts, bool own})>;
 
 /// All lesson progress of one account (null = this phone without an account):
 /// the only place that changes more than one result at a time. Every change
@@ -516,23 +518,27 @@ final class ProgressBook {
   }
 
   /// Parts passed on two phones can complete a test. Every phone with the same
-  /// parts writes the same pass ([testPassOf]).
-  bool _derivePass(String id, List<int>? required) {
+  /// parts writes the same pass ([testPassOf]). A test of own checks becomes a
+  /// self-report, and only where the lesson has no result yet.
+  bool _derivePass(String id, ({List<int> parts, bool own})? required) {
     final parts = _parts[id];
     if (parts == null || required == null) return false;
-    final pass = testPassOf(parts, required);
+    final pass = testPassOf(parts, required.parts);
     if (pass == null) return false;
     final old = _checks[id];
     final keepsOld =
         old != null &&
-        old.measured &&
-        (old.at.isBefore(pass.at) ||
-            (old.at.isAtSameMomentAs(pass.at) &&
-                (old.criteria ?? 0) >= (pass.criteria ?? 0)));
+        (required.own ||
+            old.measured &&
+                (old.at.isBefore(pass.at) ||
+                    (old.at.isAtSameMomentAs(pass.at) &&
+                        (old.criteria ?? 0) >= (pass.criteria ?? 0))));
     if (keepsOld) return false;
     _checks[id] = V1LessonCheck(
       lessonId: id,
-      evidence: V1CheckEvidence.testPass,
+      evidence: required.own
+          ? V1CheckEvidence.selfReport
+          : V1CheckEvidence.testPass,
       at: pass.at,
       criteria: pass.criteria,
       generation: _numberOf(id),

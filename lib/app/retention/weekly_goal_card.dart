@@ -42,6 +42,9 @@ class _WeeklyGoalCardState extends State<WeeklyGoalCard> {
   /// the event until the learner uses the card or the account changes.
   bool _setAside = false;
 
+  /// The card lives on under other screens; the event waits until it is seen.
+  bool _onTop = true;
+
   @override
   void initState() {
     super.initState();
@@ -52,6 +55,7 @@ class _WeeklyGoalCardState extends State<WeeklyGoalCard> {
   void didChangeDependencies() {
     super.didChangeDependencies();
     final id = AccountScope.maybeOf(context)?.currentUserId;
+    _onTop = ModalRoute.isCurrentOf(context) ?? true;
     if (_store == null || id != _accountId) {
       _accountId = id;
       _store =
@@ -59,6 +63,8 @@ class _WeeklyGoalCardState extends State<WeeklyGoalCard> {
       _status = null;
       _setAside = false;
       _reload();
+    } else if (_onTop && _store!.takeSetAside()) {
+      _setAside = true;
     }
   }
 
@@ -77,7 +83,7 @@ class _WeeklyGoalCardState extends State<WeeklyGoalCard> {
         if (!mounted || token != _loadToken) return;
         setState(() {
           _status = status;
-          if (store.takeSetAside()) _setAside = true;
+          if (_onTop && store.takeSetAside()) _setAside = true;
         });
       },
       onError: (Object _) {

@@ -361,6 +361,88 @@ void main() {
     await tester.pump();
   });
 
+  testWidgets('P2-19: a screen reader says the end and a failure by itself, '
+      'nothing while the tuner listens', (tester) async {
+    final semantics = tester.ensureSemantics();
+    await tester.binding.setSurfaceSize(const Size(420, 1400));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    await tester.pumpWidget(
+      MaterialApp(home: TunerScreen(controller: controller)),
+    );
+    final headline = find.byKey(const Key('tuner-headline'));
+    bool spoken() => tester.getSemantics(headline).flagsCollection.isLiveRegion;
+    String label() => tester.getSemantics(headline).label;
+    expect(spoken(), isFalse, reason: 'just opened: nothing happened');
+
+    // Every state on the way, not only the ones a frame shows.
+    final quiet = <TunerPhase>{};
+    final heardStates = <String>{};
+    Future<void> look() async {
+      await tester.pump();
+      quiet.add(controller.phase);
+      heardStates.add(label());
+      expect(spoken(), isFalse, reason: '${controller.phase}: ${label()}');
+    }
+
+    source.route = AudioRoute.unknown;
+    await tester.runAsync(controller.start);
+    await look();
+    source.simulateRouteChange(AudioRoute.speaker);
+    await tester.runAsync(pumpEventQueue);
+    source.pushChunk(List<double>.filled(sr, 0.0005));
+    await tester.runAsync(pumpEventQueue);
+    await look();
+    for (final next in [
+      const TunerAnalysis.refused(TunerRefusal.insufficientSamples),
+      heard(midiToHz(45) * 0.99),
+      heard(midiToHz(45)),
+      heard(midiToHz(45), confident: false),
+      heard(midiToHz(52)),
+    ]) {
+      script.queue.add(next);
+      await tester.runAsync(() async {
+        for (var i = 0; i < 3; i++) {
+          source.pushChunk(List<double>.filled(sr ~/ 4, 0.001));
+          await pumpEventQueue();
+        }
+      });
+      await look();
+    }
+    expect(quiet, {TunerPhase.calibrating, TunerPhase.listening});
+    expect(heardStates, contains('Tighten slowly'));
+    expect(heardStates, contains('Play again'));
+
+    await tester.runAsync(controller.stop);
+    await tester.pump();
+    expect(controller.phase, TunerPhase.idle);
+    expect(spoken(), isTrue);
+    expect(label(), startsWith('The tuner is stopped.'));
+
+    source.route = AudioRoute.wiredHeadset;
+    await tester.runAsync(controller.start);
+    await tester.runAsync(pumpEventQueue);
+    await tester.pump();
+    expect(controller.phase, TunerPhase.unsupportedInput);
+    expect(spoken(), isTrue);
+
+    for (final phase in [
+      TunerPhase.starting,
+      TunerPhase.permissionDenied,
+      TunerPhase.permissionDeniedPermanent,
+      TunerPhase.unavailable,
+    ]) {
+      controller.phase = phase;
+      controller.setMode(
+        controller.mode == TunerMode.auto
+            ? TunerMode.chromatic
+            : TunerMode.auto,
+      );
+      await tester.pump();
+      expect(spoken(), phase != TunerPhase.starting, reason: '$phase');
+    }
+    semantics.dispose();
+  });
+
   testWidgets('from the setup wizard the microphone starts with the screen', (
     tester,
   ) async {

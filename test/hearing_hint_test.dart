@@ -10,6 +10,7 @@ import 'package:ostinato/app/app_message_ids.dart';
 import 'package:ostinato/app/app_translation_catalog.dart';
 import 'package:ostinato/app/practice/loop/hearing_hint.dart';
 import 'package:ostinato/app/practice/loop/hearing_hint_copy.dart';
+import 'package:ostinato/app/practice/loop/practice_judge.dart';
 import 'package:ostinato/app/practice/loop/practice_marks.dart';
 import 'package:ostinato/app/practice/loop/practice_score.dart';
 import 'package:ostinato/app/practice/setup/audio_environment.dart';
@@ -236,14 +237,14 @@ void main() {
     });
     test('too few unheard notes: general, or headset as before', () {
       expect(
-        pick(warnings: iso, recent: mix(2, 2, HearingReason.noAttack)),
+        pick(warnings: iso, recent: mix(1, 1, HearingReason.noAttack)),
         HearingHint.general,
       );
       expect(
         pick(
           warnings: iso,
           headset: true,
-          recent: mix(2, 2, HearingReason.noAttack),
+          recent: mix(1, 1, HearingReason.noAttack),
         ),
         HearingHint.headsetMic,
       );
@@ -533,37 +534,28 @@ void main() {
       expect(pick(), HearingHint.general);
     });
     test('too few notes to call anything dominant -> general', () {
-      // The card can reopen after a snooze with one or two new notes.
-      expect(kHintMinNotes, 3);
+      // One note names no cause; two are what the card opens after
+      // (O2-116 S14), so they must be able to name one.
+      expect(kHintMinNotes, HearingMonitor.unclearForAnotherWay);
       for (final r in [
         HearingReason.tooLoud,
         HearingReason.appPlayback,
         HearingReason.noAttack,
         HearingReason.unclear,
       ]) {
-        for (final n in [1, 2]) {
-          expect(
-            pick(
-              room: HearingRoom.noisy,
-              recent: [for (var i = 0; i < n; i++) o(r)],
-            ),
-            HearingHint.general,
-            reason: '$r x$n',
-          );
-        }
+        expect(
+          pick(room: HearingRoom.noisy, recent: [o(r)]),
+          HearingHint.general,
+          reason: '$r',
+        );
       }
       expect(
-        pick(
-          recent: [
-            o(HearingReason.noAttack, short: true),
-            o(HearingReason.noAttack, short: true),
-          ],
-        ),
+        pick(recent: [o(HearingReason.noAttack, short: true)]),
         HearingHint.general,
       );
-      // Three are enough.
+      // Two are enough.
       expect(
-        pick(recent: [for (var i = 0; i < 3; i++) o(HearingReason.tooLoud)]),
+        pick(recent: [for (var i = 0; i < 2; i++) o(HearingReason.tooLoud)]),
         HearingHint.tooClose,
       );
     });
@@ -678,15 +670,17 @@ void main() {
       }
     });
 
-    test('at most two suggestions per hint (one " · " separator at most '
-        'after the lead)', () {
+    test('O2-116 S14: a hint is one reason and one action, in 14 languages '
+        '(" · " only between the two)', () {
       for (final tag in supportedLanguageTags) {
         final messages = catalog(tag);
         for (final pair in HearingHintCopy.all) {
           final text = messages[appMessageIds[pair]] as String;
+          // The headset hint has its reason before the dot, the action after;
+          // every other hint has them around a colon.
           expect(
             ' · '.allMatches(text).length,
-            lessThanOrEqualTo(1),
+            pair == HearingHintCopy.headsetMic ? 1 : 0,
             reason: '$tag: $text',
           );
         }
