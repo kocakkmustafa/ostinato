@@ -107,8 +107,10 @@ final class ReferenceListenController extends ChangeNotifier {
     unawaited(_halt());
     final epoch = _epoch;
     this.bpm = bpm;
+    final other = this.tag != tag;
     this.tag = tag;
     if (port == null) return _set(ReferenceListenState.unavailable);
+    if (other && state == ReferenceListenState.preparing) notifyListeners();
     _set(ReferenceListenState.preparing);
     // One sound at a time in native too: the last one is still opening or
     // closing after a quick tap, and it would refuse this one.

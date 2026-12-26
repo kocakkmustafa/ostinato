@@ -3,6 +3,7 @@
 // channel adapter run over a native side that notes every call: this way may
 // neither ask for the microphone nor open an input. What the phone's speaker
 // really does (audio category, repeat without a gap) is the device's part.
+import 'dart:async';
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
@@ -640,6 +641,40 @@ void main() {
     m.dispose();
     listen.dispose();
     run.dispose();
+    await t.runAsync(rig.audio.dispose);
+  });
+
+  testWidgets('another sound while it opens: its button is free', (t) async {
+    final rig = Rig05f();
+    PracticeSessionController lesson() => PracticeSessionController(
+      score: PracticeScore.parse('E2 G2 A2 C3'),
+      tempo: PracticeTempo(openBpm: 80, targetBpm: 100),
+      audio: rig.audio,
+    );
+    final run = lesson(), next = lesson();
+    final listen = ReferenceListenController();
+    final m = StageMetronome(listen, () => null)..attach(run);
+    // A refusal belongs to the lesson that was tried.
+    m.toggle();
+    await t.pump();
+    expect(m.failed, isTrue);
+    m.attach(next);
+    expect(m.failed, isFalse);
+
+    final port = _LoopPort(PracticeAudioLease(port: FakePracticeAudioPort()));
+    final gate = Completer<({Float32List samples, int sampleRate})>();
+    unawaited(listen.playClip(port, () => gate.future, tag: metronomeTag));
+    expect(m.on, isTrue);
+    var told = 0;
+    m.addListener(() => told++);
+    unawaited(listen.playClip(port, () => gate.future, tag: 'line'));
+    expect(m.on, isFalse);
+    expect(told, greaterThan(0));
+    await listen.stop();
+    m.dispose();
+    listen.dispose();
+    run.dispose();
+    next.dispose();
     await t.runAsync(rig.audio.dispose);
   });
 
