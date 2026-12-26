@@ -199,8 +199,8 @@ double foldedCents(double midi, int note) {
 /// The voice breaks off on one pitch and is on another, four half steps away or
 /// more, within [_crackGap]: what is read in between, or not read at all, is
 /// the reading window across the break. On both sides the voice stays for a
-/// moment, so a reading that slips and comes back is no crack, and neither is
-/// an octave step (a known slip of pitch finders) or a new note after a breath.
+/// moment, so one or two readings that slip are no crack, and neither is an
+/// octave step (a known slip of pitch finders) or a new note after a breath.
 int voiceCracks(List<VoicePoint> curve) {
   bool stays(int from, int step) {
     final here = curve[from];
