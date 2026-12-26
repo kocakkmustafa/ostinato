@@ -559,6 +559,7 @@ class CameraSettingCard extends StatelessWidget {
     body: uiText(context, SettingsCopy.cameraBody),
     action: OutlinedButton(
       key: const Key('settings-camera-delete'),
+      style: largeText(context) ? OstinatoThemes.largeTextButton : null,
       onPressed: () => _ask(context),
       child: Text(uiText(context, SettingsCopy.cameraDelete)),
     ),
@@ -700,6 +701,7 @@ class ProgressResetSettingCard extends StatelessWidget {
           const SizedBox(height: OstinatoSpace.smPlus),
           OutlinedButton(
             key: const Key('settings-progress-reset'),
+            style: largeText(context) ? OstinatoThemes.largeTextButton : null,
             onPressed: () => _ask(context),
             child: Text(
               uiText(context, SettingsCopy.progressResetConfirm),

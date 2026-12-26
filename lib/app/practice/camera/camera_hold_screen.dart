@@ -110,7 +110,8 @@ class _CameraHoldScreenState extends State<CameraHoldScreen>
           unawaited(_open());
         }
       case AppLifecycleState.inactive:
-        break;
+        // The camera gives no reading now; the last one starts no second.
+        _frameSinceTick = false;
     }
   }
 
