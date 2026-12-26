@@ -2867,6 +2867,7 @@
 "b1870d546b32944a":"Esta revisión necesita el micrófono del propio teléfono. Desconecta los audífonos y otros dispositivos de audio y empieza de nuevo.",
 "cc340ea1d116f59a":"El micrófono se detuvo o no se pudo abrir. Empieza de nuevo.",
 "c1f8f788757ba345":"Evaluado según la afinación medida de tu piano: {v0} cents respecto de la altura estándar.",
+"f0514f595d299812":"También se elimina tu respuesta a la pregunta sobre la edad para cantar.",
 "7fa9f6a33c209bf1":"También se elimina la afinación medida de tu piano.",
 "16baa02806020228":"La copia también incluye la afinación medida de tu piano.",
 "1cbcde66a2f9fb14":"En la práctica medida, el micrófono escucha las notas que tocas y los ritmos que marcas con palmas. El audio se procesa en este dispositivo y no se envía. Lo que tocas no se graba, salvo que actives escuchar tu propia grabación; en ese caso, lo que tocas en la guitarra y tus palmas se guardan solo en el almacenamiento temporal de este dispositivo y se eliminan cuando sales de la lección o de la app, o la próxima vez que se abra la app tras un cierre inesperado. Pedimos el permiso la primera vez que algo en la app necesita el micrófono, por ejemplo el afinador o una lección medida. Sin él, igual puedes leer las lecciones y usar las autoevaluaciones.",

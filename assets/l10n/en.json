@@ -12404,6 +12404,7 @@
 "b1870d546b32944a":"This check needs the phone's own microphone. Disconnect headphones and other audio devices, then start again.",
 "cc340ea1d116f59a":"The microphone stopped or could not open. Start again.",
 "c1f8f788757ba345":"Judged by the measured pitch of your piano: {v0} cents from standard pitch.",
+"f0514f595d299812":"Your answer to the age question for singing is deleted too.",
 "7fa9f6a33c209bf1":"The measured pitch of your piano is deleted too.",
 "16baa02806020228":"The measured pitch of your piano is in the copy too.",
 "1cbcde66a2f9fb14":"In measured practice the microphone listens to the notes you play and the rhythms you clap. Audio is processed on this device and is not sent. What you play is not recorded unless you turn on listening back to your own recording; then your guitar playing and clapping is kept only in this device's temporary storage and deleted when you leave the lesson or the app, or the next time the app opens after an unexpected close. We ask for permission the first time something in the app needs the microphone, for example the tuner or a measured lesson. Without it you can still read the lessons and use the self-checks.",

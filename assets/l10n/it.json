@@ -2867,6 +2867,7 @@
 "b1870d546b32944a":"Questo controllo richiede il microfono del telefono. Scollega le cuffie e gli altri dispositivi audio, poi avvia di nuovo.",
 "cc340ea1d116f59a":"Il microfono si è fermato o non si è potuto aprire. Avvia di nuovo.",
 "c1f8f788757ba345":"Giudicato in base all'intonazione misurata del tuo pianoforte: {v0} cent rispetto all'intonazione standard.",
+"f0514f595d299812":"Viene eliminata anche la tua risposta alla domanda sull'età per il canto.",
 "7fa9f6a33c209bf1":"Viene eliminata anche l'intonazione misurata del tuo pianoforte.",
 "16baa02806020228":"La copia contiene anche l'intonazione misurata del tuo pianoforte.",
 "1cbcde66a2f9fb14":"Nella pratica misurata il microfono ascolta le note che suoni e i ritmi che batti con le mani. L'audio viene elaborato su questo dispositivo e non viene inviato. Quello che suoni non viene registrato, a meno che tu non attivi l'ascolto della tua registrazione; in quel caso quello che suoni alla chitarra e i ritmi che batti restano solo nell'archiviazione temporanea di questo dispositivo e vengono eliminati quando esci dalla lezione o dall'app, o alla successiva apertura dell'app dopo una chiusura imprevista. Chiediamo il permesso la prima volta che qualcosa nell'app ha bisogno del microfono, per esempio l'accordatore o una lezione misurata. Senza, puoi comunque leggere le lezioni e usare le autoverifiche.",

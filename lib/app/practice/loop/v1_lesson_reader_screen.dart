@@ -45,6 +45,7 @@ import 'package:ostinato_posture/ostinato_posture.dart' show PoseSource;
 import '../../test_flow/test_flow_copy.dart';
 import '../../test_flow/test_flow_screen.dart';
 import '../../test_flow/test_flow_store.dart';
+import '../../voice/ear_singing.dart';
 import '../../voice/voice_copy.dart';
 import '../../voice/voice_drill_copy.dart';
 import '../../voice/voice_drill_screen.dart';
@@ -92,6 +93,7 @@ class V1LessonReaderScreen extends StatefulWidget {
     this.wayBack,
     this.voiceScreen,
     this.voiceDrillScreen,
+    this.earSinging,
   });
 
   final V1CourseLesson lesson;
@@ -135,6 +137,10 @@ class V1LessonReaderScreen extends StatefulWidget {
   /// was passed; defaults to the real screen.
   final Future<bool?> Function(BuildContext context)? voiceDrillScreen;
 
+  /// The age answer behind the sung part of an ear lesson; defaults to the one
+  /// kept on this device. The page starts and disposes it.
+  final EarSinging Function()? earSinging;
+
   @override
   State<V1LessonReaderScreen> createState() => _V1LessonReaderScreenState();
 }
@@ -156,6 +162,31 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
       });
     }
   }
+
+  /// The age question of a sung ear lesson; null in every other lesson.
+  EarSinging? _ear;
+  String? _earAccount;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (!isSungEarLesson(_l.lesson)) return;
+    final account = AccountScope.maybeOf(context);
+    if (_ear != null && account?.currentUserId == _earAccount) return;
+    _earAccount = account?.currentUserId;
+    _ear?.dispose();
+    _ear = (widget.earSinging?.call() ?? EarSinging.of(account))
+      ..addListener(_earChanged);
+    unawaited(_ear!.start());
+  }
+
+  void _earChanged() {
+    if (mounted) setState(() {});
+  }
+
+  /// Without a yes to the age question a sung lesson is its on-screen version:
+  /// no line of the page asks for singing, and its questions finish it.
+  bool get _unsung => !(_ear?.allowed ?? true);
 
   /// What is ticked, by [_itemKeys]: the list changes when a drill closes or
   /// opens again while the page is shown (O2-143).
@@ -374,7 +405,7 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
 
   DrillPassNote get _passNote => _cameraDrill
       ? DrillPassNote.cameraLesson
-      : _drillOnly
+      : _drillOnly || _unsung
       ? DrillPassNote.lesson
       : _l.lesson.course == 'ear'
       ? DrillPassNote.singing
@@ -401,6 +432,7 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
           store: store,
           checks: widget.checks,
           wayBack: widget.wayBack,
+          singing: !_unsung,
         ),
       ),
     );
@@ -480,6 +512,7 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
   @override
   void dispose() {
     _listen.dispose();
+    _ear?.dispose();
     super.dispose();
   }
 
@@ -660,6 +693,8 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
   }
 
   UiCopy get _banner => switch (_l.availability) {
+    _ when _unsung =>
+      _hasTestFlow ? TestFlowCopy.intro : DrillCopy.bannerReadyDrillOnly,
     // Test flow and singing alternatives come before the generic banners.
     _ when _playedTest => TestFlowCopy.bannerPlayed,
     _ when _l.isOwnCheckTest => TestFlowCopy.own,
@@ -742,6 +777,13 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
       ),
     );
     final items = _items(context);
+    final goal = _withoutCamera?.goal ?? lesson.goal;
+    final points = [
+      for (final (i, point) in lesson.explanation.indexed)
+        if (!(_withoutCamera?.hide.contains(i) ?? false) &&
+            !(_unsung && speaksOfSinging(point)))
+          point,
+    ];
     return Scaffold(
       backgroundColor: palette.surface,
       body: SafeArea(
@@ -793,18 +835,24 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    // Only the tuner banner has {v0}. A value the message
-                    // does not use trips the catalog's placeholder check and
-                    // the banner falls back to English (12 locales).
-                    _banner == V1CourseCopy.bannerTuner
-                        ? uiText(
-                            context,
-                            _banner,
-                            values: {'v0': kDefaultTunerToleranceCents.round()},
-                          )
-                        : uiText(context, _banner),
-                    style: body,
+                  // In a sung ear lesson it changes with the age answer.
+                  Semantics(
+                    liveRegion: _ear != null,
+                    child: Text(
+                      // Only the tuner banner has {v0}. A value the message
+                      // does not use trips the catalog's placeholder check and
+                      // the banner falls back to English (12 locales).
+                      _banner == V1CourseCopy.bannerTuner
+                          ? uiText(
+                              context,
+                              _banner,
+                              values: {
+                                'v0': kDefaultTunerToleranceCents.round(),
+                              },
+                            )
+                          : uiText(context, _banner),
+                      style: body,
+                    ),
                   ),
                   if (_reason != null) ...[
                     const SizedBox(height: OstinatoSpace.xsPlus),
@@ -821,21 +869,23 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
                 ],
               ),
             ),
-            section(uiText(context, V1CourseCopy.readerGoal), [
-              Text(
-                (_withoutCamera?.goal ?? lesson.goal).of(context),
-                style: body,
-              ),
-            ]),
-            section(uiText(context, V1CourseCopy.readerExplanation), [
-              for (final (i, point) in lesson.explanation.indexed)
-                if (!(_withoutCamera?.hide.contains(i) ?? false))
+            if (_ear case final ear? when EarAgeCard.shows(ear)) ...[
+              const SizedBox(height: OstinatoSpace.md),
+              EarAgeCard(singing: ear),
+            ],
+            if (!(_unsung && speaksOfSinging(goal)))
+              section(uiText(context, V1CourseCopy.readerGoal), [
+                Text(goal.of(context), style: body),
+              ]),
+            if (points.isNotEmpty || !_unsung)
+              section(uiText(context, V1CourseCopy.readerExplanation), [
+                for (final point in points)
                   Padding(
                     padding: const EdgeInsets.only(bottom: OstinatoSpace.xs),
                     child: Text('• ${point.of(context)}', style: body),
                   ),
-            ]),
-            if (!_taskContradictsBanner)
+              ]),
+            if (!_taskContradictsBanner && !_unsung)
               section(uiText(context, V1CourseCopy.readerTask), [
                 if (_taskNamesClosedDrill) ...[
                   Text(
@@ -1128,6 +1178,12 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
       ),
     );
     if (_playedTest || _l.isOwnCheckTest) return [if (done) status];
+    // Its list asks how the singing went. What was done before stays done.
+    if (_unsung) {
+      return [
+        if (done) ...[const SizedBox(height: OstinatoSpace.lg), status],
+      ];
+    }
     // Passed by answers or a test: no list of ticks the learner never made.
     final passed =
         _check?.evidence == V1CheckEvidence.drillPass ||

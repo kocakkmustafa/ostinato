@@ -34,12 +34,12 @@ const _tags = <String>[
 
 const _enTitle = 'Reset lesson progress';
 const _enBody =
-    'Removes your lesson progress, self-checks, passed test parts, ear-training weak points and the camera summaries of the sitting lesson from this device. Your streak and weekly goal stay. This cannot be undone. Your account is not affected.';
+    'Removes your lesson progress, self-checks, passed test parts, ear-training weak points and the camera summaries of the sitting lesson from this device. Your streak and weekly goal stay. This cannot be undone. Your account is not affected.\n\nYour answer to the age question for singing is deleted too.';
 const _enConfirm = 'Reset progress';
 const _enFailed = 'Progress could not be reset. Try again.';
 const _trTitle = 'Ders ilerlemesini sıfırla';
 const _trBody =
-    'Ders ilerlemeni, öz-kontrollerini, geçtiğin test bölümlerini, kulak eğitimindeki zayıf noktalarını ve oturuş dersinin kamera özetlerini bu cihazdan siler. Serin ve haftalık hedefin kalır. Bu işlem geri alınamaz. Hesabın etkilenmez.';
+    'Ders ilerlemeni, öz-kontrollerini, geçtiğin test bölümlerini, kulak eğitimindeki zayıf noktalarını ve oturuş dersinin kamera özetlerini bu cihazdan siler. Serin ve haftalık hedefin kalır. Bu işlem geri alınamaz. Hesabın etkilenmez.\n\nSöyleme görevlerindeki yaş sorusuna verdiğin yanıt da silinir.';
 const _trConfirm = 'İlerlemeyi sıfırla';
 const _trFailed = 'İlerleme sıfırlanamadı. Tekrar dene.';
 

@@ -58,6 +58,7 @@ class TestFlowScreen extends StatefulWidget {
     required this.checks,
     this.runPart,
     this.wayBack,
+    this.singing = true,
   });
 
   final V1Lesson lesson;
@@ -70,6 +71,10 @@ class TestFlowScreen extends StatefulWidget {
 
   /// Opens the lessons a part names when it did not pass.
   final WayBack? wayBack;
+
+  /// False without a yes to the age question: the sung parts of an ear test
+  /// are not shown. They never decide it, and a result they have is kept.
+  final bool singing;
 
   @override
   State<TestFlowScreen> createState() => _TestFlowScreenState();
@@ -541,7 +546,10 @@ class _TestFlowScreenState extends State<TestFlowScreen> {
                     ),
                   ),
                   const SizedBox(height: OstinatoSpace.md),
-                  for (var i = 0; i < _parts.length; i++) _partTile(context, i),
+                  for (var i = 0; i < _parts.length; i++)
+                    if (widget.singing ||
+                        _parts[i].kind != V1SectionKind.selfCheck)
+                      _partTile(context, i),
                   if (next != null) ...[
                     const SizedBox(height: OstinatoSpace.md),
                     FilledButton(

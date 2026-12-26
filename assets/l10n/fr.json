@@ -2867,6 +2867,7 @@
 "b1870d546b32944a":"Cette vérification a besoin du micro du téléphone. Débranche le casque et les autres appareils audio, puis recommence.",
 "cc340ea1d116f59a":"Le micro s'est arrêté ou n'a pas pu s'ouvrir. Recommence.",
 "c1f8f788757ba345":"Jugé d'après l'accordage mesuré de ton piano : {v0} cents par rapport à la hauteur standard.",
+"f0514f595d299812":"Ta réponse à la question sur l'âge pour le chant est aussi supprimée.",
 "7fa9f6a33c209bf1":"L'accordage mesuré de ton piano est aussi supprimé.",
 "16baa02806020228":"La copie contient aussi l'accordage mesuré de ton piano.",
 "1cbcde66a2f9fb14":"Pendant l'entraînement mesuré, le micro écoute les notes que tu joues et les rythmes que tu frappes. L'audio est traité sur cet appareil et n'est pas envoyé. Ce que tu joues n'est pas enregistré, sauf si tu actives l'écoute de ton propre enregistrement ; ton jeu à la guitare et tes frappes de mains restent alors uniquement dans le stockage temporaire de cet appareil et sont supprimés quand tu quittes la leçon ou l'appli, ou à la prochaine ouverture de l'appli après une fermeture inattendue. Nous demandons l'autorisation la première fois qu'une fonction de l'appli a besoin du micro, par exemple l'accordeur ou une leçon mesurée. Sans elle, tu peux quand même lire les leçons et utiliser les auto-vérifications.",
