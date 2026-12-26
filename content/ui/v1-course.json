@@ -217,11 +217,6 @@
       "tr": "Referans"
     },
     {
-      "id": "readerReferenceSoon",
-      "en": "Reference playback to compare with is not in this build yet. Use the task and the checklist.",
-      "tr": "Karşılaştırma için referans çalma bu sürümde henüz yok. Görevi ve kontrol listesini kullan."
-    },
-    {
       "id": "readerTickAll",
       "en": "Tick every item to mark the lesson done.",
       "tr": "Dersi yapıldı olarak işaretlemek için her maddeyi işaretle."

@@ -50,7 +50,7 @@
   "selfCheck": [
     { "en": "My finger touched the string right above the fret wire without pressing.", "tr": "Parmağım teli perde telinin tam üstünde, bastırmadan tuttu." },
     { "en": "Each harmonic rang for about a second.", "tr": "Her flajolet yaklaşık bir saniye çaldı." },
-    { "en": "Each harmonic sounded clear and bell-like, as in the reference.", "tr": "Her flajolet referanstaki gibi net ve çan gibi duyuldu." }
+    { "en": "Each harmonic sounded clear and bell-like.", "tr": "Her flajolet net ve çan gibi duyuldu." }
   ],
   "commonErrors": [
     {

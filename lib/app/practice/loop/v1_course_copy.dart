@@ -164,10 +164,6 @@ abstract final class V1CourseCopy {
     'Tempo ♩={v0} → ♩={v1}',
   );
   static const UiCopy readerReference = ('Reference', 'Referans');
-  static const UiCopy readerReferenceSoon = (
-    'Reference playback to compare with is not in this build yet. Use the task and the checklist.',
-    'Karşılaştırma için referans çalma bu sürümde henüz yok. Görevi ve kontrol listesini kullan.',
-  );
   static const UiCopy readerTickAll = (
     'Tick every item to mark the lesson done.',
     'Dersi yapıldı olarak işaretlemek için her maddeyi işaretle.',
@@ -410,7 +406,6 @@ abstract final class V1CourseCopy {
     readerTask,
     readerTempo,
     readerReference,
-    readerReferenceSoon,
     readerTickAll,
     readerMarkDone,
     readerDoneSelf,

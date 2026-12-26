@@ -30,6 +30,8 @@ const _allowed = {
   'at', 'index', 'passed',
   // O2-085-T2: the real attempts, note counts only.
   'bests', 'criteria', 'bpm', 'correct', 'different', 'unheard',
+  // O2-164: how far the piano is from standard pitch, in cents.
+  'pianoTuning', 'cents', 'keyCents', 'measuredAt',
 };
 
 V1PracticeRecord _practice(String id, {bool completed = true}) =>

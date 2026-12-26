@@ -78,8 +78,8 @@
     }
   ],
   "adaptation": {
-    "en": "If the microphone keeps showing \"Couldn't hear\", connect a MIDI keyboard and run the check with MIDI.",
-    "tr": "Mikrofon sürekli \"Duyamadım\" gösteriyorsa bir MIDI klavye bağla ve kontrolü MIDI ile yap."
+    "en": "If the microphone keeps showing \"Couldn't hear\", connect a MIDI keyboard. It sends exact notes, so it does not need this check.",
+    "tr": "Mikrofon sürekli \"Duyamadım\" gösteriyorsa bir MIDI klavye bağla. Notaları kesin gönderir; bu kontrole ihtiyacı yoktur."
   },
   "minutes": 8,
   "expertPending": true

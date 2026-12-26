@@ -7,6 +7,7 @@ import 'package:path_provider/path_provider.dart';
 import '../../account_data_directory.dart';
 import '../../account_data_operations.dart';
 import '../../midi/keyboard_offset.dart';
+import '../../piano/piano_tuning.dart';
 import 'latency_calibration.dart';
 
 /// F4.2 — results of the setup wizard, kept on this device only
@@ -82,6 +83,7 @@ final class SetupProfile {
     this.tuningStep,
     this.latency = const {},
     this.keyboardOffsets = const {},
+    this.pianoTuning,
     this.lastRoute,
   });
 
@@ -94,6 +96,9 @@ final class SetupProfile {
 
   /// O2-162: by `keyboardOffsetKey` (connection, output, name or model).
   final Map<String, KeyboardOffset> keyboardOffsets;
+
+  /// O2-164: how far the piano is from standard pitch; null = not measured.
+  final PianoTuning? pianoTuning;
 
   /// Route of the latest measured capture (calibration or practice), so the
   /// practice screen can say before starting whether timing will be shown.
@@ -117,6 +122,7 @@ final class SetupProfile {
     SetupStepRecord? tuningStep,
     Map<CalibrationRoute, RouteLatency>? latency,
     Map<String, KeyboardOffset>? keyboardOffsets,
+    PianoTuning? Function()? pianoTuning,
     CalibrationRoute? lastRoute,
   }) => SetupProfile(
     placement: placement ?? this.placement,
@@ -126,6 +132,7 @@ final class SetupProfile {
     tuningStep: tuningStep ?? this.tuningStep,
     latency: latency ?? this.latency,
     keyboardOffsets: keyboardOffsets ?? this.keyboardOffsets,
+    pianoTuning: pianoTuning == null ? this.pianoTuning : pianoTuning(),
     lastRoute: lastRoute ?? this.lastRoute,
   );
 
@@ -134,6 +141,10 @@ final class SetupProfile {
 
   SetupProfile withKeyboardOffset(String key, KeyboardOffset value) =>
       copyWith(keyboardOffsets: {...keyboardOffsets, key: value});
+
+  /// Null deletes it.
+  SetupProfile withPianoTuning(PianoTuning? value) =>
+      copyWith(pianoTuning: () => value);
 
   Map<String, Object?> toJson() => {
     'schemaVersion': 1,
@@ -147,6 +158,7 @@ final class SetupProfile {
       'keyboardOffsets': {
         for (final e in keyboardOffsets.entries) e.key: e.value.toJson(),
       },
+    'pianoTuning': ?pianoTuning?.toJson(),
     'lastRoute': lastRoute?.name,
   };
 
@@ -180,6 +192,7 @@ final class SetupProfile {
           for (final e in keyboards.entries)
             e.key as String: ?KeyboardOffset.tryParse(e.value),
       },
+      pianoTuning: PianoTuning.tryParse(json['pianoTuning']),
       lastRoute: routes[json['lastRoute']],
     );
   }
@@ -265,6 +278,13 @@ final class FileSetupProfileStore implements SetupProfileStore {
     } on TypeError {
       return SetupProfile.empty;
     }
+  }
+
+  /// O2-164: the reset of the lesson progress. Writes nothing where nothing was
+  /// measured.
+  Future<void> forgetPianoTuning() async {
+    if ((await load()).pianoTuning == null) return;
+    await update((p) => p.withPianoTuning(null));
   }
 
   @override

@@ -32,6 +32,8 @@ content/ui/parental-consent.json 6
 
 content/ui/piano-task.json 71
 
+content/ui/piano-tuning.json 28
+
 content/ui/practice-display.json 9
 
 content/ui/practice-pause.json 3
@@ -58,7 +60,7 @@ content/ui/tuner.json 68
 
 content/ui/usage-events.json 3
 
-content/ui/v1-course.json 83
+content/ui/v1-course.json 82
 
 content/ui/v1-home.json 23
 
@@ -714,7 +716,7 @@ content/v1/gtr/gtr-s4-m19a-14.json 19
 
 content/v1/gtr/gtr-s4-m19a-15.json 15
 
-content/v1/gtr/gtr-s4-m19a-16.json 14
+content/v1/gtr/gtr-s4-m19a-16.json 13
 
 content/v1/gtr/gtr-s4-m19a-17.json 14
 
@@ -2379,6 +2381,8 @@ afd601892db282ac
 b06846a94f191bdc
 
 b0b2bffbfa315c21
+
+b1482151ee63b73f
 
 b17b63ccf42baffe
 

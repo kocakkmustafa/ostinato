@@ -126,23 +126,35 @@ final class PianoRig {
       settingsOpened++;
       return true;
     },
-    micSession: (line, task, audio) => PracticeSessionController(
-      score: line.score,
-      tempo: PracticeTempo(
-        openBpm: task.tempo?.open ?? 60,
-        targetBpm: task.tempo?.target ?? 60,
-      ),
-      audio: audio,
-      freeTempo: task.tempo == null,
-      environment: phone.environment,
-      localClockUs: () => heardUs,
-      analyzer: (_) async {
-        final i = asked++;
-        return i < answers.length
-            ? answers[i]
-            : const NoteJudgement(PracticeMark.correct);
-      },
+    micSession: (line, task, audio, tuning) {
+      tunings.add(tuning?.cents);
+      return _session(line, task, audio);
+    },
+  );
+
+  /// The offset each microphone session was made with; null = standard pitch.
+  final tunings = <double?>[];
+
+  PracticeSessionController _session(
+    SingleKeyLine line,
+    PianoTask task,
+    AudioInputController audio,
+  ) => PracticeSessionController(
+    score: line.score,
+    tempo: PracticeTempo(
+      openBpm: task.tempo?.open ?? 60,
+      targetBpm: task.tempo?.target ?? 60,
     ),
+    audio: audio,
+    freeTempo: task.tempo == null,
+    environment: phone.environment,
+    localClockUs: () => heardUs,
+    analyzer: (_) async {
+      final i = asked++;
+      return i < answers.length
+          ? answers[i]
+          : const NoteJudgement(PracticeMark.correct);
+    },
   );
 
   late final PianoKeyRun run = PianoKeyRun(

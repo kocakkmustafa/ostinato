@@ -26,6 +26,7 @@ import 'package:permission_handler/permission_handler.dart';
 
 import 'support/localized_widget_ready.dart';
 import 'support/piano_rig.dart';
+import 'support/piano_tuning_rig.dart';
 
 Finder _key(String name) => find.byKey(Key(name));
 String _text(WidgetTester t, String key) => t.widget<Text>(_key(key)).data!;
@@ -517,6 +518,30 @@ void main() {
     }
   });
 
+  testWidgets('a measured piano: each run gets its value and says so', (
+    t,
+  ) async {
+    final rig = PianoRig(single(), keyboard: false);
+    await rig.phone.store.update((p) => p.withPianoTuning(measuredTuning(-12)));
+    await _open(t, rig);
+    await _tap(t, 'piano-start');
+    expect(rig.tunings, [-12]);
+    await _listenThrough(t, rig);
+    expect(
+      _text(t, 'piano-judged-by-tuning'),
+      'Judged by the measured pitch of your piano: '
+      '−12 cents from standard pitch.',
+    );
+    // Deleted meanwhile: the next run is judged by standard pitch.
+    await rig.phone.store.update((p) => p.withPianoTuning(null));
+    await _tap(t, 'piano-start');
+    expect(rig.tunings, [-12, null]);
+    await _listenThrough(t, rig);
+    expect(_key('piano-result'), findsOneWidget);
+    expect(_key('piano-judged-by-tuning'), findsNothing);
+    await _close(t, rig);
+  });
+
   testWidgets('the lesson opens the page; ticking it off stays the person\'s', (
     t,
   ) async {
@@ -536,7 +561,7 @@ void main() {
     await _settle(t);
     expect(find.text(PianoCopy.banner.$1), findsOneWidget);
     expect(find.text(V1CourseCopy.reasonPiano.$1), findsNothing);
-    expect(find.text(V1CourseCopy.readerReferenceSoon.$1), findsNothing);
+    expect(_key('v1-reader-reference'), findsNothing);
     expect(_key('v1-reader-mark-done'), findsOneWidget);
     await t.tap(_key('v1-reader-piano'));
     await _settle(t);

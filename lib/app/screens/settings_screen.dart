@@ -32,6 +32,7 @@ import '../practice/display/practice_display_preferences.dart';
 import '../practice/own_recording/own_recording_copy.dart';
 import '../practice/setup/mic_health_copy.dart';
 import '../practice/setup/mic_health_screen.dart';
+import '../practice/setup/setup_profile_store.dart';
 import '../practice/own_recording/own_recording_preference.dart';
 import '../device_accuracy_copy.dart';
 import '../session_store.dart';
@@ -601,6 +602,10 @@ class ProgressResetSettingCard extends StatelessWidget {
       accountUserId: accountUserId,
       directoryProvider: directoryProvider,
     ).reset();
+    // O2-164: how far the piano is from standard pitch, one value per phone.
+    await FileSetupProfileStore(
+      directoryProvider: directoryProvider,
+    ).forgetPianoTuning();
     // O2-155: the own pitches and range go too; a running rest stays.
     await VoiceStore(
       accountUserId: accountUserId,
@@ -624,12 +629,12 @@ class ProgressResetSettingCard extends StatelessWidget {
         scrollable: true,
         title: Text(uiText(dialog, SettingsCopy.progressResetTitle)),
         content: Text(
-          uiText(
-            dialog,
+          [
             everywhere
                 ? OpeningCopy.resetEverywhere()
                 : OpeningCopy.progressReset(),
-          ),
+            ?OpeningCopy.resetPianoToo(),
+          ].map((line) => uiText(dialog, line)).join('\n\n'),
           key: const Key('progress-reset-body'),
         ),
         actions: <Widget>[

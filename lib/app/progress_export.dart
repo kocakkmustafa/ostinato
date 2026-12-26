@@ -1,7 +1,9 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'piano/piano_tuning.dart';
 import 'practice/loop/practice_progress_store.dart';
+import 'practice/setup/setup_profile_store.dart';
 import 'test_flow/test_flow_store.dart';
 
 /// The three stores a [ProgressExport] of one account is read from. The caller
@@ -26,11 +28,15 @@ final class ProgressExportStores {
          directoryProvider: directoryProvider,
          now: now,
        ),
+       _device = FileSetupProfileStore(directoryProvider: directoryProvider),
        _now = now ?? DateTime.now;
 
   final V1PracticeProgressStore practice;
   final V1LessonCheckStore checks;
   final TestFlowStore testParts;
+
+  /// O2-164: of this phone, not of the account.
+  final SetupProfileStore _device;
   final DateTime Function() _now;
 
   /// A newer app's file throws [NewerSchemaFile]: a copy without it would
@@ -40,6 +46,7 @@ final class ProgressExportStores {
     practice: await practice.loadForExport(),
     checks: await checks.loadForExport(),
     testParts: await testParts.loadAll(),
+    pianoTuning: (await _device.load()).pianoTuning,
   );
 }
 
@@ -64,6 +71,7 @@ final class ProgressExport {
     this.practice = const {},
     this.checks = const {},
     this.testParts = const {},
+    this.pianoTuning,
   });
 
   static const String schema = 'ostinato.progress-export';
@@ -110,7 +118,15 @@ final class ProgressExport {
   final Map<String, V1LessonCheck> checks;
   final Map<String, Map<int, TestSectionResult>> testParts;
 
-  bool get isEmpty => practice.isEmpty && checks.isEmpty && testParts.isEmpty;
+  /// O2-164: how far this phone's piano is from standard pitch; left out of the
+  /// text when it was not measured.
+  final PianoTuning? pianoTuning;
+
+  bool get isEmpty =>
+      practice.isEmpty &&
+      checks.isEmpty &&
+      testParts.isEmpty &&
+      pianoTuning == null;
 
   /// Reads the progress of [accountUserId] (null = this device's local
   /// account); see [ProgressExportStores.read].
@@ -149,7 +165,8 @@ final class ProgressExport {
         '"createdAt": ${jsonEncode(createdAt.toUtc().toIso8601String())},\n'
         '"practice": ${_lines(practiceRows)},\n'
         '"checks": ${_lines(checkRows)},\n'
-        '"testParts": ${_lines(partRows)}\n'
+        '"testParts": ${_lines(partRows)}'
+        '${pianoTuning == null ? '' : ',\n"pianoTuning": ${jsonEncode(_tuning)}'}\n'
         '}\n';
   }
 
@@ -189,8 +206,14 @@ final class ProgressExport {
           _checkedId(row['lessonId']): V1LessonCheck.fromJson(row),
       },
       testParts: parts,
+      pianoTuning: PianoTuning.tryParse(json['pianoTuning']),
     );
   }
+
+  Map<String, Object?> get _tuning => {
+    for (final MapEntry(:key, :value) in pianoTuning!.toJson().entries)
+      key: _exact(key, value),
+  };
 
   static String _checkedId(Object? id) => id is String && _lessonId.hasMatch(id)
       ? id

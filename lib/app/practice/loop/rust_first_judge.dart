@@ -62,6 +62,9 @@ final class RustFirstJudge {
 
   /// A [NoteAnalyzer]. An error of the Dart judge itself is not hidden.
   Future<NoteJudgement> analyze(NoteJudgeRequest r) async {
+    // O2-164: the Rust judge knows standard pitch only. A piano with an offset
+    // of its own is Dart's, and that is no failure of the bridge.
+    if (r.config.tuningOffsetCents != 0) return _dart(r);
     if (!_closed) {
       try {
         final a = await _rust(

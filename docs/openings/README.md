@@ -30,6 +30,6 @@ The lesson files are not in the package while the courses are closed. Together w
 - `pubspec.yaml`: `content/v1/voc/` or `content/v1/pno/`, and the 12 files `assets/l10n/<language>.voc.json` or `.pno.json` beside the ones of the open courses, with the same transformer.
 - `voc` or `pno` in `SHIPPED` of `tool/split_l10n_courses.py`, then `python3 tool/split_l10n_courses.py`, `python3 tool/count_lessons.py`, and the tests that name exactly the two open courses: `two_courses_only_test`, `v1_paywall_test`, `v1_store_scope_test`, `l10n_course_files_test`, `o2_166_old_progress_test`.
 - The piano course and the keyboard by cable and by Bluetooth (`ostinatoMidiKeyboardAvailable`, `ostinatoMidiBluetoothAvailable`) open together, never one without the others: the piano lessons say that a connected keyboard can be used, and no other lesson takes one. `test/openings_test.dart` holds this.
-- `pno-s1-m01-06` (microphone and piano check) promises that the app measures and keeps the tuning offset of the piano. No code does that. Build it, or rewrite the lesson, before the piano course opens.
+- `pno-s1-m01-06` (microphone and piano check) measures and keeps the tuning offset of the piano (`lib/app/piano/piano_tuning_screen.dart`). Its limits and what was measured stand in `docs/piano/TUNING-CHECK-LIMITS.md` and `TUNING-CHECK-RESULTS.md`; no real piano and no phone was tried.
 
 If a course gains or loses a lesson before it opens, `test/openings_test.dart` turns red until the numbers in the waiting store texts follow.
