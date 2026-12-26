@@ -34,7 +34,7 @@ Common read-only first checks for every type:
 
 ### 3.1 Purchase verification failing
 - Shows up: users report "paid but no access" or the membership page shows a failure; store reviews mention it. The app's single purchase listener marks the update `failed`, leaves the store event unacknowledged and retries (`lib/app/membership_purchase_hub.dart`: header comment, and the outcome with `failed: true`).
-- Server answers (`core:supabase/functions/motion-verify-purchase/index.ts`): 503 `server_unavailable` when the project address or one of the two Supabase keys is missing (`:101-106`, see 3.11); 503 `store_not_configured` or `store_unavailable` from the store check (`:153-160`); 403 `purchase_not_verified` when no claim matches the product (`:164-166`), and for a store test purchase on an ordinary account; 409 `purchase_account_conflict`; 503 `verification_write_failed`; a per-user limit of 30 calls per 600 s (`core:supabase/functions/_shared/motion_edge_rate_limit.ts`).
+- Server answers (`core:supabase/functions/motion-verify-purchase/index.ts`): 503 `server_unavailable` when the project address or one of the two Supabase keys is missing (`:101-106`, see 3.11); 503 `store_not_configured` or `store_unavailable` from the store check (`:153-160`); 403 `purchase_not_verified` when no claim matches the product (`:164-166`), and for a store test purchase on an ordinary account; 409 `purchase_account_conflict` (the purchase belongs to another account); 409 `purchase_restore_required` (the account that bought it was deleted: the person taps "Restore purchases"); 409 `purchase_age_required` (only while the age switch is on: the account has no age answer yet); 503 `verification_write_failed`; 429 `rate_limited`, a per-user limit of 30 calls per 600 s (`core:supabase/functions/_shared/motion_edge_rate_limit.ts`).
 - Which function: `motion-verify-purchase` checks and writes the purchase; `motion-check-membership` says whether the account has access. "Paid, no access" can come from either.
 - First checks: CI state and recent merges (above); the set of Apple and Google names the function needs (`docs/operations/PROD-CONFIG-INVENTORY.md` section 2) against the Supabase secrets panel (founder); whether Apple or Google status pages show an outage (founder, browser).
 - Containment: if a new app build caused it, the founder halts the phased release (3.3). If a server change caused it, put the earlier function up again: section 3.10. There is no remote switch that turns purchases off without an app release: does not exist yet (the paid flag `ostinatoPaidFeaturesAvailable` is a build constant, `lib/app/ostinato_release_policy.dart:7`).
@@ -63,8 +63,8 @@ Common read-only first checks for every type:
 - Shows up: a function returns 503 or wrong data right after a migration; local `migrations-check` differs from live; RLS errors.
 - Rule: migrations are forward only; there is no down file (`core:docs/88-MIGRATION-ILERI-DUZELTME.md`, "Politika" 1-2). The fix is a new, larger-stamped migration. Live apply order: local run, CI green, merge, then the migration, then the function that needs it, both by section 3.10.
 - First checks: the note for the migration in `core:docs/migration-geri-donus-notlari.v1.json` (field `veri_kaybi_riski`: 14 of 26 files say `var`); `git log -- supabase/migrations` in core.
-- Containment: take the dependent function out of the way first, without touching the migration (`core:docs/88` "Bozuk migration canlıdayken"). The three functions with a switch (3.11) go off when the founder removes their setting; any other one goes back to its earlier source (3.10). No tool of ours deletes or pauses a function. Dropping a table, column or data needs a separate founder decision.
-- Fix path: write the forward-fix migration; it must pass the backward-compatibility gate or follow its decision path (`core:docs/85-GERIYE-UYUM-KAPISI.md`); prove it on the local stack (`core:docs/90` section 3). Restore from backup only for data loss: `core:docs/89-YEDEK-POLITIKASI.md` (logical dump of `public` plus `auth.users`, rehearsed locally on 2026-12-13; a live restore has never been rehearsed). The provider's daily backups were seen in the panel on 2026-12-22: eight, all complete. **Never pause the live project as a stop:** by the provider's announcement a restored project comes back without the old keys, and functions that know only those (3.11) would stop working.
+- Containment: take the dependent function out of the way first, without touching the migration (`core:docs/88` "Bozuk migration canlıdayken"). The three functions with a switch (3.11) go off when the founder removes their setting (for the alarm he first deletes the GitHub variable `HEALTH_ALARM_WATCH` in the core repo, otherwise the outside watch reports the switched-off alarm as a fault); any other one goes back to its earlier source (3.10). No tool of ours deletes or pauses a function. Dropping a table, column or data needs a separate founder decision.
+- Fix path: write the forward-fix migration; it must pass the backward-compatibility gate or follow its decision path (`core:docs/85-GERIYE-UYUM-KAPISI.md`); prove it on the local stack (`core:docs/90` section 3). Restore from backup only for data loss: `core:docs/89-YEDEK-POLITIKASI.md` (logical dump of `public` plus `auth.users`, rehearsed locally on 2026-12-13; a live restore has never been rehearsed). The provider's daily backups were seen in the panel on 2026-12-22: eight, all complete (internal record). **Never pause the live project as a stop:** by the provider's announcement a restored project comes back without the old keys, and functions that know only those (3.11) would stop working.
 - Tell users: only if data was lost or sign-in was down; the founder writes it.
 - Record: migration name, what broke, fix migration name, whether data was lost.
 
@@ -80,7 +80,7 @@ Common read-only first checks for every type:
 ### 3.6 Leaked secret
 - Shows up: the secret scan fails (gitleaks job in `.github/workflows/security.yml`), a provider warning, or someone reports a value in the public repo or in a log.
 - Containment (founder): rotate the secret at its provider first, then update the holder: Supabase function secret, GitHub secret, or the local signing file. Which names exist: `docs/operations/PROD-CONFIG-INVENTORY.md`. A session never rotates and never reads the value.
-- Supabase's own keys: first the new key, then the functions put up again and read back, the old key last. A key that a function still uses is not deleted (3.11).
+- Supabase's own keys: the functions take the entry named `default` of the new lists first, then the old name, and any other entry only when neither exists (3.11). A new key made under another name is therefore not used while `default` or the old key is there. So for the secret key: make the new one, STOP, and let a session read which key is in use and prepare the order; the leaked one is deleted last, and the functions are read back signed in, before and after. **The publishable or `anon` key that a published build carries is never deleted or switched off:** it stands in the package, every installed app would lose sign-in and membership until it is updated. It is public by design, so its being seen is not a leak.
 - A session may: find where the value appears (`git log -S` on a pattern the founder supplies, without printing it), write only `file:line` in the note, and prepare the pull request that removes the use. Removing a value from public history is not done by a lane; the secret is treated as burned after rotation.
 - Fix path: for the Android signing key, replacing an upload key is a store-side procedure (founder, Play Console; not verified here).
 - Tell users: only if user data was reachable; the founder decides.
@@ -105,9 +105,14 @@ A short note in the internal record (not in this public repo if it names a perso
 ### 3.10 Putting a server function up, or back
 Tool: `core:tools/live_update/live_update.py`, explained in `core:docs/96-CANLI-GUNCELLEME.md`. So far it has only run against a made-up provider; its first real run is on the trial project (section 4). Who does what: section 1.
 
-1. Founder: the dated word, and an access key limited to the live project, entered by him in the Mac's keychain (`core:docs/96`, "What it needs"). The key is deleted after every use, so a new one is needed each time: about 5 minutes.
-2. Session: a clean checkout of core `main` (the tool is taken from it) and a clean checkout of the source that goes up. **For a way back that is the commit that was live before the change;** the record of the last deployment names it (3.9). Not recorded: STOP, do not guess.
-3. Session, in an open Terminal window. `MOTION_LIVE_REF` is the project that is changed, `MOTION_LIVE_OTHER_REF` the one that must not be touched:
+1. Founder: the dated word, and an access key limited to the live project (permissions: `core:docs/96`, "What it needs"). He enters it in the Mac's keychain himself with the line below; it asks for the key and does not show it. The key is deleted after every use, so a new one is needed each time: about 5 minutes. He also reads out the two project refs (dashboard, project settings, General); they stand in no repository.
+
+```
+security add-generic-password -U -a motion-live-update -s yula-motion-live-update -w
+```
+
+2. Session: a clean checkout of core `main` (the tool is taken from it) and a clean checkout of the source that goes up. **For a way back that is the commit that was live before the change;** the record of the last deployment names it (3.9). If the record names another commit as the way back, that one wins. Not recorded: STOP, do not guess.
+3. Session, in an open Terminal window; steps 3 to 5 stay in this one window. `python3 --version` says 3.12 or newer. `MOTION_LIVE_REF` is the project that is changed, `MOTION_LIVE_OTHER_REF` the one that must not be touched:
 
 ```
 export MOTION_LIVE_REF=<live ref> MOTION_LIVE_OTHER_REF=<trial ref>
@@ -121,15 +126,22 @@ python3 tools/live_update/live_update.py functions <name ...> --root <checkout o
 5. Session, read back: `check` shows a version one higher; then for each name
 
 ```
-curl -s -o /dev/null -w '%{http_code}\n' -X POST -H 'Content-Type: application/json' -d '{}' https://$MOTION_LIVE_REF.supabase.co/functions/v1/<name>
+curl -s -w '\n%{http_code}\n' -X POST -H 'Content-Type: application/json' -d '{}' https://$MOTION_LIVE_REF.supabase.co/functions/v1/<name>
 ```
 
-   The right answers stand in the table of 3.11. They show that the function is there, not that it works: one look on a phone belongs to it (signed in, membership page).
+   The right answers stand in the table of 3.11. They show that the function is there, not that it works: a 401 comes from the gateway, before the function and its keys are reached. Only the look on a phone tests the keys (signed in, membership page).
 6. Founder deletes the access key. Session writes the record (3.9) with source commit and versions before and after.
 
-Several functions go up in the order in which they are named. All five that touch purchases and accounts go back in this order: `motion-verify-purchase`, `motion-check-membership`, `motion-store-notifications`, `motion-offer-eligibility`, `motion-delete-account`. `motion-parental-consent` always goes alone. "FAILED" or no answer in the middle: do not repeat; `check` says which are in.
+Several functions go up in the order in which they are named. All five that touch purchases and accounts go back in this order: `motion-verify-purchase`, `motion-check-membership`, `motion-store-notifications`, `motion-offer-eligibility`, `motion-delete-account`. `motion-parental-consent` always goes alone. "FAILED" or no answer in the middle: `check`, compare the versions with those before, then the same command with only the names that are not in yet.
 
-Migrations go up with `migrations` in place of `functions ...`; there is no way back for them (3.4).
+Migrations go up from the checkout of the tool itself, without `--root`; there is no way back for them (3.4):
+
+```
+python3 tools/live_update/live_update.py migrations
+python3 tools/live_update/live_update.py migrations --go
+```
+
+"FAILED" or no answer there: wait 3 minutes, `check`, then the same command. A file that failed left nothing; the command goes on from it.
 
 ### 3.11 The nine functions and their keys
 
@@ -139,13 +151,13 @@ Migrations go up with `migrations` in place of `functions ...`; there is no way 
 | `motion-check-membership` | says whether the account has access | yes | 401 | none |
 | `motion-offer-eligibility` | says whether an Apple offer may be shown | yes | 401 | none |
 | `motion-delete-account` | deletes the account | yes | 401 | none |
-| `motion-store-notifications` | takes the stores' messages | no | 404 | none |
-| `motion-parental-consent` | parent's approval | no | 400 | in the app only |
+| `motion-store-notifications` | takes the stores' messages | no | 404 with `not_found` | none |
+| `motion-parental-consent` | parent's approval | no | 400 with `invalid_action` | in the app only |
 | `motion-ostinato-progress` | progress on several phones | yes | 401 | `MOTION_OSTINATO_PROGRESS_MODE` |
-| `motion-observe` | crash and usage counts | no | 503 while off | `MOTION_OBSERVE_MODE` |
-| `motion-health-alarm` | the alarm | no | 503 while off | `MOTION_HEALTH_ALARM_MODE` |
+| `motion-observe` | crash and usage counts | no | 503 while off, 400 when on | `MOTION_OBSERVE_MODE` |
+| `motion-health-alarm` | the alarm | no | 503 while off, 401 when on | `MOTION_HEALTH_ALARM_MODE` |
 
-The first six are live (panel reading of 2026-12-22). The last three reach the live project with the server update of 2.0; until then they do not exist there.
+The first six are live (panel reading of 2026-12-22, internal record). The last three reach the live project with the server update of 2.0; until then they do not exist there.
 
 Keys: on core `main` all nine take Supabase's new key lists first (`SUPABASE_SECRET_KEYS`, `SUPABASE_PUBLISHABLE_KEYS`, entry `default`) and the old names (`SUPABASE_SERVICE_ROLE_KEY`, `SUPABASE_ANON_KEY`) if there is none (`core:supabase/functions/_shared/motion_api_keys.ts`). A source without that file knows only the old names: `test -f <checkout>/supabase/functions/_shared/motion_api_keys.ts && echo new` prints nothing for it. **Going back to such a source works only in a project whose old keys are still on;** the founder looks (project settings, API Keys) before he types `UPDATE`.
 
@@ -155,7 +167,7 @@ Keys: on core `main` all nine take Supabase's new key lists first (`SUPABASE_SEC
 |---|---|---|
 | Crash sending is off | Store panels are the only crash numbers; a startup failure is reported nowhere | `lib/app/crash_report/crash_report_release.dart` (switch `ostinatoCrashReportSenderConfigured` closed) |
 | The alarm is built but off | An outage is found when a user tells someone. The alarm function and the outside watch stand in core, both switched off and never tried on a hosted project | `core:docs/94-SAGLIK-ALARMI.md`, `core:.github/workflows/health-alarm.yml` |
-| The trial project is not in use yet | A second hosted project exists since 2026-12-22, apart from live, for made-up accounts only. Until our tables and functions are installed there, only the local stack can show a fault | `core:docs/93-DENEME-PROJESI-KURULUMU.md`, `core:docs/80-YEREL-SUPABASE.md` |
+| The trial project is not in use yet | A second hosted project exists since 2026-12-22 (internal record), apart from live, for made-up accounts only. Until our tables and functions are installed there, only the local stack can show a fault | `core:docs/93-DENEME-PROJESI-KURULUMU.md`, `core:docs/80-YEREL-SUPABASE.md` |
 | No on-call | Nobody reacts outside a session the founder starts | team shape (one founder plus AI sessions) |
 | No remote kill switch for paid features or consent | Containment of a bad build is a store action plus a new build | `ostinatoParentalConsentEnabled` and the paid features in `lib/app/ostinato_release_policy.dart` (build constants) |
 | No function-failure log in verify-purchase | The store-check `catch` returns an error code and writes no log line, so the dashboard shows only response codes | `core:supabase/functions/motion-verify-purchase/index.ts:153-160` (no `console` call in this file or in `_shared/motion_store_provider.ts`) |

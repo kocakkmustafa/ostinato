@@ -66,6 +66,10 @@ Measurable only where a source exists. Thresholds are the founder's: he writes t
 | ANR rate (Android) worse than the baseline | Play vitals | `<founder: how much worse>` |
 | Rating or review pattern shows a new defect | store reviews | judgement of the founder; no number is measurable |
 | Purchase or sign-in broken | no measurement exists (section 4); only user reports and manual dashboard counts | any credible report of "paid, no access" or "cannot sign in" on the new build halts; this rule needs no measurement |
+| Personal data of a user seen by somebody else (a leak) | user or provider report, a log or a record we read | the first credible case halts; the founder confirms this rule before stage A |
+| A person sees another person's account, membership or practice | user report | the first credible case halts; as above |
+| A wrong charge: charged without a purchase, twice, or another amount than shown | user report, order list in the store panel (founder) | the first credible case halts; as above |
+| A child's account opened without the parent's approval | user report, the monthly count of accounts without approval | the first credible case halts; as above |
 | Wrong or unsafe lesson content found | user report | halts widening until the fix path in `docs/operations/INCIDENT-RUNBOOK.md` 3.7 is decided |
 
 Missing measurements, stated plainly: in-app crash counts, purchase-verification error counts, sign-in error counts and backend uptime. Each is unmeasurable until the matching tool exists (crash sending approved and enabled; a log line in the verify-purchase failure path; an uptime check). This plan does not pretend otherwise.
