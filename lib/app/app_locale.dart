@@ -149,22 +149,6 @@ const Map<String, String> _turkishCatalogNames = <String, String>{
 };
 
 // Release display copy; the historical reference dataset stays unchanged.
-const Map<String, String> _englishDisciplineBlurbs = <String, String>{
-  'voice':
-      'Voice posture references and written lessons. Camera assessment and posture scoring are unavailable. These posture lessons do not use the microphone.',
-  'piano':
-      'Piano posture references and written lessons. Camera assessment and posture scoring are unavailable. These posture lessons do not measure your notes or their timing.',
-};
-
-const Map<String, String> _turkishDisciplineBlurbs = <String, String>{
-  'guitar':
-      'Gitar duruş referansları ve yazılı dersler. Bu duruş sayfalarında kamera da mikrofon da açılmaz.',
-  'voice':
-      'Şan duruş referansları ve yazılı dersler. Kamera değerlendirmesi ve duruş puanlaması kapalı. Bu duruş dersleri mikrofon kullanmaz.',
-  'piano':
-      'Piyano duruş referansları ve yazılı dersler. Kamera değerlendirmesi ve duruş puanlaması kapalı. Bu duruş dersleri notalarını veya zamanlamalarını ölçmez.',
-};
-
 const Map<String, String> _englishCourseGoals = <String, String>{
   'voice.foundations':
       'Set up your space and read the recorded singing posture references. Camera assessment and posture scoring are unavailable; these posture lessons do not use the microphone.',
@@ -186,13 +170,6 @@ const Map<String, String> _turkishSourceClasses = <String, String>{
   'voice teachers': 'şan eğitmeni',
   'piano teachers': 'piyano eğitmeni',
 };
-
-String catalogBlurb(BuildContext context, String id, String english) {
-  final known = _catalogBlurbSources[id] == english;
-  final en = known ? _englishDisciplineBlurbs[id] ?? english : english;
-  final tr = known ? _turkishDisciplineBlurbs[id] ?? en : en;
-  return '${localized(context, 'Posture notes to read. Nothing is measured on these pages.', 'Okumak için duruş notları. Bu sayfalarda hiçbir şey ölçülmez.')} ${localized(context, en, tr)}';
-}
 
 String catalogGoal(BuildContext context, String id, String english) {
   final known = _catalogGoalSources[id] == english;
@@ -262,16 +239,6 @@ const _catalogNameSources = <String, String>{
   "piano.foundations.light_and_frame": "Light, distance, and when we refuse",
   "piano.foundations.shoulder_tension": "Shoulder tension",
   "piano.foundations.hands_and_wrists": "Wrists, fingers, hand shape",
-};
-
-// Exact source binding prevents stale translated metadata after edits.
-const _catalogBlurbSources = <String, String>{
-  "guitar":
-      "Guitar posture references and written lessons. These posture pages do not use the camera or the microphone.",
-  "voice":
-      "Put your phone where it can see you from the waist up. We check how you hold yourself against six independent singing teachers. These posture lessons do not use microphone input, so we watch your posture and never listen to your voice.",
-  "piano":
-      "Put your phone where it can see you at the keyboard from the waist up. We check how you sit against three independent piano teachers. These posture lessons do not use microphone input, so your notes are never timed in your room.",
 };
 
 // Exact source binding prevents stale translated metadata after edits.
