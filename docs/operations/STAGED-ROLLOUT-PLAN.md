@@ -32,7 +32,7 @@ Written 2026-12-16 by one AI session from files at app `main` `aec50ee2`; sectio
 | Release, on the founder's day | "Release This Version"; it may take up to 24 hours to appear | "Publish changes"; public within a few minutes |
 | After it | readings of section 4 at hour 24 and hour 72, then with the weekly read | the same |
 
-- **On Google Play 2.0 is the first production release** (internal record: only a closed test so far). Google offers no percentage for a first release [G5]. Managed publishing cannot be used "when publishing an app for the first time"; for a launch Google asks for a closed test track first [G1], and that exists. The founder reads on the page that it is on before anything is sent.
+- **On Google Play 2.0 is the first production release** (internal record: only a closed test so far). Google offers no percentage for a first release [G5]. Managed publishing cannot be used "when publishing an app for the first time"; for a launch with it Google recommends a closed test track first [G1], and that exists. The founder reads on the page that it is on before anything is sent; without it nothing is sent before the release day.
 - The two stores do not have to open in the same minute. A stop in one store does not stop the other.
 
 ## 4. What is read after the release, and where
@@ -72,7 +72,7 @@ Missing measurements, stated plainly: in-app crash counts, purchase-verification
 
 Read in the stores' own help pages on 2026-12-26. The Google and Apple help pages show no date of their own; Google's API page says "Last updated 2025-12-18".
 
-**A halt never reaches a phone that already has 2.0.** It stops new installations, and only as far as the table says. Nobody gets 1.0.2 back. For these people only two things help: a repair on the server (runbook 3.10), if the fault is there, and a new build with a higher number. Because everybody is offered 2.0 at once, most phones that update by themselves may have it before the first number can be read.
+**A halt never reaches a phone that already has 2.0.** It stops new installations, and only as far as the table says. Neither store's pages name a way to give people 1.0.2 back. For these people only two things help: a repair on the server (runbook 3.10), if the fault is there, and a new build with a higher number. Because everybody is offered 2.0 at once, most phones that update by themselves may have it before the first number can be read.
 
 | | App Store | Google Play, while 2.0 is the only production release | Google Play, once a second production release exists |
 |---|---|---|---|
