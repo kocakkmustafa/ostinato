@@ -153,6 +153,9 @@ final class _RemovalReceiptHostState extends State<RemovalReceiptHost>
 
 /// The lines of [receipt] as they are shown and copied.
 List<String> removalReceiptLines(BuildContext context, RemovalReceipt receipt) {
+  if (receipt.kind == RemovalKind.fileLeft) {
+    return [uiText(context, AccountRemovalCopy.unfinished)];
+  }
   final format = MaterialLocalizations.of(context);
   final at = receipt.at.toLocal();
   final time = format.formatTimeOfDay(
@@ -208,12 +211,11 @@ final class _ReceiptState extends State<_Receipt> {
   @override
   Widget build(BuildContext context) {
     final text = Theme.of(context).textTheme;
-    final title = uiText(
-      context,
-      widget.receipt.kind == RemovalKind.accountDeleted
-          ? AccountRemovalCopy.deletedTitle
-          : AccountRemovalCopy.removedTitle,
-    );
+    final title = uiText(context, switch (widget.receipt.kind) {
+      RemovalKind.accountDeleted => AccountRemovalCopy.deletedTitle,
+      RemovalKind.signedOut => AccountRemovalCopy.removedTitle,
+      RemovalKind.fileLeft => AccountRemovalCopy.recentSignOut,
+    });
     final lines = removalReceiptLines(context, widget.receipt);
     final copyResult = _copyResult;
     return Material(
@@ -236,18 +238,21 @@ final class _ReceiptState extends State<_Receipt> {
                     const SizedBox(height: OstinatoSpace.md),
                     Text(line, style: text.bodyLarge),
                   ],
-                  const SizedBox(height: OstinatoSpace.lg),
-                  Text(
-                    uiText(context, AccountRemovalCopy.notSaved),
-                    style: text.bodyMedium,
-                  ),
-                  const SizedBox(height: OstinatoSpace.md),
-                  OutlinedButton(
-                    key: const Key('removal-receipt-copy'),
-                    onPressed: () =>
-                        _copy(['Ostinato', title, ...lines].join('\n')),
-                    child: Text(uiText(context, AccountRemovalCopy.copy)),
-                  ),
+                  // Nothing to keep in a notice.
+                  if (widget.receipt.kind != RemovalKind.fileLeft) ...[
+                    const SizedBox(height: OstinatoSpace.lg),
+                    Text(
+                      uiText(context, AccountRemovalCopy.notSaved),
+                      style: text.bodyMedium,
+                    ),
+                    const SizedBox(height: OstinatoSpace.md),
+                    OutlinedButton(
+                      key: const Key('removal-receipt-copy'),
+                      onPressed: () =>
+                          _copy(['Ostinato', title, ...lines].join('\n')),
+                      child: Text(uiText(context, AccountRemovalCopy.copy)),
+                    ),
+                  ],
                   if (copyResult != null) ...[
                     const SizedBox(height: OstinatoSpace.sm),
                     Semantics(

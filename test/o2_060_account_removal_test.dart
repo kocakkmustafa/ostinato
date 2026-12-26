@@ -362,6 +362,60 @@ void main() {
       expect(launch.receipts.value, isNull);
     });
 
+    // O2-116: the confirmation that opens the app without a network.
+    for (final choice in SignOutChoice.values) {
+      for (final outcome in ['forgotten', 'fails', 'hangs']) {
+        test('${choice.name}: the confirmation goes before the sign-out '
+            '($outcome)', () async {
+          final launch = await _Launch.start(root);
+          addTearDown(launch.close);
+          final asked = <String>[];
+          final removal = AccountRemoval(
+            root: root,
+            receipts: launch.receipts,
+            membershipCache: launch.membershipCache,
+            sweepRecordings: () async {},
+            forgetConfirmation: (id) {
+              asked.add('$id ${launch.server.calls.contains('logout')}');
+              return switch (outcome) {
+                'forgotten' => Future.value(),
+                'fails' => Future.error(const FileSystemException('full')),
+                _ => Completer<void>().future,
+              };
+            },
+          );
+          await launch.page(choice, removal: removal).signOut();
+          await launch.settle();
+          expect(asked, ['$_alice false']);
+          expect(launch.signedInAs, isNull, reason: 'nobody is kept in');
+          final receipt = launch.receipts.value;
+          if (choice == SignOutChoice.removeData) {
+            expect(receipt!.kind, RemovalKind.signedOut);
+            expect(receipt.finished, outcome == 'forgotten');
+          } else if (outcome == 'forgotten') {
+            expect(receipt, isNull);
+          } else {
+            expect(receipt!.kind, RemovalKind.fileLeft);
+          }
+        });
+      }
+    }
+
+    test('somebody else signed in while the confirmation was forgotten: they '
+        'keep their session', () async {
+      final launch = await _Launch.start(root);
+      addTearDown(launch.close);
+      final removal = AccountRemoval(
+        root: root,
+        receipts: launch.receipts,
+        forgetConfirmation: (_) =>
+            launch.client.auth.setInitialSession(jsonEncode(_session(_bob))),
+      );
+      await removal.signOutAndKeep(launch.runtime.account);
+      expect(launch.signedInAs, _bob);
+      expect(launch.server.calls, isNot(contains('logout')));
+    });
+
     test('an answer for a session that ended meanwhile does nothing', () async {
       final before = await _all(root);
       final launch = await _Launch.start(root);

@@ -180,6 +180,7 @@ Future<(MotionAccountRuntime, AccountConnection)> initializeMotionAccount({
     root: supportRoot,
     receipts: receipts,
     membershipCache: membershipCache,
+    forgetConfirmation: lastConfirmed.forget,
   );
   final leftRemovals = await removal.pending();
   // O2-116: a store that says nothing is Supabase's own; [finish] signs out.
@@ -239,6 +240,11 @@ Future<(MotionAccountRuntime, AccountConnection)> initializeMotionAccount({
     membershipCache: membershipCache,
   );
   receipts.signedIn(runtime.account.currentUser?.id);
+  // O2-116: nobody is signed in, so what an earlier sign-out could not delete
+  // goes now, as the person was told.
+  if (runtime.account.currentUser == null) {
+    unawaited(lastConfirmed.clear().catchError((Object _) {}));
+  }
   // The files are not waited for.
   unawaited(
     removal.finish(
@@ -451,7 +457,9 @@ AccountConnection bindMotionAccountRuntime(
               askSignOutChoice(hostContext, syncOffered: progressSyncAvailable),
           onRecentSignInNeeded: () => showRecentSignInNeeded(
             hostContext,
-            signOut: runtime.account.signOut,
+            signOut: () =>
+                removal?.signOutAndKeep(runtime.account) ??
+                runtime.account.signOut(),
           ).ignore(),
           onAgeStated: () => unawaited(purchaseHub?.sendKept(again: true)),
         ),

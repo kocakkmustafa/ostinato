@@ -91,12 +91,13 @@ final class OwnershipGuardedAccountClient extends MotionAccountClient {
     final id = _delegate.currentUser?.id;
     final removal = _removal;
     final ask = _askSignOut;
-    if (id == null || removal == null || ask == null) {
-      return _delegate.signOut();
-    }
+    if (id == null || removal == null) return _delegate.signOut();
+    if (ask == null) return removal.signOutAndKeep(_delegate);
     final choice = await ask();
     if (choice == null || _delegate.currentUser?.id != id) return;
-    if (choice == SignOutChoice.keepData) return _delegate.signOut();
+    if (choice == SignOutChoice.keepData) {
+      return removal.signOutAndKeep(_delegate);
+    }
     // Core drops the session on this phone before it asks the server, so after
     // that a signed-in person has signed in again.
     User? leaving;
