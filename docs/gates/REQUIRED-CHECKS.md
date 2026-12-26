@@ -6,7 +6,7 @@ Read 2026-12-22 from the workflow files at app main `57d0a4dc` and core main `ab
 Updated 2026-12-25 by O2-116 (K22): the "required" columns, and the core table read again from the workflow files at core `ba069824`.
 How long the jobs take and which ones were run twice: [CI-RUN-READINGS.md](CI-RUN-READINGS.md).
 
-**How sure is the "required" column?** The list lives in the GitHub ruleset, not in a repo. Both rulesets are called `zorunlu-ci` and cover only the default branch. The Git manager read them on 2026-12-22: the app has the same nine names as before; core had twelve, then five were added the same day and the list of **17** was read back. Nobody has read them since, and O2-116 changed nothing there. The twelve older core names were never written down one by one: they are the 17 names below minus the five that were added.
+**How sure is the "required" column?** The list lives in the GitHub ruleset, not in a repo. Both rulesets are called `zorunlu-ci` and cover only the default branch. The Git manager read them on 2026-12-22: the app has the same nine names as before; core had twelve, then five were added the same day and the list of **17** was read back. **Read again on 2026-12-26** from the public API, without signing in (`https://api.github.com/repos/kocakkmustafa/ostinato/rulesets/26211905` and `.../motion-core/rulesets/26211908`): both are active, the app list has exactly the nine names marked "yes" below, the core list exactly the 17, and every name is tied to GitHub Actions. O2-116 changed nothing there. The twelve older core names were never written down one by one: they are the 17 names below minus the five that were added.
 
 ## App (`ostinato`)
 
