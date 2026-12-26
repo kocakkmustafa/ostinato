@@ -168,7 +168,9 @@ List<String> _cut(WidgetTester t, Finder under) {
       locale: p.locale,
       strutStyle: p.strutStyle,
       textHeightBehavior: p.textHeightBehavior,
-    )..layout(maxWidth: p.size.width);
+      // The width it was offered: at its own rounded width a line that stands
+      // whole on the screen can break.
+    )..layout(maxWidth: p.softWrap ? p.constraints.maxWidth : double.infinity);
     if (tp.height > p.size.height + 0.5) out.add(p.text.toPlainText());
     tp.dispose();
   }
@@ -434,7 +436,9 @@ void main() {
   for (final (tag, scale, from, bold) in [
     ('en', const TextScaler.linear(2), 320.0, false),
     ('en', const TextScaler.linear(2), 320.0, true),
-    ('en', const AndroidLargestText(), 320.0, true),
+    // English fits one row at every width here, Italian at none.
+    for (final tag in ['tr', 'de'])
+      (tag, const AndroidLargestText(), 320.0, true),
     // Up to 1.3x the buttons keep one row; the longest words fit from 360 on.
     ('it', const TextScaler.linear(1.3), 360.0, true),
     ('pl', const TextScaler.linear(1.3), 360.0, true),
