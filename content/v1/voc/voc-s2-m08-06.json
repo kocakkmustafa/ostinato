@@ -100,8 +100,8 @@
     },
     {
       "error": {
-        "en": "Different note: the note after a breath is flat.",
-        "tr": "Farklı nota: nefesten sonraki nota pes."
+        "en": "Different note: the note after a breath is a little too low.",
+        "tr": "Farklı nota: nefesten sonraki nota biraz fazla alçak."
       },
       "fix": {
         "en": "Hear the next note while you breathe in, then start it with a clear tone.",

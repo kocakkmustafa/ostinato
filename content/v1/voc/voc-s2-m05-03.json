@@ -61,7 +61,7 @@
   "commonErrors": [
     {
       "error": {
-        "en": "Different note, the round a semitone low: it stayed in the old key.",
+        "en": "Different note, the round a half step low: it stayed in the old key.",
         "tr": "Farklı nota, tur yarım ses alçak: eski tonda kaldı."
       },
       "fix": {
@@ -70,7 +70,7 @@
       }
     },
     {
-      "error": { "en": "Different note, mi a semitone low.", "tr": "Farklı nota: mi yarım ses alçak." },
+      "error": { "en": "Different note, mi a half step low.", "tr": "Farklı nota: mi yarım ses alçak." },
       "fix": {
         "en": "After a key change, mi often stays low. Think the new do-mi pair first, then sing the round.",
         "tr": "Ton değişince mi çoğu zaman alçak kalır. Önce yeni do-mi ikilisini içinden duy, sonra turu söyle."

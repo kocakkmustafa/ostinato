@@ -54,11 +54,11 @@
   "commonErrors": [
     {
       "error": {
-        "en": "Different note, sol a semitone low on 'o'.",
+        "en": "Different note, sol a half step low on 'oh'.",
         "tr": "Farklı nota: 'o'da sol yarım ses alçak."
       },
       "fix": {
-        "en": "'O' can darken the sound and pull it down. Keep a little space inside your mouth and aim at the centre of sol.",
+        "en": "'Oh' can darken the sound and pull it down. Keep a little space inside your mouth and aim at the centre of sol.",
         "tr": "'O' sesi koyulaştırıp aşağı çekebilir. Ağzının içinde biraz boşluk bırak ve sol'ün ortasını hedefle."
       }
     },
@@ -71,7 +71,7 @@
     }
   ],
   "adaptation": {
-    "en": "Sing the arpeggio on 'mm' first, then open to 'a' on the same notes.",
+    "en": "Sing the arpeggio on 'mm' first, then open to 'ah' on the same notes.",
     "tr": "Arpeji önce 'mm' ile söyle, sonra aynı notalarda 'a'ya aç."
   },
   "minutes": 8,

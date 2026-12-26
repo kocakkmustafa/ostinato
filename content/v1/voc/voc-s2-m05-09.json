@@ -67,7 +67,7 @@
       }
     },
     {
-      "error": { "en": "Different note, sol a semitone low.", "tr": "Farklı nota: sol yarım ses alçak." },
+      "error": { "en": "Different note, sol a half step low.", "tr": "Farklı nota: sol yarım ses alçak." },
       "fix": {
         "en": "Hear sol in your head before the leap, just as you did on the trill.",
         "tr": "Atlamadan önce sol'ü içinden duy; titreşimde yaptığın gibi."

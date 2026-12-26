@@ -57,7 +57,7 @@
   ],
   "commonErrors": [
     {
-      "error": { "en": "Different note, mi a semitone low.", "tr": "Farklı nota: mi yarım ses alçak." },
+      "error": { "en": "Different note, mi a half step low.", "tr": "Farklı nota: mi yarım ses alçak." },
       "fix": {
         "en": "The half step fa–mi opened too wide. Keep mi close to fa.",
         "tr": "Fa–mi yarım sesi fazla açıldı. Mi'yi fa'ya yakın tut."

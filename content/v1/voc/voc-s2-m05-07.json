@@ -68,7 +68,7 @@
     },
     {
       "error": {
-        "en": "Different note, the last do a semitone low.",
+        "en": "Different note, the last do a half step low.",
         "tr": "Farklı nota: son do yarım ses alçak."
       },
       "fix": {

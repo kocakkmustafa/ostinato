@@ -74,8 +74,8 @@
     {
       "error": { "en": "Correct, but early after the long do.", "tr": "Doğru, ama uzun do'dan sonra erken." },
       "fix": {
-        "en": "The whole note lasts four beats. Count them inside and breathe on 4, then start the second phrase on 1.",
-        "tr": "Birlik nota dört vuruş sürer. İçinden say ve 4'te nefes al, sonra ikinci cümleye 1'de başla."
+        "en": "The whole note lasts four beats. Count them inside, let go just before the bar ends for a quick breath, then start the second phrase on 1.",
+        "tr": "Birlik nota dört vuruş sürer. Vuruşları içinden say, ölçü bitmeden hemen önce notayı bırakıp çabucak nefes al, sonra ikinci cümleye 1'de başla."
       }
     },
     {

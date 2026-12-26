@@ -72,15 +72,15 @@
     {
       "error": { "en": "Different note, the low ti a little high.", "tr": "Farklı nota: alçak si biraz yüksek." },
       "fix": {
-        "en": "Ti sits just a semitone under do. Sing do-ti-do slowly once, then sing bar 3 again.",
-        "tr": "Si, do'nun yalnız yarım ses altındadır. Bir kez yavaşça do-si-do söyle, sonra 3. ölçüyü yeniden söyle."
+        "en": "Your ti is too close to do. Let it drop all the way to a half step below do. Sing do-ti-do slowly once, then sing bar 3 again.",
+        "tr": "Si'n do'ya fazla yakın. Onu do'nun tam yarım ses altına kadar indir. Bir kez yavaşça do-si-do söyle, sonra 3. ölçüyü yeniden söyle."
       }
     },
     {
       "error": { "en": "Different note on both attempts, same note.", "tr": "İki denemede de farklı nota, aynı notada." },
       "fix": {
-        "en": "Change the correction, not the task: hum that bar on 'mm' once, then measure again. If it stays unchanged, leave it for another day.",
-        "tr": "Görevi değil, düzeltmeyi değiştir: o ölçüyü bir kez 'mm' ile mırıldan, sonra yeniden ölç. Değişmezse başka bir güne bırak."
+        "en": "Change the correction, not the task: sing only that note and its neighbour slowly on 'la' once, then measure again. If it stays unchanged, leave it for another day.",
+        "tr": "Görevi değil, düzeltmeyi değiştir: yalnız o notayı ve komşusunu bir kez yavaşça 'la' ile söyle, sonra yeniden ölç. Değişmezse başka bir güne bırak."
       }
     },
     {

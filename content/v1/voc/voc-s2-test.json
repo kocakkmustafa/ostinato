@@ -81,8 +81,8 @@
     }
   ],
   "adaptation": {
-    "en": "For a part that did not pass, redo its module checkpoint, then retake only that part.",
-    "tr": "Geçmeyen bölüm için ilgili modülün geçiş dersini tekrarla, sonra yalnız o bölümü yeniden dene."
+    "en": "For a part that did not pass, redo its checkpoint, then retake only that part: arpeggio for part 1, intervals for part 2, rhythm or dynamics for part 3, melodic memory for parts 4 and 5.",
+    "tr": "Geçmeyen bölüm için geçiş dersini tekrarla, sonra yalnız o bölümü yeniden dene: 1. bölüm için arpej, 2. bölüm için aralıklar, 3. bölüm için ritim ya da dinamik, 4. ve 5. bölüm için ezgi hafızası."
   },
   "legacy": "V: vocal-22",
   "minutes": 15,
