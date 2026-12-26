@@ -18,12 +18,12 @@
       "tr": "Değerleri topla: dörtlüğe bağlı dörtlük iki vuruş sürer."
     },
     {
-      "en": "Ties can cross the bar line. You clap once and keep counting into the next bar.",
-      "tr": "Bağ ölçü çizgisini geçebilir. Bir kez alkışlar, sayarak sonraki ölçüye geçersin."
+      "en": "Ties can cross the bar line. You hear one sound and keep counting into the next bar.",
+      "tr": "Bağ ölçü çizgisini geçebilir. Tek bir ses duyar, sayarak sonraki ölçüye geçersin."
     },
     {
-      "en": "A tie has no new attack: listen for a sound that keeps going across a beat or the bar line.",
-      "tr": "Bağda yeni bir ses başlamaz: bir vuruşu ya da ölçü çizgisini aşarak süren sesi dinle."
+      "en": "A tie has no new attack: listen for a sound that keeps going through beat 3 or across the bar line.",
+      "tr": "Bağda yeni bir ses başlamaz: 3. vuruş boyunca ya da ölçü çizgisini aşarak süren sesi dinle."
     }
   ],
   "referenceAudio": {

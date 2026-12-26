@@ -11,16 +11,16 @@
       "tr": "Test dört bölümden oluşur. Ölçülen ve cevaplanan bölümler geçilmeli; söylemeyi kendin kontrol edersin. Geçtiğin bölümler saklanır, yalnız kalanı tekrarlarsın."
     },
     {
-      "en": "Part 1, pulse: clap 8 beats at ♩=60, 80 and 100, then a four-bar rhythm at ♩=70.",
-      "tr": "1. bölüm, vuruş: ♩=60, 80 ve 100'de 8'er vuruş, ardından ♩=70'te dört ölçülük bir ritim alkışla."
+      "en": "Part 1, pulse: clap 8 beats at ♩=60, 80 and 100, then a four-bar rhythm. The rhythm starts at ♩=60 and is passed at ♩=70.",
+      "tr": "1. bölüm, vuruş: ♩=60, 80 ve 100'de 8'er vuruş, ardından dört ölçülük bir ritim alkışla. Ritim ♩=60'ta başlar, ♩=70'te geçilir."
     },
     {
-      "en": "Part 2, pitch: 10 on-screen questions on high or low and contours and an on-screen 'Same or different?' set. You can also sing back 6 notes in your own octave as your own check.",
-      "tr": "2. bölüm, perde: yüksek-alçak ve kontur üzerine ekranda 10 soru ve ekranda bir 'Aynı mı farklı mı?' seti. İstersen kendi kontrolün için 6 notayı kendi oktavında geri söyle."
+      "en": "Part 2, pitch: 10 on-screen questions on high or low and contours and an on-screen 'Same or different?' set. You can also play 6 single notes on an instrument or a keyboard app and sing each one back in your own octave, as your own check.",
+      "tr": "2. bölüm, perde: yüksek-alçak ve kontur üzerine ekranda 10 soru ve ekranda bir 'Aynı mı farklı mı?' seti. İstersen kendi kontrolün için bir çalgıda ya da klavye uygulamasında 6 tek nota çal ve her birini kendi oktavında geri söyle."
     },
     {
-      "en": "Part 3, rhythm reading: clap 4 new two-bar lines at ♩=70.",
-      "tr": "3. bölüm, ritim okuma: 4 yeni iki ölçülük satırı ♩=70'te alkışla."
+      "en": "Part 3, rhythm reading: clap 4 new two-bar lines. They start at ♩=60 and are passed at ♩=70.",
+      "tr": "3. bölüm, ritim okuma: 4 yeni iki ölçülük satırı alkışla. Satırlar ♩=60'ta başlar, ♩=70'te geçilir."
     },
     {
       "en": "Part 4, note reading: name 20 notes from both clefs.",

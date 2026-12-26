@@ -34,8 +34,8 @@
     "measurement": ["M"],
     "engineSteps": ["A5"],
     "task": {
-      "en": "Play 6 three-note contours on an instrument or a keyboard app and sing each one back in your own octave. If you'd rather not sing, do the 'Up, down or same' drill instead.",
-      "tr": "Bir çalgıda ya da klavye uygulamasında üç notalık 6 kontur çal ve her birini kendi oktavında geri söyle. Söylemek istemiyorsan bunun yerine 'Yukarı, aşağı, aynı' alıştırmasını yap."
+      "en": "Play 6 three-note contours on an instrument or a keyboard app and sing each one back in your own octave. Use a different shape each time: up-up, up-down, down-up, down-down, same-up and down-same. If you'd rather not sing, do the 'Up, down or same' drill instead.",
+      "tr": "Bir çalgıda ya da klavye uygulamasında üç notalık 6 kontur çal ve her birini kendi oktavında geri söyle. Her seferinde farklı bir biçim kullan: yukarı-yukarı, yukarı-aşağı, aşağı-yukarı, aşağı-aşağı, aynı-yukarı ve aşağı-aynı. Söylemek istemiyorsan bunun yerine 'Yukarı, aşağı, aynı' alıştırmasını yap."
     },
     "alternative": {
       "drill": { "type": "pitch_direction", "count": 6, "params": { "range": ["C3", "C5"], "minSemitones": 2, "notes": 3, "allowSame": true } },
@@ -54,8 +54,8 @@
   "prerequisites": [],
   "selfCheck": [
     {
-      "en": "The shape I drew with my hand matched the notes I played.",
-      "tr": "Elimle çizdiğim biçim çaldığım notalarla aynıydı."
+      "en": "My voice moved like the notes I played: up, down or same on both moves.",
+      "tr": "Sesim çaldığım notalar gibi hareket etti: iki harekette de yukarı, aşağı ya da aynı."
     },
     { "en": "I sang a repeated note without sliding.", "tr": "Tekrar eden notayı kaydırmadan söyledim." },
     { "en": "I stayed in a comfortable range.", "tr": "Rahat menzilde kaldım." }

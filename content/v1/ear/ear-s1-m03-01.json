@@ -11,8 +11,8 @@
       "tr": "Dörtlük (♩) bir vuruş, ikilik iki vuruş, birlik dört vuruş sürer."
     },
     {
-      "en": "A half note has a hollow head and a stem. A whole note has a hollow head and no stem.",
-      "tr": "İkiliğin başı içi boştur ve sapı vardır. Birliğin başı içi boştur, sapı yoktur."
+      "en": "The round part of a note is its head; the thin line on it is its stem. A quarter note has a filled head and a stem. A half note has a hollow head and a stem. A whole note has a hollow head and no stem.",
+      "tr": "Notanın yuvarlak bölümü başı, ona bağlı ince çizgi sapıdır. Dörtlüğün başı doludur ve sapı vardır. İkiliğin başı içi boştur ve sapı vardır. Birliğin başı içi boştur, sapı yoktur."
     },
     {
       "en": "Clap once at the start of each note. On long notes, keep counting until the next clap.",
@@ -31,8 +31,8 @@
     "measurement": ["M"],
     "engineSteps": ["A3"],
     "task": {
-      "en": "Read the two bars on the screen and clap them with the click at ♩=60, counting through the long notes.",
-      "tr": "Ekrandaki iki ölçüyü oku ve uzun notalarda saymayı sürdürerek ♩=60'ta klikle birlikte alkışla."
+      "en": "Read the two bars on the screen and clap them with the click at ♩=60, counting through the long notes. A bar here is a group of four beats; an upright line shows where the next bar starts.",
+      "tr": "Ekrandaki iki ölçüyü oku ve uzun notalarda saymayı sürdürerek ♩=60'ta klikle birlikte alkışla. Burada ölçü, dört vuruşluk bir gruptur; dikey çizgi sonraki ölçünün başladığı yeri gösterir."
     },
     "sequence": "4/4: q h q | w",
     "tempo": { "open": 60, "target": 60 },

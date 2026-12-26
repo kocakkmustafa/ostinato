@@ -4,8 +4,8 @@
   "goal": { "en": "Claps and writes rhythms with ties.", "tr": "Bağlı ritmi alkışlar ve yazar." },
   "explanation": [
     {
-      "en": "A tie joins two notes of the same pitch into one longer sound. Only the first note is played.",
-      "tr": "Bağ, aynı perdedeki iki notayı tek uzun seste birleştirir. Yalnız ilk nota çalınır."
+      "en": "A tie is a curved line that joins two notes of the same pitch into one longer sound. Only the first note is played.",
+      "tr": "Bağ, aynı perdedeki iki notayı tek uzun seste birleştiren eğri bir çizgidir. Yalnız ilk nota çalınır."
     },
     {
       "en": "Add up the values: a quarter tied to a quarter lasts two beats.",

@@ -2,8 +2,8 @@
   "id": "ear-s1-m01-01",
   "title": { "en": "Find the pulse", "tr": "Vuruşu bul" },
   "goal": {
-    "en": "Claps the main beat of a piece of music.",
-    "tr": "Bir müzikteki ana vuruşu alkışla tutar."
+    "en": "Claps a steady beat along with a click.",
+    "tr": "Bir klikle birlikte düzenli bir vuruşu alkışlar."
   },
   "explanation": [
     {

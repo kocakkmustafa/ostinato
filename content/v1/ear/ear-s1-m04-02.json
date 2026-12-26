@@ -4,12 +4,12 @@
   "goal": { "en": "Reads notes in the treble clef.", "tr": "Sol anahtarındaki notaları okur." },
   "explanation": [
     {
-      "en": "The treble clef curls around line 2 and makes it G4. That is why it is also called the G clef.",
-      "tr": "Sol anahtarı 2. çizginin etrafında kıvrılır ve o çizgiyi Sol4 yapar. Adı da buradan gelir."
+      "en": "A clef is the sign at the start of the staff that sets the note names. The treble clef curls around line 2 and makes it G4. That is why it is also called the G clef. The number shows how high the note is; it goes up by one at each C.",
+      "tr": "Anahtar, portenin başında duran ve notaların adını belirleyen işarettir. Sol anahtarı 2. çizginin etrafında kıvrılır ve o çizgiyi Sol4 yapar. Adı da buradan gelir. Sayı, notanın ne kadar yüksek olduğunu gösterir; her Do'da bir artar."
     },
     {
-      "en": "From G4, each line or space up or down is the next note: A, B, C… or F, E, D…",
-      "tr": "Sol4'ten başlayarak yukarı ya da aşağı her çizgi ve aralık bir sonraki notadır: La, Si, Do… ya da Fa, Mi, Re…"
+      "en": "Notes are named with seven letters, A to G; after G comes A again. From G4, each line or space is the next note: going up A, B, C…, going down F, E, D…",
+      "tr": "Notaların yedi adı vardır: La, Si, Do, Re, Mi, Fa, Sol; Sol'den sonra yine La gelir. Sol4'ten başlayarak her çizgi ve aralık bir sonraki notadır: yukarı doğru La, Si, Do…, aşağı doğru Fa, Mi, Re…"
     },
     {
       "en": "The lines from bottom to top are E4, G4, B4, D5 and F5.",

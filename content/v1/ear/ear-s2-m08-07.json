@@ -10,20 +10,20 @@
   },
   "explanation": [
     {
-      "en": "Start from the major triad: do-mi-sol. Listen for the middle note first.",
-      "tr": "Majör üçlüden başla: do-mi-sol. Önce ortadaki notaya kulak ver."
+      "en": "Start from the major triad: do-mi-sol. Its middle note, mi, is a major third above do.",
+      "tr": "Majör üçlüden başla: do-mi-sol. Ortadaki nota, mi, do'nun büyük üçlü üstündedir."
     },
     {
       "en": "In a minor triad the middle note is a half step lower: do-mi♭-sol.",
       "tr": "Minör üçlüde orta nota yarım ses aşağıdadır: do-mi♭-sol."
     },
     {
-      "en": "A dominant seventh adds a fourth note above the triad. It sounds major with extra tension, as if it wants to move on.",
-      "tr": "Dominant 7'li, üçlünün üstüne dördüncü bir nota ekler. Majör gibi çalar ama gergindir; sanki ilerlemek ister."
+      "en": "A dominant seventh is a major triad with one more note on top: do-mi-sol-ti♭. Counted from do, the new note is the seventh, which gives the chord its name. It sounds major with extra tension, as if it wants to move on.",
+      "tr": "Dominant 7'li, üstüne bir nota daha eklenmiş majör üçlüdür: do-mi-sol-si♭. Do'dan sayınca yeni nota yedincidir; akor adını buradan alır. Majör gibi çalar ama gergindir; sanki ilerlemek ister."
     },
     {
-      "en": "Count the notes first: three notes is a triad, four is a seventh chord. Then judge the middle note.",
-      "tr": "Önce nota sayısını say: üç nota üçlü, dört nota yedili akordur. Sonra ortadaki notayı değerlendir."
+      "en": "Count the notes first: four notes mean a dominant seventh. Three notes mean a triad; then judge the middle note: major or minor.",
+      "tr": "Önce nota sayısını say: dört nota dominant 7'li demektir. Üç nota üçlü demektir; o zaman ortadaki notayı değerlendir: majör mü, minör mü."
     }
   ],
   "referenceAudio": {

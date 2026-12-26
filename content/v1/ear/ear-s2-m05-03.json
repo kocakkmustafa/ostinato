@@ -38,8 +38,8 @@
     "measurement": ["M"],
     "engineSteps": ["A3", "A5"],
     "task": {
-      "en": "Count one bar in, then sing the scale up and down, one syllable per beat. Start at ♩=60 and move up in steps of 5 to ♩=70. Sing in your own octave. If you'd rather not sing, choose the on-screen version: you hear four neighbouring notes of a scale and mark where the half step falls.",
-      "tr": "Bir ölçü say, sonra gamı çık ve in, her vuruşa bir hece. ♩=60'tan başla, 5'er adımla ♩=70'e çık. Kendi oktavında söyle. Söylemek istemezsen ekrandaki sürümü seç: bir gamın dört komşu notasını dinler, yarım sesin yerini işaretlersin."
+      "en": "Count one bar in, then sing the scale up and down, one syllable per beat. Start at ♩=60 and move up in steps of 5 to ♩=70. Sing in your own octave. If you'd rather not sing, choose the on-screen version: you hear four neighbouring notes of a scale and mark where the half step falls, or “No half step” if there is none.",
+      "tr": "Bir ölçü say, sonra gamı çık ve in, her vuruşa bir hece. ♩=60'tan başla, 5'er adımla ♩=70'e çık. Kendi oktavında söyle. Söylemek istemezsen ekrandaki sürümü seç: bir gamın dört komşu notasını dinler, yarım sesin yerini işaretlersin; yarım ses yoksa “Yarım ses yok”u seçersin."
     },
     "sequence": "1-2-3-4-5-6-7-8-7-6-5-4-3-2-1",
     "tempo": { "open": 60, "target": 70 },

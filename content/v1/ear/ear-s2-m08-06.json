@@ -38,8 +38,8 @@
     "measurement": ["M!"],
     "engineSteps": ["A3", "A5"],
     "task": {
-      "en": "Part 1: answer 6 questions (major or minor triad; key from the signature). Part 2: write 2 three-note dictations. Part 3: hear a line and choose which of two staves it matches. Each part is passed on its own; the chord, key and dictation parts are short, so every first answer there must be correct. Your own check: sing one new four-bar line from sheet music you have at a steady ♩=60, in your own octave.",
-      "tr": "1. bölüm: 6 soruyu cevapla (üçlü majör mü, minör mü; donanımdan ton). 2. bölüm: üç notalık 2 dikte yaz. 3. bölüm: bir satır dinle ve iki porteden hangisine uyduğunu seç. Her bölüm ayrı geçilir; akor, ton ve dikte bölümleri kısa olduğu için oralarda ilk cevapların hepsi doğru olmalı. Kendi kontrolün: elindeki notalardan yeni bir dört ölçülük satırı sabit ♩=60'ta, kendi oktavında söyle."
+      "en": "Part 1: answer 6 questions (3 on major or minor triads, 3 on the key from the signature). Part 2: write 2 three-note dictations. Part 3: hear a line and choose which of two staves it matches. The chords, the keys, the dictations and the matching question are each passed on their own. They are short, so every first answer must be correct. Your own check: sing one new four-bar line from sheet music you have at a steady ♩=60, in your own octave.",
+      "tr": "1. bölüm: 6 soruyu cevapla (3'ü üçlü majör mü minör mü, 3'ü donanımdan ton). 2. bölüm: üç notalık 2 dikte yaz. 3. bölüm: bir satır dinle ve iki porteden hangisine uyduğunu seç. Akorlar, tonlar, dikteler ve eşleştirme sorusu ayrı ayrı geçilir. Hepsi kısa olduğu için ilk cevapların hepsi doğru olmalı. Kendi kontrolün: elindeki notalardan yeni bir dört ölçülük satırı sabit ♩=60'ta, kendi oktavında söyle."
     },
     "tempo": { "open": 60, "target": 60 },
     "sections": [
