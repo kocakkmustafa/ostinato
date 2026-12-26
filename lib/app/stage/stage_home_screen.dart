@@ -517,10 +517,13 @@ class _StageHomeScreenState extends State<StageHomeScreen>
   bool _onTop = true;
   V1ProgressFileState? _weeklyFile;
 
+  /// The last whole read found a lesson: the stage has a place for a notice.
+  bool _hasLesson = false;
+
   void _noteOnTop() {
     final before = _onTop;
     _onTop = ModalRoute.isCurrentOf(context) ?? true;
-    if (!_onTop || before) return;
+    if (!_onTop || before || !_hasLesson) return;
     final id = _accountId;
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _noteFiles(id);
@@ -737,6 +740,7 @@ class _StageHomeScreenState extends State<StageHomeScreen>
       _shelfOpen = false;
       _newerFile = _damagedFile = _damagedWeekly = false;
       _weeklyFile = null;
+      _hasLesson = false;
       _checks = null;
       if (_previewLock) {
         // The practice screen is rebuilt for the new account.
@@ -800,6 +804,7 @@ class _StageHomeScreenState extends State<StageHomeScreen>
   /// the stage shows no notice, and an event taken then could be lost.
   Future<_StageLoad?> _load(String? id) async {
     final load = await _read(id);
+    if (id == _accountId) _hasLesson = load?.data != null;
     if (load?.data != null) _noteFiles(id);
     return load;
   }

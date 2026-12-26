@@ -92,12 +92,7 @@ void main() {
     expect(accountDataDirectory(root, bob).existsSync(), isFalse);
   });
 
-  for (final answer in [
-    Answer.active,
-    Answer.ageRequired,
-    Answer.refused,
-    Answer.conflict,
-  ]) {
+  for (final answer in [Answer.active, Answer.ageRequired]) {
     test('the server answers ($answer): it is gone', () async {
       final (_, store, server, _) = await start();
       await tell(store, StorePurchaseKind.pending);
@@ -116,11 +111,19 @@ void main() {
     expect(await waitsAtNextStart(), isFalse);
   });
 
-  test('no answer from the server, or an older purchase that is over: it '
-      'stays', () async {
+  // A refusal does not say that it was the waiting one: the store also hands
+  // over renewals and purchases of another account. A second payment would be
+  // worse than a mark that ends by itself.
+  test('no answer from the server, an older purchase that is over, or one that '
+      'is refused: it stays', () async {
     final (_, store, server, _) = await start();
     await tell(store, StorePurchaseKind.pending);
-    for (final answer in [Answer.offline, Answer.ended]) {
+    for (final answer in [
+      Answer.offline,
+      Answer.ended,
+      Answer.refused,
+      Answer.conflict,
+    ]) {
       server.answer = answer;
       await tell(store, StorePurchaseKind.purchased);
       expect(await waitsAtNextStart(), isTrue, reason: '$answer');
@@ -141,6 +144,21 @@ void main() {
       expect(await waitsAtNextStart(), isFalse);
     });
   }
+
+  test('the purchase of another account is offered to the next person: theirs '
+      'still waits', () async {
+    await kept().note(bob);
+    final (hub, store, server, client) = await start();
+    server.answer = Answer.conflict;
+    await tell(store, StorePurchaseKind.purchased);
+    await client.auth.setInitialSession(sessionOf(bob));
+    await hub.recallPending();
+    await hub.catchUp(force: true);
+    await pumpEventQueue();
+    expect(server.asked, hasLength(2), reason: 'asked for bob too');
+    expect(hub.purchasePending, isTrue);
+    expect(await waitsAtNextStart(user: bob), isTrue);
+  });
 
   test('the choice of the person before is canceled: the one of this person '
       'still waits', () async {
