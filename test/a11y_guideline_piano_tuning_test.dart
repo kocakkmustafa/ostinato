@@ -32,7 +32,7 @@ void main() {
   });
   tearDown(MicPermissionGate.resetForTest);
 
-  // state -> words that stand on the page only in that state
+  // state -> words that show that the page is in it
   final states = <String, String>{
     'none': PianoTuningCopy.none.$1,
     'listening': 'Keys read: 1 of 3',
