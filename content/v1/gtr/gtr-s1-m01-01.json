@@ -7,8 +7,8 @@
   },
   "explanation": [
     {
-      "en": "Find the headstock with its tuning pegs, the neck and the body. Point to each part without turning a peg.",
-      "tr": "Burguların bulunduğu başı, sapı ve gövdeyi bul. Burguyu çevirmeden her bölümü göster."
+      "en": "Find the headstock, the end with the tuning pegs (the knobs that turn); the neck, the long part under the strings; and the body, the large part. Point to each part without turning a peg.",
+      "tr": "Başı bul: burguların, yani dönen düğmelerin bulunduğu uç. Sapı bul: tellerin altındaki uzun bölüm. Gövdeyi bul: büyük bölüm. Burguyu çevirmeden her bölümü göster."
     },
     {
       "en": "The nut is the small bar where the strings pass from the headstock onto the neck. The bridge holds them on the body. Metal fret wires cross the neck.",
@@ -19,8 +19,8 @@
       "tr": "Telleri en inceden, 1. telden, en kalına, 6. tele numaralandır."
     },
     {
-      "en": "Open strings from 6 to 1: E2, A2, D3, G3, B3, E4. The letter names the note; the number names its octave.",
-      "tr": "6'dan 1'e açık teller: Mi2, La2, Re3, Sol3, Si3, Mi4. Harf ya da hece notayı, sayı oktavı adlandırır."
+      "en": "Open strings from 6 to 1: E2, A2, D3, G3, B3, E4. The letter names the note; the number names its octave, that is, how high it sounds. E4 has the same letter as E2 but sounds much higher.",
+      "tr": "6'dan 1'e açık teller: Mi2, La2, Re3, Sol3, Si3, Mi4. Hece notayı, sayı oktavını, yani ne kadar tiz duyulduğunu söyler. Mi4, Mi2 ile aynı adı taşır ama çok daha tiz duyulur."
     },
     {
       "en": "Choose a string number and name its open note. Then go the other way: choose a note and find its string.",

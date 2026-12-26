@@ -5,8 +5,8 @@
     "tr": "Gitarın bakımı"
   },
   "goal": {
-    "en": "Puts the daily care steps of the guitar in order.",
-    "tr": "Gitarın günlük bakım adımlarını sıraya koyar."
+    "en": "Puts the care steps of the guitar in order.",
+    "tr": "Gitarın bakım adımlarını sıraya koyar."
   },
   "explanation": [
     {

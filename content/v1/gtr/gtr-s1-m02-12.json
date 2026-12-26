@@ -5,8 +5,8 @@
     "tr": "Sap haritası: 4.–1. teller"
   },
   "goal": {
-    "en": "Names the natural notes on strings 4 to 1 up to fret 3 and finds them on the neck.",
-    "tr": "4.–1. tellerde 3. perdeye kadar doğal notaları adlandırır ve sapta bulur."
+    "en": "Names the natural notes (plain letters, no sharps or flats) on strings 4 to 1 up to fret 3 and finds them on the neck.",
+    "tr": "4.–1. tellerde 3. perdeye kadar doğal notaları (yalın adlar, diyez ya da bemol yok) adlandırır ve sapta bulur."
   },
   "explanation": [
     {

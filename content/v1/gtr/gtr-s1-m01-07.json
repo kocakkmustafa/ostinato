@@ -11,8 +11,8 @@
       "tr": "Açık tel 0. perdedir. Üst eşikten gövdeye doğru ilk aralık 1. perde, sonra 2. perde, sonra 3. perdedir."
     },
     {
-      "en": "Finger numbers are not fret numbers: index 1, middle 2, ring 3, little 4.",
-      "tr": "Parmak numarası perde numarası değildir: işaret 1, orta 2, yüzük 3, serçe 4."
+      "en": "Finger numbers are not fret numbers: index 1, middle 2, ring 3, little 4. Today use finger 1 on fret 1 and finger 3 on fret 3.",
+      "tr": "Parmak numarası perde numarası değildir: işaret 1, orta 2, yüzük 3, serçe 4. Bugün 1. perdede 1. parmağı, 3. perdede 3. parmağı kullan."
     },
     {
       "en": "Place the fingertip just behind the fret wire, on the nut side. Pluck once and release.",
@@ -38,8 +38,8 @@
     "measurement": ["M"],
     "engineSteps": ["A2"],
     "task": {
-      "en": "Play 12 fretted notes as the screen shows them: C4 (string 2, fret 1), D4 (string 2, fret 3), F4 (string 1, fret 1) and G4 (string 1, fret 3). Take your time; there is no click.",
-      "tr": "Ekranın gösterdiği 12 perdeli notayı çal: Do4 (2. tel, 1. perde), Re4 (2. tel, 3. perde), Fa4 (1. tel, 1. perde) ve Sol4 (1. tel, 3. perde). Acele etme; klik yok."
+      "en": "Play 12 fretted notes: C4 D4 C4 D4, then F4 G4 F4 G4, then C4 D4 F4 G4. C4 is string 2, fret 1; D4 is string 2, fret 3; F4 is string 1, fret 1; G4 is string 1, fret 3. On the screen, the top line is string 1 and each number is a fret. Take your time; there is no click.",
+      "tr": "12 perdeli nota çal: Do4 Re4 Do4 Re4, sonra Fa4 Sol4 Fa4 Sol4, sonra Do4 Re4 Fa4 Sol4. Do4 2. telin 1. perdesi, Re4 2. telin 3. perdesi, Fa4 1. telin 1. perdesi, Sol4 1. telin 3. perdesidir. Ekranda en üstteki çizgi 1. teldir ve her sayı bir perdedir. Acele etme; klik yok."
     },
     "sequence": "C4 D4 C4 D4 | F4 G4 F4 G4 | C4 D4 F4 G4",
     "pass": { "levelDefault": true }

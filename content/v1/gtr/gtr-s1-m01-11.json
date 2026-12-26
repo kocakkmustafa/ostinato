@@ -18,8 +18,8 @@
       "tr": "En kalın tel 6. teldir; en ince tel 1. teldir."
     },
     {
-      "en": "Fret 1 raises each open string by a semitone: string 6 gives F2, string 2 gives C4, string 1 gives F4.",
-      "tr": "1. perde her açık teli yarım ses yükseltir: 6. tel Fa2, 2. tel Do4, 1. tel Fa4 verir."
+      "en": "Fret 1 raises each open string by a semitone, the distance of one fret: string 6 gives F2, string 2 gives C4, string 1 gives F4. On strings 5, 4 and 3, fret 1 gives notes between two letters; you do not need them today.",
+      "tr": "1. perde her açık teli yarım ses, yani bir perdelik uzaklık kadar yükseltir: 6. tel Fa2, 2. tel Do4, 1. tel Fa4 verir. 5, 4 ve 3. tellerde 1. perde, iki nota adının arasında kalan notalar verir; bugün onlara ihtiyacın yok."
     },
     {
       "en": "E and F, and B and C, sit on neighbouring frets.",

@@ -5,8 +5,8 @@
     "tr": "5. perde adları"
   },
   "goal": {
-    "en": "Names the notes at frets 4 and 5 on strings 6 to 2 and spots which ones match an open string.",
-    "tr": "6.–2. tellerde 4. ve 5. perdedeki notaları adlandırır ve hangilerinin açık telle aynı olduğunu görür."
+    "en": "Names the notes at fret 5 on strings 6 to 2 and at fret 4 on string 3, and spots which ones match an open string.",
+    "tr": "6.–2. tellerde 5. perdedeki, 3. telde 4. perdedeki notaları adlandırır ve hangilerinin açık telle aynı olduğunu görür."
   },
   "explanation": [
     {
@@ -41,8 +41,8 @@
       "A0"
     ],
     "task": {
-      "en": "Answer 8 questions on a fretboard diagram: name each marked note at fret 4 or 5.",
-      "tr": "Klavye şemasında 8 soruyu cevapla: 4. ya da 5. perdedeki işaretli her notayı adlandır."
+      "en": "Answer 8 questions on a fretboard diagram: name each marked note at fret 5, or at fret 4 on string 3. Fret 4 on the other strings is not asked today.",
+      "tr": "Klavye şemasında 8 soruyu cevapla: 5. perdedeki ya da 3. telin 4. perdesindeki işaretli her notayı adlandır. Öbür tellerin 4. perdesi bugün sorulmaz."
     },
     "pass": {
       "levelDefault": false,

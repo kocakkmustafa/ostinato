@@ -41,8 +41,8 @@
       "A0"
     ],
     "task": {
-      "en": "Answer 8 questions on a fretboard diagram: name each marked open string before you count.",
-      "tr": "Klavye şemasında 8 soruyu cevapla: saymadan önce işaretli her açık teli adlandır."
+      "en": "Answer 8 questions on a fretboard diagram: name the note of each marked open string.",
+      "tr": "Klavye şemasında 8 soruyu cevapla: işaretli her açık telin notasını adlandır."
     },
     "pass": {
       "levelDefault": false,
