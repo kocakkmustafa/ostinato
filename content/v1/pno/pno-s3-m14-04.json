@@ -26,8 +26,8 @@
       "tr": "4. ölçü Sol5'ten Sol4'e bir oktav iner. Yalnız parmağı değil, bütün eli taşı."
     },
     {
-      "en": "The second half moves to D major and uses C♯. Play the eighth notes evenly and light, the quarter notes a little longer.",
-      "tr": "İkinci yarı Re majöre geçer ve Do♯ kullanır. Sekizlikleri eşit ve hafif, dörtlükleri biraz daha uzun çal."
+      "en": "The second half moves to D major and uses C♯. From bar 25 it is back in G major, with C, not C♯. Play the eighth notes evenly and light, and give each quarter note its full beat.",
+      "tr": "İkinci yarı Re majöre geçer ve Do♯ kullanır. 25. ölçüden itibaren yeniden Sol majördedir; orada Do♯ değil, Do vardır. Sekizlikleri eşit ve hafif çal, her dörtlüğe tam bir vuruş ver."
     },
     {
       "en": "Practise in two-bar sections at a slow tempo, then join them. The line on screen gives the notes by name, without a staff or finger numbers. It is an Ostinato edition, made from a 1906 Munich edition; the tempo is ours.",
@@ -87,8 +87,8 @@
       "tr": "Her ölçünün ilk vuruşu en güçlüsüydü."
     },
     {
-      "en": "My line matched the reference at the slow tempo.",
-      "tr": "Yavaş tempoda çaldıklarım referansla aynıydı."
+      "en": "My line matched the reference.",
+      "tr": "Çaldıklarım referansla aynıydı."
     }
   ],
   "commonErrors": [

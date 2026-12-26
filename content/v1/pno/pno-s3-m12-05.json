@@ -2,8 +2,8 @@
   "id": "pno-s3-m12-05",
   "title": { "en": "When not to pedal", "tr": "Ne zaman pedalsız" },
   "goal": {
-    "en": "Chooses between pedal and no pedal for a passage, by ear and from the score, and plays a short passage both ways.",
-    "tr": "Bir bölüm için pedallı ya da pedalsız çalmayı kulakla ve notadan seçer, kısa bir bölümü iki türlü çalar."
+    "en": "Chooses between pedal and no pedal for a passage by ear, and plays a short passage both ways.",
+    "tr": "Bir bölüm için pedallı ya da pedalsız çalmayı kulakla seçer, kısa bir bölümü iki türlü çalar."
   },
   "explanation": [
     {

@@ -22,8 +22,8 @@
       "tr": "Amaç eşitliktir: her nota aynı zaman aralığında ve aynı güçte."
     },
     {
-      "en": "Start slowly. Raise the tempo in small steps only when the slower one passes.",
-      "tr": "Yavaş başla. Tempoyu ancak yavaş olan geçtiğinde küçük adımlarla artır."
+      "en": "Start slowly. Raise the tempo in small steps, and only when you can play the slower one evenly.",
+      "tr": "Yavaş başla. Tempoyu küçük adımlarla ve ancak daha yavaş olanı eşit çalabildiğinde artır."
     },
     {
       "en": "Each left-hand chord starts together with a right-hand note. So the measured run is the right hand alone, exactly as the line on screen. The app does not show the chords. If you have the printed music, add them in a second run, which is not measured. The line on screen gives the notes by name, without a staff or finger numbers. It is an Ostinato edition, made from the Holle edition of about 1850.",
@@ -84,8 +84,8 @@
       "tr": "Bileğim düz ve gevşek kaldı."
     },
     {
-      "en": "My line matched the reference at the slow tempo.",
-      "tr": "Yavaş tempoda çaldıklarım referansla aynıydı."
+      "en": "My line matched the reference.",
+      "tr": "Çaldıklarım referansla aynıydı."
     }
   ],
   "commonErrors": [
