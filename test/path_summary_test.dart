@@ -186,8 +186,7 @@ void main() {
         'ear-s1-m01-02': _passed('ear-s1-m01-02'),
       };
       final b = pathSummary(catalog, withEar, const {});
-      expect(b.instrumentLessonsPlayed, a.instrumentLessonsPlayed);
-      expect(b.instrumentRuns, a.instrumentRuns);
+      expect(b.history.map((r) => r.runs), a.history.map((r) => r.runs));
       expect(
         b.history.map((r) => r.lessonId),
         a.history.map((r) => r.lessonId),
@@ -196,7 +195,7 @@ void main() {
       expect(b.ear.lessonsPlayed, 2);
       expect(b.ear.runs, 2);
       expect(b.levels.map((l) => l.done), a.levels.map((l) => l.done));
-      expect(a.instrumentLessonsPlayed, 1);
+      expect(a.history, hasLength(1));
     });
   });
 

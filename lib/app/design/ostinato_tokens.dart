@@ -131,13 +131,11 @@ abstract final class OstinatoSize {
   static const double columnNarrow = 76;
   static const double columnWide = 84;
 
-  /// Drawn figures, three steps with the sides of the drawing (200 : 216).
+  /// Drawn figures, two steps with the sides of the drawing (200 : 216).
   static const double figureSmallWidth = 170;
   static const double figureSmallHeight = 184;
   static const double figureWidth = 200;
   static const double figureHeight = 216;
-  static const double figureLargeWidth = 220;
-  static const double figureLargeHeight = 236;
 }
 
 /// Type sizes in logical pixels (they scale with the user's text size).
@@ -178,7 +176,6 @@ abstract final class OstinatoType {
   /// One measured value that a screen is about: note name, cents, countdown.
   static const double figure = 42;
   static const double figureLarge = 56;
-  static const double figureStage = 96;
 }
 
 /// Corner radii.
@@ -208,9 +205,6 @@ abstract final class OstinatoRadius {
   /// Areas that fill most of a screen: camera view, tap pad.
   static const double xxl = 28;
   static const double pill = 40;
-
-  /// The "stand here" outline over the camera picture.
-  static const double cameraFrame = 90;
 
   static BorderRadius all(double radius) => BorderRadius.circular(radius);
 }

@@ -124,8 +124,6 @@ final class PathSummary {
     required this.next,
     required this.history,
     required this.ear,
-    required this.instrumentLessonsPlayed,
-    required this.instrumentRuns,
   });
   final List<PathLevel> levels;
   final PathNext? next;
@@ -133,7 +131,6 @@ final class PathSummary {
   /// Instrument (catalog course) lessons that have a run, in course order.
   final List<PathHistoryRow> history;
   final PathEar ear;
-  final int instrumentLessonsPlayed, instrumentRuns;
 
   int get levelCount => levels.length;
   int get unitCount => levels.fold(0, (a, l) => a + l.units.length);
@@ -194,11 +191,9 @@ PathSummary pathSummary(
     levels.add(PathLevel(level.level, units, done, total));
   }
   final history = <PathHistoryRow>[];
-  var runs = 0;
   for (final l in catalog.lessons) {
     final r = records[l.id];
     if (r == null || r.runs <= 0) continue;
-    runs += r.runs;
     history.add(
       PathHistoryRow(
         lessonId: l.id,
@@ -230,7 +225,5 @@ PathSummary pathSummary(
           ),
     history: history,
     ear: PathEar(earLessons, earRuns),
-    instrumentLessonsPlayed: history.length,
-    instrumentRuns: runs,
   );
 }
