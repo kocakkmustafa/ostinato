@@ -738,6 +738,12 @@ void main() {
               await tester.scrollUntilVisible(find.byKey(_no), 200);
               await _tap(tester, _no);
               expect(find.byKey(_undo), findsOneWidget);
+              // What the answer means begins on the visible part of the page.
+              expect(
+                tester.getTopLeft(find.byKey(_under)).dy,
+                inInclusiveRange(0, 568),
+                reason: id,
+              );
               expect(largestTextFaults(tester), isEmpty, reason: id);
             }
             expect(tester.takeException(), isNull);

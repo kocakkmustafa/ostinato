@@ -187,8 +187,21 @@ class EarAgeCard extends StatelessWidget {
     String text(UiCopy copy) => uiText(context, copy);
     const age = {'v0': kVoiceMinimumAge};
     final body = hankenText(size: OstinatoType.smallPlus, height: 1.45);
-    Widget button(String key, UiCopy label, bool filled, VoidCallback onTap) {
+    Widget button(String key, UiCopy label, bool filled, VoidCallback act) {
       final child = Text(text(label), textAlign: TextAlign.center);
+      void onTap() {
+        // In large text the card is higher than the phone and gets lower with
+        // the answer: without this its new text and the undo end up above the
+        // visible part of the page.
+        unawaited(
+          Scrollable.ensureVisible(
+            context,
+            alignmentPolicy: ScrollPositionAlignmentPolicy.keepVisibleAtStart,
+          ),
+        );
+        act();
+      }
+
       return Padding(
         padding: const EdgeInsets.only(top: OstinatoSpace.sm),
         child: SizedBox(
