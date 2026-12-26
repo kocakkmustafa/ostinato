@@ -273,11 +273,13 @@ void main() {
     ) async {
       file(_earFile).writeAsStringSync('{ half');
       await seedWeak(t);
-      expect(names(), hasLength(2));
+      expect(names(), hasLength(3)); // the list, the copy, the mark
+      expect(names(), contains('$_earFile.untold'));
       expect(file(setAsideCopy()).readAsStringSync(), '{ half');
       await show(t, list());
       await seen(t, _earNotice, 'the notice');
       expect(find.text(_earDamaged), findsOneWidget);
+      expect(names(), hasLength(2));
       expect(
         t.getBottomLeft(_earNotice).dy,
         lessThan(t.getTopLeft(_earCard).dy),

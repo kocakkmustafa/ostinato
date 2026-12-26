@@ -1,6 +1,5 @@
 // O2-052 (P2-27): a purchase that waits for approval still waits after the app
 // was closed, per account, and it never waits for ever.
-import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 

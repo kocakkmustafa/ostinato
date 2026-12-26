@@ -355,6 +355,12 @@ Future<LoadedProgress<T>> loadOrQuarantine<T>(
   } on StateError {
     // Same family: invalid structure.
   }
+  // Before the move, so that an end of the app in between loses no notice.
+  try {
+    await _untold(file.path).create();
+  } on FileSystemException {
+    // The course must open; the notice then lives as long as this run.
+  }
   await _quarantine(file, (now ?? DateTime.now)());
   (notify
           ? V1ProgressQuarantineNotice._files
@@ -362,6 +368,10 @@ Future<LoadedProgress<T>> loadOrQuarantine<T>(
       .add(file.path);
   return _found(<String, T>{}, quarantined: true);
 }
+
+/// O2-087: an empty file beside a course file that was set aside, until a screen
+/// has told it. It lies in the account's folder and leaves with it.
+File _untold(String path) => File('$path.untold');
 
 /// O2-087-T1: what a store's own reads found about its one file. Unlike the
 /// app-wide notices above it cannot speak about another account's file.
@@ -373,10 +383,25 @@ mixin V1ProgressFileState {
   bool get fileIsNewer => _newer;
 
   /// True once after this file was set aside; the app-wide notice is then told.
-  /// Until its own account's screen takes it, the event waits (in memory).
-  bool takeSetAside() =>
-      V1ProgressQuarantineNotice._files.remove(_path) ||
-      V1ProgressQuarantineNotice._otherFiles.remove(_path);
+  /// Until its own account's screen takes it, the event waits, also over the
+  /// end of the app.
+  bool takeSetAside() {
+    final path = _path;
+    if (path == null) return false;
+    var untold =
+        V1ProgressQuarantineNotice._files.remove(path) ||
+        V1ProgressQuarantineNotice._otherFiles.remove(path);
+    try {
+      final kept = _untold(path);
+      if (kept.existsSync()) {
+        untold = true;
+        kept.deleteSync();
+      }
+    } on FileSystemException {
+      // Told now, and perhaps once more.
+    }
+    return untold;
+  }
 
   /// Every read of the store's file goes through here.
   @protected
