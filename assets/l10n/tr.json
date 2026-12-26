@@ -12351,7 +12351,6 @@
 "20f9ccf245399d44":"Çıkarken her telde tam iki nota çaldım.",
 "29aabb775618f7c4":"Uzun La2'den sonra şeklin yeniden başladığı yer dışında hiç arka arkaya iki aşağı vuruş çalmadım.",
 "8f366209bf9ee16e":"Her grubu triole olarak çal: bir vuruşta üç eşit nota. İlk notaya hafifçe yüklen ki tam kliğe otursun. Alternatif penada bir grup aşağı-yukarı-aşağı, sonraki yukarı-aşağı-yukarı gider; bu yüzden her ikinci klik bir yukarı vuruşa denk gelir.",
-"6fc1c7c2b342f33d":"1. bölüm: şeklin şemasında 8 soruyu cevapla; işaretli notayı adlandır ya da bir notanın yerine dokun. 2. bölüm: üç kökü pesten tize ve geri çal: La2, La3, La4, sonra La4, La3, La2. Acele etme.",
 "474df00c11328455":"Notalarının en az %90'ı havuzdan gelir; cevapların kendi iki ölçüsü içinde başlar ve biter. Bunu kendin kontrol edersin; uygulama ölçmez.",
 "1bb40d912e175314":"Her basamağı en fazla üç kez dene. Sonra merdiveni bugünlük bırak. Bir dahaki sefere ♩=60 yerine, temiz çaldığın son tempodan başla.",
 "c588bbac2834932c":"Sekiz ölçünün tamamında notalarının en az %90'ı havuzdan gelir. Bunu kendin kontrol edersin; uygulama ölçmez.",
@@ -12662,6 +12661,7 @@
 "80581dabd701368f":"Bu geçiş dersi için birinci pozisyonda, çalmadığın ve duymadığın sekiz ölçülük bir dizi seç; örneğin porteyle yazılmış bir başlangıç gitar kitabından.",
 "08f6d93e62b1de52":"Çekme: tiz notayı çek, sonra onu basan parmağı küçük bir çekiş gibi telden hafifçe yana çekerek kaldır. Pes nota perdeliyse çekmeden önce onu başka bir parmakla basılı tut; açık telse tek parmak yeter.",
 "23f4a1e22ae7f883":"Teli bastırdın. Yalnız dokun, perde telinin tam üstünde. 12. perdede basılan nota flajoletle aynı yüksekliktedir; bu yüzden orada çan gibi bir tınıyı dinle.",
-"db84e512e2fbe886":"1. çalış, ölçülür: ekrandaki ezgiyi tek başına çal; ilk bölüm iki kez, sonra ikinci bölüm, 16 ölçü. Klikle dört ölçülük cümlelerle çalış, sonra 16 ölçünün tamamını ♩=66'da çal. 2. çalış, ölçülmez: eşlik ekranda yoktur. Parçanın notası sende varsa 16 ölçüyü ezginin altındaki sekizlik eşlikle çal."
+"db84e512e2fbe886":"1. çalış, ölçülür: ekrandaki ezgiyi tek başına çal; ilk bölüm iki kez, sonra ikinci bölüm, 16 ölçü. Klikle dört ölçülük cümlelerle çalış, sonra 16 ölçünün tamamını ♩=66'da çal. 2. çalış, ölçülmez: eşlik ekranda yoktur. Parçanın notası sende varsa 16 ölçüyü ezginin altındaki sekizlik eşlikle çal.",
+"c3a8c9d903f1680f":"1. bölüm: şeklin şemasında 8 soruyu cevapla; işaretli notayı adlandır. 2. bölüm: üç kökü pesten tize ve geri çal: La2, La3, La4, sonra La4, La3, La2. Acele etme."
 }
 }

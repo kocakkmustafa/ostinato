@@ -17,7 +17,7 @@ Every English guitar and ear lesson was read from beginning to end as a learner 
 - **498 places in 229 lessons**: 193 were false or left out something needed, 305 were unclear.
 - 281 of them stand in texts of the lesson page or (the pass rule) of the result page. 217 stand in "common errors" and "make it easier", which no screen shows today.
 - 27 more confirmed repairs belong to the five guitar level tests. They were handed to the session that rewrites these tests and are not in this branch's count.
-- They lead to 432 different English texts, two of which the app already had; each of the others got a Turkish text and one in each of the 12 other languages.
+- They lead to 432 different text pairs (English with Turkish), made of 431 different English texts. The app already had two of the pairs; each of the other 430 got one text in each of the 12 other languages.
 
 | Part | shown | not shown |
 |---|---|---|
@@ -57,12 +57,19 @@ One repair in the data: the sound example of the three power chord lessons `gtr-
 | pt-BR | 430 | 432 | 13 | 6 |
 | zh-Hans | 430 | 432 | 12 | 3 |
 
+The second reader of a language read all changed texts beside the English. Two Italian and two Portuguese sentences were worded anew afterwards, because the guard against promises reads "pronto" (ready) as "soon"; after the final reviews one task was corrected in all 14 languages and seven texts in Spanish, Indonesian, Hindi and German.
+
+## The final reviews
+
+Two independent AI reviewers read the finished change. The first read all 501 changed places (498 texts and the three sound examples) against the lesson data and found one false text: the task of `gtr-s3-m11-06` named a kind of question that its drill never asks. The second checked the 14 catalogs, the structure and this record, read 63 texts in each of the 12 languages and found three existing tests that still expected old sentences, four texts with a wrong button name or count, and two weak places in this record. All of it is repaired.
+
 ## Limits, stated honestly
 
 - One reading by one reader finds much, not everything. The 233 lessons outside the second look were read for faults once.
 - Nothing was seen on a device and nothing was heard: the readers had the texts and the lesson data, and the facts about the screens were read from the code.
 - The lead line of `gtr-s3-m13-11` has no note lengths in the lesson data. The text now says: quarter notes, the last note of each bar held.
 - The sound example of `gtr-s2-m06-08` sounds only the bass note on beat 1, because the app cannot play a chord there. It is not false, but it is not the whole exercise. Left as it is.
+- `gtr-s2-m09-02`, `gtr-s4-m16-04` and `gtr-s1-m02-12` say "tap where a note is". The question exists, but the answer is a button with the fret number, not a place on the diagram. Not repaired here.
 
 ## Findings that were not repaired
 
@@ -76,7 +83,7 @@ One repair in the data: the sound example of the three power chord lessons `gtr-
 | gtr02-12 | gtr-s1-m02-09 | commonErrors.1.fix | The text names the two notes, and G3 to A3 occurs only once in the melody (end of bar 2 to start of bar 3). The learner finds the place even without knowing the term. |
 | gtr02-13 | gtr-s1-m02-10 | explanation.0 | This is the settled line of the checkpoints, and the task shows that the lesson is passed at ♩=72. The learner does nothing different because of it. |
 | gtr03-02 | gtr-s1-m03-01 | explanation.3 | The page says that four clicks come before the first clap, and the fix speaks of counting before the clap starts. The count-in can only be these four clicks. |
-| gtr03-05 | gtr-s1-m03-01 | commonErrors.2.fix | The text is sound advice for a clap the phone does not hear. Open: whether the app needs a new calibration for headphones, or can do one with them, is not in the pack, so a promise about it could be false. Worth a check in the app. |
+| gtr03-05 | gtr-s1-m03-01 | commonErrors.2.fix | The text is sound advice for a clap the phone does not hear. Open: whether the app needs a new calibration for headphones, or can do one with them, was not in the reader's material, so a promise about it could be false. Worth a check in the app. |
 | gtr03-12 | gtr-s1-m03-05 | explanation.0 | The sentence is true, and head and stem were introduced in m03-02. With the hint "in written music" added there (gtr03-06) it needs no repeat. |
 | gtr03-13 | gtr-s1-m03-05 | explanation.1 | The sentence is true and follows directly on the half note; what the learner has to do, hold four beats, is clear. The hint in m03-02 (gtr03-06) covers it. |
 | gtr03-14 | gtr-s1-m03-07 | explanation.0 | The instruction is right and complete: hand flat, all six strings, no pressing. A tip for strings that still ring would be an extra; nothing in the text misleads. |
@@ -94,7 +101,7 @@ One repair in the data: the sound example of the three power chord lessons `gtr-
 | gtr05-28 | gtr-s2-m05-13 | explanation.3 | G to A and A to Am are indeed new pairs, but all shapes are known and the text is right. The fix of error 1 loops a late change, and the easier version practises the lines alone and then joins them. |
 | gtr07-17 | gtr-s2-m07-10 | selfCheck.0 | Goal, task and explanation 5 say what has to be reached: the 8 bars in time at ♩=72, each change on beat 1. No checkpoint of the course has a self check and most have no pass rule, so this is the form of the checkpoints, not a gap in this lesson. Whether checkpoints without listening should get a self check is a question for the whole course. |
 | gtr08-12 | gtr-s2-m08-13 | explanation.2 | The finger is known: m08-01 teaches one finger per fret (finger 1 on fret 1, finger 2 on fret 2), and the module repeats it up to the checkpoint. The frets and strings are given. |
-| gtr09-01 | gtr-s2-m09-01 | explanation.2 | Natural notes are among the terms already explained earlier in the guitar course (list in READER.md), and m02-12 practised them. The sentence is true: only E–F and B–C are one fret apart. |
+| gtr09-01 | gtr-s2-m09-01 | explanation.2 | Natural notes are among the terms already explained earlier in the guitar course, and m02-12 practised them. The sentence is true: only E–F and B–C are one fret apart. |
 | gtr09-03 | gtr-s2-m09-02 | practice.task | There are exactly seven natural names, so choosing seven gives A to G, which is what is meant. Title, goal and explanations speak only of natural notes; nobody learns or does something false. |
 | gtr09-07 | gtr-s2-m09-04 | explanation.2 | Home was taught before: m02-09 says the last note C4 "sounds like home", and m05-09 says chord I feels like home. The sentence itself says the home note is C. |
 | gtr09-08 | gtr-s2-m09-05 | adaptation | The instruction is complete without the word: loop E4 F♯4 G4 at ♩=50, then play the scale. The learner knows exactly what to do. |
@@ -136,10 +143,10 @@ One repair in the data: the sound example of the three power chord lessons `gtr-
 | gtr04-13 | code: a held checkpoint without own self check shows three general lines (v1_lesson_reader_screen.dart:506-534), so nothing is missing |
 | gtr06-07 | the line is neither shown, played nor judged for this lesson (the app does not listen, no sample); goal and task say it right; the changed form would make the app play the bass alone as its sound example, a new fault |
 | gtr12-10 | the line is neither shown nor played; the notation has no pinch with a length; the task gives the length in words |
-| gtr13-01 | code: a swing mark makes the line unreadable for the app, so the sound example and the listening would fall away; the even sample is named in the text instead (mine) |
+| gtr13-01 | code: a swing mark makes the line unreadable for the app, so the sound example and the listening would fall away; the even sample is named in the text instead (repair by the session itself) |
 | gtr13-05 | same as gtr13-01 |
 | gtr13-16 | the line is neither shown nor played, the right lengths are not certain; what the learner needs must stand in the task (second look) |
-| ear02-12 | code: the start at 60 is meant, clap.tempo counts (v1_lesson.dart:394-396) and a pass needs 70; the texts say from 60 to 70 instead (mine) |
+| ear02-12 | code: the start at 60 is meant, clap.tempo counts (v1_lesson.dart:394-396) and a pass needs 70; the texts say from 60 to 70 instead (repair by the session itself) |
 | gtr19-12 | code: this page does show a staff above the TAB (practice_staff.dart:75-83) |
 | gtr20-04 | code: this page does show a staff above the TAB (practice_staff.dart:84) |
 
