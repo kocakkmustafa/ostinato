@@ -144,6 +144,87 @@ void main() {
     });
   });
 
+  group('who was confirmed last (O2-116)', () {
+    late OstinatoLastConfirmationStore last;
+    File lastFile() =>
+        File('${dir.path}/device_only/ostinato.confirmed.v1.json');
+    final alice = MotionLastConfirmation(
+      userId: _alice,
+      confirmedAt: DateTime.utc(2026, 12, 26, 4),
+    );
+    setUp(() => last = OstinatoLastConfirmationStore(supportRoot: dir));
+
+    test(
+      'reads back what was written, from the folder without backup',
+      () async {
+        expect(await last.read(), isNull);
+        await last.write(alice);
+        expect(lastFile().existsSync(), isTrue);
+        final back = await last.read();
+        expect(back!.userId, _alice);
+        expect(back.confirmedAt, alice.confirmedAt);
+        expect(await store.read(), isNull, reason: 'the membership is apart');
+      },
+    );
+
+    test(
+      'a write then a clear, not awaited in between, ends cleared',
+      () async {
+        await Future.wait([last.write(alice), last.clear()]);
+        expect(await last.read(), isNull);
+        expect(lastFile().existsSync(), isFalse);
+        await last.clear();
+      },
+    );
+
+    test('a file that cannot be trusted is ignored', () async {
+      await last.write(alice);
+      for (final text in [
+        '',
+        '{ this is not json',
+        '[1]',
+        jsonEncode({'schemaVersion': 1}),
+        jsonEncode({'schemaVersion': 2, 'record': alice.toJson()}),
+        jsonEncode({
+          'schemaVersion': 1,
+          'record': alice.toJson()..['confirmedAt'] = 'yesterday',
+        }),
+      ]) {
+        lastFile().writeAsStringSync(text);
+        expect(await last.read(), isNull, reason: text);
+      }
+    });
+  });
+
+  group('forgetting one person (O2-116)', () {
+    late OstinatoLastConfirmationStore last;
+    File lastFile() =>
+        File('${dir.path}/device_only/ostinato.confirmed.v1.json');
+    setUp(() async {
+      last = OstinatoLastConfirmationStore(supportRoot: dir);
+      await last.write(
+        MotionLastConfirmation(userId: _alice, confirmedAt: DateTime.now()),
+      );
+    });
+
+    test('takes that record, also with other letter case', () async {
+      await last.forget(_alice.toUpperCase());
+      expect(lastFile().existsSync(), isFalse);
+      await last.forget(_alice);
+    });
+
+    test('leaves the record of somebody else', () async {
+      await last.forget(_bob);
+      expect((await last.read())?.userId, _alice);
+    });
+
+    test('takes a file nobody can read', () async {
+      lastFile().writeAsStringSync('{ not json');
+      await last.forget(_bob);
+      expect(lastFile().existsSync(), isFalse);
+    });
+  });
+
   group('operations run in the order they were asked', () {
     test(
       'a write then a clear, not awaited in between, ends cleared',
