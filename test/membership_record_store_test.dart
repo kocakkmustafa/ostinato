@@ -177,6 +177,25 @@ void main() {
       },
     );
 
+    test('a clear that cannot reach the file says so', () async {
+      await last.write(alice);
+      final folder = Directory('${dir.path}/device_only');
+      Future<void> mode(String value) async {
+        final done = await Process.run('chmod', [value, folder.path]);
+        expect(done.exitCode, 0);
+      }
+
+      await mode('000');
+      try {
+        await expectLater(last.clear(), throwsA(isA<FileSystemException>()));
+      } finally {
+        await mode('700');
+      }
+      expect((await last.read())?.userId, _alice);
+      await last.clear();
+      expect(await last.read(), isNull);
+    });
+
     test('a file that cannot be trusted is ignored', () async {
       await last.write(alice);
       for (final text in [

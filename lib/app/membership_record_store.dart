@@ -75,7 +75,12 @@ final class _RecordFile {
     StackTrace? trace;
     for (final file in [_file, _pending]) {
       try {
-        if (await file.exists()) await file.delete();
+        // Core relies on hearing that a record may still be there. exists() and
+        // delete() call a file they cannot reach "not found"; length() does not.
+        await file.length();
+        await file.delete();
+      } on PathNotFoundException {
+        continue;
       } on Object catch (error, stack) {
         if (failure == null) {
           failure = error;
