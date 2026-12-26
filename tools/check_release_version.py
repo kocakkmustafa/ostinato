@@ -262,7 +262,7 @@ def auto_candidate_branch(root):
         names.append(_git(root, "symbolic-ref", "--short", "-q", "HEAD").strip())
     except Unreadable:
         pass  # detached HEAD ya da git yok: CI değişkenlerine bak
-    names += [os.environ.get("GITHUB_REF_NAME", ""), os.environ.get("GITHUB_BASE_REF", "")]
+    names += [os.environ.get(k, "") for k in ("GITHUB_REF_NAME", "GITHUB_HEAD_REF", "GITHUB_BASE_REF")]
     return next((n for n in names if n.startswith("release/")), "")
 
 

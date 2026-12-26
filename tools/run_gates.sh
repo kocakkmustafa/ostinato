@@ -96,6 +96,9 @@ pending_red=0
 # ile bağlanan kapılar için geçerlidir; başka kapıda 3 normal başarısızlıktır.
 awaiting=0
 await_ok=0
+# Sürüm adayında (`release/*` dalı ya da OSTINATO_RELEASE_CANDIDATE=1; O2-116/K8) bekleyen kanıt YETMEZ:
+# sonuç dosyası hiç yoksa kapı KIRMIZIDIR. Aday olup olmadığı okunamazsa da aday sayılır.
+_candidate="$(python3 -B -c 'import pathlib, sys; sys.path.insert(0, "tools"); import check_release_version as r; print(r.auto_candidate_branch(pathlib.Path(".")))' 2>/dev/null)" || _candidate="okunamadı"
 # Bekleyen kapılar (OST-117, Yönetim kararı 2026-12-02): ürün-durumu kırmızısı olup sahibi
 # bilet açılmış kapılar `tools/ci_pending_gates.tsv`de ADIYLA ve BİLETİYLE yazılır
 # (ad<TAB>bilet<TAB>neden). Kırmızılıkları GİZLENMEZ (⏸ satırı + özet), yalnız bu PR'da CI'ı
@@ -117,7 +120,10 @@ _run_in() {  # $1 = küme, $2 = ad, geri kalanı komut
   ticket="$(_pending_ticket "$name")"
   local rc=0
   "$@" || rc=$?
-  if [ "$rc" -eq 3 ] && [ "$await_ok" -eq 1 ] && [ -z "$ticket" ]; then
+  if [ "$rc" -eq 3 ] && [ "$await_ok" -eq 1 ] && [ -z "$ticket" ] && [ -n "$_candidate" ]; then
+    printf '   ⛔ %s — SÜRÜM ADAYINDA KANIT YOK (%s)\n' "$name" "$_candidate"
+    fail=1
+  elif [ "$rc" -eq 3 ] && [ "$await_ok" -eq 1 ] && [ -z "$ticket" ]; then
     printf '   ⏳ %s — KANIT BEKLİYOR (yeşil sayılmaz)\n' "$name"
     awaiting=$((awaiting + 1))
   elif [ "$rc" -eq 0 ]; then

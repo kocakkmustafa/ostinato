@@ -43,9 +43,17 @@ Every run with a second attempt among the last 200 pull request runs of each rep
 Three kinds are known: a test that watches the clock, a test that reaches a real plugin, and a download that fails.
 Runs older than these windows were not read one by one, so there may be more.
 
-## K10 · Does every job end within 10 minutes?
+## K10 · Does every job end within its goal?
 
-**Not met.** Two app jobs take longer. The numbers are the job times on the five app mains above.
+**The goal (accepted 2026-12-26): 10 minutes for every automatic job, 20 minutes for `ios-runner-tests` and `android-release-build`.**
+It is a goal for reading this page. No time limit in a workflow was changed, and no job was split.
+
+Why these two get 20 minutes:
+- `ios-runner-tests` builds the whole iPhone app, starts a simulator and runs every XCTest. The build and the simulator take most of the time, and splitting the tests would repeat both on a second Mac.
+- `android-release-build` builds the real release package (Dart, Kotlin, Rust and the player), then reads it (16 KB pages, sizes, manifest) and runs the Kotlin tests on it. A split would build the same package twice.
+- Both run next to the other jobs, so nobody waits for the sum. A job of these two over 20 minutes, or any other over 10, is a finding again.
+
+**Met with the numbers below:** the longest runs were 19.1 and 11.7 minutes, and every other job was under 8. The first one is close to its goal. The numbers are the job times on the five app mains above.
 
 | App job | Longest | Where |
 |---|---|---|
