@@ -36,6 +36,9 @@ import traceback
 from dataclasses import dataclass, field
 from pathlib import Path
 
+sys.path.append(str(Path(__file__).resolve().parent))
+import simlog  # noqa: E402
+
 ROOT = Path(__file__).resolve().parents[2]
 PACKAGE = "com.yulalab.ostinato"
 LEAST_DISK_GB = 25
@@ -259,6 +262,8 @@ def allow_keyboard(app, out):
 # ---- the device ----------------------------------------------------------------------------------
 
 class Android:
+    where = "in the device log"
+
     def __init__(self, serial):
         if not re.fullmatch(r"emulator-\d+", serial):
             raise Stop("only an emulator: the app's data is cleared")
@@ -324,7 +329,11 @@ class Ios:
             raise Stop("the full id of one simulator is needed, not 'booted' or a name")
         self.simctl = ("xcrun", "simctl")
         self.id = udid
-        self.console = None
+        self.console = self.system = None
+
+    @property
+    def where(self):
+        return "neither on the console nor in the system log" + self.system.trouble()
 
     def install(self, app, wipe):
         if plistlib.loads((app / "Info.plist").read_bytes()).get("CFBundleIdentifier") != PACKAGE:
@@ -337,16 +346,30 @@ class Ios:
 
     @contextlib.contextmanager
     def started(self, log):
-        with open(log, "wb") as f:
+        """The app's lines from the console and, since iOS 27, from the system log: [log] holds both."""
+        said = log.with_name(f"{log.stem}-console.log")
+        self.stop()  # an app that is still there would speak into this run
+
+        def text():
+            console = said.read_text(encoding="utf-8", errors="replace")
+            if system := [line for _, line in self.system.lines()]:
+                whole = console[:console.rfind("\n") + 1].splitlines()
+                console = "".join(f"{x}\n" for x in [*(x for x in whole if not simlog.ours(x)), *simlog.both(whole, system)])
+            log.write_text(console, encoding="utf-8")
+            return console
+        with simlog.SystemLog(self.id, log.with_name(f"{log.stem}-system.log"), self.simctl) as self.system, \
+                open(said, "wb") as f:
+            self.system.now()
             self.console = subprocess.Popen(
                 [*self.simctl, "launch", "--console-pty", "--terminate-running-process", self.id, PACKAGE],
                 stdout=f, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL)
             try:
-                yield lambda: log.read_text(encoding="utf-8", errors="replace")
+                yield text
             finally:
-                self.stop()
-                self.console.terminate()  # the simctl process started above
-                self.console.wait()
+                try:
+                    self.stop()
+                finally:
+                    simlog.end(self.console)  # the simctl process started above
 
     def alive(self):
         return self.console.poll() is None
@@ -364,7 +387,7 @@ class Ios:
         sh(*self.simctl, "io", self.id, "screenshot", file)
 
     def stop(self):
-        subprocess.run([*self.simctl, "terminate", self.id, PACKAGE], capture_output=True)
+        subprocess.run([*self.simctl, "terminate", self.id, PACKAGE], capture_output=True, timeout=60)
 
     def open(self):
         sh(*self.simctl, "launch", self.id, PACKAGE)
@@ -381,7 +404,7 @@ def follow(device, log, end, limit, moments=(), step=3, last=lambda: None):
     """The whole log up to the app's last line. [moments]: (line it waits for, what is done then) each.
     [last]: done after the last line, while the app is still there."""
     with device.started(log) as text:
-        until, waiting = time.time() + limit, list(moments)
+        until, waiting, now = time.time() + limit, list(moments), ""
         while time.time() < until:
             time.sleep(step)
             alive = device.alive()
@@ -395,6 +418,8 @@ def follow(device, log, end, limit, moments=(), step=3, last=lambda: None):
                 return now
             if not alive:
                 raise Stop(f"the app ended by itself: {log.name}")
+        if not simlog.OURS.search(now):
+            raise Stop(f"no line of the app in {limit} s, {device.where}: {log.name}")
     raise Stop(f"not finished after {limit} s: {log.name}")
 
 

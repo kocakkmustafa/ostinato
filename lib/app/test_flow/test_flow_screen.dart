@@ -30,6 +30,7 @@ import '../retention/weekly_goal.dart';
 import '../retention/weekly_goal_store.dart';
 import '../screens/settings_copy.dart';
 import '../ui_copy.dart';
+import '../voice/ear_singing.dart';
 import 'test_flow_copy.dart';
 import 'test_flow_store.dart';
 
@@ -58,6 +59,7 @@ class TestFlowScreen extends StatefulWidget {
     required this.checks,
     this.runPart,
     this.wayBack,
+    this.earSinging,
   });
 
   final V1Lesson lesson;
@@ -70,6 +72,11 @@ class TestFlowScreen extends StatefulWidget {
 
   /// Opens the lessons a part names when it did not pass.
   final WayBack? wayBack;
+
+  /// The age answer in a sung ear test, kept by the page below. Without a yes
+  /// its sung parts are not shown. They never decide the test, and a result
+  /// they have is kept.
+  final EarSinging? earSinging;
 
   @override
   State<TestFlowScreen> createState() => _TestFlowScreenState();
@@ -95,7 +102,19 @@ class _TestFlowScreenState extends State<TestFlowScreen> {
   @override
   void initState() {
     super.initState();
+    widget.earSinging?.addListener(_earChanged);
     unawaited(_load());
+  }
+
+  /// The account may tell the age while the test is open.
+  void _earChanged() {
+    if (mounted) setState(() {});
+  }
+
+  @override
+  void dispose() {
+    widget.earSinging?.removeListener(_earChanged);
+    super.dispose();
   }
 
   Future<void> _load() async {
@@ -541,7 +560,10 @@ class _TestFlowScreenState extends State<TestFlowScreen> {
                     ),
                   ),
                   const SizedBox(height: OstinatoSpace.md),
-                  for (var i = 0; i < _parts.length; i++) _partTile(context, i),
+                  for (var i = 0; i < _parts.length; i++)
+                    if ((widget.earSinging?.allowed ?? true) ||
+                        _parts[i].kind != V1SectionKind.selfCheck)
+                      _partTile(context, i),
                   if (next != null) ...[
                     const SizedBox(height: OstinatoSpace.md),
                     FilledButton(

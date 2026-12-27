@@ -2853,6 +2853,7 @@
 "b1870d546b32944a":"Esta verificação precisa do microfone do próprio celular. Desconecte os fones e outros aparelhos de áudio e comece de novo.",
 "cc340ea1d116f59a":"O microfone parou ou não pôde ser aberto. Comece de novo.",
 "c1f8f788757ba345":"Avaliado pela afinação medida do seu piano: {v0} cents em relação à altura padrão.",
+"f0514f595d299812":"Sua resposta à pergunta sobre a idade para cantar também é apagada.",
 "7fa9f6a33c209bf1":"A afinação medida do seu piano também é apagada.",
 "16baa02806020228":"A cópia também inclui a afinação medida do seu piano.",
 "1cbcde66a2f9fb14":"Na prática medida, o microfone escuta as notas que você toca e os ritmos que você marca com palmas. O áudio é processado neste dispositivo e não é enviado. O que você toca não é gravado, a menos que você ative a escuta da sua própria gravação; nesse caso, o que você toca no violão e suas palmas ficam só no armazenamento temporário deste dispositivo e são apagados quando você sai da aula ou do app, ou na próxima vez que o app abrir depois de um fechamento inesperado. Pedimos a permissão na primeira vez que algo no app precisa do microfone, por exemplo o afinador ou uma aula medida. Sem ela, você ainda pode ler as aulas e usar as autoavaliações.",

@@ -9,6 +9,7 @@ import 'package:ostinato/app/practice/loop/v1_course_catalog.dart';
 import 'package:ostinato/app/practice/loop/v1_course_copy.dart';
 import 'package:ostinato/app/practice/loop/v1_lesson_reader_screen.dart';
 
+import 'support/ear_singing_rig.dart';
 import 'support/practice_host.dart';
 
 final DateTime _at = DateTime.utc(2026, 12, 22);
@@ -69,6 +70,7 @@ Future<void> _pump(
             checks: _Checks(),
             existing: existing,
             courseState: state,
+            earSinging: adultSings,
           ),
         ),
       ),

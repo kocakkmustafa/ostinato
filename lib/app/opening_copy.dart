@@ -4,6 +4,7 @@ import 'screens/settings_copy.dart';
 import 'screens/v1_home_copy.dart';
 import 'sync/progress_sync_copy.dart';
 import 'ui_copy.dart';
+import 'voice/voice_copy.dart';
 
 /// Which of two texts the screens show: the one for the closed course or the
 /// one that waits for its opening (`docs/openings/README.md`). The screens ask
@@ -35,6 +36,11 @@ abstract final class OpeningCopy {
   /// need no edition for each pair of open courses.
   static UiCopy? resetPianoToo({bool piano = ostinatoPianoAvailable}) {
     return piano ? PianoTuningCopy.resetToo : null;
+  }
+
+  /// O2-155: the texts of the open voice course name the age answer themselves.
+  static UiCopy? resetAgeToo({bool voice = ostinatoVoiceAvailable}) {
+    return voice ? null : VoiceCopy.resetAgeToo;
   }
 
   static UiCopy? copyPianoToo({bool piano = ostinatoPianoAvailable}) {

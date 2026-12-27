@@ -13,6 +13,7 @@ import 'package:ostinato/app/practice/loop/practice_progress_store.dart';
 import 'package:ostinato/app/practice/loop/v1_course_catalog.dart';
 import 'package:ostinato/app/practice/loop/v1_lesson_reader_screen.dart';
 
+import 'support/ear_singing_rig.dart';
 import 'support/practice_host.dart';
 
 V1Lesson ear(String id) => V1Lesson.fromJson(
@@ -99,7 +100,9 @@ void main() {
     expect(l.availability, V1LessonAvailability.selfCheck);
     final checks = _Checks();
     await tester.pumpWidget(
-      practiceHost(V1LessonReaderScreen(lesson: l, checks: checks)),
+      practiceHost(
+        V1LessonReaderScreen(lesson: l, checks: checks, earSinging: adultSings),
+      ),
     );
     await tester.pumpAndSettle();
     expect(find.text(DrillCopy.bannerSingingAlternative.$1), findsOneWidget);

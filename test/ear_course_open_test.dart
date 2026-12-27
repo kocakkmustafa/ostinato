@@ -15,6 +15,7 @@ import 'package:ostinato/app/practice/loop/v1_practice_list_screen.dart';
 import 'package:ostinato/app/practice/setup/setup_profile_store.dart';
 
 import 'support/course_file_counts.dart';
+import 'support/ear_singing_rig.dart';
 import 'support/practice_host.dart';
 
 final class _NoProgress implements V1PracticeProgress {
@@ -159,6 +160,7 @@ void main() {
           key: const ValueKey('sung'),
           lesson: sung,
           checks: _NoChecks(),
+          earSinging: adultSings,
         ),
       ),
     );
@@ -185,6 +187,7 @@ void main() {
             key: ValueKey(l.id),
             lesson: l,
             checks: _NoChecks(),
+            earSinging: adultSings,
           ),
         ),
       );
