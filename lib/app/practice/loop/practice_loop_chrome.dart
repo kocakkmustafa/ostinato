@@ -291,6 +291,7 @@ class PracticePrimary extends StatefulWidget {
     super.key,
     required this.c,
     required this.score,
+    required this.tempoSign,
     required this.guides,
     required this.listen,
     required this.stageMode,
@@ -302,6 +303,9 @@ class PracticePrimary extends StatefulWidget {
 
   final PracticeSessionController c;
   final PracticeScore score;
+
+  /// `V1Lesson.tempoSign` of the lesson.
+  final String Function(String text) tempoSign;
   final Set<Guide> guides;
   final ReferenceListenController listen;
   final bool stageMode;
@@ -425,6 +429,7 @@ class _PracticePrimaryState extends State<PracticePrimary> {
           ReferenceListenBar(
             controller: listen,
             score: score,
+            tempoSign: widget.tempoSign,
             tempos: [c.tempo.bpm],
             enabled: referenceEnabled,
           ),

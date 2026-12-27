@@ -17,6 +17,7 @@ class ReferenceListenBar extends StatelessWidget {
     super.key,
     required this.controller,
     required this.score,
+    required this.tempoSign,
     required this.tempos,
     this.enabled = true,
     this.port,
@@ -24,6 +25,9 @@ class ReferenceListenBar extends StatelessWidget {
 
   final ReferenceListenController controller;
   final PracticeScore score;
+
+  /// `V1Lesson.tempoSign` of the lesson.
+  final String Function(String text) tempoSign;
 
   /// Tempos to offer, fastest first (`[target, open]` or the current one).
   final List<int> tempos;
@@ -77,7 +81,7 @@ class ReferenceListenBar extends StatelessWidget {
                         : null,
                     icon: const Icon(Icons.headphones),
                     label: Text(
-                      score.tempoSign(
+                      tempoSign(
                         uiText(
                           context,
                           ReferenceCopy.listenAt,
@@ -95,7 +99,7 @@ class ReferenceListenBar extends StatelessWidget {
                 context,
                 ReferenceCopy.preparing,
               ),
-              ReferenceListenState.playing => score.tempoSign(
+              ReferenceListenState.playing => tempoSign(
                 uiText(context, ReferenceCopy.playing, values: {'v0': c.bpm}),
               ),
               ReferenceListenState.unavailable => uiText(

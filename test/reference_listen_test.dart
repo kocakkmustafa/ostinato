@@ -125,6 +125,7 @@ void main() {
           body: ReferenceListenBar(
             controller: c,
             score: score,
+            tempoSign: (text) => text,
             tempos: const [60, 40, 60],
             port: (_) => port,
           ),

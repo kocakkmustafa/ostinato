@@ -1,6 +1,5 @@
 import 'dart:math' as math;
 
-import '../../curriculum/tempo_note.dart';
 import 'metronome.dart';
 import 'practice_staff.dart';
 
@@ -64,7 +63,6 @@ final class PracticeScore {
     required this.totalBeats,
     required this.meter,
     this.staff,
-    this.dottedTempo = false,
   });
 
   final List<PracticeEvent> events;
@@ -74,13 +72,6 @@ final class PracticeScore {
 
   /// Set when the lesson asks the learner to read from a staff (O2-143).
   final PracticeStaffPlan? staff;
-
-  /// The lesson's tempo counts dotted quarters; only the sign on the screen
-  /// follows it, no beat and no judgement.
-  final bool dottedTempo;
-
-  /// [text] with the tempo sign of the lesson.
-  String tempoSign(String text) => tempoNote(text, dotted: dottedTempo);
 
   /// The line on a staff; null for every other lesson.
   late final List<StaffBar>? staffBars = engraveStaff(this);
@@ -154,7 +145,6 @@ final class PracticeScore {
       beatsPerBar: beatsPerBar,
       totalBeats: beatsPerBar.toDouble(),
       meter: meterAt(bar),
-      dottedTempo: dottedTempo,
     );
   }
 
@@ -198,7 +188,6 @@ final class PracticeScore {
     String sequence, {
     bool powerChordLabels = false,
     PracticeStaffPlan? staff,
-    bool dottedTempo = false,
   }) {
     var text = sequence.trim();
     if (text.isEmpty) throw const FormatException('Empty sequence');
@@ -347,7 +336,6 @@ final class PracticeScore {
       totalBeats: passBeats * repeats,
       meter: written,
       staff: staff,
-      dottedTempo: dottedTempo,
     );
   }
 

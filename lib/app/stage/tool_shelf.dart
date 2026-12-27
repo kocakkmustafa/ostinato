@@ -137,6 +137,7 @@ class ToolShelf extends StatelessWidget {
                   ReferenceListenBar(
                     controller: listen,
                     score: c.score,
+                    tempoSign: metronome?.tempoSign ?? (text) => text,
                     tempos: <int>[c.tempo.bpm],
                   ),
                 ),

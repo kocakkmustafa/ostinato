@@ -15,6 +15,7 @@ import 'package:ostinato/app/practice/loop/practice_progress_store.dart';
 import 'package:ostinato/app/practice/loop/practice_result_screen.dart';
 import 'package:ostinato/app/practice/loop/practice_score.dart';
 import 'package:ostinato/app/practice/loop/practice_tempo_ladder.dart';
+import 'package:ostinato/app/practice/loop/practice_transport.dart';
 import 'package:ostinato/app/practice/loop/reference_listen.dart';
 import 'package:ostinato/app/practice/loop/reference_listen_bar.dart';
 import 'package:ostinato/app/practice/loop/v1_course_catalog.dart';
@@ -26,6 +27,8 @@ import 'package:ostinato/app/stage/next_day_repeat.dart';
 import 'package:ostinato/app/stage/next_day_repeat_screen.dart';
 import 'package:ostinato/app/stage/path_layer.dart';
 import 'package:ostinato/app/stage/path_summary.dart';
+import 'package:ostinato/app/stage/stage_metronome.dart';
+import 'package:ostinato/app/stage/tool_shelf.dart';
 
 import 'support/practice_host.dart';
 import 'support/ux_05f_rig.dart';
@@ -288,11 +291,46 @@ void main() {
             body: ReferenceListenBar(
               controller: listen,
               score: score.onlyBar(0),
+              tempoSign: lesson.tempoSign,
               tempos: [open],
             ),
           ),
         );
         expect(find.text('Listen at $sign$open'), findsOneWidget);
+      });
+
+      testWidgets('the metronome and the tools of the stage', (t) async {
+        final rig = Rig05f();
+        final run = rig.factory(
+          score,
+          PracticeTempo(openBpm: open, targetBpm: target),
+          const PassCriteria(minAccuracy: .8),
+        );
+        final listen = ReferenceListenController();
+        final metronome = StageMetronome(listen, () => null)
+          ..attach(run, tempoSign: lesson.tempoSign);
+        await show(
+          t,
+          Scaffold(
+            body: ToolShelf(
+              open: true,
+              onToggle: () {},
+              controller: run,
+              listen: listen,
+              metronome: metronome,
+              pinned: false,
+              onPinned: (_) {},
+            ),
+          ),
+        );
+        expect(find.text('Listen at $sign$open'), findsOneWidget);
+        expect(_signs(t), {sign});
+        expect(metronome.tempoSign('♩=${metronome.bpm}'), '$sign$open');
+        await t.pumpWidget(const SizedBox());
+        metronome.dispose();
+        listen.dispose();
+        run.dispose();
+        await t.runAsync(rig.audio.dispose);
       });
     });
   }
@@ -344,7 +382,7 @@ void main() {
       lesson.practice.sequence!,
       powerChordLabels: true,
     );
-    expect((signed.dottedTempo, bare.dottedTempo), (true, false));
+    expect(lesson.countsDottedQuarters, isTrue);
     expect(signed.totalBeats, bare.totalBeats);
     expect(signed.beatsPerBar, bare.beatsPerBar);
     expect(signed.clicksInBar(0), bare.clicksInBar(0));

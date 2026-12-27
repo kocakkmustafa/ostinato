@@ -1085,6 +1085,7 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
                   key: const Key('v1-reader-reference'),
                   controller: _listen,
                   score: score,
+                  tempoSign: lesson.tempoSign,
                   tempos: [
                     _l.lesson.practice.tempo?.target ?? 60,
                     _l.lesson.practice.tempo?.open ?? 60,

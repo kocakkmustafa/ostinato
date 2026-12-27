@@ -12,6 +12,7 @@ import '../age_question_host.dart';
 import '../app_theme.dart';
 import '../content.dart' show Discipline;
 import '../course_access.dart';
+import '../curriculum/v1_lesson.dart' show V1Lesson;
 import '../design/app_scope.dart' show ContentRepositoryScope;
 import '../design/busy.dart';
 import '../design/glass_layer.dart';
@@ -1217,7 +1218,7 @@ class _StageHomeScreenState extends State<StageHomeScreen>
     super.dispose();
   }
 
-  void _gotController(PracticeSessionController c) {
+  void _gotController(PracticeSessionController c, V1Lesson lesson) {
     // Called from the practice screen's initState (mid build): defer.
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
@@ -1225,7 +1226,7 @@ class _StageHomeScreenState extends State<StageHomeScreen>
       _inResult = false;
       _lastFailure = null; // a new screen's run decides on its own
       _pc = c..addListener(_onRun);
-      _metronome.attach(c);
+      _metronome.attach(c, tempoSign: lesson.tempoSign);
       // A new screen starts idle: an old one that was disposed mid-preview
       // cannot leave the lock behind.
       _releasePreviewLock();
@@ -2085,7 +2086,7 @@ class _StageHomeScreenState extends State<StageHomeScreen>
                 ghostLevel: _ghostLoaded && !_isRhythmOnly(data.lesson.id)
                     ? _ghost.level
                     : null,
-                onController: _gotController,
+                onController: (c) => _gotController(c, data.lesson.lesson),
                 listenController: _listen,
                 controllerFactory: widget.controllerFactory,
                 setupStore: widget.setupStore,

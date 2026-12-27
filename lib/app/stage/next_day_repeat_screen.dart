@@ -209,6 +209,7 @@ class _NextDayRepeatScreenState extends State<NextDayRepeatScreen> {
                 ReferenceListenBar(
                   controller: _listen,
                   score: widget.score.onlyBar(item.bar),
+                  tempoSign: widget.lesson.tempoSign,
                   tempos: [item.bpm],
                   port: widget.referencePort,
                 ),
