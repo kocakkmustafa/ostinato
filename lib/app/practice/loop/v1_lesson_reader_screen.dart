@@ -554,7 +554,7 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
       ? [for (final t in _l.lesson.selfCheck) t.of(context)]
       : [
           for (final (copy, values) in _genericItems)
-            uiText(context, copy, values: values),
+            _l.lesson.tempoSign(uiText(context, copy, values: values)),
         ];
 
   /// O2-092-T3: what the lesson's record opened, from the real unlock state.
@@ -902,13 +902,12 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
                 if (tempo != null) ...[
                   const SizedBox(height: OstinatoSpace.xs),
                   Text(
-                    uiText(
-                      context,
-                      V1CourseCopy.readerTempo,
-                      values: {'v0': tempo.open, 'v1': tempo.target},
-                    ).replaceAll(
-                      '♩=',
-                      lesson.countsDottedQuarters ? '♩.=' : '♩=',
+                    lesson.tempoSign(
+                      uiText(
+                        context,
+                        V1CourseCopy.readerTempo,
+                        values: {'v0': tempo.open, 'v1': tempo.target},
+                      ),
                     ),
                     style: monoText(
                       size: OstinatoType.caption,
@@ -1086,6 +1085,7 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
                   key: const Key('v1-reader-reference'),
                   controller: _listen,
                   score: score,
+                  tempoSign: lesson.tempoSign,
                   tempos: [
                     _l.lesson.practice.tempo?.target ?? 60,
                     _l.lesson.practice.tempo?.open ?? 60,
@@ -1192,8 +1192,12 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
     final passed =
         _check?.evidence == V1CheckEvidence.drillPass ||
         _check?.evidence == V1CheckEvidence.testPass;
+    // A sung lesson is also done without singing, with no box ticked; the
+    // record does not say which way it was. Only ticks made here are shown.
+    final untold = done && _voice != null && !keys.any(_ticked.contains);
+    final noList = passed || untold;
     return [
-      if (passed)
+      if (noList)
         const SizedBox(height: OstinatoSpace.lg)
       else
         Padding(
@@ -1206,12 +1210,12 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
             ),
           ),
         ),
-      for (var i = 0; !passed && i < items.length; i++)
+      for (var i = 0; !noList && i < items.length; i++)
         CheckboxListTile(
           key: Key('v1-reader-check-$i'),
           contentPadding: EdgeInsets.zero,
           controlAffinity: ListTileControlAffinity.leading,
-          value: done || _ticked.contains(keys[i]),
+          value: done && _voice == null || _ticked.contains(keys[i]),
           onChanged: done
               ? null
               : (v) => setState(

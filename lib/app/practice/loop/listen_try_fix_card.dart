@@ -16,10 +16,14 @@ class ListenTryFixCard extends StatelessWidget {
     super.key,
     required this.result,
     required this.barNumber,
+    required this.tempoSign,
   });
 
   /// [PracticeScore.barNumber]: the number the lesson gives a bar.
   final int Function(int bar) barNumber;
+
+  /// [V1Lesson.tempoSign] of the lesson.
+  final String Function(String text) tempoSign;
 
   final ListenTryFixResult result;
 
@@ -92,7 +96,7 @@ class ListenTryFixCard extends StatelessWidget {
             const SizedBox(height: OstinatoSpace.sm),
             Text(
               '${uiText(context, ListenTryFixCopy.stepsLabel)}: '
-              '${plan.steps.map((b) => '♩=$b').join(' → ')}',
+              '${tempoSign(plan.steps.map((b) => '♩=$b').join(' → '))}',
               key: const Key('listen-try-fix-steps'),
               textDirection: TextDirection.ltr,
               style: hankenText(
@@ -128,7 +132,9 @@ class ListenTryFixCard extends StatelessWidget {
                 ),
               ),
               child: Text(
-                uiText(context, ListenTryFixCopy.tryAt, values: {'v0': next}),
+                tempoSign(
+                  uiText(context, ListenTryFixCopy.tryAt, values: {'v0': next}),
+                ),
                 textAlign: TextAlign.center,
               ),
             ),

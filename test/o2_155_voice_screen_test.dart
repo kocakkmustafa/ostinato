@@ -287,8 +287,9 @@ void main() {
     Future<_Checks> page(
       WidgetTester t,
       String id,
-      VoiceOutcome? outcome,
-    ) async {
+      VoiceOutcome? outcome, {
+      V1CheckEvidence? earlier,
+    }) async {
       t.view.physicalSize = const Size(800, 5000);
       t.view.devicePixelRatio = 1;
       addTearDown(t.view.reset);
@@ -301,6 +302,9 @@ void main() {
           home: V1LessonReaderScreen(
             lesson: lesson,
             checks: checks,
+            existing: earlier == null
+                ? null
+                : V1LessonCheck(lessonId: id, evidence: earlier, at: voiceNoon),
             voiceScreen: (_, task) async {
               expect(task.lesson.id, id);
               return outcome;
@@ -344,6 +348,62 @@ void main() {
       expect(k('v1-reader-status'), findsOneWidget);
     });
 
+    // The boxes of the own check, as they stand: what the learner ticked.
+    List<bool?> boxes(WidgetTester t) => [
+      for (final box in t.widgetList<CheckboxListTile>(
+        find.byType(CheckboxListTile),
+      ))
+        box.value,
+    ];
+
+    for (final id in ['voc-s3-test', 'voc-s1-m02-02']) {
+      testWidgets('$id: without singing no box is ticked by itself', (t) async {
+        final checks = await page(t, id, VoiceOutcome.withoutSinging);
+        expect(boxes(t), isNotEmpty);
+        await tap(t, 'v1-reader-voice');
+        expect(checks.saved, V1CheckEvidence.selfReport);
+        expect(boxes(t), isEmpty);
+        expect(k('v1-reader-status'), findsOneWidget);
+      });
+
+      testWidgets('$id: a box ticked before stays the only ticked one', (
+        t,
+      ) async {
+        final checks = await page(t, id, VoiceOutcome.withoutSinging);
+        final count = boxes(t).length;
+        await tap(t, 'v1-reader-check-0');
+        await tap(t, 'v1-reader-voice');
+        expect(checks.saved, V1CheckEvidence.selfReport);
+        expect(boxes(t), [true, for (var i = 1; i < count; i++) false]);
+      });
+
+      testWidgets('$id: done earlier says so, and writes nothing', (t) async {
+        final checks = await page(
+          t,
+          id,
+          VoiceOutcome.withoutSinging,
+          earlier: V1CheckEvidence.selfReport,
+        );
+        expect(boxes(t), isEmpty);
+        expect(k('v1-reader-status'), findsOneWidget);
+        expect(k('v1-reader-voice'), findsOneWidget);
+        await tap(t, 'v1-reader-voice');
+        expect(checks.records, 0);
+      });
+    }
+
+    testWidgets('sung and ticked: the ticks stay', (t) async {
+      await page(t, 'voc-s1-m04-01', VoiceOutcome.sung);
+      await tap(t, 'v1-reader-voice');
+      final count = boxes(t).length;
+      for (var i = 0; i < count; i++) {
+        await tap(t, 'v1-reader-check-$i');
+      }
+      await tap(t, 'v1-reader-mark-done');
+      expect(boxes(t), List.filled(count, true));
+      expect(k('v1-reader-status'), findsOneWidget);
+    });
+
     testWidgets('left with the back arrow: nothing is recorded', (t) async {
       final checks = await page(t, 'voc-s1-m04-01', null);
       await tap(t, 'v1-reader-voice');
@@ -359,6 +419,7 @@ void main() {
 
 final class _Checks implements V1LessonChecks {
   V1CheckEvidence? saved;
+  int records = 0;
 
   @override
   Future<Map<String, V1LessonCheck>> load() async => const {};
@@ -369,6 +430,7 @@ final class _Checks implements V1LessonChecks {
     V1CheckEvidence evidence, {
     DateTime? at,
   }) async {
+    records++;
     saved = evidence;
     return V1LessonCheck(lessonId: lessonId, evidence: evidence, at: voiceNoon);
   }

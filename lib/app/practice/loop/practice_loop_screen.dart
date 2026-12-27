@@ -472,6 +472,7 @@ class _PracticeLoopScreenState extends State<PracticeLoopScreen>
   Widget _primary() => PracticePrimary(
     c: _c,
     score: _score,
+    tempoSign: widget.lesson.tempoSign,
     guides: _view.guides,
     listen: _listen,
     stageMode: widget.stageMode,
@@ -522,6 +523,7 @@ class _PracticeLoopScreenState extends State<PracticeLoopScreen>
                 PracticeSettingsPanel(
                   c: _c,
                   score: _score,
+                  tempoSign: widget.lesson.tempoSign,
                   ladder: _ladder,
                   freeTempo: _freeTempo,
                   stageMode: widget.stageMode,

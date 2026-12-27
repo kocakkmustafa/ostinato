@@ -628,8 +628,15 @@ void main() {
         await pumpEventQueue();
         wiredStore.controller.add(event(StorePurchaseKind.pending));
         final user = h.runtime.account.currentUser!.id;
-        await pumpEventQueue();
-        expect(await PendingPurchaseStore(root).waits(user), isTrue);
+        // The mark goes to the disk: wait for the write, not for a turn of the
+        // event queue. Without it the line below says so.
+        final store = PendingPurchaseStore(root);
+        final limit = Stopwatch()..start();
+        while (!await store.waits(user) &&
+            limit.elapsed < const Duration(seconds: 10)) {
+          await Future<void>.delayed(const Duration(milliseconds: 10));
+        }
+        expect(await store.waits(user), isTrue);
         connection.disposeBinding!();
         await h.close(runtimeAlreadyDisposed: true);
         await wiredStore.controller.close();

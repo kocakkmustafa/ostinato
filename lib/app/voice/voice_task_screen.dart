@@ -9,6 +9,7 @@ import '../app_locale.dart';
 import '../app_theme.dart';
 import '../audio/mic_permission_gate.dart';
 import '../crash_report/crash_report_restriction.dart';
+import '../bidi_notation.dart';
 import '../design/ostinato_theme.dart';
 import '../design/ostinato_tokens.dart';
 import '../design/text_row.dart';
@@ -663,7 +664,13 @@ class _VoiceTaskScreenState extends State<VoiceTaskScreen> {
                 : null,
             child: Text(_t(DrillCopy.slower)),
           ),
-        Text('${_s.tempo} BPM', key: const Key('voice-bpm'), style: _body),
+        Text(
+          _task.piece.countsDottedQuarters
+              ? ltrNotation(context, _task.piece.tempoSign('♩=${_s.tempo}'))
+              : '${_s.tempo} BPM',
+          key: const Key('voice-bpm'),
+          style: _body,
+        ),
         if (!_task.fixedTempo)
           OutlinedButton(
             key: const Key('voice-faster'),

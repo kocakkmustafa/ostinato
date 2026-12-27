@@ -19,6 +19,7 @@ class PracticeSettingsPanel extends StatelessWidget {
     super.key,
     required this.c,
     required this.score,
+    required this.tempoSign,
     required this.ladder,
     required this.freeTempo,
     required this.stageMode,
@@ -27,6 +28,10 @@ class PracticeSettingsPanel extends StatelessWidget {
 
   final PracticeSessionController c;
   final PracticeScore score;
+
+  /// `V1Lesson.tempoSign` of the lesson.
+  final String Function(String text) tempoSign;
+
   final TempoLadder ladder;
   final bool freeTempo;
   final bool stageMode;
@@ -47,15 +52,17 @@ class PracticeSettingsPanel extends StatelessWidget {
         children: [
           if (!freeTempo) ...[
             Text(
-              localized(
-                context,
-                'Tempo ♩={v0} · {v1} of the target {v2}',
-                'Tempo ♩={v0} · hedef {v2} temposunun {v1}',
-                values: {
-                  'v0': t.bpm,
-                  'v1': appPercent(context, t.percent / 100),
-                  'v2': t.targetBpm,
-                },
+              tempoSign(
+                localized(
+                  context,
+                  'Tempo ♩={v0} · {v1} of the target {v2}',
+                  'Tempo ♩={v0} · hedef {v2} temposunun {v1}',
+                  values: {
+                    'v0': t.bpm,
+                    'v1': appPercent(context, t.percent / 100),
+                    'v2': t.targetBpm,
+                  },
+                ),
               ),
               style: hankenText(size: OstinatoType.small),
             ),
@@ -78,7 +85,7 @@ class PracticeSettingsPanel extends StatelessWidget {
                         min: PracticeTempo.minBpm(t.targetBpm).toDouble(),
                         max: PracticeTempo.maxBpm(t.targetBpm).toDouble(),
                         value: t.bpm.toDouble(),
-                        label: ltrNotation(context, '♩=${t.bpm}'),
+                        label: ltrNotation(context, tempoSign('♩=${t.bpm}')),
                         semanticFormatterCallback: (v) => '${v.round()}',
                         onChanged: (v) => c.tempo = t.withBpm(v.round()),
                       ),
@@ -109,10 +116,12 @@ class PracticeSettingsPanel extends StatelessWidget {
                 ),
                 subtitle: ladder.enabled
                     ? Text(
-                        uiText(
-                          context,
-                          TempoLadderCopy.switchHint,
-                          values: {'v0': ladder.step, 'v1': t.targetBpm},
+                        tempoSign(
+                          uiText(
+                            context,
+                            TempoLadderCopy.switchHint,
+                            values: {'v0': ladder.step, 'v1': t.targetBpm},
+                          ),
                         ),
                         key: const Key('practice-tempo-ladder-hint'),
                       )

@@ -55,6 +55,12 @@ final class V1Lesson {
     'voc-s4-m18-11',
   }.contains(id);
 
+  /// [text] with the note this lesson's tempo counts: `♩.=50`, not `♩=50`,
+  /// when it [countsDottedQuarters]. The one place for this, on every page.
+  /// Only the pages ask for it: the score and the judge know the number alone.
+  String tempoSign(String text) =>
+      countsDottedQuarters ? text.replaceAll('♩=', '♩.=') : text;
+
   final V1Fallback fallback;
   final List<String> safety;
 

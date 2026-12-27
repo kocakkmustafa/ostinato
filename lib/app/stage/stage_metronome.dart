@@ -74,6 +74,10 @@ final class StageMetronome extends ChangeNotifier {
     return run == null || run.freeTempo ? _freeBpm : run.tempo.bpm;
   }
 
+  /// [text] with the tempo sign of the lesson on the stage.
+  String tempoSign(String text) => _sign?.call(text) ?? text;
+  String Function(String text)? _sign;
+
   void step(int by) {
     final run = _run;
     if (run == null) return;
@@ -97,12 +101,17 @@ final class StageMetronome extends ChangeNotifier {
       ? (_freeBpm + by).clamp(kMetronomeMinBpm, kMetronomeMaxBpm)
       : run.tempo.stepped(by).bpm;
 
-  /// The lesson on the stage; another one ends the sound.
-  void attach(PracticeSessionController run) {
+  /// The lesson on the stage, with its `V1Lesson.tempoSign`; another one ends
+  /// the sound.
+  void attach(
+    PracticeSessionController run, {
+    String Function(String text)? tempoSign,
+  }) {
     if (identical(run, _run)) return;
     stop();
     _run?.removeListener(_runChanged);
     _run = run..addListener(_runChanged);
+    _sign = tempoSign;
     _notify();
   }
 
@@ -308,7 +317,7 @@ class StageMetronomeBar extends StatelessWidget {
                       icon: const Icon(Icons.remove),
                     ),
                     Text(
-                      ltrNotation(context, '♩=${m.bpm}'),
+                      ltrNotation(context, m.tempoSign('♩=${m.bpm}')),
                       key: const Key('stage-metronome-tempo'),
                       style: hankenText(size: OstinatoType.body),
                     ),

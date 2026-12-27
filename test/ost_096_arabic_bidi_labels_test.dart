@@ -226,6 +226,7 @@ void main() {
                 child: PracticeSettingsPanel(
                   c: c,
                   score: c.score,
+                  tempoSign: (text) => text,
                   ladder: TempoLadder(available: true, enabled: true),
                   freeTempo: false,
                   stageMode: false,

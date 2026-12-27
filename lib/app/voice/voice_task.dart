@@ -225,7 +225,11 @@ final class VoiceTask {
 
   /// Quarter notes in one beat of the shown tempo: these lessons count dotted
   /// quarters (`♩.=50`).
-  double get pulse => (part?.piece ?? lesson).countsDottedQuarters ? 1.5 : 1;
+  double get pulse => piece.countsDottedQuarters ? 1.5 : 1;
+
+  /// The lesson whose line is sung: the chosen piece of a test part, else
+  /// [lesson].
+  V1Lesson get piece => part?.piece ?? lesson;
 
   /// The lesson gives a tempo, so its line has a click.
   bool get hasClick =>
