@@ -11816,6 +11816,7 @@
 "b1870d546b32944a":"Bu kontrol telefonun kendi mikrofonunu ister. Kulaklığı ve diğer ses aygıtlarını ayır, sonra yeniden başlat.",
 "cc340ea1d116f59a":"Mikrofon durdu ya da açılamadı. Yeniden başlat.",
 "c1f8f788757ba345":"Piyanonun ölçülen perdesine göre değerlendirildi: standart perdeye göre {v0} sent.",
+"f0514f595d299812":"Söyleme görevlerindeki yaş sorusuna verdiğin yanıt da silinir.",
 "7fa9f6a33c209bf1":"Piyanonun ölçülen perdesi de silinir.",
 "16baa02806020228":"Piyanonun ölçülen perdesi de kopyada yer alır.",
 "1cbcde66a2f9fb14":"Ölçülü pratikte mikrofon çaldığın notaları ve alkışladığın ritimleri dinler. Ses bu cihazda işlenir; gönderilmez. Kendi kaydını dinleme seçeneğini açmadıkça çaldığın kaydedilmez; açarsan gitar çalışın ve alkışların yalnız bu cihazın geçici alanında tutulur, dersten ya da uygulamadan çıkınca silinir, uygulama beklenmedik biçimde kapanırsa bir sonraki açılışta silinir. İzni, uygulamada bir şey mikrofona ilk kez ihtiyaç duyduğunda isteriz; örneğin akort aletinde ya da ölçülü bir derste. Vermezsen dersleri okuyup öz-kontrolle çalışabilirsin.",

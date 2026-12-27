@@ -50,6 +50,12 @@ final class VoiceGate {
   final bool doctorList;
 }
 
+/// R5, the age rule of every sung task, in the voice course and in the ear
+/// course: true, 18 or over; false, younger; null, not answered. A known
+/// younger age is never overruled by a tap.
+bool? singingAdult(VoiceState s, {required bool? accountAdult}) =>
+    accountAdult ?? (s.younger ? false : s.adult);
+
 /// The only way to a sung task. [accountAdult]: the account says 18 or over;
 /// false: it says younger; null: it does not know, and the question counts.
 /// Everything that is unknown keeps the task closed.
@@ -61,8 +67,7 @@ VoiceGate voiceGate(
   required bool stopSignalsPassed,
 }) {
   if (!task.voiced) return const VoiceGate(VoiceGateStep.open);
-  // A known younger age is never overruled by a tap.
-  final adult = accountAdult ?? (s.younger ? false : s.adult);
+  final adult = singingAdult(s, accountAdult: accountAdult);
   if (adult == null) return const VoiceGate(VoiceGateStep.askAge);
   if (!adult) return const VoiceGate(VoiceGateStep.underAge);
   if (s.runningSince != null) return const VoiceGate(VoiceGateStep.askFeeling);

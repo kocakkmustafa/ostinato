@@ -422,6 +422,11 @@
       "tr": "Ses çizgisi: satırdaki notalara göre sesin"
     },
     {
+      "id": "resetAgeToo",
+      "en": "Your answer to the age question for singing is deleted too.",
+      "tr": "Söyleme görevlerindeki yaş sorusuna verdiğin yanıt da silinir."
+    },
+    {
       "id": "openFirst",
       "en": "Open the voice screen first, or go on there without singing.",
       "tr": "Önce ses ekranını aç ya da orada söylemeden devam et."

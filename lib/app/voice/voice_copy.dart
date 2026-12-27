@@ -292,6 +292,12 @@ abstract final class VoiceCopy {
     'Pitch line: your voice against the notes of the line',
     'Ses çizgisi: satırdaki notalara göre sesin',
   );
+
+  /// Settings, while the voice course is closed: the ear course asks too.
+  static const UiCopy resetAgeToo = (
+    'Your answer to the age question for singing is deleted too.',
+    'Söyleme görevlerindeki yaş sorusuna verdiğin yanıt da silinir.',
+  );
   static const UiCopy openFirst = (
     'Open the voice screen first, or go on there without singing.',
     'Önce ses ekranını aç ya da orada söylemeden devam et.',
@@ -386,6 +392,7 @@ abstract final class VoiceCopy {
     fastRest,
     unreadable,
     lineLabel,
+    resetAgeToo,
     openFirst,
     banner,
   ];

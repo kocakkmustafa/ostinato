@@ -635,6 +635,7 @@ class ProgressResetSettingCard extends StatelessWidget {
                 ? OpeningCopy.resetEverywhere()
                 : OpeningCopy.progressReset(),
             ?OpeningCopy.resetPianoToo(),
+            ?OpeningCopy.resetAgeToo(),
           ].map((line) => uiText(dialog, line)).join('\n\n'),
           key: const Key('progress-reset-body'),
         ),
