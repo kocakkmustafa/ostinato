@@ -56,6 +56,9 @@ final class _Stage implements PilotStage {
   bool _plugged = false;
 
   @override
+  String get build => 'test';
+
+  @override
   MidiKeyboard get keyboard => rig.keyboard;
 
   @override
@@ -124,15 +127,16 @@ final class _Stage implements PilotStage {
   }
 
   @override
-  Future<int?> frameShowing(bool Function() shown) {
-    final done = Completer<int?>();
+  Future<PilotFrame?> frameShowing(bool Function() shown) {
+    final done = Completer<PilotFrame?>();
     _waiting++;
     var tries = 0;
     void next() => t.binding.addPostFrameCallback((_) {
       final yes = shown();
       if (!yes && ++tries < 300) return next();
       _waiting--;
-      done.complete(yes && !(blind && _frames++ % 5 == 0) ? _us : null);
+      final told = yes && !(blind && _frames++ % 5 == 0);
+      done.complete(told ? (beganUs: _us, endUs: _us) : null);
     });
     next();
     return done.future;
@@ -227,6 +231,28 @@ void main() {
       _Stage(t, frame: const Duration(milliseconds: 60)),
     );
     expect(_failed(lines), ['key to finished frame']);
+    expect(lines, contains('BUILD test'));
+    expect(
+      lines,
+      contains(
+        startsWith('FAIL key to finished frame · virtual keyboard, test'),
+      ),
+    );
+    // Each key by itself, in the order played: 20 keys are two runs of ten.
+    final runs = lines.where((l) => l.startsWith('RUN ')).toList();
+    expect(runs, hasLength(2));
+    expect(runs.last, startsWith('RUN 2 | '));
+    for (final run in runs) {
+      final keys = run.split(' | ').skip(1);
+      expect(keys, hasLength(10));
+      for (final key in keys) {
+        final [app, began, end] = [
+          for (final t in key.split('/')) double.parse(t),
+        ];
+        expect(app, lessThanOrEqualTo(began));
+        expect(began, lessThanOrEqualTo(end));
+      }
+    }
   });
 
   testWidgets('keys that were not followed to the screen are no pass', (
@@ -237,6 +263,7 @@ void main() {
       'every key was marked on the page',
       'key to finished frame',
     ]);
+    expect(lines.where((l) => l.startsWith('RUN ')).join(), contains('/-/-'));
   });
 
   testWidgets('a machine too slow for ten keys has not measured them', (

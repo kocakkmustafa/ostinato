@@ -68,7 +68,7 @@ class Part:
     entry: str
     defines: tuple = ()
     lessons: bool = False  # the closed courses go into the package
-    keyboard: bool = False  # iOS allows the virtual keyboard only with the background mode "audio"
+    keyboard: bool = False  # the virtual keyboard is put in: iOS wants the background mode "audio", Android has it in debug only
 
 
 @dataclass
@@ -93,6 +93,7 @@ PARTS = {
               Part("ios-new", "ios", "debug", "tool/judge_compare/lesson.dart",
                    ("OSTINATO_RUST_JUDGE=true",) + FAKE)],
     "piano": [Part("android-piano", "android", "debug", "tool/piano_pilot_probe.dart"),
+              Part("android-piano-profile", "android", "profile", "tool/piano_pilot_probe.dart", keyboard=True),
               Part("ios-piano", "ios", "debug", "tool/piano_pilot_probe.dart", keyboard=True)],
     "runs": [Part("android-runs", "android", "debug", "tool/practice_runs/app.dart"),
              Part("ios-runs", "ios", "debug", "tool/practice_runs/app.dart")],
@@ -202,6 +203,13 @@ def build_command(part, abi=None):
     return ["flutter", "build", *kind, f"--{part.mode}", *(f"--dart-define={d}" for d in part.defines), "-t", part.entry]
 
 
+def helper(part):
+    """Changes files for the time of the build, only once the house's door has let it in, and in a process
+    of its own: it puts them back also when this script or its terminal is closed."""
+    name = "lessons.py" if part.lessons else "keyboard.py" if part.keyboard and part.system == "android" else None
+    return [sys.executable, str(ROOT / "tool/desk" / name)] if name else []
+
+
 def build(part, device, out):
     free = shutil.disk_usage(ROOT).free / 1e9
     if free < LEAST_DISK_GB:
@@ -217,13 +225,10 @@ def build(part, device, out):
         if abi is None:
             raise Stop(f"emulator with an unknown processor: {cpu}")
     made = ROOT / (APK.format(part.mode) if part.system == "android" else RUNNER)
-    # The file is changed only once the house's door has let the build in, and by a process of its
-    # own: it puts the file back also when this script or its terminal is closed.
-    helper = [sys.executable, str(ROOT / "tool/desk/lessons.py")] if part.lessons else []
     print(f"  building {part.name} ({part.mode})", flush=True)
     told = out / f"{part.name}-build.log"
     with open(told, "wb") as log:
-        code = subprocess.run(queue() + helper + build_command(part, abi), cwd=ROOT, stdout=log, stderr=subprocess.STDOUT).returncode
+        code = subprocess.run(queue() + helper(part) + build_command(part, abi), cwd=ROOT, stdout=log, stderr=subprocess.STDOUT).returncode
     if part.system == "android":
         stop_gradle()
     if left := dirty():
@@ -502,8 +507,12 @@ def heard_verdict(text):
     return (FAIL, "; ".join(wrong)) if wrong else (PASS, seen)
 
 
-def piano_verdict(text):
+def piano_verdict(text, mode="debug"):
     lines = [x[x.index("PIANO_PILOT"):].strip() for x in text.splitlines() if "PIANO_PILOT" in x]
+    # A package from before 2026-12-27 does not name its build; those were all debug.
+    built = next((x.split()[-1] for x in lines if x.startswith("PIANO_PILOT BUILD ")), "debug")
+    if built != mode:
+        return INCOMPLETE, f"this package is a {built} build, this part measures {mode}: not the one for it"
     done = [m for x in lines if (m := re.fullmatch(r"PIANO_PILOT DONE passed=(\d+) failed=(\d+)", x))]
     if len(done) != 1:
         return INCOMPLETE, f"{len(done)} last lines in the log, 1 is needed"
@@ -530,10 +539,15 @@ class Round:
     def __init__(self, o):
         self.o, self.out, self.results = o, Path(o.out).resolve(), []
         self.apps = dict(x.split("=", 1) for x in o.app)
-        self.packages, self.installed = [], set()
+        self.packages, self.installed, self.left = [], set(), []
 
     def parts(self):
         found = [p for p in PARTS[self.o.round] if getattr(self.o, p.system)]
+        if self.o.only:
+            if self.o.only not in {p.name for p in found}:
+                raise Stop(f"--only {self.o.only}: the parts of this round are {', '.join(p.name for p in found)}")
+            self.left = [p.name for p in found if p.name != self.o.only]
+            found = [p for p in found if p.name == self.o.only]
         if unknown := self.apps.keys() - {p.name for p in found}:
             raise Stop(f"--app {', '.join(sorted(unknown))}: the parts of this round are {', '.join(p.name for p in found)}")
         return found
@@ -605,7 +619,7 @@ class Round:
             with LoadWatch() as watch:
                 text = follow(device, log, end, limit, moments,
                               last=lambda: facts.append(device.facts()) if what == "runs" else None)
-            code, seen = self.judged(what, text)
+            code, seen = self.judged(what, text, part.mode)
             seen = ". ".join([seen, *filter(None, facts)])
             if what in ("trial", "guitar"):
                 device.open()
@@ -614,11 +628,11 @@ class Round:
             code = BUSY
         self.results.append(Result(part.name, code, seen, watch.seen))
 
-    def judged(self, what, text):
+    def judged(self, what, text, mode):
         if what in ("lesson", "new"):
             return lesson_verdict(text, new=what == "new")
         if what == "piano":
-            return piano_verdict(text)
+            return piano_verdict(text, mode)
         if what == "runs":
             return runs_verdict(text)
         if what == "heard":
@@ -698,6 +712,8 @@ class Round:
             rows += [f"**Without a verdict:** {', '.join(without)}.", ""]
         if self.o.round != "voice" and (untried := [n for s, n in (("android", "Android"), ("ios", "iOS")) if not getattr(self.o, s)]):
             rows += [f"**Not tried:** {untried[0]}.", ""]
+        if self.left:
+            rows += [f"**Left out with --only:** {', '.join(self.left)}.", ""]
         rows += ["| Part | Result | Seen | Load at the start, highest, end |",
                 "|---|---|---|---|"]
         for r in self.results:
@@ -749,10 +765,13 @@ def main(argv=None):
     p.add_argument("--ios", metavar="ID", help="one simulator, its full id")
     p.add_argument("--out", required=True, help="a new folder outside the worktree")
     p.add_argument("--app", action="append", default=[], metavar="PART=PATH", help="take this package, do not build")
+    p.add_argument("--only", metavar="PART", help="this part of the round and no other")
     p.add_argument("--wipe", action="store_true", help="remove an installed app with its data")
     p.add_argument("--wait", type=float, default=30, metavar="MIN", help="how long to wait for a calm Mac")
     p.add_argument("--data", help="voice: vocadito.zip")
     o = p.parse_args(argv)
+    if o.only and o.round in ("voice", "judge"):  # judge decides over all its parts
+        p.error(f"--only does not go with {o.round}")
     if o.round == "voice" and not o.data:
         p.error("voice needs --data")
     if o.round != "voice" and not (o.android or o.ios):

@@ -27,8 +27,9 @@ allowed. The result is `RESULT.md` in the new folder, beside the logs, the table
 - It builds from a clean worktree with 25 GB free. A fresh worktree is prepared once:
   `flutter pub get --enforce-lockfile && tool/fetch_pose_model.sh`; the script says so before it builds. To measure a package that is there already:
   `--app <part>=<path>` (`android-speed`, `ios-speed`, `android-bench`, `android-lesson`, `android-new`,
-  the same with `ios-`, `android-piano`, `ios-piano`, `android-runs`, `ios-runs`, `android-heard`, `ios-heard`, `android-guitar`, `ios-guitar`,
+  the same with `ios-`, `android-piano`, `android-piano-profile`, `ios-piano`, `android-runs`, `ios-runs`, `android-heard`, `ios-heard`, `android-guitar`, `ios-guitar`,
   `android-trial`, `ios-trial`).
+- `--only <part>` runs one part of a round (not of `judge`); `RESULT.md` names the parts left out.
 - Never a release build. Afterwards one ordinary `flutter build` before anything is archived in Xcode.
 
 ## Where an iPhone simulator's lines come from
@@ -50,6 +51,28 @@ not on a simulator yet.
   after `trial` and `guitar`.
 - `ios-piano` and `ios-trial` give a COPY of the built app the background mode "audio" and sign it
   again: iOS allows the virtual keyboard only then. `ios/Runner/Info.plist` stays as it is.
+
+- `android-piano-profile` lends the profile build the virtual keyboard of the debug build
+  (`keyboard.py`, behind the queue) and takes it out again. After a crash of the Mac `git status` shows
+  what is left in `android/app/src/profile`, where only the committed manifest belongs.
+
+## The two builds of the piano
+Written on 2026-12-27, before the profile build was ever measured. The debug build had failed one limit
+that morning: key to finished frame, 95 of 100 at 101.3 ms, limit 50.0. That number stays as it is.
+- **The limit is 50.0 ms in every build**, and the same 200 keys count, the first ones too.
+- **On Android the profile build answers for the time from the key to the finished frame.** The question
+  is what a player sees, and a player has compiled code; a debug build compiles while it runs and carries
+  checks no user has. O2-113 judges its times in the profile build for the same reason. The pilot started
+  in debug only because the virtual keyboard was in no other build.
+- **The profile round has to pass whole**, not only this one part: loss, stuck keys, pedal, together, lesson.
+- **The debug build need not hold this one limit for the row to close.** It is still measured, and `FAILED`
+  is still written when it does not. Every other part has to pass in debug too (it did, 34 of 34).
+- **If the profile build fails the limit, that is the finding.** It is not repeated until it passes. The
+  lines `RUN 1` to `RUN 20` say for each key when the app had it, when its frame began and when it ended:
+  slow only in the first runs, or late in the app, before its frame, or in building and drawing it. If
+  they show no cause in the app, only a real phone answers.
+- The iPhone simulator runs only debug builds. If its number holds the limit, that is an answer; if only
+  this part fails there, a simulator cannot answer it and the test on a real iPhone does.
 
 ## The rounds
 - `judge` runs three parts on each system: the bench, a lesson that plays itself until 48 notes were

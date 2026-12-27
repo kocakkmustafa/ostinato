@@ -8,6 +8,10 @@
 //   adb shell svc power stayon true
 //   flutter run --debug -t tool/piano_pilot_probe.dart -d <device>
 //
+// The profile build has no virtual keyboard of its own; `tool/desk/keyboard.py`
+// lends it the one of the debug build. Which build answers for the time from
+// the key to the frame: `tool/desk/README.md`, "The two builds of the piano".
+//
 // iPhone simulator, where iOS allows the virtual keyboard only to an app with
 // the background mode "audio"; it goes into the BUILT copy, never into
 // ios/Runner/Info.plist (this way was not tried before 2026-12-24):
@@ -35,6 +39,7 @@ import 'dart:developer' show Timeline;
 import 'dart:io' show Platform;
 import 'dart:ui' show FramePhase, FrameTiming;
 
+import 'package:flutter/foundation.dart' show kProfileMode;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:ostinato/app/app_locale.dart';
@@ -98,6 +103,9 @@ final class _Device implements PilotStage {
   final page = ValueNotifier<Widget>(const Scaffold());
 
   @override
+  String get build => kProfileMode ? 'profile' : 'debug';
+
+  @override
   final keyboard = MidiKeyboard(const PlatformMidiInputPort());
 
   @override
@@ -135,7 +143,7 @@ final class _Device implements PilotStage {
   }
 
   /// Frames whose end was not reported yet, by number: when they began.
-  final _open = <int, List<(int, Completer<int?>)>>{};
+  final _open = <int, List<(int, Completer<PilotFrame?>)>>{};
 
   void _timings(List<FrameTiming> timings) {
     for (final t in timings) {
@@ -146,15 +154,18 @@ final class _Device implements PilotStage {
           t.timestampInMicroseconds(FramePhase.rasterFinish) -
           t.timestampInMicroseconds(FramePhase.buildStart);
       for (final (begun, done)
-          in _open.remove(t.frameNumber) ?? const <(int, Completer<int?>)>[]) {
-        if (!done.isCompleted) done.complete(begun + length);
+          in _open.remove(t.frameNumber) ??
+              const <(int, Completer<PilotFrame?>)>[]) {
+        if (!done.isCompleted) {
+          done.complete((beganUs: begun, endUs: begun + length));
+        }
       }
     }
   }
 
   @override
-  Future<int?> frameShowing(bool Function() shown) {
-    final done = Completer<int?>();
+  Future<PilotFrame?> frameShowing(bool Function() shown) {
+    final done = Completer<PilotFrame?>();
     final binding = WidgetsBinding.instance;
     var tries = 0;
     void next() {
