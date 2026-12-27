@@ -209,11 +209,9 @@ abstract final class OstinatoRadius {
   static BorderRadius all(double radius) => BorderRadius.circular(radius);
 }
 
-/// Shared motion: three durations and one curve. Components that must honour
+/// Shared motion: one duration and one curve. Components that must honour
 /// "reduce motion" read the platform flag themselves; these are the defaults.
 abstract final class OstinatoMotion {
-  static const Duration fast = Duration(milliseconds: 150);
   static const Duration base = Duration(milliseconds: 250);
-  static const Duration slow = Duration(milliseconds: 400);
   static const Curve curve = Curves.easeOutCubic;
 }

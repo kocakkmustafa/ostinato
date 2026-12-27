@@ -187,12 +187,8 @@ void main() {
     expect(OstinatoRadius.all(OstinatoRadius.md).topLeft.x, 12);
   });
 
-  test('OstinatoMotion: durations ordered, one shared curve', () {
-    expect(OstinatoMotion.fast, const Duration(milliseconds: 150));
+  test('OstinatoMotion: one duration, one shared curve', () {
     expect(OstinatoMotion.base, const Duration(milliseconds: 250));
-    expect(OstinatoMotion.slow, const Duration(milliseconds: 400));
-    expect(OstinatoMotion.fast, lessThan(OstinatoMotion.base));
-    expect(OstinatoMotion.base, lessThan(OstinatoMotion.slow));
     expect(OstinatoMotion.curve, Curves.easeOutCubic);
   });
 
