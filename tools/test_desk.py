@@ -535,5 +535,206 @@ class IosTest(unittest.TestCase):
             self.assertIsNotNone(device.console.returncode)
 
 
+XCRUN = r"""#!{python}
+import datetime, json, os, sys, time
+from pathlib import Path
+state = Path(os.environ["FAKE"])
+args = sys.argv[2:]
+with open(state / "calls", "a") as f:
+    f.write(" ".join(args) + "\n")
+if args[0] == "launch" and "--console-pty" in args:
+    (state / "launched").touch()
+    sys.stdout.write((state / "console").read_text())
+    sys.stdout.flush()
+    time.sleep(60)
+elif args[0] == "spawn":
+    (state / "log.pid").write_text(str(os.getpid()))
+    if (state / "deaf").exists():
+        sys.exit("log: Could not connect")
+    print('getpwuid_r did not find a match for uid 501\nFiltering the log data using "..."', flush=True)
+    said = json.loads((state / "system").read_text())
+    for r in [r for r in said if r["ago"]] + [None] + [r for r in said if not r["ago"]]:
+        while r is None and not (state / "launched").exists():
+            time.sleep(.01)
+        if r:
+            at = datetime.datetime.now().astimezone() - datetime.timedelta(seconds=r["ago"])
+            print(json.dumps({"timestamp": at.strftime("%Y-%m-%d %H:%M:%S.%f%z"), "eventType": "logEvent", "processID": 14420,
+                              "processImagePath": r["path"], "eventMessage": r["text"]}, ensure_ascii=False), flush=True)
+    time.sleep(60)
+elif args[0] == "io":
+    Path(args[-1]).write_text("picture")
+"""
+# What the desk's console file held on iOS 27 on 2026-12-27 while the app played both rounds.
+IOS27 = ("2026-12-27 03:24:35.365 Runner[14420:13869491] Warning: Unable to create restoration in progress marker file\n"
+         "objc[14420]: Class UIAccessibilityLoaderWebShared is implemented in both WebKit and WebCore.\n")
+
+
+def device_path(udid):
+    return f"/Users/desk/Library/Developer/CoreSimulator/Devices/{udid}/data/Containers/Bundle/Application/1/Runner.app/Runner"
+
+
+class SystemLogTest(unittest.TestCase):
+    """iOS 27: the app's lines stand in the simulator's system log, not on the console."""
+
+    def setUp(self):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.dir = Path(folder.name).resolve()
+        (self.dir / "bin").mkdir()
+        (self.dir / "bin/xcrun").write_text(XCRUN.replace("{python}", sys.executable))
+        (self.dir / "bin/xcrun").chmod(0o755)
+        (self.dir / "Runner.app").mkdir()
+        (self.dir / "Runner.app/Info.plist").write_bytes(plistlib.dumps({"CFBundleIdentifier": desk.PACKAGE}))
+        sleep = time.sleep
+        for patch in (mock.patch.dict(os.environ, {"FAKE": str(self.dir), "PATH": f"{self.dir / 'bin'}:{os.environ['PATH']}"}),
+                      mock.patch.object(desk, "load", lambda: 5.0),
+                      mock.patch.object(desk.time, "sleep", lambda s: sleep(min(s, .05)))):
+            patch.start()
+            self.addCleanup(patch.stop)
+
+    def says(self, console="", system="", ago=0, udid=UDID, more=()):
+        (self.dir / "console").write_text(console, encoding="utf-8")
+        rows = [{"text": x, "ago": ago, "path": device_path(udid)} for x in system.splitlines()]
+        (self.dir / "system").write_text(json.dumps([*more, *rows]))
+
+    def round(self, name="heard", *parts, limit=20):
+        for file in ("launched", "log.pid"):
+            (self.dir / file).unlink(missing_ok=True)
+        shutil.rmtree(self.dir / "out", ignore_errors=True)
+        given = sum((["--app", f"{p}={self.dir / 'Runner.app'}"] for p in parts or [f"ios-{name}"]), [])
+        ends = {k: (end, min(limit, most)) for k, (end, most) in desk.ENDS.items()}
+        with mock.patch.object(desk, "ENDS", ends), mock.patch.object(desk, "allow_keyboard", lambda app, out: app), \
+                contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+            code = desk.main([name, "--ios", UDID, *given, "--out", str(self.dir / "out")])
+        self.result = (self.dir / "out/RESULT.md").read_text(encoding="utf-8")
+        return code
+
+    def assertGone(self, pid):
+        until = time.time() + 15
+        while time.time() < until:
+            try:
+                os.kill(pid, 0)
+            except ProcessLookupError:
+                return
+            time.sleep(.05)
+        self.fail(f"process {pid} still runs")
+
+    def flutter(self, text):
+        return "".join(f"flutter: {x}\n" for x in text.splitlines())
+
+    def test_only_the_console(self):
+        self.says(console=self.flutter(heard()))
+        self.assertEqual(self.round(), desk.PASS)
+
+    def test_only_the_system_log(self):
+        self.says(console=IOS27, system=self.flutter(heard()))
+        self.assertEqual(self.round(), desk.PASS)
+        self.assertIn("Accuracy 100%", self.result)
+        for name in ("half", "whole"):
+            self.assertEqual((self.dir / f"out/ios-heard-{name}.png").read_text(), "picture")
+        log = (self.dir / "out/ios-heard.log").read_text(encoding="utf-8")
+        self.assertIn("restoration in progress", log)
+        self.assertEqual(log.count("OSTINATO_HEARD"), 3)
+        asked = next(c for c in (self.dir / "calls").read_text().splitlines() if c.startswith("spawn"))
+        self.assertTrue(asked.startswith(f"spawn {UDID} log stream "), asked)
+        self.assertGone(int((self.dir / "log.pid").read_text()))
+
+    def test_the_same_line_from_both_counts_once(self):
+        text = self.flutter(RoundTest.PIANO)
+        self.says(console=text, system=text)
+        self.assertEqual(self.round("piano"), desk.PASS)
+        self.assertIn("9 passed, 0 failed", self.result)
+        # Said twice by the app is still twice: the piano's own rule.
+        self.says(console=IOS27, system=text + text)
+        self.assertEqual(self.round("piano"), desk.INCOMPLETE)
+
+    def test_the_judge_round(self):
+        text = self.flutter(lesson())
+        self.says(console=IOS27, system=text + self.flutter('OSTINATO_JUDGE {"k":"start"}\nOSTINATO_JUDGE {"k":"end"}\n'))
+        asked = []
+        with mock.patch.object(desk, "verdict_of", lambda *c, out: asked.append([str(x) for x in c]) or 0):
+            self.round("judge", "ios-bench", "ios-lesson", "ios-new")
+        self.assertIn("| ios-bench | PASSED |", self.result)
+        self.assertIn("| ios-lesson | PASSED | 49 notes heard", self.result)
+        self.assertIn("this package judges in the old way", self.result)
+        # The decision reads the files, so the lines have to stand in them.
+        for file in asked[-1][2:]:
+            self.assertIn("OSTINATO_LESSON", Path(file).read_text(encoding="utf-8"))
+
+    def test_no_line_at_all_ends_by_itself_and_says_why(self):
+        self.says(console=IOS27)
+        self.assertEqual(self.round(limit=1), desk.INCOMPLETE)
+        self.assertIn("| ios-heard | NOT MEASURED | no line of the app in 1 s", self.result)
+        self.assertIn("neither on the console nor in the system log", self.result)
+        self.assertGone(int((self.dir / "log.pid").read_text()))
+
+    def test_old_lines_and_other_simulators_do_not_count(self):
+        for wrong in ({"ago": 3600}, {"udid": UDID.replace("0A1B2C3D-", "FFFFFFFF-", 1)}):
+            self.says(console=IOS27, system=self.flutter(heard()), **wrong)
+            self.assertEqual(self.round(limit=1), desk.INCOMPLETE)
+            self.assertIn("no line of the app", self.result)
+        # An old round before the new one: only the new one is judged.
+        old = [{"text": x, "ago": 60, "path": device_path(UDID)} for x in heard(half={"accuracy": "Accuracy 50%"}).splitlines()]
+        self.says(console=IOS27, system=heard(), more=old)
+        self.assertEqual(self.round(), desk.PASS)
+
+    def test_a_system_log_that_cannot_be_read(self):
+        (self.dir / "deaf").touch()
+        self.says(console=heard())
+        self.assertEqual(self.round(), desk.PASS)  # the console alone is enough
+        self.says(console=IOS27)
+        self.assertEqual(self.round(limit=1), desk.INCOMPLETE)
+        self.assertIn("Could not connect", self.result)
+
+    def test_a_line_the_system_log_cuts(self):
+        """`log` cuts a message at about 1,000 letters and ends it with <…>."""
+        whole = 'OSTINATO_LESSON ' + json.dumps({**NOTES, "more": "x" * 1200})
+        rest = "\n".join(lesson().splitlines()[1:])
+        cut = whole[:1000] + "<…>"
+        self.says(console=f"flutter: {whole}\n{rest}\n", system=f"flutter: {cut}\n{rest}\n")
+        self.round("judge", "ios-bench", "ios-lesson", "ios-new", limit=1)
+        self.assertIn("| ios-lesson | PASSED |", self.result)
+        self.says(console=IOS27, system=f"flutter: {cut}\n{rest}\n")
+        self.round("judge", "ios-bench", "ios-lesson", "ios-new", limit=1)
+        self.assertIn("| ios-lesson | NOT MEASURED | cut line", self.result)
+
+    def test_the_log_process_ends_however_the_tool_ends(self):
+        """Closed terminal, Ctrl-C and also kill -9."""
+        self.says(console=IOS27)
+        for signal_ in (signal.SIGTERM, signal.SIGHUP, signal.SIGINT, signal.SIGKILL):
+            for file in ("launched", "log.pid"):
+                (self.dir / file).unlink(missing_ok=True)
+            tool = subprocess.Popen([sys.executable, ROOT / "tool/desk/desk.py", "heard", "--ios", UDID, "--app",
+                                     f"ios-heard={self.dir / 'Runner.app'}", "--out", self.dir / signal_.name],
+                                    stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            until = time.time() + 20
+            while not (self.dir / "launched").exists() and time.time() < until:
+                time.sleep(.05)
+            self.assertTrue((self.dir / "launched").exists())
+            tool.send_signal(signal_)
+            self.assertNotEqual(tool.wait(30), 0)
+            self.assertGone(int((self.dir / "log.pid").read_text()))
+
+    def test_speed_reads_the_system_log_too(self):
+        """The first starts of the real tool/speed_check/run.py; its lines carry the time of the system log."""
+        spec = importlib.util.spec_from_file_location("speed_run", ROOT / "tool/speed_check/run.py")
+        run = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(run)
+        starts = run.ios(UDID, str(self.dir / "Runner.app"))
+        for start in range(3):
+            (self.dir / "launched").unlink(missing_ok=True)
+            lines = [{"k": "stage", "start": start}, {"k": "device", "os": "ios"}, {"k": "end", "start": start}]
+            text = "".join(f"flutter: OSTINATO_SPEED {json.dumps(r, separators=(',', ':'))}\n" for r in lines)
+            # The line of the start before is still in the log; start 2 comes from both.
+            self.says(console=text if start == 2 else IOS27, system=text,
+                      more=[{"text": 'OSTINATO_SPEED {"k":"end","start":9}', "ago": 60, "path": device_path(UDID)}])
+            found = next(starts)
+            self.assertEqual([r["k"] for r in found], ["device", "open"] if start else ["device"])
+            if start:
+                self.assertTrue(0 <= found[-1]["ms"] < 20000, found)
+            self.assertGone(int((self.dir / "log.pid").read_text()))
+        starts.close()
+
+
 if __name__ == "__main__":
     unittest.main()
