@@ -9,11 +9,14 @@ import 'package:ostinato/app/audio/audio_input_controller.dart';
 import 'package:ostinato/app/audio/mic_permission_gate.dart';
 import 'package:ostinato/app/practice/debug/debug_fake_mic_channel.dart';
 import 'package:ostinato/app/practice/loop/practice_session_controller.dart';
+import 'package:ostinato/app/stage/ghost_store.dart';
+import 'package:ostinato/app/stage/stage_home_screen.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 import '../tool/practice_runs/runs.dart';
 import 'support/localized_widget_ready.dart';
 import 'support/practice_host.dart';
+import 'support/ux_05f_rig.dart';
 
 const _step = Duration(milliseconds: 100);
 
@@ -30,7 +33,7 @@ void main() {
     setUpAll(prepareRootTranslations);
     setUp(resetAudioCaptureCoordinatorForTest);
 
-    Future<List<Map<String, dynamic>>> play(WidgetTester t) async {
+    Future<List<Map<String, dynamic>>> play(WidgetTester t, Widget home) async {
       const permissions = MethodChannel(
         'flutter.baseflow.com/permissions/methods',
       );
@@ -54,8 +57,9 @@ void main() {
         }
       }
 
-      await t.pumpWidget(practiceHost(const Text('home')));
-      await t.pump();
+      await boot05f(t, practiceHost(home));
+      final underneath = find.byKey(const Key('practice-start'));
+      expect(underneath, home is Text ? findsNothing : findsOneWidget);
       await PracticeRuns(
         wait: wait,
         log: lines.add,
@@ -93,7 +97,7 @@ void main() {
                 ),
               ),
             ),
-      ).run(Navigator.of(t.element(find.text('home'))));
+      ).run(t.state<NavigatorState>(find.byType(Navigator)));
       return [
         for (final l in lines)
           jsonDecode(l.substring(runsTag.length + 1)) as Map<String, dynamic>,
@@ -133,8 +137,28 @@ void main() {
       expect(lines.single, '$runsTag {"k":"microphone","madeUp":false}');
     });
 
+    // On a device the home below is the stage, and its Play has the same key.
+    testWidgets('over the real home its own Play is never pressed', (t) async {
+      final rig = Rig05f();
+      final said = await play(
+        t,
+        StageHomeScreen(
+          catalog: catalog05f(),
+          progressFactory: (_) => Mem05f(),
+          checksFactory: (_) => Checks05f(),
+          controllerFactory: rig.factory,
+          ghostStore: MemoryGhostStore(),
+          weeklyGoalLoader: () async => null,
+        ),
+      );
+      expect(said.where((r) => r['k'] == 'run'), hasLength(3));
+      expect(said.last['k'], 'end');
+      expect(rig.controller!.phase, PracticePhase.idle);
+      await dispose05f(t, rig);
+    });
+
     testWidgets('three practices, then away, back and on', (t) async {
-      final said = await play(t);
+      final said = await play(t, const Text('home'));
       expect(
         [for (final r in said) '${r['k']} ${r['phase'] ?? ''}'],
         [
