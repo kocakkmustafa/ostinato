@@ -4,6 +4,7 @@ import 'package:motion_content/motion_content.dart'
     show MotionLessonEnvelope, MusicLessonExtension;
 
 import '../guitar_journey.dart' show GuitarText;
+import 'tempo_note.dart';
 
 /// One v1 lesson body (contract: docs/v1-curriculum/00-ders-format-sozlesmesi.md
 /// §2). Source files live in `content/v1/<course>/<id>.json`; the `gtr` and
@@ -54,6 +55,10 @@ final class V1Lesson {
     'voc-s3-m12-09',
     'voc-s4-m18-11',
   }.contains(id);
+
+  /// [text] with the tempo sign of this lesson.
+  String tempoSign(String text) =>
+      tempoNote(text, dotted: countsDottedQuarters);
 
   final V1Fallback fallback;
   final List<String> safety;

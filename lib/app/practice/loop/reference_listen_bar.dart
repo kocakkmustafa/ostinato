@@ -77,10 +77,12 @@ class ReferenceListenBar extends StatelessWidget {
                         : null,
                     icon: const Icon(Icons.headphones),
                     label: Text(
-                      uiText(
-                        context,
-                        ReferenceCopy.listenAt,
-                        values: {'v0': bpm},
+                      score.tempoSign(
+                        uiText(
+                          context,
+                          ReferenceCopy.listenAt,
+                          values: {'v0': bpm},
+                        ),
                       ),
                     ),
                   ),
@@ -93,10 +95,8 @@ class ReferenceListenBar extends StatelessWidget {
                 context,
                 ReferenceCopy.preparing,
               ),
-              ReferenceListenState.playing => uiText(
-                context,
-                ReferenceCopy.playing,
-                values: {'v0': c.bpm},
+              ReferenceListenState.playing => score.tempoSign(
+                uiText(context, ReferenceCopy.playing, values: {'v0': c.bpm}),
               ),
               ReferenceListenState.unavailable => uiText(
                 context,

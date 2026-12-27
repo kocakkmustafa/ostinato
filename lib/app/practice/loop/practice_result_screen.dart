@@ -181,7 +181,11 @@ class PracticeResultScreen extends StatelessWidget {
               _counters(context),
               if (_fixShown) ...[
                 const SizedBox(height: OstinatoSpace.md),
-                ListenTryFixCard(result: fix!, barNumber: score.barNumber),
+                ListenTryFixCard(
+                  result: fix!,
+                  barNumber: score.barNumber,
+                  tempoSign: lesson.tempoSign,
+                ),
               ],
               const SizedBox(height: OstinatoSpace.md),
               GlassCard(
@@ -224,7 +228,10 @@ class PracticeResultScreen extends StatelessWidget {
                       _line(
                         context,
                         localized(context, 'Tempo', 'Tempo'),
-                        ltrNotation(context, '♩=${s.bpm} / ${s.targetBpm}'),
+                        ltrNotation(
+                          context,
+                          lesson.tempoSign('♩=${s.bpm} / ${s.targetBpm}'),
+                        ),
                       ),
                       _line(
                         context,
@@ -309,10 +316,12 @@ class PracticeResultScreen extends StatelessWidget {
                     onPressed: () =>
                         Navigator.of(context).pop(const ResultActionRetry()),
                     child: Text(
-                      uiText(
-                        context,
-                        TempoLadderCopy.playAt,
-                        values: {'v0': nextBpm},
+                      lesson.tempoSign(
+                        uiText(
+                          context,
+                          TempoLadderCopy.playAt,
+                          values: {'v0': nextBpm},
+                        ),
                       ),
                     ),
                   ),
@@ -472,17 +481,21 @@ class PracticeResultScreen extends StatelessWidget {
       ),
       GateCheckKind.tempo
           when gate.criteria.tempoGate == TempoGate.targetOnly =>
+        lesson.tempoSign(
+          localized(
+            context,
+            'Target tempo ♩={v0}',
+            'Hedef tempo ♩={v0}',
+            values: {'v0': c.threshold.round()},
+          ),
+        ),
+      GateCheckKind.tempo => lesson.tempoSign(
         localized(
           context,
-          'Target tempo ♩={v0}',
-          'Hedef tempo ♩={v0}',
+          'Opening tempo ♩={v0} or faster',
+          'Açılış temposu ♩={v0} ya da üstü',
           values: {'v0': c.threshold.round()},
         ),
-      GateCheckKind.tempo => localized(
-        context,
-        'Opening tempo ♩={v0} or faster',
-        'Açılış temposu ♩={v0} ya da üstü',
-        values: {'v0': c.threshold.round()},
       ),
       GateCheckKind.minCorrect => localized(
         context,
@@ -593,11 +606,13 @@ class PracticeResultScreen extends StatelessWidget {
                   const SizedBox(width: OstinatoSpace.sm),
                   Expanded(
                     child: Text(
-                      localized(
-                        context,
-                        'Target tempo ♩={v0} marks the lesson completed',
-                        'Hedef tempo ♩={v0} dersi "tamamlandı" yapar',
-                        values: {'v0': summary.targetBpm},
+                      lesson.tempoSign(
+                        localized(
+                          context,
+                          'Target tempo ♩={v0} marks the lesson completed',
+                          'Hedef tempo ♩={v0} dersi "tamamlandı" yapar',
+                          values: {'v0': summary.targetBpm},
+                        ),
                       ),
                       key: const Key('result-completion-rule'),
                       style: hankenText(size: OstinatoType.small),
@@ -610,11 +625,13 @@ class PracticeResultScreen extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.only(top: OstinatoSpace.xsPlus),
               child: Text(
-                localized(
-                  context,
-                  'You passed below the target tempo. Pass at ♩={v0} to mark this lesson completed.',
-                  'Hedef temponun altında geçtin. Dersi tamamlamak için ♩={v0} temposunda geç.',
-                  values: {'v0': summary.targetBpm},
+                lesson.tempoSign(
+                  localized(
+                    context,
+                    'You passed below the target tempo. Pass at ♩={v0} to mark this lesson completed.',
+                    'Hedef temponun altında geçtin. Dersi tamamlamak için ♩={v0} temposunda geç.',
+                    values: {'v0': summary.targetBpm},
+                  ),
                 ),
                 key: const Key('result-opening-pass'),
                 style: hankenText(size: OstinatoType.captionPlus),
@@ -719,16 +736,18 @@ class PracticeResultScreen extends StatelessWidget {
     final palette = OstinatoPalette.of(context);
     final line = switch (outcome) {
       TempoLadderStepped(:final nextBpm) when nextBpm >= summary.targetBpm =>
-        uiText(context, TempoLadderCopy.nextRunTarget, values: {'v0': nextBpm}),
-      TempoLadderStepped(:final nextBpm) => uiText(
-        context,
-        TempoLadderCopy.nextRun,
-        values: {'v0': nextBpm},
+        lesson.tempoSign(
+          uiText(
+            context,
+            TempoLadderCopy.nextRunTarget,
+            values: {'v0': nextBpm},
+          ),
+        ),
+      TempoLadderStepped(:final nextBpm) => lesson.tempoSign(
+        uiText(context, TempoLadderCopy.nextRun, values: {'v0': nextBpm}),
       ),
-      TempoLadderHeld(:final bpm) => uiText(
-        context,
-        TempoLadderCopy.held,
-        values: {'v0': bpm},
+      TempoLadderHeld(:final bpm) => lesson.tempoSign(
+        uiText(context, TempoLadderCopy.held, values: {'v0': bpm}),
       ),
       TempoLadderAtTarget() when summary.gate.eligible && !_withheld => uiText(
         context,
@@ -761,10 +780,12 @@ class PracticeResultScreen extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.only(top: OstinatoSpace.xs),
               child: Text(
-                uiText(
-                  context,
-                  TempoLadderCopy.onlyTargetCompletes,
-                  values: {'v0': summary.targetBpm},
+                lesson.tempoSign(
+                  uiText(
+                    context,
+                    TempoLadderCopy.onlyTargetCompletes,
+                    values: {'v0': summary.targetBpm},
+                  ),
                 ),
                 style: hankenText(
                   size: OstinatoType.caption,
@@ -1066,10 +1087,12 @@ class PracticeResultScreen extends StatelessWidget {
       ),
       // FK6: the ladder already set the faster tempo for the next run.
       NextStep.raiseTempo when ladder is TempoLadderStepped => (
-        uiText(
-          context,
-          TempoLadderCopy.playAt,
-          values: {'v0': (ladder! as TempoLadderStepped).nextBpm},
+        lesson.tempoSign(
+          uiText(
+            context,
+            TempoLadderCopy.playAt,
+            values: {'v0': (ladder! as TempoLadderStepped).nextBpm},
+          ),
         ),
         const ResultActionRetry(),
       ),

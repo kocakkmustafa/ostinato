@@ -367,7 +367,10 @@ class _RepeatHeader extends StatelessWidget {
                       NextDayRepeatCopy.target,
                       values: {
                         'v0': V1PracticeCatalog.barNumber(lesson, item.bar),
-                        'v1': ltrNotation(context, '♩=${item.bpm}'),
+                        'v1': ltrNotation(
+                          context,
+                          lesson.tempoSign('♩=${item.bpm}'),
+                        ),
                       },
                     ),
               key: const Key('repeat-target'),

@@ -907,25 +907,31 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
   ) {
     final target = lesson.lesson.practice.tempo?.target;
     return switch (status) {
-      V1LessonStatus.completed => localized(
-        context,
-        'MEASURED · COMPLETED · ♩={v0}',
-        'ÖLÇÜLDÜ · TAMAMLANDI · ♩={v0}',
-        values: {'v0': record?.completedBpm ?? 0},
+      V1LessonStatus.completed => lesson.lesson.tempoSign(
+        localized(
+          context,
+          'MEASURED · COMPLETED · ♩={v0}',
+          'ÖLÇÜLDÜ · TAMAMLANDI · ♩={v0}',
+          values: {'v0': record?.completedBpm ?? 0},
+        ),
       ),
       V1LessonStatus.passed =>
         target == null
-            ? localized(
-                context,
-                'MEASURED · PASSED · ♩={v0}',
-                'ÖLÇÜLDÜ · GEÇİLDİ · ♩={v0}',
-                values: {'v0': record?.passedBpm ?? 0},
+            ? lesson.lesson.tempoSign(
+                localized(
+                  context,
+                  'MEASURED · PASSED · ♩={v0}',
+                  'ÖLÇÜLDÜ · GEÇİLDİ · ♩={v0}',
+                  values: {'v0': record?.passedBpm ?? 0},
+                ),
               )
-            : localized(
-                context,
-                'MEASURED · PASSED · ♩={v0} · completes at ♩={v1}',
-                'ÖLÇÜLDÜ · GEÇİLDİ · ♩={v0} · ♩={v1} ile tamamlanır',
-                values: {'v0': record?.passedBpm ?? 0, 'v1': target},
+            : lesson.lesson.tempoSign(
+                localized(
+                  context,
+                  'MEASURED · PASSED · ♩={v0} · completes at ♩={v1}',
+                  'ÖLÇÜLDÜ · GEÇİLDİ · ♩={v0} · ♩={v1} ile tamamlanır',
+                  values: {'v0': record?.passedBpm ?? 0, 'v1': target},
+                ),
               ),
       V1LessonStatus.played => localized(
         context,

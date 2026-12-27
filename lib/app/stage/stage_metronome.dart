@@ -74,6 +74,9 @@ final class StageMetronome extends ChangeNotifier {
     return run == null || run.freeTempo ? _freeBpm : run.tempo.bpm;
   }
 
+  /// [text] with the tempo sign of the lesson on the stage.
+  String tempoSign(String text) => _run?.score.tempoSign(text) ?? text;
+
   void step(int by) {
     final run = _run;
     if (run == null) return;
@@ -308,7 +311,7 @@ class StageMetronomeBar extends StatelessWidget {
                       icon: const Icon(Icons.remove),
                     ),
                     Text(
-                      ltrNotation(context, '♩=${m.bpm}'),
+                      ltrNotation(context, m.tempoSign('♩=${m.bpm}')),
                       key: const Key('stage-metronome-tempo'),
                       style: hankenText(size: OstinatoType.body),
                     ),

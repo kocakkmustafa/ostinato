@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../app_locale.dart';
 import '../app_theme.dart';
+import '../curriculum/v1_lesson.dart';
 import '../design/busy.dart';
 import '../design/large_text.dart';
 import '../design/ostinato_theme.dart';
@@ -327,20 +328,25 @@ class _PathLayerState extends State<PathLayer> {
     );
   }
 
-  String _status(BuildContext context, PathLesson l) {
+  String _status(BuildContext context, V1Lesson lesson, PathLesson l) {
+    final sign = lesson.tempoSign;
     return switch (l.status) {
       // A pass without a stored tempo says no tempo (never "♩=0").
-      V1LessonStatus.completed when l.bpm != null => localized(
-        context,
-        'COMPLETED · ♩={v0}',
-        'TAMAMLANDI · ♩={v0}',
-        values: {'v0': l.bpm},
+      V1LessonStatus.completed when l.bpm != null => sign(
+        localized(
+          context,
+          'COMPLETED · ♩={v0}',
+          'TAMAMLANDI · ♩={v0}',
+          values: {'v0': l.bpm},
+        ),
       ),
-      V1LessonStatus.passed when l.bpm != null => localized(
-        context,
-        'PASSED · ♩={v0}',
-        'GEÇİLDİ · ♩={v0}',
-        values: {'v0': l.bpm},
+      V1LessonStatus.passed when l.bpm != null => sign(
+        localized(
+          context,
+          'PASSED · ♩={v0}',
+          'GEÇİLDİ · ♩={v0}',
+          values: {'v0': l.bpm},
+        ),
       ),
       V1LessonStatus.completed ||
       V1LessonStatus.passed => localized(context, 'PASSED', 'GEÇİLDİ'),
@@ -375,7 +381,7 @@ class _PathLayerState extends State<PathLayer> {
     final palette = OstinatoPalette.of(context);
     final lesson = d.catalog.lesson(l.id)!;
     final title = lesson.lesson.title.of(context);
-    final status = _status(context, l);
+    final status = _status(context, lesson.lesson, l);
     final paid = l.paid ? uiText(context, V1PaywallCopy.membershipMark) : null;
     final next = l.isNext ? uiText(context, V1CourseCopy.nextChip) : null;
     final open = widget.onOpenLesson;
@@ -610,9 +616,9 @@ class _PathLayerState extends State<PathLayer> {
         );
       }
       for (final r in s.history) {
-        final title =
-            d.catalog.lesson(r.lessonId)?.lesson.title.of(context) ??
-            r.lessonId;
+        final lesson = d.catalog.lesson(r.lessonId)?.lesson;
+        final title = lesson?.title.of(context) ?? r.lessonId;
+        String sign(String text) => lesson?.tempoSign(text) ?? text;
         String details(UiCopy? tempo, int? bpm) => <String>[
           localized(
             context,
@@ -620,7 +626,7 @@ class _PathLayerState extends State<PathLayer> {
             'DENENDİ ×{v0}',
             values: {'v0': r.runs},
           ),
-          if (tempo != null) uiText(context, tempo, values: {'v0': bpm}),
+          if (tempo != null) sign(uiText(context, tempo, values: {'v0': bpm})),
         ].join(' · ');
         final ShownAttempt best;
         final String extra;

@@ -521,7 +521,7 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
       ? [for (final t in _l.lesson.selfCheck) t.of(context)]
       : [
           for (final (copy, values) in _genericItems)
-            uiText(context, copy, values: values),
+            _l.lesson.tempoSign(uiText(context, copy, values: values)),
         ];
 
   /// O2-092-T3: what the lesson's record opened, from the real unlock state.
@@ -851,13 +851,12 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
                 if (tempo != null) ...[
                   const SizedBox(height: OstinatoSpace.xs),
                   Text(
-                    uiText(
-                      context,
-                      V1CourseCopy.readerTempo,
-                      values: {'v0': tempo.open, 'v1': tempo.target},
-                    ).replaceAll(
-                      '♩=',
-                      lesson.countsDottedQuarters ? '♩.=' : '♩=',
+                    lesson.tempoSign(
+                      uiText(
+                        context,
+                        V1CourseCopy.readerTempo,
+                        values: {'v0': tempo.open, 'v1': tempo.target},
+                      ),
                     ),
                     style: monoText(
                       size: OstinatoType.caption,

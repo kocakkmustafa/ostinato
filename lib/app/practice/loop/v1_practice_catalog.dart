@@ -33,6 +33,7 @@ abstract final class V1PracticeCatalog {
         seq,
         powerChordLabels: l.course == 'gtr',
         staff: practiceStaffPlans[l.id],
+        dottedTempo: l.countsDottedQuarters,
       );
     } on FormatException {
       return null;

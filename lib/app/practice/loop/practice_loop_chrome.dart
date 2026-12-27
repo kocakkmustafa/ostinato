@@ -223,7 +223,7 @@ class PracticeTopBar extends StatelessWidget {
         ),
         if (!freeTempo)
           Text(
-            ltrNotation(context, '♩=${t.bpm}/${t.targetBpm}'),
+            ltrNotation(context, lesson.tempoSign('♩=${t.bpm}/${t.targetBpm}')),
             key: const Key('practice-tempo-label'),
             style: monoText(size: OstinatoType.caption, letterSpacing: .4),
           ),
