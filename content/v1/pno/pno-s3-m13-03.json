@@ -69,8 +69,8 @@
     {
       "error": { "en": "Correct note, but late.", "tr": "Doğru nota, ama geç." },
       "fix": {
-        "en": "The left hand jumps late to the next root. Move it during beat 4, while the right hand plays.",
-        "tr": "Sol el sonraki köke geç atlıyor. Onu sağ el çalarken, 4. vuruş sırasında taşı."
+        "en": "The left hand looks for the next root too late. During beat 4, get the next finger ready over its key while the old root keeps sounding.",
+        "tr": "Sol el sonraki kökü çok geç arıyor. 4. vuruş sırasında, eski kök tınlamayı sürdürürken sıradaki parmağı kendi tuşunun üstünde hazırla."
       }
     },
     {

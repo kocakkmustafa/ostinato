@@ -1570,7 +1570,6 @@
 "0f6c9f29eb90b097":"Les deux points de la clé de fa encadrent la ligne 4 et en font F3. C'est pourquoi on l'appelle aussi la clé de F.",
 "6a4f77756a049f51":"La clé de fa sert aux notes plus graves : la main gauche du piano, les voix graves, la basse.",
 "e4f76ac5a1b0cfbe":"Les lignes, de bas en haut, sont G2, B2, D3, F3 et A3.",
-"dc7bb4483d5747f7":"Le même endroit sur la portée a un nom différent dans chaque clé. Vérifie la clé avant de lire.",
 "615990f14323e503":"Autre réponse, deux degrés trop bas : note lue comme en clé de sol.",
 "57d92f4902b0c7fd":"Trouve F3 entre les deux points, sur la ligne 4, puis avance à partir de là.",
 "7205da719ef44286":"Dis les notes des lignes à voix haute avant chaque tour : G, B, D, F, A.",
@@ -1608,7 +1607,6 @@
 "70bf2f7fe53df441":"Les notes du haut étaient faciles, sans forcer.",
 "f8d548c36edbadd8":"Pour P5, j'ai pensé do-mi-sol.",
 "be9f924823c40478":"Pour P8, la note du haut m'a paru être la même note.",
-"50ddbb3a998a7d55":"Tu as fini sur fa. Passe par mi dans ta tête : do-mi-sol.",
 "8a9de9f2a1a4171e":"Tu as atterri sur si. Monte d'un demi-ton, jusqu'à ce que ça redevienne la note de départ.",
 "2121a39fe3fbfba3":"Ne pousse pas la note du haut plus fort ; chante-la légèrement et tiens-la un peu plus longtemps.",
 "08f4b77638cf47de":"Chante l'octave vers le bas : commence sur le do du haut et descends au do du bas.",
@@ -2869,6 +2867,9 @@
 "b3403d10b72bb132":"L'enchaînement entre deux phrases se casse à chaque fois. Les endroits où respirer sont marqués, mais la fin de la première phrase n'est pas sûre.",
 "d7cf03f618aa6166":"Démarrer le métronome",
 "329bec735f58c798":"Arrêter le métronome",
-"a194b2294e2e3e52":"Impossible de lancer le métronome. Arrête les autres sons et réessaie."
+"a194b2294e2e3e52":"Impossible de lancer le métronome. Arrête les autres sons et réessaie.",
+"13d45a133baaf583":"Autre note, mi un demi-ton trop bas.",
+"9c82318b5cc7f3aa":"Autre note, si un demi-ton trop bas.",
+"dbe1395108f7c6a2":"Autre note, fa un demi-ton trop haut."
 }
 }

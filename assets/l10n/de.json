@@ -1570,7 +1570,6 @@
 "0f6c9f29eb90b097":"Die zwei Punkte des Bassschlüssels sitzen zu beiden Seiten von Linie 4 und machen sie zu F3. Deshalb heißt er auch F-Schlüssel.",
 "6a4f77756a049f51":"Der Bassschlüssel ist für tiefere Töne: die linke Hand beim Klavier, tiefe Stimmen, die Bassgitarre.",
 "e4f76ac5a1b0cfbe":"Die Linien von unten nach oben sind G2, B2, D3, F3 und A3.",
-"dc7bb4483d5747f7":"Derselbe Platz im Notensystem hat in jedem Schlüssel einen anderen Namen. Prüfe den Schlüssel, bevor du liest.",
 "615990f14323e503":"Andere Antwort, zwei Schritte zu tief: gelesen, als stünde sie im Violinschlüssel.",
 "57d92f4902b0c7fd":"Finde F3 zwischen den zwei Punkten auf Linie 4 und gehe von dort Schritt für Schritt weiter.",
 "7205da719ef44286":"Sage die Linientöne vor jeder Runde laut: G, B, D, F, A.",
@@ -1608,7 +1607,6 @@
 "70bf2f7fe53df441":"Die oberen Töne fühlten sich leicht an, ganz ohne Pressen.",
 "f8d548c36edbadd8":"Bei P5 habe ich an do-mi-sol gedacht.",
 "be9f924823c40478":"Bei P8 fühlte sich der obere Ton wie derselbe Ton an.",
-"50ddbb3a998a7d55":"Du hast bei fa angehalten. Gehe im Kopf durch mi: do-mi-sol.",
 "8a9de9f2a1a4171e":"Du bist auf ti gelandet. Gehe einen Halbtonschritt höher, bis es sich wieder wie der Startton anfühlt.",
 "2121a39fe3fbfba3":"Presse nicht, um den oberen Ton lauter zu machen; singe ihn leicht und halte ihn etwas länger.",
 "08f4b77638cf47de":"Singe die Oktave abwärts: Beginne auf dem oberen do und gehe auf das untere hinunter.",
@@ -2869,6 +2867,9 @@
 "b3403d10b72bb132":"Der Übergang zwischen zwei Phrasen reißt immer wieder ab. Die Atempunkte sind markiert, aber das Ende der ersten Phrase sitzt nicht sicher.",
 "d7cf03f618aa6166":"Metronom starten",
 "329bec735f58c798":"Metronom stoppen",
-"a194b2294e2e3e52":"Das Metronom kann gerade nicht abgespielt werden. Beende andere Audiowiedergabe und versuche es erneut."
+"a194b2294e2e3e52":"Das Metronom kann gerade nicht abgespielt werden. Beende andere Audiowiedergabe und versuche es erneut.",
+"13d45a133baaf583":"Anderer Ton, mi einen Halbton zu tief.",
+"9c82318b5cc7f3aa":"Anderer Ton, ti einen Halbton zu tief.",
+"dbe1395108f7c6a2":"Anderer Ton, fa einen Halbton zu hoch."
 }
 }

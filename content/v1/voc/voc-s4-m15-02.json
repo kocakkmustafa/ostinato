@@ -18,8 +18,8 @@
       "tr": "Titreşim gelmezse “mm” ile mırıldan ya da hafif bir “vvv” söyle. Hepsi aynı sayılır."
     },
     {
-      "en": "Aim near the low and high notes you saved, never past them.",
-      "tr": "Sakladığın alt ve üst notalara yakın hedefle, asla ötesine geçme."
+      "en": "Aim near the low and high notes you saved, never past them. The screen does not mark them here, so turn back while the sound is still easy.",
+      "tr": "Sakladığın alt ve üst notalara yakın hedefle, asla ötesine geçme. Ekran burada onları işaretlemez; bu yüzden ses hâlâ rahatken geri dön."
     },
     {
       "en": "Let the sound get lighter as you go up and quieter as you go down. If a note is not easy, leave it out and end the exercise there.",
@@ -57,8 +57,8 @@
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "In at least 3 of 4 sirens the sound does not stop and the pitch curve moves smoothly up, then down. How high or low you reach is not scored. A jump in the line is only a hint: four calm slides, or stopping early, complete the task.",
-        "tr": "4 sirenin en az 3'ünde ses kesilmez ve perde eğrisi akıcı biçimde önce yükselir, sonra iner. Ne kadar tize ya da pese ulaştığın puanlanmaz. Çizgideki bir sıçrama yalnızca ipucudur: dört sakin kaydırma ya da erken durmak görevi tamamlar."
+        "en": "Aim for at least 3 of 4 sirens in which the sound does not stop and the pitch curve moves smoothly up, then down. How high or low you reach is not scored. A jump in the line is only a hint: four calm slides, or stopping early, complete the task.",
+        "tr": "4 sirenin en az 3'ünde sesin kesilmemesini ve perde eğrisinin akıcı biçimde önce yükselip sonra inmesini hedefle. Ne kadar tize ya da pese ulaştığın puanlanmaz. Çizgideki bir sıçrama yalnızca ipucudur: dört sakin kaydırma ya da erken durmak görevi tamamlar."
       }
     }
   },
@@ -100,8 +100,8 @@
     },
     {
       "error": {
-        "en": "Different note: the curve jumps near the top.",
-        "tr": "Farklı nota: eğri tepeye yakın sıçrıyor."
+        "en": "On the pitch line: the curve jumps near the top.",
+        "tr": "Perde çizgisinde: eğri tepeye yakın sıçrıyor."
       },
       "fix": {
         "en": "Slow down before the top and make the sound lighter there. Turn back a little earlier in the next siren.",

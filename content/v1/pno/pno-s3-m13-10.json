@@ -15,8 +15,8 @@
       "tr": "Do'dan Sol'e geçiş beş harf yukarıdır: Do→Sol, Re→La, Mi→Si, Fa→Do, Sol→Re, La→Mi, Si→Fa♯. Si, Fa♯ olur, çünkü Sol majörün bir diyezi vardır."
     },
     {
-      "en": "Chord symbols move the same way and keep their quality: C→G, F→C, G→D, Am→Em. The original chart C | F | G | C | Am | F | G | C becomes G | C | D | G | Em | C | D | G.",
-      "tr": "Akor sembolleri de aynı şekilde kayar ve türlerini korur: C→G, F→C, G→D, Am→Em. Özgün şema C | F | G | C | Am | F | G | C, G | C | D | G | Em | C | D | G olur."
+      "en": "Chord symbols move the same way. Major stays major and minor stays minor: C→G, F→C, G→D, Am→Em. The original chart C | F | G | C | Am | F | G | C becomes G | C | D | G | Em | C | D | G.",
+      "tr": "Akor sembolleri de aynı şekilde kayar. Majör majör, minör minör kalır: C→G, F→C, G→D, Am→Em. Özgün şema C | F | G | C | Am | F | G | C, G | C | D | G | Em | C | D | G olur."
     },
     {
       "en": "The original melody in C, after the root on beat 1: E4 G4 E4 | F4 (two beats) C4 | D4 G4 F4 | E4 (three beats) | C4 D4 E4 | F4 E4 D4 | D4 C4 B3 | C4 (three beats).",

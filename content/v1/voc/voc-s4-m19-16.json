@@ -14,8 +14,8 @@
       "tr": "Bu ezgi bu ders için yazıldı. Başlangıcı iki kez geri gelir, arada yeni bir bölüm vardır. Yalnız ezgiyi 'la' ile söylersin."
     },
     {
-      "en": "At ♩=100 it is the fastest song in this module. Keep the sound light and the tongue loose, so each 'la' is short and clear.",
-      "tr": "♩=100 ile bu modülün en hızlı şarkısıdır. Sesi hafif, dili gevşek tut ki her 'la' kısa ve net olsun."
+      "en": "At ♩=100 it is the fastest song in this module. Keep the sound light and the tongue loose, so each 'la' starts quickly and clearly. Hold the longer notes for their full length.",
+      "tr": "♩=100 ile bu modülün en hızlı şarkısıdır. Sesi hafif, dili gevşek tut ki her 'la' çabuk ve net başlasın. Uzun notaları tam süreleri boyunca tut."
     },
     {
       "en": "Feel the beat in your body before you start. A small nod or a tap of the foot on each beat helps you keep the tempo.",
@@ -70,8 +70,8 @@
   "prerequisites": [],
   "selfCheck": [
     {
-      "en": "Each 'la' was short and clear at the fast tempo.",
-      "tr": "Hızlı tempoda her 'la' kısa ve netti."
+      "en": "Each 'la' started quickly and clearly at the fast tempo.",
+      "tr": "Hızlı tempoda her 'la' çabuk ve net başladı."
     },
     {
       "en": "I kept the tempo to the end.",

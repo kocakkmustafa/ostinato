@@ -7,8 +7,8 @@
   },
   "explanation": [
     {
-      "en": "After each attempt the notes that matched get a thick frame, and the line shows where your voice was. Pick only one note without that frame to work on.",
-      "tr": "Her denemeden sonra eşleşen notalar kalın bir çerçeve alır; çizgi de sesinin nerede olduğunu gösterir. Üzerinde çalışmak için bu çerçevesi olmayan yalnız bir nota seç."
+      "en": "After each attempt the notes that matched get a thick frame, and the line shows where your voice was. Pick only one note without that frame to work on. If every note has the frame, pick the one where the line was farthest from the note.",
+      "tr": "Her denemeden sonra eşleşen notalar kalın bir çerçeve alır; çizgi de sesinin nerede olduğunu gösterir. Üzerinde çalışmak için bu çerçevesi olmayan yalnız bir nota seç. Her notanın çerçevesi varsa çizginin notadan en uzak kaldığı notayı seç."
     },
     {
       "en": "Make one correction for that issue. If the line is above or below the note, hear the note first and hum the bar on 'mm'. If the line has a gap, sing a little closer and hold the note longer.",
@@ -72,15 +72,15 @@
     {
       "error": { "en": "Different note, the low ti a little high.", "tr": "Farklı nota: alçak si biraz yüksek." },
       "fix": {
-        "en": "Ti sits just a semitone under do. Sing do-ti-do slowly once, then sing bar 3 again.",
-        "tr": "Si, do'nun yalnız yarım ses altındadır. Bir kez yavaşça do-si-do söyle, sonra 3. ölçüyü yeniden söyle."
+        "en": "Your ti is too close to do. Let it drop all the way to a half step below do. Sing do-ti-do slowly once, then sing bar 3 again.",
+        "tr": "Söylediğin si do'ya fazla yakın. Onu iyice indir, do'nun yarım ses altına kadar. Bir kez yavaşça do-si-do söyle, sonra 3. ölçüyü yeniden söyle."
       }
     },
     {
       "error": { "en": "Different note on both attempts, same note.", "tr": "İki denemede de farklı nota, aynı notada." },
       "fix": {
-        "en": "Change the correction, not the task: hum that bar on 'mm' once, then measure again. If it stays unchanged, leave it for another day.",
-        "tr": "Görevi değil, düzeltmeyi değiştir: o ölçüyü bir kez 'mm' ile mırıldan, sonra yeniden ölç. Değişmezse başka bir güne bırak."
+        "en": "Change the correction, not the task: sing only that note and its neighbour slowly on 'la' once, then measure again. If it stays unchanged, leave it for another day.",
+        "tr": "Görevi değil, düzeltmeyi değiştir: yalnız o notayı ve komşusunu bir kez yavaşça 'la' ile söyle, sonra yeniden ölç. Değişmezse başka bir güne bırak."
       }
     },
     {

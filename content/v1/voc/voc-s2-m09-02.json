@@ -19,12 +19,12 @@
       "tr": "Önce biçimi aklında tut: yukarı, aşağı ya da geri dönen. Sonra her hareketin büyüklüğünü: basamak mı, atlama mı."
     },
     {
-      "en": "Listen to the whole motif before you open your mouth. Then sing it back on 'la' or in solfège, in time with the moving line.",
-      "tr": "Ağzını açmadan önce motifin tamamını dinle. Sonra ilerleyen çizgiyle birlikte 'la' ile ya da solfejle geri söyle."
+      "en": "Listen to the whole motif before you open your mouth. Then sing it back on 'la' or in solfège, in time with the line that moves on the screen.",
+      "tr": "Ağzını açmadan önce motifin tamamını dinle. Sonra ekranda ilerleyen çizgiyle birlikte 'la' ile ya da solfejle geri söyle."
     },
     {
-      "en": "Sing in your own octave. The app compares your notes octave-folded.",
-      "tr": "Kendi oktavında söyle. Uygulama notalarını oktav katlanmış olarak karşılaştırır."
+      "en": "Sing in your own octave. The same note in any octave counts.",
+      "tr": "Kendi oktavında söyle. Aynı nota hangi oktavda olursa olsun sayılır."
     }
   ],
   "referenceAudio": {

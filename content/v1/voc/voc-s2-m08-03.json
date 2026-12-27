@@ -63,8 +63,8 @@
       "tr": "En gür an sonda değil, ortadaydı."
     },
     {
-      "en": "The top step was no louder than easy speech.",
-      "tr": "Üst basamak rahat konuşmadan daha gür değildi."
+      "en": "The top step was no louder than my easy f.",
+      "tr": "Üst basamak rahat f'imden daha gür değildi."
     },
     { "en": "I sang without straining.", "tr": "Zorlamadan söyledim." }
   ],
@@ -101,8 +101,8 @@
     }
   ],
   "adaptation": {
-    "en": "If your throat feels tight, stop and rest your voice for 30 minutes.",
-    "tr": "Boğazın sıkışırsa dur ve sesini 30 dakika dinlendir."
+    "en": "Do only the three swells and make each one smaller; leave out the steps. If your throat feels tight, stop and rest your voice for 30 minutes.",
+    "tr": "Yalnız üç şişirmeyi yap ve her birini küçült; basamakları atla. Boğazın sıkışırsa dur ve sesini 30 dakika dinlendir."
   },
   "legacy": "R: vocal-18",
   "minutes": 8,

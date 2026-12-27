@@ -7,8 +7,8 @@
   },
   "explanation": [
     {
-      "en": "Count “1 and 2 and 3 and 4 and”: each number is a beat, and each “and” is halfway to the next number. An eighth note lasts from a number to its “and”.",
-      "tr": "“1 ve 2 ve 3 ve 4 ve” say: her sayı bir vuruştur; her “ve” sonraki sayıya giden sürenin ortasındadır. Sekizlik nota bir sayıdan onun “ve”sine kadar sürer."
+      "en": "Count “1 and 2 and 3 and 4 and”: each number is a beat, and each “and” is halfway to the next number. An eighth note lasts half a beat: from a number to its “and”, or from an “and” to the next number.",
+      "tr": "“1 ve 2 ve 3 ve 4 ve” say: her sayı bir vuruştur; her “ve” sonraki sayıya giden sürenin ortasındadır. Sekizlik nota yarım vuruş sürer: bir sayıdan onun “ve”sine ya da bir “ve”den sonraki sayıya kadar."
     },
     {
       "en": "The line has two phrases of two bars. Each phrase ends with a quarter rest: that is your breathing window.",

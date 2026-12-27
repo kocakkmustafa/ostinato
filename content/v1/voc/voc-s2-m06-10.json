@@ -74,7 +74,7 @@
   "commonErrors": [
     {
       "error": {
-        "en": "Different note, a semitone high on the way down.",
+        "en": "Different note, a half step high on the way down.",
         "tr": "Farklı nota: inişte yarım ses yüksek."
       },
       "fix": {

@@ -1570,7 +1570,6 @@
 "0f6c9f29eb90b097":"Los dos puntos de la clave de fa quedan a cada lado de la línea 4 y la convierten en F3. De ahí su nombre: fa es F.",
 "6a4f77756a049f51":"La clave de fa es para las notas más graves: la mano izquierda del piano, las voces graves, el bajo eléctrico.",
 "e4f76ac5a1b0cfbe":"Las líneas de abajo hacia arriba son G2, B2, D3, F3 y A3.",
-"dc7bb4483d5747f7":"El mismo lugar en el pentagrama tiene un nombre distinto en cada clave. Revisa la clave antes de leer.",
 "615990f14323e503":"Respuesta distinta, dos grados más baja: se leyó como si estuviera en clave de sol.",
 "57d92f4902b0c7fd":"Encuentra F3 entre los dos puntos en la línea 4 y avanza por grados desde ahí.",
 "7205da719ef44286":"Di en voz alta las notas de las líneas antes de cada vuelta: G, B, D, F, A.",
@@ -1608,7 +1607,6 @@
 "70bf2f7fe53df441":"Las notas agudas se sintieron fáciles, sin forzar.",
 "f8d548c36edbadd8":"Para P5 pensé do-mi-sol.",
 "be9f924823c40478":"Para P8 la nota de arriba se sintió como la misma nota.",
-"50ddbb3a998a7d55":"Te detuviste en fa. Pasa por el mi en tu cabeza: do-mi-sol.",
 "8a9de9f2a1a4171e":"Caíste en el si. Sube un semitono más, hasta que se sienta otra vez como la nota de partida.",
 "2121a39fe3fbfba3":"No fuerces la nota de arriba con más volumen; cántala con suavidad y sostenla un poco más.",
 "08f4b77638cf47de":"Canta la octava hacia abajo: empieza en el do de arriba y baja al más grave.",
@@ -2869,6 +2867,9 @@
 "b3403d10b72bb132":"La unión entre dos frases se sigue cortando. Los puntos de respiración están marcados, pero el final de la primera frase no se siente seguro.",
 "d7cf03f618aa6166":"Iniciar el metrónomo",
 "329bec735f58c798":"Detener el metrónomo",
-"a194b2294e2e3e52":"El metrónomo no puede sonar ahora. Detén el otro audio e inténtalo de nuevo."
+"a194b2294e2e3e52":"El metrónomo no puede sonar ahora. Detén el otro audio e inténtalo de nuevo.",
+"13d45a133baaf583":"Otra nota, mi un semitono bajo.",
+"9c82318b5cc7f3aa":"Otra nota, el si un semitono bajo.",
+"dbe1395108f7c6a2":"Otra nota, fa un semitono alto."
 }
 }

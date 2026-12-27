@@ -71,8 +71,8 @@
   "prerequisites": [],
   "selfCheck": [
     {
-      "en": "I stopped at the first note that felt tight.",
-      "tr": "Sıkışan ilk notada durdum."
+      "en": "I stopped at the first note that did not feel easy, or at today's last note if all felt easy.",
+      "tr": "Kolay gelmeyen ilk notada durdum; hepsi kolay geldiyse bugünün son notasında durdum."
     },
     {
       "en": "I kept the same soft volume on every note.",

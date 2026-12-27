@@ -48,8 +48,8 @@
       "A5"
     ],
     "task": {
-      "en": "Listen to one bar of the accompaniment. Then sing the eight long notes on 'oo', one per bar, while the melody plays. Sing in your own octave.",
-      "tr": "Eşlikten bir ölçü dinle. Sonra ezgi çalarken sekiz uzun notayı 'u' ile, her ölçüye bir nota olmak üzere söyle. Kendi oktavında söyle."
+      "en": "First sing the eight long notes alone on 'oo', one per bar; the app checks them. Then listen to one bar of the accompaniment, sing them again while the melody plays and compare by ear. Sing in your own octave.",
+      "tr": "Önce sekiz uzun notayı tek başına 'u' ile, her ölçüye bir nota olmak üzere söyle; uygulama onları denetler. Sonra eşlikten bir ölçü dinle, ezgi çalarken onları yeniden söyle ve kulağınla karşılaştır. Kendi oktavında söyle."
     },
     "sequence": "3:w | 3:w | 4:w | 2:w | 3:w | 4:w | 2:w | 3:w",
     "pass": {

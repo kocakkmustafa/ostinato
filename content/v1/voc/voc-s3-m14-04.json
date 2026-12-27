@@ -85,8 +85,8 @@
         "tr": "Kontrol listesi: bütün dizi gürleşti."
       },
       "fix": {
-        "en": "Return to your easy volume right after each accent. Only one note per bar gets the extra air.",
-        "tr": "Her vurgudan hemen sonra rahat gürlüğüne dön. Ölçü başına yalnız bir nota fazladan hava alır."
+        "en": "Return to your easy volume on the next note without a mark. Only one note per bar gets the extra air.",
+        "tr": "Sonraki işaretsiz notada rahat gürlüğüne dön. Ölçü başına yalnız bir nota fazladan hava alır."
       }
     }
   ],

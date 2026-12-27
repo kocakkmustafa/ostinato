@@ -23,8 +23,8 @@
       "tr": "4. bölüm, artikülasyon: ♩=80'de bağlı, staccato noktalı ve vurgulu, yeni bir özgün sekiz ölçülük dizi. 5. bölüm, parça: Vaccai ya da Concone seçmesi ya da Seviye 3'ten bir ezgi."
     },
     {
-      "en": "Every task is moved into your personal key and compared in your own octave. No note outside your comfortable range is asked for. If anything feels uncomfortable, stop. The test ends without a result, and you can come back another day.",
-      "tr": "Her görev kişisel tonuna taşınır ve kendi oktavında karşılaştırılır. Rahat menzilinin dışında nota istenmez. Herhangi bir rahatsızlıkta dur. Test sonuç yazılmadan biter; başka bir gün dönebilirsin."
+      "en": "Every task is moved into your personal key and compared in your own octave. No note outside your comfortable range is asked for. If anything feels uncomfortable, stop. The part you are singing ends without a result; passed parts are kept, and you can come back another day.",
+      "tr": "Her görev kişisel tonuna taşınır ve kendi oktavında karşılaştırılır. Rahat menzilinin dışında nota istenmez. Herhangi bir rahatsızlıkta dur. Söylediğin bölüm sonuç yazılmadan biter; geçtiğin bölümler saklanır ve başka bir gün dönebilirsin."
     },
     {
       "en": "The melody of part 2 and the lines of parts 3 and 4 change with every attempt. You can take the parts in separate sessions.",
@@ -81,8 +81,8 @@
     }
   ],
   "adaptation": {
-    "en": "For a part that did not pass, redo its module checkpoint, then retake only that part.",
-    "tr": "Geçmeyen bölüm için ilgili modülün geçiş dersini tekrarla, sonra yalnız o bölümü yeniden dene."
+    "en": "For a part that did not pass, redo its module checkpoint, or for part 5 the lesson of your piece, then retake only that part.",
+    "tr": "Geçmeyen bölüm için ilgili modülün geçiş dersini, 5. bölüm için ise parçanın dersini tekrarla, sonra yalnız o bölümü yeniden dene."
   },
   "repertoire": "Part 5 pool: Nicola Vaccai, Metodo pratico, Lesson I (see voc-s3-m14-09); Giuseppe Concone, Op. 9 No. 1 (see voc-s3-m14-08); or Greensleeves or God Rest You Merry, Gentlemen (see voc-s3-m12-09 and 10). Sources stand in those lessons. Public domain, legal review pending. Degrees, personal key, accompaniment and tempo by Ostinato.",
   "minutes": 15,

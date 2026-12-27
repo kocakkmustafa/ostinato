@@ -61,8 +61,8 @@
     {
       "error": { "en": "Different note, one white key too high.", "tr": "Farklı nota, bir beyaz tuş yukarıda." },
       "fix": {
-        "en": "In G/B the thumb stayed on C4. Move only the thumb down to B3; fingers 2 and 5 take D4 and G4.",
-        "tr": "G/B'de başparmak Do4'te kaldı. Yalnız başparmağı Si3'e indir; 2. ve 5. parmaklar Re4 ile Sol4'ü alır."
+        "en": "In G/B the thumb stayed on C4. Move the thumb down to B3, let finger 2 take D4 and bring finger 5 back from A4 to G4.",
+        "tr": "G/B'de başparmak Do4'te kaldı. Başparmağı Si3'e indir, Re4'ü 2. parmak alsın ve 5. parmağı La4'ten Sol4'e geri getir."
       }
     },
     {

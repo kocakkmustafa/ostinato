@@ -10,8 +10,8 @@
   },
   "explanation": [
     {
-      "en": "After range work, end with a cool-down: a few minutes of soft, easy sound before you stop.",
-      "tr": "Menzil çalışmasından sonra bir soğumayla bitir: bırakmadan önce birkaç dakikalık yumuşak ve rahat ses."
+      "en": "After range work, end with a cool-down: a little soft, easy sound before you stop.",
+      "tr": "Menzil çalışmasından sonra bir soğumayla bitir: bırakmadan önce biraz yumuşak ve rahat ses."
     },
     {
       "en": "Signs of fatigue: a voice that feels heavy, a scratchy throat, notes that need more effort than at the start, or a top note that keeps getting lower. When you notice one, stop singing for today and leave out the cool-down hum too.",
@@ -52,8 +52,8 @@
       "A5"
     ],
     "task": {
-      "en": "Hum 5-4-3-2-1 softly on “mm” twice and hold the last do. Rest, then say a few ordinary words. Then tick the checklist. Sing in your own octave.",
-      "tr": "“mm” ile 5-4-3-2-1'i iki kez yumuşakça mırıldan ve son do'yu tut. Dinlen, sonra birkaç sıradan kelime söyle. Sonra kontrol listesini işaretle. Kendi oktavında söyle."
+      "en": "First check your voice for fatigue signs. If you notice one, leave out the hums and go to the checklist. If not, hum 5-4-3-2-1 softly on “mm” twice and hold the last do. Rest, then say a few ordinary words. Then tick the checklist. Sing in your own octave.",
+      "tr": "Önce sesinde yorgunluk işareti var mı bak. Bir işaret fark edersen mırıldanmaları atla ve kontrol listesine geç. Yoksa “mm” ile 5-4-3-2-1'i iki kez yumuşakça mırıldan ve son do'yu tut. Dinlen, sonra birkaç sıradan kelime söyle. Sonra kontrol listesini işaretle. Kendi oktavında söyle."
     },
     "sequence": "5-4-3-2 | 1:w | 5-4-3-2 | 1:w",
     "pass": {
@@ -89,8 +89,8 @@
       "tr": "Soğumayı yaptıysam ardından konuşma sesim rahat geldi."
     },
     {
-      "en": "I sang without straining.",
-      "tr": "Zorlamadan söyledim."
+      "en": "If I hummed, I did it without straining.",
+      "tr": "Mırıldandıysam bunu zorlamadan yaptım."
     }
   ],
   "commonErrors": [

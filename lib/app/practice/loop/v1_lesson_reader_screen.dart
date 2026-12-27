@@ -906,6 +906,9 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
                       context,
                       V1CourseCopy.readerTempo,
                       values: {'v0': tempo.open, 'v1': tempo.target},
+                    ).replaceAll(
+                      '♩=',
+                      lesson.countsDottedQuarters ? '♩.=' : '♩=',
                     ),
                     style: monoText(
                       size: OstinatoType.caption,

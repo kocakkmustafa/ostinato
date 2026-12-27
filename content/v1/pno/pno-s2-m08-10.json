@@ -11,8 +11,8 @@
       "tr": "Bağımsız çalışma çalmadan önce başlar. Harita bir sayfayı küçük, sıralı görevlere çevirir."
     },
     {
-      "en": "Map the piece: the key and its sharps or flats, the time signature, the hand positions and where they move, the sections, and the hardest two bars.",
-      "tr": "Parçanın haritasını çıkar: ton ve diyez ya da bemolleri, ölçü işareti, el konumları ve nerede değiştikleri, bölümler ve en zor iki ölçü."
+      "en": "Map the piece: the key and its sharps or flats, the time signature (count the beats in a bar: four make 4/4, three make 3/4), the hand positions and where they move, the sections, and the hardest two bars.",
+      "tr": "Parçanın haritasını çıkar: ton ve diyez ya da bemolleri, ölçü işareti (bir ölçüdeki vuruşları say: dört vuruş 4/4, üç vuruş 3/4 eder), el konumları ve nerede değiştikleri, bölümler ve en zor iki ölçü."
     },
     {
       "en": "Then choose the order: the hardest bars first, hands separately, slowly; then connect bars in pairs.",

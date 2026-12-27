@@ -10,8 +10,8 @@
   },
   "explanation": [
     {
-      "en": "This Vaccai lesson, on the interval of the sixth, is slow and flowing, and long slurs join its notes. The goal is one connected line from the first note of a phrase to the last, even across the wide leaps.",
-      "tr": "Altılı aralık üzerine kurulu bu Vaccai dersi yavaş ve akıcıdır; notalarını uzun bağlar birleştirir. Amaç, geniş sıçramalarda bile bir cümlenin ilk notasından sonuncusuna kadar bağlı tek bir çizgidir."
+      "en": "This Vaccai lesson, on the interval of the sixth, is slow and flowing, and long slurs join its notes. The goal is one connected line from the first note of a phrase to the last, even across the wide leaps. Two notes leave the scale: ♯5 in bar 7 leans up to 6, and ♯4 in bar 8 leans up to 5. Each sits a half step below the note it leans to.",
+      "tr": "Altılı aralık üzerine kurulu bu Vaccai dersi yavaş ve akıcıdır; notalarını uzun bağlar birleştirir. Amaç, geniş sıçramalarda bile bir cümlenin ilk notasından sonuncusuna kadar bağlı tek bir çizgidir. İki nota gamın dışına çıkar: 7. ölçüdeki ♯5 yukarı, 6'ya; 8. ölçüdeki ♯4 yukarı, 5'e yaslanır. Her biri, yaslandığı notanın yarım ses altındadır."
     },
     {
       "en": "Legato lives on the vowel. Hold each vowel to the very end of its note, then put the next consonant in quickly, just before the beat.",
@@ -49,8 +49,8 @@
       "A5"
     ],
     "task": {
-      "en": "Read Vaccai's lesson on sixths on screen: 17 bars in 6/8 under long slurs. The app counts 6/8 in three beats per bar, one beat for every two eighth notes, at ♩=66. Only the click counts this way; the music still moves in two groups of three. Listen to the sample, then sing it once on 'ah', then once with the words. Start at ♩=46 if you like; the goal is ♩=66. Sing in your own octave.",
-      "tr": "Ekranda Vaccai'nin altılı aralık dersini oku: uzun bağlar altında 6/8'lik 17 ölçü. Uygulama 6/8'i ölçüde üç vuruşla, her iki sekizliğe bir vuruş olarak ♩=66'da sayar. Yalnız klik böyle sayar; müzik yine iki üçlü grup hâlinde akar. Örneği dinle, sonra onu bir kez 'a' ile, sonra bir kez sözlerle söyle. İstersen ♩=46'da başla; hedef ♩=66. Kendi oktavında söyle."
+      "en": "Vaccai's lesson on sixths has 17 bars in 6/8. The screen shows the beginning; the rest appears as you sing. It draws no slurs: connect all the notes from one breath mark to the next. The app counts 6/8 in three beats per bar, one beat for every two eighth notes, at ♩=66. Only the click counts this way; the music still moves in two groups of three. Listen to the sample, then sing it once on 'ah', then once with the words. Start at ♩=46 if you like; the goal is ♩=66. Sing in your own octave.",
+      "tr": "Vaccai'nin altılı aralık dersi 6/8'lik 17 ölçüdür. Ekran başlangıcı gösterir; gerisi sen söyledikçe gelir. Ekranda bağ çizilmez: bir nefes işaretinden sonrakine kadar bütün notaları birbirine bağla. Uygulama 6/8'i ölçüde üç vuruşla, her iki sekizliğe bir vuruş olarak ♩=66'da sayar. Yalnız klik böyle sayar; müzik yine iki üçlü grup hâlinde akar. Örneği dinle, sonra onu bir kez 'a' ile, sonra bir kez sözlerle söyle. İstersen ♩=46'da başla; hedef ♩=66. Kendi oktavında söyle."
     },
     "tempo": {
       "open": 66,
@@ -103,8 +103,8 @@
         "tr": "Doğru, ama sözlerde geç."
       },
       "fix": {
-        "en": "Put the consonant just before the click so the vowel lands on it. Speak the words in rhythm once, then sing.",
-        "tr": "Ünsüzü klikten hemen önce yerleştir ki ünlü tam kliğe otursun. Sözleri bir kez ritimle konuş, sonra söyle."
+        "en": "Put the consonant just before the note starts, so the vowel lands on time. Some notes start on a click, others halfway between two clicks. Speak the words in rhythm once, then sing.",
+        "tr": "Ünsüzü nota başlamadan hemen önce yerleştir ki ünlü tam zamanında gelsin. Bazı notalar klikte, bazıları iki kliğin tam ortasında başlar. Sözleri bir kez ritimle konuş, sonra söyle."
       }
     },
     {

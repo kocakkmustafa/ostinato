@@ -54,8 +54,8 @@
       "tr": "Her söz sesi zorlamadan anlaşıldı."
     },
     {
-      "en": "Each syllable started on its beat.",
-      "tr": "Her hece kendi vuruşunda başladı."
+      "en": "The vowel of each syllable landed on its beat.",
+      "tr": "Her hecenin ünlüsü kendi vuruşuna oturdu."
     },
     {
       "en": "My singing matched the reference.",
@@ -74,8 +74,8 @@
     {
       "error": { "en": "The app couldn't hear the repeated note.", "tr": "Uygulama tekrarlanan notayı duyamadı." },
       "fix": {
-        "en": "Two syllables on the same note need a clear restart. Give each one its consonant and a tiny gap.",
-        "tr": "Aynı notadaki iki hece net bir yeniden başlangıç ister. Her birine ünsüzünü ve küçük bir boşluk ver."
+        "en": "Two syllables on the same note need a clear restart. Here 'am' (bars 1 and 3) and 'I' (bar 4) begin with a vowel, so leave a tiny gap before each one and start it gently.",
+        "tr": "Aynı notadaki iki hece net bir yeniden başlangıç ister. Burada 'bu' (1. ve 3. ölçüler) ve 'di' (4. ölçü) önceki heceyle aynı notadadır; her birinden önce küçük bir boşluk bırak ve heceyi yumuşakça başlat."
       }
     }
   ],

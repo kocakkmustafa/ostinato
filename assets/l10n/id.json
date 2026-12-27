@@ -1564,7 +1564,6 @@
 "0f6c9f29eb90b097":"Dua titik pada kunci F mengapit garis 4 dan menjadikannya F3. Dari situlah nama kunci F berasal.",
 "6a4f77756a049f51":"Kunci F untuk not-not yang lebih rendah: tangan kiri piano, suara rendah, gitar bas.",
 "e4f76ac5a1b0cfbe":"Garis dari bawah ke atas adalah G2, B2, D3, F3, dan A3.",
-"dc7bb4483d5747f7":"Tempat yang sama pada paranada punya nama yang berbeda di setiap kunci. Periksa kuncinya sebelum membaca.",
 "615990f14323e503":"Jawaban lain, dua langkah terlalu rendah: dibaca seolah dalam kunci G.",
 "57d92f4902b0c7fd":"Temukan F3 di antara dua titik pada garis 4, lalu melangkah dari sana.",
 "7205da719ef44286":"Ucapkan not-not garis dengan suara keras sebelum setiap putaran: G, B, D, F, A.",
@@ -1602,7 +1601,6 @@
 "70bf2f7fe53df441":"Nada-nada atas terasa mudah, tanpa memaksa.",
 "f8d548c36edbadd8":"Untuk P5 aku memikirkan do-mi-sol.",
 "be9f924823c40478":"Untuk P8 nada atas terasa seperti nada yang sama.",
-"50ddbb3a998a7d55":"Kamu berhenti di fa. Singgahi mi di kepalamu: do-mi-sol.",
 "8a9de9f2a1a4171e":"Kamu mendarat di ti. Naiklah setengah nada lagi, sampai terasa seperti nada awal lagi.",
 "2121a39fe3fbfba3":"Jangan dorong nada atas lebih keras; nyanyikan dengan ringan dan tahan sedikit lebih lama.",
 "08f4b77638cf47de":"Nyanyikan oktaf ke arah bawah: mulai pada do atas dan turun ke yang lebih rendah.",
@@ -2856,13 +2854,16 @@
 "4d82375342c12733":"Dalam latihan yang diukur, mikrofon mendengarkan nada yang kamu mainkan atau nyanyikan dan ritme yang kamu tepuk. Audio diproses di perangkat ini dan tidak dikirim. Tugas bernyanyi tidak direkam. Permainanmu tidak direkam kecuali kamu menyalakan fitur mendengarkan rekamanmu sendiri; jika dinyalakan, rekaman permainan gitar dan tepukanmu hanya disimpan di penyimpanan sementara perangkat ini dan dihapus saat kamu keluar dari pelajaran atau aplikasi, atau saat aplikasi dibuka berikutnya setelah penutupan tak terduga. Kami meminta izin saat pertama kali ada bagian aplikasi yang memerlukan mikrofon, misalnya penyetem atau pelajaran yang diukur. Tanpa izin, kamu tetap bisa membaca pelajaran dan memakai cek mandiri.",
 "aa0549bdda7f1a35":"Mati secara default. Saat dinyalakan, yang kamu mainkan atau tepuk dalam satu putaran yang diukur untuk gitar, latihan pendengaran, atau tepukan disimpan hanya di perangkat ini, sebagai berkas audio tanpa enkripsi di penyimpanan sementara aplikasi, agar kamu bisa mendengarkannya di layar hasil. Berkas dihapus saat kamu memulai putaran berikutnya, keluar dari pelajaran, atau memindahkan aplikasi ke latar belakang; jika aplikasi tertutup secara tak terduga, berkas dihapus saat aplikasi dibuka berikutnya. Tidak diunggah dan tidak dipakai untuk analisis atau pelatihan. Pelajaran lain tidak menyimpan rekaman.",
 "fa2e90cc6db0ec8d":"Permainanku cocok dengan acuan pada tempo lambat.",
-"119c8bf6df189965":"Permainanku cocok dengan acuan.",
+"119c8bf6df189965":"Barisku cocok dengan acuan.",
 "9d24d59c6c4a8d74":"Rasio swing adalah seberapa banyak bagian ketukan yang diambil not seperdelapan pertama. Lurus adalah 50%; nuansa triol sekitar 67%. Bidik nuansa triol dengan telingamu.",
 "8df10255e63fe9b0":"Nada kedua terlalu pelan atau tidak jelas.",
 "4b13b4c534c09d9e":"Suaranya tidak terdengar jelas.",
 "b3403d10b72bb132":"Sambungan antara dua frasa terus terputus. Titik napas sudah ditandai, tetapi akhir frasa pertama tidak mantap.",
 "d7cf03f618aa6166":"Mulai metronom",
 "329bec735f58c798":"Hentikan metronom",
-"a194b2294e2e3e52":"Metronom tidak dapat diputar sekarang. Hentikan audio lain lalu coba lagi."
+"a194b2294e2e3e52":"Metronom tidak dapat diputar sekarang. Hentikan audio lain lalu coba lagi.",
+"13d45a133baaf583":"Nada lain, mi setengah nada terlalu rendah.",
+"9c82318b5cc7f3aa":"Nada lain, ti setengah nada terlalu rendah.",
+"dbe1395108f7c6a2":"Nada lain, fa setengah nada terlalu tinggi."
 }
 }

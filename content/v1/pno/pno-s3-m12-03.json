@@ -23,8 +23,8 @@
       "tr": "\"Bir-ve\" diye say: \"bir\"de çal, hemen ardından ayağı kaldır, \"ve\"ye kadar yeniden bas."
     },
     {
-      "en": "Use only finger 3, so the finger has to leave each key. If the pedal works, you hear no gap and no blur.",
-      "tr": "Yalnız 3. parmağı kullan; parmak her tuştan kalkmak zorunda kalır. Pedal doğru çalışırsa ne boşluk ne bulanıklık duyarsın."
+      "en": "Use only finger 3, so the finger has to leave each key. Let go of a key only when the pedal is down again. If the pedal works, you hear no gap and no blur.",
+      "tr": "Yalnız 3. parmağı kullan; parmak her tuştan kalkmak zorunda kalır. Bir tuşu ancak pedal yeniden basılı olduğunda bırak. Pedal doğru çalışırsa ne boşluk ne bulanıklık duyarsın."
     }
   ],
   "referenceAudio": {

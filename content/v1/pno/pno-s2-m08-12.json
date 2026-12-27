@@ -11,8 +11,8 @@
       "tr": "Ferdinand Beyer (1803–1863), Alman bir piyanist ve öğretmendi. Vorschule im Klavierspiel, Op. 101 adlı başlangıç yöntemi bugün de birçok ülkede kullanılır."
     },
     {
-      "en": "This lesson uses No. 17, Allegretto, in C major, 24 bars. The right hand holds long notes in C position from C5. Below it the left hand, also in the treble clef, plays steady quarter notes such as E4 G4 E4 G4.",
-      "tr": "Bu ders 17 numaralı Allegretto'yu kullanır: Do majör, 24 ölçü. Sağ el Do5'ten Do konumunda uzun notalar tutar. Altında sol el, o da sol anahtarında, Mi4 Sol4 Mi4 Sol4 gibi düzenli dörtlükler çalar."
+      "en": "This lesson uses No. 17, Allegretto, in C major, 24 bars. The right hand holds long notes in C position from C5. Below it the left hand, also in the treble clef, plays steady quarter notes such as E4 G4 E4 G4, with finger 5 on C4 and the thumb on G4.",
+      "tr": "Bu ders 17 numaralı Allegretto'yu kullanır: Do majör, 24 ölçü. Sağ el Do5'ten Do konumunda uzun notalar tutar. Altında sol el, o da sol anahtarında, Mi4 Sol4 Mi4 Sol4 gibi düzenli dörtlükler çalar; 5. parmak Do4'te, başparmak Sol4'tedir."
     },
     {
       "en": "On the first beat of most bars both hands start a note together. The microphone can't judge keys that sound together, so here it gives no result. A connected keyboard lets the app judge both hands.",
@@ -52,7 +52,7 @@
     { "en": "I kept going after a slip.", "tr": "Bir hatadan sonra devam ettim." },
     { "en": "Notes meant to start together started together.", "tr": "Birlikte başlaması gereken notalar birlikte başladı." },
     { "en": "I did not speed up or slow down.", "tr": "Ne hızlandım ne de yavaşladım." },
-    { "en": "My line matched the reference at the slow tempo.", "tr": "Yavaş tempoda çaldıklarım referansla aynıydı." }
+    { "en": "My line matched the reference.", "tr": "Çaldıklarım referansla aynıydı." }
   ],
   "commonErrors": [
     {

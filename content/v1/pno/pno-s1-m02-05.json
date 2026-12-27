@@ -5,8 +5,8 @@
     "tr": "Düzenli vuruş ve sus"
   },
   "goal": {
-    "en": "Plays four bars of notes and rests at ♩=60 and lifts off the key on every rest.",
-    "tr": "Nota ve sus içeren dört ölçüyü ♩=60'ta çalar, her susta tuştan kalkar."
+    "en": "Plays four bars of notes and rests at ♩=60 and lets the key come up on every rest.",
+    "tr": "Nota ve sus içeren dört ölçüyü ♩=60'ta çalar, her susta tuşun yukarı kalkmasına izin verir."
   },
   "explanation": [
     {

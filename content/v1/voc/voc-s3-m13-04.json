@@ -7,8 +7,8 @@
   },
   "explanation": [
     {
-      "en": "G major has one sharp in the key signature, on the top line: F. Every F in the line is F-sharp.",
-      "tr": "Sol majörün donanımında bir diyez vardır, en üst çizgide: Fa. Satırdaki her Fa, Fa diyezdir."
+      "en": "The key signature is the group of sharps or flats at the start of the staff. G major has one sharp (♯) there, on the top line: F. A sharp raises a note by a half step, so every F in the line is F-sharp.",
+      "tr": "Donanım, portenin başındaki diyez ya da bemol grubudur. Sol majörün donanımında, en üst çizgide bir diyez (♯) vardır: Fa. Diyez bir notayı yarım ses yükseltir; bu yüzden satırdaki her Fa, Fa diyezdir."
     },
     {
       "en": "In G major do is G, on the second line. Mi is on the third line and sol on the fourth: do-mi-sol are again three neighbouring lines.",
@@ -66,8 +66,8 @@
         "tr": "Farklı nota: ilk notadan itibaren do başka bir çizgide okunmuş."
       },
       "fix": {
-        "en": "One sharp means G major: do is the second line, not the low ledger line of C major.",
-        "tr": "Bir diyez Sol majör demektir: do ikinci çizgidir, Do majördeki alt ek çizgi değil."
+        "en": "One sharp means G major: do is on the second line, not on the short extra line below the staff as in C major.",
+        "tr": "Bir diyez Sol majör demektir: do ikinci çizgidedir, Do majördeki gibi portenin altındaki kısa ek çizgide değil."
       }
     },
     {

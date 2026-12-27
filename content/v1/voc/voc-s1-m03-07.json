@@ -26,8 +26,8 @@
       "tr": "İnerken sesi hafiflet; pes notalara bastırma."
     },
     {
-      "en": "8-7-6-5 starts on the top do. If 8 is not comfortable, sing that line an octave lower.",
-      "tr": "8-7-6-5 üstteki do'dan başlar. 8 rahat değilse o diziyi bir oktav aşağıda söyle."
+      "en": "8-7-6-5 starts on the top do. If 8 is not comfortable, leave that line out, or sing it an octave lower if the low notes are easy.",
+      "tr": "8-7-6-5 üstteki do'dan başlar. 8 rahat değilse o diziyi atla ya da pes notalar kolay geliyorsa bir oktav aşağıda söyle."
     }
   ],
   "referenceAudio": {
@@ -85,7 +85,7 @@
     },
     {
       "error": {
-        "en": "Different note, ti a semitone low.",
+        "en": "Different note, ti a half step low.",
         "tr": "Farklı nota: si yarım ses alçak."
       },
       "fix": {

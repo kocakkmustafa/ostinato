@@ -26,8 +26,8 @@
       "tr": "İlk 3 nota senin menzilindedir: unison söyle. Son 3'te ses bir oktav uzaklaşır: sen kendi oktavında kal."
     },
     {
-      "en": "The app compares notes octave-folded, so unison and octave both count as matched.",
-      "tr": "Uygulama notaları oktav katlanmış karşılaştırır; unison da oktav da tutmuş sayılır."
+      "en": "When you sing the notes alone, the app accepts them in any octave. While the voice sounds, you judge by ear whether you match, in unison or an octave apart.",
+      "tr": "Notaları tek başına söylediğinde uygulama onları her oktavda kabul eder. Ses çalarken unison ya da bir oktav arayla tutup tutmadığına kulağınla sen karar verirsin."
     }
   ],
   "referenceAudio": {
@@ -48,8 +48,8 @@
       "A5"
     ],
     "task": {
-      "en": "When the voice starts a note, join it on 'la' and hold it as long as it does. Rest between notes. Sing in your own octave.",
-      "tr": "Ses bir notaya başlayınca ona 'la' ile katıl ve o tuttuğu sürece tut. Notalar arasında dinlen. Kendi oktavında söyle."
+      "en": "When the voice starts a note, join it on 'la' and hold it as long as it does. Rest between notes. Then sing the 6 notes alone, do, mi, sol, fa, re, do, with a rest after each; the app checks them. Sing in your own octave.",
+      "tr": "Ses bir notaya başlayınca ona 'la' ile katıl ve o tuttuğu sürece tut. Notalar arasında dinlen. Sonra 6 notayı, do, mi, sol, fa, re, do, tek başına söyle ve her birinden sonra dinlen; uygulama onları denetler. Kendi oktavında söyle."
     },
     "sequence": "1:h hr | 3:h hr | 5:h hr | 4:h hr | 2:h hr | 1:h hr",
     "pass": {

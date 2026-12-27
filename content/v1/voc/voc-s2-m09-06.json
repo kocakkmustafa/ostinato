@@ -66,7 +66,7 @@
   ],
   "commonErrors": [
     {
-      "error": { "en": "Different note: a skip a semitone too small.", "tr": "Farklı nota: bir atlama yarım ses küçük." },
+      "error": { "en": "Different note: a skip a half step too small.", "tr": "Farklı nota: bir atlama yarım ses küçük." },
       "fix": {
         "en": "Skips often shrink when you sing a melody back. Fill the skip in your head with its steps, then sing it again.",
         "tr": "Bir ezgiyi geri söylerken atlamalar çoğu zaman küçülür. Atlamayı içinden basamaklarıyla doldur, sonra yeniden söyle."

@@ -74,7 +74,7 @@
   "commonErrors": [
     {
       "error": {
-        "en": "Different note, M2 a semitone low on the way up.",
+        "en": "Different note, M2 a half step low on the way up.",
         "tr": "Farklı nota: çıkışta B2 yarım ses alçak."
       },
       "fix": {
@@ -84,7 +84,7 @@
     },
     {
       "error": {
-        "en": "Different note, a semitone high on the way down.",
+        "en": "Different note, a half step high on the way down.",
         "tr": "Farklı nota: inişte yarım ses yüksek."
       },
       "fix": {

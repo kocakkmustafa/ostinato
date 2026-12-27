@@ -88,7 +88,7 @@
   "commonErrors": [
     {
       "error": {
-        "en": "Different note, ♭2 a semitone high.",
+        "en": "Different note, ♭2 a half step high.",
         "tr": "Farklı nota: ♭2 yarım ses yüksek."
       },
       "fix": {

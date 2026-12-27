@@ -62,8 +62,8 @@
   "commonErrors": [
     {
       "error": {
-        "en": "Different note: sharp at the loudest point.",
-        "tr": "Farklı nota: en gür noktada tiz."
+        "en": "Different note: a little too high at the loudest point.",
+        "tr": "Farklı nota: en gür noktada biraz fazla yüksek."
       },
       "fix": {
         "en": "Grow less. Let the swell reach only halfway to your f until the pitch line stays flat.",
@@ -72,12 +72,12 @@
     },
     {
       "error": {
-        "en": "Different note: flat at the soft end.",
-        "tr": "Farklı nota: hafif bitişte pes."
+        "en": "Different note: a little too low at the soft end.",
+        "tr": "Farklı nota: hafif bitişte biraz fazla alçak."
       },
       "fix": {
-        "en": "Keep the vowel bright and the note in your head as you fade. End while the tone is still clear.",
-        "tr": "Söndürürken ünlüyü parlak, notayı aklında tut. Ses hâlâ netken bitir."
+        "en": "Keep the “oo” clear and the note in your head as you fade. End while the tone is still clear.",
+        "tr": "Söndürürken “u”yu net, notayı aklında tut. Ses hâlâ netken bitir."
       }
     },
     {

@@ -15,16 +15,16 @@
       "tr": "Her tur bir öncekinden yarım ses yukarıda başlar, iki kez. Sonra turlar aynı yoldan geri iner."
     },
     {
-      "en": "The steps are counted from your first do, so the new keys have accidentals (b2-4-b6). You still think do-mi-sol in each new key.",
-      "tr": "Basamaklar ilk do'ndan sayılır; bu yüzden yeni tonlarda arızalar olur (b2-4-b6). Sen her yeni tonda yine do-mi-sol diye düşün."
+      "en": "The steps are counted from your first do, so the new keys need extra signs: ♭ means a half step lower, ♯ a half step higher. Round 2 is ♭2-4-♭6 and round 3 is 2-♯4-6. You still think do-mi-sol in each new key.",
+      "tr": "Basamaklar ilk do'ndan sayılır; bu yüzden yeni tonlarda ek işaretler gerekir: ♭ yarım ses alçak, ♯ yarım ses yüksek demektir. 2. tur ♭2-4-♭6, 3. tur 2-♯4-6'dır. Sen her yeni tonda yine do-mi-sol diye düşün."
     },
     {
       "en": "Just before each round, hear the new do in your head.",
       "tr": "Her turdan hemen önce yeni do'yu içinden duy."
     },
     {
-      "en": "The app keeps all five rounds inside your comfortable range. If a round feels high, skip it and sing the next one.",
-      "tr": "Uygulama beş turu da rahat menzilinin içinde tutar. Bir tur yüksek gelirse atla ve sonrakini söyle."
+      "en": "The app keeps all five rounds inside your comfortable range. If a round feels high, skip it and every round that starts as high or higher. Sing again when a lower round comes.",
+      "tr": "Uygulama beş turu da rahat menzilinin içinde tutar. Bir tur yüksek gelirse onu ve aynı yükseklikte ya da daha yüksekte başlayan her turu atla. Daha alçak bir tur gelince yeniden söyle."
     }
   ],
   "referenceAudio": {
@@ -61,7 +61,7 @@
   "commonErrors": [
     {
       "error": {
-        "en": "Different note, the round a semitone low: it stayed in the old key.",
+        "en": "Different note, the round a half step low: it stayed in the old key.",
         "tr": "Farklı nota, tur yarım ses alçak: eski tonda kaldı."
       },
       "fix": {
@@ -70,7 +70,7 @@
       }
     },
     {
-      "error": { "en": "Different note, mi a semitone low.", "tr": "Farklı nota: mi yarım ses alçak." },
+      "error": { "en": "Different note, mi a half step low.", "tr": "Farklı nota: mi yarım ses alçak." },
       "fix": {
         "en": "After a key change, mi often stays low. Think the new do-mi pair first, then sing the round.",
         "tr": "Ton değişince mi çoğu zaman alçak kalır. Önce yeni do-mi ikilisini içinden duy, sonra turu söyle."

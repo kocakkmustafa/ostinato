@@ -22,8 +22,8 @@
       "tr": "Sağ el ölçülür. Sol el, çoğunlukla ikilik ve dörtlüklerden oluşan, birkaç iki notalı akor içeren yavaş bir bas çizgisi çalar. Uygulama bu partiyi göstermez. Elinde basılı nota varsa sol eli ikinci bir çalışta ekle; o çalış ölçülmez."
     },
     {
-      "en": "Bar 31 has a quick figure: B♭4 as an eighth, then C5 and D5 as two sixteenths. Play it light and land on G4 on beat 2.",
-      "tr": "31. ölçüde hızlı bir figür var: sekizlik Si♭4, ardından iki on altılık Do5 ve Re5. Hafif çal ve 2. vuruşta Sol4'e in."
+      "en": "Bar 31 has a quick figure: B♭4 as an eighth, then C5 and D5 as two sixteenths, which share the second half of beat 1. Play it light and land on G4 on beat 2.",
+      "tr": "31. ölçüde hızlı bir figür var: sekizlik Si♭4, ardından iki onaltılık Do5 ve Re5; bu ikisi 1. vuruşun ikinci yarısını paylaşır. Hafif çal ve 2. vuruşta Sol4'e in."
     },
     {
       "en": "Practise in two-bar sections at a slow tempo, then join them. The line on screen gives the notes by name, without a staff or finger numbers. It is an Ostinato edition, made from a 1906 Munich edition; the tempo is ours.",
@@ -83,8 +83,8 @@
       "tr": "Her ölçünün ilk vuruşu en güçlüsüydü."
     },
     {
-      "en": "My line matched the reference at the slow tempo.",
-      "tr": "Yavaş tempoda çaldıklarım referansla aynıydı."
+      "en": "My line matched the reference.",
+      "tr": "Çaldıklarım referansla aynıydı."
     }
   ],
   "commonErrors": [

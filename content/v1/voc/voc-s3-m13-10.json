@@ -11,8 +11,8 @@
       "tr": "Buradaki her satır yenidir ve denemenden önce çalınmaz. Bu, tam anlamıyla deşifredir: bu modüldeki her şey bir arada."
     },
     {
-      "en": "Scan for 30 seconds: the key signature and do, the time signature, the highest and lowest note, and the hardest bar.",
-      "tr": "30 saniye göz gezdir: donanım ve do, ölçü işareti, en yüksek ve en alçak nota, en zor ölçü."
+      "en": "Scan for 30 seconds: the key signature and do, the time signature (the two numbers at the start, such as 4/4), the highest and lowest note, and the hardest bar.",
+      "tr": "30 saniye göz gezdir: donanım ve do, ölçü işareti (baştaki iki sayı, örneğin 4/4), en yüksek ve en alçak nota, en zor ölçü."
     },
     {
       "en": "The lines use steps, thirds, fourths and fifths, with quarters, eighths and half notes. They stay between do and sol.",

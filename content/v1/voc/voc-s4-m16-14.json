@@ -22,8 +22,8 @@
       "tr": "2. bölüm: minör pentatonik, 1-♭3-4-5-♭7-8 ve geri, klikle ♩=80."
     },
     {
-      "en": "Part 3: one 12-bar chorus at ♩=80, with notes from the blues scale: 1, ♭3, 4, ♭5, 5 and ♭7. This part is a self-check.",
-      "tr": "3. bölüm: ♩=80'de 12 ölçülük bir tur; blues gamının notalarıyla: 1, ♭3, 4, ♭5, 5 ve ♭7. Bu bölümü kendin değerlendirirsin."
+      "en": "Part 3: one 12-bar chorus at about ♩=80, with notes from the blues scale: 1, ♭3, 4, ♭5, 5 and ♭7. No click plays in this part: tap the beat and count the bars yourself. This part is a self-check.",
+      "tr": "3. bölüm: yaklaşık ♩=80'de 12 ölçülük bir tur; blues gamının notalarıyla: 1, ♭3, 4, ♭5, 5 ve ♭7. Bu bölümde klik çalmaz: vuruşu kendin tut, ölçüleri kendin say. Bu bölümü kendin değerlendirirsin."
     },
     {
       "en": "If a note is not easy, leave it out. That does not count as a different note.",
@@ -81,7 +81,7 @@
   "commonErrors": [
     {
       "error": {
-        "en": "Different note, ♭3 a semitone high.",
+        "en": "Different note, ♭3 a half step high.",
         "tr": "Farklı nota: ♭3 yarım ses yüksek."
       },
       "fix": {

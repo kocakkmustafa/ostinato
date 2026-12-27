@@ -48,8 +48,8 @@
       "A5"
     ],
     "task": {
-      "en": "Listen to your note, then hold it on 'oo' for about 4 seconds while the other voice moves. Rest, then do the next one: do, mi, sol, then do again. Sing in your own octave.",
-      "tr": "Notanı dinle, sonra diğer ses hareket ederken onu 'u' ile yaklaşık 4 saniye tut. Dinlen, sonra sıradakine geç: do, mi, sol ve yine do. Kendi oktavında söyle."
+      "en": "Listen to the sample: do, mi, sol, then do again. Sing these 4 holds alone on 'oo', about 4 seconds each, with a rest after each; the app checks them. Then sing the 4 holds again while the other voice moves, and compare by ear. Sing in your own octave.",
+      "tr": "Örneği dinle: do, mi, sol ve yine do. Bu 4 uzun notayı tek başına 'u' ile, her birini yaklaşık 4 saniye tutarak söyle ve her birinden sonra dinlen; uygulama onları denetler. Sonra diğer ses hareket ederken 4 notayı yeniden tut ve kulağınla karşılaştır. Kendi oktavında söyle."
     },
     "sequence": "1:w | wr | 3:w | wr | 5:w | wr | 1:w",
     "pass": {

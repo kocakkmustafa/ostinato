@@ -53,8 +53,8 @@
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "Hold the posture in view for 60 seconds and tick the checklist. The camera only gives hints.",
-        "tr": "Duruşu 60 saniye kamera önünde koru ve kontrol listesini işaretle. Kamera yalnız ipucu verir."
+        "en": "Hold the posture for 60 seconds and tick the checklist. With the camera, stay in view; it only gives hints.",
+        "tr": "Duruşu 60 saniye koru ve kontrol listesini işaretle. Kamerayla çalışıyorsan görüntüde kal; kamera yalnız ipucu verir."
       }
     }
   },
@@ -79,8 +79,8 @@
     {
       "error": { "en": "I can't see.", "tr": "Göremedim." },
       "fix": {
-        "en": "Step back until your upper body fills the frame, and put the light in front of you.",
-        "tr": "Üst gövden kadrajı doldurana kadar geri çekil ve ışığı önüne al."
+        "en": "Stand about two metres away so that the camera sees you from the waist up, and put the light in front of you.",
+        "tr": "Kameranın seni belden yukarı görmesi için yaklaşık iki metre uzakta dur ve ışığı önüne al."
       }
     }
   ],

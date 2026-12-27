@@ -11,8 +11,8 @@
       "tr": "Bu geçiş dersi sonraki modülü açar."
     },
     {
-      "en": "Bars 1–2: both hands an octave apart, right hand from C4, left hand from C3.",
-      "tr": "1–2. ölçüler: iki el bir oktav arayla, sağ el Do4'ten, sol el Do3'ten."
+      "en": "Bars 1–2: both hands an octave apart, right hand from C4, left hand from C3. The microphone can't tell the two keys of an octave apart, so it gives no result for these two bars. A connected keyboard lets the app judge them.",
+      "tr": "1–2. ölçüler: iki el bir oktav arayla, sağ el Do4'ten, sol el Do3'ten. Mikrofon bir oktavın iki tuşunu birbirinden ayıramaz; bu yüzden bu iki ölçü için sonuç vermez. Bağlı bir klavyeyle uygulama onları değerlendirebilir."
     },
     {
       "en": "Bars 3–4 and 7–8: a bass on beat 1, held, with the melody after it.",

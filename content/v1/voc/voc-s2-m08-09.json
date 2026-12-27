@@ -38,8 +38,8 @@
     "measurement": ["M"],
     "engineSteps": ["A3", "A5"],
     "task": {
-      "en": "Sing the four bars on “loo”: grow toward la in bar 3, then fade to the final do. Breathe before you start and rest after. Do it twice. Sing in your own octave.",
-      "tr": "Dört ölçüyü “lu” ile söyle: 3. ölçüdeki la'ya doğru büyü, sonra son do'ya sön. Başlamadan önce nefes al, sonra dinlen. İki kez yap. Kendi oktavında söyle."
+      "en": "Sing the four bars on “loo”: grow toward la in bar 3, then fade to the final do. Breathe before you start, take a quick breath after sol in bar 2 if you need it, and rest after. Do it twice. Sing in your own octave.",
+      "tr": "Dört ölçüyü “lu” ile söyle: 3. ölçüdeki la'ya doğru büyü, sonra son do'ya sön. Başlamadan önce nefes al, gerekirse 2. ölçüdeki sol'den sonra çabucak bir nefes al, bitince dinlen. İki kez yap. Kendi oktavında söyle."
     },
     "sequence": "1-2-3-2 | 3-4-5:h | 6:h 5-4 | 3-2-1:h",
     "pass": {

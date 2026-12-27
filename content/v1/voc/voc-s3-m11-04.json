@@ -76,8 +76,8 @@
       "tr": "Rahat menzilde kaldım."
     },
     {
-      "en": "My singing matched the reference at the slow tempo.",
-      "tr": "Söyleyişim yavaş tempoda referansla aynıydı."
+      "en": "My singing matched the reference.",
+      "tr": "Söyleyişim referansla aynıydı."
     },
     {
       "en": "I sang without straining.",
@@ -101,8 +101,8 @@
         "tr": "Farklı nota: perde geçiş bölgesinde sıçrıyor."
       },
       "fix": {
-        "en": "Slow down just before the break and make the sound lighter there. Let the higher notes get a little quieter.",
-        "tr": "Geçiş bölgesinden hemen önce yavaşla ve sesi orada hafiflet. Üstteki notaların biraz kısılmasına izin ver."
+        "en": "Make the sound lighter just before the break and stay with the click. Let the higher notes get a little quieter.",
+        "tr": "Geçiş bölgesinden hemen önce sesi hafiflet ve klikle birlikte kal. Üstteki notaların biraz kısılmasına izin ver."
       }
     },
     {

@@ -23,8 +23,8 @@
       "tr": "Her görev kişisel tonuna taşınır ve kendi oktavında karşılaştırılır. Rahat menzilinin dışında nota istenmez."
     },
     {
-      "en": "If anything feels uncomfortable, stop. The test ends without a result, and you can come back another day.",
-      "tr": "Herhangi bir rahatsızlıkta dur. Test sonuç yazılmadan biter; başka bir gün dönebilirsin."
+      "en": "If anything feels uncomfortable, stop. The part you are singing ends without a result; passed parts are kept, and you can come back another day.",
+      "tr": "Herhangi bir rahatsızlıkta dur. Söylediğin bölüm sonuç yazılmadan biter; geçtiğin bölümler saklanır ve başka bir gün dönebilirsin."
     },
     {
       "en": "The notes of parts 1 and 3 and the melody of part 4 change with every attempt. You can take the parts in separate sessions.",
@@ -81,8 +81,8 @@
     }
   ],
   "adaptation": {
-    "en": "For a part that did not pass, redo its module checkpoint, then retake only that part.",
-    "tr": "Geçmeyen bölüm için ilgili modülün geçiş dersini tekrarla, sonra yalnız o bölümü yeniden dene."
+    "en": "For a part that did not pass, redo its module checkpoint (for part 3, redo 'Hold a steady note'), then retake only that part.",
+    "tr": "Geçmeyen bölüm için ilgili modülün geçiş dersini tekrarla (3. bölüm için 'Kararlı nota tutmak' dersini tekrarla), sonra yalnız o bölümü yeniden dene."
   },
   "minutes": 15,
   "expertPending": true

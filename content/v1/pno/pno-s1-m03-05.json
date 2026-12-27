@@ -19,8 +19,8 @@
       "tr": "Fa anahtarı: 4. çizgi Fa3, en üst aralık Sol3'tür."
     },
     {
-      "en": "Middle C (C4) sits on one ledger line: below the treble staff or above the bass staff. Both are the same key.",
-      "tr": "Orta Do (Do4) bir ek çizgide durur: sol anahtarı portesinin altında ya da fa anahtarı portesinin üstünde. İkisi de aynı tuştur."
+      "en": "Middle C (C4) sits on one ledger line, a short extra line: below the treble staff or above the bass staff. Both are the same key. D4 hangs just below the treble staff, and B3 sits just above the bass staff.",
+      "tr": "Orta Do (Do4) bir ek çizgide, yani kısa bir fazladan çizgide durur: sol anahtarı portesinin altında ya da fa anahtarı portesinin üstünde. İkisi de aynı tuştur. Re4 sol anahtarı portesinin hemen altına asılır, Si3 fa anahtarı portesinin hemen üstünde durur."
     },
     {
       "en": "Piano notes sound at the written pitch. Read the clef first, then the line or space.",
@@ -38,8 +38,8 @@
     "measurement": ["D", "M"],
     "engineSteps": ["A6"],
     "task": {
-      "en": "Part 1: answer 10 questions; name the note shown on the grand staff. Part 2: the screen shows six notes, some on the upper staff and some on the lower. Read each one and play it: upper staff with the right hand from C4, lower staff with the left hand from C3. No click; take your time.",
-      "tr": "1. bölüm: 10 soruyu cevapla; büyük portede gösterilen notayı adlandır. 2. bölüm: ekran bir kısmı üst, bir kısmı alt portede altı nota gösterir. Her birini oku ve çal: üst porteyi sağ elle Do4'ten, alt porteyi sol elle Do3'ten. Klik yok; acele etme."
+      "en": "Part 1: answer 10 questions; name the note shown on the grand staff. Part 2: the screen gives six notes by name: E4, G3, C4, F3, G4, C3. For each one, say its staff and its line or space, then play it: upper staff with the right hand from C4, lower staff with the left hand from C3. Here C4 belongs to the upper staff. No click; take your time.",
+      "tr": "1. bölüm: 10 soruyu cevapla; büyük portede gösterilen notayı adlandır. 2. bölüm: ekran altı notayı adıyla verir: Mi4, Sol3, Do4, Fa3, Sol4, Do3. Her biri için hangi portede, hangi çizgide ya da aralıkta olduğunu söyle, sonra çal: üst porteyi sağ elle Do4'ten, alt porteyi sol elle Do3'ten. Burada Do4 üst porteye aittir. Klik yok; acele etme."
     },
     "hands": {
       "right": "E4 qr C4 qr G4 qr",
