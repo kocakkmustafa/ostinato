@@ -469,8 +469,7 @@ final class _SlowAccount implements MotionAccountClient {
   }
 
   @override
-  dynamic noSuchMethod(Invocation invocation) =>
-      super.noSuchMethod(invocation);
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }
 
 /// A read of the progress waits for [held].
@@ -484,8 +483,7 @@ final class _HeldProgress implements V1PracticeProgress {
   }
 
   @override
-  dynamic noSuchMethod(Invocation invocation) =>
-      super.noSuchMethod(invocation);
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }
 
 /// Every free lesson is passed, so the first paid module is open too.
@@ -506,8 +504,7 @@ final class _PassedS1 implements V1LessonChecks {
   };
 
   @override
-  dynamic noSuchMethod(Invocation invocation) =>
-      super.noSuchMethod(invocation);
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }
 
 /// The real lesson list behind the paid gate as the app wires it.

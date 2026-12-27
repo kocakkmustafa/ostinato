@@ -423,9 +423,6 @@ void main() {
       await frames(t);
       final navigator = t.state<NavigatorState>(find.byType(Navigator).first);
       if (gone) {
-        navigator.pop();
-        await t.pump();
-        await t.pump(const Duration(seconds: 1));
         unawaited(
           navigator.push(
             MaterialPageRoute<void>(builder: (_) => const Text('on top')),

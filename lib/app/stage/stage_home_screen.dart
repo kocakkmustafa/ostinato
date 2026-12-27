@@ -629,7 +629,9 @@ class _StageHomeScreenState extends State<StageHomeScreen>
         progress: _progress!,
         controllerFactory: widget.controllerFactory,
         setupStore: widget.setupStore,
-        beforeStart: _isFree(lesson.id) ? null : (page) => _admitRepeat(page, lesson.id),
+        beforeStart: _isFree(lesson.id)
+            ? null
+            : (page) => _admitRepeat(page, lesson.id),
         onSessionFinished: (e) {
           if (epoch == _ghostEpoch) _recordWeekly(e, PracticeCourse.guitar);
         },
