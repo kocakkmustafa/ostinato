@@ -206,7 +206,6 @@ final class PianoPilot {
 
   Future<void> run() async {
     _say('LIMITS, written down before measuring:');
-    _say('BUILD ${stage.build}');
     _say(
       'stuck keys ${PilotLimits.stuckKeys} · lost pairs at most '
       '${PilotLimits.lostShare * 100} % · key to finished frame, 95 of 100, at '

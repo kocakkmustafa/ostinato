@@ -40,11 +40,16 @@ def run(command, root=ROOT):
                 folder.rmdir()
 
 
+SIGNALS = (signal.SIGINT, signal.SIGTERM, signal.SIGHUP)
+
+
 def _stop(*_):
+    for s in SIGNALS:
+        signal.signal(s, signal.SIG_IGN)  # a second one must not stop the giving back
     raise KeyboardInterrupt
 
 
 if __name__ == "__main__":
-    for s in (signal.SIGTERM, signal.SIGHUP):
+    for s in SIGNALS:
         signal.signal(s, _stop)
     sys.exit(run(sys.argv[1:]))

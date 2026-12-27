@@ -516,6 +516,8 @@ def piano_verdict(text, mode="debug"):
     done = [m for x in lines if (m := re.fullmatch(r"PIANO_PILOT DONE passed=(\d+) failed=(\d+)", x))]
     if len(done) != 1:
         return INCOMPLETE, f"{len(done)} last lines in the log, 1 is needed"
+    if "MissingPluginException" in text and "debug_virtual_keyboard" in text:
+        return INCOMPLETE, "this package was built without the virtual keyboard (keyboard.py). No result about the piano"
     if "-10844" in text:
         return INCOMPLETE, "iOS refused the virtual keyboard: the background mode did not arrive. No result about the piano"
     passed, failed = map(int, done[0].groups())

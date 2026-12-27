@@ -126,6 +126,9 @@ class VerdictTest(unittest.TestCase):
                 text = f"x PIANO_PILOT BUILD {built}\nx PIANO_PILOT DONE passed=9 {end}\n"
                 self.assertEqual(desk.piano_verdict(text, mode)[0], code, (text, mode))
         self.assertEqual(desk.piano_verdict("PIANO_PILOT DONE passed=9 failed=0\n", "profile")[0], desk.INCOMPLETE)
+        bare = ("PIANO_PILOT BUILD profile\nPIANO_PILOT FAIL no fault · MissingPluginException(No implementation found for method "
+                "unplug on channel com.yulalab.ostinato/debug_virtual_keyboard)\nPIANO_PILOT DONE passed=0 failed=1\n")
+        self.assertEqual(desk.piano_verdict(bare, "profile")[0], desk.INCOMPLETE)
 
     def test_the_voice_table(self):
         """The three endings of metrics.py, and nothing else, are understood."""
@@ -601,6 +604,7 @@ class RoundTest(unittest.TestCase):
         self.assertIn("'k': 'end'", text["tool/judge_compare/bench.dart"])
         self.assertIn("DONE passed=$passed failed=$failed", text["tool/piano_pilot/pilot.dart"])
         self.assertIn("print('PIANO_PILOT $line')", text["tool/piano_pilot_probe.dart"])
+        self.assertIn("say('BUILD ${stage.build}')", text["tool/piano_pilot_probe.dart"])
 
 
 class IosTest(unittest.TestCase):

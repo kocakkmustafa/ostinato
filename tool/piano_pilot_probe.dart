@@ -79,6 +79,7 @@ Future<void> _run(_Device stage) async {
   }
 
   say('${Platform.operatingSystem} ${Platform.operatingSystemVersion}');
+  say('BUILD ${stage.build}');
   try {
     await loadRustBridge();
     await PianoPilot(stage, say).run();

@@ -136,7 +136,9 @@ final class _Stage implements PilotStage {
       if (!yes && ++tries < 300) return next();
       _waiting--;
       final told = yes && !(blind && _frames++ % 5 == 0);
-      done.complete(told ? (beganUs: _us, endUs: _us) : null);
+      // It began when the time of this pump began.
+      final began = _us - frame.inMicroseconds;
+      done.complete(told ? (beganUs: began, endUs: _us) : null);
     });
     next();
     return done.future;
@@ -231,7 +233,6 @@ void main() {
       _Stage(t, frame: const Duration(milliseconds: 60)),
     );
     expect(_failed(lines), ['key to finished frame']);
-    expect(lines, contains('BUILD test'));
     expect(
       lines,
       contains(
@@ -242,6 +243,7 @@ void main() {
     final runs = lines.where((l) => l.startsWith('RUN ')).toList();
     expect(runs, hasLength(2));
     expect(runs.last, startsWith('RUN 2 | '));
+    final ends = <double>[];
     for (final run in runs) {
       final keys = run.split(' | ').skip(1);
       expect(keys, hasLength(10));
@@ -249,10 +251,19 @@ void main() {
         final [app, began, end] = [
           for (final t in key.split('/')) double.parse(t),
         ];
-        expect(app, lessThanOrEqualTo(began));
-        expect(began, lessThanOrEqualTo(end));
+        expect(app, lessThan(end));
+        expect(end - began, closeTo(60, .11));
+        ends.add(end);
       }
     }
+    // The verdict takes the end of the frame, not its beginning.
+    expect(
+      lines,
+      contains(
+        '| the finished frame | 20 | ${percentile(ends, .5)} | '
+        '${percentile(ends, .95)} | ${percentile(ends, 1)} |',
+      ),
+    );
   });
 
   testWidgets('keys that were not followed to the screen are no pass', (
