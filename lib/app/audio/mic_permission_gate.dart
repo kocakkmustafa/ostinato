@@ -15,24 +15,23 @@ import 'practice_audio_root.dart';
 ///
 /// Here the prompt comes first and mints nothing. After a grant, the action is
 /// minted only once the app is foreground and its lifecycle has been quiet for
-/// [quiet]; minting still goes through the owner's own checks (same top route,
-/// identity and foreground). If the app reached the background while the
-/// prompt was up, or the widget is gone, nothing starts: the learner taps
-/// again. A denial is handed to the controller, which reports it. If the
-/// status query itself never returns (OST-271), the claim is released after
-/// [statusTimeout] and the tap ends as a retriable denial; a late answer is
-/// ignored.
+/// [quiet], however long the phone needs to come back (O2-065); minting still
+/// goes through the owner's own checks (same top route, identity and
+/// foreground). If the app reached the background while the prompt was up, or
+/// the widget is gone, nothing starts: the learner taps again. A denial is
+/// handed to the controller, which reports it. If the status query itself
+/// never returns (OST-271), the claim is released after [statusTimeout] and
+/// the tap ends as a retriable denial; a late answer is ignored.
 abstract final class MicPermissionGate {
   static Future<PermissionStatus> Function() status = _status;
   static Future<PermissionStatus> Function() request = _request;
   static Duration quiet = const Duration(milliseconds: 800);
-  static Duration timeout = const Duration(seconds: 4);
 
   /// OST-271: how long the gate waits for `status()`. The plugin answers in
   /// milliseconds (one synchronous platform call); a channel that never
   /// answers must not keep the claim forever. On expiry nothing starts
   /// without permission: the tap ends as a retriable denial. 3 s matches the
-  /// audio controller's native-call bound and stays under [timeout].
+  /// audio controller's native-call bound.
   static Duration statusTimeout = const Duration(seconds: 3);
 
   /// O2-067: how long a permission question may stay without an answer while
@@ -78,15 +77,18 @@ abstract final class MicPermissionGate {
     return _answerTo(_request);
   }
 
-  /// The answer to [ask], or a retriable denial once the app has been in front
+  /// Opens the permission question of a tap, with its end (O2-067).
+  static Future<PermissionStatus> ask() => _answerTo(request);
+
+  /// The answer to [question], or a retriable denial once the app was in front
   /// for [requestTimeout] without one. A late answer is ignored.
   static Future<PermissionStatus> _answerTo(
-    Future<PermissionStatus> Function() ask,
+    Future<PermissionStatus> Function() question,
   ) async {
     final silence = _SilenceInFront(requestTimeout)..attach();
     try {
       return await Future.any([
-        ask(),
+        question(),
         silence.over.then((_) => PermissionStatus.denied),
       ]);
     } finally {
@@ -109,7 +111,6 @@ abstract final class MicPermissionGate {
     status = _status;
     request = _request;
     quiet = const Duration(milliseconds: 800);
-    timeout = const Duration(seconds: 4);
     statusTimeout = const Duration(seconds: 3);
     requestTimeout = const Duration(seconds: 10);
     knownGranted = false;
@@ -239,7 +240,7 @@ abstract final class MicPermissionGate {
       watch = _LifecycleWatch()..attach();
       PermissionStatus after;
       try {
-        after = await _answerTo(request);
+        after = await ask();
       } on PlatformException {
         // The question failed (Android: one is already open). Not a grant, and
         // not a silent end of the tap either, as with `status()` above.
@@ -253,7 +254,7 @@ abstract final class MicPermissionGate {
         return;
       }
       knownGranted = true;
-      if (!await watch.settled(quiet: quiet, timeout: timeout)) return;
+      if (!await watch.settled(quiet)) return;
       if (!mounted()) return;
       final read = refresh?.call();
       if (read != null && !await read) return;
@@ -323,7 +324,7 @@ final class _SilenceInFront with WidgetsBindingObserver {
   void didChangeAppLifecycleState(AppLifecycleState state) => _measure(state);
 }
 
-enum _Wake { changed, quiet, timeout }
+enum _Wake { changed, quiet }
 
 final class _LifecycleWatch with WidgetsBindingObserver {
   bool _attached = false;
@@ -358,19 +359,12 @@ final class _LifecycleWatch with WidgetsBindingObserver {
   }
 
   /// True once the app is resumed and no lifecycle change has arrived for
-  /// [quiet]; false if it reached the background since [attach] or [timeout]
-  /// passed first.
-  Future<bool> settled({
-    required Duration quiet,
-    required Duration timeout,
-  }) async {
-    var timedOut = false;
-    final deadline = Timer(timeout, () {
-      timedOut = true;
-      _fire(_Wake.timeout);
-    });
+  /// [quiet]; false if it reached the background since [attach]. A phone that
+  /// is slow to come back is waited for, however long; once it is in front the
+  /// wait ends after [quiet] (O2-065).
+  Future<bool> settled(Duration quiet) async {
     try {
-      while (!_leftForeground && !timedOut) {
+      while (!_leftForeground) {
         final state = WidgetsBinding.instance.lifecycleState;
         final resumed = state == null || state == AppLifecycleState.resumed;
         final wake = _wake = Completer<_Wake>();
@@ -383,7 +377,6 @@ final class _LifecycleWatch with WidgetsBindingObserver {
       }
       return false;
     } finally {
-      deadline.cancel();
       _wake = null;
     }
   }

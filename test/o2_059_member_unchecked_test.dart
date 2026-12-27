@@ -1,5 +1,7 @@
 // O2-059: "could not be checked" is neither "a member" nor "not a member". The
 // stage opens nothing paid, says it, offers to try again, and asks by itself.
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ostinato/app/account_connection.dart';
@@ -15,7 +17,11 @@ import 'package:ostinato/app/practice/loop/practice_loop_screen.dart';
 import 'package:ostinato/app/practice/loop/practice_outcome.dart';
 import 'package:ostinato/app/practice/loop/practice_progress_store.dart';
 import 'package:ostinato/app/practice/loop/v1_course_catalog.dart';
+import 'package:ostinato/app/practice/loop/v1_practice_catalog.dart';
 import 'package:ostinato/app/practice/setup/setup_profile_store.dart';
+import 'package:ostinato/app/stage/ghost_policy.dart';
+import 'package:ostinato/app/stage/ghost_store.dart';
+import 'package:ostinato/app/stage/next_day_repeat.dart';
 import 'package:ostinato/app/stage/stage_home_screen.dart';
 import 'package:permission_handler/permission_handler.dart';
 
@@ -59,8 +65,12 @@ class _Question {
   bool? answer;
   int asked = 0;
 
+  /// The network is slow: the answer waits for this.
+  Completer<void>? held;
+
   Future<bool> call() async {
     asked++;
+    await held?.future;
     return answer ?? (throw const MembershipNotChecked());
   }
 }
@@ -94,13 +104,18 @@ void main() {
   });
 
   var offers = 0;
-  setUp(() => offers = 0);
+  var admits = false;
+  setUp(() {
+    offers = 0;
+    admits = false;
+  });
 
   Future<Rig05f> show(
     WidgetTester t,
     _Question question, {
     List<String>? done,
     ValueNotifier<int>? opened,
+    GhostStore? ghosts,
   }) async {
     t.view.physicalSize = const Size(390, 844);
     t.view.devicePixelRatio = 1;
@@ -121,7 +136,7 @@ void main() {
             hasPaidAccess: question.call,
             requirePaidAccess: (_) async {
               offers++;
-              return false;
+              return admits;
             },
           ),
           child: MaterialApp(
@@ -133,6 +148,7 @@ void main() {
               progressFactory: (_) => _Records(done ?? before),
               checksFactory: (_) => Checks05f(),
               controllerFactory: rig.factory,
+              ghostStore: ghosts,
               seed: 1,
               setupStore: MemorySetupProfileStore(),
               micStatus: () async => PermissionStatus.granted,
@@ -284,6 +300,31 @@ void main() {
     expect(shown(t), firstPaid.id);
   });
 
+  testWidgets('a start that still waits for the phone to come back is not '
+      'given up meanwhile', (t) async {
+    final question = _Question()..answer = false;
+    final opened = ValueNotifier(0);
+    addTearDown(opened.dispose);
+    await show(t, question, opened: opened);
+    final id = shown(t);
+    t.widget<PracticeLoopScreen>(find.byType(PracticeLoopScreen)).onStarted!();
+    question.answer = true;
+    opened.value++;
+    await frames(t);
+    // Back from the question, and at once the shade over the app.
+    binding
+      ..handleAppLifecycleStateChanged(AppLifecycleState.inactive)
+      ..handleAppLifecycleStateChanged(AppLifecycleState.resumed)
+      ..handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+    await t.pump(const Duration(seconds: 20));
+    await frames(t);
+    expect(shown(t), id, reason: 'the start goes on when the app is back');
+    binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    await t.pump(const Duration(seconds: 11));
+    await frames(t);
+    expect(shown(t), firstPaid.id);
+  });
+
   testWidgets('Play refused on a paid lesson: said, no purchase page, and the '
       'line goes by itself', (t) async {
     final question = _Question()..answer = true;
@@ -302,6 +343,99 @@ void main() {
     expect(find.byKey(refused), findsNothing);
     expect(shown(t), firstPaid.id);
   });
+
+  testWidgets('Play on a paid lesson, and the learner has gone on when the '
+      'answer comes: no gate, no run, and Play is there again (O2-065)', (
+    t,
+  ) async {
+    final question = _Question()..answer = true;
+    final rig = await show(t, question);
+    expect(shown(t), firstPaid.id);
+    question.held = Completer<void>();
+    final before = question.asked;
+    await t.ensureVisible(find.byKey(const Key('practice-start')));
+    await t.tap(find.byKey(const Key('practice-start')));
+    await frames(t);
+    expect(question.asked, before + 1);
+    final navigator = t.state<NavigatorState>(find.byType(Navigator).first);
+    unawaited(
+      navigator.push(
+        MaterialPageRoute<void>(builder: (_) => const Text('on top')),
+      ),
+    );
+    await t.pump(const Duration(seconds: 1));
+    question.held!.complete();
+    question.held = null;
+    await frames(t);
+    expect(offers, 0);
+    expect(find.text('on top'), findsOneWidget);
+    navigator.pop();
+    await t.pump();
+    await t.pump(const Duration(seconds: 1));
+    await frames(t);
+    expect(find.byKey(refused), findsNothing);
+    expect(rig.permissionCalls, 0, reason: 'no microphone');
+    // The person is on the stage again: the same tap asks the gate.
+    await t.ensureVisible(find.byKey(const Key('practice-start')));
+    await t.pump();
+    await t.tap(find.byKey(const Key('practice-start')));
+    await frames(t);
+    expect(offers, 1);
+  });
+
+  for (final gone in [false, true]) {
+    testWidgets('the bar that comes back from a paid lesson: a member '
+        '${gone ? 'who has gone on starts nothing' : 'who waits starts it'} '
+        '(O2-065)', (t) async {
+      final question = _Question()..answer = true;
+      admits = true;
+      final line = catalog.lessons.firstWhere(
+        (l) =>
+            !free(l.id) &&
+            !(V1PracticeCatalog.scoreOf(l.lesson)?.isRhythmOnly ?? true),
+      );
+      final rig = await show(
+        t,
+        question,
+        ghosts: MemoryGhostStore(
+          GhostState(
+            repeats: NextDayRepeatPolicy.startWithoutMeasure(
+              const RepeatState(),
+              lessonId: line.id,
+              score: V1PracticeCatalog.scoreOf(line.lesson)!,
+              bpm: 60,
+              today: NextDayRepeatPolicy.dayOf(
+                DateTime.now().subtract(const Duration(days: 1)),
+              ),
+            ),
+          ),
+        ),
+      );
+      for (final key in ['stage-repeat-due', 'repeat-play-memory']) {
+        await t.ensureVisible(find.byKey(Key(key)));
+        await t.pump();
+        await t.tap(find.byKey(Key(key)));
+        await frames(t);
+        await t.pump(const Duration(seconds: 1));
+      }
+      question.held = Completer<void>();
+      await t.tap(find.byKey(const Key('practice-start')));
+      await frames(t);
+      final navigator = t.state<NavigatorState>(find.byType(Navigator).first);
+      if (gone) {
+        unawaited(
+          navigator.push(
+            MaterialPageRoute<void>(builder: (_) => const Text('on top')),
+          ),
+        );
+        await t.pump(const Duration(seconds: 1));
+      }
+      question.held!.complete();
+      await frames(t);
+      expect(offers, gone ? 0 : 1);
+      expect(rig.permissionCalls, gone ? 0 : 1);
+    });
+  }
 
   testWidgets('a purchase approved while the stage is there opens the paid '
       'lesson', (t) async {

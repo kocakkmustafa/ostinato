@@ -176,7 +176,9 @@ final class FirstMinutesController extends ChangeNotifier {
           !status.isPermanentlyDenied &&
           !status.isRestricted) {
         if (!(await closed?.call() ?? true)) return;
-        status = await MicPermissionGate.request();
+        // O2-067: the same end as every other question. No window and no
+        // answer is a refusal here; the ways on without a microphone stay.
+        status = await MicPermissionGate.ask();
       }
       voiceOutcome = status.isGranted
           ? VoiceOutcome.granted

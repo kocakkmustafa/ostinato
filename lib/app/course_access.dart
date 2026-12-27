@@ -64,10 +64,16 @@ int? v1CommonFreeLevel({
   return common;
 }
 
+/// Whether the page of [context] is what the person sees. An answer that comes
+/// when they have gone on opens nothing over the page they are on now (O2-065).
+bool isTopPage(BuildContext context) =>
+    context.mounted && (ModalRoute.of(context)?.isCurrent ?? true);
+
 /// Admits opening a v1 lesson: free lessons open at once (no account
 /// needed); a paid one goes through the account's paid-access guard (Core:
 /// sign-in, server membership check, then the membership page). Independent
-/// of the course's module gate, which the caller checks as before.
+/// of the course's module gate, which the caller checks as before. [context] is
+/// the page that asks; a yes that comes after it was left admits nothing.
 Future<bool> admitV1Lesson(
   BuildContext context,
   String lessonId, {
@@ -76,7 +82,9 @@ Future<bool> admitV1Lesson(
   if (isFreeV1Lesson(lessonId, paidFeaturesAvailable: paidFeaturesAvailable)) {
     return true;
   }
-  return _requirePaidAccess(context);
+  return await _requirePaidAccess(context) &&
+      context.mounted &&
+      isTopPage(context);
 }
 
 Future<bool> _requirePaidAccess(BuildContext context) async {

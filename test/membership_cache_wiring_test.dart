@@ -505,6 +505,23 @@ void main() {
       await launch.close();
     });
 
+    test('a "no" is remembered too: Core\'s gate, asked right after the app, '
+        'does not wait for the server again (O2-065)', () async {
+      final server = _Server()..active = false;
+      final launch = await _Launch.start(dir, server: server);
+      expect(await launch.runtime.account.hasActiveMembership(), isFalse);
+      expect(server.membershipCalls, 1);
+      server.gate = Completer<void>();
+      expect(
+        await launch.runtime.account.hasActiveMembership().timeout(
+          const Duration(seconds: 1),
+        ),
+        isFalse,
+      );
+      expect(server.membershipCalls, 1);
+      await launch.close();
+    });
+
     test('offline: the remembered answer holds', () async {
       final server = _Server()..failing = true;
       await disk.write(

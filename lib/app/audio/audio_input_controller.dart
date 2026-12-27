@@ -194,6 +194,10 @@ final class AudioInputController implements AudioSource {
   /// in front. Leaving the app is not that: it is told as [AudioStopped].
   bool get contextLost => _contextLost;
   bool _contextLost = false;
+
+  /// Hears that [contextLost] has become true. A start that still waits for
+  /// the first sound is told as a failure as well.
+  VoidCallback? onContextLost;
   bool get captureGateReady =>
       _closeState.isClear &&
       _audioCloseLatch == null &&
@@ -651,6 +655,7 @@ final class AudioInputController implements AudioSource {
     if (waiting && inFront) {
       _emit(const AudioSetupFailed('capture_context_stale'));
     }
+    if (inFront) onContextLost?.call();
   }
 
   void _stopAfterLifecycle({bool announce = true}) {

@@ -398,16 +398,31 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
     });
   }
 
-  Future<void> _open(V1CourseCatalog catalog, V1CourseLesson lesson) async {
-    // Paywall gate (independent of the module gate the caller checked).
-    if (!await admitV1Lesson(
-          context,
-          lesson.id,
-          paidFeaturesAvailable: widget.paidFeaturesAvailable,
-        ) ||
-        !mounted) {
-      return;
+  bool _asking = false;
+
+  /// One question about a paid lesson at a time: a second tap before the answer
+  /// would open a second membership page (O2-065). Free lessons never wait.
+  Future<bool> _admit(String lessonId) async {
+    final sold = widget.paidFeaturesAvailable;
+    if (isFreeV1Lesson(lessonId, paidFeaturesAvailable: sold)) return true;
+    if (_asking) return false;
+    _asking = true;
+    try {
+      return await admitV1Lesson(
+        context,
+        lessonId,
+        paidFeaturesAvailable: sold,
+      );
+    } finally {
+      _asking = false;
     }
+  }
+
+  /// Opens nothing once another page lies on the list (O2-065).
+  Future<void> _open(V1CourseCatalog catalog, V1CourseLesson lesson) async {
+    if (!isTopPage(context)) return;
+    // Paywall gate (independent of the module gate the caller checked).
+    if (!await _admit(lesson.id) || !mounted) return;
     final next = catalog.nextAfter(lesson.id);
     if (widget.listenTryFixRepeat) {
       _suggestionPool = [
@@ -418,7 +433,7 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
     final bool openNext;
     if (lesson.availability == V1LessonAvailability.measured) {
       final state = await _courseState();
-      if (!mounted) return;
+      if (!mounted || !isTopPage(context)) return;
       openNext = await _openPractice(
         lesson.lesson,
         next != null,
@@ -430,7 +445,7 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
         (Object _) => (<String, V1PracticeRecord>{}, <String, V1LessonCheck>{}),
       );
       final courseState = await _courseState();
-      if (!mounted) return;
+      if (!mounted || !isTopPage(context)) return;
       final wayBack = _wayBack(courseState);
       final exit = await Navigator.of(context).push<V1ReaderExit>(
         MaterialPageRoute(
@@ -1063,12 +1078,7 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
   /// Closed paid lesson: the paid-access guard first (sign-in, membership
   /// page); a member then hears why the lesson is still closed.
   Future<void> _previewPaid(V1CourseLesson lesson) async {
-    final admitted = await admitV1Lesson(
-      context,
-      lesson.id,
-      paidFeaturesAvailable: widget.paidFeaturesAvailable,
-    );
-    if (!admitted || !mounted) return;
+    if (!await _admit(lesson.id) || !mounted) return;
     ScaffoldMessenger.maybeOf(context)?.showSnackBar(
       SnackBar(content: Text(uiText(context, V1CourseCopy.unitLocked))),
     );

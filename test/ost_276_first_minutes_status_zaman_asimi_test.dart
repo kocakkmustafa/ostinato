@@ -135,12 +135,17 @@ void main() {
   });
 
   testWidgets(
-    'request() zaman aşımsız kalır: yavaş sistem penceresi beklenir',
+    'açık sistem penceresi zaman aşımsız kalır: yavaş okuyan beklenir',
     (tester) async {
       final dialog = Completer<PermissionStatus>();
       MicPermissionGate.status = () async => PermissionStatus.denied;
       MicPermissionGate.request = () {
         rig.requestCalls++;
+        // Pencere uygulamayı öne çıkmış olmaktan alır (O2-067: süre yalnız
+        // uygulama öndeyken, yani pencere YOKKEN işler).
+        tester.binding.handleAppLifecycleStateChanged(
+          AppLifecycleState.inactive,
+        );
         return dialog.future;
       };
       unawaited(c.requestVoice());
@@ -151,6 +156,7 @@ void main() {
         reason: 'kullanıcı pencerede sınırsız bekleyebilir',
       );
       dialog.complete(PermissionStatus.granted);
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
       await tester.pump();
       expect(c.voiceOutcome, VoiceOutcome.granted);
       expect(rig.requestCalls, 1);
