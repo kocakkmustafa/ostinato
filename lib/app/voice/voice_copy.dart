@@ -292,6 +292,7 @@ abstract final class VoiceCopy {
     'Pitch line: your voice against the notes of the line',
     'Ses çizgisi: satırdaki notalara göre sesin',
   );
+
   /// Settings, while the voice course is closed: the ear course asks too.
   static const UiCopy resetAgeToo = (
     'Your answer to the age question for singing is deleted too.',
