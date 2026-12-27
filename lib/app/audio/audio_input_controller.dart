@@ -189,6 +189,9 @@ final class AudioInputController implements AudioSource {
   @visibleForTesting
   int get bufferedSampleCountForTest => _ring.length;
   AudioCaptureCloseState get captureCloseState => _closeState;
+
+  /// The microphone is open for the current attempt.
+  bool get capturing => _running;
   bool get captureGateReady =>
       _closeState.isClear &&
       _audioCloseLatch == null &&
@@ -579,8 +582,13 @@ final class AudioInputController implements AudioSource {
         );
       }
       if (!_current(epoch)) return;
-      if (_audioCloseLatch != null) {
-        throw PlatformException(code: 'capture_close_unconfirmed');
+      final held = _audioCloseLatch;
+      if (held != null) {
+        // This attempt closes, and the close that was in doubt stays so.
+        _emit(const AudioSetupFailed('capture_close_unconfirmed'));
+        await _stop(announce: false).catchError((Object _) {});
+        _audioCloseLatch ??= held;
+        return;
       }
       if (captureAction != null && !captureAction.isCurrent) {
         throw PlatformException(code: 'capture_context_stale');
@@ -628,15 +636,16 @@ final class AudioInputController implements AudioSource {
     }
   }
 
-  /// The tap's context is gone (a page on top, another account): capture closes
-  /// at once. A start that has not brought a sound yet says so (O2-067), or its
-  /// screen would wait for the microphone forever. When the app itself is
-  /// left, the screen pauses by itself and nothing is reported here.
+  /// The tap's context is gone (a page on top, another account, the app left):
+  /// capture closes at once. A start that has not brought a sound yet says so
+  /// (O2-067), or its screen would wait for the microphone forever; when the
+  /// app itself was left it is told as any other stop.
   void _captureContextLost() {
     final waiting = _starting || (_running && !_heard);
-    unawaited(_stop(announce: false).catchError((Object _) {}));
     final state = WidgetsBinding.instance.lifecycleState;
-    if (waiting && (state == null || state == AppLifecycleState.resumed)) {
+    final inFront = state == null || state == AppLifecycleState.resumed;
+    unawaited(_stop(announce: !inFront).catchError((Object _) {}));
+    if (waiting && inFront) {
       _emit(const AudioSetupFailed('capture_context_stale'));
     }
   }

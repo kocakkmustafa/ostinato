@@ -834,6 +834,27 @@ void main() {
     expect(find.textContaining(notOpened), findsOneWidget);
   });
 
+  _case('practice: a page that comes up after the first sound, before the '
+      'count-in, leaves no line running without a microphone', (tester) async {
+    final phone = await _open(tester, _practice);
+    await _tap(tester, 'practice-start');
+    await tester.pump(const Duration(milliseconds: 200));
+    await phone.play(silentMs: 100, loudMs: 0);
+    expect(find.text(opening), findsOneWidget);
+    final navigator = tester.state<NavigatorState>(find.byType(Navigator));
+    unawaited(
+      navigator.push(
+        MaterialPageRoute<void>(builder: (_) => const Text('on top')),
+      ),
+    );
+    await _settle(tester);
+    navigator.pop();
+    await _settle(tester);
+    expect(phone.running, isNull);
+    expect(find.text(opening), findsNothing);
+    expect(find.textContaining(notOpened), findsOneWidget);
+  });
+
   _case('practice: a microphone that opens and never sends a sound ends the '
       'start', (tester) async {
     final phone = await _open(tester, _practice);

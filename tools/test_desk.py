@@ -47,11 +47,13 @@ def heard(half=None, whole=None, end=True):
     return "".join(f"OSTINATO_HEARD {json.dumps(r, separators=(',', ':'))}\n" for r in records + [{"k": "end"}] * end)
 
 
-def runs(change=(), end=True):
-    records = [{"k": "run", "n": n, "held": 60, "phase": "running", "why": None, "notJudged": 0} for n in (1, 2, 3)] + [
+def runs(change=(), end=True, made_up=False):
+    records = [{"k": "microphone", "madeUp": made_up}] if made_up is not None else []
+    records += [{"k": "run", "n": n, "held": 60, "phase": "running", "why": None, "notJudged": 0} for n in (1, 2, 3)] + [
         {"k": "leave", "phase": "running"}, {"k": "back", "phase": "paused", "why": None},
         {"k": "on", "held": 60, "phase": "running", "why": None, "notJudged": 0}]
     for at, new in change:
+        at += made_up is not None
         records[at] = {**records[at], **new}
     return "".join(f"OSTINATO_RUNS {json.dumps(r, separators=(',', ':'))}\n" for r in records + [{"k": "end"}] * end)
 
@@ -73,15 +75,15 @@ class VerdictTest(unittest.TestCase):
             self.assertIn(words, seen)
 
     def test_a_made_up_microphone_is_named_with_every_verdict(self):
-        made_up = 'OSTINATO_RUNS {"k":"microphone","madeUp":true}\n'
-        ended = runs([(1, {"held": 12, "phase": "failed", "why": "x"})])
-        for text, wanted in ((runs(), desk.PASS), (ended, desk.FAIL), (runs(end=False), desk.INCOMPLETE)):
-            code, seen = desk.runs_verdict(made_up + text)
+        ended = [(1, {"held": 12, "phase": "failed", "why": "x"})]
+        for how, wanted in (({}, desk.PASS), ({"change": ended}, desk.FAIL), ({"end": False}, desk.INCOMPLETE)):
+            code, seen = desk.runs_verdict(runs(**how, made_up=True))
             self.assertEqual(code, wanted)
             self.assertIn("MADE-UP MICROPHONE: this says nothing about the real one", seen)
-            real = desk.runs_verdict(made_up.replace("true", "false") + text)
-            self.assertEqual(real, desk.runs_verdict(text))
-            self.assertNotIn("MADE-UP", real[1])
+            self.assertNotIn("MADE-UP", desk.runs_verdict(runs(**how))[1])
+            code, seen = desk.runs_verdict(runs(**how, made_up=None))
+            self.assertEqual(code, wanted)
+            self.assertIn("does not say which microphone", seen)
 
     def test_half_heard_and_whole(self):
         code, seen = desk.heard_verdict(heard())

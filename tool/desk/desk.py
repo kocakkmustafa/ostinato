@@ -466,7 +466,10 @@ def runs_verdict(text):
     """O2-067: no practice ends by itself; after the background it waits for the learner and then goes on."""
     records = said(text, "OSTINATO_RUNS")
     code, seen = runs_held(records)
-    if any(r["k"] == "microphone" and r["madeUp"] for r in records):
+    made_up = next((r["madeUp"] for r in records if r["k"] == "microphone"), None)
+    if made_up is None:
+        seen += ". The log does not say which microphone it was (an older package)"
+    if made_up:
         seen += (". MADE-UP MICROPHONE: this says nothing about the real one. The real microphone and its click, and a "
                  "changed sound input, need a phone or an emulator with sound")
     return code, seen
