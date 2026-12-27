@@ -17,7 +17,11 @@ import plistlib
 import re
 import subprocess
 import sys
+import tempfile
 import time
+
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../desk"))
+import simlog  # noqa: E402
 
 PACKAGE = "com.yulalab.ostinato"
 TAG = "OSTINATO_SPEED "
@@ -158,28 +162,43 @@ def ios(udid, app, wipe=False):
     sh(*simctl, "install", udid, app, timeout=600)
 
     def run(start, limit):
+        # Since iOS 27 the lines stand in the system log, no longer on the console: both are read.
+        subprocess.run([*simctl, "terminate", udid, PACKAGE], capture_output=True, timeout=60)
+        with tempfile.TemporaryDirectory() as folder, \
+                simlog.SystemLog(udid, os.path.join(folder, "system.log"), simctl) as system:
+            return one_run(start, limit, system)
+
+    def one_run(start, limit, system):
         began = time.time()
+        system.now()
         p = subprocess.Popen([*simctl, "launch", "--console-pty", "--terminate-running-process",
                               udid, PACKAGE],
                              stdout=subprocess.PIPE, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL)
         os.set_blocking(p.stdout.fileno(), False)
-        text, rest = "", b""
+        console, rest, count, ends = [], b"", 0, re.compile(TAG + r'\{"k":"(end|failed)"')
         try:
             while time.time() < began + limit:
-                chunk = p.stdout.read()
-                if not chunk:
+                chunk, now = p.stdout.read(), time.time()
+                *full, rest = (rest + (chunk or b"")).split(b"\n")
+                console += [f"{now:.3f} {x.decode(errors='replace')}" for x in full]
+                said = system.lines()
+                fresh = console[len(console) - len(full):] + [x for _, x in said[count:]]
+                count = len(said)
+                if any(map(ends.search, fresh)):
+                    text = simlog.both(console, [f"{at:.3f} {x}" for at, x in said])
+                    return one_start("\n".join(text), start, began)
+                if not fresh:
                     time.sleep(0.01)
-                    continue
-                now = time.time()
-                *full, rest = (rest + chunk).split(b"\n")
-                text += "".join(f"{now:.3f} {x.decode(errors='replace')}\n" for x in full)
-                if re.search(TAG + r'\{"k":"(end|failed)"', text):
-                    return one_start(text, start, began)
+            if not count and not any(map(simlog.ours, console)):
+                raise Stop(f"start {start}: no line of the app in {limit} s, neither on the console nor in "
+                           f"the system log{system.trouble()}")
             raise Stop(f"start {start}: not finished after {limit} s")
         finally:
-            subprocess.run([*simctl, "terminate", udid, PACKAGE], capture_output=True)
-            p.terminate()  # the simctl process started above
-            p.wait()
+            try:
+                subprocess.run([*simctl, "terminate", udid, PACKAGE], capture_output=True, timeout=60)
+            finally:
+                simlog.end(p)  # the simctl process started above
+                p.stdout.close()
 
     yield from (run(i, 1800 if i == STARTS - 1 else 180) for i in range(STARTS))
 
