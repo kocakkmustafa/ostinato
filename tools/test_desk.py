@@ -69,6 +69,17 @@ class VerdictTest(unittest.TestCase):
             self.assertEqual(code, wanted, seen)
             self.assertIn(words, seen)
 
+    def test_a_made_up_microphone_is_named_with_every_verdict(self):
+        made_up = 'OSTINATO_RUNS {"k":"microphone","madeUp":true}\n'
+        ended = runs([(1, {"held": 12, "phase": "failed", "why": "x"})])
+        for text, wanted in ((runs(), desk.PASS), (ended, desk.FAIL), (runs(end=False), desk.INCOMPLETE)):
+            code, seen = desk.runs_verdict(made_up + text)
+            self.assertEqual(code, wanted)
+            self.assertIn("MADE-UP MICROPHONE: this says nothing about the real one", seen)
+            real = desk.runs_verdict(made_up.replace("true", "false") + text)
+            self.assertEqual(real, desk.runs_verdict(text))
+            self.assertNotIn("MADE-UP", real[1])
+
     def test_half_heard_and_whole(self):
         code, seen = desk.heard_verdict(heard())
         self.assertEqual(code, desk.PASS)
@@ -468,6 +479,20 @@ class RoundTest(unittest.TestCase):
         self.assertIn("2 cores, 2048000 kB; app 312345 kB, janky frames 12 (3.00%)", self.result())
         self.assertEqual((self.dir / "out/android-runs-back.png").read_text(), "picture")
 
+    def test_runs_that_break_off_say_why(self):
+        app = self.log("a.apk", 'OSTINATO_RUNS {"k":"failed","error":"not reached: the run; the practice is starting"}\n')
+        self.assertEqual(self.round("runs", "--android", "emulator-5554", "--app", f"android-runs={app}"), 2)
+        self.assertIn("the runs broke off: not reached: the run; the practice is starting", self.result())
+
+    def test_the_made_up_microphone_is_built_in_only_when_asked(self):
+        def defines(*more):
+            o = mock.Mock(app=[], round="runs", android="a", ios="b", out=str(self.dir), made_up_mic=bool(more))
+            return [p.defines for p in desk.Round(o).parts()]
+        self.assertEqual(defines(), [(), ()])
+        self.assertEqual(defines("made up"), [desk.FAKE, desk.FAKE])
+        with self.assertRaises(SystemExit), contextlib.redirect_stderr(io.StringIO()):
+            desk.main(["heard", "--android", "emulator-5554", "--made-up-mic", "--out", str(self.dir / "x")])
+
     def test_half_and_whole_with_a_picture_each(self):
         app = self.log("a.apk", heard())
         self.assertEqual(self.round("heard", "--android", "emulator-5554", "--app", f"android-heard={app}"), 0)
@@ -510,6 +535,7 @@ class RoundTest(unittest.TestCase):
         self.assertRegex(ready, ends["trial"])
         self.assertIn("runsTag = 'OSTINATO_RUNS'", text["tool/practice_runs/runs.dart"])
         self.assertIn("{'k': 'end'}", text["tool/practice_runs/runs.dart"])
+        self.assertIn("{'k': 'microphone', 'madeUp': ", text["tool/practice_runs/runs.dart"])
         self.assertRegex(text["tool/guitar/app.dart"], ends["guitar"])
         self.assertIn("heardTag = 'OSTINATO_HEARD'", text["tool/heard_check/run.dart"])
         self.assertIn("{'k': 'end'}", text["tool/heard_check/run.dart"])

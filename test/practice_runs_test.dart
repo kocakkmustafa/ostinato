@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
@@ -5,8 +6,10 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ostinato/app/audio/audio_input_controller.dart';
+import 'package:ostinato/app/audio/mic_permission_gate.dart';
 import 'package:ostinato/app/practice/debug/debug_fake_mic_channel.dart';
 import 'package:ostinato/app/practice/loop/practice_session_controller.dart';
+import 'package:permission_handler/permission_handler.dart';
 
 import '../tool/practice_runs/runs.dart';
 import 'support/localized_widget_ready.dart';
@@ -57,6 +60,7 @@ void main() {
         wait: wait,
         log: lines.add,
         length: const Duration(seconds: 6),
+        madeUpMicrophone: true,
         away: () async {
           for (final s in [
             AppLifecycleState.inactive,
@@ -96,11 +100,45 @@ void main() {
       ];
     }
 
+    testWidgets('a start without an answer ends with what was seen', (t) async {
+      // The system's window is up and nobody is there to answer it.
+      addTearDown(() {
+        MicPermissionGate.resetForTest();
+        MicPermissionGate.knownGranted = true;
+      });
+      MicPermissionGate.knownGranted = false;
+      MicPermissionGate.status = () async => PermissionStatus.denied;
+      MicPermissionGate.request = () {
+        t.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+        return Completer<PermissionStatus>().future;
+      };
+      addTearDown(
+        () =>
+            t.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed),
+      );
+      await t.pumpWidget(practiceHost(const Text('home')));
+      await t.pump();
+      final lines = <String>[];
+      Object? error;
+      await PracticeRuns(wait: t.pump, log: lines.add)
+          .run(Navigator.of(t.element(find.text('home'))))
+          .catchError((Object e) => error = e);
+      expect(
+        '$error',
+        contains(
+          'not reached: the run after a tap on Start; the practice is '
+          'idle, the app is inactive',
+        ),
+      );
+      expect(lines.single, '$runsTag {"k":"microphone","madeUp":false}');
+    });
+
     testWidgets('three practices, then away, back and on', (t) async {
       final said = await play(t);
       expect(
         [for (final r in said) '${r['k']} ${r['phase'] ?? ''}'],
         [
+          'microphone ',
           'run running',
           'run running',
           'run running',
@@ -110,7 +148,8 @@ void main() {
           'end ',
         ],
       );
-      expect([for (final r in said.take(3)) r['held']], [6, 6, 6]);
+      expect(said.first['madeUp'], isTrue);
+      expect([for (final r in said.skip(1).take(3)) r['held']], [6, 6, 6]);
       expect(t.takeException(), isNull);
     });
   });
