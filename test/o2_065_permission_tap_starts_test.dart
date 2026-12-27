@@ -1111,6 +1111,30 @@ void main() {
     expect(find.byType(PracticeLoopScreen), findsNothing);
   });
 
+  _case('list: two taps on paid lessons before the answer open one membership '
+      'page, and a later tap asks again', (tester) async {
+    final account = _SlowAccount();
+    await _open(tester, () => _list(account));
+    await _tapLesson(tester, paid);
+    await tester.pump();
+    await _tapLesson(tester, paid);
+    await tester.pump();
+    account.answer.complete(false);
+    await _settle(tester);
+    expect(find.text('membership page'), findsOneWidget);
+    final navigator = tester.state<NavigatorState>(find.byType(Navigator));
+    navigator.pop();
+    await _settle(tester);
+    expect(
+      find.text('membership page', skipOffstage: false),
+      findsNothing,
+      reason: 'no second one below',
+    );
+    await _tapLesson(tester, paid);
+    await _settle(tester);
+    expect(find.text('membership page'), findsOneWidget);
+  });
+
   _case('list: a check that fails while the person waits is said', (
     tester,
   ) async {
