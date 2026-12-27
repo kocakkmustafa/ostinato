@@ -30,7 +30,8 @@ final class OwnRecorder extends ChangeNotifier {
   final TemporaryRoot _root;
   final Future<void> Function(File file) _deleteFile;
 
-  /// RAM bound: a longer run keeps only its first [maxSeconds].
+  /// RAM bound: a take keeps at most [maxSeconds], from the start of the run
+  /// or, after a pause, from where it went on.
   final int maxSeconds;
 
   /// Follows the setting; while false [add] keeps nothing.
