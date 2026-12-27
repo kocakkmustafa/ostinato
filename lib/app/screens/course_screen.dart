@@ -301,7 +301,15 @@ class _LessonRow extends StatelessWidget {
                           'Read why ›',
                           'Nedenini oku ›',
                         ),
-                        style: TextStyle(color: hue.ink),
+                        style: hankenText(
+                          size: OstinatoType.captionPlus,
+                          // A span's own weight wins over the bold that Text
+                          // adds for the phone's bold text setting.
+                          weight: MediaQuery.boldTextOf(context)
+                              ? FontWeight.bold
+                              : FontWeight.w400,
+                          color: hue.ink,
+                        ),
                       ),
                     ],
                   ),
