@@ -82,6 +82,19 @@ that morning: key to finished frame, 95 of 100 at 101.3 ms, limit 50.0. That num
   the background for ten seconds. None may end by itself, the last has to wait paused and go on after
   "Continue". For the slow phone start the emulator with `-cores 2 -memory 2048`: the result names the
   cores and the memory it saw. A changed sound input is not tried: no command can do that.
+  An emulator without sound gives the real microphone nothing. `--made-up-mic` builds the same runs with
+  the microphone `guitar` uses, and the result says so:
+
+  | Question | Real microphone needed? |
+  |---|---|
+  | does a practice go on for 60 s, three times | no |
+  | background: paused, then on after "Continue" | no |
+  | the same on a slow device class | no |
+  | does the real microphone open, deliver and close, with the click beside it | yes: a phone or an emulator with sound |
+  | a changed sound input (headphones in or out) | yes: a phone, by hand |
+
+  With `--app` the package decides, not the option: the result goes by what the app wrote in its log.
+  A start without an answer ends after a minute as NOT MEASURED, with the state the practice was in.
 - `heard` plays one lesson twice by itself: with every second note missing (the page may show no
   accuracy and says that too little was heard) and whole (an accuracy). The closed card "listen, try,
   fix, repeat" may stand on neither. It reads these words off the page and takes a picture of both.

@@ -10,6 +10,7 @@ import 'package:ostinato/app/practice/loop/practice_score.dart';
 import 'package:ostinato/app/practice/loop/practice_session_controller.dart';
 import 'package:ostinato/app/practice/loop/practice_transport.dart';
 import 'package:ostinato/app/practice/loop/v1_course_catalog.dart';
+import 'package:ostinato/app/practice/practice_audio_input.dart';
 
 import '../navigator.dart';
 
@@ -23,6 +24,7 @@ class PracticeRuns {
     this.count = 3,
     this.length = const Duration(seconds: 60),
     this.controllerFactory,
+    this.madeUpMicrophone = kFakeMicEnabled,
     this.away,
   });
 
@@ -32,13 +34,17 @@ class PracticeRuns {
   final int count;
   final Duration length;
 
-  /// Null on a device: the page builds its own, with the real microphone.
+  /// Null on a device: the page builds its own microphone, the real one or,
+  /// in a package built with OSTINATO_FAKE_MIC=1, the made-up one.
   final PracticeSessionController Function(
     PracticeScore score,
     PracticeTempo tempo,
     PassCriteria criteria,
   )?
   controllerFactory;
+
+  /// Written down first: what these runs may be taken for depends on it.
+  final bool madeUpMicrophone;
 
   /// Null on a device, where the desk script takes the app away and back.
   final Future<void> Function()? away;
@@ -48,9 +54,19 @@ class PracticeRuns {
 
   void _say(Map<String, Object?> r) => log('$runsTag ${jsonEncode(r)}');
 
-  Future<void> _until(bool Function() ready, String what, Duration most) async {
+  /// [seen]: where it stood instead, for the log.
+  Future<void> _until(
+    bool Function() ready,
+    String what,
+    Duration most, {
+    String Function()? seen,
+  }) async {
     for (var gone = Duration.zero; !ready(); gone += _tick) {
-      if (gone > most) throw StateError('not reached: $what');
+      if (gone > most) {
+        throw StateError(
+          'not reached: $what${seen == null ? '' : '; ${seen()}'}',
+        );
+      }
       await wait(_tick);
     }
   }
@@ -81,7 +97,13 @@ class PracticeRuns {
     () => c.phase == PracticePhase.running || c.phase == PracticePhase.failed,
     'the run after a tap on Start',
     _soon,
+    seen: () => _state(c),
   );
+
+  String _state(PracticeSessionController c) =>
+      'the practice is ${c.phase.name}'
+      '${c.failure == null ? '' : ' (${c.failure})'}, the app is '
+      '${WidgetsBinding.instance.lifecycleState?.name}';
 
   /// [length] of practice: the seconds it held, and why it ended if it did.
   Future<Map<String, Object?>> _hold(PracticeSessionController c) async {
@@ -101,6 +123,7 @@ class PracticeRuns {
   }
 
   Future<void> run(NavigatorState navigator) async {
+    _say({'k': 'microphone', 'madeUp': madeUpMicrophone});
     final lesson = (await V1CourseCatalog.load()).lesson(runsLessonId)!;
     PracticeSessionController? made;
     // ignore: unawaited_futures, the page stays
@@ -137,6 +160,7 @@ class PracticeRuns {
       () => c.phase != PracticePhase.running,
       'the pause',
       const Duration(minutes: 2),
+      seen: () => _state(c),
     );
     await _until(
       () => WidgetsBinding.instance.lifecycleState == AppLifecycleState.resumed,

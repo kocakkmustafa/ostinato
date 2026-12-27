@@ -33,7 +33,7 @@ import sys
 import threading
 import time
 import traceback
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 
 sys.path.append(str(Path(__file__).resolve().parent))
@@ -417,7 +417,7 @@ def follow(device, log, end, limit, moments=(), step=3, last=lambda: None):
             while waiting and re.search(waiting[0][0], now):
                 waiting.pop(0)[1]()
             if re.search(end, now):
-                if waiting:
+                if waiting and '"k":"failed"' not in now:  # a broken-off run says why: the verdict reads it
                     raise Stop("the app ended before its picture was taken or it was taken away")
                 last()
                 return now
@@ -465,6 +465,17 @@ def lesson_verdict(text, new):
 def runs_verdict(text):
     """O2-067: no practice ends by itself; after the background it waits for the learner and then goes on."""
     records = said(text, "OSTINATO_RUNS")
+    code, seen = runs_held(records)
+    made_up = next((r["madeUp"] for r in records if r["k"] == "microphone"), None)
+    if made_up is None:
+        seen += ". The log does not say which microphone it was (an older package)"
+    if made_up:
+        seen += (". MADE-UP MICROPHONE: this says nothing about the real one. The real microphone and its click, and a "
+                 "changed sound input, need a phone or an emulator with sound")
+    return code, seen
+
+
+def runs_held(records):
     by = {r["k"]: r for r in records}
     if "failed" in by:
         return INCOMPLETE, f"the runs broke off: {by['failed']['error']}"
@@ -545,6 +556,8 @@ class Round:
 
     def parts(self):
         found = [p for p in PARTS[self.o.round] if getattr(self.o, p.system)]
+        if self.o.made_up_mic:
+            found = [replace(p, defines=p.defines + FAKE) for p in found]
         if self.o.only:
             if self.o.only not in {p.name for p in found}:
                 raise Stop(f"--only {self.o.only}: the parts of this round are {', '.join(p.name for p in found)}")
@@ -770,6 +783,7 @@ def main(argv=None):
     p.add_argument("--only", metavar="PART", help="this part of the round and no other")
     p.add_argument("--wipe", action="store_true", help="remove an installed app with its data")
     p.add_argument("--wait", type=float, default=30, metavar="MIN", help="how long to wait for a calm Mac")
+    p.add_argument("--made-up-mic", action="store_true", help="runs: build with the made-up microphone (no sound needed)")
     p.add_argument("--data", help="voice: vocadito.zip")
     o = p.parse_args(argv)
     if o.only and o.round in ("voice", "judge"):  # judge decides over all its parts
@@ -778,6 +792,8 @@ def main(argv=None):
         p.error("voice needs --data")
     if o.round != "voice" and not (o.android or o.ios):
         p.error("--android or --ios is needed")
+    if o.made_up_mic and o.round != "runs":
+        p.error("--made-up-mic belongs to runs")
     if any("=" not in x for x in o.app):
         p.error("--app <part>=<path>")
     out = Path(o.out).resolve()

@@ -164,6 +164,9 @@ final class AudioInputController implements AudioSource {
   Completer<bool>? _foregroundReady;
   bool _running = false;
   bool _starting = false;
+
+  /// Sound has arrived in the current attempt.
+  bool _heard = false;
   bool _askingPermission = false;
   bool _channelConnected = false;
   bool _disposed = false;
@@ -186,6 +189,11 @@ final class AudioInputController implements AudioSource {
   @visibleForTesting
   int get bufferedSampleCountForTest => _ring.length;
   AudioCaptureCloseState get captureCloseState => _closeState;
+
+  /// This attempt was closed by a page on top or another account, with the app
+  /// in front. Leaving the app is not that: it is told as [AudioStopped].
+  bool get contextLost => _contextLost;
+  bool _contextLost = false;
   bool get captureGateReady =>
       _closeState.isClear &&
       _audioCloseLatch == null &&
@@ -483,9 +491,7 @@ final class AudioInputController implements AudioSource {
     }
     final previous = _audioOwner;
     if (captureAction != null &&
-        !captureAction.attachCancellation(() {
-          unawaited(_stop(announce: false).catchError((Object _) {}));
-        })) {
+        !captureAction.attachCancellation(_captureContextLost)) {
       _emit(const AudioSetupFailed('capture_context_stale'));
       return;
     }
@@ -494,6 +500,7 @@ final class AudioInputController implements AudioSource {
     _sessionMode = sessionMode;
     final epoch = ++_epoch;
     _starting = true;
+    _heard = _contextLost = false;
     _route = AudioRoute.unknown;
     _lifecycle = AudioLifecycleObserver(
       onBackground: () => _stopAfterLifecycle(),
@@ -576,7 +583,15 @@ final class AudioInputController implements AudioSource {
           (channel as PreparedAudioCaptureChannel).prepare(),
         );
       }
-      if (!_current(epoch) || _audioCloseLatch != null) return;
+      if (!_current(epoch)) return;
+      final held = _audioCloseLatch;
+      if (held != null) {
+        // This attempt closes, and the close that was in doubt stays so.
+        _emit(const AudioSetupFailed('capture_close_unconfirmed'));
+        await _stop(announce: false).catchError((Object _) {});
+        _audioCloseLatch ??= held;
+        return;
+      }
       if (captureAction != null && !captureAction.isCurrent) {
         throw PlatformException(code: 'capture_context_stale');
       }
@@ -620,6 +635,21 @@ final class AudioInputController implements AudioSource {
       } on Object {
         _emit(const AudioSetupFailed('capture_close_unconfirmed'));
       }
+    }
+  }
+
+  /// The tap's context is gone (a page on top, another account, the app left):
+  /// capture closes at once. A start that has not brought a sound yet says so
+  /// (O2-067), or its screen would wait for the microphone forever; when the
+  /// app itself was left it is told as any other stop.
+  void _captureContextLost() {
+    final waiting = _starting || (_running && !_heard);
+    final state = WidgetsBinding.instance.lifecycleState;
+    final inFront = state == null || state == AppLifecycleState.resumed;
+    _contextLost = inFront;
+    unawaited(_stop(announce: !inFront).catchError((Object _) {}));
+    if (waiting && inFront) {
+      _emit(const AudioSetupFailed('capture_context_stale'));
     }
   }
 
@@ -673,6 +703,7 @@ final class AudioInputController implements AudioSource {
           _stopAfterLifecycle(announce: false);
           return;
         }
+        _heard = true;
         _resetPcmDeliveryDeadline(_epoch);
         if (continuity == AudioContinuityResult.recalibrate) {
           _ring.clear();

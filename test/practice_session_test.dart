@@ -1,6 +1,7 @@
 // F2.2–F2.5 uçtan uca (donanımsız): sahte kanal + gerçek AudioInputController
 // + metronom çapası + gerçek doğrulayıcı + sentetik tel → nota başı üç durum
 // → özet ve geçiş kapısı.
+import 'dart:async';
 import 'dart:math' as math;
 import 'dart:typed_data';
 
@@ -15,6 +16,7 @@ import 'package:ostinato/app/practice/loop/practice_score.dart';
 import 'package:ostinato/app/practice/loop/practice_session_controller.dart';
 import 'package:ostinato/app/practice/loop/practice_transport.dart';
 import 'package:ostinato/app/practice/own_recording/own_recording.dart';
+import 'package:ostinato/app/practice/setup/setup_profile_store.dart';
 import 'package:ostinato_audio/ostinato_audio.dart';
 import 'package:permission_handler/permission_handler.dart';
 
@@ -53,6 +55,7 @@ final class Rig {
     bool sound = true,
     NoteAnalyzer? analyzer,
     OwnRecorder? ownRecorder,
+    SetupProfileStore? setup,
   }) {
     channel = FakeAudioCaptureChannel();
     audio = AudioInputController(
@@ -69,6 +72,7 @@ final class Rig {
       analyzer: analyzer ?? (r) async => judgeNote(r),
       localClockUs: () => localUs,
       ownRecorder: ownRecorder,
+      setup: setup,
     )..metronomeSound = sound;
   }
 
@@ -120,9 +124,45 @@ final class Rig {
   }
 }
 
+/// A storage that never answers.
+final class _DeadStore implements SetupProfileStore {
+  @override
+  Future<SetupProfile> load() => Completer<SetupProfile>().future;
+  @override
+  Future<SetupProfile> update(SetupProfile Function(SetupProfile) change) =>
+      Completer<SetupProfile>().future;
+}
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   setUp(resetAudioCaptureCoordinatorForTest);
+
+  // O2-067: sound arrives, so no limit of the microphone ends this wait.
+  testWidgets('a stored setup that is never read does not hold the start', (
+    t,
+  ) async {
+    final rig = Rig('E2 F2 G2 F2', setup: _DeadStore());
+    await rig.controller.start();
+    rig.channel.pushChunk(Float64List(chunk), sampleRate: rate, tNativeUs: 0);
+    await t.pump();
+    rig.channel.pushMetronomeAnchor(1000000);
+    await t.pump(const Duration(seconds: 2));
+    expect(rig.controller.phase, PracticePhase.starting);
+    await t.pump(const Duration(seconds: 2));
+    expect(rig.controller.phase, PracticePhase.running);
+    expect(rig.controller.timingCalibrated, isFalse);
+    await rig.controller.stopForSetup();
+    await rig.close();
+  });
+
+  test('a beat that cannot be made ends the start with a failure', () async {
+    final rig = Rig('E2 F2 G2 F2');
+    await rig.controller.start();
+    rig.channel.pushChunk(Float64List(chunk), sampleRate: 22050, tNativeUs: 0);
+    await pumpEventQueue();
+    expect(rig.controller.phase, PracticePhase.failed);
+    await rig.close();
+  });
 
   test('three marks per note, summary and the gate (heard too low)', () async {
     final rig = Rig('E2 F2 G2 F2');

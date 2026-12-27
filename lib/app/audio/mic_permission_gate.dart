@@ -35,6 +35,13 @@ abstract final class MicPermissionGate {
   /// audio controller's native-call bound and stays under [timeout].
   static Duration statusTimeout = const Duration(seconds: 3);
 
+  /// O2-067: how long a permission question may stay without an answer while
+  /// the app is in front. The system's window takes the app out of the front,
+  /// so it is never cut off, however long the learner reads; what ends is a
+  /// question that shows no window and gives no answer. 10 s is the limit the
+  /// stage already gives a start that was lost at this question.
+  static Duration requestTimeout = const Duration(seconds: 10);
+
   /// Set once a grant is seen. iOS and Android end the process when the
   /// microphone permission is revoked, so it cannot go stale; while set, a
   /// tap mints and starts synchronously, exactly as before this gate.
@@ -58,14 +65,33 @@ abstract final class MicPermissionGate {
   /// nothing: a tap is at most one request. On Android a request after a first
   /// denial shows the system dialog again, so asking twice in one tap turned two
   /// "Don't allow" into a permanent denial. Without a handoff (direct starts)
-  /// it is the plain request.
+  /// it is the plain request. After a known grant no window can come, only the
+  /// plugin's answer: it has the bound of `status()`, and a [TimeoutException]
+  /// ends the start (O2-067).
   static Future<PermissionStatus> requestForController() {
     final handed = _handoff;
     if (handed != null) {
       _handoff = null;
       return Future<PermissionStatus>.value(handed);
     }
-    return Permission.microphone.request();
+    if (knownGranted) return _request().timeout(statusTimeout);
+    return _answerTo(_request);
+  }
+
+  /// The answer to [ask], or a retriable denial once the app has been in front
+  /// for [requestTimeout] without one. A late answer is ignored.
+  static Future<PermissionStatus> _answerTo(
+    Future<PermissionStatus> Function() ask,
+  ) async {
+    final silence = _SilenceInFront(requestTimeout)..attach();
+    try {
+      return await Future.any([
+        ask(),
+        silence.over.then((_) => PermissionStatus.denied),
+      ]);
+    } finally {
+      silence.detach();
+    }
   }
 
   /// The denial handed over for this tap, consumed once, or null (O2-065). The
@@ -85,6 +111,7 @@ abstract final class MicPermissionGate {
     quiet = const Duration(milliseconds: 800);
     timeout = const Duration(seconds: 4);
     statusTimeout = const Duration(seconds: 3);
+    requestTimeout = const Duration(seconds: 10);
     knownGranted = false;
     _pending = false;
     _handoff = null;
@@ -210,7 +237,14 @@ abstract final class MicPermissionGate {
       }
       if (!(await closed?.call() ?? true) || !mounted()) return;
       watch = _LifecycleWatch()..attach();
-      final after = await request();
+      PermissionStatus after;
+      try {
+        after = await _answerTo(request);
+      } on PlatformException {
+        // The question failed (Android: one is already open). Not a grant, and
+        // not a silent end of the tap either, as with `status()` above.
+        after = PermissionStatus.denied;
+      }
       if (!mounted()) return;
       if (!after.isGranted) {
         // The controller shows the denial from THIS answer; it does not ask
@@ -255,6 +289,38 @@ abstract final class MicPermissionGate {
       }
     }
   }
+}
+
+/// Ends [over] when the app was in front for [limit] in one piece.
+final class _SilenceInFront with WidgetsBindingObserver {
+  _SilenceInFront(this.limit);
+
+  final Duration limit;
+  final _over = Completer<void>();
+  Timer? _timer;
+
+  Future<void> get over => _over.future;
+
+  void attach() {
+    WidgetsBinding.instance.addObserver(this);
+    _measure(WidgetsBinding.instance.lifecycleState);
+  }
+
+  void detach() {
+    WidgetsBinding.instance.removeObserver(this);
+    _timer?.cancel();
+  }
+
+  void _measure(AppLifecycleState? state) {
+    _timer?.cancel();
+    if (state != null && state != AppLifecycleState.resumed) return;
+    _timer = Timer(limit, () {
+      if (!_over.isCompleted) _over.complete();
+    });
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) => _measure(state);
 }
 
 enum _Wake { changed, quiet, timeout }

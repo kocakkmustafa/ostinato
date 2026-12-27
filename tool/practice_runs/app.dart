@@ -1,5 +1,6 @@
-// O2-067, O2-065: practices of 60 s with the REAL microphone and click, and a
+// O2-067, O2-065: practices of 60 s with the real microphone and click, and a
 // practice the app is taken away from; started by `tool/desk/desk.py runs`.
+// With OSTINATO_FAKE_MIC=1 the microphone is made up, and the log says so.
 // Not part of Ostinato: another entry file, a debug build only.
 // The start is the production one with a closed address, as in the tests:
 // ignore_for_file: invalid_use_of_visible_for_testing_member
