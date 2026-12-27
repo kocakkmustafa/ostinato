@@ -45,7 +45,7 @@ abstract final class PianoCopy {
   static const UiCopy click = ('Play with a click', 'Klikle çal');
   static const UiCopy clickMicrophone = (
     'The click runs together with the microphone, so your phone may ask for microphone access. What the microphone hears then is not used or kept.',
-    'Klik mikrofonla birlikte çalışır; bu yüzden telefonun mikrofon izni isteyebilir. Bu sırada gelen ses değerlendirilmez ve saklanmaz.',
+    'Klik mikrofonla birlikte çalışır; bu yüzden telefonun mikrofon izni isteyebilir. Bu sırada gelen ses kullanılmaz ve saklanmaz.',
   );
   static const UiCopy noClick = (
     'Without the click the app checks which keys you play, their order, and whether keys written together are pressed together.',

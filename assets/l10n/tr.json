@@ -10369,7 +10369,7 @@
 "944184a0f4dfe1be":"{v0}: net duyulmadı",
 "5ac1ab4920be95a4":"Satırı piyanonda çal. Sonraki sayfa, uygulamanın bunu denetleyip denetleyemeyeceğini ve neyle denetleyeceğini gösterir. Dersi tamamlandı diye kendin işaretlersin.",
 "67ec56ee01c4a5f3":"Klikle çal",
-"b445887d8b3806b7":"Klik mikrofonla birlikte çalışır; bu yüzden telefonun mikrofon izni isteyebilir. Bu sırada gelen ses değerlendirilmez ve saklanmaz.",
+"bb0a365c7a58a671":"Klik mikrofonla birlikte çalışır; bu yüzden telefonun mikrofon izni isteyebilir. Bu sırada gelen ses kullanılmaz ve saklanmaz.",
 "2adf1aeda3f9e3b7":"Klik olmadan uygulama hangi tuşlara bastığına, sırasına ve birlikte yazılan tuşlara birlikte basılıp basılmadığına bakar.",
 "814102d3161fca4b":"Mikrofon izni olmadan klik çalışmaz. Klik olmadan çalabilirsin.",
 "0dacabb8e488cbc2":"Değerlendiren: {v0}",

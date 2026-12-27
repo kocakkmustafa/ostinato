@@ -84,7 +84,7 @@
     {
       "id": "clickMicrophone",
       "en": "The click runs together with the microphone, so your phone may ask for microphone access. What the microphone hears then is not used or kept.",
-      "tr": "Klik mikrofonla birlikte çalışır; bu yüzden telefonun mikrofon izni isteyebilir. Bu sırada gelen ses değerlendirilmez ve saklanmaz."
+      "tr": "Klik mikrofonla birlikte çalışır; bu yüzden telefonun mikrofon izni isteyebilir. Bu sırada gelen ses kullanılmaz ve saklanmaz."
     },
     {
       "id": "noClick",
