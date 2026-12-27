@@ -84,6 +84,26 @@ void _playAll(PianoRig rig, {String id = 'kbd'}) {
   }
 }
 
+/// The written line on the keyboard, one second a beat, every key held as long
+/// as written; without the notes [leftOut]. [at] says when a beat is.
+void _playWritten(
+  PianoRig rig,
+  int Function(num beat) at, {
+  Set<int> leftOut = const {},
+}) {
+  final events = <(int, int, bool)>[];
+  for (final (i, n) in rig.task.schedule(judgeKeyRun).notes.indexed) {
+    if (leftOut.contains(i)) continue;
+    events
+      ..add((at(n.startBeat), n.midi, true))
+      ..add((at(n.startBeat + n.holdBeats) - 50000, n.midi, false));
+  }
+  events.sort((a, b) => a.$1.compareTo(b.$1));
+  for (final (us, key, down) in events) {
+    down ? rig.phone.port.press(key, us) : rig.phone.port.release(key, us);
+  }
+}
+
 /// The microphone hears silence to the end of the line; the judge's answers
 /// come from the rig.
 Future<void> _listenThrough(WidgetTester t, PianoRig rig) async {
@@ -457,6 +477,137 @@ void main() {
     );
     expect(_text(t, 'piano-lengths-key'), PianoCopy.lengthsKey.$1);
     await _close(t, rig);
+  });
+
+  // The trial keyboard of the desk has no C3, so these lines are played here.
+  group('keys that sound together, one of them not played', () {
+    int free(num beat) => ((1 + beat) * 1000000).round();
+
+    Future<PianoRig> ready(WidgetTester t, String id) async {
+      final rig = PianoRig(pianoLesson(id));
+      await _open(t, rig);
+      rig.phone.port.plug();
+      await _settle(t);
+      return rig;
+    }
+
+    /// Every note of the line is right but [missed], and the page says which.
+    void expectMarks(WidgetTester t, int notes, {int? missed}) {
+      final right = missed == null ? notes : notes - 1;
+      expect(find.text('Right keys: $right of $notes'), findsOneWidget);
+      expect(find.textContaining('Extra keys'), findsNothing);
+      for (var i = 0; i < notes; i++) {
+        final note = t.widget<Text>(_key('piano-note-$i'));
+        final name = note.data!.split(' ').first;
+        expect(note.data, '$name ${i == missed ? '◯' : '✓'}', reason: '$i');
+        expect(
+          note.semanticsLabel,
+          '$name: ${i == missed ? 'not played' : 'right'}',
+          reason: '$i',
+        );
+      }
+      expect(_text(t, 'piano-marks'), PianoCopy.marks.$1);
+    }
+
+    // C3 held through two bars under a melody; 15 notes, 3 of them bass.
+    const held = 'pno-s2-m08-02';
+
+    testWidgets('$held complete: every key is right, the run ends', (t) async {
+      final rig = await ready(t, held);
+      await _tap(t, 'piano-start');
+      _playWritten(rig, free);
+      await _settle(t);
+      expect(_key('piano-done'), findsNothing, reason: 'ended by itself');
+      expectMarks(t, 15);
+      await _close(t, rig);
+    });
+
+    testWidgets('$held: whichever key is missing, that one is named', (
+      t,
+    ) async {
+      for (var missed = 0; missed < 15; missed++) {
+        final rig = await ready(t, held);
+        if (missed == 0) expect(_text(t, 'piano-note-0'), 'C3');
+        await _tap(t, 'piano-start');
+        _playWritten(rig, free, leftOut: {missed});
+        await _settle(t);
+        // The line is not whole, so it does not end as if it were.
+        expect(_key('piano-result'), findsNothing, reason: '$missed');
+        await _tap(t, 'piano-done');
+        expectMarks(t, 15, missed: missed);
+        await _close(t, rig);
+      }
+    });
+
+    for (final missed in [null, 0]) {
+      testWidgets('$held with the click, missing: $missed', (t) async {
+        final rig = await ready(t, held);
+        await _tap(t, 'piano-click');
+        await _tap(t, 'piano-start');
+        rig.phone.channel.pushRouteChange('ios:BuiltInMic');
+        rig.listenTo(100000);
+        await _settle(t);
+        rig.phone.channel.pushMetronomeAnchor(PianoRig.anchorUs);
+        await _settle(t);
+        _playWritten(rig, rig.beatAt, leftOut: {?missed});
+        await _settle(t);
+        rig.listenTo(rig.beatAt(18));
+        await _settle(t);
+        expectMarks(t, 15, missed: missed);
+        // A key that was not played has no length to be right.
+        final n = missed == null ? 15 : 14;
+        expect(
+          find.text(
+            PianoCopy.lengths.$1
+                .replaceAll('{v0}', '$n')
+                .replaceAll('{v1}', '$n'),
+          ),
+          findsOneWidget,
+        );
+        await _close(t, rig);
+      });
+    }
+
+    // The next lesson: keys pressed at the same moment, C3 + C4 + E4 first;
+    // five such chords and three single keys.
+    const struck = 'pno-s2-m08-03';
+    String together(int n) => 'Pressed together: $n of $n';
+
+    testWidgets('$struck complete: five chords pressed together', (t) async {
+      final rig = await ready(t, struck);
+      await _tap(t, 'piano-start');
+      _playWritten(rig, free);
+      await _settle(t);
+      final notes = rig.task.schedule(judgeKeyRun).notes.length;
+      expectMarks(t, notes);
+      expect(find.text(together(5)), findsOneWidget);
+      await _close(t, rig);
+    });
+
+    testWidgets('$struck: a chord without one key is no chord pressed', (
+      t,
+    ) async {
+      final notes = PianoTask.of(
+        pianoLesson(struck),
+      )!.schedule(judgeKeyRun).notes;
+      final first = [
+        for (final (i, n) in notes.indexed)
+          if (n.startBeat == 0) i,
+      ];
+      expect({for (final i in first) notes[i].midi}, {48, 60, 64});
+      for (final missed in first) {
+        final rig = await ready(t, struck);
+        await _tap(t, 'piano-start');
+        _playWritten(rig, free, leftOut: {missed});
+        await _settle(t);
+        expect(_key('piano-result'), findsNothing, reason: '$missed');
+        await _tap(t, 'piano-done');
+        expectMarks(t, notes.length, missed: missed);
+        expect(find.text(together(4)), findsOneWidget, reason: '$missed');
+        expect(find.text(together(5)), findsNothing);
+        await _close(t, rig);
+      }
+    });
   });
 
   // The lessons speak of "bar 3" and "bar 8": the page counts the same bars.
