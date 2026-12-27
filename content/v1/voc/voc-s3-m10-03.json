@@ -7,8 +7,8 @@
   },
   "explanation": [
     {
-      "en": "\"Ng\" is the sound at the end of 'sing'. The back of the tongue touches the soft palate and the sound comes out through the nose.",
-      "tr": "\"Ng\", 'renk' kelimesindeki n sesidir. Dilin arkası yumuşak damağa değer ve ses burundan çıkar."
+      "en": "\"Ng\" is the sound at the end of 'sing'. The back of the tongue touches the soft palate, the soft back part of the roof of the mouth, and the sound comes out through the nose.",
+      "tr": "\"Ng\", 'renk' kelimesindeki n sesidir. Dilin arkası yumuşak damağa, yani ağız tavanının arkadaki yumuşak bölümüne değer ve ses burundan çıkar."
     },
     {
       "en": "Keep the jaw loose and the lips lightly apart. Only the tongue closes the sound.",
@@ -41,7 +41,7 @@
       "en": "Say 'sing' and stay on the \"ng\". Then sing 1-2-3-2-1 on \"ng\", about one second per note, and hold the last 1. Do it three times with a breath between. Sing in your own octave.",
       "tr": "'Renk' de ve \"ng\"de kal. Sonra 1-2-3-2-1'i \"ng\" ile söyle, nota başına yaklaşık bir saniye; son 1'i tut. Aralarda nefes alarak üç kez yap. Kendi oktavında söyle."
     },
-    "sequence": "1-2-3-2 | 1:h hr",
+    "sequence": "1-2-3-2 | 1:h hr | ×3",
     "pass": { "levelDefault": true }
   },
   "fallback": "selfCheck",

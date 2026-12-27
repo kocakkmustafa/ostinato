@@ -78,13 +78,13 @@
         "tr": "Farklı nota: çıkışta T4 bir tam ses yüksek."
       },
       "fix": {
-        "en": "You went on to sol. Stop one step earlier: do-mi-fa.",
-        "tr": "Sol'e kadar gitmişsin. Bir basamak önce dur: do-mi-fa."
+        "en": "You went one step too far: in do-fa, that is sol. Call the first note do and stop one step earlier: do-mi-fa.",
+        "tr": "Bir basamak fazla gitmişsin: do-fa'da bu sol'dür. İlk notaya do de ve bir basamak önce dur: do-mi-fa."
       }
     },
     {
       "error": {
-        "en": "Different note, P4 a semitone low on the way up.",
+        "en": "Different note, P4 a half step low on the way up.",
         "tr": "Farklı nota: çıkışta T4 yarım ses alçak."
       },
       "fix": {

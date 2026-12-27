@@ -18,8 +18,8 @@
       "tr": "I do üstündeki akor, IV fa üstündeki akor, V sol üstündeki akordur. Onları kafanda duyarsın; sen sayar ve söylersin."
     },
     {
-      "en": "Bars 1, 5 and 9 start the three lines. Listen for the change to IV in bar 5; it tells you where you are.",
-      "tr": "1., 5. ve 9. ölçüler üç satırı başlatır. 5. ölçüdeki IV'e geçişi dinle; nerede olduğunu o söyler."
+      "en": "Bars 1, 5 and 9 start the three lines. No chords play here, but in bar 5 the melody starts on 4, the main note of IV. Hear the change to IV in your head there and keep counting; it tells you where you are.",
+      "tr": "1., 5. ve 9. ölçüler üç satırı başlatır. Burada akor çalmaz, ama 5. ölçüde ezgi 4'le, IV'ün ana notasıyla başlar. Orada IV'e geçişi içinden duy ve saymayı sürdür; nerede olduğunu o söyler."
     },
     {
       "en": "Many blues lyrics follow the lines: line 1 states an idea, line 2 repeats it, line 3 answers it.",
@@ -117,7 +117,7 @@
     },
     {
       "error": {
-        "en": "Different note, ♭3 a semitone high.",
+        "en": "Different note, ♭3 a half step high.",
         "tr": "Farklı nota: ♭3 yarım ses yüksek."
       },
       "fix": {

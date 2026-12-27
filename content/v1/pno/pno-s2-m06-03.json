@@ -10,8 +10,8 @@
   },
   "explanation": [
     {
-      "en": "Every one-octave scale joins two finger groups with a thumb crossing: 1-2-3 and 1-2-3-4.",
-      "tr": "Her bir oktavlık gam iki parmak grubunu başparmak geçişiyle bağlar: 1-2-3 ve 1-2-3-4."
+      "en": "Each one-octave scale in this module joins two finger groups with a thumb crossing. The thumb comes after finger 3 (1-2-3-1) or after finger 4 (1-2-3-4-1).",
+      "tr": "Bu modüldeki her bir oktavlık gam iki parmak grubunu başparmak geçişiyle bağlar. Başparmak 3. parmaktan sonra (1-2-3-1) ya da 4. parmaktan sonra (1-2-3-4-1) gelir."
     },
     {
       "en": "These drills practise only the joins. Right hand: C4 D4 E4 F4 with 1-2-3-1, then C4 to G4 with 1-2-3-4-1.",
@@ -26,8 +26,8 @@
       "tr": "Dönüşte uzun parmak başparmağın üstünden geçer: 1'in üstünden 3 ya da 4."
     },
     {
-      "en": "Bend the thumb from its base joint, under the palm. Do not twist the wrist or push the elbow out.",
-      "tr": "Başparmağı kökündeki eklemden, avucun altına doğru bük. Bileği bükme, dirseği dışarı itme."
+      "en": "Bend the thumb from its base joint, under the palm. Do not twist the wrist or lift the elbow; the elbow only follows the hand sideways.",
+      "tr": "Başparmağı kökündeki eklemden, avucun altına doğru bük. Bileği döndürme, dirseği kaldırma; dirsek yalnız eli yana doğru izler."
     },
     {
       "en": "Listen to the crossing note: it should be as loud and as long as its neighbours.",
@@ -101,8 +101,8 @@
         "tr": "Doğru nota, ama geç."
       },
       "fix": {
-        "en": "The crossing note comes late. Move the thumb toward its key while the finger before it is still playing. Loop that one bar at ♩=50.",
-        "tr": "Parmak geçişindeki nota geç geliyor. Önceki parmak hâlâ çalarken başparmağı tuşuna doğru götür. O ölçüyü ♩=50'de döngüle."
+        "en": "The crossing note comes late. Move the thumb toward its key while the finger before it is still playing. Loop that one drill at ♩=50.",
+        "tr": "Parmak geçişindeki nota geç geliyor. Önceki parmak hâlâ çalarken başparmağı tuşuna doğru götür. Yalnız o alıştırmayı ♩=50'de döngüle."
       }
     },
     {

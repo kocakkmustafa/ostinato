@@ -2,8 +2,8 @@
   "id": "pno-s1-m03-02",
   "title": { "en": "The bass clef", "tr": "Fa anahtarı" },
   "goal": {
-    "en": "Names F3 and C3 in the bass clef and plays notes read from it with the left hand.",
-    "tr": "Fa anahtarında Fa3 ve Do3'ü adlandırır, okuduğu notaları sol elle çalar."
+    "en": "Names F3 and C3 in the bass clef and plays four named notes with the left hand.",
+    "tr": "Fa anahtarında Fa3 ve Do3'ü adlandırır, adı verilen dört notayı sol elle çalar."
   },
   "explanation": [
     {
@@ -15,16 +15,16 @@
       "tr": "Fa anahtarı alçak sesler içindir: piyanoda sol el, kalın sesler, bas gitar."
     },
     {
-      "en": "C3 sits in space 2. Your left-hand position C3 D3 E3 F3 G3 is space 2, line 3, space 3, line 4, space 4.",
-      "tr": "Do3 2. aralıktadır. Sol el konumun Do3 Re3 Mi3 Fa3 Sol3; 2. aralık, 3. çizgi, 3. aralık, 4. çizgi, 4. aralıktır."
+      "en": "Lines and spaces are counted from the bottom. C3 sits in space 2. Your left-hand position C3 D3 E3 F3 G3 is space 2, line 3, space 3, line 4, space 4.",
+      "tr": "Çizgiler ve aralıklar alttan sayılır. Do3 2. aralıktadır. Sol el konumun Do3 Re3 Mi3 Fa3 Sol3; 2. aralık, 3. çizgi, 3. aralık, 4. çizgi, 4. aralıktır."
     },
     {
       "en": "The lines from bottom to top are G2, B2, D3, F3 and A3.",
       "tr": "Çizgiler aşağıdan yukarıya Sol2, Si2, Re3, Fa3 ve La3'tür."
     },
     {
-      "en": "The same place on the staff has a different name in each clef. Check the clef before you read.",
-      "tr": "Portede aynı yer her anahtarda farklı bir notadır. Okumadan önce anahtara bak."
+      "en": "The same place on the staff has a different name in the treble clef, the clef for higher notes. Check the clef before you read.",
+      "tr": "Portede aynı yer, daha ince notaların anahtarı olan sol anahtarında farklı bir notadır. Okumadan önce anahtara bak."
     }
   ],
   "referenceAudio": {
@@ -38,8 +38,8 @@
     "measurement": ["D", "M"],
     "engineSteps": ["A6"],
     "task": {
-      "en": "Part 1: answer 8 questions; name the note shown in the bass clef. Part 2: the screen shows four notes in the bass clef. Read each one and play it with the left hand in C position. No click; take your time.",
-      "tr": "1. bölüm: 8 soruyu cevapla; fa anahtarında gösterilen notayı adlandır. 2. bölüm: ekran fa anahtarında dört nota gösterir. Her birini oku ve sol elle Do konumunda çal. Klik yok; acele etme."
+      "en": "Part 1: answer 8 questions; name the note shown in the bass clef. Part 2: the screen gives four notes by name. For each one, say its line or space in the bass clef, then play it with the left hand in C position. No click; take your time.",
+      "tr": "1. bölüm: 8 soruyu cevapla; fa anahtarında gösterilen notayı adlandır. 2. bölüm: ekran dört notayı adıyla verir. Her biri için fa anahtarında hangi çizgide ya da aralıkta olduğunu söyle, sonra sol elle Do konumunda çal. Klik yok; acele etme."
     },
     "hands": {
       "left": "F3 C3 G3 E3"

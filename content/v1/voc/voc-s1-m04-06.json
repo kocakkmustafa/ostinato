@@ -2,8 +2,8 @@
   "id": "voc-s1-m04-06",
   "title": { "en": "Folk melody: Frère Jacques", "tr": "Halk ezgisi: Frère Jacques" },
   "goal": {
-    "en": "Sings the first eight bars of the traditional melody Frère Jacques in a personal key at ♩=80.",
-    "tr": "Geleneksel Frère Jacques ezgisinin ilk sekiz ölçüsünü kişisel tonda ♩=80'de söyler."
+    "en": "Sings all eight bars of the traditional melody Frère Jacques in a personal key at ♩=80.",
+    "tr": "Geleneksel Frère Jacques ezgisinin sekiz ölçüsünün tamamını kişisel tonda ♩=80'de söyler."
   },
   "explanation": [
     {
@@ -74,8 +74,8 @@
     {
       "error": { "en": "Different note, the low sol is a step high.", "tr": "Farklı nota: alçak sol bir basamak yüksek." },
       "fix": {
-        "en": "You sang la below do. Hear do, then drop a fourth to sol, like the reference.",
-        "tr": "Do'nun altındaki la'yı söylemişsin. Do'yu duy, sonra referanstaki gibi dörtlü inerek sol'e geç."
+        "en": "You sang la below do. Hear do, think down the steps do-ti-la-sol, then drop straight from do to sol, like the reference.",
+        "tr": "Do'nun altındaki la'yı söylemişsin. Do'yu duy, içinden do-si-la-sol basamaklarını in, sonra referanstaki gibi do'dan doğrudan sol'e geç."
       }
     },
     {

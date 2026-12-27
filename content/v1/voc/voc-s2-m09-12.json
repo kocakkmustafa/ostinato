@@ -38,8 +38,8 @@
     "measurement": ["Ö"],
     "engineSteps": ["A0"],
     "task": {
-      "en": "Plan this week: pick three days, and for each one choose your warm-up, one focus, the melody to run and a line for your note. Then tick the checklist.",
-      "tr": "Bu haftayı planla: üç gün seç ve her biri için ısınmanı, tek odağını, söyleyeceğin ezgiyi ve notun için bir satır seç. Sonra kontrol listesini işaretle."
+      "en": "Plan this week: pick three days with at least one rest day between them, and for each one choose your warm-up, one focus, the melody to run and a line for your note. Then tick the checklist.",
+      "tr": "Bu haftayı planla: aralarında en az bir dinlenme günü olan üç gün seç ve her biri için ısınmanı, tek odağını, söyleyeceğin ezgiyi ve notun için bir satır seç. Sonra kontrol listesini işaretle."
     },
     "pass": {
       "levelDefault": false,

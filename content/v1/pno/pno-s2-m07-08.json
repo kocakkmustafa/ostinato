@@ -10,16 +10,16 @@
   },
   "explanation": [
     {
-      "en": "In C major the main chords are I (C), IV (F) and V7 (G7).",
-      "tr": "Do majörde ana akorlar I (C), IV (F) ve V7 (G7)'dir."
+      "en": "In C major the main chords are I (C), IV (F) and V7 (G7). The numerals say on which note of the scale the chord is built: 1, 4 or 5. The 7 adds one more note, a seventh above the root: the full G7 is G B D F.",
+      "tr": "Do majörde ana akorlar I (C), IV (F) ve V7 (G7)'dir. Romen rakamları akorun gamın hangi notası üstüne kurulduğunu söyler: 1, 4 ya da 5. 7 ise bir nota daha ekler, kökün bir yedili üstündeki notayı: tam G7 Sol Si Re Fa'dır."
     },
     {
       "en": "A close left-hand pattern avoids big jumps: C is C3 E3 G3 with fingers 5-3-1; F is C3 F3 A3 with 5-2-1; G7 is B2 F3 G3 with 5-2-1.",
       "tr": "Yakın bir sol el düzeni büyük atlamaları önler: C Do3 Mi3 Sol3, parmaklar 5-3-1; F Do3 Fa3 La3, 5-2-1; G7 Si2 Fa3 Sol3, 5-2-1."
     },
     {
-      "en": "C3 is shared between C and F; G3 is shared between C and G7. Keep a shared note under the same finger and move only the fingers that change.",
-      "tr": "Do3, C ile F arasında ortaktır; Sol3, C ile G7 arasında ortaktır. Ortak nota aynı parmakta kalsın, yalnız değişen parmakları kıpırdat."
+      "en": "C3 is shared between C and F, F3 between F and G7, and G3 between G7 and C. Keep a shared note under the same finger and move only the fingers that change.",
+      "tr": "Do3, C ile F arasında, Fa3, F ile G7 arasında, Sol3 de G7 ile C arasında ortaktır. Ortak nota aynı parmakta kalsın, yalnız değişen parmakları kıpırdat."
     },
     {
       "en": "This G7 leaves out D. B and F are the notes that pull back to C.",

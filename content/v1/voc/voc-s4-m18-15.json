@@ -49,8 +49,8 @@
       "A5"
     ],
     "task": {
-      "en": "When a chord sounds, hold its third on 'oo' for about 4 seconds: mi over I, la over IV, ti over V, mi over I. Fine-tune until it blends. Then tick the checklist. Sing in your own octave.",
-      "tr": "Bir akor çalınca 3'lüsünü 'u' ile yaklaşık 4 saniye tut: I üstünde mi, IV üstünde la, V üstünde si, I üstünde mi. Kaynaşana kadar ince ayar yap. Sonra kontrol listesini işaretle. Kendi oktavında söyle."
+      "en": "First sing the four thirds alone on 'oo', about 4 seconds each, with a rest between them: mi, la, ti, mi; the app checks them. Then, when a chord sounds, hold its third for about 4 seconds: mi over I, la over IV, ti over V, mi over I. Fine-tune until it blends. Then tick the checklist. Sing in your own octave.",
+      "tr": "Önce dört üçlüyü tek başına 'u' ile, her birini yaklaşık 4 saniye, aralarında dinlenerek söyle: mi, la, si, mi; uygulama onları denetler. Sonra bir akor çalınca üçlüsünü yaklaşık 4 saniye tut: I üstünde mi, IV üstünde la, V üstünde si, I üstünde mi. Kaynaşana kadar ince ayar yap. Sonra kontrol listesini işaretle. Kendi oktavında söyle."
     },
     "sequence": "3:w | wr | 6:w | wr | 7,:w | wr | 3:w",
     "pass": {

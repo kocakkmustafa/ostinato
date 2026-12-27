@@ -14,8 +14,8 @@
       "tr": "Şimdiye kadar notaları tek tek eşleştirdin. Şimdi art arda yakın üç nota söylüyorsun."
     },
     {
-      "en": "Do, re and mi are the first three steps of a major scale. Each is a whole step above the one before.",
-      "tr": "Do, re ve mi majör gamın ilk üç basamağıdır. Her biri bir öncekinden bir tam ses yukarıdadır."
+      "en": "Do, re and mi are the first three steps of a major scale. Re is a whole step above do, and mi is a whole step above re. A whole step is two half steps.",
+      "tr": "Do, re ve mi majör gamın ilk üç basamağıdır. Re, do'dan bir tam ses yukarıdadır; mi de re'den bir tam ses yukarıdadır. Bir tam ses iki yarım sestir."
     },
     {
       "en": "Here do is simply your starting note. The app picks it in your comfortable range, so it need not be the note C.",
@@ -108,8 +108,8 @@
     }
   ],
   "adaptation": {
-    "en": "Sing only do-re-do until it passes, then add mi.",
-    "tr": "Önce yalnız do-re-do söyle; geçince mi'yi ekle."
+    "en": "Sing only do-re-do until it feels easy, then add mi.",
+    "tr": "Rahat gelene kadar yalnız do-re-do söyle, sonra mi'yi ekle."
   },
   "legacy": "V: vocal-08",
   "minutes": 8,

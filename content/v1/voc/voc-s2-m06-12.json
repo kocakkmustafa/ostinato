@@ -80,7 +80,7 @@
   "commonErrors": [
     {
       "error": {
-        "en": "Different note, a semitone high on re-fa or mi-sol.",
+        "en": "Different note, a half step high on re-fa or mi-sol.",
         "tr": "Farklı nota: re-fa ya da mi-sol'de yarım ses yüksek."
       },
       "fix": {

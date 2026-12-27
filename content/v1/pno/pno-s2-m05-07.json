@@ -102,14 +102,14 @@
         "tr": "Doğru nota, ama geç."
       },
       "fix": {
-        "en": "The move to the next key is late. Look at the next starting note while you hold the last one.",
-        "tr": "Sonraki tona geçiş geç kalıyor. Son notayı tutarken sonraki başlangıç notasına bak."
+        "en": "The move to the next position is late. Look at the next starting note while you hold the last one.",
+        "tr": "Sonraki konuma geçiş geç kalıyor. Son notayı tutarken sonraki başlangıç notasına bak."
       }
     }
   ],
   "adaptation": {
-    "en": "Play one key in one hand at a time at ♩=50: C minor first, then G, then D.",
-    "tr": "♩=50'de her seferinde tek elle tek ton çal: önce Do minör, sonra Sol, sonra Re."
+    "en": "Play one pentascale in one hand at a time at ♩=50: C minor first, then G, then D.",
+    "tr": "♩=50'de her seferinde tek elle tek pentaskal çal: önce Do minör, sonra Sol, sonra Re."
   },
   "minutes": 15,
   "expertPending": true

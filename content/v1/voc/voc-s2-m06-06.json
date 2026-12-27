@@ -75,7 +75,7 @@
   "commonErrors": [
     {
       "error": {
-        "en": "Different note, P8 a semitone low on the way up.",
+        "en": "Different note, P8 a half step low on the way up.",
         "tr": "Farklı nota: çıkışta T8 yarım ses alçak."
       },
       "fix": {

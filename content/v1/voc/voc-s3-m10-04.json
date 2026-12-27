@@ -37,7 +37,7 @@
       "en": "Sing 5-4-3-2-1. On each note, hum 'mm' for one beat, then open to 'ah' for one beat without a new start. Rest after the last 1, then do it twice more. Sing in your own octave.",
       "tr": "5-4-3-2-1'i söyle. Her notada bir vuruş 'mm' mırıldan, sonra yeni başlangıç yapmadan bir vuruş 'a'ya açıl. Son 1'den sonra dinlen, sonra iki kez daha yap. Kendi oktavında söyle."
     },
-    "sequence": "5:h 4:h | 3:h 2:h | 1:h hr",
+    "sequence": "5:h 4:h | 3:h 2:h | 1:h hr | ×3",
     "pass": { "levelDefault": true }
   },
   "fallback": "selfCheck",

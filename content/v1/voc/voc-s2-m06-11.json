@@ -74,7 +74,7 @@
   "commonErrors": [
     {
       "error": {
-        "en": "Different note, m3 a semitone high.",
+        "en": "Different note, m3 a half step high.",
         "tr": "Farklı nota: K3 yarım ses yüksek."
       },
       "fix": {
@@ -84,7 +84,7 @@
     },
     {
       "error": {
-        "en": "Different note, m3 a semitone low.",
+        "en": "Different note, m3 a half step low.",
         "tr": "Farklı nota: K3 yarım ses alçak."
       },
       "fix": {

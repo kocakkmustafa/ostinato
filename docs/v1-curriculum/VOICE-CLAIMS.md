@@ -79,7 +79,7 @@ Not shown to anybody, and so not in the table: `pass.text`, `commonErrors`, `ada
 | T1 | My neck and throat stayed loose. | s1-m01-03 |
 | H5 | I felt no dizziness. | s1-m01-03 |
 | M2 | The screen draws your pitch as a line. | s1-m01-04 |
-| H9 | I sang without straining. | s1-m01-04 +177 |
+| H9 | I sang without straining. | s1-m01-04 +176 |
 | H9 | I spoke without straining. | s1-m02-02 |
 | M2 | The screen draws your pitch as a curve. | s1-m01-05 |
 | M1 | The app only counts your slides; look at the shape yourself: up first, then back down. | s1-m01-05 |
@@ -109,8 +109,8 @@ Not shown to anybody, and so not in the table: `pass.text`, `commonErrors`, `ada
 | M1 | Match one note (±50 cents) | s1-m02-03 |
 | M1 | Sings a note they hear in their own octave and holds it for 2 seconds within 50 cents. | s1-m02-03 |
 | M5 | Start softly and hold the note steady for about two seconds so the microphone can read it. | s1-m02-03 +1 |
-| M1 | A cent is a tiny step: 100 cents make a half step. | s1-m02-03 |
 | M1 | Within 50 cents counts as the same note. | s1-m02-03 |
+| M1 | A cent is a tiny step: 100 cents make a half step, the distance from one piano key to the very next one, black or white. | s1-m02-03 |
 | M1 | The app compares notes octave-folded: the same note in any octave counts as correct. | s1-m02-04 |
 | M2 | Reading the pitch line | s1-m02-06 |
 | M2 | While you sing, the screen draws your pitch as a line over the note. | s1-m02-06 |
@@ -135,20 +135,21 @@ Not shown to anybody, and so not in the table: `pass.text`, `commonErrors`, `ada
 | H6 | Stop at the first note that feels tight, scratchy or breathy, or that needs a push. | s1-m03-02 +1 |
 | M3 | The app saves only two note names. | s1-m03-02 |
 | M3 | The app places the scale inside your comfortable range. | s1-m03-04 +5 |
-| M5 | On screen these are eighth notes, each followed by an eighth rest. | s1-m03-08 +1 |
 | T1 | Start each note gently, with no hard click in the throat. | s1-m03-08 |
 | T1 | End the sound by stopping the air, not by squeezing the throat. | s1-m03-08 +1 |
 | T1 | I started each note without a hard click in my throat. | s1-m03-08 +1 |
+| M5 | On screen each note is a short block with a gap after it. | s1-m03-08 +1 |
 | H8 | Warm-up routine 2 | s1-m03-09 |
 | H8 | Does a three-step warm-up: lip trill, a 1–5 slide and a five-note scale. | s1-m03-09 |
 | H8 | This warm-up takes about four minutes. | s1-m03-09 |
 | H8 | A warm-up is an easy start, not a workout. | s1-m03-09 |
 | H8 | Warm up first with Warm-up routine 2. | s1-m03-10 |
 | H8 | Warm up, then after the count-in sing the scale up and down at ♩=70, one note per click. | s1-m03-10 |
-| M5 | A contour is the shape of a melody: a dot higher on the screen is a higher note. | s1-m04-02 |
+| M5 | On the screen its block is twice as long as the block of a quarter note. | s1-m04-01 |
 | M5 | Here the screen has five levels, one for each degree from 1 (do) to 5 (sol). | s1-m04-02 |
-| T1 | Do not force a resonance spot, stretch the tongue or push the throat up or down. | s1-m04-03 |
+| M5 | Each coloured block on the screen is one dot of that shape: a higher dot is a higher note. | s1-m04-02 |
 | M2 | On the screen, the pitch line should stay flat. | s1-m04-03 |
+| T1 | Do not push the sound into one spot, stretch the tongue or push the throat up or down. | s1-m04-03 |
 | M3 | The app picks the starting note from your comfortable range. | s1-m04-06 +4 |
 | O1 | Sings do, mi and sol in tune over a tonic drone. | s2-m05-01 |
 | O1 | The drone holds do underneath. | s2-m05-01 |
@@ -168,9 +169,10 @@ Not shown to anybody, and so not in the table: `pass.text`, `commonErrors`, `ada
 | O1 | Sings a perfect fifth up and down over a drone. | s2-m06-04 |
 | O1 | A drone holds do underneath. | s2-m06-04 |
 | O1 | When sol is in tune, it blends with the drone and the sound feels calm. | s2-m06-04 |
-| O1 | The microphone stays off while the drone plays, so nothing is measured then. | s2-m06-04 +1 |
-| O1 | Six intervals over the drone: do-sol, sol-do, re-la, la-re, low sol to re, re to low sol. | s2-m06-04 |
 | O1 | Sol blended with the drone. | s2-m06-04 |
+| O1 | While the drone plays, the microphone stays off: listen and compare by ear. | s2-m06-04 |
+| O1 | When you sing without the drone, the app checks your notes. | s2-m06-04 |
+| O1 | Sing them over the drone first and compare by ear, then once more without the drone so the app can check them. | s2-m06-04 |
 | M3 | The app places the notes inside your comfortable range. | s2-m06-06 +4 |
 | M5 | The screen asks for one interval above it: M2, M3, P4 or P5. | s2-m06-08 |
 | M5 | Eight tasks: sing the starting note, then the interval shown on screen above it. | s2-m06-08 |
@@ -197,7 +199,8 @@ Not shown to anybody, and so not in the table: `pass.text`, `commonErrors`, `ada
 | T1 | My throat stayed relaxed while I sang softly. | s2-m08-08 +1 |
 | M3 | The app places the phrase in your comfortable range. | s2-m08-09 |
 | M1 | Only the timing is measured here, not the pitch. | s2-m09-01 |
-| M1 | The app compares your notes octave-folded. | s2-m09-02 +1 |
+| M5 | Then sing it back on 'la' or in solfège, in time with the line that moves on the screen. | s2-m09-02 |
+| M5 | Wait until the motif ends, then sing all four notes on 'la' or in solfège, in time with the line that moves on the screen. | s2-m09-03 |
 | M4 | In this lesson the app plays each melody in a key that fits your voice. | s2-m09-06 |
 | M5 | Part 1: listen to the full melody and answer 5 map questions on screen. | s2-m09-10 |
 | H8 | Your own warm-up and stop signals | s2-m09-11 |
@@ -212,7 +215,7 @@ Not shown to anybody, and so not in the table: `pass.text`, `commonErrors`, `ada
 | H6 | I can name my stop signals: pain, burning, hoarseness, a scratchy throat, breathlessness, dizziness, growing effort. | s2-m09-11 |
 | H8 | Plans a short weekly practice cycle with a warm-up, one focus, one run of a melody and a short note, and checks the plan against a checklist. | s2-m09-12 |
 | H8 | A session on your own has four parts: your warm-up, one focus from your melody map, one comfortable run of the whole melody, and a short note. | s2-m09-12 |
-| H8 | Plan this week: pick three days, and for each one choose your warm-up, one focus, the melody to run and a line for your note. | s2-m09-12 |
+| H8 | Plan this week: pick three days with at least one rest day between them, and for each one choose your warm-up, one focus, the melody to run and a line for your note. | s2-m09-12 |
 | M2 | To memorise, sing each phrase twice with the line on screen, then once without looking. | s2-m09-14 |
 | M2 | Learn the study phrase by phrase with the line on screen. | s2-m09-14 |
 | M4 | Part 1, echo: the app plays three new two-bar melodies at ♩=70. | s2-m09-15 |
@@ -235,7 +238,9 @@ Not shown to anybody, and so not in the table: `pass.text`, `commonErrors`, `ada
 | M8 | The app checks the pitch; it does not measure loudness. | s3-m10-09 |
 | T1 | My throat and neck stayed as loose as in the soft round. | s3-m10-09 |
 | M1 | Sings an original eight-bar song at ♩=70 so that the words are clear, on time and within 35 cents. | s3-m10-11 |
+| M5 | The singing screen shows only the notes, so learn the words by heart before you start. | s3-m10-11 |
 | M1 | Sings an original eight-bar vocalise at ♩=60, changing vowels on held notes while every note stays within 35 cents. | s3-m10-12 |
+| M5 | Learn the vowel plan above by heart; the singing screen shows only the notes. | s3-m10-12 |
 | M2 | The screen draws your pitch as a curve; a sudden large step shows as a jump. | s3-m11-02 |
 | M3 | The app places the pattern inside your comfortable range; your break may lie near sol or not. | s3-m11-05 |
 | M1 | Sings the leap 1-5-1 four times as one connected line, even when sol lies in another register, with notes within 35 cents. | s3-m11-07 |
@@ -246,6 +251,7 @@ Not shown to anybody, and so not in the table: `pass.text`, `commonErrors`, `ada
 | M8 | The app does not save this note. | s3-m11-09 |
 | H8 | Register warm-up | s3-m11-10 |
 | H8 | Completes a register warm-up: lip-trill sirens, octave slides on “oo” and five-note scales. | s3-m11-10 |
+| M5 | Do steps 1 and 2 on your own; the screen gives only the scale of step 3. | s3-m11-10 |
 | H4 | Sing in blocks of at most 10 minutes, with at least 15 quiet minutes in between. | s3-m11-11 |
 | H7 | Each shows a practice-day situation; choose what to do: sip water and go on, take a quiet break, plan a shorter, lighter session, or end for today. | s3-m11-11 |
 | M3 | The app places it inside your comfortable range. | s3-m11-12 |
@@ -254,12 +260,14 @@ Not shown to anybody, and so not in the table: `pass.text`, `commonErrors`, `ada
 | O1 | When 5 is in tune it blends with the drone; ♭3 sounds soft and shaded above it. | s3-m12-02 |
 | O1 | Over the drone, sing 1-♭3-5-♭3-1 on “la” four times and hold the last 1. | s3-m12-02 |
 | O1 | 5 blended with the drone. | s3-m12-02 |
+| O1 | The microphone stays off while the drone plays: listen and compare by ear. | s3-m12-02 |
+| O1 | The app checks your pitch when you sing the pattern alone, without the drone. | s3-m12-02 |
 | M3 | The app places it in your comfortable range. | s3-m12-09 +3 |
 | M5 | The app shows the melody in degrees: a pickup and 19 bars. | s3-m12-10 |
 | M1 | The source is in cut time (two half-note beats per bar); the app counts quarters. | s3-m12-10 |
 | M1 | Only the top line of the source's four-part setting is measured. | s3-m12-10 |
 | M3 | The app gives you do in your own comfortable range. | s3-m13-01 |
-| M1 | Only pitch is measured here. | s3-m13-02 +4 |
+| M1 | Only pitch is measured here. | s3-m13-02 +5 |
 | M3 | The app still gives you do in your own range. | s3-m13-04 +1 |
 | M2 | The app places the line in your comfortable range. | s3-m13-11 |
 | M2 | Watch the pitch line: it should run on from note to note without a gap. | s3-m14-01 |
@@ -270,16 +278,18 @@ Not shown to anybody, and so not in the table: `pass.text`, `commonErrors`, `ada
 | H6 | If the throat tightens or you get tired, end the lesson for today. | s3-m14-06 +8 |
 | T1 | The tongue makes the start, not the throat. | s3-m14-07 |
 | M3 | The app moves the passage into your personal key. | s3-m14-08 +1 |
-| M5 | Read the passage the screen shows. | s3-m14-08 +4 |
 | M3 | The app moves the lesson into your personal key. | s3-m14-09 +4 |
 | M5 | The screen shows the words under the notes with the breath marks. | s3-m14-09 +1 |
 | M5 | The small commas on the screen show places to breathe. | s3-m14-08 |
+| M5 | The screen does not draw the slurs, so join all the notes from one breath mark to the next. | s3-m14-08 |
+| M5 | The screen shows the beginning; the rest appears as you sing. | s3-m14-08 +8 |
 | M1 | Sings four short original phrases and ends each one gently, with the last note within 35 cents. | s3-m14-10 |
 | H9 | A note that needs a push, a lifted chin or a tight throat is outside your range today. | s4-m15-01 |
 | M8 | The app never scores how high or how low you go, and it does not sort voices into types. | s4-m15-01 |
 | H8 | Warm up first. | s4-m15-01 +2 |
 | H6 | Stop for today if you pushed, if your throat feels tight or scratchy, or for pain or effort that keeps growing. | s4-m15-01 |
 | H9 | If your throat feels tight, stop singing for today. | s4-m15-02 +15 |
+| M5 | The screen does not mark them here, so turn back while the sound is still easy. | s4-m15-02 |
 | M3 | The app places as many rounds as it can inside your comfortable range. | s4-m15-03 +1 |
 | H6 | Stop at the first round where sol feels tight, scratchy or pushed. | s4-m15-03 |
 | M1 | Sings 1-3-1 in the comfortable range four times with a clear, ringing tone, keeping the notes within 35 cents. | s4-m15-08 |
@@ -297,14 +307,17 @@ Not shown to anybody, and so not in the table: `pass.text`, `commonErrors`, `ada
 | M1 | The app shows your pitch line and checks only that the notes are in order and each within 30 cents; don't strain to make them perfect. | s4-m15-13 |
 | H6 | I checked my voice for fatigue signs before the cool-down. | s4-m15-13 |
 | H6 | I stopped singing for the day if I noticed a fatigue sign. | s4-m15-13 |
+| H6 | First check your voice for fatigue signs. | s4-m15-13 |
+| H9 | If I hummed, I did it without straining. | s4-m15-13 |
 | H8 | Warm up first with the full-range sirens, and keep the top light. | s4-m15-14 |
 | H8 | Warm up, then after the count-in sing 1-3-5-8-9-8-5-3-1 at ♩=76, one note per click, and hold the last 1 for two clicks. | s4-m15-14 |
 | M5 | The screen draws the shape of each slide; you check it yourself. | s4-m16-06 |
 | T1 | My throat stayed loose during the slides. | s4-m16-06 |
 | M8 | Time is free here; the app shows your pitch line and judges nothing. | s4-m16-08 |
 | M8 | The app checks your notes here, not how much you swing; you judge the swing by ear. | s4-m16-09 |
+| M4 | The sample and the screen give even eighths; you make them long-short. | s4-m16-09 |
 | M5 | First answer 3 on-screen questions about the form: put its three lines in order, then name the chord in two given bars. | s4-m16-10 |
-| M8 | The app checks where you land, not how you get there. | s4-m17-01 |
+| M1 | When the app checks your singing, it checks the main notes, not these ornaments. | s4-m17-01 |
 | M8 | The pitch line shows where you land; nothing is scored here. | s4-m17-09 |
 | T1 | The movement is in the pitch, not in the jaw or the throat. | s4-m17-10 |
 | M5 | The screen marks each one. | s4-m17-11 |
@@ -319,38 +332,43 @@ Not shown to anybody, and so not in the table: `pass.text`, `commonErrors`, `ada
 | O1 | When your note is in tune with the drone, the two sounds blend and feel calm. | s4-m18-01 |
 | O1 | Do melts into the drone. | s4-m18-01 |
 | O1 | Hear the drone, then aim for your own note. | s4-m18-01 |
-| O1 | Start the drone and listen for a few seconds. | s4-m18-01 |
 | O1 | Do blended into one sound with the drone. | s4-m18-01 |
-| M1 | The app compares notes octave-folded, so unison and octave both count as matched. | s4-m18-03 |
+| M1 | Do this 4 times; the app checks them. | s4-m18-01 |
+| O1 | Then start the drone, listen for a few seconds, and sing the same notes over it 4 times, comparing by ear. | s4-m18-01 |
+| M1 | Sing these 4 holds alone on 'oo', about 4 seconds each, with a rest after each; the app checks them. | s4-m18-02 |
+| M1 | When you sing the notes alone, the app accepts them in any octave. | s4-m18-03 |
+| M1 | Then sing the 6 notes alone, do, mi, sol, fa, re, do, with a rest after each; the app checks them. | s4-m18-03 |
 | O1 | Then listen to one bar of the accompaniment and sing your four bars on 'la' under the melody at ♩=70. | s4-m18-04 +2 |
 | O1 | Then listen to one bar of the accompaniment and sing your four bars on 'la' over the melody at ♩=70. | s4-m18-05 |
 | O1 | Then listen to one bar of the accompaniment and sing your four bars on 'la' above the other voice at ♩=70. | s4-m18-08 |
 | O1 | Then listen to one bar of the accompaniment and sing your eight bars on 'la' under the melody at ♩=70. | s4-m18-09 |
+| M1 | Listen to the count-in, wait two bars, then sing the melody alone on 'la'; the app checks it. | s4-m18-10 +1 |
 | M2 | Holds the eight long notes of an original backing part on 'oo', each with a flat pitch line, then under a melody by ear. | s4-m18-12 |
-| O1 | Listen to one bar of the accompaniment. | s4-m18-12 |
-| O1 | The screen shows both parts. | s4-m18-13 |
-| M5 | Read your part on screen. | s4-m18-13 |
-| O1 | Then listen to one bar of the accompaniment and sing your eight bars on 'la' under the upper part at ♩=70. | s4-m18-13 |
+| M1 | First sing the eight long notes alone on 'oo', one per bar; the app checks them. | s4-m18-12 |
+| O1 | Then listen to one bar of the accompaniment, sing them again while the melody plays and compare by ear. | s4-m18-12 |
+| M5 | The screen shows both parts; yours is the lower one, in filled blocks. | s4-m18-13 |
+| M1 | Read your part in the explanation, then sing your eight bars alone on 'la' at ♩=70; the app checks them. | s4-m18-13 |
+| O1 | Then listen to one bar of the accompaniment, sing them again under the upper part and compare by ear. | s4-m18-13 |
 | O1 | The accompaniment plays each chord and holds it. | s4-m18-14 |
+| M1 | First sing the root, third and fifth of all 8 chords alone on 'la', about two seconds each, with a rest after each chord; the app checks them. | s4-m18-14 |
+| O1 | Then sing them while the app plays the chords: when a chord starts, sing its three notes, then rest until the next chord starts. | s4-m18-14 |
 | M5 | The app accepts both. | s4-m18-15 |
-| M1 | Read your part, then sing the sixteen bars alone on 'la' at ♩=76; the app checks them. | s4-m18-16 |
+| M1 | First sing the four thirds alone on 'oo', about 4 seconds each, with a rest between them: mi, la, ti, mi; the app checks them. | s4-m18-15 |
+| M1 | Listen to your part, then sing the sixteen bars alone on 'la' at ♩=76; the app checks them. | s4-m18-16 |
 | M5 | The app shows the whole melody in degrees: a pickup and 10 bars. | s4-m19-02 |
-| M5 | The app shows the 16-bar melody in degrees. | s4-m19-03 +3 |
-| M1 | The small grace notes (one before the held note on "geweckt", a quick pair on "wieder" at the end) are only a light touch; the app counts the main notes. | s4-m19-06 |
+| M5 | The app shows the 16-bar melody in degrees. | s4-m19-04 +2 |
+| M5 | The app shows the melody in degrees: a pickup of three eighths and 16 bars. | s4-m19-03 |
 | M3 | The app moves the song into your personal key; the screen shows the words under the notes. | s4-m19-06 |
-| M5 | The app shows the first verse in degrees: 17 bars in 3/4, counted in quarter notes. | s4-m19-06 |
+| M1 | The printed song has a few small grace notes near the end; the app leaves them out, so sing only the main notes. | s4-m19-06 |
+| M5 | The app shows the first verse in degrees: a pickup of two eighths on beat 3, then 16 bars in 3/4, counted in quarter notes. | s4-m19-06 |
 | M5 | The screen shows the words under the notes. | s4-m19-07 +1 |
 | M5 | The app shows the first verse in degrees: 14 bars in 2/4, from the voice entry to the end of the verse. | s4-m19-07 |
 | M1 | The tempo counts the big beats, ♩.=56; the app's click counts quarter notes, so the same speed shows as ♩=84. | s4-m19-08 |
 | M5 | The app shows the first verse in degrees. | s4-m19-08 |
-| M1 | In bar 4 two small grace notes lead into the low note on "languisce"; touch them lightly, the app counts the main note. | s4-m19-09 |
 | M5 | The screen shows them under the notes with the breath marks. | s4-m19-09 |
 | M5 | The app shows the first section in degrees: 9 bars in 4/4, from the voice entry to the end of the first section. | s4-m19-09 |
-| M5 | 5 on screen: 32 bars in 4/4, mostly half and whole notes. | s4-m19-10 |
+| M1 | The app leaves them out; sing only the main note. | s4-m19-09 |
 | M5 | The screen shows soft and strong marks from the Ostinato edition. | s4-m19-11 |
-| M5 | 6 on screen: 3/4, A minor, long held notes. | s4-m19-11 |
-| M5 | Read Vaccai's lesson on fourths on screen: 15 bars in 2/4, eighth notes with a few sixteenths. | s4-m19-12 |
-| M5 | Read Vaccai's lesson on sixths on screen: 17 bars in 6/8 under long slurs. | s4-m19-13 |
 | M1 | The app counts 6/8 in three beats per bar, one beat for every two eighth notes, at ♩=66. | s4-m19-13 |
 | M3 | The app moves the vocalise into your personal key. | s4-m19-14 |
 | M5 | This lesson uses an even 2/4 meter and a scale the app can measure. | s4-m19-15 |

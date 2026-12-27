@@ -15,12 +15,12 @@
       "tr": "Etüt bu modülün hareketlerini birleştirir: 1. vuruşta bas ve ardından melodi (1, 2 ve 4. ölçüler), tutulan sağ el notasının altında sol el notası (3. ölçü)."
     },
     {
-      "en": "Only one new note starts at a time. A held note keeps sounding until the next note in the same hand.",
-      "tr": "Her an yalnız bir yeni nota başlar. Tutulan nota, aynı elin sonraki notasına kadar sürer."
+      "en": "Only one new note starts at a time. Hold a held note to the end of its bar, then let it go.",
+      "tr": "Her an yalnız bir yeni nota başlar. Tutulan notayı ölçüsünün sonuna kadar tut, sonra bırak."
     },
     {
-      "en": "Practise a single bar separately, then together, then connect bars.",
-      "tr": "Tek ölçüyü önce ayrı, sonra birlikte çalış, sonra ölçüleri bağla."
+      "en": "Practise one bar with each hand alone, then with both hands together, then connect the bars.",
+      "tr": "Bir ölçüyü önce her elle ayrı, sonra iki elle birlikte çalış, sonra ölçüleri bağla."
     }
   ],
   "referenceAudio": {

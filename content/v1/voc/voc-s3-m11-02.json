@@ -57,8 +57,8 @@
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "In at least 3 of 4 sirens the sound does not stop and the pitch curve has no sudden jump. Exact notes are not scored. A jump in the line is only a hint: four calm slides, or stopping early, complete the task.",
-        "tr": "4 sirenin en az 3'ünde ses kesilmez ve perde eğrisi birden sıçramaz. Notaların tam yeri puanlanmaz. Çizgideki bir sıçrama yalnızca ipucudur: dört sakin kaydırma ya da erken durmak görevi tamamlar."
+        "en": "Four calm sirens, or stopping early, complete the task. Aim for at least 3 of 4 in which the sound does not stop and the pitch curve has no sudden jump; a jump in the line is only a hint. Exact notes are not scored.",
+        "tr": "Dört sakin siren ya da erken durmak görevi tamamlar. 4 sirenin en az 3'ünde sesin kesilmemesini ve perde eğrisinin birden sıçramamasını hedefle; çizgideki bir sıçrama yalnızca ipucudur. Notaların tam yeri puanlanmaz."
       }
     }
   },
@@ -110,8 +110,8 @@
     }
   ],
   "adaptation": {
-    "en": "Make the siren smaller: start a little below your break and go only a few notes above it.",
-    "tr": "Sireni küçült: geçiş bölgenin biraz altından başla ve onun yalnız birkaç nota üstüne çık."
+    "en": "Make the siren smaller: start a little below the place where your voice wants to flip and go only a few notes above it. If you feel no such place, slide a few easy notes up and back.",
+    "tr": "Sireni küçült: sesinin birden değişmek istediği yerin biraz altından başla ve onun yalnız birkaç nota üstüne çık. Böyle bir yer hissetmiyorsan birkaç rahat nota yukarı kay ve geri in."
   },
   "minutes": 8,
   "expertPending": true

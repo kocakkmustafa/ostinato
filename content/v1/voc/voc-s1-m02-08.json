@@ -26,8 +26,8 @@
       "tr": "Notanın ortanca değeri ölçülür; bu yüzden baştaki kısa bir oynama, notanın yerleştiği yerden daha az önemlidir."
     },
     {
-      "en": "Sing in your own octave. If a note is not easy, leave it out.",
-      "tr": "Kendi oktavında söyle. Bir nota kolay gelmiyorsa onu atla."
+      "en": "Sing in your own octave: the same note, higher or lower, where your voice is easy. If a note is not easy, leave it out.",
+      "tr": "Kendi oktavında söyle: aynı nota, daha tiz ya da daha pes, sesinin rahat olduğu yerde. Bir nota kolay gelmiyorsa onu atla."
     }
   ],
   "referenceAudio": {
@@ -53,8 +53,8 @@
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "At least 6 of 8 notes with a median within 35 cents (octave-folded).",
-        "tr": "8 notanın en az 6'sında medyan sapma 35 cent ya da altında (oktav katlanmış)."
+        "en": "At least 6 of 8 notes with a middle value within 35 cents (octave-folded).",
+        "tr": "8 notanın en az 6'sında ortanca değer 35 cent içinde (oktav katlanmış)."
       }
     }
   },

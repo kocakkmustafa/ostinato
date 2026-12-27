@@ -43,6 +43,18 @@ final class V1Lesson {
   final List<GuitarText> explanation;
   final V1ReferenceAudio referenceAudio;
   final V1Practice practice;
+
+  /// The tempo of these lessons counts dotted quarters, the big beats of 6/8
+  /// and 12/8: `♩.=50`, as their task says.
+  bool get countsDottedQuarters => const {
+    'gtr-s2-m06-12',
+    'gtr-s3-m13-10',
+    'gtr-s4-m19a-12',
+    'voc-s2-m07-06',
+    'voc-s3-m12-09',
+    'voc-s4-m18-11',
+  }.contains(id);
+
   final V1Fallback fallback;
   final List<String> safety;
 

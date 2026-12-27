@@ -78,7 +78,7 @@
   "commonErrors": [
     {
       "error": {
-        "en": "Different note, 4 a semitone high.",
+        "en": "Different note, 4 a half step high.",
         "tr": "Farklı nota: 4 yarım ses yüksek."
       },
       "fix": {

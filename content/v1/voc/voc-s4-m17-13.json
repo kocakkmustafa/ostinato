@@ -94,8 +94,8 @@
         "tr": "Doğru, ama scoop'tan sonra geç."
       },
       "fix": {
-        "en": "Start the scoop right on the click and keep it short, so the note arrives almost at once.",
-        "tr": "Scoop'a tam klikte başla ve kısa tut; nota neredeyse hemen gelsin."
+        "en": "Start the scoop just before the click and keep it short, so the note itself lands on the click.",
+        "tr": "Scoop'a klikten hemen önce başla ve kısa tut; notanın kendisi tam kliğe otursun."
       }
     },
     {

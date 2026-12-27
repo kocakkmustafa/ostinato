@@ -106,8 +106,8 @@
         "tr": "Farklı nota, bir beyaz tuş aşağıda."
       },
       "fix": {
-        "en": "The thumb fell short of the octave, landing one white key below the root's name. Feel the octave as finger 5 and thumb on two keys with the same name.",
-        "tr": "Başparmak oktava ulaşmadı, kökün adından bir beyaz tuş aşağıya indi. Oktavı, aynı adlı iki tuşta 5. parmak ve başparmak olarak hisset."
+        "en": "The thumb fell short of the octave and landed one white key below the upper root: B3 instead of C4. Feel the octave as finger 5 and thumb on two keys with the same name.",
+        "tr": "Başparmak oktava ulaşmadı, üstteki kökün bir beyaz tuş altına indi: Do4 yerine Si3. Oktavı, aynı adlı iki tuşta 5. parmak ve başparmak olarak hisset."
       }
     },
     {

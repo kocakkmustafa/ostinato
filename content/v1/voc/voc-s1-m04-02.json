@@ -7,8 +7,8 @@
   },
   "explanation": [
     {
-      "en": "A contour is the shape of a melody: a dot higher on the screen is a higher note.",
-      "tr": "Kontur bir ezginin şeklidir: ekranda daha yukarıdaki nokta daha yüksek bir notadır."
+      "en": "A contour is the shape of a melody. Each coloured block on the screen is one dot of that shape: a higher dot is a higher note.",
+      "tr": "Kontur bir ezginin şeklidir. Ekrandaki her renkli blok bu şeklin bir noktasıdır: daha yukarıdaki nokta daha yüksek bir notadır."
     },
     {
       "en": "Here the screen has five levels, one for each degree from 1 (do) to 5 (sol). Each dot lasts one beat; a gap is a rest.",
@@ -71,7 +71,7 @@
       }
     },
     {
-      "error": { "en": "Different note, fa a semitone low.", "tr": "Farklı nota: fa yarım ses alçak." },
+      "error": { "en": "Different note, fa a half step low.", "tr": "Farklı nota: fa yarım ses alçak." },
       "fix": {
         "en": "You landed on mi. Bar 2 starts one step below sol: think sol, then sing fa.",
         "tr": "Mi'ye inmişsin. 2. ölçü sol'ün bir basamak altından başlar: içinden sol de, sonra fa'yı söyle."

@@ -75,7 +75,7 @@
       }
     },
     {
-      "error": { "en": "Different note, a whole step away.", "tr": "Farklı nota, bir tam ses uzakta." },
+      "error": { "en": "Different note, a whole step (two semitones) away.", "tr": "Farklı nota, bir tam ses (iki yarım ses) uzakta." },
       "fix": {
         "en": "Sharp and flat were swapped. Say the direction first: sharp is right, flat is left.",
         "tr": "Diyez ile bemolün yönü karışmış. Önce yönü söyle: diyez sağ, bemol sol."

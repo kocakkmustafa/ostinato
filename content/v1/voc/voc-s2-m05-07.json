@@ -38,8 +38,8 @@
     "measurement": ["M"],
     "engineSteps": ["A5"],
     "task": {
-      "en": "Listen to do, then sing 5-3-1 and 8-5-3-1. Do this four times. Hold the last do of 5-3-1 for two counts. Sing in your own octave.",
-      "tr": "Do'yu dinle, sonra 5-3-1 ve 8-5-3-1 söyle. Bunu dört kez yap. 5-3-1'in son do'sunu iki vuruş tut. Kendi oktavında söyle."
+      "en": "Listen to the sample; its third note is do. Then sing 5-3-1 and 8-5-3-1. Do this four times. Hold the last do of 5-3-1 for two counts. Sing in your own octave.",
+      "tr": "Örneği dinle; üçüncü notası do'dur. Sonra 5-3-1 ve 8-5-3-1 söyle. Bunu dört kez yap. 5-3-1'in son do'sunu iki vuruş tut. Kendi oktavında söyle."
     },
     "sequence": "5-3-1:h | 8-5-3-1 | ×4",
     "pass": { "levelDefault": true }
@@ -68,7 +68,7 @@
     },
     {
       "error": {
-        "en": "Different note, the last do a semitone low.",
+        "en": "Different note, the last do a half step low.",
         "tr": "Farklı nota: son do yarım ses alçak."
       },
       "fix": {

@@ -22,8 +22,8 @@
       "tr": "B3 için mi'ye konmadan önce içinden re'den geç."
     },
     {
-      "en": "Aim the top note bright. A major third that sags becomes a minor third.",
-      "tr": "Üst notayı parlak hedefle. Sarkan büyük üçlü küçük üçlüye döner."
+      "en": "Aim the top note high enough. A major third that sags becomes a minor third.",
+      "tr": "Üst notayı yeterince yüksek hedefle. Sarkan büyük üçlü küçük üçlüye döner."
     }
   ],
   "referenceAudio": {
@@ -74,17 +74,17 @@
   "commonErrors": [
     {
       "error": {
-        "en": "Different note, M3 a semitone low on the way up.",
+        "en": "Different note, M3 a half step low on the way up.",
         "tr": "Farklı nota: çıkışta B3 yarım ses alçak."
       },
       "fix": {
-        "en": "That is a minor third. Aim mi brighter: do-re-mi, two whole steps.",
-        "tr": "Bu küçük üçlü olur. Mi'yi daha parlak hedefle: do-re-mi, iki tam ses."
+        "en": "That is a minor third. Aim the top note a half step higher: two whole steps, like do-re-mi.",
+        "tr": "Bu küçük üçlü olur. Üst notayı yarım ses daha yukarı hedefle: do-re-mi'deki gibi iki tam ses."
       }
     },
     {
       "error": {
-        "en": "Different note, a semitone high on the way down.",
+        "en": "Different note, a half step high on the way down.",
         "tr": "Farklı nota: inişte yarım ses yüksek."
       },
       "fix": {

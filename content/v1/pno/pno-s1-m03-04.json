@@ -64,8 +64,8 @@
     {
       "error": { "en": "Correct note, but early.", "tr": "Doğru nota, ama erken." },
       "fix": {
-        "en": "The way down from G3 rushes. Count aloud and wait for each click; go back 5 bpm.",
-        "tr": "Sol3'ten iniş acele ediyor. Sesli say ve her kliği bekle; 5 bpm geri in."
+        "en": "The way down from G3 rushes. Count aloud and wait for each click; lower the tempo by 5.",
+        "tr": "Sol3'ten iniş acele ediyor. Sesli say ve her kliği bekle; tempoyu 5 düşür."
       }
     }
   ],

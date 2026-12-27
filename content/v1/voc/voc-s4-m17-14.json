@@ -64,8 +64,8 @@
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "Level 4 pitch and timing accuracy. Each scoop settles on its note quickly, and each fall-off starts only after the note's full length. You judge the scoops and fall-offs by ear; the app does not measure them.",
-        "tr": "Seviye 4 perde ve zamanlama ölçütü. Her scoop notasına çabucak yerleşir ve her düşüş ancak notanın tam süresinden sonra başlar. Scoop'lara ve düşüşlere kulağınla sen karar verirsin; uygulama onları ölçmez."
+        "en": "Level 4 pitch and timing accuracy. Each scoop settles on its note quickly, and each fall-off comes only at the very end of its note. In bar 4, take the time for the fall-off and the breath from the end of the long do. You judge the scoops and fall-offs by ear; the app does not measure them.",
+        "tr": "Seviye 4 perde ve zamanlama ölçütü. Her scoop notasına çabucak yerleşir ve her düşüş ancak notasının en sonunda gelir. 4. ölçüde düşüşün ve nefesin süresini uzun do'nun sonundan al. Scoop'lara ve düşüşlere kulağınla sen karar verirsin; uygulama onları ölçmez."
       }
     }
   },

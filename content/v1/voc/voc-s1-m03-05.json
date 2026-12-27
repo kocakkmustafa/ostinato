@@ -105,7 +105,7 @@
     },
     {
       "error": {
-        "en": "Different note, ti a semitone low.",
+        "en": "Different note, ti a half step low.",
         "tr": "Farklı nota: si yarım ses alçak."
       },
       "fix": {

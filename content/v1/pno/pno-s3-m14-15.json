@@ -10,8 +10,8 @@
   },
   "explanation": [
     {
-      "en": "Map the score first. Mark the sections, the repeats, the hand shifts and the hard bars.",
-      "tr": "Önce notanın haritasını çıkar. Bölümleri, tekrarları, el kaymalarını ve zor ölçüleri işaretle."
+      "en": "Map the piece first, on paper with bar numbers. Mark the sections, the repeats, the hand shifts and the hard bars.",
+      "tr": "Önce parçanın haritasını kâğıt üstünde, ölçü numaralarıyla çıkar. Bölümleri, tekrarları, el kaymalarını ve zor ölçüleri işaretle."
     },
     {
       "en": "Start slowly enough to play with no slips. A slow clean try teaches more than a fast messy one.",
@@ -22,8 +22,8 @@
       "tr": "Zor yerleri döngüle. Hatanın çevresindeki iki ölçüyü üç kez temiz çal, sonra önceki ve sonraki ölçülere bağla."
     },
     {
-      "en": "Climb the tempo ladder: from ♩=60 up in steps of 5. Go to the next step only when the current one passes.",
-      "tr": "Tempo merdivenini çık: ♩=60'tan 5'er adımla yukarı. Bir sonraki basamağa ancak bulunduğun basamak geçince çık."
+      "en": "Climb the tempo ladder: from ♩=60 up in steps of 5. The page offers ♩=60 and ♩=80; for the steps between, use the metronome. A step passes when you play it with no slips. Only then go to the next one.",
+      "tr": "Tempo merdivenini çık: ♩=60'tan 5'er adımla yukarı. Sayfada ♩=60 ve ♩=80 vardır; aradaki basamaklar için metronomu kullan. Bir basamak, onu hatasız çaldığında geçer. Sonrakine ancak o zaman çık."
     },
     {
       "en": "Finish with a run-through: play the eight bars once without stopping, as if someone were listening.",
@@ -49,8 +49,8 @@
       "A3"
     ],
     "task": {
-      "en": "Make your plan on the checklist. Then play bars 1 to 8 of the Minuet in G, right hand: start at ♩=60 and climb in steps of 5 to ♩=80.",
-      "tr": "Planını kontrol listesinde yap. Sonra Sol Majör Menuet'in sağ elinin 1–8. ölçülerini çal: ♩=60'ta başla ve 5'er adımla ♩=80'e çık."
+      "en": "Make your plan on paper: the sections, the hard bars and the loops. Then play bars 1 to 8 of the Minuet in G, right hand: start at ♩=60 and climb in steps of 5 to ♩=80. Then tick the checklist.",
+      "tr": "Planını kâğıt üstünde yap: bölümler, zor ölçüler ve döngüler. Sonra Sol Majör Menuet'in sağ elinin 1–8. ölçülerini çal: ♩=60'ta başla ve 5'er adımla ♩=80'e çık. Ardından kontrol listesini işaretle."
     },
     "hands": {
       "right": "3/4: D5:q G4:e A4:e B4:e C5:e | D5:q G4:q G4:q | E5:q C5:e D5:e E5:e F♯5:e | G5:q G4:q G4:q | C5:q D5:e C5:e B4:e A4:e | B4:q C5:e B4:e A4:e G4:e | F♯4:q G4:e A4:e B4:e G4:e | A4:h."

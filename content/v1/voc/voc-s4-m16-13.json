@@ -53,8 +53,8 @@
       "A5"
     ],
     "task": {
-      "en": "Listen to the sample, then improvise for 12 bars on 'doo' or 'la' at ♩=80, using only notes from the pool.",
-      "tr": "Örneği dinle, sonra yalnız havuzdaki notalarla 'du' ya da 'la' ile ♩=80'de 12 ölçü doğaçlama yap."
+      "en": "The sample gives you two notes to start from: 1, then 5. No click plays here: tap a steady beat, about ♩=80, and count four beats to a bar. Then improvise for 12 bars on 'doo' or 'la', using only notes from the pool.",
+      "tr": "Örnek sana başlangıç için iki nota verir: önce 1, sonra 5. Burada klik çalmaz: yaklaşık ♩=80'de düzenli bir vuruş tut ve her ölçüde dört vuruş say. Sonra yalnız havuzdaki notalarla, 'du' ya da 'la' ile 12 ölçü doğaçlama yap."
     },
     "tempo": {
       "open": 80,
@@ -99,8 +99,8 @@
         "tr": "Kontrol listesi: havuzun dışında bir nota."
       },
       "fix": {
-        "en": "The major mi slipped in, often over IV. Keep 3 flat; aim for ♭3 or 4 instead.",
-        "tr": "Majör mi karışmış, çoğu zaman IV üstünde. 3'ü bemol tut; yerine ♭3'ü ya da 4'ü hedefle."
+        "en": "The major mi slipped in, often over I. Keep 3 flat; aim for ♭3 or 4 instead.",
+        "tr": "Majör mi karışmış, çoğu zaman I üstünde. 3'ü bemol tut; yerine ♭3'ü ya da 4'ü hedefle."
       }
     },
     {

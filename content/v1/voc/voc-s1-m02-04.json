@@ -14,8 +14,8 @@
       "tr": "Bir oktav aralıklı iki nota aynı adı taşır ve neredeyse tek ses gibi kaynaşır. Biri yalnızca daha yüksektir."
     },
     {
-      "en": "Voices differ. Many people speak and sing about an octave apart, so a note you hear may lie outside your own octave.",
-      "tr": "Sesler farklıdır. Birçok kişi yaklaşık bir oktav arayla konuşur ve söyler; bu yüzden duyduğun bir nota kendi oktavının dışında kalabilir."
+      "en": "Voices differ. Two people's voices often lie about an octave apart, so a note you hear may lie outside your own octave.",
+      "tr": "Sesler farklıdır. İki kişinin sesi arasında çoğu zaman yaklaşık bir oktav vardır; bu yüzden duyduğun bir nota kendi oktavının dışında kalabilir."
     },
     {
       "en": "The octave does not matter here: find the same note where your voice is easy.",
@@ -81,8 +81,8 @@
         "tr": "Farklı nota, bir beşli uzakta."
       },
       "fix": {
-        "en": "A fifth also blends well and is easy to confuse with an octave. Replay the note, hum it, then slide slowly until it blends completely.",
-        "tr": "Beşli de iyi kaynaşır ve oktavla kolayca karışır. Notayı yeniden dinle, mırıldan, sonra tamamen kaynaşana kadar yavaşça kay."
+        "en": "A fifth is the distance from do up to sol. It also blends well and is easy to confuse with an octave. Replay the note, hum it, then slide slowly until it blends completely with the note in your head.",
+        "tr": "Beşli, do'dan yukarıdaki sol'e olan uzaklıktır. O da iyi kaynaşır ve oktavla kolayca karışır. Notayı yeniden dinle, mırıldan, sonra kafandaki notayla tamamen kaynaşana kadar yavaşça kay."
       }
     },
     {

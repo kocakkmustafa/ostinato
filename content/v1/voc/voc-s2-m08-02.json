@@ -61,8 +61,8 @@
   "commonErrors": [
     {
       "error": {
-        "en": "On the pitch line: the f hum goes sharp.",
-        "tr": "Perde çizgisinde: f mırıldanması tizleşiyor."
+        "en": "On the pitch line: the f hum goes sharp (a little too high).",
+        "tr": "Perde çizgisinde: f mırıldanması tizleşiyor (biraz fazla yüksek)."
       },
       "fix": {
         "en": "Start the strong hum from the soft one's note. Think “more sound”, not “higher”.",
@@ -82,8 +82,8 @@
     {
       "error": { "en": "The sound did not come through clearly.", "tr": "Ses net duyulmadı." },
       "fix": {
-        "en": "Keep the soft hum a clear tone, not a breath, and hold the phone at arm's length.",
-        "tr": "Hafif mırıldanmayı nefes değil, net bir ses olarak tut ve telefonu kol mesafesinde tut."
+        "en": "Keep the soft hum a clear tone, not a breath, and keep the phone at arm's length.",
+        "tr": "Hafif mırıldanman nefes değil, net bir ses olsun; telefonu da kol mesafesinde tut."
       }
     }
   ],

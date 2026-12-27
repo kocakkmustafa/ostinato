@@ -63,8 +63,8 @@
     {
       "error": { "en": "Correct, but early on the short eighth.", "tr": "Doğru, ama kısa sekizlikte erken." },
       "fix": {
-        "en": "The quarter is cut short. Hold it for two small counts, then sing the eighth on count 3.",
-        "tr": "Dörtlük kısalıyor. İki küçük sayı boyunca tut, sonra sekizliği 3. sayıda söyle."
+        "en": "The quarter is cut short. Hold it for two small counts, then sing the eighth on count 3, or on count 6 in the second big beat.",
+        "tr": "Dörtlük kısalıyor. İki küçük sayı boyunca tut, sonra sekizliği 3. sayıda, ikinci büyük vuruşta ise 6. sayıda söyle."
       }
     },
     {

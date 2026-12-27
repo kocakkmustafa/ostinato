@@ -74,8 +74,8 @@
   "prerequisites": [],
   "selfCheck": [
     {
-      "en": "Each pattern kept the same shape as it moved.",
-      "tr": "Her kalıp taşınırken aynı şekli korudu."
+      "en": "I heard the shape of each pattern move along the scale, and in pattern 2 I heard it turn downward in the third bar.",
+      "tr": "Her kalıbın şeklinin gam boyunca taşındığını duydum; 2. kalıbın üçüncü ölçüde aşağı döndüğünü de duydum."
     },
     {
       "en": "Every 3 stayed flat.",
@@ -93,7 +93,7 @@
   "commonErrors": [
     {
       "error": {
-        "en": "Different note, ♭3 a semitone high.",
+        "en": "Different note, ♭3 a half step high.",
         "tr": "Farklı nota: ♭3 yarım ses yüksek."
       },
       "fix": {

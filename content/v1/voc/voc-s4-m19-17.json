@@ -22,8 +22,8 @@
       "tr": "Yarım sesler si–do ve mi–fa'dır. Onları küçük tut; bu iki çift ezgiye rengini verir."
     },
     {
-      "en": "The tune is slow and calm. Give each note its full length, and let the long notes at the ends of phrases rest.",
-      "tr": "Ezgi yavaş ve sakindir. Her notaya tam süresini ver ve cümle sonlarındaki uzun notaların dinlenmesine izin ver."
+      "en": "The tune is slow and calm. Don't hurry the notes, and let the long notes at the ends of phrases rest. Take your breath from the end of a long note, so the next note starts on its beat, and breathe anywhere else you need to.",
+      "tr": "Ezgi yavaş ve sakindir. Notalarda acele etme ve cümle sonlarındaki uzun notaların dinlenmesine izin ver. Nefesini uzun notanın sonundan al ki sonraki nota vuruşunda başlasın; ihtiyaç duyduğun başka her yerde de nefes al."
     },
     {
       "en": "Before you start, sing la-ti-do-ti-la and mi-fa-mi slowly, and hear the small steps.",
@@ -78,8 +78,8 @@
       "tr": "si–do ve mi–fa yarım sesleri küçük kaldı."
     },
     {
-      "en": "The long notes rested for their full length.",
-      "tr": "Uzun notalar tam süreleri boyunca dinlendi."
+      "en": "The long notes rested, and the note after each breath started on its beat.",
+      "tr": "Uzun notalar dinlendi ve her nefesten sonraki nota vuruşunda başladı."
     },
     {
       "en": "My singing matched the reference at the slow tempo.",
@@ -93,7 +93,7 @@
   "commonErrors": [
     {
       "error": {
-        "en": "Different note, fa a semitone high.",
+        "en": "Different note, fa a half step high.",
         "tr": "Farklı nota: fa yarım ses yüksek."
       },
       "fix": {

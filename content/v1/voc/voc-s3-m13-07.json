@@ -38,8 +38,8 @@
     "measurement": ["M"],
     "engineSteps": ["A3", "A5"],
     "task": {
-      "en": "Scan the eight bars for 30 seconds. Hear do and the count-in, then sing all eight bars once with the click at ♩=70 without stopping. Sing in your own octave.",
-      "tr": "Sekiz ölçüye 30 saniye göz gezdir. Do'yu ve giriş sayımını dinle, sonra sekiz ölçünün hepsini ♩=70'te klikle durmadan bir kez söyle. Kendi oktavında söyle."
+      "en": "Scan the bars you can see for 30 seconds; the others come into view while you sing. Hear do and the count-in, then sing all eight bars once with the click at ♩=70 without stopping. Sing in your own octave.",
+      "tr": "Görebildiğin ölçülere 30 saniye göz gezdir; ötekiler sen söylerken görünür. Do'yu ve giriş sayımını dinle, sonra sekiz ölçünün hepsini ♩=70'te klikle durmadan bir kez söyle. Kendi oktavında söyle."
     },
     "sequence": "1-2-3-1 | 5:h 4:q 3:q | 2:q 3:e 4:e 5:q 3:q | 2:h hr | 3-4-5-6 | 5:q 3:q 4:q 2:q | 3:q 2:e 1:e 2:q 7,:q | 1:h. qr",
     "tempo": { "open": 70, "target": 70 },

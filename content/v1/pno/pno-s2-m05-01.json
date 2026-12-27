@@ -18,16 +18,16 @@
       "tr": "Sol el Sol konumunda 5–1. parmaklar Sol2 La2 Si2 Do3 Re3'ü kaplar."
     },
     {
-      "en": "Moving position means lifting the whole hand during a rest or a held note, not stretching one finger.",
-      "tr": "Konum değiştirmek bir parmağı germek değil, sus ya da tutulan nota sırasında bütün eli kaldırıp taşımaktır."
+      "en": "Moving position means lifting the whole hand during a rest or at the end of a held note, not stretching one finger.",
+      "tr": "Konum değiştirmek bir parmağı germek değil, sus sırasında ya da tutulan notanın sonunda bütün eli kaldırıp taşımaktır."
     },
     {
-      "en": "G A B C D is the G major pentascale. It uses only white keys and has the same pattern as C D E F G: whole, whole, half, whole.",
-      "tr": "Sol La Si Do Re, Sol majör pentaskalıdır. Yalnız beyaz tuş kullanır ve Do Re Mi Fa Sol ile aynı kalıba sahiptir: tam, tam, yarım, tam."
+      "en": "G A B C D is the G major pentascale. It uses only white keys and has the same pattern of steps as C D E F G: whole, whole, half, whole. A half step is one semitone; a whole step is two.",
+      "tr": "Sol La Si Do Re, Sol majör pentaskalıdır. Yalnız beyaz tuş kullanır ve adımları Do Re Mi Fa Sol ile aynı kalıptadır: tam, tam, yarım, tam. Buradaki \"yarım\" bir yarım ses, \"tam\" iki yarım sestir."
     },
     {
-      "en": "G major uses F♯; when a melody meets F, play the black key F♯ unless a natural is written. F♯ lies outside these five notes; you will use it later.",
-      "tr": "Sol majör Fa♯ kullanır; melodide Fa gelirse natürel yazmadıkça siyah tuş Fa♯'yi çal. Fa♯ bu beş notanın dışındadır; onu ileride kullanacaksın."
+      "en": "G major uses F♯; when a melody meets F, play the black key F♯ unless a natural sign ♮ is written, which means the white key F. F♯ lies outside these five notes; you will use it later.",
+      "tr": "Sol majör Fa♯ kullanır; melodide Fa gelirse siyah tuş Fa♯'yi çal. Yalnız natürel işareti ♮ yazılıysa beyaz tuş Fa'yı çalarsın. Fa♯ bu beş notanın dışındadır; onu ileride kullanacaksın."
     }
   ],
   "referenceAudio": {

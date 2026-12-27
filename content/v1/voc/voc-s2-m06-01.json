@@ -26,8 +26,8 @@
       "tr": "Aralık yukarı ya da aşağı gidebilir. Mi'den do'ya inmek de üçlüdür."
     },
     {
-      "en": "The number is only the first part of the name. Seconds and thirds come in major and minor sizes; the fourths, fifths and octaves you sing here are called perfect. This module sings each of these except the minor second.",
-      "tr": "Numara adın yalnız ilk parçasıdır. İkili ve üçlülerin büyük ve küçük boyları vardır; burada söylediğin dörtlü, beşli ve oktava tam denir. Bu modül, küçük ikili dışında her birini söyletir."
+      "en": "The number is only the first part of the name. Seconds and thirds come in major and minor sizes; the fourths, fifths and octaves you sing here are called perfect. This module has a lesson for each of these except the minor second.",
+      "tr": "Numara adın yalnız ilk parçasıdır. İkili ve üçlülerin büyük ve küçük boyları vardır; burada söylediğin dörtlü, beşli ve oktava tam denir. Bu modülde, küçük ikili dışında her biri için bir ders vardır."
     }
   ],
   "referenceAudio": {
@@ -45,8 +45,8 @@
       "A0"
     ],
     "task": {
-      "en": "Six questions. Some show two degrees on screen, some play two notes. Choose the interval number (second, third, fourth, fifth or octave), or say whether it is a step or a skip. If your answer differs, “your answer” and “expected” appear side by side; listen to both.",
-      "tr": "Altı soru. Bazıları ekranda iki derece gösterir, bazıları iki nota çalar. Aralığın numarasını seç (ikili, üçlü, dörtlü, beşli ya da oktav) ya da basamak mı atlama mı olduğunu söyle. Cevabın farklıysa ekranda “senin cevabın” ve “beklenen” yan yana çıkar; ikisini de dinle."
+      "en": "Six questions. Some show two degrees on screen, some play two notes. When you only hear the notes, start on the lower one, hum up the scale step by step to the upper one and count both ends. If the upper note is a little lower than your last step, count that step too: it is the minor size. Choose the interval number (second, third, fourth, fifth or octave), or say whether it is a step or a skip. If your answer differs, “your answer” and “expected” appear side by side; listen to both.",
+      "tr": "Altı soru. Bazıları ekranda iki derece gösterir, bazıları iki nota çalar. Notaları yalnız duyuyorsan alttakinden başla, gamı basamak basamak mırıldanarak üsttekine çık ve iki ucu da say. Üstteki nota son basamağından biraz alçaksa o basamağı da say: bu, aralığın küçük boyudur. Aralığın numarasını seç (ikili, üçlü, dörtlü, beşli ya da oktav) ya da basamak mı atlama mı olduğunu söyle. Cevabın farklıysa ekranda “senin cevabın” ve “beklenen” yan yana çıkar; ikisini de dinle."
     },
     "pass": {
       "levelDefault": true,

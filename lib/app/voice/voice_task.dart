@@ -225,10 +225,7 @@ final class VoiceTask {
 
   /// Quarter notes in one beat of the shown tempo: these lessons count dotted
   /// quarters (`♩.=50`).
-  double get pulse =>
-      const {'voc-s2-m07-06', 'voc-s3-m12-09', 'voc-s4-m18-11'}.contains(_tune)
-      ? 1.5
-      : 1;
+  double get pulse => (part?.piece ?? lesson).countsDottedQuarters ? 1.5 : 1;
 
   /// The lesson gives a tempo, so its line has a click.
   bool get hasClick =>

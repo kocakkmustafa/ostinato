@@ -53,8 +53,8 @@
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "At least 6 of 8 notes with a median within 25 cents (octave-folded).",
-        "tr": "8 notanın en az 6'sında medyan sapma 25 cent ya da altında (oktav katlanmış)."
+        "en": "At least 6 of 8 notes with a middle value within 25 cents (octave-folded).",
+        "tr": "8 notanın en az 6'sında ortanca değer 25 cent içinde (oktav katlanmış)."
       }
     }
   },

@@ -46,8 +46,8 @@
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "Every repeated note is heard as its own onset, with Level 3 pitch and timing accuracy.",
-        "tr": "Her tekrarlanan nota kendi atağıyla duyulur; Seviye 3 perde ve zamanlama ölçütü sağlanır."
+        "en": "Every repeated note is heard with its own clear start, with Level 3 pitch and timing accuracy.",
+        "tr": "Her tekrarlanan nota kendi net başlangıcıyla duyulur; Seviye 3 perde ve zamanlama ölçütü sağlanır."
       }
     }
   },

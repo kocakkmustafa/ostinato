@@ -91,7 +91,7 @@
   "commonErrors": [
     {
       "error": {
-        "en": "Different note, the round a semitone low: it stayed in the old key.",
+        "en": "Different note, the round a half step low: it stayed in the old key.",
         "tr": "Farklı nota, tur yarım ses alçak: eski tonda kaldı."
       },
       "fix": {

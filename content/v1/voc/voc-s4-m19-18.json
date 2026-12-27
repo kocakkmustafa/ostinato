@@ -45,8 +45,8 @@
       "A0"
     ],
     "task": {
-      "en": "Pick one piece from this module. Walk through the routine three times: take your stance and distance, set your eye line, breathe once and sing the first phrase, then hold still at its end. Tick each item on the checklist.",
-      "tr": "Bu modülden bir parça seç. Rutini üç kez uygula: duruşunu ve mesafeni al, bakışını ayarla, bir kez nefes al ve ilk cümleyi söyle, sonra cümlenin sonunda kıpırdamadan dur. Kontrol listesindeki her maddeyi işaretle."
+      "en": "Pick one piece from this module. If you are alone, imagine your listeners in the room. Walk through the routine three times: take your stance and distance, set your eye line, breathe once and sing the first phrase, then hold still at its end. Tick each item on the checklist.",
+      "tr": "Bu modülden bir parça seç. Yalnızsan dinleyicilerini odada hayal et. Rutini üç kez uygula: duruşunu ve mesafeni al, bakışını ayarla, bir kez nefes al ve ilk cümleyi söyle, sonra cümlenin sonunda kıpırdamadan dur. Kontrol listesindeki her maddeyi işaretle."
     },
     "pass": {
       "levelDefault": false,

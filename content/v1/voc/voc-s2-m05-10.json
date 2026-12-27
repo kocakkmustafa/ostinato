@@ -56,7 +56,7 @@
   "commonErrors": [
     {
       "error": {
-        "en": "Different note, the top do a semitone low.",
+        "en": "Different note, the top do a half step low.",
         "tr": "Farklı nota: üst do yarım ses alçak."
       },
       "fix": {

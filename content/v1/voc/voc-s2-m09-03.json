@@ -19,12 +19,12 @@
       "tr": "Son notaya dikkat et. Do'ya, eve mi dönüyor, yoksa re ya da sol gibi açık bir yerde mi duruyor?"
     },
     {
-      "en": "Wait until the motif ends, then sing all four notes on 'la' or in solfège, in time with the moving line.",
-      "tr": "Motif bitene kadar bekle, sonra dört notanın hepsini ilerleyen çizgiyle birlikte 'la' ile ya da solfejle söyle."
+      "en": "Wait until the motif ends, then sing all four notes on 'la' or in solfège, in time with the line that moves on the screen.",
+      "tr": "Motif bitene kadar bekle, sonra dört notanın hepsini ekranda ilerleyen çizgiyle birlikte 'la' ile ya da solfejle söyle."
     },
     {
-      "en": "Sing in your own octave. The app compares your notes octave-folded.",
-      "tr": "Kendi oktavında söyle. Uygulama notalarını oktav katlanmış olarak karşılaştırır."
+      "en": "Sing in your own octave. The same note in any octave counts.",
+      "tr": "Kendi oktavında söyle. Aynı nota hangi oktavda olursa olsun sayılır."
     }
   ],
   "referenceAudio": {

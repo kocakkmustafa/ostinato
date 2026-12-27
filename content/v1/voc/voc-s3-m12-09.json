@@ -14,8 +14,8 @@
       "tr": "Greensleeves 16. yüzyıldan geleneksel bir İngiliz ezgisidir. Yalnız ezgiyi “la” ile söylersin."
     },
     {
-      "en": "It is in 6/8: two big beats per bar, each a dotted quarter. A long-short rocking, quarter then eighth, runs through the tune.",
-      "tr": "Parça 6/8'liktir: ölçüde iki büyük vuruş, her biri noktalı dörtlük. Ezgi boyunca uzun-kısa bir salınım sürer: dörtlük, sonra sekizlik."
+      "en": "It is in 6/8: two big beats per bar, each a dotted quarter. A long-short rocking, quarter then eighth, runs through the tune. Many big beats have three notes instead, long, very short, short: a dotted eighth, a sixteenth and an eighth. The third note falls on small count 3 or 6; the very short one comes just before it.",
+      "tr": "Parça 6/8'liktir: ölçüde iki büyük vuruş, her biri noktalı dörtlük. Ezgi boyunca uzun-kısa bir salınım sürer: dörtlük, sonra sekizlik. Birçok büyük vuruşta ise üç nota vardır; uzun, çok kısa, kısa: noktalı sekizlik, onaltılık ve sekizlik. Üçüncü nota 3. ya da 6. küçük sayıya düşer; çok kısa olan ondan hemen önce gelir."
     },
     {
       "en": "The melody starts with one pickup note, 1, before bar 1. Bars 1–8 are the verse; bars 9–16 are the refrain, which starts high on ♭7.",
@@ -26,8 +26,8 @@
       "tr": "İki nota çiftine kulak ver: ♭7 ve 7, ♭6 ve 6. 3. ölçü 1'in hemen altına, alttaki 7'ye iner; 9. ölçü ♭7'den başlayıp 6'dan geçerek iner."
     },
     {
-      "en": "The tune covers more than an octave, from low 5 to ♭7. The app places it in your comfortable range. If a phrase goes too high, leave it out or sing the whole phrase an octave lower.",
-      "tr": "Ezgi alttaki 5'ten ♭7'ye, bir oktavdan geniş bir alan tutar. Uygulama onu rahat menziline yerleştirir. Bir cümle fazla tizleşiyorsa onu atla ya da cümlenin tamamını bir oktav pes söyle."
+      "en": "The tune covers more than an octave, from low 5 to ♭7. The app places it in your comfortable range. If a note or a phrase goes too high, leave it out. Bars 9 and 13 are the highest; you can also sing just that bar an octave lower.",
+      "tr": "Ezgi alttaki 5'ten ♭7'ye, bir oktavdan geniş bir alan tutar. Uygulama onu rahat menziline yerleştirir. Bir nota ya da cümle fazla tizleşiyorsa onu atla. En tiz yerler 9. ve 13. ölçülerdir; istersen yalnız o ölçüyü bir oktav pes söyle."
     }
   ],
   "referenceAudio": {
@@ -89,12 +89,12 @@
   "commonErrors": [
     {
       "error": {
-        "en": "Different note, low 7 a semitone low.",
+        "en": "Different note, low 7 a half step low.",
         "tr": "Farklı nota: alttaki 7 yarım ses alçak."
       },
       "fix": {
-        "en": "Here the melody uses 7, not ♭7: a half step below 1. Lean it close to 1.",
-        "tr": "Burada ezgi ♭7'yi değil 7'yi kullanır; 1'in yarım ses altı. Onu 1'e yakın yasla."
+        "en": "In bars 3, 4, 7, 11, 12 and 15 the low note is 7, not ♭7: a half step below 1. Lean it close to 1. In bars 2, 6, 10 and 14 it stays ♭7.",
+        "tr": "3., 4., 7., 11., 12. ve 15. ölçülerde alttaki nota ♭7 değil 7'dir: 1'in yarım ses altı. Onu 1'e yakın yasla. 2., 6., 10. ve 14. ölçülerde ♭7 olarak kalır."
       }
     },
     {

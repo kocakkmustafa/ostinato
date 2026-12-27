@@ -79,7 +79,7 @@
   "commonErrors": [
     {
       "error": {
-        "en": "Different note, P4 a semitone low in bar 2.",
+        "en": "Different note, P4 a half step low in bar 2.",
         "tr": "Farklı nota: 2. ölçüde T4 yarım ses alçak."
       },
       "fix": {

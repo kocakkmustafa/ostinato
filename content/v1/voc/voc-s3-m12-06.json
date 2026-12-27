@@ -79,12 +79,12 @@
   "commonErrors": [
     {
       "error": {
-        "en": "Different note, M6 a semitone low on the way up.",
+        "en": "Different note, M6 a half step low on the way up.",
         "tr": "Farklı nota: çıkışta B6 yarım ses alçak."
       },
       "fix": {
-        "en": "That is a minor sixth. Aim la brighter: just a minor third below the top do.",
-        "tr": "Bu küçük altılı olur. La'yı daha parlak hedefle: üst do'nun yalnız küçük üçlü altı."
+        "en": "That is a minor sixth. Sing la a half step higher: just a minor third below the top do.",
+        "tr": "Bu küçük altılı olur. La'yı yarım ses daha yüksek söyle: üst do'nun yalnız küçük üçlü altı."
       }
     },
     {
