@@ -291,12 +291,8 @@ class _LessonRow extends StatelessWidget {
               ),
               if (firstSentence.isNotEmpty) ...<Widget>[
                 const SizedBox(height: OstinatoSpace.smMinus),
-                RichText(
-                  text: TextSpan(
-                    style: hankenText(
-                      size: OstinatoType.captionPlus,
-                      color: OstinatoPalette.of(context).textMuted,
-                    ),
+                Text.rich(
+                  TextSpan(
                     children: <InlineSpan>[
                       TextSpan(text: '$firstSentence '),
                       TextSpan(
@@ -305,12 +301,13 @@ class _LessonRow extends StatelessWidget {
                           'Read why ›',
                           'Nedenini oku ›',
                         ),
-                        style: hankenText(
-                          size: OstinatoType.captionPlus,
-                          color: hue.ink,
-                        ),
+                        style: TextStyle(color: hue.ink),
                       ),
                     ],
+                  ),
+                  style: hankenText(
+                    size: OstinatoType.captionPlus,
+                    color: OstinatoPalette.of(context).textMuted,
                   ),
                 ),
               ],
