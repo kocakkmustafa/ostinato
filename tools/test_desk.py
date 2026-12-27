@@ -572,7 +572,7 @@ IOS27 = ("2026-12-27 03:24:35.365 Runner[14420:13869491] Warning: Unable to crea
 
 
 def device_path(udid):
-    return f"/Users/desk/Library/Developer/CoreSimulator/Devices/{udid}/data/Containers/Bundle/Application/1/Runner.app/Runner"
+    return f"/private/var/CoreSimulator/Devices/{udid}/data/Containers/Bundle/Application/1/Runner.app/Runner"
 
 
 class SystemLogTest(unittest.TestCase):
