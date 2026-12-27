@@ -239,8 +239,7 @@ HearingHint practiceSetupCardHint(
   HearingHint? shown,
 }) {
   final inLine = c.hearing.loudestInLineDb;
-  if (shown != null &&
-      (shown == HearingHint.micSilent) == isSilence(inLine)) {
+  if (shown != null && (shown == HearingHint.micSilent) == isSilence(inLine)) {
     return shown;
   }
   final route = c.inputRoute;
