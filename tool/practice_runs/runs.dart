@@ -72,12 +72,14 @@ class PracticeRuns {
   }
 
   /// The page's own button, so the way through the permission is the real one.
-  Future<void> _press(String key) async {
+  /// Only under [page]: the home it covers is a practice page as well, with
+  /// a button of the same key.
+  Future<void> _press(GlobalKey page, String key) async {
     VoidCallback? press;
     await _until(
       () {
         final at = elementUnder(
-          WidgetsBinding.instance.rootElement,
+          page.currentContext as Element?,
           (e) => e.widget.key == Key(key),
         );
         press = switch (at?.widget) {
@@ -125,11 +127,13 @@ class PracticeRuns {
   Future<void> run(NavigatorState navigator) async {
     _say({'k': 'microphone', 'madeUp': madeUpMicrophone});
     final lesson = (await V1CourseCatalog.load()).lesson(runsLessonId)!;
+    final page = GlobalKey();
     PracticeSessionController? made;
     // ignore: unawaited_futures, the page stays
     navigator.push(
       MaterialPageRoute<void>(
         builder: (_) => PracticeLoopScreen(
+          key: page,
           lesson: lesson.lesson,
           progress: _NoProgress(),
           tuningCardSeen: true,
@@ -143,14 +147,14 @@ class PracticeRuns {
     await wait(const Duration(seconds: 2));
     c.loopBars = (first: 0, last: c.score.barCount - 1);
     for (var n = 1; n <= count; n++) {
-      await _press('practice-start');
+      await _press(page, 'practice-start');
       _say({'k': 'run', 'n': n, ...await _hold(c)});
       await c.stopForSetup();
       await wait(const Duration(seconds: 3));
       // A run that failed keeps its phase; the page offers Start again.
     }
 
-    await _press('practice-start');
+    await _press(page, 'practice-start');
     await _started(c);
     await wait(const Duration(seconds: 10));
     // The desk script takes the app away for ten seconds at this line.
@@ -170,7 +174,7 @@ class PracticeRuns {
     // Time enough to start by itself, which it must not do.
     await wait(const Duration(seconds: 5));
     _say({'k': 'back', 'phase': c.phase.name, 'why': c.failure});
-    if (c.phase == PracticePhase.paused) await _press('practice-resume');
+    if (c.phase == PracticePhase.paused) await _press(page, 'practice-resume');
     _say({'k': 'on', ...await _hold(c)});
     await c.stopForSetup();
     _say({'k': 'end'});
