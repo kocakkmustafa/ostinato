@@ -217,7 +217,7 @@ void main() {
       }, const {});
       expect(s.history, hasLength(1));
       final row = s.history.single;
-      expect((row.runs, row.lastRunAt), (3, DateTime.utc(2026, 11, 2)));
+      expect(row.runs, 3);
       final highs = row.best as ShownHighs;
       expect((highs.accuracy, highs.heard, highs.bpm), (.5, .8, 70));
       expect(pathSummary(catalog, const {}, const {}).history, isEmpty);

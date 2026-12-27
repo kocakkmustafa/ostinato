@@ -60,7 +60,7 @@ void main() {
       expect((realBpm - 73).abs() / 73, lessThan(3e-5));
     });
 
-    test('accent on the bar, count-in of one or two bars', () {
+    test('count-in of one or two bars', () {
       final plan = MetronomePlan(
         bpm: 90,
         sampleRate: 48000,
@@ -68,10 +68,6 @@ void main() {
         countInBars: 2,
       );
       expect(plan.countInBeats, 6);
-      expect(
-        [for (var b = 0; b < 7; b++) plan.isAccent(b)],
-        [true, false, false, true, false, false, true],
-      );
     });
 
     test('rejects unsupported rates, tempos and count-ins', () {
@@ -117,23 +113,33 @@ void main() {
   });
 
   group('ClickTrackRenderer', () {
-    test('every click starts exactly on its beat frame', () {
-      const rate = 44100;
-      final plan = MetronomePlan(bpm: 97, sampleRate: rate);
-      final clicks = MetronomeClicks.forSampleRate(rate);
-      final track = ClickTrackRenderer(plan, clicks).render(0, rate * 6);
-      for (var beat = 0; plan.clickFrame(beat) < track.length - 2000; beat++) {
-        final at = plan.clickFrame(beat);
-        final click = plan.isAccent(beat) ? clicks.accent : clicks.beat;
-        expect(track[at], 0, reason: 'beat $beat frame 0');
-        for (var k = 1; k < 40; k++) {
-          expect(track[at + k], click[k], reason: 'beat $beat +$k');
+    for (final beats in [3, 4]) {
+      test('every click on its beat frame, accent on one, $beats beats', () {
+        const rate = 44100;
+        final plan = MetronomePlan(
+          bpm: 97,
+          sampleRate: rate,
+          beatsPerBar: beats,
+        );
+        final clicks = MetronomeClicks.forSampleRate(rate);
+        final track = ClickTrackRenderer(plan, clicks).render(0, rate * 6);
+        for (
+          var beat = 0;
+          plan.clickFrame(beat) < track.length - 2000;
+          beat++
+        ) {
+          final at = plan.clickFrame(beat);
+          final click = beat % beats == 0 ? clicks.accent : clicks.beat;
+          expect(track[at], 0, reason: 'beat $beat frame 0');
+          for (var k = 1; k < 40; k++) {
+            expect(track[at + k], click[k], reason: 'beat $beat +$k');
+          }
+          if (at > 0) {
+            expect(track[at - 1], 0, reason: 'silence before beat $beat');
+          }
         }
-        if (at > 0) {
-          expect(track[at - 1], 0, reason: 'silence before beat $beat');
-        }
-      }
-    });
+      });
+    }
 
     test('rendering in blocks equals rendering at once', () {
       const rate = 48000;

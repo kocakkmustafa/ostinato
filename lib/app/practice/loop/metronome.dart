@@ -90,8 +90,6 @@ final class MetronomePlan {
 
   /// Stream frame where beat [beat] (0 = first count-in click) starts.
   int clickFrame(int beat) => beat * framesPerBeat;
-
-  bool isAccent(int beat) => beat % beatsPerBar == 0;
 }
 
 /// The two click shapes. Both are short, enveloped 6 kHz bursts (no DC step,

@@ -66,9 +66,11 @@ final class PianoKeyResult {
     ),
   );
 
-  /// Of the strikes in which every key was there.
-  ({int right, int judged})? get together =>
-      _of(report.strikes.map((s) => s.together));
+  /// Of all strikes with more than one key. One with a key missing was not
+  /// pressed together; the judge itself says nothing about it.
+  ({int right, int judged})? get together => _of(
+    report.strikes.where((s) => s.notes > 1).map((s) => s.together ?? false),
+  );
 
   /// O2-166: whether this run passes a part of a level test. Notes: the share of
   /// the level, or the count the lesson names for keys looked for one by one;
