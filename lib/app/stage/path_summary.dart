@@ -104,12 +104,10 @@ final class PathHistoryRow {
     required this.lessonId,
     required this.runs,
     required this.best,
-    required this.lastRunAt,
   });
   final String lessonId;
   final int runs;
   final ShownBest best;
-  final DateTime? lastRunAt;
 }
 
 /// Ear-training results: their own section, never added to the instrument.
@@ -195,12 +193,7 @@ PathSummary pathSummary(
     final r = records[l.id];
     if (r == null || r.runs <= 0) continue;
     history.add(
-      PathHistoryRow(
-        lessonId: l.id,
-        runs: r.runs,
-        best: ShownBest.of(r),
-        lastRunAt: r.lastRunAt,
-      ),
+      PathHistoryRow(lessonId: l.id, runs: r.runs, best: ShownBest.of(r)),
     );
   }
   var earLessons = 0, earRuns = 0;
