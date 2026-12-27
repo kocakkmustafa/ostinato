@@ -190,8 +190,10 @@ final class AudioInputController implements AudioSource {
   int get bufferedSampleCountForTest => _ring.length;
   AudioCaptureCloseState get captureCloseState => _closeState;
 
-  /// The microphone is open for the current attempt.
-  bool get capturing => _running;
+  /// This attempt was closed by a page on top or another account, with the app
+  /// in front. Leaving the app is not that: it is told as [AudioStopped].
+  bool get contextLost => _contextLost;
+  bool _contextLost = false;
   bool get captureGateReady =>
       _closeState.isClear &&
       _audioCloseLatch == null &&
@@ -498,7 +500,7 @@ final class AudioInputController implements AudioSource {
     _sessionMode = sessionMode;
     final epoch = ++_epoch;
     _starting = true;
-    _heard = false;
+    _heard = _contextLost = false;
     _route = AudioRoute.unknown;
     _lifecycle = AudioLifecycleObserver(
       onBackground: () => _stopAfterLifecycle(),
@@ -644,6 +646,7 @@ final class AudioInputController implements AudioSource {
     final waiting = _starting || (_running && !_heard);
     final state = WidgetsBinding.instance.lifecycleState;
     final inFront = state == null || state == AppLifecycleState.resumed;
+    _contextLost = inFront;
     unawaited(_stop(announce: !inFront).catchError((Object _) {}));
     if (waiting && inFront) {
       _emit(const AudioSetupFailed('capture_context_stale'));

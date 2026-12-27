@@ -855,6 +855,23 @@ void main() {
     expect(find.textContaining(notOpened), findsOneWidget);
   });
 
+  _case('practice: the shade drawn at that moment is a pause, not a failure', (
+    tester,
+  ) async {
+    final phone = await _open(tester, _practice);
+    phone.closeTime = const Duration(milliseconds: 500);
+    await _tap(tester, 'practice-start');
+    await tester.pump(const Duration(milliseconds: 200));
+    await phone.play(silentMs: 100, loudMs: 0);
+    expect(find.text(opening), findsOneWidget);
+    phone.loseForeground();
+    await tester.pump(const Duration(milliseconds: 100));
+    phone.regainForeground();
+    await _settle(tester);
+    expect(find.textContaining(notOpened), findsNothing);
+    expect(find.byKey(const Key('practice-resume')), findsOneWidget);
+  });
+
   _case('practice: a microphone that opens and never sends a sound ends the '
       'start', (tester) async {
     final phone = await _open(tester, _practice);

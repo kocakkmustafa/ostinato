@@ -533,7 +533,7 @@ final class PracticeSessionController extends ChangeNotifier {
     }
     if (epoch != _runEpoch || !running) return;
     // Closed meanwhile (a page on top): no line may run without a microphone.
-    if (!audio.capturing) return _fail('capture_context_stale');
+    if (audio.contextLost) return _fail('capture_context_stale');
     final latency = _routeLatency;
     final now = _clock.nowUs(_localUs()) ?? 0;
     // Calibration applies only to an audible click stream: a silent grid
