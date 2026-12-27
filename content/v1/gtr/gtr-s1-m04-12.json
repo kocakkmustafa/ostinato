@@ -86,8 +86,8 @@
     }
   ],
   "adaptation": {
-    "en": "Name only Em and Am first, then add D.",
-    "tr": "Önce yalnız Em ve Am'yi adlandır, sonra D'yi ekle."
+    "en": "Before the questions, look at Em and Am only and say how many dots each has and on which strings. Then add D.",
+    "tr": "Sorulardan önce yalnız Em ve Am'ye bak; her birinde kaç nokta olduğunu ve noktaların hangi tellerde durduğunu söyle. Sonra D'yi ekle."
   },
   "minutes": 5,
   "expertPending": true

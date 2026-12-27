@@ -7,12 +7,12 @@
   },
   "explanation": [
     {
-      "en": "For this checkpoint, choose an eight-bar line in first position that you have not played or heard.",
-      "tr": "Bu geçiş dersi için birinci pozisyonda, çalmadığın ve duymadığın sekiz ölçülük bir dizi seç."
+      "en": "For this checkpoint, choose an eight-bar line in first position that you have not played or heard, for example from a beginner's guitar book with staff notation.",
+      "tr": "Bu geçiş dersi için birinci pozisyonda, çalmadığın ve duymadığın sekiz ölçülük bir dizi seç; örneğin porteyle yazılmış bir başlangıç gitar kitabından."
     },
     {
-      "en": "The line can be in C, G or D major or A minor, in 4/4 or 3/4. It can use quarters, eighths, half and dotted notes, rests and accidentals.",
-      "tr": "Dizi Do, Sol ya da Re majörde veya La minörde, 4/4 ya da 3/4'te olabilir. Dörtlük, sekizlik, ikilik, noktalı nota, sus ve değiştirici işaret içerebilir."
+      "en": "The line can be in C major or A minor (no sharps in the key signature), G major (one sharp) or D major (two sharps), in 4/4 or 3/4. It can use quarters, eighths, half and dotted notes, rests and accidentals.",
+      "tr": "Dizi Do majörde ya da La minörde (donanımda diyez yok), Sol majörde (bir diyez) ya da Re majörde (iki diyez), 4/4 ya da 3/4'te olabilir. Dörtlük, sekizlik, ikilik, noktalı nota, sus ve değiştirici işaret içerebilir."
     },
     {
       "en": "Use the strategy: scan for 30 seconds, count one bar in, and play once without stopping.",
@@ -60,21 +60,21 @@
     {
       "error": { "en": "Correct note, but late.", "tr": "Doğru nota, ama geç." },
       "fix": {
-        "en": "Keep going after a slip. Look one bar ahead, not at your hand.",
-        "tr": "Bir hatadan sonra devam et. Eline değil, bir ölçü ileriye bak."
+        "en": "Keep going after a slip. Look one beat ahead, not at your hand.",
+        "tr": "Bir hatadan sonra devam et. Eline değil, bir vuruş ileriye bak."
       }
     },
     {
-      "error": { "en": "The sound did not come through clearly.", "tr": "Ses net duyulmadı." },
+      "error": { "en": "Checklist: some notes buzz or sound weak.", "tr": "Kontrol listesi: bazı notalar vızıldıyor ya da zayıf duyuluyor." },
       "fix": {
-        "en": "Find a quieter spot, keep the phone close and use headphones for the click.",
-        "tr": "Daha sessiz bir yer bul, telefonu yakın tut ve klik için kulaklık kullan."
+        "en": "Press just behind the fret with a curved finger and pluck each note a little firmer.",
+        "tr": "Kıvrık bir parmakla perdenin hemen arkasına bas ve her notayı biraz daha güçlü çek."
       }
     }
   ],
   "adaptation": {
-    "en": "If it did not pass, read new lines in the sight-reading strategy lesson at ♩=60, then retake at ♩=66.",
-    "tr": "Geçmediyse deşifre stratejisi dersinde yeni dizileri ♩=60'ta oku, sonra ♩=66'da yeniden dene."
+    "en": "If you stopped, lost the beat or missed several notes, read new lines in the sight-reading strategy lesson at ♩=60. Then try again with a new line at ♩=66.",
+    "tr": "Durduysan, vuruşu kaybettiysen ya da birkaç nota kaçırdıysan deşifre stratejisi dersinde yeni dizileri ♩=60'ta oku. Sonra yeni bir diziyle ♩=66'da yeniden dene."
   },
   "minutes": 15,
   "expertPending": true

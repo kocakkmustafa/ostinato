@@ -80,8 +80,8 @@
     }
   ],
   "adaptation": {
-    "en": "Work on frets 0 to 7 only, then add frets 8 to 12 in a later session.",
-    "tr": "Yalnız 0–7. perdeleri çalış; 8–12. perdeleri sonraki oturumda ekle."
+    "en": "Before the questions, find and name the notes on frets 0 to 7 of string 5 on your guitar. Then do the same on frets 8 to 12.",
+    "tr": "Sorulardan önce gitarında 5. telin 0–7. perdelerindeki notaları bul ve adlarını söyle. Sonra aynısını 8–12. perdelerde yap."
   },
   "minutes": 12,
   "expertPending": true

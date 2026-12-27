@@ -59,8 +59,8 @@
     {
       "error": { "en": "Different chord: string 1 not heard.", "tr": "Farklı akor: 1. tel duyulmadı." },
       "fix": {
-        "en": "Finger 2 is flat on string 1. Bring the thumb lower behind the neck so the fingertip stands up.",
-        "tr": "2. parmak 1. telin üstünde yatık. Parmak ucu dik dursun diye başparmağı sapın arkasında aşağı indir."
+        "en": "Finger 3 on string 2 may be leaning on string 1, or finger 2 is too far from the fret. Bring the thumb lower behind the neck so the fingertips stand up, and press finger 2 just behind the fret.",
+        "tr": "2. teldeki 3. parmak 1. tele yaslanıyor olabilir ya da 2. parmak perdeden uzaktır. Parmak uçları dik dursun diye başparmağı sapın arkasında aşağı indir ve 2. parmağı perdenin hemen arkasına bas."
       }
     }
   ],

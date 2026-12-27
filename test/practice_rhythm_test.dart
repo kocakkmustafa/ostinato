@@ -197,7 +197,10 @@ void main() {
       expect(c.onTimeMs, 90);
       expect(c.minAccuracy, .75);
       expect(c.tempoGate, TempoGate.targetOnly, reason: 'M! checkpoint');
-      expect(c.customText!.en, contains('Median timing deviation'));
+      expect(
+        c.customText!.en,
+        contains('The middle value of your timing differences'),
+      );
       final s2 = bundled('gtr-s2-m06-02');
       final c2 = PassCriteria.forLesson(
         s2,
@@ -490,7 +493,10 @@ void main() {
         '57%',
       );
       expect(find.text('On time ≥ 75% (within ±90 ms)'), findsOneWidget);
-      expect(find.textContaining('Median timing deviation'), findsOneWidget);
+      expect(
+        find.textContaining('The middle value of your timing differences'),
+        findsOneWidget,
+      );
       expect(find.textContaining('beats I could hear'), findsOneWidget);
       expect(find.byKey(const Key('result-relative-timing')), findsOneWidget);
       expect(find.text('12 ms · relative'), findsOneWidget);

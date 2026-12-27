@@ -39,8 +39,8 @@
     "measurement": ["M"],
     "engineSteps": ["A2"],
     "task": {
-      "en": "Play the warm-up for 3 minutes at ♩=50: fingers 1-2-3-4 on frets 1 to 4 of string 1, then 4-3-2-1 back down. Stop at once if anything hurts.",
-      "tr": "Isınmayı ♩=50'de 3 dakika çal: 1. telde 1–4. perdelerde 1-2-3-4 parmaklar, sonra 4-3-2-1 geri iniş. Bir yerin ağrırsa hemen dur."
+      "en": "Play the warm-up for 3 minutes at ♩=50, which means 50 clicks a minute. Play one note per click: fingers 1-2-3-4 on frets 1 to 4 of string 1, then 4-3-2-1 back down. Repeat until the time is up. Stop at once if anything hurts.",
+      "tr": "Isınmayı ♩=50'de 3 dakika çal; bu, dakikada 50 klik demektir. Her klikte bir nota çal: 1. telde 1–4. perdelerde 1-2-3-4 parmaklar, sonra 4-3-2-1 geri iniş. Süre dolana kadar tekrarla. Bir yerin ağrırsa hemen dur."
     },
     "sequence": "F4 F♯4 G4 G♯4 | G♯4 G4 F♯4 F4",
     "tempo": { "open": 50, "target": 50 },

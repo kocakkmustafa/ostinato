@@ -15,8 +15,8 @@
       "tr": "G: 3-2-0-0-3-3. 2. parmak 6. telde, 1. parmak 5. telde."
     },
     {
-      "en": "Cadd9: x-3-2-0-3-3. Move fingers 2 and 1 one string toward the floor. Do not play string 6.",
-      "tr": "Cadd9: x-3-2-0-3-3. 2. ve 1. parmağı birer tel yere doğru taşı. 6. teli çalma."
+      "en": "Cadd9: x-3-2-0-3-3. It is C with an added D. Move fingers 2 and 1 one string toward the floor. Do not play string 6.",
+      "tr": "Cadd9: x-3-2-0-3-3. Bu, Re eklenmiş C'dir. 2. ve 1. parmağı birer tel yere doğru taşı. 6. teli çalma."
     },
     {
       "en": "Dsus4: x-x-0-2-3-3. Lift finger 2 and put finger 1 on string 3, fret 2. Play strings 4 to 1.",
@@ -38,8 +38,8 @@
     "measurement": ["M"],
     "engineSteps": ["A3", "A4"],
     "task": {
-      "en": "Play the 8 bars with a metronome or counting aloud, four down strums per bar, changing on beat 1.",
-      "tr": "8 ölçüyü metronomla ya da sesli sayarak çal; her ölçüde dört aşağı vuruş yap ve akoru 1. vuruşta değiştir."
+      "en": "Play 8 bars with a metronome or counting aloud, one chord per bar: G, Cadd9, Dsus4, Cadd9, G, Cadd9, Dsus4, G. Play four down strums per bar and change on beat 1.",
+      "tr": "Metronomla ya da sesli sayarak 8 ölçü çal, her ölçüde bir akor: G, Cadd9, Dsus4, Cadd9, G, Cadd9, Dsus4, G. Her ölçüde dört aşağı vuruş yap ve akoru 1. vuruşta değiştir."
     },
     "sequence": "4/4: G | Cadd9 | Dsus4 | Cadd9 | G | Cadd9 | Dsus4 | G",
     "tempo": { "open": 70, "target": 70 },

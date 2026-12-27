@@ -2,8 +2,8 @@
   "id": "ear-s2-m05-06",
   "title": { "en": "Degrees from the tonic", "tr": "Tonikten dereceler" },
   "goal": {
-    "en": "Sings the requested degree (1–6) from the tonic over a drone.",
-    "tr": "Dronun üstünde tonikten istenen dereceyi (1–6) söyler."
+    "en": "Sings a chosen degree (1–6) from the tonic over a drone.",
+    "tr": "Dronun üstünde tonikten seçilen bir dereceyi (1–6) söyler."
   },
   "explanation": [
     {
@@ -11,8 +11,8 @@
       "tr": "Dron do'yu tutar. Her seferinde bir derece seç: do, re, mi, fa, sol ya da la."
     },
     {
-      "en": "Find the way by stepping up in your head, do-re-mi…, then sing only the requested note.",
-      "tr": "Yolu içinden basamak basamak bul, do-re-mi…, sonra yalnız istenen notayı söyle."
+      "en": "Find the way by stepping up in your head, do-re-mi…, then sing only the note you chose.",
+      "tr": "Yolu içinden basamak basamak bul, do-re-mi…, sonra yalnız seçtiğin notayı söyle."
     },
     {
       "en": "Use anchors: mi and sol come from the tonic triad; fa is a half step above mi, la a whole step above sol.",
@@ -67,7 +67,7 @@
       }
     },
     {
-      "error": { "en": "Different note, fa a semitone high.", "tr": "Farklı nota: fa yarım ses yüksek." },
+      "error": { "en": "Different note, fa a half step high.", "tr": "Farklı nota: fa yarım ses yüksek." },
       "fix": {
         "en": "Mi to fa is a half step; sing mi in your head, then go just above it.",
         "tr": "Mi–fa yarım sestir; mi'yi içinden söyle, sonra onun hemen üstüne çık."

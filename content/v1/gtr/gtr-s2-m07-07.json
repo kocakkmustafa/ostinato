@@ -19,8 +19,8 @@
       "tr": "G/B: x-2-0-0-0-3. 1. parmak 5. tel 2. perdede, 3. parmak 1. tel 3. perdede. 6. teli çalma."
     },
     {
-      "en": "D/F♯: 2-x-0-2-3-2. Finger 1 on string 6, fret 2; fingers 2, 4 and 3 make the D shape. Let finger 1 lean on string 5 to mute it.",
-      "tr": "D/F♯: 2-x-0-2-3-2. 1. parmak 6. tel 2. perdede; 2., 4. ve 3. parmak D şeklini kurar. 1. parmak 5. tele hafifçe yaslanıp onu sustursun."
+      "en": "D/F♯: 2-x-0-2-3-2. Finger 1 on string 6, fret 2; finger 2 on string 3, fret 2; finger 4 on string 2, fret 3; finger 3 on string 1, fret 2. Let finger 1 lean on string 5 to mute it.",
+      "tr": "D/F♯: 2-x-0-2-3-2. 1. parmak 6. tel 2. perdede; 2. parmak 3. tel 2. perdede; 4. parmak 2. tel 3. perdede; 3. parmak 1. tel 2. perdede. 1. parmak 5. tele hafifçe yaslanıp onu sustursun."
     },
     {
       "en": "Pick the bass note alone on beat 1, then strum the chord on beats 2, 3 and 4.",
@@ -38,8 +38,8 @@
     "measurement": ["M"],
     "engineSteps": ["A2", "A4"],
     "task": {
-      "en": "Play five bars with a metronome or counting aloud: bass note on beat 1, strum on beats 2, 3 and 4. Listen to the bass note and the chord yourself.",
-      "tr": "Metronomla ya da sesli sayarak beş ölçü çal: 1. vuruşta bas notası, 2., 3. ve 4. vuruşta akoru tara. Bas notasını ve akoru kendin dinle."
+      "en": "Play five bars with a metronome or counting aloud: G, G/B, C, D/F♯, G. Play the bass note on beat 1 and strum on beats 2, 3 and 4. Listen to the bass note and the chord yourself.",
+      "tr": "Metronomla ya da sesli sayarak beş ölçü çal: G, G/B, C, D/F♯, G. 1. vuruşta bas notasını çal, 2., 3. ve 4. vuruşta akoru tara. Bas notasını ve akoru kendin dinle."
     },
     "sequence": "4/4: G[G2] | G/B[B2] | C[C3] | D/F♯[F♯2] | G[G2]",
     "tempo": { "open": 60, "target": 60 },

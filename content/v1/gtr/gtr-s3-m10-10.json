@@ -19,8 +19,8 @@
       "tr": "E5 açık 6. teli kullanır ve o tel çalmaya devam eder. Aynı anda avucu 6. ve 5. tellerin üstüne koy."
     },
     {
-      "en": "Each of bars 1–3 has two eighths and a quarter rest, twice: E5 or A5, then G5. A5 and G5 are the string-six shapes at frets 5 and 3.",
-      "tr": "1–3. ölçülerin her birinde iki kez iki sekizlik ve bir dörtlük sus var: E5 ya da A5, sonra G5. A5 ve G5, 6. teldeki 5. ve 3. perde şekilleridir."
+      "en": "Each of bars 1–3 has two eighths and a quarter rest, twice. Bars 1 and 3: E5, then G5. Bar 2: A5, then G5. A5 and G5 are the string-six shapes at frets 5 and 3.",
+      "tr": "1–3. ölçülerin her birinde iki kez iki sekizlik ve bir dörtlük sus var. 1. ve 3. ölçü: E5, sonra G5. 2. ölçü: A5, sonra G5. A5 ve G5, altıncı teldeki 5. ve 3. perde şekilleridir."
     },
     {
       "en": "Bar 4: D5 and C5 on string 5, then E5 on beat 3 and a final stop on beat 4. Keep counting through every rest.",
@@ -46,8 +46,8 @@
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "Level 3 chord and timing accuracy, and the sound stops fully at each rest. You judge the stop by ear; the app does not measure it.",
-        "tr": "Seviye 3 akor ve zamanlama ölçütü; her susta ses tamamen kesilir. Susturmaya kulağınla sen karar verirsin; uygulama onu ölçmez."
+        "en": "Each chord sounds clearly and lands on its beat, and the sound stops fully at each rest. You judge all of this by ear; the app does not measure it.",
+        "tr": "Her akor net duyulur ve vuruşuna oturur; her susta ses tamamen kesilir. Bunların hepsine kulağınla sen karar verirsin; uygulama ölçmez."
       }
     }
   },

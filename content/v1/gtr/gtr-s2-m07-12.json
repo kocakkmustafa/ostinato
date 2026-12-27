@@ -10,8 +10,8 @@
   },
   "explanation": [
     {
-      "en": "A 7 chord is a major triad plus a minor seventh. The minor seventh sits a whole step below the root an octave up.",
-      "tr": "7 simgeli akor, majör üçlü akor artı küçük yedilidir. Küçük yedili, bir üst oktavdaki kökün bir tam ses altındadır."
+      "en": "A 7 chord is a major triad (the three notes of a major chord) plus a minor seventh. The minor seventh sits two frets, a whole step, below the root an octave up.",
+      "tr": "7 simgeli akor, majör üçlü akor (majör akorun üç notası) artı küçük yedilidir. Küçük yedili, bir üst oktavdaki kökün iki perde, yani bir tam ses altındadır."
     },
     {
       "en": "E7 = E G♯ B D. The major triad E G♯ B gets one more note, D.",
@@ -22,8 +22,8 @@
       "tr": "A7 = La Do♯ Mi Sol. D7 = Re Fa♯ La Do."
     },
     {
-      "en": "B7 = B D♯ F♯ A. Start from the root named in the symbol and count up the same way each time: root, major third, fifth, minor seventh.",
-      "tr": "B7 = Si Re♯ Fa♯ La. Simgede yazan kökten başla ve her seferinde aynı kalıpla say: kök, büyük üçlü, beşli, küçük yedili."
+      "en": "B7 = B D♯ F♯ A. Start from the root named in the symbol and count up the same way each time: major third 4 frets above the root, fifth 7 frets, minor seventh 10 frets.",
+      "tr": "B7 = Si Re♯ Fa♯ La. Simgede yazan kökten başla ve her seferinde aynı biçimde yukarı say: büyük üçlü kökün 4 perde üstünde, beşli 7 perde, küçük yedili 10 perde üstündedir."
     }
   ],
   "referenceAudio": {

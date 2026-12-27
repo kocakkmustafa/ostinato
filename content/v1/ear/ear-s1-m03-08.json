@@ -71,8 +71,8 @@
   "commonErrors": [
     {
       "error": {
-        "en": "Different answer: the top number was read as the note value.",
-        "tr": "Farklı cevap: üstteki sayı nota değeri sanıldı."
+        "en": "Different answer: the number of beats in a 4/4 bar got mixed up.",
+        "tr": "Farklı cevap: 4/4'lük bir ölçüdeki vuruş sayısı karıştırıldı."
       },
       "fix": {
         "en": "Top number: how many beats. Bottom number: which note gets the beat.",
@@ -91,8 +91,8 @@
     }
   ],
   "adaptation": {
-    "en": "Point at each sign on the screen and say its name out loud before you answer.",
-    "tr": "Cevaplamadan önce ekrandaki her işareti göster ve adını sesli söyle."
+    "en": "Go back to 'Reading bar symbols' first; it asks only for the names of the three signs. Then come back and add the beats in a bar.",
+    "tr": "Önce 'Ölçü sembollerini okumak' dersine dön; orada yalnız üç işaretin adı sorulur. Sonra geri gel ve ölçüdeki vuruşları ekle."
   },
   "minutes": 6,
   "expertPending": true

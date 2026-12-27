@@ -19,12 +19,12 @@
       "tr": "Kayarken baskıyı gevşet, varınca yeniden bas. Basılı kaydırma gıcırdar ve seni yavaşlatır."
     },
     {
-      "en": "E5 uses open string 6. Keep fingers 1 and 3 in shape above the neck so G5 is ready.",
-      "tr": "E5 açık 6. teli kullanır. G5 hazır olsun diye 1. ve 3. parmağı şekliyle sapın üstünde tut."
+      "en": "E5 uses open string 6 and finger 1 on string 5, fret 2. Keep finger 3 close above the strings so G5 is ready.",
+      "tr": "E5 açık 6. teli ve 5. telin 2. perdesinde 1. parmağı kullanır. G5 hazır olsun diye 3. parmağı tellerin hemen üstünde tut."
     },
     {
-      "en": "Move on beat 4 of each bar so the new chord lands on beat 1.",
-      "tr": "Yeni akor 1. vuruşa düşsün diye her ölçünün 4. vuruşunda hareket et."
+      "en": "Strike beat 4 of each bar, then move at once so the new chord lands on beat 1.",
+      "tr": "Her ölçünün 4. vuruşunu çal, sonra yeni akor 1. vuruşa düşsün diye hemen hareket et."
     }
   ],
   "referenceAudio": {
@@ -58,8 +58,8 @@
     {
       "error": { "en": "Correct, but late.", "tr": "Doğru, ama geç." },
       "fix": {
-        "en": "The move starts too late. Begin the slide on beat 4 and keep the strumming hand moving.",
-        "tr": "Hareket geç başlıyor. Kaydırmaya 4. vuruşta başla ve sağ eli hareket ettirmeyi sürdür."
+        "en": "The move starts too late. Begin it right after the stroke on beat 4 and keep the strumming hand moving.",
+        "tr": "Hareket geç başlıyor. Ona 4. vuruşu çalar çalmaz başla ve sağ eli hareket ettirmeyi sürdür."
       }
     },
     {

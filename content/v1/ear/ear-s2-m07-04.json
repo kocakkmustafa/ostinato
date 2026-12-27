@@ -4,8 +4,8 @@
   "goal": { "en": "Claps and writes rhythms with ties.", "tr": "Bağlı ritmi alkışlar ve yazar." },
   "explanation": [
     {
-      "en": "A tie joins two notes of the same pitch into one longer sound. Only the first note is played.",
-      "tr": "Bağ, aynı perdedeki iki notayı tek uzun seste birleştirir. Yalnız ilk nota çalınır."
+      "en": "A tie is a curved line that joins two notes of the same pitch into one longer sound. Only the first note is played.",
+      "tr": "Bağ, aynı perdedeki iki notayı tek uzun seste birleştiren eğri bir çizgidir. Yalnız ilk nota çalınır."
     },
     {
       "en": "Add up the values: a quarter tied to a quarter lasts two beats.",
@@ -81,8 +81,8 @@
     {
       "error": { "en": "Different answer: a tie was left out.", "tr": "Farklı cevap: bağ unutuldu." },
       "fix": {
-        "en": "If a sound with no new attack crosses the bar line, or no single note button has its length, write it with a tie.",
-        "tr": "Yeni bir ses başlamadan süren ses ölçü çizgisini aşıyorsa ya da uzunluğu tek bir nota düğmesinde yoksa onu bağla yaz."
+        "en": "If a sound with no new attack goes on across the bar line, or from beat 2 into beat 3, write it with a tie: one note up to that point and one note from it.",
+        "tr": "Yeni bir ses başlamadan süren ses ölçü çizgisini aşıyorsa ya da 2. vuruştan 3. vuruşa geçiyorsa onu bağla yaz: o noktaya kadar bir nota, o noktadan sonra bir nota."
       }
     },
     {

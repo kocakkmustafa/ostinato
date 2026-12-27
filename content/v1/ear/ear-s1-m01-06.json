@@ -15,8 +15,8 @@
       "tr": "1. bölüm: klikle ♩=60, 80 ve 100'de 8'er vuruş alkışla."
     },
     {
-      "en": "Part 2: clap a new four-bar line at ♩=70. It is made of quarters, eighths and long sounds of two beats.",
-      "tr": "2. bölüm: yeni bir dört ölçülük diziyi ♩=70'te alkışla. Dizi dörtlüklerden, sekizliklerden ve iki vuruşluk uzun seslerden oluşur."
+      "en": "Part 2: clap a new four-bar line. It is made of quarters, eighths and long sounds of two beats. It starts at ♩=60 and moves up in steps of 5; you pass at ♩=70.",
+      "tr": "2. bölüm: yeni bir dört ölçülük diziyi alkışla. Dizi dörtlüklerden, sekizliklerden ve iki vuruşluk uzun seslerden oluşur. ♩=60'ta başlar, 5'er adımla hızlanır; ♩=70'te geçersin."
     },
     {
       "en": "Before each set, listen to the four-click count-in and count along silently.",
@@ -35,8 +35,8 @@
     "measurement": ["M!"],
     "engineSteps": ["A3"],
     "task": {
-      "en": "Part 1, in 'Clap with the metronome': clap 8 beats with the click at ♩=60, then 80, then 100. Part 2, here: listen to a new four-bar line once, then clap it with the click at ♩=70.",
-      "tr": "1. bölüm, 'Metronomla alkışla' dersinde: klikle ♩=60'ta, sonra 80'de, sonra 100'de 8'er vuruş alkışla. 2. bölüm, burada: yeni bir dört ölçülük diziyi bir kez dinle, sonra ♩=70'te klikle birlikte alkışla."
+      "en": "Part 1, in 'Clap with the metronome': clap 8 beats with the click at ♩=60, then 80, then 100. Part 2, here: listen to a new four-bar line once, then clap it with the click, from ♩=60 up to ♩=70.",
+      "tr": "1. bölüm, 'Metronomla alkışla' dersinde: klikle ♩=60'ta, sonra 80'de, sonra 100'de 8'er vuruş alkışla. 2. bölüm, burada: yeni bir dört ölçülük diziyi bir kez dinle, sonra ♩=60'tan ♩=70'e çıkarak klikle birlikte alkışla."
     },
     "clap": {
       "values": ["quarter", "eighthPair", "half"],
@@ -75,8 +75,8 @@
     }
   ],
   "adaptation": {
-    "en": "Practise each part slower in its own lesson first; the checkpoint itself is passed at the tempos above.",
-    "tr": "Her bölümü önce kendi dersinde daha yavaş çalış; geçiş dersinin kendisi yukarıdaki tempolarda geçilir."
+    "en": "Practise in the earlier lessons first: part 1 in 'Clap with the metronome', part 2 more slowly in 'Beat and rhythm' and 'Quarters and eighths by clapping'. The checkpoint itself is passed at the tempos above.",
+    "tr": "Önce önceki derslerde çalış: 1. bölümü 'Metronomla alkışla' dersinde, 2. bölümü daha yavaş olarak 'Vuruş ve ritim' ile 'Alkışla dörtlük ve sekizlik' derslerinde. Geçiş dersinin kendisi yukarıdaki tempolarda geçilir."
   },
   "minutes": 12,
   "expertPending": true

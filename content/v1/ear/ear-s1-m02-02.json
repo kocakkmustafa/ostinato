@@ -19,8 +19,8 @@
       "tr": "Küçük bir fark 'neredeyse aynı' gibi gelir. Kararsız kalırsan ikinci notanın yukarı mı aşağı mı kaydığına kulak ver."
     },
     {
-      "en": "Guitarists use this skill to tune by ear: two strings must give the same note.",
-      "tr": "Gitarcılar bu beceriyle kulakla akort eder: iki tel aynı notayı vermelidir."
+      "en": "Guitarists use this skill to tune by ear: one string, pressed at the right fret, must give the same note as the next open string.",
+      "tr": "Gitarcılar bu beceriyle kulakla akort eder: doğru perdesine basılan bir tel, yanındaki açık telle aynı notayı vermelidir."
     }
   ],
   "referenceAudio": {

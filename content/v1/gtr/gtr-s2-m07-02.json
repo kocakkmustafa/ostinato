@@ -7,8 +7,8 @@
   },
   "explanation": [
     {
-      "en": "D7: x-x-0-2-1-2. It looks like a D shape turned upside down: finger 1 on string 2, fret 1. Play strings 4 to 1.",
-      "tr": "D7: x-x-0-2-1-2. Ters dönmüş bir D şekli gibidir: 1. parmak 2. telde, 1. perdede. 4.–1. telleri çal."
+      "en": "D7: x-x-0-2-1-2. It looks like a D shape turned upside down: finger 2 on string 3, fret 2; finger 1 on string 2, fret 1; finger 3 on string 1, fret 2. Play strings 4 to 1.",
+      "tr": "D7: x-x-0-2-1-2. Ters dönmüş bir D şekli gibidir: 2. parmak 3. telde, 2. perdede; 1. parmak 2. telde, 1. perdede; 3. parmak 1. telde, 2. perdede. 4.–1. telleri çal."
     },
     {
       "en": "B7: x-2-1-2-0-2. Finger 1 on string 4, fret 1; finger 2 on string 5, fret 2; finger 3 on string 3, fret 2; finger 4 on string 1, fret 2. String 2 stays open.",
@@ -41,8 +41,8 @@
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "D7 and B7 at the Level 2 chord rule, then at least 10 B7–E changes in 60 seconds.",
-        "tr": "D7 ve B7 Seviye 2 akor ölçütüyle, ardından 60 saniyede en az 10 B7–E geçişi."
+        "en": "D7 and B7: every string rings when you pluck them one by one. Then at least 10 B7–E changes in 60 seconds.",
+        "tr": "D7 ve B7: telleri tek tek çektiğinde hepsi çınlar. Ardından 60 saniyede en az 10 B7–E geçişi."
       }
     }
   },

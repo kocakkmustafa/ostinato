@@ -22,8 +22,8 @@
       "tr": "5. tel: La açık, 1. perdede La♯, 2. perdede Si, 3. perdede Do, 4. perdede Do♯."
     },
     {
-      "en": "E to F and B to C have no sharp between them; every other step has one. Here the notes are named with sharps; flat names such as G♭ come in module 9.",
-      "tr": "Mi ile Fa, Si ile Do arasında diyez yoktur; diğer her aralıkta vardır. Burada notalar diyezle adlandırılır; Sol♭ gibi bemol adlar 9. modülde gelir."
+      "en": "E to F and B to C have no sharp between them; all the other neighbouring letters have one. Here the notes are named with sharps; flat names such as G♭ come in module 9.",
+      "tr": "Mi ile Fa, Si ile Do arasında diyez yoktur; diğer bütün komşu harflerin arasında vardır. Burada notalar diyezle adlandırılır; Sol♭ gibi bemol adlar 9. modülde gelir."
     }
   ],
   "referenceAudio": {
@@ -90,8 +90,8 @@
     },
     {
       "error": {
-        "en": "Different note: the right name on the other string.",
-        "tr": "Farklı nota: doğru ad, başka tel."
+        "en": "Different note: the right fret on the other string.",
+        "tr": "Farklı nota: doğru perde, başka tel."
       },
       "fix": {
         "en": "Say the string first: string 6 starts on E, string 5 on A.",
@@ -100,8 +100,8 @@
     }
   ],
   "adaptation": {
-    "en": "Work on string 6 only, then add string 5.",
-    "tr": "Yalnız 6. telle çalış, sonra 5. teli ekle."
+    "en": "Before the questions, play frets 0 to 4 on string 6 and say each name aloud. Then do the same on string 5.",
+    "tr": "Sorulardan önce 6. telde 0–4. perdeleri çal ve her adı sesli söyle. Sonra aynısını 5. telde yap."
   },
   "minutes": 5,
   "expertPending": true

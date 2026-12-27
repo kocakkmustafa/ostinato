@@ -53,8 +53,8 @@
     {
       "error": { "en": "Checklist: you plucked the tied note again.", "tr": "Kontrol listesi: bağlı notayı yeniden çaldın." },
       "fix": {
-        "en": "The tied note was plucked again. Circle each tied pair and say \"hold\" on the second note.",
-        "tr": "Bağlı nota yeniden çalındı. Her bağlı çifti daire içine al ve ikinci notada \"tut\" de."
+        "en": "Before you play, find each tied pair in the line. Say \"hold\" on the second note of the pair instead of plucking it.",
+        "tr": "Çalmadan önce dizideki her bağlı çifti bul. Çiftin ikinci notasını yeniden çekmek yerine o notada \"tut\" de."
       }
     },
     {

@@ -38,15 +38,15 @@
     "measurement": ["M"],
     "engineSteps": ["A2", "A3"],
     "task": {
-      "en": "Play one 12-bar chorus at a steady ♩=80, with a metronome or tapping your foot, using only A minor pentatonic at fret 5. Follow the A blues form in your head, and on beat 1 of each chord change play that chord's root.",
-      "tr": "Sabit ♩=80'de, metronomla ya da ayağınla tempo tutarak 12 ölçülük bir tur çal; yalnız 5. perdedeki La minör pentatoniği kullan. La blues biçimini içinden izle ve her akor değişiminin 1. vuruşunda o akorun kökünü çal."
+      "en": "Play one chorus, which means once through the 12 bars, at a steady ♩=80, with a metronome or tapping your foot, using only A minor pentatonic at fret 5. Follow the A blues form in your head, and on beat 1 of each chord change play that chord's root.",
+      "tr": "Sabit ♩=80'de, metronomla ya da ayağınla tempo tutarak bir tur, yani 12 ölçüyü baştan sona bir kez çal; yalnız 5. perdedeki La minör pentatoniği kullan. La blues biçimini içinden izle ve her akor değişiminin 1. vuruşunda o akorun kökünü çal."
     },
     "tempo": { "open": 80, "target": 80 },
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "At least 90% of your notes are in the A minor pentatonic pool, the note on beat 1 of each chord change is that chord's root (any octave), and your timing meets Level 3.",
-        "tr": "Notalarının en az %90'ı La minör pentatonik havuzundan gelir, her akor değişiminin 1. vuruşundaki nota o akorun köküdür (herhangi bir oktavda) ve zamanlaman Seviye 3 ölçütünü karşılar."
+        "en": "At least 90% of your notes are in the A minor pentatonic pool, the note on beat 1 of each chord change is that chord's root (any octave), and you keep a steady beat. You check this yourself; the app does not measure it.",
+        "tr": "Notalarının en az %90'ı La minör pentatonik havuzundan gelir, her akor değişiminin 1. vuruşundaki nota o akorun köküdür (herhangi bir oktavda) ve vuruşu düzenli tutarsın. Bunu kendin kontrol edersin; uygulama ölçmez."
       }
     }
   },

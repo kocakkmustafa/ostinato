@@ -7,8 +7,8 @@
   },
   "explanation": [
     {
-      "en": "Fret 5 on string 6 gives A2, the same note as open string 5. Two strings can check each other this way.",
-      "tr": "6. telin 5. perdesi La2'dir; açık 5. telle aynı notadır. İki tel bu yolla birbirini kontrol eder."
+      "en": "Count the frets from the nut: the first space is fret 1, the fifth is fret 5. Press just behind the fret wire, on the nut side. Fret 5 on string 6 gives A2, the same note as open string 5. Two strings can check each other this way.",
+      "tr": "Perdeleri üst eşikten başlayarak say: ilk aralık 1. perde, beşincisi 5. perdedir. Perde telinin hemen arkasına, üst eşik tarafına bas. 6. telin 5. perdesi La2'dir; açık 5. telle aynı notadır. İki tel bu yolla birbirini kontrol eder."
     },
     {
       "en": "Use fret 5 for the pairs 6–5, 5–4, 4–3 and 2–1. For the pair 3–2, use fret 4: string 3, fret 4 is B3.",
@@ -23,8 +23,8 @@
       "tr": "Notalar yaklaştıkça vuru yavaşlar. Vuru kaybolunca iki tel eşleşmiş olur."
     },
     {
-      "en": "Adjust only the open string of each pair. Your ear decides first; the tuner then checks.",
-      "tr": "Her çiftte yalnız açık teli ayarla. Önce kulağın karar verir; sonra akort aleti kontrol eder."
+      "en": "First tune string 6 with the tuner. Then go in order: 6–5, 5–4, 4–3, 3–2, 2–1. Adjust only the open string of each pair. Keep the fret pressed, pluck both strings, then turn the peg with your picking hand while they ring. Your ear decides first; the tuner then checks.",
+      "tr": "Önce 6. teli akort aletiyle akort et. Sonra sırayla git: 6–5, 5–4, 4–3, 3–2, 2–1. Her çiftte yalnız açık teli ayarla. Perdeyi basılı tut, iki teli çek, sonra onlar çınlarken burguyu sağ elinle çevir. Önce kulağın karar verir; sonra akort aleti kontrol eder."
     }
   ],
   "referenceAudio": {
@@ -54,8 +54,8 @@
   "safety": ["Ç", "G1"],
   "prerequisites": [],
   "selfCheck": [
-    { "en": "I heard the beating before adjusting.", "tr": "Ayardan önce vuruyu duydum." },
-    { "en": "The beating slowed down and stopped as I turned the peg.", "tr": "Burguyu çevirdikçe vuru yavaşladı ve durdu." },
+    { "en": "Before adjusting, I listened for the beating.", "tr": "Ayardan önce vuru var mı diye dinledim." },
+    { "en": "If I heard beating, it slowed down and stopped as I turned the peg.", "tr": "Vuru duyduysam, burguyu çevirdikçe yavaşladı ve durdu." },
     { "en": "I used fret 4 for the pair 3–2.", "tr": "3–2 çifti için 4. perdeyi kullandım." }
   ],
   "commonErrors": [
@@ -67,23 +67,23 @@
       }
     },
     {
-      "error": { "en": "Different note: the pair 3–2 is a semitone apart.", "tr": "Farklı nota: 3–2 çifti yarım ses farklı." },
+      "error": { "en": "Different note: the pair 3–2 is a semitone (one fret) apart.", "tr": "Farklı nota: 3–2 çifti yarım ses (bir perde) farklı." },
       "fix": {
         "en": "On string 3 use fret 4, not fret 5.",
         "tr": "3. telde 5. perdeyi değil, 4. perdeyi kullan."
       }
     },
     {
-      "error": { "en": "The sound did not come through clearly.", "tr": "Ses net duyulmadı." },
+      "error": { "en": "The two strings are too quiet to compare.", "tr": "İki tel karşılaştırılamayacak kadar kısık." },
       "fix": {
-        "en": "Pluck both strings a little firmer and let them ring; keep the phone close to the guitar.",
-        "tr": "İki teli biraz daha güçlü çek ve çınlamaya bırak; telefonu gitara yakın tut."
+        "en": "Pluck both strings a little firmer and let them ring.",
+        "tr": "İki teli biraz daha güçlü çek ve çınlamaya bırak."
       }
     }
   ],
   "adaptation": {
-    "en": "Start with the pair 6–5 and the drone on A2 only; add one pair per session.",
-    "tr": "Yalnız 6–5 çifti ve La2 dronuyla başla; her oturuma bir çift ekle."
+    "en": "Start with the pair 6–5 only: compare fret 5 on string 6 with open string 5, both A2. Add one pair per session.",
+    "tr": "Yalnız 6–5 çiftiyle başla: 6. telin 5. perdesini açık 5. telle karşılaştır; ikisi de La2'dir. Her oturuma bir çift ekle."
   },
   "minutes": 12,
   "expertPending": true
