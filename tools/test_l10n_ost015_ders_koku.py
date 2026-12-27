@@ -42,7 +42,7 @@ class DersKoku(unittest.TestCase):
     def test_ko_ekler_degismedi(self):
         # 수업 ve 레슨 ikisi de ünsüz sonlu: ek şekilleri aynı kalır; örnek kalıplar
         ko = read_all("ko")
-        for s in ("레슨으로 돌아가", "레슨을 계속할 수 있습", "레슨처럼", "레슨입니다", "49–50레슨까지"):
+        for s in ("레슨으로 돌아가", "레슨을 읽고", "레슨처럼", "레슨입니다", "49–50레슨까지"):
             self.assertIn(s, ko, s)
 
     def test_ja_tek_kok(self):
