@@ -56,6 +56,9 @@ final class _Stage implements PilotStage {
   bool _plugged = false;
 
   @override
+  String get build => 'test';
+
+  @override
   MidiKeyboard get keyboard => rig.keyboard;
 
   @override
@@ -124,15 +127,18 @@ final class _Stage implements PilotStage {
   }
 
   @override
-  Future<int?> frameShowing(bool Function() shown) {
-    final done = Completer<int?>();
+  Future<PilotFrame?> frameShowing(bool Function() shown) {
+    final done = Completer<PilotFrame?>();
     _waiting++;
     var tries = 0;
     void next() => t.binding.addPostFrameCallback((_) {
       final yes = shown();
       if (!yes && ++tries < 300) return next();
       _waiting--;
-      done.complete(yes && !(blind && _frames++ % 5 == 0) ? _us : null);
+      final told = yes && !(blind && _frames++ % 5 == 0);
+      // It began when the time of this pump began.
+      final began = _us - frame.inMicroseconds;
+      done.complete(told ? (beganUs: began, endUs: _us) : null);
     });
     next();
     return done.future;
@@ -227,6 +233,37 @@ void main() {
       _Stage(t, frame: const Duration(milliseconds: 60)),
     );
     expect(_failed(lines), ['key to finished frame']);
+    expect(
+      lines,
+      contains(
+        startsWith('FAIL key to finished frame · virtual keyboard, test'),
+      ),
+    );
+    // Each key by itself, in the order played: 20 keys are two runs of ten.
+    final runs = lines.where((l) => l.startsWith('RUN ')).toList();
+    expect(runs, hasLength(2));
+    expect(runs.last, startsWith('RUN 2 | '));
+    final ends = <double>[];
+    for (final run in runs) {
+      final keys = run.split(' | ').skip(1);
+      expect(keys, hasLength(10));
+      for (final key in keys) {
+        final [app, began, end] = [
+          for (final t in key.split('/')) double.parse(t),
+        ];
+        expect(app, lessThan(end));
+        expect(end - began, closeTo(60, .11));
+        ends.add(end);
+      }
+    }
+    // The verdict takes the end of the frame, not its beginning.
+    expect(
+      lines,
+      contains(
+        '| the finished frame | 20 | ${percentile(ends, .5)} | '
+        '${percentile(ends, .95)} | ${percentile(ends, 1)} |',
+      ),
+    );
   });
 
   testWidgets('keys that were not followed to the screen are no pass', (
@@ -237,6 +274,7 @@ void main() {
       'every key was marked on the page',
       'key to finished frame',
     ]);
+    expect(lines.where((l) => l.startsWith('RUN ')).join(), contains('/-/-'));
   });
 
   testWidgets('a machine too slow for ten keys has not measured them', (
