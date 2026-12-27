@@ -1,6 +1,7 @@
 import '../setup/setup_warning.dart';
 import 'practice_marks.dart';
 import 'practice_score.dart';
+import 'silence.dart';
 
 /// OST-078: which recovery hint goes with a run of "could not hear" notes.
 ///
@@ -23,7 +24,7 @@ enum HearingHint {
   /// A wired or Bluetooth headset microphone is the input.
   headsetMic,
 
-  /// The level never rose above the room floor during the run.
+  /// No sound arrived in the line ([isSilence]).
   micSilent,
 
   /// Clipping dominates: too close or too loud.
@@ -75,8 +76,9 @@ const int kHintMinNotes = 2;
 const int kHintShortNoteMs = 150;
 
 /// The loudest level must be this far above the room floor for the
-/// microphone to count as hearing something (same margin as
-/// `MicStripState.silent`, which is unchanged). A UX trigger, not a claim.
+/// microphone to count as hearing more than the room (same margin as
+/// `MicStripState.silent`, which is unchanged). A UX trigger, not a claim;
+/// staying under it is no proof that no sound arrives.
 const double kHintMicDeafMarginDb = 6;
 
 /// One unheard note, as the hint logic sees it.
@@ -124,6 +126,7 @@ final class HearingHintInput {
     this.room = HearingRoom.unknown,
     this.floorDb,
     this.peakLevelDb,
+    this.loudestInLineDb,
     this.headsetInput = false,
     this.setupWarnings = const [],
   });
@@ -140,6 +143,10 @@ final class HearingHintInput {
   /// Count-in floor and the loudest level since, in dBFS (null = unknown).
   final double? floorDb, peakLevelDb;
 
+  /// Loudest block of the line so far in dBFS (null = not measured): from
+  /// the same reading as the result's.
+  final double? loudestInLineDb;
+
   /// A wired or Bluetooth headset microphone is the input.
   final bool headsetInput;
 
@@ -153,17 +160,25 @@ final class HearingHintInput {
   bool get micModeSuspect =>
       setupWarnings.contains(SetupWarning.voiceIsolation);
 
-  /// The level never rose [kHintMicDeafMarginDb] above the room floor.
-  bool get micSilent {
+  /// No sound arrived in the line: the level of the result's own rule, so the
+  /// result never says "sound reached the microphone" of such a line.
+  bool get micSilent => isSilence(loudestInLineDb);
+
+  /// The level never rose [kHintMicDeafMarginDb] above the room floor: nothing
+  /// but the room was heard, so no hint may name a sound of the app or notes.
+  /// A count-in of silence measured no room to compare with: the same.
+  bool get onlyRoom {
     final floor = floorDb, peak = peakLevelDb;
-    return floor != null && peak != null && peak < floor + kHintMicDeafMarginDb;
+    if (floor == null || peak == null) return false;
+    return isSilence(floor) || peak < floor + kHintMicDeafMarginDb;
   }
 }
 
 /// The one hint for [input]. Order (first match wins): permission · input
 /// mode (Voice Isolation, with weak or unclear notes dominating) · headset
 /// microphone · silent microphone · too close · app sound · noisy room ·
-/// short notes · too far · general.
+/// short notes · too far · general. App sound and short notes are left out
+/// while only the room was heard ([HearingHintInput.onlyRoom]).
 ///
 /// Why the input-mode hint sits before the headset and silent-microphone
 /// hints (OST-151): Voice Isolation can make the level look silent, and a
@@ -201,14 +216,17 @@ HearingHint selectHearingHint(HearingHintInput input) {
   if (dominant((o) => reasonIs(o, HearingReason.tooLoud))) {
     return HearingHint.tooClose;
   }
-  if (dominant((o) => reasonIs(o, HearingReason.appPlayback))) {
+  if (!input.onlyRoom &&
+      dominant((o) => reasonIs(o, HearingReason.appPlayback))) {
     return HearingHint.appSound;
   }
   if (input.room == HearingRoom.noisy &&
       dominant((o) => reasonIs(o, HearingReason.unclear))) {
     return HearingHint.noisyRoom;
   }
-  if (dominant((o) => o.short)) return HearingHint.shortNotes;
+  if (!input.onlyRoom && dominant((o) => o.short)) {
+    return HearingHint.shortNotes;
+  }
   if (input.room == HearingRoom.quiet &&
       dominant(
         (o) => reasonIs(o, HearingReason.noAttack, HearingReason.tooQuiet),

@@ -211,6 +211,7 @@ Json _hint(Json i) {
       room: HearingRoom.values.byName(i['room'] as String? ?? 'unknown'),
       floorDb: _d(i['floor']),
       peakLevelDb: _d(i['peak']),
+      loudestInLineDb: _d(i['inLine']),
       headsetInput: i['headset'] as bool? ?? false,
       setupWarnings: [
         for (final w in i['warnings'] as List? ?? const [])

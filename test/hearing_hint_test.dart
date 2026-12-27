@@ -13,6 +13,7 @@ import 'package:ostinato/app/practice/loop/hearing_hint_copy.dart';
 import 'package:ostinato/app/practice/loop/practice_judge.dart';
 import 'package:ostinato/app/practice/loop/practice_marks.dart';
 import 'package:ostinato/app/practice/loop/practice_score.dart';
+import 'package:ostinato/app/practice/loop/silence.dart';
 import 'package:ostinato/app/practice/setup/audio_environment.dart';
 
 HearingObservation o(HearingReason r, {bool short = false}) =>
@@ -38,6 +39,7 @@ HearingHint pick({
   HearingRoom room = HearingRoom.unknown,
   double? floor,
   double? peak,
+  double? inLine,
   bool headset = false,
   List<SetupWarning> warnings = const [],
 }) => selectHearingHint(
@@ -47,6 +49,7 @@ HearingHint pick({
     room: room,
     floorDb: floor,
     peakLevelDb: peak,
+    loudestInLineDb: inLine,
     headsetInput: headset,
     setupWarnings: warnings,
   ),
@@ -164,8 +167,7 @@ void main() {
       expect(
         pick(
           headset: true,
-          floor: -60,
-          peak: -58,
+          inLine: -160,
           recent: mix(4, 4, HearingReason.tooLoud),
         ),
         HearingHint.headsetMic,
@@ -222,7 +224,7 @@ void main() {
         HearingHint.headsetMic,
       );
       expect(
-        pick(floor: -60, peak: -58, recent: mix(3, 3, HearingReason.noAttack)),
+        pick(inLine: -160, recent: mix(3, 3, HearingReason.noAttack)),
         HearingHint.micSilent,
       );
     });
@@ -270,7 +272,7 @@ void main() {
         HearingHint.micMode,
       );
       expect(
-        pick(warnings: iso, floor: -60, peak: -58, recent: notes),
+        pick(warnings: iso, inLine: -160, recent: notes),
         HearingHint.micMode,
       );
     });
@@ -302,47 +304,62 @@ void main() {
   });
 
   group('silent microphone', () {
-    test('positive: the peak stays under floor + margin', () {
-      expect(
-        pick(floor: -60, peak: -58, recent: mix(3, 3, HearingReason.noAttack)),
-        HearingHint.micSilent,
-      );
+    HearingHint at(double? inLine, {double floor = -160, double? peak}) => pick(
+      floor: floor,
+      peak: peak ?? inLine,
+      inLine: inLine,
+      recent: mix(3, 3, HearingReason.noAttack),
+    );
+    test('only below the level of the result (silenceDb)', () {
+      expect(at(-160), HearingHint.micSilent);
+      expect(at(silenceDb - .1), HearingHint.micSilent);
+      expect(at(silenceDb), isNot(HearingHint.micSilent));
+      expect(at(-30), isNot(HearingHint.micSilent));
     });
-    test('boundary: exactly floor + margin is hearing', () {
-      expect(
-        pick(
-          floor: -60,
-          peak: -60 + kHintMicDeafMarginDb,
-          recent: mix(3, 3, HearingReason.noAttack),
-        ),
-        isNot(HearingHint.micSilent),
-      );
+    test('faint noise that never leaves the room floor is a sound', () {
+      expect(at(-85, floor: -86), isNot(HearingHint.micSilent));
+      expect(at(-58, floor: -60), isNot(HearingHint.micSilent));
     });
-    test('negative: a clearly higher peak', () {
-      expect(
-        pick(floor: -60, peak: -30, recent: mix(3, 3, HearingReason.noAttack)),
-        isNot(HearingHint.micSilent),
-      );
-    });
-    test('negative: no floor or no peak yet (count-in) is not silent', () {
-      expect(
-        pick(peak: -58, recent: mix(3, 3, HearingReason.noAttack)),
-        isNot(HearingHint.micSilent),
-      );
-      expect(
-        pick(floor: -60, recent: mix(3, 3, HearingReason.noAttack)),
-        isNot(HearingHint.micSilent),
-      );
+    test('a line nobody measured yet (count-in) is not silent', () {
+      expect(at(null, floor: -60, peak: -58), isNot(HearingHint.micSilent));
     });
     test('priority: silent beats a noisy room', () {
       expect(
         pick(
-          floor: -40,
-          peak: -39,
+          inLine: -160,
           room: HearingRoom.noisy,
           recent: mix(5, 5, HearingReason.unclear),
         ),
         HearingHint.micSilent,
+      );
+    });
+    test('only the room was heard: no app sound and no short notes', () {
+      HearingHint room(double peak, HearingReason r, {bool short = false}) =>
+          pick(
+            floor: -60,
+            peak: peak,
+            inLine: peak,
+            room: HearingRoom.quiet,
+            recent: mix(4, 4, r, short: short),
+          );
+      const over = -60 + kHintMicDeafMarginDb;
+      for (final (peak, app, short) in [
+        (over - .1, HearingHint.general, HearingHint.tooFar),
+        (over, HearingHint.appSound, HearingHint.shortNotes),
+      ]) {
+        expect(room(peak, HearingReason.appPlayback), app);
+        expect(room(peak, HearingReason.noAttack, short: true), short);
+      }
+      // A silent count-in measured no room: faint noise after it is no note.
+      expect(
+        pick(
+          floor: -160,
+          peak: -85,
+          inLine: -85,
+          room: HearingRoom.quiet,
+          recent: mix(4, 4, HearingReason.noAttack, short: true),
+        ),
+        HearingHint.tooFar,
       );
     });
   });

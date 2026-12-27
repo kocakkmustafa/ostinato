@@ -14,6 +14,7 @@ import 'hearing_hint.dart';
 import 'hearing_hint_copy.dart';
 import 'practice_judge.dart';
 import 'practice_session_controller.dart';
+import 'silence.dart';
 
 /// What the screen says while a held note is waited for; nothing while none is.
 /// View only.
@@ -229,8 +230,18 @@ HearingRoom _hintRoom(PracticeSessionController c) {
       : HearingRoom.noisy;
 }
 
-/// OST-078: the likely cause of the unheard notes, in neutral words.
-HearingHint practiceSetupCardHint(PracticeSessionController c) {
+/// OST-078: the likely cause of the unheard notes, in neutral words. An open
+/// card keeps the hint it has [shown] (no flipping), with one exception: "no
+/// sound" goes as soon as sound arrives, and comes when a card from before the
+/// line meets a silent line, because the result says so too (O2-116 S14).
+HearingHint practiceSetupCardHint(
+  PracticeSessionController c, {
+  HearingHint? shown,
+}) {
+  final inLine = c.hearing.loudestInLineDb;
+  if (shown != null && (shown == HearingHint.micSilent) == isSilence(inLine)) {
+    return shown;
+  }
   final route = c.inputRoute;
   return selectHearingHint(
     HearingHintInput(
@@ -238,6 +249,7 @@ HearingHint practiceSetupCardHint(PracticeSessionController c) {
       room: _hintRoom(c),
       floorDb: c.hearing.roomFloorDb,
       peakLevelDb: c.hearing.peakLevelDb,
+      loudestInLineDb: inLine,
       headsetInput:
           route == AudioRoute.wiredHeadset || route == AudioRoute.bluetooth,
       setupWarnings: c.setupFindings,
