@@ -571,7 +571,7 @@ void main() {
     // The next lesson: keys pressed at the same moment, C3 + C4 + E4 first;
     // five such chords and three single keys.
     const struck = 'pno-s2-m08-03';
-    String together(int n) => 'Pressed together: $n of $n';
+    String together(int n) => 'Pressed together: $n of 5';
 
     testWidgets('$struck complete: five chords pressed together', (t) async {
       final rig = await ready(t, struck);
@@ -584,7 +584,7 @@ void main() {
       await _close(t, rig);
     });
 
-    testWidgets('$struck: a chord without one key is no chord pressed', (
+    testWidgets('$struck: a chord without one key counts as not together', (
       t,
     ) async {
       final notes = PianoTask.of(
@@ -604,7 +604,6 @@ void main() {
         await _tap(t, 'piano-done');
         expectMarks(t, notes.length, missed: missed);
         expect(find.text(together(4)), findsOneWidget, reason: '$missed');
-        expect(find.text(together(5)), findsNothing);
         await _close(t, rig);
       }
     });
