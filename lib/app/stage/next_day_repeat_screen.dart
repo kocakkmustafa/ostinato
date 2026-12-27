@@ -76,7 +76,7 @@ class NextDayRepeatScreen extends StatefulWidget {
   final SetupProfileStore? setupStore;
 
   /// Membership of a paid lesson, as on the stage.
-  final Future<bool> Function()? beforeStart;
+  final Future<bool> Function(BuildContext page)? beforeStart;
 
   /// Listening time for the weekly goal, as after any other run.
   final ValueChanged<PracticeSessionFinished>? onSessionFinished;
@@ -411,7 +411,7 @@ class _RepeatRunScreenState extends State<_RepeatRunScreen> {
   Future<bool> _admit() async {
     setState(() => _unverified = false);
     try {
-      return await widget.host.beforeStart!();
+      return await widget.host.beforeStart!(context);
     } on Object {
       if (mounted) setState(() => _unverified = true);
       return false;

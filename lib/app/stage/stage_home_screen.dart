@@ -629,7 +629,7 @@ class _StageHomeScreenState extends State<StageHomeScreen>
         progress: _progress!,
         controllerFactory: widget.controllerFactory,
         setupStore: widget.setupStore,
-        beforeStart: _isFree(lesson.id) ? null : () => _admitRepeat(lesson.id),
+        beforeStart: _isFree(lesson.id) ? null : (page) => _admitRepeat(page, lesson.id),
         onSessionFinished: (e) {
           if (epoch == _ghostEpoch) _recordWeekly(e, PracticeCourse.guitar);
         },
@@ -642,12 +642,12 @@ class _StageHomeScreenState extends State<StageHomeScreen>
   }
 
   /// As [_admitPaid], for a run away from the stage: a check that fails or
-  /// hangs throws, and the page there says so.
-  Future<bool> _admitRepeat(String lessonId) async {
+  /// hangs throws, and the [page] there says so.
+  Future<bool> _admitRepeat(BuildContext page, String lessonId) async {
     await _paidCheck?.call().timeout(widget.paidCheckTimeout);
-    if (!mounted) return false;
+    if (!page.mounted || !isTopPage(page)) return false;
     return admitV1Lesson(
-      context,
+      page,
       lessonId,
       paidFeaturesAvailable: widget.paidFeaturesAvailable,
     );
@@ -1307,6 +1307,10 @@ class _StageHomeScreenState extends State<StageHomeScreen>
         await check().timeout(widget.paidCheckTimeout);
       }
       if (!mounted) return false;
+      if (!isTopPage(context)) {
+        _notStarted();
+        return false;
+      }
       final admitted = await admitV1Lesson(
         context,
         lessonId,

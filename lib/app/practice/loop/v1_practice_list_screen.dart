@@ -398,7 +398,9 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
     });
   }
 
+  /// Opens nothing once another page lies on the list (O2-065).
   Future<void> _open(V1CourseCatalog catalog, V1CourseLesson lesson) async {
+    if (!isTopPage(context)) return;
     // Paywall gate (independent of the module gate the caller checked).
     if (!await admitV1Lesson(
           context,
@@ -418,7 +420,7 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
     final bool openNext;
     if (lesson.availability == V1LessonAvailability.measured) {
       final state = await _courseState();
-      if (!mounted) return;
+      if (!mounted || !isTopPage(context)) return;
       openNext = await _openPractice(
         lesson.lesson,
         next != null,
@@ -430,7 +432,7 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
         (Object _) => (<String, V1PracticeRecord>{}, <String, V1LessonCheck>{}),
       );
       final courseState = await _courseState();
-      if (!mounted) return;
+      if (!mounted || !isTopPage(context)) return;
       final wayBack = _wayBack(courseState);
       final exit = await Navigator.of(context).push<V1ReaderExit>(
         MaterialPageRoute(

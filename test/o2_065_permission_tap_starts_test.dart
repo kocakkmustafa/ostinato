@@ -16,6 +16,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:motion_account/motion_account.dart';
 import 'package:ostinato/app/app_message_ids.dart';
 import 'package:ostinato/app/app_translation_catalog.dart';
+import 'package:ostinato/app/account_connection.dart';
 import 'package:ostinato/app/audio/audio_input_controller.dart';
 import 'package:ostinato/app/audio/guitar_note_observation_controller.dart';
 import 'package:ostinato/app/audio/mic_permission_gate.dart';
@@ -25,10 +26,16 @@ import 'package:ostinato/app/curriculum/v1_lesson.dart';
 import 'package:ostinato/app/first_minutes/first_minutes_controller.dart';
 import 'package:ostinato/app/first_minutes/first_minutes_copy.dart';
 import 'package:ostinato/app/first_minutes/first_three_minutes_screen.dart';
+import 'package:ostinato/app/motion_account_bootstrap.dart';
+import 'package:ostinato/app/ostinato_paid_access.dart';
 import 'package:ostinato/app/practice/loop/practice_loop_screen.dart';
+import 'package:ostinato/app/practice/loop/practice_loop_chrome.dart';
 import 'package:ostinato/app/practice/loop/practice_progress_store.dart';
+import 'package:ostinato/app/practice/loop/practice_session_controller.dart';
 import 'package:ostinato/app/practice/loop/reference_listen.dart';
 import 'package:ostinato/app/practice/loop/reference_passage.dart';
+import 'package:ostinato/app/practice/loop/v1_course_catalog.dart';
+import 'package:ostinato/app/practice/loop/v1_practice_list_screen.dart';
 import 'package:ostinato/app/practice/practice_audio_input.dart';
 import 'package:ostinato/app/practice/setup/audio_environment.dart';
 import 'package:ostinato/app/practice/setup/setup_profile_store.dart';
@@ -39,6 +46,7 @@ import 'package:ostinato/app/tuner/tuner_copy.dart';
 import 'package:ostinato/app/tuner/tuner_screen.dart';
 import 'package:ostinato/app/voice/voice_copy.dart';
 import 'package:permission_handler/permission_handler.dart';
+import 'package:supabase_flutter/supabase_flutter.dart' show User;
 
 import 'support/practice_host.dart';
 
@@ -249,6 +257,9 @@ final class _Phone {
         (_) {},
       );
 
+  /// The capture clock goes on from one [play] to the next.
+  int _playedMs = 0;
+
   /// Sound at the microphone: first the quiet room, then a string.
   Future<void> play({required int silentMs, required int loudMs}) async {
     for (var ms = 0; ms < silentMs + loudMs; ms += 100) {
@@ -260,8 +271,9 @@ final class _Phone {
           for (var i = 0; i < 4800; i++) i.isEven ? level : -level,
         ]),
         'sampleRate': 48000,
-        't': 1000000 + ms * 1000,
+        't': 1000000 + _playedMs * 1000,
       });
+      _playedMs += 100;
       await tester.pump(const Duration(milliseconds: 10));
     }
   }
@@ -431,6 +443,141 @@ final class _NoProgress implements V1PracticeProgress {
 }
 
 const _missing = 'Microphone permission is missing.';
+
+/// A signed-in person on a slow network: the server answers when the test says
+/// so, and that answer is remembered, as the app's membership cache does it.
+final class _SlowAccount implements MotionAccountClient {
+  final answer = Completer<bool>();
+  int asked = 0;
+
+  @override
+  User? get currentUser => const User(
+    id: 'user-a',
+    appMetadata: {},
+    userMetadata: {},
+    aud: 'authenticated',
+    createdAt: '2026-12-27T00:00:00Z',
+  );
+
+  @override
+  Future<MotionMembershipStatus?> cachedMembershipStatus() async => null;
+
+  @override
+  Future<bool> hasActiveMembership() {
+    ++asked;
+    return answer.future;
+  }
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) =>
+      super.noSuchMethod(invocation);
+}
+
+/// A read of the progress waits for [held].
+final class _HeldProgress implements V1PracticeProgress {
+  Completer<void>? held;
+
+  @override
+  Future<Map<String, V1PracticeRecord>> load() async {
+    await held?.future;
+    return {};
+  }
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) =>
+      super.noSuchMethod(invocation);
+}
+
+/// Every free lesson is passed, so the first paid module is open too.
+final class _PassedS1 implements V1LessonChecks {
+  const _PassedS1(this.ids);
+
+  final Iterable<String> ids;
+
+  @override
+  Future<Map<String, V1LessonCheck>> load() async => {
+    for (final id in ids)
+      if (id.startsWith('gtr-s1-'))
+        id: V1LessonCheck(
+          lessonId: id,
+          evidence: V1CheckEvidence.testPass,
+          at: DateTime.utc(2026, 11, 2),
+        ),
+  };
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) =>
+      super.noSuchMethod(invocation);
+}
+
+/// The real lesson list behind the paid gate as the app wires it.
+Widget _list(_SlowAccount account, {V1PracticeProgress? progress}) {
+  final course = V1CourseCatalog([
+    for (final f in Directory('content/v1/gtr').listSync())
+      if (f is File && f.path.endsWith('.json'))
+        V1Lesson.fromJson(jsonDecode(f.readAsStringSync())),
+  ]);
+  WidgetBuilder page(String name) =>
+      (_) => Scaffold(body: Text(name));
+  return AccountScope(
+    currentUserId: 'user-a',
+    connection: AccountConnection(
+      userId: ValueNotifier('user-a'),
+      pageBuilder: page('account page'),
+      requirePaidAccess: (context) => paidAccessFromRemembered(
+        account,
+        salesAvailable: true,
+        otherwise: () => requireOstinatoPaidAccess(
+          context,
+          account: account,
+          membershipPageBuilder: page('membership page'),
+          salesAvailable: true,
+          coreGate: () => requireMotionPaidAccess(
+            context,
+            account: account,
+            accountPageBuilder: page('account page'),
+            membershipPageBuilder: page('membership page'),
+            salesAvailable: true,
+          ),
+        ),
+      ),
+    ),
+    child: V1PracticeListScreen(
+      catalog: Future.value(course),
+      progressFactory: (_) => progress ?? _NoProgress(),
+      checksFactory: (_) => _PassedS1(course.orderedIds),
+      setupStore: MemorySetupProfileStore(),
+      paidFeaturesAvailable: true,
+    ),
+  );
+}
+
+Future<void> _tapLesson(WidgetTester tester, String id) async {
+  tester.view.physicalSize = const Size(420, 9000);
+  await tester.pump();
+  if (find.byKey(Key('v1-practice-$id')).evaluate().isEmpty) {
+    await _tap(tester, 'v1-course-unit-${V1CourseCatalog.unitIdOf(id)}');
+    await _settle(tester);
+  }
+  await _tap(tester, 'v1-practice-$id');
+}
+
+/// Start, and sound until the line runs.
+Future<void> _run(WidgetTester tester, _Phone phone) async {
+  await _tap(tester, 'practice-start');
+  await tester.pump(const Duration(milliseconds: 200));
+  for (var i = 0; i < 20; i++) {
+    if (_phaseOf(tester) == PracticePhase.running) return;
+    await phone.play(silentMs: 100, loudMs: 0);
+    await tester.pump(const Duration(milliseconds: 200));
+  }
+  fail('the practice never ran: ${_phaseOf(tester)}');
+}
+
+PracticePhase _phaseOf(WidgetTester tester) => tester
+    .widget<PracticePrimary>(find.byType(PracticePrimary, skipOffstage: false))
+    .c
+    .phase;
 
 void main() {
   setUp(resetAudioCaptureCoordinatorForTest);
@@ -912,6 +1059,116 @@ void main() {
     await _settle(tester);
     expect(find.textContaining(notOpened), findsNothing);
     expect(find.byKey(const Key('practice-resume')), findsOneWidget);
+  });
+
+  // A late answer: the learner tapped a paid lesson, went on to a free one and
+  // practises when the server answers.
+  const paid = 'gtr-s2-m05-01';
+  const free = 'gtr-s1-m02-02';
+
+  for (final (name, answer) in [
+    ('no member', (_SlowAccount a) => a.answer.complete(false)),
+    ('a member', (_SlowAccount a) => a.answer.complete(true)),
+    ('no answer', (_SlowAccount a) => a.answer.completeError('offline')),
+  ]) {
+    _case('list, $name: a late answer opens nothing over a running practice', (
+      tester,
+    ) async {
+      final account = _SlowAccount();
+      final phone = await _open(tester, () => _list(account));
+      await _tapLesson(tester, paid);
+      await tester.pump(const Duration(milliseconds: 100));
+      expect(account.asked, 1);
+      await _tapLesson(tester, free);
+      await _settle(tester);
+      await _run(tester, phone);
+      answer(account);
+      await tester.pump();
+      await phone.play(silentMs: 100, loudMs: 0);
+      await tester.pump(const Duration(milliseconds: 500));
+      expect(find.text('membership page'), findsNothing);
+      expect(find.byType(SnackBar), findsNothing);
+      expect(
+        tester.widget<PracticeLoopScreen>(find.byType(PracticeLoopScreen)),
+        isA<PracticeLoopScreen>().having((s) => s.lesson.id, 'lesson', free),
+      );
+      expect(_phaseOf(tester), PracticePhase.running);
+      expect(phone.running, isNotNull, reason: 'the microphone stays open');
+    });
+  }
+
+  _case('list: a person who waited on it gets the membership page', (
+    tester,
+  ) async {
+    final account = _SlowAccount();
+    await _open(tester, () => _list(account));
+    await _tapLesson(tester, paid);
+    await _settle(tester);
+    expect(find.text('membership page'), findsNothing);
+    account.answer.complete(false);
+    await _settle(tester);
+    expect(find.text('membership page'), findsOneWidget);
+    tester.state<NavigatorState>(find.byType(Navigator)).pop();
+    await _settle(tester);
+    expect(find.byType(V1PracticeListScreen), findsOneWidget);
+    expect(find.byType(PracticeLoopScreen), findsNothing);
+  });
+
+  _case('list: a check that fails while the person waits is said', (
+    tester,
+  ) async {
+    final account = _SlowAccount();
+    await _open(tester, () => _list(account));
+    await _tapLesson(tester, paid);
+    await _settle(tester);
+    account.answer.completeError('offline');
+    await _settle(tester);
+    expect(find.text('membership page'), findsNothing);
+    expect(find.byType(SnackBar), findsOneWidget);
+  });
+
+  _case('list: two lessons tapped while the progress is read open one page', (
+    tester,
+  ) async {
+    final progress = _HeldProgress();
+    await _open(tester, () => _list(_SlowAccount(), progress: progress));
+    final navigator = tester.state<NavigatorState>(find.byType(Navigator));
+    await _tapLesson(tester, free);
+    await _settle(tester);
+    progress.held = Completer<void>();
+    navigator.pop();
+    await _settle(tester);
+    await _tapLesson(tester, free);
+    await tester.pump();
+    await _tapLesson(tester, 'gtr-s1-m02-01');
+    await tester.pump();
+    progress.held!.complete();
+    await _settle(tester);
+    navigator.pop();
+    await _settle(tester);
+    expect(find.byType(V1PracticeListScreen), findsOneWidget);
+  });
+
+  _case('practice: a page that comes up while the line runs pauses it, and '
+      'Continue goes on', (tester) async {
+    final phone = await _open(tester, _practice);
+    await _run(tester, phone);
+    final navigator = tester.state<NavigatorState>(find.byType(Navigator));
+    unawaited(
+      navigator.push(
+        MaterialPageRoute<void>(builder: (_) => const Text('on top')),
+      ),
+    );
+    await _settle(tester);
+    expect(phone.running, isNull);
+    navigator.pop();
+    await _settle(tester);
+    expect(_phaseOf(tester), PracticePhase.paused);
+    expect(find.textContaining(notOpened), findsNothing);
+    await _tap(tester, 'practice-resume');
+    await _settle(tester);
+    expect(phone.starts, hasLength(2));
+    expect(phone.running, isNotNull);
   });
 
   _case('practice: a microphone that opens and never sends a sound ends the '

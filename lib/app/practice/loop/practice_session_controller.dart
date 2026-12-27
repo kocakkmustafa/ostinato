@@ -56,7 +56,10 @@ final class PracticeSessionController extends ChangeNotifier {
        _waitMode = freeTempo,
        _metronomeSound = !freeTempo,
        _analyze = analyzer ?? analyzeOffMain,
-       _localUs = localClockUs ?? _stopwatchUs;
+       _localUs = localClockUs ?? _stopwatchUs {
+    // Routes change while widgets are built: heard right after that.
+    audio.onContextLost = () => scheduleMicrotask(_pauseWhenCovered);
+  }
 
   static final Stopwatch _watch = Stopwatch()..start();
   static int _stopwatchUs() => _watch.elapsedMicroseconds;
@@ -1051,6 +1054,14 @@ final class PracticeSessionController extends ChangeNotifier {
     phase = PracticePhase.paused;
     _notify();
     await (_closing = _closeAudio());
+  }
+
+  /// A page on top closed the microphone of a running line: a pause as well,
+  /// never a line that goes on unheard. A start says so itself (O2-067).
+  void _pauseWhenCovered() {
+    if (phase == PracticePhase.running && audio.contextLost) {
+      unawaited(pauseForBackground());
+    }
   }
 
   /// OST-159: "Continue" after a pause: the run restarts from the first note
