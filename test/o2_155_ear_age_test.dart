@@ -161,6 +161,7 @@ List<String> _said(WidgetTester tester, V1Lesson lesson) {
 
 Future<void> _tap(WidgetTester tester, Key key) async {
   await tester.ensureVisible(find.byKey(key));
+  await tester.pump();
   await tester.tap(find.byKey(key));
   await tester.pumpAndSettle();
 }
