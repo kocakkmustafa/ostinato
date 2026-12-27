@@ -40,7 +40,7 @@ CASES = [
     ("de", "c7f5c382f84e0d12", "korrigiere nur dann ein wenig, wenn sich der Wirbel frei bewegen lässt",
      "korrigiere nur wenig, wenn"),
     ("ko", "0f674cd94797c041", "2026-08-04까지는", "2026-08-04 전에는"),
-    ("ko", "6b1b2aa47b119ab1", "2026-08-04까지는", "2026-08-04 전에는"),
+    ("ko", "e5bb94b36bcece8d", "2026-08-04까지는", "2026-08-04 전에는"),
 ]
 
 

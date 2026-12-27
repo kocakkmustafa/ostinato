@@ -377,7 +377,7 @@ class _LanguageSettings extends StatelessWidget {
               localized(
                 context,
                 "The saved language could not be read. Device language is being used. Choose a language to save a new preference.",
-                "Kayıtlı dil okunamadı. Cihaz dili kullanılıyor. Yeni tercih kaydetmek için bir dil seçin.",
+                'Kayıtlı dil okunamadı. Cihaz dili kullanılıyor. Yeni tercih kaydetmek için bir dil seç.',
               ),
               key: const Key("app-language-read-failure"),
               style: hankenText(size: OstinatoType.captionPlus, height: 1.5),
@@ -392,7 +392,7 @@ class _LanguageSettings extends StatelessWidget {
               localized(
                 context,
                 "The language changed for this session but could not be saved. Select it again to retry.",
-                "Dil bu oturum için değişti ancak kaydedilemedi. Yeniden denemek için tekrar seçin.",
+                'Dil bu oturum için değişti ancak kaydedilemedi. Yeniden denemek için tekrar seç.',
               ),
               key: const Key("app-language-write-failure"),
               style: hankenText(size: OstinatoType.captionPlus, height: 1.5),

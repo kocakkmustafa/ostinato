@@ -82,7 +82,7 @@ abstract final class VoicePartsCopy {
   static const UiCopy articulation = ('Articulation', 'Artikülasyon');
   static const UiCopy range = (
     'Range and a held note',
-    'Ses aralığı ve uzun nota',
+    'Menzil ve uzun nota',
   );
   static const UiCopy pentatonic = ('Pentatonic scale', 'Pentatonik dizi');
   static const UiCopy majorPentatonic = (
@@ -94,7 +94,7 @@ abstract final class VoicePartsCopy {
     'Minör pentatonik dizi',
   );
   static const UiCopy improvisation = ('Improvisation', 'Doğaçlama');
-  static const UiCopy melisma = ('Runs', 'Hızlı geçişler');
+  static const UiCopy melisma = ('Runs', 'Koşular');
   static const UiCopy harmony = ('Second voice', 'İkinci ses');
   static const UiCopy song = ('A song', 'Bir şarkı');
   static const UiCopy vocalise = ('A vocalise', 'Bir vokaliz');
@@ -157,19 +157,19 @@ abstract final class VoicePartsCopy {
   );
   static const UiCopy doImprovisation = (
     'Sing about eight bars of your own with only these notes. A self-check: the app does not judge your notes. Tap "I am done" at the end.',
-    'Yalnızca bu notalarla kendi ezginden sekiz ölçü kadar söyle. Kendi değerlendirmendir: uygulama notalarını yargılamaz. Bitince "Bitirdim"e dokun.',
+    'Yalnızca bu notalarla kendi ezginden sekiz ölçü kadar söyle. Öz-kontroldür: uygulama notalarını yargılamaz. Bitince "Bitirdim"e dokun.',
   );
   static const UiCopy doChorus = (
     'Sing one chorus of twelve bars of your own with only these notes. A self-check: the app does not judge your notes. Tap "I am done" at the end.',
-    'Yalnızca bu notalarla kendi ezginden on iki ölçülük bir bölüm söyle. Kendi değerlendirmendir: uygulama notalarını yargılamaz. Bitince "Bitirdim"e dokun.',
+    'Yalnızca bu notalarla kendi ezginden on iki ölçülük bir bölüm söyle. Öz-kontroldür: uygulama notalarını yargılamaz. Bitince "Bitirdim"e dokun.',
   );
   static const UiCopy doMelisma = (
     'A new line of eight bars with runs, on "ah". Start slowly; a slower tempo passes too.',
-    'Hızlı geçişleri olan sekiz ölçülük yeni bir satır, "a" ile. Yavaş başla; daha yavaş tempo da geçer.',
+    'Koşuları olan sekiz ölçülük yeni bir satır, "a" ile. Yavaş başla; daha yavaş tempo da geçer.',
   );
   static const UiCopy doHarmony = (
     'The app plays the upper voice and you sing the lower one. A self-check: the microphone is off, so compare by ear.',
-    'Uygulama üst sesi çalar, sen alt sesi söylersin. Kendi değerlendirmendir: mikrofon kapalıdır, kulağınla karşılaştır.',
+    'Uygulama üst sesi çalar, sen alt sesi söylersin. Öz-kontroldür: mikrofon kapalıdır, kulağınla karşılaştır.',
   );
   static const UiCopy doVocalise = (
     'Listen to the sample, then sing the vocalise on "ah" at its tempo.',

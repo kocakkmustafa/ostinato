@@ -1,8 +1,9 @@
 """OST-103 P1 küme I: P1 çapraz doğrulamasının ORTA kalıntıları (4 hücre; ayrı gözden geçiren ONAY).
 
-- 26c6e2bdc2e5996e (O2-095 öncesi 50379b16cb3e91c2; mikrofon kapanışı bekleyen durum metni; kaynak "…without starting a new recording."):
+- bf1c5eb8be44474e (O2-116 öncesi 26c6e2bdc2e5996e; mikrofon kapanışı bekleyen durum metni; kaynak artık "…this does not turn listening on.",
+  çünkü bu ekranda hiç kayıt yapılmaz):
   it "nuova osservazione con il microfono" ve ja "新しいマイク観察" kaynaktaki "recording" terimini bozuyordu →
-  it "nuova registrazione", ja "新しい録音" (katalogun öteki 11 dili "kayıt/capture" karşılığını zaten veriyor).
+  it "nuova registrazione", ja "新しい録音" idi; kaynak değişince it "non attiva l’ascolto", ja "聞き取りはオンになりません".
 - 91d1a448673aff22 (kaynak: "Position linking becomes a large stretch…" = sorun TESPİTİ): ko düz eylem cümlesiydi
   ("…큰 벌림으로 포지션을 연결합니다") → betim ("…크게 벌리는 동작이 됩니다").
 - b5a6de44a2647f38 hi: "louder" için "ज़्यादा ज़ोर" (güç/baskı okunur) → "ज़्यादा तेज़ आवाज़".
@@ -26,14 +27,14 @@ def _text(value):
 
 # (dil, kimlik) -> (onaylı TAM değer, değerde bulunmaması gereken eski kalıp)
 HUCRE = {
-    ("it", "26c6e2bdc2e5996e"): (
+    ("it", "bf1c5eb8be44474e"): (
         "Il microfono si sta ancora chiudendo, oppure il telefono non ha confermato che è chiuso. "
-        "L’ascolto resta disattivato. Aggiorna lo stato; non parte una nuova registrazione.",
+        "L’ascolto resta disattivato. Aggiorna lo stato; questo non attiva l’ascolto.",
         "osservazione",
     ),
-    ("ja", "26c6e2bdc2e5996e"): (
+    ("ja", "bf1c5eb8be44474e"): (
         "マイクを閉じている途中か、マイクが閉じたことをスマートフォンが確認できていません。聞き取りはオフのままです。"
-        "状態を更新してください。新しい録音は始まりません。",
+        "状態を更新してください。更新しても聞き取りはオンになりません。",
         "マイク観察",
     ),
     ("ko", "91d1a448673aff22"): (
