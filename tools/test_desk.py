@@ -561,6 +561,8 @@ elif args[0] == "spawn":
             print(json.dumps({"timestamp": at.strftime("%Y-%m-%d %H:%M:%S.%f%z"), "eventType": "logEvent", "processID": 14420,
                               "processImagePath": r["path"], "eventMessage": r["text"]}, ensure_ascii=False), flush=True)
     time.sleep(60)
+elif args[0] == "terminate":
+    (state / "launched").unlink(missing_ok=True)
 elif args[0] == "io":
     Path(args[-1]).write_text("picture")
 """
@@ -677,6 +679,20 @@ class SystemLogTest(unittest.TestCase):
         old = [{"text": x, "ago": 60, "path": device_path(UDID)} for x in heard(half={"accuracy": "Accuracy 50%"}).splitlines()]
         self.says(console=IOS27, system=heard(), more=old)
         self.assertEqual(self.round(), desk.PASS)
+
+    def test_a_line_said_while_the_log_was_opened_does_not_count(self):
+        """The app of another round, still talking until the new start."""
+        said = [{"text": heard().strip(), "ago": .001, "path": device_path(UDID)}]
+        self.says(more=said)
+        simctl = (str(self.dir / "bin/xcrun"), "simctl")
+        with desk.simlog.SystemLog(UDID, self.dir / "s.log", simctl) as log:
+            until = time.time() + 10
+            log.since = 0
+            while not log.lines() and time.time() < until:
+                time.sleep(.05)
+            self.assertEqual(len(log.lines()), 3)
+            log.now()
+            self.assertEqual(log.lines(), [])
 
     def test_a_system_log_that_cannot_be_read(self):
         (self.dir / "deaf").touch()

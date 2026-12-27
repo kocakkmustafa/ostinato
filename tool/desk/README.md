@@ -37,8 +37,9 @@ Since iOS 27 the console of `simctl launch` no longer shows what the app prints 
 once, a line from before the start or from another simulator does not count. All rounds here use it, and
 `tool/speed_check/run.py` too. `<part>.log` holds the lines that were judged, `<part>-console.log` and
 `<part>-system.log` what each source said (`ios-speed`: only the judged lines). A round without any line
-ends after its fixed time (5 to 30 minutes; `speed`: 3 minutes) as NOT MEASURED and says so. The log
-process is ended with the round, also when the script is stopped or killed. Tried with made-up tools only,
+ends after its fixed time (5 to 30 minutes; `speed`: 3 minutes, its last start 30) as NOT MEASURED and says so. The log
+process is ended with the round, also when the script is stopped or killed; `log` ends itself after an hour
+at the latest. Tried with made-up tools only,
 not on a simulator yet.
 
 ## What a build changes, and what is put back

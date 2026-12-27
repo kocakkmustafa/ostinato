@@ -74,19 +74,19 @@ class SystemLog:
 
     def __init__(self, udid, file, simctl=("xcrun", "simctl")):
         self.udid, self.file, self.since = udid, file, time.time()
-        # The timeout is only a net, should the log ever outlive the process that started it.
+        # The timeout is only a net, should the log inside the simulator outlive the simctl we end.
         self.command = [*simctl, "spawn", udid, "log", "stream", "--style", "ndjson", "--timeout", "60m",
                         "--predicate", PREDICATE]
         self._found, self._rest, self._ready, self._other = [], b"", False, ""
 
     def __enter__(self):
         with open(self.file, "wb") as f:
+            self._read = open(self.file, "rb")
             # Not the log itself but a small guard (below): it ends the log also when we are killed.
             # In a session of its own, so that Ctrl-C does not end the guard before the log.
             self._guard = subprocess.Popen([sys.executable, __file__, *self.command], stdin=subprocess.PIPE,
                                            stdout=f, stderr=subprocess.STDOUT, start_new_session=True)
         try:
-            self._read = open(self.file, "rb")
             until = time.time() + READY
             while not self._ready and self._guard.poll() is None and time.time() < until:
                 time.sleep(.05)
@@ -106,7 +106,7 @@ class SystemLog:
         self._read.close()
 
     def now(self):
-        self.since = time.time()
+        self.since, self._found = time.time(), []
 
     def lines(self):
         """(time in s, line) of everything our app has said in this run up to now."""
