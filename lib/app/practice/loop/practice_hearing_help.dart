@@ -42,7 +42,7 @@ class PracticeHearingHelp extends StatefulWidget {
 }
 
 class _PracticeHearingHelpState extends State<PracticeHearingHelp> {
-  /// OST-078: the hint the visible card opened with (null while no card shows).
+  /// OST-078: the hint of the visible card (null while no card shows).
   HearingHint? _hint;
 
   /// Own practice was chosen, until the next run; [_marked]: and ticked.
@@ -75,8 +75,9 @@ class _PracticeHearingHelpState extends State<PracticeHearingHelp> {
   Widget build(BuildContext context) {
     final c = widget.c;
     if (c.setupCardDue && c.running) {
-      // The card keeps the hint it opened with until it closes (no flipping).
-      final hint = _hint ??= practiceSetupCardHint(c);
+      // The card keeps the hint it opened with until it closes (no flipping);
+      // only "no sound" follows what arrives.
+      final hint = _hint = practiceSetupCardHint(c, shown: _hint);
       return PracticeSetupCard(
         c: c,
         hint: hint,

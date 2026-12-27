@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'practice_marks.dart';
 import 'practice_outcome.dart';
+import 'silence.dart';
 
 /// O2-096: why a run got no result ([PracticeRunSummary.verdictWithheld]), as
 /// far as the app knows it. It names what arrived, never what the player did,
@@ -25,16 +26,11 @@ enum HeardCause {
   /// The one next step the result offers.
   final NextStep step;
 
-  /// Below the smallest step of a 16-bit sample (about -90 dBFS) even when a
-  /// block holds a single one: no working microphone in a room is this quiet.
-  /// It only picks the sentence; no note is judged with it.
-  static const double silenceDb = -100;
-
   /// Null when the run has a result.
   static HeardCause? of(PracticeRunSummary s) {
     if (!s.verdictWithheld) return null;
     final loudest = s.loudestDb;
-    if (loudest != null && loudest < silenceDb) return silent;
+    if (isSilence(loudest)) return silent;
     if (s.notJudged > 0 && s.notJudged >= s.unheard) return cut;
     final reasons = {
       for (final o in s.outcomes)
@@ -44,7 +40,7 @@ enum HeardCause {
     // no sound of the line.
     final inLine = s.loudestInLineDb ?? loudest;
     if (inLine != null &&
-        inLine >= silenceDb &&
+        !isSilence(inLine) &&
         s.correct + s.different == 0 &&
         reasons.contains(HearingReason.noAttack) &&
         reasons.every(

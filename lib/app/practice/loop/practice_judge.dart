@@ -447,9 +447,13 @@ final class HearingMonitor {
 
   /// Loudest filtered level since the room floor was known (OST-078); null
   /// before. Only the hint reads it (with [roomFloorDb]); it never changes a
-  /// mark. A learner who has not started playing yet also keeps it low, so the
-  /// hint wording stays a gentle "no sound seems to reach the microphone".
+  /// mark. A learner who has not started playing yet also keeps it low, so it is
+  /// never read as "no sound" (O2-116 S14).
   double? peakLevelDb;
+
+  /// Loudest block of the run, and of its lines without the count-ins (dBFS).
+  /// The hint during the run and the result ([HeardCause]) read the same.
+  double? loudestDb, loudestInLineDb;
 
   final List<HearingObservation> _recent = [];
 

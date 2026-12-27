@@ -133,10 +133,6 @@ final class PracticeSessionController extends ChangeNotifier {
   final List<NoteOutcome> outcomes = [];
   HearingMonitor hearing = HearingMonitor();
 
-  /// Loudest block of this run (dBFS), for the sentence of a run without a
-  /// result ([HeardCause]); [_loudestInLineDb] leaves the count-ins out.
-  double? _loudestDb, _loudestInLineDb;
-
   /// Notes of this run that lie where the capture clock jumped: "not judged",
   /// a state of its own. They have no outcome and no mark (neither right nor
   /// wrong nor "could not hear") and are in no count of the run.
@@ -319,7 +315,6 @@ final class PracticeSessionController extends ChangeNotifier {
     marks = const {};
     hearing = HearingMonitor();
     summary = null;
-    _loudestDb = _loudestInLineDb = null;
     failure = null;
     plan = null;
     timeline = null;
@@ -393,7 +388,7 @@ final class PracticeSessionController extends ChangeNotifier {
     ownRecorder?.add(c);
     final level = _buffer.push(c);
     hearing.observeLevel(level);
-    _loudestDb = HeardCause.louder(_loudestDb, level);
+    hearing.loudestDb = HeardCause.louder(hearing.loudestDb, level);
     final t = timeline, p = plan;
     if (t == null) {
       if (p == null) unawaited(_beginGrid(c.sampleRate));
@@ -402,7 +397,7 @@ final class PracticeSessionController extends ChangeNotifier {
     final b = t.beatAt(c.tStartUs);
     if (b >= 0 && b < p!.countInBeats - .25) _floorLevels.add(level);
     if (b < p!.countInBeats - .25) return;
-    _loudestInLineDb = HeardCause.louder(_loudestInLineDb, level);
+    hearing.loudestInLineDb = HeardCause.louder(hearing.loudestInLineDb, level);
     hearing.roomFloorDb ??= HearingMonitor.floorOf(_floorLevels);
   }
 
@@ -1177,8 +1172,8 @@ final class PracticeSessionController extends ChangeNotifier {
       waitUsed: _waitMode && !freeTempo,
       timingCalibrated: timeline?.calibrated ?? false,
       criteria: criteria,
-      loudestDb: _loudestDb,
-      loudestInLineDb: _loudestInLineDb,
+      loudestDb: hearing.loudestDb,
+      loudestInLineDb: hearing.loudestInLineDb,
     );
     phase = PracticePhase.finished;
     unawaited(ownRecorder?.seal());

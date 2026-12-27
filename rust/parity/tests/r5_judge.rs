@@ -198,6 +198,7 @@ fn hint(i: &Value) -> Value {
             .collect(),
         floor_db: i["floor"].as_f64(),
         peak_level_db: i["peak"].as_f64(),
+        loudest_in_line_db: i["inLine"].as_f64(),
         noisy: match i["room"].as_str().unwrap_or("unknown") {
             "unknown" => None,
             room => Some(room == "noisy"),
