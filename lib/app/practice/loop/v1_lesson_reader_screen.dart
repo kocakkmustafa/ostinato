@@ -1135,8 +1135,12 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
     final passed =
         _check?.evidence == V1CheckEvidence.drillPass ||
         _check?.evidence == V1CheckEvidence.testPass;
+    // A sung lesson is also done without singing, with no box ticked; the
+    // record does not say which way it was. Only ticks made here are shown.
+    final untold = done && _voice != null && !keys.any(_ticked.contains);
+    final noList = passed || untold;
     return [
-      if (passed)
+      if (noList)
         const SizedBox(height: OstinatoSpace.lg)
       else
         Padding(
@@ -1149,12 +1153,12 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
             ),
           ),
         ),
-      for (var i = 0; !passed && i < items.length; i++)
+      for (var i = 0; !noList && i < items.length; i++)
         CheckboxListTile(
           key: Key('v1-reader-check-$i'),
           contentPadding: EdgeInsets.zero,
           controlAffinity: ListTileControlAffinity.leading,
-          value: done || _ticked.contains(keys[i]),
+          value: done && _voice == null || _ticked.contains(keys[i]),
           onChanged: done
               ? null
               : (v) => setState(
