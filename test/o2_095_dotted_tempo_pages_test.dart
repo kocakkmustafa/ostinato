@@ -326,8 +326,19 @@ void main() {
         expect(find.text('Listen at $sign$open'), findsOneWidget);
         expect(_signs(t), {sign});
         expect(metronome.tempoSign('♩=${metronome.bpm}'), '$sign$open');
+        // The next lesson on the stage brings its own sign.
+        final other = _lesson(id == _dotted ? _plain : _dotted);
+        final next = rig.factory(
+          score,
+          PracticeTempo(openBpm: open, targetBpm: target),
+          const PassCriteria(minAccuracy: .8),
+        );
+        metronome.attach(next, tempoSign: other.tempoSign);
+        expect(metronome.tempoSign('♩=1'), other.tempoSign('♩=1'));
+        expect(metronome.tempoSign('♩=1'), isNot('${sign}1'));
         await t.pumpWidget(const SizedBox());
         metronome.dispose();
+        next.dispose();
         listen.dispose();
         run.dispose();
         await t.runAsync(rig.audio.dispose);
