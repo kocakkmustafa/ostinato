@@ -40,8 +40,13 @@ abstract final class PilotLimits {
   static const playerMs = 70.0;
 }
 
+typedef PilotFrame = ({int beganUs, int endUs});
+
 /// What the pilot needs around it: a device, or a test.
 abstract interface class PilotStage {
+  /// `debug` or `profile`: a number says nothing without it.
+  String get build;
+
   MidiKeyboard get keyboard;
   KeyJudge get judge;
 
@@ -59,9 +64,9 @@ abstract interface class PilotStage {
   /// Puts the page of [task] on the screen, fresh.
   Future<void> open(PianoTask task);
 
-  /// When the next frame for which [shown] holds was finished, on [clockUs].
-  /// Null: there was none, or its end was not reported.
-  Future<int?> frameShowing(bool Function() shown);
+  /// When the next frame for which [shown] holds began and was finished, on
+  /// [clockUs]. Null: there was none, or its end was not reported.
+  Future<PilotFrame?> frameShowing(bool Function() shown);
 }
 
 /// The widget with this key on the screen.
@@ -467,7 +472,7 @@ final class PianoPilot {
       idle.add((stage.clockUs - from) / 1000 - 20);
     }
     final arrival = <(int, int)>[];
-    final frames = <(int, Future<int?>)>[];
+    final frames = <(int, Future<PilotFrame?>)>[];
     var finished = 0;
     var results = 0, runs = 0;
     for (; frames.length < shown; runs++) {
@@ -504,13 +509,27 @@ final class PianoPilot {
       return;
     }
     final seen = <double>[];
-    for (final (stamp, frame) in frames) {
+    double since(int stamp, int at) => (at - _offsetUs - stamp) / 1000;
+    final came = [for (final (stamp, at) in arrival) since(stamp, at)];
+    // Every key by itself: where the slow ones lie, and where their time went.
+    _say('EACH KEY, ms to the app / to the start of its frame / to its end:');
+    final heard = {for (final (stamp, at) in arrival) stamp: at};
+    var line = <String>[];
+    for (final (i, (stamp, frame)) in frames.indexed) {
       final at = await frame;
-      if (at != null) seen.add((at - _offsetUs - stamp) / 1000);
+      if (at != null) seen.add(since(stamp, at.endUs));
+      line.add(
+        [
+          heard[stamp],
+          at?.beganUs,
+          at?.endUs,
+        ].map((t) => t == null ? '-' : _ms(since(stamp, t))).join('/'),
+      );
+      if (line.length == keys.length) {
+        _say('RUN ${(i + 1) ~/ keys.length} | ${line.join(' | ')}');
+        line = [];
+      }
     }
-    final came = [
-      for (final (stamp, at) in arrival) (at - _offsetUs - stamp) / 1000,
-    ];
     _say('| from the key to | keys | median ms | 95 of 100 ms | largest ms |');
     for (final (name, values) in [
       ('the app', came),
@@ -528,7 +547,8 @@ final class PianoPilot {
       'the clocks make it at most ${_ms(_offsetErrorUs / 1000)} ms too long, '
       'never too short; '
       'this machine alone is ${_ms(percentile(idle, .95))} ms late; the '
-      'graphics chip and the way to the glass are not in it; debug build',
+      'graphics chip and the way to the glass are not in it; '
+      '${stage.build} build',
     );
     _check(
       'every key was marked on the page',
@@ -545,7 +565,7 @@ final class PianoPilot {
       frames.isNotEmpty &&
           seen.length == frames.length &&
           percentile(seen, .95) <= PilotLimits.responseP95Ms,
-      'virtual keyboard, debug build',
+      'virtual keyboard, ${stage.build} build',
     );
   }
 
