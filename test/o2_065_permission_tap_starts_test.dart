@@ -283,7 +283,11 @@ final class _Phone {
 
   /// The permission window. Its answer reaches Dart before the app is in front
   /// again, as on a phone (onRequestPermissionsResult precedes onResume).
-  void permissionWindow(PermissionStatus answer, {bool silent = false}) {
+  void permissionWindow(
+    PermissionStatus answer, {
+    bool silent = false,
+    Duration back = const Duration(milliseconds: 50),
+  }) {
     MicPermissionGate.knownGranted = false;
     // iOS says it from the start once it was refused; Android only after a
     // request.
@@ -293,7 +297,7 @@ final class _Phone {
       ++windows;
       loseForeground();
       await Future<void>.delayed(const Duration(milliseconds: 500));
-      Timer(const Duration(milliseconds: 50), regainForeground);
+      Timer(back, regainForeground);
       return answer;
     };
     addTearDown(() {
@@ -758,6 +762,44 @@ void main() {
     expect(left, 1);
   });
 
+  _case('first three minutes: a permission question without a window and '
+      'without an answer ends, and the ways on stay', (tester) async {
+    final phone = await _open(
+      tester,
+      () => FirstThreeMinutesScreen(onDone: () {}),
+    );
+    await _tap(tester, 'fm-choice-voice');
+    await _settle(tester);
+    phone.permissionWindow(PermissionStatus.granted);
+    final answered = MicPermissionGate.request;
+    final late = Completer<PermissionStatus>();
+    MicPermissionGate.request = () => late.future;
+    await _tap(tester, 'fm-voice-allow');
+    await tester.pump(const Duration(seconds: 9));
+    expect(find.textContaining(_missing), findsNothing);
+    expect(find.byKey(const Key('fm-practice')), findsOneWidget);
+    await tester.pump(const Duration(seconds: 2));
+    expect(find.textContaining(_missing), findsOneWidget);
+    expect(find.byKey(const Key('fm-voice-fallback')), findsOneWidget);
+    // An answer after the end is not read as a grant.
+    late.complete(PermissionStatus.granted);
+    await _settle(tester);
+    expect(find.byKey(const Key('fm-voice-library')), findsNothing);
+
+    // Asking again: the window is up for a minute, the learner reads.
+    MicPermissionGate.request = () async {
+      phone.loseForeground();
+      await Future<void>.delayed(const Duration(minutes: 1));
+      return answered();
+    };
+    await _tap(tester, 'fm-voice-allow');
+    await tester.pump(const Duration(seconds: 59));
+    expect(find.byKey(const Key('fm-voice-library')), findsNothing);
+    await tester.pump(const Duration(seconds: 2));
+    await _settle(tester);
+    expect(find.byKey(const Key('fm-voice-library')), findsOneWidget);
+  });
+
   _case('allowed on an earlier day: the first tap after opening the app '
       'starts', (tester) async {
     final phone = await _open(tester, TunerScreen.new);
@@ -925,6 +967,46 @@ void main() {
     await tester.pump(const Duration(seconds: 2));
     await _settle(tester);
     expect(phone.starts, hasLength(1));
+  });
+
+  for (final (name, screen, start) in [
+    ('tuner', TunerScreen.new, 'tuner-start-stop'),
+    ('practice', _practice, 'practice-start'),
+  ]) {
+    _case('$name: a phone that needs long to come back after "Allow" starts '
+        'by itself, once', (tester) async {
+      final phone = await _open(tester, screen);
+      phone.permissionWindow(
+        PermissionStatus.granted,
+        back: const Duration(seconds: 20),
+      );
+      await _tap(tester, start);
+      await tester.pump(const Duration(seconds: 20));
+      expect(phone.starts, isEmpty, reason: 'not in front yet');
+      await tester.pump(const Duration(seconds: 1));
+      await _settle(tester);
+      expect(phone.windows, 1);
+      expect(phone.starts, hasLength(1));
+      expect(MicPermissionGate.knownGranted, isTrue);
+    });
+  }
+
+  _case('practice: a refusal on a phone that comes back late stays a refusal', (
+    tester,
+  ) async {
+    final phone = await _open(tester, _practice);
+    phone.permissionWindow(
+      PermissionStatus.denied,
+      back: const Duration(seconds: 20),
+    );
+    await _tap(tester, 'practice-start');
+    await tester.pump(const Duration(seconds: 22));
+    await _settle(tester);
+    expect(phone.foreground, isTrue);
+    expect(phone.starts, isEmpty);
+    expect(phone.windows, 1);
+    expect(MicPermissionGate.knownGranted, isFalse);
+    expect(find.textContaining('Microphone access is off'), findsOneWidget);
   });
 
   _case('practice: a permission question that fails is a refusal, not '

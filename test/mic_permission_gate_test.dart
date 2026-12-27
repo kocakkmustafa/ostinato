@@ -22,7 +22,6 @@ void main() {
     MicPermissionGate.knownGranted = false;
     binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
     MicPermissionGate.quiet = const Duration(milliseconds: 60);
-    MicPermissionGate.timeout = const Duration(milliseconds: 600);
     MicPermissionGate.request = () {
       log.add('request');
       return prompt.future;
@@ -64,6 +63,36 @@ void main() {
     expect(log, ['request'], reason: 'still inside the quiet period');
     await done;
     expect(log, ['request', 'mint', 'start']);
+  });
+
+  test(
+    'a slow return after the grant: the tap waits and then starts',
+    () async {
+      MicPermissionGate.status = () async => PermissionStatus.denied;
+      final done = tap();
+      await pumpEventQueue();
+      lifecycle(AppLifecycleState.inactive);
+      prompt.complete(PermissionStatus.granted);
+      await Future<void>.delayed(const Duration(milliseconds: 900));
+      expect(log, ['request'], reason: 'nothing opens before the app is back');
+      lifecycle(AppLifecycleState.resumed);
+      await done;
+      expect(log, ['request', 'mint', 'start']);
+    },
+  );
+
+  test('a slow return that ends in the background: nothing starts', () async {
+    MicPermissionGate.status = () async => PermissionStatus.denied;
+    final done = tap();
+    await pumpEventQueue();
+    lifecycle(AppLifecycleState.inactive);
+    prompt.complete(PermissionStatus.granted);
+    await Future<void>.delayed(const Duration(milliseconds: 900));
+    lifecycle(AppLifecycleState.hidden);
+    await done;
+    expect(log, ['request']);
+    lifecycle(AppLifecycleState.inactive);
+    lifecycle(AppLifecycleState.resumed);
   });
 
   test('background during the prompt: nothing starts', () async {
