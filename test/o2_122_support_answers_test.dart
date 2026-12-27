@@ -41,20 +41,21 @@ const String _notRead = 'No native speaker has read this file.';
 final RegExp _clauseEnd = RegExp(r'^\s*($|[.;:。；।؛])');
 final RegExp _clauseStart = RegExp(r'(^|[.;:。；।؛])\s*$');
 
-/// Answer 8, "the first three minutes": the one limit written as a word.
+/// Answer 8, "up to three minutes": the one limit written as a word. Not "the
+/// first three minutes": a pause drops the take and "Continue" begins a new one.
 const Map<String, String> _threeMinutes = <String, String>{
-  'ar': 'الدقائق الثلاث',
-  'de': 'drei Minuten',
-  'es-419': 'tres minutos',
-  'fr': 'trois premières minutes',
-  'hi': 'तीन मिनट',
-  'id': 'tiga menit',
-  'it': 'tre minuti',
-  'ja': '3分',
-  'ko': '3분',
-  'pl': 'trzy minuty',
-  'pt-BR': 'três primeiros minutos',
-  'zh-Hans': '三分钟',
+  'ar': 'على ثلاث دقائق',
+  'de': 'höchstens drei Minuten',
+  'es-419': 'como máximo tres minutos',
+  'fr': 'au maximum trois minutes',
+  'hi': 'ज़्यादा से ज़्यादा तीन मिनट',
+  'id': 'paling banyak tiga menit dari',
+  'it': 'al massimo tre minuti',
+  'ja': '最大3分',
+  'ko': '한 번에서 최대 3분',
+  'pl': 'najwyżej trzy minuty',
+  'pt-BR': 'no máximo três minutos',
+  'zh-Hans': '练习中最多三分钟',
 };
 
 /// Tuner modes: the English answer names them without quotation marks.
@@ -343,7 +344,7 @@ void _languages(String Function(String file) read) {
 
       test('same numbers, paragraphs, lists and addresses', () {
         expect(sections.keys, _source.keys);
-        expect(_en(8), contains('first three minutes'));
+        expect(_en(8), contains('up to three minutes'));
         expect(sections[8], contains(_threeMinutes[tag]!));
         expect(
           '\n## '.allMatches(file).length,

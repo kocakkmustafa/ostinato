@@ -84,7 +84,7 @@ oluşan **altı** collected-data kaydı taşır. Hepsinde
 `Tracking=false` vardır. Bu, davranış analitiği veya reklam amacı eklendiği
 anlamına gelmez. Kamera/kareler, cihazda kalan kurs ilerlemesi ve seans
 geçmişi için collection beyanı eklenmez; Ostinato'nun isteğe bağlı ham sesi
-de yalnız cihazdaki sınırlı RAM'de kalır. Tek istisna, varsayılanı kapalı "Listen to my own recording" ayarıdır: açıkken son ölçülü tur (en çok ilk 3 dakikası) cihazın geçici alanında bir ses dosyası olarak durur, gönderilmez ve sonraki turda, dersten ya da uygulamadan çıkınca silinir (`lib/app/practice/own_recording/own_recording.dart:105`). Diğer dört uygulama mikrofon
+de yalnız cihazdaki sınırlı RAM'de kalır. Tek istisna, varsayılanı kapalı "Listen to my own recording" ayarıdır: açıkken son ölçülü tur (en çok 3 dakikası) cihazın geçici alanında bir ses dosyası olarak durur, gönderilmez ve sonraki turda, dersten ya da uygulamadan çıkınca silinir (`lib/app/practice/own_recording/own_recording.dart:105`). Diğer dört uygulama mikrofon
 kullanmaz. Sunucu günlükleri, cihaz içi geçici işleme ile aynı şey değildir.
 
 [Apple collection ve kullanım tanımları](https://developer.apple.com/app-store/app-privacy-details/)
