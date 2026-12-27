@@ -73,7 +73,7 @@ void main() {
       await pumpEventQueue();
       lifecycle(AppLifecycleState.inactive);
       prompt.complete(PermissionStatus.granted);
-      await Future<void>.delayed(const Duration(milliseconds: 900));
+      await Future<void>.delayed(const Duration(milliseconds: 4300));
       expect(log, ['request'], reason: 'nothing opens before the app is back');
       lifecycle(AppLifecycleState.resumed);
       await done;

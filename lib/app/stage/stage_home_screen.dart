@@ -1151,7 +1151,8 @@ class _StageHomeScreenState extends State<StageHomeScreen>
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (state != AppLifecycleState.resumed) return;
+    // Not in front: a start may still wait for the way back (O2-065).
+    if (state != AppLifecycleState.resumed) return _lostStart?.cancel();
     if (_micOff) unawaited(_recheckMic());
     _endLostStart();
     // The day may have changed: the bar that comes back is due now.

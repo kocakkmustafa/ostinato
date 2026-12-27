@@ -284,6 +284,31 @@ void main() {
     expect(shown(t), firstPaid.id);
   });
 
+  testWidgets('a start that still waits for the phone to come back is not '
+      'given up meanwhile', (t) async {
+    final question = _Question()..answer = false;
+    final opened = ValueNotifier(0);
+    addTearDown(opened.dispose);
+    await show(t, question, opened: opened);
+    final id = shown(t);
+    t.widget<PracticeLoopScreen>(find.byType(PracticeLoopScreen)).onStarted!();
+    question.answer = true;
+    opened.value++;
+    await frames(t);
+    // Back from the question, and at once the shade over the app.
+    binding
+      ..handleAppLifecycleStateChanged(AppLifecycleState.inactive)
+      ..handleAppLifecycleStateChanged(AppLifecycleState.resumed)
+      ..handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+    await t.pump(const Duration(seconds: 20));
+    await frames(t);
+    expect(shown(t), id, reason: 'the start goes on when the app is back');
+    binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    await t.pump(const Duration(seconds: 11));
+    await frames(t);
+    expect(shown(t), firstPaid.id);
+  });
+
   testWidgets('Play refused on a paid lesson: said, no purchase page, and the '
       'line goes by itself', (t) async {
     final question = _Question()..answer = true;

@@ -16,12 +16,12 @@ import 'practice_audio_root.dart';
 /// Here the prompt comes first and mints nothing. After a grant, the action is
 /// minted only once the app is foreground and its lifecycle has been quiet for
 /// [quiet], however long the phone needs to come back (O2-065); minting still
-/// goes through the owner's own checks (same top route, identity, foreground). If the app reached the background while the
-/// prompt was up, or the widget is gone, nothing starts: the learner taps
-/// again. A denial is handed to the controller, which reports it. If the
-/// status query itself never returns (OST-271), the claim is released after
-/// [statusTimeout] and the tap ends as a retriable denial; a late answer is
-/// ignored.
+/// goes through the owner's own checks (same top route, identity and
+/// foreground). If the app reached the background while the prompt was up, or
+/// the widget is gone, nothing starts: the learner taps again. A denial is
+/// handed to the controller, which reports it. If the status query itself
+/// never returns (OST-271), the claim is released after [statusTimeout] and
+/// the tap ends as a retriable denial; a late answer is ignored.
 abstract final class MicPermissionGate {
   static Future<PermissionStatus> Function() status = _status;
   static Future<PermissionStatus> Function() request = _request;
@@ -77,7 +77,7 @@ abstract final class MicPermissionGate {
     return _answerTo(_request);
   }
 
-  /// Opens the permission question; the one way to it, with its end (O2-067).
+  /// Opens the permission question of a tap, with its end (O2-067).
   static Future<PermissionStatus> ask() => _answerTo(request);
 
   /// The answer to [question], or a retriable denial once the app was in front
@@ -360,8 +360,8 @@ final class _LifecycleWatch with WidgetsBindingObserver {
 
   /// True once the app is resumed and no lifecycle change has arrived for
   /// [quiet]; false if it reached the background since [attach]. A phone that
-  /// is slow to come back is waited for: nobody sees the page meanwhile, and in
-  /// front the wait ends after [quiet] (O2-065).
+  /// is slow to come back is waited for, however long; once it is in front the
+  /// wait ends after [quiet] (O2-065).
   Future<bool> settled(Duration quiet) async {
     try {
       while (!_leftForeground) {
