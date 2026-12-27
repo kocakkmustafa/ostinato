@@ -630,7 +630,11 @@ class PrimaryButton extends StatelessWidget {
             disabledForegroundColor: OstinatoPalette.of(
               context,
             ).disabledForeground,
-            padding: const EdgeInsets.symmetric(vertical: OstinatoSpace.lg),
+            // The sides: a label that fills the button must not touch its edge.
+            padding: const EdgeInsets.symmetric(
+              horizontal: OstinatoSpace.sm,
+              vertical: OstinatoSpace.lg,
+            ),
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(OstinatoRadius.lgNudge),
             ),
