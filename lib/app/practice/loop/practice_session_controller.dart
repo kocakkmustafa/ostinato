@@ -391,7 +391,7 @@ final class PracticeSessionController extends ChangeNotifier {
     hearing.loudestDb = HeardCause.louder(hearing.loudestDb, level);
     final t = timeline, p = plan;
     if (t == null) {
-      if (p == null) unawaited(_beginGrid(c.sampleRate));
+      if (p == null) _startGrid(c.sampleRate);
       return;
     }
     final b = t.beatAt(c.tStartUs);
@@ -465,6 +465,16 @@ final class PracticeSessionController extends ChangeNotifier {
     _clockJumped = false;
     _uncertain.clear();
     _judgedIn.clear();
+  }
+
+  /// A grid that cannot be made ends the run; "starting" is not kept (O2-067).
+  void _startGrid(int sampleRate) {
+    final epoch = _runEpoch;
+    unawaited(
+      _beginGrid(sampleRate).catchError((Object _) {
+        if (epoch == _runEpoch && running) _fail('grid_failed');
+      }),
+    );
   }
 
   Future<void> _beginGrid(int sampleRate) async {
@@ -616,7 +626,8 @@ final class PracticeSessionController extends ChangeNotifier {
   }
 
   /// Which route this run is on and whether it has a stored calibration.
-  /// Never throws: a missing store or probe means "not calibrated".
+  /// Never throws: a missing store or probe means "not calibrated", and so does
+  /// one without an answer in the time every other read of a start has.
   Future<({AudioEnvironment env, SetupProfile profile})?> _readSetup() async {
     final store = setup;
     if (store == null) return null;
@@ -624,7 +635,7 @@ final class PracticeSessionController extends ChangeNotifier {
       final results = await Future.wait<Object?>([
         environment.read(),
         store.load(),
-      ]);
+      ]).timeout(PracticeAudioRootOwner.captureReadTimeout);
       return (
         env: results[0]! as AudioEnvironment,
         profile: results[1]! as SetupProfile,

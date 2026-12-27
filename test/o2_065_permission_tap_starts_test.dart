@@ -64,6 +64,7 @@ final class _Phone {
           ++settingsOpened;
           return true;
         case 'requestPermissions':
+          if (askingHangs) return Completer<Object?>().future;
           // The controller asks again after a grant: no window, granted.
           return {
             for (final p in call.arguments as List)
@@ -103,6 +104,9 @@ final class _Phone {
   /// Runs while a state is read, before its answer.
   void Function()? duringRead;
   bool silent = false;
+
+  /// The permission plugin never answers the controller's own question.
+  bool askingHangs = false;
 
   /// iOS, and a route change on Android: the end of a capture moves the native
   /// context on, and nobody tells the app.
@@ -771,6 +775,130 @@ void main() {
     await _settle(tester);
     expect(phone.starts, ['record']);
     expect(phone.windows, 0);
+  });
+
+  // O2-067: from the tap on Start to the first sound every wait has an end, and
+  // the page then says so and offers Start again.
+  const notOpened = 'The microphone could not be opened, or it stopped.';
+  const opening = 'Opening the microphone…';
+
+  Future<void> startsAgain(WidgetTester tester, _Phone phone) async {
+    await _tap(tester, 'practice-start');
+    await _settle(tester);
+    expect(phone.starts, hasLength(1));
+    expect(find.textContaining(notOpened), findsNothing);
+  }
+
+  _case('practice: a page that comes up while the microphone opens ends that '
+      'start with a sentence, not with an endless wait', (tester) async {
+    final read = Completer<void>();
+    final phone = await _open(tester, _practice, closeRead: read);
+    await _tap(tester, 'practice-start');
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(find.text(opening), findsOneWidget);
+    final navigator = tester.state<NavigatorState>(find.byType(Navigator));
+    unawaited(
+      navigator.push(
+        MaterialPageRoute<void>(builder: (_) => const Text('on top')),
+      ),
+    );
+    await _settle(tester);
+    read.complete();
+    await _settle(tester);
+    navigator.pop();
+    await _settle(tester);
+    expect(phone.starts, isEmpty);
+    expect(find.text(opening), findsNothing);
+    expect(find.textContaining(notOpened), findsOneWidget);
+    await startsAgain(tester, phone);
+  });
+
+  _case('practice: a page that comes up before the first sound ends it too', (
+    tester,
+  ) async {
+    final phone = await _open(tester, _practice);
+    await _tap(tester, 'practice-start');
+    await tester.pump(const Duration(milliseconds: 200));
+    expect(phone.starts, hasLength(1));
+    final navigator = tester.state<NavigatorState>(find.byType(Navigator));
+    unawaited(
+      navigator.push(
+        MaterialPageRoute<void>(builder: (_) => const Text('on top')),
+      ),
+    );
+    await _settle(tester);
+    navigator.pop();
+    await _settle(tester);
+    expect(phone.running, isNull);
+    expect(find.text(opening), findsNothing);
+    expect(find.textContaining(notOpened), findsOneWidget);
+  });
+
+  _case('practice: a microphone that opens and never sends a sound ends the '
+      'start', (tester) async {
+    final phone = await _open(tester, _practice);
+    await _tap(tester, 'practice-start');
+    await _settle(tester);
+    expect(phone.running, isNotNull);
+    expect(find.text(opening), findsOneWidget);
+    await tester.pump(const Duration(seconds: 2));
+    await _settle(tester);
+    expect(phone.running, isNull);
+    expect(find.textContaining(notOpened), findsOneWidget);
+  });
+
+  _case('practice: a permission that is there but never confirmed ends the '
+      'start after three seconds', (tester) async {
+    final phone = await _open(tester, _practice);
+    phone.askingHangs = true;
+    await _tap(tester, 'practice-start');
+    await _settle(tester); // two seconds
+    expect(find.text(opening), findsOneWidget, reason: 'slow is no fault');
+    await _settle(tester);
+    expect(phone.starts, isEmpty);
+    expect(find.textContaining(notOpened), findsOneWidget);
+    phone.askingHangs = false;
+    await startsAgain(tester, phone);
+  });
+
+  _case('practice: a permission question without a window and without an '
+      'answer ends; one that is only read slowly does not', (tester) async {
+    final phone = await _open(tester, _practice);
+    phone.permissionWindow(PermissionStatus.granted);
+    final answered = MicPermissionGate.request;
+    MicPermissionGate.request = () => Completer<PermissionStatus>().future;
+    await _tap(tester, 'practice-start');
+    await tester.pump(const Duration(seconds: 9));
+    expect(find.textContaining('Microphone access is off'), findsNothing);
+    await tester.pump(const Duration(seconds: 2));
+    await _settle(tester);
+    expect(phone.starts, isEmpty);
+    expect(find.textContaining('Microphone access is off'), findsOneWidget);
+
+    // The window is up for a minute: the learner reads.
+    MicPermissionGate.request = () async {
+      phone.loseForeground();
+      await Future<void>.delayed(const Duration(minutes: 1));
+      return answered();
+    };
+    await _tap(tester, 'practice-start');
+    await tester.pump(const Duration(seconds: 59));
+    expect(phone.starts, isEmpty);
+    await tester.pump(const Duration(seconds: 2));
+    await _settle(tester);
+    expect(phone.starts, hasLength(1));
+  });
+
+  _case('practice: a permission question that fails is a refusal, not '
+      'silence', (tester) async {
+    final phone = await _open(tester, _practice);
+    phone.permissionWindow(PermissionStatus.granted);
+    MicPermissionGate.request = () async =>
+        throw PlatformException(code: 'ERROR_ALREADY_REQUESTING_PERMISSIONS');
+    await _tap(tester, 'practice-start');
+    await _settle(tester);
+    expect(phone.starts, isEmpty);
+    expect(find.textContaining('Microphone access is off'), findsOneWidget);
   });
 
   _case('a running capture is not disturbed by a read for another start', (
