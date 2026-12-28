@@ -52,8 +52,8 @@ CASES = [
     ("zh-Hans", "f4983b080cc3e7c3", "未确认关闭。没有生成", "尚未确认关闭。没有生成"),
     ("es-419", "f4983b080cc3e7c3", "no se confirmó su cierre. No se produjo",
      "aún no se confirmó su cierre. No se produjo"),
-    ("id", "6b1b2aa47b119ab1", "tahap pemetaan menjadi akor tidak ada", "akor belum ada"),
-    ("zh-Hans", "6b1b2aa47b119ab1", "没有步骤将它们映射为一个和弦", "尚无步骤将它们映射为一个和弦"),
+    ("id", "e5bb94b36bcece8d", "aplikasi tidak dapat menggabungkannya menjadi satu akor", "belum dapat"),
+    ("zh-Hans", "e5bb94b36bcece8d", "应用无法把它们合成一个和弦", "尚无法"),
 ]
 
 

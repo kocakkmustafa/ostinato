@@ -29,7 +29,7 @@ TEXTS = {
     "es-419": "Tu progreso guardado fue escrito por una versión más reciente de la app, así que esta versión no lo muestra ni guarda progreso nuevo. Tu archivo guardado se queda como está.",
     "fr": "Ta progression enregistrée a été écrite par une version plus récente de l'appli : cette version ne l'affiche pas et n'enregistre pas de nouvelle progression. Ton fichier enregistré reste tel quel.",
     "hi": "आपकी सहेजी हुई प्रगति ऐप के नए संस्करण ने लिखी थी, इसलिए यह संस्करण उसे नहीं दिखाता और नई प्रगति सहेजता भी नहीं है। आपकी सहेजी हुई फ़ाइल जैसी है वैसी ही रहती है।",
-    "id": "Kemajuan Anda yang tersimpan ditulis oleh versi aplikasi yang lebih baru, jadi versi ini tidak menampilkannya dan tidak menyimpan kemajuan baru. File tersimpan Anda dibiarkan apa adanya.",
+    "id": "Kemajuanmu yang tersimpan ditulis oleh versi aplikasi yang lebih baru, jadi versi ini tidak menampilkannya dan tidak menyimpan kemajuan baru. File tersimpanmu dibiarkan apa adanya.",
     "it": "I tuoi progressi salvati sono stati scritti da una versione più recente dell'app, quindi questa versione non li mostra e non salva nuovi progressi. Il tuo file salvato resta così com'è.",
     "ja": "保存されている進捗は、より新しいバージョンのアプリによって書き込まれたため、このバージョンでは表示されず、新しい進捗も保存されません。保存済みのファイルはそのまま残ります。",
     "ko": "저장된 진행 상황은 더 새로운 버전의 앱이 기록한 것이라, 이 버전에서는 표시되지 않고 새 진행 상황도 저장되지 않습니다. 저장된 파일은 그대로 유지됩니다.",

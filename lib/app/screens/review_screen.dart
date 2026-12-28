@@ -128,8 +128,7 @@ class ReviewScreenRoute extends StatelessWidget {
       ReviewCopyTr.text(
         context,
         'gap.confidence',
-        'Landmark confidence below the bar. Any window like that is not '
-            'counted, not scored as zero.',
+        'Moments when the camera cannot see your body clearly enough. They are left out, not scored as zero.',
       ),
       ReviewCopyTr.text(
         context,

@@ -62,21 +62,21 @@ const Map<String, String> _referenceOnlyEnglishCopy = <String, String>{
 const Map<String, String> _sourceFingerprints = <String, String>{
   'guitar.measured.0': '206:6e8d047f:16e8057c',
   'guitar.notMeasured.0': '873:3b14c537:15916a87',
-  'guitar.notMeasured.1': '149:90eafdc:39e221c1',
+  'guitar.notMeasured.1': '140:458fb9db:504d2062',
   'guitar.notMeasured.2': '223:3fe0ef81:dbaf7e6',
-  'guitar.notMeasured.3': '329:7815cd61:25617ea3',
+  'guitar.notMeasured.3': '259:3aee8c0c:411cd65a',
   'guitar.notMeasured.4': '85:277a2c1:d3fa6e3',
   'guitar.notMeasured.5': '352:4198ff19:1184ba8b',
   'guitar.instrumentSpecificGap': '212:11083d49:9ecae67',
   'guitar.outOfScopeDerived.0': '232:602ee866:a7abc95',
   'guitar.foundations.arms.demoOnlyReason': '394:62fa8f4a:74ee8013',
   'guitar.foundations.arms.blockedBy': '214:1118824e:1f7a6f3f',
-  'guitar.foundations.arms.unblockedBy': '195:19a46a33:4a58e818',
+  'guitar.foundations.arms.unblockedBy': '205:6639ceb:3e5d2708',
   'guitar.foundations.arms.ifItStaysBlocked': '242:63c2d8f2:44e73503',
   'guitar.foundations.foot_support.lockedReason': '271:5fba9b53:2814068e',
   'guitar.foundations.foot_support.unblockedBy': '227:70591648:5ab34ab0',
   'guitar.foundations.open_chords.lockedReason': '778:5c8442fb:7f6c68bd',
-  'guitar.foundations.open_chords.unblockedBy': '444:ed3679e:16db64fb',
+  'guitar.foundations.open_chords.unblockedBy': '334:108aad99:4f492801',
   'guitar.foundations.strum_timing.lockedReason': '434:44824148:608bf925',
   'guitar.foundations.strum_timing.unblockedBy': '447:3c78e4fa:453d823b',
   'guitar.foundations.chords_beyond_eight.lockedReason':
@@ -91,7 +91,7 @@ const Map<String, String> _sourceFingerprints = <String, String>{
   'voice.outOfScopeDerived.1': '214:1e0f51c6:66d94918',
   'voice.foundations.arms.demoOnlyReason': '394:62fa8f4a:74ee8013',
   'voice.foundations.arms.blockedBy': '213:4f2e0bd0:efc1fde',
-  'voice.foundations.arms.unblockedBy': '195:19a46a33:4a58e818',
+  'voice.foundations.arms.unblockedBy': '205:6639ceb:3e5d2708',
   'voice.foundations.arms.ifItStaysBlocked': '242:63c2d8f2:44e73503',
   'voice.foundations.knees_and_chin.lockedReason': '425:3b5fb1d9:4e8529a4',
   'voice.foundations.knees_and_chin.unblockedBy': '203:32b33297:64c0b801',
@@ -109,7 +109,7 @@ const Map<String, String> _sourceFingerprints = <String, String>{
   'piano.foundations.five_finger.unblockedBy': '388:57643345:7fff207b',
   'piano.foundations.arms.demoOnlyReason': '394:62fa8f4a:74ee8013',
   'piano.foundations.arms.blockedBy': '213:75d20b62:7e8f471b',
-  'piano.foundations.arms.unblockedBy': '195:19a46a33:4a58e818',
+  'piano.foundations.arms.unblockedBy': '205:6639ceb:3e5d2708',
   'piano.foundations.arms.ifItStaysBlocked': '242:63c2d8f2:44e73503',
   'piano.foundations.shoulder_tension.lockedReason': '458:235c4c6b:4a2b6a3f',
   'piano.foundations.shoulder_tension.unblockedBy': '159:3c628c58:26c8421c',
@@ -124,7 +124,7 @@ const Map<String, String> _turkishCopy = <String, String>{
   'guitar.notMeasured.0':
       'Akor tanıma, gerçek gitar kayıtlarıyla yaptığımız testte doğru akoru yalnız %15,3 oranında buldu; bu yüzden akorlarına puan vermiyoruz.',
   'guitar.notMeasured.1':
-      'Gitarı tutarken kol ve el konumu puanlanmaz. Eğitmenlerin duruşları stile göre 11–18° farklıdır; konum gösterilir ama değerlendirilmez (M-O-46).',
+      'Gitarı tutarken kol ve el konumu puanlanmaz. Eğitmenlerin duruşları stile göre 11–18° farklıdır; konum gösterilir ama değerlendirilmez.',
   'guitar.notMeasured.2':
       'Parmak yerleşimi ve perdeye basma tekniği puanlanmaz. Kalçaları kadrajda tutan mesafede parmak ucu yalnız birkaç pikseldir; kamera güvenilir bir parmak ölçümü alamaz.',
   'guitar.notMeasured.3':
@@ -150,13 +150,13 @@ const Map<String, String> _turkishCopy = <String, String>{
   'guitar.foundations.arms.blockedBy':
       'Referanstaki eğitmenlerin dirsek ve önkol açıları 39–105° arasında yayılır. Bu aralıktan türetilen tolerans neredeyse hiçbir şeyi hata saymaz; daha dar bir tolerans ise normal stil farkını hata sayar.',
   'guitar.foundations.arms.unblockedBy':
-      'Bu eklem zincirinde stil ile hatayı ayıran bir ölçüm gerekir. Örneğin kayıtlar eğitim amacıyla etiketlenirse uyum farklı amaçlar arasında değil, aynı amaç içinde hesaplanabilir.',
+      'Kolun tutuluşunda stili hatadan ayırmanın bir yolu gerekir. Örneğin her öğretmenin hangi stili gösterdiğini söylediği kayıtlar; böylece öğretmenleri farklı stiller arasında değil, aynı stil içinde karşılaştırırız.',
   'guitar.foundations.arms.ifItStaysBlocked':
       'Bu tarihsel referans notlarını okuyabilirsin. Notlar kişisel ölçüm ya da puan sunmaz.',
   'guitar.foundations.foot_support.unblockedBy':
       'Bacakları gerçekten kadraja alan görüntülerden yeni bir duruş referansı gerekir. Bugünkü referans belden yukarı gitar eğitim çekimlerinden oluşur; mevcut veriden çıkarılacak bir eşik yetmez.',
   'guitar.foundations.open_chords.unblockedBy':
-      'Gerçek çalmada ölçülmüş bir doğruluk artışı gerekir; tek veri kümesine uydurulmuş yeni eşik yetmez. Paylaşılan algılayıcı kodu değiştirilmeden önce, dersin istediği tek ve tutulmuş akora daha yakın gerçek kayıtlarla sınamak gerekir. Bu duruş derslerinde mikrofon girişi de yoktur; doğruluk tek engel değildir.',
+      'Uygulamanın basılı tutulan bir akoru güvenilir biçimde adlandırdığını gerçek çalmada görmemiz gerekir. Bunun için daha çok gerçek kayıt gerekir; en iyisi, bir kez vurulup çınlamaya bırakılan tek akorlardır, çünkü elimizdeki bütün gerçek kayıtlar ritimli çalmadır. Bu duruş derslerinde mikrofon da kullanılmaz; yani eksik olan yalnız doğruluk değildir.',
   'guitar.foundations.strum_timing.unblockedBy':
       'Altı yakın nota başlangıcını tek akora bağlayan adım ve ritim sapmasını değerlendiren eğitmen verisi birlikte gerekir. İlkini tek başına kurmak, karşılaştırılacak dayanağı olmayan bir sayı üretir. Ayrıca bu duruş derslerinde mikrofon girişi yoktur; ölçüm doğrulanmamıştır ve çalmanızı dinleme yolu bulunmaz.',
   'guitar.foundations.chords_beyond_eight.unblockedBy':
@@ -183,7 +183,7 @@ const Map<String, String> _turkishCopy = <String, String>{
   'voice.foundations.arms.blockedBy':
       'Referanstaki eğitmenlerin dirsek ve önkol açıları 43–88° arasında yayılır. Bu aralıktan türetilen tolerans neredeyse hiçbir şeyi hata saymaz; daha dar bir tolerans normal stil farkını hata sayar.',
   'voice.foundations.arms.unblockedBy':
-      'Bu eklem zincirinde stil ile hatayı ayıran bir ölçüm gerekir. Örneğin kayıtlar eğitim amacıyla etiketlenirse uyum farklı amaçlar arasında değil, aynı amaç içinde hesaplanabilir.',
+      'Kolun tutuluşunda stili hatadan ayırmanın bir yolu gerekir. Örneğin her öğretmenin hangi stili gösterdiğini söylediği kayıtlar; böylece öğretmenleri farklı stiller arasında değil, aynı stil içinde karşılaştırırız.',
   'voice.foundations.arms.ifItStaysBlocked':
       'Bu tarihsel referans notlarını okuyabilirsin. Notlar kişisel ölçüm ya da puan sunmaz.',
   'voice.foundations.knees_and_chin.unblockedBy':
@@ -220,7 +220,7 @@ const Map<String, String> _turkishCopy = <String, String>{
   'piano.foundations.arms.blockedBy':
       'Referanstaki eğitmenlerin dirsek ve önkol açıları 20–77° arasında yayılır. Bu aralıktan türetilen tolerans neredeyse hiçbir şeyi hata saymaz; daha dar bir tolerans normal stil farkını hata sayar.',
   'piano.foundations.arms.unblockedBy':
-      'Bu eklem zincirinde stil ile hatayı ayıran bir ölçüm gerekir. Örneğin kayıtlar eğitim amacıyla etiketlenirse uyum farklı amaçlar arasında değil, aynı amaç içinde hesaplanabilir.',
+      'Kolun tutuluşunda stili hatadan ayırmanın bir yolu gerekir. Örneğin her öğretmenin hangi stili gösterdiğini söylediği kayıtlar; böylece öğretmenleri farklı stiller arasında değil, aynı stil içinde karşılaştırırız.',
   'piano.foundations.arms.ifItStaysBlocked':
       'Bu tarihsel referans notlarını okuyabilirsin. Notlar kişisel ölçüm ya da puan sunmaz.',
   'piano.foundations.five_finger.unblockedBy':

@@ -326,7 +326,7 @@
   },
   {
    "class": "microphone",
-   "id": "26c6e2bdc2e5996e",
+   "id": "bf1c5eb8be44474e",
    "sources": [
     "lib/app/screens/guitar_note_observation_screen.dart"
    ],

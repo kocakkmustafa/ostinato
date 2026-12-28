@@ -76,20 +76,20 @@ abstract final class MidiKeyboardCopy {
   static const UiCopy measure = ('Measure the delay', 'Gecikmeyi ölç');
   static const UiCopy measureHow = (
     'Listen to four clicks. Then strike any key together with each of the next eight clicks.',
-    'Dört tık dinle. Sonra gelen sekiz tıkın her biriyle birlikte herhangi bir tuşa bas.',
+    'Dört klik dinle. Sonra gelen sekiz kliğin her biriyle birlikte herhangi bir tuşa bas.',
   );
   static const UiCopy measureMicrophone = (
-    'The clicks run together with the microphone, so your phone may ask for microphone access. Its sound is not used or kept.',
-    'Tıklar mikrofonla birlikte çalışır; bu yüzden telefonun mikrofon izni isteyebilir. Sesi kullanılmaz, saklanmaz.',
+    'The clicks run together with the microphone, so your phone may ask for microphone access. What the microphone hears then is not used or kept.',
+    'Klikler mikrofonla birlikte çalışır; bu yüzden telefonun mikrofon izni isteyebilir. Bu sırada gelen ses kullanılmaz ve saklanmaz.',
   );
   static const UiCopy keysHeard = ('Keys received: {v0}', 'Gelen tuş: {v0}');
   static const UiCopy tooFewTaps = (
     'Too few keys came together with the clicks. Try again when you\'re ready.',
-    'Tıklarla birlikte gelen tuş sayısı az kaldı. Hazır olunca tekrar dene.',
+    'Kliklerle birlikte gelen tuş sayısı az kaldı. Hazır olunca tekrar dene.',
   );
   static const UiCopy uneven = (
     'The distances to the clicks varied too much to measure a delay. You can try again.',
-    'Tıklara uzaklıklar gecikmeyi ölçmek için fazla değişkendi. Tekrar deneyebilirsin.',
+    'Tuşların kliklere uzaklığı çok değişti; bu yüzden gecikme ölçülemedi. Tekrar deneyebilirsin.',
   );
   static const UiCopy measureNoMicrophone = (
     'Without microphone access the delay can\'t be measured. Your notes still arrive; only their timing is not judged.',

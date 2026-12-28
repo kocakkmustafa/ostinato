@@ -44,8 +44,8 @@ abstract final class PianoCopy {
   static const UiCopy connect = ('Connect a keyboard', 'Klavye bağla');
   static const UiCopy click = ('Play with a click', 'Klikle çal');
   static const UiCopy clickMicrophone = (
-    'The click runs together with the microphone, so your phone may ask for microphone access. Its sound is not used or kept.',
-    'Klik mikrofonla birlikte çalışır; bu yüzden telefonun mikrofon izni isteyebilir. Bu sırada gelen ses değerlendirilmez ve saklanmaz.',
+    'The click runs together with the microphone, so your phone may ask for microphone access. What the microphone hears then is not used or kept.',
+    'Klik mikrofonla birlikte çalışır; bu yüzden telefonun mikrofon izni isteyebilir. Bu sırada gelen ses kullanılmaz ve saklanmaz.',
   );
   static const UiCopy noClick = (
     'Without the click the app checks which keys you play, their order, and whether keys written together are pressed together.',
@@ -304,7 +304,7 @@ abstract final class PianoTuningCopy {
   );
   static const UiCopy saved = (
     'Your piano: {v0} cents from standard pitch (A4 = 440 Hz). 100 cents are one semitone.',
-    'Piyanon: standart perdeye (La4 = 440 Hz) göre {v0} sent. 100 sent bir yarım sestir.',
+    'Piyanon: standart perdeye (La4 = 440 Hz) göre {v0} cent. 100 cent bir yarım sestir.',
   );
   static const UiCopy savedAt = (
     'Measured on {v0}. Saved on this phone, not synced. When the microphone judges your notes in a piano lesson, it uses this value.',
@@ -342,7 +342,7 @@ abstract final class PianoTuningCopy {
     'That was a different note. Find {v0} and play it again. If it is the right key, your piano is far from standard pitch.',
     'Bu farklı bir notaydı. {v0} tuşunu bul ve yeniden çal. Doğru tuşsa piyanon standart perdeden çok uzaktır.',
   );
-  static const UiCopy keyCents = ('{v0}: {v1} cents', '{v0}: {v1} sent');
+  static const UiCopy keyCents = ('{v0}: {v1} cents', '{v0}: {v1} cent');
   static const UiCopy kept = (
     'All three keys were read. The value is saved.',
     'Üç tuş da okundu. Değer kaydedildi.',
@@ -353,7 +353,7 @@ abstract final class PianoTuningCopy {
   );
   static const UiCopy tooFar = (
     'Your piano is more than {v0} cents from standard pitch. That is too far to be sure of a key, so no value is saved. A piano tuner can fix this.',
-    'Piyanon standart perdeden {v0} sentten fazla uzak. Bu, tuştan emin olmak için fazla; bu yüzden değer kaydedilmedi. Bunu bir piyano akortçusu düzeltir.',
+    'Piyanon standart perdeden {v0} centten fazla uzak. Bu, tuştan emin olmak için fazla; bu yüzden değer kaydedilmedi. Bunu bir piyano akortçusu düzeltir.',
   );
   static const UiCopy saveFailed = (
     'The change could not be saved. Try again.',
@@ -375,7 +375,7 @@ abstract final class PianoTuningCopy {
   /// On the result of a piano line that the microphone judged.
   static const UiCopy judgedByTuning = (
     'Judged by the measured pitch of your piano: {v0} cents from standard pitch.',
-    'Piyanonun ölçülen perdesine göre değerlendirildi: standart perdeye göre {v0} sent.',
+    'Piyanonun ölçülen perdesine göre değerlendirildi: standart perdeye göre {v0} cent.',
   );
 
   /// Settings, while the piano course is open.

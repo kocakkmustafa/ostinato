@@ -413,8 +413,8 @@
     },
     {
       "id": "unreadable",
-      "en": "The voice notes on this device cannot be read, so singing stays closed here. Update the app and try again.",
-      "tr": "Bu cihazdaki ses kayıtları okunamıyor; bu yüzden söyleme burada kapalı kalır. Uygulamayı güncelleyip yeniden dene."
+      "en": "The data kept for the voice course on this device cannot be read or saved, so singing stays closed here. Check that the phone has free space, update the app and try again.",
+      "tr": "Ses kursu için bu cihazda tutulan bilgiler okunamıyor ya da kaydedilemiyor; bu yüzden söyleme burada kapalı kalır. Telefonda boş yer olduğunu denetle, uygulamayı güncelle ve yeniden dene."
     },
     {
       "id": "lineLabel",

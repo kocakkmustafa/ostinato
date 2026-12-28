@@ -117,8 +117,8 @@ class _GuitarNoteObservationScreenState
                 AudioCaptureClosePhase.unconfirmedInFlight)) {
       return localized(
         context,
-        'The microphone is still closing, or the phone has not confirmed that it is closed. Listening stays off. Refresh the status; this does not start a new recording.',
-        'Mikrofon hâlâ kapanıyor ya da telefon, mikrofonun kapandığını doğrulamadı. Dinleme kapalı kalır. Durumu yenile; bu yeni bir kayıt başlatmaz.',
+        'The microphone is still closing, or the phone has not confirmed that it is closed. Listening stays off. Refresh the status; this does not turn listening on.',
+        'Mikrofon hâlâ kapanıyor ya da telefon, mikrofonun kapandığını doğrulamadı. Dinleme kapalı kalır. Durumu yenile; bu, dinlemeyi başlatmaz.',
       );
     }
     if (!controller.isActive &&

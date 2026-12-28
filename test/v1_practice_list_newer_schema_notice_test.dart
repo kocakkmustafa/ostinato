@@ -54,7 +54,7 @@ const _newerByTag = <String, String>{
   'hi':
       'आपकी सहेजी हुई प्रगति ऐप के नए संस्करण ने लिखी थी, इसलिए यह संस्करण उसे नहीं दिखाता और नई प्रगति सहेजता भी नहीं है। आपकी सहेजी हुई फ़ाइल जैसी है वैसी ही रहती है।',
   'id':
-      'Kemajuan Anda yang tersimpan ditulis oleh versi aplikasi yang lebih baru, jadi versi ini tidak menampilkannya dan tidak menyimpan kemajuan baru. File tersimpan Anda dibiarkan apa adanya.',
+      'Kemajuanmu yang tersimpan ditulis oleh versi aplikasi yang lebih baru, jadi versi ini tidak menampilkannya dan tidak menyimpan kemajuan baru. File tersimpanmu dibiarkan apa adanya.',
   'it':
       'I tuoi progressi salvati sono stati scritti da una versione più recente dell\'app, quindi questa versione non li mostra e non salva nuovi progressi. Il tuo file salvato resta così com\'è.',
   'ja':

@@ -42,10 +42,8 @@ abstract final class ReviewCopyTr {
           'güvenilirlikte bir gövde çizgisi sağlayamadı.',
     ),
     'gap.confidence': _Reviewed(
-      'Landmark confidence below the bar. Any window like that is not '
-          'counted, not scored as zero.',
-      'Vücut noktaları yeterince güvenilir okunmadığında o pencere sayılmaz; '
-          'sıfır puan olarak da değerlendirilmez.',
+      'Moments when the camera cannot see your body clearly enough. They are left out, not scored as zero.',
+      'Kameranın vücudunu yeterince net göremediği anlar. Bunlar sayılmaz; sıfır puan da verilmez.',
     ),
     'gap.scope': _Reviewed(
       'Anything outside what this lesson watches. The camera only looks '

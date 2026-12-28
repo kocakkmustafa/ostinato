@@ -92,7 +92,7 @@ abstract final class AccountRemovalCopy {
   );
   static const UiCopy recentBody = (
     'For your safety, a password can be changed only shortly after you sign in. Sign out, then ask for a new password link on the sign-in page and open it right away. Your data stays on this phone.',
-    'Güvenliğin için şifre yalnız giriş yaptıktan kısa süre sonra değiştirilebilir. Çıkış yap, giriş sayfasında yeni bir şifre bağlantısı iste ve bağlantıyı hemen aç. Verilerin bu telefonda kalır.',
+    'Güvenliğin için şifre yalnız giriş yaptıktan sonraki kısa süre içinde değiştirilebilir. Çıkış yap, giriş sayfasında yeni bir şifre bağlantısı iste ve bağlantıyı hemen aç. Verilerin bu telefonda kalır.',
   );
   static const UiCopy recentSignOut = ('Sign out', 'Çıkış yap');
 

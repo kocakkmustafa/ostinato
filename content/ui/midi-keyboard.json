@@ -104,12 +104,12 @@
     {
       "id": "measureHow",
       "en": "Listen to four clicks. Then strike any key together with each of the next eight clicks.",
-      "tr": "Dört tık dinle. Sonra gelen sekiz tıkın her biriyle birlikte herhangi bir tuşa bas."
+      "tr": "Dört klik dinle. Sonra gelen sekiz kliğin her biriyle birlikte herhangi bir tuşa bas."
     },
     {
       "id": "measureMicrophone",
-      "en": "The clicks run together with the microphone, so your phone may ask for microphone access. Its sound is not used or kept.",
-      "tr": "Tıklar mikrofonla birlikte çalışır; bu yüzden telefonun mikrofon izni isteyebilir. Sesi kullanılmaz, saklanmaz."
+      "en": "The clicks run together with the microphone, so your phone may ask for microphone access. What the microphone hears then is not used or kept.",
+      "tr": "Klikler mikrofonla birlikte çalışır; bu yüzden telefonun mikrofon izni isteyebilir. Bu sırada gelen ses kullanılmaz ve saklanmaz."
     },
     {
       "id": "keysHeard",
@@ -119,12 +119,12 @@
     {
       "id": "tooFewTaps",
       "en": "Too few keys came together with the clicks. Try again when you're ready.",
-      "tr": "Tıklarla birlikte gelen tuş sayısı az kaldı. Hazır olunca tekrar dene."
+      "tr": "Kliklerle birlikte gelen tuş sayısı az kaldı. Hazır olunca tekrar dene."
     },
     {
       "id": "uneven",
       "en": "The distances to the clicks varied too much to measure a delay. You can try again.",
-      "tr": "Tıklara uzaklıklar gecikmeyi ölçmek için fazla değişkendi. Tekrar deneyebilirsin."
+      "tr": "Tuşların kliklere uzaklığı çok değişti; bu yüzden gecikme ölçülemedi. Tekrar deneyebilirsin."
     },
     {
       "id": "measureNoMicrophone",

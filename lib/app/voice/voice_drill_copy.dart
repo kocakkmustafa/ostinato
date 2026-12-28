@@ -382,7 +382,7 @@ abstract final class VoiceDrillCopy {
     'Güvenli menzil çalışması',
   );
   static const UiCopy _forcing = ('Forcing', 'Zorlama');
-  static const UiCopy _syllabic = ('Syllabic singing', 'Heceli söyleyiş');
+  static const UiCopy _syllabic = ('Syllabic singing', 'Hecesel söyleyiş');
   static const UiCopy _melisma = ('Melisma', 'Melisma');
   static const UiCopy _run = ('Run', 'Koşu');
   static const UiCopy _turn = ('Turn', 'Dönüş');

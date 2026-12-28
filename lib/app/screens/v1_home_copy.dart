@@ -86,7 +86,7 @@ abstract final class V1HomeCopy {
   static const UiCopy startNext = ('Start next lesson', 'Sıradaki derse başla');
   static const UiCopy heroBody = (
     'Settle the basic notes and rhythm with measured practice first; widen reading, chords, melody and fingerstyle with the written lessons.',
-    'Önce ölçülü pratikle temel notaları ve ritmi otur; yazılı derslerle okuma, akor, melodi ve parmak stilini genişlet.',
+    'Önce ölçülü pratikle temel notaları ve ritmi oturt; yazılı derslerle okuma, akor, melodi ve parmak stilini genişlet.',
   );
   static const UiCopy noteToolBody = (
     'Check the pitch of a single note with the microphone. It doesn’t count toward a lesson.',

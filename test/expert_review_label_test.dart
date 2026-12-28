@@ -205,7 +205,7 @@ void main() {
       _expected['tr']!,
       'Çalışırken ağrı olursa durun ve bir sağlık uzmanına danışın.',
       'Sürerse uygun bir uzmana danış.',
-      'Eşikler varsayılan değerlerdir. Dışarıdan bir müzik öğretmeni onları gözden geçirmedi.',
+      'Geçmek için gereken değerler varsayılandır. Dışarıdan bir müzik öğretmeni onları gözden geçirmedi.',
     ]) {
       expect(claimTr.hasMatch(s), isFalse, reason: s);
     }
