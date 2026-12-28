@@ -291,12 +291,8 @@ class _LessonRow extends StatelessWidget {
               ),
               if (firstSentence.isNotEmpty) ...<Widget>[
                 const SizedBox(height: OstinatoSpace.smMinus),
-                RichText(
-                  text: TextSpan(
-                    style: hankenText(
-                      size: OstinatoType.captionPlus,
-                      color: OstinatoPalette.of(context).textMuted,
-                    ),
+                Text.rich(
+                  TextSpan(
                     children: <InlineSpan>[
                       TextSpan(text: '$firstSentence '),
                       TextSpan(
@@ -307,10 +303,19 @@ class _LessonRow extends StatelessWidget {
                         ),
                         style: hankenText(
                           size: OstinatoType.captionPlus,
+                          // A span's own weight wins over the bold that Text
+                          // adds for the phone's bold text setting.
+                          weight: MediaQuery.boldTextOf(context)
+                              ? FontWeight.bold
+                              : FontWeight.w400,
                           color: hue.ink,
                         ),
                       ),
                     ],
+                  ),
+                  style: hankenText(
+                    size: OstinatoType.captionPlus,
+                    color: OstinatoPalette.of(context).textMuted,
                   ),
                 ),
               ],
