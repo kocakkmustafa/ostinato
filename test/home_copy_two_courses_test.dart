@@ -282,7 +282,7 @@ void main() {
           'OST-178: shown only while the voice course is open and practised',
       'voice.json#unreadable':
           'O2-116: names the data of the voice course that cannot be read; '
-          'shown only on the screens of the closed voice course',
+          'also shown on the age card of a sung lesson of the open ear course',
       'voice.json#closedUntil':
           'O2-155: says that the voice of the person rests, not the course; the '
           'screen belongs to the closed voice course',

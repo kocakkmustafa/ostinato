@@ -80,10 +80,7 @@ abstract final class VoicePartsCopy {
   );
   static const UiCopy sight = ('Sight-singing', 'Deşifre');
   static const UiCopy articulation = ('Articulation', 'Artikülasyon');
-  static const UiCopy range = (
-    'Range and a held note',
-    'Menzil ve uzun nota',
-  );
+  static const UiCopy range = ('Range and a held note', 'Menzil ve uzun nota');
   static const UiCopy pentatonic = ('Pentatonic scale', 'Pentatonik dizi');
   static const UiCopy majorPentatonic = (
     'Major pentatonic scale',
