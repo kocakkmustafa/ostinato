@@ -2062,7 +2062,6 @@ const appMessageIds = <(String, String), String>{
   ("I checked line or space before I judged the size.", "Boyuna karar vermeden önce çizgi mi aralık mı diye baktım."): "2a64bc8cbd2b6a74",
   ("Pulse checkpoint", "Vuruş geçiş dersi"): "2a76e985fa2f0eff",
   ("Plays F, D, A and E major and C and E minor pentascales hands separately at ♩=100.", "Fa, Re, La ve Mi majör ile Do ve Mi minör pentaskallarını eller ayrı ♩=100'de çalar."): "2a78775d1054956d",
-  ("The microphone is not allowed, so nothing is measured. The metronome and the reference work; the tuner needs the microphone.", "Mikrofon izni verilmediği için ölçüm yapılmıyor. Metronom ve referans çalışır; akort aleti mikrofon ister."): "2a7b26589f9782c9",
   ("C♯ is the black key just to the right of C: the first key of the group of two.", "Do♯, Do'nun hemen sağındaki siyah tuştur: ikili grubun ilk tuşu."): "2a7de61cf5b43fe4",
   ("A cadence sets the key first, so you can hear the two notes as degrees.", "Önce bir kadans tonu kurar; böylece iki notayı derece olarak duyabilirsin."): "2a86154d85e83e23",
   ("Listen to both parts. Was the second one faster, slower or the same?", "İki bölümü dinle. İkincisi daha hızlı mı, daha yavaş mı, aynı mı?"): "2a87a18e9ae5f61b",
