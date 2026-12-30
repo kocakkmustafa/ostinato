@@ -19,7 +19,10 @@ List<Json> buildJudgeCases() {
   void add(String kind, String id, Json input) => cases.add({
     'kind': kind,
     'id': '$kind: $id',
-    'input': jsonCopy(input),
+    'input': {
+      ...jsonCopy(input),
+      if (kind == 'judge') ...?judgeNoteStarts(jsonCopy(input)),
+    },
     'expect': evaluateJudge(kind, jsonCopy(input)),
   });
   void limit(

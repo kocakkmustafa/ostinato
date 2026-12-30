@@ -10,7 +10,6 @@ pub mod attack_locator;
 pub mod fft;
 pub mod gate;
 pub mod latency;
-pub mod neural_onset;
 pub mod note_evaluator;
 pub mod note_observer;
 pub mod note_verifier;

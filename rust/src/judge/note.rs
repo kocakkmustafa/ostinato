@@ -2,7 +2,6 @@
 //! `practice_judge.dart`). Denetimlerin sırası sonucun parçasıdır; kuşku her zaman "duyulamadı"dır.
 
 use crate::dsp::attack_locator::{dart_max, AttackLocator};
-use crate::dsp::neural_onset::neural_attacks;
 use crate::dsp::note_evaluator::{round_i64, NoteError};
 use crate::dsp::note_verifier::{
     NoteVerdict, NoteVerdictReason, NoteVerifier, NoteVerifierConfig, VerifyRequest,
@@ -58,6 +57,10 @@ pub struct NoteJudgeRequest<'a> {
     /// Aralığın bir kısmı kaydedilmedi: boşluğun kenarı saldırıya benzer, yargı verilmez.
     pub incomplete: bool,
     pub config: JudgeConfig,
+    /// Where pitch notes begin, as the caller's detector heard it (Dart
+    /// `noteAttacks`, a trained model that this library does not carry).
+    /// `None`: the rule of `AttackLocator` alone.
+    pub note_starts: Option<&'a [i64]>,
 }
 
 /// Dart `NoteJudgement`.
@@ -87,32 +90,6 @@ fn span(ms: i64, sample_rate: i64) -> Result<i64, NoteError> {
     round_i64(ms.wrapping_mul(sample_rate) as f64 / 1000.0)
 }
 
-/// Two detectors this close together mean one and the same start.
-const SAME_START_MS: i64 = 50;
-
-/// Dart `noteAttacks`: the trained detector says which pitch notes begin; where
-/// the rule of `AttackLocator` hears the same start, its place is kept.
-fn note_attacks(samples: &[f64], rate: i64, kind: EventKind) -> Result<Vec<i64>, NoteError> {
-    let rule = AttackLocator::default().attacks(samples, rate, None, None)?;
-    if kind != EventKind::Pitch {
-        return Ok(rule);
-    }
-    let near = span(SAME_START_MS, rate)?.unsigned_abs();
-    let mut found: Vec<i64> = neural_attacks(samples, rate)?
-        .into_iter()
-        .map(|n| {
-            rule.iter()
-                .copied()
-                .filter(|r| r.abs_diff(n) <= near)
-                .min_by_key(|r| r.abs_diff(n))
-                .unwrap_or(n)
-        })
-        .collect();
-    found.sort_unstable();
-    found.dedup();
-    Ok(found)
-}
-
 /// Dart `judgeNote`.
 ///
 /// # Errors
@@ -131,7 +108,11 @@ pub fn judge_note(r: &NoteJudgeRequest) -> Result<NoteJudgement, NoteError> {
     let skip = span(c.skip_after_onset_ms, rate)?;
     let min_analysis_ms = c.min_analysis_ms.min(r.analysis_ms);
     let needed = skip.wrapping_add(span(min_analysis_ms, rate)?);
-    let attacks = note_attacks(r.samples, rate, r.kind)?;
+    let rule = AttackLocator::default().attacks(r.samples, rate, None, None)?;
+    let attacks = match r.note_starts {
+        Some(starts) if r.kind == EventKind::Pitch => starts.to_vec(),
+        _ => rule,
+    };
     // Beklenen ana en yakın saldırı; eşit uzaklıkta ilki.
     let attack = attacks
         .into_iter()
