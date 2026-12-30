@@ -742,8 +742,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   NoteJudgeInput dco_decode_note_judge_input(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 14)
-      throw Exception('unexpected arr length: expect 14 but see ${arr.length}');
+    if (arr.length != 15)
+      throw Exception('unexpected arr length: expect 15 but see ${arr.length}');
     return NoteJudgeInput(
       samples: dco_decode_list_prim_f_64_strict(arr[0]),
       sampleRate: dco_decode_i_64(arr[1]),
@@ -759,6 +759,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       skipAfterOnsetMs: dco_decode_i_64(arr[11]),
       minAnalysisMs: dco_decode_i_64(arr[12]),
       clipPeak: dco_decode_f_64(arr[13]),
+      noteStarts: dco_decode_opt_list_prim_i_64_strict(arr[14]),
     );
   }
 
@@ -832,6 +833,12 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   ProgressRecord? dco_decode_opt_box_autoadd_progress_record(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return raw == null ? null : dco_decode_box_autoadd_progress_record(raw);
+  }
+
+  @protected
+  Int64List? dco_decode_opt_list_prim_i_64_strict(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null ? null : dco_decode_list_prim_i_64_strict(raw);
   }
 
   @protected
@@ -1542,6 +1549,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     var var_skipAfterOnsetMs = sse_decode_i_64(deserializer);
     var var_minAnalysisMs = sse_decode_i_64(deserializer);
     var var_clipPeak = sse_decode_f_64(deserializer);
+    var var_noteStarts = sse_decode_opt_list_prim_i_64_strict(deserializer);
     return NoteJudgeInput(
       samples: var_samples,
       sampleRate: var_sampleRate,
@@ -1557,6 +1565,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       skipAfterOnsetMs: var_skipAfterOnsetMs,
       minAnalysisMs: var_minAnalysisMs,
       clipPeak: var_clipPeak,
+      noteStarts: var_noteStarts,
     );
   }
 
@@ -1685,6 +1694,19 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
     if (sse_decode_bool(deserializer)) {
       return (sse_decode_box_autoadd_progress_record(deserializer));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  Int64List? sse_decode_opt_list_prim_i_64_strict(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_list_prim_i_64_strict(deserializer));
     } else {
       return null;
     }
@@ -2378,6 +2400,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     sse_encode_i_64(self.skipAfterOnsetMs, serializer);
     sse_encode_i_64(self.minAnalysisMs, serializer);
     sse_encode_f_64(self.clipPeak, serializer);
+    sse_encode_opt_list_prim_i_64_strict(self.noteStarts, serializer);
   }
 
   @protected
@@ -2512,6 +2535,19 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     sse_encode_bool(self != null, serializer);
     if (self != null) {
       sse_encode_box_autoadd_progress_record(self, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_opt_list_prim_i_64_strict(
+    Int64List? self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_list_prim_i_64_strict(self, serializer);
     }
   }
 

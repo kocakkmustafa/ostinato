@@ -42,6 +42,12 @@ void main() {
       final got = evaluateJudge(c['kind'] as String, c['input'] as Json);
       // Another machine may differ in the last bit of `sin` or `log`.
       expect(firstDifference(c['expect'], got, 1e-9), isNull);
+      if (c['kind'] == 'judge') {
+        expect(
+          (c['input'] as Json)['noteStarts'],
+          judgeNoteStarts(c['input'] as Json)?['noteStarts'],
+        );
+      }
     });
   }
 }

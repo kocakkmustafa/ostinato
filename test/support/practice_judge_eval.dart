@@ -78,6 +78,20 @@ NoteJudgeRequest judgeRequest(Json i) {
   );
 }
 
+/// The note starts the Rust half judges at (pitch cases only): the trained
+/// detector is in Dart, so the vector file carries what it heard.
+Json? judgeNoteStarts(Json i) {
+  try {
+    final r = judgeRequest(i);
+    if (r.kind != PracticeEventKind.pitch) return null;
+    return {'noteStarts': noteAttacks(r.samples, r.sampleRate, r.kind)};
+  } on TypeError {
+    rethrow;
+  } on Error {
+    return null;
+  }
+}
+
 /// Every field of a judgement, as the vector file keeps it.
 Json judgementJson(NoteJudgement j) => {
   'mark': j.mark.name,
