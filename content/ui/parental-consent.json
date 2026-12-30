@@ -19,12 +19,12 @@
     {
       "id": "approved",
       "en": "Your parent or guardian approved. You can create your account now.",
-      "tr": "Velin onayladı. Artık hesabını oluşturabilirsin."
+      "tr": "Ebeveynin ya da vasin onayladı. Artık hesabını oluşturabilirsin."
     },
     {
       "id": "denied",
-      "en": "A decision was recorded for this request. An account can’t be created on this device.",
-      "tr": "Bu istek için bir karar kaydedildi. Bu cihazda hesap oluşturulamıyor."
+      "en": "Your parent or guardian did not approve this request. An account can’t be created on this device.",
+      "tr": "Ebeveynin ya da vasin bu isteği onaylamadı. Bu cihazda hesap oluşturulamıyor."
     },
     {
       "id": "checkBirthDate",

@@ -19,11 +19,11 @@ abstract final class ParentalConsentCopy {
   );
   static const UiCopy approved = (
     'Your parent or guardian approved. You can create your account now.',
-    'Velin onayladı. Artık hesabını oluşturabilirsin.',
+    'Ebeveynin ya da vasin onayladı. Artık hesabını oluşturabilirsin.',
   );
   static const UiCopy denied = (
-    'A decision was recorded for this request. An account can’t be created on this device.',
-    'Bu istek için bir karar kaydedildi. Bu cihazda hesap oluşturulamıyor.',
+    'Your parent or guardian did not approve this request. An account can’t be created on this device.',
+    'Ebeveynin ya da vasin bu isteği onaylamadı. Bu cihazda hesap oluşturulamıyor.',
   );
 
   /// The chosen birth month is not one this request can be about.

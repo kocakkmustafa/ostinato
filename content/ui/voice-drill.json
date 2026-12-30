@@ -164,7 +164,7 @@
     {
       "id": "high_note_needs_pushing",
       "en": "A high note only comes when you push.",
-      "tr": "Tiz bir nota yalnız ittiğinde geliyor."
+      "tr": "Tiz bir nota yalnız zorladığında geliyor."
     },
     {
       "id": "mouth_dry_voice_easy",
@@ -289,7 +289,7 @@
     {
       "id": "push_louder_to_reach_a_note",
       "en": "You push louder to reach a note.",
-      "tr": "Bir notaya ulaşmak için daha gür itiyorsun."
+      "tr": "Bir notaya ulaşmak için sesini daha gür çıkarıp zorluyorsun."
     },
     {
       "id": "lift_chin_for_high_note",
@@ -414,7 +414,7 @@
     {
       "id": "keep_singing",
       "en": "Keep singing",
-      "tr": "Nefes almadan devam et"
+      "tr": "Söylemeye devam et"
     },
     {
       "id": "chest_voice",
