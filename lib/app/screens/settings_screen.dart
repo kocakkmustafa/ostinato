@@ -176,6 +176,7 @@ class SettingsScreen extends StatelessWidget {
               if (AccountScope.maybeOf(context)?.connection
                   case final AccountConnection account) ...<Widget>[
                 OutlinedButton.icon(
+                  key: const Key('settings-account'),
                   onPressed: () => Navigator.of(context).push<void>(
                     MaterialPageRoute<void>(builder: account.pageBuilder),
                   ),
