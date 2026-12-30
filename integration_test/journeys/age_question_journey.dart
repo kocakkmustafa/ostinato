@@ -26,8 +26,7 @@ Future<void> _signIn(Journey j) async {
   await j.openAccount();
   final fields = _in(find.byType(TextField));
   await j.until(fields, 'the sign-in form');
-  await j.tester.enterText(fields.at(0), _email);
-  await j.tester.enterText(fields.at(1), _password);
+  await j.fill(fields, [_email, _password]);
   await j.scrollTo(_button, _page);
   await j.tap(_button, 'sign in');
   await j.settle(20);
@@ -98,6 +97,13 @@ void ageQuestionJourneys() {
     await j.scrollTo(_notNow, _page);
     j.server.ageDeclarations = <Object>[stored];
     await _answer(j, 1990);
+    for (var i = 0; i < 300 && j.server.declaredAges.isEmpty; i++) {
+      await j.settle(1);
+    }
+    if (j.server.declaredAges.isEmpty) {
+      final shown = j.tester.widgetList<Text>(find.byType(Text));
+      fail('no answer was sent; on screen: ${shown.map((t) => t.data)}');
+    }
     expect(j.server.declaredAges.single['p_birth_year_month'], '1990-01');
     expect(_page, findsNothing);
 

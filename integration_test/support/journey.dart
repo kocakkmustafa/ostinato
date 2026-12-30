@@ -203,6 +203,24 @@ class Journey {
     await until(find.byType(MotionAccountPage), 'the account page opens');
   }
 
+  /// Fills the first fields of [fields] in order. A device's keyboard shrinks
+  /// the page and a lazy list drops what left it, so it is closed each time.
+  Future<void> fill(Finder fields, List<String> texts) async {
+    for (final (index, text) in texts.indexed) {
+      for (var i = 0; i < 100 && fields.evaluate().length <= index; i++) {
+        await settle(1);
+      }
+      expect(
+        fields.evaluate().length,
+        greaterThan(index),
+        reason: 'field ${index + 1} is on the page',
+      );
+      await tester.enterText(fields.at(index), text);
+      FocusManager.instance.primaryFocus?.unfocus();
+      await settle(5);
+    }
+  }
+
   /// Opens a list of numbers and picks one, as a person does.
   Future<void> choose(Finder field, String value) async {
     await tap(field, 'open the list for $value');

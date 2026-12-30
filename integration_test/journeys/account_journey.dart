@@ -29,8 +29,7 @@ Future<void> signIn(Journey j) async {
   await _openFromSettings(j, _accountButton, 'the account page');
   await j.until(_fields, 'the sign-in form');
   await j.picture('account-1-sign-in');
-  await j.tester.enterText(_fields.at(0), _email);
-  await j.tester.enterText(_fields.at(1), _password);
+  await j.fill(_fields, [_email, _password]);
   await j.tap(find.widgetWithText(FilledButton, 'Sign in'), 'sign in');
   await j.settle(30);
 }
