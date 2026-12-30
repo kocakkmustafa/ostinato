@@ -85,7 +85,8 @@ jobs:
           sudo udevadm trigger --name-match=kvm
           tools_bin="$ANDROID_HOME/cmdline-tools/latest/bin"
           image="system-images;android-35;google_apis;x86_64"
-          yes | "$tools_bin/sdkmanager" --install "platform-tools" "emulator" "$image" > /dev/null
+          # Not a pipe: `yes` ends with SIGPIPE, which pipefail counts as a failure.
+          "$tools_bin/sdkmanager" --install "platform-tools" "emulator" "$image" > /dev/null < <(yes)
           echo no | "$tools_bin/avdmanager" create avd --force --name screen --package "$image" --device pixel_6
           nohup "$ANDROID_HOME/emulator/emulator" -avd screen -port 5554 -no-window -no-audio -no-boot-anim \
             -no-snapshot -gpu swiftshader_indirect -camera-back none -camera-front none > "$RUNNER_TEMP/emulator.log" 2>&1 &
