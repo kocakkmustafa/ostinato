@@ -12,6 +12,7 @@ import 'package:ostinato/app/onboarding_store.dart';
 import 'package:ostinato/app/ostinato_release_policy.dart';
 import 'package:ostinato/app/screens/library_screen.dart';
 import 'package:ostinato/app/screens/settings_screen.dart';
+import 'package:ostinato/app/stage/stage_home_screen.dart';
 import 'package:ostinato/main.dart' as production;
 import 'package:path_provider/path_provider.dart';
 import 'package:supabase_flutter/supabase_flutter.dart'
@@ -39,14 +40,28 @@ class Journey {
   // Android: the binding takes the image surface back after each test.
   bool _surfaceConverted = false;
 
-  // The two closed switches of the parent path (O2-057), for this journey only.
+  // The two closed switches of O2-057 (the parent path and the age question at
+  // the opening), for this journey only.
   bool _parentPath = false;
+  bool _ageQuestion = false;
+
+  // Empty unless a journey signs in and keeps the session ([keepSession]).
+  LocalStorage _session = _NoSession();
 
   /// Starts the app on an empty install. [welcomed]: as a person who finished
   /// the welcome earlier, so the stage opens at once. [parentPath]: the app as
   /// it would be with the parent path and the age question switched on.
-  Future<void> start({bool welcomed = false, bool parentPath = false}) async {
+  /// [ageQuestion]: the age question alone, or off beside the parent path.
+  /// [keepSession]: a sign-in is still there after [restart], as on a device.
+  Future<void> start({
+    bool welcomed = false,
+    bool parentPath = false,
+    bool? ageQuestion,
+    bool keepSession = false,
+  }) async {
     _parentPath = parentPath;
+    _ageQuestion = ageQuestion ?? parentPath;
+    _session = keepSession ? _KeptSession() : _NoSession();
     // Only the test app's own folders on a test device; on the host they are
     // new temporary folders already.
     for (final folder in [
@@ -86,9 +101,9 @@ class Journey {
 
   Future<(MotionAccountRuntime, AccountConnection)> _account() async =>
       initializeMotionAccount(
-        sessionStorage: _NoSession(),
+        sessionStorage: _session,
         parentalConsentEnabled: _parentPath || ostinatoParentalConsentEnabled,
-        ageQuestionAtOpening: _parentPath || ostinatoAgeQuestionAtOpening,
+        ageQuestionAtOpening: _ageQuestion || ostinatoAgeQuestionAtOpening,
         initializeRuntime:
             ({
               required url,
@@ -108,7 +123,7 @@ class Journey {
               onDeletedAccount: onDeletedAccount,
               localAccountIds: localAccountIds,
               membershipCache: membershipCache,
-              sessionStorage: _NoSession(),
+              sessionStorage: _session,
               lastConfirmationStore: lastConfirmationStore,
             ),
       );
@@ -178,6 +193,27 @@ class Journey {
     await until(find.byType(SettingsScreen), 'settings open');
   }
 
+  /// Settings, then the account button; found by place, so in every language.
+  Future<void> openAccount() async {
+    await until(find.byType(StageHomeScreen), 'the stage is open');
+    await openSettings();
+    final button = find.byKey(const Key('settings-account'));
+    await scrollTo(button, find.byType(SettingsScreen));
+    await tap(button, 'the account page');
+    await until(find.byType(MotionAccountPage), 'the account page opens');
+  }
+
+  /// Opens a list of numbers and picks one, as a person does.
+  Future<void> choose(Finder field, String value) async {
+    await tap(field, 'open the list for $value');
+    final item = find.text(value).hitTestable();
+    for (var i = 0; i < 60 && item.evaluate().isEmpty; i++) {
+      await tester.drag(find.byType(Scrollable).last, const Offset(0, -200));
+      await settle(1);
+    }
+    await tap(find.text(value).last, 'pick $value');
+  }
+
   /// A picture for the person who reads the run; only on a device.
   Future<void> picture(String name) async {
     expect(tester.takeException(), isNull, reason: 'before picture $name');
@@ -204,6 +240,23 @@ void journey(String name, Future<void> Function(Journey) body) {
       await j.close();
     }
   });
+}
+
+/// The session of one journey, kept over [Journey.restart] and nowhere else.
+class _KeptSession extends LocalStorage {
+  String? _value;
+
+  @override
+  Future<void> initialize() async {}
+  @override
+  Future<bool> hasAccessToken() async => _value != null;
+  @override
+  Future<String?> accessToken() async => _value;
+  @override
+  Future<void> persistSession(String persistSessionString) async =>
+      _value = persistSessionString;
+  @override
+  Future<void> removePersistedSession() async => _value = null;
 }
 
 /// No session is kept between journeys.
