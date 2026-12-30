@@ -92,9 +92,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             children: <Widget>[
               const SizedBox(height: OstinatoSpace.md),
               const Expanded(child: _WelcomeStep()),
-              // PLANTED FAULT: overflows with the largest text only.
-              if (MediaQuery.textScalerOf(context).scale(10) > 20)
-                const Row(children: [SizedBox(width: 4000, height: 1)]),
               Padding(
                 padding: const EdgeInsets.fromLTRB(
                   OstinatoSpace.xlMinus,
@@ -107,7 +104,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   // The stage is the root after the welcome (OST-167): the
                   // button never names a library that does not open.
                   label: localized(context, 'Start', 'Başlat'),
-                  onPressed: () {}, // PLANTED FAULT
+                  onPressed: _finish,
                 ),
               ),
             ],

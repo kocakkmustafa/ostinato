@@ -384,7 +384,7 @@ class PracticeResultScreen extends StatelessWidget {
               children: [
                 Text(
                   '${st.symbol} $n',
-                  key: Key('planted-${m.name}'),
+                  key: Key('result-count-${m.name}'),
                   // Glyph before number in every locale (RTL put it after).
                   textDirection: TextDirection.ltr,
                   style: hankenText(
