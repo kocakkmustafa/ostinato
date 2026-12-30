@@ -228,7 +228,7 @@ Future<void> runJudgeBench({
   for (final (i, c) in cases.indexed) {
     final dart = await product(c.request);
     final rust = (await judgeNoteInRustOffMain(
-      c.request,
+      i == 0 ? bridgeOnly(c.request) : c.request,
       loader: loader,
     )).answer;
     log({
