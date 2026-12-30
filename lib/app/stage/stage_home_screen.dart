@@ -1309,7 +1309,8 @@ class _StageHomeScreenState extends State<StageHomeScreen>
         await check().timeout(widget.paidCheckTimeout);
       }
       if (!mounted) return false;
-      if (!isTopPage(context)) {
+      // Gone on to a page or a layer: no membership page over it (O2-065).
+      if (!isTopPage(context) || _layers.isOpen) {
         _notStarted();
         return false;
       }
