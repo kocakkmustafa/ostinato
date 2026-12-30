@@ -82,18 +82,21 @@ pub fn neural_attacks(samples: &[f64], sample_rate: i64) -> Result<Vec<i64>, Dsp
         return Err(DspError::BadConfig);
     };
     let energy = band_energies(samples, sample_rate)?;
-    let probability = model.run(&energy);
+    // The network gives the logit of the Dart probability. Comparing logits is
+    // the same decision and needs no `exp`, which the library does not import.
+    let logit = model.run(&energy);
+    let cut = (model.threshold / (1.0 - model.threshold)).ln();
 
     let mut found = Vec::new();
     let mut last = -3_i64;
-    for (i, &p) in probability.iter().enumerate() {
+    for (i, &p) in logit.iter().enumerate() {
         let at = i as i64;
         // Also false for NaN, so broken audio gives no beginnings.
-        let loud = p > model.threshold;
+        let loud = p > cut;
         if !loud || at - last < 3 {
             continue;
         }
-        let around = probability.iter().skip(i.saturating_sub(2));
+        let around = logit.iter().skip(i.saturating_sub(2));
         if around.take(i.min(2) + 3).any(|&other| other > p) {
             continue;
         }
@@ -178,7 +181,7 @@ fn band_energies(x: &[f64], sample_rate: i64) -> Result<Vec<f64>, DspError> {
 }
 
 impl Model {
-    /// One value in 0..1 per frame.
+    /// One logit per frame.
     fn run(&self, energy: &[f64]) -> Vec<f64> {
         let frames = energy.len() / BANDS;
         // Two input planes: the level and its rise since the frame before.
@@ -231,7 +234,7 @@ impl Model {
                     }
                     z += out * (own + sum.max(0.0));
                 }
-                1.0 / (1.0 + (-z).exp())
+                z
             })
             .collect()
     }
