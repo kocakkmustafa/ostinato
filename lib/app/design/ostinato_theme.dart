@@ -234,11 +234,7 @@ TextTheme _flatTextTheme(TextTheme t) => t.copyWith(
 Widget ostinatoAppBuilder(BuildContext context, Widget? child) {
   final locale = Localizations.localeOf(context);
   setTypographyLocale(locale);
-  // PLANTED FAULT: left to right in every language.
-  final content = Directionality(
-    textDirection: TextDirection.ltr,
-    child: child ?? const SizedBox.shrink(),
-  );
+  final content = child ?? const SizedBox.shrink();
   final base = Theme.of(context);
   var theme = OstinatoThemes.accessible(base, MediaQuery.of(context));
   if (trackingBreaksShaping(locale)) {
