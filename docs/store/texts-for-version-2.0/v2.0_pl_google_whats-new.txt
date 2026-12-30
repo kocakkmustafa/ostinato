@@ -1,0 +1,7 @@
+Ostinato 2.0 daje więcej do ćwiczenia.
+
+• Ekran główny zaczyna się teraz od twojej lekcji gitary. Dotknij „Odtwórz”, aby zacząć.
+• Więcej lekcji w kursie gitary i w kursie kształcenia słuchu.
+• Więcej bezpłatnych lekcji: poziom 1 każdego kursu jest dłuższy.
+• Kształcenie słuchu pokazuje teraz listę ćwiczeń, które sprawiły ci trudność, z przyciskiem „Ćwicz jeszcze raz”.
+• W ustawieniach jest nowy wiersz „Pomoc i opinie”, który otwiera stronę pomocy.

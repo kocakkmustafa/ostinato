@@ -1,0 +1,7 @@
+Ostinato 2.0 hadir dengan lebih banyak bahan latihan.
+
+• Layar utama kini terbuka di pelajaran gitarmu. Ketuk "Putar" untuk mulai.
+• Lebih banyak pelajaran di kursus gitar dan kursus latihan pendengaran.
+• Lebih banyak pelajaran gratis: level 1 setiap kursus kini lebih panjang.
+• Latihan pendengaran kini menampilkan daftar latihan yang terasa sulit bagimu, dengan tombol "Berlatih lagi".
+• Di Pengaturan ada baris baru "Bantuan dan masukan" yang membuka halaman dukungan.

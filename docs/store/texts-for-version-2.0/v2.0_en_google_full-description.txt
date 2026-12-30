@@ -1,0 +1,34 @@
+Ostinato is a guitar practice app by Yula Lab. You play, it listens, and it shows you what it heard, note by note.
+
+This release opens 338 lessons and 7 level tests: guitar 269 lessons and 5 level tests, ear training 69 lessons and 2 level tests.
+
+It is made for learning on your own, at your own pace, with a tuner and a click always at hand.
+
+HOW PRACTICE WORKS
+• In most measured lessons you play along with a click and a scrolling tab. The app listens on your phone and marks each note: correct, different note or couldn't hear.
+• "Couldn't hear" is a result of its own. A note too quiet or muted to recognise goes there, not to "different note".
+• Most modules have a checkpoint that opens the next one. Where the listening engine can't measure a lesson (chords, for example), the lesson says so and you finish it with a self-check, labelled as self-reported. Guitar level tests are not measured by the microphone.
+• Where a lesson has a tempo ladder, start slow and step the tempo up. "Wait for me" holds the line on each note until you play it.
+• Your weekly goal counts the days you practise, and your streak the weeks you reach it; your results are saved on this phone and are not synced between devices.
+
+EAR TRAINING
+• On-screen drills on intervals, chords, scales, rhythm and melody. Each answer is checked on the screen.
+• Clapping lessons listen to your claps along with the click.
+• Drills you found tricky are listed, so you can practise them again.
+• The two level tests here go part by part; you repeat only the part you haven't passed. Singing is not measured: you check it yourself, and it is labelled as self-reported.
+
+TOOLS
+• A free tuner with auto, manual and chromatic modes, plus alternate tunings such as Drop D and DADGAD.
+• Setup wizard: phone placement, room noise, latency check and tuning.
+• Left-handed view and colour-blind-friendly colours. Results also use shapes and symbols, not colour alone.
+• The app and its course text come in 14 languages.
+
+YOUR SOUND STAYS ON YOUR PHONE
+Sound is analysed on the device. No recordings leave the phone, and we don't record students to train anything. "Listen to my own recording" is off by default. If you turn it on, your take stays on this device and is deleted when you start the next run or leave the lesson.
+
+MEMBERSHIP
+Level 1 of the guitar course (49 lessons and a level test) and level 1 of ear training (33 lessons and a level test) are free, with no account needed. Later levels need an Ostinato membership, with a monthly and a yearly plan. Prices are shown in the store and in the app before you buy.
+Payment is charged to your Google Play account. The membership renews automatically until you cancel it. You can manage or cancel it at any time in Google Play under Subscriptions.
+
+Terms of Use: https://yulalab.com/en/terms
+Privacy Policy: https://yulalab.com/en/privacy/motion
