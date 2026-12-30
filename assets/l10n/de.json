@@ -2868,14 +2868,14 @@
 "9c82318b5cc7f3aa":"Anderer Ton, ti einen Halbton zu tief.",
 "dbe1395108f7c6a2":"Anderer Ton, fa einen Halbton zu hoch.",
 "caf9114f86668d4a":"{v0} von {v1} gemessenen Tönen haben gepasst.",
-"e762b78cdccf4e84":"Nicht gemessen: {v0}. Die App kann diese Töne nicht beurteilen. Markieren Sie die Töne, die Sie gut gesungen haben.",
+"e762b78cdccf4e84":"Nicht gemessen: {v0}. Die App kann diese Töne nicht beurteilen. Markiere die Töne, die du gut gesungen hast.",
 "77a80a42a5f354e1":"Nicht gemessen: {v0}.",
 "53889867c16ab67d":"Ton {v0}, nicht gemessen: Ich habe ihn gut gesungen",
 "f89976c51cb9bcec":"Alle markieren",
 "80c75a10af09049b":"Markierungen entfernen",
-"067405da3205b5ca":"Von Ihnen markiert: {v0} von {v1}. Das ist Ihre eigene Angabe, keine Messung.",
-"55ee2e38d90bd840":"Markieren Sie die Töne, die Sie gut gesungen haben. Sind genug markiert, wird der Teil gespeichert.",
-"d4bb933dcbb5528e":"Nach Ihrer eigenen Angabe erledigt und gespeichert",
+"067405da3205b5ca":"Von dir markiert: {v0} von {v1}. Das ist deine eigene Angabe, keine Messung.",
+"55ee2e38d90bd840":"Markiere die Töne, die du gut gesungen hast. Sind genug markiert, wird der Teil gespeichert.",
+"d4bb933dcbb5528e":"Nach deiner eigenen Angabe erledigt und gespeichert",
 "4a479f9be51c7ac8":"Alle Teile sind erledigt."
 }
 }
