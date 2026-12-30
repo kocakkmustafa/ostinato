@@ -9,6 +9,8 @@ on:
     branches: ["main"]
     paths:
       - "lib/app/practice/**"
+      - "lib/app/audio/**"
+      - "lib/src/rust/**"
       - "packages/ostinato_audio/**"
       - "rust/**"
       - "hook/**"
@@ -20,6 +22,8 @@ on:
     branches: ["main"]
     paths:
       - "lib/app/practice/**"
+      - "lib/app/audio/**"
+      - "lib/src/rust/**"
       - "packages/ostinato_audio/**"
       - "rust/**"
       - "hook/**"
