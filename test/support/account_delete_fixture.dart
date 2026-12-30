@@ -86,6 +86,12 @@ final class AccountDeleteTransport {
   int ageReads = 0;
   bool ageReadFails = false;
 
+  /// Bodies of the writes to the shared profile.
+  final List<Object?> profileWrites = [];
+
+  /// The server's membership answer; null: an answer that proves nothing.
+  Map<String, Object>? membershipAnswer;
+
   /// Bodies of the one-time age declaration.
   final List<Map<String, dynamic>> declaredAges = [];
 
@@ -172,7 +178,13 @@ final class AccountDeleteTransport {
         ),
       );
     }
-    if (request.url.path.endsWith('/motion_profiles')) return _json(<Object>[]);
+    if (request.url.path.endsWith('/motion_profiles')) {
+      if (request.method != 'GET') profileWrites.add(jsonDecode(request.body));
+      return _json(<Object>[]);
+    }
+    if (request.url.path.endsWith('/motion-check-membership')) {
+      return _json(membershipAnswer ?? <String, Object>{});
+    }
     // Core 5832031 account page age read: a declared adult without consent row.
     if (request.method == 'GET' &&
         request.url.path.endsWith('/motion_age_declarations')) {

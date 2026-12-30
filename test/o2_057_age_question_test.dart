@@ -187,6 +187,7 @@ void main() {
           onAgeBlocked: onBlocked,
           underThirteen: kept,
           onUnderThirteen: onUnderThirteen,
+          supportDirectory: h.root,
         ),
       ))!;
       try {
@@ -463,6 +464,362 @@ void main() {
         });
       }
     });
+
+    // The question as a person answers it: on the page, by its own buttons.
+    Future<void> choose(WidgetTester tester, int year, int month) async {
+      for (final (key, label) in [
+        ('motion-birth-year', '$year'),
+        ('motion-birth-month', month.toString().padLeft(2, '0')),
+      ]) {
+        final field = find.byKey(ValueKey(key));
+        await tester.ensureVisible(field);
+        await tester.tap(field);
+        await tester.pumpAndSettle();
+        // The open menu builds only the entries it shows.
+        await tester.scrollUntilVisible(
+          find.text(label),
+          200,
+          scrollable: find.byType(Scrollable).last,
+        );
+        await tester.pumpAndSettle();
+        await tester.tap(find.text(label).last);
+        await tester.pumpAndSettle();
+      }
+    }
+
+    Future<void> press(WidgetTester tester, String label) async {
+      await tester.ensureVisible(find.text(label));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(label));
+      await settle(tester);
+      await settle(tester);
+    }
+
+    Map<String, Object?> row(int year, int month, String? country) => {
+      'birth_year_month': '$year-${month.toString().padLeft(2, '0')}',
+      'country': country,
+      'policy_version': MotionAgePolicy.version,
+    };
+
+    void region(WidgetTester tester, String? country) {
+      tester.platformDispatcher.localeTestValue = Locale('en', country);
+      addTearDown(tester.platformDispatcher.clearLocaleTestValue);
+    }
+
+    final saveProfile = find.widgetWithText(FilledButton, 'Save profile');
+    const limitedText =
+        'Until you answer, some account features stay closed. You keep what '
+        'you have bought, and practice on this device keeps working.';
+
+    testWidgets('an adult answers on the page: stored once with the country, '
+        'the page closes, and no later start asks', (tester) async {
+      region(tester, 'NZ');
+      await withApp(tester, (h, c) async {
+        h.transport.ageDeclarations = [];
+        await tester.pumpWidget(shell(c));
+        await settle(tester, asked);
+        expect(find.text(limitedText), findsOneWidget);
+        await choose(tester, 1990, 5);
+        // What the server holds from the answer on.
+        h.transport.ageDeclarations = [row(1990, 5, 'NZ')];
+        await press(tester, 'Confirm age');
+        expect(h.transport.declaredAges, [
+          {
+            'p_birth_year_month': '1990-05',
+            'p_country': 'NZ',
+            'p_policy_version': MotionAgePolicy.version,
+          },
+        ]);
+        expect(page, findsNothing);
+        expect(find.text('home'), findsOneWidget);
+      });
+      await withApp(tester, (h, c) async {
+        h.transport.ageDeclarations = [row(1990, 5, 'NZ')];
+        await tester.pumpWidget(shell(c));
+        await settle(tester);
+        await settle(tester);
+        expect(h.transport.ageReads, 1);
+        expect(page, findsNothing);
+      });
+    });
+
+    testWidgets('an unlisted or unknown country counts as 18: at 17 the parent '
+        'is asked first; a listed country of 13 lets the same person on', (
+      tester,
+    ) async {
+      final today = ageToday();
+      final year = today.year - 18;
+      // 17 on every day of this month, by the rule of the birth month.
+      expect(MotionAgePolicy.ageOn(year, today.month, today), 17);
+      for (final (country, needsParent) in [
+        ('NZ', true),
+        (null, true),
+        ('US', false),
+      ]) {
+        region(tester, country);
+        await withApp(tester, (h, c) async {
+          h.transport.ageDeclarations = [];
+          await tester.pumpWidget(shell(c));
+          await settle(tester, asked);
+          await choose(tester, year, today.month);
+          h.transport.ageDeclarations = [row(year, today.month, country)];
+          await press(tester, 'Confirm age');
+          expect(
+            h.transport.declaredAges.single['p_country'],
+            country,
+            reason: '$country',
+          );
+          expect(asked(), needsParent, reason: '$country');
+          expect(
+            find.text('Send approval request'),
+            needsParent ? findsOneWidget : findsNothing,
+          );
+          // Nobody is written to before a parent's address is given.
+          expect(h.transport.consentRequests, isEmpty);
+        });
+      }
+    });
+
+    testWidgets('under 13 at the opening, parent path off: the block of '
+        'before, nothing is sent, no parent page; the account stays limited '
+        'and can be deleted', (tester) async {
+      var blocks = 0;
+      await withApp(
+        tester,
+        onBlocked: () async => blocks++,
+        onUnderThirteen: (_) async => fail('no note'),
+        (h, c) async {
+          h.transport.ageDeclarations = [];
+          await tester.pumpWidget(shell(c));
+          await settle(tester, asked);
+          expect(shown(tester).underThirteenConsentEnabled, isFalse);
+          expect(shown(tester).onUnderThirteen, isNull);
+          await choose(tester, ageToday().year - 5, 1);
+          await press(tester, 'Confirm age');
+          expect(blocks, 1);
+          expect(
+            find.textContaining('This account stays limited;'),
+            findsOneWidget,
+          );
+          expect(find.byType(ParentalConsentPage), findsNothing);
+          expect(find.text('Send approval request'), findsNothing);
+          expect(
+            tester
+                .widget<FilledButton>(
+                  find.widgetWithText(FilledButton, 'Confirm age'),
+                )
+                .onPressed,
+            isNull,
+          );
+          await press(tester, 'Not now');
+          expect(find.text('home'), findsOneWidget);
+
+          // Not asked again, and no other age is taken on the account page.
+          final reads = h.transport.ageReads;
+          await tester.pumpWidget(shell(c, key: const ValueKey(2)));
+          await settle(tester);
+          expect(page, findsNothing);
+          expect(h.transport.ageReads, reads);
+          await tester.pumpWidget(
+            MaterialApp(home: Builder(builder: c.pageBuilder)),
+          );
+          await settle(tester);
+          expect(shown(tester).ageBlocked, isTrue);
+          expect(tester.widget<FilledButton>(saveProfile).onPressed, isNull);
+          expect(
+            tester
+                .widget<TextButton>(
+                  find.widgetWithText(TextButton, 'Delete Yula Lab account'),
+                )
+                .onPressed,
+            isNotNull,
+          );
+          expect(blocks, 1);
+          expect(h.transport.declaredAges, isEmpty);
+          expect(h.transport.consentRequests, isEmpty);
+          expect(h.transport.deleteCalls, 0);
+          expect(tokens.token, isNull);
+        },
+      );
+    });
+
+    testWidgets('until the answer the shared profile stays closed, also when '
+        'the page could not read the age; switched off nothing is limited', (
+      tester,
+    ) async {
+      for (final (open, readable, saves) in [
+        (true, true, false),
+        (true, false, false),
+        (false, true, true),
+        (false, false, true),
+      ]) {
+        final reason = 'switch $open, readable $readable';
+        await withApp(tester, question: open, (h, c) async {
+          h.transport.ageDeclarations = [];
+          h.transport.ageReadFails = !readable;
+          await tester.pumpWidget(
+            MaterialApp(home: Builder(builder: c.pageBuilder)),
+          );
+          await settle(tester);
+          expect(
+            find.text(limitedText),
+            open && readable ? findsOneWidget : findsNothing,
+            reason: reason,
+          );
+          await tester.enterText(
+            find.widgetWithText(TextField, 'Display name'),
+            'Name',
+          );
+          await tester.pump();
+          // The connection is back; the page still knows nothing.
+          h.transport.ageReadFails = false;
+          await tester.ensureVisible(saveProfile);
+          await tester.pumpAndSettle();
+          await tester.tap(saveProfile, warnIfMissed: false);
+          await settle(tester);
+          expect(
+            h.transport.profileWrites,
+            saves ? hasLength(1) : isEmpty,
+            reason: reason,
+          );
+        });
+      }
+    });
+
+    testWidgets('with a stated age the shared profile is saved with the switch '
+        'on; an age that cannot be read is no answer', (tester) async {
+      for (final readable in [true, false]) {
+        await withApp(tester, (h, c) async {
+          h.transport.ageReadFails = !readable;
+          await tester.pumpWidget(
+            MaterialApp(home: Builder(builder: c.pageBuilder)),
+          );
+          await settle(tester);
+          final error = await outcome(
+            tester,
+            () => shown(tester).account.saveDisplayName('Name'),
+          );
+          expect(error, readable ? isNull : isNotNull);
+          expect(h.transport.profileWrites, readable ? hasLength(1) : isEmpty);
+        });
+      }
+    });
+
+    testWidgets('a name saved for one account is never written to another that '
+        'signs in meanwhile', (tester) async {
+      for (final open in [true, false]) {
+        await withApp(tester, question: open, (h, c) async {
+          await tester.pumpWidget(
+            MaterialApp(home: Builder(builder: c.pageBuilder)),
+          );
+          await settle(tester);
+          await outcome(tester, () async {
+            final saving = shown(tester).account.saveDisplayName('Name');
+            await Future.wait([
+              h.replace(bobUuid, 'B-session1'),
+              saving.catchError((Object _) {}),
+            ]);
+          });
+          expect(c.userId.value, bobUuid);
+          expect(
+            [
+              for (final write in h.transport.profileWrites)
+                (write! as Map<String, dynamic>)['user_id'],
+            ],
+            isNot(contains(bobUuid)),
+            reason: 'switch $open',
+          );
+        });
+      }
+    });
+
+    testWidgets('a paid right is the same before the answer, with the switch '
+        'on and off', (tester) async {
+      for (final open in [true, false]) {
+        for (final member in [true, false]) {
+          await withApp(tester, question: open, (h, c) async {
+            h.transport.ageDeclarations = [];
+            h.transport.membershipAnswer = {
+              'active': member,
+              'anyActive': member,
+            };
+            final has = await tester.runAsync(() => c.hasPaidAccess!());
+            expect(has, member, reason: 'switch $open');
+            expect(h.transport.ageReads, 0, reason: 'nobody asks for an age');
+          });
+        }
+      }
+    });
+
+    testWidgets('a start without a connection asks nothing; the first page in '
+        'front again with a connection asks', (tester) async {
+      await withApp(tester, (h, c) async {
+        h.transport
+          ..ageDeclarations = []
+          ..ageReadFails = true;
+        await tester.pumpWidget(shell(c));
+        await settle(tester);
+        await settle(tester);
+        expect(page, findsNothing);
+        await tester.tap(find.text('home'));
+        await tester.pumpAndSettle();
+        h.transport.ageReadFails = false;
+        tester.state<NavigatorState>(find.byType(Navigator)).pop();
+        await settle(tester, asked);
+      });
+    });
+
+    testWidgets('each account is asked by itself; signed out nobody is; '
+        '"Not now" leaves nothing on the device', (tester) async {
+      await withApp(tester, (h, c) async {
+        List<String> files() =>
+            [for (final f in h.root.listSync(recursive: true)) f.path]..sort();
+        h.transport.ageDeclarations = [];
+        final before = files();
+        await tester.pumpWidget(shell(c));
+        await settle(tester, asked);
+        await press(tester, 'Not now');
+        expect(files(), before);
+
+        await tester.runAsync(() => h.replace(bobUuid, 'B-session1'));
+        expect(c.userId.value, bobUuid);
+        await tester.pumpWidget(shell(c, key: const ValueKey(2)));
+        await settle(tester, asked);
+        await press(tester, 'Not now');
+
+        await tester.runAsync(h.signOut);
+        expect(c.userId.value, isNull);
+        final reads = h.transport.ageReads;
+        await tester.pumpWidget(shell(c, key: const ValueKey(3)));
+        await settle(tester);
+        await settle(tester);
+        expect(page, findsNothing);
+        expect(h.transport.ageReads, reads);
+      });
+    });
+
+    testWidgets(
+      'as the app binds it, nothing is asked and nothing is limited',
+      (tester) async {
+        await withApp(tester, (h, _) async {
+          h.transport.ageDeclarations = [];
+          // The fixture binds the account with the values of the app.
+          final c = h.connection;
+          expect(c.ageQuestion, isNull);
+          await tester.pumpWidget(shell(c));
+          await settle(tester);
+          expect(page, findsNothing);
+          expect(h.transport.ageReads, 0);
+          await tester.pumpWidget(
+            MaterialApp(home: Builder(builder: c.pageBuilder)),
+          );
+          await settle(tester);
+          expect(shown(tester).limitUndeclaredAge, isFalse);
+          expect(shown(tester).underThirteenConsentEnabled, isFalse);
+          expect(find.text(limitedText), findsNothing);
+        });
+      },
+    );
 
     testWidgets('the question fits a small screen with double text in every '
         'language, and its targets are labelled and large enough', (

@@ -23,7 +23,9 @@ final class OwnershipGuardedAccountClient extends MotionAccountClient {
     Future<SignOutChoice?> Function()? askSignOut,
     void Function()? onRecentSignInNeeded,
     void Function()? onAgeStated,
+    bool limitUndeclaredAge = false,
   }) : _delegate = delegate,
+       _limitUndeclaredAge = limitUndeclaredAge,
        _removal = removal,
        _askSignOut = askSignOut,
        _onRecentSignInNeeded = onRecentSignInNeeded,
@@ -58,6 +60,24 @@ final class OwnershipGuardedAccountClient extends MotionAccountClient {
 
   /// O2-059: a purchase can wait for the age that was just stated.
   final void Function()? _onAgeStated;
+
+  /// O2-057: an account without a stated age cannot write the shared profile.
+  final bool _limitUndeclaredAge;
+
+  /// The page can be older than the answer, so the age is read right before the
+  /// write; one that cannot be read is no answer. The name belongs to the
+  /// account that was signed in when it was saved, not to one that came after.
+  @override
+  Future<void> saveDisplayName(String name) async {
+    if (_limitUndeclaredAge) {
+      final owner = currentUser?.id;
+      final age = await ageStatus();
+      if (!age.declared || currentUser?.id != owner) {
+        throw StateError('No stated age for this account');
+      }
+    }
+    return super.saveDisplayName(name);
+  }
 
   /// Entering another age does not reopen sign-up. Asked again for every
   /// attempt: the page can be older than the answer.
