@@ -620,7 +620,7 @@ AccountConnection bindMotionAccountRuntime(
         ? membershipPage
         : null,
     membershipResume: resume,
-    ageQuestion: ageQuestionAtOpening
+    ageQuestion: !ageQuestionAtOpening
         ? AgeQuestion(
             missing: () async =>
                 !await underThirteenHere() &&
