@@ -97,12 +97,16 @@ void ageQuestionJourneys() {
     await j.scrollTo(_notNow, _page);
     j.server.ageDeclarations = <Object>[stored];
     await _answer(j, 1990);
-    for (var i = 0; i < 300 && j.server.declaredAges.isEmpty; i++) {
+    // A device takes its time: the answer goes out, then the page closes.
+    for (var i = 0; i < 300 && _page.evaluate().isNotEmpty; i++) {
       await j.settle(1);
     }
-    if (j.server.declaredAges.isEmpty) {
+    if (j.server.declaredAges.isEmpty || _page.evaluate().isNotEmpty) {
       final shown = j.tester.widgetList<Text>(find.byType(Text));
-      fail('no answer was sent; on screen: ${shown.map((t) => t.data)}');
+      fail(
+        'sent: ${j.server.declaredAges.length}; on screen: '
+        '${shown.map((t) => t.data).toList()}',
+      );
     }
     expect(j.server.declaredAges.single['p_birth_year_month'], '1990-01');
     expect(_page, findsNothing);
