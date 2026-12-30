@@ -7,8 +7,12 @@ Kural: PR'ın GETİRDİĞİ her commit'in (`base..head`) yazar VE işleyen e-pos
 olmalı; değilse çıkış 1 (KIRMIZI). Liste: `.github/commit-kimligi-izinli.txt`
     # yorum
     <rol> <adres>        rol = yazar | isleyen | ikisi
-Liste kişisel adres taşıyamaz: her adres `…@users.noreply.github.com` ya da tam `noreply@github.com`
-olmalı; başka biçim listeyi geçersiz kılar (KIRMIZI).
+Liste kişisel adres taşıyamaz: her adres `…@users.noreply.github.com`, tam `noreply@github.com` ya da tam
+`noreply@anthropic.com` olmalı; başka biçim listeyi geçersiz kılar (KIRMIZI).
+One case passes without a list entry: the AUTHOR of a merge commit that GitHub itself made (committer
+`noreply@github.com`, for example "Update branch") may be a personal GitHub no-reply address,
+`<login>@users.noreply.github.com` or `<id>+<login>@users.noreply.github.com`. Bot logins (`name[bot]`) are not of
+this form. The same author on any other commit needs the list.
 
 Tasarım (bilinçli):
   * VAR OLAN GEÇMİŞE BAKMAZ: yalnız `base..head` (PR tabanından erişilebilen commit'ler dışarıda).
@@ -28,7 +32,10 @@ import sys
 
 LIST_PATH = ".github/commit-kimligi-izinli.txt"
 ROLES = ("yazar", "isleyen", "ikisi")
-ADDR_OK = re.compile(r"^[^@\s]+@users\.noreply\.github\.com$|^noreply@github\.com$")
+ADDR_OK = re.compile(r"^[^@\s]+@users\.noreply\.github\.com$|^noreply@github\.com$|^noreply@anthropic\.com$")
+GITHUB_COMMITTER = "noreply@github.com"
+# Whole-address match only (fullmatch). A GitHub login is letters, digits and hyphens, at most 39, no leading hyphen.
+PERSONAL_NOREPLY = re.compile(r"(?:[0-9]+\+)?[a-z0-9][a-z0-9-]{0,38}@users\.noreply\.github\.com")
 REF_OK = re.compile(r"^[0-9A-Za-z][0-9A-Za-z._/^~@{}-]*$")
 
 
@@ -85,18 +92,19 @@ def commits_in_range(base, head, cwd):
         if not REF_OK.match(ref or ""):
             raise Kirmizi(f"{name} geçersiz: {ref!r}")
         git(["rev-parse", "--verify", "--quiet", f"{ref}^{{commit}}"], cwd)
-    out = git(["log", "--format=%H%x09%ae%x09%ce", f"{base}..{head}"], cwd)
+    out = git(["log", "--format=%H%x09%ae%x09%ce%x09%P", f"{base}..{head}"], cwd)
     rows = []
     for line in out.splitlines():
-        sha, ae, ce = line.split("\t")
-        rows.append((sha, ae.strip().lower(), ce.strip().lower()))
+        sha, ae, ce, parents = line.split("\t")
+        rows.append((sha, ae.strip().lower(), ce.strip().lower(), len(parents.split()) > 1))
     return rows
 
 
 def violations(rows, allowed):
     bad = []
-    for sha, ae, ce in rows:
-        if "yazar" not in allowed.get(ae, ()):
+    for sha, ae, ce, *merge in rows:
+        github_merge = merge == [True] and ce == GITHUB_COMMITTER and PERSONAL_NOREPLY.fullmatch(ae)
+        if "yazar" not in allowed.get(ae, ()) and not github_merge:
             bad.append((sha, "yazar", ae))
         if "isleyen" not in allowed.get(ce, ()):
             bad.append((sha, "işleyen", ce))

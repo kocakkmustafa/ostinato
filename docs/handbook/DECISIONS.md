@@ -78,7 +78,7 @@ The longer decision records that ARE in the repo: `docs/yula-execution/DECISIONS
 | H-51 | Scanner exemption count is exactly 1 with fixed fields | `tools/check_workflow_hardening.py:39` |
 | H-52 | Validity text says "valid until"; no auto-renew promise | `tools/test_l10n_ost077_gecerlilik.py:7` |
 | H-53 | Size baseline: language floor rise recorded | `tools/size_baseline.v1.json:131` |
-| H-54 | Commit identity gate: every commit's author and committer must be on the allowed no-reply list | `tools/check_commit_identity.py:2`, `.github/workflows/commit-kimligi.yml:3` |
+| H-54 | Commit identity gate: every commit's author and committer must be on the allowed no-reply list (exception: the author of a merge made by GitHub may be any personal GitHub no-reply address) | `tools/check_commit_identity.py:2`, `.github/workflows/commit-kimligi.yml:3` |
 | H-56 | Renewal record for `android.l10n_total` | `docs/gates/BOYUT-BUTCE.md:43` |
 | H-58 | Scope declaration of the surface-honesty gate | `tools/validate_surface_honesty.py:62` |
 | H-78 / H-82 | Store listing mechanical limits gate (length, presence, `$` contract); Ostinato was ordered to build it | `tools/validate_store_listing_limits.py:2,9`, `tools/run_gates.sh:196` |
