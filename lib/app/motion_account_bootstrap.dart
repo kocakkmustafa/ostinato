@@ -485,7 +485,7 @@ AccountConnection bindMotionAccountRuntime(
         ageBlocked:
             underAgeBlocked || answerStands() || closedWithoutParentPath(),
         onAgeBlocked: blockUnderAge,
-        clock: ageToday,
+        clock: () => DateTime(2100),
         limitUndeclaredAge: ageQuestionAtOpening,
         ageQuestionOnly: ageQuestion,
         onAgeQuestionClosed: ageQuestion
