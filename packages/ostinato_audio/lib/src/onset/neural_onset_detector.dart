@@ -29,10 +29,17 @@ final class NeuralOnsetDetector {
 
   static final _Model _model = _Model.decode(_fromHex(kOnsetModelHex.join()));
 
-  static Uint8List _fromHex(String text) => Uint8List.fromList([
-        for (var i = 0; i < text.length; i += 2)
-          int.parse(text.substring(i, i + 2), radix: 16),
-      ]);
+  /// Lower-case hex to bytes. By code unit: every new isolate decodes the
+  /// model, and a substring per byte cost seconds there.
+  static Uint8List _fromHex(String text) {
+    int nibble(int c) => c <= 0x39 ? c - 0x30 : c - 0x57;
+    final out = Uint8List(text.length ~/ 2);
+    for (var i = 0; i < out.length; i++) {
+      out[i] = nibble(text.codeUnitAt(2 * i)) << 4 |
+          nibble(text.codeUnitAt(2 * i + 1));
+    }
+    return out;
+  }
 
   /// Sample indices of the note beginnings in [samples], in time order.
   List<int> attacks(List<double> samples, int sampleRate) {

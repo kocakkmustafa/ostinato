@@ -198,11 +198,14 @@ final class _Biquad {
     for (var i = 0; i < x.length; i++) {
       final v = x[i];
       final y = b0 * v + b1 * _x1 + b2 * _x2 - a1 * _y1 - a2 * _y2;
+      // A ringing filter decays into subnormal numbers, which are tens of
+      // times slower to compute with; this far down they are silence.
+      final kept = y.abs() < 1e-30 ? 0.0 : y;
       _x2 = _x1;
       _x1 = v;
       _y2 = _y1;
-      _y1 = y;
-      x[i] = y;
+      _y1 = kept;
+      x[i] = kept;
     }
   }
 }
