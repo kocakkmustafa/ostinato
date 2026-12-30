@@ -27,7 +27,8 @@ final class NeuralOnsetDetector {
   /// quieter note inside a ringing one does.
   static const double _minRiseDb = -30;
 
-  static final _Model _model = _Model.decode(base64Decode(kOnsetModelBase64));
+  static final _Model _model =
+      _Model.decode(base64Decode(kOnsetModelBase64.join()));
 
   /// Sample indices of the note beginnings in [samples], in time order.
   List<int> attacks(List<double> samples, int sampleRate) {
