@@ -61,7 +61,11 @@ import 'package:flutter_test/flutter_test.dart';
 // silinir); `packages/` altında yalnız motion_account değişir; arada core#142
 // (ebeveyn yolu metinleri) ve core#141 (sunucu işlevleri yeni anahtar adlarını
 // okur). Göç koşulu aynen geçerli. Önceki pin 6e31d3d.
-const String _corePin = '072ec321e250351b323d40527cde725a020dd153';
+// O2-116: core#147 (hesap metinlerinde altı onaylı Türkçe ve Hintçe düzeltme;
+// `packages/` altında yalnız motion_account değişir, davranış aynı); arada
+// core#145 (sunucu işlevleri) ve core#146 (belge). Yeni göç yok, göç koşulu
+// aynen geçerli. Önceki pin 072ec32.
+const String _corePin = '39916d1279692fd0714d0ea2ea885779a90b2ea2';
 const String _coreUrl = 'https://github.com/kocakkmustafa/motion-core.git';
 const String _coreVersion = '0.13.0'; // motion_core kilit sürümü
 const String _contentVersion = '0.1.0'; // motion_content kilit sürümü
