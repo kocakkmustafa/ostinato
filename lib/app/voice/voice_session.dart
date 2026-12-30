@@ -136,6 +136,9 @@ final class VoiceSession extends ChangeNotifier {
   /// The goal of this part, or of the lesson, rests on [marked].
   bool get onOwnWord => (total?.notMeasured ?? 0) > 0;
 
+  /// A mark of the person is part of what is shown and kept.
+  bool get keptOnMarks => onOwnWord && marked.isNotEmpty;
+
   /// Where the note [note] of [total] stands: "3", or "2.3" (line, note) when
   /// the task has several lines.
   String placeOf(int note) {
@@ -183,7 +186,7 @@ final class VoiceSession extends ChangeNotifier {
     task.lesson.id,
     task.part!.key,
     piece: task.part!.piece?.id,
-    ownWord: onOwnWord,
+    ownWord: keptOnMarks,
   );
 
   /// Enough lines of a judged part met its goal, measured or, where nothing

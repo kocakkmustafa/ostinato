@@ -169,6 +169,30 @@ void main() {
       timeout: const Timeout(Duration(minutes: 4)),
     );
 
+    test(
+      'a part passed on what was measured is not kept as own word',
+      () async {
+        final state = voiceReady.copyWith(speakingPitch: 45, low: 40, high: 57);
+        final r = VoiceScreenRig(
+          'voc-s1-test',
+          state: state,
+          task: VoiceTestPart.of('voc-s1-test')
+              .firstWhere((p) => p.key == 'matching')
+              .task(voiceLesson('voc-s1-test'), state, random: math.Random(1)),
+        );
+        addTearDown(r.session.dispose);
+        await _sing(r);
+        final s = r.session;
+        await s.answer(VoiceFeeling.easy);
+        expect(s.total!.notMeasured, greaterThan(0));
+        expect(s.marked, isEmpty);
+        expect(s.partPassed, isTrue);
+        expect(s.keptOnMarks, isFalse);
+        expect(r.kept.partsOf('voc-s1-test'), {'matching'});
+      },
+      timeout: const Timeout(Duration(minutes: 4)),
+    );
+
     test('are not offered when no voice was heard at all', () async {
       final r = _part('voc-s1-test', 'scale');
       addTearDown(r.session.dispose);

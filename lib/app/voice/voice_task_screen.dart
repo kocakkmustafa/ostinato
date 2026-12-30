@@ -368,7 +368,7 @@ class _VoiceTaskScreenState extends State<VoiceTaskScreen> {
           _p(
             _t(
               _s.partPassed
-                  ? part.ownWord || _s.onOwnWord
+                  ? part.ownWord || _s.keptOnMarks
                         ? VoicePartsCopy.keptOwnWord
                         : VoicePartsCopy.kept
                   : !part.ownWord && _s.withoutMic
