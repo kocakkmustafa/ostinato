@@ -181,6 +181,53 @@ class T(unittest.TestCase):
         self.assertEqual(run_cli(self.r, self.base, "")[0], 1)
         self.assertEqual(run_cli(self.r, self.base, "--output=/tmp/x")[0], 1)
 
+    # the cloud session address: exactly that one, through the repository's own list
+    def test_cloud_session_address(self):
+        real = (Path(__file__).resolve().parents[1] / LIST_PATH).read_text(encoding="utf-8")
+        allowed = cci.parse_list(real)
+        addr = "noreply@anthropic.com"
+        self.assertEqual(cci.violations([("a" * 40, addr, addr)], allowed), [])
+        for bad in ("x@anthropic.com", "noreply@anthropic.com.example.com", "noreply@anthropic.co",
+                    "x-noreply@anthropic.com", "noreply@mail.anthropic.com", KISISEL):
+            self.assertEqual(len(cci.violations([("a" * 40, bad, bad)], allowed)), 2, bad)
+            with self.assertRaises(cci.Kirmizi, msg=bad):
+                cci.parse_list(LIST_OK + f"ikisi {bad}\n")
+
+    def test_listed_address_still_passes(self):
+        real = (Path(__file__).resolve().parents[1] / LIST_PATH).read_text(encoding="utf-8")
+        self.assertEqual(cci.violations([("a" * 40, OK, WEB)], cci.parse_list(real)), [])
+
+    def _merge(self, ae, ce):
+        self.r.git(["switch", "-q", "-c", f"kol{self.r.n}"])
+        self.r.commit()
+        self.r.git(["switch", "-q", "main"])
+        tip = self.r.commit()
+        self.r.git(["switch", "-q", f"kol{self.r.n - 2}"])
+        self.r.git(["merge", "-q", "--no-ff", "-m", "merge", "main"], ae=ae, ce=ce)
+        return run_cli(self.r, tip, self.r.git(["rev-parse", "HEAD"]))
+
+    def test_github_merge_by_a_personal_noreply_author(self):
+        for ae in ("some-one@users.noreply.github.com", "12345+Some-One@users.noreply.github.com"):
+            rc, out = self._merge(ae, WEB)
+            self.assertEqual(rc, 0, (ae, out))
+            self.r.git(["switch", "-q", "main"])
+
+    def test_github_merge_other_authors_refused(self):
+        for ae in (KISISEL, "49699333+dependabot[bot]@users.noreply.github.com",
+                   "some-one@users.noreply.github.com.example.com", "some-one@evil-users.noreply.github.com",
+                   "a.b+some-one@users.noreply.github.com", "abc+some-one@users.noreply.github.com"):
+            rc, out = self._merge(ae, WEB)
+            self.assertEqual(rc, 1, (ae, out))
+            self.r.git(["switch", "-q", "main"])
+
+    def test_personal_noreply_outside_a_github_merge_refused(self):
+        other = "12345+some-one@users.noreply.github.com"
+        base = self.r.git(["rev-parse", "HEAD"])
+        rc, out = run_cli(self.r, base, self.r.commit(ae=other, ce=WEB))  # not a merge
+        self.assertEqual(rc, 1, out)
+        rc, out = self._merge(other, OK)  # a merge, but not made by GitHub
+        self.assertEqual(rc, 1, out)
+
     def test_bos_aralik_gecer(self):
         self.assertEqual(run_cli(self.r, self.base, self.base)[0], 0)
 

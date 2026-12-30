@@ -2,6 +2,7 @@ name: commit-kimligi
 
 # OST-280 (KARAR H-54). PR'ın GETİRDİĞİ her commit'in yazar VE işleyen adresi
 # .github/commit-kimligi-izinli.txt'te (yalnız noreply adresleri) değilse KIRMIZI.
+# One case needs no list entry: the author of a merge commit made by GitHub (see the script).
 # Yalnız Python stdlib + git; üçüncü taraf eylem yok. Var olan geçmişe bakmaz (base..head).
 # Liste PR TABANINDAN okunur (PR kendi listesini gevşetemez); tabanda yoksa önyükleme (günlükte yazar).
 # Dependabot PR'larında bu kontrol bilerek kırmızıdır (H-49).
