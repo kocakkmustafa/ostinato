@@ -176,9 +176,7 @@ class SettingsScreen extends StatelessWidget {
               if (AccountScope.maybeOf(context)?.connection
                   case final AccountConnection account) ...<Widget>[
                 OutlinedButton.icon(
-                  onPressed: () => Navigator.of(context).push<void>(
-                    MaterialPageRoute<void>(builder: account.pageBuilder),
-                  ),
+                  onPressed: () {}, // PLANTED FAULT
                   icon: const Icon(Icons.person_outline),
                   label: Text(localized(context, 'Account', 'Hesap')),
                 ),
@@ -187,9 +185,7 @@ class SettingsScreen extends StatelessWidget {
                     case final WidgetBuilder membership) ...<Widget>[
                   OutlinedButton.icon(
                     key: const Key('settings-membership'),
-                    onPressed: () => Navigator.of(
-                      context,
-                    ).push<void>(MaterialPageRoute<void>(builder: membership)),
+                    onPressed: () {}, // PLANTED FAULT
                     icon: const Icon(Icons.workspace_premium_outlined),
                     label: Text(
                       MotionAccountLocalizations.of(
