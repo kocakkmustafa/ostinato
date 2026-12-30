@@ -9,6 +9,7 @@ import 'package:motion_account/motion_account.dart';
 import 'package:ostinato/app/account_connection.dart';
 import 'package:ostinato/app/motion_account_bootstrap.dart';
 import 'package:ostinato/app/onboarding_store.dart';
+import 'package:ostinato/app/ostinato_release_policy.dart';
 import 'package:ostinato/app/screens/library_screen.dart';
 import 'package:ostinato/app/screens/settings_screen.dart';
 import 'package:ostinato/main.dart' as production;
@@ -38,9 +39,14 @@ class Journey {
   // Android: the binding takes the image surface back after each test.
   bool _surfaceConverted = false;
 
+  // The two closed switches of the parent path (O2-057), for this journey only.
+  bool _parentPath = false;
+
   /// Starts the app on an empty install. [welcomed]: as a person who finished
-  /// the welcome earlier, so the stage opens at once.
-  Future<void> start({bool welcomed = false}) async {
+  /// the welcome earlier, so the stage opens at once. [parentPath]: the app as
+  /// it would be with the parent path and the age question switched on.
+  Future<void> start({bool welcomed = false, bool parentPath = false}) async {
+    _parentPath = parentPath;
     // Only the test app's own folders on a test device; on the host they are
     // new temporary folders already.
     for (final folder in [
@@ -59,6 +65,16 @@ class Journey {
       await store.markComplete();
       await store.markStageIntroSeen();
     }
+    await _boot();
+  }
+
+  /// Closes the app and opens it again: what the device keeps stays.
+  Future<void> restart() async {
+    await close();
+    await _boot();
+  }
+
+  Future<void> _boot() async {
     await tester.runAsync(
       () => http.runWithClient(
         () => production.startOstinato(startAccount: _account),
@@ -71,6 +87,8 @@ class Journey {
   Future<(MotionAccountRuntime, AccountConnection)> _account() async =>
       initializeMotionAccount(
         sessionStorage: _NoSession(),
+        parentalConsentEnabled: _parentPath || ostinatoParentalConsentEnabled,
+        ageQuestionAtOpening: _parentPath || ostinatoAgeQuestionAtOpening,
         initializeRuntime:
             ({
               required url,
