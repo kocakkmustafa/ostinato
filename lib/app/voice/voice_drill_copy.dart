@@ -125,7 +125,7 @@ abstract final class VoiceDrillCopy {
   );
   static const UiCopy _highNoteNeedsPushing = (
     'A high note only comes when you push.',
-    'Tiz bir nota yalnız ittiğinde geliyor.',
+    'Tiz bir nota yalnız zorladığında geliyor.',
   );
   static const UiCopy _mouthDryVoiceEasy = (
     'Your mouth is dry. Your voice feels easy.',
@@ -225,7 +225,7 @@ abstract final class VoiceDrillCopy {
   );
   static const UiCopy _pushLouderToReachANote = (
     'You push louder to reach a note.',
-    'Bir notaya ulaşmak için daha gür itiyorsun.',
+    'Bir notaya ulaşmak için sesini daha gür çıkarıp zorluyorsun.',
   );
   static const UiCopy _liftChinForHighNote = (
     'You lift your chin to reach a high note.',
@@ -361,7 +361,7 @@ abstract final class VoiceDrillCopy {
     'Daha kısa ve hafif bir oturum planla',
   );
   static const UiCopy _breatheHere = ('Breathe here', 'Burada nefes al');
-  static const UiCopy _keepSinging = ('Keep singing', 'Nefes almadan devam et');
+  static const UiCopy _keepSinging = ('Keep singing', 'Söylemeye devam et');
   static const UiCopy _chestVoice = ('Chest voice', 'Göğüs sesi');
   static const UiCopy _headVoice = ('Head voice', 'Kafa sesi');
   static const UiCopy _breakArea = ('The break', 'Geçiş bölgesi');

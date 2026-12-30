@@ -80,7 +80,7 @@
     "voice+piano": "Guitar, ear training, voice, piano: 731 lessons, 14 level tests. It listens."
   },
   "ios-microphone": {
-    "closed": "Microphone access is used to hear the notes you play and the rhythms you clap during practice and tuning.",
+    "closed": "Microphone access is used to hear the notes you play or sing and the rhythms you clap during practice and tuning.",
     "voice": "Microphone access is used to hear the notes you play or sing and the rhythms you clap during practice and tuning."
   }
 }

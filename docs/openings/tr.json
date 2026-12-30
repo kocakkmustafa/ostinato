@@ -80,7 +80,7 @@
     "voice+piano": "Gitar, kulak eğitimi, vokal, piyano: 731 ders, 14 seviye testi. Seni dinler."
   },
   "ios-microphone": {
-    "closed": "Mikrofon erişimi, pratik ve akort sırasında çaldığın notaları ve alkışladığın ritimleri duymak içindir.",
+    "closed": "Mikrofon erişimi, pratik ve akort sırasında çaldığın ya da söylediğin notaları ve alkışladığın ritimleri duymak içindir.",
     "voice": "Mikrofon erişimi, pratik ve akort sırasında çaldığın ya da söylediğin notaları ve alkışladığın ritimleri duymak içindir."
   }
 }
