@@ -53,9 +53,6 @@ jobs:
     name: screen-tests-android
     runs-on: ubuntu-26.04
     timeout-minutes: 45
-    env:
-      # One place for avdmanager and the emulator: their defaults differ on the runner.
-      ANDROID_AVD_HOME: /home/runner/.android/avd
     steps:
       # actions/checkout v7.0.1 (40 karakterlik SHA ile sabitli)
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -87,6 +84,8 @@ jobs:
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
           trap 'tail -n 60 "$RUNNER_TEMP/emulator.log" || echo "no emulator log"' ERR
+          # One place for avdmanager and the emulator: their defaults differ on the runner.
+          export ANDROID_AVD_HOME="$HOME/.android/avd"
           mkdir -p "$ANDROID_AVD_HOME"
           tools_bin="$ANDROID_HOME/cmdline-tools/latest/bin"
           image="system-images;android-35;google_apis;x86_64"
