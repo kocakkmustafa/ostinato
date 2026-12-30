@@ -383,6 +383,40 @@ void main() {
     expect(offers, 1);
   });
 
+  testWidgets('Play on a paid lesson, and the learner has opened a layer when '
+      'the answer comes: no gate over it, and Play is there again (O2-065)', (
+    t,
+  ) async {
+    final question = _Question()..answer = true;
+    final rig = await show(t, question);
+    expect(shown(t), firstPaid.id);
+    question.held = Completer<void>();
+    await t.ensureVisible(find.byKey(const Key('practice-start')));
+    await t.tap(find.byKey(const Key('practice-start')));
+    await frames(t);
+    await t.tap(find.byKey(const Key('stage-handle-path')));
+    await frames(t);
+    await t.pump(const Duration(seconds: 1));
+    expect(find.byKey(const Key('stage-layer-close')), findsOneWidget);
+    // No member after all: the gate would open the membership page.
+    question.answer = false;
+    question.held!.complete();
+    question.held = null;
+    await frames(t);
+    expect(offers, 0);
+    expect(rig.permissionCalls, 0, reason: 'no microphone');
+    // Back on the stage: the same tap asks the gate.
+    question.answer = true;
+    await t.tap(find.byKey(const Key('stage-layer-close')));
+    await frames(t);
+    await t.pump(const Duration(seconds: 1));
+    await t.ensureVisible(find.byKey(const Key('practice-start')));
+    await t.pump();
+    await t.tap(find.byKey(const Key('practice-start')));
+    await frames(t);
+    expect(offers, 1);
+  });
+
   for (final gone in [false, true]) {
     testWidgets('the bar that comes back from a paid lesson: a member '
         '${gone ? 'who has gone on starts nothing' : 'who waits starts it'} '
