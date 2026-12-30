@@ -211,10 +211,15 @@ final class _VoiceLinePainter extends CustomPainter {
         Radius.circular(OstinatoRadius.xs),
       );
       final matched = w.result?.notes[i].result == VoiceNoteResult.matched;
+      // A note without a measurement is an empty box: it must not look like a
+      // note that did not match.
+      final open = w.result?.notes[i].result == VoiceNoteResult.notMeasured;
       canvas.drawRRect(
         box,
         Paint()
-          ..color = !w.sung.contains(i)
+          ..color = open
+              ? faint.withValues(alpha: .08)
+              : !w.sung.contains(i)
               ? faint.withValues(alpha: .25)
               : (matched ? good : ink).withValues(alpha: .45),
       );

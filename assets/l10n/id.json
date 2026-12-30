@@ -2860,6 +2860,16 @@
 "a194b2294e2e3e52":"Metronom tidak dapat diputar sekarang. Hentikan audio lain lalu coba lagi.",
 "13d45a133baaf583":"Nada lain, mi setengah nada terlalu rendah.",
 "9c82318b5cc7f3aa":"Nada lain, ti setengah nada terlalu rendah.",
-"dbe1395108f7c6a2":"Nada lain, fa setengah nada terlalu tinggi."
+"dbe1395108f7c6a2":"Nada lain, fa setengah nada terlalu tinggi.",
+"caf9114f86668d4a":"{v0} dari {v1} nada yang diukur cocok.",
+"e762b78cdccf4e84":"Tidak diukur: {v0}. Aplikasi tidak bisa menilai nada ini. Tandai nada yang kamu nyanyikan dengan baik.",
+"77a80a42a5f354e1":"Tidak diukur: {v0}.",
+"53889867c16ab67d":"Nada {v0}, tidak diukur: saya menyanyikannya dengan baik",
+"f89976c51cb9bcec":"Tandai semua",
+"80c75a10af09049b":"Hapus semua tanda",
+"067405da3205b5ca":"Kamu tandai: {v0} dari {v1}. Ini pernyataanmu sendiri, bukan hasil pengukuran.",
+"55ee2e38d90bd840":"Tandai nada yang kamu nyanyikan dengan baik. Bagian ini disimpan setelah tandanya cukup.",
+"d4bb933dcbb5528e":"Selesai menurut pernyataanmu sendiri dan disimpan",
+"4a479f9be51c7ac8":"Semua bagian selesai."
 }
 }

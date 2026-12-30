@@ -302,7 +302,8 @@ void main() {
 
   group('the comparison', () {
     final score = PracticeScore.parse('1-2-3-2');
-    const notes = [55, 57, 59, 57];
+    // Under E3: notes of a proven class, the only ones that are compared.
+    const notes = [43, 45, 47, 45];
     List<VoicePoint> curve(
       double? Function(int note) sing, {
       double late = 0,
@@ -321,7 +322,7 @@ void main() {
         );
 
     test('own octave, a late start and a breath cost nothing', () {
-      expect(judge(curve((i) => notes[i] + 12.0)).passed, isTrue);
+      expect(judge(curve((i) => notes[i] - 12.0)).passed, isTrue);
       expect(judge(curve((i) => notes[i] - 12.2, late: .3)).matched, 4);
       final breath = [
         for (final p in curve((i) => notes[i].toDouble()))
@@ -343,7 +344,7 @@ void main() {
       expect(judge(sharp).passed, isTrue);
       expect(judge(sharp, level: 2).passed, isFalse);
       expect(judge(sharp).notes.first.cents, closeTo(45, .01));
-      final wrong = curve((i) => i == 2 ? 62 : notes[i].toDouble());
+      final wrong = curve((i) => i == 2 ? 50 : notes[i].toDouble());
       final part = judge(wrong, sung: {0, 1, 3});
       expect(part.passed, isTrue);
       expect(part.notes[2].result, VoiceNoteResult.notSung);
