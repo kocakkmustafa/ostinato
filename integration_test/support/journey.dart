@@ -1,0 +1,203 @@
+import 'dart:io';
+
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
+import 'package:integration_test/integration_test.dart';
+import 'package:motion_account/motion_account.dart';
+import 'package:ostinato/app/account_connection.dart';
+import 'package:ostinato/app/motion_account_bootstrap.dart';
+import 'package:ostinato/app/onboarding_store.dart';
+import 'package:ostinato/app/screens/library_screen.dart';
+import 'package:ostinato/app/screens/settings_screen.dart';
+import 'package:ostinato/main.dart' as production;
+import 'package:path_provider/path_provider.dart';
+import 'package:supabase_flutter/supabase_flutter.dart'
+    show LocalStorage, Supabase;
+
+import '../../test/support/account_delete_fixture.dart';
+
+/// Harness of the screen tests (OS-01): the production app, started against a
+/// made-up account server. Nothing reaches a network or a real account.
+///
+/// Runs on an emulator or simulator (`.github/workflows/screen-tests.yml`) and
+/// headless on every pull request (`test/integration_host/`).
+///
+/// A new journey: a function that takes a [Journey], listed in
+/// `integration_test/screen_journeys.dart`.
+class Journey {
+  Journey(this.tester);
+
+  final WidgetTester tester;
+
+  /// The made-up server: set its answers before [start].
+  final server = AccountDeleteTransport();
+
+  static bool get onDevice => Platform.isAndroid || Platform.isIOS;
+  // Android: the binding takes the image surface back after each test.
+  bool _surfaceConverted = false;
+
+  /// Starts the app on an empty install. [welcomed]: as a person who finished
+  /// the welcome earlier, so the stage opens at once.
+  Future<void> start({bool welcomed = false}) async {
+    // Only the test app's own folders on a test device; on the host they are
+    // new temporary folders already.
+    for (final folder in [
+      await getApplicationSupportDirectory(),
+      await getApplicationDocumentsDirectory(),
+    ]) {
+      if (!folder.existsSync()) continue;
+      for (final entry in folder.listSync()) {
+        // The engine's own copy of the assets stays.
+        if (entry.path.endsWith('flutter_assets')) continue;
+        entry.deleteSync(recursive: true);
+      }
+    }
+    if (welcomed) {
+      const store = FileOnboardingStore();
+      await store.markComplete();
+      await store.markStageIntroSeen();
+    }
+    await tester.runAsync(
+      () => http.runWithClient(
+        () => production.startOstinato(startAccount: _account),
+        () => MockClient(server.handle),
+      ),
+    );
+    await settle();
+  }
+
+  Future<(MotionAccountRuntime, AccountConnection)> _account() async =>
+      initializeMotionAccount(
+        sessionStorage: _NoSession(),
+        initializeRuntime:
+            ({
+              required url,
+              required publishableKey,
+              required app,
+              required emailRedirectTo,
+              required onDeletedAccount,
+              required localAccountIds,
+              membershipCache,
+              sessionStorage,
+              lastConfirmationStore,
+            }) => MotionAccountRuntime.initialize(
+              url: 'http://127.0.0.1:9',
+              publishableKey: 'screen-test-placeholder',
+              app: app,
+              emailRedirectTo: emailRedirectTo,
+              onDeletedAccount: onDeletedAccount,
+              localAccountIds: localAccountIds,
+              membershipCache: membershipCache,
+              sessionStorage: _NoSession(),
+              lastConfirmationStore: lastConfirmationStore,
+            ),
+      );
+
+  /// Takes the app down, so the next journey starts its own.
+  Future<void> close() async {
+    await tester.pumpWidget(const SizedBox());
+    await settle();
+    await tester.pump(const Duration(seconds: 4));
+    await tester.runAsync(Supabase.instance.dispose);
+  }
+
+  /// Real time and frames pass; `pumpAndSettle` never ends on a moving screen.
+  Future<void> settle([int rounds = 8]) async {
+    for (var i = 0; i < rounds; i++) {
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 50)),
+      );
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+  }
+
+  Future<void> until(Finder finder, String what) async {
+    for (var i = 0; i < 300 && finder.evaluate().isEmpty; i++) {
+      await settle(1);
+    }
+    expect(finder, findsWidgets, reason: what);
+  }
+
+  /// Taps what the person can reach, after a scroll when needed.
+  Future<void> tap(Finder finder, String what) async {
+    for (var i = 0; i < 100 && finder.hitTestable().evaluate().isEmpty; i++) {
+      if (finder.evaluate().isNotEmpty) {
+        await tester.ensureVisible(finder.first);
+      }
+      await settle(1);
+    }
+    expect(finder.hitTestable(), findsWidgets, reason: what);
+    // The zone of the made-up server: the deletion dialog checks the password
+    // with a connection of its own, opened by the tap.
+    await http.runWithClient(
+      () => tester.tap(finder.hitTestable().first),
+      () => MockClient(server.handle),
+    );
+    await settle(3);
+  }
+
+  /// Drags the list of [page] until [finder] is built (lists are lazy).
+  Future<void> scrollTo(Finder finder, Finder page) async {
+    final list = find.descendant(of: page, matching: find.byType(Scrollable));
+    await until(list, 'the page has a list');
+    for (var i = 0; i < 150 && finder.evaluate().isEmpty; i++) {
+      await tester.drag(list.first, const Offset(0, -150));
+      await settle(1);
+    }
+    expect(finder, findsWidgets, reason: 'found by scrolling');
+    await tester.ensureVisible(finder.first);
+    await settle(2);
+  }
+
+  /// Stage, library, settings: the way a person takes.
+  Future<void> openSettings() async {
+    await tap(find.byKey(const Key('stage-handle-other')), 'another practice');
+    await tap(find.byKey(const Key('stage-library-entry')), 'the library');
+    await until(find.byType(LibraryScreen), 'the library opens');
+    await tap(find.text('⚙'), 'settings');
+    await until(find.byType(SettingsScreen), 'settings open');
+  }
+
+  /// A picture for the person who reads the run; only on a device.
+  Future<void> picture(String name) async {
+    expect(tester.takeException(), isNull, reason: 'before picture $name');
+    if (!onDevice) return;
+    final binding = IntegrationTestWidgetsFlutterBinding.instance;
+    if (Platform.isAndroid && !_surfaceConverted) {
+      await binding.convertFlutterSurfaceToImage();
+      _surfaceConverted = true;
+    }
+    await tester.pump();
+    await binding.takeScreenshot(name);
+  }
+}
+
+/// A journey as a test of its own.
+void journey(String name, Future<void> Function(Journey) body) {
+  testWidgets(name, (tester) async {
+    final j = Journey(tester);
+    try {
+      await body(j);
+      expect(tester.takeException(), isNull);
+    } finally {
+      // Also after a red journey, or the next one cannot start the app.
+      await j.close();
+    }
+  });
+}
+
+/// No session is kept between journeys.
+class _NoSession extends LocalStorage {
+  @override
+  Future<void> initialize() async {}
+  @override
+  Future<bool> hasAccessToken() async => false;
+  @override
+  Future<String?> accessToken() async => null;
+  @override
+  Future<void> persistSession(String persistSessionString) async {}
+  @override
+  Future<void> removePersistedSession() async {}
+}
