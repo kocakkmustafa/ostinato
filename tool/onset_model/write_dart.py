@@ -4,7 +4,7 @@ the file the Rust port includes.
 
 Run: python3 -I tool/onset_model/write_dart.py <weights.bin> \
      packages/ostinato_audio/lib/src/onset/onset_model_weights.g.dart \
-     rust/src/dsp/onset_model.bin
+     rust/models/onset_model.bin
 """
 import base64
 import sys

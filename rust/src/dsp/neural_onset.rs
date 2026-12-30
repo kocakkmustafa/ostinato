@@ -1,6 +1,6 @@
 //! Port of `onset/neural_onset_detector.dart`: where guitar notes begin, by a small
 //! convolutional network over band energies. Same order of operations as the Dart code.
-//! The weights (`onset_model.bin`) are written by `tool/onset_model/write_dart.py`
+//! The weights (`rust/models/onset_model.bin`) are written by `tool/onset_model/write_dart.py`
 //! from the same file as the Dart constant.
 
 use std::f64::consts::PI;
@@ -8,7 +8,7 @@ use std::f64::consts::PI;
 use super::attack_locator::AttackLocator;
 use super::fft::{DftPlan, DspError};
 
-const MODEL: &[u8] = include_bytes!("onset_model.bin");
+const MODEL: &[u8] = include_bytes!("../../models/onset_model.bin");
 
 const FRAME_S: f64 = 0.046;
 const HOP_S: f64 = 0.010;
