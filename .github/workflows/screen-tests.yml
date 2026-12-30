@@ -94,7 +94,7 @@ jobs:
           "$tools_bin/sdkmanager" --install "platform-tools" "emulator" "$image" > /dev/null < <(yes)
           echo no | "$tools_bin/avdmanager" create avd --force --name screen --package "$image" --device pixel_6
           nohup "$ANDROID_HOME/emulator/emulator" -avd screen -port 5554 -no-window -no-audio -no-boot-anim \
-            -no-snapshot -gpu swiftshader_indirect -camera-back none -camera-front none > "$RUNNER_TEMP/emulator.log" 2>&1 &
+            -no-snapshot -gpu swiftshader_indirect -memory 4096 -cores 4 -camera-back none -camera-front none > "$RUNNER_TEMP/emulator.log" 2>&1 &
           adb="$ANDROID_HOME/platform-tools/adb"
           timeout 300 "$adb" -s emulator-5554 wait-for-device
           timeout 600 bash -c "until [ \"\$('$adb' -s emulator-5554 shell getprop sys.boot_completed | tr -d '\r')\" = 1 ]; do sleep 5; done"
@@ -108,6 +108,10 @@ jobs:
             --driver=test_driver/screen_journeys_driver.dart \
             --target=integration_test/screen_journeys.dart \
             --dart-define=OSTINATO_FAKE_MIC=clean 2>&1 | tee build/screen-pictures/run.log
+
+      - name: Emulator log after a red run
+        if: ${{ failure() }}
+        run: tail -n 80 "$RUNNER_TEMP/emulator.log"
 
       # actions/upload-artifact v7.0.2 (40 karakterlik SHA ile sabitli)
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9

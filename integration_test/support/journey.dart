@@ -35,7 +35,8 @@ class Journey {
   final server = AccountDeleteTransport();
 
   static bool get onDevice => Platform.isAndroid || Platform.isIOS;
-  static bool _surfaceConverted = false;
+  // Android: the binding takes the image surface back after each test.
+  bool _surfaceConverted = false;
 
   /// Starts the app on an empty install. [welcomed]: as a person who finished
   /// the welcome earlier, so the stage opens at once.
