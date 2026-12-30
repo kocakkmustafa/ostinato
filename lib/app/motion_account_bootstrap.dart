@@ -472,6 +472,7 @@ AccountConnection bindMotionAccountRuntime(
                 runtime.account.signOut(),
           ).ignore(),
           onAgeStated: () => unawaited(purchaseHub?.sendKept(again: true)),
+          limitUndeclaredAge: ageQuestionAtOpening,
         ),
         initialPasswordRecovery: runtime.isPasswordRecovery,
         clearLocalData: clearLocalData,
