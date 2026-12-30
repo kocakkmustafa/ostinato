@@ -259,6 +259,37 @@ final class NoteJudgement {
   final double? centsFromExpected;
 }
 
+/// Where the notes of a window begin. Pitch notes are guitar notes: the
+/// trained [NeuralOnsetDetector] says which begin, also slurred and legato
+/// ones. Where the [AttackLocator] hears the same start, its place is kept,
+/// because the pitch check is tuned to it. Claps and voice are not what the
+/// model learned: they keep the [AttackLocator] alone.
+List<int> noteAttacks(
+  List<double> samples,
+  int sampleRate,
+  PracticeEventKind kind,
+) {
+  final rule = const AttackLocator().attacks(samples, sampleRate);
+  if (kind != PracticeEventKind.pitch) return rule;
+  final near = (sampleRate * _sameStartMs / 1000).round();
+  final found = <int>{};
+  for (final n in const NeuralOnsetDetector().attacks(samples, sampleRate)) {
+    var best = n;
+    var distance = near + 1;
+    for (final r in rule) {
+      if ((r - n).abs() < distance) {
+        best = r;
+        distance = (r - n).abs();
+      }
+    }
+    found.add(best);
+  }
+  return found.toList()..sort();
+}
+
+/// Two detectors this close together mean one and the same start.
+const int _sameStartMs = 50;
+
 /// The judgement itself. Rules:
 /// - no attack in the window → could not hear (silence is never "correct");
 /// - app playback audible → could not hear (low confidence, no verdict);
@@ -285,7 +316,7 @@ NoteJudgement judgeNote(NoteJudgeRequest r) {
   final skip = (c.skipAfterOnsetMs * rate / 1000).round();
   final minAnalysis = (math.min(c.minAnalysisMs, r.analysisMs) * rate / 1000)
       .round();
-  final attacks = const AttackLocator().attacks(r.samples, rate);
+  final attacks = noteAttacks(r.samples, rate, r.kind);
   int? best;
   for (final a in attacks) {
     if (a < r.searchFrom || a > r.searchTo) continue;

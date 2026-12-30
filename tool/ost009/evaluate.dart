@@ -10,7 +10,7 @@
 //    (`NoteWindow.forNote`), yakalama süzgeci `ClickBandReject` ile.
 //    Yanlış hedef denemesi: AYNI ses, beklenen nota ±1 ve ±12 yarım ton.
 //  • NOTA (gözlem): `GuitarPitchObserver` v2, 8192 örnek, 350 ms ticker.
-//  • ONSET: `AttackLocator().attacks` (süzülmüş sinyalde), ±50 ms eşleşme.
+//  • ONSET: `noteAttacks` perdeli nota (süzülmüş sinyalde), ±50 ms eşleşme.
 import 'dart:math' as math;
 import 'dart:typed_data';
 

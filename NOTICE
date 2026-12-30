@@ -468,6 +468,13 @@ kendi yazarlarının lisansıyla dağıtılır. Bu dosya hukuki görüş değild
   deposu (material-design-icons) simgeleri Apache-2.0 ile yayımlar. Metin:
   `assets/fonts/LICENSE-MaterialIcons.txt`, uygulama içi Lisanslar sayfasında da görünür.
 
+### Note-beginning model (trained on GuitarSet)
+
+- `packages/ostinato_audio/lib/src/onset/onset_model_weights.g.dart`: weights trained by Yula Lab on
+  **GuitarSet 1.1.0** (Xi, Bittner, Pauwels, Ye, Bello, ISMIR 2018; https://zenodo.org/records/3371780),
+  CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: filtered, turned into band energies,
+  level and noise varied. No recording is in the app. Also shown on the in-app licences page.
+
 ### Depoda tutulan üçüncü taraf kod
 
 - `third_party/video_player_permit/` — Flutter `video_player` ailesinin izinli kopyası, BSD-3-Clause,
@@ -475,8 +482,8 @@ kendi yazarlarının lisansıyla dağıtılır. Bu dosya hukuki görüş değild
 
 ### Ölçüm ve test verisi (uygulama ikilisine girmez)
 
-- **GuitarSet** (NYU MARL, QMUL) ve **Guitar-TECHS** — CC BY 4.0, atıf zorunlu; yalnız ses motoru ölçüm/test
-  kaynağı olarak anılır, uygulama paketinde dağıtılmaz.
+- **GuitarSet** (NYU MARL, QMUL) ve **Guitar-TECHS** — CC BY 4.0, atıf zorunlu; kayıtları uygulama paketinde
+  dağıtılmaz. GuitarSet ile eğitilen nota başlangıcı modeli yukarıda ayrıca yazılıdır.
 - **University of Iowa Musical Instrument Samples** — kurumun beyanı "without restriction"; pakete girmez.
 
 ### Çift beyanlı Maven bileşenleri

@@ -29,7 +29,7 @@ from scipy.signal import lfilter
 
 FRAME_S, HOP_S, BANDS, LOW_HZ, HIGH_HZ = 0.046, 0.010, 48, 50.0, 8000.0
 SCALE = 100.0
-STEPS, BATCH, CROP = 16000, 16, 300
+STEPS, BATCH, CROP = 18000, 16, 300
 
 
 def biquad(kind, rate, hz, q):
@@ -44,7 +44,7 @@ def app_filter(x, rate):
     for b, a in (
         biquad("lp", rate, 4800, 0.5412),
         biquad("lp", rate, 4800, 1.3066),
-        biquad("notch", rate, 1500, 2),
+        biquad("notch", rate, 6000, 2),
     ):
         x = lfilter(b, a, x)
     return x
@@ -106,11 +106,16 @@ def net(p, energy):
     batch, channels, frames, bands = h.shape
     h = h.transpose(0, 2, 1, 3).reshape(batch, frames, channels * bands)
     h = jax.nn.relu(h @ p["w3"].T + p["b3"])
+    # A look 40 ms back and ahead, added to the frame itself.
+    around = jax.lax.conv_general_dilated(
+        h.transpose(0, 2, 1), p["w5"], (1,), "SAME", rhs_dilation=(4,),
+        dimension_numbers=("NCH", "OIH", "NCH")).transpose(0, 2, 1)
+    h = h + jax.nn.relu(around + p["b5"])
     return (h @ p["w4"].T + p["b4"])[..., 0]
 
 
 def init(key):
-    keys = jax.random.split(key, 4)
+    keys = jax.random.split(key, 5)
 
     def he(k, shape, fan):
         return jax.random.normal(k, shape) * np.sqrt(2 / fan)
@@ -119,6 +124,7 @@ def init(key):
         "w1": he(keys[0], (16, 2, 3, 7), 42), "b1": jnp.zeros(16),
         "w2": he(keys[1], (32, 16, 3, 3), 144), "b2": jnp.zeros(32),
         "w3": he(keys[2], (64, 32 * 5), 160), "b3": jnp.zeros(64),
+        "w5": he(keys[4], (64, 64, 3), 192) * 0.5, "b5": jnp.zeros(64),
         "w4": he(keys[3], (1, 64), 64), "b4": jnp.zeros(1),
     }
 
@@ -180,8 +186,27 @@ def main(data_dir, out_path):
             floor = 10 ** rng.uniform(-5.5, -2.5)
             noise = floor * rng.exponential(1.0, (CROP, BANDS)) ** 0.5
             tilt = 10 ** (rng.uniform(-0.3, 0.3) * np.linspace(-1, 1, BANDS))
-            xs.append(energy[a : a + CROP] * gain * tilt + noise)
-            ys.append(target[a : a + CROP])
+            crop = energy[a : a + CROP]
+            # Log-spaced bands: moving them is playing a few semitones higher
+            # or lower.
+            shift = rng.integers(-3, 4)
+            if shift:
+                crop = np.roll(crop, shift, axis=1)
+                crop[:, slice(0, shift) if shift > 0 else slice(shift, None)] = 0
+            x = crop * gain * tilt + noise
+            y = target[a : a + CROP].copy()
+            # Sound that is no note: a noise that sets in, half the time right
+            # after digital silence (a microphone that opens).
+            if rng.random() < 0.25:
+                length = rng.integers(50, 200)
+                s = rng.integers(0, CROP - length)
+                level = 10 ** rng.uniform(-5.0, -2.0)
+                x[s : s + length] = level * rng.exponential(1.0, (length, BANDS)) ** 0.5
+                before = max(0, s - rng.integers(20, 60)) if rng.random() < 0.5 else s
+                x[before:s] = 0
+                y[before : s + length] = 0
+            xs.append(x)
+            ys.append(y)
         params, state, value = step(
             params, state, jnp.array(np.stack(xs), jnp.float32), jnp.array(np.stack(ys)))
         if it % 1000 == 0:
@@ -201,12 +226,15 @@ def main(data_dir, out_path):
     table = {t: score(t) for t in (0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5)}
     for t, (f, miss) in table.items():
         print(f"train solos, threshold {t}: F {f:.3f}, missed {100 * miss:.1f} %")
-    threshold = max(table, key=lambda t: table[t][0])
+    # The best F among the thresholds that miss at most 9.5 %: the limit is
+    # 10 % missed, and players nobody trained on do a little worse.
+    low = [t for t, (_, miss) in table.items() if miss <= 0.095] or list(table)
+    threshold = max(low, key=lambda t: table[t][0])
 
     # File: magic, threshold, then the arrays in this order as little-endian float32.
     with open(out_path, "wb") as f:
-        f.write(b"ONS1" + struct.pack("<f", threshold))
-        for key in ("w1", "b1", "w2", "b2", "w3", "b3", "w4", "b4"):
+        f.write(b"ONS2" + struct.pack("<f", threshold))
+        for key in ("w1", "b1", "w2", "b2", "w3", "b3", "w5", "b5", "w4", "b4"):
             f.write(np.asarray(params[key], "<f4").tobytes())
     print("threshold", threshold, "bytes", os.path.getsize(out_path))
 
