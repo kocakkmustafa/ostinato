@@ -11,6 +11,7 @@ import '../design/ostinato_theme.dart';
 import '../design/ostinato_tokens.dart';
 import '../design/text_row.dart';
 import '../design/widgets.dart';
+import '../practice/loop/result_layer_copy.dart';
 import '../ui_copy.dart';
 import 'voice_copy.dart';
 import 'voice_parts.dart';
@@ -23,7 +24,9 @@ import 'voice_task_screen.dart';
 
 /// The parts of a level test or checkpoint (O2-158). Every part opens the
 /// ordinary voice screen; a passed one is kept in [VoiceState.parts]. Pops
-/// [VoiceOutcome.sung] once all of them are.
+/// [VoiceOutcome.sung] once all of them are. A part can also be left without
+/// singing; once none is open and one was left so, it pops
+/// [VoiceOutcome.withoutSinging].
 class VoicePartsScreen extends StatefulWidget {
   const VoicePartsScreen({
     super.key,
@@ -68,6 +71,13 @@ class _VoicePartsScreenState extends State<VoicePartsScreen> {
   /// Two parts of one test ask for two different pieces.
   bool _sung(String id) => _kept.any((k) => k.endsWith('=$id'));
   bool get _all => _parts.every((p) => _kept.contains(p.key));
+
+  /// Kept beside the passed parts, under a name of its own: never a pass.
+  static String _withoutKey(VoiceTestPart p) => '${p.key}~without';
+  bool _leftOut(VoiceTestPart p) =>
+      !_kept.contains(p.key) && _kept.contains(_withoutKey(p));
+  bool get _noneOpen =>
+      _parts.every((p) => _kept.contains(p.key) || _leftOut(p));
 
   @override
   void didChangeDependencies() {
@@ -129,8 +139,13 @@ class _VoicePartsScreenState extends State<VoicePartsScreen> {
           );
     if (!mounted) return;
     if (outcome == VoiceOutcome.withoutSinging) {
-      // The whole lesson goes on without singing.
-      Navigator.of(context).pop(outcome);
+      // Only this part; the others stay open.
+      await _change((s) => s.partKept(widget.lesson.id, _withoutKey(part)));
+      // Where it cannot be kept, the whole lesson goes on without singing, so
+      // that it can still be finished.
+      if (mounted && (_unreadable || _noneOpen && !_all)) {
+        Navigator.of(context).pop(outcome);
+      }
       return;
     }
     await _change((s) => s);
@@ -204,6 +219,12 @@ class _VoicePartsScreenState extends State<VoicePartsScreen> {
         key: Key('voice-part-${part.key}-${kept ? 'kept' : 'open'}'),
         style: muted,
       ),
+      if (_leftOut(part))
+        _p(
+          _t(ResultLayerCopy.notMeasured),
+          key: Key('voice-part-${part.key}-without'),
+          style: muted,
+        ),
       if (!kept)
         if (part.pool.isEmpty)
           _button(
@@ -261,19 +282,21 @@ class _VoicePartsScreenState extends State<VoicePartsScreen> {
           else if (_state != null) ...[
             _p(_t(VoicePartsCopy.intro)),
             for (final part in _parts) ..._part(part),
-            if (_all) ...[
+            if (_all)
               _p(
                 _t(VoicePartsCopy.allKept),
                 key: const Key('voice-parts-all'),
                 live: true,
               ),
+            if (_noneOpen)
               _button(
                 'voice-parts-done',
                 localized(context, 'Done', 'Bitti'),
-                () => Navigator.of(context).pop(VoiceOutcome.sung),
+                () => Navigator.of(
+                  context,
+                ).pop(_all ? VoiceOutcome.sung : VoiceOutcome.withoutSinging),
                 main: true,
               ),
-            ],
             if (_kept.isNotEmpty)
               _button(
                 'voice-parts-again',
