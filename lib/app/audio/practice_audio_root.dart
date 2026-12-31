@@ -293,8 +293,11 @@ final class _AccountAudioDrain implements AccountResourceDrain {
     }
     unawaited(
       close.then<void>(
-        (status) {
-          if (status == PracticeAudioReleaseStatus.confirmedClosed ||
+        (status) async {
+          if (status == PracticeAudioReleaseStatus.blockedUnconfirmed &&
+              await owner._lateCloseConfirmed()) {
+            proof.complete();
+          } else if (status == PracticeAudioReleaseStatus.confirmedClosed ||
               (status == PracticeAudioReleaseStatus.alreadyIdle && !_hadWork)) {
             proof.complete();
           } else {
@@ -434,6 +437,20 @@ final class PracticeAudioRootOwner {
       waited += poll;
     }
     return !_disposed && !_closing && !blocked;
+  }
+
+  /// A close that is only late has no answer yet: true once native has closed
+  /// it, false when the block is for good or was no late close. Bounded by the
+  /// lease's own reads, which end a late close that cannot be read.
+  Future<bool> _lateCloseConfirmed() async {
+    if (!_lease.closingLate) return false;
+    // A retry of the learner's may follow a failed late close at once; it is
+    // no proof before it has ended.
+    while (_lease.closingLate ||
+        _lease.phase == PracticeAudioLeasePhase.recovering) {
+      await Future<void>.delayed(_lease.lateClosePoll);
+    }
+    return !blocked;
   }
 
   /// Also a clip that is still opening: a stop at that moment closes it as
@@ -1237,6 +1254,7 @@ class _OstinatoAudioRootState extends State<OstinatoAudioRoot>
           widget.testLease ??
           PracticeAudioLease(
             port: nativeArbiter ?? const _NoNativeAudioArbiter(),
+            replyTimeout: PracticeAudioLease.deviceReplyTimeout,
           ),
       captureArbiter: nativeArbiter,
       initialLifecycleState: WidgetsBinding.instance.lifecycleState,
