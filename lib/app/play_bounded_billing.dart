@@ -34,6 +34,11 @@ class BoundedBillingManager implements BillingClientManager {
     );
   }
 
+  /// How many lists of purchases the store did not answer so far (OS-27). The
+  /// plugin hands such a list on as an empty one that is "ok"; whoever asks for
+  /// the purchases compares this before and after.
+  static int failedLists = 0;
+
   /// Together well under the limits of those who ask.
   static const _waits = [
     Duration(milliseconds: 100),
@@ -50,7 +55,13 @@ class BoundedBillingManager implements BillingClientManager {
     for (final wait in [..._waits, null]) {
       // Waits for a connection that is under way, and does not ask again.
       final answer = await _plugin.runWithClientNonRetryable(action);
-      if (_codeOf(answer) != BillingResponse.serviceDisconnected) return answer;
+      final code = _codeOf(answer);
+      if (code != BillingResponse.serviceDisconnected) {
+        if (answer is PurchasesResultWrapper && code != BillingResponse.ok) {
+          failedLists++;
+        }
+        return answer;
+      }
       if (wait != null) await Future<void>.delayed(wait);
     }
     // Thrown, not returned: the plugin reads an answer without a purchase or a

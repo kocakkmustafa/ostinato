@@ -213,9 +213,18 @@ class PlayPendingBilling implements InAppPurchase {
         code: 'not_connected',
       );
     }
+    final failed = BoundedBillingManager.failedLists;
     await _ask(
       () => _play.restorePurchases(applicationUserName: applicationUserName),
     );
+    // One-time products and subscriptions are two lists. What one of them named
+    // is on its way to the listener; the other one is not "nothing there".
+    if (BoundedBillingManager.failedLists != failed) {
+      throw InAppPurchaseException(
+        source: 'google_play',
+        code: 'purchases_unknown',
+      );
+    }
     _unseen = false;
   }
 
