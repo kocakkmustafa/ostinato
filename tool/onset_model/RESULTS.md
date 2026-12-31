@@ -9,7 +9,6 @@ model on `main` (all solos 0.946 to 0.926). Recordings, not a phone.
 ```
 360 recordings in the directory
 labels: each string
-labels: each string
 the 60 solos                         before n=60 F1 0.733 missed 40.8 % (2285/5603) extra 127
 the 60 solos                         after  n=60 F1 0.904 missed 9.1 % (511/5603) extra 574
 the 60, players 00-02 (trained on)   before n=30 F1 0.672 missed 48.8 % (1606/3290) extra 39
@@ -25,8 +24,8 @@ all strummed (comp)                  after  n=180 F1 0.573 missed 58.1 % (26480/
 all recordings                       before n=360 F1 0.412 missed 73.7 % (46019/62476) extra 884
 all recordings                       after  n=360 F1 0.684 missed 44.8 % (27981/62476) extra 3861
 all recordings, players 03-05        before n=180 F1 0.461 missed 69.5 % (19696/28326) extra 524
-labels: closer than 30 ms merged
 all recordings, players 03-05        after  n=180 F1 0.684 missed 44.1 % (12491/28326) extra 2165
+
 labels: closer than 30 ms merged
 the 60 solos                         before n=60 F1 0.759 missed 37.3 % (1975/5293) extra 127
 the 60 solos                         after  n=60 F1 0.929 missed 3.9 % (205/5293) extra 578
