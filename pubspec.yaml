@@ -111,7 +111,7 @@ dependencies:
   flutter_rust_bridge: 2.13.0
   flutter_rust_bridge_hooks: 2.13.0
   # Hook'un derleyicisi (1.1.2; kilit hooks 2.2.0 / code_assets 2.2.0).
-  native_toolchain_rust: 1.1.2
+  native_toolchain_rust: 1.2.0
 
 dev_dependencies:
   # O2-059: a played Google Play for the pending purchase test.
