@@ -59,9 +59,8 @@ MotionAgeDeclaration _born(int year, [int month = 1]) => MotionAgeDeclaration(
 );
 
 void main() {
-  test('both are switched off in the app', () {
+  test('the age question is switched off in the app', () {
     expect(ostinatoAgeQuestionAtOpening, isFalse);
-    expect(ostinatoParentalConsentEnabled, isFalse);
   });
 
   group('turned 13 since the answer', () {
@@ -1101,7 +1100,7 @@ void main() {
     for (final (trace, kept) in [
       ('note', true),
       // The note could not be written before the restart; the parent path had
-      // begun. Closed although its switch is off, and written now.
+      // begun. Closed although that path is closed, and written now.
       ('wait token', true),
       // The approval has ended the token since.
       ('note of the second start', true),

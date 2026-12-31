@@ -2016,7 +2016,7 @@
 "55bbed4c515fa63a":"Heute wurden zu viele Anfragen gesendet. Bitte versuche es morgen noch einmal.",
 "8df76a80597f7226":"Wir konnten den Status gerade nicht bestätigen. Wenn du eine Anfrage gesendet hast, wurde sie möglicherweise übermittelt. Bitte prüfe später noch einmal.",
 "7453c046e7438d1c":"Deine Eltern oder deine Erziehungsberechtigten haben zugestimmt. Du kannst jetzt dein Konto erstellen.",
-"e69b4ab24edfe41f":"Für diese Anfrage wurde eine Entscheidung gespeichert. Auf diesem Gerät kann kein Konto erstellt werden.",
+"e69b4ab24edfe41f":"Deine Eltern oder deine Erziehungsberechtigten haben dieser Anfrage nicht zugestimmt. Auf diesem Gerät kann kein Konto erstellt werden.",
 "7f260c6e2cca59bd":"Am Mikrofon scheint kein Ton anzukommen: Achte darauf, dass nichts es verdeckt.",
 "948546218fc154c1":"Der Ton der App selbst gelangt ins Mikrofon: Stell die Lautstärke der App leiser.",
 "95c50f384aad49ed":"Schnelle oder dicht aufeinanderfolgende Töne kann ich nur schwer unterscheiden: Spiel sie einzeln und deutlich.",
@@ -2574,7 +2574,7 @@
 "bc449ffd834637db":"Alles, worauf diese Lektion nicht achtet. Die Kamera achtet nur darauf, ob du dich von deiner ersten Position wegneigst, und beurteilt sonst nichts.",
 "66ba93099120be74":"Die Kamera ist optional. In einigen Gitarrenlektionen dient sie als Spiegel für deine Hände; in der Sitzlektion kann sie einen Hinweis geben, wenn du dich von deiner ersten Sitzposition wegneigst. Wir fragen nach der Erlaubnis, wenn du sie dort startest. Das Bild wird auf diesem Gerät verarbeitet. Jede Lektion geht auch ohne Kamera.",
 "13a566af9050260e":"Die Kamera ist optional und öffnet sich nur, wenn du sie in einer Gitarrenlektion startest. Das Bild wird auf diesem Gerät verarbeitet; Ostinato speichert es nie und sendet es nie. Wenn der Kamerateil der Sitzlektion bis zum Ende läuft, wird eine kurze Zusammenfassung auf diesem Telefon gespeichert und nicht synchronisiert: Datum, Dauer, Anzahl der Messwerte und wie viele davon eine Neigung gezeigt haben. Du kannst diese Zusammenfassungen hier löschen; „Lernfortschritt zurücksetzen“ entfernt sie ebenfalls.",
-"a62a80e67f48f75a":"Entfernt deinen Lernfortschritt, deine Selbstkontrollen, die bestandenen Testteile, deine Schwachstellen in der Gehörbildung und die Kamera-Zusammenfassungen der Sitzlektion von diesem Gerät. Deine Serie und dein Wochenziel bleiben. Das kann nicht rückgängig gemacht werden. Dein Konto bleibt unberührt.",
+"a62a80e67f48f75a":"Entfernt deinen Lernfortschritt, deine Selbstkontrollen, die bestandenen Testteile, deine Schwachstellen in der Gehörbildung, den Takt, der auf das Wiederspielen wartet, und die Kamera-Zusammenfassungen der Sitzlektion von diesem Gerät. Deine Serie und dein Wochenziel bleiben. Das kann nicht rückgängig gemacht werden. Dein Konto bleibt unberührt.",
 "ef71bf805ebc5afb":"Haltungsnotizen zum Lesen. Auf diesen Seiten wird nichts gemessen.",
 "2c731c26d9675647":"Gitarrenhaltungsreferenzen und schriftliche Lektionen. Diese Haltungsseiten nutzen weder Kamera noch Mikrofon.",
 "528c1b855331ac7f":"Richte deinen Platz ein, lies die Gitarrenhaltungsreferenzen und lerne die acht in den Notizen beschriebenen offenen Akkorde kennen. Diese Haltungsseiten nutzen weder Kamera noch Mikrofon.",
@@ -2864,6 +2864,16 @@
 "a194b2294e2e3e52":"Das Metronom kann gerade nicht abgespielt werden. Beende andere Audiowiedergabe und versuche es erneut.",
 "13d45a133baaf583":"Anderer Ton, mi einen Halbton zu tief.",
 "9c82318b5cc7f3aa":"Anderer Ton, ti einen Halbton zu tief.",
-"dbe1395108f7c6a2":"Anderer Ton, fa einen Halbton zu hoch."
+"dbe1395108f7c6a2":"Anderer Ton, fa einen Halbton zu hoch.",
+"caf9114f86668d4a":"{v0} von {v1} gemessenen Tönen haben gepasst.",
+"e762b78cdccf4e84":"Nicht gemessen: {v0}. Die App kann diese Töne nicht beurteilen. Markiere die Töne, die du gut gesungen hast.",
+"77a80a42a5f354e1":"Nicht gemessen: {v0}.",
+"53889867c16ab67d":"Ton {v0}, nicht gemessen: Ich habe ihn gut gesungen",
+"f89976c51cb9bcec":"Alle markieren",
+"80c75a10af09049b":"Markierungen entfernen",
+"067405da3205b5ca":"Von dir markiert: {v0} von {v1}. Das ist deine eigene Angabe, keine Messung.",
+"55ee2e38d90bd840":"Markiere die Töne, die du gut gesungen hast. Sind genug markiert, wird der Teil gespeichert.",
+"d4bb933dcbb5528e":"Nach deiner eigenen Angabe erledigt und gespeichert",
+"4a479f9be51c7ac8":"Alle Teile sind erledigt."
 }
 }

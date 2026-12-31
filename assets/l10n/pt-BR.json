@@ -2016,7 +2016,7 @@
 "55bbed4c515fa63a":"Muitas solicitações foram enviadas hoje. Tente novamente amanhã.",
 "8df76a80597f7226":"Não conseguimos confirmar o status agora. Se você enviou uma solicitação, ela pode ter chegado. Verifique novamente mais tarde.",
 "7453c046e7438d1c":"Seu responsável aprovou. Você já pode criar sua conta.",
-"e69b4ab24edfe41f":"Uma decisão foi registrada para esta solicitação. Não é possível criar uma conta neste dispositivo.",
+"e69b4ab24edfe41f":"Seu responsável não aprovou esta solicitação. Não é possível criar uma conta neste dispositivo.",
 "7f260c6e2cca59bd":"Parece que nenhum som chega ao microfone: confira se nada o está cobrindo.",
 "948546218fc154c1":"O som do próprio app está chegando ao microfone: abaixe o volume do app.",
 "95c50f384aad49ed":"Tenho dificuldade em distinguir notas rápidas ou muito próximas: toque-as uma a uma, com clareza.",
@@ -2574,7 +2574,7 @@
 "bc449ffd834637db":"Tudo o que esta aula não observa. A câmera só vê se você se inclina em relação à sua primeira posição e não avalia mais nada.",
 "66ba93099120be74":"A câmera é opcional. Em algumas aulas de violão ela funciona como espelho para as mãos; na aula sobre como se sentar, pode dar uma dica quando você se inclina em relação a como se sentou no início. Pedimos a permissão quando você a inicia ali. A imagem é processada neste aparelho. Toda aula também pode ser feita sem câmera.",
 "13a566af9050260e":"A câmera é opcional e só abre quando você a inicia em uma aula de violão. A imagem é processada neste aparelho; o Ostinato nunca a salva nem a envia. Quando a parte com câmera da aula sobre como se sentar vai até o fim, um breve resumo é salvo neste celular e não é sincronizado: a data, a duração, o número de leituras e em quantas delas apareceu uma inclinação. Você pode apagar esses resumos aqui; “Redefinir o progresso das aulas” também os remove.",
-"a62a80e67f48f75a":"Remove deste aparelho o seu progresso nas aulas, as suas autoavaliações, as partes de teste aprovadas, os pontos fracos da percepção musical e os resumos da câmera da aula sobre como se sentar. Sua sequência e sua meta semanal ficam. Isso não pode ser desfeito. Sua conta não é afetada.",
+"a62a80e67f48f75a":"Remove deste aparelho o seu progresso nas aulas, as suas autoavaliações, as partes de teste aprovadas, os pontos fracos da percepção musical, o compasso à espera de ser tocado de novo e os resumos da câmera da aula sobre como se sentar. Sua sequência e sua meta semanal ficam. Isso não pode ser desfeito. Sua conta não é afetada.",
 "ef71bf805ebc5afb":"Notas de postura para ler. Nada é medido nestas páginas.",
 "2c731c26d9675647":"Referências de postura de violão e aulas escritas. Estas páginas de postura não usam a câmera nem o microfone.",
 "528c1b855331ac7f":"Prepare seu espaço, leia as referências de postura de violão e conheça os oito acordes abertos descritos nas notas. Estas páginas de postura não usam a câmera nem o microfone.",
@@ -2864,6 +2864,16 @@
 "a194b2294e2e3e52":"O metrônomo não pode tocar agora. Pare outros áudios e tente de novo.",
 "13d45a133baaf583":"Outra nota, mi um semitom abaixo.",
 "9c82318b5cc7f3aa":"Outra nota, si um semitom abaixo.",
-"dbe1395108f7c6a2":"Outra nota, fá um semitom acima."
+"dbe1395108f7c6a2":"Outra nota, fá um semitom acima.",
+"caf9114f86668d4a":"{v0} de {v1} notas medidas coincidiram.",
+"e762b78cdccf4e84":"Não medidas: {v0}. O app não consegue avaliar estas notas. Marque as que você cantou bem.",
+"77a80a42a5f354e1":"Não medidas: {v0}.",
+"53889867c16ab67d":"Nota {v0}, não medida: cantei bem",
+"f89976c51cb9bcec":"Marcar todas",
+"80c75a10af09049b":"Remover as marcas",
+"067405da3205b5ca":"Marcadas por você: {v0} de {v1}. Isto é uma declaração sua, não uma medição.",
+"55ee2e38d90bd840":"Marque as notas que você cantou bem. A parte é guardada quando houver marcas suficientes.",
+"d4bb933dcbb5528e":"Concluída por declaração sua e guardada",
+"4a479f9be51c7ac8":"Todas as partes estão concluídas."
 }
 }

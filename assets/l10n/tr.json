@@ -12742,6 +12742,16 @@
 "595926e4a95965e2":"Her görev kişisel tonuna taşınır ve kendi oktavında karşılaştırılır. Rahat menzilinin dışında nota istenmez. Herhangi bir rahatsızlıkta dur. Söylediğin bölüm sonuç yazılmadan biter; geçtiğin bölümler saklanır ve başka bir gün dönebilirsin.",
 "8ed393be71a579b3":"Ezgi alttaki 5'ten ♭7'ye, bir oktavdan geniş bir alan tutar. Uygulama onu rahat menziline yerleştirir. Bir nota ya da cümle fazla tizleşiyorsa onu atla. En tiz yerler 9. ve 13. ölçülerdir; istersen yalnız o ölçüyü bir oktav pes söyle.",
 "9f937325bb534af7":"En yüksek notan si'dir. Hafif söyle. Si, la ya da başka bir nota rahat değilse onu atla ve sonraki rahat notada yeniden gir.",
-"c38b9f339b95a5c2":"Önce 8 akorun hepsinin kökünü, üçlüsünü ve beşlisini tek başına 'la' ile, her birini yaklaşık iki saniye söyle ve her akordan sonra dinlen; uygulama onları denetler. Sonra onları uygulama akorları çalarken söyle: bir akor başlayınca üç notasını söyle, sonra bir sonraki akor başlayana kadar dinlen. Kulağınla karşılaştır. Kendi oktavında söyle."
+"c38b9f339b95a5c2":"Önce 8 akorun hepsinin kökünü, üçlüsünü ve beşlisini tek başına 'la' ile, her birini yaklaşık iki saniye söyle ve her akordan sonra dinlen; uygulama onları denetler. Sonra onları uygulama akorları çalarken söyle: bir akor başlayınca üç notasını söyle, sonra bir sonraki akor başlayana kadar dinlen. Kulağınla karşılaştır. Kendi oktavında söyle.",
+"caf9114f86668d4a":"Ölçülen {v1} notanın {v0} tanesi tuttu.",
+"e762b78cdccf4e84":"Ölçülmedi: {v0}. Uygulama bu notaları değerlendiremiyor. İyi söylediklerini sen işaretle.",
+"77a80a42a5f354e1":"Ölçülmedi: {v0}.",
+"53889867c16ab67d":"{v0}. nota, ölçülmedi: iyi söyledim",
+"f89976c51cb9bcec":"Hepsini işaretle",
+"80c75a10af09049b":"İşaretleri kaldır",
+"067405da3205b5ca":"Senin işaretin: {v1} notanın {v0} tanesi. Bu senin beyanın, ölçüm değil.",
+"55ee2e38d90bd840":"İyi söylediğin notaları işaretle. Yeterince nota işaretlenince bölüm saklanır.",
+"d4bb933dcbb5528e":"Senin beyanınla tamamlandı ve saklandı",
+"4a479f9be51c7ac8":"Bütün bölümler tamamlandı."
 }
 }

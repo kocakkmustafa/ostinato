@@ -2028,7 +2028,7 @@
 "55bbed4c515fa63a":"Dziś wysłano zbyt wiele próśb. Spróbuj ponownie jutro.",
 "8df76a80597f7226":"Nie udało nam się teraz potwierdzić statusu. Jeśli prośba została wysłana, mogła zostać przekazana. Sprawdź ponownie później.",
 "7453c046e7438d1c":"Twój rodzic lub opiekun wyraził zgodę. Możesz teraz założyć konto.",
-"e69b4ab24edfe41f":"Dla tej prośby zapisano decyzję. Na tym urządzeniu nie można utworzyć konta.",
+"e69b4ab24edfe41f":"Twój rodzic lub opiekun nie wyraził zgody na tę prośbę. Na tym urządzeniu nie można utworzyć konta.",
 "7f260c6e2cca59bd":"Wygląda na to, że do mikrofonu nie dociera dźwięk: upewnij się, że nic go nie zasłania.",
 "948546218fc154c1":"Dźwięk samej aplikacji dociera do mikrofonu: ścisz aplikację.",
 "95c50f384aad49ed":"Nuty szybkie lub leżące bardzo blisko siebie trudno mi rozróżnić: graj je pojedynczo i wyraźnie.",
@@ -2586,7 +2586,7 @@
 "bc449ffd834637db":"Wszystko, czego ta lekcja nie obserwuje. Kamera sprawdza tylko, czy pochylasz się względem początkowej pozycji, i nie ocenia niczego innego.",
 "66ba93099120be74":"Kamera jest opcjonalna. W kilku lekcjach gitary działa jak lustro dla dłoni; w lekcji o siedzeniu może dać podpowiedź, gdy pochylisz się względem początkowej pozycji. O zgodę prosimy, gdy ją tam uruchamiasz. Obraz jest przetwarzany na tym urządzeniu. Każdą lekcję można zrobić także bez kamery.",
 "13a566af9050260e":"Kamera jest opcjonalna i włącza się tylko wtedy, gdy uruchomisz ją w lekcji gitary. Obraz jest przetwarzany na tym urządzeniu; Ostinato nigdy go nie zapisuje ani nie wysyła. Gdy część lekcji o siedzeniu z kamerą dobiegnie końca, na tym telefonie zapisuje się krótkie podsumowanie, które nie jest synchronizowane: data, czas trwania, liczba odczytów i to, w ilu z nich widać było pochylenie. Możesz usunąć te podsumowania tutaj; „Zresetuj postępy w lekcjach” też je usuwa.",
-"a62a80e67f48f75a":"Usuwa z tego urządzenia Twoje postępy w lekcjach, samokontrole, zaliczone części testów, słabe punkty z kształcenia słuchu i podsumowania z kamery z lekcji o siedzeniu. Twoja seria i cel tygodniowy zostają. Tej operacji nie można cofnąć. Twoje konto pozostaje bez zmian.",
+"a62a80e67f48f75a":"Usuwa z tego urządzenia Twoje postępy w lekcjach, samokontrole, zaliczone części testów, słabe punkty z kształcenia słuchu, takt czekający na ponowne zagranie i podsumowania z kamery z lekcji o siedzeniu. Twoja seria i cel tygodniowy zostają. Tej operacji nie można cofnąć. Twoje konto pozostaje bez zmian.",
 "ef71bf805ebc5afb":"Notatki o postawie do czytania. Na tych stronach nic nie jest mierzone.",
 "2c731c26d9675647":"Wzorce postawy gitarzystów i pisemne lekcje. Te strony o postawie nie używają kamery ani mikrofonu.",
 "528c1b855331ac7f":"Przygotuj miejsce, przeczytaj gitarowe wzorce postawy i poznaj osiem otwartych akordów opisanych w notatkach. Te strony o postawie nie używają kamery ani mikrofonu.",
@@ -2876,6 +2876,16 @@
 "a194b2294e2e3e52":"Nie można teraz włączyć metronomu. Zatrzymaj inne dźwięki i spróbuj ponownie.",
 "13d45a133baaf583":"Inny dźwięk, mi o półton za nisko.",
 "9c82318b5cc7f3aa":"Inny dźwięk, ti o półton za nisko.",
-"dbe1395108f7c6a2":"Inny dźwięk, fa o półton za wysoko."
+"dbe1395108f7c6a2":"Inny dźwięk, fa o półton za wysoko.",
+"caf9114f86668d4a":"Pasowało {v0} z {v1} zmierzonych dźwięków.",
+"e762b78cdccf4e84":"Nie zmierzono: {v0}. Aplikacja nie potrafi ocenić tych dźwięków. Zaznacz te, które udało ci się dobrze zaśpiewać.",
+"77a80a42a5f354e1":"Nie zmierzono: {v0}.",
+"53889867c16ab67d":"Dźwięk {v0}, niezmierzony: dobrze zaśpiewany",
+"f89976c51cb9bcec":"Zaznacz wszystkie",
+"80c75a10af09049b":"Usuń zaznaczenia",
+"067405da3205b5ca":"Twoje zaznaczenia: {v0} z {v1}. To twoja własna ocena, nie pomiar.",
+"55ee2e38d90bd840":"Zaznacz dźwięki, które udało ci się dobrze zaśpiewać. Część zostanie zapisana, gdy będzie ich wystarczająco dużo.",
+"d4bb933dcbb5528e":"Ukończona na twoje słowo i zapisana",
+"4a479f9be51c7ac8":"Wszystkie części są ukończone."
 }
 }

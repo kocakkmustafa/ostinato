@@ -2016,7 +2016,7 @@
 "55bbed4c515fa63a":"Hoy se enviaron demasiadas solicitudes. Inténtalo de nuevo mañana.",
 "8df76a80597f7226":"No pudimos confirmar el estado en este momento. Si enviaste una solicitud, puede que haya llegado. Vuelve a revisar más tarde.",
 "7453c046e7438d1c":"Tu madre, padre o tutor dio su aprobación. Ya puedes crear tu cuenta.",
-"e69b4ab24edfe41f":"Se registró una decisión para esta solicitud. No se puede crear una cuenta en este dispositivo.",
+"e69b4ab24edfe41f":"Tu madre, padre o tutor no aprobó esta solicitud. No se puede crear una cuenta en este dispositivo.",
 "7f260c6e2cca59bd":"Parece que no llega sonido al micrófono: asegúrate de que nada lo tape.",
 "948546218fc154c1":"El sonido de la propia app llega al micrófono: baja el volumen de la app.",
 "95c50f384aad49ed":"Me cuesta distinguir las notas rápidas o muy juntas: tócalas una por una y con claridad.",
@@ -2574,7 +2574,7 @@
 "bc449ffd834637db":"Todo lo que esta lección no observa. La cámara solo busca si te inclinas respecto a tu primera posición y no evalúa nada más.",
 "66ba93099120be74":"La cámara es opcional. En algunas lecciones de guitarra funciona como espejo para tus manos; en la lección de sentarse puede darte una pista cuando te inclinas respecto a como te sentaste al principio. Pedimos el permiso cuando la inicias allí. La imagen se procesa en este dispositivo. Todas las lecciones también se pueden hacer sin cámara.",
 "13a566af9050260e":"La cámara es opcional y solo se abre cuando la inicias en una lección de guitarra. La imagen se procesa en este dispositivo; Ostinato nunca la guarda ni la envía. Cuando la parte con cámara de la lección de sentarse llega al final, se guarda un breve resumen en este teléfono, sin sincronizarlo: la fecha, la duración, el número de lecturas y en cuántas de ellas se vio una inclinación. Puedes borrar estos resúmenes aquí; «Restablecer el progreso de las lecciones» también los elimina.",
-"a62a80e67f48f75a":"Elimina de este dispositivo tu progreso en las lecciones, tus autoevaluaciones, las partes de prueba aprobadas, los puntos débiles del entrenamiento auditivo y los resúmenes de cámara de la lección de sentarse. Tu racha y tu meta semanal se conservan. Esta acción no se puede deshacer. Tu cuenta no se ve afectada.",
+"a62a80e67f48f75a":"Elimina de este dispositivo tu progreso en las lecciones, tus autoevaluaciones, las partes de prueba aprobadas, los puntos débiles del entrenamiento auditivo, el compás que espera que lo vuelvas a tocar y los resúmenes de cámara de la lección de sentarse. Tu racha y tu meta semanal se conservan. Esta acción no se puede deshacer. Tu cuenta no se ve afectada.",
 "ef71bf805ebc5afb":"Notas de postura para leer. En estas páginas no se mide nada.",
 "2c731c26d9675647":"Referencias de postura y lecciones escritas de guitarra. Estas páginas de postura no usan la cámara ni el micrófono.",
 "528c1b855331ac7f":"Prepara tu espacio, lee las referencias de postura de guitarra y conoce los ocho acordes abiertos descritos. Estas páginas de postura no usan la cámara ni el micrófono.",
@@ -2864,6 +2864,16 @@
 "a194b2294e2e3e52":"El metrónomo no puede sonar ahora. Detén el otro audio e inténtalo de nuevo.",
 "13d45a133baaf583":"Otra nota, mi un semitono bajo.",
 "9c82318b5cc7f3aa":"Otra nota, el si un semitono bajo.",
-"dbe1395108f7c6a2":"Otra nota, fa un semitono alto."
+"dbe1395108f7c6a2":"Otra nota, fa un semitono alto.",
+"caf9114f86668d4a":"{v0} de {v1} notas medidas coincidieron.",
+"e762b78cdccf4e84":"Sin medir: {v0}. La app no puede evaluar estas notas. Marca las que cantaste bien.",
+"77a80a42a5f354e1":"Sin medir: {v0}.",
+"53889867c16ab67d":"Nota {v0}, sin medir: la canté bien",
+"f89976c51cb9bcec":"Marcar todas",
+"80c75a10af09049b":"Quitar las marcas",
+"067405da3205b5ca":"Marcadas por ti: {v0} de {v1}. Es lo que tú declaras, no una medición.",
+"55ee2e38d90bd840":"Marca las notas que cantaste bien. La parte se guarda cuando haya suficientes marcadas.",
+"d4bb933dcbb5528e":"Hecha según lo que tú declaraste y guardada",
+"4a479f9be51c7ac8":"Todas las partes están hechas."
 }
 }

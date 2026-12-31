@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:motion_entitlements/motion_entitlements.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -20,9 +21,10 @@ import 'package:ostinato/app/parental_consent/purchase_rule.dart';
 
 import 'support/account_delete_fixture.dart';
 
-// ADR-008: flag closed = today's permanent block; flag forced open = the
-// parent-approval flow, always fail-closed. A fake gateway stands in for Core
-// (the server side is not deployed): no test here reaches any server.
+// ADR-008: path closed (every build; there is no flag, O2-091) = the permanent
+// block; path forced open, which only tests can do = the parent-approval flow,
+// always fail-closed. A fake gateway stands in for Core (the server side is not
+// deployed): no test here reaches any server.
 
 /// Lets the pending microtasks and frames finish without any real delay.
 Future<void> _flush(WidgetTester tester) async {
@@ -135,12 +137,8 @@ void main() {
     dir.deleteSync(recursive: true);
   });
 
-  group('flag closed (default)', () {
-    test(
-      'flag is false',
-      () => expect(ostinatoParentalConsentEnabled, isFalse),
-    );
-
+  group('path closed (default)', () {
+    // Nothing is handed in: this is what every build does.
     testWidgets(
       'account page keeps Core defaults: no parent surface, no call',
       (tester) async {
@@ -150,7 +148,6 @@ void main() {
             h.runtime,
             deletionCoordinator: h.coordinator,
             clearLocalData: (_) async {},
-            parentalConsentEnabled: false,
           ),
         ))!;
         try {
@@ -601,6 +598,33 @@ void main() {
         '${dir.path}/ostinato.parental_consent_token.v1.json',
       ).writeAsStringSync('{"schemaVersion":1,"token":"short","extra":1}');
       expect(await store.read(), isNull);
+    });
+
+    // The sentence comes from the pinned Core: a pin without it is red here.
+    testWidgets('page: Turkish says that the child can keep practising', (
+      tester,
+    ) async {
+      final pc = memController();
+      await tester.pumpWidget(
+        MaterialApp(
+          locale: const Locale('tr'),
+          supportedLocales: const [Locale('tr')],
+          localizationsDelegates: GlobalMaterialLocalizations.delegates,
+          home: ParentalConsentPage(
+            controller: pc,
+            clock: () => DateTime(2026, 11, 16),
+          ),
+        ),
+      );
+      await _flush(tester);
+      expect(
+        find.text(
+          'Hesap özellikleri açılmadan önce bir ebeveynin ya da vasinin bu '
+          'hesabı onaylaması gerekiyor. Bu cihazda çalışmaya devam '
+          'edebilirsin.',
+        ),
+        findsOneWidget,
+      );
     });
 
     testWidgets('page: denied shows the result and no form', (tester) async {
