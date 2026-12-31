@@ -41,8 +41,8 @@ Before it is entered:
 
 - **Limit.** Apple allows 4,000 **bytes** in the Notes field
   ([Platform version information](https://developer.apple.com/help/app-store-connect/reference/platform-version-information/)).
-  This text has 3,919 with the placeholder line below and 3,884 without it, so
-  the real line may have up to 115 bytes.
+  This text has 3,956 with the placeholder line below and 3,921 without it, so
+  the real line may have up to 78 bytes.
 - **Demo account: the founder's step.** The line `[DEMO ACCOUNT LINE - founder only]`
   holds the place. Only the founder decides whether an account is given, and
   enters it in App Store Connect. No name and no password in this repository.
@@ -76,22 +76,23 @@ Tap "Start", then "Skip" on "How do you want to start?". The home screen shows a
 
 WITHOUT AN ACCOUNT
 Free without signing in: the tuner, level 1 of the guitar course (49 lessons and a test) and level 1 of ear training (33 lessons and a test). Modules open one after another.
+Ear lessons with singing ask 'Are you 18 or older?' if the account does not tell the age; without a yes they run without singing.
 
 MEMBERSHIP PAGE (two ways, no sign-in needed)
 1. Home > "Setup" > "Membership".
 2. Home > "My path" > tap an open lesson, for example the first one, to open the lesson list > under "Level 2" open "Module 5" > tap "One-minute changes: the method". The module is shown as locked, but the tap opens the membership page.
-Once the App Store returns the products, the page shows the monthly and yearly plans with their prices and the renewal terms. It also has "Restore purchases", "Manage subscription in the store", "Terms of Use", "Privacy Policy" and a link to the store's refund page. "Choose" and "Restore purchases" ask a signed-out user to sign in first. An account without a stated age is asked for birth month and year before it can buy. Our server checks a purchase before the later levels open. For members, too, modules open one after another.
+Once the App Store returns the products, the page shows monthly and yearly plans, prices and renewal terms, plus "Restore purchases", "Manage subscription in the store", "Terms of Use", "Privacy Policy" and a link to the store's refund page. "Choose" and "Restore purchases" ask a signed-out user to sign in first. An account without a stated age is asked for birth month and year before it can buy. Our server checks a purchase before the later levels open. For members, too, modules open one after another.
 
 ACCOUNT
-Home > "Setup" > "Account": sign in, or create an account with e-mail and password. A new account is confirmed by e-mail first. Sign-up asks for birth month and year. Under 13 no account can be created; that answer closes sign-up on the device. From 13 up to the age of digital consent in the user's country, a parent or guardian must approve by e-mail before account features open. This does not block buying a membership; the App Store's family controls apply. When signed in, "Delete Yula Lab account" is on the same page. Deleting does not cancel a store subscription; the dialog says so. To use that subscription with a new account, tap "Restore purchases" on the membership page.
+Home > "Setup" > "Account": sign in, or create an account with e-mail and password. A new account is confirmed by e-mail first. Sign-up asks for birth month and year. Under 13 no account can be created; that answer closes sign-up on the device. From 13 up to the age of digital consent in the user's country, a parent or guardian must approve by e-mail before account features open. This does not block buying a membership; the App Store's family controls apply. When signed in, "Delete Yula Lab account" is on the same page and asks for the password. Deleting does not cancel a store subscription (the dialog says so); "Restore purchases" on the membership page moves it to a new account.
 [DEMO ACCOUNT LINE - founder only]
 
 MICROPHONE
 It is used by the tuner, measured lessons, the one bar of them that comes back on a later day, the clapping parts of the ear training level tests, the microphone setup and the note observation tool ("Another practice" > "Guitar · Courses"). It starts only after a tap, and iOS asks for permission first. On the start page, "Clap lessons with the microphone" can ask for this permission in advance; it does not listen there. Sound is processed on the device and not sent. Nothing is recorded, unless the user turns on "Listen to my own recording" in Settings. That is off by default; when it is on, the last practice run (at most 3 minutes of it) is kept on the device and deleted at the next run, on leaving the lesson or the app or, after an unexpected close, when the app next opens. Leaving the screen or the app stops the microphone. Without permission, self-check lessons still work.
-Test without an instrument: Home > "Another practice" > "Ear training" > under "Level 1", in "Module 1" (already open), tap "Clap with the metronome" > "Start". Allow the microphone if asked, and clap with the click.
+No instrument needed: Home > "Another practice" > "Ear training" > under "Level 1", in "Module 1" (already open), tap "Clap with the metronome" > "Start". Allow the microphone if asked, and clap with the click.
 
 CAMERA
-Seven guitar lessons have an optional camera part. In the sitting lesson it can give a hint when the player leans away from the first position; in the others the front camera is only a mirror for the hands. There is no score. iOS asks for permission after a tap on the camera button in the lesson, never before. Images are processed on the device. Every lesson can be finished without the camera.
+Seven guitar lessons have an optional camera part: in the sitting lesson a lean hint, elsewhere the front camera is only a mirror for the hands. There is no score. iOS asks for permission after a tap on the camera button in the lesson, never before. Images are processed on the device. Every lesson can be finished without the camera.
 To see it: "Another practice" > "Guitar · Courses" > "Foundations" > a posture page > "Open the sitting lesson" > "Start with the camera".
 
 BLUETOOTH

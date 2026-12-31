@@ -186,7 +186,23 @@ Set<String> _quotedLabels(
           ))
         MotionAccountLocalizations.templateFor(locale, key),
   };
-  return narrowed.isEmpty ? _labels(en, catalog, locale) : narrowed;
+  if (narrowed.isNotEmpty) return narrowed;
+  final labels = _labels(en, catalog, locale);
+  return labels.isNotEmpty ? labels : _numberedLabels(en, catalog);
+}
+
+/// An app text with one number filled in, such as the age question: the
+/// English is the app's sentence with the number in the place of `{v0}`, and
+/// the quoted text must be the catalog's sentence with the same number.
+Set<String> _numberedLabels(String en, Map<String, String> catalog) {
+  final number = RegExp(r'\d+').allMatches(en).map((m) => m.group(0)!).toList();
+  if (number.length != 1) return const <String>{};
+  final template = en.replaceFirst(number.single, '{v0}');
+  return <String>{
+    for (final e in appMessageIds.entries)
+      if (e.key.$1 == template)
+        catalog[e.value]!.replaceFirst('{v0}', number.single),
+  };
 }
 
 /// The English answer with the privacy and the support page of [tag], as the

@@ -61,10 +61,13 @@ import 'package:flutter_test/flutter_test.dart';
 // silinir); `packages/` altında yalnız motion_account değişir; arada core#142
 // (ebeveyn yolu metinleri) ve core#141 (sunucu işlevleri yeni anahtar adlarını
 // okur). Göç koşulu aynen geçerli. Önceki pin 6e31d3d.
-// OS-14: MediaPipe Tasks iOS 0.10.33, Android 0.10.35 (motion_camera 0.4.1).
-// Doğrudan önceki pinin üstünde: `packages/` altında yalnız motion_camera
-// değişir. Önceki pin 072ec32.
-const String _corePin = '659cfef3673e380e3357f45e865d39f3e3b57587';
+// O2-116: core#147 ve core#149 (hesap metinlerinde onaylı Türkçe ve Hintçe
+// düzeltmeler; `packages/` altında yalnız motion_account değişir, davranış
+// aynı); arada core#145 (sunucu işlevleri), core#146 (belge) ve core#148 (iş
+// akışı). Yeni göç yok, göç koşulu aynen geçerli. Önceki pin 072ec32.
+// OS-14: core#150, MediaPipe Tasks iOS 0.10.33, Android 0.10.35 (motion_camera
+// 0.4.1); `packages/` altında yalnız motion_camera değişir. Önceki pin 9dfa71b.
+const String _corePin = '5e509467838b01c76cacd81ceee5c6dec54b3a9e';
 const String _coreUrl = 'https://github.com/kocakkmustafa/motion-core.git';
 const String _coreVersion = '0.13.0'; // motion_core kilit sürümü
 const String _contentVersion = '0.1.0'; // motion_content kilit sürümü

@@ -1,7 +1,7 @@
 {
  "bomFormat": "CycloneDX",
  "specVersion": "1.6",
- "serialNumber": "urn:uuid:22073446-9557-5d29-843e-b3e7903bcca0",
+ "serialNumber": "urn:uuid:69352466-17f7-517e-9ac7-10debb17b69e",
  "version": 1,
  "metadata": {
   "component": {
@@ -20,7 +20,7 @@
   "properties": [
    {
     "name": "ostinato:input-sha256:pubspec.lock",
-    "value": "14bf868e18f95e15f3edb02ce247651e6303af6d08c752a855f15f4accbd7417"
+    "value": "d3e96555c28bdfe2236f87af2e6f6abf4a51015e0bb981c716310bfdbd984cff"
    },
    {
     "name": "ostinato:input-sha256:ios/Podfile.lock",
