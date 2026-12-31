@@ -2450,7 +2450,8 @@
 "0389d3bcfee6f695":"Eine neue Zeile über acht Takte. Höre sie dir an und singe sie dann auf „la“.",
 "b27fae0e54c2aa89":"Eine neue Zeile über acht Takte mit Läufen, auf „a“. Beginne langsam; auch mit einem langsameren Tempo kannst du bestehen.",
 "7744535dcd2527b7":"Eine neue Zeile über acht Takte, auf „la“ gesungen. Singe p leise und f etwas stärker; die Lautstärke beurteilst du selbst nach Gehör.",
-"822ff3dc6bd9fd96":"Eine neue Zeile über acht Takte mit Bindebögen, Punkten und Akzenten, auf „la“. Diese beurteilst du selbst nach Gehör; die App vergleicht die Noten.",
+"3e9645deebe5a66a":"Eine neue Zeile über acht Takte mit Bindebögen, Punkten und Akzenten, auf „la“. Diese beurteilst du selbst nach Gehör; die App vergleicht die Töne, die sie messen kann.",
+"d7307febb2db47c7":"Die App kann nur einige gesungene Töne messen, meist tiefe. Sie misst nicht, wann du einen Ton beginnst. Wo sie nicht messen kann, sagt es der Bildschirm und du markierst den Ton selbst.",
 "9c9788471ccb147b":"Höre jede zweitaktige Melodie und singe sie dann auf „la“ nach. 2 von 3 reichen zum Bestehen.",
 "9efc9d0cfc7bca82":"Höre dir das Beispiel an und singe dann das Stück auf „la“ in seinem Tempo.",
 "38454a6bd8fcc9d1":"Singe einen eigenen Chorus von zwölf Takten nur mit diesen Noten. Eine Selbstkontrolle: Die App beurteilt deine Noten nicht. Tippe am Ende auf „Ich bin fertig“.",
@@ -2874,6 +2875,13 @@
 "067405da3205b5ca":"Von dir markiert: {v0} von {v1}. Das ist deine eigene Angabe, keine Messung.",
 "55ee2e38d90bd840":"Markiere die Töne, die du gut gesungen hast. Sind genug markiert, wird der Teil gespeichert.",
 "d4bb933dcbb5528e":"Nach deiner eigenen Angabe erledigt und gespeichert",
-"4a479f9be51c7ac8":"Alle Teile sind erledigt."
+"4a479f9be51c7ac8":"Alle Teile sind erledigt.",
+"11799fc38a7c6548":"Wenn ein Teil nicht bestanden wurde, wiederhole den Checkpoint seines Moduls und lege dann nur diesen Teil noch einmal ab.",
+"12167cd71c530f06":"Der Test hat vier Teile. Jeder Teil muss für sich gelingen; gelungene Teile bleiben erhalten, du wiederholst also nur den Rest.",
+"1c60c46214e6e264":"Der Test hat fünf Teile. Jeder Teil muss für sich bestanden werden; bestandene Teile bleiben erhalten, sodass du nur den Rest wiederholst.",
+"63d51da39b5c387e":"Die Kamera fragt beim Start dieser Lektion nach der Erlaubnis. Das Bild wird auf deinem Handy verarbeitet.",
+"64b07fe1eb646f2b":"Checkpoint Repertoire",
+"abeee459a2d99d81":"Checkpoint Tonleitern",
+"b318a01d4db9ef3f":"Dein eigener Übungszyklus"
 }
 }

@@ -1,9 +1,9 @@
 {
   "faq-1": {
     "closed": "Mikrofon çaldığın notaları ve alkışladığın ritimleri dinler, uygulama ne duyduğunu gösterir. Bu sürümde gitar kursu ve kulak eğitimi kursu açıktır. Akort aleti de açıktır. Ses (vokal) ve piyano kursları bu sürümde açık değildir.",
-    "voice": "Mikrofon çaldığın ya da söylediğin notaları ve alkışladığın ritimleri dinler, uygulama ne duyduğunu gösterir. Bu sürümde gitar kursu, kulak eğitimi kursu ve ses (vokal) kursu açıktır. Ses kursunun söyleme ve mırıldanma görevleri 18 yaş ve üzeri içindir. Bu kursun okuma, dinleme, ritim ve soru dersleri her yaş içindir. Akort aleti de açıktır. Piyano kursu bu sürümde açık değildir.",
+    "voice": "Mikrofon çaldığın ya da söylediğin notaları ve alkışladığın ritimleri dinler, uygulama ne duyduğunu gösterir. Şarkı söylerken notaların yalnızca bir kısmını ölçebilir; ölçemediği yerde ekran bunu söyler ve notayı sen işaretlersin. Bu sürümde gitar kursu, kulak eğitimi kursu ve ses (vokal) kursu açıktır. Ses kursunun söyleme ve mırıldanma görevleri 18 yaş ve üzeri içindir. Bu kursun okuma, dinleme, ritim ve soru dersleri her yaş içindir. Akort aleti de açıktır. Piyano kursu bu sürümde açık değildir.",
     "piano": "Mikrofon çaldığın notaları ve alkışladığın ritimleri dinler, uygulama ne duyduğunu gösterir. Bu sürümde gitar kursu, kulak eğitimi kursu ve piyano kursu açıktır. Akort aleti de açıktır. Ses (vokal) kursu bu sürümde açık değildir.",
-    "voice+piano": "Mikrofon çaldığın ya da söylediğin notaları ve alkışladığın ritimleri dinler, uygulama ne duyduğunu gösterir. Bu sürümde gitar kursu, kulak eğitimi kursu, ses (vokal) kursu ve piyano kursu açıktır. Ses kursunun söyleme ve mırıldanma görevleri 18 yaş ve üzeri içindir. Bu kursun okuma, dinleme, ritim ve soru dersleri her yaş içindir. Akort aleti de açıktır."
+    "voice+piano": "Mikrofon çaldığın ya da söylediğin notaları ve alkışladığın ritimleri dinler, uygulama ne duyduğunu gösterir. Şarkı söylerken notaların yalnızca bir kısmını ölçebilir; ölçemediği yerde ekran bunu söyler ve notayı sen işaretlersin. Bu sürümde gitar kursu, kulak eğitimi kursu, ses (vokal) kursu ve piyano kursu açıktır. Ses kursunun söyleme ve mırıldanma görevleri 18 yaş ve üzeri içindir. Bu kursun okuma, dinleme, ritim ve soru dersleri her yaş içindir. Akort aleti de açıktır."
   },
   "faq-4": {
     "closed": "Gitar kursunun 1. seviyesi ve kulak eğitimi kursunun 1. seviyesi ücretsizdir.",
@@ -52,9 +52,9 @@
   },
   "listing-count": {
     "closed": "Bu sürüm 338 ders ve 7 seviye testi açar: gitar 269 ders ve 5 seviye testi, kulak eğitimi 69 ders ve 2 seviye testi.",
-    "voice": "Bu sürüm 574 ders ve 11 seviye testi açar: gitar 269 ders ve 5 seviye testi, kulak eğitimi 69 ders ve 2 seviye testi, ses (vokal) 236 ders ve 4 seviye testi. Ses kursunun söyleme ve mırıldanma görevleri 18 yaş ve üzeri içindir.",
+    "voice": "Bu sürüm 574 ders ve 11 seviye testi açar: gitar 269 ders ve 5 seviye testi, kulak eğitimi 69 ders ve 2 seviye testi, ses (vokal) 236 ders ve 4 seviye testi. Ses kursunun söyleme ve mırıldanma görevleri 18 yaş ve üzeri içindir. Ses kursunda uygulama söylenen notaların yalnızca bir kısmını karşılaştırır; ölçemediği yerde bunu söyler ve notaları sen işaretlersin.",
     "piano": "Bu sürüm 495 ders ve 10 seviye testi açar: gitar 269 ders ve 5 seviye testi, kulak eğitimi 69 ders ve 2 seviye testi, piyano 157 ders ve 3 seviye testi.",
-    "voice+piano": "Bu sürüm 731 ders ve 14 seviye testi açar: gitar 269 ders ve 5 seviye testi, kulak eğitimi 69 ders ve 2 seviye testi, ses (vokal) 236 ders ve 4 seviye testi, piyano 157 ders ve 3 seviye testi. Ses kursunun söyleme ve mırıldanma görevleri 18 yaş ve üzeri içindir."
+    "voice+piano": "Bu sürüm 731 ders ve 14 seviye testi açar: gitar 269 ders ve 5 seviye testi, kulak eğitimi 69 ders ve 2 seviye testi, ses (vokal) 236 ders ve 4 seviye testi, piyano 157 ders ve 3 seviye testi. Ses kursunun söyleme ve mırıldanma görevleri 18 yaş ve üzeri içindir. Ses kursunda uygulama söylenen notaların yalnızca bir kısmını karşılaştırır; ölçemediği yerde bunu söyler ve notaları sen işaretlersin."
   },
   "listing-sync": {
     "closed": "sonuçların bu telefona kaydedilir, cihazlar arasında eşitlenmez.",
@@ -68,9 +68,9 @@
   },
   "listing-promo": {
     "closed": "Ölçülü derslerde her nota işaretlenir: doğru, farklı nota ya da duyamadım. Gitar ve kulak eğitiminde 338 ders, 7 seviye testi. 1. seviye ücretsiz.",
-    "voice": "Ölçülü derslerde her nota işaretlenir: doğru, farklı nota ya da duyamadım. Gitar, kulak eğitimi ve vokalde 574 ders, 11 seviye testi. 1. seviye ücretsiz.",
+    "voice": "Ölçülü derslerde notalar işaretlenir: doğru, farklı nota ya da duyamadım. Gitar, kulak eğitimi ve vokalde 574 ders, 11 seviye testi. 1. seviye ücretsiz.",
     "piano": "Ölçülü derslerde her nota işaretlenir: doğru, farklı nota ya da duyamadım. Gitar, kulak eğitimi ve piyanoda 495 ders, 10 seviye testi. 1. seviye ücretsiz.",
-    "voice+piano": "Ölçülü derslerde her nota işaretlenir: doğru, farklı nota ya da duyamadım. Gitar, kulak eğitimi, vokal ve piyanoda 731 ders, 14 seviye testi. 1. seviye ücretsiz."
+    "voice+piano": "Ölçülü derslerde notalar işaretlenir: doğru, farklı nota ya da duyamadım. Gitar, kulak eğitimi, vokal ve piyanoda 731 ders, 14 seviye testi. 1. seviye ücretsiz."
   },
   "listing-short": {
     "closed": "Gitar ve kulak eğitimi: 338 ders, 7 seviye testi. Sen çalarken dinler.",

@@ -1,9 +1,9 @@
 {
   "faq-1": {
     "closed": "Mikrofon mendengarkan nada yang kamu mainkan dan ritme yang kamu tepukkan, lalu aplikasi menunjukkan apa yang didengarnya. Di versi ini, kursus gitar dan kursus latihan pendengaran tersedia. Penyetem juga tersedia. Kursus vokal dan piano tidak tersedia di versi ini.",
-    "voice": "Mikrofon mendengarkan nada yang kamu mainkan atau nyanyikan dan ritme yang kamu tepukkan, lalu aplikasi menunjukkan apa yang didengarnya. Di versi ini, kursus gitar, kursus latihan pendengaran, dan kursus vokal tersedia. Tugas bernyanyi dan bersenandung di kursus vokal ditujukan untuk orang berusia 18 tahun ke atas. Pelajaran membaca, mendengar, ritme, dan kuisnya untuk segala usia. Penyetem juga tersedia. Kursus piano tidak tersedia di versi ini.",
+    "voice": "Mikrofon mendengarkan nada yang kamu mainkan atau nyanyikan dan ritme yang kamu tepukkan, lalu aplikasi menunjukkan apa yang didengarnya. Saat kamu bernyanyi, aplikasi hanya bisa mengukur sebagian nada; jika tidak bisa, layar memberitahumu dan kamu menandai nadanya sendiri. Di versi ini, kursus gitar, kursus latihan pendengaran, dan kursus vokal tersedia. Tugas bernyanyi dan bersenandung di kursus vokal ditujukan untuk orang berusia 18 tahun ke atas. Pelajaran membaca, mendengar, ritme, dan kuisnya untuk segala usia. Penyetem juga tersedia. Kursus piano tidak tersedia di versi ini.",
     "piano": "Mikrofon mendengarkan nada yang kamu mainkan dan ritme yang kamu tepukkan, lalu aplikasi menunjukkan apa yang didengarnya. Di versi ini, kursus gitar, kursus latihan pendengaran, dan kursus piano tersedia. Penyetem juga tersedia. Kursus vokal tidak tersedia di versi ini.",
-    "voice+piano": "Mikrofon mendengarkan nada yang kamu mainkan atau nyanyikan dan ritme yang kamu tepukkan, lalu aplikasi menunjukkan apa yang didengarnya. Di versi ini, kursus gitar, kursus latihan pendengaran, kursus vokal, dan kursus piano tersedia. Tugas bernyanyi dan bersenandung di kursus vokal ditujukan untuk orang berusia 18 tahun ke atas. Pelajaran membaca, mendengar, ritme, dan kuisnya untuk segala usia. Penyetem juga tersedia."
+    "voice+piano": "Mikrofon mendengarkan nada yang kamu mainkan atau nyanyikan dan ritme yang kamu tepukkan, lalu aplikasi menunjukkan apa yang didengarnya. Saat kamu bernyanyi, aplikasi hanya bisa mengukur sebagian nada; jika tidak bisa, layar memberitahumu dan kamu menandai nadanya sendiri. Di versi ini, kursus gitar, kursus latihan pendengaran, kursus vokal, dan kursus piano tersedia. Tugas bernyanyi dan bersenandung di kursus vokal ditujukan untuk orang berusia 18 tahun ke atas. Pelajaran membaca, mendengar, ritme, dan kuisnya untuk segala usia. Penyetem juga tersedia."
   },
   "faq-4": {
     "closed": "Level 1 kursus gitar dan level 1 kursus latihan pendengaran gratis.",
@@ -58,9 +58,9 @@
   },
   "listing-count": {
     "closed": "Di versi ini Ostinato membuka 338 pelajaran dan 7 tes level: gitar 269 pelajaran dan 5 tes level, latihan pendengaran 69 pelajaran dan 2 tes level.",
-    "voice": "Di versi ini Ostinato membuka 574 pelajaran dan 11 tes level: gitar 269 pelajaran dan 5 tes level, latihan pendengaran 69 pelajaran dan 2 tes level, vokal 236 pelajaran dan 4 tes level. Tugas bernyanyi dan bersenandung di kursus vokal ditujukan untuk orang berusia 18 tahun ke atas.",
+    "voice": "Di versi ini Ostinato membuka 574 pelajaran dan 11 tes level: gitar 269 pelajaran dan 5 tes level, latihan pendengaran 69 pelajaran dan 2 tes level, vokal 236 pelajaran dan 4 tes level. Tugas bernyanyi dan bersenandung di kursus vokal ditujukan untuk orang berusia 18 tahun ke atas. Di kursus vokal, aplikasi hanya membandingkan sebagian nada yang dinyanyikan; jika tidak bisa mengukur, aplikasi memberitahumu dan kamu menandai nadanya sendiri.",
     "piano": "Di versi ini Ostinato membuka 495 pelajaran dan 10 tes level: gitar 269 pelajaran dan 5 tes level, latihan pendengaran 69 pelajaran dan 2 tes level, piano 157 pelajaran dan 3 tes level.",
-    "voice+piano": "Di versi ini Ostinato membuka 731 pelajaran dan 14 tes level: gitar 269 pelajaran dan 5 tes level, latihan pendengaran 69 pelajaran dan 2 tes level, vokal 236 pelajaran dan 4 tes level, piano 157 pelajaran dan 3 tes level. Tugas bernyanyi dan bersenandung di kursus vokal ditujukan untuk orang berusia 18 tahun ke atas."
+    "voice+piano": "Di versi ini Ostinato membuka 731 pelajaran dan 14 tes level: gitar 269 pelajaran dan 5 tes level, latihan pendengaran 69 pelajaran dan 2 tes level, vokal 236 pelajaran dan 4 tes level, piano 157 pelajaran dan 3 tes level. Tugas bernyanyi dan bersenandung di kursus vokal ditujukan untuk orang berusia 18 tahun ke atas. Di kursus vokal, aplikasi hanya membandingkan sebagian nada yang dinyanyikan; jika tidak bisa mengukur, aplikasi memberitahumu dan kamu menandai nadanya sendiri."
   },
   "listing-sync": {
     "closed": "hasilmu disimpan di ponsel ini serta tidak disinkronkan antarperangkat.",
@@ -74,9 +74,9 @@
   },
   "listing-promo": {
     "closed": "Di pelajaran terukur, setiap nada ditandai: benar, nada lain, atau tidak terdengar. 338 pelajaran dan 7 tes level di gitar dan latihan pendengaran. Level 1 gratis.",
-    "voice": "Di pelajaran terukur, setiap nada ditandai: benar, nada lain, atau tidak terdengar. 574 pelajaran, 11 tes level di gitar, latihan pendengaran, dan vokal. Level 1 gratis.",
+    "voice": "Di pelajaran terukur, nada ditandai: benar, nada lain, atau tidak terdengar. 574 pelajaran, 11 tes level di gitar, latihan pendengaran, dan vokal. Level 1 gratis.",
     "piano": "Di pelajaran terukur, setiap nada ditandai: benar, nada lain, atau tidak terdengar. 495 pelajaran, 10 tes level di gitar, latihan pendengaran, dan piano. Level 1 gratis.",
-    "voice+piano": "Di pelajaran terukur, tiap nada ditandai: benar, nada lain, atau tidak terdengar. 731 pelajaran, 14 tes level: gitar, latihan pendengaran, vokal, piano. Level 1 gratis."
+    "voice+piano": "Di pelajaran terukur, nada ditandai: benar, nada lain, atau tidak terdengar. 731 pelajaran, 14 tes level: gitar, latihan pendengaran, vokal, piano. Level 1 gratis."
   },
   "listing-short": {
     "closed": "Gitar dan latihan pendengaran: 338 pelajaran, 7 tes. Aplikasi mendengarkan.",

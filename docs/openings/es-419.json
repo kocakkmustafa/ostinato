@@ -1,9 +1,9 @@
 {
   "faq-1": {
     "closed": "El micrófono escucha las notas que tocas y los ritmos que marcas con palmas, y la app muestra lo que oyó. En esta versión están abiertos el curso de guitarra y el curso de entrenamiento auditivo. El afinador también está abierto. Los cursos de canto y de piano no están abiertos en esta versión.",
-    "voice": "El micrófono escucha las notas que tocas o cantas y los ritmos que marcas con palmas, y la app muestra lo que oyó. En esta versión están abiertos el curso de guitarra, el curso de entrenamiento auditivo y el curso de canto. Las tareas de cantar y tararear del curso de canto son para personas de 18 años o más. Sus lecciones de lectura, escucha, ritmo y preguntas son para todas las edades. El afinador también está abierto. El curso de piano no está abierto en esta versión.",
+    "voice": "El micrófono escucha las notas que tocas o cantas y los ritmos que marcas con palmas, y la app muestra lo que oyó. En el canto solo puede medir algunas notas; cuando no puede, la pantalla lo dice y tú marcas la nota. En esta versión están abiertos el curso de guitarra, el curso de entrenamiento auditivo y el curso de canto. Las tareas de cantar y tararear del curso de canto son para personas de 18 años o más. Sus lecciones de lectura, escucha, ritmo y preguntas son para todas las edades. El afinador también está abierto. El curso de piano no está abierto en esta versión.",
     "piano": "El micrófono escucha las notas que tocas y los ritmos que marcas con palmas, y la app muestra lo que oyó. En esta versión están abiertos el curso de guitarra, el curso de entrenamiento auditivo y el curso de piano. El afinador también está abierto. El curso de canto no está abierto en esta versión.",
-    "voice+piano": "El micrófono escucha las notas que tocas o cantas y los ritmos que marcas con palmas, y la app muestra lo que oyó. En esta versión están abiertos el curso de guitarra, el curso de entrenamiento auditivo, el curso de canto y el curso de piano. Las tareas de cantar y tararear del curso de canto son para personas de 18 años o más. Sus lecciones de lectura, escucha, ritmo y preguntas son para todas las edades. El afinador también está abierto."
+    "voice+piano": "El micrófono escucha las notas que tocas o cantas y los ritmos que marcas con palmas, y la app muestra lo que oyó. En el canto solo puede medir algunas notas; cuando no puede, la pantalla lo dice y tú marcas la nota. En esta versión están abiertos el curso de guitarra, el curso de entrenamiento auditivo, el curso de canto y el curso de piano. Las tareas de cantar y tararear del curso de canto son para personas de 18 años o más. Sus lecciones de lectura, escucha, ritmo y preguntas son para todas las edades. El afinador también está abierto."
   },
   "faq-4": {
     "closed": "El nivel 1 del curso de guitarra y el nivel 1 del curso de entrenamiento auditivo son gratis.",
@@ -58,9 +58,9 @@
   },
   "listing-count": {
     "closed": "En esta versión, Ostinato abre 338 lecciones y 7 pruebas de nivel: guitarra 269 lecciones y 5 pruebas de nivel, entrenamiento auditivo 69 lecciones y 2 pruebas de nivel.",
-    "voice": "En esta versión, Ostinato abre 574 lecciones y 11 pruebas de nivel: guitarra 269 lecciones y 5 pruebas de nivel, entrenamiento auditivo 69 lecciones y 2 pruebas de nivel, canto 236 lecciones y 4 pruebas de nivel. Las tareas de cantar y tararear del curso de canto son para personas de 18 años o más.",
+    "voice": "En esta versión, Ostinato abre 574 lecciones y 11 pruebas de nivel: guitarra 269 lecciones y 5 pruebas de nivel, entrenamiento auditivo 69 lecciones y 2 pruebas de nivel, canto 236 lecciones y 4 pruebas de nivel. Las tareas de cantar y tararear del curso de canto son para personas de 18 años o más. En el curso de canto, la app compara solo algunas notas cantadas; cuando no puede medir, lo dice y tú marcas las notas.",
     "piano": "En esta versión, Ostinato abre 495 lecciones y 10 pruebas de nivel: guitarra 269 lecciones y 5 pruebas de nivel, entrenamiento auditivo 69 lecciones y 2 pruebas de nivel, piano 157 lecciones y 3 pruebas de nivel.",
-    "voice+piano": "En esta versión, Ostinato abre 731 lecciones y 14 pruebas de nivel: guitarra 269 lecciones y 5 pruebas de nivel, entrenamiento auditivo 69 lecciones y 2 pruebas de nivel, canto 236 lecciones y 4 pruebas de nivel, piano 157 lecciones y 3 pruebas de nivel. Las tareas de cantar y tararear del curso de canto son para personas de 18 años o más."
+    "voice+piano": "En esta versión, Ostinato abre 731 lecciones y 14 pruebas de nivel: guitarra 269 lecciones y 5 pruebas de nivel, entrenamiento auditivo 69 lecciones y 2 pruebas de nivel, canto 236 lecciones y 4 pruebas de nivel, piano 157 lecciones y 3 pruebas de nivel. Las tareas de cantar y tararear del curso de canto son para personas de 18 años o más. En el curso de canto, la app compara solo algunas notas cantadas; cuando no puede medir, lo dice y tú marcas las notas."
   },
   "listing-sync": {
     "closed": "tus resultados se guardan en este teléfono y no se sincronizan entre dispositivos.",
@@ -74,9 +74,9 @@
   },
   "listing-promo": {
     "closed": "En las lecciones medidas se marca cada nota: correcta, otra nota o no se oyó. 338 lecciones y 7 pruebas de nivel de guitarra y entrenamiento auditivo. Nivel 1 gratis.",
-    "voice": "En las lecciones medidas se marca cada nota: correcta, otra nota o no se oyó. 574 lecciones, 11 pruebas de nivel: guitarra, entrenamiento auditivo, canto. Nivel 1 gratis.",
+    "voice": "En las lecciones medidas se marcan notas: correcta, otra nota o no se oyó. 574 lecciones, 11 pruebas de nivel: guitarra, entrenamiento auditivo, canto. Nivel 1 gratis.",
     "piano": "En las lecciones medidas se marca cada nota: correcta, otra nota o no se oyó. 495 lecciones, 10 pruebas de nivel: guitarra, entrenamiento auditivo, piano. Nivel 1 gratis.",
-    "voice+piano": "En las lecciones medidas se marca cada nota: correcta, otra nota o no se oyó. 731 lecciones, 14 pruebas: guitarra, entrenamiento auditivo, canto, piano. Nivel 1 gratis."
+    "voice+piano": "En las lecciones medidas se marcan notas: correcta, otra nota o no se oyó. 731 lecciones, 14 pruebas: guitarra, entrenamiento auditivo, canto, piano. Nivel 1 gratis."
   },
   "listing-short": {
     "closed": "Guitarra y entrenamiento auditivo: 338 lecciones, 7 pruebas. Te escucha tocar.",

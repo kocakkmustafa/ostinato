@@ -1,9 +1,9 @@
 {
   "faq-1": {
     "closed": "Mikrofon słucha dźwięków, które grasz, i rytmów, które klaszczesz, a aplikacja pokazuje, co usłyszała. W tej wersji otwarte są kurs gitary i kurs kształcenia słuchu. Otwarty jest też stroik. Kursy śpiewu i fortepianu nie są w tej wersji otwarte.",
-    "voice": "Mikrofon słucha dźwięków, które grasz lub śpiewasz, i rytmów, które klaszczesz, a aplikacja pokazuje, co usłyszała. W tej wersji otwarte są kurs gitary, kurs kształcenia słuchu i kurs śpiewu. Zadania ze śpiewaniem i mruczeniem w kursie śpiewu są dla osób, które mają co najmniej 18 lat. Lekcje tego kursu z czytaniem, słuchaniem, rytmem i quizami są dla osób w każdym wieku. Otwarty jest też stroik. Kurs fortepianu nie jest w tej wersji otwarty.",
+    "voice": "Mikrofon słucha dźwięków, które grasz lub śpiewasz, i rytmów, które klaszczesz, a aplikacja pokazuje, co usłyszała. W śpiewie potrafi zmierzyć tylko niektóre dźwięki; gdy nie potrafi, ekran o tym informuje, a dźwięk zaznaczasz samodzielnie. W tej wersji otwarte są kurs gitary, kurs kształcenia słuchu i kurs śpiewu. Zadania ze śpiewaniem i mruczeniem w kursie śpiewu są dla osób, które mają co najmniej 18 lat. Lekcje tego kursu z czytaniem, słuchaniem, rytmem i quizami są dla osób w każdym wieku. Otwarty jest też stroik. Kurs fortepianu nie jest w tej wersji otwarty.",
     "piano": "Mikrofon słucha dźwięków, które grasz, i rytmów, które klaszczesz, a aplikacja pokazuje, co usłyszała. W tej wersji otwarte są kurs gitary, kurs kształcenia słuchu i kurs fortepianu. Otwarty jest też stroik. Kurs śpiewu nie jest w tej wersji otwarty.",
-    "voice+piano": "Mikrofon słucha dźwięków, które grasz lub śpiewasz, i rytmów, które klaszczesz, a aplikacja pokazuje, co usłyszała. W tej wersji otwarte są kurs gitary, kurs kształcenia słuchu, kurs śpiewu i kurs fortepianu. Zadania ze śpiewaniem i mruczeniem w kursie śpiewu są dla osób, które mają co najmniej 18 lat. Lekcje tego kursu z czytaniem, słuchaniem, rytmem i quizami są dla osób w każdym wieku. Otwarty jest też stroik."
+    "voice+piano": "Mikrofon słucha dźwięków, które grasz lub śpiewasz, i rytmów, które klaszczesz, a aplikacja pokazuje, co usłyszała. W śpiewie potrafi zmierzyć tylko niektóre dźwięki; gdy nie potrafi, ekran o tym informuje, a dźwięk zaznaczasz samodzielnie. W tej wersji otwarte są kurs gitary, kurs kształcenia słuchu, kurs śpiewu i kurs fortepianu. Zadania ze śpiewaniem i mruczeniem w kursie śpiewu są dla osób, które mają co najmniej 18 lat. Lekcje tego kursu z czytaniem, słuchaniem, rytmem i quizami są dla osób w każdym wieku. Otwarty jest też stroik."
   },
   "faq-4": {
     "closed": "Poziom 1 kursu gitary i poziom 1 kursu kształcenia słuchu są bezpłatne.",
@@ -52,9 +52,9 @@
   },
   "listing-count": {
     "closed": "W tej wersji Ostinato udostępnia 338 lekcji i 7 testów poziomu: gitara – 269 lekcji i 5 testów poziomu, kształcenie słuchu – 69 lekcji i 2 testy poziomu.",
-    "voice": "W tej wersji Ostinato udostępnia 574 lekcje i 11 testów poziomu: gitara – 269 lekcji i 5 testów poziomu, kształcenie słuchu – 69 lekcji i 2 testy poziomu, śpiew – 236 lekcji i 4 testy poziomu. Zadania ze śpiewaniem i mruczeniem w kursie śpiewu są dla osób, które mają co najmniej 18 lat.",
+    "voice": "W tej wersji Ostinato udostępnia 574 lekcje i 11 testów poziomu: gitara – 269 lekcji i 5 testów poziomu, kształcenie słuchu – 69 lekcji i 2 testy poziomu, śpiew – 236 lekcji i 4 testy poziomu. Zadania ze śpiewaniem i mruczeniem w kursie śpiewu są dla osób, które mają co najmniej 18 lat. W kursie śpiewu aplikacja porównuje tylko niektóre śpiewane dźwięki; gdy nie potrafi zmierzyć, informuje o tym, a dźwięki zaznaczasz samodzielnie.",
     "piano": "W tej wersji Ostinato udostępnia 495 lekcji i 10 testów poziomu: gitara – 269 lekcji i 5 testów poziomu, kształcenie słuchu – 69 lekcji i 2 testy poziomu, fortepian – 157 lekcji i 3 testy poziomu.",
-    "voice+piano": "W tej wersji Ostinato udostępnia 731 lekcji i 14 testów poziomu: gitara – 269 lekcji i 5 testów poziomu, kształcenie słuchu – 69 lekcji i 2 testy poziomu, śpiew – 236 lekcji i 4 testy poziomu, fortepian – 157 lekcji i 3 testy poziomu. Zadania ze śpiewaniem i mruczeniem w kursie śpiewu są dla osób, które mają co najmniej 18 lat."
+    "voice+piano": "W tej wersji Ostinato udostępnia 731 lekcji i 14 testów poziomu: gitara – 269 lekcji i 5 testów poziomu, kształcenie słuchu – 69 lekcji i 2 testy poziomu, śpiew – 236 lekcji i 4 testy poziomu, fortepian – 157 lekcji i 3 testy poziomu. Zadania ze śpiewaniem i mruczeniem w kursie śpiewu są dla osób, które mają co najmniej 18 lat. W kursie śpiewu aplikacja porównuje tylko niektóre śpiewane dźwięki; gdy nie potrafi zmierzyć, informuje o tym, a dźwięki zaznaczasz samodzielnie."
   },
   "listing-sync": {
     "closed": "twoje wyniki są zapisywane na tym telefonie i nie są synchronizowane między urządzeniami.",
@@ -68,9 +68,9 @@
   },
   "listing-promo": {
     "closed": "W mierzonych lekcjach każdy dźwięk jest oznaczany: poprawny, inny dźwięk lub niesłyszany. 338 lekcji i 7 testów poziomu w gitarze i kształceniu słuchu. Poziom 1 za darmo.",
-    "voice": "W mierzonych lekcjach każdy dźwięk jest oznaczany: poprawny, inny dźwięk lub niesłyszany. 574 lekcje, 11 testów: gitara, kształcenie słuchu, śpiew. Poziom 1 za darmo.",
+    "voice": "W mierzonych lekcjach dźwięki są oznaczane: poprawny, inny dźwięk lub niesłyszany. 574 lekcje, 11 testów: gitara, kształcenie słuchu, śpiew. Poziom 1 za darmo.",
     "piano": "W mierzonych lekcjach każdy dźwięk jest oznaczany: poprawny, inny dźwięk lub niesłyszany. 495 lekcji, 10 testów: gitara, kształcenie słuchu, fortepian. Poziom 1 za darmo.",
-    "voice+piano": "W mierzonych lekcjach każdy dźwięk jest oznaczany: poprawny, inny lub niesłyszany. 731 lekcji, 14 testów: gitara, kształcenie słuchu, śpiew, fortepian. Poziom 1 za darmo."
+    "voice+piano": "W mierzonych lekcjach dźwięki są oznaczane: poprawny, inny lub niesłyszany. 731 lekcji, 14 testów: gitara, kształcenie słuchu, śpiew, fortepian. Poziom 1 za darmo."
   },
   "listing-short": {
     "closed": "Gitara i kształcenie słuchu: 338 lekcji, 7 testów poziomu. Aplikacja słucha.",

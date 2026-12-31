@@ -2450,7 +2450,8 @@
 "0389d3bcfee6f695":"Une nouvelle ligne de huit mesures. Écoute-la, puis chante-la sur « la ».",
 "b27fae0e54c2aa89":"Une nouvelle ligne de huit mesures avec des roulades, sur « a ». Commence lentement ; un tempo plus lent permet aussi de réussir.",
 "7744535dcd2527b7":"Une nouvelle ligne de huit mesures, chantée sur « la ». Chante p doucement et f un peu plus fort ; c'est toi qui juges l'intensité à l'oreille.",
-"822ff3dc6bd9fd96":"Une nouvelle ligne de huit mesures avec des liaisons, des points et des accents, sur « la ». C'est toi qui les juges à l'oreille ; l'appli compare les notes.",
+"3e9645deebe5a66a":"Une nouvelle ligne de huit mesures avec des liaisons, des points et des accents, sur « la ». C'est toi qui les juges à l'oreille ; l'appli compare les notes qu'elle peut mesurer.",
+"d7307febb2db47c7":"L'appli ne peut mesurer que certaines notes chantées, surtout les graves. Elle ne mesure pas le moment où tu commences une note. Quand elle ne peut pas mesurer, l'écran le dit et tu coches la note toi-même.",
 "9c9788471ccb147b":"Écoute chaque mélodie de deux mesures, puis rechante-la sur « la ». 2 sur 3 suffisent pour réussir.",
 "9efc9d0cfc7bca82":"Écoute l'exemple, puis chante le morceau sur « la » à son tempo.",
 "38454a6bd8fcc9d1":"Chante un chorus de douze mesures de ton invention avec ces notes seulement. C'est une auto-vérification : l'appli ne juge pas tes notes. Touche « J'ai fini » à la fin.",
@@ -2874,6 +2875,13 @@
 "067405da3205b5ca":"Cochées par toi : {v0} sur {v1}. C’est ta propre déclaration, pas une mesure.",
 "55ee2e38d90bd840":"Coche les notes que tu as bien chantées. La partie est conservée quand il y en a assez.",
 "d4bb933dcbb5528e":"Faite selon ta propre déclaration et conservée",
-"4a479f9be51c7ac8":"Toutes les parties sont faites."
+"4a479f9be51c7ac8":"Toutes les parties sont faites.",
+"11799fc38a7c6548":"Pour une partie non réussie, refais le point de contrôle de son module, puis repasse seulement cette partie.",
+"12167cd71c530f06":"Le test a quatre parties. Chaque partie doit être validée séparément ; les parties validées sont conservées, tu ne refais donc que le reste.",
+"1c60c46214e6e264":"Le test a cinq parties. Chaque partie doit être réussie séparément ; les parties réussies sont conservées, tu ne refais donc que le reste.",
+"63d51da39b5c387e":"La caméra demande l'autorisation au début de cette leçon. L'image est traitée sur ton téléphone.",
+"64b07fe1eb646f2b":"Point de contrôle du répertoire",
+"abeee459a2d99d81":"Point de contrôle des gammes",
+"b318a01d4db9ef3f":"Ton propre cycle de travail"
 }
 }

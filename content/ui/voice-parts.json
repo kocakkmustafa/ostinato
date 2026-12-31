@@ -258,8 +258,8 @@
     },
     {
       "id": "doArticulation",
-      "en": "A new line of eight bars with slurs, dots and accents, on \"la\". You judge these by ear; the app compares the notes.",
-      "tr": "Bağ, nokta ve vurgu işaretli sekiz ölçülük yeni bir satır, \"la\" ile. Bunları kulağınla sen değerlendirirsin; uygulama notaları karşılaştırır."
+      "en": "A new line of eight bars with slurs, dots and accents, on \"la\". You judge these by ear; the app compares the notes it can measure.",
+      "tr": "Bağ, nokta ve vurgu işaretli sekiz ölçülük yeni bir satır, \"la\" ile. Bunları kulağınla sen değerlendirirsin; uygulama ölçebildiği notaları karşılaştırır."
     },
     {
       "id": "doRange",
