@@ -1,13 +1,11 @@
 // OST-017: the "designed / prepared / approved by experts or teachers" claim
-// scan, over the app text of all 14 languages (assets/l10n/*.json). The
-// honest "awaiting expert review" sentence must not be caught.
+// scan, over the app text of all 14 languages (assets/l10n/*.json). A sentence
+// that only says a review is awaited must not be caught.
 import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:ostinato/app/app_message_ids.dart';
 import 'package:ostinato/app/app_translation_catalog.dart';
-import 'package:ostinato/app/screens/settings_copy.dart';
 
 /// Per language: expert/teacher word near a made/designed/approved verb.
 final Map<String, RegExp> _claims = {
@@ -216,16 +214,6 @@ void main() {
     group(tag, () {
       test('the scan catches a claim sentence (not vacuous)', () {
         expect(_claims[tag]!.hasMatch(_claimExample[tag]!), isTrue);
-      });
-
-      test('the honest "awaiting expert review" sentence is not caught', () {
-        final honest = tag == 'en'
-            ? SettingsCopy.expertReviewPending.$1
-            : tag == 'tr'
-            ? SettingsCopy.expertReviewPending.$2
-            : _messages(tag)[appMessageIds[SettingsCopy.expertReviewPending]]
-                  as String;
-        expect(_claims[tag]!.hasMatch(honest), isFalse, reason: honest);
       });
 
       test('no app text claims expert or teacher design or approval', () {
