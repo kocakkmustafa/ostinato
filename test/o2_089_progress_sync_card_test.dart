@@ -28,7 +28,6 @@ import 'package:ostinato/app/screens/settings_screen.dart';
 import 'package:ostinato/app/stage/stage_suggestion.dart';
 import 'package:ostinato/app/sync/progress_sync.dart';
 import 'package:ostinato/app/sync/progress_sync_copy.dart';
-import 'package:ostinato/app/voice/voice_copy.dart';
 
 import 'support/localized_widget_ready.dart';
 import 'support/practice_host.dart';
@@ -588,7 +587,6 @@ void main() {
 
     testWidgets('the reset says where it deletes, then syncs', (t) async {
       const body = Key('progress-reset-body');
-      final age = VoiceCopy.resetAgeToo.$1;
       final order = <String>[];
       final sync = ShownProgressSync(_on(_Phase.upToDate))
         ..answer = () async => order.add('sync');
@@ -600,7 +598,7 @@ void main() {
       await t.pumpAndSettle();
       expect(
         t.widget<Text>(find.byKey(body)).data,
-        '${ProgressSyncCopy.resetEverywhereBody.$1}\n\n$age',
+        ProgressSyncCopy.resetEverywhereBodyVoice.$1,
       );
       await t.tap(find.byKey(const Key('progress-reset-confirm')));
       await t.pumpAndSettle();
@@ -612,7 +610,7 @@ void main() {
       await t.pumpAndSettle();
       expect(
         t.widget<Text>(find.byKey(body)).data,
-        '${SettingsCopy.progressResetBody.$1}\n\n$age',
+        SettingsCopy.progressResetBodyVoice.$1,
         reason: 'off: only this phone',
       );
     });

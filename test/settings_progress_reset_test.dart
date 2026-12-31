@@ -33,13 +33,14 @@ const _tags = <String>[
 ];
 
 const _enTitle = 'Reset lesson progress';
+// The voice course is open: its text names what that course keeps too.
 const _enBody =
-    'Removes your lesson progress, self-checks, passed test parts, ear-training weak points, the bar waiting to be played again and the camera summaries of the sitting lesson from this device. Your streak and weekly goal stay. This cannot be undone. Your account is not affected.\n\nYour answer to the age question for singing is deleted too.';
+    'Removes your lesson progress, self-checks, passed test parts, ear-training weak points, the bar waiting to be played again, the camera summaries of the sitting lesson and the comfortable pitch, the speaking pitch, the range and the age answer saved for the voice course from this device. If singing is closed, for example for a rest, the reset does not open it earlier. Your streak and weekly goal stay. This cannot be undone. Your account is not affected.';
 const _enConfirm = 'Reset progress';
 const _enFailed = 'Progress could not be reset. Try again.';
 const _trTitle = 'Ders ilerlemesini sıfırla';
 const _trBody =
-    'Ders ilerlemeni, öz-kontrollerini, geçtiğin test bölümlerini, kulak eğitimindeki zayıf noktalarını, yeniden çalınmayı bekleyen ölçüyü ve oturuş dersinin kamera özetlerini bu cihazdan siler. Serin ve haftalık hedefin kalır. Bu işlem geri alınamaz. Hesabın etkilenmez.\n\nSöyleme görevlerindeki yaş sorusuna verdiğin yanıt da silinir.';
+    'Ders ilerlemeni, öz-kontrollerini, geçtiğin test bölümlerini, kulak eğitimindeki zayıf noktalarını, yeniden çalınmayı bekleyen ölçüyü, oturuş dersinin kamera özetlerini ve ses kursu için kaydedilen rahat perdeni, konuşma perdeni, ses aralığını ve yaş yanıtını bu cihazdan siler. Söyleme şu an kapalıysa, örneğin dinlenme için, sıfırlama onu daha erken açmaz. Serin ve haftalık hedefin kalır. Bu işlem geri alınamaz. Hesabın etkilenmez.';
 const _trConfirm = 'İlerlemeyi sıfırla';
 const _trFailed = 'İlerleme sıfırlanamadı. Tekrar dene.';
 
@@ -211,12 +212,16 @@ void main() {
       expect(forbidden.hasMatch(en), isFalse, reason: en);
       expect(forbidden.hasMatch(tr), isFalse, reason: tr);
     }
-    final body = SettingsCopy.progressResetBody;
-    expect(body.$1, contains('passed test parts'));
-    expect(body.$2, contains('test bölümlerini'));
-    expect(body.$1, contains('camera summaries'));
-    expect(body.$2, contains('kamera özetlerini'));
-    expect(body.$1, contains('cannot be undone'));
-    expect(body.$2, contains('geri alınamaz'));
+    for (final body in [
+      SettingsCopy.progressResetBody,
+      SettingsCopy.progressResetBodyVoice,
+    ]) {
+      expect(body.$1, contains('passed test parts'));
+      expect(body.$2, contains('test bölümlerini'));
+      expect(body.$1, contains('camera summaries'));
+      expect(body.$2, contains('kamera özetlerini'));
+      expect(body.$1, contains('cannot be undone'));
+      expect(body.$2, contains('geri alınamaz'));
+    }
   });
 }
