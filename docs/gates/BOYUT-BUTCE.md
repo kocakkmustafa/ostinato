@@ -35,6 +35,7 @@ K6 değişmez. Taban noktaları: T1 = `release/1.0.2+11` (4f399e7f), T2 = `main`
 
 ## Bugünkü durum (T2)
 - `ios.runner_app_total`: T2 (CI ölçümü 85 197 184, PR #273 koşusu 47250078413, #295 dahil) kural tavanının (85 967 561) altında (−770 377 bayt); H-48 kompakt katalog biçimi öncesi 85 994 045 idi ve istisna gerekiyordu. İstisna kaydı silindi; `exceptions[]` boş. (Yerel ölçüm 87 020 925 idi; CI ölçümü esas alındı.)
+- **Piyano kursu (2026-12-31):** piyano dil dosyaları eski paket biçiminde `android.l10n_total` tavanını (6 821 159) aşardı; tavan yükseltilmedi, paketteki dosyalar küçültüldü (`tool/l10n_compact/compact_json.dart`): 12 haneli kimlikler, İngilizce ve Türkçede yalnız çoğul biçimler (kaynak metinleri uygulama zaten taşır). Yerel hesap: 4 kursla yaklaşık 6 532 000; kesin sayı CI Android işinindir. 14 dilde okuma: `test/l10n_packed_catalog_test.dart`.
 - Üç Android indirme satırı (`android.download_arm64`, `_armeabi_v7a`, `_x86_64`) yerel/H1 ölçümüdür (`measured_in: local`); CI'da okunmaz. T2 değerleri kural tavanını aşıyor ve **kayıtsızdır**: istisna YAZILMADI, karar Orchestration'ındır.
 - Poz/kamera yığını T1 ile T2'de aynı (12 668 833): tavan +%0.
 - B4 çelişki kaydı: indirme satırları (`measured_in: local`) için T2 > kural tavanı olduğundan CI kapısı bu satırlara bakmaz; çelişki çözülene dek kayıt burada tutulur.
