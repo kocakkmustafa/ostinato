@@ -781,6 +781,9 @@ final class NativeAudioArbiterChannel
     );
   }
 
+  /// Native changes come in short bursts; one that never ends stays a failure.
+  static const _maxFenceSends = 4;
+
   Future<NativeAllAudioState> _sendFenceContext(
     NativeAudioContextReason reason,
   ) async {
@@ -793,34 +796,40 @@ final class NativeAudioArbiterChannel
       'reason': reason.name,
     });
     Object? wire;
-    try {
-      wire = await send();
-    } on PlatformException catch (error) {
-      if (error.code == 'stale_audio_owner' &&
-          epoch == _bindingEpoch &&
-          identical(owner, _boundOwner)) {
-        _staleBoundOwner = true;
-        _fenceFailed = true;
+    for (var sends = 1; ; ++sends) {
+      try {
+        wire = await send();
+        break;
+      } on PlatformException catch (error) {
+        if (error.code == 'stale_audio_owner' &&
+            epoch == _bindingEpoch &&
+            identical(owner, _boundOwner)) {
+          _staleBoundOwner = true;
+          _fenceFailed = true;
+        }
+        if (error.code != 'stale_audio_context' || sends == _maxFenceSends) {
+          rethrow;
+        }
+        // A native route/lifecycle observer can close first, also more than
+        // once in a row. Send again only if a new read proves the context
+        // newer and the process empty or, O2-057, on the way there: a sound
+        // that is still closing when the app leaves the foreground has not
+        // failed to close. Any held or ambiguous resource stays behind the
+        // failed-fence latch.
+        final fresh = await readAllAudioState();
+        const over = {'clear', 'closing'};
+        final closing =
+            fresh.nativeOperationInFlight &&
+            !fresh.requiresExplicitRetry &&
+            over.contains(fresh.inputPhase) &&
+            over.contains(fresh.outputPhase) &&
+            fresh.videoPhase == 'clear';
+        if (!(fresh.allClear || closing) ||
+            fresh.contextGeneration <= previous) {
+          rethrow;
+        }
+        previous = fresh.contextGeneration;
       }
-      if (error.code != 'stale_audio_context') rethrow;
-      // A native route/lifecycle observer can close first. Retry exactly
-      // once only if a new read proves the context newer and the process empty
-      // or, O2-057, on the way there: a sound that is still closing when the
-      // app leaves the foreground has not failed to close.
-      // Any held or ambiguous resource stays behind the failed-fence latch.
-      final fresh = await readAllAudioState();
-      const over = {'clear', 'closing'};
-      final closing =
-          fresh.nativeOperationInFlight &&
-          !fresh.requiresExplicitRetry &&
-          over.contains(fresh.inputPhase) &&
-          over.contains(fresh.outputPhase) &&
-          fresh.videoPhase == 'clear';
-      if (!(fresh.allClear || closing) || fresh.contextGeneration <= previous) {
-        rethrow;
-      }
-      previous = fresh.contextGeneration;
-      wire = await send();
     }
     final map = _map(wire);
     final status = map['status'];
