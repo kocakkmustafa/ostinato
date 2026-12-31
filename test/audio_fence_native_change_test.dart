@@ -305,6 +305,51 @@ void main() {
     await odd.lease.recover();
   });
 
+  // The second red run of the screen tests: "the fence failed,
+  // TimeoutException", and every later screen was the retry page.
+  for (final (name, slow) in [
+    ('the answer of a fence', true),
+    ('the read after a fence', false),
+  ]) {
+    test('$name that is only late does not block', () async {
+      final fake = FakePracticeAudioPort();
+      Future<void> late() =>
+          Future<void>.delayed(const Duration(milliseconds: 60));
+      var fenced = false;
+      if (slow) {
+        fake.onFence = (_) => late();
+      } else {
+        fake.onFence = (_) async => fenced = true;
+        fake.clear = () async {
+          if (fenced) await late();
+          fenced = false;
+          return true;
+        };
+      }
+      final lease = PracticeAudioLease(
+        port: fake,
+        operationTimeout: const Duration(milliseconds: 20),
+      );
+      // A block here must not reach the next test.
+      addTearDown(() async {
+        fake.onFence = null;
+        fake.clear = null;
+        await Future<void>.delayed(const Duration(milliseconds: 100));
+        await lease.recover();
+      });
+      final lines = await _log(
+        () async => expect(
+          await lease.invalidateAndFence(
+            PracticeAudioInvalidationReason.accountChange,
+          ),
+          PracticeAudioReleaseStatus.confirmedClosed,
+        ),
+      );
+      expect(lines, isEmpty);
+      expect(lease.phase, PracticeAudioLeasePhase.idle);
+    });
+  }
+
   // A new place that blocks goes through `_block`, which takes a reason.
   test('nothing sets the blocked state past the logging helpers', () {
     int sets(String file, String phase) => RegExp(

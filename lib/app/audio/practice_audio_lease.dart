@@ -183,6 +183,12 @@ final class PracticeAudioLease {
   PracticeAudioLeasePort get port => _port;
   final Duration operationTimeout;
 
+  /// How long a fence waits for each native reply. A fence opens nothing and
+  /// nothing can open while it runs, and a reply that is only late (seen on a
+  /// loaded iPhone simulator, more than 3 s) is no failed close. After this the
+  /// block is for good, as after [operationTimeout] elsewhere.
+  Duration get fenceTimeout => operationTimeout * 7;
+
   /// Native `fenceContext` and an output `closeAll` stop asynchronously, so
   /// their receipt can show that close still in flight. The lease re-reads
   /// the native state for up to [closeSettle] before it calls the close
@@ -671,13 +677,14 @@ final class PracticeAudioLease {
   Future<NativeAllAudioState> _settleClosing(
     NativeAllAudioState receipt, {
     bool retry = false,
+    Duration? within,
   }) async {
     var state = receipt;
     var waited = Duration.zero;
     while (_stillClosing(state, retry: retry) && waited < closeSettle) {
       await Future<void>.delayed(closeSettlePoll);
       waited += closeSettlePoll;
-      final fresh = await _native(_port.readAllAudioState);
+      final fresh = await _native(_port.readAllAudioState, within);
       if (!_follows(fresh, receipt)) return receipt;
       state = fresh;
     }
@@ -775,7 +782,8 @@ final class PracticeAudioLease {
         while (_fenceQueue.isNotEmpty) {
           final reason = _fenceQueue.removeAt(0);
           final receipt = await _settleClosing(
-            await _native(() => _port.fenceContext(reason)),
+            await _native(() => _port.fenceContext(reason), fenceTimeout),
+            within: fenceTimeout,
           );
           _lastNativeState = receipt;
           final videoSettler = _videoFenceSettler;
@@ -813,7 +821,7 @@ final class PracticeAudioLease {
               continue;
             }
           }
-          final fresh = await _native(_port.readAllAudioState);
+          final fresh = await _native(_port.readAllAudioState, fenceTimeout);
           _lastNativeState = fresh;
           // A native route change may land between the two replies and move
           // the context on; all clear still covers the whole process. A video
@@ -1072,7 +1080,7 @@ final class PracticeAudioLease {
     return true;
   }
 
-  Future<T> _native<T>(Future<T> Function() operation) {
+  Future<T> _native<T>(Future<T> Function() operation, [Duration? within]) {
     final pending = Future<T>.sync(operation);
     ++_nativePending;
     unawaited(
@@ -1081,7 +1089,7 @@ final class PracticeAudioLease {
         onError: (Object _, StackTrace _) => --_nativePending,
       ),
     );
-    return pending.timeout(operationTimeout);
+    return pending.timeout(within ?? operationTimeout);
   }
 
   void _idle() {
