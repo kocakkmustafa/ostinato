@@ -36,11 +36,11 @@ Source: `docs/store/listing.json#$status` (`$status`) and `#$urlWhy` (`$urlWhy`:
 
 ## 3. Does Ostinato replace a teacher?
 
-**EN.** No. Ostinato is a practice tool: it listens to what you play and shows what it heard. No music teacher has approved the lesson content. The app says this too: "No outside expert has reviewed the lessons." You can use it alongside lessons with a teacher.
+**EN.** No. Ostinato is a practice tool: it listens to what you play and shows what it heard. No music teacher has approved the lesson content. You can use it alongside lessons with a teacher.
 
-**TR.** Hayır. Ostinato bir pratik aracıdır: çaldığını dinler ve ne duyduğunu gösterir. Ders içeriğini bir müzik öğretmeni onaylamadı. Uygulama da bunu söyler: "Dersleri dışarıdan bir uzman gözden geçirmedi." Bir öğretmenle yaptığın derslerin yanında kullanabilirsin.
+**TR.** Hayır. Ostinato bir pratik aracıdır: çaldığını dinler ve ne duyduğunu gösterir. Ders içeriğini bir müzik öğretmeni onaylamadı. Bir öğretmenle yaptığın derslerin yanında kullanabilirsin.
 
-Source: `lib/app/screens/settings_copy.dart#expertReviewPending` (the honest label), shown in the lesson reader at `lib/app/practice/loop/v1_lesson_reader_screen.dart#_V1LessonReaderScreenState.build` and in Settings, "About this build".
+Source: the lesson files under `content/v1`, each still marked `expertPending`.
 
 ## 4. What is free, and what needs a membership?
 

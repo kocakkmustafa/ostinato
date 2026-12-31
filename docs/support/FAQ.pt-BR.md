@@ -16,7 +16,7 @@ O Ostinato é oferecido na App Store. A página da loja no seu celular mostra se
 
 ## 3. O Ostinato substitui um professor?
 
-Não. O Ostinato é uma ferramenta de prática: ele ouve o que você toca e mostra o que ouviu. Nenhum professor de música aprovou o conteúdo das aulas. O app também diz isso: “Nenhum especialista externo revisou as aulas.” Você pode usá-lo junto com aulas com um professor.
+Não. O Ostinato é uma ferramenta de prática: ele ouve o que você toca e mostra o que ouviu. Nenhum professor de música aprovou o conteúdo das aulas. Você pode usá-lo junto com aulas com um professor.
 
 ## 4. O que é gratuito e o que exige assinatura?
 

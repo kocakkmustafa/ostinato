@@ -16,7 +16,7 @@ Ostinato se ofrece en App Store. La página de la tienda en tu teléfono muestra
 
 ## 3. ¿Ostinato reemplaza a un maestro?
 
-No. Ostinato es una herramienta de práctica: escucha lo que tocas y muestra lo que oyó. Ningún maestro de música ha aprobado el contenido de las lecciones. La app también lo dice: «Ningún especialista externo ha revisado las lecciones.» Puedes usarla junto con clases con un maestro.
+No. Ostinato es una herramienta de práctica: escucha lo que tocas y muestra lo que oyó. Ningún maestro de música ha aprobado el contenido de las lecciones. Puedes usarla junto con clases con un maestro.
 
 ## 4. ¿Qué es gratis y qué requiere una membresía?
 

@@ -16,7 +16,7 @@ Ostinato wird im App Store angeboten. Ob es für dein Gerät und dein Land angeb
 
 ## 3. Ersetzt Ostinato eine Lehrkraft?
 
-Nein. Ostinato ist ein Werkzeug zum Üben: Es hört, was du spielst, und zeigt, was es gehört hat. Keine Musiklehrkraft hat den Inhalt der Lektionen freigegeben. Das sagt auch die App: „Keine externe Fachperson hat die Lektionen geprüft.“ Du kannst Ostinato neben dem Unterricht bei einer Lehrkraft nutzen.
+Nein. Ostinato ist ein Werkzeug zum Üben: Es hört, was du spielst, und zeigt, was es gehört hat. Keine Musiklehrkraft hat den Inhalt der Lektionen freigegeben. Du kannst Ostinato neben dem Unterricht bei einer Lehrkraft nutzen.
 
 ## 4. Was ist kostenlos, und wofür brauche ich eine Mitgliedschaft?
 
