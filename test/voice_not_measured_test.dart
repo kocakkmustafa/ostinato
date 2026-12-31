@@ -229,6 +229,8 @@ void main() {
     final rig = VoiceScreenRig('voc-s1-m02-03');
     await t.pumpWidget(MaterialApp(home: rig.screen));
     await t.pump();
+    await t.ensureVisible(find.byKey(const Key('voice-start')));
+    await t.pump();
     await t.tap(find.byKey(const Key('voice-start')));
     await t.pump();
     await t.pump();
