@@ -19,7 +19,7 @@ import 'package:ostinato/app/practice/loop/v1_course_catalog.dart';
 /// The count of lessons per course is NOT repeated here: the one source is
 /// `test/lesson_counts_test.dart` (OST-180, `tool/count_lessons.py`). The
 /// course set below must equal that file's `_expected` keys.
-const Set<String> _openCourses = {'gtr', 'ear'};
+const Set<String> _openCourses = {'gtr', 'ear', 'voc'};
 
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
@@ -33,7 +33,7 @@ void main() {
     expect(
       shipped,
       _openCourses,
-      reason: 'voice/piano lesson files must not be bundled (OST-180)',
+      reason: 'piano lesson files must not be bundled (OST-180)',
     );
   });
 

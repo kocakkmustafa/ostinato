@@ -52,9 +52,9 @@
   },
   "listing-count": {
     "closed": "W tej wersji Ostinato udostępnia 338 lekcji i 7 testów poziomu: gitara – 269 lekcji i 5 testów poziomu, kształcenie słuchu – 69 lekcji i 2 testy poziomu.",
-    "voice": "W tej wersji Ostinato udostępnia 574 lekcje i 11 testów poziomu: gitara – 269 lekcji i 5 testów poziomu, kształcenie słuchu – 69 lekcji i 2 testy poziomu, śpiew – 236 lekcji i 4 testy poziomu. Zadania ze śpiewaniem i mruczeniem w kursie śpiewu są dla osób, które mają co najmniej 18 lat. W kursie śpiewu aplikacja porównuje tylko niektóre śpiewane dźwięki; gdy nie potrafi zmierzyć, informuje o tym, a dźwięki zaznaczasz samodzielnie.",
+    "voice": "W tej wersji Ostinato udostępnia 574 lekcje i 11 testów poziomu: gitara – 269 lekcji i 5 testów poziomu, kształcenie słuchu – 69 lekcji i 2 testy poziomu, śpiew – 236 lekcji i 4 testy poziomu. Zadania ze śpiewaniem i mruczeniem w kursie śpiewu są dla osób, które mają co najmniej 18 lat. W śpiewie aplikacja mierzy tylko niektóre dźwięki; pozostałe zaznaczasz samodzielnie.",
     "piano": "W tej wersji Ostinato udostępnia 495 lekcji i 10 testów poziomu: gitara – 269 lekcji i 5 testów poziomu, kształcenie słuchu – 69 lekcji i 2 testy poziomu, fortepian – 157 lekcji i 3 testy poziomu.",
-    "voice+piano": "W tej wersji Ostinato udostępnia 731 lekcji i 14 testów poziomu: gitara – 269 lekcji i 5 testów poziomu, kształcenie słuchu – 69 lekcji i 2 testy poziomu, śpiew – 236 lekcji i 4 testy poziomu, fortepian – 157 lekcji i 3 testy poziomu. Zadania ze śpiewaniem i mruczeniem w kursie śpiewu są dla osób, które mają co najmniej 18 lat. W kursie śpiewu aplikacja porównuje tylko niektóre śpiewane dźwięki; gdy nie potrafi zmierzyć, informuje o tym, a dźwięki zaznaczasz samodzielnie."
+    "voice+piano": "W tej wersji Ostinato udostępnia 731 lekcji i 14 testów poziomu: gitara – 269 lekcji i 5 testów poziomu, kształcenie słuchu – 69 lekcji i 2 testy poziomu, śpiew – 236 lekcji i 4 testy poziomu, fortepian – 157 lekcji i 3 testy poziomu. Zadania ze śpiewaniem i mruczeniem w kursie śpiewu są dla osób, które mają co najmniej 18 lat. W śpiewie aplikacja mierzy tylko niektóre dźwięki; pozostałe zaznaczasz samodzielnie."
   },
   "listing-sync": {
     "closed": "twoje wyniki są zapisywane na tym telefonie i nie są synchronizowane między urządzeniami.",

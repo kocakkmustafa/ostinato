@@ -70,11 +70,11 @@ List<File> _lessonFiles() => [
 void main() {
   setUpAll(prepareRootTranslations);
 
-  test('shipped courses are gtr and ear (the counted set)', () {
-    expect(_shippedCourses().toSet(), {'gtr', 'ear'});
+  test('shipped courses are gtr, ear and voc (the counted set)', () {
+    expect(_shippedCourses().toSet(), {'gtr', 'ear', 'voc'});
   });
 
-  test('expertPending is true in every open gtr+ear lesson file', () {
+  test('expertPending is true in every open lesson file', () {
     final files = _lessonFiles();
     final counted =
         (jsonDecode(

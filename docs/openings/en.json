@@ -52,9 +52,9 @@
   },
   "listing-count": {
     "closed": "This release opens 338 lessons and 7 level tests: guitar 269 lessons and 5 level tests, ear training 69 lessons and 2 level tests.",
-    "voice": "This release opens 574 lessons and 11 level tests: guitar 269 lessons and 5 level tests, ear training 69 lessons and 2 level tests, voice 236 lessons and 4 level tests. The singing and humming tasks of the voice course are for people aged 18 or older. In the voice course the app compares only some sung notes; where it cannot measure, it says so and you mark the notes yourself.",
+    "voice": "This release opens 574 lessons and 11 level tests: guitar 269 lessons and 5 level tests, ear training 69 lessons and 2 level tests, voice 236 lessons and 4 level tests. The singing and humming tasks of the voice course are for people aged 18 or older. In singing the app measures only some notes; you mark the others yourself.",
     "piano": "This release opens 495 lessons and 10 level tests: guitar 269 lessons and 5 level tests, ear training 69 lessons and 2 level tests, piano 157 lessons and 3 level tests.",
-    "voice+piano": "This release opens 731 lessons and 14 level tests: guitar 269 lessons and 5 level tests, ear training 69 lessons and 2 level tests, voice 236 lessons and 4 level tests, piano 157 lessons and 3 level tests. The singing and humming tasks of the voice course are for people aged 18 or older. In the voice course the app compares only some sung notes; where it cannot measure, it says so and you mark the notes yourself."
+    "voice+piano": "This release opens 731 lessons and 14 level tests: guitar 269 lessons and 5 level tests, ear training 69 lessons and 2 level tests, voice 236 lessons and 4 level tests, piano 157 lessons and 3 level tests. The singing and humming tasks of the voice course are for people aged 18 or older. In singing the app measures only some notes; you mark the others yourself."
   },
   "listing-sync": {
     "closed": "your results are saved on this phone and are not synced between devices.",

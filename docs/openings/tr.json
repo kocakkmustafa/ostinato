@@ -52,9 +52,9 @@
   },
   "listing-count": {
     "closed": "Bu sürüm 338 ders ve 7 seviye testi açar: gitar 269 ders ve 5 seviye testi, kulak eğitimi 69 ders ve 2 seviye testi.",
-    "voice": "Bu sürüm 574 ders ve 11 seviye testi açar: gitar 269 ders ve 5 seviye testi, kulak eğitimi 69 ders ve 2 seviye testi, ses (vokal) 236 ders ve 4 seviye testi. Ses kursunun söyleme ve mırıldanma görevleri 18 yaş ve üzeri içindir. Ses kursunda uygulama söylenen notaların yalnızca bir kısmını karşılaştırır; ölçemediği yerde bunu söyler ve notaları sen işaretlersin.",
+    "voice": "Bu sürüm 574 ders ve 11 seviye testi açar: gitar 269 ders ve 5 seviye testi, kulak eğitimi 69 ders ve 2 seviye testi, ses (vokal) 236 ders ve 4 seviye testi. Ses kursunun söyleme ve mırıldanma görevleri 18 yaş ve üzeri içindir. Şarkı söylerken uygulama notaların yalnızca bir kısmını ölçer; ötekileri sen işaretlersin.",
     "piano": "Bu sürüm 495 ders ve 10 seviye testi açar: gitar 269 ders ve 5 seviye testi, kulak eğitimi 69 ders ve 2 seviye testi, piyano 157 ders ve 3 seviye testi.",
-    "voice+piano": "Bu sürüm 731 ders ve 14 seviye testi açar: gitar 269 ders ve 5 seviye testi, kulak eğitimi 69 ders ve 2 seviye testi, ses (vokal) 236 ders ve 4 seviye testi, piyano 157 ders ve 3 seviye testi. Ses kursunun söyleme ve mırıldanma görevleri 18 yaş ve üzeri içindir. Ses kursunda uygulama söylenen notaların yalnızca bir kısmını karşılaştırır; ölçemediği yerde bunu söyler ve notaları sen işaretlersin."
+    "voice+piano": "Bu sürüm 731 ders ve 14 seviye testi açar: gitar 269 ders ve 5 seviye testi, kulak eğitimi 69 ders ve 2 seviye testi, ses (vokal) 236 ders ve 4 seviye testi, piyano 157 ders ve 3 seviye testi. Ses kursunun söyleme ve mırıldanma görevleri 18 yaş ve üzeri içindir. Şarkı söylerken uygulama notaların yalnızca bir kısmını ölçer; ötekileri sen işaretlersin."
   },
   "listing-sync": {
     "closed": "sonuçların bu telefona kaydedilir, cihazlar arasında eşitlenmez.",

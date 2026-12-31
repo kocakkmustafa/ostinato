@@ -58,9 +58,9 @@
   },
   "listing-count": {
     "closed": "En esta versión, Ostinato abre 338 lecciones y 7 pruebas de nivel: guitarra 269 lecciones y 5 pruebas de nivel, entrenamiento auditivo 69 lecciones y 2 pruebas de nivel.",
-    "voice": "En esta versión, Ostinato abre 574 lecciones y 11 pruebas de nivel: guitarra 269 lecciones y 5 pruebas de nivel, entrenamiento auditivo 69 lecciones y 2 pruebas de nivel, canto 236 lecciones y 4 pruebas de nivel. Las tareas de cantar y tararear del curso de canto son para personas de 18 años o más. En el curso de canto, la app compara solo algunas notas cantadas; cuando no puede medir, lo dice y tú marcas las notas.",
+    "voice": "En esta versión, Ostinato abre 574 lecciones y 11 pruebas de nivel: guitarra 269 lecciones y 5 pruebas de nivel, entrenamiento auditivo 69 lecciones y 2 pruebas de nivel, canto 236 lecciones y 4 pruebas de nivel. Las tareas de cantar y tararear del curso de canto son para personas de 18 años o más. En el canto, la app mide solo algunas notas; las demás las marcas tú.",
     "piano": "En esta versión, Ostinato abre 495 lecciones y 10 pruebas de nivel: guitarra 269 lecciones y 5 pruebas de nivel, entrenamiento auditivo 69 lecciones y 2 pruebas de nivel, piano 157 lecciones y 3 pruebas de nivel.",
-    "voice+piano": "En esta versión, Ostinato abre 731 lecciones y 14 pruebas de nivel: guitarra 269 lecciones y 5 pruebas de nivel, entrenamiento auditivo 69 lecciones y 2 pruebas de nivel, canto 236 lecciones y 4 pruebas de nivel, piano 157 lecciones y 3 pruebas de nivel. Las tareas de cantar y tararear del curso de canto son para personas de 18 años o más. En el curso de canto, la app compara solo algunas notas cantadas; cuando no puede medir, lo dice y tú marcas las notas."
+    "voice+piano": "En esta versión, Ostinato abre 731 lecciones y 14 pruebas de nivel: guitarra 269 lecciones y 5 pruebas de nivel, entrenamiento auditivo 69 lecciones y 2 pruebas de nivel, canto 236 lecciones y 4 pruebas de nivel, piano 157 lecciones y 3 pruebas de nivel. Las tareas de cantar y tararear del curso de canto son para personas de 18 años o más. En el canto, la app mide solo algunas notas; las demás las marcas tú."
   },
   "listing-sync": {
     "closed": "tus resultados se guardan en este teléfono y no se sincronizan entre dispositivos.",

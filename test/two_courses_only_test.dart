@@ -1,7 +1,10 @@
-// OST-016 (karar B1 / H-8 (6)): 2.0 ships TWO courses: guitar and ear
-// training. Voice (240 lessons) and piano (160 lessons) are out of 2.0:
-// out of the packaged data and out of every user sentence (the content files
-// stay in the repository for 2.x; the code paths are not deleted).
+// OST-016 (karar B1 / H-8 (6)): the open courses are guitar, ear training and,
+// since its switch was turned on (O2-158), voice. Piano (160 lesson files) is
+// out: out of the packaged data and out of every user sentence (its files stay
+// in the repository; the code paths are not deleted).
+//
+// Voice and piano are lesson courses, not disciplines of `library.json`: their
+// way in is the "Another practice" layer, not a card of the library.
 //
 // One open-course list, three places that must agree with it:
 //   1. `pubspec.yaml` assets      (which course folders / written courses ship)
@@ -20,8 +23,11 @@ import 'package:ostinato/app/ostinato_release_policy.dart';
 import 'package:ostinato/app/practice/loop/v1_course_catalog.dart';
 
 /// THE open-course list. Everything below is compared with it.
-const Set<String> _openCourses = {'gtr', 'ear'};
+const Set<String> _openCourses = {'gtr', 'ear', 'voc'};
 const Set<String> _openDisciplines = {'guitar'};
+const Set<String> _openInstruments = {'guitar', 'voice'};
+
+/// Not in `library.json`, open or not.
 const Set<String> _closedDisciplines = {'voice', 'piano'};
 
 List<String> _pubspecAssetLines() {
@@ -90,7 +96,8 @@ void main() {
     });
 
     test('app policy opens the same list', () {
-      expect(ostinatoOpenInstruments, _openDisciplines);
+      expect(ostinatoOpenInstruments, _openInstruments);
+      expect(ostinatoOpenedCourses, ['voc']);
       expect(ostinatoEarTrainingOpen, isTrue);
     });
 
@@ -106,11 +113,13 @@ void main() {
     });
 
     // Positive twin: removing voice/piano must not have removed guitar/ear.
-    test('guitar and ear lessons still load', () async {
+    test('guitar, ear and voice lessons load', () async {
       final gtr = await V1CourseCatalog.load(course: 'gtr');
       final ear = await V1CourseCatalog.load(course: 'ear');
       expect(gtr.lessons.length, greaterThan(0));
       expect(ear.lessons.length, greaterThan(0));
+      final voc = await V1CourseCatalog.load(course: 'voc');
+      expect(voc.lessons.length, greaterThan(0));
     });
   });
 }
