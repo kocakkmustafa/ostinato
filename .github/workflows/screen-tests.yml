@@ -103,7 +103,9 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p build/screen-pictures
-          flutter drive --no-pub -d emulator-5554 \
+          # OS-22: with Impeller the whole emulator is lost now and then (flutter/flutter#192736).
+          # Only here: what ships keeps Impeller, so real phones are looked at before release.
+          flutter drive --no-pub -d emulator-5554 --no-enable-impeller \
             --driver=test_driver/screen_journeys_driver.dart \
             --target=integration_test/screen_journeys.dart \
             --dart-define=OSTINATO_FAKE_MIC=clean 2>&1 | tee build/screen-pictures/run.log
