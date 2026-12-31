@@ -130,6 +130,7 @@ Future<MotionAccountRuntime> startMotionRuntime({
 }
 
 const _progressSyncOpen = ostinatoProgressSyncAvailable;
+const _parentPathOpen = ostinatoParentalConsentEnabled;
 
 /// While syncing is closed a release build leaves its code out, whatever a
 /// caller passes (O2-090).
@@ -146,6 +147,9 @@ Future<(MotionAccountRuntime, AccountConnection)> initializeMotionAccount({
   MotionRuntimeInitializer initializeRuntime = MotionAccountRuntime.initialize,
   // O2-090: closed by default. Only tests pass another value.
   @visibleForTesting bool progressSyncAvailable = _progressSyncOpen,
+  // O2-057: closed by default. Only screen tests pass another value.
+  @visibleForTesting bool parentalConsentEnabled = _parentPathOpen,
+  @visibleForTesting bool ageQuestionAtOpening = ostinatoAgeQuestionAtOpening,
 }) async {
   final supportRoot =
       supportDirectory ?? await getApplicationSupportDirectory();
@@ -275,6 +279,8 @@ Future<(MotionAccountRuntime, AccountConnection)> initializeMotionAccount({
       onUnderThirteen: underThirteenStore.note,
       consentTokenStore: consentTokens,
       progressSyncAvailable: progressSyncAvailable,
+      parentalConsentEnabled: parentalConsentEnabled,
+      ageQuestionAtOpening: ageQuestionAtOpening,
       supportDirectory: supportRoot,
       removal: removal,
     ),
@@ -293,8 +299,7 @@ AccountConnection bindMotionAccountRuntime(
   UnderThirteenAnswer underThirteen = UnderThirteenAnswer.none,
   Future<void> Function(DateTime day)? onUnderThirteen,
   // ADR-008: closed by default. Only tests pass another value.
-  @visibleForTesting
-  bool parentalConsentEnabled = ostinatoParentalConsentEnabled,
+  @visibleForTesting bool parentalConsentEnabled = _parentPathOpen,
   @visibleForTesting bool ageQuestionAtOpening = ostinatoAgeQuestionAtOpening,
   ConsentTokenStorage? consentTokenStore,
   @visibleForTesting Stream<AuthState>? ownerAuthChanges,

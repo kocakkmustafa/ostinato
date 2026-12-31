@@ -15,6 +15,11 @@ import 'package:ostinato/app/practice/loop/practice_session_controller.dart';
 
 import 'bench.dart';
 
+/// The CI asks for the answers only: a debug build's times say nothing, so it
+/// times one round and does not repeat notes for the memory. `decide.py` takes
+/// such a run as too short.
+const bool _answersOnly = bool.fromEnvironment('OSTINATO_JUDGE_SHORT');
+
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
   final state = ValueNotifier<String>('off');
@@ -46,6 +51,9 @@ Future<void> _measure(ValueNotifier<String> state) async {
       log: log,
       product: analyzeOffMain,
       build: kProfileMode ? 'profile' : 'debug',
+      warmup: _answersOnly ? 0 : kWarmupRounds,
+      rounds: _answersOnly ? 1 : kRounds,
+      memoryCalls: _answersOnly ? 1 : kMemoryCalls,
     );
     state.value = 'done';
   } on Object catch (e) {

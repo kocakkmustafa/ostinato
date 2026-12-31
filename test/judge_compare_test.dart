@@ -65,14 +65,33 @@ void main() {
       );
     });
 
-    test('no workflow, store text, script or native file sets the define', () {
+    test('only the judge-compare workflow and the desk set the define', () {
       expect(_filesWith(_define), {
+        '.github/workflows/judge-compare.yml',
         'lib/app/practice/loop/judge_compare.dart',
         'test/judge_compare_test.dart',
         'tool/desk/desk.py',
         'tool/judge_compare/README.md',
         'tool/judge_compare/app.dart',
       });
+    });
+
+    test('the workflow builds for debug only and reads no secret', () {
+      final workflow = File(
+        '.github/workflows/judge-compare.yml',
+      ).readAsStringSync();
+      expect(
+        'flutter run --no-pub --debug '.allMatches(workflow),
+        hasLength(2),
+      );
+      for (final never in [
+        'flutter build',
+        '--release',
+        '--profile',
+        'secrets.',
+      ]) {
+        expect(workflow, isNot(contains(never)));
+      }
     });
 
     test('in the app only the live controller asks, without an override', () {
@@ -345,5 +364,30 @@ void main() {
         expect(out, isNot(contains('|')));
       }
     });
+  });
+
+  test('the CI runner stops at the last line and says when there is none', () {
+    final dir = Directory.systemTemp.createTempSync('judge_ci');
+    addTearDown(() => dir.deleteSync(recursive: true));
+    int run(String script) => Process.runSync('python3', [
+      '-B',
+      'tool/judge_compare/ci.py',
+      '--log',
+      '${dir.path}/log.txt',
+      '--minutes',
+      '0.05',
+      '--',
+      'sh',
+      '-c',
+      script,
+    ]).exitCode;
+    const tag = 'OSTINATO_JUDGE';
+
+    // `flutter run` stays open after the last line.
+    expect(run('echo \'$tag {"k":"end"}\'; sleep 60'), 0);
+    expect(File('${dir.path}/log.txt').readAsStringSync(), contains(tag));
+    expect(run('echo \'$tag {"k":"failed"}\'; sleep 60'), 2);
+    expect(run('echo \'$tag {"k":"start"}\''), 2);
+    expect(run('sleep 60'), 2);
   });
 }
