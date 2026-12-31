@@ -6,7 +6,6 @@ import 'package:motion_account/motion_account.dart';
 import 'package:ostinato/app/account_connection.dart';
 import 'package:ostinato/app/age_gate_store.dart';
 import 'package:ostinato/app/motion_account_bootstrap.dart';
-import 'package:ostinato/app/ostinato_release_policy.dart';
 import 'package:ostinato/app/ownership_guarded_account_client.dart';
 import 'package:ostinato/app/parental_consent/age_rules.dart';
 import 'package:ostinato/app/parental_consent/consent_token_store.dart';
@@ -204,15 +203,10 @@ void main() {
       expect(MotionAgePolicy.adultAge, 18);
     });
 
-    test('without a decided age table the parent path is closed', () {
+    test('the age table of the pinned Core is decided', () {
       // The decision must name the table of the pinned Core.
       expect(ageRulesConfirmedVersion, MotionAgePolicy.version);
       expect(ageRulesConfirmed, isTrue);
-      expect(
-        ostinatoParentalConsentEnabled && !ageRulesConfirmed,
-        isFalse,
-        reason: 'the parent path opens only with a decided age table',
-      );
     });
 
     // A pin on Core's table, not a proof of this app's code.

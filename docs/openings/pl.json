@@ -24,8 +24,7 @@
     "sync": "aplikacja usunie z telefonu wyniki lekcji, historię ćwiczeń, cele i wybory tego konta. Jeśli opcja „Synchronizuj postępy w lekcjach” była włączona, już zsynchronizowane postępy w lekcjach, samokontrole i części testów wrócą, gdy ponownie się zalogujesz i ją włączysz. Niczego innego aplikacja nie może odzyskać."
   },
   "faq-14": {
-    "closed": "Konta Yula Lab są dla osób w wieku 13 lat i starszych. Gdy zakładasz konto, aplikacja pyta o miesiąc i rok urodzenia, a nie o dzień. Jeśli wynika z nich wiek poniżej 13 lat, konto nie zostaje utworzone. Aplikacja zachowuje wtedy na tym urządzeniu znacznik, więc podanie innego wieku nie otworzy rejestracji ponownie.",
-    "parent": "Konto Yula Lab możesz mieć od 13 lat. Jeśli masz mniej niż 13 lat, najpierw musi wyrazić zgodę rodzic lub opiekun; w niektórych krajach jest to potrzebne także w wieku 13 lat lub więcej. Gdy zakładasz konto, aplikacja pyta o miesiąc i rok urodzenia, a nie o dzień. Jeśli wynika z nich wiek poniżej 13 lat, aplikacja prosi o adres e-mail rodzica lub opiekuna i wysyła mu prośbę. Konto można utworzyć dopiero wtedy, gdy wyrazi on zgodę. Po odpowiedzi wskazującej wiek poniżej 13 lat aplikacja zachowuje na tym urządzeniu znacznik, więc podanie innego wieku nie otworzy zwykłej rejestracji."
+    "closed": "Konta Yula Lab są dla osób w wieku 13 lat i starszych. Gdy zakładasz konto, aplikacja pyta o miesiąc i rok urodzenia, a nie o dzień. Jeśli wynika z nich wiek poniżej 13 lat, konto nie zostaje utworzone. Aplikacja zachowuje wtedy na tym urządzeniu znacznik, więc podanie innego wieku nie otworzy rejestracji ponownie."
   },
   "faq-15-kept": {
     "closed": "Aplikacja przechowuje wyniki lekcji, serię i cel tygodniowy w plikach na tym urządzeniu. Ta wersja nie synchronizuje ich z Twoim kontem.",

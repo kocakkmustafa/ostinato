@@ -9,8 +9,8 @@ import 'package:motion_account/motion_account.dart';
 /// The `MotionAgePolicy.version` whose ages are decided: legal answer accepted,
 /// founder's word 2026-12-22, O1 to O3. Core raises the version by hand with
 /// each change of the table; whoever writes a new version here also pins its
-/// ages in `test/o2_044_age_gate_test.dart`. That test keeps
-/// `ostinatoParentalConsentEnabled` false while the two versions differ.
+/// ages in `test/o2_044_age_gate_test.dart`. That test is red while the two
+/// versions differ.
 const String ageRulesConfirmedVersion = '2026-12-22.1';
 
 bool get ageRulesConfirmed =>
