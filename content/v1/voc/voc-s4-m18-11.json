@@ -10,8 +10,8 @@
   },
   "explanation": [
     {
-      "en": "In this module you sing one part of two. When you sing your part alone, the app checks it with the phone's own microphone. While a drone or another voice plays, the microphone stays off: listen and compare by ear. Headphones are fine then, at a low volume.",
-      "tr": "Bu modülde iki partiden birini söylersin. Partini tek başına söylerken uygulama onu telefonun kendi mikrofonuyla denetler. Bir dron ya da başka bir ses çalarken mikrofon kapalı kalır: dinle ve kulağınla karşılaştır. O sırada düşük seste kulaklık kullanabilirsin."
+      "en": "In this module you sing one part of two. When you sing your part alone, the app checks the notes it can measure, with the phone's own microphone. While a drone or another voice plays, the microphone stays off: listen and compare by ear. Headphones are fine then, at a low volume.",
+      "tr": "Bu modülde iki partiden birini söylersin. Partini tek başına söylerken uygulama ölçebildiği notaları telefonun kendi mikrofonuyla denetler. Bir dron ya da başka bir ses çalarken mikrofon kapalı kalır: dinle ve kulağınla karşılaştır. O sırada düşük seste kulaklık kullanabilirsin."
     },
     {
       "en": "This round is in 6/8: six eighths in a bar, felt as two big beats.",
@@ -49,8 +49,8 @@
       "A5"
     ],
     "task": {
-      "en": "Listen to the count-in, wait two bars, then sing the melody alone on 'la'; the app checks it. Then sing it in the round: wait two bars while the other voice starts, come in with the melody and compare by ear. The tempo counts dotted quarters (big beats): ♩.=50. Sing in your own octave.",
-      "tr": "Giriş sayımını dinle, iki ölçü bekle, sonra ezgiyi tek başına 'la' ile söyle; uygulama onu denetler. Sonra onu kanon olarak söyle: diğer ses başlarken iki ölçü bekle, ezgiyle gir ve kulağınla karşılaştır. Tempo noktalı dörtlükleri (büyük vuruşları) sayar: ♩.=50. Kendi oktavında söyle."
+      "en": "Listen to the count-in, wait two bars, then sing the melody alone on 'la'; the app checks the notes it can measure. Then sing it in the round: wait two bars while the other voice starts, come in with the melody and compare by ear. The tempo counts dotted quarters (big beats): ♩.=50. Sing in your own octave.",
+      "tr": "Giriş sayımını dinle, iki ölçü bekle, sonra ezgiyi tek başına 'la' ile söyle; uygulama ölçebildiği notaları denetler. Sonra onu kanon olarak söyle: diğer ses başlarken iki ölçü bekle, ezgiyle gir ve kulağınla karşılaştır. Tempo noktalı dörtlükleri (büyük vuruşları) sayar: ♩.=50. Kendi oktavında söyle."
     },
     "sequence": "3/4: h.r | h.r | 1:q. 1:q. | 1:q 2:e 3:q. | 3:q 2:e 3:q 4:e | 5:h. | 1':e 1':e 1':e 5:e 5:e 5:e | 3:e 3:e 3:e 1:e 1:e 1:e | 5:q 4:e 3:q 2:e | 1:h.",
     "tempo": {

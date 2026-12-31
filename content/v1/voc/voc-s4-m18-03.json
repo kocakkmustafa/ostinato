@@ -10,8 +10,8 @@
   },
   "explanation": [
     {
-      "en": "In this module you sing one part of two. When you sing your part alone, the app checks it with the phone's own microphone. While a drone or another voice plays, the microphone stays off: listen and compare by ear. Headphones are fine then, at a low volume.",
-      "tr": "Bu modülde iki partiden birini söylersin. Partini tek başına söylerken uygulama onu telefonun kendi mikrofonuyla denetler. Bir dron ya da başka bir ses çalarken mikrofon kapalı kalır: dinle ve kulağınla karşılaştır. O sırada düşük seste kulaklık kullanabilirsin."
+      "en": "In this module you sing one part of two. When you sing your part alone, the app checks the notes it can measure, with the phone's own microphone. While a drone or another voice plays, the microphone stays off: listen and compare by ear. Headphones are fine then, at a low volume.",
+      "tr": "Bu modülde iki partiden birini söylersin. Partini tek başına söylerken uygulama ölçebildiği notaları telefonun kendi mikrofonuyla denetler. Bir dron ya da başka bir ses çalarken mikrofon kapalı kalır: dinle ve kulağınla karşılaştır. O sırada düşük seste kulaklık kullanabilirsin."
     },
     {
       "en": "Unison means two voices on the same note. When they match, they melt into one sound.",
@@ -48,8 +48,8 @@
       "A5"
     ],
     "task": {
-      "en": "When the voice starts a note, join it on 'la' and hold it as long as it does. Rest between notes. Then sing the 6 notes alone, do, mi, sol, fa, re, do, with a rest after each; the app checks them. Sing in your own octave.",
-      "tr": "Ses bir notaya başlayınca ona 'la' ile katıl ve o tuttuğu sürece tut. Notalar arasında dinlen. Sonra 6 notayı, do, mi, sol, fa, re, do, tek başına söyle ve her birinden sonra dinlen; uygulama onları denetler. Kendi oktavında söyle."
+      "en": "When the voice starts a note, join it on 'la' and hold it as long as it does. Rest between notes. Then sing the 6 notes alone, do, mi, sol, fa, re, do, with a rest after each; the app checks the notes it can measure. Sing in your own octave.",
+      "tr": "Ses bir notaya başlayınca ona 'la' ile katıl ve o tuttuğu sürece tut. Notalar arasında dinlen. Sonra 6 notayı, do, mi, sol, fa, re, do, tek başına söyle ve her birinden sonra dinlen; uygulama ölçebildiği notaları denetler. Kendi oktavında söyle."
     },
     "sequence": "1:h hr | 3:h hr | 5:h hr | 4:h hr | 2:h hr | 1:h hr",
     "pass": {
