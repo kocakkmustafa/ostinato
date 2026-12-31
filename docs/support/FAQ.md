@@ -34,14 +34,6 @@ Source: `lib/app/ostinato_release_policy.dart#ostinatoOpenInstruments` (`ostinat
 
 Source: `docs/store/listing.json#$status` (`$status`) and `#$urlWhy` (`$urlWhy`: the live App Store record read back on 2026-12-03, version 1.0.2). The stores were not read again for this check. Google Play listing state and whether 2.0 is public: not verified.
 
-## 3. Does Ostinato replace a teacher?
-
-**EN.** No. Ostinato is a practice tool: it listens to what you play and shows what it heard. No music teacher has approved the lesson content. The app says this too: "No outside expert has reviewed the lessons." You can use it alongside lessons with a teacher.
-
-**TR.** Hayır. Ostinato bir pratik aracıdır: çaldığını dinler ve ne duyduğunu gösterir. Ders içeriğini bir müzik öğretmeni onaylamadı. Uygulama da bunu söyler: "Dersleri dışarıdan bir uzman gözden geçirmedi." Bir öğretmenle yaptığın derslerin yanında kullanabilirsin.
-
-Source: `lib/app/screens/settings_copy.dart#expertReviewPending` (the honest label), shown in the lesson reader at `lib/app/practice/loop/v1_lesson_reader_screen.dart#_V1LessonReaderScreenState.build` and in Settings, "About this build".
-
 ## 4. What is free, and what needs a membership?
 
 **EN.** Level 1 of the guitar course and level 1 of the ear training course are free. Later levels need a membership. The tuner is free. You can use the free lessons and the tuner without an account. You need an account to start or restore a membership. The membership is tied to your account, so it works on every device where you sign in.
@@ -168,9 +160,9 @@ Source: `core:motion_account_page.dart#_confirmDeletion`, `core:motion_delete_di
 
 ## 14. Who can use the app? Is there an age limit?
 
-**EN.** Yula Lab accounts are for people 13 and older. When you create an account, the app asks for your birth month and year, not the day. If they show an age under 13, the account is not created. The app then keeps a marker on that device, so entering another age does not open sign-up again.
+**EN.** Yula Lab accounts are for people 13 and older. When you create an account, the app asks for your birth month and year, not the day. If they show an age under 13, the account is not created. The app then keeps a marker on that device, so entering another age does not open sign-up again. Singing and humming tasks in ear training are for people aged 18 or over. If your account does not tell the app your age, it asks "Are you 18 or older?" and keeps only yes or no on this device. Without a yes you do these lessons on the screen, without singing.
 
-**TR.** Yula Lab hesapları 13 yaş ve üzeri içindir. Hesap oluştururken uygulama doğduğun ayı ve yılı sorar, günü sormaz. Bunlar 13 yaşından küçük olduğunu gösterirse hesap oluşturulmaz. Uygulama o cihazda bir işaret tutar, bu yüzden başka bir yaş girmek kaydı yeniden açmaz.
+**TR.** Yula Lab hesapları 13 yaş ve üzeri içindir. Hesap oluştururken uygulama doğduğun ayı ve yılı sorar, günü sormaz. Bunlar 13 yaşından küçük olduğunu gösterirse hesap oluşturulmaz. Uygulama o cihazda bir işaret tutar, bu yüzden başka bir yaş girmek kaydı yeniden açmaz. Kulak eğitimindeki söyleme ve mırıldanma görevleri 18 yaş ve üzeri içindir. Hesabın uygulamaya yaşını bildirmiyorsa uygulama “18 yaşında ya da daha büyük müsün?” diye sorar ve bu cihazda yalnızca evet ya da hayır bilgisini saklar. Evet demediysen bu dersleri ekranda, söylemeden yaparsın.
 
 Source: `core:motion_age_policy.dart#minimumAge` (`minimumAge = 13`), `core:motion_account_localizations.dart#ageIntro`, `#ageBlocked` (texts), `lib/app/age_gate_store.dart#AgeGateStore`, `#markBlocked` (marker), `lib/app/motion_account_bootstrap.dart#underAgeBlocked`, `#accountPage` (under-13 stays blocked while `ostinatoParentalConsentEnabled` is false, `lib/app/ostinato_release_policy.dart#ostinatoParentalConsentEnabled`). Not written on purpose: the rules for ages between 13 and a country's consent age.
 
@@ -180,7 +172,7 @@ Source: `core:motion_age_policy.dart#minimumAge` (`minimumAge = 13`), `core:moti
 
 On a new phone, or after you delete and reinstall the app, the app does not bring your progress back by itself. We have not tested moving progress with a phone backup. Your membership is tied to your account: sign in and, if needed, restore your purchases.
 
-With "Copy progress" in Settings you can copy your lesson results, self-checks and test parts as text (JSON). The copy does not include your streak or weekly goal. This version cannot load the copy back into the app. "Reset progress" in Settings removes your lesson progress, self-checks, passed test parts, ear-training weak points and the camera summaries of the sitting lesson from this device. Your streak and weekly goal stay. A reset cannot be undone.
+With "Copy progress" in Settings you can copy your lesson results, self-checks and test parts as text (JSON). The copy does not include your streak or weekly goal. This version cannot load the copy back into the app. "Reset progress" in Settings removes your lesson progress, self-checks, passed test parts, ear-training weak points, the bar waiting to be played again, the camera summaries of the sitting lesson and your answer to the age question for singing from this device. Your streak and weekly goal stay. A reset cannot be undone.
 
 Without an account, you can open the app and practise the free lessons offline. If you are signed in, the app also opens offline, as long as it could check your account on this phone within the last seven days. After that it needs a connection when it starts; without one it offers "Retry" and "Continue as guest". Continuing as a guest signs you out on this phone. That account's progress stays on the phone and opens again when you sign in. If the connection drops while the app is open, your lesson goes on and you stay signed in. Paid lessons can stay open for a while too. Do not count on paid lessons offline. If "Continue as guest" does nothing the first time, tap it again. Signing in, restoring a purchase and deleting an account need a connection.
 
@@ -188,7 +180,7 @@ Without an account, you can open the app and practise the free lessons offline. 
 
 Yeni bir telefonda ya da uygulamayı silip yeniden kurduktan sonra uygulama ilerlemeni kendiliğinden geri getirmez. İlerlemeyi telefon yedeğiyle taşımayı denemedik. Üyeliğin hesabına bağlıdır: giriş yap ve gerekirse satın almalarını geri yükle.
 
-Ayarlar'daki "İlerlemeyi kopyala" ile ders sonuçlarını, öz-kontrollerini ve test bölümlerini metin (JSON) olarak kopyalayabilirsin. Kopyada serin ve haftalık hedefin yoktur. Bu sürüm kopyayı uygulamaya geri yükleyemez. Ayarlar'daki "İlerlemeyi sıfırla" ders ilerlemeni, öz-kontrollerini, geçtiğin test bölümlerini, kulak eğitimindeki zayıf noktalarını ve oturuş dersinin kamera özetlerini bu cihazdan siler. Serin ve haftalık hedefin kalır. Sıfırlama geri alınamaz.
+Ayarlar'daki "İlerlemeyi kopyala" ile ders sonuçlarını, öz-kontrollerini ve test bölümlerini metin (JSON) olarak kopyalayabilirsin. Kopyada serin ve haftalık hedefin yoktur. Bu sürüm kopyayı uygulamaya geri yükleyemez. Ayarlar'daki “İlerlemeyi sıfırla”, ders ilerlemeni, öz-kontrollerini, geçtiğin test bölümlerini, kulak eğitimindeki zayıf noktalarını, yeniden çalınmayı bekleyen ölçüyü, oturuş dersinin kamera özetlerini ve söyleme görevlerindeki yaş sorusuna verdiğin yanıtı bu cihazdan siler. Serin ve haftalık hedefin kalır. Sıfırlama geri alınamaz.
 
 Hesapsız kullanıyorsan uygulamayı çevrimdışı açıp ücretsiz derslere çalışabilirsin. Giriş yaptıysan ve uygulama son yedi gün içinde bu telefonda hesabını doğrulayabildiyse çevrimdışı da açılır. Daha uzun süre geçtiyse açılırken bağlantı ister; bağlantı yoksa "Yeniden dene" ve "Misafir olarak devam et" seçeneklerini sunar. Misafir olarak devam etmek bu telefonda hesabından çıkış yapar. O hesabın ilerlemesi telefonda kalır ve giriş yaptığında yeniden açılır. Uygulama açıkken bağlantı kesilirse dersin sürer ve hesabın açık kalır. Ücretli dersler de bir süre açık kalabilir. Ücretli derslere çevrimdışıyken güvenme. "Misafir olarak devam et" ilk dokunuşta işe yaramazsa bir kez daha dokun. Giriş yapmak, satın almayı geri yüklemek ve hesabı silmek bağlantı ister.
 

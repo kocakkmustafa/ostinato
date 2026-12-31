@@ -307,8 +307,8 @@ abstract final class VoiceCopy {
     'Art arda beş tekrar yeter. Bir dakika dinlen.',
   );
   static const UiCopy unreadable = (
-    'The data kept for the voice course on this device cannot be read or saved, so singing stays closed here. Check that the phone has free space, update the app and try again.',
-    'Ses kursu için bu cihazda tutulan bilgiler okunamıyor ya da kaydedilemiyor; bu yüzden söyleme burada kapalı kalır. Telefonda boş yer olduğunu denetle, uygulamayı güncelle ve yeniden dene.',
+    'The data kept for singing on this device cannot be read or saved, so singing stays closed here. Check that the phone has free space, update the app and try again.',
+    'Söyleme için bu cihazda tutulan bilgiler okunamıyor ya da kaydedilemiyor; bu yüzden söyleme burada kapalı kalır. Telefonda boş yer olduğunu denetle, uygulamayı güncelle ve yeniden dene.',
   );
   static const UiCopy lineLabel = (
     'Pitch line: your voice against the notes of the line',

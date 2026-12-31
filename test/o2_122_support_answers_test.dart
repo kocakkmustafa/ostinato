@@ -1,5 +1,5 @@
 // O2-122: the support answers in 12 languages (`docs/support/FAQ.<tag>.md`)
-// keep step with the English answers in `docs/support/FAQ.md`: the same 18
+// keep step with the English answers in `docs/support/FAQ.md`: the same
 // numbers, paragraphs, lists and addresses, and every quoted button is the
 // app's own text. What is expected is read from the English answers. A changed
 // button, address, number in digits, list or paragraph there turns this red until the 12
@@ -186,7 +186,23 @@ Set<String> _quotedLabels(
           ))
         MotionAccountLocalizations.templateFor(locale, key),
   };
-  return narrowed.isEmpty ? _labels(en, catalog, locale) : narrowed;
+  if (narrowed.isNotEmpty) return narrowed;
+  final labels = _labels(en, catalog, locale);
+  return labels.isNotEmpty ? labels : _numberedLabels(en, catalog);
+}
+
+/// An app text with one number filled in, such as the age question: the
+/// English is the app's sentence with the number in the place of `{v0}`, and
+/// the quoted text must be the catalog's sentence with the same number.
+Set<String> _numberedLabels(String en, Map<String, String> catalog) {
+  final number = RegExp(r'\d+').allMatches(en).map((m) => m.group(0)!).toList();
+  if (number.length != 1) return const <String>{};
+  final template = en.replaceFirst(number.single, '{v0}');
+  return <String>{
+    for (final e in appMessageIds.entries)
+      if (e.key.$1 == template)
+        catalog[e.value]!.replaceFirst('{v0}', number.single),
+  };
 }
 
 /// The English answer with the privacy and the support page of [tag], as the
@@ -288,8 +304,10 @@ void main() {
     }
   });
 
-  test('the source has the 18 answers and the line on Settings', () {
-    expect(_source.keys, List<int>.generate(19, (i) => i));
+  // 0 is the line on Settings. There is no answer 3: whether the app replaces a
+  // teacher is not a question the support page asks. The numbers after it stay.
+  test('the source has the 17 answers and the line on Settings', () {
+    expect(_source.keys, <int>[0, 1, 2, for (var n = 4; n <= 18; n++) n]);
   });
 
   test('there is one file for each of the 12 languages', () {

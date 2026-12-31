@@ -1,9 +1,7 @@
-// OST-017 (karar B / Kılavuz §4): the 2.0 app and its store listing never say
-// the course was "designed / reviewed / approved by experts" (all 690 lessons
-// carry `expertPending: true`: no music teacher has signed off). Where the app
-// talks about itself ("About this build") it says so honestly, in all 14
-// languages: 'No outside expert has reviewed the lessons.' No time promise
-// ("yet", "soon") and no number.
+// OST-017, row OS-18: the app, its store listing and its support answers never
+// say or hint that an expert or a teacher designed, reviewed, approved or
+// checked anything. They say nothing about an outside review either: the two
+// sentences that did are gone from all 14 languages.
 import 'dart:convert';
 import 'dart:io';
 
@@ -13,29 +11,98 @@ import 'package:ostinato/app/app_translation_catalog.dart';
 import 'package:ostinato/app/screens/settings_copy.dart';
 import 'package:ostinato/app/ui_copy.dart';
 
-/// The honest sentence, hand-reviewed, per language (the app's own words for
-/// "expert review" are kept to specialists/experts, never "teacher-made").
-const Map<String, String> _expected = {
-  'ar': 'لم يراجع أي خبير خارجي الدروس.',
-  'de': 'Keine externe Fachperson hat die Lektionen geprüft.',
-  'en': 'No outside expert has reviewed the lessons.',
-  'es-419': 'Ningún especialista externo ha revisado las lecciones.',
-  'fr': "Aucun spécialiste extérieur n'a relu les leçons.",
-  'hi': 'किसी बाहरी विशेषज्ञ ने पाठों की समीक्षा नहीं की है।',
-  'id': 'Tidak ada ahli dari luar yang meninjau pelajaran.',
-  'it': 'Nessun esperto esterno ha revisionato le lezioni.',
-  'ja': '外部の専門家はレッスンを確認していません。',
-  'ko': '외부 전문가가 레슨을 검토하지 않았습니다.',
-  'pl': 'Żaden ekspert z zewnątrz nie ocenił lekcji.',
-  'pt-BR': 'Nenhum especialista externo revisou as aulas.',
-  'tr': 'Dersleri dışarıdan bir uzman gözden geçirmedi.',
-  'zh-Hans': '没有外部专家审核过这些课程。',
+/// The sentences the founder took out of the app (2026-12-31), per language:
+/// no text the app ships may carry either of them again.
+const Map<String, List<String>> _removed = {
+  'ar': ['لم يراجع أي خبير خارجي الدروس.', 'لم يراجعها أي معلّم موسيقى خارجي.'],
+  'de': [
+    'Keine externe Fachperson hat die Lektionen geprüft.',
+    'Keine externe Musiklehrkraft hat sie geprüft.',
+  ],
+  'en': [
+    'No outside expert has reviewed the lessons.',
+    'No outside music teacher has reviewed them.',
+  ],
+  'es-419': [
+    'Ningún especialista externo ha revisado las lecciones.',
+    'Ningún profesor de música externo los ha revisado.',
+  ],
+  'fr': [
+    "Aucun spécialiste extérieur n'a relu les leçons.",
+    'Aucun professeur de musique extérieur ne les a relues.',
+  ],
+  'hi': [
+    'किसी बाहरी विशेषज्ञ ने पाठों की समीक्षा नहीं की है।',
+    'किसी बाहरी संगीत शिक्षक ने इनकी समीक्षा नहीं की है।',
+  ],
+  'id': [
+    'Tidak ada ahli dari luar yang meninjau pelajaran.',
+    'Tidak ada guru musik dari luar yang meninjaunya.',
+  ],
+  'it': [
+    'Nessun esperto esterno ha revisionato le lezioni.',
+    'Nessun insegnante di musica esterno li ha revisionati.',
+  ],
+  'ja': ['外部の専門家はレッスンを確認していません。', '外部の音楽講師は確認していません。'],
+  'ko': ['외부 전문가가 레슨을 검토하지 않았습니다.', '외부 음악 교사가 검토하지 않았어요.'],
+  'pl': [
+    'Żaden ekspert z zewnątrz nie ocenił lekcji.',
+    'Żaden nauczyciel muzyki z zewnątrz ich nie sprawdził.',
+  ],
+  'pt-BR': [
+    'Nenhum especialista externo revisou as aulas.',
+    'Nenhum professor de música externo os revisou.',
+  ],
+  'tr': [
+    'Dersleri dışarıdan bir uzman gözden geçirmedi.',
+    'Dışarıdan bir müzik öğretmeni onları gözden geçirmedi.',
+  ],
+  'zh-Hans': ['没有外部专家审核过这些课程。', '没有外部音乐老师审阅过这些数值。'],
 };
+
+/// Every string of every catalog file of [tag] (`<tag>.json` and its
+/// `<tag>.<kind>.json` sub-catalogs).
+List<String> _catalogStrings(String tag) => [
+  for (final f in Directory('assets/l10n').listSync().whereType<File>())
+    if (f.path.split('/').last.startsWith('$tag.'))
+      ...((jsonDecode(f.readAsStringSync()) as Map<String, dynamic>)['messages']
+              as Map<String, dynamic>)
+          .values
+          .whereType<String>(),
+];
 
 Map<String, dynamic> _catalog(String tag) =>
     (jsonDecode(File('assets/l10n/$tag.json').readAsStringSync())
             as Map<String, dynamic>)['messages']
         as Map<String, dynamic>;
+
+// The 13 hand-written store listings are not derived from the EN/TR pairs:
+// none may name experts, teachers or instructors at all, in its own language.
+const listingWords = <String, String>{
+  // The English file's internal notes say "teachers disagree" about posture
+  // angles (not a claim about our lessons), so "teacher" is not listed here;
+  // the claim patterns above still scan it.
+  'listing.json': r'expert|instructor|professional',
+  'listing.tr-TR.json': r'uzman|öğretmen|eğitmen',
+  'listing.ar.json': r'خبير|خبراء|معلم|مدرب|مدرّس',
+  'listing.de.json': r'Experte|Fachleute|Lehrer|Lehrkr|Trainer',
+  'listing.es-419.json': r'experto|especialista|profesor|maestro|instructor',
+  'listing.fr.json': r'expert|spécialiste|professeur|enseignant|moniteur',
+  'listing.hi.json': r'विशेषज्ञ|शिक्षक|प्रशिक्षक',
+  'listing.id.json': r'\bahli\b|\bguru\b|instruktur|pengajar',
+  'listing.it.json': r'espert|specialist|insegnant|maestr',
+  'listing.ja.json': r'専門家|先生|教師|講師',
+  'listing.ko.json': r'전문가|교사|선생|강사',
+  'listing.pl.json': r'ekspert|specjalist|nauczyc|instruktor',
+  'listing.pt-BR.json': r'especialista|professor|instrutor',
+  'listing.zh-Hans.json': r'专家|老师|教师|导师',
+};
+
+String _listingOf(String tag) => tag == 'en'
+    ? 'listing.json'
+    : tag == 'tr'
+    ? 'listing.tr-TR.json'
+    : 'listing.$tag.json';
 
 String _shown(String tag, UiCopy pair) {
   if (tag == 'en') return pair.$1;
@@ -48,44 +115,48 @@ String _shown(String tag, UiCopy pair) {
 }
 
 void main() {
-  test('every shipped language has a reviewed sentence', () {
-    expect(_expected.keys.toSet(), supportedLanguageTags.toSet());
+  test('every shipped language has its removed sentences listed', () {
+    expect(_removed.keys.toSet(), supportedLanguageTags.toSet());
   });
 
   for (final tag in supportedLanguageTags) {
     group(tag, () {
-      test('the standalone label says it, word for word', () {
-        expect(_shown(tag, SettingsCopy.expertReviewPending), _expected[tag]);
+      test('no app text carries a removed sentence', () {
+        final texts = [
+          ..._catalogStrings(tag),
+          if (tag == 'en')
+            for (final (en, _) in appMessageIds.keys) en,
+          if (tag == 'tr')
+            for (final (_, tr) in appMessageIds.keys) tr,
+        ];
+        expect(texts, isNotEmpty);
+        for (final gone in _removed[tag]!) {
+          expect(texts.where((t) => t.contains(gone)), isEmpty, reason: gone);
+        }
       });
 
-      test('"About this build" carries the label', () {
-        expect(
-          _shown(tag, SettingsCopy.aboutPosture),
-          contains(_expected[tag]!),
-          reason: '$tag About card',
+      test('"About this build" names no expert or teacher', () {
+        final about = _shown(tag, SettingsCopy.aboutPosture);
+        // Indonesian "pengajaran" (teaching, as in the footage) is not the
+        // word for a teacher.
+        final words = listingWords[_listingOf(tag)]!.replaceAll(
+          'pengajar',
+          'pengajar(?!an)',
         );
+        expect(RegExp(words, caseSensitive: false).hasMatch(about), isFalse);
       });
-
-      test('the label promises nothing: no number, no time word', () {
-        final text = _expected[tag]!;
-        expect(RegExp(r'[0-9０-９٠-٩०-९]').hasMatch(text), isFalse);
-      });
-
-      if (tag == 'ar') {
-        test('Arabic: no Latin letters, digits or notation to isolate', () {
-          expect(RegExp('[A-Za-z0-9♩→↔]').hasMatch(_expected['ar']!), isFalse);
-        });
-      }
     });
   }
 
-  test('English and Turkish labels carry no time promise', () {
-    final banned = RegExp(
-      r'\byet\b|\bsoon\b|\bcoming\b|\bwill\b|henüz|yakında|yakinda',
-      caseSensitive: false,
-    );
-    expect(banned.hasMatch(SettingsCopy.expertReviewPending.$1), isFalse);
-    expect(banned.hasMatch(SettingsCopy.expertReviewPending.$2), isFalse);
+  test('no support answer quotes a removed sentence', () {
+    final files = Directory('docs/support').listSync().whereType<File>();
+    expect(files.length, supportedLanguageTags.length - 1);
+    for (final f in files) {
+      final text = f.readAsStringSync();
+      for (final gone in _removed.values.expand((v) => v)) {
+        expect(text.contains(gone), isFalse, reason: '${f.path}: $gone');
+      }
+    }
   });
 
   // ── No "expert-made" claim anywhere in the app text or the store listing ──
@@ -131,27 +202,6 @@ void main() {
     expect(hits, isEmpty);
   });
 
-  // The 13 hand-written store listings are not derived from the EN/TR pairs:
-  // none may name experts, teachers or instructors at all, in its own language.
-  const listingWords = <String, String>{
-    // The English file's internal notes say "teachers disagree" about posture
-    // angles (not a claim about our lessons), so "teacher" is not listed here;
-    // the claim patterns above still scan it.
-    'listing.json': r'expert|instructor|professional',
-    'listing.tr-TR.json': r'uzman|öğretmen|eğitmen',
-    'listing.ar.json': r'خبير|خبراء|معلم|مدرب|مدرّس',
-    'listing.de.json': r'Experte|Fachleute|Lehrer|Lehrkr|Trainer',
-    'listing.es-419.json': r'experto|especialista|profesor|maestro|instructor',
-    'listing.fr.json': r'expert|spécialiste|professeur|enseignant|moniteur',
-    'listing.hi.json': r'विशेषज्ञ|शिक्षक|प्रशिक्षक',
-    'listing.id.json': r'\bahli\b|\bguru\b|instruktur|pengajar',
-    'listing.it.json': r'espert|specialist|insegnant|maestr',
-    'listing.ja.json': r'専門家|先生|教師|講師',
-    'listing.ko.json': r'전문가|교사|선생|강사',
-    'listing.pl.json': r'ekspert|specjalist|nauczyc|instruktor',
-    'listing.pt-BR.json': r'especialista|professor|instrutor',
-    'listing.zh-Hans.json': r'专家|老师|教师|导师',
-  };
   for (final entry in listingWords.entries) {
     test('${entry.key} names no experts, teachers or instructors', () {
       final text = File('docs/store/${entry.key}').readAsStringSync();
@@ -192,7 +242,7 @@ void main() {
 
   test('the claim patterns leave honest sentences alone', () {
     for (final s in [
-      _expected['en']!,
+      'No outside expert has reviewed the lessons.',
       'Stop rather than try to fix pain by an exercise. Persistent voice problems need appropriate professional advice; individual technique questions can go to a qualified voice teacher.',
       'A teacher can help choose a starting span.',
       'Trunk alignment — checked against 7 independent guitar teachers who agree to within 2.24 degrees.',
@@ -202,7 +252,7 @@ void main() {
       expect(claimEn.hasMatch(s), isFalse, reason: s);
     }
     for (final s in [
-      _expected['tr']!,
+      'Dersleri dışarıdan bir uzman gözden geçirmedi.',
       'Çalışırken ağrı olursa durun ve bir sağlık uzmanına danışın.',
       'Sürerse uygun bir uzmana danış.',
       'Geçmek için gereken değerler varsayılandır. Dışarıdan bir müzik öğretmeni onları gözden geçirmedi.',

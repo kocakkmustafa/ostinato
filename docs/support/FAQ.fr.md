@@ -14,10 +14,6 @@ Ostinato est une appli de pratique musicale de Yula Lab. Le micro écoute les no
 
 Ostinato est proposé sur l’App Store. La page de la boutique sur ton téléphone indique s’il est proposé pour ton appareil et ton pays.
 
-## 3. Ostinato remplace-t-il un professeur ?
-
-Non. Ostinato est un outil de pratique : il écoute ce que tu joues et montre ce qu’il a entendu. Aucun professeur de musique n’a approuvé le contenu des leçons. L’appli le dit aussi : « Aucun spécialiste extérieur n'a relu les leçons. » Tu peux l’utiliser en complément de cours avec un professeur.
-
 ## 4. Qu’est-ce qui est gratuit, et qu’est-ce qui demande un abonnement ?
 
 Le niveau 1 du cours de guitare et le niveau 1 du cours de formation de l’oreille sont gratuits. Les niveaux suivants nécessitent un abonnement. L’accordeur est gratuit. Tu peux utiliser les leçons gratuites et l’accordeur sans compte. Il te faut un compte pour commencer ou restaurer un abonnement. L’abonnement est lié à ton compte : il fonctionne donc sur chaque appareil où tu te connectes.
@@ -83,14 +79,14 @@ Si tu ne peux pas utiliser l’appli, la page de confidentialité explique comme
 ## 14. Qui peut utiliser l’appli ? Y a-t-il un âge minimum ?
 
 Les comptes Yula Lab sont réservés aux personnes de 13 ans et plus. Quand tu crées un compte, l’appli demande ton mois et ton année de naissance, pas le jour. S’ils indiquent un âge inférieur à 13 ans, le compte n’est pas créé. L’appli garde alors un marqueur sur cet appareil : saisir un autre âge ne rouvre donc pas l’inscription.
-
+ Les exercices chantés et fredonnés de la formation de l’oreille sont pour les personnes de 18 ans ou plus. Si ton compte n’indique pas ton âge à l’appli, elle demande « As-tu 18 ans ou plus ? » et garde seulement oui ou non sur cet appareil. Sans un oui, tu fais ces leçons à l’écran, sans chanter.
 ## 15. Où ma progression est-elle conservée ? Que se passe-t-il sur un nouveau téléphone ? L’appli fonctionne-t-elle hors ligne ?
 
 L’appli conserve tes résultats de leçons, ta série et ton objectif hebdomadaire dans des fichiers sur cet appareil. Cette version ne les synchronise pas avec ton compte. Si ton téléphone fait sa propre sauvegarde, elle peut contenir une copie de ces fichiers. L’appli n’a aucun contrôle sur cette sauvegarde, et supprimer des données dans l’appli ne les supprime pas d’une sauvegarde.
 
 Sur un nouveau téléphone, ou si tu supprimes puis réinstalles l’appli, elle ne récupère pas ta progression d’elle-même. Nous n’avons pas testé le transfert de la progression avec une sauvegarde du téléphone. Ton abonnement est lié à ton compte : connecte-toi et, si nécessaire, restaure tes achats.
 
-Avec « Copier la progression » dans les Réglages, tu peux copier tes résultats de leçons, tes auto-vérifications et tes parties de test sous forme de texte (JSON). La copie ne contient ni ta série ni ton objectif hebdomadaire. Cette version ne peut pas recharger la copie dans l’appli. « Réinitialiser la progression » dans les Réglages supprime de cet appareil ta progression dans les leçons, tes auto-vérifications, les parties de test réussies, tes points faibles en formation de l’oreille et les résumés de caméra de la leçon sur la position assise. Ta série et ton objectif hebdomadaire restent. Une réinitialisation est irréversible.
+Avec « Copier la progression » dans les Réglages, tu peux copier tes résultats de leçons, tes auto-vérifications et tes parties de test sous forme de texte (JSON). La copie ne contient ni ta série ni ton objectif hebdomadaire. Cette version ne peut pas recharger la copie dans l’appli. « Réinitialiser la progression » dans les Réglages supprime de cet appareil ta progression dans les leçons, tes auto-vérifications, les parties de test réussies, tes points faibles en formation de l’oreille, la mesure qui attend d’être rejouée, les résumés de caméra de la leçon sur la position assise et ta réponse à la question sur l’âge pour le chant. Ta série et ton objectif hebdomadaire restent. Une réinitialisation est irréversible.
 
 Sans compte, tu peux ouvrir l’appli et pratiquer les leçons gratuites hors ligne. Si tu es connecté à ton compte, l’appli s’ouvre aussi hors ligne, à condition d’avoir pu vérifier ce compte sur ce téléphone au cours des sept derniers jours. Ensuite, elle a besoin d’une connexion internet au démarrage ; sans connexion internet, elle propose « Réessayer » et « Continuer en tant qu’invité ». Continuer en tant qu’invité te déconnecte de ton compte sur ce téléphone. La progression de ce compte reste sur le téléphone et s’ouvre de nouveau quand tu te reconnectes à ce compte. Si la connexion internet se coupe pendant que l’appli est ouverte, ta leçon continue et tu restes connecté à ton compte. Les leçons payantes peuvent aussi rester ouvertes un certain temps. Ne compte pas sur les leçons payantes hors ligne. Si « Continuer en tant qu’invité » ne fait rien la première fois, touche-le encore une fois. Il faut une connexion internet pour se connecter à un compte, restaurer un achat et supprimer un compte.
 
