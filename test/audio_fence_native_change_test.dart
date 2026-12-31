@@ -4,6 +4,9 @@
 // iOS moves its audio context on every route change it hears of, also with
 // nothing open. A change between two steps of the app's fence blocked the whole
 // app on the "shutdown could not be confirmed" page.
+import 'dart:async';
+import 'dart:io';
+
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ostinato/app/audio/native_audio_arbiter_channel.dart';
@@ -17,8 +20,9 @@ final class _Native {
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
         .setMockMethodCallHandler(_method, _answer);
     addTearDown(() async {
-      held = false;
+      held = broken = false;
       routeChanges = 0;
+      ++revision; // what was held or lost is over: a new state
       if (lease.phase != PracticeAudioLeasePhase.idle) await lease.recover();
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
           .setMockMethodCallHandler(_method, null);
@@ -32,6 +36,9 @@ final class _Native {
 
   /// One route change right after the next fence's answer.
   bool changeAfterFence = false;
+
+  /// Every call after the bind fails.
+  bool broken = false;
 
   /// Something is still held: never all clear.
   bool held = false;
@@ -62,6 +69,9 @@ final class _Native {
   };
 
   Future<Object?> _answer(MethodCall call) async {
+    if (broken && call.method != 'bind') {
+      throw PlatformException(code: 'lost', message: 'not for the log');
+    }
     switch (call.method) {
       case 'bind':
         return {
@@ -109,8 +119,72 @@ final class _Native {
       lease.invalidateAndFence(PracticeAudioInvalidationReason.accountChange);
 }
 
+/// What [run] writes to the log.
+Future<List<String>> _log(Future<void> Function() run) async {
+  final lines = <String>[];
+  await runZoned(
+    run,
+    zoneSpecification: ZoneSpecification(
+      print: (_, _, _, line) => lines.add(line),
+    ),
+  );
+  return lines;
+}
+
+Future<PracticeAudioAcquireResult> _open(PracticeAudioLease lease) =>
+    lease.acquire(PracticeAudioSide.input, context: lease.captureContext());
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+
+  test('a block while audio opens says why, once', () async {
+    final native = _Native()..broken = true;
+    final lines = await _log(() async {
+      expect(
+        (await _open(native.lease)).status,
+        PracticeAudioAcquireStatus.blockedUnconfirmed,
+      );
+      expect(
+        (await _open(native.lease)).status,
+        PracticeAudioAcquireStatus.blockedUnconfirmed,
+      );
+    });
+    expect(lines, [
+      'practice audio: blocked: open: the first read failed, platform lost',
+    ]);
+  });
+
+  test('a block from a held resource says why, once', () async {
+    final native = _Native()..held = true;
+    final lines = await _log(() async {
+      await _open(native.lease);
+      await native.fence();
+    });
+    expect(lines, ['practice audio: blocked: open: not all clear before it']);
+  });
+
+  test('a fence that blocks says every cause in one line', () async {
+    final native = _Native()..held = true;
+    final lines = await _log(native.fence);
+    expect(lines, [
+      'practice audio: blocked: fence unconfirmed: '
+          'a fence left something held',
+    ]);
+  });
+
+  // A new place that blocks goes through `_block`, which takes a reason.
+  test('nothing sets the blocked state past the logging helpers', () {
+    int sets(String file, String phase) => RegExp(
+      '_phase\\s*=\\s*$phase\\.blockedUnconfirmed',
+    ).allMatches(File('lib/app/audio/$file').readAsStringSync()).length;
+    // _block and _blockLate
+    expect(sets('practice_audio_lease.dart', 'PracticeAudioLeasePhase'), 2);
+    // _block
+    expect(
+      sets('practice_video_session_owner.dart', 'PracticeVideoSessionPhase'),
+      1,
+    );
+  });
 
   test('a route change after the answer of a fence does not block', () async {
     final native = _Native()..changeAfterFence = true;

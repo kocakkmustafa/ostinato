@@ -1,6 +1,8 @@
 import 'dart:async';
 import 'dart:math';
 
+import 'package:flutter/services.dart' show PlatformException;
+
 import 'native_audio_state.dart';
 
 export 'native_audio_state.dart'
@@ -138,6 +140,23 @@ abstract interface class PracticeVideoExactAckPort {
 
 typedef PracticeVideoFenceSettler =
     Future<NativeAllAudioState> Function(NativeAllAudioState fenceReceipt);
+
+/// The log of a debug build says why audio was blocked or unconfirmed: the page
+/// a person sees and the test that fails name no cause. Nothing personal: fixed
+/// words, and of an error only its type or its code.
+void noteAudioBlock(String why) {
+  assert(() {
+    // ignore: avoid_print
+    print('practice audio: blocked: $why');
+    return true;
+  }());
+}
+
+String audioErrorKind(Object error) => switch (error) {
+  PlatformException() => 'platform ${error.code}',
+  NativeAudioProtocolException() => error.message,
+  _ => '${error.runtimeType}',
+};
 
 /// Reserves a side synchronously before its first asynchronous platform call.
 /// Unknown release remains sticky until [recover] is explicitly requested. A
@@ -335,8 +354,8 @@ final class PracticeAudioLease {
     unawaited(
       _acquireReserved(side, generation, assetId).then<void>(
         completion.complete,
-        onError: (Object _, StackTrace _) {
-          _block();
+        onError: (Object error, StackTrace _) {
+          _block('open: ${audioErrorKind(error)}');
           completion.complete(
             const PracticeAudioAcquireResult._(
               PracticeAudioAcquireStatus.blockedUnconfirmed,
@@ -367,14 +386,15 @@ final class PracticeAudioLease {
       if (closing) preflight = await _settleClosing(preflight);
       _lastNativeState = preflight;
       if (!preflight.allClear) {
-        closing ? _blockAfter(preflight) : _block();
+        const why = 'open: not all clear before it';
+        closing ? _blockAfter(preflight, why) : _block(why);
         return const PracticeAudioAcquireResult._(
           PracticeAudioAcquireStatus.blockedUnconfirmed,
           null,
         );
       }
-    } on Object {
-      _block();
+    } on Object catch (error) {
+      _block('open: the first read failed, ${audioErrorKind(error)}');
       return const PracticeAudioAcquireResult._(
         PracticeAudioAcquireStatus.blockedUnconfirmed,
         null,
@@ -403,7 +423,7 @@ final class PracticeAudioLease {
           permit.engineGeneration != preflight.engineGeneration ||
           permit.contextGeneration != preflight.contextGeneration ||
           permit.stateRevision <= preflight.stateRevision) {
-        _block();
+        _block('open: the reservation does not match');
         return const PracticeAudioAcquireResult._(
           PracticeAudioAcquireStatus.blockedUnconfirmed,
           null,
@@ -436,7 +456,7 @@ final class PracticeAudioLease {
             playing.contextGeneration != permit.contextGeneration ||
             playing.side != PracticeAudioSide.output ||
             playing.stateRevision <= permit.stateRevision) {
-          _block();
+          _block('open: the output receipt does not match');
           return const PracticeAudioAcquireResult._(
             PracticeAudioAcquireStatus.blockedUnconfirmed,
             null,
@@ -447,7 +467,7 @@ final class PracticeAudioLease {
     } on TimeoutException {
       // The native operation may still allocate hardware after this reply. Do
       // not race it with close or reset; explicit recovery waits for settling.
-      _block();
+      _block('open: no native answer in time');
       return const PracticeAudioAcquireResult._(
         PracticeAudioAcquireStatus.blockedUnconfirmed,
         null,
@@ -615,7 +635,7 @@ final class PracticeAudioLease {
       ).then<void>(
         completion.complete,
         onError: (Object error, StackTrace _) {
-          _block('the fence failed: $error');
+          _block('the fence failed, ${audioErrorKind(error)}');
           _fencingActive = false;
           completion.complete(PracticeAudioReleaseStatus.blockedUnconfirmed);
         },
@@ -666,10 +686,16 @@ final class PracticeAudioLease {
 
   /// Blocks because of [state]: until native has closed when it still works on
   /// it, for good otherwise.
-  void _blockAfter(NativeAllAudioState state, {bool retry = false}) =>
-      _stillClosing(state, retry: retry) ? _blockLate(retry: retry) : _block();
+  void _blockAfter(
+    NativeAllAudioState state,
+    String why, {
+    bool retry = false,
+  }) => _stillClosing(state, retry: retry)
+      ? _blockLate('$why, native still closes', retry: retry)
+      : _block(why);
 
-  void _blockLate({bool retry = false}) {
+  void _blockLate(String why, {bool retry = false}) {
+    if (_lateClose == null) noteAudioBlock(why);
     _phase = PracticeAudioLeasePhase.blockedUnconfirmed;
     if (_lateClose != null) return;
     _lateRetry = retry;
@@ -702,24 +728,27 @@ final class PracticeAudioLease {
       }
     } on TimeoutException {
       return; // The next read waits for this reply.
-    } on Object {
-      if (!over()) _endLateClose(confirmed: false);
+    } on Object catch (error) {
+      if (!over()) _endLateClose('the read failed, ${audioErrorKind(error)}');
       return;
     }
     if (over()) return;
     final previous = _lastNativeState;
     if (previous != null && !_follows(fresh, previous)) {
-      return _endLateClose(confirmed: false);
+      return _endLateClose('the state belongs to another owner');
     }
     _lastNativeState = fresh;
     if (!_stillClosing(fresh, retry: _lateRetry)) {
-      _endLateClose(confirmed: fresh.allClear);
+      _endLateClose(fresh.allClear ? null : 'ended but not all clear');
     }
   }
 
-  void _endLateClose({required bool confirmed}) {
-    _block();
-    if (confirmed) {
+  /// [failure] is null when native has closed everything.
+  void _endLateClose(String? failure) {
+    if (failure != null) {
+      _block('late close: $failure');
+    } else {
+      _lateClose = null;
       ++_contextEpoch;
       ++_isolateEpoch;
       ++_generation;
@@ -737,6 +766,7 @@ final class PracticeAudioLease {
     // Late only: every close behind this fence is one native still works on.
     var late = wasBlocked && _lateClose != null;
     var mustRemainBlocked = wasBlocked && !late;
+    final causes = <String>{};
     try {
       // Native closeAll validates its exact permit and old context. A context
       // event must fence immediately, even when that close later times out;
@@ -755,16 +785,15 @@ final class PracticeAudioLease {
             // exact video owner may turn a pending video close into a clear.
             if (_stillClosing(receipt)) {
               late = true;
-              _note('a close is still running after the fence');
             } else {
               mustRemainBlocked = true;
-              _note('a fence left something held');
+              causes.add('a fence left something held');
             }
             continue;
           }
           if (videoPending && videoSettler == null) {
             mustRemainBlocked = true;
-            _note('a video close has no owner');
+            causes.add('a video close has no owner');
             continue;
           }
           if (videoSettler != null) {
@@ -780,7 +809,7 @@ final class PracticeAudioLease {
                 (videoPending &&
                     settled.stateRevision <= receipt.stateRevision)) {
               mustRemainBlocked = true;
-              _note('the video close was not confirmed');
+              causes.add('the video close was not confirmed');
               continue;
             }
           }
@@ -795,7 +824,7 @@ final class PracticeAudioLease {
                   (fresh.contextGeneration != receipt.contextGeneration ||
                       fresh.stateRevision <= receipt.stateRevision))) {
             mustRemainBlocked = true;
-            _note('the state read after a fence is not all clear');
+            causes.add('the state read after a fence is not all clear');
           }
         }
       }
@@ -821,20 +850,20 @@ final class PracticeAudioLease {
               _lateClose == null) ||
           (_nativePending != 0 && !late)) {
         _block(
-          'fence unconfirmed (held: $mustRemainBlocked, '
-          'native calls pending: $_nativePending)',
+          'fence unconfirmed: ${causes.isEmpty ? 'an earlier or native '
+                    'call did not end' : causes.join(', ')}',
         );
         return PracticeAudioReleaseStatus.blockedUnconfirmed;
       }
       if (late || _phase == PracticeAudioLeasePhase.blockedUnconfirmed) {
-        _blockLate();
+        _blockLate('a close is still running after the fence');
         return PracticeAudioReleaseStatus.blockedUnconfirmed;
       }
       _fencingActive = false;
       _idle();
       return PracticeAudioReleaseStatus.confirmedClosed;
     } on Object catch (error) {
-      _block('the fence failed: $error');
+      _block('the fence failed, ${audioErrorKind(error)}');
       return PracticeAudioReleaseStatus.blockedUnconfirmed;
     } finally {
       _fencingActive = false;
@@ -907,8 +936,8 @@ final class PracticeAudioLease {
               ? PracticeAudioReleaseStatus.confirmedClosed
               : PracticeAudioReleaseStatus.blockedUnconfirmed,
         ),
-        onError: (Object _, StackTrace _) {
-          _block();
+        onError: (Object error, StackTrace _) {
+          _block('close: ${audioErrorKind(error)}');
           completion.complete(PracticeAudioReleaseStatus.blockedUnconfirmed);
         },
       ),
@@ -985,7 +1014,7 @@ final class PracticeAudioLease {
                 before.engineGeneration != previous.engineGeneration ||
                 before.contextGeneration < previous.contextGeneration ||
                 before.stateRevision < previous.stateRevision)) {
-          _block();
+          _block('retry: the state belongs to another owner');
           return false;
         }
         _lastNativeState = before;
@@ -999,13 +1028,13 @@ final class PracticeAudioLease {
         }
         _lastNativeState = receipt;
         if (!receipt.allClear) {
-          _blockAfter(receipt, retry: true);
+          _blockAfter(receipt, 'retry: not all clear', retry: true);
           return false;
         }
       } else {
         final permit = _permit;
         if (permit == null) {
-          _block();
+          _block('close: no permit to close');
           return false;
         }
         // Output stops on a native worker, so its close receipt may still be
@@ -1021,22 +1050,22 @@ final class PracticeAudioLease {
         if (receipt.ownerToken != permit.ownerToken ||
             receipt.engineGeneration != permit.engineGeneration ||
             receipt.stateRevision <= permit.stateRevision) {
-          _block();
+          _block('close: the receipt does not match');
           return false;
         }
         if (!receipt.allClear) {
-          _blockAfter(receipt);
+          _blockAfter(receipt, 'close: not all clear');
           return false;
         }
       }
       final finalState = await _native(_port.readAllAudioState);
       _lastNativeState = finalState;
       if (!finalState.allClear) {
-        _block();
+        _block('close: the last read is not all clear');
         return false;
       }
-    } on Object {
-      _block();
+    } on Object catch (error) {
+      _block('close: ${audioErrorKind(error)}');
       return false;
     }
     _idle();
@@ -1070,18 +1099,13 @@ final class PracticeAudioLease {
     if (identical(_isolateOwner, this)) _isolateOwner = null;
   }
 
-  /// The log of a debug build says why audio was blocked (no personal data):
-  /// the page a person sees and the test that fails name no cause.
-  void _note(String why) {
-    assert(() {
-      // ignore: avoid_print
-      print('practice audio: $why');
-      return true;
-    }());
-  }
-
-  void _block([String? why]) {
-    if (why != null) _note('blocked: $why');
+  /// The only two places that block, so that none is silent. A line is written
+  /// when the block begins, and when a late one turns out to be for good.
+  void _block(String why) {
+    if (_phase != PracticeAudioLeasePhase.blockedUnconfirmed ||
+        _lateClose != null) {
+      noteAudioBlock(why);
+    }
     _phase = PracticeAudioLeasePhase.blockedUnconfirmed;
     _lateClose = null;
   }
