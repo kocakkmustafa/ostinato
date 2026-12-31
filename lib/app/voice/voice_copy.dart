@@ -161,6 +161,28 @@ abstract final class VoiceCopy {
     '{v0} of {v1} sung notes matched.',
     'Söylenen {v1} notanın {v0} tanesi tuttu.',
   );
+  static const UiCopy measuredMatched = (
+    '{v0} of {v1} measured notes matched.',
+    'Ölçülen {v1} notanın {v0} tanesi tuttu.',
+  );
+  static const UiCopy notMeasured = (
+    'Not measured: {v0}. The app cannot judge these notes. Mark the ones you sang well.',
+    'Ölçülmedi: {v0}. Uygulama bu notaları değerlendiremiyor. İyi söylediklerini sen işaretle.',
+  );
+  static const UiCopy notMeasuredShort = (
+    'Not measured: {v0}.',
+    'Ölçülmedi: {v0}.',
+  );
+  static const UiCopy markNote = (
+    'Note {v0}, not measured: I sang it well',
+    '{v0}. nota, ölçülmedi: iyi söyledim',
+  );
+  static const UiCopy markAll = ('Mark all', 'Hepsini işaretle');
+  static const UiCopy unmarkAll = ('Clear all marks', 'İşaretleri kaldır');
+  static const UiCopy ownMarks = (
+    'Marked by you: {v0} of {v1}. This is your own word, not a measurement.',
+    'Senin işaretin: {v1} notanın {v0} tanesi. Bu senin beyanın, ölçüm değil.',
+  );
   static const UiCopy passed = (
     'That matches the goal of this lesson.',
     'Bu, dersin hedefini tutuyor.',
@@ -308,6 +330,13 @@ abstract final class VoiceCopy {
   );
 
   static const List<UiCopy> all = [
+    measuredMatched,
+    notMeasured,
+    notMeasuredShort,
+    markNote,
+    markAll,
+    unmarkAll,
+    ownMarks,
     section,
     open,
     safetyV1,

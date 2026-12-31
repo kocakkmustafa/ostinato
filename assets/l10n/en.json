@@ -12744,6 +12744,16 @@
 "595926e4a95965e2":"Every task is moved into your personal key and compared in your own octave. No note outside your comfortable range is asked for. If anything feels uncomfortable, stop. The part you are singing ends without a result; passed parts are kept, and you can come back another day.",
 "8ed393be71a579b3":"The tune covers more than an octave, from low 5 to ♭7. The app places it in your comfortable range. If a note or a phrase goes too high, leave it out. Bars 9 and 13 are the highest; you can also sing just that bar an octave lower.",
 "9f937325bb534af7":"Your highest note is ti. Sing it lightly. If ti, la or any other note is not comfortable, leave it out and come back in on the next easy note.",
-"c38b9f339b95a5c2":"First sing the root, third and fifth of all 8 chords alone on 'la', about two seconds each, with a rest after each chord; the app checks them. Then sing them while the app plays the chords: when a chord starts, sing its three notes, then rest until the next chord starts. Compare by ear. Sing in your own octave."
+"c38b9f339b95a5c2":"First sing the root, third and fifth of all 8 chords alone on 'la', about two seconds each, with a rest after each chord; the app checks them. Then sing them while the app plays the chords: when a chord starts, sing its three notes, then rest until the next chord starts. Compare by ear. Sing in your own octave.",
+"caf9114f86668d4a":"{v0} of {v1} measured notes matched.",
+"e762b78cdccf4e84":"Not measured: {v0}. The app cannot judge these notes. Mark the ones you sang well.",
+"77a80a42a5f354e1":"Not measured: {v0}.",
+"53889867c16ab67d":"Note {v0}, not measured: I sang it well",
+"f89976c51cb9bcec":"Mark all",
+"80c75a10af09049b":"Clear all marks",
+"067405da3205b5ca":"Marked by you: {v0} of {v1}. This is your own word, not a measurement.",
+"55ee2e38d90bd840":"Mark the notes you sang well. The part is kept once enough are marked.",
+"d4bb933dcbb5528e":"Done on your own word and kept",
+"4a479f9be51c7ac8":"All parts are done."
 }
 }
