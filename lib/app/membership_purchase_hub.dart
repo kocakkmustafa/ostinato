@@ -194,8 +194,10 @@ class MembershipPurchaseHub {
   /// A "canceled" or "failed" without it answers the purchase that waited.
   String? _startedFor;
 
-  /// Those the store named since it was asked last.
-  final Set<String> _namedWaiting = {};
+  /// When the store last named a waiting purchase of an account, counted in
+  /// [_namings] and not in time.
+  final Map<String, int> _namedWaiting = {};
+  int _namings = 0;
 
   /// Settled by the server, but the store did not take the "finished": told
   /// again by [catchUp]. Nothing is open for the person.
@@ -411,6 +413,8 @@ class MembershipPurchaseHub {
   /// a deleted account by it.
   Future<void> catchUp({bool force = false}) async {
     if (_disposed) return;
+    // What the store says from here on is as new as its answer below.
+    final since = _namings;
     await sendKept();
     await _sendRest();
     if (!asksStoreForUnfinished || _disposed) return;
@@ -424,7 +428,7 @@ class MembershipPurchaseHub {
       var forced = force;
       do {
         _askStoreAgain = false;
-        await _askStore(force: forced);
+        await _askStore(force: forced, since: since);
         forced = true;
       } while (_askStoreAgain && !_disposed);
     } finally {
@@ -432,7 +436,9 @@ class MembershipPurchaseHub {
     }
   }
 
-  Future<void> _askStore({required bool force}) async {
+  /// [since]: a waiting purchase that was named after this count still waits,
+  /// also when the answer does not name it again.
+  Future<void> _askStore({required bool force, required int since}) async {
     final userId = account.currentUser?.id;
     if (userId == null) return;
     await recallPending();
@@ -451,7 +457,6 @@ class MembershipPurchaseHub {
       if (_disposed || account.currentUser?.id != userId) return;
     }
     _storeAskedAt[userId] = _now();
-    _namedWaiting.remove(userId);
     try {
       await store.restore().timeout(_Finish._limit);
     } on Object {
@@ -465,10 +470,11 @@ class MembershipPurchaseHub {
     for (var turn = 0; turn < 10; turn++) {
       await null;
     }
+    // Nobody listened for this account until the end: that is no answer.
+    if (_disposed || account.currentUser?.id != userId) return;
     if (waits &&
-        !_namedWaiting.contains(userId) &&
+        (_namedWaiting[userId] ?? 0) <= since &&
         _setPending(userId, false)) {
-      if (account.currentUser?.id != userId) return;
       // An open page looks at [purchasePending] again.
       _emit(
         const MembershipPurchaseOutcome(
@@ -555,7 +561,7 @@ class MembershipPurchaseHub {
         update.kind != StorePurchaseKind.restored) {
       if (update.kind == StorePurchaseKind.pending && userId != null) {
         _setPending(userId, true);
-        _namedWaiting.add(userId);
+        _namedWaiting[userId] = ++_namings;
       }
       if (update.kind != StorePurchaseKind.pending) {
         _choseFor = null;
