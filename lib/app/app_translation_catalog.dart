@@ -144,6 +144,24 @@ final class AppTranslations {
   /// lazily when a course opens; null for fixtures that never open one.
   final Map<String, Object>? courseMessages;
 
+  /// The package carries the first signs of an id (`tool/l10n_compact`), the
+  /// files of the repository the whole one: both are found.
+  static const _packedIdLength = 12;
+  static String _packed(String id) => id.substring(0, _packedIdLength);
+  static Object? _find(Map<String, Object>? messages, String id) =>
+      messages?[id] ?? messages?[_packed(id)];
+
+  /// The ids with a contract of their own, by their packed form. Every plural
+  /// has a placeholder (`test/l10n_packed_catalog_test.dart`).
+  static final Map<String, String> _contractIds = {
+    for (final id in appMessagePlaceholders.keys) _packed(id): id,
+  };
+  static Iterable<MapEntry<String, dynamic>> _wholeIds(
+    Map<String, dynamic> messages,
+  ) => messages.entries.map(
+    (e) => MapEntry(_contractIds[e.key] ?? e.key, e.value),
+  );
+
   factory AppTranslations.fromJson(Locale locale, Object? value) {
     if (value is! Map<String, dynamic> ||
         value['schemaVersion'] != 1 ||
@@ -152,7 +170,7 @@ final class AppTranslations {
       throw const FormatException('Invalid app translation catalog');
     }
     final messages = <String, Object>{};
-    for (final entry in (value['messages'] as Map<String, dynamic>).entries) {
+    for (final entry in _wholeIds(value['messages'])) {
       final message = entry.value;
       if (message is String &&
           message.trim().isNotEmpty &&
@@ -195,7 +213,7 @@ final class AppTranslations {
   }) {
     final tag = canonicalLanguageTag(locale);
     final id = appMessageId(english, turkish);
-    final translated = messages[id] ?? courseMessages?[id];
+    final translated = _find(messages, id) ?? _find(courseMessages, id);
     var template = tag == 'tr' ? turkish : english;
     if (pluralCount == 1) {
       template =
