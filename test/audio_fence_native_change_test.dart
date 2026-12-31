@@ -12,6 +12,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ostinato/app/audio/native_audio_arbiter_channel.dart';
 import 'package:ostinato/app/audio/practice_audio_lease.dart';
 
+import 'support/fake_practice_audio_port.dart';
+
 const _method = MethodChannel('com.yulalab.ostinato/practice_audio_v1');
 
 /// The idle native owner of ios/Runner/PracticeAudioArbiter.swift.
@@ -20,7 +22,7 @@ final class _Native {
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
         .setMockMethodCallHandler(_method, _answer);
     addTearDown(() async {
-      held = broken = false;
+      held = broken = staleOwner = false;
       routeChanges = 0;
       ++revision; // what was held or lost is over: a new state
       if (lease.phase != PracticeAudioLeasePhase.idle) await lease.recover();
@@ -39,6 +41,9 @@ final class _Native {
 
   /// Every call after the bind fails.
   bool broken = false;
+
+  /// The Activity behind the channel was replaced.
+  bool staleOwner = false;
 
   /// Something is still held: never all clear.
   bool held = false;
@@ -91,6 +96,7 @@ final class _Native {
         return {'status': held ? 'blocked' : 'closed', 'snapshot': _state};
       case 'fenceContext':
         ++fences;
+        if (staleOwner) throw PlatformException(code: 'stale_audio_owner');
         if (routeChanges > 0) {
           --routeChanges;
           routeChange();
@@ -117,6 +123,58 @@ final class _Native {
 
   Future<PracticeAudioReleaseStatus> fence() =>
       lease.invalidateAndFence(PracticeAudioInvalidationReason.accountChange);
+}
+
+/// The fake port with one answer that does not fit.
+final class _Odd implements PracticeAudioLeasePort {
+  final fake = FakePracticeAudioPort();
+
+  /// The output starts without moving the native state on.
+  bool silentOutput = false;
+
+  /// The close answers with the state from before the reservation.
+  NativeAllAudioState? oldReceipt;
+
+  /// From this read of the state on, something is held again.
+  int? heldAfter;
+
+  late final lease = PracticeAudioLease(port: this);
+
+  Future<NativeAllAudioState> _judged(
+    Future<NativeAllAudioState> Function() answer,
+  ) {
+    final left = heldAfter;
+    if (left != null) {
+      heldAfter = left - 1;
+      fake.clear = () async => left > 0;
+    }
+    return answer();
+  }
+
+  @override
+  Future<NativeAllAudioState> readAllAudioState() =>
+      _judged(() => fake.readAllAudioState());
+  @override
+  Future<NativeAudioPermit> reserve(PracticeAudioSide side, String leaseId) =>
+      fake.reserve(side, leaseId);
+  @override
+  Future<NativeAudioPermit> startOutput(
+    NativeAudioPermit permit,
+    String assetId,
+  ) async => silentOutput ? permit : await fake.startOutput(permit, assetId);
+  @override
+  Future<NativeAllAudioState> closeAll(
+    NativeAudioPermit permit,
+    NativeAudioCloseReason reason,
+  ) async => oldReceipt ?? await _judged(() => fake.closeAll(permit, reason));
+  @override
+  Future<NativeAllAudioState> fenceContext(NativeAudioContextReason reason) =>
+      _judged(() => fake.fenceContext(reason));
+  @override
+  Future<NativeAllAudioState> recoverAll(int expectedStateRevision) =>
+      fake.recoverAll(expectedStateRevision);
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }
 
 /// What [run] writes to the log.
@@ -170,6 +228,81 @@ void main() {
       'practice audio: blocked: fence unconfirmed: '
           'a fence left something held',
     ]);
+  });
+
+  test('a replaced audio owner behind a fence says why', () async {
+    final native = _Native();
+    expect(await native.fence(), PracticeAudioReleaseStatus.confirmedClosed);
+    native.staleOwner = true;
+    final lines = await _log(native.fence);
+    expect(lines, [
+      'practice audio: blocked: the fence failed, platform stale_audio_owner',
+    ]);
+    native.staleOwner = false;
+  });
+
+  test('an output receipt that does not fit says why', () async {
+    final odd = _Odd()..silentOutput = true;
+    final lines = await _log(
+      () => odd.lease.acquire(
+        PracticeAudioSide.output,
+        context: odd.lease.captureContext(),
+        assetId: 'clip',
+      ),
+    );
+    expect(lines, [
+      'practice audio: blocked: open: the output receipt does not match',
+    ]);
+    odd.silentOutput = false;
+    await odd.lease.recover();
+    expect(odd.lease.phase, PracticeAudioLeasePhase.idle);
+  });
+
+  for (final (name, spoil, line)
+      in <(String, void Function(_Odd, NativeAllAudioState), String)>[
+        (
+          'an old close receipt',
+          (odd, before) => odd.oldReceipt = before,
+          'close: the receipt does not match',
+        ),
+        (
+          'something held after the close',
+          (odd, _) => odd.heldAfter = 1,
+          'close: the last read is not all clear',
+        ),
+      ]) {
+    test('$name says why', () async {
+      final odd = _Odd();
+      // The receipt to repeat is read before the input is opened.
+      final before = await odd.fake.readAllAudioState();
+      final ticket = (await _open(odd.lease)).ticket!;
+      spoil(odd, before);
+      final lines = await _log(() => odd.lease.release(ticket));
+      expect(lines, ['practice audio: blocked: $line']);
+      odd
+        ..oldReceipt = null
+        ..heldAfter = null
+        ..fake.clear = null;
+      await odd.lease.recover();
+      expect(odd.lease.phase, PracticeAudioLeasePhase.idle);
+    });
+  }
+
+  test('something held after a clean fence says why', () async {
+    final odd = _Odd()..heldAfter = 1;
+    final lines = await _log(
+      () => odd.lease.invalidateAndFence(
+        PracticeAudioInvalidationReason.routeChange,
+      ),
+    );
+    expect(lines, [
+      'practice audio: blocked: fence unconfirmed: '
+          'the state read after a fence is not all clear',
+    ]);
+    odd
+      ..heldAfter = null
+      ..fake.clear = null;
+    await odd.lease.recover();
   });
 
   // A new place that blocks goes through `_block`, which takes a reason.
