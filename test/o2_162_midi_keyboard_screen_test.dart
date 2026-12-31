@@ -359,19 +359,22 @@ void main() {
       expect(_key('settings-midi-keyboard'), findsNothing);
     });
 
-    testWidgets('the row opens the page, with the way to a Bluetooth keyboard', (t) async {
-      await settings(t, available: true);
-      await t.ensureVisible(_key('settings-midi-keyboard'));
-      await t.pump();
-      await t.tap(_key('settings-midi-keyboard'));
-      await t.pump();
-      await t.pump(const Duration(seconds: 1));
-      expect(find.byType(MidiKeyboardScreen), findsOneWidget);
-      expect(_key('midi-bluetooth-connect'), findsOneWidget);
-      await t.tap(find.text('‹').last);
-      await t.pump();
-      await t.pump(const Duration(seconds: 1));
-      expect(find.byType(MidiKeyboardScreen), findsNothing);
-    });
+    testWidgets(
+      'the row opens the page, with the way to a Bluetooth keyboard',
+      (t) async {
+        await settings(t, available: true);
+        await t.ensureVisible(_key('settings-midi-keyboard'));
+        await t.pump();
+        await t.tap(_key('settings-midi-keyboard'));
+        await t.pump();
+        await t.pump(const Duration(seconds: 1));
+        expect(find.byType(MidiKeyboardScreen), findsOneWidget);
+        expect(_key('midi-bluetooth-connect'), findsOneWidget);
+        await t.tap(find.text('‹').last);
+        await t.pump();
+        await t.pump(const Duration(seconds: 1));
+        expect(find.byType(MidiKeyboardScreen), findsNothing);
+      },
+    );
   });
 }

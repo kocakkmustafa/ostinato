@@ -151,11 +151,16 @@ final class AppTranslations {
   static Object? _find(Map<String, Object>? messages, String id) =>
       messages?[id] ?? messages?[_packed(id)];
 
-  /// The ids with a contract of their own, by their packed form.
+  /// The ids with a contract of their own, by their packed form. Every plural
+  /// has a placeholder (`test/l10n_packed_catalog_test.dart`).
   static final Map<String, String> _contractIds = {
     for (final id in appMessagePlaceholders.keys) _packed(id): id,
-    for (final id in appMessagePluralSources.keys) _packed(id): id,
   };
+  static Iterable<MapEntry<String, dynamic>> _wholeIds(
+    Map<String, dynamic> messages,
+  ) => messages.entries.map(
+    (e) => MapEntry(_contractIds[e.key] ?? e.key, e.value),
+  );
 
   factory AppTranslations.fromJson(Locale locale, Object? value) {
     if (value is! Map<String, dynamic> ||
@@ -165,27 +170,26 @@ final class AppTranslations {
       throw const FormatException('Invalid app translation catalog');
     }
     final messages = <String, Object>{};
-    for (final MapEntry(key: packed, value: message)
-        in (value['messages'] as Map<String, dynamic>).entries) {
-      final id = _contractIds[packed] ?? packed;
+    for (final entry in _wholeIds(value['messages'])) {
+      final message = entry.value;
       if (message is String &&
           message.trim().isNotEmpty &&
-          !appMessagePluralSources.containsKey(id)) {
-        messages[id] = message;
+          !appMessagePluralSources.containsKey(entry.key)) {
+        messages[entry.key] = message;
       } else if (message is Map<String, dynamic> &&
           message['other'] is String &&
           message.values.every((v) => v is String && v.trim().isNotEmpty) &&
           message.keys.every(
             const {'zero', 'one', 'two', 'few', 'many', 'other'}.contains,
           )) {
-        messages[id] = Map<String, String>.unmodifiable(
+        messages[entry.key] = Map<String, String>.unmodifiable(
           message.cast<String, String>(),
         );
       } else {
         throw const FormatException('Invalid translated message');
       }
       final expected =
-          appMessagePlaceholders[id] ?? const <String, int>{};
+          appMessagePlaceholders[entry.key] ?? const <String, int>{};
       final templates = message is String
           ? [message]
           : (message as Map<String, dynamic>).values.cast<String>();

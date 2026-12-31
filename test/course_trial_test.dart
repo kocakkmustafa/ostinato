@@ -119,7 +119,10 @@ void main() {
       ).load(const Locale('de'));
       expect(disk.asked, contains('assets/l10n/de.ear.json'));
       // No course is closed today: `new` has no file and no words.
-      expect(disk.asked.contains('assets/l10n/de.new.json'), courses.isNotEmpty);
+      expect(
+        disk.asked.contains('assets/l10n/de.new.json'),
+        courses.isNotEmpty,
+      );
       for (final course in ['voc', 'pno']) {
         final file = 'assets/l10n/de.$course.json';
         final own = jsonDecode(File(file).readAsStringSync()) as Map;

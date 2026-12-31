@@ -55,7 +55,12 @@ void main() {
   test(
     'packaged directories are exactly gtr, ear, voc and pno, in reviewed order',
     () {
-      expect(generator.packagedContentDirectories, <String>[_gtr, _ear, _voc, _pno]);
+      expect(generator.packagedContentDirectories, <String>[
+        _gtr,
+        _ear,
+        _voc,
+        _pno,
+      ]);
     },
   );
 
@@ -78,7 +83,11 @@ void main() {
       };
       final courses = generator.courseIntegrityAssets.values.toSet();
       final packaged = members.difference(courses);
-      expect(onDisk, isNotEmpty, reason: 'gtr + ear + voc + pno paketlenen dosyalar');
+      expect(
+        onDisk,
+        isNotEmpty,
+        reason: 'gtr + ear + voc + pno paketlenen dosyalar',
+      );
       // Küme eşitliği (sayı sabiti yok: içerik değişince yalnız manifest
       // tazelenir): diskte olup manifestte olmayan da, manifestte olup
       // diskten silinen de kırmızıdır.

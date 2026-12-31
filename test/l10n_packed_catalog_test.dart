@@ -45,6 +45,11 @@ void main() {
     expect({
       for (final id in ids) id.substring(0, packedIdLength),
     }, hasLength(ids.length));
+    // The loader finds whole plural ids among the ones with a placeholder.
+    expect(
+      appMessagePlaceholders.keys,
+      containsAll(appMessagePluralSources.keys),
+    );
   });
 
   for (final tag in supportedLanguageTags) {
