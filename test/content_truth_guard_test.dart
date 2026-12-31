@@ -23,7 +23,7 @@ import 'package:ostinato/app/test_flow/test_flow_store.dart';
 
 typedef Raw = Map<String, Object?>;
 
-const _courses = ['gtr', 'ear', 'voc'];
+const _courses = ['gtr', 'ear', 'voc', 'pno'];
 
 /// The level tests of the voice course. Their parts run on the voice screens
 /// (`VoiceTestPart`, `test/voice_parts_test.dart`), not as `sections`.
@@ -114,7 +114,7 @@ spec = importlib.util.spec_from_file_location('cp', 'tool/count_practicable.py')
 cp = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(cp)
 ids = []
-for c in ('gtr', 'ear', 'voc'):
+for c in ('gtr', 'ear', 'voc', 'pno'):
     for f in sorted(pathlib.Path('content/v1', c).glob('*.json')):
         d = json.loads(f.read_text('utf-8'))
         if cp.is_practicable(d):

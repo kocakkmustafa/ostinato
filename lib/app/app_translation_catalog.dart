@@ -144,6 +144,19 @@ final class AppTranslations {
   /// lazily when a course opens; null for fixtures that never open one.
   final Map<String, Object>? courseMessages;
 
+  /// The package carries the first signs of an id (`tool/l10n_compact`), the
+  /// files of the repository the whole one: both are found.
+  static const _packedIdLength = 12;
+  static String _packed(String id) => id.substring(0, _packedIdLength);
+  static Object? _find(Map<String, Object>? messages, String id) =>
+      messages?[id] ?? messages?[_packed(id)];
+
+  /// The ids with a contract of their own, by their packed form.
+  static final Map<String, String> _contractIds = {
+    for (final id in appMessagePlaceholders.keys) _packed(id): id,
+    for (final id in appMessagePluralSources.keys) _packed(id): id,
+  };
+
   factory AppTranslations.fromJson(Locale locale, Object? value) {
     if (value is! Map<String, dynamic> ||
         value['schemaVersion'] != 1 ||
@@ -152,26 +165,27 @@ final class AppTranslations {
       throw const FormatException('Invalid app translation catalog');
     }
     final messages = <String, Object>{};
-    for (final entry in (value['messages'] as Map<String, dynamic>).entries) {
-      final message = entry.value;
+    for (final MapEntry(key: packed, value: message)
+        in (value['messages'] as Map<String, dynamic>).entries) {
+      final id = _contractIds[packed] ?? packed;
       if (message is String &&
           message.trim().isNotEmpty &&
-          !appMessagePluralSources.containsKey(entry.key)) {
-        messages[entry.key] = message;
+          !appMessagePluralSources.containsKey(id)) {
+        messages[id] = message;
       } else if (message is Map<String, dynamic> &&
           message['other'] is String &&
           message.values.every((v) => v is String && v.trim().isNotEmpty) &&
           message.keys.every(
             const {'zero', 'one', 'two', 'few', 'many', 'other'}.contains,
           )) {
-        messages[entry.key] = Map<String, String>.unmodifiable(
+        messages[id] = Map<String, String>.unmodifiable(
           message.cast<String, String>(),
         );
       } else {
         throw const FormatException('Invalid translated message');
       }
       final expected =
-          appMessagePlaceholders[entry.key] ?? const <String, int>{};
+          appMessagePlaceholders[id] ?? const <String, int>{};
       final templates = message is String
           ? [message]
           : (message as Map<String, dynamic>).values.cast<String>();
@@ -195,7 +209,7 @@ final class AppTranslations {
   }) {
     final tag = canonicalLanguageTag(locale);
     final id = appMessageId(english, turkish);
-    final translated = messages[id] ?? courseMessages?[id];
+    final translated = _find(messages, id) ?? _find(courseMessages, id);
     var template = tag == 'tr' ? turkish : english;
     if (pluralCount == 1) {
       template =
@@ -277,7 +291,7 @@ final class AppTranslationsDelegate
   /// Courses with a packaged language file (`assets/l10n/<tag>.<course>.json`).
   /// Written by hand: the DSP layer reaches this file, so it must not read the
   /// release policy. `openings_test` is red while an opened course is missing.
-  static const shippedCourseCatalogs = {'gtr', 'ear', 'voc'};
+  static const shippedCourseCatalogs = {'gtr', 'ear', 'voc', 'pno'};
 
   /// More courses with words in the package. Only the entry file of the desk's
   /// trial build hands them in, before the app starts; no build flag is read
@@ -291,7 +305,7 @@ final class AppTranslationsDelegate
   /// (and for any loaded later). A missing or damaged file never throws: the
   /// course text falls back to the source language like a missing id.
   static Future<void> ensureCourse(String course, {AssetBundle? bundle}) {
-    // The files of a closed course (pno) are not packaged and not requested.
+    // The files of a closed course are not packaged and not requested.
     if (!shippedCourseCatalogs.contains(course)) return Future.value();
     final assets = bundle ?? rootBundle;
     final state = _stateOf(assets);

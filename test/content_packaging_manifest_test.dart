@@ -13,6 +13,7 @@ import '../tool/build_guitar_integrity_manifest.dart' as generator;
 const _gtr = 'content/v1/gtr';
 const _ear = 'content/v1/ear';
 const _voc = 'content/v1/voc';
+const _pno = 'content/v1/pno';
 
 Future<Directory> _root({bool pubspec = true}) async {
   final root = await Directory.systemTemp.createTemp('ostinato-packaging-');
@@ -24,12 +25,13 @@ Future<Directory> _root({bool pubspec = true}) async {
   await _write(root, '$_gtr/g2.json', '{"g":2}\n');
   await _write(root, '$_ear/e1.json', '{"e":1}\n');
   await _write(root, '$_voc/v1.json', '{"v":1}\n');
-  await _write(root, 'content/v1/pno/p1.json', '{"p":1}\n'); // paketsiz
+  await _write(root, '$_pno/p1.json', '{"p":1}\n');
+  await _write(root, 'content/v1/old/o1.json', '{"o":1}\n'); // paketsiz
   if (pubspec) {
     await _write(
       root,
       'pubspec.yaml',
-      'flutter:\n  assets:\n    - assets/l10n/\n    - $_gtr/\n    - $_ear/\n    - $_voc/\n    - assets/motion_content/manifest.json\n',
+      'flutter:\n  assets:\n    - assets/l10n/\n    - $_gtr/\n    - $_ear/\n    - $_voc/\n    - $_pno/\n    - assets/motion_content/manifest.json\n',
     );
   }
   return root;
@@ -51,9 +53,9 @@ Future<List<String>> _manifestPaths(Directory root) async {
 
 void main() {
   test(
-    'packaged directories are exactly gtr, ear and voc, in reviewed order',
+    'packaged directories are exactly gtr, ear, voc and pno, in reviewed order',
     () {
-      expect(generator.packagedContentDirectories, <String>[_gtr, _ear, _voc]);
+      expect(generator.packagedContentDirectories, <String>[_gtr, _ear, _voc, _pno]);
     },
   );
 
@@ -69,14 +71,14 @@ void main() {
         for (final asset in manifest['assets'] as List) asset['path'] as String,
       };
       final onDisk = <String>{
-        for (final dir in <String>[_gtr, _ear, _voc])
+        for (final dir in <String>[_gtr, _ear, _voc, _pno])
           for (final entity in Directory(dir).listSync())
             if (entity is File && !entity.path.endsWith('.DS_Store'))
               entity.path.replaceAll('\\', '/'),
       };
       final courses = generator.courseIntegrityAssets.values.toSet();
       final packaged = members.difference(courses);
-      expect(onDisk, isNotEmpty, reason: 'gtr + ear + voc paketlenen dosyalar');
+      expect(onDisk, isNotEmpty, reason: 'gtr + ear + voc + pno paketlenen dosyalar');
       // Küme eşitliği (sayı sabiti yok: içerik değişince yalnız manifest
       // tazelenir): diskte olup manifestte olmayan da, manifestte olup
       // diskten silinen de kırmızıdır.
@@ -89,11 +91,6 @@ void main() {
         packaged.difference(onDisk),
         isEmpty,
         reason: 'diskte olmayan dosya manifestte kalmış',
-      );
-      expect(
-        members.where((p) => p.startsWith('content/v1/pno')),
-        isEmpty,
-        reason: 'paketsiz pno manifestte olmamalı',
       );
     },
   );
@@ -113,12 +110,14 @@ void main() {
       '$_ear/e1.json',
       '$_gtr/g1.json',
       '$_gtr/g2.json',
+      '$_pno/p1.json',
       '$_voc/v1.json',
     ]);
     expect(packaged.map((a) => a['id']).toSet(), <String>{
       'pkg.content.v1.ear.e1.json',
       'pkg.content.v1.gtr.g1.json',
       'pkg.content.v1.gtr.g2.json',
+      'pkg.content.v1.pno.p1.json',
       'pkg.content.v1.voc.v1.json',
     });
   });
@@ -134,7 +133,7 @@ void main() {
     final paths = await _manifestPaths(root);
     expect(paths.where((p) => p.contains('/sub/')), isEmpty);
     expect(paths.where((p) => p.contains('.DS_Store')), isEmpty);
-    expect(paths.length, 1 + 4); // 1 yazılı kurs (gitar) + 4 paketli dosya
+    expect(paths.length, 1 + 5); // 1 yazılı kurs (gitar) + 5 paketli dosya
   });
 
   test(
@@ -165,16 +164,16 @@ void main() {
     'pubspec forms the check cannot read are problems, not silent passes',
     () async {
       for (final line in <String>[
-        '    - "content/v1/pno/"',
-        '    - path: content/v1/pno/',
-        '    - ./content/v1/pno/',
-        '  assets: [content/v1/pno/]',
+        '    - "content/v1/old/"',
+        '    - path: content/v1/old/',
+        '    - ./content/v1/old/',
+        '  assets: [content/v1/old/]',
       ]) {
         final root = await _root();
         await _write(
           root,
           'pubspec.yaml',
-          'flutter:\n  assets:\n    - $_gtr/\n    - $_ear/\n    - $_voc/\n$line\n',
+          'flutter:\n  assets:\n    - $_gtr/\n    - $_ear/\n    - $_voc/\n    - $_pno/\n$line\n',
         );
         final problems = await generator.pubspecContentProblems(root);
         expect(
@@ -191,13 +190,13 @@ void main() {
     await _write(
       root,
       'pubspec.yaml',
-      'flutter:\n  assets:\n    # content/v1/pno/ is not packaged\n    - $_gtr/\n    - $_ear/\n    - $_voc/\n',
+      'flutter:\n  assets:\n    # content/v1/old/ is not packaged\n    - $_gtr/\n    - $_ear/\n    - $_voc/\n    - $_pno/\n',
     );
     expect(await generator.pubspecContentProblems(root), isEmpty);
   });
 
   test(
-    'fixture: gtr, ear and voc files are members, unpackaged pno is not',
+    'fixture: gtr, ear, voc and pno files are members, an unpackaged folder is not',
     () async {
       final root = await _root();
       final paths = await _manifestPaths(root);
@@ -208,10 +207,11 @@ void main() {
           '$_gtr/g2.json',
           '$_ear/e1.json',
           '$_voc/v1.json',
+          '$_pno/p1.json',
         ]),
       );
-      expect(paths.where((p) => p.contains('/pno/')), isEmpty);
-      expect(paths.length, 1 + 4); // 1 yazılı kurs (gitar) + 4 paketli dosya
+      expect(paths.where((p) => p.contains('/old/')), isEmpty);
+      expect(paths.length, 1 + 5); // 1 yazılı kurs (gitar) + 5 paketli dosya
     },
   );
 
@@ -259,7 +259,7 @@ void main() {
       await _write(
         root,
         'pubspec.yaml',
-        'flutter:\n  assets:\n    - $_gtr/\n    - $_ear/\n    - $_voc/\n    - content/v1/new/\n',
+        'flutter:\n  assets:\n    - $_gtr/\n    - $_ear/\n    - $_voc/\n    - $_pno/\n    - content/v1/new/\n',
       );
       final problems = await generator.pubspecContentProblems(root);
       expect(problems.join('\n'), contains('content/v1/new/'));

@@ -82,7 +82,7 @@ const bool ostinatoAgeQuestionAtOpening = false;
 /// for it. False also leaves its pages out of a release build; tests and debug
 /// builds keep them. Not [ostinatoMidiKeyboardAvailable]: single notes are
 /// also played to the microphone, without any keyboard.
-const bool ostinatoPianoAvailable = false;
+const bool ostinatoPianoAvailable = true;
 const bool ostinatoPianoInBuild = ostinatoPianoAvailable || !kReleaseMode;
 
 /// O2-161: keyboard input by cable (`lib/app/midi/`, `MidiInput.swift`,
@@ -91,7 +91,7 @@ const bool ostinatoPianoInBuild = ostinatoPianoAvailable || !kReleaseMode;
 /// [ostinatoOpenInstruments]. Before this opens: a real cable and keyboard on
 /// both systems, and the piano screen that uses it (O2-164). Nothing is
 /// stored. Rollback: leave this false (or revert the PR).
-const bool ostinatoMidiKeyboardAvailable = false;
+const bool ostinatoMidiKeyboardAvailable = true;
 
 /// O2-162: keyboard input over Bluetooth, on top of
 /// [ostinatoMidiKeyboardAvailable]. While false no Bluetooth keyboard is read,
@@ -100,7 +100,7 @@ const bool ostinatoMidiKeyboardAvailable = false;
 /// `src/bluetoothMidi/AndroidManifest.xml` only when it is true. Before this
 /// opens: a real Bluetooth keyboard on both systems. Rollback: leave this
 /// false (or revert the PR).
-const bool ostinatoMidiBluetoothAvailable = false;
+const bool ostinatoMidiBluetoothAvailable = true;
 
 /// OST-007: while false the settings row for crash reports is hidden and the
 /// consent answers no, so nothing is asked and nothing is sent. The sender

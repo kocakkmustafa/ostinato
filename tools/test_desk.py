@@ -180,33 +180,41 @@ class PackageTest(unittest.TestCase):
 
     def test_the_lessons_of_the_real_pubspec(self):
         before = (ROOT / "pubspec.yaml").read_text(encoding="utf-8")
-        after = lessons.with_lessons(before)
-        languages = re.findall(r"- path: (assets/l10n/\S+)\.ear\.json\n", before)
+        # Every course is open: nothing is left to add.
+        self.assertEqual(lessons.with_lessons(before), before)
+        closed = self.without_courses(before)
+        after = lessons.with_lessons(closed)
+        languages = re.findall(r"- path: (assets/l10n/\S+)\.ear\.json\n", closed)
         self.assertEqual(len(languages), 12)
-        added = [f"    - content/v1/{c}/" for c in ("voc", "pno")]
-        added += [f"    - path: {x}.{c}.json" for x in languages for c in ("voc", "pno")]
+        added = [f"    - content/v1/{c}/" for c in lessons.COURSES]
+        added += [f"    - path: {x}.{c}.json" for x in languages for c in lessons.COURSES]
         for line in added:
             self.assertEqual(after.count(line + "\n"), 1, line)
             self.assertTrue((ROOT / line.split("- ")[1].removeprefix("path: ")).exists(), line)
-        left = after
-        for line in added:
-            tail = "" if line.endswith("/") else "\n      transformers:\n        - package: l10n_compact"
-            left = left.replace(line + tail + "\n", "")
-        self.assertEqual(left, before)
+        self.assertEqual(self.without_courses(after), closed)
         with self.assertRaises(ValueError):
             lessons.with_lessons(before.replace("content/v1/ear/", "content/v1/oor/"))
+
+    def without_courses(self, spec):
+        """The file as it was while both courses were closed."""
+        for c in lessons.COURSES:
+            self.assertIn(f"content/v1/{c}/", spec)
+            spec = spec.replace(f"    - content/v1/{c}/\n", "")
+            spec = re.sub(rf"    - path: assets/l10n/\S+\.{c}\.json\n      transformers:\n        - package: l10n_compact\n", "", spec)
+        return spec
 
     def test_the_pubspec_comes_back_after_a_failure(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
             file = root / "pubspec.yaml"
-            file.write_bytes((ROOT / "pubspec.yaml").read_bytes())
+            closed = self.without_courses((ROOT / "pubspec.yaml").read_text(encoding="utf-8")).encode()
+            file.write_bytes(closed)
             look = [sys.executable, "-c", "import sys; sys.exit(7 if 'content/v1/voc/' in open('pubspec.yaml').read() else 0)"]
             self.assertEqual(lessons.run(look, root), 7)
-            self.assertEqual(file.read_bytes(), (ROOT / "pubspec.yaml").read_bytes())
+            self.assertEqual(file.read_bytes(), closed)
             with self.assertRaises(FileNotFoundError):
                 lessons.run(["/no/such/tool"], root)
-            self.assertEqual(file.read_bytes(), (ROOT / "pubspec.yaml").read_bytes())
+            self.assertEqual(file.read_bytes(), closed)
 
     def test_the_pubspec_comes_back_when_the_terminal_closes(self):
         for signal_ in (signal.SIGTERM, signal.SIGHUP):
@@ -214,8 +222,9 @@ class PackageTest(unittest.TestCase):
                 root = Path(folder)
                 (root / "tool/desk").mkdir(parents=True)
                 shutil.copy(ROOT / "tool/desk/lessons.py", root / "tool/desk")
-                shutil.copy(ROOT / "pubspec.yaml", root)
                 file = root / "pubspec.yaml"
+                closed = self.without_courses((ROOT / "pubspec.yaml").read_text(encoding="utf-8")).encode()
+                file.write_bytes(closed)
                 p = subprocess.Popen([sys.executable, root / "tool/desk/lessons.py", "sleep", "5"], stderr=subprocess.DEVNULL)
                 until = time.time() + 20
                 while "content/v1/voc/" not in file.read_text() and time.time() < until:
@@ -224,7 +233,7 @@ class PackageTest(unittest.TestCase):
                 time.sleep(.3)
                 p.send_signal(signal_)
                 self.assertNotEqual(p.wait(20), 0)
-                self.assertEqual(file.read_bytes(), (ROOT / "pubspec.yaml").read_bytes())
+                self.assertEqual(file.read_bytes(), closed)
 
     def sources(self, root):
         for name in ("debug", "profile"):

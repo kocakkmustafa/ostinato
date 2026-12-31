@@ -10,11 +10,11 @@ void main() {
 
   test('every packaged assets/l10n file is packed through l10n_compact', () {
     // YENİ-13: files are listed one by one (no directory entry): 14 main
-    // catalogs + 12 gtr + 12 ear course files.
+    // catalogs + 12 course files each of gtr, ear, voc and pno.
     final entries = RegExp(
       r'- path: (assets/l10n/\S+\.json)\n(\s+transformers:\n\s+- package: l10n_compact\b)?',
     ).allMatches(pubspec).toList();
-    expect(entries.length, 38);
+    expect(entries.length, 14 + 12 * 4);
     for (final m in entries) {
       expect(m.group(2), isNotNull, reason: '${m.group(1)} has no transformer');
     }

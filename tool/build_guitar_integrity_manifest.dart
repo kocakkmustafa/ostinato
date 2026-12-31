@@ -12,8 +12,7 @@ const Map<String, String> courseIntegrityAssets = <String, String>{
 const String _manifestPath = 'assets/motion_content/manifest.json';
 
 /// Packaged `content/v1/` directories (OST-087, "packaged = manifested").
-/// Mirrors the `content/v1/...` entries of `pubspec.yaml`; `pno/`
-/// is not packaged and therefore not a member. Flutter bundles only the direct
+/// Mirrors the `content/v1/...` entries of `pubspec.yaml`. Flutter bundles only the direct
 /// files of a directory entry, so only direct files are listed here. Adding a
 /// directory needs BOTH this list and `pubspec.yaml`
 /// ([pubspecContentProblems] fails closed when they disagree).
@@ -21,6 +20,7 @@ const List<String> packagedContentDirectories = <String>[
   'content/v1/gtr',
   'content/v1/ear',
   'content/v1/voc',
+  'content/v1/pno',
 ];
 
 /// Direct files of every packaged content directory, sorted by logical path.

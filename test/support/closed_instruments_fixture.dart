@@ -2,8 +2,8 @@
 // product). The code that still handles "an instrument whose course is not
 // open" (the stage "other practice" layer, the closed-instrument route guard) stays in `lib/` for 2.x and must stay TESTED
 // (coverage). This helper builds a TEST-ONLY repository: the real
-// `library.json` plus two minimal `voice` and `piano` entries (a one- or
-// two-lesson "Foundations" course each; no measurement or reference data).
+// `library.json` plus three minimal `voice`, `piano` and `violin` entries (a one-
+// or two-lesson "Foundations" course each; no measurement or reference data).
 //
 // How: `ContentRepository.load()` reads `rootBundle`; for the duration of that
 // one call the `flutter/assets` channel answers `library.json` with the
@@ -18,10 +18,11 @@ import 'package:ostinato/app/content.dart';
 
 const String _libraryKey = 'assets/content/library.json';
 
-/// Of the two added entries the one whose course is closed in the release. The
-/// voice course is open (O2-158), but as a course of lessons with its own way
-/// in, not as an entry of `library.json`.
-const List<String> closedInstrumentFixtureIds = <String>['piano'];
+/// Of the three added entries the one whose course is closed in the release: an
+/// instrument this app has no course for. The voice and piano courses are open
+/// (O2-158, O2-164), but as courses of lessons with their own way in, not as
+/// entries of `library.json`.
+const List<String> closedInstrumentFixtureIds = <String>['violin'];
 
 Map<String, dynamic> _closedEntry(
   String id,
@@ -135,6 +136,22 @@ Future<ContentRepository> loadRepoWithClosedInstruments() async {
             'promotionPath': <String, dynamic>{
               'unblockedBy': pianoHandsUnblockedBySource,
             },
+          },
+        ],
+      ),
+    )
+    ..add(
+      _closedEntry(
+        'violin',
+        'Violin',
+        gap: 'Test fixture, violin: nothing about a violin is judged here.',
+        lessons: <Map<String, dynamic>>[
+          <String, dynamic>{
+            'id': 'violin.foundations.posture',
+            'displayName': 'How you hold the violin',
+            'techniques': <String>[],
+            'focus': 'posture',
+            'minutes': 5,
           },
         ],
       ),

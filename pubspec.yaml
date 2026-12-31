@@ -155,9 +155,9 @@ flutter:
   # the material Icons class.
   uses-material-design: true
   assets:
-    # YENİ-13: tek tek sayılır (dizin girdisi YOK): 14 ortak (en/tr tam) + 12 gtr + 12 ear + 12 voc. Kurs dosyaları
+    # YENİ-13: tek tek sayılır (dizin girdisi YOK): 14 ortak (en/tr tam) + 12 gtr + 12 ear + 12 voc + 12 pno. Kurs dosyaları
     # assets/l10n/<dil>.<kurs>.json düz yolundadır (gitleaks izin listesi bu kalıbı kapsar);
-    # pno LİSTELENMEZ (kapalı kurs, pakete girmez).
+    # açılmamış bir kursun dosyası listelenmez.
     - path: assets/l10n/ar.json
       transformers:
         - package: l10n_compact
@@ -308,6 +308,42 @@ flutter:
     - path: assets/l10n/zh-Hans.voc.json
       transformers:
         - package: l10n_compact
+    - path: assets/l10n/ar.pno.json
+      transformers:
+        - package: l10n_compact
+    - path: assets/l10n/de.pno.json
+      transformers:
+        - package: l10n_compact
+    - path: assets/l10n/es-419.pno.json
+      transformers:
+        - package: l10n_compact
+    - path: assets/l10n/fr.pno.json
+      transformers:
+        - package: l10n_compact
+    - path: assets/l10n/hi.pno.json
+      transformers:
+        - package: l10n_compact
+    - path: assets/l10n/id.pno.json
+      transformers:
+        - package: l10n_compact
+    - path: assets/l10n/it.pno.json
+      transformers:
+        - package: l10n_compact
+    - path: assets/l10n/ja.pno.json
+      transformers:
+        - package: l10n_compact
+    - path: assets/l10n/ko.pno.json
+      transformers:
+        - package: l10n_compact
+    - path: assets/l10n/pl.pno.json
+      transformers:
+        - package: l10n_compact
+    - path: assets/l10n/pt-BR.pno.json
+      transformers:
+        - package: l10n_compact
+    - path: assets/l10n/zh-Hans.pno.json
+      transformers:
+        - package: l10n_compact
     # Sözleşme ve kütüphane ÜRETİLEN varlıklardır (tools/gen_posture_contract.py
     # ve validate_library kapıları). Kabuk sayı taşımaz, okur.
     - assets/config/posture-contract.json
@@ -322,6 +358,8 @@ flutter:
     - content/v1/ear/
     # Voice course: lessons, part-by-part tests; the singing itself is for adults.
     - content/v1/voc/
+    # Piano course: lessons, part-by-part tests; single notes by microphone or keyboard.
+    - content/v1/pno/
     - assets/motion_content/manifest.json
     - assets/config/guitar-observation.v2.json
     # OFL lisans metinleri — paketlenmiş font DOSYALARIYLA BİRLİKTE dağıtılmak

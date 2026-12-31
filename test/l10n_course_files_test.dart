@@ -41,7 +41,7 @@ void main() {
     (s) => s['course'] == course && !mainDe.containsKey(s['id']),
   );
 
-  test('the main catalog carries no lesson text of the closed course', () {
+  test('the main catalog carries no lesson text of the piano course alone', () {
     final main =
         (jsonDecode(File('assets/l10n/de.json').readAsStringSync())
                 as Map<String, dynamic>)['messages']
@@ -54,7 +54,7 @@ void main() {
         final title = lesson['title'] as Map<String, dynamic>;
         final id =
             appMessageIds[(title['en'] as String, title['tr'] as String)];
-        if (id != null && !_sharedWithShipped(title)) {
+        if (id != null && !_sharedWithOthers(title)) {
           total++;
           if (main.containsKey(id)) inMain++;
         }
@@ -88,18 +88,17 @@ void main() {
   }
 
   test(
-    'the packaged asset list has 14 main + 12 files each of gtr, ear and voc (en/tr whole) and no pno',
+    'the packaged asset list has 14 main + 12 files each of gtr, ear, voc and pno (en/tr whole)',
     () async {
       final manifest = await AssetManifest.loadFromAssetBundle(rootBundle);
       final l10n = manifest
           .listAssets()
           .where((a) => a.startsWith('assets/l10n/'))
           .toSet();
-      expect(l10n.where((a) => a.endsWith('.pno.json')), isEmpty);
-      expect(l10n.length, 14 + 3 * 12);
+      expect(l10n.length, 14 + 4 * 12);
       for (final tag in supportedLanguageTags) {
         final whole = tag == 'en' || tag == 'tr';
-        for (final suffix in ['', '.gtr', '.ear', '.voc']) {
+        for (final suffix in ['', '.gtr', '.ear', '.voc', '.pno']) {
           final path = 'assets/l10n/$tag$suffix.json';
           if (whole && suffix.isNotEmpty) {
             expect(l10n, isNot(contains(path)));
@@ -111,7 +110,7 @@ void main() {
     },
   );
 
-  test('shipped course files load with the language; pno never', () async {
+  test('shipped course files load with the language, no other', () async {
     final bundle = _DiskBundle();
     final delegate = AppTranslationsDelegate(bundle: bundle);
     final t = await delegate.load(localeForLanguageTag('de'));
@@ -119,10 +118,12 @@ void main() {
     expect(bundle.requested, contains('assets/l10n/de.gtr.json'));
     expect(bundle.requested, contains('assets/l10n/de.ear.json'));
     expect(bundle.requested, contains('assets/l10n/de.voc.json'));
-    expect(bundle.requested.where((p) => p.endsWith('.pno.json')), isEmpty);
+    expect(bundle.requested, contains('assets/l10n/de.pno.json'));
     // ensureCourse is a no-op for loaded/unshipped courses.
+    final before = bundle.requested.length;
     await AppTranslationsDelegate.ensureCourse('pno', bundle: bundle);
-    expect(bundle.requested.where((p) => p.endsWith('.pno.json')), isEmpty);
+    await AppTranslationsDelegate.ensureCourse('new', bundle: bundle);
+    expect(bundle.requested, hasLength(before));
     expect(
       t.text(gtr['en'] as String, gtr['tr'] as String),
       (translations['de'] as Map)[gtr['id']],
@@ -162,7 +163,7 @@ void main() {
   );
 }
 
-bool _sharedWithShipped(Map<String, dynamic> title) {
+bool _sharedWithOthers(Map<String, dynamic> title) {
   for (final course in ['gtr', 'ear', 'voc']) {
     for (final f in Directory('content/v1/$course').listSync()) {
       final t =

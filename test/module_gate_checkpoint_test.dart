@@ -76,7 +76,7 @@ Set<String> _requiredGates(V1CourseCatalog catalog) => {
 };
 
 void main() {
-  for (final course in ['gtr', 'ear', 'voc']) {
+  for (final course in ['gtr', 'ear', 'voc', 'pno']) {
     group('$course module gates', () {
       final json = _bundledJson(course);
       final catalog = _catalog(course, json);
