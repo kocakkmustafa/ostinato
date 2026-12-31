@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/services.dart' show PlatformException;
 import 'package:in_app_purchase_android/billing_client_wrappers.dart';
 import 'package:in_app_purchase_android/in_app_purchase_android.dart';
@@ -14,8 +16,17 @@ import 'package:in_app_purchase_platform_interface/in_app_purchase_platform_inte
 /// more. Here a question is asked again only [_waits] times, each time later,
 /// and makes no connection itself: after a loss the plugin makes one, and
 /// `PlayPendingBilling` makes one when somebody asks whether the store is there.
+/// The plugin's own ones come later each time when losses follow each other,
+/// and end after [_pauses] (OS-27).
 class BoundedBillingManager implements BillingClientManager {
-  BoundedBillingManager(this._plugin);
+  BoundedBillingManager(this._plugin) {
+    _current = this;
+    _watch();
+  }
+
+  /// The one of the newest connection. An older one connects no more: the phone
+  /// has one client for all of them.
+  static BoundedBillingManager? _current;
 
   /// Puts itself between the plugin and its manager, once for each connection.
   /// Every way to the store passes there, also one that does not come from this
@@ -46,7 +57,48 @@ class BoundedBillingManager implements BillingClientManager {
     Duration(milliseconds: 1200),
   ];
 
+  /// How long the plugin waits with a new connection after the first, second,
+  /// ... loss in a row.
+  static const _pauses = [
+    Duration.zero,
+    Duration(seconds: 1),
+    Duration(seconds: 5),
+    Duration(seconds: 30),
+  ];
+
+  /// A connection that held so long ends the row.
+  static const _held = Duration(minutes: 1);
+
   final BillingClientManager _plugin;
+  int _losses = 0;
+  int _watched = 0;
+  Timer? _quiet;
+
+  /// The plugin leaves with every connection what to do when it is lost, which
+  /// is to connect at once. Each of these passes [_lost] first.
+  void _watch() {
+    // ignore: invalid_use_of_visible_for_testing_member
+    final calls = _plugin.client.hostCallbackHandler.disconnectCallbacks;
+    for (; _watched < calls.length; _watched++) {
+      final connect = calls[_watched];
+      calls[_watched] = () => _lost(connect);
+    }
+  }
+
+  void _lost(void Function() connect) {
+    _quiet?.cancel();
+    if (_losses == _pauses.length) return;
+    final pause = _pauses[_losses++];
+    void again() {
+      if (!identical(_current, this)) return;
+      connect();
+      _watch();
+      _quiet = Timer(_held, () => _losses = 0);
+    }
+
+    if (pause == Duration.zero) return again();
+    _quiet = Timer(pause, again);
+  }
 
   @override
   Future<R> runWithClient<R extends HasBillingResponse>(
