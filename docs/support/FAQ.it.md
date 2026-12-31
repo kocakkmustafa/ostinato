@@ -16,7 +16,7 @@ Ostinato è disponibile sull’App Store. La pagina dello store sul tuo telefono
 
 ## 3. Ostinato sostituisce un insegnante?
 
-No. Ostinato è uno strumento per esercitarsi: ascolta ciò che suoni e mostra ciò che ha sentito. Nessun insegnante di musica ha approvato il contenuto delle lezioni. Lo dice anche l’app: «Nessun esperto esterno ha revisionato le lezioni.» Puoi usarlo accanto alle lezioni con un insegnante.
+No. Ostinato è uno strumento per esercitarsi: ascolta ciò che suoni e mostra ciò che ha sentito. Nessun insegnante di musica ha approvato il contenuto delle lezioni. Puoi usarlo accanto alle lezioni con un insegnante.
 
 ## 4. Che cosa è gratuito e per che cosa serve un abbonamento?
 

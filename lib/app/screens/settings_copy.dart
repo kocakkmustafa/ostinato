@@ -17,21 +17,10 @@ abstract final class SettingsCopy {
     'Ölçülü pratikte mikrofon çaldığın ya da söylediğin notaları ve alkışladığın ritimleri dinler. Ölçülen bir gitar ya da alkış dersi, notalarının ya da vuruşlarının yeterli bir kısmı doğru duyulduğunda geçilir; gereken oran seviyeyle artar. İzin, ilk ölçümde istenir. Ses bu cihazda işlenir ve yüklenmez; söyleme görevleri kaydedilmez, kendi kaydını dinleme seçeneğini açmadıkça çaldığın da kaydedilmez. Durdurmak, ekrandan çıkmak, hesap değiştirmek veya uygulamayı arka plana almak mikrofonu kapatır.',
   );
 
-  /// OST-017: the honest label. All 690 lessons carry `expertPending: true`
-  /// (no music teacher has signed off), so the app never says its content was
-  /// designed, reviewed or approved by experts and says this instead. No time
-  /// word ("yet", "soon"), no number. Also for the course list / reader (the
-  /// interface owner places it there).
-  static const UiCopy expertReviewPending = (
-    'No outside expert has reviewed the lessons.',
-    'Dersleri dışarıdan bir uzman gözden geçirmedi.',
-  );
-
-  /// Settings → About this build; followed by [DeviceAccuracyCopy.note]. Carries
-  /// [expertReviewPending] word for word (test-bound, 14 languages).
+  /// Settings → About this build; followed by [DeviceAccuracyCopy.note].
   static const UiCopy aboutPosture = (
-    'No outside expert has reviewed the lessons. Every posture reference is built from teaching footage filmed waist-up, which is why nothing below your hips is read.',
-    'Dersleri dışarıdan bir uzman gözden geçirmedi. Tüm duruş referansları belden yukarı çekilmiş eğitim görüntülerine dayanır; bu yüzden kalçanın altı okunmaz.',
+    'Every posture reference is built from teaching footage filmed waist-up, which is why nothing below your hips is read.',
+    'Tüm duruş referansları belden yukarı çekilmiş eğitim görüntülerine dayanır; bu yüzden kalçanın altı okunmaz.',
   );
 
   /// OST-131 — Settings → reset lesson progress (card, confirm dialog,
@@ -186,7 +175,6 @@ abstract final class SettingsCopy {
     micBody,
     micBodyVoice,
     updateRecommended,
-    expertReviewPending,
     aboutPosture,
     ...progressCopy,
   ];
