@@ -43,6 +43,19 @@ void main() {
         throwsArgumentError);
   });
 
+  test('a note that is cut off is one beginning, not two', () {
+    for (final rate in [44100, 48000]) {
+      final x = List<double>.filled(2 * rate, 0);
+      for (var i = rate ~/ 2; i < rate * 6 ~/ 5; i++) {
+        final t = (i - rate ~/ 2) / rate;
+        x[i] = 0.25 * math.sin(2 * math.pi * 196 * t) * math.exp(-t);
+      }
+      final found = detector.attacks(x, rate);
+      expect(found, hasLength(1));
+      expect(found.single / rate, closeTo(0.5, 0.05));
+    }
+  });
+
   test('every index stands inside the buffer', () {
     for (final length in [1, 100, 2029, 4410, 44101]) {
       final x = _plucks(44100, const [(0.0, 196)], length / 44100);
