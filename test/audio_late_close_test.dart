@@ -56,7 +56,12 @@ final class _Record implements AccountResourceDrainRegistration {
 }
 
 /// A root owner whose first fence meets a close that native still works on.
-({_Registry registry, PracticeAudioLease lease, void Function(bool) finish})
+({
+  _Registry registry,
+  PracticeAudioLease lease,
+  FakePracticeAudioPort port,
+  void Function(bool) finish,
+})
 _lateOwner() {
   var closing = true, clear = true;
   final port = FakePracticeAudioPort()..closingInFlight = () => closing;
@@ -89,6 +94,7 @@ _lateOwner() {
   return (
     registry: registry,
     lease: lease,
+    port: port,
     finish: (bool released) {
       clear = released;
       closing = false;
@@ -118,6 +124,30 @@ void main() {
     final record = it.registry.records.single;
     expect(record.done, isFalse);
     expect(record.error, isA<StateError>());
+  });
+
+  test('a retry still at work is no proof yet', () async {
+    final it = _lateOwner();
+    await _pause(100);
+    it.finish(false);
+    it.port.clear = () async {
+      await _pause(60);
+      return false;
+    };
+    final retry = it.lease.recover();
+    await _pause(100);
+    final record = it.registry.records.single;
+    expect(record.done, isFalse);
+    await retry;
+    await _pause(100);
+    expect(record.done, isFalse);
+    expect(record.error, isA<StateError>());
+    // The block is shared by the isolate: the next test starts without it.
+    it.port.clear = () async => true;
+    expect(
+      await it.lease.recover(),
+      PracticeAudioReleaseStatus.confirmedClosed,
+    );
   });
 
   for (final (name, slowOpen) in [('an opening', true), ('a close', false)]) {

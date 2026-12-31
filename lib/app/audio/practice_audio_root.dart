@@ -444,7 +444,10 @@ final class PracticeAudioRootOwner {
   /// lease's own reads, which end a late close that cannot be read.
   Future<bool> _lateCloseConfirmed() async {
     if (!_lease.closingLate) return false;
-    while (_lease.closingLate) {
+    // A retry of the learner's may follow a failed late close at once; it is
+    // no proof before it has ended.
+    while (_lease.closingLate ||
+        _lease.phase == PracticeAudioLeasePhase.recovering) {
       await Future<void>.delayed(_lease.lateClosePoll);
     }
     return !blocked;
