@@ -489,6 +489,12 @@ final class PracticeAudioRootOwner {
     _topRoute = null;
     ++_routeEpoch;
     _accountResource = null;
+    if (!resource.provablyEmpty) {
+      noteAudioBlock(
+        'a retired account resource cannot be proven empty, '
+        'lease ${_lease.phase.name}',
+      );
+    }
     final close = Future.value(
       resource.provablyEmpty
           ? PracticeAudioReleaseStatus.alreadyIdle

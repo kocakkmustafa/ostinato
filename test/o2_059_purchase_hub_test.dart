@@ -625,17 +625,17 @@ void main() {
           supportDirectory: root,
         );
         connection.startPurchaseListener!();
+        // Google Play is asked at launch, after the app has read the disk. A
+        // purchase named before that question is over when the store then
+        // does not name it again: wait for the question itself.
+        await _until(() async => wiredStore.restores > 0);
         await pumpEventQueue();
         wiredStore.controller.add(event(StorePurchaseKind.pending));
         final user = h.runtime.account.currentUser!.id;
         // The mark goes to the disk: wait for the write, not for a turn of the
         // event queue. Without it the line below says so.
         final store = PendingPurchaseStore(root);
-        final limit = Stopwatch()..start();
-        while (!await store.waits(user) &&
-            limit.elapsed < const Duration(seconds: 10)) {
-          await Future<void>.delayed(const Duration(milliseconds: 10));
-        }
+        await _until(() => store.waits(user));
         expect(await store.waits(user), isTrue);
         connection.disposeBinding!();
         await h.close(runtimeAlreadyDisposed: true);
@@ -707,6 +707,15 @@ void main() {
       });
     });
   });
+}
+
+/// Waits for what [happened] says, however slow the machine; the limit only
+/// keeps a broken app from hanging the test.
+Future<void> _until(Future<bool> Function() happened) async {
+  final limit = Stopwatch()..start();
+  while (!await happened() && limit.elapsed < const Duration(seconds: 30)) {
+    await Future<void>.delayed(const Duration(milliseconds: 10));
+  }
 }
 
 class _BrokenCheck implements NewPurchaseCheck {
