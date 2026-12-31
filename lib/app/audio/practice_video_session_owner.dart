@@ -206,7 +206,7 @@ final class PracticeVideoSessionOwner {
     } on Object {
       if (_permit == null) {
         // A failed reserve may have allocated native state before its reply.
-        _block();
+        _block('open: the reservation failed');
         return PracticeVideoOpenStatus.blockedUnconfirmed;
       }
       final settled = await _closeOwned();
@@ -250,7 +250,7 @@ final class PracticeVideoSessionOwner {
       try {
         await opening.timeout(operationTimeout);
       } on Object {
-        _block();
+        _block('close: the opening did not end');
         return false;
       }
     }
@@ -269,7 +269,7 @@ final class PracticeVideoSessionOwner {
       try {
         await opening.timeout(operationTimeout);
       } on Object {
-        _block();
+        _block('fence: the opening did not end');
         throw StateError('Video opening did not settle after fence');
       }
     }
@@ -302,7 +302,7 @@ final class PracticeVideoSessionOwner {
         fresh.stateRevision < fenceReceipt.stateRevision ||
         (fenceReceipt.activeSide == PracticeAudioSide.video &&
             fresh.stateRevision <= fenceReceipt.stateRevision)) {
-      _block();
+      _block('fence: the state does not confirm the close');
       throw StateError('Video fence has no matching close receipt');
     }
     return fresh;
@@ -314,7 +314,7 @@ final class PracticeVideoSessionOwner {
     final permit = _permit;
     final player = _player;
     if (permit == null || player == null) {
-      _block();
+      _block('close: no permit or player');
       return Future.value(null);
     }
     _phase = PracticeVideoSessionPhase.closing;
@@ -365,19 +365,19 @@ final class PracticeVideoSessionOwner {
         operationTimeout,
       );
       if (!confirmed) {
-        _block();
+        _block('close: the player was not confirmed');
         return null;
       }
       _rememberExactAckResponse(permit, player, receipt);
       final fresh = await _awaitVideoClosed(_port, permit, receipt, deadline);
       if (fresh == null) {
-        _block();
+        _block('close: native did not report closed');
         return null;
       }
       _idle();
       return fresh;
     } on Object {
-      _block();
+      _block('close: the call failed');
       return null;
     }
   }
@@ -792,7 +792,7 @@ final class PracticeVideoSessionOwner {
     } on Object {
       // The old engine/player is not permitted to release a new owner.
     }
-    _block();
+    _block('the player is retired without acknowledgement');
   }
 
   Future<T> _native<T>(Future<T> Function() action) =>
@@ -818,7 +818,12 @@ final class PracticeVideoSessionOwner {
     if (identical(_isolateOwner, this)) _isolateOwner = null;
   }
 
-  void _block() => _phase = PracticeVideoSessionPhase.blockedUnconfirmed;
+  void _block(String why) {
+    if (_phase != PracticeVideoSessionPhase.blockedUnconfirmed) {
+      noteAudioBlock('video: $why');
+    }
+    _phase = PracticeVideoSessionPhase.blockedUnconfirmed;
+  }
 }
 
 final class _ConfirmedVideoDispose {
