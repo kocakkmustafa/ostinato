@@ -614,8 +614,8 @@ final class PracticeAudioLease {
         wasBlocked: wasBlocked,
       ).then<void>(
         completion.complete,
-        onError: (Object _, StackTrace _) {
-          _block();
+        onError: (Object error, StackTrace _) {
+          _block('the fence failed: $error');
           _fencingActive = false;
           completion.complete(PracticeAudioReleaseStatus.blockedUnconfirmed);
         },
@@ -755,13 +755,16 @@ final class PracticeAudioLease {
             // exact video owner may turn a pending video close into a clear.
             if (_stillClosing(receipt)) {
               late = true;
+              _note('a close is still running after the fence');
             } else {
               mustRemainBlocked = true;
+              _note('a fence left something held');
             }
             continue;
           }
           if (videoPending && videoSettler == null) {
             mustRemainBlocked = true;
+            _note('a video close has no owner');
             continue;
           }
           if (videoSettler != null) {
@@ -777,18 +780,22 @@ final class PracticeAudioLease {
                 (videoPending &&
                     settled.stateRevision <= receipt.stateRevision)) {
               mustRemainBlocked = true;
+              _note('the video close was not confirmed');
               continue;
             }
           }
           final fresh = await _native(_port.readAllAudioState);
           _lastNativeState = fresh;
+          // A native route change may land between the two replies and move
+          // the context on; all clear still covers the whole process. A video
+          // close stays bound to the exact context of its receipt.
           if (!fresh.allClear ||
-              fresh.ownerToken != receipt.ownerToken ||
-              fresh.engineGeneration != receipt.engineGeneration ||
-              fresh.contextGeneration != receipt.contextGeneration ||
-              fresh.stateRevision < receipt.stateRevision ||
-              (videoPending && fresh.stateRevision <= receipt.stateRevision)) {
+              !_follows(fresh, receipt) ||
+              (videoPending &&
+                  (fresh.contextGeneration != receipt.contextGeneration ||
+                      fresh.stateRevision <= receipt.stateRevision))) {
             mustRemainBlocked = true;
+            _note('the state read after a fence is not all clear');
           }
         }
       }
@@ -813,7 +820,10 @@ final class PracticeAudioLease {
           (_phase == PracticeAudioLeasePhase.blockedUnconfirmed &&
               _lateClose == null) ||
           (_nativePending != 0 && !late)) {
-        _block();
+        _block(
+          'fence unconfirmed (held: $mustRemainBlocked, '
+          'native calls pending: $_nativePending)',
+        );
         return PracticeAudioReleaseStatus.blockedUnconfirmed;
       }
       if (late || _phase == PracticeAudioLeasePhase.blockedUnconfirmed) {
@@ -823,8 +833,8 @@ final class PracticeAudioLease {
       _fencingActive = false;
       _idle();
       return PracticeAudioReleaseStatus.confirmedClosed;
-    } on Object {
-      _block();
+    } on Object catch (error) {
+      _block('the fence failed: $error');
       return PracticeAudioReleaseStatus.blockedUnconfirmed;
     } finally {
       _fencingActive = false;
@@ -1060,7 +1070,18 @@ final class PracticeAudioLease {
     if (identical(_isolateOwner, this)) _isolateOwner = null;
   }
 
-  void _block() {
+  /// The log of a debug build says why audio was blocked (no personal data):
+  /// the page a person sees and the test that fails name no cause.
+  void _note(String why) {
+    assert(() {
+      // ignore: avoid_print
+      print('practice audio: $why');
+      return true;
+    }());
+  }
+
+  void _block([String? why]) {
+    if (why != null) _note('blocked: $why');
     _phase = PracticeAudioLeasePhase.blockedUnconfirmed;
     _lateClose = null;
   }
