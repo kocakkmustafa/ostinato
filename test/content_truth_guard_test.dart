@@ -99,7 +99,7 @@ const Map<String, int> _labelTable = {
   'ear screen->screen': 40,
   // Here "mic" is the practice loop of guitar and ear. The voice lessons have
   // their own screens and judge, which compares only some notes
-  // (`voiceProven`, `test/voice_judge_test.dart`), so none counts as measured.
+  // (`voiceProven`, `test/voice_not_measured_test.dart`), so none counts as measured.
   'voc mic->self': 193,
   'voc mic->held': 24,
   'voc mic->screen': 7,
