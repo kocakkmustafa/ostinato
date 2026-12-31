@@ -1470,6 +1470,15 @@ STORE_TEXT_GLOBS = [
 #: "TR metin EN yüzeyde" denetimi bunlara uygulanmaz; diğer kurallar sürer.
 STORE_LOCALE_LISTING = re.compile(
     r"^docs/store/listing\.(?!en\b)[a-z]{2,3}(?:-[A-Za-z0-9]+)?\.json:")
+#: The per-version store texts: one file per language, store and field. Every
+#: part of the name is listed, so nothing else (English above all) matches.
+#: As with STORE_LOCALE_LISTING, only rule F's language check is skipped.
+STORE_VERSION_TEXT = re.compile(
+    r"docs/store/texts-for-version-(1\.0\.2|2\.0)/v\1_"
+    r"(?:ar|de|es-419|fr|hi|id|it|ja|ko|pl|pt-BR|tr|zh-Hans)_"
+    r"(?:apple_(?:description|keywords|name|privacy-policy-url|promotional-text|"
+    r"subtitle|support-url|whats-new)|"
+    r"google_(?:full-description|short-description|title|whats-new))\.txt")
 
 
 #: SATICI (vendored) yolları — BİZİM metnimiz değil. Ölçüldü: `ios/**/
@@ -2412,7 +2421,8 @@ def main() -> int:
             # over this file; only the English-language mismatch rule skips it.
             # K-6 (2026-10-27): 14 store locales; fr/pt-BR share ç/ã with
             # TURKISH_CHARS. The EN source listing.json has no locale segment.
-            if STORE_LOCALE_LISTING.match(where):
+            if (STORE_LOCALE_LISTING.match(where)
+                    or STORE_VERSION_TEXT.fullmatch(where)):
                 continue
             if (journey_localized and
                 where.startswith('assets/content/guitar_journey.v1.json.') and
