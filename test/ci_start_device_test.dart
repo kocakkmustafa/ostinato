@@ -96,4 +96,48 @@ void main() {
     expect(File('${root.path}/output').existsSync(), isFalse);
     expect(File('${root.path}/boots').readAsStringSync().trim(), '2');
   });
+
+  // The step runs after any red job, also one that broke before the start (pose
+  // model, pub get, toolchain): then the missing emulator says nothing.
+  for (final workflow in ['screen-tests', 'judge-compare']) {
+    test(
+      '$workflow blames the machine only for an emulator that was up',
+      () async {
+        final yaml = File('.github/workflows/$workflow.yml').readAsStringSync();
+        expect(
+          yaml,
+          contains(
+            '      - name: Start the emulator\n        id: emulator\n        run: |',
+          ),
+        );
+        final step = yaml
+            .split('      - name: Emulator log after a red run\n')[1]
+            .split('\n\n')[0];
+        expect(step, contains(r'STARTED: ${{ steps.emulator.outcome }}'));
+        final script = step.split('        run: |\n')[1];
+        tool('sdk/platform-tools/adb', 'exit 1');
+
+        Future<String> after(String started) async => said(
+          await Process.run(
+            'bash',
+            ['-eo', 'pipefail', '-c', script],
+            environment: {
+              'ANDROID_HOME': '${root.path}/sdk',
+              'RUNNER_TEMP': root.path,
+              'STARTED': started,
+            },
+          ),
+        );
+
+        for (final never in ['skipped', 'failure']) {
+          expect(
+            await after(never),
+            isNot(contains('the machine')),
+            reason: never,
+          );
+        }
+        expect(await after('success'), contains('the emulator is gone'));
+      },
+    );
+  }
 }
