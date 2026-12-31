@@ -36,11 +36,14 @@ const _enTitle = 'Reset lesson progress';
 // The voice course is open: its text names what that course keeps too.
 const _enBody =
     'Removes your lesson progress, self-checks, passed test parts, ear-training weak points, the bar waiting to be played again, the camera summaries of the sitting lesson and the comfortable pitch, the speaking pitch, the range and the age answer saved for the voice course from this device. If singing is closed, for example for a rest, the reset does not open it earlier. Your streak and weekly goal stay. This cannot be undone. Your account is not affected.';
+// The piano course is open: its line stands under the text (O2-164).
+const _enPiano = 'The measured pitch of your piano is deleted too.';
 const _enConfirm = 'Reset progress';
 const _enFailed = 'Progress could not be reset. Try again.';
 const _trTitle = 'Ders ilerlemesini sıfırla';
 const _trBody =
     'Ders ilerlemeni, öz-kontrollerini, geçtiğin test bölümlerini, kulak eğitimindeki zayıf noktalarını, yeniden çalınmayı bekleyen ölçüyü, oturuş dersinin kamera özetlerini ve ses kursu için kaydedilen rahat perdeni, konuşma perdeni, ses aralığını ve yaş yanıtını bu cihazdan siler. Söyleme şu an kapalıysa, örneğin dinlenme için, sıfırlama onu daha erken açmaz. Serin ve haftalık hedefin kalır. Bu işlem geri alınamaz. Hesabın etkilenmez.';
+const _trPiano = 'Piyanonun ölçülen perdesi de silinir.';
 const _trConfirm = 'İlerlemeyi sıfırla';
 const _trFailed = 'İlerleme sıfırlanamadı. Tekrar dene.';
 
@@ -112,9 +115,12 @@ void main() {
       await t.pumpAndSettle();
       expect(find.byType(AlertDialog), findsOneWidget);
       final body = _text(t, const Key('progress-reset-body'));
-      if (tag == 'en') expect(body, _enBody);
-      if (tag == 'tr') expect(body, _trBody);
-      if (tag != 'en') expect(body, isNot(_enBody), reason: '$tag body');
+      if (tag == 'en') expect(body, '$_enBody\n\n$_enPiano');
+      if (tag == 'tr') expect(body, '$_trBody\n\n$_trPiano');
+      if (tag != 'en') {
+        expect(body, isNot(contains(_enBody)), reason: '$tag body');
+        expect(body, isNot(contains(_enPiano)), reason: '$tag piano line');
+      }
       expect(body, isNotEmpty);
       await t.tap(find.byKey(const Key('progress-reset-cancel')));
       await t.pumpAndSettle();

@@ -111,6 +111,22 @@ void main() {
     resetCameraSessionForTesting();
   }
 
+  // The first frame is empty and the loading ring comes after it: wait until
+  // the app stands there, not only until no ring is seen.
+  Future<void> untilLoaded(WidgetTester tester) async {
+    bool loaded() =>
+        find.byType(Text).evaluate().isNotEmpty &&
+        find.byType(CircularProgressIndicator).evaluate().isEmpty;
+    for (var attempt = 0; attempt < 1000 && !loaded(); attempt++) {
+      await tester.runAsync(() async {
+        await Future<void>.delayed(const Duration(milliseconds: 5));
+      });
+      await tester.pump();
+    }
+    expect(loaded(), isTrue, reason: 'the app is on the screen');
+    await tester.pumpAndSettle();
+  }
+
   void prepareView(WidgetTester tester) {
     tester.view.physicalSize = const Size(375, 812);
     tester.view.devicePixelRatio = 1;
@@ -141,18 +157,7 @@ void main() {
             ),
           ),
         );
-        for (
-          var attempt = 0;
-          attempt < 60 &&
-              find.byType(CircularProgressIndicator).evaluate().isNotEmpty;
-          attempt++
-        ) {
-          await tester.runAsync(() async {
-            await Future<void>.delayed(const Duration(milliseconds: 5));
-          });
-          await tester.pump();
-        }
-        await tester.pumpAndSettle();
+        await untilLoaded(tester);
 
         for (final String boundary in <String>[
           'recovery',
@@ -261,18 +266,7 @@ void main() {
             ),
           ),
         );
-        for (
-          var attempt = 0;
-          attempt < 60 &&
-              find.byType(CircularProgressIndicator).evaluate().isNotEmpty;
-          attempt++
-        ) {
-          await tester.runAsync(() async {
-            await Future<void>.delayed(const Duration(milliseconds: 5));
-          });
-          await tester.pump();
-        }
-        await tester.pumpAndSettle();
+        await untilLoaded(tester);
         resourceAdmission.value = false;
         await tester.pumpAndSettle();
         final CameraPoseSource fresh = source();
