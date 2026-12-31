@@ -9,6 +9,8 @@ set -euo pipefail
 
 pause="${CI_DEVICE_PAUSE:-10}"
 
+# swangle: the old swiftshader_indirect is deprecated (emulator 36.4.9) and is suspected of losing the
+# whole emulator while gradients are drawn (flutter/flutter#197913).
 boot_android() {
   # One place for avdmanager and the emulator: their defaults differ on the runner.
   export ANDROID_AVD_HOME="$HOME/.android/avd"
@@ -18,7 +20,7 @@ boot_android() {
   "$tools_bin/sdkmanager" --install "platform-tools" "emulator" "$image" > /dev/null < <(yes) || return 1
   echo no | "$tools_bin/avdmanager" create avd --force --name "$name" --package "$image" --device pixel_6 || return 1
   nohup "$ANDROID_HOME/emulator/emulator" -avd "$name" -port 5554 -no-window -no-audio -no-boot-anim \
-    -no-snapshot -gpu swiftshader_indirect -memory 4096 -cores 4 -camera-back none -camera-front none > "$RUNNER_TEMP/emulator.log" 2>&1 &
+    -no-snapshot -gpu swangle -memory 4096 -cores 4 -camera-back none -camera-front none > "$RUNNER_TEMP/emulator.log" 2>&1 &
   local adb="$ANDROID_HOME/platform-tools/adb"
   timeout 300 "$adb" -s emulator-5554 wait-for-device || return 1
   timeout 600 bash -c "until [ \"\$('$adb' -s emulator-5554 shell getprop sys.boot_completed | tr -d '\r')\" = 1 ]; do sleep 5; done" || return 1
