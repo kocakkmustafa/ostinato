@@ -20,9 +20,10 @@ import 'package:ostinato/app/parental_consent/purchase_rule.dart';
 
 import 'support/account_delete_fixture.dart';
 
-// ADR-008: flag closed = today's permanent block; flag forced open = the
-// parent-approval flow, always fail-closed. A fake gateway stands in for Core
-// (the server side is not deployed): no test here reaches any server.
+// ADR-008: path closed (every build; there is no flag, O2-091) = the permanent
+// block; path forced open, which only tests can do = the parent-approval flow,
+// always fail-closed. A fake gateway stands in for Core (the server side is not
+// deployed): no test here reaches any server.
 
 /// Lets the pending microtasks and frames finish without any real delay.
 Future<void> _flush(WidgetTester tester) async {
@@ -135,12 +136,8 @@ void main() {
     dir.deleteSync(recursive: true);
   });
 
-  group('flag closed (default)', () {
-    test(
-      'flag is false',
-      () => expect(ostinatoParentalConsentEnabled, isFalse),
-    );
-
+  group('path closed (default)', () {
+    // Nothing is handed in: this is what every build does.
     testWidgets(
       'account page keeps Core defaults: no parent surface, no call',
       (tester) async {
@@ -150,7 +147,6 @@ void main() {
             h.runtime,
             deletionCoordinator: h.coordinator,
             clearLocalData: (_) async {},
-            parentalConsentEnabled: false,
           ),
         ))!;
         try {
