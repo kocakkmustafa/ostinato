@@ -85,6 +85,33 @@ void main() {
     expect(code, 1);
   });
 
+  test(
+    'a journey that failed before the emulator was lost stays red',
+    () async {
+      final (code, said) = await journeys(
+        driver:
+            'I/flutter ( 1): 01:09 +0 -1: one lesson [E]\n'
+            'Service has disappeared',
+        exit: 1,
+        deviceThere: false,
+      );
+      expect(code, 1);
+      expect(said, isEmpty);
+    },
+  );
+
+  test('passed journeys before the loss do not count as failed', () async {
+    final (code, said) = await journeys(
+      driver:
+          'I/flutter ( 1): 00:52 +2: account: sign in\n'
+          'Service has disappeared',
+      exit: 1,
+      deviceThere: false,
+    );
+    expect(code, 0);
+    expect(said, contains('NOT finished'));
+  });
+
   test('a device gone for another reason stays red', () async {
     final (code, _) = await journeys(
       driver: 'Some tests failed.',
