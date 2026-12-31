@@ -170,7 +170,9 @@ final class PracticeAudioLease {
     this.closeSettle = const Duration(seconds: 2),
     this.closeSettlePoll = const Duration(milliseconds: 50),
     this.lateClosePoll = const Duration(milliseconds: 250),
-  }) : _port = port {
+    Duration? replyTimeout,
+  }) : _port = port,
+       replyTimeout = replyTimeout ?? operationTimeout {
     if (operationTimeout <= Duration.zero) {
       throw ArgumentError.value(operationTimeout, 'operationTimeout');
     }
@@ -186,8 +188,15 @@ final class PracticeAudioLease {
   /// How long a fence waits for each native reply. A fence opens nothing and
   /// nothing can open while it runs, and a reply that is only late (seen on a
   /// loaded iPhone simulator, more than 3 s) is no failed close. After this the
-  /// block is for good, as after [operationTimeout] elsewhere.
+  /// block is for good, as after [replyTimeout] elsewhere.
   Duration get fenceTimeout => operationTimeout * 7;
+
+  /// [replyTimeout] on a device: as patient as a fence.
+  static const Duration deviceReplyTimeout = Duration(seconds: 21);
+
+  /// How long an opening or a close waits for each native reply; nothing else
+  /// can open while one of them runs. [operationTimeout] unless given.
+  final Duration replyTimeout;
 
   /// Native `fenceContext` and an output `closeAll` stop asynchronously, so
   /// their receipt can show that close still in flight. The lease re-reads
@@ -386,10 +395,12 @@ final class PracticeAudioLease {
   ) async {
     late NativeAllAudioState preflight;
     try {
-      preflight = await _native(_port.readAllAudioState);
+      preflight = await _native(_port.readAllAudioState, replyTimeout);
       // A microphone that has just been stopped may still be closing.
       final closing = preflight.inputPhase == 'closing';
-      if (closing) preflight = await _settleClosing(preflight);
+      if (closing) {
+        preflight = await _settleClosing(preflight, within: replyTimeout);
+      }
       _lastNativeState = preflight;
       if (!preflight.allClear) {
         const why = 'open: not all clear before it';
@@ -422,7 +433,10 @@ final class PracticeAudioLease {
 
     try {
       final leaseId = _newLeaseId();
-      final permit = await _native(() => _port.reserve(side, leaseId));
+      final permit = await _native(
+        () => _port.reserve(side, leaseId),
+        replyTimeout,
+      );
       if (permit.leaseId != leaseId ||
           permit.side != side ||
           permit.ownerToken != preflight.ownerToken ||
@@ -454,6 +468,7 @@ final class PracticeAudioLease {
       if (side == PracticeAudioSide.output) {
         final playing = await _native(
           () => _port.startOutput(permit, assetId!),
+          replyTimeout,
         );
         if (playing.leaseId != permit.leaseId ||
             playing.leaseGeneration != permit.leaseGeneration ||
@@ -1052,7 +1067,9 @@ final class PracticeAudioLease {
             closedByNative
                 ? _port.readAllAudioState
                 : () => _port.closeAll(permit, reason),
+            replyTimeout,
           ),
+          within: replyTimeout,
         );
         _lastNativeState = receipt;
         if (receipt.ownerToken != permit.ownerToken ||
@@ -1066,7 +1083,7 @@ final class PracticeAudioLease {
           return false;
         }
       }
-      final finalState = await _native(_port.readAllAudioState);
+      final finalState = await _native(_port.readAllAudioState, replyTimeout);
       _lastNativeState = finalState;
       if (!finalState.allClear) {
         _block('close: the last read is not all clear');
