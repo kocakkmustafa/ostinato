@@ -1,0 +1,7 @@
+Ostinato 2.0 bringt mehr zum Üben.
+
+• Der Startbildschirm öffnet sich jetzt mit deiner Gitarrenlektion. Tippe auf „Starten“, um zu beginnen.
+• Mehr Lektionen im Gitarrenkurs und im Kurs Gehörbildung.
+• Mehr kostenlose Lektionen: Stufe 1 jedes Kurses ist länger.
+• Die Gehörbildung listet jetzt die Übungen auf, die dir schwerfielen, mit der Schaltfläche „Noch einmal üben“.
+• In den Einstellungen öffnet eine neue Zeile „Hilfe und Feedback“ die Support-Seite.
