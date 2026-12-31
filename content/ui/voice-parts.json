@@ -290,6 +290,21 @@
       "id": "doVocalise",
       "en": "Listen to the sample, then sing the vocalise on \"ah\" at its tempo.",
       "tr": "Örneği dinle, sonra vokalizi kendi temposunda \"a\" ile söyle."
+    },
+    {
+      "id": "markToKeep",
+      "en": "Mark the notes you sang well. The part is kept once enough are marked.",
+      "tr": "İyi söylediğin notaları işaretle. Yeterince nota işaretlenince bölüm saklanır."
+    },
+    {
+      "id": "statusOwnWord",
+      "en": "Done on your own word and kept",
+      "tr": "Senin beyanınla tamamlandı ve saklandı"
+    },
+    {
+      "id": "allDone",
+      "en": "All parts are done.",
+      "tr": "Bütün bölümler tamamlandı."
     }
   ]
 }

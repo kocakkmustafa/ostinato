@@ -2866,6 +2866,16 @@
 "a194b2294e2e3e52":"Impossible de lancer le métronome. Arrête les autres sons et réessaie.",
 "13d45a133baaf583":"Autre note, mi un demi-ton trop bas.",
 "9c82318b5cc7f3aa":"Autre note, si un demi-ton trop bas.",
-"dbe1395108f7c6a2":"Autre note, fa un demi-ton trop haut."
+"dbe1395108f7c6a2":"Autre note, fa un demi-ton trop haut.",
+"caf9114f86668d4a":"{v0} notes mesurées sur {v1} étaient justes.",
+"e762b78cdccf4e84":"Non mesurées : {v0}. L’application ne peut pas juger ces notes. Coche celles que tu as bien chantées.",
+"77a80a42a5f354e1":"Non mesurées : {v0}.",
+"53889867c16ab67d":"Note {v0}, non mesurée : je l’ai bien chantée",
+"f89976c51cb9bcec":"Tout cocher",
+"80c75a10af09049b":"Tout décocher",
+"067405da3205b5ca":"Cochées par toi : {v0} sur {v1}. C’est ta propre déclaration, pas une mesure.",
+"55ee2e38d90bd840":"Coche les notes que tu as bien chantées. La partie est conservée quand il y en a assez.",
+"d4bb933dcbb5528e":"Faite selon ta propre déclaration et conservée",
+"4a479f9be51c7ac8":"Toutes les parties sont faites."
 }
 }
