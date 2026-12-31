@@ -103,10 +103,22 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p build/screen-pictures
-          flutter drive --no-pub -d emulator-5554 \
+          # Read from the start: the device log rotates, the renderer is named once when the app opens.
+          adb="$ANDROID_HOME/platform-tools/adb"
+          "$adb" -s emulator-5554 logcat -c
+          nohup "$adb" -s emulator-5554 logcat -v brief -s flutter > "$RUNNER_TEMP/flutter-logcat.log" 2>&1 &
+          # OS-22: with Impeller the whole emulator is lost now and then (flutter/flutter#192736).
+          # Only here: what ships keeps Impeller, so real phones are looked at before release.
+          flutter drive --no-pub -d emulator-5554 --no-enable-impeller \
             --driver=test_driver/screen_journeys_driver.dart \
             --target=integration_test/screen_journeys.dart \
             --dart-define=OSTINATO_FAKE_MIC=clean 2>&1 | tee build/screen-pictures/run.log
+
+      # OS-22: shows whether the Impeller switch above took effect. Engine lines only.
+      - name: Renderer the app drew with
+        if: ${{ !cancelled() }}
+        run: |
+          grep -i -E "impeller|rendering backend" "$RUNNER_TEMP/flutter-logcat.log" | head -n 8 || echo "no renderer line in the device log"
 
       - name: Emulator log after a red run
         if: ${{ failure() }}
