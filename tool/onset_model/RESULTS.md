@@ -12,6 +12,10 @@ Limit of this work: F1 at least 0.90 and at most 10 % missed, on single notes
 - **Not met on strummed playing.** By each string 61.1 % are missed; with labels
   closer than 30 ms merged, 17.5 % (F1 0.868). All 360 recordings together are
   therefore outside the limit (merged: 11.9 % missed).
+- Strummed playing against `main` before this change (the `before` lines): by
+  each string F1 0.249 to 0.547, missed 85.6 % to 61.1 %; merged F1 0.462 to
+  0.868, missed 69.2 % to 17.5 %. Extra beginnings **rise**: 504 to 1458 by
+  each string, 504 to 1624 merged.
 - The app asks this detector for single notes only.
 
 ```
