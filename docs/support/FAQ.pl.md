@@ -83,7 +83,7 @@ Jeśli nie możesz korzystać z aplikacji, strona o prywatności wyjaśnia, jak 
 ## 14. Kto może korzystać z aplikacji? Czy jest limit wieku?
 
 Konta Yula Lab są dla osób w wieku 13 lat i starszych. Gdy zakładasz konto, aplikacja pyta o miesiąc i rok urodzenia, a nie o dzień. Jeśli wynika z nich wiek poniżej 13 lat, konto nie zostaje utworzone. Aplikacja zachowuje wtedy na tym urządzeniu znacznik, więc podanie innego wieku nie otworzy rejestracji ponownie.
- Zadania śpiewane i nucone w kształceniu słuchu są dla osób od 18 lat. Jeśli Twoje konto nie przekazuje aplikacji Twojego wieku, aplikacja pyta „Czy masz 18 lat lub więcej?” i zapisuje na tym urządzeniu tylko „tak” albo „nie”. Bez odpowiedzi „tak” robisz te lekcje na ekranie, bez śpiewania.
+ Zadania śpiewane i nucone w kształceniu słuchu są dla osób od 18 lat. Jeśli Twoje konto nie przekazuje aplikacji Twojego wieku, aplikacja pyta „Czy masz 18 lat lub więcej?” i zapisuje na tym urządzeniu tylko tak albo nie. Bez odpowiedzi tak robisz te lekcje na ekranie, bez śpiewania.
 ## 15. Gdzie są przechowywane moje postępy? Co się dzieje na nowym telefonie? Czy aplikacja działa offline?
 
 Aplikacja przechowuje wyniki lekcji, serię i cel tygodniowy w plikach na tym urządzeniu. Ta wersja nie synchronizuje ich z Twoim kontem. Jeśli Twój telefon tworzy własną kopię zapasową, może ona zawierać kopię tych plików. Aplikacja nie ma kontroli nad tą kopią zapasową, a usunięcie danych w aplikacji nie usuwa ich z kopii zapasowej.
