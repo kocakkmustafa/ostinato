@@ -5,8 +5,6 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:motion_entitlements/motion_entitlements.dart';
-import 'package:ostinato/app/account_data_directory.dart';
-import 'package:ostinato/app/account_data_operations.dart';
 import 'package:ostinato/app/membership_purchase_hub.dart';
 import 'package:ostinato/app/pending_purchase_store.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show SupabaseClient;
@@ -47,6 +45,10 @@ class _Disk extends PendingPurchaseStore {
     await gate?.future;
     return answer;
   }
+
+  /// What the file says after every write this run asked for before. Another
+  /// store would not wait for a write that still stands in this one's queue.
+  Future<bool> holds([String user = alice]) => super.waits(user);
 }
 
 void main() {
@@ -89,14 +91,6 @@ void main() {
     return run;
   }
 
-  /// What the disk holds once everything asked of it is done.
-  Future<bool> onDisk([String user = alice]) async {
-    await AccountDataOperations(
-      () async => accountDataDirectory(root, user),
-    ).run((_) async {});
-    return disk().waits(user);
-  }
-
   for (final marked in [false, true]) {
     final before = marked ? 'a mark of an earlier run' : 'an empty disk';
 
@@ -113,12 +107,12 @@ void main() {
       await asking;
       expect(run.store.restores, 1);
       expect(run.hub.purchasePending, isTrue);
-      expect(await onDisk(), isTrue);
+      expect(await run.disk.holds(), isTrue);
 
       await run.hub.catchUp();
       expect(run.store.restores, 2, reason: 'a waiting one is always asked');
       expect(run.hub.purchasePending, isFalse);
-      expect(await onDisk(), isFalse);
+      expect(await run.disk.holds(), isFalse);
     });
 
     test('$before, named while the store answers: it waits', () async {
@@ -133,7 +127,7 @@ void main() {
       gate.complete();
       await asking;
       expect(run.hub.purchasePending, isTrue);
-      expect(await onDisk(), isTrue);
+      expect(await run.disk.holds(), isTrue);
     });
   }
 
@@ -151,7 +145,7 @@ void main() {
     await asking;
     expect(run.store.restores, 1);
     expect(run.hub.purchasePending, isTrue);
-    expect(await onDisk(), isTrue);
+    expect(await run.disk.holds(), isTrue);
   });
 
   test('named after the answer: it waits', () async {
@@ -159,7 +153,7 @@ void main() {
     await run.hub.catchUp(force: true);
     await run.tell(StorePurchaseKind.pending);
     expect(run.hub.purchasePending, isTrue);
-    expect(await onDisk(), isTrue);
+    expect(await run.disk.holds(), isTrue);
   });
 
   test('named once by itself and once in the answer: it waits, and nobody '
@@ -175,7 +169,7 @@ void main() {
     await asking;
     await pumpEventQueue();
     expect(run.hub.purchasePending, isTrue);
-    expect(await onDisk(), isTrue);
+    expect(await run.disk.holds(), isTrue);
     expect(
       [for (final o in run.said) o.update.localHandle],
       ['local-1', 'local-1', 'local-2'],
@@ -196,7 +190,7 @@ void main() {
     await first;
     expect(run.store.restores, 2);
     expect(run.hub.purchasePending, isTrue);
-    expect(await onDisk(), isTrue);
+    expect(await run.disk.holds(), isTrue);
   });
 
   test('approved while the disk is read: the mark is gone, the membership '
@@ -213,18 +207,18 @@ void main() {
     expect(run.hub.purchasePending, isFalse);
     expect(run.hub.hasUnsettled, isFalse);
     expect(run.store.completed, ['local-1']);
-    expect(await onDisk(), isFalse);
+    expect(await run.disk.holds(), isFalse);
   });
 
   test('the app ends before the mark is written: the next start asks and '
       'knows it', () async {
     // The store named it, nothing reached the disk.
-    expect(await onDisk(), isFalse);
+    expect(await disk().holds(), isFalse);
     final run = await start();
     run.store.held = [event(StorePurchaseKind.pending)];
     await run.hub.catchUp(force: true);
     expect(run.hub.purchasePending, isTrue);
-    expect(await onDisk(), isTrue);
+    expect(await run.disk.holds(), isTrue);
   });
 
   test('the app ends while the store answers: the mark stays', () async {
@@ -239,7 +233,7 @@ void main() {
     run.store.held = [event(StorePurchaseKind.pending)];
     gate.complete();
     await asking;
-    expect(await onDisk(), isTrue);
+    expect(await run.disk.holds(), isTrue);
   });
 
   test('another person signs in while the store answers: the mark of the first '
@@ -255,13 +249,13 @@ void main() {
     gate.complete();
     await asking;
     expect(run.hub.purchasePending, isFalse, reason: 'not of this person');
-    expect(await onDisk(), isTrue);
+    expect(await run.disk.holds(), isTrue);
 
     await run.client.auth.setInitialSession(sessionOf(alice));
     expect(run.hub.purchasePending, isTrue);
     await run.hub.catchUp(force: true);
     expect(run.hub.purchasePending, isFalse);
-    expect(await onDisk(), isFalse);
+    expect(await run.disk.holds(), isFalse);
   });
 
   test('another person signs in while the disk is read: only the one the store '
@@ -275,7 +269,7 @@ void main() {
     gate.complete();
     await asking;
     expect(run.hub.purchasePending, isFalse);
-    expect(await onDisk(bob), isFalse);
-    expect(await onDisk(), isTrue);
+    expect(await run.disk.holds(bob), isFalse);
+    expect(await run.disk.holds(), isTrue);
   });
 }
