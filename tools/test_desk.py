@@ -183,9 +183,11 @@ class PackageTest(unittest.TestCase):
         after = lessons.with_lessons(before)
         languages = re.findall(r"- path: (assets/l10n/\S+)\.ear\.json\n", before)
         self.assertEqual(len(languages), 12)
-        added = [f"    - content/v1/{c}/" for c in ("voc", "pno")]
-        added += [f"    - path: {x}.{c}.json" for x in languages for c in ("voc", "pno")]
-        for line in added:
+        lines = {c: [f"    - content/v1/{c}/", *(f"    - path: {x}.{c}.json" for x in languages)] for c in ("voc", "pno")}
+        closed = [c for c in lines if lines[c][0] + "\n" not in before]
+        self.assertEqual(closed, ["pno"])  # the voice course is open
+        added = [line for c in closed for line in lines[c]]
+        for line in lines["voc"] + lines["pno"]:
             self.assertEqual(after.count(line + "\n"), 1, line)
             self.assertTrue((ROOT / line.split("- ")[1].removeprefix("path: ")).exists(), line)
         left = after
@@ -201,7 +203,7 @@ class PackageTest(unittest.TestCase):
             root = Path(folder)
             file = root / "pubspec.yaml"
             file.write_bytes((ROOT / "pubspec.yaml").read_bytes())
-            look = [sys.executable, "-c", "import sys; sys.exit(7 if 'content/v1/voc/' in open('pubspec.yaml').read() else 0)"]
+            look = [sys.executable, "-c", "import sys; sys.exit(7 if 'content/v1/pno/' in open('pubspec.yaml').read() else 0)"]
             self.assertEqual(lessons.run(look, root), 7)
             self.assertEqual(file.read_bytes(), (ROOT / "pubspec.yaml").read_bytes())
             with self.assertRaises(FileNotFoundError):
