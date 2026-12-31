@@ -82,8 +82,8 @@ class LessonToolTest(unittest.TestCase):
         # the 14 store listings follow the new counts (OST-209 gate stays strict)
         store = self.root / 'docs' / 'store'
         self.assertEqual(len(list(store.glob('listing*.json'))), 14)
-        ear = lt.expected_counts(self.root)['courses']['ear']['lessons']
-        self.assertIn(str(before['lessons'] + 1 + ear), (store / 'listing.json').read_text('utf-8'))
+        others = sum(c['lessons'] for name, c in lt.expected_counts(self.root)['courses'].items() if name != 'gtr')
+        self.assertIn(str(before['lessons'] + 1 + others), (store / 'listing.json').read_text('utf-8'))
 
     def test_sync_files_lesson_text_into_course_files_and_check_flags_stale(self) -> None:
         calls: list[list[str]] = []
