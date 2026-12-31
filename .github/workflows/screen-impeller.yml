@@ -4,6 +4,8 @@ name: screen-impeller-android (not required)
 # NOT REQUIRED for now: the whole emulator is sometimes lost under Impeller, so screen-tests.yml
 # runs them with Impeller off. A red run here says so and is not repeated. A file of its own, so that
 # it never changes the result of screen-tests. Keep the steps in line with screen-tests.yml.
+# A lost emulator (that one cause) ends this job green with "RESULT: emulator lost" and a warning, so
+# that `main` is not red for it; a failed journey turns it red. Read the RESULT line, not the colour.
 
 on:
   push:
@@ -107,10 +109,21 @@ jobs:
           adb="$ANDROID_HOME/platform-tools/adb"
           "$adb" -s emulator-5554 logcat -c
           nohup "$adb" -s emulator-5554 logcat -v brief -s flutter > "$RUNNER_TEMP/flutter-logcat.log" 2>&1 &
+          status=0
           flutter drive --no-pub -d emulator-5554 \
             --driver=test_driver/screen_journeys_driver.dart \
             --target=integration_test/screen_journeys.dart \
-            --dart-define=OSTINATO_FAKE_MIC=clean 2>&1 | tee build/screen-pictures/run.log
+            --dart-define=OSTINATO_FAKE_MIC=clean 2>&1 | tee build/screen-pictures/run.log || status=$?
+          if [ "$status" = 0 ]; then
+            echo "RESULT: journeys passed with Impeller" | tee -a "$GITHUB_STEP_SUMMARY"
+          # One known cause only (OS-22): the driver lost the app AND the whole device is gone.
+          elif grep -q "Service has disappeared" build/screen-pictures/run.log &&
+            ! "$adb" -s emulator-5554 get-state > /dev/null 2>&1; then
+            echo "::warning title=emulator lost::OS-22: the emulator was lost; the journeys did not finish."
+            echo "RESULT: emulator lost, journeys NOT finished" | tee -a "$GITHUB_STEP_SUMMARY"
+          else
+            exit "$status"
+          fi
 
       # Shows which renderer drew. Engine lines only.
       - name: Renderer the app drew with
@@ -118,8 +131,9 @@ jobs:
         run: |
           grep -i -E "impeller|rendering backend" "$RUNNER_TEMP/flutter-logcat.log" | head -n 8 || echo "no renderer line in the device log"
 
-      - name: Emulator log after a red run
-        if: ${{ failure() }}
+      # Also on a green job: a lost emulator ends green here.
+      - name: Emulator log
+        if: ${{ !cancelled() }}
         run: tail -n 80 "$RUNNER_TEMP/emulator.log"
 
       # actions/upload-artifact v7.0.2 (40 karakterlik SHA ile sabitli)
