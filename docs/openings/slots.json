@@ -3,7 +3,6 @@
     "voice": "ostinatoVoiceAvailable",
     "piano": "ostinatoPianoAvailable",
     "sync": "ostinatoProgressSyncAvailable",
-    "parent": "ostinatoParentalConsentEnabled",
     "crash": "ostinatoCrashReportSenderConfigured",
     "usage": "ostinatoUsageEventsAvailable"
   },
@@ -42,9 +41,7 @@
     },
     "faq-14": {
       "kind": "support",
-      "switches": [
-        "parent"
-      ]
+      "switches": []
     },
     "faq-15-kept": {
       "kind": "support",

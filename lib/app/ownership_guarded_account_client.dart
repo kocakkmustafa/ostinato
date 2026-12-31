@@ -45,7 +45,8 @@ final class OwnershipGuardedAccountClient extends MotionAccountClient {
   final AccountPageOwnership _pageOwnership;
 
   /// O2-044: whether this age is not taken here, because under 13 was the
-  /// answer on this device. Null while the parent path is switched off.
+  /// answer on this device. Null while the parent path is closed and
+  /// no such answer is kept.
   final Future<bool> Function(MotionAgeDeclaration age)? _signUpClosed;
 
   /// Opens the parent page instead of the refused sign-up.

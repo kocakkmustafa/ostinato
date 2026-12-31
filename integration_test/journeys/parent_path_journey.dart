@@ -7,8 +7,9 @@ import 'package:ostinato/app/parental_consent/parental_consent_page.dart';
 import '../support/journey.dart';
 
 /// The parent and age pages (O2-057) against the made-up account server. The
-/// two switches are on for these journeys only; the shipped app has them off,
-/// which the first journey walks through. Made-up addresses and ages only.
+/// parent path and the age question are open for these journeys only; the
+/// shipped app has both closed, which the first journey walks through. Made-up
+/// addresses and ages only.
 const _childEmail = 'child-fixture@example.invalid';
 const _parentEmail = 'parent-fixture@example.invalid';
 const _password = 'made-up-password';

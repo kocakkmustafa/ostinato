@@ -161,6 +161,28 @@ abstract final class VoiceCopy {
     '{v0} of {v1} sung notes matched.',
     'Söylenen {v1} notanın {v0} tanesi tuttu.',
   );
+  static const UiCopy measuredMatched = (
+    '{v0} of {v1} measured notes matched.',
+    'Ölçülen {v1} notanın {v0} tanesi tuttu.',
+  );
+  static const UiCopy notMeasured = (
+    'Not measured: {v0}. The app cannot judge these notes. Mark the ones you sang well.',
+    'Ölçülmedi: {v0}. Uygulama bu notaları değerlendiremiyor. İyi söylediklerini sen işaretle.',
+  );
+  static const UiCopy notMeasuredShort = (
+    'Not measured: {v0}.',
+    'Ölçülmedi: {v0}.',
+  );
+  static const UiCopy markNote = (
+    'Note {v0}, not measured: I sang it well',
+    '{v0}. nota, ölçülmedi: iyi söyledim',
+  );
+  static const UiCopy markAll = ('Mark all', 'Hepsini işaretle');
+  static const UiCopy unmarkAll = ('Clear all marks', 'İşaretleri kaldır');
+  static const UiCopy ownMarks = (
+    'Marked by you: {v0} of {v1}. This is your own word, not a measurement.',
+    'Senin işaretin: {v1} notanın {v0} tanesi. Bu senin beyanın, ölçüm değil.',
+  );
   static const UiCopy passed = (
     'That matches the goal of this lesson.',
     'Bu, dersin hedefini tutuyor.',
@@ -285,8 +307,8 @@ abstract final class VoiceCopy {
     'Art arda beş tekrar yeter. Bir dakika dinlen.',
   );
   static const UiCopy unreadable = (
-    'The data kept for the voice course on this device cannot be read or saved, so singing stays closed here. Check that the phone has free space, update the app and try again.',
-    'Ses kursu için bu cihazda tutulan bilgiler okunamıyor ya da kaydedilemiyor; bu yüzden söyleme burada kapalı kalır. Telefonda boş yer olduğunu denetle, uygulamayı güncelle ve yeniden dene.',
+    'The data kept for singing on this device cannot be read or saved, so singing stays closed here. Check that the phone has free space, update the app and try again.',
+    'Söyleme için bu cihazda tutulan bilgiler okunamıyor ya da kaydedilemiyor; bu yüzden söyleme burada kapalı kalır. Telefonda boş yer olduğunu denetle, uygulamayı güncelle ve yeniden dene.',
   );
   static const UiCopy lineLabel = (
     'Pitch line: your voice against the notes of the line',
@@ -308,6 +330,13 @@ abstract final class VoiceCopy {
   );
 
   static const List<UiCopy> all = [
+    measuredMatched,
+    notMeasured,
+    notMeasuredShort,
+    markNote,
+    markAll,
+    unmarkAll,
+    ownMarks,
     section,
     open,
     safetyV1,

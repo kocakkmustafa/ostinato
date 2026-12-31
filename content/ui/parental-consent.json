@@ -1,5 +1,5 @@
 {
-  "$about": "ADR-008 parent-approval screen copy (lib/app/parental_consent/parental_consent_copy.dart), behind ostinatoParentalConsentEnabled (closed). EN+TR source pairs; all 14 catalogs carry them. Neutral wording: no \"wrong\", no \"soon\", no promise.",
+  "$about": "ADR-008 parent-approval screen copy (lib/app/parental_consent/parental_consent_copy.dart), of a screen that no build opens (closed, O2-091). EN+TR source pairs; all 14 catalogs carry them. Neutral wording: no \"wrong\", no \"soon\", no promise.",
   "messages": [
     {
       "id": "checkApproval",

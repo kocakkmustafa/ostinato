@@ -24,6 +24,7 @@ import 'voice_age.dart';
 import 'voice_copy.dart';
 import 'voice_gate.dart';
 import 'voice_key.dart';
+import 'voice_judge.dart';
 import 'voice_line.dart';
 import 'voice_parts_copy.dart';
 import 'voice_range.dart';
@@ -338,32 +339,44 @@ class _VoiceTaskScreenState extends State<VoiceTaskScreen> {
     final total = _s.total;
     return [
       if (_s.sungWell) ...[
-        if (total != null && !total.enough)
+        // Where no note could be measured there is nothing to say about one.
+        if (total != null &&
+            !total.enough &&
+            (total.notMeasured == 0 || total.sung > 0))
           _p(
             _t(VoiceCopy.notEnough),
             key: const Key('voice-result'),
             live: true,
           )
-        else if (total != null) ...[
+        else if (total != null && total.enough) ...[
           _p(
-            _t(VoiceCopy.matched, {'v0': total.matched, 'v1': total.judged}),
+            _t(
+              total.notMeasured == 0
+                  ? VoiceCopy.matched
+                  : VoiceCopy.measuredMatched,
+              {'v0': total.matched, 'v1': total.judged},
+            ),
             key: const Key('voice-result'),
             live: true,
           ),
-          if (_task.part == null)
+          // A goal that holds notes without a measurement gets no verdict.
+          if (_task.part == null && total.notMeasured == 0)
             _p(_t(total.passed ? VoiceCopy.passed : VoiceCopy.again)),
         ],
+        if (total != null && total.notMeasured > 0) ..._marks(total),
         if (_task.part case final part?)
           _p(
             _t(
               _s.partPassed
-                  ? part.ownWord
+                  ? part.ownWord || _s.keptOnMarks
                         ? VoicePartsCopy.keptOwnWord
                         : VoicePartsCopy.kept
                   : !part.ownWord && _s.withoutMic
                   ? VoicePartsCopy.needsMic
                   : !_s.canPassToday
                   ? VoicePartsCopy.blockedToday
+                  : !part.ownWord && _s.onOwnWord && _s.marksCanPass
+                  ? VoicePartsCopy.markToKeep
                   : VoicePartsCopy.notYet,
             ),
             key: const Key('voice-part-result'),
@@ -385,6 +398,49 @@ class _VoiceTaskScreenState extends State<VoiceTaskScreen> {
           () => _leave(VoiceOutcome.sung),
         ),
       if (_s.canUndo) _quiet('voice-undo', _t(VoiceCopy.undo), _s.undo),
+    ];
+  }
+
+  /// The notes without a measurement, for the person to mark.
+  List<Widget> _marks(VoiceResult total) {
+    final open = [
+      for (final (i, n) in total.notes.indexed)
+        if (n.result == VoiceNoteResult.notMeasured) i,
+    ];
+    final own = _s.marked.length;
+    final all = own == open.length;
+    return [
+      _p(
+        _t(VoiceCopy.notMeasured, {'v0': open.length}),
+        key: const Key('voice-not-measured'),
+        live: true,
+      ),
+      Wrap(
+        spacing: OstinatoSpace.sm,
+        children: [
+          for (final i in open)
+            FilterChip(
+              key: Key('voice-mark-$i'),
+              label: Text(
+                _s.placeOf(i),
+                semanticsLabel: _t(VoiceCopy.markNote, {'v0': _s.placeOf(i)}),
+              ),
+              selected: _s.marked.contains(i),
+              onSelected: (yes) => _s.mark(i, yes),
+            ),
+        ],
+      ),
+      if (open.length > 1)
+        _quiet(
+          'voice-mark-all',
+          _t(all ? VoiceCopy.unmarkAll : VoiceCopy.markAll),
+          () => _s.markAll(!all),
+        ),
+      _p(
+        _t(VoiceCopy.ownMarks, {'v0': own, 'v1': open.length}),
+        key: const Key('voice-own-marks'),
+        style: _small,
+      ),
     ];
   }
 
@@ -730,7 +786,17 @@ class _VoiceTaskScreenState extends State<VoiceTaskScreen> {
   String _lineInWords() {
     final result = _s.result, plan = _s.plan;
     if (result != null && !_s.singing && !_s.asking) {
-      return _t(VoiceCopy.matched, {'v0': result.matched, 'v1': result.judged});
+      return [
+        if (result.judged > 0 || result.notMeasured == 0)
+          _t(
+            result.notMeasured == 0
+                ? VoiceCopy.matched
+                : VoiceCopy.measuredMatched,
+            {'v0': result.matched, 'v1': result.judged},
+          ),
+        if (result.notMeasured > 0)
+          _t(VoiceCopy.notMeasuredShort, {'v0': result.notMeasured}),
+      ].join(' ');
     }
     if (plan == null || _s.isRhythm) return '';
     return [
