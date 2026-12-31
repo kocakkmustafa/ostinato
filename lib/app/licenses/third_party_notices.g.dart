@@ -35,7 +35,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.''',
   ),
   ThirdPartyNotice(
-    packages: <String>['MediaPipeTasksCommon 0.10.21', 'MediaPipeTasksVision 0.10.21', 'androidx.activity:activity 1.9.0', 'androidx.activity:activity-ktx 1.9.0', 'androidx.annotation:annotation 1.10.0', 'androidx.annotation:annotation-experimental 1.4.1', 'androidx.annotation:annotation-jvm 1.10.0', 'androidx.appcompat:appcompat 1.1.0', 'androidx.appcompat:appcompat-resources 1.1.0', 'androidx.arch.core:core-common 2.2.0', 'androidx.arch.core:core-runtime 2.2.0', 'androidx.asynclayoutinflater:asynclayoutinflater 1.0.0', 'androidx.browser:browser 1.9.0', 'androidx.camera.featurecombinationquery:featurecombinationquery 1.6.2', 'androidx.camera:camera-camera2 1.6.2', 'androidx.camera:camera-camera2-pipe 1.6.2', 'androidx.camera:camera-core 1.6.2', 'androidx.camera:camera-lifecycle 1.6.2', 'androidx.camera:camera-video 1.6.2', 'androidx.collection:collection 1.4.2', 'androidx.collection:collection-jvm 1.4.2', 'androidx.collection:collection-ktx 1.4.2', 'androidx.concurrent:concurrent-futures 1.1.0', 'androidx.concurrent:concurrent-futures-ktx 1.1.0', 'androidx.coordinatorlayout:coordinatorlayout 1.0.0', 'androidx.core:core 1.17.0', 'androidx.core:core-backported-fixes 1.0.0', 'androidx.core:core-ktx 1.17.0', 'androidx.core:core-viewtree 1.0.0', 'androidx.cursoradapter:cursoradapter 1.0.0', 'androidx.customview:customview 1.1.0', 'androidx.datastore:datastore 1.1.7', 'androidx.datastore:datastore-android 1.1.7', 'androidx.datastore:datastore-core 1.1.7', 'androidx.datastore:datastore-core-android 1.1.7', 'androidx.datastore:datastore-core-okio 1.1.7', 'androidx.datastore:datastore-core-okio-jvm 1.1.7', 'androidx.datastore:datastore-preferences 1.1.7', 'androidx.datastore:datastore-preferences-android 1.1.7', 'androidx.datastore:datastore-preferences-core 1.1.7', 'androidx.datastore:datastore-preferences-core-android 1.1.7', 'androidx.datastore:datastore-preferences-proto 1.1.7', 'androidx.documentfile:documentfile 1.0.0', 'androidx.drawerlayout:drawerlayout 1.0.0', 'androidx.exifinterface:exifinterface 1.4.2', 'androidx.fragment:fragment 1.7.1', 'androidx.fragment:fragment-ktx 1.7.1', 'androidx.interpolator:interpolator 1.0.0', 'androidx.legacy:legacy-support-core-ui 1.0.0', 'androidx.legacy:legacy-support-core-utils 1.0.0', 'androidx.lifecycle:lifecycle-common 2.7.0', 'androidx.lifecycle:lifecycle-common-java8 2.7.0', 'androidx.lifecycle:lifecycle-livedata 2.7.0', 'androidx.lifecycle:lifecycle-livedata-core 2.7.0', 'androidx.lifecycle:lifecycle-livedata-core-ktx 2.7.0', 'androidx.lifecycle:lifecycle-process 2.7.0', 'androidx.lifecycle:lifecycle-runtime 2.7.0', 'androidx.lifecycle:lifecycle-runtime-ktx 2.7.0', 'androidx.lifecycle:lifecycle-viewmodel 2.7.0', 'androidx.lifecycle:lifecycle-viewmodel-ktx 2.7.0', 'androidx.lifecycle:lifecycle-viewmodel-savedstate 2.7.0', 'androidx.loader:loader 1.0.0', 'androidx.localbroadcastmanager:localbroadcastmanager 1.0.0', 'androidx.media3:media3-common 1.9.2', 'androidx.media3:media3-container 1.9.2', 'androidx.media3:media3-database 1.9.2', 'androidx.media3:media3-datasource 1.9.2', 'androidx.media3:media3-decoder 1.9.2', 'androidx.media3:media3-exoplayer 1.9.2', 'androidx.media3:media3-exoplayer-dash 1.9.2', 'androidx.media3:media3-exoplayer-hls 1.9.2', 'androidx.media3:media3-exoplayer-rtsp 1.9.2', 'androidx.media3:media3-exoplayer-smoothstreaming 1.9.2', 'androidx.media3:media3-extractor 1.9.2', 'androidx.media3:media3-muxer 1.9.2', 'androidx.preference:preference 1.2.1', 'androidx.print:print 1.0.0', 'androidx.profileinstaller:profileinstaller 1.3.1', 'androidx.recyclerview:recyclerview 1.0.0', 'androidx.savedstate:savedstate 1.2.1', 'androidx.savedstate:savedstate-ktx 1.2.1', 'androidx.slidingpanelayout:slidingpanelayout 1.2.0', 'androidx.startup:startup-runtime 1.1.1', 'androidx.swiperefreshlayout:swiperefreshlayout 1.0.0', 'androidx.tracing:tracing 1.3.0', 'androidx.tracing:tracing-android 1.3.0', 'androidx.tracing:tracing-ktx 1.3.0', 'androidx.transition:transition 1.4.1', 'androidx.vectordrawable:vectordrawable 1.1.0', 'androidx.vectordrawable:vectordrawable-animated 1.1.0', 'androidx.versionedparcelable:versionedparcelable 1.1.1', 'androidx.viewpager:viewpager 1.0.0', 'androidx.window.extensions.core:core 1.0.0', 'androidx.window:window 1.2.0', 'androidx.window:window-java 1.2.0', 'app_links 7.0.0', 'com.getkeepsafe.relinker:relinker 1.4.5', 'com.google.android.datatransport:transport-api 3.0.0', 'com.google.android.datatransport:transport-backend-cct 3.1.8', 'com.google.android.datatransport:transport-runtime 3.1.8', 'com.google.auto.value:auto-value-annotations 1.6.3', 'com.google.code.findbugs:jsr305 3.0.2', 'com.google.code.gson:gson 2.13.2', 'com.google.crypto.tink:tink-android 1.23.0', 'com.google.dagger:dagger 2.59', 'com.google.errorprone:error_prone_annotations 2.50.0', 'com.google.firebase:firebase-encoders 17.0.0', 'com.google.firebase:firebase-encoders-json 18.0.0', 'com.google.firebase:firebase-encoders-proto 16.0.0', 'com.google.flogger:flogger 0.6', 'com.google.flogger:flogger-system-backend 0.6', 'com.google.guava:failureaccess 1.0.3', 'com.google.guava:guava 33.7.2-android', 'com.google.guava:listenablefuture 9999.0-empty-to-avoid-conflict-with-guava', 'com.google.j2objc:j2objc-annotations 3.1', 'com.google.mediapipe:tasks-core 0.10.29', 'com.google.mediapipe:tasks-vision 0.10.29', 'com.squareup.okio:okio 3.4.0', 'com.squareup.okio:okio-jvm 3.4.0', 'jakarta.inject:jakarta.inject-api 2.0.1', 'javax.inject:javax.inject 1', 'org.jetbrains.kotlin:kotlin-android-extensions-runtime 1.9.22', 'org.jetbrains.kotlin:kotlin-bom 1.8.0', 'org.jetbrains.kotlin:kotlin-parcelize-runtime 1.9.22', 'org.jetbrains.kotlin:kotlin-stdlib 2.4.10', 'org.jetbrains.kotlin:kotlin-stdlib-jdk7 1.8.0', 'org.jetbrains.kotlin:kotlin-stdlib-jdk8 1.8.0', 'org.jetbrains.kotlinx:atomicfu 0.28.0', 'org.jetbrains.kotlinx:atomicfu-jvm 0.28.0', 'org.jetbrains.kotlinx:kotlinx-coroutines-android 1.9.0', 'org.jetbrains.kotlinx:kotlinx-coroutines-bom 1.9.0', 'org.jetbrains.kotlinx:kotlinx-coroutines-core 1.9.0', 'org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm 1.9.0', 'org.jetbrains:annotations 23.0.0', 'org.jspecify:jspecify 1.0.1', 'Abseil (inside MediaPipe)', 'audio_dsp (multichannel-audio-tools) (inside MediaPipe)', 'FlatBuffers (inside MediaPipe)', 'gemmlowp (inside MediaPipe)', 'KleidiAI (inside MediaPipe)', 'OpenCV (4.5.3 on iOS, 4.12.0 on Android) (inside MediaPipe)', 'ruy (inside MediaPipe)', 'SentencePiece (inside MediaPipe)', 'tcmalloc (inside MediaPipe)', 'TensorFlow and TensorFlow Lite (inside MediaPipe)', 'TensorFlow Text (inside MediaPipe)'],
+    packages: <String>['MediaPipeTasksCommon 0.10.33', 'MediaPipeTasksVision 0.10.33', 'androidx.activity:activity 1.9.0', 'androidx.activity:activity-ktx 1.9.0', 'androidx.annotation:annotation 1.10.0', 'androidx.annotation:annotation-experimental 1.4.1', 'androidx.annotation:annotation-jvm 1.10.0', 'androidx.appcompat:appcompat 1.1.0', 'androidx.appcompat:appcompat-resources 1.1.0', 'androidx.arch.core:core-common 2.2.0', 'androidx.arch.core:core-runtime 2.2.0', 'androidx.asynclayoutinflater:asynclayoutinflater 1.0.0', 'androidx.browser:browser 1.9.0', 'androidx.camera.featurecombinationquery:featurecombinationquery 1.6.2', 'androidx.camera:camera-camera2 1.6.2', 'androidx.camera:camera-camera2-pipe 1.6.2', 'androidx.camera:camera-core 1.6.2', 'androidx.camera:camera-lifecycle 1.6.2', 'androidx.camera:camera-video 1.6.2', 'androidx.collection:collection 1.4.2', 'androidx.collection:collection-jvm 1.4.2', 'androidx.collection:collection-ktx 1.4.2', 'androidx.concurrent:concurrent-futures 1.1.0', 'androidx.concurrent:concurrent-futures-ktx 1.1.0', 'androidx.coordinatorlayout:coordinatorlayout 1.0.0', 'androidx.core:core 1.17.0', 'androidx.core:core-backported-fixes 1.0.0', 'androidx.core:core-ktx 1.17.0', 'androidx.core:core-viewtree 1.0.0', 'androidx.cursoradapter:cursoradapter 1.0.0', 'androidx.customview:customview 1.1.0', 'androidx.datastore:datastore 1.1.7', 'androidx.datastore:datastore-android 1.1.7', 'androidx.datastore:datastore-core 1.1.7', 'androidx.datastore:datastore-core-android 1.1.7', 'androidx.datastore:datastore-core-okio 1.1.7', 'androidx.datastore:datastore-core-okio-jvm 1.1.7', 'androidx.datastore:datastore-preferences 1.1.7', 'androidx.datastore:datastore-preferences-android 1.1.7', 'androidx.datastore:datastore-preferences-core 1.1.7', 'androidx.datastore:datastore-preferences-core-android 1.1.7', 'androidx.datastore:datastore-preferences-proto 1.1.7', 'androidx.documentfile:documentfile 1.0.0', 'androidx.drawerlayout:drawerlayout 1.0.0', 'androidx.exifinterface:exifinterface 1.4.2', 'androidx.fragment:fragment 1.7.1', 'androidx.fragment:fragment-ktx 1.7.1', 'androidx.interpolator:interpolator 1.0.0', 'androidx.legacy:legacy-support-core-ui 1.0.0', 'androidx.legacy:legacy-support-core-utils 1.0.0', 'androidx.lifecycle:lifecycle-common 2.7.0', 'androidx.lifecycle:lifecycle-common-java8 2.7.0', 'androidx.lifecycle:lifecycle-livedata 2.7.0', 'androidx.lifecycle:lifecycle-livedata-core 2.7.0', 'androidx.lifecycle:lifecycle-livedata-core-ktx 2.7.0', 'androidx.lifecycle:lifecycle-process 2.7.0', 'androidx.lifecycle:lifecycle-runtime 2.7.0', 'androidx.lifecycle:lifecycle-runtime-ktx 2.7.0', 'androidx.lifecycle:lifecycle-viewmodel 2.7.0', 'androidx.lifecycle:lifecycle-viewmodel-ktx 2.7.0', 'androidx.lifecycle:lifecycle-viewmodel-savedstate 2.7.0', 'androidx.loader:loader 1.0.0', 'androidx.localbroadcastmanager:localbroadcastmanager 1.0.0', 'androidx.media3:media3-common 1.9.2', 'androidx.media3:media3-container 1.9.2', 'androidx.media3:media3-database 1.9.2', 'androidx.media3:media3-datasource 1.9.2', 'androidx.media3:media3-decoder 1.9.2', 'androidx.media3:media3-exoplayer 1.9.2', 'androidx.media3:media3-exoplayer-dash 1.9.2', 'androidx.media3:media3-exoplayer-hls 1.9.2', 'androidx.media3:media3-exoplayer-rtsp 1.9.2', 'androidx.media3:media3-exoplayer-smoothstreaming 1.9.2', 'androidx.media3:media3-extractor 1.9.2', 'androidx.media3:media3-muxer 1.9.2', 'androidx.preference:preference 1.2.1', 'androidx.print:print 1.0.0', 'androidx.profileinstaller:profileinstaller 1.3.1', 'androidx.recyclerview:recyclerview 1.0.0', 'androidx.savedstate:savedstate 1.2.1', 'androidx.savedstate:savedstate-ktx 1.2.1', 'androidx.slidingpanelayout:slidingpanelayout 1.2.0', 'androidx.startup:startup-runtime 1.1.1', 'androidx.swiperefreshlayout:swiperefreshlayout 1.0.0', 'androidx.tracing:tracing 1.3.0', 'androidx.tracing:tracing-android 1.3.0', 'androidx.tracing:tracing-ktx 1.3.0', 'androidx.transition:transition 1.4.1', 'androidx.vectordrawable:vectordrawable 1.1.0', 'androidx.vectordrawable:vectordrawable-animated 1.1.0', 'androidx.versionedparcelable:versionedparcelable 1.1.1', 'androidx.viewpager:viewpager 1.0.0', 'androidx.window.extensions.core:core 1.0.0', 'androidx.window:window 1.2.0', 'androidx.window:window-java 1.2.0', 'app_links 7.0.0', 'com.getkeepsafe.relinker:relinker 1.4.5', 'com.google.android.datatransport:transport-api 3.0.0', 'com.google.android.datatransport:transport-backend-cct 3.1.8', 'com.google.android.datatransport:transport-runtime 3.1.8', 'com.google.auto.value:auto-value-annotations 1.6.3', 'com.google.code.findbugs:jsr305 3.0.2', 'com.google.code.gson:gson 2.13.2', 'com.google.crypto.tink:tink-android 1.23.0', 'com.google.dagger:dagger 2.59', 'com.google.errorprone:error_prone_annotations 2.50.0', 'com.google.firebase:firebase-encoders 17.0.0', 'com.google.firebase:firebase-encoders-json 18.0.0', 'com.google.firebase:firebase-encoders-proto 16.0.0', 'com.google.flogger:flogger 0.6', 'com.google.flogger:flogger-system-backend 0.6', 'com.google.guava:failureaccess 1.0.3', 'com.google.guava:guava 33.7.2-android', 'com.google.guava:listenablefuture 9999.0-empty-to-avoid-conflict-with-guava', 'com.google.j2objc:j2objc-annotations 3.1', 'com.google.mediapipe:tasks-core 0.10.35', 'com.google.mediapipe:tasks-vision 0.10.35', 'com.squareup.okio:okio 3.4.0', 'com.squareup.okio:okio-jvm 3.4.0', 'jakarta.inject:jakarta.inject-api 2.0.1', 'javax.inject:javax.inject 1', 'org.jetbrains.kotlin:kotlin-android-extensions-runtime 1.9.22', 'org.jetbrains.kotlin:kotlin-bom 1.8.0', 'org.jetbrains.kotlin:kotlin-parcelize-runtime 1.9.22', 'org.jetbrains.kotlin:kotlin-stdlib 2.4.10', 'org.jetbrains.kotlin:kotlin-stdlib-jdk7 1.8.0', 'org.jetbrains.kotlin:kotlin-stdlib-jdk8 1.8.0', 'org.jetbrains.kotlinx:atomicfu 0.28.0', 'org.jetbrains.kotlinx:atomicfu-jvm 0.28.0', 'org.jetbrains.kotlinx:kotlinx-coroutines-android 1.9.0', 'org.jetbrains.kotlinx:kotlinx-coroutines-bom 1.9.0', 'org.jetbrains.kotlinx:kotlinx-coroutines-core 1.9.0', 'org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm 1.9.0', 'org.jetbrains:annotations 23.0.0', 'org.jspecify:jspecify 1.0.1', 'Abseil (inside MediaPipe)', 'audio-to-tactile (WAV reader) (inside MediaPipe)', 'audio_dsp (multichannel-audio-tools) (inside MediaPipe)', 'FlatBuffers (inside MediaPipe)', 'gemmlowp (inside MediaPipe)', 'KleidiAI (inside MediaPipe)', 'OpenCV 4.13.0 (inside MediaPipe)', 'ruy (inside MediaPipe)', 'SentencePiece (inside MediaPipe)', 'tcmalloc (inside MediaPipe)', 'TensorFlow and TensorFlow Lite (inside MediaPipe)', 'TensorFlow Text (inside MediaPipe)'],
     text: r'''                                 Apache License
                            Version 2.0, January 2004
                         http://www.apache.org/licenses/
@@ -1036,110 +1036,50 @@ The above copyright notice and this permission notice shall be included in all c
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.''',
   ),
   ThirdPartyNotice(
-    packages: <String>['glog (inside MediaPipe)'],
-    text: r'''Copyright (c) 2008, Google Inc.
-All rights reserved.
+    packages: <String>['ICU 78 (inside MediaPipe)'],
+    text: r'''UNICODE LICENSE V3
 
-Redistribution and use in source and binary forms, with or without
-modification, are permitted provided that the following conditions are
-met:
+COPYRIGHT AND PERMISSION NOTICE
 
-    * Redistributions of source code must retain the above copyright
-notice, this list of conditions and the following disclaimer.
-    * Redistributions in binary form must reproduce the above
-copyright notice, this list of conditions and the following disclaimer
-in the documentation and/or other materials provided with the
-distribution.
-    * Neither the name of Google Inc. nor the names of its
-contributors may be used to endorse or promote products derived from
-this software without specific prior written permission.
+Copyright © 2016-2025 Unicode, Inc.
 
-THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
-"AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
-LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
-A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
-OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
-SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
-LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
-DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
-THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
-(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
-OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+NOTICE TO USER: Carefully read the following legal agreement. BY
+DOWNLOADING, INSTALLING, COPYING OR OTHERWISE USING DATA FILES, AND/OR
+SOFTWARE, YOU UNEQUIVOCALLY ACCEPT, AND AGREE TO BE BOUND BY, ALL OF THE
+TERMS AND CONDITIONS OF THIS AGREEMENT. IF YOU DO NOT AGREE, DO NOT
+DOWNLOAD, INSTALL, COPY, DISTRIBUTE OR USE THE DATA FILES OR SOFTWARE.
 
+Permission is hereby granted, free of charge, to any person obtaining a
+copy of data files and any associated documentation (the "Data Files") or
+software and any associated documentation (the "Software") to deal in the
+Data Files or Software without restriction, including without limitation
+the rights to use, copy, modify, merge, publish, distribute, and/or sell
+copies of the Data Files or Software, and to permit persons to whom the
+Data Files or Software are furnished to do so, provided that either (a)
+this copyright and permission notice appear with all copies of the Data
+Files or Software, or (b) this copyright and permission notice appear in
+associated Documentation.
 
-A function gettimeofday in utilities.cc is based on
+THE DATA FILES AND SOFTWARE ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY
+KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT OF
+THIRD PARTY RIGHTS.
 
-http://www.google.com/codesearch/p?hl=en#dR3YEbitojA/COPYING&q=GetSystemTimeAsFileTime%20license:bsd
+IN NO EVENT SHALL THE COPYRIGHT HOLDER OR HOLDERS INCLUDED IN THIS NOTICE
+BE LIABLE FOR ANY CLAIM, OR ANY SPECIAL INDIRECT OR CONSEQUENTIAL DAMAGES,
+OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS,
+WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION,
+ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THE DATA
+FILES OR SOFTWARE.
 
-The license of this code is:
+Except as contained in this notice, the name of a copyright holder shall
+not be used in advertising or otherwise to promote the sale, use or other
+dealings in these Data Files or Software without prior written
+authorization of the copyright holder.
 
-Copyright (c) 2003-2008, Jouni Malinen <j@w1.fi> and contributors
-All Rights Reserved.
+SPDX-License-Identifier: Unicode-3.0
 
-Redistribution and use in source and binary forms, with or without
-modification, are permitted provided that the following conditions are
-met:
-
-1. Redistributions of source code must retain the above copyright
-   notice, this list of conditions and the following disclaimer.
-
-2. Redistributions in binary form must reproduce the above copyright
-   notice, this list of conditions and the following disclaimer in the
-   documentation and/or other materials provided with the distribution.
-
-3. Neither the name(s) of the above-listed copyright holder(s) nor the
-   names of its contributors may be used to endorse or promote products
-   derived from this software without specific prior written permission.
-
-THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
-"AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
-LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
-A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
-OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
-SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
-LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
-DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
-THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
-(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
-OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.''',
-  ),
-  ThirdPartyNotice(
-    packages: <String>['ICU 69 (inside MediaPipe)'],
-    text: r'''COPYRIGHT AND PERMISSION NOTICE (ICU 58 and later)
-
-Copyright © 1991-2020 Unicode, Inc. All rights reserved.
-Distributed under the Terms of Use in https://www.unicode.org/copyright.html.
-
-Permission is hereby granted, free of charge, to any person obtaining
-a copy of the Unicode data files and any associated documentation
-(the "Data Files") or Unicode software and any associated documentation
-(the "Software") to deal in the Data Files or Software
-without restriction, including without limitation the rights to use,
-copy, modify, merge, publish, distribute, and/or sell copies of
-the Data Files or Software, and to permit persons to whom the Data Files
-or Software are furnished to do so, provided that either
-(a) this copyright and permission notice appear with all copies
-of the Data Files or Software, or
-(b) this copyright and permission notice appear in associated
-Documentation.
-
-THE DATA FILES AND SOFTWARE ARE PROVIDED "AS IS", WITHOUT WARRANTY OF
-ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE
-WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
-NONINFRINGEMENT OF THIRD PARTY RIGHTS.
-IN NO EVENT SHALL THE COPYRIGHT HOLDER OR HOLDERS INCLUDED IN THIS
-NOTICE BE LIABLE FOR ANY CLAIM, OR ANY SPECIAL INDIRECT OR CONSEQUENTIAL
-DAMAGES, OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE,
-DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER
-TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR
-PERFORMANCE OF THE DATA FILES OR SOFTWARE.
-
-Except as contained in this notice, the name of a copyright holder
-shall not be used in advertising or otherwise to promote the sale,
-use or other dealings in these Data Files or Software without prior
-written authorization of the copyright holder.
-
----------------------
+----------------------------------------------------------------------
 
 Third-Party Software Licenses
 
@@ -1147,7 +1087,9 @@ This section contains third-party software notices and/or additional
 terms for licensed third-party software components included within ICU
 libraries.
 
-1. ICU License - ICU 1.8.1 to ICU 57.1
+----------------------------------------------------------------------
+
+ICU License - ICU 1.8.1 to ICU 57.1
 
 COPYRIGHT AND PERMISSION NOTICE
 
@@ -1182,7 +1124,9 @@ of the copyright holder.
 All trademarks and registered trademarks mentioned herein are the
 property of their respective owners.
 
-2. Chinese/Japanese Word Break Dictionary Data (cjdict.txt)
+----------------------------------------------------------------------
+
+Chinese/Japanese Word Break Dictionary Data (cjdict.txt)
 
  #     The Google Chrome software developed by Google is licensed under
  # the BSD license. Other software included in this distribution is
@@ -1386,33 +1330,33 @@ property of their respective owners.
  #
  #  ---------------COPYING.ipadic-----END----------------------------------
 
-3. Lao Word Break Dictionary Data (laodict.txt)
+----------------------------------------------------------------------
 
- #  Copyright (c) 2013 International Business Machines Corporation
- #  and others. All Rights Reserved.
+Lao Word Break Dictionary Data (laodict.txt)
+
+ # Copyright (C) 2016 and later: Unicode, Inc. and others.
+ # License & terms of use: http://www.unicode.org/copyright.html
+ # Copyright (c) 2015 International Business Machines Corporation
+ # and others. All Rights Reserved.
  #
- # Project: https://github.com/veer66/lao-dictionary
- # Dictionary: https://github.com/veer66/lao-dictionary/blob/master/Lao-Dictionary.txt
- # License: https://github.com/veer66/lao-dictionary/blob/master/Lao-Dictionary-LICENSE.txt
- #              (copied below)
+ # Project: https://github.com/rober42539/lao-dictionary
+ # Dictionary: https://github.com/rober42539/lao-dictionary/laodict.txt
+ # License: https://github.com/rober42539/lao-dictionary/LICENSE.txt
+ #          (copied below)
  #
- #  This file is derived from the above dictionary, with slight
- #  modifications.
+ #	This file is derived from the above dictionary version of Nov 22, 2020
  #  ----------------------------------------------------------------------
  #  Copyright (C) 2013 Brian Eugene Wilson, Robert Martin Campbell.
  #  All rights reserved.
  #
  #  Redistribution and use in source and binary forms, with or without
- #  modification,
- #  are permitted provided that the following conditions are met:
+ #  modification, are permitted provided that the following conditions are met:
  #
- #
- # Redistributions of source code must retain the above copyright notice, this
- #  list of conditions and the following disclaimer. Redistributions in
- #  binary form must reproduce the above copyright notice, this list of
- #  conditions and the following disclaimer in the documentation and/or
- #  other materials provided with the distribution.
- #
+ #  Redistributions of source code must retain the above copyright notice, this
+ #  list of conditions and the following disclaimer. Redistributions in binary
+ #  form must reproduce the above copyright notice, this list of conditions and
+ #  the following disclaimer in the documentation and/or other materials
+ #  provided with the distribution.
  #
  # THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
  # "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
@@ -1428,7 +1372,9 @@ property of their respective owners.
  # OF THE POSSIBILITY OF SUCH DAMAGE.
  #  --------------------------------------------------------------------------
 
-4. Burmese Word Break Dictionary Data (burmesedict.txt)
+----------------------------------------------------------------------
+
+Burmese Word Break Dictionary Data (burmesedict.txt)
 
  #  Copyright (c) 2014 International Business Machines Corporation
  #  and others. All Rights Reserved.
@@ -1468,7 +1414,9 @@ property of their respective owners.
  #  SUCH DAMAGE.
  #  --------------------------------------------------------------------------
 
-5. Time Zone Database
+----------------------------------------------------------------------
+
+Time Zone Database
 
   ICU uses the public domain data and code derived from Time Zone
 Database for its time zone support. The ownership of the TZ database
@@ -1491,7 +1439,9 @@ Database section 7.
  #    making a contribution to the database or code waives all rights to
  #    future claims in that contribution or in the TZ Database.
 
-6. Google double-conversion
+----------------------------------------------------------------------
+
+Google double-conversion
 
 Copyright 2006-2011, the V8 project authors. All rights reserved.
 Redistribution and use in source and binary forms, with or without
@@ -1518,264 +1468,35 @@ LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
 DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
 THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
-OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.''',
-  ),
-  ThirdPartyNotice(
-    packages: <String>['libjpeg-turbo 2.1.0 (inside MediaPipe)'],
-    text: r'''libjpeg-turbo
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
-This software is based in part on the work of the Independent JPEG Group.
+----------------------------------------------------------------------
 
-libjpeg-turbo is covered by the IJG License, the Modified (3-clause) BSD License and the zlib License.
+JSON parsing library (nlohmann/json)
 
-The Modified (3-clause) BSD License
-===================================
+File: vendor/json/upstream/single_include/nlohmann/json.hpp (only for ICU4C)
 
-Copyright (C)2009-2021 D. R. Commander.  All Rights Reserved.
-Copyright (C)2015 Viktor Szathmáry.  All Rights Reserved.
+MIT License
 
-Redistribution and use in source and binary forms, with or without
-modification, are permitted provided that the following conditions are met:
+Copyright (c) 2013-2022 Niels Lohmann
 
-- Redistributions of source code must retain the above copyright notice,
-  this list of conditions and the following disclaimer.
-- Redistributions in binary form must reproduce the above copyright notice,
-  this list of conditions and the following disclaimer in the documentation
-  and/or other materials provided with the distribution.
-- Neither the name of the libjpeg-turbo Project nor the names of its
-  contributors may be used to endorse or promote products derived from this
-  software without specific prior written permission.
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
 
-THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS",
-AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
-IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
-ARE DISCLAIMED.  IN NO EVENT SHALL THE COPYRIGHT HOLDERS OR CONTRIBUTORS BE
-LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
-CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
-SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
-INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
-CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
-ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
-POSSIBILITY OF SUCH DAMAGE.
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
 
-
-
-LEGAL ISSUES
-============
-
-In plain English:
-
-1. We don't promise that this software works.  (But if you find any bugs,
-   please let us know!)
-2. You can use this software for whatever you want.  You don't have to pay us.
-3. You may not pretend that you wrote this software.  If you use it in a
-   program, you must acknowledge somewhere in your documentation that
-   you've used the IJG code.
-
-In legalese:
-
-The authors make NO WARRANTY or representation, either express or implied,
-with respect to this software, its quality, accuracy, merchantability, or
-fitness for a particular purpose.  This software is provided "AS IS", and you,
-its user, assume the entire risk as to its quality and accuracy.
-
-This software is copyright (C) 1991-2020, Thomas G. Lane, Guido Vollbeding.
-All Rights Reserved except as specified below.
-
-Permission is hereby granted to use, copy, modify, and distribute this
-software (or portions thereof) for any purpose, without fee, subject to these
-conditions:
-(1) If any part of the source code for this software is distributed, then this
-README file must be included, with this copyright and no-warranty notice
-unaltered; and any additions, deletions, or changes to the original files
-must be clearly indicated in accompanying documentation.
-(2) If only executable code is distributed, then the accompanying
-documentation must state that "this software is based in part on the work of
-the Independent JPEG Group".
-(3) Permission for use of this software is granted only if the user accepts
-full responsibility for any undesirable consequences; the authors accept
-NO LIABILITY for damages of any kind.
-
-These conditions apply to any software derived from or based on the IJG code,
-not just to the unmodified library.  If you use our work, you ought to
-acknowledge us.
-
-Permission is NOT granted for the use of any IJG author's name or company name
-in advertising or publicity relating to this software or products derived from
-it.  This software may be referred to only as "the Independent JPEG Group's
-software".
-
-We specifically permit and encourage the use of this software as the basis of
-commercial products, provided that all warranty or liability claims are
-assumed by the product vendor.''',
-  ),
-  ThirdPartyNotice(
-    packages: <String>['libpng 1.6.37 (inside MediaPipe)'],
-    text: r'''COPYRIGHT NOTICE, DISCLAIMER, and LICENSE
-=========================================
-
-PNG Reference Library License version 2
----------------------------------------
-
- * Copyright (c) 1995-2019 The PNG Reference Library Authors.
- * Copyright (c) 2018-2019 Cosmin Truta.
- * Copyright (c) 2000-2002, 2004, 2006-2018 Glenn Randers-Pehrson.
- * Copyright (c) 1996-1997 Andreas Dilger.
- * Copyright (c) 1995-1996 Guy Eric Schalnat, Group 42, Inc.
-
-The software is supplied "as is", without warranty of any kind,
-express or implied, including, without limitation, the warranties
-of merchantability, fitness for a particular purpose, title, and
-non-infringement.  In no event shall the Copyright owners, or
-anyone distributing the software, be liable for any damages or
-other liability, whether in contract, tort or otherwise, arising
-from, out of, or in connection with the software, or the use or
-other dealings in the software, even if advised of the possibility
-of such damage.
-
-Permission is hereby granted to use, copy, modify, and distribute
-this software, or portions hereof, for any purpose, without fee,
-subject to the following restrictions:
-
- 1. The origin of this software must not be misrepresented; you
-    must not claim that you wrote the original software.  If you
-    use this software in a product, an acknowledgment in the product
-    documentation would be appreciated, but is not required.
-
- 2. Altered source versions must be plainly marked as such, and must
-    not be misrepresented as being the original software.
-
- 3. This Copyright notice may not be removed or altered from any
-    source or altered source distribution.
-
-PNG Reference Library License version 1 (for libpng 0.5 through 1.6.35)
------------------------------------------------------------------------
-
-libpng versions 1.0.7, July 1, 2000, through 1.6.35, July 15, 2018 are
-Copyright (c) 2000-2002, 2004, 2006-2018 Glenn Randers-Pehrson, are
-derived from libpng-1.0.6, and are distributed according to the same
-disclaimer and license as libpng-1.0.6 with the following individuals
-added to the list of Contributing Authors:
-
-    Simon-Pierre Cadieux
-    Eric S. Raymond
-    Mans Rullgard
-    Cosmin Truta
-    Gilles Vollant
-    James Yu
-    Mandar Sahastrabuddhe
-    Google Inc.
-    Vadim Barkov
-
-and with the following additions to the disclaimer:
-
-    There is no warranty against interference with your enjoyment of
-    the library or against infringement.  There is no warranty that our
-    efforts or the library will fulfill any of your particular purposes
-    or needs.  This library is provided with all faults, and the entire
-    risk of satisfactory quality, performance, accuracy, and effort is
-    with the user.
-
-Some files in the "contrib" directory and some configure-generated
-files that are distributed with libpng have other copyright owners, and
-are released under other open source licenses.
-
-libpng versions 0.97, January 1998, through 1.0.6, March 20, 2000, are
-Copyright (c) 1998-2000 Glenn Randers-Pehrson, are derived from
-libpng-0.96, and are distributed according to the same disclaimer and
-license as libpng-0.96, with the following individuals added to the
-list of Contributing Authors:
-
-    Tom Lane
-    Glenn Randers-Pehrson
-    Willem van Schaik
-
-libpng versions 0.89, June 1996, through 0.96, May 1997, are
-Copyright (c) 1996-1997 Andreas Dilger, are derived from libpng-0.88,
-and are distributed according to the same disclaimer and license as
-libpng-0.88, with the following individuals added to the list of
-Contributing Authors:
-
-    John Bowler
-    Kevin Bracey
-    Sam Bushell
-    Magnus Holmgren
-    Greg Roelofs
-    Tom Tanner
-
-Some files in the "scripts" directory have other copyright owners,
-but are released under this license.
-
-libpng versions 0.5, May 1995, through 0.88, January 1996, are
-Copyright (c) 1995-1996 Guy Eric Schalnat, Group 42, Inc.
-
-For the purposes of this copyright and license, "Contributing Authors"
-is defined as the following set of individuals:
-
-    Andreas Dilger
-    Dave Martindale
-    Guy Eric Schalnat
-    Paul Schmidt
-    Tim Wegner
-
-The PNG Reference Library is supplied "AS IS".  The Contributing
-Authors and Group 42, Inc. disclaim all warranties, expressed or
-implied, including, without limitation, the warranties of
-merchantability and of fitness for any purpose.  The Contributing
-Authors and Group 42, Inc. assume no liability for direct, indirect,
-incidental, special, exemplary, or consequential damages, which may
-result from the use of the PNG Reference Library, even if advised of
-the possibility of such damage.
-
-Permission is hereby granted to use, copy, modify, and distribute this
-source code, or portions hereof, for any purpose, without fee, subject
-to the following restrictions:
-
- 1. The origin of this source code must not be misrepresented.
-
- 2. Altered versions must be plainly marked as such and must not
-    be misrepresented as being the original source.
-
- 3. This Copyright notice may not be removed or altered from any
-    source or altered source distribution.
-
-The Contributing Authors and Group 42, Inc. specifically permit,
-without fee, and encourage the use of this source code as a component
-to supporting the PNG file format in commercial products.  If you use
-this source code in a product, acknowledgment is not required but would
-be appreciated.''',
-  ),
-  ThirdPartyNotice(
-    packages: <String>['libwebp (inside MediaPipe)'],
-    text: r'''Copyright (c) 2010, Google Inc. All rights reserved.
-
-Redistribution and use in source and binary forms, with or without
-modification, are permitted provided that the following conditions are
-met:
-
-  * Redistributions of source code must retain the above copyright
-    notice, this list of conditions and the following disclaimer.
-
-  * Redistributions in binary form must reproduce the above copyright
-    notice, this list of conditions and the following disclaimer in
-    the documentation and/or other materials provided with the
-    distribution.
-
-  * Neither the name of Google nor the names of its contributors may
-    be used to endorse or promote products derived from this software
-    without specific prior written permission.
-
-THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
-"AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
-LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
-A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
-HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
-SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
-LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
-DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
-THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
-(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
-OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.''',
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.''',
   ),
   ThirdPartyNotice(
     packages: <String>['MiniZip (zlib contrib) (inside MediaPipe)'],
@@ -1973,6 +1694,31 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.''',
  */''',
   ),
   ThirdPartyNotice(
+    packages: <String>['utf8_range (part of Protocol Buffers) (inside MediaPipe)'],
+    text: r'''MIT License
+
+Copyright (c) 2019 Yibo Cai
+Copyright 2022 Google LLC
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.''',
+  ),
+  ThirdPartyNotice(
     packages: <String>['XNNPACK (inside MediaPipe)'],
     text: r'''BSD License
 
@@ -2007,12 +1753,12 @@ ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.''',
   ),
   ThirdPartyNotice(
-    packages: <String>['zlib 1.2.11 (inside MediaPipe)'],
+    packages: <String>['zlib 1.3.2.1 (inside MediaPipe)'],
     text: r'''zlib
 
-  version 1.2.11, January 15th, 2017
+  version 1.3.2.1
 
-  Copyright (C) 1995-2017 Jean-loup Gailly and Mark Adler
+  Copyright (C) 1995-2026 Jean-loup Gailly and Mark Adler
 
   This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages

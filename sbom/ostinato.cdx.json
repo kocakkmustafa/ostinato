@@ -1,7 +1,7 @@
 {
  "bomFormat": "CycloneDX",
  "specVersion": "1.6",
- "serialNumber": "urn:uuid:023aaa7f-1305-5156-bcab-de44dd72be4e",
+ "serialNumber": "urn:uuid:c7bc1ea5-b393-5d78-8693-ff3aeb96d45d",
  "version": 1,
  "metadata": {
   "component": {
@@ -20,15 +20,15 @@
   "properties": [
    {
     "name": "ostinato:input-sha256:pubspec.lock",
-    "value": "ca5ba1791650c1def4d601751c3dea7bfad7d2fd33662fbc5106fc9c07bfcb54"
+    "value": "5c307de0be28211627e600bcedbf81e80ae212f1445a4779a256aca220adadea"
    },
    {
     "name": "ostinato:input-sha256:ios/Podfile.lock",
-    "value": "d2c1c1d46059424b40619dddf698c641b9f288de2cf7aecd7cc1baac01a73e84"
+    "value": "a74989648c55acf1eb553994ee8499850b60adb6322de18cad9108bea89797bd"
    },
    {
     "name": "ostinato:input-sha256:android/app/build.gradle.kts",
-    "value": "c66b5cb125c15062b05fd5b1ee2cfffd998f229311562d4fd221e1f2f48e1284"
+    "value": "776e7f739e24659df759f184b873911eab1357197aa1c6acbae841f953fea7dd"
    },
    {
     "name": "ostinato:input-sha256:android/build.gradle.kts",
@@ -2539,10 +2539,10 @@
   },
   {
    "type": "library",
-   "bom-ref": "pkg:pub/motion_camera@0.4.0",
+   "bom-ref": "pkg:pub/motion_camera@0.4.1",
    "name": "motion_camera",
-   "version": "0.4.0",
-   "purl": "pkg:pub/motion_camera@0.4.0",
+   "version": "0.4.1",
+   "purl": "pkg:pub/motion_camera@0.4.1",
    "scope": "required",
    "properties": [
     {
@@ -5364,10 +5364,10 @@
   },
   {
    "type": "library",
-   "bom-ref": "pkg:cocoapods/MediaPipeTasksCommon@0.10.21",
+   "bom-ref": "pkg:cocoapods/MediaPipeTasksCommon@0.10.33",
    "name": "MediaPipeTasksCommon",
-   "version": "0.10.21",
-   "purl": "pkg:cocoapods/MediaPipeTasksCommon@0.10.21",
+   "version": "0.10.33",
+   "purl": "pkg:cocoapods/MediaPipeTasksCommon@0.10.33",
    "scope": "required",
    "properties": [
     {
@@ -5385,10 +5385,10 @@
   },
   {
    "type": "library",
-   "bom-ref": "pkg:cocoapods/MediaPipeTasksVision@0.10.21",
+   "bom-ref": "pkg:cocoapods/MediaPipeTasksVision@0.10.33",
    "name": "MediaPipeTasksVision",
-   "version": "0.10.21",
-   "purl": "pkg:cocoapods/MediaPipeTasksVision@0.10.21",
+   "version": "0.10.33",
+   "purl": "pkg:cocoapods/MediaPipeTasksVision@0.10.33",
    "scope": "required",
    "properties": [
     {
@@ -8788,11 +8788,11 @@
   },
   {
    "type": "library",
-   "bom-ref": "pkg:maven/com.google.mediapipe/tasks-core@0.10.29",
+   "bom-ref": "pkg:maven/com.google.mediapipe/tasks-core@0.10.35",
    "name": "tasks-core",
    "group": "com.google.mediapipe",
-   "version": "0.10.29",
-   "purl": "pkg:maven/com.google.mediapipe/tasks-core@0.10.29",
+   "version": "0.10.35",
+   "purl": "pkg:maven/com.google.mediapipe/tasks-core@0.10.35",
    "scope": "required",
    "properties": [
     {
@@ -8814,11 +8814,11 @@
   },
   {
    "type": "library",
-   "bom-ref": "pkg:maven/com.google.mediapipe/tasks-vision@0.10.29",
+   "bom-ref": "pkg:maven/com.google.mediapipe/tasks-vision@0.10.35",
    "name": "tasks-vision",
    "group": "com.google.mediapipe",
-   "version": "0.10.29",
-   "purl": "pkg:maven/com.google.mediapipe/tasks-vision@0.10.29",
+   "version": "0.10.35",
+   "purl": "pkg:maven/com.google.mediapipe/tasks-vision@0.10.35",
    "scope": "required",
    "properties": [
     {
@@ -8918,11 +8918,11 @@
   },
   {
    "type": "library",
-   "bom-ref": "pkg:maven/io.flutter/arm64_v8a_release@1.0.0-af7e796e161ae0bb1ff0758c71a7105418bd9ded",
+   "bom-ref": "pkg:maven/io.flutter/arm64_v8a_release@1.0.0-89c39edfdfae2949f6806e4a315c0c08522238b7",
    "name": "arm64_v8a_release",
    "group": "io.flutter",
-   "version": "1.0.0-af7e796e161ae0bb1ff0758c71a7105418bd9ded",
-   "purl": "pkg:maven/io.flutter/arm64_v8a_release@1.0.0-af7e796e161ae0bb1ff0758c71a7105418bd9ded",
+   "version": "1.0.0-89c39edfdfae2949f6806e4a315c0c08522238b7",
+   "purl": "pkg:maven/io.flutter/arm64_v8a_release@1.0.0-89c39edfdfae2949f6806e4a315c0c08522238b7",
    "scope": "required",
    "properties": [
     {
@@ -8944,11 +8944,11 @@
   },
   {
    "type": "library",
-   "bom-ref": "pkg:maven/io.flutter/armeabi_v7a_release@1.0.0-af7e796e161ae0bb1ff0758c71a7105418bd9ded",
+   "bom-ref": "pkg:maven/io.flutter/armeabi_v7a_release@1.0.0-89c39edfdfae2949f6806e4a315c0c08522238b7",
    "name": "armeabi_v7a_release",
    "group": "io.flutter",
-   "version": "1.0.0-af7e796e161ae0bb1ff0758c71a7105418bd9ded",
-   "purl": "pkg:maven/io.flutter/armeabi_v7a_release@1.0.0-af7e796e161ae0bb1ff0758c71a7105418bd9ded",
+   "version": "1.0.0-89c39edfdfae2949f6806e4a315c0c08522238b7",
+   "purl": "pkg:maven/io.flutter/armeabi_v7a_release@1.0.0-89c39edfdfae2949f6806e4a315c0c08522238b7",
    "scope": "required",
    "properties": [
     {
@@ -8970,11 +8970,11 @@
   },
   {
    "type": "library",
-   "bom-ref": "pkg:maven/io.flutter/flutter_embedding_release@1.0.0-af7e796e161ae0bb1ff0758c71a7105418bd9ded",
+   "bom-ref": "pkg:maven/io.flutter/flutter_embedding_release@1.0.0-89c39edfdfae2949f6806e4a315c0c08522238b7",
    "name": "flutter_embedding_release",
    "group": "io.flutter",
-   "version": "1.0.0-af7e796e161ae0bb1ff0758c71a7105418bd9ded",
-   "purl": "pkg:maven/io.flutter/flutter_embedding_release@1.0.0-af7e796e161ae0bb1ff0758c71a7105418bd9ded",
+   "version": "1.0.0-89c39edfdfae2949f6806e4a315c0c08522238b7",
+   "purl": "pkg:maven/io.flutter/flutter_embedding_release@1.0.0-89c39edfdfae2949f6806e4a315c0c08522238b7",
    "scope": "required",
    "properties": [
     {
@@ -8996,11 +8996,11 @@
   },
   {
    "type": "library",
-   "bom-ref": "pkg:maven/io.flutter/x86_64_release@1.0.0-af7e796e161ae0bb1ff0758c71a7105418bd9ded",
+   "bom-ref": "pkg:maven/io.flutter/x86_64_release@1.0.0-89c39edfdfae2949f6806e4a315c0c08522238b7",
    "name": "x86_64_release",
    "group": "io.flutter",
-   "version": "1.0.0-af7e796e161ae0bb1ff0758c71a7105418bd9ded",
-   "purl": "pkg:maven/io.flutter/x86_64_release@1.0.0-af7e796e161ae0bb1ff0758c71a7105418bd9ded",
+   "version": "1.0.0-89c39edfdfae2949f6806e4a315c0c08522238b7",
+   "purl": "pkg:maven/io.flutter/x86_64_release@1.0.0-89c39edfdfae2949f6806e4a315c0c08522238b7",
    "scope": "required",
    "properties": [
     {

@@ -219,7 +219,7 @@ dependencies {
     // their patched versions by a version CONSTRAINT (it only raises the
     // resolved version of a component some dependency already brings in; it
     // adds no dependency of its own and does not touch the pinned MediaPipe
-    // `tasks-vision` 0.10.29, whose POM asks for protobuf-javalite 4.26.1 as a
+    // `tasks-vision` 0.10.35, whose POM asks for protobuf-javalite 4.26.1 as a
     // plain version, not `strictly`).
     constraints {
         implementation("com.google.guava:guava:33.7.2-android") {
