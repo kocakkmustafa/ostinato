@@ -189,6 +189,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   ProgressRecord? dco_decode_opt_box_autoadd_progress_record(dynamic raw);
 
   @protected
+  Int64List? dco_decode_opt_list_prim_i_64_strict(dynamic raw);
+
+  @protected
   ProgressAttempt dco_decode_progress_attempt(dynamic raw);
 
   @protected
@@ -454,6 +457,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   ProgressRecord? sse_decode_opt_box_autoadd_progress_record(
     SseDeserializer deserializer,
   );
+
+  @protected
+  Int64List? sse_decode_opt_list_prim_i_64_strict(SseDeserializer deserializer);
 
   @protected
   ProgressAttempt sse_decode_progress_attempt(SseDeserializer deserializer);
@@ -789,6 +795,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   void sse_encode_opt_box_autoadd_progress_record(
     ProgressRecord? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_list_prim_i_64_strict(
+    Int64List? self,
     SseSerializer serializer,
   );
 

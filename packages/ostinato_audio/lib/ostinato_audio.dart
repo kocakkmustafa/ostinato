@@ -25,6 +25,7 @@ export 'src/gate/audio_confidence_gate.dart';
 export 'src/harmony/chord_detector.dart';
 export 'src/harmony/chroma.dart';
 export 'src/onset/attack_locator.dart';
+export 'src/onset/neural_onset_detector.dart';
 export 'src/onset/onset_detector.dart';
 export 'src/pitch/pitch_source.dart';
 export 'src/pitch/precise_tuner.dart';

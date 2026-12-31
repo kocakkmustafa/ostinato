@@ -60,6 +60,19 @@ const String _modelNotice =
     'a verified organisation, and the Google model card it refers to does '
     'not name the detector.';
 
+/// The note-beginning model was trained on CC BY 4.0 recordings, which asks
+/// for the authors, the licence and what was changed to be named.
+const String _onsetModelNotice =
+    'The model that finds where guitar notes begin was trained by Yula Lab on '
+    'GuitarSet 1.1.0: Qingyang Xi, Rachel M. Bittner, Johan Pauwels, Xuzhou '
+    'Ye and Juan P. Bello, "GuitarSet: A Dataset for Guitar Transcription", '
+    'ISMIR 2018.\n'
+    'Source: https://zenodo.org/records/3371780\n'
+    'Licence: Creative Commons Attribution 4.0 International, '
+    'https://creativecommons.org/licenses/by/4.0/\n'
+    'Changes: the recordings were filtered, turned into band energies and '
+    'varied in level and noise for training. No recording is part of the app.';
+
 bool _registered = false;
 
 /// Kayıtları bir kez ekler (idempotent). `LicensePage` açılmadan önce çağrılır.
@@ -86,6 +99,13 @@ void registerOstinatoLicenses({AssetBundle? bundle}) {
       LicenseEntryWithLineBreaks(<String>[
         'pose_landmarker_full (model)',
       ], _modelNotice),
+    ),
+  );
+  LicenseRegistry.addLicense(
+    () => Stream<LicenseEntry>.value(
+      const LicenseEntryWithLineBreaks(<String>[
+        'note beginnings (model)',
+      ], _onsetModelNotice),
     ),
   );
 }

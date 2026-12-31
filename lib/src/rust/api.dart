@@ -454,6 +454,9 @@ class NoteJudgeInput {
   final PlatformInt64 minAnalysisMs;
   final double clipPeak;
 
+  /// Notanın başladığı yerler (Dart `noteAttacks`); yalnız perde notasında okunur.
+  final Int64List? noteStarts;
+
   const NoteJudgeInput({
     required this.samples,
     required this.sampleRate,
@@ -469,6 +472,7 @@ class NoteJudgeInput {
     required this.skipAfterOnsetMs,
     required this.minAnalysisMs,
     required this.clipPeak,
+    this.noteStarts,
   });
 
   @override
@@ -486,7 +490,8 @@ class NoteJudgeInput {
       incomplete.hashCode ^
       skipAfterOnsetMs.hashCode ^
       minAnalysisMs.hashCode ^
-      clipPeak.hashCode;
+      clipPeak.hashCode ^
+      noteStarts.hashCode;
 
   @override
   bool operator ==(Object other) =>
@@ -506,7 +511,8 @@ class NoteJudgeInput {
           incomplete == other.incomplete &&
           skipAfterOnsetMs == other.skipAfterOnsetMs &&
           minAnalysisMs == other.minAnalysisMs &&
-          clipPeak == other.clipPeak;
+          clipPeak == other.clipPeak &&
+          noteStarts == other.noteStarts;
 }
 
 enum NoteJudgeKind { pitch, onset, degree }
