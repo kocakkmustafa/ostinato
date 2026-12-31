@@ -80,7 +80,8 @@ android {
         applicationId = "com.yulalab.ostinato"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
-        minSdk = flutter.minSdkVersion
+        // 2.0 runs on Android 9 (API 28) and later (OS-14).
+        minSdk = 28
         targetSdk = 37
         versionCode = flutter.versionCode
         versionName = flutter.versionName
