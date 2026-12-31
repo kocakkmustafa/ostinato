@@ -25,7 +25,6 @@ import '../../piano/piano_task_screen.dart';
 import '../../piano/piano_tuning_screen.dart';
 import '../../retention/weekly_goal.dart';
 import '../../retention/weekly_goal_store.dart';
-import '../../screens/settings_copy.dart';
 import '../../ostinato_release_policy.dart';
 import '../../ui_copy.dart';
 import '../../drill/drill_copy.dart';
@@ -814,20 +813,6 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
                 ),
               ],
             ),
-            if (lesson.expertPending) ...[
-              // OST-017: the honest label, on every lesson whose content has
-              // not been signed off by an expert yet.
-              const SizedBox(height: OstinatoSpace.sm),
-              Text(
-                uiText(context, SettingsCopy.expertReviewPending),
-                key: const Key('v1-reader-expert-pending'),
-                style: hankenText(
-                  size: OstinatoType.caption,
-                  color: palette.textMuted,
-                  height: 1.4,
-                ),
-              ),
-            ],
             const SizedBox(height: OstinatoSpace.md),
             GlassCard(
               key: const Key('v1-reader-banner'),

@@ -16,7 +16,7 @@ Ostinato ditawarkan di App Store. Halaman toko aplikasi di ponselmu menunjukkan 
 
 ## 3. Apakah Ostinato menggantikan guru?
 
-Tidak. Ostinato adalah alat latihan: aplikasi ini mendengarkan permainanmu dan menunjukkan apa yang didengarnya. Tidak ada guru musik yang menyetujui isi pelajarannya. Aplikasi juga mengatakannya: “Tidak ada ahli dari luar yang meninjau pelajaran.” Kamu bisa memakainya bersama pelajaran dengan guru.
+Tidak. Ostinato adalah alat latihan: aplikasi ini mendengarkan permainanmu dan menunjukkan apa yang didengarnya. Tidak ada guru musik yang menyetujui isi pelajarannya. Kamu bisa memakainya bersama pelajaran dengan guru.
 
 ## 4. Apa yang gratis, dan apa yang memerlukan keanggotaan?
 
