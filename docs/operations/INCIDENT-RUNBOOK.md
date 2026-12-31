@@ -70,10 +70,10 @@ Common read-only first checks for every type:
 - Record: migration name, what broke, fix migration name, whether data was lost.
 
 ### 3.5 Parental-consent mail not sending
-- Today: `ostinatoParentalConsentEnabled` is `false` (`lib/app/ostinato_release_policy.dart`), so an under-13 sign-up stays blocked and sends no request. The flag concerns only children under 13: an account from 13 up to the age of its country already asks a parent by mail, so this incident can occur today.
+- The parent path under 13 is closed in every build (no flag any more, O2-091), so an under-13 sign-up stays blocked and sends no request. This concerns only children under 13: an account from 13 up to the age of its country already asks a parent by mail, so this incident can occur today.
 - Shows up: the parent says no mail came; the function answers 503 `mail_unavailable` (`core:supabase/functions/motion-parental-consent/index.ts`) and logs `motion_consent_mail_failed` with the missing variable name, never a value.
 - First checks: the function logs (founder, dashboard) for that event; the issue text names the missing key, for example `missing:MOTION_SMTP_HOST` (`core:supabase/functions/_shared/motion_smtp.ts:113-116`). Limits may answer 429 `too_soon` or `daily_limit` instead.
-- Containment: for accounts from 13 up there is no switch, and none is needed: the account stays restricted until a parent approves. Only for children under 13, once the flag is open: the founder closes it by a new build. The gate fails closed in both cases. If a deployment caused the fault: way back by 3.10.
+- Containment: for accounts from 13 up there is no switch, and none is needed: the account stays restricted until a parent approves. The path under 13 is closed. The gate fails closed in both cases. If a deployment caused the fault: way back by 3.10.
 - Fix path: the founder corrects the SMTP secrets in the dashboard; no code change is needed for a missing secret.
 - Tell users: a note on the support page.
 - Record: which key was missing or wrong, when the mail provider account was last changed (founder).
@@ -170,7 +170,7 @@ Keys: on core `main` all nine take Supabase's new key lists first (`SUPABASE_SEC
 | The alarm is built but off | An outage is found when a user tells someone. The alarm function and the outside watch stand in core, both switched off and never tried on a hosted project | `core:docs/94-SAGLIK-ALARMI.md`, `core:.github/workflows/health-alarm.yml` |
 | The trial project is not in use yet | A second hosted project exists since 2026-12-22 (internal record), apart from live, for made-up accounts only. Until our tables and functions are installed there, only the local stack can show a fault | `core:docs/93-DENEME-PROJESI-KURULUMU.md`, `core:docs/80-YEREL-SUPABASE.md` |
 | No on-call | Nobody reacts outside a session the founder starts | team shape (one founder plus AI sessions) |
-| No remote kill switch for paid features or consent | Containment of a bad build is a store action plus a new build | `ostinatoParentalConsentEnabled` and the paid features in `lib/app/ostinato_release_policy.dart` (build constants) |
+| No remote kill switch for paid features or consent | Containment of a bad build is a store action plus a new build | The paid features in `lib/app/ostinato_release_policy.dart` (build constants); the consent path under 13 is closed in the code |
 | No function-failure log in verify-purchase | The store-check `catch` returns an error code and writes no log line, so the dashboard shows only response codes | `core:supabase/functions/motion-verify-purchase/index.ts:153-160` (no `console` call in this file or in `_shared/motion_store_provider.ts`) |
 | The deploy tool has not met the real provider | The command is written (3.10); how long it takes and what the provider answers is not measured | first run on the trial project |
 | No user notice channel | No status page and no in-app banner; only store text, support page, and an advisory update notice for signed-in accounts | section 3.3 |

@@ -16,7 +16,7 @@ Ostinato est proposé sur l’App Store. La page de la boutique sur ton téléph
 
 ## 3. Ostinato remplace-t-il un professeur ?
 
-Non. Ostinato est un outil de pratique : il écoute ce que tu joues et montre ce qu’il a entendu. Aucun professeur de musique n’a approuvé le contenu des leçons. L’appli le dit aussi : « Aucun spécialiste extérieur n'a relu les leçons. » Tu peux l’utiliser en complément de cours avec un professeur.
+Non. Ostinato est un outil de pratique : il écoute ce que tu joues et montre ce qu’il a entendu. Aucun professeur de musique n’a approuvé le contenu des leçons. Tu peux l’utiliser en complément de cours avec un professeur.
 
 ## 4. Qu’est-ce qui est gratuit, et qu’est-ce qui demande un abonnement ?
 

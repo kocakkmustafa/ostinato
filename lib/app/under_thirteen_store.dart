@@ -56,7 +56,7 @@ final class UnderThirteenStore {
 
   /// [read], and the wait token of the parent path as a second trace: a note
   /// that could not be written is written now, without a month, because the
-  /// token ends with an approval. The switch of the parent path does not count.
+  /// token ends with an approval. That the parent path is closed does not count.
   Future<UnderThirteenAnswer> readWith(Future<bool> Function() started) async {
     final kept = await read();
     if (kept.given) return kept;

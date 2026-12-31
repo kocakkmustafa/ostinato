@@ -222,10 +222,20 @@ void main() {
         if (ostinatoVoiceAvailable) 'voice',
         if (ostinatoPianoAvailable) 'piano',
         if (ostinatoProgressSyncAvailable) 'sync',
-        if (ostinatoParentalConsentEnabled) 'parent',
         if (ostinatoCrashReportSenderConfigured) 'crash',
         if (ostinatoUsageEventsAvailable) 'usage',
       });
+    });
+
+    // The parent path under 13 stays closed and has no switch (O2-091). A name
+    // whose constant is gone counts as open, so it must not be named here: the
+    // tool would write the answer of an open path.
+    test('the age answer follows no switch and has only its closed text', () {
+      expect(openings.constants.keys, isNot(contains('parent')));
+      expect(openings.slots['faq-14']!.switches, isEmpty);
+      for (final tag in openingTags) {
+        expect(openings.texts[tag]!['faq-14']!.keys, ['closed'], reason: tag);
+      }
     });
 
     test('a switch that is on, or was taken out after its opening, counts', () {
