@@ -157,8 +157,8 @@ abstract final class VoicePartsCopy {
     'Başlamadan önce portedeki yeni satırı oku. Sen denemeden önce çalınmaz; do sesini dinleyebilirsin.',
   );
   static const UiCopy doArticulation = (
-    'A new line of eight bars with slurs, dots and accents, on "la". You judge these by ear; the app compares the notes.',
-    'Bağ, nokta ve vurgu işaretli sekiz ölçülük yeni bir satır, "la" ile. Bunları kulağınla sen değerlendirirsin; uygulama notaları karşılaştırır.',
+    'A new line of eight bars with slurs, dots and accents, on "la". You judge these by ear; the app compares the notes it can measure.',
+    'Bağ, nokta ve vurgu işaretli sekiz ölçülük yeni bir satır, "la" ile. Bunları kulağınla sen değerlendirirsin; uygulama ölçebildiği notaları karşılaştırır.',
   );
   static const UiCopy doRange = (
     'First the line with the click, then one note held for 4 seconds.',

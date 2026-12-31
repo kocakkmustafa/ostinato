@@ -25,7 +25,6 @@ import '../../piano/piano_task_screen.dart';
 import '../../piano/piano_tuning_screen.dart';
 import '../../retention/weekly_goal.dart';
 import '../../retention/weekly_goal_store.dart';
-import '../../screens/settings_copy.dart';
 import '../../ostinato_release_policy.dart';
 import '../../ui_copy.dart';
 import '../../drill/drill_copy.dart';
@@ -200,6 +199,11 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
 
   /// O2-155: the sung part of a voice lesson, behind its safety gate.
   late final VoiceTask? _voice = VoiceTask.of(_l.lesson);
+
+  /// The app compares sung notes in this lesson or in a part of this test.
+  late final bool _comparesSinging =
+      (_voice?.compares ?? false) ||
+      VoiceTestPart.of(_l.id).any((p) => p.kind.compares);
 
   /// It was sung from this page and felt fine.
   bool _sung = false;
@@ -814,20 +818,6 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
                 ),
               ],
             ),
-            if (lesson.expertPending) ...[
-              // OST-017: the honest label, on every lesson whose content has
-              // not been signed off by an expert yet.
-              const SizedBox(height: OstinatoSpace.sm),
-              Text(
-                uiText(context, SettingsCopy.expertReviewPending),
-                key: const Key('v1-reader-expert-pending'),
-                style: hankenText(
-                  size: OstinatoType.caption,
-                  color: palette.textMuted,
-                  height: 1.4,
-                ),
-              ),
-            ],
             const SizedBox(height: OstinatoSpace.md),
             GlassCard(
               key: const Key('v1-reader-banner'),
@@ -855,6 +845,14 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
                       style: body,
                     ),
                   ),
+                  if (_comparesSinging) ...[
+                    const SizedBox(height: OstinatoSpace.xsPlus),
+                    Text(
+                      uiText(context, VoiceCopy.measuresSome),
+                      key: const Key('v1-reader-measures-some'),
+                      style: body,
+                    ),
+                  ],
                   if (_reason != null) ...[
                     const SizedBox(height: OstinatoSpace.xsPlus),
                     Text(

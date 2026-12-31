@@ -8,19 +8,15 @@ Para abrir Ajustes, toca «Preparación» en la pantalla principal y luego «Aju
 
 ## 1. ¿Qué es Ostinato y qué instrumentos y cursos están abiertos?
 
-Ostinato es una app de Yula Lab para practicar música. El micrófono escucha las notas que tocas y los ritmos que marcas con palmas, y la app muestra lo que oyó. En esta versión están abiertos el curso de guitarra y el curso de entrenamiento auditivo. El afinador también está abierto. Los cursos de canto y de piano no están abiertos en esta versión. La página de cada curso muestra cuántas lecciones tiene.
+Ostinato es una app de Yula Lab para practicar música. El micrófono escucha las notas que tocas o cantas y los ritmos que marcas con palmas, y la app muestra lo que oyó. En el canto solo puede medir algunas notas; cuando no puede, la pantalla lo dice y tú marcas la nota. En esta versión están abiertos el curso de guitarra, el curso de entrenamiento auditivo y el curso de canto. Las tareas de cantar y tararear del curso de canto son para personas de 18 años o más. Sus lecciones de lectura, escucha, ritmo y preguntas son para todas las edades. El afinador también está abierto. El curso de piano no está abierto en esta versión. La página de cada curso muestra cuántas lecciones tiene.
 
 ## 2. ¿Está Ostinato en App Store y Google Play?
 
 Ostinato se ofrece en App Store. La página de la tienda en tu teléfono muestra si se ofrece para tu dispositivo y tu país.
 
-## 3. ¿Ostinato reemplaza a un maestro?
-
-No. Ostinato es una herramienta de práctica: escucha lo que tocas y muestra lo que oyó. Ningún maestro de música ha aprobado el contenido de las lecciones. La app también lo dice: «Ningún especialista externo ha revisado las lecciones.» Puedes usarla junto con clases con un maestro.
-
 ## 4. ¿Qué es gratis y qué requiere una membresía?
 
-El nivel 1 del curso de guitarra y el nivel 1 del curso de entrenamiento auditivo son gratis. Los niveles siguientes requieren una membresía. El afinador es gratis. Puedes usar las lecciones gratuitas y el afinador sin una cuenta. Necesitas una cuenta para iniciar o restaurar una membresía. La membresía está vinculada a tu cuenta, así que funciona en cada dispositivo donde inicies sesión.
+El nivel 1 del curso de guitarra, del curso de entrenamiento auditivo y del curso de canto es gratis. Los niveles siguientes requieren una membresía. El afinador es gratis. Puedes usar las lecciones gratuitas y el afinador sin una cuenta. Necesitas una cuenta para iniciar o restaurar una membresía. La membresía está vinculada a tu cuenta, así que funciona en cada dispositivo donde inicies sesión.
 
 ## 5. ¿Cómo restauro una compra?
 
@@ -36,9 +32,9 @@ El mensaje es: «Esta suscripción está vinculada a otra cuenta. Para usarla, i
 
 ## 8. ¿Se envía mi audio a algún lado? ¿Cuándo usa la app el micrófono?
 
-La app pide permiso para usar el micrófono la primera vez que se mide algo: en la preparación, en el afinador o en una lección. Mientras practicas, el micrófono escucha las notas que tocas y los ritmos que marcas con palmas. En Ajustes, la app dice: «El audio se procesa en este dispositivo y no se sube».
+La app pide permiso para usar el micrófono la primera vez que se mide algo: en la preparación, en el afinador o en una lección. Mientras practicas, el micrófono escucha las notas que tocas o cantas y los ritmos que marcas con palmas. En Ajustes, la app dice: «El audio se procesa en este dispositivo y no se sube».
 
-Lo que tocas no se graba, a menos que actives «Escuchar mi propia grabación» en Ajustes. Esta opción está desactivada por defecto. Cuando está activada, la app guarda como máximo tres minutos de una pasada en un archivo de audio temporal y sin cifrar en este dispositivo, para que puedas escucharlo. Si una pasada se interrumpe y la continúas, guarda solo lo que tocas a partir de ahí. La app no sube este archivo. Lo elimina cuando empiezas la siguiente pasada, cuando una pasada falla o se abandona, cuando sales de la lección y cuando la app pasa a segundo plano. Si la app se cierra de forma inesperada, elimina el archivo la próxima vez que se abre.
+Las tareas de cantar no se graban. Lo que tocas no se graba, a menos que actives «Escuchar mi propia grabación» en Ajustes. Esta opción está desactivada por defecto. Cuando está activada, la app guarda como máximo tres minutos de una pasada en un archivo de audio temporal y sin cifrar en este dispositivo, para que puedas escucharlo. Si una pasada se interrumpe y la continúas, guarda solo lo que tocas a partir de ahí. La app no sube este archivo. Lo elimina cuando empiezas la siguiente pasada, cuando una pasada falla o se abandona, cuando sales de la lección y cuando la app pasa a segundo plano. Si la app se cierra de forma inesperada, elimina el archivo la próxima vez que se abre.
 
 La app cierra el micrófono cuando te detienes, sales de la pantalla, cambias de cuenta o pasas la app a segundo plano. Si después de eso el indicador de micrófono de tu teléfono sigue encendido, cierra la app. Sin el permiso del micrófono, igual puedes leer las lecciones y usar las autoevaluaciones.
 
@@ -90,7 +86,7 @@ La app guarda tus resultados de lecciones, tu racha y tu meta semanal en archivo
 
 En un teléfono nuevo, o después de eliminar y reinstalar la app, la app no recupera tu progreso por sí sola. No hemos probado pasar el progreso con una copia de seguridad del teléfono. Tu membresía está vinculada a tu cuenta: inicia sesión y, si hace falta, restaura tus compras.
 
-Con «Copiar progreso» en Ajustes puedes copiar tus resultados de lecciones, tus autoevaluaciones y las partes de prueba como texto (JSON). La copia no incluye tu racha ni tu meta semanal. Esta versión no puede volver a cargar la copia en la app. «Restablecer progreso» en Ajustes elimina de este dispositivo tu progreso en las lecciones, tus autoevaluaciones, las partes de prueba aprobadas, los puntos débiles del entrenamiento auditivo, el compás que está pendiente de volver a tocarse, los resúmenes de cámara de la lección de sentarse y tu respuesta a la pregunta sobre la edad para cantar. Tu racha y tu meta semanal se conservan. Esta acción no se puede deshacer.
+Con «Copiar progreso» en Ajustes puedes copiar tus resultados de lecciones, tus autoevaluaciones y las partes de prueba como texto (JSON). La copia no incluye tu racha ni tu meta semanal. Esta versión no puede volver a cargar la copia en la app. «Restablecer progreso» en Ajustes elimina de este dispositivo tu progreso en las lecciones, tus autoevaluaciones, las partes de prueba aprobadas, los puntos débiles del entrenamiento auditivo, el compás que espera que lo vuelvas a tocar, los resúmenes de cámara de la lección de sentarse, y la altura cómoda para tu voz, tu tono al hablar, tu rango vocal y tu respuesta sobre la edad guardados para el curso de canto. Si el canto está cerrado, por ejemplo por un descanso, el restablecimiento no lo abre antes. Tu racha y tu meta semanal se conservan. Esta acción no se puede deshacer.
 
 Sin una cuenta, puedes abrir la app y practicar las lecciones gratuitas sin conexión. Si tienes la sesión iniciada, la app también se abre sin conexión, siempre que haya podido verificar tu cuenta en este teléfono en los últimos siete días. Después necesita conexión al abrirse; sin ella, ofrece «Reintentar» y «Continuar como invitado». Continuar como invitado cierra tu sesión en este teléfono. El progreso de esa cuenta se queda en el teléfono y se abre de nuevo cuando inicias sesión. Si se pierde la conexión mientras la app está abierta, tu lección continúa y tu sesión sigue iniciada. Las lecciones de pago también pueden seguir abiertas por un tiempo. No cuentes con las lecciones de pago sin conexión. Si «Continuar como invitado» no hace nada la primera vez, tócalo de nuevo. Para iniciar sesión, restaurar una compra y eliminar una cuenta se necesita conexión.
 

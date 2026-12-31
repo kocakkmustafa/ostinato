@@ -91,10 +91,10 @@ The boundary test forbids packages from importing the app or each other and from
 6. Store server notifications arrive at `core:supabase/functions/motion-store-notifications` (not read in detail; not verified).
 7. A sandbox purchase has not been run end to end (no record in the repo; see `HANDOVER.md` Known gaps).
 
-### 2.4 Parental consent e-mail (flag closed)
+### 2.4 Parental consent e-mail (under 13 closed)
 
-1. `ostinatoParentalConsentEnabled = false` (`ostinato_release_policy.dart`), read only by the account start. While false the under-13 device path makes no consent request or status call. The account path (13 to the country's consent age) has no flag: Core's account page can send a parent e-mail (`docs/store/PRIVACY-DECLARATIONS-2.0.md`, table 1 row 5).
-2. When opened: the app keeps only a random wait token in one file (`parental_consent/consent_token_store.dart:5-12`); the page and controller are in `parental_consent/`, opened from `motion_account_bootstrap.dart:194-207`.
+1. The under-13 device path is closed in every build and has no flag any more (O2-091): it makes no consent request or status call, and an under-13 result is the permanent age block. The account path (13 to the country's consent age) has no flag: Core's account page can send a parent e-mail (`docs/store/PRIVACY-DECLARATIONS-2.0.md`, table 1 row 5).
+2. Only tests open it (`parentalConsentEnabled` of `bindMotionAccountRuntime`). Then the app keeps only a random wait token in one file (`parental_consent/consent_token_store.dart:5-12`); the page and controller are in `parental_consent/`, opened from `openParentalConsent` in `motion_account_bootstrap.dart`.
 3. Core client calls `motion-parental-consent` (`core:packages/motion_account/lib/src/motion_account_client.dart:775-776`, `:870-871`, `:911-912`).
 4. The function mails one approval link to the parent over SMTP configured by `MOTION_SMTP_*` settings; without a complete configuration it fails closed with `mail_unavailable` (`core:supabase/functions/motion-parental-consent/index.ts:30-33`, `:116`). Key names only are listed here; the SMTP values are not in any repo.
 5. The server stores only a digest of the wait token (`consent_token_store.dart:6-9`); tables `motion_parental_consents`, `motion_device_consents`, `motion_consent_decisions` (`core:supabase/migrations/`).
@@ -141,7 +141,7 @@ flowchart LR
 | Supabase to store | Receipt verification, store notifications | Provider credentials held as function secrets (names in `core:supabase/functions/_shared/motion_store_provider.ts`; values not in any repo) |
 | Supabase internal | Edge function to database | Service-role key inside the function; clients are limited by RLS policies (`core:supabase/migrations/20260924230933_motion_foundation.sql:29-45`) |
 | Device to yulalab.com | Terms and privacy links opened in the browser; nothing is sent by the app (`ostinato_membership_page.dart:769`, `:776`) | None (public pages) |
-| Supabase to parent | One consent e-mail | SMTP credentials as function settings (flag closed) |
+| Supabase to parent | One consent e-mail | SMTP credentials as function settings (under 13: path closed) |
 | Device to Google model host | Build-time download of the pose model, not runtime (`tool/fetch_pose_model.sh:24`) | SHA-256 check in the script (`:22`) |
 
 Whether production policies equal the repo's migrations was never compared (see `HANDOVER.md`).
@@ -153,14 +153,13 @@ File `lib/app/ostinato_release_policy.dart` at this main. A "device-day define" 
 | Flag | Line | Value | What it gates |
 |---|---|---|---|
 | `ostinatoPaidFeaturesAvailable` | 6 | `true` | Subscriptions: account page, paid-access gate, membership page, purchase listener |
-| `ostinatoOpenInstruments` | 14 | `{'guitar'}` | Which instrument courses open; voice and piano show a "coming soon" page |
+| `ostinatoOpenInstruments` | 14 | `{'guitar', 'voice'}` | Which instrument courses open; the piano has no entry |
 | `ostinatoEarTrainingOpen` | 21 | `true` | Ear-training course |
 | `ostinatoListenTryFixRepeatOpen` | 31 | `false` | Listen, try, fix, repeat loop in the practice result; opens only when the phone measurement passes both main cells (`docs/device-day/verdict/OST-009-VERDICT.md`), never on the computer runs |
 | `ostinatoTeenPurchasePolicy` | 39 | `storeFamilyControls` | 13-17 accounts waiting for consent see offers; the store family controls decide the purchase |
 | `ostinatoProgressSyncAvailable` | 46 | `false` | Lesson progress between two phones; while false there is no card, no state file and no network call |
-| `ostinatoParentalConsentEnabled` | 57 | `false` | Under-13 parental consent flow; while false the under-13 result is the permanent age block |
 
-The stage (root), the fading guides and the first three minutes have no switch any more (O2-072, O2-073, O2-074). Closed: 7, all literal `false` (the table above and `ostinatoAgeQuestionAtOpening`, `ostinatoMidiKeyboardAvailable`, `ostinatoMidiBluetoothAvailable`, `ostinatoCrashReportSenderConfigured`). Open: 2 (`ostinatoPaidFeaturesAvailable`, `ostinatoEarTrainingOpen`); two more are values, not switches. Comment drift: the ear-training comment still says "48 lessons + 2 level tests" (`:17`) while the tree counts 65 + 2 (`python3 tool/count_lessons.py`).
+The stage (root), the fading guides and the first three minutes have no switch any more (O2-072, O2-073, O2-074). Closed: 6, all literal `false` (the table above and `ostinatoAgeQuestionAtOpening`, `ostinatoMidiKeyboardAvailable`, `ostinatoMidiBluetoothAvailable`, `ostinatoCrashReportSenderConfigured`). Open: 2 (`ostinatoPaidFeaturesAvailable`, `ostinatoEarTrainingOpen`); two more are values, not switches. Comment drift: the ear-training comment still says "48 lessons + 2 level tests" (`:17`) while the tree counts 65 + 2 (`python3 tool/count_lessons.py`).
 
 ## 5. Known gaps in this map
 

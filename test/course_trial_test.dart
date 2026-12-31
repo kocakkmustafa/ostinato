@@ -56,7 +56,8 @@ Future<V1CourseCatalog> _fromFolder(String course) async => V1CourseCatalog([
       V1Lesson.fromJson(jsonDecode(f.readAsStringSync())),
 ], course: course);
 
-/// O2-155: the desk gets a way into the closed courses, the users do not.
+/// O2-155: the desk gets a way into every course, the users only into the open
+/// ones.
 void main() {
   group('never in a store build', () {
     test('a release build ignores the define', () {
@@ -96,27 +97,26 @@ void main() {
       expect(AppTranslationsDelegate.trialCourseCatalogs, isEmpty);
     });
 
-    test('the courses stay closed and their lessons out of the package', () {
-      expect(ostinatoOpenInstruments, {'guitar'});
-      expect(ostinatoVoiceAvailable, isFalse);
+    test('the piano stays closed and its lessons out of the package', () {
+      expect(ostinatoOpenInstruments, {'guitar', 'voice'});
       expect(ostinatoPianoAvailable, isFalse);
       expect(ostinatoMidiKeyboardAvailable, isFalse);
       final spec = File('pubspec.yaml').readAsStringSync();
-      for (final course in ['voc', 'pno']) {
-        expect(spec, isNot(contains('content/v1/$course/')));
-        expect(spec, isNot(contains('.$course.json')));
-      }
+      expect(spec, isNot(contains('content/v1/pno/')));
+      expect(spec, isNot(contains('.pno.json')));
       // The positive twin of both patterns.
-      expect(spec, contains('content/v1/ear/'));
-      expect(spec, contains('.ear.json'));
+      for (final course in ['ear', 'voc']) {
+        expect(spec, contains('content/v1/$course/'));
+        expect(spec, contains('.$course.json'));
+      }
     });
   });
 
-  test('the words of the closed courses load only when handed in', () async {
+  test('the words of the closed course load only when handed in', () async {
     addTearDown(() => AppTranslationsDelegate.trialCourseCatalogs = const {});
     for (final courses in [
       const <String>{},
-      const {'voc', 'pno'},
+      const {'pno'},
     ]) {
       AppTranslationsDelegate.trialCourseCatalogs = courses;
       final disk = _Disk();
@@ -124,13 +124,25 @@ void main() {
         bundle: disk,
       ).load(const Locale('de'));
       expect(disk.asked, contains('assets/l10n/de.ear.json'));
-      for (final course in ['voc', 'pno']) {
+      // The voice course is open: its words are always there.
+      for (final (course, there) in [
+        ('voc', true),
+        ('pno', courses.isNotEmpty),
+      ]) {
         final file = 'assets/l10n/de.$course.json';
         final own = jsonDecode(File(file).readAsStringSync()) as Map;
-        final id = (own['messages'] as Map).keys.first as String;
-        expect(disk.asked.contains(file), courses.isNotEmpty);
+        // A text of the closed course alone: some stand in both files.
+        final other = course == 'pno'
+            ? (jsonDecode(File('assets/l10n/de.voc.json').readAsStringSync())
+                      as Map)['messages']
+                  as Map
+            : const <String, Object?>{};
+        final id = (own['messages'] as Map).keys.cast<String>().firstWhere(
+          (k) => !other.containsKey(k),
+        );
+        expect(disk.asked.contains(file), there, reason: file);
         expect(words.messages.containsKey(id), isFalse);
-        expect(words.courseMessages!.containsKey(id), courses.isNotEmpty);
+        expect(words.courseMessages!.containsKey(id), there, reason: file);
       }
     }
   });

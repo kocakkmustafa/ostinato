@@ -8,19 +8,15 @@ Pour ouvrir les Réglages, touche « Préparation » sur l’écran principal, p
 
 ## 1. Qu’est-ce qu’Ostinato, et quels instruments et cours sont ouverts ?
 
-Ostinato est une appli de pratique musicale de Yula Lab. Le micro écoute les notes que tu joues et les rythmes que tu frappes dans tes mains, et l’appli montre ce qu’elle a entendu. Dans cette version, le cours de guitare et le cours de formation de l’oreille sont ouverts. L’accordeur est ouvert aussi. Les cours de chant et de piano ne sont pas ouverts dans cette version. La page de chaque cours indique combien de leçons il contient.
+Ostinato est une appli de pratique musicale de Yula Lab. Le micro écoute les notes que tu joues ou chantes et les rythmes que tu frappes dans tes mains, et l’appli montre ce qu’elle a entendu. En chant, elle ne peut mesurer que certaines notes ; quand elle ne peut pas, l’écran le dit et tu coches la note toi-même. Dans cette version, le cours de guitare, le cours de formation de l’oreille et le cours de chant sont ouverts. Les exercices chantés et fredonnés du cours de chant sont pour les personnes de 18 ans ou plus. Ses leçons de lecture, d’écoute, de rythme et de questions sont pour tous les âges. L’accordeur est ouvert aussi. Le cours de piano n’est pas ouvert dans cette version. La page de chaque cours indique combien de leçons il contient.
 
 ## 2. Ostinato est-il sur l’App Store et Google Play ?
 
 Ostinato est proposé sur l’App Store. La page de la boutique sur ton téléphone indique s’il est proposé pour ton appareil et ton pays.
 
-## 3. Ostinato remplace-t-il un professeur ?
-
-Non. Ostinato est un outil de pratique : il écoute ce que tu joues et montre ce qu’il a entendu. Aucun professeur de musique n’a approuvé le contenu des leçons. L’appli le dit aussi : « Aucun spécialiste extérieur n'a relu les leçons. » Tu peux l’utiliser en complément de cours avec un professeur.
-
 ## 4. Qu’est-ce qui est gratuit, et qu’est-ce qui demande un abonnement ?
 
-Le niveau 1 du cours de guitare et le niveau 1 du cours de formation de l’oreille sont gratuits. Les niveaux suivants nécessitent un abonnement. L’accordeur est gratuit. Tu peux utiliser les leçons gratuites et l’accordeur sans compte. Il te faut un compte pour commencer ou restaurer un abonnement. L’abonnement est lié à ton compte : il fonctionne donc sur chaque appareil où tu te connectes.
+Le niveau 1 du cours de guitare, du cours de formation de l’oreille et du cours de chant est gratuit. Les niveaux suivants nécessitent un abonnement. L’accordeur est gratuit. Tu peux utiliser les leçons gratuites et l’accordeur sans compte. Il te faut un compte pour commencer ou restaurer un abonnement. L’abonnement est lié à ton compte : il fonctionne donc sur chaque appareil où tu te connectes.
 
 ## 5. Comment restaurer un achat ?
 
@@ -36,9 +32,9 @@ Le message est : « Cet abonnement est lié à un autre compte. Pour l'utiliser,
 
 ## 8. Mon audio est-il envoyé quelque part ? Quand l’appli utilise-t-elle le micro ?
 
-L’appli demande l’autorisation d’utiliser le micro la première fois que quelque chose est mesuré : pendant la préparation, dans l’accordeur ou dans une leçon. Pendant que tu pratiques, le micro écoute les notes que tu joues et les rythmes que tu frappes dans tes mains. Dans les Réglages, l’appli dit : « L’audio est traité sur cet appareil et n’est pas envoyé ».
+L’appli demande l’autorisation d’utiliser le micro la première fois que quelque chose est mesuré : pendant la préparation, dans l’accordeur ou dans une leçon. Pendant que tu pratiques, le micro écoute les notes que tu joues ou chantes et les rythmes que tu frappes dans tes mains. Dans les Réglages, l’appli dit : « L’audio est traité sur cet appareil et n’est pas envoyé ».
 
-Ce que tu joues n’est pas enregistré, sauf si tu actives « Écouter mon propre enregistrement » dans les Réglages. Cette option est désactivée par défaut. Quand elle est activée, l’appli garde au maximum trois minutes d’un passage dans un fichier audio temporaire et non chiffré sur cet appareil, pour que tu puisses l’écouter. Si un passage est interrompu et que tu le reprends, elle ne garde que ce que tu joues ensuite. L’appli n’envoie pas ce fichier. Elle le supprime quand tu lances le passage suivant, quand un passage échoue ou est abandonné, quand tu quittes la leçon et quand l’appli passe en arrière-plan. Si l’appli se ferme de façon inattendue, elle supprime le fichier à sa prochaine ouverture.
+Les exercices chantés ne sont pas enregistrés. Ce que tu joues n’est pas enregistré, sauf si tu actives « Écouter mon propre enregistrement » dans les Réglages. Cette option est désactivée par défaut. Quand elle est activée, l’appli garde au maximum trois minutes d’un passage dans un fichier audio temporaire et non chiffré sur cet appareil, pour que tu puisses l’écouter. Si un passage est interrompu et que tu le reprends, elle ne garde que ce que tu joues ensuite. L’appli n’envoie pas ce fichier. Elle le supprime quand tu lances le passage suivant, quand un passage échoue ou est abandonné, quand tu quittes la leçon et quand l’appli passe en arrière-plan. Si l’appli se ferme de façon inattendue, elle supprime le fichier à sa prochaine ouverture.
 
 L’appli ferme le micro quand tu arrêtes, quittes l’écran, changes de compte ou mets l’appli en arrière-plan. Si l’indicateur de micro de ton téléphone reste allumé après cela, ferme l’appli. Sans l’autorisation du micro, tu peux quand même lire les leçons et utiliser les auto-vérifications.
 
@@ -90,7 +86,7 @@ L’appli conserve tes résultats de leçons, ta série et ton objectif hebdomad
 
 Sur un nouveau téléphone, ou si tu supprimes puis réinstalles l’appli, elle ne récupère pas ta progression d’elle-même. Nous n’avons pas testé le transfert de la progression avec une sauvegarde du téléphone. Ton abonnement est lié à ton compte : connecte-toi et, si nécessaire, restaure tes achats.
 
-Avec « Copier la progression » dans les Réglages, tu peux copier tes résultats de leçons, tes auto-vérifications et tes parties de test sous forme de texte (JSON). La copie ne contient ni ta série ni ton objectif hebdomadaire. Cette version ne peut pas recharger la copie dans l’appli. « Réinitialiser la progression » dans les Réglages supprime de cet appareil ta progression dans les leçons, tes auto-vérifications, les parties de test réussies, tes points faibles en formation de l’oreille, la mesure qui attend d’être rejouée, les résumés de caméra de la leçon sur la position assise et ta réponse à la question sur l’âge pour le chant. Ta série et ton objectif hebdomadaire restent. Une réinitialisation est irréversible.
+Avec « Copier la progression » dans les Réglages, tu peux copier tes résultats de leçons, tes auto-vérifications et tes parties de test sous forme de texte (JSON). La copie ne contient ni ta série ni ton objectif hebdomadaire. Cette version ne peut pas recharger la copie dans l’appli. « Réinitialiser la progression » dans les Réglages supprime de cet appareil ta progression dans les leçons, tes auto-vérifications, les parties de test réussies, tes points faibles en formation de l’oreille, la mesure qui attend d’être rejouée, les résumés de caméra de la leçon sur la position assise, ainsi que ta hauteur de voix confortable, ta hauteur de parole, ta tessiture et ta réponse sur l’âge enregistrées pour le cours de chant. Si le chant est fermé, par exemple pour un repos, la réinitialisation ne l’ouvre pas plus tôt. Ta série et ton objectif hebdomadaire restent. Une réinitialisation est irréversible.
 
 Sans compte, tu peux ouvrir l’appli et pratiquer les leçons gratuites hors ligne. Si tu es connecté à ton compte, l’appli s’ouvre aussi hors ligne, à condition d’avoir pu vérifier ce compte sur ce téléphone au cours des sept derniers jours. Ensuite, elle a besoin d’une connexion internet au démarrage ; sans connexion internet, elle propose « Réessayer » et « Continuer en tant qu’invité ». Continuer en tant qu’invité te déconnecte de ton compte sur ce téléphone. La progression de ce compte reste sur le téléphone et s’ouvre de nouveau quand tu te reconnectes à ce compte. Si la connexion internet se coupe pendant que l’appli est ouverte, ta leçon continue et tu restes connecté à ton compte. Les leçons payantes peuvent aussi rester ouvertes un certain temps. Ne compte pas sur les leçons payantes hors ligne. Si « Continuer en tant qu’invité » ne fait rien la première fois, touche-le encore une fois. Il faut une connexion internet pour se connecter à un compte, restaurer un achat et supprimer un compte.
 

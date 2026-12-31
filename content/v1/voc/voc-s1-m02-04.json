@@ -26,8 +26,8 @@
       "tr": "Önce hafifçe mırıldan. Bir nota kolay gelmiyorsa onu atla."
     },
     {
-      "en": "The app compares notes octave-folded: the same note in any octave counts as correct.",
-      "tr": "Uygulama notaları oktav katlanmış karşılaştırır: aynı nota hangi oktavda olursa olsun doğru sayılır."
+      "en": "Where it can measure, the app compares notes octave-folded: the same note in any octave counts as correct.",
+      "tr": "Uygulama ölçebildiği notaları oktav katlanmış karşılaştırır: aynı nota hangi oktavda olursa olsun doğru sayılır."
     }
   ],
   "referenceAudio": {

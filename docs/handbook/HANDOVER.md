@@ -35,7 +35,7 @@ Read `docs/release/YAYIN-DUZENI.md` (rule; no scripts or credentials in the repo
 
 ## 5. Content and lessons
 
-- Lesson files: `content/v1/<course>/<id>.json`; guitar `gtr`, ear `ear` are bundled; `voc` and `pno` stay in the repo as 2.1 source, not bundled (`lib/app/ostinato_release_policy.dart:8-14`). The "My path" journey is `assets/content/guitar_journey.v1.json`; a library file is `assets/content/library.json`.
+- Lesson files: `content/v1/<course>/<id>.json`; guitar `gtr`, ear `ear` and voice `voc` are bundled; `pno` stays in the repo, not bundled (`lib/app/ostinato_release_policy.dart:8-14`). The "My path" journey is `assets/content/guitar_journey.v1.json`; a library file is `assets/content/library.json`.
 - Counting: `python3 tool/count_lessons.py` (decision H-19: lessons and level tests are counted separately, `tool/count_lessons.py:1-9`), checked by `test/lesson_counts_test.dart` and by the store-text gate. At this main it prints `gtr: 258 lessons + 5 tests`, `ear: 65 lessons + 2 tests`, total 323 + 7.
 - Lesson tools and lint: `tool/lesson_tool.py`, `tool/curriculum_lint.py` (run in CI at `checks.yml:113-123`). UI texts: `assets/l10n/<language>.json`, 14 catalogs, ids by `python3 tool/build_message_ids.py --check` (`AGENTS.md`).
 - Store texts per language: `docs/store/listing*.json`.

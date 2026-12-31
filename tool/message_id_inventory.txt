@@ -48,7 +48,7 @@ content/ui/reference.json 7
 
 content/ui/retention.json 18
 
-content/ui/settings.json 26
+content/ui/settings.json 25
 
 content/ui/stage-intro.json 3
 
@@ -72,7 +72,7 @@ content/ui/voice-drill.json 106
 
 content/ui/voice-parts.json 61
 
-content/ui/voice.json 94
+content/ui/voice.json 95
 
 content/v1/ear/ear-s1-m01-01.json 15
 
@@ -2687,8 +2687,6 @@ f811f68a65af090b
 f8c509b162c5ef46
 
 f94d09a6b6e63a55
-
-fb09c05c3775b5c3
 
 fb138d6a139b5a65
 

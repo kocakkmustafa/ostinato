@@ -82,6 +82,22 @@ void main() {
       );
     });
 
+    test('every reset answer names all that a closed voice course leaves', () {
+      // The reset deletes the bar that comes back and the age answer whatever
+      // else is open. The voice variants have their own list.
+      for (final MapEntry(key: tag, value: texts) in openings.texts.entries) {
+        final byVariant = texts['faq-15-reset']!;
+        for (final MapEntry(key: variant, value: text) in byVariant.entries) {
+          if (variant.contains('voice')) continue;
+          expect(
+            text,
+            startsWith(byVariant['closed']!),
+            reason: '$tag $variant',
+          );
+        }
+      }
+    });
+
     test('every language has every variant of every text', () {
       for (final MapEntry(key: tag, value: texts) in openings.texts.entries) {
         for (final MapEntry(key: slot, value: byVariant) in texts.entries) {
@@ -222,10 +238,20 @@ void main() {
         if (ostinatoVoiceAvailable) 'voice',
         if (ostinatoPianoAvailable) 'piano',
         if (ostinatoProgressSyncAvailable) 'sync',
-        if (ostinatoParentalConsentEnabled) 'parent',
         if (ostinatoCrashReportSenderConfigured) 'crash',
         if (ostinatoUsageEventsAvailable) 'usage',
       });
+    });
+
+    // The parent path under 13 stays closed and has no switch (O2-091). A name
+    // whose constant is gone counts as open, so it must not be named here: the
+    // tool would write the answer of an open path.
+    test('the age answer follows no switch and has only its closed text', () {
+      expect(openings.constants.keys, isNot(contains('parent')));
+      expect(openings.slots['faq-14']!.switches, isEmpty);
+      for (final tag in openingTags) {
+        expect(openings.texts[tag]!['faq-14']!.keys, ['closed'], reason: tag);
+      }
     });
 
     test('a switch that is on, or was taken out after its opening, counts', () {

@@ -23,8 +23,8 @@
       "tr": "\"Ng\" az hava ve az gürlük ister. Onu rahat bir mırıldanma kadar yumuşak tut."
     },
     {
-      "en": "Glide gently from note to note but arrive on each one; the app checks each note's pitch.",
-      "tr": "Notadan notaya yumuşakça geç ama her birine otur; uygulama her notanın perdesine bakar."
+      "en": "Glide gently from note to note but arrive on each one; the app checks the pitch of the notes it can measure.",
+      "tr": "Notadan notaya yumuşakça geç ama her birine otur; uygulama ölçebildiği notaların perdesine bakar."
     }
   ],
   "referenceAudio": {

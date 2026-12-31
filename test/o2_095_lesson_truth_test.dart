@@ -37,6 +37,8 @@ final _claims = [
 void main() {
   test('unmeasured lessons never say the app hears or measures the play', () {
     final bad = <String>[];
+    // The voice screen does compare notes; what its lessons may claim is held
+    // by `voice_claims_test.dart`.
     for (final course in ['gtr', 'ear']) {
       for (final l in _course(course).lessons) {
         if (const {
@@ -82,7 +84,7 @@ void main() {
 
   test('every way back names lessons of the course', () {
     var lists = 0;
-    for (final course in ['gtr', 'ear']) {
+    for (final course in ['gtr', 'ear', 'voc']) {
       final catalog = _course(course);
       for (final l in catalog.lessons) {
         final practice = l.lesson.practice;

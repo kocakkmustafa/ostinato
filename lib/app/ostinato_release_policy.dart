@@ -7,22 +7,21 @@ import 'package:motion_account/motion_account.dart';
 const bool ostinatoPaidFeaturesAvailable = true;
 
 /// v1 store scope (founder, 2026-11-02; store review screens 38–42): only
-/// these instruments open their course in this release. Any other
-/// instrument page (voice, piano) is a simple "Coming soon" page that says
-/// what the course will cover and opens no lessons. Their lesson files stay
-/// in `content/v1/voc` and `content/v1/pno` as the 2.1 source: not bundled
-/// (not in pubspec assets), not counted by `tool/count_lessons.py`.
-/// The two courses follow their own switches ([ostinatoVoiceAvailable],
-/// [ostinatoPianoAvailable]), so that one word opens one course.
+/// these instruments open their course in this release. The voice course opened
+/// with its switch (O2-158). The piano course has no way in: its lesson files
+/// stay in `content/v1/pno`, not bundled (not in pubspec assets) and not
+/// counted by `tool/count_lessons.py`. The two courses follow their own
+/// switches ([ostinatoVoiceAvailable], [ostinatoPianoAvailable]), so that one
+/// word opens one course.
 const Set<String> ostinatoOpenInstruments = {
   'guitar',
   if (ostinatoVoiceAvailable) 'voice',
   if (ostinatoPianoAvailable) 'piano',
 };
 
-/// The v1 courses beside guitar and ear training that this build opens; empty
-/// today. Their way in (`OtherPracticeLayer`) and their level tests in the
-/// progress sync follow this list; their language files are named by hand in
+/// The v1 courses beside guitar and ear training that this build opens. Their
+/// way in (`OtherPracticeLayer`) and their level tests in the progress sync
+/// follow this list; their language files are named by hand in
 /// `AppTranslationsDelegate.shippedCourseCatalogs`. What else an opening
 /// needs (package, texts, stores): `docs/openings/README.md`.
 const List<String> ostinatoOpenedCourses = [
@@ -64,23 +63,10 @@ const MotionTeenPurchasePolicy ostinatoTeenPurchasePolicy =
 /// (O2-091).
 const bool ostinatoProgressSyncAvailable = false;
 
-/// O2-158: the singing course. False also leaves its screens out of a release
-/// build; tests and debug builds keep them.
-const bool ostinatoVoiceAvailable = false;
+/// O2-158: the singing course, open. Turned off, its screens are left out of a
+/// release build too; what goes with it: `docs/openings/README.md`.
+const bool ostinatoVoiceAvailable = true;
 const bool ostinatoVoiceInBuild = ostinatoVoiceAvailable || !kReleaseMode;
-
-/// ADR-008 (SEC-OST-02, founder decision "b: parental consent flow",
-/// 2026-11-15/16): under-13 children enter through parental approval instead
-/// of the permanent age block. While false (default) the under-13 result is
-/// exactly today's permanent block: no parent screen is shown, no consent
-/// request or status call is ever made, and the purchase rule is unchanged.
-/// Turning it on needs a separate founder approval, store text/declaration
-/// updates and Core's server side deployed. Rollback: leave this false (or
-/// revert the PR); a device that already holds the permanent block keeps it,
-/// and one that kept an "under 13" answer gets no ordinary sign-up (O2-057).
-/// Temporary: only `motion_account_bootstrap.dart` reads it, and it goes after
-/// the opening (O2-091).
-const bool ostinatoParentalConsentEnabled = false;
 
 /// O2-057 (legal answer accepted, founder's word 2026-12-22, O1 and O3): an
 /// account that never stated its age is asked once at every start until it

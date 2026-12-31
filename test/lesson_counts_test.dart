@@ -48,7 +48,7 @@ final Map<String, Counts> _expected = () {
 /// on its own it cannot notice a lesson that appeared or vanished by accident.
 /// This literal can: adding or removing a lesson changes it in the same
 /// reviewed diff (`python3 tool/lesson_tool.py new` prints the new total).
-const int _pinnedLessonsPlusTests = 345;
+const int _pinnedLessonsPlusTests = 585;
 
 /// The posture lessons of `guitar.foundations` (assets/content/library.json):
 /// the user reaches them from the Library (guitar card -> course list) but
@@ -172,15 +172,15 @@ void main() {
     },
   );
 
-  test('both open courses together', () async {
-    final gtr = await _loaded('gtr');
-    final ear = await _loaded('ear');
-    expect(
-      (lessons: gtr.lessons + ear.lessons, tests: gtr.tests + ear.tests),
-      (
-        lessons: _expected['gtr']!.lessons + _expected['ear']!.lessons,
-        tests: _expected['gtr']!.tests + _expected['ear']!.tests,
-      ),
-    );
+  test('all open courses together', () async {
+    expect(_expected.keys, ['gtr', 'ear', 'voc']);
+    var lessons = 0, tests = 0;
+    for (final course in _expected.keys) {
+      final c = await _loaded(course);
+      lessons += c.lessons;
+      tests += c.tests;
+    }
+    expect(lessons, _expected.values.fold<int>(0, (a, c) => a + c.lessons));
+    expect(tests, _expected.values.fold<int>(0, (a, c) => a + c.tests));
   });
 }

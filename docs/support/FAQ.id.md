@@ -8,19 +8,15 @@ Untuk membuka Pengaturan, ketuk “Persiapan” di layar utama, lalu “Pengatur
 
 ## 1. Apa itu Ostinato, dan instrumen serta kursus apa yang tersedia?
 
-Ostinato adalah aplikasi latihan musik dari Yula Lab. Mikrofon mendengarkan nada yang kamu mainkan dan ritme yang kamu tepukkan, lalu aplikasi menunjukkan apa yang didengarnya. Di versi ini, kursus gitar dan kursus latihan pendengaran tersedia. Penyetem juga tersedia. Kursus vokal dan piano tidak tersedia di versi ini. Halaman setiap kursus menunjukkan jumlah pelajarannya.
+Ostinato adalah aplikasi latihan musik dari Yula Lab. Mikrofon mendengarkan nada yang kamu mainkan atau nyanyikan dan ritme yang kamu tepukkan, lalu aplikasi menunjukkan apa yang didengarnya. Saat kamu bernyanyi, aplikasi hanya bisa mengukur sebagian nada; jika tidak bisa, layar memberitahumu dan kamu menandai nadanya sendiri. Di versi ini, kursus gitar, kursus latihan pendengaran, dan kursus vokal tersedia. Tugas bernyanyi dan bersenandung di kursus vokal ditujukan untuk orang berusia 18 tahun ke atas. Pelajaran membaca, mendengar, ritme, dan kuisnya untuk segala usia. Penyetem juga tersedia. Kursus piano tidak tersedia di versi ini. Halaman setiap kursus menunjukkan jumlah pelajarannya.
 
 ## 2. Apakah Ostinato ada di App Store dan Google Play?
 
 Ostinato ditawarkan di App Store. Halaman toko aplikasi di ponselmu menunjukkan apakah Ostinato ditawarkan untuk perangkat dan negaramu.
 
-## 3. Apakah Ostinato menggantikan guru?
-
-Tidak. Ostinato adalah alat latihan: aplikasi ini mendengarkan permainanmu dan menunjukkan apa yang didengarnya. Tidak ada guru musik yang menyetujui isi pelajarannya. Aplikasi juga mengatakannya: “Tidak ada ahli dari luar yang meninjau pelajaran.” Kamu bisa memakainya bersama pelajaran dengan guru.
-
 ## 4. Apa yang gratis, dan apa yang memerlukan keanggotaan?
 
-Level 1 kursus gitar dan level 1 kursus latihan pendengaran gratis. Level selanjutnya memerlukan keanggotaan. Penyetem gratis. Kamu bisa memakai pelajaran gratis dan penyetem tanpa akun. Kamu memerlukan akun untuk memulai atau memulihkan keanggotaan. Keanggotaan terikat pada akunmu, jadi berlaku di setiap perangkat tempat kamu masuk.
+Level 1 kursus gitar, level 1 kursus latihan pendengaran, dan level 1 kursus vokal gratis. Level selanjutnya memerlukan keanggotaan. Penyetem gratis. Kamu bisa memakai pelajaran gratis dan penyetem tanpa akun. Kamu memerlukan akun untuk memulai atau memulihkan keanggotaan. Keanggotaan terikat pada akunmu, jadi berlaku di setiap perangkat tempat kamu masuk.
 
 ## 5. Bagaimana cara memulihkan pembelian?
 
@@ -36,9 +32,9 @@ Pesannya: “Langganan ini terhubung ke akun lain. Untuk memakainya, masuk denga
 
 ## 8. Apakah audioku dikirim ke suatu tempat? Kapan aplikasi memakai mikrofon?
 
-Aplikasi meminta izin mikrofon saat pertama kali ada yang diukur: di persiapan, di penyetem, atau di pelajaran. Saat kamu berlatih, mikrofon mendengarkan nada yang kamu mainkan dan ritme yang kamu tepukkan. Di Pengaturan, aplikasi mengatakan: “Audio diproses di perangkat ini dan tidak diunggah”.
+Aplikasi meminta izin mikrofon saat pertama kali ada yang diukur: di persiapan, di penyetem, atau di pelajaran. Saat kamu berlatih, mikrofon mendengarkan nada yang kamu mainkan atau nyanyikan dan ritme yang kamu tepukkan. Di Pengaturan, aplikasi mengatakan: “Audio diproses di perangkat ini dan tidak diunggah”.
 
-Permainanmu tidak direkam kecuali kamu menyalakan “Dengarkan rekamanku sendiri” di Pengaturan. Opsi ini mati secara default. Saat dinyalakan, aplikasi menyimpan paling banyak tiga menit dari satu putaran latihan sebagai berkas audio sementara tanpa enkripsi di perangkat ini, agar kamu bisa mendengarkannya. Jika sebuah putaran terputus lalu kamu lanjutkan, aplikasi hanya menyimpan yang kamu mainkan setelah itu. Aplikasi tidak mengunggah berkas ini. Aplikasi menghapusnya saat kamu memulai putaran berikutnya, saat sebuah putaran gagal atau ditinggalkan, saat kamu keluar dari pelajaran, dan saat aplikasi berpindah ke latar belakang. Jika aplikasi tertutup secara tak terduga, berkas itu dihapus saat aplikasi dibuka berikutnya.
+Tugas bernyanyi tidak direkam. Permainanmu tidak direkam kecuali kamu menyalakan “Dengarkan rekamanku sendiri” di Pengaturan. Opsi ini mati secara default. Saat dinyalakan, aplikasi menyimpan paling banyak tiga menit dari satu putaran latihan sebagai berkas audio sementara tanpa enkripsi di perangkat ini, agar kamu bisa mendengarkannya. Jika sebuah putaran terputus lalu kamu lanjutkan, aplikasi hanya menyimpan yang kamu mainkan setelah itu. Aplikasi tidak mengunggah berkas ini. Aplikasi menghapusnya saat kamu memulai putaran berikutnya, saat sebuah putaran gagal atau ditinggalkan, saat kamu keluar dari pelajaran, dan saat aplikasi berpindah ke latar belakang. Jika aplikasi tertutup secara tak terduga, berkas itu dihapus saat aplikasi dibuka berikutnya.
 
 Aplikasi menutup mikrofon saat kamu berhenti, meninggalkan layar, mengganti akun, atau memindahkan aplikasi ke latar belakang. Jika indikator mikrofon ponselmu tetap menyala setelah itu, tutup aplikasi. Tanpa izin mikrofon, kamu tetap bisa membaca pelajaran dan memakai cek mandiri.
 
@@ -90,7 +86,7 @@ Aplikasi menyimpan hasil pelajaran, runtutan, dan target mingguanmu dalam berkas
 
 Di ponsel baru, atau setelah kamu menghapus dan memasang ulang aplikasi, aplikasi tidak mengembalikan kemajuanmu dengan sendirinya. Kami belum menguji pemindahan kemajuan dengan cadangan ponsel. Keanggotaanmu terikat pada akunmu: masuk dan, jika perlu, pulihkan pembelianmu.
 
-Dengan “Salin kemajuan” di Pengaturan, kamu bisa menyalin hasil pelajaran, cek mandiri, dan bagian tesmu sebagai teks (JSON). Salinan itu tidak memuat runtutan atau target mingguanmu. Versi ini tidak dapat memuat salinan itu kembali ke aplikasi. “Setel ulang kemajuan” di Pengaturan menghapus kemajuan pelajaran, cek mandiri, bagian tes yang sudah lulus, titik lemah latihan pendengaranmu, birama yang menunggu untuk dimainkan lagi, ringkasan kamera pelajaran duduk, dan jawabanmu atas pertanyaan usia untuk bernyanyi dari perangkat ini. Runtutan dan target mingguanmu tetap ada. Penyetelan ulang tidak dapat dibatalkan.
+Dengan “Salin kemajuan” di Pengaturan, kamu bisa menyalin hasil pelajaran, cek mandiri, dan bagian tesmu sebagai teks (JSON). Salinan itu tidak memuat runtutan atau target mingguanmu. Versi ini tidak dapat memuat salinan itu kembali ke aplikasi. “Setel ulang kemajuan” di Pengaturan menghapus kemajuan pelajaran, cek mandiri, bagian tes yang sudah lulus, titik lemah latihan pendengaranmu, birama yang menunggu dimainkan lagi, ringkasan kamera pelajaran duduk, serta nada nyaman, nada bicara, rentang suara, dan jawaban usia yang disimpan untuk kursus vokal dari perangkat ini. Jika bernyanyi sedang ditutup untuk sementara, misalnya untuk istirahat, setel ulang ini tidak membukanya lebih awal. Runtutan dan target mingguanmu tetap ada. Penyetelan ulang tidak dapat dibatalkan.
 
 Tanpa akun, kamu bisa membuka aplikasi dan berlatih pelajaran gratis secara offline. Jika kamu sudah masuk, aplikasi juga terbuka secara offline selama aplikasi sempat memeriksa akunmu di ponsel ini dalam tujuh hari terakhir. Setelah itu aplikasi memerlukan koneksi saat dimulai; tanpa koneksi, aplikasi menawarkan “Coba lagi” dan “Lanjutkan sebagai tamu”. Melanjutkan sebagai tamu membuatmu keluar dari akun di ponsel ini. Kemajuan akun itu tetap ada di ponsel dan terbuka lagi saat kamu masuk. Jika koneksi terputus saat aplikasi terbuka, pelajaranmu tetap berjalan dan kamu tetap masuk. Pelajaran berbayar juga bisa tetap terbuka untuk sementara. Jangan mengandalkan pelajaran berbayar saat offline. Jika “Lanjutkan sebagai tamu” tidak berfungsi pada ketukan pertama, ketuk sekali lagi. Masuk, memulihkan pembelian, dan menghapus akun memerlukan koneksi.
 

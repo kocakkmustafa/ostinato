@@ -19,8 +19,8 @@
       "tr": "Koyu renk için 'o'yu ağzın içinde daha fazla boşlukla ve dudaklar biraz daha yuvarlak, bir esnemenin başlangıcı gibi söyle."
     },
     {
-      "en": "The app does not measure colour. It checks the pitch; you judge the colour by ear.",
-      "tr": "Uygulama rengi ölçmez. Perdeye bakar; renge kulağınla sen karar verirsin."
+      "en": "The app does not measure colour. It checks the pitch of the notes it can measure; you judge the colour by ear.",
+      "tr": "Uygulama rengi ölçmez. Ölçebildiği notaların perdesine bakar; renge kulağınla sen karar verirsin."
     },
     {
       "en": "Dark is not lower and bright is not higher. Keep the note in the same place in both rounds.",
@@ -38,8 +38,8 @@
     "measurement": ["M", "Ö"],
     "engineSteps": ["A5"],
     "task": {
-      "en": "Listen to the reference. Sing 1-2-3-2-1 on a bright 'eh', breathe, then sing it again on a dark 'oh'. The microphone checks the pitch. Then compare the two colours from memory and tick the checklist. Sing in your own octave.",
-      "tr": "Referansı dinle. 1-2-3-2-1'i parlak bir 'e' ile söyle, nefes al, sonra koyu bir 'o' ile yeniden söyle. Mikrofon perdeye bakar. Sonra iki rengi aklından karşılaştır ve kontrol listesini işaretle. Kendi oktavında söyle."
+      "en": "Listen to the reference. Sing 1-2-3-2-1 on a bright 'eh', breathe, then sing it again on a dark 'oh'. The app checks the pitch of the notes it can measure. Then compare the two colours from memory and tick the checklist. Sing in your own octave.",
+      "tr": "Referansı dinle. 1-2-3-2-1'i parlak bir 'e' ile söyle, nefes al, sonra koyu bir 'o' ile yeniden söyle. Uygulama ölçebildiği notaların perdesini denetler. Sonra iki rengi aklından karşılaştır ve kontrol listesini işaretle. Kendi oktavında söyle."
     },
     "sequence": "1-2-3-2 | 1:h hr | 1-2-3-2 | 1:h hr",
     "pass": { "levelDefault": true }

@@ -291,7 +291,7 @@ void main() {
 
   test('every bundled lesson fits, full records, under 300k characters', () {
     final ids = [
-      for (final course in ['gtr', 'ear'])
+      for (final course in ['gtr', 'ear', 'voc'])
         for (final f in Directory('content/v1/$course').listSync())
           f.uri.pathSegments.last.replaceFirst('.json', ''),
     ];
