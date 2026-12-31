@@ -289,7 +289,9 @@ void main() {
     }
   });
 
-  test('every bundled lesson fits, full records, under 300k characters', () {
+  // Android hands the clipboard over in one piece of at most 1 MB, two bytes a
+  // character: 400,000 characters leave a fifth of it free.
+  test('every bundled lesson fits, full records, under 400k characters', () {
     final ids = [
       for (final course in ['gtr', 'ear', 'voc', 'pno'])
         for (final f in Directory('content/v1/$course').listSync())
@@ -299,7 +301,7 @@ void main() {
     final text = _export(
       practice: {for (final id in ids) id: _practice(id)},
     ).encode();
-    expect(text.length, lessThan(300000));
+    expect(text.length, lessThan(400000));
   });
 
   test('read back: other schema, damaged and newer are told apart', () {

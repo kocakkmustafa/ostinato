@@ -77,7 +77,7 @@ void main() {
         ),
       );
       for (final port in const [
-        PlatformMidiInputPort(),
+        PlatformMidiInputPort(bluetooth: false),
         PlatformMidiInputPort(bluetooth: true),
       ]) {
         final keyboard = MidiKeyboard(port)..start(t);
