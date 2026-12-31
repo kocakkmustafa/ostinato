@@ -2878,6 +2878,16 @@
 "a194b2294e2e3e52":"Nie można teraz włączyć metronomu. Zatrzymaj inne dźwięki i spróbuj ponownie.",
 "13d45a133baaf583":"Inny dźwięk, mi o półton za nisko.",
 "9c82318b5cc7f3aa":"Inny dźwięk, ti o półton za nisko.",
-"dbe1395108f7c6a2":"Inny dźwięk, fa o półton za wysoko."
+"dbe1395108f7c6a2":"Inny dźwięk, fa o półton za wysoko.",
+"caf9114f86668d4a":"Pasowało {v0} z {v1} zmierzonych dźwięków.",
+"e762b78cdccf4e84":"Nie zmierzono: {v0}. Aplikacja nie potrafi ocenić tych dźwięków. Zaznacz te, które udało ci się dobrze zaśpiewać.",
+"77a80a42a5f354e1":"Nie zmierzono: {v0}.",
+"53889867c16ab67d":"Dźwięk {v0}, niezmierzony: dobrze zaśpiewany",
+"f89976c51cb9bcec":"Zaznacz wszystkie",
+"80c75a10af09049b":"Usuń zaznaczenia",
+"067405da3205b5ca":"Twoje zaznaczenia: {v0} z {v1}. To twoja własna ocena, nie pomiar.",
+"55ee2e38d90bd840":"Zaznacz dźwięki, które udało ci się dobrze zaśpiewać. Część zostanie zapisana, gdy będzie ich wystarczająco dużo.",
+"d4bb933dcbb5528e":"Ukończona na twoje słowo i zapisana",
+"4a479f9be51c7ac8":"Wszystkie części są ukończone."
 }
 }

@@ -2866,6 +2866,16 @@
 "a194b2294e2e3e52":"Il metronomo non può suonare ora. Interrompi l’altro audio e riprova.",
 "13d45a133baaf583":"Nota diversa, il mi è un semitono sotto.",
 "9c82318b5cc7f3aa":"Nota diversa, il si è un semitono sotto.",
-"dbe1395108f7c6a2":"Nota diversa, il fa è un semitono sopra."
+"dbe1395108f7c6a2":"Nota diversa, il fa è un semitono sopra.",
+"caf9114f86668d4a":"{v0} note misurate su {v1} corrispondono.",
+"e762b78cdccf4e84":"Non misurate: {v0}. L’app non può valutare queste note. Segna quelle che hai cantato bene.",
+"77a80a42a5f354e1":"Non misurate: {v0}.",
+"53889867c16ab67d":"Nota {v0}, non misurata: l’ho cantata bene",
+"f89976c51cb9bcec":"Segna tutte",
+"80c75a10af09049b":"Togli i segni",
+"067405da3205b5ca":"Segnate da te: {v0} su {v1}. È una tua dichiarazione, non una misurazione.",
+"55ee2e38d90bd840":"Segna le note che hai cantato bene. La parte viene salvata quando ne hai segnate abbastanza.",
+"d4bb933dcbb5528e":"Fatta secondo la tua dichiarazione e salvata",
+"4a479f9be51c7ac8":"Tutte le parti sono fatte."
 }
 }
