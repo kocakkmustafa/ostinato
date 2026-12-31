@@ -16,7 +16,7 @@ Ostinato jest oferowane w App Store. Strona sklepu na Twoim telefonie pokazuje, 
 
 ## 3. Czy Ostinato zastępuje nauczyciela?
 
-Nie. Ostinato to narzędzie do ćwiczeń: słucha tego, co grasz, i pokazuje, co usłyszało. Żaden nauczyciel muzyki nie zatwierdził treści lekcji. Aplikacja też o tym mówi: „Żaden ekspert z zewnątrz nie ocenił lekcji.” Możesz z niej korzystać obok lekcji z nauczycielem.
+Nie. Ostinato to narzędzie do ćwiczeń: słucha tego, co grasz, i pokazuje, co usłyszało. Żaden nauczyciel muzyki nie zatwierdził treści lekcji. Możesz z niej korzystać obok lekcji z nauczycielem.
 
 ## 4. Co jest bezpłatne, a co wymaga członkostwa?
 
