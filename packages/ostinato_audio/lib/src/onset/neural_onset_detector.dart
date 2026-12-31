@@ -55,8 +55,8 @@ final class NeuralOnsetDetector {
       // Also false for NaN, so broken audio gives no beginnings.
       if (!(p > _model.threshold) || i - last < 3) continue;
       var peak = true;
-      for (var j = math.max(0, i - 2);
-          j < math.min(probability.length, i + 3);
+      for (var j = math.max(0, i - 1);
+          j < math.min(probability.length, i + 2);
           j++) {
         if (probability[j] > p) peak = false;
       }
@@ -145,42 +145,55 @@ final class NeuralOnsetDetector {
   }
 }
 
-/// Weights and forward pass. Layout of the bytes: `ONS2`, the threshold, then
-/// w1 b1 w2 b2 w3 b3 w5 b5 w4 b4 as little-endian float32 (`train.py`).
+/// Weights and forward pass. Layout of the bytes: `ONS3`, the threshold as
+/// float32, then w1 b1 w2 b2 w3 b3 w5 b5 w4 b4 as float16, all little-endian
+/// (`write_dart.py`). Half precision keeps the model small in the app.
 final class _Model {
   _Model(this.threshold, this.w1, this.b1, this.w2, this.b2, this.w3, this.b3,
       this.w5, this.b5, this.w4, this.b4);
 
   factory _Model.decode(Uint8List bytes) {
     final data = ByteData.sublistView(bytes);
-    if (ascii.decode(bytes.sublist(0, 4)) != 'ONS2') {
+    if (ascii.decode(bytes.sublist(0, 4)) != 'ONS3') {
       throw StateError('not an onset model');
     }
     var at = 8;
     Float64List take(int count) {
       final out = Float64List(count);
       for (var i = 0; i < count; i++) {
-        out[i] = data.getFloat32(at, Endian.little);
-        at += 4;
+        out[i] = _half(data.getUint16(at, Endian.little));
+        at += 2;
       }
       return out;
     }
 
     final model = _Model(
       data.getFloat32(4, Endian.little),
-      take(16 * 2 * 3 * 7),
-      take(16),
-      take(32 * 16 * 3 * 3),
-      take(32),
-      take(64 * 32 * 5),
-      take(64),
-      take(64 * 64 * 3),
-      take(64),
-      take(64),
+      take(_c1 * 2 * 3 * 7),
+      take(_c1),
+      take(_c2 * _c1 * 3 * 3),
+      take(_c2),
+      take(_hidden * _c2 * 5),
+      take(_hidden),
+      take(_hidden * _hidden * 3),
+      take(_hidden),
+      take(_hidden),
       take(1),
     );
     if (at != bytes.length) throw StateError('onset model has the wrong size');
     return model;
+  }
+
+  /// Channels of the two convolutions and width of the dense layer.
+  static const int _c1 = 24, _c2 = 48, _hidden = 96;
+
+  static double _half(int bits) {
+    final sign = bits & 0x8000 == 0 ? 1.0 : -1.0;
+    final exponent = (bits >> 10) & 0x1f;
+    final fraction = bits & 0x3ff;
+    if (exponent == 0) return sign * fraction * 5.960464477539063e-8; // 2^-24
+    if (exponent == 31) throw StateError('onset model holds no number');
+    return sign * (1024 + fraction) * math.pow(2.0, exponent - 25);
   }
 
   final double threshold;
@@ -194,41 +207,42 @@ final class _Model {
     for (var i = bands; i < frames * bands; i++) {
       input[frames * bands + i] = math.max(0, energy[i] - energy[i - bands]);
     }
-    final first = _convPool(input, 2, frames, bands, w1, b1, 16, 7, 1);
-    final second = _convPool(first, 16, frames, bands ~/ 3, w2, b2, 32, 3, 2);
+    final first = _convPool(input, 2, frames, bands, w1, b1, _c1, 7, 1);
+    final second =
+        _convPool(first, _c1, frames, bands ~/ 3, w2, b2, _c2, 3, 2);
 
     const width = bands ~/ 9; // 5
-    const features = 32 * width;
-    final hidden = Float64List(frames * 64);
+    const features = _c2 * width;
+    final hidden = Float64List(frames * _hidden);
     final x = Float64List(features);
     for (var t = 0; t < frames; t++) {
-      for (var c = 0; c < 32; c++) {
+      for (var c = 0; c < _c2; c++) {
         for (var f = 0; f < width; f++) {
           x[c * width + f] = second[(c * frames + t) * width + f];
         }
       }
-      for (var h = 0; h < 64; h++) {
+      for (var h = 0; h < _hidden; h++) {
         var sum = b3[h];
         for (var i = 0; i < features; i++) {
           sum += w3[h * features + i] * x[i];
         }
-        hidden[t * 64 + h] = math.max(0, sum);
+        hidden[t * _hidden + h] = math.max(0, sum);
       }
     }
     // The last layer adds what stands 4 frames back and ahead.
     final out = Float64List(frames);
     for (var t = 0; t < frames; t++) {
       var z = b4[0];
-      for (var o = 0; o < 64; o++) {
+      for (var o = 0; o < _hidden; o++) {
         var sum = b5[o];
         for (var dt = 0; dt < 3; dt++) {
           final source = t + (dt - 1) * 4;
           if (source < 0 || source >= frames) continue;
-          for (var i = 0; i < 64; i++) {
-            sum += w5[(o * 64 + i) * 3 + dt] * hidden[source * 64 + i];
+          for (var i = 0; i < _hidden; i++) {
+            sum += w5[(o * _hidden + i) * 3 + dt] * hidden[source * _hidden + i];
           }
         }
-        z += w4[o] * (hidden[t * 64 + o] + math.max(0, sum));
+        z += w4[o] * (hidden[t * _hidden + o] + math.max(0, sum));
       }
       out[t] = 1 / (1 + math.exp(-z));
     }
