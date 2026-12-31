@@ -24,8 +24,7 @@
     "sync": "o app remove do celular os resultados das aulas, o histórico de prática, as metas e as preferências desta conta. Se a opção “Sincronizar o progresso das aulas” estava ativada, o progresso das aulas, as autoavaliações e as partes dos testes que já tinham sido sincronizados voltam quando você entra de novo na conta e ativa essa opção. O app não consegue recuperar mais nada."
   },
   "faq-14": {
-    "closed": "As contas Yula Lab são para pessoas com 13 anos ou mais. Quando você cria uma conta, o app pede o mês e o ano do seu nascimento, não o dia. Se eles indicarem uma idade abaixo de 13 anos, a conta não é criada. O app então guarda uma marca nesse aparelho, por isso informar outra idade não abre o cadastro de novo.",
-    "parent": "Você pode ter uma conta Yula Lab a partir dos 13 anos. Para menores de 13 anos, um responsável precisa aprovar primeiro; em alguns países, isso também é necessário a partir dos 13 anos. Quando você cria uma conta, o app pede o mês e o ano do seu nascimento, não o dia. Se eles indicarem uma idade abaixo de 13 anos, o app pede o endereço de e-mail de um responsável e envia um pedido a ele. A conta só pode ser criada depois que ele aprovar. Depois de uma resposta que indica menos de 13 anos, o app guarda uma marca nesse aparelho, por isso informar outra idade não abre o cadastro comum."
+    "closed": "As contas Yula Lab são para pessoas com 13 anos ou mais. Quando você cria uma conta, o app pede o mês e o ano do seu nascimento, não o dia. Se eles indicarem uma idade abaixo de 13 anos, a conta não é criada. O app então guarda uma marca nesse aparelho, por isso informar outra idade não abre o cadastro de novo."
   },
   "faq-15-kept": {
     "closed": "O app guarda os resultados das aulas, sua sequência e sua meta semanal em arquivos neste aparelho. Esta versão não os sincroniza com a sua conta.",
