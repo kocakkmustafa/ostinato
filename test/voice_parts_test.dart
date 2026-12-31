@@ -305,6 +305,13 @@ void main() {
   });
 
   group('one part', () {
+    VoiceScreenRig deep(
+      String lesson,
+      String key, {
+      VoiceState? state,
+      String? piece,
+    }) => rig(lesson, key, state: state ?? voiceDeep, piece: piece);
+
     Future<void> settle() => Future<void>.delayed(Duration.zero);
 
     /// Sings every line of the part; [off] half steps beside it in the first
@@ -364,7 +371,7 @@ void main() {
     }
 
     test('passes, is kept, and can be taken back', () async {
-      final r = rig('voc-s1-test', 'scale');
+      final r = deep('voc-s1-test', 'scale');
       addTearDown(r.session.dispose);
       await sing(r);
       expect(r.kept.partsOf('voc-s1-test'), isEmpty);
@@ -381,7 +388,7 @@ void main() {
 
     test('2 of 3 echoes pass, 1 of 3 does not', timeout: _long, () async {
       for (final (wrong, passed) in [(1, true), (2, false)]) {
-        final r = rig('voc-s2-m09-15', 'echo');
+        final r = deep('voc-s2-m09-15', 'echo');
         await sing(r, wrong: wrong);
         await r.session.answer(VoiceFeeling.easy);
         expect(r.session.partPassed, passed, reason: '$wrong wrong');
@@ -391,7 +398,7 @@ void main() {
 
     test('6 of 8 intervals pass, 5 do not', timeout: _long, () async {
       for (final (wrong, passed) in [(2, true), (3, false)]) {
-        final r = rig('voc-s2-test', 'intervals');
+        final r = deep('voc-s2-test', 'intervals');
         await sing(r, wrong: wrong);
         await r.session.answer(VoiceFeeling.easy);
         expect(r.session.partPassed, passed, reason: '$wrong wrong');
@@ -400,7 +407,7 @@ void main() {
     });
 
     test('a judged part without the microphone stays open', () async {
-      final r = rig('voc-s1-test', 'scale');
+      final r = deep('voc-s1-test', 'scale');
       addTearDown(r.session.dispose);
       final s = r.session..withoutMic = true;
       await s.load();
@@ -420,7 +427,7 @@ void main() {
     ]) {
       test('$lesson $key: a line left out keeps the part open', () async {
         for (final out in [null, silent]) {
-          final r = rig(lesson, key);
+          final r = deep(lesson, key);
           await sing(r, leave: (item, _) => item == out);
           await r.session.answer(VoiceFeeling.easy);
           expect(r.session.partPassed, out == null, reason: '$out');
@@ -430,7 +437,7 @@ void main() {
     }
 
     test('an interval needs its second note', () async {
-      final r = rig('voc-s2-test', 'intervals');
+      final r = deep('voc-s2-test', 'intervals');
       addTearDown(r.session.dispose);
       await sing(r, leave: (_, note) => note == 1);
       await r.session.answer(VoiceFeeling.easy);
@@ -438,7 +445,7 @@ void main() {
     }, timeout: const Timeout(Duration(minutes: 4)));
 
     test('an interval with a note left out today does not count', () async {
-      final whole = rig('voc-s2-test', 'intervals');
+      final whole = deep('voc-s2-test', 'intervals');
       addTearDown(whole.session.dispose);
       final notes = <int, List<int>>{};
       await sing(
@@ -457,10 +464,10 @@ void main() {
           .expand((n) => n)
           .reduce((a, b) => sharing(b) > sharing(a) ? b : a);
       expect(sharing(out), greaterThan(2));
-      final r = rig(
+      final r = deep(
         'voc-s2-test',
         'intervals',
-        state: voiceReady.copyWith(
+        state: voiceDeep.copyWith(
           leftOutOn: voiceDay(voiceNoon),
           leftOut: {out},
         ),
@@ -477,14 +484,14 @@ void main() {
       final task = make('voc-s4-test', 'range');
       final held = voicePlan(
         task.items.last,
-        voiceReady,
+        voiceDeep,
         task.rules,
         bpm: 76,
       ).notes.single;
-      final r = rig(
+      final r = deep(
         'voc-s4-test',
         'range',
-        state: voiceReady.copyWith(
+        state: voiceDeep.copyWith(
           leftOutOn: voiceDay(voiceNoon),
           leftOut: {held},
         ),
@@ -510,14 +517,14 @@ void main() {
             ? 0
             : voicePlan(
                 task.items.first,
-                voiceReady,
+                voiceDeep,
                 task.rules,
                 bpm: 60,
               ).notes.first;
-        final r = rig(
+        final r = deep(
           lesson,
           key,
-          state: voiceReady.copyWith(
+          state: voiceDeep.copyWith(
             leftOutOn: voiceDay(voiceNoon),
             leftOut: out(first),
           ),
@@ -529,7 +536,7 @@ void main() {
 
       Set<int> none(int _) => const {};
       Set<int> one(int note) => {note};
-      Set<int> all(int _) => {for (var n = 40; n < 80; n++) n};
+      Set<int> all(int _) => {for (var n = 30; n < 80; n++) n};
       expect(await can('voc-s1-test', 'holding', none), isTrue);
       expect(await can('voc-s1-test', 'holding', one), isFalse);
       expect(await can('voc-s1-test', 'scale', one), isTrue);
@@ -541,7 +548,7 @@ void main() {
 
     test('a held note has to be held', () async {
       for (final (held, passed) in [(1.0, true), (.45, false)]) {
-        final r = rig('voc-s1-test', 'holding');
+        final r = deep('voc-s1-test', 'holding');
         await sing(r, held: held);
         await r.session.answer(VoiceFeeling.easy);
         expect(r.session.partPassed, passed, reason: '$held');
@@ -550,13 +557,13 @@ void main() {
     }, timeout: const Timeout(Duration(minutes: 4)));
 
     test('a piece that was sung is remembered with its part', () {
-      final s = voiceReady.partKept('a', 'piece1', piece: 'voc-s4-m19-02');
+      final s = voiceDeep.partKept('a', 'piece1', piece: 'voc-s4-m19-02');
       expect(s.partsOf('a'), {'piece1', 'piece1=voc-s4-m19-02'});
       expect(s.partsCleared('a').partsOf('a'), isEmpty);
     });
 
     test('an improvisation counts on the own word', () async {
-      final r = rig('voc-s4-m16-14', 'improvisation');
+      final r = deep('voc-s4-m16-14', 'improvisation');
       addTearDown(r.session.dispose);
       final s = r.session..withoutMic = true;
       await s.load();
@@ -577,7 +584,7 @@ void main() {
 
     test('the second voice: only a whole run counts', () async {
       for (final whole in [false, true]) {
-        final r = rig('voc-s4-test', 'harmony');
+        final r = deep('voc-s4-test', 'harmony');
         final s = r.session..withoutMic = true;
         await s.load();
         await s.open();
@@ -590,7 +597,7 @@ void main() {
     });
 
     test('a kept part survives the file; a reset clears it', () {
-      final s = voiceReady.partKept('a', 'x').partKept('a', 'y');
+      final s = voiceDeep.partKept('a', 'x').partKept('a', 'y');
       final back = VoiceState.fromJson(
         jsonDecode(jsonEncode(s.toJson())) as Map<String, Object?>,
       );

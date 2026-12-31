@@ -15,6 +15,10 @@ enum VoiceNoteResult {
   notHeard,
   matched,
   different,
+
+  /// The reader is not proven for a note of this kind: no judgement. Only the
+  /// person can mark it.
+  notMeasured,
 }
 
 final class VoiceNote {
@@ -24,6 +28,18 @@ final class VoiceNote {
   /// Median distance in cents, octaves folded: + is above the note.
   final double? cents;
 }
+
+/// Whether the reader is proven for a note of this pitch and written length:
+/// the classes of `tool/voice_pilot/LIMITS.md` that held on both recording
+/// sets. Those are low notes (under E3), short and long, and short middle notes
+/// (E3 to D#4). Long middle notes, every high note (from E4) and notes under
+/// 0.25 s are not shown.
+bool voiceProven(double midi, double seconds) =>
+    seconds >= _shortest - 1e-9 &&
+    (midi < _middleFrom || midi < _highFrom && seconds < _longFrom - 1e-9);
+
+const double _shortest = .25, _longFrom = .5;
+const int _middleFrom = 52, _highFrom = 64;
 
 /// Level defaults of the lesson contract, section 6.2 (A5).
 const List<int> _cents = [50, 40, 35, 30];
@@ -38,6 +54,7 @@ final class VoiceResult {
   int get matched => _count(VoiceNoteResult.matched);
   int get different => _count(VoiceNoteResult.different);
   int get notHeard => _count(VoiceNoteResult.notHeard);
+  int get notMeasured => _count(VoiceNoteResult.notMeasured);
   int get judged => matched + different;
   int get sung => judged + notHeard;
 
@@ -46,6 +63,25 @@ final class VoiceResult {
 
   /// Only the sung notes count (question 14).
   bool get passed => enough && matched >= judged * _share[level - 1] - 1e-9;
+
+  /// The same notes after a run in which no voice was heard: a note without a
+  /// measurement is then simply not heard.
+  VoiceResult silent() => VoiceResult([
+    for (final n in notes)
+      n.result == VoiceNoteResult.notMeasured
+          ? const VoiceNote(VoiceNoteResult.notHeard)
+          : n,
+  ], level: level);
+
+  /// [passed], with the person's own word for [marked] of the notes that were
+  /// not measured. Without such a note this is [passed] itself; with one it is
+  /// never a measured result.
+  bool passedWith(int marked) {
+    if (notMeasured == 0) return passed;
+    final told = judged + notMeasured;
+    return told * 2 >= sung + notMeasured &&
+        matched + marked >= told * _share[level - 1] - 1e-9;
+  }
 }
 
 /// Compares the curve with the line, octaves folded ("sing in your own
@@ -97,21 +133,32 @@ VoiceNote _judge(
   double heldShare,
 ) {
   final beat = 60 / bpm;
-  final length = math.min(e.durationBeats * beat, kVoiceLongestNote);
+  final written = e.durationBeats * beat;
+  if (!voiceProven(note.toDouble(), written)) {
+    return const VoiceNote(VoiceNoteResult.notMeasured);
+  }
+  final length = math.min(written, kVoiceLongestNote);
   final start = e.startBeat * beat + late;
   // The slide into the note and its end say little about the note.
   final from = start + math.min(length * .25, .2);
   final to = start + length * .9;
-  final heard = <double>[];
+  final heard = <double>[], sung = <double>[];
   var all = 0;
   for (final p in curve) {
     if (p.at < from || p.at >= to) continue;
     all++;
     final midi = p.midi;
-    if (midi != null) heard.add(foldedCents(midi, note));
+    if (midi != null) {
+      heard.add(foldedCents(midi, note));
+      sung.add(midi);
+    }
   }
   if (heard.length < 2 || heard.length < all * heldShare) {
     return const VoiceNote(VoiceNoteResult.notHeard);
+  }
+  // Any octave is welcome, but the voice itself has to be in a proven class.
+  if (!voiceProven(voiceMedian(sung), written)) {
+    return const VoiceNote(VoiceNoteResult.notMeasured);
   }
   heard.sort();
   final cents = heard[heard.length ~/ 2];
@@ -123,42 +170,14 @@ VoiceNote _judge(
   );
 }
 
-/// A line of note values, sung on one easy note: the start of each sound against
-/// its beat (A5: 90/75/60/50 ms, and 30 more for a voice). A sound that starts
-/// nowhere near a beat of the line changes nothing.
+/// A line of note values, sung on one easy note. When a voice starts a note was
+/// never measured against recordings, so no start gets a judgement.
 VoiceResult judgeVoiceRhythm({
   required PracticeScore score,
-  required List<VoicePoint> curve,
-  required int bpm,
   required int level,
-  double maxLate = .45,
-}) {
-  final starts = [for (final s in voiceSounds(curve, gap: .03)) s.from];
-  final window = const [.12, .105, .09, .08][level - 1];
-  VoiceResult at(double late) => VoiceResult([
-    for (final e in score.events)
-      () {
-        final beat = e.startBeat * 60 / bpm + late;
-        final near = starts.any((s) => (s - beat).abs() <= window);
-        final sound = curve.any(
-          (p) => p.midi != null && (p.at - beat).abs() < .3,
-        );
-        return VoiceNote(
-          near
-              ? VoiceNoteResult.matched
-              : sound
-              ? VoiceNoteResult.different
-              : VoiceNoteResult.notHeard,
-        );
-      }(),
-  ], level: level);
-  var best = at(0);
-  for (var late = .02; late <= maxLate + 1e-9; late += .02) {
-    final next = at(late);
-    if (next.matched > best.matched) best = next;
-  }
-  return best;
-}
+}) => VoiceResult([
+  for (final _ in score.events) const VoiceNote(VoiceNoteResult.notMeasured),
+], level: level);
 
 /// One sound of a free task: from, to (seconds) and its readings.
 typedef VoiceSound = ({double from, double to, List<double> midi});

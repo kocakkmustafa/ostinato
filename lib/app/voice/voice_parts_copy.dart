@@ -19,6 +19,10 @@ abstract final class VoicePartsCopy {
     'All parts are passed.',
     'Bütün bölümler geçildi.',
   );
+  static const UiCopy allDone = (
+    'All parts are done.',
+    'Bütün bölümler tamamlandı.',
+  );
   static const UiCopy startOver = (
     'Clear the kept parts and start again',
     'Saklanan bölümleri sil ve baştan başla',
@@ -30,6 +34,14 @@ abstract final class VoicePartsCopy {
   static const UiCopy keptOwnWord = (
     'This part is done, on your own word. It is kept on this device.',
     'Bu bölüm senin beyanınla tamamlandı. Bu cihazda saklandı.',
+  );
+  static const UiCopy markToKeep = (
+    'Mark the notes you sang well. The part is kept once enough are marked.',
+    'İyi söylediğin notaları işaretle. Yeterince nota işaretlenince bölüm saklanır.',
+  );
+  static const UiCopy statusOwnWord = (
+    'Done on your own word and kept',
+    'Senin beyanınla tamamlandı ve saklandı',
   );
   static const UiCopy notYet = (
     'This part is still open. Sing it again calmly, or take another part first.',
@@ -174,6 +186,9 @@ abstract final class VoicePartsCopy {
   );
 
   static const List<UiCopy> all = [
+    allDone,
+    markToKeep,
+    statusOwnWord,
     intro,
     partOf,
     statusKept,
