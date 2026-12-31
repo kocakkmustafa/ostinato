@@ -1,0 +1,132 @@
+name: screen-impeller-android (not required)
+
+# OS-22: the Android screen journeys of screen-tests.yml, here with Impeller, as the app ships.
+# NOT REQUIRED for now: the whole emulator is sometimes lost under Impeller, so screen-tests.yml
+# runs them with Impeller off. A red run here says so and is not repeated. A file of its own, so that
+# it never changes the result of screen-tests. Keep the steps in line with screen-tests.yml.
+
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - "lib/**"
+      - "packages/**"
+      - "rust/**"
+      - "hook/**"
+      - "assets/**"
+      - "content/**"
+      - "android/**"
+      - "ios/**"
+      - "integration_test/**"
+      - "test_driver/**"
+      - "test/support/**"
+      - "pubspec.yaml"
+      - "pubspec.lock"
+      - ".github/workflows/screen-impeller.yml"
+  pull_request:
+    branches: ["main"]
+    paths:
+      - "lib/**"
+      - "packages/**"
+      - "rust/**"
+      - "hook/**"
+      - "assets/**"
+      - "content/**"
+      - "android/**"
+      - "ios/**"
+      - "integration_test/**"
+      - "test_driver/**"
+      - "test/support/**"
+      - "pubspec.yaml"
+      - "pubspec.lock"
+      - ".github/workflows/screen-impeller.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: screen-impeller-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  screen-impeller-android:
+    name: screen-impeller-android
+    runs-on: ubuntu-26.04
+    timeout-minutes: 45
+    steps:
+      # actions/checkout v7.0.1 (40 karakterlik SHA ile sabitli)
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+
+      - name: Pub cache (full key only)
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.pub-cache
+          key: pub-${{ runner.os }}-${{ hashFiles('**/pubspec.lock') }}
+
+      # subosito/flutter-action v2 (SHA ile sabitli)
+      - uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc
+        with:
+          flutter-version: 3.47.9
+          channel: stable
+
+      - name: Pose model (pinned SHA-256)
+        run: tool/fetch_pose_model.sh
+
+      - run: flutter pub get --enforce-lockfile
+
+      - name: Rust toolchain (pinned by rust-toolchain.toml)
+        run: (cd rust && rustup toolchain install)
+
+      - name: Start the emulator
+        run: |
+          set -euo pipefail
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          trap 'tail -n 60 "$RUNNER_TEMP/emulator.log" || echo "no emulator log"' ERR
+          # One place for avdmanager and the emulator: their defaults differ on the runner.
+          export ANDROID_AVD_HOME="$HOME/.android/avd"
+          mkdir -p "$ANDROID_AVD_HOME"
+          tools_bin="$ANDROID_HOME/cmdline-tools/latest/bin"
+          image="system-images;android-35;google_apis;x86_64"
+          # Not a pipe: `yes` ends with SIGPIPE, which pipefail counts as a failure.
+          "$tools_bin/sdkmanager" --install "platform-tools" "emulator" "$image" > /dev/null < <(yes)
+          echo no | "$tools_bin/avdmanager" create avd --force --name screen --package "$image" --device pixel_6
+          nohup "$ANDROID_HOME/emulator/emulator" -avd screen -port 5554 -no-window -no-audio -no-boot-anim \
+            -no-snapshot -gpu swiftshader_indirect -memory 4096 -cores 4 -camera-back none -camera-front none > "$RUNNER_TEMP/emulator.log" 2>&1 &
+          adb="$ANDROID_HOME/platform-tools/adb"
+          timeout 300 "$adb" -s emulator-5554 wait-for-device
+          timeout 600 bash -c "until [ \"\$('$adb' -s emulator-5554 shell getprop sys.boot_completed | tr -d '\r')\" = 1 ]; do sleep 5; done"
+          "$adb" -s emulator-5554 shell input keyevent 82
+
+      - name: Screen journeys
+        run: |
+          set -euo pipefail
+          mkdir -p build/screen-pictures
+          # Read from the start: the device log rotates, the renderer is named once when the app opens.
+          adb="$ANDROID_HOME/platform-tools/adb"
+          "$adb" -s emulator-5554 logcat -c
+          nohup "$adb" -s emulator-5554 logcat -v brief -s flutter > "$RUNNER_TEMP/flutter-logcat.log" 2>&1 &
+          flutter drive --no-pub -d emulator-5554 \
+            --driver=test_driver/screen_journeys_driver.dart \
+            --target=integration_test/screen_journeys.dart \
+            --dart-define=OSTINATO_FAKE_MIC=clean 2>&1 | tee build/screen-pictures/run.log
+
+      # Shows which renderer drew. Engine lines only.
+      - name: Renderer the app drew with
+        if: ${{ !cancelled() }}
+        run: |
+          grep -i -E "impeller|rendering backend" "$RUNNER_TEMP/flutter-logcat.log" | head -n 8 || echo "no renderer line in the device log"
+
+      - name: Emulator log after a red run
+        if: ${{ failure() }}
+        run: tail -n 80 "$RUNNER_TEMP/emulator.log"
+
+      # actions/upload-artifact v7.0.2 (40 karakterlik SHA ile sabitli)
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: ${{ !cancelled() }}
+        with:
+          name: screen-pictures-impeller
+          path: build/screen-pictures
+          if-no-files-found: warn
+          retention-days: 7
