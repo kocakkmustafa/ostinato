@@ -110,4 +110,31 @@ void main() {
     expect(find.byKey(const Key('voice-start')), findsOneWidget);
     expect(find.byKey(line), findsNothing);
   });
+
+  testWidgets('on a small phone with large text the start is one scroll away', (
+    t,
+  ) async {
+    t.view.physicalSize = const Size(320, 568);
+    t.view.devicePixelRatio = 1;
+    t.platformDispatcher.textScaleFactorTestValue = 2;
+    addTearDown(t.view.reset);
+    addTearDown(t.platformDispatcher.clearTextScaleFactorTestValue);
+    final rig = VoiceScreenRig(_compares);
+    await t.pumpWidget(MaterialApp(home: rig.screen));
+    await t.pumpAndSettle();
+    final start = find.byKey(const Key('voice-start'));
+    await t.scrollUntilVisible(
+      start,
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await t.pumpAndSettle();
+    expect(start.hitTestable(), findsOneWidget);
+    await t.tap(start);
+    await t.pump();
+    await t.pump();
+    expect(rig.session.singing, isTrue);
+    expect(t.takeException(), isNull);
+    await t.pumpWidget(const SizedBox());
+  });
 }
