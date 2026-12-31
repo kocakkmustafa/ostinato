@@ -1,7 +1,7 @@
 {
  "bomFormat": "CycloneDX",
  "specVersion": "1.6",
- "serialNumber": "urn:uuid:c7bc1ea5-b393-5d78-8693-ff3aeb96d45d",
+ "serialNumber": "urn:uuid:d68eac5b-d691-57b0-a795-a3ea3951ea51",
  "version": 1,
  "metadata": {
   "component": {
@@ -20,11 +20,11 @@
   "properties": [
    {
     "name": "ostinato:input-sha256:pubspec.lock",
-    "value": "5c307de0be28211627e600bcedbf81e80ae212f1445a4779a256aca220adadea"
+    "value": "14bf868e18f95e15f3edb02ce247651e6303af6d08c752a855f15f4accbd7417"
    },
    {
     "name": "ostinato:input-sha256:ios/Podfile.lock",
-    "value": "a74989648c55acf1eb553994ee8499850b60adb6322de18cad9108bea89797bd"
+    "value": "3b9cc28dd1fe89b8275ee2c4ce81292b5885cccf7219913c4e3af33598168d87"
    },
    {
     "name": "ostinato:input-sha256:android/app/build.gradle.kts",

@@ -535,8 +535,8 @@ packages:
     dependency: "direct main"
     description:
       path: "packages/motion_account"
-      ref: "df55a7231e28c6d9a08ae6c83eafb103501def4a"
-      resolved-ref: "df55a7231e28c6d9a08ae6c83eafb103501def4a"
+      ref: "659cfef3673e380e3357f45e865d39f3e3b57587"
+      resolved-ref: "659cfef3673e380e3357f45e865d39f3e3b57587"
       url: "https://github.com/kocakkmustafa/motion-core.git"
     source: git
     version: "0.9.0"
@@ -544,8 +544,8 @@ packages:
     dependency: "direct main"
     description:
       path: "packages/motion_camera"
-      ref: "df55a7231e28c6d9a08ae6c83eafb103501def4a"
-      resolved-ref: "df55a7231e28c6d9a08ae6c83eafb103501def4a"
+      ref: "659cfef3673e380e3357f45e865d39f3e3b57587"
+      resolved-ref: "659cfef3673e380e3357f45e865d39f3e3b57587"
       url: "https://github.com/kocakkmustafa/motion-core.git"
     source: git
     version: "0.4.1"
@@ -553,8 +553,8 @@ packages:
     dependency: "direct main"
     description:
       path: "packages/motion_content"
-      ref: "df55a7231e28c6d9a08ae6c83eafb103501def4a"
-      resolved-ref: "df55a7231e28c6d9a08ae6c83eafb103501def4a"
+      ref: "659cfef3673e380e3357f45e865d39f3e3b57587"
+      resolved-ref: "659cfef3673e380e3357f45e865d39f3e3b57587"
       url: "https://github.com/kocakkmustafa/motion-core.git"
     source: git
     version: "0.1.0"
@@ -562,8 +562,8 @@ packages:
     dependency: "direct main"
     description:
       path: "packages/motion_core"
-      ref: "df55a7231e28c6d9a08ae6c83eafb103501def4a"
-      resolved-ref: "df55a7231e28c6d9a08ae6c83eafb103501def4a"
+      ref: "659cfef3673e380e3357f45e865d39f3e3b57587"
+      resolved-ref: "659cfef3673e380e3357f45e865d39f3e3b57587"
       url: "https://github.com/kocakkmustafa/motion-core.git"
     source: git
     version: "0.13.0"
@@ -571,8 +571,8 @@ packages:
     dependency: "direct main"
     description:
       path: "packages/motion_entitlements"
-      ref: "df55a7231e28c6d9a08ae6c83eafb103501def4a"
-      resolved-ref: "df55a7231e28c6d9a08ae6c83eafb103501def4a"
+      ref: "659cfef3673e380e3357f45e865d39f3e3b57587"
+      resolved-ref: "659cfef3673e380e3357f45e865d39f3e3b57587"
       url: "https://github.com/kocakkmustafa/motion-core.git"
     source: git
     version: "0.4.0"
@@ -580,8 +580,8 @@ packages:
     dependency: transitive
     description:
       path: "packages/motion_platform_signals"
-      ref: "df55a7231e28c6d9a08ae6c83eafb103501def4a"
-      resolved-ref: "df55a7231e28c6d9a08ae6c83eafb103501def4a"
+      ref: "659cfef3673e380e3357f45e865d39f3e3b57587"
+      resolved-ref: "659cfef3673e380e3357f45e865d39f3e3b57587"
       url: "https://github.com/kocakkmustafa/motion-core.git"
     source: git
     version: "0.3.0"

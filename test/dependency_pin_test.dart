@@ -64,7 +64,7 @@ import 'package:flutter_test/flutter_test.dart';
 // OS-14: MediaPipe Tasks iOS 0.10.33, Android 0.10.35 (motion_camera 0.4.1).
 // Doğrudan önceki pinin üstünde: `packages/` altında yalnız motion_camera
 // değişir. Önceki pin 072ec32.
-const String _corePin = 'df55a7231e28c6d9a08ae6c83eafb103501def4a';
+const String _corePin = '659cfef3673e380e3357f45e865d39f3e3b57587';
 const String _coreUrl = 'https://github.com/kocakkmustafa/motion-core.git';
 const String _coreVersion = '0.13.0'; // motion_core kilit sürümü
 const String _contentVersion = '0.1.0'; // motion_content kilit sürümü
