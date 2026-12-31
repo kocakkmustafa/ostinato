@@ -2,6 +2,8 @@
 
 Tarih: 2026-11-15 · Durum: KARAR (kurucu kararı "b: Veli izni akışı" 2026-11-15; §6'daki 6 açık soru 2026-11-16'da kurucu tarafından karara bağlandı; bu ADR yalnız tasarımdır, kod/bayrak/test yazılmadı) · Numara: ADR-001..007 `docs/yula-execution/DECISIONS.md` ve `docs/g2-prep/`'te kullanılmış, ADR-UX-001 ayrı seri; 008 boş.
 
+> **Güncel durum (2026-12-31, O2-091):** 13 yaş altı veli yolu her derlemede kapalıdır ve artık bayrağı yoktur; aşağıda "bayrak KAPALI" denen davranış tek davranıştır. Veli sayfası kodda durur, yalnız testler açar. Aşağıdaki bayrak anlatımı tasarımın tarihçesidir.
+
 > İç belge. Hukuki tavsiye değildir; mevzuat ve mağaza kuralları için hukuk/mağaza doğrulaması gerekir. Tıbbi iddia içermez. Kullanıcıya dönük metin yazılmadı.
 
 ## 1. Bağlam (bugün)

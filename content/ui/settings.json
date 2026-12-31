@@ -12,14 +12,9 @@
       "tr": "Ölçülü pratikte mikrofon çaldığın ya da söylediğin notaları ve alkışladığın ritimleri dinler. Ölçülen bir gitar ya da alkış dersi, notalarının ya da vuruşlarının yeterli bir kısmı doğru duyulduğunda geçilir; gereken oran seviyeyle artar. İzin, ilk ölçümde istenir. Ses bu cihazda işlenir ve yüklenmez; söyleme görevleri kaydedilmez, kendi kaydını dinleme seçeneğini açmadıkça çaldığın da kaydedilmez. Durdurmak, ekrandan çıkmak, hesap değiştirmek veya uygulamayı arka plana almak mikrofonu kapatır."
     },
     {
-      "id": "expertReviewPending",
-      "en": "No outside expert has reviewed the lessons.",
-      "tr": "Dersleri dışarıdan bir uzman gözden geçirmedi."
-    },
-    {
       "id": "aboutPosture",
-      "en": "No outside expert has reviewed the lessons. Every posture reference is built from teaching footage filmed waist-up, which is why nothing below your hips is read.",
-      "tr": "Dersleri dışarıdan bir uzman gözden geçirmedi. Tüm duruş referansları belden yukarı çekilmiş eğitim görüntülerine dayanır; bu yüzden kalçanın altı okunmaz."
+      "en": "Every posture reference is built from teaching footage filmed waist-up, which is why nothing below your hips is read.",
+      "tr": "Tüm duruş referansları belden yukarı çekilmiş eğitim görüntülerine dayanır; bu yüzden kalçanın altı okunmaz."
     },
     {
       "id": "progressResetTitle",
