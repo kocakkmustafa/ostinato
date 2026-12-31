@@ -24,8 +24,7 @@
     "sync": "uygulama bu hesabın ders sonuçlarını, çalışma geçmişini, hedeflerini ve tercihlerini telefondan kaldırır. \"Ders ilerlemesini eşitle\" açıktıysa, önceden eşitlenmiş ders ilerlemen, öz-kontrollerin ve test bölümlerin yeniden giriş yapıp bunu açtığında geri gelir. Uygulama başka hiçbir şeyi geri getiremez."
   },
   "faq-14": {
-    "closed": "Yula Lab hesapları 13 yaş ve üzeri içindir. Hesap oluştururken uygulama doğduğun ayı ve yılı sorar, günü sormaz. Bunlar 13 yaşından küçük olduğunu gösterirse hesap oluşturulmaz. Uygulama o cihazda bir işaret tutar, bu yüzden başka bir yaş girmek kaydı yeniden açmaz.",
-    "parent": "13 yaşından itibaren Yula Lab hesabın olabilir. 13 yaşından küçükler için önce bir ebeveynin ya da vasinin onayı gerekir; bazı ülkelerde bu onay 13 yaşında ya da daha büyükken de gerekir. Hesap oluştururken uygulama doğduğun ayı ve yılı sorar, günü sormaz. Bunlar 13 yaşından küçük olduğunu gösterirse uygulama ebeveyninin ya da vasinin e-posta adresini sorar ve ona bir istek gönderir. Hesap ancak o onayladıktan sonra oluşturulabilir. 13 yaşından küçük olduğunu gösteren bir yanıttan sonra uygulama o cihazda bir işaret tutar, bu yüzden başka bir yaş girmek olağan kaydı açmaz."
+    "closed": "Yula Lab hesapları 13 yaş ve üzeri içindir. Hesap oluştururken uygulama doğduğun ayı ve yılı sorar, günü sormaz. Bunlar 13 yaşından küçük olduğunu gösterirse hesap oluşturulmaz. Uygulama o cihazda bir işaret tutar, bu yüzden başka bir yaş girmek kaydı yeniden açmaz."
   },
   "faq-15-kept": {
     "closed": "Uygulama ders sonuçlarını, serini ve haftalık hedefini bu cihazdaki dosyalarda tutar. Bu sürüm onları hesabına eşitlemez.",

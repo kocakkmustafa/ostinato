@@ -172,7 +172,7 @@ Source: `core:motion_account_page.dart#_confirmDeletion`, `core:motion_delete_di
 
 **TR.** Yula Lab hesapları 13 yaş ve üzeri içindir. Hesap oluştururken uygulama doğduğun ayı ve yılı sorar, günü sormaz. Bunlar 13 yaşından küçük olduğunu gösterirse hesap oluşturulmaz. Uygulama o cihazda bir işaret tutar, bu yüzden başka bir yaş girmek kaydı yeniden açmaz. Kulak eğitimindeki söyleme ve mırıldanma görevleri 18 yaş ve üzeri içindir. Hesabın uygulamaya yaşını bildirmiyorsa uygulama “18 yaşında ya da daha büyük müsün?” diye sorar ve bu cihazda yalnızca evet ya da hayır bilgisini saklar. Evet demediysen bu dersleri ekranda, söylemeden yaparsın.
 
-Source: `core:motion_age_policy.dart#minimumAge` (`minimumAge = 13`), `core:motion_account_localizations.dart#ageIntro`, `#ageBlocked` (texts), `lib/app/age_gate_store.dart#AgeGateStore`, `#markBlocked` (marker), `lib/app/motion_account_bootstrap.dart#underAgeBlocked`, `#accountPage` (under-13 stays blocked while `ostinatoParentalConsentEnabled` is false, `lib/app/ostinato_release_policy.dart#ostinatoParentalConsentEnabled`). Not written on purpose: the rules for ages between 13 and a country's consent age.
+Source: `core:motion_age_policy.dart#minimumAge` (`minimumAge = 13`), `core:motion_account_localizations.dart#ageIntro`, `#ageBlocked` (texts), `lib/app/age_gate_store.dart#AgeGateStore`, `#markBlocked` (marker), `lib/app/motion_account_bootstrap.dart#underAgeBlocked`, `#accountPage` (under-13 stays blocked: the parent path is closed in every build, O2-091). Not written on purpose: the rules for ages between 13 and a country's consent age.
 
 ## 15. Where is my progress kept? What happens on a new phone? Does it work offline?
 
