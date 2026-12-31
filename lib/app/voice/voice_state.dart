@@ -6,6 +6,9 @@ enum VoiceFeeling { easy, oneNote, tight, tired, sign }
 /// What the device keeps about singing (O2-155). It holds NO reason for a stop
 /// and no answer about pain, illness or hoarseness: only when sung tasks open
 /// again. Nothing here is sent anywhere.
+/// Ends the entry of a part that the person's own marks passed.
+const String kVoiceOwnWord = '~own';
+
 final class VoiceState {
   const VoiceState({
     this.introVersion,
@@ -303,10 +306,21 @@ final class VoiceState {
   Set<String> partsOf(String lesson) => parts[lesson] ?? const {};
 
   /// [piece]: the tune that was sung, so that no other part takes it again.
-  VoiceState partKept(String lesson, String key, {String? piece}) => copyWith(
+  VoiceState partKept(
+    String lesson,
+    String key, {
+    String? piece,
+    bool ownWord = false,
+  }) => copyWith(
     parts: {
       ...parts,
-      lesson: {...partsOf(lesson), key, if (piece != null) '$key=$piece'},
+      lesson: {
+        ...partsOf(lesson),
+        key,
+        if (piece != null) '$key=$piece',
+        // Kept on the person's marks, not on a measurement.
+        if (ownWord) '$key$kVoiceOwnWord',
+      },
     },
   );
 

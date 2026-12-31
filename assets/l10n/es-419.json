@@ -2866,6 +2866,16 @@
 "a194b2294e2e3e52":"El metrónomo no puede sonar ahora. Detén el otro audio e inténtalo de nuevo.",
 "13d45a133baaf583":"Otra nota, mi un semitono bajo.",
 "9c82318b5cc7f3aa":"Otra nota, el si un semitono bajo.",
-"dbe1395108f7c6a2":"Otra nota, fa un semitono alto."
+"dbe1395108f7c6a2":"Otra nota, fa un semitono alto.",
+"caf9114f86668d4a":"{v0} de {v1} notas medidas coincidieron.",
+"e762b78cdccf4e84":"Sin medir: {v0}. La app no puede evaluar estas notas. Marca las que cantaste bien.",
+"77a80a42a5f354e1":"Sin medir: {v0}.",
+"53889867c16ab67d":"Nota {v0}, sin medir: la canté bien",
+"f89976c51cb9bcec":"Marcar todas",
+"80c75a10af09049b":"Quitar las marcas",
+"067405da3205b5ca":"Marcadas por ti: {v0} de {v1}. Es lo que tú declaras, no una medición.",
+"55ee2e38d90bd840":"Marca las notas que cantaste bien. La parte se guarda cuando haya suficientes marcadas.",
+"d4bb933dcbb5528e":"Hecha según lo que tú declaraste y guardada",
+"4a479f9be51c7ac8":"Todas las partes están hechas."
 }
 }

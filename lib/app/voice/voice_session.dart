@@ -104,6 +104,11 @@ final class VoiceSession extends ChangeNotifier {
   VoiceResult? result;
   final List<VoiceResult> _results = [];
   VoiceResult? total;
+
+  /// The notes of [total] that were not measured and that the person says they
+  /// sang well. Their own word: it is shown as such and never as a result of a
+  /// measurement.
+  final Set<int> marked = {};
   int _figures = 0, _easyRuns = 0, _easyBefore = 0;
   bool _wholeRun = false;
   DateTime? _restUntil;
@@ -124,6 +129,80 @@ final class VoiceSession extends ChangeNotifier {
   );
 
   bool _partGood = false;
+
+  /// The microphone run of a judged part reached its end.
+  bool _partRun = false;
+
+  /// The goal of this part, or of the lesson, rests on [marked].
+  bool get onOwnWord => (total?.notMeasured ?? 0) > 0;
+
+  /// A mark of the person is part of what is shown and kept.
+  bool get keptOnMarks => onOwnWord && marked.isNotEmpty;
+
+  /// Where the note [note] of [total] stands: "3", or "2.3" (line, note) when
+  /// the task has several lines.
+  String placeOf(int note) {
+    var at = note, line = 0;
+    while (line + 1 < _results.length && at >= _results[line].notes.length) {
+      at -= _results[line++].notes.length;
+    }
+    return task.items.length > 1 ? '${line + 1}.${at + 1}' : '${at + 1}';
+  }
+
+  /// Whether this judged part would count with every open note marked.
+  bool get marksCanPass {
+    if (!_partRun) return false;
+    final good = _results.where((r) => _itemGood(r, r.notMeasured)).length;
+    return good >= (task.part!.need ?? task.items.length);
+  }
+
+  void mark(int note, bool yes) => _mark([note], yes);
+
+  void markAll(bool yes) => _mark([
+    for (final (i, n) in (total?.notes ?? const <VoiceNote>[]).indexed)
+      if (n.result == VoiceNoteResult.notMeasured) i,
+  ], yes);
+
+  Future<void>? _marking;
+
+  /// Done when the last mark is kept.
+  Future<void> get marksKept => _marking ?? Future<void>.value();
+
+  void _mark(List<int> notes, bool yes) {
+    if (!sungWell) return;
+    yes ? marked.addAll(notes) : marked.removeAll(notes);
+    _changed();
+    final part = task.part, before = _beforeFeeling;
+    if (part == null || part.ownWord || before == null) return;
+    _partGood = _partPassedNow();
+    final passed = partPassed;
+    _marking = _write((s) {
+      final next = s.copyWith(parts: before.parts);
+      return passed ? _keptPart(next) : next;
+    });
+  }
+
+  VoiceState _keptPart(VoiceState s) => s.partKept(
+    task.lesson.id,
+    task.part!.key,
+    piece: task.part!.piece?.id,
+    ownWord: keptOnMarks,
+  );
+
+  /// Enough lines of a judged part met its goal, measured or, where nothing
+  /// could be measured, by the person's marks.
+  bool _partPassedNow() {
+    if (!_partRun) return false;
+    var at = 0, good = 0;
+    for (final r in _results) {
+      final own = marked
+          .where((i) => i >= at && i < at + r.notes.length)
+          .length;
+      at += r.notes.length;
+      if (_itemGood(r, own)) good++;
+    }
+    return good >= (task.part!.need ?? task.items.length);
+  }
 
   /// This part of a test counts and is kept: its goal was met, or it is a
   /// self-check, and it did not feel wrong.
@@ -565,6 +644,8 @@ final class VoiceSession extends ChangeNotifier {
     saved = null;
     heardTooFew = false;
     result = total = null;
+    marked.clear();
+    _partRun = false;
     item = 0;
     _tried = null;
     _results.clear();
@@ -653,12 +734,7 @@ final class VoiceSession extends ChangeNotifier {
   Future<void> _lineEnded() async {
     final p = plan!;
     result = isRhythm
-        ? judgeVoiceRhythm(
-            score: score!,
-            curve: tracker.curve,
-            bpm: bpm,
-            level: task.level,
-          )
+        ? judgeVoiceRhythm(score: score!, level: task.level)
         : judgeVoice(
             score: score!,
             notes: p.notes,
@@ -669,6 +745,8 @@ final class VoiceSession extends ChangeNotifier {
             cents: task.cents,
             heldShare: _isHold ? kVoiceHeldShare : 1 / 3,
           );
+    // A line without any voice has nothing for the person to mark either.
+    if (voiceSounds(tracker.curve).isEmpty) result = result!.silent();
     _results.add(result!);
     if (task.kind == VoiceTaskKind.read) _tried = item;
     final more = item + 1 < task.items.length;
@@ -690,8 +768,9 @@ final class VoiceSession extends ChangeNotifier {
 
   /// An interval is sung only when both of its notes were heard; one that was
   /// left out today is no interval.
-  bool _itemGood(VoiceResult r) =>
-      r.passed && (!task.part!.asksInterval || r.judged == r.notes.length);
+  bool _itemGood(VoiceResult r, int own) =>
+      r.passedWith(own) &&
+      (!task.part!.asksInterval || r.judged + r.notMeasured == r.notes.length);
 
   /// Whether enough lines of this part still have notes to match with what is
   /// left out today: a line without any, or an interval without both, cannot
@@ -802,18 +881,19 @@ final class VoiceSession extends ChangeNotifier {
       // A part of the task says nothing about its goal.
       result = null;
     }
-    _wholeRun = whole && (withoutMic ? _tookItsTime : total?.enough ?? false);
+    _wholeRun =
+        whole &&
+        (withoutMic
+            ? _tookItsTime
+            : (total?.enough ?? false) || (onOwnWord && _tookItsTime));
+    _partRun = !withoutMic && whole && total != null;
     _partGood = switch (task.part) {
       null => false,
       VoiceTaskPart(ownWord: true, :final atLeast) =>
         score == null
             ? _sungFor >= atLeast
             : whole && (!withoutMic || _tookItsTime),
-      VoiceTaskPart(:final need) =>
-        !withoutMic &&
-            whole &&
-            (total?.enough ?? false) &&
-            _results.where(_itemGood).length >= (need ?? task.items.length),
+      _ => _partPassedNow(),
     };
     _figures += _repeats;
     if (task.rules.isFast && _figures + _repeats > kVoiceFastRuns) {
@@ -887,8 +967,7 @@ final class VoiceSession extends ChangeNotifier {
     await _write((s) {
       final next = s.felt(f, clock(), note: note);
       if (!partPassed) return next;
-      final part = task.part!;
-      return next.partKept(task.lesson.id, part.key, piece: part.piece?.id);
+      return _keptPart(next);
     });
   }
 
@@ -902,6 +981,10 @@ final class VoiceSession extends ChangeNotifier {
     if (before == null) return;
     _beforeFeeling = null;
     feeling = null;
+    marked.clear();
+    if (task.part case final part? when !part.ownWord) {
+      _partGood = _partPassedNow();
+    }
     asking = true;
     _easyRuns = _easyBefore;
     await _write((_) => before);

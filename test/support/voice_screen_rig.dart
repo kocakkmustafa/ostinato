@@ -25,6 +25,10 @@ final voiceReady = VoiceState(
   highOn: '2026-12-11',
 );
 
+/// The same answers with a voice wholly under E3: every note of it is of a class
+/// the reader is proven for, so tests of the comparison start from it.
+final voiceDeep = voiceReady.copyWith(speakingPitch: 41, low: 36, high: 51);
+
 V1Lesson voiceLesson(String id) => V1Lesson.fromJson(
   jsonDecode(File('content/v1/voc/$id.json').readAsStringSync()),
 );
