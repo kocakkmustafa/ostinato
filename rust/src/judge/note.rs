@@ -57,6 +57,10 @@ pub struct NoteJudgeRequest<'a> {
     /// Aralığın bir kısmı kaydedilmedi: boşluğun kenarı saldırıya benzer, yargı verilmez.
     pub incomplete: bool,
     pub config: JudgeConfig,
+    /// Where pitch notes begin, as the caller's detector heard it (Dart
+    /// `noteAttacks`, a trained model that this library does not carry).
+    /// `None`: the rule of `AttackLocator` alone.
+    pub note_starts: Option<&'a [i64]>,
 }
 
 /// Dart `NoteJudgement`.
@@ -104,7 +108,11 @@ pub fn judge_note(r: &NoteJudgeRequest) -> Result<NoteJudgement, NoteError> {
     let skip = span(c.skip_after_onset_ms, rate)?;
     let min_analysis_ms = c.min_analysis_ms.min(r.analysis_ms);
     let needed = skip.wrapping_add(span(min_analysis_ms, rate)?);
-    let attacks = AttackLocator::default().attacks(r.samples, rate, None, None)?;
+    let rule = AttackLocator::default().attacks(r.samples, rate, None, None)?;
+    let attacks = match r.note_starts {
+        Some(starts) if r.kind == EventKind::Pitch => starts.to_vec(),
+        _ => rule,
+    };
     // Beklenen ana en yakın saldırı; eşit uzaklıkta ilki.
     let attack = attacks
         .into_iter()

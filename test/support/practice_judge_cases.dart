@@ -1,5 +1,7 @@
 // OST-067 R5 (O2-139): the cases for the practice judge; the answers come from
 // `practice_judge_eval.dart`.
+import 'dart:math' as math;
+
 import 'listening_vectors.dart';
 import 'practice_judge_eval.dart';
 
@@ -19,7 +21,10 @@ List<Json> buildJudgeCases() {
   void add(String kind, String id, Json input) => cases.add({
     'kind': kind,
     'id': '$kind: $id',
-    'input': jsonCopy(input),
+    'input': {
+      ...jsonCopy(input),
+      if (kind == 'judge') ...?judgeNoteStarts(jsonCopy(input)),
+    },
     'expect': evaluateJudge(kind, jsonCopy(input)),
   });
   void limit(
@@ -47,6 +52,30 @@ List<Json> buildJudgeCases() {
   _fixCases(add, limit);
   _judgeCases(add, limit);
   return cases;
+}
+
+/// A slur: G3 struck at 0.5 s goes on as B3 at 1.5 s, without a new attack
+/// (whole periods, so the wave has no step, and the decay runs on). B3 is
+/// expected at 1.5 s. The rule of `AttackLocator` hears no start there.
+Json slurredNote() {
+  const rate = 48000, struck = rate ~/ 2, slur = rate * 3 ~/ 2;
+  return {
+    'signal': {
+      'rate': rate,
+      'n': rate * 11 ~/ 5,
+      'tones': [
+        for (final t in partials(196, amp: .25, from: struck, decay: 1))
+          {...t, 'to': slur},
+        ...partials(noteHz(59), amp: .25 * math.exp(-1), from: slur, decay: 1),
+      ],
+      'noise': [.001, 3],
+    },
+    'midi': 59,
+    'expected': slur,
+    'from': slur - rate * 16 ~/ 100,
+    'to': slur + rate * 26 ~/ 100,
+    'floor': -60,
+  };
 }
 
 void _judgeCases(_Add add, _Limit limit) {
@@ -122,6 +151,7 @@ void _judgeCases(_Add add, _Limit limit) {
   add('judge', 'no expected note', {...e3, 'midi': null});
   add('judge', 'expected note outside MIDI', {...e3, 'midi': 128});
   add('judge', 'no room floor', {...e3, 'floor': null});
+  add('judge', 'slurred note', slurredNote());
 
   // The window, the free length behind the attack and the shortest look.
   limit('judge', 'window start', e3, ['from'], 0, 30000);

@@ -246,6 +246,8 @@ pub struct NoteJudgeInput {
     pub skip_after_onset_ms: i64,
     pub min_analysis_ms: i64,
     pub clip_peak: f64,
+    /// Notanın başladığı yerler (Dart `noteAttacks`); yalnız perde notasında okunur.
+    pub note_starts: Option<Vec<i64>>,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

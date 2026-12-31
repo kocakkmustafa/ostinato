@@ -7,7 +7,7 @@
 //     (lib/app/tuner/tuner_analysis.dart:29, tuner_guidance.dart:96)
 //   • pratik yargısı → `judgeNote` (lib/app/practice/loop/practice_judge.dart:243)
 //   • nota gözlemi   → `GuitarPitchObserver.observe` (v2 yapılandırmasıyla)
-//   • onset          → `AttackLocator().attacks` (judgeNote ve akort aynı sınıfı kullanır)
+//   • onset          → `noteAttacks` (judgeNote'un perdeli notada kullandığı işlev)
 //
 // Rust kolu R1'de `AudioAnalyzer` arayüzünü getirince bu işlevin gövdesine
 // bağlanır; bu dosya arayüz TANIMLAMAZ. Körlük denetimi için test, [EngineFn]
@@ -17,6 +17,8 @@ import 'dart:typed_data';
 import 'package:ostinato/app/audio/guitar_note_observation_controller.dart'
     show GuitarObservationConfig;
 import 'package:ostinato/app/practice/loop/practice_judge.dart';
+import 'package:ostinato/app/practice/loop/practice_score.dart'
+    show PracticeEventKind;
 import 'package:ostinato/app/tuner/tuner_analysis.dart';
 import 'package:ostinato/app/tuner/tuner_guidance.dart';
 import 'package:ostinato/app/tuner/tunings.dart';
@@ -189,7 +191,7 @@ EngineAnswer productEngine(EngineQuery q) {
       );
     case AttackQuery():
       return AttackAnswer(
-        const AttackLocator().attacks(q.samples, q.sampleRate),
+        noteAttacks(q.samples, q.sampleRate, PracticeEventKind.pitch),
       );
     case GateReplayQuery():
       return GateReplayAnswer(

@@ -66,6 +66,23 @@ void main() {
     expect((await _collect()).length, once);
   });
 
+  test('the note-beginning model credits its recordings (CC BY 4.0)', () async {
+    registerOstinatoLicenses(bundle: _FakeBundle());
+    final entry = (await _collect()).firstWhere(
+      (e) => e.packages.contains('note beginnings (model)'),
+    );
+    final text = entry.paragraphs.map((p) => p.text).join(' ');
+    for (final part in [
+      'GuitarSet 1.1.0',
+      'Qingyang Xi',
+      'https://zenodo.org/records/3371780',
+      'https://creativecommons.org/licenses/by/4.0/',
+      'Changes:',
+    ]) {
+      expect(text, contains(part));
+    }
+  });
+
   test('(c) bundled fonts carry their OFL text and the model notice cites '
       'its Google model card (Apache-2.0)', () async {
     registerOstinatoLicenses(bundle: _FakeBundle());

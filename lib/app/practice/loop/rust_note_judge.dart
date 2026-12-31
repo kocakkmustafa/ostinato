@@ -3,6 +3,8 @@
 // mode (`judge_compare.dart`) and, closed, by `rust_first_judge.dart`.
 import 'dart:isolate';
 
+import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart'
+    show Int64List;
 import 'package:ostinato/src/rust/api.dart';
 
 import 'practice_judge.dart';
@@ -32,6 +34,11 @@ NoteJudgement judgeNoteInRust(NoteJudgeRequest r) {
       skipAfterOnsetMs: r.config.skipAfterOnsetMs,
       minAnalysisMs: r.config.minAnalysisMs,
       clipPeak: r.config.clipPeak,
+      // The trained detector lives in Dart only; Rust judges at its places.
+      // A rate without a time grid is left for the boundary to refuse.
+      noteStarts: r.kind == PracticeEventKind.pitch && r.sampleRate > 0
+          ? Int64List.fromList(noteAttacks(r.samples, r.sampleRate, r.kind))
+          : null,
     ),
   );
   return NoteJudgement(

@@ -4,7 +4,13 @@ The Dart judge decides in the app. The Rust judge (`judge_practice_note`) gives
 the same answers in tests; whether it should take over is decided with the
 numbers from here (O2-168). Nothing here is part of a customer build: both ways
 need `--dart-define=OSTINATO_JUDGE_COMPARE=true`, which only the desk's
-script sets (`tool/desk/desk.py`), no workflow and no store build, and a release build ignores it (`test/judge_compare_test.dart`).
+script (`tool/desk/desk.py`) and the `judge-compare` workflow set, no store
+build, and a release build ignores it (`test/judge_compare_test.dart`).
+
+In the CI (`.github/workflows/judge-compare.yml`) the bench runs on an Android
+emulator and an iPhone simulator, debug builds, for the answers only
+(`OSTINATO_JUDGE_SHORT`): the job is red when the judges differ or the run is
+not whole. The table is in the job's summary and log. No practised lesson there.
 
 The whole round with one command, both systems, bench, lesson and new way:
 `python3 tool/desk/desk.py judge` (`tool/desk/README.md`). By hand:

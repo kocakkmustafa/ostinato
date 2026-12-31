@@ -32,6 +32,7 @@ pub fn judge(input: &NoteJudgeInput) -> Result<NoteJudgeAnswer, String> {
             clip_peak: input.clip_peak,
             ..JudgeConfig::default()
         },
+        note_starts: input.note_starts.as_deref(),
     })
     .map_err(|_| "bad note request")?;
     Ok(NoteJudgeAnswer {
@@ -98,6 +99,7 @@ mod tests {
             skip_after_onset_ms: 80,
             min_analysis_ms: 120,
             clip_peak: 0.98,
+            note_starts: None,
         }
     }
 
@@ -152,6 +154,7 @@ mod tests {
         assert_eq!(
             reason(NoteJudgeInput {
                 clip_peak: 0.0,
+                note_starts: None,
                 ..quiet
             }),
             NoteJudgeReason::TooLoud

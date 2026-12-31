@@ -64,6 +64,9 @@ fn config(i: &Value) -> JudgeConfig {
 }
 
 fn note(i: &Value) -> Option<Value> {
+    let starts: Option<Vec<i64>> = i["noteStarts"]
+        .as_array()
+        .map(|a| a.iter().map(|v| v.as_i64().unwrap()).collect());
     let j = judge_note(&NoteJudgeRequest {
         samples: &build_signal(&i["signal"]),
         sample_rate: i["signal"]["rate"].as_i64().unwrap(),
@@ -82,6 +85,7 @@ fn note(i: &Value) -> Option<Value> {
         playback: i["playback"].as_bool().unwrap_or(false),
         incomplete: i["incomplete"].as_bool().unwrap_or(false),
         config: config(i),
+        note_starts: starts.as_deref(),
     })
     .ok()?;
     Some(json!({

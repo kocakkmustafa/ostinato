@@ -198,11 +198,14 @@ final class _Biquad {
     for (var i = 0; i < x.length; i++) {
       final v = x[i];
       final y = b0 * v + b1 * _x1 + b2 * _x2 - a1 * _y1 - a2 * _y2;
+      // A ringing filter decays into subnormal numbers, which are tens of
+      // times slower to compute with; this far down they are silence.
+      final kept = y.abs() < 1e-30 ? 0.0 : y;
       _x2 = _x1;
       _x1 = v;
       _y2 = _y1;
-      _y1 = y;
-      x[i] = y;
+      _y1 = kept;
+      x[i] = kept;
     }
   }
 }
@@ -259,6 +262,37 @@ final class NoteJudgement {
   final double? centsFromExpected;
 }
 
+/// Where the notes of a window begin. Pitch notes are guitar notes: the
+/// trained [NeuralOnsetDetector] says which begin, also slurred and legato
+/// ones. Where the [AttackLocator] hears the same start, its place is kept,
+/// because the pitch check is tuned to it. Claps and voice are not what the
+/// model learned: they keep the [AttackLocator] alone.
+List<int> noteAttacks(
+  List<double> samples,
+  int sampleRate,
+  PracticeEventKind kind,
+) {
+  final rule = const AttackLocator().attacks(samples, sampleRate);
+  if (kind != PracticeEventKind.pitch) return rule;
+  final near = (sampleRate * _sameStartMs / 1000).round();
+  final found = <int>{};
+  for (final n in const NeuralOnsetDetector().attacks(samples, sampleRate)) {
+    var best = n;
+    var distance = near + 1;
+    for (final r in rule) {
+      if ((r - n).abs() < distance) {
+        best = r;
+        distance = (r - n).abs();
+      }
+    }
+    found.add(best);
+  }
+  return found.toList()..sort();
+}
+
+/// Two detectors this close together mean one and the same start.
+const int _sameStartMs = 50;
+
 /// The judgement itself. Rules:
 /// - no attack in the window → could not hear (silence is never "correct");
 /// - app playback audible → could not hear (low confidence, no verdict);
@@ -285,7 +319,7 @@ NoteJudgement judgeNote(NoteJudgeRequest r) {
   final skip = (c.skipAfterOnsetMs * rate / 1000).round();
   final minAnalysis = (math.min(c.minAnalysisMs, r.analysisMs) * rate / 1000)
       .round();
-  final attacks = const AttackLocator().attacks(r.samples, rate);
+  final attacks = noteAttacks(r.samples, rate, r.kind);
   int? best;
   for (final a in attacks) {
     if (a < r.searchFrom || a > r.searchTo) continue;

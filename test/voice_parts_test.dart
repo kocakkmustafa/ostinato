@@ -5,6 +5,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ostinato/app/curriculum/v1_lesson.dart';
+import 'package:ostinato/app/design/widgets.dart';
 import 'package:ostinato/app/practice/loop/practice_score.dart';
 import 'package:ostinato/app/practice/loop/reference_listen.dart';
 import 'package:ostinato/app/voice/voice_key.dart';
@@ -708,23 +709,95 @@ void main() {
       expect(k('voice-part-piece2-voc-s4-m19-03'), findsOneWidget);
     });
 
-    testWidgets('start again clears; going on without singing ends it', (
-      t,
-    ) async {
+    testWidgets('start again clears what was kept', (t) async {
       var kept = voiceReady.partKept('voc-s1-test', 'scale');
-      final out = await open(
+      await open(
         t,
         VoicePartsScreen(
           lesson: voiceLesson('voc-s1-test'),
           stopSignalsPassed: true,
           update: (change) async => kept = change(kept),
-          openPart: (_, _) async => VoiceOutcome.withoutSinging,
         ),
       );
       expect(k('voice-part-scale-kept'), findsOneWidget);
       await tap(t, 'voice-parts-again');
       expect(k('voice-part-scale-open'), findsOneWidget);
       expect(kept.parts, isEmpty);
+    });
+
+    testWidgets('going on without singing closes only that part', (t) async {
+      var kept = voiceReady;
+      final screen = VoicePartsScreen(
+        lesson: voiceLesson('voc-s1-test'),
+        stopSignalsPassed: true,
+        update: (change) async => kept = change(kept),
+        openPart: (_, _) async => VoiceOutcome.withoutSinging,
+      );
+      final out = await open(t, screen);
+      await tap(t, 'voice-part-matching');
+      // The page stays and offers the other parts.
+      expect(out, isEmpty);
+      expect(k('voice-part-matching-without'), findsOneWidget);
+      expect(find.text('Not measured'), findsOneWidget);
+      expect(k('voice-part-matching-kept'), findsNothing);
+      expect(k('voice-part-scale'), findsOneWidget);
+      expect(k('voice-parts-done'), findsNothing);
+      // It is kept: the page shows it again.
+      await t.tap(find.byType(GlassIconButton));
+      await t.pumpAndSettle();
+      expect(out, [null]);
+      await t.tap(find.text('go'));
+      await t.pumpAndSettle();
+      expect(k('voice-part-matching-without'), findsOneWidget);
+
+      for (final key in ['scale', 'holding', 'melody']) {
+        await tap(t, 'voice-part-$key');
+      }
+      expect(out, [null, VoiceOutcome.withoutSinging]);
+    });
+
+    testWidgets('passed and left parts together end without singing', (
+      t,
+    ) async {
+      var kept = voiceReady;
+      final out = await open(
+        t,
+        VoicePartsScreen(
+          lesson: voiceLesson('voc-s4-m19-21'),
+          stopSignalsPassed: true,
+          update: (change) async => kept = change(kept),
+          loadPiece: (id) async => voiceLesson(id),
+          openPart: (_, task) async {
+            if (task.part!.key == 'song') return VoiceOutcome.withoutSinging;
+            kept = kept.partKept(task.lesson.id, task.part!.key);
+            return VoiceOutcome.sung;
+          },
+        ),
+      );
+      await tap(t, 'voice-part-song-voc-s4-m19-17');
+      // A part left so can still be sung.
+      expect(k('voice-part-song-voc-s4-m19-17'), findsOneWidget);
+      await tap(t, 'voice-part-vocalise-voc-s4-m19-14');
+      expect(k('voice-parts-all'), findsNothing);
+      await tap(t, 'voice-parts-done');
+      expect(out, [VoiceOutcome.withoutSinging]);
+    });
+
+    testWidgets('where it cannot be kept, the lesson goes on', (t) async {
+      var fail = false;
+      final out = await open(
+        t,
+        VoicePartsScreen(
+          lesson: voiceLesson('voc-s1-test'),
+          stopSignalsPassed: true,
+          update: (change) async =>
+              fail ? throw const FileSystemException('no') : change(voiceReady),
+          openPart: (_, _) async {
+            fail = true;
+            return VoiceOutcome.withoutSinging;
+          },
+        ),
+      );
       await tap(t, 'voice-part-scale');
       expect(out, [VoiceOutcome.withoutSinging]);
     });
