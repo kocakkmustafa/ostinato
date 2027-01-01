@@ -215,7 +215,13 @@ class _VoicePartsScreenState extends State<VoicePartsScreen> {
         ),
       ),
       _p(
-        _t(kept ? VoicePartsCopy.statusKept : VoicePartsCopy.statusOpen),
+        _t(
+          !kept
+              ? VoicePartsCopy.statusOpen
+              : _kept.contains('${part.key}$kVoiceOwnWord')
+              ? VoicePartsCopy.statusOwnWord
+              : VoicePartsCopy.statusKept,
+        ),
         key: Key('voice-part-${part.key}-${kept ? 'kept' : 'open'}'),
         style: muted,
       ),
@@ -284,7 +290,11 @@ class _VoicePartsScreenState extends State<VoicePartsScreen> {
             for (final part in _parts) ..._part(part),
             if (_all)
               _p(
-                _t(VoicePartsCopy.allKept),
+                _t(
+                  _kept.any((k) => k.endsWith(kVoiceOwnWord))
+                      ? VoicePartsCopy.allDone
+                      : VoicePartsCopy.allKept,
+                ),
                 key: const Key('voice-parts-all'),
                 live: true,
               ),

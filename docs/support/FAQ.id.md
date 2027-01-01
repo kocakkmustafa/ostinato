@@ -14,10 +14,6 @@ Ostinato adalah aplikasi latihan musik dari Yula Lab. Mikrofon mendengarkan nada
 
 Ostinato ditawarkan di App Store. Halaman toko aplikasi di ponselmu menunjukkan apakah Ostinato ditawarkan untuk perangkat dan negaramu.
 
-## 3. Apakah Ostinato menggantikan guru?
-
-Tidak. Ostinato adalah alat latihan: aplikasi ini mendengarkan permainanmu dan menunjukkan apa yang didengarnya. Tidak ada guru musik yang menyetujui isi pelajarannya. Aplikasi juga mengatakannya: “Tidak ada ahli dari luar yang meninjau pelajaran.” Kamu bisa memakainya bersama pelajaran dengan guru.
-
 ## 4. Apa yang gratis, dan apa yang memerlukan keanggotaan?
 
 Level 1 kursus gitar dan level 1 kursus latihan pendengaran gratis. Level selanjutnya memerlukan keanggotaan. Penyetem gratis. Kamu bisa memakai pelajaran gratis dan penyetem tanpa akun. Kamu memerlukan akun untuk memulai atau memulihkan keanggotaan. Keanggotaan terikat pada akunmu, jadi berlaku di setiap perangkat tempat kamu masuk.
@@ -83,14 +79,14 @@ Jika kamu tidak bisa memakai aplikasi, halaman privasi menjelaskan cara meminta 
 ## 14. Siapa yang boleh memakai aplikasi? Apakah ada batas usia?
 
 Akun Yula Lab untuk orang berusia 13 tahun ke atas. Saat kamu membuat akun, aplikasi menanyakan bulan dan tahun lahirmu, bukan tanggalnya. Jika hasilnya menunjukkan usia di bawah 13 tahun, akun tidak dibuat. Aplikasi lalu menyimpan penanda di perangkat itu, jadi mengisi usia lain tidak membuka pendaftaran lagi.
-
+ Tugas bernyanyi dan bersenandung dalam latihan pendengaran adalah untuk orang berusia 18 tahun ke atas. Jika akunmu tidak memberi tahu aplikasi usiamu, aplikasi bertanya “Apakah kamu berusia 18 tahun atau lebih?” dan hanya menyimpan ya atau tidak di perangkat ini. Tanpa jawaban ya, kamu mengerjakan pelajaran ini di layar, tanpa bernyanyi.
 ## 15. Di mana kemajuanku disimpan? Apa yang terjadi di ponsel baru? Apakah aplikasi berjalan offline?
 
 Aplikasi menyimpan hasil pelajaran, runtutan, dan target mingguanmu dalam berkas di perangkat ini. Versi ini tidak menyinkronkannya ke akunmu. Jika ponselmu membuat cadangan sendiri, cadangan itu mungkin berisi salinan berkas-berkas ini. Aplikasi tidak mengendalikan cadangan itu, dan menghapus data di aplikasi tidak menghapusnya dari cadangan.
 
 Di ponsel baru, atau setelah kamu menghapus dan memasang ulang aplikasi, aplikasi tidak mengembalikan kemajuanmu dengan sendirinya. Kami belum menguji pemindahan kemajuan dengan cadangan ponsel. Keanggotaanmu terikat pada akunmu: masuk dan, jika perlu, pulihkan pembelianmu.
 
-Dengan “Salin kemajuan” di Pengaturan, kamu bisa menyalin hasil pelajaran, cek mandiri, dan bagian tesmu sebagai teks (JSON). Salinan itu tidak memuat runtutan atau target mingguanmu. Versi ini tidak dapat memuat salinan itu kembali ke aplikasi. “Setel ulang kemajuan” di Pengaturan menghapus kemajuan pelajaran, cek mandiri, bagian tes yang sudah lulus, titik lemah latihan pendengaranmu, dan ringkasan kamera pelajaran duduk dari perangkat ini. Runtutan dan target mingguanmu tetap ada. Penyetelan ulang tidak dapat dibatalkan.
+Dengan “Salin kemajuan” di Pengaturan, kamu bisa menyalin hasil pelajaran, cek mandiri, dan bagian tesmu sebagai teks (JSON). Salinan itu tidak memuat runtutan atau target mingguanmu. Versi ini tidak dapat memuat salinan itu kembali ke aplikasi. “Setel ulang kemajuan” di Pengaturan menghapus kemajuan pelajaran, cek mandiri, bagian tes yang sudah lulus, titik lemah latihan pendengaranmu, birama yang menunggu untuk dimainkan lagi, ringkasan kamera pelajaran duduk, dan jawabanmu atas pertanyaan usia untuk bernyanyi dari perangkat ini. Runtutan dan target mingguanmu tetap ada. Penyetelan ulang tidak dapat dibatalkan.
 
 Tanpa akun, kamu bisa membuka aplikasi dan berlatih pelajaran gratis secara offline. Jika kamu sudah masuk, aplikasi juga terbuka secara offline selama aplikasi sempat memeriksa akunmu di ponsel ini dalam tujuh hari terakhir. Setelah itu aplikasi memerlukan koneksi saat dimulai; tanpa koneksi, aplikasi menawarkan “Coba lagi” dan “Lanjutkan sebagai tamu”. Melanjutkan sebagai tamu membuatmu keluar dari akun di ponsel ini. Kemajuan akun itu tetap ada di ponsel dan terbuka lagi saat kamu masuk. Jika koneksi terputus saat aplikasi terbuka, pelajaranmu tetap berjalan dan kamu tetap masuk. Pelajaran berbayar juga bisa tetap terbuka untuk sementara. Jangan mengandalkan pelajaran berbayar saat offline. Jika “Lanjutkan sebagai tamu” tidak berfungsi pada ketukan pertama, ketuk sekali lagi. Masuk, memulihkan pembelian, dan menghapus akun memerlukan koneksi.
 

@@ -92,10 +92,13 @@ final class FakePracticeAudioPort implements PracticeAudioLeasePort {
   }
 
   Future<NativeAllAudioState> _snapshot() async {
-    final confirmed = await (clear?.call() ?? Future.value(true));
+    // A native reply is of one moment: both answers are asked before the
+    // first pause, so a test cannot change one of them in between.
+    final answer = clear?.call() ?? Future.value(true);
+    final closing = closingInFlight?.call() ?? false;
+    final confirmed = await answer;
     final side = _activeSide;
     final hasLease = side != null;
-    final closing = closingInFlight?.call() ?? false;
     final clearNow = confirmed && !hasLease && !_retryWithoutLease && !closing;
     return NativeAllAudioState.fromWire({
       'schemaVersion': 1,

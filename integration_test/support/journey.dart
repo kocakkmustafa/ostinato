@@ -36,12 +36,17 @@ class Journey {
   /// The made-up server: set its answers before [start].
   final server = AccountDeleteTransport();
 
+  /// Lies around the app's own store of the last confirmation, when a journey
+  /// needs a slow device: set before [start].
+  MotionLastConfirmationStore Function(MotionLastConfirmationStore own)?
+  confirmations;
+
   static bool get onDevice => Platform.isAndroid || Platform.isIOS;
   // Android: the binding takes the image surface back after each test.
   bool _surfaceConverted = false;
 
-  // The two closed switches of O2-057 (the parent path and the age question at
-  // the opening), for this journey only.
+  // The closed parent path (no build opens it) and the closed age question at
+  // the opening (O2-057), for this journey only.
   bool _parentPath = false;
   bool _ageQuestion = false;
 
@@ -50,7 +55,7 @@ class Journey {
 
   /// Starts the app on an empty install. [welcomed]: as a person who finished
   /// the welcome earlier, so the stage opens at once. [parentPath]: the app as
-  /// it would be with the parent path and the age question switched on.
+  /// it would be with the parent path open and the age question switched on.
   /// [ageQuestion]: the age question alone, or off beside the parent path.
   /// [keepSession]: a sign-in is still there after [restart], as on a device.
   Future<void> start({
@@ -102,7 +107,7 @@ class Journey {
   Future<(MotionAccountRuntime, AccountConnection)> _account() async =>
       initializeMotionAccount(
         sessionStorage: _session,
-        parentalConsentEnabled: _parentPath || ostinatoParentalConsentEnabled,
+        parentalConsentEnabled: _parentPath,
         ageQuestionAtOpening: _ageQuestion || ostinatoAgeQuestionAtOpening,
         initializeRuntime:
             ({
@@ -124,7 +129,10 @@ class Journey {
               localAccountIds: localAccountIds,
               membershipCache: membershipCache,
               sessionStorage: _session,
-              lastConfirmationStore: lastConfirmationStore,
+              lastConfirmationStore: lastConfirmationStore == null
+                  ? null
+                  : confirmations?.call(lastConfirmationStore) ??
+                        lastConfirmationStore,
             ),
       );
 

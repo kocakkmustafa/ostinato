@@ -14,10 +14,6 @@ Ostinato es una app de Yula Lab para practicar música. El micrófono escucha la
 
 Ostinato se ofrece en App Store. La página de la tienda en tu teléfono muestra si se ofrece para tu dispositivo y tu país.
 
-## 3. ¿Ostinato reemplaza a un maestro?
-
-No. Ostinato es una herramienta de práctica: escucha lo que tocas y muestra lo que oyó. Ningún maestro de música ha aprobado el contenido de las lecciones. La app también lo dice: «Ningún especialista externo ha revisado las lecciones.» Puedes usarla junto con clases con un maestro.
-
 ## 4. ¿Qué es gratis y qué requiere una membresía?
 
 El nivel 1 del curso de guitarra y el nivel 1 del curso de entrenamiento auditivo son gratis. Los niveles siguientes requieren una membresía. El afinador es gratis. Puedes usar las lecciones gratuitas y el afinador sin una cuenta. Necesitas una cuenta para iniciar o restaurar una membresía. La membresía está vinculada a tu cuenta, así que funciona en cada dispositivo donde inicies sesión.
@@ -83,14 +79,14 @@ Si no puedes usar la app, la página de privacidad explica cómo pedir la elimin
 ## 14. ¿Quién puede usar la app? ¿Hay un límite de edad?
 
 Las cuentas de Yula Lab son para personas de 13 años o más. Cuando creas una cuenta, la app pide tu mes y año de nacimiento, no el día. Si indican una edad menor de 13 años, la cuenta no se crea. En ese caso, la app guarda una marca en ese dispositivo, así que ingresar otra edad no vuelve a abrir el registro.
-
+ Las tareas de cantar y tararear del entrenamiento auditivo son para personas de 18 años o más. Si tu cuenta no le indica tu edad a la app, la app pregunta «¿Tienes 18 años o más?» y guarda en este dispositivo solo sí o no. Sin un sí, haces estas lecciones en la pantalla, sin cantar.
 ## 15. ¿Dónde se guarda mi progreso? ¿Qué pasa en un teléfono nuevo? ¿Funciona sin conexión?
 
 La app guarda tus resultados de lecciones, tu racha y tu meta semanal en archivos en este dispositivo. Esta versión no los sincroniza con tu cuenta. Si tu teléfono hace su propia copia de seguridad, esta puede contener una copia de esos archivos. La app no controla esa copia de seguridad, y quitar datos en la app no los quita de una copia de seguridad.
 
 En un teléfono nuevo, o después de eliminar y reinstalar la app, la app no recupera tu progreso por sí sola. No hemos probado pasar el progreso con una copia de seguridad del teléfono. Tu membresía está vinculada a tu cuenta: inicia sesión y, si hace falta, restaura tus compras.
 
-Con «Copiar progreso» en Ajustes puedes copiar tus resultados de lecciones, tus autoevaluaciones y las partes de prueba como texto (JSON). La copia no incluye tu racha ni tu meta semanal. Esta versión no puede volver a cargar la copia en la app. «Restablecer progreso» en Ajustes elimina de este dispositivo tu progreso en las lecciones, tus autoevaluaciones, las partes de prueba aprobadas, los puntos débiles del entrenamiento auditivo y los resúmenes de cámara de la lección de sentarse. Tu racha y tu meta semanal se conservan. Esta acción no se puede deshacer.
+Con «Copiar progreso» en Ajustes puedes copiar tus resultados de lecciones, tus autoevaluaciones y las partes de prueba como texto (JSON). La copia no incluye tu racha ni tu meta semanal. Esta versión no puede volver a cargar la copia en la app. «Restablecer progreso» en Ajustes elimina de este dispositivo tu progreso en las lecciones, tus autoevaluaciones, las partes de prueba aprobadas, los puntos débiles del entrenamiento auditivo, el compás que está pendiente de volver a tocarse, los resúmenes de cámara de la lección de sentarse y tu respuesta a la pregunta sobre la edad para cantar. Tu racha y tu meta semanal se conservan. Esta acción no se puede deshacer.
 
 Sin una cuenta, puedes abrir la app y practicar las lecciones gratuitas sin conexión. Si tienes la sesión iniciada, la app también se abre sin conexión, siempre que haya podido verificar tu cuenta en este teléfono en los últimos siete días. Después necesita conexión al abrirse; sin ella, ofrece «Reintentar» y «Continuar como invitado». Continuar como invitado cierra tu sesión en este teléfono. El progreso de esa cuenta se queda en el teléfono y se abre de nuevo cuando inicias sesión. Si se pierde la conexión mientras la app está abierta, tu lección continúa y tu sesión sigue iniciada. Las lecciones de pago también pueden seguir abiertas por un tiempo. No cuentes con las lecciones de pago sin conexión. Si «Continuar como invitado» no hace nada la primera vez, tócalo de nuevo. Para iniciar sesión, restaurar una compra y eliminar una cuenta se necesita conexión.
 

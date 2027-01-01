@@ -244,29 +244,21 @@ void main() {
     });
   });
 
-  test('a rhythm line is compared by its starts, not by its pitch', () {
-    final score = PracticeScore.parse('4/4: q q ee q');
-    const starts = [0.0, 1.0, 2.0, 2.5, 3.0];
-    List<VoicePoint> curve(double late) => [
-      for (var i = 0; i < 420; i++)
-        (
-          at: i / 100,
-          midi:
-              starts.any((s) => i / 100 >= s + late && i / 100 < s + late + .3)
-              ? 50.0 + i % 7
-              : null,
-        ),
-    ];
-    VoiceResult judge(List<VoicePoint> c) =>
-        judgeVoiceRhythm(score: score, curve: c, bpm: 60, level: 2);
-    expect(judge(curve(0)).matched, 5);
-    expect(judge(curve(.2)).passed, isTrue, reason: 'one shift for the line');
-    expect(judge(const []).enough, isFalse);
+  test('a rhythm line gets no judgement: its starts were never measured', () {
+    final score = PracticeScore.parse('q q ee q | q ee h');
+    final result = judgeVoiceRhythm(score: score, level: 2);
+    expect(result.notMeasured, score.events.length);
+    expect(result.judged, 0);
+    expect(result.passed, isFalse);
   });
 
   group('one visit', () {
     test('six notes: the question comes before the score', () async {
-      final r = _Rig('voc-s1-m02-03');
+      // Under E3, so that every note is of a proven class.
+      final r = _Rig(
+        'voc-s1-m02-03',
+        state: _ready.copyWith(speakingPitch: 41, low: 36, high: 51),
+      );
       final s = r.session;
       await s.load();
       for (var i = 0; i < 6; i++) {

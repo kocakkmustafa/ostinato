@@ -34,6 +34,51 @@ Future<void> signIn(Journey j) async {
   await j.settle(30);
 }
 
+/// The server was not asked in time: says what is on the screen and what the
+/// server got, then what a further wait shows. It always fails.
+Future<void> _sayWhyNotAsked(Journey j) async {
+  String screen() => find
+      .byType(Text)
+      .evaluate()
+      .map((element) => (element.widget as Text).data)
+      .nonNulls
+      .join(' | ');
+  final then = screen();
+  final askedThen = j.server.askedPaths.join(', ');
+  await j.settle(60);
+  fail(
+    'the server is asked to delete: ${j.server.deleteCalls} after a further '
+    'wait\nscreen at the check: $then\nrequests at the check: $askedThen\n'
+    'screen after the wait: ${screen()}',
+  );
+}
+
+/// Signs in, deletes the account and reads the receipt.
+Future<void> deleteAccount(Journey j) async {
+  await j.start(welcomed: true);
+  await signIn(j);
+  await _openFromSettings(j, _accountButton, 'the account page again');
+  final delete = find.text('Delete Yula Lab account');
+  await j.scrollTo(delete, find.byType(MotionAccountPage));
+  await j.tap(delete, 'delete the account');
+  final dialog = find.byType(AlertDialog);
+  await j.until(dialog, 'the confirmation asks for the password');
+  await j.picture('deletion-1-confirm');
+  await j.tester.enterText(
+    find.descendant(of: dialog, matching: find.byType(TextField)),
+    _password,
+  );
+  await j.settle(3);
+  await j.tap(
+    find.descendant(of: dialog, matching: find.byType(FilledButton)),
+    'confirm the deletion',
+  );
+  await j.settle(60);
+  if (j.server.deleteCalls != 1) await _sayWhyNotAsked(j);
+  await j.until(find.text('Your account is deleted'), 'the receipt');
+  await j.picture('deletion-2-receipt');
+}
+
 void accountJourneys() {
   journey('account: sign in and see the account', (j) async {
     await j.start(welcomed: true);
@@ -54,28 +99,5 @@ void accountJourneys() {
     await j.picture('membership-1-page');
   });
 
-  journey('account deletion, against the made-up server', (j) async {
-    await j.start(welcomed: true);
-    await signIn(j);
-    await _openFromSettings(j, _accountButton, 'the account page again');
-    final delete = find.text('Delete Yula Lab account');
-    await j.scrollTo(delete, find.byType(MotionAccountPage));
-    await j.tap(delete, 'delete the account');
-    final dialog = find.byType(AlertDialog);
-    await j.until(dialog, 'the confirmation asks for the password');
-    await j.picture('deletion-1-confirm');
-    await j.tester.enterText(
-      find.descendant(of: dialog, matching: find.byType(TextField)),
-      _password,
-    );
-    await j.settle(3);
-    await j.tap(
-      find.descendant(of: dialog, matching: find.byType(FilledButton)),
-      'confirm the deletion',
-    );
-    await j.settle(60);
-    expect(j.server.deleteCalls, 1, reason: 'the server is asked to delete');
-    await j.until(find.text('Your account is deleted'), 'the receipt');
-    await j.picture('deletion-2-receipt');
-  });
+  journey('account deletion, against the made-up server', deleteAccount);
 }

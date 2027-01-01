@@ -23,6 +23,9 @@ on:
       - "pubspec.yaml"
       - "pubspec.lock"
       - ".github/workflows/screen-tests.yml"
+      - "tool/ci_start_device.sh"
+      - "tool/ci_android_evidence.sh"
+      - "tool/ci_watch_drive.sh"
   pull_request:
     branches: ["main"]
     paths:
@@ -40,6 +43,9 @@ on:
       - "pubspec.yaml"
       - "pubspec.lock"
       - ".github/workflows/screen-tests.yml"
+      - "tool/ci_start_device.sh"
+      - "tool/ci_android_evidence.sh"
+      - "tool/ci_watch_drive.sh"
 
 permissions:
   contents: read
@@ -78,39 +84,54 @@ jobs:
         run: (cd rust && rustup toolchain install)
 
       - name: Start the emulator
+        id: emulator
         run: |
           set -euo pipefail
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
-          trap 'tail -n 60 "$RUNNER_TEMP/emulator.log" || echo "no emulator log"' ERR
-          # One place for avdmanager and the emulator: their defaults differ on the runner.
-          export ANDROID_AVD_HOME="$HOME/.android/avd"
-          mkdir -p "$ANDROID_AVD_HOME"
-          tools_bin="$ANDROID_HOME/cmdline-tools/latest/bin"
-          image="system-images;android-35;google_apis;x86_64"
-          # Not a pipe: `yes` ends with SIGPIPE, which pipefail counts as a failure.
-          "$tools_bin/sdkmanager" --install "platform-tools" "emulator" "$image" > /dev/null < <(yes)
-          echo no | "$tools_bin/avdmanager" create avd --force --name screen --package "$image" --device pixel_6
-          nohup "$ANDROID_HOME/emulator/emulator" -avd screen -port 5554 -no-window -no-audio -no-boot-anim \
-            -no-snapshot -gpu swiftshader_indirect -memory 4096 -cores 4 -camera-back none -camera-front none > "$RUNNER_TEMP/emulator.log" 2>&1 &
-          adb="$ANDROID_HOME/platform-tools/adb"
-          timeout 300 "$adb" -s emulator-5554 wait-for-device
-          timeout 600 bash -c "until [ \"\$('$adb' -s emulator-5554 shell getprop sys.boot_completed | tr -d '\r')\" = 1 ]; do sleep 5; done"
-          "$adb" -s emulator-5554 shell input keyevent 82
+          tool/ci_start_device.sh android screen
 
       - name: Screen journeys
         run: |
           set -euo pipefail
           mkdir -p build/screen-pictures
-          flutter drive --no-pub -d emulator-5554 \
+          tool/ci_android_evidence.sh start
+          # Read from the start: the device log rotates, the renderer is named once when the app opens.
+          adb="$ANDROID_HOME/platform-tools/adb"
+          "$adb" -s emulator-5554 logcat -c
+          nohup "$adb" -s emulator-5554 logcat -v brief -s flutter > "$RUNNER_TEMP/flutter-logcat.log" 2>&1 &
+          # OS-22: with Impeller the whole emulator is lost now and then (flutter/flutter#192736).
+          # Only here: what ships keeps Impeller, so real phones are looked at before release.
+          flutter drive --no-pub -d emulator-5554 --no-enable-impeller \
             --driver=test_driver/screen_journeys_driver.dart \
             --target=integration_test/screen_journeys.dart \
             --dart-define=OSTINATO_FAKE_MIC=clean 2>&1 | tee build/screen-pictures/run.log
 
+      # OS-22: shows whether the Impeller switch above took effect. Engine lines only.
+      - name: Renderer the app drew with
+        if: ${{ !cancelled() }}
+        run: |
+          grep -i -E "impeller|rendering backend" "$RUNNER_TEMP/flutter-logcat.log" | head -n 8 || echo "no renderer line in the device log"
+
       - name: Emulator log after a red run
         if: ${{ failure() }}
-        run: tail -n 80 "$RUNNER_TEMP/emulator.log"
+        env:
+          STARTED: ${{ steps.emulator.outcome }}
+        run: |
+          # Only an emulator that had come up can be gone; the job may have broken before the start.
+          if [ "$STARTED" = success ]; then
+            "$ANDROID_HOME/platform-tools/adb" -s emulator-5554 get-state || echo "::error::the emulator is gone: the machine, not the app. Nothing is repeated by itself."
+          fi
+          if [ -f "$RUNNER_TEMP/emulator.log" ]; then tail -n 80 "$RUNNER_TEMP/emulator.log"; else echo "no emulator log"; fi
+
+      # OS-22: the emulator is sometimes lost as a whole. A green run shows the memory low-water
+      # mark to compare with; a red one also what killed or stopped it.
+      - name: Emulator evidence
+        if: ${{ !cancelled() && steps.emulator.outcome == 'success' }}
+        env:
+          RED: ${{ job.status == 'failure' && '1' || '' }}
+        run: tool/ci_android_evidence.sh report
 
       # actions/upload-artifact v7.0.2 (40 karakterlik SHA ile sabitli)
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
@@ -152,24 +173,7 @@ jobs:
       - name: Start an iPhone simulator
         id: simulator
         run: |
-          set -euo pipefail
-          udid="$(xcrun simctl list devices available --json | python3 -c '
-          import json, re, sys
-          best = None
-          for runtime, devices in json.load(sys.stdin)["devices"].items():
-              found = re.search(r"SimRuntime\.iOS-(\d+)-(\d+)", runtime)
-              for device in devices if found else []:
-                  if device.get("isAvailable") and "SimDeviceType.iPhone" in device.get("deviceTypeIdentifier", ""):
-                      key = (int(found.group(1)), int(found.group(2)), device["name"])
-                      if best is None or key > best[0]:
-                          best = (key, device["udid"])
-          if best:
-              print(best[1])
-          ')"
-          test -n "$udid"
-          xcrun simctl boot "$udid"
-          xcrun simctl bootstatus "$udid" -b
-          echo "udid=$udid" >> "$GITHUB_OUTPUT"
+          tool/ci_start_device.sh ios
 
       - name: Screen journeys
         env:
@@ -177,10 +181,12 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p build/screen-pictures
-          flutter drive --no-pub -d "$SIMULATOR_UDID" \
+          # A start that hangs is ended after minutes, with what the simulator and the app do.
+          tool/ci_watch_drive.sh "$SIMULATOR_UDID" build/screen-pictures/run.log \
+            flutter drive --no-pub -d "$SIMULATOR_UDID" \
             --driver=test_driver/screen_journeys_driver.dart \
             --target=integration_test/screen_journeys.dart \
-            --dart-define=OSTINATO_FAKE_MIC=clean 2>&1 | tee build/screen-pictures/run.log
+            --dart-define=OSTINATO_FAKE_MIC=clean
 
       # actions/upload-artifact v7.0.2 (40 karakterlik SHA ile sabitli)
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9

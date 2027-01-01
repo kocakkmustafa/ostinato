@@ -1,20 +1,37 @@
-// OST-017 (karar B): every open lesson says honestly that its content awaits
-// expert review, and the lesson reader (the lesson entry surface) shows it.
+// OST-017 (karar B), row OS-18: every open lesson file is still marked
+// `expertPending`, and the lesson reader says nothing about an expert or a
+// teacher having reviewed it or not.
 import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ostinato/app/app_locale.dart';
-import 'package:ostinato/app/app_message_ids.dart';
 import 'package:ostinato/app/app_translation_catalog.dart';
 import 'package:ostinato/app/curriculum/v1_lesson.dart';
 import 'package:ostinato/app/practice/loop/practice_progress_store.dart';
 import 'package:ostinato/app/practice/loop/v1_course_catalog.dart';
 import 'package:ostinato/app/practice/loop/v1_lesson_reader_screen.dart';
-import 'package:ostinato/app/screens/settings_copy.dart';
 
 import 'support/localized_widget_ready.dart';
+
+/// Per language: the words for an expert or a teacher.
+const Map<String, String> _reviewers = {
+  'ar': r'خبير|خبراء|معلم|معلّم|مدرب|مدرّس',
+  'de': r'Experte|Fachperson|Fachleute|Lehrer|Lehrkr|Trainer',
+  'en': r'\bexpert|teacher|instructor|specialist',
+  'es-419': r'experto|especialista|profesor|maestro|instructor',
+  'fr': r'expert|spécialiste|professeur|enseignant|moniteur',
+  'hi': r'विशेषज्ञ|शिक्षक|प्रशिक्षक',
+  'id': r'\bahli\b|\bguru\b|instruktur|pengajar',
+  'it': r'espert|specialist|insegnant|maestr',
+  'ja': r'専門家|先生|教師|講師',
+  'ko': r'전문가|교사|선생|강사',
+  'pl': r'ekspert|specjalist|nauczyc|instruktor',
+  'pt-BR': r'especialista|professor|instrutor',
+  'tr': r'uzman|öğretmen|eğitmen',
+  'zh-Hans': r'专家|老师|教师|导师',
+};
 
 final class _NoChecks implements V1LessonChecks {
   @override
@@ -49,11 +66,6 @@ List<File> _lessonFiles() => [
       if (f is File && f.path.endsWith('.json') && !_testFile.hasMatch(f.path))
         f,
 ];
-
-Map<String, dynamic> _catalog(String tag) =>
-    (jsonDecode(File('assets/l10n/$tag.json').readAsStringSync())
-            as Map<String, dynamic>)['messages']
-        as Map<String, dynamic>;
 
 void main() {
   setUpAll(prepareRootTranslations);
@@ -106,57 +118,29 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  const labelKey = Key('v1-reader-expert-pending');
-
   test('the repo supports exactly 14 languages', () {
     expect(supportedLanguageTags.length, 14);
   });
 
+  // The label's own key and catalog id, as they were before it was removed.
+  const labelKey = Key('v1-reader-expert-pending');
+
   for (final tag in supportedLanguageTags) {
-    testWidgets('lesson reader shows the expert-review label ($tag)', (
+    testWidgets('lesson reader shows no expert-review label ($tag)', (
       tester,
     ) async {
-      await pumpReader(tester, tag, catalog.lessons.first);
-      final finder = find.byKey(labelKey);
-      expect(finder, findsOneWidget);
-      final shown = tester.widget<Text>(finder).data!;
-      final expected = tag == 'en'
-          ? SettingsCopy.expertReviewPending.$1
-          : tag == 'tr'
-          ? SettingsCopy.expertReviewPending.$2
-          : _catalog(tag)[appMessageIds[SettingsCopy.expertReviewPending]]
-                as String;
-      expect(shown, expected);
-      expect(shown.trim(), isNotEmpty);
-      if (tag == 'ar') {
-        expect(Directionality.of(tester.element(finder)), TextDirection.rtl);
-      }
+      final lesson = catalog.lessons.first;
+      expect(lesson.lesson.expertPending, isTrue);
+      await pumpReader(tester, tag, lesson);
+      expect(find.byKey(const Key('v1-reader-banner')), findsOneWidget);
+      expect(find.byKey(labelKey), findsNothing);
+      final word = RegExp(_reviewers[tag]!, caseSensitive: false);
+      final shown = [
+        for (final t in tester.widgetList<Text>(find.byType(Text)))
+          t.data ?? t.textSpan?.toPlainText() ?? '',
+      ];
+      expect(shown.where((t) => t.trim().isNotEmpty), isNotEmpty);
+      expect(shown.where(word.hasMatch), isEmpty);
     });
   }
-
-  testWidgets('lesson reader hides the label when expertPending is false', (
-    tester,
-  ) async {
-    // Fictional lesson built in the test: a real lesson's JSON with the flag
-    // flipped; no content file is touched.
-    final json =
-        jsonDecode(_lessonFiles().first.readAsStringSync())
-            as Map<String, dynamic>;
-    expect(json['expertPending'], true);
-    json['expertPending'] = false;
-    final base = catalog.lessons.first;
-    final reviewed = V1CourseLesson(
-      lesson: V1Lesson.fromJson(json),
-      availability: base.availability,
-      reason: base.reason,
-      unitId: base.unitId,
-    );
-    expect(reviewed.lesson.expertPending, isFalse);
-    await pumpReader(tester, 'en', reviewed);
-    expect(find.byKey(labelKey), findsNothing);
-    expect(find.text(SettingsCopy.expertReviewPending.$1), findsNothing);
-    // Control: the same lesson with the flag on does show it.
-    await pumpReader(tester, 'en', catalog.lessons.first);
-    expect(find.byKey(labelKey), findsOneWidget);
-  });
 }

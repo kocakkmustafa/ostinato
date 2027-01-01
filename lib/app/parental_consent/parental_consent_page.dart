@@ -14,7 +14,8 @@ import 'parental_consent_copy.dart';
 
 /// Under-13 parent-approval screen (ADR-008 §3). Reached only from Core's
 /// `onUnderThirteen` hand-off, and when a device on this path tries another
-/// age; both exist only while `ostinatoParentalConsentEnabled` is true. No raw audio or video is touched.
+/// age; both exist only with the parent path open, which no build has: only tests
+/// reach this page (O2-091). No raw audio or video is touched.
 class ParentalConsentPage extends StatefulWidget {
   const ParentalConsentPage({
     super.key,

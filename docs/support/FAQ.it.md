@@ -14,10 +14,6 @@ Ostinato è un’app di Yula Lab per esercitarsi con la musica. Il microfono asc
 
 Ostinato è disponibile sull’App Store. La pagina dello store sul tuo telefono mostra se è disponibile per il tuo dispositivo e il tuo Paese.
 
-## 3. Ostinato sostituisce un insegnante?
-
-No. Ostinato è uno strumento per esercitarsi: ascolta ciò che suoni e mostra ciò che ha sentito. Nessun insegnante di musica ha approvato il contenuto delle lezioni. Lo dice anche l’app: «Nessun esperto esterno ha revisionato le lezioni.» Puoi usarlo accanto alle lezioni con un insegnante.
-
 ## 4. Che cosa è gratuito e per che cosa serve un abbonamento?
 
 Il livello 1 del corso di chitarra e il livello 1 del corso di educazione dell’orecchio sono gratuiti. I livelli successivi richiedono un abbonamento. L’accordatore è gratuito. Puoi usare le lezioni gratuite e l’accordatore senza account. Per iniziare o ripristinare un abbonamento serve un account. L’abbonamento è legato al tuo account, quindi funziona su ogni dispositivo in cui accedi.
@@ -83,14 +79,14 @@ Se non puoi usare l’app, la pagina sulla privacy spiega come chiedere l’elim
 ## 14. Chi può usare l’app? C’è un limite di età?
 
 Gli account Yula Lab sono per chi ha almeno 13 anni. Quando crei un account, l’app chiede il mese e l’anno di nascita, non il giorno. Se indicano un’età inferiore a 13 anni, l’account non viene creato. In quel caso l’app conserva un contrassegno su quel dispositivo, quindi inserire un’altra età non riapre la registrazione.
-
+ Gli esercizi cantati e a bocca chiusa dell’educazione dell’orecchio sono per chi ha almeno 18 anni. Se il tuo account non comunica la tua età all’app, l’app chiede «Hai 18 anni o più?» e conserva su questo dispositivo solo sì o no. Senza un sì, fai queste lezioni sullo schermo, senza cantare.
 ## 15. Dove sono conservati i miei progressi? Che cosa succede su un telefono nuovo? L’app funziona offline?
 
 L’app conserva i risultati delle lezioni, la serie e l’obiettivo settimanale in file su questo dispositivo. Questa versione non li sincronizza con il tuo account. Se il telefono fa un proprio backup, quel backup può contenere una copia di questi file. L’app non ha alcun controllo su quel backup, e rimuovere dati nell’app non li rimuove da un backup.
 
 Su un telefono nuovo, o dopo che hai eliminato e reinstallato l’app, l’app non recupera i tuoi progressi da sola. Non abbiamo provato a trasferire i progressi con un backup del telefono. L’abbonamento è legato al tuo account: accedi e, se serve, ripristina i tuoi acquisti.
 
-Con «Copia i progressi» nelle Impostazioni puoi copiare i risultati delle lezioni, le autoverifiche e le parti dei test come testo (JSON). La copia non contiene la serie né l’obiettivo settimanale. Questa versione non può ricaricare la copia nell’app. «Reimposta i progressi» nelle Impostazioni rimuove da questo dispositivo i tuoi progressi nelle lezioni, le autoverifiche, le parti dei test superate, i punti deboli dell’educazione dell’orecchio e i riepiloghi della fotocamera della lezione su come sederti. La serie e l’obiettivo settimanale restano. L’operazione non può essere annullata.
+Con «Copia i progressi» nelle Impostazioni puoi copiare i risultati delle lezioni, le autoverifiche e le parti dei test come testo (JSON). La copia non contiene la serie né l’obiettivo settimanale. Questa versione non può ricaricare la copia nell’app. «Reimposta i progressi» nelle Impostazioni rimuove da questo dispositivo i tuoi progressi nelle lezioni, le autoverifiche, le parti dei test superate, i punti deboli dell’educazione dell’orecchio, la battuta in attesa di essere risuonata, i riepiloghi della fotocamera della lezione su come sederti e la tua risposta alla domanda sull’età per il canto. La serie e l’obiettivo settimanale restano. L’operazione non può essere annullata.
 
 Senza account puoi aprire l’app ed esercitarti con le lezioni gratuite offline. Se hai effettuato l’accesso, l’app si apre anche offline, purché negli ultimi sette giorni abbia potuto verificare il tuo account su questo telefono. Dopo, all’avvio ha bisogno di una connessione; senza connessione propone «Riprova» e «Continua come ospite». Continuare come ospite comporta l’uscita dall’account su questo telefono. I progressi di quell’account restano sul telefono e si riaprono quando accedi. Se la connessione cade mentre l’app è aperta, la tua lezione continua e non vieni disconnesso dall’account. Anche le lezioni a pagamento possono restare aperte per un po’. Non fare affidamento sulle lezioni a pagamento offline. Se «Continua come ospite» non fa nulla la prima volta, toccalo di nuovo. Per accedere, ripristinare un acquisto ed eliminare un account serve una connessione.
 
