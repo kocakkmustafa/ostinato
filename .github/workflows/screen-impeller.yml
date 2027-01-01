@@ -8,6 +8,10 @@ name: screen-impeller-android (not required)
 # that `main` is not red for it; a failed journey turns it red. Read the RESULT line, not the colour.
 
 on:
+  # Nightly test round by the clock; it touches nothing live.
+  schedule:
+    - cron: "41 0 * * 1,3,5"
+  workflow_dispatch:
   push:
     branches: ["main"]
     paths:

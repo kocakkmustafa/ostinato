@@ -5,6 +5,10 @@ name: judge-compare
 # builds: only the answers count, no times. Red when the judges answer differently or the run is
 # not whole. No microphone, no secret, nothing is written; no app default is changed.
 on:
+  # Nightly test round by the clock; it touches nothing live.
+  schedule:
+    - cron: "41 0 * * 1,3,5"
+  workflow_dispatch:
   push:
     branches: ["main"]
     paths:

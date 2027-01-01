@@ -6,6 +6,10 @@ name: screen-tests
 # is read and nothing is written. Runs when a file it covers changes, and on main. macOS runners are
 # few: the iPhone job builds once and runs one test file.
 on:
+  # Nightly test round by the clock; it touches nothing live.
+  schedule:
+    - cron: "41 0 * * 1,3,5"
+  workflow_dispatch:
   push:
     branches: ["main"]
     paths:
