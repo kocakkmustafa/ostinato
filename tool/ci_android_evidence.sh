@@ -30,24 +30,32 @@ sample() {
 }
 
 # A crashed emulator that wrote no report of its own: where it stopped, as text. The core holds
-# memory: it stays outside the uploaded folder and goes away with the machine.
+# memory: it stays outside the uploaded folder and goes away with the machine. Its name carries the
+# path of the program that crashed ("!" for "/"): there is more than one emulator program.
 backtraces() {
-  local core program
-  program="$(find "$ANDROID_HOME/emulator" -type f -name 'qemu-system-x86_64*' 2>/dev/null | head -n 1)"
+  local core program found=
   for core in "$dir"/core.*; do
     [ -f "$core" ] || continue
+    found=1
     for _ in $(seq 60); do pgrep -f qemu-system > /dev/null || break; sleep 2; done # still being written
-    echo "  ${core##*/} ($(wc -c < "$core") bytes)"
-    command -v gdb > /dev/null || sudo apt-get install -y -q gdb > /dev/null 2>&1
+    program="${core##*/core.}"
+    program="${program%.*}"
+    program="${program//\!//}"
+    echo "  $program ($(wc -c < "$core") bytes of core)"
+    if ! command -v gdb > /dev/null; then
+      { sudo apt-get update -q && sudo apt-get install -y -q gdb; } > /dev/null 2>&1
+    fi
     if ! command -v gdb > /dev/null; then echo "  no gdb on this machine"; return; fi
+    [ -f "$program" ] || program=
     timeout 300 gdb -q -batch -ex "set print frame-arguments none" -ex bt ${program:+"$program"} -c "$core" 2>&1 |
-      grep -E "^#|^Program terminated" | head -n 60
+      grep -E "^#|^Program terminated|core file may not match" | head -n 60
   done
+  [ -n "$found" ] || echo "  no core in $dir; the kernel writes them as: $(cat /proc/sys/kernel/core_pattern 2>/dev/null)"
 }
 
 start() {
   : > "$memory"
-  echo "$dir/core.%e.%p" | sudo tee /proc/sys/kernel/core_pattern > /dev/null 2>&1
+  echo "$dir/core.%E.%p" | sudo tee /proc/sys/kernel/core_pattern > /dev/null 2>&1
   (while true; do sample >> "$memory"; sleep "${CI_SAMPLE_SECONDS:-5}"; done) > /dev/null 2>&1 &
   echo "$!" > "$dir/evidence-sampler.pid"
   # Memory kills and process deaths are written as Info lines; the rest from Warning up.
@@ -56,13 +64,20 @@ start() {
 }
 
 kernel_lines() {
-  sudo dmesg 2>/dev/null | grep -i -E "out of memory|oom-kill|oom_reaper|killed process|segfault|traps:|qemu" | tail -n 30 || echo "  nothing"
+  local log
+  # "nothing" must not stand for a log nobody could read.
+  if ! log="$(sudo dmesg 2>/dev/null)"; then echo "  the kernel log could not be read"; return; fi
+  grep -i -E "out of memory|oom-kill|oom_reaper|killed process|segfault|traps:|qemu" <<< "$log" | tail -n 30 || echo "  nothing"
 }
 
 crash_reports() {
   local found
+  # Dumps first: the limit must not cut them off.
   # shellcheck disable=SC2086
-  found="$(find $crash_dirs -type f \( -name '*.dmp' -o -path '*emu-crash*' \) 2>/dev/null | head -n 20)"
+  found="$({
+    find $crash_dirs -type f -name '*.dmp'
+    find $crash_dirs -type f -path '*emu-crash*' ! -name '*.dmp'
+  } 2>/dev/null | head -n 20)"
   if [ -z "$found" ]; then echo "  none found in: $crash_dirs"; return; fi
   echo "$found" | while read -r file; do echo "  $file ($(wc -c < "$file") bytes)"; done
   echo "$found" | grep '\.dmp$' | while read -r file; do python3 "$(dirname "$0")/ci_crash_summary.py" "$file"; done

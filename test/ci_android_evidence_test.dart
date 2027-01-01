@@ -90,6 +90,8 @@ void main() {
         'echo "args: \$*"\necho "E AndroidRuntime: FATAL EXCEPTION"',
       );
       File('${root.path}/loadavg').writeAsStringSync('3.50 2.00 1.00 1/2 3\n');
+      // What is piped to `sudo tee`: the name the kernel gives a core.
+      tool('bin/sudo', 'cat > "${root.path}/core_pattern"');
       final r = await run('start');
       expect(r.exitCode, 0, reason: '${r.stderr}');
       final samples = File('${root.path}/evidence-memory.log');
@@ -98,6 +100,10 @@ void main() {
       }
       final pid = File('${root.path}/evidence-sampler.pid').readAsStringSync();
       Process.runSync('kill', [pid.trim()]);
+      expect(
+        File('${root.path}/core_pattern').readAsStringSync().trim(),
+        '${root.path}/core.%E.%p',
+      );
       expect(
         samples.readAsStringSync(),
         contains('available=2000 swap_free=1'),
@@ -168,22 +174,45 @@ void main() {
     });
   });
 
-  test('a core is told as a backtrace and is not kept', () async {
+  test(
+    'each core is read with the program that crashed, and is not kept',
+    () async {
+      memory([900]);
+      // The emulator package holds two programs of almost the same name.
+      const names = ['qemu-system-x86_64', 'qemu-system-x86_64-headless'];
+      for (final (i, name) in names.indexed) {
+        tool('sdk/emulator/qemu/linux-x86_64/$name', '');
+        final path = '${root.path}/sdk/emulator/qemu/linux-x86_64/$name';
+        File(
+          '${root.path}/core.${path.replaceAll('/', '!')}.$i',
+        ).writeAsStringSync('memory');
+      }
+      tool(
+        'bin/gdb',
+        'for a; do case "\$a" in */qemu-system*) p="\${a##*/}" ;; esac; done\n'
+            'for a; do last="\$a"; done\n'
+            'echo "#0  read with \$p for \${last##*!}"\n'
+            'echo "noise with memory"',
+      );
+      final r = await run('report', red: true);
+      for (final (i, name) in names.indexed) {
+        expect(r.stdout, contains('#0  read with $name for $name.$i'));
+      }
+      expect(r.stdout, isNot(contains('noise')));
+      final kept = Directory('${root.path}/emulator-evidence').listSync();
+      expect(
+        kept.map((f) => f.uri.pathSegments.last),
+        isNot(contains(startsWith('core.'))),
+      );
+    },
+  );
+
+  test('no core and no kernel log are said, not passed over', () async {
     memory([900]);
-    File('${root.path}/core.qemu.1').writeAsStringSync('memory');
-    tool(
-      'bin/gdb',
-      'echo "Program terminated with signal SIGSEGV."\n'
-          'echo "#0  draw () from /sdk/libdrawing.so"\n'
-          'echo "noise with memory"',
-    );
+    tool('bin/sudo', 'exit 1');
     final r = await run('report', red: true);
-    expect(r.stdout, contains('#0  draw () from /sdk/libdrawing.so'));
-    expect(r.stdout, isNot(contains('noise')));
-    final kept = Directory('${root.path}/emulator-evidence').listSync();
-    expect(
-      kept.map((f) => f.uri.pathSegments.last),
-      isNot(contains('core.qemu.1')),
-    );
+    expect(r.exitCode, 0, reason: '${r.stderr}');
+    expect(r.stdout, contains('no core in ${root.path}'));
+    expect(r.stdout, contains('the kernel log could not be read'));
   });
 }
