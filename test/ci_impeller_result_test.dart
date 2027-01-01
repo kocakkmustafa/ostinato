@@ -33,8 +33,14 @@ void main() {
         ? 'if [ -f called ]; then echo "All tests passed."; exit 0; fi\ntouch called\n'
         : '';
     tool('bin/flutter', '${repeat}echo "$driver"\nexit $exit');
-    tool('tool/ci_start_device.sh', 'echo "\$*" >> started');
-    tool('tool/ci_android_evidence.sh', 'true');
+    tool(
+      'tool/ci_start_device.sh',
+      'echo "\$*\${CI_EMULATOR_VERBOSE:+ verbose=\$CI_EMULATOR_VERBOSE}" >> started',
+    );
+    tool(
+      'tool/ci_android_evidence.sh',
+      'if [ -x evidence ]; then ./evidence "\$1"; fi',
+    );
     tool('bin/pkill', 'true');
     tool(
       'sdk/platform-tools/adb',
@@ -75,7 +81,40 @@ void main() {
     expect(code, 0);
     expect(said, contains('emulator lost, journeys repeated'));
     expect(said, contains('journeys passed'));
-    expect(File('${root.path}/started').readAsStringSync(), 'android screen\n');
+    expect(
+      File('${root.path}/started').readAsStringSync(),
+      'android screen verbose=1\n',
+    );
+  });
+
+  test('the records of the first loss stay beside the second ones', () async {
+    // The real report writes over its folder; the sampler and the core stay.
+    tool(
+      'evidence',
+      'mkdir -p emulator-evidence\n'
+          'if [ "\$1" = report ]; then echo first > emulator-evidence/device.log; fi',
+    );
+    File('${root.path}/core.!sdk!qemu.1').writeAsStringSync('core');
+    final sampler = await Process.start('sleep', ['60']);
+    addTearDown(sampler.kill);
+    File(
+      '${root.path}/evidence-sampler.pid',
+    ).writeAsStringSync('${sampler.pid}\n');
+    final (code, _) = await journeys(
+      driver: 'Service has disappeared',
+      exit: 1,
+      deviceThere: false,
+      passesWhenRepeated: true,
+    );
+    expect(code, 0);
+    final kept = File('${root.path}/emulator-evidence/lost-first/device.log');
+    expect(kept.readAsStringSync(), 'first\n');
+    expect(File('${root.path}/core.!sdk!qemu.1').existsSync(), isFalse);
+    expect(await sampler.exitCode, isNot(0));
+    expect(
+      File('${root.path}/started').readAsStringSync(),
+      'android screen verbose=1\n',
+    );
   });
 
   test('a second lost emulator ends red and says it did not finish', () async {
@@ -86,7 +125,10 @@ void main() {
     );
     expect(code, 1);
     expect(said, contains('emulator lost twice, journeys NOT finished'));
-    expect(File('${root.path}/started').readAsStringSync(), 'android screen\n');
+    expect(
+      File('${root.path}/started').readAsStringSync(),
+      'android screen verbose=1\n',
+    );
   });
 
   test('a failed journey stays red', () async {

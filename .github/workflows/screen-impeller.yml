@@ -131,10 +131,20 @@ jobs:
               # What the lost one left behind is printed and kept before the next start writes over it.
               cp build/screen-pictures/run.log build/screen-pictures/run-lost.log
               RED=1 tool/ci_android_evidence.sh report
+              # The second run writes the same names: keep the first ones apart, drop the read core,
+              # and stop the first sampler.
+              rm -rf "$RUNNER_TEMP/evidence-lost"
+              mv "$RUNNER_TEMP/emulator-evidence" "$RUNNER_TEMP/evidence-lost" || echo "no records of the lost one"
+              rm -f "$RUNNER_TEMP"/core.*
+              if [ -f "$RUNNER_TEMP/evidence-sampler.pid" ]; then
+                kill "$(cat "$RUNNER_TEMP/evidence-sampler.pid")" || echo "the sampler had ended"
+              fi
               grep -v '^DEBUG ' "$RUNNER_TEMP/emulator.log" | tail -n 80 || echo "no emulator log"
               pkill -9 -f -- "-avd screen" || echo "no emulator process left"
-              tool/ci_start_device.sh android screen
+              CI_EMULATOR_VERBOSE=1 tool/ci_start_device.sh android screen
               tool/ci_android_evidence.sh start
+              mkdir -p "$RUNNER_TEMP/emulator-evidence"
+              mv "$RUNNER_TEMP/evidence-lost" "$RUNNER_TEMP/emulator-evidence/lost-first" || echo "no records of the lost one"
             fi
           done
           echo "::error title=emulator lost::OS-22: the emulator was lost twice; the journeys did not finish."
