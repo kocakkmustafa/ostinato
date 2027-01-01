@@ -61,6 +61,36 @@ class _Vault implements SessionSecureStore {
   Future<void> delete(String key) async => values.remove(key);
 }
 
+/// The app's marker file; its disk can be made to take long.
+class _Marker implements SessionPlainMarkerStore {
+  _Marker(Directory directory)
+    : _file = SessionInstallMarker(directory: directory);
+
+  final SessionInstallMarker _file;
+
+  /// While set, the signed-out note waits for it before it is written.
+  Completer<void>? hold;
+
+  @override
+  Future<void> markSignedOut() async {
+    await hold?.future;
+    await _file.markSignedOut();
+  }
+
+  @override
+  Future<bool> isSet() => _file.isSet();
+  @override
+  Future<bool> isSignedOut() => _file.isSignedOut();
+  @override
+  Future<bool> isPlain() => _file.isPlain();
+  @override
+  Future<void> markSet() => _file.markSet();
+  @override
+  Future<void> markPlain() => _file.markPlain();
+  @override
+  Future<void> clear() => _file.clear();
+}
+
 class _NoPlainRecord extends LocalStorage {
   @override
   Future<void> initialize() async {}
@@ -129,7 +159,7 @@ void main() {
 
   late Directory root;
   late _Vault vault;
-  late SessionInstallMarker marker;
+  late _Marker marker;
   late _LateSecondRead store;
   late MotionAccountRuntime runtime;
   late AccountConnection connection;
@@ -167,7 +197,7 @@ void main() {
       );
     }
     root = Directory.systemTemp.createTempSync('ostinato_o2_058_');
-    marker = SessionInstallMarker(directory: root);
+    marker = _Marker(root);
     await marker.markSet();
     vault = _Vault();
     vault.values[motionLegacySessionKey(_url)] = _session(_alice);
@@ -178,6 +208,7 @@ void main() {
 
   tearDown(() async {
     vault.hold?.complete();
+    marker.hold?.complete();
     store.release();
     connection.disposeBinding!();
     await Supabase.instance.dispose();
@@ -292,25 +323,38 @@ void main() {
     await expectNobody();
   });
 
-  for (final durable in [true, false]) {
-    final kind = durable ? 'iOS' : 'Android';
-    run(
-      'restore order: the next person stays signed in, $kind store',
-      () async {
-        await startAsAlice(durable: durable);
-        await runtime.account.signOut();
-        await runtime.account.supabase.auth.signInWithPassword(
-          email: 'b@example.invalid',
-          password: 'synthetic',
-        );
-        await _until(() => runtime.isCurrentSessionVerified);
-        await secondReadEnds();
-        expect(connection.userId.value, _bob);
-        expect(opened.whereType<String>(), [_bob]);
-        expect(runtime.account.currentUser?.id, _bob);
-        expect(vault.values.values.single, contains(_bob));
-      },
-    );
+  // The note of the sign-out goes to the disk first, then the old record is
+  // deleted, then the new one is written. How long the disk takes is not known.
+  for (final slowDisk in [false, true]) {
+    for (final durable in [true, false]) {
+      final kind = durable ? 'iOS' : 'Android';
+      final disk = slowDisk ? ', a disk that takes long' : '';
+      run(
+        'restore order: the next person stays signed in, $kind store$disk',
+        () async {
+          await startAsAlice(durable: durable);
+          if (slowDisk) marker.hold = Completer<void>();
+          await runtime.account.signOut();
+          await runtime.account.supabase.auth.signInWithPassword(
+            email: 'b@example.invalid',
+            password: 'synthetic',
+          );
+          await _until(() => runtime.isCurrentSessionVerified);
+          await secondReadEnds();
+          if (slowDisk) {
+            expect(vault.values.values.single, contains(_alice));
+            marker.hold!.complete();
+            marker.hold = null;
+          }
+          await _until(() => vault.values.values.join().contains(_bob));
+          await _settle(); // Nothing late may replace it.
+          expect(connection.userId.value, _bob);
+          expect(opened.whereType<String>(), [_bob]);
+          expect(runtime.account.currentUser?.id, _bob);
+          expect(vault.values.values.single, contains(_bob));
+        },
+      );
+    }
   }
 
   run('restore order: an untouched start stays signed in', () async {
