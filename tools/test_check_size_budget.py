@@ -273,6 +273,7 @@ class CompareToBaseTest(unittest.TestCase):
         self.assertEqual(csb.AGREED_RAISES, {
             "android.libostinato_native_arm64": (254203, 374374),
             "ios.ostinato_native_framework": (543498, 744480),
+            "android.pose_camera_stack": (12668833, 13073208),
         })
         rid, (before, after) = "android.libostinato_native_arm64", (254203, 374374)
 
@@ -289,6 +290,20 @@ class CompareToBaseTest(unittest.TestCase):
         for old_t2, new_t2 in ((231093, 340340 + 1), (231093, 340340 - 1), (340340, 340340 + 1)):
             with self.subTest(old=old_t2, new=new_t2):
                 self.assertIn("CEILING_RAISED", codes(csb.compare_to_base(with_t2(old_t2), with_t2(new_t2))))
+
+    def test_the_camera_raise_is_exact_and_passes_once(self):
+        rid, before, after = "android.pose_camera_stack", 12668833, 13073208
+
+        def with_t2(t2):
+            b = baseline()
+            b["rows"].append(row(rid, "frozen", "t2x1.00", before, t2, t2))
+            return b
+
+        self.assertEqual(csb.compare_to_base(with_t2(before), with_t2(after)), [])
+        for old, new in ((before, after + 1), (before, after - 1), (after, after + 1),
+                         (after, after + 404375)):
+            with self.subTest(old=old, new=new):
+                self.assertIn("CEILING_RAISED", codes(csb.compare_to_base(with_t2(old), with_t2(new))))
 
     def test_existing_exception_may_not_be_raised(self):
         new = baseline()

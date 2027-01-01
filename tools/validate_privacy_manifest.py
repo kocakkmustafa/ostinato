@@ -87,10 +87,13 @@ API_TRACES = {
 #: bağlıdır: rust/ koduna ya da bir crate'e giren yeni kullanım burada değil,
 #: tool/check_undefined_symbols.sh sembol listesinde yakalanır.
 BINARY_USE = (
+    # 0.10.33 (OS-14, 2026-12-31): iki xcframework ve graph kitaplığı okundu.
+    # 0.10.21'deki _mach_absolute_time artık yok; onun yerine XNNPACK'in zaman
+    # ölçümü _clock_gettime_nsec_np'yi 8 (CLOCK_UPTIME_RAW) ile çağırıyor.
     ("NSPrivacyAccessedAPICategoryFileTimestamp",
-     "MediaPipeTasksCommon", "0.10.21", "_stat _fstat _lstat"),
+     "MediaPipeTasksCommon", "0.10.33", "_stat _fstat _lstat"),
     ("NSPrivacyAccessedAPICategorySystemBootTime",
-     "MediaPipeTasksCommon", "0.10.21", "_mach_absolute_time"),
+     "MediaPipeTasksCommon", "0.10.33", "_clock_gettime_nsec_np"),
     ("NSPrivacyAccessedAPICategoryFileTimestamp",
      "ostinato_native", "1.100.1", "_fstat"),
 )
@@ -423,9 +426,9 @@ def selftest() -> int:
         pods = root / "ios/Podfile.lock"
         toolchain = root / "rust/rust-toolchain.toml"
         for name, pod, channel, expected in [
-            ("kayıtlı sürümler", "0.10.21", "1.100.1", 0),
-            ("MediaPipe sürümü değişti", "0.10.22", "1.100.1", 2),
-            ("Rust araç zinciri değişti", "0.10.21", "1.101.0", 1),
+            ("kayıtlı sürümler", "0.10.33", "1.100.1", 0),
+            ("MediaPipe sürümü değişti", "0.10.34", "1.100.1", 2),
+            ("Rust araç zinciri değişti", "0.10.33", "1.101.0", 1),
         ]:
             pods.write_text(f"PODS:\n  - MediaPipeTasksCommon ({pod})\n",
                             encoding="utf-8")

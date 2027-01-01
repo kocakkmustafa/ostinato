@@ -1,0 +1,7 @@
+Ostinato 2.0 apporte plus de choses à pratiquer.
+
+• L’accueil s’ouvre désormais sur ta leçon de guitare. Touche « Lancer » pour commencer.
+• Plus de leçons dans les cours de guitare et de formation de l’oreille.
+• Plus de leçons gratuites : le niveau 1 de chaque cours est plus long.
+• La formation de l’oreille liste maintenant les exercices qui t’ont posé problème, avec un bouton « Pratiquer à nouveau ».
+• Dans les réglages, une nouvelle ligne « Aide et commentaires » ouvre la page d’aide.

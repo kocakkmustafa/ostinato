@@ -1,0 +1,7 @@
+Ostinato 2.0 pratik yapacağın daha fazla ders getiriyor.
+
+• Ana ekran artık gitar dersinle açılır. Başlamak için "Çal"a dokun.
+• Gitar kursunda da kulak eğitimi kursunda da daha fazla ders var.
+• Daha fazla ücretsiz ders: her kursun 1. seviyesi daha uzun.
+• Kulak eğitimi artık zorlandığın alıştırmaları "Yeniden çalış" düğmesiyle listeliyor.
+• Ayarlar'da yeni bir "Yardım ve geri bildirim" satırı destek sayfasını açıyor.

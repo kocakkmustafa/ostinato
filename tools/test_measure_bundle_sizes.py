@@ -33,7 +33,7 @@ ENTRIES = {
     ARM64 + "libapp.so": payload("app", 5000),
     ARM64 + "libflutter.so": payload("flutter", 7000),
     ARM64 + "libostinato_native.so": payload("native", 3000),
-    ARM64 + "libmediapipe_tasks_vision_jni.so": payload("mediapipe", 9000),
+    ARM64 + "libmediapipe_tasks_jni.so": payload("mediapipe", 9000),
     L10N + "en.json": payload("en", 4000),
     L10N + "tr.json": payload("tr", 4500),
     MODEL: payload("model", 11000),
@@ -93,7 +93,7 @@ class AabTest(unittest.TestCase):
                 compressed(aab, L10N + "en.json") + compressed(aab, L10N + "tr.json"))
             self.assertEqual(
                 rows["android.pose_camera_stack"],
-                compressed(aab, ARM64 + "libmediapipe_tasks_vision_jni.so") + compressed(aab, MODEL))
+                compressed(aab, ARM64 + "libmediapipe_tasks_jni.so") + compressed(aab, MODEL))
 
     def test_other_abis_and_non_catalog_files_are_not_counted(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -108,7 +108,7 @@ class AabTest(unittest.TestCase):
     def test_a_missing_required_entry_is_unreadable(self):
         for entry in (
             ARM64 + "libapp.so", ARM64 + "libflutter.so", ARM64 + "libostinato_native.so",
-            ARM64 + "libmediapipe_tasks_vision_jni.so", MODEL, L10N + "en.json",
+            ARM64 + "libmediapipe_tasks_jni.so", MODEL, L10N + "en.json",
         ):
             with self.subTest(entry=entry):
                 with tempfile.TemporaryDirectory() as tmp:

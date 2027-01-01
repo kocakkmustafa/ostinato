@@ -1,0 +1,34 @@
+Ostinato, Yula Lab'ın gitar pratiği uygulaması. Sen çalarsın, o dinler ve ne duyduğunu nota nota gösterir.
+
+Bu sürüm 338 ders ve 7 seviye testi açar: gitar 269 ders ve 5 seviye testi, kulak eğitimi 69 ders ve 2 seviye testi.
+
+Kendi başına, kendi hızında öğrenmek için yapıldı; akort aleti ve klik hep elinin altında.
+
+PRATİK NASIL İŞLER
+• Ölçülü derslerin çoğunda klik ve akan tab ile birlikte çalarsın. Uygulama telefonunda dinler ve her notayı işaretler: doğru, farklı nota ya da duyamadım.
+• "Duyamadım" ayrı bir sonuçtur. Tanınamayacak kadar kısık ya da susturulmuş nota buraya yazılır, farklı notaya değil.
+• Modüllerin çoğunda, bir sonrakini açan bir geçiş dersi vardır. Dinleme motorunun ölçemediği derslerde (örneğin akorlar) ders bunu açıkça söyler; dersi, kendi beyanın olarak işaretlenen bir öz-kontrolle bitirirsin. Gitar seviye testleri mikrofonla ölçülmez.
+• Tempo merdiveni olan derslerde yavaş başla, hızı adım adım artır. "Beni bekle" her notada durur, sen doğru notayı çalınca devam eder.
+• Haftalık hedef çalıştığın günleri, seri ise hedefe ulaştığın haftaları sayar; sonuçların bu telefona kaydedilir, cihazlar arasında eşitlenmez.
+
+KULAK EĞİTİMİ
+• Aralık, akor, gam, ritim ve melodi üzerine ekran alıştırmaları. Her cevap ekranda kontrol edilir.
+• Alkış dersleri, klikle birlikte alkışlarını dinler.
+• Zorlandığın alıştırmalar listelenir; yeniden çalışabilirsin.
+• Buradaki iki seviye testi bölüm bölüm ilerler; yalnız geçmediğin bölümü tekrarlarsın. Şarkı söyleme ölçülmez: onu kendin kontrol edersin ve kendi beyanın olarak işaretlenir.
+
+ARAÇLAR
+• Otomatik, elle ve kromatik modlu ücretsiz akort aleti; Drop D ve DADGAD gibi alternatif akortlar.
+• Kurulum sihirbazı: telefonun yeri, oda sesi, gecikme ölçümü ve akort.
+• Solak görünümü ve renk körlüğüne uygun renkler. Sonuçlar yalnız renkle değil, şekil ve simgeyle de gösterilir.
+• Uygulama ve ders metinleri 14 dilde.
+
+ÇALDIĞIN TELEFONUNDA KALIR
+Ses cihazda analiz edilir. Hiçbir kayıt telefondan çıkmaz; öğrencileri bir şey eğitmek için kaydetmiyoruz. "Kendi kaydımı dinle" varsayılan olarak kapalıdır. Açarsan kaydın yalnız bu cihazda kalır; sonraki tura başlayınca ya da dersten çıkınca silinir.
+
+ÜYELİK
+Gitar kursunun Seviye 1'i (49 ders ve bir seviye testi) ve kulak eğitiminin Seviye 1'i (33 ders ve bir seviye testi) ücretsizdir; hesap gerekmez. Sonraki seviyeler, aylık ve yıllık planı olan Ostinato üyeliği gerektirir. Fiyatlar satın almadan önce mağazada ve uygulamada gösterilir.
+Ödeme Apple Hesabından alınır. Üyelik, mevcut dönemin bitiminden en az 24 saat önce iptal edilmezse otomatik olarak yenilenir. Apple Hesabı ayarlarından yönetebilir veya iptal edebilirsin.
+
+Kullanım Koşulları: https://yulalab.com/tr/terms
+Gizlilik Politikası: https://yulalab.com/tr/privacy/motion
