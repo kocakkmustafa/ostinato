@@ -3,7 +3,7 @@
 This file is the source text for the public Ostinato support page of Yula Lab. The website team publishes it; the website is built in another repository.
 
 - Languages: English and Turkish are written here. The other 12 app languages are not written in this file.
-- Checked against: `main` `74e8b70d`, app version `2.0.0+13` (`pubspec.yaml#version`), as a release build (switches in `lib/app/ostinato_release_policy.dart`). The shared account code (repository `motion-core`, read at `81ce82bf`; the names were found again on 2026-12-31 at `9dfa71ba`; nothing of it changed up to the pin in `pubspec.yaml#motion_account`) is written below as `core:`; the paths after `core:` are inside `packages/motion_account/lib/src/`.
+- Checked against: `main` `74e8b70d`, app version `2.0.0+13` (`pubspec.yaml#version`), as a release build (switches in `lib/app/ostinato_release_policy.dart`). The shared account code (repository `motion-core`, read at `81ce82bf`; the names were found again on 2027-01-01 at `2f66ab63`; nothing of it changed up to the pin in `pubspec.yaml#motion_account`) is written below as `core:`; the paths after `core:` are inside `packages/motion_account/lib/src/`.
 - The `Source:` lines under each answer are for maintainers. They are not part of the public page. Do not publish them. A pointer is written `path#name`: the declaration, key or heading to look for, not a line number; `#name` alone is in the file named before it.
 - Rule: an answer is changed in the same pull request as the behaviour it describes, here and in the 12 translations `FAQ.<language>.md` beside this file. `test/o2_122_support_answers_test.dart` compares their numbers, lists, addresses and button names with this file; a change of the other words needs a reader.
 - Lesson numbers are not written here on purpose: the count lives in `tool/count_lessons.py` and a gate watches README and store text.
@@ -33,14 +33,6 @@ Source: `lib/app/ostinato_release_policy.dart#ostinatoOpenInstruments` (`ostinat
 **TR.** Ostinato App Store'da sunulur. Cihazında ve ülkende sunulup sunulmadığını telefonunun mağaza sayfası gösterir.
 
 Source: `docs/store/listing.json#$status` (`$status`) and `#$urlWhy` (`$urlWhy`: the live App Store record read back on 2026-12-03, version 1.0.2). The stores were not read again for this check. Google Play listing state and whether 2.0 is public: not verified.
-
-## 3. Does Ostinato replace a teacher?
-
-**EN.** No. Ostinato is a practice tool: it listens to what you play and shows what it heard. No music teacher has approved the lesson content. The app says this too: "No outside expert has reviewed the lessons." You can use it alongside lessons with a teacher.
-
-**TR.** Hayır. Ostinato bir pratik aracıdır: çaldığını dinler ve ne duyduğunu gösterir. Ders içeriğini bir müzik öğretmeni onaylamadı. Uygulama da bunu söyler: "Dersleri dışarıdan bir uzman gözden geçirmedi." Bir öğretmenle yaptığın derslerin yanında kullanabilirsin.
-
-Source: `lib/app/screens/settings_copy.dart#expertReviewPending` (the honest label), shown in the lesson reader at `lib/app/practice/loop/v1_lesson_reader_screen.dart#_V1LessonReaderScreenState.build` and in Settings, "About this build".
 
 ## 4. What is free, and what needs a membership?
 
@@ -172,7 +164,7 @@ Source: `core:motion_account_page.dart#_confirmDeletion`, `core:motion_delete_di
 
 **TR.** Yula Lab hesapları 13 yaş ve üzeri içindir. Hesap oluştururken uygulama doğduğun ayı ve yılı sorar, günü sormaz. Bunlar 13 yaşından küçük olduğunu gösterirse hesap oluşturulmaz. Uygulama o cihazda bir işaret tutar, bu yüzden başka bir yaş girmek kaydı yeniden açmaz. Kulak eğitimindeki söyleme ve mırıldanma görevleri 18 yaş ve üzeri içindir. Hesabın uygulamaya yaşını bildirmiyorsa uygulama “18 yaşında ya da daha büyük müsün?” diye sorar ve bu cihazda yalnızca evet ya da hayır bilgisini saklar. Evet demediysen bu dersleri ekranda, söylemeden yaparsın.
 
-Source: `core:motion_age_policy.dart#minimumAge` (`minimumAge = 13`), `core:motion_account_localizations.dart#ageIntro`, `#ageBlocked` (texts), `lib/app/age_gate_store.dart#AgeGateStore`, `#markBlocked` (marker), `lib/app/motion_account_bootstrap.dart#underAgeBlocked`, `#accountPage` (under-13 stays blocked while `ostinatoParentalConsentEnabled` is false, `lib/app/ostinato_release_policy.dart#ostinatoParentalConsentEnabled`). Not written on purpose: the rules for ages between 13 and a country's consent age.
+Source: `core:motion_age_policy.dart#minimumAge` (`minimumAge = 13`), `core:motion_account_localizations.dart#ageIntro`, `#ageBlocked` (texts), `lib/app/age_gate_store.dart#AgeGateStore`, `#markBlocked` (marker), `lib/app/motion_account_bootstrap.dart#underAgeBlocked`, `#accountPage` (under-13 stays blocked: the parent path is closed in every build, O2-091). Not written on purpose: the rules for ages between 13 and a country's consent age.
 
 ## 15. Where is my progress kept? What happens on a new phone? Does it work offline?
 

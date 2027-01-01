@@ -14,10 +14,6 @@ Ostinato è un’app di Yula Lab per esercitarsi con la musica. Il microfono asc
 
 Ostinato è disponibile sull’App Store. La pagina dello store sul tuo telefono mostra se è disponibile per il tuo dispositivo e il tuo Paese.
 
-## 3. Ostinato sostituisce un insegnante?
-
-No. Ostinato è uno strumento per esercitarsi: ascolta ciò che suoni e mostra ciò che ha sentito. Nessun insegnante di musica ha approvato il contenuto delle lezioni. Lo dice anche l’app: «Nessun esperto esterno ha revisionato le lezioni.» Puoi usarlo accanto alle lezioni con un insegnante.
-
 ## 4. Che cosa è gratuito e per che cosa serve un abbonamento?
 
 Il livello 1 del corso di chitarra e il livello 1 del corso di educazione dell’orecchio sono gratuiti. I livelli successivi richiedono un abbonamento. L’accordatore è gratuito. Puoi usare le lezioni gratuite e l’accordatore senza account. Per iniziare o ripristinare un abbonamento serve un account. L’abbonamento è legato al tuo account, quindi funziona su ogni dispositivo in cui accedi.

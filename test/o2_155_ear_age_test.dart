@@ -684,6 +684,17 @@ void main() {
       expect(OpeningCopy.progressReset(voice: true).$1, contains('age answer'));
     });
 
+    test('"Reset my progress" deletes a "no" too: it is asked again', () async {
+      await (await ear()).answer(adult: false);
+      expect((await ear()).underAge, isTrue);
+      await ProgressResetSettingCard.resetDevice(
+        null,
+        directoryProvider: () async => root,
+      );
+      final singing = await ear();
+      expect((singing.asks, singing.underAge), (true, false));
+    });
+
     test('the removal of the account deletes its answer', () async {
       await (await ear(user)).answer(adult: true);
       expect((await ear(user)).allowed, isTrue);

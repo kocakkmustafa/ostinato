@@ -14,10 +14,6 @@ Ostinato to aplikacja do ćwiczenia muzyki od Yula Lab. Mikrofon słucha dźwię
 
 Ostinato jest oferowane w App Store. Strona sklepu na Twoim telefonie pokazuje, czy aplikacja jest oferowana na Twoje urządzenie i w Twoim kraju.
 
-## 3. Czy Ostinato zastępuje nauczyciela?
-
-Nie. Ostinato to narzędzie do ćwiczeń: słucha tego, co grasz, i pokazuje, co usłyszało. Żaden nauczyciel muzyki nie zatwierdził treści lekcji. Aplikacja też o tym mówi: „Żaden ekspert z zewnątrz nie ocenił lekcji.” Możesz z niej korzystać obok lekcji z nauczycielem.
-
 ## 4. Co jest bezpłatne, a co wymaga członkostwa?
 
 Poziom 1 kursu gitary i poziom 1 kursu kształcenia słuchu są bezpłatne. Dalsze poziomy wymagają członkostwa. Stroik jest bezpłatny. Z bezpłatnych lekcji i stroika możesz korzystać bez konta. Konto jest potrzebne, aby rozpocząć lub przywrócić członkostwo. Członkostwo jest powiązane z Twoim kontem, więc działa na każdym urządzeniu, na którym się zalogujesz.

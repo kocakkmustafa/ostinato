@@ -130,7 +130,6 @@ Future<MotionAccountRuntime> startMotionRuntime({
 }
 
 const _progressSyncOpen = ostinatoProgressSyncAvailable;
-const _parentPathOpen = ostinatoParentalConsentEnabled;
 
 /// While syncing is closed a release build leaves its code out, whatever a
 /// caller passes (O2-090).
@@ -147,8 +146,10 @@ Future<(MotionAccountRuntime, AccountConnection)> initializeMotionAccount({
   MotionRuntimeInitializer initializeRuntime = MotionAccountRuntime.initialize,
   // O2-090: closed by default. Only tests pass another value.
   @visibleForTesting bool progressSyncAvailable = _progressSyncOpen,
+  // ADR-008: the parent path under 13 is closed in every build and has no
+  // switch (O2-091). Only screen tests pass another value.
+  @visibleForTesting bool parentalConsentEnabled = false,
   // O2-057: closed by default. Only screen tests pass another value.
-  @visibleForTesting bool parentalConsentEnabled = _parentPathOpen,
   @visibleForTesting bool ageQuestionAtOpening = ostinatoAgeQuestionAtOpening,
 }) async {
   final supportRoot =
@@ -298,8 +299,9 @@ AccountConnection bindMotionAccountRuntime(
   // O2-057: the kept answer, and how a new one is kept.
   UnderThirteenAnswer underThirteen = UnderThirteenAnswer.none,
   Future<void> Function(DateTime day)? onUnderThirteen,
-  // ADR-008: closed by default. Only tests pass another value.
-  @visibleForTesting bool parentalConsentEnabled = _parentPathOpen,
+  // ADR-008: the parent path under 13 is closed in every build and has no
+  // switch (O2-091). Only tests pass another value.
+  @visibleForTesting bool parentalConsentEnabled = false,
   @visibleForTesting bool ageQuestionAtOpening = ostinatoAgeQuestionAtOpening,
   ConsentTokenStorage? consentTokenStore,
   @visibleForTesting Stream<AuthState>? ownerAuthChanges,
@@ -359,6 +361,10 @@ AccountConnection bindMotionAccountRuntime(
     onAgeBlocked?.call().ignore();
   }
 
+  final storefrontCountry = defaultTargetPlatform == TargetPlatform.android
+      ? PlayPendingBilling.storefrontCountry
+      : motionStorefrontCountry;
+
   final consentTokens = consentTokenStore ?? const ConsentTokenStore();
   // O2-044: a refusal replaces an account page that is still open below.
   final refused = ValueNotifier(ageBlocked);
@@ -380,6 +386,7 @@ AccountConnection bindMotionAccountRuntime(
       MaterialPageRoute<void>(
         builder: (_) => ParentalConsentPage(
           controller: controller,
+          storefrontCountry: storefrontCountry,
           answeredOn: underThirteenAnswer.month,
         ),
       ),
@@ -410,8 +417,8 @@ AccountConnection bindMotionAccountRuntime(
             answeredOn: underThirteenAnswer.month,
           ));
 
-  // The parent path was open once and is closed again (the way back of the
-  // switch): the answer of then is the block of today for a new account.
+  // An "under 13" answer that was kept while a parent path was open: with the
+  // path closed it is the block of today for a new account.
   bool closedWithoutParentPath() =>
       !parentalConsentEnabled &&
       underThirteenAnswer.given &&
@@ -485,13 +492,14 @@ AccountConnection bindMotionAccountRuntime(
         ageBlocked:
             underAgeBlocked || answerStands() || closedWithoutParentPath(),
         onAgeBlocked: blockUnderAge,
+        storefrontCountry: storefrontCountry,
         clock: ageToday,
         limitUndeclaredAge: ageQuestionAtOpening,
         ageQuestionOnly: ageQuestion,
         onAgeQuestionClosed: ageQuestion
             ? () => _closeRoute(hostContext)
             : null,
-        // ADR-008: with the flag closed these stay at Core's defaults, so an
+        // ADR-008: with the path closed these stay at Core's defaults, so an
         // under-13 result is the permanent block exactly as before.
         underThirteenConsentEnabled: parentalConsentEnabled,
         onUnderThirteen: parentalConsentEnabled

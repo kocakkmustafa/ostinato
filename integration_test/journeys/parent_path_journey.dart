@@ -7,8 +7,9 @@ import 'package:ostinato/app/parental_consent/parental_consent_page.dart';
 import '../support/journey.dart';
 
 /// The parent and age pages (O2-057) against the made-up account server. The
-/// two switches are on for these journeys only; the shipped app has them off,
-/// which the first journey walks through. Made-up addresses and ages only.
+/// parent path and the age question are open for these journeys only; the
+/// shipped app has both closed, which the first journey walks through. Made-up
+/// addresses and ages only.
 const _childEmail = 'child-fixture@example.invalid';
 const _parentEmail = 'parent-fixture@example.invalid';
 const _password = 'made-up-password';
@@ -37,8 +38,7 @@ Future<void> _fillSignUp(Journey j, int year) async {
   await j.tap(newAccount, 'the sign-up form');
   final fields = _in(_accountPage, find.byType(TextField));
   await j.until(fields, 'the sign-up form');
-  await j.tester.enterText(fields.at(0), _childEmail);
-  await j.tester.enterText(fields.at(1), _password);
+  await j.fill(fields, [_childEmail, _password]);
   await j.scrollTo(_birthYear, _accountPage);
   await j.choose(_birthYear, '$year');
   await j.scrollTo(_birthMonth, _accountPage);
@@ -113,8 +113,7 @@ void parentPathJourneys() {
       'the parent has approved',
     );
     await j.picture('parent-3-approved');
-    await j.tester.enterText(fields.at(0), _childEmail);
-    await j.tester.enterText(fields.at(1), _password);
+    await j.fill(fields, [_childEmail, _password]);
     final numbers = _in(_parentPage, find.byType(DropdownButtonFormField<int>));
     await j.scrollTo(numbers.first, _parentPage);
     await j.choose(numbers.first, '1');
@@ -179,8 +178,7 @@ void parentPathJourneys() {
       await j.openAccount();
       final fields = _in(_accountPage, find.byType(TextField));
       await j.until(fields, 'the sign-in form');
-      await j.tester.enterText(fields.at(0), _childEmail);
-      await j.tester.enterText(fields.at(1), _password);
+      await j.fill(fields, [_childEmail, _password]);
       await j.scrollTo(_createButton, _accountPage);
       await j.tap(_createButton, 'sign in');
       final later = find.byKey(const ValueKey('motion-age-later'));

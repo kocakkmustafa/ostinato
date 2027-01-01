@@ -14,10 +14,6 @@ Ostinato ist eine App zum Musiküben von Yula Lab. Das Mikrofon hört die Töne,
 
 Ostinato wird im App Store angeboten. Ob es für dein Gerät und dein Land angeboten wird, zeigt die Store-Seite auf deinem Handy.
 
-## 3. Ersetzt Ostinato eine Lehrkraft?
-
-Nein. Ostinato ist ein Werkzeug zum Üben: Es hört, was du spielst, und zeigt, was es gehört hat. Keine Musiklehrkraft hat den Inhalt der Lektionen freigegeben. Das sagt auch die App: „Keine externe Fachperson hat die Lektionen geprüft.“ Du kannst Ostinato neben dem Unterricht bei einer Lehrkraft nutzen.
-
 ## 4. Was ist kostenlos, und wofür brauche ich eine Mitgliedschaft?
 
 Stufe 1 des Gitarrenkurses und Stufe 1 des Kurses für Gehörbildung sind kostenlos. Für spätere Stufen brauchst du eine Mitgliedschaft. Das Stimmgerät ist kostenlos. Die kostenlosen Lektionen und das Stimmgerät kannst du ohne Konto nutzen. Um eine Mitgliedschaft zu starten oder wiederherzustellen, brauchst du ein Konto. Die Mitgliedschaft ist an dein Konto gebunden und gilt deshalb auf jedem Gerät, auf dem du dich anmeldest.

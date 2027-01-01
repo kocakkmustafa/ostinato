@@ -147,10 +147,10 @@ class OstinatoMembershipPage extends StatefulWidget {
   final NewPurchaseCheck? purchaseCheck;
   final MotionTeenPurchasePolicy teenPurchasePolicy;
 
-  /// ADR-008: closed unless the account start hands in the open parent path
-  /// (under 13 never buys). When open, an
-  /// under-13 account buys only with parent consent `approved`, and then
-  /// only through the store's family approval.
+  /// ADR-008: false in every build, so under 13 never buys; the account start
+  /// hands in an open parent path only in tests. Then an under-13 account buys
+  /// only with parent consent `approved`, and only through the store's family
+  /// approval.
   final bool parentalConsentOpen;
 
   @override

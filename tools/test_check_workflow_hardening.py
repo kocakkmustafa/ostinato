@@ -550,6 +550,7 @@ class WorkflowHardeningTests(unittest.TestCase):
         ".github/workflows/ios-runner-tests.yml": {"ios-tests-scope", "ios-runner-tests"},
         ".github/workflows/player-packages.yml": {"player-dart", "player-android"},
         ".github/workflows/screen-tests.yml": {"screen-tests-android", "screen-tests-ios"},
+        ".github/workflows/screen-impeller.yml": {"screen-impeller-android"},
         ".github/workflows/judge-compare.yml": {"judge-compare-android", "judge-compare-ios"},
     }
 
@@ -557,7 +558,7 @@ class WorkflowHardeningTests(unittest.TestCase):
         return sabotage(".github/workflows/checks.yml", old, new)
 
     def test_real_tree_every_job_has_its_key_as_name(self):
-        # Ne eksik ne fazla iş: boş tarama yeşil sayılmasın (24 iş / 9 dosya).
+        # Ne eksik ne fazla iş: boş tarama yeşil sayılmasın (25 iş / 10 dosya).
         seen = {}
         for p in sorted((g.ROOT / ".github" / "workflows").glob("*.yml")):
             rel = p.relative_to(g.ROOT).as_posix()
