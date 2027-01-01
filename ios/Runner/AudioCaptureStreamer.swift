@@ -568,12 +568,8 @@ final class AudioCaptureCoordinator {
     closeScheduled = false
     let newFence = CaptureFence()
     fence = newFence
-<<<<<<< HEAD
     NSLog("TUNERTRACE start asked")
-    startReply = CaptureMethodReply(result: result, deadline: deadline,
-=======
     startReply = CaptureMethodReply(result: result, deadline: startDeadline,
->>>>>>> 2738df24 (fix(audio): wait longer for a microphone that opens slowly)
                                     scheduler: scheduler) { [weak self] in
       guard let self = self, self.attemptId == id else { return }
       NSLog("TUNERTRACE start deadline passed")
