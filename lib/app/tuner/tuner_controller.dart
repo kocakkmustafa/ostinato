@@ -115,7 +115,7 @@ final class TunerController extends ChangeNotifier {
 
   /// A start or a close that got no answer in time: the microphone has to be
   /// closed once more, on the learner's tap, before it can open again.
-  bool get _canCloseAgain {
+  bool get needsCloseAgain {
     final source = _source;
     return source is AudioInputController && source.captureNeedsExplicitRetry;
   }
@@ -124,7 +124,34 @@ final class TunerController extends ChangeNotifier {
       !_disposed &&
       !_active &&
       !_jobRunning &&
-      (captureGateReady || _canCloseAgain);
+      !_closingAgain &&
+      (captureGateReady || needsCloseAgain);
+
+  bool _closingAgain = false;
+  int _closeAsk = 0;
+
+  /// Closes the held microphone, for a learner's tap and never by itself.
+  /// True when a start may follow: it closed, and nothing stopped the tuner
+  /// meanwhile. [canStart] is false while it runs.
+  Future<bool> closeAgain() async {
+    final source = _source;
+    if (source is! AudioInputController || !canStart || !needsCloseAgain) {
+      return false;
+    }
+    final ask = ++_closeAsk;
+    _closingAgain = true;
+    _notify();
+    var closed = false;
+    try {
+      await source.retryClose();
+      closed = true;
+    } on Object {
+      phase = TunerPhase.unavailable;
+    }
+    _closingAgain = false;
+    _notify();
+    return closed && !_disposed && ask == _closeAsk;
+  }
 
   void _notify() {
     if (!_disposed) notifyListeners();
@@ -179,24 +206,9 @@ final class TunerController extends ChangeNotifier {
   }
 
   Future<void> start({PracticeAudioCaptureAction? captureAction}) async {
-    if (!canStart) {
+    if (!canStart || !captureGateReady) {
       captureAction?.retire();
       return;
-    }
-    final held = _source;
-    if (held is AudioInputController && !captureGateReady) {
-      try {
-        await held.retryClose();
-      } on Object {
-        captureAction?.retire();
-        phase = TunerPhase.unavailable;
-        _notify();
-        return;
-      }
-      if (_disposed || _active) {
-        captureAction?.retire();
-        return;
-      }
     }
     _clearAll();
     _routeConfirmed = false;
@@ -215,6 +227,7 @@ final class TunerController extends ChangeNotifier {
   }
 
   Future<void> stop() async {
+    ++_closeAsk;
     _active = false;
     _clearAll();
     phase = TunerPhase.idle;
@@ -249,7 +262,11 @@ final class TunerController extends ChangeNotifier {
   void _readCloseLater([int left = 10]) {
     final source = _source;
     _closeRead?.cancel();
-    if (_disposed || source is! AudioInputController || canStart || _active) {
+    if (_disposed ||
+        source is! AudioInputController ||
+        canStart ||
+        _active ||
+        _closingAgain) {
       return;
     }
     if (left == 0) return;

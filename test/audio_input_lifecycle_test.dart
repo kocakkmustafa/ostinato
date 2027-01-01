@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter/material.dart';
 import 'package:motion_account/motion_account.dart';
 import 'package:ostinato/app/tuner/tuner_controller.dart';
+import 'package:ostinato/app/tuner/tuner_screen.dart';
 import 'package:ostinato/app/audio/audio_capture_channel.dart';
 import 'package:ostinato/app/audio/audio_input_controller.dart';
 import 'package:ostinato/app/audio/audio_route_state.dart';
@@ -15,6 +16,8 @@ import 'package:ostinato_audio/ostinato_audio.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 import 'support/fake_practice_audio_port.dart';
+
+import 'support/practice_host.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -712,6 +715,7 @@ void main() {
     expect(tuner.phase, TunerPhase.unavailable);
     channel.failStop = false;
     expect(tuner.canStart, isTrue);
+    expect(await tuner.closeAgain(), isTrue);
     await tuner.start();
     await pumpEventQueue();
     expect(channel.retryCalls, 1);
@@ -720,6 +724,65 @@ void main() {
     await tuner.stop();
     tuner.dispose();
     await source.dispose();
+  });
+
+  test('a stop while the held microphone closes ends the start', () async {
+    final gate = Completer<void>();
+    final channel = _CloseProbeChannel()
+      ..failStop = true
+      ..retryGate = gate.future
+      ..failNextStart = PlatformException(code: 'capture_close_unconfirmed');
+    final source = AudioInputController(
+      channel: channel,
+      requestMicrophonePermission: () async => PermissionStatus.granted,
+    );
+    final tuner = TunerController(source: source);
+    await source.refreshCloseState();
+    await tuner.start();
+    await pumpEventQueue();
+    channel.failStop = false;
+    final closing = tuner.closeAgain();
+    await pumpEventQueue();
+    expect(tuner.canStart, isFalse, reason: 'one close at a time');
+    final stopping = tuner.stop();
+    gate.complete();
+    expect(await closing, isFalse);
+    await stopping;
+    await pumpEventQueue();
+    expect(channel.startCalls, 1);
+    tuner.dispose();
+    await source.dispose();
+  });
+
+  testWidgets('opening the tuner does not close a held microphone', (
+    tester,
+  ) async {
+    final channel = _CloseProbeChannel()
+      ..state = const AudioCaptureCloseState(
+        phase: AudioCaptureClosePhase.releasedAwaitingExplicitRetry,
+        attemptId: 'test-attempt',
+        attemptInFlight: false,
+        resourcesReleased: true,
+        requiresExplicitRetry: true,
+      )
+      ..attemptId = 'test-attempt';
+    final source = AudioInputController(
+      channel: channel,
+      requestMicrophonePermission: () async => PermissionStatus.granted,
+    );
+    await source.refreshCloseState();
+    final tuner = TunerController(source: source);
+    await tester.pumpWidget(
+      practiceHost(TunerScreen(controller: tuner, startOnOpen: true)),
+    );
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+    expect(tuner.canStart, isTrue);
+    expect(channel.retryCalls, 0);
+    expect(channel.startCalls, 0);
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump();
+    tuner.dispose();
   });
 
   test('hung prepare sends a tombstone before any start dispatch', () async {
@@ -1738,9 +1801,11 @@ final class _CloseProbeChannel
 
   @override
   Future<void> stopAttempt(String id) => stop();
+  Future<void>? retryGate;
   @override
   Future<void> retryStopAttempt(String id) async {
     retryCalls++;
+    await retryGate;
     final sticky = stickyNormalStop;
     stickyNormalStop = false;
     try {
