@@ -25,6 +25,7 @@ on:
       - ".github/workflows/screen-tests.yml"
       - "tool/ci_start_device.sh"
       - "tool/ci_android_evidence.sh"
+      - "tool/ci_watch_drive.sh"
   pull_request:
     branches: ["main"]
     paths:
@@ -44,6 +45,7 @@ on:
       - ".github/workflows/screen-tests.yml"
       - "tool/ci_start_device.sh"
       - "tool/ci_android_evidence.sh"
+      - "tool/ci_watch_drive.sh"
 
 permissions:
   contents: read
@@ -179,10 +181,12 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p build/screen-pictures
-          flutter drive --no-pub -d "$SIMULATOR_UDID" \
+          # A start that hangs is ended after minutes, with what the simulator and the app do.
+          tool/ci_watch_drive.sh "$SIMULATOR_UDID" build/screen-pictures/run.log \
+            flutter drive --no-pub -d "$SIMULATOR_UDID" \
             --driver=test_driver/screen_journeys_driver.dart \
             --target=integration_test/screen_journeys.dart \
-            --dart-define=OSTINATO_FAKE_MIC=clean 2>&1 | tee build/screen-pictures/run.log
+            --dart-define=OSTINATO_FAKE_MIC=clean
 
       # actions/upload-artifact v7.0.2 (40 karakterlik SHA ile sabitli)
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
