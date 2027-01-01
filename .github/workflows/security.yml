@@ -14,6 +14,13 @@ on:
     # Yeni açıklar kodsuz da çıkar: haftalık tarama (Pazartesi).
     - cron: "41 3 * * 1"
 
+# A newer push ends the outdated checks of the same pull request. A run for any other event (the
+# weekly run, a push to main) has a group of its own (the run id), so it is never cancelled and
+# never waits.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 permissions:
   contents: read
 
