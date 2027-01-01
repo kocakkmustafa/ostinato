@@ -625,9 +625,9 @@ void main() {
           supportDirectory: root,
         );
         connection.startPurchaseListener!();
-        // Google Play is asked at launch, after the app has read the disk. A
-        // purchase named before that question is over when the store then
-        // does not name it again: wait for the question itself.
+        // Google Play is asked at launch, after the app has read the disk.
+        // This case is about a purchase named after that question: wait for
+        // the question itself.
         await _until(() async => wiredStore.restores > 0);
         await pumpEventQueue();
         wiredStore.controller.add(event(StorePurchaseKind.pending));

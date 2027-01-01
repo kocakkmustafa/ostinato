@@ -14,10 +14,6 @@ O Ostinato é um app de prática musical da Yula Lab. O microfone ouve as notas 
 
 O Ostinato é oferecido na App Store. A página da loja no seu celular mostra se ele é oferecido para o seu aparelho e o seu país.
 
-## 3. O Ostinato substitui um professor?
-
-Não. O Ostinato é uma ferramenta de prática: ele ouve o que você toca e mostra o que ouviu. Nenhum professor de música aprovou o conteúdo das aulas. O app também diz isso: “Nenhum especialista externo revisou as aulas.” Você pode usá-lo junto com aulas com um professor.
-
 ## 4. O que é gratuito e o que exige assinatura?
 
 O nível 1 do curso de violão e o nível 1 do curso de percepção musical são gratuitos. Os níveis seguintes exigem assinatura. O afinador é gratuito. Você pode usar as aulas gratuitas e o afinador sem uma conta. Para começar ou restaurar uma assinatura, você precisa de uma conta. A assinatura fica vinculada à sua conta, então funciona em todos os aparelhos em que você entrar.
@@ -83,14 +79,14 @@ Se você não consegue usar o app, a página de privacidade explica como pedir a
 ## 14. Quem pode usar o app? Existe um limite de idade?
 
 As contas Yula Lab são para pessoas com 13 anos ou mais. Quando você cria uma conta, o app pede o mês e o ano do seu nascimento, não o dia. Se eles indicarem uma idade abaixo de 13 anos, a conta não é criada. O app então guarda uma marca nesse aparelho, por isso informar outra idade não abre o cadastro de novo.
-
+ As tarefas de cantar e cantarolar da percepção musical são para pessoas de 18 anos ou mais. Se a sua conta não informa sua idade ao app, ele pergunta “Você tem 18 anos ou mais?” e guarda neste aparelho apenas sim ou não. Sem um sim, você faz essas aulas na tela, sem cantar.
 ## 15. Onde fica meu progresso? O que acontece em um celular novo? O app funciona sem conexão?
 
 O app guarda os resultados das aulas, sua sequência e sua meta semanal em arquivos neste aparelho. Esta versão não os sincroniza com a sua conta. Se o seu celular faz o próprio backup, esse backup pode conter uma cópia desses arquivos. O app não controla esse backup, e remover dados no app não os remove de um backup.
 
 Em um celular novo, ou depois de você apagar e reinstalar o app, ele não traz seu progresso de volta sozinho. Não testamos a transferência do progresso com um backup do celular. Sua assinatura fica vinculada à sua conta: entre nela e, se for preciso, restaure suas compras.
 
-Com “Copiar progresso”, nos Ajustes, você pode copiar os resultados das aulas, as autoavaliações e as partes dos testes como texto (JSON). A cópia não inclui sua sequência nem sua meta semanal. Esta versão não consegue carregar a cópia de volta no app. “Redefinir progresso”, nos Ajustes, remove deste aparelho o seu progresso nas aulas, as autoavaliações, as partes de teste aprovadas, os pontos fracos da percepção musical e os resumos da câmera da aula sobre como se sentar. Sua sequência e sua meta semanal ficam. Não é possível desfazer essa ação.
+Com “Copiar progresso”, nos Ajustes, você pode copiar os resultados das aulas, as autoavaliações e as partes dos testes como texto (JSON). A cópia não inclui sua sequência nem sua meta semanal. Esta versão não consegue carregar a cópia de volta no app. “Redefinir progresso”, nos Ajustes, remove deste aparelho o seu progresso nas aulas, as autoavaliações, as partes de teste aprovadas, os pontos fracos da percepção musical, o compasso que está esperando para ser tocado de novo, os resumos da câmera da aula sobre como se sentar e a sua resposta à pergunta sobre a idade para cantar. Sua sequência e sua meta semanal ficam. Não é possível desfazer essa ação.
 
 Sem uma conta, você pode abrir o app e praticar as aulas gratuitas sem conexão. Se você entrou na conta, o app também abre sem conexão, desde que tenha conseguido verificar sua conta neste celular nos últimos sete dias. Depois disso, ele precisa de conexão ao iniciar; sem ela, oferece “Tentar novamente” e “Continuar como visitante”. Continuar como visitante faz você sair da conta neste celular. O progresso dessa conta fica no celular e abre de novo quando você entrar. Se a conexão cair com o app aberto, sua aula continua e você permanece na conta. As aulas pagas também podem continuar abertas por algum tempo. Não conte com as aulas pagas sem conexão. Se “Continuar como visitante” não fizer nada na primeira vez, toque de novo. Entrar na conta, restaurar uma compra e excluir uma conta exigem conexão.
 

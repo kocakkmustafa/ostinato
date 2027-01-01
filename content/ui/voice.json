@@ -413,8 +413,8 @@
     },
     {
       "id": "unreadable",
-      "en": "The data kept for the voice course on this device cannot be read or saved, so singing stays closed here. Check that the phone has free space, update the app and try again.",
-      "tr": "Ses kursu için bu cihazda tutulan bilgiler okunamıyor ya da kaydedilemiyor; bu yüzden söyleme burada kapalı kalır. Telefonda boş yer olduğunu denetle, uygulamayı güncelle ve yeniden dene."
+      "en": "The data kept for singing on this device cannot be read or saved, so singing stays closed here. Check that the phone has free space, update the app and try again.",
+      "tr": "Söyleme için bu cihazda tutulan bilgiler okunamıyor ya da kaydedilemiyor; bu yüzden söyleme burada kapalı kalır. Telefonda boş yer olduğunu denetle, uygulamayı güncelle ve yeniden dene."
     },
     {
       "id": "lineLabel",
@@ -435,6 +435,41 @@
       "id": "banner",
       "en": "You sing this lesson on the voice screen. It shows your pitch line and asks how it felt; it cannot hear strain.",
       "tr": "Bu dersi ses ekranında söylersin. Ekran ses çizgini gösterir ve nasıl hissettirdiğini sorar; zorlanmayı duyamaz."
+    },
+    {
+      "id": "measuredMatched",
+      "en": "{v0} of {v1} measured notes matched.",
+      "tr": "Ölçülen {v1} notanın {v0} tanesi tuttu."
+    },
+    {
+      "id": "notMeasured",
+      "en": "Not measured: {v0}. The app cannot judge these notes. Mark the ones you sang well.",
+      "tr": "Ölçülmedi: {v0}. Uygulama bu notaları değerlendiremiyor. İyi söylediklerini sen işaretle."
+    },
+    {
+      "id": "notMeasuredShort",
+      "en": "Not measured: {v0}.",
+      "tr": "Ölçülmedi: {v0}."
+    },
+    {
+      "id": "markNote",
+      "en": "Note {v0}, not measured: I sang it well",
+      "tr": "{v0}. nota, ölçülmedi: iyi söyledim"
+    },
+    {
+      "id": "markAll",
+      "en": "Mark all",
+      "tr": "Hepsini işaretle"
+    },
+    {
+      "id": "unmarkAll",
+      "en": "Clear all marks",
+      "tr": "İşaretleri kaldır"
+    },
+    {
+      "id": "ownMarks",
+      "en": "Marked by you: {v0} of {v1}. This is your own word, not a measurement.",
+      "tr": "Senin işaretin: {v1} notanın {v0} tanesi. Bu senin beyanın, ölçüm değil."
     }
   ]
 }

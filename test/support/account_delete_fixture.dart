@@ -108,7 +108,11 @@ final class AccountDeleteTransport {
   Object consentAnswer = <String, Object>{'status': 'none'};
   final List<Map<String, dynamic>> signUpBodies = [];
 
+  /// The path of every request, as it came in: a red screen test says them.
+  final List<String> askedPaths = [];
+
   Future<http.Response> handle(http.Request request) async {
+    askedPaths.add(request.url.path);
     final response = await _handle(request);
     return http.Response.bytes(
       response.bodyBytes,
