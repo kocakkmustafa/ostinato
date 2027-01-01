@@ -213,6 +213,7 @@ final class TunerController extends ChangeNotifier {
 
   void _onStatus(AudioSurfaceState status) {
     if (_disposed || (!_active && status is! AudioStopped)) return;
+    debugPrint('RESULT TUNERTRACE status=$status ${status is AudioSetupFailed ? status.reason : ''}');
     switch (status) {
       case AudioCalibrating(:final route):
         _clearAll();

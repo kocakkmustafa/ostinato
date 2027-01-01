@@ -563,9 +563,11 @@ final class AudioCaptureCoordinator {
     closeScheduled = false
     let newFence = CaptureFence()
     fence = newFence
+    NSLog("TUNERTRACE start asked")
     startReply = CaptureMethodReply(result: result, deadline: deadline,
                                     scheduler: scheduler) { [weak self] in
       guard let self = self, self.attemptId == id else { return }
+      NSLog("TUNERTRACE start deadline passed")
       self.uncertain = true
       self.requestStop(id: id, result: nil)
       if self.closeScheduled { self.phase = .unconfirmedInFlight }
@@ -608,6 +610,7 @@ final class AudioCaptureCoordinator {
   }
 
   private func finishStart(id: String, outcome: Result<String, Error>) {
+    NSLog("TUNERTRACE start finished %@ cancelled=%d current=%d", String(describing: outcome), fence?.isCancelled == true ? 1 : 0, attemptId == id ? 1 : 0)
     guard attemptId == id else { return }
     switch outcome {
     case .success(let route):
