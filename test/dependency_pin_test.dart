@@ -65,7 +65,11 @@ import 'package:flutter_test/flutter_test.dart';
 // düzeltmeler; `packages/` altında yalnız motion_account değişir, davranış
 // aynı); arada core#145 (sunucu işlevleri), core#146 (belge) ve core#148 (iş
 // akışı). Yeni göç yok, göç koşulu aynen geçerli. Önceki pin 072ec32.
-const String _corePin = '9dfa71ba6c749e712d46d5956a5762e7eb6ec08a';
+// OS-28: 2f66ab6, 9dfa71b'nin doğrudan çocuğu; Core main'e sonradan giren kamera
+// kitaplığını getirmez. `packages/` altında yalnız motion_account değişir:
+// silmeden önce son doğrulama kaydını temizlemenin beş saniyesi yalnız uygulama
+// çalışırken sayılır. Göç koşulu aynen geçerli. Önceki pin 9dfa71b.
+const String _corePin = '2f66ab63afc02f0e97dad8d1fc53cfb7680ce4b5';
 const String _coreUrl = 'https://github.com/kocakkmustafa/motion-core.git';
 const String _coreVersion = '0.13.0'; // motion_core kilit sürümü
 const String _contentVersion = '0.1.0'; // motion_content kilit sürümü
