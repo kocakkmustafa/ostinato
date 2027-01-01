@@ -1,0 +1,34 @@
+Ostinato es una app de práctica de guitarra de Yula Lab. Tú tocas, ella escucha y te muestra, nota a nota, lo que oyó.
+
+En esta versión, Ostinato abre 338 lecciones y 7 pruebas de nivel: guitarra 269 lecciones y 5 pruebas de nivel, entrenamiento auditivo 69 lecciones y 2 pruebas de nivel.
+
+Está pensada para aprender por tu cuenta, a tu ritmo, con un afinador y un clic siempre a mano.
+
+CÓMO FUNCIONA LA PRÁCTICA
+• En la mayoría de las lecciones medidas tocas con un clic y una tablatura que avanza. La app escucha en tu teléfono y marca cada nota: correcta, otra nota o no se oyó.
+• "No se oyó" es un resultado aparte. Una nota demasiado suave o apagada para reconocerla va aquí, no en "otra nota".
+• La mayoría de los módulos tienen una lección de paso que abre el siguiente. Si el motor de escucha no puede medir una lección (por ejemplo, los acordes), la lección lo dice claramente y la terminas con una autoevaluación, marcada como declarada por ti. Las pruebas de nivel de guitarra no se miden con el micrófono.
+• En las lecciones con escalera de tempo, empieza lento y sube el tempo paso a paso. "Espérame" se detiene en cada nota hasta que la tocas.
+• La meta semanal cuenta los días que practicas y la racha, las semanas en que la alcanzas; tus resultados se guardan en este teléfono y no se sincronizan entre dispositivos.
+
+ENTRENAMIENTO AUDITIVO
+• Ejercicios en pantalla de intervalos, acordes, escalas, ritmo y melodía. Cada respuesta se revisa en la pantalla.
+• Las lecciones de palmas escuchan tus palmadas junto con el clic.
+• Los ejercicios que se te hicieron difíciles aparecen en una lista, para que puedas usar "Practicar de nuevo".
+• Las dos pruebas de nivel de esta sección van parte por parte; repites solo la parte que no superaste. El canto no se mide: lo revisas tú y se marca como autoevaluación.
+
+HERRAMIENTAS
+• Afinador gratuito con modo automático, manual y cromático, y afinaciones alternativas como Drop D y DADGAD.
+• Asistente de preparación: ubicación del teléfono, ruido del cuarto, medición de latencia y afinación.
+• Vista para zurdos y colores aptos para daltonismo. Los resultados también se muestran con formas y símbolos, no solo con color.
+• La app y el texto de sus cursos están en 14 idiomas.
+
+TU SONIDO SE QUEDA EN TU TELÉFONO
+El sonido se analiza en el dispositivo. Ninguna grabación sale del teléfono y no grabamos a estudiantes para entrenar nada. "Escuchar mi propia grabación" está desactivado de forma predeterminada. Si lo activas, tu toma se queda solo en este dispositivo y se borra cuando empiezas la siguiente pasada o sales de la lección.
+
+MEMBRESÍA
+El nivel 1 del curso de guitarra (49 lecciones y una prueba de nivel) y el nivel 1 de entrenamiento auditivo (33 lecciones y una prueba de nivel) son gratis, sin necesidad de cuenta. Los niveles siguientes requieren una membresía de Ostinato, con plan mensual y anual. Los precios se muestran en la tienda y en la app antes de comprar.
+El pago se carga a tu cuenta de Apple. La membresía se renueva automáticamente salvo que la canceles al menos 24 horas antes de que termine el periodo actual. Puedes administrarla o cancelarla en la configuración de tu cuenta de Apple.
+
+Términos de uso: https://yulalab.com/es-419/terms
+Política de privacidad: https://yulalab.com/es-419/privacy/motion
