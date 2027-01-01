@@ -24,6 +24,7 @@ on:
       - "pubspec.lock"
       - ".github/workflows/screen-tests.yml"
       - "tool/ci_start_device.sh"
+      - "tool/ci_android_evidence.sh"
   pull_request:
     branches: ["main"]
     paths:
@@ -42,6 +43,7 @@ on:
       - "pubspec.lock"
       - ".github/workflows/screen-tests.yml"
       - "tool/ci_start_device.sh"
+      - "tool/ci_android_evidence.sh"
 
 permissions:
   contents: read
@@ -92,6 +94,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p build/screen-pictures
+          tool/ci_android_evidence.sh start
           # Read from the start: the device log rotates, the renderer is named once when the app opens.
           adb="$ANDROID_HOME/platform-tools/adb"
           "$adb" -s emulator-5554 logcat -c
@@ -119,6 +122,14 @@ jobs:
             "$ANDROID_HOME/platform-tools/adb" -s emulator-5554 get-state || echo "::error::the emulator is gone: the machine, not the app. Nothing is repeated by itself."
           fi
           if [ -f "$RUNNER_TEMP/emulator.log" ]; then tail -n 80 "$RUNNER_TEMP/emulator.log"; else echo "no emulator log"; fi
+
+      # OS-22: the emulator is sometimes lost as a whole. A green run shows the memory low-water
+      # mark to compare with; a red one also what killed or stopped it.
+      - name: Emulator evidence
+        if: ${{ !cancelled() && steps.emulator.outcome == 'success' }}
+        env:
+          RED: ${{ job.status == 'failure' && '1' || '' }}
+        run: tool/ci_android_evidence.sh report
 
       # actions/upload-artifact v7.0.2 (40 karakterlik SHA ile sabitli)
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
