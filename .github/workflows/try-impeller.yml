@@ -1,5 +1,5 @@
-# TRY, never merged: the control. The Impeller journeys six times with the commit just BEFORE
-# flutter/flutter#197913: the same newer SDK, only without that change.
+# TRY, never merged: the Impeller journeys six times with the newest released Flutter, 3.50.4.
+# Same emulator, same graphics mode, same journeys.
 name: try-impeller-newer-engine
 
 on:
@@ -31,24 +31,11 @@ jobs:
       # subosito/flutter-action v2 (SHA ile sabitli)
       - uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc
         with:
-          flutter-version: 3.47.9
+          flutter-version: 3.50.4
           channel: stable
 
       - name: Pose model (pinned SHA-256)
         run: tool/fetch_pose_model.sh
-
-      - name: Flutter at the commit before the fix
-        run: |
-          set -euo pipefail
-          root="$(dirname "$(dirname "$(command -v flutter)")")"
-          git -C "$root" fetch --no-tags origin 292da3afca481531561bf8a228cd774a354e1e40
-          # On a branch called master the SDK takes the engine built for this commit; detached, it would
-          # keep the engine of where the old release forked off.
-          git -C "$root" checkout --force -B master 292da3afca481531561bf8a228cd774a354e1e40^
-          flutter --version | tee "$RUNNER_TEMP/flutter-version.txt"
-          if grep -q NeedsTextureGradients "$root/engine/src/flutter/impeller/renderer/capabilities.h"; then
-            echo "the change is in this checkout: not a control"; exit 1
-          fi
 
       # Not --enforce-lockfile: this SDK pins other versions of its own packages.
       - run: flutter pub get
