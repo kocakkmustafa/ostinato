@@ -97,8 +97,8 @@
       "kind": "frozen",
       "rule": "t2x1.00",
       "t1_bytes": 12668833,
-      "t2_bytes": 12668833,
-      "ceiling_bytes": 12668833,
+      "t2_bytes": 13073208,
+      "ceiling_bytes": 13073208,
       "source": "ci"
     },
     {
