@@ -34,6 +34,25 @@ Future<void> signIn(Journey j) async {
   await j.settle(30);
 }
 
+/// The server was not asked in time: says what is on the screen and what the
+/// server got, then what a further wait shows. It always fails.
+Future<void> _sayWhyNotAsked(Journey j) async {
+  String screen() => find
+      .byType(Text)
+      .evaluate()
+      .map((element) => (element.widget as Text).data)
+      .nonNulls
+      .join(' | ');
+  final then = screen();
+  final askedThen = j.server.askedPaths.join(', ');
+  await j.settle(60);
+  fail(
+    'the server is asked to delete: ${j.server.deleteCalls} after a further '
+    'wait\nscreen at the check: $then\nrequests at the check: $askedThen\n'
+    'screen after the wait: ${screen()}',
+  );
+}
+
 void accountJourneys() {
   journey('account: sign in and see the account', (j) async {
     await j.start(welcomed: true);
@@ -74,7 +93,7 @@ void accountJourneys() {
       'confirm the deletion',
     );
     await j.settle(60);
-    expect(j.server.deleteCalls, 1, reason: 'the server is asked to delete');
+    if (j.server.deleteCalls != 1) await _sayWhyNotAsked(j);
     await j.until(find.text('Your account is deleted'), 'the receipt');
     await j.picture('deletion-2-receipt');
   });

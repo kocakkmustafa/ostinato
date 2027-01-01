@@ -103,6 +103,19 @@ _lateOwner() {
 }
 
 void main() {
+  test('the made-up port answers for one moment', () async {
+    var closing = true, clear = true;
+    final port = FakePracticeAudioPort()..closingInFlight = () => closing;
+    port.clear = () async => clear;
+    final reading = port.readAllAudioState();
+    // The close ends and its release fails while the reply is on its way.
+    closing = false;
+    clear = false;
+    final state = await reading;
+    expect(state.allClear, isFalse);
+    expect(state.inputPhase, 'closing');
+  });
+
   test('the drain of a late close waits and then succeeds', () async {
     final it = _lateOwner();
     await _pause(100);
