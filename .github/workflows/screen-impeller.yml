@@ -26,6 +26,7 @@ on:
       - "pubspec.lock"
       - ".github/workflows/screen-impeller.yml"
       - "tool/ci_start_device.sh"
+      - "tool/ci_android_evidence.sh"
   pull_request:
     branches: ["main"]
     paths:
@@ -44,6 +45,7 @@ on:
       - "pubspec.lock"
       - ".github/workflows/screen-impeller.yml"
       - "tool/ci_start_device.sh"
+      - "tool/ci_android_evidence.sh"
 
 permissions:
   contents: read
@@ -90,6 +92,10 @@ jobs:
           sudo udevadm trigger --name-match=kvm
           tool/ci_start_device.sh android screen
 
+      # OS-22: a lost emulator leaves nothing behind, so memory and device log are written while it runs.
+      - name: Record for a lost emulator
+        run: tool/ci_android_evidence.sh start
+
       - name: Screen journeys
         run: |
           set -euo pipefail
@@ -127,6 +133,15 @@ jobs:
       - name: Emulator log
         if: ${{ !cancelled() }}
         run: tail -n 80 "$RUNNER_TEMP/emulator.log"
+
+      # A lost emulator ends this job green, so the details are also printed when the device is gone.
+      - name: Emulator evidence
+        if: ${{ !cancelled() && steps.emulator.outcome == 'success' }}
+        env:
+          RED: ${{ job.status == 'failure' && '1' || '' }}
+        run: |
+          "$ANDROID_HOME/platform-tools/adb" -s emulator-5554 get-state > /dev/null 2>&1 || RED=1
+          tool/ci_android_evidence.sh report
 
       # actions/upload-artifact v7.0.2 (40 karakterlik SHA ile sabitli)
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9

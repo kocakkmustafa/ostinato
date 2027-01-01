@@ -120,4 +120,26 @@ void main() {
     );
     expect(code, 1);
   });
+
+  test(
+    'the details are printed when the emulator is gone, job green',
+    () async {
+      final script = File('.github/workflows/screen-impeller.yml')
+          .readAsStringSync()
+          .split('      - name: Emulator evidence\n')[1]
+          .split('\n\n')[0]
+          .split('        run: |\n')[1];
+      tool('tool/ci_android_evidence.sh', 'echo "\$1 red=\$RED"');
+      for (final (there, red) in [(false, 'red=1'), (true, 'red=\n')]) {
+        tool('sdk/platform-tools/adb', 'exit ${there ? 0 : 1}');
+        final r = await Process.run(
+          'bash',
+          ['-eo', 'pipefail', '-c', script],
+          workingDirectory: root.path,
+          environment: {'ANDROID_HOME': '${root.path}/sdk', 'RED': ''},
+        );
+        expect(r.stdout, contains('report $red'), reason: '${r.stderr}');
+      }
+    },
+  );
 }
