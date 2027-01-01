@@ -1,7 +1,7 @@
 {
  "bomFormat": "CycloneDX",
  "specVersion": "1.6",
- "serialNumber": "urn:uuid:2ff1f32b-7994-5cda-9294-aabb00b829ca",
+ "serialNumber": "urn:uuid:01ebb79d-3903-5a93-abeb-f38d0d0795bd",
  "version": 1,
  "metadata": {
   "component": {
@@ -20,15 +20,15 @@
   "properties": [
    {
     "name": "ostinato:input-sha256:pubspec.lock",
-    "value": "1d1634935b913dafe88718351e2f8a71a5bbb40c9fc68f9f1d1528baff0ef80a"
+    "value": "ca9dd24d012cd65472f6402631d77ed65dc7f5714ae8e1de039ea4ed75cb977b"
    },
    {
     "name": "ostinato:input-sha256:ios/Podfile.lock",
-    "value": "d2c1c1d46059424b40619dddf698c641b9f288de2cf7aecd7cc1baac01a73e84"
+    "value": "3b9cc28dd1fe89b8275ee2c4ce81292b5885cccf7219913c4e3af33598168d87"
    },
    {
     "name": "ostinato:input-sha256:android/app/build.gradle.kts",
-    "value": "c66b5cb125c15062b05fd5b1ee2cfffd998f229311562d4fd221e1f2f48e1284"
+    "value": "82beca8fe83bfe5a617fb6687d05a5b15825fb90d29839288f2b2b9bd2905dc8"
    },
    {
     "name": "ostinato:input-sha256:android/build.gradle.kts",
@@ -2539,10 +2539,10 @@
   },
   {
    "type": "library",
-   "bom-ref": "pkg:pub/motion_camera@0.4.0",
+   "bom-ref": "pkg:pub/motion_camera@0.4.1",
    "name": "motion_camera",
-   "version": "0.4.0",
-   "purl": "pkg:pub/motion_camera@0.4.0",
+   "version": "0.4.1",
+   "purl": "pkg:pub/motion_camera@0.4.1",
    "scope": "required",
    "properties": [
     {
@@ -5364,10 +5364,10 @@
   },
   {
    "type": "library",
-   "bom-ref": "pkg:cocoapods/MediaPipeTasksCommon@0.10.21",
+   "bom-ref": "pkg:cocoapods/MediaPipeTasksCommon@0.10.33",
    "name": "MediaPipeTasksCommon",
-   "version": "0.10.21",
-   "purl": "pkg:cocoapods/MediaPipeTasksCommon@0.10.21",
+   "version": "0.10.33",
+   "purl": "pkg:cocoapods/MediaPipeTasksCommon@0.10.33",
    "scope": "required",
    "properties": [
     {
@@ -5385,10 +5385,10 @@
   },
   {
    "type": "library",
-   "bom-ref": "pkg:cocoapods/MediaPipeTasksVision@0.10.21",
+   "bom-ref": "pkg:cocoapods/MediaPipeTasksVision@0.10.33",
    "name": "MediaPipeTasksVision",
-   "version": "0.10.21",
-   "purl": "pkg:cocoapods/MediaPipeTasksVision@0.10.21",
+   "version": "0.10.33",
+   "purl": "pkg:cocoapods/MediaPipeTasksVision@0.10.33",
    "scope": "required",
    "properties": [
     {
@@ -8788,11 +8788,11 @@
   },
   {
    "type": "library",
-   "bom-ref": "pkg:maven/com.google.mediapipe/tasks-core@0.10.29",
+   "bom-ref": "pkg:maven/com.google.mediapipe/tasks-core@0.10.35",
    "name": "tasks-core",
    "group": "com.google.mediapipe",
-   "version": "0.10.29",
-   "purl": "pkg:maven/com.google.mediapipe/tasks-core@0.10.29",
+   "version": "0.10.35",
+   "purl": "pkg:maven/com.google.mediapipe/tasks-core@0.10.35",
    "scope": "required",
    "properties": [
     {
@@ -8814,11 +8814,11 @@
   },
   {
    "type": "library",
-   "bom-ref": "pkg:maven/com.google.mediapipe/tasks-vision@0.10.29",
+   "bom-ref": "pkg:maven/com.google.mediapipe/tasks-vision@0.10.35",
    "name": "tasks-vision",
    "group": "com.google.mediapipe",
-   "version": "0.10.29",
-   "purl": "pkg:maven/com.google.mediapipe/tasks-vision@0.10.29",
+   "version": "0.10.35",
+   "purl": "pkg:maven/com.google.mediapipe/tasks-vision@0.10.35",
    "scope": "required",
    "properties": [
     {

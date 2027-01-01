@@ -64,6 +64,10 @@ final class PianoTuningController extends ChangeNotifier {
 
   TunerPhase get phase => _tuner.phase;
   bool get canStart => _tuner.canStart;
+
+  /// False while a microphone is held: [closeAgain] first, then start.
+  bool get captureGateReady => _tuner.captureGateReady;
+  Future<bool> closeAgain() => _tuner.closeAgain();
   bool get active => _tuner.isActive;
 
   /// Ended before the third key, and not by [stop]: the app lost the
@@ -82,7 +86,7 @@ final class PianoTuningController extends ChangeNotifier {
   }
 
   Future<void> start({PracticeAudioCaptureAction? captureAction}) async {
-    if (!canStart) {
+    if (!canStart || !captureGateReady) {
       captureAction?.retire();
       return;
     }

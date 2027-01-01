@@ -173,8 +173,8 @@ packages:
     dependency: "direct dev"
     description:
       path: "packages/motion_core"
-      ref: "9dfa71ba6c749e712d46d5956a5762e7eb6ec08a"
-      resolved-ref: "9dfa71ba6c749e712d46d5956a5762e7eb6ec08a"
+      ref: "663af469c2ea125b2ef1cb37b50062bb560ceb33"
+      resolved-ref: "663af469c2ea125b2ef1cb37b50062bb560ceb33"
       url: "https://github.com/kocakkmustafa/motion-core.git"
     source: git
     version: "0.13.0"

@@ -109,6 +109,13 @@ class _PianoTuningScreenState extends State<PianoTuningScreen>
       // The three keys must never be measured from the phone's own speaker.
       await _listen.stop();
       if (!mounted || _away) return;
+      // A held microphone is closed first, as on the tuner.
+      if (!_c.captureGateReady) {
+        if (!await _c.closeAgain()) return;
+        if (!mounted || _away || !(ModalRoute.of(context)?.isCurrent ?? true)) {
+          return;
+        }
+      }
       await startPracticeCapture(context, (action) async {
         if (!mounted || _away) return action?.retire();
         await _c.start(captureAction: action);

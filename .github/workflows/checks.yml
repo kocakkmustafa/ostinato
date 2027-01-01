@@ -1,9 +1,19 @@
 name: checks
 
 on:
+  # Nightly test round by the clock; it touches nothing live.
+  schedule:
+    - cron: "41 0 * * 1,3,5"
+  workflow_dispatch:
   push:
     branches: ["main"]
   pull_request:
+
+# A newer push ends the outdated checks of the same pull request. A run for any other event has a
+# group of its own (the run id), so runs on main are never cancelled and never wait.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 # OST-089 (DEN-GV-21/22): varsayılan GITHUB_TOKEN yalnız okur; hiçbir iş yazma izni istemez.
 # Üçüncü taraf eylemler 40 karakterli SHA'ya sabit, koşucu görüntüleri sürüme sabit

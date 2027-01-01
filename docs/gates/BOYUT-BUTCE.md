@@ -57,6 +57,9 @@ Kayıt alanları (hepsi zorunlu, başka alan yok): `row`, `decision`, `ticket`, 
 ## Kararlaştırılmış tek yükseltme: Rust kitaplığı (O2-145)
 Pratik nota yargısı, piyano tuş yargısı ve ses alıştırmalarının Dart'a açılan çağrıları kitaplığı büyütür. İki bileşen satırının T2 değeri, üç çağrı birden içindeyken ölçülen release derlemesine alındı: `android.libostinato_native_arm64` 340 340 (tavan 254 203 → 374 374), `ios.ostinato_native_framework` 676 800 (tavan 543 498 → 744 480). Kural (T2 × 1,10) değişmedi. İzin kapı kodundadır (`AGREED_RAISES`, testle kilitli): yalnız bu adım, bir kez geçer; main'e girdikten sonra eski tavan artık tutmadığı için aynı kayıt yeni bir artışa yaramaz. Ölçüm yereldir (`source: local`); iOS değeri tahmindir (çerçeve payı CI'da 27 321 ile 43 281 bayt arasında ölçüldü). Üç çağrı da main'e girince T2, CI ölçümüne indirilir. Aşağıda ve yukarıda "tek ek yol `renewals[]`" diyen cümleler bu bir kerelik adım dışında geçerlidir.
 
+## Kararlaştırılmış tek yükseltme: kamera kitaplığı (OS-14, 2027-01-01)
+MediaPipe Tasks Android 0.10.29 → 0.10.35 kamera yığınını 404 375 bayt (%3,2) büyütür. `android.pose_camera_stack` satırının T2 değeri CI ölçümüne alındı: 13 073 208 (tavan 12 668 833 → 13 073 208, pay yok). Kural (T2 × 1,00) ve T1 değişmedi; `android.aab_total` tavanı aynı kaldı. İzin yine `AGREED_RAISES` kaydıdır (testle kilitli): yalnız bu adım, bir kez geçer. Yukarıdaki "poz/kamera yığınına yol yoktur" ve "T1 ile T2'de aynı" cümleleri bu adımdan önceki durumu anlatır.
+
 ## Yeniden ölçme ve aşım süreci
 1. Kapı kırmızıysa önce paketi küçültmeyi dene (kullanılmayan varlık, dil katalogları, kod).
 2. Aşım ürün gereğiyse yalnız toplam satır için bir istisna açılır: bilet, gerekçe, tarih, tavan ≤ bugünkü T2. Bileşen/donuk satırlar için istisna yoktur.

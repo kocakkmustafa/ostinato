@@ -134,11 +134,13 @@ final class AudioInputController implements AudioSource {
     int ringBufferCapacitySamples = 44100 * 4,
     Future<PermissionStatus> Function()? requestMicrophonePermission,
     Duration nativeCallTimeout = const Duration(seconds: 3),
+    Duration nativeStartTimeout = const Duration(seconds: 10),
     Duration pcmDeliveryTimeout = const Duration(seconds: 3),
   }) : assert(pcmDeliveryTimeout > Duration.zero),
        _channel = channel ?? MethodChannelAudioCaptureChannel(),
        _ring = AudioRingBuffer(capacitySamples: ringBufferCapacitySamples),
        _nativeCallTimeout = nativeCallTimeout,
+       _nativeStartTimeout = nativeStartTimeout,
        _pcmDeliveryTimeout = pcmDeliveryTimeout,
        _requestPermission =
            requestMicrophonePermission ??
@@ -149,6 +151,11 @@ final class AudioInputController implements AudioSource {
   final _continuity = AudioContinuity();
   int? _chunkRate; // of the last chunk
   final Duration _nativeCallTimeout;
+
+  /// Opening the microphone can take several seconds, above all right after
+  /// it was allowed. Longer than the native side's own limit, which answers
+  /// first.
+  final Duration _nativeStartTimeout;
   // Wall-clock transport budget after native start / the last valid PCM.
   // This is independent of room calibration, pitch detection and loudness:
   // nonempty, valid all-zero PCM is still successful sample delivery.
@@ -412,7 +419,10 @@ final class AudioInputController implements AudioSource {
       epoch == _epoch &&
       (identical(_audioCandidate, this) || identical(_audioOwner, this));
 
-  Future<void> _boundedNative(Future<void> nativeCall) async {
+  Future<void> _boundedNative(
+    Future<void> nativeCall, [
+    Duration? limit,
+  ]) async {
     _nativeCallPending = true;
     unawaited(
       nativeCall.then<void>(
@@ -420,7 +430,7 @@ final class AudioInputController implements AudioSource {
         onError: (Object _, StackTrace stackTrace) => _nativeCallSettled(),
       ),
     );
-    await nativeCall.timeout(_nativeCallTimeout);
+    await nativeCall.timeout(limit ?? _nativeCallTimeout);
   }
 
   void _nativeCallSettled() {
@@ -614,7 +624,7 @@ final class AudioInputController implements AudioSource {
           : channel is MethodChannelAudioCaptureChannel
           ? channel.start(sampleRate: sampleRate, claim: captureAction?.claim)
           : channel.start(sampleRate: sampleRate);
-      await _boundedNative(nativeStart);
+      await _boundedNative(nativeStart, _nativeStartTimeout);
       if (!_current(epoch)) return;
       if (captureAction != null && !captureAction.isCurrent) {
         throw PlatformException(code: 'capture_context_stale');

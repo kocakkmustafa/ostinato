@@ -433,14 +433,14 @@ class BinaryUseTest(unittest.TestCase):
 
     APP_SOURCE = "UserDefaults.standard"
 
-    def lock_tree(self, pod="0.10.21", channel="1.100.1"):
+    def lock_tree(self, pod="0.10.33", channel="1.100.1"):
         root = Path(tempfile.mkdtemp())
         self.addCleanup(shutil.rmtree, root)
         (root / "ios").mkdir()
         (root / "rust").mkdir()
         (root / "ios/Podfile.lock").write_text(
             f"PODS:\n  - MediaPipeTasksCommon ({pod})\n"
-            f"  - MediaPipeTasksVision (0.10.21):\n"
+            f"  - MediaPipeTasksVision ({pod}):\n"
             f"    - MediaPipeTasksCommon (= {pod})\n", encoding="utf-8")
         (root / "rust/rust-toolchain.toml").write_text(
             f'[toolchain]\nchannel = "{channel}"\n', encoding="utf-8")
@@ -470,7 +470,7 @@ class BinaryUseTest(unittest.TestCase):
                 self.assertIn("P2 (YALAN): sevk edilen ikili " + category, output)
 
     def test_a_new_pod_version_turns_red(self):
-        binary_use = validator._binary_use(self.lock_tree(pod="0.10.22"))
+        binary_use = validator._binary_use(self.lock_tree(pod="0.10.34"))
         result, output = self.run_gate(
             self.real_manifest, source=self.APP_SOURCE, binary_use=binary_use)
         self.assertEqual(result, 1, output)

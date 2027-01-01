@@ -36,6 +36,11 @@ class Journey {
   /// The made-up server: set its answers before [start].
   final server = AccountDeleteTransport();
 
+  /// Lies around the app's own store of the last confirmation, when a journey
+  /// needs a slow device: set before [start].
+  MotionLastConfirmationStore Function(MotionLastConfirmationStore own)?
+  confirmations;
+
   static bool get onDevice => Platform.isAndroid || Platform.isIOS;
   // Android: the binding takes the image surface back after each test.
   bool _surfaceConverted = false;
@@ -124,7 +129,10 @@ class Journey {
               localAccountIds: localAccountIds,
               membershipCache: membershipCache,
               sessionStorage: _session,
-              lastConfirmationStore: lastConfirmationStore,
+              lastConfirmationStore: lastConfirmationStore == null
+                  ? null
+                  : confirmations?.call(lastConfirmationStore) ??
+                        lastConfirmationStore,
             ),
       );
 

@@ -32,7 +32,7 @@ SBOM = {"components": [
     comp("annotation", "1.10.0", "maven", ["Apache-2.0"], group="androidx.annotation"),
     comp("protobuf-javalite", "4.26.1", "maven", ["BSD-3-Clause"], group="com.google.protobuf"),
     comp("billing", "8.0.0", "maven", ["LicenseRef-Android-SDK-License"], group="com.android.billingclient"),
-    comp("MediaPipeTasksVision", "0.10.21", "cocoapods", ["Apache-2.0"]),
+    comp("MediaPipeTasksVision", "0.10.33", "cocoapods", ["Apache-2.0"]),
 ]}
 
 
@@ -68,7 +68,7 @@ class RenderTest(unittest.TestCase):
         by = {g["key"]: g for g in groups}
         self.assertEqual(by["MIT"]["packages"], ["org.checkerframework:checker-compat-qual 2.5.3"])
         self.assertEqual(by["MIT"]["text"], "MIT-TXT")
-        self.assertEqual(by["Apache-2.0"]["packages"], ["MediaPipeTasksVision 0.10.21", "androidx.annotation:annotation 1.10.0"])
+        self.assertEqual(by["Apache-2.0"]["packages"], ["MediaPipeTasksVision 0.10.33", "androidx.annotation:annotation 1.10.0"])
         self.assertEqual(by["Apache-2.0"]["text"], "APACHE")
         self.assertEqual(by["protobuf"]["packages"], ["com.google.protobuf:protobuf-javalite 4.26.1"])
         self.assertIn("com.android.billingclient:billing 8.0.0", by["google-terms"]["packages"])
@@ -165,13 +165,13 @@ def real_inputs():
     return doc, n.bundled(sbom, policy)
 
 
-def items_with(ios="0.10.21", android="0.10.29"):
+def items_with(ios="0.10.33", android="0.10.35"):
     return [{"name": "MediaPipeTasksVision", "version": ios, "eco": "cocoapods", "ids": ["Apache-2.0"]},
             {"name": "com.google.mediapipe:tasks-vision", "version": android, "eco": "maven",
              "ids": ["Apache-2.0"]}]
 
 
-PARTS = {"measured": {"ios": "0.10.21", "android": "0.10.29"}, "parts": [
+PARTS = {"measured": {"ios": "0.10.33", "android": "0.10.35"}, "parts": [
     {"name": "zeta", "license": "MIT", "platforms": ["ios"], "text": "zeta.txt", "source": "https://e/z"},
     {"name": "Alpha", "license": "Apache-2.0", "platforms": ["ios"], "text": "@Apache-2.0", "source": "https://e/a"},
 ]}
@@ -205,7 +205,7 @@ class InsideMediaPipeTest(unittest.TestCase):
         self.assertIn("https://gitlab.com/libeigen/eigen", text)
 
     def test_another_mediapipe_version_is_an_error_on_either_platform(self):
-        for items in (items_with(ios="0.10.22"), items_with(android="1.0.1"), items_with()[:1], []):
+        for items in (items_with(ios="0.10.34"), items_with(android="1.0.1"), items_with()[:1], []):
             with self.subTest(items=items), self.assertRaises(ValueError):
                 n.mediapipe_parts(PARTS, items)
         self.assertEqual([p["name"] for p in n.mediapipe_parts(PARTS, items_with())], ["Alpha", "zeta"])
@@ -228,7 +228,7 @@ class InsideMediaPipeTest(unittest.TestCase):
     def test_notice_lists_each_part_with_licence_and_source(self):
         text = n.render_inside(n.mediapipe_parts(PARTS, items_with()), PARTS["measured"])
         self.assertIn("- zeta · MIT · ios · https://e/z", text)
-        self.assertIn("iOS 0.10.21 ve Android 0.10.29", text)
+        self.assertIn("iOS 0.10.33 ve Android 0.10.35", text)
 
 
 if __name__ == "__main__":
