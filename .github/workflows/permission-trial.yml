@@ -26,6 +26,7 @@ jobs:
   permission-trial-ios:
     name: permission-trial-ios
     runs-on: macos-26
+    # ten starts, then the Swift test twice
     timeout-minutes: 90
     steps:
       # actions/checkout v7.0.1 (40 karakterlik SHA ile sabitli)
