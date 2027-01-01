@@ -1,0 +1,141 @@
+# TRY, never merged (OS-22): the Impeller journeys as the app ships them, six times for each setting of
+# the emulator, to see which setting keeps it. Read the RESULT line of each job, not the colour.
+name: try-emulator
+
+on:
+  push:
+    branches: ["claude/ostinato-emulator-try"]
+
+permissions:
+  contents: read
+
+jobs:
+  try:
+    name: ${{ matrix.setting }} ${{ matrix.run }}
+    runs-on: ubuntu-26.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        setting: [newer-emulator, api36]
+        run: [1, 2, 3, 4, 5, 6]
+    steps:
+      # actions/checkout v7.0.1 (40 karakterlik SHA ile sabitli)
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+
+      - name: Pub cache (full key only)
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.pub-cache
+          key: pub-${{ runner.os }}-${{ hashFiles('**/pubspec.lock') }}
+
+      # subosito/flutter-action v2 (SHA ile sabitli)
+      - uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc
+        with:
+          flutter-version: 3.47.9
+          channel: stable
+
+      - name: Pose model (pinned SHA-256)
+        run: tool/fetch_pose_model.sh
+
+      - run: flutter pub get --enforce-lockfile
+
+      # One change for each setting; everything else as in screen-impeller.yml.
+      - name: The setting
+        run: |
+          set -euo pipefail
+          sdk="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          case "${{ matrix.setting }}" in
+            newer-emulator)
+              "$sdk" --channel=3 --install emulator < <(yes) > /dev/null
+              ;;
+            api36)
+              sed -i 's/system-images;android-35;google_apis;x86_64/system-images;android-36;google_apis;x86_64/' tool/ci_start_device.sh
+              grep -q 'android-36' tool/ci_start_device.sh
+              ;;
+          esac
+
+      - name: Rust toolchain (pinned by rust-toolchain.toml)
+        run: (cd rust && rustup toolchain install)
+
+      - name: Start the emulator
+        id: emulator
+        run: |
+          set -euo pipefail
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          CI_EMULATOR_VERBOSE=1 tool/ci_start_device.sh android screen
+          "$ANDROID_HOME/emulator/emulator" -version | head -n 1
+          "$ANDROID_HOME/platform-tools/adb" -s emulator-5554 shell getprop ro.build.version.sdk
+
+      # OS-22: a lost emulator leaves nothing behind, so memory and device log are written while it runs.
+      - name: Record for a lost emulator
+        run: tool/ci_android_evidence.sh start
+
+      - name: Screen journeys
+        # A hang must not take the evidence with it: the steps below still run. A good run needs about 15.
+        timeout-minutes: 25
+        run: |
+          set -euo pipefail
+          mkdir -p build/screen-pictures
+          # Read from the start: the device log rotates, the renderer is named once when the app opens.
+          adb="$ANDROID_HOME/platform-tools/adb"
+          "$adb" -s emulator-5554 logcat -c
+          nohup "$adb" -s emulator-5554 logcat -v brief -s flutter > "$RUNNER_TEMP/flutter-logcat.log" 2>&1 &
+          status=0
+          flutter drive --no-pub -d emulator-5554 \
+            --driver=test_driver/screen_journeys_driver.dart \
+            --target=integration_test/screen_journeys.dart \
+            --dart-define=OSTINATO_FAKE_MIC=clean 2>&1 | tee build/screen-pictures/run.log || status=$?
+          if [ "$status" = 0 ]; then
+            echo "RESULT: journeys passed with Impeller" | tee -a "$GITHUB_STEP_SUMMARY"
+          # A journey that failed counts (the reporter's "+2 -1:" line), whatever happened afterwards.
+          elif grep -qE "[0-9]{2}:[0-9]{2} \+[0-9]+( ~[0-9]+)? -[0-9]+|Some tests failed" build/screen-pictures/run.log; then
+            exit "$status"
+          # One known cause only (OS-22): the driver lost the app AND the whole device is gone.
+          elif grep -q "Service has disappeared" build/screen-pictures/run.log &&
+            ! "$adb" -s emulator-5554 get-state > /dev/null 2>&1; then
+            echo "::warning title=emulator lost::OS-22: the emulator was lost; the journeys did not finish."
+            echo "RESULT: emulator lost, journeys NOT finished" | tee -a "$GITHUB_STEP_SUMMARY"
+          else
+            exit "$status"
+          fi
+
+      # Shows which renderer drew. Engine lines only.
+      - name: Renderer the app drew with
+        if: ${{ !cancelled() }}
+        run: |
+          grep -i -E "impeller|rendering backend" "$RUNNER_TEMP/flutter-logcat.log" | head -n 8 || echo "no renderer line in the device log"
+
+      # Also on a green job: a lost emulator ends green here.
+      - name: Emulator log
+        if: ${{ !cancelled() }}
+        run: sed '/^DEBUG /d' "$RUNNER_TEMP/emulator.log" | tail -n 80
+
+      # A lost emulator ends this job green, so the details are also printed when the device is gone.
+      - name: Emulator evidence
+        if: ${{ !cancelled() && steps.emulator.outcome == 'success' }}
+        env:
+          RED: ${{ job.status == 'failure' && '1' || '' }}
+        run: |
+          "$ANDROID_HOME/platform-tools/adb" -s emulator-5554 get-state > /dev/null 2>&1 || RED=1
+          tool/ci_android_evidence.sh report
+
+      # The records as files: named ones only, see tool/ci_android_evidence.sh.
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ !cancelled() }}
+        with:
+          name: try-evidence-${{ matrix.setting }}-${{ matrix.run }}
+          path: ${{ runner.temp }}/emulator-evidence
+          if-no-files-found: ignore
+          retention-days: 7
+
+      # actions/upload-artifact v7.0.2 (40 karakterlik SHA ile sabitli)
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: ${{ !cancelled() }}
+        with:
+          name: try-pictures-${{ matrix.setting }}-${{ matrix.run }}
+          path: build/screen-pictures
+          if-no-files-found: warn
+          retention-days: 7
