@@ -3,6 +3,7 @@
 # the machine, not the app: it is started once more and the log says so. Only this start is ever
 # repeated; a test that failed never is.
 #   tool/ci_start_device.sh android <avd name>   emulator-5554; log in $RUNNER_TEMP/emulator.log
+#   CI_EMULATOR_VERBOSE=1 adds the emulator's own detail to its log file; what is printed leaves it out.
 #   tool/ci_start_device.sh ios                  newest iPhone; writes udid=... to $GITHUB_OUTPUT
 # Each step ends with `|| return 1`: `set -e` does not hold inside a function that `if` calls.
 set -euo pipefail
@@ -20,7 +21,7 @@ boot_android() {
   # The shell stays as the parent: how a lost emulator ended is only known to it.
   nohup bash -c 'ulimit -c unlimited 2>/dev/null; "$@"; code=$?; echo "$(date -u +%H:%M:%S) emulator process ended with code $code (above 128: signal number + 128)"' \
     emulator-parent "$ANDROID_HOME/emulator/emulator" -avd "$name" -port 5554 -no-window -no-audio -no-boot-anim \
-    -no-snapshot -gpu swiftshader_indirect -memory 4096 -cores 4 -camera-back none -camera-front none -verbose > "$RUNNER_TEMP/emulator.log" 2>&1 &
+    -no-snapshot -gpu swiftshader_indirect -memory 4096 -cores 4 -camera-back none -camera-front none ${CI_EMULATOR_VERBOSE:+-verbose} > "$RUNNER_TEMP/emulator.log" 2>&1 &
   local adb="$ANDROID_HOME/platform-tools/adb"
   timeout 300 "$adb" -s emulator-5554 wait-for-device || return 1
   timeout 600 bash -c "until [ \"\$('$adb' -s emulator-5554 shell getprop sys.boot_completed | tr -d '\r')\" = 1 ]; do sleep 5; done" || return 1
@@ -28,7 +29,7 @@ boot_android() {
 }
 
 reset_android() {
-  if [ -f "$RUNNER_TEMP/emulator.log" ]; then tail -n 60 "$RUNNER_TEMP/emulator.log"; fi
+  if [ -f "$RUNNER_TEMP/emulator.log" ]; then sed '/^DEBUG /d' "$RUNNER_TEMP/emulator.log" | tail -n 60; fi
   # Nothing to stop is fine here.
   "$ANDROID_HOME/platform-tools/adb" -s emulator-5554 emu kill || echo "no emulator answered"
   sleep "$pause"

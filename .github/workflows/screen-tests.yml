@@ -92,7 +92,7 @@ jobs:
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
-          tool/ci_start_device.sh android screen
+          CI_EMULATOR_VERBOSE=1 tool/ci_start_device.sh android screen
 
       - name: Screen journeys
         # A hang must not take the evidence with it: the steps below still run. A good run needs about 15.
@@ -127,7 +127,7 @@ jobs:
           if [ "$STARTED" = success ]; then
             "$ANDROID_HOME/platform-tools/adb" -s emulator-5554 get-state || echo "::error::the emulator is gone: the machine, not the app. Nothing is repeated by itself."
           fi
-          if [ -f "$RUNNER_TEMP/emulator.log" ]; then tail -n 80 "$RUNNER_TEMP/emulator.log"; else echo "no emulator log"; fi
+          if [ -f "$RUNNER_TEMP/emulator.log" ]; then sed '/^DEBUG /d' "$RUNNER_TEMP/emulator.log" | tail -n 80; else echo "no emulator log"; fi
 
       # OS-22: the emulator is sometimes lost as a whole. A green run shows the memory low-water
       # mark to compare with; a red one also what killed or stopped it.

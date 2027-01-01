@@ -92,7 +92,7 @@ jobs:
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
-          tool/ci_start_device.sh android screen
+          CI_EMULATOR_VERBOSE=1 tool/ci_start_device.sh android screen
 
       # OS-22: a lost emulator leaves nothing behind, so memory and device log are written while it runs.
       - name: Record for a lost emulator
@@ -136,7 +136,7 @@ jobs:
       # Also on a green job: a lost emulator ends green here.
       - name: Emulator log
         if: ${{ !cancelled() }}
-        run: tail -n 80 "$RUNNER_TEMP/emulator.log"
+        run: sed '/^DEBUG /d' "$RUNNER_TEMP/emulator.log" | tail -n 80
 
       # A lost emulator ends this job green, so the details are also printed when the device is gone.
       - name: Emulator evidence

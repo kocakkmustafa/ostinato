@@ -143,4 +143,28 @@ void main() {
       }
     },
   );
+
+  test('the printed emulator log keeps warnings, not graphics detail', () async {
+    final log = File('${root.path}/emulator.log')
+      ..writeAsStringSync(
+        'WARNING | the one line that matters\n${'DEBUG   | ColorBuffer\n' * 200}',
+      );
+    for (final workflow in ['screen-tests', 'screen-impeller']) {
+      final yaml = File('.github/workflows/$workflow.yml').readAsStringSync();
+      final line = yaml
+          .split('\n')
+          .singleWhere((l) => l.contains("sed '/^DEBUG /d'"));
+      final script = line.replaceFirst(RegExp(r'^\s*run: '), '').trim();
+      final r = await Process.run(
+        'bash',
+        ['-eo', 'pipefail', '-c', script],
+        environment: {'RUNNER_TEMP': root.path},
+      );
+      expect(r.exitCode, 0, reason: '${r.stderr}');
+      expect(r.stdout, contains('the one line that matters'), reason: workflow);
+      expect(r.stdout, isNot(contains('ColorBuffer')), reason: workflow);
+    }
+    // The file the job uploads stays whole.
+    expect(log.readAsStringSync(), contains('ColorBuffer'));
+  });
 }
