@@ -361,6 +361,10 @@ AccountConnection bindMotionAccountRuntime(
     onAgeBlocked?.call().ignore();
   }
 
+  final storefrontCountry = defaultTargetPlatform == TargetPlatform.android
+      ? PlayPendingBilling.storefrontCountry
+      : motionStorefrontCountry;
+
   final consentTokens = consentTokenStore ?? const ConsentTokenStore();
   // O2-044: a refusal replaces an account page that is still open below.
   final refused = ValueNotifier(ageBlocked);
@@ -382,6 +386,7 @@ AccountConnection bindMotionAccountRuntime(
       MaterialPageRoute<void>(
         builder: (_) => ParentalConsentPage(
           controller: controller,
+          storefrontCountry: storefrontCountry,
           answeredOn: underThirteenAnswer.month,
         ),
       ),
@@ -487,6 +492,7 @@ AccountConnection bindMotionAccountRuntime(
         ageBlocked:
             underAgeBlocked || answerStands() || closedWithoutParentPath(),
         onAgeBlocked: blockUnderAge,
+        storefrontCountry: storefrontCountry,
         clock: ageToday,
         limitUndeclaredAge: ageQuestionAtOpening,
         ageQuestionOnly: ageQuestion,
