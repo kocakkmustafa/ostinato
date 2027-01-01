@@ -26,7 +26,7 @@ jobs:
   permission-trial-ios:
     name: permission-trial-ios
     runs-on: macos-26
-    timeout-minutes: 60
+    timeout-minutes: 90
     steps:
       # actions/checkout v7.0.1 (40 karakterlik SHA ile sabitli)
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -66,6 +66,24 @@ jobs:
           python3 integration_test/permission/host.py ios "$SIMULATOR_UDID" \
             build/ios/iphonesimulator/Runner.app build/trial \
             tuner:allow tuner:allow tuner:allow tuner:allow tuner:allow tuner:allow tuner:allow tuner:allow tuner:allow tuner:allow
+
+      - name: The new Swift test, green with the repair and red without it
+        env:
+          SIMULATOR_UDID: ${{ steps.simulator.outputs.udid }}
+        run: |
+          set -uo pipefail
+          flutter build ios --config-only --debug --no-codesign --no-pub
+          one() {
+            xcodebuild test -workspace ios/Runner.xcworkspace -scheme Runner -configuration Debug \
+              -destination "id=$SIMULATOR_UDID" -parallel-testing-enabled NO \
+              -only-testing:RunnerTests/RunnerTests/testMicrophoneStartIsGivenLongerThanItsClose \
+              > "$RUNNER_TEMP/$1.log" 2>&1
+            echo "SWIFT $1 exit $?"
+            grep -E "XCTAssert|Test Case .*(passed|failed)" "$RUNNER_TEMP/$1.log" | head -n 5
+          }
+          one with-repair
+          sed -i '' 's/deadline: startDeadline,/deadline: deadline,/' ios/Runner/AudioCaptureStreamer.swift
+          one without-repair
 
       - name: Keep the pictures and logs
         if: ${{ !cancelled() }}
