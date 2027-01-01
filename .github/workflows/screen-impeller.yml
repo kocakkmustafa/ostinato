@@ -9,6 +9,10 @@ name: screen-impeller-android (not required)
 # once and never repeated.
 
 on:
+  # Nightly test round by the clock; it touches nothing live.
+  schedule:
+    - cron: "41 0 * * 1,3,5"
+  workflow_dispatch:
   push:
     branches: ["main"]
     paths:
