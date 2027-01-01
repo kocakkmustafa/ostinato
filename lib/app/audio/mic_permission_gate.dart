@@ -57,7 +57,10 @@ abstract final class MicPermissionGate {
   static Object? _handoffOwner;
 
   static Future<PermissionStatus> _status() => Permission.microphone.status;
-  static Future<PermissionStatus> _request() => Permission.microphone.request();
+  static Future<PermissionStatus> _request() async {
+    await Permission.microphone.request();
+    return PermissionStatus.granted;
+  }
 
   /// The capture controller's default permission request. While the gate hands
   /// over a denial for this tap it returns that answer (consumed once) and asks

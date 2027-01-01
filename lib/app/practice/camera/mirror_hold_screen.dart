@@ -223,7 +223,7 @@ class _MirrorHoldScreenState extends State<MirrorHoldScreen>
             const SizedBox(height: OstinatoSpace.md),
             if (_live && camera != null) ...[
               ClipRRect(
-                key: const Key('mirror-preview'),
+                key: const Key('broken-preview'),
                 borderRadius: BorderRadius.circular(OstinatoRadius.lg),
                 // Covered, it keeps its place and its camera: nothing jumps.
                 child: ColoredBox(
@@ -238,7 +238,7 @@ class _MirrorHoldScreenState extends State<MirrorHoldScreen>
               Text(uiText(context, widget.liveLine), style: body),
             ] else if (_left > 0 && !_leaving)
               GlassCard(
-                key: const Key('mirror-hold-status'),
+                key: const Key('broken-status'),
                 padding: const EdgeInsets.all(OstinatoSpace.mdPlus),
                 child: Text(
                   uiText(context, switch (_state) {

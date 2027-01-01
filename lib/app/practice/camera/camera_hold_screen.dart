@@ -272,7 +272,7 @@ class _CameraHoldScreenState extends State<CameraHoldScreen>
                         CameraLessonCopy.timeLeft,
                         values: {'v0': _left},
                       ),
-                key: const Key('camera-hold-time'),
+                key: const Key('broken-time'),
                 style: hankenText(
                   size: OstinatoType.display,
                   weight: FontWeight.w600,
@@ -282,7 +282,7 @@ class _CameraHoldScreenState extends State<CameraHoldScreen>
               // The hint replaces the status line.
               if (_left > 0 && !hint)
                 GlassCard(
-                  key: const Key('camera-hold-status'),
+                  key: const Key('broken-status'),
                   padding: const EdgeInsets.all(OstinatoSpace.mdPlus),
                   child: Text(_statusText(context), style: body),
                 ),
