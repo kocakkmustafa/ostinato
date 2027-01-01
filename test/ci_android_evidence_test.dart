@@ -84,7 +84,7 @@ void main() {
       );
       tool(
         'sdk/platform-tools/adb',
-        'echo "E AndroidRuntime: FATAL EXCEPTION"',
+        'echo "args: \$*"\necho "E AndroidRuntime: FATAL EXCEPTION"',
       );
       final r = await run('start');
       expect(r.exitCode, 0, reason: '${r.stderr}');
@@ -101,6 +101,11 @@ void main() {
       expect(
         File('${root.path}/evidence-device.log').readAsStringSync(),
         contains('FATAL EXCEPTION'),
+      );
+      // Memory kills are Info lines: a plain Warning filter would drop them.
+      expect(
+        File('${root.path}/evidence-device.log').readAsStringSync(),
+        contains('lowmemorykiller:I ActivityManager:I *:W'),
       );
     },
   );

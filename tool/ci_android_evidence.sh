@@ -25,7 +25,9 @@ start() {
   : > "$memory"
   (while true; do sample >> "$memory"; sleep "${CI_SAMPLE_SECONDS:-5}"; done) > /dev/null 2>&1 &
   echo "$!" > "$dir/evidence-sampler.pid"
-  nohup "$adb" -s emulator-5554 logcat -v threadtime -b main -b system -b crash '*:W' > "$device" 2>&1 &
+  # Memory kills and process deaths are written as Info lines; the rest from Warning up.
+  nohup "$adb" -s emulator-5554 logcat -v threadtime -b main -b system -b crash \
+    lowmemorykiller:I ActivityManager:I '*:W' > "$device" 2>&1 &
 }
 
 report() {
