@@ -26,6 +26,8 @@ on:
       - "pubspec.lock"
       - ".github/workflows/screen-impeller.yml"
       - "tool/ci_start_device.sh"
+      - "tool/ci_android_evidence.sh"
+      - "tool/ci_crash_summary.py"
   pull_request:
     branches: ["main"]
     paths:
@@ -44,6 +46,8 @@ on:
       - "pubspec.lock"
       - ".github/workflows/screen-impeller.yml"
       - "tool/ci_start_device.sh"
+      - "tool/ci_android_evidence.sh"
+      - "tool/ci_crash_summary.py"
 
 permissions:
   contents: read
@@ -88,9 +92,15 @@ jobs:
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
-          tool/ci_start_device.sh android screen
+          CI_EMULATOR_VERBOSE=1 tool/ci_start_device.sh android screen
+
+      # OS-22: a lost emulator leaves nothing behind, so memory and device log are written while it runs.
+      - name: Record for a lost emulator
+        run: tool/ci_android_evidence.sh start
 
       - name: Screen journeys
+        # A hang must not take the evidence with it: the steps below still run. A good run needs about 15.
+        timeout-minutes: 25
         run: |
           set -euo pipefail
           mkdir -p build/screen-pictures
@@ -126,7 +136,25 @@ jobs:
       # Also on a green job: a lost emulator ends green here.
       - name: Emulator log
         if: ${{ !cancelled() }}
-        run: tail -n 80 "$RUNNER_TEMP/emulator.log"
+        run: sed '/^DEBUG /d' "$RUNNER_TEMP/emulator.log" | tail -n 80
+
+      # A lost emulator ends this job green, so the details are also printed when the device is gone.
+      - name: Emulator evidence
+        if: ${{ !cancelled() && steps.emulator.outcome == 'success' }}
+        env:
+          RED: ${{ job.status == 'failure' && '1' || '' }}
+        run: |
+          "$ANDROID_HOME/platform-tools/adb" -s emulator-5554 get-state > /dev/null 2>&1 || RED=1
+          tool/ci_android_evidence.sh report
+
+      # The records as files: named ones only, see tool/ci_android_evidence.sh.
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ !cancelled() }}
+        with:
+          name: emulator-evidence-impeller
+          path: ${{ runner.temp }}/emulator-evidence
+          if-no-files-found: ignore
+          retention-days: 7
 
       # actions/upload-artifact v7.0.2 (40 karakterlik SHA ile sabitli)
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
