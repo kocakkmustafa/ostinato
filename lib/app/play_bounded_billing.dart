@@ -17,7 +17,8 @@ import 'package:in_app_purchase_platform_interface/in_app_purchase_platform_inte
 /// and makes no connection itself: after a loss the plugin makes one, and
 /// `PlayPendingBilling` makes one when somebody asks whether the store is there.
 /// The plugin's own ones come later each time when losses follow each other,
-/// and end after [_pauses] (OS-27).
+/// and end after [_pauses] (OS-27). Whoever asks does not wait for that: the
+/// question makes the connection that is still open, at once.
 class BoundedBillingManager implements BillingClientManager {
   BoundedBillingManager(this._plugin) {
     _current = this;
@@ -74,6 +75,9 @@ class BoundedBillingManager implements BillingClientManager {
   int _watched = 0;
   Timer? _quiet;
 
+  /// What connects again after the last loss, until it was done.
+  void Function()? _open;
+
   /// The plugin leaves with every connection what to do when it is lost, which
   /// is to connect at once. Each of these passes [_lost] first.
   void _watch() {
@@ -87,17 +91,22 @@ class BoundedBillingManager implements BillingClientManager {
 
   void _lost(void Function() connect) {
     _quiet?.cancel();
+    _open = connect;
     if (_losses == _pauses.length) return;
     final pause = _pauses[_losses++];
-    void again() {
-      if (!identical(_current, this)) return;
-      connect();
-      _watch();
-      _quiet = Timer(_held, () => _losses = 0);
-    }
+    if (pause == Duration.zero) return _connectOpen();
+    _quiet = Timer(pause, _connectOpen);
+  }
 
-    if (pause == Duration.zero) return again();
-    _quiet = Timer(pause, again);
+  /// Makes the connection that a loss left open, if there is one.
+  void _connectOpen() {
+    final connect = _open;
+    if (connect == null || !identical(_current, this)) return;
+    _open = null;
+    _quiet?.cancel();
+    connect();
+    _watch();
+    _quiet = Timer(_held, () => _losses = 0);
   }
 
   @override
@@ -105,6 +114,7 @@ class BoundedBillingManager implements BillingClientManager {
     Future<R> Function(BillingClient client) action,
   ) async {
     for (final wait in [..._waits, null]) {
+      _connectOpen();
       // Waits for a connection that is under way, and does not ask again.
       final answer = await _plugin.runWithClientNonRetryable(action);
       final code = _codeOf(answer);
@@ -134,7 +144,10 @@ class BoundedBillingManager implements BillingClientManager {
   @override
   Future<R> runWithClientNonRetryable<R>(
     Future<R> Function(BillingClient client) action,
-  ) => _plugin.runWithClientNonRetryable(action);
+  ) {
+    _connectOpen();
+    return _plugin.runWithClientNonRetryable(action);
+  }
 
   @override
   BillingClient get client =>

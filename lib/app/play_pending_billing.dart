@@ -128,6 +128,11 @@ class PlayPendingBilling implements InAppPurchase {
     return _ask(_play.isAvailable).timeout(_answerLimit);
   }
 
+  Future<void> _find() async {
+    if (!_renews || await isAvailable()) return;
+    throw InAppPurchaseException(source: 'google_play', code: 'not_connected');
+  }
+
   /// The phone's half keeps its own client, and one whose start threw says
   /// "already connecting" for ever: it has to end before a new one can start.
   static Future<void> _endOnPhone() async {
@@ -197,22 +202,23 @@ class PlayPendingBilling implements InAppPurchase {
     return _ask(() => _play.queryProductDetails(identifiers));
   }
 
+  /// The page that offers the plan may have been open for long: a store that
+  /// went away since then is looked for first.
   @override
-  Future<bool> buyNonConsumable({required PurchaseParam purchaseParam}) =>
-      _ask(() => _play.buyNonConsumable(purchaseParam: purchaseParam));
+  Future<bool> buyNonConsumable({required PurchaseParam purchaseParam}) async {
+    await _find();
+    return _ask(() => _play.buyNonConsumable(purchaseParam: purchaseParam));
+  }
 
   @override
-  Future<void> completePurchase(PurchaseDetails purchase) =>
-      _ask(() => _play.completePurchase(purchase));
+  Future<void> completePurchase(PurchaseDetails purchase) async {
+    await _find();
+    await _ask(() => _play.completePurchase(purchase));
+  }
 
   @override
   Future<void> restorePurchases({String? applicationUserName}) async {
-    if (_renews && !await isAvailable()) {
-      throw InAppPurchaseException(
-        source: 'google_play',
-        code: 'not_connected',
-      );
-    }
+    await _find();
     final failed = BoundedBillingManager.failedLists;
     await _ask(
       () => _play.restorePurchases(applicationUserName: applicationUserName),
