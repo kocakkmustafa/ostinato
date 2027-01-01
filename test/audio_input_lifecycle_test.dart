@@ -661,6 +661,40 @@ void main() {
     },
   );
 
+  testWidgets('a microphone that opens slowly is waited for', (tester) async {
+    final startGate = Completer<void>();
+    final channel = _CloseProbeChannel(startGate: startGate.future);
+    final source = AudioInputController(
+      channel: channel,
+      requestMicrophonePermission: () async => PermissionStatus.granted,
+    );
+    final states = <AudioSurfaceState>[];
+    final sub = source.status.listen(states.add);
+    final opening = source.start(sampleRate: 44100);
+    try {
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 5));
+      expect(states.whereType<AudioSetupFailed>(), isEmpty);
+      expect(channel.stopCalls, 0);
+      startGate.complete();
+      await tester.pump();
+      await _settleLifecycleOperation(
+        tester,
+        opening,
+        stage: 'slow-start gate receipt',
+      );
+      expect(states.whereType<AudioCalibrating>(), hasLength(1));
+    } finally {
+      if (!startGate.isCompleted) startGate.complete();
+      await _cleanupLifecycleOperations(tester, {
+        'slow-start gate cleanup receipt': () => opening,
+        'slow-start gate status listener cancel': sub.cancel,
+        'slow-start gate source dispose': source.dispose,
+        'slow-start gate fake channel close': channel._events.close,
+      });
+    }
+  });
+
   test('hung prepare sends a tombstone before any start dispatch', () async {
     final gate = Completer<void>();
     final channel = _CloseProbeChannel(prepareGate: gate.future);

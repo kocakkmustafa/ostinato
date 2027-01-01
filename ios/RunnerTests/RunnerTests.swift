@@ -201,6 +201,26 @@ final class RunnerTests: XCTestCase {
     }
   }
 
+  func testMicrophoneStartIsGivenLongerThanItsClose() {
+    let hardware = FakeCaptureHardware()
+    var delays: [TimeInterval] = []
+    let coordinator = AudioCaptureCoordinator(
+      hardware: hardware,
+      scheduler: { delay, _ in delays.append(delay) },
+      canCapture: { true }
+    )
+    let handler = AudioCaptureStreamer(coordinator: coordinator)
+    listen(handler, id: a)
+    let started = expectation(description: "start answered")
+    start(handler, id: a) { _ in started.fulfill() }
+    wait(for: [started], timeout: 1)
+    XCTAssertEqual(delays, [8])
+    let stopped = expectation(description: "stop answered")
+    stop(handler, id: a) { _ in stopped.fulfill() }
+    wait(for: [stopped], timeout: 1)
+    XCTAssertEqual(delays, [8, 2, 2])
+  }
+
   func testHungStartFencesStopAndLateCompletionRequiresExplicitRetry() {
     let hardware = FakeCaptureHardware()
     let startGate = DispatchSemaphore(value: 0)
@@ -208,7 +228,7 @@ final class RunnerTests: XCTestCase {
     hardware.startEntered = expectation(description: "hardware start entered")
     hardware.stopEntered = expectation(description: "hardware stop after late start")
     let coordinator = AudioCaptureCoordinator(
-      hardware: hardware, deadline: 0.1, canCapture: { true }
+      hardware: hardware, deadline: 0.1, startDeadline: 0.1, canCapture: { true }
     )
     let handler = AudioCaptureStreamer(coordinator: coordinator)
     var events: [Any?] = []
