@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/material.dart';
 import 'package:motion_account/motion_account.dart';
+import 'package:ostinato/app/tuner/tuner_controller.dart';
 import 'package:ostinato/app/audio/audio_capture_channel.dart';
 import 'package:ostinato/app/audio/audio_input_controller.dart';
 import 'package:ostinato/app/audio/audio_route_state.dart';
@@ -693,6 +694,32 @@ void main() {
         'slow-start gate fake channel close': channel._events.close,
       });
     }
+  });
+
+  test('the tuner can be started again after a start that failed', () async {
+    final channel = _CloseProbeChannel()
+      ..failStop = true
+      ..failNextStart = PlatformException(code: 'capture_close_unconfirmed');
+    final source = AudioInputController(
+      channel: channel,
+      requestMicrophonePermission: () async => PermissionStatus.granted,
+    );
+    final tuner = TunerController(source: source);
+    // The screen reads this before the first tap (MicPermissionGate).
+    await source.refreshCloseState();
+    await tuner.start();
+    await pumpEventQueue();
+    expect(tuner.phase, TunerPhase.unavailable);
+    channel.failStop = false;
+    expect(tuner.canStart, isTrue);
+    await tuner.start();
+    await pumpEventQueue();
+    expect(channel.retryCalls, 1);
+    expect(channel.startCalls, 2);
+    expect(channel.running, isTrue);
+    await tuner.stop();
+    tuner.dispose();
+    await source.dispose();
   });
 
   test('hung prepare sends a tombstone before any start dispatch', () async {
@@ -1643,6 +1670,7 @@ final class _CloseProbeChannel
   final _events = StreamController<RawAudioEvent>.broadcast();
   int startCalls = 0, stopCalls = 0, retryCalls = 0;
   bool running = false, failStop = false, stickyNormalStop = false;
+  PlatformException? failNextStart;
   @override
   String? attemptId;
   AudioCaptureCloseState state = const AudioCaptureCloseState.clear();
@@ -1667,6 +1695,9 @@ final class _CloseProbeChannel
   Future<void> start({required int sampleRate}) async {
     startCalls++;
     await startGate;
+    final failure = failNextStart;
+    failNextStart = null;
+    if (failure != null) throw failure;
     running = true;
     state = AudioCaptureCloseState(
       phase: AudioCaptureClosePhase.running,

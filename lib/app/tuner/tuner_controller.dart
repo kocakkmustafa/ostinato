@@ -113,8 +113,18 @@ final class TunerController extends ChangeNotifier {
     return source is! AudioInputController || source.captureGateReady;
   }
 
+  /// A start or a close that got no answer in time: the microphone has to be
+  /// closed once more, on the learner's tap, before it can open again.
+  bool get _canCloseAgain {
+    final source = _source;
+    return source is AudioInputController && source.captureNeedsExplicitRetry;
+  }
+
   bool get canStart =>
-      !_disposed && !_active && !_jobRunning && captureGateReady;
+      !_disposed &&
+      !_active &&
+      !_jobRunning &&
+      (captureGateReady || _canCloseAgain);
 
   void _notify() {
     if (!_disposed) notifyListeners();
@@ -173,6 +183,21 @@ final class TunerController extends ChangeNotifier {
       captureAction?.retire();
       return;
     }
+    final held = _source;
+    if (held is AudioInputController && !captureGateReady) {
+      try {
+        await held.retryClose();
+      } on Object {
+        captureAction?.retire();
+        phase = TunerPhase.unavailable;
+        _notify();
+        return;
+      }
+      if (_disposed || _active) {
+        captureAction?.retire();
+        return;
+      }
+    }
     _clearAll();
     _routeConfirmed = false;
     _active = true;
@@ -208,7 +233,35 @@ final class TunerController extends ChangeNotifier {
     phase = terminal;
     // The native close takes longer than a frame and announces nothing here.
     // [canStart] changes when it ends, so the button is rebuilt then.
-    unawaited(_source.stop().catchError((Object _) {}).whenComplete(_notify));
+    unawaited(
+      _source.stop().catchError((Object _) {}).whenComplete(() {
+        _notify();
+        _readCloseLater();
+      }),
+    );
+  }
+
+  Timer? _closeRead;
+
+  /// The phone may finish closing after it has stopped answering, and says
+  /// nothing then: it is asked again for a short while, so that the button
+  /// comes back by itself.
+  void _readCloseLater([int left = 10]) {
+    final source = _source;
+    _closeRead?.cancel();
+    if (_disposed || source is! AudioInputController || canStart || _active) {
+      return;
+    }
+    if (left == 0) return;
+    _closeRead = Timer(Duration(seconds: left == 10 ? 0 : 1), () async {
+      try {
+        await source.refreshCloseState();
+      } on Object {
+        // Asked again below.
+      }
+      _notify();
+      _readCloseLater(left - 1);
+    });
   }
 
   void _onStatus(AudioSurfaceState status) {
@@ -387,6 +440,7 @@ final class TunerController extends ChangeNotifier {
   @override
   void dispose() {
     if (_disposed) return;
+    _closeRead?.cancel();
     _disposed = true;
     _active = false;
     _clearAll();
