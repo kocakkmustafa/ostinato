@@ -1,5 +1,5 @@
 # Uncomment this line to define a global platform for your project
-# MediaPipe (motion_camera) iOS 14 ister — 13'te pod çözümlemesi kırılıyor.
+# MediaPipe (motion_camera) iOS 15 ister; altında pod çözümlemesi kırılıyor.
 # M-F-263 zeyil-2 (Gravita'nın aştığı duvar), pin M-L-02 sabit.
 platform :ios, '15.0'
 
@@ -37,6 +37,35 @@ target 'Runner' do
   flutter_install_all_ios_pods File.dirname(File.realpath(__FILE__))
   target 'RunnerTests' do
     inherit! :search_paths
+  end
+end
+
+# Google packed the pods of MediaPipe Tasks 0.10.33 with a wrong table of
+# contents: both name `<pod>.a`, the archive holds `<pod>.framework`. Without the
+# right name no header and no module reaches Swift. Only this line of the table is
+# put right, only for this version, and only when the files are as we know them.
+# The library files stay untouched. A new version has to drop or renew this step.
+pre_install do |installer|
+  %w[MediaPipeTasksCommon MediaPipeTasksVision].each do |pod|
+    versions = installer.pod_targets.select { |t| t.pod_name == pod }.map { |t| t.root_spec.version.to_s }.uniq
+    raise "#{pod}: expected 0.10.33, found #{versions}" unless versions == ['0.10.33']
+
+    root = installer.sandbox.pod_dir(pod) + "frameworks/#{pod}.xcframework"
+    table = root + 'Info.plist'
+    plist = Xcodeproj::Plist.read_from_path(table)
+    slices = plist.fetch('AvailableLibraries')
+    raise "#{pod}: unexpected slices" unless slices.length == 2
+
+    slices.each do |slice|
+      folder = root + slice.fetch('LibraryIdentifier')
+      raise "#{pod}: no framework in #{slice['LibraryIdentifier']}" unless (folder + "#{pod}.framework").directory?
+      next if slice['LibraryPath'] == "#{pod}.framework"
+      raise "#{pod}: unexpected table" unless slice['LibraryPath'] == "#{pod}.a" && !(folder + "#{pod}.a").exist?
+
+      slice['LibraryPath'] = "#{pod}.framework"
+      slice.delete('HeadersPath')
+    end
+    Xcodeproj::Plist.write_to_path(plist, table)
   end
 end
 

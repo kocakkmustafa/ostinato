@@ -80,7 +80,8 @@ android {
         applicationId = "com.yulalab.ostinato"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
-        minSdk = flutter.minSdkVersion
+        // 2.0 runs on Android 9 (API 28) and later (OS-14).
+        minSdk = 28
         targetSdk = 37
         versionCode = flutter.versionCode
         versionName = flutter.versionName
@@ -219,7 +220,7 @@ dependencies {
     // their patched versions by a version CONSTRAINT (it only raises the
     // resolved version of a component some dependency already brings in; it
     // adds no dependency of its own and does not touch the pinned MediaPipe
-    // `tasks-vision` 0.10.29, whose POM asks for protobuf-javalite 4.26.1 as a
+    // `tasks-vision` 0.10.35, whose POM asks for protobuf-javalite 4.26.1 as a
     // plain version, not `strictly`).
     constraints {
         implementation("com.google.guava:guava:33.7.2-android") {

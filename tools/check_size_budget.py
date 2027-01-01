@@ -41,12 +41,14 @@ RENEWAL_FIELDS = ("row", "decision", "ticket", "reason", "date",
                   "previous_bytes", "new_bytes", "ci_run", "ci_job")
 DECISION_RE = re.compile(r"^H-\d+$")
 
-# O2-145: the one agreed raise of the native library (practice judge, piano keys, voice drills):
-# row -> (ceiling before, ceiling after). Exactly this step passes, once: when it is on main, the
-# ceiling before is another one. A test locks the table.
+# The agreed raises: row -> (ceiling before, ceiling after). Exactly this step passes, once: when it is
+# on main, the ceiling before is another one. A test locks the table.
+# O2-145: the native library (practice judge, piano keys, voice drills).
+# OS-14: the camera library (MediaPipe Tasks 0.10.35), agreed on 2027-01-01.
 AGREED_RAISES = {
     "android.libostinato_native_arm64": (254203, 374374),
     "ios.ostinato_native_framework": (543498, 744480),
+    "android.pose_camera_stack": (12668833, 13073208),
 }
 
 

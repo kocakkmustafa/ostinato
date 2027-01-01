@@ -28,7 +28,7 @@ Days in UTC+3. "Commits" are without merges; "repairs" are commits whose title s
 
 The app was moved to 16 newer core versions in these weeks (`ref` in `pubspec.yaml`); the parts list is `sbom/ostinato.cdx.json`. Dependabot asks weekly in both repositories. Which of its requests are open today was not read.
 
-**Known to be behind:** `MediaPipeTasksVision` on iOS is 0.10.21 of 2025-02-06; 0.10.35 of 2026-04-27 exists. A new version changes what the camera judge sees, so it needs its own measurement. The camera is closed in this release.
+**Raised 2026-12-31:** `MediaPipeTasksVision` on iOS from 0.10.21 to 0.10.33, `tasks-vision` on Android from 0.10.29 to 0.10.35. Measured on one test picture in six variants with the Python packages of the same versions and the app's own model: the points move by at most 0.0014 of the picture, the lean angle by at most 0.02 degrees. Not measured on a phone. iOS does not take 0.10.35: its files bring a client that sends use statistics. The camera is closed in this release.
 
 ## Security findings in dependencies
 | Date | Finding | What was done |

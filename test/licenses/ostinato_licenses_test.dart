@@ -50,7 +50,7 @@ void main() {
       registerOstinatoLicenses(bundle: _FakeBundle());
       final entries = await _collect();
       final apache = entries.firstWhere(
-        (e) => e.packages.contains('com.google.mediapipe:tasks-vision 0.10.29'),
+        (e) => e.packages.contains('com.google.mediapipe:tasks-vision 0.10.35'),
       );
       final text = apache.paragraphs.map((p) => p.text).join('\n');
       expect(text, contains('Apache License'));
@@ -164,10 +164,7 @@ void main() {
         .join('\n');
     expect(textOf('Eigen'), contains('Mozilla Public License'));
     expect(textOf('Eigen'), contains('https://gitlab.com/libeigen/eigen'));
-    expect(
-      textOf('OpenCV (4.5.3 on iOS, 4.12.0 on Android)'),
-      contains('Apache License'),
-    );
+    expect(textOf('OpenCV 4.13.0'), contains('Apache License'));
     // BSD code inside OpenCV carries its own copyright lines.
     final openCvBsd = textOf(
       'Code inside OpenCV under BSD-style notices '
@@ -176,9 +173,16 @@ void main() {
     expect(openCvBsd, contains('University of California'));
     expect(openCvBsd, contains('Edward Rosten'));
     expect(textOf('XNNPACK'), contains('Copyright 2019 Google LLC'));
+    expect(textOf('ICU 78'), contains('UNICODE LICENSE V3'));
     expect(
-      textOf('libjpeg-turbo 2.1.0'),
-      contains('the work of the Independent JPEG Group'),
+      textOf('utf8_range (part of Protocol Buffers)'),
+      contains('Copyright (c) 2019 Yibo Cai'),
+    );
+    // Pictures reach MediaPipe as raw pixels; the image readers of the older
+    // version left the files with it.
+    expect(
+      entries.expand((e) => e.packages),
+      isNot(contains(matches(r'^(libjpeg|libpng|libwebp)'))),
     );
     expect(textOf('Protocol Buffers (C++)'), contains('Copyright 2008 Google'));
   });

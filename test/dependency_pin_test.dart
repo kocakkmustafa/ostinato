@@ -69,7 +69,10 @@ import 'package:flutter_test/flutter_test.dart';
 // kitaplığını getirmez. `packages/` altında yalnız motion_account değişir:
 // silmeden önce son doğrulama kaydını temizlemenin beş saniyesi yalnız uygulama
 // çalışırken sayılır. Göç koşulu aynen geçerli. Önceki pin 9dfa71b.
-const String _corePin = '2f66ab63afc02f0e97dad8d1fc53cfb7680ce4b5';
+// OS-14: Core main 663af46 (core#150 ve core#151). `packages/` altında yalnız
+// motion_camera değişir (0.4.1): MediaPipe Tasks iOS 0.10.33, Android 0.10.35.
+// Önceki pin 2f66ab6.
+const String _corePin = '663af469c2ea125b2ef1cb37b50062bb560ceb33';
 const String _coreUrl = 'https://github.com/kocakkmustafa/motion-core.git';
 const String _coreVersion = '0.13.0'; // motion_core kilit sürümü
 const String _contentVersion = '0.1.0'; // motion_content kilit sürümü
