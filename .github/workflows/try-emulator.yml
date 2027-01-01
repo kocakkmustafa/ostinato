@@ -17,7 +17,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        setting: [newer-emulator, api36]
+        setting: [today]
         run: [1, 2, 3, 4, 5, 6]
     steps:
       # actions/checkout v7.0.1 (40 karakterlik SHA ile sabitli)
@@ -46,6 +46,7 @@ jobs:
           set -euo pipefail
           sdk="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
           case "${{ matrix.setting }}" in
+            today) ;;
             newer-emulator)
               "$sdk" --channel=3 --install emulator < <(yes) > /dev/null
               ;;
