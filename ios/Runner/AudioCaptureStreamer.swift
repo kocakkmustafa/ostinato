@@ -414,6 +414,9 @@ final class AudioCaptureCoordinator {
   private let worker = DispatchQueue(label: "com.yulalab.ostinato.capture.hardware")
   private let scheduler: CaptureDeadlineScheduler
   private let deadline: TimeInterval
+  /// Opening the microphone can take several seconds, above all right after it
+  /// was allowed; closing it keeps the short `deadline`.
+  private let startDeadline: TimeInterval
   private let canCapture: () -> Bool
   private var phase: CapturePhase = .clear {
     didSet { if oldValue != phase { processArbiter?.captureTransition() } }
@@ -436,6 +439,7 @@ final class AudioCaptureCoordinator {
   init(
     hardware: CaptureHardware,
     deadline: TimeInterval = 2,
+    startDeadline: TimeInterval = 8,
     scheduler: @escaping CaptureDeadlineScheduler = { delay, work in
       DispatchQueue.main.asyncAfter(deadline: .now() + delay, execute: work)
     },
@@ -446,6 +450,7 @@ final class AudioCaptureCoordinator {
   ) {
     self.hardware = hardware
     self.deadline = deadline
+    self.startDeadline = startDeadline
     self.scheduler = scheduler
     self.canCapture = canCapture
     let center = NotificationCenter.default
@@ -563,7 +568,7 @@ final class AudioCaptureCoordinator {
     closeScheduled = false
     let newFence = CaptureFence()
     fence = newFence
-    startReply = CaptureMethodReply(result: result, deadline: deadline,
+    startReply = CaptureMethodReply(result: result, deadline: startDeadline,
                                     scheduler: scheduler) { [weak self] in
       guard let self = self, self.attemptId == id else { return }
       self.uncertain = true

@@ -28,6 +28,8 @@ import 'package:ostinato/app/first_minutes/first_minutes_copy.dart';
 import 'package:ostinato/app/first_minutes/first_three_minutes_screen.dart';
 import 'package:ostinato/app/motion_account_bootstrap.dart';
 import 'package:ostinato/app/ostinato_paid_access.dart';
+import 'package:ostinato/app/piano/piano_tuning_controller.dart';
+import 'package:ostinato/app/piano/piano_tuning_screen.dart';
 import 'package:ostinato/app/practice/loop/practice_loop_screen.dart';
 import 'package:ostinato/app/practice/loop/practice_loop_chrome.dart';
 import 'package:ostinato/app/practice/loop/practice_progress_store.dart';
@@ -48,6 +50,7 @@ import 'package:ostinato/app/voice/voice_copy.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show User;
 
+import 'support/piano_rig.dart';
 import 'support/practice_host.dart';
 
 const _capture = MethodChannel('com.yulalab.ostinato/audio_capture');
@@ -129,6 +132,14 @@ final class _Phone {
   final starts = <String>[];
   String? running;
 
+  /// The next start gets no answer in time and stays held.
+  bool failStart = false;
+
+  /// The attempt that only a retry closes.
+  String? held;
+  int retries = 0;
+  Duration retryTime = Duration.zero;
+
   Map<String, Object?> _state() => {
     'schemaVersion': 1,
     'ownerToken': _token,
@@ -137,7 +148,11 @@ final class _Phone {
     'stateRevision': revision,
     'activeSide': _clip == null ? null : 'output',
     'activeLeaseGeneration': _clip?['leaseGeneration'],
-    'inputPhase': closing ? 'closing' : (running == null ? 'clear' : 'running'),
+    'inputPhase': held != null
+        ? 'releasedAwaitingExplicitRetry'
+        : closing
+        ? 'closing'
+        : (running == null ? 'clear' : 'running'),
     'outputPhase': _clip == null
         ? 'clear'
         : (_clipClosing ? 'closing' : 'playing'),
@@ -145,8 +160,8 @@ final class _Phone {
     'outputReleased': _clip == null,
     'sessionReleased': _clip == null,
     'nativeOperationInFlight': closing || _clipClosing,
-    'requiresExplicitRetry': false,
-    'allClear': running == null && !closing && _clip == null,
+    'requiresExplicitRetry': held != null,
+    'allClear': held == null && running == null && !closing && _clip == null,
   };
 
   Future<Object?> _onArbiter(MethodCall call) async {
@@ -217,11 +232,26 @@ final class _Phone {
         if (!foreground) {
           throw PlatformException(code: 'not_foreground_or_permitted');
         }
+        if (failStart) {
+          failStart = false;
+          held = args['attemptId'] as String;
+          ++revision;
+          throw PlatformException(code: 'capture_close_unconfirmed');
+        }
         running = lastAttempt = args['attemptId'] as String;
         ++revision;
         starts.add('${args['sessionMode'] ?? 'record'}');
         return null;
+      case 'retryStop':
+        ++retries;
+        await Future<void>.delayed(retryTime);
+        held = null;
+        ++revision;
+        return null;
       case 'stop':
+        if (held != null) {
+          throw PlatformException(code: 'capture_close_unconfirmed');
+        }
         if (running != null) {
           ++revision;
           if (contextMovesOnStop) ++context;
@@ -236,6 +266,15 @@ final class _Phone {
         return null;
       case 'closeState':
         await closeRead?.future;
+        if (held != null) {
+          return {
+            'phase': 'releasedAwaitingExplicitRetry',
+            'attemptId': held,
+            'attemptInFlight': false,
+            'resourcesReleased': true,
+            'requiresExplicitRetry': true,
+          };
+        }
         return {
           'phase': running == null ? 'clear' : 'running',
           'attemptId': running,
@@ -655,6 +694,60 @@ void main() {
     // A second tap while the native state is read opens nothing of its own.
     await tester.tap(find.byKey(const Key('tuner-start-stop')));
     await _settle(tester);
+    expect(phone.starts, ['record']);
+  });
+
+  _case('after a start that failed, one tap closes and starts', (tester) async {
+    final phone = await _open(tester, TunerScreen.new);
+    phone.failStart = true;
+    await _tap(tester, 'tuner-start-stop');
+    await _settle(tester);
+    expect(phone.starts, isEmpty);
+    await _settle(tester);
+    expect(phone.retries, 0, reason: 'only a tap closes again');
+    await _tap(tester, 'tuner-start-stop');
+    await _settle(tester);
+    expect(phone.retries, 1);
+    expect(phone.starts, ['record']);
+  });
+
+  _case('a second tap while it closes adds nothing', (tester) async {
+    final phone = await _open(tester, TunerScreen.new);
+    phone
+      ..failStart = true
+      ..retryTime = const Duration(seconds: 2);
+    await _tap(tester, 'tuner-start-stop');
+    await _settle(tester);
+    await _settle(tester);
+    await _tap(tester, 'tuner-start-stop');
+    await tester.pump(const Duration(milliseconds: 100));
+    await tester.tap(find.byKey(const Key('tuner-start-stop')));
+    await _settle(tester);
+    await _settle(tester);
+    expect(phone.retries, 1);
+    expect(phone.starts, ['record']);
+    expect(find.textContaining('could not open'), findsNothing);
+  });
+
+  _case('piano tuning, after a start that failed: one tap closes and starts', (
+    tester,
+  ) async {
+    final phone = await _open(
+      tester,
+      () => PianoTuningScreen(
+        lesson: pianoLesson('pno-s1-m01-06'),
+        controller: PianoTuningController(store: MemorySetupProfileStore()),
+        port: (_) => null,
+      ),
+    );
+    phone.failStart = true;
+    await _tap(tester, 'piano-tuning-start');
+    await _settle(tester);
+    expect(phone.starts, isEmpty);
+    await _settle(tester);
+    await _tap(tester, 'piano-tuning-start');
+    await _settle(tester);
+    expect(phone.retries, 1);
     expect(phone.starts, ['record']);
   });
 

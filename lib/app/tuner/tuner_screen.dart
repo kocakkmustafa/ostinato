@@ -101,13 +101,27 @@ class _TunerScreenState extends State<TunerScreen> {
       _openStart!.cancel();
       return;
     }
-    if (!_controller.canStart) return;
+    // A held microphone is closed only on a tap.
+    if (!_controller.canStart || !_controller.captureGateReady) return;
     _openStart!.cancel();
     unawaited(
       MicPermissionGate.startAfterPermission(
         context,
         (action) => _controller.start(captureAction: action),
       ),
+    );
+  }
+
+  /// A held microphone is closed first: the capture action the gate makes has
+  /// to see the state after the close.
+  Future<void> _tapStart() async {
+    if (!_controller.captureGateReady) {
+      if (!await _controller.closeAgain()) return;
+      if (!mounted || !(ModalRoute.of(context)?.isCurrent ?? true)) return;
+    }
+    await MicPermissionGate.startAfterPermission(
+      context,
+      (action) => _controller.start(captureAction: action),
     );
   }
 
@@ -413,12 +427,7 @@ class _TunerScreenState extends State<TunerScreen> {
                         ? () => unawaited(c.stop())
                         : !c.canStart
                         ? null
-                        : () => unawaited(
-                            MicPermissionGate.startAfterPermission(
-                              context,
-                              (action) => c.start(captureAction: action),
-                            ),
-                          ),
+                        : () => unawaited(_tapStart()),
                     icon: Icon(c.isActive ? Icons.stop : Icons.mic_none),
                     label: Text(
                       _t(c.isActive ? TunerCopy.stop : TunerCopy.start),

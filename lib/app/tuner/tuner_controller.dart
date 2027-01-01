@@ -3,6 +3,8 @@ import 'dart:isolate';
 import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart'
+    show AppLifecycleState, WidgetsBinding, WidgetsBindingObserver;
 import 'package:ostinato_audio/ostinato_audio.dart';
 
 import '../audio/audio_continuity.dart';
@@ -113,8 +115,58 @@ final class TunerController extends ChangeNotifier {
     return source is! AudioInputController || source.captureGateReady;
   }
 
+  /// A start or a close that got no answer in time: the microphone has to be
+  /// closed once more, on the learner's tap, before it can open again.
+  bool get needsCloseAgain {
+    final source = _source;
+    return source is AudioInputController && source.captureNeedsExplicitRetry;
+  }
+
   bool get canStart =>
-      !_disposed && !_active && !_jobRunning && captureGateReady;
+      !_disposed &&
+      !_active &&
+      !_jobRunning &&
+      !_closingAgain &&
+      (captureGateReady || needsCloseAgain);
+
+  bool _closingAgain = false;
+  int _closeAsk = 0;
+
+  /// Closes the held microphone, for a learner's tap and never by itself.
+  /// True when a start may follow: it closed, and nothing stopped the tuner
+  /// meanwhile. [canStart] is false while it runs.
+  Future<bool> closeAgain() async {
+    final source = _source;
+    if (source is! AudioInputController || !canStart || !needsCloseAgain) {
+      return false;
+    }
+    final ask = ++_closeAsk;
+    // Leaving the app ends the waiting start: no microphone on the way back.
+    final leaving = _LeftTheApp(() => ++_closeAsk);
+    WidgetsBinding.instance.addObserver(leaving);
+    _closingAgain = true;
+    _notify();
+    var closed = false;
+    try {
+      await source.retryClose();
+      closed = true;
+    } on Object {
+      phase = TunerPhase.unavailable;
+    }
+    if (!closed) {
+      // What the phone says now, not what it said before the try.
+      try {
+        await source.refreshCloseState();
+      } on Object {
+        // Asked again below.
+      }
+    }
+    WidgetsBinding.instance.removeObserver(leaving);
+    _closingAgain = false;
+    _notify();
+    if (!closed) _readCloseLater();
+    return closed && !_disposed && ask == _closeAsk;
+  }
 
   void _notify() {
     if (!_disposed) notifyListeners();
@@ -169,7 +221,7 @@ final class TunerController extends ChangeNotifier {
   }
 
   Future<void> start({PracticeAudioCaptureAction? captureAction}) async {
-    if (!canStart) {
+    if (!canStart || !captureGateReady) {
       captureAction?.retire();
       return;
     }
@@ -190,6 +242,7 @@ final class TunerController extends ChangeNotifier {
   }
 
   Future<void> stop() async {
+    ++_closeAsk;
     _active = false;
     _clearAll();
     phase = TunerPhase.idle;
@@ -208,7 +261,39 @@ final class TunerController extends ChangeNotifier {
     phase = terminal;
     // The native close takes longer than a frame and announces nothing here.
     // [canStart] changes when it ends, so the button is rebuilt then.
-    unawaited(_source.stop().catchError((Object _) {}).whenComplete(_notify));
+    unawaited(
+      _source.stop().catchError((Object _) {}).whenComplete(() {
+        _notify();
+        _readCloseLater();
+      }),
+    );
+  }
+
+  Timer? _closeRead;
+
+  /// The phone may finish closing after it has stopped answering, and says
+  /// nothing then: it is asked again for a short while, so that the button
+  /// comes back by itself.
+  void _readCloseLater([int left = 10]) {
+    final source = _source;
+    _closeRead?.cancel();
+    if (_disposed ||
+        source is! AudioInputController ||
+        canStart ||
+        _active ||
+        _closingAgain) {
+      return;
+    }
+    if (left == 0) return;
+    _closeRead = Timer(Duration(seconds: left == 10 ? 0 : 1), () async {
+      try {
+        await source.refreshCloseState();
+      } on Object {
+        // Asked again below.
+      }
+      _notify();
+      _readCloseLater(left - 1);
+    });
   }
 
   void _onStatus(AudioSurfaceState status) {
@@ -387,6 +472,7 @@ final class TunerController extends ChangeNotifier {
   @override
   void dispose() {
     if (_disposed) return;
+    _closeRead?.cancel();
     _disposed = true;
     _active = false;
     _clearAll();
@@ -411,3 +497,18 @@ Future<TunerAnalysis> _analyzeOffMain(
     roomFloorDb: roomFloorDb,
   ),
 );
+
+final class _LeftTheApp with WidgetsBindingObserver {
+  _LeftTheApp(this.left);
+
+  final void Function() left;
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.hidden ||
+        state == AppLifecycleState.paused ||
+        state == AppLifecycleState.detached) {
+      left();
+    }
+  }
+}
