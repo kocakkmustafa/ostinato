@@ -28,6 +28,8 @@ import 'package:ostinato/app/first_minutes/first_minutes_copy.dart';
 import 'package:ostinato/app/first_minutes/first_three_minutes_screen.dart';
 import 'package:ostinato/app/motion_account_bootstrap.dart';
 import 'package:ostinato/app/ostinato_paid_access.dart';
+import 'package:ostinato/app/piano/piano_tuning_controller.dart';
+import 'package:ostinato/app/piano/piano_tuning_screen.dart';
 import 'package:ostinato/app/practice/loop/practice_loop_screen.dart';
 import 'package:ostinato/app/practice/loop/practice_loop_chrome.dart';
 import 'package:ostinato/app/practice/loop/practice_progress_store.dart';
@@ -48,6 +50,7 @@ import 'package:ostinato/app/voice/voice_copy.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show User;
 
+import 'support/piano_rig.dart';
 import 'support/practice_host.dart';
 
 const _capture = MethodChannel('com.yulalab.ostinato/audio_capture');
@@ -724,6 +727,28 @@ void main() {
     expect(phone.retries, 1);
     expect(phone.starts, ['record']);
     expect(find.textContaining('could not open'), findsNothing);
+  });
+
+  _case('piano tuning, after a start that failed: one tap closes and starts', (
+    tester,
+  ) async {
+    final phone = await _open(
+      tester,
+      () => PianoTuningScreen(
+        lesson: pianoLesson('pno-s1-m01-06'),
+        controller: PianoTuningController(store: MemorySetupProfileStore()),
+        port: (_) => null,
+      ),
+    );
+    phone.failStart = true;
+    await _tap(tester, 'piano-tuning-start');
+    await _settle(tester);
+    expect(phone.starts, isEmpty);
+    await _settle(tester);
+    await _tap(tester, 'piano-tuning-start');
+    await _settle(tester);
+    expect(phone.retries, 1);
+    expect(phone.starts, ['record']);
   });
 
   _case('a real loss of foreground still closes it and never restarts '

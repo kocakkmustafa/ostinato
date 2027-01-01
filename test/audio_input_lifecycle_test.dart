@@ -754,6 +754,78 @@ void main() {
     await source.dispose();
   });
 
+  test('leaving the app while it closes ends the start', () async {
+    final gate = Completer<void>();
+    final channel = _CloseProbeChannel()
+      ..failStop = true
+      ..retryGate = gate.future
+      ..failNextStart = PlatformException(code: 'capture_close_unconfirmed');
+    final source = AudioInputController(
+      channel: channel,
+      requestMicrophonePermission: () async => PermissionStatus.granted,
+    );
+    final tuner = TunerController(source: source);
+    await source.refreshCloseState();
+    await tuner.start();
+    await pumpEventQueue();
+    channel.failStop = false;
+    final closing = tuner.closeAgain();
+    await pumpEventQueue();
+    final binding = TestWidgetsFlutterBinding.instance;
+    binding.handleAppLifecycleStateChanged(AppLifecycleState.hidden);
+    binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    gate.complete();
+    expect(await closing, isFalse);
+    expect(channel.startCalls, 1);
+    tuner.dispose();
+    await source.dispose();
+  });
+
+  test('after a close that failed the button still comes back', () async {
+    final gate = Completer<void>();
+    final channel = _CloseProbeChannel()
+      ..failStop = true
+      ..retryGate = gate.future
+      ..failNextStart = PlatformException(code: 'capture_close_unconfirmed');
+    final source = AudioInputController(
+      channel: channel,
+      requestMicrophonePermission: () async => PermissionStatus.granted,
+    );
+    final tuner = TunerController(source: source);
+    await source.refreshCloseState();
+    await tuner.start();
+    await pumpEventQueue();
+    final closing = tuner.closeAgain();
+    await pumpEventQueue();
+    // The phone is still at it when the close gives up.
+    channel.state = const AudioCaptureCloseState(
+      phase: AudioCaptureClosePhase.unconfirmedInFlight,
+      attemptId: 'test-attempt',
+      attemptInFlight: true,
+      resourcesReleased: false,
+      requiresExplicitRetry: true,
+    );
+    gate.completeError(PlatformException(code: 'capture_close_unconfirmed'));
+    expect(await closing, isFalse);
+    await pumpEventQueue();
+    expect(tuner.canStart, isFalse);
+    channel.state = const AudioCaptureCloseState(
+      phase: AudioCaptureClosePhase.releasedAwaitingExplicitRetry,
+      attemptId: 'test-attempt',
+      attemptInFlight: false,
+      resourcesReleased: true,
+      requiresExplicitRetry: true,
+    );
+    await Future<void>.delayed(const Duration(milliseconds: 1500));
+    expect(tuner.canStart, isTrue);
+    channel
+      ..failStop = false
+      ..retryGate = null;
+    expect(await tuner.closeAgain(), isTrue);
+    tuner.dispose();
+    await source.dispose();
+  });
+
   testWidgets('opening the tuner does not close a held microphone', (
     tester,
   ) async {

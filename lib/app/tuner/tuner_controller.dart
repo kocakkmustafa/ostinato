@@ -3,6 +3,8 @@ import 'dart:isolate';
 import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart'
+    show AppLifecycleState, WidgetsBinding, WidgetsBindingObserver;
 import 'package:ostinato_audio/ostinato_audio.dart';
 
 import '../audio/audio_continuity.dart';
@@ -139,6 +141,9 @@ final class TunerController extends ChangeNotifier {
       return false;
     }
     final ask = ++_closeAsk;
+    // Leaving the app ends the waiting start: no microphone on the way back.
+    final leaving = _LeftTheApp(() => ++_closeAsk);
+    WidgetsBinding.instance.addObserver(leaving);
     _closingAgain = true;
     _notify();
     var closed = false;
@@ -148,8 +153,18 @@ final class TunerController extends ChangeNotifier {
     } on Object {
       phase = TunerPhase.unavailable;
     }
+    if (!closed) {
+      // What the phone says now, not what it said before the try.
+      try {
+        await source.refreshCloseState();
+      } on Object {
+        // Asked again below.
+      }
+    }
+    WidgetsBinding.instance.removeObserver(leaving);
     _closingAgain = false;
     _notify();
+    if (!closed) _readCloseLater();
     return closed && !_disposed && ask == _closeAsk;
   }
 
@@ -482,3 +497,18 @@ Future<TunerAnalysis> _analyzeOffMain(
     roomFloorDb: roomFloorDb,
   ),
 );
+
+final class _LeftTheApp with WidgetsBindingObserver {
+  _LeftTheApp(this.left);
+
+  final void Function() left;
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.hidden ||
+        state == AppLifecycleState.paused ||
+        state == AppLifecycleState.detached) {
+      left();
+    }
+  }
+}
