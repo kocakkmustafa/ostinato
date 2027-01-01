@@ -1,0 +1,7 @@
+Ostinato 2.0 trae más para practicar.
+
+• La pantalla de inicio ahora se abre en tu lección de guitarra. Toca "Reproducir" para empezar.
+• Más lecciones en el curso de guitarra y en el de entrenamiento auditivo.
+• Más lecciones gratis: el nivel 1 de cada curso es más largo.
+• El entrenamiento auditivo ahora enumera los ejercicios que se te hicieron difíciles, con un botón "Practicar de nuevo".
+• En Ajustes hay una fila nueva, "Ayuda y comentarios", que abre la página de soporte.

@@ -1,0 +1,1 @@
+accordatore,tablatura,accordi,lezioni,tempo,principianti,acustica,elettrica,scale,orecchio
