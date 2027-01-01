@@ -43,8 +43,11 @@ jobs:
           set -euo pipefail
           root="$(dirname "$(dirname "$(command -v flutter)")")"
           git -C "$root" fetch --no-tags origin 292da3afca481531561bf8a228cd774a354e1e40
-          git -C "$root" checkout --force 292da3afca481531561bf8a228cd774a354e1e40
-          flutter --version
+          # On a branch called master the SDK takes the engine built for this commit; detached, it would
+          # keep the engine of where the old release forked off.
+          git -C "$root" checkout --force -B master 292da3afca481531561bf8a228cd774a354e1e40
+          flutter --version | tee "$RUNNER_TEMP/flutter-version.txt"
+          grep -q "revision 292da3a" "$RUNNER_TEMP/flutter-version.txt"
 
       # Not --enforce-lockfile: this SDK pins other versions of its own packages.
       - run: flutter pub get
