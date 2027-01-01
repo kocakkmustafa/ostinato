@@ -88,7 +88,8 @@ void main() {
   ]) {
     test('Android: the log says how an emulator ended that $how', () async {
       android(downloadFails: 0);
-      tool('sdk/emulator/emulator', 'echo started\n$end');
+      // No core of the made-up emulator in the checkout.
+      tool('sdk/emulator/emulator', 'ulimit -c 0\necho started\n$end');
       final r = await start(['android', 'screen']);
       expect(r.exitCode, 0, reason: said(r));
       final log = File('${root.path}/emulator.log');
