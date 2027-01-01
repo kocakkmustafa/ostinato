@@ -130,10 +130,11 @@ class Android:
                     return None
                 node = by_text.get("allow")
             else:
-                node = (
-                    by_text.get("don’t allow")
-                    or by_text.get("don't allow")
-                    or by_text.get("cancel")
+                # A node without children counts as false: no `or` here.
+                node = next(
+                    (by_text[w] for w in ("don’t allow", "don't allow", "cancel")
+                     if w in by_text),
+                    None,
                 )
             if node is not None:
                 self.tap(node)

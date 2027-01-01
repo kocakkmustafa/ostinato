@@ -52,6 +52,9 @@ final class TapperUITests: XCTestCase {
                         .first(where: { $0.exists && $0.isEnabled }) {
                         button.tap()
                         said = "health sheet"
+                        // After a refusal Health says where to change it.
+                        let ok = app.buttons["OK"].firstMatch
+                        if !allow && ok.waitForExistence(timeout: 5) { ok.tap() }
                     }
                 }
             }
