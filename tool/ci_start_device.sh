@@ -17,7 +17,9 @@ boot_android() {
   # Not a pipe: `yes` ends with SIGPIPE, which pipefail counts as a failure.
   "$tools_bin/sdkmanager" --install "platform-tools" "emulator" "$image" > /dev/null < <(yes) || return 1
   echo no | "$tools_bin/avdmanager" create avd --force --name "$name" --package "$image" --device pixel_6 || return 1
-  nohup "$ANDROID_HOME/emulator/emulator" -avd "$name" -port 5554 -no-window -no-audio -no-boot-anim \
+  # The shell stays as the parent: how a lost emulator ended is only known to it.
+  nohup bash -c '"$@"; code=$?; echo "$(date -u +%H:%M:%S) emulator process ended with code $code (above 128: signal number + 128)"' \
+    emulator-parent "$ANDROID_HOME/emulator/emulator" -avd "$name" -port 5554 -no-window -no-audio -no-boot-anim \
     -no-snapshot -gpu swiftshader_indirect -memory 4096 -cores 4 -camera-back none -camera-front none > "$RUNNER_TEMP/emulator.log" 2>&1 &
   local adb="$ANDROID_HOME/platform-tools/adb"
   timeout 300 "$adb" -s emulator-5554 wait-for-device || return 1

@@ -81,6 +81,27 @@ void main() {
     expect(File('${root.path}/downloads').readAsStringSync().trim(), '2');
   });
 
+  for (final (how, end, code) in [
+    ('crashes', r'kill -SEGV $$', 139),
+    ('is killed', r'kill -KILL $$', 137),
+    ('stops by itself', 'exit 0', 0),
+  ]) {
+    test('Android: the log says how an emulator ended that $how', () async {
+      android(downloadFails: 0);
+      tool('sdk/emulator/emulator', 'echo started\n$end');
+      final r = await start(['android', 'screen']);
+      expect(r.exitCode, 0, reason: said(r));
+      final log = File('${root.path}/emulator.log');
+      // The emulator runs in the background: wait for its last line.
+      for (var i = 0; i < 200; i++) {
+        if (log.readAsStringSync().contains('ended with code')) break;
+        await Future<void>.delayed(const Duration(milliseconds: 50));
+      }
+      expect(log.readAsStringSync(), contains('started'));
+      expect(log.readAsStringSync(), contains('ended with code $code '));
+    });
+  }
+
   test('iPhone: does not come up once, started again', () async {
     iphone(bootFails: 1);
     final r = await start(['ios']);
