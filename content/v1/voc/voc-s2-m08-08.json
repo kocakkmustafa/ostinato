@@ -23,8 +23,8 @@
       "tr": "Önceki dersteki p'ini hedefle. Perde çizgisinde boşluklar varsa daha fazla hava değil, biraz daha ses ekle."
     },
     {
-      "en": "The microphone checks the pitch. Whether the tone is clear or breathy, you judge by ear.",
-      "tr": "Mikrofon perdeyi denetler. Sesin net mi hışırtılı mı olduğuna kulağınla sen karar verirsin."
+      "en": "The app checks the pitch of the notes it can measure. Whether the tone is clear or breathy, you judge by ear.",
+      "tr": "Uygulama ölçebildiği notaların perdesini denetler. Sesin net mi hışırtılı mı olduğuna kulağınla sen karar verirsin."
     }
   ],
   "referenceAudio": {

@@ -10,8 +10,8 @@
   },
   "explanation": [
     {
-      "en": "In this module you sing one part of two. When you sing your part alone, the app checks it with the phone's own microphone. While a drone or another voice plays, the microphone stays off: listen and compare by ear. Headphones are fine then, at a low volume.",
-      "tr": "Bu modülde iki partiden birini söylersin. Partini tek başına söylerken uygulama onu telefonun kendi mikrofonuyla denetler. Bir dron ya da başka bir ses çalarken mikrofon kapalı kalır: dinle ve kulağınla karşılaştır. O sırada düşük seste kulaklık kullanabilirsin."
+      "en": "In this module you sing one part of two. When you sing your part alone, the app checks the notes it can measure, with the phone's own microphone. While a drone or another voice plays, the microphone stays off: listen and compare by ear. Headphones are fine then, at a low volume.",
+      "tr": "Bu modülde iki partiden birini söylersin. Partini tek başına söylerken uygulama ölçebildiği notaları telefonun kendi mikrofonuyla denetler. Bir dron ya da başka bir ses çalarken mikrofon kapalı kalır: dinle ve kulağınla karşılaştır. O sırada düşük seste kulaklık kullanabilirsin."
     },
     {
       "en": "A drone is one note that keeps sounding. Here it is do, in your personal key.",
@@ -48,8 +48,8 @@
       "A5"
     ],
     "task": {
-      "en": "First listen, then sing do, mi and sol alone on 'la', about two seconds each, and rest. Do this 4 times; the app checks them. Then start the drone, listen for a few seconds, and sing the same notes over it 4 times, comparing by ear. The app picks do from your comfortable range. Sing in your own octave.",
-      "tr": "Önce dinle, sonra do, mi ve sol'ü tek başına 'la' ile, her birini yaklaşık iki saniye söyle ve dinlen. Bunu 4 kez yap; uygulama onları denetler. Sonra dronu başlat, birkaç saniye dinle ve aynı notaları onun üstünde 4 kez söyleyip kulağınla karşılaştır. Uygulama do'yu rahat menzilinden seçer. Kendi oktavında söyle."
+      "en": "First listen, then sing do, mi and sol alone on 'la', about two seconds each, and rest. Do this 4 times; the app checks the notes it can measure. Then start the drone, listen for a few seconds, and sing the same notes over it 4 times, comparing by ear. The app picks do from your comfortable range. Sing in your own octave.",
+      "tr": "Önce dinle, sonra do, mi ve sol'ü tek başına 'la' ile, her birini yaklaşık iki saniye söyle ve dinlen. Bunu 4 kez yap; uygulama ölçebildiği notaları denetler. Sonra dronu başlat, birkaç saniye dinle ve aynı notaları onun üstünde 4 kez söyleyip kulağınla karşılaştır. Uygulama do'yu rahat menzilinden seçer. Kendi oktavında söyle."
     },
     "sequence": "1:h 3:h 5:h hr | ×4",
     "pass": {

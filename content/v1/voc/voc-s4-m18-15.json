@@ -10,8 +10,8 @@
   },
   "explanation": [
     {
-      "en": "In this module you sing one part of two. When you sing your part alone, the app checks it with the phone's own microphone. While a drone or another voice plays, the microphone stays off: listen and compare by ear. Headphones are fine then, at a low volume.",
-      "tr": "Bu modülde iki partiden birini söylersin. Partini tek başına söylerken uygulama onu telefonun kendi mikrofonuyla denetler. Bir dron ya da başka bir ses çalarken mikrofon kapalı kalır: dinle ve kulağınla karşılaştır. O sırada düşük seste kulaklık kullanabilirsin."
+      "en": "In this module you sing one part of two. When you sing your part alone, the app checks the notes it can measure, with the phone's own microphone. While a drone or another voice plays, the microphone stays off: listen and compare by ear. Headphones are fine then, at a low volume.",
+      "tr": "Bu modülde iki partiden birini söylersin. Partini tek başına söylerken uygulama ölçebildiği notaları telefonun kendi mikrofonuyla denetler. Bir dron ya da başka bir ses çalarken mikrofon kapalı kalır: dinle ve kulağınla karşılaştır. O sırada düşük seste kulaklık kullanabilirsin."
     },
     {
       "en": "Inside a chord, a note in tune makes the chord sound smooth and still. A note slightly off makes the chord shimmer or wobble.",
@@ -49,8 +49,8 @@
       "A5"
     ],
     "task": {
-      "en": "First sing the four thirds alone on 'oo', about 4 seconds each, with a rest between them: mi, la, ti, mi; the app checks them. Then, when a chord sounds, hold its third for about 4 seconds: mi over I, la over IV, ti over V, mi over I. Fine-tune until it blends. Then tick the checklist. Sing in your own octave.",
-      "tr": "Önce dört üçlüyü tek başına 'u' ile, her birini yaklaşık 4 saniye, aralarında dinlenerek söyle: mi, la, si, mi; uygulama onları denetler. Sonra bir akor çalınca üçlüsünü yaklaşık 4 saniye tut: I üstünde mi, IV üstünde la, V üstünde si, I üstünde mi. Kaynaşana kadar ince ayar yap. Sonra kontrol listesini işaretle. Kendi oktavında söyle."
+      "en": "First sing the four thirds alone on 'oo', about 4 seconds each, with a rest between them: mi, la, ti, mi; the app checks the notes it can measure. Then, when a chord sounds, hold its third for about 4 seconds: mi over I, la over IV, ti over V, mi over I. Fine-tune until it blends. Then tick the checklist. Sing in your own octave.",
+      "tr": "Önce dört üçlüyü tek başına 'u' ile, her birini yaklaşık 4 saniye, aralarında dinlenerek söyle: mi, la, si, mi; uygulama ölçebildiği notaları denetler. Sonra bir akor çalınca üçlüsünü yaklaşık 4 saniye tut: I üstünde mi, IV üstünde la, V üstünde si, I üstünde mi. Kaynaşana kadar ince ayar yap. Sonra kontrol listesini işaretle. Kendi oktavında söyle."
     },
     "sequence": "3:w | wr | 6:w | wr | 7,:w | wr | 3:w",
     "pass": {

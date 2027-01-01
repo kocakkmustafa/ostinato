@@ -33,7 +33,8 @@ Written on 2026-12-23 from app main `a9064d32` and read again the same day on
 `3b91ede1` (version 2.0.0; app main `cb134ffc` with O2-095, O2-096, O2-143, O2-145
 and O2-146). Read again on 2026-12-25 on `f42d1dae`, sentence by sentence against
 the code: one sentence changed (MICROPHONE names the one bar that comes back on a
-later day, O2-079), the others hold. Every older version of this note is void. The note of 1.0.3 is separate and stands on
+later day, O2-079), the others hold. Changed on 2026-12-31 for the open singing course (ABOUT, WITHOUT AN
+ACCOUNT, MICROPHONE), with the lines and the cut of `docs/openings/review-note.md`. Every older version of this note is void. The note of 1.0.3 is separate and stands on
 `release/1.0.3`. Draft: nothing is entered in App Store Connect. The steps were
 read in the code; nobody has walked them with a finished store package on a phone.
 
@@ -41,8 +42,8 @@ Before it is entered:
 
 - **Limit.** Apple allows 4,000 **bytes** in the Notes field
   ([Platform version information](https://developer.apple.com/help/app-store-connect/reference/platform-version-information/)).
-  This text has 3,956 with the placeholder line below and 3,921 without it, so
-  the real line may have up to 78 bytes.
+  This text has 3,925 with the placeholder line below and 3,890 without it, so
+  the real line may have up to 109 bytes.
 - **Demo account: the founder's step.** The line `[DEMO ACCOUNT LINE - founder only]`
   holds the place. Only the founder decides whether an account is given, and
   enters it in App Store Connect. No name and no password in this repository.
@@ -64,17 +65,16 @@ part of the note and promise nothing:
 | MICROPHONE | crash reports, without sound (`ostinatoCrashReportSenderConfigured`) | O2-098 |
 | WITHOUT AN ACCOUNT | the four usage events of a signed-in adult (`ostinatoUsageEventsAvailable`) | O2-131 |
 | ABOUT, BLUETOOTH | piano and the music keyboard by cable and Bluetooth (`ostinatoMidiKeyboardAvailable`, `ostinatoMidiBluetoothAvailable`) | O2-161 to O2-167 |
-| ABOUT | singing course | O2-154 to O2-158 |
 
 ```text
 ABOUT
-Ostinato teaches guitar and ear training, in 14 languages. Guitar: 269 lessons and 5 level tests. Ear training: 69 lessons and 2 level tests.
+Ostinato teaches guitar, ear training and voice, in 14 languages. Lessons and level tests: guitar 269 and 5, ear training 69 and 2, voice 236 and 4. The singing and humming tasks are for people aged 18 or older.
 
 FIRST START
 Tap "Start", then "Skip" on "How do you want to start?". The home screen shows a microphone lesson with "Play", a "Tools" shelf and three main buttons: "Another practice", "My path" and "Setup".
 
 WITHOUT AN ACCOUNT
-Free without signing in: the tuner, level 1 of the guitar course (49 lessons and a test) and level 1 of ear training (33 lessons and a test). Modules open one after another.
+Free without signing in: the tuner and level 1 of each course (guitar 49 lessons and a test, ear training 33, voice 39). Modules open one after another.
 Ear lessons with singing ask 'Are you 18 or older?' if the account does not tell the age; without a yes they run without singing.
 
 MEMBERSHIP PAGE (two ways, no sign-in needed)
@@ -87,7 +87,7 @@ Home > "Setup" > "Account": sign in, or create an account with e-mail and passwo
 [DEMO ACCOUNT LINE - founder only]
 
 MICROPHONE
-It is used by the tuner, measured lessons, the one bar of them that comes back on a later day, the clapping parts of the ear training level tests, the microphone setup and the note observation tool ("Another practice" > "Guitar · Courses"). It starts only after a tap, and iOS asks for permission first. On the start page, "Clap lessons with the microphone" can ask for this permission in advance; it does not listen there. Sound is processed on the device and not sent. Nothing is recorded, unless the user turns on "Listen to my own recording" in Settings. That is off by default; when it is on, the last practice run (at most 3 minutes of it) is kept on the device and deleted at the next run, on leaving the lesson or the app or, after an unexpected close, when the app next opens. Leaving the screen or the app stops the microphone. Without permission, self-check lessons still work.
+It is used by the tuner, measured lessons, the one bar of them that comes back on a later day, the clapping parts of the ear training level tests, the microphone setup and the note observation tool ("Another practice" > "Guitar · Courses"). It starts only after a tap, and iOS asks for permission first. Sound is processed on the device and not sent. The singing tasks are not recorded. Playing is not recorded, unless the user turns on "Listen to my own recording" in Settings. That is off by default; when it is on, the last practice run (at most 3 minutes of it) is kept on the device and deleted at the next run, on leaving the lesson or the app or, after an unexpected close, when the app next opens. Leaving the screen or the app stops the microphone. Without permission, self-check lessons still work.
 No instrument needed: Home > "Another practice" > "Ear training" > under "Level 1", in "Module 1" (already open), tap "Clap with the metronome" > "Start". Allow the microphone if asked, and clap with the click.
 
 CAMERA

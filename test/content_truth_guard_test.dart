@@ -23,9 +23,18 @@ import 'package:ostinato/app/test_flow/test_flow_store.dart';
 
 typedef Raw = Map<String, Object?>;
 
-const _courses = ['gtr', 'ear'];
+const _courses = ['gtr', 'ear', 'voc'];
 
-/// The seven level tests (five guitar, two ear).
+/// The level tests of the voice course. Their parts run on the voice screens
+/// (`VoiceTestPart`, `test/voice_parts_test.dart`), not as `sections`.
+const _voiceTests = {
+  'voc-s1-test',
+  'voc-s2-test',
+  'voc-s3-test',
+  'voc-s4-test',
+};
+
+/// The seven level tests with their own part flow (five guitar, two ear).
 const _tests = {
   'gtr-s1-test',
   'gtr-s2-test',
@@ -36,7 +45,7 @@ const _tests = {
   'ear-s2-test',
 };
 
-/// The four required gates that are not an `M!` checkpoint, each with why.
+/// The five required gates that are not an `M!` checkpoint, each with why.
 /// `hasCheckpoint`: the unit owns an `M!` lesson that is not its gate (true)
 /// or none at all (false). Guard of the gate itself:
 /// test/module_gate_checkpoint_test.dart.
@@ -56,6 +65,10 @@ const Map<String, ({String reason, bool hasCheckpoint})> _exceptions = {
   'ear-s2-m07-05': (
     reason: 'ear module 2.7 has no M! lesson',
     hasCheckpoint: false,
+  ),
+  'voc-s1-m01-09': (
+    reason: 'voice module 1: its only M! lesson (08) is before the warm-up',
+    hasCheckpoint: true,
   ),
 };
 
@@ -84,6 +97,15 @@ const Map<String, int> _labelTable = {
   'ear mic->screen': 14,
   'ear mic->flow': 3,
   'ear screen->screen': 40,
+  // Here "mic" is the practice loop of guitar and ear. The voice lessons have
+  // their own screens and judge, which compares only some notes
+  // (`voiceProven`, `test/voice_not_measured_test.dart`), so none counts as measured.
+  'voc mic->self': 193,
+  'voc mic->held': 24,
+  'voc mic->screen': 7,
+  'voc screen->screen': 12,
+  'voc camera->self': 1,
+  'voc self->self': 3,
 };
 
 const _pyIds = r'''
@@ -92,7 +114,7 @@ spec = importlib.util.spec_from_file_location('cp', 'tool/count_practicable.py')
 cp = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(cp)
 ids = []
-for c in ('gtr', 'ear'):
+for c in ('gtr', 'ear', 'voc'):
     for f in sorted(pathlib.Path('content/v1', c).glob('*.json')):
         d = json.loads(f.read_text('utf-8'))
         if cp.is_practicable(d):
@@ -545,7 +567,8 @@ void main() {
   };
 
   group('path and id', () {
-    test('345 files: file counts equal the generated lesson counts', () {
+    const allTests = {..._tests, ..._voiceTests};
+    test('585 files: file counts equal the generated lesson counts', () {
       final gen =
           (jsonDecode(
                     File(
@@ -558,11 +581,11 @@ void main() {
         final mine = files.keys.where((p) => p.contains('/$c/')).length;
         expect(mine, gen[c]['lessons'] + gen[c]['tests'], reason: c);
       }
-      expect(files.length, 345);
+      expect(files.length, 585);
     });
 
-    test('every id equals its path, shape, markers, the seven tests', () {
-      expect(_pathViolations(files, _tests), isEmpty);
+    test('every id equals its path, shape, markers, the level tests', () {
+      expect(_pathViolations(files, allTests), isEmpty);
     });
 
     test('prerequisites exist and never loop', () {
@@ -576,22 +599,25 @@ void main() {
       final a = copy()
         ..['content/v1/gtr/gtr-s1-m01-01.json']!['id'] = 'gtr-s1-m01-02';
       expect(
-        _pathViolations(a, _tests).join('\n'),
+        _pathViolations(a, allTests).join('\n'),
         contains('differs from the file name'),
       );
-      expect(_pathViolations(a, _tests).join('\n'), contains('duplicate id'));
+      expect(_pathViolations(a, allTests).join('\n'), contains('duplicate id'));
       final b = copy();
       b['content/v1/ear/ear-s1-m01-01.json'] = {
         ...b['content/v1/gtr/gtr-s1-m01-01.json']!,
       };
       expect(
-        _pathViolations(b, _tests).join('\n'),
+        _pathViolations(b, allTests).join('\n'),
         contains('wrong course folder'),
       );
       final c = copy()
         ..['content/v1/gtr/gtr-s1-m01-01.json']!['expertPending'] = false;
-      expect(_pathViolations(c, _tests).join('\n'), contains('expertPending'));
-      expect(_pathViolations(files, {..._tests, 'gtr-s9-test'}), isNotEmpty);
+      expect(
+        _pathViolations(c, allTests).join('\n'),
+        contains('expertPending'),
+      );
+      expect(_pathViolations(files, {...allTests, 'gtr-s9-test'}), isNotEmpty);
       final d = copy()
         ..['content/v1/gtr/gtr-s1-m01-01.json']!['prerequisites'] = [
           'gtr-s1-m01-02',
@@ -609,7 +635,7 @@ void main() {
   });
 
   group('schema', () {
-    test('all 345 files decode through the strict v1 rules', () {
+    test('all 585 files decode through the strict v1 rules', () {
       expect(_schemaViolations(files), isEmpty);
     });
 
@@ -630,7 +656,7 @@ void main() {
   });
 
   group('true measurement label', () {
-    test('124 of 345 are practicable; Dart and the Python port agree', () {
+    test('124 of 585 are practicable; Dart and the Python port agree', () {
       expect(practicable, hasLength(124));
       expect(lessons.where(V1PracticeCatalog.isPracticable), hasLength(124));
       expect(_labelViolations(lessons, practicable), isEmpty);
@@ -736,7 +762,13 @@ void main() {
     });
 
     test('no lesson without sections describes part-by-part behaviour', () {
-      expect(_partWordingViolations(files), isEmpty);
+      // The voice lessons do run part by part, on the voice screens.
+      final here = {
+        for (final e in files.entries)
+          if (!e.key.contains('/voc/')) e.key: e.value,
+      };
+      expect(here, hasLength(345));
+      expect(_partWordingViolations(here), isEmpty);
     });
 
     test('the two S4 tracks do not lock each other', () {
@@ -1008,27 +1040,26 @@ void main() {
     );
   });
 
-  group('the four module-gate exceptions', () {
-    test(
-      'exactly gtr-s1-m01-08, ear-s1-m04-08, ear-s2-m05-06, ear-s2-m07-05',
-      () {
-        expect(_exceptions.keys.toSet(), {
-          'gtr-s1-m01-08',
-          'ear-s1-m04-08',
-          'ear-s2-m05-06',
-          'ear-s2-m07-05',
-        });
-        for (final c in _courses) {
-          expect(
-            _exceptionViolations(catalogs[c]!, _exceptions),
-            isEmpty,
-            reason: c,
-          );
-        }
-      },
-    );
+  group('the five module-gate exceptions', () {
+    test('exactly gtr-s1-m01-08, ear-s1-m04-08, ear-s2-m05-06, ear-s2-m07-05, '
+        'voc-s1-m01-09', () {
+      expect(_exceptions.keys.toSet(), {
+        'gtr-s1-m01-08',
+        'ear-s1-m04-08',
+        'ear-s2-m05-06',
+        'ear-s2-m07-05',
+        'voc-s1-m01-09',
+      });
+      for (final c in _courses) {
+        expect(
+          _exceptionViolations(catalogs[c]!, _exceptions),
+          isEmpty,
+          reason: c,
+        );
+      }
+    });
 
-    test('bites: a fifth, a missing one, a wrong reason', () {
+    test('bites: a sixth, a missing one, a wrong reason', () {
       final ear = catalogs['ear']!;
       final fewer = {..._exceptions}..remove('ear-s2-m07-05');
       expect(

@@ -2450,7 +2450,8 @@
 "0389d3bcfee6f695":"Una línea nueva de ocho compases. Escúchala y luego cántala con “la”.",
 "b27fae0e54c2aa89":"Una línea nueva de ocho compases con carreras, con “a”. Empieza despacio; con un tempo más lento también puedes aprobar.",
 "7744535dcd2527b7":"Una línea nueva de ocho compases, cantada con “la”. Canta p suave y f un poco más fuerte; tú juzgas el volumen de oído.",
-"822ff3dc6bd9fd96":"Una línea nueva de ocho compases con ligaduras, puntos y acentos, con “la”. Tú los juzgas de oído; la app compara las notas.",
+"3e9645deebe5a66a":"Una línea nueva de ocho compases con ligaduras, puntos y acentos, con “la”. Tú los juzgas de oído; la app compara las notas que puede medir.",
+"d7307febb2db47c7":"La app solo puede medir algunas notas cantadas, sobre todo las graves. No mide cuándo empiezas una nota. Cuando no puede medir, la pantalla lo dice y tú marcas la nota.",
 "9c9788471ccb147b":"Escucha cada melodía de dos compases y luego cántala de vuelta con “la”. Con 2 de 3 apruebas.",
 "9efc9d0cfc7bca82":"Escucha el ejemplo y luego canta la pieza con “la” a su tempo.",
 "38454a6bd8fcc9d1":"Canta una vuelta de doce compases inventada por ti, solo con estas notas. Es una autoevaluación: la app no juzga tus notas. Al final, toca “Terminé”.",
@@ -2874,6 +2875,13 @@
 "067405da3205b5ca":"Marcadas por ti: {v0} de {v1}. Es lo que tú declaras, no una medición.",
 "55ee2e38d90bd840":"Marca las notas que cantaste bien. La parte se guarda cuando haya suficientes marcadas.",
 "d4bb933dcbb5528e":"Hecha según lo que tú declaraste y guardada",
-"4a479f9be51c7ac8":"Todas las partes están hechas."
+"4a479f9be51c7ac8":"Todas las partes están hechas.",
+"11799fc38a7c6548":"Si una parte no se superó, repite el punto de control de su módulo y luego vuelve a hacer solo esa parte.",
+"12167cd71c530f06":"La prueba tiene cuatro partes. Cada parte debe superarse por separado; las partes superadas se conservan, así que solo repites el resto.",
+"1c60c46214e6e264":"La prueba tiene cinco partes. Cada parte debe superarse por separado; las partes superadas se conservan, así que solo repites el resto.",
+"63d51da39b5c387e":"La cámara pide permiso cuando empieza esta lección. La imagen se procesa en tu teléfono.",
+"64b07fe1eb646f2b":"Punto de control de repertorio",
+"abeee459a2d99d81":"Punto de control de escalas",
+"b318a01d4db9ef3f":"Tu propio ciclo de práctica"
 }
 }

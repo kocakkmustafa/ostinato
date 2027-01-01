@@ -153,7 +153,7 @@ File `lib/app/ostinato_release_policy.dart` at this main. A "device-day define" 
 | Flag | Line | Value | What it gates |
 |---|---|---|---|
 | `ostinatoPaidFeaturesAvailable` | 6 | `true` | Subscriptions: account page, paid-access gate, membership page, purchase listener |
-| `ostinatoOpenInstruments` | 14 | `{'guitar'}` | Which instrument courses open; voice and piano show a "coming soon" page |
+| `ostinatoOpenInstruments` | 14 | `{'guitar', 'voice'}` | Which instrument courses open; the piano has no entry |
 | `ostinatoEarTrainingOpen` | 21 | `true` | Ear-training course |
 | `ostinatoListenTryFixRepeatOpen` | 31 | `false` | Listen, try, fix, repeat loop in the practice result; opens only when the phone measurement passes both main cells (`docs/device-day/verdict/OST-009-VERDICT.md`), never on the computer runs |
 | `ostinatoTeenPurchasePolicy` | 39 | `storeFamilyControls` | 13-17 accounts waiting for consent see offers; the store family controls decide the purchase |

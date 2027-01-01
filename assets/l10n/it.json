@@ -2450,7 +2450,8 @@
 "0389d3bcfee6f695":"Una nuova linea di otto battute. Ascoltala, poi cantala su “la”.",
 "b27fae0e54c2aa89":"Una nuova linea di otto battute con volate, su “ah”. Inizia lentamente; anche con un tempo più lento puoi superare la parte.",
 "7744535dcd2527b7":"Una nuova linea di otto battute, cantata su “la”. Canta p piano e f un po' più forte; il volume lo giudichi tu a orecchio.",
-"822ff3dc6bd9fd96":"Una nuova linea di otto battute con legature, punti e accenti, su “la”. Questi li giudichi tu a orecchio; l'app confronta le note.",
+"3e9645deebe5a66a":"Una nuova linea di otto battute con legature, punti e accenti, su “la”. Questi li giudichi tu a orecchio; l'app confronta le note che può misurare.",
+"d7307febb2db47c7":"L'app può misurare solo alcune note cantate, soprattutto quelle gravi. Non misura quando inizi una nota. Quando non può misurare, lo schermo lo dice e segni tu la nota.",
 "9c9788471ccb147b":"Ascolta ogni melodia di due battute, poi ricantala su “la”. Per superare la parte bastano 2 su 3.",
 "9efc9d0cfc7bca82":"Ascolta l'esempio, poi canta il brano su “la” al suo tempo.",
 "38454a6bd8fcc9d1":"Canta un chorus di dodici battute inventato da te, solo con queste note. È un'autoverifica: l'app non giudica le tue note. Alla fine tocca “Ho finito”.",
@@ -2874,6 +2875,13 @@
 "067405da3205b5ca":"Segnate da te: {v0} su {v1}. È una tua dichiarazione, non una misurazione.",
 "55ee2e38d90bd840":"Segna le note che hai cantato bene. La parte viene salvata quando ne hai segnate abbastanza.",
 "d4bb933dcbb5528e":"Fatta secondo la tua dichiarazione e salvata",
-"4a479f9be51c7ac8":"Tutte le parti sono fatte."
+"4a479f9be51c7ac8":"Tutte le parti sono fatte.",
+"11799fc38a7c6548":"Per una parte non superata, rifai il suo punto di controllo del modulo, poi riprova solo quella parte.",
+"12167cd71c530f06":"Il test ha quattro parti. Ogni parte deve essere superata separatamente; le parti superate vengono conservate, così rifai solo il resto.",
+"1c60c46214e6e264":"Il test ha cinque parti. Ogni parte va superata separatamente; le parti superate vengono conservate, quindi rifai solo le altre.",
+"63d51da39b5c387e":"La fotocamera chiede l'autorizzazione quando inizia questa lezione. L'immagine viene elaborata sul tuo telefono.",
+"64b07fe1eb646f2b":"Punto di controllo sul repertorio",
+"abeee459a2d99d81":"Punto di controllo sulle scale",
+"b318a01d4db9ef3f":"Il tuo ciclo di pratica"
 }
 }

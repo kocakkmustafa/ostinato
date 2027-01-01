@@ -110,7 +110,7 @@ void main() {
         await tester.pumpAndSettle();
         String t(UiCopy c) => language == 'tr' ? c.$2 : c.$1;
         expect(find.text(t(V1HomeCopy.welcomeTitle)), findsOneWidget);
-        expect(find.text(t(V1HomeCopy.welcomeBody)), findsOneWidget);
+        expect(find.text(t(V1HomeCopy.welcomeBodyMore)), findsOneWidget);
         // OST-016 PR-2: no lesson count, no voice/piano in the welcome body.
         expect(find.textContaining('690'), findsNothing);
         // v1 submission (2026-11-02): only the Ostinato plans are sold.
@@ -127,7 +127,7 @@ void main() {
         expect(find.textContaining('puanlamaz'), findsNothing);
         // YENİ-20: tek perde; veri ve sağlık beyanları aynı ekranda.
         expect(find.text(t(V1HomeCopy.cameraBody)), findsOneWidget);
-        expect(find.text(t(V1HomeCopy.micBody)), findsOneWidget);
+        expect(find.text(t(V1HomeCopy.micBodyVoice)), findsOneWidget);
         // Store review 2026-11-02 (screen 03): the card must not promise
         // account sync. One text for sync off and on (O2-091).
         expect(find.text(t(V1HomeCopy.progressBody)), findsOneWidget);
@@ -146,7 +146,10 @@ void main() {
         // Store review 2026-11-02: the microphone card describes measured
         // practice as it is (share of notes heard as correct; permission at
         // the first measurement), not "no accuracy score / only after Start".
-        expect(find.textContaining(t(SettingsCopy.micBody)), findsOneWidget);
+        expect(
+          find.textContaining(t(SettingsCopy.micBodyVoice)),
+          findsOneWidget,
+        );
         expect(find.textContaining('accuracy or mastery score'), findsNothing);
         expect(find.textContaining('only after you press Start'), findsNothing);
         // Founder decision 2026-11-02: one device-accuracy sentence replaces

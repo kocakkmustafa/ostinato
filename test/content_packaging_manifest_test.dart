@@ -12,6 +12,7 @@ import '../tool/build_guitar_integrity_manifest.dart' as generator;
 
 const _gtr = 'content/v1/gtr';
 const _ear = 'content/v1/ear';
+const _voc = 'content/v1/voc';
 
 Future<Directory> _root({bool pubspec = true}) async {
   final root = await Directory.systemTemp.createTemp('ostinato-packaging-');
@@ -22,13 +23,13 @@ Future<Directory> _root({bool pubspec = true}) async {
   await _write(root, '$_gtr/g1.json', '{"g":1}\n');
   await _write(root, '$_gtr/g2.json', '{"g":2}\n');
   await _write(root, '$_ear/e1.json', '{"e":1}\n');
+  await _write(root, '$_voc/v1.json', '{"v":1}\n');
   await _write(root, 'content/v1/pno/p1.json', '{"p":1}\n'); // paketsiz
-  await _write(root, 'content/v1/voc/v1.json', '{"v":1}\n'); // paketsiz
   if (pubspec) {
     await _write(
       root,
       'pubspec.yaml',
-      'flutter:\n  assets:\n    - assets/l10n/\n    - $_gtr/\n    - $_ear/\n    - assets/motion_content/manifest.json\n',
+      'flutter:\n  assets:\n    - assets/l10n/\n    - $_gtr/\n    - $_ear/\n    - $_voc/\n    - assets/motion_content/manifest.json\n',
     );
   }
   return root;
@@ -49,9 +50,12 @@ Future<List<String>> _manifestPaths(Directory root) async {
 }
 
 void main() {
-  test('packaged directories are exactly gtr and ear, in reviewed order', () {
-    expect(generator.packagedContentDirectories, <String>[_gtr, _ear]);
-  });
+  test(
+    'packaged directories are exactly gtr, ear and voc, in reviewed order',
+    () {
+      expect(generator.packagedContentDirectories, <String>[_gtr, _ear, _voc]);
+    },
+  );
 
   test(
     'every packaged content/v1 file is a manifest member (real tree)',
@@ -65,14 +69,14 @@ void main() {
         for (final asset in manifest['assets'] as List) asset['path'] as String,
       };
       final onDisk = <String>{
-        for (final dir in <String>[_gtr, _ear])
+        for (final dir in <String>[_gtr, _ear, _voc])
           for (final entity in Directory(dir).listSync())
             if (entity is File && !entity.path.endsWith('.DS_Store'))
               entity.path.replaceAll('\\', '/'),
       };
       final courses = generator.courseIntegrityAssets.values.toSet();
       final packaged = members.difference(courses);
-      expect(onDisk, isNotEmpty, reason: 'gtr + ear paketlenen dosyalar');
+      expect(onDisk, isNotEmpty, reason: 'gtr + ear + voc paketlenen dosyalar');
       // Küme eşitliği (sayı sabiti yok: içerik değişince yalnız manifest
       // tazelenir): diskte olup manifestte olmayan da, manifestte olup
       // diskten silinen de kırmızıdır.
@@ -87,12 +91,9 @@ void main() {
         reason: 'diskte olmayan dosya manifestte kalmış',
       );
       expect(
-        members.where(
-          (p) =>
-              p.startsWith('content/v1/pno') || p.startsWith('content/v1/voc'),
-        ),
+        members.where((p) => p.startsWith('content/v1/pno')),
         isEmpty,
-        reason: 'paketsiz pno/voc manifestte olmamalı',
+        reason: 'paketsiz pno manifestte olmamalı',
       );
     },
   );
@@ -112,11 +113,13 @@ void main() {
       '$_ear/e1.json',
       '$_gtr/g1.json',
       '$_gtr/g2.json',
+      '$_voc/v1.json',
     ]);
     expect(packaged.map((a) => a['id']).toSet(), <String>{
       'pkg.content.v1.ear.e1.json',
       'pkg.content.v1.gtr.g1.json',
       'pkg.content.v1.gtr.g2.json',
+      'pkg.content.v1.voc.v1.json',
     });
   });
 
@@ -131,7 +134,7 @@ void main() {
     final paths = await _manifestPaths(root);
     expect(paths.where((p) => p.contains('/sub/')), isEmpty);
     expect(paths.where((p) => p.contains('.DS_Store')), isEmpty);
-    expect(paths.length, 1 + 3); // 1 yazılı kurs (gitar) + 3 paketli dosya
+    expect(paths.length, 1 + 4); // 1 yazılı kurs (gitar) + 4 paketli dosya
   });
 
   test(
@@ -171,7 +174,7 @@ void main() {
         await _write(
           root,
           'pubspec.yaml',
-          'flutter:\n  assets:\n    - $_gtr/\n    - $_ear/\n$line\n',
+          'flutter:\n  assets:\n    - $_gtr/\n    - $_ear/\n    - $_voc/\n$line\n',
         );
         final problems = await generator.pubspecContentProblems(root);
         expect(
@@ -188,13 +191,13 @@ void main() {
     await _write(
       root,
       'pubspec.yaml',
-      'flutter:\n  assets:\n    # content/v1/pno/ is not packaged\n    - $_gtr/\n    - $_ear/\n',
+      'flutter:\n  assets:\n    # content/v1/pno/ is not packaged\n    - $_gtr/\n    - $_ear/\n    - $_voc/\n',
     );
     expect(await generator.pubspecContentProblems(root), isEmpty);
   });
 
   test(
-    'fixture: gtr and ear files are members, unpackaged pno/voc are not',
+    'fixture: gtr, ear and voc files are members, unpackaged pno is not',
     () async {
       final root = await _root();
       final paths = await _manifestPaths(root);
@@ -204,13 +207,11 @@ void main() {
           '$_gtr/g1.json',
           '$_gtr/g2.json',
           '$_ear/e1.json',
+          '$_voc/v1.json',
         ]),
       );
-      expect(
-        paths.where((p) => p.contains('/pno/') || p.contains('/voc/')),
-        isEmpty,
-      );
-      expect(paths.length, 1 + 3); // 1 yazılı kurs (gitar) + 3 paketli dosya
+      expect(paths.where((p) => p.contains('/pno/')), isEmpty);
+      expect(paths.length, 1 + 4); // 1 yazılı kurs (gitar) + 4 paketli dosya
     },
   );
 
@@ -258,7 +259,7 @@ void main() {
       await _write(
         root,
         'pubspec.yaml',
-        'flutter:\n  assets:\n    - $_gtr/\n    - $_ear/\n    - content/v1/new/\n',
+        'flutter:\n  assets:\n    - $_gtr/\n    - $_ear/\n    - $_voc/\n    - content/v1/new/\n',
       );
       final problems = await generator.pubspecContentProblems(root);
       expect(problems.join('\n'), contains('content/v1/new/'));

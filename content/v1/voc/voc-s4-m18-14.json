@@ -10,8 +10,8 @@
   },
   "explanation": [
     {
-      "en": "In this module you sing one part of two. When you sing your part alone, the app checks it with the phone's own microphone. While a drone or another voice plays, the microphone stays off: listen and compare by ear. Headphones are fine then, at a low volume.",
-      "tr": "Bu modülde iki partiden birini söylersin. Partini tek başına söylerken uygulama onu telefonun kendi mikrofonuyla denetler. Bir dron ya da başka bir ses çalarken mikrofon kapalı kalır: dinle ve kulağınla karşılaştır. O sırada düşük seste kulaklık kullanabilirsin."
+      "en": "In this module you sing one part of two. When you sing your part alone, the app checks the notes it can measure, with the phone's own microphone. While a drone or another voice plays, the microphone stays off: listen and compare by ear. Headphones are fine then, at a low volume.",
+      "tr": "Bu modülde iki partiden birini söylersin. Partini tek başına söylerken uygulama ölçebildiği notaları telefonun kendi mikrofonuyla denetler. Bir dron ya da başka bir ses çalarken mikrofon kapalı kalır: dinle ve kulağınla karşılaştır. O sırada düşük seste kulaklık kullanabilirsin."
     },
     {
       "en": "A chord is three notes stacked in thirds: the root, the third and the fifth. The root names the chord.",
@@ -48,8 +48,8 @@
       "A5"
     ],
     "task": {
-      "en": "First sing the root, third and fifth of all 8 chords alone on 'la', about two seconds each, with a rest after each chord; the app checks them. Then sing them while the app plays the chords: when a chord starts, sing its three notes, then rest until the next chord starts. Compare by ear. Sing in your own octave.",
-      "tr": "Önce 8 akorun hepsinin kökünü, üçlüsünü ve beşlisini tek başına 'la' ile, her birini yaklaşık iki saniye söyle ve her akordan sonra dinlen; uygulama onları denetler. Sonra onları uygulama akorları çalarken söyle: bir akor başlayınca üç notasını söyle, sonra bir sonraki akor başlayana kadar dinlen. Kulağınla karşılaştır. Kendi oktavında söyle."
+      "en": "First sing the root, third and fifth of all 8 chords alone on 'la', about two seconds each, with a rest after each chord; the app checks the notes it can measure. Then sing them while the app plays the chords: when a chord starts, sing its three notes, then rest until the next chord starts. Compare by ear. Sing in your own octave.",
+      "tr": "Önce 8 akorun hepsinin kökünü, üçlüsünü ve beşlisini tek başına 'la' ile, her birini yaklaşık iki saniye söyle ve her akordan sonra dinlen; uygulama ölçebildiği notaları denetler. Sonra onları uygulama akorları çalarken söyle: bir akor başlayınca üç notasını söyle, sonra bir sonraki akor başlayana kadar dinlen. Kulağınla karşılaştır. Kendi oktavında söyle."
     },
     "sequence": "1:h 3:h 5:h hr | 4,:h 6,:h 1:h hr | 5,:h 7,:h 2:h hr | 1:h 3:h 5:h hr | 6,:h 1:h 3:h hr | 4,:h 6,:h 1:h hr | 5,:h 7,:h 2:h hr | 1:h 3:h 5:h hr",
     "pass": {

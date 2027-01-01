@@ -2450,7 +2450,8 @@
 "0389d3bcfee6f695":"Uma nova linha de oito compassos. Ouça-a e depois cante-a com “la”.",
 "b27fae0e54c2aa89":"Uma nova linha de oito compassos com corridas, em “a”. Comece devagar; um andamento mais lento também é aprovado.",
 "7744535dcd2527b7":"Uma nova linha de oito compassos, cantada com “la”. Cante p suave e f um pouco mais forte; você avalia o volume de ouvido.",
-"822ff3dc6bd9fd96":"Uma nova linha de oito compassos com ligaduras, pontos e acentos, com “la”. Você avalia isso de ouvido; o app compara as notas.",
+"3e9645deebe5a66a":"Uma nova linha de oito compassos com ligaduras, pontos e acentos, com “la”. Você avalia isso de ouvido; o app compara as notas que consegue medir.",
+"d7307febb2db47c7":"O app só consegue medir algumas notas cantadas, principalmente as graves. Ele não mede quando você começa uma nota. Quando não consegue medir, a tela avisa e você mesmo marca a nota.",
 "9c9788471ccb147b":"Ouça cada melodia de dois compassos e depois cante-a de volta com “la”. Para passar, 2 de 3.",
 "9efc9d0cfc7bca82":"Ouça o exemplo e depois cante a peça com “la” no andamento dela.",
 "38454a6bd8fcc9d1":"Cante uma volta de doze compassos criada por você, só com estas notas. É uma autoavaliação: o app não julga as suas notas. No final, toque em “Terminei”.",
@@ -2874,6 +2875,13 @@
 "067405da3205b5ca":"Marcadas por você: {v0} de {v1}. Isto é uma declaração sua, não uma medição.",
 "55ee2e38d90bd840":"Marque as notas que você cantou bem. A parte é guardada quando houver marcas suficientes.",
 "d4bb933dcbb5528e":"Concluída por declaração sua e guardada",
-"4a479f9be51c7ac8":"Todas as partes estão concluídas."
+"4a479f9be51c7ac8":"Todas as partes estão concluídas.",
+"11799fc38a7c6548":"Para uma parte que não foi aprovada, refaça o ponto de controle do módulo e depois refaça só essa parte.",
+"12167cd71c530f06":"O teste tem quatro partes. Cada parte precisa ser aprovada separadamente; as partes aprovadas são mantidas, então você refaz só o resto.",
+"1c60c46214e6e264":"O teste tem cinco partes. Cada parte precisa ser aprovada por si só; as partes aprovadas ficam guardadas, então você refaz só as outras.",
+"63d51da39b5c387e":"A câmera pede permissão quando esta aula começa. A imagem é processada no seu celular.",
+"64b07fe1eb646f2b":"Ponto de controle de repertório",
+"abeee459a2d99d81":"Ponto de controle das escalas",
+"b318a01d4db9ef3f":"Seu próprio ciclo de prática"
 }
 }

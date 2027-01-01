@@ -144,6 +144,24 @@ final class AppTranslations {
   /// lazily when a course opens; null for fixtures that never open one.
   final Map<String, Object>? courseMessages;
 
+  /// The package carries the first signs of an id (`tool/l10n_compact`), the
+  /// files of the repository the whole one: both are found.
+  static const _packedIdLength = 12;
+  static String _packed(String id) => id.substring(0, _packedIdLength);
+  static Object? _find(Map<String, Object>? messages, String id) =>
+      messages?[id] ?? messages?[_packed(id)];
+
+  /// The ids with a contract of their own, by their packed form. Every plural
+  /// has a placeholder (`test/l10n_packed_catalog_test.dart`).
+  static final Map<String, String> _contractIds = {
+    for (final id in appMessagePlaceholders.keys) _packed(id): id,
+  };
+  static Iterable<MapEntry<String, dynamic>> _wholeIds(
+    Map<String, dynamic> messages,
+  ) => messages.entries.map(
+    (e) => MapEntry(_contractIds[e.key] ?? e.key, e.value),
+  );
+
   factory AppTranslations.fromJson(Locale locale, Object? value) {
     if (value is! Map<String, dynamic> ||
         value['schemaVersion'] != 1 ||
@@ -152,7 +170,7 @@ final class AppTranslations {
       throw const FormatException('Invalid app translation catalog');
     }
     final messages = <String, Object>{};
-    for (final entry in (value['messages'] as Map<String, dynamic>).entries) {
+    for (final entry in _wholeIds(value['messages'])) {
       final message = entry.value;
       if (message is String &&
           message.trim().isNotEmpty &&
@@ -195,7 +213,7 @@ final class AppTranslations {
   }) {
     final tag = canonicalLanguageTag(locale);
     final id = appMessageId(english, turkish);
-    final translated = messages[id] ?? courseMessages?[id];
+    final translated = _find(messages, id) ?? _find(courseMessages, id);
     var template = tag == 'tr' ? turkish : english;
     if (pluralCount == 1) {
       template =
@@ -277,7 +295,7 @@ final class AppTranslationsDelegate
   /// Courses with a packaged language file (`assets/l10n/<tag>.<course>.json`).
   /// Written by hand: the DSP layer reaches this file, so it must not read the
   /// release policy. `openings_test` is red while an opened course is missing.
-  static const shippedCourseCatalogs = {'gtr', 'ear'};
+  static const shippedCourseCatalogs = {'gtr', 'ear', 'voc'};
 
   /// More courses with words in the package. Only the entry file of the desk's
   /// trial build hands them in, before the app starts; no build flag is read
@@ -291,7 +309,7 @@ final class AppTranslationsDelegate
   /// (and for any loaded later). A missing or damaged file never throws: the
   /// course text falls back to the source language like a missing id.
   static Future<void> ensureCourse(String course, {AssetBundle? bundle}) {
-    // voc/pno files are 2.1 source: never packaged, never requested.
+    // The files of a closed course (pno) are not packaged and not requested.
     if (!shippedCourseCatalogs.contains(course)) return Future.value();
     final assets = bundle ?? rootBundle;
     final state = _stateOf(assets);
@@ -350,7 +368,7 @@ final class AppTranslationsDelegate
         final overlay = state.overlays[tag] ??= <String, Object>{};
         final value = AppTranslations(base.locale, base.messages, overlay);
         // Shipped courses load with their language: no screen path depends on
-        // a run-time ensureCourse call (voc/pno are never packaged).
+        // a run-time ensureCourse call (a closed course is not packaged).
         // A language whose main catalog failed stays on source text, no more reads.
         if (base.messages.isNotEmpty) {
           for (final course in {

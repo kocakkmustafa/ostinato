@@ -21,12 +21,12 @@ def ids(course):
 
 
 class CourseSplit(unittest.TestCase):
-    def test_main_catalog_has_no_voc_pno_only_lesson_ids(self):
-        shipped = ids('gtr') | ids('ear')
+    def test_main_catalog_has_no_pno_only_lesson_ids(self):
+        shipped = ids('gtr') | ids('ear') | ids('voc')
         table, _ = bmi.parse(bmi.TABLE.read_text('utf-8'))
         # ids another run-time source spells out (e.g. 'The bass clef') stay in the main catalog
-        only = (ids('voc') | ids('pno')) - shipped - split.runtime_used_ids(table)
-        self.assertGreater(len(only), 5000)
+        only = ids('pno') - shipped - split.runtime_used_ids(table)
+        self.assertGreater(len(only), 2000)  # not an empty check
         for tag in SPLIT:
             main = json.loads((ROOT / 'assets/l10n' / f'{tag}.json').read_text('utf-8'))['messages']
             self.assertEqual(only & main.keys(), set(), tag)
@@ -36,21 +36,21 @@ class CourseSplit(unittest.TestCase):
                            capture_output=True, text=True)
         self.assertEqual(r.returncode, 0, r.stderr)
 
-    def test_voc_pno_files_exist_but_are_not_in_pubspec(self):
+    def test_pno_files_exist_but_are_not_in_pubspec(self):
         pub = (ROOT / 'pubspec.yaml').read_text('utf-8')
         paths = re.findall(r'^\s+- path: (assets/l10n/\S+)$', pub, re.M)
         for c in ('voc', 'pno'):
             self.assertTrue((ROOT / 'assets/l10n' / f'de.{c}.json').exists())
-            self.assertEqual([p for p in paths if f'.{c}.' in p], [])
+        self.assertEqual([p for p in paths if '.pno.' in p], [])
         for t in ('en', 'tr'):  # whole catalogs: no course files at all
             for c in ('gtr', 'ear', 'voc', 'pno'):
                 self.assertFalse((ROOT / 'assets/l10n' / f'{t}.{c}.json').exists(), (t, c))
         # no directory entry: every packaged l10n file is counted one by one
         self.assertFalse([p for p in paths if p.endswith('/')], paths)
         want = {f'assets/l10n/{t}.json' for t in TAGS} | {
-            f'assets/l10n/{t}{s}.json' for t in SPLIT for s in ('.gtr', '.ear')}
+            f'assets/l10n/{t}{s}.json' for t in SPLIT for s in ('.gtr', '.ear', '.voc')}
         self.assertEqual(set(paths), want)
-        self.assertEqual(len(paths), 38)
+        self.assertEqual(len(paths), 50)
         for p in paths:
             self.assertRegex(p, r'^assets/l10n/[^/]+\.json$')  # the flat path .gitleaks.toml covers
 
@@ -83,7 +83,7 @@ class CourseSplit(unittest.TestCase):
 
     def test_course_files_have_no_untranslated_values(self):
         terms = set(json.loads((ROOT / 'test/fixtures/l10n_course_terms.v1.json').read_text('utf-8'))['terms'])
-        for course in ('gtr', 'ear'):  # shipped in 2.0; voc/pno are 2.1 source, gated when they ship
+        for course in ('gtr', 'ear', 'voc'):  # shipped in 2.0; pno is gated when it ships
             en = json.loads((ROOT / 'assets/l10n/en.json').read_text('utf-8'))['messages']
             for tag in SPLIT:
                 msgs = json.loads((ROOT / 'assets/l10n' / f'{tag}.{course}.json').read_text('utf-8'))['messages']
