@@ -125,6 +125,7 @@ Future<void> _lesson(Journey j, PermissionHost host, bool allow) async {
   expect((await Permission.microphone.status).isGranted, allow);
   if (allow) {
     expect(off, findsNothing);
+    await host.picture('lesson-running');
     await j.tap(stop, 'stop');
     await j.settle(40);
   }
@@ -143,6 +144,7 @@ Future<void> _mirror(Journey j, PermissionHost host, bool allow) async {
   );
   expect((await Permission.camera.status).isGranted, allow);
   if (!allow) expect(preview, findsNothing);
+  await host.picture('mirror-page-${allow ? 'allow' : 'deny'}');
   await j.tap(find.byKey(const Key('mirror-hold-back')), 'back');
   await j.settle(20);
   expect(find.byType(StageHomeScreen), findsOneWidget);
@@ -167,6 +169,7 @@ Future<void> _posture(Journey j, PermissionHost host, bool allow) async {
   );
   await j.settle(40);
   expect((await Permission.camera.status).isGranted, allow);
+  await host.picture('posture-page-${allow ? 'allow' : 'deny'}');
   await j.tap(find.byKey(const Key('camera-hold-back')), 'back');
   await j.settle(20);
   expect(find.byType(StageHomeScreen), findsOneWidget);

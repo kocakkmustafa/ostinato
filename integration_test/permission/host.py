@@ -227,6 +227,9 @@ class Ios:
 
     def answer(self, word):
         """The tapper taps; this hands it the word and reads what it did."""
+        if self.tapper.poll() is not None:
+            print((self.out / "tapper.log").read_text()[-6000:])
+            raise SystemExit("::error::the tapper ended while a window was expected")
         done = self.bridge / "answered"
         if done.exists():
             text = done.read_text().strip()

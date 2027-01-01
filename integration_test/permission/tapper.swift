@@ -5,6 +5,8 @@ import XCTest
 // writes its words into <TAPPER_DIR>/answered and removes the request.
 final class TapperUITests: XCTestCase {
     func testAnswerPermissionWindows() throws {
+        // One stale query must not end the tapper for the cases that follow.
+        continueAfterFailure = true
         let environment = ProcessInfo.processInfo.environment
         let directory = try XCTUnwrap(environment["TAPPER_DIR"])
         let app = XCUIApplication(bundleIdentifier: try XCTUnwrap(environment["TAPPER_APP"]))
@@ -31,10 +33,11 @@ final class TapperUITests: XCTestCase {
                 let labels = allow
                     ? ["Allow", "Allow While Using App", "Allow Full Access", "OK", "Continue"]
                     : ["Don’t Allow", "Don't Allow", "Cancel"]
-                let words = alert.staticTexts.allElementsBoundByIndex.map(\.label).joined(separator: " ")
                 if let button = labels.map({ alert.buttons[$0] }).first(where: { $0.exists }) {
+                    // Read the words before the tap: the alert is gone after it.
+                    let words = "alert: " + alert.label
                     button.tap()
-                    said = "alert: " + alert.label + " " + words
+                    said = words
                 }
             } else {
                 // The Health sheet is no alert: switches on top, then a button.
