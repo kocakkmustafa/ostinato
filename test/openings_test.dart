@@ -82,6 +82,22 @@ void main() {
       );
     });
 
+    test('every reset answer names all that a closed voice course leaves', () {
+      // The reset deletes the bar that comes back and the age answer whatever
+      // else is open. The voice variants have their own list.
+      for (final MapEntry(key: tag, value: texts) in openings.texts.entries) {
+        final byVariant = texts['faq-15-reset']!;
+        for (final MapEntry(key: variant, value: text) in byVariant.entries) {
+          if (variant.contains('voice')) continue;
+          expect(
+            text,
+            startsWith(byVariant['closed']!),
+            reason: '$tag $variant',
+          );
+        }
+      }
+    });
+
     test('every language has every variant of every text', () {
       for (final MapEntry(key: tag, value: texts) in openings.texts.entries) {
         for (final MapEntry(key: slot, value: byVariant) in texts.entries) {

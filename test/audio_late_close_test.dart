@@ -55,6 +55,16 @@ final class _Record implements AccountResourceDrainRegistration {
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }
 
+/// Waits for what is awaited, not for a time: a stalled machine takes longer.
+/// A thing that never comes runs into the test's own time limit.
+Future<void> _until(bool Function() done) async {
+  while (!done()) {
+    await _pause(10);
+  }
+}
+
+bool _settled(_Record record) => record.done || record.error != null;
+
 /// A root owner whose first fence meets a close that native still works on.
 ({
   _Registry registry,
@@ -103,32 +113,45 @@ _lateOwner() {
 }
 
 void main() {
+  test('the made-up port answers for one moment', () async {
+    var closing = true, clear = true;
+    final port = FakePracticeAudioPort()..closingInFlight = () => closing;
+    port.clear = () async => clear;
+    final reading = port.readAllAudioState();
+    // The close ends and its release fails while the reply is on its way.
+    closing = false;
+    clear = false;
+    final state = await reading;
+    expect(state.allClear, isFalse);
+    expect(state.inputPhase, 'closing');
+  });
+
   test('the drain of a late close waits and then succeeds', () async {
     final it = _lateOwner();
-    await _pause(100);
-    expect(it.lease.closingLate, isTrue);
+    await _until(() => it.lease.closingLate);
     final record = it.registry.records.single;
+    await _pause(100);
     expect(record.done, isFalse);
     expect(record.error, isNull, reason: 'the close is only late');
     it.finish(true);
-    await _pause(100);
+    await _until(() => _settled(record));
     expect(record.done, isTrue);
     expect(record.error, isNull);
   });
 
   test('the drain of a late close that fails after all fails', () async {
     final it = _lateOwner();
-    await _pause(100);
+    await _until(() => it.lease.closingLate);
     it.finish(false);
-    await _pause(100);
     final record = it.registry.records.single;
+    await _until(() => _settled(record));
     expect(record.done, isFalse);
     expect(record.error, isA<StateError>());
   });
 
   test('a retry still at work is no proof yet', () async {
     final it = _lateOwner();
-    await _pause(100);
+    await _until(() => it.lease.closingLate);
     it.finish(false);
     it.port.clear = () async {
       await _pause(60);
@@ -139,7 +162,7 @@ void main() {
     final record = it.registry.records.single;
     expect(record.done, isFalse);
     await retry;
-    await _pause(100);
+    await _until(() => _settled(record));
     expect(record.done, isFalse);
     expect(record.error, isA<StateError>());
     // The block is shared by the isolate: the next test starts without it.

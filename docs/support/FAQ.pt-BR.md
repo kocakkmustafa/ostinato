@@ -14,10 +14,6 @@ O Ostinato é um app de prática musical da Yula Lab. O microfone ouve as notas 
 
 O Ostinato é oferecido na App Store. A página da loja no seu celular mostra se ele é oferecido para o seu aparelho e o seu país.
 
-## 3. O Ostinato substitui um professor?
-
-Não. O Ostinato é uma ferramenta de prática: ele ouve o que você toca e mostra o que ouviu. Nenhum professor de música aprovou o conteúdo das aulas. Você pode usá-lo junto com aulas com um professor.
-
 ## 4. O que é gratuito e o que exige assinatura?
 
 O nível 1 do curso de violão e o nível 1 do curso de percepção musical são gratuitos. Os níveis seguintes exigem assinatura. O afinador é gratuito. Você pode usar as aulas gratuitas e o afinador sem uma conta. Para começar ou restaurar uma assinatura, você precisa de uma conta. A assinatura fica vinculada à sua conta, então funciona em todos os aparelhos em que você entrar.

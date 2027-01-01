@@ -14,10 +14,6 @@ Ostinato est une appli de pratique musicale de Yula Lab. Le micro écoute les no
 
 Ostinato est proposé sur l’App Store. La page de la boutique sur ton téléphone indique s’il est proposé pour ton appareil et ton pays.
 
-## 3. Ostinato remplace-t-il un professeur ?
-
-Non. Ostinato est un outil de pratique : il écoute ce que tu joues et montre ce qu’il a entendu. Aucun professeur de musique n’a approuvé le contenu des leçons. Tu peux l’utiliser en complément de cours avec un professeur.
-
 ## 4. Qu’est-ce qui est gratuit, et qu’est-ce qui demande un abonnement ?
 
 Le niveau 1 du cours de guitare et le niveau 1 du cours de formation de l’oreille sont gratuits. Les niveaux suivants nécessitent un abonnement. L’accordeur est gratuit. Tu peux utiliser les leçons gratuites et l’accordeur sans compte. Il te faut un compte pour commencer ou restaurer un abonnement. L’abonnement est lié à ton compte : il fonctionne donc sur chaque appareil où tu te connectes.

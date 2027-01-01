@@ -34,14 +34,6 @@ Source: `lib/app/ostinato_release_policy.dart#ostinatoOpenInstruments` (`ostinat
 
 Source: `docs/store/listing.json#$status` (`$status`) and `#$urlWhy` (`$urlWhy`: the live App Store record read back on 2026-12-03, version 1.0.2). The stores were not read again for this check. Google Play listing state and whether 2.0 is public: not verified.
 
-## 3. Does Ostinato replace a teacher?
-
-**EN.** No. Ostinato is a practice tool: it listens to what you play and shows what it heard. No music teacher has approved the lesson content. You can use it alongside lessons with a teacher.
-
-**TR.** Hayır. Ostinato bir pratik aracıdır: çaldığını dinler ve ne duyduğunu gösterir. Ders içeriğini bir müzik öğretmeni onaylamadı. Bir öğretmenle yaptığın derslerin yanında kullanabilirsin.
-
-Source: the lesson files under `content/v1`, each still marked `expertPending`.
-
 ## 4. What is free, and what needs a membership?
 
 **EN.** Level 1 of the guitar course and level 1 of the ear training course are free. Later levels need a membership. The tuner is free. You can use the free lessons and the tuner without an account. You need an account to start or restore a membership. The membership is tied to your account, so it works on every device where you sign in.
