@@ -66,7 +66,7 @@ jobs:
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
           CI_EMULATOR_VERBOSE=1 tool/ci_start_device.sh android screen
-          "$ANDROID_HOME/emulator/emulator" -version | head -n 1
+          grep Pkg.Revision "$ANDROID_HOME/emulator/source.properties"
           "$ANDROID_HOME/platform-tools/adb" -s emulator-5554 shell getprop ro.build.version.sdk
 
       # OS-22: a lost emulator leaves nothing behind, so memory and device log are written while it runs.
