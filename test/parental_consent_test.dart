@@ -366,7 +366,6 @@ void main() {
           await tester.pumpAndSettle();
           await tester.tap(inPage(find.text('Birth year')));
           await tester.pumpAndSettle();
-          // May of this year lies ahead from January to April.
           final year = DateTime.now().year - 1;
           await tester.tap(find.text('$year').last);
           await tester.pumpAndSettle();
