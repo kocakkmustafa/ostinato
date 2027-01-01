@@ -31,6 +31,7 @@ SUMMARY_FILE, TESTS_FILE, META_FILE = "summary.json", "tests.json", handover.MET
 _TESTS_BY_CLASS = (
     ("RunnerTests", (
         "testHungStartFencesStopAndLateCompletionRequiresExplicitRetry",
+        "testMicrophoneStartIsGivenLongerThanItsClose",
         "testDeactivationFailureKeepsProcessLatchUntilExplicitSecondStop",
         "testImplicitNilCancelTombstonesPreviousSinkBeforeLateStart",
         "testHungStopRepliesOnceAndLateReleaseStaysLatchedAcrossHandler",
