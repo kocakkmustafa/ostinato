@@ -1,0 +1,34 @@
+Ostinato to aplikacja do ćwiczenia gry na gitarze od Yula Lab. Ty grasz, ona słucha i pokazuje dźwięk po dźwięku, co usłyszała.
+
+W tej wersji Ostinato udostępnia 338 lekcji i 7 testów poziomu: gitara – 269 lekcji i 5 testów poziomu, kształcenie słuchu – 69 lekcji i 2 testy poziomu.
+
+Stworzono ją do samodzielnej nauki we własnym tempie, ze stroikiem i klikiem zawsze pod ręką.
+
+JAK DZIAŁA ĆWICZENIE
+• W większości mierzonych lekcji grasz z klikiem i przesuwającą się tabulaturą. Aplikacja słucha na twoim telefonie i oznacza każdy dźwięk: poprawny, inny dźwięk lub niesłyszany.
+• „Niesłyszany” to osobny wynik. Dźwięk zbyt cichy lub zbyt wytłumiony, by go rozpoznać, trafia tutaj, a nie do wyniku „inny dźwięk”.
+• Większość modułów ma lekcję przejściową, która otwiera następny. Gdy silnik słuchania nie potrafi zmierzyć lekcji (na przykład akordów), lekcja mówi o tym wprost, a ty kończysz ją samodzielnym sprawdzeniem, oznaczonym jako zgłoszone przez ciebie. Testy poziomu z gitary nie są mierzone mikrofonem.
+• W lekcjach z drabinką tempa zacznij powoli i podnoś tempo krok po kroku. „Poczekaj na mnie” zatrzymuje się na każdym dźwięku, aż go zagrasz.
+• Cel tygodniowy liczy dni, w których ćwiczysz, a seria tygodnie, w których go osiągasz; twoje wyniki są zapisywane na tym telefonie i nie są synchronizowane między urządzeniami.
+
+KSZTAŁCENIE SŁUCHU
+• Ćwiczenia na ekranie z interwałów, akordów, skal, rytmu i melodii. Każda odpowiedź jest sprawdzana na ekranie.
+• Lekcje klaskania słuchają twojego klaskania razem z klikiem.
+• Ćwiczenia, które sprawiły ci trudność, są wypisane na liście, więc możesz użyć przycisku „Ćwicz jeszcze raz”.
+• Oba testy poziomu z kształcenia słuchu przebiegają część po części; powtarzasz tylko część, której nie zaliczyłeś. Śpiew nie jest mierzony: sprawdzasz go sam i jest oznaczony jako samoocena.
+
+NARZĘDZIA
+• Bezpłatny stroik z trybem automatycznym, ręcznym i chromatycznym oraz alternatywnymi strojami, takimi jak Drop D i DADGAD.
+• Sprawdzenie gotowości: ustawienie telefonu, hałas w pokoju, pomiar opóźnienia i strojenie.
+• Widok dla leworęcznych i kolory przyjazne osobom z daltonizmem. Wyniki pokazują też kształty i symbole, nie tylko kolor.
+• Aplikacja i teksty jej kursów są dostępne w 14 językach.
+
+TWÓJ DŹWIĘK ZOSTAJE W TELEFONIE
+Dźwięk jest analizowany na urządzeniu. Żadne nagranie nie opuszcza telefonu i nie nagrywamy uczniów, żeby cokolwiek trenować. „Odsłuchaj własne nagranie” jest domyślnie wyłączone. Jeśli je włączysz, nagranie zostaje tylko na tym urządzeniu i jest usuwane, gdy zaczynasz następny przebieg lub wychodzisz z lekcji.
+
+SUBSKRYPCJA
+Poziom 1 kursu gitary (49 lekcji i test poziomu) i poziom 1 kształcenia słuchu (33 lekcje i test poziomu) są bezpłatne, bez zakładania konta. Kolejne poziomy wymagają subskrypcji Ostinato w planie miesięcznym lub rocznym. Ceny są widoczne w sklepie i w aplikacji przed zakupem.
+Płatność jest pobierana z konta Apple. Subskrypcja odnawia się automatycznie, chyba że anulujesz ją co najmniej 24 godziny przed końcem bieżącego okresu. Możesz nią zarządzać lub ją anulować w ustawieniach konta Apple.
+
+Warunki korzystania: https://yulalab.com/pl/terms
+Polityka prywatności: https://yulalab.com/pl/privacy/motion

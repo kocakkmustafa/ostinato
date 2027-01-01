@@ -1,0 +1,1 @@
+tuner,tab,chords,lessons,tempo,notes,beginner,acoustic,electric,fingerstyle,scales,ear

@@ -623,6 +623,50 @@ class CatalogParityTests(unittest.TestCase):
         self.assertEqual(catalog_parity({'messages': {}}, 1, id_map)[1], ['0123456789abcdef'])
 
 
+class StoreVersionTextTests(unittest.TestCase):
+    """The language rule on per-version store texts, through the gate's main()."""
+
+    TURKISH = 'Gitar çalışırken her notayı ayrı ayrı gösterir.'
+    V1 = 'docs/store/texts-for-version-1.0.2/v1.0.2_'
+    V2 = 'docs/store/texts-for-version-2.0/v2.0_'
+
+    def test_only_a_named_other_language_file_may_hold_turkish(self):
+        other_language = [
+            self.V1 + 'tr_apple_description.txt',
+            self.V1 + 'fr_google_title.txt',
+            self.V2 + 'pt-BR_apple_whats-new.txt',
+            self.V2 + 'zh-Hans_google_full-description.txt',
+        ]
+        still_checked = [
+            self.V1 + 'en_apple_description.txt',
+            self.V2 + 'en_google_full-description.txt',
+            self.V2 + 'en-GB_apple_name.txt',
+            self.V2 + 'tr_apple_notes.txt',
+            self.V2 + 'tr_google_subtitle.txt',
+            self.V2 + 'tr_apple_name.txt.json:name',
+            'docs/store/texts-for-version-2.0/v1.0.2_tr_apple_name.txt',
+            'docs/store/texts-for-version-2.1/v2.1_tr_apple_name.txt',
+            'docs/store/texts-for-version-2.0/old/v2.0_tr_apple_name.txt',
+            'docs/store/v2.0_tr_apple_name.txt',
+        ]
+        real = gate.claim_bearing_text_surfaces
+
+        def planted():
+            surfaces, report = real()
+            added = other_language + still_checked
+            return surfaces + [(w, self.TURKISH) for w in added], report
+
+        out = io.StringIO()
+        with patch.object(gate, 'claim_bearing_text_surfaces', planted), \
+                contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
+            gate.main()
+        flagged = [line for line in out.getvalue().splitlines() if '[dil] ' in line]
+        for where in still_checked:
+            self.assertTrue(any(f'[dil] {where}: ' in x for x in flagged), where)
+        for where in other_language:
+            self.assertFalse(any(f'[dil] {where}: ' in x for x in flagged), where)
+
+
 gate_json_original = gate.json_surface_strings
 
 if __name__ == '__main__':
