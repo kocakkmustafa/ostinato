@@ -10,6 +10,7 @@ on:
   workflow_dispatch:
   push:
     branches: ["claude/permission-*"]
+    paths: [".github/workflows/permission-trial.yml", "integration_test/**", "lib/**"]
 
 permissions:
   contents: read

@@ -143,9 +143,10 @@ class Android:
             self.adb("shell", "input", "keyevent", "4")
 
     def log(self):
-        return self.adb(
-            "logcat", "-d", "-s", "flutter:*", "AndroidRuntime:E", check=False
-        )
+        tags = ("flutter:*", "AndroidRuntime:E", "FLUTTER_HEALTH:*")
+        everything = self.adb("logcat", "-d", check=False)
+        (self.out / f"logcat-{int(time.time())}.txt").write_text(everything)
+        return self.adb("logcat", "-d", "-s", *tags, check=False)
 
     def stop(self):
         self.adb("shell", "am", "force-stop", self.package)
