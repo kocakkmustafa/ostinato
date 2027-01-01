@@ -69,6 +69,7 @@ jobs:
             tuner:allow tuner:allow tuner:allow tuner:allow tuner:allow tuner:allow tuner:allow tuner:allow tuner:allow tuner:allow
 
       - name: The new Swift test, green with the repair and red without it
+        if: ${{ !cancelled() }}
         env:
           SIMULATOR_UDID: ${{ steps.simulator.outputs.udid }}
         run: |
