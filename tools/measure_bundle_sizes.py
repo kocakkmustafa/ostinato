@@ -54,7 +54,7 @@ def measure_aab(path):
             "android.libostinato_native_arm64": _compressed(zf, ARM64 + "libostinato_native.so"),
             "android.l10n_total": sum(l10n),
             "android.pose_camera_stack": (
-                _compressed(zf, ARM64 + "libmediapipe_tasks_vision_jni.so")
+                _compressed(zf, ARM64 + "libmediapipe_tasks_jni.so")
                 + _compressed(zf, MODEL)),
         }
     return {"schema": SCHEMA, "platform": "android", "rows": rows}

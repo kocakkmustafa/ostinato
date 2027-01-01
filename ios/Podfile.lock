@@ -12,12 +12,12 @@ PODS:
     - FlutterMacOS
   - integration_test (0.0.1):
     - Flutter
-  - MediaPipeTasksCommon (0.10.21)
-  - MediaPipeTasksVision (0.10.21):
-    - MediaPipeTasksCommon (= 0.10.21)
+  - MediaPipeTasksCommon (0.10.33)
+  - MediaPipeTasksVision (0.10.33):
+    - MediaPipeTasksCommon (= 0.10.33)
   - motion_camera (0.2.0):
     - Flutter
-    - MediaPipeTasksVision (= 0.10.21)
+    - MediaPipeTasksVision (= 0.10.33)
   - motion_platform_signals (0.2.0):
     - Flutter
   - permission_handler_apple (9.4.8):
@@ -83,15 +83,15 @@ SPEC CHECKSUMS:
   flutter_secure_storage_darwin: 46e401699982ee74142909676535e0f6a7321e58
   in_app_purchase_storekit: 22cca7d08eebca9babdf4d07d0baccb73325d3c8
   integration_test: 4a889634ef21a45d28d50d622cf412dc6d9f586e
-  MediaPipeTasksCommon: 6cfa29170d4900f04d250ad95ec058f14a741f38
-  MediaPipeTasksVision: 7b1c0f5a5820e87e9d96926f5e65d8cd3744fac2
-  motion_camera: 8d8bc12ca279a5994900a25081af0bf09b59125f
+  MediaPipeTasksCommon: 912f7942cc3aa057bb406af435aaea4c1959255a
+  MediaPipeTasksVision: 2df54e614f029da790f442c8b330a37c841a422f
+  motion_camera: 657d33535458d2f9adb65e45ed3fad64a1e52c41
   motion_platform_signals: 3372990901f7581d41e26b6b7f385b7a4fefdc0f
   permission_handler_apple: 92d754bbaa7361d436db2d6c3c1c2a0fdcec462e
   shared_preferences_foundation: 7036424c3d8ec98dfe75ff1667cb0cd531ec82bb
   url_launcher_ios: 7a95fa5b60cc718a708b8f2966718e93db0cef1b
   video_player_avfoundation: 3453f792138786248960ca029747fcd9f318ef52
 
-PODFILE CHECKSUM: ffd90ad291f4b5820bbe9dc5d461b51ae445a993
+PODFILE CHECKSUM: 39b2132db543ccec55df8aa21914c37732022a33
 
 COCOAPODS: 1.17.0

@@ -124,7 +124,8 @@
 	<!-- 2026-12-22 (O2-114) Dosya zaman damgası (C617.1) ve sistem açılış
 	     zamanı (35F9.1) EKLENDİ. Kaynak taraması bu kullanımı göremez: ikililerde
 	     ölçüldü. MediaPipeTasksCommon uygulama dosyasının İÇİNE bağlanıyor ve
-	     stat, fstat, lstat ile mach_absolute_time çağırıyor; kendi Rust
+	     stat, fstat, lstat ile clock_gettime_nsec_np çağırıyor (0.10.33;
+	     0.10.21'de sonuncusu mach_absolute_time idi); kendi Rust
 	     kütüphanemiz (ostinato_native) Rust standart kitaplığı üzerinden fstat
 	     çağırıyor. Kayıtlı sürümler ve semboller:
 	     tools/validate_privacy_manifest.py BINARY_USE (sürüm değişince kapı
