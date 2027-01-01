@@ -12,6 +12,7 @@ import 'package:ostinato/app/design/ostinato_theme.dart';
 import 'package:ostinato/app/onboarding_store.dart';
 import 'package:ostinato/app/practice/camera/camera_hold_screen.dart';
 import 'package:ostinato/app/practice/camera/camera_lesson.dart';
+import 'package:ostinato/app/stage/stage_home_screen.dart';
 import 'package:ostinato/main.dart';
 import 'package:permission_handler/permission_handler.dart';
 
@@ -67,6 +68,24 @@ void main() {
     }
   }
 
+  /// Waits for the stage itself and the end of its loading, not for a number
+  /// of turns: the first frames are empty, and the files are read on the real
+  /// event loop, which the clock of the test does not move.
+  Future<void> started(WidgetTester tester) async {
+    final waited = Stopwatch()..start();
+    while (find.byType(StageHomeScreen).evaluate().isEmpty ||
+        find.byType(CircularProgressIndicator).evaluate().isNotEmpty) {
+      if (waited.elapsed > const Duration(seconds: 10)) {
+        fail('the stage did not open within 10 s');
+      }
+      await tester.runAsync(() async {
+        await Future<void>.delayed(const Duration(milliseconds: 5));
+      });
+      await tester.pump();
+    }
+    await tester.pumpAndSettle();
+  }
+
   Future<void> cleanup(WidgetTester tester) async {
     native.releaseGates();
     await tester.pumpWidget(const SizedBox());
@@ -111,22 +130,6 @@ void main() {
     resetCameraSessionForTesting();
   }
 
-  // The first frame is empty and the loading ring comes after it: wait until
-  // the app stands there, not only until no ring is seen.
-  Future<void> untilLoaded(WidgetTester tester) async {
-    bool loaded() =>
-        find.byType(Text).evaluate().isNotEmpty &&
-        find.byType(CircularProgressIndicator).evaluate().isEmpty;
-    for (var attempt = 0; attempt < 1000 && !loaded(); attempt++) {
-      await tester.runAsync(() async {
-        await Future<void>.delayed(const Duration(milliseconds: 5));
-      });
-      await tester.pump();
-    }
-    expect(loaded(), isTrue, reason: 'the app is on the screen');
-    await tester.pumpAndSettle();
-  }
-
   void prepareView(WidgetTester tester) {
     tester.view.physicalSize = const Size(375, 812);
     tester.view.devicePixelRatio = 1;
@@ -157,7 +160,7 @@ void main() {
             ),
           ),
         );
-        await untilLoaded(tester);
+        await started(tester);
 
         for (final String boundary in <String>[
           'recovery',
@@ -266,7 +269,7 @@ void main() {
             ),
           ),
         );
-        await untilLoaded(tester);
+        await started(tester);
         resourceAdmission.value = false;
         await tester.pumpAndSettle();
         final CameraPoseSource fresh = source();

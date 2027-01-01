@@ -7,6 +7,10 @@ import 'package:flutter/services.dart' show PlatformException;
 import 'package:in_app_purchase/in_app_purchase.dart';
 import 'package:in_app_purchase_android/billing_client_wrappers.dart';
 import 'package:in_app_purchase_android/in_app_purchase_android.dart';
+import 'package:motion_entitlements/motion_entitlements.dart'
+    show motionStorefrontCountry;
+
+import 'play_bounded_billing.dart';
 
 /// Google Play, with purchases that still wait for approval told apart (O2-059).
 ///
@@ -28,9 +32,21 @@ class PlayPendingBilling implements InAppPurchase {
   PlayPendingBilling.connected({
     required this.currentUserId,
     Future<void> Function()? lookAgain,
-  }) : _play = _inOwnZone(() => InAppPurchase.instance),
+  }) : _play = _theStore(),
        _renews = true,
        _lookAgain = lookAgain;
+
+  /// The country of the store account, or null (OS-26): Core's own question,
+  /// asked here so that a store that is not there is not asked for ever.
+  static Future<String?> storefrontCountry() =>
+      motionStorefrontCountry(read: () => _ask(_theStore().countryCode));
+
+  /// The plugin; the first call makes it, and it connects at once.
+  static InAppPurchase _theStore() => _inOwnZone(() {
+    final store = InAppPurchase.instance;
+    BoundedBillingManager.guard();
+    return store;
+  });
 
   final InAppPurchase _play;
   final String? Function() currentUserId;
@@ -103,7 +119,10 @@ class PlayPendingBilling implements InAppPurchase {
       // A new connection below.
     }
     await _endOnPhone();
-    _inOwnZone(InAppPurchaseAndroidPlatform.registerPlatform);
+    _inOwnZone(() {
+      InAppPurchaseAndroidPlatform.registerPlatform();
+      BoundedBillingManager.guard();
+    });
     _unseen = true;
     if (_purchases.hasListener) _follow();
     return _ask(_play.isAvailable).timeout(_answerLimit);
