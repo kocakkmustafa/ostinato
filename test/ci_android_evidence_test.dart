@@ -1,6 +1,7 @@
 // The CI evidence for a lost emulator (tool/ci_android_evidence.sh), with a made-up
 // adb, process list and memory file.
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
 
@@ -25,6 +26,8 @@ void main() {
       'ANDROID_HOME': '${root.path}/sdk',
       'RUNNER_TEMP': root.path,
       'CI_MEMINFO': '${root.path}/meminfo',
+      'CI_LOADAVG': '${root.path}/loadavg',
+      'CI_CRASH_DIRS': '${root.path}/crashes',
       'RED': red ? '1' : '',
     },
   );
@@ -86,6 +89,7 @@ void main() {
         'sdk/platform-tools/adb',
         'echo "args: \$*"\necho "E AndroidRuntime: FATAL EXCEPTION"',
       );
+      File('${root.path}/loadavg').writeAsStringSync('3.50 2.00 1.00 1/2 3\n');
       final r = await run('start');
       expect(r.exitCode, 0, reason: '${r.stderr}');
       final samples = File('${root.path}/evidence-memory.log');
@@ -99,6 +103,10 @@ void main() {
         contains('available=2000 swap_free=1'),
       );
       expect(
+        samples.readAsStringSync(),
+        matches(RegExp(r'disk_free=\d+ load=3\.50')),
+      );
+      expect(
         File('${root.path}/evidence-device.log').readAsStringSync(),
         contains('FATAL EXCEPTION'),
       );
@@ -109,4 +117,53 @@ void main() {
       );
     },
   );
+
+  /// The smallest crash dump that says: this signal, stopped at this address.
+  List<int> dump({required int signal, required int pc}) {
+    const name = '/sdk/lib64/libdrawing.so';
+    final bytes = ByteData(1024);
+    void u32(int at, int v) => bytes.setUint32(at, v, Endian.little);
+    void u64(int at, int v) => bytes.setUint64(at, v, Endian.little);
+    u32(0, 0x504d444d); // MDMP
+    u32(8, 2);
+    u32(12, 32);
+    u32(32, 6); // exception stream at 100
+    u32(40, 100);
+    u32(44, 4); // module list at 300
+    u32(52, 300);
+    u32(108, signal);
+    u32(264, 600); // thread context
+    u64(600 + 0xF8, pc);
+    u32(300, 1);
+    u64(304, 0x1000);
+    u32(312, 0x100);
+    u32(324, 500);
+    u32(500, name.length * 2);
+    for (final (i, c) in name.codeUnits.indexed) {
+      bytes.setUint16(504 + 2 * i, c, Endian.little);
+    }
+    return bytes.buffer.asUint8List();
+  }
+
+  test('a crash report is told in words, the dump is not kept', () async {
+    File('${root.path}/crashes/emu-crash-1.db/completed/a.dmp')
+      ..createSync(recursive: true)
+      ..writeAsBytesSync(dump(signal: 11, pc: 0x1042));
+    memory([900]);
+    File('${root.path}/emulator.log').writeAsStringSync('ended with code 139');
+    File('${root.path}/other.txt').writeAsStringSync('not a record');
+    final r = await run('report', red: true);
+    expect(r.exitCode, 0, reason: '${r.stderr}');
+    expect(r.stdout, contains('a.dmp: signal 11 in libdrawing.so +0x42'));
+    final kept = Directory(
+      '${root.path}/emulator-evidence',
+    ).listSync().map((f) => f.uri.pathSegments.last).toSet();
+    expect(kept, {
+      'evidence-memory.log',
+      'emulator.log',
+      'kernel.txt',
+      'processes.txt',
+      'crash-reports.txt',
+    });
+  });
 }

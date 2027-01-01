@@ -20,7 +20,7 @@ boot_android() {
   # The shell stays as the parent: how a lost emulator ended is only known to it.
   nohup bash -c '"$@"; code=$?; echo "$(date -u +%H:%M:%S) emulator process ended with code $code (above 128: signal number + 128)"' \
     emulator-parent "$ANDROID_HOME/emulator/emulator" -avd "$name" -port 5554 -no-window -no-audio -no-boot-anim \
-    -no-snapshot -gpu swiftshader_indirect -memory 4096 -cores 4 -camera-back none -camera-front none > "$RUNNER_TEMP/emulator.log" 2>&1 &
+    -no-snapshot -gpu swiftshader_indirect -memory 4096 -cores 4 -camera-back none -camera-front none -verbose > "$RUNNER_TEMP/emulator.log" 2>&1 &
   local adb="$ANDROID_HOME/platform-tools/adb"
   timeout 300 "$adb" -s emulator-5554 wait-for-device || return 1
   timeout 600 bash -c "until [ \"\$('$adb' -s emulator-5554 shell getprop sys.boot_completed | tr -d '\r')\" = 1 ]; do sleep 5; done" || return 1

@@ -24,7 +24,8 @@ void main() {
       '.github/workflows/screen-impeller.yml',
     ).readAsStringSync();
     final script = yaml
-        .split('      - name: Screen journeys\n        run: |\n')[1]
+        .split('      - name: Screen journeys\n')[1]
+        .split('        run: |\n')[1]
         .split('\n\n')[0];
     tool('bin/flutter', 'echo "$driver"\nexit $exit');
     tool(
