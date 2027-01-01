@@ -317,7 +317,9 @@ def trial(device, spec):
         return "NO RESULT", windows
     finally:
         log = device.log()
-        (device.out / f"{label}.log").write_text(log)
+        (device.out / f"{label}-{int(time.time())}.log").write_text(log)
+        since = [l for l in log.splitlines() if "TUNERTRACE" in l]
+        print("\n".join(l[:260] for l in since[-6:]))
         if device.read("trial_result") != "PASS":
             print(f"--- end of the app log, {label}")
             print("\n".join(log.splitlines()[-120:]))
