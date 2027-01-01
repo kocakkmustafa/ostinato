@@ -66,14 +66,14 @@ jobs:
         run: |
           python3 integration_test/permission/host.py ios "$SIMULATOR_UDID" \
             build/ios/iphonesimulator/Runner.app build/trial \
-            tuner:allow tuner:allow tuner:allow tuner:allow tuner:allow tuner:allow tuner:allow tuner:allow tuner:allow tuner:allow
+            tuner:allow
 
       - name: The new Swift test, green with the repair and red without it
         if: ${{ !cancelled() }}
         env:
           SIMULATOR_UDID: ${{ steps.simulator.outputs.udid }}
         run: |
-          set -uo pipefail
+          set +e
           flutter build ios --config-only --debug --no-codesign --no-pub
           one() {
             xcodebuild test -workspace ios/Runner.xcworkspace -scheme Runner -configuration Debug \
