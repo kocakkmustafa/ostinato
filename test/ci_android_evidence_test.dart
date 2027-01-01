@@ -164,6 +164,26 @@ void main() {
       'kernel.txt',
       'processes.txt',
       'crash-reports.txt',
+      'backtrace.txt',
     });
+  });
+
+  test('a core is told as a backtrace and is not kept', () async {
+    memory([900]);
+    File('${root.path}/core.qemu.1').writeAsStringSync('memory');
+    tool(
+      'bin/gdb',
+      'echo "Program terminated with signal SIGSEGV."\n'
+          'echo "#0  draw () from /sdk/libdrawing.so"\n'
+          'echo "noise with memory"',
+    );
+    final r = await run('report', red: true);
+    expect(r.stdout, contains('#0  draw () from /sdk/libdrawing.so'));
+    expect(r.stdout, isNot(contains('noise')));
+    final kept = Directory('${root.path}/emulator-evidence').listSync();
+    expect(
+      kept.map((f) => f.uri.pathSegments.last),
+      isNot(contains('core.qemu.1')),
+    );
   });
 }

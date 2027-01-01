@@ -29,8 +29,25 @@ sample() {
   echo "$(date -u +%H:%M:%S) available=${available:-?} swap_free=${swap:-?} emulator=${rss:-0} disk_free=${disk:-?} load=${load:-?}"
 }
 
+# A crashed emulator that wrote no report of its own: where it stopped, as text. The core holds
+# memory: it stays outside the uploaded folder and goes away with the machine.
+backtraces() {
+  local core program
+  program="$(find "$ANDROID_HOME/emulator" -type f -name 'qemu-system-x86_64*' 2>/dev/null | head -n 1)"
+  for core in "$dir"/core.*; do
+    [ -f "$core" ] || continue
+    for _ in $(seq 60); do pgrep -f qemu-system > /dev/null || break; sleep 2; done # still being written
+    echo "  ${core##*/} ($(wc -c < "$core") bytes)"
+    command -v gdb > /dev/null || sudo apt-get install -y -q gdb > /dev/null 2>&1
+    if ! command -v gdb > /dev/null; then echo "  no gdb on this machine"; return; fi
+    timeout 300 gdb -q -batch -ex "set print frame-arguments none" -ex bt ${program:+"$program"} -c "$core" 2>&1 |
+      grep -E "^#|^Program terminated" | head -n 60
+  done
+}
+
 start() {
   : > "$memory"
+  echo "$dir/core.%e.%p" | sudo tee /proc/sys/kernel/core_pattern > /dev/null 2>&1
   (while true; do sample >> "$memory"; sleep "${CI_SAMPLE_SECONDS:-5}"; done) > /dev/null 2>&1 &
   echo "$!" > "$dir/evidence-sampler.pid"
   # Memory kills and process deaths are written as Info lines; the rest from Warning up.
@@ -60,6 +77,7 @@ gather() {
   kernel_lines > "$out/kernel.txt"
   ps -eo rss=,comm= --sort=-rss | head -n 8 > "$out/processes.txt"
   crash_reports > "$out/crash-reports.txt"
+  backtraces > "$out/backtrace.txt"
 }
 
 report() {
@@ -76,6 +94,8 @@ report() {
   cat "$out/kernel.txt"
   echo "--- crash reports of the emulator"
   cat "$out/crash-reports.txt"
+  echo "--- where the crashed emulator stopped"
+  cat "$out/backtrace.txt"
   echo "--- largest processes of the runner"
   cat "$out/processes.txt"
   echo "--- memory, last two minutes"
