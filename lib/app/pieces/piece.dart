@@ -116,8 +116,9 @@ final class Piece {
     final id = _text(json, 'id', '?');
     final courseName = _text(json, 'course', id);
     final course = PieceCourse.values.asNameMap()[courseName];
-    if (course == null)
+    if (course == null) {
       throw FormatException('$id: unknown course $courseName');
+    }
     final level = json['level'];
     if (level is! int ||
         level < pieceLowestLevel ||
