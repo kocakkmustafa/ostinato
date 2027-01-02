@@ -23,6 +23,24 @@ AudioChunk chunkOf(int n, {double value = .5, int rate = 48000}) => AudioChunk(
   clockDomain: AudioClockDomain.monotonic,
 );
 
+/// A take that cannot be asked whether it exists, for a reason that is not a
+/// file-system one and whose message carries a path.
+final class _BrokenFile implements File {
+  _BrokenFile(this.path);
+  @override
+  final String path;
+  @override
+  Future<File> writeAsBytes(
+    List<int> bytes, {
+    FileMode mode = FileMode.write,
+    bool flush = false,
+  }) async => this;
+  @override
+  Future<bool> exists() async => throw StateError('lost $path');
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+}
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   late Directory tmp;
@@ -36,6 +54,21 @@ void main() {
   });
   tearDown(() {
     if (tmp.existsSync()) tmp.deleteSync(recursive: true);
+  });
+
+  test('a failed delete logs the error type, never its message', () async {
+    final logged = <String?>[];
+    final previous = debugPrint;
+    debugPrint = (message, {wrapWidth}) => logged.add(message);
+    addTearDown(() => debugPrint = previous);
+    await IOOverrides.runZoned(() async {
+      final r = OwnRecorder(temporaryRoot: () async => tmp)..enabled = true;
+      r.add(chunkOf(8));
+      await r.seal();
+      await r.discard();
+      r.dispose();
+    }, createFile: _BrokenFile.new);
+    expect(logged, ['OwnRecorder: take delete failed: StateError']);
   });
 
   List<String> filesOnDisk() => takes.existsSync()
