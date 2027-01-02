@@ -210,11 +210,11 @@ void main() {
         'gtr-s3-m12-01',
       },
     );
-    expect(ostinatoPianoAvailable, isFalse);
     expect(ostinatoProgressSyncAvailable, isFalse);
-    expect(ostinatoMidiKeyboardAvailable, isFalse);
-    expect(ostinatoMidiBluetoothAvailable, isFalse);
-    // The voice course is open (O2-158).
-    expect(ostinatoOpenInstruments, <String>{'guitar', 'voice'});
+    // The voice course is open (O2-158), and the piano course with both ways to
+    // connect a keyboard (O2-161, O2-162, O2-164).
+    expect(ostinatoMidiKeyboardAvailable, isTrue);
+    expect(ostinatoMidiBluetoothAvailable, isTrue);
+    expect(ostinatoOpenInstruments, <String>{'guitar', 'voice', 'piano'});
   });
 }

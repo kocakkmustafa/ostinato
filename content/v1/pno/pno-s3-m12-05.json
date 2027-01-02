@@ -73,7 +73,7 @@
       "error": { "en": "Checklist: an item stayed unticked.", "tr": "Kontrol listesi: bir madde işaretlenmedi." },
       "fix": {
         "en": "Read that item again and play only that passage both ways once more.",
-        "tr": "O maddeyi yeniden oku ve yalnız o bölümü bir kez daha iki türlü çal."
+        "tr": "O maddeyi yeniden oku ve sadece o bölümü bir kez daha iki türlü çal."
       }
     }
   ],

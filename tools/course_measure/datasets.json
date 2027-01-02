@@ -1,0 +1,71 @@
+{
+  "note": "One entry per data set looked at. Only an entry with use \"measured\" is read by the tool; it must allow commercial use and have been read at its source.",
+  "sets": [
+    {
+      "id": "tinysol",
+      "name": "TinySOL (flute and contrabass, ordinario notes)",
+      "url": "https://zenodo.org/records/3685367",
+      "licence": "CC BY 4.0",
+      "commercialUse": true,
+      "dateRead": "2027-01-02",
+      "readHow": "record page",
+      "use": "measured",
+      "attribution": "TinySOL, Cella, Ghisi, Lostanlen, Levy, Fineberg and Maresz, CC BY 4.0"
+    },
+    {
+      "id": "idmt-smt-bass",
+      "name": "IDMT-SMT-Bass (electric bass notes)",
+      "url": "https://zenodo.org/records/7188892",
+      "licence": "CC BY-NC-ND 4.0",
+      "commercialUse": false,
+      "dateRead": "2027-01-02",
+      "readHow": "record page",
+      "use": "refused",
+      "why": "non-commercial"
+    },
+    {
+      "id": "medley-solos-db",
+      "name": "Medley-solos-DB (solo clips, flute among them)",
+      "url": "https://zenodo.org/records/2582102",
+      "licence": "CC BY 4.0",
+      "commercialUse": true,
+      "dateRead": "2027-01-02",
+      "readHow": "record page",
+      "use": "not used",
+      "why": "labels name the instrument only, no notes"
+    },
+    {
+      "id": "nsynth",
+      "name": "NSynth (single notes, bass and flute families)",
+      "url": "https://magenta.tensorflow.org/datasets/nsynth",
+      "licence": "CC BY 4.0 (search summary only)",
+      "commercialUse": null,
+      "dateRead": "2027-01-02",
+      "readHow": "search summary; page not reachable",
+      "use": "not used",
+      "why": "page could not be opened from the build machine"
+    },
+    {
+      "id": "freepats-ukulele1",
+      "name": "FreePats tenor ukulele samples",
+      "url": "https://github.com/freepats/ukulele1",
+      "licence": "CC0 1.0 (search summary only)",
+      "commercialUse": null,
+      "dateRead": "2027-01-02",
+      "readHow": "search summary; source not opened",
+      "use": "not used",
+      "why": "source not opened; 13 pitched samples"
+    },
+    {
+      "id": "iowa-mis",
+      "name": "University of Iowa Musical Instrument Samples (flute, double bass)",
+      "url": "https://theremin.music.uiowa.edu/MIS.html",
+      "licence": "free for any project (as read in the plan of 2027-01-01)",
+      "commercialUse": null,
+      "dateRead": "2027-01-02",
+      "readHow": "page not reachable",
+      "use": "not used",
+      "why": "page could not be opened from the build machine"
+    }
+  ]
+}

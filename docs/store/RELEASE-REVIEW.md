@@ -34,7 +34,8 @@ Written on 2026-12-23 from app main `a9064d32` and read again the same day on
 and O2-146). Read again on 2026-12-25 on `f42d1dae`, sentence by sentence against
 the code: one sentence changed (MICROPHONE names the one bar that comes back on a
 later day, O2-079), the others hold. Changed on 2026-12-31 for the open singing course (ABOUT, WITHOUT AN
-ACCOUNT, MICROPHONE), with the lines and the cut of `docs/openings/review-note.md`. Every older version of this note is void. The note of 1.0.3 is separate and stands on
+ACCOUNT, MICROPHONE) and for the piano course with the music keyboard (ABOUT,
+WITHOUT AN ACCOUNT, BLUETOOTH), with the lines and the cut of `docs/openings/review-note.md`. Every older version of this note is void. The note of 1.0.3 is separate and stands on
 `release/1.0.3`. Draft: nothing is entered in App Store Connect. The steps were
 read in the code; nobody has walked them with a finished store package on a phone.
 
@@ -42,8 +43,8 @@ Before it is entered:
 
 - **Limit.** Apple allows 4,000 **bytes** in the Notes field
   ([Platform version information](https://developer.apple.com/help/app-store-connect/reference/platform-version-information/)).
-  This text has 3,925 with the placeholder line below and 3,890 without it, so
-  the real line may have up to 109 bytes.
+  This text has 3,971 with the placeholder line below and 3,936 without it, so
+  the real line may have up to 63 bytes.
 - **Demo account: the founder's step.** The line `[DEMO ACCOUNT LINE - founder only]`
   holds the place. Only the founder decides whether an account is given, and
   enters it in App Store Connect. No name and no password in this repository.
@@ -60,21 +61,19 @@ part of the note and promise nothing:
 | Section | Closed today | Row |
 |---|---|---|
 | CAMERA | nothing: the camera part of seven guitar lessons is open and optional; the free live practice is removed | O2-078 |
-| ACCOUNT | the age question at every start for an account without a stated age (`ostinatoAgeQuestionAtOpening`); today only the account and membership pages ask | O2-057 |
 | WITHOUT AN ACCOUNT | progress sync; today progress stays on the phone (`ostinatoProgressSyncAvailable`) | O2-088, O2-089, O2-091 |
 | MICROPHONE | crash reports, without sound (`ostinatoCrashReportSenderConfigured`) | O2-098 |
 | WITHOUT AN ACCOUNT | the four usage events of a signed-in adult (`ostinatoUsageEventsAvailable`) | O2-131 |
-| ABOUT, BLUETOOTH | piano and the music keyboard by cable and Bluetooth (`ostinatoMidiKeyboardAvailable`, `ostinatoMidiBluetoothAvailable`) | O2-161 to O2-167 |
 
 ```text
 ABOUT
-Ostinato teaches guitar, ear training and voice, in 14 languages. Lessons and level tests: guitar 269 and 5, ear training 69 and 2, voice 236 and 4. The singing and humming tasks are for people aged 18 or older.
+Ostinato teaches guitar, ear training, voice and piano, in 14 languages. Lessons and level tests: guitar 269 and 5, ear training 69 and 2, voice 236 and 4, piano 157 and 3. The singing and humming tasks are for people aged 18 or older.
 
 FIRST START
 Tap "Start", then "Skip" on "How do you want to start?". The home screen shows a microphone lesson with "Play", a "Tools" shelf and three main buttons: "Another practice", "My path" and "Setup".
 
 WITHOUT AN ACCOUNT
-Free without signing in: the tuner and level 1 of each course (guitar 49 lessons and a test, ear training 33, voice 39). Modules open one after another.
+Free without signing in: the tuner and level 1 of each course (guitar 49 lessons and a test, ear training 33, voice 39, piano 39). Modules open one after another.
 Ear lessons with singing ask 'Are you 18 or older?' if the account does not tell the age; without a yes they run without singing.
 
 MEMBERSHIP PAGE (two ways, no sign-in needed)
@@ -95,7 +94,7 @@ Seven guitar lessons have an optional camera part: in the sitting lesson a lean 
 To see it: "Another practice" > "Guitar · Courses" > "Foundations" > a posture page > "Open the sitting lesson" > "Start with the camera".
 
 BLUETOOTH
-The permission text is for a music keyboard, a closed feature. The app does not use Bluetooth or ask for it.
+Used only to find and connect a music keyboard for the piano course, after a tap to connect one. A keyboard is optional.
 ```
 
 ### Not part of the note

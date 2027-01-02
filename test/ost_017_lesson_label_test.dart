@@ -70,8 +70,8 @@ List<File> _lessonFiles() => [
 void main() {
   setUpAll(prepareRootTranslations);
 
-  test('shipped courses are gtr, ear and voc (the counted set)', () {
-    expect(_shippedCourses().toSet(), {'gtr', 'ear', 'voc'});
+  test('shipped courses are gtr, ear, voc and pno (the counted set)', () {
+    expect(_shippedCourses().toSet(), {'gtr', 'ear', 'voc', 'pno'});
   });
 
   test('expertPending is true in every open lesson file', () {

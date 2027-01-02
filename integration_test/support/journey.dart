@@ -45,8 +45,8 @@ class Journey {
   // Android: the binding takes the image surface back after each test.
   bool _surfaceConverted = false;
 
-  // The closed parent path (no build opens it) and the closed age question at
-  // the opening (O2-057), for this journey only.
+  // The closed parent path (no build opens it) and the age question at the
+  // opening (O2-057), for this journey only.
   bool _parentPath = false;
   bool _ageQuestion = false;
 
@@ -56,7 +56,7 @@ class Journey {
   /// Starts the app on an empty install. [welcomed]: as a person who finished
   /// the welcome earlier, so the stage opens at once. [parentPath]: the app as
   /// it would be with the parent path open and the age question switched on.
-  /// [ageQuestion]: the age question alone, or off beside the parent path.
+  /// [ageQuestion]: the age question alone, or off; as shipped when left out.
   /// [keepSession]: a sign-in is still there after [restart], as on a device.
   Future<void> start({
     bool welcomed = false,
@@ -65,7 +65,7 @@ class Journey {
     bool keepSession = false,
   }) async {
     _parentPath = parentPath;
-    _ageQuestion = ageQuestion ?? parentPath;
+    _ageQuestion = ageQuestion ?? (parentPath || ostinatoAgeQuestionAtOpening);
     _session = keepSession ? _KeptSession() : _NoSession();
     // Only the test app's own folders on a test device; on the host they are
     // new temporary folders already.
@@ -108,7 +108,7 @@ class Journey {
       initializeMotionAccount(
         sessionStorage: _session,
         parentalConsentEnabled: _parentPath,
-        ageQuestionAtOpening: _ageQuestion || ostinatoAgeQuestionAtOpening,
+        ageQuestionAtOpening: _ageQuestion,
         initializeRuntime:
             ({
               required url,

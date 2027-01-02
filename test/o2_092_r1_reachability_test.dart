@@ -84,7 +84,7 @@ List<String> _locked(V1CourseState s) => [
 ];
 
 void main() {
-  for (final course in ['gtr', 'ear', 'voc']) {
+  for (final course in ['gtr', 'ear', 'voc', 'pno']) {
     final catalog = _course(course);
 
     test('$course: every unit is reachable by a new learner', () {
@@ -179,7 +179,7 @@ void main() {
 
   test('a checkpoint this build can measure still needs its pass', () {
     var flows = 0, drills = 0;
-    for (final course in ['gtr', 'ear', 'voc']) {
+    for (final course in ['gtr', 'ear', 'voc', 'pno']) {
       final catalog = _course(course);
       for (final u in catalog.units) {
         for (final id in u.requiredGateIds) {

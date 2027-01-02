@@ -1,0 +1,1811 @@
+{
+ "course": "violin",
+ "stage": 1,
+ "title": {
+  "en": "Basics",
+  "tr": "Temeller"
+ },
+ "status": "NOT APPROVED",
+ "programme": {
+  "sessionsPerWeek": 4,
+  "minutesPerSession": "10-20"
+ },
+ "lessons": [
+  {
+   "id": "vln-s1-01",
+   "kind": "lesson",
+   "stage": 1,
+   "order": 1,
+   "skill": "left-hand",
+   "programme": {
+    "week": 1,
+    "session": 1,
+    "block": "technique"
+   },
+   "title": {
+    "en": "The left hand shape",
+    "tr": "Sol elin biçimi"
+   },
+   "goal": {
+    "en": "Place the hand so the fingers fall onto the string from above.",
+    "tr": "Elini, parmaklar tele yukarıdan düşecek biçimde yerleştir."
+   },
+   "tip": {
+    "en": "Keep the wrist straight and the thumb soft.",
+    "tr": "Bileğin düz, başparmağın yumuşak olsun."
+   },
+   "play": "r:w",
+   "meter": "4/4",
+   "bpm": 60,
+   "beat": "q",
+   "position": 1,
+   "checks": [
+    {
+     "en": "My wrist is straight.",
+     "tr": "Bileğim düz."
+    },
+    {
+     "en": "My fingers come down from above.",
+     "tr": "Parmaklarım tele yukarıdan iniyor."
+    },
+    {
+     "en": "My thumb does not squeeze the neck.",
+     "tr": "Başparmağım sapı sıkmıyor."
+    }
+   ],
+   "stroke": "bow",
+   "pass": {
+    "by": "self",
+    "text": {
+     "en": "Tick every line of your own check. The app does not measure this.",
+     "tr": "Kendi kontrolündeki her satırı işaretle. Uygulama bunu ölçmez."
+    }
+   },
+   "status": "NOT APPROVED"
+  },
+  {
+   "id": "vln-s1-02",
+   "kind": "lesson",
+   "stage": 1,
+   "order": 2,
+   "skill": "fingers",
+   "programme": {
+    "week": 1,
+    "session": 1,
+    "block": "technique"
+   },
+   "title": {
+    "en": "First finger: E",
+    "tr": "Birinci parmak: Mi"
+   },
+   "goal": {
+    "en": "Put the first finger on the D string to make E.",
+    "tr": "Re telinde birinci parmakla Mi sesini bas."
+   },
+   "tip": {
+    "en": "Pluck first and move the finger until E sounds true.",
+    "tr": "Önce parmakla çek ve Mi doğru çıkana dek parmağı kaydır."
+   },
+   "play": "D4 D4 E4 E4 | D4 D4 E4:h",
+   "meter": "4/4",
+   "bpm": 60,
+   "beat": "q",
+   "position": 1,
+   "stroke": "pizzicato",
+   "pass": {
+    "by": "notes",
+    "share": 0.8,
+    "tempo": {
+     "open": 50,
+     "target": 60
+    },
+    "centsProposal": 35,
+    "heard": 0.8,
+    "text": {
+     "en": "To pass, at least 80 of 100 of the notes the app can judge are at the written pitch, and at least 80 of 100 notes are heard. From 50 beats a minute the next lesson opens; at 60 this one is completed.",
+     "tr": "Geçmek için uygulamanın değerlendirebildiği her 100 notanın en az 80 tanesi yazılı sesinde olmalı ve her 100 notanın en az 80 tanesi duyulmalı. Dakikada 50 vuruştan itibaren sonraki ders açılır; 60 vuruşta bu ders tamamlanır."
+    }
+   },
+   "status": "NOT APPROVED"
+  },
+  {
+   "id": "vln-s1-03",
+   "kind": "lesson",
+   "stage": 1,
+   "order": 3,
+   "skill": "fingers",
+   "programme": {
+    "week": 1,
+    "session": 2,
+    "block": "technique"
+   },
+   "title": {
+    "en": "Second finger: F sharp",
+    "tr": "İkinci parmak: Fa diyez"
+   },
+   "goal": {
+    "en": "Add the second finger a whole step above the first.",
+    "tr": "İkinci parmağı birinciden bir tam ses yukarı koy."
+   },
+   "tip": {
+    "en": "Leave the first finger down while the second plays.",
+    "tr": "İkinci parmak çalarken birinci telde kalsın."
+   },
+   "play": "E4 F#4 E4 F#4 | D4 E4 F#4:h",
+   "meter": "4/4",
+   "bpm": 60,
+   "beat": "q",
+   "position": 1,
+   "stroke": "pizzicato",
+   "pass": {
+    "by": "notes",
+    "share": 0.8,
+    "tempo": {
+     "open": 50,
+     "target": 60
+    },
+    "centsProposal": 35,
+    "heard": 0.8,
+    "text": {
+     "en": "To pass, at least 80 of 100 of the notes the app can judge are at the written pitch, and at least 80 of 100 notes are heard. From 50 beats a minute the next lesson opens; at 60 this one is completed.",
+     "tr": "Geçmek için uygulamanın değerlendirebildiği her 100 notanın en az 80 tanesi yazılı sesinde olmalı ve her 100 notanın en az 80 tanesi duyulmalı. Dakikada 50 vuruştan itibaren sonraki ders açılır; 60 vuruşta bu ders tamamlanır."
+    }
+   },
+   "status": "NOT APPROVED"
+  },
+  {
+   "id": "vln-s1-04",
+   "kind": "lesson",
+   "stage": 1,
+   "order": 4,
+   "skill": "fingers",
+   "programme": {
+    "week": 1,
+    "session": 2,
+    "block": "technique"
+   },
+   "title": {
+    "en": "Third finger: G",
+    "tr": "Üçüncü parmak: Sol"
+   },
+   "goal": {
+    "en": "Set the third finger close to the second to make G.",
+    "tr": "Sol sesi için üçüncü parmağı ikinciye yakın koy."
+   },
+   "tip": {
+    "en": "Second and third fingers almost touch here.",
+    "tr": "Burada ikinci ve üçüncü parmak neredeyse değer."
+   },
+   "play": "F#4 G4 F#4 G4 | D4 F#4 G4:h",
+   "meter": "4/4",
+   "bpm": 60,
+   "beat": "q",
+   "position": 1,
+   "stroke": "pizzicato",
+   "pass": {
+    "by": "notes",
+    "share": 0.8,
+    "tempo": {
+     "open": 50,
+     "target": 60
+    },
+    "centsProposal": 35,
+    "heard": 0.8,
+    "text": {
+     "en": "To pass, at least 80 of 100 of the notes the app can judge are at the written pitch, and at least 80 of 100 notes are heard. From 50 beats a minute the next lesson opens; at 60 this one is completed.",
+     "tr": "Geçmek için uygulamanın değerlendirebildiği her 100 notanın en az 80 tanesi yazılı sesinde olmalı ve her 100 notanın en az 80 tanesi duyulmalı. Dakikada 50 vuruştan itibaren sonraki ders açılır; 60 vuruşta bu ders tamamlanır."
+    }
+   },
+   "status": "NOT APPROVED"
+  },
+  {
+   "id": "vln-s1-05",
+   "kind": "lesson",
+   "stage": 1,
+   "order": 5,
+   "skill": "fingers",
+   "programme": {
+    "week": 1,
+    "session": 3,
+    "block": "technique"
+   },
+   "title": {
+    "en": "Up and down on D",
+    "tr": "Re telinde çıkış ve iniş"
+   },
+   "goal": {
+    "en": "Play the first four notes of D with the bow.",
+    "tr": "Re telinin ilk dört sesini yayla çal."
+   },
+   "tip": {
+    "en": "Put the finger down before the bow changes.",
+    "tr": "Yay dönmeden önce parmağı yerine koy."
+   },
+   "play": "D4 E4 F#4 G4 | G4 F#4 E4 D4",
+   "meter": "4/4",
+   "bpm": 60,
+   "beat": "q",
+   "position": 1,
+   "stroke": "bow",
+   "pass": {
+    "by": "notes",
+    "share": 0.8,
+    "tempo": {
+     "open": 50,
+     "target": 60
+    },
+    "centsProposal": 35,
+    "heard": 0.8,
+    "text": {
+     "en": "To pass, at least 80 of 100 of the notes the app can judge are at the written pitch, and at least 80 of 100 notes are heard. From 50 beats a minute the next lesson opens; at 60 this one is completed.",
+     "tr": "Geçmek için uygulamanın değerlendirebildiği her 100 notanın en az 80 tanesi yazılı sesinde olmalı ve her 100 notanın en az 80 tanesi duyulmalı. Dakikada 50 vuruştan itibaren sonraki ders açılır; 60 vuruşta bu ders tamamlanır."
+    }
+   },
+   "status": "NOT APPROVED"
+  },
+  {
+   "id": "vln-s1-06",
+   "kind": "lesson",
+   "stage": 1,
+   "order": 6,
+   "skill": "rhythm",
+   "programme": {
+    "week": 1,
+    "session": 3,
+    "block": "piece"
+   },
+   "title": {
+    "en": "Small steps",
+    "tr": "Küçük adımlar"
+   },
+   "goal": {
+    "en": "Play a short tune with three fingers on D.",
+    "tr": "Re telinde üç parmakla kısa bir ezgi çal."
+   },
+   "tip": {
+    "en": "Sing the line once before you play it.",
+    "tr": "Çalmadan önce ezgiyi bir kez mırıldan."
+   },
+   "play": "D4 D4 F#4:h | E4 E4 G4:h | F#4 F#4 E4 E4 | D4:w",
+   "meter": "4/4",
+   "bpm": 66,
+   "beat": "q",
+   "position": 1,
+   "stroke": "bow",
+   "pass": {
+    "by": "notes",
+    "share": 0.8,
+    "tempo": {
+     "open": 56,
+     "target": 66
+    },
+    "centsProposal": 35,
+    "heard": 0.8,
+    "text": {
+     "en": "To pass, at least 80 of 100 of the notes the app can judge are at the written pitch, and at least 80 of 100 notes are heard. From 56 beats a minute the next lesson opens; at 66 this one is completed.",
+     "tr": "Geçmek için uygulamanın değerlendirebildiği her 100 notanın en az 80 tanesi yazılı sesinde olmalı ve her 100 notanın en az 80 tanesi duyulmalı. Dakikada 56 vuruştan itibaren sonraki ders açılır; 66 vuruşta bu ders tamamlanır."
+    }
+   },
+   "status": "NOT APPROVED"
+  },
+  {
+   "id": "vln-s1-07",
+   "kind": "lesson",
+   "stage": 1,
+   "order": 7,
+   "skill": "fingers",
+   "programme": {
+    "week": 1,
+    "session": 4,
+    "block": "technique"
+   },
+   "title": {
+    "en": "The same shape on A",
+    "tr": "La telinde aynı biçim"
+   },
+   "goal": {
+    "en": "Carry the finger pattern over to the A string.",
+    "tr": "Aynı parmak düzenini La teline taşı."
+   },
+   "tip": {
+    "en": "The notes are now A, B, C sharp and D.",
+    "tr": "Sesler şimdi La, Si, Do diyez ve Re."
+   },
+   "play": "A4 A4 B4 B4 | C#5 C#5 D5 D5 | D5 C#5 B4 A4 | A4:w",
+   "meter": "4/4",
+   "bpm": 60,
+   "beat": "q",
+   "position": 1,
+   "stroke": "bow",
+   "pass": {
+    "by": "notes",
+    "share": 0.8,
+    "tempo": {
+     "open": 50,
+     "target": 60
+    },
+    "centsProposal": 35,
+    "heard": 0.8,
+    "text": {
+     "en": "To pass, at least 80 of 100 of the notes the app can judge are at the written pitch, and at least 80 of 100 notes are heard. From 50 beats a minute the next lesson opens; at 60 this one is completed.",
+     "tr": "Geçmek için uygulamanın değerlendirebildiği her 100 notanın en az 80 tanesi yazılı sesinde olmalı ve her 100 notanın en az 80 tanesi duyulmalı. Dakikada 50 vuruştan itibaren sonraki ders açılır; 60 vuruşta bu ders tamamlanır."
+    }
+   },
+   "status": "NOT APPROVED"
+  },
+  {
+   "id": "vln-s1-08",
+   "kind": "lesson",
+   "stage": 1,
+   "order": 8,
+   "skill": "scale",
+   "programme": {
+    "week": 1,
+    "session": 4,
+    "block": "warm-up"
+   },
+   "title": {
+    "en": "D major, going up",
+    "tr": "Re majör, çıkıcı"
+   },
+   "goal": {
+    "en": "Join D and A strings into one scale.",
+    "tr": "Re ve La tellerini tek bir dizide birleştir."
+   },
+   "tip": {
+    "en": "Prepare the arm for A while you play G.",
+    "tr": "Sol'ü çalarken kolunu La teline hazırla."
+   },
+   "play": "D4:h E4:h | F#4:h G4:h | A4:h B4:h | C#5:h D5:h",
+   "meter": "4/4",
+   "bpm": 60,
+   "beat": "q",
+   "position": 1,
+   "stroke": "bow",
+   "pass": {
+    "by": "notes",
+    "share": 0.8,
+    "tempo": {
+     "open": 50,
+     "target": 60
+    },
+    "centsProposal": 35,
+    "heard": 0.8,
+    "text": {
+     "en": "To pass, at least 80 of 100 of the notes the app can judge are at the written pitch, and at least 80 of 100 notes are heard. From 50 beats a minute the next lesson opens; at 60 this one is completed.",
+     "tr": "Geçmek için uygulamanın değerlendirebildiği her 100 notanın en az 80 tanesi yazılı sesinde olmalı ve her 100 notanın en az 80 tanesi duyulmalı. Dakikada 50 vuruştan itibaren sonraki ders açılır; 60 vuruşta bu ders tamamlanır."
+    }
+   },
+   "status": "NOT APPROVED"
+  },
+  {
+   "id": "vln-s1-09",
+   "kind": "lesson",
+   "stage": 1,
+   "order": 9,
+   "skill": "scale",
+   "programme": {
+    "week": 2,
+    "session": 1,
+    "block": "warm-up"
+   },
+   "title": {
+    "en": "D major, going down",
+    "tr": "Re majör, inici"
+   },
+   "goal": {
+    "en": "Play the scale downwards with clean finger lifts.",
+    "tr": "Diziyi parmakları temiz kaldırarak inerek çal."
+   },
+   "tip": {
+    "en": "Set the fingers for the D string before you cross.",
+    "tr": "Tel değiştirmeden önce Re teli parmaklarını hazırla."
+   },
+   "play": "D5:h C#5:h | B4:h A4:h | G4:h F#4:h | E4:h D4:h",
+   "meter": "4/4",
+   "bpm": 60,
+   "beat": "q",
+   "position": 1,
+   "stroke": "bow",
+   "pass": {
+    "by": "notes",
+    "share": 0.8,
+    "tempo": {
+     "open": 50,
+     "target": 60
+    },
+    "centsProposal": 35,
+    "heard": 0.8,
+    "text": {
+     "en": "To pass, at least 80 of 100 of the notes the app can judge are at the written pitch, and at least 80 of 100 notes are heard. From 50 beats a minute the next lesson opens; at 60 this one is completed.",
+     "tr": "Geçmek için uygulamanın değerlendirebildiği her 100 notanın en az 80 tanesi yazılı sesinde olmalı ve her 100 notanın en az 80 tanesi duyulmalı. Dakikada 50 vuruştan itibaren sonraki ders açılır; 60 vuruşta bu ders tamamlanır."
+    }
+   },
+   "status": "NOT APPROVED"
+  },
+  {
+   "id": "vln-s1-10",
+   "kind": "lesson",
+   "stage": 1,
+   "order": 10,
+   "skill": "scale",
+   "programme": {
+    "week": 2,
+    "session": 1,
+    "block": "warm-up"
+   },
+   "title": {
+    "en": "The whole D scale",
+    "tr": "Bütün Re dizisi"
+   },
+   "goal": {
+    "en": "Play the scale up and down in quarter notes.",
+    "tr": "Diziyi dörtlük notalarla çıkıp inerek çal."
+   },
+   "tip": {
+    "en": "Keep every bow the same length.",
+    "tr": "Her yayı aynı uzunlukta tut."
+   },
+   "play": "D4 E4 F#4 G4 | A4 B4 C#5 D5 | D5 C#5 B4 A4 | G4 F#4 E4 D4",
+   "meter": "4/4",
+   "bpm": 72,
+   "beat": "q",
+   "position": 1,
+   "stroke": "bow",
+   "pass": {
+    "by": "notes",
+    "share": 0.8,
+    "tempo": {
+     "open": 62,
+     "target": 72
+    },
+    "centsProposal": 35,
+    "heard": 0.8,
+    "text": {
+     "en": "To pass, at least 80 of 100 of the notes the app can judge are at the written pitch, and at least 80 of 100 notes are heard. From 62 beats a minute the next lesson opens; at 72 this one is completed.",
+     "tr": "Geçmek için uygulamanın değerlendirebildiği her 100 notanın en az 80 tanesi yazılı sesinde olmalı ve her 100 notanın en az 80 tanesi duyulmalı. Dakikada 62 vuruştan itibaren sonraki ders açılır; 72 vuruşta bu ders tamamlanır."
+    }
+   },
+   "status": "NOT APPROVED"
+  },
+  {
+   "id": "vln-s1-11",
+   "kind": "lesson",
+   "stage": 1,
+   "order": 11,
+   "skill": "ear",
+   "programme": {
+    "week": 2,
+    "session": 2,
+    "block": "ear-or-reading"
+   },
+   "title": {
+    "en": "Hearing D, F sharp, A",
+    "tr": "Re, Fa diyez, La'yı duymak"
+   },
+   "goal": {
+    "en": "Train the ear on the three notes of the D chord.",
+    "tr": "Re akorunun üç sesinde kulağını çalıştır."
+   },
+   "tip": {
+    "en": "When a third finger D is right, the open D string rings too.",
+    "tr": "Üçüncü parmak Re doğruysa boş Re teli de tınlar."
+   },
+   "play": "D4:h F#4:h | A4:w | D5:h A4:h | D4:w",
+   "meter": "4/4",
+   "bpm": 60,
+   "beat": "q",
+   "position": 1,
+   "stroke": "bow",
+   "pass": {
+    "by": "notes",
+    "share": 0.8,
+    "tempo": {
+     "open": 50,
+     "target": 60
+    },
+    "centsProposal": 35,
+    "heard": 0.8,
+    "text": {
+     "en": "To pass, at least 80 of 100 of the notes the app can judge are at the written pitch, and at least 80 of 100 notes are heard. From 50 beats a minute the next lesson opens; at 60 this one is completed.",
+     "tr": "Geçmek için uygulamanın değerlendirebildiği her 100 notanın en az 80 tanesi yazılı sesinde olmalı ve her 100 notanın en az 80 tanesi duyulmalı. Dakikada 50 vuruştan itibaren sonraki ders açılır; 60 vuruşta bu ders tamamlanır."
+    }
+   },
+   "status": "NOT APPROVED"
+  },
+  {
+   "id": "vln-s1-12",
+   "kind": "lesson",
+   "stage": 1,
+   "order": 12,
+   "skill": "rhythm",
+   "programme": {
+    "week": 2,
+    "session": 2,
+    "block": "technique"
+   },
+   "title": {
+    "en": "Eighth notes",
+    "tr": "Sekizlik notalar"
+   },
+   "goal": {
+    "en": "Fit two eighth notes into one beat.",
+    "tr": "Bir vuruşa iki sekizlik nota sığdır."
+   },
+   "tip": {
+    "en": "Use short bows near the middle for the eighths.",
+    "tr": "Sekizliklerde yayın ortasında kısa yaylar kullan."
+   },
+   "play": "A4:e A4:e A4 A4:e A4:e A4 | D4:e D4:e D4 D4:h",
+   "meter": "4/4",
+   "bpm": 60,
+   "beat": "q",
+   "position": 1,
+   "stroke": "bow",
+   "pass": {
+    "by": "notes",
+    "share": 0.8,
+    "tempo": {
+     "open": 50,
+     "target": 60
+    },
+    "centsProposal": 35,
+    "heard": 0.8,
+    "text": {
+     "en": "To pass, at least 80 of 100 of the notes the app can judge are at the written pitch, and at least 80 of 100 notes are heard. From 50 beats a minute the next lesson opens; at 60 this one is completed.",
+     "tr": "Geçmek için uygulamanın değerlendirebildiği her 100 notanın en az 80 tanesi yazılı sesinde olmalı ve her 100 notanın en az 80 tanesi duyulmalı. Dakikada 50 vuruştan itibaren sonraki ders açılır; 60 vuruşta bu ders tamamlanır."
+    }
+   },
+   "status": "NOT APPROVED"
+  },
+  {
+   "id": "vln-s1-13",
+   "kind": "lesson",
+   "stage": 1,
+   "order": 13,
+   "skill": "rhythm",
+   "programme": {
+    "week": 2,
+    "session": 3,
+    "block": "piece"
+   },
+   "title": {
+    "en": "Quick steps",
+    "tr": "Hızlı adımlar"
+   },
+   "goal": {
+    "en": "Play a tune that mixes quarters and eighths.",
+    "tr": "Dörtlük ve sekizlik karışık bir ezgi çal."
+   },
+   "tip": {
+    "en": "Tap the rhythm on your knee first.",
+    "tr": "Önce ritmi dizine vurarak say."
+   },
+   "play": "D4:e E4:e F#4 D4:e E4:e F#4 | A4 A4 F#4:h | G4:e F#4:e E4 G4:e F#4:e E4 | D4:w",
+   "meter": "4/4",
+   "bpm": 72,
+   "beat": "q",
+   "position": 1,
+   "stroke": "bow",
+   "pass": {
+    "by": "notes",
+    "share": 0.8,
+    "tempo": {
+     "open": 62,
+     "target": 72
+    },
+    "centsProposal": 35,
+    "heard": 0.8,
+    "text": {
+     "en": "To pass, at least 80 of 100 of the notes the app can judge are at the written pitch, and at least 80 of 100 notes are heard. From 62 beats a minute the next lesson opens; at 72 this one is completed.",
+     "tr": "Geçmek için uygulamanın değerlendirebildiği her 100 notanın en az 80 tanesi yazılı sesinde olmalı ve her 100 notanın en az 80 tanesi duyulmalı. Dakikada 62 vuruştan itibaren sonraki ders açılır; 72 vuruşta bu ders tamamlanır."
+    }
+   },
+   "status": "NOT APPROVED"
+  },
+  {
+   "id": "vln-s1-14",
+   "kind": "lesson",
+   "stage": 1,
+   "order": 14,
+   "skill": "bow",
+   "programme": {
+    "week": 2,
+    "session": 3,
+    "block": "technique"
+   },
+   "title": {
+    "en": "Rests",
+    "tr": "Sus işaretleri"
+   },
+   "goal": {
+    "en": "Stop the bow on the string during a rest.",
+    "tr": "Sus sırasında yayı telin üstünde durdur."
+   },
+   "tip": {
+    "en": "Count the silent beat aloud.",
+    "tr": "Sessiz vuruşu sesli say."
+   },
+   "play": "A4 A4 A4:h | r:q A4 A4:h | D4 r:q D4 r:q | D4:w",
+   "meter": "4/4",
+   "bpm": 60,
+   "beat": "q",
+   "position": 1,
+   "stroke": "bow",
+   "pass": {
+    "by": "notes",
+    "share": 0.8,
+    "tempo": {
+     "open": 50,
+     "target": 60
+    },
+    "centsProposal": 35,
+    "heard": 0.8,
+    "text": {
+     "en": "To pass, at least 80 of 100 of the notes the app can judge are at the written pitch, and at least 80 of 100 notes are heard. From 50 beats a minute the next lesson opens; at 60 this one is completed.",
+     "tr": "Geçmek için uygulamanın değerlendirebildiği her 100 notanın en az 80 tanesi yazılı sesinde olmalı ve her 100 notanın en az 80 tanesi duyulmalı. Dakikada 50 vuruştan itibaren sonraki ders açılır; 60 vuruşta bu ders tamamlanır."
+    }
+   },
+   "status": "NOT APPROVED"
+  },
+  {
+   "id": "vln-s1-15",
+   "kind": "lesson",
+   "stage": 1,
+   "order": 15,
+   "skill": "bow",
+   "programme": {
+    "week": 2,
+    "session": 4,
+    "block": "technique"
+   },
+   "title": {
+    "en": "Start each note clearly",
+    "tr": "Her notaya net başla"
+   },
+   "goal": {
+    "en": "Give each note a clean start and a clean end.",
+    "tr": "Her notayı net başlat ve net bitir."
+   },
+   "tip": {
+    "en": "Feel the string with the hair before you move.",
+    "tr": "Yayı çekmeden önce kılın teli tuttuğunu hisset."
+   },
+   "play": "D4^ E4^ F#4 F#4 | G4^ A4^ A4 A4 | A4 G4 F#4 E4 | D4:w",
+   "meter": "4/4",
+   "bpm": 60,
+   "beat": "q",
+   "position": 1,
+   "stroke": "bow",
+   "pass": {
+    "by": "notes",
+    "share": 0.8,
+    "tempo": {
+     "open": 50,
+     "target": 60
+    },
+    "centsProposal": 35,
+    "heard": 0.8,
+    "text": {
+     "en": "To pass, at least 80 of 100 of the notes the app can judge are at the written pitch, and at least 80 of 100 notes are heard. From 50 beats a minute the next lesson opens; at 60 this one is completed.",
+     "tr": "Geçmek için uygulamanın değerlendirebildiği her 100 notanın en az 80 tanesi yazılı sesinde olmalı ve her 100 notanın en az 80 tanesi duyulmalı. Dakikada 50 vuruştan itibaren sonraki ders açılır; 60 vuruşta bu ders tamamlanır."
+    }
+   },
+   "status": "NOT APPROVED"
+  },
+  {
+   "id": "vln-s1-16",
+   "kind": "lesson",
+   "stage": 1,
+   "order": 16,
+   "skill": "bow",
+   "programme": {
+    "week": 2,
+    "session": 4,
+    "block": "technique"
+   },
+   "title": {
+    "en": "Two notes in one bow",
+    "tr": "Bir yayda iki nota"
+   },
+   "goal": {
+    "en": "Slur two notes without stopping the bow.",
+    "tr": "Yayı durdurmadan iki notayı bağlı çal."
+   },
+   "tip": {
+    "en": "Give each note half of the bow.",
+    "tr": "Her notaya yayın yarısını ayır."
+   },
+   "play": "D4~ E4 F#4~ G4 | A4~ B4 A4:h",
+   "meter": "4/4",
+   "bpm": 60,
+   "beat": "q",
+   "position": 1,
+   "stroke": "bow",
+   "pass": {
+    "by": "notes",
+    "share": 0.8,
+    "tempo": {
+     "open": 50,
+     "target": 60
+    },
+    "centsProposal": 35,
+    "heard": 0.8,
+    "text": {
+     "en": "To pass, at least 80 of 100 of the notes the app can judge are at the written pitch, and at least 80 of 100 notes are heard. From 50 beats a minute the next lesson opens; at 60 this one is completed.",
+     "tr": "Geçmek için uygulamanın değerlendirebildiği her 100 notanın en az 80 tanesi yazılı sesinde olmalı ve her 100 notanın en az 80 tanesi duyulmalı. Dakikada 50 vuruştan itibaren sonraki ders açılır; 60 vuruşta bu ders tamamlanır."
+    }
+   },
+   "status": "NOT APPROVED"
+  },
+  {
+   "id": "vln-s1-17",
+   "kind": "lesson",
+   "stage": 1,
+   "order": 17,
+   "skill": "bow",
+   "programme": {
+    "week": 3,
+    "session": 1,
+    "block": "warm-up"
+   },
+   "title": {
+    "en": "Slurred scale",
+    "tr": "Bağlı dizi"
+   },
+   "goal": {
+    "en": "Play the D scale two notes to a bow.",
+    "tr": "Re dizisini her yayda iki nota çal."
+   },
+   "tip": {
+    "en": "The finger moves, the bow goes on.",
+    "tr": "Parmak değişir, yay akmaya devam eder."
+   },
+   "play": "D4~ E4 F#4~ G4 | A4~ B4 C#5~ D5 | D5~ C#5 B4~ A4 | G4~ F#4 E4~ D4",
+   "meter": "4/4",
+   "bpm": 60,
+   "beat": "q",
+   "position": 1,
+   "stroke": "bow",
+   "pass": {
+    "by": "notes",
+    "share": 0.8,
+    "tempo": {
+     "open": 50,
+     "target": 60
+    },
+    "centsProposal": 35,
+    "heard": 0.8,
+    "text": {
+     "en": "To pass, at least 80 of 100 of the notes the app can judge are at the written pitch, and at least 80 of 100 notes are heard. From 50 beats a minute the next lesson opens; at 60 this one is completed.",
+     "tr": "Geçmek için uygulamanın değerlendirebildiği her 100 notanın en az 80 tanesi yazılı sesinde olmalı ve her 100 notanın en az 80 tanesi duyulmalı. Dakikada 50 vuruştan itibaren sonraki ders açılır; 60 vuruşta bu ders tamamlanır."
+    }
+   },
+   "status": "NOT APPROVED"
+  },
+  {
+   "id": "vln-s1-18",
+   "kind": "lesson",
+   "stage": 1,
+   "order": 18,
+   "skill": "reading",
+   "programme": {
+    "week": 3,
+    "session": 1,
+    "block": "ear-or-reading"
+   },
+   "title": {
+    "en": "Reading: D and A notes",
+    "tr": "Okuma: Re ve La telleri"
+   },
+   "goal": {
+    "en": "Find each written note on the staff and play it.",
+    "tr": "Portedeki her notayı bul ve çal."
+   },
+   "tip": {
+    "en": "D sits just under the staff, A in the second space.",
+    "tr": "Re portenin hemen altında, La ikinci aralıktadır."
+   },
+   "play": "D4:h A4:h | B4:h A4:h | G4:h F#4:h | E4:h D4:h",
+   "meter": "4/4",
+   "bpm": 60,
+   "beat": "q",
+   "position": 1,
+   "stroke": "bow",
+   "pass": {
+    "by": "notes",
+    "share": 0.8,
+    "tempo": {
+     "open": 50,
+     "target": 60
+    },
+    "centsProposal": 35,
+    "heard": 0.8,
+    "text": {
+     "en": "To pass, at least 80 of 100 of the notes the app can judge are at the written pitch, and at least 80 of 100 notes are heard. From 50 beats a minute the next lesson opens; at 60 this one is completed.",
+     "tr": "Geçmek için uygulamanın değerlendirebildiği her 100 notanın en az 80 tanesi yazılı sesinde olmalı ve her 100 notanın en az 80 tanesi duyulmalı. Dakikada 50 vuruştan itibaren sonraki ders açılır; 60 vuruşta bu ders tamamlanır."
+    }
+   },
+   "status": "NOT APPROVED"
+  },
+  {
+   "id": "vln-s1-19",
+   "kind": "lesson",
+   "stage": 1,
+   "order": 19,
+   "skill": "rhythm",
+   "programme": {
+    "week": 3,
+    "session": 2,
+    "block": "piece"
+   },
+   "title": {
+    "en": "Morning walk",
+    "tr": "Sabah yürüyüşü"
+   },
+   "goal": {
+    "en": "Play an eight bar tune with two matching halves.",
+    "tr": "Birbirine benzeyen iki yarıdan oluşan sekiz ölçülük bir ezgi çal."
+   },
+   "tip": {
+    "en": "Notice where the second half changes.",
+    "tr": "İkinci yarının nerede değiştiğine dikkat et."
+   },
+   "play": "A4 A4 B4 A4 | F#4:h D4:h | G4 G4 A4 G4 | E4:w | A4 A4 B4 A4 | F#4:h D4:h | E4 F#4 G4 E4 | D4:w",
+   "meter": "4/4",
+   "bpm": 80,
+   "beat": "q",
+   "position": 1,
+   "stroke": "bow",
+   "pass": {
+    "by": "notes",
+    "share": 0.8,
+    "tempo": {
+     "open": 70,
+     "target": 80
+    },
+    "centsProposal": 35,
+    "heard": 0.8,
+    "text": {
+     "en": "To pass, at least 80 of 100 of the notes the app can judge are at the written pitch, and at least 80 of 100 notes are heard. From 70 beats a minute the next lesson opens; at 80 this one is completed.",
+     "tr": "Geçmek için uygulamanın değerlendirebildiği her 100 notanın en az 80 tanesi yazılı sesinde olmalı ve her 100 notanın en az 80 tanesi duyulmalı. Dakikada 70 vuruştan itibaren sonraki ders açılır; 80 vuruşta bu ders tamamlanır."
+    }
+   },
+   "status": "NOT APPROVED"
+  },
+  {
+   "id": "vln-s1-20",
+   "kind": "lesson",
+   "stage": 1,
+   "order": 20,
+   "skill": "rhythm",
+   "programme": {
+    "week": 3,
+    "session": 2,
+    "block": "piece"
+   },
+   "title": {
+    "en": "Three in a bar",
+    "tr": "Üç vuruşlu ölçü"
+   },
+   "goal": {
+    "en": "Count in three and lean on the first beat.",
+    "tr": "Üçe say ve ilk vuruşu belirgin çal."
+   },
+   "tip": {
+    "en": "One, two, three; the one is a little heavier.",
+    "tr": "Bir, iki, üç; bir biraz daha ağır."
+   },
+   "play": "D4 F#4 A4 | B4 A4 F#4 | G4 E4 C#5 | D5:h.",
+   "meter": "3/4",
+   "bpm": 80,
+   "beat": "q",
+   "position": 1,
+   "stroke": "bow",
+   "pass": {
+    "by": "notes",
+    "share": 0.8,
+    "tempo": {
+     "open": 70,
+     "target": 80
+    },
+    "centsProposal": 35,
+    "heard": 0.8,
+    "text": {
+     "en": "To pass, at least 80 of 100 of the notes the app can judge are at the written pitch, and at least 80 of 100 notes are heard. From 70 beats a minute the next lesson opens; at 80 this one is completed.",
+     "tr": "Geçmek için uygulamanın değerlendirebildiği her 100 notanın en az 80 tanesi yazılı sesinde olmalı ve her 100 notanın en az 80 tanesi duyulmalı. Dakikada 70 vuruştan itibaren sonraki ders açılır; 80 vuruşta bu ders tamamlanır."
+    }
+   },
+   "status": "NOT APPROVED"
+  },
+  {
+   "id": "vln-s1-21",
+   "kind": "lesson",
+   "stage": 1,
+   "order": 21,
+   "skill": "strings",
+   "programme": {
+    "week": 3,
+    "session": 3,
+    "block": "technique"
+   },
+   "title": {
+    "en": "The outer strings",
+    "tr": "Dış teller"
+   },
+   "goal": {
+    "en": "Find the right arm height for G and E.",
+    "tr": "Sol ve Mi telleri için doğru kol yüksekliğini bul."
+   },
+   "tip": {
+    "en": "Play the E string lightly so it does not whistle.",
+    "tr": "Mi teli ıslık çalmasın diye hafif çal."
+   },
+   "play": "G3:h D4:h | G3:h D4:h | E5:h A4:h | E5:h A4:h",
+   "meter": "4/4",
+   "bpm": 60,
+   "beat": "q",
+   "position": 1,
+   "stroke": "bow",
+   "pass": {
+    "by": "notes",
+    "share": 0.8,
+    "tempo": {
+     "open": 50,
+     "target": 60
+    },
+    "centsProposal": 35,
+    "heard": 0.8,
+    "text": {
+     "en": "To pass, at least 80 of 100 of the notes the app can judge are at the written pitch, and at least 80 of 100 notes are heard. From 50 beats a minute the next lesson opens; at 60 this one is completed.",
+     "tr": "Geçmek için uygulamanın değerlendirebildiği her 100 notanın en az 80 tanesi yazılı sesinde olmalı ve her 100 notanın en az 80 tanesi duyulmalı. Dakikada 50 vuruştan itibaren sonraki ders açılır; 60 vuruşta bu ders tamamlanır."
+    }
+   },
+   "status": "NOT APPROVED"
+  },
+  {
+   "id": "vln-s1-22",
+   "kind": "lesson",
+   "stage": 1,
+   "order": 22,
+   "skill": "fingers",
+   "programme": {
+    "week": 3,
+    "session": 3,
+    "block": "technique"
+   },
+   "title": {
+    "en": "Fingers on E",
+    "tr": "Mi telinde parmaklar"
+   },
+   "goal": {
+    "en": "Play E, F sharp, G sharp and A on the E string.",
+    "tr": "Mi telinde Mi, Fa diyez, Sol diyez ve La çal."
+   },
+   "tip": {
+    "en": "The same finger shape as on D and A.",
+    "tr": "Re ve La tellerindeki parmak biçiminin aynısı."
+   },
+   "play": "E5 F#5 G#5 A5 | A5 G#5 F#5 E5",
+   "meter": "4/4",
+   "bpm": 60,
+   "beat": "q",
+   "position": 1,
+   "stroke": "bow",
+   "pass": {
+    "by": "notes",
+    "share": 0.8,
+    "tempo": {
+     "open": 50,
+     "target": 60
+    },
+    "centsProposal": 35,
+    "heard": 0.8,
+    "text": {
+     "en": "To pass, at least 80 of 100 of the notes the app can judge are at the written pitch, and at least 80 of 100 notes are heard. From 50 beats a minute the next lesson opens; at 60 this one is completed.",
+     "tr": "Geçmek için uygulamanın değerlendirebildiği her 100 notanın en az 80 tanesi yazılı sesinde olmalı ve her 100 notanın en az 80 tanesi duyulmalı. Dakikada 50 vuruştan itibaren sonraki ders açılır; 60 vuruşta bu ders tamamlanır."
+    }
+   },
+   "status": "NOT APPROVED"
+  },
+  {
+   "id": "vln-s1-23",
+   "kind": "lesson",
+   "stage": 1,
+   "order": 23,
+   "skill": "scale",
+   "programme": {
+    "week": 3,
+    "session": 4,
+    "block": "warm-up"
+   },
+   "title": {
+    "en": "A major scale",
+    "tr": "La majör dizisi"
+   },
+   "goal": {
+    "en": "Play one octave of A major on two strings.",
+    "tr": "La majörü iki telde bir oktav çal."
+   },
+   "tip": {
+    "en": "Check the top A against the open A string.",
+    "tr": "Üstteki La'yı boş La teliyle karşılaştır."
+   },
+   "play": "A4:h B4:h | C#5:h D5:h | E5:h F#5:h | G#5:h A5:h",
+   "meter": "4/4",
+   "bpm": 60,
+   "beat": "q",
+   "position": 1,
+   "stroke": "bow",
+   "pass": {
+    "by": "notes",
+    "share": 0.8,
+    "tempo": {
+     "open": 50,
+     "target": 60
+    },
+    "centsProposal": 35,
+    "heard": 0.8,
+    "text": {
+     "en": "To pass, at least 80 of 100 of the notes the app can judge are at the written pitch, and at least 80 of 100 notes are heard. From 50 beats a minute the next lesson opens; at 60 this one is completed.",
+     "tr": "Geçmek için uygulamanın değerlendirebildiği her 100 notanın en az 80 tanesi yazılı sesinde olmalı ve her 100 notanın en az 80 tanesi duyulmalı. Dakikada 50 vuruştan itibaren sonraki ders açılır; 60 vuruşta bu ders tamamlanır."
+    }
+   },
+   "status": "NOT APPROVED"
+  },
+  {
+   "id": "vln-s1-24",
+   "kind": "lesson",
+   "stage": 1,
+   "order": 24,
+   "skill": "fingers",
+   "programme": {
+    "week": 3,
+    "session": 4,
+    "block": "technique"
+   },
+   "title": {
+    "en": "Fingers on G",
+    "tr": "Sol telinde parmaklar"
+   },
+   "goal": {
+    "en": "Play A, B and C sharp on the G string.",
+    "tr": "Sol telinde La, Si ve Do diyez çal."
+   },
+   "tip": {
+    "en": "Reach the third finger up for C sharp and bring the left elbow under.",
+    "tr": "Do diyez için üçüncü parmağı yukarı uzat ve sol dirseğini alta al."
+   },
+   "play": "G3 A3 B3 C#4 | C#4 B3 A3 G3",
+   "meter": "4/4",
+   "bpm": 60,
+   "beat": "q",
+   "position": 1,
+   "stroke": "bow",
+   "pass": {
+    "by": "notes",
+    "share": 0.8,
+    "tempo": {
+     "open": 50,
+     "target": 60
+    },
+    "centsProposal": 35,
+    "heard": 0.8,
+    "text": {
+     "en": "To pass, at least 80 of 100 of the notes the app can judge are at the written pitch, and at least 80 of 100 notes are heard. From 50 beats a minute the next lesson opens; at 60 this one is completed.",
+     "tr": "Geçmek için uygulamanın değerlendirebildiği her 100 notanın en az 80 tanesi yazılı sesinde olmalı ve her 100 notanın en az 80 tanesi duyulmalı. Dakikada 50 vuruştan itibaren sonraki ders açılır; 60 vuruşta bu ders tamamlanır."
+    }
+   },
+   "status": "NOT APPROVED"
+  },
+  {
+   "id": "vln-s1-25",
+   "kind": "lesson",
+   "stage": 1,
+   "order": 25,
+   "skill": "fingers",
+   "programme": {
+    "week": 4,
+    "session": 1,
+    "block": "technique"
+   },
+   "title": {
+    "en": "Fingers beside open strings",
+    "tr": "Boş tel yanında parmaklar"
+   },
+   "goal": {
+    "en": "Keep fingers curved so the next string rings freely.",
+    "tr": "Komşu tel serbest tınlasın diye parmaklarını kıvrık tut."
+   },
+   "tip": {
+    "en": "Touch the string with the finger tip only.",
+    "tr": "Tele yalnız parmak ucuyla değ."
+   },
+   "play": "D4:h A4:h | E4:h A4:h | A4:h E5:h | B4:h E5:h",
+   "meter": "4/4",
+   "bpm": 60,
+   "beat": "q",
+   "position": 1,
+   "stroke": "bow",
+   "pass": {
+    "by": "notes",
+    "share": 0.8,
+    "tempo": {
+     "open": 50,
+     "target": 60
+    },
+    "centsProposal": 35,
+    "heard": 0.8,
+    "text": {
+     "en": "To pass, at least 80 of 100 of the notes the app can judge are at the written pitch, and at least 80 of 100 notes are heard. From 50 beats a minute the next lesson opens; at 60 this one is completed.",
+     "tr": "Geçmek için uygulamanın değerlendirebildiği her 100 notanın en az 80 tanesi yazılı sesinde olmalı ve her 100 notanın en az 80 tanesi duyulmalı. Dakikada 50 vuruştan itibaren sonraki ders açılır; 60 vuruşta bu ders tamamlanır."
+    }
+   },
+   "status": "NOT APPROVED"
+  },
+  {
+   "id": "vln-s1-26",
+   "kind": "lesson",
+   "stage": 1,
+   "order": 26,
+   "skill": "fingers",
+   "programme": {
+    "week": 4,
+    "session": 1,
+    "block": "technique"
+   },
+   "title": {
+    "en": "True third finger",
+    "tr": "Üçüncü parmağı yerine oturt"
+   },
+   "goal": {
+    "en": "Match the third finger with the open string below it.",
+    "tr": "Üçüncü parmağı alttaki boş telle aynı sese getir."
+   },
+   "tip": {
+    "en": "G matches the open G an octave higher; D matches the open D.",
+    "tr": "Sol boş Sol'ün, Re boş Re'nin bir oktav üstüdür."
+   },
+   "play": "G3 G4 G3 G4 | D4 D5 D4 D5",
+   "meter": "4/4",
+   "bpm": 60,
+   "beat": "q",
+   "position": 1,
+   "stroke": "bow",
+   "pass": {
+    "by": "notes",
+    "share": 0.8,
+    "tempo": {
+     "open": 50,
+     "target": 60
+    },
+    "centsProposal": 35,
+    "heard": 0.8,
+    "text": {
+     "en": "To pass, at least 80 of 100 of the notes the app can judge are at the written pitch, and at least 80 of 100 notes are heard. From 50 beats a minute the next lesson opens; at 60 this one is completed.",
+     "tr": "Geçmek için uygulamanın değerlendirebildiği her 100 notanın en az 80 tanesi yazılı sesinde olmalı ve her 100 notanın en az 80 tanesi duyulmalı. Dakikada 50 vuruştan itibaren sonraki ders açılır; 60 vuruşta bu ders tamamlanır."
+    }
+   },
+   "status": "NOT APPROVED"
+  },
+  {
+   "id": "vln-s1-27",
+   "kind": "lesson",
+   "stage": 1,
+   "order": 27,
+   "skill": "fingers",
+   "programme": {
+    "week": 4,
+    "session": 2,
+    "block": "technique"
+   },
+   "title": {
+    "en": "C natural on G",
+    "tr": "Sol telinde Do"
+   },
+   "goal": {
+    "en": "Bring the third finger down to C natural.",
+    "tr": "Üçüncü parmakla Sol telinde Do sesini bas."
+   },
+   "tip": {
+    "en": "C is lower than C sharp: the fingers open differently.",
+    "tr": "Do, Do diyezden pestir: parmak aralığı değişir."
+   },
+   "play": "C4 D4 C4 D4 | B3 C4 D4:h",
+   "meter": "4/4",
+   "bpm": 60,
+   "beat": "q",
+   "position": 1,
+   "stroke": "bow",
+   "pass": {
+    "by": "notes",
+    "share": 0.8,
+    "tempo": {
+     "open": 50,
+     "target": 60
+    },
+    "centsProposal": 35,
+    "heard": 0.8,
+    "text": {
+     "en": "To pass, at least 80 of 100 of the notes the app can judge are at the written pitch, and at least 80 of 100 notes are heard. From 50 beats a minute the next lesson opens; at 60 this one is completed.",
+     "tr": "Geçmek için uygulamanın değerlendirebildiği her 100 notanın en az 80 tanesi yazılı sesinde olmalı ve her 100 notanın en az 80 tanesi duyulmalı. Dakikada 50 vuruştan itibaren sonraki ders açılır; 60 vuruşta bu ders tamamlanır."
+    }
+   },
+   "status": "NOT APPROVED"
+  },
+  {
+   "id": "vln-s1-28",
+   "kind": "lesson",
+   "stage": 1,
+   "order": 28,
+   "skill": "scale",
+   "programme": {
+    "week": 4,
+    "session": 2,
+    "block": "warm-up"
+   },
+   "title": {
+    "en": "G major, first octave",
+    "tr": "Sol majör, birinci oktav"
+   },
+   "goal": {
+    "en": "Play G major on the G and D strings.",
+    "tr": "Sol majörü Sol ve Re tellerinde çal."
+   },
+   "tip": {
+    "en": "On G the third finger is low, on D the second is high.",
+    "tr": "Sol telinde üçüncü parmak pes, Re telinde ikinci parmak tizdir."
+   },
+   "play": "G3:h A3:h | B3:h C4:h | D4:h E4:h | F#4:h G4:h",
+   "meter": "4/4",
+   "bpm": 60,
+   "beat": "q",
+   "position": 1,
+   "stroke": "bow",
+   "pass": {
+    "by": "notes",
+    "share": 0.8,
+    "tempo": {
+     "open": 50,
+     "target": 60
+    },
+    "centsProposal": 35,
+    "heard": 0.8,
+    "text": {
+     "en": "To pass, at least 80 of 100 of the notes the app can judge are at the written pitch, and at least 80 of 100 notes are heard. From 50 beats a minute the next lesson opens; at 60 this one is completed.",
+     "tr": "Geçmek için uygulamanın değerlendirebildiği her 100 notanın en az 80 tanesi yazılı sesinde olmalı ve her 100 notanın en az 80 tanesi duyulmalı. Dakikada 50 vuruştan itibaren sonraki ders açılır; 60 vuruşta bu ders tamamlanır."
+    }
+   },
+   "status": "NOT APPROVED"
+  },
+  {
+   "id": "vln-s1-29",
+   "kind": "lesson",
+   "stage": 1,
+   "order": 29,
+   "skill": "ear",
+   "programme": {
+    "week": 4,
+    "session": 3,
+    "block": "ear-or-reading"
+   },
+   "title": {
+    "en": "Notes of the G chord",
+    "tr": "Sol akorunun sesleri"
+   },
+   "goal": {
+    "en": "Play G, B and D and listen to how they fit.",
+    "tr": "Sol, Si ve Re çal; uyumlarını dinle."
+   },
+   "tip": {
+    "en": "Hear the note in your head before you bow it.",
+    "tr": "Çalmadan önce sesi içinden duy."
+   },
+   "play": "G3:h B3:h | D4:h G4:h | D4:h B3:h | G3:w",
+   "meter": "4/4",
+   "bpm": 60,
+   "beat": "q",
+   "position": 1,
+   "stroke": "bow",
+   "pass": {
+    "by": "notes",
+    "share": 0.8,
+    "tempo": {
+     "open": 50,
+     "target": 60
+    },
+    "centsProposal": 35,
+    "heard": 0.8,
+    "text": {
+     "en": "To pass, at least 80 of 100 of the notes the app can judge are at the written pitch, and at least 80 of 100 notes are heard. From 50 beats a minute the next lesson opens; at 60 this one is completed.",
+     "tr": "Geçmek için uygulamanın değerlendirebildiği her 100 notanın en az 80 tanesi yazılı sesinde olmalı ve her 100 notanın en az 80 tanesi duyulmalı. Dakikada 50 vuruştan itibaren sonraki ders açılır; 60 vuruşta bu ders tamamlanır."
+    }
+   },
+   "status": "NOT APPROVED"
+  },
+  {
+   "id": "vln-s1-30",
+   "kind": "lesson",
+   "stage": 1,
+   "order": 30,
+   "skill": "rhythm",
+   "programme": {
+    "week": 4,
+    "session": 3,
+    "block": "piece"
+   },
+   "title": {
+    "en": "Low river",
+    "tr": "Derin ırmak"
+   },
+   "goal": {
+    "en": "Play a calm tune on the low strings.",
+    "tr": "Kalın tellerde sakin bir ezgi çal."
+   },
+   "tip": {
+    "en": "Low strings need a slower bow to speak.",
+    "tr": "Kalın teller konuşmak için daha yavaş yay ister."
+   },
+   "play": "G3 B3 D4 B3 | C4 C4 B3:h | A3 C4 B3 A3 | G3:w",
+   "meter": "4/4",
+   "bpm": 76,
+   "beat": "q",
+   "position": 1,
+   "stroke": "bow",
+   "pass": {
+    "by": "notes",
+    "share": 0.8,
+    "tempo": {
+     "open": 66,
+     "target": 76
+    },
+    "centsProposal": 35,
+    "heard": 0.8,
+    "text": {
+     "en": "To pass, at least 80 of 100 of the notes the app can judge are at the written pitch, and at least 80 of 100 notes are heard. From 66 beats a minute the next lesson opens; at 76 this one is completed.",
+     "tr": "Geçmek için uygulamanın değerlendirebildiği her 100 notanın en az 80 tanesi yazılı sesinde olmalı ve her 100 notanın en az 80 tanesi duyulmalı. Dakikada 66 vuruştan itibaren sonraki ders açılır; 76 vuruşta bu ders tamamlanır."
+    }
+   },
+   "status": "NOT APPROVED"
+  },
+  {
+   "id": "vln-s1-31",
+   "kind": "lesson",
+   "stage": 1,
+   "order": 31,
+   "skill": "bow",
+   "programme": {
+    "week": 4,
+    "session": 4,
+    "block": "warm-up"
+   },
+   "title": {
+    "en": "Four beat bows",
+    "tr": "Dört vuruşluk yaylar"
+   },
+   "goal": {
+    "en": "Hold one even tone for four slow beats.",
+    "tr": "Dört yavaş vuruş boyunca tek ve eşit bir ses tut."
+   },
+   "tip": {
+    "en": "Save bow at the start so it lasts.",
+    "tr": "Yay yetsin diye başta idareli kullan."
+   },
+   "play": "D4:w | A4:w | G3:w | E5:w",
+   "meter": "4/4",
+   "bpm": 50,
+   "beat": "q",
+   "position": 1,
+   "stroke": "bow",
+   "pass": {
+    "by": "notes",
+    "share": 0.8,
+    "tempo": {
+     "open": 40,
+     "target": 50
+    },
+    "centsProposal": 35,
+    "heard": 0.8,
+    "text": {
+     "en": "To pass, at least 80 of 100 of the notes the app can judge are at the written pitch, and at least 80 of 100 notes are heard. From 40 beats a minute the next lesson opens; at 50 this one is completed.",
+     "tr": "Geçmek için uygulamanın değerlendirebildiği her 100 notanın en az 80 tanesi yazılı sesinde olmalı ve her 100 notanın en az 80 tanesi duyulmalı. Dakikada 40 vuruştan itibaren sonraki ders açılır; 50 vuruşta bu ders tamamlanır."
+    }
+   },
+   "status": "NOT APPROVED"
+  },
+  {
+   "id": "vln-s1-32",
+   "kind": "lesson",
+   "stage": 1,
+   "order": 32,
+   "skill": "bow",
+   "programme": {
+    "week": 4,
+    "session": 4,
+    "block": "technique"
+   },
+   "title": {
+    "en": "Dividing the bow",
+    "tr": "Yayı bölmek"
+   },
+   "goal": {
+    "en": "Use the whole bow for long notes and half for short ones.",
+    "tr": "Uzun notalarda bütün yayı, kısalarda yarısını kullan."
+   },
+   "tip": {
+    "en": "Come back to the same place on the bow.",
+    "tr": "Yayda aynı noktaya geri dön."
+   },
+   "play": "A4:h A4 A4 | D4:h D4 D4 | A4 A4 A4:h | D4:w",
+   "meter": "4/4",
+   "bpm": 66,
+   "beat": "q",
+   "position": 1,
+   "stroke": "bow",
+   "pass": {
+    "by": "notes",
+    "share": 0.8,
+    "tempo": {
+     "open": 56,
+     "target": 66
+    },
+    "centsProposal": 35,
+    "heard": 0.8,
+    "text": {
+     "en": "To pass, at least 80 of 100 of the notes the app can judge are at the written pitch, and at least 80 of 100 notes are heard. From 56 beats a minute the next lesson opens; at 66 this one is completed.",
+     "tr": "Geçmek için uygulamanın değerlendirebildiği her 100 notanın en az 80 tanesi yazılı sesinde olmalı ve her 100 notanın en az 80 tanesi duyulmalı. Dakikada 56 vuruştan itibaren sonraki ders açılır; 66 vuruşta bu ders tamamlanır."
+    }
+   },
+   "status": "NOT APPROVED"
+  },
+  {
+   "id": "vln-s1-33",
+   "kind": "lesson",
+   "stage": 1,
+   "order": 33,
+   "skill": "dynamics",
+   "programme": {
+    "week": 5,
+    "session": 1,
+    "block": "technique"
+   },
+   "title": {
+    "en": "Soft and strong",
+    "tr": "Hafif ve güçlü"
+   },
+   "goal": {
+    "en": "Make two bars soft and two bars strong.",
+    "tr": "İki ölçüyü hafif, iki ölçüyü güçlü çal."
+   },
+   "tip": {
+    "en": "Change the bow speed, not the finger pressure.",
+    "tr": "Parmak baskısını değil, yay hızını değiştir."
+   },
+   "play": "D4:w | D4:w | A4:w | A4:w",
+   "meter": "4/4",
+   "bpm": 60,
+   "beat": "q",
+   "position": 1,
+   "checks": [
+    {
+     "en": "I could hear the soft and the strong bars apart.",
+     "tr": "Hafif ve güçlü ölçüler kulağa farklı geldi."
+    },
+    {
+     "en": "The pitch stayed the same in both.",
+     "tr": "Ses yüksekliği ikisinde de aynı kaldı."
+    }
+   ],
+   "stroke": "bow",
+   "pass": {
+    "by": "self",
+    "text": {
+     "en": "Tick every line of your own check. The app does not measure this.",
+     "tr": "Kendi kontrolündeki her satırı işaretle. Uygulama bunu ölçmez."
+    }
+   },
+   "status": "NOT APPROVED"
+  },
+  {
+   "id": "vln-s1-34",
+   "kind": "lesson",
+   "stage": 1,
+   "order": 34,
+   "skill": "reading",
+   "programme": {
+    "week": 5,
+    "session": 1,
+    "block": "ear-or-reading"
+   },
+   "title": {
+    "en": "Reading low notes",
+    "tr": "Pes notaları okumak"
+   },
+   "goal": {
+    "en": "Read notes below the staff on added lines.",
+    "tr": "Portenin altındaki ek çizgi notalarını oku."
+   },
+   "tip": {
+    "en": "Open G sits under two added lines.",
+    "tr": "Boş Sol iki ek çizginin altındadır."
+   },
+   "play": "G3:h D4:h | C4:h E4:h | B3:h A3:h | G3:w",
+   "meter": "4/4",
+   "bpm": 60,
+   "beat": "q",
+   "position": 1,
+   "stroke": "bow",
+   "pass": {
+    "by": "notes",
+    "share": 0.8,
+    "tempo": {
+     "open": 50,
+     "target": 60
+    },
+    "centsProposal": 35,
+    "heard": 0.8,
+    "text": {
+     "en": "To pass, at least 80 of 100 of the notes the app can judge are at the written pitch, and at least 80 of 100 notes are heard. From 50 beats a minute the next lesson opens; at 60 this one is completed.",
+     "tr": "Geçmek için uygulamanın değerlendirebildiği her 100 notanın en az 80 tanesi yazılı sesinde olmalı ve her 100 notanın en az 80 tanesi duyulmalı. Dakikada 50 vuruştan itibaren sonraki ders açılır; 60 vuruşta bu ders tamamlanır."
+    }
+   },
+   "status": "NOT APPROVED"
+  },
+  {
+   "id": "vln-s1-35",
+   "kind": "lesson",
+   "stage": 1,
+   "order": 35,
+   "skill": "rhythm",
+   "programme": {
+    "week": 5,
+    "session": 2,
+    "block": "piece"
+   },
+   "title": {
+    "en": "Kite",
+    "tr": "Uçurtma"
+   },
+   "goal": {
+    "en": "Play a light tune on the A and E strings.",
+    "tr": "La ve Mi tellerinde hafif bir ezgi çal."
+   },
+   "tip": {
+    "en": "Cross to E with a small arm move.",
+    "tr": "Mi teline küçük bir kol hareketiyle geç."
+   },
+   "play": "E5 C#5 A4 C#5 | D5:e C#5:e B4:e A4:e B4:h | E5 C#5 A4 C#5 | B4:e C#5:e B4 A4:h",
+   "meter": "4/4",
+   "bpm": 80,
+   "beat": "q",
+   "position": 1,
+   "stroke": "bow",
+   "pass": {
+    "by": "notes",
+    "share": 0.8,
+    "tempo": {
+     "open": 70,
+     "target": 80
+    },
+    "centsProposal": 35,
+    "heard": 0.8,
+    "text": {
+     "en": "To pass, at least 80 of 100 of the notes the app can judge are at the written pitch, and at least 80 of 100 notes are heard. From 70 beats a minute the next lesson opens; at 80 this one is completed.",
+     "tr": "Geçmek için uygulamanın değerlendirebildiği her 100 notanın en az 80 tanesi yazılı sesinde olmalı ve her 100 notanın en az 80 tanesi duyulmalı. Dakikada 70 vuruştan itibaren sonraki ders açılır; 80 vuruşta bu ders tamamlanır."
+    }
+   },
+   "status": "NOT APPROVED"
+  },
+  {
+   "id": "vln-s1-36",
+   "kind": "lesson",
+   "stage": 1,
+   "order": 36,
+   "skill": "review",
+   "programme": {
+    "week": 5,
+    "session": 2,
+    "block": "review"
+   },
+   "title": {
+    "en": "Finger check",
+    "tr": "Parmak kontrolü"
+   },
+   "goal": {
+    "en": "Find notes on every string without sliding.",
+    "tr": "Her telde notaları kaydırmadan bul."
+   },
+   "tip": {
+    "en": "If a note is off, lift and place again.",
+    "tr": "Nota kayarsa parmağı kaldırıp yeniden koy."
+   },
+   "play": "G3 D4 A4 E5 | F#4 C#5 B3 G#5 | D4 E4 F#4 G4 | A4:w",
+   "meter": "4/4",
+   "bpm": 66,
+   "beat": "q",
+   "position": 1,
+   "stroke": "bow",
+   "pass": {
+    "by": "notes",
+    "share": 0.8,
+    "tempo": {
+     "open": 56,
+     "target": 66
+    },
+    "centsProposal": 35,
+    "heard": 0.8,
+    "text": {
+     "en": "To pass, at least 80 of 100 of the notes the app can judge are at the written pitch, and at least 80 of 100 notes are heard. From 56 beats a minute the next lesson opens; at 66 this one is completed.",
+     "tr": "Geçmek için uygulamanın değerlendirebildiği her 100 notanın en az 80 tanesi yazılı sesinde olmalı ve her 100 notanın en az 80 tanesi duyulmalı. Dakikada 56 vuruştan itibaren sonraki ders açılır; 66 vuruşta bu ders tamamlanır."
+    }
+   },
+   "status": "NOT APPROVED"
+  },
+  {
+   "id": "vln-s1-37",
+   "kind": "lesson",
+   "stage": 1,
+   "order": 37,
+   "skill": "review",
+   "programme": {
+    "week": 5,
+    "session": 3,
+    "block": "review"
+   },
+   "title": {
+    "en": "Garden gate",
+    "tr": "Bahçe kapısı"
+   },
+   "goal": {
+    "en": "Join your D scale notes into a tune.",
+    "tr": "Re dizisi seslerini bir ezgide birleştir."
+   },
+   "tip": {
+    "en": "Play slowly first, then at the written speed.",
+    "tr": "Önce yavaş, sonra yazılı hızda çal."
+   },
+   "play": "D4 F#4 A4 F#4 | G4 B4 A4:h | D5 C#5 B4 A4 | G4 E4 D4:h",
+   "meter": "4/4",
+   "bpm": 80,
+   "beat": "q",
+   "position": 1,
+   "stroke": "bow",
+   "pass": {
+    "by": "notes",
+    "share": 0.8,
+    "tempo": {
+     "open": 70,
+     "target": 80
+    },
+    "centsProposal": 35,
+    "heard": 0.8,
+    "text": {
+     "en": "To pass, at least 80 of 100 of the notes the app can judge are at the written pitch, and at least 80 of 100 notes are heard. From 70 beats a minute the next lesson opens; at 80 this one is completed.",
+     "tr": "Geçmek için uygulamanın değerlendirebildiği her 100 notanın en az 80 tanesi yazılı sesinde olmalı ve her 100 notanın en az 80 tanesi duyulmalı. Dakikada 70 vuruştan itibaren sonraki ders açılır; 80 vuruşta bu ders tamamlanır."
+    }
+   },
+   "status": "NOT APPROVED"
+  },
+  {
+   "id": "vln-s1-38",
+   "kind": "lesson",
+   "stage": 1,
+   "order": 38,
+   "skill": "review",
+   "programme": {
+    "week": 5,
+    "session": 3,
+    "block": "review"
+   },
+   "title": {
+    "en": "Evening song",
+    "tr": "Akşam ezgisi"
+   },
+   "goal": {
+    "en": "Mix slurred and separate bows in one tune.",
+    "tr": "Bir ezgide bağlı ve ayrı yayları karıştır."
+   },
+   "tip": {
+    "en": "Mark the slurs with your eyes before you start.",
+    "tr": "Başlamadan bağları gözünle bul."
+   },
+   "play": "D4~ F#4 A4 A4 | B4~ A4 G4:h | F#4:e G4:e A4 F#4 E4 | D4:w",
+   "meter": "4/4",
+   "bpm": 72,
+   "beat": "q",
+   "position": 1,
+   "stroke": "bow",
+   "pass": {
+    "by": "notes",
+    "share": 0.8,
+    "tempo": {
+     "open": 62,
+     "target": 72
+    },
+    "centsProposal": 35,
+    "heard": 0.8,
+    "text": {
+     "en": "To pass, at least 80 of 100 of the notes the app can judge are at the written pitch, and at least 80 of 100 notes are heard. From 62 beats a minute the next lesson opens; at 72 this one is completed.",
+     "tr": "Geçmek için uygulamanın değerlendirebildiği her 100 notanın en az 80 tanesi yazılı sesinde olmalı ve her 100 notanın en az 80 tanesi duyulmalı. Dakikada 62 vuruştan itibaren sonraki ders açılır; 72 vuruşta bu ders tamamlanır."
+    }
+   },
+   "status": "NOT APPROVED"
+  },
+  {
+   "id": "vln-s1-test",
+   "kind": "test",
+   "stage": 1,
+   "order": 39,
+   "skill": "test",
+   "programme": {
+    "week": 5,
+    "session": 4,
+    "block": "review"
+   },
+   "title": {
+    "en": "Level test: basics",
+    "tr": "Seviye testi: temeller"
+   },
+   "goal": {
+    "en": "Show the D scale, low notes and eighth notes.",
+    "tr": "Re dizisini, pes sesleri ve sekizlikleri göster."
+   },
+   "tip": {
+    "en": "Tune first, then take one quiet breath.",
+    "tr": "Önce akort et, sonra sakin bir nefes al."
+   },
+   "play": "D4 E4 F#4 G4 | A4 B4 C#5 D5 | G3 A3 B3 C4 | D4:w | A4:e A4:e A4 F#4:h | D4:w",
+   "meter": "4/4",
+   "bpm": 66,
+   "beat": "q",
+   "position": 1,
+   "parts": [
+    {
+     "bars": [
+      1,
+      2
+     ],
+     "title": {
+      "en": "D scale",
+      "tr": "Re dizisi"
+     }
+    },
+    {
+     "bars": [
+      3,
+      4
+     ],
+     "title": {
+      "en": "Low notes",
+      "tr": "Pes sesler"
+     }
+    },
+    {
+     "bars": [
+      5,
+      6
+     ],
+     "title": {
+      "en": "Eighth notes",
+      "tr": "Sekizlikler"
+     }
+    }
+   ],
+   "stroke": "bow",
+   "pass": {
+    "by": "test",
+    "share": 0.8,
+    "tempo": {
+     "open": 66,
+     "target": 66
+    },
+    "centsProposal": 35,
+    "text": {
+     "en": "To pass, in every part at least 80 of 100 of all its notes are at the written pitch, at 66 beats a minute or faster. A note the app does not hear counts as missed. A passed part stays passed.",
+     "tr": "Geçmek için her bölümde tüm notaların her 100 tanesinden en az 80 tanesi, dakikada en az 66 vuruş hızında yazılı sesinde olmalı. Uygulamanın duymadığı nota kaçırılmış sayılır. Geçilen bölüm geçilmiş kalır."
+    }
+   },
+   "status": "NOT APPROVED"
+  }
+ ]
+}

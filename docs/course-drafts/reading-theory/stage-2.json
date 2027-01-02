@@ -1,0 +1,2844 @@
+{
+ "stage": 2,
+ "title": {
+  "en": "Scales and keys",
+  "tr": "Diziler ve tonlar"
+ },
+ "lessons": [
+  {
+   "id": "rt-s2-01",
+   "kind": "lesson",
+   "stage": 2,
+   "status": "NOT APPROVED",
+   "programme": {
+    "week": 1,
+    "session": 1,
+    "minutes": 14
+   },
+   "title": {
+    "en": "Half and whole steps",
+    "tr": "Yarım ve tam ses"
+   },
+   "goal": {
+    "en": "Tell a half step from a whole step.",
+    "tr": "Yarım sesi tam sesten ayırın."
+   },
+   "text": {
+    "en": "A half step is the next key or fret; a whole step is two half steps. E to F and B to C are half steps.",
+    "tr": "Yarım ses en yakın tuş ya da perdedir; tam ses iki yarım sestir. Mi-fa ve si-do arası yarım sestir."
+   },
+   "play": {
+    "clef": "treble",
+    "time": "4/4",
+    "bars": [
+     [
+      "E4:h",
+      "F4:h"
+     ],
+     [
+      "B4:h",
+      "C5:h"
+     ],
+     [
+      "C4:h",
+      "D4:h"
+     ]
+    ]
+   },
+   "tempo": 60,
+   "questions": [
+    {
+     "prompt": {
+      "en": "Half step or whole step?",
+      "tr": "Yarım ses mi, tam ses mi?"
+     },
+     "answer": {
+      "en": "half step",
+      "tr": "yarım ses"
+     },
+     "choices": [
+      {
+       "en": "whole step",
+       "tr": "tam ses"
+      },
+      {
+       "en": "half step",
+       "tr": "yarım ses"
+      }
+     ],
+     "verify": {
+      "type": "step",
+      "notes": [
+       "E4",
+       "F4"
+      ]
+     }
+    },
+    {
+     "prompt": {
+      "en": "Half step or whole step?",
+      "tr": "Yarım ses mi, tam ses mi?"
+     },
+     "answer": {
+      "en": "whole step",
+      "tr": "tam ses"
+     },
+     "choices": [
+      {
+       "en": "whole step",
+       "tr": "tam ses"
+      },
+      {
+       "en": "half step",
+       "tr": "yarım ses"
+      }
+     ],
+     "verify": {
+      "type": "step",
+      "notes": [
+       "C4",
+       "D4"
+      ]
+     }
+    },
+    {
+     "prompt": {
+      "en": "Half step or whole step?",
+      "tr": "Yarım ses mi, tam ses mi?"
+     },
+     "answer": {
+      "en": "whole step",
+      "tr": "tam ses"
+     },
+     "choices": [
+      {
+       "en": "whole step",
+       "tr": "tam ses"
+      },
+      {
+       "en": "half step",
+       "tr": "yarım ses"
+      }
+     ],
+     "verify": {
+      "type": "step",
+      "notes": [
+       "F4",
+       "G4"
+      ]
+     }
+    },
+    {
+     "prompt": {
+      "en": "Half step or whole step?",
+      "tr": "Yarım ses mi, tam ses mi?"
+     },
+     "answer": {
+      "en": "half step",
+      "tr": "yarım ses"
+     },
+     "choices": [
+      {
+       "en": "whole step",
+       "tr": "tam ses"
+      },
+      {
+       "en": "half step",
+       "tr": "yarım ses"
+      }
+     ],
+     "verify": {
+      "type": "step",
+      "notes": [
+       "B4",
+       "C5"
+      ]
+     }
+    }
+   ],
+   "pass": {
+    "correct": 4,
+    "of": 4,
+    "rule": {
+     "en": "4 of 4 answers correct.",
+     "tr": "4 sorudan 4 doğru yanıt."
+    }
+   }
+  },
+  {
+   "id": "rt-s2-02",
+   "kind": "lesson",
+   "stage": 2,
+   "status": "NOT APPROVED",
+   "programme": {
+    "week": 1,
+    "session": 2,
+    "minutes": 14
+   },
+   "title": {
+    "en": "The C major scale",
+    "tr": "Do majör dizisi"
+   },
+   "goal": {
+    "en": "Read and say the C major scale.",
+    "tr": "Do majör dizisini okuyup söyleyin."
+   },
+   "text": {
+    "en": "A major scale goes: whole, whole, half, whole, whole, whole, half.",
+    "tr": "Majör dizi şöyle ilerler: tam, tam, yarım, tam, tam, tam, yarım."
+   },
+   "play": {
+    "clef": "treble",
+    "time": "4/4",
+    "bars": [
+     [
+      "C4:q",
+      "D4:q",
+      "E4:q",
+      "F4:q"
+     ],
+     [
+      "G4:q",
+      "A4:q",
+      "B4:q",
+      "C5:q"
+     ]
+    ]
+   },
+   "tempo": 70,
+   "questions": [
+    {
+     "prompt": {
+      "en": "C major: which is the 3rd note?",
+      "tr": "Do majör dizisinin 3. sesi hangisi?"
+     },
+     "answer": "E",
+     "choices": [
+      "G",
+      "F",
+      "E",
+      "A"
+     ],
+     "verify": {
+      "type": "degree",
+      "root": "C4",
+      "scale": "major",
+      "degree": 3
+     }
+    },
+    {
+     "prompt": {
+      "en": "C major: which is the 5th note?",
+      "tr": "Do majör dizisinin 5. sesi hangisi?"
+     },
+     "answer": "G",
+     "choices": [
+      "C",
+      "B",
+      "A",
+      "G"
+     ],
+     "verify": {
+      "type": "degree",
+      "root": "C4",
+      "scale": "major",
+      "degree": 5
+     }
+    },
+    {
+     "prompt": {
+      "en": "C major: which is the 7th note?",
+      "tr": "Do majör dizisinin 7. sesi hangisi?"
+     },
+     "answer": "B",
+     "choices": [
+      "C",
+      "E",
+      "B",
+      "D"
+     ],
+     "verify": {
+      "type": "degree",
+      "root": "C4",
+      "scale": "major",
+      "degree": 7
+     }
+    },
+    {
+     "prompt": {
+      "en": "Where are the half steps of a major scale?",
+      "tr": "Majör dizide yarım sesler nerededir?"
+     },
+     "answer": {
+      "en": "3-4 and 7-8",
+      "tr": "3-4 ve 7-8 arası"
+     },
+     "choices": [
+      {
+       "en": "1-2 and 4-5",
+       "tr": "1-2 ve 4-5 arası"
+      },
+      {
+       "en": "3-4 and 7-8",
+       "tr": "3-4 ve 7-8 arası"
+      },
+      {
+       "en": "2-3 and 5-6",
+       "tr": "2-3 ve 5-6 arası"
+      }
+     ]
+    }
+   ],
+   "pass": {
+    "correct": 4,
+    "of": 4,
+    "rule": {
+     "en": "4 of 4 answers correct.",
+     "tr": "4 sorudan 4 doğru yanıt."
+    }
+   }
+  },
+  {
+   "id": "rt-s2-03",
+   "kind": "lesson",
+   "stage": 2,
+   "status": "NOT APPROVED",
+   "programme": {
+    "week": 1,
+    "session": 3,
+    "minutes": 14
+   },
+   "title": {
+    "en": "G major",
+    "tr": "Sol majör"
+   },
+   "goal": {
+    "en": "Read the G major scale with its F sharp.",
+    "tr": "Sol majör dizisini fa diyeziyle okuyun."
+   },
+   "text": {
+    "en": "G major needs one sharp, F sharp, to keep the major pattern.",
+    "tr": "Majör düzeni korumak için sol majörde tek diyez vardır: fa diyez."
+   },
+   "play": {
+    "clef": "treble",
+    "time": "4/4",
+    "bars": [
+     [
+      "G4:q",
+      "A4:q",
+      "B4:q",
+      "C5:q"
+     ],
+     [
+      "D5:q",
+      "E5:q",
+      "F#5:q",
+      "G5:q"
+     ]
+    ],
+    "keys": [
+     "1#",
+     "1#"
+    ]
+   },
+   "tempo": 70,
+   "questions": [
+    {
+     "prompt": {
+      "en": "G major: which is the 3rd note?",
+      "tr": "Sol majör dizisinin 3. sesi hangisi?"
+     },
+     "answer": "B",
+     "choices": [
+      "E",
+      "D",
+      "C",
+      "B"
+     ],
+     "verify": {
+      "type": "degree",
+      "root": "G4",
+      "scale": "major",
+      "degree": 3
+     }
+    },
+    {
+     "prompt": {
+      "en": "G major: which is the 7th note?",
+      "tr": "Sol majör dizisinin 7. sesi hangisi?"
+     },
+     "answer": "F#",
+     "choices": [
+      "F#",
+      "G",
+      "B",
+      "A"
+     ],
+     "verify": {
+      "type": "degree",
+      "root": "G4",
+      "scale": "major",
+      "degree": 7
+     }
+    },
+    {
+     "prompt": {
+      "en": "G major: which is the 4th note?",
+      "tr": "Sol majör dizisinin 4. sesi hangisi?"
+     },
+     "answer": "C",
+     "choices": [
+      "C",
+      "D",
+      "F#",
+      "E"
+     ],
+     "verify": {
+      "type": "degree",
+      "root": "G4",
+      "scale": "major",
+      "degree": 4
+     }
+    },
+    {
+     "prompt": {
+      "en": "How many sharps or flats does G major have?",
+      "tr": "Sol majör donanımında kaç diyez ya da bemol var?"
+     },
+     "answer": "1#",
+     "choices": [
+      "4#",
+      "1#",
+      "2#",
+      "3#"
+     ],
+     "verify": {
+      "type": "keysig",
+      "tonic": "G",
+      "mode": "major"
+     }
+    }
+   ],
+   "pass": {
+    "correct": 4,
+    "of": 4,
+    "rule": {
+     "en": "4 of 4 answers correct.",
+     "tr": "4 sorudan 4 doğru yanıt."
+    }
+   }
+  },
+  {
+   "id": "rt-s2-04",
+   "kind": "lesson",
+   "stage": 2,
+   "status": "NOT APPROVED",
+   "programme": {
+    "week": 1,
+    "session": 4,
+    "minutes": 14
+   },
+   "title": {
+    "en": "F major",
+    "tr": "Fa majör"
+   },
+   "goal": {
+    "en": "Read the F major scale with its B flat.",
+    "tr": "Fa majör dizisini si bemolüyle okuyun."
+   },
+   "text": {
+    "en": "F major needs one flat, B flat.",
+    "tr": "Fa majörde tek bemol vardır: si bemol."
+   },
+   "play": {
+    "clef": "treble",
+    "time": "4/4",
+    "bars": [
+     [
+      "F4:q",
+      "G4:q",
+      "A4:q",
+      "Bb4:q"
+     ],
+     [
+      "C5:q",
+      "D5:q",
+      "E5:q",
+      "F5:q"
+     ]
+    ],
+    "keys": [
+     "1b",
+     "1b"
+    ]
+   },
+   "tempo": 70,
+   "questions": [
+    {
+     "prompt": {
+      "en": "F major: which is the 4th note?",
+      "tr": "Fa majör dizisinin 4. sesi hangisi?"
+     },
+     "answer": "Bb",
+     "choices": [
+      "D",
+      "E",
+      "C",
+      "Bb"
+     ],
+     "verify": {
+      "type": "degree",
+      "root": "F4",
+      "scale": "major",
+      "degree": 4
+     }
+    },
+    {
+     "prompt": {
+      "en": "F major: which is the 3rd note?",
+      "tr": "Fa majör dizisinin 3. sesi hangisi?"
+     },
+     "answer": "A",
+     "choices": [
+      "C",
+      "A",
+      "Bb",
+      "D"
+     ],
+     "verify": {
+      "type": "degree",
+      "root": "F4",
+      "scale": "major",
+      "degree": 3
+     }
+    },
+    {
+     "prompt": {
+      "en": "F major: which is the 5th note?",
+      "tr": "Fa majör dizisinin 5. sesi hangisi?"
+     },
+     "answer": "C",
+     "choices": [
+      "C",
+      "F",
+      "D",
+      "E"
+     ],
+     "verify": {
+      "type": "degree",
+      "root": "F4",
+      "scale": "major",
+      "degree": 5
+     }
+    },
+    {
+     "prompt": {
+      "en": "How many sharps or flats does F major have?",
+      "tr": "Fa majör donanımında kaç diyez ya da bemol var?"
+     },
+     "answer": "1b",
+     "choices": [
+      "3b",
+      "1b",
+      "2b",
+      "4b"
+     ],
+     "verify": {
+      "type": "keysig",
+      "tonic": "F",
+      "mode": "major"
+     }
+    }
+   ],
+   "pass": {
+    "correct": 4,
+    "of": 4,
+    "rule": {
+     "en": "4 of 4 answers correct.",
+     "tr": "4 sorudan 4 doğru yanıt."
+    }
+   }
+  },
+  {
+   "id": "rt-s2-05",
+   "kind": "lesson",
+   "stage": 2,
+   "status": "NOT APPROVED",
+   "programme": {
+    "week": 2,
+    "session": 1,
+    "minutes": 14
+   },
+   "title": {
+    "en": "Key signatures",
+    "tr": "Donanım"
+   },
+   "goal": {
+    "en": "Apply a key signature to the whole line.",
+    "tr": "Donanımı bütün satıra uygulayın."
+   },
+   "text": {
+    "en": "Sharps or flats written beside the clef hold for every such note in the piece.",
+    "tr": "Anahtarın yanına yazılan diyez ve bemoller parçadaki o adlı bütün notalar için geçerlidir."
+   },
+   "play": {
+    "clef": "treble",
+    "time": "4/4",
+    "bars": [
+     [
+      "G4:q",
+      "A4:q",
+      "B4:q",
+      "C5:q"
+     ],
+     [
+      "D5:q",
+      "E5:q",
+      "F#5:q",
+      "G5:q"
+     ]
+    ],
+    "keys": [
+     "1#",
+     "1#"
+    ]
+   },
+   "tempo": 70,
+   "questions": [
+    {
+     "prompt": {
+      "en": "How many sharps or flats does C major have?",
+      "tr": "Do majör donanımında kaç diyez ya da bemol var?"
+     },
+     "answer": "0",
+     "choices": [
+      "2#",
+      "3#",
+      "0",
+      "1#"
+     ],
+     "verify": {
+      "type": "keysig",
+      "tonic": "C",
+      "mode": "major"
+     }
+    },
+    {
+     "prompt": {
+      "en": "How many sharps or flats does G major have?",
+      "tr": "Sol majör donanımında kaç diyez ya da bemol var?"
+     },
+     "answer": "1#",
+     "choices": [
+      "3#",
+      "2#",
+      "1#",
+      "4#"
+     ],
+     "verify": {
+      "type": "keysig",
+      "tonic": "G",
+      "mode": "major"
+     }
+    },
+    {
+     "prompt": {
+      "en": "How many sharps or flats does F major have?",
+      "tr": "Fa majör donanımında kaç diyez ya da bemol var?"
+     },
+     "answer": "1b",
+     "choices": [
+      "4b",
+      "3b",
+      "2b",
+      "1b"
+     ],
+     "verify": {
+      "type": "keysig",
+      "tonic": "F",
+      "mode": "major"
+     }
+    },
+    {
+     "prompt": {
+      "en": "One sharp beside the clef: which note is raised?",
+      "tr": "Anahtarın yanında tek diyez: hangi nota incelir?"
+     },
+     "answer": {
+      "en": "every F",
+      "tr": "bütün fa notaları"
+     },
+     "choices": [
+      {
+       "en": "every C",
+       "tr": "bütün do notaları"
+      },
+      {
+       "en": "only the first F",
+       "tr": "yalnız ilk fa"
+      },
+      {
+       "en": "every F",
+       "tr": "bütün fa notaları"
+      }
+     ]
+    }
+   ],
+   "pass": {
+    "correct": 4,
+    "of": 4,
+    "rule": {
+     "en": "4 of 4 answers correct.",
+     "tr": "4 sorudan 4 doğru yanıt."
+    }
+   }
+  },
+  {
+   "id": "rt-s2-06",
+   "kind": "lesson",
+   "stage": 2,
+   "status": "NOT APPROVED",
+   "programme": {
+    "week": 2,
+    "session": 2,
+    "minutes": 14
+   },
+   "title": {
+    "en": "D major",
+    "tr": "Re majör"
+   },
+   "goal": {
+    "en": "Read the D major scale.",
+    "tr": "Re majör dizisini okuyun."
+   },
+   "text": {
+    "en": "D major has two sharps: F sharp and C sharp.",
+    "tr": "Re majörde iki diyez vardır: fa diyez ve do diyez."
+   },
+   "play": {
+    "clef": "treble",
+    "time": "4/4",
+    "bars": [
+     [
+      "D4:q",
+      "E4:q",
+      "F#4:q",
+      "G4:q"
+     ],
+     [
+      "A4:q",
+      "B4:q",
+      "C#5:q",
+      "D5:q"
+     ]
+    ],
+    "keys": [
+     "2#",
+     "2#"
+    ]
+   },
+   "tempo": 70,
+   "questions": [
+    {
+     "prompt": {
+      "en": "D major: which is the 3rd note?",
+      "tr": "Re majör dizisinin 3. sesi hangisi?"
+     },
+     "answer": "F#",
+     "choices": [
+      "G",
+      "B",
+      "A",
+      "F#"
+     ],
+     "verify": {
+      "type": "degree",
+      "root": "D4",
+      "scale": "major",
+      "degree": 3
+     }
+    },
+    {
+     "prompt": {
+      "en": "D major: which is the 7th note?",
+      "tr": "Re majör dizisinin 7. sesi hangisi?"
+     },
+     "answer": "C#",
+     "choices": [
+      "C#",
+      "E",
+      "D",
+      "F#"
+     ],
+     "verify": {
+      "type": "degree",
+      "root": "D4",
+      "scale": "major",
+      "degree": 7
+     }
+    },
+    {
+     "prompt": {
+      "en": "D major: which is the 4th note?",
+      "tr": "Re majör dizisinin 4. sesi hangisi?"
+     },
+     "answer": "G",
+     "choices": [
+      "G",
+      "A",
+      "B",
+      "C#"
+     ],
+     "verify": {
+      "type": "degree",
+      "root": "D4",
+      "scale": "major",
+      "degree": 4
+     }
+    },
+    {
+     "prompt": {
+      "en": "How many sharps or flats does D major have?",
+      "tr": "Re majör donanımında kaç diyez ya da bemol var?"
+     },
+     "answer": "2#",
+     "choices": [
+      "1b",
+      "2#",
+      "4#",
+      "3#"
+     ],
+     "verify": {
+      "type": "keysig",
+      "tonic": "D",
+      "mode": "major"
+     }
+    }
+   ],
+   "pass": {
+    "correct": 4,
+    "of": 4,
+    "rule": {
+     "en": "4 of 4 answers correct.",
+     "tr": "4 sorudan 4 doğru yanıt."
+    }
+   }
+  },
+  {
+   "id": "rt-s2-07",
+   "kind": "lesson",
+   "stage": 2,
+   "status": "NOT APPROVED",
+   "programme": {
+    "week": 2,
+    "session": 3,
+    "minutes": 14
+   },
+   "title": {
+    "en": "B flat major",
+    "tr": "Si bemol majör"
+   },
+   "goal": {
+    "en": "Read the B flat major scale.",
+    "tr": "Si bemol majör dizisini okuyun."
+   },
+   "text": {
+    "en": "B flat major has two flats: B flat and E flat.",
+    "tr": "Si bemol majörde iki bemol vardır: si bemol ve mi bemol."
+   },
+   "play": {
+    "clef": "treble",
+    "time": "4/4",
+    "bars": [
+     [
+      "Bb3:q",
+      "C4:q",
+      "D4:q",
+      "Eb4:q"
+     ],
+     [
+      "F4:q",
+      "G4:q",
+      "A4:q",
+      "Bb4:q"
+     ]
+    ],
+    "keys": [
+     "2b",
+     "2b"
+    ]
+   },
+   "tempo": 70,
+   "questions": [
+    {
+     "prompt": {
+      "en": "Bb major: which is the 4th note?",
+      "tr": "Si bemol majör dizisinin 4. sesi hangisi?"
+     },
+     "answer": "Eb",
+     "choices": [
+      "G",
+      "Eb",
+      "F",
+      "A"
+     ],
+     "verify": {
+      "type": "degree",
+      "root": "Bb3",
+      "scale": "major",
+      "degree": 4
+     }
+    },
+    {
+     "prompt": {
+      "en": "Bb major: which is the 2nd note?",
+      "tr": "Si bemol majör dizisinin 2. sesi hangisi?"
+     },
+     "answer": "C",
+     "choices": [
+      "F",
+      "D",
+      "C",
+      "Eb"
+     ],
+     "verify": {
+      "type": "degree",
+      "root": "Bb3",
+      "scale": "major",
+      "degree": 2
+     }
+    },
+    {
+     "prompt": {
+      "en": "Bb major: which is the 6th note?",
+      "tr": "Si bemol majör dizisinin 6. sesi hangisi?"
+     },
+     "answer": "G",
+     "choices": [
+      "A",
+      "C",
+      "G",
+      "Bb"
+     ],
+     "verify": {
+      "type": "degree",
+      "root": "Bb3",
+      "scale": "major",
+      "degree": 6
+     }
+    },
+    {
+     "prompt": {
+      "en": "How many sharps or flats does Bb major have?",
+      "tr": "Si bemol majör donanımında kaç diyez ya da bemol var?"
+     },
+     "answer": "2b",
+     "choices": [
+      "4b",
+      "3b",
+      "2b",
+      "0"
+     ],
+     "verify": {
+      "type": "keysig",
+      "tonic": "Bb",
+      "mode": "major"
+     }
+    }
+   ],
+   "pass": {
+    "correct": 4,
+    "of": 4,
+    "rule": {
+     "en": "4 of 4 answers correct.",
+     "tr": "4 sorudan 4 doğru yanıt."
+    }
+   }
+  },
+  {
+   "id": "rt-s2-08",
+   "kind": "lesson",
+   "stage": 2,
+   "status": "NOT APPROVED",
+   "programme": {
+    "week": 2,
+    "session": 4,
+    "minutes": 14
+   },
+   "title": {
+    "en": "Interval numbers",
+    "tr": "Aralık sayıları"
+   },
+   "goal": {
+    "en": "Name an interval by counting letters.",
+    "tr": "Nota adlarını sayarak aralığı adlandırın."
+   },
+   "text": {
+    "en": "Count both notes. C to E is a third: C, D, E.",
+    "tr": "İki notayı da sayın. Do ile mi arası üçlüdür: do, re, mi."
+   },
+   "play": {
+    "clef": "treble",
+    "time": "4/4",
+    "bars": [
+     [
+      "C4:h",
+      "E4:h"
+     ],
+     [
+      "C4:h",
+      "G4:h"
+     ]
+    ]
+   },
+   "tempo": 60,
+   "questions": [
+    {
+     "prompt": {
+      "en": "Count the letter names: what is the interval number?",
+      "tr": "Nota adlarını sayın: aralığın sayısı kaç?"
+     },
+     "answer": "3",
+     "choices": [
+      "3",
+      "6",
+      "5",
+      "4"
+     ],
+     "verify": {
+      "type": "number",
+      "notes": [
+       "C4",
+       "E4"
+      ]
+     }
+    },
+    {
+     "prompt": {
+      "en": "Count the letter names: what is the interval number?",
+      "tr": "Nota adlarını sayın: aralığın sayısı kaç?"
+     },
+     "answer": "5",
+     "choices": [
+      "8",
+      "7",
+      "5",
+      "6"
+     ],
+     "verify": {
+      "type": "number",
+      "notes": [
+       "C4",
+       "G4"
+      ]
+     }
+    },
+    {
+     "prompt": {
+      "en": "Count the letter names: what is the interval number?",
+      "tr": "Nota adlarını sayın: aralığın sayısı kaç?"
+     },
+     "answer": "2",
+     "choices": [
+      "5",
+      "2",
+      "3",
+      "4"
+     ],
+     "verify": {
+      "type": "number",
+      "notes": [
+       "D4",
+       "E4"
+      ]
+     }
+    },
+    {
+     "prompt": {
+      "en": "Count the letter names: what is the interval number?",
+      "tr": "Nota adlarını sayın: aralığın sayısı kaç?"
+     },
+     "answer": "4",
+     "choices": [
+      "6",
+      "4",
+      "5",
+      "7"
+     ],
+     "verify": {
+      "type": "number",
+      "notes": [
+       "E4",
+       "A4"
+      ]
+     }
+    },
+    {
+     "prompt": {
+      "en": "Count the letter names: what is the interval number?",
+      "tr": "Nota adlarını sayın: aralığın sayısı kaç?"
+     },
+     "answer": "8",
+     "choices": [
+      "2",
+      "8",
+      "3",
+      "1"
+     ],
+     "verify": {
+      "type": "number",
+      "notes": [
+       "C4",
+       "C5"
+      ]
+     }
+    }
+   ],
+   "pass": {
+    "correct": 4,
+    "of": 5,
+    "rule": {
+     "en": "4 of 5 answers correct.",
+     "tr": "5 sorudan 4 doğru yanıt."
+    }
+   }
+  },
+  {
+   "id": "rt-s2-09",
+   "kind": "lesson",
+   "stage": 2,
+   "status": "NOT APPROVED",
+   "programme": {
+    "week": 3,
+    "session": 1,
+    "minutes": 14
+   },
+   "title": {
+    "en": "Steps and skips",
+    "tr": "Yanaşık ve atlamalı hareket"
+   },
+   "goal": {
+    "en": "See whether a melody moves by step or skips.",
+    "tr": "Ezginin yanaşık mı atlamalı mı ilerlediğini görün."
+   },
+   "text": {
+    "en": "Line to next space is a step. Line to next line is a skip of a third.",
+    "tr": "Çizgiden hemen üstteki aralığa gitmek yanaşık harekettir. Çizgiden sonraki çizgiye gitmek üçlü atlamadır."
+   },
+   "play": {
+    "clef": "treble",
+    "time": "4/4",
+    "bars": [
+     [
+      "C4:q",
+      "D4:q",
+      "E4:q",
+      "F4:q"
+     ],
+     [
+      "G4:q",
+      "E4:q",
+      "C4:h"
+     ]
+    ]
+   },
+   "tempo": 70,
+   "questions": [
+    {
+     "prompt": {
+      "en": "Count the letter names: what is the interval number?",
+      "tr": "Nota adlarını sayın: aralığın sayısı kaç?"
+     },
+     "answer": "3",
+     "choices": [
+      "4",
+      "5",
+      "3",
+      "6"
+     ],
+     "verify": {
+      "type": "number",
+      "notes": [
+       "E4",
+       "G4"
+      ]
+     }
+    },
+    {
+     "prompt": {
+      "en": "Count the letter names: what is the interval number?",
+      "tr": "Nota adlarını sayın: aralığın sayısı kaç?"
+     },
+     "answer": "2",
+     "choices": [
+      "4",
+      "2",
+      "5",
+      "3"
+     ],
+     "verify": {
+      "type": "number",
+      "notes": [
+       "G4",
+       "A4"
+      ]
+     }
+    },
+    {
+     "prompt": {
+      "en": "Count the letter names: what is the interval number?",
+      "tr": "Nota adlarını sayın: aralığın sayısı kaç?"
+     },
+     "answer": "5",
+     "choices": [
+      "8",
+      "6",
+      "5",
+      "7"
+     ],
+     "verify": {
+      "type": "number",
+      "notes": [
+       "F4",
+       "C5"
+      ]
+     }
+    },
+    {
+     "prompt": {
+      "en": "Count the letter names: what is the interval number?",
+      "tr": "Nota adlarını sayın: aralığın sayısı kaç?"
+     },
+     "answer": "6",
+     "choices": [
+      "6",
+      "8",
+      "1",
+      "7"
+     ],
+     "verify": {
+      "type": "number",
+      "notes": [
+       "D4",
+       "B4"
+      ]
+     }
+    }
+   ],
+   "pass": {
+    "correct": 4,
+    "of": 4,
+    "rule": {
+     "en": "4 of 4 answers correct.",
+     "tr": "4 sorudan 4 doğru yanıt."
+    }
+   }
+  },
+  {
+   "id": "rt-s2-10",
+   "kind": "lesson",
+   "stage": 2,
+   "status": "NOT APPROVED",
+   "programme": {
+    "week": 3,
+    "session": 2,
+    "minutes": 14
+   },
+   "title": {
+    "en": "Dotted half notes",
+    "tr": "Noktalı ikilik"
+   },
+   "goal": {
+    "en": "Hold a dotted note for the right time.",
+    "tr": "Noktalı notayı doğru süre tutun."
+   },
+   "text": {
+    "en": "A dot adds half of the note's own length.",
+    "tr": "Nokta, notaya kendi süresinin yarısını ekler."
+   },
+   "play": {
+    "clef": "rhythm",
+    "time": "3/4",
+    "bars": [
+     [
+      "x:h."
+     ],
+     [
+      "x:h",
+      "x:q"
+     ],
+     [
+      "x:h."
+     ]
+    ]
+   },
+   "tempo": 80,
+   "questions": [
+    {
+     "prompt": {
+      "en": "When a quarter note is one beat, how many beats is this?",
+      "tr": "Dörtlük nota bir vuruşsa bu kaç vuruştur?"
+     },
+     "answer": "3",
+     "choices": [
+      "4",
+      "0.5",
+      "3",
+      "0.25"
+     ],
+     "verify": {
+      "type": "value",
+      "token": "h."
+     }
+    },
+    {
+     "prompt": {
+      "en": "When a quarter note is one beat, how many beats is this?",
+      "tr": "Dörtlük nota bir vuruşsa bu kaç vuruştur?"
+     },
+     "answer": "2",
+     "choices": [
+      "4",
+      "3",
+      "2",
+      "0.25"
+     ],
+     "verify": {
+      "type": "value",
+      "token": "h"
+     }
+    },
+    {
+     "prompt": {
+      "en": "When a quarter note is one beat, how many beats is this?",
+      "tr": "Dörtlük nota bir vuruşsa bu kaç vuruştur?"
+     },
+     "answer": "4",
+     "choices": [
+      "4",
+      "0.75",
+      "0.25",
+      "0.5"
+     ],
+     "verify": {
+      "type": "value",
+      "token": "w"
+     }
+    },
+    {
+     "prompt": {
+      "en": "When a quarter note is one beat, how many beats is this?",
+      "tr": "Dörtlük nota bir vuruşsa bu kaç vuruştur?"
+     },
+     "answer": "1",
+     "choices": [
+      "1.5",
+      "1",
+      "3",
+      "2"
+     ],
+     "verify": {
+      "type": "value",
+      "token": "q"
+     }
+    }
+   ],
+   "pass": {
+    "correct": 4,
+    "of": 4,
+    "rule": {
+     "en": "4 of 4 answers correct.",
+     "tr": "4 sorudan 4 doğru yanıt."
+    }
+   }
+  },
+  {
+   "id": "rt-s2-11",
+   "kind": "lesson",
+   "stage": 2,
+   "status": "NOT APPROVED",
+   "programme": {
+    "week": 3,
+    "session": 3,
+    "minutes": 14
+   },
+   "title": {
+    "en": "Dotted quarter notes",
+    "tr": "Noktalı dörtlük"
+   },
+   "goal": {
+    "en": "Count a dotted quarter with its eighth.",
+    "tr": "Noktalı dörtlüğü ardındaki sekizlikle sayın."
+   },
+   "text": {
+    "en": "A dotted quarter is one and a half beats. An eighth usually completes the second beat.",
+    "tr": "Noktalı dörtlük bir buçuk vuruştur. İkinci vuruşu çoğunlukla bir sekizlik tamamlar."
+   },
+   "play": {
+    "clef": "rhythm",
+    "time": "4/4",
+    "bars": [
+     [
+      "x:q.",
+      "x:e",
+      "x:h"
+     ],
+     [
+      "x:q.",
+      "x:e",
+      "x:q",
+      "x:q"
+     ]
+    ]
+   },
+   "tempo": 70,
+   "questions": [
+    {
+     "prompt": {
+      "en": "When a quarter note is one beat, how many beats is this?",
+      "tr": "Dörtlük nota bir vuruşsa bu kaç vuruştur?"
+     },
+     "answer": "1.5",
+     "choices": [
+      "1.5",
+      "3",
+      "2",
+      "4"
+     ],
+     "verify": {
+      "type": "value",
+      "token": "q."
+     }
+    },
+    {
+     "prompt": {
+      "en": "When a quarter note is one beat, how many beats is this?",
+      "tr": "Dörtlük nota bir vuruşsa bu kaç vuruştur?"
+     },
+     "answer": "0.5",
+     "choices": [
+      "0.5",
+      "1",
+      "1.5",
+      "0.75"
+     ],
+     "verify": {
+      "type": "value",
+      "token": "e"
+     }
+    },
+    {
+     "prompt": {
+      "en": "When a quarter note is one beat, how many beats is this?",
+      "tr": "Dörtlük nota bir vuruşsa bu kaç vuruştur?"
+     },
+     "answer": "3",
+     "choices": [
+      "0.25",
+      "4",
+      "0.5",
+      "3"
+     ],
+     "verify": {
+      "type": "value",
+      "token": "h."
+     }
+    },
+    {
+     "prompt": {
+      "en": "When a quarter note is one beat, how many beats is this?",
+      "tr": "Dörtlük nota bir vuruşsa bu kaç vuruştur?"
+     },
+     "answer": "1",
+     "choices": [
+      "1.5",
+      "1",
+      "3",
+      "2"
+     ],
+     "verify": {
+      "type": "value",
+      "token": "q"
+     }
+    }
+   ],
+   "pass": {
+    "correct": 4,
+    "of": 4,
+    "rule": {
+     "en": "4 of 4 answers correct.",
+     "tr": "4 sorudan 4 doğru yanıt."
+    }
+   }
+  },
+  {
+   "id": "rt-s2-12",
+   "kind": "lesson",
+   "stage": 2,
+   "status": "NOT APPROVED",
+   "programme": {
+    "week": 3,
+    "session": 4,
+    "minutes": 14
+   },
+   "title": {
+    "en": "Ties",
+    "tr": "Bağ"
+   },
+   "goal": {
+    "en": "Join two notes into one longer sound.",
+    "tr": "İki notayı tek uzun ses yapın."
+   },
+   "text": {
+    "en": "A tie joins two notes of the same pitch. Play once and hold for both.",
+    "tr": "Uzatma bağı aynı sesteki iki notayı birleştirir. Bir kez çalın, ikisinin süresince tutun."
+   },
+   "play": {
+    "clef": "treble",
+    "time": "4/4",
+    "bars": [
+     [
+      "C5:q",
+      "C5:q",
+      "C5:q",
+      "C5:q~"
+     ],
+     [
+      "C5:h",
+      "G4:h"
+     ]
+    ]
+   },
+   "tempo": 70,
+   "questions": [
+    {
+     "prompt": {
+      "en": "How many times do you strike two tied notes?",
+      "tr": "Uzatma bağıyla bağlı iki nota kaç kez çalınır?"
+     },
+     "answer": {
+      "en": "once",
+      "tr": "bir"
+     },
+     "choices": [
+      {
+       "en": "once",
+       "tr": "bir"
+      },
+      {
+       "en": "twice",
+       "tr": "iki"
+      },
+      {
+       "en": "three times",
+       "tr": "üç"
+      }
+     ]
+    },
+    {
+     "prompt": {
+      "en": "A half tied to a quarter lasts how long?",
+      "tr": "Dörtlüğe uzatma bağıyla bağlanan ikilik ne kadar sürer?"
+     },
+     "answer": {
+      "en": "three beats",
+      "tr": "üç vuruş"
+     },
+     "choices": [
+      {
+       "en": "two beats",
+       "tr": "iki vuruş"
+      },
+      {
+       "en": "three beats",
+       "tr": "üç vuruş"
+      },
+      {
+       "en": "one beat",
+       "tr": "bir vuruş"
+      }
+     ]
+    },
+    {
+     "prompt": {
+      "en": "Can a tie cross a bar line?",
+      "tr": "Uzatma bağı ölçü çizgisini aşabilir mi?"
+     },
+     "answer": {
+      "en": "yes",
+      "tr": "evet"
+     },
+     "choices": [
+      {
+       "en": "only in 3/4",
+       "tr": "yalnız 3/4'lükte"
+      },
+      {
+       "en": "no",
+       "tr": "hayır"
+      },
+      {
+       "en": "yes",
+       "tr": "evet"
+      }
+     ]
+    },
+    {
+     "prompt": {
+      "en": "A tie joins notes of which pitch?",
+      "tr": "Uzatma bağı hangi notaları birleştirir?"
+     },
+     "answer": {
+      "en": "the same pitch",
+      "tr": "aynı sesteki"
+     },
+     "choices": [
+      {
+       "en": "any two pitches",
+       "tr": "herhangi iki sesi"
+      },
+      {
+       "en": "the same pitch",
+       "tr": "aynı sesteki"
+      },
+      {
+       "en": "an octave apart",
+       "tr": "bir oktav uzaktaki"
+      }
+     ]
+    }
+   ],
+   "pass": {
+    "correct": 4,
+    "of": 4,
+    "rule": {
+     "en": "4 of 4 answers correct.",
+     "tr": "4 sorudan 4 doğru yanıt."
+    }
+   }
+  },
+  {
+   "id": "rt-s2-13",
+   "kind": "lesson",
+   "stage": 2,
+   "status": "NOT APPROVED",
+   "programme": {
+    "week": 4,
+    "session": 1,
+    "minutes": 14
+   },
+   "title": {
+    "en": "The pickup bar",
+    "tr": "Eksik ölçü"
+   },
+   "goal": {
+    "en": "Start before the first strong beat.",
+    "tr": "İlk güçlü vuruştan önce başlayın."
+   },
+   "text": {
+    "en": "A piece may open with a short bar. Count the missing beats first.",
+    "tr": "Parça kısa bir ölçüyle başlayabilir. Eksik vuruşları önceden sayın."
+   },
+   "play": {
+    "clef": "treble",
+    "time": "3/4",
+    "bars": [
+     [
+      "G4:q"
+     ],
+     [
+      "C5:q",
+      "C5:q",
+      "D5:q"
+     ],
+     [
+      "E5:h",
+      "E5:q"
+     ],
+     [
+      "D5:h."
+     ]
+    ],
+    "pickup": true
+   },
+   "tempo": 90,
+   "questions": [
+    {
+     "prompt": {
+      "en": "What is a pickup?",
+      "tr": "Eksik ölçü nedir?"
+     },
+     "answer": {
+      "en": "a short bar before the first full bar",
+      "tr": "ilk tam ölçüden önceki kısa ölçü"
+     },
+     "choices": [
+      {
+       "en": "an extra long bar",
+       "tr": "fazladan uzun bir ölçü"
+      },
+      {
+       "en": "the last bar",
+       "tr": "son ölçü"
+      },
+      {
+       "en": "a short bar before the first full bar",
+       "tr": "ilk tam ölçüden önceki kısa ölçü"
+      }
+     ]
+    },
+    {
+     "prompt": {
+      "en": "3/4 with a one-beat pickup: which count does it start on?",
+      "tr": "3/4'lükte tek vuruşluk eksik ölçü hangi sayıda başlar?"
+     },
+     "answer": {
+      "en": "3",
+      "tr": "3"
+     },
+     "choices": [
+      {
+       "en": "2",
+       "tr": "2"
+      },
+      {
+       "en": "1",
+       "tr": "1"
+      },
+      {
+       "en": "3",
+       "tr": "3"
+      }
+     ]
+    },
+    {
+     "prompt": {
+      "en": "4/4 with a one-beat pickup: which count does it start on?",
+      "tr": "4/4'lükte tek vuruşluk eksik ölçü hangi sayıda başlar?"
+     },
+     "answer": {
+      "en": "4",
+      "tr": "4"
+     },
+     "choices": [
+      {
+       "en": "1",
+       "tr": "1"
+      },
+      {
+       "en": "4",
+       "tr": "4"
+      },
+      {
+       "en": "2",
+       "tr": "2"
+      }
+     ]
+    },
+    {
+     "prompt": {
+      "en": "Where does the strong beat fall after a pickup?",
+      "tr": "Eksik ölçüden sonra güçlü vuruş nereye düşer?"
+     },
+     "answer": {
+      "en": "first note of the next bar",
+      "tr": "sonraki ölçünün ilk notasına"
+     },
+     "choices": [
+      {
+       "en": "on the pickup note",
+       "tr": "eksik ölçünün notasına"
+      },
+      {
+       "en": "at the end",
+       "tr": "en sona"
+      },
+      {
+       "en": "first note of the next bar",
+       "tr": "sonraki ölçünün ilk notasına"
+      }
+     ]
+    }
+   ],
+   "pass": {
+    "correct": 4,
+    "of": 4,
+    "rule": {
+     "en": "4 of 4 answers correct.",
+     "tr": "4 sorudan 4 doğru yanıt."
+    }
+   }
+  },
+  {
+   "id": "rt-s2-14",
+   "kind": "lesson",
+   "stage": 2,
+   "status": "NOT APPROVED",
+   "programme": {
+    "week": 4,
+    "session": 2,
+    "minutes": 14
+   },
+   "title": {
+    "en": "Ledger lines",
+    "tr": "Ek çizgiler"
+   },
+   "goal": {
+    "en": "Read low and high notes outside the staff.",
+    "tr": "Dizeğin dışındaki kalın ve ince notaları okuyun."
+   },
+   "text": {
+    "en": "Short extra lines carry the staff further up or down.",
+    "tr": "Kısa ek çizgiler dizeği yukarı ve aşağı uzatır."
+   },
+   "play": {
+    "clef": "treble",
+    "time": "4/4",
+    "bars": [
+     [
+      "A3:q",
+      "B3:q",
+      "C4:h"
+     ],
+     [
+      "A5:q",
+      "B5:q",
+      "C6:h"
+     ]
+    ]
+   },
+   "tempo": 60,
+   "questions": [
+    {
+     "prompt": {
+      "en": "Which note is on the staff?",
+      "tr": "Dizekteki nota hangisi?"
+     },
+     "answer": "A",
+     "choices": [
+      "B",
+      "C",
+      "A",
+      "D"
+     ],
+     "verify": {
+      "type": "note",
+      "pitch": "A3",
+      "clef": "treble"
+     }
+    },
+    {
+     "prompt": {
+      "en": "Which note is on the staff?",
+      "tr": "Dizekteki nota hangisi?"
+     },
+     "answer": "B",
+     "choices": [
+      "D",
+      "E",
+      "C",
+      "B"
+     ],
+     "verify": {
+      "type": "note",
+      "pitch": "B3",
+      "clef": "treble"
+     }
+    },
+    {
+     "prompt": {
+      "en": "Which note is on the staff?",
+      "tr": "Dizekteki nota hangisi?"
+     },
+     "answer": "B",
+     "choices": [
+      "C",
+      "E",
+      "D",
+      "B"
+     ],
+     "verify": {
+      "type": "note",
+      "pitch": "B5",
+      "clef": "treble"
+     }
+    },
+    {
+     "prompt": {
+      "en": "Which note is on the staff?",
+      "tr": "Dizekteki nota hangisi?"
+     },
+     "answer": "C",
+     "choices": [
+      "D",
+      "F",
+      "C",
+      "E"
+     ],
+     "verify": {
+      "type": "note",
+      "pitch": "C6",
+      "clef": "treble"
+     }
+    }
+   ],
+   "pass": {
+    "correct": 4,
+    "of": 4,
+    "rule": {
+     "en": "4 of 4 answers correct.",
+     "tr": "4 sorudan 4 doğru yanıt."
+    }
+   }
+  },
+  {
+   "id": "rt-s2-15",
+   "kind": "lesson",
+   "stage": 2,
+   "status": "NOT APPROVED",
+   "programme": {
+    "week": 4,
+    "session": 3,
+    "minutes": 14
+   },
+   "title": {
+    "en": "Low bass notes",
+    "tr": "Kalın fa anahtarı notaları"
+   },
+   "goal": {
+    "en": "Read E2 and F2 below the bass staff.",
+    "tr": "Fa dizeğinin altındaki mi ve fa notalarını okuyun."
+   },
+   "text": {
+    "en": "F sits just under the bottom line, E on the first extra line below.",
+    "tr": "Fa en alt çizginin hemen altında, mi alttaki ilk ek çizgidedir."
+   },
+   "play": {
+    "clef": "bass",
+    "time": "4/4",
+    "bars": [
+     [
+      "G2:q",
+      "F2:q",
+      "E2:h"
+     ],
+     [
+      "E2:q",
+      "F2:q",
+      "G2:h"
+     ]
+    ]
+   },
+   "tempo": 60,
+   "questions": [
+    {
+     "prompt": {
+      "en": "Which note is on the staff?",
+      "tr": "Dizekteki nota hangisi?"
+     },
+     "answer": "E",
+     "choices": [
+      "E",
+      "G",
+      "F",
+      "A"
+     ],
+     "verify": {
+      "type": "note",
+      "pitch": "E2",
+      "clef": "bass"
+     }
+    },
+    {
+     "prompt": {
+      "en": "Which note is on the staff?",
+      "tr": "Dizekteki nota hangisi?"
+     },
+     "answer": "F",
+     "choices": [
+      "A",
+      "B",
+      "F",
+      "G"
+     ],
+     "verify": {
+      "type": "note",
+      "pitch": "F2",
+      "clef": "bass"
+     }
+    },
+    {
+     "prompt": {
+      "en": "Which note is on the staff?",
+      "tr": "Dizekteki nota hangisi?"
+     },
+     "answer": "G",
+     "choices": [
+      "G",
+      "C",
+      "A",
+      "B"
+     ],
+     "verify": {
+      "type": "note",
+      "pitch": "G2",
+      "clef": "bass"
+     }
+    },
+    {
+     "prompt": {
+      "en": "Which note is on the staff?",
+      "tr": "Dizekteki nota hangisi?"
+     },
+     "answer": "D",
+     "choices": [
+      "D",
+      "E",
+      "G",
+      "F"
+     ],
+     "verify": {
+      "type": "note",
+      "pitch": "D3",
+      "clef": "bass"
+     }
+    }
+   ],
+   "pass": {
+    "correct": 4,
+    "of": 4,
+    "rule": {
+     "en": "4 of 4 answers correct.",
+     "tr": "4 sorudan 4 doğru yanıt."
+    }
+   }
+  },
+  {
+   "id": "rt-s2-16",
+   "kind": "lesson",
+   "stage": 2,
+   "status": "NOT APPROVED",
+   "programme": {
+    "week": 4,
+    "session": 4,
+    "minutes": 14
+   },
+   "title": {
+    "en": "Dynamics",
+    "tr": "Gürlük işaretleri"
+   },
+   "goal": {
+    "en": "Read how loud to play.",
+    "tr": "Ne kadar güçlü çalınacağını okuyun."
+   },
+   "text": {
+    "en": "p means soft, f means loud, m means medium. A widening hairpin < means get louder.",
+    "tr": "p hafif, f güçlü, m orta demektir. Açılan çatal < giderek güçlen demektir."
+   },
+   "play": {
+    "clef": "treble",
+    "time": "4/4",
+    "bars": [
+     [
+      "C4:q",
+      "E4:q",
+      "G4:h"
+     ],
+     [
+      "G4:q",
+      "E4:q",
+      "C4:h"
+     ]
+    ],
+    "marks": [
+     [
+      1,
+      "p"
+     ],
+     [
+      1,
+      "< hairpin"
+     ],
+     [
+      2,
+      "f"
+     ]
+    ]
+   },
+   "tempo": 70,
+   "questions": [
+    {
+     "prompt": {
+      "en": "What does p mean?",
+      "tr": "p ne demektir?"
+     },
+     "answer": {
+      "en": "soft",
+      "tr": "hafif"
+     },
+     "choices": [
+      {
+       "en": "fast",
+       "tr": "hızlı"
+      },
+      {
+       "en": "soft",
+       "tr": "hafif"
+      },
+      {
+       "en": "strong",
+       "tr": "güçlü"
+      }
+     ]
+    },
+    {
+     "prompt": {
+      "en": "What does f mean?",
+      "tr": "f ne demektir?"
+     },
+     "answer": {
+      "en": "loud",
+      "tr": "güçlü"
+     },
+     "choices": [
+      {
+       "en": "slow",
+       "tr": "yavaş"
+      },
+      {
+       "en": "loud",
+       "tr": "güçlü"
+      },
+      {
+       "en": "soft",
+       "tr": "hafif"
+      }
+     ]
+    },
+    {
+     "prompt": {
+      "en": "Which is louder?",
+      "tr": "Hangisi daha güçlüdür?"
+     },
+     "answer": {
+      "en": "f",
+      "tr": "f"
+     },
+     "choices": [
+      {
+       "en": "mp",
+       "tr": "mp"
+      },
+      {
+       "en": "f",
+       "tr": "f"
+      },
+      {
+       "en": "mf",
+       "tr": "mf"
+      }
+     ]
+    },
+    {
+     "prompt": {
+      "en": "What does a widening hairpin mean?",
+      "tr": "Açılan çatal işareti ne demektir?"
+     },
+     "answer": {
+      "en": "get louder",
+      "tr": "giderek güçlen"
+     },
+     "choices": [
+      {
+       "en": "get louder",
+       "tr": "giderek güçlen"
+      },
+      {
+       "en": "get softer",
+       "tr": "giderek hafifle"
+      },
+      {
+       "en": "get faster",
+       "tr": "giderek hızlan"
+      }
+     ]
+    },
+    {
+     "prompt": {
+      "en": "Which is louder, mf or mp?",
+      "tr": "mf mi, mp mi daha güçlüdür?"
+     },
+     "answer": {
+      "en": "mf",
+      "tr": "mf"
+     },
+     "choices": [
+      {
+       "en": "mp",
+       "tr": "mp"
+      },
+      {
+       "en": "both the same",
+       "tr": "ikisi aynı"
+      },
+      {
+       "en": "mf",
+       "tr": "mf"
+      }
+     ]
+    }
+   ],
+   "pass": {
+    "correct": 4,
+    "of": 5,
+    "rule": {
+     "en": "4 of 5 answers correct.",
+     "tr": "5 sorudan 4 doğru yanıt."
+    }
+   }
+  },
+  {
+   "id": "rt-s2-17",
+   "kind": "lesson",
+   "stage": 2,
+   "status": "NOT APPROVED",
+   "programme": {
+    "week": 5,
+    "session": 1,
+    "minutes": 14
+   },
+   "title": {
+    "en": "Repeat signs",
+    "tr": "Tekrar işaretleri"
+   },
+   "goal": {
+    "en": "Follow repeat signs and two endings.",
+    "tr": "Tekrar işaretlerini ve iki dolabı izleyin."
+   },
+   "text": {
+    "en": "Dots by a double bar send you back, to the start if no opening sign. Brackets 1 and 2 are two endings.",
+    "tr": "Noktalı çift çizgi geri gönderir; açılış işareti yoksa en başa dönülür. 1 ve 2 numaralı ayraçlar iki dolaptır."
+   },
+   "play": {
+    "clef": "treble",
+    "time": "4/4",
+    "bars": [
+     [
+      "C4:q",
+      "D4:q",
+      "E4:q",
+      "F4:q"
+     ],
+     [
+      "G4:h",
+      "D4:h"
+     ],
+     [
+      "C4:w"
+     ]
+    ],
+    "marks": [
+     [
+      2,
+      "first ending"
+     ],
+     [
+      2,
+      "repeat back"
+     ],
+     [
+      3,
+      "second ending"
+     ]
+    ]
+   },
+   "tempo": 70,
+   "questions": [
+    {
+     "prompt": {
+      "en": "What does a repeat sign ask?",
+      "tr": "Tekrar işareti ne ister?"
+     },
+     "answer": {
+      "en": "play the part again",
+      "tr": "bölümü yeniden çal"
+     },
+     "choices": [
+      {
+       "en": "play the part again",
+       "tr": "bölümü yeniden çal"
+      },
+      {
+       "en": "play slower",
+       "tr": "yavaş çal"
+      },
+      {
+       "en": "stop here",
+       "tr": "burada dur"
+      }
+     ]
+    },
+    {
+     "prompt": {
+      "en": "With no opening repeat sign, where do you return?",
+      "tr": "Başta açılış tekrar işareti yoksa nereye dönülür?"
+     },
+     "answer": {
+      "en": "to the beginning",
+      "tr": "en başa"
+     },
+     "choices": [
+      {
+       "en": "to the beginning",
+       "tr": "en başa"
+      },
+      {
+       "en": "to the end",
+       "tr": "en sona"
+      },
+      {
+       "en": "to the previous bar",
+       "tr": "önceki ölçüye"
+      }
+     ]
+    },
+    {
+     "prompt": {
+      "en": "On the second time, which ending do you play?",
+      "tr": "İkinci seferde hangi dolap çalınır?"
+     },
+     "answer": {
+      "en": "ending 2",
+      "tr": "2. dolap"
+     },
+     "choices": [
+      {
+       "en": "ending 2",
+       "tr": "2. dolap"
+      },
+      {
+       "en": "both",
+       "tr": "ikisi de"
+      },
+      {
+       "en": "ending 1",
+       "tr": "1. dolap"
+      }
+     ]
+    },
+    {
+     "prompt": {
+      "en": "What do you skip on the second time?",
+      "tr": "İkinci seferde ne atlanır?"
+     },
+     "answer": {
+      "en": "ending 1",
+      "tr": "1. dolap"
+     },
+     "choices": [
+      {
+       "en": "the first bar",
+       "tr": "ilk ölçü"
+      },
+      {
+       "en": "ending 1",
+       "tr": "1. dolap"
+      },
+      {
+       "en": "ending 2",
+       "tr": "2. dolap"
+      }
+     ]
+    }
+   ],
+   "pass": {
+    "correct": 4,
+    "of": 4,
+    "rule": {
+     "en": "4 of 4 answers correct.",
+     "tr": "4 sorudan 4 doğru yanıt."
+    }
+   }
+  },
+  {
+   "id": "rt-s2-18",
+   "kind": "lesson",
+   "stage": 2,
+   "status": "NOT APPROVED",
+   "programme": {
+    "week": 5,
+    "session": 2,
+    "minutes": 14
+   },
+   "title": {
+    "en": "Tempo words",
+    "tr": "Tempo sözcükleri"
+   },
+   "goal": {
+    "en": "Know the common tempo words.",
+    "tr": "Sık kullanılan tempo sözcüklerini tanıyın."
+   },
+   "text": {
+    "en": "Adagio is slow, Andante walks, Allegro is quick. rit. means slow down gradually.",
+    "tr": "Adagio yavaş, Andante yürür gibi, Allegro hızlıdır. rit. giderek yavaşla demektir."
+   },
+   "play": {
+    "clef": "treble",
+    "time": "4/4",
+    "bars": [
+     [
+      "C5:q",
+      "B4:q",
+      "A4:q",
+      "G4:q"
+     ],
+     [
+      "F4:q",
+      "E4:q",
+      "D4:q",
+      "C4:q"
+     ]
+    ],
+    "marks": [
+     [
+      1,
+      "Andante"
+     ],
+     [
+      2,
+      "rit."
+     ]
+    ]
+   },
+   "tempo": 80,
+   "questions": [
+    {
+     "prompt": {
+      "en": "Which word means slow?",
+      "tr": "Hangi sözcük yavaş demektir?"
+     },
+     "answer": {
+      "en": "Adagio",
+      "tr": "Adagio"
+     },
+     "choices": [
+      {
+       "en": "Adagio",
+       "tr": "Adagio"
+      },
+      {
+       "en": "Allegro",
+       "tr": "Allegro"
+      },
+      {
+       "en": "Presto",
+       "tr": "Presto"
+      }
+     ]
+    },
+    {
+     "prompt": {
+      "en": "Which word means quick?",
+      "tr": "Hangi sözcük hızlı demektir?"
+     },
+     "answer": {
+      "en": "Allegro",
+      "tr": "Allegro"
+     },
+     "choices": [
+      {
+       "en": "Adagio",
+       "tr": "Adagio"
+      },
+      {
+       "en": "Largo",
+       "tr": "Largo"
+      },
+      {
+       "en": "Allegro",
+       "tr": "Allegro"
+      }
+     ]
+    },
+    {
+     "prompt": {
+      "en": "What does Andante suggest?",
+      "tr": "Andante neyi anlatır?"
+     },
+     "answer": {
+      "en": "a walking pace",
+      "tr": "yürüme hızını"
+     },
+     "choices": [
+      {
+       "en": "as fast as possible",
+       "tr": "olabildiğince hızlı"
+      },
+      {
+       "en": "no pulse",
+       "tr": "vuruşsuzluk"
+      },
+      {
+       "en": "a walking pace",
+       "tr": "yürüme hızını"
+      }
+     ]
+    },
+    {
+     "prompt": {
+      "en": "What does ritardando (rit.) ask?",
+      "tr": "Ritardando (rit.) ne ister?"
+     },
+     "answer": {
+      "en": "slow down gradually",
+      "tr": "giderek yavaşla"
+     },
+     "choices": [
+      {
+       "en": "get louder",
+       "tr": "güçlen"
+      },
+      {
+       "en": "speed up",
+       "tr": "hızlan"
+      },
+      {
+       "en": "slow down gradually",
+       "tr": "giderek yavaşla"
+      }
+     ]
+    }
+   ],
+   "pass": {
+    "correct": 4,
+    "of": 4,
+    "rule": {
+     "en": "4 of 4 answers correct.",
+     "tr": "4 sorudan 4 doğru yanıt."
+    }
+   }
+  },
+  {
+   "id": "rt-s2-test",
+   "kind": "test",
+   "stage": 2,
+   "status": "NOT APPROVED",
+   "programme": {
+    "week": 5,
+    "session": 3,
+    "minutes": 15
+   },
+   "title": {
+    "en": "Stage 2 level test",
+    "tr": "2. aşama seviye testi"
+   },
+   "goal": {
+    "en": "Show that you can read what this stage taught.",
+    "tr": "Bu aşamada öğrendiklerinizi okuyabildiğinizi gösterin."
+   },
+   "text": {
+    "en": "Twelve questions from this stage. Take your time.",
+    "tr": "Bu aşamadan on iki soru. Acele etmeyin."
+   },
+   "play": {
+    "clef": "treble",
+    "time": "4/4",
+    "bars": [
+     [
+      "C5:q",
+      "B4:q",
+      "A4:q",
+      "G4:q"
+     ],
+     [
+      "F4:q",
+      "E4:q",
+      "D4:q",
+      "C4:q"
+     ]
+    ],
+    "marks": [
+     [
+      1,
+      "Andante"
+     ],
+     [
+      2,
+      "rit."
+     ]
+    ]
+   },
+   "tempo": 80,
+   "questions": [
+    {
+     "prompt": {
+      "en": "Half step or whole step?",
+      "tr": "Yarım ses mi, tam ses mi?"
+     },
+     "answer": {
+      "en": "half step",
+      "tr": "yarım ses"
+     },
+     "choices": [
+      {
+       "en": "whole step",
+       "tr": "tam ses"
+      },
+      {
+       "en": "half step",
+       "tr": "yarım ses"
+      }
+     ],
+     "verify": {
+      "type": "step",
+      "notes": [
+       "E4",
+       "F4"
+      ]
+     }
+    },
+    {
+     "prompt": {
+      "en": "G major: which is the 7th note?",
+      "tr": "Sol majör dizisinin 7. sesi hangisi?"
+     },
+     "answer": "F#",
+     "choices": [
+      "G",
+      "A",
+      "F#",
+      "B"
+     ],
+     "verify": {
+      "type": "degree",
+      "root": "G4",
+      "scale": "major",
+      "degree": 7
+     }
+    },
+    {
+     "prompt": {
+      "en": "How many sharps or flats does G major have?",
+      "tr": "Sol majör donanımında kaç diyez ya da bemol var?"
+     },
+     "answer": "1#",
+     "choices": [
+      "1#",
+      "2#",
+      "3#",
+      "4#"
+     ],
+     "verify": {
+      "type": "keysig",
+      "tonic": "G",
+      "mode": "major"
+     }
+    },
+    {
+     "prompt": {
+      "en": "Count the letter names: what is the interval number?",
+      "tr": "Nota adlarını sayın: aralığın sayısı kaç?"
+     },
+     "answer": "5",
+     "choices": [
+      "7",
+      "5",
+      "6",
+      "8"
+     ],
+     "verify": {
+      "type": "number",
+      "notes": [
+       "C4",
+       "G4"
+      ]
+     }
+    },
+    {
+     "prompt": {
+      "en": "Count the letter names: what is the interval number?",
+      "tr": "Nota adlarını sayın: aralığın sayısı kaç?"
+     },
+     "answer": "3",
+     "choices": [
+      "4",
+      "3",
+      "6",
+      "5"
+     ],
+     "verify": {
+      "type": "number",
+      "notes": [
+       "E4",
+       "G4"
+      ]
+     }
+    },
+    {
+     "prompt": {
+      "en": "When a quarter note is one beat, how many beats is this?",
+      "tr": "Dörtlük nota bir vuruşsa bu kaç vuruştur?"
+     },
+     "answer": "1.5",
+     "choices": [
+      "1.5",
+      "2",
+      "4",
+      "3"
+     ],
+     "verify": {
+      "type": "value",
+      "token": "q."
+     }
+    },
+    {
+     "prompt": {
+      "en": "How many times do you strike two tied notes?",
+      "tr": "Uzatma bağıyla bağlı iki nota kaç kez çalınır?"
+     },
+     "answer": {
+      "en": "once",
+      "tr": "bir"
+     },
+     "choices": [
+      {
+       "en": "three times",
+       "tr": "üç"
+      },
+      {
+       "en": "twice",
+       "tr": "iki"
+      },
+      {
+       "en": "once",
+       "tr": "bir"
+      }
+     ]
+    },
+    {
+     "prompt": {
+      "en": "What is a pickup?",
+      "tr": "Eksik ölçü nedir?"
+     },
+     "answer": {
+      "en": "a short bar before the first full bar",
+      "tr": "ilk tam ölçüden önceki kısa ölçü"
+     },
+     "choices": [
+      {
+       "en": "the last bar",
+       "tr": "son ölçü"
+      },
+      {
+       "en": "a short bar before the first full bar",
+       "tr": "ilk tam ölçüden önceki kısa ölçü"
+      },
+      {
+       "en": "an extra long bar",
+       "tr": "fazladan uzun bir ölçü"
+      }
+     ]
+    },
+    {
+     "prompt": {
+      "en": "Which note is on the staff?",
+      "tr": "Dizekteki nota hangisi?"
+     },
+     "answer": "E",
+     "choices": [
+      "A",
+      "G",
+      "E",
+      "F"
+     ],
+     "verify": {
+      "type": "note",
+      "pitch": "E2",
+      "clef": "bass"
+     }
+    },
+    {
+     "prompt": {
+      "en": "Which is louder, mf or mp?",
+      "tr": "mf mi, mp mi daha güçlüdür?"
+     },
+     "answer": {
+      "en": "mf",
+      "tr": "mf"
+     },
+     "choices": [
+      {
+       "en": "mf",
+       "tr": "mf"
+      },
+      {
+       "en": "both the same",
+       "tr": "ikisi aynı"
+      },
+      {
+       "en": "mp",
+       "tr": "mp"
+      }
+     ]
+    },
+    {
+     "prompt": {
+      "en": "On the second time, which ending do you play?",
+      "tr": "İkinci seferde hangi dolap çalınır?"
+     },
+     "answer": {
+      "en": "ending 2",
+      "tr": "2. dolap"
+     },
+     "choices": [
+      {
+       "en": "ending 1",
+       "tr": "1. dolap"
+      },
+      {
+       "en": "ending 2",
+       "tr": "2. dolap"
+      },
+      {
+       "en": "both",
+       "tr": "ikisi de"
+      }
+     ]
+    },
+    {
+     "prompt": {
+      "en": "Which word means slow?",
+      "tr": "Hangi sözcük yavaş demektir?"
+     },
+     "answer": {
+      "en": "Adagio",
+      "tr": "Adagio"
+     },
+     "choices": [
+      {
+       "en": "Allegro",
+       "tr": "Allegro"
+      },
+      {
+       "en": "Adagio",
+       "tr": "Adagio"
+      },
+      {
+       "en": "Presto",
+       "tr": "Presto"
+      }
+     ]
+    }
+   ],
+   "pass": {
+    "correct": 10,
+    "of": 12,
+    "rule": {
+     "en": "10 of 12 answers correct.",
+     "tr": "12 sorudan 10 doğru yanıt."
+    }
+   }
+  }
+ ]
+}

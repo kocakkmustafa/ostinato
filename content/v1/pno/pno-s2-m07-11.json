@@ -23,7 +23,7 @@
     },
     {
       "en": "Listen for the third. C, F and G are major; Dm, Em and Am are minor.",
-      "tr": "Üçlüyü dinle. C, F ve G majör; Dm, Em ve Am minördür."
+      "tr": "Akorun üçlü notasını (ortadaki notayı) dinle. C, F ve G majör; Dm, Em ve Am minördür."
     },
     {
       "en": "If a note does not sound, keep counting and come in on the next beat. Do not go back to bar 1.",
@@ -107,7 +107,7 @@
       },
       "fix": {
         "en": "A minor triad got a major third. In Dm, Em and Am the middle note is a white key: F4, G4, C5.",
-        "tr": "Bir minör üçlü majör üçlü aldı. Dm, Em ve Am'de orta nota beyaz tuştur: Fa4, Sol4, Do5."
+        "tr": "Minör bir akorda majör üçlü aralığı çalındı. Dm, Em ve Am'de orta nota beyaz tuştur: Fa4, Sol4, Do5."
       }
     },
     {
