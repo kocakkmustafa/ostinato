@@ -41,6 +41,12 @@ const Map<String, Map<String, String>> _allowedByCourse = {
     // Its only M! lesson (08, the microphone check) comes before the warm-up.
     'voc-s1-m01-09': 'voice module 1 closes on the warm-up',
   },
+  'pno': {
+    // Its only M! lesson (06) comes before the hand-relaxing one, a self-check.
+    'pno-s1-m01-08': 'piano module 1 closes on loose fingers',
+    // The app cannot see or hear the foot: `M` for the notes, `Ö` for the pedal.
+    'pno-s3-m12-07': 'the pedal checkpoint is partly a self-check',
+  },
 };
 
 /// One line per violation; empty when the catalog is fine.
@@ -76,7 +82,7 @@ Set<String> _requiredGates(V1CourseCatalog catalog) => {
 };
 
 void main() {
-  for (final course in ['gtr', 'ear', 'voc']) {
+  for (final course in ['gtr', 'ear', 'voc', 'pno']) {
     group('$course module gates', () {
       final json = _bundledJson(course);
       final catalog = _catalog(course, json);

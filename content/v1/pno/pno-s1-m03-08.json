@@ -19,15 +19,15 @@
       "tr": "Kalçadan biraz sola eğil. Omuzları döndürme, bilekle uzanma."
     },
     {
-      "en": "Low notes sound dark and ring for a long time. Hold each one for two beats and let it speak.",
-      "tr": "Pes notalar koyu duyulur ve uzun süre çınlar. Her birini iki vuruş tut ve tınlamasına izin ver."
+      "en": "Low notes sound dark and ring for a long time. Hold each one for two beats, and the last C2 for four, and let it speak.",
+      "tr": "Pes notalar koyu duyulur ve uzun süre çınlar. Her birini iki vuruş, sondaki Do2'yi dört vuruş tut ve tınlamasına izin ver."
     }
   ],
   "referenceAudio": {
     "kinds": ["S"],
     "brief": {
-      "en": "C2 D2 E2 F2 G2 F2 E2 D2 C2 in half notes at ♩=60 and ♩=40, piano synthesis.",
-      "tr": "İkilik notalarla Do2 Re2 Mi2 Fa2 Sol2 Fa2 Mi2 Re2 Do2, ♩=60 ve ♩=40, piyano sentezi."
+      "en": "C2 D2 E2 F2 G2 F2 E2 D2 in half notes, then C2 held four beats, at ♩=60 and ♩=40, piano synthesis.",
+      "tr": "İkilik notalarla Do2 Re2 Mi2 Fa2 Sol2 Fa2 Mi2 Re2, sonra dört vuruş Do2, ♩=60 ve ♩=40, piyano sentezi."
     }
   },
   "practice": {

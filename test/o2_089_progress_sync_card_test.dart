@@ -7,6 +7,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ostinato/app/piano/piano_copy.dart';
 import 'package:ostinato/app/account_connection.dart';
 import 'package:ostinato/app/app_locale.dart';
 import 'package:ostinato/app/app_translation_catalog.dart';
@@ -598,7 +599,9 @@ void main() {
       await t.pumpAndSettle();
       expect(
         t.widget<Text>(find.byKey(body)).data,
-        ProgressSyncCopy.resetEverywhereBodyVoice.$1,
+        // The piano course is open: its line stands under the text (O2-164).
+        '${ProgressSyncCopy.resetEverywhereBodyVoice.$1}\n\n'
+        '${PianoTuningCopy.resetToo.$1}',
       );
       await t.tap(find.byKey(const Key('progress-reset-confirm')));
       await t.pumpAndSettle();
@@ -610,7 +613,8 @@ void main() {
       await t.pumpAndSettle();
       expect(
         t.widget<Text>(find.byKey(body)).data,
-        SettingsCopy.progressResetBodyVoice.$1,
+        '${SettingsCopy.progressResetBodyVoice.$1}\n\n'
+        '${PianoTuningCopy.resetToo.$1}',
         reason: 'off: only this phone',
       );
     });

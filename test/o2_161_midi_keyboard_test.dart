@@ -508,13 +508,14 @@ void main() {
   });
 
   group('the switch', () {
-    test('ships closed', () => expect(ostinatoMidiKeyboardAvailable, isFalse));
+    test('ships open', () => expect(ostinatoMidiKeyboardAvailable, isTrue));
 
     testWidgets('closed: no keyboard, the phone is not asked', (t) async {
       final port = FakeMidiKeyboard();
       MidiKeyboard? seen;
       await t.pumpWidget(
         MidiKeyboardHost(
+          available: false,
           port: port,
           child: Builder(
             builder: (context) {

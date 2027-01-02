@@ -33,8 +33,10 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   group('the switch', () {
-    test('ships closed', () {
-      expect(ostinatoMidiBluetoothAvailable, isFalse);
+    test('ships open, together with the cable and the piano course', () {
+      expect(ostinatoMidiBluetoothAvailable, isTrue);
+      expect(ostinatoMidiKeyboardAvailable, isTrue);
+      expect(ostinatoPianoAvailable, isTrue);
     });
 
     testWidgets('no Bluetooth part while either switch is closed', (t) async {
@@ -75,7 +77,7 @@ void main() {
         ),
       );
       for (final port in const [
-        PlatformMidiInputPort(),
+        PlatformMidiInputPort(bluetooth: false),
         PlatformMidiInputPort(bluetooth: true),
       ]) {
         final keyboard = MidiKeyboard(port)..start(t);

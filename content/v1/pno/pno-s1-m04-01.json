@@ -20,7 +20,7 @@
     },
     {
       "en": "A clap is short. On a half or whole note, clap once and keep counting. On the piano, hold the key down for the whole count.",
-      "tr": "Alkış kısadır. İkilik ya da birlikte bir kez alkışla ve saymaya devam et. Piyanoda tuşu sayım bitene kadar basılı tut."
+      "tr": "Alkış kısadır. İkilik ya da birlik notada bir kez alkışla ve saymaya devam et. Piyanoda tuşu sayım bitene kadar basılı tut."
     }
   ],
   "referenceAudio": {
@@ -48,7 +48,7 @@
   "safety": ["Ç", "P1"],
   "prerequisites": [],
   "selfCheck": [
-    { "en": "I clapped once on each half and whole note and kept counting.", "tr": "Her ikilik ve birlikte bir kez alkışladım ve saymaya devam ettim." },
+    { "en": "I clapped once on each half and whole note and kept counting.", "tr": "Her ikilik ve birlik notada bir kez alkışladım ve saymaya devam ettim." },
     { "en": "I held C4 down for its full count.", "tr": "Do4'ü sayımının sonuna kadar basılı tuttum." },
     { "en": "My line matched the reference.", "tr": "Çaldıklarım referansla aynıydı." }
   ],

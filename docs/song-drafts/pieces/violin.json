@@ -1,0 +1,262 @@
+[
+ {
+  "id": "violin-1-own1",
+  "course": "violin",
+  "level": 1,
+  "kind": "own",
+  "title": "Open Sky",
+  "titleStatus": "NOT APPROVED",
+  "meter": "4/4",
+  "tempo": 66,
+  "notes": "D4:h A4:h | D4:h A4:h | A4:q A4:q E5:h | A4:w | D4:q D4:q A4:q A4:q | E5:h A4:h | D4:w",
+  "proof": {
+   "composer": "Yula Lab (written with AI for Ostinato)",
+   "composerDied": "not applicable",
+   "date": "2027-01-02",
+   "whyFree": "New notes written for this project; no outside score or recording was used. Not searched against all existing music.",
+   "arrangement": "Our own.",
+   "sources": []
+  }
+ },
+ {
+  "id": "violin-1-own2",
+  "course": "violin",
+  "level": 1,
+  "kind": "own",
+  "title": "Two Birds",
+  "titleStatus": "NOT APPROVED",
+  "meter": "4/4",
+  "tempo": 72,
+  "notes": "A4:q B4:q A4:h | E5:q F#5:q E5:h | A4:q A4:q B4:q B4:q | A4:w | D4:q E4:q D4:h | A4:q B4:q A4:h | D4:w",
+  "proof": {
+   "composer": "Yula Lab (written with AI for Ostinato)",
+   "composerDied": "not applicable",
+   "date": "2027-01-02",
+   "whyFree": "New notes written for this project; no outside score or recording was used. Not searched against all existing music.",
+   "arrangement": "Our own.",
+   "sources": []
+  }
+ },
+ {
+  "id": "violin-1-vousdirai",
+  "course": "violin",
+  "level": 1,
+  "kind": "public-domain",
+  "title": "Ah! vous dirai-je, maman",
+  "titleStatus": "NOT APPROVED",
+  "meter": "4/4",
+  "tempo": 80,
+  "notes": "D4:q D4:q A4:q A4:q | B4:q B4:q A4:h | G4:q G4:q F#4:q F#4:q | E4:q E4:q D4:h | A4:q A4:q G4:q G4:q | F#4:q F#4:q E4:h | A4:q A4:q G4:q G4:q | F#4:q F#4:q E4:h | D4:q D4:q A4:q A4:q | B4:q B4:q A4:h | G4:q G4:q F#4:q F#4:q | E4:q E4:q D4:h",
+  "derivedFrom": {
+   "lesson": "voc-s1-m04-07",
+   "from": "degrees",
+   "tonic": "D4"
+  },
+  "proof": {
+   "composer": "Traditional (French)",
+   "composerDied": "unknown",
+   "date": "in print by 1761; the print followed is from 1811",
+   "whyFree": "unknown composer; tune in print by 1761, so any term counted from publication has long ended",
+   "arrangement": "Our own draft: one melody line taken from our lesson voc-s1-m04-07, written from scale degrees with the first degree on D4. No fingering, harmony, dynamics or words from any edition.",
+   "sources": [
+    "caveau-1811"
+   ],
+   "firstPrint": 1761
+  }
+ },
+ {
+  "id": "violin-2-own1",
+  "course": "violin",
+  "level": 2,
+  "kind": "own",
+  "title": "Orchard",
+  "titleStatus": "NOT APPROVED",
+  "meter": "3/4",
+  "tempo": 84,
+  "notes": "D4:q E4:q F#4:q | G4:h F#4:q | E4:q F#4:q G4:q | A4:h. | B4:q A4:q G4:q | F#4:h D4:q | E4:q G4:q E4:q | D4:h.",
+  "proof": {
+   "composer": "Yula Lab (written with AI for Ostinato)",
+   "composerDied": "not applicable",
+   "date": "2027-01-02",
+   "whyFree": "New notes written for this project; no outside score or recording was used. Not searched against all existing music.",
+   "arrangement": "Our own.",
+   "sources": []
+  }
+ },
+ {
+  "id": "violin-2-own2",
+  "course": "violin",
+  "level": 2,
+  "kind": "own",
+  "title": "Candle",
+  "titleStatus": "NOT APPROVED",
+  "meter": "4/4",
+  "tempo": 72,
+  "notes": "E4:h G4:q B4:q | A4:h F#4:h | G4:q F#4:q E4:q B3:q | D#4:w | E4:h B4:q C5:q | B4:h G4:h | A4:q G4:q F#4:q D#4:q | E4:w",
+  "proof": {
+   "composer": "Yula Lab (written with AI for Ostinato)",
+   "composerDied": "not applicable",
+   "date": "2027-01-02",
+   "whyFree": "New notes written for this project; no outside score or recording was used. Not searched against all existing music.",
+   "arrangement": "Our own.",
+   "sources": []
+  }
+ },
+ {
+  "id": "violin-2-frere",
+  "course": "violin",
+  "level": 2,
+  "kind": "public-domain",
+  "title": "Frère Jacques",
+  "titleStatus": "NOT APPROVED",
+  "meter": "4/4",
+  "tempo": 80,
+  "notes": "G4:q A4:q B4:q G4:q | G4:q A4:q B4:q G4:q | B4:q C5:q D5:h | B4:q C5:q D5:h | D5:e E5:e D5:e C5:e B4:q G4:q | D5:e E5:e D5:e C5:e B4:q G4:q | G4:q D4:q G4:h | G4:q D4:q G4:h",
+  "derivedFrom": {
+   "lesson": "voc-s1-m04-06",
+   "from": "degrees",
+   "tonic": "G4"
+  },
+  "proof": {
+   "composer": "Traditional (French)",
+   "composerDied": "unknown",
+   "date": "in print by 1811; the print followed is from 1870, edited by J.-B. Weckerlin (died 1910)",
+   "whyFree": "unknown composer; tune in print by 1811, so any term counted from publication has long ended",
+   "arrangement": "Our own draft: one melody line taken from our lesson voc-s1-m04-06, written from scale degrees with the first degree on G4. No fingering, harmony, dynamics or words from any edition.",
+   "sources": [
+    "weckerlin-1870"
+   ],
+   "firstPrint": 1811
+  }
+ },
+ {
+  "id": "violin-2-ode",
+  "course": "violin",
+  "level": 2,
+  "kind": "public-domain",
+  "title": "Ode to Joy, theme",
+  "titleStatus": "NOT APPROVED",
+  "meter": "4/4",
+  "tempo": 90,
+  "notes": "F#4:q F#4:q G4:q A4:q | A4:q G4:q F#4:q E4:q | D4:q D4:q E4:q F#4:q | F#4:q. E4:e E4:h | F#4:q F#4:q G4:q A4:q | A4:q G4:q F#4:q E4:q | D4:q D4:q E4:q F#4:q | E4:q. D4:e D4:h | E4:q E4:q F#4:q D4:q | E4:q F#4:e G4:e F#4:q D4:q | E4:q F#4:e G4:e F#4:q E4:q | D4:q E4:q A3:h | F#4:q F#4:q G4:q A4:q | A4:q G4:q F#4:q E4:q | D4:q D4:q E4:q F#4:q | E4:q. D4:e D4:h",
+  "derivedFrom": {
+   "lesson": "voc-s2-m09-08",
+   "from": "degrees",
+   "tonic": "D4"
+  },
+  "proof": {
+   "composer": "Ludwig van Beethoven",
+   "composerDied": 1827,
+   "date": "1824; the print followed is a 19th-century arrangement by August Horn (died 1893)",
+   "whyFree": "Beethoven died in 1827, more than 100 years ago",
+   "arrangement": "Our own draft: one melody line taken from our lesson voc-s2-m09-08, written from scale degrees with the first degree on D4. No fingering, harmony, dynamics or words from any edition.",
+   "sources": [
+    "horn-ode",
+    "y-beethoven"
+   ]
+  }
+ },
+ {
+  "id": "violin-3-own1",
+  "course": "violin",
+  "level": 3,
+  "kind": "own",
+  "title": "Harvest Reel",
+  "titleStatus": "NOT APPROVED",
+  "meter": "2/4",
+  "tempo": 88,
+  "notes": "D5:e A4:e F#4:e A4:e | B4:e G4:e D5:q | C#5:e A4:e E4:e A4:e | D5:e F#5:e A5:q | B5:e G5:e E5:e G5:e | A5:e F#5:e D5:q | E5:e C#5:e A4:e C#5:e | D5:h",
+  "proof": {
+   "composer": "Yula Lab (written with AI for Ostinato)",
+   "composerDied": "not applicable",
+   "date": "2027-01-02",
+   "whyFree": "New notes written for this project; no outside score or recording was used. Not searched against all existing music.",
+   "arrangement": "Our own.",
+   "sources": []
+  }
+ },
+ {
+  "id": "violin-3-own2",
+  "course": "violin",
+  "level": 3,
+  "kind": "own",
+  "title": "Snowfall",
+  "titleStatus": "NOT APPROVED",
+  "meter": "3/4",
+  "tempo": 80,
+  "notes": "G5:h E5:q | D5:q B4:q G4:q | C5:h E5:q | D5:h. | E5:q G5:q B5:q | A5:q F#5:q D5:q | C5:q A4:q F#4:q | G4:h.",
+  "proof": {
+   "composer": "Yula Lab (written with AI for Ostinato)",
+   "composerDied": "not applicable",
+   "date": "2027-01-02",
+   "whyFree": "New notes written for this project; no outside score or recording was used. Not searched against all existing music.",
+   "arrangement": "Our own.",
+   "sources": []
+  }
+ },
+ {
+  "id": "violin-4-own1",
+  "course": "violin",
+  "level": 4,
+  "kind": "own",
+  "title": "High Meadow",
+  "titleStatus": "NOT APPROVED",
+  "meter": "6/8",
+  "tempo": 58,
+  "notes": "G4:e B4:e D5:e G5:q. | F#5:e A5:e D6:e A5:q. | B5:e G5:e E5:e C5:q E5:e | D5:q. B4:q. | E5:e G5:e C6:e B5:q A5:e | G5:e D5:e B4:e G4:q. | A4:e C5:e E5:e F#5:e D5:e A4:e | G4:h.",
+  "proof": {
+   "composer": "Yula Lab (written with AI for Ostinato)",
+   "composerDied": "not applicable",
+   "date": "2027-01-02",
+   "whyFree": "New notes written for this project; no outside score or recording was used. Not searched against all existing music.",
+   "arrangement": "Our own.",
+   "sources": []
+  }
+ },
+ {
+  "id": "violin-4-own2",
+  "course": "violin",
+  "level": 4,
+  "kind": "own",
+  "title": "Storm Glass",
+  "titleStatus": "NOT APPROVED",
+  "meter": "4/4",
+  "tempo": 96,
+  "notes": "A4:e C5:e E5:e A5:e G#5:q E5:q | F5:e D5:e A4:e D5:e F5:h | G5:e E5:e C5:e E5:e G5:q C6:q | B5:h G#5:h | A5:e E5:e C5:e A4:e D5:q F5:q | E5:e B4:e G#4:e E4:e B4:h | C5:q A4:e E4:e D5:q B4:q | A4:w",
+  "proof": {
+   "composer": "Yula Lab (written with AI for Ostinato)",
+   "composerDied": "not applicable",
+   "date": "2027-01-02",
+   "whyFree": "New notes written for this project; no outside score or recording was used. Not searched against all existing music.",
+   "arrangement": "Our own.",
+   "sources": []
+  }
+ },
+ {
+  "id": "violin-4-petzold",
+  "course": "violin",
+  "level": 4,
+  "kind": "public-domain",
+  "title": "Menuet in G major, BWV Anh. 114 (bars 1 to 8)",
+  "titleStatus": "NOT APPROVED",
+  "meter": "3/4",
+  "tempo": 72,
+  "notes": "D5:q G4:e A4:e B4:e C5:e | D5:q G4:q G4:q | E5:q C5:e D5:e E5:e F#5:e | G5:q G4:q G4:q | C5:q D5:e C5:e B4:e A4:e | B4:q C5:e B4:e A4:e G4:e | F#4:q G4:e A4:e B4:e G4:e | A4:h.",
+  "derivedFrom": {
+   "lesson": "pno-s3-m14-15",
+   "from": "pitches",
+   "semitones": 0
+  },
+  "proof": {
+   "composer": "Christian Petzold",
+   "composerDied": 1733,
+   "date": "in a manuscript book of 1725; the edition followed is from 1906",
+   "whyFree": "Petzold died in 1733, more than 100 years ago",
+   "arrangement": "Our own draft: one melody line taken from our lesson pno-s3-m14-15, at the pitch of the lesson. No fingering, harmony, dynamics or words from any edition.",
+   "sources": [
+    "anna-1906",
+    "y-petzold"
+   ]
+  }
+ }
+]

@@ -347,6 +347,68 @@ class CheckCoverageTest(unittest.TestCase):
         self.assertIn("0/1", msg)
         self.assertNotIn("harita satırı kod sayılmadı", msg)
 
+    # Sabit aç/kapa satırı: yalnız lcov kaydı olmayan dosyada `const bool ad = true|false;` kod sayılmaz.
+    SWITCH_PATH = "lib/app/switches.dart"
+    SWITCHES = ["const bool aOpen = true;", "const bool bOpen = false;"]
+    OTHER_LCOV = "SF:lib/other.dart\nDA:1,1\nend_of_record\n"
+
+    def test_switch_lines_without_lcov_record_are_not_code_and_the_gate_lists_file_and_count(self):
+        d = self.added(self.SWITCH_PATH, self.SWITCHES)
+        code, msg = cc.diff_coverage(self.OTHER_LCOV, d, "lib/", ".", 80.0)
+        self.assertEqual(code, 0, msg)
+        self.assertIn(f"sabit aç/kapa satırı {self.SWITCH_PATH}: 2 satır kod sayılmadı", msg)
+
+    def test_switch_line_in_a_recorded_file_still_counts(self):
+        d = self.added(self.SWITCH_PATH, self.SWITCHES[:1], start=1)
+        lc = f"SF:{self.SWITCH_PATH}\nDA:1,0\nend_of_record\n"
+        code, msg = cc.diff_coverage(lc, d, "lib/", ".", 80.0)
+        self.assertEqual(code, 1, msg)
+        self.assertIn("0/1", msg)
+        self.assertNotIn("sabit aç/kapa satırı", msg)
+
+    def test_other_constants_and_forms_still_count(self):
+        for line in ("const int a = 1;", "const String a = 'true';", "const a = true;",
+                     "const bool a = b;", "const bool a = !kReleaseMode;", "const bool a = true || b;",
+                     "const bool a = true; f();", "const bool a = true; // x", "  const bool a = true;",
+                     "static const bool a = true;", "final bool a = true;", "const bool a =", "const bool a = true;\r"):
+            d = (f"--- a/{self.SWITCH_PATH}\n+++ b/{self.SWITCH_PATH}\n@@ -0,0 +1,1 @@\n+{line}")
+            self.assertIsNone(cc._CONST_SWITCH.fullmatch(line), repr(line))
+            if "\r" not in line:
+                code, msg = cc.diff_coverage(self.OTHER_LCOV, d, "lib/", ".", 80.0)
+                self.assertEqual(code, 1, line)
+
+    def test_other_code_in_the_same_unrecorded_file_still_counts(self):
+        d = self.added(self.SWITCH_PATH, self.SWITCHES + ["void f() {}"])
+        code, msg = cc.diff_coverage(self.OTHER_LCOV, d, "lib/", ".", 80.0)
+        self.assertEqual(code, 1, msg)
+        self.assertIn("0/1", msg)
+        self.assertIn(": 2 satır kod sayılmadı", msg)
+
+    def test_switch_line_followed_by_code_after_a_bare_carriage_return_still_counts(self):
+        # Gerçek git + gerçek kapı yolu: yalın `\r`'den sonraki kod satırla birlikte sayılır.
+        with tempfile.TemporaryDirectory() as d:
+            def git(*a):
+                subprocess.run(["git", "-C", d, "-c", "user.name=t", "-c", "user.email=t@example.invalid",
+                                "-c", "core.autocrlf=false", *a], check=True, capture_output=True)
+            git("init", "-q")
+            git("commit", "-q", "--allow-empty", "-m", "base")
+            git("branch", "base")
+            target = Path(d) / self.SWITCH_PATH
+            target.parent.mkdir(parents=True)
+            target.write_bytes(b"const bool aOpen = true;\rvoid f() {}\n")
+            git("add", "-A")
+            git("commit", "-q", "-m", "switch")
+            cwd = os.getcwd()
+            os.chdir(d)
+            try:
+                diff = cc.git_diff("base", "lib")
+            finally:
+                os.chdir(cwd)
+        code, msg = cc.diff_coverage(self.OTHER_LCOV, diff, "lib/", ".", 80.0)
+        self.assertEqual(code, 1, msg)
+        self.assertIn("0/1", msg)
+        self.assertNotIn("sabit aç/kapa satırı", msg)
+
     def test_msgid_map_entry_pattern_is_narrow(self):
         lc = "SF:lib/other.dart\nDA:1,1\nend_of_record\n"
         for body in ('  ("Ready", "Hazır"): foo(),', '  "xyz": {"v0": 1},', '  "00077e394f74e8ae": run(),',
@@ -834,7 +896,7 @@ class CheckCoverageTest(unittest.TestCase):
     def test_git_diff_pins_prefixes_and_quoting_against_user_git_config(self):
         import unittest.mock as mock
         with mock.patch.object(cc.subprocess, "run") as run:
-            run.return_value = mock.Mock(returncode=0, stdout="x")
+            run.return_value = mock.Mock(returncode=0, stdout=b"x")
             self.assertEqual(cc.git_diff("origin/main", "."), "x")
         cmd = run.call_args[0][0]
         self.assertIn("--src-prefix=a/", cmd)
