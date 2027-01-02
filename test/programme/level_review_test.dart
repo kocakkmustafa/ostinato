@@ -5,6 +5,7 @@ import 'package:ostinato/app/curriculum/v1_lesson.dart';
 import 'package:ostinato/app/practice/loop/practice_progress_store.dart';
 import 'package:ostinato/app/practice/loop/v1_course_catalog.dart';
 import 'package:ostinato/app/programme/level_view.dart';
+import 'package:ostinato/app/programme/placement.dart';
 import 'package:ostinato/app/programme/review.dart';
 import 'package:ostinato/app/retention/weekly_goal.dart';
 
@@ -53,11 +54,45 @@ void main() {
 
     test('one track is enough for its level, not for the levels below', () {
       final view = levelView(
-        _state(checks: [_check('gtr-s4-test-b', V1CheckEvidence.drillPass)]),
+        _state(checks: [_check('gtr-s4-test-b', V1CheckEvidence.testPass)]),
       );
       expect(view.levels[3].evidence, LevelEvidence.answered);
       expect(view.reached, 0);
     });
+  });
+
+  test('a level test drill stored by an older app is an own report', () {
+    final courses = [
+      for (final d in Directory('content/v1').listSync().whereType<Directory>())
+        d.uri.pathSegments.lastWhere((s) => s.isNotEmpty),
+    ]..sort();
+    final tested = <String>[];
+    for (final course in courses) {
+      final catalog = V1CourseCatalog([
+        for (final f in Directory(
+          'content/v1/$course',
+        ).listSync().whereType<File>())
+          if (f.path.endsWith('.json')) V1Lesson.decode(f.readAsBytesSync()),
+      ], course: course);
+      final tests = [
+        for (final u in catalog.units)
+          if (u.isTest) u.gate.id,
+      ];
+      if (tests.isEmpty) continue;
+      tested.add(course);
+      // No criteria version: how the older app stored it.
+      final view = levelView(
+        V1CourseState(catalog, const {}, {
+          for (final id in tests) id: _check(id, V1CheckEvidence.drillPass),
+        }),
+      );
+      for (final t in view.levels.expand((l) => l.tests)) {
+        expect(t.evidence, LevelEvidence.selfReported, reason: t.testId);
+      }
+      expect(view.reached, 0, reason: course);
+      expect(provenOutcomes(view), isEmpty, reason: course);
+    }
+    expect(tested, containsAll(['ear', 'gtr']));
   });
 
   group('review', () {

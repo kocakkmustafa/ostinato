@@ -97,8 +97,10 @@ LevelEvidence _evidence(V1CourseState state, V1CourseLesson test) {
     return LevelEvidence.measured;
   }
   return switch (state.checks[test.id]?.evidence) {
-    V1CheckEvidence.testPass ||
-    V1CheckEvidence.drillPass => LevelEvidence.answered,
+    V1CheckEvidence.testPass => LevelEvidence.answered,
+    // A drill alone never was the whole test: an older app stored it for one,
+    // and the gates take it as the learner's own word.
+    V1CheckEvidence.drillPass ||
     V1CheckEvidence.selfReport => LevelEvidence.selfReported,
     _ => LevelEvidence.none,
   };
