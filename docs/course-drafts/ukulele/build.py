@@ -42,9 +42,14 @@ def midi(name):
     return NAMES[step] + {"#": 1, "b": -1, "": 0}[acc] + 12 * (int(octave) + 1)
 
 
-def place(name):
-    """Lowest fret; the high G string only as an open string."""
+def place(name, forced=0):
+    """Lowest fret, unless a string is forced; the high G string only as an open string."""
     pitch = midi(name)
+    if forced:
+        fret = pitch - OPEN[forced]
+        if not 0 <= fret <= 12:
+            raise ValueError("not on that string: " + name)
+        return forced, fret
     spots = [(pitch - OPEN[s], s) for s in (3, 2, 1) if 0 <= pitch - OPEN[s] <= 12]
     if pitch == OPEN[4]:
         spots.append((0, 4))
@@ -68,7 +73,8 @@ def melody(text, meter=None):
             if note == "r":
                 events.append({"rest": True, "duration": dur})
                 continue
-            string, fret = place(note)
+            note, _, forced = note.partition("@")
+            string, fret = place(note, int(forced or 0))
             events.append({"note": note, "duration": dur, "string": string, "fret": fret})
         bars.append(events)
     return {"type": "melody", "meter": meter, "bars": bars}
