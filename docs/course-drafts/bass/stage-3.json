@@ -200,7 +200,7 @@
      "F",
      "C",
      "F",
-     "A#"
+     "Bb"
     ]
    },
    "tempo": {
@@ -1110,8 +1110,8 @@
     "en": "Major and minor sevenths"
    },
    "goal": {
-    "tr": "Cmaj7 ve Dm7 akorlarının seslerini çalmak.",
-    "en": "Play the tones of Cmaj7 and Dm7."
+    "tr": "Cmaj7, Dm7 ve Gmaj7 akorlarının seslerini çalmak.",
+    "en": "Play the tones of Cmaj7, Dm7 and Gmaj7."
    },
    "how": {
     "tr": "Maj7 oktavın bir perde altında, minör yedili iki perde altındadır.",
@@ -1600,7 +1600,7 @@
       "A3q",
       "D5q",
       "A3q",
-      "E4q"
+      "D1q"
      ],
      [
       "E0q",
@@ -1933,7 +1933,7 @@
       "A3q",
       "D2q",
       "D5q",
-      "D1q"
+      "D2q"
      ],
      [
       "E1q",
@@ -2060,7 +2060,7 @@
       "E0q",
       "E4q",
       "A2q",
-      "E4q"
+      "A4q"
      ]
     ],
     "chords": [
@@ -2109,8 +2109,8 @@
     "en": "Walk downward between chords."
    },
    "how": {
-    "tr": "Her ses bir öncekinden aşağıda; vardığın kök sağlam olsun.",
-    "en": "Each note goes lower; land the root firmly."
+    "tr": "Her ölçünün içinde her ses bir öncekinden aşağıda; vardığın kök sağlam olsun.",
+    "en": "Inside each bar every note goes lower; land the root firmly."
    },
    "play": {
     "beatsPerBar": 4,
@@ -2129,10 +2129,10 @@
       "E3q"
      ],
      [
-      "E1q",
-      "E3q",
-      "A0q",
-      "A2q"
+      "D3q",
+      "D2q",
+      "D1q",
+      "D0q"
      ],
      [
       "A3w"
@@ -2235,7 +2235,10 @@
        "G2q"
       ]
      ],
-     "chords": []
+     "chords": [
+      "G",
+      "Am"
+     ]
     },
     "tempo": {
      "start": 84,
@@ -2268,7 +2271,10 @@
        "A3w"
       ]
      ],
-     "chords": []
+     "chords": [
+      "G",
+      "C"
+     ]
     },
     "tempo": {
      "start": 100,

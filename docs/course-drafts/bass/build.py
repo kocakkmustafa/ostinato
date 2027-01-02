@@ -58,9 +58,10 @@ def stage(number):
                 "programme": {"name": f"bass-stage-{number}", "day": day},
             })
     parts = [{"title": pair(tr, en), "play": {"beatsPerBar": 4,
-              "feel": "shuffle" if tr == "Salınım" else "straight", "bars": bars(b), "chords": []},
+              "feel": "shuffle" if tr == "Salınım" else "straight", "bars": bars(b),
+              "chords": "".join(chords).split()},
               "tempo": {"start": bpm, "target": bpm}, "pass": check_of(c, bpm)}
-             for tr, en, b, bpm, c in mod.TEST]
+             for tr, en, b, bpm, c, *chords in mod.TEST]
     return {
         "course": "bass",
         "approval": "NOT APPROVED",

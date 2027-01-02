@@ -50,7 +50,7 @@ M("Kök sesle eşlik", "Playing the root", [
    "Ölçü ortasında akor değiştirmek.", "Change chords halfway through a bar.",
    "Her kök iki vuruş sürer. Bir sonraki sesi önceden düşün.",
    "Each root lasts two beats. Think one note ahead.",
-   "E3h A3h | A5h E3h | E0h A3h | A5h E3h", 66, 92, "s", "G D E D"),
+   "E3h A3h | A5h E3h | E0h A3h | A5h E3h", 66, 92, "s", "G+C D+G E+C D+G"),
  L("Sekizlik kökler", "Eighth-note roots",
    "Kök sesleri eşit sekizliklerle sürmek.", "Drive roots in even eighth notes.",
    "Önce yavaş çal; parmak sırasını ve ses eşitliğini koru.",
@@ -63,7 +63,7 @@ M("Kök sesle eşlik", "Playing the root", [
    "A3q A3q A3q A3e D0e | E1q E1q E1q E1e E0e | A3q A3q A3q A3e A0e | E3w", 66, 88, "s", "C F C G"),
  L("Kök parçası", "Root song",
    "Sekiz ölçülük bir eşliği kesmeden çalmak.", "Play an eight-bar backing without stopping.",
-   "Beşinci ölçüden sonra daha güçlü çal, sona doğru yumuşa.",
+   "Beşinci ölçüden itibaren daha güçlü çal, sona doğru yumuşa.",
    "Play stronger from bar five, then soften toward the end.",
    "E3q E3q E3q E3q | E0q E0q E0q E0q | A3q A3q A3q A3q | A5q A5q A5q A5q | E3q E3q E3q E3q | E0q E0q E0q E0q | A3h A5h | E3w", 72, 96, "s", "G Em C D G Em C G"),
 ]),
@@ -166,7 +166,7 @@ M("Kök-beşli parçalar", "Root-fifth songs", [
 ]
 
 TEST = [
- ("Kök bulma", "Finding roots", "E3w | A3w | E1w | A5w", 70, "s"),
- ("Kök-beşli-oktav", "Root, fifth, octave", "E3q A5q D5q A5q | A3q D5q G5q D5q", 80, "s"),
- ("Suslu iki vuruş", "Two-beat with rests", "E3q rq A5q rq | A3q rq D5q rq", 90, "m"),
+ ("Kök bulma", "Finding roots", "E3w | A3w | E1w | A5w", 70, "s", "G C F D"),
+ ("Kök-beşli-oktav", "Root, fifth, octave", "E3q A5q D5q A5q | A3q D5q G5q D5q", 80, "s", "G C"),
+ ("Suslu iki vuruş", "Two-beat with rests", "E3q rq A5q rq | A3q rq D5q rq", 90, "m", "G C"),
 ]

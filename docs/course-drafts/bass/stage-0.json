@@ -252,7 +252,7 @@
     "en": "Make every note equally loud."
    },
    "how": {
-    "tr": "Sesi telden sertçe değil, amfiden al. Sekiz sesin hepsi eşit duyulana kadar yavaş çal.",
+    "tr": "Sesi telden sertçe değil, amfiden al. Bütün sesler eşit duyulana kadar yavaş çal.",
     "en": "Let the amplifier make the volume, not a hard pluck. Play slowly until all notes sound even."
    },
    "play": {
@@ -1288,8 +1288,8 @@
    "pass": {
     "by": "self",
     "text": {
-     "tr": "76 BPM hızda iki kez art arda çalıyorsun ve kayıtta suslarda hiçbir tel çınlamıyor.",
-     "en": "At 76 BPM you play it twice in a row and no string rings during the rests on playback."
+     "tr": "Kayıtta yalnız çaldığın sesler duyuluyor; kalın teller çınlamıyor.",
+     "en": "On playback only the notes you play are heard; the low strings stay silent."
     }
    },
    "programme": {
@@ -1348,8 +1348,8 @@
    "pass": {
     "by": "self",
     "text": {
-     "tr": "76 BPM hızda iki kez art arda çalıyorsun ve kayıtta suslarda hiçbir tel çınlamıyor.",
-     "en": "At 76 BPM you play it twice in a row and no string rings during the rests on playback."
+     "tr": "Kayıtta yalnız çaldığın sesler duyuluyor; ince teller çınlamıyor.",
+     "en": "On playback only the notes you play are heard; the high strings stay silent."
     }
    },
    "programme": {
@@ -1480,8 +1480,8 @@
    "pass": {
     "by": "self",
     "text": {
-     "tr": "76 BPM hızda iki kez art arda çalıyorsun ve kayıtta suslarda hiçbir tel çınlamıyor.",
-     "en": "At 76 BPM you play it twice in a row and no string rings during the rests on playback."
+     "tr": "Kayıtta hiçbir ses bir sonrakinin üstüne binmiyor.",
+     "en": "On playback no note rings over the next one."
     }
    },
    "programme": {

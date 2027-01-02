@@ -110,12 +110,7 @@
       "A7w"
      ]
     ],
-    "chords": [
-     "B",
-     "F",
-     "C",
-     "E"
-    ]
+    "chords": []
    },
    "tempo": {
     "start": 60,
@@ -498,8 +493,8 @@
     "en": "Play root, third, fifth, seventh on each."
    },
    "how": {
-    "tr": "Yedinci sesin bir sonraki akora nasıl indiğini dinle.",
-    "en": "Hear how each seventh falls into the next chord."
+    "tr": "Her akorun yedinci sesini dinle.",
+    "en": "Listen to the seventh of each chord."
    },
    "play": {
     "beatsPerBar": 4,
@@ -1005,8 +1000,8 @@
     "en": "Make a short call and answer with octaves."
    },
    "how": {
-    "tr": "İlk iki vuruş soru, son iki vuruş cevap.",
-    "en": "Two beats ask, two beats answer."
+    "tr": "Birinci ölçü soru, ikinci ölçü cevap.",
+    "en": "The first bar asks and the second answers."
    },
    "play": {
     "beatsPerBar": 4,
@@ -1386,8 +1381,8 @@
     "en": "Sound a second note by tapping a left finger down."
    },
    "how": {
-    "tr": "Yalnız ilk sesi çek; ikinciyi parmağını perdeye indirerek çıkar.",
-    "en": "Pluck the first note only; drop a finger onto the next fret."
+    "tr": "Her çiftte yalnız ilk sesi çek; ikinciyi parmağını perdeye indirerek çıkar.",
+    "en": "In each pair pluck the first note only; drop a finger onto the next fret."
    },
    "play": {
     "beatsPerBar": 4,
@@ -1560,7 +1555,7 @@
    "pass": {
     "by": "self",
     "text": {
-     "tr": "Kayış duyuluyor ve ses hedef perdede temiz kalıyor.",
+     "tr": "Kaydırma duyuluyor ve ses hedef perdede temiz kalıyor.",
      "en": "The slide is audible and the note stays clean on the target."
     }
    },
@@ -1576,7 +1571,7 @@
     "en": "Dynamics and articulation"
    },
    "title": {
-    "tr": "Kesik ve bağlı",
+    "tr": "Kesik ve uzun",
     "en": "Short against long"
    },
    "goal": {
@@ -1697,7 +1692,7 @@
    "pass": {
     "by": "self",
     "text": {
-     "tr": "Yazılan her kaydırma, bağ ve sus kayıtta ayırt ediliyor.",
+     "tr": "Yazılan her kaydırma, çekiç vuruşu ve sus kayıtta ayırt ediliyor.",
      "en": "Each written slide, hammer-on and rest can be picked out on playback."
     }
    },
@@ -1882,7 +1877,7 @@
       "A3q",
       "D2q",
       "D5q",
-      "A4q"
+      "D4q"
      ],
      [
       "E3q",
@@ -2211,7 +2206,11 @@
        "A3w"
       ]
      ],
-     "chords": []
+     "chords": [
+      "Dm7",
+      "G7",
+      "Cmaj7"
+     ]
     },
     "tempo": {
      "start": 108,
@@ -2279,7 +2278,10 @@
        "A3w"
       ]
      ],
-     "chords": []
+     "chords": [
+      "G",
+      "C"
+     ]
     },
     "tempo": {
      "start": 100,

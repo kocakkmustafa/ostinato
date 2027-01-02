@@ -1260,7 +1260,7 @@
     "en": "Jump to the octave inside sixteenths."
    },
    "how": {
-    "tr": "Yavaş başla; tel atlarken sus kaçırma.",
+    "tr": "Yavaş başla; tel atlarken notaları yarıda kesme.",
     "en": "Start slowly and do not clip notes when skipping a string."
    },
    "play": {
@@ -1826,22 +1826,19 @@
     "feel": "straight",
     "bars": [
      [
-      "E0h",
+      "E0q",
       "rq",
-      "E0e",
-      "E0e"
+      "E0h"
      ],
      [
-      "E3h",
+      "E3q",
       "rq",
-      "E3e",
-      "E3e"
+      "E3h"
      ],
      [
-      "A0h",
+      "A0q",
       "rq",
-      "A0e",
-      "A0e"
+      "A0h"
      ],
      [
       "E0w"

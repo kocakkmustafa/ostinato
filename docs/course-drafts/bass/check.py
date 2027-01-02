@@ -24,7 +24,7 @@ def check_play(where, play, tempo, errors):
     last = None  # (string, fret) of the note before
     tie = None
     for i, bar in enumerate(play["bars"]):
-        total, first = 0, None
+        total, halves = 0, {}
         for token in bar:
             m = NOTE.match(token)
             if not m:
@@ -38,7 +38,8 @@ def check_play(where, play, tempo, errors):
                 if fret > MAX_FRET:
                     errors.append(f"{where}: {token} is above fret {MAX_FRET}")
                 note = (string, fret)
-                first = first if first is not None else OPEN[string] + fret
+                half = 1 if total - BEATS[length] * (1.5 if dot else 1) >= play["beatsPerBar"] / 2 else 0
+                halves.setdefault(half, OPEN[string] + fret)
             if tie and note != tie:
                 errors.append(f"{where}: tie into a different note at {token}")
             if how:
@@ -53,11 +54,13 @@ def check_play(where, play, tempo, errors):
             last = note
         if total != play["beatsPerBar"]:
             errors.append(f"{where}: bar {i + 1} has {total} beats")
-        if play["chords"] and first is not None and i < len(play["chords"]):
-            chord = play["chords"][i]
-            root = re.match(r"[A-G][#b]?", chord).group(0)
-            if first % 12 != PITCH[root]:
-                errors.append(f"{where}: bar {i + 1} ({chord}) does not start on its root")
+        if play["chords"] and halves and i < len(play["chords"]):
+            # "G+C" names one chord for each half of the bar.
+            for half, chord in enumerate(play["chords"][i].split("+")):
+                root = re.match(r"[A-G][#b]?", chord).group(0)
+                note = halves.get(half) if "+" in play["chords"][i] else halves[min(halves)]
+                if note is None or note % 12 != PITCH[root]:
+                    errors.append(f"{where}: bar {i + 1} ({chord}) does not start on its root")
     if tie:
         errors.append(f"{where}: tie at the end")
 
@@ -97,6 +100,9 @@ def main():
             if x["pass"]["by"] not in ("sound", "self") or not x["pass"]["text"]["tr"]:
                 errors.append(f"{where}: pass")
             check_play(where, x["play"], x["tempo"], errors)
+            if "suslarda" in x["pass"]["text"]["tr"] and not any(
+                    n.startswith("r") for bar in x["play"]["bars"] for n in bar):
+                errors.append(f"{where}: pass speaks of rests, the lesson has none")
         test = stage["test"]
         ids.append(test["id"])
         texts(test["id"], test, errors)

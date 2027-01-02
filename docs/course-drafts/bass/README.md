@@ -12,7 +12,7 @@ Not in the app package; no lesson format is decided here (ORD-OSTINATO-078 conve
 - `play.bars`: one list per bar. A token is `[h|p|s]` + string `E A D G` + fret (`x` = muted click) or `r` (rest),
   then length `w h q e s`, `.` dotted, `~` tied to the next note. `h` hammer-on, `p` pull-off, `s` slide from the note before.
 - Standard four strings, sounding E1 A1 D2 G2, frets 0 to 12. `feel: shuffle` plays eighth pairs long-short.
-- `play.chords`: one per bar when the bar follows a chord; its first note is then the root.
+- `play.chords`: one per bar when the bar follows a chord; its first note is then the root. `G+C` names one chord for each half of the bar.
 - `tempo`: practice start and pass tempo in quarter notes per minute.
 - `pass.by`: `sound` = single notes and rhythm the app may be able to hear; `self` = the learner judges (muting, tone, own line).
 - `programme.day`: day inside a stage programme of 31 days; day 31 is the level test.

@@ -558,10 +558,10 @@
      ]
     ],
     "chords": [
-     "G",
-     "D",
-     "E",
-     "D"
+     "G+C",
+     "D+G",
+     "E+C",
+     "D+G"
     ]
    },
    "tempo": {
@@ -751,7 +751,7 @@
     "en": "Play an eight-bar backing without stopping."
    },
    "how": {
-    "tr": "Beşinci ölçüden sonra daha güçlü çal, sona doğru yumuşa.",
+    "tr": "Beşinci ölçüden itibaren daha güçlü çal, sona doğru yumuşa.",
     "en": "Play stronger from bar five, then soften toward the end."
    },
    "play": {
@@ -2119,7 +2119,12 @@
        "A5w"
       ]
      ],
-     "chords": []
+     "chords": [
+      "G",
+      "C",
+      "F",
+      "D"
+     ]
     },
     "tempo": {
      "start": 70,
@@ -2155,7 +2160,10 @@
        "D5q"
       ]
      ],
-     "chords": []
+     "chords": [
+      "G",
+      "C"
+     ]
     },
     "tempo": {
      "start": 80,
@@ -2191,7 +2199,10 @@
        "rq"
       ]
      ],
-     "chords": []
+     "chords": [
+      "G",
+      "C"
+     ]
     },
     "tempo": {
      "start": 90,
